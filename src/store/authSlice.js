@@ -516,6 +516,18 @@ export const createAuthSlice = (set, get) => ({
         }
         get().clearAuth();
       } else if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+        // ENGINE-CURE 16 (unit C): A RENEWAL OF THE SAME ACCOUNT THAT REACHES THE STORE BETWEEN THE
+        // EVICTION AND ITS OWN SIGN-OUT CHANGES NOTHING. The sign-in library holds a local sign-out
+        // until a renewal it is already handing on has been handled, so the renewal can arrive while
+        // the eviction's flag is up and the account is still held. It is not a return: the flag stays
+        // up, nothing is claimed and nothing is given back, and the sign-out that follows records the
+        // eviction's memory exactly as it does when no renewal comes. Once that sign-out has landed
+        // the account is no longer held, so a sign-in after it is the return, as before.
+        const atRenewal = get();
+        if (atRenewal.sessionEvicted && atRenewal.auth?.user?.id != null && user?.id != null
+          && String(user.id) === String(atRenewal.auth.user.id)) {
+          return;
+        }
         // B3-2: the memory is SPENT HERE, before anything else in the branch runs, whatever it
         // answers: it comes back only for the same account, the same town, and no save id held.
         // ENGINE-CURE 14 unit 3: a TOKEN_REFRESHED arriving while the memory is held spends it

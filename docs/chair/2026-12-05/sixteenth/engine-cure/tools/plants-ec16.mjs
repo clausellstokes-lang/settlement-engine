@@ -14,6 +14,8 @@ const SLICE = 'src/store/editSlice.js';
 const REDERIVE_ARMS = 'tests/store/rederiveRefusalSaid.test.js';
 const PANEL = 'src/components/surveyor/ConstructionPanel.jsx';
 const BUILD_ARMS = 'tests/components/surveyorBuildRefusalSaid.test.jsx';
+const AUTH = 'src/store/authSlice.js';
+const ORDER_ARMS = 'tests/ui/evictedSaveRenewalOrder.test.jsx';
 
 const PLANTS = [
   {
@@ -57,6 +59,18 @@ const PLANTS = [
     from: "      const inactive = said?.reason === REFUSAL_REASONS.ACCOUNT_INACTIVE_FORGE\n",
     to: "      const inactive = said\n",
     tests: [BUILD_ARMS],
+  },
+  {
+    id: 'E-83', what: 'unit C: a same-account renewal between the eviction and its sign-out is taken as a return (the base)', file: AUTH,
+    from: "        if (atRenewal.sessionEvicted && atRenewal.auth?.user?.id != null && user?.id != null\n",
+    to: "        if (false && atRenewal.sessionEvicted && atRenewal.auth?.user?.id != null && user?.id != null\n",
+    tests: [ORDER_ARMS],
+  },
+  {
+    id: 'E-84', what: 'unit C over-broad: while the flag is up every sign-in is held back, the return after the sign-out too', file: AUTH,
+    from: "        if (atRenewal.sessionEvicted && atRenewal.auth?.user?.id != null && user?.id != null\n          && String(user.id) === String(atRenewal.auth.user.id)) {\n",
+    to: "        if (atRenewal.sessionEvicted) {\n",
+    tests: [ORDER_ARMS],
   },
 ];
 

@@ -2246,3 +2246,90 @@ d1ed1b00c46ba1378aae0a52b516cd0c538380057df91677f70c1f44ca24198f, `ConstructionP
 - `tests/components/phoneChromeFloor.census.test.js` "each surface matches its registry row...": fourteen rows off
   (`/create`, `/settlements`, `/realm`, `/map`, `/account`, `/gallery`, `/terms`, `/privacy`, `/refunds`), red at
   233ccd23e in a clean worktree, the same fourteen rows after.
+
+## ENGINE-CURE 16: UNIT C (the lane's unit 4), WHAT AN EVICTED PAGE SHOWS, WHATEVER ORDER THE EVENTS ARRIVE IN. BUILT.
+THE GUARANTEE (the chair's, from the second reader): WHAT AN EVICTED PAGE SHOWS AND SAYS HOLDS WHATEVER ORDER A
+SAME-ACCOUNT RENEWAL OR SIGN-IN EVENT AND THE EVICTION'S SIGN-OUT REACH THE STORE IN; NOTHING IS GIVEN BACK TO ANYONE BY
+THAT RENEWAL. Bounds kept: no stored key and no stored shape (memory only: nothing new is held at all); `src/lib/auth.js`
+not edited; every arm of "nothing is ever given to another account" the lane carries stays green (the gates below).
+THE MEASURE, by execution in the store's own listener at bdc2d3bff (ENGINE-CURE 15 measured the order itself with the
+installed sign-in library): with a same-account token renewal, or the library's own sign-in event, reaching the store
+after the eviction raised its flag and before its sign-out, the renewal cleared the flag while the account was still
+held; the sign-out then read no flag, recorded no memory and cleared the account: the page showed the person signed out
+with NO notice, and the return did not give the save back. The other order (no renewal first) showed the notice and the
+return gave the save back.
+THE BUILD (`src/store/authSlice.js`, the listener only): a SIGNED_IN or TOKEN_REFRESHED event whose account is the one
+the page still holds, arriving while the eviction's flag is up, changes nothing and returns at once: the flag stays up,
+no session is claimed, no memory is spent, nothing is given back. The sign-out that follows records the eviction's
+memory as it does when no renewal comes. After that sign-out the account is no longer held, so a sign-in is the return,
+as before; another account's event is handled as before. `src/store/authSlice.js` was read whole except its recovery
+and gate pass-throughs past the listener, which were searched for the flag and the listener (no reference).
+ARMS, `tests/ui/evictedSaveRenewalOrder.test.jsx` (new; the review-basis harness whole, with the product's own
+`SessionEvictedBanner` mounted beside the routed view, as App mounts it, so what the page says is read):
+| Arm | bdc2d3bff | tip |
+|---|---|---|
+| "A SAME-ACCOUNT TOKEN RENEWAL REACHING THE STORE BETWEEN THE EVICTION AND ITS SIGN-OUT: the page shows the person signed out WITH the notice, and the return on the DM Screen gives the save back; the entries commit to the save's own row once" | red (no notice) | green |
+| the same for "A SAME-ACCOUNT SIGN-IN EVENT" | red (no notice) | green |
+| "the control, the other order (no renewal before the sign-out): the notice shows, and the return gives the save back; ..." | green | green |
+| "NOTHING IS GIVEN BACK TO ANYONE BY THAT TOKEN RENEWAL: after it and the sign-out, ANOTHER account signing in gets nothing of the first account's save, and no write names the save" | red (on its first check, the notice) | green |
+| the same for "THAT SIGN-IN EVENT" | red (the same) | green |
+PLANTS (`tools/plants-ec16.mjs`; `authSlice.js` sha256 1aad9121d40bbf468a4469a23ca3e9b3189555ed0db8520569ee51b4a2436d29
+before and after): E-83 (the renewal taken as a return: the base) reds the four renewal arms; E-84 (over-broad: every
+sign-in held back while the flag is up, the return too) reds the two renewal arms and the control. E-75 RE-RUN
+(`tools/plants-ec15.mjs`, `evictedSaveMemory.js` sha256 9c708af87a85aa0653b937f3addb6c4f0de7202760895638a48a76d521f26cf5
+before and after): reds nothing, as ENGINE-CURE 15 found (the sign-in's own owner boundary and the give-back's account
+check hold the other-account arms first; its account check is a second wall).
+GATES AT THIS PUSH: the arm file; every test file that reads the auth listener or the eviction (48 files by search:
+`authSlice`, `evictSession`, `SIGNED_OUT`, `TOKEN_REFRESHED`, `evictedSave`, `sessionEvicted`, `onAuthChange`; the
+lane's eviction family among them): 47 passed, 463 tests passed, 2 skipped; the one red, `tests/docs/docCounts.test.js`
+"ARCHITECTURE.md states the real migration count", stands at 233ccd23e in a clean worktree (not this lane's). eslint on
+the source file, the arm file and the plants tool (clean); E-83, E-84, E-75; the push hook's three gates (the type
+ratchet among them).
+
+## ENGINE-CURE 16: THE WORDS (the lane's unit 5). Not guaranteed (a person's words), old beside new
+No sentence a visitor reads was changed or added by this seat.
+- LEAVES the list, line 7 (unit C): "If the sign-in renews itself at the moment this page is signed out from another
+  device, the page can show you signed out with no notice, and signing back in does not reconnect the town on screen to
+  its save." Now the notice shows and signing back in reconnects it, whichever arrives first.
+- LEAVES the list, line 9 (unit B): "The Surveyor's Build preview and the DM layer's re-derive do not yet say that you
+  were signed out from another device, or that your account is not active." Now both do, in the product's own words.
+- JOINS the list (unit A's row (b)): "13. With no sign-out at all, a page left open while another tab or device changes
+  the same town overwrites that change at its next commit, without a word. (The same before this lane.)"
+- JOINS the list (unit C's bound, read from the code, not executed): "14. If, after the sign-out notice shows, this
+  page's own sign-out never completes, the page keeps the notice and a renewal of your account does not take it away;
+  signing out or reloading the page ends it."
+Lines 1 to 6, 8 and 10 to 12 stand as ENGINE-CURE 15 wrote them; line 3 still holds for the order measured in unit C
+(the store's listener and the sign-in library, not a real browser).
+
+## ENGINE-CURE 16: FOR THE OWNER
+UNIT A, in a person's words: in its section above ("For the owner, unit A in a person's words"). The question still open
+with him is unchanged and nothing is built on it.
+WHAT A PERSON MEETS DIFFERENTLY AFTER UNITS B AND C, old beside new:
+| Where | Old | New |
+|---|---|---|
+| The Surveyor's Build tab, "Forge and compare", in a build that forges through the service, the account not active | "Generation failed. The config could not be built." | "The forge needs an active account, so no settlement was made." (the forge's existing sentence) |
+| The same, signed in on another device meanwhile | "Generation failed. The config could not be built." | the sign-out notice ("Signed out because your account signed in on another device. ...") and nothing printed under the button |
+| A campaign week's newcomer re-derived through the service (reached only behind the Realm's closed door) | nothing said; nobody added | the account not active: the re-roll's sentence is recorded ("The forge needs an active account, so the settlement is unchanged."); another device's sign-in: the sign-out notice; nobody added either way |
+| Signed out from another device at the moment the sign-in renews itself | signed out, no notice; signing back in did not reconnect the town to its save | the notice shows; signing back in reconnects it, as when no renewal comes |
+
+## ENGINE-CURE 16: FOR THE READER SEAT (every row this seat touched)
+| Row | Guarantee | Arms | Plant, with its red |
+|---|---|---|---|
+| unit A | (measured, nothing built; the owner's) | `tools/b3StaleCommit.measure.mjs` (a measure, not a test) | none |
+| unit B, re-derive | an inactive account said in the re-roll's sentence; a superseded session handed to the notice; any other failure as before; nothing written | `tests/store/rederiveRefusalSaid.test.js`, five arms (two red at 233ccd23e) | E-76, E-77, E-78, E-79 |
+| unit B, Build tab | an inactive account said in the forge's sentence; a superseded session handed to the notice; any other failure printed as before | `tests/components/surveyorBuildRefusalSaid.test.jsx`, five arms (two red at 233ccd23e) | E-80, E-81, E-82 |
+| unit C | what an evicted page shows and says holds whatever order a same-account renewal and the eviction's sign-out arrive in; nothing given back to anyone by it | `tests/ui/evictedSaveRenewalOrder.test.jsx`, five arms (four red at bdc2d3bff) | E-83, E-84; E-75 re-run reds nothing |
+TESTS WHOSE TEXT THIS SEAT EDITED: none that existed before it; three test files ADDED. Source changed:
+`src/store/settlementRederiveAction.js`, `src/store/editSlice.js`, `src/components/surveyor/ConstructionPanel.jsx`,
+`src/store/authSlice.js`. No golden moved; no file under `supabase/`; `src/lib/auth.js` untouched; no stored key added.
+
+## ENGINE-CURE 16: CLOSE. `ENGINE-CURE 16 BUILT` (units A, B and C; the commit that carries this line)
+### Resume plan, for a successor starting alone
+1. A reader reads this lane: units B and C's arms and plants above; the readers' own plants (both earlier readers'
+   R5/S5 second halves, their forms by message); and the meeting with the sign-in lane's change to `src/lib/auth.js`
+   (merge both tips in a scratch worktree; run this lane's eviction arms, `evictedSaveRenewalOrder` among them, and
+   that lane's wrapper arms by name). Unit C rests on the order the sign-in library delivers events in; a change to
+   the wrapper's hand-off (the profile read before an event with a session) is exactly what that meeting reads.
+2. The owner's question of unit 1 stays open; unit A's rows are his to read. Nothing is built on it until his word.
+3. Named, not built: the Realm page mounts no refusal notice, so when the Realm door opens the re-derive's recorded
+   sentence shows only where a notice is mounted (that door's debt).
