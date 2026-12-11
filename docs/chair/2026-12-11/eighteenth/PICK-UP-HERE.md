@@ -42,6 +42,7 @@ pick-up file says.
 | LOOK CHECK 1 (reader) | `lane/dossier-look-check-2026-12-11` (new, from `lane/dossier-look-f2-2026-12-05`) | a4d91908b3 | `prompts/START-LOOK-CHECK-1.txt` | `LOOK CHECK 1 READ <sha>` or `LOOK CHECK 1 STOP <question>` |
 | LOOK PICTURES 1 (takes pictures, changes no source) | `lane/dossier-look-check-2026-12-11` | 40760d090d | `prompts/START-LOOK-PICTURES-1.txt` | `LOOK PICTURES 1 TAKEN <sha>` or `LOOK PICTURES 1 STOP <where>` |
 | LOOK MERGE 1 (builder) | `lane/dossier-look-f2-2026-12-05` | a4d91908b3 | `prompts/START-LOOK-MERGE-1.txt` | `LOOK MERGE 1 BUILT <sha>` or `LOOK MERGE 1 STOP <unit>` |
+| LOOK MERGE 2 (builder), successor of 1 | `lane/dossier-look-f2-2026-12-05` | 3c5330b5b8 | `prompts/START-LOOK-MERGE-2.txt` | `LOOK MERGE 2 BUILT <sha>` or `LOOK MERGE 2 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -101,6 +102,19 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
 - LOOK PICTURES 1 `TAKEN 88aee5eca3`: the owner's four open choices drawn side by side (E-11 points 6 to 8), SENT TO
   THE OWNER with the chair's pick on each and with Economics' changed word lines old beside new; NOTHING IS BUILT ON
   THE RATING'S MEASURE UNTIL HE PICKS; the seat has closed and `lane/dossier-look-check-2026-12-11` has no writer.
+- SITE-PAGE CREATE O STOPPED ON THE TYPING MEASURE AND WAS RULED TO BUILD (E-12 points 2 and 3): the line is read on
+  the production build and the main thread's clock, against today's own case; the built case is measured again before
+  its picture.
+- A CONTROL STANDS IN THE PAPER'S FADE on the short mail pages (SITE-GROUND 15 STOP 3b, E-12 points 4 to 6). RULED: no
+  line and no control stands in a fade (by the box never negative, as rendered never under 12 px); the chair's earlier
+  24 is withdrawn; the room under the last line is THE PAPER'S on every family, declared in the ground's files only;
+  the sign-in lane declares none (its P8 is a measure only); cured in one design with the band. FOR THE OWNER, his to
+  strike: those short pages may begin to scroll at heights where they just fit today; Verify's foot before beside
+  after is owed to him.
+- LOOK MERGE 1 CLOSED (E-12 point 7): THE LIST FOR ONE SIGNING is whole on the look's lane (202 rows, every one traced
+  to its cause in the join; its tool ends EQUAL). THE OWNER SIGNS IT ONCE, AT THE FINAL TREE (E-12 point 8). LOOK
+  MERGE 2 SEATED at 14:38:09 UTC on 2026-12-11, session_01FE9mEwUCVUcMgoKjT6Nsdu, for Economics' twin, its pictures
+  and the switch's measure (E-12 point 9).
 
 ## The owed work, carried line by line from T-68 point 5
 

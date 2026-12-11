@@ -1,0 +1,50 @@
+LOOK MERGE 2: the start file (a builder of the eighteenth chair; written 14:37 UTC on 2026-12-11)
+
+You are LOOK MERGE 2, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of LOOK MERGE 1 on `lane/dossier-look-f2-2026-12-05` (expected
+tip 3c5330b5b8a6b95f94f9dfb873f0bfab8e91d870; read it by name before anything and STOP if it differs). You are the
+lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record whole: it binds
+you.
+
+WHERE THE LANE STANDS. The dossier's look stands on the fourth join (the merge 3e31e78dc8). The join's new box is
+named and stands. THE LIST FOR ONE SIGNING is
+`docs/chair/2026-12-04/fifteenth/dossier-look/SIGNING-LIST-AFTER-THE-JOIN.md` with its tool `signing-red-set.mjs`
+beside it: 202 red rows, 202 list rows, EQUAL. Two stored records stay red until the owner signs that list at the
+final tree: neither is edited, re-taken or skipped by you.
+
+YOUR ONE UNIT IS UNIT 5 OF `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-MERGE-1.txt` on the chair's record:
+ECONOMICS' TWIN MIRRORS THE LIVE TAB AGAIN, word for word, with its guarantee (i) to (v), its plants and its re-mint
+in a commit of its own. YOUR PLAN is on your lane: `docs/chair/2026-12-04/fifteenth/dossier-look/STATE.md`, its first
+section "LOOK MERGE 1": unit 2's table of the red set, and the "RESUME PLAN", steps 1 to 6. Read whole, before you
+change anything, the twin, its view and its guard, as the plan's step 2 names them.
+
+ADDED BY THE CHAIR.
+(a) THE TOOL'S VERDICT AT EVERY COMMIT. `signing-red-set.mjs` ends EQUAL before your first commit and after each. Unit
+   5 edits no live tab and routes nothing, so the list should not move: a NOT EQUAL is a STOP with the rows, to the
+   chair at once.
+(b) THE PICTURES, after the re-mint, pushed ALONE, the sha to the chair at once: the one re-minted players' page,
+   before the re-mint beside after, at 1440 and at 390, the same town, each LOOKED AT by you first; a README in a
+   person's words saying which tree each pane is of, that both panes are a SAMPLE PAGE and not a live tab, and under
+   the pair one line saying what changed; no side of a picture over 8,000 pixels (cut a tall one into parts at full
+   size, never scaled).
+(c) NOT YOURS: the switch (no live tab's file is edited by you); the rating's measure and the accents (the chair's
+   entry E-11, point 7: nothing is built on the measure until the owner picks); the join's own red in the readers'
+   fact layers, which is named in STATE and not cured here.
+(d) LAST, AND ONLY IF YOUR CONTEXT CARRIES IT WHOLE AFTER THE PICTURES: A MEASURE, NOTHING BUILT, one table to the
+   chair and into STATE: WHAT THE SWITCH OF ECONOMICS WOULD MOVE. The files the switch would edit and what imports
+   them (a search); the tests that read the live Economics tab by its structure (a search, each by name); the rows of
+   the two stored records that would move, read by running the twin through each record's own code in scratch (how
+   many of the 1,386 cells, which counter rows); and the words that would change on the live tab, old beside new, as
+   STATE's lists hold them. The switch itself is another seat's, briefed from your table.
+
+STATE current at every push, in a new first section "LOOK MERGE 2" whose first line says `git rev-parse HEAD` at
+seating: the arms red at the base and green at the tip, each plant red with the shas equal after, the gates by name,
+the reader's table, the tool's verdict, FOR THE OWNER a line a person can read for each thing that changes on a page.
+CLOSE: `LOOK MERGE 2 BUILT <sha>` or `LOOK MERGE 2 STOP <where>` with a RESUME PLAN a successor can start from alone.
+
+YOUR CONTEXT LINE: 160,000 by your own estimate; a commit is not started that cannot be pushed whole. YOUR MESSAGES,
+each at most 300 words: the cure's sha with the arms' table and the tool's verdict; the re-mint's sha; the pictures'
+sha at once; the switch's measure if you ran it; the close. A STOP at once. Before each new step and before your
+close, fetch the chair's record and read the chair's entries newer than your seating that name your seat (COMMON point
+12).

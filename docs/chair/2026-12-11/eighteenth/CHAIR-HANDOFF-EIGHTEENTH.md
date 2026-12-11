@@ -467,3 +467,74 @@ The pick-up file beside this one is kept current; this file is the record of rul
     name line, the reset page's deck), from the lane's STATE. Each was said with its tree: the look's on its own lane
     and on sample pages only; the sign-in's on its own lane only; neither on the release line. His veto stands on
     each; no lane waits for it.
+- **E-12 THREE SEATS STOP FOR A RULING IN ONE QUARTER HOUR: THE TYPING MEASURE IS READ ON ONE CLOCK AND PASSES; A
+  CONTROL STANDS IN THE PAPER'S FADE ON THE SHORT MAIL PAGES AND THE PAPER'S LANE CURES IT WITH THE BAND; THE LOOK'S
+  LIST FOR ONE SIGNING IS WHOLE AND ITS BUILDER'S SUCCESSOR IS SEATED (written 14:39 UTC on 2026-12-11).**
+  - 1. THE RECORD'S ELEVENTH PUSH landed at 14:36:58 UTC on 2026-12-11 (11458d0e9b to 9d91bd250c, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-11, and SITE-PAGE SIGNIN 13's start
+    file is on the remote.
+  - 2. SITE-PAGE CREATE O `STOP (O, point (11)'s measure)` (its word read at 14:32 UTC; the tip read by name,
+    4b3ffa8a45, equal). ITS TABLE, the key "a" typed at 1440, ten runs after a warm-up, medians in ms, three states:
+    S0 today from rest (the folds opened by the text, the groups shut); S1 the two panels opened by hand, the groups
+    shut; O the two panels opened by hand and every group open (268 groups, 874 rows). On the main thread's clock, key
+    to the end of the paint's task: the dev server 80.3, 65.8, 99.1; the production build 43.4, 19.3, 51.5. On the
+    browser's event timing: dev 192, 208, 244; production 160, 136, 180. The seat stopped because two readings of the
+    line fail (event timing is over 100 ms in every state; O is over twice S1 on production).
+  - 3. RULED, sent at 14:33 UTC: IT PASSES, BUILD. The line is read on the PRODUCTION build (what a visitor runs) and
+    on the MAIN THREAD'S clock; event timing in the seat's headless software compositor carries a constant of about
+    120 ms that is the machine's and is equal shut and open, so it is recorded and not judged. "Shut as today" is S0,
+    the same act, as point (11) words it: open 51.5 against 43.4, about a fifth more, far under 100 ms. S1 is
+    recorded, not hidden: with the panels already open a key costs about 32 ms more with every group open than with
+    every group shut. THE LINE FOR WHAT IS BUILT: after the cure and before the picture, the case commit 4 itself
+    makes (from rest, the first letter of the widest match, every matching group opening as the panels mount) is
+    measured the same way; over 100 ms is a STOP with the table. WHY THE SEAT WAS RIGHT TO STOP: the chair's line
+    named neither the clock nor the build; a brief that sets a line names both from now on.
+  - 4. SITE-GROUND 15 `STOP 3b` (its words read at 14:32 UTC; the lane's tip read by name, 07ecafba79, its STATE
+    holding the table). THE FLOOR OF E-10 POINT 5 (2), MEASURED FIRST AS RULED, IS RED: the 13 pages at four windows,
+    the clear paper above the first line and under the last line or control, read as rendered (the paper alone, a
+    pixel clear at nearly full opacity, the worst column) and by the box (the fades' own depths). As rendered 27 of 52
+    rows are under 24 px. THE REAL FAULTS: under the last control there is NO clear paper on Verify and Confirmed at
+    the three desk windows, and on the whole sign-in family at 1440 by 1400: the last control stands inside the foot's
+    fade; by the box New password's foot at 1440 by 900 and First hundred's at 1440 by 1400 stand inside it too. NOT
+    FAULTS: every phone row (20 to 34 above as rendered, the long pages included); the sign-in family's head (17 as
+    rendered, 1 by the box); the reading pages at the desk (58 to 73 above, 92 to 119 below). The measure was taken
+    with an earlier seat's scratch rooms under the last line (47 px on the sign-in family, 16 px on First hundred),
+    which no lane has declared.
+  - 5. RULED, sent between 14:34 and 14:37 UTC: THE FOOT IS A FAULT, IT IS THE PAPER'S, AND IT IS CURED IN ONE DESIGN
+    WITH THE BAND, BEFORE ANYTHING ELSE. (a) THE GUARANTEE, replacing E-10 point 5 (2): on every washed page at every
+    window NO LINE AND NO CONTROL STANDS IN A FADE, read two ways that must both hold: by the box never negative; as
+    rendered never under 12 px of clear paper in the worst column. THE CHAIR'S 24 IS WITHDRAWN: it was set before the
+    measure, and the phone's long pages, which stay as they are (E-3), already stand at 20 to 34. (b) WHOSE IT IS: the
+    room between the last line or control and the paper's foot is the paper's own on every family, declared in the
+    ground's own files and nowhere else; the scratch rooms are retired and the measure is taken with none; the earlier
+    ruling that the sign-in lane declares that room is replaced, and that lane's P8 becomes a measure only (sent to
+    SITE-PAGE SIGNIN 13 at 14:38 UTC). A STOP if it cannot be held without editing a page lane's file. (c) THE FLOOR
+    IS A BOUND OF THE CENTRING: where the pairs and the floor cannot all hold, the floor wins and the pair's miss is
+    printed. (d) THE EARLIER GUARANTEE THAT NO PAGE BEGINS TO SCROLL gives way by exactly the floor: a page whose last
+    control stands in the fade today may grow by what the floor needs; the window heights where it then begins to
+    scroll are printed for the owner. (e) UNCHANGED: long pages to the pixel; the phone to the pixel; no jump, the
+    first painted frame final, no script; one block, vertically only; no stored figure moves. (f) FOR THE OWNER in the
+    one picture push: Verify's foot at 1440 by 900 without the cure beside built.
+  - 6. WHAT THIS SHOWS OF THE CHAIR'S OWN WORK: E-10's floor was a number written before any measure, and it was right
+    only in asking to be measured first. The measure found a fault no earlier seat had named in a person's words,
+    though the room under the last line had been carried as an open matter between two lanes since 2026-12-09.
+  - 7. LOOK MERGE 1 CLOSED, `STOP 5` (its words read at 14:32 UTC; the lane's tip read by name, 3c5330b5b8; the
+    session read idle with nothing unpushed). UNITS 1 TO 4 BUILT AND PUSHED: the merge 3e31e78dc8; the box named; THE
+    LIST FOR ONE SIGNING, `docs/chair/2026-12-04/fifteenth/dossier-look/SIGNING-LIST-AFTER-THE-JOIN.md` with its tool
+    `signing-red-set.mjs`: the device counter's 10 lines on 7 rows and the words hold's 192 of 1,386 cells, each by
+    name, old beside new, EVERY ROW TRACED TO ITS CAUSE IN THE JOIN, none unnamed; the tool reads the merged tree's
+    own run: 202 red rows, 202 list rows, EQUAL. The causes, a cell with two counted under each: the figures lane's
+    words and re-based shares, 7 lines and 108 cells; a repair's name changed, 12 cells; no church word outside the
+    six cultures, 24; a hidden house line withheld on a players' page, 6; a tie with a withheld end has no
+    description, 1 line and 27 cells; the Overview's lead tie loses its prose, 6; the defence card's gates line, 6;
+    the Realm's closed door, 2 lines and 18 cells. Neither record's file is edited. UNIT 5 NOT STARTED (it did not fit
+    the seat's context line); STATE's head carries its resume plan.
+  - 8. THE OWNER'S SIGNING OF THAT LIST IS ONE ACT AT THE FINAL TREE, with the other signings; until then both records
+    stay red on the look's lane and every commit there shows the tool's EQUAL. He was told so in the chat at about
+    14:39 UTC; nothing was asked of him.
+  - 9. LOOK MERGE 2 SEATED, session_01FE9mEwUCVUcMgoKjT6Nsdu, at 14:38:09 UTC on `lane/dossier-look-f2-2026-12-05`
+    from 3c5330b5b8 (`prompts/START-LOOK-MERGE-2.txt`; its text went whole in the seating message). Its one unit is
+    unit 5, Economics' twin mirroring the live tab again; then the re-minted players' page pictured before beside
+    after; then, if its context carries it, A MEASURE ONLY of what Economics' switch would move, from which the
+    switch's seat is briefed. FOUR LANES ARE ACTIVE: SITE-GROUND 15, SITE-PAGE CREATE O, SITE-PAGE SIGNIN 13, LOOK
+    MERGE 2.
