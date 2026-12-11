@@ -52,7 +52,7 @@ pick-up file says.
 | LOOK FACE CHECK 1 (reader) | `lane/dossier-look-face-check-2026-12-11` (new, from the houses' branch at its commit 2) | ee5e103f67 | `prompts/START-LOOK-FACE-CHECK-1.txt`, with the seating message's two newer words (E-24 point 6) | `LOOK FACE CHECK 1 READ <sha>` or `LOOK FACE CHECK 1 STOP <where>` |
 | LOOK LEDGER 1 (builder), successor of LOOK MERGE 2 | `lane/dossier-look-f2-2026-12-05` | ae084c194c | `prompts/START-LOOK-LEDGER-1.txt`, with the seating message's four additions (E-24 point 7) | `LOOK LEDGER 1 BUILT <sha>` or `LOOK LEDGER 1 STOP <where>` |
 | LOOK HOUSES PICTURES 1 (pictures in the app; commits no source), BRIEFED, NOT SEATED | `lane/dossier-look-houses-pictures-2026-12-11` (new, from the houses' branch once Services' twin is built) | to be read by name at seating | `prompts/START-LOOK-HOUSES-PICTURES-1.txt` | `LOOK HOUSES PICTURES 1 TAKEN <sha>` or `LOOK HOUSES PICTURES 1 STOP <where>` |
-| LOOK FRAME 1 (builder), BRIEFED, NOT SEATED; takes the next free lane | `lane/dossier-look-frame-2026-12-11` (new, from the look's lane at its tip read by name at seating) | to be read by name at seating | `prompts/START-LOOK-FRAME-1.txt` | `LOOK FRAME 1 BUILT <sha>` or `LOOK FRAME 1 STOP <where>` |
+| LOOK FRAME 1 (builder) | `lane/dossier-look-frame-2026-12-11` (new, cut from the look's lane at its tip) | 74692b4e98 | `prompts/START-LOOK-FRAME-1.txt`, with the seating message's five additions (E-33 point 5) | `LOOK FRAME 1 BUILT <sha>` or `LOOK FRAME 1 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -278,6 +278,15 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   reached while purchases are shut are changed at the call site and armed at the component; the walker's own recorded
   output, which grew the citation walker's red set from 26 rows to 78, leaves the tree. The seat's order: those three,
   its two pictures, then its two measures if its line allows.
+- LOOK LEDGER 1 CLOSED `BUILT 74692b4e98` WITH RESOURCES' TWIN GREEN (90905bb6f9); LOOK FRAME 1 SEATED (E-33) at 17:32
+  UTC on 2026-12-11, session_01FE9mEurPQvPp5Y7NGcWbVM, on the new branch `lane/dossier-look-frame-2026-12-11` cut from
+  the look's lane at 74692b4e98. RULED: the failed card's colour is a named value declared once in the ledger family's
+  own sheet and handed to the kit by name, armed, the swatchbook untouched; a family keeps ONE set of frozen towns,
+  and their tool's trim drops a field only when every tab the family mints from them prints the same without it, the
+  re-take of E-30 point 4 and this change being one unit. The look lane has NO WRITER until LOOK LEDGER 2 is seated
+  (the towns' unit, the named colour, Resources' four pages, its two pictures). ACCEPTED: the houses' wrapper and gap
+  (d066a932ab), Services' measure, the sign-in lane's two pictures (sent to the owner at 17:27 UTC) and its measure of
+  the mail pages' room.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -342,6 +351,10 @@ pass by eye too.
    the tree on the lane; if they are still there at the join, the joiner removes them and reads the red set back at
    the base's rows. Also there: a prop for signing in handed to a part of the landing that takes none
    (`HomeLanding.jsx`, dead; E-32 point 4).
+9. The live Resources tab writes one colour inside a compound border value (`ResourcesTab.jsx:83`, the failed card's
+   left edge), so it stands outside the swatchbook and outside the reach of the lint that sends a colour through it
+   (E-33 point 2). No look seat edits the swatchbook; the tab's switch retires that card. If the card still stands at
+   the final tree, the joiner names it for the colour's own follow-up and cures nothing.
 
 ## The owner: what is with him now
 

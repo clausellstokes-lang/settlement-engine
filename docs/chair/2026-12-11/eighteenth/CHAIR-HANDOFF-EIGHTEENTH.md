@@ -1587,3 +1587,83 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 6. THE ORDER FOR SIGNIN 15 after the unit it is in: point 2; point 3; point 5; its two pictures if they are not
     yet pushed; then P8 and P9, which are measures, if its line allows, else they are its successor's. The seat reads
     this when it fetches the record before its next unit; no message is sent.
+
+- **E-33 LOOK LEDGER 1 IS CLOSED WITH RESOURCES' TWIN BUILT; THE FAILED CARD'S COLOUR IS A NAMED VALUE OF THE FAMILY'S
+  OWN SHEET; ONE SET OF FROZEN TOWNS A FAMILY; LOOK FRAME 1 IS SEATED; SERVICES' MEASURE AND THE SIGN-IN PICTURES
+  ACCEPTED (written 17:35 UTC on 2026-12-11).**
+  - 1. LOOK LEDGER 1 CLOSED `LOOK LEDGER 1 BUILT` at its context line (its word of 17:27 UTC). The look's lane stands
+    at 74692b4e98, read by name at 17:28 UTC with the seat read idle and nothing unpushed. BUILT: unit 1, the switch's
+    price (fb1022c25b, E-28); unit 2's measure (f841b5e300), its guard red (75c1780c34) and RESOURCES' PROVING TWIN
+    green beside its live tab (90905bb6f9): `src/components/organic/proving/ResourcesLedger.jsx` with
+    `resourcesView.js`, routed by nothing; its guard `tests/ui/resourcesLedgerProves.test.jsx`, 11 of 11, a plant reds
+    each arm; (P1) and (P2) met with five hand-built cases; no census row was needed; the signing tool ends EQUAL at
+    202 and 202; the lane's walkers are red in the same five files and ten tests as at its base. ACCEPTED on the
+    seat's proofs and on my reading of its view module. NOT STARTED, at its line: Resources' four sample pages and its
+    two pictures.
+  - 2. RULED, THE FAILED CARD'S COLOUR. The live Resources tab draws the card of a food that failed with a left edge
+    whose colour is written inside a compound border value (`ResourcesTab.jsx:83`), so it stands outside the
+    swatchbook. The twin hands the kit each card's colour through the swatchbook and hands the failed card none: under
+    the accent that keeps today's edges it would draw no edge where the live tab draws one, which is (P1) unmet in one
+    cell (under the accent the look stands in today, pending the owner's choice, nothing differs). The seat asked: one
+    swatch line, or leave it. NEITHER. THE COLOUR IS DECLARED ONCE, AS A NAMED VALUE IN THE LEDGER FAMILY'S OWN SHEET,
+    AND THE TWIN HANDS THE KIT THAT NAME, as the kit already takes its keyed colour by a name. An arm of the twin's
+    guard reads the sheet's declaration and holds it equal to the live card's value, with its plant. The swatchbook
+    (`src/design/tokens.js`) is not edited: every lane shares it and it is in the first paint, whose sizes are the
+    owner's to sign. It is the form E-29 point 2 gave the criminal services' band. Named for the joiner (the pick-up's
+    list, item 9).
+  - 3. RULED, ONE SET OF FROZEN TOWNS A FAMILY. The ledger's sample pages render the twin from two frozen towns, each
+    trimmed by its tool (`tests/design/organicLedgerTowns.test.jsx`) to the fields that the live Economics tab and its
+    twin read. LOOK LEDGER 1 measured Resources' twin on them against a fresh birth of the same seed: the city's two
+    states print the same; the thorp's do not (its players' state holds no resource record at all), so Resources'
+    pages cannot be minted from the towns as they stand. The seat proposed folding the cure into E-30 point 4's
+    re-take, or separate towns for Resources. RULED: THE FAMILY KEEPS ONE SET OF TOWNS, AND THE TOOL'S TRIM DROPS A
+    FIELD ONLY WHEN EVERY TAB THE FAMILY MINTS FROM THEM, THE LIVE TAB AND ITS TWIN EACH, PRINTS THE SAME WITHOUT IT:
+    today Economics and Resources; a later tab of the family adds itself to the tool's list in the commit that adds
+    its pages. One town across a family's tabs, so that a person who reads two tabs' pages reads one town; the houses'
+    family already keeps towns of its own under its own tool. E-30 point 4's re-take and this change are ONE unit,
+    measured first: its proofs are E-30 point 4's, and with them LOOK LEDGER 1's comparison shown back EQUAL for both
+    towns in both states. The tool's size bound for a record stands as written: a record that crosses it is a STOP
+    with the figure, not a raised bound.
+  - 4. WHAT THE LOOK LANE'S NEXT SEAT TAKES, IN ORDER (LOOK LEDGER 2; its brief is written next, and it is seated at
+    the next free lane of the look): (a) the towns' unit of point 3; (b) the named colour of point 2; (c) Resources'
+    four sample pages, minted from the towns so taken, with the proof that no page already minted moves a byte beyond
+    the two that E-30 point 4 mints again; (d) its own two pictures, looked at and not pushed. Step 6 of the close's
+    resume plan ("the switch's ground") is taken by no seat: E-30 point 1 withdrew it. THE OWNER'S SET OF THE LEDGER'S
+    PICTURES (Economics and Resources in the app, E-29 point 4) is owed after the houses' set, by the method that seat
+    records.
+  - 5. LOOK FRAME 1 IS SEATED (17:32 UTC on 2026-12-11; session_01FE9mEurPQvPp5Y7NGcWbVM) on the lane LOOK LEDGER 1
+    freed: the new branch `lane/dossier-look-frame-2026-12-11`, cut from the look's lane at its tip 74692b4e98, as
+    E-31 ordered; the tip is the close and is green. Its seating message adds five things to its start file: the cut,
+    and that the tree holds two twins; that the close's resume plan is the lane's successor's and its step 6 is
+    withdrawn; that the reds at its base are named and cured by no one; that the pattern's conditions are read from
+    the record before its guard is written; its line. FOUR LANES ARE ACTIVE: SITE-PAGE SIGNIN 15, LOOK FACE CHECK 1,
+    LOOK HOUSES 2, LOOK FRAME 1.
+  - 6. LOOK HOUSES 2. Unit 0c is pushed (d066a932ab) and is E-28 point 5 as ruled: each name of a Backs line or a
+    Services line sits in a wrapper of the twin's own and the gap stands on the wrapper; an arm holds that every
+    direct child of a line's names is such a wrapper, a bare link planted in a Backs line reds it, and the four
+    Institutions pages are minted again. Read by me in its diff. SERVICES' MEASURE (its word of 17:19 UTC) IS
+    ACCEPTED. The live tab prints the "?" mark, the custom content word, the ordinary-times line, the search (its
+    field, its clear, its list of hits, its line for none), the not-available line, the catalog's desk line, and the
+    categories as folds; a row prints its name, the mark of an addition, its status word, its description, the
+    provider's live link, the needs line, the impaired house's desk line and the freshness note. In the seat's own
+    figures: the city's owner page, 121 rows in 11 categories (6 criminal); its players' page, 114 in 10; the thorp's,
+    5 and 4. The security census of house descriptions needs ONE row more, made as E-21 point 5 rules. ONE pending
+    line (the folds' glyphs). No shared file needs changing, and no players' page of the twin prints more than the
+    live one (the fixture towns in three states, the 60 births, four hand-built kinds). Its order stands as E-29 point
+    3 gave it.
+  - 7. SITE-PAGE SIGNIN 15 (the lane's tip 93bfa95353, read by name at 17:28 UTC). ITS TWO PICTURES (491ccd57eb) are
+    looked at by me, cut by cut, and were SENT TO THE OWNER at 17:27 UTC: the Guide's "Create a free account" at a
+    desk, today (the pop-up in create account over the landing) beside built (the same pop-up over the Guide, the
+    Guide's address kept); the Library's "Sign in" on a phone, today beside built (the pop-up over the Library, the
+    Library lit in the foot's bar). Sound, as their README says. P8, THE MAIL PAGES' ROOM, IS MEASURED AND NOTHING IS
+    BUILT (the lane's `tools/mailRoom.mjs`, its reading `signin15/mailRoom-p8.json`, in its STATE): on the three pages
+    a person reaches from a mail (set a new password, verify email, email confirmed) the room under the last line or
+    control, against the sheet's own box, is 65, 64 and 64 px at 1440 by 900 and 49, 48 and 48 px at 390 by 844; the
+    room above is 1 px at the desk and 13 px on the phone on all three; all six scroll. The room below is the site
+    grammar's own sheet padding (`src/styles/siteGrammar.css`: 64 px at a desk, 48 px on a phone); no file of the
+    sign-in lane declares one. Recorded for the ground's join; nothing is ruled on it here.
+  - 8. THE QUEUE, by the count of E-31 point 4 (the look on three lanes of four). The look's next free lane: LOOK
+    LEDGER 2. When LOOK HOUSES 2 closes: LOOK HOUSES PICTURES 1 first, so that the owner sees a rebuilt tab in the app
+    before more tabs are built on rulings he has not seen drawn; then the houses' next tab. The other lane, when
+    SITE-PAGE SIGNIN 15 closes: CREATE SEARCH CHECK 1, then SITE-PAGE CREATE Q, as E-31 ordered; the sign-in lane's
+    reader and ENGINE-CURE 16 after them, unless a close changes the order.
