@@ -364,3 +364,49 @@ The pick-up file beside this one is kept current; this file is the record of rul
     exactly as today. FOR THE OWNER TO STRIKE, since a person sees it. (B) The scratch config, as point 3. (C) A group
     that returns after the text is cleared returns with its state from before the text, even where today it would come
     back shut for having been unmounted: the guarantee's point (9) held.
+- **E-10 THE LOOK STANDS ON THE FOURTH JOIN AND THE BOX IS NAMED; SITE-GROUND 15 STOPS ON AN OLD CLAIM OF THE WASH
+  THAT IS RED, AND THE CHAIR RULES THAT IT GIVES WAY TO THE CENTRING, WITH A FLOOR (written 14:16 UTC on
+  2026-12-11).**
+  - 1. THE RECORD'S NINTH PUSH landed at 14:15:56 UTC on 2026-12-11 (9942968d4b to bf7441f812, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-9.
+  - 2. LOOK MERGE 1, THE MERGE PUSHED (its word read at 14:12 UTC; the lane's tip read by name: 2830df3815, its STATE
+    over the merge commit 3e31e78dc8, whose parents are a4d91908b3 and cdd43784ba; the hook's three gates passed). The
+    measure did not refute its start file: two files, three hunks, each a list both sides added to, both sides kept
+    whole, the reasons' list parsing, no plant renumbered. THE LANE'S 17 FILES BY NAME ON THE MERGED TREE: 12 green
+    and 5 red, 11 red tests, equal to the reader's table title by title and reason by reason (the twin's words guard,
+    7; the words hold, 1, on 192 of 1,386 cells; the device counter, 1; the samples' drift guard, 1; one case of the
+    layers' walker that is the join's own red and stands).
+  - 3. THE BOX NAMED (its word read at 14:13 UTC), under E-5 point 3: NO ELEMENT IS NEW. On the four pages the
+    counter's "new box" is a section's own head row, which the counter had read as a pill and now reads as a box,
+    because the figures lane's words appended to that head make it longer than the counter's own line between the two
+    kinds. So a box more and a pill fewer on each page. The city's players' Economics page also gains a pill net: two
+    more share labels stand inside their bars, the figures lane having set that page's shares on the rows it lists. IT
+    STANDS by the ruling's point (ii): it is the figures lane's words as that lane drew them. It goes into the one
+    list for the owner's signing; no record is re-taken.
+  - 4. SITE-GROUND 15 `STOP 3` (its word read at 14:14 UTC). ITS PREDECESSOR'S FIGURES MEASURED AGAIN: equal within a
+    tenth of a pixel. STEP 2 PUSHED, 782a93bf8 (E-3 point 5 (A)): the centring's four rules confined to a main region
+    whose only child is the sheet; the second case red at the base and green built; the plant red and the sha
+    restored; the box proof on the 13 pages at four windows, 52 rows, nothing moved, the paper equal on every row. Of
+    the product's own browser list only one browser's older versions do not know the confinement's selector; they
+    never read the centring either, and draw the page as before it, whole. STEP 3, THE READ THE CHAIR ORDERED FIRST
+    (E-3 point 5 (B)): THE FIRST CASE'S CLAIM ITSELF IS RED, at the tip and at the base alike. On the long legal page
+    made short, at 1440 x 900: the clear paper under the last line is 80 px on the long page and 29 px on the short
+    one; above the first line it is 48 px on both. The centring sets a short page's foot by the middle lines of the
+    paper's two fades, and the lower fade is the deeper (191 px against 121), so a short page has 51 px less clear
+    paper under its last line. The claim had stood red and unseen behind its own presence check since the centring's
+    commit.
+  - 5. RULED, sent between 14:14 and 14:16 UTC: THE CLAIM GIVES WAY TO THE CENTRING'S SEEN-EDGE GUARANTEE, IN NEW
+    WORDS, AND THE BAND'S CURE GOES ON AFTER ONE MEASURE. WHY: "a short page keeps a long page's room" was written
+    before the centring; the centring was ruled later and shown to the owner, and it is his law (the words centred in
+    the paper, as much of the painting shown as possible); to keep 80 px under a short page would take the words off
+    the middle or add paper above them. THE CLAIM'S NEW WORDS: on a page shorter than its window the paper ends with
+    its content: (1) the words stand midway between the paper's two seen edges, each taken at the middle of its fade;
+    (2) NO LINE AND NO CONTROL STANDS IN A FADE: clear paper above the first line and under the last line or control,
+    never less than 24 px, on each of the 13 pages at every window of the box proof; (3) a long page is unchanged. THE
+    FLOOR IS MEASURED FIRST: if any page has less than 24 px, the seat STOPS and the foot is a fault that comes before
+    the band. THE RE-CAST, once, after the band's cure: the case asserts (1) to (3); its presence check asks what it
+    asked; a reader's-table row with the claim old beside new, the figures, a plant for (1) and for (2). FOR THE
+    OWNER, his to strike, with a pane in the lane's one picture push that shows a short page's foot beside a long
+    page's: less clear paper stands under a short page's last line than under a long page's.
+  - 6. WHY THIS WAS FOUND NOW: E-3 point 5 (B) ordered the claim read before its presence check was re-cast. Had the
+    check been re-cast first, a red claim would have been made to look green.

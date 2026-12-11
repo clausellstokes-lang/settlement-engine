@@ -84,6 +84,12 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
 - SITE-PAGE CREATE N CLOSED `BUILT 89571cab1` (the lane's tip 4b3ffa8a45): the field held in view is built; commit 4,
   a group that holds a match opens, is briefed for SITE-PAGE CREATE O and waits for a free lane (E-9). HIS TO STRIKE
   when it is built: Expand All and Collapse All under a text are forgotten with the text (E-9 point 4 (A)).
+- THE LOOK STANDS ON THE FOURTH JOIN: LOOK MERGE 1 pushed the merge (3e31e78dc8; the lane at 2830df3815), its red set
+  equal to the reader's; the box is named and stands (E-10 points 2 and 3); the one signing list and the twin's
+  re-mirror follow. SITE-GROUND 15 pushed its step 2 (782a93bf8) and STOPPED on the wash's old claim, red since the
+  centring; RULED: it gives way to the centring in new words with a floor of 24 px of clear paper, measured first;
+  then the band's cure (E-10 points 4 and 5). HIS TO STRIKE with the lane's pictures: a short page has less clear
+  paper under its last line than a long page.
 
 ## The owed work, carried line by line from T-68 point 5
 
