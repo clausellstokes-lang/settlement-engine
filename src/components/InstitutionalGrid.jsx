@@ -276,7 +276,7 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
   );
 }
 
-function CategorySection({ category, institutions, tier, toggles, onToggle, isEnabled, _onCategoryToggle, forceCollapsed, _isManualTier, _tierInstitutionNames }) {
+function CategorySection({ category, institutions, tier, toggles, onToggle, isEnabled, _onCategoryToggle, forceCollapsed, _isManualTier, _tierInstitutionNames, hidden = false, searching = false, handOpen, onHand }) {
   const [collapsed, setCollapsed] = useState(true);
   // A header click AFTER "Collapse All" must still be able to open its own
   // section — otherwise every header is a dead control until "Expand All" is
@@ -298,8 +298,13 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
   }, [forceCollapsed]);
   const handleHeaderToggle = () => { setLocalOverride(true); setCollapsed(c => !c); };
   // Once the user has toggled this section post-Collapse-All, their local
-  // choice governs; otherwise the global bulk collapse does.
-  const isCollapsed = localOverride ? collapsed : (forceCollapsed || collapsed);
+  // choice governs; otherwise the global bulk collapse does. SITE-PAGE CREATE O, commit 4: while a text stands the
+  // section holds a match and stands open unless a person's hand shut it while the text stands (the grid keeps those
+  // choices); its own state above is left as it stood before the text, and a section the text hides stays mounted,
+  // drawing nothing, so it keeps that state for when the text empties.
+  const isCollapsed = searching ? !(handOpen ?? true) : (localOverride ? collapsed : (forceCollapsed || collapsed));
+  const onHeader = searching ? () => onHand(isCollapsed) : handleHeaderToggle;
+  if (hidden) return null;
   const catColor = CAT_COLORS[category] || muted;
   const forceCount = Object.entries(toggles).filter(([k, v]) => k.startsWith(`${tier}::${category}::`) && v.require).length;
   const excludeCount = Object.entries(toggles).filter(([k, v]) => k.startsWith(`${tier}::${category}::`) && v.forceExclude).length;
@@ -316,7 +321,7 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
       <Button
         variant="secondary"
         fullWidth
-        onClick={handleHeaderToggle}
+        onClick={onHeader}
         style={{
           display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: 8,
           padding: '7px 12px', minHeight: 0,
@@ -408,6 +413,11 @@ export default function InstitutionalGrid({ query = '' } = {}) {
   const search = query;
   const [filterMode, setFilterMode] = useState('all'); // all | forced | excluded
   const [allCollapsed, setAllCollapsed] = useState(false);
+  // SITE-PAGE CREATE O, commit 4: a person's hand while a text stands (a press, Expand All, Collapse All on the
+  // categories then shown), by category; forgotten when the text empties.
+  const [handOpen, setHandOpen] = useState({});
+  const [searching, setSearching] = useState(!!search);
+  if (searching !== !!search) { setSearching(!!search); setHandOpen({}); }
 
   const categories = useMemo(() => Object.keys(catalog || {}), [catalog]);
 
@@ -420,6 +430,11 @@ export default function InstitutionalGrid({ query = '' } = {}) {
     // correct. Future: extract just the magic-relevant fields if this
     // becomes a perf concern.
   }, [catalog, search, filterMode, toggles, tier, config]);
+  // The categories drawn with no text (commit 4): while a text stands those it hides stay mounted, drawing nothing.
+  const restCatalog = useMemo(() => (search
+    ? institutionsMatching(filterCatalogForMagic(catalog || {}, config), '', filterMode, toggles, tier)
+    : filteredCatalog), [catalog, search, filterMode, toggles, tier, config, filteredCatalog]);
+  const handAll = (open) => setHandOpen((h) => ({ ...h, ...Object.fromEntries(Object.keys(filteredCatalog).map((k) => [k, open])) }));
 
   const forcedTotal = useMemo(() =>
     Object.values(toggles).filter(v => v.require).length,
@@ -441,8 +456,8 @@ export default function InstitutionalGrid({ query = '' } = {}) {
         onForceAll={onBulkForce}
         onReset={onBulkAllow}
         onExcludeAll={onBulkExclude}
-        onExpandAll={() => setAllCollapsed(false)}
-        onCollapseAll={() => setAllCollapsed(true)}
+        onExpandAll={() => (search ? handAll(true) : setAllCollapsed(false))}
+        onCollapseAll={() => (search ? handAll(false) : setAllCollapsed(true))}
         forcedCount={forcedTotal}
         excludedCount={excludedTotal}
         filterMode={filterMode}
@@ -463,7 +478,9 @@ export default function InstitutionalGrid({ query = '' } = {}) {
 
       {/* Category sections */}
       <div style={{ borderTop: `1px solid ${border}` }}>
-      {Object.entries(filteredCatalog).sort(([a],[b])=>a.localeCompare(b)).map(([category, rawInsts]) => {
+      {Object.entries(restCatalog).sort(([a],[b])=>a.localeCompare(b)).map(([category, restInsts]) => {
+        const shown = !!filteredCatalog[category];
+        const rawInsts = shown ? filteredCatalog[category] : restInsts;
         // Merge in-tier (sorted first) and out-of-tier (sorted after) into one list
         const inTierEntries  = Object.entries(rawInsts)
           .filter(([name]) => !isManualTier || !tierInstitutionNames || tierInstitutionNames.has(name))
@@ -487,6 +504,10 @@ export default function InstitutionalGrid({ query = '' } = {}) {
             forceCollapsed={allCollapsed}
             isManualTier={isManualTier}
             tierInstitutionNames={tierInstitutionNames}
+            hidden={!shown}
+            searching={!!search}
+            handOpen={handOpen[category]}
+            onHand={(open) => setHandOpen((h) => ({ ...h, [category]: open }))}
           />
         );
       })}

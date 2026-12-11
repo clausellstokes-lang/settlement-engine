@@ -1874,11 +1874,99 @@ at once; nothing built. The measure is a scratch spec outside the repository (a 
 `/opt/pw-browsers/chromium`, traces off; the production case served from a scratch `vite build --mode e2e` output),
 not committed.
 
-### WAITING ON THE CHAIR'S RULING: which clock and which "shut" the line is read on. If it passes, the plan below runs.
-### THE DESIGN READ FOR COMMIT 4 (not built)
+THE CHAIR'S RULING (received 14:34 UTC, its record's entry E-12): IT PASSES. The line is read on the PRODUCTION build
+and the MAIN THREAD'S clock (rAF above); the dev server's and Event Timing's figures are recorded, not judged (Event
+Timing carries a constant of the machine's, equal shut and open). "Shut as today" is S0: open 51.5 ms against 43.4 ms,
+about a fifth more, far under 100 ms. S1 RECORDED: with the two panels already opened by hand, a key costs 19.3 ms with
+every group shut and 51.5 ms with every group open: about 32 ms a key for 268 open groups and 874 rows. The line for
+what is built (the chair's point 4): commit 4's own case (from rest, the first letter, every matching group opening as
+the panels mount), measured the same way after the cure and before the picture; over 100 ms is a STOP.
+THE MEASURE'S METHOD (a scratch spec, not committed, so a reader can run it again): a Playwright spec under a scratch
+config that extends `playwright.config.js` (only its first web server, workers 1, traces off, `launchOptions.executablePath`
+`/opt/pw-browsers/chromium`); for the production case `use.baseURL` is a `vite preview --mode e2e --outDir <a vite build
+--mode e2e of the tree>` server. It opens /create at 1440 x 900 with the e2e build's mock member (localStorage
+`settlement_mock_auth`, a stand-in, no real account), presses Advanced, waits for every animation to finish, then adds a
+capture `keydown` listener that takes the event's `timeStamp` and queues `requestAnimationFrame(() => setTimeout(record))`,
+the record being `performance.now() - timeStamp` (rAF), and a `PerformanceObserver` of type `event` (durationThreshold 16)
+whose longest entry from the key on is ET. It clicks the field, then eleven times presses "a", waits for the record and
+for the page's height to hold ten frames, reads the figure, presses Backspace and settles; the median of runs 2 to 11.
+S0 starts from rest; S1 first opens Institutions and Available Services by their fold heads; O also presses Services'
+Expand All and Institutions' Collapse All, then Expand All.
+
+### COMMIT 4, A GROUP THAT HOLDS A MATCH STANDS OPEN (points (7) to (12); rulings (A) to (C))
 Services (`ServicesTogglePanel.jsx`): a second map, the hand's choices while a text stands, read before "open"; emptied
 when the text empties; Expand All and Collapse All with a text write it for the houses then shown (ruling (A)); with no
 text both write `expanded` exactly as today. Institutions (`InstitutionalGrid.jsx`): while a text stands, the
 categories of the no-text list that the text hides stay mounted and draw nothing, so each keeps its own state (ruling
 (C)); the hand's choices while a text stands live in the grid, by category, emptied with the text; with no text every
-line of today's Collapse All / Expand All edges runs as today. Line 249 of the grid stays where it is.
+line of today's Collapse All / Expand All edges runs as today. Line 249 of the grid stays where it is (proseNumerics).
+"Forgotten with the text" is read at the panel: when its text turns empty, the hand's map is emptied (React's
+adjust-state-while-rendering form, one state of whether a text stands). Nothing of a panel's drawing changed: no word,
+no row, no style; the shared fold's file and `LayeredConfigurationPanel.jsx` are not edited. No analytics is fired by
+any group (grep: neither panel, ControlsStrip nor Button imports analytics): point (10) holds by an arm.
+THE ARMS (`tests/components/sectionSearch.test.jsx`, five new describe blocks, jsdom, a desk, the pin's tier):
+| arm | at 48b27d2ed (the base; its src equals 4b3ffa8a4's) | at the tip |
+|---|---|---|
+| (7) "guild": every group drawn in Institutions and Available Services open; the 28 cards its line counts drawn; 23 houses | RED (7 categories and every house shut) | GREEN |
+| (8), (A) a press, Collapse All and Expand All with a text hold while the text changes ("guild", "guil") | RED (the press shuts what was shut) | GREEN |
+| (A) with no text: Institutions' Expand All opens nothing before a Collapse All; Collapse All then Expand All opens all; a header after Collapse All opens its own; Services' Expand All and Collapse All | GREEN (a hold of today) | GREEN |
+| (9), (C) before the text a matching group and one the text hides opened by hand in each panel; with the text the matching one shut by hand and Collapse All pressed; cleared: every group of both panels as before; a new text forgets the hand | RED (every pick lost: the hidden category unmounted, the hand written into today's state) | GREEN |
+| (10) no analytics call for a group opened by the text, pressed, or by Expand All / Collapse All with a text | GREEN (a hold) | GREEN |
+| (12) typing, group presses and the two bulk buttons with a text change no storage key and no field of the store | GREEN (a hold) | GREEN |
+PLANTS, each in the product, each red at its arm, each file restored with its sha256 shown equal (InstitutionalGrid.jsx
+8e8ee6406d37543e, ServicesTogglePanel.jsx 974d8f095fa2c050): (7) a house open only by hand (`?? false`): red at (7);
+(7) the same for a category: red at (7); (8) a press with a text writing today's map: red at (8); (8) a category's press
+with a text running today's toggle: red at (8); (A) Institutions' Collapse All with a text writing today's edge: red at
+(8); (A) Services' Collapse All with a text emptying today's map: red at (9); (C) a category the text hides unmounted:
+red at (9); (9) the hand's map not emptied with the text, Services and Institutions: red at (9) each; (A, no text) a
+category open before any Collapse All: red at the no-text arm; (10) a press with a text calling analytics: red at (10);
+(12) a press with a text writing session storage: red at (12); the walk's card check (below): a card that asks
+`exclude` only while a text stands: red at 25 cards.
+
+### THE READER'S TABLE (a test whose text this commit edited)
+`tests/components/sectionSearch.test.jsx`, the describe "commit 2b, point (6): the request for every choice, a text
+typed" (run by name with CREATE_ADVANCED_REQUESTS=1). OLD: with "guild" in the field, every act's request equals the
+census's for that act (matched by name, the path, figures, count words and Services' open state taken out), and an act
+only a text shows ("Clear search", Services' heads standing open) requests nothing. Red at the tip as it stood: 37 acts
+the census has no row for, every one of Institutions: 7 category heads standing open (their mark ▲) and the 30 cards
+those categories now show. The census never presses a card, at the base as now: a category's head carries no open
+state, so its walk does not go inside (its only institution rows are Force All and Exclude All). NEW: the same, and
+the open mark ▲ of a category head is taken out as Services' "collapse" was (the census has those heads, ▼, requesting
+nothing); and every Institutions card the walk meets is pressed again with NO text, on the form drawn afresh with the
+categories opened by hand, and its request must be equal, with nothing forged. GUARANTEE BEFORE: no act with a text
+requests anything the census does not request for that act. AFTER: the same, and a card the text's open category shows
+requests exactly what that card requests with no text. A plant (a card asking `exclude` only while a text stands) reds
+it on 25 cards. One more line edited in the new arms only: a bare negative assertion replaced by an equal-list one (the
+anchor walker).
+
+### THE WALKS AT THE TIP (commit 4's tree, each end read through a file)
+`CREATE_ADVANCED_REQUESTS=1` on `sectionSearch.test.jsx` -t "point (6)": as the test stood, 2 failed (the 37 acts above,
+14:41 to 14:43 UTC); with the edit, 2 passed (2), exit 0, 14:43 to 14:47 UTC. `CREATE_ADVANCED_REQUESTS=1` on
+`createAdvancedCensus.test.jsx`: 4 passed (4), exit 0, 14:49 to 14:58 UTC, the expectation unedited: NO CENSUS ROW AND NO
+REQUEST MOVED, free or paid (the census's walk types "Ashford" as one act and draws the form afresh after it, so no
+group the text opens is walked there). The base's walks: N's at 89571cab1, whose src is this base's.
+
+### GATES by name at the tip (through gate-tail, each to its own file)
+`sectionSearch` 23 (2 skipped: the walks); the panels' readers: `servicesExcludeHolds`, `generateWizardFocus`,
+`forcedHouseHelp`, `toggleGridBulkControls`, `silentRefusalSurfaces`, `forcedHouseNotes`, `layeredConfigurationPanel`,
+`servicesTogglePanelKey`, `wizardBackOrigin`, `createModeAsksBeforeDiscard`, `houseDescReader.walker`,
+`createAdvancedCensus` (walks skipped), `createBasicCensus`, `createFormFrame`: green; `siteGrammarSheet`,
+`rawColorLiteral`, `domainStrictBaseline`, `chainPrintSites.walker`, `deadCodeDisposition.walker`,
+`settlementMapSurfaceAllowlist.walker`, `ciGateHardening`, `enforcedByExists`, `negativeAssertionAnchor.walker`,
+`sovereigntyKindPools.walker`, `testRatchet`: green; eslint on the three files clean.
+RED AND NOT MINE, each the same at the base 48b27d2ed (run there in a detached worktree) and at the tip:
+`proseNumerics` (two rows of `src/components/account/AccountAutoReloadPanel.jsx` at line 166 against the banked 160; this
+grid's line 249 rows unmoved) and `sovereigntyLightingContract.walker` (the estate 4187 against the banked 3996): the
+join's, unchanged.
+
+### FOR THE OWNER (what a visitor sees change, Create, "Designer mode" at a desk; each his to strike)
+1. With a text in "Search institutions, services and goods", every Institutions category and every Available Services
+   house that holds a match now stands open, so the matches show without pressing each one.
+2. While the text stands, a category or house opened or shut by hand keeps that choice; "Expand All" and "Collapse
+   All" act on the groups then shown and hold while the text stands (the chair's ruling (A)).
+3. Clearing the text returns every category and house to how it stood before the text, even a category the text had
+   hidden (before, such a category came back shut).
+4. With no text nothing changes, the two bulk buttons included; on a phone nothing changes. No word changed.
+
+### COUNTS
+No census row, request, golden, snapshot or stored picture moved; no ceiling moved; no word changed.

@@ -12,7 +12,7 @@ import { useGoodsMatchCount } from '../../src/components/TradeDynamicsPanel.jsx'
 import { useStore } from '../../src/store/index.js';
 import LayeredConfigurationPanel from '../../src/components/generate/LayeredConfigurationPanel.jsx';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
-import { notAChoice, openSections, requestOf, requests } from '../helpers/createCensus.js';
+import { nameOf, notAChoice, openSections, requestOf, requests } from '../helpers/createCensus.js';
 import EXPECTED from './createAdvancedCensus.expected.json';
 import { track } from '../../src/lib/analytics.js';
 
@@ -206,8 +206,31 @@ describe('commit 2b, points (5) and (6): one search, not four; nothing stored', 
 // act is matched to the census by its name with the path, the figures, the count words and the open state taken out:
 // every request the walk makes with a text standing is one the census makes for that act, and an act that only a text
 // shows ("Clear search", Services' group heads standing open) makes none. Run by name with CREATE_ADVANCED_REQUESTS=1, as the census's walk is.
+// Commit 4 (SITE-PAGE CREATE O): with a text the Institutions categories that hold a match stand open too, so their heads
+// read as the census's shut heads (the mark ▲ taken out like the path), and their cards are walked. The census never
+// presses a card (a category's head carries no open state, so its walk does not go inside), so a card's reference is
+// the same card pressed with NO text, on the form drawn afresh with the categories opened by hand: equal requests.
 const actName = (act) => act.split(' > ').pop().replace(/(No matches|\d+ match(es)?) pressed$/, ' pressed')
-  .replace(/\d+/g, '').replace(/, collapse pressed$/, ', expand pressed').replace(/▾/g, '▸');
+  .replace(/\d+/g, '').replace(/, collapse pressed$/, ', expand pressed').replace(/▾/g, '▸').replace(/▲ pressed$/, '▼ pressed');
+const CARD = /^div\[role=button\] /;
+function noTextPress(seat, restore, cardAct) {
+  cleanup(); useStore.setState(seat, true);
+  const c = render(<GenerateWizard isMobile={false} />).container;
+  openSections(c, (b) => !notAChoice(b));
+  const fold = c.querySelector('[data-section-id="institutions"]');
+  for (const head of [...fold.querySelectorAll('button')].filter((b) => /▼$/.test(b.textContent))) act(() => { fireEvent.click(head); });
+  const want = cardAct.replace(CARD, '').replace(/ pressed$/, '');
+  const card = [...fold.querySelectorAll('[role="button"]')].find((el) => nameOf(el).slice(0, 80) === want);
+  const before = requestOf(useStore.getState());
+  act(() => { fireEvent.click(card); });
+  const after = requestOf(useStore.getState());
+  act(() => { restore(); });
+  const out = {};
+  for (const k of new Set([...Object.keys(before), ...Object.keys(after)])) {
+    if (JSON.stringify(before[k]) !== JSON.stringify(after[k])) out[k] = after[k] === undefined ? '(absent)' : after[k];
+  }
+  return out;
+}
 const said = (row) => JSON.stringify({ request: row.request, forged: row.forged });
 describe.skipIf(!process.env.CREATE_ADVANCED_REQUESTS)('commit 2b, point (6): the request for every choice, a text typed', () => {
   for (const tier of ['free', 'premium']) {
@@ -230,14 +253,153 @@ describe.skipIf(!process.env.CREATE_ADVANCED_REQUESTS)('commit 2b, point (6): th
         skip: (el) => notAChoice(el) || !!el.closest('.cr-modes'), depth: 1 });
       const census = new Map();
       for (const r of EXPECTED[tier].requests) census.set(actName(r.act), (census.get(actName(r.act)) || new Set()).add(said(r)));
-      const odd = got.filter((row) => (census.has(actName(row.act))
+      const cards = got.filter((row) => !census.has(actName(row.act)) && CARD.test(row.act));
+      const odd = got.filter((row) => !cards.includes(row) && (census.has(actName(row.act))
         ? !census.get(actName(row.act)).has(said(row)) : said(row) !== said({ request: {} })));
       expect(got.length).toBeGreaterThan(100);
       // acts only a text shows: "Clear search", and Services' group heads (open with a text, so the walk presses them;
       // with none it opens them to walk their rows, recording no press of their own); each must request nothing (odd)
-      expect(got.filter((row) => !census.has(actName(row.act))).map((r) => r.act)
+      expect(got.filter((row) => !census.has(actName(row.act)) && !cards.includes(row)).map((r) => r.act)
         .filter((act) => act !== 'button Clear search pressed' && !/ services, collapse pressed$/.test(act))).toEqual([]);
       expect(odd).toEqual([]);
+      // the Institutions cards a text's open categories show: each requests what it requests pressed with no text
+      expect(cards.length).toBeGreaterThan(0);
+      expect(cards.filter((row) => row.forged || JSON.stringify(row.request) !== JSON.stringify(noTextPress(seat, restore, row.act)))
+        .map((row) => row.act)).toEqual([]);
     }, 900000);
   }
+});
+
+// ---- commit 4 (SITE-PAGE CREATE O): WHILE A TEXT STANDS, A GROUP THAT HOLDS A MATCH STANDS OPEN ----
+// The guarantee's points (7) to (12) of START-SITE-PAGE-CREATE-N.txt and the chair's rulings (A) and (C): a group is a
+// category of Institutions or a house of Available Services. With a text, each panel draws only the groups that hold a
+// match, so every group drawn stands open unless a person's hand (a press, Expand All, Collapse All) shut it while the
+// text stands; emptying the text returns every group to how it stood before, a group the text hid included.
+const GROUPED = ['institutions', 'services'];
+const SVC_HEAD = / services, (expand|collapse)$/;
+function groupsOf(c, id) {
+  const fold = foldOf(c, id);
+  if (id === 'services') {
+    return [...fold.querySelectorAll('button[aria-label]')].filter((b) => SVC_HEAD.test(b.getAttribute('aria-label')))
+      .map((b) => ({ name: b.getAttribute('aria-label').replace(SVC_HEAD, ''), open: b.getAttribute('aria-expanded') === 'true', head: b }));
+  }
+  return [...fold.querySelectorAll('button')].filter((b) => /[▼▲]$/.test(b.textContent))
+    .map((b) => ({ name: [...b.querySelectorAll('span')].find((s) => s.children.length === 0).textContent, open: b.textContent.endsWith('▲'), head: b }));
+}
+const openMap = (c, id) => Object.fromEntries(groupsOf(c, id).map((g) => [g.name, g.open]));
+const headNamed = (c, id, name) => groupsOf(c, id).find((g) => g.name === name).head;
+const shutOnes = (c, id) => groupsOf(c, id).filter((g) => !g.open).map((g) => g.name);
+const openOnes = (c, id) => groupsOf(c, id).filter((g) => g.open).map((g) => g.name);
+const clearText = () => click(screen.getByRole('button', { name: 'Clear search' }));
+
+describe('commit 4, point (7): while a text stands, a group that holds a match stands open', () => {
+  test('"guild": every group drawn in Institutions and in Available Services is open; every match the line counts is drawn', () => {
+    const c = drawSection();
+    typeText('guild');
+    for (const id of GROUPED) {
+      expect(groupsOf(c, id).length).toBeGreaterThan(1);
+      expect(shutOnes(c, id)).toEqual([]);
+    }
+    expect(actionsOf(c, 'institutions')).toBe('28 matches');
+    expect(rowsOf('institutions', foldOf(c, 'institutions')).length).toBe(28);
+    expect(actionsOf(c, 'services')).toBe('23 matches');
+    expect(groupsOf(c, 'services').length).toBe(23);
+  });
+});
+
+describe('commit 4, point (8) and ruling (A): a person\'s hand wins while the text stands', () => {
+  test('a press, Collapse All and Expand All each hold while the text changes', () => {
+    const c = drawSection();
+    typeText('guild');
+    for (const id of GROUPED) {
+      const [first, second] = groupsOf(c, id);
+      click(first.head);                              // shut by hand
+      expect(openMap(c, id)[first.name]).toBe(false);
+      typeText('guil');                               // the text changes and stands
+      expect(openMap(c, id)[first.name]).toBe(false);
+      expect(openMap(c, id)[second.name]).toBe(true);
+      pressIn(c, id, 'Collapse All');                 // every group then shown, shut
+      expect(openOnes(c, id)).toEqual([]);
+      typeText('guild');
+      expect(openOnes(c, id)).toEqual([]);
+      pressIn(c, id, 'Expand All');                   // every group then shown, open
+      expect(shutOnes(c, id)).toEqual([]);
+      click(headNamed(c, id, second.name));
+      typeText('guil');
+      expect(shutOnes(c, id)).toEqual([second.name]);
+      typeText('guild');
+    }
+  });
+  test('ruling (A), with no text: Expand All and Collapse All act as today, the Institutions panel\'s order of presses included', () => {
+    const c = drawSection();
+    click(headOf(c, 'institutions')); click(headOf(c, 'services'));
+    expect(openOnes(c, 'institutions')).toEqual([]);
+    pressIn(c, 'institutions', 'Expand All');         // today: opens nothing before a Collapse All
+    expect(openOnes(c, 'institutions')).toEqual([]);
+    pressIn(c, 'institutions', 'Collapse All');
+    pressIn(c, 'institutions', 'Expand All');
+    expect(shutOnes(c, 'institutions')).toEqual([]);
+    const [a] = groupsOf(c, 'institutions');
+    click(a.head);
+    expect(shutOnes(c, 'institutions')).toEqual([a.name]);
+    pressIn(c, 'institutions', 'Collapse All');
+    expect(openOnes(c, 'institutions')).toEqual([]);
+    click(headNamed(c, 'institutions', a.name));      // a header still opens its own section after Collapse All
+    expect(openOnes(c, 'institutions')).toEqual([a.name]);
+    pressIn(c, 'services', 'Expand All');
+    expect(shutOnes(c, 'services')).toEqual([]);
+    pressIn(c, 'services', 'Collapse All');
+    expect(openOnes(c, 'services')).toEqual([]);
+  });
+});
+
+describe('commit 4, point (9) and ruling (C): clearing the text returns every group to how it stood before', () => {
+  test('a group opened by hand before the text, one the text hid, one shut by hand and Collapse All while it stood', () => {
+    const c = drawSection();
+    click(headOf(c, 'institutions')); click(headOf(c, 'services'));
+    typeText('guild');
+    const matched = Object.fromEntries(GROUPED.map((id) => [id, groupsOf(c, id).map((g) => g.name)]));
+    clearText();
+    const picks = {};
+    for (const id of GROUPED) {
+      const names = groupsOf(c, id).map((g) => g.name);
+      picks[id] = { hit: names.find((n) => matched[id].includes(n)), miss: names.find((n) => !matched[id].includes(n)) };
+      click(headNamed(c, id, picks[id].hit)); click(headNamed(c, id, picks[id].miss));
+    }
+    const before = Object.fromEntries(GROUPED.map((id) => [id, openMap(c, id)]));
+    for (const id of GROUPED) expect(openOnes(c, id).sort()).toEqual([picks[id].hit, picks[id].miss].sort());
+    typeText('guild');
+    for (const id of GROUPED) {
+      expect(groupsOf(c, id).map((g) => g.name)).toEqual(matched[id]);   // the text's groups; `miss` is hidden by it
+      click(headNamed(c, id, picks[id].hit));
+      expect(openMap(c, id)[picks[id].hit]).toBe(false);
+      pressIn(c, id, 'Collapse All');
+    }
+    clearText();
+    expect(Object.fromEntries(GROUPED.map((id) => [id, openMap(c, id)]))).toEqual(before);
+    typeText('guild');                                // a new text: the hand's choices of the last one are forgotten
+    for (const id of GROUPED) expect(shutOnes(c, id)).toEqual([]);
+  });
+});
+
+describe('commit 4, points (10) and (12): a group the search opens is no one\'s choice; nothing stored moves', () => {
+  test('no analytics call for a group opened by the text or pressed by hand', () => {
+    const c = drawSection();
+    const drawn = vi.mocked(track).mock.calls.length;   // the form's own mount call stands before any text
+    typeText('guild');
+    for (const id of GROUPED) { click(groupsOf(c, id)[0].head); pressIn(c, id, 'Collapse All'); pressIn(c, id, 'Expand All'); }
+    clearText();
+    expect(vi.mocked(track).mock.calls.slice(drawn)).toEqual([]);
+  });
+  test('typing, group presses and Expand All / Collapse All with a text change no storage key and no field of the store', () => {
+    const c = drawSection();
+    const keys = () => [Object.keys(localStorage).sort(), Object.keys(sessionStorage).sort()];
+    const state = () => JSON.stringify(useStore.getState(), (_k, v) => (typeof v === 'function' ? undefined : v));
+    const k0 = keys(), s0 = state();
+    typeText('guild');
+    for (const id of GROUPED) { click(groupsOf(c, id)[0].head); pressIn(c, id, 'Collapse All'); pressIn(c, id, 'Expand All'); }
+    typeText('zzqx'); clearText();
+    expect(keys()).toEqual(k0);
+    expect(state()).toBe(s0);
+  });
 });

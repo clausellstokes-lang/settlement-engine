@@ -97,6 +97,13 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
   // The text is the section's one search (SITE-PAGE CREATE M, commit 2b), read in place of a box of the panel's own.
   const search = query;
   const [filterMode, setFilterMode] = useState('all');
+  // SITE-PAGE CREATE O, commit 4: while a text stands every house drawn holds a match and stands open, unless a person's
+  // hand (a press, Expand All, Collapse All) shut it while the text stands; those choices live here, apart from
+  // `expanded`, and are forgotten when the text empties, so every house returns to how it stood before the text.
+  const [handOpen, setHandOpen] = useState({});
+  const [searching, setSearching] = useState(!!search);
+  if (searching !== !!search) { setSearching(!!search); setHandOpen({}); }
+  const handAll = (open) => setHandOpen((h) => ({ ...h, ...Object.fromEntries(Object.keys(filtered).map((k) => [k, open])) }));
 
   const instServiceMap = useMemo(() => instServiceMapOf(currentCatalog), [currentCatalog]);
 
@@ -188,8 +195,8 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
         onForceAll={bulkForce}
         onReset={() => bulkSetServices('reset')}
         onExcludeAll={bulkExclude}
-        onExpandAll={() => setExpanded(Object.fromEntries(Object.keys(filtered).map(k=>[k,true])))}
-        onCollapseAll={() => setExpanded({})}
+        onExpandAll={() => (search ? handAll(true) : setExpanded(Object.fromEntries(Object.keys(filtered).map(k=>[k,true]))))}
+        onCollapseAll={() => (search ? handAll(false) : setExpanded({}))}
         forcedCount={totals.forced}
         excludedCount={totals.excluded}
         filterMode={filterMode}
@@ -202,7 +209,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
         {Object.keys(filtered).length === 0 && search
           ? <div style={{padding:16, textAlign:'center', color:MUTED, fontSize:FS.sm, fontStyle:'italic'}}>No services match "{search}"</div>
           : Object.entries(filtered).sort(([a],[b]) => a.localeCompare(b)).map(([svcKey, {catalogNames, services}]) => {
-              const isOpen = !!expanded[svcKey];
+              const isOpen = search ? (handOpen[svcKey] ?? true) : !!expanded[svcKey];
               const catName = catalogNames[0] || svcKey;
               const svcEntries = Object.entries(services);
               const forcedCount = svcEntries.filter(([n,d]) => getToggle(catName,svcKey,n,d).force).length;
@@ -212,7 +219,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
                 <div key={svcKey} style={{borderBottom:`1px solid ${swatch['#E8DCC8']}`}}>
                   <Button variant="ghost" size="sm" fullWidth
                     aria-expanded={isOpen} aria-label={`${catName} services, ${isOpen ? 'collapse' : 'expand'}`}
-                    onClick={()=>setExpanded(e=>({...e,[svcKey]:!e[svcKey]}))}
+                    onClick={()=>(search ? setHandOpen(h=>({...h,[svcKey]:!isOpen})) : setExpanded(e=>({...e,[svcKey]:!e[svcKey]})))}
                     style={{display:'flex', alignItems:'center', gap:8, padding:'7px 12px',
                       background: isOpen ? swatch['#F0EAD8'] : CARD_HDR,
                       borderRadius:0, borderTop:`1px solid ${swatch['#E0D0B0']}`,
