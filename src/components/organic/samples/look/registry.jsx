@@ -130,6 +130,9 @@ export const LOOK_SAMPLES = Object.freeze([
   // each town in each page state (samples/towns/*.houses.json); the function and its imports close this file.
   ...both((t) => houses(`look-houses-institutions-${t}`, `Houses · Institutions, the proving roll, the owner's page: ${TOWN[t]}`, t, 'owner')),
   ...both((t) => houses(`look-houses-institutions-players-${t}`, `Houses · Institutions, the proving roll, the players' page (stamped): ${TOWN[t]}`, t, 'players')),
+  // LOOK HOUSES 5 (unit 2 (c)): the proving Services bill, unrouted, on the same frozen records, both audiences
+  ...both((t) => houses(`look-houses-services-${t}`, `Houses · Services, the proving bill, the owner's page: ${TOWN[t]}`, t, 'owner', 'services')),
+  ...both((t) => houses(`look-houses-services-players-${t}`, `Houses · Services, the proving bill, the players' page (stamped): ${TOWN[t]}`, t, 'players', 'services')),
 ]);
 
 // ── LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11): the houses' sample pages. This registry is the one file outside the
@@ -139,26 +142,49 @@ import InstitutionsRoll from '../../proving/InstitutionsRoll.jsx';
 import cityHouses from '../towns/city.houses.json';
 import thorpHouses from '../towns/thorp.houses.json';
 
-/** A houses page: the proving Institutions roll as the dossier would draw it, with the sample's one note, for the chair. */
-function HousesPage({ townId, state, part }) {
+// LOOK HOUSES 5 (unit 2 (c)): every houses page is drawn with the town's names resolved as the app resolves them (the
+// dossier's entity index provided around the twin, as OutputContainer provides it), so a page draws a link wherever the
+// app draws one. The tabs the index is handed are the houses' guards' (tests/ui/servicesBillProves.test.jsx :: TABS).
+import ServicesBill from '../../proving/ServicesBill.jsx';
+import { DossierEntityContext } from '../../../dossier/DossierEntityContext.jsx';
+import { useDossierEntityNav } from '../../../dossier/useNavigateToEntity.js';
+export const HOUSES_TABS = Object.freeze([{ id: 'institutions' }, { id: 'services' }, { id: 'npcs' }, { id: 'power' }, { id: 'overview' }]);
+/** The dossier's entity index around a twin, as the app provides it. */
+export function HousesAsTheApp({ settlement, viewer, children }) {
+  const value = useDossierEntityNav(settlement, () => {}, HOUSES_TABS, viewer);
+  return <DossierEntityContext.Provider value={value}>{children}</DossierEntityContext.Provider>;
+}
+const HOUSES_NOTE = {
+  institutions: (townId) => <p>The roll itself (src/components/organic/proving/InstitutionsRoll.jsx), rendered from the town’s frozen record (samples/towns/{townId}.houses.json), first paint, with the town’s names resolved as the app resolves them. Its words are the live Institutions tab’s less the named list in its guard (tests/ui/institutionsRollProves.test.jsx): within a run, only the first house prints its category. The sample tool renders without the voices module, so no card’s quote prints here; the roll prints the live card’s quote in the app.</p>,
+  services: (townId) => <p>The bill itself (src/components/organic/proving/ServicesBill.jsx), rendered from the town’s frozen record (samples/towns/{townId}.houses.json), mounted as the host mounts the live Services tab (the record’s stored services, no narrative note), first paint, with the town’s names resolved as the app resolves them. Its words are the live Services tab’s less the named list in its guard (tests/ui/servicesBillProves.test.jsx): the folds’ arrows, whose marker the sheet draws.</p>,
+};
+
+/** A houses page: a proving twin of the houses as the dossier would draw it, with the sample's one note, for the chair. */
+function HousesPage({ townId, state, part, tab = 'institutions' }) {
   const rec = { city: cityHouses, thorp: thorpHouses }[townId].states[state];
   const { voices, ...props } = LEDGER_PROPS[state];
+  const twin = tab === 'services' ? 'the proving Services bill' : 'the proving Institutions roll';
   const note = (
-    <SampleNote title={`Houses · the proving Institutions roll · ${rec.name} (${townId}) · ${state === 'owner' ? 'the owner’s page' : 'the players’ page (stamped, at rest)'} · unrouted`}>
-      <p>The roll itself (src/components/organic/proving/InstitutionsRoll.jsx), rendered from the town’s frozen record (samples/towns/{townId}.houses.json), first paint. Its words are the live Institutions tab’s less the named list in its guard (tests/ui/institutionsRollProves.test.jsx): within a run, only the first house prints its category. The sample tool renders without the voices module, so no card’s quote prints here; the roll prints the live card’s quote in the app.</p>
+    <SampleNote title={`Houses · ${twin} · ${rec.name} (${townId}) · ${state === 'owner' ? 'the owner’s page' : 'the players’ page (stamped, at rest)'} · unrouted`}>
+      {HOUSES_NOTE[tab](townId)}
     </SampleNote>
   );
   if (part === 'note') return note;
   return (
-    <SampleSheet title={`Houses institutions ${townId} ${state}`}>
+    <SampleSheet title={`Houses ${tab} ${townId} ${state}`}>
       <VoicesAudience value={{ audience: voices, settlement: rec, customTraditions: [] }}>
-        <InstitutionsRoll settlement={rec} {...props} />
+        <HousesAsTheApp settlement={rec} viewer={{ playerView: props.playerView, publicDossier: props.publicDossier }}>
+          {tab === 'services'
+            ? <ServicesBill services={rec.availableServices} settlement={rec} narrativeNote={null} {...props} />
+            : <InstitutionsRoll settlement={rec} {...props} />}
+        </HousesAsTheApp>
       </VoicesAudience>
     </SampleSheet>
   );
 }
-function houses(id, title, townId, state) {
+function houses(id, title, townId, state, tab = 'institutions') {
+  const own = tab === 'services' ? 'src/styles/organicServicesBill.css' : 'src/styles/organicInstitutionsRoll.css';
   return Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
-    stylesheet: Object.freeze([...sheets(null), 'src/styles/organicInstitutionsRoll.css']), render: () => <HousesPage townId={townId} state={state} />,
-    note: () => <HousesPage townId={townId} state={state} part="note" /> });
+    stylesheet: Object.freeze([...sheets(null), own]), render: () => <HousesPage townId={townId} state={state} tab={tab} />,
+    note: () => <HousesPage townId={townId} state={state} tab={tab} part="note" /> });
 }

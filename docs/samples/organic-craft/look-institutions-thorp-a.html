@@ -617,18 +617,31 @@
   float: left; font-size: 3.35em; line-height: 0.8; padding: 0.06em 0.08em 0 0; color: var(--_entry); font-weight: 700; font-style: normal;
 }
 
-/* The "?" pill (kept): the circle painted, its words in a tip on hover or focus. */
+/* The "?" pill (kept): the circle painted, its words in a tip. A real button (unit K1): hover, focus or a press shows
+   the words on the device's own state (lk-pill--open), placed inside the window by the device; typeset without a script,
+   hover or focus shows them as before (lk-pill--running is the device at work). */
 .lk-pill { position: relative; display: inline-flex; }
 .lk-pill__q {
   display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem;
   font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 800; color: var(--_ink-secondary);
   border: 1px solid var(--_ink-secondary); border-radius: 50%; cursor: help;
 }
-.lk-pill__tip { display: none; }
-.lk-pill:hover .lk-pill__tip, .lk-pill:focus-within .lk-pill__tip {
-  display: block; position: absolute; left: 0; top: 1.6rem; z-index: 2; width: 18rem; padding: 0.5rem 0.7rem;
-  font-family: var(--_serif); font-size: var(--lk-t4); color: var(--_ink-body); background: var(--_panel); border: 1px solid var(--_hairline);
+/* The circle stands in the middle of its target (unit K3): in the app the house's floor (a11y.css, 24 px) makes the
+   button larger than its circle, and the live "?" centres its circle in that floor; with no floor the two are one size. */
+.lk-pill__press {
+  display: inline-flex; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; background: none; font: inherit; line-height: inherit; color: inherit;
+  letter-spacing: inherit; text-transform: inherit; cursor: help; -webkit-tap-highlight-color: transparent;
 }
+.lk-pill__press.sf-btn, .lk-pill__press.sf-btn:hover:not(:disabled) { background: none; }
+.lk-pill__tip { display: none; }
+.lk-pill:not(.lk-pill--running):hover .lk-pill__tip, .lk-pill:not(.lk-pill--running):focus-within .lk-pill__tip,
+.lk-pill--open .lk-pill__tip {
+  display: block; position: absolute; left: var(--lk-pill-x, 0); top: var(--lk-pill-y, 1.6rem); z-index: 2; margin: 0;
+  box-sizing: border-box; width: var(--lk-pill-width, calc(18rem + 1.4rem + 2px)); max-width: none; height: auto; overflow: visible;
+  padding: 0.5rem 0.7rem; inset-inline-end: auto; inset-block-end: auto;
+  font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-body); background: var(--_panel); border: 1px solid var(--_hairline);
+}
+.lk-pill--open .lk-pill__tip:popover-open { position: fixed; }
 
 /* ── 1 · The sheet head ───────────────────────────────────────────────────── */
 .lk-head { padding: 0.4rem 0 1rem; border-bottom: 3px double var(--_ink-strong); margin-bottom: 0.2rem; }
@@ -750,6 +763,32 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 /* ── 13 · The verbs, search as a ruled slip, the index tabs (the crisis tab black and red; the launch skin purple) ── */
 .lk-verb { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong); text-decoration: none; white-space: nowrap; min-height: 2.75rem; display: inline-flex; align-items: center; }
 .lk-verb__text { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline); }
+/* A verb handed an action (unit K2) is a button with the same drawing: every mark a button draws of its own undone here,
+   before the launch drawing, which keeps its ground. */
+.lk-verb--act {
+  margin: 0; padding: 0; border: 0; background: none; font: inherit; font-family: var(--_sans); font-size: var(--lk-t5);
+  font-weight: 700; line-height: inherit; letter-spacing: inherit; text-align: inherit; box-sizing: content-box; cursor: pointer;
+  appearance: none;
+}
+/* A verb draws one underline, its words' own (unit K4, E-58 point 2 (b)): on a page the page's link rule (`.lk-page a`)
+   would draw a second under an anchor verb; this rule outranks it by its own weight, anchor and button alike. */
+.lk-page .lk-verb { text-decoration: none; }
+.lk-verb--act.sf-btn, .lk-verb--act.sf-btn:hover:not(:disabled) { background-color: transparent; }
+.lk-verb--act:disabled { cursor: not-allowed; color: var(--_ink-secondary); }
+.lk-verb--main { font-size: var(--lk-t4); font-weight: 800; color: var(--_ink); }
+.lk-verb[aria-pressed='true'] .lk-verb__text { color: var(--_ink); text-decoration-color: var(--_rubric); text-decoration-thickness: 2px; }
+.lk-verbline { position: relative; display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5em; }
+.lk-verb__cost { font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-verb__note { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--lk-launch-edge); }
+.lk-verbline:not(.lk-verbline--main) > .lk-verb__hint { display: none; }
+.lk-verbline:hover > .lk-verb__hint, .lk-verbline:focus-within > .lk-verb__hint {
+  display: block; position: absolute; left: 0; top: 100%; z-index: 2; width: max-content; max-width: 18rem; padding: 0.4rem 0.6rem;
+  font-family: var(--_serif); font-size: var(--lk-t5); line-height: 1.45; color: var(--_ink-body); background: var(--_panel); border: 1px solid var(--_hairline);
+}
+.lk-verbline--main > .lk-verb__hint {
+  display: block; flex-basis: 100%; position: static; width: auto; max-width: var(--lk-measure); padding: 0; border: 0; background: none;
+  font-family: var(--_serif); font-size: var(--lk-t5); line-height: 1.45; color: var(--_ink-body);
+}
 .lk-verb--launch { background: var(--lk-launch-ground); border: 1px solid var(--lk-launch-edge); padding: 0 1rem; }
 .lk-verb--launch .lk-verb__text { color: var(--lk-launch-ink); text-decoration: none; }
 .lk-search {
@@ -757,6 +796,19 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
   font-family: var(--_serif); font-size: var(--lk-t4); font-style: italic; color: var(--_ink-secondary); background: transparent;
 }
 .lk-tabs { padding: 0.6rem 0 0; }
+/* The tabs handed a selection (unit K2) are buttons with the same drawing: every mark a button draws of its own undone
+   here, before the tabs' own rules; the house's hover fill kept off the drawn grounds. */
+.lk-tabs__tab--act {
+  margin: 0; padding: 0; border: 0; background: none; appearance: none; box-sizing: content-box; line-height: inherit;
+  text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: inherit;
+}
+.lk-tabs__tab--act.sf-btn:hover:not(:disabled) { background-color: transparent; }
+.lk-tabs__group.is-on.sf-btn:hover:not(:disabled) { background-color: var(--_ground); }
+.lk-tabs__sub.is-crisis.sf-btn:hover:not(:disabled) { background-color: var(--lk-bar-ground); }
+/* The house's target floor (a11y.css: 24 px on anything with a tabIndex) outranks a tab's own size; a tab is already
+   2.75rem high, so the tab's own sizes are held, as an anchor's are. */
+.lk-tabs .lk-tabs__group.lk-tabs__tab--act[tabindex] { min-height: 2.75rem; min-width: 0; }
+.lk-tabs .lk-tabs__sub.lk-tabs__tab--act[tabindex] { min-height: 2.75rem; min-width: 24px; }
 .lk-tabs__groups, .lk-tabs__subs { margin: 0; padding: 0; display: flex; }
 .lk-tabs__groups { gap: 0 0.25rem; border-bottom: 1px solid var(--_ink-strong); }
 .lk-tabs__group {
@@ -961,6 +1013,6 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 </style>
 </head>
 <body class="oc-sample-page" data-posture="desk">
-<main class="oc-sample-frame"><div class="lk-sheet" data-look-sheet="S2 thorp a"><article class="oc-surface lk-page lk-inst lk-inst--a" data-look-page="main" aria-label="Kalidvor: Institutions"><div class="lk-inst-head"><span class="lk-pill"><span class="lk-pill__q" aria-label="What this shows" role="img">?</span><span class="lk-pill__tip" role="tooltip">Each house: what it is, who it backs, what it offers. The badge says who put it here: you, the living world, or a dependency.</span></span></div><div class="lk-inst-roll"><section id="institutions-run-economy" class="lk-entry lk-entry--striped" style="--lk-stripe:rgb(107, 83, 64)"><div class="lk-entry__body"><p class="lk-entry__lead"><a class="lk-entry__name" href="#institutions-run-economy">Fishing community</a><span class="lk-entry__parts">Economy</span></p><div class="lk-entry__desc"><p>The nets, the traps, the drying racks, worked by the fishing households whenever fish can be had.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Connection</span> <a href="#elder-emilia-sidorov">Elder Emilia Sidorov</a> , the boat-master</p><p class="lk-entry__line"><span class="lk-entry__label">Backs</span> <span class="lk-inst-link"><a href="#elder-council">Elder Council</a></span></p><p class="lk-entry__line"><span class="lk-entry__label">Services</span> <span class="lk-inst-link"><a href="#fresh-fish-retail">Fresh fish retail</a></span></p></div></section><section id="dossier-institution-subsistence-farming" class="lk-entry lk-entry--striped" style="--lk-stripe:rgb(107, 83, 64)"><div class="lk-entry__body"><p class="lk-entry__lead"><a class="lk-entry__name" href="#dossier-institution-subsistence-farming">Subsistence farming</a><span class="lk-entry__parts">Economy</span></p><div class="lk-entry__desc"><p>Each family tills a small holding, all of it for the table.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Backs</span> <span class="lk-inst-link"><a href="#elder-council">Elder Council</a></span></p><p class="lk-entry__line"><span class="lk-entry__label">Services</span> <span class="lk-inst-link"><a href="#land-claims">Land claims</a></span></p></div></section><section id="institutions-run-religious" class="lk-entry lk-entry--striped" style="--lk-stripe:rgb(107, 83, 64)"><div class="lk-entry__body"><p class="lk-entry__lead"><a class="lk-entry__name" href="#institutions-run-religious">Burial ground</a><span class="lk-entry__parts">Religious</span></p><div class="lk-entry__desc"><p>A turf-banked corner of the holding, kept out of the plough and marked with fieldstones. No clergy is near enough to speak, so the words fall to whoever knew the dead best.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Backs</span> <span class="lk-inst-link"><a href="#elder-council">Elder Council</a></span></p><p class="lk-entry__line"><span class="lk-entry__label">Services</span> <span class="lk-inst-link"><a href="#burial">Burial</a></span></p></div></section></div><h3 class="lk-group"><span class="lk-group__text">The fabric of the place</span></h3><div class="lk-inst-roll"><section id="institutions-run-the-fabric-of-the-place" class="lk-entry lk-entry--striped" style="--lk-stripe:rgb(107, 83, 64)"><div class="lk-entry__body"><p class="lk-entry__lead"><a class="lk-entry__name" href="#institutions-run-the-fabric-of-the-place">Access to external mill</a><span class="lk-entry__parts">Crafts</span></p><div class="lk-entry__desc"><p>Grain goes to the manor or village mill; grinding it at home is commonly against the law.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Services</span> <span class="lk-inst-link"><a href="#grain-milling-a-day-away">Grain milling (a day away)</a></span></p></div></section><section id="dossier-institution-dwellings" class="lk-entry lk-entry--striped" style="--lk-stripe:rgb(107, 83, 64)"><div class="lk-entry__body"><p class="lk-entry__lead"><a class="lk-entry__name" href="#dossier-institution-dwellings">Dwellings</a><span class="lk-entry__parts">Infrastructure</span></p><div class="lk-entry__desc"><p>Wattle-and-daub or timber. 1-2 rooms per household.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Services</span> <span class="lk-inst-link"><a href="#hospitality">Hospitality</a></span></p></div></section><section id="dossier-institution-water-source" class="lk-entry lk-entry--striped" style="--lk-stripe:rgb(107, 83, 64)"><div class="lk-entry__body"><p class="lk-entry__lead"><a class="lk-entry__name" href="#dossier-institution-water-source">Water source</a><span class="lk-entry__parts">Infrastructure</span></p><div class="lk-entry__desc"><p>A well or a spring, yielding at least a bucketful a person each day.</p></div></div></section></div></article></div></main>
+<main class="oc-sample-frame"><div class="lk-sheet" data-look-sheet="S2 thorp a"><article class="oc-surface lk-page lk-inst lk-inst--a" data-look-page="main" aria-label="Kalidvor: Institutions"><div class="lk-inst-head"><span class="lk-pill"><button type="button" class="oc-m-press sf-btn lk-pill__press" aria-label="What this shows" aria-describedby="info-pill-each-house-what-it-is-who-it-backs-what-it-offer" aria-expanded="false"><span class="lk-pill__q">?</span></button><span class="lk-pill__tip" id="info-pill-each-house-what-it-is-who-it-backs-what-it-offer" role="tooltip">Each house: what it is, who it backs, what it offers. The badge says who put it here: you, the living world, or a dependency.</span></span></div><div class="lk-inst-roll"><section id="institutions-run-economy" class="lk-entry lk-entry--striped" style="--lk-stripe:rgb(107, 83, 64)"><div class="lk-entry__body"><p class="lk-entry__lead"><a class="lk-entry__name" href="#institutions-run-economy">Fishing community</a><span class="lk-entry__parts">Economy</span></p><div class="lk-entry__desc"><p>The nets, the traps, the drying racks, worked by the fishing households whenever fish can be had.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Connection</span> <a href="#elder-emilia-sidorov">Elder Emilia Sidorov</a> , the boat-master</p><p class="lk-entry__line"><span class="lk-entry__label">Backs</span> <span class="lk-inst-link"><a href="#elder-council">Elder Council</a></span></p><p class="lk-entry__line"><span class="lk-entry__label">Services</span> <span class="lk-inst-link"><a href="#fresh-fish-retail">Fresh fish retail</a></span></p></div></section><section id="dossier-institution-subsistence-farming" class="lk-entry lk-entry--striped" style="--lk-stripe:rgb(107, 83, 64)"><div class="lk-entry__body"><p class="lk-entry__lead"><a class="lk-entry__name" href="#dossier-institution-subsistence-farming">Subsistence farming</a><span class="lk-entry__parts">Economy</span></p><div class="lk-entry__desc"><p>Each family tills a small holding, all of it for the table.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Backs</span> <span class="lk-inst-link"><a href="#elder-council">Elder Council</a></span></p><p class="lk-entry__line"><span class="lk-entry__label">Services</span> <span class="lk-inst-link"><a href="#land-claims">Land claims</a></span></p></div></section><section id="institutions-run-religious" class="lk-entry lk-entry--striped" style="--lk-stripe:rgb(107, 83, 64)"><div class="lk-entry__body"><p class="lk-entry__lead"><a class="lk-entry__name" href="#institutions-run-religious">Burial ground</a><span class="lk-entry__parts">Religious</span></p><div class="lk-entry__desc"><p>A turf-banked corner of the holding, kept out of the plough and marked with fieldstones. No clergy is near enough to speak, so the words fall to whoever knew the dead best.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Backs</span> <span class="lk-inst-link"><a href="#elder-council">Elder Council</a></span></p><p class="lk-entry__line"><span class="lk-entry__label">Services</span> <span class="lk-inst-link"><a href="#burial">Burial</a></span></p></div></section></div><h3 class="lk-group"><span class="lk-group__text">The fabric of the place</span></h3><div class="lk-inst-roll"><section id="institutions-run-the-fabric-of-the-place" class="lk-entry lk-entry--striped" style="--lk-stripe:rgb(107, 83, 64)"><div class="lk-entry__body"><p class="lk-entry__lead"><a class="lk-entry__name" href="#institutions-run-the-fabric-of-the-place">Access to external mill</a><span class="lk-entry__parts">Crafts</span></p><div class="lk-entry__desc"><p>Grain goes to the manor or village mill; grinding it at home is commonly against the law.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Services</span> <span class="lk-inst-link"><a href="#grain-milling-a-day-away">Grain milling (a day away)</a></span></p></div></section><section id="dossier-institution-dwellings" class="lk-entry lk-entry--striped" style="--lk-stripe:rgb(107, 83, 64)"><div class="lk-entry__body"><p class="lk-entry__lead"><a class="lk-entry__name" href="#dossier-institution-dwellings">Dwellings</a><span class="lk-entry__parts">Infrastructure</span></p><div class="lk-entry__desc"><p>Wattle-and-daub or timber. 1-2 rooms per household.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Services</span> <span class="lk-inst-link"><a href="#hospitality">Hospitality</a></span></p></div></section><section id="dossier-institution-water-source" class="lk-entry lk-entry--striped" style="--lk-stripe:rgb(107, 83, 64)"><div class="lk-entry__body"><p class="lk-entry__lead"><a class="lk-entry__name" href="#dossier-institution-water-source">Water source</a><span class="lk-entry__parts">Infrastructure</span></p><div class="lk-entry__desc"><p>A well or a spring, yielding at least a bucketful a person each day.</p></div></div></section></div></article></div></main>
 </body>
 </html>

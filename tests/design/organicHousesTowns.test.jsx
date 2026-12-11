@@ -30,7 +30,7 @@ import { act } from 'react';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
+import { LOOK_SAMPLES, HousesAsTheApp } from '../../src/components/organic/samples/look/registry.jsx';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -77,7 +77,9 @@ const joinedOf = (container) => `${[...container.querySelectorAll('*')].flatMap(
 /**
  * THE TABS THE FAMILY MINTS FROM THESE TOWNS, each live tab and its twin, mounted as the host mounts them (OutputContainer:
  * Services is handed the record's stored rows): [name, element of a record and the state's props]. A category of Services
- * opens on first paint on both sides, so what they print at rest is every row.
+ * opens on first paint on both sides, so what they print at rest is every row. Each is drawn with the town's names resolved
+ * as the app resolves them (the samples' HousesAsTheApp, LOOK HOUSES 5 unit 2 (c)), so the trim keeps every field a link
+ * reads and the pages draw a link wherever the app draws one.
  */
 const MINTED = Object.freeze([
   ['the live Institutions tab', (rec, props) => <InstitutionsTab settlement={rec} {...props} />],
@@ -91,7 +93,7 @@ async function signatureOf(rec, state) {
   const sig = [];
   for (const [, make] of MINTED) {
     let view;
-    await act(async () => { view = render(<VoicesAudience value={{ audience: voices, settlement: rec, customTraditions: [] }}>{make(rec, props)}</VoicesAudience>); });
+    await act(async () => { view = render(<VoicesAudience value={{ audience: voices, settlement: rec, customTraditions: [] }}><HousesAsTheApp settlement={rec} viewer={{ playerView: props.playerView, publicDossier: props.publicDossier }}>{make(rec, props)}</HousesAsTheApp></VoicesAudience>); });
     sig.push(printedOf(view.container));
     cleanup();
   }
@@ -169,26 +171,29 @@ describe('the houses sample pages\' towns: frozen records the roll renders from'
   }
 });
 
-describe('the houses sample pages print what the roll prints from the same frozen record', () => {
+describe('the houses sample pages print what their twin prints from the same frozen record', () => {
   const pages = LOOK_SAMPLES.filter((s) => s.id.startsWith('look-houses-'));
-  test('four pages, each its town and state', () => {
-    expect(pages.map((s) => s.id)).toEqual(['look-houses-institutions-city', 'look-houses-institutions-thorp', 'look-houses-institutions-players-city', 'look-houses-institutions-players-thorp']);
+  test('eight pages, each its twin, town and state', () => {
+    expect(pages.map((s) => s.id)).toEqual(['look-houses-institutions-city', 'look-houses-institutions-thorp', 'look-houses-institutions-players-city', 'look-houses-institutions-players-thorp',
+      'look-houses-services-city', 'look-houses-services-thorp', 'look-houses-services-players-city', 'look-houses-services-players-thorp']);
   });
-  test('each page\'s roll, server-rendered as the sample file is, equals the roll rendered in the document', async () => {
+  test('each page\'s twin, server-rendered as the sample file is, equals the twin rendered in the document as the app mounts it', async () => {
     shim(); await loadGenerationLawPayloads(); await loadVoices();
     const misses = [];
     for (const s of pages) {
-      const m = /^look-houses-institutions(-players)?-(\w+)$/.exec(s.id);
-      const state = m[1] ? 'players' : 'owner';
-      const rec = JSON.parse(readFileSync(fileOf(m[2]), 'utf8')).states[state];
+      const m = /^look-houses-(institutions|services)(-players)?-(\w+)$/.exec(s.id);
+      const [tab, state] = [m[1], m[2] ? 'players' : 'owner'];
+      const rec = JSON.parse(readFileSync(fileOf(m[3]), 'utf8')).states[state];
       const host = document.createElement('div');
       host.innerHTML = renderToStaticMarkup(s.render());
-      const page = document.createElement('div'); page.appendChild(host.querySelector('.lk-houses-page'));
+      const page = document.createElement('div'); page.appendChild(host.querySelector(tab === 'services' ? '.lk-services-page' : '.lk-houses-page'));
       const { props, voices } = HOUSES_STATES[state];
+      const twin = tab === 'services' ? <ServicesBill services={rec.availableServices} settlement={rec} narrativeNote={null} {...props} /> : <InstitutionsRoll settlement={rec} {...props} />;
       let view;
-      await act(async () => { view = render(<VoicesAudience value={{ audience: voices, settlement: rec, customTraditions: [] }}><InstitutionsRoll settlement={rec} {...props} /></VoicesAudience>); });
+      await act(async () => { view = render(<VoicesAudience value={{ audience: voices, settlement: rec, customTraditions: [] }}><HousesAsTheApp settlement={rec} viewer={{ playerView: props.playerView, publicDossier: props.publicDossier }}>{twin}</HousesAsTheApp></VoicesAudience>); });
       if (joinedOf(page) !== joinedOf(view.container)) misses.push(s.id);
-      expect(page.textContent.length, `${s.id}: the page prints a roll`).toBeGreaterThan(500);
+      expect(page.textContent.length, `${s.id}: the page prints its twin`).toBeGreaterThan(tab === 'services' && m[3] === 'thorp' ? 300 : 500);
+      expect(page.querySelectorAll('button[data-entity-type], button[aria-haspopup="dialog"]').length, `${s.id}: NON-VACUITY, the page draws the app's links`).toBeGreaterThan(0);
       cleanup();
     }
     expect(misses).toEqual([]);

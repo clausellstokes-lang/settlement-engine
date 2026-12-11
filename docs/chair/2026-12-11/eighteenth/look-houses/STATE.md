@@ -23,6 +23,34 @@ THE SAMPLES' DRIFT GUARD (`organicSamples.test.js`) IS RED AT THE PICKS, AS E-58
 the kit's sheet whole, so each kit commit is followed by a minting. The houses mint ONCE, in unit 2 (c), after K3 and K4
 if the record names them by then.
 
+## UNIT 0, STEP 3 CONTINUED: K3 AND K4 PICKED (E-63 point 2), SO THE HOUSES MINT ONCE
+The record named both by 23:20 UTC (E-63, the record at bb8bbfa2f). Picked whole and in order, no conflict: K3
+`d2a48041e2` as 4a6a7956b6 (the "?" in the middle of its target; `organicDevices.css` and K1's test), K4 `ad3a1d1c02` as
+a588ae16bf (a verb draws one underline; `organicDevices.css` and the verb's test). GATES BY NAME (23:22 to 23:42 UTC): the
+kit's three tests 28 of 28; Institutions' guard with the module's self-test 35 of 35; Services' guard green (exit 0).
+
+## UNIT 2 (c), THE PAGES: SERVICES' FOUR NEW, INSTITUTIONS' FOUR MINTED AGAIN, NAMES RESOLVED, ONE MINTING
+THE CHANGE, inside the houses' own blocks: `src/components/organic/samples/look/registry.jsx` (the houses' entries and the
+houses' block at the file's end: four Services entries; every houses page drawn inside `HousesAsTheApp`, the dossier's entity
+index as OutputContainer provides it, handed the houses' guards' tabs; the bill mounted as the host mounts the live Services
+tab, the record's `availableServices` and no narrative note); `tests/design/organicSamples.test.js` (four ids appended in a
+block of this lane's own); `tests/design/organicHousesTowns.test.jsx` (every tab and twin it holds the towns against is drawn
+inside the same index, so the trim and the frozen-against-fresh proof hold for every field a link reads; the pages' test
+grows to eight, each page's twin against the twin rendered in the document as the app mounts it, with a NON-VACUITY that
+each page draws the app's links).
+THE TOWNS NEEDED NO TAKING AGAIN: with the index around every tab and twin, each prints from each frozen state what it prints
+from a fresh birth of the same seed (the tool's every-run proof, green).
+THE MINTING (`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js`, after the five picks): 42 files
+moved and 4 new. PROOF THAT NOTHING ELSE MOVED: 37 look pages outside the houses' eight equal to the base's once the
+inlined sheets are set aside and each "?" pill is read as its words (K1's pill markup and the kit's sheet, the two things
+E-57 point 6 (a) and E-58 point 1 (e) say a minting moves); the samples' index moves only in the houses' eight entries.
+Institutions' four: each page's words EQUAL to the base's; its names now links (city 0 to 253, thorp 0 to 8, players-city 0
+to 238, players-thorp 0 to 8). Services' four, new: links city 120, thorp 5, players-city 114, players-thorp 4.
+ONE NOTE'S WORDS CHANGED (a sample's note for the chair, not a visitor's page): Institutions' note gains "with the town's
+names resolved as the app resolves them". Services' note is new.
+GATES BY NAME (23:43 to 23:47 UTC): `organicSamples`, `organicHousesTowns`, `dossierMountRegistry.walker`, `organicVars`: 51
+of 51; eslint on the three files clean; the signing tool EQUAL (202, 202).
+
 ## UNIT P, STEP 0: POWER MEASURED, NOTHING BUILT (sent to the chair; the chair rules each form before a line of the twin)
 THE PROBE (scratch, not pushed): the live tab mounted as the host mounts it (OutputContainer :: case 'power': the record's
 `powerStructure`, `narrativeNote` null, both props, `worldState` null off a campaign), inside the voices' audience and the
