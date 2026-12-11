@@ -30,6 +30,31 @@ the tab is routed and a product browser case can hold them.
 GATES BY NAME (ended 16:37 UTC): institutionsRollProves, organicSamples, organicHousesTowns, organicOneForm, organicVoice,
 organicVars, styleLaw.walker: 8 files, 75 tests green. `signing-red-set.mjs` after: EQUAL (202, 202).
 
+## UNIT 0b, E-27 POINT 3: A FABRIC ENTRY TAKES NO CONTACT (RULED by the chair at 16:39 UTC, read from the record at 16:44)
+THE FINDING (the security reader's, confirmed by the chair): the twin handed a fabric card the whole entry, so a fabric row
+that a person's card names as its house printed a contact line, where the live tab hands a fabric card its house, category,
+label and services (with the page's sets and marks) and no contact. THE ARM, red first: a hand-built case in
+`tests/ui/institutionsRollProves.test.jsx` (E-27 (P2)): the thorp with its first person's card naming its first fabric row
+as that person's house, public on the players' copy; on both audiences the roll's words equal the live tab's (non-vacuity:
+the record hands that fabric row a contact on both). RED at d851a96c9 (the roll printed "Connection:" and the name; 16:47
+UTC); GREEN with the cure. THE CURE, the smallest (P1): the fabric roll is handed `{ inst, category, label, services, fabric }`
+per entry, field by field as the live tab hands its fabric card. THE PLANT: the contact handed back to a fabric entry reds
+the arm; the file restored, sha256 equal. No page moved a byte (organicSamples green without a mint), so none is minted.
+GATES BY NAME (16:50 UTC): the guard 14 of 14; organicSamples, organicHousesTowns, dossierMountRegistry.walker,
+institutionLabelSeam.census, houseDescReader.walker: 5 files, 79 green; eslint clean. `signing-red-set.mjs`: EQUAL.
+P1 FOR INSTITUTIONS' TWIN, what the live tab hands each part beside what the twin hands it: a house card: inst, category,
+label, services, backs, authored, face, seatFaced, sets, canAuthor, roster index, powers, settlement, crisis mark, the
+service marks, audience; the twin's House: the same fields from the same entry, and the same page values (a match). A
+fabric card: inst, category, label, services, fabric, sets, settlement, crisis mark, the service marks, audience; the
+twin: the same, after this cure.
+
+## UNIT 1, SERVICES' TWIN: STOPPED AT STEP 0, ROW (9), THE CRIMINAL SERVICES' BLACK BAND (sent 16:45 UTC)
+The live tab prints the criminal category, on the owner's page only, as a black band with red writing (the roadmap's
+section 4 keeps it); no device of the kit carries a band (the kit's black and red is the crisis index tab's alone). Asked
+of the chair: which device carries it. Measured on 126 live pages (the fixtures in three states, 60 births in two): the
+band on 26, every one an owner's page; the city's owner page prints it (6 services), no players' page does. The rest of
+step 0 goes on beside the stop, with the twin drafted and not committed.
+
 # LOOK HOUSES 1, CLOSED `LOOK HOUSES 1 BUILT` (the eighteenth chair; `git rev-parse HEAD` at seating: ae084c194ceef94f167611eaf6078805411f0eee, read equal to `lane/dossier-look-f2-2026-12-05` fetched by name, 15:20 UTC 2026-12-11)
 
 Branch `lane/dossier-look-houses-2026-12-11`, cut from the look's lane at that sha. The unit: Institutions' proving twin.

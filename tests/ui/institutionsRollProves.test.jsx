@@ -498,3 +498,37 @@ describe('(e) EVERY NAME A LINK: a link to a house lands on that house\'s own en
     }
   });
 });
+
+// ── E-27 point 3 (P2): A FABRIC ROW NAMED AS A PERSON'S HOUSE ──────────────────────────────────────────────────────────
+/**
+ * THE HAND-BUILT CASE (the chair's E-27 points 3 and 4 (P2)): no generated town has a person whose card names a fabric row
+ * as its house (an older save can), so neither the fixtures nor the corpus hold one. The thorp, with its first person's
+ * card made to name its first fabric row as that person's house, public on the players' copy. The live tab hands a fabric
+ * card its house, category, label and services and no contact; on both audiences the roll's words equal the live tab's.
+ */
+describe('E-27 (P2): a fabric row a person\'s card names as its house prints no contact, as the live tab prints none', () => {
+  const now = {};
+  beforeAll(async () => {
+    shim();
+    await loadGenerationLawPayloads();
+    await loadVoices();
+    const T = born('thorp', 'look-thorp');
+    const fabricRow = (T.institutions || []).find((inst) => housesAndFabricOf(T, 'owner').fabric.some((e) => e.inst === inst));
+    const person = (T.npcs || [])[0];
+    person.institution = { kind: 'house', key: fabricRow.name, title: 'Keeper', veiled: false };
+    now.named = fabricRow.name;
+    for (const state of Object.keys(STATES)) {
+      const { project } = STATES[state];
+      now[state] = await wordsOf(T, STATES, state);
+      const rec = project(T);
+      const { fabric } = housesAndFabricOf(rec, STATES[state].audience);
+      now[`${state} faced`] = fabric.filter((e) => e.face && e.face.name).length;
+    }
+  }, 600000);
+  test('on both audiences the fabric entry\'s words equal the live card\'s', () => {
+    // NON-VACUITY: the record hands the fabric row a contact on both audiences, which the live card does not print.
+    expect(now['owner faced']).toBe(1);
+    expect(now['players stamped at rest faced']).toBe(1);
+    expect([...now.owner.faults, ...now['players stamped at rest'].faults]).toEqual([]);
+  });
+});

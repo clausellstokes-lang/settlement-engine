@@ -167,7 +167,9 @@ export function InstitutionsRoll({ settlement, canAuthor = false, publicDossier 
       {fabric.length > 0 && (
         <>
           <GroupLabel><span id={runAddressOf(FABRIC_LABEL)}>{FABRIC_LABEL}</span></GroupLabel>
-          <Roll entries={fabric} ctx={ctx} addressed={false} />
+          {/* E-27 point 3 (P1): a fabric card is handed what the live tab hands it (its house, category, label and
+              services) and no contact, backing or authored mark, so a person's card naming a fabric row prints nothing. */}
+          <Roll entries={fabric.map(({ inst, category, label, services }) => ({ inst, category, label, services, fabric: true }))} ctx={ctx} addressed={false} />
         </>
       )}
       <EconomyFreshnessNote settlement={settlement} variant="catalog" />
