@@ -6,7 +6,9 @@
  *   - every field and control in the page's form region (main#main-content, or the dialog), in DOM order:
  *     tag, type, name, id, autocomplete, its accessible name (aria-label, else the text of aria-labelledby,
  *     else its text), href, disabled;
- *   - the order of the tab key through the region (Tab from the region's start until focus leaves it);
+ *   - the order of the tab key through the region (Tab from the region's start until focus leaves it, or, where the
+ *     region keeps Tab inside it (the pop-up since SIGNIN 12's P2), until the first return to its first stop: ONE LAP,
+ *     the row then marked `tabWrapped: true`; the chair's ruling (i) to SIGNIN 13, built by SIGNIN 14);
  *   - what a text field shows on keyboard focus (outline, border, box-shadow, as computed);
  *   - what the form SENDS and WHERE: the sign-in page's three ways in are each pressed with a fixed email and
  *     password, every request that leaves the machine is caught (method, host, path, query keys, body keys:
@@ -17,7 +19,8 @@
  *   node fieldTable.mjs --dist <built dist folder> --out <file.json> [--width 1440] [--port 4191]
  *   (a configured build: proofPages.mjs build writes one at <work>/configured)
  * Compare two runs: node fieldTable.mjs --compare a.json b.json [--common]   (exit 0 equal, 1 not; prints the first diff;
- *   the focus mark is not compared: it is the one ruled change; --common compares a table without `presses` on what both hold)
+ *   the focus mark is not compared: it is the one ruled change; --common compares a table without `presses` on what both hold;
+ *   the wrap mark is not compared either: the comparison of record is the first lap, and the regions that wrapped are printed)
  */
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -36,7 +39,13 @@ if (args[0] === '--compare') {
   // THE FOCUS MARK IS THE ONE RULED CHANGE (the chair, 2026-12-08: the grammar's field ring, the house ring with a
   // 2 px offset): it is recorded but not compared. With --common, a run without `presses` (the
   // predecessor's stored table) is compared on what both hold.
-  const strip = (o) => JSON.parse(JSON.stringify(o, (k, v) => (k === 'focus' ? undefined : v)));
+  // THE TAB WALK'S WRAP (the chair's ruling (i) to SIGNIN 13): the row of a region that keeps Tab inside it holds its first
+  // lap and says that it wrapped; the lap is compared, the mark is printed and not compared.
+  for (const [w, o] of [['a', a], ['b', b]]) {
+    const wrapped = Object.entries(o.pages || {}).filter(([, r]) => r && r.tabWrapped).map(([id]) => id);
+    if (wrapped.length) console.log(`${w}: the tab walk wrapped (one lap recorded) in: ${wrapped.join(', ')}`);
+  }
+  const strip = (o) => JSON.parse(JSON.stringify(o, (k, v) => (k === 'focus' || k === 'tabWrapped' ? undefined : v)));
   if (args.includes('--common')) { if (!a.presses) delete b.presses; if (!b.presses) delete a.presses; }
   Object.assign(a, strip(a)); Object.assign(b, strip(b));
   // The local server's port is the run's, not the page's: an address that carries it is compared without it.
@@ -120,21 +129,26 @@ function describeActive(regionSel) {
 }
 
 async function tabOrder(page, regionSel) {
-  // Start from the region's first focusable: focus the region's start, then Tab until focus leaves.
+  // Start from the region's first focusable: focus the region's start, then Tab until focus leaves, or until it returns
+  // to the first stop (one lap: the region keeps Tab inside it; the row says it wrapped).
   await page.evaluate((sel) => {
     const r = document.querySelector(sel);
     const first = r && r.querySelector('input, select, textarea, button, a[href]');
     if (first) { first.focus(); }
+    window.__fieldTableFirstStop = document.activeElement;
   }, regionSel);
   const order = [];
+  let wrapped = false;
   const firstDesc = await page.evaluate(describeActive, regionSel);
   if (firstDesc) order.push(firstDesc);
   for (let i = 0; i < 40; i++) {
     await page.keyboard.press('Tab');
+    if (firstDesc && await page.evaluate(() => document.activeElement === window.__fieldTableFirstStop)) { wrapped = true; break; }
     const d = await page.evaluate(describeActive, regionSel);
     if (!d) break;
     order.push(d);
   }
+  if (wrapped) order.wrapped = true;
   // A field's focus mark is read on a KEYBOARD focus (Tab), so :focus-visible applies: re-read the text
   // fields' marks by tabbing to each.
   return order;
@@ -201,6 +215,7 @@ for (const pg of PAGES) {
   }
   const rec = { path: pg.path, controls: await page.evaluate(readControls, region) };
   rec.tabOrder = await tabOrder(page, region);
+  if (rec.tabOrder.wrapped) rec.tabWrapped = true;
   result.pages[pg.id] = rec;
   await context.close();
 }

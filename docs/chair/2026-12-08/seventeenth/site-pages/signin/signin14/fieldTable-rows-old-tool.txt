@@ -1,0 +1,12 @@
+EQUAL  pages.modal.controls (134 lines)
+DIFFER pages.modal.tabOrder (62 lines)
+EQUAL  presses.modal (152 lines)
+EQUAL  signinWays (what each sends) (76 lines)
+EQUAL  signinLeads (4 lines)
+EQUAL  pages.set-new-password (39 lines)
+EQUAL  pages.verify-email (39 lines)
+EQUAL  pages.confirm-email (39 lines)
+DIFFER presses.set-new-password (20 lines)
+DIFFER presses.verify-email (20 lines)
+DIFFER presses.confirm-email (20 lines)
+modal tabOrder stops: base 12 this 41 tabWrapped false

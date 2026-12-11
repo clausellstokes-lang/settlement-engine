@@ -1893,3 +1893,35 @@ FOR THE OWNER (P5): no visitor sees anything change from P5. It is the proof tha
 person to the sign-in: after a new password is set the person is shown the sign-in pop-up over the landing with the line
 that the password is set; "Go to sign in" on Verify email and Email confirmed and "Back to sign in" on New password open
 the pop-up to sign in; "Send a reset link" opens it to forgot password. No word moved.
+
+### P6, FIRST COMMIT: RULING (i), THE FIELD TABLE'S TAB WALK READS ONE LAP (the tool only; no product file, no test)
+
+THE CHANGE (`tools/fieldTable.mjs`): the Tab walk ends at the first return to its first stop (the element itself, held
+in the page), and the region's row then carries `tabWrapped: true`; a region Tab leaves ends as before. `--compare`
+prints the regions that wrapped and compares the lap, not the mark (as it already left the focus mark out). The base
+file `part0/fieldTable-base-1440-presses.json` is not re-made.
+| arm (`signin14/fieldTable-rows-*.txt`: the rows of record of the tip's configured build `7d83f4da4` beside the base file) | old tool | new tool |
+|---|---|---|
+| the pop-up's Tab order (`pages.modal.tabOrder`) | DIFFER: 41 stops (laps), base 12 | EQUAL: 12 stops, `tabWrapped: true` |
+| the pop-up's controls; every press in the pop-up; what each way of signing in sends; where a success leads; the three mail pages' controls and Tab order | EQUAL | EQUAL |
+| the three mail pages' presses | DIFFER | DIFFER (the same three lines; see below) |
+Both tools were run as scratch copies without the one way that clicks the gone foot link "Create an account" (it cannot
+run since step 3; it leaves the tool in P6's commit, ruling (ii)). The mail pages' presses differ only where they read
+`main`, which now holds the landing behind the pop-up: after "Back to sign in" (New password) and "Go to sign in"
+(Verify, Confirmed) `main` holds no field (the fields stand in the pop-up: P5's arms), and the landing's own gallery
+request and its three status chips are read in `main`. No field, name, kind, order, autocomplete or request of a form
+moved. Reading: `signin14/fieldTable-tip-firstlap.json`.
+
+THE READER'S TABLE (ruling (i)):
+| tool | before | after |
+|---|---|---|
+| `tools/fieldTable.mjs`, the Tab walk | Tab until the focus leaves the region (40 presses at most); the pop-up since P2 gave 41 stops | Tab until the focus leaves the region OR returns to its first stop: one lap, marked `tabWrapped`; the comparison of record is the lap |
+
+### RULING (iv)'S MEASURE: (a)
+
+In a scratch worktree of `7d83f4da4` (outside the tree) the three page files were removed, and
+`tests/lint/sourceCitationIntegrity.walker.test.js` was run through `gate-tail.sh` there and on the base. Each red: one
+arm, ARM 2 ("no NEW past-EOF citation in a live document"), with the same 26 rows, EQUAL LINE FOR LINE
+(`signin14/citation-arm2-base.txt` beside `signin14/citation-arm2-without-the-three-pages.txt`); none names the three
+pages (the walker reads a citation of a removed file as removed, not as past its end); ARM 2's only-shrinks control
+green on both, so no baselined row clears and none is deleted. (a): P6 is built. Sent to the chair in one line.
