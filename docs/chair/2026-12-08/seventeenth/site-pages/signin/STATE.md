@@ -2103,3 +2103,26 @@ opens: old, "Sign in" on the custom content card took the reader to the landing 
 there went on to /create; new, the pop-up opens over the Compendium, and closing it or signing in leaves the reader there.
 FOR THE JOINER (G2): `src/components/compendium/CustomContentGate.jsx`, one line added (`const setAuthModalOpen =
 useStore(s => s.setAuthModalOpen);`) and one changed (the anonymous "Sign in" button's `onClick`).
+
+### P7 G3: THE LIBRARY'S "SIGN IN" OPENS THE POP-UP OVER THE LIBRARY (`5f1977c50`)
+
+THE CHANGE (`src/components/SettlementsPanel.jsx`, a page file: one line added, one changed): the store's opener selected
+(`const setAuthModalOpen = useStore(s => s.setAuthModalOpen);`), and the `onSignIn` handed to `SaveQuotaMeter` from
+`() => onNavigate?.('signin')` to `() => setAuthModalOpen(true)` (sign in, the form the road reached). `SaveQuotaMeter.jsx`
+untouched (it shows "Sign in" to an anonymous reader only).
+| arm (`e2e/signin-one-container.spec.js`, describe `SIGNIN 15 P7 G3`) | base `697432a61` | built | plant `road` (`onNavigate?.('signin')` restored; restored, sha256 equal) |
+|---|---|---|---|
+| at 1440: the pop-up in sign in ("Welcome back", its password field and "Forgot password?") over the Library, the address /settlements, no landing under it; closed by Close, the reader still in the Library | RED (`the address stays the Library's`: received /signin) | green | RED |
+| the same at 390 | RED (received /signin) | green | RED |
+| a password sign-in made in that pop-up (answered from fixed data with a made-up session) leaves the reader at /settlements | RED (received /create) | green | RED |
+GATES BY NAME: the three arms; every test file that names `SettlementsPanel` or `SaveQuotaMeter` (45 files, 556 passed, 14
+skipped, none failed); `npx eslint` of the file: clean.
+FOR THE OWNER (G3), old beside new. OLD: in the Library, "Sign in" on the strip "Sign in free to save up to 3 settlements"
+took the reader to the landing with the pop-up over it (the address /signin); closing it left them on the landing (/home);
+signing in sent them to /create. NEW: the pop-up opens over the Library (the address stays /settlements); closing it or
+signing in leaves them in the Library. No word moved.
+FOR THE JOINER (G3): `src/components/SettlementsPanel.jsx`, the line `const setAuthModalOpen = useStore(s =>
+s.setAuthModalOpen);` added after `setGoodsToggles`'s, and the `onSignIn` of `<SaveQuotaMeter>` changed; nothing else.
+THE COMPARISON OF RECORD at `5f1977c50`: (b) against `signin14/fieldTable-p6.json`: **EQUAL (2249 lines)**
+(`signin15/fieldTable-g3.json`); (a) `signin15/fieldTable-rows-g3.txt`: the same rows as G2's, line for line (the ruled
+three DIFFER, and `signinWays` as said under G2).
