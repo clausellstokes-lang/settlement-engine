@@ -20,6 +20,9 @@
  *     guard): each at or below the live tab's record in dossierDeviceCeilings.base.json; and THE TELLS at zero.
  * (e) EVERY NAME A LINK (the owner's X-20; the eighteenth chair's E-5 point 5): a link to a house lands on that house's
  *     own entry; every house keeps its own address and a run gets its own, on an element of its own.
+ * THE PATTERN'S GUARD (E-34; LOOK HOUSES 3, unit 0): the module tests/ui/lookPatternGuard.js runs (a) and (c) in every state
+ * of its table, on both fixture towns, the hand-built case and the whole corpus, with the order, every attribute and the
+ * tracked reads beside them. Guard (b) stays as built; the security reader showed it proves nothing of the players' face.
  */
 import React from 'react';
 import { readFileSync } from 'node:fs';
@@ -44,6 +47,11 @@ import InstitutionsRoll, { runAddressOf } from '../../src/components/organic/pro
 import { housesAndFabricOf } from '../../src/components/organic/proving/institutionsView.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../src/components/dossier/useNavigateToEntity.js';
+import {
+  FACE_STATES, pagesOf, inputOf, figuresOf, figureOrderFaults, rowOrderFaults, carriedBy, attributesOf, attributeFaults, trackReads, readFaults,
+} from './lookPatternGuard.js';
+// the module's stand-in for the backend's reader (its head comment): the table's roads read their rows through it
+vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
@@ -576,7 +584,8 @@ describe('E-28 point 5: every name of a Backs or Services line sits in the twin\
  * the colour and weight of the words it stands in with the kit's hairline underline, never in the old link's gold and
  * bold. Mounted as the app mounts the tab (the dossier's entity index provided, so a name resolves to the live link), on
  * the owner's page and on a players' page at rest: every live link the roll draws reads the look's constant as its own
- * style. NAMED, not the roll's: the links inside the card's quote (the live CardVoice; the voice is another unit's).
+ * style. No link is exempt: the live voice draws no link (E-38 point 6), so a link inside the card's quote would be read
+ * as any other, and the arm holds that none stands there.
  */
 const TABS = [{ id: 'institutions' }, { id: 'services' }, { id: 'npcs' }, { id: 'power' }, { id: 'overview' }];
 function AsTheApp({ settlement, viewer, children }) {
@@ -594,9 +603,10 @@ describe('E-28 point 6: every link the roll draws reads the look\'s link form, n
       for (const [state, { project, props, voices }] of Object.entries(STATES)) {
         const rec = project(T);
         const view = await mount(<AsTheApp settlement={rec} viewer={{ playerView: props.playerView, publicDossier: props.publicDossier }}><InstitutionsRoll settlement={rec} {...props} /></AsTheApp>, rec, voices);
-        const links = [...view.container.querySelectorAll('button[data-entity-type], button[aria-haspopup="dialog"]')].filter((b) => !b.closest('[data-testid="card-voice"]'));
+        // no link is exempt (E-38 point 6: the live voice draws no link): a link inside the card's quote is read as any other
+        const links = [...view.container.querySelectorAll('button[data-entity-type], button[aria-haspopup="dialog"]')];
         const off = links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_hairline/.test(b.style.textDecorationColor || ''));
-        now[`${t.seed} / ${state}`] = { links: links.length, off: off.map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
+        now[`${t.seed} / ${state}`] = { links: links.length, inVoice: links.filter((b) => b.closest('[data-testid="card-voice"]')).length, off: off.map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
         cleanup();
       }
     }
@@ -604,6 +614,166 @@ describe('E-28 point 6: every link the roll draws reads the look\'s link form, n
   test('each link in the colour and weight of its words, with the hairline underline', () => {
     expect(now['look-city / owner'].links, 'NON-VACUITY: the city resolves its names to the live links').toBeGreaterThan(100);
     expect(now['look-city / players stamped at rest'].links).toBeGreaterThan(50);
+    expect(Object.values(now).reduce((n, r) => n + r.inVoice, 0), 'the voice draws no link on any page of this arm').toBe(0);
     expect(Object.entries(now).flatMap(([at, r]) => r.off.slice(0, 3).map((x) => `${at}: ${x} (${r.off.length} in all)`))).toEqual([]);
+  });
+});
+
+// ── THE PATTERN'S GUARD (E-34; the module tests/ui/lookPatternGuard.js, picked whole from the look's lane) ───────────────
+/**
+ * THE TABLE (LOOK HOUSES 3, unit 0): every state of the module's table (FACE_STATES, the reader's own names, each through
+ * the product's own roads and the host's own step), on both fixture towns, on the hand-built case of E-27 (P2), and on
+ * every birth of the corpus (E-40 point 4 (ii): measured on LOOK HOUSES 3's container, the whole table runs under five
+ * minutes, the sixty births in 272 s and the fixture towns with the hand-built case in 16 s, so every run takes it whole).
+ * Each page is mounted once a
+ * side through the module's tracked reads, and held by: (a) the characters' comparison and its PENDING list as built,
+ * first paint and every fold open, with the players' rule on every page that is not the owner's, and the counts, figures
+ * and runs as (a) and (c) above hold them; (b) THE ORDER: the figures in the page's order (first paint and every fold
+ * open), the runs in the live order, the houses of each run in the live order, the names of each Backs line and of each
+ * Services line in the live order; (c) EVERY ATTRIBUTE on every page that is not the owner's, less the roll's constants;
+ * (d) THE TRACKED READS: the roll reads no field the live tab does not read in the same state.
+ */
+const lower = (s) => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+/** The live tab's lists, in its order: the runs, the houses of each run, the names of each Backs and Services line. */
+function liveOrdersOf(c) {
+  const lists = {};
+  for (const [roll, sel] of [['stack', '[data-testid="institutions-stack"]'], ['fabric', '[data-testid="institutions-fabric"]']]) {
+    const cards = [...(c.querySelector(sel)?.querySelectorAll('[data-testid="institution-card"]') || [])];
+    const cats = cards.map((card) => [...card.firstElementChild.children].slice(1).find((el) => !el.dataset.testid && !MARKS.has(el.textContent))?.textContent || '');
+    const runs = [];
+    cards.forEach((card, i) => { if (i === 0 || cats[i] !== cats[i - 1]) runs.push({ word: lower(cats[i]), ids: [] }); runs[runs.length - 1].ids.push(card.id); });
+    lists[`${roll}: the runs`] = runs.map((r) => r.word);
+    runs.forEach((r, k) => { lists[`${roll}: run ${k}'s houses`] = r.ids; });
+    for (const card of cards) {
+      const backs = card.querySelector('[data-testid="institution-backs"]');
+      if (backs) lists[`${card.id}: Backs`] = [...backs.children].slice(1).filter((el) => !el.dataset.testid && el.tagName !== 'BUTTON').map((el) => lower(el.textContent));
+      const svc = [...card.querySelectorAll('[data-testid="institution-service"]')];
+      if (svc.length) lists[`${card.id}: Services`] = svc.map((el) => lower(el.textContent));
+    }
+  }
+  return lists;
+}
+/** The roll's lists, read as the live tab's are. */
+function rollOrdersOf(c) {
+  const lists = {};
+  const group = c.querySelector('h3.lk-group');
+  const entries = [...c.querySelectorAll('section.lk-entry')];
+  for (const roll of ['stack', 'fabric']) {
+    const mine = entries.filter((e) => (group && (group.compareDocumentPosition(e) & 4) ? 'fabric' : 'stack') === roll);
+    const runs = [];
+    for (const e of mine) {
+      const word = e.querySelector('.lk-entry__key')?.textContent || e.querySelector('.lk-entry__parts')?.textContent;
+      if (word || runs.length === 0) runs.push({ word: lower(word), ids: [] });
+      runs[runs.length - 1].ids.push(e.id);
+    }
+    if (runs.length) lists[`${roll}: the runs`] = runs.map((r) => r.word);
+    runs.forEach((r, k) => { lists[`${roll}: run ${k}'s houses`] = r.ids; });
+    for (const e of mine) {
+      const backs = e.querySelector('[data-testid="institution-backs"]');
+      if (backs) lists[`${e.id}: Backs`] = [...backs.children].filter((el) => !el.matches('.lk-houses-mark, .lk-houses-verb')).map((el) => lower(el.textContent));
+      const svc = [...e.querySelectorAll('[data-testid="institution-services"] > .lk-houses-name')];
+      if (svc.length) lists[`${e.id}: Services`] = svc.map((el) => lower(el.textContent));
+    }
+  }
+  return lists;
+}
+/**
+ * THE ROLL'S CONSTANTS (c): the kit's and the roll's own classes (`lk-`, and the kit's surface `oc-surface`), the "?"
+ * mark's role, the roll's test hooks that the live tab also
+ * uses as hooks, and each run's address, which is built from the category word the page prints (runAddressOf). Nothing
+ * else of the roll's markup is excused: every other value is one the live page carries or words it prints.
+ */
+function rollConstant(name, value) {
+  if (name === 'class') return value.split(/\s+/).every((k) => !k || k.startsWith('lk-') || k === 'oc-surface');
+  if (name === 'role') return value === 'img'; // the kit's "?" mark, the same on every page (LOOK FACE CHECK 1's twin-only markup)
+  if (name === 'id') return /^institutions-run-/.test(value);
+  if (name === 'data-testid') return /^institution(s)?-/.test(value) || value === 'card-voice';
+  return false;
+}
+/** One page of the table, both sides, every arm: its faults. */
+async function tablePage(p) {
+  const audience = p.props.publicDossier || p.props.playerView ? 'player' : 'owner';
+  const out = {}; let carried = null; let attrFaults = []; let attrN = 0;
+  for (const [side, El] of [['live', InstitutionsTab], ['roll', InstitutionsRoll]]) {
+    const tr = trackReads(p.record);
+    const view = await mount(<El settlement={tr.record} {...p.props} />, tr.record, p.voices);
+    const c = view.container;
+    const visible = chars(c, true); const firstFigures = figuresOf(c, true);
+    const cards = side === 'live' ? liveCardsOf(c) : rollEntriesOf(c);
+    const breaks = side === 'live' ? liveBreaksOf(c) : rollBreaksOf(c);
+    const digits = (c.textContent.match(/\d/g) || []).length;
+    await openEverything(c);
+    const orders = side === 'live' ? liveOrdersOf(c) : rollOrdersOf(c);
+    if (side === 'live') carried = carriedBy(c);
+    else if (p.players) { attrFaults = attributeFaults(carried, c, rollConstant); attrN = attributesOf(c).length; }
+    out[side] = { visible, all: chars(c, false), firstFigures, allFigures: figuresOf(c, false), cards, breaks, digits, orders, fields: tr.fields };
+    cleanup();
+  }
+  const faults = [];
+  for (const pin of ['visible', 'all']) {
+    const live = new Map(out.live[pin]);
+    if (p.players) for (const d of more(live, out.roll[pin])) faults.push(`${pin}: the players' roll prints more: ${d}`);
+    for (const x of PENDING) x.apply(live, p.record, out.roll[pin], { pin, audience });
+    for (const d of differ(live, out.roll[pin])) faults.push(`${pin}: ${d}`);
+  }
+  if (out.live.digits !== out.roll.digits) faults.push(`figures: live ${out.live.digits} digit(s), roll ${out.roll.digits}`);
+  if (JSON.stringify(out.live.breaks) !== JSON.stringify(out.roll.breaks)) faults.push(`runs: live ${out.live.breaks.join(',')} roll ${out.roll.breaks.join(',')}`);
+  if (JSON.stringify(out.live.cards) !== JSON.stringify(out.roll.cards)) faults.push('counts: the entries are not the live cards, one for one');
+  faults.push(...figureOrderFaults(out.live.firstFigures, out.roll.firstFigures).map((f) => `first paint: ${f}`));
+  faults.push(...figureOrderFaults(out.live.allFigures, out.roll.allFigures).map((f) => `every fold open: ${f}`));
+  for (const list of new Set([...Object.keys(out.live.orders), ...Object.keys(out.roll.orders)])) faults.push(...rowOrderFaults(list, out.live.orders[list] || [], out.roll.orders[list] || []));
+  faults.push(...attrFaults.map((f) => `attribute: ${f}`));
+  faults.push(...readFaults(out.live.fields, out.roll.fields));
+  return { faults, houses: out.roll.cards.length, lists: Object.keys(out.live.orders).length, attributes: attrN };
+}
+/** Every page of the table for one town, each distinct input once: { 'state / face': result }. */
+async function tableOf(T) {
+  const done = new Map(); const res = {};
+  for (const p of await pagesOf(T, { vi })) {
+    const key = `${inputOf(p)}|${p.players}`;
+    if (!done.has(key)) done.set(key, await tablePage(p));
+    res[`${p.state} / ${p.face}`] = done.get(key);
+  }
+  return res;
+}
+const faultsOf = (res, at) => Object.entries(res).flatMap(([k, r]) => r.faults.slice(0, 4).map((f) => `${at} / ${k}: ${f}${r.faults.length > 4 ? ` (${r.faults.length} in all)` : ''}`));
+
+describe('THE PATTERN\'S GUARD on the two fixture towns and the hand-built case: every state of the table, every arm', () => {
+  const now = {};
+  beforeAll(async () => {
+    shim();
+    await loadGenerationLawPayloads();
+    await loadVoices();
+    for (const t of FIXTURE_TOWNS) now[t.seed] = await tableOf(born(t.settType, t.seed));
+    // E-27 (P2), the hand-built case, through every state (the module's HAND_BUILT_STATE)
+    const T = born('thorp', 'look-thorp');
+    const fabricRow = (T.institutions || []).find((inst) => housesAndFabricOf(T, 'owner').fabric.some((e) => e.inst === inst));
+    T.npcs[0].institution = { kind: 'house', key: fabricRow.name, title: 'Keeper', veiled: false };
+    now['hand-built: a fabric row named as a person\'s house'] = await tableOf(T);
+  }, 900000);
+  test('every state the module names is run on each town, and each page holds every arm', () => {
+    for (const [at, res] of Object.entries(now)) {
+      const states = new Set(Object.keys(res).map((k) => k.split(' / ')[0]));
+      expect([...states], at).toEqual(FACE_STATES.map((s) => s.name));
+    }
+    // NON-VACUITY: the city's owner page prints its 73 houses and reads its lists; a players' page reads attributes
+    expect(now['look-city']['the owner\'s page / the owner\'s own dossier'].houses).toBe(73);
+    expect(now['look-city']['the owner\'s page / the owner\'s own dossier'].lists).toBeGreaterThan(100);
+    expect(now['look-city']['players at rest, stamped / link'].attributes).toBeGreaterThan(100);
+    expect(Object.entries(now).flatMap(([at, res]) => faultsOf(res, at))).toEqual([]);
+  });
+});
+
+describe.each(CORPUS_SIZES)('THE PATTERN\'S GUARD on the corpus: ten %s births, every state of the table', (size) => {
+  const now = {};
+  beforeAll(async () => {
+    shim();
+    await loadGenerationLawPayloads();
+    await loadVoices();
+    for (let i = 0; i < CORPUS_PER_SIZE; i++) now[`houses-roll-${size}-${i}`] = await tableOf(born(size, `houses-roll-${size}-${i}`));
+  }, 1800000);
+  test('no fault on any page of the table', () => {
+    expect(Object.keys(now)).toHaveLength(CORPUS_PER_SIZE);
+    expect(Object.entries(now).flatMap(([at, res]) => faultsOf(res, at))).toEqual([]);
   });
 });

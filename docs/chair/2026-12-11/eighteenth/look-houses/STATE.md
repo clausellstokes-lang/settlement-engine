@@ -1,7 +1,8 @@
 # LOOK HOUSES 3 (the eighteenth chair; `git rev-parse HEAD` at seating: 4e5a5edd0e2a6bde20663df61cab60eeb4e5a640, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 18:36 UTC, 2026-12-11)
 
 The units, in the start file's order: W, the wrapped row (E-38 point 2); 0, the pattern's guard under Institutions' guard
-(the module's commit is 85e24b99e0, E-41); 1, Services' twin from the draft; 2, the minting with names resolved.
+(the module's commit is 85e24b99e0, E-41); W2, a name longer than its row (E-43 point 1 (b)); 1, Services' twin from the
+draft; 2, the minting with names resolved.
 `signing-red-set.mjs` at seating: RED 202, LIST 202, EQUAL. THE KIT'S "?" NOT YET CURED (no commit named on the record).
 
 ## UNIT W, THE WRAPPED ROW (RULED E-38 point 2: a name that opens a row stands at the label's left edge)
@@ -51,6 +52,57 @@ under the label, as on the live tab, where it started a short gap to the right.
 prints changed but layout: no markup or word moved (the guard's comparison green). (iii) `DEVICE_CHOICES` untouched.
 (iv) `signing-red-set.mjs` EQUAL before and after. (v) No label and no parting of names changed. (vi) No new arm
 (NOT ARMED, above). (vii) The base's reds stand as they stood: none met in these gates.
+
+## THE PICK (E-41): the module's commit 85e24b99e0, picked alone: e0863078df
+PROOFS: the pick's stat adds two files and changes none (`tests/ui/lookPatternGuard.js` 328 lines,
+`tests/ui/lookPatternGuard.test.jsx` 166); no line of the module changed. Its self-test on this branch: 12 of 12 green.
+ITS PLANTS RED IT: the row-order faults answered empty and the tracked reads answered empty, together: 2 of 12 red (the
+row order's plant and the reads' plant); the file restored, sha256 equal, the tree clean.
+
+## UNIT 0, THE PATTERN'S GUARD UNDER INSTITUTIONS' GUARD (E-34; E-40 point 4; E-41)
+ONE COMMIT, the guard alone (`tests/ui/institutionsRollProves.test.jsx`); no twin's source changed. THE NEW ARM, "THE
+PATTERN'S GUARD": every state of the module's table (FACE_STATES, its ten names, each through the product's own roads and
+the host's own step), each distinct input mounted once a side through the module's tracked reads, on both fixture towns,
+on the hand-built case of E-27 (P2) and on all sixty births of the corpus. On every page: (a) the characters' comparison
+and its PENDING list AS BUILT (one line, unchanged; no line added), first paint and every fold open, the players' rule on
+every page that is not the owner's, the digits, the runs' breaks and one entry per live card as (a) and (c) hold them;
+(b) THE ORDER: the figures in the page's order, first paint and every fold open; the runs in the live order (stack and
+fabric); the houses of each run in the live order; the names of each Backs line and of each Services line in the live
+order; (c) EVERY ATTRIBUTE on every page that is not the owner's, less the roll's constants, each named in the guard
+(the kit's and the roll's classes, `lk-` and the surface's `oc-surface`; the "?" mark's `role="img"`; each run's address,
+built from a category word the page prints; the roll's test hooks); (d) THE TRACKED READS: the roll reads no field the
+live tab does not read in the same state. The hand-built cases, the fabric entry's arm, the wrapper's arm and the link's
+arm stay as built; guard (b) stays as built and is counted as no proof.
+THE TIME, RULED BY E-40 point 4 (ii): the whole table measured on this container: the sixty births 271.8 s, the fixture
+towns with the hand-built case 16 s, about 4 min 48 s in all, UNDER FIVE MINUTES, so the guard runs the whole table in
+every run; no long run is owed and no narrowing is made. NAMED: the figure stands near the line; the whole file now runs
+in 341 s (23 of 23).
+THE LINK'S ARM: NO LINK IS EXEMPT (E-38 point 6). The exemption for a link inside the card's quote is taken out, and the
+arm holds that none stands there: on the four pages it mounts (both fixture towns, the owner's page and a players' page at
+rest) 0 links stand inside a voice. No page of the arm held such a link.
+RED AT ITS BASE, GREEN AT ITS TIP: the arm is new; its first run on the fixtures found only the roll's two constants not
+yet named (the surface's class, the "?" mark's role), each the same on every page and carrying nothing of the record;
+named, then green. No fault of the twin was found by any new arm.
+THE PLANTS, each in the twin's file, each red on the new arm, the file restored and its sha256 read equal after each
+(bd77c2d75799765d):
+| Plant (the reader's name) | Before this commit (the reader) | Now |
+|---|---|---|
+| I1, a record field printed on a players' page | red | RED (the words: a digit the live page lacks) |
+| I2, the same carried in an attribute outside the five | green | RED (every attribute) |
+| I3, both audiences read from playerView alone | green | RED (on the Reveal DM content face: the players' roll prints more) |
+| I4, a house's stored description read and printed nowhere | the census's | the census's (not re-run by me) |
+| I4b, a field the live tab does not read, read and printed nowhere | green | RED (the tracked reads: `.npcs[].secret`) |
+| I5, the houses' order reversed | red | RED (the runs; the houses of a run) |
+| a Services line's names reversed (this unit's) | not run | RED (the order of a line's names) |
+NAMED, NO PLANT REDS IT: THE FIGURES' ORDER on this tab. Institutions prints no figure on either side (the digit count
+holds it at equal), so the order has nothing to order; a figure planted reds the digit count first. Not hardened.
+GATES BY NAME (19:05 to 19:17 UTC): the guard whole, 23 of 23 (341 s); the module's self-test 12 of 12; 21 walker files
+(dossierMountRegistry, economyReadModelCoverage, chainPrintSites, houseDescReader, resourceLabelSeam, presumedThings,
+nameListColumns, rawColorLiteral, worldPulseFateTotality, styleLaw, rawButtonBaseline, organicVars, institutionLabelSeam,
+the security census houseDescReadCensus, writerReach, phoneChromeFloor, factLayers, proseNumerics, proseWiringCensus,
+styleShorthandLonghand, lucideTotality) with organicSamples and organicHousesTowns: 17 failing lines, each the base's own,
+read equal to the base's run (e7669d91ed) line for line; eslint on the three test files clean; `signing-red-set.mjs` EQUAL
+(202, 202).
 
 # LOOK HOUSES 2 (the eighteenth chair; `git rev-parse HEAD` at seating: aeee942f9f95ddddbccedf45b4836394a33df9b6, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name before the first mint of 16:35 UTC, 2026-12-11)
 
