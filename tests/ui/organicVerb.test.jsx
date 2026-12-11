@@ -128,4 +128,64 @@ describe('the kit\'s verb (unit K2)', () => {
     expect(e.hasAttribute('aria-pressed')).toBe(false);
     expect(css).toMatch(/\.lk-verb\[aria-pressed='true'\] \.lk-verb__text \{[^}]*text-decoration-color: var\(--_rubric\)/);
   });
+
+  it('(9) a verb draws one underline, its words\' own, on a page and off one, as an anchor and as a button (unit K4)', () => {
+    // The sheets' own cascade for `text-decoration` (the shorthand and its line), read rule by rule: the app's eager sheet
+    // (organic.css, with its prose link rule) and then the kit's; the browser's own underline of a link beneath both. Each
+    // rule that sets the line and matches the element is weighed by its selector's specificity, then by its order.
+    const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
+    const rulesOf = (text) => {
+      const out = []; const s = strip(text); let depth = 0; let start = 0; const heads = [];
+      for (let i = 0; i < s.length; i += 1) {
+        if (s[i] === '{') { heads.push(s.slice(start, i).trim()); depth += 1; start = i + 1; }
+        else if (s[i] === '}') {
+          const head = heads.pop(); depth -= 1;
+          if (head && !head.startsWith('@')) out.push({ selectors: head.split(',').map((x) => x.trim()), body: s.slice(start, i) });
+          start = i + 1;
+        }
+      }
+      return out;
+    };
+    const lineOf = (body) => {
+      const m = [...body.matchAll(/(?:^|;)\s*text-decoration(?:-line)?\s*:\s*([^;]+)/g)].at(-1);
+      return m ? (/underline/.test(m[1]) ? 'underline' : /none/.test(m[1]) ? 'none' : null) : null;
+    };
+    const specificity = (sel) => {
+      const x = sel.replace(/:where\([^)]*\)/g, '').replace(/:not\(([^)]*)\)/g, ' $1');
+      const ids = (x.match(/#[\w-]+/g) || []).length;
+      const cls = (x.match(/\.[\w-]+|\[[^\]]*\]|(?<!:):(?!:)[\w-]+/g) || []).length;
+      const types = (x.replace(/\[[^\]]*\]/g, '').match(/(?:^|[\s>+~])[a-z][\w-]*|::[\w-]+/gi) || []).length;
+      return ids * 1e6 + cls * 1e3 + types;
+    };
+    const app = readFileSync(resolve(process.cwd(), 'src/styles/organic.css'), 'utf-8');
+    const rules = [...rulesOf(app), ...rulesOf(css)].map((r, order) => ({ ...r, order, line: lineOf(r.body) })).filter((r) => r.line);
+    const drawn = (el) => {
+      let best = el.tagName === 'A' && el.hasAttribute('href') ? { w: -1, order: -1, line: 'underline' } : { w: -1, order: -1, line: 'none' };
+      for (const r of rules) for (const sel of r.selectors) {
+        let hit; try { hit = el.matches(sel); } catch { hit = false; }
+        const w = hit ? specificity(sel) : -2;
+        if (hit && (w > best.w || (w === best.w && r.order > best.order))) best = { w, order: r.order, line: r.line };
+      }
+      return best.line;
+    };
+    const forms = (
+      <>
+        <Verb href="#a">Open the crisis</Verb>
+        <Verb onAction={() => {}}>Session Mode</Verb>
+        <Verb onAction={() => {}} main hint="Lock it for play.">Canonize for Campaign</Verb>
+        <Verb onAction={() => {}} pressed>Narrated</Verb>
+        <Verb launch href="#l">Export PDF</Verb>
+        <Verb launch onAction={() => {}}>Export PDF</Verb>
+      </>
+    );
+    const { container } = render(<><article className="lk-page"><div className="oc-prose">{forms}</div>{forms}</article>{forms}</>);
+    const verbs = [...container.querySelectorAll('.lk-verb')];
+    expect(verbs.length).toBe(18);
+    for (const v of verbs) {
+      const where = `${v.tagName.toLowerCase()} "${v.textContent}" ${v.closest('.lk-page') ? 'on a page' : 'off a page'}${v.closest('.oc-prose') ? ' in prose' : ''}`;
+      const words = v.querySelector('.lk-verb__text');
+      expect(drawn(v), `${where}: the verb itself draws no underline`).toBe('none');
+      expect(drawn(words), `${where}: its words draw their own`).toBe(v.classList.contains('lk-verb--launch') ? 'none' : 'underline');
+    }
+  });
 });
