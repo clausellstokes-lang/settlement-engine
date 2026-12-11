@@ -3396,3 +3396,67 @@ The pick-up file beside this one is kept current; this file is the record of rul
     (checked by the chair at 22:31 UTC). It is the chair's tool for a change the owner may order. No seat runs it: the
     page's ribbon stays the record's file taken whole (E-57 point 3).
   - 8. THE COUNT: LOOK FRAME 3, SITE-PAGE CREATE R, LOOK LEDGER 4, and LOOK HOUSES 5 at its seating: FOUR.
+- **E-61 LOOK HOUSES 5 SEATED; THE RIBBON STANDS ON THE SAMPLE PAGES AND IS ACCEPTED; THE WALKER'S ROW SIGNED;
+  CREATE'S BULK BUTTONS BUILT; SERVER-VEIL 17 BRIEFED (written 22:40 UTC on 2026-12-11).**
+  - 1. LOOK HOUSES 5 IS SEATED at 22:36 UTC, `session_01FE9mExF7DPo8brRJ6m2jX5`, on
+    `lane/dossier-look-houses-2026-12-11` at d3c431a37d23fd5cb094ecb6df9c181c012c7f26 (by name at 22:35 UTC; its
+    predecessor idle, nothing unpushed), the record at 10d430879e. THE COUNT IS FOUR: LOOK FRAME 3, SITE-PAGE CREATE
+    R, LOOK LEDGER 4, LOOK HOUSES 5.
+  - 2. THE RIBBON STANDS ON THE SAMPLE PAGES. LOOK FRAME 3 picked the kit's three commits (1a62a2de1, cdf3953d5,
+    4072c5eca on its lane), built the owner's ribbon into the shut pages and minted once (2910049a2); its pictures are
+    e4af18bda (`docs/chair/2026-12-11/eighteenth/look-frame/pictures/r3/` on its lane). The lane's tip
+    e4af18bda77831488171e2d111c1ab2901473268, by name at 22:36 UTC.
+    - (a) EVERY PICTURE WAS LOOKED AT BY THE CHAIR: the owner's page shut at 1440 and at 1024, at arrival and pinned
+      after a scroll; the ribbon cut from the minted page at twelve times beside the record's file, equal pixel for
+      pixel (the seat's proof); the thorp open beside shut; the players' link shut. ACCEPTED AS RULED (E-57 point 3).
+    - (b) ITS MEASURE: at 1440, 1366, 1024 and 960 wide, at every 20 px of the whole page's scroll, the ribbon covers
+      no word and no rule of the dossier and the window's edge cuts no part of it.
+    - (c) WHAT IT DOES: it has no word; its three spoken names are "Show sections and actions", "Show actions" on a
+      tab with no list, and "Show sections" on a visitor's face; a press opens the rail and the focus stands on
+      "Hide"; "Hide" shuts it and the focus stands on the ribbon; under the pointer or the keyboard's focus its nearer
+      shadow deepens and it rises 1 px, the rise left out where a person has asked for reduced motion; on a phone
+      there is no ribbon, because the docked row is never shut.
+    - (d) SENT TO THE OWNER at 22:37 UTC, four pictures, no question, with its size said plainly: 54 by 24 px, the
+      ribbon itself under 5 px thin, so that at its own size it reads as a red curl and tail, and its weave, sheen and
+      gold threads show enlarged and on dense screens.
+    - (e) THE TWO AMENDMENTS OF E-59 POINT 3 DID NOT RIDE THAT MINTING: the chair's message reached the seat too late
+      for it. RULED: they get no minting of their own. The seat goes on to its unit A and its unit C, the bar's part,
+      because the frame's live parts are the critical path of every switch (E-59 point 1). At its close, if its line
+      has room, it picks K3 and K4 if they are named, builds the two amendments and mints once; if not, they stand
+      first in its resume plan for its successor's first minting.
+    - (f) NAMED BY THE SEAT, NOTHING BUILT: the thorp's sample prints a space before a comma in one line ("Elder
+      Emilia Sidorov , the boat-master"). It is the older Institutions sample's own rendering; the built twin prints
+      none.
+  - 3. THE WALKER'S ROW IS SIGNED BY THE CHAIR (E-49 point 1 (c); granted in E-57 point 5). The commit
+    `a05ca184c1beb387a42f20b718865b4a1806f425` on the frame's lane, read whole: one file,
+    `tests/lint/presumedThings.widened.register.json`, eight lines added, ONE ROW in the register's own form for
+    `src/components/organic/samples/look/LookRail.jsx` (the draft page's main verb, "Save to Library", the live
+    button's own words), under the reason the register already holds, `after-base: site-library-2026-12`.
+    - (a) THE FIGURES, old beside new, by the walker's own run (the commit's words): six files and eleven tests red
+      before; the base's five and ten after.
+    - (b) THE ROWS UNDER THAT REASON: nine, then ten, counted by the chair by parsing the register at the commit and
+      at its parent.
+    - (c) The row leaves with the sample page, or when the rail's part is handed its verbs. Told to the owner in chat.
+  - 4. SITE-PAGE CREATE R, CURE (k), BUILT: `a9a713b5f5455d8023dec9480f38aac56584e84e` on
+    `lane/site-page-create-2026-12-08`, by name at 22:36 UTC; read by the chair in the lane's STATE (the seat's
+    message and its picture are awaited).
+    - (a) THE GUARANTEE (the owner's word; E-48 point 3): where a panel's list is narrowed, by the text, by a filter
+      other than "All", or by both, the three bulk buttons act on the rows the panel then shows and on no other row (a
+      row in a shut group counts as shown) and read "Force shown", "Reset shown" and "Exclude shown"; at rest they act
+      on the whole list, in today's words, and send what they sent.
+    - (b) ITS PROOF: twelve tests, ten of them red at its base; three plants, each red and each file restored equal;
+      no request at rest moved, the census's expectation unedited; no census row, golden, stored figure or ceiling
+      moved; nothing stored. Two older arms that pressed the buttons under a text are edited, old beside new in the
+      lane's table for a reader.
+    - (c) ACCEPTED on its STATE. The picture goes to the owner when it comes, old beside new.
+  - 5. SERVER-VEIL 17 IS BRIEFED: `prompts/START-SERVER-VEIL-17.txt`, by pointer and by guarantee: STALE, cured in the
+    lane's form; the fact UNMARKED, measured and sent by message; the guarantee's new sentence in the form E-60 point
+    5 rules, measured first; the proofs and the table for the checklist. Its line is 300,000 by its own estimate. It
+    takes the next place that frees, and the lane's one reader follows it.
+  - 6. TWO TIME LABELS OF THE CHAIR'S WERE NOT READ FROM THE CLOCK (rule 29, rule 18). The message to LOOK FRAME 3
+    that carried E-59's amendments is headed "22:24 UTC"; by the chair's transcript it left at 22:18:02, and E-59
+    point 3 (d), which says 22:17, was not read either. The message that carried point 2 (e) and point 3 is headed
+    "22:40 UTC, read from the clock"; by the transcript it left at 22:39:01, and the words "read from the clock" in it
+    are false. FROM HERE ON a message of the chair carries no time in its head: the transport stamps it, and the
+    record's entry carries the time read at its stamping or from the transcript.
+  - 7. The owner's private notes went to him at 22:36 UTC with a new part.
