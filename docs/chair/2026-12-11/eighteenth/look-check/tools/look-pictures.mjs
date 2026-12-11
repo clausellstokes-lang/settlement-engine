@@ -9,6 +9,12 @@
 //   node look-pictures.mjs dock   <sampleId> <width> <outDir> <name> [n]  (one screen, scrolled until run n's category
 //                                                                        head (0 the first; default 1) meets the docked "Jump to" row)
 //
+//   node look-pictures.mjs forms  <sampleId> <noteTitlePart> <width> <outDir> <name>
+//        the forms a sample page draws side by side under one of its notes (aside.lk-note, then .lk-forms): each form
+//        (.lk-forms__one, its label and its page) shot alone at deviceScaleFactor 2 as <name>.<k>.png
+//   node look-pictures.mjs crop   <sampleId> <cssSelector> <width> <outDir> <name>
+//        the first element the selector finds, shot alone at deviceScaleFactor 2 as <name>.png
+//
 // tab: overview institutions economics npcs history dm_notes ai_notes chronicle (the live tab's id, sf-tab-<id>).
 // Needs the dev server from the repository root: npm run dev -- --mode e2e --port 5173 --strictPort
 // The live town is born exactly as tests/design/organicSampleTowns.test.jsx births it (generateSettlementPipeline over
@@ -270,6 +276,54 @@ async function dock() {
   await browser.close();
 }
 
+// The forms under one note of a sample page, or one element of it, each shot alone.
+async function pieces(kind) {
+  const [, sampleId, what, widthArg, outDir, name] = pos;
+  const width = Number(widthArg); mkdirSync(outDir, { recursive: true });
+  const browser = await launch(); const page = await newPage(browser, width, 2);
+  await openSample(page, sampleId);
+  // A piece shot alone scrolls into view; a docked row or a sticky head would then lie over its top: they are set in the flow.
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll('body *')) {
+      const p = getComputedStyle(el).position;
+      if (p === 'sticky' || p === 'fixed') el.style.setProperty('position', 'static', 'important');
+    }
+  });
+  const record = { kind, sampleId, what, width, typefaces: await typefaces(page), pieces: [] };
+  if (kind === 'forms') {
+    const n = await page.evaluate((part) => {
+      const note = [...document.querySelectorAll('aside.lk-note')].find((a) => a.textContent.includes(part));
+      if (!note) return 0;
+      let next = note.nextElementSibling;
+      const forms = next && (next.matches('.lk-forms') ? next : next.querySelector('.lk-forms'));
+      if (!forms) return 0;
+      document.querySelectorAll('[data-look-forms-shot]').forEach((e) => e.removeAttribute('data-look-forms-shot'));
+      [...forms.querySelectorAll(':scope > .lk-forms__one')].forEach((e, k) => e.setAttribute('data-look-forms-shot', String(k)));
+      return forms.querySelectorAll(':scope > .lk-forms__one').length;
+    }, what).catch(() => 0);
+    if (!n) throw new Error(`no forms under a note naming "${what}"`);
+    record.noteTitle = await page.evaluate((part) => [...document.querySelectorAll('aside.lk-note')].find((a) => a.textContent.includes(part)).textContent.trim(), what);
+    for (let k = 0; k < n; k++) {
+      const el = await page.$(`[data-look-forms-shot="${k}"]`);
+      await el.screenshot({ path: join(outDir, `${name}.${k}.png`) });
+      record.pieces.push(await el.evaluate((e) => ({ label: e.querySelector('.lk-note__form')?.textContent.trim() || null,
+        width: Math.round(e.getBoundingClientRect().width), height: Math.round(e.getBoundingClientRect().height),
+        y: Math.round(e.getBoundingClientRect().top + scrollY) })));
+    }
+  } else {
+    const el = await page.$(what);
+    if (!el) throw new Error(`no element for ${what}`);
+    await el.screenshot({ path: join(outDir, `${name}.png`) });
+    record.pieces.push(await el.evaluate((e) => ({ width: Math.round(e.getBoundingClientRect().width),
+      height: Math.round(e.getBoundingClientRect().height), y: Math.round(e.getBoundingClientRect().top + scrollY) })));
+  }
+  writeFileSync(join(outDir, `${name}.json`), JSON.stringify(record, null, 1));
+  console.log(JSON.stringify({ name, noteTitle: record.noteTitle, pieces: record.pieces,
+    fallback: record.typefaces.asked.filter((r) => !r.drawnInOwnFace).length }));
+  await browser.close();
+}
+
 if (mode === 'live' || mode === 'sample') await pane(mode);
+else if (mode === 'forms' || mode === 'crop') await pieces(mode);
 else if (mode === 'dock') await dock();
 else { console.error('usage: see the header'); process.exit(2); }
