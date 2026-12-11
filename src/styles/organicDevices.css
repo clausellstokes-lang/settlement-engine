@@ -221,8 +221,9 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
   font-weight: 700; line-height: inherit; letter-spacing: inherit; text-align: inherit; box-sizing: content-box; cursor: pointer;
   appearance: none;
 }
-/* On a page an anchor verb also wears the page's own link underline (`.lk-page a`); the button wears the same. */
-.lk-page .lk-verb--act { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.16em; text-decoration-color: var(--_hairline); }
+/* A verb draws one underline, its words' own (unit K4, E-58 point 2 (b)): on a page the page's link rule (`.lk-page a`)
+   would draw a second under an anchor verb; this rule outranks it by its own weight, anchor and button alike. */
+.lk-page .lk-verb { text-decoration: none; }
 .lk-verb--act.sf-btn, .lk-verb--act.sf-btn:hover:not(:disabled) { background-color: transparent; }
 .lk-verb--act:disabled { cursor: not-allowed; color: var(--_ink-secondary); }
 .lk-verb--main { font-size: var(--lk-t4); font-weight: 800; color: var(--_ink); }
