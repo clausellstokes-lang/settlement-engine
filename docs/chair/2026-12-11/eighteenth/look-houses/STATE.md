@@ -32,7 +32,7 @@ Branch `lane/dossier-look-houses-2026-12-11`, cut from the look's lane at that s
 ### THE SIGNING RED SET
 `signing-red-set.mjs` at the base: RED 202 rows, LIST 202 rows, EQUAL (15:24 UTC).
 
-## STOP (15:39 UTC): `LOOK HOUSES 1 STOP <step 0, row (7): tests/security/houseDescReadCensus.test.js>`
+## STOP (15:39 UTC): `LOOK HOUSES 1 STOP <step 0, row (7): tests/security/houseDescReadCensus.test.js>`, RULED 15:46 UTC (E-21): the row appended, the total left at 19 in a case of its own, red for the owner's signing; build on
 Nothing built is committed. THE DRAFT, preserved whole: `DRAFT-TWIN.patch` beside this file (the twin, its view, its sheet, its
 guard, the frozen towns' tool, the registry's two appended blocks). Its guard ran green on the draft at 15:30 UTC (13 of 13,
 69 s, the corpus included), BEFORE two later edits (the contact row moved into the entry's body as plain words; the houses
@@ -58,3 +58,9 @@ keyed by position): re-run it first.
 
 ## FOR THE OWNER'S SIGNING
 - None yet. Pending the chair's ruling: `tests/security/houseDescReadCensus.test.js` total 19 -> 20 (one new row, the twin's).
+
+## THE BUILD (after E-21)
+- COMMIT 1, THE GUARD RED (`tests/ui/institutionsRollProves.test.jsx` alone): red at its base (the file fails to resolve
+  `proving/InstitutionsRoll.jsx`: the twin is absent); with the twin in the worktree 13 of 13 green (15:52 UTC). E-21 point 3
+  is held in guard (a): on every page, in each of the three states, the runs break where the live page's break (the
+  breaks are read off each page, the live card's category word against the roll's first-of-run word, roll by roll).
