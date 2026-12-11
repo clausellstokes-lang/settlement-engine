@@ -3526,3 +3526,34 @@ The pick-up file beside this one is kept current; this file is the record of rul
       or LOOK LEDGER 4's); this replaces E-59 point 5 (c)'s "outside the look's three". The look's third lane (LOOK
       LEDGER PICTURES 1, then the people's first twin on the chair's ruling) takes the next after it.
   - 5. THE COUNT AFTER THIS ENTRY'S SEATING IS FOUR: LOOK LEDGER 4, LOOK HOUSES 5, LOOK FRAME 4, SITE-PAGE CREATE R.
+- **E-63 LOOK FRAME 4 SEATED; K3 AND K4 ARE NAMED: THE KIT'S PICK IS FIVE COMMITS AND ONE MINTING (written 22:58 UTC
+  on 2026-12-11).**
+  - 1. LOOK FRAME 4 IS SEATED at 22:56 UTC, `session_01FE9mEtaJmE4zdrRNHC2YkY`, on
+    `lane/dossier-look-frame-2026-12-11` at 69ccaf0b81c6cbae657db863cbac5eb108a22c17 (read by name at 22:56 UTC; LOOK
+    FRAME 3 read idle with nothing unpushed), by pointer to `prompts/START-LOOK-FRAME-4.txt` with this record at
+    dd648dc54d74437fcb505465e993f7a1097fb86c. THE COUNT IS FOUR: LOOK LEDGER 4, LOOK HOUSES 5, LOOK FRAME 4, SITE-PAGE
+    CREATE R.
+  - 2. K3 AND K4 STAND ON THE LOOK'S OWN LANE (LOOK LEDGER 4's messages, DATA; `lane/dossier-look-f2-2026-12-05`, tip
+    ad3a1d1c0210c6858b328d474371a2bbf6851f5f read by name at 22:57 UTC). Both commits were read by the chair. Each is
+    two files: one rule of the kit's sheet and one arm of the device's own arm file.
+    - (a) K3, `d2a48041e2f303df9a29edf44bc0996bb7d918e5`: THE KIT'S "?" STANDS IN THE MIDDLE OF ITS TARGET. Measured
+      in the app first, by the seat's word: the live "?" has its circle centred in the 24 px target, 2 px each side;
+      the twin's stood at the top left, 0 and 0 and 4 and 4. One rule centres it; where no floor applies the button is
+      the circle's own size and nothing moves. Arm 11 of the pill's file, red at the base; one plant red.
+    - (b) K4, `ad3a1d1c0210c6858b328d474371a2bbf6851f5f`: A VERB DRAWS ONE UNDERLINE, ITS WORDS' OWN, on every page
+      and in the app, anchor and button alike. Measured first: inside a page of the look a verb drew two, and a launch
+      verb drew the page's line under its ground; outside a page one. One rule takes the place of the button's own
+      page rule, and nothing is forced. Arm 9 of the verb's file reads the sheets' cascade for eighteen verbs, red at
+      the base; two plants red.
+    - (c) THE PICK IS NOW FIVE, IN THIS ORDER, THEN ONE MINTING: K1 `29ebc2da9f4fa08bf9d99f61de09a9d2dc635ae3`, the
+      verb `4875516845fa73ecee843e856b6714378ce97c8d`, the tabs `eaf77050eef8a389972d24446492326e4d36fcb0`, K3, K4. A
+      branch that has picked the three picks the two after them. EVERY FAMILY'S BRANCH PICKS BOTH BEFORE ITS NEXT
+      MINTING: the houses' (LOOK HOUSES 5, before Services' pages) and the frame's (LOOK FRAME 4, in its unit M). Both
+      seats were told by message as well.
+    - (d) WHAT A MINTING MOVES BY THEM: K3 moves no page of the look, which has no floor; K4 moves each page that
+      carries a verb inside the page, where the second line goes. A seat lists what moved and proves that nothing else
+      did.
+    - (e) OWED TO THE OWNER: K4's picture pair, old beside new, when LOOK LEDGER 4's minting has it.
+  - 3. THE LOOK'S OWN LANE NEXT: LOOK LEDGER 4's in-app check of the cured kit, its one minting, the picture pair,
+    then the people's measure (its unit M), on which the chair rules. LOOK LEDGER PICTURES 1's condition is met (K3
+    and K4 stand); it is seated in the look's third lane's turn (E-62 point 4).
