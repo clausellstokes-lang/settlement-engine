@@ -40,8 +40,8 @@ function installMatchMedia(initialMatches) {
 }
 
 // A minimal store stub: AuthPanel reads a handful of actions; none fire here.
-// `auth` is read by the full-page routes (SignInPage / RegisterPage), which
-// redirect once a session exists — 'anon' keeps them on the form.
+// `auth` was read by the full-page routes (gone since SITE-PAGE SIGNIN 14's P6);
+// 'anon' is kept as the signed-out reader the pop-up is drawn for.
 const storeState = {
   auth: { tier: 'anon', loading: false },
   authSignUp: vi.fn(),
@@ -94,21 +94,23 @@ async function loadPanel() {
 // token to AuthPageShell's `subtitle`, so /signin and /register each printed the
 // sentence twice, one line apart, under the card header. The panel keeps it (the
 // modal reads the same key from the same writer); the pages dropped their copy.
-describe('the full-page auth routes render the shared subtitle exactly once', () => {
+// Since SITE-PAGE SIGNIN 12's step 3 /signin and /register open the pop-up over the landing, and since SIGNIN 14's P6
+// their pages are gone: the subtitle is read in the pop-up opened at each address, where a visitor now meets it.
+describe('the sign-in addresses render the shared subtitle exactly once', () => {
   // One parameterless test looping over the rows in its body, never `test.each`:
   // the lighting census's each/for park debt is shrink-only and a new `each` call
   // raises it (tests/lint/sovereigntyLightingContract.walker.test.js).
   test('/signin and /register each print their subtitle once', async () => {
     const routes = [
-      ['../../src/components/auth/SignInPage.jsx', 'auth.signinSubtitle', undefined],
-      ['../../src/components/auth/RegisterPage.jsx', 'auth.signupSubtitle', { tier: 'Wanderer' }],
+      ['signin', 'auth.signinSubtitle', undefined],
+      ['register', 'auth.signupSubtitle', { tier: 'Wanderer' }],
     ];
-    for (const [modulePath, key, vars] of routes) {
+    for (const [address, key, vars] of routes) {
       installMatchMedia(false);
       vi.resetModules();
       const { t: copy } = await import('../../src/copy/index.js');
-      const RoutePage = (await import(modulePath)).default;
-      const { unmount } = render(<RoutePage />);
+      const AuthModal = (await import('../../src/components/AuthModal.jsx')).default;
+      const { unmount } = render(<AuthModal onClose={() => {}} address={address} />);
 
       const sentence = copy(key, vars);
       // Control: the sentence is real copy and the page rendered it at all. Without

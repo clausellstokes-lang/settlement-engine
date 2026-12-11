@@ -77,9 +77,9 @@ const NotFoundNotice   = lazy(() => import('./components/NotFoundNotice.jsx'));
 const PricingPage      = lazy(() => import('./components/PricingPage.jsx'));
 const GalleryPage      = campaignLazy(() => import('./components/GalleryPage.jsx'));
 const SingleDossierSuccessPage = lazy(() => import('./components/SingleDossierSuccessPage.jsx'));
-// Dedicated auth routes (/signin · /register · /reset-password · /verify-email
-// · /set-new-password · /confirm-email). Thin page wrappers around the same
-// <AuthPanel> the modal renders, plus the two recovery/confirmation landings.
+// The auth pages a mail leads to (/verify-email · /set-new-password · /confirm-email);
+// /signin · /register · /reset-password open the sign-in pop-up over the landing
+// (their pages left on 2026-12-11, SITE-PAGE SIGNIN 14, P6).
 // SetNewPasswordPage (/set-new-password) is where the auth-recovery edge
 // function's emailed reset link lands; ConfirmEmailPage (/confirm-email) is the
 // sign-up confirmation landing. Both are standalone status pages (they read

@@ -230,7 +230,8 @@ for (const [way, act] of [
   ['discord', async (p) => { const b = p.getByRole('button', { name: /Discord/i }); if (await b.count()) await b.click(); }],
   ['google', async (p) => { const b = p.getByRole('button', { name: /Google/i }); if (await b.count()) await b.click(); }],
   ['forgot-password', async (p) => { await p.getByRole('button', { name: /Forgot password/i }).click(); }],
-  ['create-account', async (p) => { await p.getByRole('link', { name: /Create an account/i }).click(); }],
+  // 'create-account' (the /signin page's foot link "Create an account") left with the page on 2026-12-11 (SIGNIN 14, P6;
+  // the chair's ruling (ii)): the pop-up's "Create Account" tab carries the move (e2e/signin-one-container.spec.js, P5).
 ]) {
   caught.length = 0;
   const context = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT }, reducedMotion: 'reduce' });

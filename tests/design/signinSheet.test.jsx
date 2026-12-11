@@ -21,9 +21,6 @@ import { render, cleanup, fireEvent, act } from '@testing-library/react';
 
 vi.mock('../../src/hooks/useRoute.js', () => ({ navigate: vi.fn(), navigatePath: vi.fn() }));
 
-import SignInPage from '../../src/components/auth/SignInPage.jsx';
-import RegisterPage from '../../src/components/auth/RegisterPage.jsx';
-import ResetPasswordPage from '../../src/components/auth/ResetPasswordPage.jsx';
 import SetNewPasswordPage from '../../src/components/auth/SetNewPasswordPage.jsx';
 import VerifyEmailPage from '../../src/components/auth/VerifyEmailPage.jsx';
 import ConfirmEmailPage from '../../src/components/auth/ConfirmEmailPage.jsx';
@@ -85,98 +82,10 @@ describe('the sign-in plate reader (controls first)', () => {
   });
 });
 
-describe('/signin stands on the grammar (red at the base, green at the tip)', () => {
-  it("the page's root is the grammar's `.sg`, its sheet the reading sheet", () => {
-    const { container } = render(<SignInPage />);
-    const root = container.firstElementChild;
-    expect(root, 'the page rendered nothing').toBeTruthy();
-    expect(root.classList.contains('sg'), `root is <${root.tagName.toLowerCase()} class="${root.className}">`).toBe(true);
-    const sheet = root.querySelector('.sg-sheet');
-    expect(sheet && sheet.classList.contains('sg-sheet--reading'), 'no reading sheet under the root').toBe(true);
-    expect(sheet.querySelector('h1')?.textContent).toBe('Welcome back');
-  });
-
-  it('the plate carries no band, card, corner, shadow, gradient or inline size', () => {
-    const { container } = render(<SignInPage />);
-    // Anchor: the page drew its form (an email field and the gold action), so an empty plate cannot pass.
-    expect(container.querySelector('input[type="email"]')).toBeTruthy();
-    expect([...container.querySelectorAll('button')].some((b) => b.textContent === 'Sign in')).toBe(true);
-    expect(plateBreaches(container)).toEqual([]);
-  });
-});
-
-// THE FAMILY, ONE PAGE A COMMIT (SITE-PAGE SIGNIN 4, 2026-12-08): each rebuilt page held as /signin is. Red at
-// SITE-PAGE SIGNIN 3's tip (the page stood in AuthPageShell), green once the page takes the plate.
-describe('/register stands on the grammar (red before its rebuild, green after)', () => {
-  it("the page's root is the grammar's `.sg`, its sheet the reading sheet", () => {
-    const { container } = render(<RegisterPage />);
-    const root = container.firstElementChild;
-    expect(root, 'the page rendered nothing').toBeTruthy();
-    expect(root.classList.contains('sg'), `root is <${root.tagName.toLowerCase()} class="${root.className}">`).toBe(true);
-    const sheet = root.querySelector('.sg-sheet');
-    expect(sheet && sheet.classList.contains('sg-sheet--reading'), 'no reading sheet under the root').toBe(true);
-    expect(sheet.querySelector('h1')?.textContent).toBe('Create your account');
-  });
-
-  it('the plate carries no band, card, corner, shadow, gradient or inline size', () => {
-    const { container } = render(<RegisterPage />);
-    // Anchor: the page drew its form (an email field, two password fields and the gold action).
-    expect(container.querySelector('input[type="email"]')).toBeTruthy();
-    expect(container.querySelectorAll('input[type="password"]').length).toBe(2);
-    expect([...container.querySelectorAll('button')].some((b) => b.textContent === 'Create account')).toBe(true);
-    expect(plateBreaches(container)).toEqual([]);
-  });
-});
-
-// /reset-password (SITE-PAGE SIGNIN 5, 2026-12-08): held as /register is, and its two later phases too. The question
-// phase and the closing notice need the recovery service to answer, which no browser tool here reaches (the chair's
-// ruling (B)): the service's two answers are stubbed on the store, no account and no service is touched, and the plate
-// is read on each phase as rendered.
-describe('/reset-password stands on the grammar, each phase (red before its rebuild, green after)', () => {
-  it("the page's root is the grammar's `.sg`, its sheet the reading sheet, the line under the title the deck", () => {
-    const { container } = render(<ResetPasswordPage />);
-    const root = container.firstElementChild;
-    expect(root, 'the page rendered nothing').toBeTruthy();
-    expect(root.classList.contains('sg'), `root is <${root.tagName.toLowerCase()} class="${root.className}">`).toBe(true);
-    const sheet = root.querySelector('.sg-sheet');
-    expect(sheet && sheet.classList.contains('sg-sheet--reading'), 'no reading sheet under the root').toBe(true);
-    expect(sheet.querySelector('h1')?.textContent).toBe('Reset your password');
-    expect(sheet.querySelector('.sg-head .sg-deck')?.textContent).toBe('We will email you a reset link to set a new password.');
-  });
-
-  it('the plate carries no band, card, corner, shadow, gradient or inline size: the email phase, the question, the close', async () => {
-    const saved = useStore.getState();
-    useStore.setState({
-      authRecoveryLookup: vi.fn(async () => ({ exists: true, slot: 1, questionId: 'first_street' })),
-      authRecoveryVerify: vi.fn(async () => ({ ok: true })),
-    });
-    try {
-      const { container } = render(<ResetPasswordPage />);
-      // Anchor: the email phase drew its field and its gold action.
-      expect(container.querySelector('input[type="email"]')).toBeTruthy();
-      const press = (name) => [...container.querySelectorAll('button')].find((b) => b.textContent === name);
-      expect(press('Continue')).toBeTruthy();
-      expect(plateBreaches(container)).toEqual([]);
-
-      fireEvent.change(container.querySelector('input[type="email"]'), { target: { value: 'nobody@example.invalid' } });
-      await act(async () => { fireEvent.click(press('Continue')); });
-      // Anchor: the question phase drew the question, the answer field and its action.
-      expect(container.textContent).toContain('What was the name of the first street you lived on?');
-      const answer = container.querySelector('input[type="text"]');
-      expect(answer).toBeTruthy();
-      expect(plateBreaches(container)).toEqual([]);
-
-      expect(press('Verify answer')).toBeTruthy();
-      fireEvent.change(answer, { target: { value: 'x' } });
-      await act(async () => { fireEvent.click(press('Verify answer')); });
-      // Anchor: the close drew its notice.
-      expect(container.querySelector('[role="status"]')).toBeTruthy();
-      expect(plateBreaches(container)).toEqual([]);
-    } finally {
-      useStore.setState({ authRecoveryLookup: saved.authRecoveryLookup, authRecoveryVerify: saved.authRecoveryVerify });
-    }
-  });
-});
+// THE THREE PAGES /signin, /register AND /reset-password LEFT ON 2026-12-11 (SITE-PAGE SIGNIN 14, P6; the owner's pick
+// of 2026-12-09: the three addresses open the pop-up over the landing since SIGNIN 12's step 3). Their arms here retire
+// with them: the plate of each form is held in the pop-up's describe below (sign in, create account, and forgot
+// password's email step, question and close), and each form's heading by the pop-up's own band.
 
 // /set-new-password (SITE-PAGE SIGNIN 5, 2026-12-08). This test's build has no sign-in service, so the page opens on its
 // form ('ready'), as it does after a reset link; the success notice is reached by stubbing the store's password update
@@ -418,6 +327,42 @@ describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar 
     expect(press('Continue')).toBeTruthy();
     expect(plateBreaches(panelOf(dialog).plate)).toEqual([]);
   });
+
+  // SITE-PAGE SIGNIN 14, P6: forgot password's later phases, held on the /reset-password page until it left, read in the
+  // pop-up opened in forgot password. The recovery service's two answers are stubbed on the store (the chair's ruling (B)
+  // to SIGNIN 5): no account and no service is touched.
+  it('forgot password in it carries no band, card, corner, shadow, gradient or inline size: the email phase, the question, the close', async () => {
+    const saved = useStore.getState();
+    useStore.setState({
+      authRecoveryLookup: vi.fn(async () => ({ exists: true, slot: 1, questionId: 'first_street' })),
+      authRecoveryVerify: vi.fn(async () => ({ ok: true })),
+    });
+    try {
+      const dialog = render(<AuthModal onClose={() => {}} initialMode="reset" />).getByRole('dialog');
+      const press = (name) => [...dialog.querySelectorAll('button')].find((b) => b.textContent === name);
+      // Anchor: the email phase drew its field and its gold action.
+      expect(dialog.querySelector('input[type="email"]')).toBeTruthy();
+      expect(press('Continue')).toBeTruthy();
+      expect(plateBreaches(panelOf(dialog).plate)).toEqual([]);
+
+      fireEvent.change(dialog.querySelector('input[type="email"]'), { target: { value: 'nobody@example.invalid' } });
+      await act(async () => { fireEvent.click(press('Continue')); });
+      // Anchor: the question phase drew the question, the answer field and its action.
+      expect(dialog.textContent).toContain('What was the name of the first street you lived on?');
+      const answer = dialog.querySelector('input[type="text"]');
+      expect(answer).toBeTruthy();
+      expect(plateBreaches(panelOf(dialog).plate)).toEqual([]);
+
+      expect(press('Verify answer')).toBeTruthy();
+      fireEvent.change(answer, { target: { value: 'x' } });
+      await act(async () => { fireEvent.click(press('Verify answer')); });
+      // Anchor: the close drew its notice.
+      expect(dialog.querySelector('.sg-signin-modal [role="status"]')).toBeTruthy();
+      expect(plateBreaches(panelOf(dialog).plate)).toEqual([]);
+    } finally {
+      useStore.setState({ authRecoveryLookup: saved.authRecoveryLookup, authRecoveryVerify: saved.authRecoveryVerify });
+    }
+  });
 });
 
 // THE ACTIONS AT THE GRAMMAR'S FLOOR (SITE-PAGE SIGNIN 8, unit (2), 2026-12-09): no label of the family's actions under
@@ -447,23 +392,25 @@ describe("the family's actions at the grammar's floor of 14 px (red before SIGNI
 
   const actionsOf = (container) => [...container.querySelectorAll('button')].filter((b) => !b.closest('.sg-signin-reveal'));
 
-  it('Sign in, Register, the pop-up: every action at 14 px or more', () => {
-    for (const [name, el, anchor] of [['/signin', <SignInPage />, 'Sign in'], ['/register', <RegisterPage />, 'Create account']]) {
-      const { container, unmount } = render(el);
-      expect(actionsOf(container).some((b) => b.textContent === anchor), name).toBe(true);
-      expect(smallActions(container), name).toEqual([]);
+  // The tabs row is the dialog's, read apart (ruling (a)).
+  const popUpPlate = (dialog) => {
+    const plate = dialog.querySelector('.sg-signin-modal').cloneNode(true);
+    plate.querySelector('button[aria-pressed]')?.parentElement?.remove();
+    return plate;
+  };
+
+  // Since SITE-PAGE SIGNIN 14's P6 the forms of /signin and /register are read in the pop-up alone (the pages left).
+  it('the pop-up in sign in and in create account: every action at 14 px or more', () => {
+    for (const [mode, anchor] of [['signin', 'Sign in'], ['signup', 'Create account']]) {
+      const { getByRole, unmount } = render(<AuthModal onClose={() => {}} initialMode={mode} />);
+      const dialog = getByRole('dialog');
+      expect(actionsOf(dialog.querySelector('.sg-signin-modal')).some((b) => b.textContent === anchor), `the pop-up, ${mode}`).toBe(true);
+      expect(smallActions(popUpPlate(dialog)), `the pop-up, ${mode}`).toEqual([]);
       unmount();
     }
-    const { getByRole } = render(<AuthModal onClose={() => {}} />);
-    const dialog = getByRole('dialog');
-    const panel = dialog.querySelector('.sg-signin-modal');
-    expect(actionsOf(panel).some((b) => b.textContent === 'Sign in'), 'the pop-up').toBe(true);
-    // the tabs row is the dialog's, read apart (ruling (a))
-    const plate = panel.cloneNode(true); plate.querySelector('button[aria-pressed]')?.parentElement?.remove();
-    expect(smallActions(plate), 'the pop-up').toEqual([]);
   });
 
-  it("Reset's email step, question and sent notice; New password's form and success: every action at 14 px or more", async () => {
+  it("Forgot password's email step, question and sent notice (in the pop-up); New password's form: every action at 14 px or more", async () => {
     const saved = useStore.getState();
     useStore.setState({
       authRecoveryLookup: vi.fn(async () => ({ exists: true, slot: 1, questionId: 'first_street' })),
@@ -471,18 +418,20 @@ describe("the family's actions at the grammar's floor of 14 px (red before SIGNI
       authUpdatePassword: vi.fn(async () => {}),
     });
     try {
-      const reset = render(<ResetPasswordPage />);
+      // Since SITE-PAGE SIGNIN 14's P6 forgot password is read in the pop-up (the /reset-password page left).
+      const reset = render(<AuthModal onClose={() => {}} initialMode="reset" />);
+      const dialog = reset.getByRole('dialog');
       const press = (c, name) => [...c.querySelectorAll('button')].find((b) => b.textContent === name);
-      expect(press(reset.container, 'Continue'), 'email step').toBeTruthy();
-      expect(smallActions(reset.container), 'email step').toEqual([]);
-      fireEvent.change(reset.container.querySelector('input[type="email"]'), { target: { value: 'nobody@example.invalid' } });
-      await act(async () => { fireEvent.click(press(reset.container, 'Continue')); });
-      expect(press(reset.container, 'Verify answer'), 'question').toBeTruthy();
-      expect(smallActions(reset.container), 'question').toEqual([]);
-      fireEvent.change(reset.container.querySelector('input[type="text"]'), { target: { value: 'x' } });
-      await act(async () => { fireEvent.click(press(reset.container, 'Verify answer')); });
-      expect(press(reset.container, 'Back to sign in'), 'sent').toBeTruthy();
-      expect(smallActions(reset.container), 'sent').toEqual([]);
+      expect(press(dialog, 'Continue'), 'email step').toBeTruthy();
+      expect(smallActions(popUpPlate(dialog)), 'email step').toEqual([]);
+      fireEvent.change(dialog.querySelector('input[type="email"]'), { target: { value: 'nobody@example.invalid' } });
+      await act(async () => { fireEvent.click(press(dialog, 'Continue')); });
+      expect(press(dialog, 'Verify answer'), 'question').toBeTruthy();
+      expect(smallActions(popUpPlate(dialog)), 'question').toEqual([]);
+      fireEvent.change(dialog.querySelector('input[type="text"]'), { target: { value: 'x' } });
+      await act(async () => { fireEvent.click(press(dialog, 'Verify answer')); });
+      expect(press(dialog, 'Back to sign in'), 'sent').toBeTruthy();
+      expect(smallActions(popUpPlate(dialog)), 'sent').toEqual([]);
       reset.unmount();
 
       const setNew = render(<SetNewPasswordPage />);

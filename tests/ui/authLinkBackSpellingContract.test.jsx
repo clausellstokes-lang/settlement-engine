@@ -23,7 +23,7 @@ import { join } from 'node:path';
 vi.mock('../../src/hooks/useRoute.js', () => ({ navigate: vi.fn(), navigatePath: vi.fn() }));
 
 import { useStore } from '../../src/store/index.js';
-import ResetPasswordPage from '../../src/components/auth/ResetPasswordPage.jsx';
+import AuthModal from '../../src/components/AuthModal.jsx';
 import VerifyEmailPage from '../../src/components/auth/VerifyEmailPage.jsx';
 import ConfirmEmailPage from '../../src/components/auth/ConfirmEmailPage.jsx';
 import { t } from '../../src/copy/index.js';
@@ -44,8 +44,10 @@ function waysBack() {
 }
 
 describe('the ways back to sign in (P23)', () => {
+  // Since SITE-PAGE SIGNIN 14's P6 the /reset-password page is gone: its address opens the pop-up in forgot password,
+  // and the ways back are read there, as App mounts it at that address.
   test('reset prints its ways back in one spelling, sentence case', () => {
-    render(<ResetPasswordPage />);
+    render(<AuthModal onClose={() => {}} address="reset-password" />);
     const found = waysBack();
     expect(found.length).toBeGreaterThan(0);
     expect(new Set(found)).toEqual(new Set([t('auth.button.backToSignIn')]));

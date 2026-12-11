@@ -18,8 +18,6 @@ import { render, cleanup, screen } from '@testing-library/react';
 vi.mock('../../src/hooks/useRoute.js', () => ({ navigate: vi.fn(), navigatePath: vi.fn() }));
 
 import { FooterLink } from '../../src/components/auth/authUI.jsx';
-import SignInPage from '../../src/components/auth/SignInPage.jsx';
-import RegisterPage from '../../src/components/auth/RegisterPage.jsx';
 
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
@@ -34,17 +32,8 @@ describe('the sign-in family cross-links (P3)', () => {
     inBodyInk(screen.getByRole('link', { name: 'Create an account' }));
   });
 
-  test('sign in carries one link to register, in the body ink', () => {
-    render(<SignInPage />);
-    const links = screen.getAllByRole('link').filter((a) => a.getAttribute('href') === '/register');
-    expect(links).toHaveLength(1);
-    inBodyInk(links[0]);
-  });
-
-  test('register carries one link back to sign in, in the body ink', () => {
-    render(<RegisterPage />);
-    const links = screen.getAllByRole('link').filter((a) => a.getAttribute('href') === '/signin');
-    expect(links).toHaveLength(1);
-    inBodyInk(links[0]);
-  });
+  // The pages' two foot links ("New here? Create an account" on /signin, "Already have an account? Sign in" on
+  // /register) left with the pages on 2026-12-11 (SITE-PAGE SIGNIN 14, P6; the owner's pick of 2026-12-09): the
+  // pop-up's own "Create Account" and "Sign In" tabs carry the same move, held in the browser by
+  // e2e/signin-one-container.spec.js, describe "SIGNIN 14 P5". The footer link itself stays (New password's foot).
 });

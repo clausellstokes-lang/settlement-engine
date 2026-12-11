@@ -45,10 +45,13 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore };
 });
 
+// Since SITE-PAGE SIGNIN 12's step 3 the /signin address opens the sign-in pop-up over the landing, and since SIGNIN
+// 14's P6 the page is gone: the pop-up is mounted as App mounts it at that address (given `address`), and the line is
+// read where a visitor now meets it, above the form in the pop-up.
 async function renderSignInAt(search) {
   window.history.replaceState(null, '', `/signin${search}`);
-  const SignInPage = (await import('../../src/components/auth/SignInPage.jsx')).default;
-  render(<SignInPage />);
+  const AuthModal = (await import('../../src/components/AuthModal.jsx')).default;
+  render(<AuthModal onClose={() => {}} address="signin" />);
 }
 
 const guardWords = (page) => refusalCopy(REFUSAL_REASONS.AUTH_REQUIRED, { page });
