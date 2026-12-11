@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useDeferredValue } from 'react';
 import {INSTITUTION_SERVICES} from '../data/tradeGoodsData';
 import ControlsStrip from './ControlsStrip.jsx';
 import { GOLD, GOLD_SOFT, INK, MUTED, SECOND, sans, FS, CARD_HDR, swatch } from './theme.js';
@@ -106,6 +106,11 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
   const handAll = (open) => setHandOpen((h) => ({ ...h, ...Object.fromEntries(Object.keys(filtered).map((k) => [k, open])) }));
 
   const instServiceMap = useMemo(() => instServiceMapOf(currentCatalog), [currentCatalog]);
+  // SITE-PAGE CREATE P (the chair's E-16 point 3): every key's echo comes first. The houses drawn follow the text at
+  // once, shut; the text OPENS them a render later, by React's deferred value (an empty text when the panel mounts),
+  // and only a house the settled text also matches: a text the field no longer holds opens nothing.
+  const settled = useDeferredValue(search, '');
+  const openedBy = useMemo(() => new Set(settled ? Object.keys(servicesMatching(instServiceMap, settled)) : []), [instServiceMap, settled]);
 
   const toggleKey = (instName, svcName) => `${instName}_service_${svcName}`;
 
@@ -209,7 +214,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
         {Object.keys(filtered).length === 0 && search
           ? <div style={{padding:16, textAlign:'center', color:MUTED, fontSize:FS.sm, fontStyle:'italic'}}>No services match "{search}"</div>
           : Object.entries(filtered).sort(([a],[b]) => a.localeCompare(b)).map(([svcKey, {catalogNames, services}]) => {
-              const isOpen = search ? (handOpen[svcKey] ?? true) : !!expanded[svcKey];
+              const isOpen = search ? (handOpen[svcKey] ?? openedBy.has(svcKey)) : !!expanded[svcKey];
               const catName = catalogNames[0] || svcKey;
               const svcEntries = Object.entries(services);
               const forcedCount = svcEntries.filter(([n,d]) => getToggle(catName,svcKey,n,d).force).length;

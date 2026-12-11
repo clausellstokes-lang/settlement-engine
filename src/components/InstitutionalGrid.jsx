@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useMemo, useEffect, useRef, useDeferredValue } from 'react';
 import {filterCatalogForMagic} from '../domain/magicFilter.js';
 import ControlsStrip from './ControlsStrip.jsx';
 import Button from './primitives/Button.jsx';
@@ -276,7 +276,7 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
   );
 }
 
-function CategorySection({ category, institutions, tier, toggles, onToggle, isEnabled, _onCategoryToggle, forceCollapsed, _isManualTier, _tierInstitutionNames, hidden = false, searching = false, handOpen, onHand }) {
+function CategorySection({ category, institutions, tier, toggles, onToggle, isEnabled, _onCategoryToggle, forceCollapsed, _isManualTier, _tierInstitutionNames, hidden = false, searching = false, handOpen, onHand, openedBy = false }) {
   const [collapsed, setCollapsed] = useState(true);
   // A header click AFTER "Collapse All" must still be able to open its own
   // section — otherwise every header is a dead control until "Expand All" is
@@ -301,8 +301,9 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
   // choice governs; otherwise the global bulk collapse does. SITE-PAGE CREATE O, commit 4: while a text stands the
   // section holds a match and stands open unless a person's hand shut it while the text stands (the grid keeps those
   // choices); its own state above is left as it stood before the text, and a section the text hides stays mounted,
-  // drawing nothing, so it keeps that state for when the text empties.
-  const isCollapsed = searching ? !(handOpen ?? true) : (localOverride ? collapsed : (forceCollapsed || collapsed));
+  // drawing nothing, so it keeps that state for when the text empties. SITE-PAGE CREATE P: the text opens it a render
+  // after the key's echo (`openedBy`, the grid's settled text).
+  const isCollapsed = searching ? !(handOpen ?? openedBy) : (localOverride ? collapsed : (forceCollapsed || collapsed));
   const onHeader = searching ? () => onHand(isCollapsed) : handleHeaderToggle;
   if (hidden) return null;
   const catColor = CAT_COLORS[category] || muted;
@@ -435,6 +436,13 @@ export default function InstitutionalGrid({ query = '' } = {}) {
     ? institutionsMatching(filterCatalogForMagic(catalog || {}, config), '', filterMode, toggles, tier)
     : filteredCatalog), [catalog, search, filterMode, toggles, tier, config, filteredCatalog]);
   const handAll = (open) => setHandOpen((h) => ({ ...h, ...Object.fromEntries(Object.keys(filteredCatalog).map((k) => [k, open])) }));
+  // SITE-PAGE CREATE P (the chair's E-16 point 3): every key's echo comes first. The categories drawn follow the text at
+  // once, shut; the text OPENS them a render later, by React's deferred value (an empty text when the grid mounts), and
+  // only a category the settled text also matches: a text the field no longer holds opens nothing.
+  const settled = useDeferredValue(search, '');
+  const openedBy = useMemo(() => new Set(settled
+    ? Object.keys(institutionsMatching(filterCatalogForMagic(catalog || {}, config), settled, filterMode, toggles, tier))
+    : []), [catalog, config, settled, filterMode, toggles, tier]);
 
   const forcedTotal = useMemo(() =>
     Object.values(toggles).filter(v => v.require).length,
@@ -508,6 +516,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
             searching={!!search}
             handOpen={handOpen[category]}
             onHand={(open) => setHandOpen((h) => ({ ...h, [category]: open }))}
+            openedBy={openedBy.has(category)}
           />
         );
       })}

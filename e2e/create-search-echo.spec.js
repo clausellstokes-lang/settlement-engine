@@ -1,0 +1,191 @@
+/**
+ * e2e/create-search-echo.spec.js: EVERY KEY'S ECHO COMES FIRST, in a real browser (SITE-PAGE CREATE P, unit 1,
+ * 2026-12-11; the chair's ruling E-16 point 3).
+ *
+ * In Create's "Institutions, services and trade" (Designer mode, at a desk), a text in "Search institutions, services
+ * and goods" opens every Institutions category and every Available Services house that holds a match (commit 4). The
+ * ruling: a key paints its letter, the folds' counts and the folds' own state first; the groups open after that paint
+ * with no further act of the person, and only for the text the field holds when they open. jsdom paints nothing and
+ * flushes deferred work inside `act` (tests/components/sectionSearch.test.jsx holds which groups open, the hand, the
+ * return when the text clears), so these arms read every animation frame of the page at 1440 x 900, a stand-in member
+ * (the e2e build's mock sign-in, no real account):
+ *   (1) THE KEY'S PAINT STANDS BEFORE THE GROUPS OPEN: from rest, "a": the first frame that shows "a" in the field shows
+ *       both folds open with their match words and no group of either panel open; then, with no further act, every
+ *       group drawn in both panels stands open;
+ *   (2) A STALE TEXT OPENS NOTHING: "a" then "b" typed 80 ms apart, and "b" typed after "a"'s groups stand open: in no
+ *       frame while the field holds a text does a group stand open that this text, settled, does not open.
+ * Desktop Chromium only: it sets its own viewport.
+ */
+
+import { test, expect } from '@playwright/test';
+
+const FIELD = 'Search institutions, services and goods';
+const SECTION = 'section[aria-labelledby="cr-constraints"]';
+
+const MEMBER = {
+  user: { id: 'mock-search-echo-e2e', email: 'echo@example.test', user_metadata: {} },
+  session: { access_token: 'mock-token' },
+  tier: 'free', role: 'user', displayName: 'Wanderer',
+  isFounder: false, needsVerification: false, emailNotifications: true,
+};
+
+/** Wait until the route has replaced its loading fallback and the document has held its height. */
+async function settle(page) {
+  await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]'), null, { timeout: 20000 }).catch(() => {});
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
+    let last = -1; let stable = 0;
+    for (let i = 0; i < 900 && stable < 10; i += 1) {
+      await frame();
+      const h = document.documentElement.scrollHeight;
+      stable = h === last ? stable + 1 : 0; last = h;
+    }
+  });
+}
+
+/** Create, Designer mode, as a member, at 1440 x 900. */
+async function openDesigner(page) {
+  await page.addInitScript((a) => {
+    if (!sessionStorage.getItem('__echo_init')) {
+      sessionStorage.setItem('__echo_init', '1');
+      try { localStorage.clear(); } catch { /* none */ }
+      try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* none */ }
+    }
+  }, MEMBER);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/create', { waitUntil: 'domcontentloaded' });
+  await settle(page);
+  await page.getByRole('button', { name: /Advanced/ }).first().click({ timeout: 15000 });
+  await settle(page);
+  await page.evaluate(() => Promise.race([
+    Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))),
+    new Promise((r) => setTimeout(r, 5000)),
+  ]));
+}
+
+/**
+ * Start reading every animation frame: the field's value, each fold's open state and line, and the names of the groups
+ * drawn and of those standing open in both panels (read before the frame paints, so it is what that frame shows).
+ */
+function startFrames() {
+  const sec = document.querySelector('section[aria-labelledby="cr-constraints"]');
+  const field = sec.querySelector('.cr-search input');
+  const rec = { frames: [], stop: false };
+  window.__echoRec = rec;
+  const read = () => {
+    const fold = (id) => {
+      const head = sec.querySelector(`[data-section-id="${id}"] .sheet-fold-head`);
+      return { open: head?.getAttribute('aria-expanded') === 'true', line: head?.textContent.trim() || '' };
+    };
+    const svc = sec.querySelector('[data-section-id="services"]');
+    const inst = sec.querySelector('[data-section-id="institutions"]');
+    const svcHeads = svc ? [...svc.querySelectorAll('button[aria-label$=" services, collapse"], button[aria-label$=" services, expand"]')] : [];
+    const instHeads = inst ? [...inst.querySelectorAll('button')].filter((b) => /[▲▼]$/.test(b.textContent.trim())) : [];
+    return {
+      v: field.value,
+      folds: { institutions: fold('institutions'), services: fold('services') },
+      drawn: svcHeads.length + instHeads.length,
+      open: [
+        ...svcHeads.filter((b) => b.getAttribute('aria-expanded') === 'true').map((b) => `S:${b.getAttribute('aria-label').replace(/, collapse$/, '')}`),
+        ...instHeads.filter((b) => b.textContent.trim().endsWith('▲')).map((b) => `I:${b.querySelector('span').textContent.trim()}`),
+      ],
+    };
+  };
+  const tick = () => { if (rec.stop) return; rec.frames.push(read()); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+
+/** Stop reading and return the frames once the open groups have held for 30 frames (no further act of the page's). */
+async function framesWhenStill(page) {
+  await page.waitForFunction(() => {
+    const f = window.__echoRec.frames;
+    if (f.length < 31) return false;
+    const last = f.slice(-30).map((x) => `${x.v}|${x.drawn}|${x.open.length}`);
+    return last.every((k) => k === last[0]);
+  }, null, { timeout: 20000, polling: 100 });
+  return page.evaluate(() => { const r = window.__echoRec; r.stop = true; return r.frames; });
+}
+
+async function clearField(page) {
+  await page.getByRole('textbox', { name: FIELD }).focus();
+  await page.keyboard.press('Control+A');
+  await page.keyboard.press('Backspace');
+  await settle(page);
+}
+
+test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
+  test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'Desktop Chromium arms: they set their own viewport');
+  test.setTimeout(180_000);
+  test.use({ reducedMotion: 'reduce' });
+
+  test('(1) from rest, the key paints its letter, the folds and their counts before any group opens; then every group drawn opens with no further act', async ({ page }) => {
+    await openDesigner(page);
+    await page.getByRole('textbox', { name: FIELD }).click();
+    await settle(page);
+    await page.evaluate(startFrames);
+    await page.keyboard.press('a');
+    const frames = await framesWhenStill(page);
+    const first = frames.find((f) => f.v === 'a');
+    expect(first, 'a frame shows the letter').toBeTruthy();
+    expect(first.folds.institutions.open && first.folds.services.open, 'the key\'s frame: both folds open').toBe(true);
+    expect([first.folds.institutions.line, first.folds.services.line].every((l) => /\d+ matches?$/.test(l)), `the key's frame: both folds say their matches (${first.folds.institutions.line} / ${first.folds.services.line})`).toBe(true);
+    expect(first.drawn, 'the key\'s frame draws the groups that hold a match').toBeGreaterThan(0);
+    expect(first.open, 'the key\'s frame: no group stands open yet').toEqual([]);
+    const last = frames[frames.length - 1];
+    expect(last.v).toBe('a');
+    expect(last.open.length, 'then every group drawn stands open, with no further act').toBe(last.drawn);
+    expect(last.drawn).toBeGreaterThan(20);
+  });
+
+  test('(2) a stale text opens nothing: "a" then "b" 80 ms apart, and "b" after "a"\'s groups stand open', async ({ page }) => {
+    await openDesigner(page);
+    const field = page.getByRole('textbox', { name: FIELD });
+    const cdp = await page.context().newCDPSession(page);
+    const key = (k) => { // a real key, sent without waiting on the page
+      const code = `Key${k.toUpperCase()}`; const vk = k.toUpperCase().charCodeAt(0);
+      cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code, text: k, unmodifiedText: k, windowsVirtualKeyCode: vk });
+      cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: vk });
+    };
+    const openFor = async (text) => { // the groups a text opens, settled
+      await field.click();
+      await settle(page);
+      await page.evaluate(startFrames);
+      for (const k of text) key(k);
+      const f = await framesWhenStill(page);
+      await clearField(page);
+      return new Set(f[f.length - 1].open);
+    };
+    const settledA = await openFor('a');
+    const settledAB = await openFor('ab');
+    const onlyA = [...settledA].filter((g) => !settledAB.has(g));
+    expect(onlyA.length, 'groups "a" opens and "ab" does not (the arm has teeth)').toBeGreaterThan(10);
+    const opens = { a: settledA, ab: settledAB };
+    const stale = (frames) => frames.filter((f) => opens[f.v]).flatMap((f) => f.open.filter((g) => !opens[f.v].has(g)).map((g) => `${f.v}: ${g}`));
+
+    // "a" then "b" 80 ms later, from rest
+    await field.click();
+    await settle(page);
+    await page.evaluate(startFrames);
+    const t0 = Date.now();
+    key('a');
+    await new Promise((r) => setTimeout(r, Math.max(0, 80 - (Date.now() - t0))));
+    key('b');
+    const quick = await framesWhenStill(page);
+    expect(quick[quick.length - 1].v).toBe('ab');
+    expect([...new Set(stale(quick))], 'typed 80 ms apart: no group open that the field\'s text does not open').toEqual([]);
+    await clearField(page);
+
+    // "b" after "a"'s groups stand open
+    await field.click();
+    await settle(page);
+    await page.evaluate(startFrames);
+    key('a');
+    await page.waitForFunction(() => { const f = window.__echoRec.frames; const l = f[f.length - 1]; return l && l.v === 'a' && l.drawn > 0 && l.open.length === l.drawn; }, null, { timeout: 20000, polling: 'raf' });
+    key('b');
+    const late = await framesWhenStill(page);
+    expect(late.some((f) => f.v === 'ab'), 'frames with "ab" were read').toBe(true);
+    expect([...new Set(stale(late))], 'after "a"\'s groups opened: no group open that the field\'s text does not open').toEqual([]);
+    expect(new Set(late[late.length - 1].open), 'and "ab"\'s groups stand open').toEqual(settledAB);
+  });
+});
