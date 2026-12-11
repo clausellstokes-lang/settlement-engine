@@ -1,7 +1,7 @@
 LOOK HOUSES 3: the start file (a builder of the eighteenth chair; the pattern's guard under Institutions' guard, then
 Services' twin from the kept draft, then the minting with names resolved; written 18:06 UTC on 2026-12-11; corrected
 18:15 UTC by the chair's entry E-38: one unit added before the others, the voice's line withdrawn, the kit's "?"
-named)
+named; two point numbers of E-38 corrected 18:31 UTC by the entry E-40)
 
 You are LOOK HOUSES 3, a builder of the eighteenth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
@@ -97,7 +97,7 @@ services' black band is kept and drawn as today, in the twin's own sheet, its fo
 named value at the head of that sheet under the comment that point asks; the kit's devices carry the words inside it,
 recoloured by those values and by nothing else; flush, nothing rounded; on no players' page. (b) THE LINK'S FORM (E-28
 point 6): the provider's link takes the one constant of `lookLink.js`; a mention that is a link in a desk line is
-drawn as the roll draws a description's mentions. NO LINK IS EXEMPT: the live voice draws no link (E-38 point 4
+drawn as the roll draws a description's mentions. NO LINK IS EXEMPT: the live voice draws no link (E-38 point 6
 withdrew E-36 point 2), so the link's arm of each guard exempts nothing; if Institutions' arm carries an exemption for
 a link inside a voice line, say whether any page holds such a link, and take the exemption out in unit 0's commit. (c)
 THE WRAPPER (E-28 point 5): the draft's rows carry no run-in line of names, so none is owed; say so in STATE. If a row
@@ -193,7 +193,7 @@ new FIRST section "LOOK HOUSES 3" whose first line says `git rev-parse HEAD` at 
 each commit with its arm red at its base and green at its tip, its plants and its gates by name; the list of what each
 arm's plant is; the reader's table; FOR THE OWNER, a line a person can read for each thing that will look or read
 differently from the live Services tab, old beside new (the folds' markers; a name that is a link, old beside new AS
-E-38 POINT 4 CORRECTS IT: today's live tab draws it in the page's dark ink, semi-bold, with a half-gold underline; the
+E-38 POINT 5 CORRECTS IT: today's live tab draws it in the page's dark ink, semi-bold, with a half-gold underline; the
 twin in the colour and weight of the words around it with a hairline underline; your predecessor's line that the live
 tab draws gold and bold is wrong, and your section says so; whatever else you find); FOR THE OWNER'S SIGNING (anything
 of COMMON point 8); FOR THE JOINER (the band's four named values, to be lifted into the kit at the merge; the rows

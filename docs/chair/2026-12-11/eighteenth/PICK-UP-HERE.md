@@ -55,7 +55,10 @@ pick-up file says.
 | LOOK FRAME 1 (builder) | `lane/dossier-look-frame-2026-12-11` (new, cut from the look's lane at its tip) | 74692b4e98 | `prompts/START-LOOK-FRAME-1.txt`, with the seating message's five additions (E-33 point 5) | `LOOK FRAME 1 BUILT <sha>` or `LOOK FRAME 1 STOP <where>` |
 | LOOK LEDGER 2 (builder), successor of LOOK LEDGER 1 | `lane/dossier-look-f2-2026-12-05` | 74692b4e98 | `prompts/START-LOOK-LEDGER-2.txt` | `LOOK LEDGER 2 BUILT <sha>` or `LOOK LEDGER 2 STOP <where>` |
 | CREATE SEARCH CHECK 1 (reader) | `lane/site-page-create-check-2026-12-11` (new, cut from the Create lane at its tip) | f9894f8f90 | `prompts/START-CREATE-SEARCH-CHECK-1.txt` | `CREATE SEARCH CHECK 1 READ <sha>` or `CREATE SEARCH CHECK 1 STOP <where>` |
-| LOOK HOUSES 3 (builder), successor of LOOK HOUSES 2; BRIEFED, NOT YET SEATED | `lane/dossier-look-houses-2026-12-11` | 4e5a5edd0e | `prompts/START-LOOK-HOUSES-3.txt` | `LOOK HOUSES 3 BUILT <sha>` or `LOOK HOUSES 3 STOP <where>` |
+| LOOK HOUSES 3 (builder), successor of LOOK HOUSES 2 | `lane/dossier-look-houses-2026-12-11` | 4e5a5edd0e | `prompts/START-LOOK-HOUSES-3.txt`, with the seating message's six additions (E-40 point 6) | `LOOK HOUSES 3 BUILT <sha>` or `LOOK HOUSES 3 STOP <where>` |
+| SITE-PAGE SIGNIN 16 (builder), successor of 15 | `lane/site-page-signin-2026-12-08` | d237a01441 | `prompts/START-SITE-PAGE-SIGNIN-16.txt` | `SITE-PAGE SIGNIN 16 BUILT <sha>` or `SITE-PAGE SIGNIN 16 STOP <where>` |
+| SIGNIN CHECK 1 (reader); BRIEFED, NOT YET SEATED | `lane/site-page-signin-check-2026-12-11` (new, to be cut from the sign-in lane at the commit SIGNIN 16's close names) | named at seating | `prompts/START-SIGNIN-CHECK-1.txt` | `SIGNIN CHECK 1 READ <sha>` or `SIGNIN CHECK 1 STOP <where>` |
+| ENGINE-CURE 16 (builder); BRIEFED, NOT YET SEATED | `lane/engine-cure-2026-12-06` | d647ad6b2b | `prompts/START-ENGINE-CURE-16.txt` | `ENGINE-CURE 16 BUILT <sha>` or `ENGINE-CURE 16 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -339,6 +342,20 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   (5c73fc23ea): the section list as a live component, mounted by nothing; it is on unit 2. CREATE SEARCH CHECK 1 found
   three rows that do not hold (the return after a text shut a fold; Trade's two lists stay shut; the count with a
   filter pressed) and each is RULED for the Create lane's next builder.
+- TWO CLOSED, TWO SEATED, THE LEDGER'S MEASURE AND THE FRAME'S QUESTION RULED (E-40). LOOK HOUSES PICTURES 1 CLOSED
+  `TAKEN 1d4d2982a7`, twelve pictures, idle with nothing unpushed; its keyboard measure found one difference, the "?".
+  LOOK FRAME 1 CLOSED `BUILT 1703c15cca`, idle with nothing unpushed: the section list built, the bar's read-only form
+  measured to a plan; the frame's branch has NO WRITER and its successor's start file is still to write (LOOK FRAME 2:
+  the read-only bar's sample, then the part). RULED for it: on a visitor's face the host's title stays and the bar
+  prints the town's name unless its host prints the same words; the sample draws the seal both ways. RULED for LOOK
+  LEDGER 2: a twin's one-line cure after its guard lands red on it; a guard whose whole table passes five minutes runs
+  every state on the fixture towns, its hand-built cases and three births a size, its two-state arm on all sixty, and
+  the whole table as a long run owed again at the switch. SEATED at 18:34 UTC on 2026-12-11: LOOK HOUSES 3,
+  session_01FE9mEx2YfCj1mH3LMC1Yoe, on the houses' branch at 4e5a5edd0e (unit W, then Services; the module under
+  Institutions' guard as soon as an entry names it); SITE-PAGE SIGNIN 16, session_01FE9mEv6YiMLUWdaojjfpYx, on the
+  sign-in lane at d237a01441. ON THE RECORD, SEATING NO ONE: the start files of the sign-in lane's reader and of
+  ENGINE-CURE 16. Four lanes: LOOK LEDGER 2, LOOK HOUSES 3, CREATE SEARCH CHECK 1, SITE-PAGE SIGNIN 16. THE MODULE'S
+  COMMIT IS NOT YET PUSHED: it goes on the record the minute it is.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -440,6 +457,12 @@ pass by eye too.
    is built.
 6. NEVER ASKED AGAIN: the Kickstarter line; the mail; the maker's player view. NEVER PITCHED AGAIN: the tan paper. THE
    MAP stays tabled. His standing words: T-68 point 4.
+7. SENT TO HIM TODAY FOR HIS VETO, each old beside new with its wave and its tree (nothing is built on a strike he has
+   not made, and no switch is made without his word): the ground's foot and centring; Create's search; the look's
+   merged pages; Institutions' forms and, at 18:20 UTC, eleven pictures of Institutions in the real app with what
+   differs (E-39), the size of the type above all; the sign-in roads. OWED TO HIM NEXT: the twelfth picture (a voice
+   line on the rebuilt tab); the Create reader's verdict in one line; the read-only bar's sample with the name printed
+   once (E-40 point 3).
 
 ## What stays the owner's alone
 

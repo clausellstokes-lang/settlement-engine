@@ -2010,3 +2010,98 @@ The pick-up file beside this one is kept current; this file is the record of rul
     When the pictures seat is read idle with nothing unpushed, LOOK HOUSES 3 takes its lane. Written in the wait and
     not yet on this record: the start files of SITE-PAGE SIGNIN 16, of the sign-in lane's reader and of ENGINE-CURE
     16; each goes on with the entry that seats it.
+- **E-40 TWO SEATS CLOSED AND TWO SEATED; THE LEDGER'S MEASURE RULED (THE TIME OF A GUARD, AND A TWIN'S CURE); THE
+  NAME ONCE ON A VISITOR'S FACE; THREE START FILES PUT ON THE RECORD (written 18:36 UTC on 2026-12-11).**
+  - 1. LOOK HOUSES PICTURES 1 CLOSED `TAKEN 1d4d2982a7` (its word of 18:26 UTC; read idle with nothing unpushed at
+    18:29). TWELVE pictures, one more than the owner has: the twelfth is a house with a quoted voice line, from a
+    second town, at both widths. ITS FIGURES, accepted as measured in the app: the gap between two names of a line is
+    8 px on the live tab and 9.6 px on the twin, and none of 13 pairs touches at 1440 or at 390 (the second half of
+    E-28 point 5 holds; the first half is unit W's); the wrapped rows as E-38 point 2 has them. THE KEYBOARD'S MEASURE
+    (E-38 point 4), the first of its kind: the owner's page holds 290 controls a keyboard reaches on the live tab and
+    289 on the twin, the players' page 282 and 281; the one difference is the "?", the shared controls stand in the
+    same order, and Enter on the first contact opens the same place on both sides. THE VOICE LINE: it draws no link on
+    either side (the picture bears out E-38 point 6); on the twin it takes the serif face and stands smaller than the
+    description. That last is NAMED for the owner and nothing is built on it: the voice is a live part shared by every
+    tab and a unit of its own. Its line that no players' page printed what only an owner's page should is a look by
+    eye at four pictures, and is counted as no proof. LEFT for a successor of that seat: Services, once its twin is
+    built; `tools/HOW.md` in its folder says how, and both builds stand again in about eight minutes.
+  - 2. LOOK FRAME 1 CLOSED `BUILT 1703c15cca` (its word of 18:25 UTC; read idle with nothing unpushed at 18:29). Unit
+    1 as E-39 point 5 accepted it; unit 2, the bar's read-only form, MEASURED TO A PLAN and nothing built (its STATE,
+    the section "UNIT 2"). Its STATE now says what E-39 point 5 named as owed: the list's players' arm runs two states
+    on the two fixture towns, and the pattern's module is NOT YET APPLIED to it (its resume plan, step 2). ALSO NAMED
+    BY IT, and nothing built on either: a development build with no database shows a narrative verb to a visitor (the
+    read-only part is handed no verb, so a switch ends it); the live bar's seal and its threat and stress chips are
+    drawn on no page the owner has been shown. The frame's branch has no writer.
+  - 3. RULED, THE NAME ONCE ON A VISITOR'S FACE (the frame's question; the second condition of the sixteenth chair's
+    W-90; the owner's rule of 2026-12-06 on a name said twice). READ BY THE CHAIR IN THE FILES before ruling: the
+    Gallery's page prints a title (`gallery/GalleryDetail.jsx:238`) and so does the players' link
+    (`PartyLinkView.jsx:38`); each then mounts the dossier, whose bar prints the town's name
+    (`dossier/DossierHeaderRow.jsx`); the switch each host passes (`showHeader`) takes away a third block of the
+    public view's own and leaves the bar. So a visitor reads the name twice on those two faces today, and once on a
+    campaign's page, whose host prints no title.
+    - (a) THE HOST'S TITLE STAYS. W-90 gives the title to the frame round the dossier, and that frame is the site's
+      look.
+    - (b) THE BAR'S READ-ONLY FORM DOES NOT SAY IT AGAIN.
+    - (c) BY THE WORDS, NOT BY THE FACE. A host's title is the listing's own name where it has one and the town's name
+      otherwise, so the two can differ. THE BAR PRINTS THE TOWN'S NAME UNLESS ITS HOST PRINTS THE SAME WORDS AS ITS
+      TITLE. The part is handed the title its host prints, or nothing: never a yes or a no. THREE ARMS, a plant each:
+      the same words, and the face carries the name once and the bar none; different words, and both are printed, each
+      once; no title from the host, and the bar prints the name.
+    - (d) OWED WITH THE SAMPLE, a measure: how a listing's name can come to differ from its town's name (who sets
+      each, and when); and which particulars the Gallery's page prints under its title that the bar prints again.
+      NAMED for the owner and nothing cut on it: the host's lines are the site's frame, and no look seat edits them.
+    - (e) THE SEAL. The live bar draws the town's seal and no shown page draws one. The sample draws the read-only bar
+      with it and without it, side by side; which stays is the owner's, as is whether his rule on icons that are not
+      logos reaches a town's own seal. The part takes the seal as a thing it may be handed.
+    - (f) WHERE THE SAMPLE IS DRAWN: on the frame's own branch, in a block of the frame's own in the samples'
+      registry, new files otherwise, as the houses do. The look's own lane keeps its one writer.
+    - (g) FOR THE OWNER when the sample is drawn, old beside new: on the Gallery and on a players' link a visitor
+      reads the town's name once where today it stands twice; the threat and the stress as clerk's words; the seal
+      both ways.
+  - 4. LOOK LEDGER 2's MEASURE OF THE PATTERN'S GUARD (its word of 18:25 UTC), ACCEPTED: every state of the reader's
+    table can be built from the product's own code with no network (twenty pages a town from nine to eleven distinct
+    inputs); the attributes the twins carry beyond the live tab's are the twins' own constants, no finding; the reads
+    are tracked through a wrapper over the record a tab is handed, the same on both sides; the module comes to about
+    330 lines with a self-test of about 220, and each guard grows by about 120. The figure differences it met are all
+    the one figure that the pending line "a level stated once" removes; they ride on that line, named under it, and no
+    pending line is added.
+    - (i) RULED, A TWIN'S FAULT THE TRACKED READS FOUND. In a town whose trade has stopped, Economics' twin builds its
+      roll of imports all the same and reads a field the live tab never reads there; it prints nothing of it. THE CURE
+      IS THAT SEAT'S, one line: the roll is built only where the live tab builds it. THE ORDER: the commit that moves
+      Economics' guard onto the module lands RED on that row and says so; the cure is the commit after, green; both in
+      one push. A new arm is seen to bite on a real fault before the fault is cured, as every guard on these lanes is.
+    - (ii) RULED, THE TIME OF A GUARD. Measured over every state on both fixture towns and all sixty births: Economics
+      about seventeen minutes, Resources about four. A GUARD WHOSE WHOLE TABLE RUNS UNDER FIVE MINUTES on the seat's
+      container RUNS IT WHOLE in every run of the tests. A GUARD WHOSE WHOLE TABLE PASSES FIVE MINUTES runs, in every
+      run: every state on both fixture towns, on its hand-built cases and on three births of each size (the first
+      three of each size in the corpus's own order, the rule written in the guard); and its two-state arm, the owner's
+      page and the players' page, on all sixty. THE WHOLE TABLE ON ALL SIXTY IS THEN A LONG RUN: the same arm over the
+      whole corpus and not a second piece of code; started by one command that the lane's STATE names; in no gate; run
+      by the seat at the commit that moves the guard onto the module, its figures in STATE; and OWED AGAIN AT THE
+      TWIN'S SWITCH, where condition 10's reader runs it. This amends condition 4 of E-34 for the every-run arm and
+      for nothing else. Splitting a guard into more files moves the same minutes into every lane's gate and is not
+      done.
+    - (iii) THE MODULE'S COMMIT goes on this record the minute it is pushed (E-34 point 4), in an entry that names it;
+      until then no family picks anything.
+  - 5. CORRECTED, TWO POINT NUMBERS IN LOOK HOUSES 3's START FILE: E-38 point 6, not point 4, withdrew E-36 point 2;
+    E-38 point 5, not point 4, corrects the link's form. The copy in `prompts/` is replaced in this push; the seat was
+    seated on the corrected text.
+  - 6. SEATED AT 18:34 UTC, two builders, each on its start file whole. LOOK HOUSES 3,
+    session_01FE9mEx2YfCj1mH3LMC1Yoe, on `lane/dossier-look-houses-2026-12-11` at 4e5a5edd0e (the tip read by name at
+    18:30; LOOK HOUSES 2 idle with nothing unpushed). Told with its seating: no entry names the module yet, so unit W,
+    then Services, and the module under Institutions' guard as soon as it is named; point 4 (ii) of this entry; where
+    the pictures seat's figures and tools are; E-39 point 4; the voice line. SITE-PAGE SIGNIN 16,
+    session_01FE9mEv6YiMLUWdaojjfpYx, on `lane/site-page-signin-2026-12-08` at d237a01441 (read by name at 18:30;
+    SIGNIN 15 idle with nothing unpushed), on `prompts/START-SITE-PAGE-SIGNIN-16.txt`: the two live buttons on Create
+    that promise an account open create account, changed in the button's own file; the two no visitor can reach, at
+    their call sites; the walker's recorded output leaves the tree; two pictures. Told with its seating: the owner has
+    not answered on the reset mail's hand-on, so it is not built; a reader follows it.
+  - 7. ON THE RECORD AND SEATING NO ONE: `prompts/START-SIGNIN-CHECK-1.txt` (the sign-in lane's reader, cut from the
+    commit SIGNIN 16's close names) and `prompts/START-ENGINE-CURE-16.txt` (the engine lane's next builder). Each is
+    seated by the entry that names its seat. They are here so that they outlive this session.
+  - 8. THE COUNT, four: LOOK LEDGER 2 and LOOK HOUSES 3 on the look; CREATE SEARCH CHECK 1 and SITE-PAGE SIGNIN 16 on
+    the rest. The frame's branch waits for the next free lane with a start file still to write (LOOK FRAME 2: the
+    read-only bar's sample, then the part, under point 3). WHY TWO AND TWO NOW, where it was three and one: counted in
+    sittings the rest's queue is the longer (sign-in's reader, Create's builder, the engine's, and the earlier chair's
+    table of T-68), and its lanes are separate branches that can run abreast. The houses' branch is the look's longest
+    chain and is not left without a writer.

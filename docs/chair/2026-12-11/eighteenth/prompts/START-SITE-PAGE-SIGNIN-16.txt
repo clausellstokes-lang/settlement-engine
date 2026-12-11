@@ -1,0 +1,102 @@
+SITE-PAGE SIGNIN 16: the start file (a builder seat of the eighteenth chair; a button that promises an account opens
+create account, the walker's recorded output leaves the tree, two pictures; written 18:08 UTC on 2026-12-11)
+
+You are SITE-PAGE SIGNIN 16, a builder seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of SITE-PAGE SIGNIN 15 on `lane/site-page-signin-2026-12-08`
+(the expected tip is in your seating message; read it by name before anything and STOP if it differs). You are the
+lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
+
+WHERE THE LANE STANDS. The owner's pick of 2026-12-09: the pop-up is the one container for signing in, creating an
+account and asking for a reset. BUILT AND PUSHED: P1 to P9 (the three addresses open the pop-up over the landing; the
+three page files are gone; the Compendium's, the Library's and the Guide's roads open the pop-up where the reader is;
+every opener measured; the mail pages' room and the reset mail's hand-on measured, nothing built on either) and the
+first of the chair's three rulings on the openers (a signed-in person sets no flag). LEFT, AND YOURS: the other two
+rulings, short, and two pictures. With them the lane's units are all built and a reader reads it.
+
+WHAT YOU READ. (1) On your lane, `docs/chair/2026-12-08/seventeenth/site-pages/signin/STATE.md` from "## SITE-PAGE
+SIGNIN 15" to the file's end, WHOLE: the Guide's road as built (the means you reuse), the openers' table with its
+column for a signed-in person, the roads not built, and "### RESUME PLAN (after SIGNIN 15)", which is your plan with
+each file and line. (2) On the chair's record, in `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-32
+whole; E-36 points 4 and 5; E-29 point 6 (the method of the comparison of record); and
+`prompts/START-SITE-PAGE-SIGNIN-15.txt`, whose paragraph "WHAT STANDS FROM THE EARLIER FILES" binds you but for the
+one thing this file changes on purpose. (3) Each product file whole before you change it, and every test that reads it
+(a search).
+
+UNIT 1, E-32 POINT 3: A BUTTON WHOSE WORDS PROMISE A NEW ACCOUNT OPENS CREATE ACCOUNT. Four openers say a new account
+and reach sign in (the openers' table, rows 4, 7 and 9, and the dossier ladder's). No word on any button changes: the
+form each reaches changes, and that is this unit's one departure from "every way in that reaches a form today still
+reaches the same form".
+FIRST COMMIT, THE TWO LIVE OPENERS ON CREATE, for a person with no account: "Create free account" at the cap (row 4)
+and "Save this ... Free account" after a generation (row 7). Each opens the pop-up in create account, in place, by the
+means the Guide's road built. WHERE THE CHANGE IS MADE, RULED: IN THE BUTTON'S OWN FILE, at the button. The prop that
+reaches both from the views' file also feeds three openers that must keep reaching sign in (rows 3, 5 and 6), and the
+wizard's file between them is one the Create lane changes: neither the shared prop, nor the wizard's file, nor the
+empty state's file is edited. MEASURE FIRST how each button can ask for the form from its own file; if one cannot
+without a line in one of those three files, STOP with what stands in the way. THE ARMS, in a browser, red first, one
+for each button: pressed by a person with no account, the pop-up opens over Create in create account, the address
+unchanged; and with them, green at the base and green at the tip, that rows 3, 5 and 6 still open sign in, and that
+after a close the header's Sign In opens sign in (the form asked for does not stick). A PLANT for each button: the
+call restored, red. If the cap or a finished generation cannot be reached in a browser without a real account or a
+hosted service, say how the lane's arms reach them from fixed data, and STOP only if nothing in the tree does.
+SECOND COMMIT, THE TWO THAT NO VISITOR CAN REACH WHILE PURCHASES ARE SHUT: the purchase page's "Create a free account"
+(row 9) and the dossier ladder's "Create a free account". Each is changed AT ITS CALL SITE by the smallest change that
+makes it reach create account: the flag's second argument where it opens by the flag; where a caller travels by the
+sign-in address, the create-account address in its place, and no other line of a dossier's file. ARMED AT THE
+COMPONENT ONLY, red first, a plant each: no seat opens a shut feature to test it, and STATE names that a browser arm
+is owed when purchases open.
+FOR THE OWNER, old beside new, one sentence for each of the four: his to strike. FOR THE JOINER: every line changed,
+by file.
+
+UNIT 2, E-32 POINT 5: THE WALKER'S OWN OUTPUT LEAVES THE TREE. The citation walker's red set grew on this lane from 26
+rows to 78; the 52 are the walker's own output, recorded by the lane's fourteenth seat in two files that the walker
+then reads as citations. Those two files leave the tree, or take a form the walker does not read, in a commit of their
+own. Nothing of the walker is changed. PROOF: its red set at your tip shown equal, line for line, to the rows of the
+lane's base (the 26). If STATE or a test still points at either file, the pointer is cured in the same commit and
+said.
+
+UNIT 3, TWO PICTURES, in a commit of their own, pushed alone, each LOOKED AT by you first, with a README in a person's
+words that says which tree each pane is of and what is not in that tree. (1) "Create free account" pressed at the cap,
+at 1440 by 900: today (the pop-up in sign in) beside built (the pop-up in create account). (2) "Save this ... Free
+account" pressed after a generation, at 390 by 844: today beside built. No real account: the sign-in service is
+answered in the browser from fixed data, as the lane's arms do; the lane's own picture tool is in its tools. No side
+of a picture over 8,000 pixels.
+
+NOT BUILT BY YOU: THE RESET MAIL'S HAND-ON (P9). It is measured and it is a question open with the owner: nothing is
+built on it unless your seating message, or an entry of the chair's newer than this file, says in so many words that
+he has said yes. If it does: two lines in the views' file as P9's paragraph in STATE describes them, in a commit of
+its own, with a browser arm red first (a person who follows the Account page's reset mail ends on New password with
+its two fields, and a signed-in person at the reset address without that mail still goes on as today) and a plant;
+`redirectTo` in `src/lib/auth.js` and the hosted sign-in service are not touched.
+
+THE COMPARISON OF RECORD at each commit's tip that changes a product file, as the resume plan writes it: by the rows
+tool against the base file, and whole against `signin14/fieldTable-p6.json`, EQUAL. A NOT EQUAL goes to the chair with
+its lines before the commit is pushed. The table takes about ten minutes a run: run it in the background and read its
+end through a file.
+
+WHAT STANDS: a step a commit and a push; what each form sends, its fields, their names, kinds, order and autocomplete
+equal to today's; no other lane's row rewritten and no baseline grown; no golden, snapshot or stored figure re-taken;
+nothing stored (what an opener asks for is held in memory beside the open flag); no line of `src/App.jsx` moved; no
+word a visitor reads changed or added (a word that would have to change is a STOP, old beside new); the reds that
+stand at your base (STATE names them) stand at your tip, less unit 2's rows.
+
+NOT YOURS, whatever you find: the Realm's four roads behind its shut door and the map's two (tabled by the owner's
+word); the dead prop the landing hands a part that takes none (the joiner's); the wizard's file, the empty state's
+file and every other file of the Create lane; the mail pages' room (the ground's lane); the hosted sign-in service and
+its allowed list (the owner's alone); a shut feature opened to test it.
+
+STATE current at every push, in a new section "## SITE-PAGE SIGNIN 16" whose first line says `git rev-parse HEAD` at
+seating: each commit with its arms (red at its base, green at its tip), its plants, its gates by name and the
+comparison of record; unit 1's measure; unit 2's proof; the pictures' README in short; the openers' table brought up
+to date (the form each opener reaches at your tip); FOR THE OWNER; FOR THE JOINER; and A READER'S TABLE for the lane
+WHOLE (every product file the lane changed since its base, every test and tool it added, each in one line), since the
+lane's reader is seated after you. CLOSE: `SITE-PAGE SIGNIN 16 BUILT <sha>` (saying which units) or `SITE-PAGE SIGNIN
+16 STOP <where>` with a RESUME PLAN a successor can start from alone.
+
+YOUR CONTEXT LINE: 240,000 by your own estimate; a step is not started that cannot be pushed whole. End each message
+to the chair with one line, `context, by my estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table:
+unit 1's measure with the first commit's sha and its arms; the second commit's sha; unit 2's sha with its proof in a
+line; the pictures' sha at once; a STOP at once; the close. Before each new unit and before your close, fetch the
+chair's record and read the chair's entries newer than your seating that name your seat or the sign-in lane (COMMON
+point 12).
