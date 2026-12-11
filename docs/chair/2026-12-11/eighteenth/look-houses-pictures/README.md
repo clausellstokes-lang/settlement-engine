@@ -164,6 +164,24 @@ the description beside it. Neither side draws a link in it.
   in the margin.
 - Neither side prints a contact line on the fabric's entry.
 
+## The controls a keyboard reaches (E-38 point 4)
+
+Read at 1440 on the first town, within the tab's own body (the frame is today's on both sides), by role and name in
+the page's order. Every control found had a tab index of 0, so the page's order is the order the Tab key gives. The
+lists are in `keys.json`.
+
+| Page | Live | Rebuilt | On the live tab only | On the rebuilt tab only | The shared controls in the same order |
+|---|---|---|---|---|---|
+| Owner's page | 290 buttons | 289 buttons | the "?" ("What this shows") | none | yes |
+| Players' page | 282 buttons | 281 buttons | the "?" ("What this shows") | none | yes |
+
+- Every other control is a name that is a link: a contact, a Backs name or a Services name. Each has the same role and
+  the same name on both sides (for example "Go to Shahrukh Tanghud", "Go to Military/Guard").
+- One press was tried on each side: Enter on the first contact. On both sides it opened the dossier's World tab, at the
+  same address.
+- No other press was tried.
+- The owner's page was read outside edit mode, so the Backs editor's controls are not in these lists.
+
 ## What no picture shows
 
 - **Services**, every cut asked of it (its folds, the criminal services' black band and its absence on a players'

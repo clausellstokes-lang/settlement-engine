@@ -1,0 +1,6960 @@
+{
+ "cmp": {
+  "owner": {
+   "live": 290,
+   "twin": 289,
+   "onlyLive": [
+    "button|What this shows"
+   ],
+   "onlyTwin": [],
+   "sameOrderOfCommon": true,
+   "roles": {
+    "live": [
+     "button"
+    ],
+    "twin": [
+     "button"
+    ]
+   }
+  },
+  "players": {
+   "live": 282,
+   "twin": 281,
+   "onlyLive": [
+    "button|What this shows"
+   ],
+   "onlyTwin": [],
+   "sameOrderOfCommon": true,
+   "roles": {
+    "live": [
+     "button"
+    ],
+    "twin": [
+     "button"
+    ]
+   }
+  }
+ },
+ "out": {
+  "owner-live": {
+   "count": 290,
+   "walked": 1,
+   "list": [
+    {
+     "role": "button",
+     "name": "What this shows",
+     "kind": null,
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Shahrukh Tanghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Quest coordination",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dokuz Ilkhan",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Alchemical components",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Potion production",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toghan Nogai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Herbal remedies",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Specialist compounds",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Otgonbayar Ilkhan",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fresh bread",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Pastries",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Narantuya Arulad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Repairs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Tool manufacture",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Weapon smithing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Vangchug Jirgin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military supply",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Unurtsetseg Uzbek",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ale production",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Börte Arlat",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fired brick",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Roof tiles",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Tserenpuntsag Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fresh meat",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Altantsetseg Ilkhan",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Building construction",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Furniture making",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Wagon and cart work",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Wershi Borjigin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Commissioned maps",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ibaka Ongut",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Beeswax candles",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Tallow candles",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Kuchug Besud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military boots",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Shoe repair",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Standard boots",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toquchar Uzbek",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Barrel making",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Cask repair",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Barlas Samarkand",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Quality certification",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Apprenticeship programs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dorbei Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dyed cloth",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdorj Geniges",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fulled cloth",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Nomun Urgench",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Glassware",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Window glass",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noyans Fergana",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Custom commissions",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to High-end retail",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toragana Naiman",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Birth assistance",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Rentsendorj Kipchak",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Grain grinding",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Alaqai Merv",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Pottery and ceramics",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Börte Dörbete",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Book reproduction",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Document printing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Khishigbayar Merkit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Rope (standard)",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Burmaa Arulad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Iron refining",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dokuz Suldus",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Precision metalwork",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Höelün Jadaran",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fine garments",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Livery and uniforms",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Mönkhtsetseg Ghurid",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Leather goods",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Leather production",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Onggur Önggirad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Table wine",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Wine wholesale",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdulam Kazakh",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Carved goods",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Khurelbaatar Kazakh",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Rashid Oirat the Younger",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ögedei Ilkhan",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Muqali Taichiud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Discreet commission",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Graded purchase",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Naya Oirat",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Last refuge",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Gate control",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ibaka Besud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Equipment purchase",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Defence services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Mercenary hire",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Jamukha Merv",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Veteran expertise",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Bochak Uzbek",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Law enforcement",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lkhagvajav Yorqin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Gantulga Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Hallmarking",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Metal purity testing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Üljeytü Kazakh",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Commercial loans",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Currency exchange",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Deposit accounts",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Altan-Gua Samarkand",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Exotic animal sales",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Veterinary care",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Animal training",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Shahrukh Besud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Route planning",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ghazan Yorqin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Caravan organization",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdulam Budaad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Grain storage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Oghul Jadaran",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lodging",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Horse change",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Erene Kereit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Cargo inspection",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Duties and tariffs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fresh produce",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noyans Chagatai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fur garments",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Quality furs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Börte Urgench",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Full accommodation",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Entertainment",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Large-scale trading",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Livestock auctions",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Entertainment and spectacle",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Khurelbaatar Oirat",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Investment pooling",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Trade brokerage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to District trading",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Enkhtuya Barlas",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Bathing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Unurtsetseg Ghurid",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Horse hire",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Livery and boarding",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toquchar Merkit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Cut stone",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Oyuntuya Kipchak",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Crossing fee",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Berke Ongut",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Goods storage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Sübetei Qipchaq",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Musical training",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Performance",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdulam Chagatai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Organised games",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Muqali Fergana",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Entertainment venues",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Paid companionship",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Manduhai Kereit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Performances",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Alaqai Kipchak",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Construction work",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Heavy labour",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Borte Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Public records",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Civic administration",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Courts and adjudication",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Licensing and charters",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Public works",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Taxation and tolls",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Rashid Oirat (the crier)",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Official announcements",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Clean water distribution",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Appeals court",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Civic licensing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Yanjmaa Kyrgyz",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Long-term incarceration",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Altan Borjigin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Civil disputes",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Criminal trials",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Notary services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arghun Ongut",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Enchantment services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Item identification",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Borte Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane training",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Spell services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ghazan Naiman",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Document writing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Letter drafting",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Legal documents",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Höelün Chagatai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Charitable giving",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Poor relief",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Burial",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lifting and ossuary",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lkhagvajav Samarkand",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Major religious services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Pilgrimage destination",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Enkhjargal Kiyad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Full religious coverage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Babur Khwarezm",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Educational network",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Religious network",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lodging (rooms to let)",
+     "kind": "service",
+     "tabindex": 0
+    }
+   ],
+   "press": {
+    "npc": {
+     "pressed": "Chartermaster Shahrukh Tanghud",
+     "after": {
+      "url": "/settlements/proof-save-1",
+      "openTab": "World",
+      "focused": "Skip to content\nCreate\nLibrary\nRealm\nCompendium\nGa",
+      "focusedId": null
+     }
+    }
+   }
+  },
+  "owner-twin": {
+   "count": 289,
+   "walked": 1,
+   "list": [
+    {
+     "role": "button",
+     "name": "Go to Shahrukh Tanghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Quest coordination",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dokuz Ilkhan",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Alchemical components",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Potion production",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toghan Nogai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Herbal remedies",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Specialist compounds",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Otgonbayar Ilkhan",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fresh bread",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Pastries",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Narantuya Arulad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Repairs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Tool manufacture",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Weapon smithing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Vangchug Jirgin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military supply",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Unurtsetseg Uzbek",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ale production",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Börte Arlat",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fired brick",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Roof tiles",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Tserenpuntsag Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fresh meat",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Altantsetseg Ilkhan",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Building construction",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Furniture making",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Wagon and cart work",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Wershi Borjigin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Commissioned maps",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ibaka Ongut",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Beeswax candles",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Tallow candles",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Kuchug Besud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military boots",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Shoe repair",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Standard boots",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toquchar Uzbek",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Barrel making",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Cask repair",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Barlas Samarkand",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Quality certification",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Apprenticeship programs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dorbei Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dyed cloth",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdorj Geniges",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fulled cloth",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Nomun Urgench",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Glassware",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Window glass",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noyans Fergana",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Custom commissions",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to High-end retail",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toragana Naiman",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Birth assistance",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Rentsendorj Kipchak",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Grain grinding",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Alaqai Merv",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Pottery and ceramics",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Börte Dörbete",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Book reproduction",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Document printing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Khishigbayar Merkit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Rope (standard)",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Burmaa Arulad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Iron refining",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dokuz Suldus",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Precision metalwork",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Höelün Jadaran",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fine garments",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Livery and uniforms",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Mönkhtsetseg Ghurid",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Leather goods",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Leather production",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Onggur Önggirad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Table wine",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Wine wholesale",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdulam Kazakh",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Carved goods",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Khurelbaatar Kazakh",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Rashid Oirat the Younger",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ögedei Ilkhan",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Muqali Taichiud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Discreet commission",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Graded purchase",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Naya Oirat",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Last refuge",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Gate control",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ibaka Besud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Equipment purchase",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Defence services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Mercenary hire",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Jamukha Merv",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Veteran expertise",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Bochak Uzbek",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Law enforcement",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lkhagvajav Yorqin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Gantulga Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Hallmarking",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Metal purity testing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Üljeytü Kazakh",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Commercial loans",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Currency exchange",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Deposit accounts",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Altan-Gua Samarkand",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Exotic animal sales",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Veterinary care",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Animal training",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Shahrukh Besud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Route planning",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ghazan Yorqin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Caravan organization",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdulam Budaad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Grain storage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Oghul Jadaran",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lodging",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Horse change",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Erene Kereit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Cargo inspection",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Duties and tariffs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fresh produce",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noyans Chagatai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fur garments",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Quality furs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Börte Urgench",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Full accommodation",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Entertainment",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Large-scale trading",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Livestock auctions",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Entertainment and spectacle",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Khurelbaatar Oirat",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Investment pooling",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Trade brokerage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to District trading",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Enkhtuya Barlas",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Bathing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Unurtsetseg Ghurid",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Horse hire",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Livery and boarding",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toquchar Merkit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Cut stone",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Oyuntuya Kipchak",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Crossing fee",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Berke Ongut",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Goods storage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Sübetei Qipchaq",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Musical training",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Performance",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdulam Chagatai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Organised games",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Muqali Fergana",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Entertainment venues",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Paid companionship",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Manduhai Kereit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Performances",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Alaqai Kipchak",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Construction work",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Heavy labour",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Borte Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Public records",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Civic administration",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Courts and adjudication",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Licensing and charters",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Public works",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Taxation and tolls",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Rashid Oirat (the crier)",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Official announcements",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Clean water distribution",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Appeals court",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Civic licensing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Yanjmaa Kyrgyz",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Long-term incarceration",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Altan Borjigin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Civil disputes",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Criminal trials",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Notary services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arghun Ongut",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Enchantment services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Item identification",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Borte Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane training",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Spell services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ghazan Naiman",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Document writing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Letter drafting",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Legal documents",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Höelün Chagatai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Charitable giving",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Poor relief",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Burial",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lifting and ossuary",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lkhagvajav Samarkand",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Major religious services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Pilgrimage destination",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Enkhjargal Kiyad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Full religious coverage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Babur Khwarezm",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Educational network",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Religious network",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lodging (rooms to let)",
+     "kind": "service",
+     "tabindex": 0
+    }
+   ],
+   "press": {
+    "npc": {
+     "pressed": "Chartermaster Shahrukh Tanghud",
+     "after": {
+      "url": "/settlements/proof-save-1",
+      "openTab": "World",
+      "focused": "Skip to content\nCreate\nLibrary\nRealm\nCompendium\nGa",
+      "focusedId": null
+     }
+    }
+   }
+  },
+  "players-live": {
+   "count": 282,
+   "walked": 1,
+   "list": [
+    {
+     "role": "button",
+     "name": "What this shows",
+     "kind": null,
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Shahrukh Tanghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Quest coordination",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dokuz Ilkhan",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Alchemical components",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Potion production",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toghan Nogai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Herbal remedies",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Specialist compounds",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Otgonbayar Ilkhan",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fresh bread",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Pastries",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Narantuya Arulad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Repairs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Tool manufacture",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Weapon smithing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Vangchug Jirgin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military supply",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Unurtsetseg Uzbek",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ale production",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Börte Arlat",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fired brick",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Roof tiles",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Tserenpuntsag Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fresh meat",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Altantsetseg Ilkhan",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Building construction",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Furniture making",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Wagon and cart work",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Wershi Borjigin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Commissioned maps",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ibaka Ongut",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Beeswax candles",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Tallow candles",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Kuchug Besud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military boots",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Shoe repair",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Standard boots",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toquchar Uzbek",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Barrel making",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Cask repair",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Barlas Samarkand",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Quality certification",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Apprenticeship programs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dorbei Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dyed cloth",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdorj Geniges",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fulled cloth",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Nomun Urgench",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Glassware",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Window glass",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noyans Fergana",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Custom commissions",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to High-end retail",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toragana Naiman",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Birth assistance",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Rentsendorj Kipchak",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Grain grinding",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Alaqai Merv",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Pottery and ceramics",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Börte Dörbete",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Book reproduction",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Document printing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Khishigbayar Merkit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Rope (standard)",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Burmaa Arulad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Iron refining",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dokuz Suldus",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Precision metalwork",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Höelün Jadaran",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fine garments",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Livery and uniforms",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Mönkhtsetseg Ghurid",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Leather goods",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Leather production",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Onggur Önggirad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Table wine",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Wine wholesale",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdulam Kazakh",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Carved goods",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Naya Oirat",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Last refuge",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Gate control",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ibaka Besud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Equipment purchase",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Defence services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Mercenary hire",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Jamukha Merv",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Veteran expertise",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Bochak Uzbek",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Law enforcement",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lkhagvajav Yorqin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Gantulga Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Hallmarking",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Metal purity testing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Üljeytü Kazakh",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Commercial loans",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Currency exchange",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Deposit accounts",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Altan-Gua Samarkand",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Exotic animal sales",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Veterinary care",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Animal training",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Shahrukh Besud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Route planning",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ghazan Yorqin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Caravan organization",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdulam Budaad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Grain storage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Oghul Jadaran",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lodging",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Horse change",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Erene Kereit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Cargo inspection",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Duties and tariffs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fresh produce",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noyans Chagatai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fur garments",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Quality furs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Börte Urgench",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Full accommodation",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Entertainment",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Large-scale trading",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Livestock auctions",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Entertainment and spectacle",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Khurelbaatar Oirat",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Investment pooling",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Trade brokerage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to District trading",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Enkhtuya Barlas",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Bathing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Unurtsetseg Ghurid",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Horse hire",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Livery and boarding",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toquchar Merkit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Cut stone",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Oyuntuya Kipchak",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Crossing fee",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Berke Ongut",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Goods storage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Sübetei Qipchaq",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Musical training",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Performance",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdulam Chagatai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Organised games",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Muqali Fergana",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Entertainment venues",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Paid companionship",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Manduhai Kereit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Performances",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Alaqai Kipchak",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Construction work",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Heavy labour",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Borte Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Public records",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Civic administration",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Courts and adjudication",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Licensing and charters",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Public works",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Taxation and tolls",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Rashid Oirat (the crier)",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Official announcements",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Clean water distribution",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Appeals court",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Civic licensing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Yanjmaa Kyrgyz",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Long-term incarceration",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Altan Borjigin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Civil disputes",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Criminal trials",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Notary services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arghun Ongut",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Enchantment services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Item identification",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Borte Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane training",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Spell services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ghazan Naiman",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Document writing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Letter drafting",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Legal documents",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Höelün Chagatai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Charitable giving",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Poor relief",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Burial",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lifting and ossuary",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lkhagvajav Samarkand",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Major religious services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Pilgrimage destination",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Enkhjargal Kiyad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Full religious coverage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Babur Khwarezm",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Educational network",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Religious network",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lodging (rooms to let)",
+     "kind": "service",
+     "tabindex": 0
+    }
+   ],
+   "press": {
+    "npc": {
+     "pressed": "Chartermaster Shahrukh Tanghud",
+     "after": {
+      "url": "/gallery/party-dunham",
+      "openTab": "World",
+      "focused": "Skip to content\nCreate\nLibrary\nRealm\nCompendium\nGa",
+      "focusedId": null
+     }
+    }
+   }
+  },
+  "players-twin": {
+   "count": 281,
+   "walked": 1,
+   "list": [
+    {
+     "role": "button",
+     "name": "Go to Shahrukh Tanghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Quest coordination",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dokuz Ilkhan",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Alchemical components",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Potion production",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toghan Nogai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Herbal remedies",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Specialist compounds",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Otgonbayar Ilkhan",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fresh bread",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Pastries",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Narantuya Arulad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Repairs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Tool manufacture",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Weapon smithing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Vangchug Jirgin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military supply",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Unurtsetseg Uzbek",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ale production",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Börte Arlat",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fired brick",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Roof tiles",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Tserenpuntsag Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fresh meat",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Altantsetseg Ilkhan",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Building construction",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Furniture making",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Wagon and cart work",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Wershi Borjigin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Commissioned maps",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ibaka Ongut",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Beeswax candles",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Tallow candles",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Kuchug Besud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military boots",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Shoe repair",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Standard boots",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toquchar Uzbek",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Barrel making",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Cask repair",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Barlas Samarkand",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Quality certification",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Apprenticeship programs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dorbei Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dyed cloth",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdorj Geniges",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fulled cloth",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Nomun Urgench",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Glassware",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Window glass",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noyans Fergana",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Custom commissions",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to High-end retail",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toragana Naiman",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Birth assistance",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Rentsendorj Kipchak",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Grain grinding",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Alaqai Merv",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Pottery and ceramics",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Börte Dörbete",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Book reproduction",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Document printing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Khishigbayar Merkit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Rope (standard)",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Burmaa Arulad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Iron refining",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Dokuz Suldus",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Precision metalwork",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Höelün Jadaran",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fine garments",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Livery and uniforms",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Mönkhtsetseg Ghurid",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Leather goods",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Leather production",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Onggur Önggirad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Table wine",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Wine wholesale",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdulam Kazakh",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Craft Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Carved goods",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Naya Oirat",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Last refuge",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Gate control",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ibaka Besud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Equipment purchase",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Defence services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Mercenary hire",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Jamukha Merv",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Veteran expertise",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Bochak Uzbek",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Law enforcement",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lkhagvajav Yorqin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Gantulga Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Hallmarking",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Metal purity testing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Üljeytü Kazakh",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Commercial loans",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Currency exchange",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Deposit accounts",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Altan-Gua Samarkand",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Exotic animal sales",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Veterinary care",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Animal training",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Shahrukh Besud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Route planning",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ghazan Yorqin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Caravan organization",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdulam Budaad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Grain storage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Oghul Jadaran",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lodging",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Horse change",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Erene Kereit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Cargo inspection",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Duties and tariffs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fresh produce",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noyans Chagatai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Fur garments",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Quality furs",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Börte Urgench",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Full accommodation",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Entertainment",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Large-scale trading",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Livestock auctions",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Entertainment and spectacle",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Khurelbaatar Oirat",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Investment pooling",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Trade brokerage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to District trading",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Enkhtuya Barlas",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Bathing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Unurtsetseg Ghurid",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Horse hire",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Livery and boarding",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Toquchar Merkit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Cut stone",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Oyuntuya Kipchak",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Crossing fee",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Berke Ongut",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Goods storage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Sübetei Qipchaq",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Musical training",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Performance",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Purevdulam Chagatai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Organised games",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Muqali Fergana",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Entertainment venues",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Paid companionship",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Manduhai Kereit",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Merchant Guilds",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Noble Families",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Performances",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Alaqai Kipchak",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Construction work",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Heavy labour",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Borte Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Public records",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Civic administration",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Courts and adjudication",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Licensing and charters",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Public works",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Taxation and tolls",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Rashid Oirat (the crier)",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Official announcements",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Clean water distribution",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Appeals court",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Civic licensing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Yanjmaa Kyrgyz",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Military/Guard",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Long-term incarceration",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Altan Borjigin",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Civil disputes",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Criminal trials",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Notary services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arghun Ongut",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Enchantment services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Item identification",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Borte Mangghud",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane training",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Spell services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Ghazan Naiman",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Orders",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Document writing",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Letter drafting",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Legal documents",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Höelün Chagatai",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Charitable giving",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Poor relief",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Burial",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lifting and ossuary",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lkhagvajav Samarkand",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Major religious services",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Pilgrimage destination",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Enkhjargal Kiyad",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Full religious coverage",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Babur Khwarezm",
+     "kind": "npc",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Arcane Council",
+     "kind": "faction",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Educational network",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Religious network",
+     "kind": "service",
+     "tabindex": 0
+    },
+    {
+     "role": "button",
+     "name": "Go to Lodging (rooms to let)",
+     "kind": "service",
+     "tabindex": 0
+    }
+   ],
+   "press": {
+    "npc": {
+     "pressed": "Chartermaster Shahrukh Tanghud",
+     "after": {
+      "url": "/gallery/party-dunham",
+      "openTab": "World",
+      "focused": "Skip to content\nCreate\nLibrary\nRealm\nCompendium\nGa",
+      "focusedId": null
+     }
+    }
+   }
+  }
+ }
+}
