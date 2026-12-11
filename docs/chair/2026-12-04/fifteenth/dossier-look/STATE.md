@@ -1,4 +1,4 @@
-# LOOK LEDGER 3 (the eighteenth chair; `git rev-parse HEAD` at seating: 24470d8295671704212c19632f04c7b5879b5f7d; seated 20:46 UTC 2026-12-11; this section written from 21:25 UTC; K1 pushed; K2's verb pushed, its tabs next)
+# LOOK LEDGER 3 (the eighteenth chair; `git rev-parse HEAD` at seating: 24470d8295671704212c19632f04c7b5879b5f7d; seated 20:46 UTC 2026-12-11; this section written from 21:25 UTC; CLOSED `LOOK LEDGER 3 BUILT 5766357ed1`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-3.txt` on the record ("written 20:25 UTC on
 2026-12-11", checked); COMMON-EIGHTEENTH read whole; E-34, E-38 point 3, E-39 point 4, E-40 point 4, E-48 points 6 and 7,
 E-49 point 1, E-51, E-52 point 2 read; the record read again at 21:24 UTC (E-54 to E-56: nothing that changes K1).
@@ -119,11 +119,11 @@ small panel under the rest), `cost` and `note` (beside it, each described; the n
 | (6) a cost and a state in words, each described; the note small, in the launch hue, no box | RED | green | the note in a box: RED |
 | (7) the main verb heavier | RED | green | main not drawn: RED |
 | (8) pressed; expanded and controls; haspopup | RED | green | pressed not said: RED |
-THE SAME DRAWING, AS A MEASURE IN A BROWSER (a scratch page: the look page's styles with the current sheet, the app's
-`a11y.css` beside them; the anchor form above the button form): the plain verb IDENTICAL TO THE PIXEL at rest and under
-the pointer, at 1440 and 390 (86 by 44 and 83 by 44 px, each form); the launch verb the same box (102 by 46, 99 by 46)
-and every computed style equal but the press's transition, its pictures differing by at most 1 of 255 in a channel,
-scattered through the purple ground's gradient (508 channel values of 18,768). THE MINTING: 37 pages moved, by their
+THE SAME DRAWING, AS A MEASURE IN A BROWSER (each form alone on a page of the look's styles with the current sheet and
+the app's `a11y.css`, a plain verb and a launch verb, inside an `lk-page` and outside one): 10 OF 10 PICTURES IDENTICAL TO
+THE PIXEL (at rest and under the pointer on each verb, at 1440 and 390; boxes 86 by 44 and 102 by 46 at 1440). A first
+measure that set the two forms one above the other differed by at most 1 of 255 in the launch ground's gradient: the two
+sat on different fractions of a pixel, not a difference of drawing. THE MINTING: 37 pages moved, by their
 inlined sheet alone (the old sheet put back gives each old page byte for byte); 74 of 74 pictures identical to the
 pixel. A CORRECTION OF A WORD OF THE START FILE, for the chair: "No sample page moves a byte" holds of every page's
 markup, not of its bytes, since every look page inlines the kit's sheet whole; each device commit is followed by a
@@ -131,7 +131,42 @@ minting commit, as K1's was. Beside it: `organicSamples` 6 of 6, `organicDevices
 48 of 48; eslint clean.
 FOR THE FAMILIES: `git cherry-pick 4875516845fa73ecee843e856b6714378ce97c8d` (after K1's 29ebc2da9f), then mint again.
 
+## UNIT K2, COMMIT 2: THE TABS (CONFIRMED, eaf77050eef8a389972d24446492326e4d36fcb0; minting 5766357ed1 after it)
+Changes `Devices.jsx :: IndexTabs` and its rules in `organicDevices.css`, adds `tests/ui/organicIndexTabs.test.jsx`;
+nothing else. HANDED ADDRESSES: today's anchors, byte for byte (a tab's `tone` is now read beside `crisis` and `launch`,
+which changes no markup for today's props). HANDED A SELECTION (`onGroup`, `onTab`, `idPrefix` `sf` by default): each row
+a `role="tablist"` named "Dossier sections" and "Dossier tabs" (no `nav` around them, as live); each tab the house's
+`Button` (box unset) with `role="tab"`, `aria-selected`, the live ids `sf-group-{id}` and `sf-tab-{id}`, the sub-tab's
+`aria-controls="sf-panel-{id}"`, a roving tabIndex; Right and Down, Left and Up (wrapping), Home and End select through the
+row's handler, prevent the default and move the focus on the next frame; the selected sub-tab is brought into view in its
+row (`inline` and `block` nearest) when the selection changes. The tones change the drawing only, as live. The two
+tablists carry the live strips' own reasoned lint exception (the WAI-ARIA tabs pattern). THE HOUSE'S TARGET FLOOR
+(`a11y.css`: 24 px on anything with a tabIndex) outranks a tab's own height and width; the tabs hold their own (2.75rem
+high), as an anchor's are held.
+| Arm (`tests/ui/organicIndexTabs.test.jsx`) | At the base (the verb's tip) | At eaf77050ee | Its plant (scratch; restored, sha256 Devices.jsx e35433245d6c935b, organicDevices.css cfb67d90591f2468 equal after) |
+|---|---|---|---|
+| (1) addresses: today's markup exactly | green (the guarantee held) | green | the nav renamed: RED |
+| (2) each row a tablist named as live; each tab a button, role tab | RED | green | the sub-tabs' list unnamed: RED |
+| (3) selected, the live ids and relations, a roving tabIndex | RED | green | every tab tabIndex 0: RED |
+| (4) a press calls the row's handler with the id | RED | green | the press not heard: RED (and (6)) |
+| (5) the keys: arrows wrap, Home, End; default prevented; focus on the next frame; another key left alone | RED | green | Home not heard: RED |
+| (6) the tones by `tone` or as today; no behaviour changed | RED | green | `tone` not read: RED |
+| (7) the button's marks undone before the tabs' rules | RED | green | its padding not undone: RED |
+| (8) the selected sub-tab brought into view on a change | RED | green | not brought into view: RED |
+THE SAME DRAWING, AS A MEASURE IN A BROWSER (each form alone on a page of the look's styles with the current sheet and the
+app's `a11y.css`, inside an `lk-page` and outside one, four groups and four sub-tabs with crisis and launch): 34 OF 34
+PICTURES IDENTICAL TO THE PIXEL (at rest, and under the pointer on each of the 16 tabs, at 1440 and 390). THE MINTING: 37
+pages moved by their inlined sheet alone (the old sheet put back gives each old page byte for byte); 74 of 74 pictures
+identical. Beside it: `organicSamples` 6 of 6; the kit's four test files 50 of 50; eslint clean.
+FOR THE FAMILIES (the frame): `git cherry-pick eaf77050eef8a389972d24446492326e4d36fcb0` after the verb, then mint again.
+NAMED, NOT BUILT (the frame's drawing to decide): the desk strip's two "Scroll tabs" buttons; the launch tab's shimmer.
+
 ## FOR THE OWNER (old beside new; no word changed, added or cut)
+THE KIT'S VERB AND TABS (K2): nothing a person meets today changes; no page draws the new forms yet. What they make
+possible for the frame: a verb on a rebuilt page can now be a real control that acts (today it is a link to nowhere),
+with its hint read to a screen reader and shown on hover or focus, its cost beside it, "Available at launch" said in
+small words in the launch colour; a selection of two (the narrative or the raw simulation) said as pressed or not; and
+the rebuilt tab strip can select tabs with the arrow keys, Home and End as the live strip does, in the kit's drawing.
 The "?" beside a section's head on every rebuilt tab: TODAY a picture with words shown on a mouse's hover only; the
 keyboard never reaches it, a phone cannot open it, a screen reader hears nothing; on a phone its words run off the
 right edge; pressing it folds or unfolds its section. AS BUILT it is the live "?" in the kit's drawing: Tab reaches it
