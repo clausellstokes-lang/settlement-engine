@@ -55,12 +55,36 @@ keyed by position): re-run it first.
 
 ## FOR THE OWNER (each the owner's to veto; nothing live changes)
 - A run of houses prints its category on its first house only (the city's 73 houses: 11 words where today 73 print).
+- The card's quote keeps today's form in the twin (the live quote, its byline, its DM line with today's left rule); the
+  shown page drew the look's new voice. The voice's own lane brings the new form.
+- The twin's minted sample pages print no quote (the samples' tool renders without the voices module); the twin in the
+  app prints the live card's quote.
 
 ## FOR THE OWNER'S SIGNING
-- None yet. Pending the chair's ruling: `tests/security/houseDescReadCensus.test.js` total 19 -> 20 (one new row, the twin's).
+- `tests/security/houseDescReadCensus.test.js`, the case "the census's pinned total, a recorded figure the owner signs":
+  19 -> 20, RED until signed. The one row: `src/components/organic/proving/institutionsView.js institutionDescription`,
+  count 1 (the proving twin of the house card; the live row `InstitutionsTab.jsx institutionDescription`). Re-recorded by no
+  seat (E-21 2(b)). The look's list for one signing does NOT hold it: `signing-red-set.mjs` reads only the words hold and
+  the device counter, so this census is outside the set it reads; the list and the tool are left alone.
 
 ## THE BUILD (after E-21)
 - COMMIT 1, THE GUARD RED (`tests/ui/institutionsRollProves.test.jsx` alone): red at its base (the file fails to resolve
   `proving/InstitutionsRoll.jsx`: the twin is absent); with the twin in the worktree 13 of 13 green (15:52 UTC). E-21 point 3
   is held in guard (a): on every page, in each of the three states, the runs break where the live page's break (the
   breaks are read off each page, the live card's category word against the roll's first-of-run word, roll by roll).
+- COMMIT 2, THE TWIN GREEN: `proving/InstitutionsRoll.jsx`, `proving/institutionsView.js`, `src/styles/organicInstitutionsRoll.css`,
+  and the census edit of E-21 (the row appended in a block of this lane's own; the total's case split out, typed as the
+  chair gave it, its expectation unchanged). The guard: 13 of 13 green (red at commit 1's tip). The census: the rows' case
+  GREEN, the total's case RED (20 against 19), for the owner's signing; its PLANT (an unlisted read in a scratch file
+  `src/zzPlantHouseDesc.js`): the rows' case red, naming the file; the file removed, the tree as before.
+  THE PLANTS ON THE GUARD (each with `InstitutionsRoll.jsx` restored, sha256 4098203ca58e10d5 before and after, each EQUAL):
+  a word on the players' page reds (a); the category on every house (the runs ignoring the page) reds (a); a status word
+  dropped reds (a)/(c); a box drawn round every entry reds the tells (the counter alone stays green: 73 boxes is the live
+  record's own figure, so the tells are the arm that holds it); a house's address given to its run reds (e).
+  (b) HAS NO RED PLANT: three plants that print, on the players' page, every house's service rows, defence buckets and
+  chains each stayed green, because the players' projection already strips a hidden house from all three before the roll
+  reads the record. The arm is the Economics guard's, verbatim. Named, not hardened.
+  GATES BY NAME (15:55 UTC, through gate-tail, 12 files, 197 tests green): dossierMountRegistry.walker,
+  institutionLabelSeam.census, houseDescReader.walker, economyReadModelCoverage.walker, nameListColumns.walker,
+  styleLaw.walker, rawButtonBaseline, rawColorLiteral, chainPrintSites.walker, presumedThings.walker, organicVars, the
+  guard. typecheck:ratchet OK (167, ceiling 167). eslint clean. `signing-red-set.mjs`: RED 202, LIST 202, EQUAL.
