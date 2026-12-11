@@ -1,4 +1,4 @@
-# LOOK LEDGER 4 (the eighteenth chair; `git rev-parse HEAD` at seating: b9ea6a843667dd5db02aa843f721469f2879f93b; seated 22:26 UTC 2026-12-11; this section written from 22:50 UTC)
+# LOOK LEDGER 4 (the eighteenth chair; `git rev-parse HEAD` at seating: b9ea6a843667dd5db02aa843f721469f2879f93b; seated 22:26 UTC 2026-12-11; this section written from 22:50 UTC; CLOSED `LOOK LEDGER 4 BUILT e452acf058`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-4.txt` on the record ("written 22:21 UTC on
 2026-12-11", checked; the record at 6ab6b206ae); COMMON-EIGHTEENTH read whole; E-34, E-38 point 3, E-39 point 4, E-49
 point 1, E-57 point 6, E-58 and E-59 read. LOOK LEDGER 3's section read whole. CONFIRMED = run here.
@@ -100,8 +100,29 @@ committed). (ii) `signing-red-set.mjs` EQUAL, 202 / 202, at seating (22:30 UTC) 
 neither twin's guard can move (their markup is unchanged; both were run whole at seating). (iv) Every new arm has a plant
 that reds it (K3 1, K4 2). (v) No stored record, golden, pin or ceiling moved; no new stored setting.
 
-## NEXT (this seat, in order): UNIT M, THE PEOPLE'S MEASURE, People first, then Relationships, into
-`docs/chair/2026-12-11/eighteenth/look-people/STATE.md`; nothing of either built.
+## UNIT M, THE PEOPLE'S MEASURE (CONFIRMED, e452acf058; nothing built)
+Both tables whole in `docs/chair/2026-12-11/eighteenth/look-people/STATE.md`, each sent to the chair (23:28 UTC).
+People's row 12 is a STOP, sent at once by message (about 23:23 UTC) with a finding; its particulars are in the
+message alone. Relationships: no STOP. A live fault named there and sent: `Primitives.jsx:202` prints its plot hook's
+mark as an escape's six characters.
+
+## CLOSE (23:30 UTC): `LOOK LEDGER 4 BUILT e452acf058` (step 1, K3, K4, the minting, the picture pair, unit M whole)
+The scratch worktrees are removed; nothing unpushed. The record read at 23:28 UTC: no ruling yet on unit M.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci`. Run by name: `tests/ui/lookPatternGuard.test.jsx`, `tests/ui/organicInfoPill.test.jsx`,
+   `tests/ui/organicVerb.test.jsx`, `tests/ui/organicIndexTabs.test.jsx`, `tests/ui/organicDevices.test.jsx`,
+   `tests/design/organicSamples.test.js` (70 of 70 together); Resources' guard (11 of 11) and Economics' (20 of 20);
+   `signing-red-set.mjs` (EQUAL, 202 / 202).
+2. Fetch the record; the chair's rulings on unit M bind first: People's STOP (what a players' People page draws, and
+   whether it is drawn and shown before a twin), the form of each tab, and where the people's branch is cut (row 10).
+   Any twin of the people is the successor's only on that ruling.
+3. The units LOOK LEDGER 3 left stand as they stood: unit 2 (the stale sample towns), unit 3 (the failed card's
+   colour), unit 4 (Resources' pages and pictures), as its start file orders them.
+4. ANY CHANGE TO THE KIT'S SHEET moves all 37 look pages' inlined sheet: mint again in the commit after, prove the old
+   sheet put back gives each old page byte for byte, and take the pages whole at 1440 and 390, old against new, naming
+   every page whose pictures differ and where. The in-app measure: two scratch worktrees (`live`; `twin` with the one
+   route line in `src/components/dossier/dossierLazyTabs.js`), each built by the rebuild guard's
+   `proofPages.mjs build`, opened with the pictures seat's `housesApp.mjs` (on its branch) on town `houses-pictures-1`.
 
 # LOOK LEDGER 3 (the eighteenth chair; `git rev-parse HEAD` at seating: 24470d8295671704212c19632f04c7b5879b5f7d; seated 20:46 UTC 2026-12-11; this section written from 21:25 UTC; CLOSED `LOOK LEDGER 3 BUILT 5766357ed1`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-3.txt` on the record ("written 20:25 UTC on
