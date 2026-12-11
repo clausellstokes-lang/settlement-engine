@@ -1922,7 +1922,7 @@ THE READER'S TABLE (ruling (i)):
 In a scratch worktree of `7d83f4da4` (outside the tree) the three page files were removed, and
 `tests/lint/sourceCitationIntegrity.walker.test.js` was run through `gate-tail.sh` there and on the base. Each red: one
 arm, ARM 2 ("no NEW past-EOF citation in a live document"), with the same 26 rows, EQUAL LINE FOR LINE
-(`signin14/citation-arm2-base.txt` beside `signin14/citation-arm2-without-the-three-pages.txt`); none names the three
+(`signin14/citation-arm2-base.txt` beside `signin14/citation-arm2-without-the-three-pages.txt`, both out of the tree since SIGNIN 16 unit 2: read at `23daff479e`); none names the three
 pages (the walker reads a citation of a removed file as removed, not as past its end); ARM 2's only-shrinks control
 green on both, so no baselined row clears and none is deleted. (a): P6 is built. Sent to the chair in one line.
 
@@ -2167,7 +2167,7 @@ GATES BY NAME: the browser describes `SIGNIN 15 P7` whole, 11 passed; every test
 `partializeStoreState` (70 files): 834 passed, 28 skipped, 1 failed: `sourceCitationIntegrity.walker` ARM 2, the base's own,
 its rows EQUAL line for line to the same walker's on the base tree (78 rows: the 26 of the words lane's `parts/ABOUT.md`
 and 52 that cite past the end of the About files from SIGNIN 14's own recorded walker output,
-`signin14/citation-arm2-base.txt` and `citation-arm2-without-the-three-pages.txt`, in the tree since `23daff479`: a
+`signin14/citation-arm2-base.txt` and `citation-arm2-without-the-three-pages.txt`, in the tree from `23daff479` until SIGNIN 16 unit 2 took them out (read at that commit): a
 finding for the joiner, not built on); the readers ratchet (`check-observed-shape-readers.mjs`): its output EQUAL on the
 base tree and the tip (the base's own red, `settlementContentRuntime.js`); `npx eslint` of the five files: clean.
 A FINDING, LISTED NOT CHANGED (the chair's to rule): A SIGNED-IN MEMBER pressing the same rung. Measured by a scratch arm
@@ -2309,7 +2309,7 @@ FOR THE JOINER (SIGNIN 15): `src/store/uiSlice.js` (shared): the field `authModa
 argument. Page files: `src/components/SettlementsPanel.jsx` (one line added, one changed), `src/components/howto/
 LivingWorldTab.jsx` (two imports, three lines, one `onClick`), `src/components/compendium/CustomContentGate.jsx` (one line
 added, one changed). `src/components/AuthModal.jsx` (this lane's). `src/App.jsx`: untouched. The citation walker's base red
-set on this lane is 78 rows, 52 of them from SIGNIN 14's recorded walker output (`signin14/citation-arm2-*.txt`).
+set on this lane is 78 rows, 52 of them from SIGNIN 14's recorded walker output (`signin14/citation-arm2-*.txt`, out of the tree since SIGNIN 16 unit 2; read at `23daff479e`).
 
 OPTIONAL FOLLOW-UPS (named, not built): a browser arm for G2 when the Custom Content door opens; the member's press of the
 Guide's rung; the three mismatched openers; the hand-on of P9.
@@ -2376,7 +2376,7 @@ pushed whole inside it):
    ladder's "Create a free account" (`src/components/BuyThisDossier.jsx:131`, `goSignIn`). FOR THE OWNER, old beside
    new, one sentence each.
 2. E-32 POINT 5: SIGNIN 14's two recorded walker outputs (`signin14/citation-arm2-base.txt`,
-   `signin14/citation-arm2-without-the-three-pages.txt`) leave the tree or take a form the walker does not read, in a
+   `signin14/citation-arm2-without-the-three-pages.txt`; both read at `23daff479e`) leave the tree or take a form the walker does not read, in a
    commit of their own; nothing of the walker changed; its red set shown back at the base's 26 rows line for line (the
    26 are those of `parts/ABOUT.md`; this seat's `cit-*` files were scratch and not committed).
 THE COMPARISON OF RECORD at each step's tip: `tools/fieldTableRows.mjs` (the ruled method, E-29 point 6) against the
@@ -2504,3 +2504,18 @@ account only; the last two set nothing for a signed-in person, E-32 point 2 (i))
   (one line became three).
 - Untouched: `src/components/GenerateWizard.jsx`, `src/components/generate/WizardEmptyState.jsx`, the shared prop at
   `AppViews.jsx:163`, `src/App.jsx`, every file under `src/components/dossier/` and `src/components/settlementDetail/`.
+The second commit is `6245e194b1` (pushed; sent to the chair).
+
+### E-32 POINT 5 (UNIT 2): THE WALKER'S OWN RECORDED OUTPUT LEAVES THE TREE (this commit)
+
+THE MEASURE. The citation walker (`tests/lint/sourceCitationIntegrity.shared.mjs`) walks every file under `docs/` whose
+extension is in its text list, `.txt` among them, and convicts any `<file>:<line>` past the cited file's end. SIGNIN 14's
+two recorded outputs of the walker (`signin14/citation-arm2-base.txt`, `signin14/citation-arm2-without-the-three-pages.txt`,
+added at `23daff479e`) quote 26 such rows each, so the walker convicted its own quotations: 52 rows of the 78.
+THE CHANGE: both files leave the tree (`git rm`); they stay readable at `23daff479e`. Nothing of the walker changed. The
+four pointers to them in this STATE (SIGNIN 14's section, SIGNIN 15's G14 gates, its FOR THE JOINER, its RESUME PLAN) now
+say they left the tree and where they are read; no test, tool or source names either file (a search of `src`, `tests`,
+`scripts`, `e2e`).
+THE PROOF: the walker's ARM 2 red set on this commit's tree, **26 rows, EQUAL line for line** to the same walker's on a
+scratch worktree of the lane's base `15a9dfd50b` (the 26 of the words lane's `parts/ABOUT.md`); its 18 arms' verdicts
+the same as the base's (17 passed, ARM 2 failed). No product file changed, so no comparison of record is owed.
