@@ -1400,3 +1400,60 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 9. SITE-PAGE SIGNIN 15 has pushed its first road, the Compendium's (a6cbe3da, with STATE at 697432a61c, read by
     name at 16:45 UTC); its words on it have not yet reached the chair. Four lanes are active: SIGNIN 15, LOOK FACE
     CHECK 1, LOOK LEDGER 1, LOOK HOUSES 2. CREATE SEARCH CHECK 1 and then CREATE Q wait for the next free slot.
+
+- **E-29 THE CRIMINAL SERVICES' BLACK BAND IS KEPT AND HOW A TWIN DRAWS IT IS RULED; A REBUILT TAB'S PICTURES ARE
+  TAKEN IN THE APP; RESOURCES' MEASURE AND TWO SIGN-IN ROADS ACCEPTED (written 17:00 UTC on 2026-12-11).**
+  - 1. LOOK HOUSES 2 STOPPED AT SERVICES' MEASURE, ROW (9) (its word of 16:47 UTC, read at 16:57 UTC; the stop is in
+    its STATE at 78a21efbd4). On the owner's page the live Services tab prints the criminal category as a black band
+    with red writing: four colours, set in the tab's own lines. It prints on no players' page: 26 of the 126 live
+    pages the seat measured carry it, every one an owner's page. No device of the kit carries a band; the kit draws
+    black and red for the crisis index tab alone.
+  - 2. RULED: THE BAND IS KEPT, DRAWN AS IT IS DRAWN TODAY. The roadmap the owner decided says so in its own words
+    (section 4: "The criminal services keep their black band"; and its targets: "the only bands left are the ones the
+    owner ruled (the header bar, the Crisis tab, the criminal services)"), and his rulings on black and red name the
+    same style (2026-11-03 and 2026-11-20 in the look's table of his rulings). KEEPING INVENTS NOTHING, and so: (a)
+    the twin draws the band in its own sheet with the live band's own four colours, each declared ONCE as a named
+    value at the head of that sheet, under a comment saying that it is the owner-ruled band and is to be lifted into
+    the kit at the merge as the look's one band; (b) inside the band the kit's devices carry the words as on the rest
+    of the tab, recoloured by those values and by nothing else; (c) it runs flush, edge to edge, nothing rounded; (d)
+    it prints on no players' page, as the live tab: the guard's first arm holds that on the city, which has the
+    category; (e) the guard's counter arm expects exactly that one band on an owner's page of a town with criminal
+    services and none anywhere else, with a plant. FOR POWER'S SEAT, LATER: the criminal second ruler card (the owner,
+    2026-11-20; whether it is built was never checked) takes the same named values.
+  - 3. THE ORDER FOR LOOK HOUSES 2, CHANGED IN ONE THING FROM E-28 point 7. DONE: a fabric entry takes no contact
+    (78a21efbd4, the tip read by name at 16:57 UTC; red first with a hand-built town, the guard 14 of 14 by its
+    record, the plant red, no page moved a byte; and (P1)'s list for Institutions' twin, what the live tab hands each
+    part beside what the twin hands it, is in its STATE). NEXT, in this order: the wrapper and the gap (E-28 point 5);
+    the link's one constant and its arm on Institutions' twin (E-28 point 6); then SERVICES' TWIN, with the band. THE
+    MINTING WITH NAMES RESOLVED COMES LAST, once, for both tabs' pages together, and it is the first thing left to a
+    successor if the seat reaches its line: the twin is the unit's worth, and the minting serves the pictures.
+  - 4. RULED, AND IT COMPLETES (P3): A REBUILT TAB'S PICTURES ARE TAKEN IN THE APP. A pictures seat mounts the twin in
+    the real dossier in a scratch worktree outside the repository, the one route line pointed at the twin and nothing
+    of it committed (the method LOOK LEDGER 1 used to measure the switch), and photographs the tab beside its live
+    twin: the same town, the same width, both audiences. The sample pages stay, for the look's own tests. Until now
+    every picture of a rebuilt tab was of a sample page, and E-28's two faults were of the kind a sample page cannot
+    show. OWED FOR THE HOUSES: Institutions and Services together, once Services' twin is built.
+  - 5. LOOK LEDGER 1, UNIT 2's MEASURE (f841b5e30f, then its guard committed red, 75c1780c34, read by name at 16:57
+    UTC), ACCEPTED. On both fixture towns and the 60 births the owner's page, a players' page at rest and a players'
+    page under a reveal print the same characters for Resources: the tab reads no house and no hidden field. Every
+    thing it prints has a device. Its colour-only signals ride the entry's stripe under the owner's open choice of
+    accent, with no fork. Six pending lines, none a new kind of ruling. (P1) and (P2) bind it from its first commit,
+    and its hand-built cases are listed (a failed card, a moved card, a siege, a custom ground abundant and depleted,
+    the terrain's effects, a failed commodity, no resource record). The live Resources tab draws no link (read by the
+    chair in the tab's file), so E-28 point 6's line for that lane has nothing to apply to.
+  - 6. SITE-PAGE SIGNIN 15, THE FIRST TWO ROADS OF P7 (the tip ccbf15019e read by name at 16:57 UTC). THE LIBRARY'S
+    STRIP: 5f1977c50, a browser arm at 1440 and at 390 and with a sign-in made there, red 3 of 3 at the base, green
+    built, red again with the road restored; the pop-up opens over the Library and a person who closes it or signs in
+    is still in the Library. THE COMPENDIUM'S CARD: a6cbe3da9, armed at the component and NOT in a browser, because
+    the card stands only behind the Custom Content door, which is shut this release at every width. ACCEPTED: no seat
+    opens a shut feature to test it; a browser arm is owed when that door opens. ITS COMPARISON OF RECORD: the second
+    comparison reads EQUAL at each tip; in the first, the row for the ways of signing in reads DIFFER by the seat's
+    rows tool and reads the same DIFFER on its predecessor's own table, whose EQUAL was read by a method that was not
+    left in the tree. RULED: the rows tool now in the tree (`tools/fieldTableRows.mjs`) is the method from here on;
+    that row is recorded as differing at the base by the retired way of creating an account; the sign-in lane's reader
+    checks it. NEXT for the seat: the Guide's road, as ruled in E-24 point 4.
+  - 7. Four lanes are active (SIGNIN 15, LOOK FACE CHECK 1, LOOK LEDGER 1, LOOK HOUSES 2). CREATE SEARCH CHECK 1, then
+    CREATE Q, wait for the next free slot. The owner was sent, at about 16:57 UTC, one picture of four panes
+    (Institutions on a phone: the page he was shown; built before the phone's cure; after it; and the chair's own
+    drawing of the names as the app would draw them today), with the switch's price, the look's sum of the order of
+    forty sittings, E-28's two rulings and the security reader's first finding in his terms.

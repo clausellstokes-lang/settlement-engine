@@ -241,6 +241,17 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   constant in one new module on the houses' branch, armed, the pages minted with names resolved. A THIRD CONDITION OF
   THE PATTERN, (P3): a sample page is minted as the app mounts the tab. The houses' seat's order before Services'
   build: the fabric entry, the wrapper, the link's form.
+- THE BAND, THE PICTURES IN THE APP, AND TWO ACCEPTANCES (E-29). LOOK HOUSES 2 stopped at Services' measure on the
+  criminal services' black band, which no device of the kit carries. RULED: the band is KEPT as it is drawn today (the
+  roadmap's own words and the owner's rulings on black and red); the twin draws it in its own sheet from the live
+  band's four colours, each a named value declared once and marked for lifting into the kit at the merge; on no
+  players' page; the guard's counter expects exactly that one band. The seat's order now: the fabric entry is DONE
+  (78a21efbd4); then the wrapper and the gap, the link's constant, Services' twin with the band; the minting with
+  names resolved LAST and the first thing left to a successor. RULED: A REBUILT TAB'S PICTURES ARE TAKEN IN THE APP,
+  in a scratch worktree with the one route line pointed at the twin and nothing committed, beside the live tab; owed
+  for Institutions and Services together. ACCEPTED: Resources' measure (f841b5e30f; the three audiences print the
+  same); SIGNIN 15's first two roads (the Library's strip in a browser, 5f1977c50; the Compendium's card at the
+  component only, a6cbe3da9, because its door is shut this release).
 
 ## The owed work, carried line by line from T-68 point 5
 
