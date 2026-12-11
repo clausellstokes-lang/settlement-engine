@@ -1927,3 +1927,86 @@ The pick-up file beside this one is kept current; this file is the record of rul
     exemption withdrawn; the owner's line for the link's form corrected; the kit's "?" named with what the seat does
     when its commit is on the record.
   - 8. The count is unchanged: LOOK FRAME 1, LOOK LEDGER 2, LOOK HOUSES PICTURES 1, CREATE SEARCH CHECK 1.
+
+- **E-39 THE FIRST PICTURES OF A REBUILT TAB IN THE APP ARE WITH THE OWNER; THE KIT'S "?" MUST ALSO OPEN WHERE IT CAN
+  BE READ; THE FRAME'S SECTION LIST IS BUILT; THREE ROWS OF CREATE'S SEARCH DO NOT HOLD AND ARE RULED (written 18:22
+  UTC on 2026-12-11).**
+  - 1. LOOK HOUSES PICTURES 1 HAS PUSHED (76e7dc01c9, the pictures and their README; a9677e5966, its tools; the branch
+    `lane/dossier-look-houses-pictures-2026-12-11`; the seat has not yet sent its close). ELEVEN PICTURES of
+    Institutions in the real dossier, the live tab on the left and the twin on the right, one city on all four pages:
+    the owner's page and a players' page at 1440 and at 390, the first two screens of each; and seven cuts (a name
+    that is a link at rest, under the pointer and holding the focus; names on one line and a long line wrapping on a
+    phone; the line between two houses; a category; a status word; the "?" and what it opens; the town's fabric).
+    LOOKED AT BY ME, ONE BY ONE, and SENT TO THE OWNER at 18:20 UTC with their wave, their tree (the houses' branch at
+    4e5a5edd0e mounted in a scratch copy by the one route line; live nowhere) and what is not in them (Services; the
+    frame, which is today's on both sides; a quoted voice line, which this town does not print; the owner's page in
+    its edit mode; a real touch; the server's side).
+  - 2. WHAT DIFFERS, AS HE WAS TOLD IT, each his to strike (the README holds the figures). The body is set in the
+    serif at 15 px where the live tab sets sans at 11 px, and a house's name at 18 px bold where it is 13 px
+    semi-bold; so the page is about a fifth longer (13,417 px against 11,144 on the owner's page at a desk) and a
+    first screen holds about four houses where it held six; a line runs to about 60 characters where it ran nearly the
+    tab's width. A warmer ground. No dark stripe down the left edge. A category in the margin, once for a run of
+    houses, where the live tab prints a grey word after every name; above the name on a phone. "Vulnerable" as a red
+    word in small capitals with no box. BACKS and SERVICES as the same small capitals run into their line. A name that
+    is a link in the surrounding ink at regular weight with a hairline underline, where today it is dark ink,
+    semi-bold, with a half-gold underline (E-38 point 5). The hairline between two houses stops short of the tab's
+    edges. By the client's own handling of a players' link, no players' page printed a thing that only the owner's
+    page should print.
+  - 3. NAMED FOR HIS EYE AND NOT RULED A FAULT: on a phone, on the players' page, a contact's name that does not fit
+    beside "Connection:" drops whole to the next row and the label stands alone (two houses in the first two screens;
+    on the owner's page at the same width the same contacts fit). It follows from the larger type and from a name that
+    is a link being one piece. If he strikes it, the cure is a name that can break as words, which is the live link's
+    own file and so a unit of its own, not a twin's.
+  - 4. ADDED TO E-38 POINT 3, THE KIT'S "?": THE WORDS IT OPENS CAN BE READ WHOLE. Picture 10 shows them opening under
+    the page's actions rail at a desk, which covers most of them, and off the right edge of the screen on a phone,
+    where nothing of them shows. RULED, as part of the same cure: at 1440 and at 390 the opened words lie inside the
+    window and under no other part of the page, measured in a browser on a tab's page inside the app's frame as it is
+    today; the arm or the measure is said with its figures. AND THE SAME IS TRUE OF TODAY'S LIVE "?" ON INSTITUTIONS:
+    the picture shows it on both sides, so it is the product as it stands and not the look's doing (the live "?" sits
+    at the right end of its row and opens to the right). NAMED, NOT CURED: the live tab is to be replaced by its twin,
+    whose "?" is cured by this ruling; a seat is spent on the live part only on the owner's word. He was told at 18:20
+    UTC. The pick-up's list for the joiner carries it (item 12).
+  - 5. LOOK FRAME 1, UNIT 1, BUILT AND ACCEPTED (its word of 18:16 UTC; the tip 5c73fc23ea read by name at 18:16 UTC;
+    the diff read by me). The guard alone and red (83388e3990), then THE SECTION LIST AS A LIVE COMPONENT, MOUNTED BY
+    NOTHING (5c73fc23ea): `src/components/organic/SectionList.jsx` with its own sheet, and its guard
+    `tests/ui/sectionListLive.test.jsx`, 17 of 17. Four files added and none changed. By its record: the laws R1 to
+    R14 held on Economics' twin (both fixture towns, the owner's page and a players' page at rest), on all nine
+    columns of the shown pages (the live list equal to the sample's, entry for entry) and on hand-built pages; on the
+    city's players' page the list names income, trade, food and flows and nothing of what that page withholds, with
+    its own plant; the third condition of a switch by the list's own container (in a window 1,440 wide, a container
+    700 wide takes the row and one 1,100 wide takes the margin list); the fourth by one read of the header's height
+    with two fallbacks (it docks at 0, 41 and 120 px, and the heads land 12 px below); eleven plants, each red; the
+    samples' own tests, the signing tool and the walkers as at its base. READ BY ME IN THE FILES: every rule of the
+    sheet starts at the list's own classes and sets nothing on the document or on the kit's page, as E-36 point 6
+    ruled; the component imports the kit's surface and its own sheet and nothing of the samples. NAMED FOR THE UNIT
+    THAT MOUNTS IT: a jump writes the address's fragment and adds to the browser's history, as the shown pages do, and
+    the list answers a change of the fragment; other pages of the app already read the fragment for jumps of their
+    own. Whoever mounts the list shows first what each face's address and the browser's back do with it. AND OWED ON
+    ITS GUARD: its players' arm runs two of the ten states; the pattern's table is run on it when the module's commit
+    is named here (E-34 point 4), and its STATE is to say so. It has begun unit 2, the bar's read-only form measured
+    to a plan.
+  - 6. CREATE SEARCH CHECK 1, THREE ROWS THAT DO NOT HOLD at f9894f8f90 (its word of 18:16 UTC; its own probes on a
+    production build; it reads on, and its close will carry the whole verdict). (i) THE RETURN: a person opens a fold
+    and a group in it, types a text with no match in that fold, and clears it: the fold comes back open with every
+    group shut; the same when the fold is shut by hand while a text stands. A fold draws its panel only while it is
+    open, the panel keeps its groups, its filter and Trade's two lists in its own memory, and a fold that the text
+    shuts loses them; the arm that holds the return types a text that matches in both grouped panels, so nothing walks
+    it. (ii) TRADE: under every text tried the Trade fold opens with its count, and its two lists inside stand shut:
+    the goods are one press away. (iii) THE COUNT WITH A FILTER PRESSED: with the "Forced" filter pressed and a text
+    typed, the folds' lines say 30 and 23 matches over one card and one house; the counts are read with the filter at
+    "All".
+  - 7. RULED ON THEM, for the Create lane's next builder (its start file is amended when the reader closes). (a) THE
+    RETURN HOLDS HOWEVER THE FOLD WAS SHUT: what a person had open or chosen inside a fold (its groups, its filter,
+    Trade's two lists) is as they left it when the text is cleared, whether the fold stayed open, was shut by the text
+    or was shut by hand while the text stood; an arm walks a text with no match in the fold, for each of the three
+    panels. If the smallest cure also keeps a fold's insides across a shut and an opening by hand with no text at all,
+    that is accepted, and it goes to the owner in one line, old beside new. (b) TRADE'S TWO LISTS ARE GROUPS: with a
+    text standing, a list of Trade that holds a match stands open, after the key's echo, as the other panels' groups
+    do (E-16 point 3 binds it). (c) THE COUNT IS OF WHAT THE FOLD THEN SHOWS: with a filter pressed, a fold's line
+    counts the rows shown under the filter and the text together, and a fold that would then show none is a fold with
+    no match. The count stays what the guarantee always said; the build read the filter at "All" because a shut fold
+    had no memory of it, which (a)'s cure ends. Each red first, each with a plant. No word changes.
+  - 8. THE COUNT: LOOK FRAME 1, LOOK LEDGER 2, LOOK HOUSES PICTURES 1 (pushed, not yet closed), CREATE SEARCH CHECK 1.
+    When the pictures seat is read idle with nothing unpushed, LOOK HOUSES 3 takes its lane. Written in the wait and
+    not yet on this record: the start files of SITE-PAGE SIGNIN 16, of the sign-in lane's reader and of ENGINE-CURE
+    16; each goes on with the entry that seats it.

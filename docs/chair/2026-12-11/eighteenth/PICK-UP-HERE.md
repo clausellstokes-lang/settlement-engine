@@ -331,6 +331,14 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   (gold and bold are only the link's default), so the owner's old beside new for the link's form is corrected; E-36
   point 2 is WITHDRAWN, since the live voice draws no link. A rule for every look seat: a line of STATE about layout
   is a measure in a browser or is written NOT MEASURED.
+- THE FIRST PICTURES OF A REBUILT TAB IN THE APP ARE WITH THE OWNER (E-39): LOOK HOUSES PICTURES 1 pushed eleven
+  pictures of Institutions, live beside rebuilt (76e7dc01c9 on `lane/dossier-look-houses-pictures-2026-12-11`); looked
+  at by the chair one by one and sent at 18:20 UTC on 2026-12-11 with what differs, each his to strike. ADDED TO THE
+  KIT'S "?" (E-38 point 3): the words it opens lie inside the window and under no other part of the page; today's live
+  "?" on Institutions has the same fault and is named, not cured. LOOK FRAME 1's unit 1 is BUILT and accepted
+  (5c73fc23ea): the section list as a live component, mounted by nothing; it is on unit 2. CREATE SEARCH CHECK 1 found
+  three rows that do not hold (the return after a text shut a fold; Trade's two lists stay shut; the count with a
+  filter pressed) and each is RULED for the Create lane's next builder.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -408,6 +416,10 @@ pass by eye too.
    and shows the figure found equal to the pinned total and those rows, and no more. Today: the security census of
    house descriptions, 19 pinned and 20 found, one row appended by the houses' lane for Institutions; Services needs
    none there (E-36 point 3).
+12. TODAY'S LIVE "?" ON INSTITUTIONS OPENS ITS WORDS WHERE THEY CANNOT BE READ (E-39 point 4): under the actions rail
+   at a desk, off the right edge on a phone. Named, not cured: the kit's "?" is cured for every twin (E-38 point 3
+   with E-39 point 4), and the live tab is to be replaced. If a tree is ever to be released with a live tab whose "?"
+   stands at the right end of its row, the live part is cured first, on the owner's word.
 
 ## The owner: what is with him now
 
