@@ -1,4 +1,4 @@
-# LOOK MERGE 2 (the eighteenth chair; `git rev-parse HEAD` at seating: 3c5330b5b8a6b95f94f9dfb873f0bfab8e91d870; unit 5 built; written 15:06 UTC 2026-12-11)
+# LOOK MERGE 2 (the eighteenth chair; `git rev-parse HEAD` at seating: 3c5330b5b8a6b95f94f9dfb873f0bfab8e91d870; unit 5 built, its pictures pushed; CLOSED `LOOK MERGE 2 BUILT`, written 15:12 UTC 2026-12-11)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-MERGE-2.txt` on the record (unit 5 of START-LOOK-MERGE-1).
 CONFIRMED = run here. The chair's ruling E-14 point 7 (14:55 UTC) binds the re-mint. Plants are cited by what they plant.
 
@@ -56,6 +56,24 @@ A PLAYERS' PAGE for his pictures: the three pages above.
 
 ## OPTIONAL FOLLOW-UP, NOT BUILT (E-14 (5))
 The drift guard stops at its first stale page, so its message names one page when more are stale.
+
+## THE PICTURES (CONFIRMED, f0aa79131, pushed alone)
+`pictures-look-merge-2/` beside this file: `look-f3-economics-players-city` (E-15) and `look-f2-economics-players-city`,
+each before (3c5330b5b8) beside after (d129578ae), at 1440 and at 390, whole pages at full size, none over 8,000 px a
+side, each looked at. Its README says which tree each pane is of, that both are sample pages, and what changed.
+
+## RESUME PLAN (the start file's (d), NOT RUN: this seat closed at its context line)
+Unit 5 is built and pushed; nothing of it is owed. What a successor may run, on the chair's word, is (d), A MEASURE ONLY,
+nothing built: WHAT THE SWITCH OF ECONOMICS WOULD MOVE, one table to the chair and into STATE:
+1. `npm ci`; read the start file's (d) and this section; run `signing-red-set.mjs` (EQUAL expected).
+2. The files the switch would edit (the lazy-tab table's line for Economics, `EconomicsTab.jsx`, `EconomicsGlance.jsx`)
+   and what imports each (a search).
+3. The tests that read the live Economics tab by its structure (a search, each by name).
+4. The rows of the two stored records that would move: run the twin in place of the live tab through each record's own
+   code in a scratch worktree (how many of the 1,386 cells of the words hold; which counter rows).
+5. The words that would change on the live tab, old beside new, as the guard's PENDING list and this STATE's lists hold
+   them (the heads in sentence case, the marks, the unit and the share sign said once, no total, and the rest).
+The switch itself is another seat's.
 
 # LOOK MERGE 1 (the eighteenth chair; from a4d91908b3, 14:00 UTC 2026-12-11; units 1 to 4 built, unit 5 NOT STARTED; written 14:23 UTC)
 The look's first join. Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-MERGE-1.txt` on the record.
