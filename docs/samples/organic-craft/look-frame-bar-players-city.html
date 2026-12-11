@@ -1100,6 +1100,18 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 .lk-rail-bar__facts > span:first-child::after { content: ' ·'; }
 .lk-rail-bar__tier { font-weight: 700; }
 .lk-rail-bar .lk-word { color: var(--lk-bar-gold); }
+/* R4: the bar wraps to carry the band on a line of its own; the selection of two stands at the bar's right. */
+.lk-rail-bar { flex-wrap: wrap; }
+.lk-rail-bar__choice { margin-left: auto; display: inline-flex; align-items: stretch; border: 1px solid var(--lk-bar-quiet); }
+.lk-rail-bar__opt { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; padding: 0 0.75rem; cursor: pointer;
+  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--lk-bar-quiet); }
+.lk-rail-bar__opt + .lk-rail-bar__opt { border-left: 1px solid var(--lk-bar-quiet); }
+.lk-rail-bar__opt:has(input:checked) { color: var(--lk-bar-gold); }
+.lk-rail-bar__opt input { margin: 0; accent-color: var(--lk-bar-gold); }
+.lk-rail-band { flex-basis: 100%; list-style: none; margin: 0.4rem 0 0; padding: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem;
+  border-top: 1px solid var(--lk-bar-quiet); font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-bar-quiet); }
+.lk-rail-band__n { font-weight: 700; }
+.lk-rail-band__step.is-here { color: var(--lk-bar-gold); font-weight: 700; }
 
 /* B2 · THE HOST'S HEAD, as the host prints it (its title, its line), above the bar, in the sheet's inks. */
 .lk-rail-host { padding: 0.9rem clamp(1rem, 3vw, 1.25rem) 0.8rem; border-bottom: 1px solid var(--_hairline); background-color: var(--_ground); }
@@ -1107,25 +1119,35 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 .lk-rail-host__line, .lk-rail-host__words { margin: 0.35rem 0 0; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
 .lk-rail-host__words { font-family: var(--_serif); font-size: var(--lk-t4); color: var(--_ink-body); }
 
-/* THE PHONE'S ROW keeps LOOK FRAME 2's drawing until R3: the kit's verb, the main one in the stronger tone. */
-.lk-rail-row__act .lk-verb { color: var(--_ink-body); font-weight: 600; }
-.lk-rail-row__act--main .lk-verb { color: var(--_ink); font-weight: 800; }
-.lk-rail-row__act--main .lk-verb__text { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
-.lk-rail-row__act .lk-verb--launch { color: var(--lk-launch-ink); }
+/* THE VERBS, in the rail and in the row's menu alike: one line each and no box; the main one the heaviest thing, its hint
+   under it; a cost beside its verb; "Available at launch" in words in the launch hue; every other hint shown on hover and
+   on keyboard focus (it is always the verb's description). */
+.lk-rail__verbs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.lk-rail__act { display: flex; flex-direction: column; }
+.lk-rail__line { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5rem; }
+.lk-rail__act .lk-verb { min-height: 2.25rem; color: var(--_ink-body); font-weight: 600; white-space: normal; }
+.lk-rail__act--main .lk-verb { color: var(--_ink); font-weight: 800; }
+.lk-rail__act--main .lk-verb__text { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+.lk-rail__cost, .lk-rail__launch, .lk-rail__hint { font-family: var(--_sans); font-size: calc(var(--lk-t5) * 0.92); line-height: 1.35; }
+.lk-rail__cost { color: var(--_ink-secondary); white-space: nowrap; }
+.lk-rail__launch { color: var(--lk-launch-edge); font-weight: 700; white-space: nowrap; }
+.lk-rail__hint { display: none; color: var(--_ink-secondary); padding: 0 0 0.4rem; }
+.lk-rail__hint--main, .lk-rail__act:hover .lk-rail__hint, .lk-rail__act:focus-within .lk-rail__hint { display: block; }
 
-/* NARROWER THAN 60rem: THE DOCKED ROW. "Jump to" at its left as the F3 pages draw it; the actions at its right. */
+/* NARROWER THAN 60rem: THE DOCKED ROW (R3). "Jump to" at its left, its select taking the room the row leaves; at its right
+   one control, "Actions", a word, which opens every verb. */
 .lk-rail-row { gap: 0.75rem; }
+.lk-rail-row .lk-f3-jump__row { flex: 1 1 auto; min-width: 0; }
 .lk-rail-row--bare { justify-content: flex-end; }
-.lk-rail-row__acts { display: flex; flex: none; align-items: center; gap: 0.5rem; }
-.lk-rail-row__acts .lk-verb { white-space: nowrap; }
-.lk-rail-row__more { position: relative; }
-.lk-rail-row__more > summary {
-  list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem;
-  border: 1px solid var(--_hairline); color: var(--_ink); font-family: var(--_sans); font-size: var(--lk-t3); line-height: 1;
+.lk-rail-row__more { position: relative; flex: none; }
+.lk-rail-row__ctl {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem;
+  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong);
+  text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
 }
-.lk-rail-row__more > summary::-webkit-details-marker { display: none; }
+.lk-rail-row__ctl::-webkit-details-marker { display: none; }
 .lk-rail-row__menu {
-  position: absolute; right: 0; top: 3rem; z-index: 3; display: flex; flex-direction: column; min-width: 13rem; padding: 0.3rem 0.9rem;
+  position: absolute; right: 0; top: 3rem; z-index: 3; box-sizing: border-box; width: min(18rem, calc(100vw - 2rem)); padding: 0.5rem 0.9rem;
   background-color: var(--_ground); border: 1px solid var(--_hairline);
 }
 
@@ -1154,17 +1176,6 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
   .lk-rail__actions { flex: none; border-top: 1px solid var(--_hairline); padding: var(--lk-rail-pad) 0 1rem; }
   .lk-rail__fold + .lk-rail__body > .lk-rail__actions:first-child { border-top: 0; }
   .lk-rail__actions > .lk-rail__label { display: block; margin: 0 0 0.25rem; }
-  .lk-rail__verbs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
-  .lk-rail__act { display: flex; flex-direction: column; }
-  .lk-rail__line { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5rem; }
-  .lk-rail__act .lk-verb { min-height: 2.25rem; color: var(--_ink-body); font-weight: 600; white-space: normal; }
-  .lk-rail__act--main .lk-verb { color: var(--_ink); font-weight: 800; }
-  .lk-rail__act--main .lk-verb__text { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
-  .lk-rail__cost, .lk-rail__launch, .lk-rail__hint { font-family: var(--_sans); font-size: calc(var(--lk-t5) * 0.92); line-height: 1.35; }
-  .lk-rail__cost { color: var(--_ink-secondary); white-space: nowrap; }
-  .lk-rail__launch { color: var(--lk-launch-edge); font-weight: 700; white-space: nowrap; }
-  .lk-rail__hint { display: none; color: var(--_ink-secondary); padding: 0 0 0.4rem; }
-  .lk-rail__hint--main, .lk-rail__act:hover .lk-rail__hint, .lk-rail__act:focus-within .lk-rail__hint { display: block; }
 
   /* SHUT: the rail draws nothing (the ribbon is the chair's, E-57; until it comes, a placeholder of no drawn form). The
      control stands where the rail's head stood, pinned as the rail is pinned; its pressable area, 44 by 24 px, runs from

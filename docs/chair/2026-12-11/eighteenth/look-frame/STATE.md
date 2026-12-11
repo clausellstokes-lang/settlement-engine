@@ -94,6 +94,45 @@ signing tool EQUAL, 202 and 202.
 THE THORP'S PAGE prints "Elder Emilia Sidorov , the boat-master": the F3 sample's own rendering (seating message, thing (4));
 not this lane's file. Named in the pictures' README.
 
+## THE MEASURES OF R4 AND R5 (CONFIRMED, 21:44 to 21:50 UTC; sent to the chair at 21:52 UTC with R1's pictures' sha)
+| Measure | Found |
+|---|---|
+| R4 (ii) the band's five steps today | "1 Draft", "2 Saved" (current; title "Kept in your library."), "3 Canon", "4 In the Realm", "5 Shared": plain text, none focusable, mounted with no `onStep` (`OutputContainer.jsx:873`); pressing each in the app (after the page settles) changes nothing. NO STEP ACTS: nothing for the rail. |
+| R4 (iii) the two ways back | "Back to list" (`SettlementDetail.jsx:488`, clears the detail) and "‹ Library" (`navigate('settlements')`) both land on /settlements, the Library (in the app). One place: "‹ Library". |
+| R4 (i) the narrated state | reachable from fixed data (a save with a narrative layer): the chip "Narrated" (`state.badges`) and one flipping button, "View Narrative" / "View Raw Simulation" (`DossierNarrativeButtons.jsx:105`), the raw view at arrival. |
+| R5 (c) the Gallery line's tier | the listing row's `tier` (`GalleryDetail.jsx:151`), written at each save from the save entry's tier (`saves.js:695`); the bar reads `settlement.tier`. One source at save; the app's "Town" over a city is the e2e fixture's tiles. Whether any other write makes them differ: NOT MEASURED. |
+
+## UNIT R, SECOND HALF: R3 THE PHONE'S ROW, R4 THE OWNER'S BAR, R5 THE BAR AS A VISITOR READS IT (CONFIRMED, 21:52 to 21:58 UTC)
+THE RECORD at 21:57 UTC (e511e2dbb): no E-57 yet, and no commit of the kit's K1 named, so nothing was picked (seating
+message, thing (5)); the pick of K1, if it comes, is the successor's or this seat's before the ribbon's minting.
+R3 (E-52 point 2 (i)). Under 60rem one docked row: "Jump to" and its select at the left, taking the room the row leaves;
+at the right ONE control, a native disclosure that says "Actions", opening every verb in the rail's drawing (the main one
+first and heaviest with its hint, the cost beside its verb, "Available at launch" in words). No verb in the row, no three
+dots. The thorp's row holds "Actions" alone; a visitor's tab with no list has no row. MEASURED (the minted pages, 390 and
+360): the row 366 and 336 wide; the select 222 and 192 wide (22.4 px of it its arrow), so the longest entry of both towns,
+"The fabric of the place" (166.6 px at 16 px), has 199.6 and 169.6 px: WHOLE AT BOTH. The players' city's longest,
+"Economic flows" (118.5 px), has 278 and 248. The keyboard at 390: "‹ Library", the rename, the search, the groups, the
+tabs, "Jump to", "Actions", then the page; Enter on "Actions" opens it and Tab reaches "Canonize for Campaign" first.
+R4 (E-51 point 3 (d)). (i) A NEW PAGE `look-frame-rail-narrated-city`, the city marked narrated: the selection of two in the
+bar, two native radios with the live chip's words "Narrated" and "Raw" (sent to the chair for ruling; "Narrative" and "Raw
+simulation" would be new words), the raw view selected as the app shows it at arrival; no chip; the rail's Polish gives way
+to "Regenerate narrative" with "5 credits" (`ai.regenerateCta`, `ai.regenerateHint`), as the live panel's ladder does.
+(ii) THE BAND IN THE BAR on the owner's saved face (not on the draft, which has none today, nor on a visitor's): the five
+steps' numbers and words from the live copy, "Saved" current (`aria-current="step"`, gold), each step's hint as its title,
+the list named "Settlement lifecycle" as the live one is; no step acts. The phase chip is not drawn. (iii) "‹ Library"
+alone; "Back to list" is not drawn.
+R5 (E-54 point 4). (a) unchanged. (b) THE SEAL ON EVERY FACE: `look-frame-bar-gallery-noseal-city` RETIRED (registry, ids,
+`docs/samples` together). (c) the Gallery's line prints the terrain and the day it was shared, in the host's own case
+("Forest / Shared Nov 1, 2026"); the tier and the population are the bar's alone. (d) the players' shut page is minted
+with the shut rail as R2 stands (the ribbon to come).
+PICTURES, the second set (pushed alone, `look-frame/pictures/r2/`): (4) the draft as ruled; (5) the narrated page beside
+today's narrated head; (6) the phone at 390, today at arrival and where its panel stands, beside the row at rest, opened,
+and the thorp's row opened; (7) the Gallery's head at 1440 and 390 beside today's. The players' shut page waits on E-57.
+GATES (CONFIRMED, by name, through `gate-tail.sh`, 21:58 to 22:06 UTC): `organicSamples`, `organicFixtureLeak`,
+`organicSectionList`, `sectionListLive`, `lookPatternGuard` 52 of 52; eslint on the two sample files and the suite: clean; the
+eighteen walkers: the same 6 files and 11 tests as at seating, `presumedThings` with the one hit of seating (the draft's
+verb; a first draft of a note line added a second, cured before the commit); the signing tool EQUAL, 202 and 202.
+
 # LOOK FRAME 2 (the eighteenth chair; seated 19:58 UTC 2026-12-11; `git rev-parse HEAD` at seating: 1703c15ccaf90cdaf1fc8993f520295b2a633c65)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-2.txt` on the record (2230278b4d; AMENDED 19:49 UTC by E-48),
 with its seating message's four newer things (E-48; the look's lane at f36124d90f; the KEY IS GRANTED: a person's choice to

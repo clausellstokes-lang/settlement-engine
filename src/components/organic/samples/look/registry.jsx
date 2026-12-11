@@ -134,9 +134,9 @@ export const LOOK_SAMPLES = Object.freeze([
   rail('look-frame-rail-under-thorp', 'The frame · the owner\'s rail, open, a tab with no list: the thorp', 'thorp', false),
   rail('look-frame-rail-ribbon-thorp', 'The frame · the owner\'s rail, shut, a tab with no list (the ribbon to come): the thorp', 'thorp', true),
   rail('look-frame-rail-draft-city', 'The frame · the rail on the wizard\'s draft, open: the city', 'city', false, 'draft'),
+  rail('look-frame-rail-narrated-city', 'The frame · the owner\'s bar on a narrated town: the selection of two, the band: the city', 'city', false, 'narrated'),
   // B2: the bar's read-only form, under the Gallery's head and the players' link's, the players' Economics page.
   bar('look-frame-bar-gallery-city', 'B2 · the read-only bar on the Gallery, the title the town\'s name: the city', 'city', 'gallery'),
-  bar('look-frame-bar-gallery-noseal-city', 'B2 · the read-only bar on the Gallery, without the seal: the city', 'city', 'gallery', { seal: false }),
   bar('look-frame-bar-gallery-titled-city', 'B2 · the read-only bar on the Gallery, a listing titled apart from the town: the city', 'city', 'gallery', { titled: true }),
   bar('look-frame-bar-gallery-thorp', 'B2 · the read-only bar on the Gallery: the thorp', 'thorp', 'gallery'),
   bar('look-frame-bar-players-city', 'B2 · the read-only bar on the players\' link: the city', 'city', 'players'),
@@ -147,7 +147,7 @@ export const LOOK_SAMPLES = Object.freeze([
 // ── LOOK FRAME 2 (lane/dossier-look-frame-2026-12-11): the frame's sample pages, B1, the owner's rail. One tab's page
 // (Institutions, as the F3 pages render it) under the frame, the owner's saved dossier, its bar's facts read from the
 // town's frozen record as the live header row reads them. Declarations hoist, so the entries above may name them. ──
-import { RailPage, RailNote, BarNote, DRAFT_ACTIONS } from './LookRail.jsx';
+import { RailPage, RailNote, BarNote, DRAFT_ACTIONS, NARRATED_ACTIONS } from './LookRail.jsx';
 import { formatDate } from '../../../gallery/galleryUtils.js';
 import { resolveSettlementTerrain } from '../../../../domain/resolveTerrain.js';
 import { TIER_LABELS } from '../../../new/design';
@@ -159,15 +159,18 @@ import { threatDisplay, isCalmThreat } from '../../../map/settlementThreat.js';
 function barOf(townId, face) {
   const r = TOWNS[townId].record;
   if (face === 'draft') return { name: r.name, particulars: [r.tier, `Pop. ${formatCount(r.population)}`], draft: true };
+  if (face === 'visitor') return { ...barOf(townId, 'owner'), stage: null };
   const t = r.config?.monsterThreat;
   const stress = Array.isArray(r.stress) ? r.stress[0] : r.stress;
   return { name: r.name, particulars: [TIER_LABELS[r.tier] || r.tier, `${formatCount(r.population)} pop.`, ...(r.config?.tradeRouteAccess ? [displayLabel('tradeRouteAccess', r.config.tradeRouteAccess)] : [])],
-    threat: t && !isCalmThreat(t) ? (threatDisplay(t)?.label || t) : null, stress: stress?.label || null };
+    threat: t && !isCalmThreat(t) ? (threatDisplay(t)?.label || t) : null, stress: stress?.label || null,
+    // R4: the owner's saved dossier is a saved draft ('saved' on the live spine); the narrated page adds the selection.
+    stage: 'saved', narrated: face === 'narrated' };
 }
 function rail(id, title, townId, shut, face = 'owner') {
   const t = F3_TABS.institutions;
   const column = () => t.column(townId, 'owner');
-  const extra = face === 'draft' ? { actions: DRAFT_ACTIONS } : {};
+  const extra = face === 'draft' ? { actions: DRAFT_ACTIONS } : face === 'narrated' ? { actions: NARRATED_ACTIONS } : {};
   return Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
     stylesheet: Object.freeze([...sheets(t.sheets), ...(column().includes('data-look-voice') ? [`${DIR}/look-voice.css`] : []), `${DIR}/look-f3.css`, `${DIR}/look-rail.css`]),
     render: () => <RailPage townId={townId} title={`Frame rail ${townId} ${shut ? 'shut' : 'open'} ${face}`} tab="institutions" group={t.group} columnHtml={column()}
@@ -189,8 +192,9 @@ function cap(w) { return String(w).replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toU
 function hostOf(townId, face, titled) {
   const r = TOWNS[townId].record;
   if (face === 'players') return { title: r.name, words: 'Shared with the players by A game master. This link is private; the town is not listed in the gallery through it.' };
-  const meta = [TIER_LABELS[r.tier] || r.tier, `${formatCount(r.population)} pop.`, resolveSettlementTerrain(r) || terrainOf(townId), `shared ${formatDate('2026-11-01T10:00:00Z')}`].filter(Boolean)
-    .map((w, i) => (i === 1 ? w : cap(w)));
+  // R5 (c) (E-54 point 4 (d)): with the look's bar under it the tier and the population are the bar's; the listing's line
+  // keeps what the bar does not say, the terrain and the day it was shared, in the host's own words and case.
+  const meta = [resolveSettlementTerrain(r) || terrainOf(townId), `shared ${formatDate('2026-11-01T10:00:00Z')}`].filter(Boolean).map(cap);
   return { title: titled ? 'Dunham' : r.name, line: meta.join(' / '), words: 'No public creator description was added.' };
 }
 function bar(id, title, townId, face, { seal = true, titled = false, shut = false } = {}) {
@@ -200,6 +204,6 @@ function bar(id, title, townId, face, { seal = true, titled = false, shut = fals
   return Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
     stylesheet: Object.freeze([...sheets(null), 'src/styles/organicEconomicsLedger.css', ...(column().includes('data-look-voice') ? [`${DIR}/look-voice.css`] : []), `${DIR}/look-f3.css`, `${DIR}/look-rail.css`]),
     render: () => <RailPage townId={townId} title={`B2 bar ${townId} ${face}${titled ? ' titled' : ''}${seal ? '' : ' noseal'}${shut ? ' shut' : ''}`} tab="economics" group={t.group}
-      columnHtml={column()} names={t.names} record={barOf(townId, 'owner')} actions={[]} shut={shut} host={host} seal={seal} />,
-    note: () => <BarNote townId={townId} name={TOWNS[townId].record.name} tab={TOWNS[townId].frame.labels.economics} face={face} host={host} seal={seal} shut={shut} /> });
+      columnHtml={column()} names={t.names} record={barOf(townId, 'visitor')} actions={[]} shut={shut} host={host} seal={seal} />,
+    note: () => <BarNote townId={townId} name={TOWNS[townId].record.name} tab={TOWNS[townId].frame.labels.economics} face={face} host={host} shut={shut} /> });
 }
