@@ -59,7 +59,8 @@ pick-up file says.
 | SITE-PAGE SIGNIN 16 (builder), successor of 15 | `lane/site-page-signin-2026-12-08` | d237a01441 | `prompts/START-SITE-PAGE-SIGNIN-16.txt` | `SITE-PAGE SIGNIN 16 BUILT <sha>` or `SITE-PAGE SIGNIN 16 STOP <where>` |
 | SIGNIN CHECK 1 (reader); BRIEFED, NOT YET SEATED | `lane/site-page-signin-check-2026-12-11` (new, to be cut from the sign-in lane at the commit SIGNIN 16's close names) | named at seating | `prompts/START-SIGNIN-CHECK-1.txt` | `SIGNIN CHECK 1 READ <sha>` or `SIGNIN CHECK 1 STOP <where>` |
 | ENGINE-CURE 16 (builder), successor of the seventeenth chair's ENGINE-CURE 15 | `lane/engine-cure-2026-12-06` | d647ad6b2b | `prompts/START-ENGINE-CURE-16.txt` | `ENGINE-CURE 16 BUILT <sha>` or `ENGINE-CURE 16 STOP <where>` |
-| SITE-PAGE CREATE Q (builder), successor of P; SEATED 19:59 UTC (E-49), `session_01FE9mEvDyCB5SXnB7cJ9CwP` | `lane/site-page-create-2026-12-08` | f9894f8f90 | `prompts/START-SITE-PAGE-CREATE-Q.txt` (rewritten by E-42: the search's cures; amended by E-48: four more) | `SITE-PAGE CREATE Q BUILT <sha>` or `SITE-PAGE CREATE STOP (Q, <where>)` |
+| SITE-PAGE CREATE Q (builder), successor of P; CLOSED `BUILT 2582b1dee` (E-56 point 1: unit 1 and cures (a) and (c)), `session_01FE9mEvDyCB5SXnB7cJ9CwP` | `lane/site-page-create-2026-12-08` | f9894f8f90 | `prompts/START-SITE-PAGE-CREATE-Q.txt` (rewritten by E-42: the search's cures; amended by E-48: four more) | `SITE-PAGE CREATE Q BUILT <sha>` or `SITE-PAGE CREATE STOP (Q, <where>)` |
+| SITE-PAGE CREATE R (builder), successor of Q; BRIEFED (E-56), NOT YET SEATED; FIRST IN THE WAITING ORDER | `lane/site-page-create-2026-12-08` | 2582b1deee | `prompts/START-SITE-PAGE-CREATE-R.txt` | `SITE-PAGE CREATE R BUILT <sha>` or `SITE-PAGE CREATE STOP (R, <where>)` |
 | LOOK FRAME 2 (builder), successor of LOOK FRAME 1; CLOSED `BUILT 6c8068f50f` (E-54 point 3: the pick and unit B), `session_01FE9mEu48KfzigTzPVydd7M` | `lane/dossier-look-frame-2026-12-11` | 1703c15cca | `prompts/START-LOOK-FRAME-2.txt` (amended by E-48: the owner's rail first) | `LOOK FRAME 2 BUILT <sha>` or `LOOK FRAME 2 STOP <where>` |
 | SERVER-VEIL 16 (builder, by pointer and by guarantee), successor of the seventeenth chair's SERVER-VEIL 15; SEATED 20:21 UTC (E-51), `session_01FE9mEv58dkJDAADK7nxig9` | `lane/server-veil-2026-12-06` | 5d7fe53dc2 | `prompts/START-SERVER-VEIL-16.txt` (amended by E-48 point 8) | `SERVER-VEIL 16 BUILT <sha>` or `SERVER-VEIL 16 STOP <where>` |
 | LOOK LEDGER PICTURES 1 (pictures in the app); BRIEFED, NOT YET SEATED | `lane/dossier-look-ledger-pictures-2026-12-11` (new, to be cut from the look's lane at the commit its seating names) | named at seating | `prompts/START-LOOK-LEDGER-PICTURES-1.txt` | `LOOK LEDGER PICTURES 1 TAKEN <sha>` or `LOOK LEDGER PICTURES 1 STOP <where>` |
@@ -69,7 +70,7 @@ pick-up file says.
 | LOOK LEDGER 3 (builder), successor of LOOK LEDGER 2; SEATED 20:46 UTC (E-54), `session_01FE9mEvr9oh5AsiReAt2ko2` | `lane/dossier-look-f2-2026-12-05` | 24470d8295 | `prompts/START-LOOK-LEDGER-3.txt` | `LOOK LEDGER 3 BUILT <sha>` or `LOOK LEDGER 3 STOP <where>` |
 | DOORS 26 (builder), successor of the seventeenth chair's DOORS 25; BRIEFED, NOT YET SEATED | `lane/doors-cures-2026-12-08` | 32e27953b2 | `prompts/START-DOORS-26.txt` | `DOORS 26 BUILT <sha>` or `DOORS 26 STOP <where>` |
 | SITE-DEFECTS J (builder), successor of the seventeenth chair's seats on the lane; BRIEFED, NOT YET SEATED | `lane/site-defects-e-2026-12-08` | 202d9709b9 | `prompts/START-SITE-DEFECTS-J.txt` (amended by E-55: unit 3, the keyboard and "How this was simulated") | `SITE-DEFECTS J BUILT <sha>` or `SITE-DEFECTS J STOP <where>` |
-| LOOK FRAME 3 (builder), successor of LOOK FRAME 2; BRIEFED (E-55), NOT YET SEATED; THE NEXT LANE THAT FREES | `lane/dossier-look-frame-2026-12-11` | 6c8068f50f | `prompts/START-LOOK-FRAME-3.txt` | `LOOK FRAME 3 BUILT <sha>` or `LOOK FRAME 3 STOP <where>` |
+| LOOK FRAME 3 (builder), successor of LOOK FRAME 2; SEATED 21:03 UTC (E-56), `session_01FE9mEwihsHWBm17VcuebcW` | `lane/dossier-look-frame-2026-12-11` | 6c8068f50f | `prompts/START-LOOK-FRAME-3.txt` | `LOOK FRAME 3 BUILT <sha>` or `LOOK FRAME 3 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -504,6 +505,14 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   first. THE WAITING ORDER: LOOK FRAME 3; SITE-PAGE SIGNIN 17 and its reader; ENGINE-CURE 17 and the lane's one
   reader; DOORS 26; SITE-DEFECTS J; LOOK LEDGER PICTURES 1; at LOOK HOUSES 4's close its successor at once; the server
   veil's successor placed when its seat's close is read.
+- SITE-PAGE CREATE Q CLOSED WITH TWO CURES, LOOK FRAME 3 SEATED (E-56). SITE-PAGE CREATE Q `BUILT 2582b1dee` (idle,
+  nothing unpushed): cure (a), what was open inside a list and its filter come back however the list was shut, and
+  cure (c), a list's count under a search is of what it then shows and a pressed filter never shuts it; both accepted.
+  `prompts/START-SITE-PAGE-CREATE-R.txt`: the eleven cures left, THE OWNER'S FOUR FIRST. LOOK FRAME 3 at 21:03 UTC on
+  2026-12-11, `session_01FE9mEwihsHWBm17VcuebcW`, on the frame's branch at 6c8068f50f: the ribbon first. The server
+  veil's seat pushed its two cures (92cf5f281) and leaves a third to its successor. THE COUNT, four: LOOK HOUSES 4,
+  SERVER-VEIL 16, LOOK LEDGER 3, LOOK FRAME 3. THE WAITING ORDER: SITE-PAGE CREATE R; SITE-PAGE SIGNIN 17 and its
+  reader; ENGINE-CURE 17 and the lane's one reader; DOORS 26; SITE-DEFECTS J; LOOK LEDGER PICTURES 1.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -648,10 +657,10 @@ pass by eye too.
    what is lost named (E-51 point 4). SENT at 20:31 UTC: the rail's four pictures with the chair's ruling on them
    (E-52 point 2). SENT at 20:51 UTC: the read-only bar's five pictures (LOOK FRAME 2, B2) with the chair's rulings
    (E-54 point 4). SENT at 20:53 UTC: the chair's sketch of his ribbon, at its own size in a mock of the margin and
-   enlarged (E-55 point 1). OWED TO HIM NEXT: the doors' cures old beside new in pictures at DOORS 26's close; the
-   rail's sample again in the ruled form WITH THE RIBBON (LOOK FRAME 3's first pictures); the bulk buttons' three
-   wordings old beside new when they are built (SITE-PAGE CREATE Q); Economics and Resources in the app (LOOK LEDGER
-   PICTURES 1).
+   enlarged (E-55 point 1). TOLD at 21:04 UTC: Create's two cures, old beside new (E-56 point 1). OWED TO HIM NEXT:
+   the doors' cures old beside new in pictures at DOORS 26's close; the rail's sample again in the ruled form WITH THE
+   RIBBON (LOOK FRAME 3's first pictures); the bulk buttons' three wordings old beside new when they are built
+   (SITE-PAGE CREATE Q); Economics and Resources in the app (LOOK LEDGER PICTURES 1).
 
 ## What stays the owner's alone
 
