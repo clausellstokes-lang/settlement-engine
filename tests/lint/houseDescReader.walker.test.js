@@ -155,6 +155,9 @@ const audienceOf = (span) => {
     'src/pdf/sections/EconomicsTrade.jsx': { r: [1, 'a revenue row'] },
     'src/pdf/sections/Institutions.jsx': { svc: [1, 'a service row'] },
     'src/pdf/sections/SystemStateSnapshot.jsx': { meta: [1, 'page copy'] },
+    // LOOK HOUSES 4 (lane/dossier-look-houses-2026-12-11), appended: THE PROVING TWIN of ServicesTab.jsx and its ServiceItem
+    // (the fifteenth chair's ruling on F2: the live tab's classification for the same read; routed by nothing).
+    'src/components/organic/proving/servicesView.js': { svc: [3, 'a service row (ServicesTab.jsx\'s two reads and ServiceItem\'s one, in its proving twin)'] },
   };
 
   it('ARM 2: every .desc read in the print layers is in the inventory, at its count', () => {

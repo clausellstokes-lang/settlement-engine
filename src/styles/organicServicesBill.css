@@ -1,0 +1,44 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicServicesBill.css: THE PROVING SERVICES TAB'S OWN CLASSES (LOOK HOUSES 2,
+   2026-12-11): src/components/organic/proving/ServicesBill.jsx, beside the devices'
+   sheet (organicDevices.css). New selectors only, every one under the prefix .lk-services-;
+   the five sizes of writing only (--lk-t1..t5). Not eager: the bill imports it.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* THE OWNER-RULED BAND (E-29 point 2): the criminal services' black band, kept and drawn as the live tab draws it today,
+   in its four colours, each declared ONCE here. To be lifted into the kit at the merge as the look's one band. */
+.lk-services-page {
+  --lk-services-band-ground: #1a0a0a;
+  --lk-services-band-edge: #4a1a1a;
+  --lk-services-band-words: #c06060;
+  --lk-services-band-row: #1a0808;
+}
+
+/* The page's one mark, the "?" pill, at the right above the bill, the custom word beside it (X-42). */
+.lk-services-page .lk-services-head { display: flex; justify-content: flex-end; align-items: center; gap: 0.6rem; margin: 0 0 0.3rem; }
+.lk-services-page .lk-services-hint { font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-services-page .lk-services-line { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); margin: 0.2rem 0 0.4rem; }
+.lk-services-page .lk-services-desk { font-size: var(--lk-t4); line-height: 1.6; font-style: italic; color: var(--_ink-body); margin: 0.3rem 0 0.5rem; }
+.lk-services-page .lk-i { font-style: italic; }
+/* The search: the kit's ruled slip, the clear word beside it. */
+.lk-services-page .lk-services-search { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.5rem; }
+.lk-services-page .lk-services-mark { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 800; color: var(--_ink-secondary); margin-left: 0.35em; }
+.lk-services-page .lk-services-provider { font-size: var(--lk-t5); font-style: italic; color: var(--_ink-secondary); margin-top: 0.1rem; }
+.lk-services-page .lk-services-need { margin-top: 0.2rem; }
+/* Each entry stands in its own landing element (the link's focus): the hairline is given back between two entries, as
+   the kit draws it between entries (the Institutions twin's own rule, LOOK HOUSES 1 commit 4). */
+.lk-services-page .lk-services-at + .lk-services-at > .lk-entry { border-top: 1px solid var(--_hairline); }
+/* The search's clear control: its mark drawn here, never printed (the live tab draws a picture there, no character). */
+.lk-services-page .lk-services-clear { background: none; cursor: pointer; font: inherit; color: var(--_ink-secondary); min-width: 2.75rem; min-height: 2.75rem; }
+.lk-services-page .lk-services-clear::before { content: "\00D7"; font-size: var(--lk-t3); }
+/* THE BAND (E-29 point 2 (b), (c)): the criminal category runs flush, edge to edge, nothing rounded, on the band's
+   ground inside its edge; the kit's devices inside it carry the words as on the rest of the tab, recoloured by the four
+   values above and by nothing else (the kit's inks and its hairline set to them). */
+.lk-services-page .lk-services-cat--criminal {
+  background: var(--lk-services-band-ground); border: 1px solid var(--lk-services-band-edge); color: var(--lk-services-band-words);
+  padding: 0 0.85rem;
+  --_ink: var(--lk-services-band-words); --_ink-strong: var(--lk-services-band-words); --_ink-body: var(--lk-services-band-words);
+  --_ink-secondary: var(--lk-services-band-words); --_rubric: var(--lk-services-band-words); --_entry: var(--lk-services-band-words);
+  --_hairline: var(--lk-services-band-edge);
+}
+.lk-services-page .lk-services-at--criminal { background: var(--lk-services-band-row); }

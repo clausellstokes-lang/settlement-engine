@@ -568,7 +568,7 @@ function tellsOf(root) {
 }
 
 describe('(g) THE COUNTER: the bill\'s devices at or below the live Services tab\'s record, per fixture town and state', () => {
-  const now = {}; const tells = {}; const liveLink = {};
+  const now = {}; const tells = {}; const liveLink = {}; const typed = {};
   const record = JSON.parse(readFileSync(join(ROOT, 'tests', 'design', 'dossierDeviceCeilings.base.json'), 'utf8'));
   beforeAll(async () => {
     await ready();
@@ -584,6 +584,9 @@ describe('(g) THE COUNTER: the bill\'s devices at or below the live Services tab
         await openEverything(view.container);
         now[`${t.seed} / ${state}`] = devicesOf(view.container);
         tells[`${t.seed} / ${state}`] = tellsOf(view.container);
+        // the search typed: the clear control stands, its mark drawn by the sheet (it stays no box and no pill)
+        await typeSearch(view.container, 'a');
+        typed[`${t.seed} / ${state}`] = { cell: devicesOf(view.container), tells: tellsOf(view.container), clear: view.container.querySelectorAll('.lk-services-clear').length };
         cleanup();
       }
     }
@@ -608,6 +611,10 @@ describe('(g) THE COUNTER: the bill\'s devices at or below the live Services tab
     }
     expect(FEIGNED_CAPS).toEqual(expect.arrayContaining(['lk-entry__key', 'lk-word']));
     expect(liveLink['look-city / owner'], 'NON-VACUITY: the city\'s owner page opens its providers\' cards').toBeGreaterThan(0);
+    for (const [at, { cell, tells: k, clear }] of Object.entries(typed)) {
+      if (clear !== 1) left.push(`${at}, the search typed: ${clear} clear control(s)`);
+      if (cell[0] || cell[1] || cell[3] || cell[4] || k.pictographs || k.rounded || k.shadowed || k.otherRules) left.push(`${at}, the search typed: boxes ${cell[0]} stripes ${cell[1]} pills ${cell[3]} bars ${cell[4]} ${JSON.stringify(k)}`);
+    }
     expect(left).toEqual([]);
   });
 });

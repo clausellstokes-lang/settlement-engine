@@ -53,6 +53,115 @@ RED AT ITS BASE (31ba4c6a52, in a scratch worktree): the file fails to resolve `
 THE INSTITUTIONS THORP (E-52 point 3): Institutions' twin prints no space before a comma after a linked name on the
 thorp: both minted thorp pages read "Connection: Elder Emilia Sidorov, the boat-master". The one " ," on the thorp's
 pages stands on the older F3 page (`look-f3-institutions-thorp.html`), which is not the twin's. Nothing to cure.
+PUSHED: aa087ca67e (20:57 UTC), from a scratch worktree at the same commit (the lane hook's typecheck and lint read the
+working tree, which held the uncommitted twin). `signing-red-set.mjs` EQUAL (202, 202) after.
+
+### COMMIT 2, THE TWIN GREEN
+FROM THE DRAFT (`DRAFT-SERVICES.patch`, applied clean at 31ba4c6a52): `proving/ServicesBill.jsx`, `proving/servicesView.js`,
+`src/styles/organicServicesBill.css`; and the walker's row. WHAT WAS RULED AFTER THE DRAFT, ADDED: (a) THE BAND: its four
+colours each declared once as a named value at the head of the bill's sheet under the comment E-29 point 2 asks; the
+category's band in the band's ground inside its edge, the kit's inks and hairline set to the band's values inside it and
+to nothing else; flush, nothing rounded; a criminal row's ground the fourth value; drawn wherever the live tab prints the
+category (E-53 point 3), the bill reading no audience for it. (b) THE LINK'S FORM: the provider's live link takes
+`LOOK_LINK_STYLE`; a desk line's mentions are drawn through `BillMentions`, ProseParagraph.jsx :: MentionText mirrored with
+the same `linkMentions` and the constant, as the Institutions twin's RollMentions draws a description's. No link exempt.
+(c) THE WRAPPER (E-28 point 5): the bill's rows carry no run-in line of names, so none is owed, and no run of names
+(`.lk-houses-links`), so unit A's arm has nothing to read here. (d) THE CLEAR CONTROL'S MARK is drawn by the sheet; the
+counter arm reads it with the search typed: no box, no pill. (e) (P3): the bill's sheet reaches no live part by a child
+rule or a tag; every selector is a class of the bill's own or of the kit (`.lk-services-` under `.lk-services-page`).
+THE WALKER'S ROW, appended at the inventory's end under a comment naming this lane (not where the draft put it, mid-list):
+`tests/lint/houseDescReader.walker.test.js`, `servicesView.js` `svc.desc` x3, 'a service row' (the live classification).
+THE GUARD ADDED TO IN THIS COMMIT (named, as unit 0 of LOOK HOUSES 3 named its own): the Button primitive's two marks on
+the clear control (classes `oc-m-press`, `sf-btn`; `white-space: nowrap`, the same on every button of the app) named among
+the bill's constants; the counter arm reads the page with the search typed (the clear control stands: no box, no pill).
+THE DRAFT'S TWO PATCHES LEAVE THE TREE in this commit (`DRAFT-SERVICES.patch`, built; `DRAFT-TWIN.patch`, Institutions'
+draft, built long since).
+GREEN: the guard whole, 20 of 20 (910 s, 21:00 to 21:15 UTC).
+THE PLANTS, each in the twin's file, each run against the arm named, the file restored and its sha256 read equal after each
+(`ServicesBill.jsx` and `servicesView.js` both OK against their sums before the first plant):
+| Plant | Arm run | Result |
+|---|---|---|
+| S1 a word (the town's name) on a players' page | the table | RED (the words: the players' bill prints more) |
+| S2 a gate miss: the rows handed as the owner's on every page | the table | RED (the players' bill prints more) |
+| S3 a status word dropped ("Vulnerable") | the table | RED (the words: "V" live 137, bill 118) |
+| S4 a box round every entry | (g) the counter | RED (121 boxes on the city's owner page, at rest and typed) |
+| S5 a service's address given to its category | (h) every name a link | RED (an address held twice; the row's entry not its own) |
+| S6 the band where the live tab prints no criminal category | the table, (e) | RED (band: live 0, bill more) |
+| S7 a link in gold (the provider handed no style) | (i) the link's form | RED (240 links off form on the city's owner page) |
+| S8 a thing carried in an attribute outside the old five | the table, (c) | RED (attribute faults) |
+| S9 the audience read from one prop alone (playerView) | the table | RED (on the Reveal DM content face the players' bill prints more) |
+| S10 a field the live tab does not read, read and printed nowhere | the table, (d) | RED (read `.npcs[].secret`) |
+| S11 two rows trading places | the table | RED (the counts arm first; the order arm reads the same lists) |
+| S12 a category's rows reversed | the table | RED (the counts arm first) |
+NAMED, NO PLANT RUN REDS IT ALONE (not hardened): THE FIGURES' ORDER (no plant moved a figure while keeping the words; a
+figure planted reds the digit count first); (f) THE TWINS (as for Institutions: it reads the projection, not the twin);
+(j) THE TWO STATES ON ALL SIXTY (the table's comparisons on two states; every word plant above reds it by the same code,
+not run there); THE BAND'S SHEET (its test reads the sheet's text; no plant run).
+GATES BY NAME (21:20 to 21:27 UTC): 25 files (the 21 walker files LOOK HOUSES 3 named, with organicSamples,
+organicHousesTowns, organicOneForm and organicVoice), at the base (aa087ca67e, a scratch worktree) and at this tip: 17
+failing tests each, the FAIL lines and their 17 error lines read equal, base against tip, line for line; houseDescReader's
+walker green with the row; lucideTotality green (no lucide import); eslint on the twin's two files, the guard and the
+walker clean; `signing-red-set.mjs` EQUAL (202, 202).
+
+### THE KINDS THE LIVE TAB TREATS APART, AND WHAT CARRIES EACH (condition 5)
+| Kind | Carried by |
+|---|---|
+| the criminal category (the band) | look-city (owner's page, and two players' states, E-53) |
+| a custom row ("✦", the "custom content" word) | hand-built |
+| a provider slot holding a provenance word | hand-built |
+| a row given as a bare string | hand-built |
+| a town with no service (the one sentence) | hand-built |
+| a stopped row (marked; the ordinary-times line) | hand-built: the thorp laid under siege |
+| a short row (marked; the ordinary-times line) | the birth services-bill-village-2 |
+| a status word (Impaired, Reduced, Vulnerable), a need, an impact said once | the fixture towns ("Vulnerable" on both, plant S3) and the corpus (LOOK HOUSES 2's measure: a need on 36 rows, an impact on 4 pages) |
+| the impaired house's desk line under its row | the corpus (4 pages in LOOK HOUSES 2's measure) |
+| "Not available for a <tier>:" | the corpus (8 pages in LOOK HOUSES 2's measure) |
+| a search hit, a search miss | every page of the table, typed |
+| the freshness note (a campaign town) | NONE: no town and no hand-built case carries it. NAMED, NOT BUILT: both sides draw the same live component with the same props; a hand-built town with a reconciliation trail is an optional follow-up |
+
+### THE READER'S TABLE (what a reader of unit 1 reads, each whole)
+`src/components/organic/proving/ServicesBill.jsx`, `servicesView.js`, `src/styles/organicServicesBill.css`,
+`tests/ui/servicesBillProves.test.jsx`, the walker's appended row; beside them the live `ServicesTab.jsx`,
+`serviceComponents.jsx`, `EconomicsGlance.jsx :: DeskLines` and `ProseBlock.jsx`; and (P1)'s table in LOOK HOUSES 2's
+section below, with one change: the provider's link (InstitutionLink) is handed name, settlement, audience and the look's
+`LOOK_LINK_STYLE`, the style the only thing more than the live row hands it.
+
+### GUARANTEES OF UNIT A AND UNIT 1
+(i) No live tab's file edited, nothing routed: the bill is imported by its guard alone (the samples' registry takes it in
+unit 2). (ii) Nothing a players' page of the bill carries is absent from the live players' page for the same town in the
+same state: the table over every state (S1, S2, S8, S9 red it). (iii) `DEVICE_CHOICES` read by the kit's devices only; no
+default changed. (iv) `signing-red-set.mjs` EQUAL before the first commit and after each; no stored record re-taken, no
+census total re-recorded, no pin re-pinned. (v) Every label prints as the live tab prints it; no parting of names changed.
+(vi) Every new arm has a plant that reds it, but those NAMED above. (vii) The base's 17 reds stand at the tip, read equal.
+
+## FOR THE OWNER (LOOK HOUSES 4; each the chair's to rule and his to strike, old beside new; nothing live changes)
+- Services' twin, each category: today a box with a coloured edge and a header button ending in "▲"/"▼"; on the twin a
+  fold of the look whose marker the sheet draws (no glyph printed).
+- A name that is a link (a service's provider house; a name in a desk line), AS E-38 POINT 5 CORRECTS IT: today's live
+  tab draws it in the page's dark ink, semi-bold, with a half-gold underline; the twin draws it in the colour and weight
+  of the words around it with a hairline underline. LOOK HOUSES 2's line that the live tab draws such a name "in gold,
+  bold, with a gold underline" is WRONG, and this section says so.
+- A row's state: today a small tinted pill ("Impaired", "Reduced", "Vulnerable") and a tinted row ground; on the twin the
+  look's clerk's word beside the name, and no tinted ground. A custom row: today a gold-tinted box with "✦"; on the twin
+  the "✦" alone.
+- The impaired and reduced counts in a category's head: today small boxed badges; on the twin the clerk's word.
+- The search: today a boxed field with a magnifier, its results in a bordered box; on the twin the look's ruled slip,
+  the results as entries, a hit's category word set by the look's accent beside the row (today under it), the clear
+  control's mark "×" drawn by the sheet (today a picture).
+- The "Not available" lines: today in boxes with a coloured left edge; on the twin plain lines.
+- The criminal band: drawn as today, in its four colours, wherever the live tab draws it (E-53).
+
+## FOR THE OWNER'S SIGNING (LOOK HOUSES 4)
+Nothing new. The security census's total (19 pinned, 20 found) stands as E-21 point 5 left it; Services adds no row there.
+
+## FOR THE JOINER (LOOK HOUSES 4)
+- THE BAND'S FOUR NAMED VALUES, to be lifted into the kit at the merge as the look's one band (E-29 point 2 (a)), at the
+  head of `src/styles/organicServicesBill.css`: `--lk-services-band-ground` #1a0a0a, `--lk-services-band-edge` #4a1a1a,
+  `--lk-services-band-words` #c06060, `--lk-services-band-row` #1a0808.
+- ROWS THIS LANE HAS APPENDED, census by census: `tests/security/houseDescReadCensus.test.js`, one row, Institutions'
+  (LOOK HOUSES 1; 20 found against 19 pinned, E-21 point 5); `tests/lint/houseDescReader.walker.test.js`, one row,
+  Services' view (LOOK HOUSES 4; an inventory with no pinned total).
+- Services' guard's LONG RUN (`LOOK_PATTERN_LONG=1`), owed again at Services' switch (E-40 point 4 (ii)).
 
 # LOOK HOUSES 3 (the eighteenth chair; `git rev-parse HEAD` at seating: 4e5a5edd0e2a6bde20663df61cab60eeb4e5a640, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 18:36 UTC, 2026-12-11)
 
