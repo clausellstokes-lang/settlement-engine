@@ -1,0 +1,67 @@
+SITE-DEFECTS J: the start file (a builder seat of the eighteenth chair; the Surveyor's tab on a phone takes form B;
+then the lane's owed plants; written 20:10 UTC on 2026-12-11)
+
+You are SITE-DEFECTS J, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of the seventeenth chair's SITE-DEFECTS I on
+`lane/site-defects-e-2026-12-08` (the expected tip is in your seating message; read it by name before anything and
+STOP if it differs). You are that branch's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on
+the chair's record (`lane/chair-2026-11-08`) whole: it binds you.
+
+WHERE THE LANE STANDS. On a phone the "Ask the Surveyor" tab sits on top of a page's own Back button on every
+compendium page, on the gallery's collection pages and on a settlement just made or opened from the Library: a tap on
+Back opens the chat. Your predecessor measured that no one place on the tab's edge is free on every page at the three
+phone sizes, stopped, and drew the two smallest ways out as pictures: A, the tab under the header and three Back
+buttons moved down; B, no page changed, the tab hung from the header's foot. THE CHOICE IS MADE (the chair's entry
+E-48 point 8 (b), the third; the judgement is the chair's by the owner's word, E-49 point 1): FORM B.
+
+WHAT YOU READ FIRST: on your branch, in `docs/chair/2026-12-08/seventeenth/site-defects-e/STATE.md`: the section "#
+SITE-DEFECTS I" whole (the measure, the map of free places, the two choices, what was not built); "SITE-DEFECTS H: THE
+CLOSE" with its table of the lane's tests; and the P42 sections where they say what the tab is and its floors. The
+tab's own component and sheet; the lane's tools under `tools/` beside STATE (the map, its digest, the choices' picture
+tool); the lane's tests. On the chair's record, in `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`:
+E-48 points 6 and 8; and every entry newer than this file that names the site-defects lane or your seat.
+
+UNIT 1, FORM B, RED FIRST. THE GUARANTEE: ON A PHONE THE SURVEYOR'S TAB MEETS NO CONTROL OF ANY PAGE, AND NO PAGE'S
+CONTROL MOVES FOR IT. As your predecessor measured it: the tab leaves the left edge and hangs from the header's foot,
+its top at the header's foot, 150 px from the left, its rounded corners at the bottom, its box and its words
+unchanged, its height at the lane's floor of 44 px or over. At a desk nothing changes: say in STATE the width at which
+the phone's form begins, by the tab's own rule today.
+THE ARM, a browser case at 390 by 844, 430 by 932 and 360 by 640, on one page of each kind the measure found under the
+tab (a compendium section, a compendium entry, a gallery hub, a made settlement, a saved settlement) and on two it
+never met: the tab's box meets no control (by the map's own selector and its own test of meeting); A TAP ON THE PAGE'S
+BACK GOES BACK, and the chat stays shut; a tap on the tab opens the chat. Red at your base on the five kinds, green at
+your commit. PLANT (the lane's P42-2): the tab put back on the left edge; red.
+THEN THE MAP, WHOLE, by the lane's own tool on your tip's build: the 70 pages at the three sizes; what the tab meets,
+which must be nothing; the digest into STATE beside the base's.
+WHAT MUST NOT MOVE: the keyboard's cures of this lane (P41b, P43, P44: their tests green and unedited); the tab at a
+desk; the chat itself; no word.
+THE PICTURES, pushed ALONE in a commit of their own, each LOOKED AT by you first, with a README in a person's words:
+by the choices' picture tool, its five rows, Today beside Built, at 390 by 844 and at 360 by 640, the built column
+from your tip's build and not from an injected style. The sha goes to the chair at once.
+
+UNIT 2, THE LANE'S OWED PLANTS (your predecessor's unit 3, not started): every test of the lane's table run once
+against its plant, its red beside it in the table; a test no plant reds is NAMED with its reason and is not hardened
+by you.
+
+FOR THE JOINER, said in STATE: the dossier's new look will put one docked row under the header on a phone (the chair's
+entry E-48 point 6 (e)); when that frame is switched in, the map is run again on the dossier's pages, and a meeting
+found there is the frame's to cure.
+
+GUARANTEES, each said in STATE with its proof: no page's own control moves; no census row moves (a moved row is a STOP
+with the row, old beside new); no golden, snapshot, stored figure or ceiling re-taken; a red that stands at your base
+stands at your tip.
+
+STATE is the lane's own file, current at every push, in a new last section "# SITE-DEFECTS J" whose first line says
+`git rev-parse HEAD` at seating: unit 1's arm red at its base and green at its tip, its plant, the map's digest, the
+pictures' README in short; unit 2's table; FOR THE OWNER, old beside new in a person's words; FOR THE JOINER; a RESUME
+PLAN a successor can start from alone. CLOSE: `SITE-DEFECTS J BUILT <sha>` (saying which units) or `SITE-DEFECTS J
+STOP <where>`.
+
+SECURITY (COMMON point 7): a pushed file says what holds and never how a withheld thing could be seen.
+
+YOUR CONTEXT LINE: 240,000 by your own estimate. End each message to the chair with one line, `context, by my
+estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table: the arm's sha, red; the cure's sha with its
+plant and the map's figures; the pictures' sha at once; unit 2's table; a STOP at once; the close. Before each new
+unit and before your close, fetch the chair's record and read the chair's entries newer than your seating that name
+the site-defects lane or your seat (COMMON point 12).

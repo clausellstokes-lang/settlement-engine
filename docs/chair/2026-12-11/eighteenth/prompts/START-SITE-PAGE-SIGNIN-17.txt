@@ -1,5 +1,6 @@
-SITE-PAGE SIGNIN 17: the start file (a builder seat of the eighteenth chair; one unit: the Account page's reset mail
-lands on New password; written 20:06 UTC on 2026-12-11)
+SITE-PAGE SIGNIN 17: the start file (a builder seat of the eighteenth chair; two units: the Account page's reset mail
+lands on New password; the short pages' lines stand in the middle; written 20:06 UTC on 2026-12-11; AMENDED 20:10 UTC
+on 2026-12-11 by the chair's entry E-51: unit 2 added)
 
 You are SITE-PAGE SIGNIN 17, a builder of the eighteenth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
@@ -9,10 +10,11 @@ branch's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md
 (`lane/chair-2026-11-08`) whole: it binds you.
 
 WHERE THE LANE STANDS. The pop-up is the one container of sign in, and the lane's units are all built (SIGNIN 12 to
-16); it waits for its reader. ONE THING WAS LEFT, measured and not built because it waited on the owner: where the
-Account page's reset mail lands. IT IS ANSWERED (the chair's entry E-48 point 8 (b), the first): IT LANDS ON NEW
-PASSWORD. Today a person who presses the Account page's "Reset via email instead" and follows the mail ends on
-/create, signed in by the link's own session, and is never asked for a new password.
+16); it waits for its reader. TWO THINGS WERE LEFT, each waiting on the owner, and both are answered (the chair's
+entry E-48 point 8 (b), the first and the fourth). Where the Account page's reset mail lands: IT LANDS ON NEW
+PASSWORD. And the lines of the short pages: THEY STAND IN THE MIDDLE, on the short pages and nowhere else. Today a
+person who presses the Account page's "Reset via email instead" and follows the mail ends on /create, signed in by the
+link's own session, and is never asked for a new password.
 
 WHAT YOU READ FIRST, AND NO MORE: the lane's STATE is 2,619 lines and you read three parts of it. On your branch, in
 `docs/chair/2026-12-08/seventeenth/site-pages/signin/STATE.md`: SIGNIN 15's paragraph "P9, A SCRATCH-TREE MEASURE
@@ -25,12 +27,12 @@ latch); `src/components/auth/SetNewPasswordPage.jsx`; `src/components/account/Ac
 record, in `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-36 point 5; E-48 point 8; and every entry
 newer than this file that names the sign-in lane or your seat.
 
-THE UNIT, RED FIRST. THE GUARANTEE: A PERSON WHO ARRIVES FROM THE ACCOUNT PAGE'S RESET MAIL IS ASKED FOR A NEW
-PASSWORD. The arrival at /reset-password with the recovery latch set goes on to /set-new-password: "Set a new
-password", with its two fields. AND NOTHING ELSE MOVES: a member at /reset-password without the latch goes on as
-today; every other sign-in address behaves as today; the forgot flow's own mail as today; the latch stays in memory
-and nothing is stored; `src/lib/auth.js` is not edited; nothing is asked of the hosted sign-in service, and no address
-joins its list. WHAT NEW PASSWORD DOES AFTER THE NEW PASSWORD IS SET STAYS AS BUILT (it ends the reset session
+UNIT 1, THE RESET MAIL'S ARRIVAL, RED FIRST. THE GUARANTEE: A PERSON WHO ARRIVES FROM THE ACCOUNT PAGE'S RESET MAIL IS
+ASKED FOR A NEW PASSWORD. The arrival at /reset-password with the recovery latch set goes on to /set-new-password:
+"Set a new password", with its two fields. AND NOTHING ELSE MOVES: a member at /reset-password without the latch goes
+on as today; every other sign-in address behaves as today; the forgot flow's own mail as today; the latch stays in
+memory and nothing is stored; `src/lib/auth.js` is not edited; nothing is asked of the hosted sign-in service, and no
+address joins its list. WHAT NEW PASSWORD DOES AFTER THE NEW PASSWORD IS SET STAYS AS BUILT (it ends the reset session
 everywhere and goes to sign in: the owner confirmed that on 2026-12-11, E-48 point 8 (a)).
 THE ARM, a browser case beside the lane's own, the service answered from fixed data and the arrival shaped as the
 service's mail lands: red at your base (the reader ends on /create), green at your commit; beside it the control (no
@@ -43,17 +45,39 @@ GATES BY NAME at the cure's commit: the lane's browser arms, all (59 stood at SI
 added); the lane's component and unit tests that STATE lists; the walker's 26 rows equal to the base's, line for line;
 eslint; the type ratchet. A red that stands at your base stands at your tip: you cure none and add none.
 
+UNIT 2, THE SHORT PAGES' LINES (the seventeenth chair's T-59 point 4 left it to this lane, in scratch only and in no
+lane's files, "if the owner keeps it"; E-48 point 8 (b), the fourth, keeps it). THE SHORT PAGES are the three a person
+reaches from a mail: New password, Verify email, Email confirmed. Each already stands in the middle of its paper as a
+block (the ground's rule); its lines are set left. RULED: ON A SHORT PAGE THE HEADING, THE LINES OF WORDS UNDER IT AND
+THE CLOSING LINK ARE SET TO THE CENTRE, at a desk and on a phone. A FIELD'S LABEL STAYS OVER ITS FIELD'S LEFT EDGE,
+and no field or button changes its box. NOWHERE ELSE: no form of the pop-up, no long page, no other page of the site
+moves a pixel. No word changes.
+MEASURE FIRST, a line to the chair: every line each of the three pages prints in each of its states (New password has
+more than one), which of them the rule centres and which it leaves, and anything the rule does not name (an error
+under a field, a notice): say what you would do with each and why, and build what you say unless the chair's record
+answers before your commit.
+THE ARM, RED FIRST, beside the lane's browser arms, at 1440 by 900 and at 390 by 844, in each state: the middle of
+each centred line's box equals the middle of the column to within a pixel; a label's left edge equals its field's;
+each field's and button's box equals the base's. PLANTS, each red: the rule taken off one page; the rule let onto a
+form of the pop-up.
+THE PICTURES, pushed ALONE in a commit of their own, each LOOKED AT by you first, with a README in a person's words:
+each of the three pages, today beside built, at 1440 and at 390, in its first state. The README says which tree each
+pane is of and each thing a person can see differ. No side of a picture over 8,000 pixels. The sha goes to the chair
+at once.
+
 STATE is the lane's own file, current at every push, in a new last section "## SITE-PAGE SIGNIN 17" whose first line
-says `git rev-parse HEAD` at seating: the two commits, the arm red at its base and green at its tip, the plants, the
-gates by name; SIGNIN 16's table for the reader brought up to date by your rows; FOR THE OWNER, one line a person can
-read, old beside new (today: the mail's link lands on Create, signed in, and never asks; built: it asks for a new
-password); FOR THE JOINER, any line of a shared file. CLOSE: `SITE-PAGE SIGNIN 17 BUILT <sha>` or `SITE-PAGE SIGNIN 17
-STOP <where>`. The lane's reader is cut from your close.
+says `git rev-parse HEAD` at seating: each unit's commits, its arm red at its base and green at its tip, its plants,
+its gates by name; unit 2's measure and its pictures' README in short; SIGNIN 16's table for the reader brought up to
+date by your rows; FOR THE OWNER, a line a person can read for each unit, old beside new (today: the mail's link lands
+on Create, signed in, and never asks; built: it asks for a new password; today: a short page's lines are set left;
+built: they stand in the middle); FOR THE JOINER, any line of a shared file. CLOSE: `SITE-PAGE SIGNIN 17 BUILT <sha>`
+or `SITE-PAGE SIGNIN 17 STOP <where>`. The lane's reader is cut from your close.
 
 SECURITY (COMMON point 7): a pushed file says what holds and never how a withheld thing could be seen; a finding of
 that kind goes to the chair by message only.
 
 YOUR CONTEXT LINE: 200,000 by your own estimate. End each message to the chair with one line, `context, by my
-estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table: the arm's sha, red; the cure's sha with its
-plants and gates in a line; a STOP at once; the close. Before your close, fetch the chair's record and read the
-chair's entries newer than your seating that name the sign-in lane or your seat (COMMON point 12).
+estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table: for each unit the arm's sha, red, then the
+cure's sha with its plants and gates in a line; unit 2's measure; the pictures' sha at once; a STOP at once; the
+close. Before your close, fetch the chair's record and read the chair's entries newer than your seating that name the
+sign-in lane or your seat (COMMON point 12).

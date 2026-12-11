@@ -2671,3 +2671,123 @@ The pick-up file beside this one is kept current; this file is the record of rul
     soon as a lane of the look frees after LOOK LEDGER 2's close; LOOK LEDGER PICTURES 1. START FILES STILL OWED: the
     look's own lane's next builder (it waits on what LOOK LEDGER 2's close leaves); the Surveyor's tab in form B, on
     `lane/site-defects-e-2026-12-08`; the short pages' lines; the teasers' one mark, with the doors' next builder.
+
+- **E-51 LOOK LEDGER 2 CLOSED, SERVER-VEIL 16 SEATED, THE DOORS' SENTENCES RULED, FOUR START FILES (written 20:25 UTC
+  on 2026-12-11).**
+  - 1. LOOK LEDGER 2 CLOSED `BUILT 2f0355028` (the lane's tip 24470d8295, read by name at 20:19 UTC; the session read
+    idle with nothing unpushed). Unit 1 is whole but for Resources' plants. The module is 85e24b99e0. ECONOMICS' GUARD
+    RUNS ON IT (5f874d440, red on one fixture town as E-40 point 4 (i) ordered; the twin cured at 6b3a25f9d, its
+    imports' roll built only where the live tab builds it): every state on the fixture towns and the first three
+    births of each size in every run, about six and a half minutes; all sixty in the long run, about seventeen, by one
+    command the lane's STATE names. RESOURCES' GUARD RUNS ON IT WHOLE IN EVERY RUN, about four minutes (d5104b50b, red
+    on two hand-built famine cases: the twin's card read a value before it knew the card had failed; cured at
+    2f0355028). THAT CURE IS ACCEPTED: the seat took it by analogy with E-40 point 4 (i) and sent it for the chair's
+    veto; the chair read the diff, one line; a failed card prints no value, live or twin, and now reads none. Five of
+    the security reader's plants red Economics' new arms where the old arms stayed green; every new arm has a plant.
+    OWED, by its resume plan: Resources' plants; the stale sample towns; the failed card's colour; Resources' pages;
+    the kit's "?". No visible line changed and no sample page moved. It closed at 232,000 by its own estimate where
+    the harness counted about 361,000: the ratio that E-49 point 4 allows for.
+  - 2. SERVER-VEIL 16 SEATED at 20:21 UTC on 2026-12-11, `session_01FE9mEv58dkJDAADK7nxig9`, on
+    `lane/server-veil-2026-12-06` at 5d7fe53dc2 (read by name at 20:20 UTC, unchanged since 12:41 UTC; its predecessor
+    sat on another account and cannot be read from here), by pointer and by guarantee, its start file as E-48 point 8
+    amended it. THE COUNT, four: LOOK FRAME 2, SITE-PAGE CREATE Q, LOOK HOUSES 4, SERVER-VEIL 16. The look holds two
+    lanes until one frees; the look's own lane has NO WRITER.
+  - 3. LOOK FRAME 2: THE PICK AND THE RAIL'S MEASURE (its messages of 20:07 and 20:14 UTC; the tip af70cd1820 read by
+    name). The pick is 85e24b99e0 alone; the module's proof 12 of 12, the list's guard 17 of 17, the signing tool
+    EQUAL. THE MEASURE IS ACCEPTED, taken in the app built in scratch on the samples' two towns.
+    - (a) TODAY'S "ACTIONS" PANEL shows, on both towns, Canonize for Campaign as the main one, then Session Mode, Edit
+      Dossier, Polish with AI and Export Dossier, with Share to Gallery behind "Show 1 more"; each row carries a line
+      of hint. At 1440 wide it stands at the right, 248 wide. AT 390 WIDE IT LIES UNDER THE WHOLE DOSSIER (on the
+      city, at 2,594 of a page 3,423 high): on a phone a person scrolls past everything to act. The rail's docked row
+      (E-48 point 6 (f)) ends that.
+    - (b) THE DRAFT'S TOOLBAR fits the rail with no new word; the seat draws it as a sixth page.
+    - (c) THE "?" at the column's right edge opens under that panel at every width from 960 to 1600 (the joiner's item
+      12, now measured). With the rail at the left the panel is gone; the kit's "?" must still open inside the window
+      (unit K1, point 6 (d) below).
+    - (d) RULED, for the bar and for the part, by the look's own rule that a thing is said once (E-40 point 3); they
+      reach the seat by this record before its next unit. (i) THE CHOICE BETWEEN THE NARRATIVE AND THE RAW SIMULATION
+      IS A SELECTION, not a verb and not a place: it stays with the bar, drawn once as a selection of two, and the
+      chip that says the same beside it is not drawn. (ii) THE STANDING IS PART OF THE IDENTITY: the five-step band
+      stays with the bar, and the chip that repeats the standing is not drawn where the band is. What a press on a
+      step does today is measured before the part is built: a step that acts is a verb, and the rail holds it already
+      or it is named. (iii) ONE WAY BACK on the owner's face: the host's "Back to list" and the frame's way back to
+      the Library are one control.
+  - 4. SITE-PAGE CREATE Q: ITS FIRST PICTURES ARE WITH THE OWNER, AND ITS MEASURE IS ACCEPTED. Unit 1 (4304dadc00,
+    pushed alone): Available Services opened, before at 3cad534f8 and as built at f9894f8f90, one service forced, one
+    excluded, one allowed; looked at by the chair and sent at 20:22 UTC with what is lost (the gold ground that made a
+    forced service stand out of a long list; the house's head now says "1 forced" in bold and the service's own mark
+    carries it) and ACCEPTED AS BUILT, the same drawing as Trade's panel. THE MEASURE FOR THE THIRTEEN CURES (its
+    message of 20:09 UTC) is accepted as sent: the folds' state held in memory by the folds' host; the bulk actions
+    handed only the rows shown, with no new store action; one shared matcher of words; no stored key; no word but
+    (k)'s three.
+  - 5. THE DOORS' SENTENCES ARE RULED, by the chair's judgement (E-49 point 1), from DOORS 25's table of 31 on
+    `lane/doors-cures-2026-12-08` at 32e27953b2 and the eleven places its reader found (AMENDS CHECK 3, 9a58ec020d on
+    `lane/amends-check-3-2026-12-09`, rows U1 to U11). THE LANE'S RULE IS KEPT AS IT STANDS: a closed thing is left
+    out of a plain sentence while its door is closed, and today's sentence returns when the door opens; or the mark
+    ends a sentence that names only closed things; a true report of a person's own file or data is left. Every cure
+    brings today's words back at the door's opening with no other change. The owner is sent each old beside new; a
+    strike of his undoes one.
+    - (a) THE TEASERS CARRY ONE MARK (row 10 and U4; E-48 point 8 (b), the fifth): while the Realm is closed the
+      Rumors teaser and the War teaser each end in the mark and neither wears "Available at launch". A promise of a
+      date stays the owner's to write.
+    - (b) LEFT OUT WHILE THE DOOR IS CLOSED. Row 1, the Guide's row for the DM Screen: "At-the-table view of whatever
+      you have open: the dossier at a glance and the session ledger, with a player-safe face you can turn around. Open
+      the DM Screen." Row 8, the Institutions help: "Each house: what it is, who it backs, what it offers. The badge
+      says who put it here: you or a dependency." Row 14, the card at a third save: "Wanderer caps at 3 saves.
+      Cartographer unlocks unlimited saves and full export." N2, its sibling, not reached today and cured only because
+      it is the same copy: "Cartographer adds editing after generation and unlimited export. Everything else works the
+      same on the free tier." Row 5, the three lines a search engine shows: "How to use SettlementForge from a first
+      town on, with a reference and the common questions."; "Browse settlements shared by the SettlementForge
+      community."; "Living tabletop-RPG settlements with economies, factions, NPCs and history."
+    - (c) THE MARK. U1, the About page's paragraph on the live variables and the war layer: once, at its end. Row 4,
+      the Guide's index line under "The living world": at its end, as its section is marked. U5, the Guide's second
+      sentence on custom content: ONE MARK ENDS A RUN of sentences that name only the closed thing. Row 7, the
+      five-step band: beside step 4's label, ONLY IF the band takes no row more at three widths and the step is not
+      drawn as reached on a town that was shared and never in the Realm (the chair read in the component that every
+      earlier step is drawn as reached; read, not measured). Row 9, the delayed impact's line: ONLY IF a render shows
+      a person reaches it today with no data from before the doors closed.
+    - (d) WITHHELD. Row 13 and U3, filters that can match nothing: the Library's "At war" while the Realm is closed;
+      the Library's "Has deity" and the Gallery's "Has patron deity" while the Realm and custom content are both
+      closed, ONLY IF a measure finds no open road that gives a town a patron deity. A filter that is not drawn is not
+      applied. "Has neighbours" follows the same rule by its own measure.
+    - (e) LEFT: rows 2, 3, 6, 12, 17, 19, N1 and U10 (true reports, a page only staff reach, published data, the
+      roadmap's own "Building"); U2 (it says what another tool does not do and promises nothing in its own words); U11
+      (the word is the shelf's own voice and names no feature); row 11 (it says what its reference page holds).
+      ALREADY MARKED, listed only: row 18, U7, U8, U9.
+    - (f) NOT BUILT, NAMED: rows 20a to 20j and U6, which a person reaches only with data from before the doors closed
+      (nothing has shipped; each is right the day the Realm opens); the two things that are not words (the import's
+      preview counts what the import then refuses; a malformed custom content block refuses a whole file). ROW 15 AND
+      EVERY EXPORT (the World Book, the campaign and settlement PDFs, the JSON) HAVE BEEN READ BY NO ONE for sentences
+      of closed things: a reading of their own is owed before launch, a new line of the owed work.
+    - (g) THE OWNER'S HANDS: row 16, the Terms' sentence on the living world. Legal text is changed by no seat; it is
+      a line of the one checklist, with the lawyer's reading.
+    - (h) THE ARM: the reader's guarantee binds the builder. While the Realm is closed the arm reads what the DM
+      Screen prints and speaks the way a person meets it: a word split across elements is one word to it; every state
+      reached through the screen's controls is walked; every attribute a screen reader speaks or a select displays is
+      read.
+    - (i) NAMED, NOT RULED: the tone the tab strip gives the two teaser tabs (the frame's, when it redraws the strip);
+      that a delayed impact is shown at all while nothing can mature it (what the page does, not its words).
+  - 6. FOUR START FILES ARE ON THE RECORD WITH THIS ENTRY, AND TWO ARE AMENDED. NONE IS SEATED.
+    - (a) `prompts/START-DOORS-26.txt`: unit 0, the table made whole with a ruling beside each row and three measures,
+      pushed alone; unit 1, the teasers; unit 3, the arm; unit 2, the ruled sentences in the order of their worth;
+      pictures old beside new; its line 260,000.
+    - (b) `prompts/START-SITE-DEFECTS-J.txt`: the Surveyor's tab in form B (E-48 point 8 (b), the third). ON A PHONE
+      THE SURVEYOR'S TAB MEETS NO CONTROL OF ANY PAGE, AND NO PAGE'S CONTROL MOVES FOR IT: the tab hangs from the
+      header's foot; armed at three phone sizes on five kinds of page and two more; then the lane's owed plants.
+    - (c) `prompts/START-SITE-PAGE-SIGNIN-17.txt` AMENDED: unit 2, the short pages' lines (E-48 point 8 (b), the
+      fourth). ON A SHORT PAGE THE HEADING, THE LINES OF WORDS UNDER IT AND THE CLOSING LINK ARE SET TO THE CENTRE; A
+      FIELD'S LABEL STAYS OVER ITS FIELD'S LEFT EDGE; NOWHERE ELSE. `prompts/START-SIGNIN-CHECK-1.txt` AMENDED for it:
+      its G10 takes the short pages' lines and its G11 covers G10.
+    - (d) `prompts/START-LOOK-LEDGER-3.txt`: the look's own lane's next builder. Resources' plants first; then UNIT
+      K1, THE KIT'S "?" WORKS AS THE LIVE "?" WORKS (E-38 point 3, E-39 point 4) and UNIT K2, THE KIT'S VERB CARRIES
+      AN ACTION AND ITS TABS A SELECTION, each in commits a family picks alone, BEFORE the units its predecessor left,
+      because every twin, the rail's actions and the bar's selection wait on them and nothing waits on the rest; then
+      the stale sample towns, the failed card's colour, Resources' pages. THE KIT IS THAT SEAT'S IN K1 AND K2 AND NO
+      OTHER SEAT'S EVER. Its line is 360,000 by its own estimate: its predecessor's count ran at about two thirds of
+      the harness's, and each handover on this lane costs a re-reading of a long STATE.
+  - 7. THE WAITING ORDER. The next lane that frees goes to LOOK LEDGER 3, which gives the look its three again and
+    unblocks the most. After it, as lanes free: SITE-PAGE SIGNIN 17 and then its reader; ENGINE-CURE 17 and then the
+    lane's one reader; DOORS 26; SITE-DEFECTS J; LOOK LEDGER PICTURES 1. A look branch whose builder closes takes its
+    successor at once (the houses' and the frame's are not left without a writer while their chain is the longest).
+  - 8. START FILES STILL OWED: LOOK HOUSES 5 and LOOK FRAME 3, each from its predecessor's close; the engine lane's
+    reader, after ENGINE-CURE 17; the reading of the exports (point 5 (f)); then T-68's table from its sixth place on.

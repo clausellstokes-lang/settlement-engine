@@ -1,6 +1,7 @@
 SIGNIN CHECK 1: the start file (a reader of the eighteenth chair; the sign-in pop-up as the one container, read as a
 person meets it; written 18:16 UTC on 2026-12-11; AMENDED 20:06 UTC on 2026-12-11 by the chair's entry E-50: G10 holds
-the guarantee SIGNIN 17 builds, and G6 takes two rows)
+the guarantee SIGNIN 17 builds, and G6 takes two rows; AMENDED 20:25 UTC on 2026-12-11 by the chair's entry E-51: G10
+takes the short pages' lines, and G11 covers G10)
 
 You are SIGNIN CHECK 1, a READER of the eighteenth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
@@ -82,9 +83,15 @@ thing its last builder (SIGNIN 17) built on the owner's answer (E-48 point 8 (b)
 ACCOUNT PAGE'S RESET MAIL IS ASKED FOR A NEW PASSWORD. Before it, that person ended on Create, signed in by the link's
 own session, and was never asked. Walk it. Walk the same address without a recovery too: NOTHING BUT THE MAIL'S
 ARRIVAL REACHES NEW PASSWORD. And after the new password is set the reset session is ended everywhere and the person
-stands at sign in, by this road as by the forgot flow's (kept as built by the owner's word, E-48 point 8 (a)).
+stands at sign in, by this road as by the forgot flow's (kept as built by the owner's word, E-48 point 8 (a)). AND THE
+SHORT PAGES' LINES, which SIGNIN 17 built second (E-48 point 8 (b), the fourth): ON A SHORT PAGE (New password, Verify
+email, Email confirmed) THE HEADING, THE LINES OF WORDS UNDER IT AND THE CLOSING LINK ARE SET TO THE CENTRE, at a desk
+and on a phone; A FIELD'S LABEL STAYS OVER ITS FIELD'S LEFT EDGE, and no field or button changes its box; NOWHERE ELSE
+does a pixel move, and no word changes. Read it in Chromium by boxes at 1440 by 900 and at 390 by 844 on the three
+pages, old beside new against the builder's base, and by a census of your own that no form of the pop-up and no other
+page moved.
 
-G11, THE PROOFS BITE. For each of G1 to G9: would the lane's arms go red if the guarantee broke? Break each with a
+G11, THE PROOFS BITE. For each of G1 to G10: would the lane's arms go red if the guarantee broke? Break each with a
 plant of your own in a scratch worktree outside the tree (never committed) and say whether an arm reds. A guarantee
 the arms cannot see break is NOT PROVEN, however true it is today.
 

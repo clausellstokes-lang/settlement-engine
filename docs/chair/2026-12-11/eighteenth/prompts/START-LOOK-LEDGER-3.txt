@@ -1,0 +1,147 @@
+LOOK LEDGER 3: the start file (a builder of the eighteenth chair, on the look's own lane; Resources' plants; the kit's
+"?" and the kit's verb and tabs, which every twin and the frame wait on; then the stale sample towns, the failed
+card's colour, Resources' pages; written 20:25 UTC on 2026-12-11)
+
+You are LOOK LEDGER 3, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of LOOK LEDGER 2 on `lane/dossier-look-f2-2026-12-05`, the
+look's own lane (the expected tip is in your seating message; read it by name before anything and STOP if it differs).
+You are that lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
+
+WHERE THE LOOK STANDS. The owner ordered the dossier's new look for every tab before the release. A tab is rebuilt
+beside its live tab as a PROVING TWIN that nothing mounts, and is switched only when the chair orders it: you switch
+nothing. On your lane stand Economics' and Resources' twins and THE KIT every twin draws with
+(`src/components/organic/Devices.jsx`, `src/styles/organicDevices.css`). Your predecessor built THE PATTERN'S GUARD as
+one module (commit 85e24b99e0, which every family picks alone) and moved both guards onto it; the module found one
+read in each twin that the live tab never makes, and both are cured (6b3a25f9d, 2f0355028; the chair accepts the
+second by the same ruling as the first, E-51 point 1). It closed `LOOK LEDGER 2 BUILT 2f0355028` with Resources'
+plants owed and four units not started. The houses' twins and the frame are built on branches of their own by other
+seats; both wait on two things only this lane can build, because this lane owns the kit: units K1 and K2 below.
+
+WHAT YOU READ FIRST. (1) On your lane, the first section of `docs/chair/2026-12-04/fifteenth/dossier-look/STATE.md`,
+"# LOOK LEDGER 2", WHOLE: what each guard now holds, the plants' table for Economics, the two cures, the CLOSE and its
+RESUME PLAN. (2) On the chair's record, in `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-34 whole
+(the pattern's ten conditions); E-38 point 3 and E-39 point 4 (the kit's "?"); E-40 point 4 (the time of a guard);
+E-48 points 6 and 7 (the owner's rail, which draws his actions in the kit's verb); E-51 whole. (3) The two guards and
+the module, each whole; the kit's two files whole; the live "?" part, which you find.
+
+STEP 1, FIRST: THE RESUME PLAN'S STEP 1. `npm ci`; the module's own proof (12 of 12); the two guards by name; the
+signing tool (EQUAL, 202 and 202). Then RESOURCES' PLANTS, as the plan lists them, in a scratch worktree, each
+restored with its sha256 shown equal, the table written into STATE. A plant that stays green on an arm that should
+hold it is a finding for the chair at once, and you harden nothing on your own.
+
+UNIT K1, THE KIT'S "?" WORKS AS THE LIVE "?" WORKS (E-38 point 3 and E-39 point 4; read both whole). The live "?"
+beside a section's head is a real button: the keyboard reaches it; hover or focus shows its words; a press toggles
+them, since a phone has no hover; Escape and a press outside close them; and the words are its description, so a
+screen reader hears them open or closed. THE KIT'S "?" (`InfoPill` in `src/components/organic/Devices.jsx`) IS A
+PICTURE WITH A TIP SHOWN ON HOVER. Every twin draws the kit's.
+MEASURE FIRST, one table to the chair and into STATE: the live part's file and, for each behaviour, the lines that
+give it; every place the kit's pill is drawn (devices, twins, sample pages: a count of each); the tests that read its
+markup; where its opened words lie at 1440 and at 390 on a twin's page INSIDE THE APP'S FRAME as it is today, measured
+in a browser by the pictures seat's method in scratch
+(`docs/chair/2026-12-11/eighteenth/look-houses-pictures/tools/HOW.md` on
+`lane/dossier-look-houses-pictures-2026-12-11`; its picture 10 shows the fault), with the figures; and what would have
+to be true of the device for them to be read whole.
+THE BUILD, IN ONE COMMIT that changes the kit's own files (the device and its sheet), adds its arm file and touches
+NOTHING ELSE, so that a family's branch takes it by picking that one commit as it takes the pattern's module. Red
+first. THE ARMS, a plant for each: the keyboard reaches it; focus shows its words; hover shows them; a press toggles
+them; Escape closes them; a press outside closes them; the words are its description when closed and when open, under
+a stable name, never a per-render counter. NOTHING IS STORED. ITS DRAWING STAYS THE KIT'S: at rest the pill looks as
+the shown pages draw it. THE OPENED WORDS CAN BE READ WHOLE: at 1440 and at 390 they lie inside the window and under
+no other part of the page; an arm where a test can hold it, else a measure in a browser with its figures, said as a
+measure. The live part's file is not edited. THE SHA GOES TO THE CHAIR AT ONCE: the chair puts it on the record and
+each family's builder picks it.
+THE COMMIT AFTER IT mints again every sample page that carries a "?": their list in STATE, and the proof that nothing
+on them moved but the pill.
+
+UNIT K2, THE KIT'S VERB CAN CARRY AN ACTION AND ITS TABS A SELECTION. The frame's later units wait on both (the
+frame's STATE on `lane/dossier-look-frame-2026-12-11`, Step 0, row (7): U3 and U4; read that row and rows (1), (2) and
+(6)). TODAY the kit's `Verb` is an anchor with an address and nothing else, and `IndexTabs` draws anchors; the live
+bar's verbs are buttons that act, and the live strips select a tab and carry a launch tone and a crisis tone. SINCE
+THIS UNIT WAS DRAFTED TWO MORE THINGS WAIT ON IT: the owner's rail (E-48 point 6) draws his actions as the kit's verbs
+handed actions, one of them the main one, some of them locked before launch and saying so, each with a line of hint
+under it; and the bar's choice between the narrative and the raw simulation is a selection of two (E-51 point 3). Your
+table says what each of these needs of the two devices, and the frame's builder builds the rail from what you give:
+you build no rail and no bar.
+MEASURE FIRST, one table, nothing built. For each live verb of the bar and for each live strip: the element, its role
+and its name; what a press does; what the keyboard does on it (the arrow keys, Home and End, where focus goes); its
+states (selected, pressed, disabled, busy, the launch tone, the crisis tone and whatever the crisis tone DOES beyond a
+colour); and what each is handed, field by field (P1). For the kit's two devices: what each draws, every sample page
+that draws one, every test that reads its markup.
+THE FORM, RULED: A DEVICE HANDED AN ADDRESS DRAWS AN ANCHOR, AS TODAY; HANDED AN ACTION, IT DRAWS A BUTTON WITH THE
+SAME DRAWING. No sample page moves a byte: they hand addresses. The tabs, handed a selection and its handler, give a
+keyboard and a screen reader what the live strips give them: the same roles, names, states and keys, shown side by
+side in your table. WHAT THE MEASURE SHOWS THAT THIS FORM CANNOT CARRY is a STOP with the finding, before anything is
+built.
+THE BUILD: a commit a device, the kit's own files and its arm file only, red first, an arm for each behaviour of your
+table with its plant. Each sha to the chair at once: the frame's branch picks them.
+
+UNIT 2, THE LOOK'S STALE SAMPLE TOWNS (E-30 point 4, as E-34 point 6 corrects it; E-33 point 3). The reader's second
+finding: one stored record and two older players' sample pages still carry a line that players' pages stopped carrying
+at the join. No person's data; sample material in a public repository.
+STEP 0, A MEASURE, one table: where each stale thing lives and which tool writes it. THE CHAIR'S OWN READING, to be
+confirmed by you: the stored record is the players' state of `src/components/organic/samples/towns/city.ledger.json`
+(tool: `LOOK_LEDGER_TOWNS=1`, `tests/design/organicLedgerTowns.test.jsx`); the two pages,
+`look-economics-players-city` and `look-economics-players-thorp`, are typeset from the towns' frozen WORDS,
+`samples/towns/*.town.json` (tool: `LOOK_SAMPLE_TOWNS=1`, `tests/design/organicSampleTowns.test.jsx`), NOT from the
+ledger's records. For each of the two tools: every sample page that would move a byte if its record were taken again
+today, with the lines that move, old beside new.
+THE LEDGER'S RECORDS: (a) the tool's trim drops a field only when every tab the family mints from the towns, the live
+tab and its twin each, prints the same without it: today Economics and Resources (LOOK LEDGER 1 measured that the
+thorp's records lack what Resources reads); (b) the two towns are taken again through the tool. PROOFS: no page of a
+twin already minted moves a byte; the signing tool ends EQUAL; Resources' twin rendered from each frozen state prints
+what it prints from a fresh birth of the same seed, both towns, both states; each record stays under the tool's size
+bound AS WRITTEN (a record over it is a STOP with the figure, not a raised bound). (c) CONDITION 7's TEST, in the
+tool's own file, every run: each town's stored players' state equals, field by field for the fields it keeps, what the
+faces' projection hands a players' page today for a fresh birth of the same seed. Its plant: the reader's G6a, red.
+The tool's head comment says the new truth: a town that has moved for any reason reds this test, and the cure is to
+take the towns again.
+THE TOWNS' WORDS: taken again through their own tool ONLY IF your measure shows that nothing moves but the stale line
+on those two pages and on any page that prints that same line; the pages are minted again, not retired. If more would
+move, STOP with the list: the chair rules whether the earlier sample set is minted again whole.
+FOR THE OWNER, in STATE and in your message: each line that left a page, old beside new, in a person's words.
+
+UNIT 3, THE FAILED CARD'S COLOUR (E-33 point 2): the colour is declared ONCE as a named value in the ledger family's
+own sheet, and the twin hands the kit that name; an arm of Resources' guard reads the sheet's declaration and holds it
+equal to the live card's value; its plant. `src/design/tokens.js` is not edited.
+
+UNIT 4, RESOURCES' FOUR SAMPLE PAGES (step 3 of the close's RESUME PLAN), minted from the towns of unit 2, with the
+proof that no page already minted moves a byte; then your own two pictures (its step 4), looked at by you and not
+pushed, with what a person can see differ written into STATE.
+
+THE ORDER: step 1; unit K1; unit K2; unit 2; unit 3; unit 4. K1 and K2 come before the units your predecessor left
+because three other seats wait on them and nothing waits on the rest. A unit is not started that cannot be pushed
+whole; what is left goes into your close's RESUME PLAN.
+
+GUARANTEES OF EVERY UNIT, each said in STATE with its proof. (i) No live tab's file is edited and nothing is routed.
+(ii) No stored record of the product is re-taken, no census total re-recorded, no pin re-pinned:
+`docs/chair/2026-12-04/fifteenth/dossier-look/signing-red-set.mjs` ends EQUAL (202 and 202) before your first commit
+and after each; a NOT EQUAL is a STOP with the rows. The look's own frozen sample towns are the lane's fixtures and
+are taken again only as unit 2 orders. (iii) The owner's open choices are read from `DEVICE_CHOICES` and nowhere else;
+no default changes. (iv) Every new arm has a plant that reds it; an arm no plant reds is NAMED in STATE and in your
+message, and is not hardened by you. (v) The reds that stand at your base (STATE names them) stand at your tip: you
+cure none and add none.
+
+THREE LOOK LANES RUN AT ONE TIME. A file that more than one of them adds to (the samples' registry, a walker's row
+list, the mount walker's list, the mutation manifest) you APPEND to only, in a block of your own under a comment
+naming your lane; a shared file that must be changed otherwise is a STOP. THE KIT IS YOURS IN UNITS K1 AND K2 AND IN
+NO OTHER: there you edit the kit's own two files and add their arm files, and nothing else; in every other unit the
+kit's devices and the shared sheets are not edited.
+
+NOT YOURS, whatever you find: any switch; any live tab's file; the houses' tabs, their guards and their branch; the
+frame's branch and its section list; the swatchbook; a stored record of the product; a security finding's cure (a
+finding goes to the chair by message, and no pushed file says how a withheld thing could be seen).
+
+STATE is the look's own `STATE.md`, current at every push, in a new FIRST section "LOOK LEDGER 3" whose first line
+says `git rev-parse HEAD` at seating: each measure's table whole; each commit with its arm red at its base and green
+at its tip, its plants and its gates by name; the tool's verdict; FOR THE OWNER, old beside new in a person's words,
+what a person would meet differently (the "?" above all); FOR THE FAMILIES, the sha of each commit a family picks,
+with the one command that picks it; and at the close a RESUME PLAN a successor can start from alone. CLOSE: `LOOK
+LEDGER 3 BUILT <sha>` (saying which units) or `LOOK LEDGER 3 STOP <where>`.
+
+YOUR CONTEXT LINE: 360,000 by your own estimate. End each message to the chair with one line, `context, by my
+estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table: Resources' plants; K1's measure, then its
+sha at once; K2's measure, then each sha at once; unit 2's measure; a STOP at once; the close. Before each new unit
+and before your close, fetch the chair's record and read the chair's entries newer than your seating that name the
+look or your seat (COMMON point 12).
