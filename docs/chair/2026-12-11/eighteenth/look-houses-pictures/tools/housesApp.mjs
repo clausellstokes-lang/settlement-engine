@@ -47,7 +47,7 @@ export async function serveAll() {
   return out;
 }
 
-export const town = () => JSON.parse(readFileSync(join(S, 'town.json'), 'utf8'));
+export const town = () => JSON.parse(readFileSync(process.env.HP_TOWN || join(S, 'town.json'), 'utf8'));
 export const WIDTHS = { desk: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
 
 /**
