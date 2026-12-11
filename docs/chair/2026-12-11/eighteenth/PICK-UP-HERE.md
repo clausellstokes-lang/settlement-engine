@@ -48,6 +48,7 @@ pick-up file says.
 | LOOK MERGE 1 (builder) | `lane/dossier-look-f2-2026-12-05` | a4d91908b3 | `prompts/START-LOOK-MERGE-1.txt` | `LOOK MERGE 1 BUILT <sha>` or `LOOK MERGE 1 STOP <unit>` |
 | LOOK MERGE 2 (builder), successor of 1 | `lane/dossier-look-f2-2026-12-05` | 3c5330b5b8 | `prompts/START-LOOK-MERGE-2.txt` | `LOOK MERGE 2 BUILT <sha>` or `LOOK MERGE 2 STOP <where>` |
 | LOOK HOUSES 1 (builder) | `lane/dossier-look-houses-2026-12-11` (new, from `lane/dossier-look-f2-2026-12-05`) | ae084c194c | `prompts/START-LOOK-HOUSES-1.txt` | `LOOK HOUSES 1 BUILT <sha>` or `LOOK HOUSES 1 STOP <where>` |
+| LOOK HOUSES 2 (builder), successor of 1 | `lane/dossier-look-houses-2026-12-11` | aeee942f9f | `prompts/START-LOOK-HOUSES-2.txt` | `LOOK HOUSES 2 BUILT <sha>` or `LOOK HOUSES 2 STOP <where>` |
 | LOOK FACE CHECK 1 (reader) | `lane/dossier-look-face-check-2026-12-11` (new, from the houses' branch at its commit 2) | ee5e103f67 | `prompts/START-LOOK-FACE-CHECK-1.txt`, with the seating message's two newer words (E-24 point 6) | `LOOK FACE CHECK 1 READ <sha>` or `LOOK FACE CHECK 1 STOP <where>` |
 | LOOK LEDGER 1 (builder), successor of LOOK MERGE 2 | `lane/dossier-look-f2-2026-12-05` | ae084c194c | `prompts/START-LOOK-LEDGER-1.txt`, with the seating message's four additions (E-24 point 7) | `LOOK LEDGER 1 BUILT <sha>` or `LOOK LEDGER 1 STOP <where>` |
 
@@ -210,6 +211,15 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   sittings. `prompts/START-LOOK-HOUSES-2.txt` is on the record (the label, then Services' twin); LOOK HOUSES 2 TAKES
   THE NEXT FREE SLOT. SITE-PAGE SIGNIN 15 SEATED at 16:22:31 UTC on 2026-12-11, session_01FE9mEtH4g6pB5MW4CAQi6u, from
   b207fd3d44. ACTIVE NOW, FOUR: CREATE P, SIGNIN 15, LOOK FACE CHECK 1, LOOK LEDGER 1.
+- SITE-PAGE CREATE P CLOSED `BUILT 940cec16a` (E-26), idle with nothing unpushed, the lane's tip f9894f8f90: the
+  search's echo, its picture, and Available Services' insides on the sheet (a service's state by its word and weight
+  or strike, no gold ground). NO PICTURE OF THAT PANEL EXISTS YET: it is the next builder's first unit, owed to the
+  owner. Institutions' insides are measured, not built. ON THE RECORD FOR THE NEXT TWO FREE SLOTS, IN THIS ORDER:
+  `prompts/START-CREATE-SEARCH-CHECK-1.txt`, the independent reader of the owner's search, on a new branch
+  `lane/site-page-create-check-2026-12-11`; then `prompts/START-SITE-PAGE-CREATE-Q.txt`, the two pictures,
+  Institutions' insides, then section (f). LOOK HOUSES 2 SEATED at 16:31:20 UTC on 2026-12-11,
+  session_01FE9mEtsrScxqvn9vxjzFRp, from aeee942f9f: the label on a phone, then Services' twin. ACTIVE NOW, FOUR:
+  SIGNIN 15, LOOK FACE CHECK 1, LOOK LEDGER 1, LOOK HOUSES 2.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -266,6 +276,9 @@ pass by eye too.
 6. The sign-in lane's roads (its P7) change one call each in page files that other lanes rebuild (the Compendium's
    gate, the Library's panel, the Guide's tab) and a few lines in the store's shared slice; the seat lists every such
    line in its STATE for the joiner (E-24 points 4 and 5).
+7. On the Create lane, `src/components/InstitutionalGrid.jsx` holds a section of 120 lines that nothing mounts (E-26
+   point 4). No seat removes it there, because the prose-numerics baseline pins a line under it by its number; its
+   removal is the joiner's, with that baseline's own tool.
 
 ## The owner: what is with him now
 

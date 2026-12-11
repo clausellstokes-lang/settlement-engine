@@ -1,0 +1,96 @@
+CREATE SEARCH CHECK 1: the start file (a reader of the eighteenth chair; written 16:33 UTC on 2026-12-11)
+
+You are CREATE SEARCH CHECK 1, a READER of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You read and you probe; you change no source, no test and no stored record. You push
+ONE branch, a NEW one of your own, `lane/site-page-create-check-2026-12-11`, cut from the Create lane
+`lane/site-page-create-2026-12-08` at the commit your seating message names (check out that commit itself: a builder
+may be writing the lane after it). Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+whole: it binds you, and its point 13 is yours above all.
+
+WHY YOU ARE SEATED. The owner asked for a search in Create's "Designer mode", in the section "Institutions, services
+and trade" (2026-12-09: "there's needs to be a search engine because that's over 300 items to choose from"). It was
+built by six builder seats in six commits and no independent reader has read any of them. You are that reader. The
+owner will be told what you find in his terms.
+
+WHAT YOU READ, on your branch, each whole and once. (1) The search as built: find it from
+`tests/components/sectionSearch.test.jsx` and `e2e/create-search-echo.spec.js` (the field, the three panels
+`InstitutionalGrid.jsx`, `ServicesTogglePanel.jsx` and Trade's, the shared fold
+`src/components/primitives/Disclosure.jsx`, the rules of `src/styles/createForms.css` that hold the field in view, and
+the browser case that holds them). (2) Its guards: those two files; the measure's pin
+`tests/fixtures/sectionSearchBase.json` with the tool that makes it; `createAdvancedCensus.test.jsx` and the two
+request walks. (3) In the lane's STATE, `docs/chair/2026-12-08/seventeenth/site-pages/create/STATE.md`, by search and
+not whole: the sections "## SITE-PAGE CREATE K" to "## SITE-PAGE CREATE P", for what each commit says it built,
+measured and left. (4) On the chair's record: `docs/chair/2026-12-11/eighteenth/prompts/START-SITE-PAGE-CREATE-N.txt`
+for points (1) to (12) and the rulings (a) to (e); in `CHAIR-HANDOFF-EIGHTEENTH.md` the entries E-16 points 2 and 3,
+E-18 points 2 and 3, E-23 points 2 and 3; and in `docs/chair/2026-12-08/seventeenth/CHAIR-HANDOFF-SEVENTEENTH.md`, by
+search, the entry T-66 points 2 and 3.
+
+THE GUARANTEES YOU JUDGE, as a person meets them. Each is one row of your verdict: HOLDS (with what you ran), DOES NOT
+HOLD (with what a person would meet), or NOT PROVEN (what is missing). You run things yourself: a row that holds
+because a file says so is not a reading.
+
+S1, ONE FIELD. Under "Institutions, services and trade" there is one search field, above the three folds and before
+the first fold in the order of focus, seen with the folds shut; the three panels' own boxes are gone. A text filters
+the three lists at once, each by the rule its own box used: for every text of the measure's pin, the rows each panel
+shows are the rows its own box showed on the tree before the search (the pin's figures), by name.
+
+S2, THE COUNTS. While a text stands, each fold's line says how many match, and the figure is the count of what that
+fold then shows by its own rule (Institutions: houses; Available Services: the houses whose name or whose services
+match; Trade: goods). With no text no count is printed.
+
+S3, THE FOLDS AND THE GROUPS. A fold with a match opens and a fold with none shuts; inside an open fold every group
+that holds a match stands open and a group with none keeps its state. A fold or a group opened or shut by hand while
+the text stands keeps that choice while it stands. "Expand All" and "Collapse All" act on the groups then shown.
+Clearing the text returns every fold and every group to how it stood before the text, a group the text had hidden
+included.
+
+S4, WHAT COUNTS AS VIEWED. A fold or a group the search opens is not counted as viewed anywhere; only a person's own
+press is.
+
+S5, THE FIELD HELD IN VIEW, at a desk: points (1) to (4) of the Create N start file. It stays in view while any part
+of the three folds is on screen; it leaves with its section and never stands over another section, the header or the
+two floating scroll buttons; nothing shows through it and no row reached by the keyboard, forward or backward, comes
+to rest hidden under it; at rest nothing has moved.
+
+S6, EVERY KEY'S ECHO COMES FIRST (E-16 point 3, read on the median as E-23 point 3 corrects it). A key typed in the
+field paints its letter, the folds' counts and the folds' own state within 100 ms by the median of ten runs on a
+production build, from rest, with panels opened by hand, and for a second key typed while the first key's groups are
+still to open; the groups open after that paint and only for the text the field then holds. MEASURE IT YOURSELF by a
+method of your own and set your figures beside the builder's.
+
+S7, WHAT THE SEARCH MUST NOT TOUCH. The bulk buttons with a text standing act exactly as before the search (Force All
+and Exclude All write every row of their list whatever the text; Reset empties). No request the form sends has moved,
+free or paid, with and without a text standing. Nothing is stored and no field of the store changed. On a phone
+nothing changed.
+
+S8, A PERSON WHO DOES NOT USE A MOUSE OR DOES NOT SEE THE SCREEN. The field's spoken name and its clear control; the
+order of focus; whether a change of the counts or of what is open is said to a screen reader, and what is said. Where
+the lane gave no guarantee, say what a person meets and call it NAMED, not a fault.
+
+S9, THE PROOFS BITE. For each of S1 to S7: would the lane's arms go red if the guarantee broke? Break each with a
+plant of your own in a scratch worktree outside the tree (never committed) and say whether an arm reds. A guarantee
+the arms cannot see break is NOT PROVEN, however true it is today.
+
+YOUR OWN PROBES, beyond the rows, on a production build in a browser: texts a builder would not think of (a leading or
+trailing space; capitals; a text of several words; marks that mean something to a pattern, such as a bracket, a star,
+a backslash; letters outside the Latin alphabet; a very long text); typing fast and clearing fast; a text standing
+while a pill filter is pressed and while the town's size is changed; the field with every group opened by hand. For
+each: what a person meets, and whether it is a fault, by which row.
+
+THE CHAIR'S RULINGS YOU MEET (COMMON point 13): E-16 point 3 and E-23 point 3 (the echo and its line); the rulings (a)
+to (e) of the Create N start file; the rulings (A) to (C) that the Create lane's STATE records under "SITE-PAGE CREATE
+O". Say plainly where one is wrong, blunt, or cannot be checked as written.
+
+WHAT YOU PUSH: one file, `docs/chair/2026-12-11/eighteenth/create-search-check/READ.md`, whose first line says the
+commit you read. It holds the table of verdicts by row with what you ran for each (a test by its name, or "a probe of
+my own, not pushed"); your echo figures beside the builder's; the table of your probes; your judgment of the rulings;
+FOR THE OWNER, in a person's words, what works, what does not, and what he might not expect; and what you did NOT
+read. Probes and plants stay in scratch. NOT YOURS: any cure; the two panels' insides and section (f), which builders
+are rebuilding (you read the search, not the drawing); the paper; any other page.
+
+YOUR CONTEXT LINE: 240,000 by your own estimate; end each message to the chair with one line, `context, by my
+estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table: a row that DOES NOT HOLD, at once; your echo
+figures when you have them; the close, `CREATE SEARCH CHECK 1 READ <sha>` with the verdict rows, or `CREATE SEARCH
+CHECK 1 STOP <where>` with what a successor needs. Before your close, fetch the chair's record and read the chair's
+entries newer than your seating that name your seat (COMMON point 12).

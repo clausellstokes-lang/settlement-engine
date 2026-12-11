@@ -1234,3 +1234,46 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 8. OWED TO THE OWNER FROM THE HOUSES, for a pictures seat when a slot is cheap, one seat for Institutions and
     Services together: each twin mounted with the voices beside its live tab for the same town, both audiences, desk
     and phone. Until then he has the chair's three panes of the minted pages (point 3), sent with this entry.
+- **E-26 CREATE P CLOSED WITH AVAILABLE SERVICES' INSIDES BUILT; THE SEARCH'S READER AND CREATE Q BRIEFED; LOOK HOUSES
+  2 SEATED (written 16:34 UTC on 2026-12-11).**
+  - 1. THE LANES, counted after each event of this entry. CLOSED: SITE-PAGE CREATE P. SEATED: LOOK HOUSES 2. FOUR ARE
+    ACTIVE: SITE-PAGE SIGNIN 15, LOOK FACE CHECK 1, LOOK LEDGER 1, LOOK HOUSES 2. The Create lane has NO WRITER. Three
+    of the four are the look's; the next two free slots are Create's (point 5).
+  - 2. SITE-PAGE CREATE P CLOSED, `SITE-PAGE CREATE P BUILT 940cec16a` (units 1, 2 and (e2); its word read at 16:30
+    UTC; the session read idle with nothing unpushed, its turn ended at 16:26 UTC; the lane's tip read by name at
+    16:30 UTC, f9894f8f90082dff0329dbf4306afc465ad5854a). (e2), AVAILABLE SERVICES' INSIDES ON THE SHEET, as reported
+    and as its STATE writes it: each service a row over a hairline and each house's head a line under a hairline, in
+    the classes Trade's goods already use; a service's state told by its word and by weight or strike (forced: heavy,
+    with its word; excluded: struck through, with its word; allowed: plain), where a gold ground and a gold stripe
+    told it before; every text at 14 px; no word moved; no new pressed state announced. The frame's arm took the panel
+    into its list and two new arms hold it: 4 red at the base, 25 of 25 at the tip; three plants red, the file's sha
+    equal after. Both request walks green with the census unedited: no request moved, free or paid. ONE GATE CAUGHT A
+    FAULT BEFORE THE PUSH: a ceiling on shadows read 60 against 59, from a redundant key in the new head's style; the
+    key was dropped, with no change a person can see, and the unpushed commit amended. The base's own reds stand
+    unchanged.
+  - 3. NO PICTURE OF (e2) EXISTS and its change is one a visitor sees: it is the owner's to strike and he has not seen
+    it. It is the first unit of the lane's next builder, pushed alone (point 5). Its lines for him are in the lane's
+    STATE under "FOR THE OWNER (e2)".
+  - 4. (e3), INSTITUTIONS' INSIDES, MEASURED AND NOT BUILT, at the seat's context line: the grid's file is 571 lines,
+    of which 120 are a section that nothing mounts; 50 colour literals, 41 inline styles; it would take each house's
+    card to Available Services' rows, five state words in place of four coloured stripes and grounds, and each
+    category's head to Available Services' head; 13 test files and both census walks read it. ITS BINDING PIN: the
+    prose-numerics baseline holds one line of that file by its number, so the card above it is redrawn line for line.
+    RULED for the next builder: NO BASELINE ROW IS RE-MADE BY A SEAT (an exact pin that must be re-pinned is the
+    owner's signing); if the line cannot stay, it stops with the lines old beside new. THE DEAD SECTION IS NOT REMOVED
+    on this lane, because its removal moves every line under it: it is named for the joiner.
+  - 5. TWO BRIEFS ARE ON THE RECORD WITH THIS ENTRY, for the next two free slots, in this order.
+    `prompts/START-CREATE-SEARCH-CHECK-1.txt`: A READER FOR THE OWNER'S SEARCH, the independent read that T-66 said no
+    commit of the search has had, on a new branch `lane/site-page-create-check-2026-12-11` cut from the Create lane's
+    tip; nine rows as a person meets them (one field; the counts; the folds and the groups; what counts as viewed; the
+    field held in view; every key's echo, measured again by its own method; what the search must not touch; a person
+    without a mouse or without sight; whether the proofs bite), its own probes with texts a builder would not think
+    of, and its judgment of the chair's rulings. `prompts/START-SITE-PAGE-CREATE-Q.txt`: the lane's next builder: the
+    two pictures of (e2), pushed alone; then (e3) in one commit with its picture; then section (f) only if its context
+    carries it whole. THE READER FIRST: it is short, it reads a fixed commit, and what it finds can go into the
+    builder's seating.
+  - 6. LOOK HOUSES 2 SEATED at 16:31:20 UTC, session_01FE9mEtsrScxqvn9vxjzFRp, on
+    `lane/dossier-look-houses-2026-12-11` from aeee942f9f (the tip read by name at 16:30 UTC; its predecessor read
+    idle with nothing unpushed), with `prompts/START-LOOK-HOUSES-2.txt` whole in its seating message.
+  - 7. THE SEATS' ESTIMATES AGAINST THE HARNESS, two more closes: the houses' seat 285,000 against 404,788; the Create
+    seat 210,000 against 314,846. Both at about seven tenths, as E-24 point 10 read.

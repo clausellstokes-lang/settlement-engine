@@ -1,0 +1,67 @@
+SITE-PAGE CREATE Q: the start file (a builder seat of the eighteenth chair; written 16:33 UTC on 2026-12-11)
+
+You are SITE-PAGE CREATE Q, a builder seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of SITE-PAGE CREATE P on `lane/site-page-create-2026-12-08`
+(the expected tip is in your seating message; read it by name before anything and STOP if it differs). You are the
+lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record whole: it binds
+you.
+
+WHERE THE LANE STANDS. Create's Advanced form at a desk (the owner's name for it on the form: "Designer mode") is
+being built onto the one sheet, a section a commit. THE OWNER'S SEARCH IS BUILT WHOLE (the field, the folds, the field
+held in view, the groups opening on a match, every key's echo first) and its picture is with the owner. OF THE THREE
+PANELS' INSIDES, Trade's and Available Services' are on the sheet; INSTITUTIONS' IS NOT, and it is measured: your
+predecessor's table is in STATE. After it comes section (f).
+
+WHAT YOU READ. (1) On your lane, `docs/chair/2026-12-08/seventeenth/site-pages/create/STATE.md` from "## SITE-PAGE
+CREATE P" to the file's end, WHOLE: what was built, the measure of Institutions, the reader's table, the setup and the
+RESUME PLAN, whose points 2 and 3 are YOUR WORK. By search, where that plan points: "SITE-PAGE CREATE I" for its
+RESUME PLAN point 2 (section (f)), and the section that built Trade's insides, the pattern of a panel on the sheet.
+(2) On the chair's record, under `docs/chair/2026-12-11/eighteenth/`: `prompts/START-SITE-PAGE-CREATE-P.txt` for its
+unit 3 (the two panels' insides) and its paragraph WHAT STANDS THROUGHOUT, which bind you word for word; in
+`CHAIR-HANDOFF-EIGHTEENTH.md` the entries E-16 point 3, E-23 points 2 and 3, and E-26. (3) Each product file whole
+before you change it, and every test that reads it (a search).
+
+UNIT 1, TWO PICTURES OF AVAILABLE SERVICES' INSIDES, owed to the owner, pushed ALONE in a commit of their own before
+anything is built, the sha to the chair at once. "Available Services" opened in Designer mode at 1440 by 900, one
+house opened, one of its services forced and one excluded: the lane before that panel was rebuilt (3cad534f8) beside
+the lane's tip. Each LOOKED AT by you first, with a README in a person's words that says which tree each pane is of
+and what is not in that tree. A stand-in member, no real account. No side of a picture over 8,000 pixels.
+
+UNIT 2, INSTITUTIONS' INSIDES ON THE SHEET, one commit, red first: as the RESUME PLAN's point 2 writes it, with
+Available Services' panel as its pattern. Each house's card becomes a row over a hairline; its state is told by its
+word and by weight or strike, never by a coloured stripe or ground; each category's head is the line Available
+Services' houses have; every word, title, role and key of today kept; no new pressed state announced. THE GUARANTEE:
+nothing a person can do in this panel changes (press, keyboard, the bulk buttons, the pills, the search's opening of
+groups and its echo: their arms stay green and unedited); no request the form sends moves, free or paid (both walks);
+the census is unedited; no text under 14 px, no card, band, corner or shadow inside the fold (the frame's arm, with
+'Institutions' added to its list, red first). THE PIN THAT MUST NOT MOVE: the prose-numerics baseline holds one row of
+this file by its line (your predecessor's table names it). The card is redrawn so that the line stays where it is. NO
+BASELINE ROW IS RE-MADE BY YOU: an exact pin that must be re-pinned is the owner's signing (COMMON point 8). If the
+line cannot stay, STOP with the lines old beside new. THE DEAD SECTION your predecessor measured in this file (120
+lines that nothing mounts) is NOT removed by you: its removal moves every line under it; name it in STATE for the
+joiner. A plant for each arm, each red, the file's sha equal after. THEN ITS PICTURE, pushed alone: "Institutions"
+opened at 1440 by 900 with one category open, one house forced, one excluded and one required, the lane before your
+commit beside your tip, LOOKED AT, with its README.
+
+UNIT 3, SECTION (f), as SITE-PAGE CREATE I's RESUME PLAN point 2 writes it, ONLY IF YOUR CONTEXT CARRIES IT WHOLE;
+otherwise close before it and leave it whole in your RESUME PLAN.
+
+WHAT STANDS FROM THE EARLIER FILES, in short, so that nothing is missed: a step a commit and a push; no word a visitor
+reads changed or added (a word that would have to change is a STOP, old beside new); no census row re-made except by
+the census's own tool for a row your own change moves, old beside new, and any other moved row is a STOP; no golden,
+snapshot, stored figure or ceiling re-taken (a ceiling you come under is lowered only through its own door); the
+shared fold's file and the shared Button are not edited; on a phone nothing changes; nothing stored.
+
+STATE current at every push, in a new section "## SITE-PAGE CREATE Q" whose first line says `git rev-parse HEAD` at
+seating: each unit with its arm (red at its base, green at its tip), its plants, its walks and its gates by name; the
+reader's table (every test whose text you edited, old beside new, with its guarantee before and after); FOR THE OWNER,
+a line a person can read for each thing a visitor sees change, old beside new, each his to strike; FOR THE JOINER, the
+dead section and any line of a shared file. CLOSE: `SITE-PAGE CREATE Q BUILT <sha>` (saying which units) or `SITE-PAGE
+CREATE STOP (Q, <where>)` with a RESUME PLAN a successor can start from alone.
+
+YOUR CONTEXT LINE: 240,000 by your own estimate; a unit is not started that cannot be pushed whole. End each message
+to the chair with one line, `context, by my estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table:
+unit 1's sha at once; unit 2's sha with its arms, plants and walks; its picture's sha at once; the close. A STOP at
+once. Before each new unit and before your close, fetch the chair's record and read the chair's entries newer than
+your seating that name your seat (COMMON point 12).
