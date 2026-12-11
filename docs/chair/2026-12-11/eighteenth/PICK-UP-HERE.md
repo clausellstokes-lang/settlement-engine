@@ -468,6 +468,14 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   the owner's hands; the exports have been read by no one. BRIEFED, NOT SEATED: `prompts/START-DOORS-26.txt`,
   `prompts/START-SITE-DEFECTS-J.txt` (the Surveyor's tab in form B), `prompts/START-LOOK-LEDGER-3.txt`; AMENDED:
   `prompts/START-SITE-PAGE-SIGNIN-17.txt` (the short pages' lines) and its reader's.
+- THE RAIL IS RULED FROM ITS FIRST PICTURES (E-52). LOOK FRAME 2 pushed six sample pages (a9b3a709d0) and four
+  pictures (0d506d1f1e); the chair looked at every pane and they went to the owner at 20:31 UTC on 2026-12-11 with the
+  ruling, no question. RULED: the actions stand directly under the list (the chair withdraws its own foot form); the
+  label "Actions" in the form of "Jump to"; no filled box and no "Show more" in the rail; the main verb keeps its hint
+  and a verb that costs says its cost; a tab with no list heads its rail "Actions"; shut, the slip names the section
+  in view; on a phone one docked row with one control that says "Actions". The sample is amended in that form before
+  the rail's part is built. LOOK HOUSES 4 built its unit A (31ba4c6a52): no stray text in a run of names, armed;
+  Services' guard is to carry a stopped and a short service by hand.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -591,8 +599,9 @@ pass by eye too.
    on 2026-12-11: every row of the list he was sent on 2026-12-09 and the eleven its reader added. Nothing of them is
    built until DOORS 26 is seated; a strike of his undoes a row. HIS HANDS: the Terms' sentence on the living world (a
    lawyer's reading, on the one checklist). A promise of a date for the Realm stays his to write.
-5. HIS WORD AWAITED ON THE DOSSIER'S LOOK: T-67 point 4. The lane's pictures go to him old beside new before any sweep
-   is built.
+5. THE DOSSIER'S LOOK IS THE CHAIR'S TO JUDGE SINCE E-49, and every picture of it still goes to him old beside new
+   (T-67 point 4 is history). The look's device choices were set by an earlier chair on 2026-12-05 on his deferral of
+   that day and stand (E-52 point 5).
 6. NEVER ASKED AGAIN: the Kickstarter line; the mail; the maker's player view. NEVER PITCHED AGAIN: the tan paper. THE
    MAP stays tabled. His standing words: T-68 point 4.
 7. SENT TO HIM TODAY FOR HIS VETO, each old beside new with its wave and its tree (nothing is built on a strike he has
@@ -606,10 +615,11 @@ pass by eye too.
    beside built, and the consequence named in E-47 point 2. SENT at about 19:35 and 19:47 UTC: the chair's answers to
    his words of the evening (E-48 points 1, 6 and 7), with what it read in the code of today's "Actions" panel. SENT
    at 20:22 UTC: Available Services before and as built (SITE-PAGE CREATE Q, 4304dadc00), accepted by the chair, with
-   what is lost named (E-51 point 4). OWED TO HIM NEXT: the doors' cures old beside new in pictures at DOORS 26's
-   close; the rail's sample pages and pictures, open both ways and shut both ways (LOOK FRAME 2, B1), then the
-   read-only bar's (B2); the bulk buttons' three wordings old beside new when they are built (SITE-PAGE CREATE Q);
-   Economics and Resources in the app (LOOK LEDGER PICTURES 1).
+   what is lost named (E-51 point 4). SENT at 20:31 UTC: the rail's four pictures with the chair's ruling on them
+   (E-52 point 2). OWED TO HIM NEXT: the doors' cures old beside new in pictures at DOORS 26's close; the rail's
+   sample again in the ruled form; the read-only bar's pictures (LOOK FRAME 2, B2); the bulk buttons' three wordings
+   old beside new when they are built (SITE-PAGE CREATE Q); Economics and Resources in the app (LOOK LEDGER PICTURES
+   1).
 
 ## What stays the owner's alone
 

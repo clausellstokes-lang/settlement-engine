@@ -2791,3 +2791,58 @@ The pick-up file beside this one is kept current; this file is the record of rul
     successor at once (the houses' and the frame's are not left without a writer while their chain is the longest).
   - 8. START FILES STILL OWED: LOOK HOUSES 5 and LOOK FRAME 3, each from its predecessor's close; the engine lane's
     reader, after ENGINE-CURE 17; the reading of the exports (point 5 (f)); then T-68's table from its sixth place on.
+
+- **E-52 THE RAIL IS RULED FROM ITS FIRST PICTURES; THE HOUSES' RUN IS ARMED (written 20:31 UTC on 2026-12-11).**
+  - 1. LOOK FRAME 2 PUSHED THE RAIL'S SIX SAMPLE PAGES (a9b3a709d0) AND FOUR PICTURES (0d506d1f1e; its message of
+    20:24 UTC). The chair looked at each pane, and rendered the thorp's page and the draft's page in a browser of its
+    own at 1440 by 900, since no picture shows them. ITS MEASURES ARE ACCEPTED: shut, the sheet's column grows from
+    896 to 1,104 at 1440 and the longest line of prose stays the page's own 107 characters; at a window 600 high the
+    form under the list shows the list and four of six verbs; the "?" at the left edge is covered and cut by nothing,
+    open or shut; the "?" at the right edge is cut by the window (the kit's fault, unit K1 of the look's own lane).
+    THE PICTURES AND THIS RULING WENT TO THE OWNER at 20:31 UTC, with no question.
+  - 2. THE RAIL IS RULED, by the chair's judgement (E-49 point 1).
+    - (a) THE ACTIONS STAND DIRECTLY UNDER THE LIST (the sample's page (i)). THE CHAIR WITHDRAWS ITS OWN REFINEMENT of
+      E-48 point 6 (d), the actions at the rail's foot: drawn, it puts every verb under the fold at arrival, and on a
+      tab that prints no list (the thorp, and most tabs) it leaves the column empty between one control and the verbs.
+      Under the list is also what the owner asked for in his own words. THE HEIGHT: pinned, the rail never runs past
+      the window; where the list and the actions do not both fit, the list scrolls inside itself and the actions stay
+      whole.
+    - (b) THE LABEL "Actions" takes the form of the rail's other label, "Jump to". It never takes the rubric's colour,
+      which on this page is a status word's.
+    - (c) NO FILLED BOX IN THE RAIL. A verb that waits for launch is drawn as its siblings and says "Available at
+      launch" after it, in words, small, in the launch hue. The main verb is the heaviest thing in the rail.
+    - (d) NO "Show more" IN THE RAIL: every verb is one line and all are shown. The live panel's cap of five belonged
+      to rows with boxes and hints.
+    - (e) THE HINTS. The main verb keeps its hint under it in the rail's small type. A verb that costs credits says
+      the cost beside it, in the words its hint uses today. Every verb's hint stays its description for a screen
+      reader and shows on hover and on keyboard focus.
+    - (f) A TAB THAT PRINTS NO LIST: the rail's head line reads "Actions" and "Hide", and no second label is printed.
+    - (g) SHUT, THE SLIP CARRIES THE SECTION IN VIEW AND "Show" (the sample's page (iv)); on a tab with no list,
+      "Actions" and "Show". The chair had recommended the plain slip before it saw them: drawn, its "Jump to" and
+      "Show" run together as one phrase.
+    - (h) THE CONTROL is accepted as a native disclosure in the sample (the house lint refuses a raw button and the
+      kit's verb cannot yet act). In the part it is the kit's verb handed an action (unit K2), its state said to a
+      screen reader.
+    - (i) ON A PHONE, ONE DOCKED ROW: the list's select at the left, wide enough to print a place's name whole
+      wherever the row allows; ONE control at the right that says "Actions" in a word and opens every verb, the main
+      one first in its heavier drawing. No verb stands in the row itself, and the three dots are not used.
+    - (j) WHAT THE PART MUST CHANGE IN THE LIST'S COMPONENT is accepted as the frame's STATE names it: the rail pins,
+      not the list; a slot for the actions; the read after mount.
+    - (k) THE SAMPLE IS AMENDED BEFORE THE RAIL'S PART IS BUILT: pages (i), (v) and (vi) minted again in the ruled
+      form, pages (ii) and (iii) retired; pictures again, old beside new: (i) at arrival at 1440 by 900 and at 1366 by
+      768, the thorp, the draft, the shut slip, the phone's row at rest and opened. By LOOK FRAME 2 after its unit B2
+      if its line allows, else by its successor first.
+  - 3. NAMED, from the chair's own look at the thorp's page: a space stands before a comma after a linked name (the
+    first house's connection line). The frame's pages draw Institutions as the look's older sample pages do. WHETHER
+    INSTITUTIONS' TWIN PRINTS THE SAME is one line for the houses' builder on its own thorp at its next push; if it
+    does, it is cured there with the live tab's own characters as the measure.
+  - 4. LOOK HOUSES 4: UNIT A BUILT, 31ba4c6a52 (its message of 20:24 UTC; the guard alone). THE ARM: no text but
+    spaces is a direct child of a run of names, read on every page of the pattern's table and with the owner in edit
+    mode; green at its commit, so the twin has no such fault. Plants: the start file's plant red; a space that does
+    not break red by this arm alone; a service's trailing mark moved out of its wrapper GREEN AND NAMED, because no
+    fixture town carries a stopped or a short service. RULED: Services' guard, now in building, carries among its
+    hand-built cases a service that is stopped and one that is short, so that the mark's place is held and that plant
+    reds; if the guard is pushed before the seat reads this, it is its next commit.
+  - 5. THE COUNT stands at four: LOOK FRAME 2, SITE-PAGE CREATE Q, LOOK HOUSES 4, SERVER-VEIL 16. THE OWNER'S OPEN
+    CHOICES OF THE LOOK'S DEVICES ARE NOT OPEN: an earlier chair set them on 2026-12-05 on his deferral of that day
+    (`src/design/organic/deviceChoices.js`), each still his to strike; this chair changes none.
