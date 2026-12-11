@@ -12,7 +12,7 @@ import { AVAILABLE_AT_LAUNCH } from '../../../primitives/AvailableAtLaunchPill.j
  * samples/look/LookRail.jsx: THE FRAME'S SAMPLE PAGES (LOOK FRAME 2 drew them on E-48 points 6 and 7; LOOK FRAME 3 amended
  * them to what is ruled: E-52 point 2, E-54 points 1 and 2, the eighteenth chair, 2026-12-11). A SAMPLE: nothing live
  * imports it (organicFixtureLeak), no live part is edited, nothing is stored. Every word is a live part's or a shown
- * page's, but the ribbon's three spoken names, which are the chair's (E-54 point 2 (d)):
+ * page's, but the shut control's three spoken names, which are the chair's (E-54 point 2 (d)):
  *  - THE RAIL OPEN (a desk, 60rem and wider): ONE column on the left, pinned under the site's header, never running past
  *    the window: a head line ("Jump to" and at its right the control "Hide"; on a tab with no list "Actions" and "Hide");
  *    the section list as the F3 pages draw it, which scrolls inside itself where the list and the actions do not both fit;
@@ -20,9 +20,10 @@ import { AVAILABLE_AT_LAUNCH } from '../../../primitives/AvailableAtLaunchPill.j
  *    line each and no box: the main one the heaviest thing in the rail with its hint under it; a verb that costs
  *    credits with its cost beside it; a verb that waits for launch with "Available at launch" in words; every other
  *    hint the verb's description, shown on hover and on keyboard focus. Nothing of the frame stands on the right.
- *  - THE RAIL SHUT (the owner's ribbon, E-54 point 2): nothing is left of it but one drawn bookmark ribbon hung in the
- *    sheet's own left margin, pinned as the rail is pinned. It is the same control (the head line is a native
- *    disclosure, announced open or shut): its name is spoken and never drawn. The sheet takes the rail's width.
+ *  - THE RAIL SHUT (E-54 point 2 as the chair amended it at 21:12 UTC): nothing is left of it but the owner's ribbon,
+ *    which the chair draws (E-57); until then a placeholder of no drawn form stands where the rail's head stood, pinned
+ *    as the rail is pinned. It is the same control (the head line is a native disclosure, announced open or shut): its
+ *    name is spoken and never drawn. The sheet takes the rail's width.
  *  - NARROWER THAN 60rem: one docked row, "Jump to" at its left as the F3 pages draw it, the actions at its right. Nothing
  *    is shut there, so there is no ribbon.
  *  - THE BAR ON THE OWNER'S FACE says which town it is: the seal, the name (the rename: the live bar's own control,
@@ -71,20 +72,12 @@ export const SHOW_SECTIONS = 'Show sections';
 export const WAY_BACK = '‹ Library';
 
 /**
- * THE RIBBON (E-54 point 2 (b), drawn by the chair, START-LOOK-FRAME-3): two paths in a box 20 by 58. The band in the
- * look's accent (`--_rubric`, the token that underlines the selected tab), the fold over it in the look's ink
- * (`--_ink`) at four tenths; both inks are set in look-rail.css. No literal colour, gradient, shadow or outline.
+ * THE SHUT RAIL'S CONTROL, A PLACEHOLDER OF NO DRAWN FORM (the chair, 21:12 UTC on 2026-12-11: the owner struck the
+ * hanging ribbon; the new one lies horizontal, thinner and in full detail, and its drawing, its place, its box and its
+ * guarantee come from the chair as E-57; nothing of it is invented here). Until then the shut control draws nothing at
+ * all: no word, no box, no ground, no tip; it is the same control, its name spoken, its pressable area turned to 44 by
+ * 24 px (look-rail.css).
  */
-export const RIBBON_BAND = 'M4 0 C6.93 9.33 6.93 18.67 4 28 C1.07 37.33 1.07 46.67 4 56 L10 49 L16 56 C13.07 46.67 13.07 37.33 16 28 C18.93 18.67 18.93 9.33 16 0 Z';
-export const RIBBON_FOLD = 'M4 0 H16 L16.95 4 H4.95 Z';
-function Ribbon() {
-  return (
-    <svg className="lk-ribbon" width="20" height="58" viewBox="0 0 20 58" aria-hidden="true" focusable="false">
-      <path className="lk-ribbon__band" d={RIBBON_BAND} />
-      <path className="lk-ribbon__fold" d={RIBBON_FOLD} />
-    </svg>
-  );
-}
 
 /**
  * One action in the rail: one line and no box. The verb is drawn as the kit's verb draws it (its classes); it is written
@@ -135,7 +128,8 @@ function List({ heads, name }) {
 
 /**
  * THE RAIL (a desk): the head line (the one control), then the body (the list, one hairline, the actions). Open, the
- * control reads "Hide"; shut, it is the ribbon and its spoken name, and the body is not shown (look-rail.css).
+ * control reads "Hide"; shut, it draws nothing until the chair's ribbon comes and says its spoken name, and the body is
+ * not shown (look-rail.css).
  */
 function Rail({ heads, name, actions, shut, visitor }) {
   const listed = heads.length >= LIST_MIN;
@@ -147,7 +141,6 @@ function Rail({ heads, name, actions, shut, visitor }) {
           <span className="lk-rail__label" aria-hidden="true">{listed ? JUMP_LABEL : ACTIONS_TITLE}</span>
           <span className="lk-rail__hide">{HIDE}</span>
           <span className="lk-rail__spoken">{spoken}</span>
-          <Ribbon />
         </summary>
       </details>
       <div className="lk-rail__body">
@@ -295,7 +288,7 @@ export function RailNote({ townId, name, tab, columnHtml, shut, face = 'owner' }
     : `no list (this tab prints fewer than four heads): the head line reads “Actions” and “Hide”, then ${draft ? 'the draft’s verbs' : 'every action the panel offers today'}`;
   const state = !shut
     ? 'The rail is open, as on every arrival; “Hide” shuts it. Pinned, it never runs past the window: where the list and the actions do not both fit, the list scrolls inside itself and the actions stay whole.'
-    : 'The rail is shut: nothing is left of it but your ribbon, hung in the sheet’s left margin and pinned as the rail is pinned; it is the same control, its name spoken and never drawn. The sheet takes the rail’s width.';
+    : 'The rail is shut. Your ribbon, horizontal and thinner, is the chair’s to draw and is not on this page yet: in its place stands the same control with nothing drawn, its name spoken and never drawn. The sheet takes the rail’s width.';
   return (
     <SampleNote title={`The frame · ${draft ? 'the rail on the wizard’s draft' : 'the owner’s rail'} · ${shut ? 'shut' : 'open'} · ${tab} · ${name} (${townId}) · a sample, unrouted`}>
       <p>{`One rail on the left at desk width: ${what}. No box: the main action is the heaviest thing in the rail${draft ? '' : ', with its hint under it; a verb that costs credits says its cost beside it; Export says “Available at launch” in words; every other hint shows on hover and on keyboard focus'}. ${state} Narrower than 60rem the rail is one docked row. ${draft ? 'The bar keeps the toolbar’s “Back”, the name and its line.' : 'The bar says which town this is; of your verbs only the way back and the rename stay with it.'} Nothing is stored.`}</p>
@@ -308,7 +301,7 @@ export function BarNote({ townId, name, tab, face, host, seal, shut }) {
   const same = host.title === name;
   return (
     <SampleNote title={`B2 · the bar's read-only form · ${face === 'gallery' ? 'the Gallery' : 'the players’ link'} · ${tab} · ${name} (${townId}) · a sample, unrouted`}>
-      <p>{`Under the host's own head as it prints it today, the bar says which town this is and offers no verb: no way back, no rename. ${same ? 'The host prints the town’s name as its title, so the bar does not say it again.' : `The host's title (“${host.title}”) is not the town's name, so the bar prints the name; each is printed once.`} The seal is drawn ${seal ? 'as the live bar has it' : 'not at all (the other way; which stays is yours)'}. The threat and the stress are clerk's words. ${shut ? 'The rail is shut: your ribbon alone is left, its spoken name “Show sections”.' : 'The rail holds the list alone: a visitor has none of your verbs.'} “How this was simulated” stays the band it is today and is not drawn here.`}</p>
+      <p>{`Under the host's own head as it prints it today, the bar says which town this is and offers no verb: no way back, no rename. ${same ? 'The host prints the town’s name as its title, so the bar does not say it again.' : `The host's title (“${host.title}”) is not the town's name, so the bar prints the name; each is printed once.`} The seal is drawn ${seal ? 'as the live bar has it' : 'not at all (the other way; which stays is yours)'}. The threat and the stress are clerk's words. ${shut ? 'The rail is shut: nothing of it is drawn until the chair’s ribbon comes; its control’s spoken name is “Show sections”.' : 'The rail holds the list alone: a visitor has none of your verbs.'} “How this was simulated” stays the band it is today and is not drawn here.`}</p>
     </SampleNote>
   );
 }

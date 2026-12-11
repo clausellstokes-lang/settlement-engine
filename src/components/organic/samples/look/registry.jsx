@@ -127,12 +127,12 @@ export const LOOK_SAMPLES = Object.freeze([
   ...both((t) => f3(`look-f3-people-${t}`, `F3 · People, the list of its groups, the owner's page: ${TOWN[t]}`, 'npcs', t, 'owner')),
   ...both((t) => f3(`look-f3-institutions-${t}`, `F3 · Institutions, the list of its category runs, the owner's page: ${TOWN[t]}`, 'institutions', t, 'owner')),
   // LOOK FRAME 2 (lane/dossier-look-frame-2026-12-11), B1: the owner's rail on the owner's saved dossier (E-48 points 6, 7);
-  // amended by LOOK FRAME 3 to E-52 point 2 and E-54 points 1 and 2 (the rail open as ruled; shut, the owner's ribbon). The
+  // amended by LOOK FRAME 3 to E-52 point 2 and E-54 points 1 and 2 (the rail open as ruled; shut, the owner's ribbon, which the chair draws: until then a control of no drawn form). The
   // function and its imports close this file.
   rail('look-frame-rail-under-city', 'The frame · the owner\'s rail, open, the actions under the list: the city', 'city', false),
-  rail('look-frame-rail-ribbon-city', 'The frame · the owner\'s rail, shut: the ribbon: the city', 'city', true),
+  rail('look-frame-rail-ribbon-city', 'The frame · the owner\'s rail, shut (the ribbon to come): the city', 'city', true),
   rail('look-frame-rail-under-thorp', 'The frame · the owner\'s rail, open, a tab with no list: the thorp', 'thorp', false),
-  rail('look-frame-rail-ribbon-thorp', 'The frame · the owner\'s rail, shut, a tab with no list: the ribbon: the thorp', 'thorp', true),
+  rail('look-frame-rail-ribbon-thorp', 'The frame · the owner\'s rail, shut, a tab with no list (the ribbon to come): the thorp', 'thorp', true),
   rail('look-frame-rail-draft-city', 'The frame · the rail on the wizard\'s draft, open: the city', 'city', false, 'draft'),
   // B2: the bar's read-only form, under the Gallery's head and the players' link's, the players' Economics page.
   bar('look-frame-bar-gallery-city', 'B2 · the read-only bar on the Gallery, the title the town\'s name: the city', 'city', 'gallery'),
@@ -140,7 +140,7 @@ export const LOOK_SAMPLES = Object.freeze([
   bar('look-frame-bar-gallery-titled-city', 'B2 · the read-only bar on the Gallery, a listing titled apart from the town: the city', 'city', 'gallery', { titled: true }),
   bar('look-frame-bar-gallery-thorp', 'B2 · the read-only bar on the Gallery: the thorp', 'thorp', 'gallery'),
   bar('look-frame-bar-players-city', 'B2 · the read-only bar on the players\' link: the city', 'city', 'players'),
-  bar('look-frame-bar-players-shut-city', 'B2 · the read-only bar on the players\' link, the rail shut: the ribbon: the city', 'city', 'players', { shut: true }),
+  bar('look-frame-bar-players-shut-city', 'B2 · the read-only bar on the players\' link, the rail shut (the ribbon to come): the city', 'city', 'players', { shut: true }),
   bar('look-frame-bar-players-thorp', 'B2 · the read-only bar on the players\' link: the thorp', 'thorp', 'players'),
 ]);
 

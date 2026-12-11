@@ -1087,9 +1087,8 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
    .lk-ribbon; taken after look-f3.css, whose list, row and band it composes. No new colour and no colour written here as a
    literal: the rail's ground is the sheet's, its rules the page's hairline, the places in the list's inks, the verbs in the
    kit's verb drawing (the main one in the names' ink, its rule solid; the rest in the body ink), "Available at launch" in
-   the launch hue, the ribbon in the look's accent (--_rubric) with its fold in the look's ink (--_ink) at four tenths. No
-   filled box, icon, stripe, pill, rounded corner or shadow: the ribbon is the one drawing, by the owner's order. Nothing
-   here is stored or routed. */
+   the launch hue. No filled box, icon, stripe, pill, rounded corner or shadow. The shut rail's ribbon is the chair's to
+   draw (E-57): until it comes the shut control draws nothing. Nothing here is stored or routed. */
 
 .lk-rail-page { --lk-rail-pad: 0.75rem; }
 .lk-rail { display: none; }
@@ -1130,11 +1129,6 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
   background-color: var(--_ground); border: 1px solid var(--_hairline);
 }
 
-/* THE RIBBON (E-54 point 2): the band in the look's accent, the fold over it in the look's ink at four tenths. */
-.lk-ribbon { display: block; flex: none; transform-origin: 50% 0; }
-.lk-ribbon__band { fill: var(--_rubric); }
-.lk-ribbon__fold { fill: var(--_ink); fill-opacity: 0.4; }
-
 /* A DESK: ONE RAIL ON THE LEFT, pinned under the site's header, never running past the window. */
 @media (min-width: 60rem) {
   .lk-rail-page .lk-rail-row { display: none; }
@@ -1152,7 +1146,7 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
     font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong);
     text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
   }
-  .lk-rail__spoken, .lk-rail__fold[open] .lk-ribbon { display: none; }
+  .lk-rail__spoken { display: none; }
   /* THE BODY: the list, which scrolls inside itself where the list and the actions do not both fit; one hairline; the
      actions, which stay whole. */
   .lk-rail__body { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; }
@@ -1172,23 +1166,18 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
   .lk-rail__hint { display: none; color: var(--_ink-secondary); padding: 0 0 0.4rem; }
   .lk-rail__hint--main, .lk-rail__act:hover .lk-rail__hint, .lk-rail__act:focus-within .lk-rail__hint { display: block; }
 
-  /* SHUT: nothing is left but the ribbon, hung in the sheet's own left margin (its box 12 px in from the sheet's edge),
-     its top where the rail's head stood, pinned as the rail is pinned. Its pressable area, 26 by 66 px, lies inside the
-     margin; its name is spoken and never drawn. The sheet takes the rail's width. */
+  /* SHUT: the rail draws nothing (the ribbon is the chair's, E-57; until it comes, a placeholder of no drawn form). The
+     control stands where the rail's head stood, pinned as the rail is pinned; its pressable area, 44 by 24 px, runs from
+     7 px outside the sheet's edge to 37 px inside it, so it ends inside the margin at every width (the margin is 38.39 px
+     at 60rem); its name is spoken and never drawn. The sheet takes the rail's width. */
   .lk-rail-page:has(.lk-rail__fold:not([open])) .lk-f3-sheet { grid-template-columns: 0 minmax(0, 1fr); }
   .lk-rail-page:has(.lk-rail__fold:not([open])) .lk-f3-column { grid-column: 1 / -1; }
   .lk-rail:has(.lk-rail__fold:not([open])) { width: 0; max-height: none; padding: 0; overflow: visible; background: none; }
   .lk-rail__fold:not([open]) + .lk-rail__body { display: none; }
-  .lk-rail__fold:not([open]) .lk-rail__head { width: 26px; min-height: 66px; margin: 0 0 0 9px; gap: 0; align-items: flex-start; justify-content: center; border: 0; }
+  .lk-rail__fold:not([open]) .lk-rail__head { width: 44px; min-height: 24px; height: 24px; margin: 0 0 0 -7px; gap: 0; border: 0; }
   .lk-rail__fold:not([open]) .lk-rail__label, .lk-rail__fold:not([open]) .lk-rail__hide { display: none; }
   .lk-rail__fold:not([open]) .lk-rail__spoken {
     display: block; position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-  }
-  /* A pointer over it, or the keyboard's focus on it, lengthens it by a tenth, its top fixed; nothing moves for a person
-     who has asked for reduced motion. */
-  @media (prefers-reduced-motion: no-preference) {
-    .lk-ribbon { transition: transform 160ms ease-out; }
-    .lk-rail__fold:not([open]) .lk-rail__head:hover .lk-ribbon, .lk-rail__fold:not([open]) .lk-rail__head:focus-visible .lk-ribbon { transform: scaleY(1.1); }
   }
 }
 

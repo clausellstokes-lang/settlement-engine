@@ -24,8 +24,8 @@ FILES (this lane's only): `samples/look/LookRail.jsx`, `samples/look/look-rail.c
 samples' own tool (`UPDATE_ORGANIC_SAMPLES=1`). NO OTHER SAMPLE PAGE MOVED A BYTE (`git status` of `docs/samples`: this lane's
 pages and the set's index only).
 THE PAGES. KEPT AND MINTED AGAIN: `look-frame-rail-under-city` (i) open; `look-frame-rail-draft-city` (vi), now in the under
-form; the seven B2 pages (their inlined sheet moved; `look-frame-bar-players-shut-city` now shut with the ribbon, R5 (d)).
-NEW: `look-frame-rail-ribbon-city` (the owner's face, shut: the ribbon); `look-frame-rail-under-thorp` (the thorp's page (v)
+form; the seven B2 pages (their inlined sheet moved; `look-frame-bar-players-shut-city` now shut as R2 stands, R5 (d)).
+NEW: `look-frame-rail-ribbon-city` (the owner's face, shut; the id names the ribbon it will carry); `look-frame-rail-under-thorp` (the thorp's page (v)
 in the under form: no list, "Actions" and "Hide"); `look-frame-rail-ribbon-thorp` (the thorp shut). RETIRED, from the
 registry, the ids and `docs/samples` together: `look-frame-rail-foot-city` (ii), `look-frame-rail-shut-city` (iii),
 `look-frame-rail-shut-name-city` (iv), `look-frame-rail-foot-thorp` (v in the foot form).
@@ -41,29 +41,30 @@ drawn at rest, the verb's description (`aria-describedby`), shown on hover and o
 "Available at launch" as the live pill describes it. (g) the thorp: the head reads "Actions" and "Hide"; no "Jump to" and
 no second "Actions". (h) the control stays a native disclosure. THE VERB IS WRITTEN WITH THE KIT'S VERB CLASSES and not
 through the kit's `Verb`, which takes no description (K2's to give it); inert as the kit's verb is.
-R2 THE RIBBON. The chair's two paths exactly (`RIBBON_BAND`, `RIBBON_FOLD` in `LookRail.jsx`), an inline vector drawing 20
-by 58, `viewBox="0 0 20 58"`, `aria-hidden`. THE TOKENS: the band `fill: var(--_rubric)`, which is the token that underlines
-the selected tab (`organicDevices.css :: .lk-tabs__sub.is-on { border-bottom-color: var(--_rubric) }`); the fold `fill:
-var(--_ink)` with `fill-opacity: 0.4`. No literal colour, no gradient, shadow, outline, picture file, glyph or device. SHUT,
-nothing else of the rail is drawn (no label, no "Hide", no ground, no box, no tip); the sheet takes the rail's width. The
-control is the same summary: open, its name is "Hide"; shut, "Show sections and actions" (owner, with a list), "Show actions"
-(no list), "Show sections" (a visitor's face), in a visually hidden span that is shown to the accessibility tree only while
-shut. Hover or keyboard focus lengthens the drawing by a tenth (`scaleY(1.1)`, its top fixed) only under
-`prefers-reduced-motion: no-preference`. Under 60rem the rail is not drawn, so there is no ribbon.
+R2, THE RIBBON: WITHDRAWN AND REPLACED BY A PLACEHOLDER. The hanging ribbon of the start file (the chair's two paths, 20 by
+58, hung in the margin) was built and minted in ed6c3ecb18. THE CHAIR WITHDREW IT at 21:12 UTC by message (the owner struck
+it: "I want it horizontal and thinner and give it full detailing on the image"); the message reached this seat at 21:39,
+when ed6c3ecb18 was already in its push, which landed. NO PICTURE OF IT WAS PUSHED. Its drawing was taken out in the next
+commit; the chair draws the new one and sends it as E-57 (its drawing, place, box and guarantee), taken byte for byte when
+it comes. WHAT STANDS NOW (the rest of R2, as the chair's message keeps it): shut, the rail draws NOTHING (no word, no box,
+no ground, no tip, no drawing); the control is the same summary, standing where the rail's head stood and pinned as the
+rail is; open, its name is "Hide"; shut, "Show sections and actions" (owner, with a list), "Show actions" (no list), "Show
+sections" (a visitor's face), in a visually hidden span shown to the accessibility tree only while shut; its pressable
+area is turned to 44 by 24 px, from 7 px outside the sheet's edge to 37 px inside it; nothing moves (there is no drawing to
+lengthen); under 60rem the rail is not drawn. The sheet takes the rail's width.
 
-THE MEASURES IN A BROWSER (Chromium, the minted pages, 21:24 to 21:31 UTC; x measured from the sheet's left edge):
+THE PLACEHOLDER'S MEASURES IN A BROWSER (Chromium, the minted pages; x from the sheet's left edge):
 | Figure | 1440 | 1366 | 1024 | 960 (60rem, the narrowest with a rail) |
 |---|---|---|---|---|
 | Where the dossier's printing begins (the leftmost word or rule of the column, shut) | 40 | 40 | 40 | 38.39 |
-| The ribbon's box | x 12 to 32, 20 by 58 | the same | the same | the same |
-| Its pressable area (the control) | x 9 to 35, 26 by 66 | the same | the same | the same |
-| Its top at arrival, then pinned after a scroll of 700 | 268.2, then 40.8 (the site band's foot) | 268.2, then 40.8 | 260.0, then 32.6 | 268.2, then 40.8 |
-| The nearest printed thing, pinned (city) | 8 px to the right of the ribbon, 5 px right of the area | the same | the same | 6.39 and 3.39 |
+| The pressable area | x -7 to 37, 44 by 24 | the same | the same | the same |
 | Words or rules under the area, every 20 px of the whole page's scroll (city 538 steps, thorp 14, players' city 124) | 0 | 0 | 0 | 0 |
-THE GUARANTEE HOLDS: the ribbon and its pressable area lie wholly in the margin at every width and every scroll, so they
-cover no word and no rule of the dossier. Lengthened (a pointer, or the keyboard's focus) it runs 268.2 to 332.0 (63.80 high),
-inside the area's 66; with reduced motion asked for it stays 58.00 under both. The focus ring is the browser's own (the look
-names none; the product's is `a11y.css`'s): `outline: auto 1px`, offset 0, round the area at x 9 to 35.
+| The nearest printed thing to the area (all pages, all scrolls) | 3.00 px | 3.00 | 3.00 | 1.39 |
+FOR E-57, sent to the chair: a horizontal ribbon lying in the margin beside the printing has at most about 38 px of length at
+60rem; more needs a place above the column's first line or outside the sheet's edge.
+THE HANGING RIBBON'S OWN MEASURES (ed6c3ecb18, history only): its box x 12 to 32, its area x 9 to 35, 26 by 66; 0 overlaps
+at every scroll and width; lengthened to 63.80 under a pointer or focus, 58.00 under reduced motion.
+
 THE OPEN RAIL IN SHORT WINDOWS (1440 wide; pinned = after a scroll of 1,500):
 | Window | City at arrival | City pinned | Thorp at arrival | Thorp pinned |
 |---|---|---|---|---|
@@ -74,18 +75,18 @@ At arrival the rail stands in the flow under the tabs and the window's foot cuts
 past the window and the actions are whole in each.
 WHAT A KEYBOARD REACHES (1440), in order. OPEN (city): "‹ Library", "Edit settlement name", "Search this dossier", the four
 groups, the eight tabs, the control ("Hide"), the eleven places, "Canonize for Campaign", "Session Mode", "Edit Dossier",
-"Polish with AI", "Export Dossier", "Share to Gallery", then the page. SHUT (city): the same to the control (the ribbon, "Show
-sections and actions"), then the page. THE THORP open: the control, then the six verbs, then the page; shut: the control,
+"Polish with AI", "Export Dossier", "Share to Gallery", then the page. SHUT (city): the same to the control ("Show sections and
+actions"), then the page. THE THORP open: the control, then the six verbs, then the page; shut: the control,
 then the page. THE PLAYERS' CITY shut: "Search this dossier", the groups, the tabs, the control ("Show sections"), the page.
-WHERE THE FOCUS STANDS after each press (the accessibility tree read by the browser's own protocol): on the ribbon (Enter, or
-a click), the rail opens, the control reads "Hide", expanded, focused; on "Hide", it shuts, the control reads its spoken
-name, collapsed, focused. ONE ELEMENT, so the focus never leaves it: after the ribbon it stands on "Hide", after "Hide" on
-the ribbon. THE DESCRIPTIONS read: Canonize, its hint; Session Mode, Edit Dossier, Share, their hints; Polish, "5 credits ·
+WHERE THE FOCUS STANDS after each press (the accessibility tree read by the browser's own protocol; measured again on the
+placeholder): on the shut control (Enter, or a click), the rail opens, the control reads "Hide", expanded, focused; on
+"Hide", it shuts, the control reads its spoken name, collapsed, focused. ONE ELEMENT, so the focus never leaves it. THE DESCRIPTIONS read: Canonize, its hint; Session Mode, Edit Dossier, Share, their hints; Polish, "5 credits ·
 streams section by section · partial failures keep your raw draft intact"; Export, "Available at launch". At rest only the
 main verb's hint is drawn; a pointer on Session Mode draws its hint; focus on Edit Dossier draws its.
-THE "?" AT THE SHEET'S LEFT EDGE, the rail shut: the page's own kit "?" set where the printing begins (x 40) on the ribbon's
-rows, at arrival and pinned, at 1440, 1366, 1024 and 960, opened under the pointer: its words run x 40 to 352, to the right
-of the ribbon (x 12 to 32); 572 points of its words read by the element at the point: COVERED BY NOTHING, CUT BY NOTHING.
+THE "?" AT THE SHEET'S LEFT EDGE, the rail shut (measured with the hanging ribbon; the placeholder draws nothing and its
+area ends at x 37): the page's own kit "?" set where the printing begins (x 40), at arrival and pinned, at 1440, 1366, 1024
+and 960, opened under the pointer: its words run x 40 to 352; 572 points read by the element at the point: COVERED BY
+NOTHING, CUT BY NOTHING. To be measured again with E-57's ribbon.
 GATES (CONFIRMED, by name, through `gate-tail.sh`): `organicSamples`, `organicFixtureLeak`, `organicSectionList`,
 `sectionListLive`, `lookPatternGuard` 52 of 52; eslint on `LookRail.jsx`, the registry and the suite: clean; the eighteen
 walkers: the same 6 files and 11 tests as at seating, `presumedThings` down from two hits to one (the draft's verb); the
