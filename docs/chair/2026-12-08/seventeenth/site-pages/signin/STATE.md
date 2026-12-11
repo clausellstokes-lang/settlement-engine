@@ -1828,7 +1828,12 @@ on the chair's record word for word; this plan only adds what this seat learned.
    `scripts/gate-tail.sh`, set its red set beside the base's 26 line for line), (a) or (b) in one line to the chair; then
    the retirement table of ruling (ii) in STATE and the page tests of the measure's unit E (list in SIGNIN 12's RESUME
    PLAN step 3). App.jsx adds no line (ruling (iii)).
-3. P7, P8 (sha and figure to the chair at once), P9 as the start files write them.
+3. P7 and P9 as the start files write them. P8 IS NOW A MEASURE ONLY (the chair's ruling of 14:35 UTC on 2026-12-11,
+   entry E-12 on the record, received by this seat by message after its close): declare no room under the last line and
+   take none away (that room is the paper's, declared in the ground's files only). Measure the three mail pages on the
+   tip at 1440 x 900 and 390 x 844 (the first line's top and the last line's or control's foot against the sheet's own
+   box), write the figures in STATE, send them to the chair in one line, change nothing; if a room of that kind is
+   already declared in a file of this lane, name the file and line in that message and leave it.
 SETUP: `npm ci`; base worktree OUTSIDE the tree (`git worktree add --detach ../base 15a9dfd50` with `node_modules`
 linked) only if today's pictures are needed again; `proofPages.mjs build --tree . --work <dir>` (about 2 minutes); arms:
 `PW_CHROMIUM=/opt/pw-browsers/chromium npx playwright test e2e/signin-one-container.spec.js --project chromium --trace off`
