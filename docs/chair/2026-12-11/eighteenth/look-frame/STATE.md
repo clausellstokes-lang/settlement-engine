@@ -176,12 +176,24 @@ WHAT G BUILDS:
   built per platform): a STOP sent at 07:25 UTC; RULED (07:27 UTC): no hand edit, ever; the house's macOS door
   (`.github/workflows/brand-mint.yml`) re-mints it at a push of this commit as `lane/brand-mint-2026-12-12`, by the chair; this seat
   reads the run and commits the record alone.
-RED BY NAME AT THIS COMMIT UNTIL THAT RECORD IS COMMITTED: `brandDerivatives` ARM B ("every input the derivation reads is the input
+RED BY NAME AT G'S COMMIT UNTIL THAT RECORD WAS COMMITTED (green at the record's commit, below): `brandDerivatives` ARM B ("every input the derivation reads is the input
 the record was minted over") and its two counting plants ("a re-cut painting reds ARM B on every platform", "an edited script closure
 reds ARM B"). Nothing else.
 GATES (CONFIRMED, by name, through `gate-tail.sh`): `dossierRailLive` 28 of 28, `aiMediaProvenance` green (70 present),
 `arrowHeaderAssets` green, `brandDerivatives` the three named red (129 tests in the run); the eighteen walkers the base's set; eslint
 clean.
+
+## UNIT G's RECORD, THE MACOS DOOR'S RE-MINT (CONFIRMED, 07:43 to 07:47 UTC; the chair's messages of 07:27 and 07:43 UTC)
+The chair pushed G's sha 112e3325b9 as `lane/brand-mint-2026-12-12`; the run "Brand mint (darwin/arm64)", id 48948425057 (run
+number 10), read by REST: completed, success. In its log, in order: SIGNATURE MATCH (host darwin, arm64, sharp 0.35.3, vips 8.18.3,
+equal to the record's `mintedOn`); the door's step (`--record`) exit 0, "6 inputs, 10 outputs"; "Only the record may differ": the
+record alone, one line in, one out; the record's sha256 as the log prints it,
+496cfd2e43b67db7c604301e1bc2971ce6d2e8ef9b94d2f551aafe1497767751. The record taken from between the two marks, decoded, written byte
+for byte: its sha256 the same. ITS DIFF, WHOLE: `inputs["scripts/ai-media-provenance.json"]` d9dfbd030fac... to
+e64ef7f9925536663f321e2c0036d05b64f6eedd748ffe59497692d7419ed307 (the register's sha256 at G); `mintedOn`, the other five inputs and
+all ten outputs unchanged. Committed ALONE (with this STATE). `brandDerivatives` ARM B and its two counting plants GREEN:
+`brandDerivatives`, `aiMediaProvenance`, `arrowHeaderAssets` 101 of 101. THE FLOOR IS GREEN; the chair signs the figures on G's and
+this commit.
 
 ## FOR THE OWNER (old beside new, in a person's words)
 | Where | Old | New |
