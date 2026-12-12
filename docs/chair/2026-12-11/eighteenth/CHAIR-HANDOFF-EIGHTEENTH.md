@@ -9406,3 +9406,86 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 5. THE QUEUE, AMENDING E-128 point 7 (1): the look's successor takes the look's own place, because the owner's
     words come first (rule 41). ENGINE STEP 3 takes the next place that frees, likely SERVER-VEIL 20's after its hash
     run. THE COUNT after LOOK LEDGER 9's close is three, and four once LOOK LEDGER 10 sits.
+- **E-132 THE VEIL'S TWENTIETH BUILDER AND THE SUPPLY BUILDER CLOSE; LIST P ACCEPTED AND ITS ONE WRITE SIGNED; A
+  SEAT'S CLAIM ON THE GOLDEN ROWS CORRECTED; THE ACCOUNT'S LANE PARKED; ENGINE STEP 3 AND THE VEIL'S THIRD READER
+  SEATED (written 19:20 UTC on 2026-12-12).**
+  - 1. PUSH 128 LANDED: the record's remote equal to its head at `fa7faadfb418e3bd7610495248ccb0d4250181a9` (E-131 and
+    `prompts/START-LOOK-LEDGER-10.txt`). The hook exited 0. LOOK LEDGER 10 SAT at 19:07 UTC, session
+    `session_01FE9mEutHmuheowPjy5nB3U`, on the look's lane at its expected tip `3ebf6b02b6`, LOOK LEDGER 9 read idle
+    with nothing unpushed; its start file at the record `fa7faadfb4`.
+  - 2. SERVER-VEIL 20 CLOSED (queued 19:09:19 UTC): `SERVER-VEIL 20 BUILT ab0e8ee077e6688625ac92d88698979be633a590`,
+    read by name at 19:12 UTC. It is idle, with nothing unpushed by its session's own record. The harness counts
+    445,935 against its own estimate of 305,000.
+    - R13 AND R4 ARE CURED on the builder's word, and THE PROOFS ARE WHOLE by its own table: its hash run from
+      `38d5380df1` to `df1ea1b6bb`, both chains, the lane's records and the second reader's, 116 of 116 jobs exit 0,
+      16,800 answers, none differ and none missing (pushed alone at `7e319d5232`); its made records of every cure of
+      both seats, every control the same on every road and each difference on its own cure's branch; the cost arm
+      green, 4 of 4, its pins unmoved; the owner's table closed and whole for both seats, 6 bodies changed and 3 new
+      helpers.
+    - ITS RESUME PLAN reads as ruled: two further points went to the chair by message and were ruled by message at
+      17:52 UTC; they travel by message. Its STATE holds two notes for the joiner, which stay for the joiner.
+    - NOTHING OF THE VEIL HAS SHIPPED. Its migration stays off the owner's checklist until the third read is closed
+      and what it finds is ruled.
+  - 3. SUPPLY 6 CLOSED (queued 19:09:31 UTC): `SUPPLY 6 BUILT a62f60a763a2f9e3f8aeb158708e2f3a3ded44d0`, its RESUME
+    PLAN, read by name at 19:12 UTC. It is idle, with nothing unpushed by its session's own record; the hook exited 0.
+    The harness counts 470,477 against its own estimate of 405,000. Of the two reads its plan names as owed: spices at
+    `cb546b59fb` was accepted in E-128 point 4, before its close was written; list P is point 4.
+  - 4. LIST P AT `25d5194d792b7d80356b202acf0c67f5aef01214`: ACCEPTED, on the chair's read of its diff (the
+    generator's three lines, the adapter, the account, the laws, the table and the tests).
+    - (a) WHAT WAS READ. The demand pass keeps its choice whole in `economicState.factionWants`, beside its append to
+      the import list, which is unchanged. The adapter reads that field alone: its strings, sorted, once each; a
+      record without it hands on none. The account makes each label that has goods one want of the townsfolk: met at
+      home where made, else brought in where the road is open, else done without, and never a shortage. The laws read
+      a label of the packs on a list as its want's first good, and a label that wants nothing as law 12's, under its
+      own label `wantRefused`. The table `SUPPLY_FACTION_WANTS` holds one entry for each of the 195 labels the pass
+      may choose, a join test holding the two equal: 148 want and 47 go, the whole criminal category among those that
+      go.
+    - (b) ITS PROOF. Red 9 of 769 at its base; 769 of 769 after, the walker and the five supply files; plants P1 to
+      P10 red, digests equal. Its run over the 720: wants in 460 towns (1,138 labels); met at home 465, brought in
+      485, done without 25; law 12 from 776 to 358 plain and 52 refused; 16 goods from MUST to MAY; nothing moves
+      outside the wants' goods. The owner's before and after of r2r-town-0 stands in the lane's STATE: its import list
+      unchanged; its field holds two labels of the criminal category, both refused.
+    - (c) No house of crime makes a carried good or puts one on a trade list: the criminal category wants nothing.
+    - (d) THE CONDITION OF ENGINE STEP 3'S 3b (list P built and accepted, an entry naming its sha) IS MET BY THIS
+      POINT.
+  - 5. writerReach'S MOVE IS SIGNED, BY ONE IDENTITY. The field is one new write that no surface reads:
+    `economicState.factionWants`. On the account's lane: write population 12,771 to 12,772; identities 1,406 to 1,407;
+    shapes digest e5a7c99d to 80bed76e; 8 more reds, each this identity alone. The observed-shape walker is unmoved;
+    presumptionClasses 17 of 17. SIGNED under the owner's deferral (E-49 point 1): the change was ruled at 18:28 UTC,
+    the figure stands old beside new by the seat's own tool, and the chair read the diff. It is raised once at the
+    release's last close, with every walker figure (E-115 point 3 (l)).
+  - 6. A SEAT'S CLAIM CORRECTED. SUPPLY 6 wrote that the field moves no golden row, because all 525 rows are red with
+    it and without it. That proves nothing: a row red before and after says nothing about whether the field moved it.
+    ENGINE STEP 3 measures, at its base merge and by hash with the lane's `tools/golden-rows.mjs`, the rows the merge
+    moves and the fields that move. The figure comes to the chair for signing; nothing is re-taken.
+  - 7. THE ACCOUNT'S LANE IS PARKED at `a62f60a763`, with no writer and nothing owed on it now. The engine step merges
+    it, one way only, at each unit's start. A next seat on it is ruled when the engine step's 3b or the supply page
+    asks for one.
+  - 8. ENGINE STEP 3 SAT at 19:13 UTC, session `session_01FE9mEu4WtxebuzyjzsruRD`, on the engine's lane at its
+    expected tip `e961ae815d`, ENGINE STEP 2 read idle with nothing unpushed; its start file at the record
+    `fa7faadfb4`. ITS SEATING MESSAGE ADDS: list P accepted (point 4); the account's lane at `a62f60a763`, merged at
+    its base; the field's one identity added to THE WALKERS AS SIGNED, any identity beyond the list being a STOP; the
+    golden rows the merge moves, measured by hash at its base (point 6); and for 3b's proof, law 12's refused and
+    plain counts, old beside new.
+  - 9. SERVER-VEIL CHECK 3 SAT at 19:17 UTC, session `session_01FE9mEv6wGaq97N8PfJ1e3E`, BY POINTER AND BY GUARANTEE,
+    on its own new branch `lane/server-veil-check-3-2026-12-12`, cut from the veil's lane at `ab0e8ee077`. Its start
+    file at the record `fa7faadfb4`, written for one builder, is AMENDED by its seating message:
+    - two builders, not one;
+    - C9's base is `38d5380df1` against the tip `ab0e8ee077`, and a row that needs a cure's own base takes
+      `57a6a4817c` for R13 and R4;
+    - C1 to C6, in this order: R1 (a), R1 (b), R2 FROZEN with FORMER (i), R3 NARRATED with FORMER (i), R13, R4 with R4
+      (g); C7 stays R12 (a); C10 and C11 cover both seats;
+    - TWO MORE ROWS, C15 AND C16, ORDERED BY LETTER AND WORDED BY MESSAGE ALONE.
+    Its seating message carries what was ruled by message; nothing of it is written here. Its line: 350,000 by its own
+    estimate or 600,000 by the harness's count.
+  - 10. THE COUNT IS FOUR: CREATE SEARCH CHECK 2, LOOK LEDGER 10, ENGINE STEP 3, SERVER-VEIL CHECK 3. Parked: the
+    account's lane, the veil's lane (its reader at work), the people's and the houses' lanes, and the Create lane (its
+    reader at work). THE QUEUE:
+    - (1) the Create lane's next builder, in CREATE SEARCH CHECK 2's place, from its R3 list;
+    - (2) LOOK PEOPLE 4 and the houses' next seat, once K7 and the colon are built on the look's lane;
+    - (3) the veil's next builder, in the third reader's place at its close: the cures of what the reader finds, C16's
+      among them by letter;
+    - (4) then the site's backlog, every other place.
+  - 11. OWED TO THE OWNER, with no question: the colon's pictures (LOOK LEDGER 10's first push) and then the new
+    word's; the new stored shape, old beside new; his city's import list today beside the one written at 3b; the
+    link's three states; and one checklist at the merge.
