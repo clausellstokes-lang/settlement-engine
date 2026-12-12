@@ -6030,3 +6030,153 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 7. NOT DONE. SUPPLY ACCOUNT 1's and SUPPLY 2's first messages; SERVER-VEIL 18's hash run, its three reds alone,
     its comments commit and its close; a security reader's brief (by message); the veil's reader's start file; the
     private notes' next part.
+- **E-94 A0 AND BATCH 1 RULED: A GOOD MAY BE USED HERE AND SOLD; THE FOOD RECORD IS AN INPUT; A HOUSE'S NEEDS AND ITS
+  USES; THE VEIL'S BUILDER CLOSED; LOOK LEDGER 7 SEATED (written 06:55 UTC on 2026-12-12).**
+  - 1. PUSH 91 LANDED: `1aa08df5500538f53ed301a0446bab7d93bb97c2`, exit 0, remote equal to head, 06:28 UTC. Its first
+    run was stopped by a restart of the chair's own container and left no exit line; the scratch, the record's clone
+    and the session's checkout were whole (each read); the push was run again. LESSON: after a restart, read the
+    push's log for its exit line before anything else; a log with none means the push never ended.
+  - 2. SERVER-VEIL 18 CLOSED: `SERVER-VEIL 18 BUILT 38d5380df1809535fe639d8b4346277b0126b6f1` (its message queued
+    06:33 UTC; the lane read at that sha by name; the seat read idle with nothing unpushed at 06:35 UTC; the harness
+    counted 446,585 where the seat estimated 260,000).
+    - (a) BY LABEL: FORMER (`92a99934b`) and UNMARKED (`679db901e`) cured, each accepted subject to the veil's reader;
+      the RATCHET's class confirmed; REACH ruled, nothing built for it.
+    - (b) UNIT 4, THE PROOFS AGAIN: the hash run of the sitting's base `bc269c740` against `92a99934b` (unit 2 changes
+      no function): 116 of 116 jobs exit 0; 16,800 answers compared, none differ and none is missing, on both chains
+      and both sets; the cost arm green, its pin unmoved. Four bodies of the hosted functions change; their hashes old
+      beside new stand in the lane's STATE, FOR THE OWNER'S ONE CHECKLIST (the migration is applied by his hands).
+      Every grant and setting is unchanged; there is no new helper.
+    - (c) THE COMMENTS' COMMIT, comments only: done (by the seat: 136 of 136 green, lint clean). The chair reads that
+      diff with the reader's report: OWED.
+    - (d) THE THREE RED FILES AT ITS BASE (E-87 point 5 (e)), each run ALONE at `bc269c740`: ALL THREE RED.
+      `editCorpusRatchet` (A3, A4, A7) is THE RELEASE LINE'S OWN: the thirteenth chair's handoff names those three
+      arms as the line's, and they stand red on the supply branches too; named, never taken again by a lane.
+      `printedFiguresOnPlayersPage`, one arm of 25: a guard that one thing has one writer finds a second, and the seat
+      reads that second writer as THE LANE'S OWN, built by an earlier seat of the lane; its particulars went by
+      message; NOT CURED. `foundryWorldModule`, 1 of 12: no folder of the record names it (the chair searched the
+      whole record); WHOSE IT IS IS NOT KNOWN. The veil's next seat runs it alone at the lane's merge base with the
+      release line: red there, it is the line's and is named; green there, it is the lane's and is cured before the
+      lane lands.
+    - (e) RULED: the lane's next builder (SERVER-VEIL 19) cures the one arm and whatever the reader finds, in one
+      sitting AFTER THE READER. The reader's start file is owed by the chair.
+  - 3. LOOK LEDGER 7 SEATED at 06:36 UTC, `session_01FE9mEt5VQsKXirP6apTYRH`, in the veil's place, by pointer, on
+    `lane/dossier-look-f2-2026-12-05` at `7feb45a223a4cdc954bd130f277aa16c5972f4fd` (read by name). FOUR THINGS NEWER
+    THAN ITS START FILE: its first message; the owner waits on W2's pictures, so W2 comes first, its figures in one
+    message, the minting at once on the signing, the kit's units after it; the supply program will give a line states
+    the five words lack, and they are not this seat's (W2 prints five words and no sixth); its line.
+    - (a) ITS FIRST MESSAGE (06:47 UTC): the tip as expected; the function's test, the order's and the samples' 40 of
+      40; the two ledgers' proofs 32 of 32; the signing tool EQUAL, 202 of 202; red at its base, by name,
+      `voiceMechanics` (2), `factLayers.walker` (1) and the golden master (the line's own).
+    - (b) TWO FINDS, said before the figures: the Foundry journal prints a line's word through the same print helper,
+      so it follows the function with no edit of its own; Services' category counts count the mark and print no word,
+      so they do not move. THREE MORE TEST PLACES hold the house mark's word beyond W0's two
+      (`tests/components/institutionsInverted.test.jsx:175` and `:185`; `tests/helpers/pageLaws/law8.mjs:127`): they
+      come old beside new with the figures.
+  - 4. SUPPLY ACCOUNT 1: A0 (`599aa048c4`, read whole by the chair) RULED at 06:43 UTC; A0b RULED at 06:50 UTC. Its
+    branch stands on the remote (`5c689add88`, the kit labels picked as `7ddbf87d15`). Its first message (06:27 UTC):
+    no new red at its base.
+    - (a) MEASURED BY THE SEAT, 722 towns: every one of 26,471 house rows resolves to the 282 by its catalogue id
+      (24,833) or by its exact name (1,638), none by likeness; a house's own state is absent at birth (events and a
+      siege give it later); 3,512 grounds, 986 of them spent; magic is kept on the line, not on the ground (484
+      lines); THE ROAD: open in 668 towns (the two ports under siege, supplied by sea, among them), closed in 54 (an
+      isolated thorp 16, an isolated hamlet 12, a siege 26). TWO FAULTS OF TODAY'S ENGINE NAMED, for the owner: three
+      writers read an isolated road three ways; magical trade is found by fragments of names (four exact ids give the
+      same 63 towns).
+    - (b) ACCEPTED AS PROPOSED: the inputs as plain values (`tier`, `houses`, `grounds`, `place`, `road`, and by A0b
+      `food`); a house's states (sound, short, stopped, no recipe yet), its marks and its causes, each with the chain
+      back to the first cause; a need's sources in order; the fixed point from "every house works"; a ground's use;
+      the adapter (the catalogue id, else the exact name; magical trade by the four exact ids, never the fragments).
+    - (c) A NEED OF ALTERNATIVES: every member made here is taken. THE ONE-STEP RULE (the seat's find): a list's
+      members are goods any one of which serves the house as it works; a raw good stands beside its own worked good
+      only where the house itself works either. Without it the households would take the shepherd's wool, and the
+      owner's case of an industry left incomplete would vanish.
+    - (d) TRADE: the condition of access to trade is had exactly where the road is open; a house of trade is known by
+      one closed field, never inferred from the shape of its needs; it takes no good of the trade itself. The road by
+      sea under a siege counts open.
+    - (e) THE HOUSEHOLDS. THEY BUY (brought in where not made here and the road is open; short where it is closed):
+      food [grain, flour, bread, fish, meat, game]; salt; and in a city or a metropolis metal goods [metal goods,
+      tools] and building wood [timber, sawn timber]. THEY TAKE AND NEVER BUY: clothing or cloth; fuel. Grain stands
+      first because the order is what is bought.
+    - (f) STATES: SHORT is the sixth; a service had over the road is a state of its own; a house with no recipe yet is
+      counted apart. Their words are the page's step. A SOUND GROUND GIVES ITS GOODS WITH NO HOUSE (the owner's own
+      hunting ground says so): it lies unworked only where nothing it gives is taken here or sold.
+    - (g) THE END OF A MADE GOOD, NOT AS PROPOSED. The proposal gave a good exactly one state, so that no town sold
+      anything its households take: no port its fish, no salt town its salt. RULED: A GOOD THAT CAN BE CARRIED, MADE
+      HERE, IS SOLD WHERE THE ROAD IS OPEN UNLESS A HOUSE HERE THAT MAKES A CARRIED GOOD NEEDS IT. The households, and
+      a house that makes only services, use a good and do not stop its sale: such a good is both used here and sold,
+      and the account keeps which reason holds. With the road closed nothing is sold: a good is used where it has a
+      taker and kept where it has none. THE SHAPE, as the seat proposed it at A0b and accepted: a good's ends (a set),
+      its workers, why it is sold, why it is held; an export carries its makers and its reason.
+    - (h) THE FOOD RECORD IS AN INPUT, AND THE CHAIR'S START FILE WAS WRONG: it said the record holds no quantities.
+      It holds a food record (`src/generators/economy/foodBalance.js`) and a standing rule that food goods are held
+      unless that record offers a surplus (`src/domain/foodSurplus.js`). The trade lists and the food page must not
+      disagree (law 9). RULED on the seat's measure (the town grows more than it eats in 195 towns, is short in 508,
+      is fed in 19; no town reaches the band named surplus): where the town is short, grain is brought in for the
+      households beside what is made here, the cause kept, and with no road they are short; HELD unless the town grows
+      more than it eats: grain, bread, meat; SOLD whatever the food record says: flour, the catch, game. Today's
+      exemptions are a standing ruling and sound: a port short of grain sells its catch and buys grain. The held set
+      is one closed constant, armed by a join test against the standing rule. FOUND: ten towns that grow more than
+      they eat import grain today (law 7).
+    - (i) ITS A1 stood at 33 arms green when it sent A0b; the commit follows these rulings, then A2.
+  - 5. SUPPLY 2: BATCH 1 PROPOSED (`503651789374143ff416c06b4ed0026250582a0e`, its message queued 06:40 UTC) AND RULED
+    at 06:49 UTC, read whole by the chair: 89 houses (the city's 73, five of the cases, eleven houses of trade; 76
+    written, 13 by reference), 207 facts (138 READ, 21 READ with a judged part, 45 JUDGED, 3 a likeness judged anew),
+    all 33 grounds (82 goods given), 13 classes, 6 services had over the road. Its first message (06:36 UTC): no new
+    red at its base.
+    - (a) THE SHAPE, settled for both seats. THE FIELDS: `wins`, `uses` and `tradeHouse: true` on a recipe; `class:
+      true` on a good; `reach: 'here' | 'road'` on every service. A RECIPE'S SECOND LIST, `uses`: what the house takes
+      where it is made here and NEVER BUYS: never brought in, never a shortage, never a cause, and it never stops a
+      sale. THE TEST: a dependency that a table or a line of today's names is a need; what a table says a house uses
+      up is a use; a judged fact is a need only where the house's own product is made of it. WHY: a city hall takes
+      the paper made in its town, but no town imports paper for its hall and no hall is short for want of it; without
+      the second list the import lists fill with petty goods and the closed towns with false shortages.
+    - (b) ITS THREE DOUBTS RULED. A ground gives its goods with no house. The four stand-in pairs that share no good
+      are removed at the build (found: today a quarry stands in for an iron deposit, for a line and not for a good). A
+      house of trade has TWO FORMS: one of long-distance trade needs the open road; a local market needs nothing and
+      says so, so a town with no road still has its market day. The six services over the road are accepted (finance
+      by ruling; justice, transport, information, healing and governance read from today's import tables). The
+      thirteen classes are accepted.
+    - (c) ROWS CHANGED, the rest standing as proposed: a house that itself makes the good is no stand-in (the mills);
+      TALLOW joins the goods, made by the butchers and needed by the chandler before beeswax; an inn brews where no
+      brewer stands (grain last in its need of drink), and what a house buys to eat is grain; a house never needs what
+      it makes (the alchemists' reagents, the sages' books); NO HOUSE OF CRIME MAKES A CARRIED GOOD OR PUTS ONE ON A
+      TRADE LIST (binding batch 2); twenty-one judged or used-up needs, of nineteen houses, become uses.
+    - (d) A TERRAIN GIVES NO GOOD; THE GROUNDS ALONE DO. The owner's city stands in forest and holds no woodland among
+      its grounds: its timber is brought in. This goes to the owner as it is: the other reading would be one line in a
+      table, and it would change every forest town.
+    - (e) BATCH 2 PROPOSED (`363372dab15cbd517e17167f180cd5dadfb296ec`, 06:47 UTC): the other 192 houses in three
+      files (crafts and economy 74; religious, infrastructure, government and defence 69; magic, adventuring, exotic,
+      criminal and entertainment 49); with batch 1 all 281 owed ids stand in a proposal, none twice. NOT YET RULED:
+      the chair rules each file row by row; the seat sorts its rows by the test of (a) first. Its own estimate stood
+      at 245,000 of its 300,000: batch 2's build may fall to a successor.
+  - 6. THE OWNER'S TWO CASES ON HIS OWN CITY, AND A CORRECTION OF THE CHAIR'S WORD TO HIM. The city holds five grounds
+    (grain fields, an ancient grove, a stone quarry, foraging areas, hunting grounds), stands on a river in forest,
+    and has NO QUARRY HOUSE AND NO WOODLAND GROUND (measured by both supply seats).
+    - (a) THE CORRECTION (rule 18): the chair told him at 06:15 UTC that the quarry's dressing yards make cut stone,
+      so that a town with a quarry does not buy cut stone. TRUE WHERE THE QUARRY HOUSE STANDS; IN HIS CITY IT DOES NOT
+      STAND. There the cure is this: the quarry ground gives stone with no house; the walls and the citadel need cut
+      stone or stone and take the ground's stone; cut stone is no longer bought; and since neither works stone into a
+      good, the stone is also sold. Told to him in the closing message of the turn that this entry closes.
+    - (b) TIMBER: the Sawmill needs timber and makes sawn timber; the Carpenters need sawn timber or timber; the Docks
+      need timber, sawn timber or ship timber. No ground of the city gives timber, so timber is brought in for the
+      Sawmill and the Charcoal burner, and the Sawmill's planks serve the Carpenters and the Docks.
+  - 7. LOOK FRAME 7: UNIT R1 PUSHED `fb64925214a342c267089bfed12ba27f7e50fd98` (its message queued 06:41 UTC): the
+    rail's live part green on its guard (21 of 21; with the ten look files 140 of 140), seven plants each red and each
+    restored; the signing tool EQUAL; no sample page moved. THE CHAIR READS ITS DIFF: OWED. It corrected two readings
+    of the guard, and is ordered to say in STATE why each new arm holds more than the old one did. R2 (d) MEASURED AND
+    RULED at 06:43 UTC: the four visitor pages and the read-only dossier they mount keep no memory of their own today,
+    so NO KEY IS READ OR WRITTEN ON A VISITOR'S PAGE: there the rail opens open at every visit and can be shut for
+    that visit only; the device's key is read and written on the maker's own dossier alone. "Available at launch"
+    stands in words beside Export on the rail, where today's panel shows it on hover: accepted.
+  - 8. THE QUEUE. FOUR ACTIVE: SUPPLY ACCOUNT 1, SUPPLY 2, LOOK FRAME 7, LOOK LEDGER 7. THEN, as places free: LOOK
+    HOUSES 9; LOOK PEOPLE 2; SITE-PAGE CREATE T; the veil's reader (its start file owed); SERVER-VEIL 19 after the
+    reader; a successor of SUPPLY 2 for batch 2's build if its line ends first; T-68's table.
+  - 9. FOR THE JOINER. (a) Two fetches at once in one clone overwrite `FETCH_HEAD`, and a ref made from it then names
+    the wrong lane: fetch by an explicit refspec (`+refs/heads/<lane>:refs/lanes/<name>`) and read the ref back. (b) A
+    proposal that gives a good exactly one state is tested against a town that both uses and sells before it is
+    accepted. (c) Before a start file says the record holds no such thing, search the code for it: the food record
+    stood in the generator all along. (d) A seat's time label can run minutes off the chair's clock, and seats correct
+    their own; the record's times are the chair's, by the transcript and the queue.
+  - 10. NOT DONE. Batch 2's ruling (three files); batch 1's built sha to the account's seat, then the city's lists old
+    beside new FOR THE OWNER; R1's diff read; the veil's comments diff read; the veil reader's start file; SERVER-VEIL
+    19's start file; a security reader's brief (by message); the private notes' next part.
