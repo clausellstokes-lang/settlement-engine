@@ -15,6 +15,11 @@ PLANTS = [
   ('A8 the houses in the order given', "  const houses = [...at.keys()].sort(byCode)", "  const houses = [...at.keys()]"),
   ('A9 a stopped row read as at work', "    const stopped = effectiveStatus(row) !== STATUS_ACTIVE || houseStoppedBySiege(r, row);", "    const stopped = houseStoppedBySiege(r, row);"),
   ('A10 a record with no food record read as fed', "  if (!fr || typeof fr !== 'object') throw new Error(", "  if (false) throw new Error("),
+  ('X1 the export list not read (SUPPLY 5, X (v))', "  for (const n of arr(econ.primaryExports)) {", "  for (const n of arr([])) {"),
+  ('X2 a class name handed on (SUPPLY 5, X (v))', "      if (g && g.class !== true && CARRIED_KINDS.includes(g.kind)) listed.add(k);", "      if (g && CARRIED_KINDS.includes(g.kind)) listed.add(k);"),
+  ('X3 a service or a condition handed on (SUPPLY 5, X (v))', "      if (g && g.class !== true && CARRIED_KINDS.includes(g.kind)) listed.add(k);", "      if (g && g.class !== true) listed.add(k);"),
+  ('X4 a code\'s trailing mark not struck (SUPPLY 5, X (v))', "    for (const k of goodsOfListName(n) || []) {", "    for (const k of (/\\(/.test(n) ? null : goodsOfListName(n)) || []) {"),
+  ('X5 the list unsorted (SUPPLY 5, X (v))', "listed: [...listed].sort(byCode) }", "listed: [...listed] }"),
 ]
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 orig = open(F).read(); h0 = sha(F); ht = sha(T); bad = 0

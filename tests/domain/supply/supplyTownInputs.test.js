@@ -8,11 +8,11 @@ import { supplyTownInputs, MAGICAL_TRADE_IDS } from '../../../src/domain/supply/
 import { supplyAccount } from '../../../src/domain/supply/supplyAccount.js';
 
 const FED = { growsMoreThanEats: false, band: 'secure', normalImportPct: 0 };
-const rec = ({ tier = 'town', route = 'road', terrain = 'plains', houses = [], native = [], depleted = [], stress = [], intended = [], lines = [], food = FED, magicExists } = {}) => ({
+const rec = ({ tier = 'town', route = 'road', terrain = 'plains', houses = [], native = [], depleted = [], stress = [], intended = [], lines = [], food = FED, magicExists, exports } = {}) => ({
   tier,
   config: { tradeRouteAccess: route, terrainType: terrain, nearbyResources: native, nearbyResourcesNative: native, nearbyResourcesNativeDepleted: depleted, stressTypes: stress, intendedStressTypes: intended, ...(magicExists === false ? { magicExists: false } : {}) },
   institutions: houses,
-  economicState: { activeChains: lines, ...(food ? { foodSecurity: { foodRecord: food } } : {}) },
+  economicState: { activeChains: lines, ...(food ? { foodSecurity: { foodRecord: food } } : {}), ...(exports ? { primaryExports: exports } : {}) },
 });
 const roadOf = (o) => supplyTownInputs(rec(o)).input.road;
 
@@ -86,6 +86,15 @@ describe('the food input', () => {
     expect(f({ growsMoreThanEats: false, band: 'secure', normalImportPct: 12 })).toBe('short');
     expect(f({ growsMoreThanEats: false, band: 'secure', normalImportPct: 0 })).toBe('fed');
     expect(() => f(null)).toThrow(/food record/);
+  });
+});
+
+describe('the export list (unit X, E-105 point 4 (c) (v))', () => {
+  it('read through the goods\' table letter for letter, a code\'s trailing mark struck: the carried goods alone, sorted; a service, a condition, a class name or an unresolved name is not handed on', () => {
+    const exports = ['Salt', 'Raw hides (transit)', 'Boots and shoes', 'Legal services', 'Fresh water (local oasis unavailable)', 'Preserved foods', 'Hides, sort of', 'Salt', 'Raw hide'];
+    expect(supplyTownInputs(rec({ exports })).input.listed).toEqual(['boots', 'raw_hides', 'salt']);
+    expect(supplyTownInputs(rec({})).input.listed).toEqual([]);
+    expect(supplyTownInputs(rec({ exports: ['Salt', 7, null] })).input.listed).toEqual(['salt']);
   });
 });
 

@@ -64,7 +64,7 @@ const carried = (g) => CARRIED_KINDS.includes(/** @type {any} */ (kindOf(g)));
 /** The road the account was worked on. @param {any} account @returns {'open' | 'closed'} */
 const roadOf = (account) => (account.road === 'closed' ? 'closed' : 'open');
 
-/** @typedef {{ law: number, thing: string, cls: string | null, label?: 'noGround' }} Breach */
+/** @typedef {{ law: number, thing: string, cls: string | null, label?: 'noGround' | 'refused' }} Breach */
 /** @param {number} law @param {string} thing @param {string | null} [cls] @returns {Breach} */
 const breach = (law, thing, cls = null) => ({ law, thing, cls });
 
@@ -128,7 +128,14 @@ export function law3(/** @type {any} */ record, /** @type {any} */ account) {
   return out;
 }
 
-/** LAW 4: every export has a maker. */
+/** UNIT X (the chair's line of 16:11 UTC, (c)): why the account refuses to sell a listed good made here, the road open. */
+const REFUSED = Object.freeze(['barFood', 'barShort', 'toOrder', 'ownUse', 'unnamedLand']);
+
+/**
+ * LAW 4: every export has a maker. UNIT X: a listed good made here that the account refuses to sell (a bar of E-105 point 4
+ * (c) (iv), or a standing rule: made to order, own use, unnamed land), the road open, is a breach under its own label
+ * (`label: 'refused'`), counted and not cured, as `noGround` is in law 1.
+ */
 export function law4(/** @type {any} */ record, /** @type {any} */ account) {
   /** @type {Breach[]} */
   const out = [];
@@ -136,6 +143,7 @@ export function law4(/** @type {any} */ record, /** @type {any} */ account) {
     if (!carried(g)) continue; // law 11's
     const a = account.goods[g];
     if (!a || a.makers.length === 0) out.push(breach(4, g));
+    else if (roadOf(account) === 'open' && REFUSED.includes(a.heldBecause)) out.push({ ...breach(4, g), label: /** @type {'refused'} */ ('refused') });
   }
   return out;
 }

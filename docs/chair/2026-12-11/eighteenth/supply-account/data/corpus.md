@@ -1,7 +1,7 @@
 # THE CORPUS (720 births) BY THE ACCOUNT
 
-Written 13:49 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit H), on the tree of its commit. Old beside new:
-this file as of `af0db78ec6` (unit C); every movement is unit H's (`H-run.md`).
+Written 15:56 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, the chair's correction of unit H), on the tree of its
+commit. Old beside new: this file as of `ce151fa977` (unit H); every movement is the correction's (`H2-run.md`).
 
 Houses with no recipe yet: 0. Roads: [["open",666],["closed",54]]. Food: [["over",195],["fed",18],["short",507]]. House states: [["short",498],["sound",26473],["stopped",139],["strained",2]].
 
@@ -57,10 +57,10 @@ planar_traders 2
 
 | Law | Class | Breaches |
 |---|---|---|
-| 10 | BREACH | 16541 |
+| 10 | BREACH | 16534 |
 | 11 | BREACH | 291 |
 | 12 | BREACH | 776 |
-| 1 | BREACH | 5849 |
+| 1 | BREACH | 5842 |
 | 1 | BREACH:noGround | 122 |
 | 1 | condition | 2 |
 | 1 | groundSpent | 80 |
@@ -74,7 +74,7 @@ planar_traders 2
 | 5 | BREACH | 168 |
 | 5 | groundUnworkable | 507 |
 | 7 | BREACH | 1125 |
-| 8 | BREACH | 378 |
+| 8 | BREACH | 457 |
 | 9 | BREACH | 1280 |
 
 ## The breaches no class holds, most frequent first (top 60)
@@ -83,6 +83,8 @@ planar_traders 2
 |---|---|---|
 | 2 | metal_goods | 316 |
 | 10 | export:metal_goods | 316 |
+| 1 | cloth | 308 |
+| 10 | import:cloth | 308 |
 | 2 | furniture | 300 |
 | 10 | export:furniture | 300 |
 | 2 | clothing | 298 |
@@ -92,8 +94,6 @@ planar_traders 2
 | 3 | raw_materials | 283 |
 | 2 | nails | 282 |
 | 10 | export:nails | 282 |
-| 1 | fine_cloth | 271 |
-| 10 | import:fine_cloth | 271 |
 | 2 | meat | 261 |
 | 10 | export:meat | 261 |
 | 2 | herbal_remedies | 259 |

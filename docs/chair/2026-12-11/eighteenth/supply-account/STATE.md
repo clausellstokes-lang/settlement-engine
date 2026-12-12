@@ -1,3 +1,113 @@
+# SUPPLY 5: STATE (the one supply builder of the eighteenth chair; this section first)
+
+a32e9da9a2b1f96b150a4275650d99ae8fa12666
+
+Seated by pointer on `lane/supply-account-2026-12-12`, its one writer from now; the lane by name at the expected tip
+above. The checkout stood at `0879a6906a` (a strict ancestor, 31 behind, nothing ahead, clean): fetched by the explicit
+refspec, fast-forwarded with --ff-only; HEAD equal letter for letter. Start file `prompts/START-SUPPLY-5.txt` on the record
+at `87c45377c6` (its first paragraph ends "written 15:54 UTC on 2026-12-12)"). Unit 0 (the townsfolk's cloth, E-116 point 9
+(d)) was built by SUPPLY 4 at the tip and accepted by the chair. SUPPLY 4's sections follow below, whole.
+
+## THE BASE (sent 16:08 UTC)
+
+| Check | Result |
+|---|---|
+| The five supply test files by name | 725 of 725 |
+| Type ratchet | 167, ceiling 167, exit 0 |
+| Domain strict | 1113, ceiling 1113, exit 0 |
+| Lint | exit 0 (0 errors; warnings outside the lane) |
+| Red at the base | none |
+
+## X'S ONE MESSAGE (sent 16:12 UTC; the turn ended for the chair's line)
+
+Measured by the new `tools/x-measure.mjs` (output `data/X-measure.md`), the account as it stands. The export names resolve:
+carried 3,937, service 2,307, class 216, condition 82, nothing 71. PROPOSED: `input.listed` (carried goods of the record's
+export list, by the laws' `goodsOfListName`); output `must`, `may` (sorted, bars applied, empty with the road closed) and
+`goods[g].pool`; a MAY good sold where listed (`soldBecause: 'listed'`), else held `taken`. MEDIANS (H1 counted a taker,
+thorp to metropolis): MUST 3, 4, 5, 4, 3, 2; MAY 1, 2, 6, 13, 38, 48; listed MAY 0, 0, 1, 2, 5, 4 (H1 not counted: MUST 4,
+5, 7, 11, 22, 25). ASKED: (a) H1 a taker (leaning yes); (b) the bar's eaten set: the letter (eat, alsoEat, the held foods)
+refuses 369 listed sales, without alsoEat 186 (leaning the letter); (c) a listed good refused (a bar; arms made to order
+22) counted by law 4 under the label `refused`.
+
+## THE CHAIR'S LINE ON X (its message queued 16:11 UTC; on the record as E-118 point 3)
+
+The input, the two pools and the arms ACCEPTED as proposed. (a) H1, the townsfolk's use of every finished good made here,
+IS A TAKER (E-105 point 4 (c) (iii)): such a good is MAY. (b) THE BAR'S EATEN SET BY THE LETTER: the eat and alsoEat rows
+and the held foods; the run names the 369 by good and tier. (c) A listed good made here that the account refuses is LAW 4'S
+BREACH under its own label `refused`, counted and not cured; the count by cause. THE FIELDS ARE FIXED BY NAME (the engine
+step reads them): `input.listed`, the output's `must` and `may`, each good's `pool`, `soldBecause: 'listed'`.
+
+## UNIT X: WHAT IS SOLD, MUST AND MAY (E-105 point 4 (c), the widening of (d)) (BUILT, the commit after this line)
+
+ADAPTER: `input.listed`, the carried goods of `economicState.primaryExports`, each name by the laws' `goodsOfListName`
+(letter for letter, a code's trailing mark struck); a service, a condition, a class name or an unresolved name is not handed
+on; sorted. ACCOUNT, the road open: MUST, a carried good made here that no one here takes (`noTaker`), or the crop of a town
+over (`foodOver`), sold; MAY, one someone here takes (a house's need, use or want, or the townsfolk's, H1 among them), used,
+and sold only where listed (`soldBecause: 'listed'`), else held `taken`; THE BARS: a good the townsfolk eat while the town is
+short or only fed (`barFood`), a good a taker here is short of (`barShort`): in no pool, never sold; the standing rules (made
+to order, own use, unnamed land) in no pool. Output `must`, `may` (sorted; empty with the road closed) and each good's `pool`.
+The held line of the food goods (`heldBecause: 'food'`) and the worked line (`'worked'`) and the sale `usedAsIs` are gone:
+X replaces them. LAWS: law 4 counts a listed good made here that the account refuses, the road open, under `label:
+'refused'` (the bars, made to order, own use, unnamed land).
+
+| Step | Result |
+|---|---|
+| Red at the base | 10 of 102 in the three domain files (the eight account arms, the adapter's, the laws'), every one new |
+| Green | the five supply test files 735 of 735 |
+| Plants | `a1-plants.py` P69 to P79 each red, P1 to P68 again red but two (below); P15 re-anchored on X's bar of food; `laws-plants.py` X1 to X4 and the laws' own red (L4 re-anchored: its line now heads an else); `adapter-plants.py` X1 to X5 and A1 to A10 red; sha256 EQUAL after (account `58388a04...`, its test `2dc37162...`, laws `3f954745...`, its test `32d084f9...`, adapter `bf0e7e2e...`, its test `97ea381c...`) |
+
+TWO PLANTS NOW GREEN, EACH NAMED, NOT RE-ARMED: P6 ("a house making only services stops a sale") and P20 ("a held food
+with no taker leaves no end"). P6 guarded the rule that only a house working a good into a carried good stops its sale,
+which X (d) strikes: any taker makes a good MAY; the output's `workers` field stays and no law reads it (OPTIONAL FOLLOW-UP,
+NOT BUILT: drop it). P20's case, malt with no brewer in a town not over, is now MUST and sold (clause (ii): it has no other
+end); the line it plants on (`kept` where nothing else gave an end) now serves only a good of own use that no one takes,
+which no arm builds.
+
+PINS MOVED TO X'S RULE (old, then new; each the ruled change, none loosened): case 1 boots, case 5 clothing, the end of a
+made good's bread, the town hall's paper, H1's tools, K5's honey with a chandler, unit H's tools: sold `usedAsIs`, then MAY
+held `taken`; case 6 stone: the same, and listed it is sold `listed` (added); the ale, the fed town's flour and fish, the
+grain with no mill, the mill's grain not over: held `food` or `worked`, then `barFood`; malt with no brewer: kept, then
+MUST sold `noTaker`; K3 beside a mill: sold `usedAsIs`, then (the town over, flour listed) sold `listed`; K2's village smith:
+tools sold, then MAY unlisted, no sale; K2's arms beside the metalworkers: `usedAsIs`, then listed and `listed`; the laws'
+law 2 and law 10 pins: the boots no longer sold off the list. Four titles say so.
+
+THE PROOF (clause (viii); `tools/x-proof.mjs`, `data/X-proof.md`): GOODS MADE HERE WITHOUT AN END 0 over the 720. Medians
+by tier (thorp to metropolis): MUST 3, 4, 5, 4, 3, 2 (the reader 0, 0, 1, 1, 3, 3 before the living land's raw goods); MAY
+1, 2, 6, 13, 38, 48 (the reader 1, 2, 7, 12, 28, 35; the widening and H1 add the rest); MAY today's list names 0, 0, 1, 2,
+5, 4; sold 4, 5, 6, 6, 9, 6 (today's lists 3, 4, 5, 10, 16, 18: the draw's to fill). LAW 4 `refused` 392: the bar of food
+369 (13, 13, 30, 83, 130, 100), a short taker 0 (it cannot arise with the road open: a carried need unmet there is brought
+in), made to order 22 (0, 0, 3, 19, 0, 0), own use 1, unnamed land 0. THE 369 BY GOOD: honey 133, flour 95, wildfowl 48,
+game 42, fish 29, dates 19, salted fish 2, grain 1. A LISTED SALT, GAME OR WILDFOWL SOLD: 61 sales (three: r2r-hamlet-3
+salt, r2r-hamlet-38 game, r2r-thorp-3 wildfowl, each where food is over or the good is salt). A LISTED FOOD REFUSED WHILE
+FOOD IS SHORT: the planted town of the bar's arm (game meat, short and fed).
+
+THE RUN AGAIN (`data/X-run.md`, old `a32e9da9a2`): 641 towns' lists move. Law 2 10,692 to 1,634 and law 10 16,534 to 7,476
+(what the townsfolk or a house take is no longer sold off the list); law 2's lawful `foodHeld` 1 to 0; LAW 4 `refused` 0 to
+392 (the engine step's: its lists carry none); law 8 457 to 459. Houses by state unmoved. Medians sold 5, 7, 11, 16, 33, 39
+to 4, 5, 6, 6, 9, 6; brought in unmoved. ARMS SOLD 0, 0, 0, 0, 40, 11 to 0, 0, 0, 0, 56, 17: the metalworkers' arms, taken
+by a house that makes a carried good, were held as worked and are now MAY, sold where today's list names them (the
+widening of (d)). Sold no more where barred or unlisted, among them honey, flour, fish, wildfowl and game; sold newly, fish
+2, flour 4, malt 1 (MUST or listed).
+
+PUSHED `6161d4794f1d05ca5bbcf6927d92d74a52369f40` (16:32 UTC; hook exit 0; sent at once).
+
+## LISTS G AND W, PROPOSED, NOTHING BUILT (sent for the chair's rulings row by row; the turn ends there)
+
+Machine-made by the new `tools/gw-list.mjs` (`data/GW-list.md`): 39 rows from the tables as they stand, each with a
+proposal READ or JUDGED; the tool fails on a row with no proposal or a proposal with no row. The corpus facts cited by the
+new `tools/gw-count.mjs` (`data/GW-count.md`). G, 13 rows: dairy struck from three grounds (the dairy farmer makes it,
+READ); beeswax struck from the foraging areas, the beekeeper its maker (READ); reagents and refined precious metals struck
+(READ); rare texts, healing waters and hunting trophies re-kinded raw (JUDGED); feathers given by marshlands too (JUDGED;
+179 towns bring feathers in, 47 of them name marshlands); THE GEM DEPOSITS AND THE PRECIOUS-METAL GROUND: NO HOUSE WINS
+THEM (READ: the mine's sentence names iron ore, coal and stone); leaning, the mine and the open-cast mine win them under
+unit D (gems sound in 115 towns, 14 with a mine; precious metals sound in 91, 17 with a mine), else they lie unworked.
+W, 26 rows: nine first members bought over the road and made nowhere (makers proposed: the stable master's draft horses
+READ; fodder raw from the land, the weavers' canvas and linen, the glassmakers' glass JUDGED; A GOOD OF THE FAR ROAD for
+pack animals, dyes, fine cloth, incense, paper and enslaved people); six later members never reached, struck; five rows of
+the townsfolk's uses that never fire, struck; four made and taken nowhere (palm products and pig iron struck; the grove's
+ritual components and sacred wood used by the druids, and sacred wood by the woodcarver). Finished goods made and taken
+nowhere are closed by H1 (no row); goods neither taken nor made (38 names of today's tables) are outside the law (no row).
+
 # SUPPLY 4: STATE (the one supply builder of the eighteenth chair; this section first)
 
 Seated by pointer on `lane/supply-account-2026-12-12`, its one writer from now; the lane by name at the expected tip
@@ -218,6 +328,29 @@ CITY unmoved. NAMED FOR THE CHAIR: fine cloth brought in to 103 hamlets and 97 v
 reads through the goods' table; if the chair reads "Quality cloth" as cloth, it is one row of the table of goods or of
 these rows.
 
+PUSHED `ce151fa977bba7a9da1a0f08ff1be78a4b84a658` (13:53 UTC; hook exit 0; sent at once; turn ended for the count). H
+ACCEPTED by the chair (its session down from about 13:45 to 15:45 UTC) WITH ONE CORRECTION; THE HARNESS COUNTED 482,379.
+
+## UNIT H, THE CHAIR'S CORRECTION (its message of 15:49 UTC) (BUILT, the commit after this line)
+
+THE TOWNSFOLK'S WEAR IN A HAMLET AND A VILLAGE IS PLAIN CLOTH (and clothing in a village), NOT FINE CLOTH: the rows below
+a town are the engine's labels with "Quality" not taken into fine cloth (JUDGED, the chair); fine cloth stays the great
+houses' want. Hamlet wear `[cloth]`; village wear `[cloth, clothing]`. THE GOODS' TABLE IS UNCHANGED ("Quality cloth" on a
+list still resolves to fine cloth; the lists are the engine step's).
+
+| Step | Result |
+|---|---|
+| Red at the base | 2 of 66 (the new arm; H (i)'s rows) |
+| The arm | a hamlet and a village with a weaver take its cloth at home and bring in none; with no weaver and the road open they bring in cloth, never fine cloth; a village's tailor's clothing taken at home |
+| Green | the five supply test files 725 of 725 |
+| Plants | P67 (a hamlet's wear fine cloth again), P68 (a village's) and P1 to P66 each red; sha256 EQUAL (account `272e8ab6...`, its test `0a46b7e8...`) |
+| Gates | ratchet 167; domain strict 1113; eslint exit 0 |
+
+THE RUN AGAIN (`data/H2-run.md`, old `ce151fa977`): brought in by tier (thorp to metropolis): fine cloth -0, 103, 97, 0,
+0, 0; cloth +0, 103, 90, 0, 0, 0 (seven villages make their cloth or clothing). Law 1 5,849 to 5,842 and law 10 16,541 to
+16,534 (fine cloth 271 to 71, cloth 115 to 308); law 8 378 to 457 (wool and flax sold beside cloth brought in: the weavers'
+middle step done abroad, law 8's own class). Medians, states and the city unmoved.
+
 ## THE ENGINE STEP (what it is owed; each in one sentence)
 
 1. A deposit house with no named ground (E-104 point 4 (e)), by the withholding law extended to the deposits; since unit C it is law 1's `noGround` breach by name (122 by the account), the bar zero (E-110 point 5 (b)).
@@ -231,8 +364,9 @@ these rows.
 
 ## RESUME PLAN (SUPPLY 4, AT ITS CLOSE; a successor starts here alone)
 
-BUILT BY SUPPLY 4, each accepted by the chair on its read of the diff (H's read is owed): K's rows `cd71eacbac`; D
-`1b02459930`; K2 `08dfa07c49`; S2 `4928a33231`; C `af0db78ec6`; H (the commit after H's line). The order and every ruling
+BUILT BY SUPPLY 4, each accepted by the chair on its read of the diff (the correction's read is owed): K's rows
+`cd71eacbac`; D `1b02459930`; K2 `08dfa07c49`; S2 `4928a33231`; C `af0db78ec6`; H `ce151fa977`; H's correction (the commit
+after its line). SUPPLY 4 CLOSED at it; SUPPLY 5 takes the lane from here. The order and every ruling
 are on the chair's record (E-107 point 2, E-111, E-112, E-113, E-115 point 3).
 
 NEXT, IN THIS ORDER (the chair, 13:40 UTC):
@@ -261,10 +395,10 @@ THE TOOLS AND PLANTS (under `tools/`, run from the root): `oldnew-run.mjs <old-c
 new, birth by birth over the 720 (the five supply files at the old commit written to os.tmpdir; laws by class with
 `BREACH:noGround`; states; medians; lists moved by tier; arms; K's wants; `noGround` by house and tier), about 3 minutes;
 `a3-run.mjs city|corpus <out.md>` the two standing files under `data/`, about 1 and 3 minutes; `s9-measure.mjs` the
-stand-in count. Plants: `a1-plants.py` P1 to P67 (the account; about 10 minutes), `laws-plants.py` (with C1 to C3),
+stand-in count. Plants: `a1-plants.py` P1 to P68 (the account; about 10 minutes), `laws-plants.py` (with C1 to C3),
 `adapter-plants.py`, `lf-plants.py` LF1 to LF4 and `k-plants.py` K1 to K14 (the tables). Each restores its file and shows
 its sha256 equal. The five supply test files, `tests/domain/supply/{supplyAccount,supplyLaws,supplyTownInputs}.test.js`
-and `tests/joins/{supplyGoods,supplyRecipes}.test.js`: 724 of 724 at H.
+and `tests/joins/{supplyGoods,supplyRecipes}.test.js`: 725 of 725 at the close.
 
 # SUPPLY 3: STATE (the one supply builder of the eighteenth chair; its section, whole, below SUPPLY 4's)
 
