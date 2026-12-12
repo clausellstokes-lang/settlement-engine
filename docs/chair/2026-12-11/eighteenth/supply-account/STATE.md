@@ -39,7 +39,7 @@ two) in 125 s, kept in scratch. The tool: `tools/a0-inputs.mjs <corpus.json>`.
 | A ground standing in for another | Kept on the line (`substituteActive`, `resourceInputKey`; 535 lines). NOT AN INPUT of the account: it is derived from `SUPPLY_GROUNDS[*].standsInFor` (a ground that stands in for a ground that is not sound here, for a good both give). | MEASURED, JUDGED (derived beats copied) |
 | The facts of the place | `facts/water.js :: waterOf` (river, maritime, none), `facts/terrain.js :: tradeRouteOf`, `terrainClassOf`: the keys of SUPPLY 1's `SUPPLY_PLACE_GIVES` proposal (`water:river`, `water:coast`, `route:<...>`, `terrain:<class>`). | READ |
 | THE ROAD | `config.tradeRouteAccess`: road 303, river 150, crossroads 115, port 93, isolated 61 (no town holds `none`). A siege: `config.stressTypes` or `intendedStressTypes` holds `under_siege` (31 towns; none by the intended list alone). Magical trade: `priorityHelpers.js :: hasTeleportationInfra` (63 towns; it matches name fragments, "teleportation", "planar", "extradimensional", "airship": a LIKENESS, law 12's class; by the four exact ids `teleportation_circle`, `airship_docking_high_magic`, `planar_embassy`, `planar_traders` with magic on, the same 63). The poor road: `facts/tradeReach.js :: minorRoutesReach` (isolated, no siege, village or larger), the one reader the economy ruled. | MEASURED, READ |
-| The road, as the adapter would read it | OPEN 656: an ordinary route 586; magical trade 63 (metropolis 29, city 18, town 16); a poor road 17 (isolated village 15, town 2). CLOSED 64: isolated thorp or hamlet 28; a siege 26. BY SEA ONLY 2: a siege at a port (today's exports "naval route only"). THE START FILE'S ONE FACT IS A YES OR NO; the two by sea are named for the chair (proposed: open, since goods are carried). | MEASURED, JUDGED |
+| The road, as the adapter would read it | CORRECTED at 06:44 UTC (A0 as sent said open 656 and closed 64: an error of addition, caught by the chair, who saw that 28 and 26 left ten unsaid). THE WHOLE PARTITION OF THE 722: OPEN 666, an ordinary route 586 (thorp 99, hamlet 103, village 98, town 99, city 100, metropolis 87), magical trade 63 (metropolis 29, city 18, town 16), a poor road 17 (isolated village 15, isolated town 2); CLOSED 54, isolated thorp 16, isolated hamlet 12, a siege 26 (thorp 5, hamlet 5, village 7, town 3, city 3, metropolis 3); BY SEA UNDER A SIEGE 2 (thorp 1, metropolis 1), OPEN BY THE CHAIR'S RULING. So the account's road: open 668, closed 54. | MEASURED |
 | Today's engine reads the road three ways | `deriveImportsFromChains` brings nothing in only for an isolated thorp, hamlet or village; `deriveNecessityImports` brings in nothing for ANY isolated town; the trade needs call an isolated village or larger a poor road. The account takes the one reader (`minorRoutesReach`) and the engine step inherits it. NAMED: a fault of today's engine, a class of law 9 (a reason untrue by the record's own facts), not cured here. | READ |
 
 ### A0 (2): THE ACCOUNT'S SHAPES (proposed)
@@ -211,6 +211,58 @@ DIFFERENCE OF SUBSTANCE (the ordered list, home first, the first carried member 
 shape for a house of trade; one closed field for a service over an open road, finance among them, with no road the house
 short). Two points that ruling leaves open and A0 proposes: whether a house takes every member made at home (A0 (4));
 and that `trade_access` is had exactly where the road is open (A0 (5)).
+
+## THE CHAIR'S RULING ON A0 (its message queued 06:43 UTC), HELD; EACH LINE BINDS A1
+
+ACCEPTED: the input and output shapes but a good's one state; a need's sources and their order; the fixed point; a
+ground's use; the adapter's readings. The two faults of today's engine go to the owner as found. (a) EVERY MEMBER MADE AT
+HOME IS TAKEN, with the one-step rule binding SUPPLY 2's rows (a raw good beside its own worked good only where the house
+itself works either); an arm at A1. (b) FIELDS: `wins` on a recipe; `class: true` on a good; `reach: 'here' | 'road'` on
+a service; `tradeHouse: true` on a recipe (SUPPLY 2's). (c) `trade_access` had exactly where the road is open. A HOUSE OF
+TRADE IS KNOWN BY `tradeHouse`, never inferred; it takes no good (the market's second need struck); a local market may
+need nothing (SUPPLY 2's two forms, ruled with its batch); `tradeThrough` the marked houses at work and sound where the
+road is open. (d) By sea under a siege: open. Magical trade by the four exact ids. The whole partition above. (e) THE
+HOUSEHOLDS, two kinds of row told apart by one closed field: THEY BUY (brought in where not made here and the road is
+open; short where it is closed): EAT [grain, flour, bread, fish, meat, game_meat]; SALT [salt]; for a city and a
+metropolis METAL GOODS [metal_goods, tools] and BUILDING WOOD [timber, sawn_timber]. THEY TAKE AND NEVER BUY: WEAR
+[clothing, cloth], BURN [firewood, peat, charcoal, coal]: taken where made here, never brought in, never a shortage.
+(f) SHORT the sixth state; a service over the road its own; noRecipe apart; words the page's. One cause more:
+`noGround` (a house that wins a ground where none stands). A SOUND GROUND GIVES ITS GOODS WITH NO HOUSE; it lies unworked
+only where nothing it gives is taken here or sold. (g) NOT AS PROPOSED: a carried good made here is SOLD where the road is
+open UNLESS A HOUSE HERE WORKS IT INTO A GOOD (a taker whose recipe makes a carried good); the households and a house
+making only services USE it and do not stop its sale: both used and sold, the reason kept (no taker here; used here as
+it is). Road closed: never sold; used where taken, kept where not. The shape in A0b. (h) THE FOOD RECORD HOLDS A BAND:
+A0b, one message before A1, reads `foodBalance.js :: deriveFoodRecord` and `foodSurplus.js`, the bands over the 722, the
+one plain input, the rule, and (g)'s shape. (i) Cases 6 and 7 as worked are told to the owner, with (g)'s end for the
+stone; where SUPPLY 2's ruled rows of batch 1 (`503651789374` on its branch) differ from the assumed ones, the arms
+follow the ruled rows.
+
+## A0b: THE FOOD RECORD AND THE SHAPE OF (g) (sent 06:52 UTC; AWAITING THE CHAIR)
+
+READ: `economy/foodBalance.js :: deriveFoodRecord` (the band is the gap left after ordinary supply and magic;
+`growsMoreThanEats`; `grownPct`; `normalImportPct`); `domain/foodSurplus.js` (`offersFoodSurplus`: grows more than it eats
+and no famine; surplus goods and own-food processed goods held otherwise; milled flour, the catch and the wild exempt
+today). MEASURED (`tools/a0b-food.mjs`, 722 births): NO TOWN REACHES THE BAND `surplus`; the 195 that grow more than they
+eat all read `secure`. Bands: secure 594, pressured 45, famine 44, deficit 25, importDependent 14.
+
+| `food` (proposed, the one input) | The record's rule | Towns | The account |
+|---|---|---|---|
+| over | `offersFoodSurplus` | 195 | home first; the eat goods sold by (g) |
+| short | not over, and a gap remains or ordinary supply brings food in (`normalImportPct` > 0: 380 secure) | 508 | grain brought in for the households beside what is made here, cause `foodShort`; no road: the households short (`foodShort`, `noRoad`) |
+| fed | the rest (grows its need, or magic closes the gap) | 19 | home first |
+
+FOOD GOODS: the six of the households' EAT row, held unless over (used here, never sold). Today 203 such items are sold in
+towns not over (flour 101, fish 58, game 43, grain 1, under today's exemptions); 10 towns over import grain (law 7). For
+the chair: hold all six (proposed, law 9) or keep today's exemptions.
+(g)'s SHAPE: per good `ends` (sorted subset of used, sold, kept, broughtIn, unmet, given, overRoad, had, notHad),
+`workers`, `soldBecause` (noTaker, usedAsIs, or null), `heldBecause` (worked, food, or null); an export `{ good, makers,
+because }`.
+
+## A1: IN HAND (not committed until A0b is ruled)
+
+`src/domain/supply/supplyAccount.js` and `tests/domain/supply/supplyAccount.test.js`: 33 arms green on what stands ruled
+(the seven cases, the two market towns, the arms of law). On A0b's ruling: the food input and rule, `heldBecause`, their
+arms; red at the base shown; plants; then the one commit.
 
 ## RESUME PLAN (a successor starts here alone)
 
