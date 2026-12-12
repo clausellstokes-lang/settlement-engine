@@ -8597,3 +8597,65 @@ The pick-up file beside this one is kept current; this file is the record of rul
     lane merges the account's lane at each unit, so the account's lane does not stand without its writer. Then LOOK
     LEDGER 8; SERVER-VEIL CHECK 3 after the veil's last builder; a reader of the Create lane (point 6); the houses'
     next seat; T-68's table. THE COUNT IS FOUR: SUPPLY 4, SERVER-VEIL 20, LOOK PEOPLE 3, ENGINE STEP 1.
+- **E-117 SUPPLY 4 CLOSED AND SUPPLY 5 SEATED IN ITS PLACE; THE PEOPLE'S BUILDER STOPPED TWICE AT THE KIT'S PICKS,
+  RIGHTLY, AND IS RULED: THE SERVICES BILL TAKES THE KIT'S SECTION FOLD (written 16:07 UTC on 2026-12-12).**
+  - 1. PUSH 113 LANDED at 15:58:27 UTC: the record's remote equal to its head at
+    `87c45377c61e83f9441faa9027fffeef2935c5b4` (E-116). The hook exited 0.
+  - 2. SUPPLY 4 CLOSED: `SUPPLY 4 BUILT a32e9da9a2b1f96b150a4275650d99ae8fa12666` (queued 16:00:05 UTC). THE
+    CORRECTION OF E-116 point 9 (d), ITS SOURCE DIFF READ WHOLE BY THE CHAIR: hamlet wear [cloth], village wear
+    [cloth, clothing]; its comment names these rows the engine's labels below a town with "Quality" not taken into
+    fine cloth, and fine cloth the great houses' want; the goods' table unchanged; one new arm, red first (2 of 66).
+    ACCEPTED.
+    - (a) ITS RUN, old `ce151fa977` beside new: fine cloth brought in, thorp to metropolis, -0, 103, 97, 0, 0, 0 (271
+      to 71 in all); cloth +0, 103, 90, 0, 0, 0 (seven villages make their own cloth or clothing); law 1 5,849 to
+      5,842; law 10 16,541 to 16,534; law 8 378 to 457 (wool and flax sold beside cloth brought in: the weavers'
+      middle step done abroad, law 8's own class); the medians, the states and the city unmoved. The five supply test
+      files 725 of 725; plants P1 to P68 each red, every file's sha256 read equal; ratchet 167, strict 1113, lint 0.
+    - (b) The lane by name at its close at 16:01 UTC; the seat read idle with nothing unpushed at 16:02 UTC; the
+      harness counted it at 496,022 at its close, where it estimated 450,000. BUILT BY SUPPLY 4: K's rows, D, K2, S2,
+      C, H and H's correction. ITS RESUME PLAN READ: X first, with its one message; then the lists G and W; then list
+      P.
+  - 3. SUPPLY 5 SEATED at 16:03 UTC, `session_01FE9mEtzgD2UDqqt53mKiq3`, in SUPPLY 4's place, by pointer to
+    `prompts/START-SUPPLY-5.txt` (the record at `87c45377c6`), the expected tip `a32e9da9a2`. UNIT 0 IS NOT LEFT
+    (point 2): after its base, its next message is X's one message before its build. Its seating message names the
+    seats beside it, none of whose files are its own: the engine step, which will read the MUST and MAY pools by the
+    field names X's message proposes; the served veil; the people's lane.
+  - 4. LOOK PEOPLE 3 STOPPED TWICE AT THE KIT'S PICKS, BOTH STOPS RIGHT.
+    - (a) THE FIRST (queued 15:51:20 UTC): with the kit's two commits picked locally (K5, the section fold's form; K6,
+      a hint's panel kept inside the window), the drift guard of the look's pages stood red: those pages inline the
+      kit's sheet, and the look lane's minting of K5 and K6, `8487e71bf1`, was not picked. RULED (sent 15:55 UTC):
+      pick that minting unedited after K6; re-mint the houses' eight pages, which inline the same sheet, in a commit
+      of their own, with proofs that each diff is the inlined sheet alone, that the pixels are identical, and that the
+      drift guard is green on the 45 pages; the signing is the chair's (E-49 point 1 (c)), on its own read of the
+      diffs after the push.
+    - (b) THE SECOND (queued 15:57:47 UTC), AT THE PROOF OF PIXELS: the minting applied clean; the eight pages
+      re-minted, each diff the sheet alone, 8 of 8; the four Institutions pages identical at both widths; THE FOUR
+      SERVICES PAGES (the city and the thorp, both faces) MOVE at both widths, each stable on a repeat. THE CAUSE,
+      read in a real browser: the Services bill draws its categories with the kit's section fold, and K5 gave the fold
+      the kit's form wherever it is drawn: each head grows from 32 to 44 px with its rule, its room, its pointer and
+      the kit's marks shut and open; the thorp's page grows from 980 to 1083 px. The look lane's 37 pages hold no
+      Services bill, so that lane's proof could not see it. Also named, and not a stop: 14 of the look lane's city
+      pages differ from the seat's by one line each, exactly as before the pick; the seat's pages are minted from its
+      own tree.
+    - (c) RULED (sent 16:02 UTC): THE SERVICES BILL TAKES THE KIT'S SECTION FOLD, ACCEPTED. E-67 point 3, as E-68
+      point 2 amends it, rules that a section fold looks and works as one wherever it is drawn, gaining the form on
+      every page but the ledger's, shown old beside new; K5 built that ruling, and its builder measured this very move
+      on the houses' bill (the look lane's STATE, unit K5's measure, part (4)). All eight re-minted in one commit of
+      their own, its proofs: the sheet alone, 8 of 8; the Institutions four identical at both widths; for the Services
+      four, one table old beside new of each page's height at both widths, each fold head's height, and the visible
+      text equal; the drift guard green on the 45; the three push gates and its walker files. One push of the three
+      picks and the eight pages, then unit 4's towns and pages in the same turn. The chair reads the eight diffs and
+      the seat's table, and the signing is then recorded.
+    - (d) THE HOUSES' LANE HAS ALREADY ANSWERED K5 ON ITS OWN PAGES, after the people's lane parted from it at
+      `dac8870ae`, with two rules in the bill's sheet: the band's exception (E-105 point 6 (c): a fold's head inside
+      the criminal services' black band draws no rule and takes no room) and unit T (E-106 point 4 (a): the first fold
+      under the Services search field draws no rule of its own). The people's lane picks neither: the bill's sheet is
+      the houses' file. So the people's copies of the four Services pages may show the band's top doubled and a rule
+      under the search field: NOT A STOP. THE HOUSES' EIGHT PAGES ARE THE HOUSES' LANE'S AT THE JOIN: both lanes
+      change them, so they are minted again there from the joined tree; the bill's sheet, changed on the houses' lane
+      alone, comes whole from it. The pictures of Services the owner sees come from the houses' lane (E-106 point 9),
+      never from these copies. Sent to the seat at 16:06 UTC, asking nothing: one sentence of STATE with its next
+      push.
+  - 5. THE QUEUE (E-116 point 11): LOOK LEDGER 8 takes the next place that frees; then SERVER-VEIL CHECK 3 after the
+    veil's last builder; a reader of the Create lane; the houses' next seat; T-68's table; a security reader. THE
+    COUNT IS FOUR: SUPPLY 5, SERVER-VEIL 20, LOOK PEOPLE 3, ENGINE STEP 1.
