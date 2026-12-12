@@ -31,6 +31,16 @@ After: `organicSamples`, `organicOneForm`, `lookOrder`, `ledgerLinkForm`, `verbH
 FOR THE CHAIR'S SIGNING (E-49 point 1 (c)): the pages of both mintings, the colon's moved pins and the guards' PENDING lines, as
 LOOK LEDGER 9's UNIT CL and UNIT VIA name them.
 
+## THE COLON'S PICTURES (CONFIRMED, the commit is this section's own, pushed alone)
+`docs/chair/2026-12-11/eighteenth/look-ledger/pictures/colon/` (`colon-1440.png`, `colon-390.png`, its README): the five rows of
+LOOK LEDGER 9's RESUME PLAN step 5, old (the pages at `988aa5c6c3`) beside new (at `d3ff7026f6`), at 1440 and 390, deviceScaleFactor
+2, the container's Chromium, the pages served as minted. Read by name: the pictures seat's tools on
+`lane/dossier-look-ledger-pictures-2026-12-11` at 3bfdd3ad71 (`HOW.md`, `compose.py`, `take.mjs`); `compose.py` lays them out with
+its two side labels changed. Scratch, not on the lane: an element shot per row and side (every enclosing fold opened and the
+element's own folds, sticky heads set in place, the element's screenshot). NAMED: no card on the sample pages carries a tie
+(the people's cards' labels are Flaw, Temperament, Constraint, Wants, Standing, How they deal, Secret, Hidden allegiance), so the
+card row shows none; the row's title says so.
+
 # LOOK LEDGER 9 (the eighteenth chair; `git rev-parse HEAD` at seating: 988aa5c6c39b4e7ec7bc2266701b6e96344f0677; seated 2026-12-12, the first clock read 17:40 UTC; this section written from 18:25 UTC; CLOSED `LOOK LEDGER 9 BUILT 6f45ad2b14`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-9.txt` on the record (its first paragraph ends "written
 17:32 UTC on 2026-12-12)", checked; the record at 497b26d66b); COMMON-EIGHTEENTH read whole; LOOK LEDGER 8 below read whole; E-34
