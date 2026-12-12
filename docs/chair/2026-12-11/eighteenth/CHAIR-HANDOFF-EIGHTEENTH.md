@@ -4492,3 +4492,39 @@ The pick-up file beside this one is kept current; this file is the record of rul
     of any seat tonight. Said to the seat with the chair's next message.
   - 7. THE COUNT IS FOUR: SITE-PAGE CREATE S, LOOK FRAME 5, LOOK LEDGER 5, LOOK HOUSES 7. WAITING: LOOK PEOPLE 1 (the
     first look place that frees), SERVER-VEIL 18 (all else's place, when the Create seat closes).
+- **E-78 THE OWNER'S FOURTH WORD ON THE SEARCH IS BUILT AND ITS CENSUS SIGNED BY THE CHAIR; TWO RULINGS HAD NOT
+  REACHED LOOK LEDGER 5 AND WENT AGAIN TO INTERRUPT; TWO SEATS' LINES LOWERED (written 02:31 UTC on 2026-12-12).**
+  - 1. PUSH 76 LANDED: the record at 5ea3cf48821df19cdcdb58f3043646fbc8205a5b, remote equal to head, 02:30 UTC.
+  - 2. SITE-PAGE CREATE S: CURE (m) IS BUILT AND PUSHED, `e9cd8d6869aed07bddcdeda8dd0d0deac309edd6` (the owner's
+    fourth word of 2026-12-11 on the search: a screen reader is told the count, and whether a category is open). By
+    the seat's report (DATA): its arm red two of two at the base and green at the tip; five plants, each red, each
+    file restored equal by sha256; 56 of 57 gates, the one red the base's own.
+    - (a) THE CHAIR READ THE DIFF. Institutions' category heads and Trade's two list heads now say whether they are
+      open. One polite region that no eye sees says each fold's name with its count line, in the page's own words,
+      once the typed text has stood unchanged for half a second; it is emptied when the text changes, so nothing is
+      said on a key; it is drawn only while a text stands, so nothing of the section at rest moves and no pin moved.
+    - (b) SIGNED BY THE CHAIR (the third signing; E-49 point 1 (c)): THE CENSUS
+      `tests/components/createAdvancedCensus.expected.json`, on the chair's own count over the file at the base and at
+      the tip, both tiers. Folded rows equal (50 and 51). Opened rows 387 and 388 as before; 13 of them gain one field
+      that says the head is shut and nothing else of any row moves: Institutions' 11 category heads and Trade's 2 list
+      heads. Acts 1032 to 1415 and 1033 to 1416: 1019 and 1020 old acts stand whole, act and request, in order; the 13
+      old presses of those heads are gone, the walk opening them instead; 396 acts are new, each a press under one of
+      the 13 heads, and under each head exactly as many as the head's own count says (282 houses and 114 goods). The
+      seat's measure had named these rows before the build (E-71 point 3).
+    - (c) TOLD TO THE OWNER in plain words with this entry, no question.
+  - 3. TWO RULINGS HAD NOT REACHED LOOK LEDGER 5. The chair read the seat's own log at 02:29 UTC: at 02:25 it was
+    still building custom chains with the active before the unavailable, and the helper's amendment was not begun. The
+    messages of 01:56 and 02:05 UTC had been answered "delivered" and stood unread behind a long turn. THEIR SUBSTANCE
+    WENT AGAIN AT 02:30 UTC IN ONE MESSAGE SENT TO INTERRUPT: the amendment first; E-76 point 3's rulings; and its
+    line (point 4). LESSON, sharpening E-69 point 2 (b): a ruling that changes what a seat is building at that minute
+    goes to interrupt, not to wait its turn; and where no message has come for twenty minutes after a ruling, the
+    chair reads the seat's log.
+  - 4. TWO SEATS' LINES ARE LOWERED TO 250,000 BY THEIR OWN ESTIMATE, from 330,000: SITE-PAGE CREATE S (the harness
+    counted 336,000 where the seat had said 150,000) and LOOK LEDGER 5 (about 307,000 where it had said 140,000). Both
+    estimates run under half of the harness's count, and the harness compacts a seat by itself at 784,000. FOR LOOK
+    LEDGER 5 the order under the line is: the amendment; O2 on Economics; O2 on Resources; the minting the owner's
+    pictures wait on; its close. K5, K6 and unit L go to its successor unless the line clearly holds one whole. FOR
+    SITE-PAGE CREATE S: cure (d) only if it can be pushed whole under the line; else its close, with (d), (e), (h) in
+    its resume plan.
+  - 5. THE CALIBRATION FOR EVERY LATER SEATING MESSAGE: seats' own estimates have run from under half to nine tenths
+    of the harness's count; a start file's line is set as if the estimate were half.
