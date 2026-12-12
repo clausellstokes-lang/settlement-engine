@@ -21,7 +21,10 @@ PLANTS = [
   ('P14 a winner makes nothing of its ground', "    return sorted([...r.makes, ...r.wins.filter(groundUsable).flatMap((k) => givesOf(k).filter(carried))]);", "    return sorted([...r.makes]);"),
   ('P15 the food goods not held', "        else if (roadOpen && carried(g) && FOOD_HELD.includes(g) && input.food !== 'over') heldBecause = 'food';", ""),
   ('P16 a town short of food brings no grain', "  const foodShort = input.food === 'short';", "  const foodShort = false;"),
+  ('P18 the households drink nothing', "goods: Object.freeze(['ale', 'beer', 'mead', 'wine'])", "goods: Object.freeze([])"),
+  ('P19 meat held', "'mead', 'preserved_meat']);", "'meat', 'mead', 'preserved_meat']);"),
 ]
+# P17 (a label added to a predicate of src/domain/foodSurplus.js) touches another file: run by hand, in STATE.
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 orig = open(F).read(); h0 = sha(F); ht = sha(T)
 bad = 0

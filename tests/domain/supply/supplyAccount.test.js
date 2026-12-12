@@ -10,7 +10,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { SUPPLY_GOODS } from '../../../src/data/supplyGoods.js';
-import { supplyGoodsOfName } from '../../../src/data/supplyGoods.js';
+import { supplyGoodsOfName, SUPPLY_COMPOUND_NAMES } from '../../../src/data/supplyGoods.js';
 import { isFoodSurplusGood, isProcessedFoodGood } from '../../../src/domain/foodSurplus.js';
 import { supplyAccount, HOUSEHOLD_NEEDS, SUPPLY_TABLES, FOOD_HELD } from '../../../src/domain/supply/supplyAccount.js';
 
@@ -329,7 +329,19 @@ describe('the arms of law', () => {
     expect(supplyAccount(town(['town_hall']), t).imports).toEqual([]);
   });
   it('THE HOUSEHOLDS\' WEAR AND BURN ARE USES', () => {
-    expect(HOUSEHOLD_NEEDS.filter((h) => !h.buys).map((h) => h.key)).toEqual(['wear', 'burn']);
+    expect(HOUSEHOLD_NEEDS.filter((h) => !h.buys).map((h) => h.key)).toEqual(['wear', 'burn', 'alsoEat', 'drink']);
+    expect(HOUSEHOLD_NEEDS.filter((h) => h.buys).map((h) => h.key)).toEqual(['eat', 'salt', 'metalGoods', 'buildingWood']);
+  });
+  it('EVERY MEMBER OF THE HOUSEHOLDS\' LISTS IS A GOOD OF THE TABLE, and no class', () => {
+    for (const h of HOUSEHOLD_NEEDS) for (const g of h.goods) {
+      expect(SUPPLY_GOODS[g], `${h.key}: ${g}`).toBeDefined();
+      expect(SUPPLY_GOODS[g].class, `${h.key}: ${g}`).not.toBe(true);
+    }
+  });
+  it('THE HOUSEHOLDS TAKE EVERY FOOD AND DRINK MADE HERE: a held good made here has an end', () => {
+    const a = supplyAccount(town(['brewer'], { grain_fields: 'sound' }), tables({ brewer: R([['grain']], ['ale']) }, GRAIN));
+    expect(a.goods.ale).toMatchObject({ takers: ['households'], ends: ['used'], heldBecause: 'food' });
+    expect(a.houses.households.needs.find((n) => n.key === 'drink')).toMatchObject({ use: true, met: 'home' });
   });
   it('A WINNER MAKES WHAT ITS GROUND GIVES HERE: a mine on coal deposits makes coal and no iron ore; a quarry house on a spent quarry makes no cut stone', () => {
     const grounds = { coal_deposits: G(['coal']), iron_deposits: G(['iron_ore']), stone_quarry: G(['stone']) };
@@ -364,12 +376,11 @@ describe('the arms of law', () => {
     const over = supplyAccount(town([], { grain_fields: 'sound' }, { food: 'over' }), tables({}, GRAIN));
     expect(over.goods.grain).toMatchObject({ ends: ['sold', 'used'], soldBecause: 'usedAsIs', heldBecause: null });
   });
-  it('THE JOIN WITH domain/foodSurplus.js: the held set is exactly what that file holds by name, its classes aside', () => {
-    const names = ['grain surplus', 'agricultural surplus', 'food surplus', 'date surplus', 'bulk food exports', 'baked goods', 'preserved foods',
-      'ale (barrel)', 'beer (barrel)', 'malt', 'mead', 'aged cheese', 'luxury dairy products', 'preserved fruit', 'mountain cheese', 'dried fruit', 'dairy products'];
-    for (const n of names) expect(isFoodSurplusGood(n) || isProcessedFoodGood(n)).toBe(true);
+  it('THE JOIN WITH domain/foodSurplus.js: every label of the goods table that file holds, by the keys it resolves to, its classes aside, and preserved meat (the chair\'s ruling of 07:12 UTC), EQUALS the held set', () => {
+    const labels = [...Object.values(SUPPLY_GOODS).flatMap((g) => g.names), ...Object.keys(SUPPLY_COMPOUND_NAMES)];
+    const held = labels.filter((n) => isFoodSurplusGood(n) || isProcessedFoodGood(n));
     const CLASSES = new Set(['food', 'produce', 'provisions']);
-    const keys = [...new Set(names.flatMap((n) => supplyGoodsOfName(n) || []))].filter((k) => !CLASSES.has(k)).sort();
+    const keys = [...new Set([...held.flatMap((n) => supplyGoodsOfName(n) || []).filter((k) => !CLASSES.has(k)), 'preserved_meat'])].sort();
     expect(keys).toEqual([...FOOD_HELD]);
     for (const n of ['flour', 'milled flour', 'fish', 'game meat']) expect(isFoodSurplusGood(n) || isProcessedFoodGood(n)).toBe(false);
   });

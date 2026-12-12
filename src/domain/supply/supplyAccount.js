@@ -74,14 +74,18 @@ export const HOUSEHOLD_NEEDS = Object.freeze([
   Object.freeze({ key: 'buildingWood', goods: Object.freeze(['timber', 'sawn_timber']), buys: true, tiers: CITY_UP }),
   Object.freeze({ key: 'wear', goods: Object.freeze(['clothing', 'cloth']), buys: false, tiers: ALL_TIERS }),
   Object.freeze({ key: 'burn', goods: Object.freeze(['firewood', 'peat', 'charcoal', 'coal']), buys: false, tiers: ALL_TIERS }),
+  Object.freeze({ key: 'alsoEat', goods: Object.freeze(['dates', 'dairy', 'cheese', 'dried_fruit', 'preserved_meat', 'salted_fish', 'fruit', 'eggs', 'honey', 'waterfowl']), buys: false, tiers: ALL_TIERS }),
+  Object.freeze({ key: 'drink', goods: Object.freeze(['ale', 'beer', 'mead', 'wine']), buys: false, tiers: ALL_TIERS }),
 ]);
 
 /**
- * THE FOOD GOODS HELD unless the town grows more than it eats (`food: 'over'`): used here, never sold. Flour, fish and
- * game meat are sold by the end of a made good whatever the food input (the chair's ruling of 06:50 UTC, point 2). The
- * set is the goods that `domain/foodSurplus.js` holds by name, its classes aside; a join test holds the two together.
+ * THE FOOD GOODS HELD unless the town grows more than it eats (`food: 'over'`): used here, never sold (the chair's ruling
+ * of 07:12 UTC on the held set: a surplus of the crop, and a food made of the crop or the herd, sold only where over; the
+ * catch, the wild and milled flour keep their own rule, so flour, fish, game meat, salted fish, honey, fruit, eggs, wine
+ * and meat are sold by the end of a made good). The goods `domain/foodSurplus.js` holds by name, its classes aside, and
+ * preserved meat (named by that file's header); its condition by line is dropped. A join test holds the two together.
  */
-export const FOOD_HELD = Object.freeze(['ale', 'beer', 'bread', 'cheese', 'dairy', 'dates', 'dried_fruit', 'grain', 'malt', 'mead']);
+export const FOOD_HELD = Object.freeze(['ale', 'beer', 'bread', 'cheese', 'dairy', 'dates', 'dried_fruit', 'grain', 'malt', 'mead', 'preserved_meat']);
 
 /** The taker id of the households. */
 export const HOUSEHOLDS = 'households';

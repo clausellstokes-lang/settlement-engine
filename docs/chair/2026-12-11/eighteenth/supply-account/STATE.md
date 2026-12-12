@@ -302,9 +302,27 @@ goods held; the join with `foodSurplus.js`.
 FOR THE JOINER: the account reads `SUPPLY_PLACE_GIVES` from the recipes' module where it exists (none yet: SUPPLY 2's
 batch 1 builds it) and the fields `uses`, `wins`, `tradeHouse`, `class`, `reach` as the chair named them.
 
-## WHERE THE SEAT STANDS: THE CLOSE
+## THE CLOSE WAS LIFTED (the chair's message queued 07:18 UTC): THE NEW LINE IS 420,000 BY THE SEAT'S OWN ESTIMATE
 
-The seat closes at its context line by its own estimate after A1. A2 and A3 are owed to a successor.
+## A1b: THE HELD SET AS RULED (BUILT, the commit after this file's line; its sha in the chair's message)
+
+The chair's ruling of 07:12 UTC on the STOP, built on A1's two files. `FOOD_HELD` is ELEVEN: ale, beer, bread, cheese,
+dairy, dates, dried_fruit, grain, malt, mead, preserved_meat (meat not held; flour, fish, game meat, salted fish, honey,
+fruit, eggs, wine sold by the end of a made good). THE HOUSEHOLDS TAKE EVERY FOOD AND DRINK MADE HERE: two more USES,
+ALSO EAT [dates, dairy, cheese, dried_fruit, preserved_meat, salted_fish, fruit, eggs, honey, waterfowl] and DRINK [ale,
+beer, mead, wine]; every member a good of the table and no class (none dropped). THE JOIN TEST walks every label of the
+goods table (its names and compound names) through `isFoodSurplusGood` and `isProcessedFoodGood`; the keys they resolve to,
+less the classes food, produce and provisions, and preserved_meat (named with the ruling), EQUAL the constant.
+WHAT DIFFERS FROM `domain/foodSurplus.js`, NAMED: it exempts the hives' mead by its line (no house makes mead today; a
+recipe that makes mead of honey takes it out, by an entry of the record); it exempts preserved foods of the catch
+(salted_fish stays out of the held set); its condition by line (`OWN_FOOD_SOURCES`) is dropped: the account has no lines.
+
+| Step | Result |
+|---|---|
+| Red at the base | the new test against the module at `8d291ffa4d`, in a scratch worktree: 3 of 41 red (the households' uses; a held good made here has an end; the join) |
+| Green | 41 of 41 |
+| Plants | P17 a label ("fresh fish") added to `foodSurplus.js`'s processed set: the join red (1), the file restored, sha256 EQUAL; P18 the households drink nothing (1 red); P19 meat held (1 red); P1 to P16 run again, each red. Module `dff0b212588ad1876ae65ab1e450ddc1e5f96eda17679d48a423e28502e0f424`, test `fc65162360481ee71663d7ae864178c010460255616bfe6f61cd707109cda18d`, EQUAL after |
+| Gates | ratchet, domain strict and eslint as at A1 (run before the push) |
 
 ## RESUME PLAN (a successor starts here alone)
 
@@ -312,19 +330,7 @@ READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`
 E-90, E-91 and every later entry that names supply, the account, the laws or this seat. Set up with `npm ci`. The corpus:
 `node docs/chair/2026-12-11/eighteenth/flows-measure/tools/birth-corpus.mjs <scratch>/corpus.json` (about 2 minutes),
 then `node docs/chair/2026-12-11/eighteenth/supply-account/tools/a0-inputs.mjs <scratch>/corpus.json`.
-OPEN, IN ORDER: (1) THE CHAIR'S RULING OF THE STOP ON THE HELD SET (queued 07:12 UTC, received 07:13, after the
-close), ONE SMALL COMMIT ON A1's two files, red first, a plant each: (a) `FOOD_HELD` becomes ELEVEN: grain, dates, bread,
-malt, ale, beer, mead, cheese, dairy, dried_fruit, preserved_meat (meat NOT held; flour, fish, game_meat, salted_fish,
-honey, fruit, eggs, wine not held; the own-food condition by line dropped; the classes produce, food, provisions hold
-nothing beyond). (b) THE JOIN TEST walks EVERY label of the goods table (names and compound names) through
-`isFoodSurplusGood` and `isProcessedFoodGood`; the keys they resolve to, less the classes, plus preserved_meat (named in
-the test with this ruling), EQUAL the constant; a plant adding a label to either predicate reds it. NAMED as what differs
-from the file: it exempts the hives' mead by its line (no house makes mead today; a recipe making mead of honey takes it
-out by an entry of the record); it exempts preserved foods of the catch (salted_fish stays out); its condition by line is
-dropped. (c) THE HOUSEHOLDS TAKE EVERY FOOD AND DRINK MADE HERE, two more USES (`buys: false`): ALSO EAT [dates, dairy,
-cheese, dried_fruit, preserved_meat, salted_fish, fruit, eggs, honey, waterfowl] and DRINK [ale, beer, mead, wine]; an arm
-that every member is a good of the table (drop and name any that is not). EAT (six, grain first) stands. (d) At A3 count
-apart: goods held by the food record whose only taker is the households; goods held with no taker at all, by name.
+OPEN, IN ORDER: (1) DONE at A1b. (3) THE ADAPTER, then (2) A2 (the chair's order of 07:18 UTC: the adapter first). A3 PRE-EMPTS WHATEVER IS IN HAND the moment the chair sends SUPPLY 2's built batch 1: the sample city's table first.
 (2) A2, THE TWELVE LAWS, one commit, red first (`src/domain/supply/supplyLaws.js` beside the account,
 each law a function of a stored town and its account returning breaches with the thing named and, where lawful, its
 closed class: noRoad, groundUnworkable, service, condition, noRecipe, and the class refused), each law armed on a planted
