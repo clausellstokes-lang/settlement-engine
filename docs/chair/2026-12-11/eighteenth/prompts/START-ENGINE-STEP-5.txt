@@ -1,0 +1,102 @@
+ENGINE STEP 5: the start file (a builder seat of the eighteenth chair, seated BY POINTER: the engine step's fifth
+sitting, successor of ENGINE STEP 4 on its lane: the goods' buckets with the catalogue column, the readers keyed, then
+unit 3b, the account's lists written whole, in the chair's order of 22:06 UTC; written 22:14 UTC on 2026-12-12)
+
+You are ENGINE STEP 5, a builder seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of ENGINE STEP 4 on `lane/engine-step-2026-12-12`. The
+expected tip is in your seating message; read it by name before anything else. You are the lane's one writer. Read
+`docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you.
+
+YOUR CHECKOUT MAY STAND ON AN OLDER COMMIT OF THE LANE, or on another lane.
+- If your checkout is shallow, deepen it first.
+- If your HEAD is a strict ancestor of the expected tip, with nothing ahead and a clean worktree: fetch the lane by
+  its explicit refspec, fast-forward with --ff-only to the expected tip, and check HEAD letter for letter. Say in your
+  first message that you did.
+- If it stands on another branch, fetch the lane by its explicit refspec and check it out, clean, at the expected tip.
+Anything else that differs from the expected tip is a STOP.
+
+YOUR PREDECESSORS' START FILES BIND YOU, with your seat's name in their place:
+- of `prompts/START-ENGINE-STEP-1.txt` on the record: the paragraphs WHAT THE ENGINE STEP IS, NOT YOURS, GATES and
+  YOUR CONTEXT LINE, except that your turn and your line are as below;
+- of `prompts/START-ENGINE-STEP-3.txt`: the paragraphs ONE WAY ONLY (in YOUR PREDECESSORS' START FILES BIND YOU), THE
+  WALKERS AS SIGNED, UNIT 3 AS RULED with THE AMENDMENT, and UNIT 3B;
+- of `prompts/START-ENGINE-STEP-4.txt`: WHAT STANDS SIGNED, THE HOOK, and item 4 of its ORDER (unit 3b's proof).
+ENGINE STEP 4's two units are built: the firewood word, `271eaadee9`, is SIGNED, and the remaining measure,
+`4183a6580e`, is RULED. Do not build them again.
+
+READ, WHOLE, IN THIS ORDER:
+- COMMON;
+- on your lane, `docs/chair/2026-12-11/eighteenth/engine-step/STATE.md`:
+  - the section "# ENGINE STEP 4" whole, ITS RESUME PLAN FIRST OF ALL;
+  - in it, "THE CHAIR'S MESSAGES OF 21:18 AND 22:06 UTC, HELD", which bind you word for word;
+  - unit 2's measure (`data/u4-readers.md`);
+  - then, in "# ENGINE STEP 3", its RESUME PLAN and THE WALKERS' REDS SIGNED BY THE CHAIR;
+- on the chair's record: E-115 (THE RULINGS), E-127 point 5, E-128 points 2 to 5, E-136 point 4, E-137 point 3, E-139
+  point 3, E-141 whole, and every entry newer than this file that names your seat, the engine step or the account;
+- on the account's lane (`lane/supply-account-2026-12-12`, PARKED at `a62f60a763` and already merged): its STATE's
+  SUPPLY 6 section and its RESUME PLAN, by search.
+
+STEP 1, THE BASE, is your first message:
+- the tip, read by name;
+- the account's lane at its tip, read by name (a merge that brings nothing is said so in a line; a conflict is a
+  STOP);
+- the five supply files, `tests/joins/supplyPrintedNames.test.js` and the 19 gate files as STATE names them, with
+  their figures;
+- the three push gates against STATE's figures (ratchet 167, strict 1113, lint 0 errors);
+- THE WALKERS BY NAME: presumptionClasses 17 of 17; presumedThings green; writerReach and observedShapeReaders red by
+  exactly THE WALKERS' REDS SIGNED BY THE CHAIR, and no more;
+- every other red at your base, by name, against the named set in STATE;
+- one line saying you hold your seating message.
+
+THE PRINCIPLE (the chair, 22:06 UTC): EVERY READER OF A TRADE LIST READS AN ENTRY AS ITS GOODS, KEYED, THROUGH
+`goodsOfListName`, WHERE THE ENTRY NAMES A GOOD. Only an entry that names no good (a stored town's unresolved label)
+keeps today's word read. A label and its written names resolve to the same goods, so writing a list whole then moves
+nothing. If you find a reader that reads a list by words beyond the seven the ruling names, that is a STOP with its
+table, not a cure of your own.
+
+THE ORDER, AS THE CHAIR RULED IT AT 22:06 UTC (E-141). Each step is its own commit, red first, with a plant, pushed
+alone with the walkers by name:
+1. UNIT 3, THE GOODS' BUCKETS WITH THE CATALOGUE COLUMN, as the messages of 21:18 and 22:06 UTC rule it.
+   - One new closed table, keyed by good, with its test.
+   - Each good gets its bucket, one of the catalogue's ten categories. It also gets its catalogue id, drawn only from
+     the catalogue's own ids (the test holds every id to the catalogue), or none where no entry fits.
+   - The catalogue's file and the goods table's file are not edited.
+   - The luxury band reads the table for an entry that names a good.
+   ITS PROOF goes in one message for signing, which ends your turn:
+   - the table whole;
+   - the 36 old label rows as the cross-check, old beside new;
+   - luxury on `r2r-town-0` and over the 720, old beside new;
+   - every good whose bucket differs from its catalogue entry's category;
+   - every new tag, and every good placed between two buckets.
+2. THE READERS KEYED, in three commits:
+   - (a) `normalizeGood` reads the id column for an entry that names a good. A good with no id is read by its printed
+     name, as a name is read today, never by the label.
+   - (b) `housesShortOf`, `housesOnSpentGround`, `importsBring` and `importsBroughtAtBirth` read through
+     `goodsOfListName` first and compare keys.
+   - (c) the stock test of `needListOf`, and `recordHoldsGood`, read keyed.
+   EACH COMMIT'S FIELD PROOF is on today's lists over the 720, the old read beside the keyed read: towns moved per
+   reader with each kind of move named, the links, the world pulse's figures, and the golden rows. ALL THREE GO TO THE
+   CHAIR IN ONE MESSAGE FOR SIGNING, which ends your turn. A walker or golden row that moves is named there. Nothing
+   is taken again (E-115 point 3 (l)).
+3. THEN UNIT 3B, the lists written whole, as `prompts/START-ENGINE-STEP-3.txt` briefs it, with item 4 of
+   `prompts/START-ENGINE-STEP-4.txt`. Its proof sets each birth beside its written copy, both read keyed:
+   - every reader at 0 movers, save content named one by one for the chair's signing;
+   - `projectionAgreementFindings` at 0, with the "a little" mark kept in a form it reads;
+   - law 12 on imports at zero.
+   The revenues' reader is unit 4's, not yours.
+
+WHEN YOU END YOUR TURN (E-116 point 4 (b), with E-136 point 2): when you need the chair's word, at a STOP, at your
+close, or when the chair interrupts. A MESSAGE THAT ASKS THE CHAIR'S WORD (a STOP or a signing) ENDS YOUR TURN ONCE
+SENT: the chair's answer reaches you only when your turn ends. After a push whose message asks nothing of the chair,
+go on in the same turn. A long job running in the background is still a time to end your turn.
+
+YOUR LINE: 350,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+comes first. Do not multiply your estimate: your predecessor's 200,000 stood at 269,044 on the harness. Before you
+start a unit, add your estimate of the unit to your figure, and do not start it if the sum passes the line. Near the
+line, close with a RESUME PLAN a successor can start from alone.
+
+Your close: `ENGINE STEP 5 BUILT <sha>` (naming which units are pushed) or `ENGINE STEP 5 STOP <where>`. STATE gets a
+new first section, "# ENGINE STEP 5", whose first line is `git rev-parse HEAD` at seating; it ends with a RESUME PLAN
+from which a successor starts alone. Every time you write comes from `date -u`, read when you write it, with its date.

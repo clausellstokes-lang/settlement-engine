@@ -9972,3 +9972,86 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 6. THE COUNT: three, and four once LOOK LEDGER 12 sits. ENGINE STEP 4; SERVER-VEIL 21; SITE-PAGE CREATE V.
   - 7. THE QUEUE: LOOK PEOPLE 4 and the houses' next seat once K7 is built, each waiting for a close within the four;
     a fourth veil reader once SERVER-VEIL 21 closes BUILT; the site's backlog.
+- **E-141 LOOK LEDGER 12 SEATED; CREATE V'S ROW 3 ACCEPTED AND ITS PICTURE SIGNED; THE FIREWOOD WORD SIGNED; EVERY
+  READER OF A TRADE LIST READS KEYED; ENGINE STEP 4 CLOSED BUILT; ENGINE STEP 5 BRIEFED (written 22:14 UTC on
+  2026-12-12).**
+  - 1. PUSH 137 LANDED at 21:50 UTC: the record's remote equal to its head at
+    `d3e20989be802a6cac41e1fd2d8e51651e456940` (E-140). The hook exited 0.
+  - 2. LOOK LEDGER 12 SEATED at 21:50 UTC, `session_01FE9mEvCvw5pren1c2kXVaP`, on the look's lane at `6fe6aee2a5`.
+    LOOK LEDGER 11 was first read idle with nothing unpushed, at 314,230 by the harness's count, and the tip was read
+    by name.
+    - ITS BASE HELD (queued 22:04 UTC). It holds its seating message, and its start file's first paragraph was
+      checked. Its clone was shallow; deepened, it was a strict ancestor of the tip, 911 commits behind and none
+      ahead, with a clean worktree. It fast-forwarded with --ff-only, and HEAD read `6fe6aee2a5` letter for letter.
+    - Step 1: the kit and look set with the two arms, 104 of 104; the two ledger guards, 32 of 32; the signing tool
+      EQUAL, RED 277 against LIST 277. The reds at the base are as LOOK LEDGER 9's and 8's STEP 1, plus the edge
+      bundles' 7 guards, named; no more were found. It went on to K7.
+  - 3. LOOK LEDGER 11'S QUESTION (queued 21:42 UTC): reopen to build K7, or leave K7 to a successor. RULED at 21:51
+    UTC: a successor. Its close stands: its own count came first, as its line provides. LOOK LEDGER 12 is the lane's
+    one writer, and LOOK LEDGER 11 pushes nothing more.
+  - 4. SITE-PAGE CREATE V:
+    - ROW 3 BUILT at `993b63854a` (queued 21:47 UTC). Section (f): Place in Region and "Your settings" are sections of
+      the sheet, as the constraints' section is. They have no edge, stripe, band, ground, chip box or text under 14
+      px, and every word is kept.
+      - The locked Upgrade's line is byte for byte as before, held by its arm closed and open. The arm is red at the
+        base 6 of 33 and green 33 of 33. Five plants are red, their files restored with sha256 equal.
+      - Both request walks are green and no census row moved. The base's 3 reds are identical by md5. `tintedCallouts`
+        was lowered 160 to 158 through its own door (a fall), and the selling pins are green.
+      - A finding, cured in the arm: while purchases are closed, the pill set the launch skin on the button whatever
+        its variant.
+    - ROW 3'S PICTURE pushed alone at `8758aef905` (queued 21:58 UTC): the foot of Designer mode, old beside new, a
+      paid and a free stand-in member, 1440 by 900 at twice the density, each a production build.
+    - RULED at 21:59 UTC: row 3 ACCEPTED, the diff read whole, every class it uses defined. The picture is SIGNED, and
+      the paid member's pair was sent to the owner at 21:59 UTC with no question.
+    - Two items for the site's backlog, named and not ordered: (a) at the foot, the space above "Your settings" is
+      wider than above the other section heads, in both trees; (b) "premium" stands inside Place in Region's heading,
+      so the heading reads "Place in Region premium", which is acceptable.
+  - 5. ENGINE STEP 4 (queued 22:02 UTC):
+    - UNIT 1, THE FIREWOOD WORD, at `271eaadee9`: the charcoal burner's bought-wood test takes "firewood". The arm is
+      red at the base, and the plant is red with its file's sha256 read equal after. The field proof moves 0 towns and
+      0 fields over the 720. The gates give exactly the signed reds.
+    - UNIT 2, THE REMAINING MEASURE, at `4183a6580e`, a STOP. Each of the 720 births was set beside a written copy
+      (593 change). What moved:
+      - the outlook and the trade-profile readers: 0;
+      - the trade links and the world pulse, through the catalogue's canonicaliser: 409 towns. 89 labels carry a
+        catalogue id their goods' printed names lack, 52 gain one, and today's ids are often wrong ("table salt" reads
+        as fish);
+      - the two house-input readers: 35 and 34 towns, where houses read short that today do not;
+      - the holding reader: 173, through words gained when a compound is split;
+      - the need reader: 20;
+      - the projection reader: 28, through the "a little" mark;
+      - the two import readers: 6 and 1.
+    - RULED at 22:06 UTC: UNIT 1 SIGNED. THE STOP: ONE PRINCIPLE. EVERY READER OF A TRADE LIST READS AN ENTRY AS ITS
+      GOODS, KEYED, THROUGH `goodsOfListName`, WHERE THE ENTRY NAMES A GOOD. Only an entry that names no good keeps
+      today's word read. A label and its written names resolve to the same goods, so writing a list whole moves
+      nothing. This is the rule of 20:15 UTC carried through to the readers.
+      - (a) The canonicaliser: the catalogue id becomes a second column of the one table keyed by good (E-139's). Its
+        ids are drawn only from the catalogue's own ids, held by a test, and the catalogue's file is not edited.
+        `normalizeGood` reads the column. A good with no id is read by its printed name, never by the label. The links
+        and the world pulse follow `normalizeGood` alone. A good whose bucket differs from its catalogue entry's
+        category is named in the proof.
+      - (b) `housesShortOf`, `housesOnSpentGround`, `importsBring` and `importsBroughtAtBirth` read keyed. The one
+        town `importsBring` moved was moved by "Meat" meeting the Butchers' livestock; keyed, Meat is not Livestock.
+      - (c) The stock test of `needListOf` and `recordHoldsGood` read keyed: Cloth is not Fine cloth, and Meat is not
+        Game. "Iron (weapons)" meeting the metals need is right. `projectionAgreementFindings` stands at 0, with unit
+        3b keeping the "a little" mark in a form it reads.
+      - THE ORDER:
+        - (i) unit 3, the table with the catalogue column;
+        - (ii) the readers keyed, in three commits, each with its field proof on today's lists (the old read beside
+          the keyed read, the links, the world pulse's figures and the golden rows), all three for signing in one
+          message;
+        - (iii) unit 3b, with every reader at 0 movers save content named.
+  - 6. ENGINE STEP 4 CLOSED `ENGINE STEP 4 BUILT 07f4e264dc` (queued 22:12 UTC). Units 1 and 2 are pushed. Its STATE
+    holds the chair's messages of 21:18 and 22:06 UTC whole and a RESUME PLAN in the order of 22:06 UTC; unit 3 was
+    not started. It is idle with nothing unpushed, at 269,044 by the harness's count. For the owner: nothing, since no
+    word a visitor reads changed.
+    - THE LINE, MENDED FOR THE SUCCESSOR. Asked to plan for half again its estimate, the seat read about 197,000 as
+      about 295,000 against its 300,000 line, and so closed with room left on the harness. The successor's line is
+      350,000 by its own estimate, not multiplied, or 600,000 by the harness's count. Before it starts a unit, it adds
+      its estimate of the unit, and does not start the unit if the sum passes the line.
+  - 7. ENGINE STEP 5 BRIEFED, start file `prompts/START-ENGINE-STEP-5.txt`. It is to be seated on the engine's lane at
+    `07f4e264dc`. Its order is THE PRINCIPLE's: unit 3 with the catalogue column; the readers keyed in three commits,
+    signed together; then unit 3b. The hook rule applies, and a message that asks the chair's word ends its turn.
+  - 8. THE COUNT: three, and four once ENGINE STEP 5 sits. SERVER-VEIL 21; SITE-PAGE CREATE V; LOOK LEDGER 12.
+  - 9. THE QUEUE: LOOK PEOPLE 4 and the houses' next seat once K7 is built, each waiting for a close within the four;
+    a fourth veil reader once SERVER-VEIL 21 closes BUILT; the site's backlog.
