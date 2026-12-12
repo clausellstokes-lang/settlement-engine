@@ -29,7 +29,7 @@ const THROUGH = Object.freeze([
   'src/domain/summary/tonightAtTheTable.js',
   'src/domain/summary/tonightSheet.js',
   'src/pdf/lib/viewModel.js',
-  // LOOK PEOPLE 2 (2026-12-12; E-70 point 7 (h), the census row for the owner's signing): the proving People tab's view,
+  // LOOK PEOPLE 2 (2026-12-12; E-70 point 7 (h), the census row signed by the chair, E-111 point 5 (a)): the proving People tab's view,
   // the live card's goal text mirrored unchanged, through the door
   'src/components/organic/proving/peopleView.js',
 ]);
@@ -55,7 +55,7 @@ const HELPER_CALLERS = Object.freeze({
   'src/components/new/npcComponents.jsx': 'normalizeNpcTraits, npcInteriority and npcFacetOf(…, "goal") over npcGoalShownOf',
   'src/domain/summary/tonightSheet.js': 'wantOf, voicedLineOf and hasOwnGoal over peopleOf, which the door maps',
   'src/domain/summary/settlementQuickGuide.js': 'voicedLineOf over selectImportantPeople, which the door maps',
-  // LOOK PEOPLE 2 (2026-12-12; E-70 point 7 (h), the census row for the owner's signing)
+  // LOOK PEOPLE 2 (2026-12-12; E-70 point 7 (h), the census row signed by the chair, E-111 point 5 (a))
   'src/components/organic/proving/peopleView.js': 'normalizeNpcTraits, npcInteriority and npcFacetOf(…, "goal") over npcGoalShownOf, as the live card',
 });
 /** Callers that hand a helper no goal at all. */
@@ -79,7 +79,7 @@ describe('every print site of a person\'s goal goes through npcGoalShownOf (D-3b
   test('the readers of `.goal` in the print code are exactly the pinned ones', () => {
     const readers = files.filter((f) => /\.goal\b/.test(code(f.src))).map((f) => f.rel).sort();
     expect(readers).toEqual([...THROUGH, DOOR, HELPER_HOME, ...Object.keys(NOT_PRINTED)].sort());
-    expect(readers.length, 'the pinned count').toBe(16); // 15 -> 16, LOOK PEOPLE 2's census row (the proving People view), for the owner's signing
+    expect(readers.length, 'the pinned count').toBe(16); // 15 -> 16, LOOK PEOPLE 2's census row (the proving People view), signed by the chair (E-111 point 5 (a))
   });
 
   test('each THROUGH file calls the door', () => {

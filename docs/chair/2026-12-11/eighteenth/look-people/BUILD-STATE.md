@@ -1,3 +1,33 @@
+`git rev-parse HEAD` at seating: 88e4dab753275dfb6fe1e66240218b897de2fbc2, a strict ancestor of the lane's tip; fetched by its explicit refspec and fast-forwarded to e7886f79bc01f505d85fad31358698afa53324f8, read equal to `lane/dossier-look-people-2026-12-12` by name at 13:30 UTC on 2026-12-12; the record at 09cd8f0ca6.
+
+# LOOK PEOPLE 3 (the eighteenth chair; the people's own build file)
+
+Seated by the chair's message of about 13:29 UTC, 2026-12-12; start file `prompts/START-LOOK-PEOPLE-3.txt` on the record
+(written 12:47 UTC), read whole with `COMMON-EIGHTEENTH.md`. Every time here is UTC, from `date -u`, on 2026-12-12.
+
+## THE BASE (step 1), 13:33 to 13:47 UTC, sent to the chair at 13:47 UTC
+- `lookPatternGuard` and the voices' seven files: 43 of 43. `signing-red-set.mjs`: RED 202, LIST 202, EQUAL.
+- The 25 walker files: 8 files red, 18 failing tests, 415 passing: the base's reds table of LOOK PEOPLE 2 below, file for
+  file and count for count, first lines matching. No red off that list.
+- `tests/ui/peopleRollProves.test.jsx` whole: 14 of 14 (13:39 to 13:47 UTC).
+
+## UNIT 0: THE SIGNING IS DONE
+The census row of `tests/lint/goalPrintSites.walker.test.js` (readers of `.goal` 15 to 16, helpers' callers 5 to 6) WAS SIGNED
+BY THE CHAIR, E-111 point 5 (a). Its three comments that said the row waits for the owner's signing now name that entry; no
+figure and no list moves. The walker by name: 5 of 5 (13:47 UTC).
+
+## FOR THE OWNER
+Nothing a visitor or the owner sees has changed in this sitting so far.
+
+## FOR THE OWNER'S SIGNING
+Nothing.
+
+## RESUME PLAN (a successor can start here alone)
+1. Fetch the record and read the chair's entries newer than E-114 that name the people, the look, the kit or this seat.
+2. UNIT 4, whole or not begun, as LOOK PEOPLE 2's resume plan item 3 words it (below) and the start file of LOOK PEOPLE 3:
+   K5 and K6 picked unedited; the people's own frozen towns (the players' town the record a players' host hands its page);
+   the four pages minted; pushed alone with a README. Nothing of unit 4 is pushed yet.
+
 `git rev-parse HEAD` at seating: 88e4dab753275dfb6fe1e66240218b897de2fbc2, read equal to `lane/dossier-look-people-2026-12-12` fetched by name at 11:20 UTC on 2026-12-12; the record at 41b197a53a.
 
 # LOOK PEOPLE 2 (the eighteenth chair; the people's own build file)
