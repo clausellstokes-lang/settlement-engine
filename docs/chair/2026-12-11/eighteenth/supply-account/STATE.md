@@ -165,7 +165,8 @@ The reader counted 53 houses in 49 towns; this cures 44. Why the 9 others of its
 
 PUSHED `ef0f2c9c9a52b37db1ffffbf4cc82b95fb9ee269` (11:59 UTC; hook exit 0).
 
-## THE CLOSE (SUPPLY 3, at its line: about 375,000 of 420,000 by its own estimate, too near to build unit D whole)
+## THE CLOSE (SUPPLY 3, at its line: about 375,000 of 420,000 by its own estimate, too near to build unit D whole; the chair's
+## three messages of 11:44, 11:50 and 11:56 UTC reached it after the close and are HELD: K ruled, D, H and X to a successor)
 
 THE RECORD READ AT THE CLOSE (`d913b27698`): E-107 point 2 RULES LIST K ROW BY ROW (its (c) to (e)) and sets the order
 "L with F; K's rows; then S, D, H, X" ((g), (h)). That ruling had not reached this seat: S was built before K's rows, a
@@ -173,18 +174,51 @@ departure named to the chair. Nothing of K is built.
 
 ## RESUME PLAN (SUPPLY 3; a successor starts here alone)
 
-Read the start file, `COMMON-EIGHTEENTH.md`, this section and the chair's record from E-103 (E-104 point 5 and E-105 hold
-the four messages above). DONE: M `e64150831b`, N `743b31733d`, T `1bae47b34d`, K's list `cca677a461` (proposed, awaiting
-the ruling), L and F `838b4e1ff6`, S `ef0f2c9c9a`. NEXT, IN ORDER, each pushed alone with the run again (`tools/a3-run.mjs
-city` and `corpus`, the lists' length by tier): K'S ROWS AS E-107 POINT 2 (c) TO (g) RULES THEM, ONE COMMIT (the bows
-among them; `tools/k-list.mjs` and `data/K-list.md` are the proposal it rules); D (a deposit ground gives only where a house that wins it stands at work; else unworked, on no list);
-H (the townsfolk: wear and metal goods their wants at every tier, by `tradeGoods.js :: UPGRADE_GOODS_BY_TIER`; their own
-wants come in to a thorp, a house's do not; fuel gathered from the land below a town, a need that buys from the town up);
-X (what is sold: MUST and MAY, the record's export list an input; the chair's message of 11:16 UTC, points (a) to (h)).
-Then the lists G (a ground gives raw goods and conditions only; gems and precious metals: which house wins each) and W
-(the world closes: every carried good taken is made or given, every one made or given is taken; feathers, canvas),
-proposed and not built. Set up with `npm ci`. Every unit: red first, a plant (`tools/a1-plants.py`, `laws-plants.py`,
-`adapter-plants.py`, `lf-plants.py`), the five supply tests by name, the walkers and doors where a table moves, the gates.
+Read the start file, `COMMON-EIGHTEENTH.md`, this section and the chair's record from E-103 (E-104 point 5, E-105 points
+2, 4 and 5, E-106 point 3, E-107 point 2 hold every ruling below). DONE: M `e64150831b`, N `743b31733d`, T `1bae47b34d`,
+K's list `cca677a461` (RULED, E-107 point 2), L and F `838b4e1ff6`, S `ef0f2c9c9a` (built before K's rows: the ruling
+of the order reached this seat after S). Set up with `npm ci`. Every unit: red first; a plant for each kind of row
+(`tools/a1-plants.py` P1 to P46 for the account, `lf-plants.py` for the tables, `laws-plants.py`, `adapter-plants.py`);
+the five supply tests by name; the walkers and doors where a table moves; the gates; the run again (`tools/a3-run.mjs
+city` and `corpus`) old beside new with the medians by tier; one push a unit.
+
+1. K'S ROWS, ONE TABLES COMMIT (E-107 point 2 (c) to (g)). Ruled: every row of `data/K-list.md` as proposed, BUT (1) the
+   apothecary makes no incense (not carried); (2) the alchemist quarter wants ONE list [sulfur, alum, mineral_salts], no
+   class name; (3) the dyer not carried; (4) THE BOWS follow arms in every military consumer: a need [arms, bows, bar_iron];
+   the warden's lodge wants [arms, bows]; the two adventurers' houses want [arms, bows, fine_arms] (their use of potions
+   stays); not the dungeon delving supply district; (5) A SHARED RECIPE IS SPLIT where the change is not true of every id
+   sharing it: `resident_smith_part_time` gets its own recipe equal to today's (no arms); `healer_divine_1st_level` its own
+   equal to the small hospital's today (no want); for every other changed recipe name each sharing id and why, or split.
+   The blacksmith and blacksmiths (3-10) make arms beside tools. The water route is not carried. FIRST: write the join arm
+   pinning each ruled row (red), then the rows; the run's message names law 4's move, arms by tier (brought in old and
+   new; made and taken by no one), the towns bringing in rope, canvas, reagents, sulfur, clothing, cloth, paper for these
+   wants by tier, and the city old beside new; if the smiths' arms land on the sold list of many small places, say so.
+2. D (E-105 point 2): a deposit ground gives only where a house that wins it stands at work; else unworked (law 5's
+   lawful class), on no list. The deposit grounds are those a `deposit: true` recipe wins. The living land still gives
+   to the townsfolk. Gems and precious metals lie unworked until list G rules who wins them. THE CODE OFFERS: `groundUsable`,
+   `givesOf`, the goods' makers loop (`for (const key of groundKeys) if (groundUsable(key))`), the grounds' use (law 5).
+   FIRST: a predicate "deposit ground worked here" (a sound winner with `deposit` at work in the fixed point) gating both
+   the makers loop and `homeSources` for those grounds; watch that the fixed point stays monotone (a deposit house's
+   state decides its ground's gift).
+3. H (E-104 point 5, E-105 points, E-106 point 3): the townsfolk's wear and metal goods are WANTS at every tier, rows by
+   tier READ from `src/generators/economy/tradeGoods.js :: UPGRADE_GOODS_BY_TIER`; they replace the use "wear" and the
+   need "metal goods from the city up" (`HOUSEHOLD_NEEDS`). Their own wants ARE brought in to a thorp; a HOUSE's are not
+   (unit T's predicate in `resolve` reaches every want today: pass the taker, keep T for houses; an arm for each). FUEL:
+   below a town, gathered from the land unless a house here makes it (a line with its cause, on no list, never short);
+   from the town up a need that buys, firewood first. THE CODE OFFERS: `HOUSEHOLD_NEEDS` rows with `buys`; `hhNeeds`
+   resolves them with `resolve`; K5's want branch. FIRST: give a household row a third form (`want: true`) and read it in
+   `hhNeeds`.
+4. X, WHAT IS SOLD (the chair's message of 11:16 UTC, E-105): MUST (made here, no one here takes it: sold) and MAY (taken
+   here: used, and sold only where the record's export list names it, a cause of its own); never an eat good while food
+   is short or fed; never while a taker here is short of it; the record's export list an INPUT read letter for letter
+   (law 12); the output names each town's MUST and MAY pools; the draw is the engine step's. Built AFTER H. THE CODE
+   OFFERS: the end of a made good in the goods loop (`soldBecause`, `heldBecause`), `supplyLaws.js :: goodsOfListName`,
+   the adapter. FIRST: the adapter carries the record's export names resolved; the goods loop reads them.
+5. THE LISTS G AND W, proposed and not built (E-104 point 5, E-105 point 2, E-107 point 2 (f)): G, a ground gives raw
+   goods and conditions only (each worked or finished good a ground gives: its maker and the raw good instead, or a
+   re-kinding; gems and precious metals: which house wins each; feathers here or in W); W, the world closes (every
+   carried good taken is made or given, every one made or given is taken; paper, canvas, incense and the far road: the
+   chair's leaning, a good of the far road marked in the goods' table, always brought in). Machine-made, as `k-list.mjs`.
 
 # SUPPLY ACCOUNT 1: STATE (a builder of the eighteenth chair; the one account of supply and the twelve laws)
 
