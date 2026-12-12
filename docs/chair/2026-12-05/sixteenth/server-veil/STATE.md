@@ -2141,7 +2141,7 @@ TESTS WHOSE TEXT THIS SEAT EDITED: `tests/security/functionGrantClasses.js`, two
 `"_gallery_veil_event_fields(jsonb,jsonb,jsonb,jsonb)": 'NOBODY',`. The arm file gained R4's cases and two imports; no
 existing case or title changed.
 
-## THE PROOFS, ONCE: THE HASH RUN (written 2026-12-12 19:02 UTC; CONFIRMED)
+## THE PROOFS, ONCE: THE HASH RUN (written 2026-12-12 18:59 UTC; CONFIRMED)
 THE HASH RUN (38d5380df, SERVER-VEIL 19's seating tip, against df1ea1b6b, the last commit of the two seats that changes a
 function; both chains, the lane's 240 and the reader's 570 records, per record and at full size; the trees as worktrees in
 `<scratch>` with node_modules linked, the records by `measure/gen-records.mjs`, `S=<scratch> sh measure/jobs.sh base tip`, then
@@ -2156,3 +2156,61 @@ hides nothing, R4's hides on a town that hides no power) IS THE SAME ON EVERY RO
 branch takes, by label: R1 (two records: the gallery read, the link, both pages); R2 FROZEN (one: the gallery read, its page); R3
 NARRATED (two: the import); R13 (two: the gallery read, its page, the import); R4 (five: the gallery read and the link, and
 their pages but on the record changed after the hide).
+THE COST ARM at df1ea1b6b: `tests/security/servedReadCost.pglite.test.js` green, 4 of 4 (in the run of eight files after the
+twin's last change; 217 unchanged since), the file not edited, its pins unmoved. The figures on each cure's branch are in its
+section above.
+
+## FOR THE OWNER'S SIGNING: THIS SEAT'S ROWS, AND THE TABLE CLOSED (written 2026-12-12 19:05 UTC; md5 of each body, both chains alike; `node measure/catalog.mjs <out> hosted|nodefaults` in each tree; 13 failures on each chain, the same old and new)
+THIS SEAT'S ROWS, old at 57a6a4817 beside new at df1ea1b6b:
+  get_gallery_dossier(text)                             04f1055d8f9c3d46cb60f103f0ba9f84  ->  9cb6143a6763ed1762ae355735384fec   (R13, R4)
+  import_gallery_dossier(text)                          391899471390ab7d96560ffb7db98a2c  ->  4d432a04e5eea5366309cdf8c1f4eb93   (R13)
+  _party_link_served(settlements)                       284e56a724c73195a3ab0067580946f2  ->  4eb390c69b39178fbefc51508482d746   (R4)
+  _gallery_unseen_veil_addresses(jsonb,jsonb,jsonb)     560f0751db597a39b3c9719d03e811a1  ->  454d0da3ad10f2778170d63706eb81cb   (R4)
+  _gallery_veil_card_id(text,jsonb)                     8c5e7569e108b485c4126704f7ad8bfc  ->  257607817a52eedd82dfaa1bc72c6a2b   (R4)
+  NEW, each revoked from public, anon and authenticated (execute held by its owner alone; with the hosted defaults
+  service_role too, as every helper of the lane); invoker's rights; immutable:
+  _gallery_dm_full_unseen(jsonb)                        2ac73ff4ea7c4b84c58a73caf5179f69   (R13)
+  _gallery_event_legacy_id(jsonb,boolean)               ec80235c6380e7828df23128c028489e   (R4)
+  _gallery_veil_event_fields(jsonb,jsonb,jsonb,jsonb)   25d276932df022cf02e869f6510124e2   (R4)
+  The readers' grants, rights and search path unchanged (`get_gallery_dossier` and `import_gallery_dossier` definer's
+  functions, executable as before; `_party_link_served` its owner's alone). The grants' register
+  (`tests/security/functionGrantClasses.js`) holds the three new helpers as NOBODY.
+THE TABLE CLOSED, the two seats together, old at 38d5380df beside new at df1ea1b6b (SERVER-VEIL 19's rows above and these):
+  _gallery_unseen_powers(jsonb,jsonb)                   bdf7dd79fa302f916171478c4f7f89ff  ->  a0f23ce3839c692d39e54240f0087cc4   (R2)
+  _gallery_unseen_veil_addresses(jsonb,jsonb,jsonb)     27f82b3a46cc222a36786b0b129d4478  ->  454d0da3ad10f2778170d63706eb81cb   (R1, R4)
+  _gallery_veil_card_id(text,jsonb)                     8c5e7569e108b485c4126704f7ad8bfc  ->  257607817a52eedd82dfaa1bc72c6a2b   (R4)
+  _party_link_served(settlements)                       284e56a724c73195a3ab0067580946f2  ->  4eb390c69b39178fbefc51508482d746   (R4)
+  get_gallery_dossier(text)                             04f1055d8f9c3d46cb60f103f0ba9f84  ->  9cb6143a6763ed1762ae355735384fec   (R13, R4)
+  import_gallery_dossier(text)                          f25080077f0f083587528e6dd13557cb  ->  4d432a04e5eea5366309cdf8c1f4eb93   (R3, R13)
+  and the three new helpers above. EVERY OTHER BODY AND GRANT: EQUAL on both chains (the catalogues differ in exactly
+  these nine lines). THE TABLE IS WHOLE.
+
+## FOR THE READER SEAT (this seat's rows; the tables above continue)
+| row | commit | guarantee | arms (file) | plants |
+| R13 | a514505cb | a name the town hides is hidden in a revealed person's fields as in every other text of the served copy, on every road, a frozen copy included; Reveal DM reaches a whole share alone | `tests/security/servedVeilWhole.pglite.test.jsx` R13 (six cases) | R13 SERVER HELPER, SERVER BRANCH, REVEAL DM, DEFINER, CLIENT |
+| R4 | df1ea1b6b | an event without an id or a name: no served address minted from a hidden name or confirming a guess; the hidden field not served nor drawn, nor a composed field holding its words; no address of a thing not served | the same file, R4 (ten cases) and the key's twin | R4 SERVER KEY, CLIENT KEY, DROP, COMPOSED, ADDRESS, FROZEN, CLIENT DROP, CLIENT ADDRESS |
+EVERY ARM FILE OF THE LANE, BY NAME: SERVER-VEIL 17's list, `servedFormerNames`, `servedUnmarkedShare`, and
+`tests/security/servedVeilWhole.pglite.test.jsx`. TESTS WHOSE TEXT THIS SEAT EDITED: `tests/security/functionGrantClasses.js`
+(three rows, word for word in R13's and R4's sections). No test title changed; no golden re-recorded;
+`supabase/applied-head.json` and `supabase/functions` untouched; no bundle.
+
+## FOR THE JOINER
+No file outside the lane's usual set (217, `publicSafe.js`, `unseenCaptureIds.js`, the arm file, the grants' register, this
+STATE). The chain now computes the page's key of an event without an id or a name (`entityLinks.js :: eventIdFor`): where that
+key moves, R4's key twin goes red at the join. R4's function and its twin hold the page's composed-field rule as written in
+`veilWithheld.js :: COMPOSED_FIELDS` and `galleryVeil.js :: VEIL_LIMITS.hiddenTextMin`, and the event kind's floor and fields
+of `galleryVeil.js :: CARD_KINDS.event`: where those move, the chain and its twin must move with them (no test reds on that
+alone).
+
+## SERVER-VEIL 20 CLOSES: BUILT (R13 and R4 cured; the proofs whole; written 2026-12-12 19:05 UTC)
+| label | word |
+| --- | --- |
+| R13 | CURED (a514505cb) |
+| R4 STALE's limit, with R4 (g) | CURED (df1ea1b6b) |
+| THE HASH RUN | 0 differences (38d5380df to df1ea1b6b); the made records' differences each on its cure's branch |
+| THE COST ARM | green, pins unmoved |
+| THE OWNER'S TABLE | closed, whole |
+RESUME PLAN: no unit of the lane is left to a builder by this seat. Two further points went to the chair by message and were
+ruled by message at 17:52 UTC; they travel by message. The third reader (SERVER-VEIL CHECK 3) reads every cure of the two
+seats. A SUCCESSOR NEED NOT READ AGAIN: the reproductions; the base reds (named in THE BASE above); the cures, arms and plants
+(above); STATE before "# SERVER-VEIL 13" (by search only).
