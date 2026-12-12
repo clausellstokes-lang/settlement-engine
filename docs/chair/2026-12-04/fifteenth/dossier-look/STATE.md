@@ -1,4 +1,4 @@
-# LOOK LEDGER 7 (the eighteenth chair; `git rev-parse HEAD` at seating: 7feb45a223a4cdc954bd130f277aa16c5972f4fd; seated 06:36 UTC 2026-12-12; this section written from 07:55 UTC; CLOSED `LOOK LEDGER 7 BUILT be633bcea5`, see CLOSE)
+# LOOK LEDGER 7 (the eighteenth chair; `git rev-parse HEAD` at seating: 7feb45a223a4cdc954bd130f277aa16c5972f4fd; seated 06:36 UTC 2026-12-12; this section written from 07:55 UTC; CLOSED `LOOK LEDGER 7 BUILT 8487e71bf1`, see THE SECOND CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-7.txt` on the record (its first paragraph ends "written
 06:23 UTC on 2026-12-12)", checked; the record at 1aa08df550); COMMON-EIGHTEENTH read whole; E-83 whole, E-85 point 2, E-87
 point 6 whole, E-89 point 4, E-92 point 4, E-93; the seating message's four newer things held. CONFIRMED = run here.
@@ -183,6 +183,27 @@ pages' pixels at rest are proven at the minting.
 A STALE NOTE, NOT EDITED (optional follow-up): `Devices.jsx :: SectionFold`'s comment still says its marker is drawn by the
 ledger's sheet.
 
+## UNIT L, BUILT (CONFIRMED, 5e7e2a74a234774da7088d796fe32e746262334d)
+`src/design/organic/lookLink.js` created byte for byte as `lane/dossier-look-houses-2026-12-11` holds it: SHA256 BOTH
+49ae0a35724e52c2ba3f4d8d9c2da6cb7494b2912cb3a8079aa3a0ee7a1e5f5f (FOR THE JOINER: the two lanes' copies meet equal). Each twin
+(`EconomicsLedger.jsx`, `ResourcesLedger.jsx`) draws its desk paragraph through `LedgerMentions`, a mirror of `MentionText`
+(the same `linkMentions`) handing `LOOK_LINK_STYLE`; no kit, mention or link file edited. The arm
+`tests/ui/ledgerLinkForm.test.jsx`, under the app's providers (the entity index as OutputContainer provides it), every state
+of the guard's table, on both fixture towns and the two corpus births whose desk links a name (`f2-ledger-metropolis-0` and
+`-6`, "Underground network" in the Shadow economy's desk; the fixture towns' desks link none, and no players' page of these
+towns draws such a link): RED AT THE BASE (the form: gold, bold), at the tip 3 of 3; plants L-P1 the mirror hands no style
+((1)); L-P2 the mirror links no name ((1), (2)); L-P3 the form in the old gold ((1)); L-P4 an outline of its own ((1) the
+ring). No town of the table draws a Resources link, so the Resources mirror is held by (2) and the guards alone. Gates: the
+two ledger guards (the pattern guard) with the walkers that read the twins and the raw colour pin, 188 of 189, the one red
+below. NOT DONE: the link's three states as pictures (resume plan).
+A BASE RED NOT NAMED BEFORE: `tests/lint/negativeAssertionAnchor.walker.test.js` reds at 7feb45a2 on four older files
+(`lookOrder` 2, `supplyLineWord` 2, `organicInfoPill` 3, `organicVerb` 2). W2's search arm had added one site; anchored in
+its own commit `e310e5833a`, the walker is back to the base's four.
+
+## THE SECOND MINTING (CONFIRMED, 8487e71bf1c75c9be38194651ab8346d6953291e, pages alone)
+K5 and K6 change the kit's sheet, which 37 pages inline: the samples' tool moved those 37 and nothing else. PIXELS, old (at
+`5e7e2a74a2`) against new, at 1440 and 390: 74 of 74 identical. `organicSamples` and `lookOrder` 23 of 23 after it.
+
 ## FOR THE OWNER (W2; what a person reads)
 | Surface | Printed | Prints now |
 |---|---|---|
@@ -240,13 +261,32 @@ follow.
 ## FOR THE FAMILIES (the picks, in order)
 After W1's two: W2 `e7bfded5b617a71dc1dcbb492e4497e7b1d26077`; S `b6686529ec49a996510bc1ce46ef5224c7051b2a` (the towns
 and the list, with STATE); the minting `be633bcea503fd7860e5ca77a4040718ed4b2131` (pages alone). A family that holds its own
-frozen towns picks W2 alone.
+frozen towns picks W2 alone, with the reading `21d721956f7bbefd5e663c9f629d126e731360ac` and W2's anchor
+`e310e5833adc9086ee23c1d75f83bf9a0fa55fc8`. THE KIT, each picked alone at a family's next minting: K5
+`aae99dc7d2eff370d7f48bf9a42029963428dc65`; K6 `415250c7927efdd7e76c227d1886cafb5030c132`; unit L
+`5e7e2a74a234774da7088d796fe32e746262334d` (the houses' lane holds `lookLink.js` already, equal by sha256).
 
 ## GUARANTEES
 (i) No stored state, record, stored town or golden of a generated town moved (S took the look's own frozen fixtures
 again, E-32 point 4: their records and frames are unmoved). (ii) `signing-red-set.mjs` EQUAL, 202 / 202, at
 seating; after W2 NOT EQUAL by the word alone (above), for the chair's signing. (iii) No sentence added to a card; the record's need sentence untouched; the humaniser and its
 caller untouched; nothing under `supabase/` edited. (iv) Every arm has a plant that reds it. (v) No new stored setting.
+
+## THE SECOND CLOSE (written 09:38 UTC 2026-12-12): `LOOK LEDGER 7 BUILT 8487e71bf1` (step 1, W2, S, the minting, the reading, the signing list, K5, K6, unit L, the second minting; "Also earned" and L's pictures NOT STARTED)
+Closed at my lifted line (470,000 by my own estimate, at about 455,000).
+RESUME PLAN (a successor starts here alone; it supersedes the first close's):
+1. `npm ci` (`git fetch --unshallow` if the clone is shallow). By name: `supplyLineWordSurfaces` (10), `sectionFoldKit` (6),
+   `verbHintPlace` (23), `ledgerLinkForm` (3), `organicSamples` with `lookOrder` (23), `economicsLedgerProves` and
+   `resourcesLedgerProves` (32, about 6.5 min); `signing-red-set.mjs` ends EQUAL on 268 rows (signed, E-100). Reds at the
+   base by name: STEP 1 above, plus the negative-assertion walker's four files (UNIT L above).
+2. Fetch the record; the chair's entries after E-100 that name the look, the word, the kit or this seat bind first.
+3. UNIT L'S PICTURES, pushed alone: the link's three states (rest, pointer, focus) old beside new at 1440 and 390, in the app
+   as the pictures seat took them (its tools on `lane/dossier-look-ledger-pictures-2026-12-11`, read by name); the town
+   `f2-ledger-metropolis-0`, Economics, the Shadow economy's desk ("Underground network").
+4. "ALSO EARNED", as `START-LOOK-LEDGER-6.txt` words it: MEASURE FIRST and send the measure to the chair; build nothing before
+   the chair's line (the chair's ruling of 09:07 UTC, point 6).
+5. Scratch used and not on the lane (each described above well enough to write again): the census of the print's boxes, the
+   word proof over the guard's cells, the pixel tools, the plant runner.
 
 ## CLOSE (written 08:40 UTC 2026-12-12): `LOOK LEDGER 7 BUILT be633bcea5` (step 1, W2, S and the minting; K5, K6, unit L and "Also earned" NOT STARTED)
 Closed at my line (300,000 by my own estimate, at about 290,000) after the minting (the two small units the chair's acceptance ordered were done after it, above), because K5 cannot be measured, built and
