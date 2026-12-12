@@ -1486,6 +1486,8 @@ landing, in ONE rung for the lane's cause, minted by the landing's builder on th
 | `covert on factions` | `src/domain/display/unseenCaptureIds.js` | 1 | 384ec364e (SERVER-VEIL 15) | the twin's read of a mark the served copy's own rule drops wherever it stands (it mirrors the server's reading of the kept entities); no writer of the product puts it on this shape |
 | `covert on powerStructure` | `src/domain/display/unseenCaptureIds.js` | 1 | 384ec364e (SERVER-VEIL 15) | the same read, one level up |
 | `formerNames on factions` (TO COME, unit 3) | `src/domain/display/unseenCaptureIds.js` | 1 when built | unit 3's cure (a successor) | an EXPLAINED WRITER: the maker's rename writes it and the generated corpus runs no rename; admitted tagged in the same rung |
+| `formerNames on factions` (BUILT, SERVER-VEIL 18; it lands in these two files, not the twin's) | `src/domain/display/publicSafe.js` | 1 | the FORMER cure (SERVER-VEIL 18) | an EXPLAINED WRITER, as above |
+| `formerNames on factions` (BUILT, SERVER-VEIL 18) | `src/domain/factionRename.js` | 2 | the FORMER cure (SERVER-VEIL 18) | an EXPLAINED WRITER: the writer's own read of the list it extends |
 THE TOOL'S OWN REPORT LINES (at 8d174b51b and at 2685ac3f0 alike, executed; the tool prints a long dash where " - " stands):
   src/domain/display/unseenCaptureIds.js: read(s) of a key no writer produces, outside the frozen inventory:
       NEW      covert on factions - 1 read(s); this file has no frozen row for it (ceiling 0)
@@ -1550,3 +1552,95 @@ THE SERVED HARNESS IS RUN" says; particulars from the chair by message):
    writer changed; arm red first with its plant.
 3. RATCHET's class: confirm by execution with one made record that the chain and the twin agree on a power's row that
    carries the mark; a disagreement is a find, by message.
+
+# SERVER-VEIL 18 (seat of the eighteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating bc269c7402bb237d248116575862ef16e958d575, CONFIRMED by `git rev-parse HEAD` after a fast-forward; opened 2026-12-12 03:22 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee; every particular of a find goes to the chair by
+message only (rule 13). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## UNIT 1, FORMER: BUILT WHOLE (written 2026-12-12; the commit named in the next section)
+THE MEASURE'S TABLE OF WRITERS, CHECKED AGAINST THE CODE AT bc269c740 (a search, then by reading each): the store's rename
+(`settlementRenameHelpers.js :: renameFactionImpl`, the end of the Workbench door and the pending edits' queue) and the
+library's rename (`helpers.js :: withFactionRenamed`, through `factionRename.js :: factionRenameChanges`) write the field;
+the birth's label close, the partner save and the narrated copy cannot, as STATE names them; NO OTHER WRITER renames a power.
+THE FIELD: `formerNames`, a list on a power's row (`powerStructure.factions[]`), written by the cascade
+(`factionRename.js :: applyFactionRenameToSettlement`) on the renamed row behind its explicit option `keepFormer`, which
+only the two writers pass, in the rename's own write (the store's producer; the library's draft). Each name read by the one
+rule (`factionDisplayNameOf`), each once, the old name last, never the name the power carries now. The narrated copy and the
+label close reach the same cascade without the option, so they write none. Not a surface of `touched`.
+THE GUARANTEES (the chair's E-60 point 5 and E-69 point 2 (f)): (i) A NAME A POWER CARRIED BEFORE ITS MAKER RENAMED IT IS
+HIDDEN WITH IT, ON EVERY ROAD, IN EVERY LEAF AND KEY, HELD COPIES INCLUDED; (ii) THE FIELD IS THE MAKER'S: IT IS SERVED TO
+NO VISITOR ON ANY ROAD, WHETHER THE POWER IS HIDDEN OR NOT, THE ROAD ON WHICH A MAKER REVEALS HIS OWN PAGE INCLUDED; (iii) A
+RECORD THAT CARRIES NO EARLIER NAME IS SERVED AS BEFORE; (iv) NOTHING ELSE THAT IS STORED MOVES; (v) THE RENAME WRITES THE
+FIELD IN ITS OWN WRITE: A REFUSED RENAME LEAVES NO EARLIER NAME, AND A RENAME BACK TO AN EARLIER NAME TAKES IT OUT.
+BUILT: 217 (13): `_gallery_hidden_power_names` reads each hidden row's earlier names (each read as a name is); the sanitizer
+serves no power row's field; `_gallery_unseen_powers`' marked rows carry the town's earlier names where it has some (so a
+held copy's own masks reach them); `_gallery_dm_full_json` is 129's body but for the field, which leaves every power row
+(its grant unchanged: ANYONE, as the register holds it). Client twin: `publicSafe.js :: hiddenPowerNamesOf`,
+`publicVeilPass` (the drop beside `captureState`), `toPublicSafe`'s full mode; `unseenCaptureIds.js :: unseenPowers`.
+No new helper; no grant moves.
+A NAMED LIMIT (E-60 point 5 (c)): a power renamed before the field existed keeps no memory of its earlier name. Nothing has
+shipped, so no record is owed a cure.
+AN OPTIONAL FOLLOW-UP, NOT BUILT: a power that takes as its own name an earlier name of a hidden power is read as hidden by
+that name on the served copy (the strict reading of (i)); the rename's guard does not refuse such a name.
+THE ARMS (`tests/security/servedFormerNames.pglite.test.jsx`, 7 of 7 green here; the case set: a made town renamed once by
+the library, a made town renamed twice by the store (its narrated copy renamed by its own writer), a captured town renamed
+by the library, a town born at the dial renamed by the store; every road as anon (the gallery, the party link, the shared
+map's member) and the production door; held copies: a frozen copy taken before the rename and after it, the narrated copy
+and a copy of the renamed town; Reveal DM, with and without a frozen copy):
+- (i) no leaf or key served carries a form of an earlier name; the control (the renamed power left public) serves one.
+  RED FIRST at bc269c740. PLANT the server's hidden names reading no earlier name: red (the twin red as a neighbour).
+- (ii) the maker's row holds the earlier names; no road serves the field, hidden or not, Reveal DM included. RED FIRST at
+  bc269c740 (no writer). PLANTS: the Reveal DM projection keeping the field: red; the public projection keeping it: red;
+  the client's full share keeping it: red.
+- (iii) on a record that carries no earlier name, `_gallery_hidden_power_names`, `_gallery_unseen_powers` and
+  `_gallery_dm_full_json` answer as their bodies before the field (re-created in a scratch schema of the test chain);
+  in full, unit 4's hash run. Green at bc269c740 and here (an invariance). PLANT the held copy always carrying: red.
+- (iv) each writer's record is the cascade's but for the field on the renamed row alone; the maker's row is what was
+  written. RED FIRST at bc269c740. PLANT the field written on every row: red.
+- (v) a refused rename (the store's: another power's name, a person's; the library's) writes none; the chain A to B to C
+  to A to B gives [A], [A, B], [B, C], [C, A] on both writers; the birth's label close, the partner save and the narrated
+  copy write none. The first RED FIRST at bc269c740; the second green there and here (an invariance). PLANT the name now
+  kept: red.
+- THE TWIN: the hidden names (as sets) and a held copy's stamp, chain against client, over the case set and hard rows
+  (blanks, numbers, empty and odd entries, a list that is not a list, a public row's field). Green at bc269c740 (both
+  sides unchanged) and here. PLANT the client's hidden names reading no earlier name: red.
+Every plant restored, each file's sha256 equal before and after (eight plants, run on the final arm file): 217
+36770540dc128a3f4a6219d957e09f1abd7ea9ab27f576acf012e1aa31dcf4b6, `factionRename.js`
+7485539c814d111453ee55debffa2c743d82e1760d73e3d612624df76502c600, `publicSafe.js`
+cc9542eb10fbd7808b0604fc83f446d3f46ca30de4e310af014b26d080bab0c4.
+TESTS WHOSE TEXT THIS SEAT EDITED, before and after word for word (each change forced by the grant; neither weakened):
+- `tests/security/closeHead214.pglite.test.js` (PRESENCE pins each line 217 changes in 214's sanitizer): three lines added
+  to the expected list, after `'hidden_names := public._gallery_hidden_power_names(value);',`:
+  AFTER `"then jsonb_set(f, '{contestsNiche}', 'true'::jsonb) else f end) - array['captureState', 'modifier', 'formerNames']",`
+        `"-- 217 (13; SERVER-VEIL 18): a power's earlier names are the veil's own bookkeeping, served on no road",`
+        `"else f - array['captureState', 'formerNames'] end order by ord), '[]'::jsonb)",`
+  and BEFORE `...the changes' old lines").toBe(17);` AFTER `...the changes' old lines").toBe(19);` (the two lines replaced).
+- `tests/domain/powerRenameWritesOnce.test.js` ((a): the rename back byte for byte, the stored kind set aside): the rename
+  back now keeps the name it went through (guarantee (v)); the arm holds that it keeps exactly that one, then sets it aside:
+  BEFORE ` *       one's (the oracle), and the rename back is byte for byte (the stored kind of 124b set aside);`
+  AFTER  ` *       one's (the oracle), and the rename back is byte for byte (the stored kind of 124b set aside; the earlier names of`
+         ` *       SERVER-VEIL 18 hold exactly the name it went through, and are then set aside);`
+  ADDED after `const back = await rename(store, index, p);`:
+         `// SERVER-VEIL 18 (FORMER; the chair's E-60 point 5): the rename back keeps the name it went through, and that alone`
+         `const kept = back.powerStructure?.factions?.[index]?.formerNames;`
+         ``if (JSON.stringify(kept) !== JSON.stringify([to])) failures.push(`${seed} ${p} -> ${to} -> back: the earlier names ${JSON.stringify(kept)}`);``
+         `if (back.powerStructure?.factions?.[index]) delete back.powerStructure.factions[index].formerNames;`
+No test title changed; no golden re-recorded; `supabase/applied-head.json` and `supabase/functions` untouched; no bundle.
+GREEN BY NAME (one run of 193 files: the lane's arm files, the new arm, and every test file that reads a changed file:
+the cascade, the two writers, the page's own veil, the twin, the projections; 185 green): the 7 red files, each placed:
+`pdfCureIncomeMixServed` (the base's, named in SERVER-VEIL 15); `printedFiguresOnPlayersPage` (1, "a hidden power has one
+writer and one category"), `foundryWorldModule` (1, "still renders the public settlement"), `editCorpusRatchet` (3: A3,
+A4, A7): each red at bc269c740 with the same titles (run in a worktree), not this seat's; `closeHead214`,
+`powerRenameWritesOnce` and `negativeAssertionAnchor.walker` (this seat's: the two edits above, and the new arm's
+negative assertions anchored): green after, re-run by name. `typecheck:domain:strict` exit 0 (the ceiling); eslint on the
+changed files exit 0.
+THE RATCHET (`node scripts/check-observed-shape-readers.mjs`, executed at the built tree): red on the two named identities
+and on THE FIELD'S OWN, `formerNames on factions`, in two files: `src/domain/display/publicSafe.js` (1 read: the page's own
+veil reading a hidden row's earlier names) and `src/domain/factionRename.js` (2 reads: the writer reading the list it
+extends). No other new identity. The block below is updated. (A scratch probe before the build found no row: its reads
+were not grounded as the built ones are; said to the chair.)
+FOR THE JOINER (unit 1): files outside the lane's usual set: `src/domain/factionRename.js` (the writer behind its option),
+`src/store/settlementRenameHelpers.js` (the store's rename passes it), `tests/domain/powerRenameWritesOnce.test.js` (the
+edit above). The rename lane's cascade and the veil now share the field's name; where either moves, (iv), (v) and the twin
+go red at the join.

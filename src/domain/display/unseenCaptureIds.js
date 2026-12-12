@@ -15,7 +15,7 @@
  * publicVeilPass` after its mask and at the end of `maskChronicleHiddenNames`; on served data it finds nothing.
  */
 import { stablePart } from '../worldPulse/stablePart.js';
-import { hiddenPowerNamesOf, maskText } from './publicSafe.js';
+import { hiddenPowerNamesOf, longestFirst, maskText } from './publicSafe.js';
 import { CARD_KINDS } from './galleryVeil.js';
 import { keptEntityIdsOf, unwrapUnkeptRefs } from './keptEntityRefs.js';
 import { factionDisplayNameOf } from '../factionRefs.js';
@@ -207,9 +207,14 @@ export function unseenPowers(value, record) {
   if (!isRec(value)) return value;
   const ps = value.powerStructure;
   if (!isRec(ps) || !Array.isArray(ps.factions)) return value;
-  const want = new Set(hiddenPowerNamesOf(/** @type {Record<string, unknown>} */ (isRec(record) ? record : {})));
+  const town = /** @type {Record<string, any>} */ (isRec(record) ? record : {});
+  const want = new Set(hiddenPowerNamesOf(town));
   if (!want.size) return value;
+  // (SERVER-VEIL 18, FORMER) the town's earlier names: its hidden names but those its hidden rows carry now, in the names'
+  // order; each marked row carries them, so the copy's own masks reach them (the served copy carries no such field)
+  const now = new Set(recsOf(isRec(town.powerStructure) ? town.powerStructure.factions : null).filter((f) => f.hidden === true).map(factionDisplayNameOf));
+  const carry = [...want].filter((n) => !now.has(n)).sort(longestFirst);
   const marks = (/** @type {unknown} */ f) => isRec(f) && want.has(factionDisplayNameOf(f));
-  if (!ps.factions.some((f) => marks(f) && /** @type {Record<string, unknown>} */ (f).hidden !== true)) return value;
-  return { ...value, powerStructure: { ...ps, factions: ps.factions.map((f) => (marks(f) ? { ...f, hidden: true } : f)) } };
+  if (!ps.factions.some((f) => marks(f) && (/** @type {Record<string, unknown>} */ (f).hidden !== true || carry.length > 0))) return value;
+  return { ...value, powerStructure: { ...ps, factions: ps.factions.map((f) => (marks(f) ? { ...f, hidden: true, ...(carry.length ? { formerNames: carry } : {}) } : f)) } };
 }

@@ -160,6 +160,9 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
     "-- 217 (SERVER-VEIL): the names by the one helper the log's mask reads (216's, re-created above: each hidden row's",
     '-- name by _gallery_power_name; an empty name masks nothing), so the record and the log mask the same names',
     'hidden_names := public._gallery_hidden_power_names(value);',
+    "then jsonb_set(f, '{contestsNiche}', 'true'::jsonb) else f end) - array['captureState', 'modifier', 'formerNames']",
+    "-- 217 (13; SERVER-VEIL 18): a power's earlier names are the veil's own bookkeeping, served on no road",
+    "else f - array['captureState', 'formerNames'] end order by ord), '[]'::jsonb)",
     "or public._gallery_power_name(f) = any(hidden_names)), false))); -- 217 (SERVER-VEIL 2): a row's name by the one rule",
     '-- (H; SERVER-VEIL 10) A SERVED STRING CARRIES NO REFERENCE TO A THING THE SERVED RECORD DOES NOT KEEP: after the rows',
     "-- the pass drops have left and before the mask, every token (lib/entityRefTokenizer.js's pattern) whose id is not",
@@ -181,7 +184,7 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
     "-- (10): last, a captured hidden power's minted ids (parsed whole) read as an unseen interest's",
     'out := public._gallery_unseen_capture_ids(out, hidden_names);',
   ]);
-  expect(at214.filter((l) => !at217.includes(l)).length, "214's lines 217 does not carry: the changes' old lines").toBe(17);
+  expect(at214.filter((l) => !at217.includes(l)).length, "214's lines 217 does not carry: the changes' old lines").toBe(19);
   expect(kept.length).toBe(at217.length - added.length);
   expect(lastDefiner('_gallery_carry_tie_role')).toBe(HEAD);
   // master's 204 stands byte for byte under its own number

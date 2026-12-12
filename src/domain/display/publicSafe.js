@@ -352,6 +352,9 @@ export function hiddenPowerNamesOf(settlement) {
     // strips the blank class the mask's forms use (NON_BLANK_NAME). 217 :: _gallery_power_name states the same rule.
     const name = factionDisplayNameOf(power);
     if (name) names.add(name);
+    // 217 (13; SERVER-VEIL 18, FORMER): a name a hidden power carried before its maker renamed it is hidden with it, each
+    // entry of the row's earlier names read as a name is (powerRefName's rule); 217 :: _gallery_hidden_power_names alike
+    for (const earlier of arrayOf(power.formerNames)) { const n = powerRefName(earlier); if (n) names.add(n); }
   }
   return [...names];
 }
@@ -432,7 +435,7 @@ function maskProse(prose, names) {
 }
 
 /** @param {string} a @param {string} b @returns {number} longest first, then by code point (216's order) */
-const longestFirst = (a, b) => {
+export const longestFirst = (/** @type {string} */ a, /** @type {string} */ b) => {
   const [x, y] = [[...a], [...b]];
   if (x.length !== y.length) return y.length - x.length;
   for (let i = 0; i < x.length; i += 1) {
@@ -515,7 +518,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
   // the SQL's root branch in _gallery_sanitize_public_json (208).
   if (isRow(ps)) {
     delete ps.criminalCaptureState;
-    if (Array.isArray(ps.factions)) ps.factions = ps.factions.map((/** @type {Record<string, unknown>} */ f) => { if (!isRow(f)) return f; const veiled = isVeiledPower(f); const drop = (/** @type {string} */ k) => k === 'captureState' || (veiled && k === 'modifier'); const niche = (/** @type {string} */ k, /** @type {unknown} */ v) => veiled && k === 'contestsNiche' && typeof v === 'string' && v !== ''; return Object.entries(f).some(([k, v]) => drop(k) || niche(k, v)) ? Object.fromEntries(Object.entries(f).filter(([k]) => !drop(k)).map(([k, v]) => [k, niche(k, v) ? true : v])) : f; }); // D-10b(i): a power the veil classes as veiled is served without its character word, and with the presence of its contested niche alone (not the name); 214's twin
+    if (Array.isArray(ps.factions)) ps.factions = ps.factions.map((/** @type {Record<string, unknown>} */ f) => { if (!isRow(f)) return f; const veiled = isVeiledPower(f); const drop = (/** @type {string} */ k) => k === 'captureState' || k === 'formerNames' || (veiled && k === 'modifier'); const niche = (/** @type {string} */ k, /** @type {unknown} */ v) => veiled && k === 'contestsNiche' && typeof v === 'string' && v !== ''; return Object.entries(f).some(([k, v]) => drop(k) || niche(k, v)) ? Object.fromEntries(Object.entries(f).filter(([k]) => !drop(k)).map(([k, v]) => [k, niche(k, v) ? true : v])) : f; }); // D-10b(i): a power the veil classes as veiled is served without its character word, and with the presence of its contested niche alone (not the name); 214's twin
     if (Array.isArray(ps.factionRelationships)) ps.factionRelationships = ps.factionRelationships.filter((/** @type {Record<string, unknown>} */ r) => !(isRow(r) && (Object.hasOwn(r, 'captureState') || r.type === 'corrupted')));
   }
   /** @type {Set<unknown>} */
@@ -653,6 +656,13 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
     // token, which is the lawful direction.
     delete clone.dmLayer;
     delete clone.decrees;
+    // 217 (13; SERVER-VEIL 18, the chair's E-69 point 2 (f)): a power's earlier names are the veil's own bookkeeping, served
+    // on no road, the full share included (217 :: _gallery_dm_full_json alike); no page prints them
+    const ps = clone.powerStructure;
+    if (ps && typeof ps === 'object' && Array.isArray(ps.factions)) {
+      ps.factions = ps.factions.map((/** @type {unknown} */ f) => (f && typeof f === 'object' && !Array.isArray(f) && Object.hasOwn(f, 'formerNames')
+        ? Object.fromEntries(Object.entries(f).filter(([k]) => k !== 'formerNames')) : f));
+    }
     // SEED POSTURE (099/121 → mirrored here, W-F8): a generation seed is CONFIDENTIAL in
     // every gallery view — even a DM-full share. The owner's opt-in reveals authored
     // DM-private content (secrets, hooks, compass); a seed replays the procedural output

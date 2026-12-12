@@ -11,7 +11,8 @@
  * Every rename here is the store's own action (`renameFaction`, the DM's road), on corpus births (plan C of the proof corpora):
  *   (a) the four containing shapes ("Old P", "P II", "The P", "P of T") on every power of three births: no doubled form is
  *       written, every leaf equals the same rename to a neutral name with that name's printed forms swapped for the new
- *       one's (the oracle), and the rename back is byte for byte (the stored kind of 124b set aside);
+ *       one's (the oracle), and the rename back is byte for byte (the stored kind of 124b set aside; the earlier names of
+ *       SERVER-VEIL 18 hold exactly the name it went through, and are then set aside);
  *   (b) READER 124d's witnesses, word for word (C dp-hamlet-0's goal; C dp-town-14's party roster on the way back);
  *   (c) a power born with its article ("The Highborn Circle", C dp-thorp-14): its head form is written once.
  */
@@ -98,6 +99,10 @@ describe('(a) the four containing shapes, every power of three corpus births, th
           }
           sentencesMoved += got.filter(([q, t]) => before.get(q) !== t && t !== to).length;
           const back = await rename(store, index, p);
+          // SERVER-VEIL 18 (FORMER; the chair's E-60 point 5): the rename back keeps the name it went through, and that alone
+          const kept = back.powerStructure?.factions?.[index]?.formerNames;
+          if (JSON.stringify(kept) !== JSON.stringify([to])) failures.push(`${seed} ${p} -> ${to} -> back: the earlier names ${JSON.stringify(kept)}`);
+          if (back.powerStructure?.factions?.[index]) delete back.powerStructure.factions[index].formerNames;
           if (JSON.stringify(noKind(back)) !== JSON.stringify(noKind(rec))) {
             const b = leaves(noKind(back)); const r = leaves(noKind(rec));
             const moved = r.filter(([, t], k) => b[k]?.[1] !== t).map(([q], k) => q).slice(0, 2);

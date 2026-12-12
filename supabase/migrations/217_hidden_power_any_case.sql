@@ -45,6 +45,11 @@
 --     copy was taken: a share's frozen copy and a narrated copy are cut as a copy taken after the hide would be. The cure
 --     is on the served copy only; the stored row, its copies and every stored address are untouched; no key moves; a
 --     town that hides no power is served as before.
+--   (13; SERVER-VEIL 18, the chair's E-60 point 5) A NAME A POWER CARRIED BEFORE ITS MAKER RENAMED IT IS HIDDEN WITH IT, on
+--     every road, in every leaf and key, as the guarantees above word it for the name the power carries now; a power's
+--     earlier names (its row's `formerNames`, written by the maker's rename) are served to no visitor on any road, whether
+--     the power is hidden or not, the road on which a maker reveals his own page included. A record that carries no
+--     earlier name is served as before; nothing stored moves.
 --   THE TRIM is JavaScript's String.prototype.trim, every character it strips, by an explicit list (never the database's
 --     default trim): U+0009..U+000D, U+0020, U+00A0, U+1680, U+2000..U+200A, U+2028, U+2029, U+202F, U+205F, U+3000,
 --     U+FEFF, at either end; a character inside a name is kept.
@@ -132,6 +137,11 @@
 --       town as stored read hidden (a town that stamps no power hidden reads no names). NEW, closed to every client role. get_gallery_dossier reads a narrated copy (not under Reveal DM) and
 --       a share's frozen copy (not under Reveal DM) through it with the town it serves; _party_link_served
 --       reads a narrated copy through it. Client twin: src/domain/display/unseenCaptureIds.js :: unseenPowers (pinned).
+--   (13) (SERVER-VEIL 18) (3) reads each hidden row's `formerNames` too (each entry read as a name is, (2b)); (6) serves
+--       no power row's `formerNames`; (12)'s marked rows carry the town's earlier names where it has some; and
+--       public._gallery_dm_full_json(jsonb): 129's body but for a power row's `formerNames`, which leaves it (its grant
+--       stands). Client twin: publicSafe.js :: hiddenPowerNamesOf, publicVeilPass and toPublicSafe's full mode;
+--       unseenCaptureIds.js :: unseenPowers.
 -- NOTHING ELSE: no table, column, policy, row or stored data, no grant but (8) and no revoke but those named; every reader of the sanitizer, of the log's
 --   projection and of the tile rows stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
@@ -153,6 +163,8 @@
 --   public._gallery_stable_part(text) (after the bodies above that call them).
 --   (12): re-apply this file's (11) bodies without their calls of public._gallery_unseen_powers, then drop function if
 --   exists public._gallery_unseen_powers(jsonb, jsonb).
+--   (13): re-apply 129's body of _gallery_dm_full_json verbatim, and this file's (3), (6) and (12) bodies without their
+--   lines marked (13).
 --   Nothing is destroyed on reversal: no function holds state and no row was written.
 --   (8) and (9): none (a revoke stands; no client calls them), and do NOT revoke (8)'s grant on reversal: on a hosted project the same grant stood before this file by the
 --   default privileges, and a revoke would refuse every owner's save of a map.
@@ -174,6 +186,9 @@
 --   tests/security/servedStaleAddresses.pglite.test.jsx ((10), SERVER-VEIL 17: a maker's hides written before the town
 --   changed, both roads and the production door, beside their controls; the page the same; a town that hides nothing and
 --   the maker's row; the twin).
+--   tests/security/servedFormerNames.pglite.test.jsx ((13), SERVER-VEIL 18: a power renamed by the maker's own writers,
+--   then hidden; every road, held copies, Reveal DM and the production door; the record that carries no earlier name;
+--   the stored row; the writers; the twin).
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ── (1), (2): the fold and the one text mask ──────────────────────────────────
@@ -369,6 +384,15 @@ as $$
       select distinct public._gallery_power_name(f.row) as nm
         from jsonb_array_elements(case when jsonb_typeof(value -> 'powerStructure' -> 'factions') = 'array'
                                        then value -> 'powerStructure' -> 'factions' else '[]'::jsonb end) as f(row)
+       where jsonb_typeof(f.row) = 'object' and (f.row -> 'hidden') = 'true'::jsonb
+      -- 217 (13; SERVER-VEIL 18, FORMER): a name a hidden power carried before its maker renamed it is hidden with it,
+      -- each entry of the row's `formerNames` read as a name is (a reference by the one rule)
+      union
+      select public._gallery_power_name(jsonb_build_object('faction', e.v))
+        from jsonb_array_elements(case when jsonb_typeof(value -> 'powerStructure' -> 'factions') = 'array'
+                                       then value -> 'powerStructure' -> 'factions' else '[]'::jsonb end) as f(row)
+             cross join lateral jsonb_array_elements(case when jsonb_typeof(f.row -> 'formerNames') = 'array'
+                                                          then f.row -> 'formerNames' else '[]'::jsonb end) as e(v)
        where jsonb_typeof(f.row) = 'object' and (f.row -> 'hidden') = 'true'::jsonb
     ) as n
    where n.nm <> '';
@@ -1153,8 +1177,9 @@ begin
                      when coalesce((f -> 'hidden') = 'true'::jsonb, false)
                           or (jsonb_typeof(f -> 'category') = 'string' and lower((f ->> 'category') collate "C") = 'criminal') then -- ASCII folding only, as the client's toLowerCase answers
                        (case when jsonb_typeof(f -> 'contestsNiche') = 'string' and (f ->> 'contestsNiche') <> ''
-                             then jsonb_set(f, '{contestsNiche}', 'true'::jsonb) else f end) - array['captureState', 'modifier']
-                     else f - 'captureState' end order by ord), '[]'::jsonb)
+                             then jsonb_set(f, '{contestsNiche}', 'true'::jsonb) else f end) - array['captureState', 'modifier', 'formerNames']
+                     -- 217 (13; SERVER-VEIL 18): a power's earlier names are the veil's own bookkeeping, served on no road
+                     else f - array['captureState', 'formerNames'] end order by ord), '[]'::jsonb)
               from jsonb_array_elements(out -> 'powerStructure' -> 'factions') with ordinality as t(f, ord)));
         end if;
         if jsonb_typeof(out -> 'powerStructure' -> 'factionRelationships') = 'array' then
@@ -1498,10 +1523,14 @@ set search_path = public, pg_temp
 as $$
 declare
   names text[];
+  carry text[];
 begin
   -- a held copy of the town (a share's frozen copy, a narrated copy) with each power whose name (the one rule, (2b)) is a
   -- hidden name of the town as stored read hidden, so (6) cuts it as a copy taken after the hide; the copy itself where
   -- no power needs the mark. A stored town none of whose powers is stamped hidden reads no names.
+  -- (13; SERVER-VEIL 18, FORMER) where the town's hidden powers carry earlier names, each marked row carries them
+  -- (`formerNames`, the town's hidden names but those its hidden rows carry now, in the names' order), so the copy's own
+  -- masks reach them; (6) serves the field on no road.
   if jsonb_typeof(value #> '{powerStructure,factions}') is distinct from 'array'
      or jsonb_typeof(record #> '{powerStructure,factions}') is distinct from 'array'
      or not exists (select 1 from jsonb_array_elements(record #> '{powerStructure,factions}') as f(row)
@@ -1509,20 +1538,80 @@ begin
     return value;
   end if;
   names := public._gallery_hidden_power_names(record);
+  carry := array(select x.nm from unnest(names) with ordinality as x(nm, ord)
+                  where not exists (select 1 from jsonb_array_elements(record #> '{powerStructure,factions}') as f(row)
+                                     where jsonb_typeof(f.row) = 'object' and (f.row -> 'hidden') = 'true'::jsonb
+                                       and public._gallery_power_name(f.row) = x.nm)
+                  order by x.ord);
   if coalesce(array_length(names, 1), 0) = 0
      or not exists (select 1 from jsonb_array_elements(value #> '{powerStructure,factions}') as f(row)
-                     where jsonb_typeof(f.row) = 'object' and (f.row -> 'hidden') is distinct from 'true'::jsonb
+                     where jsonb_typeof(f.row) = 'object'
+                       and ((f.row -> 'hidden') is distinct from 'true'::jsonb or cardinality(carry) > 0)
                        and public._gallery_power_name(f.row) = any(names)) then
     return value;
   end if;
   return jsonb_set(value, '{powerStructure,factions}', (
     select jsonb_agg(case when jsonb_typeof(f.row) = 'object' and public._gallery_power_name(f.row) = any(names)
-                          then f.row || '{"hidden": true}'::jsonb else f.row end order by f.ord)
+                          then f.row || '{"hidden": true}'::jsonb
+                               || case when cardinality(carry) > 0 then jsonb_build_object('formerNames', to_jsonb(carry)) else '{}'::jsonb end
+                          else f.row end order by f.ord)
       from jsonb_array_elements(value #> '{powerStructure,factions}') with ordinality as f(row, ord)));
 end;
 $$;
 
 revoke execute on function public._gallery_unseen_powers(jsonb, jsonb) from public, anon, authenticated;
+
+-- ── (13) the Reveal DM projection: 129's body but for a power's earlier names, which leave every power row ──────────
+
+create or replace function public._gallery_dm_full_json(j jsonb)
+returns jsonb
+language sql
+immutable
+as $$
+  with compass as (
+    select jsonb_strip_nulls(jsonb_build_object(
+      'identityMarkers', j #> '{aiSettlement,identityMarkers}',
+      'frictionPoints',  j #> '{aiSettlement,frictionPoints}',
+      'connectionsMap',  j #> '{aiSettlement,connectionsMap}',
+      'dmCompass',       j #> '{aiSettlement,dmCompass}'
+    )) as c
+  )
+  select case
+    when j is null or jsonb_typeof(j) <> 'object' then j
+    else
+      -- drop the prose blobs + the full aiSettlement + the DM's private note
+      -- space + BOTH generation seed carriers (_seed / _regenSeed / _config — like
+      -- dmNotes, a seed regenerates content the owner never chose to reveal, so it is
+      -- stripped from EVERY gallery view), then re-add the DM Compass only when
+      -- a field survives, and `config` with its own _seed AND latentPantheon removed
+      -- (129 — the unrevealed starting pantheon never leaves the account, not even
+      -- on a DM-full share).
+      (j - 'aiData' - 'aiDailyLife' - 'aiSettlement'
+         - 'dossierNotes' - 'dmNotes' - 'notes' - 'narrativeNotes'
+         - '_seed' - '_regenSeed' - '_config')
+      || case
+           when (select c from compass) <> '{}'::jsonb
+             then jsonb_build_object('aiSettlement', (select c from compass))
+           else '{}'::jsonb
+         end
+      || case
+           when jsonb_typeof(j -> 'config') = 'object'
+             then jsonb_build_object('config', (j -> 'config') - '_seed' - 'latentPantheon')
+           else '{}'::jsonb
+         end
+      -- 217 (13; SERVER-VEIL 18): a power's earlier names are the veil's own bookkeeping, served on no road, the road on
+      -- which a maker reveals his own page included; a record whose rows carry none is served as 129 serves it
+      || case
+           when jsonb_typeof(j #> '{powerStructure,factions}') = 'array'
+                and exists (select 1 from jsonb_array_elements(j #> '{powerStructure,factions}') as f(row)
+                             where jsonb_typeof(f.row) = 'object' and f.row ? 'formerNames')
+             then jsonb_build_object('powerStructure', jsonb_set(j -> 'powerStructure', '{factions}', (
+                    select jsonb_agg(case when jsonb_typeof(f.row) = 'object' then f.row - 'formerNames' else f.row end order by f.ord)
+                      from jsonb_array_elements(j #> '{powerStructure,factions}') with ordinality as f(row, ord))))
+           else '{}'::jsonb
+         end
+  end;
+$$;
 
 -- ── (11) the two readers that serve the maker's hides: each one line of its body (10) ──────────────────────────────
 
