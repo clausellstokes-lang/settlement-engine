@@ -1,0 +1,123 @@
+`git rev-parse HEAD` at seating: `4db384db8cfd2497dc840b80cbf73c5e1783a42b` (the measure's lane by name at 15:50 UTC).
+
+# ENGINE STEP 1: STATE (a builder seat of the eighteenth chair; the engine step's first sitting)
+
+Seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-1.txt` on the
+record at `8dec18a6ee` (its first paragraph ends "written 13:39 UTC on 2026-12-12)"); the seating message amends its
+turn rule (E-116 point 4 (b)). Every time below is from `date -u`. Written 16:37 UTC on 2026-12-12.
+
+## THE BASE (sent 16:09 UTC; ACCEPTED, E-118 point 4)
+
+| Item | Read |
+|---|---|
+| Measure's lane by name | `4db384db8c`; HEAD stood there; the branch made there |
+| Account's lane merged | `ce151fa977` (SUPPLY 4's unit H) by an ordinary merge, `6fda06681e`, no conflict |
+| Five supply test files | `tests/domain/supply/{supplyAccount,supplyLaws,supplyTownInputs}.test.js`, `tests/joins/{supplyGoods,supplyRecipes}.test.js`: 724 of 724 |
+| Reds, 14 files in one run by name | 28 failed of 337 in 12 files, EQUAL to the account lane's named set (proseWiringCensus.walker 9, observedShapeReaders.walker 4, proseNumerics 3, editCorpusRatchet 3, voiceMechanics 2, espionageDormancyFence 1, guidanceRegistry.walker 1, playerFilesAtRest 1, styleShorthandLonghand.walker 1, sectionHelp 1; generatorGoldenMaster 1, worldFactRederive 1); both walkers green |
+| A BASE RED THE SET DOES NOT NAME (found at unit 1's gates, named to the chair, not cured) | `tests/lint/writerReach.walker.test.js` 1 of 52 ("stressTypes on _config is missing from the frozen surfaceReach"), the same at the base worktree `6fda06681e` |
+
+## UNIT 1: THE MEASURES OWED, AND THE ADAPTER ASKED OF A TOWN IN THE MAKING (BUILT, the commits after this line)
+
+NOTHING A TOWN PRINTS OR STORES MOVES (the proof by field below). Code: `src/generators/economy/supplyAtSeam.js` (new;
+`seamRecordOf`, `supplyInputAtSeam`), its arm `tests/generators/supplyAtSeam.test.js` (new). Every table under `data/`
+is taken at `e862bd542c` by a tool under `tools/`.
+
+### (a) THE MAKER'S OWN CONTENT: ITS ROADS, IN THE BIRTH'S ORDER
+
+| # | Road | File :: function (step) | Reaches | Tests that hold it, by name |
+|---|---|---|---|---|
+| 1 | custom grounds | `steps/resolveResources.js` (custom injection from :343; `config.nearbyResourcesCustom`, `nearbyResourceDefinitions`) | a line, by `computeActiveChains.js` :232 (`customDeps.chainsFedByResource`), so the export list through 3g; the reviewed chains (road 6) | `customContentDeterminism`, `customSupplyChainActivation`, `customContentReferencePack.matrix` (tests/generators) |
+| 2 | custom houses | `steps/assembleInstitutions.js` :810 (`source: 'custom'`, `isCustom`, no catalogue id) | the finished goods' supply (`economy/finishedGoodsDemand.js` :57, `customDeps.finishedGoodsSupply`: an export where custom supply meets demand, and `customTradeEndpoints`); the food (`foodLand.js`, `customFoodImpact`) | `customContentDeterminism`, `tests/lib/finishedGoodsSupply`, `customFoodImpact.integration` |
+| 3 | authored trade goods, added or struck (ADD/REMOVE_TRADE_GOOD, `config.customTradeGoods`) | `steps/generateEconomy.js :: applyCustomTradeGoodsConfig` in `computeEconomyState` (:376), then AGAIN in `economyReconcilePass.js :: finalizeTradeLists` at :190 ("this is the final say") | both lists, `customTradeLabels` | `tests/joins/customTradeGoods` |
+| 4 | custom labels' links and categories | `generateEconomy.js :: projectCustomTradeSemantics` (:381, and :360 of the reconcile step) | `tradeLinks`, `customCategoryExports/Imports`, `customTradeLabels` | `customTradeSemanticsAmbiguity`, `customContentReferencePack.matrix` |
+| 5 | custom services | `economyReconcilePass.js` :215 to :311 (a draw `rng.chance(0.3)` unless essential; a provider is a gate) | `availableServices` only; no list | `customServiceProviderGate`, `customServiceProvenance`, `customContentDeterminism` |
+| 6 | a reviewed custom chain's endpoints | `economyReconcilePass.js` :319 to :361 (`evaluateConfirmedCustomSupplyChains`, `promoteActiveCustomChainTrade` :355, `finalizeTradeLists` again :359 with the authored goods, `projectCustomTradeSemantics`) | both lists, `customChains`; the last writer of the lists in the birth | `customSupplyChainActivation`, `tests/domain/customContentMechanicalClaims` |
+
+THE MAKER'S ROADS SET, run by name at every push, green and unedited: those eleven files (`tests/joins/customTradeGoods`,
+`tests/generators/{customSupplyChainActivation,customTradeSemanticsAmbiguity,customContentReferencePack.matrix,
+customContentDeterminism,customServiceProviderGate,customServiceProvenance,customFoodImpact.integration}`,
+`tests/domain/customContentMechanicalClaims`, `tests/lib/{finishedGoodsSupply,dependencyEngineAmbiguity}`).
+
+BY EXECUTION (`data/u1-maker-probe.md`, two hand-built towns): A CUSTOM HOUSE stands on the roster with no catalogue id;
+the adapter reads it `unresolved:<its name>`, at work; the account counts it with no recipe (`noRecipe`), so it needs,
+makes and sells nothing there. A CUSTOM GROUND stands in `config.nearbyResources`, `nearbyResourcesCustom` and
+`nearbyResourceDefinitions`; the adapter does not read it (its grounds are the native roster alone) and the account never
+sees it. Neither stands on either list in those births.
+
+### (b) THE 31 DEPOSIT HOUSES WITH NO CATALOGUE ID: THEIR WRITER (`data/u1-roster31.md`)
+
+THE CASCADE. All 31 (salt works 17, stone quarry 14; town 6, city 7, metropolis 18) first stand after `cascadePass`,
+rows `source: 'cascade'` with no catalogue id (the cascade's rows are not stamped; the adapter resolves them by exact
+name). The other 94 are `assembleInstitutions`' (catalogue id stamped). 125 houses in 110 towns, as M7 counted. The
+cascade's own call site of the withholding law (`cascadeGenerator.js` :213) is where unit 2 refuses them.
+
+### (c) THE SEAM'S EXACT LINE
+
+| Row | Read |
+|---|---|
+| Houses final | after `coherenceRepairPass`; the economy derived again at the reconcile step's :158 where the roster changed |
+| Grounds final | `resolveResources` alone (M1) |
+| Road, food record final | at the end of the reconcile step's re-derivation (:160); the food band reads famine, deficit and surplus, never the stores (`foodBalance.js :: deriveFoodRecord`), so the stores share, which follows the income rows, does not move the food input |
+| FOUND: a house's state under a siege reads the services | `facts/tradeAtWork.js :: houseStoppedBySiege` reads `availableServices`, which the reconcile step makes at :198. Asked before them, the input differs in 12 of 720 (siege towns); asked after them, 720 of 720 equal (`data/u1-seam-720.md`) |
+| The maker's say after the line | :190 (authored goods), :215 (custom services, no list), :319 to :361 (reviewed chains, the last writer): each stays as it stands |
+| Derived from the lists inside the economy step, so made AFTER the function or AGAIN | the income rows kept or re-sourced by the export list (`keepRowsThePageBearsOut`) and each row's sentence (`trueIncomeDesc`, both lists); FROM THE ROWS the prosperity pair (`prosperity`, `prosperityStanding`), the situation line, `economicComplexity` (also the exports' count) and the stores (laid by at the standing label's share); `tradeLinks` (the neighbour's links, `deriveTradeLinks` over the lists); the early owners sidecar (custom only). The neighbour's bias (3m) and the grain words (`sayHowLittleGrain`) are list writers, retired or made a field at their units |
+| A LOOP TO WEIGH AT UNIT 4, NOT 3 | the services read `prosperity` (the upkeep roll), the prosperity reads the income rows, the rows read the EXPORT list, and the siege stops read the services: a written export list can move the prosperity and so, under a siege, a house's state. The import list reaches only the sentences |
+
+PROPOSAL: THE FUNCTION IS ASKED IN `economyReconcilePass` RIGHT AFTER THE NATIVE SERVICES ARE MADE (:204), on the economy
+in hand; the demand imports (:162 to :186) and the canonicalising half of `finalizeTradeLists` retire with unit 3; the
+authored goods (`applyCustomTradeGoodsConfig`, today at :190) move below the function and keep their final say, then the
+custom services and the reviewed chains as they stand; the income rows and sentences, the prosperity pair, the situation
+line, the complexity, the stores and the neighbour's links are made again from the written lists before the authored
+goods. For unit 4: the services are not made again; where a written export list moves the prosperity, the count of such
+towns (and of siege towns whose stops would move) is measured first.
+
+### (d) THE ADAPTER ASKED AT THE LINE, NOTHING WRITTEN
+
+| Step | Result |
+|---|---|
+| Red at the base | the arm red (no such module); then the naive asking (`supplyTownInputs(ctx)` as it stands) red 13 of 14 (grounds, place and road lost) |
+| Green | the arm 15 of 15 (the suite's grid, a siege town `r2s-under_siege-town-0`, the look's city, and "asking writes nothing") |
+| Plants | U1 the raw config read (14 red); U2 no services (1 red: the siege town); U3 no stress (3 red); file sha256 `04e34db04bbca9cb...` equal after |
+| Over the 720 | `data/u1-seam-720.md`: the whole input equal 720 of 720, every part (asked at the step's end through `onStep`; between the line and the step's end nothing the adapter reads is written, by reading: the custom services, the reviewed chains and the traces write services, lists, `customChains` and receipts only) |
+
+### (e) THE TOOL OF THE PROOF BY FIELD
+
+`tools/field-proof.mjs <old-tree> <new-tree> <out.md> [scratch]` births the 720 in each tree (`tools/field-digest.mjs`,
+each tree's own src and plan, one after the other, about 2 minutes each) and compares the stored records field by field
+at the top two levels (240 fields in a birth): which fields differ, in how many towns, by tier. ON (d)'s COMMIT AGAINST
+ITS PARENT (`data/u1-field-proof.md`, `6fda06681e` beside `e862bd542c`): 0 TOWNS, 0 FIELDS. NOTHING MOVED.
+
+### (f) THE FOUR TOWNS (`data/u1-four-towns.md`)
+
+THE RULE, stated in the tool's head before it ran: the owner's city is the look's city (`look-city`); the thorp, the
+village and the town are each the first calm birth of that size in the banked plan's order whose road the account reads
+open: `r2r-thorp-0`, `r2r-village-0`, `r2r-town-0`. Today beside the account, good by good, through `goodsOfListName`:
+the city 19 sold and 12 brought in today, the account 35 and 19 ("Capital" names no good); the thorp 1 and 0, the account
+7 and 3; the village (isolated, a poor road reaching) 0 and 0, the account 17 and 8; the town 6 and 8, the account 12 and
+12 ("Stolen silver plate", "Undeclared wine and oil" name no good). Each line's state beside its houses' states.
+
+### GATES AT UNIT 1
+
+| Gate | Result |
+|---|---|
+| Five supply files, the maker's roads set, the arm (17 files by name) | 849 of 849 |
+| Walkers over src: presumptionClasses, presumedThings, tradeListWriters, writerReach, observedShapeReaders; dataFlowContract | 5 red in 2 files: observedShapeReaders 4 (the base's named set), writerReach 1 (the base's, unnamed; above) |
+| Type ratchet; domain strict; lint on the touched files | 167 (ceiling 167); 1113 (ceiling 1113); exit 0 |
+
+THE HOLDERS UNIT 1 MOVES: NONE (the proof by field).
+
+## RESUME PLAN (a successor starts here alone)
+
+Read COMMON, the start file, this file, E-115 to the record's end. `npm ci`. A base worktree outside the repository at
+the parent of the unit under proof, with `node_modules` linked, for `tools/field-proof.mjs`.
+
+NEXT: UNIT 2, THE WITHHOLDING EXTENDED TO THE DEPOSITS (E-115 point 3 (g)), pushed alone, red first. First merge the
+account's lane at its tip by name (`a32e9da9a2` or newer, E-118 point 4). A new file under `src/domain/supply/` answers
+the draw's one question (does this land withhold this deposit house: the house wins a deposit, and the native roster in
+any state names none of its grounds and no stand-in); the three call sites ask it beside `landWithholdsHouse`
+(`assembleInstitutions.js` :451's `withheld`, used at :581 and :631; `cascadeGenerator.js` :213, the 31; 
+`factionCorrelation.js` :227), each after its draw, the draw consumed. The guard of the recipes' importers stays green
+and unedited. Proof: the refused by house and tier old beside new (`u1-roster31.mjs` reads them), the proof by field
+(only the houses and what reads them may move; any other house, a stream, or a maker's road moving is a STOP),
+`noGround` at zero by the account lane's `tools/a3-run.mjs corpus`, plants, the four towns; the moved holders named red
+here with the tool's table. THEN unit 3's proposal, one message, nothing built.
