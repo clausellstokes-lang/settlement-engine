@@ -5764,3 +5764,50 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 9. NOT DONE. The receipts of LOOK LEDGER 6 and SERVER-VEIL 18 for the messages of 05:29, and of SUPPLY 1 for 05:40
     and 05:45. Owed as before: a security reader's brief (by message); the veil's reader, when SERVER-VEIL 18 closes.
     THE COUNT IS FOUR.
+
+- **E-91 A SEAT FOR THE ONE ACCOUNT OF SUPPLY IS BRIEFED AND TAKES THE NEXT PLACE; THE GROUNDS' TABLE IS PROPOSED TOO
+  (written 05:51 UTC on 2026-12-12).**
+  - 1. PUSH 88 LANDED: `4c3f8d4b08c3ea69dfe3a4f88a1c7348a7763d5c`, exit 0, remote equal to head, 05:49 UTC.
+  - 2. SUPPLY 1, its message of 05:50 UTC: it holds the chair's messages of 05:30 and 05:40; BOTH REACHED IT AT 05:43,
+    when its turn ended. So the middle priority does not join a running turn: it waits for the turn's end, as the
+    default does (E-90 point 7 (a) said "may not reach"; this is how). It corrected its own time label, by the clock.
+    - (a) ITS AMENDMENT TO ITS PLAN, ACCEPTED at 05:50 UTC: the engine's table of what a ground gives holds TAGS, NOT
+      GOODS, in at least 8 of 33 grounds (an iron deposit "gives" iron and metalwork, the one word serving the ore and
+      the smiths' bar at once; a river mill gives flour and worked textiles; veins and gem deposits give "luxury";
+      ruins and a defended pass give access to trade; the hot springs give nothing). So THE GROUNDS' TABLE IS A
+      PROPOSED TABLE TOO: 33 rows, each fact READ or JUDGED, with G2b's one proposal, ruled by the chair before it is
+      built. The lines' substitute grounds are clean and exact, and stand in G2a.
+    - (b) It belongs to the twelfth law (no fact rests on a likeness of names) and goes to the owner with it.
+  - 3. THE ONE ACCOUNT OF SUPPLY GETS A SEAT OF ITS OWN: SUPPLY ACCOUNT 1, briefed by
+    `prompts/START-SUPPLY-ACCOUNT-1.txt`, pushed with this entry.
+    - (a) WHY. The cure the owner asked for at 05:36 UTC is one function that says, for a town, who makes each good
+      here, who takes it, what must be brought in and what is sold, and what state that leaves each house in. THE
+      ENGINE WILL WRITE ITS TRADE LISTS AND STATES FROM IT, THE PAGE WILL DRAW IT, AND THE LAWS TEST THE RECORD
+      AGAINST IT: one account, three readers. It can be built and proven on small hand-built towns as soon as the
+      recipes' shape stands (G2a), without waiting for the 281 rows to be ruled. It is on the longest chain left
+      before the release, so it runs beside SUPPLY 1, not after it.
+    - (b) THE ACCOUNT'S SHAPE, ruled in the start file in eight points: pure and small, under `src/domain/supply/`,
+      importing the two data modules alone; its inputs plain values (the houses that stand, the grounds with their
+      states, the facts of the place, and one fact of the road), with a separate adapter that reads them from a stored
+      town; a need finds its source at home, then in a stand-in, then over the road where the good can be carried,
+      else it is unmet and the house is SHORT; home first; a house with an unmet need hands nothing on, so trouble
+      passes down a need only where that need has no other sound source, worked to a fixed point, every cause kept
+      with its chain; a good's account names its makers, its takers (THE HOUSEHOLDS OF THE TOWN among them), and
+      whether it is brought in or sold; no quantities; a house that wins a ground's good needs the ground.
+    - (c) ITS UNITS: A0, measure and propose, with THE SEVEN CASES WORKED BY HAND (the owner's five of E-80 point 2
+      and his two of 05:36 UTC), ruled by the chair before code; A1, the account; A2, the twelve laws as functions,
+      the lawful states with them; A3, when SUPPLY 1's ruled recipes are picked, the corpus's counts and THE SAMPLE
+      CITY: every breach by name and class, and its import and export lists as the account would write them, old
+      beside new, good by good. That last table is what the chair shows the owner.
+    - (d) ITS BRANCH is new, `lane/supply-account-2026-12-12`, cut from the supply branch at G2a's commit; it takes
+      SUPPLY 1's later commits by pick, in the order the chair sends. One writer a branch.
+    - (e) G3 LEAVES SUPPLY 1's SITTING (told to it at 05:50 UTC): the twelve counts, the lawful classes and the sample
+      city's table are the account seat's. SUPPLY 1 keeps: G1's small commit; the two proposals (the kit labels; a
+      good that names a class); G2a; G2b's one proposal (281 houses and 33 grounds, with a column for the grounds a
+      house wins); G2b's build; its close.
+  - 4. THE QUEUE IS RULED AGAIN (E-85 point 6 (d) amended): THE NEXT PLACE THAT FREES GOES TO SUPPLY ACCOUNT 1, once
+    G2a's commit stands on the supply branch; then LOOK FRAME 7, LOOK PEOPLE 2, SITE-PAGE CREATE T, the veil's reader,
+    T-68's table. The reason is the owner's word of 05:36 UTC and the length of that chain. The count stays at four:
+    the supply program then holds two of the four places, on two branches.
+  - 5. NOT DONE. The receipts of LOOK LEDGER 6 and SERVER-VEIL 18 for the messages of 05:29; SUPPLY 1's for 05:45 and
+    05:50. Owed as before: a security reader's brief (by message).

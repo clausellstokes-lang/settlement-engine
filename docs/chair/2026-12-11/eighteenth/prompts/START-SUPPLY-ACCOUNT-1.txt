@@ -1,0 +1,118 @@
+SUPPLY ACCOUNT 1: the start file (a builder seat of the eighteenth chair; the one account of supply that the engine,
+the page and the laws will all read, built pure and proven on hand-built towns, then the twelve laws counted over the
+corpus; nothing a town prints or stores moves; written 05:51 UTC on 2026-12-12)
+
+You are SUPPLY ACCOUNT 1, a builder seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. YOUR BRANCH IS NEW: `lane/supply-account-2026-12-12`, which you create from the
+supply branch `lane/supply-chains-2026-12-12` at the sha your seating message names (read that branch's tip by name
+first; your first push makes your branch). You are your branch's one writer. SUPPLY 1 writes the supply branch and you
+never push it: what you need of its later work you take by `git cherry-pick` of the shas the chair sends you, in the
+order given. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
+
+WHY THIS SEAT. The owner asked that supply be shown from source to end with every handoff and "no lawful gaps" (his
+five messages of 2026-12-12, E-80 point 2). A measure found the laws of no gaps broken in thousands of places. At
+05:36 UTC on 2026-12-12 he said that two gaps on the composed page of the sample city (timber asked for by the
+Carpenters and the Docks and not brought in; the quarry's stone with no end while cut stone is bought) "show
+categorical things (examples and should not be considered the sole limit of issues) that need to be fixed". THE CHAIR
+RULED (E-90): fixed by class, in the engine; the laws are twelve; the engine step ends at zero breaches of each over
+the corpus. THE CURE IS ONE ACCOUNT: a pure function that says, for a town, who makes each good here, who takes it
+here, what must be brought in and what is sold, and what state that leaves each house in. The engine will write its
+trade lists and states from it; the page will draw it; the laws test the record against it. YOU BUILD THE ACCOUNT AND
+THE LAWS. You change no engine file, no stored town and no printed word.
+
+WHAT YOU READ FIRST. (1) On your branch: `docs/chair/2026-12-11/eighteenth/flows-measure/REPORT.md` WHOLE (308 lines;
+its part C says who writes and who holds the trade lists today); `docs/chair/2026-12-11/eighteenth/supply/STATE.md`
+WHOLE; `src/data/supplyGoods.js` and `src/data/supplyRecipes.js` with their tests under `tests/joins/`. (2) On the
+chair's record, in `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-80 points 2 and 4 (the owner's
+words; what the chair told him; NOT its point 3, which the measure corrected); E-83 point 6; E-87 point 6 (the five
+words a line's state prints today, and their census); E-89 point 2; E-90 WHOLE; E-49 point 1 (c); and every entry
+newer than this file that names supply, the account, the laws or your seat. (3) `prompts/START-SUPPLY-1.txt` on the
+chair's record, for what SUPPLY 1 builds and in what shape.
+
+THE ACCOUNT'S SHAPE, AS THE CHAIR RULES IT. Propose the particulars at A0; do not depart from these without a STOP.
+1. PURE AND SMALL. A module under `src/domain/supply/` that imports the two data modules and nothing else. No
+   randomness, no clock, no input changed, the same inputs giving the same output to the byte. It holds no sentence a
+   page prints: it returns keys and closed states. Nothing under `src` imports it in your sitting.
+2. ITS INPUTS ARE PLAIN VALUES, not a stored town: the catalogue ids of the houses that stand; the grounds the town
+   has, each with its state (sound, spent, lifted by magic, standing in for another); the facts of the place that give
+   a condition (water, route, terrain); and ONE fact of the road: can goods be carried in and out (a town with no
+   route, or one cut off, cannot). A separate adapter reads those values out of a town as stored today. The generator
+   will later hand the same values from its own state.
+3. A NEED FINDS ITS SOURCE IN THIS ORDER: at home (a sound ground that gives the good; a house here that makes it and
+   is itself working); a stand-in the record names; THE ROAD, where the good can be carried and the road is open, and
+   then the good is BROUGHT IN; else the need is UNMET and the house is SHORT of it. A condition is never brought in.
+   A service is had at home, except the few that reach over the road (you propose that closed list; finance is one, by
+   E-90 point 5 (a)).
+4. HOME FIRST: a need that a sound source here meets brings nothing in.
+5. THE ONE RULE OF REACH: a house with an unmet need hands nothing on; whoever took from it looks to its next source,
+   by point 3. So trouble passes down a need only where that need has no other sound source, a road turns a missing
+   step into a step done abroad (the raw good sold, the worked good brought in), and where there is no road the
+   shortage runs on to the end. The account keeps EVERY cause and, for each troubled need, the chain back to its first
+   cause; the house that is the cause and the houses that only inherit are told apart. Work it to a fixed point from
+   "every house works"; two houses that feed each other and lack nothing else are sound.
+6. A GOOD'S ACCOUNT: who makes it here, who takes it here (the houses, and THE HOUSEHOLDS OF THE TOWN, who take what a
+   town eats, wears and burns: propose their needs by tier from today's own rules of necessities, each a READ row),
+   whether it is brought in and for whom, whether it is sold and by whom. A good made here that no one here takes is
+   SOLD where the road is open; with no road it is KEPT, and that is said.
+7. NO QUANTITIES. The record holds none. A good is used here, sold, brought in, or more than one of these only where
+   the account can say why.
+8. A HOUSE THAT WINS A GROUND'S GOOD needs the ground, never the ground's good (E-90 point 6 (c)); SUPPLY 1 proposes
+   the field.
+
+THE TWELVE LAWS (E-90 point 4), each a function of a stored town and its account that returns the breaches, each
+breach with the thing it names and, where the state is lawful, its closed class: 1 every need has a source; 2 every
+output has an end; 3 every import has a taker; 4 every export has a maker; 5 every ground is worked, sold raw or said
+to lie unworked; 6 every house has something going in and something coming out, or says that its work takes no supply;
+7 home first; 8 a missing middle step is done abroad on both lists; 9 every reason is true and every cause is kept; 10
+the record's lists are whole and a need of two goods is two needs; 11 nothing stands on a trade list that cannot be
+carried; 12 no fact rests on a likeness of names. THE LAWFUL STATES ARE CLOSED CLASSES, counted apart: no road (the
+house is short, and says so); a ground no house here can work; a service, used where it is given; a condition, which
+nothing carries. A class of breach that is none of the twelve is NAMED in your message at once: the owner said his two
+are not the limit.
+
+THE UNITS.
+A0. MEASURE AND PROPOSE, one message with one table, before any code but fixtures: what a stored town holds for each
+   input (how its houses carry their catalogue ids; the grounds and their states; what says the road is open, a siege
+   and an isolated route among it); the exact shapes you propose for the inputs and for what the account returns; the
+   households' needs by tier; the services that reach over the road; how the account's states meet the five words of
+   E-87 point 6 and where a sixth state (SHORT) is new; and THE SEVEN CASES WORKED BY HAND, each as a small town with
+   what the account must return: the owner's five of E-80 point 2 (a hunting ground and no tannery, the hide sold and
+   the leather bought; a house with several needs; a house that stands in for another; one source that feeds several
+   houses; an industry left incomplete) and his two of 05:36 UTC (timber; the quarry, the walls and cut stone). The
+   chair rules A0 before A1.
+A1. THE ACCOUNT, one commit, red first: the seven cases as arms, with recipes written in the test in the ruled shape
+   (SUPPLY 1's 281 rows are not ruled yet; you wait on none of them); and arms of law: the same inputs give the same
+   bytes; no input is changed; the fixed point ends; two houses that feed each other are sound; a closed road brings
+   nothing in and sells nothing; a condition is never brought in; home first. A plant for each arm.
+A2. THE TWELVE LAWS, one commit, red first, each law armed on a small planted town that breaks it and one that holds
+   it, the lawful classes with them. NOTHING OF IT IS A GATE over the corpus in your sitting.
+A3. WHEN THE CHAIR SENDS YOU THE SHA OF SUPPLY 1's RULED RECIPES: pick it, run the corpus the measure ran (its tools
+   name it), and send ONE table: each law's count on the towns as born today; the lawful classes' counts; the breaches
+   no class holds. AND THE SAMPLE CITY: every breach by name and class; and the city's import and export lists as the
+   account would write them, old beside new, good by good, each with its taker or its maker. That last table is what
+   the chair shows the owner.
+
+A STOP, AT ONCE, WITH WHAT YOU FOUND: a case of the seven that the shape above cannot return rightly; a fact the
+account needs that a stored town does not hold; an engine file, a stored town, a golden, a pin or a printed word that
+would move; a walker or gate red at your base that the supply branch's STATE does not name (name it in your first
+message; cure none).
+
+NOT YOURS: the goods and the recipes (SUPPLY 1; a fault you find in them goes to the chair in a line, not into your
+branch); any change of the engine, of a trade list or of a line's state (the next seat, on your table); the word a
+state prints; the tab, the print, the players' page, the search; a pull request, ever.
+
+STATE is `docs/chair/2026-12-11/eighteenth/supply-account/STATE.md` on your branch, current at every push, its first
+line `git rev-parse HEAD` at seating: A0's table whole; each commit with its arm red at its base and green at its tip,
+its plants, its gates by name through `sh scripts/gate-tail.sh`; FOR THE JOINER; a RESUME PLAN a successor can start
+from alone. Every time you write comes from `date -u`, read when you write it, with its date. CLOSE: `SUPPLY ACCOUNT 1
+BUILT <sha>` (saying which units) or `SUPPLY ACCOUNT 1 STOP <where>`.
+
+YOUR CONTEXT LINE: 250,000 by your own estimate. Tonight's seats have estimated between half and nine tenths of what
+the harness counts, and the harness compacts a seat by itself at 784,000: a unit is not started that cannot be pushed
+whole under your line. End each message to the chair with one line, `context, by my estimate: <figure>`. YOUR
+MESSAGES, each at most 300 words and one table: your first (the tip read, the reds at your base by name); A0's
+proposal; each commit's sha with its arms and plants in a line; A3's table; a STOP at once; the close. Before each
+unit and before your close, fetch the chair's record and read the chair's entries newer than your seating that name
+supply, the account, the laws or your seat (COMMON point 12).
