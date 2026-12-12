@@ -25,11 +25,32 @@ seat that made them, 57a6a4817c108c78babe6cc9b8c3aa7d91a12b78.
 Started 19:31 UTC: 116 jobs, the base against the tip, both chains, the lane's 240 and the reader's 570 records, by the
 lane's own commands. This seat's own made records follow.
 
+## METHOD (written 19:53 UTC)
+THE CASE SET, this seat's own: made towns that hide a power, with persons of every key form (an own id, none, a name that
+carries the power's name, covert), events with and without a name, renames by the library's writer, copies frozen and
+narrated before and after the hide, reveals by every entry form, Reveal DM, and the maker's hides of cards and fields.
+About 120 served rows. THE ROADS: the gallery read, the party link, the shared map's member,
+both pages through the production door, and the import as a premium signed-in reader. EACH ROW at the base, at
+57a6a4817c where a cure's own base is that, and at the tip, beside its controls (the same record with no hide; the same
+record with no power hidden). The harness is a scratch test, git-excluded, never pushed. THE PLANTS: the builders' 19.
+
 ## ROWS (the word; particulars of any find by message only)
 | row | word |
 | --- | --- |
-| C6 | SV DOES NOT STAND (a find, by message) |
+| C1 R1 (a) | SV STANDS (steps (i), (ii), (iii)) |
+| C2 R1 (b) | SV STANDS (steps (i), (ii), (iii)) |
+| C3 R2 FROZEN, with FORMER (i) | SV STANDS (steps (i), (ii), (iii)) |
+| C4 R3 NARRATED, with FORMER (i) | SV STANDS (steps (i), (ii), (iii)) |
+| C5 R13 | SV STANDS (steps (i), (ii), (iii)); the chair's conditions on its form hold |
+| C6 R4, with R4 (g) | SV DOES NOT STAND (a find, by message); the second reader's case as worded is cured |
+| C7 R12 (a) | SV STANDS: the guard's one row in its own words; two second writers planted, each red; restored, sha256 equal |
+| C8 | SV DOES NOT STAND, narrowly (a find, by message); the twins of every other row agree on every row served |
+| C9 (a) | SV STANDS: seven files changed from the base, each named by the lane's STATE |
+| C9 (b) | the run in progress |
+| C10 | SV STANDS: on both chains exactly the nine bodies the owner's table names differ, each hash equal to it; grants, rights and search path unchanged; the new helpers closed to every client role |
+| C11 | in progress |
+| C12 | SV STANDS: both things executed |
+| C13 | SV STANDS: green at the tip, the file unchanged since the base, its pins unmoved |
+| C14 | finds (by message); a question of two rulings' words (by message) |
 | C15 | SV DOES NOT STAND |
 | C16 | SV DOES NOT STAND |
-| C14 | a find (by message); a question of a ruling's words (by message) |
-| C1 to C5, C7 to C13 | in progress |
