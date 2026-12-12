@@ -43,11 +43,11 @@ pushed. About 70 served rows, each read on up to seven roads.
 | R3 NARRATED | SV DOES NOT STAND (a find, by message) | |
 | R4 STALE, with its named limit | SV STANDS outside the limit; THE LIMIT'S WORDS ARE WITHDRAWN by the chair's ruling (a find, by message); the check the chair ordered (an anonymous event's served address, every road): DOES NOT HOLD (by message) | the reader's changes (four cards renamed or removed, two keys): every entry naming no card left whole, the page the same with them put back, both roads; a town that hides no power served as written |
 | R5 STALE-KEY | SV STANDS as its words go | keys naming no person left, marked and unmarked; the unchanged person keeps its key |
-| R6 FORMER | (i) SV DOES NOT STAND (by message); (ii) SV STANDS; (iii) by R9 (b); (iv) SV STANDS; (v) SV STANDS | (ii): no road serves the field, hidden or not, Reveal DM included, held copies included; (iv): ten renames by the library's writer, the tip's record equal to the base's but for the field, which stands on the renamed row alone; (v): a chain of four renames on each writer gives the lists the guarantee words; a refused rename writes none |
+| R6 FORMER | (i) SV DOES NOT STAND (by message); (ii) SV STANDS; (iii) SV STANDS (R9 (b)); (iv) SV STANDS; (v) SV STANDS | (ii): no road serves the field, hidden or not, Reveal DM included, held copies included; (iv): ten renames by the library's writer, the tip's record equal to the base's but for the field, which stands on the renamed row alone; (v): a chain of four renames on each writer gives the lists the guarantee words; a refused rename writes none |
 | R6, its named limits | TRUE | a power renamed with no field keeps no memory (executed); the partner save and the narrated copy's writer write no field (executed); only the two writers' files pass the option (a search) |
 | R7 UNMARKED | SV STANDS | twelve cases (made, hidden, born; no overrides and a person key with no mark; Reveal DM and not): each unmarked page equals the default-marked page whole but for the row's id, slug and time, gallery and link |
-| R8 the two sides agree | SV STANDS (so far) | 138 comparisons, the chain against the client, 0 differ; the twin's pins: the lane's arm files green alone |
-| R9 nothing else moved | (a) SV STANDS (below); (b) the hash run started 10:16 UTC | |
+| R8 the two sides agree | SV STANDS | 138 comparisons, the chain against the client, 0 differ; the twin's pins: the lane's arm files green alone |
+| R9 nothing else moved | (a) SV STANDS (below); (b) SV STANDS (below) | |
 | R10 the catalogue and the owner's table | SV STANDS | below |
 | R11 the builders' plants | SV STANDS | every arm file STATE names green alone at the tip (28 files, 458 of 458); 20 plants (SERVER-VEIL 16: 5, 17: 6, 18: 9), each applied in a scratch worktree of the tip, its arm run by name, red, taken out, the planted file's sha256 read equal; UNMARKED's plant reds its arm and the six inverted cases; one plant's first form of the reader's own did not reach its arm's cases, and its second form (every drawn power's entry left out) is red |
 | R12 three red files at the lane's base | (a) read and ruled (by message); (b) THE RELEASE LINE'S (below); (c) named, not read | |
@@ -77,6 +77,26 @@ cases UNMARKED inverted (`gallery.test.js`, `partyLinkClient.test.js`, `ledgerLe
 `ledgerLeakPartyAndCampaign`) and `tests/domain/display/publicSafe.test.js` (a comment). The last commit, 38d5380df, changes
 comments only under `src` and `tests` (three lines keep their code and change their trailing comment) beside the STATE.
 
-## RESUME PLAN (for a successor alone)
-`npm ci`; fetch this branch and the lane by name; `git fetch --unshallow`; the rows not yet worded above, in the start
-file's order; the hash run by the lane's `measure/` commands with a scratch dir of your own.
+R9 (b), THE HASH RUN (the lane's own commands: worktrees of 5d7fe53dc2 and of the tip in a scratch dir, node_modules
+linked, records by `measure/gen-records.mjs`, each job by `measure/run1.sh`, compared by `measure/compare.py`, the
+reader's own set added to the job list and the compare): 128 of 128 jobs ended with exit 0 (10:19 to 11:58 UTC). Both
+chains: the lane's 240 records (2,522 keys) and the reader's 570 (5,878 keys), 0 DIFFERENCES and 0 missing on every road.
+The reader's own 60 records (692 keys on each chain): the 40 that carry no earlier name, and the maps whose members are
+those alone, 0 differ; the answers that differ are those of records that carry an earlier name (18 of 20) and of the six
+maps whose members carry one, as the field's guarantee expects. No record that carries no hide and no earlier name moves.
+
+## WHAT THIS SEAT DID NOT READ
+- `tests/property/editCorpusRatchet.test.js` (R12 (c), named, not read).
+- The lane's migration was read in the sections the three seats changed, whole, and elsewhere by its diff against
+  5d7fe53dc2, which the first reader read whole; the tests STATE names were run by name and read by search, beside the
+  new arm files the plants touch.
+- The birth's own rename at its label close (R6's named limit (b)) was read by search, not executed; the shared map's
+  world snapshot by search, not executed (its writer withholds every power's state).
+
+## SERVER-VEIL CHECK 2 CLOSES (written 12:00 UTC on 2026-12-12)
+Every row above has its word. The finds went to the chair by message, each under its row's label, with what a builder
+needs, in one message headed FOR THE BUILDER (11:58 UTC). The chair ruled on each; each is the next veil builder's to cure.
+Nothing of this seat is in `src`, `tests`, `supabase` or `scripts`; its scratch (the harness, the case set, the records,
+the worktrees) stays outside the repository and is not pushed.
+TO RESUME (a successor alone): `npm ci`; fetch this branch and the lane by name; `git fetch --unshallow`; the rows above
+stand as worded; a further read starts from the lane's next tip.
