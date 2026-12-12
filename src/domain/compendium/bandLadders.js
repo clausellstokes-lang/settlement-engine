@@ -94,7 +94,7 @@ const CHAIN_STATUS_LEVELS = Object.freeze([
   { name: 'Feeder missing',      reading: 'The chain wants a good that nothing here makes and nothing brings in.' },
   { name: 'On a substitute',     reading: 'The chain runs on a stand-in for the source it wants. It holds while the stand-in does.' },
   { name: 'Strained',            reading: 'The chain still runs, under strain.' },
-  { name: 'Trade dependent',     reading: 'The chain runs on a good that is brought in. A closed road, a siege or a blockade would stop it.' },
+  { name: 'Trade dependent',     reading: 'The chain runs on a good that is brought in. A closed road, a siege or a blockade would impair it.' },
   { name: 'Impaired',            reading: 'The chain is producing below its normal output.' },
   { name: 'Broken',              reading: 'The chain is offline after a hard failure somewhere upstream.' },
   { name: 'Entrepot',            reading: 'A healthy re-export hub: goods pass through the settlement rather than being made here.' },
