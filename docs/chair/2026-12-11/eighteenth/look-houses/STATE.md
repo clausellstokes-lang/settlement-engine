@@ -1,3 +1,59 @@
+# LOOK HOUSES 7 (the eighteenth chair; `git rev-parse HEAD` at seating: 588e4bc32c4610e821d5789e0c446c986a216b7d, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 02:24 UTC on 2026-12-12; the record at e868c5e4f1)
+
+THE START FILE (written 01:50 UTC on 2026-12-12, in place of the file of 01:46 UTC): H1, the helper picked, never written;
+H2, the houses' three twins take the owner's order (a table first, then a commit a tab, then the first minting); P2, the
+houses' frozen towns hold Power; P3, Power's pages. THE SEATING MESSAGE: the helper is two commits of the look's own lane
+(d51b025bb5 built, its amendment not yet pushed), so H2's table goes first, then P2; no pick until the record names both.
+`signing-red-set.mjs` at seating (02:35 UTC): RED 202, LIST 202, EQUAL.
+
+## UNIT H2, THE TABLE: EVERY LIST THE THREE TWINS PRINT (a measure; nothing built)
+HOW MEASURED (02:28 to 02:33 UTC): a scratch measure outside the repository, each twin rendered in the dossier's entity
+index as the app provides it, on both fixture towns and each guard's own sixty births (`houses-roll-*`, `services-bill-*`,
+`power-*`), the owner's page and the players' page at rest: 124 pages a tab. Today's order is set beside the helper's
+(d51b025bb5's comparison, read from the look's lane into scratch and not picked). READ = the fact was read in the code;
+MEASURED = counted on those 124 pages. AGREES = the pre-ruling holds and the build follows it; RULING WANTED = the list is
+not pre-ruled, or the code says otherwise than the pre-ruling: nothing is built on it until the chair rules.
+
+| # | List | Today's order, and where it is decided (READ) | The page shows what it follows? | The rule's order | MEASURED on 124 pages | Verdict |
+|---|---|---|---|---|---|---|
+| I1 | Institutions: the roll's categories (a run's word) | one sort, `InstitutionsTab.jsx :: institutionsWithServices`, the raw `category` by `localeCompare`; printed through `tokenCase` | no | A to Z by the printed word | no page moves; no key and printed word apart beyond case; no empty category | AGREES |
+| I2 | Institutions: the houses inside a category | the same sort, the displayed label by `localeCompare` | no | A to Z by the printed label | no pair moves (no article, accent or digits case met) | AGREES |
+| I3 | Institutions: the fabric's roll (a part of its own: keeps its place, its label and its address) | the same sort; it prints a run's category on the run's first entry, without an address | no | by its printed categories, then A to Z inside, as the roll | 204 categories over 124 pages (more than one a page); no page moves | AGREES |
+| I4 | Institutions: a house's Backs | `powerSupport.js :: houseBacksShownOf`, by share largest first, then the tie's basis | no (no share is printed on this tab) | A to Z by the printed name | 280 of 656 houses with two or more would move | RULING WANTED: today's order says who backs the house most, which the pre-ruling did not see; I propose A to Z |
+| I5 | Institutions: a house's Services line | the record's row order (`servicesShownOf`), no sort | no | A to Z by the printed name | 566 of 2,239 houses with two or more would move | RULING WANTED (not pre-ruled); I propose A to Z |
+| I6 | Institutions: the Backs editor's powers (the owner's page, edit mode) | `rosterPowerNames`, the record's order of powers | no | A to Z on the page; the stored choice still written in the roster's order (content is not order) | 33 of 62 owner's pages not A to Z | RULING WANTED (not pre-ruled) |
+| S1 | Services: the categories | `ServicesTab.jsx :: catOrder`, the KEY by `localeCompare`; printed through `tokenCase(Ts[cat].label)` | no | A to Z by the printed label | 84 of 124 pages move ("Goods & crafts", key `equipment`, before "Food & drink"); the black band ("Criminal services") stands first today and by label alike | AGREES |
+| S2 | Services: the services inside a category | `serviceOrder`: the row's printed state word Impaired, then Reduced, then the rest, then the raw name by `localeCompare` | the state word is printed; a state orders nothing (E-74 point 6 (b)) | A to Z by the printed name | 4 categories move (hamlet-0's legal, metropolis-9's goods, each on both faces), each by the state word alone; no printed name differs from its raw name | AGREES, with one fact for the pending line's words (below) |
+| S3 | Services: the search's hits | the record's order (`allServices`, the stored lists as handed), not the list's order | no | the ruled order of S1 and S2, each hit keeping its category word | every page's hits move (124 of 124) | AGREES (the start file: a search's hits keep the ruled order) |
+| S4 | Services: "Not available for a ...:" and "Missing categories:" (names in one sentence) | `J0[tier]`, a fixed sequence | no | A to Z by the printed label | no page names two | RULING WANTED (not pre-ruled); I propose A to Z |
+| S5 | Services: a line printed on the first row that carries it (a shared impact's sentence; the impaired house's desk line) | follows S1 and S2 (`impactPlan`, `impairedRow`) | n/a | on the first such row of the ruled order | a shared impact on 2 pages, the desk line on 4; neither moves | AGREES |
+| P1 | Power: the web's kinds of tie | `powerStrata.js :: RELATIONSHIP_KIND_ORDER` (corrupted, competitive, tense, subordinate, dependent, symbiotic; any other after, by code point) | no | A to Z by the printed label | 54 of 60 pages with two or more kinds move; no kind outside the six; a typeless tie's kind prints "other" (none met) | AGREES; "other", where it occurs, as a catch-all last is the chair's |
+| P2 | Power: the ties inside a kind | the record's order | no (the word between the names is a state) | A to Z by the first name as printed, then the second | 18 of 78 kinds with two or more ties move; every name printed as the record spells it | AGREES |
+| P3 | Power: the seat's list | the ruler first (its word "Ruler"), then the contenders by the coup's weight, largest first (`rulingPowerCoup.js`) | the ruler's place yes; the contenders' order no (no weight or share on these entries) | pre-ruled unchanged | 12 of 66 pages with two or more contenders stand otherwise than by share | RULING WANTED: the contenders follow a figure the page does not print |
+| P4 | Power: the roster | the record's order of powers (`derivePowerStrata`), no sort | the share is printed on each row | pre-ruled unchanged (by share) | by share, largest first, on 86 of 88 pages; on 2 (metropolis-3, both faces) the last two stand 6 before 7 | RULING WANTED: the code does not sort by share |
+| P5 | Power: the houses behind a power (inside its entry's fold) | groups by the tie's basis in a fixed sequence (named by you; raised by this power; the power's own kind; "Under the ruling power, with no power of its own kind here", a catch-all); inside a group the record's order of houses | the group's sentence is printed; the houses' order follows nothing printed | not pre-ruled ("the cards" read as the order of the entries) | 60 entries with two groups; 316 of 334 groups with two or more houses not A to Z | RULING WANTED; I propose the groups as today and the houses A to Z inside |
+| P6 | Power: the owner's panel | the ruling three by rank ("Head", "Second", "Third": said); who answers to whom (in the order of each group's first card), its handlers and agents, the fronts (the cards' order), the boosts (the patronage's order of powers); "also in" and what a face lends (memberships' order) | the three's rank yes; the rest no | pre-ruled unchanged | not A to Z: groups 9 of 13 lists, handlers 8 of 13, agents 1 of 4, fronts 6 of 9, boosts 3 of 6; "also in" and lends never two | RULING WANTED on all but the three |
+| P7 | Power: the ladder | powers in the roster's order; rungs top first by standing (its caption says so; ranks printed) | the rungs yes; the powers as P4 | pre-ruled unchanged | no page holds a ladder of two powers; rungs top first everywhere | AGREES for the rungs; the powers follow P4's ruling |
+| P8 | Power: a power's member line ("first", "second", "third"); the jumps' descriptions | by rank (said); the roster's | yes | unchanged | n/a | AGREES |
+Lists of sentences keep today's order and are not in the table: the desk paragraphs, the ordinary-times line, a card's
+description, the field lists.
+
+ONE FACT FOR THE PENDING LINE'S WORDS (S2, READ): the start file's second line for Services says "the stopped and the
+short no longer stand first in a category". The code ranks by the printed state word: Impaired, then Reduced. A stopped
+or short row rises only where its house's word is lifted to Impaired (`setsWithMarkedHousesWorse`); on the corpus the 4
+moved categories each moved by that word. The line's words are the chair's.
+
+HOW A READER FINDS THE STOPPED AND THE SHORT SERVICES ONCE THEY NO LONGER STAND FIRST (in a person's words): the page
+says at its head that the descriptions are of ordinary times and that a row a crisis touches is marked; each such row
+opens its description with its mark ("Stopped by ..." or "No ... reaches ..."); where a row's state is Impaired or
+Reduced that word stands on its line, and the category's head counts them ("(12) 2 impaired"). A reader reads down a
+category for the mark or the word. The search finds a row by its name, description and provider, not by its mark.
+
+WHAT THE BUILD WILL DO WHERE THE TABLE AGREES (after the helper's two commits are picked, red first, one commit a tab):
+Institutions' roll and fabric through the helper (no reader-visible move on the corpus); Services' categories by label,
+the services A to Z inside, the search's hits in that order, the first-row lines on the ruled order; Power's kinds A to Z
+and the ties A to Z inside.
+
 # LOOK HOUSES 6 (the eighteenth chair; `git rev-parse HEAD` at seating: dac8870aeeb5f4e0396cf1aec6152bef2bc82f8f, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at seating, before 00:28 UTC on 2026-12-12 (the first run read that time); the record at 97a23de702)
 
 ONE UNIT, POWER (the start file, written 00:17 UTC on 2026-12-12): the guard alone and red, born on the module; then the
