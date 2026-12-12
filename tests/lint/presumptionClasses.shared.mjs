@@ -194,6 +194,7 @@ export const RECORD_FACT_POOLS = Object.freeze([
   { file: 'src/generators/narrative/settlementOriginProse.js', pool: 'ORIGIN_POOLS', classes: ['outside'], reason: 'the origin keyed by the record\'s own route (an isolated route\'s lines deny the trade they name)' },
   { file: 'src/data/economicData.js', pool: 'TRADE_DEPENDENCY_NEEDS', classes: ['resource', 'goods'], reason: 'a house\'s needs: what it would draw on, a want and no presence' },
   { file: 'src/data/supplyLineTables.js', pool: 'UPSTREAM_IMPORT_LABELS', classes: ['goods', 'resource'], reason: 'the good a line buys where its feeder is missing: a want and no presence' }, // the chair's ruling on the stop at W1a (LOOK LEDGER 6, 2026-12-12)
+  { file: 'src/data/supplyGoods.js', pool: 'SUPPLY_GOODS', classes: ['goods', 'resource', 'outside', 'plenty'], reason: 'a good\'s own names as today\'s tables write them: the keys by which the record\'s lines resolve to a good; no name is invented (the goods\' join test), and a good stands on a page only where the record places it' }, // the chair's ruling on SUPPLY 2's stop at the walker (2026-12-12)
   { file: 'src/generators/structuralValidator.js', pool: 'FUNDED_EMBATTLED', classes: ['office'], reason: 'printed by settleFundingReasons only where the military gate reads funded (>= 1): "present and paid" is the record\'s own fact' },
   { file: 'src/domain/summary/settlementQuickGuide.js', pool: 'scopeAtSize', classes: ['size'], reason: 'scopeAtSize rewrites the phrase for a tiny or small place: the size words it keeps print at a town or larger' },
 ]);

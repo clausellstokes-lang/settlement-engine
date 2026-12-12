@@ -269,12 +269,34 @@ equal. OPEN on the chair's ruling. OWED with it: the three plants of the ruling 
 THE TWO REDS BEYOND THE TEN (the chair's ruling of 08:13, point 6): `generatorGoldenMaster` 1 and
 `worldFactRederive` 1 are the release line's own stored figures, named on the record, never taken again by a lane.
 
+## UNIT W2 (the chair's ruling of 08:48 UTC, E-100): BOTH WALKERS RULED AND BUILT (this commit; its sha in the message to the chair)
+
+HELD: the register shrinks by the five, by its door; the second walker ruled by its own forms; unit T accepted; THE LINE
+680,000 by this seat's estimate.
+
+THE MEASURE ASKED (`tests/lint/presumedThings.walker.test.js`, "every source literal that names a thing declares it"):
+at the seating tip `ee6694b4a0`, 11 hits, all in `src/data/supplyGoods.js`; at `10c9044929`, 20 (11 goods, 9 recipes).
+
+| Part | Result |
+|---|---|
+| The recipes (3 (a)) | EVERY `ruling` that carried a sentence keeps its pointer alone (`E-94 point 5`, `E-94 point 5 and unit T`, or the chair's ruling of batch 2 with its time); its words move word for word into a comment above its recipe: 52 recipes (the nine hits and every other, so that neither walker reads one). Every key, `needs`, `uses`, `makes`, `wins`, `doesWorkOf` and `facts` byte for byte (the file compared with its comments and `ruling` strings set aside: equal). The recipes' table reads 0 hits in both walkers |
+| The seven (presumption walker) | one declaration in `RECORD_FACT_POOLS` (`src/data/supplyGoods.js`, pool `SUPPLY_GOODS`, classes goods, resource, outside, plenty, the chair's reason, a trailing comment naming the ruling); ARM 5's pinned list gains its one line |
+| The shrink | `node scripts/presumption-classes-door.mjs --shrink` through `sh scripts/gate-tail.sh`: "removed 5 stale rows · ceiling 1767" (1772 before). The register's rows compared as sets: 5 gone (three of `src/data/finishedGoodsCategory.js`, goods: "Quality weapons and armour", "Rope, oakum, and rigging supplies", "Advanced weapons and armour (bulk contract)"; `src/domain/facts/houseInputAtHand.js`, resource: "gold or silver ore"; `src/generators/computeActiveChains.js`, outside: "Pilgrimage & religious tourism"), none added, none changed; two rows of other files stand in a new order within their block (the door's own writing) |
+| The goods (3 (b)) | ADMITTED AS AN INSTRUMENT in `tests/lint/presumedThings.shared.mjs :: ARM1_INSTRUMENTS`: hits 11, strips 0, the chair's reason, the comment naming E-100. Each of the 11 checked a name of the table ("Fine glass sand", "Iron ore (local iron mines exhausted)", "Salt (local salt flats exhausted)", the two "Timber (local ... cleared)", "Magical item market", "Armed escort & mercenary hire", "International banking services", "Deepwater harbour access (local anchorage unavailable)", "Milling capacity (local mill sites unavailable)" twice). The walker's test pins the instruments' list, and its title read "only these three": the list gains the one entry, the title says four, and a comment names the ruling (four lines of that file, one more than the chair's one line: said to the chair) |
+| (c) | no arm of the instruments refuses a file imported under `src`; the count exact; every hit a name or a ruling sentence: no STOP |
+| Green, by name | both walkers whole and the two join tests: 686 of 686 |
+| Doors | `presumption-classes-door.mjs --check` exit 0 (hits 1767, banked 1767, fresh 0, stale 0, ceiling 1767); `presumed-things-door.mjs --check` exit 0 (fresh 0, stale 0, banked 4639; strips fresh 0, stale 0, banked 109) |
+| Plants (`tools/g2b-w-plants.py`), each file restored with sha256 equal, the planted file removed | RED: the declaration struck (the seven return); a size word in the declared pool ("Tallow for every quarter of the city"); one more thing-naming name in the goods (the instruments' count arm); a ruling sentence naming a thing in the recipes ("a prison"). NOT RED, A FINDING FOR THE CHAIR: one of the seven ("Quality weapons and armour") planted in another file (`src/lib/zzPlant.js`) passes: the walker folds a text over every file that holds it and the best status wins, so once the declared pool reads it as the record's fact, every copy does (the same fold that made the five rows stale). Guarantee (iii) of the ruling of 08:13 does not hold under the walker's own law; the walker's code was not touched |
+| The ten base reds, by name | 26, each equal; both walkers are now green, so the reds beyond the ten are the release line's two alone (the golden master, worldFactRederive) |
+
 ## FOR THE ENGINE STEP (the chair's hand-on lines)
 
 1. THE SLAVE MARKET NEEDS A CARRIED GOOD (enslaved people), so at the engine step it would stand on an import list: the
    chair rules at the engine step how that need prints, with today's record as the measure.
 2. THE CHAIR NARROWED LAW 11: a service may stand on a trade list (the export list where a house at work here gives it
    and the road is open; the import list where it is had over the road); a condition never.
+3. THE INSTRUMENT'S REASON (E-100): the day a printing file reads a good's name from the supply table, the admission of
+   `src/data/supplyGoods.js` as an instrument of the presumed-things walker is false, and is ruled again there.
 
 ## SUPPLY 2 STOP, AT THE PRESUMPTION WALKER (sent to the chair at about 08:03 UTC on 2026-12-12)
 
@@ -295,12 +317,14 @@ TOUCHED. Held: "no more" at each push is now read on the eleven files, the walke
 (a good's mark, `true`); `reach` (`'here'` or `'road'`, on every service); `tradeHouse` (a recipe's mark, `true`). To be
 built with batch 1's commit.
 
-## WHERE THE SEAT STANDS AT ITS CLOSE (08:46 UTC on 2026-12-12, read from the clock)
+## WHERE THE SEAT STANDS (09:22 UTC on 2026-12-12, read from the clock)
 
-`SUPPLY 2 STOP presumedThings.walker and presumptionClasses.walker`: both builds, the pick and its arm, unit T
-(`c14ed16129`) and W1 (this push, the three sentences) stand; THE OWED LIST IS EMPTY. OPEN, on the chair's ruling: the
-declaration of the seven with its five stale rows; the presumed-things walker's 20 hits of the two tables. A successor
-starts at those two, from this file's unit W section.
+Both builds (`14c22917c8`, `400297cc74`; THE OWED LIST EMPTY, 282 recipes), the pick and its arm (`6627c53cc3`), unit T
+(`c14ed16129`), W1 (`10c9044929`) and W2 (this push: both walkers green). OPEN: the finding of plant W3 (above), for the
+chair. NEXT, BY THE CHAIR'S MESSAGE OF 08:48 (point 7): class rulings out of the corpus, in the chair's next message; not
+started from this line.
+
+## WHERE THE SEAT STOOD AT 08:46 UTC (two STOPs, both since ruled and built as W2)
 
 ## WHERE THE SEAT STOOD (08:03 UTC on 2026-12-12, read from the clock)
 
