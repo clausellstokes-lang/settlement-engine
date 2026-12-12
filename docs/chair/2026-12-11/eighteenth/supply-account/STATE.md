@@ -143,15 +143,34 @@ A deposit house with no named ground (122 houses in 107 towns by the reader) is 
 withholding law (`src/domain/landWithholding.js`) extended to the deposits; the account's word for it stands. No sixth
 word: a house on a spent named ground is impaired, its cause the spent ground.
 
-NEXT: UNIT S.
+PUSHED `838b4e1ff6d1e817eb4400d46410a40cea8e1333` (11:50 UTC; hook exit 0; sent at once).
+
+## UNIT S: A `wins` NEED TAKES A NAMED GROUND THAT STANDS IN FOR ONE OF ITS OWN (BUILT, the commit after this line)
+
+`supplyAccount.js`: `standInsOf(id)` (the usable named grounds, not its own, whose `standsInFor` names one of its `wins`);
+a `wins` need none of whose own grounds is usable takes them, mark `groundStandIn`; the winner then makes what the two
+grounds share (the goods of the stand-in that its own grounds give). Its own usable ground is taken as before and the
+stand-in not; a spent stand-in serves as none.
+
+| Step | Result |
+|---|---|
+| Red at the base | 1 of 60 (the grazier on hunting grounds read short, cause own) |
+| Green | the five supply test files 713 of 713 |
+| Plants | P43 (undone), P44 (taken beside its own), P45 (makes every good of the stand-in), P46 (a spent stand-in) each red; P1 to P42 again each red; sha256 EQUAL after (account `789df9c9...`, test `b953b20b...`) |
+| Gates | ratchet 167; domain strict 1113; eslint exit 0 |
+| The run again (old `838b4e1ff6`) | short 541 to 497, sound 26,430 to 26,474; short common grazing land 49 to 10, shepherd 6 to 2, shepherds' collective 3 to 2; law 1 5,100 to 5,056; nothing else; medians unmoved; the city unmoved |
+
+The reader counted 53 houses in 49 towns; this cures 44. Why the 9 others of its count stay short is NOT measured here
+(the counts are by house, not town by town): named for the chair.
+
+NEXT: UNIT D.
 
 ## RESUME PLAN (SUPPLY 3; a successor starts here alone)
 
 Read the start file, `COMMON-EIGHTEENTH.md`, this section and the chair's record from E-103 (E-104 point 5 and E-105 hold
 the four messages above). DONE: M `e64150831b`, N `743b31733d`, T `1bae47b34d`, K's list `cca677a461` (proposed, awaiting
-the ruling), L and F (the commit after their line). NEXT, IN ORDER, each pushed alone with the run again (`tools/a3-run.mjs
-city` and `corpus`, the lists' length by tier): S (a `wins` need takes a named ground standing in for one of its own,
-mark groundStandIn); D (a deposit ground gives only where a house that wins it stands at work; else unworked, on no list);
+the ruling), L and F `838b4e1ff6`, S (the commit after its line). NEXT, IN ORDER, each pushed alone with the run again (`tools/a3-run.mjs
+city` and `corpus`, the lists' length by tier): D (a deposit ground gives only where a house that wins it stands at work; else unworked, on no list);
 H (the townsfolk: wear and metal goods their wants at every tier, by `tradeGoods.js :: UPGRADE_GOODS_BY_TIER`; their own
 wants come in to a thorp, a house's do not; fuel gathered from the land below a town, a need that buys from the town up);
 X (what is sold: MUST and MAY, the record's export list an input; the chair's message of 11:16 UTC, points (a) to (h)).

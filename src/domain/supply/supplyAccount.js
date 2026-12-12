@@ -211,7 +211,20 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   const makesHere = (id) => {
     const r = /** @type {NonNullable<ReturnType<typeof recipeOf.get>>} */ (recipeOf.get(id));
     if (onUnnamedLand(id)) return sorted([...r.makes, ...unnamedGoodsOf(id)]);
+    if (!r.wins.some(groundUsable)) {
+      // Unit S: on a named ground that stands in for one of its own, the goods the two grounds share.
+      const ownGives = new Set(r.wins.flatMap((k) => (own(groundTable, k) ? groundTable[k].gives : [])));
+      return sorted([...r.makes, ...standInsOf(id).flatMap((k) => givesOf(k).filter((g) => carried(g) && ownGives.has(g)))]);
+    }
     return sorted([...r.makes, ...r.wins.filter(groundUsable).flatMap((k) => givesOf(k).filter(carried))]);
+  };
+  /**
+   * UNIT S (the chair's ruling of 10:54 UTC): the named grounds here, usable, that stand in for one of a winner's own
+   * grounds (`standsInFor`), its own aside. @param {string} id @returns {string[]}
+   */
+  const standInsOf = (id) => {
+    const r = /** @type {NonNullable<ReturnType<typeof recipeOf.get>>} */ (recipeOf.get(id));
+    return groundKeys.filter((k) => !r.wins.includes(k) && groundUsable(k) && own(groundTable, k) && groundTable[k].standsInFor.some((w) => r.wins.includes(w)));
   };
   /**
    * K2 (the chair's ruling of 09:03 UTC): A HOUSE THAT WORKS THE LIVING LAND (`wins`, and no `deposit: true`) WORKS IT WHERE
@@ -280,6 +293,8 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
         const s = groundState.get(key);
         if (s === 'lifted' || s === 'liftedInPart') marks.push(s);
       }
+      // Unit S: none of its own usable, a named ground that stands in for one of them is taken, marked groundStandIn.
+      if (taken.length === 0) for (const key of standInsOf(self)) { taken.push({ good: key, from: { kind: 'ground', key } }); marks.push('groundStandIn'); }
       return { met: taken.length > 0 ? 'home' : 'unmet', taken, marks };
     }
     for (const g of need) for (const src of homeSources(g, self, sound)) {

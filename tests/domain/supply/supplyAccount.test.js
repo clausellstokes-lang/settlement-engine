@@ -536,6 +536,19 @@ describe('the arms of law', () => {
     const water = supplyAccount(town(['tannery'], {}, { place: ['water:river'] }), tables({ tannery: R([['fresh_water']], ['leather']) }, {}, { households: [], placeGives: { fresh_water: ['water:river'] } }));
     expect(water.goods.fresh_water).toMatchObject({ makers: [], ends: ['had'] });
   });
+  it('UNIT S (the chair, 10:54 UTC): A `wins` NEED TAKES A NAMED GROUND THAT STANDS IN FOR ONE OF ITS OWN, marked groundStandIn; it makes what the two grounds share', () => {
+    const t = tables({ grazier: R([], [], { wins: ['grazing_land'] }) }, { grazing_land: G(['livestock', 'raw_hides', 'wool']), hunting_grounds: G(['game_meat', 'raw_hides'], ['grazing_land']) }, { households: [] });
+    const a = supplyAccount(town(['grazier'], { hunting_grounds: 'sound' }), t);
+    expect(a.houses.grazier).toMatchObject({ state: 'sound', cause: null, marks: ['groundStandIn'], makes: ['raw_hides'] });
+    expect(a.houses.grazier.needs[0]).toMatchObject({ wins: true, met: 'home', taken: [{ good: 'hunting_grounds', from: { kind: 'ground', key: 'hunting_grounds' } }] });
+    expect(a.causes).toEqual([]);
+    // its own ground, where named and sound, is taken as before, and the stand-in is not
+    const own = supplyAccount(town(['grazier'], { grazing_land: 'sound', hunting_grounds: 'sound' }), t);
+    expect(own.houses.grazier).toMatchObject({ state: 'sound', marks: [], makes: ['livestock', 'raw_hides', 'wool'] });
+    // a stand-in that is spent serves no more than none: noGround, as before
+    const spent = supplyAccount(town(['grazier'], { hunting_grounds: 'spent' }), t);
+    expect(spent.houses.grazier.state).toBe('short');
+  });
   it('THE TABLES AS THE DATA MODULES HOLD THEM TODAY are what the account reads by default', () => {
     expect(SUPPLY_TABLES.goods).toBe(SUPPLY_GOODS);
     expect(SUPPLY_TABLES.households).toBe(HOUSEHOLD_NEEDS);

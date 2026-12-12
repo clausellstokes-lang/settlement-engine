@@ -45,6 +45,10 @@ PLANTS = [
   ('P39 a need of a thorp not brought in (unit T moves a need; SUPPLY 3)', "    if (roadOpen) {\n      const first", "    if (roadOpen && input.tier !== 'thorp') {\n      const first"),
   ('P40 the place gives a carried good no maker (unit F undone in the goods; SUPPLY 3)', "if (carried(g)) for (const fact of facts) if (place.has(fact)) goodAcc(g).makers.push", "if (false) for (const fact of facts) if (place.has(fact)) goodAcc(g).makers.push"),
   ('P41 the place a source of conditions only (unit F undone at home; SUPPLY 3)', "    else for (const fact of (own(placeGives, g) ? placeGives[g] : [])) if (place.has(fact))", "    else if (kindOf(g) === 'condition') for (const fact of (own(placeGives, g) ? placeGives[g] : [])) if (place.has(fact))"),
+  ('P43 a stand-in ground not taken by a wins need (unit S undone; SUPPLY 3)', "      if (taken.length === 0) for (const key of standInsOf(self))", "      if (false) for (const key of standInsOf(self))"),
+  ('P44 a stand-in taken beside its own usable ground (unit S too wide; SUPPLY 3)', "      if (taken.length === 0) for (const key of standInsOf(self))", "      for (const key of standInsOf(self))"),
+  ('P45 a winner on a stand-in makes every good of it (unit S too wide; SUPPLY 3)', "givesOf(k).filter((g) => carried(g) && ownGives.has(g))", "givesOf(k).filter((g) => carried(g))"),
+  ('P46 a spent stand-in taken (unit S too wide; SUPPLY 3)', "return groundKeys.filter((k) => !r.wins.includes(k) && groundUsable(k) && own(groundTable, k)", "return groundKeys.filter((k) => !r.wins.includes(k) && own(groundTable, k)"),
   ('P42 a condition the place gives made a maker (unit F too wide; SUPPLY 3)', "if (carried(g)) for (const fact of facts) if (place.has(fact)) goodAcc(g).makers.push", "if (true) for (const fact of facts) if (place.has(fact)) goodAcc(g).makers.push"),
 ]
 # P17 (a label added to a predicate of src/domain/foodSurplus.js) touches another file: run by hand, in STATE.

@@ -1,9 +1,7 @@
 # THE SAMPLE CITY (look-city) BY THE ACCOUNT
 
-Written 11:44 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 3, units L and F). WHAT MOVED from this file as of
-`743b31733d`: the wizard's tower is sound (the ley line a use, done without); the fish market takes the river's fish at
-home and nothing is brought in for it; fish is used by the market and the households and sold (usedAsIs) until unit X;
-law 1 13 to 12 (fish), its condition class 1 to 0, law 2 29 to 30 (fish), law 10 42 (import:fish out, export:fish in).
+Written 11:55 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 3, unit S). Nothing moved from this file as of
+`838b4e1ff6`: the city holds no winner whose own ground is missing beside a stand-in.
 
 Input: tier city; road open; food short; place route:river, terrain:forest, water:river; grounds ancient_grove sound, foraging_areas sound, grain_fields sound, hunting_grounds sound, stone_quarry sound; houses 73 (stopped 0; unresolved 0).
 
