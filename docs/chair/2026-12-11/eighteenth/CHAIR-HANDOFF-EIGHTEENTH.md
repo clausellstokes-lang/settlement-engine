@@ -6473,3 +6473,148 @@ The pick-up file beside this one is kept current; this file is the record of rul
     signing; SERVER-VEIL 19's start file (after the reader); a security reader's brief for the look's players' faces
     (by message); the private notes' next part; the closing message to the owner, with the corrections owed aloud
     (E-94 point 6 (a); E-96 points 2 and 5).
+
+- **E-98 THE OWNER'S CITY BY THE ACCOUNT, OLD BESIDE NEW; THREE RULINGS IT SHOWED (THE TOWNSFOLK'S MARKET; AN OFFICE'S
+  PAPERS; LAW 11 NARROWED); EVERY HOUSE HAS A RECIPE; THE RIBBON'S FIGURES SIGNED; A LINE IS SET FROM THE HARNESS'S
+  COUNT (written 08:01 UTC on 2026-12-12).**
+  - 1. PUSH 95 LANDED: `dd82e42e3b7c71f00a0b1d7e9576abd66fa85d35`, exit 0, remote equal to head, 07:38 UTC.
+  - 2. EVERY HOUSE HAS A RECIPE. `SUPPLY 2: G2b BATCH 2 BUILT 400297cc74c602930960e099e200d5fee314cb0b` (queued 07:44
+    UTC): 90 written recipes for the other 192 ids; the owed list is EMPTY and its ceiling 0; one arm more (a house
+    that wins a ground lists none of that ground's goods as made); 620 of 620; 6 plants; the base reds equal. READ BY
+    THE CHAIR AND ACCEPTED at 07:46 UTC: the 90 recipes whole, the map of ids whole, the test's diff; and the two
+    built tables compared entry by entry by a small tool of the chair's: NO recipe of batch 1's 90 ids moved; ONE
+    ground moved, as ruled (precious metals gives precious ore and precious metals); the goods' table is byte for byte
+    batch 1's. NAMED FOR THE ENGINE STEP: the slave market needs a carried good, so it would stand on an import list;
+    how that need prints is ruled then, with today's record as the measure.
+  - 3. THE ACCOUNT'S SEAT. (a) BUILT AND PUSHED: the adapter from a stored town to the account's input, `e4a0a03b99`
+    (over the 722 kept towns the road is open in 668 and closed in 54, equal to the ruled partition; no row
+    unresolved); A2, the twelve laws each a function of a stored town and its account, `861ae79e02` (a breach carries
+    a class, or none where it is a true breach; not a gate); A3's tool, `db6315773d`; the chair's four changes of E-97
+    point 3, `a3b17be1d5`. (b) ITS STOP ON THE PICK (queued 07:45 UTC), RULED at 07:46 UTC: batch 1's commit does not
+    pick clean, because it also edits SUPPLY 2's own docs. WAY (b): the two tables and their two tests enter the
+    account's lane AS WHOLE FILES AS OF A NAMED SHA, in one commit that names it; its lane carries no file of SUPPLY
+    2's docs; the sha to take is batch 2's. (c) A FAULT IT NAMED ITSELF (queued 07:47 UTC): two arms of SUPPLY's
+    tests, which forbid any reader of the tables under `src`, have stood red on its lane since its first unit; it had
+    run its own tests by name and not the neighbours. RULED: the readers allowed, by path, are the recipes' table (of
+    the goods) and any file under `src/domain/supply/` (of both); SUPPLY 2 changes the two arms on its lane (unit T)
+    and the account takes the files again as of that sha. (d) IT CLOSED AT ITS LINE, `SUPPLY ACCOUNT 1 BUILT
+    a7fd3675f8fc757f080f389df588f4e16f6b77c7` (queued 07:57 UTC), AND WAS PUT BACK TO WORK at 07:58 UTC (point 7).
+  - 4. THE OWNER'S SAMPLE CITY BY THE ACCOUNT (the seat's two messages queued 07:49 UTC; its file
+    `data/sample-city.md` on its lane). READ BY THE CHAIR AGAINST ITS OWN RUN of the seat's tool in a scratch tree, on
+    batch 2's tables: the same lists. THE WHOLE PAGE, with each house by its name, each import with its takers and
+    each export with its makers: `supply-city/SAMPLE-CITY-OLD-BESIDE-NEW.md` beside this file; it is what the owner is
+    sent.
+    - (a) AS READ FROM THE RECORD: a city on a river, the road open, short of food (ordinary supply brings food in);
+      five grounds, all sound (grain fields, ancient grove, stone quarry, foraging areas, hunting grounds); 73 houses,
+      none stopped, EVERY ONE WITH A RECIPE.
+    - (b) IMPORTS. TODAY'S RECORD (twelve): iron; paper materials; luxury materials; precious metals; capital; cut
+      stone and masonry; raw hides and animal products; luxury textiles and exotic goods; replacement arms and basic
+      equipment; incense and votive candles; wool; clay and raw materials. THE ACCOUNT (seventeen, each with its
+      takers): ash wood and yew wood (the bowyers); iron (the specialized metalworkers); clay (the potter); draft
+      horses (the post relay station, the stable district); fine cloth and gemstones (the luxury goods quarter); fish
+      (the fish market); glass (the craft guilds); grain, salt and metal goods (the households; the grain because the
+      city is short of food); livestock (the beast trainers); paper (the cartographers, the sages, the scroll scribe);
+      precious metals (six houses); rope (the river boatyard); TIMBER (the Sawmill and the Charcoal burner). GONE,
+      each with its reason: cut stone (the quarry ground's stone serves); arms, candles, raw hides and meat (made
+      here); wool (the weavers take the fields' flax); incense (the churches take the chandler's candles); capital (a
+      name no good answers to; the exchange's finance is given by the banking houses here); the classes (luxury
+      materials, luxury goods, raw materials: no house needs a class).
+    - (c) EXPORTS. TODAY'S RECORD: nine goods (milled flour, sacred wood, ritual components, medicinal herbs,
+      alchemical reagents, wild honey, furs and pelts, game meat, hunting trophies) and ten lines of services. THE
+      ACCOUNT (thirty-six goods, each with its makers): sacred wood, ritual components, hunting trophies, honey and
+      reagents stay; flour, furs, game meat and herbs go (each is worked here: the bakers, the furriers, the butchers,
+      the alchemists and apothecaries); NEW: every good a house of the city makes that no house here works further
+      (boots, furniture, pottery, soap, candles, clothing, books, maps, jewellery, arrows and bows, river craft and
+      the rest), the fields' hops, the butchers' meat, and THE QUARRY'S STONE.
+    - (d) ONE HOUSE IS SHORT: the wizard's tower needs a ley line, which the place lacks and no road can carry. The
+      other 72 are sound. Every ground is worked.
+    - (e) THE OWNER'S TWO CASES. TIMBER is brought in for the Sawmill and the Charcoal burner; the Sawmill's sawn
+      timber serves the Carpenters, the Docks, the Cooper, the River boatyard and the households. STONE: the quarry
+      ground's stone is taken by the City walls and gates, the Citadel and the Toll bridge, and is sold as well; cut
+      stone is not bought.
+    - (f) TODAY'S RECORD AGAINST THE ACCOUNT, by the twelve laws, in this one city: thirteen imports the record lacks;
+      thirty sales it lacks; eleven imports with no taker; one export never made here; four goods bought while made
+      here; one reason that is not true; one name no good answers to. Laws 5, 6 and 8: none.
+  - 5. THREE RULINGS THE CITY SHOWED THE CHAIR, each sent at 07:58 UTC.
+    - (a) H1, THE TOWNSFOLK ARE THE FIRST MARKET OF EVERY FINISHED GOOD MADE HERE. The table said of boots, furniture,
+      pottery, soap and nineteen more: sold, no taker. Read by a person that is false (the people of the city wear the
+      boots), and with no road the same goods would read kept. Measured over the built tables: 38 finished goods are
+      made by some house and needed by none. RULED: every good of the kind `finished` made here is USED by the
+      households (a use like their others: never bought, never a shortage, never a cause, never stopping a sale); its
+      end is used, and sold as well where the road is open and no house that makes a carried good needs it; with no
+      road its end is used, never kept. By the goods' table's kind, never by a list. "No taker" remains for a raw or a
+      worked good that nothing here takes.
+    - (b) H2, A PAPER OF AN OFFICE IS NO WARE. The assay office's certificates stood on the city's export list. RULED:
+      the assay office gives finance and makes no ware, as the mint does; an arm holds that no recipe makes assay
+      certificates, bond papers, way bills or coins. SUPPLY 2's unit T, with the two arms of point 3 (c).
+    - (c) H3, LAW 11 IS NARROWED, AND E-90's WORDING OF IT IS CORRECTED (rule 18): A SERVICE MAY STAND ON A TRADE
+      LIST. The owner's own words name "goods and services consumed or exported", and today's record carries ten lines
+      of services a city sells (its banking, its law, its freight, its spellcasting, its scholarship); the law as the
+      chair wrote it ("nothing stands on a trade list that cannot be carried") would have struck them all. RULED: a
+      CONDITION never stands on either list. A carried good stands by being carried. A SERVICE stands on the EXPORT
+      list where a house at work here gives it and the road is open; on the IMPORT list where a house here needs it,
+      no house at work here gives it, its reach is the road and the road is open (it is then had over the road). The
+      law's function reds the rest. The account's own outputs do not change; under which words a service prints is the
+      engine step's matter (today's table of services carries them).
+    - (d) NAMED AND NOT CHANGED: the short tower still stands as a taker of books and reagents; the fish market's fish
+      is brought in (the city has a river and no fishing ground in its record); the fields' hops are sold while the
+      inns' drink is met by grain. Each is the record and the rows as ruled.
+  - 6. LOOK FRAME 7 AND THE RIBBON'S REGISTER.
+    - (a) UNIT G PUSHED, `112e3325b9c3113fad71ac2c1fce11a5c26f4151` (queued 07:36 UTC). READ BY THE CHAIR, all seven
+      files, AND ACCEPTED: the two rows stand in the register's own form, equal field for field to the arrow strip's
+      row; under the walked root `public/brand/ribbon/`; the note of derived marks names every other place the
+      ribbon's pixels stand; the rail's arm holds the shipped pixels equal to the record's layers and the shipped
+      bytes equal to the injector's output run again; nothing of the workflow, the injector or the deriving script
+      moves.
+    - (b) THE CHAIR PUSHED THAT SHA AS `lane/brand-mint-2026-12-12` at 07:43 UTC, from the clone whose push hook runs
+      (exit 0; the branch read back at that sha; it is never deleted). THE HOUSE'S JOB RAN: run 48948425057,
+      completed, success; the host's signature equal to the record's; one line of the fixture changed. The chair took
+      the record from the job's log itself: sha256 `496cfd2e43b67db7c604301e1bc2971ce6d2e8ef9b94d2f551aafe1497767751`;
+      only the register's digest among the inputs moves; the line of where it was minted and the ten outputs are
+      equal.
+    - (c) THE RECORD'S COMMIT, `4bc842422c9096332fba6789cc45df39db6c8760` (queued 07:49 UTC): the fixture and STATE
+      alone; the fixture equal to the job's record by sha256.
+    - (d) THE CHAIR'S SIXTH SIGNING, at 07:57 UTC (E-49 point 1 (c); ruled in E-96 point 5 (c); both commits read):
+      `PRESENT_COUNT` in `tests/build/aiMediaProvenance.test.js` 68 to 70; the register's counts, present and total,
+      68 and 91 to 70 and 93; the fixture's digest of the register
+      `d9dfbd030fac7300a56fe72c426322eb8aff3f100a05e8b208328a1d42454831` to
+      `e64ef7f9925536663f321e2c0036d05b64f6eedd748ffe59497692d7419ed307`. The owner is told; it is his to strike.
+    - (e) M3, ITS STOP (queued 07:38 UTC) RULED at 07:43 UTC. The samples' tool mints a page by a static render, which
+      runs no effects: the part so rendered carries no list and draws the rungs of the store's first state. WAY (a):
+      the rail's pages are made by a real mount in a DOM, in a helper of the frame's own among the samples. (b), a
+      prop on the live part that only a sample uses, REFUSED. (c), the pages keeping the sample's own rail, REFUSED:
+      the owner's pictures show the part as built or show nothing new. SIX CONDITIONS: measured first, no new
+      dependency; not a byte of the live part, its sheet, the list's two files or the shared tool moves; the guard's
+      arm MOUNTED BY NOTHING keeps its meaning (no file that ships mounts the part), naming the one helper and no
+      pattern, with a plant; each page's state is reached as a user or the app reaches it (the store's own setters,
+      the page's heads in the DOM before the mount, a press on the real control), none written into the markup by
+      hand; minted twice the pages are equal byte for byte; the proof as ordered.
+    - (f) IT CLOSED, `LOOK FRAME 7 BUILT c096b5df2893c4de8e86b72d24db764c29cca1c4` (queued 07:55 UTC), with M3
+      MEASURED (a helper can host a DOM with what the repository has; two mounts are equal once two modules are taken
+      fresh a mount) AND NOT BUILT, AND WAS PUT BACK TO WORK at 07:57 UTC (point 7). ITS THREE POINTS RULED: the
+      ribbon's address on a minted page is the part's own, as mounted, and the register's note is kept true (if its
+      list of pages moves, the fixture is re-minted through the same door and the chair signs that digest); the page's
+      structure changes as far as the part's own markup and sheet require and no further, and what the part needs of
+      its parent is written down for the seat that builds the mount; no state on a minted page comes from a storage.
+  - 7. A LINE IS SET FROM THE HARNESS'S OWN COUNT (E-95 point 8 refined; joiner item 38). `get_session` gives the
+    count as of the seat's last finished turn. A seat's own estimate ran below it by a little (the account's seat:
+    376,796 counted at about 360,000 estimated), by a fifth (the frame's: 413,992 at 345,000) and by 1.4 times (SUPPLY
+    2: 378,677 at 268,000). THE RULE: a builder works until the harness counts about 650,000 of its 784,000; its line
+    in its own estimate is that figure divided by its own ratio. SO: SUPPLY ACCOUNT 1's line is 600,000 by its own
+    estimate; LOOK FRAME 7's 540,000; SUPPLY 2's 460,000. Each of the three had closed or was about to close with a
+    third of its room unused, holding everything its next unit needs; each goes on at its own tip.
+  - 8. THE QUEUE. FOUR ACTIVE: SUPPLY ACCOUNT 1 (the pick; H1; H3; the city again; the corpus's counts), SUPPLY 2 (the
+    owed arm on `2f7b931fa4`; unit T), LOOK FRAME 7 (M3), LOOK LEDGER 7 (W2). THEN, as places free, unchanged:
+    SERVER-VEIL CHECK 2 (the reader); LOOK HOUSES 9; LOOK PEOPLE 2; SITE-PAGE CREATE T; SERVER-VEIL 19 after the
+    reader; T-68's table. THE ENGINE STEP's seat follows the account's corpus counts.
+  - 9. FOR THE JOINER. (a) BEFORE A TABLE GOES TO THE OWNER, RUN THE SEAT'S OWN TOOL YOURSELF: a worktree of the lanes
+    clone at the lane's tip, `node_modules` linked from the record clone, the tool run as the seat runs it. It took
+    two minutes and gave the whole table to read. (b) READ A SAMPLE AS A PERSON WOULD, row by row: "boots: no taker"
+    passed every law and was false to life. (c) A LAW WRITTEN BEFORE ITS FIRST SAMPLE IS A DRAFT: law 11 would have
+    struck ten true lines of the owner's city. (d) A commit that edits a lane's own docs cannot be picked by another
+    lane; tables that two lanes share cross as whole files as of a named sha.
+  - 10. NOT DONE. The account's corpus counts; H1 and H3 built; unit T; M3 and the owner's pictures of the rail; W2's
+    figures for the chair's signing; the engine step's start file; SERVER-VEIL 19's start file (after the reader); a
+    security reader's brief for the look's players' faces (by message); the closing message to the owner, sent with
+    this entry: his city old beside new, the three rulings, and the corrections owed aloud (E-94 point 6 (a); E-96
+    points 2 and 5; point 5 (c) here).
