@@ -1,4 +1,4 @@
-# LOOK LEDGER 6 (the eighteenth chair; `git rev-parse HEAD` at seating: 4627b7bdfc641bb1126ac239e176b6792c07a6be; seated 04:38 UTC 2026-12-12; this section written from 04:55 UTC; W1 written 05:57 UTC)
+# LOOK LEDGER 6 (the eighteenth chair; `git rev-parse HEAD` at seating: 4627b7bdfc641bb1126ac239e176b6792c07a6be; seated 04:38 UTC 2026-12-12; this section written from 04:55 UTC; W1 written 05:57 UTC; CLOSED `LOOK LEDGER 6 BUILT 2ae3ae61a2`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-6.txt` on the record (its first paragraph ends "written
 04:32 UTC on 2026-12-12, in place of the file of 04:05 UTC, which no seat was given", checked; the record at 071d8cc5df);
 COMMON-EIGHTEENTH read whole; E-83 and E-85 point 2 read whole, E-49 point 1 (c) and E-34; the seating message's five newer
@@ -178,6 +178,79 @@ THE WORD'S FUNCTION IS TWO COMMITS, picked together, in order:
 | Unit | Commits | Pick |
 |---|---|---|
 | W1, the state's word | 2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a, then 2ae3ae61a2e7787eedc8b3f7055015895b049cde | `git cherry-pick 2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a 2ae3ae61a2e7787eedc8b3f7055015895b049cde` |
+
+## NAMED, NOT CURED (E-87 point 9): THE TRADE SENTENCE BESIDE "STRAINED"
+265 of the census's 273 lines of class (a3) (a Wizard's tower's need of "Magical ley lines") carry the house's sentence
+"Dependent on trade routes. Siege, road closure, or blockade would impair operations." (`economicState.js:673`); after W2
+they print "Strained". The sentence is printed on the impaired or reduced rows of the Services tab
+(`serviceComponents.jsx:115,120`) and in the search's service hits (`DossierSearchResults.jsx:60,94`). The sample city's two
+arcane lines are among them. The record is the supply program's to cure.
+
+## THE CARDS WHOSE NEW WORD STANDS BY NO LINE OF ITS CAUSE (E-87 point 13; information for the supply page, not a unit)
+The sample city as Economics' twin prints it today (`look-f2-economics-city.html`):
+| Card | Its word after W2 | What the card prints beside it today |
+|---|---|---|
+| Leatherworking & Cordwaining | On a substitute | "From Hunting grounds" |
+| Leather & Hides | Trade dependent | "From Hunting grounds" |
+| Fortifications | Trade dependent | "From Stone quarry" (the record's missing feeder is stone, bought; B6 counts such notes untrue) |
+| Magical Items & Enchanting | Strained | its houses and outputs only |
+| Spellcasting Services | Strained | its income share and houses only |
+| Camel Caravan Trade; Caravan & Overland Trade; Storage & Logistics | Trade dependent | their house and outputs only (the need is "Capital + trade access") |
+The other six (Standing Garrison, Intelligence & Communications, Luxury Goods, Letters of Credit & Finance, Silk & Luxury
+Textiles, Spices & Dyes) print a line that says the good is brought in.
+
+## FOR THE OWNER (W0 and W1; nothing a visitor reads has changed yet)
+No page prints a new word yet: W1 adds the one function and moves three engine tables, and no surface calls it until W2.
+What W2 will change, old beside new: a supply line that printed "Vulnerable" prints "Trade dependent", "On a substitute",
+"Feeder impaired", "Feeder missing" or "Strained", by its cause (the census's 3,498 such lines: 2,280, 514, 91, 32 and 581);
+the sample city's fourteen read eleven "Trade dependent", one "On a substitute", two "Strained". A house's mark on
+Institutions and Services reads "Trade dependent", or "Strained" for a ley line. The defence readiness, the settlement's
+stability and the governance's stability keep "Vulnerable".
+
+## FOR THE OWNER'S SIGNING
+Nothing yet. W2 will bring the chair, before any is taken again: `city.town.json` (28) and the seven economics sample pages
+(14 each), old beside new by word, and the two test lines (`economicsSiegeAccessOnlyCard.test.jsx:47`, `pageB.mjs:78`).
+
+## GUARANTEES
+(i) The stored state does not change: no record, golden or fixture moved (the 720 births hash equal across the move). (ii)
+`signing-red-set.mjs` EQUAL, 202 / 202, at seating and after each commit. (iii) W1a touches the data module, the generator
+and the one walker declaration with its pin, by the chair's ruling; W1b only its two new files. (iv) Every arm of W1b has a
+plant that reds it (13). (v) No new stored setting. (vi) No live tab's file edited yet.
+
+## CLOSE (written 06:00 UTC 2026-12-12): `LOOK LEDGER 6 BUILT 2ae3ae61a2` (W0 and W1 whole; W2, K5, K6, unit L and "Also earned" NOT STARTED)
+Closed at my line (250,000 by my own estimate) after W1, because W2 cannot be pushed whole inside it: it edits the live
+surfaces, re-takes figures that wait on the chair's signing, and ends in a minting.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci`. By name: `tests/domain/supplyLineWord.test.js` (17), `tests/ui/economicsLedgerProves.test.jsx` and
+   `tests/ui/resourcesLedgerProves.test.jsx` (32, about 7.5 min), `tests/design/lookOrder.test.js` with
+   `tests/design/organicSamples.test.js` (23); `signing-red-set.mjs` (EQUAL, 202 / 202). Red at the base and not this
+   lane's: `voiceMechanics` (2), `factLayers.walker` (`ConfigurationPanel.jsx`), the golden master (525 configs).
+2. Fetch the record; the chair's entries after E-88 that name the word, the look or this seat bind first.
+3. W2, red first, in as few commits as keep each whole, every place of W0 (1) calling `supplyLineWord` (or `needsWord`):
+   (a) THE TAB, THE PANEL, THE TWIN: `EconomicsTab.jsx` `FLOW_STATUS.vulnerable` keeps its colours and loses its label, the
+   chip at :156 prints `supplyLineWord(chain, town, labels).word` for the shown chain; `economicsView.js`
+   `FLOW_STATUS_WORDS` loses `vulnerable`, `EconomicsLedger.jsx:218` calls the function with the twin's words; the guard's
+   comparison stands green in every state, the pending list gains no line; `SupplyChainsPanel.jsx` `STATUS.vulnerable`
+   loses its unprinted label only (the colour fallback stays). (b) THE PRINT: `chainStateOnPage.js` `CHAIN_STATE_WORDS`
+   loses `vulnerable`, the word through the function; `SupplyChainFlow.jsx`: the legend's swatch names the words in use in
+   that town (A to Z, `LINE_WORD_ORDER`), the group caption counts by word in use; STOP if either overflows its box in the
+   census's worst town. (c) THE COMPENDIUM: `domain/compendium/bandLadders.js` `CHAIN_STATUS_LEVELS` loses "Vulnerable" for
+   the five entries in the start file's words, A to Z; `compendiumData.generated.js` made again by its own command. The
+   humaniser and its caller are NOT touched (R4); any arm that walks sources for the word admits
+   `humanizeEngineTokens.js` by name with that reason. (d) THE HOUSE MARK (R3): `tabHelpers.js :: computeChainSets` keeps
+   each house's and service's needs of severity vulnerable; `InstitutionsTab.jsx :: statusOf`, `serviceComponents.jsx:75`
+   and the Services tab's category counts print `needsWord(needs).word` (a count by word); the search follows through the
+   same parts. The arms of the start file: no surface prints the old word for a line's state on any town of the guard's
+   table; one line, one word on every surface; the three other ladders print their word as before; a players' page prints
+   the function's word for the record it is handed.
+   THEN the figures for the chair's signing before any is taken again (`city.town.json` 28; seven economics pages, 14
+   each; the Institutions and Services pages that print the house mark; the two test lines), each old beside new by word,
+   by the tool that takes it; then ONE minting, pushed alone, with the part-by-part and pixel proof that nothing moved but
+   the state's words (LOOK LEDGER 5's THE MINTING is the method); its sha to the chair at once.
+4. Then K5, K6, unit L and their one minting, and "Also earned" last, as `prompts/START-LOOK-LEDGER-5.txt` and
+   `START-LOOK-LEDGER-6.txt` order them.
+5. The census's tool is NOT on this lane: an untracked copy at its own path from `lane/flows-measure-2026-12-12`, deleted
+   after use, never committed. The class tool of W0 was scratch; its rules are W0 (4)'s table and the function itself.
 
 
 # LOOK LEDGER 5 (the eighteenth chair; `git rev-parse HEAD` at seating: 302143f90b7da8258301623ffbb8705726fa6e41; seated 01:44 UTC 2026-12-12; this section written from 01:51 UTC; the line moved to 250,000 by the chair at about 02:28 UTC; CLOSED `LOOK LEDGER 5 BUILT 90888dbe3d`, see CLOSE)
