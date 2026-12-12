@@ -34,6 +34,7 @@ Arcane scribing	yes	lines: intermediate goods
 Arcane services (identification, enchanting)	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
 Architectural services	NEW	GOODS_MODIFIERS_BY_TIER: names
 Armed escort	yes	lines: outputs
+Armed escort & mercenary hire	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
 armor	yes	RESOURCE_CHAINS: raw, intermediate, final
 Armour warding	yes	lines: outputs
 Arrow shafts	yes	lines: intermediate goods
@@ -367,6 +368,7 @@ Metal ore + fuel	yes	TRADE_DEPENDENCY_NEEDS: labels
 Metal ore + gems	yes	TRADE_DEPENDENCY_NEEDS: labels
 Metal tools	NEW	IMPORT_GOODS_BY_TIER: names
 metalwork	yes	RESOURCE_DATA: commodities and trade goods; COMMODITY_CATEGORY_MAP: keys
+Military contract services	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
 Military revenue	yes	lines: intermediate goods
 Milled flour	yes	lines: intermediate goods; RESOURCE_DATA: commodities and trade goods; GOODS_MODIFIERS_BY_TIER: names; GOOD_WORKING_HOUSES: goods; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
 Milled lumber	yes	lines: raw inputs; lines: outputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods

@@ -8,7 +8,7 @@ Start file `docs/chair/2026-12-11/eighteenth/prompts/START-SUPPLY-1.txt` on the 
 Every row carries a mark: READ (in the code, file and function named), MEASURED (by a tool under `supply/tools/` or the
 measure's, on the corpus named), JUDGED (this seat's judgement, with a phrase of reason).
 
-Written 05:25 UTC on 2026-12-12.
+Written 05:34 UTC on 2026-12-12.
 
 ## G0: MEASURE AND PROPOSE (nothing built)
 
@@ -19,7 +19,7 @@ Written 05:25 UTC on 2026-12-12.
 | The cut | The remote held no branch of this name; `origin/lane/flows-measure-2026-12-12` read `5a1b9f434f`; branch cut there. | READ |
 | (1) The base | `npm ci` exit 0. The push's three gates at the base, each through `sh scripts/gate-tail.sh`: `typecheck:ratchet` 0, `typecheck:domain:strict` 0, `lint` 0 (0 errors, 40 warnings). NO BASE RED IN THE PUSH GATES. The measure's corpus born by its tool: 722 towns in 82.2 s, kept in scratch. | MEASURED |
 | (2) The counts again | `a3-goods.mjs`: 522 names; `a2-houses.mjs`: 165 houses (156 with a catalogue id), recipes whole 66, in part 58 (27 needs only, 31 makes only), not at all 41. Its two data files written again are EQUAL TO THE BYTE to the report's (`data/A2-houses.tsv`, `data/recipes-whole.json`). No figure differs from the report. | MEASURED |
-| (2b) The names the trade lists print (seating point 3) | The measure walked 8 tables (the lines' raw inputs, intermediates and outputs; the grounds' goods; `RESOURCE_CHAINS`; the house-need labels; the 13 labels of the step that buys in for a missing line, as a copy; the finished-goods labels). IT DID NOT WALK: the tier's rule (3), the words the import step refuses (`ABSTRACT_IMPORTS`, 11), the necessities (6), the grain top-up (1), `IMPORT_GOODS_BY_TIER` (28), `GOODS_MODIFIERS_BY_TIER` (57), `COMMODITY_CATEGORY_MAP` (33), the grounds' shortage imports (33), the three export gates' goods (40, 32, 24), the service map's outputs and export labels (21), `CHAIN_INPUTS` nouns (20), `RUNS_ON_BOUGHT` (3), water. WALKED WHOLE BY `supply/tools/g0-names.mjs`: **629 names case aside, 522 of the measure's and 107 new** (`data/G0-names.tsv`, one row a name with its tables). NOT WALKED, FOR THE CHAIR: `INSTITUTION_SERVICES` (`tradeGoodsData.js`), the Services tab's table of 854 service names under 299 houses, 95 of them names of the walk. | MEASURED |
+| (2b) The names the trade lists print (seating point 3) | The measure walked 8 tables (the lines' raw inputs, intermediates and outputs; the grounds' goods; `RESOURCE_CHAINS`; the house-need labels; the 13 labels of the step that buys in for a missing line, as a copy; the finished-goods labels). IT DID NOT WALK: the tier's rule (3), the words the import step refuses (`ABSTRACT_IMPORTS`, 11), the necessities (6), the grain top-up (1), `IMPORT_GOODS_BY_TIER` (28), `GOODS_MODIFIERS_BY_TIER` (57), `COMMODITY_CATEGORY_MAP` (33), the grounds' shortage imports (33), the three export gates' goods (40, 32, 24), the service map's outputs and export labels (23), `CHAIN_INPUTS` nouns (20), `RUNS_ON_BOUGHT` (3), water. WALKED WHOLE BY `supply/tools/g0-names.mjs`: **631 names case aside, 522 of the measure's and 109 new** (629 at G0's message: G1's test, reading the service map by its fields, found two more, "Armed escort & mercenary hire" and "Military contract services"; the tool was mended the same way) (`data/G0-names.tsv`, one row a name with its tables). NOT WALKED, FOR THE CHAIR: `INSTITUTION_SERVICES` (`tradeGoodsData.js`), the Services tab's table of 854 service names under 299 houses, 95 of them names of the walk. | MEASURED |
 | (2c) Marks in a trailing bracket | On the corpus's printed lists: units `(barrel)`, `(sheaf)`, `(bottled)`, `(basic)`, `(minor)`, `(bulk)`, `(bulk contract)`; `(transit)`, `(naval route only)`, `(taxed by occupation)`; the spent ground's reason, `(local <ground> exhausted / depleted / cleared / damaged / unproductive)` (from `RESOURCE_SEMANTICS`); `(a little, beside its own harvest)`; `(weapons)`. Some brackets are part of a table's own name (`Iron (weapons)`, `Healing waters (bottled)`, the service map's export labels such as `Financial services (letters of credit)`): those resolve whole, as written. The full list of marks the code appends goes into G1's STATE. | MEASURED, READ |
 | (3) The universe | The catalogue (`institutionalCatalog.js :: institutionalCatalog`, every tier) holds **282 houses by catalogue id** (`catalogIdForName`), in 212 families; 10 are fabric rows (six Dwellings and Housing, two water sources, `Access to external mill`, `Access to parish church`). A LINE'S HOUSE NAME IS A PATTERN: the engine matches its first twelve letters inside a catalogue name (`computeActiveChains.js :: fuzzyProcessorMatch`, `processorPatternIdSet`); the 165 names resolve to 186 ids (156 exact, 30 by pattern only; 29 patterns reach two or more ids, `Mill` five, among them the fabric row `Access to external mill`, a match the code names as known and frozen; `Parish church` reaches `Access to parish church`). The nine names that are no catalogue name all resolve by pattern (`Cathedral`, `Monastery`, `Alchemist`, `Theater`, `Arena`, `Boatyard`, `Adventurers' guild`, `Major monasteries`, `Message Network`). **96 houses are named by no line; 23 of them have a table keyed to them that says they take or make something.** Over all 282, by the tables keyed to the house (lines aside): 76 whole, 86 in part, 120 none. THE RECIPES' UNIVERSE IS 282, KEYED BY CATALOGUE ID. | MEASURED (`supply/tools/g0-universe.mjs`, `data/G0-universe.tsv`) |
 | (3b) Found on the way | `INDUSTRY_WATER_NEEDS` names houses by a `names` list (its `Tannery` row names `Tanners` and `Tanner (established)`); the measure keyed it by the row's key alone, so the two tanners' need of water is missing from its recipes. `ABSTRACT_IMPORTS` (`deriveImportsFromChains`) is the code's own closed list of what the import step refuses (11 names, three of them compounds with a carried good: `Trade access + grain`). | READ |
@@ -93,15 +93,141 @@ tables treat alike get two equal entries).
 Before the first commit (`node docs/chair/2026-12-04/fifteenth/dossier-look/signing-red-set.mjs`, exit 0, 05:24 UTC on
 2026-12-12): RED 202 rows; LIST 202 rows; EQUAL.
 
+## THE CHAIR'S RULING ON G0 (E-89), HELD
+
+Received 05:28 UTC on 2026-12-12 (sent 05:17 UTC). G0 accepted; the proposal ruled with six changes: no throw at load;
+no `class` field (nothing in the plan reads it); `takes` and `gives` derived by exported functions, not stored, every
+entry writing `needs`, `makes`, `doesWorkOf` and a `ruling` sentence wherever it has no need or makes nothing; one
+entry a catalogue id, ids of a family that do not differ sharing one written recipe by reference; the owed list shrink
+only; THE SOURCES OF A CONDITION WRITTEN (proposed below). The 854 Services-tab names are not walked; services are few
+kinds. Fabric rows as point 4 of E-89 (the external mill needs grain, makes flour, does the mill's work). A pattern's
+link is `ruled`, never `tables`. One arm OWED (point 7, below).
+
+## G1: THE GOODS (BUILT, `acdb851b78`)
+
+THE COMMIT: `src/data/supplyGoods.js` and `tests/joins/supplyGoods.test.js`, nothing else. To pick it on another branch:
+`git cherry-pick acdb851b78`.
+
+| Step | Result |
+|---|---|
+| Red at the base | the test alone, the table absent: exit 1, "Cannot find module '../../src/data/supplyGoods.js'" |
+| Green at the tip | 301 of 301 (`npx vitest run tests/joins/supplyGoods.test.js` through `sh scripts/gate-tail.sh`) |
+| Gates | `typecheck:ratchet` 167 at its ceiling 167; `typecheck:domain:strict` 1113 at its ceiling 1113; eslint on both files 0; equal to the base |
+| sha256 | table `2a26b2724a4efbf6c1602c52de37dde6482ba4122638acad486315b3cfe8d639`, test `1822afdc965b39bc601b8571cd446bb15abbec7ab30b27709f1f2d706317a4de` (equal before and after every plant) |
+
+THE PLANTS (`tools/g1-plants.py`, run from the root; each applied, run, the file restored and its sha256 shown equal):
+
+| Plant | Red on |
+|---|---|
+| P1 a walked name dropped ("Hops") | (a) and (f) |
+| P2 one name under two entries ("Tanned leather" also under boots) | (b) |
+| P3 a compound naming no entry | (b) |
+| P4 the resolver strikes a plural | (c) |
+| P5 the resolver strikes a trailing bracket | (c) |
+| P6 twins parted ("Milled lumber" its own entry) | (d) |
+| P7 two goods made one (tanned leather under raw hides) | (d) |
+| P8 a class name written as several goods ("Luxury goods") | (e) |
+| P9 a printed name with "and" | (g) |
+| P10 a kind outside the five | the entry and its kind |
+| P11 an invented name ("Leather boots") | (b) |
+| P12 an entry not frozen | the entry and its kind |
+| P13 a file under `src` imports the table (planted file removed after) | (h) |
+
+THE WALK (the test's own, 24 readings; names case aside per table):
+
+| Table | Names |
+|---|---|
+| `SUPPLY_CHAIN_NEEDS`: raw inputs, intermediates, outputs (by ground too) | 102, 95, 200 |
+| `RESOURCE_DATA`: commodities and trade goods | 104 |
+| `RESOURCE_CHAINS`: raw, intermediate, final | 125 |
+| `TRADE_DEPENDENCY_NEEDS`: labels | 32 |
+| `INDUSTRY_WATER_NEEDS`: the good | 1 |
+| `UPSTREAM_IMPORT_LABELS` (by its declaration in `computeActiveChains.js`) | 13 |
+| the tier's rule (`deriveImportsFromChains`, its `imports.add` literals) | 3 |
+| `ABSTRACT_IMPORTS` (by its declaration) | 11 |
+| `INSTITUTION_FINISHED_GOODS_DEMAND`: import labels | 15 |
+| the necessities (`tradeGoods.js :: deriveNecessityImports`; `primaryTradeLists.js :: buildPrimaryTradeLists`) | 6 |
+| `GRAIN_TOP_UP` | 1 |
+| `IMPORT_GOODS_BY_TIER`, `GOODS_MODIFIERS_BY_TIER` | 28, 57 |
+| `COMMODITY_CATEGORY_MAP` keys | 33 |
+| `RESOURCE_SEMANTICS` shortage imports | 33 |
+| the three export gates' goods (by declaration) | 40, 32, 24 |
+| `INSTITUTIONAL_SERVICE_MAP` outputs and export labels (by declaration) | 23 |
+| `CHAIN_INPUTS` nouns; `RUNS_ON_BOUGHT` | 20; 3 |
+| ALL, case aside | 631 |
+
+FOR THE JOINER: the walk reads four module-private tables of `computeActiveChains.js` by their declarations. When the
+look's commit that moves them into a data module is picked (E-89 point 7), the walk reads them by import and the owed
+arm is added in the same commit.
+
+THE COUNTS: 217 goods (raw 57, worked 38, finished 86, service 18, condition 18); 574 table names in entries and 57
+compound names, 631 in all; every walked name resolves. The list for the chair's ruling, key, printed name, kind, how
+many names mean it and today's names beside it (old beside new, G1 (g)): `data/G1-goods.md`, written by
+`tools/g1-list.mjs`.
+
+MARKS IN A TRAILING BRACKET (G1 (c)): the caller strikes `(barrel)`, `(sheaf)`, `(bottled)`, `(basic)`, `(minor)`, `(bulk)`,
+`(bulk contract)`, `(transit)`, `(naval route only)`, `(taxed by occupation)`, `(a little, beside its own harvest)`,
+`(weapons)` and the spent ground's reasons where they ride on a printed list; where one of these stands inside a table's
+own name (`Iron (weapons)`, `Advanced weapons and armour (bulk contract)`, the shortage imports, the service map's export
+labels), the name resolves whole, as written.
+
+THE ROWS THE SEAT IS LEAST SURE OF: `enslaved_people` as finished (Enslaved persons, War captives); `labour` holding
+Debt bondage and Forced labour; incomes as services (`tolls`: Toll income, Pass fees; `commerce`: Market taxes,
+Maritime trade revenue; `defence`: Military revenue); `coins` taking "Capital" (Capital + trade access); `fresh_water`
+taking Water rights; `water_power` taking Milling capacity; `strategic_position` (Strategic control) and
+`diplomatic_access` as conditions; arcane, planar and spiritual energy and divine favour as conditions; `pasture` and
+`farmland` as conditions (the tables' Grazing land, Farmland); `food` and `produce` as raw classes; "Raw hides and
+animal products" read as raw hides and meat; "Herbs + metals" read as herbs and iron; `iron_ore` taking Raw ore and
+Rough ore; `glass_sand` taking Desert silica; `hospitality` taking Water trade.
+
+FAULTS OF TODAY'S TABLES (G1 (d) and beyond), by table:
+- `SUPPLY_CHAIN_NEEDS`, `RESOURCE_DATA`, the gates: "Leather goods" means the tanner's leather in four lines (livestock,
+  hunting, northern furs, leather) and the grounds' trade goods, and the finished goods of leather beside boots in one
+  (the leather goods line's outputs). It resolves to `leather`; the leather goods line's own output wants naming in the
+  recipes as the finished goods it makes.
+- `RESOURCE_SEMANTICS` shortage imports: five name a CONDITION as a good brought in when its ground is spent ("Fresh
+  water (local oasis unavailable)", "Deepwater harbour access", "Milling capacity", "Overland trade access",
+  "Mountain-route access"). By the kinds' law trade is never a source of a condition.
+- `UPSTREAM_IMPORT_LABELS`: "Warehousing and logistics services" is a service bought in for a missing line; "Route maps
+  and intelligence" joins a carried good and a service. By the kinds' law the service part can never come by trade.
+- `computeActiveChains.js` export gates: the keyword `tann` says a tannery makes boots, saddles and leather armour, and
+  both tanners make camel leather (G2a names it again).
+
+OWED (E-89 point 7): the arm that each of the six things that cannot be carried resolves to a condition and each of the
+five labels of access to trade to `trade_access`, with the look's commit, when the record names it. No module of this
+lane holds that list.
+
+## THE SOURCES OF A CONDITION (E-89 point 2 (f)): THE PROPOSAL
+
+A condition never comes by trade, so its sources are written. Two of the three kinds of source are already in the
+recipes' shape: THE GROUNDS by `SUPPLY_GROUNDS[ground].gives` (from the code's own reading of a spent ground: the
+shortage imports name which ground gives which condition), and THE ROWS OF THE RECORD by a recipe's `makes` (the water
+rows make fresh water). THE THIRD IS NEW: `SUPPLY_PLACE_GIVES` in `src/data/supplyRecipes.js`, `{ [condition key]:
+readonly PlaceFact[] }`, a `PlaceFact` a closed key of a fact the code already reads: `water:river` and `water:coast`
+(`facts/water.js :: waterOf`, its `kind` river or maritime), `route:<road|river|port|crossroads>` (`facts/terrain.js ::
+tradeRouteOf`), `terrain:<class>` (`facts/terrain.js :: terrainClassOf`). Read by: the view of the next sitting (to say
+"fresh water, from the river"), G3's tool, and its test, which holds each fact key to a reader that exists and each
+condition to at least one source of the three kinds or a ruling sentence. Where the code exports a list it is read, not
+copied (`spatial/seaLanes.js :: waterAccessInstitutionNames` for the harbour's houses); the four water rows are
+module-private in `economy/viability.js :: WATER_ROW_NAMES`, so the recipes write those four ids and an arm holds them
+equal to that declaration read from the source.
+
+| Condition | Grounds | Rows | Facts of the place |
+|---|---|---|---|
+| fresh_water | oasis_water | the four water rows | water:river, water:coast (the code's reading in `deriveWaterDependencyAnalysis`) |
+| water_power | river_mills | | |
+| harbour | deep_harbour | `waterAccessInstitutionNames` | route:port |
+| sea_access | | | water:coast |
+| trade_access | crossroads_position | | route:road, route:river, route:port, route:crossroads |
+| mountain_pass, strategic_position | defended_pass | | |
+| ley_line, arcane_energy | magical_node | | |
+| pasture | grazing_land, alpine_pasture | | |
+| farmland | grain_fields, fertile_floodplain | | |
+| hot_springs | hot_springs, hot_springs_mineral | | |
+| desert_routes | | | terrain:desert |
+| planar_access, planar_energy, spiritual_energy, divine_favour, diplomatic_access | NO READING IN THE CODE FOUND: proposed in G2b as JUDGED, a house each or a ruling sentence | | |
+
 ## WHERE THE SEAT STANDS
 
-G0 sent to the chair at 05:13 UTC on 2026-12-12, with the three questions of G0 (5) (the Services table; the fabric rows;
-one entry a catalogue id). NOTHING UNDER `src` OR `tests` IS BUILT, AND NOTHING IS UNTIL THE CHAIR ANSWERS. G1's table,
-test and generator are drafted in the seat's scratch (281 goods by kind: raw 57, worked 38, finished 86, service 81,
-condition 19; 58 names that say several goods; 23 classes; every one of the 629 names resolves), to be built on the
-answer.
-
-FAULTS OF TODAY'S TABLES MET SO FAR (for G1 (d) and G2): "Leather goods" is the tanner's leather in four places (the
-outputs of the livestock, hunting, northern furs and leather lines; the grounds' trade goods) and the finished goods of
-leather beside boots in one (the leather goods line's outputs); it resolves to leather. The export gate's keyword `tann`
-says a tannery makes boots, saddles and leather armour and that both tanners make camel leather.
+G1 built and pushed; its list waits on the chair's ruling row by row. NEXT: G2a (the tables' own recipes, the 66 checked,
+the five owner's cases as hand-built arms, the owed list), on E-89's shape.

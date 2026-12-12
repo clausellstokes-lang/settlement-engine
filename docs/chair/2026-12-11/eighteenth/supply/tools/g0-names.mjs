@@ -61,7 +61,8 @@ T.push(['RESOURCE_SEMANTICS: shortage imports', Object.values(RESOURCE_SEMANTICS
 T.push(['GOOD_WORKING_HOUSES: goods', Object.keys(lit(CAC, 'const GOOD_WORKING_HOUSES = Object.freeze(', { FINE_ARMS_MAKERS: FAM }))]);
 T.push(['CHAIN_OUTPUT_INST_GATES: goods', Object.keys(lit(CAC, 'const CHAIN_OUTPUT_INST_GATES = ', { FINE_ARMS_MAKERS: FAM }))]);
 T.push(['RESOURCE_GOOD_INST_GATES: goods', Object.values(lit(CAC, 'const RESOURCE_GOOD_INST_GATES = ', { FINE_ARMS_MAKERS: FAM })).flatMap((g) => Object.keys(g))]);
-T.push(['INSTITUTIONAL_SERVICE_MAP: outputs and export labels', strings(block(CAC, 'const INSTITUTIONAL_SERVICE_MAP = [', '[', ']')).filter((s, i, a) => /output|exportLabel/.test(block(CAC, 'const INSTITUTIONAL_SERVICE_MAP = [', '[', ']').split(`'${s}'`)[0].slice(-14)))]);
+const SVC = block(CAC, 'const INSTITUTIONAL_SERVICE_MAP = [', '[', ']');
+T.push(['INSTITUTIONAL_SERVICE_MAP: outputs and export labels', [...SVC.matchAll(/(?:output|exportLabel)\s*:\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")/g)].map((m) => m[1].slice(1, -1).replace(/\\'/g, "'"))]);
 T.push(['CHAIN_INPUTS: nouns', Object.values(CHAIN_INPUTS).map((c) => c.noun)]);
 T.push(['RUNS_ON_BOUGHT: goods', Object.values(RUNS_ON_BOUGHT)]);
 T.push(['INDUSTRY_WATER_NEEDS (water)', Object.keys(INDUSTRY_WATER_NEEDS).length ? ['water'] : []]);
