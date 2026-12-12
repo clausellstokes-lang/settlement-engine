@@ -4777,3 +4777,132 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 7. THE CHECK-IN OF 02:53 UTC was read at 03:10 UTC; what it asked is done or stands in points 2 to 6, but: the
     Create seat's close and SERVER-VEIL 18's seating; the owner's pictures of Economics as re-ordered, which wait on
     the minting. The next check-in is scheduled.
+- **E-82 TWO SEATS CLOSED AND TWO SEATED; THE SUPPLY CHAINS PREVIEW SENT; THE MEASURE'S FIRST CORRECTIONS (written
+  03:39 UTC on 2026-12-12).**
+  - 1. PUSH 80 LANDED: EXIT 0, the remote equal to the head, `df3fd9663f629d9159fb192f87d15bb284506c87`, at 03:16 UTC
+    (E-81 and LOOK FRAME 6's start file).
+  - 2. SITE-PAGE CREATE S CLOSED `BUILT 2c67e01da` (its message of 03:12 UTC). Read by the chair at 03:20 UTC: idle,
+    nothing unpushed; the lane by name at `2c67e01da2a614866ce8163763151e31ac56391c`.
+    - (a) BUILT IN ITS SITTING: cure (b) with its picture; cure (m) with its census signed (E-78 point 2); cure (d),
+      `498212600`: an open group that holds a match stays open through the key (the echo's browser case red at
+      `e9cd8d686`, where seven hand-opened groups shut in the key's frame, and green 3 of 3; four plants, three red in
+      the browser and one in a unit bound, each file restored with its sha256 equal; no request moved; no picture,
+      since it changes one frame of an eighth of a second); and (i), the echo measured again, `2c67e01da`: every
+      median and every run under 100 ms on its own machine (at the tip the five medians are 71.6, 71.4, 36.8, 26.3 and
+      64.4 ms, the worst run 85.7), NO STOP; the fifth's ten more ms are cure (d) itself.
+    - (b) Gates 56 of 57 by name, the one red (`proseNumerics`) identical to the base's. It holds the chair's two
+      messages on its line.
+    - (c) THE CHAIR HAS NOT READ CURE (d)'s DIFF: it is accepted on the seat's report (the arm red first, the plants),
+      and its reading goes with the list's next reader.
+    - (d) LEFT, by label in its STATE's resume plan: (e) and (h); the panels' insides and section (f) stand as CREATE
+      P left them. A successor's start file is owed; it waits for all else's place.
+    - (e) Its own estimate at the close was 245,000 where the harness counted 376,354.
+  - 3. SERVER-VEIL 18 IS SEATED: 03:22 UTC, `session_01FE9mEx2USgrtQJ6y562F64`, in all else's place, on
+    `lane/server-veil-2026-12-06` at `bc269c7402bb237d248116575862ef16e958d575` (by name at 03:20 UTC; SERVER-VEIL 17
+    read idle with nothing unpushed at 03:21 UTC), on the start file of 02:27 UTC. By pointer and by guarantee: the
+    few particulars its plan needs went in its seating message and stand in no file.
+    - (a) ITS FIRST MESSAGE (03:31 UTC): it holds the seating message; the tip as expected; the ratchet at the tip red
+      on exactly the two named identities; the measure's table of writers holds at the tip (two writers write the
+      field, three cannot, no other writer renames a power).
+    - (b) UNIT 1 IS ONE COMMIT, by its plan: the writer, the server, the twin and the arms are bound together, and no
+      split leaves every guarantee holding. ACCEPTED. The bodies it changes take their rows in the table for the
+      owner's checklist.
+  - 4. FLOWS MEASURE 1's FIRST MESSAGE (03:19 UTC): it holds the seating message; its branch is cut at `0b10c0f5` and
+    not yet pushed. THE CORPUS: the census's own plan of 720 births (six sizes; for each size 60 calm and 4 under each
+    of 15 crises), born as the page census births them with no page rendered, and the two sample towns; one pass over
+    all 722 takes 87 s. IT CORRECTS E-80 POINT 3 IN SEVEN PLACES (each READ in the code unless marked):
+    - (a) fifteen lines name a substitute ground, not sixteen (MEASURED): one line's list is empty.
+    - (b) ONE HOUSE IS NOT ENOUGH for a line to stand: the tier counts, magic for a magic line, and the ground (even
+      spent) or a substitute, or for an entrepot line a crossroads, a port or a river road.
+    - (c) a critical trade need sets IMPAIRED outright; `running` and `operational` are both sound, and `running` says
+      that a ground of the town names the line.
+    - (d) THERE ARE TWO CASCADES. A code table of fourteen lines, before magic, lowers only a running line, only on an
+      impaired feeder and never on a missing one. After magic, the seventeen lists: a line already lowered records
+      neither its missing feeders nor their import.
+    - (e) a plain ground good (grain, salt, herbs) is sold with no house; only a line's first two outputs are sold;
+      THE CAPS CUT THE LINES' PART OF A LIST ONLY (MEASURED: more than twelve exports in 236 of 722 towns, up to 22;
+      more than ten imports in 263, up to 15).
+    - (f) NOT THREE TABLES: `src/domain/facts/houseInputAtHand.js` is already the one reading of how a house's raw
+      input reaches it, its sources in order (the ground, a house, the route, an import, missing), and a table of
+      finishing trades names houses that stand in for another.
+    - (g) on point (i)'s page: seven of the fifteen Operational cards are service cards, and the record holds 31
+      lines; the Tanner stands in three of the four hunting cards; Brewing's record holds four outputs and its card
+      prints none; Fortifications asks for stone beside its own quarry.
+    - (h) Nothing to rule. Next, its first screen's rows.
+  - 5. WHAT THE CHAIR READ ITSELF, for the preview: the sample city's frozen record on the look's lane
+    (`src/components/organic/samples/towns/city.ledger.json`, its trade, resource and food fields read whole) and the
+    header of `houseInputAtHand.js`.
+    - (a) EVERY ONE OF THE FOURTEEN VULNERABLE LINES HAS ITS CAUSE ON THE RECORD: eleven by a named house's need (the
+      record's trade dependencies: nine houses, each with what it needs and the services that hang on it), one by a
+      substitute ground (grazing land absent, the hunting grounds standing in), two by a missing feeder with the good
+      it imports. Today's page states the cause on six cards.
+    - (b) One house's need stands behind three lines (the Caravan masters' exchange: capital and trade access), and
+      two houses' needs behind two lines each.
+    - (c) TWO OF THE NINE DEPENDENT HOUSES STAND IN NO LINE (the Carpenters and the Docks, for timber), and timber is
+      not among the goods brought in.
+    - (d) The town's grounds are five (an ancient grove, grain fields, hunting grounds, a stone quarry, wild foraging
+      areas); its road is the river. The food record buys a share of the staple (61 in a hundred grown, 38 brought in,
+      one short) while milled flour is sold abroad, and grain stands on no import list.
+    - (e) The record's local production holds ale and beer; the page withholds them, there being no brewer among the
+      73 houses, only a Cooper.
+    - (f) These five go to FLOWS MEASURE 1 as things to count across the towns; none is a ruling.
+  - 6. THE PREVIEW WENT TO THE OWNER at 03:35 UTC, with no question: two pictures, the new page alone at full size,
+    and today's page beside it (nine of its 38 flow cards, the same goods, with its trade lists).
+    - (a) WHAT IT IS: "Supply Chains" as a sub-tab of Systems after Resources, drawn inside the frame's minted owner's
+      page (the bar, the tab strips, the rail with its list and its actions), on the sample city's real names, and
+      labelled in its head and in its foot COMPOSED, NOT BUILT.
+    - (b) ITS THREE SECTIONS: "What comes in and what goes out" (five rows: from the land, brought in, used here, sold
+      abroad, needed and not brought in; the full lists stay on Economics); "Troubles and their reach" (ten rows A to
+      Z, each a trouble said once with its cause and the houses it reaches, each read from the record); "Lines of
+      supply" (Garrison, Grain fields, Hunting grounds, Stone quarry), each with where it starts, a table of steps
+      (step and house; takes; hands on; state), where it ends, and what is not done here.
+    - (c) WHAT IT SHOWS OF HIS FIVE MESSAGES: a house with two needs (the Garrison: provisions from the Bakers or the
+      Butchers, iron and fuel brought in with no other source); a stand-in in use and one not in use; a cause marked
+      apart from the step that inherits it (the Tanner, then the Cobbler's guild); four of today's cards as one line;
+      a missing step completed by trade (no house cuts the quarry's stone, and cut stone is brought in); and, where
+      the record names nothing, the page saying so ("not given", "no end given", "Not done here: Brewing").
+    - (d) THE FOOT SAYS WHAT IS THE CHAIR'S READING: a state for each step, the stand-ins, and what each house takes
+      from the one before and hands to the next. Names, goods, lists and each trouble's cause are the city's own.
+    - (e) IT IS DRAWN WITH THE KIT'S DEVICES AS THEY STAND (the section fold, the field list, the schedule, the entry,
+      the clerk's word): no new device. One thing a build would want of the kit: a schedule's columns fixed, so that
+      the tables of one page line up.
+    - (f) Nothing of it is a file of the repository; its scripts and its pictures are in the chair's scratch alone.
+  - 7. SIX STATEMENTS OF THE CHAIR TO THE OWNER WERE CORRECTED ALOUD, in the message that carried the preview (rule
+    18):
+    - (a) the engine holds more than the chair said: the first handoff, from a ground, a house, the route or an import
+      to a house, is already read by one reader, with a table of stand-in houses; what it lacks is the handoff of
+      worked goods from house to house. The build is smaller than the chair described.
+    - (b) the chair had said that the reason for a downstream effect was not printable: in the sample city all
+      fourteen causes are on the record.
+    - (c) a line does not stand on one house alone; fifteen lines name a stand-in ground, not sixteen.
+    - (d) a plain ground good is sold abroad with no house working it; the chair had said that a house was required.
+    - (e) the cut at ten and at twelve binds only the lines' part of each list.
+    - (f) the record does hold ale and beer for the city; the page withholds them.
+  - 8. LOOK LEDGER 5 CLOSED `BUILT 90888dbe3` (its message of 03:31 UTC). Read by the chair at 03:35 UTC: idle,
+    nothing unpushed; the look's own lane by name at `4627b7bdfc641bb1126ac239e176b6792c07a6be`.
+    - (a) O2 ON RESOURCES, `1c606dbde` (STATE `e4e51cd44`), as E-76 point 3 rules: the four stages in their sequence
+      with the cards A to Z inside; the commodities A to Z, the failed mark not counted; the gaps as today; the other
+      rolls and the exports A to Z. The guard 8 of 11 red on the old twin and 11 of 11 at the commit; six plants, each
+      red; the side gates 124 of 124 by name, with `factLayers` red at the base in the same row.
+    - (b) THE MINTING, `90888dbe3`: four pages moved (the city's Economics page for each face, in the look's two
+      forms); the thorp's pages did not move. ITS PROOF: old against new at 1440 and 390 with the three re-ordered
+      sections set aside, 8 of 8 identical to the pixel; every other part's markup identical byte for byte; in the
+      flows each kind is said once with its count, and the word "Service" no longer stands on seven cards; the
+      samples' gate with the helper 23 of 23; the signing tool EQUAL, 202 and 202.
+    - (c) NO RESOURCES SAMPLE PAGE EXISTS, so Resources' order has no picture until its pages are minted.
+    - (d) THE CHAIR HAS NOT READ RESOURCES' DIFF: it is accepted on the report (the guard red first, the plants).
+    - (e) NOT STARTED, for LOOK LEDGER 6: "Also earned" with its register row for the chair's signing (E-80 point 8),
+      then K5, K6, unit L and one minting. Its start file is owed.
+    - (f) Its own estimate at the close was 250,000 where the harness counted 380,622.
+  - 9. LOOK FRAME 6 IS SEATED: 03:36 UTC, `session_01FE9mEx7yatoiET91hs84qn`, in the look place LOOK LEDGER 5 freed,
+    on `lane/dossier-look-frame-2026-12-11` at `b07414065f678b13cbc87aa8f9f7ef3430f7db2a` (by name at 03:35 UTC; LOOK
+    FRAME 5 read idle with nothing unpushed), on the start file of 03:12 UTC. One thing newer went by message: no arm
+    of its pins how many tabs a group holds, since a sub-tab may be added to Systems.
+  - 10. THE COUNT IS FOUR. The look's three places: LOOK HOUSES 7 (its branch by name at
+    `034d8e54b9ba049bd6cc1b0fdd9a1e84dbae22ab` at 03:35 UTC, no message since P2), FLOWS MEASURE 1, LOOK FRAME 6. All
+    else's: SERVER-VEIL 18. WAITING for a look place: LOOK LEDGER 6 (start file owed), then LOOK PEOPLE 1. WAITING for
+    all else's: Create's successor (start file owed), then T-68's table.
+  - 11. CALIBRATION, two more closes: 245,000 against 376,354 and 250,000 against 380,622, about two thirds. A line
+    set as if the estimate were half stays right.
+  - 12. NOT DONE: the owner's pictures of Economics re-ordered as built (the four pages at `90888dbe3`), old beside
+    new; the owner's bar as the live part draws it; the two start files owed; the private notes' next part.
