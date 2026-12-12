@@ -8,7 +8,7 @@ Start file `docs/chair/2026-12-11/eighteenth/prompts/START-SUPPLY-1.txt` on the 
 Every row carries a mark: READ (in the code, file and function named), MEASURED (by a tool under `supply/tools/` or the
 measure's, on the corpus named), JUDGED (this seat's judgement, with a phrase of reason).
 
-Written 05:58 UTC on 2026-12-12.
+Written 06:02 UTC on 2026-12-12.
 
 ## G0: MEASURE AND PROPOSE (nothing built)
 
@@ -377,10 +377,12 @@ OPEN, IN ORDER:
    houses, iron and fuel only by trade); (v) the wizard's tower and its ley line (trade is not a source); (vi) the
    sample city's quarry, its walls and the cut stone bought; (vii) timber asked for by the Carpenters and the Docks (who
    needs which of timber, sawn timber and ship timber; the city's Sawmill; what must be brought in).
-4. G3 (outside `src`, beside the measure's tools): the recipes and the one rule applied to each town of the corpus; the
-   TWELVE LAWS counted by the identity with three examples each, each count with what stays above zero BY LAW as closed
-   classes; every breach of the twelve in the look city by name and class; which laws the tables can decide and which need
-   a fact they do not hold. Nothing of it is a gate.
+4. G3 IS NOT THIS LANE'S (the chair's message of 05:50 UTC on 2026-12-12, received at the close): a seat of its own,
+   SUPPLY ACCOUNT 1 (`prompts/START-SUPPLY-ACCOUNT-1.txt` on the record), cut from this branch at G2a's commit, builds the
+   one account of supply and counts the twelve laws, the lawful classes and the sample city's breaches by name, on the
+   ruled recipes. Still this lane's: the shape of a house that wins a ground's good, the kit table, the goods that name a
+   class, the seven cases' rows. G2b's proposal carries ONE MORE COLUMN for that seat: for each house, whether its work
+   WINS A GROUND, and which grounds, by the field proposed.
 5. OWED: the arm on the look lane's move commit, in the chair's words above, when the chair names its sha.
 
 HELD AT "NO MORE" AT EACH PUSH: the three push gates (0 errors; type ceilings 167 and 1113); the ten base reds by name
