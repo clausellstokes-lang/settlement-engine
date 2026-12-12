@@ -1910,8 +1910,9 @@ files exit 0.
 THE GUARANTEES (as the lane words them, made to stand): A SHARE'S FROZEN COPY AND A NARRATED COPY TAKEN WHILE THE POWER WAS
 PUBLIC ARE SERVED AS A COPY TAKEN AFTER THE HIDE WOULD BE, ON EVERY ROAD, THE IMPORT INCLUDED; A NAME A POWER CARRIED BEFORE
 ITS MAKER RENAMED IT IS HIDDEN WITH IT ON EVERY SUCH COPY.
-BUILT: 217 (12) `_gallery_unseen_powers`: a marked row carries every hidden name of the town as stored, those its hidden rows
-carry now included (signature, grant and rights unchanged). 217 (14) `import_gallery_dossier`: 131's body but for its base,
+BUILT: 217 (12) `_gallery_unseen_powers`: on a town that carries an earlier name, a marked row carries every hidden name of
+the town as stored, those its hidden rows carry now included; a town that carries none is read as before (FORMER (iii))
+(signature, grant and rights unchanged). 217 (14) `import_gallery_dossier`: 131's body but for its base,
 which reads a narrated copy through (12) when not Reveal DM, as the gallery read does (signature, grant to signed-in users,
 definer's rights and pinned search path unchanged). Client twin: `unseenCaptureIds.js :: unseenPowers` (the same carry); the
 client's import reads what the chain serves, through the same twin's helper. Nothing stored.
@@ -1938,3 +1939,12 @@ TEST TEXT EDITED, before and after word for word:
   AFTER  `    /** The other writes of `hidden: true` in src: none of them mints a power (a person's ledger leg, a transit flag, a veil delta, a card's allegiance, the mark on a copy that is served: it mints nothing and writes no stored record). */`
   ADDED after the row of `src/domain/people/allegiance.js`: the row of `src/domain/display/unseenCaptureIds.js`, holding the one
   line of `unseenPowers` that marks a held copy's row (its text as it stands in that file, character for character).
+
+## R2's FORM NARROWED (written 2026-12-12 13:05 UTC; the commit after efe2a4473)
+The gates at efe2a4473 (25 files: the lane's arm files, `gallerySeedLeak`, `logMask`, `printedFiguresOnPlayersPage`): 398 of
+399, the one red FORMER (iii) of `servedFormerNames` (a record that carries no earlier name: the helper answers as its body
+before the field). R2's carry was taken on every town; it is now taken only where the town carries an earlier name, which is
+where R2's guarantee did not stand. The R2 and R3 arms, FORMER's seven and the held copies' four: 16 of 16 green. PLANTS again:
+the server's carry without the clause, R2 red; the client's carry back, FORMER's twin red. Restored: 217 sha256
+e9e605897ca956ee02e40e2331187f1d4057923f9cb13c9bbdf330b292511504, the twin
+49ffc521bf0988fdb47b13d4835704c176a2cf63d6addb7fdf7c894879451ac0, each equal before and after.

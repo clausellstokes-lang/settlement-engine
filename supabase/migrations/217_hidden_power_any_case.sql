@@ -1549,8 +1549,9 @@ begin
   -- no power needs the mark. A stored town none of whose powers is stamped hidden reads no names.
   -- (13; SERVER-VEIL 18, FORMER) where the town's hidden powers carry earlier names, each marked row carries them
   -- (`formerNames`), so the copy's own masks reach them; (6) serves the field on no road. (SERVER-VEIL 19, R2 FROZEN) a
-  -- marked row carries EVERY hidden name of the town as stored, those its hidden rows carry now included, in the names'
-  -- order: a copy whose own rows bear an earlier name masks the name the power carries now as well.
+  -- town that carries an earlier name has each marked row carry EVERY hidden name of it, those its hidden rows carry now
+  -- included, in the names' order: a copy whose own rows bear an earlier name masks the name the power carries now as well;
+  -- a town that carries none is read as before.
   if jsonb_typeof(value #> '{powerStructure,factions}') is distinct from 'array'
      or jsonb_typeof(record #> '{powerStructure,factions}') is distinct from 'array'
      or not exists (select 1 from jsonb_array_elements(record #> '{powerStructure,factions}') as f(row)
@@ -1558,7 +1559,15 @@ begin
     return value;
   end if;
   names := public._gallery_hidden_power_names(record);
-  carry := names;
+  carry := array(select x.nm from unnest(names) with ordinality as x(nm, ord)
+                  where not exists (select 1 from jsonb_array_elements(record #> '{powerStructure,factions}') as f(row)
+                                     where jsonb_typeof(f.row) = 'object' and (f.row -> 'hidden') = 'true'::jsonb
+                                       and public._gallery_power_name(f.row) = x.nm)
+                  order by x.ord);
+  -- (SERVER-VEIL 19, R2 FROZEN) where the town carries an earlier name, every hidden name of it
+  if cardinality(carry) > 0 then
+    carry := names;
+  end if;
   if coalesce(array_length(names, 1), 0) = 0
      or not exists (select 1 from jsonb_array_elements(value #> '{powerStructure,factions}') as f(row)
                      where jsonb_typeof(f.row) = 'object'
