@@ -25,19 +25,29 @@
  *      each with the arm that reds it).
  *  (9) THE SAMPLE PAGES OF THE BAR'S READ-ONLY FORM are minted as the app would mount the part (unit M's one minting, E-62
  *      point 2 (c)): each page's bar is the part's markup for its town and its host's title; arm "(9)".
- * THE OWNER'S PAGE, the one state of the table that is not a visitor's, is unit C2's: not run here.
+ * THE OWNER'S FACE (LOOK FRAME 5, unit C2; E-70 point 4 (b)): the owner's page, the one state of the table that is not a
+ * visitor's, joins every run, on both fixture towns and on the corpus, read against the live head as the owner's saved
+ * dossier mounts it (SettlementDossierHero.jsx: OutputContainer readOnly, a save, the rename, suppressNarrativeCta at rest):
+ * the live row and the band under it (OutputContainer.jsx, the lifecycle band). The part decides its audience by the live
+ * expressions over the same props (the rename by the row's `nameEditable`; the way back and the five steps by the band's
+ * gate; the choice of view where the live toggle stands), never by a prop of its own. Each verb acts; no step acts; the
+ * choice is inert while a regeneration runs; on every visitor's face it still offers no control. The kinds the fixture
+ * towns do not hold are built by hand (arm "(5) THE OWNER'S FACE").
  */
 import React, { act } from 'react';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, render, fireEvent } from '@testing-library/react';
 vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import DossierHeaderRow from '../../src/components/dossier/DossierHeaderRow.jsx';
 import DossierNarrativeButtons from '../../src/components/dossier/DossierNarrativeButtons.jsx';
+import Button from '../../src/components/primitives/Button.jsx';
+import LifecycleSpine from '../../src/components/primitives/LifecycleSpine.jsx';
+import { t } from '../../src/copy/index.js';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
 import { TOWNS } from '../../src/components/organic/samples/look/townWords.js';
@@ -93,6 +103,53 @@ function LiveBar({ settlement }) {
   );
 }
 
+// ── THE LIVE HEAD ON THE OWNER'S SAVED FACE, as SettlementDossierHero mounts OutputContainer ────────────────────────
+const OC = read('src/components/OutputContainer.jsx');
+const NB = read('src/components/dossier/DossierNarrativeButtons.jsx');
+/** The live band's way back, its words read from the host's own source (OutputContainer.jsx, the lifecycle band). */
+const WAY_BACK = (OC.match(/onClick=\{\(\) => navigate\('settlements'\)\}[^>]*>\{'([^']+)'\}<\/Button>/) || [])[1];
+/** The live toggle's two words (DossierNarrativeButtons.jsx), the one flipping button the choice replaces. */
+const TOGGLE_WORDS = (NB.match(/\{inNarrativeView \? '([^']+)' : '([^']+)'\}/) || []).slice(1);
+const CHOICE_WORDS = ['narrated', 'raw'].map((v) => t(`state.badges.${v}`)); // the chip's own words (E-58 point 4 (c))
+const OWNER_SAVE = 'look-save';
+/** The owner's face: its stage, the narrative's state, edit mode, and a spy for each callback its host holds. */
+const ownerFace = (o = {}) => ({ stage: 'saved', narr: {}, editMode: false, playerView: false, onRename: vi.fn(), onBack: vi.fn(), onShow: vi.fn(), onPaid: vi.fn(), ...o });
+/**
+ * The live head on the owner's saved face: the row (readOnly, a save, the rename's callback, the narrative slot with the
+ * face's own gating and `suppressNarrativeCta` true at rest, false in edit mode) and the band under it with its gate
+ * (`!playerView && !hideHeader && !publicDossier`; publicDossier is false where a save is held). The slot and the band are
+ * marked so the guard can read each.
+ */
+function LiveOwner({ settlement, o }) {
+  const readOnly = true; const saveId = OWNER_SAVE; const onRenameSettlement = o.onRename;
+  const narrativeEnabled = isConfigured ? !!saveId : true;
+  const n = o.narr;
+  return (
+    <div>
+      <DossierHeaderRow readOnly={readOnly} queueEdit={QUEUE} settlement={settlement} saveId={saveId} stressObj={stressOf(settlement)}
+        narrativeButtons={<span data-live-slot=""><DossierNarrativeButtons narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={() => 3}
+          aiSettlement={n.aiSettlement ?? null} aiLoading={!!n.aiLoading} aiRegenerating={!!n.aiRegenerating} displayProgress={n.displayProgress ?? null}
+          storeShowNarrative={!!n.showing} setShowNarrative={o.onShow} runNarrativeLayer={o.onPaid} suppressNarrativeCta={!o.editMode} /></span>}
+        allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'} onRenameSettlement={onRenameSettlement} />
+      {!o.playerView && !(readOnly && !saveId) && (
+        <div data-live-band=""><Button variant="ghost" size="sm" onClick={o.onBack}>{WAY_BACK}</Button><LifecycleSpine stage={o.stage} /></div>
+      )}
+    </div>
+  );
+}
+/** The part on the owner's face, handed what the live row, its narrative slot and the band are handed, by their names. */
+const ownerPart = (P, rec, o) => {
+  const readOnly = true; const saveId = OWNER_SAVE; const n = o.narr;
+  return <P settlement={rec} stressObj={stressOf(rec)} hostTitle={null} readOnly={readOnly} queueEdit={QUEUE} saveId={saveId}
+    allowRename={readOnly && !!saveId && typeof o.onRename === 'function'} onRenameSettlement={o.onRename} playerView={o.playerView}
+    stage={o.stage} onBack={o.onBack} narrativeEnabled={isConfigured ? !!saveId : true} aiSettlement={n.aiSettlement ?? null}
+    aiLoading={!!n.aiLoading} aiRegenerating={!!n.aiRegenerating} storeShowNarrative={!!n.showing} setShowNarrative={o.onShow} />;
+};
+/** A visitor's face as the host hands it: no save, no rename, the face's own playerView, and the callbacks the host holds. */
+const visitorPart = (P, rec, hostTitle, playerView) => <P settlement={rec} stressObj={stressOf(rec)} hostTitle={hostTitle} readOnly queueEdit={QUEUE}
+  saveId={null} allowRename={false} onRenameSettlement={null} playerView={playerView} stage="draft" onBack={QUEUE}
+  narrativeEnabled={isConfigured ? false : true} aiSettlement={null} aiLoading={false} aiRegenerating={false} storeShowNarrative={false} setShowNarrative={QUEUE} />;
+
 /**
  * THE HOST'S TITLE on each face of the table (the lane's STATE, B2's measure): the players' link prints the saved row's
  * name; the Gallery the listing's title where its maker typed one, else the row's name (the table's rows carry none); the
@@ -130,6 +187,23 @@ const pendingWords = (live, rec, hostTitle) => {
 };
 /** The part's own constants: its class names (the kit's prefix). Every other attribute is read against the live row. */
 const constant = (name, value) => name === 'class' && value.split(' ').every((c) => c.startsWith('lk-'));
+/**
+ * THE PENDING LIST, THE OWNER'S FACE (the measure's lines, LOOK FRAME 4's STATE, unit C2; E-51 point 3 (d); E-58 point 4
+ * (c); E-70 point 4 (b)), nothing else:
+ *  - THE ONE WAY BACK AND THE FIVE STEPS stand in the bar: the band's way back and its steps, their words and the current
+ *    step's announcement as the live band prints them (read each as its own run of words).
+ *  - THE CHOICE'S TWO WORDS, "Narrated" and "Raw" (the chip's own), where the live head prints the one flipping button
+ *    "View Narrative" / "View Raw Simulation"; one group named by the view shown, each word saying whether it is pressed.
+ *  - THE PROGRESS OF A NARRATION AND EDIT MODE'S PAID VERBS are the rail's, never the bar's: none of their words is drawn.
+ *  - "Back to list", the phase chip and the "Narrated"/"Raw" chip are the host's strip (SettlementDetail.jsx), not the live
+ *    row's: not drawn, and not read here.
+ */
+const ownerConstant = (name, value, tag) => constant(name, value)
+  || (name === 'aria-pressed' && tag === 'BUTTON' && /^(true|false)$/.test(value)) // the choice's pressed word
+  || (name === 'role' && value === 'group') || (name === 'aria-label' && CHOICE_WORDS.includes(value)); // its one group, named by the view shown
+/** A copy of a page with the elements matched taken out, in order: the words left are read from it. */
+const less = (c, sels) => { const copy = c.cloneNode(true); for (const sel of sels) copy.querySelectorAll(sel).forEach((e) => e.remove()); return copy; };
+const flat = (els) => els.flatMap((e) => wordsOf(e));
 
 async function mount(el) {
   let view;
@@ -137,13 +211,13 @@ async function mount(el) {
   return view;
 }
 /** One face: the live row and the part on the same record, each over its own tracked copy; the faults found. */
-async function faultsOf(rec, hostTitle) {
+async function faultsOf(rec, hostTitle, playerView = true) {
   const P = await loadPart();
   if (!P) return ['no part: src/components/organic/DossierBar.jsx is not built'];
   const lt = trackReads(rec);
   const live = (await mount(<LiveBar settlement={lt.record} />)).container;
   const pt = trackReads(rec);
-  const part = (await mount(<P settlement={pt.record} stressObj={stressOf(pt.record)} hostTitle={hostTitle} />)).container;
+  const part = (await mount(visitorPart(P, pt.record, hostTitle, playerView))).container;
   const faults = [];
   const want = pendingWords(wordsOf(live), rec, hostTitle);
   const got = wordsOf(part);
@@ -166,18 +240,68 @@ async function tableFaults(T, hostTitle = (face) => hostTitleOf(face, T)) {
     const title = hostTitle(p.face);
     seen.states.add(p.state);
     if (nameHidden(p.projected, title)) seen.hidden++; else seen.printed++;
-    for (const f of await faultsOf(p.projected, title)) out.push(`${p.state} / ${p.face}: ${f}`);
+    for (const f of await faultsOf(p.projected, title, !!p.props.playerView)) out.push(`${p.state} / ${p.face}: ${f}`);
   }
   return { faults: out, seen, pages };
 }
 const VISITOR_STATES = FACE_STATES.filter((s) => s.players).map((s) => s.name);
+
+/**
+ * THE OWNER'S FACE: the live head and the part on the same record, each over its own tracked copy; the faults found.
+ * Read by runs: the way back, the five steps, the choice, and the rest of the bar, each against its live counterpart.
+ */
+async function ownerFaults(rec, over = {}) {
+  const P = await loadPart();
+  if (!P) return ['no part: src/components/organic/DossierBar.jsx is not built'];
+  const o = ownerFace(over);
+  const lt = trackReads(rec);
+  const live = (await mount(<LiveOwner settlement={lt.record} o={o} />)).container;
+  const pt = trackReads(rec);
+  const part = (await mount(ownerPart(P, pt.record, o))).container;
+  const faults = [];
+  const band = live.querySelector('[data-live-band]');
+  const slot = live.querySelector('[data-live-slot]');
+  const slotWords = slot ? wordsOf(slot) : [];
+  const toggled = slotWords.some((w) => TOGGLE_WORDS.includes(w));
+  const backs = [...part.querySelectorAll('button.lk-verb')].filter((b) => !b.closest('.lk-db__choice'));
+  const runs = {
+    'the way back': [band ? wordsOf(band.querySelector('button')) : [], flat(backs)],
+    'the five steps': [band ? wordsOf(band.querySelector('ol')) : [], flat([...part.querySelectorAll('ol')])],
+    'the current step': [band ? flat([...band.querySelectorAll('[aria-current="step"]')]) : [], flat([...part.querySelectorAll('[aria-current="step"]')])],
+    'the choice': [toggled ? CHOICE_WORDS : [], flat([...part.querySelectorAll('.lk-db__choice')])],
+    'the bar': [wordsOf(less(live, ['[data-live-band]', '[data-live-slot]'])), wordsOf(less(part, ['.lk-db__choice', 'ol', 'button.lk-verb']))],
+  };
+  for (const [run, [want, got]] of Object.entries(runs)) if (JSON.stringify(want) !== JSON.stringify(got)) faults.push(`${run}: live ${JSON.stringify(want)}, part ${JSON.stringify(got)}`);
+  const all = wordsOf(part);
+  for (const w of slotWords.filter((x) => !TOGGLE_WORDS.includes(x))) if (all.includes(w)) faults.push(`the rail's words in the bar: "${w}"`);
+  const liveFigures = [...figuresOf(less(live, ['[data-live-band]', '[data-live-slot]']), false), ...(band ? figuresOf(band.querySelector('ol'), false) : [])];
+  const partFigures = [...figuresOf(less(part, ['.lk-db__choice', 'ol', 'button.lk-verb']), false), ...[...part.querySelectorAll('ol')].flatMap((e) => figuresOf(e, false))];
+  faults.push(...figureOrderFaults(liveFigures, partFigures));
+  faults.push(...attributeFaults(carriedBy(live), part, ownerConstant));
+  faults.push(...readFaults(lt.fields, pt.fields));
+  const controls = controlsOf(part).length;
+  const want = (band ? 1 : 0) + (live.querySelector('[aria-label="Edit settlement name"]') ? 1 : 0) + (toggled ? 2 : 0);
+  if (controls !== want) faults.push(`the part offers ${controls} controls, the live head ${want} of the bar's (${controlsOf(part).join(' | ')})`);
+  for (const ol of part.querySelectorAll('ol')) for (const c of controlsOf(ol)) faults.push(`a step offers a control: ${c}`);
+  cleanup();
+  return faults;
+}
 
 beforeAll(async () => { shim(); await loadPart(); });
 afterEach(() => { cleanup(); });
 
 describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', () => {
   test('(1) FIELD BY FIELD: handed the record and the host\'s stress entry, as the live row is on a visitor\'s face, and the host\'s title or nothing; it reads no store', () => {
-    expect(code).toMatch(/export default function DossierBar\(\{ settlement, stressObj, hostTitle = null \}\) \{/);
+    // the visitor's three, then exactly the props the live row, its narrative slot and the band under it are handed
+    // (DossierHeaderRow.jsx; DossierNarrativeButtons.jsx, of which the choice reads five; OutputContainer.jsx's band), by
+    // their live names: no prop of the part's own
+    const sig = (code.match(/export default function DossierBar\(\{([^}]*)\}\) \{/) || [])[1];
+    expect(sig, 'the part\'s one signature').toBeTruthy();
+    expect(sig.split(',').map((x) => x.trim().replace(/ = .*$/, ''))).toEqual(['settlement', 'stressObj', 'hostTitle', 'readOnly', 'queueEdit',
+      'saveId', 'allowRename', 'onRenameSettlement', 'playerView', 'stage', 'onBack', 'narrativeEnabled', 'aiSettlement', 'aiLoading',
+      'aiRegenerating', 'storeShowNarrative', 'setShowNarrative']);
+    // its defaults are a visitor's face: read-only, no save, no rename, no narrative
+    expect(sig).toMatch(/hostTitle = null, readOnly = true, queueEdit = null, saveId = null,\s+allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,\s+aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null/);
     expect(code.match(/function /g), 'one function: the part').toHaveLength(1);
     // anchored: its imports are read whole; none is a store, a hook or a record of its own
     expect([...code.matchAll(/^import [^\n]*$/gm)].map((m) => m[0])).toEqual([
@@ -186,17 +310,35 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
       "import { displayLabel } from '../../domain/display/humanizeEngineTokens.js';",
       "import { TIER_LABELS } from '../new/design';",
       "import { threatDisplay, isCalmThreat } from '../map/settlementThreat.js';",
-      "import { ClerksWord } from './Devices.jsx';",
+      "import { EVENTS } from '../../lib/analytics.js';",
+      "import { t, tx } from '../../copy/index.js';",
+      "import EditableInline from '../primitives/EditableInline.jsx';",
+      "import { ClerksWord, Verb } from './Devices.jsx';",
       "import '../../styles/organicDevices.css';",
       "import './dossierBar.css';",
     ]);
     expect(code).not.toMatch(/\buse[A-Z]\w*\(|useStore|store\//);
   });
-  test('(2) THE AUDIENCE: the live row\'s one audience read is the name as a control; on a visitor\'s face it is false, and the part has no road to one', async () => {
+  test('(2) THE AUDIENCE, by the live expressions over the same props, character for character, never by a prop of the part\'s own', async () => {
     const live = read('src/components/dossier/DossierHeaderRow.jsx');
-    // the live expression, as it stands; a change to it is a change of audience this guard must be read again for
-    expect(live).toContain("const nameEditable = (!readOnly && queueEdit) || (allowRename && typeof onRenameSettlement === 'function');");
-    expect(code).not.toMatch(/readOnly|queueEdit|allowRename|onRename|saveId|EditableInline|narrative/i);
+    // each live expression as it stands; a change to one is a change of audience this guard must be read again for
+    const NAME_EDITABLE = "const nameEditable = (!readOnly && queueEdit) || (allowRename && typeof onRenameSettlement === 'function');";
+    expect(live).toContain(NAME_EDITABLE);
+    expect(code, 'the rename, by the live row\'s own expression').toContain(NAME_EDITABLE);
+    const commit = (src) => (src.match(/const commitRename = \(newName\) => \{[\s\S]*?\n {2}\};/) || [''])[0];
+    expect(commit(live).length).toBeGreaterThan(0);
+    expect(commit(code), 'the commit, as the live row commits').toBe(commit(live));
+    const PUBLIC = 'const publicDossier = readOnly && !saveId;';
+    expect(OC).toContain(PUBLIC);
+    expect(OC).toContain('{!playerView && !hideHeader && !publicDossier && (');
+    expect(code).toContain(PUBLIC);
+    expect(code, 'the way back and the steps, by the band\'s gate (hideHeader is the host\'s: it mounts no bar)').toContain('const band = !playerView && !publicDossier;');
+    for (const s of ['if (!narrativeEnabled) return null;', 'if (!aiSettlement && !aiLoading) {', 'if (aiLoading && !aiRegenerating) {', 'const regenerating = aiLoading && aiRegenerating;', 'disabled={regenerating}']) expect(NB).toContain(s);
+    expect(code, 'the choice where the live toggle stands').toContain('const choice = narrativeEnabled && !(!aiSettlement && !aiLoading) && !(aiLoading && !aiRegenerating);');
+    expect(code).toContain('const regenerating = aiLoading && aiRegenerating;');
+    // the words a screen reader hears of the rename and the steps are the live parts', read against them by arm (5)
+    expect(WAY_BACK).toBe('\u2039 Library');
+    expect(TOGGLE_WORDS).toEqual(['View Raw Simulation', 'View Narrative']);
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
   });
@@ -214,6 +356,9 @@ describe('THE BAR, LIVE: (3)(4) the words, the figures, every attribute and the 
     expect([...seen.states]).toEqual(VISITOR_STATES); // every visitor's state of the table was run
     expect(seen.hidden, 'faces whose host prints the town\'s name: the bar prints none').toBeGreaterThan(0);
     expect(seen.printed, 'the campaign\'s face, whose host prints no title: the bar prints the name').toBeGreaterThan(0);
+    const owner = (await pagesOf(towns[town], { vi, states: [FACE_STATES[0].name] }));
+    expect(owner.map((p) => p.players)).toEqual([false]);
+    expect(await ownerFaults(owner[0].record), 'the owner\'s page').toEqual([]);
   }, 600000);
 });
 
@@ -261,15 +406,119 @@ describe('THE BAR, LIVE: (5) the hand-built cases, each through every visitor\'s
   }, 900000);
 });
 
-describe('THE BAR, LIVE: (4) THE CORPUS, sixty births, every visitor\'s state', () => {
+describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do not hold, and its verbs (unit C2)', () => {
+  let city;
+  beforeAll(async () => { await loadGenerationLawPayloads(); city = born('city', 'look-city'); }, 600000);
+  const NARR = { aiSettlement: { narrated: true } };
+  const KINDS = [
+    ['at rest, saved', {}],
+    ...['draft', 'canon', 'simulated', 'shared'].map((s) => [`the step "${s}"`, { stage: s }]),
+    ['a stage no table names', { stage: 'unheard' }],
+    ['narrated, showing the raw', { narr: { ...NARR, showing: false } }],
+    ['narrated, showing the narrative', { narr: { ...NARR, showing: true } }],
+    ['a regeneration in flight', { narr: { ...NARR, showing: true, aiLoading: true, aiRegenerating: true, displayProgress: 'Regenerating 40%' } }],
+    ['a first narration in flight', { narr: { aiLoading: true, displayProgress: 'Weaving 20%' } }],
+    ['edit mode, narrated', { editMode: true, narr: { ...NARR, showing: false } }],
+    ['edit mode, not narrated', { editMode: true }],
+    ['a players\' page handed a save (no host hands it today: the band\'s gate, held as an expression)', { playerView: true }],
+  ];
+  test('every kind of the owner\'s face against the live head: no fault outside the pending list', async () => {
+    for (const [what, o] of KINDS) expect(await ownerFaults(city, o), what).toEqual([]);
+  }, 600000);
+  const part = async (o) => { const P = await loadPart(); const f = ownerFace(o); return { f, c: (await mount(ownerPart(P, city, f))).container }; };
+  const verb = (c, words) => [...c.querySelectorAll('button')].find((b) => b.textContent === words);
+  test('EACH VERB ACTS: the way back calls the host\'s navigation; each word of the choice shows its view; a commit of the name renames', async () => {
+    const { f, c } = await part({ narr: { ...NARR, showing: false } });
+    fireEvent.click(verb(c, WAY_BACK));
+    expect(f.onBack).toHaveBeenCalledTimes(1);
+    fireEvent.click(verb(c, CHOICE_WORDS[0]));
+    expect(f.onShow.mock.calls).toEqual([[true]]);
+    fireEvent.click(verb(c, CHOICE_WORDS[1]));
+    expect(f.onShow.mock.calls).toEqual([[true], [false]]);
+    const group = c.querySelector('.lk-db__choice');
+    expect([group.getAttribute('role'), group.getAttribute('aria-label')]).toEqual(['group', CHOICE_WORDS[1]]); // named by the view shown
+    expect([verb(c, CHOICE_WORDS[0]).getAttribute('aria-pressed'), verb(c, CHOICE_WORDS[1]).getAttribute('aria-pressed')]).toEqual(['false', 'true']);
+    expect([f.onRename, f.onPaid].map((s) => s.mock.calls.length)).toEqual([0, 0]);
+    cleanup();
+  }, 600000);
+  test('A RENAME IN FLIGHT: the field the live bar opens, the same; its commit hands the same name to the same callback', async () => {
+    const run = async (el, spy) => {
+      const c = (await mount(el)).container;
+      fireEvent.click(c.querySelector('[aria-label="Edit settlement name"]'));
+      const input = c.querySelector('input');
+      const open = input && [input.getAttribute('type'), input.getAttribute('aria-label'), input.value];
+      fireEvent.change(input, { target: { value: 'Newbridge' } });
+      fireEvent.keyDown(input, { key: 'Enter' });
+      const out = { open, calls: spy.mock.calls, inputs: c.querySelectorAll('input').length };
+      cleanup();
+      return out;
+    };
+    const lf = ownerFace(); const pf = ownerFace();
+    const live = await run(<LiveOwner settlement={city} o={lf} />, lf.onRename);
+    const P = await loadPart();
+    const mine = await run(ownerPart(P, city, pf), pf.onRename);
+    expect(live.open).toEqual(['text', 'Edit settlement name', city.name]);
+    expect(mine).toEqual(live);
+    expect(mine.calls).toEqual([['Newbridge']]);
+  }, 600000);
+  test('NO STEP ACTS: the five steps offer no control, and a press on each calls nothing; the current step is announced as the live spine announces it', async () => {
+    for (const stage of ['draft', 'saved', 'canon', 'simulated', 'shared']) {
+      const { f, c } = await part({ stage });
+      const steps = c.querySelector('ol');
+      expect(controlsOf(steps), stage).toEqual([]);
+      for (const li of steps.querySelectorAll('li, li *')) fireEvent.click(li);
+      expect([f.onBack, f.onShow, f.onRename, f.onPaid].map((s) => s.mock.calls.length), stage).toEqual([0, 0, 0, 0]);
+      cleanup();
+      const spine = (await mount(<LifecycleSpine stage={stage} />)).container.querySelector('ol');
+      const { c: c2 } = await part({ stage });
+      const mine = c2.querySelector('ol');
+      // what is said of each step: its name, its hint, the current one, the number hidden from a screen reader (the live
+      // spine's drawn joins between steps say nothing and are not drawn: a drawing, not a word)
+      const said = (ol) => [ol.getAttribute('aria-label'), ...[...ol.querySelectorAll('[aria-current], [title], [aria-hidden]')].filter((e) => e.textContent.trim())
+        .map((e) => [e.getAttribute('aria-current'), e.getAttribute('title'), e.getAttribute('aria-hidden'), e.textContent])];
+      expect(said(mine), stage).toEqual(said(spine));
+      cleanup();
+    }
+  }, 600000);
+  test('THE CHOICE IS INERT WHILE A REGENERATION RUNS, as the live toggle is', async () => {
+    const { f, c } = await part({ narr: { ...NARR, showing: true, aiLoading: true, aiRegenerating: true } });
+    for (const w of CHOICE_WORDS) { const b = verb(c, w); expect(b.disabled, w).toBe(true); fireEvent.click(b); }
+    expect(f.onShow).not.toHaveBeenCalled();
+    cleanup();
+    const lf = ownerFace({ narr: { ...NARR, showing: true, aiLoading: true, aiRegenerating: true } });
+    const live = (await mount(<LiveOwner settlement={city} o={lf} />)).container;
+    expect(verb(live, TOGGLE_WORDS[0]).disabled).toBe(true);
+    cleanup();
+  }, 600000);
+  test('THE NAME AT REST stands as a visitor\'s bar draws it: the same characters in the same type, nothing beside it', async () => {
+    const P = await loadPart();
+    const { c } = await part({});
+    const mine = c.querySelector('.lk-db__name');
+    const visitor = (await mount(<P settlement={city} stressObj={stressOf(city)} hostTitle={null} />)).container.querySelector('.lk-db__name');
+    const shown = (el) => { const x = el.cloneNode(true); x.querySelectorAll('[aria-hidden="true"], style').forEach((e) => e.remove()); return x.textContent; };
+    expect(shown(mine)).toBe(visitor.textContent);
+    expect(mine.className).toBe(visitor.className); // the same rule draws both
+    const trigger = mine.querySelector('[role="button"]');
+    expect(trigger.getAttribute('aria-label')).toBe('Edit settlement name');
+    // the type is the name's own: the primitive's trigger declares none of its own
+    expect(trigger.getAttribute('style')).not.toMatch(/font|color|line-height|letter-spacing|text-transform|text-decoration/);
+    // the primitive's one mark is its own and drawn only on hover and focus: at rest it is not seen (named for the chair)
+    const marks = [...mine.querySelectorAll('[aria-hidden="true"]')];
+    expect(marks.map((m) => [m.className, m.style.opacity])).toEqual([['editable-pencil', '0']]);
+    cleanup();
+  }, 600000);
+});
+
+describe('THE BAR, LIVE: (4) THE CORPUS, sixty births, every visitor\'s state and the owner\'s page', () => {
   test.each(CORPUS_SIZES)('ten %s births: no fault outside the pending list', async (size) => {
     await loadGenerationLawPayloads();
     const all = [];
     const t0 = Date.now();
     for (let i = 0; i < CORPUS_PER_SIZE; i++) {
       const seed = `f2-ledger-${size}-${i}`;
-      const { faults } = await tableFaults(born(size, seed));
-      all.push(...faults.map((f) => `${seed}: ${f}`));
+      const T = born(size, seed);
+      const { faults } = await tableFaults(T);
+      all.push(...faults.map((f) => `${seed}: ${f}`), ...(await ownerFaults(T)).map((f) => `${seed}: the owner's page: ${f}`));
     }
     console.log(`BAR CORPUS ${size}: ${CORPUS_PER_SIZE} births in ${Math.round((Date.now() - t0) / 1000)} s`);
     expect(all).toEqual([]);
@@ -281,7 +530,7 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
     expect(rules.length).toBeGreaterThan(0);
     const selectors = [...rules.matchAll(/(^|\})\s*([^{}@]+?)\s*\{/g)].map((m) => m[2].trim()).filter((s) => !/^(from|to|\d)/.test(s));
     expect(selectors.length).toBeGreaterThan(0);
-    for (const s of selectors) for (const one of s.split(',')) expect(one.trim(), s).toMatch(/^\.lk-db(__[a-z]+)?( |$)/);
+    for (const s of selectors) for (const one of s.split(',')) expect(one.trim(), s).toMatch(/^\.lk-db(__[a-z]+(--[a-z]+)?)?( |$)/);
     const look = read('src/components/organic/samples/look/look.css');
     const tone = (src, name) => (src.match(new RegExp(`${name}: (#[0-9A-Fa-f]{3,8});`)) || [])[1];
     for (const [mine, theirs] of [['--lk-db-ground', '--lk-bar-ground'], ['--lk-db-ink', '--lk-bar-ink'], ['--lk-db-gold', '--lk-bar-gold'], ['--lk-db-quiet', '--lk-bar-quiet']]) {

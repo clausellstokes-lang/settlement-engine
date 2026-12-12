@@ -41,6 +41,15 @@ out of every earlier plant's run for its time.
 | G2, every head's name carried in an attribute of the list (a withheld head's words on a players' page) | 3: the city's table arm, the corpus's town and metropolis arms; on births of the two-state arm too (`f2-ledger-metropolis-4`, `-6`: the players' at rest, each face) |
 No other arm moved; eslint on the file: clean.
 
+## UNIT C2, THE BAR'S OWNER'S FACE (IN HAND; the guard's new arms pushed alone and RED at 01:52 UTC)
+THE GUARD'S NEW ARMS, RED FIRST (`tests/ui/dossierBarLive.test.jsx`, the part unchanged): 16 of 23 red, 7 green (196.96 s,
+01:49 to 01:53 UTC). Red: (1) the signature (the live props by their live names); (2) the audience by the live expressions,
+character for character; both fixture towns' arms and all six corpus arms (the owner's page joins each: "the way back: live
+["‹ Library"], part []"); the owner's hand-built kinds; each verb acts; a rename in flight; no step acts and the current step
+announced as the live spine announces it; the choice inert while a regeneration runs; the name at rest as a visitor's bar
+draws it. Green and unmoved: the visitor's hand-built cases (4), the sheet, MOUNTED BY NOTHING, (9). The part's owner's face,
+its plants and this section whole follow.
+
 ## FOR THE OWNER (old beside new, in a person's words)
 | Where | Old | New |
 |---|---|---|
