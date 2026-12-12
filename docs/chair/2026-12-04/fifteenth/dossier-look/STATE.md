@@ -111,6 +111,21 @@ FOR THE OWNER, the two players' pages, by label: "Income Sources" with its table
 Sources: shares of the income listed" with each share as "N%"; the shares' figures; on the city the sentence under them
 reads anew; the city's one line of a supply line's state now "On a substitute".
 
+## AFTER THE CLOSE: THE CHAIR'S ACCEPTANCE OF W2 (its message of 08:24 UTC, read 08:43 UTC)
+W2 read whole and ACCEPTED. (1) THE COMPENDIUM'S READING OF "Trade dependent", as the chair worded it, in a commit of its own
+(`21d721956f7bbefd5e663c9f629d126e731360ac`, 08:43 UTC): old "The chain runs on a good that is brought in. A closed road, a
+siege or a blockade would stop it."; new "... would impair it."; the generated file made again by its own command; the arm's
+line with it, word for word. The arms 10 of 10 and the 22 test files that name the generated file green but
+`observedShapeReaders.walker` (its four reds of the base, its drift list still 5). (2) THE SIGNING LIST AMENDED by the tool's
+own output, in a commit with STATE alone: the cause "the owner's word (W2, e7bfded5b6)" in the causes' table, 124 cells (58
+changed, 66 new); the 58 listed rows that read another figure replaced by their lines as the test prints them today, each moved
+out of its group into a group of its first causes "+ THE OWNER'S WORD" (the five groups they emptied stand at "(0 cells)");
+the 66 under "THE OWNER'S WORD" alone; each new sha taken by the guard's own door (`DOSSIER_WORDS_RECORD=1`) in a scratch
+worktree outside the tree at `21d721956f`, never committed. The red set has not moved since W2 (S, the minting and the
+reading's commit move no row). The two stored records stay red and unedited. THE TOOL'S LAST LINES (08:50 UTC): "RED 268
+rows; LIST 268 rows." "EQUAL". (3) THE DRIFT LIST of `observedShapeReaders.walker` (red at the base): W2's one addition, the
+generated Compendium file (4 inputs, 5); a freshness pin of the release line, never taken again by a lane.
+
 ## FOR THE OWNER (W2; what a person reads)
 | Surface | Printed | Prints now |
 |---|---|---|
@@ -177,7 +192,7 @@ seating; after W2 NOT EQUAL by the word alone (above), for the chair's signing. 
 caller untouched; nothing under `supabase/` edited. (iv) Every arm has a plant that reds it. (v) No new stored setting.
 
 ## CLOSE (written 08:40 UTC 2026-12-12): `LOOK LEDGER 7 BUILT be633bcea5` (step 1, W2, S and the minting; K5, K6, unit L and "Also earned" NOT STARTED)
-Closed at my line (300,000 by my own estimate, at about 290,000) after the minting, because K5 cannot be measured, built and
+Closed at my line (300,000 by my own estimate, at about 290,000) after the minting (the two small units the chair's acceptance ordered were done after it, above), because K5 cannot be measured, built and
 pushed whole inside what is left.
 OWED TO THE CHAIR'S SIGNING (sent 08:13 and 08:39 UTC): the four pages' words; the signing list (58 rows to 124, by the word
 alone); the drift list of `observedShapeReaders` (4 to 5); the test lines of W2; and, with the minting, the pages of S.
