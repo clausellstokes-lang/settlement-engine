@@ -1,71 +1,71 @@
-# G2b BATCH 2, CIVIC, PROPOSED (SUPPLY 2). Houses 69 (20 written, 49 by reference). Marks: R READ, J JUDGED, L LIKENESS judged. Rows: tools/g2b-batch2-civic-rows.mjs; abbreviations in tools/g2b-batch1-rows.mjs.
-catalogue id	family	wins	need 1	need 2	need 3	makes	does work of	shape	sentence	marks	doubt
-access_to_parish_church									worship is had at another settlement's church: nothing taken, nothing carried	m: R E-89 point 2 (d); CAT thorp "A walk of a few miles"	
-burial_ground	shares burial_grounds_and_charnel_house					worship			a ground of the dead: its work takes no carried supply	m: R CAT "A corner of the holding left out of the plough"	
-cemetery_network	shares burial_grounds_and_charnel_house					worship			a ground of the dead: its work takes no carried supply	m: R CAT "grounds beyond every gate"	
-graveyard	shares burial_grounds_and_charnel_house					worship			a ground of the dead: its work takes no carried supply	m: R CAT "Consecrated ground beside the house of worship"	
-parish_burial_grounds	shares burial_grounds_and_charnel_house					worship			a ground of the dead: its work takes no carried supply	m: R CAT "Each congregation keeps its own burial ground"	
-cathedral_10_000_only			cut_stone | stone	candles | incense		worship				n1: R TDN "Stone" ("quarried stone for cathedral maintenance"); J dressed first // n2: J rites take candles // m: R CAT "Bishop's seat"	
-great_cathedral	shares cathedral_10_000_only		cut_stone | stone	candles | incense		worship				n1: R TDN "Stone"; FGD religious consumer // m: R CAT "Seat of the highest regional religious authority"	
-druid_circle						worship			the land is its temple: it takes no carried supply	m: R CAT "A circle of druids tied to the land"	
-elder_grove_council						governance, worship			a council of druids: it takes no carried supply	m: R CAT "govern their circle's relationship with the settlement"	
-foundling_home	shares almshouse		bread | grain			worship				n1: J the children are fed // m: R CAT "providing basic care"; LINE parish out Poor relief	
-major_hospital			herbs	linen | cloth		healing				n1: R TDN "Medicinal herbs + supplies" // n2: R TDN "+ supplies"; J bandages of linen // m: R LINE hospital out Medical treatment, Surgery	
-hospital_network	shares major_hospital		herbs	linen | cloth		healing				n1: R TDN "Medicinal herbs + supplies" // m: R LINE hospital out Medical treatment	
-small_hospital			herbs			healing				n1: R TDN "Medicinal herbs" // m: R TDN svcs healing; LINE hospital	
-major_monasteries_5_10	shares multiple_monasteries		candles | incense	paper		worship, books, healing				m: R CAT "scholarly, contemplative, and charitable functions"	
-monastery_or_friary	shares multiple_monasteries		candles | incense	paper		worship, books, healing				n1: R FGD religious consumer // m: R CAT "Religious community. May operate hospital/school"	
-parish_church	shares parish_churches_10_30		candles | incense			worship				n1: R FGD religious consumer "parish church" // m: R LINE parish out Religious services	
-parish_churches_2_5	shares parish_churches_10_30		candles | incense			worship				n1: R FGD religious consumer // m: R CAT "Several houses of worship"	
-parish_churches_50_100	shares parish_churches_10_30		candles | incense			worship				n1: R FGD religious consumer // m: R CAT "Scores of parishes"	
-priest_resident	shares parish_churches_10_30		candles | incense			worship				n1: J sacraments take candles // m: R CAT "Performs sacraments"	a priest with no church named: the parish row serves
-wayside_shrine						worship			a prayer marker: it takes no carried supply	m: R CAT "Simple prayer marker"; LINE parish	
-advanced_water_infrastructure	shares aqueduct_or_water_system					fresh_water			a water row: it draws the place's water	m: R E-89 (water rows); CAT "aqueducts, cisterns"	
-multiple_water_sources	shares aqueduct_or_water_system					fresh_water			a water row: it draws the place's water	m: R E-89 (water rows); CAT "Wells and springs"	
-water_source	shares aqueduct_or_water_system					fresh_water			a water row: it draws the place's water	m: R E-89 (water rows); CAT "Well or spring"	
-courthouse	shares multiple_courthouses		paper			justice				n1: J records take paper // m: R CAT "Borough court"; LINE law_governance	
-multiple_court_buildings	shares multiple_courthouses		paper			justice				n1: J records take paper // m: R CAT "Specialized courts"; LINE law_governance	
-dwellings_15_100	shares housing_500_4000_households								a dwelling: no supply and nothing made (E-89)	m: R E-89 point 4 (dwellings)	
-dwellings_1_8	shares housing_500_4000_households								a dwelling: no supply and nothing made (E-89)	m: R E-89 point 4 (dwellings)	
-dwellings_5_25	shares housing_500_4000_households								a dwelling: no supply and nothing made (E-89)	m: R E-89 point 4 (dwellings)	
-housing_3500_households	shares housing_500_4000_households								a dwelling: no supply and nothing made (E-89)	m: R E-89 point 4 (dwellings)	
-housing_75_650_households	shares housing_500_4000_households								a dwelling: no supply and nothing made (E-89)	m: R E-89 point 4 (dwellings)	
-great_library			paper | books	rare_texts | recovered_artefacts		teaching, information				n1: R TDN "Paper + knowledge sources" (managed_forest) // n2: R TDN (ancient_ruins) // m: R CAT "Largest repository of knowledge"; J research and records	today it makes the books it needs: not taken
-large_prison			bread | grain			justice				n1: J prisoners are fed // m: R CAT "Debtors, criminals, political prisoners"	
-massive_prison	shares large_prison		bread | grain			justice				n1: J prisoners are fed // m: R CAT "State prison complex"	
-small_prison_stocks						justice			cells and stocks: it takes no carried supply	m: R CAT "Holding cells and public punishment"	
-palace_government_complex	shares city_hall		paper			governance, justice				n1: J ministries take paper // m: R CAT "palace, ministries, audience halls"	
-town_hall	shares city_hall		paper			governance, justice				n1: J records take paper // m: R CAT "Meeting place and administrative center"; LINE law_governance	
-city_administration			paper			governance				n1: R CAT "officials, clerks, and ward officers"; J clerks take paper // m: R CAT "carries out the city's business"	
-mayor_and_council						governance			rule by council or custom: it takes no carried supply	m: R CAT "Elected or appointed town leadership"	
-city_state_government	shares mayor_and_council					governance			rule by council or custom: it takes no carried supply	m: R CAT "governs itself and its surrounding territory"	
-democratic_assembly	shares mayor_and_council					governance			rule by council or custom: it takes no carried supply	m: R CAT "A citizen assembly holds formal authority"	
-guild_governance	shares guild_consortium					governance			a body of guild masters: rule takes no carried supply	m: R CAT "Guilds control town politics"	
-head_of_household_consensus	shares mayor_and_council					governance			rule by council or custom: it takes no carried supply	m: R CAT "All family heads hold equal voice"	
-household_elder	shares mayor_and_council					governance			rule by council or custom: it takes no carried supply	m: R CAT "One household head acts as de facto voice"	
-informal_elder_consensus	shares mayor_and_council					governance			rule by council or custom: it takes no carried supply	m: R CAT "guides communal decisions by consensus"	
-lord_s_appointee	shares mayor_and_council					governance			rule by council or custom: it takes no carried supply	m: R CAT "A lord's appointed official governs"	
-lord_s_reeve	shares mayor_and_council					governance			rule by council or custom: it takes no carried supply	m: R CAT "A steward appointed by a distant lord"	
-lord_s_steward	shares mayor_and_council					governance			rule by council or custom: it takes no carried supply	m: R CAT "manages the hamlet's lands, collects rents"	
-merchant_oligarchy	shares mayor_and_council					governance			rule by council or custom: it takes no carried supply	m: R CAT "Wealthy merchant families hold exclusive civic power"	
-noble_governor	shares mayor_and_council					governance			rule by council or custom: it takes no carried supply	m: R CAT "A royal or ducal appointee governs"	
-royal_seat	shares city_hall		paper			governance, justice				n1: J a court of ministers takes paper // m: R CAT "The crown's own seat of government"	
-town_council	shares mayor_and_council					governance			rule by council or custom: it takes no carried supply	m: R CAT "A council of prominent citizens"	
-village_elder	shares mayor_and_council					governance			rule by council or custom: it takes no carried supply	m: R CAT "guides village decisions on the strength of standing"	
-village_headman	shares mayor_and_council					governance			rule by council or custom: it takes no carried supply	m: R CAT "A single respected figure acts as de facto authority"	
-village_reeve	shares mayor_and_council					governance			rule by council or custom: it takes no carried supply	m: R CAT "Organises labour obligations, mediates disputes"	
-barracks	shares garrison		grain | bread | meat	arms | bar_iron	charcoal | coal	defence				n1: R TDN "Iron + grain + fuel"; FGD military consumer // m: R LINE defense_security.garrison out Defence services	
-multiple_garrisons	shares garrison		grain | bread | meat	arms | bar_iron	charcoal | coal	defence				n1: R TDN "Iron + grain + fuel" // m: R CAT "Garrison forces distributed across quarters"	
-citizen_militia			arms | bar_iron			defence				n1: R TDN "Iron" ("iron for weapons and basic armour"); FGD military consumer; J arms first // m: R TDN svcs settlement defence	
-town_watch	shares citizen_militia		arms | bar_iron			defence				n1: R TDN "Iron"; FGD military consumer // m: R TDN svcs law enforcement, patrol; LINE garrison	
-household_levy						defence			householders muster with their own bows and tools: no supply	m: R CAT "musters with hunting bows, spears, and farm tools"	
-village_watch	shares household_levy					defence			householders muster with their own bows and tools: no supply	m: R CAT "Householders who take turns walking the lanes"	
-free_company_hall			arms | bar_iron	grain | bread | meat		defence				n1: R TDN "Iron + grain"; FGD military consumer // n2: R TDN "Iron + grain" // m: R LINE mercenary out Mercenary hire, Armed escort	
-mercenary_quarter	shares free_company_hall		arms | bar_iron	grain | bread | meat		defence				n1: R TDN "Iron + grain"; FGD military consumer // m: R LINE mercenary out Mercenary hire	
-gates_if_walled						defence			gatekeepers at the walls' gates: no supply of their own	m: R CAT "Controlled entry points with gatekeepers"	the walls' need carries the stone
-massive_walls_and_fortifications			cut_stone | stone	bar_iron		defence				n1: R TDN "Stone + iron"; J dressed first // n2: R TDN "Stone + iron" // m: R CAT "Layered wall systems"	
-palisade			timber			defence				n1: R CAT "Sharpened stakes" // m: R CAT "enough to deter casual raiders"	the fortification line gives it stone: not taken
-palisade_or_earthworks	shares palisade		timber			defence				n1: R CAT "wooden palisade" // m: R CAT "Basic wooden palisade or earthwork berm"	
-town_walls	shares city_walls_and_gates		cut_stone | stone			defence				n1: R TDN "Stone"; LINE fortification // m: R TDN svcs settlement defence, gate control	
-veteran_s_lodge			ale | beer | wine			hospitality, defence				n1: R CAT "A drinking hall" // m: R CAT "drinking hall ... Informal security"	
-warden_s_lodge						defence			rangers live off the wild they watch: no carried supply	m: R CAT "A ranger station. They monitor the surrounding wilderness"	or wins the hunting grounds (the hunting line names it)
+# G2b BATCH 2, CIVIC, AS RULED (SUPPLY 2; the chair's ruling applied at the end of the rows file). Houses 69 (20 written, 49 by reference). Marks: R READ, J JUDGED, L LIKENESS judged. Rows: tools/g2b-batch2-civic-rows.mjs; abbreviations in tools/g2b-batch1-rows.mjs.
+catalogue id	family	wins	need 1	need 2	need 3	uses	makes	does work of	shape	sentence	marks	doubt
+access_to_parish_church										worship is had at another settlement's church: nothing taken, nothing carried	m: R E-89 point 2 (d); CAT thorp "A walk of a few miles"	
+burial_ground	shares burial_grounds_and_charnel_house						worship			a ground of the dead: its work takes no carried supply	m: R CAT "A corner of the holding left out of the plough"	
+cemetery_network	shares burial_grounds_and_charnel_house						worship			a ground of the dead: its work takes no carried supply	m: R CAT "grounds beyond every gate"	
+graveyard	shares burial_grounds_and_charnel_house						worship			a ground of the dead: its work takes no carried supply	m: R CAT "Consecrated ground beside the house of worship"	
+parish_burial_grounds	shares burial_grounds_and_charnel_house						worship			a ground of the dead: its work takes no carried supply	m: R CAT "Each congregation keeps its own burial ground"	
+cathedral_10_000_only			cut_stone | stone			candles | incense	worship				n1: R TDN "Stone" ("quarried stone for cathedral maintenance"); J dressed first // n2: J rites take candles // m: R CAT "Bishop's seat"	changed by the ruling
+great_cathedral	shares cathedral_10_000_only		cut_stone | stone			candles | incense	worship				n1: R TDN "Stone"; FGD religious consumer // m: R CAT "Seat of the highest regional religious authority"	
+druid_circle							worship			the land is its temple: it takes no carried supply	m: R CAT "A circle of druids tied to the land"	
+elder_grove_council							governance, worship			a council of druids: it takes no carried supply	m: R CAT "govern their circle's relationship with the settlement"	
+foundling_home	shares almshouse		grain | bread				worship				n1: J the children are fed // m: R CAT "providing basic care"; LINE parish out Poor relief	
+major_hospital			herbs	linen | cloth			healing				n1: R TDN "Medicinal herbs + supplies" // n2: R TDN "+ supplies"; J bandages of linen // m: R LINE hospital out Medical treatment, Surgery	
+hospital_network	shares major_hospital		herbs	linen | cloth			healing				n1: R TDN "Medicinal herbs + supplies" // m: R LINE hospital out Medical treatment	
+small_hospital			herbs				healing				n1: R TDN "Medicinal herbs" // m: R TDN svcs healing; LINE hospital	
+major_monasteries_5_10	shares multiple_monasteries					candles | incense ; paper	worship, books, healing			a house of prayer: its work depends on no supply	m: R CAT "scholarly, contemplative, and charitable functions"	
+monastery_or_friary	shares multiple_monasteries					candles | incense ; paper	worship, books, healing			a house of prayer: its work depends on no supply	n1: R FGD religious consumer // m: R CAT "Religious community. May operate hospital/school"	
+parish_church	shares parish_churches_10_30					candles | incense	worship			a house of prayer: its work depends on no supply	n1: R FGD religious consumer "parish church" // m: R LINE parish out Religious services	
+parish_churches_2_5	shares parish_churches_10_30					candles | incense	worship			a house of prayer: its work depends on no supply	n1: R FGD religious consumer // m: R CAT "Several houses of worship"	
+parish_churches_50_100	shares parish_churches_10_30					candles | incense	worship			a house of prayer: its work depends on no supply	n1: R FGD religious consumer // m: R CAT "Scores of parishes"	
+priest_resident	shares parish_churches_10_30					candles | incense	worship			a house of prayer: its work depends on no supply	n1: J sacraments take candles // m: R CAT "Performs sacraments"	a priest with no church named: the parish row serves
+wayside_shrine							worship			a prayer marker: it takes no carried supply	m: R CAT "Simple prayer marker"; LINE parish	
+advanced_water_infrastructure	shares aqueduct_or_water_system						fresh_water			a water row: it draws the place's water	m: R E-89 (water rows); CAT "aqueducts, cisterns"	
+multiple_water_sources	shares aqueduct_or_water_system						fresh_water			a water row: it draws the place's water	m: R E-89 (water rows); CAT "Wells and springs"	
+water_source	shares aqueduct_or_water_system						fresh_water			a water row: it draws the place's water	m: R E-89 (water rows); CAT "Well or spring"	
+courthouse	shares multiple_courthouses					paper	justice			courts: their work depends on no supply	n1: J records take paper // m: R CAT "Borough court"; LINE law_governance	
+multiple_court_buildings	shares multiple_courthouses					paper	justice			courts: their work depends on no supply	n1: J records take paper // m: R CAT "Specialized courts"; LINE law_governance	
+dwellings_15_100	shares housing_500_4000_households									a dwelling: no supply and nothing made (E-89)	m: R E-89 point 4 (dwellings)	
+dwellings_1_8	shares housing_500_4000_households									a dwelling: no supply and nothing made (E-89)	m: R E-89 point 4 (dwellings)	
+dwellings_5_25	shares housing_500_4000_households									a dwelling: no supply and nothing made (E-89)	m: R E-89 point 4 (dwellings)	
+housing_3500_households	shares housing_500_4000_households									a dwelling: no supply and nothing made (E-89)	m: R E-89 point 4 (dwellings)	
+housing_75_650_households	shares housing_500_4000_households									a dwelling: no supply and nothing made (E-89)	m: R E-89 point 4 (dwellings)	
+great_library			paper | books	rare_texts | recovered_artefacts			teaching, information				n1: R TDN "Paper + knowledge sources" (managed_forest) // n2: R TDN (ancient_ruins) // m: R CAT "Largest repository of knowledge"; J research and records	today it makes the books it needs: not taken
+large_prison						grain | bread	justice			a prison: its work depends on no supply	n1: J prisoners are fed // m: R CAT "Debtors, criminals, political prisoners"	changed by the ruling
+massive_prison	shares large_prison					grain | bread	justice			a prison: its work depends on no supply	n1: J prisoners are fed // m: R CAT "State prison complex"	
+small_prison_stocks							justice			cells and stocks: it takes no carried supply	m: R CAT "Holding cells and public punishment"	
+palace_government_complex	shares city_hall					paper	governance, justice			rule and record: its work depends on no supply	n1: J ministries take paper // m: R CAT "palace, ministries, audience halls"	
+town_hall	shares city_hall					paper	governance, justice			rule and record: its work depends on no supply	n1: J records take paper // m: R CAT "Meeting place and administrative center"; LINE law_governance	
+city_administration						paper	governance			clerks and officers: their work depends on no supply	n1: R CAT "officials, clerks, and ward officers"; J clerks take paper // m: R CAT "carries out the city's business"	changed by the ruling
+mayor_and_council							governance			rule by council or custom: it takes no carried supply	m: R CAT "Elected or appointed town leadership"	
+city_state_government	shares mayor_and_council						governance			rule by council or custom: it takes no carried supply	m: R CAT "governs itself and its surrounding territory"	
+democratic_assembly	shares mayor_and_council						governance			rule by council or custom: it takes no carried supply	m: R CAT "A citizen assembly holds formal authority"	
+guild_governance	shares guild_consortium						governance			a body of guild masters: rule takes no carried supply	m: R CAT "Guilds control town politics"	
+head_of_household_consensus	shares mayor_and_council						governance			rule by council or custom: it takes no carried supply	m: R CAT "All family heads hold equal voice"	
+household_elder	shares mayor_and_council						governance			rule by council or custom: it takes no carried supply	m: R CAT "One household head acts as de facto voice"	
+informal_elder_consensus	shares mayor_and_council						governance			rule by council or custom: it takes no carried supply	m: R CAT "guides communal decisions by consensus"	
+lord_s_appointee	shares mayor_and_council						governance			rule by council or custom: it takes no carried supply	m: R CAT "A lord's appointed official governs"	
+lord_s_reeve	shares mayor_and_council						governance			rule by council or custom: it takes no carried supply	m: R CAT "A steward appointed by a distant lord"	
+lord_s_steward	shares mayor_and_council						governance			rule by council or custom: it takes no carried supply	m: R CAT "manages the hamlet's lands, collects rents"	
+merchant_oligarchy	shares mayor_and_council						governance			rule by council or custom: it takes no carried supply	m: R CAT "Wealthy merchant families hold exclusive civic power"	
+noble_governor	shares mayor_and_council						governance			rule by council or custom: it takes no carried supply	m: R CAT "A royal or ducal appointee governs"	
+royal_seat	shares city_hall					paper	governance, justice			rule and record: its work depends on no supply	n1: J a court of ministers takes paper // m: R CAT "The crown's own seat of government"	
+town_council	shares mayor_and_council						governance			rule by council or custom: it takes no carried supply	m: R CAT "A council of prominent citizens"	
+village_elder	shares mayor_and_council						governance			rule by council or custom: it takes no carried supply	m: R CAT "guides village decisions on the strength of standing"	
+village_headman	shares mayor_and_council						governance			rule by council or custom: it takes no carried supply	m: R CAT "A single respected figure acts as de facto authority"	
+village_reeve	shares mayor_and_council						governance			rule by council or custom: it takes no carried supply	m: R CAT "Organises labour obligations, mediates disputes"	
+barracks	shares garrison		grain | bread | meat	arms | bar_iron	charcoal | coal		defence				n1: R TDN "Iron + grain + fuel"; FGD military consumer // m: R LINE defense_security.garrison out Defence services	
+multiple_garrisons	shares garrison		grain | bread | meat	arms | bar_iron	charcoal | coal		defence				n1: R TDN "Iron + grain + fuel" // m: R CAT "Garrison forces distributed across quarters"	
+citizen_militia			arms | bar_iron				defence				n1: R TDN "Iron" ("iron for weapons and basic armour"); FGD military consumer; J arms first // m: R TDN svcs settlement defence	
+town_watch	shares citizen_militia		arms | bar_iron				defence				n1: R TDN "Iron"; FGD military consumer // m: R TDN svcs law enforcement, patrol; LINE garrison	
+household_levy							defence			householders muster with their own bows and tools: no supply	m: R CAT "musters with hunting bows, spears, and farm tools"	
+village_watch	shares household_levy						defence			householders muster with their own bows and tools: no supply	m: R CAT "Householders who take turns walking the lanes"	
+free_company_hall			arms | bar_iron	grain | bread | meat			defence				n1: R TDN "Iron + grain"; FGD military consumer // n2: R TDN "Iron + grain" // m: R LINE mercenary out Mercenary hire, Armed escort	
+mercenary_quarter	shares free_company_hall		arms | bar_iron	grain | bread | meat			defence				n1: R TDN "Iron + grain"; FGD military consumer // m: R LINE mercenary out Mercenary hire	
+gates_if_walled							defence			gatekeepers at the walls' gates: no supply of their own	m: R CAT "Controlled entry points with gatekeepers"	the walls' need carries the stone
+massive_walls_and_fortifications			cut_stone | stone	bar_iron			defence				n1: R TDN "Stone + iron"; J dressed first // n2: R TDN "Stone + iron" // m: R CAT "Layered wall systems"	
+palisade			timber				defence				n1: R CAT "Sharpened stakes" // m: R CAT "enough to deter casual raiders"	the fortification line gives it stone: not taken
+palisade_or_earthworks	shares palisade		timber				defence				n1: R CAT "wooden palisade" // m: R CAT "Basic wooden palisade or earthwork berm"	
+town_walls	shares city_walls_and_gates		cut_stone | stone				defence				n1: R TDN "Stone"; LINE fortification // m: R TDN svcs settlement defence, gate control	
+veteran_s_lodge			ale | beer | wine				hospitality, defence				n1: R CAT "A drinking hall" // m: R CAT "drinking hall ... Informal security"	
+warden_s_lodge							defence			rangers live off the wild they watch: no carried supply	m: R CAT "A ranger station. They monitor the surrounding wilderness"	or wins the hunting grounds (the hunting line names it)

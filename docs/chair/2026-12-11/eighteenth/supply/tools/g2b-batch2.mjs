@@ -7,7 +7,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { SUPPLY_GOODS } from '../../../../../../src/data/supplyGoods.js';
-import { SUPPLY_RECIPES_OWED, SUPPLY_GROUNDS } from '../../../../../../src/data/supplyRecipes.js';
+import { SUPPLY_RECIPES_OWED, SUPPLY_GROUNDS, SUPPLY_RECIPES } from '../../../../../../src/data/supplyRecipes.js';
 import { HOUSES as B1, CLASSES } from './g2b-batch1-rows.mjs';
 
 const [fam, idsFile] = process.argv.slice(2);
@@ -25,7 +25,7 @@ const good = (k, where) => { if (!SUPPLY_GOODS[k]) errs.push(`${where}: no good 
 const tally = { READ: 0, 'READ with a judged part': 0, JUDGED: 0, 'LIKENESS, judged': 0 }; let doubts = 0;
 const rows = [];
 for (const h of HOUSES) {
-  if (!SUPPLY_RECIPES_OWED.includes(h.id)) errs.push(`not owed: ${h.id}`);
+  if (!SUPPLY_RECIPES_OWED.includes(h.id) && !SUPPLY_RECIPES[h.id]) errs.push(`neither owed nor built: ${h.id}`);
   const r = h.share ? byId.get(h.share) : h;
   if (!r || r.share) errs.push(`${h.id}: share ${h.share} not a written row`);
   const wins = r?.wins || []; const needs = r?.needs || []; const makes = r?.makes || [];
@@ -33,21 +33,26 @@ for (const h of HOUSES) {
   if (needs.length + (wins.length ? 1 : 0) > 3) errs.push(`${h.id}: more than three needs`);
   needs.forEach((n, i) => n.forEach((k) => good(k, `${h.id} n${i + 1}`)));
   makes.forEach((k) => good(k, `${h.id} makes`));
-  for (const d of r?.dw || []) if (!SUPPLY_RECIPES_OWED.includes(d)) errs.push(`${h.id}: doesWorkOf ${d} unknown`);
-  if (((!needs.length && !wins.length) || !makes.length) && !r?.sentence) errs.push(`${h.id}: empty with no sentence`);
+  const uses = r?.uses || [];
+  if (uses.length > 3) errs.push(`${h.id}: more than three uses`);
+  uses.forEach((n, i) => n.forEach((k) => good(k, `${h.id} u${i + 1}`)));
+  for (const k of [...needs.flat(), ...uses.flat()]) if (makes.includes(k)) errs.push(`${h.id}: needs or uses what it makes: ${k}`);
+  if (makes.includes('crime') && makes.some((k) => ['raw', 'worked', 'finished'].includes(SUPPLY_GOODS[k]?.kind))) errs.push(`${h.id}: a house of crime makes a carried good`);
+  for (const d of r?.dw || []) if (!SUPPLY_RECIPES_OWED.includes(d) && !SUPPLY_RECIPES[d]) errs.push(`${h.id}: doesWorkOf ${d} unknown`);
+  if (((!needs.length && !wins.length) || (!makes.length && !wins.length)) && !r?.sentence) errs.push(`${h.id}: empty with no sentence`);
   for (const [fk, fv] of Object.entries(h.f || {})) {
     for (const part of String(fv).split(/;\s*(?=[RJL] )/)) { if (!'RJL'.includes(part.trim()[0])) errs.push(`${h.id}.${fk}: bad mark`); }
     const lead = String(fv).trim()[0]; tally[lead === 'L' ? 'LIKENESS, judged' : lead === 'J' ? 'JUDGED' : /; J /.test(fv) ? 'READ with a judged part' : 'READ']++;
   }
   if (h.doubt) doubts++;
   const fmt = (n) => n.join(' | ');
-  rows.push([h.id, h.share ? `shares ${h.share}` : '', wins.join(' | '), fmt(needs[0] || []), fmt(needs[1] || []), fmt(needs[2] || []), makes.join(', '), (r?.dw || []).join(', '), r?.trade ? 'house of trade' : '', r?.sentence || '',
-    ['w', 'n1', 'n2', 'n3', 'm', 'd'].filter((k) => h.f?.[k]).map((k) => `${k}: ${h.f[k]}`).join(' // '), h.doubt || ''].join('\t'));
+  rows.push([h.id, h.share ? `shares ${h.share}` : '', wins.join(' | '), fmt(needs[0] || []), fmt(needs[1] || []), fmt(needs[2] || []), uses.map(fmt).join(' ; '), makes.join(', '), (r?.dw || []).join(', '), r?.trade ? 'house of trade' : '', r?.sentence || '',
+    ['w', 'n1', 'n2', 'n3', 'm', 'd'].filter((k) => h.f?.[k]).map((k) => `${k}: ${h.f[k]}`).join(' // '), [h.ruled, h.doubt].filter(Boolean).join('; ')].join('\t'));
 }
-const head = ['catalogue id', 'family', 'wins', 'need 1', 'need 2', 'need 3', 'makes', 'does work of', 'shape', 'sentence', 'marks', 'doubt'];
+const head = ['catalogue id', 'family', 'wins', 'need 1', 'need 2', 'need 3', 'uses', 'makes', 'does work of', 'shape', 'sentence', 'marks', 'doubt'];
 const facts = Object.values(tally).reduce((a, b) => a + b, 0);
 writeFileSync(`docs/chair/2026-12-11/eighteenth/supply/data/G2b-batch2-${fam}.tsv`,
-  [`# G2b BATCH 2, ${fam.toUpperCase()}, PROPOSED (SUPPLY 2). Houses ${HOUSES.length} (${HOUSES.filter((h) => !h.share).length} written, ${HOUSES.filter((h) => h.share).length} by reference). Marks: R READ, J JUDGED, L LIKENESS judged. Rows: tools/g2b-batch2-${fam}-rows.mjs; abbreviations in tools/g2b-batch1-rows.mjs.`,
+  [`# G2b BATCH 2, ${fam.toUpperCase()}, AS RULED (SUPPLY 2; the chair's ruling applied at the end of the rows file). Houses ${HOUSES.length} (${HOUSES.filter((h) => !h.share).length} written, ${HOUSES.filter((h) => h.share).length} by reference). Marks: R READ, J JUDGED, L LIKENESS judged. Rows: tools/g2b-batch2-${fam}-rows.mjs; abbreviations in tools/g2b-batch1-rows.mjs.`,
     head.join('\t'), ...rows].join('\n') + '\n');
 console.log(JSON.stringify({ family: fam, houses: HOUSES.length, written: HOUSES.filter((h) => !h.share).length, facts, tally, doubts }));
 if (errs.length) { console.log(errs.join('\n')); process.exit(1); }

@@ -132,3 +132,23 @@ export const HOUSES = [
   { id: 'woodcutter_s_camp', wins: ['managed_forest', 'mountain_timber', 'shipbuilding_timber'], needs: [], makes: ['timber', 'firewood'],
     f: { w: 'R MAT timber; CAT hamlet "at the forest edge"', m: 'R CAT hamlet "cutting timber and charcoal wood"' }, doubt: '' },
 ].filter((h) => !h.skip);
+
+// ── THE CHAIR'S RULING OF BATCH 2 (its message to SUPPLY 2, queued 06:59:24 UTC on 2026-12-12), applied here so the
+// proposal above stays as proposed. Rule 3: a house that wins a ground makes what that ground gives here, by
+// derivation; its `makes` lists only what it adds.
+const WON = { makes: [] };
+const R = {
+  glassmakers: { needs: [['glass_sand', 'sand']], uses: [['charcoal', 'coal', 'firewood']] },
+  thatcher: { needs: [], uses: [['reeds']], sentence: 'a roofer: its work depends on no supply' },
+  barge_and_river_transport_company: { needs: [], uses: [['river_craft']], sentence: 'a fleet on the river: its work depends on no supply' },
+  chroniclers_exchange: { needs: [['trade_access']], uses: [['paper']] },
+  ale_house: { needs: [['ale', 'beer', 'malt', 'grain']], makes: ['hospitality'] },
+  mint: { makes: ['finance'] },
+  fisher_s_landing: { needs: [], uses: [['salt']], ...WON },
+  vintner: { needs: [], sentence: 'its own vines: no ground of today reads grapes (RC.grapes depends on "hillside vineyards")' },
+  mine: WON, hunter_s_lodge: WON, shepherd: WON, farmland: WON, common_grazing_land: WON, fishing_community: WON,
+  peat_cutter: WON, salt_works: WON, wildfowler: WON, woodcutter_s_camp: WON,
+};
+for (const h of HOUSES) if (R[h.id]) Object.assign(h, R[h.id], { ruled: 'changed by the ruling' });
+// The ground precious metal veins gives precious ore AND precious metals (READ: RD.t "Precious metals").
+export const GROUNDS_CHANGED = { precious_metals: ['precious_ore', 'precious_metals'] };

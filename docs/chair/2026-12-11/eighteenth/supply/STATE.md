@@ -153,7 +153,7 @@ almshouse. OTHER: become uses: airship docking; dragon; colosseum; gladiatorial 
 trafficking and kidnapping: no need, make crime alone, each with a sentence; the smuggling rows keep trade access and
 make crime alone. (5) Then the owed arm on `2f7b931fa4`, if the line holds it.
 
-## G2b BATCH 1: BUILT (this commit; its sha in STATE's next push and in the message to the chair)
+## G2b BATCH 1: BUILT, `14c22917c8eea85f794742296d04b892ec699df4` (pushed 07:24 UTC, sent to the chair at once)
 
 `src/data/supplyGoods.js`, `src/data/supplyRecipes.js` and their two tests, nothing else under `src` or `tests`.
 
@@ -180,6 +180,21 @@ by the node; (vi) the sample city's quarry ground gives the walls their stone, c
 adds cut stone; (vii) the sample city brings in timber alone, for the Sawmill, whose sawn timber serves the Carpenters
 and the Docks.
 
+## G2b BATCH 2: BUILT (this commit; its sha in the message to the chair): THE OWED LIST IS EMPTY
+
+`src/data/supplyRecipes.js` and its test, nothing else under `src` or `tests`. Every catalogue id now has a recipe.
+
+| Step | Result |
+|---|---|
+| The rows built | the three files of batch 2 with the chair's ruling of 06:59 UTC applied as one block at the end of each (29 rows changed: economy 18, civic 3, other 8), checked clean by `tools/g2b-batch2.mjs` (it now checks `uses`, own makes, and that no house of crime makes a carried good); pasted from `tools/g2b-emit.mjs <the 192 ids> "the chair's ruling of batch 2 (06:59 UTC on 2026-12-12)" data/G2b-batch1-ids.txt` |
+| The recipes | 90 written recipes for 192 ids (282 entries in all, with batch 1 and the glassblower); the owed list EMPTY, its ceiling 0; the precious metal veins give precious ore and precious metals; the vintner needs nothing, with its sentence (no ground of today reads grapes: RC.grapes depends on "hillside vineyards") |
+| The arm added | a house that wins a ground lists none of that ground's goods as made (the rule of 06:59 UTC) |
+| Red at the base | the test against batch 1's table (`14c22917c8`): 2 arms red (the owed ceiling 0; the rule of winning, which wants more than one winner) |
+| Green at the tip | 620 of 620 (`supplyGoods` and `supplyRecipes`); eslint 0 |
+| Plants (`tools/g2b-build2-plants.py`) | 6, each red on its own arm, the file restored with sha256 equal: a winner listing its ground's good; the smugglers making contraband; an id still owed; a house using what it makes; a class in a use; equal recipes of one family written twice |
+
+THE SHIPYARD'S CAULKING stays NAMED BY A LABEL, TAKEN AND MADE BY NO HOUSE (the chair: no house or ground makes pitch).
+
 ## FIELDS THE ACCOUNT READS (SETTLED BY THE CHAIR'S RULING OF BATCH 1)
 
 `wins` (a recipe's grounds, any one serves); `uses` (a recipe's lists taken where made here, never bought); `class`
@@ -194,7 +209,8 @@ seat closes at its line by its own estimate. The owed arm on the look's move com
 
 ## RESUME PLAN (SUPPLY 2; a successor starts here alone)
 
-1. BUILD BATCH 1, FIRST AND AT ONCE: it is RULED (above); the account's seat waits on its sha. ONE COMMIT, red first:
+1. DONE: batch 1 built (`14c22917c8`) and batch 2 built (this commit): the owed list is empty. What step 1 said, kept
+   for the record of how it was built:
    (a) `src/data/supplyGoods.js`: the good `tallow` (raw, names `['tallow']`) with an arm in its test that admits a good
    the chair rules in by name (the ruling's message of 06:49 UTC), so the walk's "invented name" plant still reds for
    any other; `class: true` on the 13 goods of `CLASSES`; `reach: 'road'` on the six services of `SERVICES` marked
@@ -210,16 +226,20 @@ seat closes at its line by its own estimate. The owed arm on the look's move com
    the two tables alone (SUPPLY 1's RESUME PLAN step 3; the look city's answers in this file under batch 1, the timber
    brought in because a terrain gives no good). A plant for each arm, each file restored, sha256 equal. Tests by name
    through `sh scripts/gate-tail.sh`; the base's ten reds held at "no more"; the sha to the chair at once.
-2. Batch 2 PROPOSED in three files (above), NOT YET SORTED BY THE TEST OF A.2: before the chair rules it, move each
+2. DONE (ruled at 06:59 UTC, built). As it was planned: before the chair rules it, move each
    row's JUDGED needs that the product is not made of into `uses`, take carried goods out of every house of crime's
    `makes` (the smugglers' contraband), apply the one-step rule, re-run `tools/g2b-batch2.mjs` (teach it `uses` as
    `g2b-batch1.mjs` now checks it), push, send. On each ruling, ONE COMMIT of batch 1's form, the last emptying the
    owed list. `node tools/g2b-facts.mjs <ids> <out>` lists, for each id, its catalogue rows and every table row naming it.
-3. OWED last, only if the line holds it: the pick of `2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a` and its arm (E-89
-   point 4).
+3. OPEN: the pick of `2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a` (the look's move commit) and the arm owed on it (E-89
+   point 4): each of the six needs that cannot be carried resolves to a condition; each of the thirteen labels of
+   `UPSTREAM_IMPORT_LABELS` resolves to a good by its exact name; the five trade-access labels held by the walk; the
+   walk's declaration readers for `UPSTREAM_IMPORT_LABELS` and `ABSTRACT_IMPORTS` move to the import in that commit.
 
-HELD AT "NO MORE" AT EACH PUSH: the three push gates (0 errors; type ceilings 167 and 1113); the ten base reds above.
-Nothing a town prints or stores moved: no file under `src`, `tests`, `supabase/` or any census is touched by this push.
+HELD AT "NO MORE" AT EACH PUSH: the three push gates (0 errors; type ceilings 167 and 1113); the ten base reds above,
+run again by name with each build's tables in place. Nothing a town prints or stores moved: the two builds touch only
+`src/data/supplyGoods.js`, `src/data/supplyRecipes.js` and their two tests under `tests/joins/`, which nothing under
+`src` reads (an arm of each test holds it); no fixture, golden, census or file under `supabase/` is touched.
 
 ---
 

@@ -1,51 +1,51 @@
-# G2b BATCH 2, OTHER, PROPOSED (SUPPLY 2). Houses 49 (21 written, 28 by reference). Marks: R READ, J JUDGED, L LIKENESS judged. Rows: tools/g2b-batch2-other-rows.mjs; abbreviations in tools/g2b-batch1-rows.mjs.
-catalogue id	family	wins	need 1	need 2	need 3	makes	does work of	shape	sentence	marks	doubt
-academy_of_magic	shares wizard_s_tower		ley_line	reagents	paper | books	magic, teaching				n1: R TDN "Magical ley lines"; FGD alchemical consumer // m: R TDN svcs arcane training; LINE magical_goods	
-mages_district	shares wizard_s_tower		ley_line	reagents	paper | books	magic, teaching				n1: R TDN "Magical ley lines" // m: R LINE spellcasting; CAT "towers, workshops, libraries"	
-mages_guild	shares wizard_s_tower		ley_line	reagents	paper | books	magic, teaching				n1: R TDN "Magical ley lines" // m: R TDN svcs spellcasting, arcane training	
-healer_divine_1st_level	shares small_hospital		herbs			healing				n1: R TDN "Medicinal herbs" // m: R CAT "Basic healing spells"	
-hedge_wizard			reagents | herbs			magic				n1: R LINE alchemy raw Arcane reagents, Medicinal herbs // m: R CAT "Minor spells only"; LINE spellcasting	no ley line: minor spells need none
-traveling_hedge_wizard	shares hedge_wizard		reagents | herbs			magic				n1: J as the hedge wizard // m: R CAT "The smallest spells only"	
-planar_embassy			ley_line			diplomatic_access, planar_access, information				n1: R TDN "Magical ley lines" ("planar resonance") // m: R LINE planar out Diplomatic access, Planar travel information; J planar access	two conditions made by a house, as the water rows make fresh water
-teleportation_circle			ley_line			magic				n1: R TDN "Magical ley lines" ("stable ley line") // m: R TDN svcs; goods table "Teleportation" a name of magic	
-adventurers_charter_hall	shares multiple_adventurers_guilds		arms | fine_arms	potions | herbal_remedies		adventuring, defence				n1: R FGD military consumer; J arms // m: R LINE adventuring_escort out Monster hunting services	
-hireling_hall						labour			a job board for porters: it takes no carried supply	m: R CAT "Job board for torchbearers and porters"	
-airship_docking_high_magic			sawn_timber | timber			transport				n1: J mooring towers are built and kept of timber // m: R CAT "Mooring towers"	
-dragon_resident			livestock						a wyrm in the city: it eats, and gives nothing the town trades	n1: J a dragon eats cattle // m: J no good or service of its own	or no need at all
-dream_parlors_high_magic						entertainment, magic			dream-walking: it takes no carried supply	m: R CAT "Dream-walking magic sold as experience"	
-golem_workforce						labour			constructed servants: no supply	m: R CAT "Constructed servants"	
-undead_labor	shares golem_workforce					labour			constructed servants: no supply	m: R CAT "Animated corpses working"	
-message_network_high_magic						information			speaking stones: no supply	m: R CAT "Paired Speaking Stones set in a network"	
-planar_traders			planar_access			extraplanar_goods				n1: J goods of other planes need a way there // m: R CAT "Goods from other planes"; LINE planar out Extraplanar goods	a maker, not a house of trade: it yields the goods it sells
-bandit_affiliate						crime			criminal work: it takes no carried supply	m: R CAT "ties to bandit groups"	
-assassins_guild	shares bandit_affiliate					crime			criminal work: it takes no carried supply	m: R CAT "Professional contract killing"	
-contract_killer	shares bandit_affiliate					crime			criminal work: it takes no carried supply	m: R CAT "Accepts contracts"	
-fence_word_of_mouth	shares bandit_affiliate					crime			criminal work: it takes no carried supply	m: R CAT "Stolen goods move through this hamlet"; LINE black_market	
-local_fence	shares bandit_affiliate					crime			criminal work: it takes no carried supply	m: R CAT "buys things without asking"; LINE black_market	
-outlaw_shelter	shares bandit_affiliate					crime			criminal work: it takes no carried supply	m: R LINE smuggling out Safe houses	
-street_gang	shares bandit_affiliate					crime			criminal work: it takes no carried supply	m: R LINE guild_crime out Intimidation services	
-thieves_guild_chapter	shares bandit_affiliate					crime			criminal work: it takes no carried supply	m: R CAT "Organized crime chapter"	
-thieves_guild_powerful	shares bandit_affiliate					crime			criminal work: it takes no carried supply	m: R LINE guild_crime, black_market	
-underground_city	shares bandit_affiliate					crime			criminal work: it takes no carried supply	m: R CAT "criminal and refugee sanctuary"	
-underground_network	shares bandit_affiliate					crime			criminal work: it takes no carried supply	m: R CAT "Dug smuggling passages"	
-black_market_bazaar	shares black_market		paper			crime, forged_documents				n1: J forgery takes paper // m: R CAT "contraband, forged documents, illegal services"	
-human_trafficking_network			enslaved_people			crime				n1: R CAT "moving persons across jurisdictions" // m: J clandestine logistics are crime	
-kidnapping_ring			forged_documents | paper			enslaved_people				n1: R CAT "through forged provenance documents" // m: R CAT "insertion into slavery"	
-smuggling_network			trade_access			contraband, crime				n1: J smuggling needs a road to slip along // m: R LINE smuggling out Contraband goods, Import/export bypass	contraband is brought in by the back way: made here only in name
-smuggling_operation	shares smuggling_network		trade_access			contraband, crime				n1: J as the network // m: R CAT "Illicit goods trade"; LINE smuggling	
-smuggling_waypoint	shares smuggling_network		trade_access			contraband, crime				n1: R CAT "toll roads" // m: R CAT "avoid toll roads or customs checkpoints"; LINE smuggling	
-whisper_market						information, crime			brokers of knowledge: no carried supply	m: R CAT "buy and sell knowledge by the piece"	
-brothel	shares brothel_red_light_district		wine | ale | beer			entertainment				n1: J drink is sold there // m: J as the district	
-red_light_district	shares brothel_red_light_district		wine | ale | beer			entertainment				n1: J drink is sold there // m: J as the district	
-charlatan_fortune_tellers						entertainment			readings for coin: no supply	m: R CAT "Non-magical 'divination' ... for a few coins"	
-colosseum_arena			arms			entertainment				n1: J fighters need arms // m: R CAT "Gladiatorial games or monster fights"	
-fighting_pits	shares colosseum_arena		arms			entertainment				n1: J fighters need arms // m: R CAT "Illegal or semi-legal combat"	
-gambling_den						entertainment			games of chance: no carried supply	m: R LINE gambling_arena out Games of chance	
-gambling_district	shares gambling_den					entertainment			games of chance: no carried supply	m: R LINE gambling_arena out Games of chance	
-gambling_halls	shares gambling_den					entertainment			games of chance: no carried supply	m: R LINE gambling_arena out Games of chance	
-gladiatorial_school			arms	grain | bread | meat		entertainment, teaching				n1: J fighters train with arms // n2: J recruits are fed // m: R CAT "Trains fighters for public spectacle"	
-theaters			candles	cloth | fine_cloth		entertainment				n1: J a stage is lit // n2: J costumes // m: R CAT "Permanent performance venues"	FGD lists it a consumer of luxury goods (a class): dropped
-multiple_theaters	shares theaters		candles	cloth | fine_cloth		entertainment				n1: J a stage is lit // m: R CAT "Permanent venues. Professional companies"	
-opera_house	shares theaters		candles	cloth | fine_cloth		entertainment				n1: J a stage is lit // m: R CAT "High culture"	FGD luxury consumer (a class): dropped
-traveling_performers						entertainment			players and musicians: no carried supply	m: R LINE performance out Performances, Music and song	
-village_musician	shares traveling_performers					entertainment			players and musicians: no carried supply	m: R CAT "A resident singer, fiddler, or piper"	
+# G2b BATCH 2, OTHER, AS RULED (SUPPLY 2; the chair's ruling applied at the end of the rows file). Houses 49 (21 written, 28 by reference). Marks: R READ, J JUDGED, L LIKENESS judged. Rows: tools/g2b-batch2-other-rows.mjs; abbreviations in tools/g2b-batch1-rows.mjs.
+catalogue id	family	wins	need 1	need 2	need 3	uses	makes	does work of	shape	sentence	marks	doubt
+academy_of_magic	shares wizard_s_tower		ley_line	reagents		paper | books	magic, teaching				n1: R TDN "Magical ley lines"; FGD alchemical consumer // m: R TDN svcs arcane training; LINE magical_goods	
+mages_district	shares wizard_s_tower		ley_line	reagents		paper | books	magic, teaching				n1: R TDN "Magical ley lines" // m: R LINE spellcasting; CAT "towers, workshops, libraries"	
+mages_guild	shares wizard_s_tower		ley_line	reagents		paper | books	magic, teaching				n1: R TDN "Magical ley lines" // m: R TDN svcs spellcasting, arcane training	
+healer_divine_1st_level	shares small_hospital		herbs				healing				n1: R TDN "Medicinal herbs" // m: R CAT "Basic healing spells"	
+hedge_wizard			reagents | herbs				magic				n1: R LINE alchemy raw Arcane reagents, Medicinal herbs // m: R CAT "Minor spells only"; LINE spellcasting	no ley line: minor spells need none
+traveling_hedge_wizard	shares hedge_wizard		reagents | herbs				magic				n1: J as the hedge wizard // m: R CAT "The smallest spells only"	
+planar_embassy			ley_line				diplomatic_access, planar_access, information				n1: R TDN "Magical ley lines" ("planar resonance") // m: R LINE planar out Diplomatic access, Planar travel information; J planar access	two conditions made by a house, as the water rows make fresh water
+teleportation_circle			ley_line				magic				n1: R TDN "Magical ley lines" ("stable ley line") // m: R TDN svcs; goods table "Teleportation" a name of magic	
+adventurers_charter_hall	shares multiple_adventurers_guilds					arms | fine_arms ; potions | herbal_remedies	adventuring, defence			adventurers: their work depends on no supply	n1: R FGD military consumer; J arms // m: R LINE adventuring_escort out Monster hunting services	
+hireling_hall							labour			a job board for porters: it takes no carried supply	m: R CAT "Job board for torchbearers and porters"	
+airship_docking_high_magic						sawn_timber | timber	transport			mooring towers: their work depends on no supply	n1: J mooring towers are built and kept of timber // m: R CAT "Mooring towers"	changed by the ruling
+dragon_resident						livestock				a wyrm in the city: it eats, and gives nothing the town trades	n1: J a dragon eats cattle // m: J no good or service of its own	changed by the ruling; or no need at all
+dream_parlors_high_magic							entertainment, magic			dream-walking: it takes no carried supply	m: R CAT "Dream-walking magic sold as experience"	
+golem_workforce							labour			constructed servants: no supply	m: R CAT "Constructed servants"	
+undead_labor	shares golem_workforce						labour			constructed servants: no supply	m: R CAT "Animated corpses working"	
+message_network_high_magic							information			speaking stones: no supply	m: R CAT "Paired Speaking Stones set in a network"	
+planar_traders			planar_access				extraplanar_goods				n1: J goods of other planes need a way there // m: R CAT "Goods from other planes"; LINE planar out Extraplanar goods	a maker, not a house of trade: it yields the goods it sells
+bandit_affiliate							crime			criminal work: it takes no carried supply	m: R CAT "ties to bandit groups"	
+assassins_guild	shares bandit_affiliate						crime			criminal work: it takes no carried supply	m: R CAT "Professional contract killing"	
+contract_killer	shares bandit_affiliate						crime			criminal work: it takes no carried supply	m: R CAT "Accepts contracts"	
+fence_word_of_mouth	shares bandit_affiliate						crime			criminal work: it takes no carried supply	m: R CAT "Stolen goods move through this hamlet"; LINE black_market	
+local_fence	shares bandit_affiliate						crime			criminal work: it takes no carried supply	m: R CAT "buys things without asking"; LINE black_market	
+outlaw_shelter	shares bandit_affiliate						crime			criminal work: it takes no carried supply	m: R LINE smuggling out Safe houses	
+street_gang	shares bandit_affiliate						crime			criminal work: it takes no carried supply	m: R LINE guild_crime out Intimidation services	
+thieves_guild_chapter	shares bandit_affiliate						crime			criminal work: it takes no carried supply	m: R CAT "Organized crime chapter"	
+thieves_guild_powerful	shares bandit_affiliate						crime			criminal work: it takes no carried supply	m: R LINE guild_crime, black_market	
+underground_city	shares bandit_affiliate						crime			criminal work: it takes no carried supply	m: R CAT "criminal and refugee sanctuary"	
+underground_network	shares bandit_affiliate						crime			criminal work: it takes no carried supply	m: R CAT "Dug smuggling passages"	
+black_market_bazaar	shares black_market						crime			a market of crime: no house of crime makes a carried good	n1: J forgery takes paper // m: R CAT "contraband, forged documents, illegal services"	
+human_trafficking_network							crime			clandestine logistics: no house of crime makes or takes a carried good	n1: R CAT "moving persons across jurisdictions" // m: J clandestine logistics are crime	changed by the ruling
+kidnapping_ring							crime			crime against persons: no house of crime makes or takes a carried good	n1: R CAT "through forged provenance documents" // m: R CAT "insertion into slavery"	changed by the ruling
+smuggling_network			trade_access				crime				n1: J smuggling needs a road to slip along // m: R LINE smuggling out Contraband goods, Import/export bypass	changed by the ruling; contraband is brought in by the back way: made here only in name
+smuggling_operation	shares smuggling_network		trade_access				crime				n1: J as the network // m: R CAT "Illicit goods trade"; LINE smuggling	
+smuggling_waypoint	shares smuggling_network		trade_access				crime				n1: R CAT "toll roads" // m: R CAT "avoid toll roads or customs checkpoints"; LINE smuggling	
+whisper_market							information, crime			brokers of knowledge: no carried supply	m: R CAT "buy and sell knowledge by the piece"	
+brothel	shares brothel_red_light_district					wine | ale | beer	entertainment			its work depends on no supply	n1: J drink is sold there // m: J as the district	
+red_light_district	shares brothel_red_light_district					wine | ale | beer	entertainment			its work depends on no supply	n1: J drink is sold there // m: J as the district	
+charlatan_fortune_tellers							entertainment			readings for coin: no supply	m: R CAT "Non-magical 'divination' ... for a few coins"	
+colosseum_arena						arms	entertainment			games and fights: their work depends on no supply	n1: J fighters need arms // m: R CAT "Gladiatorial games or monster fights"	changed by the ruling
+fighting_pits	shares colosseum_arena					arms	entertainment			games and fights: their work depends on no supply	n1: J fighters need arms // m: R CAT "Illegal or semi-legal combat"	
+gambling_den							entertainment			games of chance: no carried supply	m: R LINE gambling_arena out Games of chance	
+gambling_district	shares gambling_den						entertainment			games of chance: no carried supply	m: R LINE gambling_arena out Games of chance	
+gambling_halls	shares gambling_den						entertainment			games of chance: no carried supply	m: R LINE gambling_arena out Games of chance	
+gladiatorial_school						arms ; grain | bread | meat	entertainment, teaching			a school of fighters: its work depends on no supply	n1: J fighters train with arms // n2: J recruits are fed // m: R CAT "Trains fighters for public spectacle"	changed by the ruling
+theaters						candles ; cloth | fine_cloth	entertainment			a stage: its work depends on no supply	n1: J a stage is lit // n2: J costumes // m: R CAT "Permanent performance venues"	changed by the ruling; FGD lists it a consumer of luxury goods (a class): dropped
+multiple_theaters	shares theaters					candles ; cloth | fine_cloth	entertainment			a stage: its work depends on no supply	n1: J a stage is lit // m: R CAT "Permanent venues. Professional companies"	
+opera_house	shares theaters					candles ; cloth | fine_cloth	entertainment			a stage: its work depends on no supply	n1: J a stage is lit // m: R CAT "High culture"	FGD luxury consumer (a class): dropped
+traveling_performers							entertainment			players and musicians: no carried supply	m: R LINE performance out Performances, Music and song	
+village_musician	shares traveling_performers						entertainment			players and musicians: no carried supply	m: R CAT "A resident singer, fiddler, or piper"	

@@ -98,3 +98,11 @@ export const HOUSES = [
   { id: 'warden_s_lodge', needs: [], makes: ['defence'], sentence: 'rangers live off the wild they watch: no carried supply',
     f: { m: 'R CAT "A ranger station. They monitor the surrounding wilderness"' }, doubt: 'or wins the hunting grounds (the hunting line names it)' },
 ];
+
+// ── THE CHAIR'S RULING OF BATCH 2 (its message queued 06:59:24 UTC on 2026-12-12), applied here.
+const R = {
+  cathedral_10_000_only: { needs: [['cut_stone', 'stone']], uses: [['candles', 'incense']] },
+  large_prison: { needs: [], uses: [['grain', 'bread']], sentence: 'a prison: its work depends on no supply' },
+  city_administration: { needs: [], uses: [['paper']], sentence: 'clerks and officers: their work depends on no supply' },
+};
+for (const h of HOUSES) if (R[h.id]) Object.assign(h, R[h.id], { ruled: 'changed by the ruling' });

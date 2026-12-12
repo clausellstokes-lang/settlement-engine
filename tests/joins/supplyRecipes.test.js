@@ -34,8 +34,8 @@ const ROOT = new URL('../../', import.meta.url).pathname;
 const CATALOGUE = new Set();
 for (const t of INSTITUTION_TIERS) for (const rows of Object.values(institutionalCatalog[t])) for (const n of Object.keys(rows)) CATALOGUE.add(catalogIdForName(n));
 const ENTRIES = Object.entries(SUPPLY_RECIPES);
-/** The owed list's ceiling, lowered by each ruled build (G2a 281; G2b batch 1, E-94 point 5: 192). It may only fall. */
-const OWED_CEILING = 192;
+/** The owed list's ceiling, lowered by each ruled build (G2a 281; G2b batch 1, E-94 point 5: 192; G2b batch 2: 0). */
+const OWED_CEILING = 0;
 /** The stand-in pairs the lines name whose grounds share no good, removed by E-94 point 5: [stands in, stood in for]. */
 const STANDIN_REMOVED = [['coal_deposits', 'iron_deposits'], ['date_palms', 'grain_fields'], ['gemstone_deposits', 'precious_metals'], ['stone_quarry', 'iron_deposits']];
 const isClass = (g) => SUPPLY_GOODS[g]?.class === true;
@@ -116,6 +116,12 @@ describe('supplyRecipes: the rulings of G2b batch 1 (E-94 point 5)', () => {
     }
     expect(carriedNeeds).toEqual({ caravanserai: ['animal_feed', 'grain'] });
     expect(ENTRIES.filter(([, x]) => x.tradeHouse).length).toBeGreaterThan(0);
+  });
+  test('a house that wins a ground lists none of that ground\'s goods as made: it makes them by derivation (rule of 06:59 UTC)', () => {
+    const listed = [];
+    for (const [id, r] of ENTRIES) for (const w of r.wins ?? []) for (const g of r.makes) if (SUPPLY_GROUNDS[w].gives.includes(g)) listed.push(`${id}: ${g} of ${w}`);
+    expect(listed).toEqual([]);
+    expect(ENTRIES.filter(([, r]) => r.wins).length).toBeGreaterThan(1);
   });
   test('no house of crime makes a carried good', () => {
     expect(ENTRIES.filter(([, r]) => r.makes.includes('crime') && r.makes.some(carried)).map(([id]) => id)).toEqual([]);

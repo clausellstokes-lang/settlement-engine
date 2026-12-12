@@ -80,3 +80,17 @@ export const HOUSES = [
     f: { m: 'R LINE performance out Performances, Music and song' }, doubt: '' },
   sh('village_musician', 'traveling_performers', 'R CAT "A resident singer, fiddler, or piper"'),
 ];
+
+// ── THE CHAIR'S RULING OF BATCH 2 (its message queued 06:59:24 UTC on 2026-12-12), applied here. No house of crime
+// makes a carried good or puts one on a trade list.
+const R = {
+  airship_docking_high_magic: { needs: [], uses: [['sawn_timber', 'timber']], sentence: 'mooring towers: their work depends on no supply' },
+  dragon_resident: { needs: [], uses: [['livestock']] },
+  colosseum_arena: { needs: [], uses: [['arms']], sentence: 'games and fights: their work depends on no supply' },
+  gladiatorial_school: { needs: [], uses: [['arms'], ['grain', 'bread', 'meat']], sentence: 'a school of fighters: its work depends on no supply' },
+  theaters: { needs: [], uses: [['candles'], ['cloth', 'fine_cloth']], sentence: 'a stage: its work depends on no supply' },
+  human_trafficking_network: { needs: [], makes: ['crime'], sentence: 'clandestine logistics: no house of crime makes or takes a carried good' },
+  kidnapping_ring: { needs: [], makes: ['crime'], sentence: 'crime against persons: no house of crime makes or takes a carried good' },
+  smuggling_network: { makes: ['crime'] },
+};
+for (const h of HOUSES) if (R[h.id]) Object.assign(h, R[h.id], { ruled: 'changed by the ruling' });
