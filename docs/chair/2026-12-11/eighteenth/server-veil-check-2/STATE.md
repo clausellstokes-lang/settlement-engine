@@ -25,34 +25,33 @@ THE BASE of the read: 5d7fe53dc2a7b90e80e409801cf50d436ded85e1, the first reader
 
 ## METHOD (written 10:22 UTC)
 THE CASE SET, the reader's own (neither the first reader's nor the lane's): a made town of the reader's own in which every
-kind of card names the hidden power, with an event that has no id and no name, a person with no id of its own and a
-covert person; towns born at the dial on the reader's own seeds (two that hide a power, a city and a town that hide none);
-renames by the store's writer and the library's (once; four in a chain; a rename back); copies held before and after the
-hide (a share's frozen copy, a narrated copy); Reveal DM; the maker's hides addressed by the page's own ids from the DM's
-view (card and field, 28 to 354 a town, person keys), marked and unmarked; the town changed after the hides were written.
-THE ROADS: the gallery read, the party link, the shared map's member (as anon), the import (a premium signed-in reader),
-the listing's tile (as anon); THE DOOR: `fetchPublicDossier` and `fetchPartyLinkDossier`, their client answering from the
-chain. THE CONTROLS: the same record served with no hide; the same record with no power hidden, served with the same
-hides. THE TWIN: the chain against the client on the rows served. The harness is a scratch test, git-excluded, moved out
-of `tests/` before any push, never pushed. About 70 served rows, each read on up to seven roads.
+kind of card names the hidden power; towns born at the dial on the reader's own seeds (two that hide a power, a city and a
+town that hide none); renames by the store's writer and the library's; copies held before and after the hide; Reveal DM;
+the maker's hides addressed by the page's own ids from the DM's view (card and field, 28 to 354 a town, person keys),
+marked and unmarked; the town changed after the hides were written.
+THE ROADS: the gallery read, the party link, the shared map's member, the import and the listing, each as its reader is;
+THE DOOR: `fetchPublicDossier` and `fetchPartyLinkDossier`, their client answering from the chain. THE CONTROLS: the same
+record served with no hide; the same record with no power hidden, served with the same hides. THE TWIN: the chain against
+the client on the rows served. The harness is a scratch test, git-excluded, moved out of `tests/` before any push, never
+pushed. About 70 served rows, each read on up to seven roads.
 
 ## ROWS (the word; particulars of any find by message only)
 | row | word | note |
 | --- | --- | --- |
-| R1 the lane's own guarantee, whole | SV DOES NOT STAND (two finds, by message, 10:24 UTC) | each found in a person's KEY of the served overrides; every leaf and key of every road else holds on the reader's cases, the third sentence holds (no hidden field served, controls alike) |
-| R2 FROZEN | SV DOES NOT STAND (a find, by message, 10:23 UTC) | holds on a copy frozen before the hide and before a rename; the find is a copy held across a rename and a rename back |
-| R3 NARRATED | SV DOES NOT STAND (a find, by message, 10:23 UTC) | holds on the gallery read, the party link and the door; the find is on a road STATE names |
-| R4 STALE, with its named limit | SV STANDS outside the limit; THE LIMIT'S WORDS ARE NOT TRUE IN FULL (by message, 10:24 UTC) | the reader's changes (four cards renamed or removed, two keys): every entry naming no card left whole, the page the same with them put back, both roads; a town that hides no power served as written |
-| R5 STALE-KEY | SV STANDS as its words go | keys naming no person left, marked and unmarked; the unchanged person keeps its key; keys that name a person of the record whom the page does not draw: under R1 |
-| R6 FORMER | (i) SV DOES NOT STAND (the finds of R2 and R3, by message); (ii) SV STANDS; (iii) by R9 (b); (iv) SV STANDS; (v) SV STANDS | (ii): no road serves the field, hidden or not, Reveal DM included, frozen and narrated copies included; (iv): ten renames by the library's writer, the tip's record equal to the base's but for the field, which stands on the renamed row alone; (v): a chain of four renames on each writer gives the lists the guarantee words; a refused rename writes none |
-| R6, its named limits | TRUE | a power renamed with no field keeps no memory (its earlier name is served on every road, executed); the partner save and the narrated copy's writer write no field (executed); only the two writers' files pass the option (a search) |
+| R1 the lane's own guarantee, whole | SV DOES NOT STAND (two finds, by message; ruled by the chair) | |
+| R2 FROZEN | SV DOES NOT STAND (a find, by message) | |
+| R3 NARRATED | SV DOES NOT STAND (a find, by message) | |
+| R4 STALE, with its named limit | SV STANDS outside the limit; THE LIMIT'S WORDS ARE WITHDRAWN by the chair's ruling (a find, by message); one check more (reading) | the reader's changes (four cards renamed or removed, two keys): every entry naming no card left whole, the page the same with them put back, both roads; a town that hides no power served as written |
+| R5 STALE-KEY | SV STANDS as its words go | keys naming no person left, marked and unmarked; the unchanged person keeps its key |
+| R6 FORMER | (i) SV DOES NOT STAND (by message); (ii) SV STANDS; (iii) by R9 (b); (iv) SV STANDS; (v) SV STANDS | (ii): no road serves the field, hidden or not, Reveal DM included, held copies included; (iv): ten renames by the library's writer, the tip's record equal to the base's but for the field, which stands on the renamed row alone; (v): a chain of four renames on each writer gives the lists the guarantee words; a refused rename writes none |
+| R6, its named limits | TRUE | a power renamed with no field keeps no memory (executed); the partner save and the narrated copy's writer write no field (executed); only the two writers' files pass the option (a search) |
 | R7 UNMARKED | SV STANDS | twelve cases (made, hidden, born; no overrides and a person key with no mark; Reveal DM and not): each unmarked page equals the default-marked page whole but for the row's id, slug and time, gallery and link |
 | R8 the two sides agree | SV STANDS (so far) | 138 comparisons, the chain against the client, 0 differ; the twin's pins: the lane's arm files green alone |
 | R9 nothing else moved | (a) SV STANDS (below); (b) the hash run started 10:16 UTC | |
 | R10 the catalogue and the owner's table | SV STANDS | below |
 | R11 the builders' plants | (running, 20 plants) | |
-| R12 three red files at the lane's base | (a) read, by message; (b) THE RELEASE LINE'S (below); (c) named, not read | |
-| R13 finds outside the table | a list, by message (10:29 UTC) | |
+| R12 three red files at the lane's base | (a) read and ruled (by message); (b) THE RELEASE LINE'S (below); (c) named, not read | |
+| R13 finds outside the table | SV DOES NOT STAND (a find, by message; ruled by the chair) | |
 
 R10, READ FROM THE CHAIN'S CATALOGUE (`measure/catalog.mjs` in a worktree of the base and of the tip, both chains, the
 hosted defaults and none; 13 failures on each chain, the same base and tip): base to tip, the bodies that change are
