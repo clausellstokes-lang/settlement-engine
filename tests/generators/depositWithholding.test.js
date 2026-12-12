@@ -55,11 +55,14 @@ const names = (s) => s.institutions.map((h) => h.name);
 const NAMED = {
   'r2r-hamlet-2': 'Salt works', // generated
   'r2r-village-8': 'Stone quarry', // generated
-  'r2r-village-13': 'Mine', // generated
+  // r2r-village-13's Mine moved to the controls by a ruled change (list G, E-122: the mine wins the precious-metal ground that
+  // village names; the chair, 17:58 UTC). Its place: the first birth of the plan's order with a Mine drawn at unit 2's parent
+  // and none of the mine's grounds named under list G, found by execution. No village of the corpus is such a birth.
+  'r2r-town-51': 'Mine', // generated
   'r2r-town-2': 'Salt works', // cascade
 };
 /** the positive controls: a deposit house on a named ground of its own */
-const CONTROLS = { 'r2r-hamlet-3': 'Salt works', 'r2r-village-3': 'Mine', 'r2r-village-4': 'Stone quarry' };
+const CONTROLS = { 'r2r-hamlet-3': 'Salt works', 'r2r-village-3': 'Mine', 'r2r-village-4': 'Stone quarry', 'r2r-village-13': 'Mine' };
 
 /** towns of the moved set (E-118's ruling (A) of 16:54 UTC: the cascade draws another set where a deposit house is withheld) */
 const MOVED = ['r2r-village-36', 'r2r-town-28', 'r2r-city-22', 'r2r-city-41'];
