@@ -56,7 +56,7 @@ L.push('## A. THE TABLE WHOLE', '', `${keys.length} goods, every key of the good
 for (const k of keys) {
   const r = GOOD_BUCKETS[k]; const g = SUPPLY_GOODS[k];
   const y = yielders(k);
-  L.push(`| ${k} | ${r.bucket === 'people' ? '(named by its id alone, the chair at 23:23 UTC)' : g.name} | ${g.kind}${g.class ? ' (class)' : ''}${g.farRoad ? ' (far road)' : ''} | ${r.bucket} | ${r.catalogueId ? `${r.catalogueId} (${GOOD_CATALOG[r.catalogueId].category})` : 'none'} | ${r.between ?? ''} | ${y.length ? y.join(', ') : 'none (carried or named only)'} |`);
+  L.push(`| ${k} | ${r.bucket === 'people' ? k : g.name} | ${g.kind}${g.class ? ' (class)' : ''}${g.farRoad ? ' (far road)' : ''} | ${r.bucket} | ${r.catalogueId ? `${r.catalogueId} (${GOOD_CATALOG[r.catalogueId].category})` : 'none'} | ${r.between ?? ''} | ${y.length ? y.join(', ') : 'none (carried or named only)'} |`);
 }
 L.push('');
 
