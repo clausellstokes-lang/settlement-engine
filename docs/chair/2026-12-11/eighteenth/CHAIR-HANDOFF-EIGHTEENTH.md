@@ -9917,3 +9917,58 @@ The pick-up file beside this one is kept current; this file is the record of rul
       only the goods today's 36 labels reach. The same table can later order the trade lists by group and then A to Z,
       as the owner asked at 01:13 UTC; that is not ordered now.
   - 4. THE COUNT: four. LOOK LEDGER 11; ENGINE STEP 4; SERVER-VEIL 21; SITE-PAGE CREATE V.
+- **E-140 THE THREE BASES HELD; THE VEIL'S LOAD-ORDER FAULT CURED; W3'S PICTURES SIGNED; LOOK LEDGER 11 CLOSED BUILT;
+  LOOK LEDGER 12 BRIEFED (written 21:46 UTC on 2026-12-12).**
+  - 1. PUSH 136 LANDED at 21:22 UTC: the record's remote equal to its head at
+    `739d75a5fc4f661f9aa2b6ac2374dcb17da15a90` (E-139). The hook exited 0.
+  - 2. THE BASES OF THE THREE NEWEST SEATS, each read by name:
+    - SITE-PAGE CREATE V (queued 21:16 UTC): its base held at `8dbd0d7973`: 67 gate files, 64 green, and the 3 reds
+      named before, each held by its md5 recipe. Row 3 drafted.
+    - A SLIP, NAMED BY THE SEAT ITSELF: for about 40 seconds, from 21:11 UTC, it wrote row 3's draft into its
+      repository checkout instead of its scratch. Three gate files finished in that window; it ran them again clean,
+      all green. Nothing was committed, and it has worked in scratch only since. RULED: accepted. The slip is named
+      here and nothing is owed for it.
+    - SERVER-VEIL 21 (queued 21:17 UTC): it fast-forwarded from `5d7fe53dc2` to `ab0e8ee077` and held its base. The
+      lane's 25 gate files are green, 415 of 415; the six files of the load-order fault are red, 6 of 6; the known
+      reds are carried by name. It holds its seating message.
+    - ENGINE STEP 4 (queued 21:30 UTC): it fast-forwarded and held its base at `127783f213`; the account's lane is
+      already an ancestor of it. The five supply files: 752 of 752. The gates by name, with the printed-names test:
+      930 of 930. The ratchet 167, the strict ceiling 1113, lint 0. The walkers stand as signed: writerReach red 9 of
+      52 on exactly the set its predecessor named, observedShapeReaders red 5. The 23 named files: 46 failed of 450,
+      in 17 files, as at its base. It went on to the firewood word.
+  - 3. SERVER-VEIL 21 (queued 21:36 UTC):
+    - THE LOAD-ORDER FAULT CURED at `e36d210457`. The client twin read the page's card table at module load, inside an
+      import cycle; it now reads the table when its function is called. One file changed; no chain body moves; no
+      security particular. The six files red at the base are green, 108 of 108. The built pages load in both trees,
+      and the PDF render worker, which threw at start at the base, now runs. The plant LOAD ORDER is red, and its file
+      was restored with its sha256 equal. The lane's 25 files with the six: 523 of 523. The strict ceiling: 1113.
+    - RULED at 21:42 UTC: ACCEPTED, the diff read whole. One fix of form is owed at its next STATE edit: its section
+      says it sat before the third reader's close, but it sat after (E-138 point 3).
+    - A QUESTION ON C17'S FORM was ruled by message at 21:42 UTC. Nothing of it goes into any file.
+  - 4. LOOK LEDGER 11 (queued 21:41 and 21:42 UTC):
+    - W3'S PICTURES pushed at `1a082fb120`. They show five rows in the app, old `cb0bc50a88` beside new `201d420feb`,
+      on one besieged metropolis, at 1440 and 390 and twice the pixel density: a chain card's chip, the flows' count,
+      a service row's pill, a house's tag, and the Compendium's ladder. Named in their README: a district's hint panel
+      stands open on the pill's row, the same on both sides.
+    - THE CHAIR LOOKED AT BOTH, SENT THEM TO THE OWNER at 21:43 UTC with no question, and SIGNS THEM. Named: at 390,
+      the longer word moves a chain card's chip onto a line of its own. It reads whole and nothing clips.
+    - THE COMPOSER'S ROW has no picture; the particulars of why went to the chair by message. RULED at 21:46 UTC: the
+      row stays as words, held by the arm `hamperInstitutionWord` in the tests' own DOM, and no successor takes a
+      picture of it. The seat's second question, sent by message, was ruled: no finding, and nothing is ordered.
+    - CLOSED `LOOK LEDGER 11 BUILT 1a082fb120` (queued 21:42 UTC). Its STATE is at `6fe6aee2a5`, equal to the remote,
+      with nothing unpushed. K7, "Also earned", their minting and L's pictures are NOT STARTED. It closed before K7
+      because K7 could not be pushed whole inside its line: the harness counted 194,534 at 20:42 UTC, and by its own
+      count it stood near 350,000 at its close.
+    - A red named newly in its RESUME PLAN: the edge bundles' freshness and reproducibility guards, 7 tests, red the
+      same at `b20bf89b05` and on the record's shard lists.
+    - For the owner's merge checklist, in its STATE: the registry's label and the two edge bundles keep "Impair
+      institution" (E-137 point 2).
+  - 5. LOOK LEDGER 12 BRIEFED, start file `prompts/START-LOOK-LEDGER-12.txt`. It is to be seated on the look's lane at
+    `6fe6aee2a5`, once LOOK LEDGER 11 is read idle with nothing unpushed. Its order: K7 first, its sha to the chair at
+    once; then "Also earned", its strip row signed by message; their one minting; and L's pictures, the link's three
+    states, all as START-LOOK-LEDGER-9.txt words them. The composer's row stays as words. The hook rule applies, and a
+    message that asks the chair's word ends its turn. Its line is 300,000 by its own estimate or 600,000 by the
+    harness's count.
+  - 6. THE COUNT: three, and four once LOOK LEDGER 12 sits. ENGINE STEP 4; SERVER-VEIL 21; SITE-PAGE CREATE V.
+  - 7. THE QUEUE: LOOK PEOPLE 4 and the houses' next seat once K7 is built, each waiting for a close within the four;
+    a fourth veil reader once SERVER-VEIL 21 closes BUILT; the site's backlog.
