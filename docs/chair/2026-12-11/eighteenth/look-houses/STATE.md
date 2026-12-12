@@ -142,12 +142,16 @@ the new page:
 1. Fetch this branch by name and stand at its tip; `npm ci`; the signing tool EQUAL (202, 202). Read this section whole.
 2. DONE: P3, Power's four pages (`450fc4938a`); the second unit (K5 and K6 picked, the band's exception `eb62143f9`, the minting).
 3. OWED, NOT BUILT UNLESS THE RECORD ORDERS IT: the word of a supply line's state on a house's mark (its function stands on the
-   look's own lane; picked only when the chair sends the live change's commits); any switch. The chair rules whether the fold's
-   room below its body (K5's form) is within "a section fold's head" (proof (a) above names it).
+   look's own lane; picked only when the chair sends the live change's commits); any switch.
+4. RULED BY THE CHAIR (its message of 11:16 UTC): P3 ACCEPTED at `450fc4938a`; the second unit received; the fold's room below
+   its body is part of the fold, RULED WITHIN, and no stop was owed. Found by the chair's own measure and sent to the look's own
+   lane, not this lane's: in "The powers" a row whose lead line holds a status verb stands 17.9 px taller at 1440 (the verb's
+   press target swells its line), a thing of the kit.
 
 ## CLOSE (LOOK HOUSES 9)
-`LOOK HOUSES 9 BUILT` at the tip of the second unit's push (its sha in the seat's message): P3 (`450fc4938a`, pushed alone) and
-the second unit (the two picks, the band's exception with its arm, the minting, this STATE).
+`LOOK HOUSES 9 BUILT` (the branch's tip at the close, its sha in the seat's last message): P3 (`450fc4938a`, pushed alone,
+accepted) and the second unit (`1fa519d564`: the two picks, the band's exception with its arm, the minting), then two STATE
+commits (`652eca2cf`, the ruling's time; this one, the chair's rulings of 11:16 UTC).
 
 # LOOK HOUSES 8 (the eighteenth chair; `git rev-parse HEAD` at seating: 5877c16fba98c153af89001cd5ff8b0c54319062, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 04:47 UTC on 2026-12-12; the record at f398789b3b)
 
