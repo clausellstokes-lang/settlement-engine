@@ -61,6 +61,15 @@
 .lk-block:first-of-type { border-top: 0; }
 .lk-sechead { display: flex; align-items: baseline; gap: 0.6rem; margin: 0 0 0.7rem; }
 .lk-sechead__text { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0; }
+/* THE SECTION FOLD (unit K5; E-67 point 3 as E-68 point 2 amends it): a section whose head is its control, drawn by the
+   kit wherever it stands: its rule above, its room, its marker shut and open (the small fold's two marks), its pointer and its
+   target of 44 px. */
+.lk-secfold { padding: 1.2rem 0 0.9rem; border-top: 1px solid var(--_ink-strong); }
+.lk-secfold__summary { list-style: none; cursor: pointer; min-height: 2.75rem; margin: 0; }
+.lk-secfold__summary::-webkit-details-marker { display: none; }
+.lk-secfold__summary::after { content: '▾'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-secfold[open] > .lk-secfold__summary::after { content: '▴'; }
+.lk-secfold__body { padding-top: 0.4rem; }
 .lk-prose { max-width: var(--lk-measure); }
 .lk-prose p + p { margin-top: 0.6em; }
 .lk-detail { font-size: var(--lk-t4); line-height: 1.55; max-width: var(--lk-measure); }

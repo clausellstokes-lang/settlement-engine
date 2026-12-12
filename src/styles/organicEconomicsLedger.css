@@ -3,17 +3,9 @@
    src/components/organic/proving/EconomicsLedger.jsx, beside the devices' sheet
    (organicDevices.css). New selectors only, every one under the prefix .lk-ledger-;
    the five sizes of writing only (--lk-t1..t5). Not eager: the ledger imports it.
-   The section fold's marker is drawn here, scoped to the ledger, because the look
-   pages inline organicDevices.css whole and are held byte-identical.
+   The section fold is the kit's (organicDevices.css, unit K5): nothing of it here.
    ───────────────────────────────────────────────────────────────────────────── */
 
-/* The section fold: the head is the control (a tap target of 44 px), the marker after it. */
-.lk-ledger-page .lk-secfold { padding: 1.2rem 0 0.9rem; border-top: 1px solid var(--_ink-strong); }
-.lk-ledger-page .lk-secfold__summary { list-style: none; cursor: pointer; min-height: 2.75rem; margin: 0; }
-.lk-ledger-page .lk-secfold__summary::-webkit-details-marker { display: none; }
-.lk-ledger-page .lk-secfold__summary::after { content: '▾'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
-.lk-ledger-page .lk-secfold[open] > .lk-secfold__summary::after { content: '▴'; }
-.lk-ledger-page .lk-secfold__body { padding-top: 0.4rem; }
 
 /* L1 · the head flush left: the rating word at the head size, its sentences beneath, the one labelled field. */
 .lk-ledger-head { padding: 0 0 1rem; }

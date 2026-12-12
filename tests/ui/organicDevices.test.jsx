@@ -206,10 +206,10 @@ describe('the section fold (F2)', () => {
     // anchored: the whole text of the same render is pinned on the next line, so this cannot pass on an empty render
     expect(text(<SectionFold head="Flows">x</SectionFold>)).not.toMatch(/[▲▼▴▾]/);
     expect(text(<SectionFold head="Flows">x</SectionFold>)).toBe('Flows x');
-    // Its marker is drawn by its first adopter's sheet (src/styles/organicEconomicsLedger.css), not this kit's sheet: the
-    // look pages inline organicDevices.css whole and are held byte-identical, so the kit's sheet takes no new rule until
-    // they are re-minted on purpose.
-    expectPresentThenAbsent(readFileSync(resolve(process.cwd(), 'src/styles/organicEconomicsLedger.css'), 'utf8'), CSS, 'lk-secfold', 'the fold\'s marker is its first adopter\'s rule, not the kit\'s');
+    // Its marker is drawn by this kit's sheet (unit K5, the chair's ruling: the section fold's form is the kit's), and its
+    // first adopter's sheet (src/styles/organicEconomicsLedger.css) draws none of it any more; the anchor flips with the
+    // move (tests/ui/sectionFoldKit.test.js holds each line).
+    expectPresentThenAbsent(CSS, readFileSync(resolve(process.cwd(), 'src/styles/organicEconomicsLedger.css'), 'utf8'), 'lk-secfold', 'the fold\'s marker is the kit\'s rule, not its first adopter\'s');
   });
 });
 
