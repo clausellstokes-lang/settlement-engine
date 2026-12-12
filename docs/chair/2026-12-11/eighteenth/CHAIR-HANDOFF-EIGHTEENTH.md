@@ -10106,3 +10106,110 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 7. THE COUNT: four. SERVER-VEIL 21; SITE-PAGE CREATE V; LOOK LEDGER 12; ENGINE STEP 5.
   - 8. THE QUEUE: STAPLE MEASURE 1 at the next free place; then LOOK PEOPLE 4 and the houses' next seat once K7 is
     built; a fourth veil reader once SERVER-VEIL 21 closes BUILT; the site's backlog.
+- **E-143 K7 BUILT AND ACCEPTED; SERVER-VEIL 21 CLOSES BUILT, ITS CURE ACCEPTED AND ONE ROW RULED A NAMED LIMIT; THE
+  OWNER'S WORDS ON SMALL PLACES AND ON VARIETY BY SIZE, AND THE CHAIR'S READING AMENDED TO THEM; LOOK LEDGER 12'S STOP
+  RULED; STAPLE MEASURE 1 SEATED; SERVER-VEIL 22 BRIEFED (written 22:39 UTC on 2026-12-12).**
+  - 1. PUSH 139 LANDED at 22:27 UTC: the record's remote equal to its head at
+    `63d9fe8a31ceea58eff502a11c0be2189b5baf26` (E-142). The hook exited 0.
+  - 2. LOOK LEDGER 12, UNIT K7, at `6a5e74ee1b` (queued 22:19 UTC; it asks nothing). The narrow variant, as ruled at
+    17:19 UTC: the bottom-anchored variant was measured first and covers more than today on Power and People.
+    - THE CHANGE: two rules in the kit's sheet, after the verb's own rule. In a paragraph the verb's box is its words'
+      height, and an unseen target 44 px tall, as wide as the verb and centred on it, keeps its press. A verb alone on
+      its line keeps its least height.
+    - THE PROOF: the arm `tests/ui/verbLineTarget.test.js`, red 4 of 5 at the base and green 5 of 5, with six plants.
+      The pixel proof, 134 comparisons: 110 identical, and 24 that are the 12 pages with a verb in a paragraph. The
+      kit 118 of 118; the signing EQUAL 277. The samples' arm is red by design until the one minting.
+    - THE CHAIR READ THE DIFF: no other sheet and no other rule on the verb draws a target. ACCEPTED. The houses' and
+      the people's next seats take it by `git cherry-pick 6a5e74ee1b`. LOOK LEDGER 12 goes on to "Also earned".
+    - THE ONE MINTING for K7 and "Also earned", pushed alone at `cf2b1ffb77` (queued 22:35 UTC): 37 pages moved by
+      bytes, each by the one K7 rule; by the pixel the six overview pages alone; the samples 6 of 6. "Also earned"
+      moves no page. It stands as the one minting for both units (the chair's message of 22:38 UTC).
+    - ITS STOP ON "ALSO EARNED" (queued 22:31 UTC), RULED by message at 22:37 UTC. (a) The twin's strip row takes the
+      new receiver, the same fixed homes ordered by name, under its own reason, not a draw, the live row's reason: the
+      look-twin reason banks a mirror only while the twin spells the live receiver, and it no longer does. A row that
+      follows its re-spelled site, not a row added to absorb a new line: no new words print. The look-twin rows fall
+      from four to three and never rise. The unit is committed whole; the chair signs it on reading the diff.
+    - A RED IT NAMED, the walker's arm 1 on the Outlook's siege line, first red at `46e6a99cad` (unit W3), RULED onto
+      its list as unit W3b, the lane's own. The line returns to its old frame with the owner's word, "<N> institutions
+      with supply disrupted by siege: A, B.", red first on the walker by name, one plant, the pins that hold W3's
+      frame moved and named. From now on every unit of the lane that changes printed words runs the walker by name
+      before its push. W3b mints again only if it moves a page.
+  - 3. SERVER-VEIL 21 CLOSES BUILT at `89cacb6d74` (22:19 UTC), idle with nothing unpushed. By label and word:
+    - C17 FOR THE MAKER'S HIDES, WITH C6, C15 AND THE FAIL-CLOSED FORM: CURED at `7bb0afed30`. ACCEPTED, subject to
+      the veil's next reader, the established form for a veil cure. Its arms are red first at `ab0e8ee077` and green
+      27 of 27, with eight plants; the gates on 52 files, 774 passed; the strict count 1113, the ceiling.
+    - C17'S DEFAULT ROWS: measured by execution. The word: AS READ. The counts and labels went to the chair by
+      message.
+    - PART B: NOT BUILT, to a successor.
+    - PART C: NOT BUILT, BY THE CHAIR'S WORD of 22:28 UTC: a named limit. The chair's ruling of 21:42 UTC had said it
+      is built only one way, and the seat's answer is that it cannot be.
+    - C16 AND C8: NOT BUILT. THE PROOFS: NOT TAKEN. Both go to a successor.
+    - ITS STATE BROUGHT TO FORM by one more commit, STATE only, ordered by message at 22:28 UTC: `46d6c9da0c` (22:33
+      UTC), read by the chair as ordered. SERVER-VEIL 21 is idle with nothing unpushed.
+  - 4. THE OWNER'S WORDS (2026-12-12), on the chair's reading (A) of E-142 point 5:
+    - at 22:30 UTC: "I would say that we only need to require that a mill or grain are not needed or essential if they
+      have a substitue food source rather than carve an entirely new path for them. even then, they can still have any
+      combination of hte stuff from hunting, fishing, agricutlure, foraging, etc that makes sense of their land,
+      trade, and resources, and terrain."
+    - at 22:33 UTC: "i will say that as tiers grow in size, diversity of food sources matter more, not as implied in
+      town and up, but a thorpe could theoretically survive on one food source though it would be tight and
+      nutrionailly insufficient in the long run, a hamlet would need more diveristy for nutrition, a village even more
+      so, again not to the extent of town and up."
+    - at 22:35 UTC he asked whether the chair would refine that rule by history, precedent, logic and the program's
+      own constraints.
+  - 5. RULED, answered to the owner in chat at 22:30, 22:34 and 22:36 UTC.
+    - (A) AMENDED. NOT A NEW PATH: ONE TEST ON NEED. Every place needs a staple, and bread grain is the default one. A
+      thorp, a hamlet or a village needs no grain and no mill where another source its land truly gives covers its
+      food need: fish on a coast or a river with good fishing grounds, herds on open grazing, game in a forest with
+      hunting grounds. COVERS MEANS CARRIES THE NEED, not merely present. NOTHING IS FORCED AWAY: such a place keeps
+      whatever mix of fishing, hunting, herding, farming and foraging its land, trade, resources and terrain give,
+      grain fields included where the ground suits them. E-142's words that such places show no grain fields are
+      withdrawn. A town and above still farms its staple or brings it in.
+    - (B) STANDS AS RULED. The one test serves both words: the staple is bread grain, rice, or, in a small place where
+      the land gives it, a substitute source. The mill scales with the bread-grain share and the huller with the rice
+      share. The mill is no food source of its own: it works grain.
+    - (C) VARIETY GROWS WITH SIZE, COUNTED BY KINDS OF FOOD, NOT BY SOURCES: a starch (bread grain, rice), an animal
+      food (herds, fish, game) and plants (gardens, foraging). Fish and game are two sources but one kind.
+      - EXPECTED KINDS: a thorp one, marked lean; a hamlet two; a village three; a town and above three, with a staple
+        that stores, in bulk, farmed or bought.
+      - EACH WILD SOURCE HAS A CEILING, the largest place it can feed as the main food alone. Game: a thorp, and
+        precarious even there, for it is seasonal, lean and the first to run out. Herds: a hamlet; herding peoples who
+        grew have depended on grain bought from farmers. Fish: a village, where the fishing is rich and the catch can
+        be dried, smoked or salted; the salmon peoples of the northwest coast and the fishing peoples of southwest
+        Florida are the precedent for large villages that did not farm. Grain and rice: no ceiling, for they keep for
+        years and move in bulk, which is why towns rest on them.
+      - GARDENS ARE ASSUMED on workable ground, not rolled: nearly every settled household kept a plot. Foraging adds
+        to the plants in forest, riverside and coastal land. Foraging is not a source of the engine today; it enters,
+        if at all, as a small supplement first, where the reader places it.
+      - SMALL PLACES draw variety from their own land, and bought food counts only where a route exists. A town draws
+        it mostly through its imports, which the engine already shows.
+      - A SHORTFALL lowers food security and prints a plain line. It never blocks a birth.
+      - THE PROGRAM'S CONSTRAINTS: no climate field, so terrain stands for what the land gives; old saved towns are
+        read under the rule with nothing stored moved; every figure above is a STARTING FIGURE TO MEASURE over the 720
+        before anything is built.
+  - 6. STAPLE MEASURE 1 SEATED at 22:38 UTC, `session_01FE9mEuUx4jBRCRv8AMZY3w`, a reader on its own branch
+    `lane/staple-measure-2026-12-12`, made at the engine's lane tip `07f4e264dc`, read by name at 22:38 UTC with the
+    branch absent. It takes the place SERVER-VEIL 21 freed; the owner's words go before the queue. ITS START FILE IS
+    AMENDED BY ITS SEATING MESSAGE, which carries the owner's words of point 4 and the reading of point 5:
+    - its question (3) becomes every place where grain or a mill is treated as required (a necessity check, a shortage
+      or a need found missing, an institution's requirement, a coherence rule, an import forced), and at each, what
+      the one test would be for a thorp, a hamlet or a village: which sources count, from which land, and what
+      covering the need is in the engine's own figures; over the 720;
+    - a new question (3b): the kinds and the ceilings over the 720, tier by tier (the towns that meet the expected
+      kinds, with gardens assumed, with bought food and without; the towns that lean on one wild source above its
+      ceiling; today's food security of each); where gardens and foraging would enter the food record, if at all; and
+      what the engine reads today that could stand for a route;
+    - its proposal, question (4), carries the one test that serves the staple, the substitute and the kinds; how old
+      saved towns are read with nothing stored moved; and a builder's units in order.
+  - 7. SERVER-VEIL 22 BRIEFED (builder, by pointer and by guarantee), successor of SERVER-VEIL 21, start file
+    `prompts/START-SERVER-VEIL-22.txt`, pushed with this entry: part B of C17's default rows first, as ruled at 21:42
+    UTC; then C16; then C8; each cured whole and red first; then the proofs once, the hash run from `ab0e8ee077` to
+    its tip, for both seats' cures, and the owner's table with both seats' rows. Its seating message carries the
+    particulars, and no file does. It is seated at the next free place.
+  - 8. THE COUNT: four. SITE-PAGE CREATE V; LOOK LEDGER 12; ENGINE STEP 5; STAPLE MEASURE 1.
+  - 9. THE QUEUE:
+    - SERVER-VEIL 22, at the next free place.
+    - LOOK PEOPLE 4 and the houses' next seat: K7 is built, so they wait for places only.
+    - A fourth veil reader once SERVER-VEIL 22 closes BUILT. It reads every cure of the twenty-first and twenty-second
+      builders at once.
+    - The site's backlog.
