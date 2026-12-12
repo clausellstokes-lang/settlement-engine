@@ -66,7 +66,7 @@ function GoodCard({ good, state, onCycle }) {
 
 function SectionHeader({ label, forced, allowed, _total, isOpen, onToggle }) {
   return (
-    <button type="button" onClick={onToggle} className="cr-goods-head">
+    <button type="button" onClick={onToggle} className="cr-goods-head" aria-expanded={isOpen}>
       <span className="cr-goods-title">
         <span className="cr-goods-label">{label}</span>
         {forced>0 && <span className="cr-goods-strong">{forced} forced</span>}

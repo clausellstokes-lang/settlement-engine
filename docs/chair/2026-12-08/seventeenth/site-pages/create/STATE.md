@@ -2711,7 +2711,7 @@ census row by name, request equal; the only acts a text shows that the census do
 stand open, each sending nothing; `noTextPress` goes; three plants); the region's colon and full stop accepted, its last
 sentence closing with one; and, named not built, where a head's name for a screen reader is computed.
 
-### CURE (b), TRADE'S TWO LISTS ARE GROUPS (E-42; Q's start file (b)): BUILT (this commit)
+### CURE (b), TRADE'S TWO LISTS ARE GROUPS (E-42; Q's start file (b)): BUILT (581b1f68d)
 GUARANTEE: WHILE A TEXT STANDS, "EXPORT GOODS" AND "IMPORT GOODS" EACH STAND OPEN WHERE THEY HOLD A MATCH (A GOOD THE LIST
 THEN SHOWS, THE PANEL'S FILTER WITH THE TEXT), OPENED A RENDER AFTER THE KEY'S ECHO AND ONLY FOR A TEXT THE FIELD STILL HOLDS,
 UNLESS A PERSON'S HAND (A PRESS, EXPAND ALL, COLLAPSE ALL) SET IT WHILE THE TEXT STANDS; EMPTYING THE TEXT RETURNS EACH LIST
@@ -2751,3 +2751,103 @@ THE READER'S TABLE, ADDED:
 | e2e/create-search-echo.spec.js | the frames read Institutions' categories and Services' houses | and Trade's two lists ("T:"), in (1) and (2) |
 RESUME PLAN, CURRENT: (b) built; its picture pair next, pushed alone; then (m) red first on the chair's ruling; (d), (e),
 (h); (i) at the close.
+
+### (b)'S PICTURE: PUSHED ALONE, 89b15ad54 (sent to the chair at once with (b)'s sha, 01:38 UTC)
+`pictures-s-trade-lists/`: Designer mode at 1440 by 900, "guild" typed, the page scrolled to Trade's fold under the held
+field: before (61ebac7b4, both lists shut under "3 matches") above after (581b1f68d, both open on the three goods); a
+production build of each tree by `tools/shootTradeLists.mjs` (new), a stand-in member. Looked at before the push.
+
+### CURE (m), A SCREEN READER IS TOLD WHAT THE EYE IS SHOWN (the owner's word, E-48 point 5; the chair's ruling of 01:11 UTC, E-71): BUILT (this commit)
+GUARANTEE: (i) EVERY HEAD THAT OPENS A LIST SAYS WHETHER IT IS OPEN (aria-expanded): INSTITUTIONS' CATEGORIES AND TRADE'S
+TWO LISTS NOW, AS THE FOLDS AND SERVICES' HOUSES ALREADY DID. (ii) ONCE THE SEARCHED TEXT HAS STOOD UNCHANGED FOR HALF A
+SECOND, ONE POLITE REGION THAT NO EYE SEES SAYS EACH FOLD'S NAME WITH ITS COUNT LINE, IN THE FOLDS' ORDER, IN THE PAGE'S OWN
+WORDS ("Institutions: 8 matches. Available Services: 9 matches. Trade Dynamics: No matches."); IT IS EMPTIED WHEN THE
+TEXT CHANGES AND IS NEVER WRITTEN ON A KEY; IT IS DRAWN ONLY WHILE A TEXT STANDS (FROM THE FIRST KEY, EMPTY UNTIL THE PAUSE), SO
+NOTHING OF THE SECTION AT REST MOVES. In memory only; no new word.
+THE MEANS: `aria-expanded` on Institutions' category head (InstitutionalGrid.jsx, on the line of `fullWidth`, so no line
+moves) and on Trade's `SectionHeader` (TradeDynamicsPanel.jsx); in `ConstraintFolds` (LayeredConfigurationPanel.jsx) a
+`rested` text set by a timer of `REST_MS` (500) on the searched text, cleared in the field's handler when the searched text
+changes, and an `sr-only` paragraph with `aria-live="polite"` after the folds (outside `.cr-folds`), drawn while a text
+stands, that holds the folds' names and `matchWords` lines only while the text that rested is the text that stands.
+WHY IT IS DRAWN ONLY UNDER A TEXT: drawn always (as first built), the held case's rest pin (`e2e/create-search-held.spec.js`
+(4), every box of the section to the pixel) gained one box, `p.sr-only 247 2689.44 1 1`, and went red. A pin re-taken is the
+owner's to sign, and the region has nothing to say at rest, so it is drawn from the first key instead: the pin stands
+unmoved and green. A screen reader meets the region on the first key, before its words come half a second later.
+THE ARM, `sectionSearch.test.jsx` "SITE-PAGE CREATE S, cure (m)", two tests: (i) every head of the three panels' lists
+(11 categories, every house, Trade's two lists) carries aria-expanded equal to what its mark shows, all shut at rest,
+then some opened by hand, then under "guild", then after Collapse All; (ii) by a fake clock: no region at rest; on "g"
+an empty polite `sr-only` region; "g", "gr", "gra" 400 ms
+apart and "grain": nothing written, nor at 499 ms; at 500 the words above; back to the text that rested at once ("grai",
+"grain"): nothing until its own pause; "zzqx" emptied at once, then "Institutions: No matches. Available Services: No
+matches. Trade Dynamics: No matches."; a good found once: "Trade Dynamics: 1 match."; the clear takes it away, and the same
+text again is written only after its own pause. RED AT 89b15ad54 (the arm written first, and again as now written,
+against 89b15ad54's three product files): 2 failed. GREEN at this commit: 2 of 2; the file 54 passed, 2 skipped (the walks).
+PLANTS, each red, each file restored with its sha256 shown equal: M1 Institutions' heads without the state (1 failed;
+InstitutionalGrid.jsx 61c575b643f05251); M2 Trade's heads without it (1 failed; TradeDynamicsPanel.jsx 30d3acebcd70202b);
+M3 the region written on every key (1 failed; LayeredConfigurationPanel.jsx ed9de9192317decc); M4 the rested text
+cleared only when the text empties (1 failed, after the arm was sharpened with "grai" then "grain": as first written it
+was green under M4); M5 the region drawn at rest (1 failed).
+POINT (6)'S ARM, EDITED AS RULED, TO HOLD MORE: (i) under "guild" every card's act (a house, a service, a good; each bag
+seen) is its census row's BY NAME, its request equal; (ii) the acts the census does not hold are "Clear search" (held as
+before) and heads proved, on the form as the walk draws it, to say they stand open, each sending nothing; `noTextPress`
+is gone. GREEN: 2 passed, exit 0 (to 01:51:20 UTC). PLANTS, each red in both tiers, each file restored equal: P6a a good
+pressed under a text writes another value (its three goods named); P6b a button drawn only under a text ("button Plant
+pressed"); P6c Trade's head pressed under a text also writes a good ("button Export Goods57 allowed▲ pressed").
+NAMED, NOT BUILT (the chair's point 4): a head's name for a screen reader runs its label, its counts and its mark together
+("Crafts55 allowed▼"): neither head has a label of its own, so the name is computed from its content, Institutions' in
+`CategorySection`'s Button (InstitutionalGrid.jsx lines 325 to 363: the category, the forced, excluded and overridden
+counts, "N allowed", the mark) and Trade's in `SectionHeader` (TradeDynamicsPanel.jsx lines 67 to 81).
+
+### FOR THE OWNER'S SIGNING, (m): THE CENSUS RE-MADE BY ITS OWN TOOL, OLD BESIDE NEW (the chair reads the diff and signs, E-49 point 1 (c))
+`tests/components/createAdvancedCensus.expected.json`, re-made by `takeAdvanced` with the census test's own seat and draw
+(a recorder copied in for the run and taken out, 01:41:36 to 01:49:44 UTC, exit 0), written whole in the file's own layout
+(`JSON.stringify(_, null, 1)` and a newline), never by hand. It is byte-for-byte the capture of the measure the chair
+accepted (taken in a scratch tree at 00:54 UTC). EVERY ROW THAT MOVED, BOTH TIERS (no other row moved):
+| row | old | new |
+|---|---|---|
+| folded, both tiers | 50, 51 rows | unmoved |
+| opened, both tiers | 387, 388 rows | the same count; only the 13 rows below move |
+| opened row 90, both tiers | `{"kind":"button","name":"Adventuring6 allowed▼","text":"Adventuring6 allowed▼"}` | the same with `"expanded":"false"` |
+| opened row 91, both tiers | `{"kind":"button","name":"Crafts55 allowed▼","text":"Crafts55 allowed▼"}` | the same with `"expanded":"false"` |
+| opened row 92, both tiers | `{"kind":"button","name":"Criminal22 allowed▼","text":"Criminal22 allowed▼"}` | the same with `"expanded":"false"` |
+| opened row 93, both tiers | `{"kind":"button","name":"Defense19 allowed▼","text":"Defense19 allowed▼"}` | the same with `"expanded":"false"` |
+| opened row 94, both tiers | `{"kind":"button","name":"Economy80 allowed▼","text":"Economy80 allowed▼"}` | the same with `"expanded":"false"` |
+| opened row 95, both tiers | `{"kind":"button","name":"Entertainment16 allowed▼","text":"Entertainment16 allowed▼"}` | the same with `"expanded":"false"` |
+| opened row 96, both tiers | `{"kind":"button","name":"Exotic7 allowed▼","text":"Exotic7 allowed▼"}` | the same with `"expanded":"false"` |
+| opened row 97, both tiers | `{"kind":"button","name":"Government20 allowed▼","text":"Government20 allowed▼"}` | the same with `"expanded":"false"` |
+| opened row 98, both tiers | `{"kind":"button","name":"Infrastructure22 allowed▼","text":"Infrastructure22 allowed▼"}` | the same with `"expanded":"false"` |
+| opened row 99, both tiers | `{"kind":"button","name":"Magic11 allowed▼","text":"Magic11 allowed▼"}` | the same with `"expanded":"false"` |
+| opened row 100, both tiers | `{"kind":"button","name":"Religious24 allowed▼","text":"Religious24 allowed▼"}` | the same with `"expanded":"false"` |
+| opened row 384, both tiers | `{"kind":"button","name":"Export Goods57 allowed▼","text":"Export Goods57 allowed▼"}` | the same with `"expanded":"false"` |
+| opened row 385, both tiers | `{"kind":"button","name":"Import Goods57 allowed▼","text":"Import Goods57 allowed▼"}` | the same with `"expanded":"false"` |
+| requests, free and paid | 1032, 1033 acts | 1415, 1416 acts |
+| the 13 heads' acts (both tiers) | e.g. `button Crafts55 allowed▼ pressed`, request {} (each of the 13) | gone: the walk opens each head (it says it is shut) and acts on what it shows |
+| acts new (396 a tier) | none | 282 Institutions cards, e.g. `button Crafts55 allowed▼ > div[role=button] Access to external mill... pressed` requesting `institutionToggles.all::Crafts::Access to external mill` = `{allow:false, require:false, forceExclude:true}` (a required house); 57 goods under each of `button Export Goods57 allowed▼ >` and `button Import Goods57 allowed▼ >`, e.g. `goodsToggles.city_good_Advanced weapons and armor` = `{allow:true, force:true, forceExclude:false}`; each one key of one bag, none forged |
+| acts in both (1019 a tier) | | every request equal, the order kept |
+THE TEST THAT HOLDS IT: `createAdvancedCensus.test.jsx` (as drawn and opened: 2 passed; the walk with
+`CREATE_ADVANCED_REQUESTS=1`: below). Its header names this re-making; its describe title's figures (50/51, 387/388) are
+unmoved.
+WALKS (each end read through a file): `CREATE_ADVANCED_REQUESTS=1` on `createAdvancedCensus.test.jsx`, the re-made
+expectation: 4 passed, exit 0 (at about 02:13 UTC, with the region then drawn at rest; the census draws the form at rest,
+where the region is now not drawn, and holds no paragraph, so its rows are the same); on `sectionSearch.test.jsx` -t
+"point \(6\)", as now built: 2 passed, exit 0 (to 02:20:56 UTC). FREE AND PAID, EVERY ACT THAT EXISTED BEFORE SENDS WHAT IT
+SENT; every new act belongs to a head the walker now opens.
+GATES by name: the 57 files of (b)'s list (the run cut by a restart of the container after 20 green, its other 38 run
+again): 56 green, and the 41 that read the section or the wizard run again after the region's last change: 41 green.
+RED AND NOT MINE: `proseNumerics`, its failure block identical to the base's (md5 78df3013). eslint clean on the five
+files. Browser cases (the scratch config): held 4 of 4 (its rest pin unmoved), echo 2 of 2 (02:16 UTC).
+FOR THE OWNER (m), his to strike: 1. A screen reader now hears whether each category of Institutions and each of Trade's
+two lists is open or shut (old: it heard only the heading's text). 2. Half a second after he stops typing in the search,
+a screen reader hears each section's name and its count, for example "Institutions: 8 matches. Available Services: 9
+matches. Trade Dynamics: No matches." (old: it heard nothing of the counts). Nothing changes for the eye.
+THE READER'S TABLE, ADDED:
+| file | old (its guarantee) | new (its guarantee) |
+|---|---|---|
+| tests/components/sectionSearch.test.jsx | "point (6)": cards not in the census matched to `noTextPress`; acts only a text shows allowed by name ("Clear search", Services' "services, collapse") | every card matched to its census row by name, request equal, each bag seen; acts the census does not hold: "Clear search" and heads proved on the drawn form to say they stand open, each sending nothing; `noTextPress` removed |
+| tests/components/sectionSearch.test.jsx | (no describe) | "SITE-PAGE CREATE S, cure (m)": two tests, as above |
+| tests/components/createAdvancedCensus.test.jsx | header: 1034, 1035 acts | header: this re-making named, 1415, 1416 acts; the describe title unmoved |
+| tests/components/createAdvancedCensus.expected.json | 1032, 1033 acts | re-made by its own tool: see FOR THE OWNER'S SIGNING |
+FOR THE JOINER: no shared file touched (`Disclosure.jsx`, `Button.jsx` unedited).
+RESUME PLAN, CURRENT: (b), its picture and (m) built; (m)'s sha to the chair for its signing. NEXT: (d) (drafted in scratch:
+a group that stood open stays open from the key's own frame in all three panels; its arm the echo case's frame of the first
+letter), (e), (h), and (i) at the close.

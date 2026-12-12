@@ -324,7 +324,7 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
       {/* Category header */}
       <Button
         variant="secondary"
-        fullWidth
+        fullWidth aria-expanded={!isCollapsed}
         onClick={onHeader}
         style={{
           display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: 8,

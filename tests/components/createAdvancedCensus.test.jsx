@@ -10,9 +10,12 @@
  * (389, 390). The expectation was taken through this code on 31da96c5 (Advanced at a desk equal to the base there).
  * SITE-PAGE CREATE M (commit 2b, the one search): re-made by takeAdvanced at its tip, the rows of the owner's point (7)
  * alone moved: one field in (50, 51 as drawn), the three panels' boxes out (387, 388 opened; 1032, 1033 acts).
+ * SITE-PAGE CREATE S (cure (m), the owner's word; the chair's ruling E-71): re-made by takeAdvanced at its tip, the rows
+ * its measure named alone moved: Institutions' 11 category heads and Trade's two list heads say they are shut (opened,
+ * `expanded: "false"`), so the walk opens them where it pressed them and presses every card and good (1415, 1416 acts).
  *
  * THE REQUEST FOR EVERY CHOICE (the config and the four toggle bags the forge reads, store/settlementGenerateAction.js):
- * 1034 acts free, 1035 paid, every row inside a constraint section opened in its turn. About five minutes a tier on
+ * 1415 acts free, 1416 paid (SITE-PAGE CREATE S), every row inside a constraint section opened in its turn. About five minutes a tier on
  * this machine, so it runs when asked by name: CREATE_ADVANCED_REQUESTS=1 (the seat's proofs run it before and after).
  *
  * A rebuild's ruled changes (ruling (2): the ticks off) re-record the rows they name, old beside new in STATE.

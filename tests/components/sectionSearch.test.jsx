@@ -13,7 +13,7 @@ import { useStore } from '../../src/store/index.js';
 import { selectCurrentCatalog } from '../../src/store/selectors.js';
 import LayeredConfigurationPanel from '../../src/components/generate/LayeredConfigurationPanel.jsx';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
-import { nameOf, notAChoice, openSections, requestOf, requests } from '../helpers/createCensus.js';
+import { controlsOf, nameOf, notAChoice, openSections, requestOf, requests, rowOf } from '../helpers/createCensus.js';
 import EXPECTED from './createAdvancedCensus.expected.json';
 import { track } from '../../src/lib/analytics.js';
 
@@ -218,35 +218,19 @@ describe('commit 2b, points (5) and (6): one search, not four; nothing stored', 
 // every request the walk makes with a text standing is one the census makes for that act, and an act that only a text
 // shows ("Clear search", Services' group heads standing open) makes none. Run by name with CREATE_ADVANCED_REQUESTS=1, as the census's walk is.
 // Commit 4 (SITE-PAGE CREATE O): with a text the Institutions categories that hold a match stand open too, so their heads
-// read as the census's shut heads (the mark ▲ taken out like the path), and their cards are walked. The census never
-// presses a card (a category's head carries no open state, so its walk does not go inside), so a card's reference is
-// the same card pressed with NO text, on the form drawn afresh with the categories opened by hand: equal requests.
-// SITE-PAGE CREATE S, cure (b): Trade's two lists stand open with the text too, so their heads read as the census's shut
-// heads and their goods' cards are walked; the census never presses a good (a list's head carries no open state), so a
-// good's reference is the same good pressed with NO text, the lists opened by hand: equal requests.
+// read as the census's shut heads (the mark ▲ taken out like the path), and their cards are walked; SITE-PAGE CREATE S,
+// cure (b): Trade's two lists the same. SITE-PAGE CREATE S, cure (m) (the chair's ruling of 01:11 UTC on 2026-12-12, E-71):
+// every head that opens a list now says whether it is open, so the census itself walks into every category and both of
+// Trade's lists and presses every card and good. So: (i) under a text EVERY CARD'S ACT IS MATCHED TO ITS CENSUS ROW BY
+// NAME, ITS REQUEST EQUAL; (ii) THE ONLY ACTS A TEXT SHOWS THAT THE CENSUS DOES NOT HOLD are "Clear search" and the heads
+// standing open (each a head the census opens shut, which the walk under a text presses open), EACH PROVED, on the form
+// as the walk draws it, TO BE A HEAD THAT SAYS IT IS OPEN, AND EACH SENDING NOTHING.
 const actName = (act) => act.split(' > ').pop().replace(/(No matches|\d+ match(es)?) pressed$/, ' pressed')
   .replace(/\d+/g, '').replace(/, collapse pressed$/, ', expand pressed').replace(/▾/g, '▸').replace(/▲ pressed$/, '▼ pressed');
 const CARD = /^div\[role=button\] /;
-function noTextPress(seat, restore, cardAct) {
-  cleanup(); useStore.setState(seat, true);
-  const c = render(<GenerateWizard isMobile={false} />).container;
-  openSections(c, (b) => !notAChoice(b));
-  // SITE-PAGE CREATE S, cure (b): Trade's two lists open with a text as the categories do, so a good's card is read the
-  // same way, from Trade's fold with its lists opened by hand.
-  const folds = ['institutions', 'trade'].map((id) => c.querySelector(`[data-section-id="${id}"]`));
-  for (const fold of folds) for (const head of [...fold.querySelectorAll('button')].filter((b) => /▼$/.test(b.textContent))) act(() => { fireEvent.click(head); });
-  const want = cardAct.replace(CARD, '').replace(/ pressed$/, '');
-  const card = folds.flatMap((fold) => [...fold.querySelectorAll('[role="button"]')]).find((el) => nameOf(el).slice(0, 80) === want);
-  const before = requestOf(useStore.getState());
-  act(() => { fireEvent.click(card); });
-  const after = requestOf(useStore.getState());
-  act(() => { restore(); });
-  const out = {};
-  for (const k of new Set([...Object.keys(before), ...Object.keys(after)])) {
-    if (JSON.stringify(before[k]) !== JSON.stringify(after[k])) out[k] = after[k] === undefined ? '(absent)' : after[k];
-  }
-  return out;
-}
+// the control an act of the walk names (its kind and name, as the walk keys it), on a form drawn as the walk draws it
+const controlNamed = (c, act) => controlsOf(c, { advanced: true })
+  .find((el) => `${rowOf(el, { advanced: true }).kind} ${nameOf(el).slice(0, 80)}` === act.replace(/ pressed$/, ''));
 const said = (row) => JSON.stringify({ request: row.request, forged: row.forged });
 const WHOLE_OF = { 'button Force Shown pressed': 'Force All', 'button Reset Shown pressed': 'Reset', 'button Exclude Shown pressed': 'Exclude All' };
 describe.skipIf(!process.env.CREATE_ADVANCED_REQUESTS)('commit 2b, point (6): the request for every choice, a text typed', () => {
@@ -270,7 +254,7 @@ describe.skipIf(!process.env.CREATE_ADVANCED_REQUESTS)('commit 2b, point (6): th
         skip: (el) => notAChoice(el) || !!el.closest('.cr-modes'), depth: 1 });
       const census = new Map();
       for (const r of EXPECTED[tier].requests) census.set(actName(r.act), (census.get(actName(r.act)) || new Set()).add(said(r)));
-      const cards = got.filter((row) => !census.has(actName(row.act)) && CARD.test(row.act));
+      const cards = got.filter((row) => CARD.test(row.act));
       // SITE-PAGE CREATE R, cure (k): with the text standing the three bulk buttons read "... Shown" and act on the rows it
       // shows: each such press forges nothing and requests a part of what the census's whole-list press of one fold
       // requests, each key with the census's value, and for a force or an exclusion fewer keys than the whole list.
@@ -281,19 +265,25 @@ describe.skipIf(!process.env.CREATE_ADVANCED_REQUESTS)('commit 2b, point (6): th
             && Object.keys(row.request).length < Object.keys(whole.request).length)));
       expect(narrowed.length).toBe(9);
       expect(narrowed.filter((row) => row.forged || !partOf(row)).map((row) => row.act)).toEqual([]);
-      const odd = got.filter((row) => !cards.includes(row) && !narrowed.includes(row) && (census.has(actName(row.act))
-        ? !census.get(actName(row.act)).has(said(row)) : said(row) !== said({ request: {} })));
       expect(got.length).toBeGreaterThan(100);
-      // acts only a text shows: "Clear search", and Services' group heads (open with a text, so the walk presses them;
-      // with none it opens them to walk their rows, recording no press of their own); each must request nothing (odd)
-      expect(got.filter((row) => !census.has(actName(row.act)) && !cards.includes(row) && !narrowed.includes(row)).map((r) => r.act)
-        .filter((act) => act !== 'button Clear search pressed' && !/ services, collapse pressed$/.test(act))).toEqual([]);
-      expect(odd).toEqual([]);
-      // the Institutions cards a text's open categories show, and the goods of Trade's open lists (cure (b)): each requests
-      // what it requests pressed with no text
+      // (i) every card's act (a house, a service, a good) is its census row's by name, its request equal
       expect(cards.length).toBeGreaterThan(0);
-      expect(cards.filter((row) => row.forged || JSON.stringify(row.request) !== JSON.stringify(noTextPress(seat, restore, row.act)))
-        .map((row) => row.act)).toEqual([]);
+      expect(['institutionToggles', 'servicesToggles', 'goodsToggles']
+        .filter((bag) => !cards.some((row) => Object.keys(row.request).some((k) => k.startsWith(`${bag}.`))))).toEqual([]);
+      expect(cards.filter((row) => !census.has(actName(row.act)) || !census.get(actName(row.act)).has(said(row))).map((row) => row.act)).toEqual([]);
+      // every other act the census holds: its request is the census's for that act
+      const odd = got.filter((row) => !cards.includes(row) && !narrowed.includes(row) && census.has(actName(row.act))
+        && !census.get(actName(row.act)).has(said(row)));
+      expect(odd.map((row) => row.act)).toEqual([]);
+      // (ii) the acts the census does not hold: "Clear search", and heads that say, on the form as the walk draws it, that
+      // they stand open; each sends nothing
+      const unheld = got.filter((row) => !census.has(actName(row.act)) && !narrowed.includes(row));
+      const drawn = mount();
+      const notOpenHeads = unheld.filter((row) => row.act !== 'button Clear search pressed'
+        && controlNamed(drawn, row.act)?.getAttribute('aria-expanded') !== 'true');
+      expect(notOpenHeads.map((row) => row.act)).toEqual([]);
+      expect(unheld.length).toBeGreaterThan(1);
+      expect(unheld.filter((row) => said(row) !== said({ request: {} })).map((row) => row.act)).toEqual([]);
     }, 900000);
   }
 });
@@ -780,5 +770,79 @@ describe('SITE-PAGE CREATE S, cure (b): Trade\'s two lists are groups', () => {
     expect(tradeLists(c)).toEqual([true, true]);
     clearText();
     expect(tradeLists(c)).toEqual([false, false]);
+  });
+});
+
+// ---- SITE-PAGE CREATE S, cure (m) (the owner's word, E-48 point 5; the chair's ruling on its measure, E-71) ----
+// A SCREEN READER IS TOLD WHAT THE EYE IS SHOWN. (i) Every head that opens a list says whether it is open (aria-expanded):
+// Institutions' categories, Available Services' houses, Trade's two lists. (ii) Once the text has stood unchanged for
+// half a second, one polite region that no eye sees says each fold's name with its count line, in the folds' order, in
+// the page's own words; emptied when the text changes or is emptied, never written on a key.
+const regionOf = (c) => c.querySelector('section[aria-labelledby="cr-constraints"] [aria-live="polite"]');
+const heads = (c) => ({
+  institutions: groupsOf(c, 'institutions').map((g) => [g.name, g.head.getAttribute('aria-expanded'), String(g.open)]),
+  services: groupsOf(c, 'services').map((g) => [g.name, g.head.getAttribute('aria-expanded'), String(g.open)]),
+  trade: [0, 1].map((k) => listHead(c, k)).map((h) => [h.textContent, h.getAttribute('aria-expanded'), String(h.textContent.endsWith('▲'))]),
+});
+const misstated = (c) => Object.values(heads(c)).flat().filter(([, state, open]) => state !== open).map(([name, state]) => `${name}: ${state}`);
+describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is shown', () => {
+  test('(i) every head that opens a list says whether it is open, shut and open, with and without a text', () => {
+    const c = drawSection();
+    for (const id of FOLDS) click(headOf(c, id));
+    const h = heads(c);
+    expect([h.institutions.length, h.services.length > 20, h.trade.length]).toEqual([11, true, 2]);
+    expect(Object.values(h).flat().every(([, state]) => state === 'false')).toBe(true);   // every list shut at rest
+    expect(misstated(c)).toEqual([]);
+    for (const id of GROUPED) click(groupsOf(c, id)[0].head);
+    click(listHead(c, 0));
+    expect(Object.values(heads(c)).flat().filter(([, state]) => state === 'true').length).toBe(3);
+    expect(misstated(c)).toEqual([]);
+    typeText('guild');                                            // every group the text opens says so
+    expect(Object.values(heads(c)).flat().filter(([, state]) => state === 'true').length).toBeGreaterThan(20);
+    expect(misstated(c)).toEqual([]);
+    pressIn(c, 'institutions', 'Collapse All');
+    expect(misstated(c)).toEqual([]);
+  });
+  test('(ii) the counts, once the typing rests: two folds and none, in the page\'s words; nothing before the pause', () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    try {
+      const c = drawSection();
+      expect(regionOf(c)).toBeNull();                             // at rest no region is drawn: the section's boxes stand
+      const region = { get textContent() { return regionOf(c)?.textContent ?? ''; } };
+      const rest = (ms) => act(() => { vi.advanceTimersByTime(ms); });
+      typeText('g');
+      expect([regionOf(c).className, regionOf(c).getAttribute('aria-live'), regionOf(c).textContent]).toEqual(['sr-only', 'polite', '']);
+      rest(400);
+      typeText('gr'); rest(400);
+      typeText('gra'); rest(400);
+      typeText('grain');
+      expect(region.textContent).toBe('');                        // nothing written while the keys come
+      rest(499);
+      expect(region.textContent).toBe('');
+      rest(1);
+      expect(region.textContent).toBe('Institutions: 8 matches. Available Services: 9 matches. Trade Dynamics: No matches.');
+      expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(['8 matches', '9 matches', 'No matches']);   // the lines' own words
+      typeText('grai'); typeText('grain');                        // back to the text that rested, at once: not on the key
+      expect(region.textContent).toBe('');
+      rest(500);
+      expect(region.textContent).toMatch(/^Institutions: 8 matches\./);
+      typeText('zzqx');
+      expect(region.textContent).toBe('');                        // the text changed: emptied, not written
+      rest(500);
+      expect(region.textContent).toBe('Institutions: No matches. Available Services: No matches. Trade Dynamics: No matches.');
+      const one = PIN.texts[''].trade.rows.find((g) => PIN.texts[''].trade.rows.filter((x) => x.toLowerCase().includes(g.toLowerCase())).length === 1);
+      typeText(one); rest(500);
+      expect(region.textContent).toMatch(/Trade Dynamics: 1 match\.$/);
+      clearText();
+      expect(regionOf(c)).toBeNull();                             // gone with the text
+      rest(1000);
+      expect(region.textContent).toBe('');
+      typeText('grain');                                          // the same text again: written only after its own pause
+      expect(region.textContent).toBe('');
+      rest(500);
+      expect(region.textContent).toMatch(/^Institutions: 8 matches\./);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

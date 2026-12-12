@@ -97,6 +97,9 @@ function DeepSection({ id, label, hint, collapsedHint, Panel, open, onOpenChange
   );
 }
 
+// SITE-PAGE CREATE S, cure (m): how long the text stands unchanged before the region says the folds' lines.
+const REST_MS = 500;
+
 // The words a fold's line says while the section's search holds a text (the owner's ruled words, 2026-12-09).
 function matchWords(n) {
   return n === 0 ? 'No matches' : n === 1 ? '1 match' : `${n} matches`;
@@ -133,8 +136,21 @@ function ConstraintFolds() {
     services: useServicesMatchCount(query, filterOf('services')),
     trade: useGoodsMatchCount(query, filterOf('trade')),
   };
+  // SITE-PAGE CREATE S, cure (m) (the owner's word, E-48 point 5; E-71): A SCREEN READER IS TOLD THE COUNTS ONCE THE TYPING
+  // RESTS. One polite region no eye sees says each fold's name with its count line, in the folds' order, in the page's own
+  // words, once the searched text has stood unchanged for REST_MS; emptied when that text changes, so it is never written
+  // on a key. It is drawn only while a text stands (from the first key, before its words), so nothing of the section at
+  // rest moves. In memory only.
+  const [rested, setRested] = useState('');
+  useEffect(() => {
+    if (!query) return undefined;
+    const t = setTimeout(() => setRested(query), REST_MS);
+    return () => clearTimeout(t);
+  }, [query]);
+  const spoken = query && rested === query ? `${DEEP_SECTIONS.map((s) => `${s.label}: ${matchWords(counts[s.id])}`).join('. ')}.` : '';
   const onQuery = (text) => {
     setTyped(text);
+    if (searchText(text) !== query) setRested('');
     if (!searchText(text)) setQueryOpen({});
   };
   const openOf = (id) => (query ? (queryOpen[id] ?? matched[id] > 0) : !!restOpen[id]);
@@ -155,6 +171,7 @@ function ConstraintFolds() {
           />
         ))}
       </div>
+      {query && <p className="sr-only" aria-live="polite">{spoken}</p>}
     </>
   );
 }
