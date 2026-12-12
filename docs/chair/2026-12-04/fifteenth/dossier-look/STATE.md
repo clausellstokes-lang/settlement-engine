@@ -75,6 +75,23 @@ the edge bundles' freshness and reproducibility guards, red identically at the b
 of reds (`shards/PREJOIN`, `shards/PDFTIP`). eslint clean on the 11 changed files. The composer is in neither stored record's tabs,
 so the signing tool's rows do not move.
 
+## W3'S PICTURES (CONFIRMED, the commit is this section's own, pushed alone)
+`docs/chair/2026-12-11/eighteenth/look-ledger/pictures/w3/` (`w3-1440.png`, `w3-390.png`, its README): in the app, old (the build
+at `cb0bc50a88`) beside new (at `201d420feb`), at 1440 and 390, deviceScaleFactor 2, the container's Chromium, the owner's page, one
+siege metropolis (seed `rw3-metropolis-under_siege-1`): a chain card's chip, the flows' count, a service row's pill, a house's tag,
+the Compendium's ladder entry. Read by name: the pictures seat's tools (`lane/dossier-look-ledger-pictures-2026-12-11` at 3bfdd3ad71:
+`HOW.md`, `ledgerApp.mjs`, `compose.py`) and the rebuild guard's `proofPages.mjs build`. NAMED: the pill's row carries an open
+district hint on both sides. THE COMPOSER'S ROW IS NOT A PICTURE: the composer did not mount on the owner's page as this run opened
+it; the particulars went to the chair by message (COMMON point 7); its words old beside new are in the README and held by the arm.
+
+## FOR THE FAMILIES (LOOK LEDGER 11)
+W3 `46e6a99cad` and row 7 `201d420feb`, picked in that order after the colon and "Via": `git cherry-pick 63eff76e59 6f45ad2b14
+46e6a99cad 201d420feb` (the STATE hunks conflict on a family's branch: take the family's own STATE). Row 7 touches no look file.
+Sites of the other look lanes that print the word family outside the kit, read by name and never changed: the houses' lane at
+ff035b0a22, `src/components/organic/proving/ServicesBill.jsx` ("N impaired", as LOOK LEDGER 10 named it); the people's lane at
+0bbf67c88e, the same `ServicesBill.jsx` line 188 ("N impaired", the clerk's word on a category head); its `EconomicsLedger.jsx` and
+`economicsView.js` are the look's own and take the word by the pick.
+
 # LOOK LEDGER 10 (the eighteenth chair; `git rev-parse HEAD` at seating: 3ebf6b02b6ecb9606167efce5b889e7a4e369092; seated 2026-12-12, the first clock read 19:09 UTC; this section written from 19:22 UTC; CLOSED `LOOK LEDGER 10 BUILT 46e6a99cad`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-10.txt` on the record (its first paragraph ends "written
 19:02 UTC on 2026-12-12)", checked; the record at fa7faadfb4); COMMON-EIGHTEENTH read whole; LOOK LEDGER 9 below read whole;
