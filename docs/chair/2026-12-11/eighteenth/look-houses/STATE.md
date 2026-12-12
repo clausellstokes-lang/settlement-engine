@@ -74,7 +74,9 @@ house's popover card (its trigger carries aria-expanded too; the register opens 
 side; the roundings are held equal at rest); arm (k) added.
 RED AT ITS BASE (241251376): no test runs (the register does not resolve). GREEN AT ITS TIP: the whole file, 20 of 20, in 260 s on this container (01:00 to 01:05 UTC): every state on both fixture
 towns, the eight hand-built cases and the first three births a size; (j) on all sixty; (f), (g), (h), (i), (k). THE LONG RUN
-(all sixty through the table) is not yet measured at this push: the 260 s holds three births a size, not sixty.
+(`LOOK_PATTERN_LONG=1`, all sixty through the whole table), at 8e94f54ca: GREEN, 20 of 20, in 463 s (01:27 to 01:35 UTC).
+The whole table passes five minutes, so three births a size in every run stands (E-40 point 4 (ii)); the 260 s above is the
+every-run arm, not the whole table.
 THE CENSUS: `tests/lint/houseDescReader.walker.test.js`, one row appended in this lane's block (the register's `f.desc`,
 one read). `tests/lint/.prose-numerics-baseline.json`: the share's ONE row appended (`PowerRegister.jsx`, `{r.power}`,
 floatInterpolation), no ceiling raised: the file stands red by exactly that row (FOR THE OWNER'S SIGNING). The other walkers
@@ -114,18 +116,19 @@ for "a hidden power's name on a players' page" puts a power's name where the liv
 - No colour stands for a power or a kind of tie; no "↑", "↳", "⚠" or kind glyph; chips and badges are words in ink; a power in
   a legitimacy crisis carries one red rule above its entry, where the live row is tinted and marked.
 - Heads in sentence case ("The seat and its contenders (3)", "The powers (5)", "The web (4)", "The ladder").
-- A power card and a roster row open together with others, where the live tab keeps one open at a time.
+- A power card and a roster row open together with others, where the live tab keeps one open at a time. RULED (the chair,
+  01:33 UTC, E-72): a fold opens and shuts alone, a rule of the whole look. The guard holds it by its read of the live tab
+  (each one-at-a-time fold opened in turn and kept, its head comment), so no pending line is written for it.
 - The jump reads "Holds power" (no "↑"); its description, heard by a screen reader and shown on hover or focus, is the live
   label ("<power> holds power, jump to its power card"). At 390 the hint's panel is cut off at the window's edge (the kit's,
   K6).
 - The section folds (the seat, the powers, the web, the ladder) show no mark that they fold until the kit's sixth commit.
 
 ## FOR THE OWNER'S SIGNING (LOOK HOUSES 6)
-- `tests/lint/.prose-numerics-baseline.json`: ONE row appended, no ceiling raised (E-66 point 4 (b); read by the chair at
-  01:11 UTC, E-71; signed on the record after the push): `src/components/organic/proving/PowerRegister.jsx`, line 195,
-  floatInterpolation, `{r.power}` (the share). Rows 183 to 184; the total against its reviewed ceiling of 181, 183 to 184;
-  floatInterpolation against 123, 124 to 125; percentToken against 42, unmoved at 43. Held by `tests/lint/proseNumerics.test.js`,
-  red at the base by its own rows and red by exactly this row more.
+- Nothing open. The share's ONE row of `tests/lint/.prose-numerics-baseline.json` (`PowerRegister.jsx`, line 195,
+  floatInterpolation, `{r.power}`; rows 183 to 184, floatInterpolation 124 to 125, percentToken unmoved at 43) is SIGNED BY
+  THE CHAIR, E-72 point 5 (b). No ceiling is moved; the ceilings' case stays red on this branch by the doubled rows until
+  their tabs switch.
 
 ## FOR THE JOINER (LOOK HOUSES 6)
 - Rows appended: `tests/lint/houseDescReader.walker.test.js`, one (the register's `f.desc`); `tests/lint/.prose-numerics-baseline.json`,
@@ -135,10 +138,14 @@ for "a hidden power's name on a players' page" puts a power's name where the liv
 
 ## RESUME PLAN (a successor can start here alone)
 1. Fetch this branch by name and stand at its tip; `npm ci`; the signing tool EQUAL (202, 202).
-2. THE LONG RUN of Power's guard, if this seat's close does not give its figure: `LOOK_PATTERN_LONG=1 npx vitest run
-   tests/ui/powerRegisterProves.test.jsx` in the background, its time and verdict into STATE (E-40 point 4 (ii)).
-3. If this seat did not reach it: the houses' frozen towns hold Power (LOOK HOUSES 4's UNIT 2 (a) and (b), Power in
-   Services' place), whole or not begun. Then Power's pages and pictures (picking K5, and K6 when the record names it).
+2. Read the chair's record from E-70 on (the controls' names, the hint's panel and K6, the signing, the fold rule).
+3. Power's frozen towns: the houses' frozen towns hold Power (LOOK HOUSES 4's UNIT 2 (a) and (b), Power in Services' place),
+   whole or not begun. Then Power's pages and pictures (picking K5, and K6 when the record names it). Defense is not begun.
+
+## CLOSE
+`LOOK HOUSES 6 BUILT 8e94f54ca` (with this STATE's push after it): unit P, Power's guard alone and red (241251376) and the
+register green with its fourteen plants (8e94f54ca), the long run green in 463 s. The frozen towns not begun (the seat's
+line): the resume plan above.
 
 # LOOK HOUSES 5 (the eighteenth chair; `git rev-parse HEAD` at seating: d3c431a37d23fd5cb094ecb6df9c181c012c7f26, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 22:36 UTC, 2026-12-11; the record at 10d430879e)
 
