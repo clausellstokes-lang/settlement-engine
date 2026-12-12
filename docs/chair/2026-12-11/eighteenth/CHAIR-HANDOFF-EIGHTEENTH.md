@@ -4202,3 +4202,75 @@ The pick-up file beside this one is kept current; this file is the record of rul
       changes, never on a key.
     - (d) NAMED, NOT BUILT: a head's name for a screen reader runs its label, its count and its arrow together.
   - 7. THE COUNT IS FOUR: SERVER-VEIL 17, LOOK HOUSES 6, SITE-PAGE CREATE S, LOOK FRAME 5.
+- **E-72 THE PREVIEW OF THE OWNER'S ORDER IS SENT; THE FLOWS' GROUPS ARE PRE-RULED FOR UNIT O2; POWER'S TWIN IS PUSHED
+  AND ITS ONE ROW IS SIGNED (written 01:33 UTC on 2026-12-12).**
+  - 1. PUSH 70 LANDED: the record at 4814ab1cb1c4a1b632d518e6ba6f0492c03dd8b6, remote equal to head, 01:23 UTC. The
+    chair's private notes were brought up to date and sent to the owner at 01:21 UTC.
+  - 2. THE PREVIEW, SENT TO THE OWNER AT 01:28 UTC WITH NO QUESTION. Two pictures: the top of the section close, old
+    beside new, and the whole section, old beside new. WHAT IT IS: a picture composed by the chair, not built code.
+    The minted page of the sample city's Economics twin (`look-f2-economics-city.html`, the look's own lane at
+    302143f90b) was served from scratch with the site's own type and paper; the section "Economic flows (38 active)"
+    was captured as minted, then captured again after its cards were moved IN THE OPEN PAGE ALONE by the rule of E-71
+    point 2: no file of any lane was edited. WHAT IT SHOWS: on the left today's 38 flows in the record's order, each
+    card with its kind in the margin; on the right the same 38 by kind and A to Z inside: Food security 3;
+    Manufacturing & crafts 5; Trade & entrepôt 8; Defense & security 3; Healing & medicine 2; Knowledge & information
+    3; Arcane & magical 2; Religion & civic 2; Entertainment & culture 2; Criminal economy 1; Service economy 7. Each
+    kind is said once by the kit's group label with its count, no card prints its kind, and every card stands flush
+    left. The built form follows from LOOK LEDGER 5's unit O2, and the owner gets the built pages old beside new
+    again.
+  - 3. TWO FACTS THE PREVIEW RESTS ON, read in the code by the chair.
+    - (a) TODAY'S ORDER OF THE FLOWS is the record's own (`eco.activeChains` as the engine leaves it). In the sample
+      city it runs roughly by state, the vulnerable first, then the running, then the operational, with the kinds
+      mixed; the page prints no rule that says so. His word replaces it for the flows; a flow's state stays the
+      clerk's word on its card, and the filter "Issues" still gathers the troubled ones.
+    - (b) THE KINDS' OWN SEQUENCE is the model's (`src/data/supplyChainData.js`, `SUPPLY_CHAIN_NEEDS`): Food Security;
+      Raw Materials & Fuel; Manufacturing & Crafts; Trade & Entrepôt; Defense & Security; Healing & Medicine;
+      Knowledge & Information; Arcane & Magical; Religion & Civic; Entertainment & Culture; Criminal Economy. The
+      sample city holds ten of the eleven.
+  - 4. PRE-RULED FOR UNIT O2, beside E-71 point 2 (e). The measure table of O2 is checked against these lines; a
+    disagreement is a STOP.
+    - (a) THE GROUPS OF THE FLOWS stand in the model's sequence of point 3 (b). The twin reads that sequence from the
+      model's own list where the tab already carries the module; where it does not, a named copy held equal to the
+      model's list by a test. A flow whose kind the list does not hold (a custom chain's among them) stands in a group
+      after those, such groups A to Z among themselves. THE SERVICE ECONOMY IS THE LAST GROUP. A kind with no card
+      drawn prints no label.
+    - (b) A LABEL'S WORDS are the kind as the card's margin prints it today, in the same case: no word is new, and the
+      guard holds each card under the label that equals the kind its live card prints. The label "Service economy"
+      takes its count like the others.
+    - (c) NO CARD UNDER A LABEL PRINTS A KIND IN ITS MARGIN: a flow's card loses the margin and stands flush left. A
+      SERVICE'S CARD loses the word "Service"; the word "Export", or the tag that says its export has stopped, runs in
+      after the clerk's word as the entry's particular, in today's words.
+    - (d) UNDER A FILTER the cards drawn keep this order; a label's count is the count of the cards drawn under it; a
+      group with no card drawn is not drawn; the filters' own words and counts are unmoved.
+    - (e) THE PENDING LINES: one for the order (E-71 point 2 (h)); one for the kind said by its group's label and not
+      on the card; one for a service's "Service" not printed. Two plants beside E-71's three: a card that prints its
+      kind under its label; a label that counts a card not drawn.
+  - 5. LOOK HOUSES 6: POWER'S TWIN IS PUSHED, `8e94f54caf7d383298f7f70eccc1416940366299`, committed 01:23 UTC: the
+    register, its view, its sheet, the guard's corrections and STATE.
+    - (a) THE CHAIR READ THE PUSHED DIFF at 01:33 UTC: the baseline's diff, the walker's line, the view, the sheet and
+      the roster's lines of the register. The jump's hint is the live expression word for word (the live label at
+      `PowerStrata.jsx` line 348). The description's read passes the same gate as the live read (`powerDescShownOf`).
+      The share is printed once, on the roster's row, and is empty where the live tab holds none.
+    - (b) **SIGNED BY THE CHAIR (E-49 point 1 (c)), the second signing of this chair after E-61 point 3.** ONE ROW of
+      `tests/lint/.prose-numerics-baseline.json`: `src/components/organic/proving/PowerRegister.jsx`, line 195,
+      floatInterpolation, `{r.power}`, the twin's double of the live row (`PowerStrata.jsx`, `{r.power}`). The three
+      conditions: the change is ruled (E-66 point 4: the share's own row appended, no ceiling raised); the seat gave
+      the figures old beside new from the file's own test (E-71 point 5 (b)); the chair read the diff and counted both
+      files itself: rows 183 to 184; floatInterpolation 124 to 125; percentToken 43, unmoved; one row added, none
+      removed, none moved. NO CEILING IS MOVED (181 in all; 123; 42). The ceilings' case stands red on the houses'
+      branch by three doubled rows, the Economics twin's one print in two classes and this one; each leaves at its
+      tab's switch, when the live row goes. WHAT THE SIGNING IS: the row stands in the baseline as ruled and no seat
+      takes it again; it raises no ceiling now or later. At the final tree the joiner reads the count against the
+      ceilings after the switches; a row still above them then comes to the chair by its name.
+    - (c) THE WALKER'S LINE (`tests/lint/houseDescReader.walker.test.js`: one read of the register, in the lane's
+      block, with the live row's class) is E-21 point 5 (a)'s form, and the seat's measure named it: accepted. It pins
+      no total.
+    - (d) RULED ON THE SEAT'S LIST FOR THE OWNER: every line of it is a form of E-66 point 4 or of E-70 point 5 and
+      stands. One line is ruled here for the whole look: A FOLD OPENS AND SHUTS ALONE. The live Power tab keeps one
+      card open at a time; the look does not carry that. A reader who compares two powers keeps both open, and the
+      kit's fold holds no state of its neighbours. One pending line a tab where the live tab shuts a neighbour.
+    - (e) STILL THE SEAT'S: the long run of Power's guard, its time and verdict into STATE, then its close. Power's
+      frozen towns, pages and pictures are LOOK HOUSES 7's.
+  - 6. THE SCRATCH SERVER the chair started for the preview was stopped by its own process at 01:28 UTC. THE COUNT IS
+    FOUR and unchanged: SERVER-VEIL 17, LOOK HOUSES 6, SITE-PAGE CREATE S, LOOK FRAME 5. The next place that frees
+    goes to LOOK LEDGER 5; its seating message names point 4 above as newer than its start file.
