@@ -10414,3 +10414,67 @@ The pick-up file beside this one is kept current; this file is the record of rul
     - LOOK HOUSES 10;
     - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
     - the site's backlog.
+- **E-147 ENGINE STEP 5 CLOSED BUILT AT ITS LINE; SOUTH ASIAN MEASURE 1 SEATED IN ITS PLACE; THE STAPLE BUILDER'S AND
+  LOOK PEOPLE 4'S BASES HELD; PUSH 143 LANDED (written 23:50 UTC on 2026-12-12).**
+  - 1. PUSH 143 LANDED at 23:33:29 UTC: the record's remote equal to its head at
+    `5b4b9a166c738dc170c8a66e67995cc506f20105` (E-146). The hook exited 0.
+  - 2. STAPLE BUILD 1'S BASE HELD (queued 23:29:53 UTC): the tip letter for letter, its branch made at it, the hook
+    installed; the push gates at their ceilings; 148 test files found by search, with 8 files (16 tests) red at its
+    base and none of them its own. ACCEPTED by message at 23:34 UTC.
+    - ITS READING OF THE MIX, ACCEPTED as the ruled rule read right:
+      - the leaning grain takes .8 wherever it can grow, and the ground's other grain takes the rest (rice on wet
+        ground, else bread grain);
+      - so a Mesoamerican-inspired birth on wet ground reads maize .8, rice .2 and bread grain 0, and needs no mill
+        (ruling (b): maize is ground at home);
+      - the 8 such births in the 720 show in U5's table by name.
+    - Told: the South Asian reader's figures for the food words reach it through the record before U6.
+  - 3. LOOK PEOPLE 4'S BASE HELD (queued 23:33:55 UTC): the tip letter for letter after a fast-forward; the walker
+    files' reds as LOOK PEOPLE 2's table names them, file for file; the twin's guard 14 of 14; the signing tool EQUAL
+    at 202. ACCEPTED by message at 23:34 UTC.
+    - The red it foresaw is RULED NOT A STOP: after the colon pick, `organicOneForm` reads red on the roll's own
+      labels until unit 2 cures them. Units 1 and 2 go out in one push, each commit separate, the red named in unit
+      1's commit and STATE.
+    - The twin's guard's PENDING line ("labels with no colon") moves with the ruled change, named old beside new.
+  - 4. ENGINE STEP 5 CLOSED `ENGINE STEP 5 BUILT d1970ef666` (queued 23:45:58 UTC), at its line. Its last docs-only
+    commit set one row to its catalogue id; the lane is at `c96026e7cf`. It was read idle with nothing unpushed at
+    23:49 UTC, its count by the harness 386,481.
+    - Unit 3 stands as signed at 23:23 UTC (E-146 point 4), with:
+      - its two proof files;
+      - the holder moved and named, a thorp's and a hamlet's imports reading Salt, camel_herds, Grain where they read
+        Salt, Grain;
+      - the display readers' 54 files on the tip, reading the base's 4 reds and no more;
+      - its gates: 1,089 passed, 14 failed (writerReach 9, observedShapeReaders 5), titles equal to the base's by md5.
+    - THE REGISTER WRITE WAS NOT MADE, and that STANDS.
+      - Its own permission check refused it, and nothing was tried in its place.
+      - By the script, condition 1 could not be met anyway: the write rebuilds the whole baseline, folding all nine
+        stale members, and refuses while 13 signed dark identities are unbanked.
+      - THE LIST HELD: the signed 22, with `factionWants on economicState` out and `because on plan` in as stale;
+        writerReach red 9 of 52 as at the base; dark 1,410.
+    - Unit 2 is NOT STARTED: by its estimate it would pass the line. STATE holds its RESUME PLAN.
+    - RULED FOR THE SUCCESSOR, ENGINE STEP 6, whose start file is owed:
+      - (a) WRITERREACH'S REGISTER BROUGHT TO THE SIGNED LIST is one unit of its own: the nine stale members out, the
+        13 signed dark identities in. The diff is read by the chair before it lands, and is made by hand on exactly
+        those rows if the script cannot make it.
+      - (b) A RAW ID IN A PRINTED LIST, named and measured, not cured: the trade list prints an entry as it is given,
+        so the holder's fixture prints `camel_herds` as its id. That held at village and above before unit 3, and
+        holds at a thorp and a hamlet now. Measure over the 720 whether any printed list shows a catalogue id; where
+        one does, the cure is the catalogue's label.
+      - (c) The seat's own flag for unit 2 (a): a good with no id is read by its printed name, and the catalogue's
+        loose match still gives some an id (Herbs to arcane_reagents). Those are shown beside the table's none.
+      - (d) One earlier proof table of the lane, `data/u3a-forms.md`, lists one row's label among the carried. It is
+        set to the row's catalogue id, docs only.
+  - 5. SOUTH ASIAN MEASURE 1 SEATED at 23:50:12 UTC, `session_01FE9mEwNZAHpBqvXqkCLfMr`, in the place ENGINE STEP 5
+    freed, first in the queue as the owner's word.
+    - The engine lane was read by name at `c96026e7cf` at 23:49 UTC, and its new branch was absent. Its record is
+      `5b4b9a166c`.
+    - Its seating message adds two things: the goods' buckets, read when it judges a South Asian town's goods; and its
+      question (4) given its own table, for the staple builder's word unit.
+  - 6. THE COUNT IS FOUR: SERVER-VEIL 22, STAPLE BUILD 1, LOOK PEOPLE 4 and SOUTH ASIAN MEASURE 1.
+  - 7. THE QUEUE, in order:
+    - LOOK LEDGER 13;
+    - LOOK HOUSES 10;
+    - ENGINE STEP 6: unit 2, then (a) to (d) above, then unit 3b (start file owed);
+    - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
+    - the site's backlog.
+    - When STAPLE BUILD 1 stops before U5, the chair names `c96026e7cf` (unit 3, the goods' buckets) as the engine tip
+      it merges one way.
