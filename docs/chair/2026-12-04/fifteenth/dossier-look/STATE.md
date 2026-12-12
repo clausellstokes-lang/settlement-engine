@@ -105,6 +105,28 @@ its count ("Arcane & magical 2" ... "Service economy 7", "Trade & entrepôt 8" o
 flush left; a service's card reads "Banking & Finance  Operational Export" where it read "Banking & Finance  Service Export
 Operational" with "Service" and "Export" in the margin. The exports, local goods and needs read A to Z.
 
+## UNIT O2, RESOURCES (CONFIRMED, 1c606dbdec3ae1a5f613cc36e9749153982a2f74)
+Changes `ResourcesLedger.jsx`, `resourcesView.js` and `tests/ui/resourcesLedgerProves.test.jsx`; nothing else. As E-76
+point 3 rules: the cards in the four stages' sequence, A to Z by the printed name inside a stage (the live tab orders a
+stage by the record's key); what the land offers, Depleted, Abundant, the proven grounds, the commodities (the failed mark
+not counted), the export potential (no value printed under accent b) and the terrain's effects A to Z; the gaps as today.
+THE GUARD: `ruledLiveListsOf` puts the live rows in the ruled order (the stages' sizes the record's own groups, as the
+live tab draws them) and the twin's rows are compared one for one; one pending line (the order). At 0b10c0f52 (the guard
+on the old twin): 8 of 11 RED (the rolls). At 1c606dbdec: 11 of 11 (about 3.5 min).
+| Plant (each taken out; both files' sha256 equal after) | Red |
+|---|---|
+| two cards of a stage out of order | the corpus (entries) |
+| two stages out of order | the corpus (entries) |
+| a roll out of order (Abundant by the key) | fixture, corpus, hand-built (roll items) |
+| the commodities in the record's order | fixture, corpus, hand-built (roll items) |
+| the gaps re-ordered | the corpus (entries) |
+| the exports out of order | the corpus, hand-built (entries) |
+SIDE GATES, by name: `organicSectionList`, `organicLedgerTowns`, `organicOneForm`, `chainPrintSites`,
+`economyReadModelCoverage`, `dossierMountRegistry`, `presumedThings`: 124 of 124. `factLayers` red at the base, the same row.
+FOR THE OWNER, old beside new: Resources' rolls read A to Z ("Ancient Grove, Extensive Grain Fields, Hunting Grounds, Stone
+quarry, Wild Foraging Areas" where they read by the record's key); the commodities A to Z, where they read as each ground
+followed by what it added; the cards keep their stages, A to Z inside. No word changed.
+
 ## FOR THE FAMILIES
 THE HELPER IS TWO COMMITS, picked together, in order:
 | Unit | Commits | Pick |
