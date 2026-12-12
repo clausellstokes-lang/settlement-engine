@@ -217,6 +217,89 @@ disk: A LOCAL SERVER TO DRAW THE SITE'S FONTS WAS REFUSED BY THIS SESSION'S PERM
 a scratch directory; its reason, "undermining oversight"); nothing was tried in its place, so the pictures draw the
 browser's fallback faces, the same on both sides.
 
+## UNIT C2, THE BAR'S OWNER'S FACE: THE MEASURE (CONFIRMED, 00:31 to 00:37 UTC; read in the code at 90f363ea0; NOTHING BUILT)
+WHAT THE LIVE HEAD HANDS THE OWNER'S SAVED FACE (`SettlementDossierHero.jsx:78`: `OutputContainer readOnly saveId
+onRenameSettlement suppressNarrativeCta={!editMode}`), FIELD BY FIELD, beside what the part is handed today:
+| Field (live) | On the owner's saved face | On a visitor's face (the part today) |
+|---|---|---|
+| `settlement` | the raw record: name (the rename's value too), tier, population, route, threat | the same six reads |
+| `stressObj` | the host's first stress entry | the same |
+| `readOnly` / `saveId` | true / the save's id (the rename's provenance, `entityId`) | true / null: not handed |
+| `allowRename` / `onRenameSettlement` | true / SettlementDetail's persist; `nameEditable` TRUE: the name is the live `EditableInline` ("Edit settlement name", the edit event, the provenance) | false / none: not handed |
+| `queueEdit` | the store's; unused (`!readOnly` is false) | unused: not handed |
+| `narrativeButtons` | `DossierNarrativeButtons`, `narrativeEnabled` true (`isConfigured ? !!saveId : true`), `suppressNarrativeCta` true at rest: on a narrated town ONE flipping button, "View Narrative" / "View Raw Simulation" (`storeShowNarrative`, `setShowNarrative`), disabled while a regeneration runs; first narration in flight: a progress chip (`aiLoading`, `displayProgress`); in edit mode the paid Generate/Regenerate in the head too | nothing (a configured build): not handed |
+| THE BAND UNDER IT (`OutputContainer.jsx:870-875`, gate `!playerView && !hideHeader && !publicDossier`) | "‹ Library" (`navigate('settlements')`) and `LifecycleSpine stage` (draft, saved, canon, simulated, shared: from the save entry's `is_public`, the realm, the phase, the save; no `onStep`) | not drawn |
+| THE HOST (`SettlementDetail.jsx:490`) | "Back to list" (clears the detail) | not drawn |
+EACH THING THE RULED BAR CARRIES ON THAT FACE, AND THE KIT'S DEVICE FOR IT:
+| Thing (ruling) | Device | Handed beyond a visitor's face |
+|---|---|---|
+| THE ONE WAY BACK, "‹ Library" (E-51 point 3 (d) (iii); "Back to list" one control with it) | the kit's verb in its action form (K2) | `onBack` (the host's navigation) |
+| THE NAME, renamable | NONE IN THE KIT: the live `EditableInline` (a primitive of the app) or a device the kit lacks. NAMED FOR THE RULING; the samples draw it as a pressable name | `onRename`, `saveId` (its provenance) |
+| THE PARTICULARS; THE THREAT AND THE STRESS | as today (the clerk's word) | nothing |
+| THE SEAL | as today | nothing |
+| THE FIVE STEPS, none acting (E-51 point 3 (d) (ii); measured R4) | NONE IN THE KIT: a list with the current step announced (the samples' `Band`, the live `LifecycleSpine`'s words and hints) | `stage` (the host derives it) |
+| THE CHOICE OF VIEW on a narrated town (unit M's form) | the kit's verb, pressed and unpressed, in one named group | `narrated`, `showing`, `onShow`; and `busy` while a regeneration runs (the live toggle is disabled then) |
+| THE RENAME's place on the name's line with the choice | the samples' line wrapper | nothing |
+WORDS THAT DEPART, for the guard's PENDING list: "Back to list" not drawn (one way back); the phase chip and the "Raw" or
+"Narrated" chip not drawn (E-51 point 3 (d) (i), (ii)); THE CHOICE'S TWO WORDS "Narrated" and "Raw" where the live head
+prints "View Narrative" / "View Raw Simulation" (E-58 point 4 (c), the chip's own words); the progress chip and the paid
+verbs of edit mode go to the rail (its live part, LOOK FRAME 5's), not the bar.
+THE PART'S GUARD, what changes and what is new: (1) the signature grows by `onBack`, `onRename`, `saveId`, `stage`,
+`narrated`, `showing`, `onShow`, `busy`, each a value or callback its host already holds; (2) THE AUDIENCE: the part
+decides the rename by the live row's own `nameEditable` expression over the same props, and the band by the live gate
+(`!playerView && !hideHeader && !publicDossier`), never by a prop of its own; (3) words: the owner's PENDING lines above;
+(4) THE OWNER'S PAGE, the module's one state not a visitor's, joins every run, with its own arms; NEW ARMS: each verb acts
+(the way back calls `onBack`; the choice calls `onShow` with the other view; a commit of the name calls `onRename`); no
+step acts; the choice is inert while `busy`; on every visitor's face still no control (the arms of unit C stand); the
+plants: a verb on a visitor's face, a step that acts, the rename decided by a prop of the part's own, the choice handed a
+word the chip does not print, the band on a players' page.
+KINDS THE FIXTURE TOWNS DO NOT HOLD (hand-built): a narrated owner's town, showing the narrative and showing the raw; a
+regeneration in flight; a first narration in flight (the progress chip: which side of the bar it lands on is the chair's);
+the steps canon, simulated and shared (the towns are saved drafts); edit mode; a rename in flight.
+THE SIZE: the part from 42 lines to about 110; its sheet from 25 to about 55; the guard from about 330 lines to about 480;
+the plants about eight more. One sitting's unit, built red first.
+STOPS FOR THE RULING: (a) the rename has no device in the kit: the live `EditableInline`, or a kit device first (the
+look's lane); (b) the five steps have no device in the kit: the part's own list, or a kit device first; (c) the first
+narration's progress chip: the bar's or the rail's.
+
+## FOR THE OWNER (old beside new; every word a live part's or the chip's)
+| Where | Old | New |
+|---|---|---|
+| The owner's bar on a narrated town | a bordered box of two with a round button in each, "Narrated" and "Raw" | two words on the name's line, no box: the view shown in gold, the other underlined |
+| A phone, "Actions" opened | a list 18rem wide hung from the word, cut words at its left | the list as wide as the row, its top on the row's rule (under 30rem) |
+| The shut rail | the chair's drawing of a ribbon | your own picture of the ribbon, the same place and size, the same lift |
+| The bar on the Gallery and the players' link (sample pages) | the sample's own drawing | the live part's, the same words and size |
+
+## FOR THE OWNER'S SIGNING
+Nothing of this sitting: no figure, record, budget or pin moved; nothing stored; no register row. The walker's row of
+a05ca184c (LOOK FRAME 3, signed by the chair) stands.
+
+## FOR THE JOINER
+This lane's new files: `src/components/organic/DossierBar.jsx`, `dossierBar.css`, `tests/ui/dossierBarLive.test.jsx`, the
+ribbon's two pictures under the samples (`ribbon-body.png`, `ribbon-shadow.png`, byte for byte the record's), and
+`ribbonMarkup.js` deleted. `tests/ui/sectionListLive.test.jsx` now declares the module's stub. The kit's five files equal
+the look's lane at ad3a1d1c02 (K1 to K4 and the tabs). This lane's blocks of the samples' registry and `LOOK_IDS` as
+LOOK FRAME 3 left them, the six B2 pages now inlining the part's sheet; re-mint with the samples' own tool after the join.
+`dossierBarLive` runs the whole table (about 170 s); `sectionListLive` now runs the whole table too (243 s, 350 s once on
+a loaded container).
+
+## CLOSE AND RESUME PLAN (written 00:38 UTC)
+BUILT AND PUSHED: UNIT C (ba4b4c15c6 red, 537b57fe41 green, twelve plants); UNIT A (7319a5e001, three plants, the reader's
+E3 named; the chair's case-blind amendment in 90f363ea0c); UNIT M (K3 63e63c7a7, K4 d2a73e2c1, the unit 90f363ea0c, ONE
+minting with the owner's ribbon; pictures a68cd05173); UNIT C2'S MEASURE (this section's table, sent to the chair).
+NOT BUILT: UNIT C2 ITSELF (it waits on the chair's ruling of the table and its three stops, and does not fit whole in this
+seat's line).
+A successor starts here:
+1. `npm ci`; read this file's LOOK FRAME 4 section whole and the record's entries after E-66; run by name the eight look
+   suites with `dossierBarLive` (16 + its arm (9): 17) and the kit's two device suites (128 in all at this close), the
+   eighteen walkers (the base's 5 files and 10 tests, no more) and the signing tool (202 / 202).
+2. UNIT C2 on the chair's ruling of the table above: the guard's new arms red first on `dossierBarLive`, then the part's
+   owner's face, then its plants; the sample pages' owner's bar may then mount the part (a minting, the chair's to order).
+3. Then what the chair's next brief names (the rail as a live part is LOOK FRAME 5's, measured first).
+THE SCRATCH (lost with this container): the copy of the minted pages before unit M; the plant tool (one plant at a time,
+the planted file's sha256 read before and after); the browser scripts of unit M's measures and pictures (pages opened from
+the disk; a page's own scroll is smooth, so a measure scrolls with `behavior: 'instant'` and checks where it stands).
+
 # LOOK FRAME 3 (the eighteenth chair; seated 21:03 UTC 2026-12-11; `git rev-parse HEAD` at seating: 6c8068f50f24a54d8b22898548425dd68b406eb1)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-3.txt` on the record (c5a84a68f9; "written 20:57 UTC
 on 2026-12-11"), with its seating message's six newer things (the owner waits on his ribbon: unit R in two halves, R1 and R2
