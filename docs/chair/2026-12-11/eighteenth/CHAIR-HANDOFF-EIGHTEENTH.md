@@ -7921,3 +7921,106 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 6. THE COUNT IS FOUR: SUPPLY 3, SERVER-VEIL CHECK 2, LOOK PEOPLE 2, SITE-PAGE CREATE T. THEN, as places free, in
     this order: SERVER-VEIL 19 in the reader's place; SUPPLY 4 in SUPPLY 3's place; ENGINE STEP MEASURE 1; LOOK LEDGER
     8; the houses' next seat; T-68's table. Every one of the first four has its start file on the record.
+
+- **E-109 TWO SEATS CLOSED CLEAN AND TWO SEATED IN THEIR PLACES: SUPPLY 3 TO SUPPLY 4, THE VEIL'S READER TO
+  SERVER-VEIL 19; THE STAND-IN ACCEPTED; ONE CELL STRUCK AT THE READER'S TIP, THE FAULT THE CHAIR'S (written 12:21 UTC
+  on 2026-12-12).**
+  - 1. PUSH 105 LANDED at 12:06:08 UTC: the record's remote equal to its head at
+    `48eb59c8b1329e53ef88dbebc217c1b30805c977` (E-108 and three start files). The hook exited 0.
+  - 2. SUPPLY 3 CLOSED.
+    - (a) `SUPPLY 3 BUILT cdec82098225c716e8fce9c9faca4d5e6a03c8da` (its messages queued 12:03:15 and 12:07:21 UTC;
+      the second replaces the first's close at `03723b63e9`, the resume plan written whole). Read by the chair at
+      12:08 UTC: idle, nothing unpushed, the lane by name at that commit. THE HARNESS COUNTED IT at 377,421 at its
+      close where it estimated 392,000: here the estimate ran OVER the count. So "little more than half" (E-108 point
+      2) is no rule of every seat: THE COUNT IS READ, never inferred from an estimate.
+    - (b) UNIT S, THE STAND-IN, BUILT at `ef0f2c9c9a52b37db1ffffbf4cc82b95fb9ee269` AND ACCEPTED on the chair's read
+      of its diff whole. In `src/domain/supply/supplyAccount.js`: `standInsOf` (the usable named grounds, not a
+      winner's own, whose `standsInFor` names one of its `wins`); a `wins` need none of whose own grounds is usable
+      takes them, marked `groundStandIn`; the winner then makes what the two grounds share; its own usable ground is
+      taken as before and the stand-in not; a spent stand-in serves as none. One arm; plants P43 to P46. ITS PROOF,
+      the seat's own (DATA): red at the base 1 of 60; the five supply test files 713 of 713; P1 to P46 each red, each
+      file's sha256 equal after; ratchet 167, domain strict 1113, eslint 0. THE RUN AGAIN: houses short 541 to 497 and
+      sound 26,430 to 26,474 (common grazing land 49 to 10, shepherd 6 to 2, shepherds' collective 3 to 2); law 1
+      5,100 to 5,056; nothing else moved; the medians and the owner's city unmoved. The reader had counted 53 such
+      houses and 44 are cured: THE 9 LEFT are measured by the successor, by class (ordered in its seating).
+    - (c) BUILT AGAINST THE CHAIR'S ORDER, NAMED BY THE SEAT ITSELF, NO HARM: the order was K's rows before S. The
+      chair's three messages of 11:44, 11:49 and 11:56 UTC reached the seat only after its close, and TWO OF THE THREE
+      WENT BY THE MIDDLE PRIORITY: that priority did not join a running turn here either. What reached the seat in
+      time was THE RECORD: it read E-107 at the record's `d913b27698` before closing. E-108 point 3 (f) is borne out:
+      a ruling a seat needs before its next unit goes on the record at once.
+    - (d) K'S ROWS ARE NOT BUILT. ITS RESUME PLAN (the head section of `supply-account/STATE.md` at the close, five
+      numbered parts) was read by the chair against E-107 point 2 and is right. It names for each unit what the code
+      already offers, and two cautions that bind the successor: unit H passes the taker into unit T's predicate, so
+      that a house's want stays out of a thorp while the townsfolk's own is brought in; unit D keeps the fixed point
+      monotone, since a deposit house's state decides its ground's gift.
+  - 3. SUPPLY 4 SEATED at 12:12 UTC, `session_01FE9mEtdXj3FoEm9DqzPtw5`, on `lane/supply-account-2026-12-12` at the
+    expected tip `cdec82098225c716e8fce9c9faca4d5e6a03c8da`, its one writer; start file `prompts/START-SUPPLY-4.txt`
+    at the record's `48eb59c8b1`. SIX THINGS NEWER in its seating: S is built and K's rows are its first unit; the
+    order K, D, H, X, then the lists G and W; one measure with K's message (the 9 of point 2 (b), by class, a town of
+    each); a bare sha above the title of the lane's STATE, left by a tool, taken out; the engine step's reader will
+    cut a branch of its own from the lane's tip and never writes the lane; a ruling reaches it only when a turn ends,
+    so where a unit needs a ruling it sends and ends its turn, and after K's rows it goes on to D without waiting. Its
+    line 420,000 by its own estimate, the harness's count ruling where the two part.
+  - 4. SERVER-VEIL CHECK 2 CLOSED.
+    - (a) `SERVER-VEIL CHECK 2 READ e56c15f5930b9aebd93ee5d0a34c4f429bc6e544` (queued 12:03:53 UTC). Read by the chair
+      at 12:08 UTC: idle, nothing unpushed, its branch by name at that commit. The harness counted it at 549,766
+      there; it estimated 352,000.
+    - (b) ITS ROWS AT THE CLOSE, BY LABEL AND WORD. STAND: R5 STALE-KEY as its words go; R6 FORMER (ii), (iii), (iv),
+      (v) and its named limits; R7 UNMARKED; R8, the two sides agree (138 compared, none differs; the twin's pins
+      green alone); R9, nothing else moved, in both parts (the diff read; the hash run 128 of 128 jobs with exit 0
+      between 10:19 and 11:58 UTC, no difference and nothing missing on the lane's 240 and the reader's 570 records on
+      both chains, and of its own 60 no difference on any record that carries no earlier name); R10, the catalogue and
+      the owner's table (every body's hash equal to its table on both chains; the changed bodies and grants exactly
+      those named); R11, the builders' plants (28 arm files green alone; 20 of 20 plants red, each file's sha256 equal
+      after). DO NOT STAND: R1, the lane's own guarantee (two finds; ruled); R2 FROZEN; R3 NARRATED; R6 FORMER (i), by
+      the finds of R2 and R3; R13, a find outside the table (ruled). R4 STALE stands outside its named limit; the
+      limit's words are withdrawn; the check the chair ordered under it does not hold. R12: (a) not a second writer
+      (ruled; one row, the builder's); (b) the release line's; (c) named, not read.
+    - (c) NOT READ BY IT, named in its STATE: `editCorpusRatchet`; two things read by search and not executed; the
+      lane's migration outside the sections the three builders changed, read by its diff against the first reader's
+      tip, which that reader read whole.
+    - (d) WHAT A BUILDER NEEDS stands in its one message FOR THE BUILDER (queued 11:58:29 UTC) and in no file.
+  - 5. ONE CELL STRUCK AT THE READER'S TIP, THE FAULT THE CHAIR'S (rule 18). At 10:26 UTC the chair ordered one check
+    more under a row and ordered its word into the reader's STATE, wording the check itself. The cell that carried the
+    word named the check's object; in a public file that points at where a find lies. It stood there for about an hour
+    and a half. The chair found it at 12:11 UTC on reading the close's file whole, ordered it struck at 12:12 UTC, and
+    read it struck at `9a23fbaf3d4fc4c87c0f5b545f43ea6c81ec250c`: one cell, one line, nothing else moved, the phrase
+    absent at the tip; the reader idle with nothing unpushed at 12:17 UTC (the harness: 554,330). The earlier commits
+    stay in that branch's history: no forced push, no branch deleted. It is the third slip of this kind in the reading
+    of this lane (E-104 point 2 names the first two) and the owner is told. FOR THE CHAIR FROM NOW: A CHECK ORDERED ON
+    A SECURITY ROW IS ORDERED BY A LETTER UNDER ITS ROW, ITS WORDING BY MESSAGE ALONE, so that the word in a pushed
+    file can name only the letter.
+  - 6. SERVER-VEIL 19 SEATED at 12:18 UTC, `session_01FE9mEw2pzourdwgNVFdE7X`, BY POINTER AND BY GUARANTEE, on
+    `lane/server-veil-2026-12-06` at the expected tip `38d5380df1809535fe639d8b4346277b0126b6f1` (by name at 12:08
+    UTC; SERVER-VEIL 18 read idle since 06:33 UTC with nothing unpushed at 12:09 UTC; the seating message says 12:10,
+    the transcript 12:09). Start file `prompts/START-SERVER-VEIL-19.txt` at the record's `48eb59c8b1`.
+    - (a) ITS SEATING MESSAGE CARRIES THE READER'S MESSAGE FOR THE BUILDER BETWEEN TWO MARKED LINES. A script compared
+      what was sent with the reader's original as this session received it: 5,775 characters, EQUAL letter for letter
+      (12:18 UTC). It is in no file.
+    - (b) SEVEN THINGS NEWER in its seating. The reader's close and its rows as point 4 (b) gives them. The reader's
+      hash run ended, so the builder's own run stands for itself alone. HOW THE READER'S MESSAGE IS READ: a sentence
+      after the word RULED in a row's head is the chair's ruling of what is guaranteed and binds; the cause is the
+      reader's reading, confirmed by the builder's reproduction; what a builder needs is the reader's proposal of a
+      form and not a ruling. RULED AHEAD, to spare a round trip: a new body in the lane's migration for a function the
+      reader's message names as a cause needs no further line of the chair where the reproduction confirms that cause
+      AND its signature, its grant and the rights it runs with are unchanged, nothing is stored, and the body goes old
+      beside new into the owner's table with its hash; everything else waits for the chair's line (a guarantee's words
+      that would change, anything stored, a writer changed, a changed grant or signature, a body of a function the
+      message does not name). Nothing of the reader's message goes into any file: an arm is named by its row's label
+      and by what is guaranteed, and builds its case in code. ITS LINE: 300,000 by its own estimate or 600,000 by the
+      harness's count as the chair tells it, whichever comes first; near it, FOR THE NEXT BUILDER goes first. A ruling
+      reaches it when a turn ends: a row that waits is sent, another row taken up.
+    - (c) AFTER IT a reader reads every cure again (SERVER-VEIL CHECK 3; its start file is owed). THE VEIL'S MIGRATION
+      STAYS OFF THE OWNER'S CHECKLIST until then. Nothing of the veil has shipped.
+  - 7. THE OTHER TWO SEATS, read at 12:13 UTC. LOOK PEOPLE 2 is in one long turn since its seating (the harness has
+    counted no finished turn of it; its plants run, its census rows are being appended): the ruling of E-108 point 4
+    stands on the record whether or not the chair's message of 11:55 UTC has reached it. SITE-PAGE CREATE T: the
+    harness counted 248,578 at its last finished turn (11:57 UTC) where it estimated 101,000 at 11:47 UTC. ITS LINE IS
+    NOW READ BOTH WAYS: 250,000 by its own estimate or 600,000 by the harness's count, whichever comes first; told to
+    it at its next message.
+  - 8. THE COUNT IS FOUR: SUPPLY 4, SERVER-VEIL 19, LOOK PEOPLE 2, SITE-PAGE CREATE T. THE QUEUE, as places free:
+    ENGINE STEP MEASURE 1 (its start file pushed; its branch cut from the account lane's tip as it stands at the
+    seating); LOOK LEDGER 8 (start file pushed); the houses' next seat (start file owed); SERVER-VEIL CHECK 3 after
+    SERVER-VEIL 19 (start file owed); T-68's table.
+  - 9. THE OWNER: no word of his since 05:36 UTC. His private notes gain a part (in no pushed file) and go to him at
+    this turn's end as a file, with a closing note and no question.
