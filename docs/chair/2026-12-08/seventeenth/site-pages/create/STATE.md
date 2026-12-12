@@ -3073,9 +3073,24 @@ compare. Beside 498212600 the tip moves K1 -2, K2 +8, K3 -4 and K4 +20 ms; all b
 (e)'s window read stands in the deferred render, not the key's; its deferred value makes the section itself render again
 in that pass. That K4's +20 is the machine's is NOT shown.
 
-### THE CLOSE OF T: STOP (T, (i) the echo's measure), cures (e) and (h) built
+### THE CHAIR'S RULING OF THE STOP (its message queued 13:29 UTC): NO STOP OF THE LANE; K4 NAMED, NOT CLOSED
+The 100 ms limb refuses on this machine the base where the echo first passed (f9894f8f90), so it says nothing of the
+cures there; THE OTHER LIMB IS READ (E-1 point 5, E-16 point 3): no median over twice the base's, the trees in one run on
+one machine. The tip against f9894f8f90: K1 1.01, K2 "a" 1.14, K2 "b" 1.19, K3 1.02, K4 1.84: NO STOP. K4 climbs with each
+tree and is named; one measure more was asked, K4 alone, the tip and 498212600 alternated.
+K4 ALONE, ALTERNATED BY ROUNDS (13:31 to 13:54 UTC; the tool runs every case, so the trees alternated a round of ten runs at a
+time, tip, 498212600, tip, 498212600, tip, 498212600, each round a warm-up and ten runs; K4's runs pooled, 30 a tree):
+| tree | median | worst | the three rounds' medians |
+|---|---|---|---|
+| 7e3b3f88b (tip) | 113.0 | 148.6 | 110.3, 106.4, 116.8 |
+| 498212600 (S's tip) | 100.8 | 153.8 | 98.5, 102.8, 113.8 |
+READ: the tip stands 12.2 ms over 498212600 on K4, past the 10 ms the chair named. The measure with cure (e)'s window read
+taken out (a scratch build, never committed) was NOT TAKEN: it would not go under this seat's line by the harness's count.
+It is the first thing of the RESUME PLAN below (point 3). No cure in this seat, by the ruling.
+
+### THE CLOSE OF T: BUILT, cures (e) and (h); (i) measured and ruled (no stop of the lane), K4 named
 Built and pushed, each armed red first with its plants red and its file restored equal: cure (e) (7e3b3f88b) and its
-picture alone (828c09901); cure (h) (562dd5020); the echo's measure (i), A STOP (this commit). Both request walks green at (e) with
+picture alone (828c09901); cure (h) (562dd5020); the echo's measure (i), ruled no stop of the lane, and K4 alternated (this commit). Both request walks green at (e) with
 the expectation as signed; the named gates 56 of 58, the two reds the base's own (identical line for line). Each push's end
 read through a file and the remote tip read by name equal to the local. FOR THE OWNER'S SIGNING: nothing (no golden,
 snapshot, stored picture, stored figure, pin, ceiling or census row moved; the held case's rest pin unmoved; nothing stored;
@@ -3105,10 +3120,10 @@ taken as a match; Institutions' out-of-tier block draws its rows by its own rule
    (h) is the two storage arms' own start and whole read.
 2. NEXT, NOT THE SEARCH'S: the panels' insides (Institutions on the sheet, (e3)) and section (f): SITE-PAGE CREATE P's
    resume plan, points 2 and 3, untouched, for the seat the chair seats on a start file of its own.
-3. (i) WAITS ON THE CHAIR'S RULING of the STOP above (its message, or its hand-off file on the record): either the table is
-   accepted as this machine's, or the tip is measured again beside 498212600, the trees alternated run by run, on a
-   quieter machine, with K4 also taken with cure (e)'s read taken out (a scratch tree; never pushed) to show what the read
-   costs. A median of K1 to K3 over the line on a machine where 498212600 stands under it is a STOP for cure (e).
+3. FIRST, K4 AND CURE (e)'S READ (the chair's ruling, queued 13:29 UTC): on one machine, three production builds (the tip;
+   498212600; the tip with cure (e)'s layout effect taken out, in a scratch tree never committed), K4 alone by
+   `tools/echoMeasure.mjs`, the trees alternated, thirty runs each: the medians and worst runs say whether the 12.2 ms the
+   tip stands over 498212600 is that read's. No cure is ruled yet: the figures go to the chair and the list's next reader.
 
-SITE-PAGE CREATE STOP (T, (i) the echo's measure: K1 and K2 over the line at every tree on this machine, K4 at the tip 126.8
-beside 498212600's 106.6; cures (e) with its picture and (h) built and pushed)
+SITE-PAGE CREATE T BUILT 7e3b3f88b (cure (e)), 828c09901 (its picture), 562dd5020 (cure (h)); (i) measured, ruled no stop of
+the lane; K4 named, the measure with the read taken out left first in the resume plan
