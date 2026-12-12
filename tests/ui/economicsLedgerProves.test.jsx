@@ -163,11 +163,13 @@ const PENDING = [
     waits: 'the owner\'s veto on wordings (the chair\'s table of unit 5); the live tab keeps its colon until the switch',
     apply: (live, rec, ledger, ctx) => { const n = ctx.facts.via; if (n > 0) live.set(':', live.get(':') - n); },
   },
+  // THE OWNER'S COLON (his word of 2026-12-12, ruled by the eighteenth chair, E-124 point 4; it reverses unit 5 but for
+  // "Via"): the twin's "Inbound:" and "Outbound:" now equal the live tab's, so unit 5's line for them is gone.
   {
-    what: 'Live trade flow\'s labels "Inbound:" and "Outbound:" -> "Inbound", "Outbound" (no colon after a capitals label; campaign towns only, so none of the fixture or corpus pages prints them)',
-    why: 'the same rule as "Via" (the chair\'s ruling of 2026-12-06 on DOSSIER-LOOK 7\'s named item): the label\'s capitals part it from its value',
-    waits: 'the owner\'s veto on wordings (the chair\'s table of unit 5); the live tab keeps its colons until the switch',
-    apply: (live, rec, ledger, ctx) => { const n = ctx.facts.drift; if (n > 0) live.set(':', live.get(':') - n); },
+    what: 'the owner\'s colon: every label the twin prints through the kit (an entry\'s line, a field list) ends in one colon, "From:", "Outputs:", "Trade:" and the rest, where the live tab sets the label above its value with none; "Inbound:" and "Outbound:" carry it on both sides; "Via" on neither side of the twin (the line above)',
+    why: 'a capitals label that its value follows on the same line ends in one colon, so a copied card, a print and a reader of the screen part the label from its value (E-124 point 4 (b))',
+    waits: 'nothing: the owner\'s own word; the live tab keeps its labels until the switch',
+    apply: (live, rec, ledger, ctx) => { const n = ctx.labelColons - ctx.facts.drift; if (n !== 0) live.set(':', (live.get(':') || 0) + n); },
   },
   // UNIT 6, A CARD SAYS A THING ONCE, KIND 4 (the sixteenth chair's word of 2026-12-06), on the twin only.
   {
@@ -328,6 +330,10 @@ function differ(live, ledger) {
   return out.sort();
 }
 
+/** The labels the twin prints with the owner's colon (E-124 point 4), seen or all: the kit's entry lines and field lists. */
+const labelColonsOf = (container, visibleOnly) => [...container.querySelectorAll('.lk-entry__label, .lk-fields__label')]
+  .filter((el) => /:$/.test(el.textContent) && (!visibleOnly || seen(el, container))).length;
+
 /** The imports the live tab draws in the terrain's ink (organicSampleTowns.test.jsx :: importMarksOf). */
 const terrainInked = (container) => [...container.querySelectorAll('span')].filter((el) => el.style?.color === 'rgb(122, 10, 10)' && el.style?.backgroundColor === 'rgb(253, 240, 240)').length;
 
@@ -349,13 +355,15 @@ async function wordsOfPage(p, arms = false) {
     const view = await mount(<El settlement={rec} narrativeNote={null} saveId={null} {...p.props} />, rec, p.voices);
     const visible = chars(view.container, true);
     const factsSeen = side === 'live' ? liveFactsOf(view.container, true) : null;
+    const colonsSeen = side === 'ledger' ? labelColonsOf(view.container, true) : null;
     const figVisible = arms ? figuresOf(view.container, true) : null;
     await openEverything(view.container);
     out[side] = { visible, all: chars(view.container, false), inked: side === 'live' ? terrainInked(view.container) : null,
       heads: side === 'live' ? liveHeadsOf(view.container) : null,
       marks: [...view.container.querySelectorAll('.lk-mark')].filter((m) => m.textContent === '*').length,
       facts: side === 'live' ? { visible: factsSeen, all: liveFactsOf(view.container, false) } : null,
-      capitalised: side === 'ledger' ? view.container.querySelectorAll('.lk-roll .lk-ledger-cap').length : null };
+      capitalised: side === 'ledger' ? view.container.querySelectorAll('.lk-roll .lk-ledger-cap').length : null,
+      labelColons: side === 'ledger' ? { visible: colonsSeen, all: labelColonsOf(view.container, false) } : null };
     if (arms) {
       Object.assign(out[side], { fields: tracked.fields, figures: { visible: figVisible, all: figuresOf(view.container, false) } });
       if (side === 'live') Object.assign(out.live, { carried: carriedBy(view.container), sections: liveSectionsOf(view.container) });
@@ -368,7 +376,7 @@ async function wordsOfPage(p, arms = false) {
   const faults = [];
   for (const pin of ['visible', 'all']) {
     const live = new Map(out.live[pin]);
-    for (const p of PENDING) p.apply(live, rec, out.ledger[pin], { pin, liveHeads: out.live.heads, contributes: out.live.facts[pin].contributes, facts: out.live.facts[pin] });
+    for (const p of PENDING) p.apply(live, rec, out.ledger[pin], { pin, liveHeads: out.live.heads, contributes: out.live.facts[pin].contributes, facts: out.live.facts[pin], labelColons: out.ledger.labelColons[pin] });
     for (const d of differ(live, out.ledger[pin])) faults.push(`${pin}: ${d}`);
   }
   // L2: one "*" per import the live tab inks as the terrain's, and one in the key where there is any.

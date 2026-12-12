@@ -123,10 +123,10 @@ const PENDING = [
     apply: (live, ctx) => { if (ctx.facts.strengthTicks > 0) live.set('✓', live.get('✓') - ctx.facts.strengthTicks); if (live.get('✓') === 0) live.delete('✓'); },
   },
   {
-    what: 'a card\'s labels "Needs:" and "Draws on:" -> "Needs", "Draws on" (the entry\'s label, no colon)',
-    why: 'the label\'s capitals already part it from its value (the sixteenth chair\'s ruling of unit 5, one form for a label, as Economics\' "Via:" -> "Via")',
-    waits: 'the owner\'s veto on wordings; the live tab keeps its colons until the switch',
-    apply: (live, ctx) => { const n = ctx.facts.labels; if (n > 0) live.set(':', live.get(':') - n); },
+    what: 'the owner\'s colon: every label the twin prints through the kit (an entry\'s line, a field list) ends in one colon; "Needs:" and "Draws on:" carry it on both sides (unit 5\'s line for them is gone), "Terrain:" and the rest where the live tab prints none',
+    why: 'a capitals label that its value follows on the same line ends in one colon (the owner\'s word of 2026-12-12, ruled by the eighteenth chair, E-124 point 4, reversing unit 5)',
+    waits: 'nothing: the owner\'s own word; the live tab keeps its labels until the switch',
+    apply: (live, ctx) => { const n = ctx.labelColons - ctx.facts.labels; if (n !== 0) live.set(':', (live.get(':') || 0) + n); },
   },
   {
     what: 'a commodity\'s case: "game meat" (shown "Game Meat" by display) -> "Game meat", the first letter raised and the rest as the catalogue has it',
@@ -148,6 +148,9 @@ const RES_HEADS = /^(Resource Exploitation|Nearby Resources|Gaps & Opportunities
 /** The live Section primitive's heads: the title span in each fold's header button (src/components/new/Primitives.jsx). */
 const liveHeadsOf = (container) => [...container.querySelectorAll('button[aria-expanded] > span:first-child')].map((el) => el.textContent);
 const norm = (el) => el.textContent.replace(/\s+/g, ' ').trim();
+/** The labels the twin prints with the owner's colon (E-124 point 4), seen or all: the kit's entry lines and field lists. */
+const labelColonsOf = (container, visibleOnly) => [...container.querySelectorAll('.lk-entry__label, .lk-fields__label')]
+  .filter((el) => /:$/.test(el.textContent) && (!visibleOnly || seen(el, container))).length;
 /** What the live tab prints that the PENDING list re-sets, read from its own page, seen or all. */
 function liveFactsOf(container, visibleOnly) {
   const ok = (el) => !visibleOnly || seen(el, container);
@@ -289,6 +292,7 @@ async function wordsOf(p) {
     const visible = chars(view.container, true);
     const figVisible = figuresOf(view.container, true);
     const factsSeen = side === 'live' ? liveFactsOf(view.container, true) : null;
+    const colonsSeen = side === 'ledger' ? labelColonsOf(view.container, true) : null;
     await openEverything(view.container);
     out[side] = { visible, all: chars(view.container, false), heads: side === 'live' ? liveHeadsOf(view.container) : null,
       facts: side === 'live' ? { visible: factsSeen, all: liveFactsOf(view.container, false) } : null,
@@ -296,13 +300,14 @@ async function wordsOf(p) {
       figures: { visible: figVisible, all: figuresOf(view.container, false) }, fields,
       lists: side === 'live' ? ruledLiveListsOf(view.container, p.record) : ledgerRowListsOf(view.container),
       carried: side === 'live' ? carriedBy(view.container) : null,
-      attrs: side === 'ledger' && p.players ? attributeFaults(out.live.carried, view.container, TWIN_CONSTANT) : [] };
+      attrs: side === 'ledger' && p.players ? attributeFaults(out.live.carried, view.container, TWIN_CONSTANT) : [],
+      labelColons: side === 'ledger' ? { visible: colonsSeen, all: labelColonsOf(view.container, false) } : null };
     cleanup();
   }
   const faults = [];
   for (const pin of ['visible', 'all']) {
     const live = new Map(out.live[pin]);
-    for (const q of PENDING) q.apply(live, { pin, liveHeads: out.live.heads, facts: out.live.facts[pin] });
+    for (const q of PENDING) q.apply(live, { pin, liveHeads: out.live.heads, facts: out.live.facts[pin], labelColons: out.ledger.labelColons[pin] });
     for (const d of differ(live, out.ledger[pin])) faults.push(`${pin}: ${d}`);
   }
   const counts = [];

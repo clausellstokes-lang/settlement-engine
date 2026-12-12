@@ -2,14 +2,18 @@
  * organicOneForm.test.jsx — ONE FORM FOR A LABEL, and A CARD SAYS A THING ONCE (the sixteenth chair's units 5 and 6,
  * 2026-12-06; DOSSIER-LOOK 7). Sample pages only: the look's own code and the proving twin; no live component moves.
  *
- * UNIT 5 · NO COLON AFTER A CAPITALS LABEL, anywhere on a look page (a card's rows, a field list, a ledger entry): the
- *   capitals already part the label from its value. THE WALK: every look page, rendered fresh from the registry (the
- *   committed docs/samples/organic-craft/look-*.html are held byte-equal to that render by organicSamples, and the walk
- *   checks it covers every one of them); on each, every element of the page that a selector of the page's own sheets
- *   sets in capitals (text-transform: uppercase, or small capitals). The ledger's sheet sets some of those classes back
- *   to the plain word on its own page; the walk reads them still (the ruling names the ledger's "Via"). No such label
- *   ends in a colon, and none is followed by a run that opens with one. "Connection" keeps its word (the owner's own,
- *   2026-11-09); only its colon goes.
+ * UNIT 5, FLIPPED · THE OWNER'S COLON (his word of 2026-12-12, "after want, temperment, outstanding, etc, please add a
+ *   ":""; ruled by the eighteenth chair, E-124 point 4, reversing the sixteenth chair's unit 5). THE WALK: every look page,
+ *   rendered fresh from the registry (the committed docs/samples/organic-craft/look-*.html are held byte-equal to that render
+ *   by organicSamples, and the walk checks it covers every one of them); on each, every element of the page that a selector
+ *   of the page's own sheets sets in capitals (text-transform: uppercase, or small capitals). The ledger's sheet sets some of
+ *   those classes back to the plain word on its own page; the walk reads them still. Each class the walk reads is named in
+ *   one of two lists: (1) a label that its value follows on the same line (a card's rows, a tie's kind, a field list, the
+ *   head's "Governed by", the situation register, the voice's "DM") ends in EXACTLY ONE colon; (2) a label alone on its line
+ *   (a group's label, a margin key, the clerk's word, a column's or an account's head, a roll's label, the notes' label, the
+ *   timeline's ends) ends in none. (3) A word that reads as the first word of the words after it takes none: the ledger's
+ *   "Via". No label is followed by a run that opens with a colon. The colon is printed by the kit's one helper
+ *   (Devices.jsx :: labelWords); "Connection" keeps the owner's word of 2026-11-09.
  * UNIT 6 · A CARD SAYS A THING ONCE (the owner's order of unit 2, read as a rule by the chair; his word to build given):
  *   KIND 2 the standing: the head keeps it; the "Standing" row drops the words the head prints and keeps the rest; where
  *     nothing is left the row does not print (LookPeople.jsx :: onceOnCard).
@@ -29,6 +33,7 @@ import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry
 import { onceOnCard } from '../../src/components/organic/samples/look/LookPeople.jsx';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { PRINTED_FIGURE_WORDS } from '../../src/data/printedFigureWords.js';
+import { labelWords, RUN_IN_LABELS } from '../../src/components/organic/Devices.jsx';
 
 const ROOT = process.cwd();
 const docOf = (id) => new JSDOM(`<!doctype html><html lang="en"><body>${renderToStaticMarkup(LOOK_SAMPLES.find((s) => s.id === id).render())}</body></html>`).window.document;
@@ -45,56 +50,67 @@ function capitalsSelectors(sheets) {
   return [...out];
 }
 
-/** Every capitals label on one look page, with what ends it and what follows it. */
-function labelsOf(sample) {
-  const page = mainOf(docOf(sample.id));
-  const read = new Set();
-  const els = new Set();
-  for (const sel of capitalsSelectors(sample.stylesheet)) {
-    let hit;
-    try { hit = [...page.querySelectorAll(sel)]; } catch { continue; }
-    if (hit.length) read.add(sel);
-    for (const el of hit) els.add(el);
-  }
-  return { read, labels: [...els].map((el) => ({ words: el.textContent.trim(), next: el.nextSibling?.textContent ?? '', cls: el.className })) };
-}
+/** THE TWO LISTS OF THE OWNER'S COLON (E-124 point 4), by the class the walk reads. */
+const TAKES_COLON = ['.lk-entry__label', '.lk-fields__label', '.lk-head__label', '.lk-situation th', '.lk-voice__mark'];
+const TAKES_NONE = ['.lk-account__unit', '.lk-entry__key', '.lk-group', '.lk-notes-label', '.lk-roll__label', '.lk-schedule__th',
+  '.lk-timeline__end', '.lk-word'];
+const RUNS_IN = ['Via']; // rule (3): reads as the first word of the words after it
 
-describe('UNIT 5 · one form for a label: no colon after a capitals label on any look page', () => {
-  it('every look page, every capitals label: none ends in a colon, none is followed by a colon run', () => {
+describe('UNIT 5, FLIPPED · the owner\'s colon: a capitals label that its value follows ends in one colon, on every look page', () => {
+  it('every look page, every capitals label: rule (1) ends in exactly one colon; rules (2) and (3) in none; none is followed by a colon run', () => {
     const minted = readdirSync(resolve(ROOT, 'docs/samples/organic-craft')).filter((f) => /^look-.*\.html$/.test(f)).map((f) => f.replace(/\.html$/, '')).sort();
     expect(LOOK_SAMPLES.map((s) => s.id).sort()).toEqual(minted); // the walk covers every minted look page
+    expect(RUN_IN_LABELS).toEqual(RUNS_IN); // the kit's rule (3) list is the ruling's
     const read = new Set();
     let n = 0;
-    const colons = [];
+    let colons = 0;
+    const faults = [];
     const seen = {};
     for (const s of LOOK_SAMPLES) {
-      const r = labelsOf(s);
-      r.read.forEach((x) => read.add(x));
-      for (const l of r.labels) {
-        n += 1;
-        const w = l.words.replace(/:\s*$/, ''); seen[w] = (seen[w] || 0) + 1;
-        if (/:\s*$/.test(l.words)) colons.push(`${s.id}: "${l.words}" ends in a colon`);
-        else if (/^\s*:/.test(l.next)) colons.push(`${s.id}: "${l.words}" is followed by a colon run`);
+      const page = mainOf(docOf(s.id));
+      for (const sel of capitalsSelectors(s.stylesheet)) {
+        let hit;
+        try { hit = [...page.querySelectorAll(sel)]; } catch { continue; }
+        if (!hit.length) continue;
+        read.add(sel);
+        for (const el of hit) {
+          const words = el.textContent.trim();
+          if (!words) continue;
+          n += 1;
+          const bare = words.replace(/:+\s*$/, '');
+          seen[bare] = (seen[bare] || 0) + 1;
+          const takes = TAKES_COLON.includes(sel) && !RUNS_IN.includes(bare);
+          if (takes && !/[^:]:$/.test(words)) faults.push(`${s.id}: "${words}" (${sel}) does not end in one colon`);
+          const parts = [...el.querySelectorAll('*')].concat(el).map((x) => [...x.childNodes].filter((t) => t.nodeType === 3).map((t) => t.textContent).join(''));
+          if (!takes && parts.some((t) => /:\s*$/.test(t))) faults.push(`${s.id}: "${words}" (${sel}) ends in a colon`); // a part too: a group's words before its count
+          if (takes) colons += 1;
+          if (/^\s*:/.test(el.nextSibling?.textContent ?? '')) faults.push(`${s.id}: "${words}" (${sel}) is followed by a colon run`);
+        }
       }
     }
-    // THE LABEL CLASSES THE WALK READS (each matched on at least one page).
-    expect([...read].sort()).toEqual(['.lk-account__unit', '.lk-entry__key', '.lk-entry__label', '.lk-fields__label', '.lk-group',
-      '.lk-head__label', '.lk-notes-label', '.lk-roll__label', '.lk-schedule__th', '.lk-situation th', '.lk-timeline__end', '.lk-voice__mark', '.lk-word']);
+    // THE LABEL CLASSES THE WALK READS (each matched on at least one page), every one in one of the two lists.
+    expect([...read].sort()).toEqual([...TAKES_COLON, ...TAKES_NONE].sort());
     expect(n).toBeGreaterThan(2000);
-    // NON-VACUITY: the labels the ruling names are read, each in its one form.
-    for (const w of ['Connection', 'Secret', 'Temperament', 'Flaw', 'Constraint', 'Founded by', 'Early trial', 'How survived', 'Origin', 'Via']) {
+    expect(colons).toBeGreaterThan(1500);
+    // NON-VACUITY: the labels the rulings name are read, each in its one form.
+    for (const w of ['Connection', 'Wants', 'Secret', 'Temperament', 'Flaw', 'Constraint', 'Founded by', 'Early trial', 'How survived',
+      'Origin', 'Governed by', 'Prosperity', 'DM', 'Via', 'Service economy', 'Exports']) {
       expect(seen[w], `"${w}" is read on the pages`).toBeGreaterThan(0);
     }
-    expect(colons).toEqual([]);
+    expect(faults).toEqual([]);
   });
 
-  it('the twin spells no label with a colon, its campaign-only field list included (it prints on no look page)', () => {
-    // The chair's ruling of 2026-12-06 on the twin's "Inbound:" / "Outbound:" (Live trade flow, campaign towns only: on
-    // no look page and on none of the 120 corpus pages), so the walk above cannot reach them: read the twin's own source.
+  it('the twin\'s labels, its campaign-only field list included (on no look page), print through the kit and take its colon', () => {
+    // The twin's "Inbound" / "Outbound" (Live trade flow, campaign towns only: on no look page and on none of the 120 corpus
+    // pages), so the walk above cannot reach them: read the twin's own source, whose labels are words alone (no colon typed
+    // by hand), printed by the kit's field list and entry, which add the colon.
     const src = readFileSync(resolve(ROOT, 'src/components/organic/proving/EconomicsLedger.jsx'), 'utf-8');
     const labels = [...src.matchAll(/label: '([^']*)'/g)].map((m) => m[1]);
-    expect(labels).toEqual(expect.arrayContaining(['Trade', 'From', 'Via', 'Season', 'Treasury'])); // the walk is live
+    expect(labels).toEqual(expect.arrayContaining(['Trade', 'From', 'Via', 'Season', 'Treasury', 'Inbound', 'Outbound'])); // the walk is live
     expect(labels.filter((l) => /:\s*$/.test(l))).toEqual([]);
+    expect(src).not.toMatch(/lk-(fields|entry)__label/); // anchored: the labels above are read from this source; the kit alone prints them
+    expect(labels.map(labelWords)).toEqual(labels.map((l) => (RUNS_IN.includes(l) ? l : `${l}:`)));
+    expect([labelWords('Wants:'), labelWords(''), labelWords('Via:')]).toEqual(['Wants:', '', 'Via']); // never doubled; empty stays empty
   });
 });
 
@@ -105,7 +121,7 @@ function cardsOf(id) {
     const rows = {};
     for (const p of c.querySelectorAll('.lk-people-fold > p.lk-entry__line')) {
       const label = p.querySelector('.lk-entry__label');
-      if (label) (rows[label.textContent] ??= []).push(p.textContent.slice(label.textContent.length).trim());
+      if (label) (rows[label.textContent.replace(/:$/, '')] ??= []).push(p.textContent.slice(label.textContent.length).trim()); // keyed by the label's words, its colon (E-124 point 4) aside
     }
     return { name: c.querySelector('.lk-entry__name').textContent, standing: c.querySelector('.lk-people-standing')?.textContent ?? null, rows };
   });

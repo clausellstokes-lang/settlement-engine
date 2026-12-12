@@ -1,3 +1,77 @@
+# LOOK LEDGER 9 (the eighteenth chair; `git rev-parse HEAD` at seating: 988aa5c6c39b4e7ec7bc2266701b6e96344f0677; seated 2026-12-12, the first clock read 17:40 UTC; this section written from 18:25 UTC)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-9.txt` on the record (its first paragraph ends "written
+17:32 UTC on 2026-12-12)", checked; the record at 497b26d66b); COMMON-EIGHTEENTH read whole; LOOK LEDGER 8 below read whole; E-34
+whole, E-49 point 1 (c), E-116 point 4 (b), E-123 point 4, E-124 whole; LOOK LEDGER 8's start file's NOT YOURS, STATE and YOUR
+CONTEXT LINE. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 17:40 to 17:59 UTC)
+The clone was shallow and stood on a4d91908b3: deepened, a strict ancestor of the tip (0 ahead, 899 behind) with a clean worktree;
+fetched by the explicit refspec, fast-forwarded --ff-only; HEAD equal to the expected tip letter for letter. `npm ci` exit 0.
+By name: `sectionFoldKit`, `verbHintPlace`, `ledgerLinkForm`, `organicSamples`, `lookOrder`, `organicOneForm` green; the walker with
+unit C's four files 63 of 63; `economicsLedgerProves` and `resourcesLedgerProves` 32 of 32 (507 s); `signing-red-set.mjs` "RED 268
+rows; LIST 268 rows." "EQUAL". THE REDS AT THE BASE by name: as LOOK LEDGER 8's STEP 1 (`voiceMechanics`, `factLayers.walker`, LOOK
+LEDGER 7's second list, the golden master), named and not run here. ONE MORE, NAMED: `supplyLineWordSurfaces` (1) "a house's mark:
+Institutions' tag and the Services rows" passes its 20,000 ms test timeout on this container (4 cores), alone and beside others,
+and the two tests after it then fail on the half-done render; with `--testTimeout=120000` the file is 10 of 10. Speed, not
+behaviour; no earlier timeout of it on the record (grep of `docs/chair`); not bisected (a timeout has no first-parent cause); sent
+to the chair; nothing changed for it.
+
+## UNIT CL, THE OWNER'S COLON (E-124 point 4; CONFIRMED, the commit is this section's own)
+THE KIT: `Devices.jsx` exports `labelWords(label)` and `RUN_IN_LABELS` (['Via']): the label's words, one colon after them, none
+doubled (a colon already ending the words is read as the words), an empty label empty, a word of rule (3) bare. The entry's lines,
+the field list and the situation register print their labels through it; no colon is typed into a label's words anywhere. The
+other sites of this lane call it: `LookPeople.jsx` (a card's rows and a tie's kind: the label is read as its words, as unit 6 needs
+for "Temperament" and "Standing", and printed through the helper), `LookOverview.jsx` (the head's "Governed by"),
+`LookPrimitives.jsx :: Voice` (the voice's "DM"). `LookInstitutions.jsx` and `LookHistory.jsx` print through the kit already: their
+comments now say so. The twins print through the kit; their sources hold labels as words alone.
+THE THREE RULES, BY CLASS (the classes the walk reads, every one in one list):
+| Rule | Classes | Words |
+|---|---|---|
+| (1) one colon | `.lk-entry__label`, `.lk-fields__label`, `.lk-head__label`, `.lk-situation th`, `.lk-voice__mark` | a card's rows (Wants, Temperament, Secret, How they deal, Standing, Hidden allegiance), a house's (Connection, Backs, Services), a chain's (From, Outputs), the field lists (Trade, Founded by, Early trial, How survived, Origin, Off-book), Governed by, the register's nine, DM |
+| (2) none | `.lk-group`, `.lk-entry__key`, `.lk-word`, `.lk-account__unit`, `.lk-schedule__th`, `.lk-roll__label`, `.lk-notes-label`, `.lk-timeline__end` | group labels with counts, margin keys, the clerk's word, an account's unit, column heads, a roll's label (Exports, Imports), Campaign Context, Founded / Now |
+| (3) none | `.lk-entry__label`, `.lk-fields__label` | Via |
+READ BY ME AS SETTLED, NAMED FOR THE CHAIR: "From" (a chain's line beside "Via") is a ledger entry's label, rule (1), though it
+reads as a preposition; the situation register's labels are rule (1) as a field list is (beside their value at desk width, above it
+on a phone, as a field list); the voice's "DM" is rule (1) (its note follows on the line); "Governed by" is rule (1) (its value
+follows; the head line's space after it is the label's margin, not a typed space: a copied head reads "Governed by:Merchant Guild
+Council", an optional follow-up, not built). Not capitals, so outside the ruling: the section list's "Jump to" row.
+THE ARM: `tests/design/organicOneForm.test.jsx` unit 5's walk flipped with its head: rule (1) ends in exactly one colon, rules (2)
+and (3) in none (a part of the label too: a group's words before its count), none followed by a colon run; the kit's rule (3) list
+equal to the ruling's; non-vacuity on sixteen named labels; the twin's test flipped (its labels words alone, printed through the
+kit, each taking the colon but "Via"; never doubled; empty stays empty). RED AT THE BASE: the walk 1,701 labels without their
+colon (and the kit's two exports absent). GREEN AT THE TIP: the file 5 of 5. PLANTS (each taken out; `Devices.jsx` and
+`LookPeople.jsx` sha256 equal): CL1 the entry prints its label bare (1,026 faults); CL2 a card's row typed with a colon by hand,
+"Flaw::" (580); CL3 a group's label through the helper (69, "The fabric of the place:"); CL4 the kit's rule (3) list emptied
+(red: the list, and "Via:" in the twin's labels).
+ARMS MOVED WITH THE RULED CHANGE, IN THE SAME COMMIT: `organicOneForm` unit 6's `cardsOf` keys a row by the label's words, its colon
+aside; `tests/ui/organicDevices.test.jsx` (the field list "Trade:", the register "Safety: Dangerous By night.", and the entry's line
+"Backs:" asserted); `economicsLedgerProves` PENDING: unit 5's line for "Inbound:" / "Outbound:" is gone (the twin and the live tab
+now print the same), one line added for the owner's colon (the live ':' count moved by the twin's label colons less the live
+tab's "Inbound:" / "Outbound:"; "Via" keeps unit 5's line); `resourcesLedgerProves` PENDING likewise ("Needs:" / "Draws on:" now
+equal, one line for the colon). The guards before the move: 22 of 32 red, every difference a ':' count (3,688 lines, no other
+character); after: 32 of 32. Kit tests `organicDevices`, `organicOneForm`, `sectionFoldKit` 35 of 35; the walker 9 of 9; eslint
+clean on the ten files. `organicSamples` is red at this commit until the minting below (the pages carry the old labels).
+
+## FOR THE OWNER
+Every capitals label that its value follows now ends in a colon: "Wants: ...", "Temperament: Patient", "Connection: ...",
+"Backs: ...", "Governed by: ...", "Prosperity: Moderate", "DM: In truth ...". Group labels, heads, column heads, margin keys, the
+clerk's word and the ledger's "Via" take none. On the sample pages 1,759 labels on 35 pages took one; ten lines wrap onto one
+more line because of it (named under THE MINTING).
+
+## FOR THE FAMILIES
+The colon: the commit is this section's own (its sha in the next STATE write and in the message). Sites of other look lanes that
+print such a label outside the kit, read by name and never changed: on `lane/dossier-look-people-2026-12-12` at 0bbf67c88e,
+`src/components/organic/proving/PeopleRoll.jsx` (its own entry line, a tie's kind, and its head's comment that labels carry no
+colon; the same comment's twin at :43); on `lane/dossier-look-houses-2026-12-11` at ff035b0a22,
+`src/components/organic/proving/InstitutionsRoll.jsx` (the contact row's "Connection:" typed by hand as the live card's words, not
+a capitals label, its head comment calling the colon the owner's open question, which his word now settles; its "Backs" and
+"Services" go through the kit's entry lines and take the colon when the kit is picked). The people's lane carries the same
+`InstitutionsRoll.jsx` (:99). Their next seats take `labelWords` from the kit.
+
+## GUARANTEES
+No stored state, record, town, golden or picture taken again; nothing under `supabase/` edited; the signing tool EQUAL, 268 and
+268, at seating; every arm has its plant.
+
 # LOOK LEDGER 8 (the eighteenth chair; `git rev-parse HEAD` at seating: f42c3cc7f5e12f12b264d83e82dd7e296a7b67b8; seated 2026-12-12, the first clock read 16:47 UTC; this section written from 17:02 UTC; CLOSED `LOOK LEDGER 8 BUILT 0ff98235fa`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-8.txt` on the record (its first paragraph ends "written
 11:50 UTC on 2026-12-12)", checked; the record at fee4467e6e); COMMON-EIGHTEENTH read whole; LOOK LEDGER 7 below read whole; E-34
