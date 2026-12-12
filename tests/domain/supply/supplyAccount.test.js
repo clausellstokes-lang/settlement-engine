@@ -56,7 +56,7 @@ describe('the owner\'s case 1: a hunting ground and no tannery', () => {
     expect(a.goods.raw_hides.ends).toEqual(['sold']);
     expect(exportOf(a, 'raw_hides')).toEqual({ good: 'raw_hides', makers: ['hunting_grounds'], because: 'noTaker' });
     expect(importOf(a, 'leather')).toEqual({ good: 'leather', takers: ['cobbler'] });
-    expect(a.goods.boots.ends).toEqual(['sold']);
+    expect(a.goods.boots).toMatchObject({ ends: ['sold', 'used'], soldBecause: 'usedAsIs', takers: ['households'] });
     expect(a.houses.cobbler).toMatchObject({ state: 'sound', marks: ['broughtIn'], cause: null });
     expect(a.grounds.hunting_grounds.use).toBe('worked');
   });
@@ -386,7 +386,7 @@ describe('the arms of law', () => {
   it('THE JOIN WITH domain/foodSurplus.js: every label of the goods table that file holds, by the keys it resolves to, its classes aside, and preserved meat (the chair\'s ruling of 07:12 UTC), EQUALS the held set', () => {
     const labels = [...Object.values(SUPPLY_GOODS).flatMap((g) => g.names), ...Object.keys(SUPPLY_COMPOUND_NAMES)];
     const held = labels.filter((n) => isFoodSurplusGood(n) || isProcessedFoodGood(n));
-    const CLASSES = new Set(['food', 'produce', 'provisions']);
+    const CLASSES = new Set(Object.keys(SUPPLY_GOODS).filter((k) => SUPPLY_GOODS[k].class === true));
     const keys = [...new Set([...held.flatMap((n) => supplyGoodsOfName(n) || []).filter((k) => !CLASSES.has(k)), 'preserved_meat'])].sort();
     expect(keys).toEqual([...FOOD_HELD]);
     for (const n of ['flour', 'milled flour', 'fish', 'game meat']) expect(isFoodSurplusGood(n) || isProcessedFoodGood(n)).toBe(false);
@@ -416,9 +416,21 @@ describe('the arms of law', () => {
   });
   it('THE JOIN: the crop sold where over is what foodSurplus.js names a surplus of the crop, its classes aside', () => {
     const labels = [...Object.values(SUPPLY_GOODS).flatMap((g) => g.names), ...Object.keys(SUPPLY_COMPOUND_NAMES)];
-    const CLASSES = new Set(['food', 'produce', 'provisions']);
+    const CLASSES = new Set(Object.keys(SUPPLY_GOODS).filter((k) => SUPPLY_GOODS[k].class === true));
     const keys = [...new Set(labels.filter((n) => isFoodSurplusGood(n)).flatMap((n) => supplyGoodsOfName(n) || []))].filter((k) => !CLASSES.has(k)).sort();
     expect(keys).toEqual([...FOOD_CROP]);
+  });
+  it('H1, THE TOWNSFOLK ARE THE FIRST MARKET OF A FINISHED GOOD: with no road the boots are used, never kept', () => {
+    const t = tables({ cobbler: R([['leather']], ['boots']), tannery: R([['raw_hides']], ['leather']) }, HUNT, { households: [] });
+    const a = supplyAccount(town(['cobbler', 'tannery'], { hunting_grounds: 'sound' }, { road: 'closed' }), t);
+    expect(a.goods.boots).toMatchObject({ ends: ['used'], takers: ['households'], soldBecause: null });
+    expect(a.houses.households.needs.find((n) => n.key === 'finished')).toMatchObject({ use: true, met: 'home', goods: ['boots'] });
+  });
+  it('H1: a finished good a house here works into a good is held as worked; a raw good nothing takes is still sold with no taker', () => {
+    const t = tables({ blacksmith: R([], ['tools']), subsistence_farming: R([['tools']], ['grain'], { wins: ['grain_fields'] }) }, { ...GRAIN, ...HUNT }, { households: [] });
+    const a = supplyAccount(town(['blacksmith', 'subsistence_farming'], { grain_fields: 'sound', hunting_grounds: 'sound' }), t);
+    expect(a.goods.tools).toMatchObject({ ends: ['used'], heldBecause: 'worked', workers: ['subsistence_farming'] });
+    expect(a.goods.raw_hides).toMatchObject({ ends: ['sold'], soldBecause: 'noTaker' });
   });
   it('THE TABLES AS THE DATA MODULES HOLD THEM TODAY are what the account reads by default', () => {
     expect(SUPPLY_TABLES.goods).toBe(SUPPLY_GOODS);

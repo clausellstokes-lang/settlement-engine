@@ -373,6 +373,15 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     }
     return n;
   });
+  // H1 (the chair's ruling of 07:58 UTC, point 4): THE TOWNSFOLK ARE THE FIRST MARKET OF EVERY FINISHED GOOD MADE HERE, a use
+  // like their others (never bought, never a shortage, never a cause, never stopping a sale), by the goods' kind alone.
+  const finishedHere = sorted([
+    ...groundKeys.filter(groundUsable).flatMap((k) => givesOf(k)),
+    ...houseIds.filter((id) => sound.has(id)).flatMap((id) => makesHere(id)),
+  ].filter((g) => kindOf(g) === 'finished'));
+  if (finishedHere.length > 0) {
+    hhNeeds.push({ key: 'finished', buys: false, goods: finishedHere, wins: false, use: true, foodShort: false, ...resolve(finishedHere, HOUSEHOLDS, sound, { buys: false }) });
+  }
   const hhCause = hhNeeds.some((n) => n.met === 'unmet') ? causesFor(HOUSEHOLDS, /** @type {any} */ (hhNeeds)) : null;
   houses[HOUSEHOLDS] = {
     state: hhNeeds.some((n) => n.met === 'unmet') ? 'short' : 'sound',

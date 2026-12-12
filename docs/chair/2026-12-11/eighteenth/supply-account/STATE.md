@@ -406,6 +406,16 @@ the four are taken again): `tests/joins/supplyRecipes.test.js` "no file under sr
 `tests/joins/supplyGoods.test.js` "no file under src imports the table but src/data/supplyRecipes.js". THE CURE OF THE
 FAULT, as the chair names it: a unit's proof runs the neighbouring tests of every file it imports.
 
+## H1: THE TOWNSFOLK ARE THE FIRST MARKET OF EVERY FINISHED GOOD MADE HERE (BUILT, the commit after this line)
+
+The chair's ruling of 07:58 UTC, point 4: every good of kind `finished` made here (by a sound house, or given by a usable
+ground) is taken by the households as a USE (`finished`), by the goods' kind alone; its end is `used`, and `sold` as
+well (`usedAsIs`) where the road is open and no house here that makes a carried good needs it; with no road `used`, never
+`kept`. `noTaker` remains for a raw or worked good nothing here takes. The join tests' classes are now derived from the
+goods' own `class: true`. Red at the base: 2 of 48 (case 1's boots; the boots with no road). Green: 48 of 48 (73 of 73
+with the laws and the adapter). Plant P24 (the townsfolk take no finished good) red; P1 to P23 again, each red; sha256
+EQUAL after.
+
 ## RESUME PLAN (a successor starts here alone)
 
 READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), the record's

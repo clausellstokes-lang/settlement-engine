@@ -27,6 +27,7 @@ PLANTS = [
   ('P21 the crop of a town over held as worked', "        if (roadOpen && input.food === 'over' && FOOD_CROP.includes(g)) {", "        if (false) {"),
   ('P22 the food input not required', "  if (!input || !FOOD_INPUTS.includes(/** @type {any} */ (input.food))) throw", "  if (!input) throw"),
   ('P23 the households\' grain twice', "        if (!n.taken.some((t) => t.good === 'grain' && t.from.kind === 'road')) n.taken", "        n.taken"),
+  ('P24 the townsfolk take no finished good', "  if (finishedHere.length > 0) {", "  if (false) {"),
 ]
 # P17 (a label added to a predicate of src/domain/foodSurplus.js) touches another file: run by hand, in STATE.
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
