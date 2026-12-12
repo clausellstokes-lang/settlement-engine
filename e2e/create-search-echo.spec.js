@@ -3,7 +3,8 @@
  * 2026-12-11; the chair's ruling E-16 point 3).
  *
  * In Create's "Institutions, services and trade" (Designer mode, at a desk), a text in "Search institutions, services
- * and goods" opens every Institutions category and every Available Services house that holds a match (commit 4). The
+ * and goods" opens every Institutions category and every Available Services house that holds a match (commit 4), and
+ * Trade's two lists where they hold one (SITE-PAGE CREATE S, cure (b): its groups are read with the others). The
  * ruling: a key paints its letter, the folds' counts and the folds' own state first; the groups open after that paint
  * with no further act of the person, and only for the text the field holds when they open. jsdom paints nothing and
  * flushes deferred work inside `act` (tests/components/sectionSearch.test.jsx holds which groups open, the hand, the
@@ -82,13 +83,16 @@ function startFrames() {
     const inst = sec.querySelector('[data-section-id="institutions"]');
     const svcHeads = svc ? [...svc.querySelectorAll('button[aria-label$=" services, collapse"], button[aria-label$=" services, expand"]')] : [];
     const instHeads = inst ? [...inst.querySelectorAll('button')].filter((b) => /[▲▼]$/.test(b.textContent.trim())) : [];
+    const trade = sec.querySelector('[data-section-id="trade"]');
+    const tradeHeads = trade ? [...trade.querySelectorAll('.cr-goods-head')] : [];
     return {
       v: field.value,
       folds: { institutions: fold('institutions'), services: fold('services') },
-      drawn: svcHeads.length + instHeads.length,
+      drawn: svcHeads.length + instHeads.length + tradeHeads.length,
       open: [
         ...svcHeads.filter((b) => b.getAttribute('aria-expanded') === 'true').map((b) => `S:${b.getAttribute('aria-label').replace(/, collapse$/, '')}`),
         ...instHeads.filter((b) => b.textContent.trim().endsWith('▲')).map((b) => `I:${b.querySelector('span').textContent.trim()}`),
+        ...tradeHeads.filter((b) => b.textContent.trim().endsWith('▲')).map((b) => `T:${b.querySelector('.cr-goods-label').textContent.trim()}`),
       ],
     };
   };

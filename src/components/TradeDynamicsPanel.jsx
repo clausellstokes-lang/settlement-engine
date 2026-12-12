@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState, useDeferredValue } from 'react';
 import ControlsStrip from './ControlsStrip.jsx';
 import { useStore } from '../store/index.js';
 import { selectTierForGrid } from '../store/selectors.js';
@@ -181,6 +181,20 @@ function GoodsPanel({ query = '' } = {}) {
     return byTier;
   }, [goods, tier]);
   const sorted = goodsShown(goods, search, filterMode, goodsToggles, tier);
+  // SITE-PAGE CREATE S, cure (b): THE TWO LISTS ARE GROUPS. While a text stands each list stands open where it holds a match
+  // (a good it then shows), unless a person's hand (a press, Expand All, Collapse All) set it while the text stands; those
+  // choices live here, apart from the held `showExport` and `showImport`, and are forgotten when the text empties, so each
+  // list returns as it was left. As the other panels' groups (SITE-PAGE CREATE P), the text opens them a render after the
+  // key's echo, by React's deferred value, and only for a text the field still holds when they open.
+  const [handOpen, setHandOpen] = useState({});
+  const [searching, setSearching] = useState(!!search);
+  if (searching !== !!search) { setSearching(!!search); setHandOpen({}); }
+  const settled = useDeferredValue(search, '');
+  const openedBy = useMemo(() => !!settled && goodsShown(goods, settled, filterMode, goodsToggles, tier).length > 0,
+    [goods, settled, filterMode, goodsToggles, tier]);
+  const exportOpen = search ? (handOpen.export ?? openedBy) : showExport;
+  const importOpen = search ? (handOpen.import ?? openedBy) : showImport;
+  const handAll = (open) => setHandOpen({ export: open, import: open });
   // SITE-PAGE CREATE R, cure (k): while the list is narrowed (a text, a filter, or both) the three act on the goods it
   // shows, a shut list counting as shown, grouped by tier as bulkTierData groups them; at rest on the whole list, as before.
   const setGoodsToggles = useStore(s => s.setGoodsToggles);
@@ -212,8 +226,8 @@ function GoodsPanel({ query = '' } = {}) {
         onReset={bulkReset}
         onExcludeAll={bulkExclude}
         narrowed={narrowed}
-        onExpandAll={() => { setShowExport(true); setShowImport(true); }}
-        onCollapseAll={() => { setShowExport(false); setShowImport(false); }}
+        onExpandAll={() => (search ? handAll(true) : (setShowExport(true), setShowImport(true)))}
+        onCollapseAll={() => (search ? handAll(false) : (setShowExport(false), setShowImport(false)))}
         forcedCount={forcedCount}
         excludedCount={excludedCount}
         filterMode={filterMode}
@@ -221,8 +235,8 @@ function GoodsPanel({ query = '' } = {}) {
         tier={tier}
       />
 
-      <SectionHeader label="Export Goods" forced={forcedCount} allowed={allowedCount+forcedCount} total={goods.length} isOpen={showExport} onToggle={()=>setShowExport(v=>!v)}/>
-      {showExport && (
+      <SectionHeader label="Export Goods" forced={forcedCount} allowed={allowedCount+forcedCount} total={goods.length} isOpen={exportOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,export:!exportOpen})) : setShowExport(v=>!v))}/>
+      {exportOpen && (
         <div className="cr-goods-list">
           {sorted.length===0 && search
             ? <div className="cr-goods-none">No goods match "{search}"</div>
@@ -231,8 +245,8 @@ function GoodsPanel({ query = '' } = {}) {
         </div>
       )}
 
-      <SectionHeader label="Import Goods" forced={0} allowed={allowedCount+forcedCount} total={goods.length} isOpen={showImport} onToggle={()=>setShowImport(v=>!v)}/>
-      {showImport && (
+      <SectionHeader label="Import Goods" forced={0} allowed={allowedCount+forcedCount} total={goods.length} isOpen={importOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,import:!importOpen})) : setShowImport(v=>!v))}/>
+      {importOpen && (
         <div className="cr-goods-list">
           {sorted.length===0 && search
             ? <div className="cr-goods-none">No goods match "{search}"</div>

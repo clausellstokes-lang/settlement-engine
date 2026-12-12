@@ -2682,3 +2682,72 @@ golden, snapshot, stored picture, stored figure or ceiling moved; nothing stored
 
 SITE-PAGE CREATE R BUILT <this commit> (cures (k) with its words' case, (f), (j), (g), (l), the held field's edges, and
 (i) the echo's measure; (m), (b), (d), (e), (h) not started)
+
+## SITE-PAGE CREATE S (the owner's search: (m) measured first, then (b), (m), (d), (e), (h), and (i) at the close; 2026-12-12 from 00:51 UTC)
+Seated on `git rev-parse HEAD` = 61ebac7b4db195a48edcdc0849b1b9131ad3baff (the expected tip, read by name at 00:51:19 UTC on
+2026-12-12; a fast-forward from 8b28637c9 with nothing unpushed; `npm ci`). The start file is
+`prompts/START-SITE-PAGE-CREATE-S.txt` on the chair's record at 0f628fc2c8 ("written 00:25 UTC on 2026-12-12"), which binds
+Q's start file word for word with its own changes and R's paragraph WHAT YOUR PREDECESSOR'S BUILD ADDS TO WHAT MUST HOLD:
+(m) measured first and its table to the chair; (b) while the chair answers; (m) on the answer; (d), (e), (h); (i) at the
+close. The record's E-69 names other lanes only.
+
+### (m) MEASURED FIRST (sent to the chair at 01:06 UTC; ACCEPTED by its message of 01:11 UTC, which rests on its E-71)
+Taken in a scratch tree of 61ebac7b4 with (m) built, the census by its own tool `takeAdvanced` (a recorder outside the
+tree, 596 s, exit 0), compared row by row with `createAdvancedCensus.expected.json`:
+| what | old | new |
+|---|---|---|
+| heads gaining the open state (aria-expanded) | none | Institutions' 11 category heads (button, named by their text, e.g. "Crafts55 allowed▼") and Trade's "Export Goods57 allowed▼" and "Import Goods57 allowed▼"; the folds and Services' houses carry it already |
+| census folded | 50 free, 51 paid | unmoved |
+| census opened | 387, 388 | the same rows; those 13 rows gain `"expanded": "false"`, nothing else |
+| walk acts | 1032, 1033 | 1415, 1416 |
+| acts gone (13 a tier) | those 13 heads pressed, each request {} | the walker opens them instead |
+| acts new (396 a tier) | none | 282 Institutions cards and 57 goods in each of Trade's two lists, each one key of one bag, none forged |
+| acts in both (1019 a tier) | | every request equal, the order kept: NO REQUEST OF AN ACT THAT EXISTED BEFORE MOVES, free or paid |
+| the region, "grain" (two folds match) | nothing | "Institutions: 8 matches. Available Services: 9 matches. Trade Dynamics: No matches." |
+| the region, "zzqx" (none) | nothing | "Institutions: No matches. Available Services: No matches. Trade Dynamics: No matches." |
+THE CHAIR'S RULING (its message of 01:11 UTC): the census re-made by its own tool alone, as explained and no further,
+for its signing on the record; point (6)'s arm edited to hold more, never less (every card under a text matched to its
+census row by name, request equal; the only acts a text shows that the census does not hold are heads proved to say they
+stand open, each sending nothing; `noTextPress` goes; three plants); the region's colon and full stop accepted, its last
+sentence closing with one; and, named not built, where a head's name for a screen reader is computed.
+
+### CURE (b), TRADE'S TWO LISTS ARE GROUPS (E-42; Q's start file (b)): BUILT (this commit)
+GUARANTEE: WHILE A TEXT STANDS, "EXPORT GOODS" AND "IMPORT GOODS" EACH STAND OPEN WHERE THEY HOLD A MATCH (A GOOD THE LIST
+THEN SHOWS, THE PANEL'S FILTER WITH THE TEXT), OPENED A RENDER AFTER THE KEY'S ECHO AND ONLY FOR A TEXT THE FIELD STILL HOLDS,
+UNLESS A PERSON'S HAND (A PRESS, EXPAND ALL, COLLAPSE ALL) SET IT WHILE THE TEXT STANDS; EMPTYING THE TEXT RETURNS EACH LIST
+AS IT WAS LEFT.
+THE MEANS (`TradeDynamicsPanel.jsx` alone, as Services' houses): a hand state under a text apart from the held
+`showExport` and `showImport` (cure (a)), forgotten when the text empties; the settled text by React's deferred value
+opens a list where `goodsShown` under it is not empty. With no text every list reads its held state, as before.
+THE ARM, `sectionSearch.test.jsx` "SITE-PAGE CREATE S, cure (b)", two tests: a text opens both lists, the hand (a press,
+Collapse All, Expand All) holds while the text changes, the clear (and Escape) returns them as left, and a new text forgets
+the last one's hand; a filter that hides every match leaves both lists shut under an open fold whose line says "No
+matches", and "All" opens them. And the browser case `e2e/create-search-echo.spec.js` now reads Trade's two lists with the
+other groups: none open in the key's frame, then every one drawn open with no further act, and no stale text opens one.
+RED AT 61ebac7b4: the unit arm 2 failed; the echo case 2 failed. GREEN at this commit: 2 of 2; echo 2 of 2; held 4 of 4.
+PLANTS, each red, the file restored with its sha256 shown equal (TradeDynamicsPanel.jsx c80195008750ac26): B1 the lists
+never opened by the text (2 failed); B2 Expand All under a text written to the held state (1 failed); B4 the hand not
+forgotten when the text empties (1 failed, after the arm was sharpened: as first written it was green under B4); B3 the
+lists opened by the raw text, not the settled one (the echo case (1) failed: "the key's frame: no group stands open yet").
+THE WALK OF POINT (6), EDITED (the reader's table): with "guild" Trade's lists stand open, so their goods are walked; the
+census never pressed a good (before (m) its heads carried no open state), so a good's reference is the same good pressed
+with no text, the lists opened by hand, as for Institutions' cards.
+WALKS (each end read through a file): `CREATE_ADVANCED_REQUESTS=1` on `sectionSearch.test.jsx` -t "point \(6\)": 2
+passed, exit 0 (to 01:18:47 UTC); on `createAdvancedCensus.test.jsx`: 4 passed, exit 0 (to 01:26:57 UTC), the
+expectation unedited: NO REQUEST MOVED.
+GATES by name (every test that reads the three panels, the strip, the section, the wizard, Create's stylesheet or the
+census helper, by search, and the lane's named list: 57 files, each through gate-tail to its own file): 56 green.
+RED AND NOT MINE: `proseNumerics`, its failure block identical line for line to its block at 61ebac7b4 run in a scratch
+worktree (md5 78df3013 at both). eslint clean on the three files. Browser cases (the scratch config): held 4 of 4, echo 2
+of 2 (by 01:28 UTC).
+FOR THE OWNER (b), his to strike: with a search typed, Trade's "Export Goods" and "Import Goods" open on their own where
+they hold a match, as the other groups do, and close back to how he left them when the search is cleared (old: they
+stayed shut under a search unless opened by hand, and opening one then changed how it stood after the clear).
+THE READER'S TABLE, ADDED:
+| file | old (its guarantee) | new (its guarantee) |
+|---|---|---|
+| tests/components/sectionSearch.test.jsx | "point (6)": a card's reference (`noTextPress`) is read in Institutions' fold | the same in Institutions' and Trade's folds, Trade's lists opened by hand |
+| tests/components/sectionSearch.test.jsx | (no describe) | "SITE-PAGE CREATE S, cure (b)": two tests, as above |
+| e2e/create-search-echo.spec.js | the frames read Institutions' categories and Services' houses | and Trade's two lists ("T:"), in (1) and (2) |
+RESUME PLAN, CURRENT: (b) built; its picture pair next, pushed alone; then (m) red first on the chair's ruling; (d), (e),
+(h); (i) at the close.

@@ -221,6 +221,9 @@ describe('commit 2b, points (5) and (6): one search, not four; nothing stored', 
 // read as the census's shut heads (the mark ▲ taken out like the path), and their cards are walked. The census never
 // presses a card (a category's head carries no open state, so its walk does not go inside), so a card's reference is
 // the same card pressed with NO text, on the form drawn afresh with the categories opened by hand: equal requests.
+// SITE-PAGE CREATE S, cure (b): Trade's two lists stand open with the text too, so their heads read as the census's shut
+// heads and their goods' cards are walked; the census never presses a good (a list's head carries no open state), so a
+// good's reference is the same good pressed with NO text, the lists opened by hand: equal requests.
 const actName = (act) => act.split(' > ').pop().replace(/(No matches|\d+ match(es)?) pressed$/, ' pressed')
   .replace(/\d+/g, '').replace(/, collapse pressed$/, ', expand pressed').replace(/▾/g, '▸').replace(/▲ pressed$/, '▼ pressed');
 const CARD = /^div\[role=button\] /;
@@ -228,10 +231,12 @@ function noTextPress(seat, restore, cardAct) {
   cleanup(); useStore.setState(seat, true);
   const c = render(<GenerateWizard isMobile={false} />).container;
   openSections(c, (b) => !notAChoice(b));
-  const fold = c.querySelector('[data-section-id="institutions"]');
-  for (const head of [...fold.querySelectorAll('button')].filter((b) => /▼$/.test(b.textContent))) act(() => { fireEvent.click(head); });
+  // SITE-PAGE CREATE S, cure (b): Trade's two lists open with a text as the categories do, so a good's card is read the
+  // same way, from Trade's fold with its lists opened by hand.
+  const folds = ['institutions', 'trade'].map((id) => c.querySelector(`[data-section-id="${id}"]`));
+  for (const fold of folds) for (const head of [...fold.querySelectorAll('button')].filter((b) => /▼$/.test(b.textContent))) act(() => { fireEvent.click(head); });
   const want = cardAct.replace(CARD, '').replace(/ pressed$/, '');
-  const card = [...fold.querySelectorAll('[role="button"]')].find((el) => nameOf(el).slice(0, 80) === want);
+  const card = folds.flatMap((fold) => [...fold.querySelectorAll('[role="button"]')]).find((el) => nameOf(el).slice(0, 80) === want);
   const before = requestOf(useStore.getState());
   act(() => { fireEvent.click(card); });
   const after = requestOf(useStore.getState());
@@ -284,7 +289,8 @@ describe.skipIf(!process.env.CREATE_ADVANCED_REQUESTS)('commit 2b, point (6): th
       expect(got.filter((row) => !census.has(actName(row.act)) && !cards.includes(row) && !narrowed.includes(row)).map((r) => r.act)
         .filter((act) => act !== 'button Clear search pressed' && !/ services, collapse pressed$/.test(act))).toEqual([]);
       expect(odd).toEqual([]);
-      // the Institutions cards a text's open categories show: each requests what it requests pressed with no text
+      // the Institutions cards a text's open categories show, and the goods of Trade's open lists (cure (b)): each requests
+      // what it requests pressed with no text
       expect(cards.length).toBeGreaterThan(0);
       expect(cards.filter((row) => row.forged || JSON.stringify(row.request) !== JSON.stringify(noTextPress(seat, restore, row.act)))
         .map((row) => row.act)).toEqual([]);
@@ -728,4 +734,51 @@ describe('SITE-PAGE CREATE R, cures (g) and (l): the focus after a clear; Escape
       expect(insideOf(c, id)).toEqual(left);
     });
   }
+});
+
+// ---- SITE-PAGE CREATE S, cure (b) (E-42; START-SITE-PAGE-CREATE-Q.txt (b)): TRADE'S TWO LISTS ARE GROUPS ----
+// Under a text, "Export Goods" and "Import Goods" open where they hold a match (a good the list then shows), as every
+// other group does: a person's hand (a press, Expand All, Collapse All) wins while the text stands, and emptying the text
+// returns each list as it was left. That they open after the key's paint is held in a browser
+// (e2e/create-search-echo.spec.js): jsdom flushes deferred work inside `act`.
+const listHead = (c, k) => foldOf(c, 'trade').querySelectorAll('.cr-goods-head')[k];
+describe('SITE-PAGE CREATE S, cure (b): Trade\'s two lists are groups', () => {
+  test('a text opens both lists where they hold a match; the hand holds while it stands; the clear returns them as left', () => {
+    const c = drawSection();
+    click(headOf(c, 'trade'));
+    click(listHead(c, 0));                                        // "Export Goods" opened by hand, "Import Goods" shut
+    expect(tradeLists(c)).toEqual([true, false]);
+    typeText('guild');
+    expect(actionsOf(c, 'trade')).toBe('2 matches');
+    expect(tradeLists(c)).toEqual([true, true]);                  // both hold a match: both open
+    click(listHead(c, 1));                                        // shut by hand while the text stands
+    typeText('guil');
+    expect(tradeLists(c)).toEqual([true, false]);                 // the hand holds as the text changes
+    pressIn(c, 'trade', 'Collapse All');
+    typeText('guild');
+    expect(tradeLists(c)).toEqual([false, false]);
+    pressIn(c, 'trade', 'Expand All');
+    expect(tradeLists(c)).toEqual([true, true]);
+    click(listHead(c, 1));                                        // shut by hand again, so a remembered hand would show
+    expect(tradeLists(c)).toEqual([true, false]);
+    clearText();
+    expect(tradeLists(c)).toEqual([true, false]);                 // as left before the text
+    typeText('guild');                                            // a new text: the last one's hand is forgotten
+    expect(tradeLists(c)).toEqual([true, true]);
+    escape();
+    expect(tradeLists(c)).toEqual([true, false]);
+  });
+  test('a list that holds no match stays shut: the filter hides every match, the fold open, its line "No matches"', () => {
+    const c = drawSection();
+    click(headOf(c, 'trade'));
+    pressIn(c, 'trade', 'Forced (0)');
+    typeText('guild');
+    expect(isOpen(c, 'trade')).toBe(true);
+    expect(actionsOf(c, 'trade')).toBe('No matches');
+    expect(tradeLists(c)).toEqual([false, false]);
+    pressIn(c, 'trade', 'All');
+    expect(tradeLists(c)).toEqual([true, true]);
+    clearText();
+    expect(tradeLists(c)).toEqual([false, false]);
+  });
 });
