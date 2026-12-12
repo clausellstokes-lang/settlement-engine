@@ -163,14 +163,21 @@ stand-in not; a spent stand-in serves as none.
 The reader counted 53 houses in 49 towns; this cures 44. Why the 9 others of its count stay short is NOT measured here
 (the counts are by house, not town by town): named for the chair.
 
-NEXT: UNIT D.
+PUSHED `ef0f2c9c9a52b37db1ffffbf4cc82b95fb9ee269` (11:59 UTC; hook exit 0).
+
+## THE CLOSE (SUPPLY 3, at its line: about 375,000 of 420,000 by its own estimate, too near to build unit D whole)
+
+THE RECORD READ AT THE CLOSE (`d913b27698`): E-107 point 2 RULES LIST K ROW BY ROW (its (c) to (e)) and sets the order
+"L with F; K's rows; then S, D, H, X" ((g), (h)). That ruling had not reached this seat: S was built before K's rows, a
+departure named to the chair. Nothing of K is built.
 
 ## RESUME PLAN (SUPPLY 3; a successor starts here alone)
 
 Read the start file, `COMMON-EIGHTEENTH.md`, this section and the chair's record from E-103 (E-104 point 5 and E-105 hold
 the four messages above). DONE: M `e64150831b`, N `743b31733d`, T `1bae47b34d`, K's list `cca677a461` (proposed, awaiting
-the ruling), L and F `838b4e1ff6`, S (the commit after its line). NEXT, IN ORDER, each pushed alone with the run again (`tools/a3-run.mjs
-city` and `corpus`, the lists' length by tier): D (a deposit ground gives only where a house that wins it stands at work; else unworked, on no list);
+the ruling), L and F `838b4e1ff6`, S `ef0f2c9c9a`. NEXT, IN ORDER, each pushed alone with the run again (`tools/a3-run.mjs
+city` and `corpus`, the lists' length by tier): K'S ROWS AS E-107 POINT 2 (c) TO (g) RULES THEM, ONE COMMIT (the bows
+among them; `tools/k-list.mjs` and `data/K-list.md` are the proposal it rules); D (a deposit ground gives only where a house that wins it stands at work; else unworked, on no list);
 H (the townsfolk: wear and metal goods their wants at every tier, by `tradeGoods.js :: UPGRADE_GOODS_BY_TIER`; their own
 wants come in to a thorp, a house's do not; fuel gathered from the land below a town, a need that buys from the town up);
 X (what is sold: MUST and MAY, the record's export list an input; the chair's message of 11:16 UTC, points (a) to (h)).
