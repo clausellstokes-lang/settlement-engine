@@ -1,7 +1,8 @@
 # THE CORPUS (720 births) BY THE ACCOUNT
 
-Written 13:18 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit S2), on the tree of its commit. Nothing moved
-from this file as of `08dfa07c49` (unit K2): the laws do not yet read a `wins` need's causes (unit C).
+Written 13:35 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit C; the laws' table now counts a breach of no
+ground under its own label, `BREACH:noGround`). Old beside new: this file as of `4928a33231` (unit S2); every movement is
+unit C's (`C-run.md`): law 1's breach 5,306 to 5,104, `BREACH:noGround` 0 to 122, `groundSpent` 0 to 80.
 
 Houses with no recipe yet: 0. Roads: [["open",666],["closed",54]]. Food: [["over",195],["fed",18],["short",507]]. House states: [["short",498],["sound",26473],["stopped",139],["strained",2]].
 
@@ -60,8 +61,10 @@ planar_traders 2
 | 10 | BREACH | 15796 |
 | 11 | BREACH | 291 |
 | 12 | BREACH | 776 |
-| 1 | BREACH | 5306 |
+| 1 | BREACH | 5104 |
+| 1 | BREACH:noGround | 122 |
 | 1 | condition | 2 |
+| 1 | groundSpent | 80 |
 | 1 | noRoad | 435 |
 | 2 | BREACH | 10692 |
 | 2 | foodHeld | 1 |

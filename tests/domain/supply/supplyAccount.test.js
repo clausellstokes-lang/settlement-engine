@@ -557,6 +557,9 @@ describe('the arms of law', () => {
     expect(standIn.houses.grazier.state).toBe('short');
     expect(standIn.causes).toEqual([{ house: 'grazier', need: 0, kind: 'groundSpent', good: 'hunting_grounds', from: 'hunting_grounds', chain: ['grazier'] }]);
     expect(own.causes).toEqual([{ house: 'grazier', need: 0, kind: 'groundSpent', good: 'grazing_land', from: 'grazing_land', chain: ['grazier'] }]);
+    // UNIT C (E-113 point 3): the need on its own ground carries its causes, as every other need does
+    expect(standIn.houses.grazier.needs[0].causes).toEqual([0]);
+    expect(own.houses.grazier.needs[0].causes).toEqual([0]);
     // nothing named at all: noGround, as before (K2 puts a house of the living land on unnamed land; a deposit house reads noGround)
     const deposit = tables({ mine: R([], [], { wins: ['iron_deposits'], deposit: true }) }, { iron_deposits: G(['iron_ore']), salt_flats: G(['salt']) }, { households: [] });
     expect(supplyAccount(town(['mine'], {}), deposit).causes.map((c) => `${c.kind}:${c.good}`)).toEqual(['noGround:iron_deposits']);

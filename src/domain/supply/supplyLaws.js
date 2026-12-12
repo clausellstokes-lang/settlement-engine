@@ -9,7 +9,10 @@
  *   condition         a condition of the place, which nothing carries
  *   noRecipe          a house with no recipe yet (counted apart until the recipes are whole)
  *   foodHeld          a food the record holds (the town is not over), used here and not sold
- * A breach in no lawful class is what the engine step cures.
+ *   groundSpent       a house's own named ground (or, by unit S2, its named stand-in) is spent: the house is impaired
+ * A breach in no lawful class is what the engine step cures. UNIT C (E-113 point 3): a need of a ground of its own that the
+ * record names nowhere, nor one standing in for it, is a breach of law 1 under its own label (`label: 'noGround'`): the
+ * draw's fault, whose bar at the engine step is zero.
  *
  * The record's trade lists are read as stored (`economicState.primaryImports`, `primaryExports`), each name resolved by
  * the goods' table letter for letter (`supplyGoodsOfName`), a mark of the code in a trailing bracket struck (the list in
@@ -61,7 +64,7 @@ const carried = (g) => CARRIED_KINDS.includes(/** @type {any} */ (kindOf(g)));
 /** The road the account was worked on. @param {any} account @returns {'open' | 'closed'} */
 const roadOf = (account) => (account.road === 'closed' ? 'closed' : 'open');
 
-/** @typedef {{ law: number, thing: string, cls: string | null }} Breach */
+/** @typedef {{ law: number, thing: string, cls: string | null, label?: 'noGround' }} Breach */
 /** @param {number} law @param {string} thing @param {string | null} [cls] @returns {Breach} */
 const breach = (law, thing, cls = null) => ({ law, thing, cls });
 
@@ -69,7 +72,9 @@ const breach = (law, thing, cls = null) => ({ law, thing, cls });
 function unmetClass(account, house, need) {
   const kinds = need.causes.map((/** @type {number} */ i) => account.causes[i]).filter(Boolean);
   if (kinds.some((/** @type {any} */ c) => c.kind === 'noRoad' || c.kind === 'foodShort')) return 'noRoad';
-  if (kinds.some((/** @type {any} */ c) => c.kind === 'noGround' || c.kind === 'groundSpent') && need.wins) return 'condition';
+  // UNIT C: on a need of its own ground, a spent ground is lawful under its own name; no ground at all is no class (law 1 labels it).
+  if (need.wins && kinds.some((/** @type {any} */ c) => c.kind === 'groundSpent')) return 'groundSpent';
+  if (need.wins && kinds.some((/** @type {any} */ c) => c.kind === 'noGround')) return null;
   const first = need.goods.find(carried) || need.goods[0];
   if (kindOf(first) === 'service') return 'service';
   if (kindOf(first) === 'condition') return 'condition';
@@ -88,7 +93,10 @@ export function law1(/** @type {any} */ record, /** @type {any} */ account) {
   /** @type {Breach[]} */
   const out = [];
   for (const [id, h] of Object.entries(account.houses)) for (const n of /** @type {any} */ (h).needs) {
-    if (n.met === 'unmet') out.push(breach(1, `${id}:${n.goods[0]}`, unmetClass(account, id, n)));
+    if (n.met !== 'unmet') continue;
+    const cls = unmetClass(account, id, n);
+    const noGround = n.wins && cls === null && n.causes.some((/** @type {number} */ i) => account.causes[i]?.kind === 'noGround');
+    out.push(noGround ? { ...breach(1, `${id}:${n.goods[0]}`), label: /** @type {'noGround'} */ ('noGround') } : breach(1, `${id}:${n.goods[0]}`, cls));
   }
   for (const i of account.imports) if (!imports.has(i.good)) out.push(breach(1, i.good));
   return out;

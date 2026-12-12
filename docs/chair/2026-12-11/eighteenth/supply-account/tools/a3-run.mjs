@@ -114,7 +114,7 @@ if (mode === 'city') {
       else if (x.takers.length === 1 && x.takers[0] === 'households') heldHh.set(g, (heldHh.get(g) || 0) + 1);
     }
     for (const b of supplyLaws(s, a)) {
-      const k = `${b.law}|${b.cls ?? 'BREACH'}`; by.set(k, (by.get(k) || 0) + 1);
+      const k = `${b.law}|${b.cls ?? (b.label ? `BREACH:${b.label}` : 'BREACH')}`; by.set(k, (by.get(k) || 0) + 1);
       if (!b.cls) { const u = `${b.law}|${b.thing}`; unclassed.set(u, (unclassed.get(u) || 0) + 1); }
     }
   }

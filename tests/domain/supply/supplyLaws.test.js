@@ -103,6 +103,17 @@ describe('the twelve laws, each broken and held', () => {
     expect(things(law12(record(['Hides, sort of'], [])))).toEqual(['Hides, sort of']);
     expect(law12(record(['Salt'], ['Ale (barrel)']))).toEqual([]);
   });
+  it('UNIT C (E-113 point 3): A NEED ON A HOUSE\'S OWN GROUND CARRIES ITS CAUSE: a spent ground is lawful under its own name; no ground at all is a breach under its own label', () => {
+    const t = tables({ mine: R([], [], { wins: ['iron_deposits'], deposit: true }) }, { iron_deposits: G(['iron_ore']) });
+    const spent = supplyAccount(input(['mine'], { iron_deposits: 'spent' }), t);
+    expect(spent.houses.mine.needs[0].causes.map((i) => spent.causes[i].kind)).toEqual(['groundSpent']);
+    expect(law1(record(), spent)).toEqual([{ law: 1, thing: 'mine:iron_deposits', cls: 'groundSpent' }]);
+    const none = supplyAccount(input(['mine'], {}), t);
+    expect(none.houses.mine.needs[0].causes.map((i) => none.causes[i].kind)).toEqual(['noGround']);
+    expect(law1(record(), none)).toEqual([{ law: 1, thing: 'mine:iron_deposits', cls: null, label: 'noGround' }]);
+    // the label rides only on a breach of no ground; every other breach keeps its shape
+    expect(law1(record(), hides('closed').a)).toEqual([{ law: 1, thing: 'cobbler:leather', cls: 'noRoad' }]);
+  });
   it('ALL TWELVE: a town whose record agrees with its account holds every law but the lawful states', () => {
     const { t, a } = hides();
     expect(supplyLaws(record(['Tanned leather'], ['Raw hides', 'Boots and shoes']), a, t)).toEqual([]);

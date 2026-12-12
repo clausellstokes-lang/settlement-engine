@@ -64,6 +64,7 @@ PLANTS = [
   ('P58 the spent stand-in\'s cause names the house\'s own ground (SUPPLY 4)', "for (const k of spentStandIns) causes.push({ house: id, need: i, kind: 'groundSpent', good: k, from: k, chain: [id] });", "for (const k of spentStandIns) causes.push({ house: id, need: i, kind: 'groundSpent', good: n.goods[0], from: k, chain: [id] });"),
   ('P59 a ground that stands in for nothing of its own counted (SUPPLY 4)', "          && own(groundTable, k) && groundTable[k].standsInFor.some((w) => n.goods.includes(w)));", "          && own(groundTable, k));"),
   ('P60 the sold list names a maker to order (SUPPLY 4, the chair 13:09 UTC)', "    const tradeMakers = sorted(makers.filter((m) => !(m.kind === 'house'", "    const tradeMakers = sorted(makers.filter((m) => true || !(m.kind === 'house'"),
+  ('P61 unit C undone: a need on its own ground carries no cause (SUPPLY 4)', "        /** @type {any} */ (n).causes = causes.slice(before).map((_, k) => before + k);\n        return;", "        return;"),
 ]
 # P17 (a label added to a predicate of src/domain/foodSurplus.js) touches another file: run by hand, in STATE.
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()

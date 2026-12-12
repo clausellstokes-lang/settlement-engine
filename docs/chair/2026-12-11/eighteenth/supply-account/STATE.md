@@ -150,9 +150,37 @@ THE RUN AGAIN (`data/S2-run.md`, old `08dfa07c49`): NOTHING MOVES, no list, no l
 `wins` need's causes (the finding unit C cures). THE NINE NOW (`data/S2-nine.md`, by `tools/s9-measure.mjs`): each short,
 cause `groundSpent` on its spent stand-in (alpine pasture 2, hunting grounds 5, camel herds 2).
 
+PUSHED `4928a332314552f00188d2e54dff936df644130b` (13:21 UTC; hook exit 0; sent at once; turn ended for the count). S2
+ACCEPTED by the chair on its read of the diff; THE HARNESS COUNTED 395,291 at that turn's end (estimate 335,000).
+
+## UNIT C: A NEED ON A HOUSE'S OWN GROUND CARRIES ITS CAUSE (E-113 point 3) (BUILT, the commit after this line)
+
+ACCOUNT: in `causesFor` the branch of a `wins` need wrote its cause and returned before the need's own list of causes, so
+the laws never saw `noGround` or `groundSpent` there; now it carries them as every other need does. LAWS: `unmetClass`
+names the two apart in place of the line that put both in `condition`: `groundSpent` (its own named ground, or by S2 its
+named stand-in, is spent) a LAWFUL CLASS under its own name; `noGround` (the record names neither) NO CLASS: law 1 gives
+that breach a label of its own (`label: 'noGround'`; the breach's shape is unchanged else). The lane's tools count it under
+`BREACH:noGround` (`a3-run.mjs`, `oldnew-run.mjs`, the latter also by house and tier).
+
+| Step | Result |
+|---|---|
+| Red at the base | 1 of 15 (the laws' arm); the account's added lines 1 of 63 at the base account |
+| Green | the five supply test files 722 of 722 |
+| Plants | `laws-plants.py` C1 (spent back in condition), C2 (no ground a class), C3 (unlabelled) and the laws' own each red; `a1-plants.py` P61 (no cause carried) and P1 to P60 each red; sha256 EQUAL after (laws `1ae3fa23...`, its test `ebb3e473...`, account `cabbc835...`, its test `5c33c41e...`) |
+| Gates | ratchet 167; domain strict 1113; eslint on the four files exit 0 |
+
+THE RUN AGAIN (`data/C-run.md`, old `4928a33231`): law 1's breach in no class 5,306 to 5,104 (the 202, every one a `wins`
+need); `groundSpent` 0 to 80 (stone quarry 31, mine 23, common grazing land 10, fisher's landing 4, two each the peat
+cutter, salt works, shepherd and shepherds' collective, one each the fishing community, hunter's lodge, subsistence
+farming and wildfowler); `BREACH:noGround` 0 to 122, EVERY ONE A HOUSE THAT WINS A DEPOSIT (stone quarry 54, salt works 48,
+mine 13, open cast mine 7; by tier thorp to metropolis: stone quarry 0, 5, 5, 5, 11, 28; salt works 0, 8, 11, 10, 9, 10;
+mine 0, 0, 2, 5, 1, 5; open cast mine 0, 7, 0, 0, 0, 0). NO HOUSE OF THE LIVING LAND reads `noGround`. Nothing else moves:
+no list, no state, no median. The city unmoved. The engine step's measure counts the deposit houses with no ground at 125
+in 110 towns; the account's 122 is by house, its own rule: the difference of 3 is named, not measured here.
+
 ## THE ENGINE STEP (what it is owed; each in one sentence)
 
-1. A deposit house with no named ground (E-104 point 4 (e)), by the withholding law extended to the deposits; the bar names it apart (E-110 point 5 (b)).
+1. A deposit house with no named ground (E-104 point 4 (e)), by the withholding law extended to the deposits; since unit C it is law 1's `noGround` breach by name (122 by the account), the bar zero (E-110 point 5 (b)).
 2. The draw among a town's MAY goods (E-105 point 4 (c) (vi)) and today's lists' breaches against the rule (E-105 point 4 (e)).
 3. The single towns of E-104 point 8 and E-105 point 2 (c) (two desert farms, the besieged coastal village, the isolated militias, the city's drink).
 4. Law 8's rise of the wants (E-105 point 5): cured when the lists are written from the account.
@@ -162,9 +190,8 @@ cause `groundSpent` on its spent stand-in (alpine pasture 2, hunting grounds 5, 
 
 ## RESUME PLAN (SUPPLY 4; kept current at every push)
 
-DONE: K's rows `cd71eacbac`; D `1b02459930`; K2 `08dfa07c49`; S2 (the commit after S2's line). NEXT, in the chair's order
-(13:09 UTC): UNIT C (a need on a house's own ground carries its cause; the laws name `groundSpent` a lawful class of its
-own and `noGround` a breach under its own label; plants; the run by class and `noGround` by house and tier), then H (its arm held in scratch: the rows by tier READ from the engine's table,
+DONE: K's rows `cd71eacbac`; D `1b02459930`; K2 `08dfa07c49`; S2 `4928a33231`. NEXT, in the chair's order
+(13:09 UTC): unit C (the commit after C's line), then H (its arm held in scratch: the rows by tier READ from the engine's table,
 the town up JUDGED as the account's own rows before H; fuel), X (its one message before its build), then the lists G and
 W; each as SUPPLY 3's RESUME PLAN below words it (items 2 to 5), read against the record's
 newest entries first. THE RUN AGAIN for each unit: `tools/oldnew-run.mjs <the unit's parent> data/<unit>-run.md`, then

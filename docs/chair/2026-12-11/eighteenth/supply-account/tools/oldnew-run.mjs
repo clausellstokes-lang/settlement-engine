@@ -45,13 +45,17 @@ const K_HOUSES = new Set(['warden_s_lodge', 'adventurers_charter_hall', 'multipl
 const WANTED = ['rope', 'canvas', 'reagents', 'sulfur', 'alum', 'mineral_salts', 'clothing', 'cloth', 'fine_cloth', 'paper', 'candles', 'incense', 'arms', 'bows', 'fine_arms'];
 const inc = (m, k, n = 1) => m.set(k, (m.get(k) || 0) + n);
 const median = (xs) => { const v = [...xs].sort((x, y) => x - y); return v.length ? v[Math.floor((v.length - 1) / 2)] : 0; };
-const side = () => ({ law: new Map(), thing: new Map(), states: new Map(), notAtWork: new Map(), lens: new Map(), armsIn: new Map(), armsSold: new Map(), armsNoTaker: new Map(), wantedIn: new Map() });
+const side = () => ({ noGround: new Map(), law: new Map(), thing: new Map(), states: new Map(), notAtWork: new Map(), lens: new Map(), armsIn: new Map(), armsSold: new Map(), armsNoTaker: new Map(), wantedIn: new Map() });
 const S = { old: side(), new: side() };
 let towns = 0, moved = 0;
 const impD = new Map(), expD = new Map();
 
 function read(acc, s, input, a, laws, tier) {
-  for (const b of laws) { inc(acc.law, `${b.law}|${b.cls ?? 'BREACH'}`); inc(acc.thing, `${b.law}|${b.cls ?? 'BREACH'}|${b.thing}`); }
+  for (const b of laws) {
+    const cls = b.cls ?? (b.label ? `BREACH:${b.label}` : 'BREACH');
+    inc(acc.law, `${b.law}|${cls}`); inc(acc.thing, `${b.law}|${cls}|${b.thing}`);
+    if (b.label === 'noGround') inc(acc.noGround, `${b.thing.split(':')[0]}|${tier}`);
+  }
   for (const [id, h] of Object.entries(a.houses)) { inc(acc.states, h.state); if (h.state !== 'sound') inc(acc.notAtWork, `${h.state}|${id}`); }
   if (!acc.lens.has(tier)) acc.lens.set(tier, { i: [], e: [] });
   acc.lens.get(tier).i.push(a.imports.length); acc.lens.get(tier).e.push(a.exports.length);
@@ -96,6 +100,8 @@ md(); md('## Median list lengths by tier'); md(); md('| Tier | Brought in, old |
 for (const t of TIERS) { const o = S.old.lens.get(t), n = S.new.lens.get(t); if (o) md(`| ${t} | ${median(o.i)} | ${median(n.i)} | ${median(o.e)} | ${median(n.e)} |`); }
 md(); md('## Goods whose lists moved, by tier (towns gained +, lost -)'); md(); md('| List | Good | By tier |'); md('|---|---|---|');
 for (const [name, map] of [['brought in', impD], ['sold', expD]]) for (const key of [...new Set([...map.keys()].map((k) => k.split('|')[0]))].sort()) md(`| ${name} | ${key} | ${byTier(map, key)} |`);
+md(); md('## Breaches of no ground (law 1, labelled `noGround`), by house and tier'); md(); md('| House | Old | New |'); md('|---|---|---|');
+for (const h of [...new Set([...S.old.noGround.keys(), ...S.new.noGround.keys()].map((k) => k.split('|')[0]))].sort()) md(`| ${h} | ${byTier(S.old.noGround, h)} | ${byTier(S.new.noGround, h)} |`);
 md(); md('## Arms by tier'); md(); md('| | Old | New |'); md('|---|---|---|');
 md(`| towns that bring arms in | ${byTier(S.old.armsIn)} | ${byTier(S.new.armsIn)} |`);
 md(`| towns that sell arms | ${byTier(S.old.armsSold)} | ${byTier(S.new.armsSold)} |`);

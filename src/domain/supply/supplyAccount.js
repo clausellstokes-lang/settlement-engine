@@ -399,6 +399,8 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
         else if (spentStandIns.length > 0) for (const k of spentStandIns) causes.push({ house: id, need: i, kind: 'groundSpent', good: k, from: k, chain: [id] });
         else causes.push({ house: id, need: i, kind: 'noGround', good: n.goods[0], from: null, chain: [id] });
         ownCause = true;
+        // UNIT C (E-113 point 3): the need on its own ground carries its causes, as every other need does.
+        /** @type {any} */ (n).causes = causes.slice(before).map((_, k) => before + k);
         return;
       }
       const firstCarried = n.goods.find(carried);
