@@ -311,7 +311,7 @@ describe('the arms of law', () => {
     expect(a.causes.find((c) => c.house === 'bakers_5_15' && c.kind === 'stopped')).toMatchObject({ from: 'mill', chain: ['bakers_5_15', 'mill'] });
   });
   it('A GROUND WON WHERE NONE STANDS: the quarry house is short, `noGround`, and the road never brings a ground', () => {
-    const a = supplyAccount(town(['stone_quarry']), tables({ stone_quarry: R([], ['stone', 'cut_stone'], { wins: ['stone_quarry'] }) }, {}, { households: [] }));
+    const a = supplyAccount(town(['stone_quarry']), tables({ stone_quarry: R([], ['stone', 'cut_stone'], { wins: ['stone_quarry'], deposit: true }) }, {}, { households: [] }));
     expect(a.houses.stone_quarry).toMatchObject({ state: 'short', cause: 'own' });
     expect(causesOf(a, 'stone_quarry')).toEqual(['noGround:stone_quarry']);
     expect(a.imports).toEqual([]);
@@ -445,6 +445,32 @@ describe('the arms of law', () => {
     expect(a.houses.mills_2_5.state).toBe('short');
     expect(a.houses.courthouse.state).toBe('strained');
     expect(a.houses.merchant_guilds_3_8.state).toBe('short');
+  });
+  it('K2, THE LIVING LAND WHERE THE RECORD NAMES NONE: the farm works unnamed fields for the town\'s own use; its grain is never sold', () => {
+    const t = tables({ subsistence_farming: R([], [], { wins: ['grain_fields'] }) }, GRAIN);
+    const a = supplyAccount(town(['subsistence_farming'], {}, { food: 'over' }), t);
+    expect(a.houses.subsistence_farming).toMatchObject({ state: 'sound', marks: ['unnamedGround'], makes: ['grain'] });
+    expect(a.houses.subsistence_farming.needs[0].taken).toEqual([{ good: 'grain_fields', from: { kind: 'ground', key: 'grain_fields', ground: 'unnamed' } }]);
+    expect(a.goods.grain).toMatchObject({ ends: ['used'], heldBecause: 'unnamedLand', takers: ['households'] });
+    expect(a.exports).toEqual([]);
+    expect(a.grounds).toEqual({});
+  });
+  it('K2: it wins only what a house or the households here take; home first holds, so a need it meets is not brought in', () => {
+    const grounds = { managed_forest: G(['timber', 'firewood']) };
+    const t = tables({ woodcutter_s_camp: R([], [], { wins: ['managed_forest'] }), carpenter: R([['timber']], ['furniture']) }, grounds);
+    const alone = supplyAccount(town(['woodcutter_s_camp']), tables({ woodcutter_s_camp: R([], [], { wins: ['managed_forest'] }) }, grounds));
+    expect(alone.houses.woodcutter_s_camp.makes).toEqual(['firewood']);
+    const a = supplyAccount(town(['woodcutter_s_camp', 'carpenter']), t);
+    expect(a.houses.woodcutter_s_camp.makes).toEqual(['firewood', 'timber']);
+    expect(importOf(a, 'timber')).toBe(null);
+    expect(a.houses.carpenter.needs[0].taken).toEqual([{ good: 'timber', from: { kind: 'house', key: 'woodcutter_s_camp' } }]);
+  });
+  it('K2 (d): where the record names a ground of the house, as now: spent and none workable, short; a deposit is never worked unnamed', () => {
+    const t = tables({ subsistence_farming: R([], [], { wins: ['grain_fields'] }), mine: R([], [], { wins: ['iron_deposits'], deposit: true }) }, { ...GRAIN, iron_deposits: G(['iron_ore']) });
+    const spent = supplyAccount(town(['subsistence_farming'], { grain_fields: 'spent' }, { road: 'closed' }), t);
+    expect(spent.houses.subsistence_farming.state).toBe('short');
+    const mine = supplyAccount(town(['mine']), t);
+    expect(causesOf(mine, 'mine')).toEqual(['noGround:iron_deposits']);
   });
   it('THE TABLES AS THE DATA MODULES HOLD THEM TODAY are what the account reads by default', () => {
     expect(SUPPLY_TABLES.goods).toBe(SUPPLY_GOODS);

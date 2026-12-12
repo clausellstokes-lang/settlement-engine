@@ -462,6 +462,18 @@ unmet as well makes it short. Red at the base 3 of 50; green 75 of 75 across the
 P26 (strained read as sound) red; P1 to P24 again, each red (P5's anchor moved with the fixed point, run again, red);
 sha256 EQUAL after.
 
+## K2: THE LIVING LAND WHERE THE RECORD NAMES NONE (BUILT, the commit after this line)
+
+A house with `wins` and no `deposit: true`, where the record names none of its grounds in any state nor a ground that
+stands in for one, works unnamed land: its home ground the first of its `wins`, its wins need met with the source
+`{ kind: 'ground', key, ground: 'unnamed' }` (mark `unnamedGround`); it makes those of the home ground's goods that a house
+standing at work here or the households list in a need or a use (wants join with K5), and its own `makes`. A good made
+only so is never sold (`heldBecause: 'unnamedLand'`); home first holds. Where the record names a ground of the house: as
+now. SETTLED INSIDE THE FIXED POINT, no STOP: what the town takes is read from the lists of the houses standing, which the
+fixed point does not change. The grounds' use (law 5) counts the grounds the record names, as now. Red at the base 2 of
+53 (the third arm, as now, green at the base by design); green 78 of 78; plants P27 to P30 red; P1 to P26 again, each red
+(P21's anchor moved, run again, red); sha256 EQUAL after.
+
 ## RESUME PLAN (a successor starts here alone)
 
 READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), the record's

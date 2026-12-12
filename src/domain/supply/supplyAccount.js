@@ -45,7 +45,7 @@ import * as RECIPES_MODULE from '../../data/supplyRecipes.js';
  * }} SupplyTownInput
  * @typedef {{
  *   needs: ReadonlyArray<ReadonlyArray<string>>, makes: ReadonlyArray<string>, doesWorkOf: ReadonlyArray<string>,
- *   uses?: ReadonlyArray<ReadonlyArray<string>>, wins?: ReadonlyArray<string>, tradeHouse?: boolean,
+ *   uses?: ReadonlyArray<ReadonlyArray<string>>, wins?: ReadonlyArray<string>, tradeHouse?: boolean, deposit?: boolean,
  * }} RecipeLike
  * @typedef {{ kind: string, class?: boolean, reach?: 'here' | 'road' }} GoodLike
  * @typedef {{ gives: ReadonlyArray<string>, standsInFor: ReadonlyArray<string> }} GroundLike
@@ -55,7 +55,7 @@ import * as RECIPES_MODULE from '../../data/supplyRecipes.js';
  *   grounds: Readonly<Record<string, GroundLike>>, placeGives: Readonly<Record<string, ReadonlyArray<string>>>,
  *   households: ReadonlyArray<HouseholdNeed>,
  * }} SupplyTables
- * @typedef {{ kind: 'ground' | 'house' | 'place' | 'road', key: string }} Source
+ * @typedef {{ kind: 'ground' | 'house' | 'place' | 'road', key: string, ground?: 'unnamed' }} Source
  */
 
 const ALL_TIERS = /** @type {ReadonlyArray<Tier>} */ (Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']));
@@ -167,7 +167,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   /** @type {Map<string, 'work' | 'stopped'>} */
   const at = new Map();
   for (const h of input.houses) at.set(h.id, at.get(h.id) === 'stopped' ? 'stopped' : h.at);
-  /** @type {Map<string, { needs: string[][], uses: string[][], makes: string[], doesWorkOf: string[], wins: string[], tradeHouse: boolean }>} */
+  /** @type {Map<string, { needs: string[][], uses: string[][], makes: string[], doesWorkOf: string[], wins: string[], tradeHouse: boolean, deposit: boolean }>} */
   const recipeOf = new Map();
   for (const id of houseIds) {
     if (!own(recipes, id)) continue;
@@ -186,17 +186,46 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     }
     for (const g of r.makes) if (isClass(g)) refused.push({ house: id, field: 'makes', good: g });
     recipeOf.set(id, {
-      needs, uses, makes: r.makes.filter((g) => !isClass(g)), doesWorkOf: [...r.doesWorkOf], wins: [...(r.wins || [])], tradeHouse: r.tradeHouse === true,
+      needs, uses, makes: r.makes.filter((g) => !isClass(g)), doesWorkOf: [...r.doesWorkOf], wins: [...(r.wins || [])], tradeHouse: r.tradeHouse === true, deposit: r.deposit === true,
     });
   }
   const noRecipe = houseIds.filter((id) => !recipeOf.has(id));
+  /** The goods a house standing at work here, or the households, list in a need, a use or a want (K2). */
+  const takenHere = new Set([
+    ...houseIds.filter((id) => recipeOf.has(id) && at.get(id) === 'work').flatMap((id) => {
+      const r = /** @type {NonNullable<ReturnType<typeof recipeOf.get>>} */ (recipeOf.get(id));
+      return [...r.needs.flat(), ...r.uses.flat()];
+    }),
+    ...households.filter((h) => h.tiers.includes(input.tier)).flatMap((h) => h.goods),
+  ]);
   /**
    * What a house makes HERE: its `makes`, and every carried good that a ground it wins gives here, sound or lifted (the
    * chair's ruling of 06:59 UTC, point 1). @param {string} id @returns {string[]}
    */
   const makesHere = (id) => {
     const r = /** @type {NonNullable<ReturnType<typeof recipeOf.get>>} */ (recipeOf.get(id));
+    if (onUnnamedLand(id)) return sorted([...r.makes, ...unnamedGoodsOf(id)]);
     return sorted([...r.makes, ...r.wins.filter(groundUsable).flatMap((k) => givesOf(k).filter(carried))]);
+  };
+  /**
+   * K2 (the chair's ruling of 09:03 UTC): A HOUSE THAT WORKS THE LIVING LAND (`wins`, and no `deposit: true`) WORKS IT WHERE
+   * THE RECORD NAMES NONE OF ITS GROUNDS, in any state, nor a ground that stands in for one: its home ground is the first of
+   * its `wins`, from which it wins exactly the goods a house or the households here take (a need, a use or a want of a
+   * house standing at work, or a row of the households). Those goods are never sold. Settled inside the fixed point:
+   * what the town takes is read from the lists of the houses standing, which the fixed point does not change.
+   * @param {string} id
+   */
+  const onUnnamedLand = (id) => {
+    const r = recipeOf.get(id);
+    if (!r || r.wins.length === 0 || r.deposit) return false;
+    if (r.wins.some((k) => groundState.has(k))) return false;
+    return !groundKeys.some((g) => own(groundTable, g) && groundTable[g].standsInFor.some((k) => r.wins.includes(k)));
+  };
+  /** @param {string} id @returns {string[]} */
+  const unnamedGoodsOf = (id) => {
+    const home = /** @type {NonNullable<ReturnType<typeof recipeOf.get>>} */ (recipeOf.get(id)).wins[0];
+    const row = own(groundTable, home) ? groundTable[home] : null;
+    return row ? row.gives.filter((g) => !isClass(g) && takenHere.has(g)) : [];
   };
   /** The maker ids of a good in the whole recipe table (for a stand-in). @param {string} g */
   const tableMakersOf = (g) => Object.keys(recipes).filter((id) => recipes[id].makes.includes(g));
@@ -240,6 +269,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     /** @type {string[]} */
     const marks = [];
     if (opt.wins) {
+      if (onUnnamedLand(self)) return { met: 'home', taken: [{ good: need[0], from: /** @type {Source} */ ({ kind: 'ground', key: need[0], ground: 'unnamed' }) }], marks: ['unnamedGround'] };
       for (const key of need) if (groundUsable(key)) {
         taken.push({ good: key, from: { kind: 'ground', key } });
         const s = groundState.get(key);
@@ -440,9 +470,12 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     const ends = [];
     /** @type {'noTaker' | 'usedAsIs' | 'foodOver' | null} */
     let soldBecause = null;
-    /** @type {'worked' | 'food' | null} */
+    /** @type {'worked' | 'food' | 'unnamedLand' | null} */
     let heldBecause = null;
     const madeHere = makers.length > 0;
+    // K2 (c): a good won from land the record does not name, made by no other source here, is never sold.
+    const unnamedOnly = madeHere && makers.every((m) => m.kind === 'house' && onUnnamedLand(m.key) && unnamedGoodsOf(m.key).includes(g)
+      && !/** @type {any} */ (recipeOf.get(m.key)).makes.includes(g));
     if (kind === 'condition') ends.push(madeHere || takers.length > 0 ? 'had' : 'notHad');
     else if (kind === 'service') {
       if (madeHere) ends.push('given');
@@ -451,7 +484,8 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
       if (a.broughtIn.size > 0) { ends.push('broughtIn'); imports.push({ good: g, takers: sorted([...a.broughtIn]) }); }
       if (madeHere) {
         if (takers.length > 0) ends.push('used');
-        if (roadOpen && input.food === 'over' && FOOD_CROP.includes(g)) {
+        if (unnamedOnly) heldBecause = 'unnamedLand';
+        else if (roadOpen && input.food === 'over' && FOOD_CROP.includes(g)) {
           ends.push('sold');
           soldBecause = 'foodOver';
           exports.push({ good: g, makers: sorted(makers.map((m) => m.key)), because: soldBecause });
