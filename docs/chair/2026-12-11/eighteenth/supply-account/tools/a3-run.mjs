@@ -78,17 +78,29 @@ if (mode === 'city') {
 } else {
   const rows = censusPlan('r2');
   const by = new Map(); const unclassed = new Map(); let towns = 0; let noRecipe = 0;
+  const heldHh = new Map(), heldNone = new Map(), noFood = []; const roads = new Map(), foods = new Map(), states = new Map();
   for (const row of rows) {
     const s = generateSettlementPipeline(configOf(row, DEFAULT_CONFIG, birthConfig), null, { seed: row.seed, customContent: {} });
     const { input } = supplyTownInputs(s);
     const a = supplyAccount(input);
     noRecipe += a.noRecipe.length; towns += 1;
+    if (!s.economicState?.foodSecurity?.foodRecord) noFood.push(row.seed);
+    roads.set(input.road, (roads.get(input.road) || 0) + 1); foods.set(input.food, (foods.get(input.food) || 0) + 1);
+    for (const h of Object.values(a.houses)) states.set(h.state, (states.get(h.state) || 0) + 1);
+    for (const [g, x] of Object.entries(a.goods)) {
+      if (x.heldBecause !== 'food') continue;
+      if (x.takers.length === 0) heldNone.set(g, (heldNone.get(g) || 0) + 1);
+      else if (x.takers.length === 1 && x.takers[0] === 'households') heldHh.set(g, (heldHh.get(g) || 0) + 1);
+    }
     for (const b of supplyLaws(s, a)) {
       const k = `${b.law}|${b.cls ?? 'BREACH'}`; by.set(k, (by.get(k) || 0) + 1);
       if (!b.cls) { const u = `${b.law}|${b.thing}`; unclassed.set(u, (unclassed.get(u) || 0) + 1); }
     }
   }
-  md(`# THE CORPUS (${towns} births) BY THE ACCOUNT`); md(); md(`Houses with no recipe yet: ${noRecipe}.`); md();
+  md(`# THE CORPUS (${towns} births) BY THE ACCOUNT`); md(); md(`Houses with no recipe yet: ${noRecipe}. Roads: ${JSON.stringify([...roads])}. Food: ${JSON.stringify([...foods])}. House states: ${JSON.stringify([...states].sort())}.`); md();
+  md(`RECORDS WITH NO FOOD RECORD (read as fed): ${noFood.length}${noFood.length ? `: ${noFood.join(', ')}` : ''}.`); md();
+  md('## Goods held by the food record whose only taker is the households (towns)'); md(); md(`${[...heldHh].sort((x, y) => y[1] - x[1]).map(([g, n]) => `${g} ${n}`).join('; ') || 'none'}`); md();
+  md('## Goods held by the food record with no taker at all, by name (towns)'); md(); md(`${[...heldNone].sort((x, y) => y[1] - x[1]).map(([g, n]) => `${g} ${n}`).join('; ') || 'none'}`); md();
   md('| Law | Class | Breaches |'); md('|---|---|---|');
   for (const [k, n] of [...by].sort()) { const [l, c] = k.split('|'); md(`| ${l} | ${c} | ${n} |`); }
   md(); md('## The breaches no class holds, most frequent first (top 60)'); md(); md('| Law | Thing | Towns |'); md('|---|---|---|');
