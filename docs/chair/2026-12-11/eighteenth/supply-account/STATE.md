@@ -258,11 +258,53 @@ the chair: hold all six (proposed, law 9) or keep today's exemptions.
 `workers`, `soldBecause` (noTaker, usedAsIs, or null), `heldBecause` (worked, food, or null); an export `{ good, makers,
 because }`.
 
-## A1: IN HAND (not committed until A0b is ruled)
+## THE CHAIR'S RULINGS OF 06:50 AND 06:59 UTC (received 07:04), HELD
 
-`src/domain/supply/supplyAccount.js` and `tests/domain/supply/supplyAccount.test.js`: 33 arms green on what stands ruled
-(the seven cases, the two market towns, the arms of law). On A0b's ruling: the food input and rule, `heldBecause`, their
-arms; red at the base shown; plants; then the one commit.
+A0b: `food: 'over' | 'short' | 'fed'` and its rule accepted (short: grain brought in for the households beside what is
+made here, cause `foodShort`; no road: short, `foodShort` and `noRoad`). The food goods held: the chair's (ii) as it read
+the record, flour, fish and game meat sold by (g) whatever the food input. (g)'s shape accepted. A RECIPE'S `uses`: taken
+where made here, never bought, never a shortage, never a cause; a taker, never a worker; the households' wear and burn are
+uses. A house of trade takes no good of the trade itself; the two forms accepted. Fields: `wins`, `uses`, `tradeHouse` on a
+recipe; `class` on a good; `reach` on every service. A WINNER MAKES WHAT ITS GROUND GIVES HERE, by derivation; `makes`
+lists only what it adds. Batch 1 ruled, being built by SUPPLY 2; the record's E-94 (`698e2dff65`).
+STOP SENT 07:06 UTC, ON THE HELD SET ONLY (the chair asked for one if the file did not map cleanly): `domain/foodSurplus.js`
+holds by name "Grain surplus", "Agricultural surplus", "Food surplus", "Date surplus", "Bulk food exports" (unless
+`offersFoodSurplus`) and "Baked goods", "Preserved foods", "Ale (barrel)", "Beer (barrel)", "Malt", "Mead", "Aged cheese",
+"Mountain cheese", "Luxury dairy products", "Dairy products", "Preserved fruit", "Dried fruit" (only where the source line
+is the town's own food, `OWN_FOOD_SOURCES`); it exempts milled flour, the catch, the wild and goods fed by imports. By
+supplyGoods: grain, produce, food, dates, bread, provisions, ale, beer, malt, mead, cheese, dairy, dried_fruit. MEAT IS
+HELD BY NO NAME OF IT; bare grain is not held, only "Grain surplus". BUILT MEANWHILE AS OPTION (i): `FOOD_HELD` = those
+keys less the three classes (ale, beer, bread, cheese, dairy, dates, dried_fruit, grain, malt, mead), with the join test;
+the chair's (ii) (grain, bread, meat) is a one-line change of the constant and of the join arm.
+
+## A1: THE ACCOUNT (BUILT, the commit after this file's line; its sha in the chair's message)
+
+`src/domain/supply/supplyAccount.js` (imports `src/data/supplyGoods.js` and `src/data/supplyRecipes.js` alone; nothing
+under `src` imports it) and `tests/domain/supply/supplyAccount.test.js`. The adapter (`supplyTownInputs.js`) is NOT in this
+commit: it is A3's first step (owed).
+
+| Step | Result |
+|---|---|
+| Red at the base | the test alone in a scratch worktree at `6596163f7d`: exit 1, "Cannot find module '../../../src/domain/supply/supplyAccount.js'" |
+| Green | 39 of 39 through `sh scripts/gate-tail.sh npx vitest run tests/domain/supply/supplyAccount.test.js` |
+| Gates | `typecheck:ratchet` 167 of 167; `typecheck:domain:strict` 1113 of 1113; eslint on both files 0 |
+| Plants | `tools/a1-plants.py`, sixteen, EACH RED: P1 home first broken (17 red); P2 the first member only (9); P3 a condition carried (1); P4 a closed road brings in (9); P5 a short house hands on (11); P6 a house of services stops a sale (1); P7 a class not refused (1); P8 the order as given (1); P9 an input changed (1); P10 a stand-in ground unmarked (1); P11 a service over the road brought in (1); P12 a no-recipe house a source (5); P13 a use makes a worker (1); P14 a winner makes nothing of its ground (2); P15 the food goods not held (2); P16 a town short of food brings no grain (1). Each file restored, sha256 EQUAL: module `b405d0bf0a630e50da77177902ccd8141d1bd1547b38c0a4c6ce20f39b984eb8`, test `b370da6652b19f348fd768f7d87e2d80909fb7a207042c63f7a9754734c642c0` |
+
+THE ARMS: the owner's seven cases (case 3 in two parts; case 5 with the one-step rule), the chair's two market towns (a
+long-distance house short with no road, a local market sound), and: the same bytes whatever the order; no input changed
+(frozen inputs and tables); the fixed point ends (a run of twenty, the chain kept whole); two houses feeding each other
+sound; a closed road brings nothing in and sells nothing; a condition never brought in; a condition from the place; home
+first; a class refused (need, output, ground); a house with no recipe apart; a service over the road; a house stopped;
+`noGround`; a ground lifted in part; the end of a made good (g); a use; the households' uses; a winner's derived goods
+(a mine on coal deposits makes no iron ore; a quarry house on a spent quarry no cut stone); a town short of food; the food
+goods held; the join with `foodSurplus.js`.
+
+FOR THE JOINER: the account reads `SUPPLY_PLACE_GIVES` from the recipes' module where it exists (none yet: SUPPLY 2's
+batch 1 builds it) and the fields `uses`, `wins`, `tradeHouse`, `class`, `reach` as the chair named them.
+
+## WHERE THE SEAT STANDS: THE CLOSE
+
+The seat closes at its context line by its own estimate after A1. A2 and A3 are owed to a successor.
 
 ## RESUME PLAN (a successor starts here alone)
 
@@ -270,7 +312,18 @@ READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`
 E-90, E-91 and every later entry that names supply, the account, the laws or this seat. Set up with `npm ci`. The corpus:
 `node docs/chair/2026-12-11/eighteenth/flows-measure/tools/birth-corpus.mjs <scratch>/corpus.json` (about 2 minutes),
 then `node docs/chair/2026-12-11/eighteenth/supply-account/tools/a0-inputs.mjs <scratch>/corpus.json`.
-OPEN: A0's ruling (sent at 06:33 UTC); then A1 (the account, red first, the seven cases and the chair's two as arms),
-A2 (the twelve laws), A3 (on SUPPLY 2's ruled recipes, first batch: the sample city's table at once).
+OPEN, IN ORDER: (1) the chair's ruling of the STOP on the held set (07:06 UTC): change `FOOD_HELD` and the join arm if
+the chair rules (ii). (2) A2, THE TWELVE LAWS, one commit, red first (`src/domain/supply/supplyLaws.js` beside the account,
+each law a function of a stored town and its account returning breaches with the thing named and, where lawful, its
+closed class: noRoad, groundUnworkable, service, condition, noRecipe, and the class refused), each law armed on a planted
+town that breaks it and one that holds it; nothing of it a gate over the corpus. (3) The adapter
+`src/domain/supply/supplyTownInputs.js` (A0's readings as ruled: houses by catalogId else the exact name; grounds from
+`nearbyResourcesNative` less `nearbyResourcesNativeDepleted`, lifted where a line on the ground holds a magic note, in full
+where that line is magically sustained; the road by `minorRoutesReach`, a siege (stress or intended stress), a port under
+siege open, magical trade by the four exact ids with magic on; the food input from
+`economicState.foodSecurity.foodRecord` as A0b ruled it; a house `stopped` where its effective status is not active or a
+siege stops it). (4) A3, when the chair sends SUPPLY 2's built batch 1 sha: pick it, run the account on the sample city
+FIRST (every breach by name and class; the import and export lists old beside new, good by good, with takers and makers),
+then the corpus.
 
 HELD AT "NO MORE" AT EACH PUSH: the three push gates (0 errors; ceilings 167 and 1113); the ten base reds by name.
