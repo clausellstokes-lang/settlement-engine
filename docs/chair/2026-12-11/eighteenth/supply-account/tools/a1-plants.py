@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""a1-plants.py (SUPPLY ACCOUNT 1, A1): each plant breaks the account one way, runs the test by name through
+scripts/gate-tail.sh, restores the file and shows its sha256 equal. Run from the repository root."""
+import hashlib, subprocess, sys
+F = 'src/domain/supply/supplyAccount.js'
+T = 'tests/domain/supply/supplyAccount.test.js'
+PLANTS = [
+  ('P1 home first broken: the road tried before home', "    if (taken.length > 0) return { met: 'home', taken, marks };", "    if (taken.length > 0 && !roadOpen) return { met: 'home', taken, marks };"),
+  ('P2 the first member only taken', "    for (const g of need) for (const src of homeSources(g, self, sound)) {", "    for (const g of need.slice(0, 1)) for (const src of homeSources(g, self, sound)) {"),
+  ('P3 a condition carried', "const carried = (g) => CARRIED_KINDS.includes(/** @type {any} */ (kindOf(g)));", "const carried = (g) => CARRIED_KINDS.includes(/** @type {any} */ (kindOf(g))) || kindOf(g) === 'condition';"),
+  ('P4 a closed road still brings in', "    if (roadOpen) {\n      const first", "    if (true) {\n      const first"),
+  ('P5 a short house still hands on', "      if (needsOf(id, sound).some((n) => n.met === 'unmet')) { sound.delete(id); changed = true; }", "      if (false) { sound.delete(id); changed = true; }"),
+  ('P6 a house making only services stops a sale', "/** @type {any} */ (recipeOf.get(id)).makes.some(carried));", "/** @type {any} */ (recipeOf.get(id)).makes.length > 0);"),
+  ('P7 a class not refused', "const isClass = (g) => own(goods, g) && goods[g].class === true;", "const isClass = (g) => false && own(goods, g);"),
+  ('P8 the order of houses kept as given', "  const houseIds = sorted(input.houses.map((h) => h.id));", "  const houseIds = input.houses.map((h) => h.id);"),
+  ('P9 an input changed', "  const place = new Set(input.place);", "  const place = new Set(input.place); /** @type {any} */ (input).houses.sort?.();"),
+  ('P10 a stand-in ground unmarked', "standsIn ? 'groundStandIn' : null", "null"),
+  ('P11 a service over the road brought in', "      const first = need.find(carried);", "      const first = need.find((g) => carried(g) || kindOf(g) === 'service');"),
+  ('P12 the no-recipe house a source', "  const sound = new Set(houseIds.filter((id) => recipeOf.has(id) && at.get(id) === 'work'));", "  const sound = new Set(houseIds.filter((id) => at.get(id) === 'work'));"),
+]
+def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+orig = open(F).read(); h0 = sha(F); ht = sha(T)
+bad = 0
+for name, a, b in PLANTS:
+    if orig.count(a) != 1: print(f'{name}: ANCHOR NOT FOUND ONCE'); bad += 1; continue
+    open(F, 'w').write(orig.replace(a, b))
+    r = subprocess.run(['sh', 'scripts/gate-tail.sh', '-n', '400', 'npx', 'vitest', 'run', T], capture_output=True, text=True)
+    open(F, 'w').write(orig)
+    failed = [l.strip() for l in r.stdout.splitlines() if l.strip().startswith('×')]
+    print(f'{name}: exit {r.returncode}; red {len(failed)}: ' + ' | '.join(failed[:3]))
+    if r.returncode == 0: bad += 1
+print('sha256', F, 'EQUAL' if sha(F) == h0 else 'CHANGED', h0); print('sha256', T, 'EQUAL' if sha(T) == ht else 'CHANGED', ht)
+sys.exit(1 if bad else 0)
