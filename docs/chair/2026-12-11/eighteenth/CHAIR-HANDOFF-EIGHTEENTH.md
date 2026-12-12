@@ -7633,3 +7633,91 @@ The pick-up file beside this one is kept current; this file is the record of rul
     file; the engine step's start file; the security reader's brief by message; a start file for the short sitting on
     the look's lane. OWED TO THE OWNER in the closing message of the turn this entry is written in: all that E-103
     point 11 and E-104 point 9 list, with what is sold now ruled; his private notes sent again as a file.
+
+- **E-106 THE HOUSES' BUILDER CLOSED CLEAN, ITS ONE DEFECT CURED; A STRENGTH WORD THAT IS THE BAND OF AN EARLIER
+  FIGURE IS THE ENGINE'S; TWO SUPPLY UNITS ACCEPTED AND LAW 8 RULED; SITE-PAGE CREATE T SEATED (written 11:33 UTC on
+  2026-12-12).**
+  - 1. PUSH 102 LANDED at 11:26:43 UTC: the record's remote equal to its head at
+    `40ae89f398bdb2f33e17a4f65293ba1b93cbf3cf` (E-105). The hook exited 0.
+  - 2. SUPPLY CHECK 1's LAST MESSAGE (queued 11:15 UTC) restates its close at `b4493c4e1b` (E-105 point 3) and adds,
+    on K-tables 2: the account now brings incense and candles in near today's counts; no thorp holds a house of
+    prayer, so no thorp's want stands today; and of the rule the reader named as a fallback it says itself that the
+    chair's shape, amended, reads truer. Nothing changes E-105 point 4.
+  - 3. SUPPLY 3, TWO UNITS ACCEPTED AND ONE QUESTION RULED.
+    - (a) UNIT N, `743b31733d7c38d2e437a6b3da77ec36112a240e` (its message queued 11:19 UTC): the city and the corpus
+      run once each on the merged tree, the tables as of K-tables 2, old beside new against the run of `e859572159`.
+      EVERY MOVEMENT COMES FROM THE WANTS AND NOTHING ELSE, shown by a tool of its own that runs every birth twice
+      (the tables as committed; the same with each want put back as the use it replaced): its old column equals the
+      old file law by law and its new column the new. Over the 720: law 1, 4,809 to 5,128 (candles and incense brought
+      in where today's record imports neither); law 3, 3,606 to 3,197; law 8, 75 to 216; law 10, 15,353 to 15,672;
+      every other law and every lawful class unmoved; the houses by state unmoved (sound 26,101, short 541, stopped
+      139, strained 331); the median goods brought in 1, 2, 4, 11, 18, 19 to 1, 2, 6, 12, 19, 20; the goods sold
+      unmoved. The lists of 464 towns moved, none of a thorp or a hamlet. THE OWNER'S CITY: candles met at home,
+      incense brought in for its two houses of prayer, law 3 from 11 to 10, nothing else.
+    - (b) LAW 8's RISE BY 141, RULED: IT STANDS AND IS RIGHT. A town with no chandler sells its tallow or its beeswax
+      raw and brings candles in for its houses of prayer: the middle step done abroad on both lists, the owner's own
+      example of the hides and the leather, by class. The rise measures today's record, whose lists carry neither
+      line; it is cured at the engine step.
+    - (c) UNIT T, `1bae47b34d63d36603cfc062c39e031feb63f543` (queued 11:26 UTC): A HOUSE'S WANT IS NOT BROUGHT IN TO A
+      THORP (E-101 point 8 (g)); there it is met at home or done without, with no shortage, no cause and no change of
+      state. One predicate on the want's branch of the account; its arm red at the base and green with it; three
+      plants more, each red; 710 of 710 in the five supply test files; the fast gates green. On today's tables it
+      moves no figure. The chair read the diff.
+    - (d) THE CHAIR'S MESSAGE OF 11:28 UTC accepts both, rules (b), and asks one thing: the seat's three messages
+      since its seating do not say it holds the chair's three (the reader's classes ruled; the two rulings more; what
+      is sold), and its STATE's resume plan still gives the start file's order. It is asked to say which it holds, by
+      their heads, and is pointed at E-104 point 5 and E-105 points 2, 4 and 5. Its order as it stands: it has begun
+      the list K, so it finishes the re-cut by catalogue id and proposes it, nothing built; then L with F, S, D, H, X,
+      each pushed alone with the run again; then the lists G and W. ONE THING FOR UNIT H, seen in T's diff: T's
+      predicate reaches every want, and THE TOWNSFOLK'S OWN WANTS ARE BROUGHT IN TO A THORP (E-104 point 4); unit H
+      keeps both true, an arm for each.
+  - 4. LOOK HOUSES 9 CLOSED CLEAN.
+    - (a) UNIT T ACCEPTED, `ff035b0a2260454dbfb07842972ca29dfd6d9f77` (its message queued 11:29 UTC): THE FIRST FOLD
+      UNDER THE SERVICES SEARCH FIELD DRAWS NO RULE OF ITS OWN, one rule in the bill's sheet beside the band's
+      exception; its arm red without the rule (1 of 9) and green with it (9 of 9), the band's arms green throughout,
+      its plant red; the minting moved Services' four pages in their inlined sheet alone; gates 66 of 66; the signing
+      tool EQUAL at 202 and 202. THE CHAIR'S OWN MEASURE at that commit, in a real browser at 1440 and 390: on the
+      thorp's page and both players' pages the first fold's rule is gone and its room above is kept (19.2 px), each
+      page 1 px shorter; the chair's pictures of the maker's city Services page, of Institutions and of Power are byte
+      for byte equal before and after at both widths. READ IN THE TWIN'S MARKUP: where a line of words stands between
+      the field and the first category, the fold is not next to the field and draws its rule, which is right; under a
+      typed search no category is drawn.
+    - (b) Two small commits before it: `652eca2cf` (the ruling's time corrected to 09:07 in STATE and in the arm's
+      comment) and `8aca2d73c` (STATE: the chair's rulings of 11:16 UTC). Unit T's minting put the true time into the
+      sheet's comment too. One commit message keeps the wrong time, as E-105 point 6 (e) says.
+    - (c) CLOSED `LOOK HOUSES 9 BUILT ff035b0a2`. READ BY THE CHAIR at 11:31 UTC: the session idle with nothing
+      unpushed; the houses' lane by name at that commit. The harness counted 290,131 where its own estimate said
+      360,000: an estimate that ran OVER, for once.
+    - (d) SENT TO THE OWNER at 11:31 UTC: two pictures, the thorp's Services page before and after unit T, with the
+      chair's measure, no question.
+  - 5. THE STRENGTH WORD ON POWER (E-105 point 6 (b) (ii)); the seat's answer came by message at 11:20 UTC and no file
+    of the seat's holds it. WHAT THIS RECORD SAYS OF IT, the maker's page alone: THE LOOK PRINTS THE WORD IT IS
+    HANDED, on the twin and on today's live tab alike; ON THE MAKER'S PAGE THE STORED WORD IS THE BAND OF AN EARLIER
+    FIGURE, NOT OF THE SHARE PRINTED BESIDE IT. In the sample city four powers with shares of 24, 23, 21 and 18 all
+    read "minor", where the engine's own bands call 18 and over "significant". Today's live tab prints the same for
+    the same town. IT IS THE ENGINE'S, BY CLASS: A STORED WORD THAT IS THE BAND OF A FIGURE IS THE BAND OF THE FIGURE
+    AS STORED. The seat names a guess at the pass that leaves the earlier word in place and has not traced it. It goes
+    on the engine cures' table (ENGINE-CURE 17's seating message gains it, measured first over the reference towns, by
+    class and with counts); the stored word is a figure of a birth, so its cure moves the stored capture that every
+    lane already names as refreshed once at the release's last close.
+  - 6. SITE-PAGE CREATE T SEATED at 11:32 UTC (`session_01FE9mEtuBKHrdQGRraTUuJw`), in the place LOOK HOUSES 9 freed.
+    THE CHECKS: the Create lane by name at `2c67e01da2a614866ce8163763151e31ac56391c` at 11:31 UTC; SITE-PAGE CREATE S
+    idle with nothing unpushed; the start file's first paragraph as written; the record at `40ae89f398`. Its seating
+    message adds four things: that nothing on the record since its start file changes its two cures or the echo; how a
+    red is named and placed, and that `foundryWorldModule` is already placed; who runs beside it; its line, 250,000 by
+    its own estimate.
+  - 7. THE OWNER HAS, since E-105: his private notes as a file at 11:28 UTC (parts 21n and 21o new); THE CLOSING
+    MESSAGE OF THE TURN at 11:29 UTC, with all that E-103 point 11, E-104 point 9 and E-105 point 10 list as owed (the
+    count old beside new; what is sold, the correction and the ruling; the class rulings and the two of the chair's
+    own that they overturn; the veil's reader by label; the slip; Power and Services; the seats; the record's commit;
+    what comes to him unasked); the two pictures of point 4 (d).
+  - 8. THE COUNT IS FOUR: SUPPLY 3, SERVER-VEIL CHECK 2, LOOK PEOPLE 2, SITE-PAGE CREATE T. THEN, as places free: the
+    short sitting on the look's own lane (K7 of E-105 point 6 (b); the link's three states' pictures; "Also earned" by
+    measure; the cure of its four test files; its start file is owed); SERVER-VEIL 19 after the reader (start file
+    owed); a successor of SUPPLY 3; the engine step (start file owed); T-68's table, ENGINE-CURE 17 with point 5 among
+    it.
+  - 9. THE HOUSES' FAMILY, WHERE IT STANDS FOR ITS NEXT SEAT: Institutions, Services and Power each have a twin, a
+    guard and pages for both faces minted with the kit through K6, the band's exception and unit T. Owed before any
+    switch: the pictures in the app, old beside new, by a pictures seat (Institutions' were taken once, before the
+    owner's order was built); K7 picked when the look's lane has it; the security reader's read of each players' face.
+    Its resume plan is in the houses' STATE at `ff035b0a22`.
