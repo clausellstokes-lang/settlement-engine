@@ -12,7 +12,10 @@
  *   (e) a name that says a class of goods is one entry (no members invented);
  *   (f) the 25 raw inputs that met no maker in the measure each resolve;
  *   (g) the printed name is plain: no "and", no bracket, no sign, a capital on the first word only;
- *   (h) nothing under `src` reads the table but the recipes' table.
+ *   (h) nothing under `src` reads the table but the recipes' table;
+ *   (i) THE MARKS (SUPPLY 2, G2b batch 1, as the chair ruled it): `class: true` on exactly the thirteen names that stand
+ *       for a set of goods; `reach` on every service and on nothing else ('road' on exactly six); a good named by no
+ *       table of today stands only on the closed list of goods RULED IN, each with the record's entry that rules it.
  * Kinds: trade can be a source of a raw, a worked or a finished good and never of a service or a condition. OWED (E-89
  * point 7): the arm that each thing the import step refuses resolves to a condition, built when the record names the
  * look's commit that moves that list into a data module.
@@ -63,6 +66,8 @@ const LINES = Object.values(SUPPLY_CHAIN_NEEDS).flatMap((n) => n.chains);
 const SERVICE_MAP = block(CAC, 'const INSTITUTIONAL_SERVICE_MAP = [', '[', ']');
 const serviceNames = [...SERVICE_MAP.matchAll(/(?:output|exportLabel)\s*:\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")/g)].map((m) => m[1].slice(1, -1).replace(/\\'/g, "'"));
 const ABSTRACT_IMPORTS = strings(block(CAC, 'const ABSTRACT_IMPORTS = new Set(', '[', ']'));
+/** THE GOODS RULED IN by the chair that no table of today names, each with the record's entry that rules it (closed). */
+const RULED_IN = Object.freeze({ tallow: 'E-94 point 5 (c)' });
 
 /** THE WALK: every table of today that names a good a line, a house, a ground or a trade list carries. */
 const WALK = [
@@ -128,9 +133,18 @@ describe('supplyGoods (b): one good, or the list a name says, and never two entr
       for (const k of keys) expect(SUPPLY_GOODS[k], `${n} -> ${k}`).toBeDefined();
     }
   });
-  test('every name the table holds is a name of today\'s tables (no invented name)', () => {
-    const held = [...Object.values(SUPPLY_GOODS).flatMap((g) => g.names), ...Object.keys(SUPPLY_COMPOUND_NAMES)];
+  test('every name the table holds is a name of today\'s tables (no invented name), but a good ruled in', () => {
+    const held = [...Object.entries(SUPPLY_GOODS).filter(([k]) => !RULED_IN[k]).flatMap(([, g]) => g.names), ...Object.keys(SUPPLY_COMPOUND_NAMES)];
     expect(held.filter((n) => !WALKED.has(fold(n)))).toEqual([]);
+  });
+  test('a good ruled in is a good, names no walked name (else it needs no ruling), and cites its entry', () => {
+    for (const [k, entry] of Object.entries(RULED_IN)) {
+      expect(SUPPLY_GOODS[k], k).toBeDefined();
+      expect(SUPPLY_GOODS[k].names.filter((n) => WALKED.has(fold(n))), k).toEqual([]);
+      expect(entry, k).toMatch(/^E-\d+ point /);
+    }
+    expect(RULED_IN).toEqual({ tallow: 'E-94 point 5 (c)' });
+    expect(SUPPLY_GOODS.tallow).toMatchObject({ name: 'Tallow', kind: 'raw', names: ['Tallow'] });
   });
 });
 
@@ -224,11 +238,27 @@ describe('supplyGoods: the entry and its kind', () => {
   test('every entry has a lasting key, the closed fields and a kind', () => {
     for (const [key, g] of Object.entries(SUPPLY_GOODS)) {
       expect(key).toMatch(/^[a-z][a-z0-9_]*$/);
-      expect(Object.keys(g).sort(), key).toEqual(['kind', 'name', 'names']);
+      expect(Object.keys(g).filter((f) => !['class', 'reach'].includes(f)).sort(), key).toEqual(['kind', 'name', 'names']);
       expect(SUPPLY_GOOD_KINDS, key).toContain(g.kind);
       expect(Object.isFrozen(g) && Object.isFrozen(g.names), key).toBe(true);
     }
     expect(Object.isFrozen(SUPPLY_GOODS) && Object.isFrozen(SUPPLY_COMPOUND_NAMES)).toBe(true);
+  });
+});
+
+describe('supplyGoods (i): the marks, as ruled (the chair\'s ruling of batch 1, 06:49 UTC on 2026-12-12)', () => {
+  const CLASSES = ['building_materials', 'food', 'foraged_goods', 'fuel', 'luxury_goods', 'luxury_materials', 'manufactured_goods', 'produce', 'provisions', 'rare_materials', 'raw_materials', 'religious_supplies', 'trade_goods'];
+  const ROAD = ['finance', 'governance', 'healing', 'information', 'justice', 'transport'];
+  test('class: true on exactly the thirteen, each a carried kind, and never false', () => {
+    expect(Object.keys(SUPPLY_GOODS).filter((k) => 'class' in SUPPLY_GOODS[k]).sort()).toEqual(CLASSES);
+    for (const k of CLASSES) { expect(SUPPLY_GOODS[k].class, k).toBe(true); expect(CARRIED_KINDS, k).toContain(SUPPLY_GOODS[k].kind); }
+  });
+  test('reach on every service and on nothing else; road on exactly the six', () => {
+    for (const [k, g] of Object.entries(SUPPLY_GOODS)) {
+      if (g.kind === 'service') expect(['here', 'road'], k).toContain(g.reach);
+      else expect('reach' in g, k).toBe(false);
+    }
+    expect(Object.keys(SUPPLY_GOODS).filter((k) => SUPPLY_GOODS[k].reach === 'road').sort()).toEqual(ROAD);
   });
 });
 

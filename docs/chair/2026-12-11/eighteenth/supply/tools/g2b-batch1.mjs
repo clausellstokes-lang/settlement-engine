@@ -7,7 +7,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { SUPPLY_GOODS } from '../../../../../../src/data/supplyGoods.js';
-import { SUPPLY_RECIPES_OWED, SUPPLY_GROUNDS } from '../../../../../../src/data/supplyRecipes.js';
+import { SUPPLY_RECIPES_OWED, SUPPLY_GROUNDS, SUPPLY_RECIPES } from '../../../../../../src/data/supplyRecipes.js';
 import { HOUSES, GROUNDS, CLASSES, SERVICES, PLACE_GIVES, PENDING_GOODS } from './g2b-batch1-rows.mjs';
 
 const ids = readFileSync(process.argv[2], 'utf8').split('\n').map((s) => s.trim()).filter(Boolean);
@@ -19,7 +19,7 @@ const good = (k, where) => { if (PENDING_GOODS[k]) return; if (!SUPPLY_GOODS[k])
 const marks = { R: 0, J: 0, L: 0 }; const tally = { READ: 0, 'READ with a judged part': 0, JUDGED: 0, 'LIKENESS, judged': 0 }; let doubts = 0;
 const rows = [];
 for (const h of HOUSES) {
-  if (!SUPPLY_RECIPES_OWED.includes(h.id)) errs.push(`not owed: ${h.id}`);
+  if (!SUPPLY_RECIPES_OWED.includes(h.id) && !SUPPLY_RECIPES[h.id]) errs.push(`neither owed nor built: ${h.id}`);
   const r = h.share ? byId.get(h.share) : h;
   if (!r || r.share) errs.push(`${h.id}: share ${h.share} not a written row`);
   const wins = r.wins || []; const needs = r.needs || []; const makes = r.makes || [];
@@ -31,8 +31,8 @@ for (const h of HOUSES) {
   if (uses.length > 3) errs.push(`${h.id}: more than three uses`);
   uses.forEach((n, i) => n.forEach((k) => good(k, `${h.id} u${i + 1}`)));
   for (const k of [...needs.flat(), ...uses.flat()]) if (makes.includes(k)) errs.push(`${h.id}: needs or uses what it makes: ${k}`);
-  for (const d of r.dw || []) if (!SUPPLY_RECIPES_OWED.includes(d) && d !== 'glassblower') errs.push(`${h.id}: doesWorkOf ${d} unknown`);
-  if ((!needs.length && !wins.length || !makes.length) && !r.sentence) errs.push(`${h.id}: empty with no sentence`);
+  for (const d of r.dw || []) if (!SUPPLY_RECIPES_OWED.includes(d) && !SUPPLY_RECIPES[d]) errs.push(`${h.id}: doesWorkOf ${d} unknown`);
+  if (((!needs.length && !wins.length) || (!makes.length && !wins.length)) && !r.sentence) errs.push(`${h.id}: empty with no sentence`);
   for (const k of needs.flat()) if (SUPPLY_GOODS[k]?.kind === 'condition' && wins.length) errs.push(`${h.id}: condition beside wins`);
   for (const [fk, fv] of Object.entries(h.f || {})) {
     for (const part of String(fv).split(/;\s*(?=[RJL] )/)) { const m = part.trim()[0]; if (marks[m] === undefined) errs.push(`${h.id}.${fk}: bad mark`); }

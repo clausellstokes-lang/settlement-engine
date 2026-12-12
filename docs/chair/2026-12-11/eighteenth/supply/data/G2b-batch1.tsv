@@ -3,7 +3,7 @@ catalogue id	family	wins	need 1	need 2	need 3	uses	makes	does work of	shape	sent
 carpenters_5_15			sawn_timber | timber				building, furniture	cooper			n1: R TDN "Timber", HTI timber; J order: carpenters work planks, buy planks first // m: R TDN svcs construction, furniture; CAT city // d: R TDN svcs "barrel making"	TDN says raw timber; the seat reads planks first, raw timber the stand-in
 docks_port_facilities			timber | sawn_timber | ship_timber				transport, building				n1: R TDN "Timber" (shipbuilding_timber, managed_forest); J order: piles and beams first // m: R LINE harbour_trade out Ship repair, Vessel maintenance; J cargo handling is transport (TDN svcs)	ship timber last: the docks repair hulls but build none
 sawmill_commercial			timber | ship_timber				sawn_timber				n1: R HTI timber, MAT timber; J coastal timber saws too // m: R CAT town "producing planks and beams"	
-stone_quarry		stone_quarry					stone, cut_stone				w: R RC.stone raw stone; LINE raw_extraction.stone ground Stone quarry // m: R CAT town "and its dressing yards"; RC.stone intermediate cut stone	one id over five tiers; the hamlet and village rows name no dressing yards
+stone_quarry		stone_quarry					cut_stone				w: R RC.stone raw stone; LINE raw_extraction.stone ground Stone quarry // m: R CAT town "and its dressing yards"; RC.stone intermediate cut stone	changed by the ruling; one id over five tiers; the hamlet and village rows name no dressing yards
 city_walls_and_gates			cut_stone | stone				defence				n1: R TDN "Stone", LINE fortification raw Quarried stone; J masonry walls buy dressed stone first // m: R TDN svcs city defence, gate control	
 tanner_established	shares tannery		raw_hides	fresh_water			leather				n1: R HTI hides // n2: R IWN (names Tanner (established)) // m: R CAT town "Produces high-quality leather"	
 tannery			raw_hides	fresh_water			leather				n1: R HTI hides; RC.hides raw animal hides // n2: R IWN // m: R CAT village "Converts hides into leather"; RC.hides intermediate leather	the gate tann gives camel leather and boots: not taken (law 12)
@@ -96,16 +96,16 @@ alpine_pasture	wool, livestock, dairy, raw_hides, pasture	R RD.c wool, livestock
 ancient_grove	herbs, honey, sacred_wood, ritual_components	R RD.c medicinal_herbs, honey; RD.t Sacred wood, Ritual components	foraging_areas: herbs, honey
 ancient_ruins	recovered_artefacts, rare_texts	R RD.t Recovered artefacts, Rare texts; J RD.c trade_access a tag, dropped	
 camel_herds	camels, livestock, dairy, wool, raw_hides	R RD.t Draft camels; RD.c livestock, dairy, wool, animal hides	grazing_land: livestock, dairy, wool, raw_hides
-coal_deposits	coal, peat	R RD.t Coal, Peat fuel	iron_deposits: NONE (listed, not removed)
+coal_deposits	coal, peat	R RD.t Coal, Peat fuel	
 crossroads_position	trade_access	R RD.c trade_access	
-date_palms	dates, palm_products	R RD.c dates; LINE date_palm_harvest raw Palm products	grain_fields: NONE (listed, not removed)
+date_palms	dates, palm_products	R RD.c dates; LINE date_palm_harvest raw Palm products	
 deep_harbour	harbour, sea_access	R RD.c maritime_access; shortage import "Deepwater harbour access"	
 defended_pass	mountain_pass, strategic_position, trade_access	R RD.c trade_access; sources table; J a pass carries a road	
 desert_salt	salt	R RD.c salt	salt_flats: salt
 fertile_floodplain	grain, livestock, farmland	R RD.c grain, livestock; J farmland	grain_fields: grain, farmland ; grazing_land: livestock
 fishing_grounds	fish	R RD.c fish; J RD.c salt dropped (salt is the salt flats')	
 foraging_areas	herbs, honey, beeswax	R RD.c honey, medicinal_herbs; LINE beekeeping_wax (ground Wild foraging areas) raw Beeswax	
-gemstone_deposits	gems	R RD.t Raw gemstones; J cut gems are a cutter's	precious_metals: NONE (listed, not removed)
+gemstone_deposits	gems	R RD.t Raw gemstones; J cut gems are a cutter's	
 glass_sand	glass_sand, sand	R RC.sand raw; RD.t Raw sand	
 grain_fields	grain, flax, hops, farmland	R RD.c grain; TDN weavers "Wool / flax" (grain_fields); LINE brewing (ground Grain fields) raw Hops; J farmland; J flour a mill's	
 grazing_land	livestock, wool, dairy, raw_hides, pasture	R RD.c livestock, wool, dairy, animal hides; J pasture; J leather a tanner's	
@@ -124,7 +124,7 @@ river_fish	fish	R RD.c fish	fishing_grounds: fish
 river_mills	water_power	R shortage import "Milling capacity"; J RD.c flour, processed textiles are the mills'	
 salt_flats	salt	R RD.c salt	
 shipbuilding_timber	ship_timber, timber	R RD.t Shipbuilding timber; RD.c timber	managed_forest: timber
-stone_quarry	stone	R RD.c stone; J building materials a class, cut stone the quarry house's	iron_deposits: NONE (listed, not removed)
+stone_quarry	stone	R RD.c stone; J building materials a class, cut stone the quarry house's	
 
 # THE CLASS MARK: names that stand for a set and that nothing yields
 good	members (for a reader; never written in a recipe)

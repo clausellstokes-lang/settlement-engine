@@ -262,6 +262,9 @@ export const PLACE_GIVES = {
 export const PENDING_GOODS = { tallow: 'raw' };
 const FUEL = ['charcoal', 'firewood'];
 const R = {
+  // the chair's message of 06:59 UTC, rule 3: a house that wins a ground makes what that ground gives here, by
+  // derivation; its `makes` lists only what it adds.
+  stone_quarry: { makes: ['cut_stone'] },
   mills_2_5: { dw: [] },
   butchers_3_8: { makes: ['meat', 'raw_hides', 'tallow'] },
   chandler: { needs: [['tallow', 'beeswax']] },

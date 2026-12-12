@@ -132,13 +132,61 @@ ruling is its mark. WHY NOT BUILT IN THIS SITTING: the seat stood at about 255,0
 came; the commit touches both tables and both tests and adds a good (`tallow`) whose name no walked table holds, which
 the goods test refuses unless an arm admits a ruled good; it could not be pushed whole under the line.
 
+## THE CHAIR'S MESSAGE OF 06:59 UTC, HELD: THE LINE LIFTED TO 420,000; BATCH 1 BUILT NOW; BATCH 2 RULED
+
+(1) The line is 420,000 by this seat's estimate (the harness counted 378,677 at the close). (2) Build batch 1 now;
+TALLOW'S ARM: one closed list of goods ruled in, each with its entry (tallow: E-94 point 5 (c)), a plant proving it
+refuses an unlisted name. (3) ONE RULE MORE, FOR BOTH BATCHES: a house that wins a ground makes what that ground gives
+here, BY DERIVATION; its `makes` lists only what it adds (the stone quarry makes cut stone; mine, mine (open cast),
+hunter's lodge, shepherd, shepherd collective, farmland, subsistence farming, common grazing land, fishing community,
+fisher's landing, peat cutter, salt works, wildfowler, woodcutter's camp list nothing made); the checker counts winning
+as an output, with no sentence. (4) BATCH 2 RULED, all three files read whole at `363372dab1`; every row not named
+stands; a row sharing a batch 1 recipe follows it as ruled; built after batch 1 in one commit emptying the owed list.
+The conditions accepted (a condition no house needs and nothing gives stays with no source); THE SHIPYARD'S CAULKING IS
+NOT RULED IN (no house or ground makes pitch: it stays under NAMED BY A LABEL). ECONOMY: become uses: glassmakers need 2;
+thatcher; barge and river transport company; chroniclers' exchange need 2. Ale house, alehouse: need [ale, beer, malt,
+grain], make hospitality alone. Mint, mint (official): make finance alone. Fisher's landing: uses [salt]; salted fish is
+the fishmonger's. THE GROUND precious metal veins gives precious ore AND precious metals (READ, RD.t). Vintner: say which
+ground today's grape chain reads; if one, that ground gives grapes; if none, the vintner needs nothing, with a sentence.
+CIVIC: become uses: cathedral need 2; large prison ([grain, bread]); city administration. Foundling home follows the
+almshouse. OTHER: become uses: airship docking; dragon; colosseum; gladiatorial school both; theaters both. Human
+trafficking and kidnapping: no need, make crime alone, each with a sentence; the smuggling rows keep trade access and
+make crime alone. (5) Then the owed arm on `2f7b931fa4`, if the line holds it.
+
+## G2b BATCH 1: BUILT (this commit; its sha in STATE's next push and in the message to the chair)
+
+`src/data/supplyGoods.js`, `src/data/supplyRecipes.js` and their two tests, nothing else under `src` or `tests`.
+
+| Step | Result |
+|---|---|
+| The rows built | `tools/g2b-batch1-rows.mjs` with the ruling's block (28 rows changed by E-94 point 5, the stone quarry by the rule of 06:59), checked clean by `tools/g2b-batch1.mjs`; the recipes pasted from `tools/g2b-emit.mjs data/G2b-batch1-ids.txt "E-94 point 5"` |
+| The goods | `tallow` (raw, "Tallow"); `class: true` on the 13; `reach` on all 18 services, `'road'` on finance, governance, healing, information, justice, transport; `good()` takes the mark |
+| The recipes | 76 written recipes, 89 ids entered (90 with the glassblower); `recipe()` takes `wins`, `uses`, `tradeHouse`; the owed list 281 to 192 (ceiling lowered); the 33 grounds' gives; four empty stand-in pairs removed; `SUPPLY_PLACE_GIVES` (fresh water: river, coast; trade access: road, river, port, crossroads; harbour: port; water power: river); `takesOf` and `givesOf` count a ground won |
+| Red at the base | the new tests against the two tables as they stood at `ddfd5d7ba9`: 15 arms red (the seven cases, the ruled-in good, the class and reach marks, the stand-ins twice, the house of trade, the owed ceiling, the place's facts); restored, sha256 equal |
+| Green at the tip | 427 of 427 (`supplyGoods` and `supplyRecipes`, by name through `sh scripts/gate-tail.sh`); eslint on the four files 0 |
+| Plants (`tools/g2b-build1-plants.py`) | 19, each red on its own arm, each file restored with sha256 equal: an invented good not ruled in; a class mark on an unlisted good; a service without reach; reach on a raw good; a class in a need; a ground giving a class; a house using what it makes; a house of trade making a carried good; a house of crime making one; an empty stand-in pair restored; four needs with winning counted; a built id still owed; and one for each of cases (i), (iii), (iv), (v), (vi), (vii) and the place's facts |
+
+THE ARMS ADDED. Goods: the closed list `RULED_IN` (tallow, E-94 point 5 (c)) and the walk's "no invented name" admitting
+only its goods; the thirteen classes and the six roads pinned; the closed fields admit `class` and `reach`. Recipes:
+the closed fields admit `wins`, `uses`, `tradeHouse`; three needs with winning counted as one; three uses at most; no
+class named by a recipe or a ground; no house needs or uses what it makes; a house of trade gives a service only and
+takes no carried good but the caravanserai's fodder (ruled its own, pinned exactly); no house of crime makes a carried
+good; each stand-in pair shares a good; the place's facts give conditions, each fact of a closed form; THE SEVEN CASES
+on hand-built towns, a need's sources derived by the goods (every member made here taken; else the first carried member
+bought where the road is open; else short): (i) grazing to hides to the tanner's leather to the cobbler; (ii) no
+tanner: leather bought, the hides taken by no house; (iii) grain to the mill's flour to the bakers; (iv) the garrison's
+bread and meat from two houses, its arms and charcoal bought, short with no road; (v) the ley line never by trade, given
+by the node; (vi) the sample city's quarry ground gives the walls their stone, cut stone not bought, and a quarry house
+adds cut stone; (vii) the sample city brings in timber alone, for the Sawmill, whose sawn timber serves the Carpenters
+and the Docks.
+
 ## FIELDS THE ACCOUNT READS (SETTLED BY THE CHAIR'S RULING OF BATCH 1)
 
 `wins` (a recipe's grounds, any one serves); `uses` (a recipe's lists taken where made here, never bought); `class`
 (a good's mark, `true`); `reach` (`'here'` or `'road'`, on every service); `tradeHouse` (a recipe's mark, `true`). To be
 built with batch 1's commit.
 
-## THE CLOSE
+## THE FIRST CLOSE (06:57 UTC, superseded by the chair's message of 06:59: the sitting goes on)
 
 `SUPPLY 2 BUILT` at the tip of the push that carries this line (its sha in the close message): proposals only. Batch 1 proposed (`503651789374`) and RULED (the ruling applied to
 the rows, not yet built), batch 2 proposed in three files; NO RECIPE IS BUILT IN THIS SITTING: 281 ids still owed. The
