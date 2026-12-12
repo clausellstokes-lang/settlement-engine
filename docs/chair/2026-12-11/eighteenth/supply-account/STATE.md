@@ -338,13 +338,46 @@ dead; a route the record does not name is read as no isolated route (open), neve
 | Gates | ratchet 167 of 167; domain strict 1113 of 1113; eslint 0 |
 | Over the kept corpus (scratch tool, the corpus's kept fields) | road open 668, closed 54, EQUAL to A0's ruled partition; no row unresolved; grounds lifted 89, lifted in part 225. A SIEGE'S STOP OF A HOUSE IS NOT MEASURABLE ON THE KEPT CORPUS (it keeps no crisis container, which `crisisOf` reads): measured at A3 on full births |
 
+## A2: THE TWELVE LAWS (BUILT, the commit after this file's line)
+
+`src/domain/supply/supplyLaws.js` and `tests/domain/supply/supplyLaws.test.js`. Each law a function of a stored town and
+its account, returning `{ law, thing, cls }`; `cls` the lawful class (noRoad, groundUnworkable, service, condition,
+noRecipe, foodHeld) or null. The record's lists are read as stored, each name resolved letter for letter, a code's
+trailing mark struck (`TRAILING_MARKS`). NOTHING OF IT IS A GATE over the corpus. How each law reads:
+
+| Law | A breach |
+|---|---|
+| 1 every need has a source | an unmet need (lawful by its class, an inherited one by its first cause's), or a good the account brings in that the record does not import |
+| 2 every output has an end | a good the account sells, not on the record's exports; kept (noRoad, or foodHeld); a service given with no taker (service) |
+| 3 every import has a taker | a carried good on the record's imports that the account does not bring in |
+| 4 every export has a maker | a carried good on the record's exports with no maker in the account |
+| 5 every ground worked, sold raw, or said unworked | unworked (groundUnworkable); sold raw by the account and no good of it on the record's exports |
+| 6 in and out, or says it takes none | a recipe with no need or nothing made and no ruling sentence; a house with no recipe (noRecipe) |
+| 7 home first | a good on the record's imports that a source here gives (the grain a town short of food brings in aside) |
+| 8 a missing middle step on both lists | a raw good the account sells with no taker and a worked good it buys, a recipe of the table taking the one and making the other, either missing from the record's list |
+| 9 every reason true | a house the record says hangs on trade for a good the account finds it taking at home |
+| 10 the lists whole | a good the account brings in or sells, missing from the record's list |
+| 11 nothing on a list that cannot be carried | a service or a condition on either list |
+| 12 no fact rests on a likeness | a name on either list the goods' table does not resolve |
+
+| Step | Result |
+|---|---|
+| Red at the base | the test alone at `e4a0a03b99`: "Cannot find module '../../../src/domain/supply/supplyLaws.js'" |
+| Green | 14 of 14 |
+| Plants | `tools/laws-plants.py`, one a law, each red (L5 two arms); file restored, sha256 EQUAL `ae88262f3da579b4ab00d21accaaa44d5ea44c0929fbfc8ae6c2b605710d6af8` |
+| Gates | ratchet 167 of 167; domain strict 1113 of 1113; eslint 0 |
+
+NAMED, NOT BUILT (optional follow-ups): law 9 reads the trade needs only, not the lines' sentences of a missing feeder
+(the account has no lines); law 10's "a need of two goods is two needs" is held by law 1 and 10 together (the account
+brings in each part; the record must list each).
+
 ## RESUME PLAN (a successor starts here alone)
 
 READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), the record's
 E-90, E-91 and every later entry that names supply, the account, the laws or this seat. Set up with `npm ci`. The corpus:
 `node docs/chair/2026-12-11/eighteenth/flows-measure/tools/birth-corpus.mjs <scratch>/corpus.json` (about 2 minutes),
 then `node docs/chair/2026-12-11/eighteenth/supply-account/tools/a0-inputs.mjs <scratch>/corpus.json`.
-OPEN, IN ORDER: (1) DONE at A1b. (3) THE ADAPTER DONE. (2) A2 (the chair's order of 07:18 UTC: the adapter first). A3 PRE-EMPTS WHATEVER IS IN HAND the moment the chair sends SUPPLY 2's built batch 1: the sample city's table first.
+OPEN, IN ORDER: (1) DONE at A1b. (3) THE ADAPTER DONE. (2) A2 DONE. NEXT: A3 the moment batch 1 stands. (old text follows) A2 (the chair's order of 07:18 UTC: the adapter first). A3 PRE-EMPTS WHATEVER IS IN HAND the moment the chair sends SUPPLY 2's built batch 1: the sample city's table first.
 (2) A2, THE TWELVE LAWS, one commit, red first (`src/domain/supply/supplyLaws.js` beside the account,
 each law a function of a stored town and its account returning breaches with the thing named and, where lawful, its
 closed class: noRoad, groundUnworkable, service, condition, noRecipe, and the class refused), each law armed on a planted

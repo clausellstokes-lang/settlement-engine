@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""laws-plants.py (SUPPLY ACCOUNT 1, A2): a plant for each law, run by name through scripts/gate-tail.sh, the file
+restored and its sha256 shown equal. Run from the repository root."""
+import hashlib, subprocess, sys
+F = 'src/domain/supply/supplyLaws.js'
+T = 'tests/domain/supply/supplyLaws.test.js'
+PLANTS = [
+  ('L1 an import the record lacks not counted', "  for (const i of account.imports) if (!imports.has(i.good)) out.push(breach(1, i.good));", ""),
+  ('L2 a sale off the list not counted', "    if (ends.includes('sold') && !exports.has(g)) out.push(breach(2, g));", ""),
+  ('L3 an import with no taker passes', "    if (!a || !a.ends.includes('broughtIn')) out.push(breach(3, g));", ""),
+  ('L4 an export with no maker passes', "    if (!a || a.makers.length === 0) out.push(breach(4, g));", ""),
+  ('L5 a ground lying unworked not said', "    if (use === 'unworked') out.push(breach(5, k, 'groundUnworkable'));", "    if (use === 'unworked') out.push(breach(5, k));"),
+  ('L6 a silent house passes', "    if ((!takes || !gives) && !(typeof r.ruling === 'string' && r.ruling !== '')) out.push(breach(6, id));", ""),
+  ('L7 home first not held', "    if (!shortGrain) out.push(breach(7, g));", ""),
+  ('L8 a missing middle step on one list passes', "      if (!exports.has(raw) || !imports.has(worked)) out.push(", "      if (!exports.has(raw) && !imports.has(worked)) out.push("),
+  ('L9 a false reason passes', "      if (homeTaken) out.push(breach(9, `${id}:${g}`));", ""),
+  ('L10 a list cut short passes', "  for (const e of account.exports) if (!exports.has(e.good)) out.push(breach(10, `export:${e.good}`));", ""),
+  ('L11 a service on a list passes', "      if (g && g.some((k) => !carried(k))) out.push(breach(11, n));", "      if (g && g.some((k) => kindOf(k) === 'condition')) out.push(breach(11, n));"),
+  ('L12 a name matched by likeness', "  const whole = supplyGoodsOfName(name);", "  const whole = supplyGoodsOfName(name) || supplyGoodsOfName(String(name).split(',')[0]);"),
+]
+def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+orig = open(F).read(); h0 = sha(F); ht = sha(T); bad = 0
+for name, a, b in PLANTS:
+    if orig.count(a) != 1: print(f'{name}: ANCHOR NOT FOUND ONCE'); bad += 1; continue
+    open(F, 'w').write(orig.replace(a, b))
+    r = subprocess.run(['sh', 'scripts/gate-tail.sh', '-n', '400', 'npx', 'vitest', 'run', T], capture_output=True, text=True)
+    open(F, 'w').write(orig)
+    count = next((l.strip() for l in r.stdout.splitlines() if l.strip().startswith('Tests ')), '')
+    print(f'{name}: exit {r.returncode}; {count}')
+    if r.returncode == 0: bad += 1
+print('sha256', F, 'EQUAL' if sha(F) == h0 else 'CHANGED', h0); print('sha256', T, 'EQUAL' if sha(T) == ht else 'CHANGED', ht)
+sys.exit(1 if bad else 0)
