@@ -8,7 +8,7 @@ Branch `lane/supply-check-2026-12-12`, cut at the commit above (the tip of `lane
 10:15 UTC on 2026-12-12)"); the record stood at `4f5b26d9bad13244c650ad82cf22018cad9035f2` at seating, E-101 its newest
 entry. This seat changes no source, no test and no table; it writes this folder alone.
 
-Written 10:36 UTC on 2026-12-12.
+Written 10:36 UTC on 2026-12-12; R2 and R4 added 10:41 UTC.
 
 ## THE BASE (first message, sent 10:25 UTC)
 
@@ -81,9 +81,41 @@ they make (medicines 270 towns, furniture 258, pottery 248), 1.3 to 1.8 times th
 choosing among them needs a house's scale, which the record does not hold (K4's); goods no recipe takes stay sold wherever
 made (pig iron 232; ritual components, sacred wood 297), R2's. PROPOSAL: C+R+O the account's rule of sale.
 
+## R2 EVERY GOOD, BY ITS ENDS: A CLASS (two), sent 10:38 UTC
+
+`data/r2-goods.md` (`tools/c5-r2.mjs`): every good of the table by its ends over the 720 (towns making, taking, bringing
+in, selling, keeping; the recipes taking and making it; the grounds giving it). "Many" fixed before looking at twenty towns.
+
+| Class | The rule | Count | Three towns | The measure | Proposal |
+|---|---|---|---|---|---|
+| R2-1 BOUGHT EVERYWHERE, MADE NOWHERE | seven goods recipes take that no recipe makes and no ground gives: paper (brought in by 270 towns), dyes 218, fine cloth 208, draft horses 190, animal feed 168, glass 117, pack animals 27 (takers: the dyer; the luxury goods quarter; the sage's quarter, the cartographer, the scroll scribe, the printing house; the stable district, the coaching inn, the post relay, the carriers; the craft guilds (30-80); the pack animal trader) | 358 towns | r2r-village-4, r2r-village-26, r2r-city-0 | E-80 point 4 (d): each good has one account, who makes it and who takes it, the difference over the wall; no town of the world makes what 270 buy | a maker for each, by ruling: a recipe or a ground's gift |
+| R2-2 MADE AND SOLD, TAKEN BY NO ONE | eight goods no recipe and no row of the households takes: ritual components and sacred wood (the ancient grove; sold in 297 towns), pig iron (the smelter; 232), alum, sulfur, mineral salts (33), precious ore (79), recovered artefacts (38) | 494 towns sell one | r2r-thorp-4, r2r-thorp-5, r2r-thorp-6 | sense: a good no house of the world uses has no buyer abroad; the start file's own reading: a taker missing from a recipe | the takers the trades have (the dyer alum, the alchemists sulfur, the apothecary mineral salts, the smith pig iron, the druids and temples sacred wood, the wizard's tower ritual components), else struck from the ground's or the smelter's list |
+
+HOLDS: the account never brings in and sells one good in one town (0; it cannot arise). Today's record does, 146 times
+(luxury goods 43, reagents 34, candles 23): the record's own, the engine step's. Kept for R3: about forty finished goods taken
+by no recipe and only by H1's use are never brought in anywhere and sold by every maker (tools: sold in 316 towns, bought in
+none).
+
+## R4 THE LAND: A CLASS (two), sent 10:40 UTC
+
+`data/r4-land.md` (`tools/c6-r4.mjs`) and `data/r4c-deposits.md` (`tools/c4-deposits.mjs`).
+
+| Class | The rule | Count | Three towns | The measure | Proposal |
+|---|---|---|---|---|---|
+| R4-1 A GROUND GIVES WORKED OR FINISHED GOODS, NO HOUSE WORKING THEM | `SUPPLY_GROUNDS` gives: foraging areas beeswax; grazing land, alpine pasture, camel herds dairy; hunting grounds hunting trophies; hot springs bottled healing waters; precious metals refined precious metals; a magical node reagents; ancient ruins rare texts | 569 towns; goods in towns: beeswax 195, dairy 214, trophies 134, healing waters 109, bullion 91 (sold in 50), reagents 45, rare texts 39 | r2r-thorp-0, r2r-thorp-1, r2r-thorp-2 | the goods table's own kinds ("RAW: as a ground gives it"); clearest, refined bullion sold from 50 towns with no mine, smelter or mint (the mine's `wins` leaves out the precious metals ground) | a ground gives raw goods and conditions; each worked or finished good to the house that works it (a mine winning precious metals, the dairy farmer, the beekeeper, a bathhouse or apothecary, the hunter's lodge), or re-kinded where it is truly as found (rare texts); the chair's, row by row |
+| R4-2 SHORT BESIDE ITS OWN STAND-IN | K2's stand-in clause keeps the house off unnamed land and its `wins` need takes no stand-in, so it reads "no ground" | 53 houses in 49 towns: common_grazing_land 47 (hunting grounds 28, alpine pasture 11, both 4, camel herds 4), shepherd 4, shepherd_collective 2 | r2r-hamlet-2, r2r-hamlet-6, r2r-hamlet-32 | the account's own stand-in for goods (`groundStandIn`), and sense: alpine pasture gives every good grazing land gives | a `wins` need takes a named ground that stands in for one of its own, marked `groundStandIn` |
+
+HOLDS: (a) the engine's own withholding: 34 towns' land withholds fish, timber, game or furs, and in none does the account
+make one. (b) The 356 towns with a house on unnamed land (subsistence farms 199, common grazing land 152, farmland 97, the
+fisher's landing 29, the woodcutter's camp 28, the shepherds' collective 22, the hunter's lodge 21, the shepherd 18, the
+fishing community 13, the peat cutter 9, the beekeeper 2, the wildfowler 2): every fisher has a river or a coast, every
+woodcutter stands in forest, no hunter in desert. (c) as R1-2 (the 107 towns) and the spent ground HOLDS. (d) Fifteen
+grounds no recipe wins; their raw goods and conditions as ruled; their worked goods are R4-1. Single towns: two desert farms
+with no river, coast, oasis or palms (r2r-thorp-10, r2s-wartime-village-1).
+
 ## ROWS NOT YET READ, IN THE START FILE'S ORDER
 
-R2, R4, R9, R5, R3, R6, R7, R8, R10; then the close. K-tables 2 (the houses of prayer's wants) is awaited from the chair: the
+R9, R5, R3, R6, R7, R8, R10; then the close. K-tables 2 (the houses of prayer's wants) is awaited from the chair: the
 two tables taken again into the worktree, the one run made again, and what moved said.
 
 ## RESUME PLAN (a successor starts here alone)
