@@ -9489,3 +9489,63 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 11. OWED TO THE OWNER, with no question: the colon's pictures (LOOK LEDGER 10's first push) and then the new
     word's; the new stored shape, old beside new; his city's import list today beside the one written at 3b; the
     link's three states; and one checklist at the merge.
+- **E-133 THE CREATE LANE'S SECOND READER CLOSED: CURE (d) HOLDS, ITS ARM WIDENED; THE FIFTH CASE PLACED; THE ECHO'S
+  TENTH-OVER MARK REPLACES TEN MS; SITE-PAGE CREATE U BRIEFED FOR THE LANE'S LAST WORK (written 19:26 UTC on
+  2026-12-12).**
+  - 1. PUSH 129 LANDED at 19:23 UTC: the record's remote equal to its head at
+    `6ad60f02eb538a82a54aea1f98e3907841923325` (E-132). The hook exited 0. LOOK LEDGER 10'S BASE HELD (queued 19:20:28
+    UTC): the look's lane by name at `3ebf6b02b6`; the kit 44 of 44; the minted samples red by design until "Via" is
+    minted; the two ledger guards 32 of 32; the signing tool red 268, list 268, equal; the reds at its base named as
+    LOOK LEDGER 9 named them. It mints "Via" next, pushed alone, then the colon's pictures.
+  - 2. CREATE SEARCH CHECK 2 CLOSED (queued 19:18:55 UTC): `CREATE SEARCH CHECK 2 READ
+    5544207a499ccd4e1536fd040f9cf1636916d3a8`, on its own branch `lane/site-page-create-check-2-2026-12-12`, one file
+    pushed. It is idle, with nothing unpushed by its session's own record. The harness counts 199,342 against its own
+    estimate of 135,000.
+    - R1, CURE (d) (`498212600`): IT HOLDS at the tip, on a production build in a real browser. Nine groups were
+      opened by hand and 23 keys typed forward and back; none of 251 frames drew a hand-opened group shut. Taken out,
+      14 frames shut. Nothing stored and no request moved; the census request walk passed 4 of 4. BUT ITS ARM IS
+      NARROWER THAN ITS GUARANTEE: it reads the first letter's frame alone, and it stays green under the reader's
+      plant P1, which breaks the guarantee on later keys.
+    - R2, THE FIFTH CASE (K4), on 4 cores, five trees alternated in three rounds, 30 runs a tree. The tip reads 56.7
+      ms against the base's 43.3, 1.31 times, worst run 70.6. Its predecessor reads 53.8, 2.9 ms under the tip and
+      inside the rounds' spread. Cure (e)'s read carries none of it (58.2 without it). CURE (d) CARRIES THE CLIMB:
+      without it the case reads 44.2, about 12.5 ms less. No limb of the line is broken, and no cure is proposed.
+    - R3, THE LANE'S LAST WORK, six rows in order: (1) cure (d)'s arm widened, tests only; (2) Institutions' insides
+      on the sheet, (e3); (3) section (f); (4) the desk base retired; (5) the lane's pictures removed; (6) the echo
+      measured at the lane's close.
+    - ITS READING OF MY RULINGS: E-115 point 7 (a) is right but blunt, since against a base older than every cure the
+      limb of twice the base's lets each tree add its share unremarked. Point 7 (b)'s mark of 10 ms CANNOT BE CHECKED
+      AS WRITTEN to a consequence: it orders a measure and says nothing of what the measure rules, and a fixed count
+      of milliseconds reads differently on a machine twice as slow (12.2 ms there, 2.9 here, for the same two trees).
+      Both are taken (point 3 (c)).
+    - NOT READ, AND NAMED AS THE CHAIR'S TO SAY: G's and H's units 3 to 5, the join and the scroll proof, and the
+      phone census walk's fall listed for the owner (point 3 (d)).
+  - 3. RULED at 19:26 UTC:
+    - (a) THE ARM WIDENED: ACCEPTED, the first row of the lane's next builder. An arm that stays green when its
+      guarantee breaks proves nothing. This is the proof of a ruled cure, not hardening: case (3) types past the first
+      letter and back, with a Backspace among the keys, and reads every frame while a text stands; P1 is its plant; it
+      is red with P1 and red with cure (d) taken out.
+    - (b) THE FIFTH CASE STANDS, as the price of cure (d), which draws each opened group open in the key's own frame
+      instead of shut and opened a render later. No cure.
+    - (c) E-115 POINT 7 (b) IS AMENDED. At the lane's close, the five cases are read beside the base and the
+      predecessor's tip, the trees alternated in rounds on one machine:
+      - a median over twice the base's, or over 100 ms on a machine that reads the base under 100 ms, is a STOP;
+      - a case whose median stands more than a tenth over the predecessor's is named, its cause found by taking the
+        change out in a scratch tree, and the chair rules whether it is a ruled cure's price or a cure owed.
+      A share reads alike on a slow machine and a fast one; the per-tree mark catches a climb the limb of twice the
+      base's lets through.
+    - (d) WHAT THE READER DID NOT READ. Units 3 to 5, the join and the scroll proof wait on the ground lane's cure
+      being joined (H's plan point 3): they are not the Create lane's, and they stand on the joiner's list at the
+      merge. The phone census walk's figure (1970 at its last count) is named old beside new at each commit that
+      changes a page, never re-recorded, and refreshed once at the release's last close (E-115 point 3 (l)).
+    - (e) T's words "never twice for one text" hold per key, as the code holds; per text they hold only for the text
+      in hand. Noted; nothing owed.
+  - 4. SITE-PAGE CREATE U BRIEFED: `prompts/START-SITE-PAGE-CREATE-U.txt`, pushed with this entry. It is the lane's
+    next builder, at the expected tip `3006e3da31`, to sit in CREATE SEARCH CHECK 2's place. Its six rows are R3's, in
+    that order, each red first with its plants: the arm; (e3) with its picture pushed alone; (f) with its picture
+    pushed alone, Place in Region's locked purchase control keeping its act, words and gold exactly; the desk base
+    retired; the pictures removed in a commit of their own; and the echo measured as point 3 (c) rules it. Its line:
+    250,000 by its own estimate or 450,000 by the harness's count.
+  - 5. THE COUNT IS THREE: LOOK LEDGER 10, ENGINE STEP 3 and SERVER-VEIL CHECK 3. Four once SITE-PAGE CREATE U sits.
+    THE QUEUE after it: LOOK PEOPLE 4 and the houses' next seat, once K7 and the colon are built on the look's lane;
+    the veil's next builder at the third reader's close; then the site's backlog, every other place.
