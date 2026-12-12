@@ -199,6 +199,7 @@ export function law9(/** @type {any} */ record, /** @type {any} */ account) {
     const h = id ? account.houses[id] : null;
     if (!h || !h.needs) continue;
     for (const g of goods) {
+      if (g === 'trade_access') continue; // had exactly where the road is open: a need of it is a true reason of trade
       const homeTaken = h.needs.some((/** @type {any} */ n) => n.taken.some((/** @type {any} */ t) => t.good === g && t.from.kind !== 'road'));
       if (homeTaken) out.push(breach(9, `${id}:${g}`));
     }

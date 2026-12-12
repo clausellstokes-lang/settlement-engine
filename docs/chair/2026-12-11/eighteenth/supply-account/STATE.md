@@ -371,13 +371,38 @@ NAMED, NOT BUILT (optional follow-ups): law 9 reads the trade needs only, not th
 (the account has no lines); law 10's "a need of two goods is two needs" is held by law 1 and 10 together (the account
 brings in each part; the record must list each).
 
+## A1c: THE CHAIR'S FOUR CHANGES OF 07:22 UTC, AND THE SAMPLE CITY (BUILT, the commit after this file's line)
+
+(1) A held food with no taker is KEPT (ends never empty; every arm's output checked by a wrapper in the test). (2) THE
+CROP OF A TOWN OVER IS SOLD though a house works it: `FOOD_CROP` (grain, dates), `soldBecause: 'foodOver'`, joined to
+`isFoodSurplusGood`. (3) `food` REQUIRED: the account throws on none or a value outside the three. (4) The households'
+grain stands once. Law 9 no longer counts a need of `trade_access` (had exactly where the road is open: a true reason).
+Plants P20 to P23, each red; P1 to P19 run again, each red; module and test sha256 EQUAL after. 71 of 71 of the three
+supply-account tests green AT THIS COMMIT'S OWN TREE (a scratch worktree, without batch 1's files).
+
+THE PICK OF BATCH 1 (`14c22917c8`) DID NOT APPLY CLEAN (SUPPLY 2's docs conflict: its STATE, and four files of its tools
+and data created by commits not on this branch); ABORTED; STOP sent 07:48 UTC; AWAITING THE CHAIR. Batch 1's two tables
+and their tests stand in THE WORKTREE ONLY, uncommitted, for the sample city's table. A SUCCESSOR: do not commit them
+except by the chair's ruling ((a) pick SUPPLY 2's commits from `ee6694b4a0` up to `14c22917c8` in order, or (b) take the
+four files as of `14c22917c8` in one commit naming the sha).
+
+A RED OF THIS SEAT'S MAKING, sent 07:55 UTC: `tests/joins/supplyRecipes.test.js` "no file under src imports the recipes" and
+`tests/joins/supplyGoods.test.js` "no file under src imports the table but src/data/supplyRecipes.js" are red since A1
+(`cb1701f680`): the account imports the tables, as the start file rules, and SUPPLY 1's arm forbids any importer under src.
+AWAITING THE CHAIR: the arms to admit `src/domain/supply/` by path (SUPPLY's file, not this seat's).
+
+THE SAMPLE CITY: `data/sample-city.md` (written by `tools/a3-run.mjs city`), sent to the chair in two messages at 08:04 and
+08:05 UTC: road open, food short, five grounds sound, 73 houses all with a recipe; one house short (the wizard's tower, a ley
+line); timber brought in for the sawmill and the charcoal burner; cut stone not bought; stone used by the walls, the citadel
+and the toll bridge and sold; breaches law 1 13, law 2 30, law 3 11, law 4 1, law 7 4, law 9 1, law 10 43, law 11 9, law 12 1.
+
 ## RESUME PLAN (a successor starts here alone)
 
 READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), the record's
 E-90, E-91 and every later entry that names supply, the account, the laws or this seat. Set up with `npm ci`. The corpus:
 `node docs/chair/2026-12-11/eighteenth/flows-measure/tools/birth-corpus.mjs <scratch>/corpus.json` (about 2 minutes),
 then `node docs/chair/2026-12-11/eighteenth/supply-account/tools/a0-inputs.mjs <scratch>/corpus.json`.
-OPEN, IN ORDER: (1) DONE at A1b. (3) THE ADAPTER DONE. (2) A2 DONE. NEXT: A3 the moment batch 1 stands. (old text follows) A2 (the chair's order of 07:18 UTC: the adapter first). A3 PRE-EMPTS WHATEVER IS IN HAND the moment the chair sends SUPPLY 2's built batch 1: the sample city's table first.
+OPEN, IN ORDER: (1) DONE at A1b. (3) THE ADAPTER DONE. (2) A2 DONE. A3's FIRST PART (THE SAMPLE CITY) DONE on batch 1 in the worktree. NEXT: the chair's rulings on the pick and on the two supply arms; then A3's corpus (`tools/a3-run.mjs corpus <out>`, with the two counts the chair asked kept apart: food held whose only taker is the households; food held with no taker). (old text follows) A2 (the chair's order of 07:18 UTC: the adapter first). A3 PRE-EMPTS WHATEVER IS IN HAND the moment the chair sends SUPPLY 2's built batch 1: the sample city's table first.
 (2) A2, THE TWELVE LAWS, one commit, red first (`src/domain/supply/supplyLaws.js` beside the account,
 each law a function of a stored town and its account returning breaches with the thing named and, where lawful, its
 closed class: noRoad, groundUnworkable, service, condition, noRecipe, and the class refused), each law armed on a planted

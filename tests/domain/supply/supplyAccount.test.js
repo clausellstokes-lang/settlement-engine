@@ -12,7 +12,14 @@ import { describe, it, expect } from 'vitest';
 import { SUPPLY_GOODS } from '../../../src/data/supplyGoods.js';
 import { supplyGoodsOfName, SUPPLY_COMPOUND_NAMES } from '../../../src/data/supplyGoods.js';
 import { isFoodSurplusGood, isProcessedFoodGood } from '../../../src/domain/foodSurplus.js';
-import { supplyAccount, HOUSEHOLD_NEEDS, SUPPLY_TABLES, FOOD_HELD } from '../../../src/domain/supply/supplyAccount.js';
+import { supplyAccount as accountOf, HOUSEHOLD_NEEDS, SUPPLY_TABLES, FOOD_HELD, FOOD_CROP } from '../../../src/domain/supply/supplyAccount.js';
+
+/** EVERY ARM'S OUTPUT IS CHECKED (the chair's ruling of 07:22 UTC, point 1): no good made here leaves with no end. */
+const supplyAccount = (...args) => {
+  const a = accountOf(...args);
+  for (const [g, x] of Object.entries(a.goods)) if (x.makers.length > 0) expect(x.ends.length, `${g} has no end`).toBeGreaterThan(0);
+  return a;
+};
 
 /** A recipe in the ruled shape. */
 const R = (needs, makes, more = {}) => ({ needs, makes, doesWorkOf: [], ...more });
@@ -315,7 +322,7 @@ describe('the arms of law', () => {
   });
   it('THE END OF A MADE GOOD (g): sold unless a house here works it into a good; the households do not stop a sale', () => {
     const a = supplyAccount(town(['mill', 'bakers_5_15'], { grain_fields: 'sound' }, { food: 'over' }), tables(recipes, GRAIN));
-    expect(a.goods.grain).toMatchObject({ ends: ['used'], workers: ['mill'], soldBecause: null, heldBecause: 'worked' });
+    expect(a.goods.grain).toMatchObject({ ends: ['sold', 'used'], workers: ['mill'], soldBecause: 'foodOver', heldBecause: null });
     expect(a.goods.flour).toMatchObject({ ends: ['used'], workers: ['bakers_5_15'] });
     expect(a.goods.bread).toMatchObject({ ends: ['sold', 'used'], soldBecause: 'usedAsIs', takers: ['households'] });
   });
@@ -374,7 +381,7 @@ describe('the arms of law', () => {
     const noMill = supplyAccount(town([], { grain_fields: 'sound' }), tables({}, GRAIN));
     expect(noMill.goods.grain).toMatchObject({ ends: ['used'], heldBecause: 'food' });
     const over = supplyAccount(town([], { grain_fields: 'sound' }, { food: 'over' }), tables({}, GRAIN));
-    expect(over.goods.grain).toMatchObject({ ends: ['sold', 'used'], soldBecause: 'usedAsIs', heldBecause: null });
+    expect(over.goods.grain).toMatchObject({ ends: ['sold', 'used'], soldBecause: 'foodOver', heldBecause: null });
   });
   it('THE JOIN WITH domain/foodSurplus.js: every label of the goods table that file holds, by the keys it resolves to, its classes aside, and preserved meat (the chair\'s ruling of 07:12 UTC), EQUALS the held set', () => {
     const labels = [...Object.values(SUPPLY_GOODS).flatMap((g) => g.names), ...Object.keys(SUPPLY_COMPOUND_NAMES)];
@@ -383,6 +390,35 @@ describe('the arms of law', () => {
     const keys = [...new Set([...held.flatMap((n) => supplyGoodsOfName(n) || []).filter((k) => !CLASSES.has(k)), 'preserved_meat'])].sort();
     expect(keys).toEqual([...FOOD_HELD]);
     for (const n of ['flour', 'milled flour', 'fish', 'game meat']) expect(isFoodSurplusGood(n) || isProcessedFoodGood(n)).toBe(false);
+  });
+  it('A FOOD HELD WITH NO TAKER IS KEPT: malt in a town that is not over and has no brewer', () => {
+    const a = supplyAccount(town(['maltster'], { grain_fields: 'sound' }), tables({ maltster: R([['grain']], ['malt']) }, GRAIN));
+    expect(a.goods.malt).toMatchObject({ ends: ['kept'], heldBecause: 'food', takers: [] });
+  });
+  it('THE CROP OF A TOWN OVER IS SOLD THOUGH A HOUSE WORKS IT; not over, the mill\'s grain is held as worked', () => {
+    const t = tables({ mill: R([['grain']], ['flour']) }, GRAIN);
+    const over = supplyAccount(town(['mill'], { grain_fields: 'sound' }, { food: 'over' }), t);
+    expect(over.goods.grain).toMatchObject({ ends: ['sold', 'used'], soldBecause: 'foodOver', heldBecause: null, workers: ['mill'] });
+    const fed = supplyAccount(town(['mill'], { grain_fields: 'sound' }, { food: 'fed' }), t);
+    expect(fed.goods.grain).toMatchObject({ ends: ['used'], heldBecause: 'worked' });
+    expect(supplyAccount(town(['mill'], { grain_fields: 'sound' }, { food: 'over', road: 'closed' }), t).goods.grain.ends).toEqual(['used']);
+  });
+  it('THE FOOD INPUT IS REQUIRED: none, or a value outside the three, is refused', () => {
+    const base = town([]);
+    expect(() => accountOf({ ...base, food: undefined }, tables({}))).toThrow(/food/);
+    expect(() => accountOf({ ...base, food: 'plenty' }, tables({}))).toThrow(/food/);
+  });
+  it('THE HOUSEHOLDS\' GRAIN STANDS ONCE where the town is short, the road open and nothing to eat made here', () => {
+    const a = supplyAccount(town([], {}, { food: 'short' }), tables({}));
+    const eat = a.houses.households.needs.find((n) => n.key === 'eat');
+    expect(eat.taken).toEqual([{ good: 'grain', from: { kind: 'road', key: 'road' } }]);
+    expect(eat.met).toBe('broughtIn');
+  });
+  it('THE JOIN: the crop sold where over is what foodSurplus.js names a surplus of the crop, its classes aside', () => {
+    const labels = [...Object.values(SUPPLY_GOODS).flatMap((g) => g.names), ...Object.keys(SUPPLY_COMPOUND_NAMES)];
+    const CLASSES = new Set(['food', 'produce', 'provisions']);
+    const keys = [...new Set(labels.filter((n) => isFoodSurplusGood(n)).flatMap((n) => supplyGoodsOfName(n) || []))].filter((k) => !CLASSES.has(k)).sort();
+    expect(keys).toEqual([...FOOD_CROP]);
   });
   it('THE TABLES AS THE DATA MODULES HOLD THEM TODAY are what the account reads by default', () => {
     expect(SUPPLY_TABLES.goods).toBe(SUPPLY_GOODS);

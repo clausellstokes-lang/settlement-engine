@@ -79,6 +79,7 @@ describe('the twelve laws, each broken and held', () => {
     const dep = (resource) => [{ institution: 'City walls and gates', resource, severity: 'vulnerable' }];
     expect(things(law9(record([], [], dep('Quarried stone')), a))).toEqual(['city_walls_and_gates:stone']);
     expect(law9(record([], [], dep('Iron + fuel')), a)).toEqual([]);
+    expect(law9(record([], [], dep('Trade access')), a)).toEqual([]);
   });
   it('LAW 10, the lists whole: an import and an export the account writes, missing from the record, break it', () => {
     expect(things(law10(record(), hides().a))).toEqual(['export:boots', 'export:raw_hides', 'import:leather']);

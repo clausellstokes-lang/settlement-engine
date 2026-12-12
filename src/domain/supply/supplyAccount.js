@@ -87,6 +87,16 @@ export const HOUSEHOLD_NEEDS = Object.freeze([
  */
 export const FOOD_HELD = Object.freeze(['ale', 'beer', 'bread', 'cheese', 'dairy', 'dates', 'dried_fruit', 'grain', 'malt', 'mead', 'preserved_meat']);
 
+/**
+ * THE CROP OF A TOWN THAT GROWS MORE THAN IT EATS (the chair's ruling of 07:22 UTC, point 2): where `food` is `over` and
+ * the road is open, these, made here, are SOLD though a house works them (`soldBecause: 'foodOver'`). The goods
+ * `domain/foodSurplus.js` names as a surplus of the crop (`isFoodSurplusGood`), its classes aside; a join test holds them.
+ */
+export const FOOD_CROP = Object.freeze(['dates', 'grain']);
+
+/** The three food inputs; any other, or none, is refused (the chair's ruling of 07:22 UTC, point 3). */
+export const FOOD_INPUTS = Object.freeze(['over', 'short', 'fed']);
+
 /** The taker id of the households. */
 export const HOUSEHOLDS = 'households';
 
@@ -112,6 +122,7 @@ const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
  * @param {SupplyTables} [tables]
  */
 export function supplyAccount(input, tables = SUPPLY_TABLES) {
+  if (!input || !FOOD_INPUTS.includes(/** @type {any} */ (input.food))) throw new Error(`supplyAccount: the input's food must be one of ${FOOD_INPUTS.join(', ')}`);
   const { recipes, goods, grounds: groundTable, placeGives, households } = tables;
   const roadOpen = input.road === 'open';
   const place = new Set(input.place);
@@ -354,8 +365,8 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     if (foodShort && h.key === 'eat') {
       n.foodShort = true;
       if (roadOpen) {
-        n.taken = [...n.taken, { good: 'grain', from: /** @type {Source} */ ({ kind: 'road', key: 'road' }) }];
-        n.marks = [...n.marks, 'broughtIn'];
+        if (!n.taken.some((t) => t.good === 'grain' && t.from.kind === 'road')) n.taken = [...n.taken, { good: 'grain', from: /** @type {Source} */ ({ kind: 'road', key: 'road' }) }];
+        if (!n.marks.includes('broughtIn')) n.marks = [...n.marks, 'broughtIn'];
         if (n.met !== 'home') n.met = 'broughtIn';
         else n.met = 'home';
       } else n.met = 'unmet';
@@ -400,7 +411,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   const goodsOut = {};
   /** @type {{ good: string, takers: string[] }[]} */
   const imports = [];
-  /** @type {{ good: string, makers: string[], because: 'noTaker' | 'usedAsIs' }[]} */
+  /** @type {{ good: string, makers: string[], because: 'noTaker' | 'usedAsIs' | 'foodOver' }[]} */
   const exports = [];
   for (const g of sorted([...acc.keys()])) {
     const a = /** @type {NonNullable<ReturnType<typeof acc.get>>} */ (acc.get(g));
@@ -410,7 +421,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     const workers = sorted([...a.needTakers]).filter((id) => id !== HOUSEHOLDS && sound.has(id) && makesHere(id).some(carried));
     /** @type {string[]} */
     const ends = [];
-    /** @type {'noTaker' | 'usedAsIs' | null} */
+    /** @type {'noTaker' | 'usedAsIs' | 'foodOver' | null} */
     let soldBecause = null;
     /** @type {'worked' | 'food' | null} */
     let heldBecause = null;
@@ -423,7 +434,11 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
       if (a.broughtIn.size > 0) { ends.push('broughtIn'); imports.push({ good: g, takers: sorted([...a.broughtIn]) }); }
       if (madeHere) {
         if (takers.length > 0) ends.push('used');
-        if (roadOpen && carried(g) && workers.length > 0) heldBecause = 'worked';
+        if (roadOpen && input.food === 'over' && FOOD_CROP.includes(g)) {
+          ends.push('sold');
+          soldBecause = 'foodOver';
+          exports.push({ good: g, makers: sorted(makers.map((m) => m.key)), because: soldBecause });
+        } else if (roadOpen && carried(g) && workers.length > 0) heldBecause = 'worked';
         else if (roadOpen && carried(g) && FOOD_HELD.includes(g) && input.food !== 'over') heldBecause = 'food';
         else if (roadOpen && carried(g)) {
           ends.push('sold');
@@ -431,6 +446,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
           exports.push({ good: g, makers: sorted(makers.map((m) => m.key)), because: soldBecause });
         } else if (!roadOpen && takers.length === 0) ends.push('kept');
         else if (takers.length === 0) ends.push('kept');
+        if (ends.length === 0) ends.push('kept');
       }
     }
     if (a.unmet.size > 0) ends.push('unmet');
