@@ -112,7 +112,7 @@ const PROPOSE = {
   'Flax and linen cloth': RD(['linen', 'flax']),
   'Felt and leather goods': RD(['leather']),
   'Iron fittings and arrowheads': J(['metal_goods', 'arrows'], 'fittings are metal goods; arrowheads go to arrows'),
-  'Dried and salted provisions': J(['salted_fish'], 'the table\'s one salted provision that a house makes; provisions is a class'),
+  'Dried and salted provisions': J(['meat', 'salted_fish'], 'RULED (18:01 UTC): a steppe people\'s dried meat first, then the salted provision a house makes'),
   'Cotton cloth in bulk': J(['cloth'], 'plain woven cloth'),
   'Iron and steel tools': RD(['tools']),
   'Sesame oil and ghee': J(['dairy'], 'ghee is butter; sesame oil no good of the table'),
@@ -120,7 +120,7 @@ const PROPOSE = {
   'Lead and tin': GOES('lead and tin are no goods of the table'),
   'Cacao in bulk': GOES('cacao is no good of the table'),
   'Cotton cloth': J(['cloth'], 'plain woven cloth'),
-  'Rubber and copal resin': GOES('rubber and copal are no goods of the table'),
+  'Rubber and copal resin': J(['incense'], 'RULED (18:01 UTC): copal is the resin burned as incense, as "Copal resin incense" reads'),
   // ── military: weapons, provisions, equipment
   'Cavalry horses and tack': J(['trained_horses'], 'the table\'s trained horses ("Cavalry mounts"); tack is made by no house'),
   'Laminar armour components': J(['arms'], 'armour is arms ("Weapons and armour")'),
@@ -207,7 +207,7 @@ const PROPOSE = {
   'Quicksilver from trade': J(['reagents'], 'quicksilver is an alchemical reagent'),
   'Druidic herbs and oak bark': RD(['herbs']),
   'Silver wire for wards': RD(['precious_metals']),
-  'Rare mistletoe and bark': J(['herbs'], 'a herb of the wood'),
+  'Rare mistletoe and bark': J(['ritual_components', 'herbs'], 'RULED (18:01 UTC): as "Mistletoe and sacred herbs"'),
   'Folklore herbs and mushrooms': RD(['herbs']),
   'Silver for protective charms': RD(['precious_metals']),
   'Beeswax for seals': RD(['beeswax']),
@@ -257,6 +257,12 @@ const PROPOSE = {
   'Contraband obsidian': J(['contraband'], 'contraband by name'),
   'Forged tribute records': J(['forged_documents'], 'a forged paper'),
 };
+
+// ── THE CHAIR'S RULING (b2) of 18:01 UTC: THE WHOLE CRIMINAL CATEGORY GOES (what is stolen, undeclared, smuggled or forged is
+// not lawful trade, as E-94 point 5 keeps crime off the lists); a label standing in a criminal slot alone goes, whatever it named.
+const CRIMINAL_GOES = 'RULED (18:01 UTC, (b2)): the criminal category goes; read by its law as refused';
+for (const [label, where] of slots) if (where.every((w) => w.startsWith('criminal/')) && PROPOSE[label]) PROPOSE[label] = { goods: [], mark: 'JUDGED', why: CRIMINAL_GOES, criminal: true };
+for (const [label, where] of slots) if (where.some((w) => w.startsWith('criminal/')) && !where.every((w) => w.startsWith('criminal/'))) throw new Error(`p-list: ${label} stands in a criminal slot and another`);
 
 // ── THE CHECKS.
 const labels = [...slots.keys()];
@@ -315,4 +321,9 @@ lines.push(`| Label | Slots | Today (law 12) | Proposed want | Source of each go
 for (const r of rows) lines.push(`| ${r.l} | ${slots.get(r.l).join(' ')} | ${r.today ? r.today.join(', ') : 'unresolved'} | ${r.p.goods.length ? r.p.goods.join(', ') : 'GOES'} | ${r.src.join('; ') || '-'} | ${r.p.mark} | ${r.p.why} |${births ? ` ${byTier(count.get(r.l)).join(', ')} |` : ''}`);
 lines.push('', `THE ROWS WHOSE EVERY GOOD IS MADE NOWHERE: ${nowhere.map((r) => `"${r.l}"`).join(', ') || 'none'}.`, '', `THE ROWS WITH ONE GOOD MADE NOWHERE BESIDE ANOTHER: ${partNowhere.map((r) => `"${r.l}"`).join(', ') || 'none'}.`, '', `THE ROWS THAT GO: ${goes.map((r) => `"${r.l}"`).join(', ')}.`);
 writeFileSync(out, lines.join('\n') + '\n');
+if (flag === '--emit') {
+  const q = (x) => `'${x.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+  const body = labels.slice().sort((x, y) => (x < y ? -1 : x > y ? 1 : 0)).map((l) => `  ${q(l)}: Object.freeze([${PROPOSE[l].goods.map(q).join(', ')}]),`).join('\n');
+  writeFileSync(out.replace(/\.md$/, '.table.js'), body + '\n');
+}
 console.log(`wrote ${out}: ${rows.length} rows; wants ${rows.length - goes.length}, goes ${goes.length}; made nowhere ${nowhere.length} whole, ${partNowhere.length} in part`);

@@ -34,7 +34,7 @@ const tables = (recipes, grounds = {}, { households = HOUSEHOLD_NEEDS, placeGive
   households,
 });
 /** A town. */
-const town = (houses, grounds = {}, { tier = 'village', road = 'open', place = [], food = 'fed', listed } = {}) => ({
+const town = (houses, grounds = {}, { tier = 'village', road = 'open', place = [], food = 'fed', listed, factionWants } = {}) => ({
   tier,
   houses: houses.map((h) => (typeof h === 'string' ? { id: h, at: 'work' } : h)),
   grounds: Object.entries(grounds).map(([key, state]) => ({ key, state })),
@@ -42,6 +42,7 @@ const town = (houses, grounds = {}, { tier = 'village', road = 'open', place = [
   road,
   food,
   ...(listed ? { listed } : {}),
+  ...(factionWants ? { factionWants } : {}),
 });
 const importOf = (a, good) => a.imports.find((i) => i.good === good) || null;
 const exportOf = (a, good) => a.exports.find((e) => e.good === good) || null;
@@ -798,6 +799,29 @@ describe('the arms of law', () => {
     const none = supplyAccount(town([], { alpine_pasture: 'sound' }));
     expect(exportOf(none, 'animal_feed')).toEqual({ good: 'animal_feed', makers: ['alpine_pasture'], because: 'noTaker' });
     expect(none.must).toContain('animal_feed');
+  });
+  it('LIST P (the chair, 18:01 and 18:28 UTC): A LABEL OF THE PACKS THE RECORD HOLDS IS A WANT OF THE TOWNSFOLK, its goods as a need, met at home where made, brought in where not; a label that goes wants nothing; no field, no want', () => {
+    const W = ['Fine furs and pelts', 'Exotic incense', 'Undeclared cattle'];
+    const fed = supplyAccount(town([], { hunting_grounds: 'sound' }, { tier: 'town', factionWants: W }));
+    const want = (a, label) => a.houses.households.needs.find((n) => n.key === 'faction' && n.label === label);
+    expect(want(fed, 'Fine furs and pelts')).toMatchObject({ goods: ['furs'], want: true, met: 'home' });
+    expect(fed.goods.furs).toMatchObject({ pool: 'may', heldBecause: 'taken' }); // taken here: MAY, sold only where listed
+    expect(want(fed, 'Exotic incense')).toMatchObject({ goods: ['incense'], met: 'broughtIn' });
+    expect(importOf(fed, 'incense')).toEqual({ good: 'incense', takers: ['households'] });
+    expect(want(fed, 'Undeclared cattle')).toBe(undefined);
+    expect(importOf(fed, 'livestock')).toBe(null);
+    const none = supplyAccount(town([], { hunting_grounds: 'sound' }, { tier: 'town' }));
+    expect(none.houses.households.needs.filter((n) => n.key === 'faction')).toEqual([]);
+    expect(none.goods.furs).toMatchObject({ pool: 'must', soldBecause: 'noTaker' });
+    expect(importOf(none, 'incense')).toBe(null);
+    const closed = supplyAccount(town([], {}, { tier: 'town', road: 'closed', factionWants: ['Exotic incense'] }));
+    expect(want(closed, 'Exotic incense')).toMatchObject({ met: 'wantUnmet' });
+    expect(want(closed, 'Exotic incense').causes).toEqual([]); // a want done without is never a shortage and keeps no cause
+    // K2 (c): a house on land the record does not name wins what the town takes, the packs' wants among it.
+    const lodge = supplyAccount(town(['hunter_s_lodge'], {}, { tier: 'town', factionWants: ['Fine furs and pelts'] }));
+    expect(lodge.goods.furs).toMatchObject({ heldBecause: 'unnamedLand', takers: ['households'] });
+    expect(want(lodge, 'Fine furs and pelts')).toMatchObject({ met: 'home' });
+    expect(supplyAccount(town(['hunter_s_lodge'], {}, { tier: 'town' })).goods.furs).toBe(undefined);
   });
   it('THE TABLES AS THE DATA MODULES HOLD THEM TODAY are what the account reads by default', () => {
     expect(SUPPLY_TABLES.goods).toBe(SUPPLY_GOODS);

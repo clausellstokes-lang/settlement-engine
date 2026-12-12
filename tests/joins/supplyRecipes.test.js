@@ -26,7 +26,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 import { SUPPLY_RECIPES, SUPPLY_GROUNDS, SUPPLY_RECIPES_OWED, SUPPLY_PLACE_GIVES, takesOf, givesOf } from '../../src/data/supplyRecipes.js';
-import { SUPPLY_GOODS, CARRIED_KINDS, supplyGoodsOfName } from '../../src/data/supplyGoods.js';
+import { SUPPLY_GOODS, CARRIED_KINDS, supplyGoodsOfName, SUPPLY_FACTION_WANTS } from '../../src/data/supplyGoods.js';
 import { institutionalCatalog, INSTITUTION_TIERS, INSTITUTION_FAMILIES, catalogIdForName } from '../../src/data/institutionalCatalog.js';
 import { LAND_GIVERS } from '../../src/data/geographyData.js';
 import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
@@ -415,7 +415,7 @@ const W_HELD = {};
 describe('supplyRecipes: LIST W, THE WORLD CLOSES (E-104 point 4 (f), amended by the far road, E-107 point 2 (f); the chair, 16:48 UTC)', () => {
   const carriedGood = (g) => carried(g) && !isClass(g);
   const makers = (g) => [...ENTRIES.filter(([, r]) => r.makes.includes(g) || (r.toOrder ?? []).includes(g)).map(([id]) => id), ...Object.keys(SUPPLY_GROUNDS).filter((k) => SUPPLY_GROUNDS[k].gives.includes(g)), ...(SUPPLY_PLACE_GIVES[g] ? ['place'] : [])];
-  const takers = (g) => [...ENTRIES.filter(([, r]) => [...r.needs, ...(r.uses ?? []), ...(r.wants ?? [])].some((l) => l.includes(g))).map(([id]) => id), ...HOUSEHOLD_NEEDS.filter((h) => h.goods.includes(g)).map((h) => h.key)];
+  const takers = (g) => [...ENTRIES.filter(([, r]) => [...r.needs, ...(r.uses ?? []), ...(r.wants ?? [])].some((l) => l.includes(g))).map(([id]) => id), ...HOUSEHOLD_NEEDS.filter((h) => h.goods.includes(g)).map((h) => h.key), ...(Object.values(SUPPLY_FACTION_WANTS).some((w) => w.includes(g)) ? ['factionWants'] : [])]; // list P: the packs' wants take too
   test('every carried good taken is made, given or of the far road; every raw or worked good made or given is taken (a finished one, by the townsfolk, H1)', () => {
     const goods = Object.keys(SUPPLY_GOODS).filter(carriedGood);
     expect(goods.filter((g) => takers(g).length > 0 && makers(g).length === 0 && SUPPLY_GOODS[g].farRoad !== true && !W_HELD[g])).toEqual([]);

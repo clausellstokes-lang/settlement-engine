@@ -162,6 +162,90 @@ the stored import list as it stands, and the engine step keeps them (each label 
 engine step stores the demand pass's choice in a field of its own (a new stored shape: the owner's to grant, COMMON point 8);
 (C) the want is read at birth only, and a re-derivation keeps the wants the birth found.
 
+PUSHED `6b2935c9ce` (hook exit 0).
+
+## THE CHAIR'S RULING ON THE STOP (its message of 18:28 UTC, held): (B), THE PASS'S CHOICE STORED, WRITTEN BY THE PASS ON THIS LANE
+
+One field, `economicState.factionWants`, the pass's choice whole, in its own order, as `computeDemandImports` returns it, before
+the cut at ten and before reconcile, written in `economyReconcilePass.js` at the pass beside the append (the append unchanged),
+only where the pass runs and chooses; the account reads a want's activity from that field alone (none without it); after birth
+the re-derivation runs the pass again; writer and reader in one push, with writerReach, observedShapeReaders and
+presumptionClasses run by name and any figure the field moves named old beside new (a figure moving by more than the field: a
+STOP); the new stored shape granted by the chair under the owner's deferral; one town's `economicState` before and after for the
+owner. The rulings of 18:01 UTC on the table stand.
+
+## LIST P, BUILT AS RULED (the commit after this line): THE FIELD, ITS WRITER AND ITS READER IN ONE PUSH
+
+THE NAME KEPT: `economicState.factionWants`.
+
+| File | Change |
+|---|---|
+| `src/generators/steps/economyReconcilePass.js` | the writer: `economicState.factionWants = [...demandImports]` inside the pass's own `if (demandImports.length > 0)`, before the append, which is unchanged |
+| `src/data/supplyGoods.js` | `SUPPLY_FACTION_WANTS`: the 195 labels, each a frozen ordered list of goods; 148 want, 47 go (15 name no carried good, 33 criminal, one counted in both); made from the ruled list by `tools/p-list.mjs --emit` (`data/P-ruled.md`) |
+| `src/domain/supply/supplyTownInputs.js` | `input.factionWants`: the field's strings, sorted, once each; none without the field; never from a trade list |
+| `src/domain/supply/supplyAccount.js` | the table in the tables; each active label with goods one want of the townsfolk (`key: 'faction'`, its `label`), met as K5's wants are; its goods taken here (so MAY, and won on unnamed land) |
+| `src/domain/supply/supplyLaws.js` | on a list, a label of the packs names its want's first good; a label that wants nothing is law 12's under `label: 'wantRefused'` |
+
+| Step | Result |
+|---|---|
+| Red at the base | 9 of 769 (the three join arms of P, the two arms of W reading the table, the account's arm, the laws', the adapter's, the writer's on a born town `r2r-town-0`) |
+| Green | the walker and the five supply files 769 of 769 |
+| Plants | the new `tools/p-plants.py` P1 to P10 each red (P8, the wants' goods not taken here, green at first: an arm added on land the record does not name, then red); sha256 EQUAL after (goods `fe836d06...`, pass `93961a18...`, adapter `38b576e5...`, account `311f2878...`, laws `939526d9...`) |
+
+TWO LINES OF THE ACCOUNT ARM CORRECTED BEFORE GREEN, NEITHER A LOOSENING: a finished good is taken by the townsfolk already
+(H1), so the arm's move from MUST to MAY is shown on a raw good (furs on the hunting grounds), not pottery; and a closed town
+with no food is short for its food, so the line holds that the unmet want keeps no cause.
+
+THE RUN (`tools/p-run.mjs`, `data/P-run.md`: each birth read with the field and without it, so every move is list P's). Tiers
+thorp to metropolis:
+
+| | By tier | All |
+|---|---|---|
+| towns whose record holds the field | 0, 0, 102, 118, 120, 120 | 460 |
+| labels the field holds (wanting 975, going 60, criminal 103) | 0, 0, 102, 236, 357, 443 | 1,138 |
+| wants met at home | 0, 0, 8, 54, 168, 235 | 465 |
+| wants brought in | 0, 0, 89, 137, 131, 128 | 485 |
+| wants done without (road closed) | 0, 0, 4, 6, 5, 10 | 25 |
+| law 12 before | 1, 0, 102, 245, 216, 212 | 776 |
+| law 12 after, plain | 1, 0, 0, 28, 117, 212 | 358 |
+| law 12 after, `wantRefused` | 0, 0, 1, 35, 16, 0 | 52 |
+| towns whose account moved | 0, 0, 64, 73, 48, 39 | 224 |
+| the grove's 47: the account brings sacred wood in | 0, 0, 0, 0, 0, 0 | 0 (herbs in 22) |
+
+MUST TO MAY, 16 (by good, towns): feathers 4, animal feed 2, herbs 2, rope 2, alum, gems, reagents, ritual components, sulfur,
+wool 1 each; sold no more where the list is silent: feathers 4, animal feed 2, rope 2, herbs, wool 1. BROUGHT IN NEWLY, the most:
+pottery 23, spices 21, beeswax 19, trained horses 19, sulfur 16, tools 15, jewellery 13, paper 13, wool 13, wine 11; the rest in
+`data/P-run.md`. Barrels enter MAY in 3 towns (a carpenter standing in for the cooper now has a taker). A MOVE OUTSIDE THE WANTS'
+OWN GOODS: 0. NAMED: THE FIELD HOLDS THE PASS'S WHOLE CHOICE, so wants stand in 460 towns (1,138 labels) where the lists carried
+418 labels in 268: the cut at ten and reconcile removed the rest from the list, never from the choice.
+
+THE WALKERS BY NAME (the base's own reds first: observedShapeReaders 4 and writerReach 1, the live inventory drifted from the
+frozen one, red before the build and unchanged by it). PRESUMPTIONCLASSES 17 of 17. OBSERVEDSHAPEREADERS: unmoved (the same four
+reds, the same figures). WRITERREACH: THE FIELD IS ONE NEW WRITE OF THE RECORD THAT NO SURFACE READS (its reader is the account),
+so the walker counts it DARK, unregistered: 8 more reds, every one this identity alone. FOR THE CHAIR'S SIGNING, old beside new:
+
+| Figure (tests/lint/writerReach.walker.test.js) | Old | New |
+|---|---|---|
+| the write population | 12,771 | 12,772 |
+| the identities (two arms) | 1,406 | 1,407 |
+| the frozen shapes digest (two arms) | `e5a7c99d4477...` | `80bed76e051e...` |
+| DARK identities nobody rowed or banked | none | `factionWants on economicState` |
+| the mutant arms (they compare against the same register) | green | red, naming the same identity |
+
+THE GOLDEN MASTER (`tests/property/generatorGoldenMaster.test.js`): red on all 525 rows at the base, the same 525 rows with the
+writer and without it (run both ways, the pass restored, sha256 equal): the field moves no golden row that was not already red.
+`tests/components/readerValidationOnPage.test.js` green both ways.
+
+FOR THE OWNER, ONE TOWN'S `economicState` (r2r-town-0, a town), BEFORE AND AFTER (21 keys after; one added):
+```
+before:  primaryImports: ["Iron ore (local iron mines exhausted)", "Grain", "Salt", "Raw hides and animal products",
+                          "Replacement arms and basic equipment", "Incense, ritual oil, and vestment materials",
+                          "Stolen silver plate", "Undeclared wine and oil"]
+after:   primaryImports: (the same eight, unchanged)
+         factionWants:   ["Stolen silver plate", "Undeclared wine and oil"]
+```
+Both labels are of the criminal category: the account makes no want of them and law 12 reads them as `wantRefused`.
+
 # SUPPLY 5: STATE (the one supply builder of the eighteenth chair; this section first)
 
 a32e9da9a2b1f96b150a4275650d99ae8fa12666

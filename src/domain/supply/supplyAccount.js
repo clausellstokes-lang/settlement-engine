@@ -32,10 +32,15 @@
  * A CLASS (a good marked `class: true`) is refused wherever a recipe or a ground names it, and listed. A house of the
  * town with no recipe is counted apart (`noRecipe`), never a source and never a taker.
  *
+ * LIST P (the chair's rulings of 18:01 and 18:28 UTC): A LABEL THE ENGINE'S DEMAND PASS CHOSE (`input.factionWants`, read from the
+ * record's own field) IS A WANT OF THE TOWNSFOLK for the goods the table names for it (`factionWants`), ordered as a need: met at
+ * home where made, else brought in where the road is open (a thorp included), else done without; never a shortage. Its goods
+ * are taken here. A label the table gives no goods, or does not hold, wants nothing.
+ *
  * Pure: no randomness, no clock, no input changed; the same inputs give the same output to the byte (every list is
  * sorted). Imports the two data modules of supply and nothing else.
  */
-import { SUPPLY_GOODS, CARRIED_KINDS } from '../../data/supplyGoods.js';
+import { SUPPLY_GOODS, CARRIED_KINDS, SUPPLY_FACTION_WANTS } from '../../data/supplyGoods.js';
 import * as RECIPES_MODULE from '../../data/supplyRecipes.js';
 
 /**
@@ -49,6 +54,7 @@ import * as RECIPES_MODULE from '../../data/supplyRecipes.js';
  *   road: 'open' | 'closed',
  *   food?: 'over' | 'short' | 'fed',
  *   listed?: ReadonlyArray<string>,
+ *   factionWants?: ReadonlyArray<string>,
  * }} SupplyTownInput
  * @typedef {{
  *   needs: ReadonlyArray<ReadonlyArray<string>>, makes: ReadonlyArray<string>, doesWorkOf: ReadonlyArray<string>,
@@ -61,6 +67,7 @@ import * as RECIPES_MODULE from '../../data/supplyRecipes.js';
  *   recipes: Readonly<Record<string, RecipeLike>>, goods: Readonly<Record<string, GoodLike>>,
  *   grounds: Readonly<Record<string, GroundLike>>, placeGives: Readonly<Record<string, ReadonlyArray<string>>>,
  *   households: ReadonlyArray<HouseholdNeed>,
+ *   factionWants?: Readonly<Record<string, ReadonlyArray<string>>>,
  * }} SupplyTables
  * @typedef {{ kind: 'ground' | 'house' | 'place' | 'road', key: string, ground?: 'unnamed' }} Source
  */
@@ -136,6 +143,7 @@ export const SUPPLY_TABLES = Object.freeze({
   grounds: /** @type {any} */ (RECIPES_MODULE).SUPPLY_GROUNDS,
   placeGives: /** @type {any} */ (RECIPES_MODULE).SUPPLY_PLACE_GIVES ?? {},
   households: HOUSEHOLD_NEEDS,
+  factionWants: SUPPLY_FACTION_WANTS,
 });
 
 /** The code-point order of two strings (no locale: the same on every device). @param {string} x @param {string} y */
@@ -226,6 +234,10 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     });
   }
   const noRecipe = houseIds.filter((id) => !recipeOf.has(id));
+  // LIST P: the labels the record holds that the table gives goods, each a want of the townsfolk (a class refused).
+  const wantTable = tables.factionWants || {};
+  const factionRows = sorted(input.factionWants || []).filter((l) => own(wantTable, l))
+    .map((l) => ({ label: l, goods: wantTable[l].filter((g) => !isClass(g)) })).filter((w) => w.goods.length > 0);
   /** The goods a house standing at work here, or the households, list in a need, a use or a want (K2). */
   const takenHere = new Set([
     ...houseIds.filter((id) => recipeOf.has(id) && at.get(id) === 'work').flatMap((id) => {
@@ -233,6 +245,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
       return [...r.needs.flat(), ...r.uses.flat(), ...r.wants.flat()];
     }),
     ...households.filter((h) => h.tiers.includes(input.tier)).flatMap((h) => h.goods),
+    ...factionRows.flatMap((w) => w.goods),
   ]);
   /**
    * What a house makes HERE: its `makes`, and every carried good that a ground it wins gives here, sound or lifted (the
@@ -476,7 +489,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   // THE HOUSEHOLDS.
   const foodShort = input.food === 'short';
   const hhNeeds = households.filter((h) => h.tiers.includes(input.tier)).map((h) => {
-    const n = { key: h.key, buys: h.buys, goods: [...h.goods], wins: false, use: !h.buys && !h.want, want: h.want === true, foodShort: false, ...resolve([...h.goods], HOUSEHOLDS, sound, h.want ? { want: true } : { buys: h.buys }) };
+    const n = { key: h.key, label: /** @type {string | undefined} */ (undefined), buys: h.buys, goods: [...h.goods], wins: false, use: !h.buys && !h.want, want: h.want === true, foodShort: false, ...resolve([...h.goods], HOUSEHOLDS, sound, h.want ? { want: true } : { buys: h.buys }) };
     // UNIT H (ii): fuel below a town, not made here, is gathered from the land around: a line with its cause, no good.
     if (h.gather && n.met === 'without') { n.met = 'gathered'; n.marks = [...n.marks, 'gathered']; }
     // A TOWN SHORT OF FOOD (A0b, ruled): grain brought in for the households beside what is made here; with no road, short.
@@ -491,6 +504,10 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     }
     return n;
   });
+  // LIST P: a want of the townsfolk a label the record holds, as K5's wants are met.
+  for (const w of factionRows) {
+    hhNeeds.push({ key: 'faction', label: w.label, buys: false, goods: [...w.goods], wins: false, use: false, want: true, foodShort: false, ...resolve([...w.goods], HOUSEHOLDS, sound, { want: true }) });
+  }
   // H1 (the chair's ruling of 07:58 UTC, point 4): THE TOWNSFOLK ARE THE FIRST MARKET OF EVERY FINISHED GOOD MADE HERE, a use
   // like their others (never bought, never a shortage, never a cause), by the goods' kind alone. UNIT X (a): a taker, so such
   // a good is MAY, sold where the record's list names it.
@@ -499,14 +516,14 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     ...houseIds.filter((id) => sound.has(id)).flatMap((id) => makesHere(id)),
   ].filter((g) => kindOf(g) === 'finished'));
   if (finishedHere.length > 0) {
-    hhNeeds.push({ key: 'finished', buys: false, goods: finishedHere, wins: false, use: true, want: false, foodShort: false, ...resolve(finishedHere, HOUSEHOLDS, sound, { buys: false }) });
+    hhNeeds.push({ key: 'finished', label: undefined, buys: false, goods: finishedHere, wins: false, use: true, want: false, foodShort: false, ...resolve(finishedHere, HOUSEHOLDS, sound, { buys: false }) });
   }
   const hhCause = hhNeeds.some((n) => n.met === 'unmet') ? causesFor(HOUSEHOLDS, /** @type {any} */ (hhNeeds)) : null;
   houses[HOUSEHOLDS] = {
     state: hhNeeds.some((n) => n.met === 'unmet') ? 'short' : 'sound',
     marks: sorted(hhNeeds.flatMap((n) => n.marks)),
     cause: hhCause,
-    needs: hhNeeds.map((n) => ({ key: n.key, buys: n.buys, use: n.use, want: n.want, goods: n.goods, met: n.met, taken: sortTaken(n.taken), causes: /** @type {any} */ (n).causes || [] })),
+    needs: hhNeeds.map((n) => ({ key: n.key, ...(n.label ? { label: n.label } : {}), buys: n.buys, use: n.use, want: n.want, goods: n.goods, met: n.met, taken: sortTaken(n.taken), causes: /** @type {any} */ (n).causes || [] })),
     makes: [],
   };
 
