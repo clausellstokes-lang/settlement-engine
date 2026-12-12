@@ -9608,3 +9608,51 @@ The pick-up file beside this one is kept current; this file is the record of rul
       SHIPPED.
   - 6. THE QUEUE: LOOK PEOPLE 4 and the houses' next seat, once K7 is built on the look's lane (the colon is built and
     signed); the veil's next builder at the third reader's close; then the site's backlog, every other place.
+- **E-135 THE CREATE ARM ACCEPTED; THE VEIL'S THIRD READER CLOSES MOST ROWS; THE ENGINE STEP'S BASE HELD, ITS GOLDEN
+  ROWS SIGNED, A STRING AND THE GOODS INDEX TO CURE ON ITS LANE (written 20:05 UTC on 2026-12-12).**
+  - 1. PUSH 131 LANDED at 19:47 UTC: the record's remote equal to its head at
+    `9eefe6e69ea47834b2fe5e7ce82070ac84b1f2f6` (E-134). The hook exited 0.
+  - 2. SITE-PAGE CREATE U, ROW 1 at `b39161d850` (queued 19:49:42 UTC), tests only: ACCEPTED on the chair's read of
+    its diff. Case (3) of the echo now opens nine groups by hand and types 23 keys, on past the first letter and back,
+    with Backspaces among them. It reads every frame while a text stands, and asserts that it reads texts past the
+    first letter and a text a Backspace made. It is red with the reader's P1 (twice) and red with cure (d) taken out;
+    green at the tip; the echo case whole 4 of 4. Each planted file's sha256 was read equal after. Row 2, (e3), is
+    next.
+  - 3. SERVER-VEIL CHECK 3 (queued 19:53:41 UTC), its rows closed so far, each by label and word:
+    - SV STANDS: C1 R1 (a); C2 R1 (b); C3 R2 FROZEN; C4 R3 NARRATED; C5 R13; C7; C10; C12; C13.
+    - SV DOES NOT STAND: C8.
+    - A FURTHER POINT OF THE READER'S, ON A RULING OF THE CHAIR'S, WENT TO THE CHAIR BY MESSAGE AND WAS RULED BY
+      MESSAGE at 19:55 UTC. Nothing of it is written here.
+    - ITS MESSAGE FOR THE BUILDER came by message (queued 20:01:33 UTC). It goes to the next builder by message,
+      unchanged; nothing of it is written here.
+    - ORDERED at 20:03 UTC, near its line (the chair's message said 20:04 UTC in its head, and was corrected to the
+      seat at once): C17 first; C9's figures when its hash run ends, near 20:45 UTC; C14 as far as the line allows.
+      C11 may close NOT READ, because the next builder's cures move those arms and the next reader runs the plants at
+      the new tip. The load-order fault's check against a built page passes to the builder.
+    - Its heads have run 14, 7 and 2 minutes ahead of the server's; it was told to read `date -u` at each head.
+  - 4. ENGINE STEP 3'S BASE HELD at `05f669de0c` (queued 19:59:02 UTC). It fast-forwarded from an older checkout, and
+    the account's lane merged at `760cdb8051` with no conflict.
+    - The gates: the five supply files 752 of 752; 19 gate files 927 of 927; ratchet 167, strict 1113, lint 0;
+      presumptionClasses 17 of 17.
+    - THE WALKERS AS SIGNED: writerReach is red by unit 2's 13 dark and 8 stale identities and the field's one
+      identity alone. Its figures, old beside new: judged 12,834 to 12,835; dark 1,411 to 1,412; digest 1e1d2f05 to
+      90d18aa9. observedShapeReaders is red as signed.
+    - THE GOLDEN ROWS BY HASH, the tip `e961ae815d` beside the merged base: 307 of 525 rows moved (village 72, town
+      91, city 72, metropolis 72). The only field moved is `economicState.factionWants`. No roster row moved, and none
+      turned red or healed. SIGNED at 20:01 UTC under the owner's deferral: the change was ruled at 18:28 UTC, the
+      seat's own tool gives the figure old beside new, and the chair read list P's diff. It is raised once at the
+      release's last close (E-115 point 3 (l)).
+    - ONE RED BEYOND THE SET, brought in by the merge: presumedThings.walker reds on the beekeeper's ruling string in
+      `src/data/supplyRecipes.js`, as the account's `1f42d5e43c` reworded it. RULED: ENGINE STEP 3 cures it on its own
+      lane, in a commit of its own, red first with the old string as its plant. Its NOT YOURS is lifted for that one
+      string alone; no recipe field, walker, rule book or register moves. The account's lane is parked and reaches the
+      release line only through the engine's lane.
+    - A FIND AT 3A'S MEASURE (queued 20:02:39 UTC): 61 goods' own printed names resolve to nothing in the goods index
+      (34 carried, 18 services, 9 conditions), and none to another good. A list 3b wrote by printed names would read
+      as unresolved under law 12. RULED at 20:05 UTC: the cure is ENGINE STEP 3's, on its own lane, its NOT YOURS
+      lifted for the index in `src/data/supplyGoods.js` alone. Each good's own printed name is indexed beside its
+      names, in a commit of its own before 3b, red first, with a test that refuses a collision and a STOP on a real
+      one. Law 12's counts, the golden rows by hash and the walkers are measured old beside new; a moved figure is
+      signed only by the three things. 3b's bar stands.
+  - 5. THE COUNT IS FOUR: LOOK LEDGER 10, ENGINE STEP 3, SERVER-VEIL CHECK 3, SITE-PAGE CREATE U. The queue is
+    unchanged (E-134 point 6).
