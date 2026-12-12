@@ -9295,3 +9295,39 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 8. OWED TO THE OWNER, with no question: the new stored shape, old beside new, when SUPPLY 6 pushes it; the colon's
     pictures from LOOK LEDGER 9; his city's import list today beside the written one at 3b; and the one checklist at
     the merge.
+- **E-129 CREATE SEARCH CHECK 2 SEATED, THE COUNT FOUR; THE OWNER'S COLON BUILT AND ACCEPTED; A RULING OF THE CHAIR'S
+  CORRECTED ALOUD, "VIA" TAKES THE COLON; ENGINE STEP 3 BRIEFED, THE DEMAND PASS KEPT (written 18:38 UTC on
+  2026-12-12).**
+  - 1. PUSH 125 LANDED at 18:34 UTC: the record's remote equal to its head at
+    `4b1bbd169b6a06c3c802d665bee90f4eab96e9db` (E-128). The hook exited 0.
+  - 2. CREATE SEARCH CHECK 2 SEATED at 18:35 UTC, `session_01FE9mEu1VLQ81j1J1migEpy`, in the place ENGINE STEP 2
+    freed. The Create lane was read by name at `3006e3da31` at 18:34 UTC, and the new branch was absent. ITS BASE HELD
+    (queued 18:36:02 UTC): the tip letter for letter, its branch cut at it and not yet pushed, the start file's first
+    paragraph as written, a machine of 4 cores. THE COUNT IS FOUR: SUPPLY 6, SERVER-VEIL 20, LOOK LEDGER 9 and CREATE
+    SEARCH CHECK 2.
+  - 3. LOOK LEDGER 9 PUSHED THE COLON at `63eff76e59` (queued 18:33:45 UTC; the hook exited 0).
+    - THE BUILD: one function in the kit, `labelWords`. The entry's lines, the field list and the situation register
+      print their labels through it, and the look's other sites call it (the people's rows, Overview's "Governed by",
+      the voice's "DM"). No colon is typed into a label's words, and none is doubled.
+    - THE ARM: unit 5's walk flipped, red at the base on 1,701 labels, green at the tip; its plants CL1 to CL4 go red.
+      Moved with the ruled change, named: unit 6's card keys, the kit's pins for the field list, the register and the
+      entry line, and the two ledger guards' lines for unit 5's labels, one line for the owner's colon each.
+    - WHAT A PERSON SEES: 1,759 labels on 35 pages take the colon, and no other text changes. Ten lines wrap onto one
+      more line.
+    - READ AND ACCEPTED at 18:36 UTC. Its four readings stand: "From", the situation register's labels, "DM" and
+      "Governed by" each take the colon.
+  - 4. A RULING OF THE CHAIR'S CORRECTED ALOUD (rule 18). E-124 point 4 exempted "Via" from the colon. THAT WAS WRONG.
+    In a chain's entry "Via" stands between "From" and "Outputs" as a field label, and the three must read alike. The
+    live tab itself printed "Via:", and the sixteenth chair's unit 5 took that colon away.
+    - RULED at 18:36 UTC, by a message that interrupted the seat so that it mints once: "Via" takes the colon, and no
+      word is exempt. It is built in a commit of its own, red first, before ONE minting over both changes, pushed
+      alone, then the pictures. The pins moved by the colon and by "Via" are signed on the minting's diff.
+  - 5. ENGINE STEP 3 BRIEFED: `prompts/START-ENGINE-STEP-3.txt`, pushed with this entry. It takes the next place that
+    frees (E-128 point 3).
+    - First, the walkers' reds are written into STATE by name, as signed.
+    - Then unit 3a: the readers read both forms, and nothing moves.
+    - Then unit 3b, only once list P is built and accepted on the account's lane. If list P is not accepted when 3a is
+      pushed, it sends one message and ends its turn.
+    - E-127 POINT 5 (b) IS AMENDED BY E-128 POINT 5: the demand pass is not removed. Only its append retires at 3b.
+      Its choice stays, written by the same pass into the field the account's lane adds, and `demandProfile.js` stays
+      as it is.
