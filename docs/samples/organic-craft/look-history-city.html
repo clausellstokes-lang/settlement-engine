@@ -610,6 +610,15 @@
 .lk-block:first-of-type { border-top: 0; }
 .lk-sechead { display: flex; align-items: baseline; gap: 0.6rem; margin: 0 0 0.7rem; }
 .lk-sechead__text { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0; }
+/* THE SECTION FOLD (unit K5; E-67 point 3 as E-68 point 2 amends it): a section whose head is its control, drawn by the
+   kit wherever it stands: its rule above, its room, its marker shut and open (the small fold's two marks), its pointer and its
+   target of 44 px. */
+.lk-secfold { padding: 1.2rem 0 0.9rem; border-top: 1px solid var(--_ink-strong); }
+.lk-secfold__summary { list-style: none; cursor: pointer; min-height: 2.75rem; margin: 0; }
+.lk-secfold__summary::-webkit-details-marker { display: none; }
+.lk-secfold__summary::after { content: '▾'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-secfold[open] > .lk-secfold__summary::after { content: '▴'; }
+.lk-secfold__body { padding-top: 0.4rem; }
 .lk-prose { max-width: var(--lk-measure); }
 .lk-prose p + p { margin-top: 0.6em; }
 .lk-detail { font-size: var(--lk-t4); line-height: 1.55; max-width: var(--lk-measure); }
@@ -782,7 +791,7 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 .lk-verb__note { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--lk-launch-edge); }
 .lk-verbline:not(.lk-verbline--main) > .lk-verb__hint { display: none; }
 .lk-verbline:hover > .lk-verb__hint, .lk-verbline:focus-within > .lk-verb__hint {
-  display: block; position: absolute; left: 0; top: 100%; z-index: 2; width: max-content; max-width: 18rem; padding: 0.4rem 0.6rem;
+  display: block; position: absolute; left: var(--lk-hint-x, 0); top: 100%; z-index: 2; width: max-content; max-width: var(--lk-hint-width, 18rem); padding: 0.4rem 0.6rem;
   font-family: var(--_serif); font-size: var(--lk-t5); line-height: 1.45; color: var(--_ink-body); background: var(--_panel); border: 1px solid var(--_hairline);
 }
 .lk-verbline--main > .lk-verb__hint {
