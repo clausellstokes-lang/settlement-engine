@@ -507,3 +507,46 @@ describe('THE VERBS AS RULED (unit V): the busy line drawn, no filled box', () =
     }
   }, 120000);
 });
+
+/**
+ * UNIT V2, A SECOND LINE BINDS TO ITS OWN VERB (LOOK FRAME 7; the chair's message of 10:00 UTC). What jsdom can see, the kit's
+ * sheet and the rail's laid on the mounted part: each second line (the main verb's hint, the busy line, the note under a launch
+ * verb in the rail) is drawn up into its verb's box (a margin above it below zero) and is never pressable (no pointer events);
+ * the note is a remark in the main hint's face at regular weight, and in the row's menu it stays beside its verb. The gaps
+ * themselves are measured in a browser (the lane's STATE, unit V2).
+ */
+describe('A SECOND LINE BINDS TO ITS OWN VERB (unit V2)', () => {
+  const KIT = read('src/styles/organicDevices.css');
+  const lay = () => { const st = document.createElement('style'); st.setAttribute('data-rail-test', ''); st.textContent = `${KIT}\n${read(SHEET_PATH)}`; document.head.appendChild(st); };
+  afterEach(() => { document.head.querySelectorAll('style[data-rail-test]').forEach((n) => n.remove()); });
+  const bound = (el) => { const cs = getComputedStyle(el); return [parseFloat(cs.marginTop) < 0, cs.pointerEvents]; };
+
+  test('THE MAIN HINT, THE BUSY LINE AND THE RAIL\'S NOTE are drawn up into their verb\'s box and are never pressed; the menu\'s note stays beside its verb', async () => {
+    const P = await loadPart();
+    expect(P, 'the part is built').toBeTruthy();
+    lay();
+    const k = kind({ run: 'first' });
+    setStore(k);
+    const { container } = await mount(partOf(P, k, handlersOf(k)));
+    for (const place of ['.lk-dr__actions', '.lk-dr-row__menu']) {
+      expect(bound(container.querySelector(`${place} .lk-verbline--main > .lk-verb__hint`)), `${place}: the main hint`).toEqual([true, 'none']);
+      expect(bound(container.querySelector(`${place} .lk-dr__act--busy .lk-verbline > .lk-verb__hint`)), `${place}: the busy line`).toEqual([true, 'none']);
+    }
+    expect(bound(container.querySelector('.lk-dr__actions .lk-verb__note')), 'the rail\'s note').toEqual([true, 'none']);
+    expect(bound(container.querySelector('.lk-dr-row__menu .lk-verb__note')), 'the menu\'s note, beside its verb').toEqual([false, 'none']);
+  }, 120000);
+
+  test('THE NOTE IS A REMARK: the main hint\'s face at regular weight, in the launch hue, in the rail and in the menu', async () => {
+    const P = await loadPart();
+    expect(P, 'the part is built').toBeTruthy();
+    lay();
+    const k = kind();
+    setStore(k);
+    const { container } = await mount(partOf(P, k, handlersOf(k)));
+    const face = getComputedStyle(container.querySelector('.lk-dr__actions .lk-verbline--main > .lk-verb__hint')).fontFamily;
+    for (const place of ['.lk-dr__actions', '.lk-dr-row__menu']) {
+      const cs = getComputedStyle(container.querySelector(`${place} .lk-verb__note`));
+      expect([cs.fontFamily, cs.fontWeight, cs.color], place).toEqual([face, '400', 'var(--lk-launch-edge)']);
+    }
+  }, 120000);
+});

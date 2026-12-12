@@ -351,6 +351,38 @@ THE RIBBON'S RECORD DOES NOT MOVE: the register and the fixture are untouched (t
 GATES (CONFIRMED, by name): the ten look files with `dossierRailLive` (30 of 30) and the three register tests, 250 of 250;
 `sectionListLive` 26 of 26; THE EIGHTEEN WALKERS the base's set; THE SIGNING TOOL EQUAL (09:41 UTC); eslint clean.
 
+## UNIT V2, A SECOND LINE BINDS TO ITS OWN VERB (CONFIRMED, 10:01 to 10:20 UTC; the chair's message of 10:00 UTC; V accepted)
+THE FINDING (the chair's measure, confirmed here): a verb's box is 44 px and its words 17, so a second line under the box stood about
+13.5 px under its verb's words and 13.5 px over the next verb's: midway, belonging to neither; and the note "Available at launch"
+was drawn in the verbs' own face and weight (sans, 700) and read as a seventh verb.
+THE CURE (`dossierRail.css` alone; no `!important`; the kit untouched; sha256 c24b075a96f8cfb02c543e5cabcc7aafdb03e827ea3acd3a582d1b5f84408086): the main verb's hint, the busy line and, in
+the rail, the note are drawn up into the foot of their verb's box (a margin of -0.65rem above them) and take no pointer events, so a
+press anywhere on the verb's box lands on the verb; in the rail the note takes its own line under its verb; THE NOTE is a remark in
+the serif small type at regular weight, in the launch hue (the kit's colour); in the narrow row's menu, where it stands beside its
+verb, it stays there. The verbs' pitch where no second line stands, the main verb's weight and the list did not move.
+OLD BESIDE NEW, BY THE BROWSER (Chromium, the running page, served by address; scale 1; gaps from the verb's words' box to the second
+line's box, and from it to the next verb's words):
+| Where | Second line | Gap above old / new | Gap below old / new | Face old / new |
+|---|---|---|---|---|
+| rail, 1440 | the main hint (Canonize) | 12 / 1.6 | 13.5 / 13.5 | Lora 400 |
+| rail, 1440 | the busy line (Polish) | 13.5 / 3.1 | 13.5 / 13.5 | Lora 400 |
+| rail, 1440 | the note (Export) | 13.5 / 3.1 | 13.5 / 13.5 | Nunito 700 / Lora 400 |
+| menu, 390 | the main hint | 12.5 / 2.1 | 14 / 14 | Lora 400 |
+| menu, 390 | the busy line | 14 / 3.6 | 14 / 14 | Lora 400 |
+| menu, 390 | the note, beside its verb | beside / beside | 28 / 29 | Nunito 700 / Lora 400 |
+A PRESS ON THE LOWER EDGE OF EACH VERB'S BOX (1 px inside it) lands on the verb: 6 of 6 at 1440 and 6 of 6 at 390, old and new.
+Every gap above is at most 6 px and at most half the gap below.
+THE ARMS (`dossierRailLive`, a new block, A SECOND LINE BINDS TO ITS OWN VERB; the kit's sheet and the rail's laid): the main hint,
+the busy line and the rail's note bound (a margin above below zero, no pointer events), the menu's note beside its verb; THE NOTE IS A
+REMARK (the main hint's face, weight 400, the launch hue, in the rail and the menu). RED ON THE COMMITTED SHEET, both; green on the
+cure. PLANTS (the sheet restored, sha256 equal): PW1 the note at 700 (red: THE NOTE IS A REMARK); PW2 the main hint unbound (red: the
+binding arm).
+PICTURES (scale 2): `look-frame/pictures/v/v2-1-running-old.png` and `-new.png` (the rail's column while a narration runs).
+THE MINTING: the 13 pages that mount the rail, each moved in its inlined rail sheet alone; nothing else moved. The ribbon's record
+does not move.
+GATES (CONFIRMED, by name): the ten look files with `dossierRailLive` (32 of 32) and the three register tests, 252 of 252;
+`sectionListLive` 26 of 26; THE EIGHTEEN WALKERS the base's set; THE SIGNING TOOL EQUAL (10:19 UTC); eslint clean.
+
 ## FOR THE OWNER (old beside new, in a person's words)
 | Where | Old | New |
 |---|---|---|
@@ -377,7 +409,7 @@ narration when the frame's switch comes (E-81 point 4 (ii)). The edit mode's ver
 mount decides which it hands. Everything LOOK FRAME 6's "FOR THE JOINER" names stands.
 
 ## CLOSE (written 09:08 UTC 2026-12-12 on the chair's message of 09:07 UTC; held by the chair at 09:20 UTC for unit V; written again
-at 09:47 UTC with unit V)
+at 09:47 UTC with unit V; V accepted at 10:00 UTC; written again at 10:21 UTC with unit V2)
 SIGNED BY THE CHAIR (the eighteenth chair, E-100; its signing on the owner's deferral, E-49 point 1 (c)): THE BRAND-DERIVATIVES
 RECORD'S ONE MOVED LINE, the register's digest e64ef7f9925536663f321e2c0036d05b64f6eedd748ffe59497692d7419ed307 to
 bb2138ff8755cfe7b87e10e0d67a824ad62098201c4825e40575784a61055f0b, on 782670dd2a. The chair decoded run 48954467600's record itself
@@ -391,13 +423,14 @@ PUSHED WHOLE, EACH WITH ITS SHA:
 | R2, the rail shut | 89df063583 (the arms, red), e2e1fb69e7 (green, seven plants), 03b8cb01a8 (a visitor's reload arm) |
 | G, the ribbon in the AI-media register | 112e3325b9, its record 4bc842422c; signed |
 | M3, the rail pages mount the live part, one minting | 44bb474e93, its record 782670dd2a; signed; 309188f573 a time label corrected |
-| V, the verbs as ruled (the busy line drawn; no filled box), one minting | 5184f5da6b |
+| V, the verbs as ruled (the busy line drawn; no filled box), one minting | 5184f5da6b; accepted |
+| V2, a second line binds to its own verb, one minting | the commit before this close |
 WHAT A SUCCESSOR FINDS: the rail's part (`src/components/organic/DossierRail.jsx`, its sheet) is MOUNTED BY NOTHING that ships; the
 sample pages mount it through the frame's own helper; its switch into the product is the chair's when W-90's five conditions hold.
 What the hero's mount must give the part is in unit M3's section (WHAT THE MOUNT MUST GIVE THE PART). Not this seat's and not
 built: the hero's mount; the overlay's one condition (`OutputContainer.jsx`); the index tabs as a part; the search's slip; the foot;
 any switch; the rename primitive. The gates at this tip: the look files, the rail's and the list's guards, the three register tests
-green (`dossierRailLive` 30 of 30); the eighteen walkers the base's set; the signing tool EQUAL.
+green (`dossierRailLive` 32 of 32); the eighteen walkers the base's set; the signing tool EQUAL.
 
 # LOOK FRAME 6 (the eighteenth chair; seated 03:36 UTC 2026-12-12; `git rev-parse HEAD` at seating: b07414065f678b13cbc87aa8f9f7ef3430f7db2a)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-6.txt` on the record (df3fd9663f; "written 03:12 UTC on

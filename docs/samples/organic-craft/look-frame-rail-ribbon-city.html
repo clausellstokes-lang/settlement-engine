@@ -1384,6 +1384,16 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 }
 /* UNIT V: A LAUNCH VERB IN THE RAIL AND IN THE ROW'S MENU IS DRAWN AS ITS SIBLINGS (E-52 point 2 (c)): no ground, no edge, no
    padding of its own, the siblings' ink and their one underline; "Available at launch" stays after it, the kit's note. */
+/* UNIT V2 (the chair's ruling of 10:00 UTC): A SECOND LINE BINDS TO ITS OWN VERB. A verb's box is 44 px and its words 17, so a
+   line under the box stood midway between its verb and the next; the main verb's hint, the busy line and (in the rail, where it
+   stands under its verb) the note are drawn up into the foot of their verb's box, never pressable themselves (a press on the
+   verb's box lands on the verb). THE NOTE is a remark: the serif small type, regular, in the launch hue; in the narrow row's menu,
+   where it stands beside its verb, it stays there. */
+.lk-dr .lk-verbline--main > .lk-verb__hint, .lk-dr-row__menu .lk-verbline--main > .lk-verb__hint,
+.lk-dr .lk-dr__act--busy > .lk-verbline > .lk-verb__hint, .lk-dr-row__menu .lk-dr__act--busy > .lk-verbline > .lk-verb__hint,
+.lk-dr .lk-verbline > .lk-verb__note { margin-top: -0.65rem; pointer-events: none; }
+.lk-dr .lk-verbline > .lk-verb__note { flex-basis: 100%; }
+.lk-dr .lk-verb__note, .lk-dr-row__menu .lk-verb__note { font-family: var(--_serif); font-weight: 400; pointer-events: none; }
 .lk-dr .lk-verb--launch, .lk-dr-row__menu .lk-verb--launch { background: none; border: 0; padding: 0; }
 .lk-dr .lk-verb--launch .lk-verb__text, .lk-dr-row__menu .lk-verb--launch .lk-verb__text { color: inherit; text-decoration: underline 1px var(--_hairline); }
 
