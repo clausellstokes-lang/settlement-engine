@@ -1,4 +1,4 @@
-# LOOK LEDGER 5 (the eighteenth chair; `git rev-parse HEAD` at seating: 302143f90b7da8258301623ffbb8705726fa6e41; seated 01:44 UTC 2026-12-12; this section written from 01:51 UTC; OPEN)
+# LOOK LEDGER 5 (the eighteenth chair; `git rev-parse HEAD` at seating: 302143f90b7da8258301623ffbb8705726fa6e41; seated 01:44 UTC 2026-12-12; this section written from 01:51 UTC; OPEN; the line moved to 250,000 by the chair at about 02:28 UTC)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-5.txt` on the record ("written 01:40 UTC on
 2026-12-12", checked; the record at 79e64d280b); COMMON-EIGHTEENTH read whole; E-71, E-72 and E-73 read whole; the
 seating message's four newer things held. CONFIRMED = run here.
@@ -37,10 +37,26 @@ At the base the test is RED (the module does not exist); at d51b025bb, 13 of 13 
 | (12) it reads a thing only through `nameOf` and `groupOf` (a watched thing reads nothing) | the record's `name` read first | 12 |
 | (13) it imports nothing (draws nothing, reads no town) | one import added | 13 |
 
-## FOR THE FAMILIES
-| Unit | Commit | Pick |
+## UNIT O1, THE AMENDMENT (CONFIRMED, dadbd8ebb2c77d8283e6cb03fcdb1a8b5a08d764; the chair's ruling of about 02:28 UTC, E-76)
+Changes `src/design/organic/lookOrder.js` (sha256 3e57601a534ba8ab4ad97acf314e36a190095ebd003794c6238aed2890375df7) and its
+test; nothing else. A name and a group's label are read as the page prints them: a string as itself, a number as its
+digits, null, undefined, true and false as the empty name, anything else throws (`TypeError`). Things whose label is
+empty stand in ONE group after every named group (and after a caller's sequence) and before the catch-alls, its label
+the empty string. Arm (12)'s last line now throws on an object (a number is read). At d51b025bb the new arms (14),
+(15) and (17) are RED; (16) is green there already (the old helper threw on every non-string), and its plant reds it.
+At dadbd8ebb2: 17 of 17; eslint clean.
+| Arm | Its plant (each taken out; sha256 equal after) | Red arms |
 |---|---|---|
-| O1, the order's helper | d51b025bb56c683e0bfaf38990f25e2aeac25673 | `git cherry-pick d51b025bb56c683e0bfaf38990f25e2aeac25673` |
+| (14) a number as its digits | the number not read | 14 |
+| (15) null, undefined, true, false as the empty name | read as their words ("null") | 15, 17 |
+| (16) anything else throws (an object, an array, a function, a symbol, a bigint), name and label | read by `String` | 12, 16 |
+| (17) the empty label: one group after every named group, before the catch-alls | the empty label sorted among the named | 17 |
+
+## FOR THE FAMILIES
+THE HELPER IS TWO COMMITS, picked together, in order:
+| Unit | Commits | Pick |
+|---|---|---|
+| O1, the order's helper | d51b025bb56c683e0bfaf38990f25e2aeac25673, then dadbd8ebb2c77d8283e6cb03fcdb1a8b5a08d764 | `git cherry-pick d51b025bb56c683e0bfaf38990f25e2aeac25673 dadbd8ebb2c77d8283e6cb03fcdb1a8b5a08d764` |
 
 # LOOK LEDGER 4 (the eighteenth chair; `git rev-parse HEAD` at seating: b9ea6a843667dd5db02aa843f721469f2879f93b; seated 22:26 UTC 2026-12-11; this section written from 22:50 UTC; CLOSED `LOOK LEDGER 4 BUILT e452acf058`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-4.txt` on the record ("written 22:21 UTC on
