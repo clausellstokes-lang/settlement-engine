@@ -145,6 +145,23 @@ and the five files); `gw-plants.py` SP1 red with every earlier plant (the plant 
 (goods `66fead6e...`). THE RUN (`data/SP-run.md`, old `1f42d5e43c`): no town moves, no law row moves: nothing takes spices
 until list P.
 
+PUSHED `cb546b59fb` (hook exit 0).
+
+## LIST P: STOP BEFORE BUILDING (the chair's condition (a): where a want is active must be read from what the record holds)
+
+MEASURED (`src/generators/steps/economyReconcilePass.js` :162 to :190): the demand pass (`computeDemandImports`) writes its
+labels into ONE place of the record, `economicState.primaryImports`, appended to the other import labels, the list cut at ten,
+then reconciled by `finalizeTradeLists` and the grain rule. No other field of the record holds which labels the pass chose. So
+the record holds an active want only as a name in the stored import list, which is the list the engine step is ruled to write
+whole from the account (E-115 point 3 (d)), and which list P's labels are law 12's breaches in. Read from there: at birth the
+account would read the list before the step rewrites it, but the step's own output then carries no label, and any later
+re-derivation (an applied edit, the living world: E-115 point 3 (k)) finds no want. Every other reading (the factions' power and
+category, the culture, the tier, the active chains) is a copy of the generator's rule, which the ruling refuses. NOTHING OF LIST P
+IS BUILT. The chair's line is asked by message (sent at once). Options named, none chosen: (A) the account reads the labels from
+the stored import list as it stands, and the engine step keeps them (each label a want, held beside the list it writes); (B) the
+engine step stores the demand pass's choice in a field of its own (a new stored shape: the owner's to grant, COMMON point 8);
+(C) the want is read at birth only, and a re-derivation keeps the wants the birth found.
+
 # SUPPLY 5: STATE (the one supply builder of the eighteenth chair; this section first)
 
 a32e9da9a2b1f96b150a4275650d99ae8fa12666
