@@ -1765,3 +1765,28 @@ of 05:08 UTC on 2026-12-12 (E-69 point 2 (d)); and `src/lib/gallery.js :: saniti
 ## UNIT 4: THE HASH RUN, STARTED 2026-12-12 05:02 UTC (base bc269c740, the seating tip, against 92a99934b, this seat's last commit that changes a function)
 The trees as worktrees in `<scratch>` with node_modules linked, the records by `measure/gen-records.mjs`, `S=<scratch> sh
 measure/jobs.sh base tip`, then `S=<scratch> python3 measure/compare.py base tip`. Its figures follow when it ends.
+
+## UNIT 2 PUSHED AND ACCEPTED: 679db901e (05:15 UTC; accepted by the chair's message of 05:29 UTC, subject to the veil's reader)
+
+## SERVER-VEIL 18 CLOSES (written 2026-12-12 05:31 UTC; this section is brought up to date at each later push)
+CURED: FORMER (92a99934b) and UNMARKED (679db901e). CONFIRMED: the RATCHET's class (one line in its block). The hash run of
+unit 4 is running (started 05:02 UTC; jobs from 05:04 UTC).
+RESUME PLAN, by label, for a successor alone (`npm ci`; fetch this branch, fast-forward, `git fetch --unshallow` for the
+ratchet; the arms by name as "HOW THE SERVED HARNESS IS RUN" says):
+1. THE HASH RUN (unit 4): base bc269c740 against 92a99934b (the last commit that changes a function of 217; unit 2 changes
+   none). If its figures are not in the section above, run it again as that section says (worktrees base and tip in a
+   scratch dir, node_modules linked; `gen-records.mjs` lane and reader; `S=<scratch> sh measure/jobs.sh base tip`; `S=<scratch>
+   python3 measure/compare.py base tip`); ANY DIFFERENCE IS A STOP.
+2. THE TABLE FOR THE OWNER'S SIGNING: `node measure/catalog.mjs <out> hosted|nodefaults` in each tree; the md5 of each body,
+   old at bc269c740 beside new at 92a99934b: `_gallery_hidden_power_names(jsonb)`, `_gallery_sanitize_public_json(jsonb,text[])`,
+   `_gallery_unseen_powers(jsonb,jsonb)`, `_gallery_dm_full_json(jsonb)` (its grant unchanged); no new helper; every other body
+   and grant equal.
+3. THE THREE BASE REDS, EACH RUN ALONE at bc269c740 (the chair's message of 04:54 UTC, point 5): `printedFiguresOnPlayersPage`,
+   `foundryWorldModule`, `editCorpusRatchet`: red or green alone; where red alone, the failure's first sentence; one line
+   each in STATE and in a message.
+4. THE COMMENTS COMMIT (the chair's message of 05:29 UTC, point 2): comments only, no assertion, title or code: `gallery.js`
+   (the veil's block below the cure; `atRestDossier`'s doc), `partyLinkClient.test.js` (the two lines above the describe),
+   `ledgerLeakChronicle.test.js` (the head's line on the anchors), `ledgerLeakCriminalIncomeRoads.test.jsx` (the anchor
+   comment), `ledgerLeakPartyAndCampaign.test.jsx` (the head's line and four anchor comments), and any other comment under
+   `src/` or `tests/` stating that an unmarked share is served as before (a search); a document under `docs/` that states it
+   is NAMED here, not edited. Each place old beside new here.
