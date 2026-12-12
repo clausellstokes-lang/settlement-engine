@@ -81,12 +81,32 @@ shortage, no cause, no change of state). No other rule of a want moves; a need o
 
 The laws' and the adapter's plants are not run: neither file is touched, and both tests are green among the five.
 
-NEXT: UNIT K (the list, proposed before anything is built).
+PUSHED `1bae47b34d63d36603cfc062c39e031feb63f543` (11:26 UTC; hook exit 0; sent at once).
+
+## UNIT K: THE LIST, PROPOSED (the commit after this line; NOTHING BUILT; AWAITING THE CHAIR'S RULING)
+
+`data/K-list.md`, machine-made by `tools/k-list.mjs` (it fails on a row with no proposal). The engine's table
+`INSTITUTION_FINISHED_GOODS_DEMAND`, every row, consumers and suppliers, matched BY CATALOGUE ID: the id whose catalogue
+name equals the keyword (READ), else the one id whose name begins with it (JUDGED: the keyword a fragment; ten rows);
+beside it every id the engine's fragment matcher also reaches. SUPPLY 2's `supply/data/K5-wants.tsv` matched by
+fragment and is superseded here by id: the access to a church elsewhere and the house of several garrisons fall out as
+8 (a) rules; `tailor_s_guild`, `multiple_theaters`, the two other apothecaries are reached by fragment only.
+
+| | Rows | Proposed |
+|---|---|---|
+| Consumers not built (38) | wants on 16: READ 8 (the two adventurers' halls' use of arms becomes a want; the three hospitals candles and incense, the engine's comment "add ritual"; the shipyard rope and canvas, CAT "ropewalk, sail loft"; the opera house and the theaters, their use of cloth becomes a want, one recipe shared with multiple_theaters); JUDGED 8 (warden's lodge arms; docks, barges, ferry rope; bardic college clothing; alchemist shop reagents; alchemist quarter rare materials; academy of magic paper, its use of paper becoming a want) | no want on 22: a need holds the category (b) on 16; the palisade, the harbour master's office, the veterans' drinking hall, the massive walls (the engine's own "iron fittings" is its need of bar iron), the auction house (a house of trade), and one row named by id only |
+| Suppliers (19 proposals over 18 ids and grounds; the apothecary in two categories) | made today 8 | NEW, JUDGED: the blacksmith and the blacksmiths (3-10) make arms (the chair's named case); the apothecary makes incense (no house makes incense today). NOT CARRIED 8, READ: the part-time smith, the smelter, the beekeeper (its wax is the chandler's need), the managed forest (timber, not sawn), the dyer, the apothecaries for reagents, the foraging grounds |
+
+NAMED, NOT PROPOSED: no recipe makes paper and no ground gives it, so every want or need of paper is bought where the road
+is open; the maritime category fires in the engine only on a water route (`routeRequired`), a fact the account does not
+carry; the export bonus of the military category resolves to tools and arms.
+
+NEXT: THE CHAIR'S RULING ON THE LIST, then its rows built as one commit and unit N run again; WHAT IS SOLD when ruled.
 
 ## RESUME PLAN (SUPPLY 3; a successor starts here alone)
 
-Read the start file, `COMMON-EIGHTEENTH.md` and this section. The units in order: M (`e64150831b`), N (`743b31733d`), T (the
-commit after its line), K; then the chair's rulings on the reader's classes, WHAT IS SOLD first (nothing of it before the ruling).
+Read the start file, `COMMON-EIGHTEENTH.md` and this section. The units in order: M (`e64150831b`), N (`743b31733d`), T (`1bae47b34d`),
+K (the list pushed, awaiting the ruling); then the chair's rulings on the reader's classes, WHAT IS SOLD first (nothing of it before the ruling).
 Set up with `npm ci`. UNIT N: `node docs/chair/2026-12-11/eighteenth/supply-account/tools/a3-run.mjs city
 docs/chair/2026-12-11/eighteenth/supply-account/data/sample-city.md` and `... corpus .../data/corpus.md`, once each;
 old beside new against both files as of `e859572159` (`git show e859572159:<path>`).
