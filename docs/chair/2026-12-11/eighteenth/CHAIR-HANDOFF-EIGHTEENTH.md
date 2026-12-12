@@ -10055,3 +10055,54 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 8. THE COUNT: three, and four once ENGINE STEP 5 sits. SERVER-VEIL 21; SITE-PAGE CREATE V; LOOK LEDGER 12.
   - 9. THE QUEUE: LOOK PEOPLE 4 and the houses' next seat once K7 is built, each waiting for a close within the four;
     a fourth veil reader once SERVER-VEIL 21 closes BUILT; the site's backlog.
+- **E-142 ENGINE STEP 5 SEATED; CREATE V'S ROWS 4 AND 5 ACCEPTED; THE OWNER'S TWO WORDS ON THE STAPLE, RULED, AND A
+  READER BRIEFED TO MEASURE THEM (written 22:22 UTC on 2026-12-12).**
+  - 1. PUSH 138 LANDED at 22:16 UTC: the record's remote equal to its head at
+    `3459bb5bb8d1abf13882be13d2af3ae4231a6253` (E-141). The hook exited 0.
+  - 2. ENGINE STEP 5 SEATED at 22:17 UTC, `session_01FE9mExCBbUbfv7Aqs5Km3z`, on the engine's lane at `07f4e264dc`.
+    ENGINE STEP 4 was first read idle with nothing unpushed, at 269,044 by the harness's count, and the tip was read
+    by name at 22:16 UTC.
+  - 3. SITE-PAGE CREATE V, both asking nothing:
+    - ROW 4, THE DESK BASE RETIRED, at `bbe20e6fcd` (queued 22:12 UTC), tests only. The two arms that held the parts
+      not yet rebuilt equal to the base, and the base file, are retired. New arms hold the panel as the sheet's four
+      sections with their headings in order, every fold and group opened, and nothing drawn over each part. They are
+      red before section (f) for a member's account and green 33 of 33. Two plants are red, their files restored with
+      sha256 equal. The gates: 67, the base's 3 reds identical by md5.
+    - ROW 5, THE LANE'S PICTURES REMOVED, at `fd87c11120` (queued 22:16 UTC), in a commit of their own: 16 picture
+      folders, 64 files. No code or test read them, and history keeps them.
+    - THE CHAIR READ BOTH: no product file changes between row 3's picture and row 5, 64 files are deleted, and STATE
+      is the only other file. BOTH ACCEPTED. It goes on to row 6, the echo at the lane's close.
+  - 4. THE OWNER'S WORDS (2026-12-12). He sent a list of large societies that lived without farming (a hilltop
+    sanctuary raised by foragers, steppe confederations, coastal fishing peoples), and then:
+    - at 22:19 UTC: "for the first request, i would say these are contained to lower tiers and geogrpahic
+      combinations, these are the exceptions everything else is hte rule"; and "i want to have an option or
+      substitution where grains (to be made into bread) are not the sole required necesity but rice (a grain variant
+      that does not need to be made into bread) can exist."
+    - at 22:21 UTC: "rice would mostly be tied to asian cultures as a preference i am thinking but not absolute and
+      they could both exist, rice and other grains"
+  - 5. RULED, the chair's reading, answered to the owner in chat at 22:21 and 22:22 UTC:
+    - (A) SMALL PLACES WITHOUT FARMS. A thorp, a hamlet or a village may feed itself wholly from fish, herds or game,
+      where the land gives that source. Such a place has no grain fields and needs no mill or bakery, and grain is at
+      most a small extra it buys. A town and above farms its staple or brings it in: a large place without its own
+      farms exists only fed by trade or tribute, which the engine already shows as a staple import. Two of the list's
+      cases are named as no exception: the sanctuary was a gathering site and not a town, and the island peoples
+      farmed.
+    - (B) THE STAPLE IS A MIX OF GRAINS, NOT ONE CHOICE: shares of bread grain and rice, both able to grow in one
+      town.
+      - Culture sets the leaning: the East-Asian-inspired and South-Asian-inspired profiles lean strongly to rice; the
+        others lean to bread grain but may grow some rice where the land is wet; a blended culture leans by its blend.
+      - The land decides what can grow: rice only on wet ground, bread grain on dry fields.
+      - Rice is husked and boiled: a huller, and no mill or bakery for that share. The mill and the bakery scale with
+        the bread-grain share, and imports and shortages name the grain that falls short.
+      - Old saved towns read as bread grain, which stays the default where land and culture give no leaning.
+      - A choice in Create is a later step.
+    - MEASURE FIRST: the engine names grain about 780 times and bread or bakeries about 90 in its generators and
+      domain, so nothing is built before a reader maps it.
+  - 6. STAPLE MEASURE 1 BRIEFED, start file `prompts/START-STAPLE-MEASURE-1.txt`. It is a reader that changes no
+    source, on its own branch `lane/staple-measure-2026-12-12`, made at the engine's lane tip. Its four questions:
+    every place that assumes bread grain; where rice fits, over the 720; the small places without farms, over the 720;
+    and a proposal of the mix as a field, with a builder's units in order, for the chair's ruling. It is to be seated
+    at the next free place. The owner's word goes before the queue.
+  - 7. THE COUNT: four. SERVER-VEIL 21; SITE-PAGE CREATE V; LOOK LEDGER 12; ENGINE STEP 5.
+  - 8. THE QUEUE: STAPLE MEASURE 1 at the next free place; then LOOK PEOPLE 4 and the houses' next seat once K7 is
+    built; a fourth veil reader once SERVER-VEIL 21 closes BUILT; the site's backlog.

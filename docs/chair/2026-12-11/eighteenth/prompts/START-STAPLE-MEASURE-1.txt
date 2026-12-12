@@ -1,0 +1,81 @@
+STAPLE MEASURE 1: the start file (a reader seat of the eighteenth chair: the owner's two words of 2026-12-12 on the
+staple, measured before anything is built; it changes no source; written 22:22 UTC on 2026-12-12)
+
+You are STAPLE MEASURE 1, a reader seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. YOU CHANGE NO SOURCE AND NO TEST. You write one report and its tools on your own
+branch, `lane/staple-measure-2026-12-12`, which starts at the engine step's lane tip named in your seating message.
+You are that branch's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
+
+THE OWNER'S WORDS (2026-12-12; E-142 quotes them):
+- On large societies without farming: these are contained to lower tiers and geographic combinations; these are the
+  exceptions, and everything else is the rule.
+- On the staple: grain made into bread should not be the sole required necessity; rice, a grain that is not made into
+  bread, can exist. Rice is mostly tied to Asian cultures as a preference, not absolute, and both can exist: rice and
+  other grains.
+
+THE CHAIR'S READING, WHICH YOUR PROPOSAL SERVES (E-142):
+- (A) SMALL PLACES WITHOUT FARMS. A thorp, a hamlet or a village may feed itself wholly from fish, herds or game,
+  where the land gives that source (fishing grounds on a coast or a river, grazing land, hunting grounds). Such a
+  place has no grain fields and needs no mill or bakery; grain may be a small extra it buys, never a necessity. A town
+  and above farms its staple or brings it in. A large place without its own farms exists only fed by trade or tribute,
+  which the engine already shows as a staple import.
+- (B) THE STAPLE IS A MIX OF GRAINS, NOT ONE CHOICE. A town's grown staple is shares of bread grain and rice; both can
+  grow in one town.
+  - Culture sets the leaning: the East-Asian-inspired and South-Asian-inspired profiles lean strongly to rice; the
+    others lean to bread grain but may grow some rice where the land is wet; a blended culture leans by its blend.
+  - The land decides what can grow: rice only on wet ground (a fertile floodplain, a riverside, a wet coastal
+    lowland); bread grain on dry fields.
+  - Rice is husked and boiled: a rice huller, no flour mill and no bakery for that share. The mill and the bakery
+    scale with the bread-grain share. Imports and shortages name the grain that falls short.
+  - Old saved towns read as bread grain. Bread grain stays the default where the land and the culture give no leaning.
+  - A choice in Create (bread grain, rice, or let the land decide) is a later step, not measured now.
+
+WHAT YOU READ FIRST, AND NO MORE THAN THIS:
+- COMMON;
+- on your branch at its start, the food writer: `src/generators/foodLand.js`, `src/generators/foodGenerator.js`,
+  `src/generators/economy/foodBalance.js`, `src/generators/economy/foodBaseNumbers.js`; the terrain table in
+  `src/data/geographyData.js`; the culture profiles in `src/data/cultureProfiles.js`; the goods table
+  `src/data/supplyGoods.js` (grain, flour, bread and their names); then whatever the questions below send you to, by
+  search;
+- on the chair's record: E-49 point 1 (c), E-115 point 3 (l), E-139 point 3, E-141 point 5, E-142, and every entry
+  newer than this file that names your seat or the staple.
+
+THE QUESTIONS, each answered by execution where it can be, over the 720 births the engine step's tools use
+(`docs/chair/2026-12-11/eighteenth/engine-step/tools/`), each answer with its tool:
+1. THE BREAD-GRAIN ASSUMPTION. Every place in `src/` that assumes the staple is grain made into bread: the food
+   sources and the land arithmetic; the farmland, mill and bakery chains and the houses that work them; the staple
+   imports and the projection and coherence readers that read "grain"; the famine and shortage words; the display
+   words; the goods table's grain, flour and bread. A table by file and kind: what reads it, and what a rice share
+   would change there. Count the sites; do not list a site twice.
+2. WHERE RICE FITS. The facts a birth holds that could choose the mix: terrain, its resources (`fertile_floodplain`,
+   `grain_fields` and the rest), water access, the culture profile and its blends. There is no climate field: say so,
+   and say what stands in for warm and wet. Over the 720: how many births would take any rice by the chair's reading,
+   how many would be mostly rice, and by which culture and land.
+3. THE SMALL PLACES WITHOUT FARMS. Over the 720: the thorps, hamlets and villages whose food could come wholly from
+   fish, herds or game by the land, and what each record says today: its food sources, grain fields, grain imports,
+   mill and bakery. How many would change, and in what.
+4. THE PROPOSAL, for the chair's ruling:
+   - the mix as a field of the town's food record, keyed to a closed list of two grains with room for a third later;
+   - what is stored, and how an old saved town reads;
+   - the units a builder would build, in order, each red first, with what each moves over the 720;
+   - which readers and tests each unit touches, and which walkers or golden rows it would move;
+   - what is NOT done: no Create choice now, no third grain now, no change to towns of a size above village under (A).
+
+WHAT YOU WRITE, on your branch only:
+- `docs/chair/2026-12-11/eighteenth/staple-measure/REPORT.md`: the four answers and the proposal, readable by a
+  person, each figure with the tool that gives it;
+- `docs/chair/2026-12-11/eighteenth/staple-measure/tools/`: the tools, each runnable again;
+- `docs/chair/2026-12-11/eighteenth/staple-measure/STATE.md`: your seating, your base, and your close.
+Push only from your repository's own checkout, where the hook runs (E-137 point 3), by the explicit refspec, never
+forced, never with --no-verify.
+
+WHEN YOU END YOUR TURN: at a STOP, at your close, or when the chair interrupts. A message of yours that asks the
+chair's word ends your turn once it is sent. A message of the chair reaches you only when a turn of yours ends.
+
+YOUR MESSAGES, each at most 300 words and one table: your first (your branch made at the named tip, the files read,
+one line that you hold your seating message); a STOP, sent at once; your close, `STAPLE MEASURE 1 READ <sha>`, with
+the four answers in one table and the proposal's units named. End each with one line, `context, by my estimate:
+<figure>`. YOUR LINE IS 300,000 BY YOUR OWN ESTIMATE OR 600,000 BY THE HARNESS'S COUNT AS THE CHAIR TELLS IT TO YOU,
+whichever comes first. If the line nears, close READ with what is answered and name what is not.
