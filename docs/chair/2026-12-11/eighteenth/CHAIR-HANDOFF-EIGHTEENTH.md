@@ -9726,3 +9726,110 @@ The pick-up file beside this one is kept current; this file is the record of rul
     LEDGER 11.
   - 6. THE QUEUE: LOOK PEOPLE 4 and the houses' next seat, once K7 is built on the look's lane; the veil's next
     builder at the third reader's close; then the site's backlog, every other place.
+- **E-137 THE GOODS INDEX PUSHED AND ITS FIGURES SIGNED; THE HOOK RULE; THE CREATE LANE'S ROW 2 ACCEPTED AND ITS
+  PICTURE SIGNED; TWO BUILDERS CLOSE AT THEIR LINES; ROW 7'S LABEL WORDED AT DISPLAY; THE VEIL'S NEXT BUILDER SEATED
+  BEFORE ITS READER'S CLOSE (written 20:57 UTC on 2026-12-12).**
+  - 1. PUSH 133 LANDED at about 20:33 UTC: the record's remote equal to its head at
+    `48046c230f04dd08ad3a2e9c0189c18fe724d527` (E-136 and `prompts/START-LOOK-LEDGER-11.txt`). The hook exited 0.
+  - 2. LOOK LEDGER 11 SEATED at 20:34 UTC on 2026-12-12, `session_01FE9mEuoAhHWDohkjYxS1rL`, on
+    `lane/dossier-look-f2-2026-12-05` at `b20bf89b05`, LOOK LEDGER 10 idle and its one uncommitted edit never to be
+    pushed.
+    - ITS BASE HELD (queued 20:42:01 UTC): the tip read by name, its checkout deepened and fast-forwarded from a
+      strict ancestor; the kit and the look 93 of 93; W3's arm 7 of 7; the reds as LOOK LEDGER 9's and 8's, and no
+      more.
+    - ITS STOP, ROW 7'S LABEL ALONE: the event registry's label "Impair institution" feeds two built edge bundles,
+      each held by a freshness guard, and a seat changes neither.
+    - RULED at 20:43 UTC, option (a):
+      - the registry and the two bundles stay byte for byte. The registry's label is the engine's and the AI's
+        vocabulary, so it is treated like a stored string (E-130 point 3 (c));
+      - ONE DISPLAY FUNCTION, keyed by the action's key, prints "Hamper institution". The manifest entry, the four
+        callers that print the label (the composer's stale notice, the batch cart, and two refusal messages) and the
+        fold's note and reason all print through it. Nothing compares on the old label's text;
+      - the arm: no composer surface prints the old words, red at its base, with a plant; and an assertion that the
+        registry and both bundles are unchanged from its base;
+      - its three lines beyond the count are ACCEPTED: the destroy warning "institutions are hampered" (E-130 point 3
+        (d)); the successor prompt "The institution stays hampered until filled."; and the veto line "weaken or
+        restore it instead", by the actions' own printed names.
+    - FOR THE OWNER'S MERGE CHECKLIST, OPTIONAL: the registry's label and the two edge bundles keep "Impair
+      institution". Changing them together, with the bundles rebuilt, is his hands at merge.
+    - The harness counted the seat at 194,534 at its turn's end, where its estimate said 90,000: it plans by the
+      harness's count.
+  - 3. ENGINE STEP 3:
+    - THE STOP AT THE INDEX (queued 20:36:09 UTC). The beekeeper string was pushed at `e97d697988`. The goods index
+      was committed and measured, and held back unpushed: the supply lane's test of near-names, case (c) of
+      `tests/joins/supplyGoods.test.js`, went red 1. Its set of held names counted each good's names and the compound
+      names only, so 42 near-variants that are now printed names resolve. PROPOSED: one line, the set counting each
+      good's printed name beside its names.
+    - RULED at 20:37 UTC: yes to the one line, NOT YOURS lifted for that line alone; the index pushed with it; its
+      figures to be signed on the pushed diff.
+    - THE CLOSE AT ITS LINE (queued 20:41:28 UTC), sent before that ruling reached it: `07ff014505`, STATE and inert
+      files only, the index left as an inert patch. A FAULT, SAID PLAINLY BY THE SEAT: it pushed from a scratch
+      worktree outside the repository, where the hook's relative path finds no folder, so THE PUSH HOOK DID NOT RUN on
+      that commit. No flag was used. It ran the hook's three gates by hand on that exact commit: ratchet 167, strict
+      1113, lint 0 errors, each exit 0.
+    - RULED at 20:43 UTC (the chair's message said 20:45 UTC in its head; the record gives the sending minute): the
+      beekeeper string at `e97d697988` ACCEPTED, the ruling text alone changed; `07ff014505` ACCEPTED as it stands,
+      docs alone, its gates run by hand.
+    - THE HOOK RULE, FOR EVERY SEAT FROM NOW: a push is made only from a tree where the repository's hook runs. A
+      worktree outside the repository either links the hooks folder or is never pushed from.
+    - THEN, on the ruling of 20:37 UTC, which reached it after its close (queued 20:49:58 and 20:50:15 UTC): `ENGINE
+      STEP 3 BUILT 127783f213`. The index `19d0bdfce0` is merged over the close by an ordinary merge, with case (c)'s
+      one line and STATE, pushed from the repository's own checkout: THE HOOK RAN (ratchet 167, strict 1113, lint 0
+      errors). The 42 near-variants are 28 distinct words, each a good's own printed name, checked by execution and
+      named in STATE. The 19 gate files and the new test are green; presumptionClasses 17 of 17; presumedThings green;
+      writerReach and observedShapeReaders red by exactly the signed set. The seat is idle with nothing unpushed, at
+      about 307,000 by the harness's count. NOT BUILT, to its successor: the firewood word, the remaining measure, the
+      luxury list, and 3b.
+    - THE INDEX'S FIGURES SIGNED at 20:57 UTC under the owner's deferral, by the three things:
+      - the ruled change: the index lifted at 20:05 UTC (E-135 point 4) and the one line at 20:37 UTC;
+      - the figures old beside new by the seat's tools: law 12 over the 720, plain imports 289 to 186 ("Paper" 93 and
+        "Herbs" 10 now resolving), its `wantRefused` 52 and the plain exports 71 unmoved; law 1, 5,778 to 5,685; law
+        10, 7,083 to 6,990 (paper's imports 239 to 149, herbs' 34 to 31); law 3, 3,211 to 3,214 (paper 4 to 7); 0 of
+        525 golden rows; no list and no house by state moved;
+      - the diff, read by the chair: the index takes each good's printed name before its names, the first written
+        still standing; the new test holds that every printed name resolves to its own good alone, by the index and by
+        the laws' reader, and catches each of the three kinds of collision on a hand-built table; case (c) adds the
+        printed names to its held set, and so checks their near-variants too.
+      - The deltas agree: laws 1 and 10 each fall by 93, the 90 of paper and the 3 of herbs; law 3's three are
+        paper's. They are ENGINE STEP 4's base figures.
+  - 4. SITE-PAGE CREATE U:
+    - ROW 2 BUILT (queued 20:44:47 UTC): (e3), Institutions on the sheet, at `2153bc3697`, and its picture pushed
+      alone at `4d571620de`. Its arm was red at its base (4 failed) and is green 27 of 27; four plants red, the file
+      restored equal; both request walks green, so no request and no census row moved; the gates 64 of 67, the three
+      base reds identical by md5; the colour budget unmoved; no phone page changed. Two catches before the commit: a
+      state word placed after the description reddened the search walk, which names a card's act by its printed text,
+      so the word stands on the name's line before the description; and the focus ring cut a word's last letter, so it
+      is drawn outside the row.
+    - RULED at 20:47 UTC (its head said 20:48 UTC): ROW 2 ACCEPTED, its source diff read; THE PICTURE SIGNED, looked
+      at by the chair and sent to the owner at 20:47 UTC with no question. For the owner: no word changed; the state
+      words show as written ("Forced") where a style set them in capitals; a long description now wraps whole.
+    - NAMED FOR THE SITE'S BACKLOG: Institutions' "Expand All" opens the categories only after a "Collapse All"; it
+      was there before the change. FOR THE JOINER'S LIST: `_CAT_COLORS` is read by nothing and stays only for prose
+      numerics' line pin, until that pin is taken again once, at the release's last close (E-115 point 3 (l)).
+    - CLOSED (queued 20:48:27 UTC): `SITE-PAGE CREATE U BUILT 8dbd0d7973`, rows 1 and 2 with row 2's picture; row 3
+      not started, by its estimate. It asked whether a successor takes rows 3 to 6, or its line is raised for row 3.
+    - RULED at 20:49 UTC (its head said 20:50 UTC): A SUCCESSOR TAKES ROWS 3 TO 6. The harness counted the seat at
+      329,121 at its close where its estimate said 218,000; row 3 whole would have ended too near its line of 450,000.
+  - 5. THE VEIL'S NEXT BUILDER IS SEATED BEFORE ITS THIRD READER'S CLOSE. The reader's hash run for C9 stood at 48 of
+    116 jobs at 20:51 UTC, so its close comes well after 21:05 UTC. Its last rows, C9's figures and C14, do not touch
+    the cures that come first, and the veil's cures are the longest work left before release. So SERVER-VEIL 21 sits
+    now, on the order ruled by message. A row the reader finds after the seating goes to the builder by message, under
+    its label, with the chair's ruling, and is recorded in the entry of the reader's close. NOTHING OF THE VEIL HAS
+    SHIPPED.
+  - 6. BRIEFED:
+    - (a) ENGINE STEP 4, `prompts/START-ENGINE-STEP-4.txt`: the firewood word, the remaining measure, the luxury list,
+      then 3b, in the order of 20:15 UTC (E-136 point 4); the index's figures stand signed as its base (point 3); the
+      hook rule; a message that asks the chair's word ends its turn; its line 300,000 by its own estimate or 600,000
+      by the harness's count. It sits on the lane at `127783f213`, ENGINE STEP 3 being idle with nothing unpushed.
+    - (b) SERVER-VEIL 21, `prompts/START-SERVER-VEIL-21.txt`, by pointer and by guarantee: the load-order fault first;
+      then each row in the order its seating message rules, by label only; the hook rule; then the proofs once, the
+      hash run from `ab0e8ee077` to its tip; its line 300,000 by its own estimate or 600,000 by the harness's count.
+      Its seating message carries the particulars, and no file does.
+    - (c) SITE-PAGE CREATE V, `prompts/START-SITE-PAGE-CREATE-V.txt`: rows 3 to 6 as SITE-PAGE CREATE U's file words
+      them (section (f) and its picture; the desk base retired; the pictures removed; the echo measured at the lane's
+      close); it plans by half again its own estimate; its line 250,000 by its own estimate or 450,000 by the
+      harness's count. It sits on the lane at `8dbd0d7973` at the next free place.
+  - 7. THE COUNT: two active at the two closes (LOOK LEDGER 11; SERVER-VEIL CHECK 3); four with ENGINE STEP 4 and
+    SERVER-VEIL 21. SITE-PAGE CREATE V sits when a place frees.
+  - 8. THE QUEUE: SITE-PAGE CREATE V at the next free place; LOOK PEOPLE 4 and the houses' next seat once K7 is built
+    on the look's lane; then the site's backlog, every other place.
