@@ -1,3 +1,47 @@
+# LOOK LEDGER 11 (the eighteenth chair; `git rev-parse HEAD` at seating: b20bf89b05505f532c6cb5e0a955d443d86be660; seated 2026-12-12, the first clock read 20:36 UTC; this section written from 20:44 UTC)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-11.txt` on the record (its first paragraph ends "written
+20:30 UTC on 2026-12-12)", checked; the record at 48046c230f); COMMON-EIGHTEENTH read whole; LOOK LEDGER 10 below read whole;
+START-LOOK-LEDGER-10 whole, START-LOOK-LEDGER-9 whole, START-LOOK-LEDGER-8's NOT YOURS, STATE and YOUR CONTEXT LINE; E-49 point 1
+(c), E-116 point 4 (b), E-130, E-131, E-134, E-136. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 20:36 to 20:44 UTC; the ledger guards below)
+The clone was shallow and stood on a4d91908b3: deepened, a strict ancestor of the tip (0 ahead) with a clean worktree; fetched by
+the explicit refspec, fast-forwarded --ff-only; HEAD equal to the expected tip letter for letter. `npm ci` exit 0. By name: the kit
+and look set (`organicOneForm`, `organicDevices`, `sectionFoldKit`, `negativeAssertionAnchor.walker`, `organicSamples`, `lookOrder`,
+`ledgerLinkForm`, `verbHintPlace`) and the arm `supplyDisruptedWord`: 100 of 100 (93 and 7). The signing tool at the base (its two
+tests run in a scratch worktree at the tip, the tool reading that log): "RED 277 rows; LIST 268 rows." NOT EQUAL, by design, the 56
+and 47 rows of `w3-signing-rows.txt` exactly. THE REDS AT THE BASE by name: as LOOK LEDGER 9's and LOOK LEDGER 8's STEP 1, named
+and not run here. No more reds found.
+
+## THE CHAIR'S RECORD OF SIGNINGS, OWED BY LOOK LEDGER 10'S CLOSE (E-136 point 2)
+- THE COLON SIGNED at 19:35 UTC (E-134 point 3): the pages of both mintings (`26eae630f3`, `d3ff7026f6`), the colon's moved pins and
+  the guards' PENDING lines, as LOOK LEDGER 9's UNIT CL and UNIT VIA name them.
+- W3'S CENSUS ROWS AND ITS NINE MOVED PINS SIGNED at 20:09 UTC (E-136 point 2), by the owner's word as ruled, the tool's rows old
+  beside new (`w3-signing-rows.txt` at `46e6a99cad`) and the diff. LOOK LEDGER 10's line asking for that signing is answered.
+- ROW 7 OF W3'S COUNT RULED at 19:35 UTC (E-134 point 4): the event composer's action reads "Hamper institution"; its descriptions
+  and gate lines say "hamper" and "hampered"; its key and anything stored keep their names.
+
+## THE SIGNING LIST (CONFIRMED, the commit is this section's own)
+`SIGNING-LIST-AFTER-THE-JOIN.md` takes W3's 47 new figures in place of the old (each row keeps its group; its sha column reads
+the record's sha -> the sha after W3) and W3's 9 new rows in a part of their own at the end, from the tool's own lines
+(`w3-signing-rows.txt`); its head names the signing (the chair, 20:09 UTC, `46e6a99cad`); its causes table gains W3's row (56
+cells: 47 changed, 9 new; ALL 267 cells, 21 groups). The new shas were read from the words hold's own code run in a scratch
+worktree (the test's `now` written to a scratch file; nothing stored taken again), and the script checked every figure against
+the tool's lines and every old sha against the stored record. THE TOOL AFTER: "RED 277 rows; LIST 277 rows." EQUAL. The two stored
+records are not taken again (E-115 point 3 (l)).
+
+## ROW 7: THE CHAIR'S RULING ON MY STOP (received 20:43 UTC by message; NOT YET BUILT at this commit)
+My STOP (20:42 UTC): `src/domain/events/registry.js` is an input of two committed edge bundles, each with a freshness guard, so the
+label cannot move there. RULED, OPTION (a): registry.js and both bundles stay byte for byte; the registry's label is treated like
+a stored string and the display words the printed line; ONE DISPLAY FUNCTION keyed by the action's key gives "Hamper institution",
+and the manifest entry, the four callers (the composer's stale notice, BatchCart, the refusal messages in `eventPipeline.js` and
+`batch.js`) and the fold's note and reason print through it; never compared on the old label's text. THE ARM: no composer
+surface prints the old words, red at the base, with a plant; one assertion that registry.js and both bundles are unchanged from
+the base. ACCEPTED, beyond the count: the destroy warning "institutions are hampered"; the successor prompt "The institution stays
+hampered until filled."; the veto line "weaken or restore it instead".
+FOR THE OWNER'S MERGE CHECKLIST: the registry's label and the two edge bundles (`aiCharterBundle`, `aiOutputSchemaBundle`) keep
+"Impair institution". Changing them together, with the bundles rebuilt under `supabase/`, is his hands at merge, and optional.
+
 # LOOK LEDGER 10 (the eighteenth chair; `git rev-parse HEAD` at seating: 3ebf6b02b6ecb9606167efce5b889e7a4e369092; seated 2026-12-12, the first clock read 19:09 UTC; this section written from 19:22 UTC; CLOSED `LOOK LEDGER 10 BUILT 46e6a99cad`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-10.txt` on the record (its first paragraph ends "written
 19:02 UTC on 2026-12-12)", checked; the record at fa7faadfb4); COMMON-EIGHTEENTH read whole; LOOK LEDGER 9 below read whole;

@@ -3,11 +3,16 @@
 The look's lane after its merge of the fourth join (3e31e78dc8, parents a4d91908b3 and cdd43784ba). Two stored records
 stand red on the merged tree, and this file lists every row of them that moved, BY NAME, OLD BESIDE NEW, grouped by
 cause, each cause named by the join's own commit and lane: the device counter (`tests/design/dossierDeviceCeilings.base.json`,
-10 lines on 7 rows) and the words hold (`tests/ui/dossierWordsHold.base.json`, 192 of 1,386 cells; 258 since the owner's word, its own part at the end). THE OWNER SIGNS IT AS
+10 lines on 7 rows) and the words hold (`tests/ui/dossierWordsHold.base.json`, 192 of 1,386 cells; 258 since the owner's word W2, 267 since his word W3, each word's own part at the end). THE OWNER SIGNS IT AS
 ONE THING. Until he does, both records stay red, no file of either is edited, and every later commit of the lane shows that
 the red set equals this list: `node docs/chair/2026-12-04/fifteenth/dossier-look/signing-red-set.mjs` (beside this file)
 prints today's red set in this file's order and ends EQUAL or NOT EQUAL. A row's first cell is the test's own line, as the
 test prints it (a counter line without its long parenthesis); the tool reads those cells.
+
+SIGNED IN PART: W3'S 56 CELLS (the owner's word W3, `46e6a99cad`, LOOK LEDGER 10), by the chair under the owner's deferral at
+20:09 UTC on 2026-12-12 (E-136 point 2; E-49 point 1 (c)): the owner's word of 18:46 UTC as ruled (E-130 point 3), the signing
+tool's rows old beside new (`w3-signing-rows.txt` beside this file, at `46e6a99cad`) and the diff, read by the chair. Taken into this
+list by LOOK LEDGER 11 in a commit of its own; the two stored records are not taken again (E-115 point 3 (l)).
 
 HOW EACH CAUSE WAS NAMED (CONFIRMED, 2026-12-11): both records' own test code, copied into scratch outside the repository,
 run on the lane's tip a4d91908b3 and on the merged tree, dumping every counted element (the counter) and every cell's printed
@@ -28,7 +33,8 @@ it by ancestry. UNNAMED: none.
 | GUARD-LINE (826fa9e51) | 0 | 6 |
 | a closed feature, the Realm's door (fc2cd77b8; merge b8c272c0b) | 2 | 18 |
 | the owner's word (W2, e7bfded5b6; LOOK LEDGER 7) | 0 | 124 (58 changed, 66 new) |
-| ALL (a cell with two causes counts under each) | 10 | 258 cells, 20 groups |
+| the owner's word (W3, 46e6a99cad; LOOK LEDGER 10) | 0 | 56 (47 changed, 9 new) |
+| ALL (a cell with two causes counts under each) | 10 | 267 cells, 21 groups |
 
 ## THE DEVICE COUNTER, 10 LINES (old -> new in the line itself: boxes, stripes, stripe colours, pills, bars, sizes)
 
@@ -72,11 +78,11 @@ their drawers on the players' page (drawer cards 59 -> 53; flat cards 60 -> 60).
 
 | Line (the test's own) | sha old -> new |
 |---|---|
-| `look-words-thorp-0 economics.players stamped at rest words 254 -> 259 opened 1 -> 1` | d29ebc3fad0fa26e -> a80aeb27d10ecfad |
+| `look-words-thorp-0 economics.players stamped at rest words 254 -> 260 opened 1 -> 1` | d29ebc3fad0fa26e -> 8c6e53e3f31c9cf5 |
 | `look-words-thorp-0 power.players stamped at rest words 520 -> 525 opened 10 -> 10` | 970e428c18146b3c -> b05e0081affd9e21 |
-| `look-words-thorp-0 economics.players unstamped at rest words 167 -> 172 opened 1 -> 1` | bc7b705dc90b7bf2 -> 0359558adc5ec2a9 |
+| `look-words-thorp-0 economics.players unstamped at rest words 167 -> 173 opened 1 -> 1` | bc7b705dc90b7bf2 -> 28c0949ebef5a4c6 |
 | `look-words-thorp-0 power.players unstamped at rest words 419 -> 424 opened 10 -> 10` | 76ef20921b517dd0 -> 8e62187f6fcb1732 |
-| `look-words-thorp-0 economics.gallery, unmarked words 167 -> 172 opened 1 -> 1` | bc7b705dc90b7bf2 -> 0359558adc5ec2a9 |
+| `look-words-thorp-0 economics.gallery, unmarked words 167 -> 173 opened 1 -> 1` | bc7b705dc90b7bf2 -> 28c0949ebef5a4c6 |
 | `look-words-thorp-0 power.gallery, unmarked words 419 -> 424 opened 10 -> 10` | 76ef20921b517dd0 -> 8e62187f6fcb1732 |
 | `look-words-thorp-1 power.players stamped at rest words 500 -> 505 opened 10 -> 10` | 4cf40477c9d73379 -> 18811a32f0d6cf01 |
 | `look-words-thorp-1 power.players unstamped at rest words 397 -> 402 opened 10 -> 10` | 129d17e6ca71273a -> d62a8125a2f0b890 |
@@ -194,10 +200,10 @@ their drawers on the players' page (drawer cards 59 -> 53; flat cards 60 -> 60).
 | `look-words-village-2 institutions.players stamped at rest words 321 -> 318 opened 1 -> 1` | 92ea3e8c38565b57 -> a0b83db310b47bb5 |
 | `look-words-village-2 institutions.players unstamped at rest words 321 -> 318 opened 1 -> 1` | 92ea3e8c38565b57 -> a0b83db310b47bb5 |
 | `look-words-village-2 institutions.gallery, unmarked words 321 -> 318 opened 1 -> 1` | 92ea3e8c38565b57 -> a0b83db310b47bb5 |
-| `look-words-metropolis-0 institutions.owner words 2125 -> 2114 opened 1 -> 1` | 01df4997697cf182 -> e3fe8d5c90ef3c7f |
-| `look-words-metropolis-0 institutions.players stamped at rest words 2055 -> 2030 opened 1 -> 1` | e6b4b1b601c42e9b -> 2f374d34043c1ae6 |
-| `look-words-metropolis-0 institutions.players unstamped at rest words 2055 -> 2030 opened 1 -> 1` | e6b4b1b601c42e9b -> 2f374d34043c1ae6 |
-| `look-words-metropolis-0 institutions.gallery, unmarked words 2083 -> 2058 opened 1 -> 1` | b0d7eed6bbe15e3f -> c93a7bc208a26578 |
+| `look-words-metropolis-0 institutions.owner words 2125 -> 2136 opened 1 -> 1` | 01df4997697cf182 -> b315563715565aa7 |
+| `look-words-metropolis-0 institutions.players stamped at rest words 2055 -> 2052 opened 1 -> 1` | e6b4b1b601c42e9b -> 7bff3258ec01fc11 |
+| `look-words-metropolis-0 institutions.players unstamped at rest words 2055 -> 2052 opened 1 -> 1` | e6b4b1b601c42e9b -> 7bff3258ec01fc11 |
+| `look-words-metropolis-0 institutions.gallery, unmarked words 2083 -> 2080 opened 1 -> 1` | b0d7eed6bbe15e3f -> 92af6e9cc3906bf3 |
 
 ### CL-3 + DESC-EYE (0 cells)
 
@@ -313,24 +319,24 @@ their drawers on the players' page (drawer cards 59 -> 53; flat cards 60 -> 60).
 | `look-words-village-0 economics.players stamped at rest words 402 -> 417 opened 2 -> 2` | 8a06d2f65ab4ced7 -> 4c0fdfd3f8bd3c0e |
 | `look-words-village-0 economics.players unstamped at rest words 301 -> 316 opened 2 -> 2` | 7a5633e2e15a1854 -> 42d09283ec98adf6 |
 | `look-words-village-0 economics.gallery, unmarked words 301 -> 316 opened 2 -> 2` | 7a5633e2e15a1854 -> 42d09283ec98adf6 |
-| `look-words-town-0 economics.players stamped at rest words 543 -> 555 opened 1 -> 1` | facec6dc35fbf8f3 -> ec2a3a0a78f99890 |
-| `look-words-town-0 economics.players unstamped at rest words 408 -> 420 opened 1 -> 1` | dafaa0d72c6175ee -> b2d9cf3b83590485 |
-| `look-words-town-0 economics.gallery, unmarked words 423 -> 435 opened 1 -> 1` | 6c93fc446659c505 -> fd284f32c1b45957 |
-| `look-words-town-1 economics.players stamped at rest words 457 -> 464 opened 1 -> 1` | 8dbe014bec158d9e -> 910c0c638b12f888 |
-| `look-words-town-1 economics.players unstamped at rest words 344 -> 351 opened 1 -> 1` | c309dac9a082cf3c -> cda3ad8abf15f650 |
-| `look-words-town-1 economics.gallery, unmarked words 361 -> 368 opened 1 -> 1` | 20e88b89df68efb2 -> 9dec392cbd7aa42d |
+| `look-words-town-0 economics.players stamped at rest words 543 -> 556 opened 1 -> 1` | facec6dc35fbf8f3 -> 2472eba18e9624c6 |
+| `look-words-town-0 economics.players unstamped at rest words 408 -> 421 opened 1 -> 1` | dafaa0d72c6175ee -> 6adb57169cda6016 |
+| `look-words-town-0 economics.gallery, unmarked words 423 -> 436 opened 1 -> 1` | 6c93fc446659c505 -> 9c45b217d0f4bb3c |
+| `look-words-town-1 economics.players stamped at rest words 457 -> 470 opened 1 -> 1` | 8dbe014bec158d9e -> 87dcf70d02d09da9 |
+| `look-words-town-1 economics.players unstamped at rest words 344 -> 357 opened 1 -> 1` | c309dac9a082cf3c -> d914f9a9888ed1ec |
+| `look-words-town-1 economics.gallery, unmarked words 361 -> 374 opened 1 -> 1` | 20e88b89df68efb2 -> 762e40071846e729 |
 | `look-words-town-2 economics.players stamped at rest words 432 -> 443 opened 2 -> 2` | e6315c97ae3997ab -> edba4aa5142899a5 |
 | `look-words-town-2 economics.players unstamped at rest words 328 -> 339 opened 2 -> 2` | 3f7d1b5ddbabfb96 -> 8c9d507f8bed9d5e |
 | `look-words-town-2 economics.gallery, unmarked words 328 -> 339 opened 2 -> 2` | 3f7d1b5ddbabfb96 -> 8c9d507f8bed9d5e |
-| `look-words-city-0 economics.players stamped at rest words 1117 -> 1142 opened 1 -> 1` | 2e6829d6f7fd342b -> b1ce45294e39388b |
-| `look-words-city-0 economics.players unstamped at rest words 944 -> 969 opened 1 -> 1` | f3a41c559d9b9b20 -> f98dc52641d193a2 |
-| `look-words-city-0 economics.gallery, unmarked words 967 -> 992 opened 1 -> 1` | 4cef87cd4245b662 -> d389fd9e091e81c9 |
-| `look-words-city-2 economics.players stamped at rest words 936 -> 959 opened 1 -> 1` | e836971925da43f0 -> 3c46b1f47ede13c1 |
-| `look-words-city-2 economics.players unstamped at rest words 802 -> 825 opened 1 -> 1` | 5cb2b36ee8430977 -> 5eb1e1b72d0e7cb0 |
-| `look-words-city-2 economics.gallery, unmarked words 813 -> 836 opened 1 -> 1` | 3fe2d71dcc82fddb -> da7668ab2c40d8d1 |
-| `look-words-metropolis-1 economics.players stamped at rest words 1201 -> 1240 opened 1 -> 1` | 2eecc72120d9931a -> 9d645e7d8e189347 |
-| `look-words-metropolis-1 economics.players unstamped at rest words 999 -> 1038 opened 1 -> 1` | a202a0df6f0152a5 -> e7ad9d3f0b0ed45c |
-| `look-words-metropolis-1 economics.gallery, unmarked words 1017 -> 1056 opened 1 -> 1` | ec1d31157769e2c2 -> 29f6a52a8b7478ff |
+| `look-words-city-0 economics.players stamped at rest words 1117 -> 1145 opened 1 -> 1` | 2e6829d6f7fd342b -> 95b635dbbf01b56f |
+| `look-words-city-0 economics.players unstamped at rest words 944 -> 972 opened 1 -> 1` | f3a41c559d9b9b20 -> 6a58df212101a0ab |
+| `look-words-city-0 economics.gallery, unmarked words 967 -> 995 opened 1 -> 1` | 4cef87cd4245b662 -> d9a848d764b524d0 |
+| `look-words-city-2 economics.players stamped at rest words 936 -> 962 opened 1 -> 1` | e836971925da43f0 -> adf6f05c2a208ade |
+| `look-words-city-2 economics.players unstamped at rest words 802 -> 828 opened 1 -> 1` | 5cb2b36ee8430977 -> 5235eea1ad421cd1 |
+| `look-words-city-2 economics.gallery, unmarked words 813 -> 839 opened 1 -> 1` | 3fe2d71dcc82fddb -> 9429453662395498 |
+| `look-words-metropolis-1 economics.players stamped at rest words 1201 -> 1241 opened 1 -> 1` | 2eecc72120d9931a -> 6ac5cefed7012204 |
+| `look-words-metropolis-1 economics.players unstamped at rest words 999 -> 1039 opened 1 -> 1` | a202a0df6f0152a5 -> 3aa35a94e25e2084 |
+| `look-words-metropolis-1 economics.gallery, unmarked words 1017 -> 1057 opened 1 -> 1` | ec1d31157769e2c2 -> dceb411baaf75869 |
 
 ### CL-2 + FIGURES-SHARES + FIGURES-SHARES (the stamp's prose) + FIGURES-WORDS + THE OWNER'S WORD (1 cells)
 
@@ -342,7 +348,7 @@ their drawers on the players' page (drawer cards 59 -> 53; flat cards 60 -> 60).
 
 | Line (the test's own) | sha old -> new |
 |---|---|
-| `look-words-metropolis-0 economics.players stamped at rest words 1120 -> 1138 opened 1 -> 1` | 4c4bd659c4966faa -> 32386bf83d027a91 |
+| `look-words-metropolis-0 economics.players stamped at rest words 1120 -> 1155 opened 1 -> 1` | 4c4bd659c4966faa -> ca167e766f04c5cf |
 
 ### CL-2 + FIGURES-SHARES + FIGURES-WORDS + THE OWNER'S WORD (1 cells)
 
@@ -353,7 +359,7 @@ their drawers on the players' page (drawer cards 59 -> 53; flat cards 60 -> 60).
 
 | Line (the test's own) | sha old -> new |
 |---|---|
-| `look-words-metropolis-0 economics.players unstamped at rest words 935 -> 944 opened 1 -> 1` | 7e8fe194433af64d -> dc51ea464a0307d3 |
+| `look-words-metropolis-0 economics.players unstamped at rest words 935 -> 961 opened 1 -> 1` | 7e8fe194433af64d -> 9353bcf270c87a77 |
 
 ### CL-2 + FIGURES-WORDS + THE OWNER'S WORD (7 cells)
 
@@ -363,13 +369,13 @@ their drawers on the players' page (drawer cards 59 -> 53; flat cards 60 -> 60).
 
 | Line (the test's own) | sha old -> new |
 |---|---|
-| `look-words-city-1 economics.players stamped at rest words 965 -> 987 opened 1 -> 1` | e7010afdc1138823 -> b738424437f9ba40 |
-| `look-words-city-1 economics.players unstamped at rest words 826 -> 848 opened 1 -> 1` | e3686aa355d743f8 -> a207c2df12cf6344 |
-| `look-words-city-1 economics.gallery, unmarked words 837 -> 859 opened 1 -> 1` | 58a8c86328ad86ae -> f18c91c0e14c54bc |
-| `look-words-metropolis-0 economics.gallery, unmarked words 1044 -> 1053 opened 1 -> 1` | ff5be5f6b7089263 -> a25ca86567630613 |
-| `look-words-metropolis-2 economics.players stamped at rest words 1070 -> 1089 opened 1 -> 1` | b0cfc1f0b4399bb9 -> 836d43c99d709d6d |
-| `look-words-metropolis-2 economics.players unstamped at rest words 885 -> 904 opened 1 -> 1` | be4b9cba7196d639 -> 4e93d7f7f33d72c0 |
-| `look-words-metropolis-2 economics.gallery, unmarked words 923 -> 942 opened 1 -> 1` | 5bd2564fdf6f3ff0 -> 0b9ed3dbbeba9f64 |
+| `look-words-city-1 economics.players stamped at rest words 965 -> 992 opened 1 -> 1` | e7010afdc1138823 -> edab76dfc86903f0 |
+| `look-words-city-1 economics.players unstamped at rest words 826 -> 853 opened 1 -> 1` | e3686aa355d743f8 -> 67a93efccf8ed76a |
+| `look-words-city-1 economics.gallery, unmarked words 837 -> 864 opened 1 -> 1` | 58a8c86328ad86ae -> eb6fde2a71f0e6ed |
+| `look-words-metropolis-0 economics.gallery, unmarked words 1044 -> 1070 opened 1 -> 1` | ff5be5f6b7089263 -> eae0ee8c3273be23 |
+| `look-words-metropolis-2 economics.players stamped at rest words 1070 -> 1091 opened 1 -> 1` | b0cfc1f0b4399bb9 -> a84059c423e4aae7 |
+| `look-words-metropolis-2 economics.players unstamped at rest words 885 -> 906 opened 1 -> 1` | be4b9cba7196d639 -> 223a1286b4912452 |
+| `look-words-metropolis-2 economics.gallery, unmarked words 923 -> 944 opened 1 -> 1` | 5bd2564fdf6f3ff0 -> dc418b3c57781ebf |
 
 ### CL-2 + THE OWNER'S WORD (3 cells)
 
@@ -378,9 +384,9 @@ their drawers on the players' page (drawer cards 59 -> 53; flat cards 60 -> 60).
 
 | Line (the test's own) | sha old -> new |
 |---|---|
-| `look-words-city-1 economics.owner words 976 -> 989 opened 1 -> 1` | 84ca7cf050225d17 -> ce80795fed464ee0 |
-| `look-words-metropolis-0 economics.owner words 1252 -> 1254 opened 1 -> 1` | e59147d5f3fb7076 -> 12c91781e5667a12 |
-| `look-words-metropolis-2 economics.owner words 1108 -> 1120 opened 1 -> 1` | 7da461cceb4f4240 -> 60f963deda7198f1 |
+| `look-words-city-1 economics.owner words 976 -> 994 opened 1 -> 1` | 84ca7cf050225d17 -> 9b7cbee9928ef542 |
+| `look-words-metropolis-0 economics.owner words 1252 -> 1271 opened 1 -> 1` | e59147d5f3fb7076 -> 276001175f7d0d91 |
+| `look-words-metropolis-2 economics.owner words 1108 -> 1122 opened 1 -> 1` | 7da461cceb4f4240 -> c49f83a1d4f2c8ef |
 
 ### CL-3 + THE OWNER'S WORD (10 cells)
 
@@ -434,13 +440,13 @@ their drawers on the players' page (drawer cards 59 -> 53; flat cards 60 -> 60).
 | `look-words-hamlet-2 services.gallery, unmarked words 669 -> 671 opened 13 -> 13` | 8d35df69bfaf10ba -> 045cf382d0068561 |
 | `look-words-village-0 economics.owner words 402 -> 412 opened 2 -> 2` | 8a06d2f65ab4ced7 -> bfc67e4ee385c1de |
 | `look-words-town-0 services.owner words 2664 -> 2673 opened 56 -> 56` | 6ccbb9fc61d81110 -> 9c6ac985b4da8b3c |
-| `look-words-town-0 economics.owner words 558 -> 561 opened 1 -> 1` | fc79ccd9aa4fd28f -> e266b76e7f2a2346 |
+| `look-words-town-0 economics.owner words 558 -> 562 opened 1 -> 1` | fc79ccd9aa4fd28f -> eac7984144a84d92 |
 | `look-words-town-0 services.players stamped at rest words 2556 -> 2565 opened 54 -> 54` | 033f9fc530920115 -> 4625808486749ecb |
 | `look-words-town-0 services.players unstamped at rest words 2533 -> 2542 opened 54 -> 54` | abf01a0e27e443f0 -> 1e6a3122cd9a6263 |
 | `look-words-town-0 services.gallery, unmarked words 2641 -> 2650 opened 56 -> 56` | 4ccf1ee130f76cf7 -> 9c19b27964c94463 |
 | `look-words-town-1 institutions.owner words 559 -> 566 opened 1 -> 1` | b52eb2dc00eb1752 -> 2c96faf28a4a5bd8 |
 | `look-words-town-1 services.owner words 2032 -> 2041 opened 43 -> 43` | 0bb167f818ddd125 -> c469cb022f0f829a |
-| `look-words-town-1 economics.owner words 474 -> 476 opened 1 -> 1` | 267d95b82ce84552 -> 2737c6cd592de849 |
+| `look-words-town-1 economics.owner words 474 -> 482 opened 1 -> 1` | 267d95b82ce84552 -> 36769d83fe0f74d7 |
 | `look-words-town-1 institutions.players stamped at rest words 472 -> 479 opened 1 -> 1` | 79629a6db7cb66af -> f332f652b694ca56 |
 | `look-words-town-1 services.players stamped at rest words 1917 -> 1926 opened 41 -> 41` | 2b0d7a49f8645eed -> ef28ef9c6db1866b |
 | `look-words-town-1 institutions.players unstamped at rest words 472 -> 479 opened 1 -> 1` | 79629a6db7cb66af -> f332f652b694ca56 |
@@ -458,7 +464,7 @@ their drawers on the players' page (drawer cards 59 -> 53; flat cards 60 -> 60).
 | `look-words-town-2 services.gallery, unmarked words 1801 -> 1810 opened 39 -> 39` | b1e2eda0456c93d7 -> a113c835f072eee7 |
 | `look-words-city-0 institutions.owner words 1982 -> 1998 opened 1 -> 1` | cace7d0a5cd2976e -> 6c8f72168d7e3b85 |
 | `look-words-city-0 services.owner words 7174 -> 7200 opened 149 -> 149` | f973f770b49193a6 -> 73d5cfe01aacb1b0 |
-| `look-words-city-0 economics.owner words 1140 -> 1154 opened 1 -> 1` | 300dee095d4e7932 -> ad54ee819667c3ba |
+| `look-words-city-0 economics.owner words 1140 -> 1157 opened 1 -> 1` | 300dee095d4e7932 -> cacb47f485df912b |
 | `look-words-city-0 institutions.players stamped at rest words 1840 -> 1856 opened 1 -> 1` | b901b2cbde2868fb -> 771efcfcae38e931 |
 | `look-words-city-0 services.players stamped at rest words 6800 -> 6826 opened 143 -> 143` | 3681de5f35809ae1 -> 2513065853795ddb |
 | `look-words-city-0 institutions.players unstamped at rest words 1840 -> 1856 opened 1 -> 1` | b901b2cbde2868fb -> 771efcfcae38e931 |
@@ -470,20 +476,86 @@ their drawers on the players' page (drawer cards 59 -> 53; flat cards 60 -> 60).
 | `look-words-city-1 services.players unstamped at rest words 5616 -> 5651 opened 121 -> 121` | ae0091d5cc843aad -> 2c4ef313887c61ea |
 | `look-words-city-1 services.gallery, unmarked words 5952 -> 5987 opened 128 -> 128` | 6d9a037359ee3159 -> a39da72c3f7dab33 |
 | `look-words-city-2 services.owner words 5438 -> 5447 opened 114 -> 114` | 2f2533a51e71410e -> 2246f0c8d99b36da |
-| `look-words-city-2 economics.owner words 947 -> 951 opened 1 -> 1` | 4138ff0d65e27ee5 -> e86737429b16bee3 |
+| `look-words-city-2 economics.owner words 947 -> 954 opened 1 -> 1` | 4138ff0d65e27ee5 -> 05d6e9b5d566ef65 |
 | `look-words-city-2 services.players stamped at rest words 5110 -> 5119 opened 108 -> 108` | 1bbc34c43e647918 -> e32ba51e16772b42 |
 | `look-words-city-2 services.players unstamped at rest words 5110 -> 5119 opened 108 -> 108` | 1bbc34c43e647918 -> e32ba51e16772b42 |
 | `look-words-city-2 services.gallery, unmarked words 5438 -> 5447 opened 114 -> 114` | 2f2533a51e71410e -> 2246f0c8d99b36da |
-| `look-words-metropolis-1 institutions.owner words 2140 -> 2149 opened 1 -> 1` | 7c3ffe219cf038c3 -> 4c04aa7c81711b4d |
-| `look-words-metropolis-1 services.owner words 8340 -> 8360 opened 178 -> 178` | 11492e2c26ccfc81 -> f0c4df2f6e5e2f6a |
-| `look-words-metropolis-1 economics.owner words 1219 -> 1235 opened 1 -> 1` | abdbf0a7e7be2601 -> d1c4d0729311a1ab |
-| `look-words-metropolis-1 institutions.players stamped at rest words 1984 -> 1993 opened 1 -> 1` | a052d2a3efe7409a -> d60ec186b4294690 |
-| `look-words-metropolis-1 services.players stamped at rest words 7856 -> 7876 opened 169 -> 169` | d6856b31214a45fc -> 573bc4532a406267 |
-| `look-words-metropolis-1 institutions.players unstamped at rest words 1984 -> 1993 opened 1 -> 1` | a052d2a3efe7409a -> d60ec186b4294690 |
-| `look-words-metropolis-1 services.players unstamped at rest words 7856 -> 7876 opened 169 -> 169` | d6856b31214a45fc -> 573bc4532a406267 |
-| `look-words-metropolis-1 institutions.gallery, unmarked words 2082 -> 2091 opened 1 -> 1` | ec70b5d5fd556b90 -> 2b59319dd7899128 |
-| `look-words-metropolis-1 services.gallery, unmarked words 8340 -> 8360 opened 178 -> 178` | 11492e2c26ccfc81 -> f0c4df2f6e5e2f6a |
+| `look-words-metropolis-1 institutions.owner words 2140 -> 2150 opened 1 -> 1` | 7c3ffe219cf038c3 -> 014e52efe4872934 |
+| `look-words-metropolis-1 services.owner words 8340 -> 8362 opened 178 -> 178` | 11492e2c26ccfc81 -> 8117f0035a8085f2 |
+| `look-words-metropolis-1 economics.owner words 1219 -> 1236 opened 1 -> 1` | abdbf0a7e7be2601 -> 7c6feedb00e9bcf1 |
+| `look-words-metropolis-1 institutions.players stamped at rest words 1984 -> 1994 opened 1 -> 1` | a052d2a3efe7409a -> 32489fd16a0b3d07 |
+| `look-words-metropolis-1 services.players stamped at rest words 7856 -> 7878 opened 169 -> 169` | d6856b31214a45fc -> e78df9e06827c3c2 |
+| `look-words-metropolis-1 institutions.players unstamped at rest words 1984 -> 1994 opened 1 -> 1` | a052d2a3efe7409a -> 32489fd16a0b3d07 |
+| `look-words-metropolis-1 services.players unstamped at rest words 7856 -> 7878 opened 169 -> 169` | d6856b31214a45fc -> e78df9e06827c3c2 |
+| `look-words-metropolis-1 institutions.gallery, unmarked words 2082 -> 2092 opened 1 -> 1` | ec70b5d5fd556b90 -> a688e74022ebc009 |
+| `look-words-metropolis-1 services.gallery, unmarked words 8340 -> 8362 opened 178 -> 178` | 11492e2c26ccfc81 -> 8117f0035a8085f2 |
 | `look-words-metropolis-2 services.owner words 7597 -> 7644 opened 163 -> 163` | d46d22ebb33f740a -> 92c4a67d19ad5390 |
 | `look-words-metropolis-2 services.players stamped at rest words 7314 -> 7361 opened 157 -> 157` | 12d48e43ea2d76a8 -> 0ca8c997227231ca |
 | `look-words-metropolis-2 services.players unstamped at rest words 7314 -> 7361 opened 157 -> 157` | 12d48e43ea2d76a8 -> 0ca8c997227231ca |
 | `look-words-metropolis-2 services.gallery, unmarked words 7597 -> 7644 opened 163 -> 163` | d46d22ebb33f740a -> 92c4a67d19ad5390 |
+
+## THE OWNER'S WORD (W3, 46e6a99cad), 56 CELLS: 47 cells of the groups above that now read W3's figure in place, each keeping its group and gaining this cause, and 9 cells red by the word alone
+- THE OWNER'S WORD W3: 46e6a99cad (LOOK LEDGER 10, unit W3, on this lane): the supply state prints "Supply disrupted" where it printed "Impaired", a count "N disrupted", "Feeder disrupted", the Outlook's siege line "The siege has disrupted supply to N institutions: ..."; a house's own status and the airships' run print "hampered" (the owner's word of 2026-12-12 18:46 UTC, E-130 point 3, E-131 point 3 (b)); every moved figure is the count of the words the change adds (one per "Supply disrupted", two per siege line), the same across a tab's four views, and "opened" moves nowhere. SIGNED by the chair at 20:09 UTC (E-136 point 2).
+
+THE 47 CELLS THAT TOOK W3'S FIGURE IN PLACE (each row above now reads the line after the arrow here; its print sha before W3 -> after):
+- look-words-thorp-0 economics.players stamped at rest: words 259 -> 260 (a80aeb27d10ecfad -> 8c6e53e3f31c9cf5)
+- look-words-thorp-0 economics.players unstamped at rest: words 172 -> 173 (0359558adc5ec2a9 -> 28c0949ebef5a4c6)
+- look-words-thorp-0 economics.gallery, unmarked: words 172 -> 173 (0359558adc5ec2a9 -> 28c0949ebef5a4c6)
+- look-words-metropolis-0 institutions.owner: words 2114 -> 2136 (e3fe8d5c90ef3c7f -> b315563715565aa7)
+- look-words-metropolis-0 institutions.players stamped at rest: words 2030 -> 2052 (2f374d34043c1ae6 -> 7bff3258ec01fc11)
+- look-words-metropolis-0 institutions.players unstamped at rest: words 2030 -> 2052 (2f374d34043c1ae6 -> 7bff3258ec01fc11)
+- look-words-metropolis-0 institutions.gallery, unmarked: words 2058 -> 2080 (c93a7bc208a26578 -> 92af6e9cc3906bf3)
+- look-words-town-0 economics.players stamped at rest: words 555 -> 556 (ec2a3a0a78f99890 -> 2472eba18e9624c6)
+- look-words-town-0 economics.players unstamped at rest: words 420 -> 421 (b2d9cf3b83590485 -> 6adb57169cda6016)
+- look-words-town-0 economics.gallery, unmarked: words 435 -> 436 (fd284f32c1b45957 -> 9c45b217d0f4bb3c)
+- look-words-town-1 economics.players stamped at rest: words 464 -> 470 (910c0c638b12f888 -> 87dcf70d02d09da9)
+- look-words-town-1 economics.players unstamped at rest: words 351 -> 357 (cda3ad8abf15f650 -> d914f9a9888ed1ec)
+- look-words-town-1 economics.gallery, unmarked: words 368 -> 374 (9dec392cbd7aa42d -> 762e40071846e729)
+- look-words-city-0 economics.players stamped at rest: words 1142 -> 1145 (b1ce45294e39388b -> 95b635dbbf01b56f)
+- look-words-city-0 economics.players unstamped at rest: words 969 -> 972 (f98dc52641d193a2 -> 6a58df212101a0ab)
+- look-words-city-0 economics.gallery, unmarked: words 992 -> 995 (d389fd9e091e81c9 -> d9a848d764b524d0)
+- look-words-city-2 economics.players stamped at rest: words 959 -> 962 (3c46b1f47ede13c1 -> adf6f05c2a208ade)
+- look-words-city-2 economics.players unstamped at rest: words 825 -> 828 (5eb1e1b72d0e7cb0 -> 5235eea1ad421cd1)
+- look-words-city-2 economics.gallery, unmarked: words 836 -> 839 (da7668ab2c40d8d1 -> 9429453662395498)
+- look-words-metropolis-1 economics.players stamped at rest: words 1240 -> 1241 (9d645e7d8e189347 -> 6ac5cefed7012204)
+- look-words-metropolis-1 economics.players unstamped at rest: words 1038 -> 1039 (e7ad9d3f0b0ed45c -> 3aa35a94e25e2084)
+- look-words-metropolis-1 economics.gallery, unmarked: words 1056 -> 1057 (29f6a52a8b7478ff -> dceb411baaf75869)
+- look-words-metropolis-0 economics.players stamped at rest: words 1138 -> 1155 (32386bf83d027a91 -> ca167e766f04c5cf)
+- look-words-metropolis-0 economics.players unstamped at rest: words 944 -> 961 (dc51ea464a0307d3 -> 9353bcf270c87a77)
+- look-words-city-1 economics.players stamped at rest: words 987 -> 992 (b738424437f9ba40 -> edab76dfc86903f0)
+- look-words-city-1 economics.players unstamped at rest: words 848 -> 853 (a207c2df12cf6344 -> 67a93efccf8ed76a)
+- look-words-city-1 economics.gallery, unmarked: words 859 -> 864 (f18c91c0e14c54bc -> eb6fde2a71f0e6ed)
+- look-words-metropolis-0 economics.gallery, unmarked: words 1053 -> 1070 (a25ca86567630613 -> eae0ee8c3273be23)
+- look-words-metropolis-2 economics.players stamped at rest: words 1089 -> 1091 (836d43c99d709d6d -> a84059c423e4aae7)
+- look-words-metropolis-2 economics.players unstamped at rest: words 904 -> 906 (4e93d7f7f33d72c0 -> 223a1286b4912452)
+- look-words-metropolis-2 economics.gallery, unmarked: words 942 -> 944 (0b9ed3dbbeba9f64 -> dc418b3c57781ebf)
+- look-words-city-1 economics.owner: words 989 -> 994 (ce80795fed464ee0 -> 9b7cbee9928ef542)
+- look-words-metropolis-0 economics.owner: words 1254 -> 1271 (12c91781e5667a12 -> 276001175f7d0d91)
+- look-words-metropolis-2 economics.owner: words 1120 -> 1122 (60f963deda7198f1 -> c49f83a1d4f2c8ef)
+- look-words-town-0 economics.owner: words 561 -> 562 (e266b76e7f2a2346 -> eac7984144a84d92)
+- look-words-town-1 economics.owner: words 476 -> 482 (2737c6cd592de849 -> 36769d83fe0f74d7)
+- look-words-city-0 economics.owner: words 1154 -> 1157 (ad54ee819667c3ba -> cacb47f485df912b)
+- look-words-city-2 economics.owner: words 951 -> 954 (e86737429b16bee3 -> 05d6e9b5d566ef65)
+- look-words-metropolis-1 institutions.owner: words 2149 -> 2150 (4c04aa7c81711b4d -> 014e52efe4872934)
+- look-words-metropolis-1 services.owner: words 8360 -> 8362 (f0c4df2f6e5e2f6a -> 8117f0035a8085f2)
+- look-words-metropolis-1 economics.owner: words 1235 -> 1236 (d1c4d0729311a1ab -> 7c6feedb00e9bcf1)
+- look-words-metropolis-1 institutions.players stamped at rest: words 1993 -> 1994 (d60ec186b4294690 -> 32489fd16a0b3d07)
+- look-words-metropolis-1 services.players stamped at rest: words 7876 -> 7878 (573bc4532a406267 -> e78df9e06827c3c2)
+- look-words-metropolis-1 institutions.players unstamped at rest: words 1993 -> 1994 (d60ec186b4294690 -> 32489fd16a0b3d07)
+- look-words-metropolis-1 services.players unstamped at rest: words 7876 -> 7878 (573bc4532a406267 -> e78df9e06827c3c2)
+- look-words-metropolis-1 institutions.gallery, unmarked: words 2091 -> 2092 (2b59319dd7899128 -> a688e74022ebc009)
+- look-words-metropolis-1 services.gallery, unmarked: words 8360 -> 8362 (f0c4df2f6e5e2f6a -> 8117f0035a8085f2)
+
+### THE OWNER'S WORD W3 (9 cells)
+
+| Line (the test's own) | sha old -> new |
+|---|---|
+| `look-words-thorp-0 economics.owner words 254 -> 255 opened 1 -> 1` | d29ebc3fad0fa26e -> a4527f7d4e83d32d |
+| `look-words-metropolis-0 services.owner words 6377 -> 6414 opened 133 -> 133` | 3537c8e6e5dee1dc -> 40f14f7308ab19ce |
+| `look-words-metropolis-0 viability.owner words 168 -> 170 opened 0 -> 0` | 48f91aa06d86ab5e -> 24819ef8eb71fa1f |
+| `look-words-metropolis-0 services.players stamped at rest words 6271 -> 6308 opened 131 -> 131` | ecc69670935c38b0 -> 770e7e50009fb0be |
+| `look-words-metropolis-0 viability.players stamped at rest words 168 -> 170 opened 0 -> 0` | 48f91aa06d86ab5e -> 24819ef8eb71fa1f |
+| `look-words-metropolis-0 services.players unstamped at rest words 6271 -> 6308 opened 131 -> 131` | ecc69670935c38b0 -> 770e7e50009fb0be |
+| `look-words-metropolis-0 viability.players unstamped at rest words 143 -> 145 opened 0 -> 0` | bd1a74e87cf3d4e0 -> c2c4f81da3c27c86 |
+| `look-words-metropolis-0 services.gallery, unmarked words 6377 -> 6414 opened 133 -> 133` | 3537c8e6e5dee1dc -> 40f14f7308ab19ce |
+| `look-words-metropolis-0 viability.gallery, unmarked words 143 -> 145 opened 0 -> 0` | bd1a74e87cf3d4e0 -> c2c4f81da3c27c86 |
