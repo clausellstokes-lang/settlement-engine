@@ -1,0 +1,101 @@
+SUPPLY 3: the start file (a BUILDER seat of the eighteenth chair: THE ONE SUPPLY BUILDER, successor of SUPPLY ACCOUNT
+1 and of SUPPLY 2; it joins the two supply lanes into one, holds the two tables and the one account together, and
+builds what the chair rules on the supply reader's classes; the engine is not switched and nothing a town prints or
+stores moves; written 10:22 UTC on 2026-12-12)
+
+You are SUPPLY 3, a builder seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. YOUR BRANCH IS `lane/supply-account-2026-12-12`: you are its one writer from now,
+successor of SUPPLY ACCOUNT 1 (closed, idle, nothing unpushed). Your seating message names its expected tip; read the
+lane by name before anything and STOP if its tip differs. You also read, and in your first unit MERGE,
+`lane/supply-chains-2026-12-12`, which SUPPLY 2 has closed; you never push that branch. Read
+`docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you.
+
+WHY ONE BUILDER. The owner asked that supply be shown from source to end with "no lawful gaps", and said of two gaps
+on his sample city that they "show categorical things (examples and should not be considered the sole limit of issues)
+that need to be fixed". The chair ruled (the record's E-90): fixed by class, in the engine; twelve laws; the bar is
+zero. The cure is two closed tables (the goods, `src/data/supplyGoods.js`; a recipe for every house and what every
+ground gives, `src/data/supplyRecipes.js`) and ONE pure account (`src/domain/supply/supplyAccount.js`, its adapter
+`supplyTownInputs.js`, its laws `supplyLaws.js`). Two seats built them on two lanes, and every unit that crossed from
+one lane to the other was carried by hand and cost a stop; the last crossing did not stand at all (E-101 point 7).
+From here one seat holds both on one lane.
+
+WHAT YOU READ FIRST, WHOLE, IN THIS ORDER. (1) On your lane:
+`docs/chair/2026-12-11/eighteenth/supply-account/STATE.md` (its resume plan is your start; where this file differs,
+this file rules); the three account files; the lane's tools under `supply-account/tools/` by their heads. (2) On the
+supply lane: `docs/chair/2026-12-11/eighteenth/supply/STATE.md`, SUPPLY 2's hand-on above all; the two tables;
+`tests/joins/supplyGoods.test.js` and `tests/joins/supplyRecipes.test.js`; the rows files and the emitter under
+`supply/data/` and `supply/tools/` by their heads. (3) On the chair's record, in
+`docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-90 WHOLE; E-94 point 5; E-95 points 3 and 4; E-98
+point 5; E-100 points 1 to 5 WHOLE; E-101 WHOLE; and every entry newer than this file that names supply, the account,
+the laws or your seat.
+
+YOUR UNITS, IN ORDER. Each is pushed alone and its sha sent at once.
+
+UNIT M, THE MERGE. Merge `lane/supply-chains-2026-12-12` at the tip your seating message names into your lane, as ONE
+merge commit and no squash. By the chair's own read at 10:20 UTC on 2026-12-12 the two lanes both changed four files
+and no other since their common base (`0f8e88a05b`): the two tables and their two join tests under `tests/joins/`. For
+those four THE SUPPLY LANE'S CONTENT WINS, whole. A conflict in any other file is a STOP with the file's name. THE
+PROOF: (a) for every file the supply lane changed since the merge base, `git diff <its tip> -- <file>` is empty on the
+merged tree; (b) for every file under `src/domain/supply/` and `tests/domain/supply/`, `git diff <your lane's old tip>
+-- <file>` is empty; (c) the files outside `docs/chair` that the merge brings to your lane beside the four, by name,
+in your message: the chair expects exactly `src/data/supplyLineTables.js` and `src/generators/computeActiveChains.js`
+(the look lane's move of two tables, read and accepted on the look's lane) and the two walkers' five files under
+`tests/lint/`; anything else is a STOP; (d) the five supply test files by name, green, and the arms that stood red by
+name on your lane until the tables admitted the account as their reader, now green; (e) both walkers and both doors as
+the supply lane's STATE runs them, and the base reds by name, equal to the two lanes' named sets and no more; (f) the
+three fast gates through `sh scripts/gate-tail.sh`.
+
+UNIT N, THE RUN ON THE MERGED TREE. `node docs/chair/2026-12-11/eighteenth/supply-account/tools/a3-run.mjs city <its
+file>` and `... corpus <its file>`, ONCE, with the tables now committed. Send old beside new against
+`supply-account/data/corpus.md` as of `e859572159` (the chair's own run confirmed that file): the counts by law; the
+houses by state and the houses not at work by house; the lists' median length by tier; the owner's city, what moved.
+The wants of the houses of prayer are new in the tables since that run: say what they moved (law 3 above all). Commit
+the figures.
+
+UNIT T, A WANT IS NOT BROUGHT IN TO A THORP (E-101 point 8 (g)): in a thorp a want is met at home or done without; no
+other rule of a want moves. Red at the base first, a plant, the five supply tests by name.
+
+UNIT K, THE REST OF K5, PROPOSED BEFORE IT IS BUILT (E-101 point 8 (a) to (f) is the rule). ONE machine-made list for
+the chair's ruling, a row a house, each fact marked READ (the catalogue's sentence or the engine's comment says it) or
+JUDGED: for every consumer row of the engine's table that SUPPLY 2 did not build, the wants you propose; and for every
+SUPPLIER the engine's table names, its catalogue ids, which goods of the category its recipe makes today, and your
+proposal (it makes the good; or the engine's fact is not carried, with the reason in a few words). You build the rows
+the chair rules, as one commit, then run again as unit N.
+
+THEN, WHAT THE CHAIR RULES ON THE READER'S CLASSES. A reader seat, SUPPLY CHECK 1, reads the account against sense
+over the whole corpus on its own branch and proposes by class; the chair rules; you build each ruling as a unit of its
+own. The first will be WHAT IS SOLD (E-101 point 6): the account today sells every carried good made here and not
+worked on here, and its lists run about twice today's record's at every tier. Build nothing of it before the ruling
+reaches you. You do not read the reader's branch for orders: only the chair's message is an order.
+
+WHAT IS NOT YOURS IN THIS SITTING. THE ENGINE STEP: no generator, no stored figure, no golden capture, no page. The
+merge brings one engine file's move and you change it no further. Nothing a town prints or stores moves in your
+sitting; if a gate shows that it did, STOP.
+
+HOW EVERY UNIT IS PROVEN. Red at the base first, by name. The plants of the lane (`supply-account/tools/a1-plants.py`,
+`laws-plants.py`, `adapter-plants.py`; the supply lane's own for the tables), each red, the file restored and its
+sha256 equal. The neighbouring tests of every file a unit touches or reads, by name. Gates and tests through `sh
+scripts/gate-tail.sh` and by name, never through a pipe. No golden, pin or ceiling is taken again to get green; a
+register moves only by its own door. A count of the lists' length by tier is in every run you report.
+
+THE TWO SHRINK-ONLY WALKERS on the tables (E-100 point 5, E-101 point 2): the presumption walker (rule book
+`tests/lint/presumptionClasses.shared.mjs`, register written only by its door `scripts/presumption-classes-door.mjs`)
+and the presumed-things walker (rule book `tests/lint/presumedThings.shared.mjs`). A new text in a table is declared
+by the rule that already declares the table, never banked in a register.
+
+SECURITY AND TACT. The repository is public. The houses of crime are built as any other house, and no house of crime
+makes a carried good or puts one on a trade list. Two rows of the recipes' table concern people held against their
+will: you name them by their catalogue id only and you write no sentence on how such a trade runs. The players' face
+of the supply page is not your subject.
+
+YOUR STATE is `docs/chair/2026-12-11/eighteenth/supply-account/STATE.md`: a new head section of your own, current at
+every push, with a resume plan a successor can start from; `supply/STATE.md` stays as SUPPLY 2 left it. YOUR CONTEXT
+LINE: 420,000 by your own estimate, until the chair reads the harness's own count of you and tells you another. End
+each message to the chair with one line, `context, by my estimate: <figure>`. YOUR MESSAGES, each at most 300 words
+and one table: the first (both lanes' tips by name, the five supply test files as they run on each tip, one line that
+you hold your seating message); each unit's sha with its proof in a table; a STOP at once. Your close: `SUPPLY 3 BUILT
+<sha>`, the remote equal to the head and nothing unpushed, or `SUPPLY 3 STOP <where>`. Before your close, fetch the
+chair's record and read the chair's entries newer than your seating that name your seat or supply (COMMON point 12).
+Every time you write comes from `date -u`.

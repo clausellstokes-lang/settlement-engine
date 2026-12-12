@@ -7202,3 +7202,42 @@ The pick-up file beside this one is kept current; this file is the record of rul
       lane's move W1a then arrives by more than one road with the same content.
     - (c) A RULING THAT PUTS A CLASS OFF TO "WHAT A PAGE PRINTS FIRST" CAN HIDE A CLASS OF THE THING ITSELF. The
       lists' length by tier showed it; a count by tier belongs in every run.
+
+- **E-102 SUPPLY CHECK 1 SEATED; THE ONE SUPPLY BUILDER'S START FILE; THE COUNT IS FOUR (written 10:22 UTC on
+  2026-12-12).**
+  - 1. Push 98 landed at 10:19 UTC, the record at `4f5b26d9bad13244c650ad82cf22018cad9035f2`.
+  - 2. SUPPLY CHECK 1 SEATED at 10:20 UTC, by pointer: `session_01FE9mEu9RptUhbcKtfMafdf`, a reader, on the start file
+    of E-101 point 12. Checked at 10:19 UTC before the seating: the account's lane at
+    `0879a6906a461d8e43db4c1c9a5dfa56f34cabcd` by name; no branch of the reader's yet; SUPPLY ACCOUNT 1 closed, idle,
+    nothing unpushed (its close message queued 10:07 UTC: the worktree clean, the newer table files put back to its
+    branch's own versions); the start file's first paragraph on the record as written. THE SEATING MESSAGE ADDS SIX
+    THINGS: its first message; the tables' sha for its worktree only, `d95705a9df6a38209f0befee842b344c7c4a4a05`, with
+    K-tables 2's sha to follow by message; ITS FIRST CHECK, before any measure of its own: the lane's own tool on
+    those tables must give the lane's `corpus.md` line for line but its head, as the chair's own run did, or it stops;
+    that the tables hold no want yet, so its row R9 reads the engine's table against the recipes as they stand; its
+    line, 420,000 by its own estimate until the harness's count is read, with R11 (what is sold) straight after R1 and
+    its counts sent the moment they stand; the time rule.
+  - 3. THE ONE SUPPLY BUILDER'S START FILE, pushed with this entry: `prompts/START-SUPPLY-3.txt`.
+    - (a) UNIT M, THE MERGE of the supply lane into the account's lane, one merge commit. By the chair's own read at
+      10:20 UTC the two lanes both changed four files and no other since their common base
+      (`0f8e88a05b8c7f658bce4fe9ffcee38b679ebecd`): the two tables and their two join tests. For those four the supply
+      lane's content wins, whole; a conflict in any other file is a STOP. Beside the four the merge brings to the
+      account's lane exactly `src/data/supplyLineTables.js`, `src/generators/computeActiveChains.js` (the look lane's
+      move of two tables, read and accepted there) and the two walkers' five files under `tests/lint/`; anything else
+      is a STOP. Its proof: every file of the supply lane equal to that lane's tip, every file of the account equal to
+      the account lane's old tip, the five supply test files green by name, both walkers and both doors, the base reds
+      by name and no more, the three fast gates.
+    - (b) UNIT N, the city and the corpus on the merged tree, old beside new against the figures of E-101 point 5.
+      UNIT T, a want is not brought in to a thorp. UNIT K, the rest of K5 and the engine's suppliers, proposed as one
+      machine-made list before anything is built. THEN each ruling of the chair on the reader's classes, a unit each;
+      it builds nothing of WHAT IS SOLD before the ruling reaches it, and only the chair's message is an order.
+    - (c) NOT ITS SITTING: the engine step. No generator, no stored figure, no golden capture, no page; if a gate
+      shows that something a town prints or stores moved, it stops.
+    - (d) Seated when SUPPLY 2 has closed and is idle with nothing unpushed, at both lanes' tips read by name.
+  - 4. SERVER-VEIL CHECK 2's FIRST MESSAGE (queued 10:16 UTC): it holds its seating message; the veil's lane stood at
+    the expected tip; its branch is cut; the lane's own arm files run green each alone, and the reds at the tip are
+    the three named at the last builder's close and no other. Its long run on local chains ends at about 12:15 UTC by
+    its own estimate. Its line stays 420,000 until its first turn ends and the harness's count of it can be read.
+  - 5. THE COUNT IS FOUR: SUPPLY 2 (K-tables 2, its hand-on, its close), LOOK FRAME 7 (unit V2, its close),
+    SERVER-VEIL CHECK 2, SUPPLY CHECK 1. As places free: SUPPLY 3 in SUPPLY 2's place; LOOK HOUSES 9 in LOOK FRAME
+    7's.
