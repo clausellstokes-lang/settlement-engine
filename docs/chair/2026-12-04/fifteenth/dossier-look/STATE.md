@@ -1,3 +1,47 @@
+# LOOK LEDGER 5 (the eighteenth chair; `git rev-parse HEAD` at seating: 302143f90b7da8258301623ffbb8705726fa6e41; seated 01:44 UTC 2026-12-12; this section written from 01:51 UTC; OPEN)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-5.txt` on the record ("written 01:40 UTC on
+2026-12-12", checked; the record at 79e64d280b); COMMON-EIGHTEENTH read whole; E-71, E-72 and E-73 read whole; the
+seating message's four newer things held. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 01:44 to 01:46 UTC)
+`npm ci` (exit 0); `signing-red-set.mjs` EQUAL, 202 / 202 (01:46 UTC).
+
+## UNIT O1, THE MEASURE (CONFIRMED, 01:46 UTC; nothing built before it)
+Does the app hold a comparison of names that does what E-71 point 2 (c) asks? NO; the helper is new.
+| Found in `src/` | Capitals | Accents | Leading article | Digits by value | Equal names as handed | Same on every device |
+|---|---|---|---|---|---|---|
+| `localeCompare` (88 uses, Viability, Services, Institutions, Resources' twin and others) | by the device's language | by the device's language | no | no (no `numeric`) | yes (stable sort) | NO: the device's language decides |
+| `foldName` in `src/lib/foundersHall.js` (the founders' roll) | yes | yes | no | no | n/a (its own tie) | yes |
+| the code point comparers of the map's herald (`heraldRegister.js`, `heraldFilter.js`) and `deskHostArgs.js` | no | no | no | no | yes | yes |
+
+## UNIT O1, THE BUILD (CONFIRMED, d51b025bb56c683e0bfaf38990f25e2aeac25673)
+Adds `src/design/organic/lookOrder.js` (sha256 3d6e921d4145a17d29be1e4aad34ab262ac02d3601bd294cfb3d20ce971df0d7) and
+`tests/design/lookOrder.test.js`; touches nothing else, so a family picks it as one commit. The helper:
+`compareNames(a, b)`; `orderByName(list, nameOf)`; `orderByGroup(list, { nameOf, groupOf, sequence?, catchAll? })`, which
+returns `[{ label, members }]`. A label the caller's sequence does not hold follows the sequenced groups, A to Z; a
+catch-all wins over a sequence. A name or label that is not a string throws (`TypeError`).
+At the base the test is RED (the module does not exist); at d51b025bb, 13 of 13 green; eslint clean on both files.
+| Arm | Its plant (each taken out; the file's sha256 equal after every plant) | Red arms |
+|---|---|---|
+| (1) capitals not counted | the fold's lower-casing dropped | 1, 3, 5 |
+| (2) accents not counted | the combining marks kept | 2 |
+| (3) a leading "The", "A", "An" not counted, a whole word only | the article kept | 3, 5 |
+| (4) digits by value (a run past 2^53 too) | no run read as a number | 4 |
+| (5) equal names in the order handed | the tie turned | 5 |
+| (6) the same on every device: the file asks no language of the device | a character compared by `localeCompare` | 6 |
+| (7) the groups A to Z by label, members A to Z inside, each group once | the groups in the order met | 7, 8, 10, 12 |
+| (8) the same list in any order comes back the same (all 720 orders of six) | the members left unsorted | 7 to 11 |
+| (9) a sequence handed stands; labels outside it follow, A to Z | the sequence ignored | 9, 10, 11 |
+| (10) catch-alls after every group, in the order named | the catch-all forgotten | 10 |
+| (11) it changes nothing handed (deep frozen input) | the list turned twice in place | 11 |
+| (12) it reads a thing only through `nameOf` and `groupOf` (a watched thing reads nothing) | the record's `name` read first | 12 |
+| (13) it imports nothing (draws nothing, reads no town) | one import added | 13 |
+
+## FOR THE FAMILIES
+| Unit | Commit | Pick |
+|---|---|---|
+| O1, the order's helper | d51b025bb56c683e0bfaf38990f25e2aeac25673 | `git cherry-pick d51b025bb56c683e0bfaf38990f25e2aeac25673` |
+
 # LOOK LEDGER 4 (the eighteenth chair; `git rev-parse HEAD` at seating: b9ea6a843667dd5db02aa843f721469f2879f93b; seated 22:26 UTC 2026-12-11; this section written from 22:50 UTC; CLOSED `LOOK LEDGER 4 BUILT e452acf058`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-4.txt` on the record ("written 22:21 UTC on
 2026-12-11", checked; the record at 6ab6b206ae); COMMON-EIGHTEENTH read whole; E-34, E-38 point 3, E-39 point 4, E-49
