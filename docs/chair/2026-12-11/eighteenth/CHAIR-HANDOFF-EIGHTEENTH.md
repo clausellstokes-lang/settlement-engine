@@ -4322,3 +4322,47 @@ The pick-up file beside this one is kept current; this file is the record of rul
     second is Power's towns and pages; then LOOK PEOPLE 1; then SERVER-VEIL 18. LOOK HOUSES 7 waits on LOOK HOUSES 6's
     close (one writer a branch); if a place frees before that close, LOOK PEOPLE 1 takes it. A seat that needs the
     helper picks it by the sha the record names; LOOK LEDGER 5 builds it first.
+- **E-74 LOOK HOUSES 6 CLOSED; LOOK LEDGER 5 SEATED ON THE OWNER'S ORDER; CREATE'S CURE (b) ACCEPTED AND SHOWN; LOOK
+  HOUSES 7 BRIEFED (written 01:46 UTC on 2026-12-12).**
+  - 1. PUSH 72 LANDED: the record at 79e64d280b6adf8b263c91240df53cb893cdc85e, remote equal to head, 01:44 UTC.
+  - 2. LOOK HOUSES 6 CLOSED, `LOOK HOUSES 6 BUILT 8e94f54ca`, its STATE's close pushed after it: the houses' branch at
+    588e4bc32c4610e821d5789e0c446c986a216b7d. Read idle with nothing unpushed at 01:41 UTC. Unit P whole: Power's
+    guard alone and red, the register green with fourteen plants, the row signed (E-72 point 5). THE LONG RUN IS
+    GREEN: all sixty births through the whole table, 20 of 20, in 463 s. A CORRECTION, the seat's, accepted: the 260 s
+    of E-71 point 5 (a) was the every-run arm, three births a size; the whole table passes five minutes, so Power's
+    guard stands on the second side of E-40 point 4 (ii), as built, and the chair's line of 01:10 UTC that it runs
+    whole in every run was a misreading of the figure. Its own estimate at the close was 395,000 where the harness
+    counted 432,000. Left for its successor: Power's frozen towns, pages and pictures.
+  - 3. LOOK LEDGER 5 IS SEATED at 01:44 UTC, `session_01FE9mEtamnryoWZfQyS6j8n`, by pointer, on
+    `lane/dossier-look-f2-2026-12-05` at 302143f90b7da8258301623ffbb8705726fa6e41 (read by name at 01:44 UTC; LOOK
+    LEDGER 4 read idle with nothing unpushed), the record at 79e64d280b, on the start file of 01:40 UTC. Its seating
+    message adds: the two previews the owner has seen, as what the built page should come out as wherever the record's
+    words give it so; the houses' branch's new tip; the measure of a seat's own estimate against the harness's count,
+    between three fifths and nine tenths.
+  - 4. SITE-PAGE CREATE S: CURE (b) IS BUILT, `581b1f68d`, its picture pushed alone,
+    `89b15ad54bb224d61890730347765b221d26cc78`. Trade's two lists are groups under a typed text: the arm red at the
+    base and green at the tip, four plants each red, no request moved, the census unedited; 56 of 57 gates green, the
+    one red the base's own (the prose-numerics ceilings). THE CHAIR LOOKED AT THE PICTURE: before, the fold says "3
+    matches" over two shut lists; after, both lists stand open on the three goods. ACCEPTED, and SENT TO THE OWNER AT
+    01:41 UTC with no question. Next for the seat: (m), red first.
+  - 5. SERVER-VEIL 17 was read idle since 00:56 UTC, waiting on a long run in the background that it owes its close
+    (by label: the proof that the generator's output is unmoved). Asked at 01:46 UTC for the run's state in a few
+    lines; no ruling waits on the chair. LOOK FRAME 5 is running: unit G's guard is green and its plants are running
+    (read at 01:45 UTC).
+  - 6. LOOK HOUSES 7 IS BRIEFED: `prompts/START-LOOK-HOUSES-7.txt`, written from LOOK HOUSES 6's close. Unit H1: the
+    helper is picked by the sha the record names, never written. Unit H2: the three houses' twins take the order, a
+    table first, then a commit a tab, then the first minting (Institutions' four pages and Services' four). Unit P2:
+    the houses' frozen towns hold Power. Unit P3: Power's four pages, with whatever of the kit the record then names.
+    TWO READINGS OF THE RULE ARE FIXED THERE AND HERE.
+    - (a) THE DEVICE THAT SAYS A GROUP IS THE TAB'S OWN. E-71 point 2 (d) said a category is said once by a group
+      label; it is read so: said ONCE, by the device the tab already has. Institutions keeps the word on a run's first
+      house, with the run's address; Services keeps its section folds; the flows, Power's web and People say a group
+      by the kit's group label with its count. No tab's accepted form is redrawn for the order.
+    - (b) A STATE ORDERS NOTHING. The live Services tab puts the stopped first and the short next inside a category
+      and names no such grouping; in the look a service's state is the clerk's word on its line, the services of a
+      category stand A to Z, and whatever the page prints about a stopped or a short service stays word for word. The
+      seat's table says how a reader then finds them. Named for the owner with the pictures, old beside new.
+    - (c) POWER: the web's kinds of tie A to Z; inside a kind the ties A to Z by the first name as printed, then the
+      second, unless the page shows what orders them.
+  - 7. THE COUNT IS FOUR: SERVER-VEIL 17, SITE-PAGE CREATE S, LOOK FRAME 5, LOOK LEDGER 5. WAITING, in this order
+    (E-73 point 6): LOOK HOUSES 7, LOOK PEOPLE 1, SERVER-VEIL 18.
