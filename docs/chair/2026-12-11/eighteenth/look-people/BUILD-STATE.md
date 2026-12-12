@@ -129,6 +129,44 @@ byline under a person's own quote. No word is added or cut.
 - `tests/lint/goalPrintSites.walker.test.js`: one block of this lane's own in two lists, and the pinned count 15 to 16.
 - The look samples' registry is not touched by this unit (unit 4 appends to it).
 
+
+## WHAT STANDS FOR A SUCCESSOR (LOOK PEOPLE 2 at its close)
+- BUILT AND PUSHED: the base's reds named (above); UNIT 3, the twin green on its guard, `d88088909f` (the twin's three files, the
+  guard's five corrections, the census row). The twin's sha and its plants went to the chair at 12:39 UTC.
+- NOT BEGUN: UNIT 4 (the kit's K5 and K6 picked, the people's own frozen towns, the pages). Nothing of it is written.
+- A FINDING went to this seat by its seating message; nothing of it is written here.
+- OWED TO THE CHAIR'S RULING: correction 2 (the players' tally by the live expression).
+
+## RESUME PLAN (a successor can start here alone)
+1. Fetch the record (`git fetch origin lane/chair-2026-11-08`) and read the chair's entries newer than E-107 that name the
+   people, the look, the kit, the helper or this seat; a ruling there (correction 2 above among them) binds before any unit.
+2. Fast-forward to this branch's remote tip (`d88088909f` or later) and `npm ci`; run by name the module's proof, the
+   voices' seven files and the signing tool (EQUAL 202 and 202); the 25 walker files of the base's reds table above give
+   those 18 failing tests and no more.
+3. UNIT 4, whole or not begun (the start file's UNIT 4, `START-LOOK-PEOPLE-1.txt`'s UNIT 4, E-70 point 8):
+   (a) BEFORE THE MINTING, pick the kit's two commits from the look's own lane, unedited, in this order:
+       `git fetch origin lane/dossier-look-f2-2026-12-05`, then `git cherry-pick -x aae99dc7d2eff370d7f48bf9a42029963428dc65
+       415250c7927efdd7e76c227d1886cafb5030c132` (K5, the section fold's form; K6, a hint's panel stays inside the window).
+       If either does not apply clean, STOP. After it, `git diff 415250c792` on the six files they touch must be empty and
+       the kit's arms green (`sectionFoldKit`, `verbHintPlace`, `organicDevices` by name); the twin's guard green again.
+   (b) THE PEOPLE'S OWN FROZEN TOWNS: a tool of this lane's own, on the pattern of `tests/design/organicHousesTowns.test.jsx`
+       (read it whole first), that freezes both fixture towns for the owner's page and the players' page and HOLDS THE TIES
+       (the houses' tool keeps none).
+   (c) THE PAGES: the owner's page and the players' page of both towns minted from the twin (`PeopleRoll.jsx`), by the
+       samples' minting as the houses' lane mints (read `tests/design/organicSamples.test.js` and the houses' STATE, unit 2
+       of LOOK HOUSES 4, for the minting and the drift guard); the samples' registry
+       (`src/components/organic/samples/look/registry.jsx`) appended in a block of this lane's own, never re-ordered. The
+       twin is then imported by the registry alone (the mount walker's PROVING TWIN arm).
+   (d) Pushed ALONE with a README in a person's words; the sha to the chair at once. THE CHAIR TAKES THE PICTURES; nothing
+       else is built on the twin until the chair has ruled on those pages.
+4. WHAT A SUCCESSOR NEED NOT READ AGAIN: the live card's expressions are mirrored, each named, in `peopleView.js`'s head;
+   the guard's arms and their plants are in unit 3 above. The plants' harness was scratch and is gone: each plant is one
+   replacement in the twin's file, named in the table above by what it breaks.
+
+## CLOSE
+`LOOK PEOPLE 2 BUILT d88088909f` (the base's reds named; unit 3, the twin green; unit 4 not begun). Closed at the context line
+(250,000 by my own estimate), each unit pushed whole.
+
 `git rev-parse HEAD` at seating: 034d8e54b9ba049bd6cc1b0fdd9a1e84dbae22ab (the container's start, the houses' branch); the branch cut at dac8870aeeb5f4e0396cf1aec6152bef2bc82f8f (LOOK HOUSES 5's close) at 03:54 UTC on 2026-12-12, the remote holding no branch of this name.
 
 # LOOK PEOPLE 1 (the eighteenth chair; the people's own build file; the measure keeps its own file on the look's lane)
