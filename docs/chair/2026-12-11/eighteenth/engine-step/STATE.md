@@ -33,6 +33,34 @@ A builder seat of the eighteenth chair, the engine step's fourth sitting, seated
 
 FOR THE CHAIR'S SIGNING: the word, its 0 towns and 0 fields today.
 
+PUSHED `271eaadee` (the hook ran, exit 0: ratchet 167, strict 1113, lint 0 errors).
+
+## UNIT 2: THE REMAINING MEASURE, AND A STOP (nothing of the product changed; written 21:57 UTC)
+
+TOOL `tools/u4-readers.mjs`, TABLE `data/u4-readers.md`. PART A, static: the goods catalogue's canonicaliser (`region/goodsCatalog.js :: normalizeGood`, an alias table and a fuzzy match) for each of the 632 labels today's table resolves, beside its goods' printed names. PART B, by execution over the 720: each birth beside its WRITTEN COPY (each import entry that names goods replaced by their printed names; an entry naming none kept); every reader asked of both; 593 births change.
+
+| Reader | Towns whose answer moves (of 720) | Read |
+|---|---|---|
+| `dossierViewModel :: outlookFactsOf, pick` (through `deriveViability`) | 0 | SOUND, named and left |
+| `economyStateProse :: tradeProfilePoolKey` | 0 | SOUND, named and left |
+| `region/tradeLinks :: deriveTradeLinks`; the world pulse's `tradeSalience`, `tradeWar :: importedCommodities`, `routeNetworkFlowsMaterial :: goodIdsOf/link` (each through `normalizeGood`) | 409 (the links, the town as its own neighbour) | BREAKS. PART A: 89 labels have a catalogue id no printed name of their goods has ("Metal tools" iron, "Tools" none; "Medicinal herbs" medical_services, "Herbs" arcane_reagents); 52 the reverse. Today's ids are often wrong ("table salt" fish, "Refined beeswax" iron). An import is paired with another list's export by id, and the export list stays labels until unit 4 |
+| `houseInputAtHand :: inputAtHandCore` (`housesShortOf`); `spentGroundReading` (`housesOnSpentGround`) | 35 (and 3 in order alone); 34 | BREAKS: a house reads short, or on spent ground, where today it does not (r2r-town-6 Wizard's tower, r2r-city-2 Sawmill, r2r-city-12 Alchemist, "its materials") |
+| `readerBattery :: recordHoldsGood` (copied) | 173 | word reader: gains where a compound is written as its goods ("Raw hides and animal products" to "Raw hides", "Meat": "game meat" held) |
+| `needNotBroughtIn :: stockHad, needListOf` | 20 | "Iron (weapons)" as "Iron" meets the metals need (mark (c)); "Cloth" meets fine textiles |
+| `generationCoherence :: projectionAgreementFindings` | 28 | the "a little" mark gone: "Grain stands ... unqualified". 3b's own reader change (proposal (c)) |
+| `resourceGenerator :: importsBroughtAtBirth` | 6 | "Shipbuilding timber" written "Ship timber" |
+| `houseInputAtHand :: importsBring` (`housesWantingTradeInput`) | 1 | r2s-under_siege-town-1 |
+| `warCosts :: authoredGood` (PART A) | | catalogue ids met by a label 12, by a printed name 14 (fuel and arms gained, none lost) |
+| `inferSupplyChains` (neighbour's imports); `neighbourGenerator :: getNeighbourEconomicBias` | not by the corpus | by reading: the first a stem-word match against a maker's own chain names (custom content alone; the corpus holds none); the second copies the neighbour's entries as keys and matches exports by inclusion |
+
+STOP, sent to the chair with unit 1's sha for signing: the readers above that break or move on the written form need the chair's word before the luxury list and 3b.
+
+## RESUME PLAN (ENGINE STEP 4, current at this push; a successor starts here alone)
+
+Read COMMON, `prompts/START-ENGINE-STEP-4.txt`, this section, ENGINE STEP 3's whole, and the record from E-137 to its end (fetch it first: the chair's ruling on unit 2's STOP and its signing of unit 1 come there). `npm ci`. Worktrees outside the repository with `node_modules` linked; push only from the repository's own checkout. The walkers' report door: `node scripts/check-writer-reach.mjs --report-to=<a file path, not a folder>`; compare its `✗` identities sorted with THE WALKERS' REDS SIGNED BY THE CHAIR.
+DONE: the base; unit 1, the firewood word `271eaadee`; unit 2's measure and STOP (this commit).
+NEXT: the chair's word on unit 2; then unit 3, THE LUXURY LIST (E-136 point 4 (b)); then unit 4, 3b. Every push: the 19 gate files, `supplyPrintedNames`, the four walkers by name, ratchet 167, strict 1113, lint 0 errors.
+
 # ENGINE STEP 3
 
 `git rev-parse HEAD` at seating: `729fde65025b6c5a6f55183e4975600010fb8458`, a strict ancestor of the expected tip `e961ae815d8b2e9d83a2c109e279bce0ddbb2ff2` (14 behind, nothing ahead, clean): the lane fetched by its explicit refspec, fast-forwarded with --ff-only, HEAD equal to the expected tip letter for letter.
