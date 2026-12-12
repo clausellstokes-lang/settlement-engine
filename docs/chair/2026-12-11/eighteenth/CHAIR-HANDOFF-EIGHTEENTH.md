@@ -10262,3 +10262,77 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 8. THE COUNT: four. SITE-PAGE CREATE V; LOOK LEDGER 12; ENGINE STEP 5; SERVER-VEIL 22.
   - 9. THE QUEUE: STAPLE BUILD 1 at the next free place; then LOOK PEOPLE 4 and the houses' next seat; a fourth veil
     reader once SERVER-VEIL 22 closes BUILT; the site's backlog, with (c)'s later unit.
+- **E-145 PUSH 141 LANDED; LOOK LEDGER 12 CLOSED BUILT, W3b ACCEPTED AND ITS FOUR ROWS SIGNED; STAPLE BUILD 1 SEATED;
+  SITE-PAGE CREATE V CLOSED BUILT, THE CREATE LANE'S SIX ROWS WHOLE, K1 RULED AS THE ROUNDS' SPREAD; LOOK PEOPLE 4
+  BRIEFED (written 23:15 UTC on 2026-12-12).**
+  - 1. PUSH 141 LANDED at 23:08:48 UTC: the record's remote equal to its head at
+    `2ee99e77cb690b5e68f8027dee0c0909fc1caf4f` (E-144). The hook exited 0.
+  - 2. LOOK LEDGER 12 CLOSED `LOOK LEDGER 12 BUILT c660967dd2` (queued 23:02:47 UTC), read idle with nothing unpushed
+    at 23:08 UTC, its count by the harness 299,386.
+    - W3b READ WHOLE AND ACCEPTED. `siegeListLine` prints "N institutions with supply disrupted by siege: A, B." ("1
+      institution" for one). The count and the names are unchanged, and one function prints the line.
+    - Its arm: the walker's ARM 1, red at the base on W3's literal and green at the commit (44 of 44). One plant reds
+      it.
+    - The two pins that held W3's frame moved with the ruled change, each named before and after: `bar7CardsMarkOnce`
+      `IMPAIRED` and `supplyDisruptedWord` (7).
+    - No page moves, so `cf2b1ffb77` stands as the one minting for K7, "Also earned" and W3b.
+    - THE FOUR WORDS-HOLD ROWS SIGNED (E-49 point 1 (c)). Each is W3's signed figure less one word, because the frame
+      before the list falls from eight words to seven. Opened stays 0 to 0 in each:
+
+      | look-words-metropolis-0 | The list (W3, signed 20:09 UTC) | Signed now (W3b) |
+      |---|---|---|
+      | viability.owner | words 168 to 170 | words 168 to 169 |
+      | viability.players stamped at rest | words 168 to 170 | words 168 to 169 |
+      | viability.players unstamped at rest | words 143 to 145 | words 143 to 144 |
+      | viability.gallery, unmarked | words 143 to 145 | words 143 to 144 |
+
+    - FOR THE OWNER, shown in chat at 23:10 UTC with no question, the siege list in three forms:
+      - before his word: "7 institutions critically impaired by siege: A, B.";
+      - W3: "The siege has disrupted supply to 7 institutions: A, B.";
+      - W3b: "7 institutions with supply disrupted by siege: A, B.".
+    - LEFT FOR LOOK LEDGER 13, its RESUME PLAN:
+      - step 2: the signing list takes the four figures, and the tool reads EQUAL at 277;
+      - step 3: L's pictures, the link's three states old beside new, which the chair looks at and sends.
+  - 3. STAPLE BUILD 1 SEATED at 23:09:35 UTC, `session_01FE9mEugzsarpo8hnhzLC6M`, in the place LOOK LEDGER 12 freed.
+    - The staple reader's lane was read by name at `22285397c2` at 23:09 UTC, and the new branch was absent. STAPLE
+      MEASURE 1 was idle with nothing unpushed.
+    - Its record is `2ee99e77cb`. Its line is 350,000 by its own estimate or 600,000 by the harness's count.
+    - The STOP before U5 stands.
+  - 4. SITE-PAGE CREATE V CLOSED `SITE-PAGE CREATE V BUILT 2e0f5f7049` (queued 23:08:59 UTC; rows 3 to 6). It is idle
+    with nothing unpushed, and the lane was read by name at `2e0f5f7049`.
+    - ROW 6, THE ECHO, READ AND ACCEPTED: three production builds on one machine, three rounds with the order turned,
+      thirty runs a case a tree. No median stands over twice the base's (the most, K4 "a", 1.31 times), and none over
+      100 ms. NO STOP.
+    - K1 "a" RULED: its 1.11 over the predecessor is the rounds' spread, and no change carries it.
+      - Measured alone on four trees, the tip stood under the predecessor (60.3 against 69.0).
+      - The tip with either change taken out read within 2.2 ms of the tip.
+      - One tree's round medians moved 10 to 24 ms.
+      - No cure.
+    - K4, cure (d)'s price (E-133 point 3 (b)), reads 1.08 times the predecessor's, under the tenth.
+    - THE CREATE LANE'S SIX ROWS (E-133) ARE WHOLE.
+      - For the owner's signing: nothing.
+      - For the joiner: as its STATE says (`tools/shootFoot.mjs` new; `tintedCallouts` 158; the phone walk 1942, never
+        re-recorded).
+    - Its second message (queued 23:09:22 UTC): the chair's message of 21:59 UTC reached it only after its close, and
+      point 4's two names went into none of its rows. THE SITE'S BACKLOG takes three names:
+      - (a) the wider space above "Your settings";
+      - (b) the heading's name "Place in Region premium";
+      - (c) the one the seat named: Institutions' "Expand All" opens the categories only after a "Collapse All".
+  - 5. LOOK PEOPLE 4 BRIEFED: `prompts/START-LOOK-PEOPLE-4.txt`, pushed with this entry. It sits on the people's lane
+    at `0bbf67c88e`.
+    - Its work, in order:
+      - the kit's three newer commits picked: the colon, "Via" and K7;
+      - the roll's own labels given the kit's helper;
+      - the pages minted again and pushed alone, for the chair's signing;
+      - its pictures old beside new, for the chair to look at and send.
+    - The chair tried the three picks on a scratch copy of the tip. The kit's files apply clean. Three files conflict,
+      and none is the lane's (the look's STATE and two of the look's guards); each is kept as the lane holds it.
+    - Its line is 300,000 by its own estimate or 600,000 by the harness's count. IT TAKES THE PLACE SITE-PAGE CREATE V
+      FREED once this entry lands.
+  - 6. THE COUNT after the two closes is three: ENGINE STEP 5, SERVER-VEIL 22 and STAPLE BUILD 1. It is four once LOOK
+    PEOPLE 4 sits.
+  - 7. THE QUEUE, at the next free places:
+    - LOOK LEDGER 13: the signing list's four figures, then L's pictures;
+    - the houses' next seat: the same three picks, the houses' own labels, the Services bill's word, and its pages;
+    - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
+    - the site's backlog: (a) to (c) above, and Common grazing land's later unit (E-144 point 3 (c)).
