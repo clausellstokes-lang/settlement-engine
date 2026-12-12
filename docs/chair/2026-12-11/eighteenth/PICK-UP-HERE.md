@@ -65,7 +65,7 @@ A time in this table with no date is of 2026-12-11.
 | SITE-PAGE CREATE R (builder), successor of Q; SEATED 22:03 UTC (E-58), `session_01FE9mEuJfwAr5yzqnMygF5t`; cure (k) built (`a9a713b5f`, E-61 point 4), its three words ruled into the row's case and the held field's edges sent back as (l) (E-62 point 3); THE CASE `687c7eba8`, (f) AND (j) `06d3519c1`, THE HELD EDGES CURED `db40d917b` (E-66 point 6); CLOSED `BUILT 61ebac7b4` (E-67 point 1: (g), (l) and the echo's measure too; (m), (b), (d), (e), (h) left) | `lane/site-page-create-2026-12-08` | 2582b1deee | `prompts/START-SITE-PAGE-CREATE-R.txt` | `SITE-PAGE CREATE R BUILT <sha>` or `SITE-PAGE CREATE STOP (R, <where>)` |
 | LOOK FRAME 2 (builder), successor of LOOK FRAME 1; CLOSED `BUILT 6c8068f50f` (E-54 point 3: the pick and unit B), `session_01FE9mEu48KfzigTzPVydd7M` | `lane/dossier-look-frame-2026-12-11` | 1703c15cca | `prompts/START-LOOK-FRAME-2.txt` (amended by E-48: the owner's rail first) | `LOOK FRAME 2 BUILT <sha>` or `LOOK FRAME 2 STOP <where>` |
 | SERVER-VEIL 16 (builder, by pointer and by guarantee), successor of the seventeenth chair's SERVER-VEIL 15; SEATED 20:21 UTC (E-51); CLOSED `BUILT 7b8c02809`, tip 8d174b51b2 (E-60 point 4), `session_01FE9mEv58dkJDAADK7nxig9` | `lane/server-veil-2026-12-06` | 5d7fe53dc2 | `prompts/START-SERVER-VEIL-16.txt` (amended by E-48 point 8) | `SERVER-VEIL 16 BUILT <sha>` or `SERVER-VEIL 16 STOP <where>` |
-| LOOK LEDGER PICTURES 1 (pictures in the app); BRIEFED, NOT YET SEATED; A SEAT OF ITS OWN AGAIN (E-59 point 1 (c), which undoes E-58 point 6 (a)); K3 and K4 stand on the look's lane (E-63); SEATED 00:11 UTC on 2026-12-12 (E-67 point 4), `session_01FE9mEtb7dLzvSewaaFKqSa` | `lane/dossier-look-ledger-pictures-2026-12-11` (new, cut from the look's lane at its tip) | 302143f90b | `prompts/START-LOOK-LEDGER-PICTURES-1.txt` | `LOOK LEDGER PICTURES 1 TAKEN <sha>` or `LOOK LEDGER PICTURES 1 STOP <where>` |
+| LOOK LEDGER PICTURES 1 (pictures in the app); BRIEFED, NOT YET SEATED; A SEAT OF ITS OWN AGAIN (E-59 point 1 (c), which undoes E-58 point 6 (a)); K3 and K4 stand on the look's lane (E-63); SEATED 00:11 UTC on 2026-12-12 (E-67 point 4), `session_01FE9mEtb7dLzvSewaaFKqSa`; ITS MEASURE ACCEPTED (E-69 point 3: three towns, the heights, the faces); it found the link's fault on Economics' twin (E-69 point 4) and cures nothing; on its pictures | `lane/dossier-look-ledger-pictures-2026-12-11` (new, cut from the look's lane at its tip) | 302143f90b | `prompts/START-LOOK-LEDGER-PICTURES-1.txt` | `LOOK LEDGER PICTURES 1 TAKEN <sha>` or `LOOK LEDGER PICTURES 1 STOP <where>` |
 | LOOK HOUSES 4 (builder), successor of LOOK HOUSES 3; SEATED 20:04 UTC (E-50); CLOSED `STOP` at its line, tip d3c431a37d (E-60 point 1), `session_01FE9mEu16WVPoASXinQtg3C` | `lane/dossier-look-houses-2026-12-11` | cc62572c31 | `prompts/START-LOOK-HOUSES-4.txt` | `LOOK HOUSES 4 BUILT <sha>` or `LOOK HOUSES 4 STOP <where>` |
 | SITE-PAGE SIGNIN 17 (builder), successor of 16; BRIEFED, NOT YET SEATED | `lane/site-page-signin-2026-12-08` | c08b185b53 | `prompts/START-SITE-PAGE-SIGNIN-17.txt` | `SITE-PAGE SIGNIN 17 BUILT <sha>` or `SITE-PAGE SIGNIN 17 STOP <where>` |
 | ENGINE-CURE 17 (builder), successor of 16; BRIEFED, NOT YET SEATED | `lane/engine-cure-2026-12-06` | b8b69232d1 | `prompts/START-ENGINE-CURE-17.txt` | `ENGINE-CURE 17 BUILT <sha>` or `ENGINE-CURE 17 STOP <where>` |
@@ -75,11 +75,12 @@ A time in this table with no date is of 2026-12-11.
 | LOOK FRAME 3 (builder), successor of LOOK FRAME 2; SEATED 21:03 UTC (E-56); ITS R2 AMENDED BY E-57 (the ribbon's form, the owner's); one walker row ruled (E-57 point 5); its second half accepted with two amendments (E-59 point 3); the ribbon on the pages accepted and the walker's row signed (E-61 points 2 and 3); CLOSED `BUILT 69ccaf0b81c6`, tip 69ccaf0b81 (E-62 point 1: unit R whole; units A and C not started), `session_01FE9mEwihsHWBm17VcuebcW` | `lane/dossier-look-frame-2026-12-11` | 6c8068f50f | `prompts/START-LOOK-FRAME-3.txt` | `LOOK FRAME 3 BUILT <sha>` or `LOOK FRAME 3 STOP <where>` |
 | LOOK LEDGER 4 (builder), successor of LOOK LEDGER 3; SEATED 22:27 UTC (E-60 point 3), `session_01FE9mEwF6wkCpaTSPsSAUaF`: K3 `d2a48041e2` and K4 `ad3a1d1c02` BUILT AND NAMED (E-63 point 2); then one minting, then the people's measure; CLOSED `BUILT e452acf058`, tip 302143f90b (E-66 point 1) | `lane/dossier-look-f2-2026-12-05` | b9ea6a8436 | `prompts/START-LOOK-LEDGER-4.txt` | `LOOK LEDGER 4 BUILT <sha>` or `LOOK LEDGER 4 STOP <where>` |
 | LOOK HOUSES 5 (builder), successor of LOOK HOUSES 4; SEATED 22:36 UTC (E-61 point 1), `session_01FE9mExF7DPo8brRJ6m2jX5`: the kit's picks (done), Power measured first (done; ITS FORMS RULED, E-66 point 4), Services' pages (minted, `c1c77fe8d`); CLOSED `STOP` at its line, tip dac8870aee (E-67 point 2), Power's guard and twin not started | `lane/dossier-look-houses-2026-12-11` | d3c431a37d | `prompts/START-LOOK-HOUSES-5.txt` | `LOOK HOUSES 5 BUILT <sha>` or `LOOK HOUSES 5 STOP <where>` |
-| SERVER-VEIL 17 (builder, by pointer and by guarantee), successor of SERVER-VEIL 16; BRIEFED (E-61 point 5): STALE, the fact UNMARKED, a power's earlier names, the proofs; SEATED 23:48 UTC (E-66 point 3), `session_01FE9mEwAvfG7TLTpCF5X6i2`; STALE found again, a key ruled an address (E-67 point 6) | `lane/server-veil-2026-12-06` | 8d174b51b2 | `prompts/START-SERVER-VEIL-17.txt` | `SERVER-VEIL 17 BUILT <sha>` or `SERVER-VEIL 17 STOP <where>` |
-| LOOK FRAME 4 (builder), successor of LOOK FRAME 3; BRIEFED (E-62 point 2); SEATED 22:56 UTC (E-63 point 1), `session_01FE9mEtaJmE4zdrRNHC2YkY`: the bar's part first, the list's players' arm, one minting with the two amendments, K3 and K4 and THE OWNER'S PICTURE AS THE RIBBON (E-65 point 6; the drawing withdrawn), then the bar's owner's face measured first; UNIT C BUILT `537b57fe41` (E-66 point 5); UNIT A BUILT `7319a5e001` (E-67 point 7) | `lane/dossier-look-frame-2026-12-11` | 69ccaf0b81 | `prompts/START-LOOK-FRAME-4.txt` | `LOOK FRAME 4 BUILT <sha>` or `LOOK FRAME 4 STOP <where>` |
+| SERVER-VEIL 17 (builder, by pointer and by guarantee), successor of SERVER-VEIL 16; BRIEFED (E-61 point 5): STALE, the fact UNMARKED, a power's earlier names, the proofs; SEATED 23:48 UTC (E-66 point 3), `session_01FE9mEwAvfG7TLTpCF5X6i2`; STALE found again, a key ruled an address (E-67 point 6); STALE CURED `2685ac3f0`; UNMARKED and FORMER measured and ruled, the ratchet's red named (E-69 point 2); its order now: STALE-KEY, unit 4, REACH's answer, its close | `lane/server-veil-2026-12-06` | 8d174b51b2 | `prompts/START-SERVER-VEIL-17.txt` | `SERVER-VEIL 17 BUILT <sha>` or `SERVER-VEIL 17 STOP <where>` |
+| LOOK FRAME 4 (builder), successor of LOOK FRAME 3; BRIEFED (E-62 point 2); SEATED 22:56 UTC (E-63 point 1), `session_01FE9mEtaJmE4zdrRNHC2YkY`: the bar's part first, the list's players' arm, one minting with the two amendments, K3 and K4 and THE OWNER'S PICTURE AS THE RIBBON (E-65 point 6; the drawing withdrawn), then the bar's owner's face measured first; UNIT C BUILT `537b57fe41` (E-66 point 5); UNIT A BUILT `7319a5e001` (E-67 point 7); UNIT M BUILT `90f363ea0c`, its pictures `a68cd05173` (E-69 point 5); on C2's measure | `lane/dossier-look-frame-2026-12-11` | 69ccaf0b81 | `prompts/START-LOOK-FRAME-4.txt` | `LOOK FRAME 4 BUILT <sha>` or `LOOK FRAME 4 STOP <where>` |
 | LOOK HOUSES 6 (builder), successor of LOOK HOUSES 5; BRIEFED (E-67 point 5): Power alone, the guard red and whole, then the twin as E-66 point 4 rules; SEATED 00:20 UTC on 2026-12-12 (E-68 point 1), `session_01FE9mEvFrZBMEoTa4YdX5RL` | `lane/dossier-look-houses-2026-12-11` | dac8870aee | `prompts/START-LOOK-HOUSES-6.txt` | `LOOK HOUSES 6 BUILT <sha>` or `LOOK HOUSES 6 STOP <where>` |
 | SITE-PAGE CREATE S (builder), successor of R; BRIEFED, NOT YET SEATED (E-68 point 4 (a)): (m) first, then (b), (d), (e), (h); it takes the fourth place when LOOK LEDGER PICTURES 1 closes | `lane/site-page-create-2026-12-08` | 61ebac7b4d | `prompts/START-SITE-PAGE-CREATE-S.txt` | `SITE-PAGE CREATE S BUILT <sha>` or `SITE-PAGE CREATE STOP (S, <where>)` |
-| LOOK LEDGER 5 (builder), successor of LOOK LEDGER 4; BRIEFED, NOT YET SEATED (E-68 point 4 (b)): K5, the section fold's form into the kit, then LOOK LEDGER 3's three units; the fourth place after SITE-PAGE CREATE S | `lane/dossier-look-f2-2026-12-05` | 302143f90b | `prompts/START-LOOK-LEDGER-5.txt` | `LOOK LEDGER 5 BUILT <sha>` or `LOOK LEDGER 5 STOP <where>` |
+| LOOK LEDGER 5 (builder), successor of LOOK LEDGER 4; BRIEFED, NOT YET SEATED (E-68 point 4 (b)): K5, the section fold's form into the kit, then UNIT L, the link's form on the ledger's twins (E-69 point 4; the start file rewritten), one minting, then LOOK LEDGER 3's three units; the fourth place after SITE-PAGE CREATE S | `lane/dossier-look-f2-2026-12-05` | 302143f90b | `prompts/START-LOOK-LEDGER-5.txt` | `LOOK LEDGER 5 BUILT <sha>` or `LOOK LEDGER 5 STOP <where>` |
+| SERVER-VEIL 18 (builder, by pointer and by guarantee), successor of SERVER-VEIL 17; NOT YET BRIEFED (E-69 point 2 (g)): a power's earlier names (unit 3 of its predecessor's start file, the field `formerNames`, the stop lifted), UNMARKED's one cure, the class of the ratchet's two rows confirmed, REACH if it is not answered; its start file is written from SERVER-VEIL 17's close | `lane/server-veil-2026-12-06` | (its predecessor's close) | owed | `SERVER-VEIL 18 BUILT <sha>` or `SERVER-VEIL 18 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -630,6 +631,13 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   SEATED: SITE-PAGE CREATE S ((m) first, the census's rows signed by the chair) and LOOK LEDGER 5 (K5 first). THE
   FOURTH PLACE'S ORDER: SITE-PAGE CREATE S when LOOK LEDGER PICTURES 1 closes, then LOOK LEDGER 5, then the people's
   first seat.
+- THE SERVER VEIL'S RULINGS AND THE FRAME'S UNIT M (E-69, written 00:44 UTC on 2026-12-12): STALE is cured on the
+  veil's lane (`2685ac3f0`); STALE-KEY is in, REACH is asked by message, UNMARKED gains one cure and a power's earlier
+  names (the field `formerNames`) go on, both for SERVER-VEIL 18; a census ratchet stands red at that lane's base by
+  named rows, admitted at the lane's landing by the ratchet's own governed write and signed there by the chair. A link
+  on Economics' twin draws the old default: the ledger twins' cure, LOOK LEDGER 5's unit L (its start file rewritten);
+  E-28 point 6 corrected. LOOK FRAME 4's unit M is built (`90f363ea0c`) with the owner's ribbon as two pictures
+  carried in the page; the chair took its pictures with the site's fonts and sent two to the owner at 00:40 UTC.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -750,6 +758,14 @@ pass by eye too.
    into the kit's (`src/styles/organicDevices.css`) on the look's own lane. Until a family has picked K5 its pages
    draw a section fold as a plain heading; a family that added a form of its own for it in a page's sheet has broken
    the ruling, and the joiner removes it. Item 18's order gains K5 at its end.
+21. THE READER-WITH-NO-WRITER RATCHET AT THE SERVER VEIL'S LANDING (E-69 point 2 (e) and (f)): `node
+   scripts/check-observed-shape-readers.mjs` stands red on `lane/server-veil-2026-12-06` by named identities, two
+   brought by SERVER-VEIL 15's commit `384ec364e` in the client twin's file and one more once a power's earlier names
+   are built (`formerNames` on a power's row). The lane's STATE names each under the label RATCHET, with its class.
+   The joiner admits them at that lane's landing by the ratchet's own governed write, in ONE rung for the lane's cause
+   on the joined tree: the two as ordinary identities with class and lane, the third TAGGED as an explained writer
+   (the maker's rename). No inventory line is edited by hand, and no lane mints a rung of its own. The chair signs the
+   rung's figures old beside new, having read the diff; an identity beyond the named ones is a STOP for a builder.
 
 ## The owner: what is with him now
 
@@ -782,8 +798,11 @@ pass by eye too.
    first). THE DRAWN RIBBON IS WITHDRAWN. The ribbon is his second picture, cut out of its paper by the chair, its
    shadow laid back under it as a layer of its own by his word of 23:37 UTC: `ribbon/ribbon-body.png` and
    `ribbon/ribbon-shadow.png` on this record, with the source and the tool. Sent to him in place at 23:46 UTC on
-   2026-12-11. Its red is the picture's own and does not follow the rubric colour. The sample pages carry the drawing
-   until LOOK FRAME 4's unit M. Silence is not approval: a strike of his undoes it.
+   2026-12-11. Its red is the picture's own and does not follow the rubric colour. SINCE LOOK FRAME 4's UNIT M
+   (`90f363ea0c`, E-69 point 5) THE SAMPLE PAGES CARRY HIS PICTURE, the page holding the two files as data of their
+   own bytes; the chair took the pictures of the shut dossier with the site's own fonts and sent them to him at 00:40
+   UTC on 2026-12-12, with the narrated choice and the phone's opened list old beside new. Silence is not approval: a
+   strike of his undoes it.
 6. NEVER ASKED AGAIN: the Kickstarter line; the mail; the maker's player view. NEVER PITCHED AGAIN: the tan paper. THE
    MAP stays tabled. His standing words: T-68 point 4.
 7. SENT TO HIM TODAY FOR HIS VETO, each old beside new with its wave and its tree (nothing is built on a strike he has
@@ -837,5 +856,7 @@ THE ONE CHECKLIST AS IT STANDS (kept current; each line needs his hands, none hi
 the merge): (1) the Terms' sentence on the living world, with a lawyer's reading (E-51 point 5 (g)). (2) The server
 veil's migration: the table of the bodies it changes, in that lane's STATE, each hash old beside new, applied by his
 hands (E-60 point 4 (c)); with it, the named limit of a power's earlier names once that cure is built (E-60 point 5
-(c)). (3) The migrations, the deploy and their order, as the sixteenth chair's pick-up file gives them. (4) LAST: the
-merge of pull request 75, made with him.
+(c)). Said to him with it, needing no hands: what the lane's guarantee covers and what it leaves to the page as the
+product is built (E-69 point 2 (d)), and the census ratchet's raise by named rows at that lane's landing, each with
+its cause (E-69 point 2 (e)). (3) The migrations, the deploy and their order, as the sixteenth chair's pick-up file
+gives them. (4) LAST: the merge of pull request 75, made with him.

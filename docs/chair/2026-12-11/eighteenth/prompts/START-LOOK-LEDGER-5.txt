@@ -1,6 +1,7 @@
 LOOK LEDGER 5: the start file (a builder of the eighteenth chair, on the look's own lane; K5, the section fold's form
-into the kit, which the houses' bill and every later twin wait on; then the three units LOOK LEDGER 3 left: the stale
-sample towns, the failed card's colour, Resources' pages; written 00:25 UTC on 2026-12-12)
+into the kit, which the houses' bill and every later twin wait on; then the three units LOOK LEDGER 3 left: the link's
+form on the ledger's twins; then the stale sample towns, the failed card's colour, Resources' pages; written 00:44 UTC
+on 2026-12-12, in place of the file of 00:25 UTC, which no seat was given)
 
 You are LOOK LEDGER 5, a builder of the eighteenth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
@@ -22,9 +23,9 @@ WHAT YOU READ FIRST. (1) On your lane, the first section of `docs/chair/2026-12-
 "# LOOK LEDGER 4", WHOLE: K3 and K4, the one minting and its proof, its CLOSE and RESUME PLAN; the section "# LOOK
 LEDGER 3" for K1's minting and its proof that nothing but the pill moved, which is your model. (2) On the chair's
 record, in `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-34 whole (the pattern's ten conditions);
-E-57 point 6; E-58 points 1 and 2; E-63; E-66 point 1; E-67 points 2 and 3; E-68 point 2; and every entry newer than
-this file that names the look, the kit or your seat. (3) The kit's two files whole;
-`src/styles/organicEconomicsLedger.css` whole; the kit's tests under `tests/ui/`. (4) Of
+E-57 point 6; E-58 points 1 and 2; E-63; E-66 point 1; E-67 points 2 and 3; E-68 point 2; E-28 point 6 and E-38 point
+5 (the link's form); E-69; and every entry newer than this file that names the look, the kit or your seat. (3) The
+kit's two files whole; `src/styles/organicEconomicsLedger.css` whole; the kit's tests under `tests/ui/`. (4) Of
 `prompts/START-LOOK-LEDGER-3.txt` on the record: its paragraphs UNIT 2, UNIT 3, UNIT 4, GUARANTEES OF EVERY UNIT,
 THREE LOOK LANES RUN AT ONE TIME and NOT YOURS, which bind you word for word, with K5 in the place of its "units K1
 and K2" where it says in which units the kit is yours.
@@ -52,14 +53,38 @@ marker's two marks are the kit's small fold's. PROOF BY PIXEL, in a browser, sai
 page of Economics' and Resources' twins, at 1440 and at 390, equal before and after. FOR EVERY OTHER PAGE THAT HOLDS A
 SECTION FOLD: what it gains, old beside new, and one picture pair pushed alone for the chair, which goes to the owner.
 THE SHA GOES TO THE CHAIR AT ONCE: the chair names it on the record and each family picks it at its next minting.
-THE COMMIT AFTER IT mints again every sample page that moves, with the proof that nothing on them moved but the kit's
-sheet and what the section fold gains, as K1's minting showed for the pill.
+UNIT L, A NAME THAT IS A LINK ON THE LEDGER'S TWINS (E-28 point 6 as E-38 point 5 keeps it; E-69 point 4). FOUND IN
+THE APP by the pictures seat: under Economics' "Shadow economy" the desk paragraph prints a power's name as a link,
+and the twin draws it in the mention part's own default, gold and bold, as today's live tab does. E-28 point 6 said
+that Economics' twin carries no link: that was wrong, and E-69 corrects it. Resources' twin draws the same paragraph
+part. RULED: ON A REBUILT TAB A NAME THAT IS A LINK IS DRAWN IN THE COLOUR AND WEIGHT OF THE WORDS AROUND IT, WITH THE
+KIT'S HAIRLINE UNDERLINE; IT IS THE TWINS' CURE, and the mention part's own default stays for today's tabs.
+MEASURE FIRST, a short table to the chair and into STATE, nothing built: every place in the two twins and in the parts
+they share where a mention, an entity link or any other link is drawn, each with what it is handed today and how it is
+drawn (colour, weight, underline; at rest, under a pointer, holding the keyboard's focus); and, read by name on
+`lane/dossier-look-houses-2026-12-11` and never pushed by you, how the houses' twins hand a link its form
+(`src/design/organic/lookLink.js`, the mention mirrors in the two houses' twins, and the link-form arm in their guards
+with its `AsTheApp`).
+THE BUILD, ONE COMMIT, red first: `src/design/organic/lookLink.js` is created on your lane BYTE FOR BYTE as the
+houses' branch holds it (say the sha256 of both in STATE), so that the two branches meet as one file at their join;
+the twins hand it to every link they draw; the kit's files, the mention part's file and the live link's file are not
+edited. THE ARM, with a plant: under the app's own providers, on both fixture towns and in every state of the guard's
+table, on the owner's page and on a players' page, every link on Economics' and Resources' twins carries the look's
+form and none carries the mention part's default; the focus ring stands as before. THE CURE CHANGES HOW A LINK IS
+DRAWN AND NEVER WHETHER A NAME IS A LINK: the pattern guard stays green in every state, and if a name becomes a link
+or stops being one anywhere, STOP. No pinned total moves (the raw colour budget above all); one that would rise is a
+STOP.
+PICTURES, pushed alone: the link's three states old beside new, at 1440 and at 390, in the app as the pictures seat
+took them (its tools are on `lane/dossier-look-ledger-pictures-2026-12-11`, read by name).
+THE COMMIT AFTER UNIT L mints again every sample page that moves, with the proof that nothing on them moved but the
+kit's sheet, what the section fold gains and, where a minted page draws a link, the link's form, as K1's minting
+showed for the pill.
 NOTHING OF THE HOUSES' BRANCH IS YOURS TO CHANGE: what the bill's own sheet must lose or change when K5 is picked
 there is a line of your table for the chair, who orders it of the houses' seat.
 
-THEN, IN THIS ORDER, AS `START-LOOK-LEDGER-3.txt` WORDS THEM: UNIT 2, the look's stale sample towns; UNIT 3, the
-failed card's colour; UNIT 4, Resources' four sample pages with your own two pictures. A unit is not started that
-cannot be pushed whole; what is left goes into your close's RESUME PLAN.
+THEN, AFTER THE MINTING, IN THIS ORDER, AS `START-LOOK-LEDGER-3.txt` WORDS THEM: UNIT 2, the look's stale sample
+towns; UNIT 3, the failed card's colour; UNIT 4, Resources' four sample pages with your own two pictures. A unit is
+not started that cannot be pushed whole; what is left goes into your close's RESUME PLAN.
 
 STATE is the look's own `STATE.md`, current at every push, in a new FIRST section "LOOK LEDGER 5" whose first line
 says `git rev-parse HEAD` at seating: the measure's table whole; each commit with its arm red at its base and green at
@@ -71,6 +96,6 @@ that picks it; and at the close a RESUME PLAN a successor can start from alone. 
 
 YOUR CONTEXT LINE: 330,000 by your own estimate. End each message to the chair with one line, `context, by my
 estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table: K5's measure with the bill's two pictures'
-sha; K5's sha at once; the minting's sha; unit 2's measure; a STOP at once; the close. Before each new unit and before
-your close, fetch the chair's record and read the chair's entries newer than your seating that name the look, the kit
-or your seat (COMMON point 12).
+sha; K5's sha at once; unit L's table, then its sha with its pictures' sha; the minting's sha; unit 2's measure; a
+STOP at once; the close. Before each new unit and before your close, fetch the chair's record and read the chair's
+entries newer than your seating that name the look, the kit or your seat (COMMON point 12).

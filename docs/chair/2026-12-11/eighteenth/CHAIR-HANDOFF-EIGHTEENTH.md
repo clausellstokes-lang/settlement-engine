@@ -3839,3 +3839,121 @@ The pick-up file beside this one is kept current; this file is the record of rul
     SITE-PAGE CREATE S; after that seat the look's third lane, LOOK LEDGER 5; the people's first seat after it, on a
     branch cut from the look's lane once K5 stands on it. The frame's and the houses' chains keep their places: LOOK
     FRAME 5's and LOOK HOUSES 7's start files are written when their predecessors' closes say what is left.
+- **E-69 THE SERVER VEIL'S RULINGS BY LABEL (STALE CURED; STALE-KEY, REACH, UNMARKED, FORMER); A CENSUS RATCHET RED AT
+  THAT LANE'S BASE AND WHERE ITS ROWS ARE ADMITTED; A LINK ON THE LEDGER'S TWINS, WITH A CORRECTION; THE FRAME'S UNIT
+  M WITH THE OWNER'S RIBBON, ITS PICTURES TAKEN BY THE CHAIR AND SENT (written 00:44 UTC on 2026-12-12).** Every time
+  in this entry is of 2026-12-12.
+  - 1. PUSH 67 LANDED: the record at 6041d16e37f937784800f6d11c13650684e6040f, the remote equal, 00:28 UTC (E-68 and
+    the two start files).
+  - 2. SERVER-VEIL 17: five messages, queued 00:20 to 00:27 UTC, read by the chair at 00:31; ruled in one message at
+    00:38 UTC. Every particular stays in the messages; this entry carries labels.
+    - (a) STALE IS CURED: `2685ac3f0` (STATE `d24fb7725`), its arm red first at the seating tip and four of four
+      green, four plants each restored equal by sha256, the lane's gates by name 309 of 309, the strict types at their
+      ceiling. ACCEPTED on the seat's report. One limit that the seat named (an address of one form) is accepted as a
+      NAMED LIMIT and goes before the lane's reader by its label.
+    - (b) THE CHAIR'S RULING OF 00:09 UTC HAD NOT REACHED THE SEAT when it wrote STATE at 00:17 (STATE said that
+      STALE-KEY waited on a ruling), though the tool had answered "delivered". The ruling went again inside the 00:38
+      message: STALE-KEY IS IN, before unit 4, as E-67 point 6 words it. LESSON: when a seat's next message does not
+      show that it holds a ruling, the ruling is sent again at once; "delivered" is the tool's word, not the seat's.
+    - (c) REACH is the label of the question E-67 point 6 asked (how far the second sentence reaches): by message
+      only, nothing built; answered after unit 4 if the seat's line holds, else it stands in its RESUME PLAN.
+    - (d) UNMARKED IS RULED. The fact was measured by execution beside a control and went by message. ONE CURE IS
+      RULED, FOR THE SUCCESSOR. Its guarantee: A SHARE THAT CARRIES NO VEIL MARK IS SHOWN, ON EVERY ROAD, AS A SHARE
+      MARKED WITH THE DEFAULT SET. Its form: at the page's own door; no migration, nothing stored, no writer changed;
+      the arm red first, with its plant. What lies outside the lane's guarantee stays as the product is built and
+      nothing is built for it; the chair names it to the owner on the one checklist.
+    - (e) A SIXTH RED AT THE LANE'S BASE, THE LANE'S OWN, found by the seat and not cured by it (right): `node
+      scripts/check-observed-shape-readers.mjs`, the ratchet of a reader with no writer, exits 1 at the seating tip
+      and at the seat's tip with the same two new identities in the client twin's file, brought by SERVER-VEIL 15's
+      commit `384ec364e`; no arm list of the lane ran that check. RULED, the chair having read the tool's header and
+      its admission law and the two reads in the twin's file: (i) NOT A FAULT OF THE CODE: each is the twin's read of
+      a mark that the served copy's own rule drops wherever it stands, and no writer of the product puts that mark on
+      that shape; the reads stay, on both sides; the successor confirms that class by execution with one made record,
+      and a difference between the chain and the twin there is a find. (ii) NO HAND CURES IT AND NO LANE MINTS FOR IT.
+      The ratchet's inventory is never hand-edited; its own governed write admits a new identity by cause, an ordinary
+      one with its class and lane, and an explained writer TAGGED where the corpus runs no such writer and the tool's
+      own probe finds the key in the writer named. THE ADMISSION IS MADE AT THE LANE'S LANDING, IN ONE RUNG FOR THE
+      LANE'S CAUSE, by the landing's builder on the joined tree, because a rung minted on a lane would collide with
+      another lane's. (iii) Until then THE LANE CARRIES THE RED BY NAME: its STATE, a block under the label RATCHET,
+      holds each identity with its file, its count, the commit that brought it, its class, and the tool's own report
+      lines. (iv) THE CHAIR SIGNS THE RUNG'S FIGURES OLD BESIDE NEW AT THE LANDING (E-49 point 1 (c)), having read the
+      diff; the owner is told it as a raise of that census by named rows, each with its cause. It is not a figure
+      taken again to get green: each identity is classed first, and one that is a fault is cured in the code.
+    - (f) FORMER: THE MEASURE IS ACCEPTED. The field's name is `formerNames`, a list on a power's row, unused anywhere
+      today. THE STOP AT ITS ROW (c) IS LIFTED, FOR THE SUCCESSOR: the identity the field brings to the same ratchet
+      is an explained writer (the maker's rename writes it, and the corpus runs no rename), admitted TAGGED in the
+      same one rung at the landing; unit 3 is built with the ratchet red on exactly the named identities, and any
+      other new identity is a STOP. GUARANTEE (ii) OF UNIT 3 HOLDS ON EVERY ROAD WITHOUT EXCEPTION, the road on which
+      a maker reveals his own page included: the field is the veil's own bookkeeping, no page prints it, and that road
+      reveals what the maker's page shows; the body changed for it takes its row in unit 4's table. The three writers
+      that the seat named as unable to write the field are accepted as named, with their reasons.
+    - (g) THE SEAT'S ORDER NOW: STALE-KEY, unit 4 (the hash run and the table), REACH's answer if its line holds, its
+      close. ITS SUCCESSOR, SERVER-VEIL 18, takes unit 3's cure and UNMARKED's cure; its start file is written when
+      the close says what is left.
+  - 3. LOOK LEDGER PICTURES 1, THE MEASURE ACCEPTED (queued 00:24 UTC). Three towns, each for what the others lack: a
+    city of 9,421 as the main town (the best of 410 cities it surveyed for what the two tabs can show), a besieged
+    city of 12,364 for the stopped trade and the failed card alone, a metropolis of 152,219 for the largest figure
+    alone. THE SAME TOWN ON BOTH SIDES: the bar prints the one population on all sixteen pages; Economics' figures are
+    equal as a multiset on the players' page (34 of 34) and on the owner's but for the one figure the twin states
+    once; Resources prints no digit and its words are equal both ways (101 on the owner's page, 64 on the players').
+    The players' page comes through the gallery's door with its read answered from fixed data. THE FACES, each shown
+    in use: today the sans at 13 px for the body and 11 for a figure; rebuilt, the serif at 18 px for both, the
+    figures tabular. THE HEIGHTS, the tab alone, today beside rebuilt: Economics, the owner's page 6,104 and 9,247 px
+    at 1440, 10,937 and 11,784 at 390; the players' page 5,372 and 7,913 at 1440, 11,276 and 10,792 at 390; Resources,
+    the owner's page 758 and 1,244 at 1440, 1,097 and 1,640 at 390. The folds at first paint are the same on both
+    sides. The rebuilt page is half as long again at a desk: that is the look's type as the owner chose it on the
+    samples, and it goes to him with the pictures as a figure. The seat's two time labels ran ahead of the clock, and
+    it was told (rule 29).
+  - 4. A FAULT FOUND IN THE APP BY THAT SEAT, AND RULED (queued 00:30 UTC; the ruling sent 00:38 UTC): A LINK ON
+    ECONOMICS' TWIN. Under "Shadow economy" the desk paragraph prints a power's name as a link, and the twin draws it
+    in the mention part's own default (gold, bold, a half-gold underline), as today's tab does; nothing changes under
+    a pointer, and the focus ring is the gold outline. Resources' twin draws the same paragraph part. CORRECTED (rule
+    18): E-28 point 6 says that "Economics' twin carries no link, so the pattern's first twin never met the question".
+    WRONG: it carries one wherever its desk paragraph names a power that resolves; no sample page showed it, because a
+    minted page resolves no name, and no guard read a link's form there. RULED: E-28 point 6 as E-38 point 5 keeps it
+    binds the ledger's twins as it binds the houses': a name that is a link is drawn in the colour and weight of the
+    words around it with the kit's hairline underline. IT IS THE TWINS' CURE, not a unit of the mention part, whose
+    own default stays for today's tabs. LOOK LEDGER 5 builds it as its unit L, after K5:
+    `prompts/START-LOOK-LEDGER-5.txt` is rewritten for it (its first paragraph says "written 00:44 UTC on
+    2026-12-12"), in place of the file of 00:25 UTC, which no seat was given. The look's module for a link's form is
+    made on the look's lane byte for byte as the houses' branch holds it, so that the two meet as one file. ECONOMICS'
+    AND RESOURCES' SWITCH WAITS ON IT, beside W-90's five conditions. The pictures seat cures nothing; its cut of the
+    link's states goes into its set as found.
+  - 5. LOOK FRAME 4, UNIT M BUILT (queued 00:36 UTC; the lane's tip a68cd05173bc2762b5817b3142eed11093d7aeab). K3
+    `63e63c7a7` and K4 `d2a73e2c1`, picked after the three, the kit's five files equal to the look's lane's at K4 by
+    blob. THE UNIT `90f363ea0c`: one minting; the two amendments; THE OWNER'S RIBBON; the read-only bar drawn on its
+    sample pages by the live part (condition 9, its arm and plant); the case-blind amendment of unit A. Its pictures
+    alone, `a68cd05173`.
+    - (a) THE RIBBON'S FORM, measured first as E-67 point 7 ordered and built without waiting, because every condition
+      held: the record's two files are kept byte for byte beside the sample's part and the page carries each as a data
+      address of its own bytes; the app's policy for pictures already allows that and is not widened; no public file,
+      no build step, no pinned size moves. THE COST: 31,948 characters a rail page (a shut city page 193,266 to
+      195,844 bytes). THE PROOFS: each shut page's three images decode to the two files' sha256; twelve cases (three
+      pages, 1440 and 960, at arrival and pinned) in which the ribbon's box equals the files drawn alone, byte for
+      byte; four widths with no word or rule under the ribbon and nothing cut, the nearest thing 4 px off (2.39 at
+      960). A first run of the third proof proved nothing (the sample scrolls smoothly) and was thrown away and said.
+      THE LIFT: the body up 1 px, the second copy of the shade at half; none under reduced motion.
+    - (b) THE CHAIR READ THE DIFF of the sample's part and of its sheet: the drawing's markup is gone from the import;
+      three images stand in one span hidden from a screen reader; the ribbon's own three tones are gone from the
+      sheet, which writes no colour as a literal again. THE UNIT IS ACCEPTED.
+    - (c) THE NARRATED CHOICE: two of the kit's verbs on the name's line, 44 px each; the view shown in the bar's gold
+      with no line, the other in the bar's ink and underlined because it acts; one group named by the view shown; no
+      box, no circle. THE PHONE'S OPENED LIST OF ACTIONS: under 30rem it spans the row exactly, its top on the row's
+      rule; from 30rem up it keeps its 18rem at the right.
+    - (d) THE PICTURES. The seat's own set draws fallback faces on both sides: a local server for the site's fonts was
+      refused by its permission check and it tried nothing in its place (right); its README says so. THE CHAIR TOOK
+      THE OWNER'S PICTURES ITSELF from the minted pages at a68cd05173, served in scratch with the site's own fonts (no
+      request failed; the four faces loaded), the old side from the same pages at 7319a5e001, LOOKED AT EACH, AND SENT
+      TWO TO THE OWNER AT 00:40 UTC, no question asked: his ribbon on the shut dossier (a desk of 1440 at arrival; the
+      ribbon at twelve times, at rest and lifted; pinned while reading; a desk of 1024 at arrival and scrolled), and
+      the two cures old beside new (the narrated choice; the phone's opened list). MEASURED BY THE CHAIR ON THOSE
+      PAGES: the ribbon's box 54 by 24 at x = 150 where the sheet's left edge stands at 168, so the edge crosses the
+      box at 18 as E-65 rules; pinned at 50.8 from the window's top; at 1024 its left at 2.5 and at 960 at 1.2, inside
+      the window; the opened list at 390 from 12 to 378, the row's own edges, where it had hung from 74 to 362.
+    - (e) THE LIST'S GUARD AND FIVE MINUTES: once, after a worker restart, the file took 350 s (243 s before). RULED:
+      one slow run moves nothing; the seat runs the file three times at a quiet moment and puts the times in STATE; if
+      the middle one passes five minutes the guard is narrowed in the form of E-40 point 4 (ii), in a commit of its
+      own; if it holds under, the guard runs whole as today.
+    - (f) NEXT FOR THE SEAT: C2's measure, the table that says where the frame mounts.
+  - 6. THE COUNT IS FOUR, unchanged: LOOK FRAME 4, SERVER-VEIL 17, LOOK LEDGER PICTURES 1, LOOK HOUSES 6. The people's
+    forms are the next entry.
