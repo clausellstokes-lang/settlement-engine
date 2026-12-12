@@ -200,6 +200,18 @@ line, named: a ground held up by magic, and a siege's stop of a house (read at p
 `class: true`; (c) `trade_access` had exactly where the road is open; (d) the road by sea under a siege counted open;
 (e) the households' two JUDGED rows (wear, burn); (f) the sixth state SHORT and the state of a service over the road.
 
+## THE CHAIR'S MESSAGE OF 06:12 UTC (queued then; it reached this seat at 06:36, after A0 was sent), HELD
+
+ONE PICK: `git cherry-pick e50f0ac40796c06bc9b8573734def765504e4e51` (SUPPLY 1's kit labels; goods 216 to 213:
+`arcane_supplies`, `ship_stores`, `fine_cloth_goods` out) applied cleanly on `599aa048c4` as `7ddbf87d15`; the table's
+sha256 `69d5da0719c7b3637ca907d9432158e557e5b2ee6e4937d76b6c5a1d7e6b576f`, equal to SUPPLY 1's STATE; the two supply tests
+green, 321 of 321 (06:37 UTC). A0 names none of the three goods that left.
+READ: the supply branch's STATE at `ee6694b4a0`, "THE CHAIR'S RULING OF 06:02 UTC". Beside the seating message: NO
+DIFFERENCE OF SUBSTANCE (the ordered list, home first, the first carried member bought; the class mark and its arm; one
+shape for a house of trade; one closed field for a service over an open road, finance among them, with no road the house
+short). Two points that ruling leaves open and A0 proposes: whether a house takes every member made at home (A0 (4));
+and that `trade_access` is had exactly where the road is open (A0 (5)).
+
 ## RESUME PLAN (a successor starts here alone)
 
 READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), the record's
