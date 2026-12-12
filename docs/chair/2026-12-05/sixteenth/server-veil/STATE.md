@@ -1664,16 +1664,98 @@ share's page (no overrides; a member entry and no mark) equals the page of the s
 control: the default set moves each road's page (the same row marked with every default revealed). RED FIRST before the
 cure (the gallery road, town 0, no overrides). PLANT the party link's condition put back: red. Restored: `gallery.js`
 sha256 13779402e72b802a522d29ed57f48609b1428911ad8e6cc962b716caf6e2326c before and after.
-THE STOP (sent to the chair 05:01 UTC; a ruling is asked): the cure is NOT COMMITTED. Of the 96 test files that read the
-door (run by name, with the lane's arm files), six (seven cases) pin the contract the guarantee changes: an unmarked gallery
-share is served as before (`tests/lib/gallery.test.js`, `tests/lib/partyLinkClient.test.js` (its title names the owner's
-ruling on the pre-veil pages), `tests/security/ledgerLeakChronicle.test.js`, `ledgerLeakCriminalIncomeRoads.test.jsx`,
-`ledgerLeakPartyAndCampaign.test.jsx` (2)). The cure lands only with those cases inverted, which is other lanes' text and an
-owner's reservation: not this seat's to change without a ruling. The cure (one condition in `sanitizeDossier`) and the
-arm wait in the seat's scratch; a successor rebuilds them from this section in minutes.
+THE STOP (sent to the chair 05:01 UTC) AND ITS RULING:
+RULED (the chair's message of 05:08 UTC on 2026-12-12): INVERT THE CASES, titles included, in the cure's own commit, each an
+equality with the same share marked with the default set; red against the plant, green on the cure. A CORRECTION: the
+cases are SIX in FIVE files (the STOP's "seven in six" counted `printedFiguresOnPlayersPage`, red at the base).
+| file | cases before / after | the inverted case | plant (the condition put back) | cure |
+| --- | --- | --- | --- | --- |
+| `tests/lib/gallery.test.js` | 50 / 50 | a share exported before the veil (no reserved key) | red | green |
+| `tests/lib/partyLinkClient.test.js` | 7 / 7 | an unmarked LISTED gallery page | red | green |
+| `tests/security/ledgerLeakChronicle.test.js` | 12 / 12 | a share made before the veil (no mark) | red | green |
+| `tests/security/ledgerLeakCriminalIncomeRoads.test.jsx` | 3 / 3 | anchored: an UNMARKED gallery share | red | green |
+| `tests/security/ledgerLeakPartyAndCampaign.test.jsx` | 8 / 8 | the record holds the two houses ...; anchored: ... every one of these | red, red | green |
+Every other case of the five files: green and untouched (80 of 80 on the cure). Where a case anchored a neighbour's
+negative (the criminal row, the houses, the economy's names), the anchor now stands on the served record, in the same case.
+THE ARM (u) and the plant as above; `gallery.js` restored, sha256 13779402e72b802a522d29ed57f48609b1428911ad8e6cc962b716caf6e2326c.
+GREEN BY NAME: the 96 files that read the door, the lane's arm files with them: 95 green (the five above re-run after the
+inversion; the other 90 in the run of 05:01 UTC on the same cure), the one red `printedFiguresOnPlayersPage` (the base's).
+eslint on the changed files exit 0. No visible word changes.
+TESTS WHOSE TEXT THIS SEAT EDITED, before and after word for word (the diff's removed and added lines, each file's own):
+- `tests/lib/gallery.test.js`:
+  BEFORE import { isVeiled, veilGroupingsOf } from '../../src/domain/display/galleryVeil.js';
+  AFTER  import { isVeiled, veilGroupingsOf, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+  BEFORE   it('a share exported before the veil (no reserved key) projects exactly as before', async () => {
+  AFTER    it('a share exported before the veil (no reserved key) is shown as the same share marked with the default set', async () => {
+  BEFORE     expect(dossier.settlement.institutions[0].desc).toBe('A chapter of organised crime.');
+  BEFORE     expect(veilGroupingsOf(dossier.settlement)).toEqual([]);
+  AFTER      expect(dossier).toEqual(await fetchRow(dossierRow(writeShareVeil({ npc_1: { revealDm: false } }, []))));
+- `tests/lib/partyLinkClient.test.js`:
+  BEFORE   it('an unmarked LISTED gallery page is unchanged (the owner rules on the pre-veil pages)', async () => {
+  BEFORE     serve({ galleryRow: {
+  AFTER    it('an unmarked LISTED gallery page is shown as the same page marked with the default set (E-69 point 2 (d))', async () => {
+  AFTER      const row = (overrides) => ({
+  BEFORE       gallery_share_dm: false, gallery_member_overrides: {},
+  BEFORE     } });
+  AFTER        gallery_share_dm: false, gallery_member_overrides: overrides,
+  AFTER      });
+  AFTER      serve({ galleryRow: row({}) });
+  BEFORE     expect(JSON.stringify(listed.settlement)).toContain('housekeeping-note-text');
+  AFTER      serve({ galleryRow: row(writeShareVeil({}, [])) });
+  AFTER      expect(listed.settlement).toEqual((await fetchPublicDossier('highkeep01')).settlement);
+- `tests/security/ledgerLeakChronicle.test.js`:
+  BEFORE   it('a share made before the veil (no mark) prints the chronicle exactly as before', async () => {
+  AFTER    it('a share made before the veil (no mark) is shown, its chronicle with it, as the same share marked with the default set', async () => {
+  BEFORE     expect(d.chronicle).toEqual(LOG);
+  AFTER      expect(d).toEqual(await page(town(), writeShareVeil({}, [])));
+- `tests/security/ledgerLeakCriminalIncomeRoads.test.jsx`:
+  AFTER  import { writeShareVeil } from '../../src/domain/display/galleryVeil.js'; // SERVER-VEIL 18 (UNMARKED)
+  BEFORE /** A gallery row with NO veil mark (exported before the veil): projected exactly as before. */
+  BEFORE async function unmarkedGalleryPage(town) {
+  BEFORE   H.answer = { get_gallery_dossier: [{ id: 'g1', name: town.name, tier: town.tier, public_slug: 'g', data: served(town), gallery_share_dm: false, gallery_member_overrides: {} }] };
+  AFTER  /** A gallery row with NO veil mark (exported before the veil), or with the overrides given. */
+  AFTER  async function unmarkedGalleryPage(town, overrides = {}) {
+  AFTER    H.answer = { get_gallery_dossier: [{ id: 'g1', name: town.name, tier: town.tier, public_slug: 'g', data: served(town), gallery_share_dm: false, gallery_member_overrides: overrides }] };
+  BEFORE   it('anchored: an UNMARKED gallery share serves the generic criminal row and the capture share as before', async () => {
+  BEFORE     const e = await unmarkedGalleryPage(shadowTown());
+  BEFORE     expect(e.economicState.incomeSources.map(r => r.source)).toEqual(['Fishing', 'Black Market Revenue']);
+  BEFORE     expect(e.economicState.safetyProfile.blackMarketCapture).toBe(15);
+  AFTER    it('anchored: the served record holds the generic criminal row and the capture share, and an UNMARKED gallery share is shown as the same share marked with the default set', async () => {
+  AFTER      const r = served(shadowTown());
+  AFTER      expect(r.economicState.incomeSources.map(x => x.source)).toEqual(['Fishing', 'Black Market Revenue']);
+  AFTER      expect(r.economicState.safetyProfile.blackMarketCapture).toBe(15);
+  AFTER      expect(await unmarkedGalleryPage(shadowTown())).toEqual(await unmarkedGalleryPage(shadowTown(), writeShareVeil({}, [])));
+- `tests/security/ledgerLeakPartyAndCampaign.test.jsx`:
+  BEFORE   it('the record holds the two houses, and an UNMARKED gallery share (exported before the veil) still prints them as before', async () => {
+  AFTER    it('the record holds the two houses, and an UNMARKED gallery share (exported before the veil) is shown as the same share marked with the default set', async () => {
+  BEFORE     const legacy = await galleryPage(born, {});
+  BEFORE     const text = JSON.stringify(legacy);
+  AFTER      const text = JSON.stringify(pub);
+  BEFORE     expect(text).toContain(guild.desc);
+  BEFORE     expect(legacy.economicState.incomeSources.map(r => r.source)).toContain("Thieves' Guild Revenue");
+  AFTER      expect(pub.economicState.incomeSources.map(r => r.source)).toContain("Thieves' Guild Revenue");
+  AFTER      expect(await galleryPage(born, {})).toEqual(await galleryPage(born, writeShareVeil({}, [])));
+  BEFORE   it('anchored: an UNMARKED gallery share serves every one of these as before', async () => {
+  BEFORE     const e = await galleryPage(econTown(), {});
+  AFTER    it('anchored: the served record holds every one of these, and an UNMARKED gallery share is shown as the same share marked with the default set', async () => {
+  AFTER      const e = served(econTown());
+  BEFORE     expect((await galleryPage(joinTown(), {})).economicState.activeChains).toHaveLength(1);
+  BEFORE     expect((await galleryPage(composedTown(), {})).pressureSentence).toMatch(/north quay/);
+  AFTER      expect(served(joinTown()).economicState.activeChains).toHaveLength(1);
+  AFTER      expect(served(composedTown()).pressureSentence).toMatch(/north quay/);
+  AFTER      for (const town of [econTown, joinTown, composedTown]) expect(await galleryPage(town(), {})).toEqual(await galleryPage(town(), writeShareVeil({}, [])));
+- `src/lib/gallery.js`:
+  BEFORE   // marks the share so the one default set applies). The gallery read keeps an unmarked listed
+  BEFORE   // page as it was (the owner rules on the pre-veil pages: the lane's STOP).
+  BEFORE   const veilOverrides = partyLink && !readShareVeil(row.gallery_member_overrides).marked
+  AFTER    // marks the share so the one default set applies). UNMARKED (SERVER-VEIL 18; the chair's E-69 point 2 (d)): A SHARE THAT
+  AFTER    // CARRIES NO VEIL MARK IS SHOWN, ON EVERY ROAD, AS A SHARE MARKED WITH THE DEFAULT SET, the gallery read's included.
+  AFTER    const veilOverrides = !readShareVeil(row.gallery_member_overrides).marked
+FOR THE JOINER (unit 2): the five test files above are other lanes' text that this lane now changes, by the chair's ruling
+of 05:08 UTC on 2026-12-12 (E-69 point 2 (d)); and `src/lib/gallery.js :: sanitizeDossier`, one condition and its comment.
 | label | word |
 | --- | --- |
-| UNMARKED | built and proven; NOT COMMITTED: STOP for a ruling on seven cases of six tests |
+| UNMARKED | CURED at the gallery road's page door (the commit after 65078c610; its sha in the next section) |
 
 ## UNIT 3, THE RATCHET'S CLASS: CONFIRMED (the RATCHET block, its last line)
 | label | word |

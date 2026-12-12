@@ -43,7 +43,7 @@ import {
   fetchGalleryMaps, normalizeMapFilters, shareMap,
 } from '../../src/lib/gallery.js';
 import { activeMapFilterCount, emptyMapFilters } from '../../src/components/gallery/galleryMapsFilters.js';
-import { isVeiled, veilGroupingsOf } from '../../src/domain/display/galleryVeil.js';
+import { isVeiled, veilGroupingsOf, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 
 afterEach(() => vi.clearAllMocks());
 
@@ -634,10 +634,9 @@ describe('gallery.js — the gallery veil (X-21, W2-VEIL-A U3)', () => {
     expect(isVeiled(dossier.settlement, 'block:defense.criminalStructure')).toBe(true);
   });
 
-  it('a share exported before the veil (no reserved key) projects exactly as before', async () => {
+  it('a share exported before the veil (no reserved key) is shown as the same share marked with the default set', async () => {
     const dossier = await fetchRow(dossierRow({ npc_1: { revealDm: false } }));
-    expect(dossier.settlement.institutions[0].desc).toBe('A chapter of organised crime.');
-    expect(veilGroupingsOf(dossier.settlement)).toEqual([]);
+    expect(dossier).toEqual(await fetchRow(dossierRow(writeShareVeil({ npc_1: { revealDm: false } }, []))));
   });
 
   // ── W2-VEIL-B U3: SNAPSHOT OR LIVE (X-24) ──────────────────────────────────────────

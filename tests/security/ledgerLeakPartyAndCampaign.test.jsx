@@ -82,16 +82,15 @@ describe('6h: r2-8279 (the reader\'s town): the hidden guild and market on both 
   }, 120_000);
   const GUILD = "Thieves' guild (powerful)";
 
-  it('the record holds the two houses, and an UNMARKED gallery share (exported before the veil) still prints them as before', async () => {
+  it('the record holds the two houses, and an UNMARKED gallery share (exported before the veil) is shown as the same share marked with the default set', async () => {
     const pub = served(born);
     const guild = pub.institutions.find(i => i.name === GUILD);
     expect(guild.desc.length).toBeGreaterThan(12);
-    const legacy = await galleryPage(born, {});
-    const text = JSON.stringify(legacy);
+    const text = JSON.stringify(pub);
     expect(text).toContain(GUILD);
-    expect(text).toContain(guild.desc);
     expect(text).toContain('Whisper market');
-    expect(legacy.economicState.incomeSources.map(r => r.source)).toContain("Thieves' Guild Revenue");
+    expect(pub.economicState.incomeSources.map(r => r.source)).toContain("Thieves' Guild Revenue");
+    expect(await galleryPage(born, {})).toEqual(await galleryPage(born, writeShareVeil({}, [])));
   });
 
   for (const [road, open] of ROADS) {
@@ -138,12 +137,13 @@ describe('6h: LL-7, LL-8, LL-11 and 6c bite on both roads', () => {
     pressureSentence: 'Ring and Guard: the Ring skims every cargo landed at the north quay.',
   });
 
-  it('anchored: an UNMARKED gallery share serves every one of these as before', async () => {
-    const e = await galleryPage(econTown(), {});
+  it('anchored: the served record holds every one of these, and an UNMARKED gallery share is shown as the same share marked with the default set', async () => {
+    const e = served(econTown());
     expect(e.economicState.compound.inst.names).toContain('Smuggling network');
     expect(e.npcs[0].role).toBe('Black Market Fence');
-    expect((await galleryPage(joinTown(), {})).economicState.activeChains).toHaveLength(1);
-    expect((await galleryPage(composedTown(), {})).pressureSentence).toMatch(/north quay/);
+    expect(served(joinTown()).economicState.activeChains).toHaveLength(1);
+    expect(served(composedTown()).pressureSentence).toMatch(/north quay/);
+    for (const town of [econTown, joinTown, composedTown]) expect(await galleryPage(town(), {})).toEqual(await galleryPage(town(), writeShareVeil({}, [])));
   });
 
   for (const [road, open] of ROADS) {

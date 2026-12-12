@@ -149,13 +149,15 @@ describe('R4: the party link fails closed to the default veil', () => {
     } });
     expect((await fetchPublicDossier('u'.repeat(42))).settlement).toEqual(linked.settlement);
   });
-  it('an unmarked LISTED gallery page is unchanged (the owner rules on the pre-veil pages)', async () => {
-    serve({ galleryRow: {
+  it('an unmarked LISTED gallery page is shown as the same page marked with the default set (E-69 point 2 (d))', async () => {
+    const row = (overrides) => ({
       id: 'set-1', public_slug: 'highkeep01', name: 'Highkeep', tier: 'city', data: WITH_HOUSEKEEPING,
-      gallery_share_dm: false, gallery_member_overrides: {},
-    } });
+      gallery_share_dm: false, gallery_member_overrides: overrides,
+    });
+    serve({ galleryRow: row({}) });
     const listed = await fetchPublicDossier('highkeep01');
-    expect(JSON.stringify(listed.settlement)).toContain('housekeeping-note-text');
+    serve({ galleryRow: row(writeShareVeil({}, [])) });
+    expect(listed.settlement).toEqual((await fetchPublicDossier('highkeep01')).settlement);
   });
 });
 

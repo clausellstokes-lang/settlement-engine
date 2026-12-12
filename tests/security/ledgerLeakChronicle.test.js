@@ -179,9 +179,9 @@ describe('6n (c): the party link', () => {
 });
 
 describe('6n: the anchors (nothing to withhold, nothing changes)', () => {
-  it('a share made before the veil (no mark) prints the chronicle exactly as before', async () => {
+  it('a share made before the veil (no mark) is shown, its chronicle with it, as the same share marked with the default set', async () => {
     const d = await page(town(), {});
-    expect(d.chronicle).toEqual(LOG);
+    expect(d).toEqual(await page(town(), writeShareVeil({}, [])));
   });
   it('a live share with nothing hidden and no freeze prints the chronicle exactly as before', async () => {
     const plain = { name: 'Mill', tier: 'town', institutions: [{ name: 'Harbour mill', category: 'economy' }] };

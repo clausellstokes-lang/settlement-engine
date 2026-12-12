@@ -33,6 +33,7 @@ vi.mock('../../src/components/PublicDossierView.jsx', () => ({
 import { fetchPublicDossier } from '../../src/lib/gallery.js';
 import CampaignWorldView from '../../src/components/gallery/CampaignWorldView.jsx';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { writeShareVeil } from '../../src/domain/display/galleryVeil.js'; // SERVER-VEIL 18 (UNMARKED)
 
 afterEach(cleanup);
 
@@ -60,9 +61,9 @@ async function campaignMember(town) {
   return H.captured.settlement;
 }
 
-/** A gallery row with NO veil mark (exported before the veil): projected exactly as before. */
-async function unmarkedGalleryPage(town) {
-  H.answer = { get_gallery_dossier: [{ id: 'g1', name: town.name, tier: town.tier, public_slug: 'g', data: served(town), gallery_share_dm: false, gallery_member_overrides: {} }] };
+/** A gallery row with NO veil mark (exported before the veil), or with the overrides given. */
+async function unmarkedGalleryPage(town, overrides = {}) {
+  H.answer = { get_gallery_dossier: [{ id: 'g1', name: town.name, tier: town.tier, public_slug: 'g', data: served(town), gallery_share_dm: false, gallery_member_overrides: overrides }] };
   return (await fetchPublicDossier('g')).settlement;
 }
 
@@ -82,10 +83,11 @@ const shadowTown = () => ({
 });
 
 describe('6i (b) on 6h\'s two roads: no criminal income row at rest', () => {
-  it('anchored: an UNMARKED gallery share serves the generic criminal row and the capture share as before', async () => {
-    const e = await unmarkedGalleryPage(shadowTown());
-    expect(e.economicState.incomeSources.map(r => r.source)).toEqual(['Fishing', 'Black Market Revenue']);
-    expect(e.economicState.safetyProfile.blackMarketCapture).toBe(15);
+  it('anchored: the served record holds the generic criminal row and the capture share, and an UNMARKED gallery share is shown as the same share marked with the default set', async () => {
+    const r = served(shadowTown());
+    expect(r.economicState.incomeSources.map(x => x.source)).toEqual(['Fishing', 'Black Market Revenue']);
+    expect(r.economicState.safetyProfile.blackMarketCapture).toBe(15);
+    expect(await unmarkedGalleryPage(shadowTown())).toEqual(await unmarkedGalleryPage(shadowTown(), writeShareVeil({}, [])));
   });
 
   /** @param {Record<string, any>} e */

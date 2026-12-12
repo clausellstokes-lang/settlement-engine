@@ -894,9 +894,9 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
   // R4 (VEIL-FIX, 2026-11-10): THE VEIL FAILS CLOSED ON THE PARTY LINK. Only the gallery export
   // writes the veil marker, so a town shared by link alone carried none; with no marker the link
   // takes the DEFAULT veil, built by the export's own writer (writeShareVeil with no deltas, which
-  // marks the share so the one default set applies). The gallery read keeps an unmarked listed
-  // page as it was (the owner rules on the pre-veil pages: the lane's STOP).
-  const veilOverrides = partyLink && !readShareVeil(row.gallery_member_overrides).marked
+  // marks the share so the one default set applies). UNMARKED (SERVER-VEIL 18; the chair's E-69 point 2 (d)): A SHARE THAT
+  // CARRIES NO VEIL MARK IS SHOWN, ON EVERY ROAD, AS A SHARE MARKED WITH THE DEFAULT SET, the gallery read's included.
+  const veilOverrides = !readShareVeil(row.gallery_member_overrides).marked
     ? writeShareVeil(row.gallery_member_overrides, [])
     : row.gallery_member_overrides;
   const share = readShareMode(overrides);
