@@ -8,7 +8,7 @@ Start file `docs/chair/2026-12-11/eighteenth/prompts/START-SUPPLY-1.txt` on the 
 Every row carries a mark: READ (in the code, file and function named), MEASURED (by a tool under `supply/tools/` or the
 measure's, on the corpus named), JUDGED (this seat's judgement, with a phrase of reason).
 
-Written 05:34 UTC on 2026-12-12.
+Written 05:40 UTC on 2026-12-12.
 
 ## G0: MEASURE AND PROPOSE (nothing built)
 
@@ -227,7 +227,33 @@ equal to that declaration read from the source.
 | desert_routes | | | terrain:desert |
 | planar_access, planar_energy, spiritual_energy, divine_favour, diplomatic_access | NO READING IN THE CODE FOUND: proposed in G2b as JUDGED, a house each or a ruling sentence | | |
 
+## G2a: A SURPRISE, SENT AT 05:47 UTC ON 2026-12-12, AWAITING THE CHAIR
+
+MEASURED (from the measure's `data/recipes-whole.json`, by the `from` of each fact): by E-89 point 6 (a `tables` recipe
+rests only on a row that names the house exactly or by its id), THE 66 WHOLE RECIPES SHRINK TO 4. What a house makes
+comes, in 62 of them, only from likenesses: the export gates of `computeActiveChains.js` (a keyword inside the name; the
+gate `tann` gives both tanners "Camel leather", the gate `mill` gives the sawmill flour), the finished-goods demand (a
+fragment of the name) and the service map (patterns). Exact rows give needs often, and makes only through a line's
+outputs where the house is its only house, or a resource chain's products where it is its only processor. The four:
+`glassblower` (glass sand to windows, bottles, decorative glass: right by the seat's reading); `mine_open_cast` (iron ore
+to iron ore), `salt_works` (salt to salt and preserved foods), `stone_quarry` (stone to stone and building materials):
+circular, each needing the good it makes.
+
+FAULTS OF THE 66 BY THE SEAT'S READING (start file's point 4; named, none fixed silently): bakers take grain, not
+flour; the maltster makes flour, not malt; the sawmill makes flour; the smiths, the smelter and the metalworkers need
+iron ore and make iron ore; the smelter makes military goods; the cobbler takes hides, not leather; the tannery makes
+boots, saddles and leather armour; the fuller takes wool, not cloth; the glassmakers and the glassblower make raw sand;
+the fish market, fisher's landing and fishmonger make fresh fish from fish; the river ferry and the barge company make
+fish, not transport; the harbour master makes fish; the great library needs the books it makes; the mine and salt works
+and quarry need what they make; the apothecary is said to make religious goods.
+
+PROPOSED TO THE CHAIR (option A): G2a builds the module and its test with the shape arms, the grounds' table from
+`RESOURCE_DATA` and the lines' substitute grounds, the one right exact recipe as `tables`, and 281 houses on the owed
+list; every other row, the houses that work a ground among them (their need the ground's good, their make the worked
+good), comes in G2b's one proposed table, and the five owner's cases are built as arms in G2b's commit.
+
 ## WHERE THE SEAT STANDS
 
-G1 built and pushed; its list waits on the chair's ruling row by row. NEXT: G2a (the tables' own recipes, the 66 checked,
-the five owner's cases as hand-built arms, the owed list), on E-89's shape.
+G1 built and pushed (`acdb851b78`); its list waits on the chair's ruling row by row. G2a waits on the chair's answer to
+the surprise above. The chair's message of 05:30 UTC named on the record (E-89 point 4 (h)) has not reached the seat;
+its substance (each of the thirteen buy-in labels resolves by its exact name) holds in G1 already.
