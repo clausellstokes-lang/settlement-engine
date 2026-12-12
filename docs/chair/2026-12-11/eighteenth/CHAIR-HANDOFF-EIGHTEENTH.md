@@ -5543,3 +5543,120 @@ The pick-up file beside this one is kept current; this file is the record of rul
       table.
   - 6. NOT DONE, and owed: the security reader's brief (by message) and the veil's reader; Create's successor's start
     file; the private notes' next part; the reading of the veil lane's newest commit.
+
+- **E-89 THE VEIL'S SECOND UNIT READ AND ACCEPTED; THE WORD'S MOVE STOPPED AT TWO GUARDS AND RULED SMALLER; THE SUPPLY
+  PROGRAM'S G0 RULED (written 05:32 UTC on 2026-12-12).**
+  - 1. PUSH 86 LANDED: `76a0b8a1be1e7e8c57ef4416e7d1c5a22567a6b0`, exit 0, remote equal to head, 05:15 UTC. The
+    owner's private notes were brought up to date and sent to him at 05:14 UTC; nothing of them stands in any file
+    here.
+  - 2. SUPPLY 1: G0 ACCEPTED AND ITS PROPOSAL RULED, at 05:17 UTC, in one message.
+    - (a) WHAT IT MEASURED: the measure's counts taken again and equal (522 names; 165 houses of 156 ids; 66 whole, 58
+      in part, 41 none), over a corpus of 722 towns. The names walked whole are 629, of which 107 are new. THE
+      UNIVERSE IS 282 CATALOGUE IDS (212 families; 10 rows of the town's fabric). A line's names are patterns that
+      reach 186 of the ids; 96 ids are named by no line. Over the 282, by the tables alone: 76 whole, 86 in part, 120
+      none. One table the measure missed: `INDUSTRY_WATER_NEEDS` (`src/data/resourceChains.js`), which gives both
+      tanners a need of water. Ten files red in its wider walk are the base's own (`editCorpusRatchet` among them):
+      named in its STATE, not cured.
+    - (b) THE TWO MODULES, as proposed and accepted: `src/data/supplyGoods.js` (a good has a key, a name, a kind and
+      the names it answers to; a name resolves by exact match after trimming and lower case) and
+      `src/data/supplyRecipes.js` (a recipe for each catalogue id: what it needs, each need a list of goods any one of
+      which serves, three needs at most; what it makes; whose work it does; whether its facts are the tables' or
+      ruled; and the grounds, each with what it gives and what it stands in for). Their tests under `tests/joins/`.
+      Nothing under `src` imports them in this sitting.
+    - (c) SIX CHANGES OF THE CHAIR'S: (i) nothing throws at load: a duplicate is refused by an arm with its plant;
+      (ii) a good carries a class only if a reader of it is named; (iii) what a house takes and gives is DERIVED by
+      exported functions and never stored, every entry writes its needs, what it makes and whose work it does even
+      when empty, and an entry with no need or nothing made carries a sentence of ruling; (iv) one entry for each of
+      the 282 ids, the ids of a family sharing one written recipe where they do not differ; (v) the list of recipes
+      owed only shrinks: G2a leaves it, G2b empties it; (vi) THE SOURCES OF A CONDITION ARE WRITTEN: the grounds, the
+      rows of the record such as the water rows, and the facts of the place (a terrain, a route), proposed with G1.
+    - (d) FURTHER RULED: the Services tab's 854 names are not walked (a house's service is one good of kind service);
+      a dwelling has no need and makes nothing, with its sentence; the water rows give fresh water; "Access to
+      external mill" IS NOT EMPTY (today's table of trade needs gives it grain and milling): it needs grain, makes
+      flour and does the mill's work, by ruling; "Access to parish church" needs nothing and nothing of it is carried.
+      KINDS: what a house does for the town that is not a thing is a SERVICE (a garrison's defence); a CONDITION is
+      what a place has by nature or position (water, a ley line, a harbour, access to trade). A recipe marked as the
+      tables' rests on an exact name or id; a link made by a pattern alone is ruled, and each pattern's reach is
+      listed in its STATE.
+    - (e) ITS NEXT MESSAGE IS G1: the goods list on its branch, with its sha, the counts by kind and the rows it is
+      least sure of.
+  - 3. SERVER-VEIL 18, UNIT 2 (UNMARKED): BUILT `679db901e1ffc89d65815a30be79856b2fb790f4`; READ BY THE CHAIR, DIFF
+    AND ARM, AND ACCEPTED at 05:29 UTC, subject to the veil's reader. By label and by guarantee, as always.
+    - (a) THE CURE is one condition at the page's own door, and its comment. Nothing stored, no migration, no writer
+      changed: the form that E-69 point 2 (d) ruled.
+    - (b) THE CASES INVERTED ARE SIX IN FIVE FILES, not seven in six: the seat corrected its own count (the seventh
+      was a file red at the base) and the chair's count of the diff agrees. `tests/lib/gallery.test.js` (50 cases
+      before and after), `tests/lib/partyLinkClient.test.js` (7), `tests/security/ledgerLeakChronicle.test.js` (12),
+      `tests/security/ledgerLeakCriminalIncomeRoads.test.jsx` (3),
+      `tests/security/ledgerLeakPartyAndCampaign.test.jsx` (8; two of its cases). Each inverted case holds an equality
+      with the same share marked with the default set; none is deleted, skipped or merged; each is red where the
+      earlier condition is put back, by the seat's table, and that plant is each case's control. Old beside new stands
+      in the lane's STATE and matches the diff line for line: the chair counted the changed lines of each file against
+      it.
+    - (c) ONE ANCHOR LINE LEFT an inverted case with no successor; the seat listed it. ACCEPTED: on the served record
+      it would only repeat the line above it.
+    - (d) THE ARM, `tests/security/servedUnmarkedShare.pglite.test.jsx`, reads three born towns through the local
+      chain on two roads and carries its own control. The roads are three, all through the one door; the third is held
+      by its own cases.
+    - (e) OWED BEFORE ITS CLOSE, ONE COMMIT OF COMMENTS ONLY: the comments in the door's file and in the five test
+      files that still state the earlier contract, or that point at a case as showing a page where it now shows the
+      served record. No assertion, title or code moves; each place old beside new in STATE; a document under `docs/`
+      that states the earlier contract is named and not edited. It is made after the hash run, so that the run reads a
+      quiet tree.
+    - (f) Its three reds at the base are run alone after the hash run (19 of 116 jobs at 05:15 UTC, each exit 0). The
+      harness counts its context at about 416,000 where it estimates 235,000: room for the run's table, the reds, the
+      comments and the close.
+  - 4. LOOK LEDGER 6 STOPPED AT THE MOVE (W1a) AND IS RULED, at 05:29 UTC. The stop was right and nothing was
+    committed.
+    - (a) WHAT IT FOUND. The move of the three tables is output-neutral: the 720 births hash equal before and after
+      (its hash begins `151dca8fd452`), the generator's 18 test files green, the signing tool EQUAL 202 of 202. But
+      the move reds three arms of two shrink-only walkers that are green at the base. THE WORD-TO-THING WALKER
+      (`tests/lint/presumedThings.walker.test.js`): the label "Trade access + harbour" reads as a new line in the new
+      file, and its banked row under the generator's file goes stale. THE PRESUMPTION-CLASSES WALKER
+      (`tests/lint/presumptionClasses.walker.test.js`): five new lines, four of them from three import labels in the
+      new file and the fifth a copy of one label in `src/domain/facts/houseKinds.js`, a file the move does not touch.
+      Where the labels stood inside the generator, the second walker held them bound to their chain by that file's
+      name.
+    - (b) THE CHAIR READ BOTH WALKERS' OWN RULES before ruling: their headers; the first walker's list of instruments
+      admitted by name, with its pin; its door, which banks only a literal that already stood in its file at the base
+      and so refuses by design to follow a moved one; the second walker's pools declared by rule, with their pin.
+    - (c) R1 OF E-87 POINT 6 IS AMENDED: MOVE ONLY WHAT THE WORD'S FUNCTION READS. By W0's rule a trade need gives
+      "Strained" only where it is one of the six things that cannot be carried, and "Trade dependent" otherwise, so
+      the function never reads the five trade-access labels: the census needed them, the word does not. THE FIVE STAY
+      WRITTEN IN THE GENERATOR, to the byte. The new module holds three things: the six, as one named export;
+      `UPSTREAM_IMPORT_LABELS`; `CHAIN_DEPS`. The generator builds its own set in place from the six it imports and
+      the five it keeps. THE FIRST WALKER THEN HAS NOTHING TO SAY: the harbour label does not move, its row stays
+      true, no file of that walker is touched, and no fourth instrument is admitted.
+    - (d) THE SECOND WALKER IS RULED BY ITS OWN FORM, an exemption by rule and never a row; the chair admits it, whom
+      that walker's law names. ONE declaration among its pools declared by rule, beside the one for the table of trade
+      needs: the new file, the pool `UPSTREAM_IMPORT_LABELS`, the classes goods and resource, the reason "the good a
+      line buys where its feeder is missing: a want and no presence". The pinned list in its test gains that one line,
+      old beside new in STATE. Its register and its ceiling do not move.
+    - (e) THE COPY IN `houseKinds.js`: before the commit the seat finds why a walker reads an untouched file
+      differently after the move, and writes the mechanism in STATE in one sentence. If the one declaration answers
+      that line again by that mechanism, it stands; if not, a STOP with the mechanism: no second declaration, no row,
+      no edit of that file.
+    - (f) THE MOVE COMMIT'S PROOF on the amended shape: the two hashes equal; the generator's test files by name; the
+      signing tool; both walkers green; each walker's door run with `--check` and its exit code given. Then the
+      function, the six pinned word for word in its test.
+    - (g) A RED NOT YET NAMED ON THIS RECORD: the seat reads THE GOLDEN MASTER red at the lane's base with 525
+      configs, and the same 525 at the move. It proves nothing for or against the move; the hashes do. The chair asked
+      for its file's name, the commit at which it was read red and the first line of its failure, to name it among the
+      lane's reds. It is not cured and not taken again.
+    - (h) WHAT THIS CHANGES FOR SUPPLY 1, told to it at 05:30 UTC: the commit it picks later holds the six, the labels
+      and the table of feeders; its arm then is that each of the six resolves to a condition and that EACH OF THE
+      THIRTEEN IMPORT LABELS RESOLVES TO A GOOD OF ITS LIST BY THE EXACT NAME, which makes those thirteen rows of G1's
+      list now; the five trade-access labels are held by its walk of names.
+  - 5. A FIGURE OF THE CHAIR'S CORRECTED (rule 18). The answer to the owner at 03:45 UTC said that about 2,850 of the
+    3,498 lines hold the state for a trade cause. That was an estimate made before the census. THE CENSUS OF W0
+    STANDS: 2,280 print "Trade dependent" (E-87 point 6). The chair's message of 05:11 UTC said "about two thirds"
+    without saying that it corrected the earlier figure; it is said to him in so many words in the last message of
+    this turn.
+  - 6. FOR THE JOINER. (a) A TABLE MOVED OUT OF A FILE IS READ BY THE SHRINK-ONLY WALKERS AS NEW LINES IN THE FILE IT
+    ARRIVES IN, and a row banked under the old file goes stale: before a move is ruled, ask what each walker reads in
+    the destination, and move only what the reader of the new file needs. (b) Where an inverted case was the anchor of
+    a neighbour's negative, the neighbour's comment is brought to the truth in the same unit.
+  - 7. NOT DONE. The one-line receipts of LOOK LEDGER 6, of SERVER-VEIL 18 for the message of 05:29, of LOOK HOUSES 8
+    and of SUPPLY 1 are not yet seen. Owed as before: a security reader's brief (by message); the veil's reader; a
+    start file for Create's successor; the question to LOOK HOUSES 8 on what makes a service on a house's line a link.
+    THE COUNT IS FOUR; LOOK FRAME 7 and LOOK PEOPLE 2 wait briefed.
