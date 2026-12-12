@@ -77,7 +77,9 @@ A time in this table with no date is of 2026-12-11.
 | LOOK HOUSES 5 (builder), successor of LOOK HOUSES 4; SEATED 22:36 UTC (E-61 point 1), `session_01FE9mExF7DPo8brRJ6m2jX5`: the kit's picks (done), Power measured first (done; ITS FORMS RULED, E-66 point 4), Services' pages (minted, `c1c77fe8d`); CLOSED `STOP` at its line, tip dac8870aee (E-67 point 2), Power's guard and twin not started | `lane/dossier-look-houses-2026-12-11` | d3c431a37d | `prompts/START-LOOK-HOUSES-5.txt` | `LOOK HOUSES 5 BUILT <sha>` or `LOOK HOUSES 5 STOP <where>` |
 | SERVER-VEIL 17 (builder, by pointer and by guarantee), successor of SERVER-VEIL 16; BRIEFED (E-61 point 5): STALE, the fact UNMARKED, a power's earlier names, the proofs; SEATED 23:48 UTC (E-66 point 3), `session_01FE9mEwAvfG7TLTpCF5X6i2`; STALE found again, a key ruled an address (E-67 point 6) | `lane/server-veil-2026-12-06` | 8d174b51b2 | `prompts/START-SERVER-VEIL-17.txt` | `SERVER-VEIL 17 BUILT <sha>` or `SERVER-VEIL 17 STOP <where>` |
 | LOOK FRAME 4 (builder), successor of LOOK FRAME 3; BRIEFED (E-62 point 2); SEATED 22:56 UTC (E-63 point 1), `session_01FE9mEtaJmE4zdrRNHC2YkY`: the bar's part first, the list's players' arm, one minting with the two amendments, K3 and K4 and THE OWNER'S PICTURE AS THE RIBBON (E-65 point 6; the drawing withdrawn), then the bar's owner's face measured first; UNIT C BUILT `537b57fe41` (E-66 point 5); UNIT A BUILT `7319a5e001` (E-67 point 7) | `lane/dossier-look-frame-2026-12-11` | 69ccaf0b81 | `prompts/START-LOOK-FRAME-4.txt` | `LOOK FRAME 4 BUILT <sha>` or `LOOK FRAME 4 STOP <where>` |
-| LOOK HOUSES 6 (builder), successor of LOOK HOUSES 5; BRIEFED (E-67 point 5): Power alone, the guard red and whole, then the twin as E-66 point 4 rules; seated as soon as E-67 is pushed (its session id in the next entry) | `lane/dossier-look-houses-2026-12-11` | dac8870aee | `prompts/START-LOOK-HOUSES-6.txt` | `LOOK HOUSES 6 BUILT <sha>` or `LOOK HOUSES 6 STOP <where>` |
+| LOOK HOUSES 6 (builder), successor of LOOK HOUSES 5; BRIEFED (E-67 point 5): Power alone, the guard red and whole, then the twin as E-66 point 4 rules; SEATED 00:20 UTC on 2026-12-12 (E-68 point 1), `session_01FE9mEvFrZBMEoTa4YdX5RL` | `lane/dossier-look-houses-2026-12-11` | dac8870aee | `prompts/START-LOOK-HOUSES-6.txt` | `LOOK HOUSES 6 BUILT <sha>` or `LOOK HOUSES 6 STOP <where>` |
+| SITE-PAGE CREATE S (builder), successor of R; BRIEFED, NOT YET SEATED (E-68 point 4 (a)): (m) first, then (b), (d), (e), (h); it takes the fourth place when LOOK LEDGER PICTURES 1 closes | `lane/site-page-create-2026-12-08` | 61ebac7b4d | `prompts/START-SITE-PAGE-CREATE-S.txt` | `SITE-PAGE CREATE S BUILT <sha>` or `SITE-PAGE CREATE STOP (S, <where>)` |
+| LOOK LEDGER 5 (builder), successor of LOOK LEDGER 4; BRIEFED, NOT YET SEATED (E-68 point 4 (b)): K5, the section fold's form into the kit, then LOOK LEDGER 3's three units; the fourth place after SITE-PAGE CREATE S | `lane/dossier-look-f2-2026-12-05` | 302143f90b | `prompts/START-LOOK-LEDGER-5.txt` | `LOOK LEDGER 5 BUILT <sha>` or `LOOK LEDGER 5 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -620,6 +622,14 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   Power alone, seated as soon as the entry is pushed. SERVER-VEIL 17: STALE found again; a key is an address and its
   entry leaves the served copy too; the sentence's reach asked as a measure. LOOK FRAME 4: the list's arm on the
   module `7319a5e001`, accepted with one amendment; the ribbon's message sent.
+- LOOK HOUSES 6 SEATED; THE FOLD'S WHOLE FORM IS THE KIT'S; TWO START FILES (E-68, 2026-12-12). LOOK HOUSES 6,
+  `session_01FE9mEvFrZBMEoTa4YdX5RL`, seated 00:20 UTC on the houses' lane at dac8870aee: THE COUNT IS FOUR (LOOK
+  FRAME 4, SERVER-VEIL 17, LOOK LEDGER PICTURES 1, LOOK HOUSES 6). The chair looked at Services' minted page: a
+  category stands tight under the one above, with no rule, no room and no marker; so K5 carries the section fold's
+  whole form (E-67 point 3 (a) amended). Services' page sent to the owner at 00:19 UTC, no question. BRIEFED, NOT
+  SEATED: SITE-PAGE CREATE S ((m) first, the census's rows signed by the chair) and LOOK LEDGER 5 (K5 first). THE
+  FOURTH PLACE'S ORDER: SITE-PAGE CREATE S when LOOK LEDGER PICTURES 1 closes, then LOOK LEDGER 5, then the people's
+  first seat.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -735,10 +745,11 @@ pass by eye too.
    shown equal to the pinned ceiling and the lanes' appended rows before the signing. ALSO FOR THE SITE-DEFECTS LANE'S
    LIST (E-66 point 2 (e)): a plot hook's mark printed as the characters of its code on Relationships' neighbour
    cards.
-20. THE KIT'S SIXTH COMMIT, K5 (E-67 point 3): the section fold's marker moves from the ledger's sheet
-   (`src/styles/organicEconomicsLedger.css`) into the kit's (`src/styles/organicDevices.css`) on the look's own lane.
-   Until a family has picked K5 its pages draw no marker on a section fold; a family that added a marker of its own in
-   a page's sheet has broken the ruling, and the joiner removes it. Item 18's order gains K5 at its end.
+20. THE KIT'S SIXTH COMMIT, K5 (E-67 point 3 as E-68 point 2 amends it): the section fold's whole form (its rule, its
+   room, its marker, its pointer and target) moves from the ledger's sheet (`src/styles/organicEconomicsLedger.css`)
+   into the kit's (`src/styles/organicDevices.css`) on the look's own lane. Until a family has picked K5 its pages
+   draw a section fold as a plain heading; a family that added a form of its own for it in a page's sheet has broken
+   the ruling, and the joiner removes it. Item 18's order gains K5 at its end.
 
 ## The owner: what is with him now
 
@@ -805,11 +816,11 @@ pass by eye too.
    and Create's held field with no passing line between the field and its ring, each old beside new (E-66 points 1 and
    6). OWED TO HIM NEXT: his ribbon on the minted shut pages (LOOK FRAME 4's unit M); the narrated choice without its
    box and circles and the phone's opened list as wide as its row, in pictures (LOOK FRAME 4's unit M); the bulk
-   buttons in the row's case, in a picture (SITE-PAGE CREATE R); Services' rebuilt page, a sample page now and the
-   pair in the app later (minted `c1c77fe8d`; E-67 point 2); Power's pages old beside new, where figures and colours
-   leave (LOOK HOUSES 6 and its successor; E-66 point 4); a players' People page beside the owner's (the people's
-   first seat; E-66 point 2); the doors' cures old beside new in pictures at DOORS 26's close; Economics and Resources
-   in the app (LOOK LEDGER PICTURES 1).
+   buttons in the row's case, in a picture (SITE-PAGE CREATE R); Services' rebuilt page in the app, old beside new
+   (its sample page was SENT at 00:19 UTC on 2026-12-12, E-68 point 3); Power's pages old beside new, where figures
+   and colours leave (LOOK HOUSES 6 and its successor; E-66 point 4); a players' People page beside the owner's (the
+   people's first seat; E-66 point 2); the doors' cures old beside new in pictures at DOORS 26's close; Economics and
+   Resources in the app (LOOK LEDGER PICTURES 1).
 
 ## What stays the owner's alone
 

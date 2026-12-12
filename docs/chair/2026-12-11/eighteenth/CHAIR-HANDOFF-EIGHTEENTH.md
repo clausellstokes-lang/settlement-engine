@@ -3806,3 +3806,36 @@ The pick-up file beside this one is kept current; this file is the record of rul
     files are owed: SITE-PAGE CREATE S, LOOK LEDGER 5, the people's first.
   - 9. A TIME CORRECTED (rule 18): E-66 point 4 (b) gives the chair's message on Power's forms as of 23:53 UTC on
     2026-12-11. The transcript has 23:54 UTC.
+- **E-68 LOOK HOUSES 6 SEATED; THE FOLD'S WHOLE FORM IS THE KIT'S; SERVICES' PAGE SENT TO THE OWNER; TWO START FILES
+  (written 00:25 UTC on 2026-12-12).**
+  - 1. LOOK HOUSES 6 IS SEATED: 00:20 UTC on 2026-12-12, `session_01FE9mEvFrZBMEoTa4YdX5RL`, on the houses' lane at
+    dac8870aeeb5f4e0396cf1aec6152bef2bc82f8f (read by name at 00:19 UTC, its predecessor idle with nothing unpushed),
+    the record at 97a23de702edb180ca57ee525ee83f74fe2601cb, by pointer. THREE THINGS NEWER THAN ITS START FILE went in
+    its seating message: point 2 below, which changes nothing for it; it does not measure Power again, and its first
+    commit is the guard; the calibration of its line. THE COUNT IS FOUR: LOOK FRAME 4, SERVER-VEIL 17, LOOK LEDGER
+    PICTURES 1, LOOK HOUSES 6.
+  - 2. E-67 POINT 3 (a) IS AMENDED BY WHAT THE CHAIR SAW. The chair took Services' minted page from the houses' lane
+    (its page of c1c77fe8d, served in scratch with the site's own typefaces, 1440 and 390 wide) and looked at it. A
+    category's head stands tight under the last line of the category above it, with no rule over it and no room; the
+    black band's head stands at the band's top edge. It is not the marker alone that the page lacks. SO THE KIT'S
+    SIXTH COMMIT CARRIES THE SECTION FOLD'S WHOLE FORM: the rule above it, the room above and below its head, the
+    marker, the pointer and the target, which are the six lines the ledger's sheet holds for its own page. "Nothing of
+    spacing moves" in E-67 point 3 (a) is struck. What stands in its place: on the ledger's pages nothing moves, pixel
+    for pixel; on every other page a section fold gains the form, shown old beside new. What the bill's own sheet must
+    lose or change when K5 is picked there (the black band is itself a section fold) is measured by K5's builder and
+    ordered by the chair of the houses' seat.
+  - 3. SENT TO THE OWNER at 00:19 UTC, no question: Services' rebuilt page, a sample page, at a desk and on a phone,
+    with that fault named on the picture and its cure said to be ordered. The picture is not kept here: the page is
+    the houses' lane's own.
+  - 4. TWO START FILES, pushed with this entry; neither seat is seated, no place being free. (a)
+    `prompts/START-SITE-PAGE-CREATE-S.txt`: (m) first, measured first; the walk's proof (for every act that existed
+    before, the form sends the same requests; each new request belongs to an act the walker did not make before); the
+    census's rows re-made by the census's own tool alone and signed by the chair after it has read the diff (E-49
+    point 1 (c)); then (b), (d), (e), (h), and the echo measured again at its close. (b)
+    `prompts/START-LOOK-LEDGER-5.txt`: K5 measured first, with the bill's page before and after in scratch; one commit
+    that families pick; the minting after it; then the three units LOOK LEDGER 3 left (the stale sample towns, the
+    failed card's colour, Resources' pages).
+  - 5. THE ORDER OF THE FOURTH PLACE, by E-62 point 4 (b): when LOOK LEDGER PICTURES 1 closes, all else takes it,
+    SITE-PAGE CREATE S; after that seat the look's third lane, LOOK LEDGER 5; the people's first seat after it, on a
+    branch cut from the look's lane once K5 stands on it. The frame's and the houses' chains keep their places: LOOK
+    FRAME 5's and LOOK HOUSES 7's start files are written when their predecessors' closes say what is left.

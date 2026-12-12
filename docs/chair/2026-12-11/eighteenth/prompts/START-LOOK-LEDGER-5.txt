@@ -1,0 +1,76 @@
+LOOK LEDGER 5: the start file (a builder of the eighteenth chair, on the look's own lane; K5, the section fold's form
+into the kit, which the houses' bill and every later twin wait on; then the three units LOOK LEDGER 3 left: the stale
+sample towns, the failed card's colour, Resources' pages; written 00:25 UTC on 2026-12-12)
+
+You are LOOK LEDGER 5, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of LOOK LEDGER 4 on `lane/dossier-look-f2-2026-12-05`, the
+look's own lane (the expected tip is in your seating message; read it by name before anything and STOP if it differs).
+You are that lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
+
+WHERE THE LOOK STANDS. The owner ordered the dossier's new look for every tab before the release. A tab is rebuilt
+beside its live tab as a PROVING TWIN that nothing mounts, and is switched only when the chair orders it (E-49 point
+1): you switch nothing. On your lane stand Economics' and Resources' twins and THE KIT every twin draws with
+(`src/components/organic/Devices.jsx`, `src/styles/organicDevices.css`). The kit holds five commits that every family
+has picked (K1 the "?", the verb, the tabs, K3, K4; E-63), and your lane's pages were minted once after them
+(99cf50e615). The houses' twins and the frame are built on branches of their own by other seats. THE PEOPLE'S MEASURE
+stands on your lane (`docs/chair/2026-12-11/eighteenth/look-people/STATE.md`) and nothing of the people is built: THE
+PEOPLE ARE NOT YOURS; their first seat works on a branch of its own.
+
+WHAT YOU READ FIRST. (1) On your lane, the first section of `docs/chair/2026-12-04/fifteenth/dossier-look/STATE.md`,
+"# LOOK LEDGER 4", WHOLE: K3 and K4, the one minting and its proof, its CLOSE and RESUME PLAN; the section "# LOOK
+LEDGER 3" for K1's minting and its proof that nothing but the pill moved, which is your model. (2) On the chair's
+record, in `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-34 whole (the pattern's ten conditions);
+E-57 point 6; E-58 points 1 and 2; E-63; E-66 point 1; E-67 points 2 and 3; E-68 point 2; and every entry newer than
+this file that names the look, the kit or your seat. (3) The kit's two files whole;
+`src/styles/organicEconomicsLedger.css` whole; the kit's tests under `tests/ui/`. (4) Of
+`prompts/START-LOOK-LEDGER-3.txt` on the record: its paragraphs UNIT 2, UNIT 3, UNIT 4, GUARANTEES OF EVERY UNIT,
+THREE LOOK LANES RUN AT ONE TIME and NOT YOURS, which bind you word for word, with K5 in the place of its "units K1
+and K2" where it says in which units the kit is yours.
+
+UNIT K5, THE SECTION FOLD'S FORM IS THE KIT'S (E-67 point 3 as E-68 point 2 amends it). The kit's small fold draws its
+own marker in the kit's sheet. The kit's SECTION FOLD draws nothing of its own there: its rule above, the room above
+and below its head, its marker, its pointer and its target of 44 px are six lines of the ledger's sheet, written for
+the ledger's page alone on 2026-12-05, when a change of the kit's sheet could not be afforded. So on any other page a
+section fold is a plain heading: on the houses' rebuilt Services page a category stands tight under the part above it,
+with no rule over it and nothing to show that it folds (the chair looked at the minted page). RULED: THAT A SECTION
+FOLD LOOKS AND WORKS AS A SECTION FOLD, WHEREVER IT IS DRAWN, IS THE KIT'S TO GUARANTEE.
+MEASURE FIRST, one table to the chair and into STATE, nothing built: (1) every place a section fold is drawn on your
+lane (twins, sample pages, the samples' own wrapper), with a count; (2) the ledger's six lines, each with what it
+gives; (3) for each page of (1) that is not the ledger's: what it draws today and what it would draw with the six
+lines in the kit, in a person's words; (4) THE HOUSES' BILL, read by name on `lane/dossier-look-houses-2026-12-11` and
+never pushed by you: in a scratch worktree of that branch with your draft of the two sheets, its Services page before
+and after at 1440 and at 390, and what in the bill's own sheet would then stand twice or wrong (ABOVE ALL THE BLACK
+BAND of criminal services, which is itself a section fold: a rule at its top, the room inside it); (5) every test that
+reads the section fold's markup or the ledger's six lines; (6) the pages a minting would move, and by what.
+THE BUILD, ON THE CHAIR'S ANSWER TO THE MEASURE, IN ONE COMMIT that changes the kit's sheet and the ledger's sheet,
+adds its arm file under `tests/ui/`, and touches nothing else, so that a family's branch takes it by picking that one
+commit. Red first. THE ARMS, a plant for each: the kit's sheet gives a section fold its rule, its room, its marker
+shut and open, its pointer and its target; the ledger's sheet gives none of them (a line put back reds it); the
+marker's two marks are the kit's small fold's. PROOF BY PIXEL, in a browser, said as a measure with its figures: every
+page of Economics' and Resources' twins, at 1440 and at 390, equal before and after. FOR EVERY OTHER PAGE THAT HOLDS A
+SECTION FOLD: what it gains, old beside new, and one picture pair pushed alone for the chair, which goes to the owner.
+THE SHA GOES TO THE CHAIR AT ONCE: the chair names it on the record and each family picks it at its next minting.
+THE COMMIT AFTER IT mints again every sample page that moves, with the proof that nothing on them moved but the kit's
+sheet and what the section fold gains, as K1's minting showed for the pill.
+NOTHING OF THE HOUSES' BRANCH IS YOURS TO CHANGE: what the bill's own sheet must lose or change when K5 is picked
+there is a line of your table for the chair, who orders it of the houses' seat.
+
+THEN, IN THIS ORDER, AS `START-LOOK-LEDGER-3.txt` WORDS THEM: UNIT 2, the look's stale sample towns; UNIT 3, the
+failed card's colour; UNIT 4, Resources' four sample pages with your own two pictures. A unit is not started that
+cannot be pushed whole; what is left goes into your close's RESUME PLAN.
+
+STATE is the look's own `STATE.md`, current at every push, in a new FIRST section "LOOK LEDGER 5" whose first line
+says `git rev-parse HEAD` at seating: the measure's table whole; each commit with its arm red at its base and green at
+its tip, its plants and its gates by name; the signing tool's verdict (EQUAL, 202 and 202) before your first commit
+and after each; FOR THE OWNER, old beside new in a person's words; FOR THE FAMILIES, K5's sha with the one command
+that picks it; and at the close a RESUME PLAN a successor can start from alone. Every time you write comes from `date
+-u`, with its date: the day has turned to 2026-12-12 and the folders keep their names. CLOSE: `LOOK LEDGER 5 BUILT
+<sha>` (saying which units) or `LOOK LEDGER 5 STOP <where>`.
+
+YOUR CONTEXT LINE: 330,000 by your own estimate. End each message to the chair with one line, `context, by my
+estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table: K5's measure with the bill's two pictures'
+sha; K5's sha at once; the minting's sha; unit 2's measure; a STOP at once; the close. Before each new unit and before
+your close, fetch the chair's record and read the chair's entries newer than your seating that name the look, the kit
+or your seat (COMMON point 12).
