@@ -158,6 +158,9 @@ const audienceOf = (span) => {
     // LOOK HOUSES 4 (lane/dossier-look-houses-2026-12-11), appended: THE PROVING TWIN of ServicesTab.jsx and its ServiceItem
     // (the fifteenth chair's ruling on F2: the live tab's classification for the same read; routed by nothing).
     'src/components/organic/proving/servicesView.js': { svc: [3, 'a service row (ServicesTab.jsx\'s two reads and ServiceItem\'s one, in its proving twin)'] },
+    // LOOK HOUSES 6 (lane/dossier-look-houses-2026-12-11), appended: THE PROVING TWIN of PowerTab.jsx and its strata
+    // (the fifteenth chair's ruling on F2: the live tab's classification for the same read; routed by nothing).
+    'src/components/organic/proving/PowerRegister.jsx': { f: [1, 'a power (PowerStrata.jsx\'s read, in its proving twin)'] },
   };
 
   it('ARM 2: every .desc read in the print layers is in the inventory, at its count', () => {

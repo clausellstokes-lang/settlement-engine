@@ -432,6 +432,12 @@
     "snippet": "{incomeEntry.percentage}"
   },
   {
+    "path": "src/components/organic/proving/PowerRegister.jsx",
+    "line": 195,
+    "category": "floatInterpolation",
+    "snippet": "{r.power}"
+  },
+  {
     "path": "src/components/organic/samples/DossierSample.jsx",
     "line": 32,
     "category": "floatInterpolation",

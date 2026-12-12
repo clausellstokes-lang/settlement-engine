@@ -94,7 +94,7 @@ const page = (El, rec, props) => <El powerStructure={rec.powerStructure} settlem
 // ── WHAT THE LIVE PAGE PRINTS THAT THE REGISTER DOES NOT, READ OFF THE LIVE PAGE ITSELF ─────────────────────────────
 /** The live tab's collapsible sections: { title, body } for each, in the page's order (Primitives :: Section). */
 function liveSections(c) {
-  return [...c.querySelectorAll('button[aria-expanded]')].map((b) => {
+  return [...c.querySelectorAll('button[aria-expanded]:not([aria-haspopup])')].map((b) => {
     const title = b.firstElementChild?.textContent ?? '';
     const root = b.parentElement?.parentElement;
     return { title, body: root?.children?.[1] ?? null };
@@ -110,7 +110,8 @@ const WEB_GLYPHS = new Set(['⇌', '↔', '↓', '~', '×', '◆', '·']);
  * DEVICE_CHOICES.headCase). Each element's figures are tagged by kind, for the order's named lines.
  */
 function unprintedOf(c) {
-  const out = { score: [], bar: [], standing: [], churn: [], glyphs: [], heads: [], marks: new Map() };
+  const out = { score: [], bar: [], standing: [], churn: [], glyphs: [], heads: [], names: [], marks: new Map() };
+  for (const t of c.querySelectorAll('[role="button"][aria-controls][aria-label]')) out.names.push(t.getAttribute('aria-label'));
   const mark = (el, kind) => { out.marks.set(el, kind); };
   const label = [...c.querySelectorAll('div')].find((d) => d.textContent === 'Public legitimacy' && d.children.length === 0);
   const score = label?.nextElementSibling?.firstElementChild;
@@ -161,23 +162,25 @@ const PENDING = [
   { what: 'the "↑" before "Holds power"', why: 'no icons that are not logos (E-54 point 2 (h)); the jump control is the kit\'s Verb, its words alone (E-66 point 4 (b), row 7 (g))',
     waits: 'the switch; the live tab keeps its glyph until then', apply: (live) => dropAll(live, ['↑']) },
   { what: 'the "↳" before the members line and the leaderless line', why: 'no icons that are not logos (E-54 point 2 (h)); each is a run-in line of the entry (the measure\'s row 5, accepted E-66 point 4)',
-    waits: 'the switch', apply: (live) => dropAll(live, ['↳']) },
+    waits: 'the switch, on the chair\'s order (E-49 point 1)', apply: (live) => dropAll(live, ['↳']) },
   { what: 'the "⚠" before a power in a legitimacy crisis', why: 'the Entry\'s one rubric rule stands for the live mark, tint and ground together (E-66 point 4 (b), row 7 (f))',
-    waits: 'the switch', apply: (live) => dropAll(live, ['⚠']) },
+    waits: 'the switch, on the chair\'s order (E-49 point 1)', apply: (live) => dropAll(live, ['⚠']) },
   { what: 'the web\'s kind glyphs (⇌ ↔ ↓ ~ × ◆ ·), printed though hidden from a reader', why: 'the kind is its word on the group\'s label, with no glyph and no colour (E-66 point 4 (b), row 7 (d))',
-    waits: 'the switch', apply: (live, u) => { for (const g of u.glyphs) minusChars(live, g); } },
+    waits: 'the switch, on the chair\'s order (E-49 point 1)', apply: (live, u) => { for (const g of u.glyphs) minusChars(live, g); } },
   { what: 'the share printed inside the distribution bar, and the bar\'s spoken name and percent', why: 'the bar is not drawn; a power\'s share is said once, on its roster row (E-66 point 4 (b), the figures and row 7 (a))',
-    waits: 'the switch', apply: (live, u) => { for (const s of u.bar) minusChars(live, s); } },
+    waits: 'the switch, on the chair\'s order (E-49 point 1)', apply: (live, u) => { for (const s of u.bar) minusChars(live, s); } },
   { what: 'the heads ("The Seat and Its Contenders (3)") in the live case', why: 'a section fold\'s head is spelled by DEVICE_CHOICES.headCase (the kit\'s head device, as the Economics guard names it)',
     waits: 'the owner\'s choice of headCase', apply: (live, u) => { for (const h of u.heads) { minusChars(live, h); plusChars(live, headIn(h)); } } },
   { what: 'chips and badges in tinted boxes', why: 'each is the clerk\'s word, unboxed, in ink (E-66 point 4 (b), row 7 (e)): the same characters, so this line moves no count',
-    waits: 'the switch', apply: () => {} },
+    waits: 'the switch, on the chair\'s order (E-49 point 1)', apply: () => {} },
+  { what: 'a control named by its words alone (a card\'s toggle, a roster row\'s toggle, the jump)', why: 'a fold of the kit is the native disclosure, named by its summary\'s words, and a verb by its words; the live names of the two toggles leave with the live controls, and the jump\'s live name is its description (the chair\'s rulings of 00:50 and 00:58 UTC, E-70); the conditions are arm (k) and the list "the jumps\' descriptions"',
+    waits: 'the switch, on the chair\'s order (E-49 point 1)', apply: (live, u) => { for (const s of u.names) minusChars(live, s); } },
   { what: 'the legitimacy score', why: 'not printed: the kit\'s Rating, its word the label, its measure drawn to the score (E-66 point 4 (b), the figures)',
-    waits: 'the switch', apply: (live, u) => { for (const s of u.score) minusChars(live, s); } },
+    waits: 'the switch, on the chair\'s order (E-49 point 1)', apply: (live, u) => { for (const s of u.score) minusChars(live, s); } },
   { what: 'a rung\'s standing', why: 'not printed: a Schedule of rank and name with the Rating\'s measure alone (E-66 point 4 (b), the figures)',
-    waits: 'the switch', apply: (live, u) => { for (const s of u.standing) minusChars(live, s); } },
+    waits: 'the switch, on the chair\'s order (E-49 point 1)', apply: (live, u) => { for (const s of u.standing) minusChars(live, s); } },
   { what: 'the churn\'s figure', why: 'not printed: the churn word alone, a clerk\'s word (E-66 point 4 (b), the figures)',
-    waits: 'the switch', apply: (live, u) => { for (const s of u.churn) minusChars(live, s); } },
+    waits: 'the switch, on the chair\'s order (E-49 point 1)', apply: (live, u) => { for (const s of u.churn) minusChars(live, s); } },
 ];
 /** THE ORDER'S NAMED LINES: the figures E-66 point 4 (b) leaves unprinted, each removed from the live list by its kind. */
 const byKind = (kind) => (want, ctx) => {
@@ -218,7 +221,7 @@ function seen(el, root) {
  */
 async function openEverything(c, side) {
   if (side === 'live') {
-    for (const b of c.querySelectorAll('button[aria-expanded="false"]')) await act(async () => { fireEvent.click(b); });
+    for (const b of c.querySelectorAll('button[aria-expanded="false"]:not([aria-haspopup])')) await act(async () => { fireEvent.click(b); });
     const kept = [];
     for (const t of [...c.querySelectorAll('[role="button"][aria-expanded][aria-controls]')]) {
       if (t.getAttribute('aria-expanded') !== 'true') await act(async () => { fireEvent.click(t); });
@@ -280,6 +283,7 @@ function liveListsOf(c) {
   const blocks = [...(ladder?.body?.children?.[1]?.children || [])];
   lists['the ladder\'s powers'] = blocks.map((b) => words(b.firstElementChild?.children?.[1]));
   for (const b of blocks) lists[`the rungs of ${words(b.firstElementChild?.children?.[1])}`] = [...(b.lastElementChild?.children || [])].map((r) => words(r.children[1]));
+  lists['the jumps\' descriptions'] = [...c.querySelectorAll('button[aria-label$="jump to its power card"]')].map((b) => b.getAttribute('aria-label'));
   return lists;
 }
 function twinListsOf(c) {
@@ -295,6 +299,7 @@ function twinListsOf(c) {
   const blocks = [...c.querySelectorAll('.lk-power-rungs')];
   lists['the ladder\'s powers'] = blocks.map((b) => words(b.querySelector('.lk-group__text')));
   for (const b of blocks) lists[`the rungs of ${words(b.querySelector('.lk-group__text'))}`] = [...b.querySelectorAll('tbody tr')].map((r) => words(r.querySelector('td')));
+  lists['the jumps\' descriptions'] = [...c.querySelectorAll('.lk-power-roster button.lk-verb')].map((b) => c.querySelector(`[id="${b.getAttribute('aria-describedby')}"]`)?.textContent ?? null);
   return lists;
 }
 
@@ -304,7 +309,10 @@ function twinListsOf(c) {
  * `sf-btn` and its `white-space: nowrap`, the same on every button of the app); the "?" mark's `role="img"` (the same on
  * every page); each declaration of the look's link form (E-28 point 6: `LOOK_LINK_STYLE`, the same on every page); and
  * the Rating's measure (E-66 point 4 (b)): its mark `data-look-bar="rule"` and its level `--lk-level: N%`, where N is a
- * figure the live page prints for the same page (the score, a rung's standing). Nothing else of the register's markup is
+ * figure the live page prints for the same page (the score, a rung's standing); and the Schedule's own table marks
+ * (`scope="col"` and `scope="row"`, the same on every page); and the address of the jump's description
+ * (`power-jump-<n>-hint` on the description and the verb's `aria-describedby`, by its row's place, carrying nothing of
+ * the record). Nothing else of the register's markup is
  * excused: every other value is one the live page carries or words it prints.
  */
 const LINK_DECLS = new Set(Object.entries(LOOK_LINK_STYLE).map(([k, v]) => `${k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}: ${v}`));
@@ -312,6 +320,8 @@ const twinConstant = (liveFigures) => (name, value) => {
   if (name === 'class') return value.split(/\s+/).every((k) => !k || k.startsWith('lk-') || ['oc-surface', 'oc-m-press', 'sf-btn'].includes(k));
   if (name === 'role') return value === 'img';
   if (name === 'data-look-bar') return value === 'rule';
+  if (name === 'scope') return value === 'col' || value === 'row';
+  if (name === 'id' || name === 'aria-describedby') return /^power-jump-\d+-hint$/.test(value);
   if (name === 'style') {
     const level = /^--lk-level: (\d+)%$/.exec(value);
     return LINK_DECLS.has(value) || value === 'white-space: nowrap' || (!!level && liveFigures.has(level[1]));
@@ -416,10 +426,10 @@ const HAND_BUILT = {
     build: (T) => { T.powerStructure.conflicts = [...(T.powerStructure.conflicts || []), { parties: ['Merchant Guild Council', 'Merchant Guilds'], issue: 'The hall', stakes: 'The seat', intensity: 'high', desc: 'They quarrel.' }]; },
     holds: (T) => { const q = highQuarrelPairsOf(T.powerStructure.conflicts); return groupRelationships(T.powerStructure.factionRelationships).some((g) => g.edges.some((e) => e.direction === 'stable' && q.has(`${e.pair[0]}\u0000${e.pair[1]}`))); } },
   'a ladder': {
-    town: () => born('thorp', 'look-thorp'),
+    town: () => born('city', 'look-city'),
     build: (T) => {
       const ruler = governingFactionOf(T);
-      const rungs = membersByRank(T.npcs, ruler.faction).slice(0, 3).map((n, i) => ({ npcId: n.id || `nid-${i}`, name: n.name, standing: [0.9, 0.55, 0.2][i] }));
+      const rungs = membersByRank(T.npcs, ruler.faction).slice(0, 3).map((n, i) => ({ npcId: `nid-${i}`, name: n.name, standing: [0.9, 0.55, 0.2][i] }));
       T.npcLadder = { factions: { [ladderFactionKeyOf(ruler)]: { rungs, instability: 0.2 } }, goals: {} };
     },
     holds: (T) => hasLadder(T) },
@@ -655,7 +665,9 @@ function devicesOf(root) {
  * held to the live tab's own count for the same town. THE HOUSE'S LINK, NAMED: a support or roster name is the live
  * InstitutionLink, drawn as the live row draws it; its roundings are carved out by the live component's own elements (the
  * trigger, `aria-haspopup="dialog"`, and the card's `role="dialog"` with its `role="presentation"` ground; never by a
- * style's value: the chair's E-21 point 3), counted apart as `linkRounded` and held to the live tab's own count.
+ * style's value: the chair's E-21 point 3), counted apart as `linkRounded` and held to the live tab's own count. No house's
+ * card is opened on either side (every fold open opens the live sections and folds, never a house's popover), so the
+ * count is held equal at rest.
  */
 const ofTheLink = (el) => el.matches('[aria-haspopup="dialog"]') || !!el.closest('[role="dialog"], [role="presentation"]');
 const FEIGNED_CAPS = [...readFileSync(join(ROOT, 'src/styles/organicDevices.css'), 'utf8').matchAll(/(\.lk-[a-z_-]+)\s*\{[^}]*text-transform:\s*uppercase/g)].map((m) => m[1].slice(1));
@@ -715,7 +727,6 @@ describe('(g) THE COUNTER: the register\'s devices at or below the live Power ta
       if (k.pictographs || k.rounded || k.shadowed || k.otherRules || k.feigned.length || k.linkRounded !== l.linkRounded || k.voiceRules !== l.voiceRules) left.push(`${at}: ${JSON.stringify(k)} (the live tab's ${JSON.stringify(l)})`);
     }
     expect(FEIGNED_CAPS).toEqual(expect.arrayContaining(['lk-entry__key', 'lk-word']));
-    expect(liveTells['look-city / owner'].linkRounded, 'NON-VACUITY: the city\'s owner page opens its houses\' cards').toBeGreaterThan(0);
     expect(left).toEqual([]);
   });
 });
@@ -795,5 +806,54 @@ describe('(i) THE LINK\'S FORM: every link the register draws reads the look\'s 
     expect(now['look-city / owner'].links, 'NON-VACUITY: the city\'s powers and houses draw the live links').toBeGreaterThan(20);
     expect(now['look-city / players stamped at rest'].links).toBeGreaterThan(10);
     expect(Object.entries(now).flatMap(([at, r]) => r.off.slice(0, 3).map((x) => `${at}: ${x} (${r.off.length} in all)`))).toEqual([]);
+  });
+});
+
+// ── (k) THE CONTROLS' NAMES (the chair's ruling of 00:50 UTC, E-70: a control named by its words alone) ─────────────
+/**
+ * The ruling's two conditions, each an arm line, on both fixture towns, the owner's page and the players' page at rest:
+ * the words a reader hears for a card's toggle and a roster row's toggle (each fold's summary) contain the power's name;
+ * the jump stands in its roster entry's line, which opens on the power's name, and a press on it lands once on its power's
+ * card. The jump's description is the live label word for word (the chair's ruling of 00:58 UTC): held as the list "the
+ * jumps' descriptions" on every page of the table and of arm (j), against the live tab's own labels.
+ */
+describe('(k) THE CONTROLS\' NAMES: each fold\'s words name its power; the jump stands on its power\'s line and lands on its card', () => {
+  const now = {};
+  beforeAll(async () => {
+    await ready();
+    for (const t of FIXTURE_TOWNS) {
+      const T = born(t.settType, t.seed);
+      for (const [state, { project, props, voices }] of Object.entries(STATES)) {
+        const rec = project(T);
+        const { powers, roster } = derivePowerStrata(rec);
+        const view = await mount(page(PowerRegister, rec, props), rec, voices);
+        const c = view.container;
+        const misses = []; let toggles = 0; let jumps = 0;
+        const named = (summary, name) => { toggles++; if (!words(summary).includes(name)) misses.push(`a toggle does not name ${name}: "${words(summary)}"`); };
+        [...c.querySelectorAll('.lk-power-seat .lk-power-at')].forEach((at, i) => { const sm = at.querySelector('details > summary'); if (sm) named(sm, powers[i]?.name); });
+        [...c.querySelectorAll('.lk-power-roster .lk-power-at')].forEach((at, i) => { const sm = at.querySelector('details > summary'); if (sm) named(sm, roster[i]?.name); });
+        const scrolled = vi.spyOn(Element.prototype, 'scrollIntoView');
+        for (const [i, at] of [...c.querySelectorAll('.lk-power-roster .lk-power-at')].entries()) {
+          const verb = at.querySelector('button.lk-verb');
+          if (!verb) continue;
+          jumps++;
+          const r = roster[i];
+          const line = verb.closest('section.lk-entry');
+          if (!line || words(line.querySelector('.lk-entry__name')) !== r.name) misses.push(`the jump of ${r.name} does not stand on its line`);
+          scrolled.mockClear();
+          await act(async () => { fireEvent.click(verb); });
+          const card = c.querySelector(`[id="power-card-${factionIdFromName(r.name) || 'x'}"]`);
+          if (scrolled.mock.calls.length !== 1 || scrolled.mock.contexts[0] !== card) misses.push(`the jump of ${r.name} landed ${scrolled.mock.calls.length} time(s), ${card && scrolled.mock.contexts[0] === card ? 'on' : 'not on'} its card`);
+        }
+        scrolled.mockRestore();
+        now[`${t.seed} / ${state}`] = { misses, toggles, jumps };
+        cleanup();
+      }
+    }
+  }, 600000);
+  test('each toggle names its power; each jump stands on its power\'s line and lands on its card once', () => {
+    expect(now['look-city / owner'].toggles, 'NON-VACUITY: the city\'s cards and rows fold').toBeGreaterThan(3);
+    expect(now['look-city / owner'].jumps, 'NON-VACUITY: the city\'s powers jump').toBeGreaterThan(1);
+    expect(Object.entries(now).flatMap(([at, r]) => r.misses.map((m) => `${at}: ${m}`))).toEqual([]);
   });
 });

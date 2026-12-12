@@ -40,18 +40,105 @@ Services' guard with Power's lists. The register it proves is `src/components/or
 RED AT ITS BASE (dac8870ae): the file fails to resolve `PowerRegister.jsx`; no test runs. eslint clean on the file. The
 signing tool EQUAL (202, 202).
 
-## FOR THE OWNER (LOOK HOUSES 6; old beside new, nothing live changes)
-- None yet: the register is not written.
+## UNIT P, COMMIT 2: THE REGISTER GREEN
+`src/components/organic/proving/PowerRegister.jsx`, `src/components/organic/proving/powerView.js`,
+`src/styles/organicPowerRegister.css`, unrouted (nothing imports the register: the mount walker's PROVING TWIN arm). Each
+form as E-66 point 4 rules it: the share printed once, on its roster row; the legitimacy score the kit's Rating (the label
+its word, its measure drawn to the score); a rung a Schedule of rank and name with the Rating's measure alone (its column
+heads empty: no word added); the churn its word alone ("unstable"); no bar; no colour; no glyph; each chip and badge the
+clerk's word; the Entry's rubric rule on a power in a legitimacy crisis; the jump the kit's Verb. The ruling chain and the
+standing (legitimacy, stability, capture) are field lists; each power card and roster row an Entry, a Fold where the live
+row opens (its summary the entry's own line); the web's kinds group labels with their counts, each tie an entry whose
+direction stands between the two names; the four desk blocks a section head and a paragraph; the owner's panel its rows
+in the kit's type; the ladder a section fold. THE FOLDS (E-67 point 3, the seating message (1)): the seat, the powers, the
+web and the ladder are section folds of the kit as it stands on this branch; each stands without a marker or a rule until
+the kit's sixth commit is picked; nothing cured here.
+THE CONTROLS' NAMES, RULED (the chair's messages of 00:50 and 00:58 UTC, E-70): a card's toggle and a roster row's toggle
+are named by their own words (a fold's summary); the jump is the kit's Verb named by its words, ITS DESCRIPTION (the Verb's
+hint) THE LIVE LABEL WORD FOR WORD from the live expression. One pending line, "a control named by its words alone", with the
+clause that the jump's live name is its description. Arm (k): each fold's summary names its power; the jump stands on its
+power's line; a press lands once on its power's card. The list "the jumps' descriptions" holds each description equal as a
+string to the live label on every page of the table and of arm (j). The description's address (`power-jump-<n>-hint`, by the
+row's place) is a named constant.
+THE HINT'S PANEL (the chair's point 4 of 00:58 UTC; ruled 01:11 UTC, E-71): looked at on look-city's owner page in a scratch
+page (not the running app), the last roster row's jump hovered. AT 390: the verb stood at the row's line (the row from x 16 to
+x 374); the panel's left edge at x 181 and its right edge at x 490 in a window of 390, so its middle is lost past the window's
+edge ("The Commercial Circle contests the seat, ... card"). AT 1440: the panel from x 345 to x 654, over the next line's words
+only while hovered, read whole. NOT CURED: the kit's (K6, a hint's panel stays inside the window; Power's switch waits on it).
+The hint is kept.
+THE GUARD'S OWN CORRECTIONS, made in this commit (each a fault of commit 1, met on its first run against the register):
+a pending line's "waits" too short for the guard's own test; the hand-built ladder moved to look-city (the thorp holds one
+person, so its ladder had one rung); "every fold open" on the live side opens the live sections and folds alone, never a
+house's popover card (its trigger carries aria-expanded too; the register opens none); the Schedule's own table marks
+(`scope`) named among the constants; the tells' non-vacuity on an opened house card withdrawn (no card is opened on either
+side; the roundings are held equal at rest); arm (k) added.
+RED AT ITS BASE (241251376): no test runs (the register does not resolve). GREEN AT ITS TIP: the whole file, 20 of 20, in 260 s on this container (01:00 to 01:05 UTC): every state on both fixture
+towns, the eight hand-built cases and the first three births a size; (j) on all sixty; (f), (g), (h), (i), (k). THE LONG RUN
+(all sixty through the table) is not yet measured at this push: the 260 s holds three births a size, not sixty.
+THE CENSUS: `tests/lint/houseDescReader.walker.test.js`, one row appended in this lane's block (the register's `f.desc`,
+one read). `tests/lint/.prose-numerics-baseline.json`: the share's ONE row appended (`PowerRegister.jsx`, `{r.power}`,
+floatInterpolation), no ceiling raised: the file stands red by exactly that row (FOR THE OWNER'S SIGNING). The other walkers
+the measure's row 4 named take no row: `nameListColumns` and `chartProportionCensus` walk the live tabs' tree alone;
+`settlementMapSurfaceAllowlist` excuses `src/components/` whole; the mount walker reads the register's PROVING_TWIN and its
+seven mount ids. GATES BY NAME at the tip, each beside the base (241251376, a scratch worktree): houseDescReader,
+nameListColumns, chartProportionCensus, settlementMapSurfaceAllowlist and dossierMountRegistry walkers green on both;
+dossierDeviceCeilings and houseDescReadCensus red on both with the same failing lines (the base's own); proseNumerics red on
+both, its exact-match diff the base's own and its ceilings moved by the share's row alone; eslint clean on every file; the
+signing tool EQUAL (202, 202).
+PLANTS:
+| Plant (the register edited, one at a time) | Arm that reds |
+|---|---|
+| a power's name where the live players' page prints none | the table (words, players' rule) |
+| the same carried in an attribute (`data-power`) | the table (every attribute) |
+| the same carried in an address (an `id`) | the table (every attribute) |
+| a count that counts one power more on a players' page | the table (words, figures) |
+| a power's members line printed in another's place | the table |
+| two rows of the strata trading places | the table (the roster's order) |
+| the audience read from one prop alone | the table (Reveal DM content) |
+| a field read and printed nowhere | the table (tracked reads) |
+| a kind's ties reversed | the table (each kind's ties) |
+| the legitimacy score printed | the table (words, figures) |
+| a box round every entry | (g) the tells |
+| a link in gold | (i) the link's form |
+| a link to a power that leaves its row shut | (h) |
+| the jump landing on another power's card | (k) |
+Each red; the register restored after each, its sha256 equal (4c6ee9eb4125728c8cb29863f043f505f06ea22f18f0a270cda42216b64edce0).
+No arm is unproven by a plant.
+THE VEIL: the players' projection drops a hidden power's row and masks its name, so the register never holds it; the plant
+for "a hidden power's name on a players' page" puts a power's name where the live players' page prints none.
+
+## FOR THE OWNER (LOOK HOUSES 6; old beside new, nothing live changes; each the chair's to rule and his to strike)
+- The figures: the legitimacy score ("38") is no longer printed: the word ("Contested") with a short rule drawn to the score;
+  the distribution bar is gone; each power's share is printed once, on its roster row; a rung's standing is a short rule, no
+  number; the churn is the word "unstable", no percent.
+- No colour stands for a power or a kind of tie; no "↑", "↳", "⚠" or kind glyph; chips and badges are words in ink; a power in
+  a legitimacy crisis carries one red rule above its entry, where the live row is tinted and marked.
+- Heads in sentence case ("The seat and its contenders (3)", "The powers (5)", "The web (4)", "The ladder").
+- A power card and a roster row open together with others, where the live tab keeps one open at a time.
+- The jump reads "Holds power" (no "↑"); its description, heard by a screen reader and shown on hover or focus, is the live
+  label ("<power> holds power, jump to its power card"). At 390 the hint's panel is cut off at the window's edge (the kit's,
+  K6).
+- The section folds (the seat, the powers, the web, the ladder) show no mark that they fold until the kit's sixth commit.
 
 ## FOR THE OWNER'S SIGNING (LOOK HOUSES 6)
-- When the register is built: the share's one row in `tests/lint/.prose-numerics-baseline.json`, appended, no ceiling
-  raised (E-66 point 4 (b)).
+- `tests/lint/.prose-numerics-baseline.json`: ONE row appended, no ceiling raised (E-66 point 4 (b); read by the chair at
+  01:11 UTC, E-71; signed on the record after the push): `src/components/organic/proving/PowerRegister.jsx`, line 195,
+  floatInterpolation, `{r.power}` (the share). Rows 183 to 184; the total against its reviewed ceiling of 181, 183 to 184;
+  floatInterpolation against 123, 124 to 125; percentToken against 42, unmoved at 43. Held by `tests/lint/proseNumerics.test.js`,
+  red at the base by its own rows and red by exactly this row more.
+
+## FOR THE JOINER (LOOK HOUSES 6)
+- Rows appended: `tests/lint/houseDescReader.walker.test.js`, one (the register's `f.desc`); `tests/lint/.prose-numerics-baseline.json`,
+  one (the share). No other census takes a row.
+- Power's twin is the first place where a verb with a hint stands in the right half of a narrow page (the jump on a roster
+  row): K6's case.
 
 ## RESUME PLAN (a successor can start here alone)
 1. Fetch this branch by name and stand at its tip; `npm ci`; the signing tool EQUAL (202, 202).
-2. Commit 2, the register green: `PowerRegister.jsx`, `powerView.js`, `organicPowerRegister.css`, the census rows (the
-   measure's row 4) and the share's one row of the prose-numerics baseline; the plants of this tab (START-LOOK-HOUSES-5, THE
-   PLANTS OF THIS TAB) and the reader's kinds, each red and restored with its sha256 equal; the gates by name.
+2. THE LONG RUN of Power's guard, if this seat's close does not give its figure: `LOOK_PATTERN_LONG=1 npx vitest run
+   tests/ui/powerRegisterProves.test.jsx` in the background, its time and verdict into STATE (E-40 point 4 (ii)).
+3. If this seat did not reach it: the houses' frozen towns hold Power (LOOK HOUSES 4's UNIT 2 (a) and (b), Power in
+   Services' place), whole or not begun. Then Power's pages and pictures (picking K5, and K6 when the record names it).
 
 # LOOK HOUSES 5 (the eighteenth chair; `git rev-parse HEAD` at seating: d3c431a37d23fd5cb094ecb6df9c181c012c7f26, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 22:36 UTC, 2026-12-11; the record at 10d430879e)
 
