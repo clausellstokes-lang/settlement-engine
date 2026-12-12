@@ -8,7 +8,7 @@ Start file `docs/chair/2026-12-11/eighteenth/prompts/START-SUPPLY-1.txt` on the 
 Every row carries a mark: READ (in the code, file and function named), MEASURED (by a tool under `supply/tools/` or the
 measure's, on the corpus named), JUDGED (this seat's judgement, with a phrase of reason).
 
-Written 05:40 UTC on 2026-12-12.
+Written 05:43 UTC on 2026-12-12.
 
 ## G0: MEASURE AND PROPOSE (nothing built)
 
@@ -193,9 +193,17 @@ FAULTS OF TODAY'S TABLES (G1 (d) and beyond), by table:
 - `computeActiveChains.js` export gates: the keyword `tann` says a tannery makes boots, saddles and leather armour, and
   both tanners make camel leather (G2a names it again).
 
-OWED (E-89 point 7): the arm that each of the six things that cannot be carried resolves to a condition and each of the
-five labels of access to trade to `trade_access`, with the look's commit, when the record names it. No module of this
-lane holds that list.
+OWED (E-89 point 7, as the chair corrected it at 05:30 UTC on 2026-12-12), IN THE CHAIR'S WORDS: when the look lane's
+move commit is picked (its sha comes from the chair; the module it makes holds three things: the six needs that cannot
+be carried, as one named export; `UPSTREAM_IMPORT_LABELS`; `CHAIN_DEPS`), ONE ARM AND NO MORE: (a) each of the six
+resolves to a good of kind condition; (b) each label of `UPSTREAM_IMPORT_LABELS` resolves to a good of the list by the
+exact name; (c) the five trade-access labels are held by the walk of names, where the tables and the corpus carry them,
+each a name of the one condition access to trade; no arm ties them to the generator's own set. CHECKED NOW for (b): all
+thirteen resolve today (Iron ore; Charcoal and fuel; Grain and malt; Raw hides and animal products; Raw cloth; Clay and
+raw materials; Preserved provisions; Refined iron and metalwork; Warehousing and logistics services; Route maps and
+intelligence; Raw furs and pelts; Precious metals and bullion; Cut stone and masonry). No module of this lane holds the
+six as a list. FOR THE JOINER: at that pick the walk's declaration readers for `UPSTREAM_IMPORT_LABELS` and
+`ABSTRACT_IMPORTS` in `tests/joins/supplyGoods.test.js` move to the import in the same commit.
 
 ## THE SOURCES OF A CONDITION (E-89 point 2 (f)): THE PROPOSAL
 
@@ -252,8 +260,22 @@ PROPOSED TO THE CHAIR (option A): G2a builds the module and its test with the sh
 list; every other row, the houses that work a ground among them (their need the ground's good, their make the worked
 good), comes in G2b's one proposed table, and the five owner's cases are built as arms in G2b's commit.
 
+## G3 AS THE OWNER'S WORD OF 05:36 UTC CHANGED IT (the chair's message of 05:40 UTC, held)
+
+THE OWNER, verbatim: "These show categorical things (examples and should not be considered the sole limit of issues)
+that need to be fixed: Two gaps the record itself shows here, both on the picture • Timber is asked for by the Carpenters
+and the Docks, and is not among the goods brought in. • The quarry's stone has no end, while cut stone is bought." Fixed
+by class in the engine; not this sitting's work. FOR G3: (a) THE LAWS ARE TEN: the six, and 7 home first (nothing bought
+that a sound source here supplies), 8 a missing middle step done abroad on both lists wherever there is a road, 9 every
+reason true and every cause kept, 10 the record's lists whole and a need of two goods two needs; all ten counted by the
+identity, three examples each, 7 to 10 on today's record as the engine writes it. (b) THE BAR OF THE ENGINE STEP IS ZERO:
+beside each count, what stays above zero BY LAW, as closed classes each with its count (a need unmet for want of a road;
+a ground no house here can work; a service, used where given; a condition, never carried); a breach in no lawful class is
+the engine's to cure; a class of breach that is none of the ten is NAMED. (c) THE SAMPLE CITY BY NAME: one table of every
+breach of the ten in the look city's record, by name and class, the owner's two among them. (d) G3's message says which of
+the ten the goods and recipes can already decide and which need a fact the tables do not hold.
+
 ## WHERE THE SEAT STANDS
 
 G1 built and pushed (`acdb851b78`); its list waits on the chair's ruling row by row. G2a waits on the chair's answer to
-the surprise above. The chair's message of 05:30 UTC named on the record (E-89 point 4 (h)) has not reached the seat;
-its substance (each of the thirteen buy-in labels resolves by its exact name) holds in G1 already.
+the surprise above. The chair's messages of 05:30 and 05:40 UTC reached the seat at 05:43 UTC and are held.
