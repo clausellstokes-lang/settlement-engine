@@ -89,6 +89,25 @@ by a house that makes a carried good, were held as worked and are now MAY, sold 
 widening of (d)). Sold no more where barred or unlisted, among them honey, flour, fish, wildfowl and game; sold newly, fish
 2, flour 4, malt 1 (MUST or listed).
 
+PUSHED `6161d4794f1d05ca5bbcf6927d92d74a52369f40` (16:32 UTC; hook exit 0; sent at once).
+
+## LISTS G AND W, PROPOSED, NOTHING BUILT (sent for the chair's rulings row by row; the turn ends there)
+
+Machine-made by the new `tools/gw-list.mjs` (`data/GW-list.md`): 39 rows from the tables as they stand, each with a
+proposal READ or JUDGED; the tool fails on a row with no proposal or a proposal with no row. The corpus facts cited by the
+new `tools/gw-count.mjs` (`data/GW-count.md`). G, 13 rows: dairy struck from three grounds (the dairy farmer makes it,
+READ); beeswax struck from the foraging areas, the beekeeper its maker (READ); reagents and refined precious metals struck
+(READ); rare texts, healing waters and hunting trophies re-kinded raw (JUDGED); feathers given by marshlands too (JUDGED;
+179 towns bring feathers in, 47 of them name marshlands); THE GEM DEPOSITS AND THE PRECIOUS-METAL GROUND: NO HOUSE WINS
+THEM (READ: the mine's sentence names iron ore, coal and stone); leaning, the mine and the open-cast mine win them under
+unit D (gems sound in 115 towns, 14 with a mine; precious metals sound in 91, 17 with a mine), else they lie unworked.
+W, 26 rows: nine first members bought over the road and made nowhere (makers proposed: the stable master's draft horses
+READ; fodder raw from the land, the weavers' canvas and linen, the glassmakers' glass JUDGED; A GOOD OF THE FAR ROAD for
+pack animals, dyes, fine cloth, incense, paper and enslaved people); six later members never reached, struck; five rows of
+the townsfolk's uses that never fire, struck; four made and taken nowhere (palm products and pig iron struck; the grove's
+ritual components and sacred wood used by the druids, and sacred wood by the woodcarver). Finished goods made and taken
+nowhere are closed by H1 (no row); goods neither taken nor made (38 names of today's tables) are outside the law (no row).
+
 # SUPPLY 4: STATE (the one supply builder of the eighteenth chair; this section first)
 
 Seated by pointer on `lane/supply-account-2026-12-12`, its one writer from now; the lane by name at the expected tip
