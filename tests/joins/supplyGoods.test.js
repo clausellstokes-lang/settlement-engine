@@ -265,8 +265,8 @@ describe('supplyGoods (i): the marks, as ruled (the chair\'s ruling of batch 1, 
     }
     expect(Object.keys(SUPPLY_GOODS).filter((k) => SUPPLY_GOODS[k].reach === 'road').sort()).toEqual(ROAD);
   });
-  test('LIST W (the chair, 16:48 UTC; refined precious metals the seventh, 17:10 UTC): farRoad: true on exactly the seven goods of the far road, each carried and no class, and never false', () => {
-    const FAR = ['dyes', 'enslaved_people', 'fine_cloth', 'incense', 'pack_animals', 'paper', 'precious_metals'];
+  test('LIST W (the chair, 16:48 UTC; refined precious metals the seventh, 17:10 UTC; spices the eighth, 18:01 UTC): farRoad: true on exactly the eight goods of the far road, each carried and no class, and never false', () => {
+    const FAR = ['dyes', 'enslaved_people', 'fine_cloth', 'incense', 'pack_animals', 'paper', 'precious_metals', 'spices'];
     expect(Object.keys(SUPPLY_GOODS).filter((k) => 'farRoad' in SUPPLY_GOODS[k]).sort()).toEqual(FAR);
     for (const k of FAR) { expect(SUPPLY_GOODS[k].farRoad, k).toBe(true); expect(CARRIED_KINDS, k).toContain(SUPPLY_GOODS[k].kind); expect(SUPPLY_GOODS[k].class, k).toBeUndefined(); }
   });

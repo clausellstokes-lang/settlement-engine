@@ -19,8 +19,9 @@
  * 'road' where it is also had over an open road, else 'here'. A GOOD RULED IN by the chair, named by no table of today,
  * is held by the test's closed list of such goods (tallow).
  *
- * A GOOD OF THE FAR ROAD (list W, the chair's ruling of 16:48 UTC on 2026-12-12): `farRoad: true` on a closed set of seven
- * (pack animals, dyes, paper, enslaved people, fine cloth, incense; refined precious metals, the chair at 17:10 UTC): always brought in where taken and the road is open,
+ * A GOOD OF THE FAR ROAD (list W, the chair's ruling of 16:48 UTC on 2026-12-12): `farRoad: true` on a closed set of eight
+ * (pack animals, dyes, paper, enslaved people, fine cloth, incense; refined precious metals, the chair at 17:10 UTC; spices,
+ * the chair at 18:01 UTC): always brought in where taken and the road is open,
  * never made here (no ground gives one and no house makes one); the law of the world reads it as closed.
  *
  * READ BY NOTHING under src but src/data/supplyRecipes.js and the account under src/domain/supply/ (the chair's unit T),
@@ -222,7 +223,7 @@ export const SUPPLY_GOODS = Object.freeze({
   sculpture: good('Sculpture', 'finished', ['sculpture']),
   ships: good('Ships', 'finished', ['ships', 'Ocean-going vessels']),
   soap: good('Soap', 'finished', []),
-  spices: good('Spices', 'finished', []),
+  spices: good('Spices', 'finished', [], { farRoad: true }), // the far road's eighth (the chair, 18:01 UTC)
   tapestries: good('Tapestries', 'finished', ['tapestries']),
   tools: good('Tools', 'finished', ['tools', 'Metal tools', 'Specialized tools']),
   trade_goods: good('Trade goods', 'finished', ['Trade goods', 'Caravan trade goods', 'Basic goods for resale'], { class: true }),

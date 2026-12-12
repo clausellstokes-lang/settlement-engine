@@ -5,7 +5,7 @@ import hashlib, subprocess, sys
 GOODS = 'src/data/supplyGoods.js'
 REC = 'src/data/supplyRecipes.js'
 ACC = 'src/domain/supply/supplyAccount.js'
-TESTS = ['tests/domain/supply/supplyAccount.test.js', 'tests/domain/supply/supplyLaws.test.js', 'tests/domain/supply/supplyTownInputs.test.js', 'tests/joins/supplyGoods.test.js', 'tests/joins/supplyRecipes.test.js']
+TESTS = ['tests/lint/presumptionClasses.walker.test.js', 'tests/domain/supply/supplyAccount.test.js', 'tests/domain/supply/supplyLaws.test.js', 'tests/domain/supply/supplyTownInputs.test.js', 'tests/joins/supplyGoods.test.js', 'tests/joins/supplyRecipes.test.js']
 PLANTS = [
   ('G1 dairy finished again', GOODS, "  dairy: good('Dairy', 'raw', [", "  dairy: good('Dairy', 'finished', ["),
   ('G2 rare texts finished again', GOODS, "  rare_texts: good('Rare texts', 'raw', [", "  rare_texts: good('Rare texts', 'finished', ["),
@@ -33,6 +33,7 @@ PLANTS = [
   ('AF2 the grazing land gives no animal feed', REC, "'raw_hides', 'pasture', 'animal_feed'], []),", "'raw_hides', 'pasture'], []),"),
   ('AF3 the grain fields give no animal feed', REC, "  grain_fields: ground(['grain', 'flax', 'hops', 'farmland', 'animal_feed'], []),", "  grain_fields: ground(['grain', 'flax', 'hops', 'farmland'], []),"),
   ('AF4 a fifth ground gives animal feed (the hunting grounds)', REC, "'hunting_trophies', 'feathers'], ['grazing_land']),", "'hunting_trophies', 'feathers', 'animal_feed'], ['grazing_land']),"),
+  ('SP1 spices not of the far road (SUPPLY 6; the chair, 18:01 UTC)', GOODS, "  spices: good('Spices', 'finished', [], { farRoad: true }),", "  spices: good('Spices', 'finished', []),"),
   ('AF5 a house makes animal feed (the farmland)', REC, "const R_FARMLAND = recipe({ wins: ['grain_fields', 'fertile_floodplain'], needs: [], makes: [],", "const R_FARMLAND = recipe({ wins: ['grain_fields', 'fertile_floodplain'], needs: [], makes: ['animal_feed'],"),
 ]
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()

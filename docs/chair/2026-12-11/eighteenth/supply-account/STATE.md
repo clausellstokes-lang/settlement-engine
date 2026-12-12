@@ -122,6 +122,29 @@ precious-metal ground". No field of any recipe moves; what the tables mean is un
 
 FROM HERE EVERY PUSH OF THE LANE RUNS THAT WALKER BY NAME BESIDE THE FIVE FILES (the chair, 17:58 UTC).
 
+PUSHED `1f42d5e43c` (hook exit 0).
+
+## THE CHAIR'S RULINGS ON THE GROVE AND LIST P (its message of 18:01 UTC, held)
+
+THE GROVE: SOLD AS BUILT (MUST where no house here takes them, MAY sold only where listed where one does); nothing built.
+The 47 import rows of a damaged grove follow the account: list P's run counts how many of them the account brings in. The
+correction of E-123's phrase accepted. LIST P: (a) THE SHAPE, YES: one want per label, its goods ordered as a need, any one
+meets it; WHERE A WANT IS ACTIVE IS READ FROM WHAT THE TOWN'S RECORD HOLDS, never by a copy of the generator's rule; if the
+record does not hold it, STOP before building. (b) SPICES THE FAR ROAD'S EIGHTH; the forged-document and contraband rows go;
+(b2) THE WHOLE CRIMINAL CATEGORY GOES (33 rows, the two of enslaved people among them); a label that goes is read by its law as
+refused, under a label of its own. (c) the run counts every good moved MUST to MAY. (d) the JUDGED rows accepted, save three:
+"Dried and salted provisions" meat, then salted fish; "Rubber and copal resin" incense; "Rare mistletoe and bark" ritual
+components, then herbs. THE RUN OF THE BUILD names by tier: law 12 before and after, goods brought in that moved, wants met at
+home, goods moved MUST to MAY, the criminal labels refused, the grove's 47; a row that moves for any other cause is a STOP.
+THE ORDER: the walker's cure (done), the far road's eighth, then list P, each a tables commit alone.
+
+## SPICES, THE FAR ROAD'S EIGHTH (BUILT, the commit after this line)
+
+`farRoad: true` on spices; the goods' header says eight. Red 2 of 762 (the far road's two arms); green 762 of 762 (the walker
+and the five files); `gw-plants.py` SP1 red with every earlier plant (the plant tool now runs the walker too); sha256 EQUAL
+(goods `66fead6e...`). THE RUN (`data/SP-run.md`, old `1f42d5e43c`): no town moves, no law row moves: nothing takes spices
+until list P.
+
 # SUPPLY 5: STATE (the one supply builder of the eighteenth chair; this section first)
 
 a32e9da9a2b1f96b150a4275650d99ae8fa12666
