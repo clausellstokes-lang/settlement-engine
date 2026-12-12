@@ -194,6 +194,54 @@ unchanged); law 2 1,411 to 1,180; law 8 324 to 328 (livestock to draft horses at
 from 232 towns to 0, palm products from 14 to 0; draft horses sold from 15 villages (the stable master's, untaken).
 Houses by state unmoved; medians sold 4, 4, 5, 5, 8, 6 to 4, 4, 5, 5, 7, 5.
 
+PUSHED `de1700ced1821a6b64666ce8f5b19381734dd0db` (17:03 UTC; hook exit 0: ratchet 167, strict 1113, lint 0 errors).
+
+## ANIMAL FEED, THE HELD ROW, COUNTED (`tools/af-count.mjs`, `data/AF-count.md`; the tables changed in memory only, nothing built)
+
+| Thorp to metropolis | Today | (a) four grounds | (b) arable only |
+|---|---|---|---|
+| towns where animal feed is made | 0 everywhere | 44, 57, 73, 43, 71, 73 | 15, 41, 56, 24, 38, 43 |
+| towns where it is a MUST sale | 0 everywhere | 39, 27, 29, 25, 8, 4 | 15, 17, 14, 12, 5, 4 |
+| towns that bring it in | 0, 0, 0, 45, 58, 65 | 0, 0, 0, 40, 31, 38 | 0, 0, 0, 45, 58, 65 (unmoved: where grain fields lie, the stables already take grain) |
+| MUST, median | 3, 3, 4, 3, 2, 0 | 3, 4, 4, 3, 2, 0 | 3, 4, 4, 3, 2, 0 |
+| sold, median (today's lists 3, 4, 5, 10, 16, 18) | 4, 4, 5, 5, 7, 5 | 4, 5, 6, 5, 7, 5 | 4, 5, 6, 5, 7, 5 |
+
+THE GROVE'S GOODS STILL SOLD after W (the druids are few): ritual components and sacred wood each 53, 58, 63, 50, 44, 29
+(297 towns). THE FOOD BAR'S COUNT is above, beside X (366 of 369 in towns short of food; 3 fed, all honey).
+
+## RESUME PLAN (SUPPLY 5, AT ITS CLOSE; a successor starts here alone)
+
+SUPPLY 5 CLOSES AT ITS CONTEXT LINE (about 420,000 by its own estimate). BUILT AND PUSHED: unit X `6161d4794f` (ACCEPTED
+by the chair, E-120); list G `19c9371e5e`; list W `de1700ced1` (G and W built on the chair's rulings of 16:48 UTC, E-121
+point 4; their reads are owed); the counts after them at the close commit. The five supply test files 743 of 743; ratchet
+167, strict 1113, lint 0 errors. Nothing unpushed.
+
+OWED TO THE CHAIR'S WORD (sent in the close message; a successor fetches the record for the rulings):
+1. ANIMAL FEED, held out of W: form (a), form (b) or neither, on the count above. Once ruled: one tables commit alone, red
+   first (the arm of W lists it in `W_HELD`; take it out of that list), a plant, the run again.
+2. REFINED PRECIOUS METALS, made nowhere since list G (eight houses take them; the arm of W holds them in `W_HELD`, named):
+   a ruling (the far road, as the mint's sentence reads, or a maker). Then as 1.
+3. THE FOOD BAR (E-120 point 3 (c)): the chair rules on the count; X stands as built until then.
+
+NEXT AFTER THOSE: LIST P (E-115 point 3 (j)): the culture packs' own names for goods become wants of the townsfolk for goods
+of the table, active where today's rule makes them active; a name that is no carried good goes. The engine step's measure,
+row M9 and its data on `lane/engine-step-measure-2026-12-12` under `docs/chair/2026-12-11/eighteenth/engine-step/`, names
+the labels. Machine-made as `tools/gw-list.mjs` made G and W (a row with no proposal fails the tool), proposed row by row,
+nothing built before the chair rules.
+
+FOR THE ENGINE STEP (add to SUPPLY 4's list below): law 4 `refused`, 392 at X (the engine step's lists carry none; the
+fields `input.listed`, `must`, `may`, `pool`, `soldBecause: 'listed'` are fixed by name); after G, the gem deposits lie
+unworked in 101 towns and the precious-metal ground in 74 where no mine stands (the draw's, by the withholding law).
+
+THE TOOLS (under `tools/`, from the root): `x-measure.mjs`, `x-proof.mjs`, `x-bar.mjs` (X's measure, proof and the chair's
+two asks); `gw-list.mjs`, `gw-count.mjs` (the lists G and W and their facts); `af-count.mjs` (the held row in memory);
+`oldnew-run.mjs` (now also the grounds left unworked by ground and tier and the towns that sell each good). Plants:
+`a1-plants.py` P1 to P79 (P6 and P20 retired at X, named; P15 and P18 re-anchored), `laws-plants.py` (L4 re-anchored; X1
+to X4), `adapter-plants.py` (X1 to X5), `gw-plants.py` G1 to G9 and W1 to W11. Each restores its files and shows sha256
+equal. SUPPLY 4's sections below are history (their rulings built).
+
+FOR THE OWNER'S SIGNING: nothing. Words a visitor reads: none changed.
+
 # SUPPLY 4: STATE (the one supply builder of the eighteenth chair; this section first)
 
 Seated by pointer on `lane/supply-account-2026-12-12`, its one writer from now; the lane by name at the expected tip
