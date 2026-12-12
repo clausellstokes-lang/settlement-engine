@@ -1,9 +1,9 @@
 # THE CORPUS (720 births) BY THE ACCOUNT
 
-Written 09:59 UTC on 2026-12-12 by `tools/a3-run.mjs`, on SUPPLY 2's K-tables 1 (`d95705a9df6a38209f0befee842b344c7c4a4a05`:
-the two tables taken into the worktree, NOT committed on this branch: its goods test imports `src/data/supplyLineTables.js`,
-which this branch does not hold; STOP sent 09:59 UTC) and the account with K1, K2, K3 and K5 (`721a625a8d`). The baseline
-for old beside new is A3's (`702929688e`), run with the same tool in a scratch worktree.
+Written 11:15 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 3, unit N), on the merged tree: the tables COMMITTED on
+this branch as of K-tables 2 (`da24980bda8f0e0f69debd063aa45bc35de958d9`, merged at `e64150831b`), the account as at
+`e859572159`. Old beside new: this file as of `e859572159` (K-tables 1). Every movement is the wants' alone: proven by
+`tools/n-wants.mjs`, which runs both tables on every birth and gives the old file's counts exactly beside these.
 
 Houses with no recipe yet: 0. Roads: [["open",666],["closed",54]]. Food: [["over",195],["fed",18],["short",507]]. House states: [["short",541],["sound",26101],["stopped",139],["strained",331]].
 
@@ -52,36 +52,35 @@ academy_of_magic 76; mages_district 76; teleportation_circle 57; wizard_s_tower 
 |---|---|---|---|---|
 | thorp | 1 | 6 | 1 | 3 |
 | hamlet | 2 | 7 | 2 | 4 |
-| village | 4 | 11 | 4 | 5 |
-| town | 11 | 17 | 10 | 10 |
-| city | 18 | 33 | 12 | 16 |
-| metropolis | 19 | 38 | 13 | 18 |
+| village | 6 | 11 | 4 | 5 |
+| town | 12 | 17 | 10 | 10 |
+| city | 19 | 33 | 12 | 16 |
+| metropolis | 20 | 38 | 13 | 18 |
 
 | Law | Class | Breaches |
 |---|---|---|
-| 10 | BREACH | 15353 |
+| 10 | BREACH | 15672 |
 | 11 | BREACH | 291 |
 | 12 | BREACH | 776 |
-| 1 | BREACH | 4809 |
+| 1 | BREACH | 5128 |
 | 1 | condition | 336 |
 | 1 | noRoad | 432 |
 | 2 | BREACH | 10790 |
 | 2 | foodHeld | 1 |
 | 2 | noRoad | 285 |
 | 2 | service | 6116 |
-| 3 | BREACH | 3606 |
+| 3 | BREACH | 3197 |
 | 4 | BREACH | 1041 |
 | 5 | BREACH | 272 |
 | 5 | groundUnworkable | 160 |
 | 7 | BREACH | 1138 |
-| 8 | BREACH | 75 |
+| 8 | BREACH | 216 |
 | 9 | BREACH | 1289 |
 
 ## The breaches no class holds, most frequent first (top 60)
 
 | Law | Thing | Towns |
 |---|---|---|
-| 3 | incense | 410 |
 | 2 | metal_goods | 316 |
 | 10 | export:metal_goods | 316 |
 | 2 | furniture | 300 |
@@ -93,7 +92,6 @@ academy_of_magic 76; mages_district 76; teleportation_circle 57; wizard_s_tower 
 | 3 | raw_materials | 283 |
 | 2 | nails | 282 |
 | 10 | export:nails | 282 |
-| 3 | candles | 263 |
 | 2 | meat | 261 |
 | 10 | export:meat | 261 |
 | 2 | herbal_remedies | 259 |
@@ -141,3 +139,5 @@ academy_of_magic 76; mages_district 76; teleportation_circle 57; wizard_s_tower 
 | 2 | soap | 200 |
 | 10 | export:soap | 200 |
 | 2 | books | 196 |
+| 10 | export:books | 196 |
+| 1 | draft_horses | 190 |

@@ -1,12 +1,9 @@
 # THE SAMPLE CITY (look-city) BY THE ACCOUNT
 
-Written 09:59 UTC on 2026-12-12 by `tools/a3-run.mjs`, on SUPPLY 2's K-tables 1 (`d95705a9df6a38209f0befee842b344c7c4a4a05`:
-the two tables taken into the worktree, NOT committed on this branch: its goods test imports `src/data/supplyLineTables.js`,
-which this branch does not hold; STOP sent 09:59 UTC) and the account with K1, K2, K3 and K5 (`721a625a8d`). The baseline
-for old beside new is A3's (`702929688e`), run with the same tool in a scratch worktree.
-WHAT MOVED from the table at `f677533224`: the imports the same; the exports lose assay_certificates (the assay office's
-row now gives finance, a service); the wizard's tower strained, no longer short, so it gives magic and teaching; law 2
-30 to 29, law 10 43 to 42.
+Written 11:15 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 3, unit N), on the merged tree (tables as of K-tables 2,
+`da24980bda`, committed). WHAT MOVED from this file as of `e859572159`: the two houses of prayer here
+(multiple_monasteries, parish_churches_10_30) now WANT candles and incense; candles are made here (home), incense is
+brought in (takers the two houses); law 3 11 to 10 (incense, on the record's imports, now has a taker); nothing else.
 
 Input: tier city; road open; food short; place route:river, terrain:forest, water:river; grounds ancient_grove sound, foraging_areas sound, grain_fields sound, hunting_grounds sound, stone_quarry sound; houses 73 (stopped 0; unresolved 0).
 
@@ -64,8 +61,8 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | multiple_courthouses | sound |  |  | [paper] without | justice |
 | multiple_criminal_factions | sound |  |  |  | crime |
 | multiple_market_squares | sound |  |  |  | commerce |
-| multiple_monasteries | sound |  |  | [candles/incense] home; [paper] without | books, healing, worship |
-| parish_churches_10_30 | sound |  |  | [candles/incense] home | worship |
+| multiple_monasteries | sound |  | broughtIn | [paper] without; [candles] home; [incense] broughtIn | books, healing, worship |
+| parish_churches_10_30 | sound |  | broughtIn | [candles] home; [incense] broughtIn | worship |
 | post_relay_station | sound |  | broughtIn | [draft_horses] broughtIn; [animal_feed/grain] home | information |
 | potter | sound |  | broughtIn | [clay] broughtIn; [firewood/peat/charcoal] home | pottery |
 | professional_city_watch | sound |  |  | [arms/bar_iron] home; [charcoal/coal/firewood] home | defence |
@@ -145,6 +142,7 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | hunting_dogs | finished | beast_trainers | households | sold used | usedAsIs |  |
 | hunting_equipment | finished | dungeon_delving_supply_district | households | sold used | usedAsIs |  |
 | hunting_trophies | finished | hunting_grounds | households | sold used | usedAsIs |  |
+| incense | finished |  | multiple_monasteries, parish_churches_10_30 | broughtIn |  |  |
 | information | service | post_relay_station, rookery, sage_s_quarter, town_crier |  | given |  |  |
 | jewellery | finished | luxury_goods_quarter, specialized_metalworkers | households | sold used | usedAsIs |  |
 | justice | service | city_hall, multiple_courthouses |  | given |  |  |
@@ -198,9 +196,10 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | Raw hides and animal products = raw_hides+meat | gems: luxury_goods_quarter |
 | Luxury textiles and exotic goods = fine_cloth+luxury_goods | glass: craft_guilds_30_80 |
 | Replacement arms and basic equipment = arms | grain: households |
-| Incense and votive candles = incense+candles | livestock: beast_trainers |
-| Wool = wool | metal_goods: households |
-| Clay and raw materials = clay+raw_materials | paper: cartographer_s_guild, sage_s_quarter, scroll_scribe |
+| Incense and votive candles = incense+candles | incense: multiple_monasteries, parish_churches_10_30 |
+| Wool = wool | livestock: beast_trainers |
+| Clay and raw materials = clay+raw_materials | metal_goods: households |
+|  | paper: cartographer_s_guild, sage_s_quarter, scroll_scribe |
 |  | precious_metals: alchemist_quarter, banking_houses, craft_guilds_30_80, dungeon_delving_supply_district, luxury_goods_quarter, specialized_metalworkers |
 |  | rope: river_boatyard |
 |  | salt: households |
@@ -254,7 +253,6 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | arms | made here (home first): specialized_metalworkers |
 | candles | made here (home first): chandler |
 | cut_stone | no house here takes it |
-| incense | no house here takes it |
 | luxury_goods | no house here takes it |
 | luxury_materials | no house here takes it |
 | meat | made here (home first): butchers_3_8 |
@@ -429,7 +427,6 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | 3 | arms | BREACH |
 | 3 | candles | BREACH |
 | 3 | cut_stone | BREACH |
-| 3 | incense | BREACH |
 | 3 | luxury_goods | BREACH |
 | 3 | luxury_materials | BREACH |
 | 3 | meat | BREACH |

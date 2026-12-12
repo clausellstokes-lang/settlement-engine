@@ -34,12 +34,40 @@ the four files the two lanes both changed; for each THE SUPPLY LANE'S CONTENT WO
 | (e) both doors | `presumption-classes-door.mjs --check` exit 0 (hits 1767, banked 1767, fresh 0, stale 0, ceiling 1767); `presumed-things-door.mjs --check` exit 0 (fresh 0, stale 0, banked 4639; strips fresh 0, stale 0, banked 109) |
 | (f) the three fast gates, through `sh scripts/gate-tail.sh` | `typecheck:ratchet` exit 0 (167, ceiling 167); `typecheck:domain:strict` exit 0 (1113, ceiling 1113); `lint` exit 0 (0 errors, 40 warnings) |
 
-NEXT: UNIT N (the city and the corpus on the merged tree, old beside new against `data/corpus.md` at `e859572159`).
+PUSHED `e64150831b3a30f02daed584be7b2efc16cc8dae` (11:09 UTC; hook exit 0; sent at once).
+
+## UNIT N: THE RUN ON THE MERGED TREE (BUILT, the commit after this line)
+
+`tools/a3-run.mjs city` and `... corpus`, ONCE each, at `e64150831b` (tables committed as of K-tables 2). The files:
+`data/sample-city.md`, `data/corpus.md` (head lines by hand). OLD: both files as of `e859572159` (K-tables 1). The new
+tool `tools/n-wants.mjs` runs every birth twice, on the committed tables and on the same tables with each `wants` put
+back as the use `[candles, incense]` it replaced (the diff `d95705a9df..da24980bda` moves nothing else in a table): its
+old column EQUALS the old `corpus.md`, its new column EQUALS the new one, law by law. SO EVERY MOVEMENT IS THE WANTS'.
+
+| Over the 720 | Old (`e859572159`) | New | By good (n-wants) |
+|---|---|---|---|
+| law 1 | 4,809 | 5,128 | candles +145, incense +174 (brought in where the record imports neither) |
+| law 3 | 3,606 | 3,197 | incense -290, candles -119 (an import of the record now has a taker) |
+| law 8 | 75 | 216 | beeswax>candles (chandler) +60, tallow>candles (chandler) +81 (raw sold, candles bought) |
+| law 10 | 15,353 | 15,672 | import:candles +145, import:incense +174 |
+| laws 2, 4, 5, 6, 7, 9, 11, 12 and every lawful class | | unmoved | |
+| houses by state | sound 26,101; short 541; stopped 139; strained 331 | the same | a want changes no state |
+| houses not at work, by house | | the same, line for line | |
+| imports gained (towns) | | candles: village 113, town 98, city 46, metropolis 7; incense: village 113, town 117, city 117, metropolis 117; none in a thorp or a hamlet | exports unmoved |
+| median list length, brought in (account) | thorp 1, hamlet 2, village 4, town 11, city 18, metropolis 19 | 1, 2, 6, 12, 19, 20 | sold unmoved: 6, 7, 11, 17, 33, 38; the record's 1, 2, 4, 10, 12, 13 and 3, 4, 5, 10, 16, 18 |
+
+THE OWNER'S CITY: the two houses of prayer here want candles (made here: home) and incense (brought in, their taker);
+law 3 11 to 10 (incense); nothing else moved. The lists of 464 of the 720 towns moved.
+A MOVEMENT OF THE WANTS NAMED FOR THE CHAIR: law 8 rises by 141 in towns that sell a chandler's raw stuff (beeswax or
+tallow) with no taker here and now buy candles for their houses of prayer (the middle step done abroad: law 8's own
+class, a breach where either side is missing from the record's list).
+
+NEXT: UNIT T.
 
 ## RESUME PLAN (SUPPLY 3; a successor starts here alone)
 
-Read the start file, `COMMON-EIGHTEENTH.md` and this section. The units in order: M (done at the commit carrying this
-section), N, T, K; then the chair's rulings on the reader's classes, WHAT IS SOLD first (nothing of it before the ruling).
+Read the start file, `COMMON-EIGHTEENTH.md` and this section. The units in order: M (`e64150831b`), N (the commit after
+its line), T, K; then the chair's rulings on the reader's classes, WHAT IS SOLD first (nothing of it before the ruling).
 Set up with `npm ci`. UNIT N: `node docs/chair/2026-12-11/eighteenth/supply-account/tools/a3-run.mjs city
 docs/chair/2026-12-11/eighteenth/supply-account/data/sample-city.md` and `... corpus .../data/corpus.md`, once each;
 old beside new against both files as of `e859572159` (`git show e859572159:<path>`).
