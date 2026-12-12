@@ -141,7 +141,7 @@ describe('supplyRecipes: the rulings of G2b batch 1 (E-94 point 5)', () => {
     expect(SUPPLY_RECIPES.mills_2_5.needs).toEqual([['grain']]);
     expect(SUPPLY_RECIPES.mills_2_5.uses).toEqual([['water_power']]);
     expect(ENTRIES.filter(([, r]) => r.deposit).map(([id]) => id).sort()).toEqual(['mine', 'mine_open_cast', 'salt_works', 'stone_quarry']);
-    expect(SUPPLY_RECIPES.beekeeper).toMatchObject({ wins: ['foraging_areas', 'ancient_grove', 'marshlands'], needs: [], makes: [] });
+    expect(SUPPLY_RECIPES.beekeeper).toMatchObject({ wins: ['foraging_areas', 'ancient_grove', 'marshlands'], needs: [], makes: ['beeswax'] }); // list G: beeswax its own
     expect(ENTRIES.filter(([, r]) => r.ownUse).map(([id]) => id)).toEqual(['access_to_external_mill']);
   });
   test('K5 (10:07 UTC): the houses of prayer want candles and incense, two lists; every other house that wants is one of K\'s rows', () => {
@@ -227,7 +227,7 @@ describe('supplyRecipes: UNIT K\'S ROWS, as the chair ruled list K (E-107 point 
   test('NOT CARRIED, as ruled: no house makes incense or dyes; the smelter, the beekeeper, the dyer and the apothecaries make nothing of their category', () => {
     expect(ENTRIES.filter(([, r]) => r.makes.includes('incense') || r.makes.includes('dyes')).map(([id]) => id)).toEqual([]);
     expect(SUPPLY_RECIPES.smelter.makes).toEqual(['bar_iron', 'pig_iron']);
-    expect(SUPPLY_RECIPES.beekeeper.makes).toEqual([]);
+    expect(SUPPLY_RECIPES.beekeeper.makes).toEqual(['beeswax']); // list G (16:48 UTC): beeswax, not candles of its category
     expect(SUPPLY_RECIPES.dyer.makes).toEqual(['finished_cloth']);
     for (const id of ['apothecary', 'apothecary_established', 'apothecary_district']) expect(SUPPLY_RECIPES[id].makes, id).not.toContain('reagents');
   });
@@ -367,6 +367,43 @@ describe('supplyRecipes: the owner\'s seven cases, on the two tables alone', () 
     expect(sourceOf(city, need('docks_port_facilities', 0))).toEqual({ home: ['sawn_timber<house:sawmill_commercial'] });
     const bought = city.houses.flatMap((h) => SUPPLY_RECIPES[h].needs.map((n) => sourceOf(city, n).bought)).filter(Boolean);
     expect(bought).toEqual(['timber']);
+  });
+});
+
+/** LIST G (the chair's rulings of 16:48 UTC on 2026-12-12): the found goods a ground may give though finished, each with its sentence. */
+const FOUND_GOODS = {
+  healing_waters: 'the hot springs\' water, found and finished as it comes; H1 takes it, sold where the record lists it (the chair, 16:48 UTC)',
+  hunting_trophies: 'the hunt\'s own trophy, found and finished as it comes; H1 takes it, sold where the record lists it (the chair, 16:48 UTC)',
+};
+
+describe('supplyRecipes: LIST G, A GROUND GIVES RAW GOODS AND CONDITIONS ONLY (E-104 point 4 (g); the chair, 16:48 UTC)', () => {
+  test('every good a ground gives is raw or a condition, save the found goods named with their sentences, each given by one ground', () => {
+    const off = [];
+    for (const [k, gr] of Object.entries(SUPPLY_GROUNDS)) for (const g of gr.gives) if (!['raw', 'condition'].includes(SUPPLY_GOODS[g].kind) && !FOUND_GOODS[g]) off.push(`${k}: ${g} (${SUPPLY_GOODS[g].kind})`);
+    expect(off).toEqual([]);
+    for (const [g, why] of Object.entries(FOUND_GOODS)) {
+      expect(why.length, g).toBeGreaterThan(0);
+      expect(SUPPLY_GOODS[g].kind, g).toBe('finished');
+      expect(Object.entries(SUPPLY_GROUNDS).filter(([, gr]) => gr.gives.includes(g)).map(([k]) => k), g).toEqual([g === 'healing_waters' ? 'hot_springs' : 'hunting_grounds']);
+    }
+  });
+  test('the rows as ruled: dairy and rare texts raw; beeswax the beekeeper\'s; the node gives no reagents; the precious ground gives ore; the marsh gives feathers', () => {
+    expect(SUPPLY_GOODS.dairy.kind).toBe('raw');
+    expect(SUPPLY_GOODS.rare_texts.kind).toBe('raw');
+    expect(SUPPLY_GROUNDS.foraging_areas.gives).not.toContain('beeswax');
+    expect(SUPPLY_RECIPES.beekeeper.makes).toEqual(['beeswax']);
+    expect(SUPPLY_GROUNDS.magical_node.gives).toEqual(['ley_line', 'arcane_energy']);
+    expect(SUPPLY_GROUNDS.precious_metals.gives).toEqual(['precious_ore']);
+    expect(SUPPLY_GROUNDS.marshlands.gives).toContain('feathers');
+    for (const k of ['alpine_pasture', 'camel_herds', 'grazing_land']) expect(SUPPLY_GROUNDS[k].gives, k).toContain('dairy');
+    expect(SUPPLY_RECIPES.dairy_farmer.makes).toEqual(['dairy', 'cheese']);
+  });
+  test('THE MINE AND THE OPEN-CAST MINE WIN THE GEM DEPOSITS AND THE PRECIOUS-METAL GROUND (deposits, unit D); no other house wins them', () => {
+    for (const id of ['mine', 'mine_open_cast']) expect(SUPPLY_RECIPES[id].wins, id).toEqual(['iron_deposits', 'coal_deposits', 'stone_quarry', 'gemstone_deposits', 'precious_metals']);
+    for (const k of ['gemstone_deposits', 'precious_metals']) {
+      expect(ENTRIES.filter(([, r]) => (r.wins ?? []).includes(k)).map(([id]) => id).sort(), k).toEqual(['mine', 'mine_open_cast']);
+      expect(DEPOSIT_GROUNDS.has(k), k).toBe(true);
+    }
   });
 });
 

@@ -45,7 +45,7 @@ const K_HOUSES = new Set(['warden_s_lodge', 'adventurers_charter_hall', 'multipl
 const WANTED = ['rope', 'canvas', 'reagents', 'sulfur', 'alum', 'mineral_salts', 'clothing', 'cloth', 'fine_cloth', 'paper', 'candles', 'incense', 'arms', 'bows', 'fine_arms'];
 const inc = (m, k, n = 1) => m.set(k, (m.get(k) || 0) + n);
 const median = (xs) => { const v = [...xs].sort((x, y) => x - y); return v.length ? v[Math.floor((v.length - 1) / 2)] : 0; };
-const side = () => ({ noGround: new Map(), law: new Map(), thing: new Map(), states: new Map(), notAtWork: new Map(), lens: new Map(), armsIn: new Map(), armsSold: new Map(), armsNoTaker: new Map(), wantedIn: new Map() });
+const side = () => ({ noGround: new Map(), law: new Map(), thing: new Map(), states: new Map(), notAtWork: new Map(), lens: new Map(), armsIn: new Map(), armsSold: new Map(), armsNoTaker: new Map(), wantedIn: new Map(), unworked: new Map(), soldGood: new Map() });
 const S = { old: side(), new: side() };
 let towns = 0, moved = 0;
 const impD = new Map(), expD = new Map();
@@ -55,8 +55,11 @@ function read(acc, s, input, a, laws, tier) {
     const cls = b.cls ?? (b.label ? `BREACH:${b.label}` : 'BREACH');
     inc(acc.law, `${b.law}|${cls}`); inc(acc.thing, `${b.law}|${cls}|${b.thing}`);
     if (b.label === 'noGround') inc(acc.noGround, `${b.thing.split(':')[0]}|${tier}`);
+    // SUPPLY 5 (lists G and W): the grounds left unworked, by ground and tier (law 5's lawful class)
+    if (b.law === 5 && b.cls === 'groundUnworkable') inc(acc.unworked, `${b.thing}|${tier}`);
   }
   for (const [id, h] of Object.entries(a.houses)) { inc(acc.states, h.state); if (h.state !== 'sound') inc(acc.notAtWork, `${h.state}|${id}`); }
+  for (const e of a.exports) inc(acc.soldGood, `${e.good}|${tier}`);
   if (!acc.lens.has(tier)) acc.lens.set(tier, { i: [], e: [] });
   acc.lens.get(tier).i.push(a.imports.length); acc.lens.get(tier).e.push(a.exports.length);
   if (a.imports.some((i) => i.good === 'arms')) inc(acc.armsIn, tier);
@@ -108,5 +111,9 @@ md(`| towns that sell arms | ${byTier(S.old.armsSold)} | ${byTier(S.new.armsSold
 md(`| towns where arms are made and no one here takes them | ${byTier(S.old.armsNoTaker)} | ${byTier(S.new.armsNoTaker)} |`);
 md(); md('## The wanted goods brought in for a house of K\'s rows, by tier (towns)'); md(); md('| Good | Old | New |'); md('|---|---|---|');
 for (const g of WANTED) md(`| ${g} | ${byTier(S.old.wantedIn, g)} | ${byTier(S.new.wantedIn, g)} |`);
+md(); md('## Grounds left unworked (law 5, lawful), by ground and tier (rows that moved; SUPPLY 5)'); md(); md('| Ground | Old | New |'); md('|---|---|---|');
+for (const k of [...new Set([...S.old.unworked.keys(), ...S.new.unworked.keys()].map((x) => x.split('|')[0]))].sort()) { const o = byTier(S.old.unworked, k), n = byTier(S.new.unworked, k); if (o !== n) md(`| ${k} | ${o} | ${n} |`); }
+md(); md('## Towns that sell a good, by tier (goods that moved; SUPPLY 5)'); md(); md('| Good | Old | New |'); md('|---|---|---|');
+for (const k of [...new Set([...S.old.soldGood.keys(), ...S.new.soldGood.keys()].map((x) => x.split('|')[0]))].sort()) { const o = byTier(S.old.soldGood, k), n = byTier(S.new.soldGood, k); if (o !== n) md(`| ${k} | ${o} | ${n} |`); }
 writeFileSync(out, lines.join('\n') + '\n');
 console.log(`oldnew-run: ${towns} births; ${lines.length} lines -> ${out}`);

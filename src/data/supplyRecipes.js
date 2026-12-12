@@ -219,7 +219,7 @@ const R_BANDIT_AFFILIATE = recipe({ needs: [], makes: ['crime'], doesWorkOf: [],
 const R_BARGE_AND_RIVER_TRANSPORT_COMPANY = recipe({ uses: [['river_craft']], wants: [['rope']], needs: [], makes: ['transport'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12); unit K, E-107 point 2' });
 // Its own hives forage the land: it takes no supply (the row's sentence; unit W moved it here). By K2 (c) it wins the
 // foraging grounds, its home ground first, and makes their honey and wax by derivation.
-const R_BEEKEEPER = recipe({ wins: ['foraging_areas', 'ancient_grove', 'marshlands'], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12); K2, the chair\'s K-rulings (09:03 UTC on 2026-12-12)' });
+const R_BEEKEEPER = recipe({ wins: ['foraging_areas', 'ancient_grove', 'marshlands'], needs: [], makes: ['beeswax'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12); K2, the chair\'s K-rulings (09:03 UTC on 2026-12-12); list G, the chair (16:48 UTC): beeswax its own, by the catalogue: "Maintains hives for honey and beeswax"' });
 // Unit K: the blacksmith and the blacksmiths (3 to 10) make arms (the engine's "Quality tools and weapons"); unit K2: TO ORDER,
 // for whoever here takes them (the engine's smith covers local demand); its tools, nails and metal goods stay its trade.
 const R_BLACKSMITH = recipe({ needs: [['bar_iron', 'iron_ore'], ['charcoal', 'coal']], makes: ['tools', 'nails', 'metal_goods'], toOrder: ['arms'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12); unit K, E-107 point 2; unit K2, E-111 point 2 (b)' });
@@ -291,7 +291,7 @@ const R_MAYOR_AND_COUNCIL = recipe({ needs: [], makes: ['governance'], doesWorkO
 // Speaking stones: no supply (the row's sentence; unit W moved it here).
 const R_MESSAGE_NETWORK_HIGH_MAGIC = recipe({ needs: [], makes: ['information'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_MIDWIFE = recipe({ needs: [['herbs']], makes: ['healing'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
-const R_MINE = recipe({ wins: ['iron_deposits', 'coal_deposits', 'stone_quarry'], deposit: true, needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12); K2, the chair\'s K-rulings (09:03 UTC on 2026-12-12)' });
+const R_MINE = recipe({ wins: ['iron_deposits', 'coal_deposits', 'stone_quarry', 'gemstone_deposits', 'precious_metals'], deposit: true, needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12); K2, the chair\'s K-rulings (09:03 UTC on 2026-12-12); list G, the chair (16:48 UTC): it wins the gem deposits and the precious-metal ground too, which no other house wins' });
 const R_MINT = recipe({ needs: [['precious_metals', 'coin_blanks']], makes: ['finance'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_PACK_ANIMAL_TRADER = recipe({ needs: [['pack_animals', 'draft_horses', 'camels'], ['animal_feed', 'grain']], makes: ['transport'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_PALISADE = recipe({ needs: [['timber']], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
@@ -646,7 +646,7 @@ export const SUPPLY_GROUNDS = Object.freeze({
   desert_salt: ground(['salt'], ['salt_flats']),
   fertile_floodplain: ground(['grain', 'livestock', 'farmland'], ['grain_fields', 'grazing_land']),
   fishing_grounds: ground(['fish'], []),
-  foraging_areas: ground(['herbs', 'honey', 'beeswax'], []),
+  foraging_areas: ground(['herbs', 'honey'], []), // list G: beeswax the beekeeper's
   gemstone_deposits: ground(['gems'], []),
   glass_sand: ground(['glass_sand', 'sand'], []),
   grain_fields: ground(['grain', 'flax', 'hops', 'farmland'], []),
@@ -655,12 +655,12 @@ export const SUPPLY_GROUNDS = Object.freeze({
   hot_springs_mineral: ground(['hot_springs', 'mineral_salts', 'alum', 'sulfur'], []),
   hunting_grounds: ground(['game_meat', 'furs', 'raw_hides', 'hunting_trophies', 'feathers'], ['grazing_land']),
   iron_deposits: ground(['iron_ore'], []),
-  magical_node: ground(['ley_line', 'arcane_energy', 'reagents'], []),
+  magical_node: ground(['ley_line', 'arcane_energy'], []), // list G: reagents the alchemists'
   managed_forest: ground(['timber', 'firewood', 'yew_wood', 'ash_wood'], []),
-  marshlands: ground(['reeds', 'peat', 'waterfowl', 'herbs', 'honey'], ['foraging_areas']),
+  marshlands: ground(['reeds', 'peat', 'waterfowl', 'herbs', 'honey', 'feathers'], ['foraging_areas']), // list G: feathers
   mountain_timber: ground(['timber', 'firewood'], ['managed_forest']),
   oasis_water: ground(['fresh_water', 'dates'], []),
-  precious_metals: ground(['precious_ore', 'precious_metals'], []),
+  precious_metals: ground(['precious_ore'], []), // list G: refined metal comes in
   river_clay: ground(['clay'], []),
   river_fish: ground(['fish'], ['fishing_grounds']),
   river_mills: ground(['water_power'], []),

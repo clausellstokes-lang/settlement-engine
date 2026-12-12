@@ -170,7 +170,8 @@ export const SUPPLY_GOODS = Object.freeze({
   cookware: good('Cookware', 'finished', ['cookware']),
   crossbow_bolts: good('Crossbow bolts', 'finished', ['Crossbow bolts']),
   cut_gems: good('Cut gems', 'finished', ['cut gems', 'Cut gemstones']),
-  dairy: good('Dairy', 'finished', ['dairy', 'Dairy products', 'Alpine dairy', 'Fresh milk and dairy', 'Luxury dairy products', 'Mountain butter']),
+  // LIST G (the chair, 16:48 UTC): raw, the herds' milk as the grounds give it; the dairy farmer keeps its recipe.
+  dairy: good('Dairy', 'raw', ['dairy', 'Dairy products', 'Alpine dairy', 'Fresh milk and dairy', 'Luxury dairy products', 'Mountain butter']),
   decorative_glass: good('Decorative glass', 'finished', ['decorative glass', 'coloured glass']),
   decorative_items: good('Decorative items', 'finished', ['decorative items']),
   drainage_pipes: good('Drainage pipes', 'finished', ['Drainage pipes']),
@@ -205,7 +206,8 @@ export const SUPPLY_GOODS = Object.freeze({
   pottery: good('Pottery', 'finished', ['pottery', 'clay pots', 'Pottery and ceramics']),
   preserved_meat: good('Preserved meat', 'finished', ['preserved meat']),
   provisions: good('Provisions', 'finished', ['Provisions', 'Preserved provisions', 'Preserved foods', 'Oasis provisions'], { class: true }),
-  rare_texts: good('Rare texts', 'finished', ['Rare texts']),
+  // LIST G (the chair, 16:48 UTC): raw, a find, as the ruins give it, like the recovered artefacts beside it.
+  rare_texts: good('Rare texts', 'raw', ['Rare texts']),
   religious_supplies: good('Religious supplies', 'finished', ['religious items'], { class: true }),
   river_craft: good('River craft', 'finished', ['River craft', 'River barges', 'Cargo barges']),
   roof_tiles: good('Roof tiles', 'finished', ['Roof tiles']),

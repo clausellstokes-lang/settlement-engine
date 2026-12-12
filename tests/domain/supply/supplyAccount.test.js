@@ -779,6 +779,16 @@ describe('the arms of law', () => {
     expect(a.exports.map((e) => `${e.good}:${e.because}`)).toEqual(['furs:noTaker', 'raw_hides:noTaker', 'wool:noTaker']);
     expect(JSON.stringify(supplyAccount(town(['cobbler', 'tailor'], { hunting_grounds: 'sound', grazing_land: 'sound' }, { tier: 'town', listed: [] }), t))).toBe(JSON.stringify(a));
   });
+  it('LIST G (the chair, 16:48 UTC): THE GEM DEPOSITS AND THE PRECIOUS-METAL GROUND GIVE ONLY THROUGH A MINE; the ground gives ore, never refined metal', () => {
+    const none = supplyAccount(town([], { gemstone_deposits: 'sound', precious_metals: 'sound' }, { tier: 'town' }));
+    expect(none.goods.gems).toBe(undefined);
+    expect(none.goods.precious_ore).toBe(undefined);
+    expect(none.grounds).toEqual({ gemstone_deposits: { state: 'sound', use: 'unworked' }, precious_metals: { state: 'sound', use: 'unworked' } });
+    const mine = supplyAccount(town(['mine'], { gemstone_deposits: 'sound', precious_metals: 'sound' }, { tier: 'town' }));
+    expect(mine.houses.mine.makes).toEqual(['gems', 'precious_ore']);
+    expect(mine.goods.precious_metals).toBe(undefined);
+    expect(mine.grounds.gemstone_deposits.use).toBe('worked');
+  });
   it('THE TABLES AS THE DATA MODULES HOLD THEM TODAY are what the account reads by default', () => {
     expect(SUPPLY_TABLES.goods).toBe(SUPPLY_GOODS);
     expect(SUPPLY_TABLES.households).toBe(HOUSEHOLD_NEEDS);

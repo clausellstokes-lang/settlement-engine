@@ -132,6 +132,38 @@ the townsfolk's uses that never fire, struck; four made and taken nowhere (palm 
 ritual components and sacred wood used by the druids, and sacred wood by the woodcarver). Finished goods made and taken
 nowhere are closed by H1 (no row); goods neither taken nor made (38 names of today's tables) are outside the law (no row).
 
+## THE CHAIR'S RULINGS ON LISTS G AND W (its message queued 16:47:50 UTC): 35 rows ruled, 3 amended, 1 held
+
+AMENDED: dairy NOT struck but re-kinded RAW (the dairy farmer stands only in hamlets and villages); healing waters and
+hunting trophies NOT re-kinded (found goods, finished, read by name as lawful); canvas, linen and glass made TO ORDER.
+HELD: animal feed, a count first (two forms), nothing built. The gems and precious ground: the lean ruled (the mines). The
+far road ruled as proposed: `farRoad: true` on six goods. The smelter does not refine precious ore (not ordered).
+
+## LIST G, BUILT (one tables commit, the commit after this line)
+
+TABLES: dairy and rare texts RAW; beeswax struck from the foraging areas and the beekeeper makes it; the magical node gives
+no reagents; the precious-metal ground gives precious ore alone; the marshlands give feathers; the mine and the open-cast
+mine (one recipe) win the gem deposits and the precious-metal ground, deposits under unit D. A join arm reads the law of
+G: every good a ground gives is raw or a condition, save the two found goods named with their sentences (healing waters,
+hunting trophies), each given by one ground.
+
+| Step | Result |
+|---|---|
+| Red at the base | 4 of 739 (the three join arms of G, the account's arm of the gems through a mine) |
+| Green | the five supply test files 739 of 739 (two pins of the beekeeper's makes moved to [beeswax], ruled) |
+| Plants | the new `tools/gw-plants.py` G1 to G9 each red; sha256 EQUAL after (goods `a02404a4...`, recipes `183a8258...`) |
+
+THE RUN AGAIN (`data/G-run.md`, old `d0182a9a52`; `oldnew-run.mjs` now also counts the grounds left unworked by ground
+and tier and the towns that sell each good): 362 towns' lists move. THE DEPOSITS LEFT UNWORKED, by tier (thorp to
+metropolis): gem deposits 4, 2, 0, 0, 0, 0 to 20, 20, 10, 22, 18, 11; the precious-metal ground 5, 4, 2, 0, 0, 0 to 17,
+14, 16, 7, 15, 5; the magical node 0 to 7, 11, 9, 7, 1, 1 (it gives conditions alone; worked where a house of magic takes
+its ley line); ancient ruins 0 to 1 village. Law 5's lawful class 507 to 702, its breach 168 to 28; law 1 `noGround` 122 to
+112 and short mines 36 to 26, open-cast 7 to 3 (a mine on a gem or precious deposit now has its ground); houses short 498 to
+487. Law 2 1,634 to 1,411; law 4 1,160 to 1,213 (the record sells gems, refined metal and beeswax where nothing makes them
+now); law 8 459 to 324; law 10 7,476 to 7,283. Towns selling: beeswax 118 to 5 (villages with a beekeeper); refined
+precious metals 71 to 0; precious ore 78 to 16; gems 80 to 14; reagents 135 to 101 (the alchemists'); rare texts 12 to 38;
+feathers 51 to 97 (the marsh). Medians sold 4, 5, 6, 6, 9, 6 to 4, 4, 5, 5, 8, 6; brought in unmoved.
+
 # SUPPLY 4: STATE (the one supply builder of the eighteenth chair; this section first)
 
 Seated by pointer on `lane/supply-account-2026-12-12`, its one writer from now; the lane by name at the expected tip
