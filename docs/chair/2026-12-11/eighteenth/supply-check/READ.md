@@ -8,7 +8,7 @@ Branch `lane/supply-check-2026-12-12`, cut at the commit above (the tip of `lane
 10:15 UTC on 2026-12-12)"); the record stood at `4f5b26d9bad13244c650ad82cf22018cad9035f2` at seating, E-101 its newest
 entry. This seat changes no source, no test and no table; it writes this folder alone.
 
-Written 10:36 UTC on 2026-12-12; R2 and R4 added 10:41 UTC; R9, R5, R3, R6, R10 10:47 UTC; R7, R8, K-tables 2 and the close 10:57 UTC; SOLD-M (E-104 point 4 (c)) 11:02 UTC.
+Written 10:36 UTC on 2026-12-12; R2 and R4 added 10:41 UTC; R9, R5, R3, R6, R10 10:47 UTC; R7, R8, K-tables 2 and the close 10:57 UTC; SOLD-M (E-104 point 4 (c)) 11:02 UTC; the chair's three messages 11:11 UTC.
 
 ## THE BASE (first message, sent 10:25 UTC)
 
@@ -216,6 +216,26 @@ goods the townsfolk also take, so the larger tiers fall level with a thorp; as w
 MUST still sells what no house takes (pig iron 232), and today's list lacks 933 of its 1,222 house-made MUST goods (law 10).
 Its sound part, for the engine step once the record's list is lawful: the draw chooses which of C+R+O's lawful goods a larger
 town prints first (K4's).
+
+## THE CHAIR'S THREE MESSAGES (10:34, 10:54, 11:01 UTC; they reached this seat at 11:07, after its close), HELD, AND WHAT THEY ASKED
+
+- SOLD-M TO THE CHAIR'S SPECIFICATION, sent 11:10 UTC: `data/r11-sold-m-spec.md` (`tools/c15-m-spec.mjs`, K-tables 2). M (MUST
+  with today's listed MAY goods) medians 0, 1, 2, 3, 6, 5 beside the record's 3, 4, 5, 10, 16, 18; it leaves 1,919 goods with no
+  end (918 a good no house takes, cured by the chair's R2; 140 a ground's worked good, by R4-1; 861 a living ground's raw good no
+  one here takes). THE SEAT'S ADVICE, CHANGED FROM 11:01: rule M, amended: (a) MUST takes a living ground's untaken raw goods,
+  sold raw; (b) the draw choosing MAY is the engine step's, among the account's MAY goods (today's list holds 1,189 of 10,012);
+  C+R+O the fixed rule until that draw is built (its townsfolk's rows strike a salt town's salt, a hunting town's game, a marsh
+  town's wildfowl).
+- THE ONE TABLE ON K-TABLES 2 (`data/k2-asks.md`, `tools/c16-k2-asks.mjs`): law 3 incense 410 to 120, candles 263 to 144; law 1
+  incense 0 to 174, candles 0 to 145; law 1 4,809 to 5,128, law 3 3,606 to 3,197; median brought in, village 4 to 6, town 11 to
+  12, city 18 to 19, metropolis 19 to 20 (thorp and hamlet unmoved). THE THORPS' WANTS: none stands at K-tables 2 (no house of
+  prayer in a thorp); law 3 lines for candles or incense in a thorp, 0 as built and 0 as ruled. C BESIDE CROWS: C keeps at home
+  what Crows sells, thorp 28 (healing waters, trophies, rare texts), hamlet 114 (metal goods, nails, tools 23 each), village
+  386 (metal goods, nails, tools 31 each; boats); Crows keeps at home nothing C sells.
+- R7 UNDER C+R+O ON K-TABLES 2 (`data/k2-asks.md` (4); the 14 new rows worded in `data/r7-verdicts.json`): sold, ACCOUNT 36,
+  TODAY 24 (13 of them H3's services; salt, game and wildfowl where R strikes what a town rightly sells), NEITHER 40, beside A's
+  33, 23, 37; brought in unchanged by any rule of sale (64, 4, 6), K-tables 2 bringing incense and candles near today's (464
+  beside 410; 264 beside 263).
 
 ## THE CLOSE
 

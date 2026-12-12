@@ -71,6 +71,10 @@
 "NEITHER",
 "R11: the town builds with its own bricks"
 ],
+"broadsheets|exp": [
+"NEITHER",
+"under C+R+O: a larger town's craft; which are sold is the draw's"
+],
 "building|exp": [
 "TODAY",
 "H3, as justice"
@@ -90,6 +94,10 @@
 "canvas|imp": [
 "NEITHER",
 "ships take canvas for sails; no recipe takes or makes it"
+],
+"charcoal|exp": [
+"NEITHER",
+"under C+R+O: the townsfolk burn it; a burners' town may sell it (the draw's)"
 ],
 "charcoal|imp": [
 "ACCOUNT",
@@ -115,6 +123,10 @@
 "ACCOUNT",
 "the same need of the smiths; charcoal its first member"
 ],
+"coastal_craft|exp": [
+"ACCOUNT",
+"under C+R+O: a shipyard builds to sell"
+],
 "commerce|exp": [
 "TODAY",
 "H3, as justice"
@@ -130,6 +142,10 @@
 "cut_gems|exp": [
 "ACCOUNT",
 "no house here cuts gems"
+],
+"cut_stone|exp": [
+"ACCOUNT",
+"under C+R+O: the quarry house's stone where no wall takes it"
 ],
 "cut_stone|imp": [
 "ACCOUNT",
@@ -174,6 +190,10 @@
 "entertainment|exp": [
 "TODAY",
 "H3, as justice"
+],
+"feathers|exp": [
+"ACCOUNT",
+"under C+R+O: the hunting ground's feathers sold raw where no fletcher"
 ],
 "feathers|imp": [
 "NEITHER",
@@ -259,9 +279,17 @@
 "ACCOUNT",
 "the furriers' need"
 ],
+"game_meat|exp": [
+"TODAY",
+"under C+R+O: R strikes the hunting town's game, which today rightly sells"
+],
 "game_meat|imp": [
 "ACCOUNT",
 "game is not carried in; a spent ground's hunters buy grain"
+],
+"gems|exp": [
+"NEITHER",
+"under C+R+O: a deposit gives with no house (R8-1, ruled: it will not)"
 ],
 "gems|imp": [
 "ACCOUNT",
@@ -286,6 +314,10 @@
 "grain|imp": [
 "ACCOUNT",
 "a town short of food brings grain in (the food record), and the mills and stables"
+],
+"healing_waters|exp": [
+"NEITHER",
+"under C+R+O: a ground's finished good (R4-1, ruled: it moves to a house)"
 ],
 "herbal_remedies|exp": [
 "NEITHER",
@@ -455,6 +487,10 @@
 "ACCOUNT",
 "the scribes, sages and printers take paper; no house here makes it (its maker abroad is R2-1's)"
 ],
+"peat|exp": [
+"NEITHER",
+"under C+R+O: the townsfolk burn it; a peat town may sell it (the draw's)"
+],
 "peat|imp": [
 "ACCOUNT",
 "the same need; firewood its first member"
@@ -559,6 +595,10 @@
 "NEITHER",
 "the fish market's same need; fish its first member"
 ],
+"salt|exp": [
+"TODAY",
+"under C+R+O: R strikes a salt town's salt, the oldest export there is"
+],
 "salt|imp": [
 "ACCOUNT",
 "a town with no salt ground brings salt in; today's rule spares river and port towns by assumption"
@@ -578,6 +618,10 @@
 "ship_timber|imp": [
 "ACCOUNT",
 "the shipyard's need"
+],
+"ships|exp": [
+"ACCOUNT",
+"under C+R+O: a shipyard builds to sell"
 ],
 "soap|exp": [
 "NEITHER",
@@ -606,6 +650,10 @@
 "teaching|exp": [
 "TODAY",
 "H3, as justice"
+],
+"timber|exp": [
+"ACCOUNT",
+"under C+R+O: the forest's timber sold raw where no carpenter"
 ],
 "timber|imp": [
 "ACCOUNT",
@@ -643,6 +691,10 @@
 "NEITHER",
 "R11: the vintner's by-product for the town"
 ],
+"waterfowl|exp": [
+"TODAY",
+"under C+R+O: R strikes the marsh town's wildfowl, which today rightly sells"
+],
 "window_glass|exp": [
 "NEITHER",
 "R11: crafts of the larger towns"
@@ -662,6 +714,10 @@
 "worship|exp": [
 "TODAY",
 "H3, as justice"
+],
+"yew_wood|exp": [
+"ACCOUNT",
+"under C+R+O: the forest's wood sold raw where no bowyer"
 ],
 "yew_wood|imp": [
 "ACCOUNT",
