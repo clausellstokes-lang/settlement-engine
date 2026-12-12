@@ -4704,3 +4704,76 @@ The pick-up file beside this one is kept current; this file is the record of rul
     echo measure. Its two messages on its line are not yet shown held.
   - 10. NOT DONE AT THIS ENTRY: unit R's seven rulings and the pencil; the composed preview for the owner; the
     pictures of the owner's bar as the live part draws it; the private notes' next part.
+- **E-81 FLOWS MEASURE 1 SEATED; THE HOUSES' SIZE BOUND SIGNED; THE RAIL'S SEVEN QUESTIONS AND THE PENCIL RULED, LOOK
+  FRAME 6 BRIEFED (written 03:12 UTC on 2026-12-12).**
+  - 1. PUSH 79 (E-80 with the measure's start file) LANDED: EXIT 0, remote equal to head,
+    `af007ab459e97f0c02ef1d55fc30e53e06c0d149`, 03:09 UTC.
+  - 2. FLOWS MEASURE 1 SEATED at 03:10 UTC, `session_01FE9mEsq5jTw2g3pCjSHYW9`, in the look place LOOK FRAME 5 freed:
+    a NEW branch `lane/flows-measure-2026-12-12` (the name read free on the remote at 03:10 UTC), cut from the look's
+    own lane at `0b10c0f525b5610948b0441feb35696ad9ea6f20`, that lane's tip by name at 03:10 UTC; LOOK LEDGER 5 keeps
+    writing that lane and the reader never pushes it. Seated by pointer: the start file's label "written 03:06 UTC on
+    2026-12-12" at the record's `af007ab459`. Five things newer than its file went in its message: the order of the
+    parts if its line runs short (the first screen's table before all); the chair's own reading in E-80 point 3 is
+    checked first; the sample city's record is measured, not only its page; its line of 250,000; the receipt. THE
+    COUNT IS FOUR: SITE-PAGE CREATE S, LOOK LEDGER 5, LOOK HOUSES 7, FLOWS MEASURE 1.
+  - 3. LOOK HOUSES 7: UNIT P2 PUSHED, `0800631531240915bfe6c47bae4018bf84c1478b` (03:08 UTC). It holds the chair's
+    rulings of E-80 point 7 and the message on the helper.
+    - (a) THE BOUND IS SIGNED BY THE CHAIR (its fourth signing; the rule of E-49 point 1 (c)): `MAX_BYTES` in
+      `tests/design/organicHousesTowns.test.jsx`, 400,000 to 450,000 bytes. The change was ruled on the record before
+      it was built (E-80 point 7 (a)); the seat gave the figures old beside new by the tool; the chair read the diff,
+      in which the bound stands as its own hunk with the fields named above it, and counted the two files itself at
+      the two commits: the city 341,647 B and 401,400 B, the thorp 11,197 B and 30,927 B. No other bound, pin or
+      ceiling moves in that diff: two floors are new, for the arm that Power's live tab and register each print a
+      page.
+    - (b) THE INDEX: the houses' four owner's notes now print the towns' names. The players' notes still print
+      "undefined", because the players' frozen state keeps no name: NAMED by the seat, cured by no one; it stands on
+      the chair's index and on no visitor's page, and goes to the houses' next minting.
+    - (c) By the seat (DATA): red first on the eight Power renders; then every tab and twin prints from the frozen
+      state what a fresh birth prints; condition 7's plant with Power red and restored; 51 of 51 gates by name; the
+      signing tool EQUAL, 202 of 202. The owner's frozen state no longer keeps `generatorVersion`, because no tab's
+      page changes without it (MEASURED).
+    - (d) Its own estimate stood at 265,000 where the harness had counted 292,999 nine minutes before; its line is
+      420,000. Next, unit H2 on Institutions, red first.
+  - 4. THE RAIL AS A LIVE PART: THE SEVEN QUESTIONS OF ITS MEASURE AND THE PENCIL, RULED. The chair read the measure
+    whole (the frame's STATE at `b07414065f`, section "UNIT R"), the bar's part and the app's rename primitive.
+    - (i) THE PENCIL IS NOT DRAWN IN THE LOOK: not at rest, not under the pointer, not under the keyboard's focus, and
+      its box takes no room in the bar's line. The owner's standing word decides it: a pencil is a picture that stands
+      for an act. The part's own sheet does it inside the bar alone; the app's primitive is not edited and the live
+      app keeps its pencil elsewhere; no `!important` unless the seat first shows that no plain rule does it. The name
+      still says that it can be edited: by the primitive's underline under the pointer and the focus, by the text
+      cursor, and by its spoken name. The transparent underline at rest stays, so the owner's bar need not equal a
+      visitor's to the pixel in that one line. One arm, red first, that no pencil is drawn in any of the three states;
+      the arm that pinned the pencil's opacity changes with it, old beside new in STATE. The colour of the primitive's
+      underline under the pointer is named for the owner as a thing the look does not own yet.
+    - (ii) THE PROGRESS OF A NARRATION: at every width and in every state of the rail the overlay over the tab's
+      content carries it, for a first narration as for a regeneration; where the running verb stands on the screen its
+      own line carries it too (the verb busy, its hint line the live progress words, no glyph). No word is added to
+      the "Actions" control and nothing stands on the ribbon. The overlay's one condition in the live page is not the
+      rail's seat's: it changes with the frame's switch and is named for the joiner.
+    - (iii) THE RIBBON IN THE APP is two files under `public/`, beside the site's other pictures, byte for byte the
+      record's, so that the bundle's pinned size does not move. The samples keep their data addresses.
+    - (iv) EVERY ACTION IS DRAWN; nothing folds after five. The rail has the room, and the whole rail can be shut.
+    - (v) EDIT MODE: the rail stands in edit mode too, with its list and, under "Actions", edit mode's two paid verbs
+      alone, in edit mode's own live words and with the cost edit mode computes (E-70 point 4 (b) (iii) gave those
+      verbs to the rail). The edit toolbar stays where and as it is. Read mode's rungs and edit mode's verbs say one
+      act in two wordings and by two costs: named for the owner, cured by no one on the frame.
+    - (vi) THE KEY is `sf:dossier:rail`: one key, on the device only, holding the one word `shut` or absent; absent
+      and unreadable both read as open; one guarded read at mount and one guarded write a press. The chair read the
+      app's other device-only keys: three of the newer ones stand in that form.
+    - (vii) THE CARET of the phone row's select STANDS. It is a mark of type on a control, as the way back's mark and
+      the trade lines' arrows are. The line the chair draws under the owner's word: an arrow, a caret or a chevron
+      says a direction and is type; a pencil or a star is a picture and is not drawn.
+    - (viii) THE LIVE EDIT MODE'S INLINE CARD THAT SAYS "Costs 1 credit" states a price it is not handed. A sentence
+      that states a price must be true. It is a fault of the live app and not the frame's: it goes on the site-defects
+      list (the owed-work table's line).
+  - 5. LOOK FRAME 6 IS BRIEFED: `prompts/START-LOOK-FRAME-6.txt`. Unit P, the pencil; then unit R1, the rail's part
+    and its guard, red then green, mounted by nothing: the first of the measure's two sittings. The shut form with the
+    ribbon's two files, the key and the minting are the second sitting's, named in its file so that its resume plan
+    carries them. It takes the next look place that frees (E-80 point 6 (b)); the frame's lane stands at
+    `b07414065f678b13cbc87aa8f9f7ef3430f7db2a` with no writer.
+  - 6. THE CREATE LANE stood at `498212600c6c8a0de06b539b9478e81be4104299` by name at 03:10 UTC: cure (d), by the
+    seat's own summary; its diff is not yet read by the chair. LOOK LEDGER 5, by its session's own summary read
+    between 03:11 and 03:12 UTC: Resources' plants running, then its side gates, the commit and the minting.
+  - 7. THE CHECK-IN OF 02:53 UTC was read at 03:10 UTC; what it asked is done or stands in points 2 to 6, but: the
+    Create seat's close and SERVER-VEIL 18's seating; the owner's pictures of Economics as re-ordered, which wait on
+    the minting. The next check-in is scheduled.
