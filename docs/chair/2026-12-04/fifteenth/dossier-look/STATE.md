@@ -1,3 +1,105 @@
+# LOOK LEDGER 6 (the eighteenth chair; `git rev-parse HEAD` at seating: 4627b7bdfc641bb1126ac239e176b6792c07a6be; seated 04:38 UTC 2026-12-12; this section written from 04:55 UTC)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-6.txt` on the record (its first paragraph ends "written
+04:32 UTC on 2026-12-12, in place of the file of 04:05 UTC, which no seat was given", checked; the record at 071d8cc5df);
+COMMON-EIGHTEENTH read whole; E-83 and E-85 point 2 read whole, E-49 point 1 (c) and E-34; the seating message's five newer
+things held. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 04:38 to 04:50 UTC)
+`npm ci` (exit 0); `signing-red-set.mjs` EQUAL, 202 / 202 (04:41 UTC); `lookOrder` and `organicSamples` 23 of 23;
+`economicsLedgerProves` and `resourcesLedgerProves` 32 of 32 (04:42 to 04:49 UTC).
+
+## UNIT W0, THE MEASURE (CONFIRMED, 04:40 to 04:53 UTC; sent to the chair at 04:53 UTC; nothing built before it)
+The census: the 720 towns of the measure's tool (`birth-corpus.mjs`, run from an untracked copy, 102.9 s) and the look's two
+sample towns. The classes by a scratch tool that reads the code's own two lists from the source text (not on the lane).
+
+### (1) Every place under `src` that prints a supply line's state as a word, or a word derived from it
+| Place | File and line | Reads | Its word comes from |
+|---|---|---|---|
+| Economics tab, the flow card's chip | `src/components/new/tabs/EconomicsTab.jsx:86` (`FLOW_STATUS`), used at :156 | the state as a crisis leaves it (`chainAsShown`, then `chainCardUnderSiege`) | its own table (copy 1) |
+| Economics tab, the counts and the filter | `EconomicsTab.jsx:120-138` | the same | no word: "Issues (n)" counts impaired and vulnerable; the head counts active and impaired. Nothing to change |
+| Economics' twin | `src/components/organic/proving/economicsView.js:53` (`FLOW_STATUS_WORDS`), drawn at `EconomicsLedger.jsx:218`; its counts and filter `economicsView.js:132-155` | the same reader | its own table (copy 2); the counts print no word |
+| The supply panel, and the Compendium's chain manager that draws its row | `src/components/new/SupplyChainsPanel.jsx:25` (`STATUS`), `getStatus` :36; `src/components/compendium/SupplyChainsManager.jsx:22` | the stored state | PRINTS NO WORD: colour and the dot (◐) only; the table's `label` is never drawn |
+| The print, a chain card | `src/pdf/sections/Services.jsx:245` through `src/pdf/lib/chainStateOnPage.js:20` (`CHAIN_STATE_WORDS`) and `src/pdf/lib/crisisMarksOnPage.js` | the state as a crisis leaves it (the tab's reader) | its own table (copy 3) |
+| The print, the flow | `src/pdf/sections/SupplyChainFlow.jsx:37` (`STATUS`): the row draws colour only; the legend prints "Vulnerable" (:193); a group's caption prints " · N vulnerable" (:228) | the tab's shown state (`chainCardOnPage`) | its own table (a fourth, unprinted labels) and two literals |
+| The humaniser, on the criminal economy's chips | `src/domain/display/humanizeEngineTokens.js:229` (`supplyChainStatus`), printed at `EconomicsTab.jsx:689` and `EconomicsLedger.jsx:342` | the stored state | its own table. No criminal line stores the state in the census |
+| The Compendium's reading of a chain's state | `src/domain/compendium/bandLadders.js:92` (`CHAIN_STATUS_LEVELS`), made into `src/domain/compendium/generated/compendiumData.generated.js:73` | none (a reference ladder) | its own entry |
+| A house's mark: Institutions' tag, the Services row's pill and its category counts, the search's hits | `InstitutionsTab.jsx:192` (`statusOf`); `serviceComponents.jsx:75`; `ServicesTab.jsx:174-182`; `DossierSearchResults.jsx:94` | NOT a line's state: the house's trade need (`tabHelpers.js :: computeChainSets`, `tradeDependencies[].severity === 'vulnerable'`, less a need met by magical trade, a siege or an isolated road) | literals |
+| The print's Institutions tag | `src/pdf/sections/Institutions.jsx:149` | a house's stored `status`, which no birth writes | a literal; never printed in the census |
+The chair's three copies stand (tab, twin, print) and one reader of the state as a crisis leaves it (`domain/display/chainStateShown.js`).
+Besides them: the panel's and the print flow's tables (colour only), the print's legend and caption, the humaniser, the
+Compendium's entry, and the house mark, which is set by a house's need and not by a line.
+
+### (2) Sentences under `src` that use the word of a supply line as prose (NOT changed in this unit)
+| File and line | The sentence | Note |
+|---|---|---|
+| `src/components/compendium/CatalogTabs.jsx:121` | "Each trade dependency is graded vulnerable (it leans on open trade routes, so a siege or blockade would impair it) or critical" | the Compendium's Exports & Imports card |
+| `src/domain/state/deriveSystemState.js:340` | "N vulnerable supply chains" | counts spent or substitute grounds; reworded before print (`systemStateLinesShown.js:60`) |
+| `src/generators/economy/viability.js:552` | "... Standard for this trade route: vulnerability if supply is disrupted." | counts the houses' needs of severity vulnerable |
+| `viability.js:242`, `src/domain/display/incomeOrdinaryLines.js:22`, `src/domain/display/exportPosture.js:23` | "Vulnerable to supply disruption", "this income stream is vulnerable to supply disruption", "Exports exist but trade routes are vulnerable" | borderline: craft supply, an income line, the export posture |
+THE HOUSE'S NEED SENTENCE, NAMED APART: "Dependent on trade routes. Siege, road closure, or blockade would impair operations."
+is a literal of `src/generators/economy/economicState.js:673` (the need's `impact`, for severity vulnerable), handed on to
+`activeChains[].dependency.impact` (`computeActiveChains.js:430`), a trace reason (`steps/generateEconomy.js:417`) and the
+houses' reasons (`tabHelpers.js:37`). PRINTED by `src/components/new/serviceComponents.jsx:115,120` (after "Needs
+{resource}.", cut to 70 characters, only on a row marked impaired or reduced), grouped once by `ServicesTab.jsx:236-240`, and
+in the search (`DossierSearchResults.jsx:60,94`). Reworded and not printed by `domain/display/chainNeedShown.js`. CLASS (a3):
+265 of the census's 273 (a3) lines carry it, both of the sample city's two.
+
+### (3) The other ladders that print the same word (NOT touched)
+| Ladder | Its table | Printed by |
+|---|---|---|
+| Defence readiness | `src/data/bandLadders.js:37-43` (`READINESS_BANDS`), written to `defenseProfile.readiness.label` by `defenseGenerator.js:682-686`; literals `rulingStructure.js:722`, `fortuneLaw.js:139-141` | DefenseTab, OverviewTab, SummaryTab, the print's Defence |
+| Settlement stability (system state) | `src/domain/state/bands.js:33` (`bandFor`, `BAND_HINT`) | SystemStateBar, the print's snapshot, the Compendium's stability ladder, the library's signals |
+| Governance stability | literals `governanceNarrative.js:284,336`, classed by `labelBands.js:84` (`STABILITY_BANDS`) | the print's Power and Overview, SummaryTab |
+THE PROOF: `bandLadders.js`, `state/bands.js` and `labelBands.js` import nothing; none of the line-word tables of (1) imports
+any of them (the one shared import, `labelBands.js`, is its complexity labels, not `STABILITY_BANDS`).
+
+### (4) The causes, counted (exclusive, in the start file's precedence)
+What cannot be carried: `ABSTRACT_IMPORTS`, a LOCAL CONST inside `deriveImportsFromChains`
+(`src/generators/computeActiveChains.js:991`), not exported. Its words: "Magical ley lines", "Ley line access", "Arcane energy",
+"Planar energy", "Divine favor", "Spiritual energy" (and, as access to trade: "Trade access", "Trade access + grain",
+"Trade access + commodities", "Trade access + harbour", "Trade route access").
+| Class | Census (720) | Sample city | The words it gathers |
+|---|---|---|---|
+| (a1) a need, its good on the import list | 1,245 | 5 | Grain, Iron, Iron + fuel, Iron + grain, Paper materials, Luxury materials, Precious metals, Stone, Medicinal herbs + supplies, Paper + knowledge sources, and nine more |
+| (a2) access to trade itself | 118 | 3 | Capital + trade access 71, Trade access + grain 25, Trade access + harbour 15, + commodities 4, Trade access 3 |
+| (a3) cannot be carried, not had | 273 | 2 | Magical ley lines, all 273 (265 carry the house's trade sentence, 8 the magical trade one) |
+| (a4) carried, on no import list | 361 (346 on a list at its cap of ten or more) | 1 | Metal ore + fuel 74, Grain 71, Iron + fuel 53, Stone 42, Iron + grain 29, and eight more |
+| (b) a missing feeder, its good brought in | 434 | 2 (Fortifications; Leather & Hides) | |
+| (c) a missing feeder, its good not brought in | 26 | 0 | |
+| (d) a substitute ground | 512 | 1 (Leatherworking & Cordwaining) | |
+| (e) held up by magic | 304: food 183, healing 66, extraction 38, timber 17 | 0 | every one a spent ground lifted from Impaired by part-recovery (food, timber, extraction), or a healing line lifted from Impaired by divine or alchemical healing (4 of them under a critical need) |
+| (f) a feeder in trouble | 179: feeder impaired 26; feeder itself (a1) 90, (a4) 3, (b) 29, (c) 6, (d) 2, (e) 4, (g) 19 | 0 | |
+| (g) lowered by the code's own table | 46 | 0 | |
+| (h) none | 0 | 0 | |
+| TOTAL | 3,498 of 3,498 lines storing the state (77 hold two causes: a need and magic 56, a need and a substitute 21) | 14 of 14 | |
+BY THE RULING'S WORDS (several causes: trade, a substitute, the feeder's words, then (a3)): census Trade dependent 2,280, On a
+substitute 514, Feeder impaired 91, Feeder missing 32, Strained 273, (e) 308 for the chair's word. THE SAMPLE CITY: 11 Trade
+dependent, 1 On a substitute, 2 Strained: the chair's reading holds, line by line. The look thorp holds no line.
+THE HOUSES' MARK, counted apart (a need of severity vulnerable, not magical, no siege, no isolated road): census 3,967 needs
+that can be carried or are access, 304 ley lines; the sample city 8 and 1.
+
+### (5) What holds the printed word (the list for the chair's signing)
+| File | Rows | Taken by |
+|---|---|---|
+| `src/components/organic/samples/towns/city.town.json` | 28 (printed Economics, owner 14, players 14) | `LOOK_SAMPLE_TOWNS=1` over `tests/design/organicSampleTowns.test.jsx` |
+| `docs/samples/organic-craft/look-economics-city.html`, `look-economics-players-city.html`, `look-f1-economics-city.html` | 14 each (from the frozen words above) | `UPDATE_ORGANIC_SAMPLES=1` over `tests/design/organicSamples.test.js` |
+| `look-f2-economics-city.html`, `look-f2-economics-players-city.html`, `look-f3-economics-city.html`, `look-f3-economics-players-city.html` | 14 each (from `city.ledger.json` through the twin's table) | the same |
+| `tests/components/economicsSiegeAccessOnlyCard.test.jsx:47` | 1 (a list of chip words in a negative assertion) | by hand, a test |
+| `tests/helpers/pageLaws/pageB.mjs:78` | 1 (the chain card's head pattern) | by hand, a test helper |
+| comments or messages only: `supplyChainsPanelStatus.test.jsx`, `supplyChainFlowStatusParity.test.js`, `pdfCureShortChainsShown.test.jsx`, `chainCardTruth.test.js` | | |
+| `supabase/functions/_shared/aiCharterBundle.js:13415`, `aiOutputSchemaBundle.js:13413` (the humaniser's table, bundled) | 1 each | NOT EDITED: a row for the owner's checklist; each pinned to its source by a freshness test |
+No golden, snapshot, ceiling, baseline or manifest holds the line's word. The house mark's word is held by the Institutions
+sample pages and several tests: it changes only on the chair's ruling of R3 below.
+
+### (6) The players' face
+Measured and sent to the chair by message (04:54 UTC).
+
+### The rulings asked (in the message of 04:53 UTC)
+(e) the magic lines' word (suggested "Strained"); R1 the closed list is a local const (hoist and export it in W1's commit,
+output-neutral, or not); R2 (g) and (h) differ only by a sentence (suggested: (g) by the code's own `CHAIN_DEPS`, else
+"Strained"); R3 the house mark is set by a need, not a line (suggested: W1 words a need too); R4 the humaniser feeds two
+pinned edge bundles (suggested: its table untouched, its caller calls the function); R5 the print's legend and caption.
+
 # LOOK LEDGER 5 (the eighteenth chair; `git rev-parse HEAD` at seating: 302143f90b7da8258301623ffbb8705726fa6e41; seated 01:44 UTC 2026-12-12; this section written from 01:51 UTC; the line moved to 250,000 by the chair at about 02:28 UTC; CLOSED `LOOK LEDGER 5 BUILT 90888dbe3d`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-5.txt` on the record ("written 01:40 UTC on
 2026-12-12", checked; the record at 79e64d280b); COMMON-EIGHTEENTH read whole; E-71, E-72 and E-73 read whole; the
