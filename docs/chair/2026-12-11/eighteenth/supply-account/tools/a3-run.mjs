@@ -79,6 +79,9 @@ if (mode === 'city') {
   const rows = censusPlan('r2');
   const by = new Map(); const unclassed = new Map(); let towns = 0; let noRecipe = 0;
   const heldHh = new Map(), heldNone = new Map(), noFood = []; const roads = new Map(), foods = new Map(), states = new Map();
+  const notAtWork = new Map(), strainedBy = new Map(), unnamedTowns = new Map(); let unnamedTownCount = 0; const heldBy = new Map();
+  const lens = new Map(); const inc = (m, k) => m.set(k, (m.get(k) || 0) + 1);
+  const median = (xs) => { const v = [...xs].sort((x, y) => x - y); return v.length ? v[Math.floor((v.length - 1) / 2)] : 0; };
   for (const row of rows) {
     const s = generateSettlementPipeline(configOf(row, DEFAULT_CONFIG, birthConfig), null, { seed: row.seed, customContent: {} });
     const { input } = supplyTownInputs(s);
@@ -87,6 +90,18 @@ if (mode === 'city') {
     if (!s.economicState?.foodSecurity?.foodRecord) noFood.push(row.seed);
     roads.set(input.road, (roads.get(input.road) || 0) + 1); foods.set(input.food, (foods.get(input.food) || 0) + 1);
     for (const h of Object.values(a.houses)) states.set(h.state, (states.get(h.state) || 0) + 1);
+    let unnamedHere = false;
+    for (const [id, h] of Object.entries(a.houses)) {
+      if (h.state === 'short' || h.state === 'stopped') inc(notAtWork, `${h.state}|${id}`);
+      if (h.state === 'strained') inc(strainedBy, id);
+      if ((h.marks || []).includes('unnamedGround')) { inc(unnamedTowns, id); unnamedHere = true; }
+    }
+    if (unnamedHere) unnamedTownCount += 1;
+    for (const x of Object.values(a.goods)) if (x.heldBecause) inc(heldBy, x.heldBecause);
+    const L = lens.get(s.tier) || { ai: [], ae: [], ri: [], re: [] };
+    L.ai.push(a.imports.length); L.ae.push(a.exports.length);
+    L.ri.push((s.economicState?.primaryImports || []).length); L.re.push((s.economicState?.primaryExports || []).length);
+    lens.set(s.tier, L);
     for (const [g, x] of Object.entries(a.goods)) {
       if (x.heldBecause !== 'food') continue;
       if (x.takers.length === 0) heldNone.set(g, (heldNone.get(g) || 0) + 1);
@@ -101,6 +116,13 @@ if (mode === 'city') {
   md(`RECORDS WITH NO FOOD RECORD (read as fed): ${noFood.length}${noFood.length ? `: ${noFood.join(', ')}` : ''}.`); md();
   md('## Goods held by the food record whose only taker is the households (towns)'); md(); md(`${[...heldHh].sort((x, y) => y[1] - x[1]).map(([g, n]) => `${g} ${n}`).join('; ') || 'none'}`); md();
   md('## Goods held by the food record with no taker at all, by name (towns)'); md(); md(`${[...heldNone].sort((x, y) => y[1] - x[1]).map(([g, n]) => `${g} ${n}`).join('; ') || 'none'}`); md();
+  md(`Towns with a house on land the record does not name: ${unnamedTownCount}. By house: ${[...unnamedTowns].sort((x, y) => y[1] - x[1]).map(([k, n]) => `${k} ${n}`).join('; ') || 'none'}.`); md();
+  md(`Goods held, by reason (goods in towns): ${[...heldBy].sort().map(([k, n]) => `${k} ${n}`).join('; ') || 'none'}.`); md();
+  md('## Houses not at work, by house (towns)'); md(); md(`${[...notAtWork].sort((x, y) => y[1] - x[1]).map(([k, n]) => `${k} ${n}`).join('; ') || 'none'}`); md();
+  md('## Strained houses, by house (towns)'); md(); md(`${[...strainedBy].sort((x, y) => y[1] - x[1]).map(([k, n]) => `${k} ${n}`).join('; ') || 'none'}`); md();
+  md('## Median list lengths by tier'); md(); md('| Tier | Account imports | Account exports | Record imports | Record exports |'); md('|---|---|---|---|---|');
+  for (const tier of ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']) { const L = lens.get(tier); if (L) md(`| ${tier} | ${median(L.ai)} | ${median(L.ae)} | ${median(L.ri)} | ${median(L.re)} |`); }
+  md();
   md('| Law | Class | Breaches |'); md('|---|---|---|');
   for (const [k, n] of [...by].sort()) { const [l, c] = k.split('|'); md(`| ${l} | ${c} | ${n} |`); }
   md(); md('## The breaches no class holds, most frequent first (top 60)'); md(); md('| Law | Thing | Towns |'); md('|---|---|---|');
