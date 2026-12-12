@@ -291,8 +291,10 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     if (opt.buys === false) return { met: 'without', taken, marks };
     // K5 (the chair's ruling of 09:03 UTC): A WANT, not made here, is brought in where the road is open (the first member
     // that can be carried); where it is closed the house does without: no shortage, no cause, no change of state.
+    // UNIT T (E-101 point 8 (g)): A WANT IS NOT BROUGHT IN TO A THORP: there it is met at home or done without (the
+    // engine brings no finished good of its demand table in below a hamlet, each category's `minTier`).
     if (opt.want) {
-      const first = roadOpen ? need.find(carried) : undefined;
+      const first = roadOpen && input.tier !== 'thorp' ? need.find(carried) : undefined;
       if (first) return { met: 'broughtIn', taken: [{ good: first, from: /** @type {Source} */ ({ kind: 'road', key: 'road' }) }], marks: ['broughtIn'] };
       return { met: 'wantUnmet', taken, marks };
     }

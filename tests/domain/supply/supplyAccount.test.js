@@ -504,6 +504,25 @@ describe('the arms of law', () => {
     const a = supplyAccount(town(['chandler'], { foraging_areas: 'sound' }), t);
     expect(a.goods.honey).toMatchObject({ takers: ['chandler'], workers: [], ends: ['sold', 'used'], soldBecause: 'usedAsIs' });
   });
+  it('UNIT T (E-101 point 8 (g)): A WANT IS NOT BROUGHT IN TO A THORP: met at home or done without; no other rule of a want moves', () => {
+    const t = tables({ parish_church: R([], ['worship'], { wants: [['candles', 'beeswax']] }), chandler: R([], ['candles']) }, {}, { households: [] });
+    const without = supplyAccount(town(['parish_church'], {}, { tier: 'thorp' }), t);
+    expect(without.road).toBe('open');
+    expect(without.houses.parish_church).toMatchObject({ state: 'sound', cause: null, marks: [] });
+    expect(without.houses.parish_church.needs[0]).toMatchObject({ want: true, met: 'wantUnmet', taken: [] });
+    expect(importOf(without, 'candles')).toBeNull();
+    expect(without.imports).toEqual([]);
+    expect(without.causes).toEqual([]);
+    const home = supplyAccount(town(['parish_church', 'chandler'], {}, { tier: 'thorp' }), t);
+    expect(home.houses.parish_church.needs[0]).toMatchObject({ want: true, met: 'home', taken: [{ good: 'candles', from: { kind: 'house', key: 'chandler' } }] });
+    const hamlet = supplyAccount(town(['parish_church'], {}, { tier: 'hamlet' }), t);
+    expect(importOf(hamlet, 'candles')).toEqual({ good: 'candles', takers: ['parish_church'] });
+    expect(hamlet.houses.parish_church).toMatchObject({ state: 'sound', marks: ['broughtIn'] });
+    // a NEED of a thorp is still brought in over an open road: only a want moves
+    const need = tables({ cobbler: R([['leather']], ['boots']) }, {}, { households: [] });
+    const thorpNeed = supplyAccount(town(['cobbler'], {}, { tier: 'thorp' }), need);
+    expect(importOf(thorpNeed, 'leather')).toEqual({ good: 'leather', takers: ['cobbler'] });
+  });
   it('THE TABLES AS THE DATA MODULES HOLD THEM TODAY are what the account reads by default', () => {
     expect(SUPPLY_TABLES.goods).toBe(SUPPLY_GOODS);
     expect(SUPPLY_TABLES.households).toBe(HOUSEHOLD_NEEDS);

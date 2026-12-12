@@ -62,12 +62,31 @@ A MOVEMENT OF THE WANTS NAMED FOR THE CHAIR: law 8 rises by 141 in towns that se
 tallow) with no taker here and now buy candles for their houses of prayer (the middle step done abroad: law 8's own
 class, a breach where either side is missing from the record's list).
 
-NEXT: UNIT T.
+PUSHED `743b31733d7c38d2e437a6b3da77ec36112a240e` (11:19 UTC; hook exit 0; sent at once).
+
+## UNIT T: A WANT IS NOT BROUGHT IN TO A THORP (E-101 point 8 (g)) (BUILT, the commit after this line)
+
+`src/domain/supply/supplyAccount.js :: resolve`, the want's branch alone: the first carried member is brought in where
+the road is open AND the tier is not a thorp; in a thorp a want is met at home or done without (`met: 'wantUnmet'`: no
+shortage, no cause, no change of state). No other rule of a want moves; a need of a thorp is brought in as before.
+
+| Step | Result |
+|---|---|
+| Red at the base (the arm against the module at `743b31733d`) | 1 of 58 red: the thorp's parish church read `marks: ['broughtIn']` |
+| Green | the five supply test files 710 of 710 |
+| The arm | a thorp with the road open: the want done without, no import, no cause, the house sound; the same thorp with a chandler: met at home; a hamlet: brought in, as K5; a thorp's NEED of leather still brought in |
+| Plants (`tools/a1-plants.py`) | P37 (unit T undone), P38 (a hamlet's want done without too), P39 (a thorp's need not brought in) EACH RED; P34's anchor moved with the line, run again, red; P1 to P36 again, each red; module `2a79435e19e07e4b5af623fec264e83d35be105b28dffeaf65fb77efb026d4fe` and test `17a179f424f9779d82385c03ae7ec58e8c054fdfa116e4ccc4e36ea3c1c4f977` sha256 EQUAL after |
+| Gates | `typecheck:ratchet` 167 of 167; `typecheck:domain:strict` 1113 of 1113; eslint on both files exit 0 |
+| Over the corpus | unit N's `tools/n-wants.mjs` shows no thorp and no hamlet of the 720 gaining an import by the wants today: unit T moves no figure of `data/corpus.md` on today's tables; it binds the wants unit K adds |
+
+The laws' and the adapter's plants are not run: neither file is touched, and both tests are green among the five.
+
+NEXT: UNIT K (the list, proposed before anything is built).
 
 ## RESUME PLAN (SUPPLY 3; a successor starts here alone)
 
-Read the start file, `COMMON-EIGHTEENTH.md` and this section. The units in order: M (`e64150831b`), N (the commit after
-its line), T, K; then the chair's rulings on the reader's classes, WHAT IS SOLD first (nothing of it before the ruling).
+Read the start file, `COMMON-EIGHTEENTH.md` and this section. The units in order: M (`e64150831b`), N (`743b31733d`), T (the
+commit after its line), K; then the chair's rulings on the reader's classes, WHAT IS SOLD first (nothing of it before the ruling).
 Set up with `npm ci`. UNIT N: `node docs/chair/2026-12-11/eighteenth/supply-account/tools/a3-run.mjs city
 docs/chair/2026-12-11/eighteenth/supply-account/data/sample-city.md` and `... corpus .../data/corpus.md`, once each;
 old beside new against both files as of `e859572159` (`git show e859572159:<path>`).

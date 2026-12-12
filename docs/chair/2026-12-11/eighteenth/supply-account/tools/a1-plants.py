@@ -37,9 +37,12 @@ PLANTS = [
   ('P31 the own-use mark not read (K3 undone)', "        else if (ownUseOnly) heldBecause = 'ownUse';", ""),
   ('P32 the own-use mark holds a good another house makes', "    const ownUseOnly = madeHere && makers.every(", "    const ownUseOnly = madeHere && makers.some("),
   ('P33 a want read as a need (K5 undone)', "    if (opt.want) {", "    if (false) {"),
-  ('P34 a want never brought in', "      const first = roadOpen ? need.find(carried) : undefined;", "      const first = undefined;"),
+  ('P34 a want never brought in', "      const first = roadOpen && input.tier !== 'thorp' ? need.find(carried) : undefined;", "      const first = undefined;"),
   ('P35 a want makes a worker', "        if (!n.use && !n.want) a.needTakers.add(id);", "        if (!n.use) a.needTakers.add(id);"),
   ('P36 a want names nothing for the living land', "      return [...r.needs.flat(), ...r.uses.flat(), ...r.wants.flat()];", "      return [...r.needs.flat(), ...r.uses.flat()];"),
+  ('P37 a want brought in to a thorp (unit T undone; SUPPLY 3)', "      const first = roadOpen && input.tier !== 'thorp' ? need.find(carried) : undefined;", "      const first = roadOpen ? need.find(carried) : undefined;"),
+  ('P38 a want done without in a hamlet (unit T too wide; SUPPLY 3)', "      const first = roadOpen && input.tier !== 'thorp' ? need.find(carried) : undefined;", "      const first = roadOpen && input.tier !== 'thorp' && input.tier !== 'hamlet' ? need.find(carried) : undefined;"),
+  ('P39 a need of a thorp not brought in (unit T moves a need; SUPPLY 3)', "    if (roadOpen) {\n      const first", "    if (roadOpen && input.tier !== 'thorp') {\n      const first"),
 ]
 # P17 (a label added to a predicate of src/domain/foodSurplus.js) touches another file: run by hand, in STATE.
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
