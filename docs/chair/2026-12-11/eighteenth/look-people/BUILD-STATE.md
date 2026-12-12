@@ -129,3 +129,36 @@ Nothing yet.
   caller of today printing as before; and its test `tests/components/CardVoice.test.jsx`, one block appended.
 - The helper's two commits, picked from the look's lane (files equal to that lane's).
 - `tests/ui/peopleRollProves.test.jsx`: a new file.
+
+## WHAT STANDS FOR A SUCCESSOR (LOOK PEOPLE 1 at its close)
+- BUILT AND PUSHED: the helper's two picks (143b8decd4, 6f12db5943); the voice part's prop (f5d41960b7, E-83 ruling 1 (a));
+  People's guard alone and red (061f28ed57). Units 1 and 2 of the start file are whole.
+- NOT BEGUN: unit 3 (the twin), unit 4 (the pages). Nothing of the twin is written; no scratch of it is kept.
+- STATE (i) OF A PLAYERS' FACE, MEASURED (for ruling 2 (b)): with the store empty the live card prints its door, its line
+  and its honorific and no tie; with the owner's record in the store it prints no other door and no other honorific, but
+  the governing office joins the power tail of the seat's holder and the ties appear (counts went to the chair by
+  message). So on a players' face the twin computes the door, the tail and the honorific with no store town (the live
+  card's state (i)), and on the owner's face from the record the page is handed.
+
+## RESUME PLAN (a successor can start here alone)
+1. Fetch the record (`git fetch --depth 1 origin lane/chair-2026-11-08`) and read the chair's entries newer than E-83 that
+   name the people, the look or this seat; a ruling there binds before any unit.
+2. Fast-forward to this branch's remote tip; run by name `tests/ui/lookPatternGuard.test.jsx`,
+   `tests/components/CardVoice.test.jsx` and the signing tool (EQUAL 202 and 202) first.
+3. UNIT 3, THE TWIN, GREEN: `src/components/organic/proving/PeopleRoll.jsx` (exporting `groupAddressOf`), its view
+   `peopleView.js` beside it, its sheet `src/styles/organicPeopleRoll.css`, drawn as E-70 point 7 rules each form, as E-71
+   point 2, E-73 point 2 and E-83 amend it, to the markup contract in unit 2 above. The live tab's parts and their props
+   are the measure's rows P(1) to P(4) on the look's lane. The author's tools mounted live as they are (E-70 point 7 (e));
+   the voice part with `byline={false}` on every person's card; the cards' ties read from the page's record on the owner's
+   face alone; the groups and cards and a card's own ties and equal ranks ordered by `lookOrder.js` alone. Then: the guard
+   whole and green (measure its time; narrow by E-40 point 4 (ii) only as written in its head); each plant of unit 2's table
+   red against its arm, the planted file restored and its sha256 read equal; the 25 walker files and the voices' tests by
+   name, base beside tip; the census row of the goal's walker sent to the chair old beside new BEFORE that commit (E-70
+   point 7 (h)); no colour literal, no picture import, no raw button.
+4. UNIT 4 only when the twin is green and pushed: the people's own frozen towns (a tool of this lane's own, holding the
+   ties), the owner's and players' pages of both towns minted from the twin, the registry appended in a block of this
+   lane's own; pushed alone with a README; the chair takes the pictures.
+
+## CLOSE
+`LOOK PEOPLE 1 BUILT 061f28ed57` (units 1 and 2; the voice part's prop of E-83 ruling 1; the tip after it carries this file alone). Sent to the chair at 04:35 UTC. Closed at the context line
+(250,000 by my own estimate), each unit pushed whole.
