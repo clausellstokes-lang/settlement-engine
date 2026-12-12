@@ -89,6 +89,14 @@ function rowsOf(panel, c) {
   return [...c.querySelectorAll('[role="button"][title]')].map((card) => leafTexts(card)[0]);
 }
 const actionsOf = (c, id) => foldOf(c, id).querySelector('.sheet-fold-actions')?.textContent ?? null;
+// SITE-PAGE CREATE T, cure (h) (E-42 point 4 (h)): "NOTHING IS STORED" IS PROVEN AS THE SUITE RUNS. Storage carries over
+// between this file's tests, so each storage arm sets its own start (both storages emptied, one known pair seeded in each)
+// and reads every name AND value of both storages, before and after.
+const STORAGE_SEED = ['section-search-arm-seed', 'seeded by the arm'];
+function storageStart() {
+  for (const s of [localStorage, sessionStorage]) { s.clear(); s.setItem(STORAGE_SEED[0], STORAGE_SEED[1]); }
+}
+const storageNow = () => [localStorage, sessionStorage].map((s) => Object.fromEntries(Object.keys(s).sort().map((k) => [k, s.getItem(k)])));
 
 describe('commit 2b, point (1): one field on the section\'s line', () => {
   test('at a desk: named, square strip field, seen with the folds shut, before the first fold in focus order', () => {
@@ -200,13 +208,14 @@ describe('commit 2b, points (5) and (6): one search, not four; nothing stored', 
     expect(c.querySelectorAll('.cr-folds input').length).toBe(0);
     expect(screen.getAllByRole('button', { name: 'Clear search' }).length).toBe(1);
   });
-  test('typing changes no browser storage key and no field of the store', () => {
+  test('typing changes no name and no value in either browser storage, from a start the arm sets, and no field of the store', () => {
+    storageStart();
     drawSection();
-    const keys = () => [Object.keys(localStorage).sort(), Object.keys(sessionStorage).sort()];
     const state = () => JSON.stringify(useStore.getState(), (_k, v) => (typeof v === 'function' ? undefined : v));
-    const k0 = keys(), s0 = state();
+    const k0 = storageNow(), s0 = state();
+    expect(k0.map((s) => s[STORAGE_SEED[0]])).toEqual([STORAGE_SEED[1], STORAGE_SEED[1]]);
     typeText('guild'); typeText('zzqx');
-    expect(keys()).toEqual(k0);
+    expect(storageNow()).toEqual(k0);
     expect(state()).toBe(s0);
   });
 });
@@ -409,15 +418,16 @@ describe('commit 4, points (10) and (12): a group the search opens is no one\'s 
     clearText();
     expect(vi.mocked(track).mock.calls.slice(drawn)).toEqual([]);
   });
-  test('typing, group presses and Expand All / Collapse All with a text change no storage key and no field of the store', () => {
+  test('typing, group presses and Expand All / Collapse All with a text change no name and no value in either browser storage, from a start the arm sets, and no field of the store', () => {
+    storageStart();
     const c = drawSection();
-    const keys = () => [Object.keys(localStorage).sort(), Object.keys(sessionStorage).sort()];
     const state = () => JSON.stringify(useStore.getState(), (_k, v) => (typeof v === 'function' ? undefined : v));
-    const k0 = keys(), s0 = state();
+    const k0 = storageNow(), s0 = state();
+    expect(k0.map((s) => s[STORAGE_SEED[0]])).toEqual([STORAGE_SEED[1], STORAGE_SEED[1]]);
     typeText('guild');
     for (const id of GROUPED) { click(groupsOf(c, id)[0].head); pressIn(c, id, 'Collapse All'); pressIn(c, id, 'Expand All'); }
     typeText('zzqx'); clearText();
-    expect(keys()).toEqual(k0);
+    expect(storageNow()).toEqual(k0);
     expect(state()).toBe(s0);
   });
 });

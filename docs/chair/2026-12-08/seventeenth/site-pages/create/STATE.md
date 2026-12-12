@@ -3026,3 +3026,29 @@ tenths of the way down that list, "temple" typed a key at a time: before (2c67e0
 matches on screen) above after (7e3b3f88b, the sections just under the held field, Available Services' three matches in
 view); a production build of each tree by `tools/shootWindow.mjs` (new), a stand-in member. Looked at before the push.
 RESUME PLAN, CURRENT: (e) and its picture built; (h) next; (i) at the close.
+
+### CURE (h), "NOTHING IS STORED" PROVEN AS THE SUITE RUNS (E-42 point 4 (h); Q's start file (h)): BUILT (this commit)
+GUARANTEE: EACH OF THE TWO STORAGE ARMS OF `tests/components/sectionSearch.test.jsx` SETS ITS OWN START (BOTH BROWSER STORAGES
+EMPTIED, ONE KNOWN PAIR SEEDED IN EACH, THE SEED READ BACK) AND COMPARES EVERY NAME AND EVERY VALUE OF BOTH STORAGES BEFORE
+AND AFTER, SO A WRITE OF THE TYPED TEXT IS RED IN THE FILE'S OWN RUN AND ALONE. A test's text only; no product file moves.
+THE FINDING, REPRODUCED AT 7e3b3f88b's ARMS (the reader's plant H1, the typed text written to `localStorage` on every key,
+in `onQuery`): the file's own run 55 passed (GREEN UNDER THE PLANT); the two arms alone, 1 failed and 1 passed (the second
+arm inherits the key the first left). And H2 (every `sessionStorage` value overwritten with the typed text on every key, no
+new name): the two arms alone, 2 passed.
+THE CURE: `storageStart()` (both storages cleared, `section-search-arm-seed` = "seeded by the arm" set in each) and
+`storageNow()` (each storage's every name with its value) beside the file's other helpers; each arm calls `storageStart()`
+before it draws the form, reads `storageNow()` after it draws, checks the seed in both, acts, and compares the whole read.
+GREEN at this commit: the file's own run 55 passed, 2 skipped (the walks).
+PLANTS, each red, `LayeredConfigurationPanel.jsx` restored each time with its sha256 shown equal (58c5e8fd01f561fd): H1 in
+the file's own run, 2 failed (both arms), and alone, 2 failed; H2 in the file's own run, 2 failed, and alone, 2 failed.
+WALKS AND GATES: no product file changed since (e) (both walks green there, the expectation unedited); this test file
+green whole by name; eslint clean.
+THE READER'S TABLE, ADDED:
+| file | old (its guarantee) | new (its guarantee) |
+|---|---|---|
+| tests/components/sectionSearch.test.jsx | "commit 2b, points (5) and (6)": 'typing changes no browser storage key and no field of the store': the two storages' key names, before and after, from whatever the file's earlier tests left | 'typing changes no name and no value in either browser storage, from a start the arm sets, and no field of the store': both storages emptied and seeded by the arm, every name and value compared |
+| tests/components/sectionSearch.test.jsx | "commit 4, points (10) and (12)": 'typing, group presses and Expand All / Collapse All with a text change no storage key and no field of the store': key names only, from what earlier tests left | '... with a text change no name and no value in either browser storage, from a start the arm sets, and no field of the store': the same start and the same whole read |
+| tests/components/sectionSearch.test.jsx | (none) | `STORAGE_SEED`, `storageStart`, `storageNow` beside the helpers |
+FOR THE OWNER (h): nothing a person sees changes; the lane's proof that the search stores nothing in the browser now fails
+whenever something is stored, however the file's tests run.
+RESUME PLAN, CURRENT: (e), its picture and (h) built; (i), the echo's measure, at the close.
