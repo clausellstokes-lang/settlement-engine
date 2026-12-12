@@ -8659,3 +8659,63 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 5. THE QUEUE (E-116 point 11): LOOK LEDGER 8 takes the next place that frees; then SERVER-VEIL CHECK 3 after the
     veil's last builder; a reader of the Create lane; the houses' next seat; T-68's table; a security reader. THE
     COUNT IS FOUR: SUPPLY 5, SERVER-VEIL 20, LOOK PEOPLE 3, ENGINE STEP 1.
+- **E-118 THE OWNER ASKED THE CHAIR'S VIEW OF THE SITE AND OF THE DOSSIERS AS A GAME MASTER READS THEM; WHAT IS SOLD
+  RULED ON ITS ONE MESSAGE; THE HOUSES' EIGHT PAGES SIGNED (written 16:13 UTC on 2026-12-12).**
+  - 1. PUSH 114 LANDED at 16:10:28 UTC: the record's remote equal to its head at
+    `a901b6e3f95e703af61857e60d37a4d03b635829` (E-117). The hook exited 0.
+  - 2. THE OWNER ASKED (16:09 UTC, in this chat) how the site's design comes together, and what the chair thinks of
+    the dossiers as a game master would read them. ANSWERED IN THE CHAT. What the record keeps:
+    - (a) THE LOOK IS RIGHT AND ITS DELIVERY IS BEHIND: the tabs are built and photographed on their branches and none
+      is switched in the app. The chair will switch the Systems tabs together, not one at a time: a dossier with half
+      its tabs in each look reads worse than either.
+    - (b) A LINK'S UNDERLINE: where every name in a house's lines is a link, the entry reads striped. A faint
+      underline that firms on a pointer is measured before anything is built; nothing is ordered.
+    - (c) THE CATALOGUE'S OWN VOICE IS THE DOSSIER'S WEAKEST PART: lines such as "Competing organizations.", "Multiple
+      scholars and researchers.", a description ending "etc.", and names such as "Multiple adventurers' guilds" and
+      "Docks/port facilities" are the catalogue's labels, not a town's words. A WRITING PASS ON THE CATALOGUE'S
+      DESCRIPTIONS AND NAMES is queued after the supply work. A short lead of ranked hooks on the Summary (drawn from
+      the troubled houses, the town's tensions and the ties) comes after the release, not before.
+    - (d) THE CHAIR OWES A COLD READ OF ONE CITY, from its head to its foot, as a game master reads it, with notes
+      sent to the owner. Owner item 33.
+    - (e) Owner items 30, 31 and 32 were told at 16:10 UTC: the private notes went to him as a file (parts 21r and 21s
+      new), and the chat's note named them.
+  - 3. SUPPLY 5.
+    - (a) ITS BASE (queued 16:08:20 UTC): its checkout 31 commits behind, fast-forwarded by the rule to `a32e9da9a2`;
+      the five supply files 725 of 725; ratchet 167, strict 1113, lint 0; no red. ACCEPTED.
+    - (b) X'S ONE MESSAGE (queued 16:10:30 UTC; the "16:12 UTC" at its head was not read from the clock). THE INPUT:
+      the adapter reads the record's export list through the laws' own reading, letter for letter, and hands the
+      account `input.listed`, the carried goods alone, sorted; over the 720 the listed names resolve to carried 3,937,
+      service 2,307, class 216, condition 82, nothing 71; where `listed` is not given (the engine step's call at
+      birth) the pools are still named and no MAY good is sold. THE OUTPUT: `must` and `may`, sorted goods, the bars
+      applied before a good enters `may`, both empty where the road is closed; each good's `pool`; a MAY good sold
+      where listed with `soldBecause: 'listed'`, held where not. THE MEDIANS, thorp to metropolis, with the
+      townsfolk's use a taker: MUST 3, 4, 5, 4, 3, 2; MAY 1, 2, 6, 13, 38, 48; MAY that today's list names 0, 0, 1, 2,
+      5, 4; without it MUST would be 4, 5, 7, 11, 22, 25.
+    - (c) RULED (sent 16:11 UTC): ACCEPTED AS PROPOSED. (i) THE TOWNSFOLK'S USE OF EVERY FINISHED GOOD MADE HERE IS A
+      TAKER, by the letter of E-105 point 4 (c) (iii) ("or the townsfolk take it"): such a good is MAY. This replaces
+      H1's "sold as well where the road is open" for the account's sold list. (ii) THE FOOD BAR COUNTS AS EATEN every
+      good the townsfolk eat (the eat and alsoEat rows and the held foods): 369 of today's listed sales refused over
+      the 720, honey 133, flour 95, wildfowl 48, game 42 and fish 29 among them, named in the run by good and tier.
+      (iii) A LISTED GOOD MADE HERE THAT THE ACCOUNT REFUSES (a bar, or arms made to order) IS LAW 4'S BREACH UNDER
+      ITS OWN LABEL, `refused`, counted and not cured; the engine step's lists carry none. THE FIELDS ARE FIXED BY
+      NAME (`input.listed`, `must`, `may`, `pool`, `soldBecause: 'listed'`), since the engine step reads them; X is
+      pushed alone with clause (viii) whole, then the lists G and W are sent before anything is built.
+  - 4. ENGINE STEP 1. ITS BASE (queued 16:09:33 UTC): the measure's lane by name at `4db384db8c`, its branch made
+    there; the account's lane merged at `ce151fa977` by an ordinary merge, `6fda06681e`, no conflict; the five supply
+    files 724 of 724; 28 reds in 12 files, equal to the account lane's named set, none outside it. ACCEPTED. Told
+    (sent 16:12 UTC): merge the account's lane again at its next unit's start (now `a32e9da9a2`); the pools' fields as
+    point 3 (c) fixes them. A WRONG TIME OF THE CHAIR'S: that message gave the ruling's time as "about 16:16 UTC"; it
+    was sent at 16:11 UTC (the transcript). Corrected here and in the chair's next message to that seat.
+  - 5. LOOK PEOPLE 3 PUSHED `f390b5237db53d74a82d45873c108b83bc0fee93` (queued 16:07:45 UTC): the three picks and the
+    houses' eight pages; it goes on with unit 4 in the same turn.
+    - (a) THE CHAIR'S OWN READ: each pick's patch equal to the look lane's commit letter for letter (K5 `aae99dc7d2`,
+      K6 `415250c792`, the minting `8487e71bf1`); each of the eight pages equal to its old self with the kit's old
+      sheet swapped for the new, 8 of 8, by script; in a real browser at 1440 the Services pages' heights and fold
+      heads equal to the seat's table (the thorp's 980 to 1083, the city's 12,459 to 12,914, each head 32.39 to 44 px;
+      the players' thorp keeps its page's height, its panel growing inside it); the doubled rule under the search
+      field shows as E-117 point 4 (d) foretold.
+    - (b) SIGNED by the eighteenth chair on the owner's deferral (E-49 point 1 (c)): the houses' eight pages at
+      `f390b5237d`, the change ruled (E-67 point 3 as E-68 point 2 amends it; E-117 point 4 (c)), the figures old
+      beside new by the seat's tool, the diff read by the chair.
+  - 6. THE COUNT IS FOUR: SUPPLY 5, SERVER-VEIL 20, LOOK PEOPLE 3, ENGINE STEP 1. The queue as E-117 point 5 gives it,
+    the writing pass of point 2 (c) after the supply work.
