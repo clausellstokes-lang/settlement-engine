@@ -60,6 +60,8 @@ for (const row of censusPlan('r2')) {
   if (sold.size && ex.size) inc(C, `soldListed|${t}`);
   if (sold.size && !ex.size) inc(C, `soldUnlisted|${t}`);
   if (sold.size && user) inc(C, `soldUser|${t}`);
+  for (const e of a.exports) if (GROVE.includes(e.good)) inc(C, `cause:${e.good}:${e.because}|${t}`);
+  if (user && !input.houses.some((h) => USERS.includes(h.id) && h.at === 'work')) inc(C, `userIdle|${t}`);
   if (ex.size && !sold.size) inc(C, `listedNotSold|${t}`);
   if (im.size && grove) inc(C, `imGrove|${t}`);
 }
@@ -83,6 +85,11 @@ const ROWS = [
   ['soldUnlisted', 'of them, where it names neither'],
   ['soldUser', 'of them, with a house that uses them'],
   ['listedNotSold', 'export list names either, the account sells neither'],
+  ['cause:ritual_components:noTaker', 'ritual components sold as MUST (no taker here)'],
+  ['cause:ritual_components:listed', 'ritual components sold as MAY, listed (a taker here)'],
+  ['cause:sacred_wood:noTaker', 'sacred wood sold as MUST (no taker here)'],
+  ['cause:sacred_wood:listed', 'sacred wood sold as MAY, listed (a taker here)'],
+  ['userIdle', 'towns whose house that uses them stands but none at work'],
 ];
 const lines = ['# THE GROVE\'S TWO GOODS, COUNTED (SUPPLY 6; E-123 point 2 (c)), the 720, the tables as they stand', '', 'Tiers thorp, hamlet, village, town, city, metropolis; then all.', '', '| | Thorp to metropolis | All |', '|---|---|---|'];
 for (const [k, label] of ROWS) lines.push(`| ${label} | ${byTier(k).join(', ')} | ${sum(byTier(k))} |`);

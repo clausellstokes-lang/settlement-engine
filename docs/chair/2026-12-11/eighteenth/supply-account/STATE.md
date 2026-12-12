@@ -47,6 +47,60 @@ THE COUNT BESIDE SUPPLY 5'S (`af-count.mjs` on the built tables, its "today" col
 (361; SUPPLY 5's form (a): 361); a MUST sale in 39, 27, 29, 25, 8, 4 (132; 132); brought in at town, city and metropolis
 40, 31, 38 (40, 31, 38). Equal row for row. (Its two form columns now add the feed a second time and read the same.)
 
+PUSHED `bd27104d5229636604d38df3db095ac579d4a4f8` (17:44 UTC; hook exit 0: ratchet 167, strict 1113, lint 0 errors).
+ACCEPTED by the chair (its message of 17:45 UTC, held).
+
+## THE GROVE'S TWO GOODS, COUNTED, NOTHING BUILT (E-123 point 2 (c))
+
+Counted by the new `tools/grove-count.mjs` (`data/GROVE-count.md`), the 720, the tables as they stand. Tiers thorp to metropolis.
+
+| | Thorp to metropolis | All |
+|---|---|---|
+| towns with the ancient grove (the one ground that gives either) | 63, 67, 75, 65, 66, 65 | 401 |
+| of them, with a druid circle, an elder grove council or a woodcarver | 0, 0, 7, 9, 34, 57 | 107 |
+| EXPORT LIST TODAY names either (each names both: "Ritual components" and "Sacred wood", 279 towns; with "(taxed by occupation)", 7) | 53, 58, 52, 50, 44, 29 | 286 |
+| IMPORT LIST TODAY names either: "Ritual wood and herbs (ancient grove damaged)" (sacred wood and herbs), every one in a town with the grove | 0, 0, 0, 13, 18, 16 | 47 |
+| THE ACCOUNT SELLS EITHER (the 297; each sells both) | 53, 58, 63, 50, 44, 29 | 297 |
+| of them, today's export list names them | 53, 58, 52, 50, 44, 29 | 286 |
+| of them, it names neither (MUST, no taker) | 0, 0, 11, 0, 0, 0 | 11 |
+| ritual components sold as MUST (no taker here) | 53, 58, 58, 47, 27, 11 | 254 |
+| ritual components sold as MAY, listed (a druid circle or the council takes them) | 0, 0, 5, 3, 17, 18 | 43 |
+| sacred wood sold as MUST (no taker here) | 53, 58, 56, 46, 19, 3 | 235 |
+| sacred wood sold as MAY, listed (the woodcarver, a druid circle or the council takes it) | 0, 0, 7, 4, 25, 26 | 62 |
+| export list names either, the account sells neither | 0, 0, 0, 0, 0, 0 | 0 |
+
+READ PLAINLY: today's record already sells both grove goods from 286 of the 297 towns, so the account and the record agree
+there; the 11 more are villages where the account's MUST finds no taker and the list is silent. E-123's phrase "where no druid
+circle, elder grove council or woodcarver uses them" holds for 254 (ritual components) and 235 (sacred wood) of the 297; in the
+rest a house takes them and they are MAY, sold because the list names them. The 47 import labels name a damaged grove in a town
+that has one: the record buys its sacred wood and herbs while its own grove is hurt. The chair rules whether a grove's sacred
+goods are sold.
+
+## LIST P, PROPOSED, NOTHING BUILT (E-115 point 3 (j); sent for the chair's rulings row by row; the turn ends there)
+
+Machine-made by the new `tools/p-list.mjs` (`data/P-list.md`) from `src/generators/demandProfile.js :: FACTION_DEMAND` read
+as text: 198 slots (6 categories, 11 cultures, 3 each), 195 distinct labels, one row each, with its slots, what it resolves to
+today (law 12), the proposed want, the source of each good proposed (made, given, of the far road, or MADE NOWHERE), its mark
+(READ only where the label names every good by one of its own names in the goods' table, whole words, which the tool checks)
+and the towns of the corpus that carry it, by tier. The tool fails on a row with no proposal, a proposal with no row, a good
+that is not carried, or a READ the label's words do not bear out.
+
+THE CORPUS: a label of the packs stands in the import list of 268 towns (0, 0, 102, 112, 54, 0), 418 times (the engine step's
+M9: 418 in 268); one label of the 195 resolves today ("Forged documents"); 82 labels are carried by no town of the corpus.
+
+PROPOSED: THE SHAPE, one want of the townsfolk a label, its goods ordered as a need is (any one meets it, the first the one
+wanted), active exactly where today's rule puts the label (the faction's power, the tier's budget, the first label not
+suppressed by an active chain). 179 labels become a want (READ 60, JUDGED 119) and 16 go (no carried good: cacao, tin, lead,
+olive oil, obsidian, rubber, copal, ink, bone, antler), carried 18 times. Of the wants, 161 name goods made, given or of the
+far road (385 of the 418); 15 name only goods MADE NOWHERE and 3 one such good beside another (spices, forged documents,
+contraband: no house makes them, no ground gives them, not of the far road; carried 11 and 4 times): a want of one would breach
+the law of W, so their rows are the chair's. LEANING: spices of the far road (an eighth, the closed set the chair's to widen);
+the rows of forged documents and contraband go (no house of crime makes a carried good, E-94 point 5).
+
+A CONSEQUENCE, NAMED, NOT COUNTED: a want of a raw good a ground here gives (furs, gems, feathers, herbs, timber, wool, animal
+feed among the proposals) makes it a good with a taker, MAY and not MUST, in a town where the want is active: sold there only
+where today's list names it. The build's run counts it.
+
 # SUPPLY 5: STATE (the one supply builder of the eighteenth chair; this section first)
 
 a32e9da9a2b1f96b150a4275650d99ae8fa12666
