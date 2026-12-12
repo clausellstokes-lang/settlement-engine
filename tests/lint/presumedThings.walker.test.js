@@ -511,9 +511,10 @@ describe('ARM 1 — the source', () => {
    * literal in either file, or one gone, moves its count and reds here; a third file is never admitted by this arm. GOALS-3
    * R2 (the chair's ruling of 2026-11-20 16:04 UTC) admitted the third by name: the closed list of venal secrets, a matcher.
    */
-  test('the admitted instruments: each reads EXACTLY its named counts, and only these three are admitted', () => {
-    // the third, the closed list of venal secrets, by the chair's ruling of 2026-11-20 16:04 UTC (GOALS-3, R2)
-    expect(Object.keys(ARM1_INSTRUMENTS)).toEqual(['src/domain/coherence/pageCensusFindings.js', 'src/domain/facts/factLayers.js', 'src/data/people/goalSecretRefusals.js']);
+  test('the admitted instruments: each reads EXACTLY its named counts, and only these four are admitted', () => {
+    // the third, the closed list of venal secrets, by the chair's ruling of 2026-11-20 16:04 UTC (GOALS-3, R2); the fourth,
+    // the supply program's closed table of goods, by the eighteenth chair's ruling E-100 (2026-12-12)
+    expect(Object.keys(ARM1_INSTRUMENTS)).toEqual(['src/domain/coherence/pageCensusFindings.js', 'src/domain/facts/factLayers.js', 'src/data/people/goalSecretRefusals.js', 'src/data/supplyGoods.js']);
     const strips = stripTree(ROOT, { keepAdmitted: true });
     for (const [file, named] of Object.entries(ARM1_INSTRUMENTS)) {
       expect(all.filter((h) => h.file === file).length, `${file}: arm-1 hits`).toBe(named.hits);

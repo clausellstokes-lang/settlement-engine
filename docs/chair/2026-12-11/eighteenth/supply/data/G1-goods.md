@@ -39,7 +39,7 @@
 | `precious_ore` | Precious ore | raw | 2 | 0 | gold or silver ore; gold/silver ore |
 | `produce` | Farm produce | raw | 7 | 3 | Agricultural produce; Agricultural surplus; fresh produce; Diverse crops; Alluvial soil crops; Oasis crops; Desert produce |
 | `rags` | Rags | raw | 0 | 1 | (only within a compound name) |
-| `rare_materials` | Rare materials | raw | 1 | 0 | Rare materials |
+| `rare_materials` | Rare materials | raw | 1 | 2 | Rare materials |
 | `raw_hides` | Raw hides | raw | 4 | 3 | Raw hides; animal hides; hides; raw leather |
 | `raw_materials` | Raw materials | raw | 1 | 2 | Raw materials |
 | `recovered_artefacts` | Recovered artefacts | raw | 2 | 0 | Recovered artefacts; Recovered artefacts (local ruins exhausted) |
@@ -58,21 +58,20 @@
 | `wool` | Wool | raw | 6 | 3 | wool; Raw wool; highland wool; Mountain wool; Camel wool; washed fleece |
 | `yew_wood` | Yew wood | raw | 1 | 0 | Yew wood |
 | `animal_feed` | Animal feed | worked | 1 | 0 | animal feed |
-| `arcane_supplies` | Arcane supplies | worked | 3 | 0 | Alchemical reagents and scribal supplies; Alchemical reagents, rare minerals, and imported inks; Alchemical reagents, rare minerals, inks, and binding materials (bulk) |
 | `arrow_shafts` | Arrow shafts | worked | 1 | 0 | Arrow shafts |
 | `bar_iron` | Iron | worked | 6 | 8 | iron; iron bars; Refined iron; Refined iron ingots; Refined ingots; Iron (weapons) |
 | `beeswax` | Beeswax | worked | 3 | 2 | Beeswax; Refined beeswax; candle wax |
 | `boat_components` | Boat components | worked | 1 | 0 | Boat components |
 | `bow_staves` | Bow staves | worked | 1 | 0 | Bow staves |
 | `building_materials` | Building materials | worked | 1 | 0 | Building materials |
-| `canvas` | Canvas | worked | 1 | 0 | canvas |
+| `canvas` | Canvas | worked | 1 | 1 | canvas |
 | `charcoal` | Charcoal | worked | 2 | 1 | Charcoal; charcoal fuel |
-| `cloth` | Cloth | worked | 3 | 0 | cloth; Raw cloth; woolen cloth |
+| `cloth` | Cloth | worked | 3 | 3 | cloth; Raw cloth; woolen cloth |
 | `coin_blanks` | Coin blanks | worked | 1 | 0 | Coin blanks |
 | `copper` | Copper | worked | 1 | 0 | copper bars |
 | `cut_stone` | Cut stone | worked | 5 | 0 | cut stone; Cut stone and masonry; Dressed stone; Dressed stone (local quarry depleted); stone blocks |
 | `dressed_hides` | Dressed hides | worked | 2 | 0 | Dressed hides; Prepared hides |
-| `dyes` | Dyes | worked | 1 | 3 | Dyes |
+| `dyes` | Dyes | worked | 1 | 5 | Dyes |
 | `felt` | Felt | worked | 1 | 0 | felt |
 | `finished_cloth` | Finished cloth | worked | 6 | 0 | Finished cloth; Fulled cloth; Dyed cloth; dyed fabric; Processed textiles; processed_textiles |
 | `fired_clay` | Fired clay | worked | 3 | 0 | Fired clay; ceramic blanks; Unfired pottery |
@@ -86,13 +85,13 @@
 | `malt` | Malt | worked | 2 | 1 | Malt; Malted barley |
 | `palm_oil` | Palm oil | worked | 1 | 0 | Palm oil |
 | `palm_sugar` | Palm sugar | worked | 1 | 0 | Palm sugar |
-| `paper` | Paper | worked | 0 | 1 | (only within a compound name) |
+| `paper` | Paper | worked | 0 | 2 | (only within a compound name) |
 | `paper_materials` | Paper materials | worked | 1 | 0 | Paper materials |
 | `pig_iron` | Pig iron | worked | 1 | 0 | Pig iron |
 | `precious_metals` | Precious metals | worked | 6 | 0 | Precious metals; Precious metals and bullion; gold; silver; gold/silver bars; Precious metals (local gold and silver veins exhausted) |
-| `reagents` | Reagents | worked | 2 | 2 | Alchemical reagents; Arcane reagents |
-| `rope` | Rope | worked | 1 | 0 | Rope and cordage |
-| `sawn_timber` | Sawn timber | worked | 9 | 0 | Sawn timber; cut lumber; lumber; Milled lumber; Milled timber; planks; Planks and beams; Pine planks; Hardwood beams |
+| `reagents` | Reagents | worked | 2 | 5 | Alchemical reagents; Arcane reagents |
+| `rope` | Rope | worked | 2 | 2 | Rope and cordage; Rope, oakum, and rigging supplies |
+| `sawn_timber` | Sawn timber | worked | 9 | 1 | Sawn timber; cut lumber; lumber; Milled lumber; Milled timber; planks; Planks and beams; Pine planks; Hardwood beams |
 | `wire` | Wire | worked | 1 | 0 | wire |
 | `wort` | Wort | worked | 1 | 0 | Wort |
 | `alchemical_products` | Alchemical products | finished | 1 | 1 | Alchemical products |
@@ -106,7 +105,7 @@
 | `beer` | Beer | finished | 2 | 0 | beer; Beer (barrel) |
 | `belts` | Belts | finished | 2 | 0 | belts; Belts and straps |
 | `bond_papers` | Bond papers | finished | 1 | 0 | Bond papers |
-| `books` | Books | finished | 2 | 1 | Books and manuscripts; Illuminated manuscripts |
+| `books` | Books | finished | 2 | 2 | Books and manuscripts; Illuminated manuscripts |
 | `boots` | Boots | finished | 3 | 0 | boots; Boots and shoes; Quality boots and shoes |
 | `bows` | Bows | finished | 1 | 0 | Bows and crossbows |
 | `bread` | Bread | finished | 2 | 0 | bread; Baked goods |
@@ -115,7 +114,7 @@
 | `candles` | Candles | finished | 0 | 3 | (only within a compound name) |
 | `cast_iron_goods` | Cast iron goods | finished | 1 | 0 | Cast iron goods |
 | `cheese` | Cheese | finished | 4 | 0 | cheese; Aged cheese; Alpine cheese; Mountain cheese |
-| `clothing` | Clothing | finished | 4 | 1 | clothing; Finished clothing; Finished garments; Tailored garments |
+| `clothing` | Clothing | finished | 4 | 2 | clothing; Finished clothing; Finished garments; Tailored garments |
 | `coastal_craft` | Coastal craft | finished | 1 | 0 | Coastal craft |
 | `coins` | Coin | finished | 1 | 0 | coins |
 | `contraband` | Contraband | finished | 2 | 0 | Contraband goods; Comprehensive black market |
@@ -130,8 +129,7 @@
 | `enslaved_people` | Enslaved people | finished | 2 | 0 | Enslaved persons; War captives |
 | `extraplanar_goods` | Extraplanar goods | finished | 1 | 1 | Extraplanar goods |
 | `fine_arms` | Fine arms | finished | 3 | 0 | Advanced weapons and armor; Advanced weapons and armour (bulk contract); Master-crafted weapons |
-| `fine_cloth` | Fine cloth | finished | 4 | 2 | Fine textiles; Luxury textiles; Fine wool cloth; Quality cloth |
-| `fine_cloth_goods` | Fine cloth goods | finished | 2 | 0 | Silk, fine dyes, and imported cloth; Silk, fine dyes, exotic textiles, and finished luxury garments |
+| `fine_cloth` | Fine cloth | finished | 4 | 4 | Fine textiles; Luxury textiles; Fine wool cloth; Quality cloth |
 | `fishing_boats` | Fishing boats | finished | 1 | 0 | Fishing boats |
 | `forged_documents` | Forged documents | finished | 1 | 0 | Forged documents |
 | `furniture` | Furniture | finished | 1 | 0 | furniture |
@@ -141,7 +139,7 @@
 | `hunting_dogs` | Hunting dogs | finished | 1 | 0 | Hunting dogs |
 | `hunting_equipment` | Hunting equipment | finished | 1 | 0 | Hunting equipment |
 | `hunting_trophies` | Hunting trophies | finished | 1 | 0 | Hunting trophies |
-| `incense` | Incense | finished | 0 | 1 | (only within a compound name) |
+| `incense` | Incense | finished | 0 | 3 | (only within a compound name) |
 | `jewellery` | Jewellery | finished | 3 | 0 | Jewellery; jewelry; Fine metalwork and jewelry |
 | `leather_armour` | Leather armour | finished | 1 | 0 | Leather armour |
 | `livery` | Livery | finished | 1 | 0 | Livery and uniforms |
@@ -159,14 +157,13 @@
 | `preserved_meat` | Preserved meat | finished | 1 | 0 | preserved meat |
 | `provisions` | Provisions | finished | 4 | 0 | Provisions; Preserved provisions; Preserved foods; Oasis provisions |
 | `rare_texts` | Rare texts | finished | 1 | 1 | Rare texts |
-| `religious_supplies` | Religious supplies | finished | 3 | 0 | religious items; Incense, ritual oil, and vestment materials; Incense, ritual oil, sacred texts, and vestment cloth (bulk) |
+| `religious_supplies` | Religious supplies | finished | 1 | 0 | religious items |
 | `river_craft` | River craft | finished | 3 | 0 | River craft; River barges; Cargo barges |
 | `roof_tiles` | Roof tiles | finished | 1 | 0 | Roof tiles |
 | `saddles` | Saddles | finished | 2 | 0 | saddles; Saddles and harness |
 | `sails` | Sails | finished | 1 | 0 | sails |
 | `salted_fish` | Salted fish | finished | 5 | 0 | Salted fish; preserved fish; Smoked seafood; Salted fish (local river fishery exhausted); Salted fish (local sea fisheries exhausted) |
 | `sculpture` | Sculpture | finished | 1 | 0 | sculpture |
-| `ship_stores` | Ship's stores | finished | 3 | 0 | Rope, oakum, and rigging supplies; Cordage, canvas, and vessel-maintenance supplies; Cordage, tar, timber fittings, and bulk vessel supplies |
 | `ships` | Ships | finished | 2 | 0 | ships; Ocean-going vessels |
 | `soap` | Soap | finished | 0 | 1 | (only within a compound name) |
 | `spices` | Spices | finished | 0 | 3 | (only within a compound name) |
@@ -220,6 +217,9 @@
 | Compound name of today's tables | Goods, in order |
 |---|---|
 | Alchemical products & services | `alchemical_products`, `magic` |
+| Alchemical reagents and scribal supplies | `reagents`, `paper` |
+| Alchemical reagents, rare minerals, and imported inks | `reagents`, `rare_materials` |
+| Alchemical reagents, rare minerals, inks, and binding materials (bulk) | `reagents`, `rare_materials` |
 | Alchemical trade (potions, reagents) | `potions`, `reagents` |
 | Arcane reagents and energy (local ley node exhausted) | `reagents`, `arcane_energy` |
 | Bulk grain and foodstuffs | `grain`, `food` |
@@ -231,6 +231,8 @@
 | Charcoal and fuel | `charcoal`, `fuel` |
 | Clay and raw materials | `clay`, `raw_materials` |
 | Coal and fuel (local seams exhausted) | `coal`, `fuel` |
+| Cordage, canvas, and vessel-maintenance supplies | `rope`, `canvas` |
+| Cordage, tar, timber fittings, and bulk vessel supplies | `rope`, `sawn_timber` |
 | Dates and desert produce (local orchards unproductive) | `dates`, `produce` |
 | Dates and fruit | `dates`, `fruit` |
 | Eggs and dairy | `eggs`, `dairy` |
@@ -244,6 +246,8 @@
 | Herbs and forage (local gathering areas exhausted) | `herbs`, `foraged_goods` |
 | Honey and beeswax | `honey`, `beeswax` |
 | Incense and votive candles | `incense`, `candles` |
+| Incense, ritual oil, and vestment materials | `incense`, `cloth` |
+| Incense, ritual oil, sacred texts, and vestment cloth (bulk) | `incense`, `books`, `cloth` |
 | Iron + fuel | `bar_iron`, `fuel` |
 | Iron + grain | `bar_iron`, `grain` |
 | Iron + grain + fuel | `bar_iron`, `grain`, `fuel` |
@@ -266,6 +270,8 @@
 | Ritual wood and herbs (ancient grove damaged) | `sacred_wood`, `herbs` |
 | Route maps and intelligence | `maps`, `information` |
 | Scholarly services (research access, rare texts) | `teaching`, `rare_texts` |
+| Silk, fine dyes, and imported cloth | `fine_cloth`, `dyes`, `cloth` |
+| Silk, fine dyes, exotic textiles, and finished luxury garments | `fine_cloth`, `dyes`, `clothing` |
 | Spices and exotic dyes | `spices`, `dyes` |
 | Stone + iron | `stone`, `bar_iron` |
 | Stone + iron + grain | `stone`, `bar_iron`, `grain` |

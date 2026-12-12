@@ -130,6 +130,8 @@ describe('the five arms, planted', () => {
       'src/data/narrativeData.js :: TERRAIN_NARRATIVE_HOOKS :: resource,outside',
       'src/generators/narrative/settlementOriginProse.js :: ORIGIN_POOLS :: outside',
       'src/data/economicData.js :: TRADE_DEPENDENCY_NEEDS :: resource,goods',
+      'src/data/supplyLineTables.js :: UPSTREAM_IMPORT_LABELS :: goods,resource',
+      'src/data/supplyGoods.js :: SUPPLY_GOODS :: goods,resource,outside,plenty',
       'src/generators/structuralValidator.js :: FUNDED_EMBATTLED :: office',
       'src/domain/summary/settlementQuickGuide.js :: scopeAtSize :: size',
     ]);

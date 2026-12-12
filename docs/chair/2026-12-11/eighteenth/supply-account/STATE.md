@@ -1,5 +1,49 @@
 0f8e88a05b8c7f658bce4fe9ffcee38b679ebecd
 
+# SUPPLY 3: STATE (the one supply builder of the eighteenth chair; this section first)
+
+Seated on `lane/supply-account-2026-12-12` at `0879a6906a461d8e43db4c1c9a5dfa56f34cabcd` (equal to the seating message's
+expected tip), its one writer from now. Start file `docs/chair/2026-12-11/eighteenth/prompts/START-SUPPLY-3.txt` on the
+chair's record (its first paragraph ends "written 10:22 UTC on 2026-12-12)"); the record stood at
+`cec7c5b2e6cd8b4db9781cf04bbd45d9c1bfa96e`. The lane merged in unit M: `lane/supply-chains-2026-12-12` at
+`da24980bda8f0e0f69debd063aa45bc35de958d9` (SUPPLY 2 closed). SUPPLY ACCOUNT 1's sections follow below, whole;
+`supply/STATE.md` stays as SUPPLY 2 left it (its HAND-ON is read; no difference of substance from the start file).
+
+Written 11:05 UTC on 2026-12-12.
+
+## THE FIRST MESSAGE (sent 10:39 UTC)
+
+Both tips by name, equal. The five supply test files: on the account's tip 700 of 702 (the two src-importer arms red, as
+named since A1); on the supply tip the two join files alone exist, 627 of 627. The measure before the merge: the merge
+base `0f8e88a05b`; since it both lanes changed exactly the four files outside `docs/chair` (the two tables and their two
+join tests) and no file under `docs/chair` on both sides.
+
+## UNIT M: THE MERGE (MEASURED, see the table)
+
+ONE MERGE COMMIT of `da24980bda` into `0879a6906a`, no squash (the commit carrying this section). Git stopped on exactly
+the four files the two lanes both changed; for each THE SUPPLY LANE'S CONTENT WON, whole (`git checkout da24980bda --
+<the four>`). No other file conflicted.
+
+| Proof | Result |
+|---|---|
+| (a) every file the supply lane changed since the merge base (38) against its tip | `git diff da24980bda -- <file>` EMPTY for all 38 |
+| (b) every file under `src/domain/supply/` and `tests/domain/supply/` (6) against the old tip | `git diff 0879a6906a -- <file>` EMPTY for all 6; this lane's `docs/chair/.../supply-account/` unmoved (but this file) |
+| (c) brought in outside `docs/chair` beside the four | EXACTLY `src/data/supplyLineTables.js`, `src/generators/computeActiveChains.js`, and five under `tests/lint/`: `presumedThings.shared.mjs`, `presumedThings.walker.test.js`, `presumptionClasses.register.json`, `presumptionClasses.shared.mjs`, `presumptionClasses.walker.test.js` |
+| (d) the five supply test files by name | 709 of 709, exit 0. NOW GREEN, red on this lane since A1: `supplyRecipes` "no file under src imports the recipes"; `supplyGoods` "no file under src imports the table but src/data/supplyRecipes.js" |
+| (e) both walkers, the ten base reds, the release line's two and the 43 test files naming the generator or `supplyLineTables`, ONE run by name (55 files) | 28 failed of 1188 in 12 files: the ten base reds 26, each equal (`proseWiringCensus.walker` 9, `observedShapeReaders.walker` 4, `proseNumerics` 3, `editCorpusRatchet` 3, `voiceMechanics` 2, `espionageDormancyFence` 1, `guidanceRegistry.walker` 1, `playerFilesAtRest` 1, `styleShorthandLonghand.walker` 1, `sectionHelp` 1), and the release line's own two (`generatorGoldenMaster` 1, `worldFactRederive` 1), EQUAL to the supply lane's named set; BOTH WALKERS GREEN |
+| (e) both doors | `presumption-classes-door.mjs --check` exit 0 (hits 1767, banked 1767, fresh 0, stale 0, ceiling 1767); `presumed-things-door.mjs --check` exit 0 (fresh 0, stale 0, banked 4639; strips fresh 0, stale 0, banked 109) |
+| (f) the three fast gates, through `sh scripts/gate-tail.sh` | `typecheck:ratchet` exit 0 (167, ceiling 167); `typecheck:domain:strict` exit 0 (1113, ceiling 1113); `lint` exit 0 (0 errors, 40 warnings) |
+
+NEXT: UNIT N (the city and the corpus on the merged tree, old beside new against `data/corpus.md` at `e859572159`).
+
+## RESUME PLAN (SUPPLY 3; a successor starts here alone)
+
+Read the start file, `COMMON-EIGHTEENTH.md` and this section. The units in order: M (done at the commit carrying this
+section), N, T, K; then the chair's rulings on the reader's classes, WHAT IS SOLD first (nothing of it before the ruling).
+Set up with `npm ci`. UNIT N: `node docs/chair/2026-12-11/eighteenth/supply-account/tools/a3-run.mjs city
+docs/chair/2026-12-11/eighteenth/supply-account/data/sample-city.md` and `... corpus .../data/corpus.md`, once each;
+old beside new against both files as of `e859572159` (`git show e859572159:<path>`).
+
 # SUPPLY ACCOUNT 1: STATE (a builder of the eighteenth chair; the one account of supply and the twelve laws)
 
 Branch `lane/supply-account-2026-12-12`, cut at the commit above (G2a on the supply branch, the chair's sha), its one

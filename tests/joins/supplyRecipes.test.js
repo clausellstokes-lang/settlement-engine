@@ -11,8 +11,10 @@
  *   R10  `tables` or `ruled`; every `tables` recipe stands in this file's TABLE OF PROOFS, each fact re-read from its row
  *        (a row naming the house exactly or by id: E-89 point 6), and a `ruled` one carries its ruling.
  * And: every house of the catalogue has one entry or stands on the owed list, never both; the owed list may only shrink;
- * ids of a family that do not differ share one written recipe; the table is read by nothing under src.
- * G2b BATCH 1 (SUPPLY 2; the chair's ruling E-94 point 5): `wins`, `uses`, `tradeHouse`; no recipe or ground names a
+ * ids of a family that do not differ share one written recipe; the table is read by nothing under src but the account
+ * under src/domain/supply/ (the chair's unit T, 07:58 UTC on 2026-12-12).
+ * G2b BATCH 1 (SUPPLY 2; the chair's ruling E-94 point 5): `wins`, `uses`, `tradeHouse` (and, by the K-rulings of
+ * 09:03 UTC on 2026-12-12, `deposit` and `ownUse`, each true or absent, `deposit` only beside `wins`); no recipe or ground names a
  * class; no house needs or uses what it makes; a house of trade gives a service and takes no carried good; no house of
  * crime makes a carried good; the four stand-in pairs that share no good removed; the facts of the place that give a
  * condition (SUPPLY_PLACE_GIVES); and THE OWNER'S SEVEN CASES, each a hand-built town worked on the two tables alone:
@@ -71,7 +73,13 @@ describe('supplyRecipes: one entry a house of the catalogue, or the owed list', 
 describe('supplyRecipes: the shape of a recipe (R1 to R4, R6, R8 to R10)', () => {
   test.each(ENTRIES)('%s', (id, r) => {
     const fields = Object.keys(r).sort();
-    expect(fields.filter((f) => !['ruling', 'wins', 'uses', 'tradeHouse'].includes(f)), 'R6: exactly the closed fields, no source').toEqual(['doesWorkOf', 'facts', 'makes', 'needs']);
+    expect(fields.filter((f) => !['ruling', 'wins', 'uses', 'tradeHouse', 'deposit', 'ownUse', 'wants'].includes(f)), 'R6: exactly the closed fields, no source').toEqual(['doesWorkOf', 'facts', 'makes', 'needs']);
+    if ('deposit' in r) { expect(r.deposit, 'deposit: true or absent').toBe(true); expect((r.wins ?? []).length, 'deposit only with wins').toBeGreaterThan(0); }
+    if ('ownUse' in r) expect(r.ownUse, 'ownUse: true or absent').toBe(true);
+    const wants = r.wants ?? [];
+    expect(wants.length, 'three wants at most').toBeLessThanOrEqual(3);
+    for (const w of wants) { expect(w.length).toBeGreaterThan(0); for (const g of w) expect(SUPPLY_GOODS[g], `want: ${g}`).toBeDefined(); }
+    if ('wants' in r) expect(Object.isFrozen(r.wants) && r.wants.every(Object.isFrozen)).toBe(true);
     expect(Object.isFrozen(r) && Object.isFrozen(r.needs) && Object.isFrozen(r.makes) && Object.isFrozen(r.doesWorkOf)).toBe(true);
     const wins = r.wins ?? [], uses = r.uses ?? [];
     expect(r.needs.length + (wins.length ? 1 : 0), 'R1: three needs at most, winning a ground counting as one').toBeLessThanOrEqual(3);
@@ -98,13 +106,13 @@ describe('supplyRecipes: the shape of a recipe (R1 to R4, R6, R8 to R10)', () =>
 describe('supplyRecipes: the rulings of G2b batch 1 (E-94 point 5)', () => {
   test('no recipe names a class, in a need, a use or what it makes; no ground gives one', () => {
     const named = [];
-    for (const [id, r] of ENTRIES) for (const g of [...r.needs.flat(), ...(r.uses ?? []).flat(), ...r.makes]) if (isClass(g)) named.push(`${id}: ${g}`);
+    for (const [id, r] of ENTRIES) for (const g of [...r.needs.flat(), ...(r.uses ?? []).flat(), ...(r.wants ?? []).flat(), ...r.makes]) if (isClass(g)) named.push(`${id}: ${g}`);
     for (const [k, gr] of Object.entries(SUPPLY_GROUNDS)) for (const g of gr.gives) if (isClass(g)) named.push(`ground ${k}: ${g}`);
     expect(named).toEqual([]);
   });
   test('no house needs or uses what it makes', () => {
     const own = [];
-    for (const [id, r] of ENTRIES) for (const g of [...r.needs.flat(), ...(r.uses ?? []).flat()]) if (r.makes.includes(g)) own.push(`${id}: ${g}`);
+    for (const [id, r] of ENTRIES) for (const g of [...r.needs.flat(), ...(r.uses ?? []).flat(), ...(r.wants ?? []).flat()]) if (r.makes.includes(g)) own.push(`${id}: ${g}`);
     expect(own).toEqual([]);
   });
   test('a house of trade gives a service only and takes no good of the trade (the caravanserai\'s fodder is its own, ruled)', () => {
@@ -122,6 +130,22 @@ describe('supplyRecipes: the rulings of G2b batch 1 (E-94 point 5)', () => {
     for (const [id, r] of ENTRIES) for (const w of r.wins ?? []) for (const g of r.makes) if (SUPPLY_GROUNDS[w].gives.includes(g)) listed.push(`${id}: ${g} of ${w}`);
     expect(listed).toEqual([]);
     expect(ENTRIES.filter(([, r]) => r.wins).length).toBeGreaterThan(1);
+  });
+  test('no recipe makes a paper of an office or money: assay certificates, bond papers, way-bills, coins (unit T)', () => {
+    expect(ENTRIES.filter(([, r]) => r.makes.some((g) => ['assay_certificates', 'bond_papers', 'way_bills', 'coins'].includes(g))).map(([id]) => id)).toEqual([]);
+    expect(SUPPLY_RECIPES.assay_office.makes).toEqual(['finance']);
+  });
+  test('the K-rulings (09:03 UTC on 2026-12-12): K1 the mills\' water power a use; K2 four deposits, the beekeeper wins; K3 the external mill\'s own use', () => {
+    expect(SUPPLY_RECIPES.mills_2_5.needs).toEqual([['grain']]);
+    expect(SUPPLY_RECIPES.mills_2_5.uses).toEqual([['water_power']]);
+    expect(ENTRIES.filter(([, r]) => r.deposit).map(([id]) => id).sort()).toEqual(['mine', 'mine_open_cast', 'salt_works', 'stone_quarry']);
+    expect(SUPPLY_RECIPES.beekeeper).toMatchObject({ wins: ['foraging_areas', 'ancient_grove', 'marshlands'], needs: [], makes: [] });
+    expect(ENTRIES.filter(([, r]) => r.ownUse).map(([id]) => id)).toEqual(['access_to_external_mill']);
+  });
+  test('K5 (10:07 UTC): the houses of prayer want candles and incense, two lists, and no other house wants yet', () => {
+    const wanting = ENTRIES.filter(([, r]) => r.wants).map(([id]) => id).sort();
+    expect(wanting).toEqual(['cathedral_10_000_only', 'great_cathedral', 'major_monasteries_5_10', 'monastery_or_friary', 'multiple_monasteries', 'parish_church', 'parish_churches_10_30', 'parish_churches_2_5', 'parish_churches_50_100', 'priest_resident']);
+    for (const id of wanting) { expect(SUPPLY_RECIPES[id].wants, id).toEqual([['candles'], ['incense']]); expect((SUPPLY_RECIPES[id].uses ?? []).flat(), id).not.toContain('candles'); }
   });
   test('no house of crime makes a carried good', () => {
     expect(ENTRIES.filter(([, r]) => r.makes.includes('crime') && r.makes.some(carried)).map(([id]) => id)).toEqual([]);
@@ -263,12 +287,12 @@ describe('supplyRecipes: the owner\'s seven cases, on the two tables alone', () 
   });
 });
 
-describe('supplyRecipes: read by nothing under src, and it reads only the goods', () => {
-  test('no file under src imports the recipes', () => {
+describe('supplyRecipes: read by nothing under src but the account (unit T), and it reads only the goods', () => {
+  test('no file under src imports the recipes but files under src/domain/supply/', () => {
     const readers = [];
     const walk = (dir) => { for (const e of readdirSync(dir)) { const p = join(dir, e); if (statSync(p).isDirectory()) walk(p); else if (/\.(m?jsx?|tsx?)$/.test(e) && /supplyRecipes(\.js)?['"]/.test(readFileSync(p, 'utf8'))) readers.push(relative(ROOT, p)); } };
     walk(join(ROOT, 'src'));
-    expect(readers.filter((r) => r !== 'src/data/supplyRecipes.js')).toEqual([]);
+    expect(readers.filter((r) => r !== 'src/data/supplyRecipes.js' && !r.startsWith('src/domain/supply/'))).toEqual([]);
   });
   test('the recipes import the goods and nothing else', () => {
     const src = readFileSync(join(ROOT, 'src/data/supplyRecipes.js'), 'utf8');

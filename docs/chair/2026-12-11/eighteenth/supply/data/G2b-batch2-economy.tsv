@@ -1,0 +1,76 @@
+# G2b BATCH 2, ECONOMY, AS RULED (SUPPLY 2; the chair's ruling applied at the end of the rows file). Houses 74 (49 written, 25 by reference). Marks: R READ, J JUDGED, L LIKENESS judged. Rows: tools/g2b-batch2-economy-rows.mjs; abbreviations in tools/g2b-batch1-rows.mjs.
+catalogue id	family	wins	need 1	need 2	need 3	uses	makes	does work of	shape	sentence	marks	doubt
+access_to_external_mill			grain				flour	mill			n1: R TDN "Grain"; E-89 point 2 (d) // m: R E-89 point 2 (d); TDN svcs flour milling // d: R E-89 point 2 (d)	changed by the K-rulings; the grinding is done at another settlement's mill
+alchemist_shop			herbs				potions, alchemical_products				n1: R TDN "Medicinal herbs"; HNI herbs // m: R CAT town "Potions and alchemical wares"; TDN svcs potions	
+apothecary			herbs				herbal_remedies, medicines				n1: R MAT herbs; RC.herbs; LINE herbalism // m: R CAT village "herbal medicines, poultices, and common remedies"	
+apothecary_established	shares apothecary		herbs				herbal_remedies, medicines				n1: R HNI herbs // m: R CAT town "common antidotes"	
+blacksmith			bar_iron | iron_ore	charcoal | coal			tools, nails, metal_goods				n1: R HTI ironOre; J a fault: a smith buys bar iron first // n2: J a forge burns charcoal // m: R CAT village "Essential for tools and horseshoes"	
+blacksmiths_3_10	shares blacksmith		bar_iron | iron_ore	charcoal | coal			tools, nails, metal_goods				n1: R TDN "Iron + fuel"; HTI ironOre // n2: R TDN "Iron + fuel" // m: R CAT city "Farriers, toolsmiths, and general forges"	TDN svcs weapon repair: arms not written
+resident_smith_part_time	shares blacksmith		bar_iron | iron_ore	charcoal | coal			tools, nails, metal_goods				n1: R TDN "Iron + fuel" // n2: R TDN detail "iron ore and charcoal" // m: R CAT hamlet "Repairs tools, shoes horses"	
+bowyer_fletcher	shares bowyers_fletchers_guild		yew_wood | bow_staves	ash_wood | arrow_shafts	feathers		bows, arrows, crossbow_bolts				n1: R LINE bowyer_fletcher raw Yew wood // m: R CAT village "Makes bows, crossbows, and arrows"	
+brewer			malt | grain	hops	fresh_water		ale, beer				n1: R HTI grain; LINE brewing raw Malted barley; J malt first // n2: R LINE brewing raw Hops // n3: R IWN Brewery // m: R CAT village "Converts malted grain to ale"; LINE brewing out Ale, Beer	
+brewery	shares brewer		malt | grain	hops	fresh_water		ale, beer				n1: R HTI grain // n2: R LINE brewing raw Hops // n3: R IWN Brewery // m: R CAT town "Commercial-scale ale and beer production"	
+brickmaker			clay	firewood | peat | coal | charcoal			bricks, roof_tiles				n1: R MAT clay; RC.clay // n2: R CAT village "Requires clay and fuel"; LINE ceramics_brick raw Peat fuel, Firewood // m: R CAT village "fires clay bricks"; RC.clay final bricks, roof tiles	
+carpenter			sawn_timber | timber				building, furniture				n1: R HTI timber; J planks first // m: R CAT village "Builds houses, carts, furniture"	
+carpenter_part_time	shares carpenter		sawn_timber | timber				building, furniture				n1: R TDN "Timber"; HTI timber // m: R TDN svcs basic construction, furniture	
+cartographer_s_workshop	shares cartographer_s_guild		paper				maps				n1: J maps are drawn on paper // m: R CAT town "Sells road maps, regional surveys"	
+craft_guilds_100_150			precious_metals	gems | cut_gems	bar_iron		jewellery, decorative_items, metal_goods				n1: R TDN "Metal ore + gems" (precious_metals) // n2: R TDN (gemstone_deposits) // n3: R TDN (iron_deposits); J bar iron // m: R TDN svcs luxury goods, specialist; J the named goods	a hundred trades: three stand for them
+craft_guilds_5_15							governance			a body of guilds that regulates: it takes no carried supply	m: R CAT town "Regulate quality, prices, and apprenticeships"	two lines name it a maker (bows, pottery); the catalogue says it regulates
+dyer			cloth	dyes	fresh_water		finished_cloth				n1: R CAT village "Applies colour to raw or woven cloth" // n2: R LINE textile_finishing raw Dyes // n3: R IWN Dyers' guild (names Dyer) // m: R LINE textile_finishing out Dyed cloth	dyes are made by no house of the catalogue: always bought
+glassmakers			glass_sand | sand			charcoal | coal | firewood	window_glass, glassware, mirrors				n1: R HTI sand; LINE desert_glasswork raw Fine glass sand // n2: J a glass furnace burns fuel // m: R CAT city "Windows, vessels, mirrors"	changed by the ruling
+jeweller			precious_metals	gems | cut_gems			jewellery				n1: R CAT town "Works precious metals" // n2: R CAT town "and gemstones" // m: R CAT town "into rings, necklaces, seals"	
+maltster			grain				malt				n1: R HTI grain; CAT hamlet "Requires grain surplus" // m: R CAT hamlet "Converts barley into malt"	the gate gives it flour: not taken (law 12)
+midwife			herbs				healing				n1: R LINE herbalism raw Medicinal herbs // m: R CAT village "Assists with births"	
+printing_house			paper | rags				books, broadsheets, information				n1: R TDN "Timber/rags (paper)"; J paper first // m: R CAT town "Books and broadsheets"; TDN svcs printed documents	
+ropemaker			flax | reeds				rope				n1: R CAT town "hemp, flax, or plant matter" // m: R CAT town "into rope and cordage"	hemp has no good
+sawmill	shares sawmill_commercial		timber | ship_timber				sawn_timber				n1: R HTI timber; RC.timber // m: R CAT village "Converts raw logs to planks and beams"	
+smelter			iron_ore	charcoal | coal			bar_iron, pig_iron				n1: R HTI ironOre; RC.ironOre // n2: R LINE smelting raw Charcoal, Coal // m: R RC.ironOre intermediate pig iron, iron bars	copper and gold ores left out: one need cannot say which ore makes which metal
+tailor	shares tailor_s_guild		finished_cloth | cloth				clothing, livery				n1: R CAT village "Cuts and sews finished cloth" // m: R LINE textile_finishing out Tailored garments	
+thatcher						reeds	building			a roofer: its work depends on no supply	n1: R LINE reed_marsh raw Reeds and thatch // m: R CAT village "Roof repair and construction"	changed by the ruling
+village_scribe			paper				information				n1: J letters are written on paper // m: R CAT village "Copies letters ... reads documents"	
+vintner							wine, vinegar			its own vines: no ground of today reads grapes (RC.grapes depends on "hillside vineyards")	n1: R MAT grapes; RC.grapes // m: R CAT town "Presses and ages wine"; RC.grapes final vinegar	changed by the ruling
+woodcarver			timber | sawn_timber				decorative_items				n1: R HTI timber // m: R CAT village "decorative items from wood"	
+ale_house			ale | beer | malt | grain				hospitality				n1: R TDN "Grain" ("grain for brewing"); J malt first // m: R TDN svcs ale, basic food	changed by the ruling
+alehouse	shares ale_house		ale | beer | malt | grain				hospitality				n1: R TDN "Grain" // m: R TDN svcs ale, basic food	
+banking_district	shares banking_houses		precious_metals				finance				n1: R TDN "Precious metals" // m: R CAT metropolis "international banking, letters of credit"	
+money_changers	shares banking_houses		precious_metals				finance				n1: R TDN "Precious metals" // m: R TDN svcs currency exchange	
+barge_and_river_transport_company						river_craft	transport			a fleet on the river: its work depends on no supply	n1: R CAT town "Operates a fleet of river barges" // m: R CAT town "Carries bulk cargo, passengers"	changed by the ruling; the gates give it fish: not taken (law 12)
+beekeeper		foraging_areas | ancient_grove | marshlands								its own hives forage the land: it takes no supply	m: R CAT village "hives for honey and beeswax"	changed by the K-rulings; or wins the foraging grounds; hives stand anywhere
+carriers_guild			trade_access	draft_horses | pack_animals	animal_feed | grain		transport				n1: J carriers work the open road // n2: R CAT town "carters, teamsters, and pack-animal drivers" // n3: J beasts eat fodder // m: R CAT town "move goods overland for hire"	
+carriers_hiring_hall	shares carriers_guild		trade_access	draft_horses | pack_animals	animal_feed | grain		transport				n1: R CAT village "hired for the road" // n2: R CAT village "pack-animal drivers" // n3: J beasts eat fodder // m: R CAT village	
+chroniclers_exchange			trade_access			paper	information				n1: R CAT city "paid correspondents on several roads" // n2: J an archive takes paper // m: R CAT city "A guild house for news"	changed by the ruling
+common_grazing_land		grazing_land | fertile_floodplain									w: R TDN "Grazing land" (grazing_land, fertile_floodplain) // m: R TDN svcs livestock grazing, dairy, wool	changed by the ruling
+communal_root_cellar	shares city_granaries		grain							a store: it hands on the grain it takes, unchanged	n1: R CAT thorp "for grain, roots, and preserved food" // m: J as a granary	
+town_granary	shares city_granaries		grain							a store: it hands on the grain it takes, unchanged	n1: R TDN "Grain" // m: J as a granary	
+state_granary_complex	shares city_granaries		grain							a store: it hands on the grain it takes, unchanged	n1: R TDN "Grain" // m: J as a granary	
+dairy_farmer			livestock				dairy, cheese				n1: R RUNS "Livestock"; MAT livestock // m: R CAT hamlet "milk, butter, and cheese"	
+farmland		grain_fields | fertile_floodplain									w: R LINE floodplain_agriculture (ground Fertile Floodplain); J grain fields // m: R LINE floodplain_agriculture out Grain export	changed by the ruling; the date-palm and oasis lines name it too: not written
+subsistence_farming	shares farmland	grain_fields | fertile_floodplain									w: R TDN "Farmland" (grain_fields, fertile_floodplain) // m: R TDN svcs basic food production	TDN names grazing land too: not written
+fisher_s_landing		fishing_grounds | river_fish				salt					w: R LINE fishing, river_fishing // n1: R CAT hamlet "racks for drying and salting fish" // m: R CAT hamlet; MAT fish	changed by the ruling
+fishing_community		fishing_grounds | river_fish									w: R MAT fish; CAT thorp "fish the water" // m: R CAT thorp "Nets, traps, and drying racks"	changed by the ruling
+fishmonger			fish	salt			salted_fish				n1: R MAT fish; RC.fish // n2: R CAT village "Buys, salts, and sells fish" // m: R RC.fish intermediate salted fish	
+harbour_master_s_office			harbour | trade_access				tolls, governance				n1: R CAT town "harbour and river-port traffic" // m: R CAT town "collects anchorage fees ... enforces port law"	TDN says fishing + timber: a fault, not taken
+hunter_s_lodge		hunting_grounds									w: R LINE hunting (ground Hunting grounds) // m: R CAT village "Sells venison, pelts, and game"	changed by the ruling
+inn_multiple	shares inns_and_taverns_district		ale | beer | wine | grain	grain | bread | meat			hospitality				n1: J an inn buys its drink // n2: J meals // m: R CAT town "Lodging for traveling merchants"	
+taverns_5_20	shares inns_and_taverns_district		ale | beer | wine | grain	grain | bread | meat			hospitality				n1: J drink // n2: R TDN "Grain" // m: R TDN svcs meals, ale, lodging	
+travelers_inn	shares inns_and_taverns_district		ale | beer | wine | grain	grain | bread | meat			hospitality				n1: J drink // n2: R CAT village "a common meal" // m: R CAT village "Rooms, stabling"	stabling's fodder not written
+wayside_inn	shares inns_and_taverns_district		ale | beer | wine | grain	grain | bread | meat			hospitality				n1: J drink // n2: R CAT hamlet "a common meal" // m: R LINE tavern_social	
+listening_post			trade_access				information				n1: R CAT town "pays for road news" // m: R CAT town "keeps the register"	
+mine		iron_deposits | coal_deposits | stone_quarry									w: R CAT village "to extract iron ore, coal, or stone"; MAT ironOre // m: R CAT village	changed by the K-rulings; it makes the goods of the ground it wins: the account takes them from that ground's gives
+mine_open_cast	shares mine	iron_deposits | coal_deposits | stone_quarry									w: R CAT hamlet "to extract iron ore, coal, or stone" // m: R CAT hamlet	as the mine
+mint			precious_metals | coin_blanks				finance				n1: R CAT town "Converts refined precious metal" // m: R CAT town "into standardised coinage" (Coin minting a name of finance)	changed by the ruling
+mint_official	shares mint		precious_metals | coin_blanks				finance				n1: R CAT city "precious metal" // m: R CAT city "coin production"	
+pack_animal_trader			pack_animals | draft_horses | camels	animal_feed | grain			transport				n1: R CAT hamlet "mules, donkeys, and draft horses" // n2: J beasts eat fodder // m: R CAT hamlet "Rents animals to travellers" (Pack animal hire a name of transport)	
+pawnbroker							finance			lends against pledges: it takes no carried supply	m: R CAT hamlet "Lending against pledged goods"	
+peat_cutter		marshlands | coal_deposits									w: R CAT hamlet "from nearby marshland"; LINE fuel (ground Coal or peat deposits) // m: R CAT hamlet "Cuts and dries peat blocks"	changed by the ruling
+salt_works		salt_flats | desert_salt									w: R RC.desertSalt; LINE food_security.salt (ground Salt flats) // m: R CAT hamlet "into the raw salt"	changed by the K-rulings; RUNS says it runs on bought salt: circular, not taken
+shepherd		grazing_land | alpine_pasture									w: R LINE livestock (ground Grazing land), alpine_wool (ground Alpine Pastures) // m: R CAT hamlet "sheep flocks for wool and meat"; MAT wool	changed by the ruling
+shepherd_collective	shares shepherd	grazing_land | alpine_pasture									w: R CAT thorp "Communal flock management" // m: R CAT thorp	
+shipyard			ship_timber | timber | sawn_timber	bar_iron | nails			ships, coastal_craft, building				n1: R TDN "Timber + iron"; HTI timber // n2: R TDN "Timber + iron"; CAT town "iron fittings" // m: R CAT town "Constructs and repairs ocean-going merchant vessels"	caulking (tar, oakum) not written: the table holds no good for it; the chair may rule one in
+slave_market			enslaved_people				labour				n1: R LINE slave_trade raw War captives // m: R LINE slave_trade out Forced labour services, Domestic servants	
+slave_market_district	shares slave_market		enslaved_people				labour				n1: R CAT city "commerce in persons" // m: J as the market	FGD lists it a consumer of luxury goods (a class): dropped
+stable_master			animal_feed | grain	draft_horses | livestock			trained_horses, hospitality				n1: J horses eat fodder // n2: J young horses to train // m: R CAT village "Maintains stabling, trains horses"	
+stable_yard			animal_feed | grain				hospitality				n1: R CAT hamlet "basic farriery and fodder" // m: R CAT hamlet "Communal stable where travelers can leave horses"	
+waystation			trade_access	animal_feed | grain			hospitality				n1: R CAT village "Serves merchant caravans and long-distance travellers" // n2: R CAT village "with stabling" // m: R CAT village "A fortified overnight stop"	not a house of trade: it lodges the trade, as an inn
+wildfowler		marshlands | hunting_grounds									w: R LINE hunting, reed_marsh // m: R CAT village "Catches waterfowl and game birds"	changed by the ruling
+woodcutter_s_camp		managed_forest | mountain_timber | shipbuilding_timber									w: R MAT timber; CAT hamlet "at the forest edge" // m: R CAT hamlet "cutting timber and charcoal wood"	changed by the ruling

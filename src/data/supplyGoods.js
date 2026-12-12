@@ -19,7 +19,8 @@
  * 'road' where it is also had over an open road, else 'here'. A GOOD RULED IN by the chair, named by no table of today,
  * is held by the test's closed list of such goods (tallow).
  *
- * READ BY NOTHING under src but src/data/supplyRecipes.js, and by their tests and the supply program's tools:
+ * READ BY NOTHING under src but src/data/supplyRecipes.js and the account under src/domain/supply/ (the chair's unit T),
+ * and by their tests and the supply program's tools:
  * tests/joins/supplyGoods.test.js walks today's tables and reds on a name this table does not resolve.
  * src/domain/region/goodsCatalog.js is a different table (27 classes for regional trade) and is not this identity.
  */
