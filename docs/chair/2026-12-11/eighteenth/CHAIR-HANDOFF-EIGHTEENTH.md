@@ -10213,3 +10213,52 @@ The pick-up file beside this one is kept current; this file is the record of rul
     - A fourth veil reader once SERVER-VEIL 22 closes BUILT. It reads every cure of the twenty-first and twenty-second
       builders at once.
     - The site's backlog.
+- **E-144 STAPLE MEASURE 1 READ, ITS PROPOSAL RULED AS THE BUILD'S UNITS, WITH MAIZE AS THE THIRD GRAIN; "ALSO EARNED"
+  SIGNED; SERVER-VEIL 22 SEATED; STAPLE BUILD 1 BRIEFED (written 23:05 UTC on 2026-12-12).**
+  - 1. PUSH 140 LANDED at 22:42 UTC: the record's remote equal to its head at
+    `8d2cc8a7cfb3e630e12d30c44d563eebb5287321` (E-143). The hook exited 0.
+  - 2. STAPLE MEASURE 1 READ at `22285397c2` (queued 22:57 UTC), idle with nothing unpushed. Its report,
+    `docs/chair/2026-12-11/eighteenth/staple-measure/REPORT.md` on its branch, gives every figure with its tool, over
+    the 720:
+    - (1) about 890 hard sites in `src/` assume bread grain, about 370 of them behaviour or data; no rice good,
+      ground, house or source exists.
+    - (2) there is no climate field, so wet land stands for wet: 127 births would take some rice and 18 mostly rice;
+      no blended culture is in the 720.
+    - (3) 13 sites require grain or a mill. On small places the force is two catalogue rows, the field row and the
+      mill row, though 555 of 720 food records already name no grain. The one test frees 106 small places (42 thorps,
+      44 hamlets, 20 villages), each losing its mill row.
+    - (3b) by own land and bought food, the expected kinds are met by 114 thorps, 83 hamlets and 15 villages of 120
+      each (61 villages if the field row counts as a starch); 13 hamlets and 36 villages lean on a wild source above
+      its ceiling. Food security today does not see kinds.
+    - (4) one pure reader, `stapleOf`, and one record field, `foodRecord.staple`; old towns read as bread grain,
+      farmed, with nothing stored moved; six units in order.
+  - 3. RULED, answered to the owner in chat at 23:04 UTC. The proposal stands as the build's units, U1 to U6, with
+    three points:
+    - (a) THE FIELD ROW IS A STARCH ON WORKABLE GROUND, as the report proposes and as the engine already reads it.
+    - (b) MAIZE IS THE THIRD GRAIN of the closed list. The reader found the 55 Mesoamerican-inspired births name maize
+      as their staple, which two grains would misread. That profile leans to maize as the Asian-inspired profiles lean
+      to rice; maize grows on any ground and is ground at home, so it asks no mill, no bakery and no new house;
+      imports and shortages name it where it falls short.
+    - (c) COMMON GRAZING LAND'S FORCING at hamlet and village is not changed in this step: commons were near
+      universal, and the owner's words do not ask it. It is named for a later unit with the herds and lands the writer
+      misses.
+  - 4. STAPLE BUILD 1 BRIEFED, start file `prompts/START-STAPLE-BUILD-1.txt`, pushed with this entry: a builder on its
+    own branch `lane/staple-build-2026-12-12`, made at the reader's tip, U1 to U4 first, then a STOP until the engine
+    step's goods units are merged in, then U5 and U6. It takes the next free place, before the look's next seats: the
+    owner's words go before the queue.
+  - 5. LOOK LEDGER 12, "ALSO EARNED", at `8ac3208f5f` (queued 22:52 UTC), SIGNED at 22:54 UTC on reading the diff: the
+    twin's line orders by the look's own helper; the strip row's receiver and reason as ruled (a); the guard's order
+    line; the arm red 1 of 4 at the base and green 4 of 4, with three plants. Old beside new, by its table: the
+    look-twin rows fall from four to three, and MIRROR ROWS is green. The minting `cf2b1ffb77` stands for it. W3b is
+    next.
+  - 6. ENGINE STEP 5'S BASE HELD (queued 22:41 UTC; it asks nothing): the lane read by name and fast-forwarded to
+    `07f4e264dc`; the account's lane already merged; 930 of 930 on its named files; the push gates at their figures;
+    the walkers' reds exactly the signed set; the named files' reds exactly ENGINE STEP 4's base set. It notes that
+    two birth readers read the trade-list display at birth, so its unit 3's field proof covers birth fields. It goes
+    on to unit 3.
+  - 7. SERVER-VEIL 22 SEATED at 23:03 UTC, `session_01FE9mEuC1b52frNCT6CCBdr`, by pointer and by guarantee, in the
+    place STAPLE MEASURE 1 freed, at `46d6c9da0c`, read by name. Its seating message carries the particulars, and no
+    file does.
+  - 8. THE COUNT: four. SITE-PAGE CREATE V; LOOK LEDGER 12; ENGINE STEP 5; SERVER-VEIL 22.
+  - 9. THE QUEUE: STAPLE BUILD 1 at the next free place; then LOOK PEOPLE 4 and the houses' next seat; a fourth veil
+    reader once SERVER-VEIL 22 closes BUILT; the site's backlog, with (c)'s later unit.
