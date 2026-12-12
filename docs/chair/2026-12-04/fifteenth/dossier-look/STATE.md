@@ -129,7 +129,7 @@ generated Compendium file (4 inputs, 5); a freshness pin of the release line, ne
 ## THE LINE LIFTED (the chair's message of 08:51 UTC): work to 470,000 by my own estimate; the close above is lifted. K5, K6
 and unit L measured (nothing built), each sent to the chair:
 
-### UNIT K5, THE MEASURE (sent 09:05 UTC)
+### UNIT K5, THE MEASURE (sent before 09:01 UTC; the "09:05" the message gives was not read from the clock)
 | Part | Found |
 |---|---|
 | (1) section folds on this lane | the Economics twin (5 on the city's owner page, 4 players', 3 thorp) and the Resources twin (no sample page); sample pages: the seven F2 and F3 Economics pages, 27 folds, all on the ledger's page; no other page |
@@ -139,14 +139,14 @@ and unit L measured (nothing built), each sent to the chair:
 | (5) tests | `organicDevices.test.jsx` (the section fold's arm: its marker in the ledger's sheet and not in the kit's) reds and flips; 66 other kit tests green with the draft |
 | (6) a minting on this lane | 37 pages move bytes (each inlines the kit's sheet); pixels 74 of 74 identical at 1440 and 390 |
 
-### UNIT K6, THE MEASURE (sent 09:10 UTC)
+### UNIT K6, THE MEASURE (sent before 09:01 UTC; the message's "09:10" was not read from the clock)
 No sample page of this lane draws a verb with a hint. On a scratch page with a sample page's own sheets (an 107-character
 hint, shown by focus): at 1440 the panel runs past the right edge by 67 px with the verb at the right edge; at 390 by 75
 (middle) and 206 (right); at 320 by 13 (left), 110 (middle), 206 (right). The panel is placed by the sheet alone; the "?" by a
 measure (`pillTipPlace`). Proposed: the Verb places its shown hint through the same measure, horizontal part, by two custom
 properties the sheet reads with today's values as fallbacks; nothing moves where it fits.
 
-### UNIT L, THE MEASURE (sent 09:16 UTC)
+### UNIT L, THE MEASURE (sent before 09:01 UTC; the message's "09:16" was not read from the clock)
 The two twins draw a name as a link in one place each, the desk paragraph through `MentionText` (`EconomicsLedger.jsx:87`,
 `ResourcesLedger.jsx:59`), in EntityLink's own default (gold, bold, a half-gold underline; the app's focus ring); the kit's
 anchors already take the look's form; no sample page draws such a link. The houses' branch hands `lookLink.js ::
