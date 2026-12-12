@@ -2023,3 +2023,56 @@ THIS SEAT'S PLANTS, BY NAME (each run on its arm, red, the file restored, its sh
 key clause keeping a person's key of the record); R1 CLIENT KEY CLAUSE (the twin's the same); R2 SERVER CARRY (217 (12)
 without the clause that carries every name); R2 CLIENT CARRY (the twin's carry back to the earlier names alone); R3 IMPORT
 BASE (217 (14) reading the narrated copy raw); R12 (a) ROW OUT (the guard's row taken out).
+
+# SERVER-VEIL 20 (seat of the eighteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating 57a6a4817c108c78babe6cc9b8c3aa7d91a12b78, CONFIRMED by `git rev-parse HEAD` after a fast-forward with --ff-only from 5d7fe53dc2; opened 2026-12-12 13:43 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee; every particular goes to the chair by message only
+(rule 13). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## THE BASE (written 2026-12-12 13:55 UTC)
+At 57a6a4817, by name: the lane's 22 arm files with `gallerySeedLeak`, `logMask` and `printedFiguresOnPlayersPage`, 25 files,
+399 of 399 green. RED ALONE, each known: `foundryWorldModule` (1 of 12, the release line's); `pdfCureIncomeMixServed` (2 of
+5, the base's); `node scripts/check-observed-shape-readers.mjs` on exactly the RATCHET block's identities. `editCorpusRatchet`
+named, not run (the chair's ruling).
+
+## R13: CURED (the commit after 57a6a4817; written 2026-12-12)
+THE GUARANTEE (the chair's ruling): A NAME THE TOWN HIDES IS HIDDEN IN A REVEALED PERSON'S FIELDS AS IN EVERY OTHER TEXT OF
+THE SERVED COPY, ON EVERY ROAD, A SHARE'S FROZEN COPY INCLUDED; REVEAL DM'S EXCLUSION REACHES A WHOLE SHARE ALONE. The served
+copy only; nothing stored; a share that reveals no person, and a Reveal DM share, are read as before.
+BUILT: 217 (15) `_gallery_dm_full_unseen(jsonb)` (NEW): the DM projection of a copy with every string of it masked by the
+copy's hidden names as the sanitizer's root pass masks every other text, an id never text to mask, its minted ids read as
+(10) reads them; immutable, invoker's rights, reads no table, stores nothing, closed to every client role (the grants'
+register: NOBODY). `get_gallery_dossier` (its served record and a share's frozen copy) and `import_gallery_dossier` pass it as
+the per-member reveal's source only when the share is not Reveal DM and an entry carries a reveal (signature, grant, rights
+and search path unchanged). 204's per-member reveal is unchanged. Client twin: `publicSafe.js :: toPublicSafe`, the source
+of a revealed person masked when the share is not full and an entry reveals a person.
+THE CONDITIONS, by letter: (a) holds; (b) holds; (c) holds; (d) holds; (e) holds.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`, R13: 6 cases; the file 11 of 11 green):
+- every road: the gallery read, the import (a premium signed-in reader) and both pages carry no form of the hidden name;
+  the link and the map's member reveal nothing; the control (no person revealed) carries none. RED FIRST at 57a6a4817.
+- a share's frozen copy (the export's own writer, a person revealed), taken while the power was public and after the hide:
+  the overrides served, both pages and the link carry no form. RED FIRST at 57a6a4817.
+- (a) the whole source masked; a copy that hides nothing is the DM projection as before. RED FIRST at 57a6a4817 (no helper).
+- (b) the helper's class; the two readers' signature, grant and rights. RED FIRST at 57a6a4817 (no helper).
+- (c), (e) a Reveal DM share, beside a person revealed and the control, and every share that reveals no person, are read as
+  the per-member reveal reads them from the DM projection itself, on the gallery read and the import. Green at 57a6a4817
+  and here (an invariance).
+- THE TWIN: the client masks a revealed person as the chain does; Reveal DM and a town that hides nothing as written. RED
+  FIRST at 57a6a4817.
+PLANTS, each run on the arm file, red, the file restored: R13 SERVER HELPER (the source unmasked: 4 red); R13 SERVER BRANCH
+(the branch never taken: 3 red); R13 REVEAL DM (the branch taken under Reveal DM: (c) red); R13 DEFINER (the helper run with
+its definer's rights: (b) red); R13 CLIENT (the twin's names empty: 2 red). Restored: 217 sha256
+34a12d2f0081aafab8150ad438f4c2dee8c13dae2ec9b2fc1b811a82ecee037d, `publicSafe.js`
+3f1173e619928c7ed88fe8aec8e63083ab4caea11a24db25c9afc0519974571a, each equal before and after.
+THE COST (a scratch test, git-excluded, deleted; the names helper's and the mask's calls per read, under the hosted
+defaults; old at 57a6a4817 beside new): a record off the branch, the gallery read 4/13 and the import 3/7, EQUAL; on the
+branch, the names helper read once more per masked source (gallery 3 to 4, import 2 to 3 on a town that hides nothing; 4
+to 5 and 2 to 3 on one that hides a power; 7 to 9 with a frozen copy), the mask once per string of the source (21 to 32,
+7 to 18). `servedReadCost` green, its pins unmoved (the file not edited).
+TESTS WHOSE TEXT THIS SEAT EDITED: `tests/security/functionGrantClasses.js`, one row added after
+`"_gallery_unseen_powers(jsonb,jsonb)": 'NOBODY',`: AFTER `"_gallery_dm_full_unseen(jsonb)": 'NOBODY',`. The arm file gained
+R13's cases and one import (`toPublicSafe`); no existing case or title changed.
+GATES at the cure: the lane's 25 gate files and every test that reads the per-member reveal or the projection (a search:
+153 files, 2,524 of 2,527; the three reds `foundryWorldModule` 1 and `pdfCureIncomeMixServed` 2, the base's); the files
+that read 217 again after the last body (10 files, 168 of 168); the lane's 25 gate files on the final body, 405 of
+405; `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed files exit 0.

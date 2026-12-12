@@ -782,8 +782,15 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
       (settlement && typeof settlement === 'object' && !Array.isArray(settlement)) ? settlement : {}
     );
     const srcNpcs = Array.isArray(srcObj.npcs) ? srcObj.npcs : [];
+    // 217 (15; SERVER-VEIL 20, R13): A NAME THE TOWN HIDES IS HIDDEN IN A REVEALED PERSON'S FIELDS AS IN EVERY OTHER TEXT
+    // OF THE SERVED COPY; Reveal DM's exclusion reaches a whole share alone. Where the share is not full and an entry
+    // reveals a person, the source of a revealed person is masked by the record's hidden names, its minted ids read as
+    // 217 (10) reads them (217 :: _gallery_dm_full_unseen alike); every other share reads it as before.
+    const reveals = !full && Object.values(overrides).some((o) => o && typeof o === 'object' && o.revealDm === true);
+    const hiddenNames = reveals ? hiddenPowerNamesOf(srcObj) : [];
     /** @type {Record<string, unknown>[]} */
-    const fullSource = deepClone(srcNpcs);
+    const fullSource = /** @type {Record<string, unknown>[]} */ (hiddenNames.length
+      ? unseenCaptureIds(maskHiddenNames(deepClone(srcNpcs), hiddenNames), hiddenNames) : deepClone(srcNpcs));
     /** @type {Map<string, Record<string, unknown>>} */
     const fullByKey = new Map();
     for (const npc of fullSource) fullByKey.set(galleryMemberKey(npc), npc);

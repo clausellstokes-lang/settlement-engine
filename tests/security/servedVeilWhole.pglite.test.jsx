@@ -11,6 +11,9 @@
  *        the hide would be: no form of any hidden name of the stored town, its earlier names included, on any road.
  *   R3   NARRATED, with FORMER (i): a narrated copy taken while the power was public is served so on every road, the
  *        import (a premium signed-in reader) included.
+ *   R13  a name the town hides is hidden in a revealed person's fields as in every other text of the served copy, on every
+ *        road, a share's frozen copy included; Reveal DM's exclusion reaches a whole share alone, and serves what it
+ *        served; every share that reveals no person is read as before (SERVER-VEIL 20).
  *
  * The arms run the real writers (the export's own veil writer) through the LOCAL PGlite chain as anon, on the gallery
  * road and the party link's road, and through the production door (fetchPublicDossier, fetchPartyLinkDossier). THE
@@ -23,7 +26,7 @@ import { stablePart } from '../../src/domain/worldPulse/stablePart.js';
 import { slugifyEntity } from '../../src/domain/dossier/entityLinks.js';
 import { galleryPayloadFor, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { withFactionRenamed } from '../../src/components/settlements/helpers.js';
-import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
+import { galleryMemberKey, toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { unseenVeilAddresses } from '../../src/domain/display/unseenCaptureIds.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
@@ -210,5 +213,117 @@ describe('R3 NARRATED: a narrated copy taken while the power was public is serve
       const none = await serve(rec, writeShareVeil({}, []));
       expect(hitsOf(roadsOf(none), forms), `${label}: no narrated copy`).toEqual([]);
     }
+  }, 600_000);
+});
+
+/** A town that hides a power, one person of it revealed by the maker, whose own fields name the power. */
+const REVEALED = (hidden, p = POWER) => {
+  const t = hideOf(STORY(p), hidden ? p : '\u0000');
+  t.npcs = [
+    { id: 'npc_1', name: 'Mara Quell', role: 'Reeve', personality: 'wry', goal: `keep the ${p} close`, secret: `Mara answers to the ${p}.` },
+    { name: 'Tob Lark', role: 'Miller', personality: 'slow', goal: 'grind the flour', secret: `Tob owes the ${p} a debt.` },
+  ];
+  return t;
+};
+const REVEAL = (snapshot) => writeShareVeil({ npc_1: { revealDm: true } }, [], snapshot ? { mode: 'snapshot', at: AT, snapshot } : undefined);
+
+describe('R13: a name the town hides is hidden in a revealed person\'s fields as in every other text of the served copy, on every road', () => {
+  it('the gallery read, the import and both pages carry no form of the hidden name; the link and the map\'s member reveal nothing; the control carries none', async () => {
+    const forms = formsOf([POWER]);
+    const s = await serve(REVEALED(true), REVEAL());
+    const npc = (rec) => (rec?.npcs || []).find((n) => n.name === 'Mara Quell');
+    expect(npc(s.gallery.data)?.secret, 'the gallery read reveals the person').toBeTruthy();
+    expect(npc(s.imported?.data)?.secret, 'the import reveals the person').toBeTruthy();
+    const roads = [['the gallery read', s.gallery], ['the import', s.imported], ['the gallery page', s.pages[0]], ['the link page', s.pages[1]], ['the link', s.link], ['the member', s.member]];
+    expect(roads.filter(([, v]) => hitsOf(v, forms).length).map(([label]) => label), 'the roads that carry a form').toEqual([]);
+    for (const [label, rec] of [['link', s.link.dossier], ['member', s.member?.settlement]]) {
+      expect(JSON.stringify(rec || {}).includes('answers to'), `${label}: reveals nothing`).toBe(false);
+    }
+    const none = await serve(REVEALED(true), writeShareVeil({}, []));
+    expect(hitsOf(roadsOf(none), forms), 'the control: no person revealed').toEqual([]);
+  }, 600_000);
+
+  it('a share\'s frozen copy taken while the power was public: its revealed person is served masked on the gallery read and its page; the copy taken after the hide carries none', async () => {
+    const forms = formsOf([POWER]);
+    const mo = { npc_1: { revealDm: true } };
+    for (const [label, copyOf] of [['taken while public', REVEALED(false)], ['taken after the hide', REVEALED(true)]]) {
+      const snap = galleryPayloadFor(copyOf, { shareDm: false, memberOverrides: mo });
+      const s = await serve(REVEALED(true), REVEAL(snap));
+      expect(s.gallery.gallery_member_overrides?.$veil?.snapshot?.npcs?.[0]?.secret, `${label}: the copy reveals the person`).toBeTruthy();
+      const roads = [['the overrides', s.gallery.gallery_member_overrides], ['the gallery page', s.pages[0]], ['the link', s.link], ['the link page', s.pages[1]]];
+      expect(roads.filter(([, v]) => hitsOf(v, forms).length).map(([l]) => l), label).toEqual([]);
+    }
+  }, 600_000);
+
+  it('(a) the whole of what the per-member reveal reads is masked; a copy that hides nothing is the DM projection as before', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    const forms = formsOf([POWER]);
+    const rec = REVEALED(true);
+    rec.thesis = `${POWER} holds the salt road.`; rec.institutions[0].description = `Weighed by the ${POWER}.`;
+    const masked = await sql('select public._gallery_dm_full_unseen($1::jsonb) as r', [JSON.stringify(rec)]);
+    const notId = (v, path = [], out = []) => {
+      if (typeof v === 'string') { if (path[path.length - 1] !== 'id') out.push(v); } else if (Array.isArray(v)) v.forEach((x, i) => notId(x, [...path, String(i)], out));
+      else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) notId(x, [...path, k], out);
+      return out;
+    };
+    expect(notId(masked).filter((x) => forms.some((f) => x.toLowerCase().includes(f))), 'every string of the source').toEqual([]);
+    expect(Object.keys(masked).sort(), 'the same leaves as the DM projection').toEqual(Object.keys(await sql('select public._gallery_dm_full_json($1::jsonb) as r', [JSON.stringify(rec)])).sort());
+    for (const plain of [REVEALED(false), STORY(POWER)]) {
+      expect(await sql('select public._gallery_dm_full_unseen($1::jsonb) as r', [JSON.stringify(plain)]), 'hides nothing')
+        .toEqual(await sql('select public._gallery_dm_full_json($1::jsonb) as r', [JSON.stringify(plain)]));
+    }
+  }, 600_000);
+
+  it('(b) the helper is closed to every client role, runs with its caller\'s rights and is immutable; the two readers keep their signature, grant and rights', async () => {
+    const one = async (text, args) => (await served.q(text, args))[0];
+    const h = await one("select p.prosecdef, p.provolatile, pg_get_function_identity_arguments(p.oid) as args from pg_proc p where p.proname = '_gallery_dm_full_unseen'");
+    expect(h, 'the helper').toEqual({ prosecdef: false, provolatile: 'i', args: 'j jsonb' });
+    for (const role of ['public', 'anon', 'authenticated']) {
+      const r = role === 'public' ? 'anon' : role;
+      expect((await one(`select has_function_privilege('${r}', 'public._gallery_dm_full_unseen(jsonb)', 'execute') as x`)).x, role).toBe(false);
+    }
+    for (const [fn, grantee] of [['get_gallery_dossier', 'anon'], ['import_gallery_dossier', 'authenticated']]) {
+      const r = await one(`select p.prosecdef, pg_get_function_identity_arguments(p.oid) as args, has_function_privilege('${grantee}', p.oid, 'execute') as x from pg_proc p where p.proname = '${fn}'`);
+      expect(r, fn).toEqual({ prosecdef: true, args: 'dossier_slug text', x: true });
+    }
+  }, 600_000);
+
+  it('(c), (e): a Reveal DM share, and every share that reveals no person, is read as the per-member reveal reads it from the DM projection itself', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    const rec = REVEALED(true);
+    const asBuilt = (dm, ov, forImport) => sql(`select public._gallery_apply_member_overrides(
+        case when $3 then public._gallery_dm_full_json($1::jsonb) else public._gallery_sanitize_public_json($1::jsonb) end,
+        public._gallery_dm_full_json($1::jsonb), $2::jsonb, $3, true, $4) as r`, [JSON.stringify(rec), JSON.stringify(ov), dm, forImport]);
+    // (c) the whole-share switch, a person revealed beside it and the control (no person revealed)
+    for (const ov of [REVEAL(), writeShareVeil({}, [])]) {
+      const s = await serve(rec, ov);
+      await served.q('update public.settlements set gallery_share_dm = true where public_slug = $1', [s.slug]);
+      const g = await served.anon(async () => (await served.q('select data from public.get_gallery_dossier($1)', [s.slug]))[0].data);
+      expect(g, 'Reveal DM: the gallery read').toEqual(await asBuilt(true, ov, false));
+      await chain.exec('set role authenticated'); await chain.exec(`set test.uid = '${READER}'`);
+      let imp;
+      try { imp = (await served.q('select data from public.import_gallery_dossier($1)', [s.slug]))[0].data; } finally { await chain.exec('reset role'); await chain.exec("set test.uid = ''"); }
+      expect(imp, 'Reveal DM: the import').toEqual(await asBuilt(true, ov, true));
+    }
+    // (e) no person revealed: an entry that reveals nobody, and none
+    for (const ov of [writeShareVeil({ npc_1: { revealDm: false } }, []), writeShareVeil({}, []), {}]) {
+      const s = await serve(rec, ov);
+      expect(s.gallery.data, 'no person revealed: the gallery read').toEqual(await asBuilt(false, ov, false));
+      expect(s.imported.data, 'no person revealed: the import').toEqual(await asBuilt(false, ov, true));
+    }
+  }, 600_000);
+
+  it('the twin: the client\'s projection masks a revealed person as the chain does, and reads every other share as before', async () => {
+    const forms = formsOf([POWER]);
+    const rec = REVEALED(true);
+    const mo = { npc_1: { revealDm: true } };
+    const s = await serve(rec, mo);
+    const client = toPublicSafe(clone(rec), { memberOverrides: mo });
+    const chainNpc = s.gallery.data.npcs.find((n) => n.id === 'npc_1');
+    const clientNpc = client.npcs.find((n) => n.id === 'npc_1');
+    expect(hitsOf(clientNpc, forms), 'the client').toEqual([]);
+    expect({ goal: clientNpc.goal, secret: clientNpc.secret }, 'chain against client').toEqual({ goal: chainNpc.goal, secret: chainNpc.secret });
+    expect(toPublicSafe(clone(rec), { full: true, memberOverrides: mo }).npcs[0].secret, 'Reveal DM: the whole share as written').toBe(rec.npcs[0].secret);
+    expect(toPublicSafe(clone(REVEALED(false)), { memberOverrides: mo }).npcs[0].secret, 'a town that hides nothing').toBe(REVEALED(false).npcs[0].secret);
   }, 600_000);
 });

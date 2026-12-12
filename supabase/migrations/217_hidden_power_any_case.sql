@@ -148,6 +148,14 @@
 --       public._gallery_dm_full_json(jsonb): 129's body but for a power row's `formerNames`, which leaves it (its grant
 --       stands). Client twin: publicSafe.js :: hiddenPowerNamesOf, publicVeilPass and toPublicSafe's full mode;
 --       unseenCaptureIds.js :: unseenPowers.
+--   (15) (SERVER-VEIL 20, R13) public._gallery_dm_full_unseen(jsonb): the DM projection of a copy (13) with every string
+--       of it masked by the copy's hidden names as every other text of the served copy is, and its minted ids read as (10)
+--       reads them. NEW, closed to every client role, invoker's rights, reads no table, stores nothing. A NAME THE TOWN
+--       HIDES IS HIDDEN IN A REVEALED PERSON'S FIELDS AS IN EVERY OTHER TEXT OF THE SERVED COPY, ON EVERY ROAD; REVEAL DM'S
+--       EXCLUSION REACHES A WHOLE SHARE ALONE. get_gallery_dossier (its served record and a share's frozen copy) and
+--       import_gallery_dossier pass it as the per-member reveal's source only when the share is not Reveal DM and an
+--       entry carries a reveal; every other record is read as before. 204's per-member reveal is unchanged. Client twin:
+--       publicSafe.js :: toPublicSafe (the source of a revealed person, masked).
 -- NOTHING ELSE: no table, column, policy, row or stored data, no grant but (8) and no revoke but those named; every reader of the sanitizer, of the log's
 --   projection and of the tile rows stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
@@ -171,6 +179,8 @@
 --   exists public._gallery_unseen_powers(jsonb, jsonb).
 --   (13): re-apply 129's body of _gallery_dm_full_json verbatim, and this file's (3), (6) and (12) bodies without their
 --   lines marked (13).
+--   (15): re-apply this file's (11) and (14) bodies without their lines marked (15), then drop function if exists
+--   public._gallery_dm_full_unseen(jsonb).
 --   Nothing is destroyed on reversal: no function holds state and no row was written.
 --   (8) and (9): none (a revoke stands; no client calls them), and do NOT revoke (8)'s grant on reversal: on a hosted project the same grant stood before this file by the
 --   default privileges, and a revoke would refuse every owner's save of a map.
@@ -195,6 +205,8 @@
 --   tests/security/servedFormerNames.pglite.test.jsx ((13), SERVER-VEIL 18: a power renamed by the maker's own writers,
 --   then hidden; every road, held copies, Reveal DM and the production door; the record that carries no earlier name;
 --   the stored row; the writers; the twin).
+--   tests/security/servedVeilWhole.pglite.test.jsx (SERVER-VEIL 19 and 20: R1, R2 FROZEN, R3 NARRATED, R13, each on every
+--   road and the production door beside its control).
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ── (1), (2): the fold and the one text mask ──────────────────────────────────
@@ -1638,6 +1650,22 @@ as $$
   end;
 $$;
 
+-- ── (15) the DM projection of a copy, masked (SERVER-VEIL 20, R13) ────────────────────────────────────────────────
+-- The source of a revealed person on a share that is not Reveal DM: the whole of what the per-member reveal (204) reads,
+-- every string masked by the copy's hidden names (3) as the sanitizer's root pass masks every other text, an id never
+-- text to mask, then its minted ids read as (10) reads them. A copy that hides nothing is (13)'s answer.
+create or replace function public._gallery_dm_full_unseen(j jsonb)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select public._gallery_unseen_capture_ids(public._gallery_mask_strings(public._gallery_dm_full_json(j), n.names), n.names)
+    from (select public._gallery_hidden_power_names(j) as names offset 0) as n; -- a fence: the names read once
+$$;
+
+revoke execute on function public._gallery_dm_full_unseen(jsonb) from public, anon, authenticated;
+
 -- ── (11) the two readers that serve the maker's hides: each one line of its body (10) ──────────────────────────────
 
 -- get_gallery_dossier: 216's body but for the overrides column
@@ -1720,21 +1748,36 @@ as $$
                 else public._gallery_unseen_powers(s.ai_data -> 'aiSettlement', s.data) end
       else s.data
     end as j
+    -- 217 (15): the share is not Reveal DM and an entry of the maker's carries a reveal
+    , (s.gallery_share_dm is not true and jsonb_typeof(s.gallery_member_overrides) = 'object'
+       and exists (select 1 from jsonb_each(s.gallery_member_overrides) as e(k, v)
+                    where jsonb_typeof(e.v) = 'object' and e.v -> 'revealDm' is not null
+                      and e.v -> 'revealDm' <> 'false'::jsonb)) as reveals
   ) base
   -- 217 (11): the served record and the served overrides, each read once (the record as 216 serves it)
   cross join lateral (
     select public._gallery_apply_member_overrides(
              case when s.gallery_share_dm then public._gallery_dm_full_json(base.j) else public._gallery_sanitize_public_json(base.j) end,
-             public._gallery_dm_full_json(base.j),
+             -- 217 (15): a revealed person's source masked (not under Reveal DM, and only where an entry carries a reveal)
+             case when base.reveals then public._gallery_dm_full_unseen(base.j) else public._gallery_dm_full_json(base.j) end,
              s.gallery_member_overrides, s.gallery_share_dm, s.gallery_importable, false
            ) as data,
            -- 217 (12): a share's frozen copy is read with the town's hidden powers marked (not under Reveal DM)
-           public._gallery_public_member_overrides(
+           case when base.reveals and jsonb_typeof(s.gallery_member_overrides #> '{$veil,snapshot}') = 'object'
+                -- 217 (15): 204's public read of the frozen copy, its revealed person's source masked
+                then (select jsonb_set(m.o, '{$veil,snapshot}', public._gallery_apply_member_overrides(
+                               public._gallery_sanitize_public_json(m.o #> '{$veil,snapshot}'),
+                               public._gallery_dm_full_unseen(m.o #> '{$veil,snapshot}'),
+                               m.o, false, false, false))
+                        from (select jsonb_set(s.gallery_member_overrides, '{$veil,snapshot}',
+                                       public._gallery_unseen_powers(s.gallery_member_overrides #> '{$veil,snapshot}', base.j)) as o
+                               offset 0) as m) -- a fence: the marked copy read once
+                else public._gallery_public_member_overrides(
              case when s.gallery_share_dm is not true and jsonb_typeof(s.gallery_member_overrides #> '{$veil,snapshot}') = 'object'
                   then jsonb_set(s.gallery_member_overrides, '{$veil,snapshot}',
                          public._gallery_unseen_powers(s.gallery_member_overrides #> '{$veil,snapshot}', base.j))
                   else s.gallery_member_overrides end,
-             s.gallery_share_dm) as ov
+             s.gallery_share_dm) end as ov
     -- 217 (L, SERVER-VEIL 16): a fence, so the served record is computed once per read though two columns read it
     offset 0
   ) srv
@@ -1805,7 +1848,8 @@ as $$
     s.tier,
     public._gallery_apply_member_overrides(
       case when s.gallery_share_dm then public._gallery_dm_full_json(base.j) else public._gallery_sanitize_public_json(base.j) end,
-      public._gallery_dm_full_json(base.j),
+      -- 217 (15): a revealed person's source masked (not under Reveal DM, and only where an entry carries a reveal)
+      case when base.reveals then public._gallery_dm_full_unseen(base.j) else public._gallery_dm_full_json(base.j) end,
       s.gallery_member_overrides, s.gallery_share_dm, s.gallery_importable, true
     ) as data
   from public.settlements s
@@ -1819,6 +1863,11 @@ as $$
                 else public._gallery_unseen_powers(s.ai_data -> 'aiSettlement', s.data) end
       else s.data
     end as j
+    -- 217 (15): the share is not Reveal DM and an entry of the maker's carries a reveal
+    , (s.gallery_share_dm is not true and jsonb_typeof(s.gallery_member_overrides) = 'object'
+       and exists (select 1 from jsonb_each(s.gallery_member_overrides) as e(k, v)
+                    where jsonb_typeof(e.v) = 'object' and e.v -> 'revealDm' is not null
+                      and e.v -> 'revealDm' <> 'false'::jsonb)) as reveals
   ) base
   where s.public_slug = dossier_slug
     and s.is_public = true
