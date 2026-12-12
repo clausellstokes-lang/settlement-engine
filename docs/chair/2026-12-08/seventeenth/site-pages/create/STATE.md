@@ -2887,3 +2887,61 @@ WALKS (each end read through a file): `CREATE_ADVANCED_REQUESTS=1` on `sectionSe
 exit 0; on `createAdvancedCensus.test.jsx`: 4 passed, exit 0 (to about 02:50 UTC), the expectation as signed: NO REQUEST
 MOVED. GATES: the 57 files of the list, 56 green; `proseNumerics` red, identical to the base's. eslint clean on the five
 files. Browser cases: echo 3 of 3, held 4 of 4.
+
+### (i) THE ECHO'S MEASURE AT THE CLOSE (the lane's tool `tools/echoMeasure.mjs`, the reader's method, as R took it)
+The browser's own trace, each key sent by the input protocol without waiting on the page, from the keydown's dispatch to
+the end of the first Paint after the key's input event; a production build of each tree (`proofPages.mjs build`), 1440 by
+900, the page drawn afresh each run, one warm-up and ten runs a case; ms, the median with the worst run in brackets; every
+run's key echoed and typed. Taken 2026-12-12 02:58 to 03:09 UTC, the three trees one after another on this machine.
+| case | f9894f8f90 (before Q, R, S) | 201b7c4f9 (R's tip) | 498212600 (this seat's tip) |
+|---|---|---|---|
+| K1 "a" from rest | 65.5 (72.3) | 69.3 (77.5) | 71.6 (85.7) |
+| K2 "a" | 67.5 (69.6) | 69.6 (73.0) | 71.4 (81.0) |
+| K2 "b", 80 ms after "a" | 32.7 (38.3) | 35.6 (40.6) | 36.8 (42.5) |
+| K3 the two folds opened by hand, then "a" | 24.9 (27.2) | 26.4 (28.8) | 26.3 (30.8) |
+| K4 every group of the three folds opened by hand, then "a" | 47.9 (51.1) | 54.6 (61.3) | 64.4 (68.8) |
+READ: EVERY MEDIAN, AND EVERY RUN, IS UNDER THE LINE E-16 point 3 set (100 ms), at all three trees: NO STOP. This machine
+ran slower tonight than R's (f9894f8f90's K1 was 52.5 there, 65.5 here), so only the columns of this table compare. What
+this seat's cures cost the echo beside R's tip: about 2 ms on K1 and K2 (the region's timer and the lists' deferred
+read), nothing on K3, and about 10 ms on K4: cure (d) keeps every group opened by hand open in the key's own frame, so
+K4's first paint now draws them where it drew them shut before; that is the cure, and it stays under the line.
+
+### THE CLOSE OF S
+Built and pushed, each armed red first with its plants red and its files restored equal, both request walks green, the
+named gates green but the base's own `proseNumerics` (identical, md5 78df3013): cure (b) (581b1f68d) and its picture alone
+(89b15ad54); cure (m) (e9cd8d686), its census re-made by its own tool and SIGNED BY THE CHAIR (its message of 02:31 UTC);
+cure (d) (498212600); the echo's measure (i) (this commit). Each push's end read through a file and the remote tip read by
+name equal to the local. Not started, by the context line the chair moved to 250,000 (its messages of 02:27 and 02:31
+UTC): (e), (h). FOR THE OWNER'S SIGNING: the census of (m), above, signed by the chair; nothing else (no golden, snapshot,
+stored picture, stored figure, pin or ceiling moved; the held case's rest pin unmoved; nothing stored).
+FOR THE JOINER: new lane tool `tools/shootTradeLists.mjs`; no shared file touched (`Disclosure.jsx`, `Button.jsx`).
+
+### RESUME PLAN (for a successor, from this section alone, with START-SITE-PAGE-CREATE-S.txt and the files it binds)
+0. `npm ci`. Scratch worktrees OUTSIDE the repository with `node_modules` linked; never `git stash`. Browser cases through a
+   scratch config of the tree's own (chromium only, `/opt/pw-browsers/chromium`, workers 1, traces off, a webServer `cwd`
+   of the tree). Gates through `sh scripts/gate-tail.sh`, by name, each to its own file: every test that reads the three
+   panels, the strip, the section, the wizard, Create's stylesheet or the census helper (a search) and the lane's named
+   list, 57 files at this close. Production builds: `proofPages.mjs build --tree <worktree> --work <dir>`. A container
+   restart stops background runs: read each run's summary file and run again what had not ended.
+1. BUILT AND TO KEEP HOLDING: (a), (c) (Q); (k), (f), (j), (g), (l), the held field's edges (R); (b), (m), (d) (this seat).
+   Every head that opens a list carries aria-expanded, so the census walks into every category and both Trade lists
+   (1415, 1416 acts, signed); point (6) matches every card to its census row by name and proves each unheld act a head
+   that says it is open. The polite region lives in `ConstraintFolds`, drawn only while a text stands (drawn at rest it
+   moves the held case's rest pin). Trade's lists hold a hand state under a text like Services' houses; under a text a
+   group that stood open and holds a match reads open from the key's own frame (cure (d)).
+2. NEXT, IN THE START FILE'S ORDER: (e), then (h), then (i) again at that seat's close.
+   (e) WHAT MATCHES IS IN THE WINDOW: after a key's paint, one read of the window (a layout effect in `ConstraintFolds` on
+   the settled text, or a frame after it): if a fold holds a match and no matching row stands in the window, scroll so the
+   head of the first fold with a match stands just under the held field (`.cr-search`'s bottom; the folds' rows already
+   carry `scroll-margin-top` under the held field, createForms.css line 120); never while a matching row is in view, never
+   twice a key. Its arm a browser case from three depths of Available Services' open list; its picture two frames of one
+   case, before and after. Mind K1 to K4: the read must not land in the key's own frame.
+   (h) "NOTHING IS STORED" PROVEN AS THE SUITE RUNS: the two storage arms of `sectionSearch.test.jsx` ("commit 2b, points
+   (5) and (6)" and "commit 4, points (10) and (12)") compare keys' names only; make each read names AND values of both
+   storages from a start it sets itself (clear and seed both in the arm), the reader's plant (the typed text written to
+   storage on every key) red in the file's own run and alone; each edited test's text old beside new in the reader's table.
+3. The panels' insides (Institutions on the sheet, (e3)) and section (f): SITE-PAGE CREATE P's resume plan points 2 and
+   3, untouched.
+
+SITE-PAGE CREATE S BUILT <this commit> (cures (b) with its picture, (m) with its census signed, (d), and (i) the echo's
+measure; (e) and (h) not started)
