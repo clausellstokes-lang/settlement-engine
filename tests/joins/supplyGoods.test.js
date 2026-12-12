@@ -164,6 +164,16 @@ describe('supplyGoods (d): twins are one entry, two goods are never one', () => 
   });
 });
 
+describe('supplyGoods: the chair\'s changes of G1 (its ruling of 05:45 UTC on 2026-12-12)', () => {
+  test('"Capital" is finance, never coin: "Capital + trade access" is finance and access to trade', () => {
+    expect(supplyGoodsOfName('Capital + trade access')).toEqual(['finance', 'trade_access']);
+  });
+  test('"Replacement arms and basic equipment" answers to arms, and no separate good of military equipment stands', () => {
+    expect(supplyGoodsOfName('Replacement arms and basic equipment')).toEqual(['arms']);
+    expect(SUPPLY_GOODS.military_equipment).toBeUndefined();
+  });
+});
+
 describe('supplyGoods (e): a class of goods is one entry', () => {
   test.each(['Luxury materials', 'Replacement arms and basic equipment', 'Luxury goods', 'Raw materials', 'Building materials', 'Foraged goods', 'Contraband goods', 'Manufactured goods', 'Trade goods'])('%s is one entry', (n) => {
     expect(supplyGoodsOfName(n)).toHaveLength(1);

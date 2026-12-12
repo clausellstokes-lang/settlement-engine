@@ -10,6 +10,10 @@
  * THE KIND is said of what the good is, not of what one town does with it. Trade can be a source of a raw, a worked or a
  * finished good, and never of a service or a condition (CARRIED_KINDS).
  *
+ * A FAULT OF TODAY'S TABLES, OWED TO THE ENGINE STEP (the chair's ruling of 05:45 UTC on 2026-12-12, its point 2 (d)): "Leather goods" means the tanner's leather in
+ * four lines and the grounds' trade goods, and the finished goods of leather in one (the leather goods line's outputs).
+ * It resolves to leather here; the recipe of the house concerned writes what it truly makes.
+ *
  * READ BY NOTHING under src but src/data/supplyRecipes.js, and by their tests and the supply program's tools:
  * tests/joins/supplyGoods.test.js walks today's tables and reds on a name this table does not resolve.
  * src/domain/region/goodsCatalog.js is a different table (27 classes for regional trade) and is not this identity.
@@ -131,7 +135,7 @@ export const SUPPLY_GOODS = Object.freeze({
   // ── FINISHED: made to be used
   alchemical_products: good('Alchemical products', 'finished', ['Alchemical products']),
   ale: good('Ale', 'finished', ['Ale (barrel)', 'Ale (wholesale)']),
-  arms: good('Arms', 'finished', ['weapons', 'armor', 'Weapons and armour', 'Quality weapons and armour']),
+  arms: good('Arms', 'finished', ['weapons', 'armor', 'Weapons and armour', 'Quality weapons and armour', 'Replacement arms and basic equipment']),
   arrows: good('Arrows', 'finished', ['Arrows (sheaf)']),
   assay_certificates: good('Assay certificates', 'finished', ['Assay certificates']),
   barrels: good('Barrels', 'finished', ['barrels', 'Barrels and containers']),
@@ -185,7 +189,6 @@ export const SUPPLY_GOODS = Object.freeze({
   mead: good('Mead', 'finished', ['Mead']),
   medicines: good('Medicines', 'finished', ['medicines']),
   metal_goods: good('Metal goods', 'finished', ['Metal goods', 'metalwork', 'Basic metalwork']),
-  military_equipment: good('Military equipment', 'finished', ['Replacement arms and basic equipment']),
   mirrors: good('Mirrors', 'finished', ['mirrors']),
   nails: good('Nails', 'finished', ['nails']),
   optical_glass: good('Optical glass', 'finished', ['Optical glass']),
@@ -267,7 +270,7 @@ export const SUPPLY_COMPOUND_NAMES = Object.freeze({
   'Camels and pack animals (local camel herds depleted)': Object.freeze(['camels', 'pack_animals']),
   'Candles and soap': Object.freeze(['candles', 'soap']),
   'Candles and wax': Object.freeze(['candles', 'beeswax']),
-  'Capital + trade access': Object.freeze(['coins', 'trade_access']),
+  'Capital + trade access': Object.freeze(['finance', 'trade_access']),
   'Charcoal and fuel': Object.freeze(['charcoal', 'fuel']),
   'Clay and raw materials': Object.freeze(['clay', 'raw_materials']),
   'Coal and fuel (local seams exhausted)': Object.freeze(['coal', 'fuel']),
