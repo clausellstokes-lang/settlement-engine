@@ -107,9 +107,20 @@ the mine, salt works and quarry win their grounds; the apothecary makes remedies
 
 ## RESUME PLAN (SUPPLY 2; a successor starts here alone)
 
-1. Batch 1 PROPOSED at this push; on the ruling, ONE COMMIT red first as the start file words it (the rows ruled, the
-   owed list shorter by exactly those ids, the grounds' gives, the four fields, `SUPPLY_PLACE_GIVES`, the seven cases as
-   hand-built arms; a plant for each arm). The rows to build from: `tools/g2b-batch1-rows.mjs` with the ruling's changes.
+1. Batch 1 PROPOSED (`503651789374143ff416c06b4ed0026250582a0e`), sent to the chair at about 06:40 UTC. ON THE
+   RULING (find it in `CHAIR-HANDOFF-EIGHTEENTH.md` on the record, an entry after E-93 naming SUPPLY 2): first edit
+   `tools/g2b-batch1-rows.mjs` (and any batch 2 row a share points to) by the ruling's changes and run
+   `tools/g2b-batch1.mjs data/G2b-batch1-ids.txt` until clean; then ONE COMMIT, red first, as the start file words it:
+   (a) in `src/data/supplyRecipes.js`: `recipe()` and the typedef take `wins` (ground keys) and `tradeHouse` (true);
+   paste the output of `node tools/g2b-emit.mjs data/G2b-batch1-ids.txt "<ruling entry>"` (consts, then entries into
+   `SUPPLY_RECIPES`); drop exactly those 89 ids from `SUPPLY_RECIPES_OWED`; each ground's `gives` from
+   `GROUNDS` of the rows file; `SUPPLY_PLACE_GIVES` from `PLACE_GIVES`; (b) in `src/data/supplyGoods.js`: `class: true`
+   on the 13 goods of `CLASSES`, `overRoad: true` on the 6 services of `SERVICES`; (c) in the two tests, read whole
+   first: the entry's allowed keys grow by `wins`, `tradeHouse`; arms: no recipe or ground names a class; `wins` names
+   grounds and counts as a need; a house of trade makes a service only; `overRoad` only on services; the owed list
+   exactly the rest; THE SEVEN CASES as hand-built arms on the two tables alone (SUPPLY 1's RESUME PLAN step 3 names
+   them; the look city's answers are in this file under batch 1); a plant for each arm, each file restored, sha256 equal.
+   Tests by name through `sh scripts/gate-tail.sh`; the base reds held at "no more"; the sha to the chair at once.
 2. Batch 2 PROPOSED in three files (above); on each ruling, ONE COMMIT of the same form, the last emptying the owed
    list. `node tools/g2b-facts.mjs <ids> <out>` lists, for each id, its catalogue rows and every table row naming it.
 3. OWED last, only if the line holds it: the pick of `2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a` and its arm (E-89
