@@ -8800,3 +8800,97 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 4. ENGINE STEP 1: no message since its base; its lane is not yet on the remote. The corrected time (16:11 UTC,
     E-118 point 4) goes in the chair's next message to it.
   - 5. THE COUNT IS FOUR: SUPPLY 5, SERVER-VEIL 20, LOOK PEOPLE 3, ENGINE STEP 1. The queue as E-119 point 4 gives it.
+- **E-121 PEOPLE IN THE LOOK BUILT AND SIGNED; LOOK LEDGER 8 SEATED IN ITS PLACE; LISTS G AND W RULED ROW BY ROW; THE
+  ENGINE STEP'S LINE RULED; TWO TIMES OF THE CHAIR'S CORRECTED (written 16:49 UTC on 2026-12-12).**
+  - 1. PUSH 117 LANDED at 16:41:10 UTC: the record's remote equal to its head at
+    `fee4467e6e8864a77581d6976f3bd75e9a1fa4b8` (E-120). The hook exited 0.
+  - 2. LOOK PEOPLE 3 CLOSED: `LOOK PEOPLE 3 BUILT 0bbf67c88ebb2654171f39cc574e5284ed7a7e04` (queued 16:40:11 UTC). It
+    holds the chair's message of 16:26 UTC.
+    - (a) THE CURE AS ONE UNIT: an arm red first, which reads the rule's content as CSS reads it (`06ca2448d3`); the
+      one line of the people's own sheet, the point now followed by a space that stands (`c038378cfe`), with the plant
+      of the old line red and the file's digest equal after; the four People pages minted again, alone (`db9e48c174`);
+      STATE at the close with its resume plan: K7 picked when it is built, the pictures in the app, and a reader the
+      chair seats (`0bbf67c88e`).
+    - (b) THE CHAIR'S OWN READ: the sheet's diff is one line, and each page's diff is that one line of the inlined
+      sheet, 4 of 4. In a real browser at 1440 with the site's typefaces, each page old beside new: the heights equal;
+      the generated point reads a space, the point and a space; every moved pixel lies on a person's lead line that
+      carries a point, 63 of 63 on the owner's city, 59 of 59 on the players' city, 1 and 1 on the thorps; no moved
+      row outside such a line. Equal to the seat's table. The arm's reader of escapes is right on the three cases it
+      holds.
+    - (c) SIGNED by the eighteenth chair on the owner's deferral (E-49 point 1 (c)): the four People pages minted
+      again at `db9e48c174`. The change was ruled (E-120 point 2 (c)), the figures were old beside new by the seat's
+      tool, and the diff was read by the chair. ACCEPTED: the seat's close.
+    - (d) THE PICTURE, OLD BESIDE NEW AT THE POINT, SENT TO THE OWNER at 16:48 UTC, with no question.
+    - (e) Read idle with nothing unpushed; its count by the harness 337,035, where it estimated 225,000.
+  - 3. LOOK LEDGER 8 SEATED at 16:43 UTC, `session_01FE9mEwC6cdSJnKd74AaAhN`, in the place LOOK PEOPLE 3 freed (E-116
+    point 11), on the look's own lane at the expected tip `f42c3cc7f5`, read by name at 16:41 UTC; LOOK LEDGER 7 read
+    idle with nothing unpushed. Its start file `prompts/START-LOOK-LEDGER-8.txt` (written 11:50 UTC) on the record at
+    `fee4467e6e`. THREE THINGS NEWER in its seating message: (1) the turn rule of E-116 point 4 (b) wins over its
+    start file's; (2) the people's lane now inlines the kit's sheet too (its People rows carry a verb in the lead
+    line), so K7's measures (a) and (d) and its pixel proof cover that lane's pages, read by name and never changed,
+    and K7's sha goes to the chair at once, since both the houses' lane and the people's lane wait on it; (3) who runs
+    beside it.
+  - 4. SUPPLY 5 PROPOSED LISTS G AND W, NOTHING BUILT, at `bc915971d5` (queued 16:39:40 UTC): 39 rows, each READ or
+    JUDGED, machine-made, with the corpus counts. RULED ROW BY ROW (sent 16:48 UTC): 38 ruled and 1 held; of the 38, 8
+    amended.
+    - (a) G: DAIRY IS NOT STRUCK FROM THE THREE GROUNDS BUT RE-KINDED RAW, the herds' milk as the grounds give it, the
+      dairy farmer keeping its recipe. The dairy farmer stands only in hamlets and villages, and its ceiling says
+      towns buy milk, butter and cheese at market, which is the countryside the grounds stand for; struck, every thorp
+      and every town with pasture would have no milk. BEESWAX struck from the foraging areas (the beekeeper makes it;
+      a town's chandler brings wax in, the catalogue's own sentence); REAGENTS struck from the magical node; REFINED
+      PRECIOUS METALS struck from their ground, which gives precious ore. RARE TEXTS re-kinded raw, a find, like the
+      recovered artefacts beside it, taken by the sage's quarter and the great library. HEALING WATERS AND HUNTING
+      TROPHIES NOT RE-KINDED: raw, nothing takes them, so they would be sold from every hot spring and hunting ground
+      and would open a breach of the world's law; they stay finished, given as found goods, kept by H1 and sold where
+      the record lists them, and G's law reads these two by name. THE GEM DEPOSITS AND THE PRECIOUS-METAL GROUND ARE
+      WON BY THE MINE AND THE OPEN-CAST MINE (the seat's lean; a deposit gives only through its house, E-105 point 4
+      (c) (ii)); with no mine the deposit lies unworked, counted by tier. FEATHERS: marshlands give them too.
+    - (b) W: THE STABLE MASTER MAKES DRAFT HORSES. CANVAS AND LINEN ARE MADE BY THE WEAVERS, AND GLASS BY THE
+      GLASSMAKERS AND THE GLASSBLOWER, TO ORDER (unit K2's form), not as plain makes: as plain makes every such house
+      with no taker here would sell them, and a wool town would sell linen. A GOOD OF THE FAR ROAD: dyes, fine cloth,
+      incense, paper, pack animals and `enslaved_people`. STRUCK, each moving nothing by the run: the six later
+      members never reached; four uses of the townsfolk's alsoEat row and one of their drink row that never fire.
+      STRUCK: palm products from the date palms; pig iron from the smelter (its sentence: raw ore to refined metal).
+      The grove's ritual components and sacred wood are used by the druid circle and the elder grove council, and
+      sacred wood by the woodcarver; the run names the towns where either is still sold.
+    - (c) HELD, COUNTED FIRST: ANIMAL FEED. Given by the four grounds, it would be sold wherever no stable takes it.
+      Two forms are counted by tier, (i) the four grounds and (ii) arable fodder only (grain fields and the fertile
+      floodplain), each with the towns where it becomes made, where it becomes a sale with no taker, and the medians
+      of that pool beside today's sold medians. The chair rules after the count; it is then built alone.
+    - (d) THE MARK OF THE FAR ROAD, RULED: `farRoad: true` in the goods' table, a closed set of the six; always
+      brought in where taken and the road is open, never made here (an arm holds it), the world's law reading it as
+      closed. This amends the letter of E-104 point 4 (f) as E-107 point 2 (f) foresaw. NOT ORDERED: the smelter
+      refining precious ore.
+    - (e) THE ORDER: G in one tables commit and W in another, each red first with the run again; then the counts of
+      animal feed and of the food bar (E-120 point 3 (c)) in one message; then list P proposed.
+  - 5. ENGINE STEP 1, UNIT 1 PUSHED `1b8320f986813357ad8ef6e6ffad61f7c0a69a16` (queued 16:41:16 UTC), on its lane
+    `lane/engine-step-2026-12-12`, now on the remote.
+    - (a) THE SEAT'S FINDS: the maker's own roads read in birth order, eleven test files holding them, and a custom
+      house reads as unresolved with no recipe; the 31 houses written by the cascade pass; UNDER A SIEGE A HOUSE'S
+      STATE READS THE SERVICES, so the account's input asked before the step's services equals the stored record's in
+      708 of 720 and after them in 720 of 720; the adapter at the seam red first then green, its plants red; four
+      towns pinned (the look's city and the first calm thorp, village and town with the road open). The proof by
+      field: no town and no field moved over the 720. A red at the base not in the named set, `writerReach.walker` 1
+      of 52, is the same at the base and is not cured on this lane.
+    - (b) THE CHAIR'S OWN READ: the adapter at the seam is a pure module that nothing in the product calls; its test
+      holds the input equal to the stored record's birth by birth, and a birth the same bytes with or without it
+      asked. ACCEPTED.
+    - (c) THE LINE, RULED AS PROPOSED (sent 16:48 UTC): the one writer of the two trade lists stands in the reconcile
+      pass right after the native services, before the maker's authored goods, which keep their final say below it;
+      the custom services and the reviewed chains as they stand. The demand imports and the canonicalising part of the
+      lists' finishing retire at unit 3. Made again from the written lists before the authored goods: the income rows
+      and their sentences, the prosperity pair, the situation line, the complexity, the stores and the neighbour's
+      links. THE SERVICES ARE NOT MADE AGAIN; the loop the seat found (services, prosperity, income rows, exports,
+      siege stops) is counted at unit 4, the towns where it bites named, before any ruling. Told: merge the account's
+      lane at its tip at each unit's start, since X and the lists G and W move under it.
+  - 6. TIMES OF THE CHAIR'S, CORRECTED. The time of the X ruling, given as "about 16:16 UTC" in the message of 16:12
+    UTC, corrected in the chair's message of 16:48 UTC to 16:11 UTC (E-118 point 4). TWO MESSAGE HEADS OF THE CHAIR'S
+    WERE NOT READ FROM THE CLOCK: the correction to SUPPLY 5 was headed "16:50 UTC" and the line to ENGINE STEP 1
+    "16:53 UTC"; both were sent at 16:48 UTC (the transcript), and each seat was told so at 16:48 UTC. THE FIRST LINE
+    OF THE RULINGS ON G AND W gave a wrong count ("35 ruled, 3 amended, 1 held"); the right count (38 ruled, 1 held, 8
+    of the 38 amended) was sent at 16:48 UTC. From now every head of the chair's is read from the clock immediately
+    before the message is sent.
+  - 7. THE COUNT IS FOUR: SUPPLY 5, SERVER-VEIL 20, ENGINE STEP 1, LOOK LEDGER 8. THE QUEUE as E-116 point 11 gives it
+    after LOOK LEDGER 8: SERVER-VEIL CHECK 3 after the veil's last builder; a reader of the Create lane; the houses'
+    next seat (its start file once K7 is built); T-68's table; a security reader; then the measure of the powers'
+    names and the writing pass (E-119 point 3 (c)).
