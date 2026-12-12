@@ -518,7 +518,7 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
     expect(verb(live, TOGGLE_WORDS[0]).disabled).toBe(true);
     cleanup();
   }, 600000);
-  test('THE PENCIL IS NOT DRAWN IN THE BAR (E-81 point 4 (i)): at rest, under the pointer and under the keyboard\'s focus, by the computed style; its box takes no room in the name\'s line; the name still says it can be edited', async () => {
+  test('THE PENCIL IS NOT DRAWN IN THE BAR (E-81 point 4 (i)): at rest, under the pointer and under the keyboard\'s focus, by the computed style; its box takes no room in the name\'s line; the name still says it can be edited, and keeps the browser\'s ring', async () => {
     // the name's box the column's width (the owner's page at rest) and its content's width (a narrated town's name line)
     for (const [kind, o] of [['at rest, saved', {}], ['narrated', { narr: { ...NARR, showing: false } }]]) {
       for (const state of Object.keys(STATE_MARK)) {
@@ -534,6 +534,12 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
         // underline (its colour is the primitive's, not the look's: named for the owner)
         expect([trigger.style.cursor, trigger.getAttribute('aria-label')], `${kind}, ${state}`).toEqual(['text', 'Edit settlement name']);
         if (state === 'under the pointer') expect(trigger.style.borderBottomColor, kind).not.toBe('transparent');
+        // under the keyboard's focus the browser's ring, as everywhere in the app: no rule of the part's sheet takes it away (E-83)
+        // (the trigger's outline read with the part's sheet laid and again without it: the sheet changes none of it)
+        const ring = () => { const o = getComputedStyle(trigger); return [o.outline, o.outlineStyle, o.outlineWidth, o.outlineColor, o.outlineOffset]; };
+        const withSheet = ring();
+        c.querySelector(':scope > style').remove();
+        expect(withSheet, `${kind}, ${state}: the ring`).toEqual(ring());
         cleanup();
       }
     }

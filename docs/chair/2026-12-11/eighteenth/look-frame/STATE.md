@@ -12,11 +12,12 @@ record; every time from `date -u`. The record's newest entry at seating: E-81. C
   `observedShapeReaders.walker` 4, `proseNumerics` 3, `styleShorthandLonghand.walker` 1), no more; 13 files green.
 - THE SIGNING TOOL: RED 202, LIST 202, EQUAL (03:47 UTC).
 
-## UNIT P, THE PENCIL (E-81 point 4 (i); IN HAND)
+## UNIT P, THE PENCIL (CONFIRMED, 03:40 to 04:05 UTC; E-81 point 4 (i) as E-83 amends it; red 7bbc4f8929)
 THE GUARANTEE: THE RENAME PRIMITIVE'S PENCIL IS NOT DRAWN IN THE BAR, NOT AT REST, NOT UNDER THE POINTER, NOT UNDER THE KEYBOARD'S
 FOCUS, AND ITS BOX TAKES NO ROOM IN THE NAME'S LINE; THE PART'S OWN SHEET DOES IT INSIDE THE BAR ALONE BY A PLAIN RULE; THE
-PRIMITIVE IS NOT EDITED; THE NAME STILL SAYS IT CAN BE EDITED (THE TEXT CURSOR, ITS SPOKEN NAME, THE PRIMITIVE'S UNDERLINE UNDER
-THE POINTER).
+PRIMITIVE IS NOT EDITED; THE NAME STILL SAYS IT CAN BE EDITED (UNDER THE POINTER BY THE PRIMITIVE'S UNDERLINE; UNDER THE KEYBOARD'S
+FOCUS BY THE BROWSER'S RING, AS EVERYWHERE IN THE APP; BY THE TEXT CURSOR; BY ITS SPOKEN NAME), AND NO RULE OF THE PART'S SHEET TAKES
+THE RING AWAY FROM THE NAME (E-83).
 MEASURED FIRST (Chromium, a scratch page carrying the primitive's own markup and rule; sent to the chair at 03:40 UTC):
 | Finding | Measured |
 |---|---|
@@ -28,11 +29,60 @@ sheet and the primitive's own rule on the mounted page and reaches each state by
 `:focus-visible` read as a mark it sets on the trigger), then reads the pencil's computed style on the owner's page at rest and on
 a narrated town's name line: hidden, out of the line, no width; the cursor, the spoken name and, under the pointer, the underline.
 RED ON THE BASE (03:47 UTC, by name with `-t`): 2 of 2 (`visible, static, auto` where `hidden, absolute, 0px` is held).
+THE CHAIR'S RULING OF THE QUESTION (its message of 03:51 UTC, E-83): (a), one minting of the eleven pages in this unit; F1 and F2
+accepted; the ring guarantee added to the arm.
+THE CURE (`src/components/organic/dossierBar.css`, one rule and two lines of its head comment): `.lk-db__name .editable-pencil {
+position: absolute; width: 0; overflow: hidden; visibility: hidden; }`. No `!important`; the primitive not edited.
+THE RING (E-83), in the same arm: in each state the name's trigger's outline (shorthand, style, width, colour, offset) read with
+the part's sheet laid and again without it is the same.
+GREEN: the two arms by name, 2 of 2; `dossierBarLive` whole, 25 of 25 (173.55 s, the corpus included).
+THE PLANTS (edits of the sheet, each run with `-t 'PENCIL|NAME AT REST'`, the sheet restored and its sha256 equal, 1795556f...,
+read by `sha256sum` after each):
+| Plant | Guarantee | Red |
+|---|---|---|
+| PL1 the rule only where the name is not under the pointer (`:not(:hover)`) | no pencil in any state | THE PENCIL (under the pointer) |
+| PL2 `visibility: hidden` dropped | not drawn | THE PENCIL, THE NAME AT REST |
+| PL3 `position: absolute` dropped | no room in the line | THE PENCIL, THE NAME AT REST |
+| PL4 a rule of the sheet taking the name's outline away under focus | the ring stays | THE PENCIL (the ring, under the keyboard's focus) |
+THE BROWSER MEASURE (Chromium, a scratch page with the primitive's own markup and rule inside the bar's classes, the sheet laid and
+not, at 1440 and 390, in the three states): with the sheet the name's box equals its run of glyphs (102.41 and 102.41 px), the
+pencil's box 0 wide and hidden, the page no wider than the window; without it the pencil's box 10.06 px and its margin 4 px.
+THE MINTING (E-83 (a); the samples' own tool, `UPDATE_ORGANIC_SAMPLES=1 sh scripts/gate-tail.sh npx vitest run
+tests/design/organicSamples.test.js`): 11 of 57 pages moved, exactly the eleven that inline the part's sheet (the six B2 pages, the
+five owner's rail pages); the registry did not move.
+| Guarantee | Proof | |
+|---|---|---|
+| (1) only the inlined sheet moves | each page old against new with the sheet's block (the old sheet's text, the new sheet's text) cut out of each: byte-equal, by a scratch script that counts one block in each | 11 of 11 |
+| (2) the pixels | each page whole, old against new, at 1440 and 390, scale 1, motion reduced (the pixel tool of LOOK FRAME 5's kind) | 22 comparisons: 20 equal; the thorp's two owner's pages at 390 differ by 37 pixels in the seal (x 107 to 124, y 51 to 58), and THE OLD PAGE AGAINST ITSELF DIFFERS BY THE SAME 37: the tool's own floor, not the minting |
+| (2) the owner's pages' name line | the rename's box gave up the pencil's box: 15.31 px at 1440 (city 135.33 to 120.02; thorp 84.33 to 69.02), 14.11 px at 390 (city 121.11 to 107; thorp 75.64 to 61.53); the name's column, the bar's box and every pixel stand (the pencil was never drawn, and what follows the name sits at the line's right or on the next line) | measured |
+| (3) no pushed commit leaves `organicSamples` red | the cure and the minting go up in one push, the cure first | |
+| (4) the minting's commit holds the eleven pages and nothing else | | |
+GATES (CONFIRMED, by name, through `gate-tail.sh`, on the tree of the two commits): the nine other look files 94 of 94
+(`organicSamples` green on the minted pages); `dossierBarLive` 25 of 25; THE EIGHTEEN WALKERS the base's 5 files and 10 tests, no
+more; THE SIGNING TOOL EQUAL, 202 and 202; eslint on the guard: clean.
 THE ARM THAT PINNED THE PENCIL, OLD BESIDE NEW:
 | | Old | New |
 |---|---|---|
 | Title | THE NAME AT REST stands as a visitor's bar draws it: the same characters in the same type, nothing beside it | THE NAME AT REST stands as a visitor's bar draws it: the same characters in the same type, nothing beside it, no pencil; not equal to the pixel in one line, the rename's transparent underline at rest (E-81 point 4 (i)) |
 | Expectation | the one mark's class and inline opacity: `[['editable-pencil', '0']]` | the one mark's class and computed visibility and position with the part's sheet laid: `[['editable-pencil', 'hidden', 'absolute']]` |
+
+## FOR THE OWNER (old beside new, in a person's words)
+| Where | Old | New |
+|---|---|---|
+| A name you can rename, anywhere in the app | a pencil was meant to show beside it under the pointer and the keyboard; it has never shown, because the rule meant to show it loses to the pencil's own style; its empty box still takes its room wherever such a name stands | unchanged outside the bar (owed to a later unit that owns the rename control) |
+| Your name in your dossier's bar (built, not yet mounted; the owner's rail sample pages) | the pencil's empty box after the name | no pencil and no box: the name ends where its letters end |
+| Under the keyboard, the same name | the browser's ring, no underline | the same, in the bar as in the app |
+| Under the pointer, the same name | the rename control's own dashed underline, in its own gold | the same; that colour is the control's and not yet the look's |
+
+## FOR THE OWNER'S SIGNING
+Nothing: no figure, record, budget or pin moved; nothing stored; no register row.
+
+## FOR THE JOINER
+The eleven sample pages that inline the bar's sheet were minted at unit P by `UPDATE_ORGANIC_SAMPLES=1 sh scripts/gate-tail.sh npx
+vitest run tests/design/organicSamples.test.js`. OWED TO A LATER UNIT THAT OWNS THE RENAME PRIMITIVE
+(`src/components/primitives/EditableInline.jsx`, the read-only trigger and its pencil, lines 246 to 308 at this tip): its pencil is
+drawn in no state (its rule loses to the pencil's own inline opacity) and its box takes room wherever the primitive stands; no
+underline under the focus. Everything LOOK FRAME 5's "FOR THE JOINER" names stands.
 
 # LOOK FRAME 5 (the eighteenth chair; seated 01:14 UTC 2026-12-12; `git rev-parse HEAD` at seating: c2fc005c69bf5dc8f756a20726db5d59dd42ef91)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-5.txt` on the record (6982e03b1c; "written 01:09 UTC on
