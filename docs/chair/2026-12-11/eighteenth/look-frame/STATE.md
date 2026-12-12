@@ -49,6 +49,13 @@ THE ARMS THE PART MET, AND TWO READINGS OF THE GUARD'S OWN CORRECTED, OLD BESIDE
 |---|---|---|
 | (1) FIELD BY FIELD | the signature's thirteen names, ending `displayProgress` | the same and edit mode's three, `narrativeEnabled, isConfigured, getCost` (allowed by LOOK FRAME 6's STATE in one hunk, named) |
 | EACH ACTS | every enabled verb calls one handler, once (Regenerate through the confirm) | EACH ACTS AS LIVE: each press of the part does what the same press of the live panel does, row for row (which handlers, how often, which dialog), on five kinds (a draft; canon; narrated; purchases open; staff), and every live press acts. The old arm was red on the part BECAUSE IT WAS NOT THE LIVE BEHAVIOUR: the live Export, where it is the launch teaser (purchases closed, not staff), calls no handler and opens the teaser's dialog |
+WHY EACH NEW ARM HOLDS MORE THAN THE OLD ONE DID (the chair's order, after E-94): (1) the old list named thirteen props and so
+held nothing of the three edit mode's verbs read; the new one names all sixteen, in order, so a prop added, dropped or renamed
+reds it, and edit mode's inputs can come by no other road. EACH ACTS: the old arm counted one call per verb, so it could not tell
+WHICH handler a verb called (a verb wired to its neighbour's handler kept it green), saw no dialog, and ran three kinds; the new arm
+holds, row for row against the live panel, WHICH handlers by name and HOW OFTEN, and the WORDS of any dialog a press opens, on five
+kinds (adding purchases open and a staff viewer, where the export is not the teaser), and still holds that every press acts. A
+verb wired to another rung's handler, a teaser that calls through, or a dialog in other words each reds it.
 FIRST RUN OF THE GUARD ON THE PART: 20 of 21 green, EACH ACTS red ("Export Dossier: expected +0 to be 1"); after the correction 21 of
 21.
 THE PLANTS (each an edit of the part or its sheet, run by name with `-t`, the file restored and its sha256 read equal after each):
@@ -70,14 +77,17 @@ NO LIVE FILE IS EDITED, NOTHING IS ROUTED: the part, its sheet and the list's co
 mounts them; `NextActionRail.jsx` is not touched by this unit. NO WORD A PERSON READS IS NEW: every word of the part is a live
 panel's, edit mode's, the list's or the sample rail's ("Actions", "Hide").
 
-## UNIT R2, THE RAIL SHUT: THE ARMS ALONE, RED (CONFIRMED, 06:45 to 06:55 UTC; on R1's tip fb64925214)
+## UNIT R2, THE RAIL SHUT: THE ARMS ALONE, RED (CONFIRMED, 06:41 to 06:44 UTC; on R1's tip fb64925214; pushed 89df063583)
+(THE TIME LABEL OF THIS HEADING WAS FIRST WRITTEN "06:45 to 06:55 UTC" WITHOUT READING THE CLOCK, which read 06:43:51 UTC at the
+commit: a fault of this seat, corrected here. The first push of this commit was refused by the hook's lint of the working tree,
+which then held the uncommitted build with one lint error; the build was mended and the same commit pushed at 06:51 UTC.)
 THE GUARANTEES, for the build to meet: THE SHUT FORM IS THE SAMPLE RAIL'S: ONE RIBBON AND NO WORD WHERE THE RAIL WOULD BEGIN; "HIDE"
 SHUTS IT, A PRESS OF THE RIBBON OPENS IT; SHUT, THE DOSSIER TAKES THE RAIL'S ROOM; ITS THREE SPOKEN NAMES ("Show sections and
 actions", "Show actions", "Show sections"); ITS BOX, PLACE, LIFT AND REDUCED-MOTION FORM AS THE SAMPLE'S. THE RIBBON IS TWO FILES
 UNDER `public/look/`, BYTE FOR BYTE THE RECORD'S (E-65 point 4), NAMED BY ADDRESS, NO OTHER PICTURE. THE DEVICE'S MEMORY: ONE KEY
 `sf:dossier:rail`, THE WORD `shut` OR ABSENT; ABSENT, ANY OTHER VALUE AND A READ THAT THROWS ALL READ OPEN; ONE READ AT MOUNT AND
 NO WRITE THERE; ONE WRITE A PRESS (`shut` set, or the key taken away); A WRITE THAT THROWS CHANGES NOTHING A USER SEES. A VISITOR'S
-PAGE SHUTS THE SAME WAY AND READS AND WRITES NO KEY (the chair's ruling pending). ON THE PHONE NO SHUT FORM AND NO KEY.
+PAGE SHUTS THE SAME WAY AND READS AND WRITES NO KEY (ruled by the chair at 06:43 UTC, below). ON THE PHONE NO SHUT FORM AND NO KEY.
 THE ARMS (`tests/ui/dossierRailLive.test.jsx`, a new block of seven): THE SHUT FORM; THE SHUT FORM IN THE SHEET; THE RIBBON IS TWO
 FILES; THE DEVICE'S MEMORY; A PRESS WRITES ONCE; A VISITOR'S PAGE; ON THE PHONE. RED ON R1'S TIP (by name, `-t 'RAIL SHUT'`): 5 of
 7; the visitor's and the phone's arms green there because R1 reads no key at all; each has a plant of its own with the build (the
@@ -86,7 +96,48 @@ spy starts after the store is set, because the store's own persisted state (`set
 R2 (d), THE MEASURE (read in the code, not run; sent to the chair at 06:41 UTC): the four visitor pages (the Gallery's dossier, the
 players' link, the campaign world, the public dossier) and the read-only dossier they mount write NO KEY OF THEIR OWN; the one
 dossier key (the welcome card's dismissal) is not mounted read-only; the app's own libraries write their own keys on any page (the
-session's id, consent, analytics), none a page's memory. So the visitor's write waits on the chair; the rest is built.
+session's id, consent, analytics), none a page's memory. RULED BY THE CHAIR at 06:43 UTC (the record, after E-94): NO KEY IS
+READ OR WRITTEN ON A VISITOR'S PAGE; there the rail opens open at every visit and can be shut for that visit only; the key is read
+and written on the maker's own dossier alone. The build holds it, and the arm's title names the ruling.
+
+## UNIT R2, THE RAIL SHUT, GREEN (CONFIRMED, 06:47 to 07:08 UTC; the arms red at 89df063583)
+THE BUILD (the part, sha256 844c12ce0af1a07893ca1cf846466588831afc7f60c18bc9a91a016732e5023f; its sheet, sha256
+e741773a2730ff3a466989c6fcf9935360d05db22bd77127ea57a9ea645f318f; two new files):
+- `public/look/ribbon-body.png` and `public/look/ribbon-shadow.png`, byte for byte the record's `ribbon/ribbon-body.png` and
+  `ribbon/ribbon-shadow.png` at e0aa432d2a (sha256 bb5238c4... and 119a24db..., E-65 point 4). A folder of their own under
+  `public/`, outside the AI-media register's roots (`tests/build/aiMediaProvenance.test.js`, which stays green). The part names
+  them by address from the page's own origin (`/look/...`), so the bundle carries no byte of them and the content security
+  policy (`img-src 'self'`) is not widened; the sample pages keep their data addresses.
+- THE SHUT FORM: the head line's disclosure is the part's own state, open at first; a press of it ("Hide" while open, the ribbon
+  while shut) turns it. Shut, the summary holds the ribbon (two layers of the shade, the second the lift at no strength at rest,
+  then the band; hidden from a screen reader) and its spoken name, visually hidden; the label and "Hide" are not drawn; the sheet
+  gives the rail's column to the dossier (`.lk-sl-sheet:has(> .lk-dr > details:not([open]))`). The box, its place (54 by 24 px,
+  10 px under the head's top, 18 px outside the sheet's edge), the lift and the reduced-motion form are the sample's rules, rule for
+  rule, under the part's own classes. THE FOUR WIDTHS' FIGURES (E-57 point 3 (e)) ARE NOT MEASURED IN THIS UNIT: nothing mounts the
+  part yet; they are measured in a browser on unit M3's minted pages, where the part is drawn on a page.
+- THE THREE SPOKEN NAMES: "Show sections and actions" (a list and actions); "Show actions" (no list); "Show sections" (a list and no
+  action: a visitor's page, or edit mode with no paid verb).
+- THE DEVICE'S MEMORY: the key is read once, guarded, when the rail first stands (a callback on the rail's element), only on an
+  owner's page and only where the rail stands as a rail; `shut` shuts it, anything else and a refused read leave it open. A press
+  writes once, guarded (`shut` set, or the key taken away), on the same two conditions; a refused write leaves the press done.
+- HOW THE PART KNOWS IT IS THE ROW (the start file's (e)): BY ITS OWN CONTAINER. The sheet's `@container lkdr` query draws the rail
+  at 60rem and over and hides it (`display: none`) below; the part asks the rail's element for its computed display, never the
+  window's width. On the phone the row stands, the rail is hidden, no key is read and none written.
+THE PLANTS (each an edit, run with `-t 'RAIL SHUT'`, the file restored and its sha256 read equal after each):
+| Plant | Guarantee | Red |
+|---|---|---|
+| PL8 the default shut | open by default | THE SHUT FORM, THE DEVICE'S MEMORY, A PRESS WRITES ONCE, A VISITOR'S PAGE, ON THE PHONE |
+| PL9 the key written twice a press | one write a press | A PRESS WRITES ONCE |
+| PL10 a second key read | one key | THE DEVICE'S MEMORY, A PRESS WRITES ONCE |
+| PL11 a write at mount | no write at mount | THE DEVICE'S MEMORY, A PRESS WRITES ONCE |
+| PL12 a ribbon that is not the record's (the band's file replaced by the shade's) | byte for byte | THE RIBBON IS TWO FILES |
+| PL13 the key read on a visitor's page | none there | A VISITOR'S PAGE |
+| PL14 the key read on the phone | none there | ON THE PHONE |
+GATES (CONFIRMED, by name, through `gate-tail.sh`, on the tree of the commit): `dossierRailLive` 28 of 28 with the ten look files,
+147 of 147 (`organicSamples` green: no sample page moved); `sectionListLive` whole, 26 of 26; THE EIGHTEEN WALKERS the base's 5
+files and 10 tests, the same set by test name, no line naming the part or the new files, with `aiMediaProvenance` green beside
+them (19 files, 344 tests, 10 red, all the base's); THE SIGNING TOOL EQUAL, 202 and 202 (07:07 UTC); eslint on the part clean.
+NO WORD IS NEW BUT THE THREE SPOKEN NAMES, which are the chair's (E-54 point 2 (d)), as the sample speaks them.
 
 ## FOR THE OWNER (old beside new, in a person's words)
 | Where | Old | New |
@@ -96,12 +147,15 @@ session's id, consent, analytics), none a page's memory. So the visitor's write 
 | Edit Dossier (Cartographer), before launch, for a free account | its hint and the "Available at launch" pill under it | the same words and the same pill (the pill's drawing is today's, inside the rail) |
 | A narration running | the bar's spinning star and words (a first narration), or only the dimmed overlay (a regeneration) | the running verb in the rail turns inert and its line under it shows the same progress words, no star; the overlay is unchanged (its condition is not this seat's) |
 | Edit mode | the paid verbs in the bar | the rail stands, with the list and those two verbs alone, in those words and costs |
+| Your rail, shut (built, not yet on any page) | sample pages drawn by hand with your ribbon | "Hide" shuts it to your ribbon alone, at the sheet's left edge, and the dossier takes the room; a press of the ribbon opens it; the device remembers a shut rail by one word under one key (`sf:dossier:rail`); a first visit finds it open |
+| A visitor's rail | (none) | the list alone, shut the same way, remembered by nothing (the chair rules whether a visitor's page may remember it) |
+| Your picture of the ribbon | in the record and in the sample pages | the same two files, byte for byte, served from the site's own address; if your picture was made with an AI tool, the site's register of such pictures may want a line for it: yours to say |
 
 ## FOR THE OWNER'S SIGNING
 Nothing: no figure, record, budget or pin moved; nothing stored; no register row.
 
 ## FOR THE JOINER
-The part `src/components/organic/DossierRail.jsx` and its sheet `dossierRail.css` are new and mounted by nothing; the list's
+The ribbon's two files `public/look/ribbon-body.png` and `public/look/ribbon-shadow.png` are new (unit R2). The part `src/components/organic/DossierRail.jsx` and its sheet `dossierRail.css` are new and mounted by nothing; the list's
 component and sheet (`SectionList.jsx`, `sectionList.css`) change as unit R1 says (the `rail` and `more` slots; the desk list's
 pin, height and scroll moved to the rail's sheet; the mark's foot read from what pins the list). `tests/ui/dossierRailLive.test.jsx`
 and `tests/ui/sectionListLive.test.jsx` are green at this tip. THE ONE LIVE FILE THIS BRANCH EDITS is still
@@ -110,17 +164,24 @@ narration when the frame's switch comes (E-81 point 4 (ii)). The edit mode's ver
 `onRegenerateAi`; the live edit mode acts by the dossier's own `runNarrativeLayer` (its own confirm for a full regeneration): the
 mount decides which it hands. Everything LOOK FRAME 6's "FOR THE JOINER" names stands.
 
-## CLOSE AND RESUME PLAN (written 06:37 UTC 2026-12-12; this seat goes on to unit R2)
-BUILT AND PUSHED: STEP 1; UNIT R1 whole (the part, its two corrected readings, seven plants). NEXT: unit R2's arms, red, pushed
-alone; then R2 green and its plants; then unit M3. A successor starts here:
-1. `npm ci`; read this section whole; run by name the ten look files with `dossierRailLive` (140 of 140), `sectionListLive` whole
+## CLOSE AND RESUME PLAN (written 07:09 UTC 2026-12-12)
+BUILT AND PUSHED: STEP 1; UNIT R1 whole (fb64925214: the part, two corrected readings of the guard, seven plants); UNIT R2's arms,
+red (89df063583); UNIT R2 whole, green, with seven plants (this section's commit). The visitor's write ruled at 06:43 UTC (no key
+on a visitor's page) and built so. A successor starts here:
+1. `npm ci`; read this section whole; run by name the ten look files with `dossierRailLive` (147 of 147), `sectionListLive` whole
    (26 of 26), the eighteen walkers (the base's 5 files and 10 tests) and the signing tool (202 / 202).
-2. UNIT R2 as the start file words it: (a) the shut form and the ribbon; (b) the two files under `public/`, byte for byte the
-   record's `ribbon/ribbon-body.png` and `ribbon/ribbon-shadow.png`; (c) the key `sf:dossier:rail`; (d) the visitor's measure first
-   (does a visitor's page of today write any key to the device?), a STOP before the visitor's write if none; (e) the phone's row.
-   Read before writing: this part whole (it is short), `dossierRail.css`, the sample's shut rules in
-   `src/components/organic/samples/look/look-rail.css` (the block "SHUT (E-57)") and its `Ribbon` in `LookRail.jsx` lines 85 to 100.
-3. UNIT M3, one minting (the start file's list of pages).
+2. THE CHAIR'S DIFF READING OF R1 IS OWED (its note after E-94); a ruling from it binds before M3.
+3. UNIT M3, ONE MINTING, as the start file words it: the sample pages that show the rail mount the part (the owner's page open and
+   shut, a visitor's page open and shut, the phone's row, a tab with fewer than four heads, edit mode, a run in flight), as the
+   owner's-bar pages mount the bar's part since LOOK FRAME 5's unit M2 (read LOOK FRAME 5's section "UNIT M2" in this file for the
+   way and the proof's form); missing pages added in a block of the frame's own in the registry; the samples' own tool
+   (`UPDATE_ORGANIC_SAMPLES=1 sh scripts/gate-tail.sh npx vitest run tests/design/organicSamples.test.js`); THE PROOF with its
+   figures: which pages moved, the list's entries the same before and after on each, no page of another family moved a byte; then
+   THE FOUR WIDTHS' FIGURES of the shut ribbon measured in a browser on the minted shut pages (E-57 point 3 (e)). Read first: the
+   sample rail's registry entries and its page module (`src/components/organic/samples/look/LookRail.jsx` whole, and the
+   registry's rail block, `grep -n "look-frame-rail" src/components/organic/samples/look/registry.jsx`).
+4. NOT THIS SEAT'S, each a STOP: the hero's mount; the overlay's condition; the index tabs as a part; the search's slip; the foot;
+   any switch; the rename primitive; the kit and the order's helper; any file of another look lane; a pull request.
 
 # LOOK FRAME 6 (the eighteenth chair; seated 03:36 UTC 2026-12-12; `git rev-parse HEAD` at seating: b07414065f678b13cbc87aa8f9f7ef3430f7db2a)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-6.txt` on the record (df3fd9663f; "written 03:12 UTC on

@@ -295,8 +295,8 @@ describe('THE RAIL, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
  * would begin, a press of it opens the rail, "Hide" in the head line shuts it, shut the dossier takes the rail's room; its three
  * spoken names; the ribbon two files under public/, byte for byte the record's; THE DEVICE'S MEMORY one key `sf:dossier:rail`,
  * the word `shut` or absent, absent and unreadable reading open, one guarded read at mount and one guarded write a press, THE
- * DEFAULT OPEN. A VISITOR'S PAGE shuts the same way and reads and writes no key (the chair's ruling of the visitor's write is
- * pending: the seat's measure found that a visitor's page of today writes no key of its own). ON THE PHONE the rail is the
+ * DEFAULT OPEN. A VISITOR'S PAGE shuts the same way and reads and writes no key (the chair's ruling of 06:43 UTC on the seat's measure: a visitor's
+ * page of today keeps no memory of its own, so the rail opens open at every visit and shuts for that visit only). ON THE PHONE the rail is the
  * docked row: no shut form, the key neither read nor written; the part knows it by its own container (the sheet's container
  * query hides the rail), never the window. RED FIRST: pushed alone before the shut form is built.
  */
@@ -407,7 +407,7 @@ describe('THE RAIL SHUT (unit R2): the ribbon, the device\'s memory, a visitor\'
     }
   }, 120000);
 
-  test('A VISITOR\'S PAGE shuts the same way and reads and writes no key (pending the chair\'s ruling of the visitor\'s write)', async () => {
+  test('A VISITOR\'S PAGE shuts the same way and reads and writes no key (the chair\'s ruling of 06:43 UTC)', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
     const k = kind({ save: null });

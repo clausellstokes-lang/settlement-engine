@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
@@ -31,11 +31,42 @@ import './dossierRail.css';
  * EDIT MODE (E-81 point 4 (v)): the list and, under "Actions", edit mode's two paid verbs alone, in edit mode's own words and
  * with the cost edit mode computes (dossier/DossierNarrativeButtons.jsx); they act by the same two handlers the read mode's
  * rungs call.
+ *
+ * THE RAIL SHUT (unit R2; E-54 point 2, E-57 point 3, E-65, E-81 point 4 (iii) and (vi)): "Hide" in the head line shuts it to ONE
+ * RIBBON AND NO WORD where the rail would begin, the owner's own picture in its two layers, two files under public/look/ byte for
+ * byte the record's, named by address from the page's own origin; a press of the ribbon opens it; shut, the dossier takes the
+ * rail's room. Its name is spoken and never drawn: "Show sections and actions", "Show actions" with no list, "Show sections" with
+ * no action. THE DEVICE'S MEMORY: one key, `sf:dossier:rail`, the word `shut` or absent; absent, any other value and an unreadable
+ * store all read open (THE DEFAULT IS OPEN); one guarded read when the rail first stands and one guarded write a press. A
+ * VISITOR'S PAGE (no save) shuts the same way and reads and writes no key. ON THE PHONE the rail is the docked row and has no shut
+ * form: the part knows it by its own container (its sheet's container query hides the rail there; the part reads that, never
+ * the window), and then the key is neither read nor written.
  */
 
 const ACTIONS = 'Actions';
 const HIDE = 'Hide';
 const JUMP = 'Jump to';
+const SHOW_BOTH = 'Show sections and actions';
+const SHOW_ACTIONS = 'Show actions';
+const SHOW_SECTIONS = 'Show sections';
+/** THE DEVICE'S MEMORY: one key, the one word. */
+const KEY = 'sf:dossier:rail';
+const SHUT = 'shut';
+const RIBBON_BODY = '/look/ribbon-body.png';
+const RIBBON_SHADOW = '/look/ribbon-shadow.png';
+/** The rail stands as a rail (a desk), by its own container: the sheet hides it below 60rem. */
+const standsAsRail = (el) => !!el && el.isConnected && getComputedStyle(el).display !== 'none';
+
+/** THE RIBBON: two layers taken whole, the shade under the band; the lift a second copy of the shade. Never spoken. */
+function Ribbon() {
+  return (
+    <span className="lk-dr__ribbon" aria-hidden="true">
+      <img className="lk-dr__shade" src={RIBBON_SHADOW} alt="" width="54" height="24" />
+      <img className="lk-dr__shade lk-dr__lift" src={RIBBON_SHADOW} alt="" width="54" height="24" />
+      <img className="lk-dr__band" src={RIBBON_BODY} alt="" width="54" height="24" />
+    </span>
+  );
+}
 
 /** The export's verb inside the live launch teaser: the teaser's state said in the kit's note, its popup carried. */
 function GatedVerb({ launch = false, 'aria-haspopup': haspopup, ...verb }) {
@@ -120,12 +151,35 @@ export default function DossierRail({ name, names = null, children, settlement, 
   }
 
   const has = acts.length > 0;
+
+  // THE SHUT FORM AND THE DEVICE'S MEMORY: open by default; a visitor's page remembers nothing.
+  const [open, setOpen] = useState(true);
+  const remembers = !!save;
+  const railEl = useRef(null);
+  const read = useRef(false);
+  const railRef = useCallback((el) => {
+    railEl.current = el;
+    if (!el || read.current || !remembers || !standsAsRail(el)) return;
+    read.current = true;
+    const word = (() => { try { return window.localStorage.getItem(KEY); } catch { return null; } })();
+    if (word === SHUT) setOpen(false);
+  }, [remembers]);
+  const onPress = (e) => {
+    e.preventDefault();
+    const next = !open;
+    setOpen(next);
+    if (!remembers || !standsAsRail(railEl.current)) return;
+    try { if (next) window.localStorage.removeItem(KEY); else window.localStorage.setItem(KEY, SHUT); } catch { /* the store refused: nothing a user sees changes */ }
+  };
+
   const rail = (list) => (
-    <aside className="lk-dr" aria-label={name}>
-      <details open>
-        <summary>
+    <aside className="lk-dr" aria-label={name} ref={railRef}>
+      <details open={open}>
+        <summary onClick={onPress}>
           <span className="lk-dr__label" aria-hidden="true">{list ? JUMP : ACTIONS}</span>
           <span className="lk-dr__hide">{HIDE}</span>
+          <span className="lk-dr__spoken">{!list ? SHOW_ACTIONS : has ? SHOW_BOTH : SHOW_SECTIONS}</span>
+          <Ribbon />
         </summary>
       </details>
       <div className="lk-dr__body">

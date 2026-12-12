@@ -7,6 +7,13 @@
 
 .lk-dr-frame { container: lkdr / inline-size; --lk-dr-pad: 0.75rem; }
 .lk-dr { display: none; }
+/* THE RIBBON (E-65): the owner's picture in two layers, the shade under the band, each filling the box; drawn only while the rail
+   is shut; the lift's second copy of the shade at no strength at rest. Its red is the picture's own. Its name is spoken only
+   while shut. */
+.lk-dr__spoken { display: none; }
+.lk-dr__ribbon { display: none; position: relative; width: 54px; height: 24px; }
+.lk-dr__ribbon > img { position: absolute; left: 0; top: 0; display: block; width: 54px; height: 24px; }
+.lk-dr__lift { opacity: 0; }
 
 /* THE VERBS, in the rail and in the row's menu alike: one line each and no box (the kit's verb draws each). A running verb
    shows its hint line, the progress words, at rest. */
@@ -58,6 +65,26 @@
   .lk-dr__actions { flex: none; border-top: 1px solid var(--_hairline); padding: var(--lk-dr-pad) 0 1rem; }
   .lk-dr__body > .lk-dr__actions:first-child { border-top: 0; }
   .lk-dr__actions > .lk-dr__label { display: block; margin: 0 0 0.25rem; }
+
+  /* SHUT (E-57, E-65): nothing is left but the ribbon, lying across the sheet's left edge: its box, 54 by 24 px and the pressable
+     area, stands 18 px outside the sheet's edge and 36 px inside it, its top 10 px below the top of where the rail's head stood,
+     pinned as the rail is pinned. Its name is spoken and never drawn. The sheet takes the rail's room. */
+  .lk-sl-sheet:has(> .lk-dr > details:not([open])) { grid-template-columns: 0 minmax(0, 1fr); }
+  .lk-sl-sheet:has(> .lk-dr > details:not([open])) > .lk-sl-column { grid-column: 1 / -1; }
+  .lk-dr:has(> details:not([open])) { width: 0; max-height: none; padding: 0; overflow: visible; background: none; }
+  .lk-dr > details:not([open]) > summary { display: block; width: 54px; min-height: 0; height: 24px; margin: 10px 0 0 -18px; padding: 0; border: 0; }
+  .lk-dr > details:not([open]) .lk-dr__label, .lk-dr > details:not([open]) .lk-dr__hide { display: none; }
+  .lk-dr > details:not([open]) .lk-dr__spoken {
+    display: block; position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .lk-dr > details:not([open]) .lk-dr__ribbon { display: block; }
+  /* THE LIFT (E-65 point 4): under a pointer or the keyboard's focus a second copy of the shade comes in at half strength and,
+     unless a person has asked for reduced motion, the band rises 1 px. */
+  .lk-dr > details:not([open]) > summary:hover .lk-dr__lift, .lk-dr > details:not([open]) > summary:focus-visible .lk-dr__lift { opacity: 0.5; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lk-dr__band { transition: transform 120ms ease-out; }
+    .lk-dr > details:not([open]) > summary:hover .lk-dr__band, .lk-dr > details:not([open]) > summary:focus-visible .lk-dr__band { transform: translateY(-1px); }
+  }
 }
 
 @media print {
