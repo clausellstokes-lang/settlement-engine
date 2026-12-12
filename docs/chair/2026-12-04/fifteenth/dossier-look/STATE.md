@@ -1,4 +1,4 @@
-# LOOK LEDGER 7 (the eighteenth chair; `git rev-parse HEAD` at seating: 7feb45a223a4cdc954bd130f277aa16c5972f4fd; seated 06:36 UTC 2026-12-12; this section written from 07:55 UTC)
+# LOOK LEDGER 7 (the eighteenth chair; `git rev-parse HEAD` at seating: 7feb45a223a4cdc954bd130f277aa16c5972f4fd; seated 06:36 UTC 2026-12-12; this section written from 07:55 UTC; CLOSED `LOOK LEDGER 7 BUILT be633bcea5`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-7.txt` on the record (its first paragraph ends "written
 06:23 UTC on 2026-12-12)", checked; the record at 1aa08df550); COMMON-EIGHTEENTH read whole; E-83 whole, E-85 point 2, E-87
 point 6 whole, E-89 point 4, E-92 point 4, E-93; the seating message's four newer things held. CONFIRMED = run here.
@@ -90,6 +90,27 @@ MINTING (the samples' tool over these towns, measured in a scratch worktree): th
 `look-f3-institutions-city`, `look-institutions-city-a`, `-b`, `-c`, `look-f3-people-city`, `look-people-city`; each counted
 part by part at the minting.
 
+## THE MINTING (CONFIRMED, be633bcea503fd7860e5ca77a4040718ed4b2131, pushed alone; the chair told at 08:39 UTC)
+`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js` over the towns of S: the index and fourteen
+pages moved, as measured. After it: `organicSamples`, `lookOrder`, `organicSampleTowns` 25 of 25 (the drift guard green
+again); `signing-red-set.mjs` prints what it printed after W2. THE PROOF, PART BY PART (every changed markup token of each
+page, old against new, classed): `look-f2-economics-city`, `look-f2-economics-players-city`, `look-f3-economics-city`,
+`look-f3-economics-players-city`, `look-economics-city`, `look-f1-economics-city`: the word alone, 14 each (11 "Trade
+dependent", 1 "On a substitute", 2 "Strained"); `look-f3-institutions-city`, `look-institutions-city-a`, `-b`: the word
+alone, 9 each (8 "Trade dependent", 1 "Strained"); `look-institutions-city-c`: the same 9, and its key of the words on the
+page names two words where it named one; `look-economics-players-city`, `look-economics-players-thorp` (the earlier
+sample's two players' pages, minted again and not retired, E-32 point 4 (b)) and `look-f3-people-city`, `look-people-city`:
+the leaves of class S (and the city's players' page its one line in the word); the index: its notes on the players' pages.
+BY THE PIXEL (Chromium, both widths, 1440 and 390, old against new): the four F2 and F3 Economics pages 0 pixels differ
+(the flows fold is shut on the page); where the height holds (`look-economics-city` and `look-f1-economics-city` at 390,
+`look-f3-institutions-city` and `look-institutions-city-b` at both, `-a` at 1440) every differing pixel lies on a word's
+box, save `-a` at 1440, whose 3,800 lie on the words' own lines just right of them (the wider word moves what follows it);
+the two Economics pages at 1440 grow 46 and 47 pixels from the flows (a word wraps), `-a` at 390 and `-c` (its key) grow;
+the pages of class S grow or shrink by their own leaves.
+FOR THE OWNER, the two players' pages, by label: "Income Sources" with its table and its "%" column gives way to "Income
+Sources: shares of the income listed" with each share as "N%"; the shares' figures; on the city the sentence under them
+reads anew; the city's one line of a supply line's state now "On a substitute".
+
 ## FOR THE OWNER (W2; what a person reads)
 | Surface | Printed | Prints now |
 |---|---|---|
@@ -144,10 +165,38 @@ on the four pages by design until the minting; the towns' guard is green.
 The houses' lane: W2 holds the live Institutions and Services tabs' mark (`tabHelpers.js :: markWordOf`), which their twins
 follow.
 
+## FOR THE FAMILIES (the picks, in order)
+After W1's two: W2 `e7bfded5b617a71dc1dcbb492e4497e7b1d26077`; S `b6686529ec49a996510bc1ce46ef5224c7051b2a` (the towns
+and the list, with STATE); the minting `be633bcea503fd7860e5ca77a4040718ed4b2131` (pages alone). A family that holds its own
+frozen towns picks W2 alone.
+
 ## GUARANTEES
-(i) No stored state, record, stored town or golden of a generated town moved. (ii) `signing-red-set.mjs` EQUAL, 202 / 202, at
+(i) No stored state, record, stored town or golden of a generated town moved (S took the look's own frozen fixtures
+again, E-32 point 4: their records and frames are unmoved). (ii) `signing-red-set.mjs` EQUAL, 202 / 202, at
 seating; after W2 NOT EQUAL by the word alone (above), for the chair's signing. (iii) No sentence added to a card; the record's need sentence untouched; the humaniser and its
 caller untouched; nothing under `supabase/` edited. (iv) Every arm has a plant that reds it. (v) No new stored setting.
+
+## CLOSE (written 08:40 UTC 2026-12-12): `LOOK LEDGER 7 BUILT be633bcea5` (step 1, W2, S and the minting; K5, K6, unit L and "Also earned" NOT STARTED)
+Closed at my line (300,000 by my own estimate, at about 290,000) after the minting, because K5 cannot be measured, built and
+pushed whole inside what is left.
+OWED TO THE CHAIR'S SIGNING (sent 08:13 and 08:39 UTC): the four pages' words; the signing list (58 rows to 124, by the word
+alone); the drift list of `observedShapeReaders` (4 to 5); the test lines of W2; and, with the minting, the pages of S.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci` (the clone may be shallow: `git fetch --unshallow`). By name: `tests/ui/supplyLineWordSurfaces.test.jsx` (10,
+   about 90 s), `tests/domain/supplyLineWord.test.js` (17), `tests/design/organicSamples.test.js` with `lookOrder` and
+   `organicSampleTowns` (25), `tests/ui/economicsLedgerProves.test.jsx` (about 6.5 min); `signing-red-set.mjs` reads NOT
+   EQUAL by the word alone (above) until the chair signs the list; after a signing, it must read EQUAL against the list as
+   signed. Reds at the base by name: STEP 1 above (the golden master the release line's own).
+2. Fetch the record; the chair's entries after E-98 that name the look, the word, the kit or this seat bind first (the
+   signing of W2's figures above among them).
+3. UNIT K5, then K6, then unit L, each as `prompts/START-LOOK-LEDGER-5.txt` words it, measure first; each kit commit's sha to
+   the chair at once (the houses' lane and the frame's wait on K5 and K6); then ONE minting for the three with the proof that
+   nothing moved but what they name (THE MINTING above is the method: the token classes, then the pixels against the words'
+   boxes, `frozen-towns-list.mjs` for any town).
+4. "Also earned" last, as `START-LOOK-LEDGER-6.txt` words it (the presumed-things register's strip row to the chair before
+   that commit).
+5. Scratch used here and not on the lane: the census of the print's boxes, the word proof over the guard's cells, the pixel
+   tool; each is described in this section well enough to write again.
 
 # LOOK LEDGER 6 (the eighteenth chair; `git rev-parse HEAD` at seating: 4627b7bdfc641bb1126ac239e176b6792c07a6be; seated 04:38 UTC 2026-12-12; this section written from 04:55 UTC; W1 written 05:57 UTC; CLOSED `LOOK LEDGER 6 BUILT 2ae3ae61a2`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-6.txt` on the record (its first paragraph ends "written
