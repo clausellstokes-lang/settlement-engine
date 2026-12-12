@@ -16,14 +16,17 @@ import './sectionList.css';
  *  R2 WHAT THE LIST READS IS WHAT THE PAGE PRINTS: the entries are read from the page's own rendered elements after each
  *     render and each change of them, so a section a players' page withholds has no head there, no entry and no address.
  *  R3 the desk form (the LIST'S OWN CONTAINER 60rem wide or more, not the window: W-90's third condition): the list stands
- *     in the sheet's left margin and pins by itself under the site's header; the margin is kept with or without a list.
+ *     in the sheet's left margin; the margin is kept with or without a list. THE PIN IS THE RAIL'S (organic/DossierRail.jsx,
+ *     LOOK FRAME 7, unit R1): the list pins nothing of its own.
  *  R4 the current entry is marked as the reader scrolls, in the names' ink, bold; WHICH entry is `markOf`, the sample's one
  *     pure function, rule for rule (its guard runs the sample's own characters beside this over the same layouts).
  *  R5 narrower: one "Jump to" row at the head of the tab, which alone docks under the site's header; a head lands below it.
+ *     In the rail the row holds the rail's one control "Actions" at its right (`more`), and stands with no list where it does.
  *  R6 each entry is a real link to the head's address; a pick opens a shut fold and moves focus to the head.
  *  R7 a named nav, aria-current on the current entry, the select labelled.  R8 not printed.
  *  R9 THE RULE OF FOUR: four section heads or more; else four group labels or more; else the houses' category runs where
- *     the page holds four categories or more and twelve houses or more (R12); else no list and no row.
+ *     the page holds four categories or more and twelve houses or more (R12); else no list and no row; but where the rail
+ *     hands actions (`more`) the rail and the row stand for them.
  *  R10 THE SITE'S HEADER IS ONE PROPERTY, --lk-site-header, which whatever header a page has may set on any ancestor; unset,
  *     the product's own header height (--sf-header-h, written by components/nav/ArrowHeader.jsx); with neither, 0 (W-90's
  *     fourth condition).
@@ -106,10 +109,12 @@ const same = (a, b) => a.length === b.length && a.every((e, i) => e.id === b[i].
 const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.id === id) ?? null;
 
 /**
- * The list and the row round a tab's page.
- * @param {{ name: string, names?: Record<string, string>|null, children: React.ReactNode }} props
+ * The list and the row round a tab's page. In the rail (organic/DossierRail.jsx, its only user) it is handed two more: `rail`,
+ * which draws the margin round the list (handed the list, or null where none stands), and `more`, the row's control at its
+ * right, whose presence makes the rail and the row stand though no list does (R9).
+ * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, children: React.ReactNode }} props
  */
-export default function SectionList({ name, names = null, children }) {
+export default function SectionList({ name, names = null, rail = null, more = null, children }) {
   const rootRef = useRef(null);
   const pageRef = useRef(null);
   const [entries, setEntries] = useState([]);
@@ -117,6 +122,7 @@ export default function SectionList({ name, names = null, children }) {
   const st = useRef({ pick: -1, from: 0, rest: null, ticking: false });
   const selectId = `lk-sl-jump${useId().replace(/[^A-Za-z0-9_-]/g, '')}`;
   const listed = entries.length >= LIST_MIN;
+  const stands = listed || !!more;
   const ids = entries.map((e) => e.id);
   const idsRef = useRef(ids);
   useLayoutEffect(() => { idsRef.current = ids; });
@@ -134,13 +140,15 @@ export default function SectionList({ name, names = null, children }) {
     return () => watch.disconnect();
   }, [names]);
 
-  /** The dock's foot on the screen: the "Jump to" row's foot while it shows, else the dock itself (the site's header). */
+  /** The dock's foot on the screen: the "Jump to" row's foot while it shows, else the dock itself (the site's header), read
+   * from what pins the list: the rail round it (the margin's element), or the list itself where it stands alone. */
   const footOf = useCallback(() => {
     const root = rootRef.current;
     const row = root?.querySelector('.lk-sl-jump');
     const list = root?.querySelector('.lk-sl-list');
     const shown = (el) => el && getComputedStyle(el).display !== 'none';
-    const dockEl = shown(row) ? row : list;
+    const pin = list ? list.closest('.lk-sl-sheet > *') : null;
+    const dockEl = shown(row) ? row : pin;
     const dock = dockEl ? parseFloat(getComputedStyle(dockEl).top) || 0 : 0;
     return Math.max(dock, shown(row) ? row.getBoundingClientRect().bottom : 0);
   }, []);
@@ -237,28 +245,32 @@ export default function SectionList({ name, names = null, children }) {
   };
 
   const at = Math.min(marked, Math.max(0, entries.length - 1));
+  const list = listed ? (
+    <nav className="lk-sl-list" aria-label={name}>
+      <ol className="lk-sl-list__entries">
+        {entries.map((h, i) => (
+          <li key={h.id}><a href={`#${h.id}`} aria-current={i === at ? 'location' : undefined} onClick={() => onEntry(h.id)}>{h.words}</a></li>
+        ))}
+      </ol>
+    </nav>
+  ) : null;
   return (
     <Surface className="lk-sl">
       <div className="lk-sl-sheet" ref={rootRef}>
-        {listed && (
-          <nav className="lk-sl-list" aria-label={name}>
-            <ol className="lk-sl-list__entries">
-              {entries.map((h, i) => (
-                <li key={h.id}><a href={`#${h.id}`} aria-current={i === at ? 'location' : undefined} onClick={() => onEntry(h.id)}>{h.words}</a></li>
-              ))}
-            </ol>
-          </nav>
-        )}
-        {listed && (
+        {rail ? (stands && rail(list)) : list}
+        {stands && (
           <div className="lk-sl-jump">
-            <label className="lk-sl-jump__row" htmlFor={selectId}>
-              <span className="lk-sl-jump__label">{JUMP_LABEL}</span>
-              <span className="lk-sl-jump__field">
-                <select id={selectId} className="lk-sl-select" value={`#${entries[at].id}`} onChange={onChoose}>
-                  {entries.map((h) => <option key={h.id} value={`#${h.id}`}>{h.words}</option>)}
-                </select>
-              </span>
-            </label>
+            {listed && (
+              <label className="lk-sl-jump__row" htmlFor={selectId}>
+                <span className="lk-sl-jump__label">{JUMP_LABEL}</span>
+                <span className="lk-sl-jump__field">
+                  <select id={selectId} className="lk-sl-select" value={`#${entries[at].id}`} onChange={onChoose}>
+                    {entries.map((h) => <option key={h.id} value={`#${h.id}`}>{h.words}</option>)}
+                  </select>
+                </span>
+              </label>
+            )}
+            {more}
           </div>
         )}
         <div className="lk-sl-column" ref={pageRef}>{children}</div>

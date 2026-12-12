@@ -116,7 +116,10 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
     const sig = (code.match(/export default function DossierRail\(\{([^}]*)\}\) \{/) || [])[1];
     expect(sig, 'the part\'s one signature').toBeTruthy();
     expect(sig.split(',').map((x) => x.trim().replace(/ = .*$/, ''))).toEqual(['name', 'names', 'children', 'settlement', 'save', 'handlers',
-      'simulated', 'canEdit', 'galleryPublished', 'editMode', 'aiLoading', 'aiRegenerating', 'displayProgress']);
+      'simulated', 'canEdit', 'galleryPublished', 'editMode', 'aiLoading', 'aiRegenerating', 'displayProgress',
+      // edit mode's three, as DossierNarrativeButtons is handed them (LOOK FRAME 6's STATE allowed them in one hunk, named;
+      // added by LOOK FRAME 7 with the part)
+      'narrativeEnabled', 'isConfigured', 'getCost']);
     // its rungs are the live function's, imported from the live file: no ladder of its own
     expect(code).toMatch(/import \{ computeItems \} from '\.\.\/settlement\/NextActionRail\.jsx';/);
     expect(code).toMatch(/import SectionList from '\.\/SectionList\.jsx';/);
@@ -169,21 +172,37 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
     expect(container.textContent).not.toMatch(/Show \d+ more|Show fewer/);
     if (what.startsWith('a premium owner\'s draft')) expect([live.folded, mine.length], 'the live panel folds its sixth; the rail draws it').toEqual([true, 6]);
   }, 120000);
-  test('EACH ACTS: every verb calls the live rung\'s own handler, once; Regenerate through the live panel\'s confirm, in its words', async () => {
+  // CORRECTED BY LOOK FRAME 7 when the part first stood (named in the lane's STATE, old beside new): the arm held that every
+  // verb calls one handler; the live panel's Export, where it is the launch teaser (purchases closed, not staff), calls none and
+  // opens the teaser's dialog. The arm now holds each press of the part equal to the same press of the live panel, row for row.
+  test('EACH ACTS AS LIVE: each verb\'s press does what the live row\'s press does (which handlers, how often, which dialog); Regenerate through the live panel\'s confirm, in its words', async () => {
     const P = await loadPart();
-    for (const o of [{}, { phase: 'canon' }, { narrated: true }]) {
-      const k = kind(o); const h = handlersOf(k);
+    expect(P, 'the part is built').toBeTruthy();
+    const presses = async (el, buttons, k) => {
+      const h = handlersOf(k);
       setStore(k);
-      const { container } = await mount(partOf(P, k, h));
-      for (const b of container.querySelectorAll('.lk-dr__actions button:not(:disabled)')) {
-        const before = Object.values(h).map((s) => s.mock.calls.length);
+      const { container } = await mount(el(h));
+      const out = [];
+      for (const b of buttons(container)) {
+        const before = HANDLER_KEYS.map((key) => h[key]?.mock.calls.length ?? 0);
+        const open = document.querySelectorAll('[role="dialog"], [role="alertdialog"]').length;
         await act(async () => { fireEvent.click(b); });
+        const asked = [...document.querySelectorAll('[role="dialog"], [role="alertdialog"]')].slice(open).map((d) => textOf(d).replace(/\s+/g, ' ').trim());
         const confirm = [...document.querySelectorAll('button')].find((x) => x.textContent === 'Regenerate');
         if (confirm && /Regenerate the narrative\?/.test(document.body.textContent)) await act(async () => { fireEvent.click(confirm); });
-        const after = Object.values(h).map((s) => s.mock.calls.length);
-        expect(after.reduce((a, n) => a + n, 0) - before.reduce((a, n) => a + n, 0), b.textContent).toBe(1);
+        const called = HANDLER_KEYS.filter((key, i) => (h[key]?.mock.calls.length ?? 0) !== before[i]).map((key) => [key, h[key].mock.calls.length - before[HANDLER_KEYS.indexOf(key)]]);
+        out.push({ called, asked });
       }
       cleanup();
+      return out;
+    };
+    for (const o of [{}, { phase: 'canon' }, { narrated: true }, { purchases: true }, { staff: true }]) {
+      const k = kind(o);
+      const live = await presses((h) => <NextActionRail settlement={TOWN} save={k.save} handlers={h} simulated={k.simulated} canEdit={k.canEdit} galleryPublished={k.galleryPublished} />,
+        (c) => { const more = [...c.querySelectorAll('button')].find((x) => /^Show \d+ more$/.test(x.textContent)); if (more) fireEvent.click(more); return [...c.querySelectorAll('button[aria-label]:not(:disabled)')]; }, k);
+      const mine = await presses((h) => partOf(P, k, h), (c) => [...c.querySelectorAll('.lk-dr__actions button:not(:disabled)')], k);
+      expect(mine, JSON.stringify(o)).toEqual(live);
+      expect(live.every((p) => p.called.length + p.asked.length > 0), 'every live press acts').toBe(true);
     }
   }, 120000);
   test('ON A VISITOR\'S PAGE no action and no "Actions": the rail is the list alone (no save, as the live hero mounts no panel there)', async () => {

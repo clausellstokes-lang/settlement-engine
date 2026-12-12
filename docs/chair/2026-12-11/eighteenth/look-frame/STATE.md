@@ -1,3 +1,109 @@
+# LOOK FRAME 7 (the eighteenth chair; seated 06:07 UTC 2026-12-12; `git rev-parse HEAD` at seating: fded677660f1f8fc2c9dcae953f83cff11cfbd1d)
+Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-7.txt` on the record (e0aa432d2a; "written 05:12 UTC on
+2026-12-12"), with its seating message's five newer things: the first message (the tip, the reds, the seating message held); nothing
+newer on the record changes the frame, the rail, the ribbon or the kit (E-89 to E-91 are not this seat's); the owner waits on unit
+M3's pictures, and R1 whole and R2 whole come before M3; the context line, 250,000 by this seat's own estimate; every time from
+`date -u`. CONFIRMED = run here by this seat.
+
+## AT SEATING (CONFIRMED, 06:07 to 06:20 UTC; on a clean worktree at the tip, outside the repository)
+- HEAD equal to the expected tip after a fast-forward; the record at e0aa432d2a. `npm ci` clean.
+- By name, through `gate-tail.sh`: the ten look files of LOOK FRAME 5's AT SEATING, 119 of 119; `dossierRailLive` 20 of 21 red, arm
+  (2) green (the guard, red by design); 140 tests in the one run (257.48 s).
+- THE EIGHTEEN WALKERS by name: the base's 5 files and 10 tests red (`phoneChromeFloor.census` 1, `factLayers.walker` 1,
+  `observedShapeReaders.walker` 4, `proseNumerics` 3, `styleShorthandLonghand.walker` 1), no more; 13 files green; 315 tests.
+- THE SIGNING TOOL: RED 202, LIST 202, EQUAL.
+- First message to the chair at 06:20 UTC.
+
+## UNIT R1, THE RAIL'S PART, GREEN (CONFIRMED, 06:20 to 06:36 UTC; E-81 point 4, E-84; the guard red at fded677660)
+THE GUARANTEES (the guard's, LOOK FRAME 6's section below): THE ACTIONS ARE THE LIVE RUNGS, WORD FOR WORD, HINT FOR HINT, IN THE
+LIVE ORDER, EACH ACTING AS LIVE, THE DISABLED AND THE LAUNCH STATES AS LIVE, BY THE LIVE `computeItems` OVER THE SAME PROPS AND THE
+SAME FOUR STORE READS BY THE SAME EXPRESSIONS; EVERY ACTION DRAWN, NOTHING FOLDS; REGENERATE THROUGH THE SAME CONFIRM IN THE SAME
+WORDS; ON A VISITOR'S PAGE NO ACTION AND NO "ACTIONS", THE RAIL THE LIST ALONE; THE RUNNING VERB BUSY WITH THE LIVE PROGRESS WORDS ON
+ITS HINT LINE, NO GLYPH, NO WORD ADDED TO "ACTIONS"; IN EDIT MODE THE LIST AND EDIT MODE'S TWO PAID VERBS ALONE IN THEIR LIVE WORDS
+AND COSTS; THE HEAD LINE A NATIVE DISCLOSURE; THE ROW "JUMP TO" AND ONE CONTROL "ACTIONS"; THE RAIL ASKS ITS OWN CONTAINER, NEVER
+THE WINDOW, AND HOLDS THE PIN; MOUNTED BY NOTHING.
+THE PART (`src/components/organic/DossierRail.jsx`, sha256 d6dc0bfbed9340a821880bb07a9caeb743804f7476645a0fc2cee3415dafcece; its
+sheet `dossierRail.css`, sha256 3593a7627e0dbfe4e36ca48ba0f72dd1ecbce90b0a33a236c23b7db6fdbe984d):
+- It wraps the tab's page in a frame (`.lk-dr-frame`, the container `lkdr`) and the list (`SectionList`), handing the list the rail's
+  margin (`rail`) and the row's control (`more`). The rail (`aside.lk-dr`, named by the tab's label, as the sample's): the head line
+  `details > summary` ("Jump to", or "Actions" where no list stands, and "Hide"); the body: the list, one hairline, the actions group
+  ("Actions", its label shown only under a list, as the sample's), each rung the kit's verb (`Verb`, its id the rung's id, so that
+  its hint keeps the live rail's own name `{id}-hint`). The row: the list's own row, its last child one disclosure "Actions" holding
+  the same verbs (each description with an id of its own).
+- THE FOUR READS AND THE CONFIRM: copied from `NextActionRail.jsx` by the same expressions (the phase; the count of events; narrated,
+  from the store's two prose layers or the save's; export a purchase by `resolveExportAccess` over the tier, the free export, the
+  cached right), and the live panel's `ConfirmDialog` with its words and its two buttons.
+- THE EXPORT: the live panel wraps it in the launch teaser (`LaunchGatedExport`); the part does the same, and the verb inside says
+  the teaser's state by the kit's `note`, "Available at launch" (the pill's own constant), as the kit's K2 was built to; its popup
+  is carried. A locked purchase rung keeps the live hint whole (its words and the live pill under them).
+- THE PROGRESS: a first narration makes "Polish with AI" busy, a regeneration "Regenerate narrative"; its hint line the hero's
+  progress words, shown at rest (`.lk-dr__act--busy`). Edit mode: "Generate Narrative" / "Regenerate" with edit mode's cost label,
+  by edit mode's own three states (a first narration running: the first verb busy with the progress words or "Weaving…"). They act
+  by the hero's two handlers (`onPolishAi`; `onRegenerateAi` through the same confirm), as the read mode's rungs do; the live edit
+  mode acts by the dossier's own `runNarrativeLayer`: NAMED for the mount, which hands the handlers.
+- THE LIST'S COMPONENT gained only what the measure's (d) names: `rail` and `more`; the rail and the row stand where `more` is
+  handed though no list does (R9); the desk list's pin, its height and its scroll moved to the rail's sheet (R3, R5); the mark's foot
+  reads the dock from what pins the list (the rail round it, or the list alone) in place of the list itself. Its imports unchanged.
+THE ARMS THE PART MET, AND TWO READINGS OF THE GUARD'S OWN CORRECTED, OLD BESIDE NEW (each named to the chair):
+| Arm | Old | New |
+|---|---|---|
+| (1) FIELD BY FIELD | the signature's thirteen names, ending `displayProgress` | the same and edit mode's three, `narrativeEnabled, isConfigured, getCost` (allowed by LOOK FRAME 6's STATE in one hunk, named) |
+| EACH ACTS | every enabled verb calls one handler, once (Regenerate through the confirm) | EACH ACTS AS LIVE: each press of the part does what the same press of the live panel does, row for row (which handlers, how often, which dialog), on five kinds (a draft; canon; narrated; purchases open; staff), and every live press acts. The old arm was red on the part BECAUSE IT WAS NOT THE LIVE BEHAVIOUR: the live Export, where it is the launch teaser (purchases closed, not staff), calls no handler and opens the teaser's dialog |
+FIRST RUN OF THE GUARD ON THE PART: 20 of 21 green, EACH ACTS red ("Export Dossier: expected +0 to be 1"); after the correction 21 of
+21.
+THE PLANTS (each an edit of the part or its sheet, run by name with `-t`, the file restored and its sha256 read equal after each):
+| Plant | Guarantee | Red |
+|---|---|---|
+| PL1 the first rung dropped | every live rung | the eleven kinds and EACH ACTS AS LIVE |
+| PL2 each rung's hint the next one's | hint for hint | the eleven kinds |
+| PL3 a fold of five | nothing folds | the eleven kinds and EACH ACTS AS LIVE |
+| PL4 an action on a visitor's page (the owner read from the handlers alone) | no action there | ON A VISITOR'S PAGE |
+| PL5 the rail asking the window (`@media (min-width: 60rem)`) | its own container | THE RAIL ASKS ITS OWN CONTAINER |
+| PL6 a store read changed (the count of events read as one at most) | the same four reads | a canon town, a later event |
+| PL7 a word of the confirm changed ("preserved" to "kept") | the confirm's words | THE CONFIRM |
+GATES (CONFIRMED, by name, through `gate-tail.sh`, on the tree of the commit): `dossierRailLive` 21 of 21 with the ten look files,
+140 of 140 (256.05 s; `organicSamples` green: no sample page moved, none inlines the part's sheet); `sectionListLive` whole, 26 of 26
+(193.00 s; the five arms red at the base, R3, R5, R5 IN THE RAIL, R9 IN THE RAIL, R8, now green; its other laws held); THE EIGHTEEN
+WALKERS the base's 5 files and 10 tests, the same set by test name, no line naming the part or the list; THE SIGNING TOOL EQUAL, 202
+and 202 (06:36 UTC); eslint on the part, the list's component and the guard: clean.
+NO LIVE FILE IS EDITED, NOTHING IS ROUTED: the part, its sheet and the list's component and sheet are the look's own and nothing
+mounts them; `NextActionRail.jsx` is not touched by this unit. NO WORD A PERSON READS IS NEW: every word of the part is a live
+panel's, edit mode's, the list's or the sample rail's ("Actions", "Hide").
+
+## FOR THE OWNER (old beside new, in a person's words)
+| Where | Old | New |
+|---|---|---|
+| Your dossier's rail (built, not yet on any page) | sample pages drawn by hand | a working part: the tab's sections and every action of today's "Actions" panel in one rail at the left, in today's words and hints and order, every one shown (today's panel hides the sixth under "Show 1 more"); narrower, the "Jump to" row with one "Actions" at its right |
+| Export, before launch, in the rail | today's panel: the purple launch skin, and "Available at launch" in a small pill on hover | the rail's quiet verb with "Available at launch" in words beside it, in the launch hue; a press opens the same "Available at launch" dialog as today |
+| Edit Dossier (Cartographer), before launch, for a free account | its hint and the "Available at launch" pill under it | the same words and the same pill (the pill's drawing is today's, inside the rail) |
+| A narration running | the bar's spinning star and words (a first narration), or only the dimmed overlay (a regeneration) | the running verb in the rail turns inert and its line under it shows the same progress words, no star; the overlay is unchanged (its condition is not this seat's) |
+| Edit mode | the paid verbs in the bar | the rail stands, with the list and those two verbs alone, in those words and costs |
+
+## FOR THE OWNER'S SIGNING
+Nothing: no figure, record, budget or pin moved; nothing stored; no register row.
+
+## FOR THE JOINER
+The part `src/components/organic/DossierRail.jsx` and its sheet `dossierRail.css` are new and mounted by nothing; the list's
+component and sheet (`SectionList.jsx`, `sectionList.css`) change as unit R1 says (the `rail` and `more` slots; the desk list's
+pin, height and scroll moved to the rail's sheet; the mark's foot read from what pins the list). `tests/ui/dossierRailLive.test.jsx`
+and `tests/ui/sectionListLive.test.jsx` are green at this tip. THE ONE LIVE FILE THIS BRANCH EDITS is still
+`NextActionRail.jsx`, by the one word of 48afb1ffe9. THE OVERLAY'S ONE CONDITION (`OutputContainer.jsx`) must also take a first
+narration when the frame's switch comes (E-81 point 4 (ii)). The edit mode's verbs in the rail act by the hero's `onPolishAi` and
+`onRegenerateAi`; the live edit mode acts by the dossier's own `runNarrativeLayer` (its own confirm for a full regeneration): the
+mount decides which it hands. Everything LOOK FRAME 6's "FOR THE JOINER" names stands.
+
+## CLOSE AND RESUME PLAN (written 06:37 UTC 2026-12-12; this seat goes on to unit R2)
+BUILT AND PUSHED: STEP 1; UNIT R1 whole (the part, its two corrected readings, seven plants). NEXT: unit R2's arms, red, pushed
+alone; then R2 green and its plants; then unit M3. A successor starts here:
+1. `npm ci`; read this section whole; run by name the ten look files with `dossierRailLive` (140 of 140), `sectionListLive` whole
+   (26 of 26), the eighteen walkers (the base's 5 files and 10 tests) and the signing tool (202 / 202).
+2. UNIT R2 as the start file words it: (a) the shut form and the ribbon; (b) the two files under `public/`, byte for byte the
+   record's `ribbon/ribbon-body.png` and `ribbon/ribbon-shadow.png`; (c) the key `sf:dossier:rail`; (d) the visitor's measure first
+   (does a visitor's page of today write any key to the device?), a STOP before the visitor's write if none; (e) the phone's row.
+   Read before writing: this part whole (it is short), `dossierRail.css`, the sample's shut rules in
+   `src/components/organic/samples/look/look-rail.css` (the block "SHUT (E-57)") and its `Ribbon` in `LookRail.jsx` lines 85 to 100.
+3. UNIT M3, one minting (the start file's list of pages).
+
 # LOOK FRAME 6 (the eighteenth chair; seated 03:36 UTC 2026-12-12; `git rev-parse HEAD` at seating: b07414065f678b13cbc87aa8f9f7ef3430f7db2a)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-6.txt` on the record (df3fd9663f; "written 03:12 UTC on
 2026-12-12"), with its seating message's four newer things: the context line, 250,000 by this seat's own estimate; no arm pins how

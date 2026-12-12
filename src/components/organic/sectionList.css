@@ -55,12 +55,12 @@
 }
 
 /* R3 · the desk form, by THE LIST'S OWN CONTAINER: the margin always kept, so the column stands in the same place with a list
-   or without one; the list pins by itself under the site's header. */
+   or without one. THE PIN IS THE RAIL'S (dossierRail.css, LOOK FRAME 7, unit R1): the list stands in the rail's column and
+   pins nothing of its own. */
 @container lksl (min-width: 60rem) {
   .lk-sl-sheet { --lk-sl-margin: 13rem; --lk-sl-gutter: clamp(1rem, 2cqi, 1.5rem); display: grid; grid-template-columns: var(--lk-sl-margin) minmax(0, 1fr); }
   .lk-sl-list {
-    display: block; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: var(--lk-sl-dock);
-    max-height: calc(100vh - var(--lk-sl-dock)); overflow-y: auto; box-sizing: border-box;
+    display: block; grid-column: 1; grid-row: 1; align-self: start; box-sizing: border-box;
     padding: clamp(1.25rem, 2.5cqi, 2rem) 0.5rem 1rem var(--lk-sl-gutter);
   }
   .lk-sl-column { grid-column: 2; grid-row: 1; }

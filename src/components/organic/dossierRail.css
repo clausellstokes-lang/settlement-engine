@@ -1,0 +1,65 @@
+/* dossierRail.css: THE RAIL, the live part's sheet (LOOK FRAME 7, unit R1, the eighteenth chair, 2026-12-12; organic/DossierRail.jsx).
+   The sample rail's drawing (E-52 point 2, E-81 point 4) for a part the app may import, every selector under .lk-dr or
+   .lk-dr-frame. THE RAIL ASKS ITS OWN CONTAINER (the frame round the tab, 60rem and wider), NEVER THE WINDOW, and HOLDS THE PIN
+   the list held before it (the list's desk form now stands inside the rail and pins nothing). No new colour: the rail's ground
+   is the sheet's, its rules the page's hairline, the verbs the kit's verb drawing. No filled box, icon, stripe, pill, rounded
+   corner or shadow. The header the rail docks under is the list's one property (--lk-sl-dock, sectionList.css). */
+
+.lk-dr-frame { container: lkdr / inline-size; --lk-dr-pad: 0.75rem; }
+.lk-dr { display: none; }
+
+/* THE VERBS, in the rail and in the row's menu alike: one line each and no box (the kit's verb draws each). A running verb
+   shows its hint line, the progress words, at rest. */
+.lk-dr__verbs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.lk-dr__act { display: flex; flex-direction: column; min-height: 2.25rem; justify-content: center; }
+.lk-dr__act--busy .lk-verb__hint { display: block; }
+
+/* NARROWER THAN 60rem: THE DOCKED ROW (the list's own row). "Jump to" at its left; at its right one control, "Actions", a word,
+   which opens every verb. With no list the row holds "Actions" alone, at its right. */
+.lk-dr-row__more { position: relative; flex: none; margin-left: auto; }
+.lk-dr-row__ctl {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem;
+  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong);
+  text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
+}
+.lk-dr-row__ctl::-webkit-details-marker { display: none; }
+.lk-dr-row__menu {
+  position: absolute; right: 0; top: 3rem; z-index: 3; box-sizing: border-box; width: min(18rem, calc(100cqi - 2rem)); padding: 0.5rem 0.9rem;
+  background-color: var(--_ground); border: 1px solid var(--_hairline);
+}
+/* NARROWER THAN 30rem: the opened list spans the row. */
+@container lkdr (max-width: 29.99rem) {
+  .lk-dr-row__more { position: static; }
+  .lk-dr-row__menu { left: 0; right: 0; top: 100%; width: auto; }
+}
+
+/* A DESK, BY THE RAIL'S OWN CONTAINER: ONE RAIL ON THE LEFT, in the list's margin, pinned under the site's header, never running
+   past the window. */
+@container lkdr (min-width: 60rem) {
+  .lk-dr {
+    display: flex; flex-direction: column; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: var(--lk-sl-dock); z-index: 2;
+    max-height: calc(100vh - var(--lk-sl-dock)); box-sizing: border-box; padding: 0 0.5rem 0 var(--lk-sl-gutter); background-color: var(--_ground);
+  }
+  /* THE HEAD LINE, a native disclosure: "Jump to" (or, with no list, "Actions") and "Hide". */
+  .lk-dr > details { flex: none; }
+  .lk-dr > details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; border-bottom: 1px solid var(--_hairline); }
+  .lk-dr > details > summary::-webkit-details-marker { display: none; }
+  .lk-dr__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
+  .lk-dr__hide {
+    margin: 0 0 0 auto; display: inline-flex; align-items: center; min-height: 2.75rem;
+    font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong);
+    text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
+  }
+  /* THE BODY: the list, which scrolls inside itself where the list and the actions do not both fit; one hairline; the actions,
+     which stay whole. */
+  .lk-dr__body { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; }
+  .lk-dr > details:not([open]) + .lk-dr__body { display: none; }
+  .lk-dr .lk-sl-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: var(--lk-dr-pad) 0; }
+  .lk-dr__actions { flex: none; border-top: 1px solid var(--_hairline); padding: var(--lk-dr-pad) 0 1rem; }
+  .lk-dr__body > .lk-dr__actions:first-child { border-top: 0; }
+  .lk-dr__actions > .lk-dr__label { display: block; margin: 0 0 0.25rem; }
+}
+
+@media print {
+  .lk-dr, .lk-dr-row__more { display: none !important; }
+}

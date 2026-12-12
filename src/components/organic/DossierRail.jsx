@@ -1,0 +1,165 @@
+import { useState } from 'react';
+import { useStore } from '../../store/index.js';
+import { computeItems } from '../settlement/NextActionRail.jsx';
+import { resolveExportAccess } from '../BuyThisDossier.jsx';
+import { purchasesOpen } from '../../lib/launchGate.js';
+import { ConfirmDialog } from '../primitives/Dialog.jsx';
+import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
+import { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
+import { Verb } from './Devices.jsx';
+import SectionList from './SectionList.jsx';
+import './dossierRail.css';
+
+/**
+ * organic/DossierRail.jsx: THE RAIL AS A LIVE PART OF THE LOOK (LOOK FRAME 7, unit R1, the eighteenth chair, 2026-12-12; the
+ * measure of LOOK FRAME 5's STATE, section "UNIT R"; the chair's rulings E-81 point 4 and E-84). MOUNTED BY NOTHING: the
+ * hero's mount is a later unit's. Its guard is tests/ui/dossierRailLive.test.jsx, with the rail's arms of
+ * tests/ui/sectionListLive.test.jsx.
+ *
+ * It wraps a tab's page as the section list does, and carries, in one rail at the left of a desk: THE HEAD LINE (a native
+ * disclosure: "Jump to", or "Actions" where no list stands, and "Hide"); THE LIST (organic/SectionList.jsx, as it is); one
+ * hairline; THE ACTIONS, one line each and no box, by the kit's verb. Narrower than its container's 60rem it is the list's
+ * docked row, "Jump to" at its left and one control "Actions" at its right. THE RAIL ASKS ITS OWN CONTAINER, never the window,
+ * and holds the pin (dossierRail.css).
+ *
+ * THE ACTIONS ARE THE LIVE RUNGS: the live panel's own `computeItems` (settlement/NextActionRail.jsx) over the props the hero
+ * hands that panel and over THE SAME FOUR STORE READS BY THE SAME EXPRESSIONS (the phase, the count of events, whether the town
+ * is narrated, whether export is a purchase; E-84 point 3); every rung drawn, nothing folds (E-81 point 4 (iv)); the export
+ * the live launch teaser (LaunchGatedExport), its state said by the kit's note; Regenerate through THE SAME CONFIRM IN THE SAME
+ * WORDS. ON A VISITOR'S PAGE (no save, where the live hero mounts no panel) there is no action and no "Actions": the rail is the
+ * list alone. THE PROGRESS (E-81 point 4 (ii)): the running verb busy, its hint line the live progress words, no glyph.
+ * EDIT MODE (E-81 point 4 (v)): the list and, under "Actions", edit mode's two paid verbs alone, in edit mode's own words and
+ * with the cost edit mode computes (dossier/DossierNarrativeButtons.jsx); they act by the same two handlers the read mode's
+ * rungs call.
+ */
+
+const ACTIONS = 'Actions';
+const HIDE = 'Hide';
+const JUMP = 'Jump to';
+
+/** The export's verb inside the live launch teaser: the teaser's state said in the kit's note, its popup carried. */
+function GatedVerb({ launch = false, 'aria-haspopup': haspopup, ...verb }) {
+  return <Verb {...verb} launch={launch} haspopup={haspopup} note={launch ? AVAILABLE_AT_LAUNCH : null} />;
+}
+
+/** The actions, one line each: `place` names the copy (the rail's, or the row's menu), so that each description has its own id. */
+function Verbs({ acts, place }) {
+  return (
+    <ul className="lk-dr__verbs">
+      {acts.map((a) => {
+        const verb = { id: place === 'rail' ? a.id : `${a.id}-${place}`, onAction: a.onAction, main: a.main, hint: a.hint, disabled: a.disabled, busy: a.busy, children: a.words };
+        return (
+          <li key={a.id} className={a.busy ? 'lk-dr__act lk-dr__act--busy' : 'lk-dr__act'}>
+            {a.gate ? <LaunchGatedExport block><GatedVerb {...verb} /></LaunchGatedExport> : <Verb {...verb} />}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/**
+ * The rail round a tab's page.
+ * Props: the list's own three (`name`, `names`, `children`); what the hero hands the live panel (`settlement`, `save`,
+ * `handlers`, `simulated`, `canEdit`, `galleryPublished`); `editMode`; the narration's three the hero holds (`aiLoading`,
+ * `aiRegenerating`, `displayProgress`); in edit mode, what edit mode's paid verbs are handed (`narrativeEnabled`,
+ * `isConfigured`, `getCost`).
+ */
+export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null }) {
+  // THE FOUR READS, by the live panel's own expressions (NextActionRail.jsx).
+  const phase      = useStore(s => s.phase);
+  const eventCount = useStore(s => s.eventLog?.length ?? 0);
+  const aiSettlement = useStore(s => s.aiSettlement);
+  const aiDailyLife  = useStore(s => s.aiDailyLife);
+  const narrated = !!(
+    aiSettlement || aiDailyLife
+    || save?.aiData?.aiSettlement || save?.aiData?.aiDailyLife
+  );
+  const purchasesAreOpen = purchasesOpen();
+  const saveId = save?.id ?? null;
+  const authTier = useStore(s => s.auth?.tier);
+  const canExportFreely = useStore(s => (typeof s.isElevated === 'function' && s.isElevated())
+    || (typeof s.canExport === 'function' && s.canExport()));
+  const cachedEntitlement = useStore(s => (saveId ? s.dossierEntitlements?.[saveId] : undefined));
+  const exportIsPurchase = !resolveExportAccess({
+    tier: authTier, canExportFreely, saveId, entitled: cachedEntitlement === true,
+  }).allowed;
+
+  // THE CONFIRM, as the live panel holds it.
+  const [confirmRegen, setConfirmRegen] = useState(false);
+  const owner = !!save && !!handlers;
+  const railHandlers = owner && handlers.onRegenerateAi
+    ? { ...handlers, onRegenerateAi: () => setConfirmRegen(true) }
+    : handlers;
+
+  /** @type {{ id: string, words: string, hint?: any, onAction?: () => void, main?: boolean, disabled?: boolean, busy?: boolean, gate?: boolean }[]} */
+  let acts = [];
+  if (owner && editMode) {
+    // EDIT MODE's two paid verbs, by its own states and words (DossierNarrativeButtons.jsx): no narrative and none running,
+    // "Generate Narrative"; a first narration running, the same verb busy with the progress words; else "Regenerate".
+    if (narrativeEnabled) {
+      const costLabel = isConfigured ? ` (${getCost('narrative')} credits)` : '';
+      const weaving = aiLoading && !aiRegenerating;
+      const regenerating = aiLoading && aiRegenerating;
+      acts = [(!aiSettlement && !aiLoading) || weaving
+        ? { id: 'edit-generate', words: `Generate Narrative${costLabel}`, onAction: handlers.onPolishAi, busy: weaving, hint: weaving ? (displayProgress || 'Weaving…') : null }
+        : { id: 'edit-regenerate', words: `Regenerate${costLabel}`, onAction: railHandlers.onRegenerateAi, busy: regenerating, hint: regenerating ? (displayProgress || 'Regenerating…') : null }];
+    }
+  } else if (owner) {
+    const items = computeItems({
+      phase, eventCount, narrated, simulated, settlement, save, handlers: railHandlers, canEdit, galleryPublished,
+      purchasesAreOpen, exportIsPurchase,
+    });
+    const first = items.findIndex((it) => it.primary);
+    const running = aiLoading ? (aiRegenerating ? 'regenerate' : 'polish') : null;
+    acts = items.map((it, i) => {
+      const busy = it.id === running;
+      return { id: it.id, words: it.label, onAction: it.onClick, main: i === first, disabled: !!it.disabled, busy,
+        hint: busy && displayProgress ? displayProgress : (it.hint ?? null), gate: !!it.exportGate };
+    });
+  }
+
+  const has = acts.length > 0;
+  const rail = (list) => (
+    <aside className="lk-dr" aria-label={name}>
+      <details open>
+        <summary>
+          <span className="lk-dr__label" aria-hidden="true">{list ? JUMP : ACTIONS}</span>
+          <span className="lk-dr__hide">{HIDE}</span>
+        </summary>
+      </details>
+      <div className="lk-dr__body">
+        {list}
+        {has && (
+          <div className="lk-dr__actions" role="group" aria-label={ACTIONS}>
+            {list && <span className="lk-dr__label" aria-hidden="true">{ACTIONS}</span>}
+            <Verbs acts={acts} place="rail" />
+          </div>
+        )}
+      </div>
+    </aside>
+  );
+  const more = has ? (
+    <details className="lk-dr-row__more">
+      <summary className="lk-dr-row__ctl">{ACTIONS}</summary>
+      <div className="lk-dr-row__menu" role="group" aria-label={ACTIONS}><Verbs acts={acts} place="row" /></div>
+    </details>
+  ) : null;
+
+  return (
+    <div className="lk-dr-frame">
+      <SectionList name={name} names={names} rail={rail} more={more}>{children}</SectionList>
+      {owner && (
+        <ConfirmDialog
+          open={confirmRegen}
+          tone="warning"
+          title="Regenerate the narrative?"
+          body="The current narrative and daily-life prose will be replaced by a fresh pass, and this spends credits. Chronicle history is preserved."
+          confirmLabel="Regenerate"
+          onConfirm={() => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }}
+          onCancel={() => setConfirmRegen(false)}
+        />
+      )}
+    </div>
+  );
+}
