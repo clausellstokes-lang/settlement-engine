@@ -1368,3 +1368,48 @@ SERVED HARNESS IS RUN" says; particulars from the chair by message):
 2. UNMARKED: the chair's question (E-53 point 2 (c)), by execution on every road beside a marked control; the fact by
    message, a label and one word here.
 3. FORMER: the guarantee's new sentence for a successor (E-53 point 2 (b)); what a cure needs went to the chair by message.
+
+# SERVER-VEIL 17 (seat of the eighteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating 8d174b51b29e492397d60a5fbb217e05c041ec25, CONFIRMED by `git rev-parse HEAD` after a fast-forward; opened 2026-12-11 23:50 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee; every particular of a find went to the chair by
+message only (rule 13). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## UNIT 1, STALE: FOUND AGAIN BY MEASURE, THEN CURED (2685ac3f0; written 2026-12-12 00:17 UTC)
+THE MEASURE (CONFIRMED; a scratch test, git-excluded, moved out of tests/ before this push): a maker's hides written by
+the curate panel's own model (from the DM's view and the players'), then the town changed by its maker, served as anon on
+the gallery road and the party link's road, a town that hides a power beside one that hides none, each beside a control
+(the hides written on the town as it stands: none). The table went to the chair by message.
+| label | word |
+| --- | --- |
+| STALE | did not hold at 8d174b51b (the guarantee's second sentence); CURED (below) |
+| STALE-KEY | a further form found by the same measure; sent to the chair for a ruling; NOT BUILT |
+THE GUARANTEE: ON A TOWN WHOSE MAKER HID A POWER, EVERY ADDRESS OF A CARD OR OF A CARD'S FIELD THAT A MAKER'S HIDE HOLDS
+NAMES A CARD THE SERVED PAGE DRAWS, ON EVERY ROAD, WHENEVER THE HIDE WAS WRITTEN; AN ADDRESS THAT NAMES NO CARD OF THE
+RECORD LEAVES THE SERVED COPY WITH ITS WHOLE ENTRY, AND THE PAGE IS THE SAME WITHOUT IT. The served copy only: the maker's
+row is what was written; no key moves; a town that hides no power is served as before.
+BUILT: 217 (10) `_gallery_unseen_veil_addresses` (one clause after the one rule: the record's true ids, and an address
+of a kind the veil addresses whose id is neither drawn nor a true id leaves). Client twin:
+`src/domain/display/unseenCaptureIds.js :: unseenVeilAddresses`, the same clause in the same place.
+A NAMED LIMIT: an event the page keys by a hash of its whole value has no id the chain computes, so while the page draws
+any such event, an address of that hash form stands (it names no name).
+THE ARMS (`tests/security/servedStaleAddresses.pglite.test.jsx`, 4 of 4 green at 2685ac3f0; the case set: a made town
+with every kind of card, one person and one event without an id of their own, eleven changes of the town, and two towns
+born at the dial with three changes each; the maker's hides from the DM's view and the players'):
+- (o) every address served names a card the served page draws, both roads, after each change; the controls carry none.
+  RED FIRST at 8d174b51b. PLANT the server's new clause read false: red.
+- (p) the page (its record and its rendered output, through the production door) is the same with and without the
+  entries left out. RED FIRST at 8d174b51b (no entry left out). PLANT the clause leaving out a drawn power's entries: red.
+- (q) a town that hides no power: its hides served as the maker wrote them, both roads; as the maker, the row (town and
+  overrides) is what was written. Green at 8d174b51b and here. PLANT the hidden names' guard removed: red.
+- THE TWIN: the chain against the client over the whole case set, both views. Green at 8d174b51b (both sides unchanged)
+  and here. PLANT the client's clause read false: red.
+  Every plant restored: 217 sha256 be4b55213c57805ec284439d52490f78cb74cfe67b0fded3a18ae034c1c26be1, the twin
+  76cdbf720def439805ee5a2cdc846bd513628e8021a8c6d65d5f5faacd9207a5, the arm
+  fe4c69d20abcaa3e8bcfdc4bdaebef6fadeae53ffd4696fbfb47c91e0ef82e78, each equal before and after (four plants).
+GREEN BY NAME (one run, 309 of 309): the arm; `servedHeldCopies`, `servedReadCost`, `capturedHiddenPowerIds`,
+`servedVeilAddresses`, `hostedDefaultGrants`, `closeHead214`, `servedRefsKept`, `migration213AccessClosures`,
+`hiddenPowerAnyCase`, `hiddenPowerAnyCaseOnHistoryTab`, `servedVeilHelperGrants`, `partyLiveVersion`,
+`savedMapsGuardGrant`, `gallerySanitizeAllowlist.contract`, `pgliteHookTimeoutRatchet`, `migrationSearchPathPin`,
+`migrationGrantPosturePin`, `negativeAssertionAnchor.walker`. `typecheck:domain:strict` (1113, the ceiling); eslint on the
+changed files. No existing test's text was edited; no new helper (the grant register is unchanged).
+NEXT: unit 2 (UNMARKED), unit 3 (FORMER), then the hash run and the md5 table (unit 4).
