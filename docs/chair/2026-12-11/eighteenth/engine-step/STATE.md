@@ -1,3 +1,40 @@
+# ENGINE STEP 2
+
+`git rev-parse HEAD` at seating: `729fde65025b6c5a6f55183e4975600010fb8458` (the lane by name at seating; the expected tip, equal letter for letter; no fast-forward was needed).
+
+A builder seat of the eighteenth chair, the engine step's second sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-2.txt` on the record at `821b4f421f` (its first paragraph ends "written 17:22 UTC on 2026-12-12)"); it binds ENGINE STEP 1's start file's standing paragraphs. Every time below is from `date -u`. Written 17:58 UTC on 2026-12-12.
+
+## THE BASE (sent to the chair; its head time, "17:58 UTC", was NOT read from the clock: it was sent before 17:58 UTC, corrected here and in the next message)
+
+| Item | Read |
+|---|---|
+| Lane by name | `729fde6502`, HEAD there, clean |
+| Account's lane merged by name | `e9cab506d6` (SUPPLY 5's close: X, lists G and W, the far road's seventh) by an ordinary merge, `b9753626b5`, no conflict |
+| The 19 gate files of ENGINE STEP 1's STATE (five supply files, the maker's roads set, the two arms, `desertWithholdsHouses`) | 916 of 917. RED: `tests/generators/depositWithholding.test.js` "r2r-village-13: no Mine stands where the record names none of its grounds". THE MERGE'S: list G makes the mine win `precious_metals`, which that village names (its grounds by execution: ancient_grove, foraging_areas, precious_metals, river_fish), so the Mine stands on its own ground and `depositWithholdsHouse` answers false. Named to the chair, NOT CURED |
+| Push gates | ratchet 167 (ceiling 167); strict 1113 (ceiling 1113); lint 0 errors |
+| Reds, 23 files in one run by name (the named set, the walkers, the eight holders, `dataFlowContract`) | 47 failed in 18 files: the named set as ENGINE STEP 1 gives it (with the base's prose manifest 3, herald desk 1, edit pins 2, fork census 2) and THREE MORE, below. Green: `tradeListWriters`, `presumedThings`, `dataFlowContract`, `generatorVersionRelease`, `goldenViewModel` |
+| `tests/lint/presumptionClasses.walker.test.js` | red 1: three undeclared lines of `src/data/supplyRecipes.js` (lists G and W). Green at `729fde6502`: THE MERGE'S, the supply lane's file |
+| `tests/lint/writerReach.walker.test.js` 9 (named 1), `tests/lint/observedShapeReaders.walker.test.js` 5 (named 4: the world's wizard-news counts) | at unit 2's parent `03121da1d0`: 1 and 4; at `729fde6502`: 9 and 5. UNIT 2 MOVED THEM (its gates ran no walker, so its STATE did not name them). NAMED RED for the chair's signing; nothing taken again |
+
+## UNIT 2B: THE GOLDEN ROWS UNIT 2 MOVES (a measure pushed alone; nothing of the product changed; NO GOLDEN TAKEN AGAIN)
+
+TOOL: `tools/golden-rows.mjs <old-tree> <new-tree> <out.md> [scratch]` with its child `tools/golden-digest.mjs`: births the generator golden master's own corpus (its 525 configs, the tree's own `goldenCorpus()` and `keyOf`) in each tree exactly as `generatorGoldenMaster.test.js :: hashFor` does, and compares row by row: the golden's own hash old beside new, the fields moved at the record's top two levels, the roster rows out and in; and each row against the STORED manifest (read, the same file in both trees). TABLE: `data/u2b-golden-rows.md`, unit 2's parent `03121da1d0` beside unit 2 `729fde6502`.
+
+| Row | Read |
+|---|---|
+| Red against the stored manifest | 525 of 525 at BOTH trees (the manifest predates the lanes since its last signing; the holder is red 1 either way) |
+| MOVED BY UNIT 2 | 4 ROWS, all towns: `town|germanic|auto|random_trade|civilized|gm-seed-a` (salt works withheld), `town|germanic|mountain|random_trade|civilized|gm-seed-a` (salt works withheld; a cascade row "Weavers/Textile workers" in), `town|germanic|auto|random_trade|civilized|gm-seed-c` (stone quarry withheld), `town|germanic|mountain|random_trade|civilized|gm-seed-c` (stone quarry withheld) |
+| Their fields | 43 fields at the top two levels, each row's in the table (the services, the economy's lines, compound and safety, the institutions, the people, the powers, the ties, the coherence receipt; the second row also its lists, income and resource analysis) |
+| Newly red, or healed | none |
+
+FOR THE CHAIR'S SIGNING (E-49 point 1 (c)), not taken again: the four rows above, on this table and the chair's read of unit 2's diff.
+
+## RESUME PLAN (ENGINE STEP 2; a successor starts here alone)
+
+Read COMMON, the start file `prompts/START-ENGINE-STEP-2.txt`, this section, ENGINE STEP 1's section below, the record from E-115 to its end. `npm ci`. Worktrees outside the repository with `node_modules` linked for the tools that compare two trees.
+
+BUILT: the base (the merge `b9753626b5`); unit 2B (this push). NEXT: UNIT 3'S PROPOSAL, ONE MESSAGE, NOTHING BUILT, on the line ruled at 16:48 UTC (E-121 point 5 (c)), from `tools/u3-measure.mjs` (`data/u3-measure.md`): the writer's shape and file, the import writers it retires and what each one's draw needs, the trailing marks' fate and readers, M2's import readers and how each reads a stored town's old labels, the order of the stored list by measure, the four towns old beside new; then END THE TURN for the chair's ruling. Merge the account's lane at its tip by name at each unit's start (SUPPLY 6 builds animal feed on it). OWED TO THE CHAIR'S WORD: the arm's case `r2r-village-13` (red by list G, not cured); the walkers unit 2 moved (named red above).
+
 `git rev-parse HEAD` at seating: `4db384db8cfd2497dc840b80cbf73c5e1783a42b` (the measure's lane by name at 15:50 UTC).
 
 # ENGINE STEP 1: STATE (a builder seat of the eighteenth chair; the engine step's first sitting)
