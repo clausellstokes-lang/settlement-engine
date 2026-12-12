@@ -101,6 +101,27 @@ A CONSEQUENCE, NAMED, NOT COUNTED: a want of a raw good a ground here gives (fur
 feed among the proposals) makes it a good with a taker, MAY and not MUST, in a town where the want is active: sold there only
 where today's list names it. The build's run counts it.
 
+PUSHED `86bb11b34a86bc3dbcdefe7c69d8e8e434efa303` (with the grove count; hook exit 0). The list sent to the chair; the turn
+ended there.
+
+## THE PRESUMPTION WALKER'S RED ON THE LANE, CURED (the chair's message of 17:58 UTC, held) (BUILT, the commit after this line)
+
+ENGINE STEP 2 merged the lane at `e9cab506d6` and found `tests/lint/presumptionClasses.walker.test.js` red by this lane's file
+alone. Run by name at `86bb11b34a`: red, 1 of 17, its three NEW undeclared lines all in `src/data/supplyRecipes.js`, all
+ruling sentences of list G (unit AF added none): the beekeeper's (`goods:none` by "beeswax", `resource:none` by "honey") and
+the mine's (`resource:none` by "deposits"). THE CURE IN THEIR WORDS ALONE, the rule book (`presumptionClasses.shared.mjs`)
+read as it stands and the walker and its register untouched (BG1): the beekeeper's sentence now reads "its wax its own, by the
+beekeeper's catalogue sentence" (the catalogue's sentence cited by its place, not quoted); the mine's "the gem ground and the
+precious-metal ground". No field of any recipe moves; what the tables mean is unchanged.
+
+| Step | Result |
+|---|---|
+| Red at the base | the walker 1 of 17 (three lines) |
+| Green | the walker 17 of 17 and the five supply files 745 of 745 (762) |
+| Plants | each old sentence put back reds the walker (1 of 17, twice); sha256 EQUAL after (recipes `878ee247...`) |
+
+FROM HERE EVERY PUSH OF THE LANE RUNS THAT WALKER BY NAME BESIDE THE FIVE FILES (the chair, 17:58 UTC).
+
 # SUPPLY 5: STATE (the one supply builder of the eighteenth chair; this section first)
 
 a32e9da9a2b1f96b150a4275650d99ae8fa12666
