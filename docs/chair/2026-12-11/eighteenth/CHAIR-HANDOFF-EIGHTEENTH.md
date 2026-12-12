@@ -7721,3 +7721,111 @@ The pick-up file beside this one is kept current; this file is the record of rul
     switch: the pictures in the app, old beside new, by a pictures seat (Institutions' were taken once, before the
     owner's order was built); K7 picked when the look's lane has it; the security reader's read of each players' face.
     Its resume plan is in the houses' STATE at `ff035b0a22`.
+
+- **E-107 LIST K RULED ROW BY ROW; A SEAT'S CHECKOUT MAY STAND ON AN OLDER COMMIT OF ITS LANE; THE PEOPLE'S BASE REDS
+  PLACED; THE LOOK LANE'S NEXT START FILE (written 11:50 UTC on 2026-12-12).**
+  - 1. PUSH 103 LANDED at 11:40:30 UTC: the record's remote equal to its head at
+    `e5f3566ab94921db06491134ed67de78628f7435` (E-106). The hook exited 0.
+  - 2. SUPPLY 3.
+    - (a) IT HOLDS ALL FOUR OF THE CHAIR'S MESSAGES (its message queued 11:34:44 UTC), and names why they looked
+      unheld: THEY REACHED IT ONLY WHEN A TURN OF ITS OWN ENDED, so its messages of 11:09, 11:19, 11:26 and 11:33 were
+      written without them. FOR THE CHAIR FROM NOW: a ruling to a seat that works in long turns goes with the priority
+      that joins its running turn; the ruling of (c) went twice, the second copy so.
+    - (b) LIST K PROPOSED, NOTHING BUILT: `cca677a4614c7b42ec6ac4a35da73861967d1fb0` (queued 11:34:05 UTC; the lane by
+      name at that commit at 11:38 UTC). The list is `supply-account/data/K-list.md`, made by `tools/k-list.mjs`,
+      which fails on a row with no proposal: every row of the engine's table (`src/data/finishedGoodsCategory.js ::
+      INSTITUTION_FINISHED_GOODS_DEMAND`), consumers and suppliers, matched BY CATALOGUE ID; where a name equals the
+      keyword the match is READ, otherwise the one id whose name begins with it is JUDGED (ten rows); beside each row
+      what the engine's fragment matcher also reaches. It supersedes SUPPLY 2's fragment-cut list. In sum: of 38
+      consumers not yet built, wants on 16 and none on 22; of the suppliers, 8 make their good today, 3 were proposed
+      new and 8 not carried.
+    - (c) RULED BY THE CHAIR at 11:44 UTC, after reading the list whole, the engine's table with its comments, and the
+      recipes and goods on the lane. ACCEPTED AS PROPOSED, every row not named in (d): no want where a need holds the
+      category; no want for the palisade, the veterans' hall, the harbour master, the massive walls, the auction house
+      and the row named by id only; the adventurers' two houses and the theaters' one recipe (a use becomes a want);
+      the three hospitals (candles, incense: READ from the engine's own comment on that row); the docks, the barge
+      company and the ferry (rope); the shipyard (rope, canvas); the bardic college (clothing); the alchemist shop
+      (reagents); the academy of magic (paper a want, books stay a use); THE BLACKSMITH AND THE BLACKSMITHS (3 TO 10)
+      MAKE ARMS; every "not carried" row (the part-time smith, the smelter, the beekeeper, the managed forest, the
+      dyer, the apothecaries for reagents, the foraging grounds); every row made today.
+    - (d) CHANGED BY THE CHAIR, FIVE.
+      - (i) THE APOTHECARY DOES NOT MAKE INCENSE: not carried. The engine's own head over the religious rows says the
+        goods "are almost never produced locally" and are imported "by default", and its apothecary covers "some" of a
+        demand; an account without quantities would turn one apothecary into the whole town's incense, in most towns.
+        Incense stays brought in for the houses that want it, as unit N counted. That no house makes incense is list
+        W's.
+      - (ii) THE ALCHEMIST QUARTER WANTS NO CLASS NAME. The seat proposed the good the engine's label resolves to,
+        which the goods' table marks a class; the table's head says nothing yields a class, and no recipe takes one
+        today. RULED BY CLASS: NO RECIPE TAKES A CLASS NAME. The engine's label says "rare minerals": the want is one
+        list of the table's own minerals, sulfur first, then alum, then mineral salts (JUDGED by the chair). It gives
+        those three a taker: one ground gives them and nothing takes them today.
+      - (iii) THE DYER: the seat's "not carried" stands and THE CHAIR'S LEANING OF E-104 POINT 5 IS WITHDRAWN (that
+        the dyer's finished cloth serves the luxury quarter's need of fine cloth). The engine's head says the luxury
+        rows take cloth "that local wool cannot substitute", the goods' table keeps fine cloth apart, and a luxury
+        quarter that takes no fine cloth wherever a dyer stands would read false.
+      - (iv) THE BOWS FOLLOW ARMS wherever a consumer of the military rows takes arms, need or want: after arms and
+        before bar iron in the need (E-104 point 4 (j)); the warden's lodge wants arms, then bows; the adventurers'
+        two houses want arms, then bows, then fine arms. Not the dungeon delving supply district, a maker.
+      - (v) A SHARED RECIPE IS SPLIT WHERE THE CHANGE IS NOT TRUE OF EVERY ID THAT SHARES IT. Two seen by the chair on
+        the lane: the part-time resident smith shares the blacksmith's written recipe, and the divine healer of the
+        first level shares the small hospital's. Each gets its own written recipe, equal to today's: the part-time
+        smith makes no arms; the healer gains no want, since the engine's table does not name it. For every other
+        recipe it changes the seat names each id that shares it and why the change is true of it, or splits it the
+        same way.
+    - (e) THE THREE THINGS THE SEAT NAMED AND DID NOT PROPOSE. Paper (no recipe makes it and no ground gives it): list
+      W's. THE WATER ROUTE IS NOT CARRIED, ruled: the engine fires its maritime rows only on a water route; in the
+      account a house that wants rope wants it over whatever road is open. The engine's export line for a smith's
+      surplus resolves to tools and arms: nothing to rule; the run says how law 4 moves once the smiths make arms.
+    - (f) THE CHAIR'S LEANING FOR LIST W, not an order: a good that the engine's own words name as brought in by
+      default may be proposed as A GOOD OF THE FAR ROAD: marked so in the goods' table, always brought in, never made
+      here, each on the list for the chair's ruling (incense by the religious rows' head; fine cloth and dyes by the
+      luxury rows' head). Every other good taken and made nowhere needs a maker READ or JUDGED from the catalogue's
+      own sentences. This would amend the letter of "the world closes" (E-104 point 4 (f)) and is not ruled until the
+      list is read.
+    - (g) WHEN AND WITH WHAT PROOF: K's rows are tables; ONE commit next after L with F and before S, pushed alone:
+      red first, a plant for each kind of row, the five supply tests by name, the run again old beside new. IN THAT
+      RUN'S MESSAGE: the laws; the houses by state; the median brought in and sold by tier; ARMS by tier (the towns
+      that bring arms in, old beside new; the towns where arms are made and no one here takes them); the towns that
+      bring in rope, canvas, reagents, sulfur, clothing, cloth and paper for these wants, by tier; the owner's city
+      old beside new. WHAT THE CHAIR WATCHES: the account holds no quantities, so a blacksmith's arms meet every
+      military house of its town, and where no one takes them they are sold; if that puts arms on the sold list of
+      many small places, the chair rules again on the figures.
+    - (h) ITS ORDER NOW: L with F; K's rows; then S, D, H (keeping a house's want out of a thorp while the townsfolk's
+      own wants are brought in, an arm for each), X; each pushed alone with the run again; then the lists G and W. Its
+      line 420,000 by its own estimate; it estimated 275,000 at 11:34 UTC.
+  - 3. A SEAT'S CHECKOUT MAY STAND ON AN OLDER COMMIT OF ITS LANE. SITE-PAGE CREATE T STOPPED at its tip read (queued
+    11:34:19 UTC): the lane by name stood at the expected tip, but its container's checkout stood on `8b28637c92`, a
+    commit of an earlier seat of the lane, 28 commits behind, nothing ahead, the worktree clean. Its stop was right by
+    the letter of its seating message. RULED at 11:37 UTC: fetch the lane by its explicit refspec and fast-forward
+    with --ff-only; never a reset, never a checkout that discards, never a force. DONE (queued 11:47:41 UTC): its HEAD
+    equal to `2c67e01da2a614866ce8163763151e31ac56391c` letter for letter. LOOK LEDGER 7 met the same at its seating
+    and cured it the same way by itself. FROM NOW A SEATING MESSAGE SAYS IT: a HEAD that is a strict ancestor of the
+    expected tip, with nothing ahead and a clean worktree, is fast-forwarded and named in the seat's first message;
+    anything else that differs is a STOP.
+  - 4. SITE-PAGE CREATE T's BASE: 58 test files by name at `2c67e01da2` (the lane's gate list with
+    `foundryWorldModule` added), 56 green, 2 red, both known: the prose-numerics test (the base's own, named in the
+    lane's STATE) and `foundryWorldModule` (placed on the fourth join's line; the pick-up file's joiner item 45). It
+    builds cure (e) first.
+  - 5. LOOK PEOPLE 2's BASE (its first message, queued 11:30:05 UTC): it holds its seating; its HEAD equal to the
+    lane's tip `88e4dab753`; the pattern guard 12 of 12 and the voices' seven files 43 of 43; the signing tool EQUAL
+    at 202 and 202. THE 25 WALKER FILES BY NAME: 8 files red, 18 tests, 415 pass; the same 18 failing lines at
+    `dac8870aee`, the houses' lane's commit its branch was cut from, by its diff. NONE IS THE PEOPLE'S. PLACED BY THE
+    CHAIR FROM THE RECORD: seventeen of the eighteen are the lines the houses' STATE names as its base's own in its
+    walkers' tables (the security census's pinned total; the prose-numerics test; the prose-wiring census, 9; the fact
+    layers; the phone chrome floor; the style walker's floor; the writer-reach walker). THE EIGHTEENTH IS NEWER:
+    `economyReadModelCoverage.walker` reads the samples' registry (`src/components/organic/samples/look/registry.jsx`)
+    as unclassified, where the houses' STATE had that walker green at LOOK HOUSES 3's table. By the chair's read it is
+    the houses' lane's own: ONE ROW FOR A WALKER, owed by the houses' next seat, which places it first by a bisect
+    along the first parent. The people's seat does not cure it: one writer a cure, and the two lanes meet at the join.
+  - 6. THE LOOK LANE'S NEXT START FILE, pushed with this entry: `prompts/START-LOOK-LEDGER-8.txt`. A SHORT SITTING on
+    `lane/dossier-look-f2-2026-12-05`: UNIT K7 of the kit (E-105 point 6 (b) (i)), measured first and built on the
+    chair's line, its commit's sha to the chair at once for the houses' lane; UNIT C, the cure of the lane's four test
+    files that the negative-assertion walker holds red (E-101 point 10 (e)), no site silenced; "Also earned" by
+    measure (E-80 point 8), the figure it moves signed by the chair by message; one minting; the link's three states
+    as pictures, which the chair looks at and sends to the owner. K6's proof in a real browser is no longer owed
+    there: the houses' lane gave it (E-105 point 6 (c)). Its line 250,000 by its own estimate.
+  - 7. THE COUNT IS FOUR: SUPPLY 3, SERVER-VEIL CHECK 2 (no message since E-104; its run ends about 12:25 UTC by its
+    own estimate), LOOK PEOPLE 2, SITE-PAGE CREATE T. THEN, as places free, in this order: SERVER-VEIL 19 in the
+    reader's place (the longest road to the release: its finds cured, then read again; its start file is owed, by
+    pointer and by guarantee); LOOK LEDGER 8 (its start file is ready); the houses' pictures seat (E-106 point 9, with
+    point 5's one row); a successor of SUPPLY 3; the engine step; T-68's table.
