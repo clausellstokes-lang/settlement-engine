@@ -8339,3 +8339,41 @@ The pick-up file beside this one is kept current; this file is the record of rul
     question. No word of his since 05:36:55 UTC.
   - 8. THE COUNT IS FOUR: SUPPLY 4, SERVER-VEIL 19, SITE-PAGE CREATE T, ENGINE STEP MEASURE 1. The queue stands as
     E-112 point 8 has it.
+- **E-114 THE VEIL'S BUILDER HAS FOUR ROWS CURED AND CLOSES AT ITS LINE; ITS SUCCESSOR BRIEFED FOR THE TWO ROWS LEFT;
+  NO HASH RUN TWICE (written 13:25 UTC on 2026-12-12).**
+  - 1. PUSH 110 LANDED at 13:15:20 UTC: the record's remote equal to its head at
+    `cfd642f8553c6eb2745ae140e61613a315708c50` (E-113). The hook exited 0. The chair's own check-in of 13:10 UTC
+    fired; its reads were made (E-113).
+  - 2. SERVER-VEIL 19, ITS FOUR ROWS (queued 13:14:38 UTC), the lane by name at
+    `903fa711faeb699083f52813b8b82cb01ac27655`. BY LABEL AND WORD: R1 CURED (`d3c58f216c`); R2 FROZEN and R3 NARRATED
+    CURED, with FORMER (i) (`ab509f5cc`, its form narrowed at `485e29658` so that a record with no earlier name reads
+    as before); R12 (a), the guard's one row (`efe2a4473`). Each arm red at its base and green; each plant red, the
+    planted files' hashes equal after. Its gates at `485e29658`: 25 files, 399 of 399. R4, THE LINE THE CHAIR ASKED BY
+    EXECUTION AT THE BASE: A FURTHER BREACH of the lane's own guarantee, cured with R4.
+  - 3. ITS CLOSE. By its own reading of the two counts it stands near its line, and neither of the two rows left (R13,
+    R4) goes whole under it with the proofs. ITS MESSAGE "FOR THE NEXT BUILDER" IS RECEIVED (queued 13:14:51 UTC) and
+    is in no file. RULED, at the priority that interrupts (13:18 UTC):
+    - (a) R13 AND R4 GO TO ITS SUCCESSOR, by label in its RESUME PLAN.
+    - (b) NO HASH RUN IN ITS SEAT. The run is taken ONCE, by the lane's last builder, from `38d5380df1` to the last
+      commit that changes a function: a run now would be taken again after the two rows left and would hold the lane's
+      one writer for an hour and a half.
+    - (c) BEFORE ITS CLOSE: the cost arm at its tip, its figure beside the pin; THE OWNER'S TABLE'S ROWS FOR ITS OWN
+      CURES while it holds them (each changed body old beside new with its hash, the grants' register as it stands);
+      STATE with each label's word and a RESUME PLAN.
+    - (d) R4's CONDITION (b), which the seat asked about, IS AMENDED BY MESSAGE ALONE, with a control and an assertion
+      of its own. Nothing of it stands in a file.
+    - (e) THE CHAIR READ THE PUBLIC TEXT OF ITS FOUR COMMITS (its section of the lane's STATE, the arms' titles, the
+      comments): each says what is guaranteed and whether it stands. ONE CLAUSE is reworded with its close's push, on
+      the chair's word: it said where a guarantee had not stood, of a thing cured in the same commit. No history is
+      rewritten.
+  - 4. `prompts/START-SERVER-VEIL-20.txt`, pushed with this entry: BY POINTER AND BY GUARANTEE. R13 first, then R4,
+    each whole and red first on forms the chair approved on conditions; then THE PROOFS ONCE (the hash run from
+    `38d5380df1`; the cost arm; the owner's table made whole). ITS SEATING MESSAGE CARRIES THREE THINGS BY MESSAGE
+    ALONE, each unchanged and compared by script after the seating: the second reader's message, the chair's
+    conditions with the amendment of point 3 (d), and its predecessor's message for the next builder. Its line 300,000
+    by its own estimate or 600,000 by the harness's count; it ends its turn with each message.
+  - 5. THE QUEUE, AMENDED: WHEN THE VEIL'S BUILDER IS READ IDLE WITH NOTHING UNPUSHED, ITS SUCCESSOR TAKES ITS PLACE
+    AT ONCE: the veil's cures and their third reading are the longest road to the release. LOOK PEOPLE 3 takes the
+    place Create's builder frees. Then LOOK LEDGER 8; SERVER-VEIL CHECK 3 after the veil's last builder; the houses'
+    next seat; the engine step's builder; T-68's table.
+  - 6. THE COUNT IS FOUR: SUPPLY 4, SERVER-VEIL 19, SITE-PAGE CREATE T, ENGINE STEP MEASURE 1.
