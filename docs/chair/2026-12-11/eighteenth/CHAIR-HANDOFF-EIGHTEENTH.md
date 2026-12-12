@@ -10336,3 +10336,81 @@ The pick-up file beside this one is kept current; this file is the record of rul
     - the houses' next seat: the same three picks, the houses' own labels, the Services bill's word, and its pages;
     - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
     - the site's backlog: (a) to (c) above, and Common grazing land's later unit (E-144 point 3 (c)).
+- **E-146 THE OWNER'S WORD ON THE SOUTH-ASIAN-INSPIRED CULTURE READ, ITS MEASURE BRIEFED AND QUEUED FIRST; PUSH 142
+  LANDED; LOOK PEOPLE 4 SEATED; SERVER-VEIL 22'S BASE HELD; ENGINE STEP 5'S UNIT 3 PUSHED AND ITS STOP RULED; THREE
+  START FILES WRITTEN (written 23:30 UTC on 2026-12-12).**
+  - 1. PUSH 142 LANDED at 23:18:58 UTC: the record's remote equal to its head at
+    `f8bc839929d925105534e805ce2c01b35c80f97f` (E-145). The hook exited 0.
+  - 2. LOOK PEOPLE 4 SEATED at 23:19:23 UTC, `session_01FE9mEsg7UcYfaPkLheN1oy`, in the place SITE-PAGE CREATE V
+    freed. The people's lane was read by name at `0bbf67c88e` at 23:19 UTC, and LOOK PEOPLE 3 was idle with nothing
+    unpushed. Its record is `f8bc839929`.
+  - 3. SERVER-VEIL 22'S BASE HELD (queued 23:17:37 UTC). ACCEPTED by message at 23:19 UTC; it goes on in the ruled
+    order. Its count by the harness, 186,833 at 23:17 UTC, was told to it.
+  - 4. ENGINE STEP 5, UNIT 3: the goods' buckets with the catalogue column.
+    - ITS STOP (queued 23:22:05 UTC) at the walker of writers' reach, RULED by message at 23:23 UTC. Two identities
+      move toward lit, and nothing goes dark:
+      - `factionWants on economicState` leaves the dark list;
+      - `because on plan` leaves the bank;
+      - dark 1,412 to 1,410, with 12,835 judged equal.
+    - Both are SIGNED (E-49 point 1 (c)).
+      - The register's write is granted for exactly those two removals, the walker's reds equal to the base's 9 of 52
+        by their titles.
+      - In unit 2, a move toward lit is signed the same way; a move toward dark, or a new bank member, is a STOP.
+    - ITS TWO NEW TAGS ACCEPTED:
+      - `condition`: needs and access, not goods;
+      - `people`: its one row, named in every pushed file by its catalogue id alone.
+    - The 55 goods between two buckets and the 7 that differ from their catalogue category are ACCEPTED as measured.
+      The holder of the camel herds' old band moves with the ruled change, named before and after.
+    - THE TABLE: 214 goods, every one keyed: raw material 51, finished good 48, food 34, service 19, luxury 15,
+      condition 14, arcane 11, transport 9, military 7, fuel 5, people 1.
+      - Three rows leave the luxury band: Dyed cloth, Gem appraisal and camel_herds.
+      - Over the 720, the band's entries go from 449 to 547 in 98 towns.
+      - Printed lists move in 0 towns, and the field proof reads 0 towns and 0 fields.
+      - FOR THE OWNER, with no question: this table, given in chat when this entry lands.
+    - PUSHED at `934f2b49d6` (queued 23:28:18 UTC) before the ruling reached it, on its stop hook; the hook ran. Told
+      by message at 23:28 UTC, in order:
+      - the register write comes as its own next commit;
+      - one row named by its label in two of its files is set to its id, in a docs-only commit;
+      - then the display readers' 54 files on the tip;
+      - then unit 2.
+  - 5. THE OWNER'S WORD OF 23:25 UTC on 2026-12-12: "lastly, we need one more culture and everything htat comes with
+    it, south asian".
+    - THE CHAIR'S READING, told him in chat at 23:27 UTC. The culture is already one of the eleven traditions in the
+      picker ("South-Asian-inspired"). It has:
+      - its names;
+      - its profile: built form, civic life, exchange, foodways, sacred life, defence, social texture and
+        architecture;
+      - its office titles, honorifics, arrival prose and trade demands;
+      - the quick guide's phrase.
+    - The church words already print a neutral word for it. What "everything that comes with it" asks is that a South
+      Asian town read as one everywhere it prints.
+    - Three things stand to measure:
+      - the staple: as ruled, rice on wet ground, and wheat or millet on dry;
+      - the food words: every culture's daily life speaks of bread and the mill;
+      - lines of another culture's world.
+    - SOUTH ASIAN MEASURE 1 BRIEFED: `prompts/START-SOUTH-ASIAN-MEASURE-1.txt`, pushed with this entry. It is a reader
+      on its own new branch, `lane/south-asian-measure-2026-12-12`, cut from the engine lane's tip at its seating. Its
+      questions:
+      - (1) parity of every table a culture keys;
+      - (2) the lines another culture's world leaks into, by surface;
+      - (3) coherence against the profile's own lines;
+      - (4) the staple and its words, measured for the staple builder;
+      - (5) a builder's units.
+    - Its line is 300,000 by its own estimate or 600,000 by the harness's count. THE OWNER'S WORD GOES FIRST: it takes
+      the next place that frees, before the queue.
+    - After it come a builder from its units, and the owner's pictures of a South Asian town, old beside new.
+  - 6. START FILES WRITTEN, pushed with this entry:
+    - `prompts/START-LOOK-LEDGER-13.txt`: the signing list's four figures, then L's pictures.
+    - `prompts/START-LOOK-HOUSES-10.txt`:
+      - eleven commits picked from the look's lane. The chair tried them on a scratch copy; the conflicts stand only
+        in the look's own files.
+      - the houses' twins take the owner's words where the live tabs now print them. The Services bill's category head
+        reads "N disrupted" for "N impaired", as the live tab does.
+      - the houses' own labels, the pages and the pictures.
+  - 7. THE COUNT IS FOUR: ENGINE STEP 5, SERVER-VEIL 22, STAPLE BUILD 1 and LOOK PEOPLE 4.
+  - 8. THE QUEUE, in order:
+    - SOUTH ASIAN MEASURE 1;
+    - LOOK LEDGER 13;
+    - LOOK HOUSES 10;
+    - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
+    - the site's backlog.

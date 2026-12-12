@@ -1,0 +1,70 @@
+SOUTH ASIAN MEASURE 1: the start file (a READER seat of the eighteenth chair: the owner's word on the
+South-Asian-inspired culture "and everything that comes with it" measured before anything is built: every table a
+culture keys, every line another culture's world leaks into, what a South Asian town reads against its own profile,
+the staple and its words, and a builder's units for the chair's ruling; changes no source; written 23:30 UTC on
+2026-12-12)
+
+You are SOUTH ASIAN MEASURE 1, a reader seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. YOU CHANGE NO SOURCE AND NO TEST. You work on your own new branch,
+`lane/south-asian-measure-2026-12-12`, made at the tip your seating message names; you are its one writer, and you
+push only your report, your STATE and your tools under `docs/chair/2026-12-11/eighteenth/south-asian-measure/`. Read
+`docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you, above all its point 13 (A READER).
+
+WHAT THE OWNER ASKED, at 23:25 UTC on 2026-12-12, in his own words: "lastly, we need one more culture and everything
+htat comes with it, south asian".
+
+WHAT THE CHAIR FOUND AND TOLD HIM (E-146 records it). The culture is not new: `south_asian` is one of the eleven
+traditions the picker offers ("South-Asian-inspired", `src/data/cultureProfiles.js`), with its names
+(`src/data/namingData.js`), office titles (`cultureOfficeTitles.js`), honorifics (`faceHonorifics.js`), arrival prose
+(`arrivalProse.js`), tradition words (`traditionCorpus.js`), trade demands (`generators/demandProfile.js`) and the
+quick guide's phrase (`domain/summary/settlementQuickGuide.js`). The church words already print a neutral word for it
+(`domain/display/churchWordCultures.js`). What the owner's "everything that comes with it" asks is that a South Asian
+town read as a South Asian town everywhere it prints, and that every table a culture keys hold its entry as fully as
+the others'. You measure how far that stands today.
+
+YOUR QUESTIONS, in order:
+(1) PARITY. Every table, list or switch the engine keys by culture, the files above and every one you find (search by
+   the eleven keys and by `resolveSettlementCulture` and its kin). For each: South Asian's entry beside the others'
+   depth, by count (names by kind, titles by tier, lines by surface); a table with no South Asian entry, or a thinner
+   one, named with what it would need.
+(2) LEAKS. Over South Asian towns of every tier and several terrains (the corpus's own South Asian births, then fresh
+   ones by seed, as many as the line allows): every printed line on every surface (the dossier's tabs, the print, the
+   compendium, daily life, the event and history lines) that names a thing of another culture's world. That includes
+   church, parish, chapel, Sunday, mass, baptism and saints; bread, loaves and the mill as the default food words; and
+   another culture's titles, names or buildings. Count by surface and by line, each with the source line in the code
+   that writes it.
+(3) COHERENCE. What a South Asian town's institutions, goods, food, faith and defences read, set against its profile's
+   own lines: what the profile promises that never appears (temple tanks, bazaars, guilds, elephant or cavalry yards,
+   cotton and spices, among others), and what appears and sits wrong. Judge by coherence and plausibility, as the
+   owner judges towns. Every line is read as a person of that world would read it: plausible, specific and respectful.
+   A caricature is a defect, as a leak is.
+(4) THE STAPLE AND ITS WORDS, measured and not built. The staple rule as ruled (E-143 point 5, E-144 point 3): a
+   rice-leaning culture on wet ground reads rice for most of its staple; on dry ground the land decides and bread
+   grain is grown. Measure how the South Asian towns of (2) would read under it, and which food words a South Asian
+   town would print for each starch (rice; wheat or millet as flatbread; pulses), as the input to the staple builder's
+   word unit. The staple builder sits beside you on its own lane: never write to it.
+(5) YOUR PROPOSAL: a builder's units in order, each red first, each saying what it changes and what it moves over the
+   720, with nothing stored moved and old towns read, not rewritten. Where a unit would change words the look's lanes
+   own or a file another lane is writing, say so, and name the lane.
+
+WHAT YOU READ FIRST: COMMON whole; this file; on the record E-143 point 5, E-144 points 3 and 4, and E-146;
+`docs/chair/2026-12-11/eighteenth/staple-measure/REPORT.md` on the staple reader's lane
+(`lane/staple-measure-2026-12-12`), its (2) and (4), for the wet ground and the mix; the culture files above.
+
+HOW YOU WORK. Gates and tests through `sh scripts/gate-tail.sh` and by name, never through a pipe; you run tests only
+to read, never to change a figure. Every figure in your report names the tool that took it, and the tool rides with
+the report. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/south-asian-measure-2026-12-12`,
+never forced, never with --no-verify, and only from the repository's own checkout, where the hook runs.
+
+YOUR REPORT is `docs/chair/2026-12-11/eighteenth/south-asian-measure/REPORT.md`, with a one-table summary at its head
+that answers (1) to (5) in order. Your STATE beside it is current at every push and ends with a resume plan. YOUR LINE
+IS READ BOTH WAYS: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you,
+whichever comes first; do not multiply your estimate. If the line will not hold every question, answer them in order
+and close with a resume plan. End each message to the chair with one line, `context, by my estimate: <figure>`. YOUR
+MESSAGES, each at most 300 words and one table: the first (the tip read by name, your branch made, one line that you
+hold your seating message); a STOP at once; the close, `SOUTH ASIAN MEASURE 1 READ <sha>` with the remote equal to the
+head and nothing unpushed, or `SOUTH ASIAN MEASURE 1 STOP <where>`, with the summary table. A MESSAGE OF YOURS THAT
+ASKS THE CHAIR'S WORD ENDS YOUR TURN ONCE SENT: a message of the chair reaches you only when a turn of yours ends.
+Every time you write comes from `date -u`.
