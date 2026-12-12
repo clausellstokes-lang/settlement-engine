@@ -143,10 +143,11 @@ describe('supplyRecipes: the rulings of G2b batch 1 (E-94 point 5)', () => {
     expect(SUPPLY_RECIPES.beekeeper).toMatchObject({ wins: ['foraging_areas', 'ancient_grove', 'marshlands'], needs: [], makes: [] });
     expect(ENTRIES.filter(([, r]) => r.ownUse).map(([id]) => id)).toEqual(['access_to_external_mill']);
   });
-  test('K5 (10:07 UTC): the houses of prayer want candles and incense, two lists, and no other house wants yet', () => {
+  test('K5 (10:07 UTC): the houses of prayer want candles and incense, two lists; every other house that wants is one of K\'s rows', () => {
+    const PRAYER = ['cathedral_10_000_only', 'great_cathedral', 'major_monasteries_5_10', 'monastery_or_friary', 'multiple_monasteries', 'parish_church', 'parish_churches_10_30', 'parish_churches_2_5', 'parish_churches_50_100', 'priest_resident'];
     const wanting = ENTRIES.filter(([, r]) => r.wants).map(([id]) => id).sort();
-    expect(wanting).toEqual(['cathedral_10_000_only', 'great_cathedral', 'major_monasteries_5_10', 'monastery_or_friary', 'multiple_monasteries', 'parish_church', 'parish_churches_10_30', 'parish_churches_2_5', 'parish_churches_50_100', 'priest_resident']);
-    for (const id of wanting) { expect(SUPPLY_RECIPES[id].wants, id).toEqual([['candles'], ['incense']]); expect((SUPPLY_RECIPES[id].uses ?? []).flat(), id).not.toContain('candles'); }
+    expect(wanting).toEqual([...PRAYER, ...Object.keys(K_WANTS)].sort());
+    for (const id of PRAYER) { expect(SUPPLY_RECIPES[id].wants, id).toEqual([['candles'], ['incense']]); expect((SUPPLY_RECIPES[id].uses ?? []).flat(), id).not.toContain('candles'); }
   });
   test('no house of crime makes a carried good', () => {
     expect(ENTRIES.filter(([, r]) => r.makes.includes('crime') && r.makes.some(carried)).map(([id]) => id)).toEqual([]);
@@ -164,6 +165,69 @@ describe('supplyRecipes: the rulings of G2b batch 1 (E-94 point 5)', () => {
     expect(ENTRIES.filter(([, r]) => (r.uses ?? []).flat().includes('ley_line')).map(([id]) => id).sort()).toEqual(MAGIC);
     expect(ENTRIES.filter(([, r]) => r.needs.flat().includes('ley_line')).map(([id]) => id)).toEqual([]);
     for (const id of MAGIC) expect(SUPPLY_RECIPES[id].uses, id).toContainEqual(['ley_line']);
+  });
+});
+
+/** UNIT K'S ROWS (E-107 point 2 (c) to (g)): the wants of the engine's consumers of finished goods, by catalogue id. */
+const K_WANTS = {
+  warden_s_lodge: [['arms', 'bows']],
+  adventurers_charter_hall: [['arms', 'bows', 'fine_arms']],
+  multiple_adventurers_guilds: [['arms', 'bows', 'fine_arms']],
+  small_hospital: [['candles'], ['incense']],
+  major_hospital: [['candles'], ['incense']],
+  hospital_network: [['candles'], ['incense']],
+  docks_port_facilities: [['rope']],
+  barge_and_river_transport_company: [['rope']],
+  river_ferry: [['rope']],
+  shipyard: [['rope'], ['canvas']],
+  opera_house: [['cloth', 'fine_cloth']],
+  theaters: [['cloth', 'fine_cloth']],
+  multiple_theaters: [['cloth', 'fine_cloth']],
+  bardic_college: [['clothing']],
+  alchemist_shop: [['reagents']],
+  alchemist_quarter: [['sulfur', 'alum', 'mineral_salts']],
+  academy_of_magic: [['paper']],
+};
+/** The military consumers whose need holds arms (E-107 point 2 (d) (iv)): the bows after arms, before bar iron. */
+const K_MILITARY = ['barracks', 'citadel', 'citizen_militia', 'free_company_hall', 'garrison', 'mercenary_quarter', 'multiple_garrisons', 'professional_city_watch', 'town_watch'];
+
+describe('supplyRecipes: UNIT K\'S ROWS, as the chair ruled list K (E-107 point 2 (c) to (g))', () => {
+  test('each consumer of the engine\'s table wants as ruled, and its other lists stand', () => {
+    for (const [id, w] of Object.entries(K_WANTS)) expect(SUPPLY_RECIPES[id]?.wants, id).toEqual(w);
+    for (const id of ['adventurers_charter_hall', 'multiple_adventurers_guilds']) expect(SUPPLY_RECIPES[id].uses, id).toEqual([['potions', 'herbal_remedies']]);
+    for (const id of ['opera_house', 'theaters', 'multiple_theaters']) expect(SUPPLY_RECIPES[id].uses, id).toEqual([['candles']]);
+    expect(SUPPLY_RECIPES.academy_of_magic.uses).toEqual([['ley_line'], ['books']]);
+    expect(SUPPLY_RECIPES.academy_of_magic.needs).toEqual([['reagents']]);
+    expect(SUPPLY_RECIPES.major_hospital.needs).toEqual([['herbs'], ['linen', 'cloth']]);
+    expect(SUPPLY_RECIPES.shipyard.needs).toEqual([['ship_timber', 'timber', 'sawn_timber'], ['bar_iron', 'nails']]);
+  });
+  test('THE BOWS FOLLOW ARMS in every military consumer\'s need; the dungeon delving supply district, a maker, keeps its own', () => {
+    const holding = ENTRIES.filter(([, r]) => r.needs.some((n) => n.includes('arms'))).map(([id]) => id).sort();
+    expect(holding).toEqual([...K_MILITARY, 'dungeon_delving_supply_district'].sort());
+    for (const id of K_MILITARY) { expect(SUPPLY_RECIPES[id].needs, id).toContainEqual(['arms', 'bows', 'bar_iron']); expect(SUPPLY_RECIPES[id].needs, id).not.toContainEqual(['arms', 'bar_iron']); }
+    expect(SUPPLY_RECIPES.dungeon_delving_supply_district.needs).toContainEqual(['arms', 'bar_iron']);
+  });
+  test('THE BLACKSMITH AND THE BLACKSMITHS (3 TO 10) MAKE ARMS beside tools; the houses that make arms are exactly three', () => {
+    for (const id of ['blacksmith', 'blacksmiths_3_10']) expect(SUPPLY_RECIPES[id].makes, id).toEqual(['tools', 'nails', 'metal_goods', 'arms']);
+    expect(ENTRIES.filter(([, r]) => r.makes.includes('arms')).map(([id]) => id).sort()).toEqual(['blacksmith', 'blacksmiths_3_10', 'specialized_metalworkers']);
+  });
+  test('A SHARED RECIPE IS SPLIT where the change is not true of every id: the part-time smith, the divine healer, the other houses of magic', () => {
+    const smith = SUPPLY_RECIPES.resident_smith_part_time;
+    expect(smith).not.toBe(SUPPLY_RECIPES.blacksmith);
+    expect(smith).toMatchObject({ needs: [['bar_iron', 'iron_ore'], ['charcoal', 'coal']], makes: ['tools', 'nails', 'metal_goods'] });
+    const healer = SUPPLY_RECIPES.healer_divine_1st_level;
+    expect(healer).not.toBe(SUPPLY_RECIPES.small_hospital);
+    expect(healer).toMatchObject({ needs: [['herbs']], makes: ['healing'] });
+    expect('wants' in healer).toBe(false);
+    expect(SUPPLY_RECIPES.academy_of_magic).not.toBe(SUPPLY_RECIPES.wizard_s_tower);
+    for (const id of ['wizard_s_tower', 'mages_district', 'mages_guild']) { expect(SUPPLY_RECIPES[id].uses, id).toEqual([['ley_line'], ['paper', 'books']]); expect('wants' in SUPPLY_RECIPES[id], id).toBe(false); }
+  });
+  test('NOT CARRIED, as ruled: no house makes incense or dyes; the smelter, the beekeeper, the dyer and the apothecaries make nothing of their category', () => {
+    expect(ENTRIES.filter(([, r]) => r.makes.includes('incense') || r.makes.includes('dyes')).map(([id]) => id)).toEqual([]);
+    expect(SUPPLY_RECIPES.smelter.makes).toEqual(['bar_iron', 'pig_iron']);
+    expect(SUPPLY_RECIPES.beekeeper.makes).toEqual([]);
+    expect(SUPPLY_RECIPES.dyer.makes).toEqual(['finished_cloth']);
+    for (const id of ['apothecary', 'apothecary_established', 'apothecary_district']) expect(SUPPLY_RECIPES[id].makes, id).not.toContain('reagents');
   });
 });
 

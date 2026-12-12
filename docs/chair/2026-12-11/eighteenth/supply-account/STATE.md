@@ -1,6 +1,66 @@
-0f8e88a05b8c7f658bce4fe9ffcee38b679ebecd
+# SUPPLY 4: STATE (the one supply builder of the eighteenth chair; this section first)
 
-# SUPPLY 3: STATE (the one supply builder of the eighteenth chair; this section first)
+Seated by pointer on `lane/supply-account-2026-12-12`, its one writer from now; the lane by name at the expected tip
+`cdec82098225c716e8fce9c9faca4d5e6a03c8da`. The checkout stood at `0879a6906a` (a strict ancestor, 24 behind, nothing
+ahead, clean): unshallowed, fetched by the explicit refspec, fast-forwarded with --ff-only; HEAD equal letter for letter.
+Start file `prompts/START-SUPPLY-4.txt` on the record at `48eb59c8b1` (its first paragraph ends "written 12:00 UTC on
+2026-12-12)"). SUPPLY 3's sections follow below, whole. The bare sha above SUPPLY 3's title (left by a tool) is taken out.
+
+Written 12:38 UTC on 2026-12-12.
+
+## THE FIRST MESSAGE (sent 12:27 UTC)
+
+The five supply test files at the base: 713 of 713. Both walkers, the ten base reds and the release line's two, 14 files
+by name in one run: 28 failed of 337 in 12 files, EQUAL to unit M's named set (proseWiringCensus.walker 9,
+observedShapeReaders.walker 4, proseNumerics 3, editCorpusRatchet 3, voiceMechanics 2, espionageDormancyFence 1,
+guidanceRegistry.walker 1, playerFilesAtRest 1, styleShorthandLonghand.walker 1, sectionHelp 1; generatorGoldenMaster 1,
+worldFactRederive 1); both walkers green.
+
+## UNIT K'S ROWS (E-107 point 2 (c) to (g)) (BUILT, the commit after this line)
+
+ONE TABLES COMMIT, `src/data/supplyRecipes.js` and its join test. The rows, as ruled:
+
+| Kind | Rows |
+|---|---|
+| The bows follow arms (a need) | `[arms, bows, bar_iron]` for citizen militia and town watch (one recipe), the professional city watch, barracks, garrison and multiple garrisons (one recipe), the free company hall and the mercenary quarter (one recipe), the citadel; NOT the dungeon delving supply district (a maker) |
+| Wants | warden's lodge `[arms, bows]`; the two adventurers' houses `[arms, bows, fine_arms]` (their use of arms struck, potions stay a use); the three hospitals `[candles] [incense]`; docks, barge company, ferry `[rope]`; shipyard `[rope] [canvas]`; theaters, multiple theaters, opera house `[cloth, fine_cloth]` (their use of cloth struck, candles stay a use); bardic college `[clothing]`; alchemist shop `[reagents]`; alchemist quarter `[sulfur, alum, mineral_salts]` (no class name); academy of magic `[paper]` (books stay a use) |
+| Makers | the blacksmith and the blacksmiths (3 to 10) make arms beside tools |
+| Splits, each equal to the recipe before K | `resident_smith_part_time` (no arms); `healer_divine_1st_level` (no want); `academy_of_magic` from the wizard's tower (the one id of the four that the engine's table names; the tower, the mages' district and guild keep `[paper, books]` a use) |
+| Shared and true of each id | every other changed recipe is shared only by ids that are rows of the engine's table: militia and town watch; garrison, barracks, multiple garrisons; free company hall and mercenary quarter; the two adventurers' houses; major hospital and hospital network; theaters, multiple theaters, opera house |
+| Not carried, unchanged | the apothecary makes no incense; the dyer, the smelter, the beekeeper, the apothecaries, the managed forest and the foraging grounds as they were; no water route |
+
+| Step | Result |
+|---|---|
+| Red at the base | 5 of 315 (the K arm's four tests and K5's, its pin widened to K's rows exactly); its "not carried" test green at the base, a guard |
+| Green | the five supply test files 718 of 718 |
+| Plants | `tools/k-plants.py` (new) K1 to K12 each red; `tools/lf-plants.py` LF1 to LF4 again each red; sha256 EQUAL after (recipes `daa536dc...`, its test `92a015a0...`) |
+| Walkers, doors | both walkers 61 of 61; presumption `--check` exit 0 (1767, ceiling 1767); presumed-things `--check` exit 0 (banked 4639, strips 109) |
+| Gates | ratchet 167 of 167; domain strict 1113 of 1113; eslint on the four files exit 0 |
+
+THE RUN AGAIN (`data/K-run.md` by the new `tools/oldnew-run.mjs`, old `cdec820982` beside the tree, birth by birth;
+`data/corpus.md` and `data/sample-city.md` by `tools/a3-run.mjs`, equal to it): 264 of 720 towns' lists move. Law 1
+5,056 to 5,163 (sulfur +98, canvas +39, reagents +9, rope +6, arms -46); law 2 10,904 to 10,953 (arms sold +49); law 3
+3,197 to 3,171; law 4 1,041 to 1,011 (arms -30); law 7 1,138 to 1,148 (arms +10); law 8 216 to 239 (iron ore sold, arms
+bought, +20 at the two smiths); law 10 15,758 to 15,914; noRoad 432 to 428 and 285 to 282; law 5's lawful class 160 to
+159. Houses: short 497 to 496 (one professional city watch fed arms at home), sound 26,474 to 26,475. Medians: sold
+village 11 to 12; brought in metropolis 20 to 21; the rest unmoved. ARMS by tier (thorp to metropolis): brought in 0, 29,
+24, 86, 9, 0 to 0, 36, 23, 29, 5, 0; SOLD 0, 0, 0, 0, 40, 11 to 0, 0, 31, 42, 45, 11 (the smiths' arms, used as is by the
+townsfolk and sold: NAMED FOR THE CHAIR, E-107 point 2 (g)); made and taken by no one 0 everywhere (the townsfolk take
+every finished good, H1). THE CITY: the military need met at home; the docks and the ferry bring rope in; the alchemist
+quarter brings sulfur in; law 1 12 to 13, law 10 42 to 43.
+
+THE MEASURE OF THE NINE (the seating message's (3); `tools/s9-measure.mjs`, the account before unit S at `838b4e1ff6`
+beside the tree): the reader's rule counts 53 and 44 are sound now. ALL NINE ARE ONE CLASS, A SPENT STAND-IN: the
+reader's count took a named stand-in in any state, unit S takes a usable one (a spent stand-in serves as none, ruled).
+Common grazing land 8 (r2r-hamlet-46: hunting grounds spent; alpine pasture spent in 2, camel herds spent in 2), the
+shepherds' collective 1 (r2s-slave_revolt-thorp-0). Each reads short, cause `noGround`, its own grounds not named.
+
+## RESUME PLAN (SUPPLY 4; kept current at every push)
+
+DONE: K's rows (the commit after this section's K line). NEXT, in the chair's order: D, H, X (its one message before its
+build), then the lists G and W; each as SUPPLY 3's RESUME PLAN below words it (items 2 to 5), read against the record's
+newest entries first. THE RUN AGAIN for each unit: `tools/oldnew-run.mjs <the unit's parent> data/<unit>-run.md`, then
+`tools/a3-run.mjs city` and `corpus` into `data/`.
 
 Seated on `lane/supply-account-2026-12-12` at `0879a6906a461d8e43db4c1c9a5dfa56f34cabcd` (equal to the seating message's
 expected tip), its one writer from now. Start file `docs/chair/2026-12-11/eighteenth/prompts/START-SUPPLY-3.txt` on the

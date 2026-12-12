@@ -1,7 +1,9 @@
 # THE SAMPLE CITY (look-city) BY THE ACCOUNT
 
-Written 11:55 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 3, unit S). Nothing moved from this file as of
-`838b4e1ff6`: the city holds no winner whose own ground is missing beside a stand-in.
+Written 12:36 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit K's rows). Moved from this file as of `cdec820982`:
+the military houses' need [arms, bows, bar_iron], met at home; the adventurers want arms; the bardic college wants clothing,
+met at home; the docks and the ferry want rope, brought in; the alchemist quarter wants sulfur, brought in (law 1 12 to 13,
+law 10 42 to 43).
 
 Input: tier city; road open; food short; place route:river, terrain:forest, water:river; grounds ancient_grove sound, foraging_areas sound, grain_fields sound, hunting_grounds sound, stone_quarry sound; houses 73 (stopped 0; unresolved 0).
 
@@ -9,7 +11,7 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 
 | House | State | Cause | Marks | Needs met | Makes |
 |---|---|---|---|---|---|
-| alchemist_quarter | sound |  | broughtIn | [herbs] home; [precious_metals/bar_iron] broughtIn | alchemical_products, potions, reagents |
+| alchemist_quarter | sound |  | broughtIn | [herbs] home; [precious_metals/bar_iron] broughtIn; [sulfur/alum/mineral_salts] broughtIn | alchemical_products, potions, reagents |
 | almshouse | sound |  |  | [grain/bread] home | worship |
 | apothecary_district | sound |  |  | [herbs] home; [honey] home | healing, herbal_remedies, medicines |
 | aqueduct_or_water_system | sound |  |  |  | fresh_water |
@@ -17,7 +19,7 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | auction_house | sound |  |  |  | commerce |
 | bakers_5_15 | sound |  |  | [flour/grain] home; [charcoal/firewood] home | bread |
 | banking_houses | sound |  | broughtIn | [precious_metals] broughtIn | finance |
-| bardic_college | sound |  |  |  | entertainment, teaching |
+| bardic_college | sound |  |  | [clothing] home | entertainment, teaching |
 | beast_trainers | sound |  | broughtIn | [livestock/draft_horses] broughtIn; [meat/animal_feed] home | hunting_dogs, trained_falcons, trained_horses |
 | black_market | sound |  |  |  | crime |
 | bowyers_fletchers_guild | sound |  | broughtIn | [yew_wood/bow_staves] broughtIn; [ash_wood/arrow_shafts] broughtIn; [feathers] home | arrows, bows, crossbow_bolts |
@@ -29,7 +31,7 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | cartographer_s_guild | sound |  | broughtIn | [paper] broughtIn | maps |
 | chandler | sound |  |  | [tallow/beeswax] home | candles, soap |
 | charcoal_burner | sound |  | broughtIn | [timber/firewood] broughtIn | charcoal |
-| citadel | sound |  |  | [cut_stone/stone] home; [arms/bar_iron] home; [grain/bread] home | defence |
+| citadel | sound |  |  | [cut_stone/stone] home; [arms/bows/bar_iron] home; [grain/bread] home | defence |
 | city_granaries | sound |  |  | [grain] home |  |
 | city_hall | sound |  |  | [paper] without | governance, justice |
 | city_walls_and_gates | sound |  |  | [cut_stone/stone] home | defence |
@@ -39,14 +41,14 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | craft_guilds_30_80 | sound |  | broughtIn | [precious_metals] broughtIn; [glass] broughtIn | decorative_items, mirrors |
 | customs_house | sound |  |  | [trade_access] home | tolls |
 | daily_markets | sound |  |  |  | commerce |
-| docks_port_facilities | sound |  |  | [timber/sawn_timber/ship_timber] home | building, transport |
+| docks_port_facilities | sound |  | broughtIn | [timber/sawn_timber/ship_timber] home; [rope] broughtIn | building, transport |
 | dungeon_delving_supply_district | sound |  | broughtIn | [arms/bar_iron] home; [precious_metals] broughtIn; [rope] without | fine_arms, hunting_equipment |
 | enchanter_s_shop | sound |  |  | [reagents] home; [gems/precious_metals] without | magic |
 | fish_market | sound |  |  | [fish/salted_fish] home | commerce |
 | front_businesses | sound |  |  |  | crime |
 | fuller | sound |  |  | [cloth] home | finished_cloth |
 | furrier_s_district | sound |  |  | [furs] home | clothing |
-| garrison | sound |  |  | [grain/bread/meat] home; [arms/bar_iron] home; [charcoal/coal] home | defence |
+| garrison | sound |  |  | [grain/bread/meat] home; [arms/bows/bar_iron] home; [charcoal/coal] home | defence |
 | guild_consortium | sound |  |  |  | governance |
 | hired_blades | sound |  |  | [arms] home | defence |
 | housing_500_4000_households | sound |  |  |  |  |
@@ -55,7 +57,7 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | major_annual_fairs | sound |  |  | [trade_access] home; [finance] home | commerce |
 | merchant_guilds_15_40 | sound |  |  | [trade_access] home | commerce |
 | mills_2_5 | sound |  |  | [grain] home; [water_power] home | flour |
-| multiple_adventurers_guilds | sound |  |  | [arms/fine_arms] home; [potions/herbal_remedies] home | adventuring, defence |
+| multiple_adventurers_guilds | sound |  |  | [potions/herbal_remedies] home; [arms/bows/fine_arms] home | adventuring, defence |
 | multiple_courthouses | sound |  |  | [paper] without | justice |
 | multiple_criminal_factions | sound |  |  |  | crime |
 | multiple_market_squares | sound |  |  |  | commerce |
@@ -63,10 +65,10 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | parish_churches_10_30 | sound |  | broughtIn | [candles] home; [incense] broughtIn | worship |
 | post_relay_station | sound |  | broughtIn | [draft_horses] broughtIn; [animal_feed/grain] home | information |
 | potter | sound |  | broughtIn | [clay] broughtIn; [firewood/peat/charcoal] home | pottery |
-| professional_city_watch | sound |  |  | [arms/bar_iron] home; [charcoal/coal/firewood] home | defence |
+| professional_city_watch | sound |  |  | [arms/bows/bar_iron] home; [charcoal/coal/firewood] home | defence |
 | public_bathhouse | sound |  |  | [fresh_water] home; [firewood/charcoal/coal] home | hospitality |
 | river_boatyard | sound |  | broughtIn | [ship_timber/sawn_timber/timber] home; [rope] broughtIn | fishing_boats, river_craft |
-| river_ferry | sound |  |  | [river_craft] home | transport |
+| river_ferry | sound |  | broughtIn | [river_craft] home; [rope] broughtIn | transport |
 | rookery | sound |  |  | [grain] home | information |
 | sage_s_quarter | sound |  | broughtIn | [paper/paper_materials] broughtIn; [rare_texts] without | books, information, teaching |
 | sawmill_commercial | sound |  | broughtIn | [timber/ship_timber] broughtIn | sawn_timber |
@@ -98,14 +100,14 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | beeswax | worked | foraging_areas | chandler | used |  | worked |
 | books | finished | multiple_monasteries, sage_s_quarter | households, wizard_s_tower | sold used | usedAsIs |  |
 | boots | finished | cobbler_s_guild | households | sold used | usedAsIs |  |
-| bows | finished | bowyers_fletchers_guild | households | sold used | usedAsIs |  |
+| bows | finished | bowyers_fletchers_guild | citadel, garrison, households, multiple_adventurers_guilds, professional_city_watch | sold used | usedAsIs |  |
 | bread | finished | bakers_5_15 | almshouse, citadel, coaching_inn, garrison, households, inns_and_taverns_district, workhouse | used |  | food |
 | building | service | carpenters_5_15, docks_port_facilities |  | given |  |  |
 | candles | finished | chandler | households, multiple_monasteries, parish_churches_10_30 | sold used | usedAsIs |  |
 | charcoal | worked | charcoal_burner | bakers_5_15, garrison, households, potter, professional_city_watch, public_bathhouse, specialized_metalworkers | used |  | worked |
 | clay | raw |  | potter | broughtIn |  |  |
 | cloth | worked | weavers_textile_workers | fuller, households, tailor_s_guild | used |  | worked |
-| clothing | finished | furrier_s_district, luxury_goods_quarter, tailor_s_guild | households | sold used | usedAsIs |  |
+| clothing | finished | furrier_s_district, luxury_goods_quarter, tailor_s_guild | bardic_college, households | sold used | usedAsIs |  |
 | commerce | service | auction_house, caravan_masters_exchange, daily_markets, fish_market, major_annual_fairs, merchant_guilds_15_40, multiple_market_squares |  | given |  |  |
 | crime | service | black_market, front_businesses, multiple_criminal_factions |  | given |  |  |
 | crossbow_bolts | finished | bowyers_fletchers_guild | households | sold used | usedAsIs |  |
@@ -162,12 +164,13 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | reagents | worked | alchemist_quarter | enchanter_s_shop, scroll_scribe, wizard_s_tower | sold used | usedAsIs |  |
 | ritual_components | raw | ancient_grove |  | sold | noTaker |  |
 | river_craft | finished | river_boatyard | households, river_ferry | sold used | usedAsIs |  |
-| rope | worked |  | river_boatyard | broughtIn |  |  |
+| rope | worked |  | docks_port_facilities, river_boatyard, river_ferry | broughtIn |  |  |
 | sacred_wood | raw | ancient_grove |  | sold | noTaker |  |
 | salt | raw |  | households | broughtIn |  |  |
 | sawn_timber | worked | sawmill_commercial | carpenters_5_15, cooper, docks_port_facilities, households, river_boatyard | used |  | worked |
 | soap | finished | chandler | households | sold used | usedAsIs |  |
 | stone | raw | stone_quarry | citadel, city_walls_and_gates, toll_bridge | sold used | usedAsIs |  |
+| sulfur | raw |  | alchemist_quarter | broughtIn |  |  |
 | tallow | raw | butchers_3_8 | chandler | used |  | worked |
 | teaching | service | bardic_college, sage_s_quarter, wizard_s_tower |  | given |  |  |
 | timber | raw |  | charcoal_burner, sawmill_commercial | broughtIn |  |  |
@@ -197,8 +200,9 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | Wool = wool | metal_goods: households |
 | Clay and raw materials = clay+raw_materials | paper: cartographer_s_guild, sage_s_quarter, scroll_scribe |
 |  | precious_metals: alchemist_quarter, banking_houses, craft_guilds_30_80, dungeon_delving_supply_district, luxury_goods_quarter, specialized_metalworkers |
-|  | rope: river_boatyard |
+|  | rope: docks_port_facilities, river_boatyard, river_ferry |
 |  | salt: households |
+|  | sulfur: alchemist_quarter |
 |  | timber: charcoal_burner, sawmill_commercial |
 |  | yew_wood: bowyers_fletchers_guild |
 
@@ -270,8 +274,9 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | livestock | beast_trainers |
 | metal_goods | households |
 | paper | cartographer_s_guild, sage_s_quarter, scroll_scribe |
-| rope | river_boatyard |
+| rope | docks_port_facilities, river_boatyard, river_ferry |
 | salt | households |
+| sulfur | alchemist_quarter |
 | timber | charcoal_burner, sawmill_commercial |
 | yew_wood | bowyers_fletchers_guild |
 
@@ -370,6 +375,7 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | 1 | paper | BREACH |
 | 1 | rope | BREACH |
 | 1 | salt | BREACH |
+| 1 | sulfur | BREACH |
 | 1 | timber | BREACH |
 | 1 | yew_wood | BREACH |
 | 2 | adventuring | service |
@@ -475,6 +481,7 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | 10 | import:paper | BREACH |
 | 10 | import:rope | BREACH |
 | 10 | import:salt | BREACH |
+| 10 | import:sulfur | BREACH |
 | 10 | import:timber | BREACH |
 | 10 | import:yew_wood | BREACH |
 | 12 | Capital | BREACH |
