@@ -9099,3 +9099,57 @@ The pick-up file beside this one is kept current; this file is the record of rul
     the seat ends its turn until then, then pushes the run's result alone and closes. R4: TWO FURTHER POINTS WENT TO
     THE CHAIR BY MESSAGE AND WERE RULED BY MESSAGE at 17:52 UTC; nothing of them is written here.
   - 5. THE COUNT IS FOUR: SUPPLY 6, ENGINE STEP 2, SERVER-VEIL 20, LOOK LEDGER 9. The queue as E-124 point 6 gives it.
+- **E-126 THE ENGINE'S BASE HELD AND UNIT 2'S WALKER REDS ORDERED CURED FIRST; A WALKER RED ON THE SUPPLY LANE; THE
+  GROVE SOLD AS BUILT; LIST P RULED, SPICES THE FAR ROAD'S EIGHTH, THE CRIMINAL CATEGORY OFF THE LISTS (written 18:02
+  UTC on 2026-12-12).**
+  - 1. PUSH 122 LANDED at 17:56:55 UTC: the record's remote equal to its head at
+    `1008111f341ede6b9e4f0038fe8918c894c2bc29` (E-125). The hook exited 0.
+  - 2. ENGINE STEP 2'S BASE HELD (queued 17:55:18 UTC): the lane at `729fde6502`, no fast-forward needed; the
+    account's lane merged by name at `e9cab506d6` without conflict (`b9753626b5`, pushed with its next unit); the 19
+    gate files 916 of 917; ratchet 167, strict 1113, lint 0; 47 failed in 18 of the 23 named files, equal to the named
+    set and unit 2's named holders, with three more, each placed:
+    - (a) `depositWithholding.test.js`, one case: since list G the mine wins precious metals, which that village
+      names, so its Mine stands lawfully. RULED (sent 17:58 UTC): a ruled change moves it; that village becomes the
+      positive, the negative moves to a village that names none of the mine's grounds, found by execution; the arm
+      keeps its force; nothing else is taken again.
+    - (b) the presumption-classes walker, red 1, three lines of the supply lane's recipes from lists G and W: THE
+      SUPPLY LANE'S (point 3), merged when cured.
+    - (c) the writer-reach walker 1 to 9 and the observed-shape readers' walker 4 to 5: MOVED BY UNIT 2 (read at its
+      parent and at its tip) and not named by its STATE, because its gates ran no walker. THE CHAIR ACCEPTED UNIT 2 ON
+      THOSE GATES (E-123 point 3): A MISS, SAID TO THE SEAT. RULED (sent 17:58 UTC): unit 2's to cure first, as UNIT
+      2C, before 2B, so that 2B measures the cured unit. Unit 2 writes no key on the generated record that no surface
+      shows and reads none that no writer produces; under ruling (A) no trace of a withheld house is written. The cure
+      is in unit 2's own code; no walker, register, ceiling or count is touched; each walker returns to its base count
+      by name; a key that a surface must show to be lawful is a STOP for that key alone. From here the seat's gates
+      run the three walkers by name at each push.
+  - 3. A WALKER RED ON THE SUPPLY LANE, which its gates did not run: the presumption-classes walker reads three lines
+    of `src/data/supplyRecipes.js` red, from lists G and W. ORDERED (sent 17:58 UTC): cured in a commit of its own
+    before list P, in the lane's own lines by the walker's own rule, the walker and its register untouched (BG1). From
+    here the supply seat's every push runs that walker by name beside its five files.
+  - 4. THE GROVE'S TWO GOODS COUNTED (queued 17:58:04 UTC, `86bb11b34a`): 401 towns hold the ancient grove, 107 of
+    them a house that takes its goods; the account sells both goods in 297 towns, 286 of them listed by the record
+    today and 11 villages not; ritual components MUST in 254 and MAY in 43, sacred wood MUST in 235 and MAY in 62; 47
+    towns buy the goods while their own grove is damaged. A CORRECTION: E-123 point 2 (c) said the grove's goods are
+    sold where no druid circle, elder grove council or woodcarver uses them; that held for 254 and 235 of the 297, and
+    in the rest a house takes them and they are sold only because the list names them. RULED (sent 18:01 UTC): SOLD AS
+    BUILT; the 11 villages follow the account; so do the 47, a damaged grove reading as a spent ground and its goods
+    brought in only where a house here takes them, counted in list P's run.
+  - 5. LIST P PROPOSED (queued 17:58:05 UTC, `data/P-list.md` at `86bb11b34a`): 198 slots of the factions' demand, 195
+    labels, carried 418 times in 268 towns of the corpus; today one resolves. RULED (sent 18:01 UTC):
+    - (a) one want of the townsfolk per label, its goods ordered as a need, any one meets it, so a label brings in at
+      most one good; where a want is active is read from what the town's record holds, never by a copy of the
+      generator's rule, else a STOP.
+    - (b) SPICES ARE THE FAR ROAD'S EIGHTH: made nowhere, the long road's own good; built in a tables commit alone.
+    - (c) THE WHOLE CRIMINAL CATEGORY GOES, 33 rows: what is stolen, undeclared, smuggled or forged is by its own
+      words not lawful trade, so a criminal power's appetite puts no line on a trade list, as E-94 point 5 keeps the
+      houses of crime off the lists. This takes in the forged-document and contraband rows the seat proposed to strike
+      and the two whose want would be `enslaved_people`. A label that goes is read by its law as refused, with a label
+      of its own.
+    - (d) the judged rows accepted, save three amendments: dried and salted provisions take meat before salted fish;
+      the copal resin of the economy's row is incense; the magic row's mistletoe takes ritual components before herbs,
+      as the religious row does. The rows that name no good of the table go (cacao, tin, lead, olive oil, obsidian,
+      rubber, ink, bone), less that copal row.
+    - (e) a want of a raw good given here moves it from MUST to MAY where the want is active; the build's run counts
+      it, with law 12 before and after, the goods brought in that moved, the wants met at home, the refused criminal
+      labels and the grove's 47. A row moved by any other cause is a STOP.
+  - 6. THE COUNT IS FOUR: SUPPLY 6, ENGINE STEP 2, SERVER-VEIL 20, LOOK LEDGER 9. The queue as E-124 point 6 gives it.
