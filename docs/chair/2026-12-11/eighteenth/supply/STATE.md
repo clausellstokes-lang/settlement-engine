@@ -180,7 +180,7 @@ by the node; (vi) the sample city's quarry ground gives the walls their stone, c
 adds cut stone; (vii) the sample city brings in timber alone, for the Sawmill, whose sawn timber serves the Carpenters
 and the Docks.
 
-## G2b BATCH 2: BUILT (this commit; its sha in the message to the chair): THE OWED LIST IS EMPTY
+## G2b BATCH 2: BUILT, `400297cc74c602930960e099e200d5fee314cb0b` (pushed 07:43 UTC, sent): THE OWED LIST IS EMPTY
 
 `src/data/supplyRecipes.js` and its test, nothing else under `src` or `tests`. Every catalogue id now has a recipe.
 
@@ -195,11 +195,51 @@ and the Docks.
 
 THE SHIPYARD'S CAULKING stays NAMED BY A LABEL, TAKEN AND MADE BY NO HOUSE (the chair: no house or ground makes pitch).
 
+## THE OWED ARM ON THE LOOK'S MOVE (E-89 point 4): PICKED AND ARMED (this push; the sha in the message to the chair)
+
+THE PICK, alone: `git cherry-pick 2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a` (LOOK LEDGER 6's W1a, accepted by the chair
+in E-92 point 4 (a)), applied clean onto `400297cc74` as `efaecc86e`: `src/data/supplyLineTables.js` (CHAIN_DEPS,
+UPSTREAM_IMPORT_LABELS, NOT_CARRIED_NEEDS), the generator importing them back, the presumption walker's one declaration
+and pin. RED at the pick: `tests/joins/supplyGoods.test.js` exit 1, "declaration not found: const
+UPSTREAM_IMPORT_LABELS" (the walk read it from the generator's source).
+
+THE ARM (the goods test alone): the walk reads `UPSTREAM_IMPORT_LABELS` and `NOT_CARRIED_NEEDS` by import from the data
+module; (a) each of the six needs that cannot be carried resolves, to conditions only (ley line twice, arcane energy,
+planar energy, divine favour, spiritual energy); (b) each of the thirteen labels resolves by its exact name; (c) the five
+labels of access to trade ("Trade access", "+ grain", "+ commodities", "+ harbour", "Trade route access"), still declared
+in the generator's refused list, are held by the walk, each naming access to trade; no arm ties them to the
+generator's set. Green 624 of 624 with the recipes' test; eslint 0. Plants (`tools/g2b-move-plants.py`), each red, each
+file restored with sha256 equal: a carried good among the six; a feeder label resolving to nothing; a label of access
+to trade no longer walked. THE RUN BY NAME: the 43 test files naming the generator or the new module, the presumption
+walker and the ten base reds, in one run: 29 failed in 13 files of 54: the base's 26 in its ten files, and three
+more, each red at this seat's seating tip `ee6694b4a0` (run there in a scratch worktree outside the tree):
+`generatorGoldenMaster` 1 (the release line's own red, E-92 point 4 (d)), `worldFactRederive` 1 (A7, the goldens),
+`presumptionClasses.walker` 1 (BELOW: THE STOP). The pick adds no red: the three run again at `400297cc74`, before the
+pick, red alike, the walker with the same ten hits.
+
+## SUPPLY 2 STOP, AT THE PRESUMPTION WALKER (sent to the chair at about 08:03 UTC on 2026-12-12)
+
+`tests/lint/presumptionClasses.walker.test.js`, "no NEW undeclared line: every hit is banked", is RED AT THIS SEAT'S
+SEATING TIP `ee6694b4a0` with 7 hits, all names in `src/data/supplyGoods.js` written by SUPPLY 1 (goods: "Advanced weapons
+and armour (bulk contract)", "Quality weapons and armour", "Rope, oakum, and rigging supplies"; outside: "Pilgrimage &
+religious tourism"; plenty and resource: "Fresh milk and dairy"; resource: "gold or silver ore"). SUPPLY 1's STATE does
+not name it (its ten base reds do not hold it), and this seat's runs of the ten did not include it: the start file makes
+it a STOP. THIS SEAT'S TWO BUILDS ADDED THREE HITS, three ruling sentences of `src/data/supplyRecipes.js` (the hireling
+hall's, outside; the vintner's, resource; the sewage system's, size): ten at `400297cc74` and after the pick. FOR THE
+CHAIR: the three sentences can be reworded in the table alone, or banked; the seven are today's tables' own names,
+which only the walker's register (`tests/lint/presumptionClasses.shared.mjs`, outside this manifest) can declare. NOT
+TOUCHED. Held: "no more" at each push is now read on the eleven files, the walker at ten hits.
+
 ## FIELDS THE ACCOUNT READS (SETTLED BY THE CHAIR'S RULING OF BATCH 1)
 
 `wins` (a recipe's grounds, any one serves); `uses` (a recipe's lists taken where made here, never bought); `class`
 (a good's mark, `true`); `reach` (`'here'` or `'road'`, on every service); `tradeHouse` (a recipe's mark, `true`). To be
 built with batch 1's commit.
+
+## WHERE THE SEAT STANDS (08:03 UTC on 2026-12-12, read from the clock)
+
+`SUPPLY 2 STOP presumptionClasses.walker`: batch 1 built (`14c22917c8`), batch 2 built (`400297cc74`), the owed list
+EMPTY (282 recipes); the look's move picked and armed (this push). Held for the chair's ruling on the walker.
 
 ## THE FIRST CLOSE (06:57 UTC, superseded by the chair's message of 06:59: the sitting goes on)
 
@@ -231,10 +271,10 @@ seat closes at its line by its own estimate. The owed arm on the look's move com
    `makes` (the smugglers' contraband), apply the one-step rule, re-run `tools/g2b-batch2.mjs` (teach it `uses` as
    `g2b-batch1.mjs` now checks it), push, send. On each ruling, ONE COMMIT of batch 1's form, the last emptying the
    owed list. `node tools/g2b-facts.mjs <ids> <out>` lists, for each id, its catalogue rows and every table row naming it.
-3. OPEN: the pick of `2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a` (the look's move commit) and the arm owed on it (E-89
-   point 4): each of the six needs that cannot be carried resolves to a condition; each of the thirteen labels of
-   `UPSTREAM_IMPORT_LABELS` resolves to a good by its exact name; the five trade-access labels held by the walk; the
-   walk's declaration readers for `UPSTREAM_IMPORT_LABELS` and `ABSTRACT_IMPORTS` move to the import in that commit.
+3. DONE: the pick of `2f7b931fa4` and the arm owed on it (above). FOR THE JOINER: this branch now carries the look's
+   W1a commit (as `efaecc86e`); a lane that also picks it from the look's branch gets the same tree for those four files.
+   OPEN: ONLY THE STOP ABOVE, on the chair's ruling (reword the three sentences, or bank them; the register is not
+   this lane's).
 
 HELD AT "NO MORE" AT EACH PUSH: the three push gates (0 errors; type ceilings 167 and 1113); the ten base reds above,
 run again by name with each build's tables in place. Nothing a town prints or stores moved: the two builds touch only

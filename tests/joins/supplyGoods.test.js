@@ -16,9 +16,11 @@
  *   (i) THE MARKS (SUPPLY 2, G2b batch 1, as the chair ruled it): `class: true` on exactly the thirteen names that stand
  *       for a set of goods; `reach` on every service and on nothing else ('road' on exactly six); a good named by no
  *       table of today stands only on the closed list of goods RULED IN, each with the record's entry that rules it.
- * Kinds: trade can be a source of a raw, a worked or a finished good and never of a service or a condition. OWED (E-89
- * point 7): the arm that each thing the import step refuses resolves to a condition, built when the record names the
- * look's commit that moves that list into a data module.
+ * Kinds: trade can be a source of a raw, a worked or a finished good and never of a service or a condition. THE ARM ON
+ * THE LOOK'S MOVE (E-89 point 4; the commit 2f7b931fa4, picked by SUPPLY 2): the walk reads `UPSTREAM_IMPORT_LABELS` and
+ * `NOT_CARRIED_NEEDS` by import from `src/data/supplyLineTables.js`; each of the six resolves to conditions only; each
+ * of the thirteen labels resolves by its exact name; the five labels of access to trade, held by the walk where the
+ * generator declares them, each name access to trade (no arm ties them to the generator's own set).
  * The index never throws at load (E-89 point 2 (a)): a name under two entries is refused here, by arm (b).
  */
 import { describe, expect, test } from 'vitest';
@@ -33,6 +35,7 @@ import { CHAIN_INPUTS } from '../../src/domain/facts/houseInputAtHand.js';
 import { RUNS_ON_BOUGHT } from '../../src/domain/facts/houseKinds.js';
 import { RESOURCE_SEMANTICS } from '../../src/domain/resourceSemantics.js';
 import { GRAIN_TOP_UP } from '../../src/generators/economy/primaryTradeLists.js';
+import { UPSTREAM_IMPORT_LABELS, NOT_CARRIED_NEEDS } from '../../src/data/supplyLineTables.js';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 const text = (rel) => readFileSync(join(ROOT, rel), 'utf8');
@@ -78,7 +81,8 @@ const WALK = [
   ['RESOURCE_CHAINS: raw, intermediate and final', Object.values(RESOURCE_CHAINS).flatMap((r) => [r.rawResource, ...(r.intermediateGoods || []), ...(r.finalProducts || [])])],
   ['TRADE_DEPENDENCY_NEEDS: labels', Object.values(TRADE_DEPENDENCY_NEEDS).map((t) => t.label)],
   ['INDUSTRY_WATER_NEEDS: the good', Object.keys(INDUSTRY_WATER_NEEDS).length ? ['water'] : []],
-  ['UPSTREAM_IMPORT_LABELS (deriveImportsFromChains)', Object.values(literal(CAC, 'const UPSTREAM_IMPORT_LABELS = '))],
+  ['UPSTREAM_IMPORT_LABELS (data/supplyLineTables.js)', Object.values(UPSTREAM_IMPORT_LABELS)],
+  ['NOT_CARRIED_NEEDS (data/supplyLineTables.js)', [...NOT_CARRIED_NEEDS]],
   ['the tier\'s rule (deriveImportsFromChains, imports.add)', callArgs(CAC, 'export function deriveImportsFromChains', 'imports\\.add')],
   ['ABSTRACT_IMPORTS (deriveImportsFromChains)', ABSTRACT_IMPORTS],
   ['INSTITUTION_FINISHED_GOODS_DEMAND: import labels', Object.values(INSTITUTION_FINISHED_GOODS_DEMAND).flatMap((r) => r.importLabels || [])],
@@ -259,6 +263,27 @@ describe('supplyGoods (i): the marks, as ruled (the chair\'s ruling of batch 1, 
       else expect('reach' in g, k).toBe(false);
     }
     expect(Object.keys(SUPPLY_GOODS).filter((k) => SUPPLY_GOODS[k].reach === 'road').sort()).toEqual(ROAD);
+  });
+});
+
+describe('supplyGoods: the arm on the look\'s move of the supply lines\' tables (E-89 point 4)', () => {
+  test('each of the six needs that cannot be carried resolves, and to conditions only', () => {
+    expect(NOT_CARRIED_NEEDS.size).toBe(6);
+    for (const n of NOT_CARRIED_NEEDS) {
+      const keys = supplyGoodsOfName(n);
+      expect(keys, n).not.toBeNull();
+      for (const k of keys) expect(SUPPLY_GOODS[k].kind, `${n} -> ${k}`).toBe('condition');
+    }
+  });
+  test('each of the thirteen labels a line buys for a missing feeder resolves by its exact name', () => {
+    expect(Object.keys(UPSTREAM_IMPORT_LABELS)).toHaveLength(13);
+    for (const label of Object.values(UPSTREAM_IMPORT_LABELS)) expect(supplyGoodsOfName(label), label).not.toBeNull();
+  });
+  test('the five labels of access to trade are held by the walk, each a name of access to trade', () => {
+    for (const n of ['Trade access', 'Trade access + grain', 'Trade access + commodities', 'Trade access + harbour', 'Trade route access']) {
+      expect(WALKED.has(fold(n)), n).toBe(true);
+      expect(supplyGoodsOfName(n), n).toContain('trade_access');
+    }
   });
 });
 
