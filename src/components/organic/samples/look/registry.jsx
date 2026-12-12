@@ -133,6 +133,9 @@ export const LOOK_SAMPLES = Object.freeze([
   // LOOK HOUSES 5 (unit 2 (c)): the proving Services bill, unrouted, on the same frozen records, both audiences
   ...both((t) => houses(`look-houses-services-${t}`, `Houses · Services, the proving bill, the owner's page: ${TOWN[t]}`, t, 'owner', 'services')),
   ...both((t) => houses(`look-houses-services-players-${t}`, `Houses · Services, the proving bill, the players' page (stamped): ${TOWN[t]}`, t, 'players', 'services')),
+  // LOOK HOUSES 9 (unit P3): the proving Power register, unrouted, on the same frozen records, both audiences
+  ...both((t) => houses(`look-houses-power-${t}`, `Houses · Power, the proving register, the owner's page: ${TOWN[t]}`, t, 'owner', 'power')),
+  ...both((t) => houses(`look-houses-power-players-${t}`, `Houses · Power, the proving register, the players' page (stamped): ${TOWN[t]}`, t, 'players', 'power')),
 ]);
 
 // ── LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11): the houses' sample pages. This registry is the one file outside the
@@ -148,6 +151,9 @@ import thorpHouses from '../towns/thorp.houses.json';
 import ServicesBill from '../../proving/ServicesBill.jsx';
 import { DossierEntityContext } from '../../../dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../../dossier/useNavigateToEntity.js';
+// LOOK HOUSES 9 (unit P3): the Power register mounted as the host mounts the live Power tab (OutputContainer: the record's
+// power structure, no narrative note; a sample town belongs to no world, so no world state).
+import PowerRegister from '../../proving/PowerRegister.jsx';
 export const HOUSES_TABS = Object.freeze([{ id: 'institutions' }, { id: 'services' }, { id: 'npcs' }, { id: 'power' }, { id: 'overview' }]);
 /** The dossier's entity index around a twin, as the app provides it. */
 export function HousesAsTheApp({ settlement, viewer, children }) {
@@ -156,6 +162,7 @@ export function HousesAsTheApp({ settlement, viewer, children }) {
 }
 const HOUSES_NOTE = {
   institutions: (townId) => <p>The roll itself (src/components/organic/proving/InstitutionsRoll.jsx), rendered from the town’s frozen record (samples/towns/{townId}.houses.json), first paint, with the town’s names resolved as the app resolves them. Its words are the live Institutions tab’s less the named list in its guard (tests/ui/institutionsRollProves.test.jsx): within a run, only the first house prints its category. The sample tool renders without the voices module, so no card’s quote prints here; the roll prints the live card’s quote in the app.</p>,
+  power: (townId) => <p>The register itself (src/components/organic/proving/PowerRegister.jsx), rendered from the town’s frozen record (samples/towns/{townId}.houses.json), mounted as the host mounts the live Power tab (the record’s power structure, no narrative note, no world: a sample town belongs to none), first paint, with the town’s names resolved as the app resolves them. Its lists stand in the owner’s order; its words are the live Power tab’s less the named list in its guard (tests/ui/powerRegisterProves.test.jsx).</p>,
   services: (townId) => <p>The bill itself (src/components/organic/proving/ServicesBill.jsx), rendered from the town’s frozen record (samples/towns/{townId}.houses.json), mounted as the host mounts the live Services tab (the record’s stored services, no narrative note), first paint, with the town’s names resolved as the app resolves them. Its words are the live Services tab’s less the named list in its guard (tests/ui/servicesBillProves.test.jsx): the folds’ arrows, whose marker the sheet draws.</p>,
 };
 
@@ -163,7 +170,7 @@ const HOUSES_NOTE = {
 function HousesPage({ townId, state, part, tab = 'institutions' }) {
   const rec = { city: cityHouses, thorp: thorpHouses }[townId].states[state];
   const { voices, ...props } = LEDGER_PROPS[state];
-  const twin = tab === 'services' ? 'the proving Services bill' : 'the proving Institutions roll';
+  const twin = { services: 'the proving Services bill', power: 'the proving Power register' }[tab] || 'the proving Institutions roll';
   const note = (
     <SampleNote title={`Houses · ${twin} · ${rec.name} (${townId}) · ${state === 'owner' ? 'the owner’s page' : 'the players’ page (stamped, at rest)'} · unrouted`}>
       {HOUSES_NOTE[tab](townId)}
@@ -176,14 +183,16 @@ function HousesPage({ townId, state, part, tab = 'institutions' }) {
         <HousesAsTheApp settlement={rec} viewer={{ playerView: props.playerView, publicDossier: props.publicDossier }}>
           {tab === 'services'
             ? <ServicesBill services={rec.availableServices} settlement={rec} narrativeNote={null} {...props} />
-            : <InstitutionsRoll settlement={rec} {...props} />}
+            : tab === 'power'
+              ? <PowerRegister powerStructure={rec.powerStructure} settlement={rec} narrativeNote={null} worldState={null} {...props} />
+              : <InstitutionsRoll settlement={rec} {...props} />}
         </HousesAsTheApp>
       </VoicesAudience>
     </SampleSheet>
   );
 }
 function houses(id, title, townId, state, tab = 'institutions') {
-  const own = tab === 'services' ? 'src/styles/organicServicesBill.css' : 'src/styles/organicInstitutionsRoll.css';
+  const own = { services: 'src/styles/organicServicesBill.css', power: 'src/styles/organicPowerRegister.css' }[tab] || 'src/styles/organicInstitutionsRoll.css';
   return Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
     stylesheet: Object.freeze([...sheets(null), own]), render: () => <HousesPage townId={townId} state={state} tab={tab} />,
     note: () => <HousesPage townId={townId} state={state} tab={tab} part="note" /> });

@@ -184,22 +184,26 @@ describe('the houses sample pages\' towns: frozen records the roll renders from'
 
 describe('the houses sample pages print what their twin prints from the same frozen record', () => {
   const pages = LOOK_SAMPLES.filter((s) => s.id.startsWith('look-houses-'));
-  test('eight pages, each its twin, town and state', () => {
+  test('twelve pages, each its twin, town and state', () => {
     expect(pages.map((s) => s.id)).toEqual(['look-houses-institutions-city', 'look-houses-institutions-thorp', 'look-houses-institutions-players-city', 'look-houses-institutions-players-thorp',
-      'look-houses-services-city', 'look-houses-services-thorp', 'look-houses-services-players-city', 'look-houses-services-players-thorp']);
+      'look-houses-services-city', 'look-houses-services-thorp', 'look-houses-services-players-city', 'look-houses-services-players-thorp',
+      'look-houses-power-city', 'look-houses-power-thorp', 'look-houses-power-players-city', 'look-houses-power-players-thorp']);
   });
   test('each page\'s twin, server-rendered as the sample file is, equals the twin rendered in the document as the app mounts it', async () => {
     shim(); await loadGenerationLawPayloads(); await loadVoices();
     const misses = [];
     for (const s of pages) {
-      const m = /^look-houses-(institutions|services)(-players)?-(\w+)$/.exec(s.id);
+      const m = /^look-houses-(institutions|services|power)(-players)?-(\w+)$/.exec(s.id);
       const [tab, state] = [m[1], m[2] ? 'players' : 'owner'];
       const rec = JSON.parse(readFileSync(fileOf(m[3]), 'utf8')).states[state];
       const host = document.createElement('div');
       host.innerHTML = renderToStaticMarkup(s.render());
-      const page = document.createElement('div'); page.appendChild(host.querySelector(tab === 'services' ? '.lk-services-page' : '.lk-houses-page'));
+      const page = document.createElement('div'); page.appendChild(host.querySelector({ services: '.lk-services-page', power: '.lk-power-page' }[tab] || '.lk-houses-page'));
       const { props, voices } = HOUSES_STATES[state];
-      const twin = tab === 'services' ? <ServicesBill services={rec.availableServices} settlement={rec} narrativeNote={null} {...props} /> : <InstitutionsRoll settlement={rec} {...props} />;
+      // LOOK HOUSES 9 (unit P3): Power's register as the host mounts the live tab, no world (a sample town belongs to none)
+      const twin = tab === 'services' ? <ServicesBill services={rec.availableServices} settlement={rec} narrativeNote={null} {...props} />
+        : tab === 'power' ? <PowerRegister powerStructure={rec.powerStructure} settlement={rec} narrativeNote={null} worldState={null} {...props} />
+          : <InstitutionsRoll settlement={rec} {...props} />;
       let view;
       await act(async () => { view = render(<VoicesAudience value={{ audience: voices, settlement: rec, customTraditions: [] }}><HousesAsTheApp settlement={rec} viewer={{ playerView: props.playerView, publicDossier: props.publicDossier }}>{twin}</HousesAsTheApp></VoicesAudience>); });
       if (joinedOf(page) !== joinedOf(view.container)) misses.push(s.id);

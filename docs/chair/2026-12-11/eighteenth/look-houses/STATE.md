@@ -1,3 +1,77 @@
+# LOOK HOUSES 9 (the eighteenth chair; `git rev-parse HEAD` at seating: 1c90ea6e5703e36f826fea8a97715b95f27e9604, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 10:38 UTC on 2026-12-12; the record at cec7c5b2e6)
+
+THE START FILE (written 06:23 UTC on 2026-12-12) and THE SEATING MESSAGE (newer): FIRST unit P3, Power's four pages, the
+second minting, pushed ALONE (the chair takes the owner's pictures of Power from that sha); THEN a second unit: the kit's K5
+(`aae99dc7d2`) and K6 (`415250c792`) picked whole from the look's own lane (`f42c3cc7f5`, E-101 point 10), the band's one
+exception in the houses' own sheet, and one minting of every houses page. `npm ci` at seating. The signing tool at seating
+(10:39 to 10:42 UTC): RED 202, LIST 202, EQUAL. THE BASE'S REDS, run by name at 10:42 UTC: `houseDescReadCensus` (its pinned
+total, 20 against 19) and `proseNumerics` (its three ratchet lines), as LOOK HOUSES 8 named them; no other.
+
+## UNIT P3: POWER'S FOUR PAGES, THE SECOND MINTING (pushed alone)
+THE KIT AS IT STANDS: the five commits on this branch. K5 and K6 were not on the branch when this minting ran; they are the
+second unit's, and that unit mints again.
+THE CHANGE, inside the houses' own blocks: `src/components/organic/samples/look/registry.jsx` (four Power entries after
+Services' in the houses' entries; the register drawn inside `HousesAsTheApp` as Institutions and Services are; mounted as the
+host mounts the live Power tab (OutputContainer: `powerStructure={s.powerStructure}`, the settlement, no narrative note), with
+no world state, since a sample town belongs to no world; its own sheet `organicPowerRegister.css`; Power's sample note);
+`tests/design/organicSamples.test.js` (four ids appended in a block of this lane's own); `tests/design/organicHousesTowns.test.jsx`
+(the pages' test grows from eight to twelve: each page's register against the register rendered in the document as the app
+mounts it, with the NON-VACUITY that each page draws the app's links).
+THE MINTING (10:43 UTC): `UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js` through
+`scripts/gate-tail.sh`, 6 of 6.
+PROOF, A MEASURE (10:43 to 10:45 UTC):
+(a) WHICH PAGES ARE NEW: `look-houses-power-city` (136,116 B), `look-houses-power-thorp` (79,848 B),
+`look-houses-power-players-city` (121,332 B), `look-houses-power-players-thorp` (78,775 B).
+(b) NO PAGE OUTSIDE THOSE NAMED MOVES A BYTE: `docs/samples` copied aside before the minting and compared after (`diff -rq`):
+the four new pages, and the samples' index, which gains exactly four lines (the four new entries) and changes no other line.
+Nothing else differs.
+(c) THE LISTS IN THE RULED ORDER, READ FROM THE PAGE (a scratch reader outside the repository parses each minted page and
+compares each list of two or more by the helper's `compareNames`, never edited; the roster by the share each row prints):
+| Page | Lists of two or more | Out of the ruled order |
+|---|---|---|
+| Power, owner, city | 8 (the seat; the houses behind each of two powers; the roster; the web's kinds; the Tense ties; the Thieves' Guild's handlers; the fronts) | 0 |
+| Power, players, city | 5 (the seat; the houses behind two powers; the roster; the web's kinds) | 0 |
+| Power, owner, thorp | 1 (the houses behind the Elder Council) | 0 |
+| Power, players, thorp | 1 (the same) | 0 |
+No sample page draws the ladder (neither town has one) or a list of boosts, or a ruling face in two powers. Those orders are
+held by Power's guard (LOOK HOUSES 8's arms and hand-built cases), not by these pages.
+GATES BY NAME (10:45 to 10:46 UTC): `organicSamples` (the drift guard), `organicHousesTowns`, `dossierMountRegistry.walker`,
+`organicVars`: 51 of 51; eslint clean on the three files. THE BASE'S REDS, NO MORE: `houseDescReadCensus` and `proseNumerics`
+fail, and their fault lines equal the base run's line for line (the diff of the two runs' failure lines is empty).
+THE SIGNING TOOL on the minted tree, the commit's own (10:46 to 10:48 UTC): RED 202, LIST 202, EQUAL.
+
+## FOR THE OWNER (LOOK HOUSES 9; old beside new: today's live Power tab beside the new pages; nothing live changes until the tab's switch)
+Power has sample pages now, for both towns and both faces. Read from the live tab rendered on the same frozen city and from
+the new page:
+- The seat and its contenders (city): today Merchant Guilds (ruler), Religious Authorities, The Commercial Circle; now
+  Merchant Guilds (ruler), The Commercial Circle, Religious Authorities (the contenders A to Z; "The" is not counted).
+- The powers (city): Merchant Guilds 24, Religious Authorities 23, Thieves' Guild 21, Merchant Guild Council 18, The
+  Commercial Circle 14, the same today and now (already largest share first).
+- The web's kinds (city): today Competitive, Tense, Dependent; now Competitive, Dependent, Tense. The two Tense ties
+  are in the same order as before.
+- Who answers to whom, the Thieves' Guild's handlers (city, the owner's panel): today Pudens Pacuvius, Aemilia Metellus,
+  Iovita Caesar, Vergilius Vetus; now Aemilia Metellus, Iovita Caesar, Pudens Pacuvius, Vergilius Vetus.
+- The fronts (city, the owner's panel): today Fish market, Charcoal burner, Cobbler's guild; now Charcoal burner,
+  Cobbler's guild, Fish market.
+- The houses behind a power: A to Z inside each group (today the record's order; the live tab shows them only when a power
+  is opened). The thorp has one power, so its seat, powers and web each show one entry or none.
+
+## FOR THE OWNER'S SIGNING (LOOK HOUSES 9)
+- Nothing new.
+
+## RESUME PLAN (LOOK HOUSES 9; a successor can start here alone)
+1. Fetch this branch by name and stand at its tip; `npm ci`; the signing tool EQUAL (202, 202). Read this section whole.
+2. DONE: P3, Power's four pages (this push).
+3. NEXT, THE SECOND UNIT (the seating message, points 3 to 5): pick K5 `aae99dc7d2eff370d7f48bf9a42029963428dc65` and then
+   K6 `415250c7927efdd7e76c227d1886cafb5030c132` from `lane/dossier-look-f2-2026-12-05` (fetch by name), each with
+   `git cherry-pick -x`, never edited; a conflict is a STOP with the file's name. Prove each pick: `git diff 415250c792 --`
+   on the four kit files and the two arm files is empty; the arms `tests/ui/sectionFoldKit.test.js` and
+   `tests/ui/verbHintPlace.test.jsx` green by name. Then THE BAND'S EXCEPTION in `src/styles/organicServicesBill.css` alone:
+   a fold's head inside `.lk-services-cat--criminal` draws no rule and takes no room of its own (no !important); red first
+   on an arm over the laid sheets, one plant. Then one minting of every houses page, with the pixel table at 1440 and 390,
+   the browser measures (the band's top is one edge; a hint at the right edge at 390 stays inside the window) and two
+   picture pairs. Push the unit together.
+
 # LOOK HOUSES 8 (the eighteenth chair; `git rev-parse HEAD` at seating: 5877c16fba98c153af89001cd5ff8b0c54319062, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 04:47 UTC on 2026-12-12; the record at f398789b3b)
 
 THE START FILE (written 04:42 UTC on 2026-12-12): FIRST the houses' first minting, pushed alone, for the owner's pictures of
