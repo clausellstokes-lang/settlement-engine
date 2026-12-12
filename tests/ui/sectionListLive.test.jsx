@@ -134,6 +134,15 @@ function Runs({ cats, perCat, fabric = 0 }) {
   );
 }
 
+/** THE RAIL'S PART (LOOK FRAME 6, unit R1), which carries the list: imported on demand, so a base without it reds arm by arm. */
+let RailPart;
+async function railPart() {
+  if (RailPart !== undefined) return RailPart;
+  const at = 'src/components/organic/DossierRail.jsx';
+  try { RailPart = (await import(/* @vite-ignore */ `../../${at}`)).default; } catch { RailPart = null; }
+  return RailPart;
+}
+
 beforeAll(() => { shim(); });
 afterEach(() => { cleanup(); window.location.hash = ''; });
 
@@ -214,6 +223,18 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
     expect([LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES]).toEqual([4, 4, 12]);
   });
 
+  test('R9 · IN THE RAIL (LOOK FRAME 6, unit R1): under four, no list; but where actions stand the rail and the row stand for them; with none, neither', async () => {
+    const Rail = await railPart();
+    expect(Rail, 'the rail\'s part is built').toBeTruthy();
+    const page = <div className="lk-page"><Heads n={3} /></div>;
+    const withActions = (await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onExport: () => {} }} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
+    expect(withActions.querySelectorAll('nav.lk-sl-list, select').length).toBe(0);
+    expect(withActions.querySelectorAll('.lk-dr, .lk-sl-jump').length, 'the rail and the row').toBe(2);
+    cleanup();
+    const none = (await mount(<Rail name="Hand" save={null} handlers={{}} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
+    expect(none.querySelectorAll('.lk-dr, .lk-sl-jump, nav.lk-sl-list').length).toBe(0);
+  });
+
   test('R11 · the rule is general: on every look page the live readers find what the sample\'s readers find', () => {
     const PAGES = ['look-overview-city', 'look-overview-thorp', 'look-f2-economics-city', 'look-f2-economics-thorp', 'look-f2-economics-players-city', 'look-f2-economics-players-thorp', 'look-history-city', 'look-history-thorp', 'look-people-city', 'look-people-thorp', 'look-notes-city', 'look-notes-thorp', 'look-institutions-city-a', 'look-institutions-city-b', 'look-institutions-city-c', 'look-institutions-thorp-a', 'look-institutions-thorp-b', 'look-institutions-thorp-c'];
     for (const id of PAGES) {
@@ -251,7 +272,10 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
     const d = desk();
     expect(d.length).toBeGreaterThan(0);
     expect(d).toMatch(/\.lk-sl-sheet \{[^}]*display: grid; grid-template-columns: var\(--lk-sl-margin\) minmax\(0, 1fr\);/);
-    expect(d).toMatch(/\.lk-sl-list \{[^}]*display: block;[^}]*position: sticky; top: var\(--lk-sl-dock\);/);
+    expect(d).toMatch(/\.lk-sl-list \{[^}]*display: block;/);
+    // THE PIN IS THE RAIL'S (LOOK FRAME 6, unit R1; the measure's (d)): the list's desk form stands in the rail's column and
+    // pins nothing of its own (tests/ui/dossierRailLive.test.jsx holds the rail's pin)
+    expect(d).not.toMatch(/\.lk-sl-list \{[^}]*position: sticky/);
     expect(d).toMatch(/\.lk-sl-column \{ grid-column: 2;/);
     expect(d).toMatch(/\.lk-sl-jump \{ display: none; \}/);
     // anchored: the desk rules are asserted inside the container query above; no rule anywhere asks the window's width
@@ -284,7 +308,16 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
     expect(desk()).toMatch(/\.lk-sl \.lk-sl-column \[id\] \{ scroll-margin-top: calc\(var\(--lk-sl-dock\) \+ 0\.75rem\); \}/);
     // anchored: the sheet's positions are read whole; its two sticky ones (the row, the desk list) are counted here
     expect(CSS).not.toMatch(/position: fixed/);
-    expect(CSS.match(/position: sticky/g)).toHaveLength(2);
+    expect(CSS.match(/position: sticky/g)).toHaveLength(1); // the row; the desk list's pin moved to the rail (unit R1)
+  });
+
+  test('R5 · IN THE RAIL (LOOK FRAME 6, unit R1): the row holds one control "Actions" at its right where actions stand, and "Jump to" at its left', async () => {
+    const Rail = await railPart();
+    expect(Rail, 'the rail\'s part is built').toBeTruthy();
+    const { container } = await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onExport: () => {} }} settlement={{ name: 'Dunham' }}><div className="lk-page"><Heads n={4} /></div></Rail>);
+    const row = container.querySelector('.lk-sl-jump');
+    expect(row.querySelector('.lk-sl-jump__label').textContent).toBe(JUMP_LABEL);
+    expect(row.lastElementChild.matches('details') && row.lastElementChild.querySelector('summary').textContent).toBe('Actions');
   });
 
   test('R10 · THE FOURTH CONDITION: the header is ONE property, --lk-site-header, read in one place; unset, the product\'s header; then 0', () => {
@@ -429,13 +462,14 @@ describe('THE SECTION LIST, LIVE: R7, R8 (what it is called, and where it is not
     expect(block('.lk-sl')).toMatch(/--lk-t5: var\(--oc-type-uiS\);/); // the kit's ui step, never below the chrome floor
   });
 
-  test('R8 · not printed; and MOUNTED BY NOTHING: no file of the app imports the component', () => {
+  test('R8 · not printed; and MOUNTED BY NOTHING: no file of the app imports the component but the rail\'s part, which nothing mounts', () => {
     const print = CSS.slice(CSS.indexOf('@media print'));
     expect(print).toMatch(/\.lk-sl-list, \.lk-sl-jump \{ display: none !important; \}/);
     const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
     const users = walk(resolve(ROOT, 'src')).filter((p) => /\.(jsx?|mjs|tsx?)$/.test(p) && !p.endsWith(join('organic', 'SectionList.jsx')))
       .filter((p) => /organic\/SectionList(\.jsx)?['"]|from '\.\/SectionList(\.jsx)?'|sectionList\.css/.test(readFileSync(p, 'utf-8')));
-    expect(users).toEqual([]);
+    // the rail's part (LOOK FRAME 6, unit R1) carries the list, and nothing mounts the rail (tests/ui/dossierRailLive.test.jsx)
+    expect(users.map((p) => p.slice(resolve(ROOT, 'src').length + 1))).toEqual([join('components', 'organic', 'DossierRail.jsx')]);
     // The app may not import the samples: the component imports none, and no copy of the sample's names is left in it.
     const code = SOURCE.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
     expect(code).not.toMatch(/samples\/|LookSectionList|look-f3|lk-f3/); // anchored: its own imports are read below

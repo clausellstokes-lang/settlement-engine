@@ -66,6 +66,44 @@ THE ARM THAT PINNED THE PENCIL, OLD BESIDE NEW:
 | Title | THE NAME AT REST stands as a visitor's bar draws it: the same characters in the same type, nothing beside it | THE NAME AT REST stands as a visitor's bar draws it: the same characters in the same type, nothing beside it, no pencil; not equal to the pixel in one line, the rename's transparent underline at rest (E-81 point 4 (i)) |
 | Expectation | the one mark's class and inline opacity: `[['editable-pencil', '0']]` | the one mark's class and computed visibility and position with the part's sheet laid: `[['editable-pencil', 'hidden', 'absolute']]` |
 
+## UNIT R1, THE RAIL'S PART AND ITS GUARD: THE GUARD ALONE, RED (CONFIRMED, 04:08 to 04:12 UTC; THE PART NOT BUILT)
+WHY THE GUARD ALONE: told to the chair at 04:07 UTC (the seating message's point (1)): the part will not fit whole after unit P on
+this seat's line. THE GUARANTEES THE GUARD HOLDS, in capitals, for the part to meet: THE ACTIONS ARE THE LIVE RUNGS, WORD FOR WORD,
+HINT FOR HINT, IN THE LIVE ORDER, EACH ACTING, THE DISABLED AND THE LAUNCH STATES AS LIVE, BY THE LIVE `computeItems` OVER THE SAME
+PROPS AND THE SAME STORE READS; EVERY ACTION DRAWN; ON A VISITOR'S PAGE NO ACTION AND NO "ACTIONS"; THE RUNNING VERB BUSY WITH THE
+LIVE PROGRESS WORDS ON ITS HINT LINE, NO GLYPH, NO WORD ADDED TO "ACTIONS"; IN EDIT MODE THE LIST AND EDIT MODE'S TWO PAID VERBS
+ALONE IN THEIR LIVE WORDS AND COSTS; THE HEAD LINE A NATIVE DISCLOSURE; THE ROW "JUMP TO" AND ONE CONTROL "ACTIONS"; THE RAIL ASKS
+ITS OWN CONTAINER, NEVER THE WINDOW, AND HOLDS THE PIN; MOUNTED BY NOTHING.
+A SURPRISE SENT TO THE CHAIR (its message headed 04:12 UTC; THE LABEL WAS WRITTEN WITHOUT READING THE CLOCK, which read 04:10 to
+04:11 UTC: a fault of this seat): THE LIVE `computeItems` IS NOT EXPORTED (`NextActionRail.jsx:146`), and four of its inputs
+(`phase`, `eventCount`, `narrated`, `exportIsPurchase`) and the regenerate confirm are the live panel's own store reads and state,
+not the hero's props. RECOMMENDED (a): the one word `export` added in the live file, nothing else moved; the part makes the same
+store reads by the same expressions and holds the same confirm. NOT RULED AT THIS CLOSE (the record read at 04:12 UTC). THE GUARD
+IS WRITTEN ON (a): its arm (2) holds the export and the reads; if the chair rules otherwise, that arm and arm (1)'s import line are
+the ones to change.
+THE PART'S SHAPE THE GUARD FIXES (for the builder): `src/components/organic/DossierRail.jsx` (default export `DossierRail`) and its
+sheet `dossierRail.css`; props in order `name, names, children` (the list's), `settlement, save, handlers, simulated, canEdit,
+galleryPublished` (the live panel's, by the hero), `editMode`, `aiLoading, aiRegenerating, displayProgress` (the narration's three
+the hero would hand); in edit mode it may take DossierNarrativeButtons' `narrativeEnabled, isConfigured, getCost` (arm EDIT MODE
+hands them as extra props: a builder who needs them adds them to the signature and to arm (1) in one hunk, named). Classes the guard
+reads: `.lk-dr` (the rail), `.lk-dr > details > summary` with `.lk-dr__label` and `.lk-dr__hide` (the head line),
+`.lk-dr__actions` (the actions group), the list's own row `.lk-sl-jump` holding `details > summary.lk-dr-row__ctl` ("Actions") as its
+last child; the container `lkdr`; the pin `position: sticky; top: var(--lk-sl-dock);` in the rail's sheet.
+COMMIT: this section's commit, the guard alone, RED.
+| File | Arms | Red on the base (04:11 to 04:12 UTC, by name) |
+|---|---|---|
+| `tests/ui/dossierRailLive.test.jsx` (new) | (1) field by field and the imports; (2) the live file's one word and the store reads; THE ACTIONS ARE THE LIVE RUNGS on eleven kinds built by hand (a premium owner's draft, six rungs, the live panel folding its sixth; a canon town, first event and later; a free owner, purchases closed and open; export a purchase, purchases closed and open; a published listing; a narrated town; a staff viewer; a tab with no list); EACH ACTS (Regenerate through the live confirm); A VISITOR'S PAGE; THE PROGRESS (a first narration, a regeneration: a run in flight); EDIT MODE (narrated and not); THE HEAD LINE AND THE ROW; THE SHEET; MOUNTED BY NOTHING | 20 of 20 (the part absent; `computeItems` not exported) |
+| `tests/ui/sectionListLive.test.jsx` | R3 (the desk list pins nothing: the pin is the rail's); R5 (the sheet's sticky rules 2 to 1); R5 IN THE RAIL (new: the row holds "Actions" at its right); R9 IN THE RAIL (new: under four, the rail and the row stand for the actions; with none, neither); R8 MOUNTED BY NOTHING (the one importer of the list is the rail's part) | 5 of the 15 arms run with `-t 'R3\|R5\|R8\|R9'`: exactly these five; the other ten green |
+THE LIVE HALF OF THE ACTIONS' ARM RUN ALONE (a scratch copy of the guard, not committed): the live panel's rows on the eleven kinds
+read as the measure's table (a) has them, each kind apart (the launch teaser's "Available at launch" on Export for every non-staff
+account before launch; Export and Edit (Cartographer) disabled where they are purchases and purchases are closed; the staff viewer's
+Export plain; Regenerate on the narrated town; Apply your first event and Apply an event); the live panel folds its sixth on all
+eleven. One reading of the guard's own corrected before the commit: a description's words read by text node, so that the hint and
+the pill under it ("...Click to upgrade." and "Available at launch") are two runs and not one.
+THE PLANTS ARE THE PART'S SITTING'S (the start file's list: a rung dropped; a rung's hint another's; a fold of five; an action on
+a visitor's page; the rail asking the window), each red, each planted file restored with its sha256 equal.
+NAMED, NOT BUILT: no arm pins how many tabs a group holds or their names (the seating message's point (2)).
+
 ## FOR THE OWNER (old beside new, in a person's words)
 | Where | Old | New |
 |---|---|---|
@@ -73,6 +111,7 @@ THE ARM THAT PINNED THE PENCIL, OLD BESIDE NEW:
 | Your name in your dossier's bar (built, not yet mounted; the owner's rail sample pages) | the pencil's empty box after the name | no pencil and no box: the name ends where its letters end |
 | Under the keyboard, the same name | the browser's ring, no underline | the same, in the bar as in the app |
 | Under the pointer, the same name | the rename control's own dashed underline, in its own gold | the same; that colour is the control's and not yet the look's |
+| Your rail in edit mode (to be built) | no actions panel in edit mode; the paid verbs in the bar ("Generate Narrative (N credits)", "Regenerate (N credits)") | the rail stands in edit mode with its list and those two verbs alone, in those words and costs. NAMED: read mode's rungs ("Polish with AI", "Regenerate narrative", their cost from the default model) and edit mode's verbs say one act in two wordings and by two costs; cured by no one on the frame |
 
 ## FOR THE OWNER'S SIGNING
 Nothing: no figure, record, budget or pin moved; nothing stored; no register row.
@@ -82,7 +121,32 @@ The eleven sample pages that inline the bar's sheet were minted at unit P by `UP
 vitest run tests/design/organicSamples.test.js`. OWED TO A LATER UNIT THAT OWNS THE RENAME PRIMITIVE
 (`src/components/primitives/EditableInline.jsx`, the read-only trigger and its pencil, lines 246 to 308 at this tip): its pencil is
 drawn in no state (its rule loses to the pencil's own inline opacity) and its box takes room wherever the primitive stands; no
-underline under the focus. Everything LOOK FRAME 5's "FOR THE JOINER" names stands.
+underline under the focus. THE OVERLAY'S ONE CONDITION (`src/components/OutputContainer.jsx`: the overlay over the tab's content
+serves a regeneration only) must also take a first narration (E-81 point 4 (ii)); it changes with the frame's switch and is not
+the rail's seat's. `tests/ui/dossierRailLive.test.jsx` is RED at this tip by design (unit R1's guard, the part not built), as are
+five arms of `tests/ui/sectionListLive.test.jsx` (R3, R5, R5 in the rail, R9 in the rail, R8). Everything LOOK FRAME 5's "FOR THE
+JOINER" names stands.
+
+## CLOSE AND RESUME PLAN (written 04:13 UTC 2026-12-12)
+BUILT AND PUSHED: STEP 1 (the proofs at seating); UNIT P whole (7bbc4f8929 red, 563e4a732f green with four plants, e213540c67 the
+one minting); UNIT R1'S GUARD, RED (this section's commit), named so. NOT BUILT: unit R1's part and its plants. Nothing is left
+half pushed. A successor starts here:
+1. `npm ci`; read this section whole and the record's entries after E-83 (above all the chair's ruling on the surprise of 04:10 UTC,
+   `computeItems` and the store reads); run by name the ten look files of AT SEATING (119 of 119 at this close: `dossierBarLive`
+   25), `sectionListLive` (narrowed: 21 green and the five named red), `dossierRailLive` (20 of 20 red), the eighteen walkers (the
+   base's 5 files and 10 tests) and the signing tool (202 / 202).
+2. UNIT R1, THE PART, GREEN: `DossierRail.jsx` and `dossierRail.css` as the guard's shape fixes them, on the chair's ruling of
+   (a); the list's component gains only what the measure's (d) names (the row's "Actions" slot, the pin moved to the rail, the
+   rail standing where actions stand under four); R3, R5, R9 as the measure words them, the other laws held. A correction of the
+   guard's own reading found when the part first stands is named, as LOOK FRAME 5 named three. Then the plants: a rung dropped; a
+   rung's hint another's; a fold of five; an action on a visitor's page; the rail asking the window. `sectionListLive` whole and its
+   long run once (unit G's one command).
+3. THE SECOND SITTING (each a STOP for unit R1): the shut form and the ribbon (two files under `public/`, byte for byte the
+   record's, E-81 point 4 (iii)); the device's memory (`sf:dossier:rail`, the word `shut` or absent, one guarded read at mount and
+   one guarded write a press, E-81 point 4 (vi)); the minting; the hero's mount; the overlay's condition; the index tabs as a part;
+   the search's slip; the foot; any switch.
+THE SCRATCH (lost with this container): the copy of the pages before the minting; the cut-out comparison; the pixel tool and the
+measure of the pencil; the scratch copy of the rail's guard that ran the live half alone.
 
 # LOOK FRAME 5 (the eighteenth chair; seated 01:14 UTC 2026-12-12; `git rev-parse HEAD` at seating: c2fc005c69bf5dc8f756a20726db5d59dd42ef91)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-5.txt` on the record (6982e03b1c; "written 01:09 UTC on
