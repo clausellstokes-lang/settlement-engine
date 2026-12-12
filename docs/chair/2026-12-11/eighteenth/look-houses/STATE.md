@@ -1,3 +1,55 @@
+# LOOK HOUSES 8 (the eighteenth chair; `git rev-parse HEAD` at seating: 5877c16fba98c153af89001cd5ff8b0c54319062, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 04:47 UTC on 2026-12-12; the record at f398789b3b)
+
+THE START FILE (written 04:42 UTC on 2026-12-12): FIRST the houses' first minting, pushed alone, for the owner's pictures of
+Institutions and Services in his order; THEN H2 on Power as ruled row by row (P1 to P7, E-80 point 7 (c)); THEN P3, Power's
+four pages. `signing-red-set.mjs` at seating (04:48 UTC): RED 202, LIST 202, EQUAL. `npm ci` at seating.
+
+## THE FIRST MINTING: INSTITUTIONS' FOUR PAGES AND SERVICES' FOUR IN THE OWNER'S ORDER (pushed alone)
+THE MINTING (04:51 UTC): `UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js` through
+`scripts/gate-tail.sh`, 6 of 6, on the tip as LOOK HOUSES 7 left it (no source changed by this seat). Four pages moved, the
+city's two faces of each tab; the thorp's four pages and the samples' index did not move (the thorp prints no list the
+ruled order moves).
+PROOF, A MEASURE (a scratch script outside the repository, 04:51 to 04:54 UTC; each page parsed before and after):
+(a) THE SAME ENTRIES, EACH ENTRY'S OWN MARKUP EQUAL: each moved page, before and after, is the same tree once the order of
+siblings is set aside (every element's tag, attributes and children compared as a multiset, at every depth), and each
+page's size in bytes is equal. The parents whose children's order moved, and nothing else:
+| Page | Bytes (before = after) | Lists that moved | What moved |
+|---|---|---|---|
+| Institutions, the owner's page, the city | 257,440 | 13 | 4 houses' Backs lines, 9 houses' Services lines |
+| Institutions, the players' page, the city | 246,690 | 12 | 3 Backs lines, 9 Services lines |
+| Services, the owner's page, the city | 215,082 | 1 | the categories: "Food & drink" now before "Goods & crafts" |
+| Services, the players' page, the city | 207,151 | 1 | the same |
+(b) THE SEQUENCE THE HELPER'S: every list of two or more members the eight pages print, read off the page, stands in the
+helper's order (`compareNames`, never edited): each roll's runs (the houses' and the fabric's apart, no run said twice) and
+the houses inside each run; each house's Backs and Services line; the categories; the services inside each category.
+| Page | Lists read | Out of the helper's order, before | After |
+|---|---|---|---|
+| Institutions, owner, city | 56 | 13 | 0 |
+| Institutions, players, city | 52 | 12 | 0 |
+| Institutions, owner, thorp | 4 | 0 | 0 |
+| Institutions, players, thorp | 4 | 0 | 0 |
+| Services, owner, city | 12 | 1 | 0 |
+| Services, players, city | 11 | 1 | 0 |
+| Services, owner, thorp | 2 | 0 | 0 |
+| Services, players, thorp | 2 | 0 | 0 |
+(c) NO PAGE OUTSIDE THE EIGHT MOVES A BYTE: `docs/samples` copied aside before the minting and compared after (`diff -rq`):
+the four pages above differ, nothing else; `git status` shows those four and nothing new.
+GATES BY NAME (04:53 to 04:54 UTC): THE SAMPLES' DRIFT GUARD (`organicSamples`) GREEN AGAIN, with `organicHousesTowns`,
+`dossierMountRegistry.walker`, `organicVars`: 51 of 51. THE BASE'S REDS, NO MORE: `houseDescReadCensus` (its pinned total,
+20 against 19) and `proseNumerics` (its three ratchet lines) red as at the base; both walk `src/` alone and this commit
+changes nothing there. The signing tool on the minted tree, the commit's own (04:55 to 04:57 UTC): RED 202, LIST 202, EQUAL.
+
+## FOR THE OWNER (LOOK HOUSES 8; old beside new; nothing live changes until each tab's switch)
+- The sample pages now show his order: on Institutions' city pages each house's "Backs" and "Services" name their powers and
+  services A to Z (before: the strongest backer first; the record's order); on Services' city pages "Food & drink" stands
+  before "Goods & crafts". The houses, the runs and every other line stand as before.
+
+## FOR THE OWNER'S SIGNING (LOOK HOUSES 8)
+- Nothing new. LOOK HOUSES 7's `MAX_BYTES` (400,000 to 450,000) stands with the chair.
+
+## FOR THE JOINER (LOOK HOUSES 8)
+- The samples' drift guard is green again on this branch from the first minting's commit.
+
 # LOOK HOUSES 7 (the eighteenth chair; `git rev-parse HEAD` at seating: 588e4bc32c4610e821d5789e0c446c986a216b7d, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 02:24 UTC on 2026-12-12; the record at e868c5e4f1)
 
 THE START FILE (written 01:50 UTC on 2026-12-12, in place of the file of 01:46 UTC): H1, the helper picked, never written;
