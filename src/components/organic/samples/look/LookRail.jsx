@@ -1,8 +1,7 @@
-import { SampleSheet, SampleNote, IndexTabs, Verb, ClerksWord } from './LookPrimitives.jsx';
+import { SampleSheet, SampleNote, IndexTabs, Verb } from './LookPrimitives.jsx';
 import { entriesOf, LIST_MIN, JUMP_LABEL, SECTION_LIST_SCRIPT } from './LookSectionList.jsx';
 import { TOWNS } from './townWords.js';
 import { Surface } from '../../Manuscript.jsx';
-import { emblem } from '../../../../design/organic/ornament/compose.js';
 
 import { t } from '../../../../copy/index.js';
 import { getAiCost } from '../../../../config/pricing.js';
@@ -30,7 +29,8 @@ import DossierBar from '../../DossierBar.jsx';
  *    "Actions", that opens every verb. Nothing is shut there, so there is no ribbon.
  *  - THE BAR ON THE OWNER'S FACE says which town it is: the seal, the name (the rename: the live bar's own control,
  *    "Edit settlement name"), the particulars, the threat and the stress as clerk's words; of his verbs only the way
- *    back ("‹ Library", the live frame's) stays with it.
+ *    back ("‹ Library", the live frame's) stays with it. Since LOOK FRAME 5's unit M2 it is drawn BY THE LIVE PART AS
+ *    THE APP WOULD MOUNT IT (`organic/DossierBar.jsx`, its owner's face, unit C2), as the visitor's bar is.
  */
 
 /** A hint's cost, in the words the hint itself uses (`ai.inlineHint`: "{cost} credits · …"): its first part. */
@@ -198,11 +198,16 @@ function Row({ heads, actions }) {
   );
 }
 
-/** The name on the owner's bar: the rename, the live bar's own control ("Edit settlement name"). */
-const nameOf = (record) => <span className="lk-bar__name lk-rail-bar__rename" role="button" tabIndex={0} aria-label="Edit settlement name">{record.name}</span>;
-
-/** THE BAR ON THE OWNER'S FACE: which town this is, the way back and the rename. */
-export function OwnerBar({ record }) {
+/**
+ * THE BAR ON THE OWNER'S FACE: which town this is, the way back, the rename, the five steps and, on a narrated town, the
+ * choice of view. DRAWN BY THE LIVE PART AS THE APP WOULD MOUNT IT on the owner's saved dossier (LOOK FRAME 5, unit M2;
+ * `organic/DossierBar.jsx`, its owner's face, unit C2): handed the town's record and the stress entry as its host takes
+ * them, read-only with a save, the rename, the stage, the way back and, on the narrated page, a narrative held and the raw
+ * view shown. Every callback is inert, as every verb of a sample is. The draft's bar is the wizard's toolbar, not the
+ * part's: drawn here as before.
+ */
+const SAMPLE_SAVE = 'look-sample';
+export function OwnerBar({ record, settlement = null }) {
   if (record.draft) {
     // THE DRAFT'S BAR: the wizard's toolbar less its verbs: "Back", the name, the tier and the population as it prints them.
     return (
@@ -213,61 +218,15 @@ export function OwnerBar({ record }) {
     );
   }
   return (
-    <div className="lk-bar lk-rail-bar">
-      <Verb>{WAY_BACK}</Verb>
-      <span className="lk-rail-bar__seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: emblem(record.name, { mode: 'field', size: 38 }) }} />
-      <div className="lk-bar__id">
-        {record.narrated
-          ? <span className="lk-rail-bar__nameline">{nameOf(record)}<ViewChoice showing={record.showing || 'raw'} /></span>
-          : nameOf(record)}
-        <span className="lk-rail-bar__facts">
-          {record.particulars.map((p, k) => <span key={k} className={k === 0 ? 'lk-rail-bar__tier' : undefined}>{p}</span>)}
-          {record.threat && <ClerksWord>{record.threat}</ClerksWord>}
-          {record.stress && <ClerksWord>{record.stress}</ClerksWord>}
-        </span>
-      </div>
-      {record.stage && <Band stage={record.stage} />}
-    </div>
+    <DossierBar settlement={settlement} stressObj={stressOf(settlement)} hostTitle={null} readOnly queueEdit={null} saveId={SAMPLE_SAVE}
+      allowRename onRenameSettlement={INERT} playerView={false} stage={record.stage} onBack={INERT} narrativeEnabled
+      aiSettlement={record.narrated ? settlement : null} aiLoading={false} aiRegenerating={false} storeShowNarrative={record.showing === 'narrated'}
+      setShowNarrative={INERT} />
   );
 }
 
-/**
- * R4 (ii) THE FIVE-STEP BAND, with the bar (E-51 point 3 (d) (ii)): the live spine's steps, words, numbers and hints
- * (`primitives/LifecycleSpine.jsx`, `lifecycle.labels` and `lifecycle.hints`), the current step announced as the live one
- * is (`aria-current="step"`). None acts today (measured: mounted with no `onStep`), so none acts here. The phase chip that
- * repeats it is not drawn.
- */
-export const STAGES = Object.freeze(['draft', 'saved', 'canon', 'simulated', 'shared']);
-function Band({ stage }) {
-  return (
-    <ol className="lk-rail-band" aria-label="Settlement lifecycle">
-      {STAGES.map((id, i) => (
-        <li key={id} className={id === stage ? 'lk-rail-band__step is-here' : 'lk-rail-band__step'} aria-current={id === stage ? 'step' : undefined}
-          title={t(`lifecycle.hints.${id}`)}>
-          <span className="lk-rail-band__n">{i + 1}</span> {t(`lifecycle.labels.${id}`)}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-/**
- * R4 (i) THE CHOICE BETWEEN THE NARRATIVE AND THE RAW SIMULATION, a SELECTION OF TWO drawn once in the bar (E-51 point 3
- * (d) (i)), on a narrated town only, AS E-59 POINT 3 (b) AMENDS IT: no box and no circles. Two words at the bar's right on
- * the name's line, the kit's verb in its action form (inert here, as every verb of a sample); the view shown is the
- * pressed one, printed in the bar's gold and not underlined, as the current step is; the other in the bar's ink with the
- * verb's own underline, because it acts. For a screen reader the pair is one group named by the view shown, and each word
- * says whether it is pressed. Both words are reached by the keyboard; the pressable height is the verb's own. Its two words
- * are the live chip's (`state.badges`: "Narrated", "Raw"); the chip and the one flipping button are not drawn.
- */
+/** The inert callback every verb of a sample is handed (a sample acts on nothing). */
 const INERT = () => {};
-function ViewChoice({ showing }) {
-  return (
-    <span className="lk-rail-bar__choice" role="group" aria-label={t(`state.badges.${showing}`)}>
-      {['narrated', 'raw'].map((v) => <Verb key={v} id={`lk-rail-view-${v}`} onAction={INERT} pressed={v === showing}>{t(`state.badges.${v}`)}</Verb>)}
-    </span>
-  );
-}
 
 /**
  * B2 · THE BAR'S READ-ONLY FORM (E-40 point 3; E-54 point 4), drawn BY THE LIVE PART AS THE APP WOULD MOUNT IT
@@ -311,7 +270,7 @@ export function RailPage({ townId, title, tab, group, columnHtml, names = null, 
         <Surface className="lk-f3-site" aria-hidden="true" />
         <div className="lk-frame">
           {host && <HostHead host={host} />}
-          {host ? <VisitorBar settlement={town.record} hostTitle={host.title} /> : <OwnerBar record={record} />}
+          {host ? <VisitorBar settlement={town.record} hostTitle={host.title} /> : <OwnerBar record={record} settlement={town.record} />}
           <div className="lk-page lk-page--frame oc-surface" data-look-page="">
             <input className="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly />
             <IndexTabs groups={groups} active={group} tabs={subs} activeTab={tab} />

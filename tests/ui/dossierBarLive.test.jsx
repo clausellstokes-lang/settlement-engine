@@ -24,7 +24,8 @@
  *  (8) A PLANT FOR EACH GUARANTEE: the plants are edits of the part, each shown red and taken out (the lane's STATE lists
  *      each with the arm that reds it).
  *  (9) THE SAMPLE PAGES OF THE BAR'S READ-ONLY FORM are minted as the app would mount the part (unit M's one minting, E-62
- *      point 2 (c)): each page's bar is the part's markup for its town and its host's title; arm "(9)".
+ *      point 2 (c)): each page's bar is the part's markup for its town and its host's title; arm "(9)". So are THE OWNER'S
+ *      RAIL PAGES since LOOK FRAME 5's unit M2, the draft's apart; the second arm "(9)".
  * THE OWNER'S FACE (LOOK FRAME 5, unit C2; E-70 point 4 (b)): the owner's page, the one state of the table that is not a
  * visitor's, joins every run, on both fixture towns and on the corpus, read against the live head as the owner's saved
  * dossier mounts it (SettlementDossierHero.jsx: OutputContainer readOnly, a save, the rename, suppressNarrativeCta at rest):
@@ -570,5 +571,31 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
       expect(doc.querySelector('.lk-rail-bar--read'), x.id).toBeNull();
     }
     expect(LOOK_SAMPLES.find((x) => x.id === 'look-frame-bar-gallery-titled-city').stylesheet).toContain(SHEET_PATH);
+  });
+  test('(9) THE OWNER\'S RAIL PAGES are minted as the app would mount the part on the owner\'s saved dossier (LOOK FRAME 5, unit M2): each page\'s bar is the part\'s markup for its town, its stage and its narrative', async () => {
+    const P = await loadPart();
+    const parse = (html) => new DOMParser().parseFromString(`<!doctype html><html><body>${html}</body></html>`, 'text/html');
+    const pages = LOOK_SAMPLES.filter((x) => x.id.startsWith('look-frame-rail-') && !x.id.includes('draft'));
+    expect(pages.map((x) => x.id)).toEqual(['look-frame-rail-under-city', 'look-frame-rail-ribbon-city', 'look-frame-rail-under-thorp', 'look-frame-rail-ribbon-thorp', 'look-frame-rail-narrated-city']);
+    const INERT = () => {};
+    for (const x of pages) {
+      const doc = parse(renderToStaticMarkup(x.render()));
+      const bars = doc.querySelectorAll('.lk-db');
+      expect(bars.length, x.id).toBe(1);
+      const town = TOWNS[x.id.endsWith('thorp') ? 'thorp' : 'city'].record;
+      const narrated = x.id.includes('narrated');
+      // the owner's saved dossier: read-only with a save, the rename, the stage "saved", the way back; the narrated page a
+      // narrative held and the raw view shown; every callback inert, as a sample's verbs are
+      const want = parse(renderToStaticMarkup(<P settlement={town} stressObj={stressOf(town)} hostTitle={null} readOnly queueEdit={null} saveId="look-sample"
+        allowRename onRenameSettlement={INERT} playerView={false} stage="saved" onBack={INERT} narrativeEnabled aiSettlement={narrated ? town : null}
+        aiLoading={false} aiRegenerating={false} storeShowNarrative={false} setShowNarrative={INERT} />));
+      expect(bars[0].outerHTML, x.id).toBe(want.body.firstElementChild.outerHTML);
+      expect(doc.querySelector('.lk-rail-bar, .lk-rail-band'), x.id).toBeNull(); // the sample's own drawing of the bar is gone
+      expect(x.stylesheet, x.id).toContain(SHEET_PATH);
+    }
+    // the draft's bar is the wizard's toolbar, not the part's
+    const draft = LOOK_SAMPLES.find((x) => x.id === 'look-frame-rail-draft-city');
+    expect(parse(renderToStaticMarkup(draft.render())).querySelectorAll('.lk-db').length).toBe(0);
+    expect(draft.stylesheet).not.toContain(SHEET_PATH);
   });
 });

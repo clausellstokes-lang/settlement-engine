@@ -171,7 +171,9 @@ function rail(id, title, townId, shut, face = 'owner') {
   const column = () => t.column(townId, 'owner');
   const extra = face === 'draft' ? { actions: DRAFT_ACTIONS } : face === 'narrated' ? { actions: NARRATED_ACTIONS } : {};
   return Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
-    stylesheet: Object.freeze([...sheets(t.sheets), ...(column().includes('data-look-voice') ? [`${DIR}/look-voice.css`] : []), `${DIR}/look-f3.css`, `${DIR}/look-rail.css`]),
+    // LOOK FRAME 5, unit M2: the owner's bar is the live part's (organic/DossierBar.jsx), its sheet with it; the draft's is not
+    stylesheet: Object.freeze([...sheets(t.sheets), ...(column().includes('data-look-voice') ? [`${DIR}/look-voice.css`] : []), `${DIR}/look-f3.css`, `${DIR}/look-rail.css`,
+      ...(face === 'draft' ? [] : ['src/components/organic/dossierBar.css'])]),
     render: () => <RailPage townId={townId} title={`Frame rail ${townId} ${shut ? 'shut' : 'open'} ${face}`} tab="institutions" group={t.group} columnHtml={column()}
       record={barOf(townId, face)} shut={shut} {...extra} />,
     note: () => <RailNote townId={townId} name={TOWNS[townId].record.name} tab={TOWNS[townId].frame.labels.institutions} columnHtml={column()}

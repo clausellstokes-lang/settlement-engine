@@ -102,10 +102,42 @@ towns' arms over sixty births; left out of the plants' runs for their time and N
 GATES (CONFIRMED, by name, through `gate-tail.sh`): `dossierBarLive` 23 of 23 (204.12 s); eslint on the part and the guard:
 clean; THE EIGHTEEN WALKERS the base's 5 files and 10 tests, no more, no line naming the part (02:16 UTC).
 
+## UNIT M2, ONE MINTING: THE OWNER'S BAR BY THE PART (CONFIRMED, 02:05 to 02:32 UTC)
+THE GUARANTEE: ONE MINTING (THE ONLY ONE PUSHED); NO SAMPLE PAGE MOVED BY A PIXEL BUT THE FIVE OWNER'S RAIL PAGES, EACH IN ITS BAR
+(AND, AT 390, WHAT STANDS UNDER THE BAR BY ONE PIXEL), AND THE SIX B2 PAGES MOVED IN THEIR INLINED SHEET ONLY.
+THE RECORD before the unit (02:05 UTC, e868c5e4f1): K5 IS NOT NAMED BY ITS SHA. THE PAGES ARE MINTED WITH THE KIT AS IT STANDS
+(K1 to K4 and the tabs, equal to the look's lane at ad3a1d1c02).
+WHAT MOVED IN THE CODE: `LookRail.jsx` (the owner's bar, the draft's apart, now mounts `organic/DossierBar.jsx` as the app would on
+the owner's saved dossier: read-only with a save, the rename, the stage "saved", the way back; the narrated page a narrative held
+and the raw view shown; every callback inert; the sample's own rename, choice and band taken out, and two imports with them);
+`registry.jsx` (this lane's block: the five owner's rail pages inline the part's sheet; the draft's does not).
+THE GUARD'S ARM (9), A SECOND TEST: each of the five owner's rail pages' bar is the part's markup for its town, its stage and its
+narrative, read through the same parse; none carries the sample's own bar; the draft's page carries no part. Plants M10 (a page's
+bar not handed its stage) and M11 (the narrated page's bar not handed its narrative) each red that arm alone, `LookRail.jsx` restored and its sha256 equal (c19d1c1c..., read by `sha256sum`).
+THE MINTING (`UPDATE_ORGANIC_SAMPLES=1`, the samples' own tool): 11 of 57 files moved, against a copy taken before the unit, every
+page read with its inlined sheets set aside: the six B2 pages, MARKUP THE SAME, their sheet +15 -1 lines (the part's new rules and
+its head comment); the five owner's rail pages (`look-frame-rail-under-city`, `-ribbon-city`, `-under-thorp`, `-ribbon-thorp`,
+`-narrated-city`), MARKUP MOVED IN THE BAR ALONE, the part's sheet inlined (+45 lines). The index and the draft's page did not
+move.
+THE PROOF, EVERY PAGE OLD AGAINST NEW BY THE PIXEL (Chromium, each page opened alone from the disk, the whole page at 1440 and at
+390, scale 1, motion reduced; a scratch tool, nothing committed): 55 pages, 110 comparisons.
+| Pages | 1440 | 390 |
+|---|---|---|
+| 44 pages the minting left byte for byte, and the six B2 pages | equal, every pixel | equal, every pixel |
+| The five owner's rail pages | the five steps' line alone (x 198 to 543, y 123 to 133; 1,684 pixels): the number now stands from its word by the part's 0.3em where the sample set a space | the bar 1 px taller (the name's box, the rename's transparent underline, unit C2 (i)), so the page 1 px longer and all under the bar 1 px lower; on the narrated page the bar alone (x 28 to 301, y 94 to 181), its height equal |
+OLD BESIDE NEW, MEASURED (the city's open page): the bar 1104 by 107.97 at 1440 old and new; 366 by 170.83 old and 171.83 new at
+390; the name's run of glyphs the same.
+THE CHAIR TAKES THE OWNER'S PICTURES from these pages; this seat took none.
+GATES (CONFIRMED, by name, through `gate-tail.sh`, on the tree of this commit): the ten look files of AT SEATING, 118 of 118
+(`dossierBarLive` 24 of 24 with its second arm (9); `organicSamples` green on the minted pages); `sectionListLive` 24 of 24
+(167.22 s); THE EIGHTEEN WALKERS the base's 5 files and 10 tests, no more, no line naming the part or the sample; THE SIGNING
+TOOL EQUAL, 202 and 202 (02:31 UTC); eslint on the changed files: clean.
+
 ## FOR THE OWNER (old beside new, in a person's words)
 | Where | Old | New |
 |---|---|---|
 | Nothing a person sees from unit G | | the list's own check now runs a shorter table every time and the whole table on demand |
+| The owner's rail sample pages | the bar drawn by the sample itself | the bar drawn by the live part, as above; at a phone's width 1 px taller (the rename's own underline, unseen) |
 | Your bar on your saved dossier (built, not yet mounted) | the way back and the five steps in a pale band under the dark bar; the name, with a pencil on hover; "View Narrative" / "View Raw Simulation" as one button that flips; "Back to list", a "Saved" chip and a "Raw" chip above it all | one dark bar: "‹ Library" first, the seal, your name (still renamed by clicking it, the app's own control), on a narrated town "Narrated" and "Raw" at the right of the name's line, the particulars, then the five steps under a fine rule, "Saved" in gold; no chip, no "Back to list"; the narration's progress and the paid verbs go to the rail |
 
 ## FOR THE OWNER'S SIGNING
@@ -120,8 +152,8 @@ names stands.
 ## RESUME PLAN (written 02:33 UTC; a successor starts here)
 1. `npm ci`; read this section whole; run by name the ten look files of AT SEATING, `sectionListLive` (narrowed), the eighteen
    walkers (the base's 5 files and 10 tests, no more) and the signing tool (202 / 202).
-2. UNIT M2 (the owner's-bar sample pages mount the part; one minting; every page old against new by the pixel), then UNIT R's
-   measure, as the start file orders them.
+2. UNIT R'S MEASURE ONLY, one table to the chair and into STATE, nothing built (the start file's (a) to (g)).
+3. If the chair rules on the rename primitive's unseen pencil and underline (unit C2 (i)), that ruling's unit before R.
 
 # LOOK FRAME 4 (the eighteenth chair; seated 22:57 UTC 2026-12-11; `git rev-parse HEAD` at seating: 69ccaf0b81c6cbae657db863cbac5eb108a22c17)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-4.txt` on the record (dd648dc54d; "written 22:53 UTC on
