@@ -1,0 +1,86 @@
+LOOK HOUSES 6: the start file (a builder of the eighteenth chair; POWER'S GUARD born on the pattern's module, alone
+and red, then POWER'S TWIN drawn as the chair ruled each form; written 00:17 UTC on 2026-12-12)
+
+You are LOOK HOUSES 6, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of LOOK HOUSES 5 on `lane/dossier-look-houses-2026-12-11` (the
+expected tip is in your seating message; read it by name before anything and STOP if it differs). You are that
+branch's one writer. You never push the look's own lane or the frame's branch. Read
+`docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you.
+
+WHERE THE FAMILY STANDS. The owner ordered the dossier's new look for every tab before the release. A tab is rebuilt
+beside its live tab as a PROVING TWIN that nothing mounts, and is switched only when the chair orders it (E-49 point
+1): you switch nothing. Your family is THE HOUSES: Institutions, Services, Power, Defense, Magic, Outlook.
+Institutions' and Services' twins are built and their guards run on the pattern's module; the kit's five commits are
+picked whole on your branch and the houses' pages were minted once after them (c1c77fe8d). POWER IS MEASURED
+(ebb523a0f) AND EACH OF ITS FORMS IS RULED (E-66 point 4). NOTHING OF POWER'S GUARD OR TWIN IS WRITTEN. YOUR ONE UNIT
+IS POWER: the guard, red; then the twin, green. One tab a seat: you do not start Defense.
+
+WHAT YOU READ FIRST, AND NO MORE THAN THIS BEFORE THE GUARD: the reading of this branch has cost two seats near half
+their lines. (1) On your branch: `docs/chair/2026-12-11/eighteenth/look-houses/STATE.md`, its first section (LOOK
+HOUSES 5) WHOLE: Power's measure with its nine rows, THE CHAIR'S RULING OF POWER'S MEASURE, WHAT STANDS FOR A
+SUCCESSOR and the RESUME PLAN; older sections only where a line of it sends you. The pattern as built for Services,
+each whole: the twin, its view, its sheet and its guard (STATE names the four files), `tests/ui/lookPatternGuard.js`
+with its own proof beside it, `src/design/organic/lookLink.js`. (2) On the chair's record, in
+`docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-34 whole (the pattern's ten conditions); E-40 point
+4; E-53 point 3; E-54 point 2 (h); E-66 point 4; E-67 points 2 and 3; and every entry newer than this file that names
+the look, the houses, the module, the kit, Power or your seat. (3) Of `prompts/START-LOOK-HOUSES-5.txt` on the record:
+its paragraphs THE VEIL and THEN THE BUILD (with THE PLANTS OF THIS TAB), which bind you word for word. Of
+`prompts/START-LOOK-HOUSES-4.txt`: its paragraphs UNIT 1 (its STEP 3 and THE COMMITS, with Power in Services' place),
+GUARANTEES OF EVERY UNIT, THREE LOOK LANES RUN AT ONE TIME and NOT YOURS, which bind you word for word except where
+this file says otherwise. (4) The live tab whole, and whatever it imports to print a line:
+`src/components/new/tabs/PowerTab.jsx`, `src/components/new/tabs/power/PowerStrata.jsx`,
+`src/components/new/tabs/WhoRunsThisTownPanel.jsx`, `src/components/new/powerDeskRead.js`,
+`src/domain/dossier/powerStrata.js`, `src/domain/people/cardVeil.js`, and the desk lines it takes.
+
+THE RULING BINDS THE TWIN, FORM BY FORM. It is E-66 point 4 (b) on the record, and your predecessor wrote the chair's
+message of it whole into STATE: the two say the same, and where you find them to differ, STOP and send both sentences.
+In short, and the record's words govern: a power's share is printed once, on its roster row, as the live roster row
+prints it; no other figure of the engine is printed (the legitimacy score, the bar's shares, a rung's standing, the
+churn's figure); the distribution bar is not drawn; no colour stands for a faction; no glyph; a clerk's word where the
+live tab has a chip or a badge; one rubric rule, the Entry's, on a power in a legitimacy crisis; the jump control is
+the kit's Verb. WHERE THE RULING AND THE MEASURE LEAVE A THING UNRULED, YOU INVENT NO FORM: STOP at once with the
+thing named, what it is on the live tab today, its words, and what a players' page shows of it. You draw no picture,
+mark or glyph (the owner's standing word: no icons that are not logos; E-54 point 2 (h)).
+
+THE GUARD FIRST, ALONE AND RED, born on the module, as your predecessor's RESUME PLAN words it in its step 4: every
+state of the module's table on both fixture towns; the hand-built cases of the measure's row (6); the first three
+births of each size in every run and all sixty in the long run; the two-state arm on all sixty; the arms of Services'
+guard with Power's lists; the plants your predecessor's start file names for this tab beside the reader's kinds. THE
+PENDING LIST is the measure's row (5) and one line for each figure the ruling leaves unprinted, each resting on E-66
+point 4. The kinds no town carries are hand-built; the blocs and the narrative note stand NOT RUN, named. THE GUARD IS
+PUSHED ONLY WHOLE, and the twin is not begun before it is pushed.
+
+THEN THE TWIN, GREEN, with its view and its sheet; each plant red, and each planted file restored with its sha256
+equal; the gates by name. ITS CENSUS ROWS are appended in a block of your lane's own (the measure's row (4)): a pinned
+total that would rise is a STOP. THE SHARE'S ONE ROW in `tests/lint/.prose-numerics-baseline.json` is appended and no
+ceiling is raised (E-21 point 5's form): the file stands red by exactly that row; you list it under FOR THE OWNER'S
+SIGNING with the figure old beside new, taken by the test's own scanner; the chair signs it on the record (E-49 point
+1 (c)). More than that one row is a STOP.
+
+THE FOLD'S MARKER IS NOT YOURS (E-67 point 3): step 3 of your predecessor's resume plan is not ordered on this lane.
+That a section fold shows that it folds is the kit's to guarantee, and it is built on the look's own lane as the kit's
+sixth commit. A section fold on Power's twin is the kit's device as it stands on your branch: your sheet carries no
+rule for a marker, and you say in STATE, in one line, which of Power's parts fold.
+
+THE KIT IS PICKED WHOLE (five commits). You pick nothing of the kit and you mint no page. If the record names a sixth
+commit of the kit while you work, it is your successor's, with Power's pages.
+
+IF THE TWIN IS GREEN AND PUSHED AND YOUR LINE IS NOT NEAR: the houses' frozen towns hold Power, as LOOK HOUSES 4 built
+it for Services (its UNIT 2 (a) and (b) in STATE, with Power in Services' place): whole, or not begun. Nothing after
+it: Power's pages and pictures are your successor's first unit.
+
+STATE is the houses' own file, `docs/chair/2026-12-11/eighteenth/look-houses/STATE.md`, current at every push, in a
+new FIRST section "LOOK HOUSES 6" whose first line says `git rev-parse HEAD` at seating, as your predecessor's file
+orders it. Every time you write comes from `date -u`, with its date: the day has turned to 2026-12-12 and the folder
+keeps its name. CLOSE: `LOOK HOUSES 6 BUILT <sha>` (saying which units) or `LOOK HOUSES 6 STOP <where>`, with a RESUME
+PLAN a successor can start from alone.
+
+YOUR CONTEXT LINE: 420,000 by your own estimate. End each message to the chair with one line, `context, by my
+estimate: <figure>`. KEEP THE LINE FOR THE BUILD: a long run's output goes to a file and you read its tail; a file is
+read whole once; a run of the guard takes about fifteen minutes, so you run it when a commit is ready and not to look.
+YOUR MESSAGES, each at most 300 words and one table: the guard's sha, red, with its counts; the twin's sha with its
+plants and the row for the signing; a STOP at once; the close. Before each new unit and before your close, fetch the
+chair's record and read the chair's entries newer than your seating that name the look, the houses, the module, the
+kit, Power or your seat (COMMON point 12).

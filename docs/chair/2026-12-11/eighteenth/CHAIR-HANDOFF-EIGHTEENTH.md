@@ -3721,3 +3721,88 @@ The pick-up file beside this one is kept current; this file is the record of rul
     focus a ground of the page's own colour lies under the field and its ring, so no passing line shows between them
     nor in the seam under the navigation; its picture `9b6535b58` looked at and sent to the owner at 23:49 UTC, old
     above new. The line that passes below the ring, cut by it, stands as told to him. It goes on with its next cure.
+- **E-67 TWO SEATS CLOSED AND TWO PLACES FILLED; THE FOLD'S MARKER GOES TO THE KIT; THE VEIL'S STALE FOUND AGAIN AND A
+  KEY RULED AN ADDRESS; THE LIST'S ARM ON THE MODULE (written 00:17 UTC on 2026-12-12).**
+  - 1. SITE-PAGE CREATE R CLOSED `SITE-PAGE CREATE R BUILT 61ebac7b4` (its message of 00:07 UTC on 2026-12-12). READ
+    BY THE CHAIR at 00:10 UTC: the session idle with nothing unpushed; the lane by name at
+    61ebac7b4db195a48edcdc0849b1b9131ad3baff. The harness counted 388,000 where its own estimate was 250,000.
+    - (a) BUILT SINCE E-66 point 6: cures (g) and (l), `201b7c4f9`, read by the chair and ACCEPTED: after "Clear
+      search" the focus stands in the field; with a text standing, Escape in the field empties it, the focus staying,
+      and the key goes no further; on an empty field Escape is left alone. (i), THE ECHO'S MEASURE at the close, by
+      the reader's method on a tool of the lane (`tools/echoMeasure.mjs`, new): five cases, every median under the
+      line at the seat's tip as at f9894f8f90; the cures cost about 3 ms on a first key from rest and about 8 ms with
+      every group open; one run of ten passed 100 ms. NO STOP.
+    - (b) NOT STARTED, by its line: (m), (b), (d), (e), (h), with what the seat read of each in its resume plan.
+    - (c) OF THE OWNER'S FOUR WORDS ON THE SEARCH (E-48), THREE ARE BUILT: every word in any order; the bulk buttons
+      act on what the search shows; Escape clears the field. ONE IS NOT: a screen reader is told the count and whether
+      a category is open, which is (m). The seat found that (m) moves rows of the census. It is the first unit of the
+      lane's next seat, SITE-PAGE CREATE S, whose start file is owed, and that seat is first in all else's next turn.
+  - 2. LOOK HOUSES 5 CLOSED `LOOK HOUSES 5 STOP <unit P, before Power's guard: the context line>` (its message of
+    00:05 UTC on 2026-12-12). READ BY THE CHAIR at 00:10 UTC: the session idle with nothing unpushed; the lane by name
+    at dac8870aeeb5f4e0396cf1aec6152bef2bc82f8f. The harness counted 394,000 where its own estimate was 330,000.
+    - (a) BUILT: the kit's five picks (K3 and K4 as `4a6a7956b6` and `a588ae16bf`). THE HOUSES' ONE MINTING,
+      `c1c77fe8d`: Services' four pages new; Institutions' four minted again; every houses page drawn inside the app's
+      index of names, so its names are links (Institutions' words equal to before); outside the houses' eight, 37 look
+      pages moved by the kit's sheet and the "?" alone, shown page by page; the frozen towns needed no taking again.
+      Services' two pictures, looked at by the seat and not pushed (`4c852cf57`): the bill beside the live tab's own
+      markup in a scratch page, which is not the running app, and is named so. Power's measure, and the chair's ruling
+      of it written whole into the lane's STATE.
+    - (b) NOT STARTED: Power's guard and twin. The seat judged that the guard could not be pushed whole inside its
+      line: the right close.
+  - 3. THE FOLD'S MARKER GOES TO THE KIT (the seat's one finding; nothing built). On Services' rebuilt page nothing
+    shows that a category folds. The kit's section fold has its marker drawn only by the Economics ledger's own sheet,
+    for its own page: a choice of 2026-12-05, when a change of the kit's sheet moved every look page and none was to
+    move.
+    - (a) RULED: THAT A SECTION FOLD SHOWS THAT IT FOLDS IS THE KIT'S TO GUARANTEE, wherever it is used. It is the
+      kit's sixth commit, K5, built on the look's own lane by that lane's next builder: the marker (the two marks the
+      kit's small fold already draws), the pointer and the target of 44 px stand in the kit's sheet; the ledger's own
+      lines for them leave in the same commit; nothing of spacing moves; Economics' pages are shown equal, pixel for
+      pixel; each other page that holds a section fold is shown to gain the marker and nothing else.
+    - (b) NO PAGE'S SHEET DRAWS A MARKER OF ITS OWN meanwhile: step 3 of the seat's resume plan is not ordered. The
+      bill stands without the marker until K5 is picked. No visitor sees it: the bill is a twin that nothing mounts,
+      and K5 is a condition of its switch beside W-90's five.
+    - (c) E-63's "five commits in order, then one minting" becomes six when K5 is named. A lane that has minted picks
+      K5 at its next minting.
+  - 4. LOOK LEDGER PICTURES 1 IS SEATED: 00:11 UTC on 2026-12-12, `session_01FE9mEtb7dLzvSewaaFKqSa`, on the new
+    branch `lane/dossier-look-ledger-pictures-2026-12-11`, cut from the look's lane at
+    302143f90b7da8258301623ffbb8705726fa6e41 (read by name at 00:10 UTC), the record at
+    b507cca763e2b1d3086a77af0dfc97f586f3789d, by pointer. FIVE THINGS NEWER THAN ITS START FILE went in its seating
+    message: the kit's five commits, so that its cuts of the "?" and of a link show those cures in the app; who judges
+    (E-49 point 1); the day has turned; the players' page of each tab is a condition of its switch; the calibration of
+    its line. It took the place SITE-PAGE CREATE R left, as E-62 point 4 (c) orders.
+  - 5. LOOK HOUSES 6 IS BRIEFED: `prompts/START-LOOK-HOUSES-6.txt`, pushed with this entry. ONE UNIT, POWER: the guard
+    alone and red, born on the module, pushed only whole; then the twin green, drawn as E-66 point 4 rules each form,
+    where anything unruled is a STOP; the share's one row appended for the signing; no marker of a fold (point 3); it
+    picks nothing of the kit and mints no page; if the twin is pushed with line to spare, the frozen towns hold Power,
+    whole or not begun. It is seated in the houses' own place as soon as this entry is on the record.
+  - 6. SERVER-VEIL 17, UNIT 1: STALE IS FOUND AGAIN BY MEASURE (its message of 23:52 UTC on 2026-12-11; the
+    particulars stay in that message and are in no file). RULED by message at 00:09 UTC on 2026-12-12 and here.
+    - (a) Its cure is accepted as it worded it, red first, with its plant.
+    - (b) A KEY IS AN ADDRESS. An entry whose key addresses a thing the copy does not serve leaves the served copy
+      whole, as an address's entry does. The lane's form "no key moves" forbids renaming a key or minting it again; it
+      does not forbid that. The seat had left it out and asked: it is in, with an arm line and a plant of its own, the
+      stored row untouched and nothing changed of what a maker is shown of his own town.
+    - (c) THE REACH of the guarantee's second sentence beyond the cure's own town is asked of the seat as a measure,
+      and nothing of it is built. Its answer comes by message only; STATE carries one word and "not cured, the chair's
+      to rule".
+  - 7. LOOK FRAME 4.
+    - (a) UNIT A IS BUILT, `7319a5e001`, read by the chair. The list's players' arm runs on the pattern's module:
+      every state of the table, on Economics' twin, on both fixture towns and on all sixty births, whole in every run
+      (243 s by the seat's measure). In each state the list and the row are exactly the heads that page prints, in
+      order, each on an address printed once and in its head's own name, and nothing of a head the page withholds
+      stands in them, in words or in attributes. The arm of two states built by hand is replaced by it; the other
+      sixteen tests stand unedited. Three plants red; its corpus arm not run under the plants, named. ACCEPTED WITH
+      ONE AMENDMENT, sent at 00:14 UTC: a withheld head's words are compared case-blind, as the arm it replaces
+      compared them.
+    - (b) THE RIBBON'S MESSAGE went to it at 00:07 UTC: E-65 point 6, with two things this entry adds. THE LIFT'S
+      second copy of the shade comes in at half strength. E-65 POINT 6 (d) IS AMENDED: the seat measures first how a
+      page carries a picture and what each form moves in the gates, THEN BUILDS WITHOUT WAITING FOR THE CHAIR if a
+      form exists that keeps both layers byte-equal to the record's files, widens no policy, moves no pinned figure
+      and shows the ribbon in a sample page opened alone, naming the form and its cost in bytes in its report. If
+      every form moves a pinned figure or needs the policy widened, it stops with the figures old beside new.
+  - 8. THE COUNT IS THREE UNTIL LOOK HOUSES 6 IS SEATED, THEN FOUR: LOOK FRAME 4, SERVER-VEIL 17, LOOK LEDGER PICTURES
+    1, LOOK HOUSES 6. THE LOOK'S OWN LANE HAS NO WRITER: its next builder, LOOK LEDGER 5, builds K5 first and then
+    what LOOK LEDGER 3 left; the people's first seat follows on the chair's ruling of the people's forms. Three start
+    files are owed: SITE-PAGE CREATE S, LOOK LEDGER 5, the people's first.
+  - 9. A TIME CORRECTED (rule 18): E-66 point 4 (b) gives the chair's message on Power's forms as of 23:53 UTC on
+    2026-12-11. The transcript has 23:54 UTC.
