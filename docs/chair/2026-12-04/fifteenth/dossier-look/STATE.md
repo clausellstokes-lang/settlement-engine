@@ -93,10 +93,22 @@ its place and nothing else: Economics 244 "Trade dependent", 68 "Strained", 56 "
 Institutions 388 "Trade dependent", 28 "Strained"; Services 664 "Trade dependent", 76 "Strained". The list is the owner's
 (SIGNING-LIST-AFTER-THE-JOIN.md); it goes to the chair for its signing (E-49 point 1 (c)), and is not taken again here.
 
-## FOR THE OWNER'S SIGNING
-The figures W2 moves go to the chair old beside new, by the tool that takes them, before any is taken again (the frozen town,
-the seven economics pages, the Institutions pages, the signing list above). Named here also: the test-helper and test lines
-above; `dossierWordsHold` and `observedShapeReaders` (above), not taken again.
+## FOR THE OWNER'S SIGNING (the figures sent to the chair at 08:20 UTC, in one message; none taken again on the lane)
+Taken in a scratch worktree outside the tree at `ca3e842c9f`, by each file's own tool:
+| File | Tool | Old beside new |
+|---|---|---|
+| `look-f2-economics-city`, `look-f2-economics-players-city`, `look-f3-economics-city`, `look-f3-economics-players-city` | `UPDATE_ORGANIC_SAMPLES=1` over `organicSamples.test.js` (alone) | 14 "Vulnerable" on each page become 11 "Trade dependent", 1 "On a substitute", 2 "Strained"; a token diff of each page finds nothing else; every other page does not move |
+| the signing list (the guard `dossierWordsHold`) | `signing-red-set.mjs` | 58 listed rows read another figure; 124 rows red in their place; proven word-only (above) |
+| `observedShapeReaders.walker` drift list (red at the base) | none | 4 entries, 5 with the generated Compendium file |
+| the test lines | by hand, in W2's commit | the seven files named in W2 above |
+STOP ON ONE ROW (sent with the figures): `city.town.json` by `LOOK_SAMPLE_TOWNS=1` moves the 37 words expected (28 on
+Economics, 9 house marks) AND 155 other leaves (the players' income shares and "% of the income listed", stale at the base),
+and `thorp.town.json` 1 other leaf. That is LOOK LEDGER 3's stale-towns unit, not this sitting's. Until it is re-taken the
+three pages drawn from the frozen words (`look-economics-city`, `look-economics-players-city`, `look-f1-economics-city`) and
+the four Institutions pages (`look-f3-institutions-city`, `look-institutions-city-a`, `-b`, `-c`) keep "Vulnerable". Asked
+of the chair: (a) leave it for that unit (proposed), or (b) re-take it now with its 156 stale leaves signed too.
+THE SAMPLES' DRIFT GUARD (`organicSamples.test.js`, "each committed fixture is byte-identical") stands red at `e7bfded5b6`
+on the four pages by design until the minting; the towns' guard is green.
 
 ## FOR THE FAMILIES
 | Unit | Commits | Pick |
