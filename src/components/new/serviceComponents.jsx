@@ -12,7 +12,7 @@ import { SERVICE_PROVENANCE_SENTINELS } from '../../domain/institutionRename.js'
 // declares the index's own anchor and follows THE ONE FOCUS CONVENTION (X-20 (c)), so a click on a
 // house's service lands with this row at the top of the Services tab.
 import { entityAnchor, entityIdFor, serviceEntityOf } from '../../domain/dossier/entityLinks.js';
-import { useEntityFocus } from '../dossier/useEntityFocus.js';
+import { useEntityFocus } from '../dossier/useEntityFocus.js'; import { markWordOf } from './tabHelpers.js'; // W2: a mark's word, by its needs
 
 // ── ServiceItem ───────────────────────────────────────────────────────────────
 /**
@@ -41,7 +41,7 @@ export function serviceImpactReason(svc, { impaired, degraded, depReasons }) {
 // "Needs {resource}". The two props are still accepted from the callers and read by nothing.
 // DESC-EYE (the sixteenth chair, 2026-12-06): `audience` is whose page draws the row ('reader' on the players' page),
 // handed to the house popover, whose line follows the one leaf (houseDescriptionLine.js).
-export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDeps, impaired, degraded, vulnerable, depReasons, chainDepth: _chainDepth=null, settlement=null, impactShown=false, impactCovers: _impactCovers=null, audience=undefined }) {
+export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDeps, impaired, degraded, vulnerable, vulnerableNeeds = null, depReasons, chainDepth: _chainDepth=null, settlement=null, impactShown=false, impactCovers: _impactCovers=null, audience=undefined }) {
   // THE PHONE PROSE FLOOR — the description sentence and the impairment reason.
   // The service name, the ✦ custom mark, the status pill, the chain-depth chip
   // and the institution attribution keep their own steps: they are the row's
@@ -72,7 +72,7 @@ export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDep
   // RUNG 3, THE STATUS VALUE — colour and weight carry the meaning in this pill, so the
   // case does not have to. The print twin already speaks these words (`Services.jsx`
   // renders 'Impaired'), so the screen was the half that was shouting.
-  const statusLabel = isImp ? ' Impaired' : isDeg ? ' Reduced' : isVul ? ' Vulnerable' : null;
+  const statusLabel = isImp ? ' Impaired' : isDeg ? ' Reduced' : isVul ? ` ${markWordOf({ vulnerableNeeds }, name, inst)}` : null; // W2 (R3): the word of the row's needs, never the old word
 
   return (
     <div ref={focusRef} id={entityAnchor('service', entity)} data-testid="service-row" style={{

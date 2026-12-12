@@ -136,7 +136,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
 
   // Chain impairment
   // BAR6-MARKS (8a.mild): the row's state word prints the leaf's worse state (`setsWithMarkedHousesWorse`)
-  const {tradeDeps, impaired, degraded, vulnerable, depReasons} = setsWithMarkedHousesWorse(settlement, computeChainSets(settlement));
+  const {tradeDeps, impaired, degraded, vulnerable, vulnerableNeeds, depReasons} = setsWithMarkedHousesWorse(settlement, computeChainSets(settlement));
   const serviceChainDepth = serviceChainDepthMap(settlement);
 
   // Build flat list for search
@@ -298,7 +298,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
                   <div style={{fontSize:chromeFontSize(FS.xs, mobile),fontWeight:700,color:swatch.inkMag3,marginBottom:8}}>✓ {searchResults.length} result{searchResults.length!==1?'s':''} found</div>
                   {searchResults.map((r,i)=>(
                     <div key={i} style={{marginBottom:6}}>
-                      <ServiceItem svc={shown(r.svc)} accent={Ts[r.cat]?.accent||'#1a5a28'} isCriminal={r.cat==='criminal'} tradeDeps={tradeDeps} impaired={impaired} degraded={degraded} vulnerable={vulnerable} depReasons={depReasons} settlement={settlement} chainDepth={serviceChainDepth.get((typeof r.svc==='string'?r.svc:r.svc?.institution||'').toLowerCase())} audience={publicDossier ? 'reader' : 'owner'}/>
+                      <ServiceItem svc={shown(r.svc)} accent={Ts[r.cat]?.accent||'#1a5a28'} isCriminal={r.cat==='criminal'} tradeDeps={tradeDeps} impaired={impaired} degraded={degraded} vulnerable={vulnerable} vulnerableNeeds={vulnerableNeeds} depReasons={depReasons} settlement={settlement} chainDepth={serviceChainDepth.get((typeof r.svc==='string'?r.svc:r.svc?.institution||'').toLowerCase())} audience={publicDossier ? 'reader' : 'owner'}/>
                       <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED,marginLeft:20,display:'block',marginTop:1}}>{Ts[r.cat]?.label}</span>
                     </div>
                   ))}
@@ -377,7 +377,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
                     {[...list].sort(serviceOrder(impaired, degraded)).map((svc,i)=>(
                       <React.Fragment key={i}>
                         <ServiceItem svc={shown(svc)} accent={meta.accent} isCriminal={isCriminal}
-                          tradeDeps={tradeDeps} impaired={impaired} degraded={degraded} vulnerable={vulnerable} depReasons={depReasons} settlement={settlement} chainDepth={serviceChainDepth.get((typeof svc==='string'?svc:svc?.institution||'').toLowerCase())}
+                          tradeDeps={tradeDeps} impaired={impaired} degraded={degraded} vulnerable={vulnerable} vulnerableNeeds={vulnerableNeeds} depReasons={depReasons} settlement={settlement} chainDepth={serviceChainDepth.get((typeof svc==='string'?svc:svc?.institution||'').toLowerCase())}
                           impactShown={impactPlan.get(svc)?.impactShown || false} impactCovers={impactPlan.get(svc)?.impactCovers || null} audience={publicDossier ? 'reader' : 'owner'}/>
                         {/* ── DS-SUP-3's SECOND LENS, UNDER THE ROW IT NAMES ──────────────
                             The Defense idiom exactly (DefenseTab's `threatSentenceFor`): the

@@ -34,7 +34,7 @@ const STATUS = {
   operational:         { color: '#1a5a28', bg: '#f0faf2', border: '#a8d8b0', label: 'Running' },
   entrepot:            { color: '#a0762a', bg: '#faf6ec', border: '#d8c090', label: 'Entrepot' },
   magically_sustained: { color: '#5a2a8a', bg: '#f8f0ff', border: '#c0a0e0', label: 'Magically Sustained' },
-  vulnerable:          { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070', label: 'Vulnerable' },
+  vulnerable:          { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070' }, // W2: its word is the line's cause (wordsInUse, below)
   impaired:            { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', label: 'Impaired' },
   broken:              { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', label: 'Broken' },
 };
@@ -186,11 +186,13 @@ function Swatch({ color, border, label }) {
   );
 }
 
-function Legend() {
+/** W2 (the owner's word, 2026-12-12; E-87 point 6 (g)): the swatch of a line's state by cause is named by the words in
+ * use in this town, A to Z; a town with none of them prints no such swatch. */
+function Legend({ words = [] }) {
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 4 }}>
       <Swatch color={STATUS.running.bg} border={STATUS.running.border} label="Running" />
-      <Swatch color={STATUS.vulnerable.bg} border={STATUS.vulnerable.border} label="Vulnerable" />
+      {words.length > 0 && <Swatch color={STATUS.vulnerable.bg} border={STATUS.vulnerable.border} label={words.join(' / ')} />}
       <Swatch color={STATUS.impaired.bg} border={STATUS.impaired.border} label="Impaired / institution missing" />
       <Swatch color={EXPORT.bg} border={EXPORT.border} label="EXPORT = exported for income" />
     </View>
@@ -199,7 +201,7 @@ function Legend() {
 
 function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
   const impaired = chains.filter((c) => c.status === 'impaired' || c.status === 'broken').length;
-  const vulnerable = chains.filter((c) => c.status === 'vulnerable').length;
+  const byWord = wordsInUse(chains, town).map((w) => ` · ${chains.filter((c) => c.status === 'vulnerable' && lineWordOf(c, town) === w).length} ${w.toLowerCase()}`).join(''); // W2: the caption counts by word, A to Z
   return (
     <View style={{ marginBottom: 5 }}>
       <View
@@ -225,7 +227,7 @@ function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
         <Text style={{ ...type.caption, fontSize: pt['7'], color: palette.muted }}>
           {chains.length} chain{chains.length === 1 ? '' : 's'}
           {impaired > 0 ? ` · ${impaired} impaired` : ''}
-          {vulnerable > 0 ? ` · ${vulnerable} vulnerable` : ''}
+          {byWord}
         </Text>
       </View>
       {chains.map((c, i) => (
@@ -260,7 +262,7 @@ export function SupplyChainFlow({ chains, instNames = [], tier = 'village', town
     );
     return (
       <View>
-        <Legend />
+        <Legend words={wordsInUse(list, town)} />
         {sorted.map((g) => (
           <CategoryGroup key={g.needKey} {...g} instNames={instNames} town={town} />
         ))}
@@ -270,7 +272,7 @@ export function SupplyChainFlow({ chains, instNames = [], tier = 'village', town
 
   return (
     <View>
-      <Legend />
+      <Legend words={wordsInUse(list, town)} />
       {list.map((c, i) => (
         <ChainRow key={c.chainId || i} chain={c} instNames={instNames} town={town} />
       ))}
@@ -287,6 +289,19 @@ import { tradeListsAsPrinted, tradeMarkOf } from '../../domain/display/tradeList
 import { chainOutputsOnCard } from '../../domain/display/economicsCrisisMarks.js'; // LEFT-PDF L2: the tab card's outputs
 import { markOnPage, chainCardOnPage } from '../lib/crisisMarksOnPage.js';
 import { swatch } from '../../design/tokens.js'; // TAIL-CLOSE-SRC-1: NO_STATE's three colours, the same hex through the swatch
+import { LINE_WORDS, LINE_WORD_ORDER, supplyLineWord } from '../../domain/display/supplyLineWord.js';
+
+/** W2 (LOOK LEDGER 7): a line's word by cause, the one function's, read from the record the page is handed. */
+const lineWordOf = (c, town) => supplyLineWord(c, town).word;
+/**
+ * The words in use for a line's state by cause among these lines, A to Z as printed (`LINE_WORD_ORDER`).
+ * @param {ReadonlyArray<any>} chains the lines as the tab's card shows them @param {unknown} town the record
+ * @returns {string[]}
+ */
+function wordsInUse(chains, town) {
+  const used = new Set(chains.filter((c) => c.status === 'vulnerable').map((c) => lineWordOf(c, town)));
+  return LINE_WORD_ORDER.map((k) => LINE_WORDS[k]).filter((w) => used.has(w));
+}
 
 /** The tab's printed Exports of a record, read once a record. @type {WeakMap<object, ReadonlyArray<string>>} */
 const PRINTED_EXPORTS = new WeakMap();
