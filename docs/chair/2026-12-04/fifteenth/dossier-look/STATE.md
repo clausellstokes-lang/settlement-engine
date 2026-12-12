@@ -126,6 +126,33 @@ reading's commit move no row). The two stored records stay red and unedited. THE
 rows; LIST 268 rows." "EQUAL". (3) THE DRIFT LIST of `observedShapeReaders.walker` (red at the base): W2's one addition, the
 generated Compendium file (4 inputs, 5); a freshness pin of the release line, never taken again by a lane.
 
+## THE LINE LIFTED (the chair's message of 08:51 UTC): work to 470,000 by my own estimate; the close above is lifted. K5, K6
+and unit L measured (nothing built), each sent to the chair:
+
+### UNIT K5, THE MEASURE (sent 09:05 UTC)
+| Part | Found |
+|---|---|
+| (1) section folds on this lane | the Economics twin (5 on the city's owner page, 4 players', 3 thorp) and the Resources twin (no sample page); sample pages: the seven F2 and F3 Economics pages, 27 folds, all on the ledger's page; no other page |
+| (2) the ledger's six lines (`organicEconomicsLedger.css` 11 to 16, under `.lk-ledger-page`) | the rule above (1 px, ink-strong); the room (1.2rem above, 0.9rem below); the browser's marker hidden; the marker, shut and open (the small fold's two marks); the pointer; the 44 px target (min-height 2.75rem, margin 0) |
+| (3) other pages of this lane | none |
+| (4) the houses' bill (at 1c90ea6e57, in a scratch worktree, its kit sheet replaced by the draft) | Services at 1440 and 390: each category gains its rule, its room and its marker; the black band's top stands twice (the fold's rule just under the band's own edge, inset by the band's sides) and the band gains room inside; nothing else in the bill's sheet doubles; 45 of its pages move bytes |
+| (5) tests | `organicDevices.test.jsx` (the section fold's arm: its marker in the ledger's sheet and not in the kit's) reds and flips; 66 other kit tests green with the draft |
+| (6) a minting on this lane | 37 pages move bytes (each inlines the kit's sheet); pixels 74 of 74 identical at 1440 and 390 |
+
+### UNIT K6, THE MEASURE (sent 09:10 UTC)
+No sample page of this lane draws a verb with a hint. On a scratch page with a sample page's own sheets (an 107-character
+hint, shown by focus): at 1440 the panel runs past the right edge by 67 px with the verb at the right edge; at 390 by 75
+(middle) and 206 (right); at 320 by 13 (left), 110 (middle), 206 (right). The panel is placed by the sheet alone; the "?" by a
+measure (`pillTipPlace`). Proposed: the Verb places its shown hint through the same measure, horizontal part, by two custom
+properties the sheet reads with today's values as fallbacks; nothing moves where it fits.
+
+### UNIT L, THE MEASURE (sent 09:16 UTC)
+The two twins draw a name as a link in one place each, the desk paragraph through `MentionText` (`EconomicsLedger.jsx:87`,
+`ResourcesLedger.jsx:59`), in EntityLink's own default (gold, bold, a half-gold underline; the app's focus ring); the kit's
+anchors already take the look's form; no sample page draws such a link. The houses' branch hands `lookLink.js ::
+LOOK_LINK_STYLE` (sha256 49ae0a35724e52c2ba3f4d8d9c2da6cb7494b2912cb3a8079aa3a0ee7a1e5f5f at 1c90ea6e57) to EntityLink and
+InstitutionLink and mirrors `MentionText` in each twin.
+
 ## FOR THE OWNER (W2; what a person reads)
 | Surface | Printed | Prints now |
 |---|---|---|
