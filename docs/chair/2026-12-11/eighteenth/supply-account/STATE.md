@@ -481,6 +481,19 @@ never sold (`heldBecause: 'ownUse'`); a good also made here by a house without t
 made good as now. Red at the base 1 of 54; green 68 of 68 (account and laws); plants P31, P32 red; P1 to P30 again, each
 red; sha256 EQUAL after.
 
+## K5: A WANT (BUILT, the commit after this line)
+
+A recipe's `wants`, shaped as `needs`: taken at home where a member is made here (every member made at home); else, the
+road open, the first member that can be carried is brought in, the house its taker; the road closed, the house does
+without (`met: 'wantUnmet'`): no shortage, no cause, no change of state. A want makes a taker, never a worker, and names
+what the living land wins (K2). Red at the base 3 of 57; green 57 of 57 (81 and more across the three files); plants P33
+to P36 red (P35 against the chandler's arm); P1 to P32 again, each red (P13's anchor moved, run again, red); sha256 EQUAL
+after.
+
+THE FOUR ARE BUILT. NEXT, ON THE CHAIR'S SHA: SUPPLY 2's tables carrying `deposit`, `ownUse`, `wants` taken whole ONCE;
+the city and the corpus (`tools/a3-run.mjs city|corpus`); the counts by law, and the houses not at work by house, old
+beside new (old: `data/corpus.md` at `702929688e`).
+
 ## RESUME PLAN (a successor starts here alone)
 
 READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), the record's

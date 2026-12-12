@@ -45,7 +45,7 @@ import * as RECIPES_MODULE from '../../data/supplyRecipes.js';
  * }} SupplyTownInput
  * @typedef {{
  *   needs: ReadonlyArray<ReadonlyArray<string>>, makes: ReadonlyArray<string>, doesWorkOf: ReadonlyArray<string>,
- *   uses?: ReadonlyArray<ReadonlyArray<string>>, wins?: ReadonlyArray<string>, tradeHouse?: boolean, deposit?: boolean, ownUse?: boolean,
+ *   uses?: ReadonlyArray<ReadonlyArray<string>>, wants?: ReadonlyArray<ReadonlyArray<string>>, wins?: ReadonlyArray<string>, tradeHouse?: boolean, deposit?: boolean, ownUse?: boolean,
  * }} RecipeLike
  * @typedef {{ kind: string, class?: boolean, reach?: 'here' | 'road' }} GoodLike
  * @typedef {{ gives: ReadonlyArray<string>, standsInFor: ReadonlyArray<string> }} GroundLike
@@ -167,7 +167,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   /** @type {Map<string, 'work' | 'stopped'>} */
   const at = new Map();
   for (const h of input.houses) at.set(h.id, at.get(h.id) === 'stopped' ? 'stopped' : h.at);
-  /** @type {Map<string, { needs: string[][], uses: string[][], makes: string[], doesWorkOf: string[], wins: string[], tradeHouse: boolean, deposit: boolean, ownUse: boolean }>} */
+  /** @type {Map<string, { needs: string[][], uses: string[][], wants: string[][], makes: string[], doesWorkOf: string[], wins: string[], tradeHouse: boolean, deposit: boolean, ownUse: boolean }>} */
   const recipeOf = new Map();
   for (const id of houseIds) {
     if (!own(recipes, id)) continue;
@@ -184,9 +184,15 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
       const kept = use.filter((g) => !isClass(g));
       if (kept.length > 0) uses.push(kept);
     }
+    const wants = [];
+    for (const want of r.wants || []) {
+      for (const g of want) if (isClass(g)) refused.push({ house: id, field: 'wants', good: g });
+      const kept = want.filter((g) => !isClass(g));
+      if (kept.length > 0) wants.push(kept);
+    }
     for (const g of r.makes) if (isClass(g)) refused.push({ house: id, field: 'makes', good: g });
     recipeOf.set(id, {
-      needs, uses, makes: r.makes.filter((g) => !isClass(g)), doesWorkOf: [...r.doesWorkOf], wins: [...(r.wins || [])], tradeHouse: r.tradeHouse === true, deposit: r.deposit === true, ownUse: r.ownUse === true,
+      needs, uses, wants, makes: r.makes.filter((g) => !isClass(g)), doesWorkOf: [...r.doesWorkOf], wins: [...(r.wins || [])], tradeHouse: r.tradeHouse === true, deposit: r.deposit === true, ownUse: r.ownUse === true,
     });
   }
   const noRecipe = houseIds.filter((id) => !recipeOf.has(id));
@@ -194,7 +200,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   const takenHere = new Set([
     ...houseIds.filter((id) => recipeOf.has(id) && at.get(id) === 'work').flatMap((id) => {
       const r = /** @type {NonNullable<ReturnType<typeof recipeOf.get>>} */ (recipeOf.get(id));
-      return [...r.needs.flat(), ...r.uses.flat()];
+      return [...r.needs.flat(), ...r.uses.flat(), ...r.wants.flat()];
     }),
     ...households.filter((h) => h.tiers.includes(input.tier)).flatMap((h) => h.goods),
   ]);
@@ -261,7 +267,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
 
   /**
    * One need resolved. `wins`: the need of a ground. `buys`: false for a household's row that never buys.
-   * @param {string[]} need @param {string} self @param {Set<string>} sound @param {{ wins?: boolean, buys?: boolean }} [opt]
+   * @param {string[]} need @param {string} self @param {Set<string>} sound @param {{ wins?: boolean, buys?: boolean, want?: boolean }} [opt]
    */
   const resolve = (need, self, sound, opt = {}) => {
     /** @type {{ good: string, from: Source }[]} */
@@ -283,6 +289,13 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     }
     if (taken.length > 0) return { met: 'home', taken, marks };
     if (opt.buys === false) return { met: 'without', taken, marks };
+    // K5 (the chair's ruling of 09:03 UTC): A WANT, not made here, is brought in where the road is open (the first member
+    // that can be carried); where it is closed the house does without: no shortage, no cause, no change of state.
+    if (opt.want) {
+      const first = roadOpen ? need.find(carried) : undefined;
+      if (first) return { met: 'broughtIn', taken: [{ good: first, from: /** @type {Source} */ ({ kind: 'road', key: 'road' }) }], marks: ['broughtIn'] };
+      return { met: 'wantUnmet', taken, marks };
+    }
     if (roadOpen) {
       const first = need.find(carried);
       if (first) return { met: 'broughtIn', taken: [{ good: first, from: /** @type {Source} */ ({ kind: 'road', key: 'road' }) }], marks: ['broughtIn'] };
@@ -299,6 +312,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     if (r.wins.length > 0) out.push({ goods: [...r.wins], wins: true, use: false, ...resolve(r.wins, id, sound, { wins: true }) });
     for (const need of r.needs) out.push({ goods: [...need], wins: false, use: false, ...resolve(need, id, sound) });
     for (const use of r.uses) out.push({ goods: [...use], wins: false, use: true, ...resolve(use, id, sound, { buys: false }) });
+    for (const want of r.wants) out.push({ goods: [...want], wins: false, use: false, want: true, ...resolve(want, id, sound, { want: true }) });
     return out;
   };
 
@@ -390,7 +404,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
       state: strained ? 'strained' : isSound ? 'sound' : 'short',
       marks: sorted(needs.flatMap((n) => n.marks)),
       cause,
-      needs: needs.map((n) => ({ goods: n.goods, wins: n.wins, use: n.use, met: n.met, taken: sortTaken(n.taken), causes: /** @type {any} */ (n).causes || [] })),
+      needs: needs.map((n) => ({ goods: n.goods, wins: n.wins, use: n.use, want: /** @type {any} */ (n).want === true, met: n.met, taken: sortTaken(n.taken), causes: /** @type {any} */ (n).causes || [] })),
       makes: isSound ? makesHere(id) : [],
     };
   }
@@ -447,7 +461,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
       for (const t of n.taken) {
         const a = goodAcc(t.good);
         a.takers.add(id);
-        if (!n.use) a.needTakers.add(id);
+        if (!n.use && !n.want) a.needTakers.add(id);
         if (t.from.kind === 'road') (kindOf(t.good) === 'service' ? a.overRoad : a.broughtIn).add(id);
         if (t.from.kind === 'house' && !a.makers.some((m) => m.kind === 'house' && m.key === t.from.key)) a.makers.push(t.from);
       }

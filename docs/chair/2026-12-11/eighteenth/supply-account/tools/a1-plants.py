@@ -17,7 +17,7 @@ PLANTS = [
   ('P10 a stand-in ground unmarked', "standsIn ? 'groundStandIn' : null", "null"),
   ('P11 a service over the road brought in', "      const first = need.find(carried);", "      const first = need.find((g) => carried(g) || kindOf(g) === 'service');"),
   ('P12 the no-recipe house a source', "  const sound = new Set(houseIds.filter((id) => recipeOf.has(id) && at.get(id) === 'work'));", "  const sound = new Set(houseIds.filter((id) => at.get(id) === 'work'));"),
-  ('P13 a use makes its house a worker', "        if (!n.use) a.needTakers.add(id);", "        a.needTakers.add(id);"),
+  ('P13 a use makes its house a worker', "        if (!n.use && !n.want) a.needTakers.add(id);", "        if (!n.want) a.needTakers.add(id);"),
   ('P14 a winner makes nothing of its ground', "    return sorted([...r.makes, ...r.wins.filter(groundUsable).flatMap((k) => givesOf(k).filter(carried))]);", "    return sorted([...r.makes]);"),
   ('P15 the food goods not held', "        else if (roadOpen && carried(g) && FOOD_HELD.includes(g) && input.food !== 'over') heldBecause = 'food';", ""),
   ('P16 a town short of food brings no grain', "  const foodShort = input.food === 'short';", "  const foodShort = false;"),
@@ -36,6 +36,10 @@ PLANTS = [
   ('P30 a deposit worked unnamed', "    if (!r || r.wins.length === 0 || r.deposit) return false;", "    if (!r || r.wins.length === 0) return false;"),
   ('P31 the own-use mark not read (K3 undone)', "        else if (ownUseOnly) heldBecause = 'ownUse';", ""),
   ('P32 the own-use mark holds a good another house makes', "    const ownUseOnly = madeHere && makers.every(", "    const ownUseOnly = madeHere && makers.some("),
+  ('P33 a want read as a need (K5 undone)', "    if (opt.want) {", "    if (false) {"),
+  ('P34 a want never brought in', "      const first = roadOpen ? need.find(carried) : undefined;", "      const first = undefined;"),
+  ('P35 a want makes a worker', "        if (!n.use && !n.want) a.needTakers.add(id);", "        if (!n.use) a.needTakers.add(id);"),
+  ('P36 a want names nothing for the living land', "      return [...r.needs.flat(), ...r.uses.flat(), ...r.wants.flat()];", "      return [...r.needs.flat(), ...r.uses.flat()];"),
 ]
 # P17 (a label added to a predicate of src/domain/foodSurplus.js) touches another file: run by hand, in STATE.
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()

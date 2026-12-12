@@ -481,6 +481,29 @@ describe('the arms of law', () => {
     const both = supplyAccount(town(['access_to_external_mill', 'mill'], { grain_fields: 'sound' }, { tier: 'thorp' }), t);
     expect(both.goods.flour).toMatchObject({ ends: ['sold', 'used'], heldBecause: null, soldBecause: 'usedAsIs' });
   });
+  it('K5, A WANT: taken at home where made here; brought in where not and the road is open; done without, with no shortage, where it is closed', () => {
+    const t = tables({ parish_church: R([], ['worship'], { wants: [['candles', 'beeswax']] }), chandler: R([], ['candles']) }, {}, { households: [] });
+    const home = supplyAccount(town(['parish_church', 'chandler']), t);
+    expect(home.houses.parish_church.needs[0]).toMatchObject({ want: true, met: 'home', taken: [{ good: 'candles', from: { kind: 'house', key: 'chandler' } }] });
+    const bought = supplyAccount(town(['parish_church']), t);
+    expect(importOf(bought, 'candles')).toEqual({ good: 'candles', takers: ['parish_church'] });
+    expect(bought.houses.parish_church).toMatchObject({ state: 'sound', marks: ['broughtIn'] });
+    const without = supplyAccount(town(['parish_church'], {}, { road: 'closed' }), t);
+    expect(without.houses.parish_church).toMatchObject({ state: 'sound', cause: null });
+    expect(without.houses.parish_church.needs[0].met).toBe('wantUnmet');
+    expect(without.causes).toEqual([]);
+  });
+  it('K5: a want never stops a sale (a taker, never a worker), and it names what the living land wins', () => {
+    const t = tables({ parish_church: R([], ['worship'], { wants: [['honey']] }), beekeeper: R([], [], { wins: ['foraging_areas'] }) }, { foraging_areas: G(['honey', 'herbs']) }, { households: [] });
+    const a = supplyAccount(town(['parish_church', 'beekeeper']), t);
+    expect(a.houses.beekeeper.makes).toEqual(['honey']);
+    expect(a.goods.honey).toMatchObject({ takers: ['parish_church'], workers: [], heldBecause: 'unnamedLand' });
+  });
+  it('K5: a want of a house that makes a carried good does not stop the sale of what it takes', () => {
+    const t = tables({ chandler: R([], ['candles'], { wants: [['honey']] }) }, { foraging_areas: G(['honey']) }, { households: [] });
+    const a = supplyAccount(town(['chandler'], { foraging_areas: 'sound' }), t);
+    expect(a.goods.honey).toMatchObject({ takers: ['chandler'], workers: [], ends: ['sold', 'used'], soldBecause: 'usedAsIs' });
+  });
   it('THE TABLES AS THE DATA MODULES HOLD THEM TODAY are what the account reads by default', () => {
     expect(SUPPLY_TABLES.goods).toBe(SUPPLY_GOODS);
     expect(SUPPLY_TABLES.households).toBe(HOUSEHOLD_NEEDS);
