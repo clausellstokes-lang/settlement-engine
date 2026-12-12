@@ -312,8 +312,20 @@ READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`
 E-90, E-91 and every later entry that names supply, the account, the laws or this seat. Set up with `npm ci`. The corpus:
 `node docs/chair/2026-12-11/eighteenth/flows-measure/tools/birth-corpus.mjs <scratch>/corpus.json` (about 2 minutes),
 then `node docs/chair/2026-12-11/eighteenth/supply-account/tools/a0-inputs.mjs <scratch>/corpus.json`.
-OPEN, IN ORDER: (1) the chair's ruling of the STOP on the held set (07:06 UTC): change `FOOD_HELD` and the join arm if
-the chair rules (ii). (2) A2, THE TWELVE LAWS, one commit, red first (`src/domain/supply/supplyLaws.js` beside the account,
+OPEN, IN ORDER: (1) THE CHAIR'S RULING OF THE STOP ON THE HELD SET (queued 07:12 UTC, received 07:13, after the
+close), ONE SMALL COMMIT ON A1's two files, red first, a plant each: (a) `FOOD_HELD` becomes ELEVEN: grain, dates, bread,
+malt, ale, beer, mead, cheese, dairy, dried_fruit, preserved_meat (meat NOT held; flour, fish, game_meat, salted_fish,
+honey, fruit, eggs, wine not held; the own-food condition by line dropped; the classes produce, food, provisions hold
+nothing beyond). (b) THE JOIN TEST walks EVERY label of the goods table (names and compound names) through
+`isFoodSurplusGood` and `isProcessedFoodGood`; the keys they resolve to, less the classes, plus preserved_meat (named in
+the test with this ruling), EQUAL the constant; a plant adding a label to either predicate reds it. NAMED as what differs
+from the file: it exempts the hives' mead by its line (no house makes mead today; a recipe making mead of honey takes it
+out by an entry of the record); it exempts preserved foods of the catch (salted_fish stays out); its condition by line is
+dropped. (c) THE HOUSEHOLDS TAKE EVERY FOOD AND DRINK MADE HERE, two more USES (`buys: false`): ALSO EAT [dates, dairy,
+cheese, dried_fruit, preserved_meat, salted_fish, fruit, eggs, honey, waterfowl] and DRINK [ale, beer, mead, wine]; an arm
+that every member is a good of the table (drop and name any that is not). EAT (six, grain first) stands. (d) At A3 count
+apart: goods held by the food record whose only taker is the households; goods held with no taker at all, by name.
+(2) A2, THE TWELVE LAWS, one commit, red first (`src/domain/supply/supplyLaws.js` beside the account,
 each law a function of a stored town and its account returning breaches with the thing named and, where lawful, its
 closed class: noRoad, groundUnworkable, service, condition, noRecipe, and the class refused), each law armed on a planted
 town that breaks it and one that holds it; nothing of it a gate over the corpus. (3) The adapter
