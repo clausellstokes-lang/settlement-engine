@@ -9203,3 +9203,95 @@ The pick-up file beside this one is kept current; this file is the record of rul
     the next place that frees goes to T-68's table (its first seat: the Create lane's reader, cure (d)'s diff and the
     fifth case); then LOOK PEOPLE 4 once K7 and the colon are built; then SERVER-VEIL CHECK 3 after the veil's last
     builder; then the site's backlog and the dossier's and supply's next seats in turn, one place each.
+- **E-128 THE ENGINE STEP'S WALKER REDS SIGNED BY NAME, NO CURE OWED; UNIT 2'S FOUR ROWS SIGNED; ENGINE STEP 2 CLOSED
+  AT ITS LINE, ITS LANE PARKED; THE TOWNSFOLK'S WANTS STORED, WRITTEN BY THE PASS ITSELF; SPICES ACCEPTED; CREATE
+  SEARCH CHECK 2 BRIEFED (written 18:30 UTC on 2026-12-12).**
+  - 1. PUSH 124 LANDED at 18:16:52 UTC: the record's remote equal to its head at
+    `8ac0fe216271fcef3607e8ef468028800c3f7b0f` (E-127). The hook exited 0.
+  - 2. ENGINE STEP 2 STOPPED AT 2C (queued 18:11:48 UTC) AND CLOSED AT ITS LINE (queued 18:22:41 UTC): `ENGINE STEP 2
+    STOP AT 2C 8b04c47c2293478e90e7cecc7762d0d4da9fde90`. Its STATE, holding my messages of 18:10 and 18:11 UTC (they
+    reached it at 18:23 UTC, after its close), is at `e961ae815d8b2e9d83a2c109e279bce0ddbb2ff2` (queued 18:27:40 UTC).
+    It is idle, with nothing unpushed by its session's own record. The harness counts 327,537 against its own estimate
+    of 288,000.
+    - THE FIND, by execution, unit 2's parent `03121da1d0` beside `729fde6502`: UNIT 2 WRITES NO KEY. The two walkers'
+      new reds come from the walkers' own corpus, where ONE town moves: config 1 (a city, nordic, coastal, on a
+      river), seed `osr-a`, plain and with famine. Its salt works (generated, naming no ground) is withheld, and the
+      cascade draws again: out Citadel, Customs house and Ropemaker; in Chandler, Elder Grove Council and River
+      boatyard.
+    - writerReach: 13 new dark identities. They are the keys every house's people carry, on the slots of the houses
+      now drawn, plus the chandler's good, two more goods and one clock stage. It also has 8 stale banked members (the
+      houses gone and the salt works' reason), and the shapes go from 1746 to 1741.
+    - observedShapeReaders: one more, that town's pulse totals of wizard news (2647 to 2597).
+    - Its only ways back to 1 and 4 were (B), refused at 16:54 UTC, or the two registers taken again, which COMMON
+      point 1 forbids a seat.
+    - RULED at 18:30 UTC (the seat had closed, so the ruling binds its successor):
+      - (a) NO CODE CURE IS OWED. The moves are the ones the redraw ruling (A) orders.
+      - (b) SIGNED BY THE CHAIR under the owner's deferral. The three things are held: the ruled change (A); the
+        figures old beside new by the seat's own execution; and the diff, read. Both walkers stand red by exactly
+        these identities, with that town as their cause. They are raised once, at the release's last close, with the
+        reference rows, on the owner's checklist (E-115 point 3 (l)). The successor writes each identity into STATE by
+        name under one heading and runs both walkers by name at every push. An identity beyond the list is a STOP.
+      - (c) UNIT 2B IS NOT TAKEN AGAIN. 2C changes no code, so `data/u2b-golden-rows.md` at `1285ac73ae` is unit 2's
+        final measure. READ: 4 of 525 rows moved. All four are germanic towns, seeds `gm-seed-a` and `gm-seed-c`, on
+        auto and mountain terrain. In each a salt works or a stone quarry is withheld, and in one the cascade draws in
+        the Weavers. No row is newly red. SIGNED: the four rows, unit 2's moved set, refreshed with the reference rows
+        at the release's last close.
+      - (d) THE ARM'S CASE `8b04c47c22` IS ACCEPTED. `r2r-village-13` is now a control: its Mine stands on the
+        precious-metal ground it names (list G). `r2r-town-51` is the negative, found by execution. No village of the
+        corpus is such a birth: all nine villages with a Mine name a mine ground under G. The arm is green 20 of 20,
+        and its plant 10 red.
+  - 3. THE ENGINE LANE IS PARKED at `e961ae815d`, with ENGINE STEP 2's RESUME PLAN. ITS SUCCESSOR, ENGINE STEP 3,
+    TAKES THE NEXT PLACE THAT FREES. Its start file binds point 2 (b) and (c), point 5 and unit 3 as ruled at 18:11
+    UTC (E-127 point 5). Why it goes before the queue's other seats: its unit 3b is the release's switch to the
+    account, and 3b waits only on list P, which SUPPLY 6 builds now.
+  - 4. SUPPLY 6 STOPPED AT LIST P (queued 18:18:18 UTC; its STATE at `6b2935c9ce`), before building, by my condition
+    (a) of 18:01 UTC.
+    - THE FIND: the demand pass writes the labels it chooses into one place only, the stored import list, where they
+      are appended, cut at ten and reconciled. No other field says which labels it chose. The engine step writes that
+      list whole from the account, so after birth no want would be found. Its message holding my 18:11 message (queued
+      18:18:42 UTC) added: once 3b retires the pass's append, the labels leave the record altogether.
+    - BUILT FIRST, in my order: the walker's cure `1f42d5e43c` (accepted, E-127 point 6), and SPICES, THE FAR ROAD'S
+      EIGHTH, at `cb546b59fb`. Spices went red 2 of 762, then 762 of 762; its plant goes red; no town and no law row
+      moves. ACCEPTED.
+    - RULED at 18:28 UTC, by message: (B). THE PASS'S CHOICE IS STORED, WRITTEN BY THE PASS ITSELF, ON THE SUPPLY
+      LANE.
+      - (a) WHY NOT THE RULE IN THE ACCOUNT. The domain imports no generator. So the account could carry the rule only
+        as a copy, which I refused, or by moving the demand table out of `src/generators/demandProfile.js`. That move
+        shifts the table's rows in the presumption register (BG1: no seat edits that walker or its register) and in
+        the culture readers' roster. (B) touches neither: one function chooses, the record keeps what it chose, and
+        the account reads the record.
+      - (b) ONE FIELD, `economicState.factionWants`; the seat may rename it with a line of reason. It holds the pass's
+        choice whole, in the pass's own order, before the cut at ten and before reconcile. It is written in
+        `economyReconcilePass.js` at the pass, beside the append, which stays as it is, and only where the pass runs
+        and chooses a label. The engine's lists move by no entry.
+      - (c) The account reads a want's activity from that field and nothing else. A record without the field reads as
+        no wants, and the account derives nothing.
+      - (d) AFTER BIRTH: wherever the pipeline derives the record again (the re-derive runs it whole), the same pass
+        writes the field again. Where only the houses, grounds or road change, the wants stand and the account reads
+        again which of them are met at home. E-115 point 3 (k) holds by the one function.
+      - (e) The field's writer and its reader land in one push, with the three walkers run by name. The seat names any
+        figure the field moves old beside new, by its tool, and pushes; I sign on the diff, or rule. A figure moved by
+        more than the field itself is a STOP.
+      - (f) THE NEW STORED SHAPE IS GRANTED BY THE CHAIR under the owner's deferral. The owner is shown one town's
+        economic state before and after, with no question.
+      - (g) My rulings (a) to (e) of 18:01 UTC on list P's table stand.
+  - 5. THE FIELD AND THE ENGINE STEP. ENGINE STEP 3 keeps off the pass's lines until it merges the account's lane. At
+    3b the append retires and the field stays, written by the same pass, and `demandProfile.js` stays as it is. The
+    pass's own inputs stay as they are unless a change is measured and named.
+  - 6. CREATE SEARCH CHECK 2 BRIEFED: `prompts/START-CREATE-SEARCH-CHECK-2.txt`, pushed with this entry. It is a
+    reader, the first seat of the site's backlog (T-68's table, rows 1 and 4). On a new branch of its own,
+    `lane/site-page-create-check-2-2026-12-12`, cut from the Create lane at `3006e3da31`, it reads three things. R1:
+    cure (d) as a person meets it, with a plant of its own. R2: the fifth case placed, against the line's two limbs,
+    with the change that carries its milliseconds. R3: the lane's last work listed, so a builder can start from it
+    alone. It changes no source, and its line is 250,000. IT TAKES THE PLACE ENGINE STEP 2 FREED once this entry
+    lands.
+  - 7. THE COUNT after ENGINE STEP 2's close is three: SUPPLY 6, SERVER-VEIL 20 and LOOK LEDGER 9. It is four once
+    CREATE SEARCH CHECK 2 sits. THE QUEUE, amending E-127 point 7:
+    - (1) the next place that frees, likely SERVER-VEIL 20's after its hash run near 19:20 UTC, goes to ENGINE STEP 3;
+    - (2) CREATE SEARCH CHECK 2's own place, at its close, goes to the Create lane's next builder, from its list;
+    - (3) the place after that goes to SERVER-VEIL CHECK 3, whose seating message carries what was ruled by message;
+    - (4) LOOK PEOPLE 4 sits once K7 and the colon are built on the look's lane;
+    - (5) from then, the site's backlog takes every other place that frees.
+  - 8. OWED TO THE OWNER, with no question: the new stored shape, old beside new, when SUPPLY 6 pushes it; the colon's
+    pictures from LOOK LEDGER 9; his city's import list today beside the written one at 3b; and the one checklist at
+    the merge.

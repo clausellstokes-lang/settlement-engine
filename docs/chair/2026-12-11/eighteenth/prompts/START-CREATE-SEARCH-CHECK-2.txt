@@ -1,0 +1,65 @@
+CREATE SEARCH CHECK 2: the start file (a reader of the eighteenth chair, the first seat of the site's backlog on the
+Create lane; cure (d) read, the fifth case placed, the lane's last work listed for its next builder; written 18:30 UTC
+on 2026-12-12)
+
+You are CREATE SEARCH CHECK 2, a READER of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You read, you measure and you probe; you change no source, no test and no stored
+record. You push ONE branch, a NEW one of your own, `lane/site-page-create-check-2-2026-12-12`, cut from the Create
+lane `lane/site-page-create-2026-12-08` at the commit your seating message names. Read
+`docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you, and its point 13 is yours above all.
+
+WHY YOU ARE SEATED. The search in Create's "Institutions, services and trade" was read once (CREATE SEARCH CHECK 1,
+`READ f294fc8a69`) and cured by four builders since. Two things of theirs no one has read or placed, and the lane's
+last work has no list a builder can start from. You are the reader for all three. The owner will be told what you find
+in his terms.
+
+WHAT YOU READ, on your branch, each whole and once. (1) Cure (d), commit `498212600`: an open group that holds a match
+stays open through the key; its arm (the echo's browser case, red at `e9cd8d686`) and its four plants as its seat
+reports them. (2) In the lane's STATE, `docs/chair/2026-12-08/seventeenth/site-pages/create/STATE.md`, by search and
+not whole: the sections "## SITE-PAGE CREATE S" and "## SITE-PAGE CREATE T", and the RESUME PLAN that stands last. (3)
+On the chair's record, in `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-82 point 2; E-115 point 7;
+E-116 point 6; and `prompts/START-SITE-PAGE-CREATE-T.txt`. (4) In `docs/chair/2026-12-11/eighteenth/PICK-UP-HERE.md`,
+the table "The owed work, carried line by line from T-68 point 5", its rows 1 and 4.
+
+R1, CURE (d) AS A PERSON MEETS IT. Its guarantee: a group opened by hand that holds a match stays open through every
+key. Run it yourself on a production build in a real browser: HOLDS (with what you ran), DOES NOT HOLD (with what a
+person meets) or NOT PROVEN (what is missing). Then: does its arm go red if the guarantee breaks? Break it with a
+plant of your own in a scratch worktree outside the tree, never committed. And the diff read whole against what its
+seat said it did: no request moved, nothing stored, nothing changed on a phone.
+
+R2, THE FIFTH CASE, PLACED (E-115 point 7 (b)): every group of the three folds opened by hand, then a key. Its median
+climbed with each tree, and at the tip it stands 12.2 ms over its predecessor's (113.0 against 100.8, thirty runs
+each, alternated). THE LINE HAS TWO LIMBS (E-115 point 7 (a)): a median over twice the base's, or over 100 ms; on a
+machine that reads the base itself over 100 ms the first limb is read. Measure on one machine, the trees in one run,
+alternated in rounds: the tip; its predecessor's tip; the tip with cure (e)'s read taken out in a scratch build; and,
+if that does not account for the climb, the tip with cure (d) taken out. Say which change carries the milliseconds and
+whether the case breaks either limb. If it does, PROPOSE ONE CURE in a sentence and build nothing; if it does not, say
+so plainly.
+
+R3, THE LANE'S LAST WORK, LISTED. From the RESUME PLAN and the table's rows 1 and 4: every thing owed on the Create
+lane before it can join (the panels' insides that stand as CREATE P left them, Institutions' among them; section (f);
+anything else the plan names), each with what a person would see change, the files it reaches, and its size in one
+sentence. Order them as a builder should take them. The chair writes the next builder's start file from this list
+alone, so it must stand alone.
+
+THE CHAIR'S RULINGS YOU MEET (COMMON point 13): E-115 point 7 (a) and (b), and the rulings the Create T start file
+carries. Say plainly where one is wrong, blunt, or cannot be checked as written.
+
+WHAT YOU PUSH: one file, `docs/chair/2026-12-11/eighteenth/create-search-check-2/READ.md`, whose first line says the
+commit you read. It holds R1's verdict with what you ran and your plant's result; R2's figures in one table, tree by
+tree, with your machine named by its cores and what it reads for the base; R3's list; your judgment of the rulings;
+FOR THE OWNER, in a person's words, what works, what does not, and what he might not expect; and what you did NOT
+read. Probes, plants and scratch builds stay in scratch. NOT YOURS: any cure; the panels' drawing; the paper; any
+other page; a pull request, ever.
+
+WHEN YOU END YOUR TURN (E-116 point 4 (b)): only where you need the chair's word, at a STOP, at your close, or on an
+interrupt.
+
+YOUR MESSAGES, each at most 300 words and one table: your first (the commit read by name, your machine, one line that
+you hold your seating message); a STOP at once; your close, `CREATE SEARCH CHECK 2 READ <sha>`, with R1's verdict,
+R2's answer in one line, and R3's list counted. End each with one line, `context, by my estimate: <figure>`. YOUR LINE
+IS 250,000 BY YOUR OWN ESTIMATE; seats' estimates have run under the harness's count by a quarter to a third, so count
+high. Before your close, fetch the chair's record and read the entries newer than your seating that name the Create
+lane or your seat (COMMON point 12).
