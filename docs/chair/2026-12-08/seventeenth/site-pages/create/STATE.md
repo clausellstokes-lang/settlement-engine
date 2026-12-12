@@ -2851,3 +2851,39 @@ FOR THE JOINER: no shared file touched (`Disclosure.jsx`, `Button.jsx` unedited)
 RESUME PLAN, CURRENT: (b), its picture and (m) built; (m)'s sha to the chair for its signing. NEXT: (d) (drafted in scratch:
 a group that stood open stays open from the key's own frame in all three panels; its arm the echo case's frame of the first
 letter), (e), (h), and (i) at the close.
+
+### CURE (d), A GROUP THAT STANDS OPEN AND HOLDS A MATCH STAYS OPEN THROUGH THE KEY (E-42 point 3 (d)): BUILT (this commit)
+GUARANTEE: WHEN A TEXT IS TYPED, EVERY GROUP THAT STOOD OPEN (A CATEGORY OF INSTITUTIONS, A HOUSE OF AVAILABLE SERVICES, A LIST
+OF TRADE'S) AND HOLDS A MATCH OF THE TEXT STANDS OPEN IN THE KEY'S OWN FRAME AND AFTER IT; A GROUP THAT IS SHUT AND HOLDS A
+MATCH STILL OPENS A RENDER AFTER THE KEY'S PAINT (E-16 point 3 (b), amended for an open group only). A person's hand under
+the text wins as before; emptying the text returns every group as it was left.
+THE MEASURE THAT THE START FILE'S RESUME PLAN NAMED, CONFIRMED: under a text each panel read a group's open state as the
+hand's or the settled text's (`openedBy`) alone, so a group open at rest read shut in the key's frame, until the deferred
+render. THE MEANS, one expression a panel: Services `handOpen[k] ?? (openedBy.has(k) || !!expanded[k])` (a house drawn under
+a text holds a match); Institutions the same with the category's own state at rest (`restCollapsed`, its old expression, on
+the same line, so no line of the file moves); Trade `handOpen.<list> ?? (openedBy || (show<List> && sorted.length > 0))` (a
+list holds a match when it shows a good under the text and its filter). No new state.
+THE ARM, a browser case, `e2e/create-search-echo.spec.js` (3) (the frames now also name every group drawn): two categories,
+two houses and "Export Goods" opened by hand, then "a": in the frame that first shows the letter, each of those groups
+drawn there (more than two) stands open. RED AT e9cd8d686 (the arm written first): 1 failed, seven groups shut in the key's
+frame. GREEN at this commit: echo 3 of 3, held 4 of 4. And a bound in `sectionSearch.test.jsx` "SITE-PAGE CREATE S, cure
+(d)": a Trade list opened by hand under a filter that hides every match is not held open under a text (green before the
+cure too: it holds the edge of the cure, not the finding).
+PLANTS, each red, each file restored with its sha256 shown equal: D1 Services' rest state not read under a text (the
+browser arm failed; ServicesTogglePanel.jsx a5c3837aa602ade5); D2 Institutions' (failed; InstitutionalGrid.jsx
+d51d744eca0f9301); D3 Trade's (failed; TradeDynamicsPanel.jsx d32c81dcc4ce0fc5); D4 Trade's list held open without a match
+(the unit bound failed).
+ITS BOUND, K1 to K4 under the line: measured at the close, (i) below.
+NO PICTURE: what changes is one frame of an eighth of a second; a still picture shows the same before and after.
+FOR THE OWNER (d), his to strike: a category, house or list he had opened no longer folds up for a moment when he types the
+first letter of a search; it stays open if it holds a match (old: it shut and opened again about an eighth of a second
+later).
+THE READER'S TABLE, ADDED:
+| file | old (its guarantee) | new (its guarantee) |
+|---|---|---|
+| e2e/create-search-echo.spec.js | (1) and (2) | the frames also name every group drawn; (3) added, as above |
+| tests/components/sectionSearch.test.jsx | (no describe) | "SITE-PAGE CREATE S, cure (d)": one test, as above |
+WALKS (each end read through a file): `CREATE_ADVANCED_REQUESTS=1` on `sectionSearch.test.jsx` -t "point \(6\)": 2 passed,
+exit 0; on `createAdvancedCensus.test.jsx`: 4 passed, exit 0 (to about 02:50 UTC), the expectation as signed: NO REQUEST
+MOVED. GATES: the 57 files of the list, 56 green; `proseNumerics` red, identical to the base's. eslint clean on the five
+files. Browser cases: echo 3 of 3, held 4 of 4.

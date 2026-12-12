@@ -241,7 +241,9 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
         {Object.keys(filtered).length === 0 && search
           ? <div className="cr-goods-none">No services match "{search}"</div>
           : Object.entries(filtered).sort(([a],[b]) => a.localeCompare(b)).map(([svcKey, {catalogNames, services}]) => {
-              const isOpen = search ? (handOpen[svcKey] ?? openedBy.has(svcKey)) : !!expanded[svcKey];
+              // SITE-PAGE CREATE S, cure (d): a house drawn under a text holds a match, so one that stood open stays open
+              // through the key, from the key's own frame; a shut one opens a render later (openedBy), as before.
+              const isOpen = search ? (handOpen[svcKey] ?? (openedBy.has(svcKey) || !!expanded[svcKey])) : !!expanded[svcKey];
               const catName = catalogNames[0] || svcKey;
               const svcEntries = Object.entries(services);
               const forcedCount = svcEntries.filter(([n,d]) => getToggle(catName,svcKey,n,d).force).length;

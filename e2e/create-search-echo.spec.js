@@ -14,7 +14,9 @@
  *       both folds open with their match words and no group of either panel open; then, with no further act, every
  *       group drawn in both panels stands open;
  *   (2) A STALE TEXT OPENS NOTHING: "a" then "b" typed 80 ms apart, and "b" typed after "a"'s groups stand open: in no
- *       frame while the field holds a text does a group stand open that this text, settled, does not open.
+ *       frame while the field holds a text does a group stand open that this text, settled, does not open;
+ *   (3) A GROUP THAT STANDS OPEN AND HOLDS A MATCH STAYS OPEN THROUGH THE KEY (SITE-PAGE CREATE S, cure (d)): groups
+ *       opened by hand, then "a": in the frame that first shows the letter, each of them drawn there stands open.
  * Desktop Chromium only: it sets its own viewport.
  */
 
@@ -89,6 +91,12 @@ function startFrames() {
       v: field.value,
       folds: { institutions: fold('institutions'), services: fold('services') },
       drawn: svcHeads.length + instHeads.length + tradeHeads.length,
+      // every group drawn, named as `open` names it (SITE-PAGE CREATE S, cure (d))
+      names: [
+        ...svcHeads.map((b) => `S:${b.getAttribute('aria-label').replace(/, (collapse|expand)$/, '')}`),
+        ...instHeads.map((b) => `I:${b.querySelector('span').textContent.trim()}`),
+        ...tradeHeads.map((b) => `T:${b.querySelector('.cr-goods-label').textContent.trim()}`),
+      ],
       open: [
         ...svcHeads.filter((b) => b.getAttribute('aria-expanded') === 'true').map((b) => `S:${b.getAttribute('aria-label').replace(/, collapse$/, '')}`),
         ...instHeads.filter((b) => b.textContent.trim().endsWith('▲')).map((b) => `I:${b.querySelector('span').textContent.trim()}`),
@@ -191,5 +199,36 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
     expect(late.some((f) => f.v === 'ab'), 'frames with "ab" were read').toBe(true);
     expect([...new Set(stale(late))], 'after "a"\'s groups opened: no group open that the field\'s text does not open').toEqual([]);
     expect(new Set(late[late.length - 1].open), 'and "ab"\'s groups stand open').toEqual(settledAB);
+  });
+
+  // SITE-PAGE CREATE S, cure (d) (E-42 point 3 (d)): A GROUP THAT STANDS OPEN AND HOLDS A MATCH STAYS OPEN THROUGH THE KEY.
+  // Groups opened by hand in each panel (two categories, two houses, "Export Goods"), then "a": in the frame that first
+  // shows the letter, every one of them that the frame draws (a group drawn under a text holds a match) stands open.
+  test('(3) groups opened by hand that hold a match stand open in the frame of the first letter', async ({ page }) => {
+    await openDesigner(page);
+    for (const id of ['institutions', 'services', 'trade']) {
+      await page.locator(`${SECTION} [data-section-id="${id}"] .sheet-fold-head`).click();
+      await settle(page);
+    }
+    const inst = page.locator(`${SECTION} [data-section-id="institutions"] button`).filter({ hasText: /▼$/ });
+    for (const k of [0, 1]) { await inst.nth(k).click(); await settle(page); }
+    const svc = page.locator(`${SECTION} [data-section-id="services"] button[aria-label$=" services, expand"]`);
+    for (const k of [0, 1]) { await svc.nth(k).click(); await settle(page); }
+    await page.locator(`${SECTION} [data-section-id="trade"] .cr-goods-head`).first().click();
+    await settle(page);
+    await page.evaluate(startFrames);
+    await page.waitForFunction(() => window.__echoRec.frames.length > 2, null, { polling: 'raf' });
+    const byHand = await page.evaluate(() => { const r = window.__echoRec; r.stop = true; return r.frames[r.frames.length - 1].open; });
+    expect(byHand.length, 'five groups opened by hand').toBe(5);
+    await page.getByRole('textbox', { name: FIELD }).click();
+    await settle(page);
+    await page.evaluate(startFrames);
+    await page.keyboard.press('a');
+    const frames = await framesWhenStill(page);
+    const first = frames.find((f) => f.v === 'a');
+    expect(first, 'a frame shows the letter').toBeTruthy();
+    const heldThere = byHand.filter((g) => first.names.includes(g));
+    expect(heldThere.length, 'groups opened by hand that hold a match of "a"').toBeGreaterThan(2);
+    expect(heldThere.filter((g) => !first.open.includes(g)), 'in the key\'s frame, each stands open').toEqual([]);
   });
 });

@@ -306,7 +306,7 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
   // choices); its own state above is left as it stood before the text, and a section the text hides stays mounted,
   // drawing nothing, so it keeps that state for when the text empties. SITE-PAGE CREATE P: the text opens it a render
   // after the key's echo (`openedBy`, the grid's settled text).
-  const isCollapsed = searching ? !(handOpen ?? openedBy) : (localOverride ? collapsed : (forceCollapsed || collapsed));
+  const restCollapsed = localOverride ? collapsed : (forceCollapsed || collapsed); const isCollapsed = searching ? !(handOpen ?? (openedBy || !restCollapsed)) : restCollapsed; // SITE-PAGE CREATE S, cure (d): one that stood open stays open through the key
   const onHeader = searching ? () => onHand(isCollapsed) : handleHeaderToggle;
   if (hidden) return null;
   const catColor = CAT_COLORS[category] || muted;

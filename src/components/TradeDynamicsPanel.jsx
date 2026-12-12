@@ -192,8 +192,10 @@ function GoodsPanel({ query = '' } = {}) {
   const settled = useDeferredValue(search, '');
   const openedBy = useMemo(() => !!settled && goodsShown(goods, settled, filterMode, goodsToggles, tier).length > 0,
     [goods, settled, filterMode, goodsToggles, tier]);
-  const exportOpen = search ? (handOpen.export ?? openedBy) : showExport;
-  const importOpen = search ? (handOpen.import ?? openedBy) : showImport;
+  // SITE-PAGE CREATE S, cure (d): a list that stood open and holds a match (a good it shows under the text) stays open
+  // through the key, from the key's own frame; a shut one opens a render later (openedBy), as before.
+  const exportOpen = search ? (handOpen.export ?? (openedBy || (showExport && sorted.length > 0))) : showExport;
+  const importOpen = search ? (handOpen.import ?? (openedBy || (showImport && sorted.length > 0))) : showImport;
   const handAll = (open) => setHandOpen({ export: open, import: open });
   // SITE-PAGE CREATE R, cure (k): while the list is narrowed (a text, a filter, or both) the three act on the goods it
   // shows, a shut list counting as shown, grouped by tier as bulkTierData groups them; at rest on the whole list, as before.

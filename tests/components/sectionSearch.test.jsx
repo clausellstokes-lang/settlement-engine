@@ -846,3 +846,21 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
     }
   });
 });
+
+// ---- SITE-PAGE CREATE S, cure (d) (E-42 point 3 (d)): A GROUP THAT STANDS OPEN AND HOLDS A MATCH STAYS OPEN THROUGH THE KEY ----
+// Held in a browser, in the frame of the first letter (e2e/create-search-echo.spec.js (3)). Here, what it does not reach:
+// a list of Trade's that stood open but holds no match under the text (the filter hides every one) is not held open.
+describe('SITE-PAGE CREATE S, cure (d): an open group is held only where it holds a match', () => {
+  test('Trade: "Export Goods" opened by hand, a filter that hides every match, a text: both lists shut', () => {
+    const c = drawSection();
+    click(headOf(c, 'trade'));
+    click(listHead(c, 0));
+    expect(tradeLists(c)).toEqual([true, false]);
+    pressIn(c, 'trade', 'Forced (0)');
+    typeText('guild');
+    expect(isOpen(c, 'trade')).toBe(true);
+    expect(tradeLists(c)).toEqual([false, false]);
+    clearText();
+    expect(tradeLists(c)).toEqual([true, false]);
+  });
+});
