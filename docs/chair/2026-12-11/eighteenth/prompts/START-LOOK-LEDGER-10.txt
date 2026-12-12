@@ -1,0 +1,129 @@
+LOOK LEDGER 10: the start file (a builder of the eighteenth chair, on the look's own lane; THE OWNER'S TWO WORDS
+FIRST: "Via" minted and the colon's pictures sent at once; then "impaired" gives way to "Supply disrupted" on every
+surface, minted and pictured; then K7, "Also earned" and L's pictures as LOOK LEDGER 9's file words them; written
+19:02 UTC on 2026-12-12)
+
+You are LOOK LEDGER 10, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of LOOK LEDGER 9 on `lane/dossier-look-f2-2026-12-05`, the
+look's own lane; the expected tip is in your seating message, and you read it by name before anything. You are that
+lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
+
+YOUR CHECKOUT MAY STAND ON AN OLDER COMMIT OF THE LANE (several seats of this chair found theirs so). If your HEAD is
+a strict ancestor of the expected tip, with nothing ahead and a clean worktree, fetch the lane by its explicit
+refspec, fast-forward with --ff-only to the expected tip, check HEAD letter for letter, and say in your first message
+that you did. Anything else that differs from the expected tip is a STOP.
+
+WHERE THE LANE STANDS:
+- The owner's colon is built (`63eff76e59`, accepted, E-129 point 3) and minted (`26eae630f3`).
+- The chair corrected its own exemption of "Via" (E-129 point 4). "Via" now takes the colon, in a commit of its own
+  (`6f45ad2b14`), NOT YET MINTED. The first minting (`26eae630f3`) is stale since then.
+- The owner has given a newer word (E-130 point 2). The chair ruled it at 18:51 UTC (E-130 point 3), and it is NOT
+  BUILT. Your predecessor left a rough count in its CLOSE (about 115 candidate printed lines among 1,153 lines naming
+  the word, mostly identifiers).
+- THE CHAIR'S ORDER OF 18:51 UTC, ONE MINTING OVER ALL THREE, IS CHANGED (E-131): "Via" is minted first and the
+  colon's pictures go to the owner at once; W3 is minted and pictured after it is built. The owner has waited for his
+  colon since 17:28 UTC.
+- WHAT IS OWED ON THIS LANE BEFORE THE JOIN is this file's items and nothing else.
+
+WHAT YOU READ FIRST, AND NO MORE THAN THIS:
+(1) On your lane, the first section of `docs/chair/2026-12-04/fifteenth/dossier-look/STATE.md`, "# LOOK LEDGER 9",
+   WHOLE, its RESUME PLAN and any count of W3's sites it left included.
+(2) On the chair's record, `prompts/START-LOOK-LEDGER-9.txt`. It binds you as it bound LOOK LEDGER 9:
+   START-LOOK-LEDGER-8's paragraphs NOT YOURS, STATE and YOUR CONTEXT LINE, word for word with your seat's name in its
+   place, save that YOUR MESSAGES and YOUR LINE are as at the foot of this file. Its paragraphs from "THEN, IN THIS
+   ORDER, THE CHAIR'S RULINGS OF 17:19 UTC" to "LAST, UNIT L'S PICTURES" are your K7, your "Also earned", your minting
+   and your L, word for word.
+(3) In `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-34 whole; E-49 point 1 (c); E-87 point 6 (the
+   owner's earlier word, W2, built on this lane by LOOK LEDGER 7: the precedent); E-116 point 4 (b); E-124 point 4;
+   E-129; E-130; and every entry newer than this file that names the look, the kit or your seat.
+
+STEP 1, FIRST: your predecessor's RESUME PLAN's step 1. THE REDS AT YOUR BASE ARE NAMED in LOOK LEDGER 9's and LOOK
+LEDGER 8's STEP 1, and you hold "no more" by name at each push. A red that is not on those lists is NAMED and is
+placed only by a bisect along the first parent. Before you call one unknown, search the chair's whole record for its
+name.
+
+THE MINTING OF "VIA", FIRST, pushed alone, as your predecessor's RESUME PLAN step 4 words it but over the colon and
+"Via" alone: the proof page by page that only labels moved (the 150 "Via" labels on the economics pages beside the
+first minting's counts), with the wrap check.
+THE COLON'S PICTURES, pushed alone, as your predecessor's RESUME PLAN step 5 names its five rows, old (`988aa5c6c3`)
+beside new at 1440 and 390, at twice the pixel density, in a real browser, with the pictures seat's tools read by
+name. THE SHA GOES TO THE CHAIR AT ONCE. THE CHAIR LOOKS AT THEM, SENDS THEM TO THE OWNER, AND SIGNS THE PAGES, the
+colon's pins and the guards' PENDING lines BY MESSAGE (E-49 point 1 (c)). Go on in the same turn.
+
+UNIT W3, THE OWNER'S NEWER WORD, NEXT.
+HIS WORD, at 18:46 UTC on 2026-12-12, word for word: "change "impaired" to "supply lines disrupted" or a more
+appropriate term".
+THE RULING (E-130 point 3), each part binding:
+(a) THE SUPPLY STATE prints "Supply disrupted" wherever "Impaired" names it as a state. That means: a chain card's
+   chip, a service row's pill, a house's tag on Institutions, the supply chains panel, the look's ledgers and views,
+   the PDF (chains, institutions, services, the flow's legend), and the compendium's ladder and its generated blurb.
+WHY NOT HIS LONGER FORM: "lines" fits a cut road, but a spent ground or a failed feeder sets the same state, and a
+chip and a count want two words.
+(b) IN A COUNT, or where "supply" already stands in the sentence, the word is "disrupted": "3 active · 1 disrupted",
+   "2 disrupted" on a tag.
+- "Feeder impaired" becomes "Feeder disrupted".
+- The upstream note reads "Upstream supply disrupted: A or B".
+- The Outlook's siege list reads "The siege has disrupted supply to N institutions: ..." ("to 1 institution" for one).
+- A verb in the supply sense ("would impair it") becomes "would disrupt its supply".
+(c) NOTHING STORED MOVES. The status token 'impaired', every identifier and the record's own sentences stay. Where the
+   record holds a sentence with the old word (the upstream note, the siege list), the display words the printed line.
+   Births do not move.
+(d) NOT THE SUPPLY SENSE: the airships' run under a blockade, an event's mark on a house, the event composer's
+   warning. These take "hampered" by default ("hampered by siege countermeasures"). A shared word map that serves both
+   senses (`humanizeEngineTokens.js`, `tracePresentation.js`) is split by its callers' sense; it never gives one word
+   for both. A sentence none of this settles is a STOP for that sentence alone; build the rest meanwhile.
+(e) FIRST, one message before you build: every printed site of the word family (impaired, impair, impairs, impairment)
+   by surface and by sense, counted, in one table. Then build without waiting, unless a site's sense is unclear. The
+   engine's own identifiers, tokens and comments are not printed sites.
+(f) THE ARM: a walk over the minted pages and the tests' own DOM finds no printed form of the word on any surface. It
+   is red at your base, with a plant a clause (a chip, a count, the feeder word, the siege list). The kit's tests and
+   the look's tests, by name, are green. THIS IS A RULED CHANGE: a pin or text that moves with it is moved in the same
+   commit and named there. No other pin, golden or ceiling is taken again.
+(g) The players' face takes the same word, and nothing new is printed on it.
+(h) W3'S REACH AND YOUR NOT YOURS: for W3's printed words alone, the list NOT YOURS is lifted file by file, the supply
+   chains panel included; name each such file in W3's commit. Text a file prints at display takes the word. A string
+   that is stored (in the record, in an event's log) and anything a file decides do not change. A printed string
+   inside the engine's own files (the generators, the world pulse's kernels, the events' mutators) is not changed by
+   you: where it prints, the display caller words the printed line if its form is fixed; otherwise it is named in
+   STATE with its count, and nothing more is done. Your table (e) marks each site "display" or "stored".
+(i) FOR THE FAMILIES, in STATE: W3's commits by sha, each with the one command that picks it, after the colon and
+   "Via". Also every site of another look lane that prints the word outside the kit, read by name and never changed:
+   the houses' Services bill (`src/components/organic/proving/ServicesBill.jsx` on
+   `lane/dossier-look-houses-2026-12-11`, "N impaired") and whatever the people's lane prints so.
+
+W3'S MINTING, pushed alone: the proof page by page that only W3's words moved, with the count on each page and no
+other change of text. A line that wraps otherwise is named with its page and width.
+
+W3'S PICTURES, pushed alone, old beside new at 1440 and 390, at twice the pixel density, in a real browser: a chain
+card's chip; a service row's pill; a house's tag; the flows' count; the compendium's entry. THE SHA GOES TO THE CHAIR
+AT ONCE. THE CHAIR LOOKS AT THEM, SENDS THEM TO THE OWNER, AND SIGNS THE PAGES BY MESSAGE.
+
+THEN K7, "ALSO EARNED", THEIR ONE MINTING AND L'S PICTURES, exactly as START-LOOK-LEDGER-9.txt words them. K7'S SHA
+GOES TO THE CHAIR AT ONCE: the houses' and the people's lanes wait on it.
+
+THE ORDER: step 1; the minting of "Via"; the colon's pictures; W3's count; W3; W3's minting; W3's pictures; K7; "Also
+earned"; their minting; L's pictures; the close. A unit is not started that cannot be pushed whole. What is left goes
+into your close's RESUME PLAN, and the owner's word is never among it.
+
+WHEN YOU END YOUR TURN (E-116 point 4 (b)): only where you need the chair's word, at a STOP, at your close, or on an
+interrupt. After a push whose message asks nothing, go on in the same turn.
+
+YOUR MESSAGES, each at most 300 words and one table, in this order:
+1. your first: the tip read, the reds by name, one line that you hold your seating message;
+2. the minting of "Via", its sha;
+3. the colon's pictures, their sha;
+4. W3's count;
+5. W3's sha;
+6. W3's minting and pictures, their shas;
+7. a STOP, sent at once;
+8. K7's sha;
+9. the strip row old beside new;
+10. the third minting's sha;
+11. L's pictures' sha;
+12. the close.
+Say in the next message after any message of the chair's that you hold it. End each message with one line, `context,
+by my estimate: <figure>`. YOUR LINE IS 250,000 BY YOUR OWN ESTIMATE, OR 450,000 BY THE HARNESS'S COUNT AS THE CHAIR
+TELLS IT TO YOU, whichever comes first. Your predecessor estimated 150,000 where the harness counted near 290,000, so
+count high.

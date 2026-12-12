@@ -9369,3 +9369,40 @@ The pick-up file beside this one is kept current; this file is the record of rul
       lane's own branch and takes the new one at that lane's next seat.
   - 4. THE COUNT is four: SUPPLY 6, SERVER-VEIL 20, LOOK LEDGER 9 and CREATE SEARCH CHECK 2. The queue stands as E-128
     point 7 gives it.
+- **E-131 LOOK LEDGER 9 CLOSED, "VIA" ACCEPTED; THE COLON MINTED AND PICTURED FIRST, THE NEW WORD AFTER; W3'S REACH
+  RULED; LOOK LEDGER 10 BRIEFED IN THE LOOK'S OWN PLACE (written 19:02 UTC on 2026-12-12).**
+  - 1. PUSH 127 LANDED at 18:55 UTC: the record's remote equal to its head at
+    `2a5ebb433f6d0309635482491fbf0b506598d7b6` (E-130). The hook exited 0. THE OWNER WAS TOLD in the chat at 18:57
+    UTC, with no question: the word "Supply disrupted" and why not his longer form; "disrupted" in counts; the two
+    fixed sentences; "hampered" where the word never meant supply; nothing stored changes; the look's builder closing,
+    and its successor building the word first.
+  - 2. LOOK LEDGER 9 CLOSED (queued 19:00:51 UTC): `LOOK LEDGER 9 BUILT 6f45ad2b14`, its STATE at
+    `3ebf6b02b6ecb9606167efce5b889e7a4e369092`, read by name at 19:01 UTC. It is idle, with nothing unpushed by its
+    session's own record. The harness counts 295,115 against its own estimate of 240,000.
+    - BUILT: the colon `63eff76e59`; its first minting `26eae630f3`, stale since "Via"; and "VIA" at `6f45ad2b14`. Its
+      arm is red at the first minting on 150 "Via" labels, and its plant goes red. The two ledger guards are 21 of 21
+      and 11 of 11.
+    - "VIA" IS ACCEPTED on the chair's read of its diff: the kit's list of exempt words is gone, and every label that
+      is not empty takes one colon.
+    - NOT STARTED: W3, the mintings, the pictures, K7, "Also earned" and L.
+    - Its rough count of W3: 1,153 lines name the word, mostly identifiers and the status token; about 115 candidate
+      printed lines.
+  - 3. RULED at 19:02 UTC, binding the successor:
+    - (a) MY ORDER OF 18:51 UTC, ONE MINTING OVER ALL THREE, IS CHANGED. "Via" is minted first, and the colon's
+      pictures go to the owner at once. W3 is minted and pictured once it is built. Why: the owner has waited for his
+      colon since 17:28 UTC, a minting costs about a quarter of an hour, and W3 is a unit the size of W2.
+    - (b) W3'S REACH: for W3's printed words alone, the list NOT YOURS is lifted file by file, the supply chains panel
+      included, and each such file is named in W3's commit.
+      - Text a file prints at display takes the word.
+      - A string that is stored, and anything a file decides, does not change.
+      - A printed string inside the engine's own files (the generators, the world pulse's kernels, the events'
+        mutators) is not changed. Where it prints, the display caller words the printed line if its form is fixed;
+        otherwise it is named in STATE with its count.
+      - The seat's table of sites marks each one "display" or "stored".
+  - 4. LOOK LEDGER 10 BRIEFED: `prompts/START-LOOK-LEDGER-10.txt`, pushed with this entry. Its order: step 1; the
+    minting of "Via"; the colon's pictures; W3's count; W3; its minting; its pictures; then K7, "Also earned", their
+    minting and L's pictures, as LOOK LEDGER 9's file words them. Its line is 250,000 by its own estimate, or 450,000
+    by the harness's count, whichever comes first. IT TAKES LOOK LEDGER 9'S PLACE once this entry lands.
+  - 5. THE QUEUE, AMENDING E-128 point 7 (1): the look's successor takes the look's own place, because the owner's
+    words come first (rule 41). ENGINE STEP 3 takes the next place that frees, likely SERVER-VEIL 20's after its hash
+    run. THE COUNT after LOOK LEDGER 9's close is three, and four once LOOK LEDGER 10 sits.
