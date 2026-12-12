@@ -1,6 +1,7 @@
 LOOK HOUSES 7: the start file (a builder of the eighteenth chair, on the houses' branch; FIRST THE OWNER'S TWO WORDS
 OF 2026-12-12 ON ORDER, on Institutions, on Services and on Power's kinds of tie, with their pages minted again; then
-the houses' frozen towns hold Power, and Power's pages; written 01:46 UTC on 2026-12-12)
+the houses' frozen towns hold Power, and Power's pages; written 01:50 UTC on 2026-12-12, in place of the file of 01:46
+UTC, which no seat was given)
 
 You are LOOK HOUSES 7, a builder of the eighteenth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
@@ -51,18 +52,23 @@ decided (the record's order, a sort, a fixed sequence), whether the page shows t
 order the rule gives it. THE THREE TABS ARE PRE-RULED BELOW; WHERE YOUR TABLE AGREES, BUILD WITHOUT WAITING; where the
 code says otherwise (a list whose order today means something the pre-ruling did not see; a name printed in two forms;
 a group with no label), STOP on that list alone and build the rest.
-INSTITUTIONS: the categories A to Z by the word as printed (today they stand in the record's sequence); a category the
-record holds in two runs is gathered into one; inside a category the houses A to Z by the printed name. THE DEVICE
-THAT SAYS A CATEGORY STAYS AS BUILT: the word on a run's first house, with the run's address on that word; no group
-label is added and no form changes. The fabric's roll is a part of its own: it keeps its place and its label, and its
-entries stand A to Z unless the page shows what orders them.
-SERVICES: the categories A to Z, as today; inside a category the services A to Z by the printed name. THE LIVE TAB'S
-RANK LEAVES THE ORDER: the live tab puts the stopped first and the short next, and names no such grouping; in the look
-a service's state is the clerk's word on its line and orders nothing. Whatever the page prints today about a stopped
-or a short service stays, word for word; a line the live tab prints on the first row that carries it stands on the
-first such row of the new order. The black band is a part of its own and keeps its place; inside it the same rule.
-YOUR TABLE SAYS, in a person's words, how a reader finds the stopped and the short services of a town once they no
-longer stand first.
+INSTITUTIONS: the categories A to Z by the word as printed and, inside a category, the houses A to Z by the printed
+name. THE CHAIR READ THE LIVE TAB AFTER E-73: it already sorts by category and then by the displayed name
+(`InstitutionsTab.jsx`, its one sort), the twin follows it, and the sample city's page stands in that order. So little
+or nothing a reader sees moves: your table says which entries of the corpus the helper's comparison would move (a
+leading article, capitals, accents, digits by value) and whether a category's key and its printed word ever sort
+apart; the build puts the twin's order on the helper. THE DEVICE THAT SAYS A CATEGORY STAYS AS BUILT: the word on a
+run's first house, with the run's address on that word; no group label is added and no form changes. The fabric's roll
+is a part of its own: it keeps its place and its label, and its entries stand A to Z unless the page shows what orders
+them.
+SERVICES: the categories A to Z BY THE LABEL AS PRINTED; inside a category the services A to Z by the printed name.
+The live tab sorts the categories by their key, not by the label a reader sees: on the sample city's page "Goods &
+crafts" stands before "Food & drink", and by the label the two trade places. THE LIVE TAB'S RANK LEAVES THE ORDER: the
+live tab puts the stopped first and the short next, and names no such grouping; in the look a service's state is the
+clerk's word on its line and orders nothing. Whatever the page prints today about a stopped or a short service stays,
+word for word; a line the live tab prints on the first row that carries it stands on the first such row of the new
+order. The black band is a part of its own and keeps its place; inside it the same rule. YOUR TABLE SAYS, in a
+person's words, how a reader finds the stopped and the short services of a town once they no longer stand first.
 POWER: the web's kinds of tie A to Z by their label; inside a kind the ties A to Z by the first name as printed, then
 by the second, unless the page shows what orders them. The seat's list, the roster, the cards, the owner's panel and
 the ladder are unchanged: they follow a share or a rank that the page says.

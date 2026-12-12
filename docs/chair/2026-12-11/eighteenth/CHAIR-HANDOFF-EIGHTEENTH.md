@@ -4366,3 +4366,30 @@ The pick-up file beside this one is kept current; this file is the record of rul
       second, unless the page shows what orders them.
   - 7. THE COUNT IS FOUR: SERVER-VEIL 17, SITE-PAGE CREATE S, LOOK FRAME 5, LOOK LEDGER 5. WAITING, in this order
     (E-73 point 6): LOOK HOUSES 7, LOOK PEOPLE 1, SERVER-VEIL 18.
+- **E-75 A STATEMENT OF THE CHAIR CORRECTED: INSTITUTIONS IS ALREADY SORTED, AND SERVICES' CATEGORIES SORT BY A KEY;
+  THE FRAME'S UNIT G; THE VEIL'S RUN; THE PLACES (written 01:50 UTC on 2026-12-12).**
+  - 1. PUSH 73 LANDED: the record at e78e83775ddcf25863ea8639f1ad0ae533efc3de, remote equal to head, 01:49 UTC.
+  - 2. CORRECTED ALOUD. E-73 point 2 (e) said of Institutions' categories "today they stand in the record's sequence",
+    and the chair told the owner the same at 01:37 UTC. THAT WAS WRONG, and unchecked when it was written. THE CHAIR
+    READ THE CODE AND THE MINTED PAGES at 01:49 UTC.
+    - (a) The live Institutions tab sorts by category and then by the displayed name, in its one sort; the twin
+      follows it; the sample city's page stands so, ten categories A to Z and the houses A to Z inside each. The rule
+      moves little or nothing a reader sees there; the build puts the twin's order on the helper.
+    - (b) The live Services tab sorts its categories by their key, not by the label a reader sees: on the sample
+      city's page "Goods & crafts" stands before "Food & drink", and by the printed label the two trade places. Inside
+      a category the sample's services already stand A to Z.
+    - (c) TOLD TO THE OWNER at 01:50 UTC, the two facts and then the correction in plain words.
+      `prompts/START-LOOK-HOUSES-7.txt` is written again in place, no seat having been given it. THE LESSON, for this
+      chair and the next: a pre-ruling says of each fact whether it was read in the code or assumed.
+  - 3. NO PREVIEW OF THE HOUSES' TABS WAS COMPOSED: none is wanted where so little moves. The scratch server the chair
+    started to look at the two pages was stopped by its own process.
+  - 4. LOOK FRAME 5: UNIT G IS PUSHED, `8cbdaad974bb2af698c38c9b5fa3ce47173a96ea`. The list's guard is narrowed in the
+    form of E-40 point 4 (ii): every run, 24 of 24 in 159 s; the long run, one command written in the guard and in
+    STATE, 24 of 24 in 315 s; two plants each red, each file restored. Accepted on its figures. Next for the seat:
+    unit C2, its guard's new arms red and alone.
+  - 5. SERVER-VEIL 17 ANSWERED at 01:45 UTC: its run is alive, 68 of 116 jobs ended and each clean; it expects the end
+    at about 02:25 UTC, then its table, STATE and its close. Its own estimate stands at 265,000.
+  - 6. THE PLACES, clarifying E-73 point 6. E-68 point 5 stands: three places are the look's, and the fourth is all
+    else's in turn. Tonight all else holds two (Create and the veil) and the look two. So SERVER-VEIL 17's place goes
+    to LOOK HOUSES 7; when the Create seat closes, all else's place goes to SERVER-VEIL 18; LOOK PEOPLE 1 takes the
+    first look place that frees after LOOK HOUSES 7 is seated.
