@@ -1,4 +1,4 @@
-# LOOK LEDGER 5 (the eighteenth chair; `git rev-parse HEAD` at seating: 302143f90b7da8258301623ffbb8705726fa6e41; seated 01:44 UTC 2026-12-12; this section written from 01:51 UTC; OPEN; the line moved to 250,000 by the chair at about 02:28 UTC)
+# LOOK LEDGER 5 (the eighteenth chair; `git rev-parse HEAD` at seating: 302143f90b7da8258301623ffbb8705726fa6e41; seated 01:44 UTC 2026-12-12; this section written from 01:51 UTC; the line moved to 250,000 by the chair at about 02:28 UTC; CLOSED `LOOK LEDGER 5 BUILT 90888dbe3d`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-5.txt` on the record ("written 01:40 UTC on
 2026-12-12", checked; the record at 79e64d280b); COMMON-EIGHTEENTH read whole; E-71, E-72 and E-73 read whole; the
 seating message's four newer things held. CONFIRMED = run here.
@@ -126,6 +126,52 @@ SIDE GATES, by name: `organicSectionList`, `organicLedgerTowns`, `organicOneForm
 FOR THE OWNER, old beside new: Resources' rolls read A to Z ("Ancient Grove, Extensive Grain Fields, Hunting Grounds, Stone
 quarry, Wild Foraging Areas" where they read by the record's key); the commodities A to Z, where they read as each ground
 followed by what it added; the cards keep their stages, A to Z inside. No word changed.
+
+## THE MINTING (CONFIRMED, 90888dbe3d353df33b8caef522739034c6b12d59, its own commit)
+`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js`: FOUR pages moved, `look-f2-economics-city`,
+`look-f2-economics-players-city`, `look-f3-economics-city`, `look-f3-economics-players-city`; the thorp pages and every
+other page did not (their lists stood in the ruled order already, or carry no reordered list). No Resources page exists
+(LOOK LEDGER 3's unit 4). THE PROOF: (1) PIXELS: each page in Chromium, old (at e4e51cd44) against new, at 1440 and 390,
+the app's fonts and textures served, with the reordered sections (`details:has(#economics-flows | trade | shadow |
+custom-chains)`) set aside on both: 8 OF 8 IDENTICAL TO THE PIXEL. Part by part without setting aside, every part outside
+those sections has IDENTICAL MARKUP old and new; its pixels differ only because it stands lower or higher by the flows'
+new height (the grain and the fractions of a pixel under it). (2) WORDS inside the sections: Trade profile and Shadow
+economy hold the same words, reordered; Economic flows loses each kind's repeats (a kind of k cards said once, not k
+times) and "Service" seven times, and gains the eleven counts (ten on a players' page, where the criminal economy's one
+card is not drawn): "Arcane & magical 2", "Criminal economy 1", "Defense & security 3", "Entertainment & culture 2", "Food
+security 3", "Healing & medicine 2", "Knowledge & information 3", "Manufacturing & crafts 5", "Religion & civic 2",
+"Service economy 7", "Trade & entrepôt 8": the owner's preview of E-73 point 3, word for word.
+After it: `organicSamples` with `lookOrder`, 23 of 23; `signing-red-set.mjs` EQUAL, 202 / 202 (03:27 UTC).
+
+## FOR THE OWNER'S SIGNING
+Nothing. No golden, pin, ceiling or register row moved (line 213's two prose-numerics rows stand; the presumed-things
+register is untouched: "Also earned" kept its order for that reason, E-80 point 8).
+
+## GUARANTEES
+(i) No live tab's file edited; nothing routed. (ii) `signing-red-set.mjs` EQUAL, 202 / 202, at seating and at the minting's
+tip. (iii) O1 and its amendment touch only the helper and its test; each tab's commit only its twin, its view and its
+guard; the minting only the four pages. (iv) Every arm has a plant that reds it (O1 13, the amendment 4, Economics 9,
+Resources 6). (v) No new stored setting.
+
+## CLOSE (written 03:29 UTC): `LOOK LEDGER 5 BUILT 90888dbe3d` (O1 and its amendment, O2 on both tabs, the minting)
+Closed at the chair's moved line (250,000 by this seat's estimate). K5, K6 and unit L are NOT STARTED.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci`. By name: `tests/design/lookOrder.test.js` (17), `tests/ui/economicsLedgerProves.test.jsx` (21, about 7.5 min),
+   `tests/ui/resourcesLedgerProves.test.jsx` (11, about 3.5 min), `tests/design/organicSamples.test.js`;
+   `signing-red-set.mjs` (EQUAL, 202 / 202). Red at the base and not this lane's: `factLayers.walker` (a row of
+   `ConfigurationPanel.jsx`), `proseNumerics` (3).
+2. Fetch the record; rulings newer than E-81 that name the look's lane bind first.
+3. "ALSO EARNED" (E-80 point 8): Economics' closing line of the income account, A to Z, with the presumed-things register's
+   strip row (`EconomicsLedger.jsx :: revenuesOffTheLists(s)`) old beside new for the chair's signing; keep the receiver's
+   shape the live tab's mirror needs, or name the row's new key.
+4. K5 (the section fold's form to the kit), K6 (a hint's panel inside the window), unit L (a link's form on the twins), then
+   one minting for the three, each as `prompts/START-LOOK-LEDGER-5.txt` on the record orders it, measure first. K5's
+   measure (4) reads the houses' branch by name at the tip found.
+5. A KIT OR TWIN CHANGE MOVES PAGES: mint in the commit after, and prove it as THE MINTING above (the part-by-part markup,
+   and the pixels with the moved sections set aside; a section's id stands on its heading, so set aside
+   `details:has(#id)`). The scratch tools (not on the lane): a static server over the samples and `public/fonts`,
+   Playwright on the container's Chromium.
+6. LOOK LEDGER 3's three units (the stale sample towns, the failed card's colour, Resources' four sample pages) stand.
 
 ## FOR THE FAMILIES
 THE HELPER IS TWO COMMITS, picked together, in order:
