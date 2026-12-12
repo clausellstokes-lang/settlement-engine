@@ -153,6 +153,36 @@ anchors already take the look's form; no sample page draws such a link. The hous
 LOOK_LINK_STYLE` (sha256 49ae0a35724e52c2ba3f4d8d9c2da6cb7494b2912cb3a8079aa3a0ee7a1e5f5f at 1c90ea6e57) to EntityLink and
 InstitutionLink and mirrors `MentionText` in each twin.
 
+## THE CHAIR'S RULINGS OF 09:07 UTC (read 09:07 UTC)
+SIGNED: the signing list as amended for the owner's word, on `9c94d1c130`, by the eighteenth chair (E-100), on the owner's
+deferral (E-49 point 1 (c)), after its own run of the tool at that commit ("RED 268 rows; LIST 268 rows." "EQUAL"). The drift
+list of `observedShapeReaders` stays named as the release line's pin. `frozen-towns-list.md` stands as pushed. K5, K6 and L
+ruled as proposed; the black band's doubled top is the houses' lane's (the band is their own class,
+`organicServicesBill.css :: .lk-services-cat--criminal`), carried by the chair to that seat.
+
+## UNIT K5, BUILT (CONFIRMED, aae99dc7d2eff370d7f48bf9a42029963428dc65)
+The kit's sheet gains the six lines unscoped (after `.lk-sechead__text`, so the summary's margin 0 stands after the head's);
+the ledger's sheet loses them (its head note says so); the section fold's arm in `organicDevices.test.jsx` flips its anchor
+(old: present in the ledger's sheet, absent from the kit's; new: the reverse). The arm `tests/ui/sectionFoldKit.test.js`:
+RED AT THE BASE 6 of 6, at the tip 6 of 6; plants (each taken out, sha256 equal): K5-P1 the kit loses the rule and room ((1));
+K5-P2 a line put back in the ledger's sheet ((2)); K5-P3 the marker not the small fold's ((1), (3)); K5-P4 the summary before
+the head's rule ((1)). Gates by name: the kit's tests 73 of 73; the two ledger guards 32 of 32. PIXELS (the measure's run, the
+same rules): 37 pages that inline the kit's sheet, 74 of 74 identical at 1440 and 390. FOR THE HOUSES' LANE: with K5 picked,
+each Services category gains its rule, room and marker; the band's top doubles, theirs to answer.
+
+## UNIT K6, BUILT (CONFIRMED, 415250c7927efdd7e76c227d1886cafb5030c132)
+`Devices.jsx :: placeHint`, handed to a hinted verb's line (not the main verb's) on a pointer in and the focus in, sets
+`--lk-hint-width` (only where the window is narrower than the panel) and `--lk-hint-x` (only where the panel must move), by
+`pillTipPlace`; the sheet's shown hint reads `left: var(--lk-hint-x, 0)` and `max-width: var(--lk-hint-width, 18rem)`. The arm
+`tests/ui/verbHintPlace.test.jsx` (the measure's nine placements, by focus and by pointer, the layout handed to the elements):
+RED AT THE BASE 13 (the twelve placements that ran past an edge and the sheet's arm; the arms that nothing moves where it fits
+and that the main verb is not placed hold at the base by nature); at the tip 23 of 23; plants: K6-P1 not placed on focus
+((1) focus, 6); K6-P2 not placed on a pointer ((1) pointer, 6); K6-P3 an offset where it fits ((2), 3); K6-P4 the main verb
+placed ((3)); K6-P5 the sheet reads no offset ((4)); K6-P6 the width not held ((1) at 320, 6). A hint is hidden at rest: the
+pages' pixels at rest are proven at the minting.
+A STALE NOTE, NOT EDITED (optional follow-up): `Devices.jsx :: SectionFold`'s comment still says its marker is drawn by the
+ledger's sheet.
+
 ## FOR THE OWNER (W2; what a person reads)
 | Surface | Printed | Prints now |
 |---|---|---|
