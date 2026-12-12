@@ -21,6 +21,9 @@
  *   listed   UNIT X (E-105 point 4 (c) (v)): the carried goods the record's export list names (`economicState.primaryExports`),
  *            each name read by the laws' own `goodsOfListName` (the goods' table letter for letter, a code's trailing mark
  *            struck); a service, a condition, a class name or a name the table does not resolve is not handed on.
+ *   factionWants  LIST P (the chair, 18:28 UTC): the labels the engine's demand pass chose, read from the record's own field
+ *            `economicState.factionWants` alone (its strings, sorted, once each); a record without the field hands on none.
+ *            Never read from a trade list, never derived.
  *
  * Pure: no randomness, no clock, no write; the same record gives the same bytes (every list sorted).
  */
@@ -114,5 +117,7 @@ export function supplyTownInputs(record) {
     }
   }
 
-  return { input: { tier, houses, grounds, place, road, food, listed: [...listed].sort(byCode) }, unresolved: [...new Set(unresolved)].sort(byCode) };
+  const factionWants = [...new Set(arr(econ.factionWants).filter((n) => typeof n === 'string'))].sort(byCode);
+
+  return { input: { tier, houses, grounds, place, road, food, listed: [...listed].sort(byCode), factionWants }, unresolved: [...new Set(unresolved)].sort(byCode) };
 }

@@ -103,6 +103,17 @@ describe('the twelve laws, each broken and held', () => {
     expect(things(law12(record(['Hides, sort of'], [])))).toEqual(['Hides, sort of']);
     expect(law12(record(['Salt'], ['Ale (barrel)']))).toEqual([]);
   });
+  it('LIST P (the chair, 18:01 UTC): a label of the packs on the import list names its want\'s first good, the one wanted (no breach); a label that goes is law 12\'s, refused under its own label; a stranger stays a plain breach', () => {
+    expect(law12(record(['Exotic incense', 'Fine furs and pelts', 'Imported wine and spices'], []))).toEqual([]);
+    expect(law12(record(['Undeclared cattle', 'Tin and lead', 'Hides, sort of'], []))).toEqual([
+      { law: 12, thing: 'Undeclared cattle', cls: null, label: 'wantRefused' },
+      { law: 12, thing: 'Tin and lead', cls: null, label: 'wantRefused' },
+      { law: 12, thing: 'Hides, sort of', cls: null },
+    ]);
+    const t = tables({}, {}, []);
+    const a = supplyAccount({ ...input([], {}, 'open', 'town'), factionWants: ['Imported wine and spices'] }, t);
+    expect(things(law3(record(['Imported wine and spices'], []), a))).toEqual(['wine']); // the label names wine; nothing of the tables here brings it in
+  });
   it('UNIT C (E-113 point 2 (d)): A NEED ON A HOUSE\'S OWN GROUND CARRIES ITS CAUSE: a spent ground is lawful under its own name; no ground at all is a breach under its own label', () => {
     const t = tables({ mine: R([], [], { wins: ['iron_deposits'], deposit: true }) }, { iron_deposits: G(['iron_ore']) });
     const spent = supplyAccount(input(['mine'], { iron_deposits: 'spent' }), t);

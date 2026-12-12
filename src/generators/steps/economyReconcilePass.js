@@ -178,6 +178,9 @@ registerStep('economyReconcilePass', {
       effectiveConfig,
     );
     if (demandImports.length > 0) {
+      // LIST P (the chair, 18:28 UTC): the pass's choice kept WHOLE, in its own order, before the cut at ten and before
+      // reconcile; the account of supply reads where a faction's want is active from this field alone. The append stays.
+      economicState.factionWants = [...demandImports];
       economicState.primaryImports = [
         ...(economicState.primaryImports || []),
         ...demandImports,

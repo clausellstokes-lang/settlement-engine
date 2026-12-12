@@ -6,13 +6,18 @@
 import { describe, it, expect } from 'vitest';
 import { supplyTownInputs, MAGICAL_TRADE_IDS } from '../../../src/domain/supply/supplyTownInputs.js';
 import { supplyAccount } from '../../../src/domain/supply/supplyAccount.js';
+import { SUPPLY_FACTION_WANTS } from '../../../src/data/supplyGoods.js';
+import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
+import { censusPlan, configOf } from '../../components/pageCensusWalk.shared.mjs';
 
 const FED = { growsMoreThanEats: false, band: 'secure', normalImportPct: 0 };
-const rec = ({ tier = 'town', route = 'road', terrain = 'plains', houses = [], native = [], depleted = [], stress = [], intended = [], lines = [], food = FED, magicExists, exports } = {}) => ({
+const rec = ({ tier = 'town', route = 'road', terrain = 'plains', houses = [], native = [], depleted = [], stress = [], intended = [], lines = [], food = FED, magicExists, exports, factionWants } = {}) => ({
   tier,
   config: { tradeRouteAccess: route, terrainType: terrain, nearbyResources: native, nearbyResourcesNative: native, nearbyResourcesNativeDepleted: depleted, stressTypes: stress, intendedStressTypes: intended, ...(magicExists === false ? { magicExists: false } : {}) },
   institutions: houses,
-  economicState: { activeChains: lines, ...(food ? { foodSecurity: { foodRecord: food } } : {}), ...(exports ? { primaryExports: exports } : {}) },
+  economicState: { activeChains: lines, ...(food ? { foodSecurity: { foodRecord: food } } : {}), ...(exports ? { primaryExports: exports } : {}), ...(factionWants ? { factionWants } : {}) },
 });
 const roadOf = (o) => supplyTownInputs(rec(o)).input.road;
 
@@ -95,6 +100,27 @@ describe('the export list (unit X, E-105 point 4 (c) (v))', () => {
     expect(supplyTownInputs(rec({ exports })).input.listed).toEqual(['boots', 'raw_hides', 'salt']);
     expect(supplyTownInputs(rec({})).input.listed).toEqual([]);
     expect(supplyTownInputs(rec({ exports: ['Salt', 7, null] })).input.listed).toEqual(['salt']);
+  });
+});
+
+describe('the factions\' wants (list P; the chair, 18:28 UTC: the account reads them from the record\'s own field alone)', () => {
+  it('`economicState.factionWants` read as stored, its strings alone, sorted; a record without the field hands on none', () => {
+    const { input } = supplyTownInputs(rec({ factionWants: ['Exotic incense', 7, 'Undeclared cattle', 'Exotic incense'] }));
+    expect(input.factionWants).toEqual(['Exotic incense', 'Undeclared cattle']);
+    expect(supplyTownInputs(rec({})).input.factionWants).toEqual([]);
+    expect(supplyTownInputs(rec({ exports: ['Exotic incense'] })).input.factionWants).toEqual([]); // never read from a trade list
+  });
+  it('THE WRITER (economyReconcilePass, at the demand pass): a born town whose import list carries the pass\'s labels keeps the pass\'s choice whole in the field, every label one of the packs\'; the adapter hands it on', async () => {
+    await loadGenerationLawPayloads();
+    const row = censusPlan('r2').find((r) => r.seed === 'r2r-town-0');
+    const s = generateSettlementPipeline(configOf(row, DEFAULT_CONFIG, birthConfig), null, { seed: row.seed, customContent: {} });
+    const field = s.economicState.factionWants;
+    expect(Array.isArray(field)).toBe(true);
+    for (const l of field) expect(Object.keys(SUPPLY_FACTION_WANTS), l).toContain(l);
+    const onList = s.economicState.primaryImports.filter((n) => Object.prototype.hasOwnProperty.call(SUPPLY_FACTION_WANTS, n));
+    expect(onList).toEqual(['Stolen silver plate', 'Undeclared wine and oil']);
+    for (const l of onList) expect(field, l).toContain(l);
+    expect(supplyTownInputs(s).input.factionWants).toEqual([...new Set(field)].sort());
   });
 });
 

@@ -28,7 +28,7 @@ import { describe, expect, test } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-import { SUPPLY_GOODS, SUPPLY_COMPOUND_NAMES, SUPPLY_GOOD_KINDS, CARRIED_KINDS, supplyGoodsOfName } from '../../src/data/supplyGoods.js';
+import { SUPPLY_GOODS, SUPPLY_COMPOUND_NAMES, SUPPLY_GOOD_KINDS, CARRIED_KINDS, supplyGoodsOfName, SUPPLY_FACTION_WANTS } from '../../src/data/supplyGoods.js';
 import { SUPPLY_CHAIN_NEEDS, TRADE_DEPENDENCY_NEEDS, RESOURCE_CHAINS, INSTITUTION_FINISHED_GOODS_DEMAND, INDUSTRY_WATER_NEEDS } from '../../src/data/goods/chains.js';
 import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
 import { IMPORT_GOODS_BY_TIER, GOODS_MODIFIERS_BY_TIER, COMMODITY_CATEGORY_MAP } from '../../src/data/tradeGoodsData.js';
@@ -265,8 +265,8 @@ describe('supplyGoods (i): the marks, as ruled (the chair\'s ruling of batch 1, 
     }
     expect(Object.keys(SUPPLY_GOODS).filter((k) => SUPPLY_GOODS[k].reach === 'road').sort()).toEqual(ROAD);
   });
-  test('LIST W (the chair, 16:48 UTC; refined precious metals the seventh, 17:10 UTC): farRoad: true on exactly the seven goods of the far road, each carried and no class, and never false', () => {
-    const FAR = ['dyes', 'enslaved_people', 'fine_cloth', 'incense', 'pack_animals', 'paper', 'precious_metals'];
+  test('LIST W (the chair, 16:48 UTC; refined precious metals the seventh, 17:10 UTC; spices the eighth, 18:01 UTC): farRoad: true on exactly the eight goods of the far road, each carried and no class, and never false', () => {
+    const FAR = ['dyes', 'enslaved_people', 'fine_cloth', 'incense', 'pack_animals', 'paper', 'precious_metals', 'spices'];
     expect(Object.keys(SUPPLY_GOODS).filter((k) => 'farRoad' in SUPPLY_GOODS[k]).sort()).toEqual(FAR);
     for (const k of FAR) { expect(SUPPLY_GOODS[k].farRoad, k).toBe(true); expect(CARRIED_KINDS, k).toContain(SUPPLY_GOODS[k].kind); expect(SUPPLY_GOODS[k].class, k).toBeUndefined(); }
   });
@@ -299,5 +299,48 @@ describe('supplyGoods (h): read by nothing under src but the recipes\' table and
     const walk = (dir) => { for (const e of readdirSync(dir)) { const p = join(dir, e); if (statSync(p).isDirectory()) walk(p); else if (/\.(m?jsx?|tsx?)$/.test(e) && /supplyGoods(\.js)?['"]/.test(readFileSync(p, 'utf8'))) readers.push(relative(ROOT, p)); } };
     walk(join(ROOT, 'src'));
     expect(readers.filter((r) => r !== 'src/data/supplyGoods.js' && r !== 'src/data/supplyRecipes.js' && !r.startsWith('src/domain/supply/'))).toEqual([]);
+  });
+});
+
+/** THE CULTURE PACKS' SLOTS, read as text from the engine's own table (it is not exported): label -> ['category/culture#n']. */
+const packSlots = () => {
+  const src = readFileSync(join(ROOT, 'src/generators/demandProfile.js'), 'utf8');
+  const body = src.slice(src.indexOf('const FACTION_DEMAND'), src.indexOf('// ── Supply chain suppression'));
+  const slots = new Map();
+  let cat = null;
+  for (const line of body.split('\n')) {
+    const c = /^ {2}(\w+): \{/.exec(line);
+    if (c) { cat = c[1]; continue; }
+    const m = /^ {4}(\w+):\s*\[\[(.*)\]\],/.exec(line);
+    if (m) [...m[2].matchAll(/'([^']*)'/g)].forEach((x, i) => { if (!slots.has(x[1])) slots.set(x[1], []); slots.get(x[1]).push(`${cat}/${m[1]}#${i + 1}`); });
+  }
+  return slots;
+};
+
+describe('supplyGoods: LIST P, THE CULTURE PACKS\' WANTS (E-115 point 3 (j); the chair\'s rulings of 18:01 and 18:28 UTC)', () => {
+  test('one entry a label of the packs, exactly the 195 the engine writes (198 slots), each a frozen list of carried goods of the table, no class', () => {
+    const slots = packSlots();
+    expect([...slots.values()].reduce((n, s) => n + s.length, 0)).toBe(198);
+    expect(Object.keys(SUPPLY_FACTION_WANTS).sort()).toEqual([...slots.keys()].sort());
+    expect(Object.isFrozen(SUPPLY_FACTION_WANTS)).toBe(true);
+    for (const [label, goods] of Object.entries(SUPPLY_FACTION_WANTS)) {
+      expect(Object.isFrozen(goods), label).toBe(true);
+      expect(new Set(goods).size, label).toBe(goods.length);
+      for (const g of goods) { expect(CARRIED_KINDS, `${label}: ${g}`).toContain(SUPPLY_GOODS[g]?.kind); expect(SUPPLY_GOODS[g].class, `${label}: ${g}`).toBeUndefined(); }
+    }
+  });
+  test('(b2) THE WHOLE CRIMINAL CATEGORY GOES: every label of a criminal slot wants nothing; 148 labels want, 47 go', () => {
+    const slots = packSlots();
+    for (const [label, where] of slots) if (where.some((w) => w.startsWith('criminal/'))) expect(SUPPLY_FACTION_WANTS[label], label).toEqual([]);
+    expect([...slots.values()].filter((w) => w.every((x) => x.startsWith('criminal/'))).length).toBe(33);
+    expect(Object.values(SUPPLY_FACTION_WANTS).filter((g) => g.length > 0).length).toBe(148);
+  });
+  test('(d) the three amended rows; (b) spices of the far road and the forged papers gone', () => {
+    expect(SUPPLY_FACTION_WANTS['Dried and salted provisions']).toEqual(['meat', 'salted_fish']);
+    expect(SUPPLY_FACTION_WANTS['Rubber and copal resin']).toEqual(['incense']);
+    expect(SUPPLY_FACTION_WANTS['Rare mistletoe and bark']).toEqual(['ritual_components', 'herbs']);
+    expect(SUPPLY_FACTION_WANTS['Copal and rubber for sealing']).toEqual([]);
+    expect(SUPPLY_FACTION_WANTS['Spices and rare aromatics']).toEqual(['spices']);
+    expect(SUPPLY_FACTION_WANTS['Forged documents']).toEqual([]);
   });
 });

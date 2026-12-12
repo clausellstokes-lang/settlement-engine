@@ -101,6 +101,181 @@ A CONSEQUENCE, NAMED, NOT COUNTED: a want of a raw good a ground here gives (fur
 feed among the proposals) makes it a good with a taker, MAY and not MUST, in a town where the want is active: sold there only
 where today's list names it. The build's run counts it.
 
+PUSHED `86bb11b34a86bc3dbcdefe7c69d8e8e434efa303` (with the grove count; hook exit 0). The list sent to the chair; the turn
+ended there.
+
+## THE PRESUMPTION WALKER'S RED ON THE LANE, CURED (the chair's message of 17:58 UTC, held) (BUILT, the commit after this line)
+
+ENGINE STEP 2 merged the lane at `e9cab506d6` and found `tests/lint/presumptionClasses.walker.test.js` red by this lane's file
+alone. Run by name at `86bb11b34a`: red, 1 of 17, its three NEW undeclared lines all in `src/data/supplyRecipes.js`, all
+ruling sentences of list G (unit AF added none): the beekeeper's (`goods:none` by "beeswax", `resource:none` by "honey") and
+the mine's (`resource:none` by "deposits"). THE CURE IN THEIR WORDS ALONE, the rule book (`presumptionClasses.shared.mjs`)
+read as it stands and the walker and its register untouched (BG1): the beekeeper's sentence now reads "its wax its own, by the
+beekeeper's catalogue sentence" (the catalogue's sentence cited by its place, not quoted); the mine's "the gem ground and the
+precious-metal ground". No field of any recipe moves; what the tables mean is unchanged.
+
+| Step | Result |
+|---|---|
+| Red at the base | the walker 1 of 17 (three lines) |
+| Green | the walker 17 of 17 and the five supply files 745 of 745 (762) |
+| Plants | each old sentence put back reds the walker (1 of 17, twice); sha256 EQUAL after (recipes `878ee247...`) |
+
+FROM HERE EVERY PUSH OF THE LANE RUNS THAT WALKER BY NAME BESIDE THE FIVE FILES (the chair, 17:58 UTC).
+
+PUSHED `1f42d5e43c` (hook exit 0).
+
+## THE CHAIR'S RULINGS ON THE GROVE AND LIST P (its message of 18:01 UTC, held)
+
+THE GROVE: SOLD AS BUILT (MUST where no house here takes them, MAY sold only where listed where one does); nothing built.
+The 47 import rows of a damaged grove follow the account: list P's run counts how many of them the account brings in. The
+correction of E-123's phrase accepted. LIST P: (a) THE SHAPE, YES: one want per label, its goods ordered as a need, any one
+meets it; WHERE A WANT IS ACTIVE IS READ FROM WHAT THE TOWN'S RECORD HOLDS, never by a copy of the generator's rule; if the
+record does not hold it, STOP before building. (b) SPICES THE FAR ROAD'S EIGHTH; the forged-document and contraband rows go;
+(b2) THE WHOLE CRIMINAL CATEGORY GOES (33 rows, the two of enslaved people among them); a label that goes is read by its law as
+refused, under a label of its own. (c) the run counts every good moved MUST to MAY. (d) the JUDGED rows accepted, save three:
+"Dried and salted provisions" meat, then salted fish; "Rubber and copal resin" incense; "Rare mistletoe and bark" ritual
+components, then herbs. THE RUN OF THE BUILD names by tier: law 12 before and after, goods brought in that moved, wants met at
+home, goods moved MUST to MAY, the criminal labels refused, the grove's 47; a row that moves for any other cause is a STOP.
+THE ORDER: the walker's cure (done), the far road's eighth, then list P, each a tables commit alone.
+
+## SPICES, THE FAR ROAD'S EIGHTH (BUILT, the commit after this line)
+
+`farRoad: true` on spices; the goods' header says eight. Red 2 of 762 (the far road's two arms); green 762 of 762 (the walker
+and the five files); `gw-plants.py` SP1 red with every earlier plant (the plant tool now runs the walker too); sha256 EQUAL
+(goods `66fead6e...`). THE RUN (`data/SP-run.md`, old `1f42d5e43c`): no town moves, no law row moves: nothing takes spices
+until list P.
+
+PUSHED `cb546b59fb` (hook exit 0).
+
+## LIST P: STOP BEFORE BUILDING (the chair's condition (a): where a want is active must be read from what the record holds)
+
+MEASURED (`src/generators/steps/economyReconcilePass.js` :162 to :190): the demand pass (`computeDemandImports`) writes its
+labels into ONE place of the record, `economicState.primaryImports`, appended to the other import labels, the list cut at ten,
+then reconciled by `finalizeTradeLists` and the grain rule. No other field of the record holds which labels the pass chose. So
+the record holds an active want only as a name in the stored import list, which is the list the engine step is ruled to write
+whole from the account (E-115 point 3 (d)), and which list P's labels are law 12's breaches in. Read from there: at birth the
+account would read the list before the step rewrites it, but the step's own output then carries no label, and any later
+re-derivation (an applied edit, the living world: E-115 point 3 (k)) finds no want. Every other reading (the factions' power and
+category, the culture, the tier, the active chains) is a copy of the generator's rule, which the ruling refuses. NOTHING OF LIST P
+IS BUILT. The chair's line is asked by message (sent at once). Options named, none chosen: (A) the account reads the labels from
+the stored import list as it stands, and the engine step keeps them (each label a want, held beside the list it writes); (B) the
+engine step stores the demand pass's choice in a field of its own (a new stored shape: the owner's to grant, COMMON point 8);
+(C) the want is read at birth only, and a re-derivation keeps the wants the birth found.
+
+PUSHED `6b2935c9ce` (hook exit 0).
+
+## THE CHAIR'S RULING ON THE STOP (its message of 18:28 UTC, held): (B), THE PASS'S CHOICE STORED, WRITTEN BY THE PASS ON THIS LANE
+
+One field, `economicState.factionWants`, the pass's choice whole, in its own order, as `computeDemandImports` returns it, before
+the cut at ten and before reconcile, written in `economyReconcilePass.js` at the pass beside the append (the append unchanged),
+only where the pass runs and chooses; the account reads a want's activity from that field alone (none without it); after birth
+the re-derivation runs the pass again; writer and reader in one push, with writerReach, observedShapeReaders and
+presumptionClasses run by name and any figure the field moves named old beside new (a figure moving by more than the field: a
+STOP); the new stored shape granted by the chair under the owner's deferral; one town's `economicState` before and after for the
+owner. The rulings of 18:01 UTC on the table stand.
+
+## LIST P, BUILT AS RULED (the commit after this line): THE FIELD, ITS WRITER AND ITS READER IN ONE PUSH
+
+THE NAME KEPT: `economicState.factionWants`.
+
+| File | Change |
+|---|---|
+| `src/generators/steps/economyReconcilePass.js` | the writer: `economicState.factionWants = [...demandImports]` inside the pass's own `if (demandImports.length > 0)`, before the append, which is unchanged |
+| `src/data/supplyGoods.js` | `SUPPLY_FACTION_WANTS`: the 195 labels, each a frozen ordered list of goods; 148 want, 47 go (15 name no carried good, 33 criminal, one counted in both); made from the ruled list by `tools/p-list.mjs --emit` (`data/P-ruled.md`) |
+| `src/domain/supply/supplyTownInputs.js` | `input.factionWants`: the field's strings, sorted, once each; none without the field; never from a trade list |
+| `src/domain/supply/supplyAccount.js` | the table in the tables; each active label with goods one want of the townsfolk (`key: 'faction'`, its `label`), met as K5's wants are; its goods taken here (so MAY, and won on unnamed land) |
+| `src/domain/supply/supplyLaws.js` | on a list, a label of the packs names its want's first good; a label that wants nothing is law 12's under `label: 'wantRefused'` |
+
+| Step | Result |
+|---|---|
+| Red at the base | 9 of 769 (the three join arms of P, the two arms of W reading the table, the account's arm, the laws', the adapter's, the writer's on a born town `r2r-town-0`) |
+| Green | the walker and the five supply files 769 of 769 |
+| Plants | the new `tools/p-plants.py` P1 to P10 each red (P8, the wants' goods not taken here, green at first: an arm added on land the record does not name, then red); sha256 EQUAL after (goods `fe836d06...`, pass `93961a18...`, adapter `38b576e5...`, account `311f2878...`, laws `939526d9...`) |
+
+TWO LINES OF THE ACCOUNT ARM CORRECTED BEFORE GREEN, NEITHER A LOOSENING: a finished good is taken by the townsfolk already
+(H1), so the arm's move from MUST to MAY is shown on a raw good (furs on the hunting grounds), not pottery; and a closed town
+with no food is short for its food, so the line holds that the unmet want keeps no cause.
+
+THE RUN (`tools/p-run.mjs`, `data/P-run.md`: each birth read with the field and without it, so every move is list P's). Tiers
+thorp to metropolis:
+
+| | By tier | All |
+|---|---|---|
+| towns whose record holds the field | 0, 0, 102, 118, 120, 120 | 460 |
+| labels the field holds (wanting 975, going 60, criminal 103) | 0, 0, 102, 236, 357, 443 | 1,138 |
+| wants met at home | 0, 0, 8, 54, 168, 235 | 465 |
+| wants brought in | 0, 0, 89, 137, 131, 128 | 485 |
+| wants done without (road closed) | 0, 0, 4, 6, 5, 10 | 25 |
+| law 12 before | 1, 0, 102, 245, 216, 212 | 776 |
+| law 12 after, plain | 1, 0, 0, 28, 117, 212 | 358 |
+| law 12 after, `wantRefused` | 0, 0, 1, 35, 16, 0 | 52 |
+| towns whose account moved | 0, 0, 64, 73, 48, 39 | 224 |
+| the grove's 47: the account brings sacred wood in | 0, 0, 0, 0, 0, 0 | 0 (herbs in 22) |
+
+MUST TO MAY, 16 (by good, towns): feathers 4, animal feed 2, herbs 2, rope 2, alum, gems, reagents, ritual components, sulfur,
+wool 1 each; sold no more where the list is silent: feathers 4, animal feed 2, rope 2, herbs, wool 1. BROUGHT IN NEWLY, the most:
+pottery 23, spices 21, beeswax 19, trained horses 19, sulfur 16, tools 15, jewellery 13, paper 13, wool 13, wine 11; the rest in
+`data/P-run.md`. Barrels enter MAY in 3 towns (a carpenter standing in for the cooper now has a taker). A MOVE OUTSIDE THE WANTS'
+OWN GOODS: 0. NAMED: THE FIELD HOLDS THE PASS'S WHOLE CHOICE, so wants stand in 460 towns (1,138 labels) where the lists carried
+418 labels in 268: the cut at ten and reconcile removed the rest from the list, never from the choice.
+
+THE WALKERS BY NAME (the base's own reds first: observedShapeReaders 4 and writerReach 1, the live inventory drifted from the
+frozen one, red before the build and unchanged by it). PRESUMPTIONCLASSES 17 of 17. OBSERVEDSHAPEREADERS: unmoved (the same four
+reds, the same figures). WRITERREACH: THE FIELD IS ONE NEW WRITE OF THE RECORD THAT NO SURFACE READS (its reader is the account),
+so the walker counts it DARK, unregistered: 8 more reds, every one this identity alone. FOR THE CHAIR'S SIGNING, old beside new:
+
+| Figure (tests/lint/writerReach.walker.test.js) | Old | New |
+|---|---|---|
+| the write population | 12,771 | 12,772 |
+| the identities (two arms) | 1,406 | 1,407 |
+| the frozen shapes digest (two arms) | `e5a7c99d4477...` | `80bed76e051e...` |
+| DARK identities nobody rowed or banked | none | `factionWants on economicState` |
+| the mutant arms (they compare against the same register) | green | red, naming the same identity |
+
+THE GOLDEN MASTER (`tests/property/generatorGoldenMaster.test.js`): red on all 525 rows at the base, the same 525 rows with the
+writer and without it (run both ways, the pass restored, sha256 equal): the field moves no golden row that was not already red.
+`tests/components/readerValidationOnPage.test.js` green both ways.
+
+FOR THE OWNER, ONE TOWN'S `economicState` (r2r-town-0, a town), BEFORE AND AFTER (21 keys after; one added):
+```
+before:  primaryImports: ["Iron ore (local iron mines exhausted)", "Grain", "Salt", "Raw hides and animal products",
+                          "Replacement arms and basic equipment", "Incense, ritual oil, and vestment materials",
+                          "Stolen silver plate", "Undeclared wine and oil"]
+after:   primaryImports: (the same eight, unchanged)
+         factionWants:   ["Stolen silver plate", "Undeclared wine and oil"]
+```
+Both labels are of the criminal category: the account makes no want of them and law 12 reads them as `wantRefused`.
+
+PUSHED `25d5194d79` (hook exit 0: ratchet 167, strict 1113, lint 0 errors); sent to the chair.
+
+## RESUME PLAN (SUPPLY 6, AT ITS CLOSE; a successor starts here alone)
+
+SUPPLY 6 CLOSES AT ITS CONTEXT LINE (about 400,000 by its own estimate). BUILT AND PUSHED, each red first with plants and its run:
+unit AF `bd27104d52` (ACCEPTED); the grove counted `86bb11b34a` (RULED: sold as built); the presumption walker's three lines
+cured `1f42d5e43c` (ACCEPTED); spices the far road's eighth `cb546b59fb`; list P's STOP `6b2935c9ce` (RULED (B)); LIST P BUILT
+`25d5194d79` (the field, its writer and its reader). The walker and the five supply files 769 of 769; ratchet 167, strict 1113,
+lint 0 errors. Nothing unpushed.
+
+OWED TO THE CHAIR'S WORD (fetch the record first, COMMON point 12):
+1. THE CHAIR'S READ OF LIST P AT `25d5194d79`, and ITS SIGNING OF writerReach's figures (the table above: the field one new dark
+   write; 12,771 to 12,772; identities 1,406 to 1,407; the shapes digest). Not re-pinned by this lane: the register is the
+   chair's to rule (COMMON point 8).
+2. Spices at `cb546b59fb`: not yet read by the chair when this seat closed.
+
+STANDING FOR EVERY PUSH OF THE LANE (the chair, 17:58 UTC): the presumption walker by name beside the five files. The plant tools
+under `tools/`: `gw-plants.py` (G, W, AF, SP1; it runs the walker), `p-plants.py` (P1 to P10), `a1-plants.py` (P6 and P20 retired,
+green as named), `laws-plants.py`, `adapter-plants.py` (X5 re-anchored). The run tools: `oldnew-run.mjs` (old commit beside the
+working tree), `p-run.mjs` (list P's own run, a town read with the field and without), `grove-count.mjs`, `p-list.mjs` (`--emit`
+writes the ruled table), `af-count.mjs`.
+
+FOR THE ENGINE STEP (add to the lists below): at its 3b the demand pass's append to the import list retires and the field stays
+(the chair, 18:28 UTC); the account then reads the wants from the field alone, as built. Law 12's `wantRefused` labels are the
+engine step's lists to clear. Its successor merges this lane before touching the pass's lines.
+
+FOR THE OWNER'S SIGNING: nothing signed by this seat; writerReach's figures above go to the chair. The new stored shape
+`economicState.factionWants` granted by the chair under the owner's deferral (18:28 UTC); the owner's before and after above.
+Words a visitor reads: none changed.
+
 # SUPPLY 5: STATE (the one supply builder of the eighteenth chair; this section first)
 
 a32e9da9a2b1f96b150a4275650d99ae8fa12666

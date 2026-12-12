@@ -16,9 +16,11 @@
  *
  * The record's trade lists are read as stored (`economicState.primaryImports`, `primaryExports`), each name resolved by
  * the goods' table letter for letter (`supplyGoodsOfName`), a mark of the code in a trailing bracket struck (the list in
- * `TRAILING_MARKS`); a name the table does not resolve is law 12's. Pure; nothing of it is a gate over the corpus.
+ * `TRAILING_MARKS`); a name the table does not resolve is law 12's. LIST P (the chair, 18:01 UTC): a label of the culture
+ * packs (`SUPPLY_FACTION_WANTS`) names its want's first good, the one wanted; a label that wants nothing is law 12's, refused
+ * under its own label (`label: 'wantRefused'`). Pure; nothing of it is a gate over the corpus.
  */
-import { SUPPLY_GOODS, CARRIED_KINDS, supplyGoodsOfName } from '../../data/supplyGoods.js';
+import { SUPPLY_GOODS, CARRIED_KINDS, supplyGoodsOfName, SUPPLY_FACTION_WANTS } from '../../data/supplyGoods.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { SUPPLY_TABLES } from './supplyAccount.js';
 
@@ -49,11 +51,17 @@ function listOf(record, field) {
   const keys = new Set();
   /** @type {string[]} */
   const unresolved = [];
+  /** @type {string[]} */
+  const wantRefused = [];
   for (const n of names) {
     const g = goodsOfListName(n);
-    if (g) for (const k of g) keys.add(k); else unresolved.push(n);
+    const want = Object.prototype.hasOwnProperty.call(SUPPLY_FACTION_WANTS, n) ? SUPPLY_FACTION_WANTS[/** @type {keyof typeof SUPPLY_FACTION_WANTS} */ (n)] : null;
+    if (g) for (const k of g) keys.add(k);
+    else if (want && want.length > 0) keys.add(want[0]);
+    else if (want) wantRefused.push(n);
+    else unresolved.push(n);
   }
-  return { keys, unresolved, names };
+  return { keys, unresolved, wantRefused, names };
 }
 
 /** @param {string} g */
@@ -64,7 +72,7 @@ const carried = (g) => CARRIED_KINDS.includes(/** @type {any} */ (kindOf(g)));
 /** The road the account was worked on. @param {any} account @returns {'open' | 'closed'} */
 const roadOf = (account) => (account.road === 'closed' ? 'closed' : 'open');
 
-/** @typedef {{ law: number, thing: string, cls: string | null, label?: 'noGround' | 'refused' }} Breach */
+/** @typedef {{ law: number, thing: string, cls: string | null, label?: 'noGround' | 'refused' | 'wantRefused' }} Breach */
 /** @param {number} law @param {string} thing @param {string | null} [cls] @returns {Breach} */
 const breach = (law, thing, cls = null) => ({ law, thing, cls });
 
@@ -271,7 +279,16 @@ export function law11(/** @type {any} */ record, /** @type {any} */ account, tab
 
 /** LAW 12: no fact rests on a likeness of names: a name on a trade list that the goods' table does not resolve letter for letter. */
 export function law12(/** @type {any} */ record) {
-  return [...listOf(record, 'primaryImports').unresolved, ...listOf(record, 'primaryExports').unresolved].map((n) => breach(12, n));
+  /** @type {Breach[]} */
+  const out = [];
+  for (const field of /** @type {const} */ (['primaryImports', 'primaryExports'])) {
+    const l = listOf(record, field);
+    for (const n of l.names) {
+      if (l.wantRefused.includes(n)) out.push({ ...breach(12, n), label: /** @type {'wantRefused'} */ ('wantRefused') });
+      else if (l.unresolved.includes(n)) out.push(breach(12, n));
+    }
+  }
+  return out;
 }
 
 /**
