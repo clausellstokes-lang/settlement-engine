@@ -47,13 +47,13 @@ export function impairedListMarked(item, s) {
 }
 
 /**
- * W3 (the owner's word of 2026-12-12, "impaired" gives way; E-130 point 3 (b)): the Outlook's line in the supply's own words,
- * "The siege has disrupted supply to N institutions: A, B." ("to 1 institution" for one). The record keeps its sentence; this
- * is the printed line, and the only one.
+ * W3 (the owner's word of 2026-12-12, "impaired" gives way; E-130 point 3 (b)), in the record's own frame (W3b, the chair's ruling
+ * of 22:37 UTC on 2026-12-12): "N institutions with supply disrupted by siege: A, B." ("1 institution" for one). The record
+ * keeps its sentence; this is the printed line, and the only one.
  * @param {ReadonlyArray<string>} kept the houses the line names, in the record's order @returns {string}
  */
 export function siegeListLine(kept) {
-  return `The siege has disrupted supply to ${kept.length} institution${kept.length > 1 ? 's' : ''}: ${kept.join(', ')}.`;
+  return `${kept.length} institution${kept.length > 1 ? 's' : ''} with supply disrupted by siege: ${kept.join(', ')}.`;
 }
 
 /**

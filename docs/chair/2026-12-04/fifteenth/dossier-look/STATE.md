@@ -1,4 +1,4 @@
-# LOOK LEDGER 12 (the eighteenth chair; `git rev-parse HEAD` at seating: 6fe6aee2a521647e7ec31573254be327b1bb4b3d; seated 2026-12-12, the first clock read 21:53 UTC; this section written from 22:16 UTC)
+# LOOK LEDGER 12 (the eighteenth chair; `git rev-parse HEAD` at seating: 6fe6aee2a521647e7ec31573254be327b1bb4b3d; seated 2026-12-12, the first clock read 21:53 UTC; this section written from 22:16 UTC; CLOSED `LOOK LEDGER 12 BUILT`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-12.txt` on the record (its first paragraph ends "written
 21:46 UTC on 2026-12-12)", checked; the record at d3e20989be); COMMON-EIGHTEENTH read whole; LOOK LEDGER 11 below read whole; by
 search LOOK LEDGER 10, LOOK LEDGER 8's K7 measures, its "Also earned" measure and the rulings of 17:19 UTC; START-LOOK-LEDGER-9 whole;
@@ -91,31 +91,84 @@ ARM 3 green; `alsoEarnedOrder`, `negativeAssertionAnchor.walker`, `lookOrder`, `
 same one red); `economicsLedgerProves` 21 of 21 (425 s; W3b's three files stood edited in the tree for part of that run, the
 guard reads no Outlook line, and they were set aside before this commit); eslint clean on the three files. `signing-red-set.mjs`
 after: "RED 277 rows; LIST 277 rows." EQUAL. NO PAGE MOVES (the minting's drift guard, above).
-A RED NAMED, NOT MINE: `presumedThings.walker` ARM 1 is red at this lane's base on `src/domain/display/impairedListShown.js ::
-siege :: "The siege has disrupted supply to "`; placed by bisect along the first parent: green at cb0bc50a88, red at 46e6a99cad
-(LOOK LEDGER 10's W3). Not on any list of the record (grepped); sent to the chair; nothing changed for it.
+## UNIT W3b, THE SIEGE LINE IN THE RECORD'S FRAME (the chair's ruling of 22:37 UTC, by message; CONFIRMED, the commit is this section's own)
+THE RED IT CURES, named at 22:28 UTC: `presumedThings.walker` ARM 1 red at this lane's base on `src/domain/display/impairedListShown.js
+:: siege :: "The siege has disrupted supply to "`, placed by bisect along the first parent (green at cb0bc50a88, red at 46e6a99cad,
+LOOK LEDGER 10's W3). RULED: the lane's own; W3's frame used a registered state's words the old frame did not, and the register is
+shrink-only, so no row absorbs it. THE CURE: the line returns to the record's frame with the owner's word.
+| The Outlook's siege list (the tab and the print) | Words |
+|---|---|
+| the record's sentence (kept, `viability.js`) | "7 institutions critically impaired by siege: A, B." |
+| W3's printed line (46e6a99cad) | "The siege has disrupted supply to 7 institutions: A, B." |
+| W3b's printed line | "7 institutions with supply disrupted by siege: A, B." ("1 institution" for one) |
+The count and the names are as before (the mark leaf's houses, recounted). One function prints it (`siegeListLine`); its comment
+says so.
+THE ARM: the walker's ARM 1 by name: red at the base on that literal; GREEN at this commit (the walker 44 of 44). ONE PLANT: W3's
+frame put back in `siegeListLine`: ARM 1 red on the same literal; restored, sha256 equal.
+THE PINS THAT HELD W3'S FRAME, MOVED WITH THIS RULED CHANGE (no other pin moved):
+| Pin | Before (W3) | After (W3b) |
+|---|---|---|
+| `tests/components/bar7CardsMarkOnce.test.jsx` `IMPAIRED` (and its head's item 3) | `/^The siege has disrupted supply to (\d+) institutions?: (.+)\.$/` | `/^(\d+) institutions? with supply disrupted by siege: (.+)\.$/` |
+| `tests/ui/supplyDisruptedWord.test.jsx` (7), the siege's list (and its name) | `/^The siege has disrupted supply to (1 institution\|\d+ institutions): .+\.$/` | `/^(1 institution\|\d+ institutions) with supply disrupted by siege: .+\.$/` |
+GATES BY NAME: `presumedThings.walker` 44 of 44; `bar7CardsMarkOnce`, `supplyDisruptedWord`, `organicSamples` green (60 of 60 with
+the walker). W3b MOVES NO PAGE: the drift guard green against the minted pages, so `cf2b1ffb77` stands as the one minting for K7,
+"Also earned" and W3b. `signing-red-set.mjs` after: "RED 277 rows; LIST 277 rows." NOT EQUAL: four rows of W3's signed set move
+by one word each (below, FOR THE OWNER'S SIGNING); nothing else moved.
 
 ## FOR THE OWNER (LOOK LEDGER 12)
 A row whose first line carries a verb ("Holds power", "Pin", "Open the Crisis tab") is now as tall as a row without one: Power's
 city page 54 px shorter at desk width, People's city page 1,128 px shorter at desk width and 1,305 at phone width. The verb is
-pressed exactly where it was pressed before.
+pressed exactly where it was pressed before. On Economics' twin, "Also earned" lists its revenues A to Z. A VISIBLE LINE CHANGED
+(his to veto): the Outlook's siege list reads "7 institutions with supply disrupted by siege: A, B." where W3 made it "The siege has
+disrupted supply to 7 institutions: A, B." (before W3: "7 institutions critically impaired by siege: A, B.").
+
+## FOR THE OWNER'S SIGNING (LOOK LEDGER 12; the chair signs under E-49 point 1 (c), asked by message at the close)
+W3b moves four rows of the words hold (`tests/ui/dossierWordsHold.test.jsx`), each W3's signed figure (20:09 UTC) less one word; the
+stored record (168 and 143) is not taken again. By the signing tool's own lines, old (the list) beside new (red now):
+| Row (look-words-metropolis-0) | The list (W3, signed) | Now (W3b) |
+|---|---|---|
+| viability.owner | words 168 -> 170 opened 0 -> 0 | words 168 -> 169 opened 0 -> 0 |
+| viability.players stamped at rest | words 168 -> 170 opened 0 -> 0 | words 168 -> 169 opened 0 -> 0 |
+| viability.players unstamped at rest | words 143 -> 145 opened 0 -> 0 | words 143 -> 144 opened 0 -> 0 |
+| viability.gallery, unmarked | words 143 -> 145 opened 0 -> 0 | words 143 -> 144 opened 0 -> 0 |
+On the signing: `SIGNING-LIST-AFTER-THE-JOIN.md` takes the four new figures in place of W3's, each row's sha column read from the
+words hold's own code (LOOK LEDGER 11's method, its RESUME PLAN step 4), until the tool reads EQUAL at 277.
 
 ## FOR THE FAMILIES (LOOK LEDGER 12)
-K7 `6a5e74ee1ba63f24116efb744dcd472ffb6f9c85` (sent to the chair at 22:17 UTC): `git cherry-pick 6a5e74ee1b` (the STATE hunk conflicts on a family's branch: take the family's own STATE). It changes the kit's sheet and adds
-one test; every page that inlines the kit's sheet is minted again on the family's own lane.
-THE MINTING: this section's next commit; a family mints its own pages instead of picking it.
+In order, after LOOK LEDGER 11's picks: `git cherry-pick 6a5e74ee1b 8ac3208f5f <W3b>` (K7; "Also earned"; W3b, the commit carrying
+this section; the STATE hunks conflict on a family's branch: take the family's own STATE). The minting `cf2b1ffb77` is not picked: a
+family mints its own pages. K7 changes the kit's sheet and adds one test; every page that inlines the kit's sheet is minted again on
+the family's own lane. Sites of the other look lanes printing the siege list: none outside `impairedListShown.js` (it is the one
+function), so a family takes W3b by the pick.
 
-## RESUME PLAN (LOOK LEDGER 12, interim, written 22:32 UTC; a successor starts here alone)
-1. As LOOK LEDGER 11's RESUME PLAN step 1, plus `verbLineTarget` 5; the reds at the base as named there, plus `presumedThings.walker`
-   ARM 1 (above).
-2. Fetch the record: the chair's word on "Also earned"'s strip row binds first. The three files above are in this checkout only;
-   a successor builds them again from this section's words if this checkout is lost.
-3. "Also earned" committed whole as ruled, then L's pictures (LOOK LEDGER 8's RESUME PLAN step 6), then the close.
-4. Scratch, not on the lane: `k7probe.cjs` (Chromium at 1440 and 390; per page and variant, folds as minted and all open: sticky and
+## GUARANTEES (LOOK LEDGER 12)
+No stored state, record, town, golden or picture taken again; nothing under `supabase/` edited; no census figure re-pinned (the four
+rows above wait on the chair); every arm has its plant; no push without the hook (each from this checkout).
+
+## CLOSE (written 22:59 UTC 2026-12-12): `LOOK LEDGER 12 BUILT` (step 1; K7 `6a5e74ee1b`; the one minting `cf2b1ffb77`; "Also earned" `8ac3208f5f`; W3b, the commit carrying this section; L's pictures NOT STARTED)
+Closed at my line (300,000 by my own estimate, at about 270,000 counted high): L's pictures (two app builds, a take of the link's
+three states at two widths, old beside new) cannot be pushed whole in what is left. ONE ASK STANDS WITH THE CHAIR: the signing of
+W3b's four rows (above).
+RESUME PLAN (a successor starts here alone):
+1. `npm ci` (`git fetch --deepen` if shallow). By name: the kit and look set (`organicOneForm`, `organicDevices`, `sectionFoldKit`,
+   `negativeAssertionAnchor.walker`, `organicSamples`, `lookOrder`, `ledgerLinkForm`, `verbHintPlace`) 93; the arms
+   `supplyDisruptedWord` 7, `hamperInstitutionWord` 4, `verbLineTarget` 5, `alsoEarnedOrder` 4; `presumedThings.walker` 44 of 44;
+   the two ledger guards 32 (about 7 to 11 min); `signing-red-set.mjs` NOT EQUAL by exactly the four rows above until signed. Reds at
+   the base: as LOOK LEDGER 9's and 8's STEP 1, plus the edge bundles' 7 guards; nothing more.
+2. Fetch the record: the chair's signing of W3b's four rows binds first; on it, the signing list as FOR THE OWNER'S SIGNING says,
+   pushed, the tool EQUAL.
+3. L'S PICTURES, pushed alone: the link's three states (rest, pointer, focus), old beside new at 1440 and 390, in the app, the town
+   `f2-ledger-metropolis-0`, Economics, the Shadow economy's desk ("Underground network"); the pictures seat's tools on
+   `lane/dossier-look-ledger-pictures-2026-12-11` (`HOW.md`, `ledgerApp.mjs`, `compose.py`), read by name; LOOK LEDGER 11's take
+   script (its RESUME PLAN step 4) is the method. THE CHAIR LOOKS AT THEM AND SENDS THEM TO THE OWNER. Then the close.
+4. From the chair's ruling of 22:37 UTC: every unit that changes printed words runs `tests/lint/presumedThings.walker.test.js` by
+   name before its push.
+5. Scratch, not on the lane: `k7probe.cjs` (Chromium at 1440 and 390; per page and variant, folds as minted and all open; sticky and
    fixed set static; sample points every 4 px over each line fragment of every `a[href]`, `button`, `summary`, `[tabindex]`, field,
    counted where the hit lands on a `.lk-verb`, split by the row (`.lk-entry`, `li`, `tr`) of the control against the verb's; the
    9x9 grid over each `p .lk-verb`'s 44 px square; the lead heights); `pixproof.cjs` (full-page screenshots old beside new, raw
-   pixels compared with sharp); `strips.mjs` (`stripSites` on a file); `plant.sh` as a shell function.
+   pixels compared with sharp); `strips.mjs` (`stripSites` on a file); the plants as a shell function (a perl edit, the test by
+   name, the file restored, sha256 compared).
 
 # LOOK LEDGER 11 (the eighteenth chair; `git rev-parse HEAD` at seating: b20bf89b05505f532c6cb5e0a955d443d86be660; seated 2026-12-12, the first clock read 20:36 UTC; this section written from 20:44 UTC; CLOSED `LOOK LEDGER 11 BUILT 1a082fb120`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-11.txt` on the record (its first paragraph ends "written

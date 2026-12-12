@@ -166,7 +166,7 @@ describe('(3) THE WORDS THEMSELVES', () => {
     expect(ladder.levels.map((l) => l.name)).toContain('Supply disrupted');
     expect(surfaces.find((s) => s.at === 'compendium / economy card').text).toMatch(/would disrupt its supply/);
   });
-  test('the siege\'s list on the Outlook and the print: "The siege has disrupted supply to N institutions: ..."', () => {
+  test('the siege\'s list on the Outlook and the print: "N institutions with supply disrupted by siege: ..." (W3b)', () => {
     const lines = [];
     for (const { rec } of records) {
       for (const issue of rec.economicViability?.issues || []) {
@@ -176,6 +176,6 @@ describe('(3) THE WORDS THEMSELVES', () => {
       }
     }
     expect(lines.length).toBeGreaterThan(0);
-    expect(lines.filter((l) => !/^The siege has disrupted supply to (1 institution|\d+ institutions): .+\.$/.test(l))).toEqual([]);
+    expect(lines.filter((l) => !/^(1 institution|\d+ institutions) with supply disrupted by siege: .+\.$/.test(l))).toEqual([]);
   });
 });
