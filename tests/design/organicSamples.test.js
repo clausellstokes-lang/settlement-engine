@@ -39,6 +39,8 @@ const LOOK_IDS = [
   'look-houses-institutions-city', 'look-houses-institutions-thorp', 'look-houses-institutions-players-city', 'look-houses-institutions-players-thorp',
   // LOOK HOUSES 5 (lane/dossier-look-houses-2026-12-11, unit 2 (c)): the proving Services bill, both audiences
   'look-houses-services-city', 'look-houses-services-thorp', 'look-houses-services-players-city', 'look-houses-services-players-thorp',
+  // LOOK PEOPLE 3 (lane/dossier-look-people-2026-12-12): the proving People roll, both audiences
+  'look-people-roll-city', 'look-people-roll-thorp', 'look-people-roll-players-city', 'look-people-roll-players-thorp',
 ];
 const DIR = resolve(process.cwd(), 'docs', 'samples', 'organic-craft');
 const ORGANIC_CSS = readFileSync(resolve(process.cwd(), 'src', 'styles', 'organic.css'), 'utf-8');

@@ -45,17 +45,60 @@ figure and no list moves. The walker by name: 5 of 5 (13:47 UTC).
   (iii) the drift guard green on all 45 look pages; the 25 walker files the base's 18 failing tests and no more, first lines equal.
   THE CHAIR SIGNS THIS RE-MINTING (E-49 point 1 (c)) on the record.
 
+## UNIT 4 (b) to (d): THE PEOPLE'S OWN FROZEN TOWNS AND THE FOUR PAGES
+A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE; ON A PLAYERS' PAGE A CARD PRINTS NO TIES.
+- (b) THE TOOL `tests/design/organicPeopleTowns.test.jsx` (on the houses' pattern, a file of this lane's own) writes
+  `src/components/organic/samples/towns/{city,thorp}.people.json`: the owner's record, and THE PLAYERS' RECORD AS A PLAYERS'
+  HOST HANDS ITS PAGE (the pattern's table of states, "players at rest, stamped", through the players' link road and the
+  host's own step), each trimmed as the houses' are, a field dropped only where the live People tab and the twin print the
+  same without it; `name` and `relationships` are never trimmed, so THE TIES ARE HELD (the city 63 on the owner's record).
+  The store holds the owner's record on the owner's page and nothing on a players' page. Sizes: the city 333,364 bytes, the
+  thorp 7,796 (the bound 400,000). ITS GUARD, 9 of 9: each record names its town, seed and states and prints a page; the
+  owner's record holds the ties and the city's owner's page prints them; a players' page prints no tie; each tab and twin
+  prints from the frozen state what it prints from a fresh birth; each sample page prints what the twin prints; the stored
+  players' state equals, field for field, what a players' host hands its page today.
+- (c) THE PAGES, minted by the samples' tool's UPDATE (16:15 UTC): `docs/samples/organic-craft/look-people-roll-{city,thorp}.html`
+  and `look-people-roll-players-{city,thorp}.html`; the tool wrote every page and only these four and four appended lines of
+  `index.html` moved. The registry `src/components/organic/samples/look/registry.jsx` takes a block of this lane's own at the
+  end of its entries and at the file's end (PeopleRoll imported by the registry alone); `tests/design/organicSamples.test.js`
+  takes the four ids in a block of its own at the end of its list. What the pages hold: the city's owner's page 63 people in
+  7 groups, 126 tie lines, a "Pin" on each card; the city's players' page 63 people in 6 groups, no tie, no pin; the thorp one
+  person in the Elder Council on each face, no tie (its one person holds none).
+- (d) THE README, in a person's words: `docs/chair/2026-12-11/eighteenth/look-people/PAGES-README.md`. K7 is not on this branch
+  (the record names none): the README says in one sentence that a row whose lead line holds a verb stands taller until K7 is
+  picked.
+- A FINDING went to this seat by its seating message, and its check was run in scratch before this push; its result went to
+  the chair by message. Nothing of it is written here.
+- GATES BY NAME on the joined tree (16:07 to 16:17 UTC): the twin's guard whole after the picks 14 of 14 (16:07 to 16:14); the
+  25 walker files with the people's towns test, the kit's three arms and the goal walker: the base's 18 failing tests and no
+  more, first lines equal, 482 passing; eslint on the tool, the registry and the samples' test clean; `signing-red-set.mjs`
+  RED 202, LIST 202, EQUAL. No golden, pin or ceiling taken again; no census row moved.
+
 ## FOR THE OWNER
-The houses' four Services sample pages: each category's head now stands as the kit's section fold (a 44 px target, a hairline rule and room, the pointer, the kit's two marks for shut and open); their words are unchanged. Nothing else a visitor or the owner sees has changed in this sitting.
+- The houses' four Services sample pages: each category's head now stands as the kit's section fold (a 44 px target, a
+  hairline rule and room, the pointer, the kit's two marks for shut and open); their words are unchanged.
+- Four new sample pages of People in the new look, the owner's and the players' of both towns, as the README tells them, old
+  beside new against today's live tab. Nothing in the app has changed. No word of the twin is added or cut.
 
 ## FOR THE OWNER'S SIGNING
 - The houses' eight pages re-minted (above): signed by the chair, E-49 point 1 (c).
+- Nothing else.
+
+## FOR THE JOINER
+- Picked from the look's own lane: K5, K6 and its minting of them (three commits, unedited).
+- Shared files appended in blocks of this lane's own: `src/components/organic/samples/look/registry.jsx` (four entries at the
+  end of the list, a block at the file's end); `tests/design/organicSamples.test.js` (four ids at the end); `index.html` of the
+  samples (four lines, by the tool).
+- New files: `tests/design/organicPeopleTowns.test.jsx`, `src/components/organic/samples/towns/{city,thorp}.people.json`, the
+  four pages, `PAGES-README.md`.
 
 ## RESUME PLAN (a successor can start here alone)
-1. Fetch the record and read the chair's entries newer than E-114 that name the people, the look, the kit or this seat.
-2. UNIT 4, whole or not begun, as LOOK PEOPLE 2's resume plan item 3 words it (below) and the start file of LOOK PEOPLE 3:
-   K5 and K6 picked unedited; the people's own frozen towns (the players' town the record a players' host hands its page);
-   the four pages minted; pushed alone with a README. Nothing of unit 4 is pushed yet.
+1. Fetch the record and read the chair's entries newer than E-115 that name the people, the look, the kit or this seat.
+2. UNIT 4 is BUILT AND PUSHED. NOTHING ELSE IS BUILT ON THE TWIN UNTIL THE CHAIR HAS RULED ON THE PAGES (E-70 point 8).
+3. To take the towns again (only when a test says a town has moved): `LOOK_PEOPLE_TOWNS=1 npx vitest run
+   tests/design/organicPeopleTowns.test.jsx`, then `UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js`,
+   and read that only the people's four pages and nothing else moved.
+4. K7, when the record names it on the look's own lane: picked unedited, its minting by its lane's own, as this sitting did.
 
 `git rev-parse HEAD` at seating: 88e4dab753275dfb6fe1e66240218b897de2fbc2, read equal to `lane/dossier-look-people-2026-12-12` fetched by name at 11:20 UTC on 2026-12-12; the record at 41b197a53a.
 

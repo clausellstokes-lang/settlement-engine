@@ -133,6 +133,10 @@ export const LOOK_SAMPLES = Object.freeze([
   // LOOK HOUSES 5 (unit 2 (c)): the proving Services bill, unrouted, on the same frozen records, both audiences
   ...both((t) => houses(`look-houses-services-${t}`, `Houses · Services, the proving bill, the owner's page: ${TOWN[t]}`, t, 'owner', 'services')),
   ...both((t) => houses(`look-houses-services-players-${t}`, `Houses · Services, the proving bill, the players' page (stamped): ${TOWN[t]}`, t, 'players', 'services')),
+  // LOOK PEOPLE 3 (lane/dossier-look-people-2026-12-12): the proving People roll, unrouted, on the people's own frozen record
+  // of each town in each page state (samples/towns/*.people.json); the function and its imports close this file.
+  ...both((t) => people(`look-people-roll-${t}`, `People · the proving roll, the owner's page: ${TOWN[t]}`, t, 'owner')),
+  ...both((t) => people(`look-people-roll-players-${t}`, `People · the proving roll, the players' page (stamped): ${TOWN[t]}`, t, 'players')),
 ]);
 
 // ── LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11): the houses' sample pages. This registry is the one file outside the
@@ -187,4 +191,49 @@ function houses(id, title, townId, state, tab = 'institutions') {
   return Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
     stylesheet: Object.freeze([...sheets(null), own]), render: () => <HousesPage townId={townId} state={state} tab={tab} />,
     note: () => <HousesPage townId={townId} state={state} tab={tab} part="note" /> });
+}
+
+// ── LOOK PEOPLE 3 (lane/dossier-look-people-2026-12-12): the people's sample pages, on the people's own frozen towns (the
+// owner's record, and the record a players' host hands its page at rest). A card reads the record its page is handed and
+// nothing else; on a players' page a card prints no ties. ──
+import PeopleRoll from '../../proving/PeopleRoll.jsx';
+import cityPeople from '../towns/city.people.json';
+import thorpPeople from '../towns/thorp.people.json';
+
+/**
+ * What the host hands the People tab on each page (OutputContainer.jsx :: case 'npcs'), as the people's guard's host hands
+ * it: the owner's own saved dossier may author and pin; a players' page is read-only. No person is pinned on a page at rest.
+ */
+const noop = () => {};
+export const PEOPLE_HOSTS = Object.freeze({
+  owner: Object.freeze({ onRerollNPCs: noop, pinnedIds: new Set(), onTogglePin: noop, canAuthorNpc: true, saveId: 'look-people-save',
+    playerView: false, publicDossier: false, voices: 'owner' }),
+  players: Object.freeze({ onRerollNPCs: null, pinnedIds: new Set(), onTogglePin: null, canAuthorNpc: false, saveId: null,
+    playerView: true, publicDossier: true, voices: 'reader' }),
+});
+
+/** A people page: the proving People roll as the dossier would draw it, with the sample's one note, for the chair. */
+function PeopleRollPage({ townId, state, part }) {
+  const rec = { city: cityPeople, thorp: thorpPeople }[townId].states[state];
+  const { voices, ...host } = PEOPLE_HOSTS[state];
+  const note = (
+    <SampleNote title={`People · the proving People roll · ${rec.name} (${townId}) · ${state === 'owner' ? 'the owner’s page' : 'the players’ page (stamped, at rest)'} · unrouted`}>
+      <p>The roll itself (src/components/organic/proving/PeopleRoll.jsx), rendered from the town’s frozen record (samples/towns/{townId}.people.json), first paint, every card shut, with the town’s names resolved as the app resolves them, mounted as the host mounts the live People tab. Its words are the live People tab’s less the named list in its guard (tests/ui/peopleRollProves.test.jsx). The sample tool renders without the voices module, so no card’s quote prints here; the roll prints the live card’s quote in the app.</p>
+    </SampleNote>
+  );
+  if (part === 'note') return note;
+  return (
+    <SampleSheet title={`People ${townId} ${state}`}>
+      <VoicesAudience value={{ audience: voices, settlement: rec, customTraditions: [] }}>
+        <HousesAsTheApp settlement={rec} viewer={{ playerView: host.playerView, publicDossier: host.publicDossier }}>
+          <PeopleRoll npcs={rec.npcs} settlement={rec} narrativeNote={null} {...host} />
+        </HousesAsTheApp>
+      </VoicesAudience>
+    </SampleSheet>
+  );
+}
+function people(id, title, townId, state) {
+  return Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
+    stylesheet: Object.freeze([...sheets(null), 'src/styles/organicPeopleRoll.css']), render: () => <PeopleRollPage townId={townId} state={state} />,
+    note: () => <PeopleRollPage townId={townId} state={state} part="note" /> });
 }
