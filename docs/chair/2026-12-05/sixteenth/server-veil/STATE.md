@@ -1948,3 +1948,5 @@ where R2's guarantee did not stand. The R2 and R3 arms, FORMER's seven and the h
 the server's carry without the clause, R2 red; the client's carry back, FORMER's twin red. Restored: 217 sha256
 e9e605897ca956ee02e40e2331187f1d4057923f9cb13c9bbdf330b292511504, the twin
 49ffc521bf0988fdb47b13d4835704c176a2cf63d6addb7fdf7c894879451ac0, each equal before and after.
+GREEN BY NAME at 485e29658 (one run, written 13:10 UTC): 25 files, 399 of 399 (the lane's arm files with the new arm,
+`gallerySeedLeak`, `logMask`, `printedFiguresOnPlayersPage` whole). eslint on the changed files exit 0.
