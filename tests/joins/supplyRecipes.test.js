@@ -13,7 +13,8 @@
  * And: every house of the catalogue has one entry or stands on the owed list, never both; the owed list may only shrink;
  * ids of a family that do not differ share one written recipe; the table is read by nothing under src but the account
  * under src/domain/supply/ (the chair's unit T, 07:58 UTC on 2026-12-12).
- * G2b BATCH 1 (SUPPLY 2; the chair's ruling E-94 point 5): `wins`, `uses`, `tradeHouse`; no recipe or ground names a
+ * G2b BATCH 1 (SUPPLY 2; the chair's ruling E-94 point 5): `wins`, `uses`, `tradeHouse` (and, by the K-rulings of
+ * 09:03 UTC on 2026-12-12, `deposit` and `ownUse`, each true or absent, `deposit` only beside `wins`); no recipe or ground names a
  * class; no house needs or uses what it makes; a house of trade gives a service and takes no carried good; no house of
  * crime makes a carried good; the four stand-in pairs that share no good removed; the facts of the place that give a
  * condition (SUPPLY_PLACE_GIVES); and THE OWNER'S SEVEN CASES, each a hand-built town worked on the two tables alone:
@@ -72,7 +73,9 @@ describe('supplyRecipes: one entry a house of the catalogue, or the owed list', 
 describe('supplyRecipes: the shape of a recipe (R1 to R4, R6, R8 to R10)', () => {
   test.each(ENTRIES)('%s', (id, r) => {
     const fields = Object.keys(r).sort();
-    expect(fields.filter((f) => !['ruling', 'wins', 'uses', 'tradeHouse'].includes(f)), 'R6: exactly the closed fields, no source').toEqual(['doesWorkOf', 'facts', 'makes', 'needs']);
+    expect(fields.filter((f) => !['ruling', 'wins', 'uses', 'tradeHouse', 'deposit', 'ownUse'].includes(f)), 'R6: exactly the closed fields, no source').toEqual(['doesWorkOf', 'facts', 'makes', 'needs']);
+    if ('deposit' in r) { expect(r.deposit, 'deposit: true or absent').toBe(true); expect((r.wins ?? []).length, 'deposit only with wins').toBeGreaterThan(0); }
+    if ('ownUse' in r) expect(r.ownUse, 'ownUse: true or absent').toBe(true);
     expect(Object.isFrozen(r) && Object.isFrozen(r.needs) && Object.isFrozen(r.makes) && Object.isFrozen(r.doesWorkOf)).toBe(true);
     const wins = r.wins ?? [], uses = r.uses ?? [];
     expect(r.needs.length + (wins.length ? 1 : 0), 'R1: three needs at most, winning a ground counting as one').toBeLessThanOrEqual(3);
@@ -127,6 +130,13 @@ describe('supplyRecipes: the rulings of G2b batch 1 (E-94 point 5)', () => {
   test('no recipe makes a paper of an office or money: assay certificates, bond papers, way-bills, coins (unit T)', () => {
     expect(ENTRIES.filter(([, r]) => r.makes.some((g) => ['assay_certificates', 'bond_papers', 'way_bills', 'coins'].includes(g))).map(([id]) => id)).toEqual([]);
     expect(SUPPLY_RECIPES.assay_office.makes).toEqual(['finance']);
+  });
+  test('the K-rulings (09:03 UTC on 2026-12-12): K1 the mills\' water power a use; K2 four deposits, the beekeeper wins; K3 the external mill\'s own use', () => {
+    expect(SUPPLY_RECIPES.mills_2_5.needs).toEqual([['grain']]);
+    expect(SUPPLY_RECIPES.mills_2_5.uses).toEqual([['water_power']]);
+    expect(ENTRIES.filter(([, r]) => r.deposit).map(([id]) => id).sort()).toEqual(['mine', 'mine_open_cast', 'salt_works', 'stone_quarry']);
+    expect(SUPPLY_RECIPES.beekeeper).toMatchObject({ wins: ['foraging_areas', 'ancient_grove', 'marshlands'], needs: [], makes: [] });
+    expect(ENTRIES.filter(([, r]) => r.ownUse).map(([id]) => id)).toEqual(['access_to_external_mill']);
   });
   test('no house of crime makes a carried good', () => {
     expect(ENTRIES.filter(([, r]) => r.makes.includes('crime') && r.makes.some(carried)).map(([id]) => id)).toEqual([]);

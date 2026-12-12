@@ -300,3 +300,11 @@ for (const h of HOUSES) if (R[h.id]) Object.assign(h, R[h.id], { ruled: 'changed
 // palms for grain fields, gemstone deposits for precious metal veins, stone quarry for iron deposits).
 export const STANDIN_REMOVED = [['coal_deposits', 'iron_deposits'], ['date_palms', 'grain_fields'], ['gemstone_deposits', 'precious_metals'], ['stone_quarry', 'iron_deposits']];
 // A.1: the services' field is `reach: 'here' | 'road'` on every service (the account's name, for `overRoad`).
+
+// ── THE CHAIR'S K-RULINGS (its message of 09:03 UTC on 2026-12-12), applied to batch 1's rows: K1 the mills' water power
+// a use; K2 (a) the stone quarry works a deposit only where the record names its ground.
+const K = {
+  mills_2_5: { needs: [['grain']], uses: [['water_power']] },
+  stone_quarry: { deposit: true },
+};
+for (const h of HOUSES) if (K[h.id]) Object.assign(h, K[h.id], { ruled: 'changed by the K-rulings' });

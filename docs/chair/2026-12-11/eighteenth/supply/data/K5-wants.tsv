@@ -1,0 +1,67 @@
+category	consumer keyword	demand	catalogue id	the category's goods	held today	TDN names it	proposed
+military	citizen militia	1	citizen_militia	arms, fine_arms	needs arms	no	a want
+military	palisade or earthworks	1	palisade_or_earthworks	arms, fine_arms	none	no	a want
+military	veteran's lodge	1	veteran_s_lodge	arms, fine_arms	none	no	a want
+military	town watch	2	town_watch	arms, fine_arms	needs arms	no	a want
+military	professional city watch	3	professional_city_watch	arms, fine_arms	needs arms	no	a want
+military	barracks	3	barracks	arms, fine_arms	needs arms	no	a want
+military	free company hall	3	free_company_hall	arms, fine_arms	needs arms	no	a want
+military	warden's lodge	2	warden_s_lodge	arms, fine_arms	none	no	a want
+military	garrison	4	garrison	arms, fine_arms	needs arms	no	a want
+military	garrison	4	multiple_garrisons	arms, fine_arms	needs arms	no	a want
+military	multiple garrisons	5	multiple_garrisons	arms, fine_arms	needs arms	no	a want
+military	mercenary quarter	4	mercenary_quarter	arms, fine_arms	needs arms	no	a want
+military	citadel	3	citadel	arms, fine_arms	needs arms	no	a want
+military	massive walls	2	massive_walls_and_fortifications	arms, fine_arms	none	no	a want
+military	adventurers' charter hall	1	adventurers_charter_hall	arms, fine_arms	uses arms, fine_arms	no	a want
+military	multiple adventurers'	2	multiple_adventurers_guilds	arms, fine_arms	uses arms, fine_arms	no	a want
+religious	parish church	1	access_to_parish_church	incense, candles, cloth, books	none	no	a want
+religious	parish church	1	parish_church	incense, candles, cloth, books	uses incense, candles	no	a want
+religious	parish church	1	parish_churches_2_5	incense, candles, cloth, books	uses incense, candles	no	a want
+religious	parish church	1	parish_churches_10_30	incense, candles, cloth, books	uses incense, candles	no	a want
+religious	parish church	1	parish_churches_50_100	incense, candles, cloth, books	uses incense, candles	no	a want
+religious	parish churches (2-5)	2	parish_churches_2_5	incense, candles, cloth, books	uses incense, candles	no	a want
+religious	parish churches (10-30)	3	parish_churches_10_30	incense, candles, cloth, books	uses incense, candles	no	a want
+religious	parish churches (50-100+)	4	parish_churches_50_100	incense, candles, cloth, books	uses incense, candles	no	a want
+religious	monastery or friary	2	monastery_or_friary	incense, candles, cloth, books	uses incense, candles	no	a want
+religious	major monasteries	3	major_monasteries_5_10	incense, candles, cloth, books	uses incense, candles	no	a want
+religious	great cathedral	4	great_cathedral	incense, candles, cloth, books	uses incense, candles	no	a want
+religious	cathedral (10,000+	3	cathedral_10_000_only	incense, candles, cloth, books	uses incense, candles	no	a want
+religious	small hospital	1	small_hospital	incense, candles, cloth, books	none	no	a want
+religious	major hospital	2	major_hospital	incense, candles, cloth, books	needs cloth	no	a want
+religious	hospital network	3	hospital_network	incense, candles, cloth, books	needs cloth	no	a want
+maritime	docks/port facilities	2	docks_port_facilities	rope, canvas, sawn_timber	needs sawn_timber	no	a want
+maritime	harbour master's office	1	harbour_master_s_office	rope, canvas, sawn_timber	none	no	a want
+maritime	barge and river transport	2	barge_and_river_transport_company	rope, canvas, sawn_timber	none	no	a want
+maritime	shipyard	3	shipyard	rope, canvas, sawn_timber	needs sawn_timber	no	a want
+maritime	river boatyard	2	river_boatyard	rope, canvas, sawn_timber	needs rope, sawn_timber	no	a want
+maritime	river ferry	1	river_ferry	rope, canvas, sawn_timber	none	no	a want
+luxury	luxury goods quarter	3	luxury_goods_quarter	fine_cloth, luxury_goods, dyes, cloth, clothing	needs fine_cloth	no	a want
+luxury	slave market district	1	slave_market_district	fine_cloth, luxury_goods, dyes, cloth, clothing	none	no	a want
+luxury	auction house	1	auction_house	fine_cloth, luxury_goods, dyes, cloth, clothing	none	no	a want
+luxury	opera house	2	opera_house	fine_cloth, luxury_goods, dyes, cloth, clothing	uses fine_cloth, cloth	no	a want
+luxury	theaters	1	theaters	fine_cloth, luxury_goods, dyes, cloth, clothing	uses fine_cloth, cloth	no	a want
+luxury	theaters	1	multiple_theaters	fine_cloth, luxury_goods, dyes, cloth, clothing	uses fine_cloth, cloth	no	a want
+luxury	bardic college	1	bardic_college	fine_cloth, luxury_goods, dyes, cloth, clothing	none	no	a want
+alchemical	alchemist shop	1	alchemist_shop	reagents, paper, rare_materials	none	no	a want
+alchemical	alchemist quarter	3	alchemist_quarter	reagents, paper, rare_materials	none	no	a want
+alchemical	academy of magic	2	academy_of_magic	reagents, paper, rare_materials	needs reagents; uses paper	no	a want
+alchemical	scroll scribe	1	scroll_scribe	reagents, paper, rare_materials	needs reagents, paper	no	a want
+alchemical	great library	2	great_library	reagents, paper, rare_materials	needs paper	paper	a need (TDN), stays
+alchemical	sage's quarter	1	sage_s_quarter	reagents, paper, rare_materials	needs paper	no	a want
+alchemical	printing house	2	printing_house	reagents, paper, rare_materials	needs paper	no	a want
+alchemical	enchanter's shop	1	enchanter_s_shop	reagents, paper, rare_materials	needs reagents	no	a want
+
+# houses of prayer (recipes making worship): 20; left out by the religious demand: 12
+left out	almshouse
+left out	burial_grounds_and_charnel_house
+left out	multiple_monasteries
+left out	burial_ground
+left out	cemetery_network
+left out	druid_circle
+left out	elder_grove_council
+left out	foundling_home
+left out	graveyard
+left out	parish_burial_grounds
+left out	priest_resident
+left out	wayside_shrine

@@ -1,6 +1,6 @@
 # G2b BATCH 2, ECONOMY, AS RULED (SUPPLY 2; the chair's ruling applied at the end of the rows file). Houses 74 (49 written, 25 by reference). Marks: R READ, J JUDGED, L LIKENESS judged. Rows: tools/g2b-batch2-economy-rows.mjs; abbreviations in tools/g2b-batch1-rows.mjs.
 catalogue id	family	wins	need 1	need 2	need 3	uses	makes	does work of	shape	sentence	marks	doubt
-access_to_external_mill			grain				flour	mill			n1: R TDN "Grain"; E-89 point 2 (d) // m: R E-89 point 2 (d); TDN svcs flour milling // d: R E-89 point 2 (d)	the grinding is done at another settlement's mill
+access_to_external_mill			grain				flour	mill			n1: R TDN "Grain"; E-89 point 2 (d) // m: R E-89 point 2 (d); TDN svcs flour milling // d: R E-89 point 2 (d)	changed by the K-rulings; the grinding is done at another settlement's mill
 alchemist_shop			herbs				potions, alchemical_products				n1: R TDN "Medicinal herbs"; HNI herbs // m: R CAT town "Potions and alchemical wares"; TDN svcs potions	
 apothecary			herbs				herbal_remedies, medicines				n1: R MAT herbs; RC.herbs; LINE herbalism // m: R CAT village "herbal medicines, poultices, and common remedies"	
 apothecary_established	shares apothecary		herbs				herbal_remedies, medicines				n1: R HNI herbs // m: R CAT town "common antidotes"	
@@ -35,7 +35,7 @@ alehouse	shares ale_house		ale | beer | malt | grain				hospitality				n1: R TDN
 banking_district	shares banking_houses		precious_metals				finance				n1: R TDN "Precious metals" // m: R CAT metropolis "international banking, letters of credit"	
 money_changers	shares banking_houses		precious_metals				finance				n1: R TDN "Precious metals" // m: R TDN svcs currency exchange	
 barge_and_river_transport_company						river_craft	transport			a fleet on the river: its work depends on no supply	n1: R CAT town "Operates a fleet of river barges" // m: R CAT town "Carries bulk cargo, passengers"	changed by the ruling; the gates give it fish: not taken (law 12)
-beekeeper							honey, beeswax			its own hives forage the land: it takes no supply	m: R CAT village "hives for honey and beeswax"	or wins the foraging grounds; hives stand anywhere
+beekeeper		foraging_areas | ancient_grove | marshlands								its own hives forage the land: it takes no supply	m: R CAT village "hives for honey and beeswax"	changed by the K-rulings; or wins the foraging grounds; hives stand anywhere
 carriers_guild			trade_access	draft_horses | pack_animals	animal_feed | grain		transport				n1: J carriers work the open road // n2: R CAT town "carters, teamsters, and pack-animal drivers" // n3: J beasts eat fodder // m: R CAT town "move goods overland for hire"	
 carriers_hiring_hall	shares carriers_guild		trade_access	draft_horses | pack_animals	animal_feed | grain		transport				n1: R CAT village "hired for the road" // n2: R CAT village "pack-animal drivers" // n3: J beasts eat fodder // m: R CAT village	
 chroniclers_exchange			trade_access			paper	information				n1: R CAT city "paid correspondents on several roads" // n2: J an archive takes paper // m: R CAT city "A guild house for news"	changed by the ruling
@@ -56,14 +56,14 @@ taverns_5_20	shares inns_and_taverns_district		ale | beer | wine | grain	grain |
 travelers_inn	shares inns_and_taverns_district		ale | beer | wine | grain	grain | bread | meat			hospitality				n1: J drink // n2: R CAT village "a common meal" // m: R CAT village "Rooms, stabling"	stabling's fodder not written
 wayside_inn	shares inns_and_taverns_district		ale | beer | wine | grain	grain | bread | meat			hospitality				n1: J drink // n2: R CAT hamlet "a common meal" // m: R LINE tavern_social	
 listening_post			trade_access				information				n1: R CAT town "pays for road news" // m: R CAT town "keeps the register"	
-mine		iron_deposits | coal_deposits | stone_quarry									w: R CAT village "to extract iron ore, coal, or stone"; MAT ironOre // m: R CAT village	changed by the ruling; it makes the goods of the ground it wins: the account takes them from that ground's gives
+mine		iron_deposits | coal_deposits | stone_quarry									w: R CAT village "to extract iron ore, coal, or stone"; MAT ironOre // m: R CAT village	changed by the K-rulings; it makes the goods of the ground it wins: the account takes them from that ground's gives
 mine_open_cast	shares mine	iron_deposits | coal_deposits | stone_quarry									w: R CAT hamlet "to extract iron ore, coal, or stone" // m: R CAT hamlet	as the mine
 mint			precious_metals | coin_blanks				finance				n1: R CAT town "Converts refined precious metal" // m: R CAT town "into standardised coinage" (Coin minting a name of finance)	changed by the ruling
 mint_official	shares mint		precious_metals | coin_blanks				finance				n1: R CAT city "precious metal" // m: R CAT city "coin production"	
 pack_animal_trader			pack_animals | draft_horses | camels	animal_feed | grain			transport				n1: R CAT hamlet "mules, donkeys, and draft horses" // n2: J beasts eat fodder // m: R CAT hamlet "Rents animals to travellers" (Pack animal hire a name of transport)	
 pawnbroker							finance			lends against pledges: it takes no carried supply	m: R CAT hamlet "Lending against pledged goods"	
 peat_cutter		marshlands | coal_deposits									w: R CAT hamlet "from nearby marshland"; LINE fuel (ground Coal or peat deposits) // m: R CAT hamlet "Cuts and dries peat blocks"	changed by the ruling
-salt_works		salt_flats | desert_salt									w: R RC.desertSalt; LINE food_security.salt (ground Salt flats) // m: R CAT hamlet "into the raw salt"	changed by the ruling; RUNS says it runs on bought salt: circular, not taken
+salt_works		salt_flats | desert_salt									w: R RC.desertSalt; LINE food_security.salt (ground Salt flats) // m: R CAT hamlet "into the raw salt"	changed by the K-rulings; RUNS says it runs on bought salt: circular, not taken
 shepherd		grazing_land | alpine_pasture									w: R LINE livestock (ground Grazing land), alpine_wool (ground Alpine Pastures) // m: R CAT hamlet "sheep flocks for wool and meat"; MAT wool	changed by the ruling
 shepherd_collective	shares shepherd	grazing_land | alpine_pasture									w: R CAT thorp "Communal flock management" // m: R CAT thorp	
 shipyard			ship_timber | timber | sawn_timber	bar_iron | nails			ships, coastal_craft, building				n1: R TDN "Timber + iron"; HTI timber // n2: R TDN "Timber + iron"; CAT town "iron fittings" // m: R CAT town "Constructs and repairs ocean-going merchant vessels"	caulking (tar, oakum) not written: the table holds no good for it; the chair may rule one in

@@ -289,6 +289,45 @@ at the seating tip `ee6694b4a0`, 11 hits, all in `src/data/supplyGoods.js`; at `
 | Plants (`tools/g2b-w-plants.py`), each file restored with sha256 equal, the planted file removed | RED: the declaration struck (the seven return); a size word in the declared pool ("Tallow for every quarter of the city"); one more thing-naming name in the goods (the instruments' count arm); a ruling sentence naming a thing in the recipes ("a prison"). NOT RED, A FINDING FOR THE CHAIR: one of the seven ("Quality weapons and armour") planted in another file (`src/lib/zzPlant.js`) passes: the walker folds a text over every file that holds it and the best status wins, so once the declared pool reads it as the record's fact, every copy does (the same fold that made the five rows stale). Guarantee (iii) of the ruling of 08:13 does not hold under the walker's own law; the walker's code was not touched |
 | The ten base reds, by name | 26, each equal; both walkers are now green, so the reds beyond the ten are the release line's two alone (the golden master, worldFactRederive) |
 
+## THE K-RULINGS (the chair's message of 09:03 UTC on 2026-12-12), HELD; "K-TABLES 1" BUILT (this commit; its sha in the message to the chair)
+
+K1: `mills_2_5`'s water power leaves `needs` and becomes a use (TDN: any of grain fields, floodplain or mill sites meets
+its need). K2 (a): `deposit: true` on `mine`, `mine_open_cast`, `stone_quarry`, `salt_works` and no other: each FAMILY'S
+catalogue sentence says it (the Mine family at its town tier, "worked whenever ore can be had", which also holds the open
+cast mine, whose own hamlet row does not say it; the quarry, "worked whenever good stone can be had"; the salt works, "at
+work whenever brine can be had"). K2 (b): every other winner works land the record does not name, for the town's own
+use, from its HOME GROUND, the first of its `wins` (the rows below, sent for the ruling; no order changed). K2 (c): the
+beekeeper wins the foraging grounds, ancient grove, marshlands; needs and makes nothing (its sentence stays in its
+comment). K3: `ownUse: true` on `access_to_external_mill` alone. K5: wants, PROPOSED (below), not built.
+
+| Step | Result |
+|---|---|
+| The table | `src/data/supplyRecipes.js`: the six recipes (the open cast mine shares the mine's); `deposit` and `ownUse` in the typedef and the header; each changed recipe's pointer gains its K ruling. The rows files carry a K block each; the emitter writes `deposit` and `ownUse` |
+| The test | the shape of a recipe admits `deposit` and `ownUse`, each true or absent, `deposit` only beside `wins`; one arm pins K1, the four deposits, the beekeeper's winning and the one `ownUse` |
+| Red at the base (the tip's test against the table of `adb91ec526`) | 1 arm red (the K arm) |
+| Green | 626 of 626 (both join tests); eslint 0 |
+| Plants (`tools/g2b-k1-plants.py`), the file restored with sha256 equal | 5 red: the mills' water power back among the needs; `deposit` on a house that wins nothing; `ownUse` false; the beekeeper listing its ground's honey as made; a fifth deposit |
+| Both walkers, the doors, the ten base reds, by name | both walkers and both join tests green; the ten base reds 26, each equal (953 tests in the one run); `presumption-classes-door.mjs --check` exit 0 (fresh 0, stale 0, ceiling 1767); `presumed-things-door.mjs --check` exit 0 (fresh 0, stale 0) |
+
+K2 (b), THE HOME GROUNDS (for the chair's ruling; each the first of its `wins`, what that ground gives here):
+beekeeper: foraging areas (herbs, honey, beeswax), READ (the forage line, "Foraging areas", names it); common grazing
+land: grazing land (livestock, wool, dairy, raw hides, pasture), READ (TDN resources, first); farmland: grain fields
+(grain, flax, hops, farmland), JUDGED (open fields; the floodplain line names it on the floodplain); fisher's landing
+and fishing community: fishing grounds (fish), READ (the fishing line, first; the river fishery gives the same fish);
+hunter's lodge: hunting grounds (game meat, furs, raw hides, trophies, feathers), READ (the hunting line); peat cutter:
+marshlands (reeds, peat, waterfowl, herbs, honey), READ (CAT "from nearby marshland"); shepherd and shepherd collective:
+grazing land, READ (the livestock line, ground Grazing land); subsistence farming: grain fields, READ (TDN resources,
+first); wildfowler: marshlands (reeds, peat, waterfowl, herbs, honey), JUDGED (waterfowl); woodcutter's camp: managed
+woodland (timber, firewood, yew, ash), JUDGED (CAT "at the forest edge"). A DOUBT: a winner makes every carried good its
+home ground gives, so the peat cutter also makes the marsh's reeds, waterfowl and honey, and the wildfowler its peat.
+
+K5, THE LIST (`data/K5-wants.tsv`, made by `tools/g2b-k5-wants.mjs`): 66 consumer rows of the five categories by the
+engine's matcher (`finishedGoodsDemand.js :: hasInst`); TDN names the demand's good for one house alone (the great
+library's paper: a need, stays). THE HOUSES OF PRAYER: 20 recipes make worship; the religious demand reaches 10 ids
+(the parish family, the monastery and friary and the major monasteries, the two cathedrals, three hospitals) and LEAVES
+OUT 12: almshouse, the five burial grounds, druid circle, elder grove council, foundling home, priest resident, wayside
+shrine, and `multiple_monasteries` itself (its name holds neither keyword, though two ids sharing its recipe are reached).
+
 ## FOR THE ENGINE STEP (the chair's hand-on lines)
 
 1. THE SLAVE MARKET NEEDS A CARRIED GOOD (enslaved people), so at the engine step it would stand on an import list: the

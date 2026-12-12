@@ -152,3 +152,12 @@ const R = {
 for (const h of HOUSES) if (R[h.id]) Object.assign(h, R[h.id], { ruled: 'changed by the ruling' });
 // The ground precious metal veins gives precious ore AND precious metals (READ: RD.t "Precious metals").
 export const GROUNDS_CHANGED = { precious_metals: ['precious_ore', 'precious_metals'] };
+
+// ── THE CHAIR'S K-RULINGS (its message of 09:03 UTC on 2026-12-12): K2 (a) the deposits; K2 (c) the beekeeper wins the
+// foraging grounds, its home ground first; K3 the external mill's flour is taken here and never sold.
+const K = {
+  mine: { deposit: true }, salt_works: { deposit: true },
+  beekeeper: { wins: ['foraging_areas', 'ancient_grove', 'marshlands'], needs: [], makes: [] },
+  access_to_external_mill: { ownUse: true },
+};
+for (const h of HOUSES) if (K[h.id]) Object.assign(h, K[h.id], { ruled: 'changed by the K-rulings' });

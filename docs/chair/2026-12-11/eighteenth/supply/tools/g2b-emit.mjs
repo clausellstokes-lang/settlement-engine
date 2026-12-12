@@ -26,9 +26,11 @@ for (const id of [...written].sort()) {
   const h = byId.get(id);
   const parts = [];
   if (h.wins?.length) parts.push(`wins: ${arr(h.wins)}`);
+  if (h.deposit) parts.push('deposit: true');
   if (h.uses?.length) parts.push(`uses: [${h.uses.map(arr).join(', ')}]`);
   parts.push(`needs: [${(h.needs || []).map(arr).join(', ')}]`, `makes: ${arr(h.makes || [])}`, `doesWorkOf: ${arr(h.dw || [])}`);
   if (h.trade) parts.push('tradeHouse: true');
+  if (h.ownUse) parts.push('ownUse: true');
   parts.push(`facts: 'ruled'`, `ruling: ${q(h.sentence ? `${entry}: ${h.sentence}` : entry)}`);
   consts.push(`const ${C(id)} = recipe({ ${parts.join(', ')} });`);
 }
