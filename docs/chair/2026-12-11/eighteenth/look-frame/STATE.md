@@ -409,7 +409,8 @@ narration when the frame's switch comes (E-81 point 4 (ii)). The edit mode's ver
 mount decides which it hands. Everything LOOK FRAME 6's "FOR THE JOINER" names stands.
 
 ## CLOSE (written 09:08 UTC 2026-12-12 on the chair's message of 09:07 UTC; held by the chair at 09:20 UTC for unit V; written again
-at 09:47 UTC with unit V; V accepted at 10:00 UTC; written again at 10:21 UTC with unit V2)
+at 09:47 UTC with unit V; V accepted at 10:00 UTC; written again at 10:20 UTC with unit V2;
+that label first written "10:21" without reading the clock, which read 10:19:54 UTC: a fault of this seat, corrected next commit)
 SIGNED BY THE CHAIR (the eighteenth chair, E-100; its signing on the owner's deferral, E-49 point 1 (c)): THE BRAND-DERIVATIVES
 RECORD'S ONE MOVED LINE, the register's digest e64ef7f9925536663f321e2c0036d05b64f6eedd748ffe59497692d7419ed307 to
 bb2138ff8755cfe7b87e10e0d67a824ad62098201c4825e40575784a61055f0b, on 782670dd2a. The chair decoded run 48954467600's record itself
