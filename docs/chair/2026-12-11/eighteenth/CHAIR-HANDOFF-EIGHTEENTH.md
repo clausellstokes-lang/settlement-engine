@@ -5270,3 +5270,77 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 8. NOT DONE, and owed: SUPPLY 1's start file; LOOK HOUSES 8's; LOOK FRAME 7's; the owner's pictures of his bar as
     the live part draws it (from the minting at `e213540c67`); the security reader's brief (by message); the private
     notes' next part.
+- **E-86 LOOK LEDGER 6 SEATED FOR THE OWNER'S WORD; LOOK PEOPLE 1 CLOSES AT ITS LINE, ITS READING RULED; SUPPLY 1 AND
+  LOOK HOUSES 8 BRIEFED (written 04:42 UTC on 2026-12-12).**
+  - 1. PUSH 83 LANDED: EXIT 0, the remote equal to the head, `071d8cc5df8f89b39e7e859b47df368a0b9ce4c6`, at 04:35 UTC
+    (E-84, E-85 and LOOK LEDGER 6's start file as written again).
+  - 2. LOOK LEDGER 6 IS SEATED: 04:37 UTC, `session_01FE9mEv55uGwBZXY7URU9T9`, by pointer, on the look's own lane at
+    `4627b7bdfc641bb1126ac239e176b6792c07a6be` (by name at 04:37 UTC; LOOK LEDGER 5 read idle with nothing unpushed at
+    04:33 UTC), on the start file of 04:32 UTC. FIVE THINGS NEWER THAN ITS FILE went in its seating message:
+    - (a) the owner waits on this word: W0's table goes to the chair the minute it stands, and its part on the
+      players' face in a message of its own and into no file;
+    - (b) THE CENSUS'S TOOL IS NOT ON THE LOOK'S LANE: it stands on the measure's branch and imports the engine by a
+      path relative to where it stands, so the seat runs it from an untracked copy at that same path and never commits
+      it. So W1's arm "over the census its classes equal W0's counts" is HELD ON THE TOWNS THE LANE'S OWN GUARDS BIRTH
+      (the look's corpus and its two sample towns); the 720 are a measure taken once, in STATE, and in no gate;
+    - (c) no other seat edits the files unit W names; one found changed on another look branch is said to the chair,
+      for the joiner;
+    - (d) its line, 250,000 by its own estimate (its predecessor closed at that figure where the harness counted
+      380,622); unit W first and whole;
+    - (e) every time from the clock, read when it is written: two seats this night headed a message with a time they
+      had not read.
+  - 3. LOOK PEOPLE 1 CLOSES AT ITS LINE, forty minutes after its seating (its message reached the server at 04:28 UTC;
+    the seat headed it with a later time it had not read). The branch `lane/dossier-look-people-2026-12-12` is pushed:
+    by name at 04:41 UTC `636fa5b0e5e61cb7924812e4e1bcef161b64f9aa` (its STATE at the close, with a resume plan). The
+    seat was still running at 04:41 UTC, on the chair's message of this point; ITS CLOSE IS NOT YET CONFIRMED.
+    - (a) BUILT: the helper picked; THE VOICE PART'S ONE PROP (`f5d41960b7`, E-83 point 9 (b)): the default prints as
+      the base does, to the byte, and a person's card passes the prop on every card, by construction (a person's card
+      has one tier of speakers, the person); two plants red. It is the one live file the people's branch edits.
+      PEOPLE'S GUARD, ALONE AND RED (`061f28ed57`), named so: red because the twin does not yet exist; its live half
+      ran whole through a scratch stand-in that was never committed.
+    - (b) ITS READING, RULED AS IT READ IT: in the power tail an office that leads the line stays first, because the
+      page shows what that place follows; only the equal ranks after it stand A to Z by the power's printed name,
+      through the helper.
+    - (c) ITS MEASURE FOR E-83 POINT 9 (c) CAME BY MESSAGE ALONE and goes into no file. The public guarantee stands as
+      ruled: a card reads the record its page is handed and nothing else. The measure is owed to a security reader, by
+      message.
+    - (d) ACCEPTED BY THE CHAIR at 04:38 UTC, at priority now: units 1 and 2 and the prop; the close at its line; its
+      resume plan to say what a successor reads before it writes the twin, by file and line, and what it need not; the
+      fault of the unread time named in its STATE.
+    - (e) ITS SUCCESSOR, LOOK PEOPLE 2: the twin green on the guard that stands red, then the people's frozen towns
+      and the pages for both faces. ITS START FILE IS OWED.
+  - 4. TWO START FILES ARE WRITTEN.
+    - (a) `prompts/START-SUPPLY-1.txt`, its first paragraph ending "written 04:42 UTC on 2026-12-12". THE FIRST
+      SITTING OF THE SUPPLY PROGRAM, on a new branch `lane/supply-chains-2026-12-12` cut from the measure's close. G0,
+      a measure and a proposal, nothing built (the base's reds; the counts again; THE UNIVERSE OF HOUSES, which is
+      every house the catalogue can put in a town; what the gates notice of a new table nothing reads; where the two
+      tables live and the shape of an entry). G1, THE GOODS: a new closed table, one entry a good, with a key, ONE
+      printed name, a kind of five (raw, worked, finished, service, condition) and every name of today's tables that
+      means it; every such name resolves, to one good or to a written list where the name says several at once;
+      curated, never a likeness of strings; twins one entry, two goods never one; TRADE CAN BE A SOURCE OF A RAW, A
+      WORKED OR A FINISHED GOOD AND NEVER OF A SERVICE OR A CONDITION; the proposed printed names come to the chair as
+      one list. G2, THE RECIPES, one entry a house, by ten requirements (all of its needs, three at most; a need met
+      by any one of its goods in the order the house wants them; what it makes; whose work it can do; what a ground
+      gives, with the stand-in grounds of today's tables; A NEED'S SOURCES AND EVERY HANDOFF DERIVED, NEVER WRITTEN;
+      no quantities; no entry silent; each entry says whether its facts are the tables' or ruled): first the tables'
+      own, with FIVE CASES OF THE OWNER'S answerable from the two tables alone, each a hand-built arm (hides to boots;
+      his case of the missing tanner, where raw hides must be sold and leather brought in; grain to bread; a house
+      with two needs; a need that cannot be carried); then the rest PROPOSED IN ONE TABLE AND RULED BY THE CHAIR row
+      by row, by coherence and plausibility, before any is built. G3, if its line allows it whole: the measure's open
+      part, the recipes and the one rule applied to each town beside today's counts, in no gate, for the ruling of the
+      engine's units. NOTHING A TOWN PRINTS OR STORES MOVES: the two tables are read by nothing under `src` but each
+      other; no table of today is edited.
+    - (b) `prompts/START-LOOK-HOUSES-8.txt`, its first paragraph ending "written 04:42 UTC on 2026-12-12". By pointer
+      to the houses' RESUME PLAN and to E-80 point 7 (c), WITH ONE CHANGE OF ORDER BY THE CHAIR: THE FIRST MINTING
+      COMES FIRST, pushed alone (the owner waits on its pictures, and the samples' drift guard stands red until it);
+      then H2 on Power as ruled row by row, the roster by the value each row prints on the face that is looking; then
+      Power's four pages, minted with the kit as it stands if the record names no commit of K5 or K6 by then. Owed
+      after it, named and not built: the houses' branch picks the one function of the word when the record names it.
+      Its line: 300,000 by its own estimate.
+  - 5. THE COUNT IS THREE while LOOK PEOPLE 1 closes: SERVER-VEIL 18, LOOK LEDGER 6, LOOK PEOPLE 1. SUPPLY 1 IS SEATED
+    ON THIS ENTRY'S PUSH, which makes four; LOOK HOUSES 8 the minute LOOK PEOPLE 1 is read idle with nothing unpushed.
+    THEN WAITING, in the one queue of E-85 point 6: LOOK FRAME 7 and LOOK PEOPLE 2 (their start files owed), Create's
+    successor, T-68's table.
+  - 6. NOT DONE, and owed: LOOK FRAME 7's and LOOK PEOPLE 2's start files; the owner's pictures of his bar as the live
+    part draws it (from the minting at `e213540c67`); the security reader's brief (by message); the private notes'
+    next part.

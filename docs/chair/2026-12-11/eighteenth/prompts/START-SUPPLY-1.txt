@@ -1,0 +1,177 @@
+SUPPLY 1: the start file (a builder of the eighteenth chair, on a NEW branch of its own; THE FIRST SITTING OF THE
+SUPPLY PROGRAM: a closed table of goods, one entry a good, and a recipe for each house, measured first; nothing a town
+prints and nothing a town stores moves; written 04:42 UTC on 2026-12-12)
+
+You are SUPPLY 1, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You work on a NEW branch, `lane/supply-chains-2026-12-12`, cut from the close of the
+supply measure as your seating message says; you are its one writer and push only it. Read
+`docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you.
+
+WHY THIS SEAT. The owner opened the dossier's Economic Flows as supply chains (his five messages of 2026-12-12, word
+for word in E-80 point 2 on the record): a reader must see quickly the chain from a raw material of the land, or a
+good brought in, through each house, to goods and services used in the town or sold abroad, with every house's
+supplies and every handoff, with stand-ins and shared sources and their effect on a line's state, and "with no lawful
+gaps". A measure (FLOWS MEASURE 1) then read what the engine holds: the handoffs between houses are held nowhere; the
+goods have no identity that can join what one house makes to what another needs; a whole recipe can be written from
+today's tables for 66 of 165 houses; and the six laws of no gaps are broken in thousands of places. THE CHAIR RULED
+THE ORDER OF THE BUILD (E-83 point 6): the identity of goods; the recipes; a view that derives a line's run, its ends
+and its reach from them over today's towns; the laws counted again; then the engine; then the page. YOU BUILD THE
+FIRST TWO, AND NOTHING THAT A TOWN PRINTS OR STORES MOVES IN YOUR SITTING.
+
+WHAT YOU READ FIRST. (1) On your branch, `docs/chair/2026-12-11/eighteenth/flows-measure/REPORT.md` WHOLE (308 lines):
+it is the ground you stand on; its figures are its seat's, by the tools beside it, each of which names its one command
+in its head. (2) On the chair's record, in `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-80 points
+2 and 4 (the owner's words; what the chair told him), and NOT its point 3, which the measure corrected (E-82 points 4
+and 7): read the report in its place; E-83 points 5 and 6 (the page's form; the program's rulings, which this file
+words in full and which govern where the two differ); E-85 points 2 and 3 (a need that cannot be carried is not trade;
+the page as composed for the owner); E-49 point 1 (c) (how the chair signs a figure); and every entry newer than this
+file that names supply, goods, recipes or your seat. (3) Nothing else of the record is needed.
+
+THE THREE MARKS of the measure bind you too: every figure and every row you send is READ (in the code, with the file
+and the function), MEASURED (by a tool of yours, named, on the corpus you name) or JUDGED (your judgement where the
+tables are silent, with a phrase of reason). The chair judges a town by coherence and plausibility and never by story:
+a JUDGED row is a claim about how such a house works in such a world, and the chair rules it.
+
+WHAT DOES NOT MOVE, each held by an arm or by a gate you name, each said in STATE with its proof. (i) No stored town,
+no golden of a generated town, no frozen town, no saved fixture, no census, no ceiling and no pin is taken again; one
+that would move is a STOP. (ii) No printed word changes on any surface: your two tables are read, in this sitting, by
+nothing under `src` but each other, and by their own tests and tools; an arm holds that. (iii) No table of today is
+edited, not even to join two names of one good: the identity maps the tables' names as they stand.
+`src/domain/region/goodsCatalog.js` is not edited and is not the identity (it sorts goods into 27 classes for regional
+trade). (iv) Nothing of the engine is edited (`src/generators/`, the economic state, the steps that draw up the trade
+lists), nothing of a live tab, nothing of the look's kit or its twins, nothing under `supabase/`. (v) Every source
+commit is red first: the arm shown red at its base, then green, with a plant for each guarantee, each planted file
+restored and its sha256 equal.
+
+UNIT G0, MEASURE AND PROPOSE, nothing built; ONE message to the chair with one table, and the same into STATE.
+(1) THE BASE. `npm ci`; the base's reds by name, through `sh scripts/gate-tail.sh`, so that "no more" can be held at
+   each push; the measure's corpus born once by its tool (about a minute and a half), kept in scratch.
+(2) THE COUNTS AGAIN, by the measure's own tools on your base: the 522 names, the 165 houses, the recipes whole, in
+   part and not at all. Where a figure differs from the report, say so first.
+(3) THE UNIVERSE OF HOUSES. The lines name 165. Say how many houses the catalogue holds that no line names, whether
+   any table says that such a house takes or makes anything, and by what key a house is known (the catalogue's id; the
+   nine the measure could match only by the first letters of a name). THE RECIPES' UNIVERSE IS EVERY HOUSE THE
+   CATALOGUE CAN PUT IN A TOWN: say the count.
+(4) WHAT THE GATES NOTICE. Which gate, walker, ceiling or manifest notices a new module under `src` that nothing
+   imports, a new table of data, or a new test file, and how the look's proving twins, which nothing mounts, answer
+   each. A gate that would red on your tables as ruled is a STOP here, before anything is built.
+(5) YOUR PROPOSAL, against the requirements below: where the two tables live and under what names, by the conventions
+   of `src/data/goods/` and `src/domain/goods.schema.js`; the shape of one entry of each, with three examples written
+   out (a tanner, a garrison, a mill); how a name is compared; what the tests walk. The chair answers at once; build
+   nothing until it has.
+
+UNIT G1, THE GOODS, on the chair's answer to G0. A NEW CLOSED TABLE, ONE ENTRY A GOOD.
+WHAT AN ENTRY HOLDS: a key that never changes; ONE printed name; its KIND; and every name of today's supply tables
+that means it.
+THE KINDS, a closed list of five, said of what the good is and not of what one town does with it: RAW (as a ground
+gives it: grain, raw hides, ore, timber); WORKED (made to be made into something else: flour, leather, bar iron,
+planks); FINISHED (made to be used: bread, boots, tools, ale); SERVICE (given where it is made and never carried:
+healing, a garrison's defence, lodging); CONDITION (a thing of the place that cannot be carried: a ley line, access to
+trade, fresh water, water power, a harbour). The kind sorts a ledger and decides one thing in law: TRADE CAN BE A
+SOURCE OF A RAW, A WORKED OR A FINISHED GOOD, AND NEVER OF A SERVICE OR A CONDITION. No law reads worked against
+finished: a town may sell a worked good and a house may take a finished one.
+THE GUARANTEES, an arm and a plant for each:
+(a) EVERY NAME THAT TODAY'S SUPPLY TABLES HOLD RESOLVES BY THIS TABLE, and the test finds the names by walking the
+   tables themselves, as the measure's tool walked them, so that a name added to any of them tomorrow without an entry
+   here fails. Say in STATE which tables the walk covers, each with its count of names.
+(b) A NAME RESOLVES TO EXACTLY ONE GOOD, or, where a table's name says several goods at once ("Iron + fuel"; "Capital
+   + trade access"), to that list of goods, written out in this table. A name that resolves to nothing fails; a name
+   that stands under two entries fails.
+(c) CURATED, NEVER A LIKENESS OF STRINGS. A name is compared letter for letter, case and outer spaces aside. Nothing
+   splits a name on a sign, strikes a plural, or matches a part of a word. Where today's lists add a mark to a good's
+   name in a trailing bracket, say which marks exist and where; the caller strikes the mark, and the table never
+   guesses.
+(d) TWO NAMES OF ONE GOOD ARE ONE ENTRY (the measure's twins: milled timber and milled lumber; sea salt and salt for
+   preservation; toll income and toll revenue; flour and meal, milled flour and flour; raw hides and animal hides).
+   TWO GOODS ARE NEVER ONE ENTRY: raw hides are not leather, and leather is not the boots made of it. Where one table
+   name is used for two goods (the measure: a tanner's leather goes by "Tanned leather" and by "Leather goods" at
+   once), the name resolves once, by what it means where it stands most often, and the case goes into STATE as a fault
+   of today's table, for the recipes to answer by naming the right good.
+(e) A NAME THAT SAYS A CLASS OF GOODS ("Luxury materials", "Replacement arms and basic equipment") is one entry, of
+   the kind its members share; you invent no members.
+(f) THE 25 RAW INPUTS THAT MEET NO MAKER TODAY each have an entry; whether a ground or a house gives them is the
+   recipes' matter.
+(g) THE PRINTED NAME is the plainest of the entry's table names that says the good alone: no "and", no bracket, no
+   purpose ("Salt", not "Salt for preservation"), a capital on the first word only. Where no table name is plain,
+   propose one. SEND THE CHAIR THE PROPOSED NAMES AS ONE LIST, old beside new, because a printed word is the chair's
+   to rule. Nothing prints them in this sitting.
+(h) THE TABLE IS READ BY NOTHING BUT ITS TEST, THE RECIPES AND YOUR TOOLS (WHAT DOES NOT MOVE, (ii)).
+ONE COMMIT, the table and its test and nothing else, so that another branch can take it by picking that one commit.
+ITS SHA TO THE CHAIR AT ONCE, with: the count of goods by kind; the names resolved, of how many; the names that say
+several goods; the class names; the faults of (d); your list of (g).
+
+UNIT G2, THE RECIPES, ONE ENTRY A HOUSE. THE REQUIREMENTS, which your proposal of G0 (5) must meet and the chair's
+answer fixes:
+R1. A HOUSE NEEDS ALL OF ITS NEEDS, THREE AT MOST. Where a house truly wants more, say which three decide whether it
+   works, and name the rest in STATE for the chair.
+R2. A NEED IS MET BY ANY ONE OF ITS GOODS, written in the order the house wants them: a forge's fuel by charcoal or by
+   coal; a garrison's provisions by bread or by meat. The first is what it wants; a later one is a stand-in, and the
+   page will say so.
+R3. A HOUSE MAKES ONE OR MORE GOODS OR SERVICES.
+R4. A HOUSE MAY BE ABLE TO DO ANOTHER'S WORK (the lines' lists of houses read as any one; the finishing trades of
+   `houseInputAtHand.js`). The recipe names whose work it can do; it never copies that house's recipe.
+R5. A GROUND GIVES GOODS, and where today's tables let one ground stand in for another (the lines' substitute
+   grounds), the table of what a ground gives says which ground is wanted and which stands in. Carried from today's
+   tables, never invented.
+R6. A NEED'S SOURCES ARE NEVER WRITTEN. They are derived by the goods: the grounds that give one of its goods, the
+   houses that make one, and trade where the good can be carried. So A HANDOFF BETWEEN TWO HOUSES IS DERIVED, where
+   one makes what the other needs, and is never written and never guessed from names.
+R7. NO QUANTITIES.
+R8. A HOUSE WHOSE WORK TAKES NO SUPPLY SAYS SO IN A CLOSED FIELD (a courthouse); so does a house that makes nothing
+   that is carried and gives a service. No entry is silent: every house of the universe has one entry, and a test
+   holds it.
+R9. EVERY GOOD A RECIPE NAMES IS AN ENTRY OF G1's TABLE, by its key.
+R10. EACH ENTRY SAYS WHERE ITS FACTS COME FROM, in a closed field: `tables` (every fact stands in a table of today,
+   each named in the test's own table of proofs) or `ruled` (ruled by the chair, with the record's entry).
+G2a, THE TABLES' OWN: the 66 whole recipes of the measure (`data/recipes-whole.json`), each checked against R1 to R9
+and against the goods, with what the tables give of the others in part. ONE COMMIT, red first, the recipes' table and
+its test. THE ARMS: R1 to R10 as they apply; EVERY HOUSE OF THE UNIVERSE HAS AN ENTRY OR STANDS ON A LIST OF THE OWED
+THAT MAY ONLY SHRINK; and THE OWNER'S CASES ARE ANSWERABLE FROM THE TWO TABLES ALONE, each a hand-built arm: (i) hides
+to boots: a ground gives raw hides, a tanner takes them and makes leather, a cobbler takes leather and makes boots,
+each handoff derived; (ii) HIS CASE OF 02:58 UTC: with the tanner taken out, raw hides have no taker here and leather
+has no maker here, so the one must be sold and the other brought in, and the tables say both; (iii) grain to bread
+through a mill; (iv) a house with two needs of different goods, one of which either of two houses here can meet (the
+garrison's provisions) and one that only trade can (its iron and fuel); (v) a need that cannot be carried (the
+wizard's tower and its ley line): the tables say that trade is not a source.
+G2b, THE REST, PROPOSED AND THEN RULED. For every house without a whole recipe from the tables (the measure counted 99
+of the 165; the universe may add more): ONE TABLE, into STATE whole and as a file beside it, a row a house: what it
+needs, what it makes, whose work it can do; for each fact its mark (READ with the table, or JUDGED with a phrase of
+reason of twelve words at most); and a last column, your doubt, empty where you have none. THE MESSAGE TO THE CHAIR
+carries the counts and the rows you doubt, twenty at most; the chair reads the whole table on your branch and rules it
+row by row, by coherence and plausibility. BUILD NONE OF THEM BEFORE THE RULING; build on with what waits on none.
+THEN ONE COMMIT, red first, that adds them as `ruled`, the owed list empty.
+
+UNIT G3, IF YOUR LINE ALLOWS IT WHOLE, AND OTHERWISE YOUR SUCCESSOR'S: THE MEASURE'S OPEN PART B7, NOW THAT AN
+IDENTITY EXISTS. A tool outside `src`, beside the measure's, that applies the recipes and the one rule ("trouble
+passes down a need only where that need has no other sound source") to each town of the corpus as the engine births it
+today, and sets beside today's count: the lines and the houses that would be in trouble, by cause; the goods that
+would be brought in and sold; and the six laws counted by the goods' identity in place of names. NOTHING OF IT IS A
+GATE. Its table goes to the chair: it is what the engine's units will be ruled on.
+
+NOT YOURS: the view that derives a line's run (the next sitting); any change of the engine, of a trade list or of a
+line's state; the word a line's state prints (LOOK LEDGER 6, on the look's own lane, builds one function for it, which
+will come to read what cannot be carried from your table); the tab, the print, the players' page, the search; the
+code's second table of feeders and its twenty disagreements with the lines (named for the next sitting); a pull
+request, ever.
+
+STATE is `docs/chair/2026-12-11/eighteenth/supply/STATE.md` on your branch, current at every push, its first line `git
+rev-parse HEAD` at seating: G0's table whole; each commit with its arm red at its base and green at its tip, its
+plants and its gates by name; the base's reds held at "no more"; the look's signing tool's verdict
+(`docs/chair/2026-12-04/fifteenth/dossier-look/signing-red-set.mjs`: EQUAL, 202 and 202) before your first commit and
+at your close, as the proof that nothing of the look moved; the faults of today's tables you met, by table; FOR THE
+CHAIR'S RULING (the names of G1 (g); the table of G2b); FOR THE FAMILIES (G1's sha and G2's, each with the one command
+that picks it); and at the close a RESUME PLAN a successor can start from alone. Every time you write comes from `date
+-u`, with its date, read at the moment you write it. CLOSE: `SUPPLY 1 BUILT <sha>` (saying which units) or `SUPPLY 1
+STOP <where>`.
+
+YOUR CONTEXT LINE: 250,000 by your own estimate; on this record a seat's own estimate has run from about half to nine
+tenths of the harness's count, and the line allows for the worst of that. End each message to the chair with one line,
+`context, by my estimate: <figure>`. A long run's output goes to a file and you read its tail; a file is read whole
+once. A unit is not started that cannot be pushed whole. YOUR MESSAGES, each at most 300 words and one table: G0's;
+G1's sha with its counts and its list of names; G2a's sha; G2b's counts and doubts; G2b's sha; G3's table; a STOP at
+once; the close. Say in one line in your first message that you hold your seating message, and in the next message
+after any message of the chair's that you hold it. Before each new unit and before your close, fetch the chair's
+record and read the chair's entries newer than your seating that name supply, goods, recipes or your seat (COMMON
+point 12).
