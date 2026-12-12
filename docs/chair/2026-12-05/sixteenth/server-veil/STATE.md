@@ -1497,6 +1497,10 @@ THE TOOL'S OWN REPORT LINES (at 8d174b51b and at 2685ac3f0 alike, executed; the 
 Besides these the tool prints four "STALE ROW" notes on `src/domain/dossier/realmEntityWeb.js`, not this lane's file.
 A SUCCESSOR CONFIRMS THE CLASS by execution with one made record (the chain and the twin agree on a power's row that carries
 the mark); a disagreement is a find, by message.
+CONFIRMED (SERVER-VEIL 18, 2026-12-12 05:03 UTC, a scratch test, git-excluded, deleted): one made record (a hidden power, a power
+row and the power structure carrying the mark, each way: four variants; tokens, hides and keys that name the marked power)
+read by `_gallery_unseen_veil_addresses` on the chain and by `unseenVeilAddresses`: THE CHAIN AND THE TWIN AGREE, whole, on
+all four. The class stands.
 
 ## UNIT 4: THE HASH RUN AND THE TABLE FOR THE OWNER'S SIGNING (written 2026-12-12 02:19 UTC; CONFIRMED)
 THE HASH RUN (base 8d174b51b, the seating tip, against 9246a2ee0, this seat's last commit that changes a function; both
@@ -1644,3 +1648,38 @@ FOR THE JOINER (unit 1): files outside the lane's usual set: `src/domain/faction
 `src/store/settlementRenameHelpers.js` (the store's rename passes it), `tests/domain/powerRenameWritesOnce.test.js` (the
 edit above). The rename lane's cascade and the veil now share the field's name; where either moves, (iv), (v) and the twin
 go red at the join.
+
+## UNIT 1 PUSHED: 92a99934b (2026-12-12 04:48 UTC, the remote equal to head)
+
+## UNIT 2, UNMARKED: CURED AT THE PAGE'S OWN DOOR (written 2026-12-12)
+THE GUARANTEE (the chair's E-69 point 2 (d)): A SHARE THAT CARRIES NO VEIL MARK IS SHOWN, ON EVERY ROAD, AS A SHARE MARKED
+WITH THE DEFAULT SET. The road: the gallery road's page (the RESUME PLAN's word, and the measure's own row "not applied").
+BUILT: `src/lib/gallery.js :: sanitizeDossier`: an unmarked share takes the default veil by the export's own writer
+(`writeShareVeil` with no deltas) on every road, where it did so on the party link alone. No migration, nothing stored, no
+writer changed. What the served copy itself carries of the default set is the product as built and outside the lane's
+guarantee; nothing is built for it.
+THE ARM (`tests/security/servedUnmarkedShare.pglite.test.jsx`, (u)): three towns born at the dial, each served through the
+local chain as anon and read through the production door on the gallery road and the party link's road: an unmarked
+share's page (no overrides; a member entry and no mark) equals the page of the same row marked with the default set; the
+control: the default set moves each road's page (the same row marked with every default revealed). RED FIRST before the
+cure (the gallery road, town 0, no overrides). PLANT the party link's condition put back: red. Restored: `gallery.js`
+sha256 13779402e72b802a522d29ed57f48609b1428911ad8e6cc962b716caf6e2326c before and after.
+THE STOP (sent to the chair 05:01 UTC; a ruling is asked): the cure is NOT COMMITTED. Of the 96 test files that read the
+door (run by name, with the lane's arm files), six (seven cases) pin the contract the guarantee changes: an unmarked gallery
+share is served as before (`tests/lib/gallery.test.js`, `tests/lib/partyLinkClient.test.js` (its title names the owner's
+ruling on the pre-veil pages), `tests/security/ledgerLeakChronicle.test.js`, `ledgerLeakCriminalIncomeRoads.test.jsx`,
+`ledgerLeakPartyAndCampaign.test.jsx` (2)). The cure lands only with those cases inverted, which is other lanes' text and an
+owner's reservation: not this seat's to change without a ruling. The cure (one condition in `sanitizeDossier`) and the
+arm wait in the seat's scratch; a successor rebuilds them from this section in minutes.
+| label | word |
+| --- | --- |
+| UNMARKED | built and proven; NOT COMMITTED: STOP for a ruling on seven cases of six tests |
+
+## UNIT 3, THE RATCHET'S CLASS: CONFIRMED (the RATCHET block, its last line)
+| label | word |
+| --- | --- |
+| RATCHET | the chain and the twin agree on a power's row that carries the mark (four variants, executed) |
+
+## UNIT 4: THE HASH RUN, STARTED 2026-12-12 05:02 UTC (base bc269c740, the seating tip, against 92a99934b, this seat's last commit that changes a function)
+The trees as worktrees in `<scratch>` with node_modules linked, the records by `measure/gen-records.mjs`, `S=<scratch> sh
+measure/jobs.sh base tip`, then `S=<scratch> python3 measure/compare.py base tip`. Its figures follow when it ends.
