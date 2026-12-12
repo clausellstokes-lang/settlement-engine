@@ -219,10 +219,10 @@ export function unseenPowers(value, record) {
   const town = /** @type {Record<string, any>} */ (isRec(record) ? record : {});
   const want = new Set(hiddenPowerNamesOf(town));
   if (!want.size) return value;
-  // (SERVER-VEIL 18, FORMER) the town's earlier names: its hidden names but those its hidden rows carry now, in the names'
-  // order; each marked row carries them, so the copy's own masks reach them (the served copy carries no such field)
-  const now = new Set(recsOf(isRec(town.powerStructure) ? town.powerStructure.factions : null).filter((f) => f.hidden === true).map(factionDisplayNameOf));
-  const carry = [...want].filter((n) => !now.has(n)).sort(longestFirst);
+  // (SERVER-VEIL 18, FORMER) each marked row carries the town's names, so the copy's own masks reach them (the served copy
+  // carries no such field); (SERVER-VEIL 19, R2 FROZEN) EVERY hidden name of the town as stored, those its hidden rows
+  // carry now included, in the names' order
+  const carry = [...want].sort(longestFirst);
   const marks = (/** @type {unknown} */ f) => isRec(f) && want.has(factionDisplayNameOf(f));
   if (!ps.factions.some((f) => marks(f) && (/** @type {Record<string, unknown>} */ (f).hidden !== true || carry.length > 0))) return value;
   return { ...value, powerStructure: { ...ps, factions: ps.factions.map((f) => (marks(f) ? { ...f, hidden: true, ...(carry.length ? { formerNames: carry } : {}) } : f)) } };

@@ -1902,3 +1902,27 @@ the control (a town that hides no power) serves its keys as written; the twin, c
 the client's clause the same: the twin red. Restored: 217 sha256
 2d0224f9af6c930d88ddc35d8236903be970e579bc108c1f35ff945127b7a529, the twin
 0cfbc8f4562b389f1e406f0399017a7855beacea0e69e8544a28b4b2851d93c8, each equal before and after.
+PUSHED: d3c58f216 (2026-12-12, the remote equal to head). GREEN BY NAME at d3c58f216 (one run, 22 files, 321 of 321): the new
+arm and the lane's arm files (SERVER-VEIL 17's list with `servedFormerNames` and `servedUnmarkedShare`). eslint on the changed
+files exit 0.
+
+## R2 FROZEN AND R3 NARRATED, WITH FORMER (i): CURED (the commit after d3c58f216; written 2026-12-12)
+THE GUARANTEES (as the lane words them, made to stand): A SHARE'S FROZEN COPY AND A NARRATED COPY TAKEN WHILE THE POWER WAS
+PUBLIC ARE SERVED AS A COPY TAKEN AFTER THE HIDE WOULD BE, ON EVERY ROAD, THE IMPORT INCLUDED; A NAME A POWER CARRIED BEFORE
+ITS MAKER RENAMED IT IS HIDDEN WITH IT ON EVERY SUCH COPY.
+BUILT: 217 (12) `_gallery_unseen_powers`: a marked row carries every hidden name of the town as stored, those its hidden rows
+carry now included (signature, grant and rights unchanged). 217 (14) `import_gallery_dossier`: 131's body but for its base,
+which reads a narrated copy through (12) when not Reveal DM, as the gallery read does (signature, grant to signed-in users,
+definer's rights and pinned search path unchanged). Client twin: `unseenCaptureIds.js :: unseenPowers` (the same carry); the
+client's import reads what the chain serves, through the same twin's helper. Nothing stored.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`, 5 of 5 green):
+- R2: the maker's own writers in turn, a copy frozen between them; the gallery, the link, the shared map's member, both
+  pages and the import carry no form of any hidden name of the stored town; the controls (frozen after the hide; no copy)
+  carry none. RED FIRST at d3c58f216 (R1 alone changed; this function untouched by it). PLANT the carry back to the earlier
+  names alone: red.
+- R3: a narrated copy taken while the power was public, and one taken before a rename: every road, the import as a premium
+  signed-in reader included, carries no form; the controls (a copy taken after the hide; no narrated copy) carry none. RED
+  FIRST at d3c58f216. PLANT the import's base read raw: red.
+- THE TWIN: `tests/security/servedHeldCopies.pglite.test.jsx`'s twin (unchanged, green). PLANT the client's carry back: red.
+Restored: 217 sha256 42f2b060717222dbaec6af03f4304823f50b8395f4067c9da837556f79f55773, the twin
+2e421f751861f545d811ebdc2ed9e8aae4f0b4acde2bed7e3e3e91d22db26020, each equal before and after (three plants).

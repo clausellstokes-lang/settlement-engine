@@ -54,6 +54,8 @@
 --     earlier names (its row's `formerNames`, written by the maker's rename) are served to no visitor on any road, whether
 --     the power is hidden or not, the road on which a maker reveals his own page included. A record that carries no
 --     earlier name is served as before; nothing stored moves.
+--   (14; SERVER-VEIL 19, R3 NARRATED) THE IMPORT reads a narrated copy as the gallery read does: a copy taken while a
+--     power was public is served as the town is (12).
 --   THE TRIM is JavaScript's String.prototype.trim, every character it strips, by an explicit list (never the database's
 --     default trim): U+0009..U+000D, U+0020, U+00A0, U+1680, U+2000..U+200A, U+2028, U+2029, U+202F, U+205F, U+3000,
 --     U+FEFF, at either end; a character inside a name is kept.
@@ -1546,8 +1548,9 @@ begin
   -- hidden name of the town as stored read hidden, so (6) cuts it as a copy taken after the hide; the copy itself where
   -- no power needs the mark. A stored town none of whose powers is stamped hidden reads no names.
   -- (13; SERVER-VEIL 18, FORMER) where the town's hidden powers carry earlier names, each marked row carries them
-  -- (`formerNames`, the town's hidden names but those its hidden rows carry now, in the names' order), so the copy's own
-  -- masks reach them; (6) serves the field on no road.
+  -- (`formerNames`), so the copy's own masks reach them; (6) serves the field on no road. (SERVER-VEIL 19, R2 FROZEN) a
+  -- marked row carries EVERY hidden name of the town as stored, those its hidden rows carry now included, in the names'
+  -- order: a copy whose own rows bear an earlier name masks the name the power carries now as well.
   if jsonb_typeof(value #> '{powerStructure,factions}') is distinct from 'array'
      or jsonb_typeof(record #> '{powerStructure,factions}') is distinct from 'array'
      or not exists (select 1 from jsonb_array_elements(record #> '{powerStructure,factions}') as f(row)
@@ -1555,11 +1558,7 @@ begin
     return value;
   end if;
   names := public._gallery_hidden_power_names(record);
-  carry := array(select x.nm from unnest(names) with ordinality as x(nm, ord)
-                  where not exists (select 1 from jsonb_array_elements(record #> '{powerStructure,factions}') as f(row)
-                                     where jsonb_typeof(f.row) = 'object' and (f.row -> 'hidden') = 'true'::jsonb
-                                       and public._gallery_power_name(f.row) = x.nm)
-                  order by x.ord);
+  carry := names;
   if coalesce(array_length(names, 1), 0) = 0
      or not exists (select 1 from jsonb_array_elements(value #> '{powerStructure,factions}') as f(row)
                      where jsonb_typeof(f.row) = 'object'
@@ -1774,3 +1773,49 @@ as $$
 $$;
 
 revoke all on function public._party_link_served(public.settlements) from public, anon, authenticated;
+
+-- ── (14) the import (SERVER-VEIL 19, R3 NARRATED): 131's body but for its base ──────────────────────────────────────
+-- A narrated copy taken before the hide is read with the stored town's hidden powers marked (12), as the gallery read
+-- reads it (not under Reveal DM). Its signature, its grant (signed-in users, 120's), its definer's rights and its pinned
+-- search path are 131's.
+create or replace function public.import_gallery_dossier(dossier_slug text)
+returns table (
+  id uuid,
+  name text,
+  tier text,
+  data jsonb
+)
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select
+    s.id,
+    s.name,
+    s.tier,
+    public._gallery_apply_member_overrides(
+      case when s.gallery_share_dm then public._gallery_dm_full_json(base.j) else public._gallery_sanitize_public_json(base.j) end,
+      public._gallery_dm_full_json(base.j),
+      s.gallery_member_overrides, s.gallery_share_dm, s.gallery_importable, true
+    ) as data
+  from public.settlements s
+  cross join lateral (
+    select case
+      when s.gallery_share_narrated
+        and s.ai_data is not null
+        and jsonb_typeof(s.ai_data -> 'aiSettlement') = 'object'
+      -- 217 (14): a narrated copy taken before the hide is read with the stored town's hidden powers marked (12)
+      then case when s.gallery_share_dm then s.ai_data -> 'aiSettlement'
+                else public._gallery_unseen_powers(s.ai_data -> 'aiSettlement', s.data) end
+      else s.data
+    end as j
+  ) base
+  where s.public_slug = dossier_slug
+    and s.is_public = true
+    and s.gallery_importable = true
+    and auth.uid() is not null
+    -- ── mig 120: IMPORT is premium (server-authoritative). Free/anon → 0 rows. ──
+    and public.current_user_has_premium_access()
+  limit 1;
+$$;
