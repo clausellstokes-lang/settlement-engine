@@ -8,7 +8,7 @@ Branch `lane/supply-check-2026-12-12`, cut at the commit above (the tip of `lane
 10:15 UTC on 2026-12-12)"); the record stood at `4f5b26d9bad13244c650ad82cf22018cad9035f2` at seating, E-101 its newest
 entry. This seat changes no source, no test and no table; it writes this folder alone.
 
-Written 10:36 UTC on 2026-12-12; R2 and R4 added 10:41 UTC; R9, R5, R3, R6, R10 10:47 UTC; R7, R8, K-tables 2 and the close 10:57 UTC.
+Written 10:36 UTC on 2026-12-12; R2 and R4 added 10:41 UTC; R9, R5, R3, R6, R10 10:47 UTC; R7, R8, K-tables 2 and the close 10:57 UTC; SOLD-M (E-104 point 4 (c)) 11:02 UTC.
 
 ## THE BASE (first message, sent 10:25 UTC)
 
@@ -205,9 +205,22 @@ SINGLE TOWNS: two desert farms with no river, coast, oasis or palms (r2r-thorp-1
 coastal on a river route under a siege, read closed while its record sells by sea ("naval route only"); two isolated
 hamlets' militias short for arms; r2r-city-0's townsfolk drink nothing while its veterans' lodge buys ale.
 
+## SOLD-M, MUST AND MAY (the record's E-104 point 4 (c), the chair's message of 10:54 UTC, found on the record at 11:00): COUNTED, sent 11:01 UTC
+
+`data/r11-sold-m.md` (`tools/c13-sold-m.mjs`), on K-tables 2 (the goods sold did not move). Medians sold, thorp to
+metropolis: the record 3, 4, 5, 10, 16, 18; C+R+O 4, 4, 5, 13, 27, 32 (no end 0; none sold with the road open 4); M as written
+(MUST only what a house makes) 0, 1, 2, 3, 5, 5 (no end 1,919; none sold 102); M-loose (a ground's untaken raw goods MUST too)
+5, 6, 6, 6, 7, 6 (no end 0; none sold 1). THE SEAT WOULD RULE C+R+O. WHAT M GETS WRONG: MAY rests on today's export list, the
+record under measure (cut at twelve, partly by likeness, selling goods made nowhere), which names 1,006 of the 10,012 sales of
+goods the townsfolk also take, so the larger tiers fall level with a thorp; as written it leaves 1,919 goods with no end;
+MUST still sells what no house takes (pig iron 232), and today's list lacks 933 of its 1,222 house-made MUST goods (law 10).
+Its sound part, for the engine step once the record's list is lawful: the draw chooses which of C+R+O's lawful goods a larger
+town prints first (K4's).
+
 ## THE CLOSE
 
-All eleven rows read; the classes above; K-tables 2 run and what moved said. The two tables stand in this worktree as of
+All eleven rows read; the classes above; K-tables 2 run and what moved said; SOLD-M counted as E-104 point 4 (c)
+ordered. The record read to E-104 before this close: its rulings on the classes go to the one supply builder (E-102, E-104). The two tables stand in this worktree as of
 K-tables 2, never committed. Scratch (the two runs' files) is outside the repository and is not kept.
 
 ## RESUME PLAN (a successor starts here alone)
