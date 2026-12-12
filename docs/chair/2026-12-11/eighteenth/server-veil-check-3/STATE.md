@@ -46,11 +46,16 @@ record with no power hidden). The harness is a scratch test, git-excluded, never
 | C7 R12 (a) | SV STANDS: the guard's one row in its own words; two second writers planted, each red; restored, sha256 equal |
 | C8 | SV DOES NOT STAND, narrowly (a find, by message); the twins of every other row agree on every row served |
 | C9 (a) | SV STANDS: seven files changed from the base, each named by the lane's STATE |
-| C9 (b) | the run in progress |
+| C9 (b) | the lane's records: the run in progress. THIS SEAT'S MADE RECORDS (16, each on six roads, both trees, the clock keys, ids, slugs and the drawn pseudonym zeroed): every record that carries no hide and no earlier name, and every control, the same on every road; the differences fall only on records a cure's branch takes (R1, R3, R13, R4) |
 | C10 | SV STANDS: on both chains exactly the nine bodies the owner's table names differ, each hash equal to it; grants, rights and search path unchanged; the new helpers closed to every client role |
-| C11 | in progress |
+| C11 | SV STANDS: every arm file named green at the tip; the 19 plants (SERVER-VEIL 19: 6; SERVER-VEIL 20: 5 and 8), each applied in a scratch worktree of the tip, its arm run by name, red, taken out, the file's sha256 read equal |
 | C12 | SV STANDS: both things executed |
 | C13 | SV STANDS: green at the tip, the file unchanged since the base, its pins unmoved |
 | C14 | finds (by message); a question of two rulings' words (by message) |
 | C15 | SV DOES NOT STAND |
 | C16 | SV DOES NOT STAND |
+
+## WHERE THIS SEAT STANDS (written 20:02 UTC)
+The message FOR THE BUILDER went to the chair by message. Left: C9 (b)'s figures when the run ends; a ruling of the chair's
+by message with one further row (C17), not yet received by this seat; the close. The scratch (the harness, the case set,
+the records, the worktrees) stays outside the repository and is not pushed.
