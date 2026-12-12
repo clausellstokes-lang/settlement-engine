@@ -1,3 +1,116 @@
+# LOOK LEDGER 7 (the eighteenth chair; `git rev-parse HEAD` at seating: 7feb45a223a4cdc954bd130f277aa16c5972f4fd; seated 06:36 UTC 2026-12-12; this section written from 07:55 UTC)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-7.txt` on the record (its first paragraph ends "written
+06:23 UTC on 2026-12-12)", checked; the record at 1aa08df550); COMMON-EIGHTEENTH read whole; E-83 whole, E-85 point 2, E-87
+point 6 whole, E-89 point 4, E-92 point 4, E-93; the seating message's four newer things held. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 06:37 to 06:47 UTC)
+The clone was shallow and stale (a4d91908b); unshallowed, a4d91908b is an ancestor of the tip, fast-forward clean, HEAD equal to
+the expected tip. `npm ci` exit 0; `supplyLineWord`, `lookOrder`, `organicSamples` 40 of 40; `economicsLedgerProves` and
+`resourcesLedgerProves` 32 of 32 (392 s); `signing-red-set.mjs` EQUAL, 202 / 202 (06:47 UTC).
+THE REDS AT THE BASE, by name: `tests/copy/voiceMechanics.test.js` (2), `tests/lint/factLayers.walker.test.js` (1, the
+`ConfigurationPanel.jsx` row), and the golden master `tests/property/generatorGoldenMaster.test.js`, the release line's own
+(E-93), named and not taken. FOUND WHILE PROVING W2, ALSO RED AT THE BASE (the same 20 files run by name at 7feb45a2 in a
+worktree outside the tree, 35 tests): `printedTradeListsRoute`, `dossierPhoneFloorAllViews` (2), `pdfCureIncomeMixServed` (2),
+`phoneChromeFloor.census`, `deepCraftKillList` (2), `dossierDeviceCeilings`, `observedShapeReaders.walker` (4),
+`proseNumerics` (3), `proseWiringCensus.walker` (9), `styleShorthandLonghand.walker`, `writerReach.walker`,
+`dossierProseManifest` (3), `dossierWordsHold`, `safetyReaderBytes`, beside the two above. Not this lane's; not cured.
+
+## UNIT W2, THE OWNER'S WORD ON EVERY SURFACE (CONFIRMED; the commit is named in FOR THE FAMILIES)
+Every place of W0's table (1) calls the one function. No stored state, stored town or golden of a generated town changed.
+| Part | Place | What changed |
+|---|---|---|
+| (a) | `EconomicsTab.jsx` | `FLOW_STATUS.vulnerable` keeps its colours and loses its label; the chip prints `supplyLineWord(chain, town, { [state]: label }).word` for the shown chain (every other state its label of today). No line added or cut (the prose-numerics register keys this file by line). |
+| (a) | `economicsView.js`, `EconomicsLedger.jsx` | the twin's table loses `vulnerable`; its entry's word is the same call with the twin's words |
+| (a) | `SupplyChainsPanel.jsx` | `STATUS.vulnerable` loses its never-printed label; colour and dot stay |
+| (b) | `chainStateOnPage.js`, `crisisMarksOnPage.js` | `CHAIN_STATE_WORDS` loses `vulnerable`; the word through the function, read from the record the page is handed (the card's helper passes the town). The Foundry journal reads the same helper, so its row follows with no edit of its own |
+| (b) | `SupplyChainFlow.jsx` | rows stay colour only; the legend names the swatch by the words in use in the town, A to Z (none in use: no such swatch); a group's caption counts by word, A to Z, in lower case ("· 2 trade dependent · 1 strained") |
+| (c) | `domain/compendium/bandLadders.js` and its generated file | the old entry gives way to the five, A to Z, in the start file's words; the generated file made again by `npm run gen:compendium-data` (one line moved) |
+| (d) | `tabHelpers.js` | `computeChainSets` also keeps `vulnerableNeeds` (each item, the needs of severity vulnerable that put it in the set); `markWordOf(sets, ...names)` words a mark by `needsWord` (the first name holding needs first; "Strained" where the sets keep none) |
+| (d) | `InstitutionsTab.jsx`, `serviceComponents.jsx`, `ServicesTab.jsx`, `DossierSearchResults.jsx` | the house's tag reads the house's needs first; the Services row's pill the row's own needs first; the tab and the search hand the row the needs. The Services category counts print no word and do not change |
+The humaniser (`humanizeEngineTokens.js`) and its caller are NOT touched (R4). Nothing under `supabase/` is edited.
+THE ARMS: `tests/ui/supplyLineWordSurfaces.test.jsx`, on the guard's table (the two fixture towns and the sixty-birth corpus,
+each on the owner's page and the players' page stamped at rest, 124 pages). RED AT THE BASE: 8 of 9 (the other ladders' arm
+green by design; its plant reds it); at the tip 10 of 10 (the search's arm added after P12, below).
+| Plant (each taken out; the file's sha256 equal after every plant) | Red arms |
+|---|---|
+| P1 the tab's chip prints the old word | (1) tab and twin; (2) one word; (4) players |
+| P2 the print reads the word from no record | (2) one word |
+| P3 the readiness ladder takes a new word | (3) |
+| P4 the tab reads the word from no record | (2), (4) |
+| P5 the twin reads the word from no record | (2), (4) |
+| P6 the legend not A to Z | (2) the flow |
+| P7 a caption counts every line under one word | (2) the flow |
+| P8 the house tag prints the old word | (1) house mark, (1) search, (2) house mark |
+| P9 the Services row prints the old word | (1) house mark, (1) search |
+| P10 a mark ignores its needs | (2) house mark |
+| P11 the Compendium keeps the old entry | (1) Compendium |
+| P12 the search hands its row no needs | first none (the arm only looked for the old word); the arm then compared the search's words with the tabs' reading of the same needs, and P12 reds it |
+TEST LINES THAT MOVE WITH THE WORD (each word for word; for the chair's signing): `economicsSiegeAccessOnlyCard.test.jsx:47`
+(the chip list of a negative: "Vulnerable" gives way to the five words); `pageLaws/pageB.mjs:78` (the card head's pattern: the
+five words in its place); `pageLaws/law8.mjs:123,127,128` (a house's milder mark: "Trade dependent" or "Strained");
+`institutionsInverted.test.jsx:175,185,187` (hand-built sets that keep no need: "Strained"); `journalMarksCrisisRows.test.js:53`
+(the journal's row "*(vulnerable)*" reads "*(trade dependent)*"); `chainStateThreeSurfaces.test.jsx` (its model of the tab's
+word: a line's state by cause is the function's; the key list compares the keys that keep a word) and
+`pdf2ReadsTheTabs.test.jsx` (its `tabWord` the same, handed the town). Each was red at the change and is green after it.
+GATES BY NAME at the tip: every test file that names a changed file (227 files, 2,675 tests): the red set equals the base's
+by test name, plus the four files above until their lines moved, then 47 of 47; the twin's guard (see below); the page-law
+users `bar6PeopleLaw10`, `leftMarks`, `bar5FoodFacts`, `bar6MarksLaw8` 26 of 26; `presumptionClasses`, `presumedThings`,
+`supplyLineWord`, `supplyChainsPanelStatus`, `magicSupplyBlue`, `supplyChainFlowStatusParity` 87 of 87; eslint clean.
+TWO BASE REDS GREW BY THIS CHANGE, AS FIGURES THE WORD MOVES (FOR THE OWNER'S SIGNING): `dossierWordsHold` (192 rows at the
+base, 258 at the tip: the pages count words, and "Trade dependent", "On a substitute", "Feeder impaired" are two or three
+words where the old was one); `observedShapeReaders.walker` (its drift list of execution inputs, 4 at the base, 5 at the tip:
+the generated Compendium file, "lawful, and the shrink-only re-freeze absorbs it"). Neither is taken again here.
+THE PRINT'S BOXES (E-87 point 6 (g), the STOP's measure; a scratch tool, not on the lane, over the census's 720 births and the
+two sample towns, widths in the print's own font, Nunito, at the print's sizes): the worst group head is 330 pt of a 491 pt
+box (caption 250 pt, "10 chains · 3 impaired · 1 feeder impaired · 1 on a substitute · 2 trade dependent", r2r-metropolis-51):
+one line, no overflow. The worst legend label is 248 pt (all five words, r2r-metropolis-14); the legend is a wrapping row, and
+in 2 of the 722 towns its last swatch goes to a second line inside its box (the old row was 329 pt of 505). No overflow.
+
+## FOR THE OWNER (W2; what a person reads)
+| Surface | Printed | Prints now |
+|---|---|---|
+| Economics, a supply line's chip (both faces) | "Vulnerable" | "Trade dependent", "On a substitute", "Feeder impaired", "Feeder missing" or "Strained", by the line's cause; every other chip as before |
+| The proving twin of Economics | the same | the same, through the same function |
+| The print: a chain card | "Vulnerable" | the same five words |
+| The print: the flow's legend | a swatch "Vulnerable" | that swatch named by the words in use in the town, A to Z ("Strained / Trade dependent"); none in use, no such swatch |
+| The print: a group's caption | "· 3 vulnerable" | "· 2 trade dependent · 1 strained" |
+| The Foundry journal's chain row | "*(vulnerable)*" | "*(trade dependent)*" and the others, in lower case |
+| The Compendium, Chain Status | one entry "Vulnerable: The chain still runs, but under stress; a shock would bite." | five entries, A to Z, in the start file's words |
+| Institutions, a house's tag; Services, a row's pill; the search's card and row | "Vulnerable" | "Trade dependent", or "Strained" where the house wants a ley line |
+THE SAMPLE CITY'S FOURTEEN LINES: eleven "Trade dependent", one "On a substitute", two "Strained". THE OLD WORD STAYS, as told
+to the owner at 03:45 UTC, on defence readiness, the settlement's stability and the government's stability. NOT CURED (named in
+LOOK LEDGER 6): the 265 ley-line lines carry the record's sentence "Dependent on trade routes. ..." beside "Strained" on
+Services' impaired rows and in the search; eight of the city's fourteen cards carry a word no line of the card explains.
+
+## THE SIGNING TOOL AFTER W2: NOT EQUAL, BY THE WORD ALONE (08:04 UTC)
+`signing-red-set.mjs` at `e7bfded5b6`: RED 268 rows, LIST 202 rows, NOT EQUAL. The device counter's rows did not move; every
+moved row is a words row of the guard `dossierWordsHold` on Economics, Institutions or Services: 58 rows of the list now read
+another figure, and 124 rows stand red in their place (Economics 52, Institutions 36, Services 36). THE PROOF THAT NOTHING
+MOVED BUT THE STATE'S WORD (a scratch test, not on the lane): the guard's own 18 towns, its four page states and the three
+tabs, every text node and reader attribute dumped in order at the base (a worktree outside the tree) and at `e7bfded5b6`:
+216 cells, 124 moved, the same node count in each, and every differing node is "Vulnerable" with one of the five words in
+its place and nothing else: Economics 244 "Trade dependent", 68 "Strained", 56 "On a substitute", 4 "Feeder impaired";
+Institutions 388 "Trade dependent", 28 "Strained"; Services 664 "Trade dependent", 76 "Strained". The list is the owner's
+(SIGNING-LIST-AFTER-THE-JOIN.md); it goes to the chair for its signing (E-49 point 1 (c)), and is not taken again here.
+
+## FOR THE OWNER'S SIGNING
+The figures W2 moves go to the chair old beside new, by the tool that takes them, before any is taken again (the frozen town,
+the seven economics pages, the Institutions pages, the signing list above). Named here also: the test-helper and test lines
+above; `dossierWordsHold` and `observedShapeReaders` (above), not taken again.
+
+## FOR THE FAMILIES
+| Unit | Commits | Pick |
+|---|---|---|
+| W1, the state's word | 2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a, then 2ae3ae61a2e7787eedc8b3f7055015895b049cde | as LOOK LEDGER 6 gives it |
+| W2, every surface | e7bfded5b617a71dc1dcbb492e4497e7b1d26077, after W1's two | `git cherry-pick 2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a 2ae3ae61a2e7787eedc8b3f7055015895b049cde e7bfded5b617a71dc1dcbb492e4497e7b1d26077` |
+The houses' lane: W2 holds the live Institutions and Services tabs' mark (`tabHelpers.js :: markWordOf`), which their twins
+follow.
+
+## GUARANTEES
+(i) No stored state, record, stored town or golden of a generated town moved. (ii) `signing-red-set.mjs` EQUAL, 202 / 202, at
+seating; after W2 NOT EQUAL by the word alone (above), for the chair's signing. (iii) No sentence added to a card; the record's need sentence untouched; the humaniser and its
+caller untouched; nothing under `supabase/` edited. (iv) Every arm has a plant that reds it. (v) No new stored setting.
+
 # LOOK LEDGER 6 (the eighteenth chair; `git rev-parse HEAD` at seating: 4627b7bdfc641bb1126ac239e176b6792c07a6be; seated 04:38 UTC 2026-12-12; this section written from 04:55 UTC; W1 written 05:57 UTC; CLOSED `LOOK LEDGER 6 BUILT 2ae3ae61a2`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-6.txt` on the record (its first paragraph ends "written
 04:32 UTC on 2026-12-12, in place of the file of 04:05 UTC, which no seat was given", checked; the record at 071d8cc5df);
