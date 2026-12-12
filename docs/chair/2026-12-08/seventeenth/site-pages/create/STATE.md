@@ -3245,3 +3245,43 @@ forced, one excluded and a required one overridden: old (b39161d850) beside new 
 push (the first take of the new pane showed the focus ring cutting the word's last letter; cured in row 2's commit
 before it was pushed, the ring drawn outside the row).
 RESUME PLAN, CURRENT: rows 1 and 2 and row 2's picture built; row 3, section (f), next.
+
+### THE CLOSE OF U: ROWS 1 AND 2 BUILT, ROW 2'S PICTURE PUSHED; ROWS 3 TO 6 LEFT WHOLE (2026-12-12 about 20:48 UTC)
+Built and pushed, each armed red first with its plants red and its file restored equal: row 1 (b39161d850, accepted by
+the chair, E-135 point 2); row 2, (e3) (2153bc3697); its picture alone (4d571620de). Each push's end read through a file
+and the remote tip read by name equal to the local. Row 3 was not started: by this seat's estimate it would not push
+whole under the seat's line. FOR THE OWNER'S SIGNING: nothing (no golden, snapshot, stored picture, stored figure, pin,
+ceiling or census row moved; nothing stored; no word changed). FOR THE JOINER: `generate/groupHead.js` new; the lane tool
+`tools/shootInstitutions.mjs` new; no shared file touched; the three base reds as named.
+NAMED, NOT BUILT: the grid's "Expand All" opens Institutions' categories only after a "Collapse All" (row 2's arm).
+
+### RESUME PLAN (for a successor, from this section alone, with START-SITE-PAGE-CREATE-U.txt and the files it binds)
+0. `npm ci`; fast-forward a checkout that is a strict ancestor (`git merge --ff-only`) and say so. Scratch worktrees OUTSIDE
+   the repository with `node_modules` linked; never `git stash`. Browser cases through a scratch config (T's point 0).
+   Gates: the 67 files of U's base (T's search recipe, plus `chainPrintSites.walker`, `ciGateHardening`,
+   `deadCodeDisposition.walker`, `domainStrictBaseline`, `enforcedByExists`, `negativeAssertionAnchor.walker`,
+   `proseNumerics`, `settlementMapSurfaceAllowlist.walker`, `sovereigntyKindPools.walker`,
+   `sovereigntyLightingContract.walker`, `testRatchet`, `foundryWorldModule`), each through gate-tail to its own file; three
+   red at the base, their failure blocks md5 9301eade, 54990571, 7cfd3af4 (times taken out). Both request walks after any
+   product change (`CREATE_ADVANCED_REQUESTS=1`; about 2 and 11 minutes). A commit's session trailer is your own session's.
+1. BUILT AND TO KEEP HOLDING: the search's thirteen cures; row 1 (echo case (3) reads every frame, every key); row 2
+   (Institutions' rows and heads as Services'; the state word ON THE NAME'S LINE BEFORE THE DESCRIPTION, because the census
+   names a card's act by its printed text; line 249 of `InstitutionalGrid.jsx` and its snippet held; the row's focus ring
+   2 px outside it).
+2. NEXT, ROW 3, SECTION (f): `PlaceInRegionCard.jsx` (145 lines) and `WizardCloseout.jsx` (257 lines), both read whole by
+   this seat: each a card today (a bordered box, a gold left stripe on Place in Region, a tinted header band on "Your
+   settings", inline type at 11 to 13 px). Draw each as a section of the sheet (the constraints' section is the model:
+   `cr-section`, the grammar's heading and `sg-help-line`); "Forge a draft" stays the one gold action; Place in Region's
+   locked "Upgrade" (gold, disabled while purchases are closed, its Available at launch pill) keeps its act, words and
+   gold EXACTLY; no selling pin loosened (a red there is a STOP). The census records controls only (focus order, names,
+   printed text, states): a heading's tag may change, a control's name, text or order may not. Tests reading them: a
+   search (`placeInRegionCard`, `wizardCloseout` x2, `customContentDrawCloseout`, `launchLock.upsells`,
+   `launchPillHostWrap.walker`, `generateWizardFocus`, `silentRefusalSurfaces`, `layeredConfigurationPanel`,
+   `wizardBackOrigin`, `createModeAsksBeforeDiscard`, the census). Its arm in `createFormFrame.test.jsx`: the 'place'
+   part added to `REBUILT` and `drawsNothing` on it and on the closeout. Picture: the foot of Designer mode, old beside
+   new, pushed alone (a sibling of `tools/shootInstitutions.mjs`).
+3. Then rows 4 (the desk base retired, in (f)'s commit or the next), 5 (every `pictures-*` folder under this directory,
+   `pictures-u-institutions` among them, removed in a commit of their own) and 6 (the echo measured as E-133 point 3 (c)
+   rules: five cases, the final tip beside 3006e3da31 and f9894f8f90, three alternated rounds, thirty runs a tree).
+
+SITE-PAGE CREATE U BUILT 4d571620de (rows 1 and 2, with row 2's picture); rows 3 to 6 left whole in the resume plan
