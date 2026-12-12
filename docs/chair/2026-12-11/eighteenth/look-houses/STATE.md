@@ -54,7 +54,7 @@ Institutions' roll and fabric through the helper (no reader-visible move on the 
 the services A to Z inside, the search's hits in that order, the first-row lines on the ruled order; Power's kinds A to Z
 and the ties A to Z inside.
 
-## UNIT P2, THE HOUSES' FROZEN TOWNS HOLD POWER: STOPPED (sent to the chair at 02:47 UTC; nothing of it pushed)
+## UNIT P2, THE HOUSES' FROZEN TOWNS HOLD POWER: STOPPED (sent to the chair before 02:45 UTC; nothing of it pushed)
 THE CHANGE MADE AND KEPT OUT OF THE TREE (the seat's scratch; a successor rebuilds it from these lines):
 `tests/design/organicHousesTowns.test.jsx`: the live Power tab and the register join the tool's minted tabs, mounted as the
 host mounts the live tab (the record's power structure, no narrative note, no world: a sample town belongs to none); each
@@ -75,6 +75,12 @@ WHAT STOPS IT, each the chair's:
 The bound is a size (COMMON point 8): not signed here. The index moves because the note's title prints the record's
 `name`, which the owner's state never kept until Power read it. The tree was put back to 1751cb2bb5; both town files
 sha256-equal to it (2aa18456..., bd6aaada...).
+
+## UNIT H1, THE HELPER PICKED (E-79 point 3, read on the record at 084e72eb35 at 02:47 UTC)
+`git fetch origin lane/dossier-look-f2-2026-12-05`, then `git cherry-pick d51b025bb56c683e0bfaf38990f25e2aeac25673
+dadbd8ebb2c77d8283e6cb03fcdb1a8b5a08d764`, in that order, no conflict: 421847896 and f454ffcc0 on this branch.
+`src/design/organic/lookOrder.js` at sha256 3e57601a534ba8ab4ad97acf314e36a190095ebd003794c6238aed2890375df7, equal to the
+record's. `tests/design/lookOrder.test.js` by name (02:48 UTC): 17 of 17. Neither file is edited on this branch.
 
 # LOOK HOUSES 6 (the eighteenth chair; `git rev-parse HEAD` at seating: dac8870aeeb5f4e0396cf1aec6152bef2bc82f8f, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at seating, before 00:28 UTC on 2026-12-12 (the first run read that time); the record at 97a23de702)
 
