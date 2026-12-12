@@ -1764,11 +1764,25 @@ of 05:08 UTC on 2026-12-12 (E-69 point 2 (d)); and `src/lib/gallery.js :: saniti
 
 ## UNIT 4: THE HASH RUN, STARTED 2026-12-12 05:02 UTC (base bc269c740, the seating tip, against 92a99934b, this seat's last commit that changes a function)
 The trees as worktrees in `<scratch>` with node_modules linked, the records by `measure/gen-records.mjs`, `S=<scratch> sh
-measure/jobs.sh base tip`, then `S=<scratch> python3 measure/compare.py base tip`. Its figures follow when it ends.
+measure/jobs.sh base tip`, then `S=<scratch> python3 measure/compare.py base tip`.
+THE FIGURES (CONFIRMED; the jobs 05:04 to 06:13 UTC): every job ended with exit 0 (116 of 116); 16,800 answers compared,
+0 DIFFERENCES and 0 missing on every road, both chains, both sets (lane 2,522 keys, reader 5,878 keys, on each chain). Its
+records carry no maker's hide and no earlier name, so the run proves guarantee (iii): such a record is served as before.
+THE COST ARM: `tests/security/servedReadCost.pglite.test.js` green at 92a99934b (in the run of 193 files), its pin unmoved
+(the file not edited).
+FOR THE OWNER'S SIGNING (md5 of each body, old at bc269c740 beside new at 92a99934b, both chains alike; `node
+measure/catalog.mjs <out> hosted|nodefaults` in each tree; 13 failures on each chain, the same old and new):
+  _gallery_hidden_power_names(jsonb)             c1288e6cd92f62b60b7e22398e8083db  ->  6504a8ae37b8e18c2e9387e071e03484
+  _gallery_sanitize_public_json(jsonb,text[])    78fb90c67e19f500a2a876e74404d347  ->  90d08df81cd5964d38059eeae0cd0350
+  _gallery_unseen_powers(jsonb,jsonb)            e59fdc15e000c451230420ce23c41b08  ->  bdf7dd79fa302f916171478c4f7f89ff
+  _gallery_dm_full_json(jsonb)                   51d5e99295b78b6481e326bd2d0f6d24  ->  c00e2c725b1a2bf63c61e45270459a4f
+  Each grant and setting unchanged (`_gallery_dm_full_json` executable by every role, as the register holds it; the other
+  three by their owner alone, with the hosted defaults service_role too). No new helper. Every other body and grant: equal.
+  (Unit 2 changes no function of the chain.)
 
 ## UNIT 2 PUSHED AND ACCEPTED: 679db901e (05:15 UTC; accepted by the chair's message of 05:29 UTC, subject to the veil's reader)
 
-## SERVER-VEIL 18 CLOSES (written 2026-12-12 05:31 UTC; this section is brought up to date at each later push)
+## SERVER-VEIL 18 CLOSES (written 2026-12-12 05:30 UTC; this section is brought up to date at each later push)
 CURED: FORMER (92a99934b) and UNMARKED (679db901e). CONFIRMED: the RATCHET's class (one line in its block). The hash run of
 unit 4 is running (started 05:02 UTC; jobs from 05:04 UTC).
 RESUME PLAN, by label, for a successor alone (`npm ci`; fetch this branch, fast-forward, `git fetch --unshallow` for the
@@ -1790,3 +1804,65 @@ ratchet; the arms by name as "HOW THE SERVED HARNESS IS RUN" says):
    comment), `ledgerLeakPartyAndCampaign.test.jsx` (the head's line and four anchor comments), and any other comment under
    `src/` or `tests/` stating that an unmarked share is served as before (a search); a document under `docs/` that states it
    is NAMED here, not edited. Each place old beside new here.
+
+## THE COMMENTS COMMIT (the chair's message of 05:29 UTC, point 2; comments only: no assertion, title or code moves)
+Found by a search of `src/` and `tests/` for an unmarked share served as before; each brought to the new contract:
+- `src/lib/gallery.js`:
+  BEFORE  * its DM has touched no eye) through this same door. A gallery row with no mark never comes here
+  BEFORE  * and projects exactly as before. (THE CLOSE, 2026-12-02: on the working line the party link
+  AFTER   * its DM has touched no eye) through this same door. A gallery row with no mark never comes here:
+  AFTER   * the gallery read gives it the same default veil (UNMARKED, SERVER-VEIL 18, E-69 point 2 (d)). (THE CLOSE, 2026-12-02: on the working line the party link
+  BEFORE   // share exported before the veil is unmarked and projects exactly as before.
+  AFTER    // share exported before the veil is unmarked and is projected as a share marked with the
+  AFTER    // default set, on every road (UNMARKED, above).
+- `tests/domain/display/publicSafe.test.js`:
+  BEFORE     // A share exported before the veil (no reserved key) is unmarked: projected as before.
+  AFTER      // A share exported before the veil (no reserved key) reads unmarked; the page's door gives it the default set (UNMARKED, SERVER-VEIL 18).
+- `tests/lib/partyLinkClient.test.js`:
+  BEFORE // gallery read keeps an unmarked listed page as it is (pinned below) until the owner rules on the
+  BEFORE // already-listed pre-veil pages (the lane's STOP of 2026-11-10).
+  AFTER  // gallery read gives an unmarked listed page the same default veil (pinned below; UNMARKED,
+  AFTER  // SERVER-VEIL 18, the chair's E-69 point 2 (d)).
+- `tests/security/ledgerLeakChronicle.test.js`:
+  BEFORE  *   the anchors: a share made before the veil, and a share with nothing hidden and no freeze,
+  BEFORE  *   print the chronicle exactly as before; a house the DM opened keeps its lines.
+  AFTER   *   the anchors: a share made before the veil is shown as the same share marked with the default set
+  AFTER   *   (UNMARKED, SERVER-VEIL 18), and a share with nothing hidden and no freeze prints the chronicle exactly
+  AFTER   *   as before; a house the DM opened keeps its lines.
+- `tests/security/ledgerLeakCriminalIncomeRoads.test.jsx`:
+  BEFORE     // anchored: the unmarked arm above serves this sentence on the same record
+  AFTER      // anchored: the arm above finds this sentence in the same record as served
+- `tests/security/ledgerLeakPartyAndCampaign.test.jsx`:
+  BEFORE  * gallery row with NO mark (a share exported before the veil) still projects exactly as before.
+  AFTER   * gallery row with NO mark (a share exported before the veil) is shown as the same row marked with
+  AFTER   * the default set (UNMARKED, SERVER-VEIL 18).
+  BEFORE       expect(text).not.toContain(GUILD); // anchored: the legacy arm above shows the same record's page printing it
+  BEFORE       expect(text).not.toContain(guildDesc); // anchored: the legacy arm above shows the same record's page printing it
+  BEFORE       expect(text).not.toContain('Whisper market'); // anchored: the legacy arm above shows the same record's page printing it
+  AFTER        expect(text).not.toContain(GUILD); // anchored: the arm above finds it in the same record as served
+  AFTER        expect(text).not.toContain(guildDesc); // anchored: the arm above finds the house in the same record as served and measures this
+  AFTER        expect(text).not.toContain('Whisper market'); // anchored: the arm above finds it in the same record as served
+  BEFORE       // anchored: the legacy arm above serves this row on the same record
+  AFTER        // anchored: the arm above finds this row in the same record as served
+TRUE AS WRITTEN, NOT EDITED (each speaks of a function below the door, which still answers so): `galleryVeil.js ::
+projectShareVeil`'s doc ("An unmarked (pre-veil) share is returned unchanged": the door now marks the share first);
+`tests/security/ledgerLeakCriminalIncome.test.js`, the case "a share exported before the veil (no mark) serves the row as
+before" (it reads the projection `toPublicSafe`, not the page).
+NAMED, NOT EDITED (documents under `docs/` that state the old contract): `docs/chair/2026-11-15/close/VETO-LIST.md`,
+`docs/chair/2026-11-30/ledger-leak-rebuild/OWNER-REQUEST.md`.
+Gates after the comments: the six files by name, 136 of 136 green; eslint exit 0.
+
+## THE THREE BASE REDS, EACH RUN ALONE AT bc269c740 (the chair's message of 04:54 UTC, point 5; written 2026-12-12 06:30 UTC)
+- `tests/security/printedFiguresOnPlayersPage.test.js`: RED alone (1 of 25, "a hidden power has one writer and one category
+  (the named limit F5-H, held by message)"): "expected [ Array(1) ] to deeply equal []". The one line it finds is the lane's
+  own twin, `unseenCaptureIds.js :: unseenPowers` (SERVER-VEIL 16), writing the hidden mark on a held copy's power: it reads
+  as the lane's own. Sent to the chair for a ruling on who cures it; not cured here (at 92a99934b the same line, with the
+  earlier names beside the mark, is found the same way).
+- `tests/foundry/foundryWorldModule.test.js`: RED alone (1 of 12, "still renders the public settlement (not vacuous)"):
+  "expected '## Saltmoor Reach\nA realm of **1** s...' to contain 'The River Guild'".
+- `tests/property/editCorpusRatchet.test.js`: RED alone (3 of 8: A3, A4, A7): "the instrument is not idle: expected 328 to
+  be 327"; "expected { E7: 29, E8: 10 } to deeply equal { E7: 29, E8: 9 }".
+
+## SERVER-VEIL 18 CLOSES: BUILT (FORMER and UNMARKED cured; the RATCHET's class confirmed; the proofs clean)
+THE RESUME PLAN above stands, its items 1 to 4 DONE (the hash run, the table, the three reds, the comments commit). LEFT for
+a successor: the chair's ruling on the printed-figures guard's one line (above); the veil's reader of units 1 and 2.

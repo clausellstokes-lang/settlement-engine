@@ -864,8 +864,8 @@ function sanitizeChronicle(entries) {
  * 6h (LL-14 as amended): a road whose server answers NO veil mark (a shared campaign map's
  * members from get_gallery_map). Unmarked there is not a share exported before the veil, so the
  * page projects the DEFAULT veil at rest (the marked-empty veil, what a gallery share prints when
- * its DM has touched no eye) through this same door. A gallery row with no mark never comes here
- * and projects exactly as before. (THE CLOSE, 2026-12-02: on the working line the party link
+ * its DM has touched no eye) through this same door. A gallery row with no mark never comes here:
+ * the gallery read gives it the same default veil (UNMARKED, SERVER-VEIL 18, E-69 point 2 (d)). (THE CLOSE, 2026-12-02: on the working line the party link
  * does NOT come here: its server read, migration 208, returns the share's veil, and
  * sanitizeDossier's `partyLink` road (VEIL-FIX R1, R4) applies it, failing closed to this same
  * default veil when the share is unmarked.)
@@ -906,7 +906,8 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
   // removes: a share marked with a veil (its deltas ride the reserved key inside
   // gallery_member_overrides) is projected through the one default set plus those
   // deltas, so a hidden fact is ABSENT from what renders, the Table View included. A
-  // share exported before the veil is unmarked and projects exactly as before.
+  // share exported before the veil is unmarked and is projected as a share marked with the
+  // default set, on every road (UNMARKED, above).
   // ⚠ CLIENT MIRROR: the server twin (_gallery_apply_veil in get_gallery_dossier) is a
   // migration and the owner's hand; until it lands the stored payload still carries the
   // veiled facts, and this projection is what keeps them off the page.

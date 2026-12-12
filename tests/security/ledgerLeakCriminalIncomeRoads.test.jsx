@@ -95,7 +95,7 @@ describe('6i (b) on 6h\'s two roads: no criminal income row at rest', () => {
     // the one row left prints the whole of the rows the page prints (FIGURES, the fifteenth chair's ARM P)
     expect(e.economicState.incomeSources).toEqual([{ source: 'Fishing', percentage: 100, desc: 'Boats at the landing.' }]);
     expect(e.economicState.safetyProfile.blackMarketCapture).toBeUndefined();
-    // anchored: the unmarked arm above serves this sentence on the same record
+    // anchored: the arm above finds this sentence in the same record as served
     expect(JSON.stringify(e)).not.toContain(SENTENCE);
   };
 

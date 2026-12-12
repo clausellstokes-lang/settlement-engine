@@ -129,8 +129,8 @@ describe('the owner bit travels to the client (row (f))', () => {
 // FAILS CLOSED ON THE LINK. Only the gallery export writes the `$veil` marker, so a town shared by link
 // alone carried no veil at all. With no marker the party link projects the DEFAULT veil — the same one
 // the export writes (galleryVeil.js :: writeShareVeil with no deltas), from that one builder. The
-// gallery read keeps an unmarked listed page as it is (pinned below) until the owner rules on the
-// already-listed pre-veil pages (the lane's STOP of 2026-11-10).
+// gallery read gives an unmarked listed page the same default veil (pinned below; UNMARKED,
+// SERVER-VEIL 18, the chair's E-69 point 2 (d)).
 describe('R4: the party link fails closed to the default veil', () => {
   const WITH_HOUSEKEEPING = { ...SETTLEMENT, coherenceNotes: ['housekeeping-note-text'] };
   it('a link-only town that was never exported hides what the default hides', async () => {

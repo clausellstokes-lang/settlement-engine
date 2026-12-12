@@ -7,8 +7,9 @@
  *   (a) a line naming a house the page hides whole is withheld (LL-7's own matcher over the
  *       projection's own hidden houses: `galleryVeil.js :: veilChronicle`);
  *   (b) a frozen page prints no line applied AFTER its copy was taken (the share's own time);
- *   the anchors: a share made before the veil, and a share with nothing hidden and no freeze,
- *   print the chronicle exactly as before; a house the DM opened keeps its lines.
+ *   the anchors: a share made before the veil is shown as the same share marked with the default set
+ *   (UNMARKED, SERVER-VEIL 18), and a share with nothing hidden and no freeze prints the chronicle exactly
+ *   as before; a house the DM opened keeps its lines.
  * The campaign member page's case is in `ledgerLeakChronicleRoads.test.jsx` (6h's road).
  */
 import { describe, it, expect, vi } from 'vitest';

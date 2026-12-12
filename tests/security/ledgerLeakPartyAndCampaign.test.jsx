@@ -12,7 +12,8 @@
  *
  * Both roads project the DEFAULT veil at rest (the marked-empty veil, `writeShareVeil({}, [])`)
  * through the gallery page's own door: each equals the gallery page at rest on the same record. A
- * gallery row with NO mark (a share exported before the veil) still projects exactly as before.
+ * gallery row with NO mark (a share exported before the veil) is shown as the same row marked with
+ * the default set (UNMARKED, SERVER-VEIL 18).
  * The server's answer is stood in for by the client twin of its sanitizer (`toPublicSafe`; the
  * cure's measure runs the real chain under PGlite: tools/measure-6h.measure.jsx).
  */
@@ -99,11 +100,11 @@ describe('6h: r2-8279 (the reader\'s town): the hidden guild and market on both 
       const page = await open(born);
       const text = JSON.stringify(page);
       expect(text).toContain(born.name); // anchored: the page is the town's
-      expect(text).not.toContain(GUILD); // anchored: the legacy arm above shows the same record's page printing it
-      expect(text).not.toContain(guildDesc); // anchored: the legacy arm above shows the same record's page printing it
-      expect(text).not.toContain('Whisper market'); // anchored: the legacy arm above shows the same record's page printing it
+      expect(text).not.toContain(GUILD); // anchored: the arm above finds it in the same record as served
+      expect(text).not.toContain(guildDesc); // anchored: the arm above finds the house in the same record as served and measures this
+      expect(text).not.toContain('Whisper market'); // anchored: the arm above finds it in the same record as served
       // 6d bites here: the criminal income row the hidden guild labels is withheld
-      // anchored: the legacy arm above serves this row on the same record
+      // anchored: the arm above finds this row in the same record as served
       expect(page.economicState.incomeSources.map(r => r.source)).not.toContain("Thieves' Guild Revenue");
       expect(page).toEqual(await galleryPage(born, writeShareVeil({}, [])));
     });
