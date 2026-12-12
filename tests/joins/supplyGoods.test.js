@@ -174,6 +174,27 @@ describe('supplyGoods: the chair\'s changes of G1 (its ruling of 05:45 UTC on 20
   });
 });
 
+describe('supplyGoods: the kit labels, written out as the goods they name (the chair\'s ruling of 06:02 UTC on 2026-12-12)', () => {
+  test.each([
+    ['Alchemical reagents and scribal supplies', ['reagents', 'paper']],
+    ['Alchemical reagents, rare minerals, and imported inks', ['reagents', 'rare_materials']],
+    ['Alchemical reagents, rare minerals, inks, and binding materials (bulk)', ['reagents', 'rare_materials']],
+    ['Rope, oakum, and rigging supplies', ['rope']],
+    ['Cordage, canvas, and vessel-maintenance supplies', ['rope', 'canvas']],
+    ['Cordage, tar, timber fittings, and bulk vessel supplies', ['rope', 'sawn_timber']],
+    ['Incense, ritual oil, and vestment materials', ['incense', 'cloth']],
+    ['Incense, ritual oil, sacred texts, and vestment cloth (bulk)', ['incense', 'books', 'cloth']],
+    ['Silk, fine dyes, and imported cloth', ['fine_cloth', 'dyes', 'cloth']],
+    ['Silk, fine dyes, exotic textiles, and finished luxury garments', ['fine_cloth', 'dyes', 'clothing']],
+  ])('%s', (label, goods) => {
+    expect(supplyGoodsOfName(label)).toEqual(goods);
+  });
+  test('the kit goods leave the list; religious supplies stays with its one name', () => {
+    for (const k of ['arcane_supplies', 'ship_stores', 'fine_cloth_goods']) expect(SUPPLY_GOODS[k], k).toBeUndefined();
+    expect(SUPPLY_GOODS.religious_supplies.names).toEqual(['religious items']);
+  });
+});
+
 describe('supplyGoods (e): a class of goods is one entry', () => {
   test.each(['Luxury materials', 'Replacement arms and basic equipment', 'Luxury goods', 'Raw materials', 'Building materials', 'Foraged goods', 'Contraband goods', 'Manufactured goods', 'Trade goods'])('%s is one entry', (n) => {
     expect(supplyGoodsOfName(n)).toHaveLength(1);
