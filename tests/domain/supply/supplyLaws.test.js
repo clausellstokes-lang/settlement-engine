@@ -85,9 +85,19 @@ describe('the twelve laws, each broken and held', () => {
     expect(things(law10(record(), hides().a))).toEqual(['export:boots', 'export:raw_hides', 'import:leather']);
     expect(law10(record(['Tanned leather'], ['Raw hides', 'Boots and shoes']), hides().a)).toEqual([]);
   });
-  it('LAW 11, nothing on a list that cannot be carried: a condition or a service on a list breaks it', () => {
-    expect(things(law11(record(['Fresh water (local oasis unavailable)'], ['Financial services (letters of credit)'])))).toEqual(['Financial services (letters of credit)', 'Fresh water (local oasis unavailable)']);
-    expect(law11(record(['Salt'], ['Raw hides']))).toEqual([]);
+  it('LAW 11, AS NARROWED (H3): a condition never stands on a list; a service stands where the account can say why', () => {
+    const t = { ...tables({ banking_houses: R([], ['finance']), caravan_masters_exchange: R([['finance']], ['commerce']), courthouse: R([], ['justice']) }), goods: { ...SUPPLY_GOODS, finance: { ...SUPPLY_GOODS.finance, reach: 'road' }, justice: { ...SUPPLY_GOODS.justice, reach: 'here' } } };
+    const banker = supplyAccount(input(['banking_houses', 'courthouse']), t);
+    expect(things(law11(record([], ['Financial services (letters of credit)', 'Legal services']), banker, t))).toEqual([]);
+    expect(things(law11(record(['Fresh water (local oasis unavailable)'], []), banker, t))).toEqual(['Fresh water (local oasis unavailable)']);
+    const closed = supplyAccount(input(['banking_houses'], {}, 'closed'), t);
+    expect(things(law11(record([], ['Financial services (letters of credit)']), closed, t))).toEqual(['Financial services (letters of credit)']);
+    const none = supplyAccount(input([]), t);
+    expect(things(law11(record([], ['Legal services']), none, t))).toEqual(['Legal services']);
+    const caravans = supplyAccount(input(['caravan_masters_exchange']), t);
+    expect(things(law11(record(['Financial services'], []), caravans, t))).toEqual([]);
+    expect(things(law11(record(['Financial services', 'Legal services'], []), banker, t))).toEqual(['Financial services', 'Legal services']);
+    expect(things(law11(record(['Financial services'], []), none, t))).toEqual(['Financial services']);
   });
   it('LAW 12, no fact rests on a likeness of names: a name the table does not resolve breaks it', () => {
     expect(things(law12(record(['Hides, sort of'], [])))).toEqual(['Hides, sort of']);

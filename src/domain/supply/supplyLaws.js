@@ -58,6 +58,9 @@ const kindOf = (g) => SUPPLY_GOODS[/** @type {keyof typeof SUPPLY_GOODS} */ (g)]
 /** @param {string} g */
 const carried = (g) => CARRIED_KINDS.includes(/** @type {any} */ (kindOf(g)));
 
+/** The road the account was worked on. @param {any} account @returns {'open' | 'closed'} */
+const roadOf = (account) => (account.road === 'closed' ? 'closed' : 'open');
+
 /** @typedef {{ law: number, thing: string, cls: string | null }} Breach */
 /** @param {number} law @param {string} thing @param {string | null} [cls] @returns {Breach} */
 const breach = (law, thing, cls = null) => ({ law, thing, cls });
@@ -218,14 +221,33 @@ export function law10(/** @type {any} */ record, /** @type {any} */ account) {
   return out;
 }
 
-/** LAW 11: nothing stands on a trade list that cannot be carried. */
-export function law11(/** @type {any} */ record) {
+/**
+ * LAW 11, AS NARROWED (H3, the chair's ruling of 07:58 UTC, point 5: "goods and services consumed or exported"): a
+ * CONDITION never stands on either list. A SERVICE stands on the EXPORT list where a house at work here gives it and the
+ * road is open; on the IMPORT list where a house here needs it, no house at work here gives it, its reach is the road and
+ * the road is open. A breach otherwise.
+ */
+export function law11(/** @type {any} */ record, /** @type {any} */ account, tables = SUPPLY_TABLES) {
+  const roadOpen = roadOf(account) === 'open';
+  /** @param {string} g */
+  const givenHere = (g) => !!account.goods[g] && account.goods[g].makers.some((/** @type {any} */ m) => m.kind === 'house');
+  /** @param {string} g */
+  const neededHere = (g) => Object.entries(account.houses).some(([, h]) => /** @type {any} */ (h).needs.some((/** @type {any} */ n) => !n.use && n.goods.includes(g)));
+  /** @param {string} g */
+  const reachRoad = (g) => /** @type {any} */ (tables.goods)[g]?.reach === 'road';
   /** @type {Breach[]} */
   const out = [];
-  for (const field of /** @type {const} */ (['primaryImports', 'primaryExports'])) {
+  for (const [field, side] of /** @type {const} */ ([['primaryImports', 'import'], ['primaryExports', 'export']])) {
     for (const n of listOf(record, field).names) {
-      const g = goodsOfListName(n);
-      if (g && g.some((k) => !carried(k))) out.push(breach(11, n));
+      const goods = goodsOfListName(n) || [];
+      const bad = goods.some((k) => {
+        const kind = kindOf(k);
+        if (kind === 'condition') return true;
+        if (kind !== 'service') return false;
+        if (side === 'export') return !givenHere(k) || !roadOpen;
+        return givenHere(k) || !reachRoad(k) || !neededHere(k) || !roadOpen;
+      });
+      if (bad) out.push(breach(11, n));
     }
   }
   return out;
@@ -244,6 +266,6 @@ export function law12(/** @type {any} */ record) {
 export function supplyLaws(record, account, tables = SUPPLY_TABLES) {
   const all = [law1(record, account), law2(record, account), law3(record, account), law4(record, account), law5(record, account, tables),
     law6(record, account, tables), law7(record, account), law8(record, account, tables), law9(record, account), law10(record, account),
-    law11(record), law12(record)].flat();
+    law11(record, account, tables), law12(record)].flat();
   return all.sort((x, y) => x.law - y.law || byCode(x.thing, y.thing));
 }

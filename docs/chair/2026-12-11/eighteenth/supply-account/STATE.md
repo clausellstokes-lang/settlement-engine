@@ -416,6 +416,14 @@ goods' own `class: true`. Red at the base: 2 of 48 (case 1's boots; the boots wi
 with the laws and the adapter). Plant P24 (the townsfolk take no finished good) red; P1 to P23 again, each red; sha256
 EQUAL after.
 
+## H3: LAW 11 NARROWED (BUILT, the commit after this line)
+
+The chair's ruling of 07:58 UTC, point 5. Law 11 reds: a condition on either list; a service on the export list that no
+house at work here gives, or where the road is closed; a service on the import list that a house at work here gives, or
+whose `reach` is `here`, or that no house here needs (a need, not a use), or where the road is closed. The account now
+carries `road` and `food` on its output (the laws read the road from it). Red at the base 1 of 14; green 14 of 14 (62 of
+62 with the account); plants L11, L11b, L11c each red, the other eleven again, each red; sha256 EQUAL after.
+
 ## RESUME PLAN (a successor starts here alone)
 
 READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), the record's

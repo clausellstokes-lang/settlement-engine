@@ -15,7 +15,9 @@ PLANTS = [
   ('L8 a missing middle step on one list passes', "      if (!exports.has(raw) || !imports.has(worked)) out.push(", "      if (!exports.has(raw) && !imports.has(worked)) out.push("),
   ('L9 a false reason passes', "      if (homeTaken) out.push(breach(9, `${id}:${g}`));", ""),
   ('L10 a list cut short passes', "  for (const e of account.exports) if (!exports.has(e.good)) out.push(breach(10, `export:${e.good}`));", ""),
-  ('L11 a service on a list passes', "      if (g && g.some((k) => !carried(k))) out.push(breach(11, n));", "      if (g && g.some((k) => kindOf(k) === 'condition')) out.push(breach(11, n));"),
+  ('L11 a service exported that no house here gives', "        if (side === 'export') return !givenHere(k) || !roadOpen;", "        if (side === 'export') return false;"),
+  ('L11b a service imported that a house here gives', "        return givenHere(k) || !reachRoad(k) || !neededHere(k) || !roadOpen;", "        return false;"),
+  ('L11c a condition on a list passes', "        if (kind === 'condition') return true;", "        if (kind === 'condition') return false;"),
   ('L12 a name matched by likeness', "  const whole = supplyGoodsOfName(name);", "  const whole = supplyGoodsOfName(name) || supplyGoodsOfName(String(name).split(',')[0]);"),
 ]
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()

@@ -478,6 +478,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   const tradeThrough = roadOpen ? houseIds.filter((id) => sound.has(id) && /** @type {any} */ (recipeOf.get(id)).tradeHouse) : [];
 
   return {
+    road: input.road, food: input.food,
     houses, goods: goodsOut, imports, exports, grounds: groundsOut, causes, tradeThrough, noRecipe,
     refused: refused.sort((x, y) => byCode(`${x.house}|${x.field}|${x.good}`, `${y.house}|${y.field}|${y.good}`)),
   };
