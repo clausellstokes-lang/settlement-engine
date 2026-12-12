@@ -255,3 +255,44 @@ export const PLACE_GIVES = {
   fresh_water: ['water:river', 'water:coast'], trade_access: ['route:road', 'route:river', 'route:port', 'route:crossroads'],
   harbour: ['route:port'], water_power: ['water:river'],
 };
+
+// ── THE CHAIR'S RULING OF BATCH 1 (its message to SUPPLY 2, queued 06:49:58 UTC on 2026-12-12), applied here so the
+// proposal above stays as it was proposed. Every row not named stands. `uses`: what a house takes where it is made here
+// and never buys (three lists at most, each ordered like a need). Goods the ruling adds to the goods table: PENDING_GOODS.
+export const PENDING_GOODS = { tallow: 'raw' };
+const FUEL = ['charcoal', 'firewood'];
+const R = {
+  mills_2_5: { dw: [] },
+  butchers_3_8: { makes: ['meat', 'raw_hides', 'tallow'] },
+  chandler: { needs: [['tallow', 'beeswax']] },
+  inns_and_taverns_district: { needs: [['ale', 'beer', 'wine', 'grain'], ['grain', 'bread', 'meat']] },
+  coaching_inn: { needs: [['ale', 'beer', 'wine', 'grain'], ['grain', 'bread', 'meat'], ['animal_feed', 'grain']] },
+  almshouse: { needs: [['grain', 'bread']] },
+  workhouse: { needs: [['grain', 'bread']] },
+  alchemist_quarter: { needs: [['herbs'], ['precious_metals', 'bar_iron']] },
+  sage_s_quarter: { needs: [['paper', 'paper_materials']], uses: [['rare_texts']] },
+  black_market: { needs: [], makes: ['crime'], sentence: 'a market of crime: no house of crime makes a carried good' },
+  bakers_5_15: { needs: [['flour', 'grain']], uses: [FUEL] },
+  wizard_s_tower: { needs: [['ley_line'], ['reagents']], uses: [['paper', 'books']] },
+  beast_trainers: { needs: [['livestock', 'draft_horses']], uses: [['meat', 'animal_feed']] },
+  toll_bridge: { needs: [['trade_access']], uses: [['stone', 'timber']] },
+  public_bathhouse: { needs: [['fresh_water']], uses: [['firewood', 'charcoal', 'coal']] },
+  apothecary_district: { needs: [['herbs']], uses: [['honey']] },
+  multiple_monasteries: { needs: [], uses: [['candles', 'incense'], ['paper']], sentence: 'a house of prayer: its work depends on no supply' },
+  parish_churches_10_30: { needs: [], uses: [['candles', 'incense']], sentence: 'a house of prayer: its work depends on no supply' },
+  city_hall: { needs: [], uses: [['paper']], sentence: 'rule and record: its work depends on no supply' },
+  multiple_courthouses: { needs: [], uses: [['paper']], sentence: 'courts: their work depends on no supply' },
+  hired_blades: { needs: [], uses: [['arms']], sentence: 'fighters for hire: their work depends on no supply' },
+  rookery: { needs: [], uses: [['grain']], sentence: 'a loft of message birds: its work depends on no supply' },
+  river_ferry: { needs: [], uses: [['river_craft']], sentence: 'a crossing: its work depends on no supply' },
+  assay_office: { needs: [], uses: [['precious_metals', 'precious_ore']], sentence: 'an assay: its work depends on no supply' },
+  brothel_red_light_district: { needs: [], uses: [['wine', 'ale', 'beer']], sentence: 'its work depends on no supply' },
+  enchanter_s_shop: { needs: [['reagents']], uses: [['gems', 'precious_metals']] },
+  dungeon_delving_supply_district: { needs: [['arms', 'bar_iron'], ['precious_metals']], uses: [['rope']] },
+  multiple_adventurers_guilds: { needs: [], uses: [['arms', 'fine_arms'], ['potions', 'herbal_remedies']], sentence: 'adventurers: their work depends on no supply' },
+};
+for (const h of HOUSES) if (R[h.id]) Object.assign(h, R[h.id], { ruled: 'changed by the ruling' });
+// B (1): the four stand-in pairs that share no good are removed at the build (coal deposits for iron deposits, date
+// palms for grain fields, gemstone deposits for precious metal veins, stone quarry for iron deposits).
+export const STANDIN_REMOVED = [['coal_deposits', 'iron_deposits'], ['date_palms', 'grain_fields'], ['gemstone_deposits', 'precious_metals'], ['stone_quarry', 'iron_deposits']];
+// A.1: the services' field is `reach: 'here' | 'road'` on every service (the account's name, for `overRoad`).

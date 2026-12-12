@@ -19,7 +19,7 @@ Written 06:36 UTC on 2026-12-12.
 | The base's reds, by name (one run of the ten files) | `proseWiringCensus.walker` 9, `observedShapeReaders.walker` 4, `proseNumerics` 3, `voiceMechanics` 2, `espionageDormancyFence` 1, `guidanceRegistry.walker` 1, `playerFilesAtRest` 1, `styleShorthandLonghand.walker` 1, `sectionHelp` 1, `editCorpusRatchet` 3 (of 8): each equal to SUPPLY 1's count, 26 failures in all, nothing new |
 | The three push gates | read in the hook of this sitting's first push (below) |
 
-## G2b BATCH 1: THE PROPOSAL (PUSHED, AWAITING THE CHAIR'S RULING)
+## G2b BATCH 1: THE PROPOSAL (PUSHED `503651789374`; RULED, see below)
 
 THE FILE: `data/G2b-batch1.tsv`, written by `tools/g2b-batch1.mjs` from the rows held as data in
 `tools/g2b-batch1-rows.mjs` (the build reads the same rows once ruled); the batch's ids in `data/G2b-batch1-ids.txt`.
@@ -100,29 +100,73 @@ market gives selling, the fisher's landing wins the fishery, the fishmonger salt
 transport; the harbour master gives tolls and governance; the great library needs paper and texts and gives teaching;
 the mine, salt works and quarry win their grounds; the apothecary makes remedies.
 
-## FIELDS THE ACCOUNT READS (this seat's names, until the chair settles the account seat's)
+## THE CHAIR'S RULING OF BATCH 1, HELD (its message queued 06:49:58 UTC on 2026-12-12, read 06:52 UTC)
 
-`wins` (a recipe's grounds, any one serves); `class` (a good's mark, `true`); `overRoad` (a service's mark, `true`);
-`tradeHouse` (a recipe's mark, `true`). Built with batch 1's commit.
+BATCH 1 RULED: every row not named stands as proposed; build in one commit, its sha to the chair at once. What it rules:
+A.1 FIELD NAMES: `wins` (recipe), `class: true` (good), `reach: 'here' | 'road'` ON EVERY SERVICE (the account's name,
+replacing this seat's `overRoad`), `tradeHouse: true` (recipe). A.2 A SECOND LIST, `uses`: what a house takes where it is
+made here and NEVER BUYS (three lists at most, ordered like a need; never brought in, never makes the house short, never
+stops a sale); `needs` stays for what the work depends on. The test: a READ dependency (TDN, HTI, MAT, RUNS, IWN, a
+line's raw inputs) is a need; what a table says a house uses up (FGD) is a use; a JUDGED fact is a need only where the
+house's own product is made of it, else a use; a house with no need keeps a sentence. A.3 THE ONE-STEP RULE: a raw good
+stands beside its own worked good in a list only where the house itself works either; every member made here is taken.
+A.4 WHAT A HOUSE MAKES DECIDES A SALE: write as made only what it truly makes, never a good it also needs. B (1) A GROUND
+GIVES ITS GOODS WITH NO HOUSE, as read; THE FOUR STAND-IN PAIRS THAT SHARE NO GOOD ARE REMOVED AT THE BUILD (coal deposits
+for iron deposits, date palms for grain fields, gemstone deposits for precious metal veins, stone quarry for iron
+deposits), kept here as found, the pin following the ruling. B (2) the two forms of a house of trade accepted; a house of
+trade takes no good of the trade itself (the caravanserai's fodder is its own and stands). B (3) the six services over
+the road, the 13 classes and the conditions accepted. `water:coast` FOR FRESH WATER IS READ: `src/generators/economy/
+viability.js :: deriveWaterDependencyAnalysis` counts coastal terrain or a port route as water for a works ("no river or
+coast", its line 199); it stays. C: 28 ROWS CHANGED (mills 2-5 does no mill's work; butchers make tallow; TALLOW JOINS
+THE GOODS, raw, one name; the chandler needs tallow or beeswax; the inns brew where no brewer stands; grain first for
+the almshouse and workhouse; the alchemists no longer need the reagents they make; the sages use rare texts; the black
+market makes crime alone, and NO HOUSE OF CRIME MAKES A CARRIED GOOD, which binds batch 2's smugglers; eighteen needs
+become uses). D: A TERRAIN GIVES NO GOOD; the grounds alone do; the look city's timber is brought in. E: batch 2 is
+sorted by the test of A.2 before it is ruled.
+
+APPLIED, NOT BUILT: the ruling stands as one block at the end of `tools/g2b-batch1-rows.mjs` (`R`, `PENDING_GOODS`,
+`STANDIN_REMOVED`), so the proposal above it reads as proposed; `tools/g2b-batch1.mjs` checks `uses` and that no house
+needs or uses what it makes (clean, 28 rows marked "changed by the ruling" in `data/G2b-batch1.tsv`, which now carries a
+`uses` column); `tools/g2b-emit.mjs` emits `uses`. The marks of a changed row still name the facts as proposed: the
+ruling is its mark. WHY NOT BUILT IN THIS SITTING: the seat stood at about 255,000 of its 300,000 line when the ruling
+came; the commit touches both tables and both tests and adds a good (`tallow`) whose name no walked table holds, which
+the goods test refuses unless an arm admits a ruled good; it could not be pushed whole under the line.
+
+## FIELDS THE ACCOUNT READS (SETTLED BY THE CHAIR'S RULING OF BATCH 1)
+
+`wins` (a recipe's grounds, any one serves); `uses` (a recipe's lists taken where made here, never bought); `class`
+(a good's mark, `true`); `reach` (`'here'` or `'road'`, on every service); `tradeHouse` (a recipe's mark, `true`). To be
+built with batch 1's commit.
+
+## THE CLOSE
+
+`SUPPLY 2 BUILT` at the tip of the push that carries this line (its sha in the close message): proposals only. Batch 1 proposed (`503651789374`) and RULED (the ruling applied to
+the rows, not yet built), batch 2 proposed in three files; NO RECIPE IS BUILT IN THIS SITTING: 281 ids still owed. The
+seat closes at its line by its own estimate. The owed arm on the look's move commit stays OWED, by that sha.
 
 ## RESUME PLAN (SUPPLY 2; a successor starts here alone)
 
-1. Batch 1 PROPOSED (`503651789374143ff416c06b4ed0026250582a0e`), sent to the chair at about 06:40 UTC. ON THE
-   RULING (find it in `CHAIR-HANDOFF-EIGHTEENTH.md` on the record, an entry after E-93 naming SUPPLY 2): first edit
-   `tools/g2b-batch1-rows.mjs` (and any batch 2 row a share points to) by the ruling's changes and run
-   `tools/g2b-batch1.mjs data/G2b-batch1-ids.txt` until clean; then ONE COMMIT, red first, as the start file words it:
-   (a) in `src/data/supplyRecipes.js`: `recipe()` and the typedef take `wins` (ground keys) and `tradeHouse` (true);
-   paste the output of `node tools/g2b-emit.mjs data/G2b-batch1-ids.txt "<ruling entry>"` (consts, then entries into
-   `SUPPLY_RECIPES`); drop exactly those 89 ids from `SUPPLY_RECIPES_OWED`; each ground's `gives` from
-   `GROUNDS` of the rows file; `SUPPLY_PLACE_GIVES` from `PLACE_GIVES`; (b) in `src/data/supplyGoods.js`: `class: true`
-   on the 13 goods of `CLASSES`, `overRoad: true` on the 6 services of `SERVICES`; (c) in the two tests, read whole
-   first: the entry's allowed keys grow by `wins`, `tradeHouse`; arms: no recipe or ground names a class; `wins` names
-   grounds and counts as a need; a house of trade makes a service only; `overRoad` only on services; the owed list
-   exactly the rest; THE SEVEN CASES as hand-built arms on the two tables alone (SUPPLY 1's RESUME PLAN step 3 names
-   them; the look city's answers are in this file under batch 1); a plant for each arm, each file restored, sha256 equal.
-   Tests by name through `sh scripts/gate-tail.sh`; the base reds held at "no more"; the sha to the chair at once.
-2. Batch 2 PROPOSED in three files (above); on each ruling, ONE COMMIT of the same form, the last emptying the owed
-   list. `node tools/g2b-facts.mjs <ids> <out>` lists, for each id, its catalogue rows and every table row naming it.
+1. BUILD BATCH 1, FIRST AND AT ONCE: it is RULED (above); the account's seat waits on its sha. ONE COMMIT, red first:
+   (a) `src/data/supplyGoods.js`: the good `tallow` (raw, names `['tallow']`) with an arm in its test that admits a good
+   the chair rules in by name (the ruling's message of 06:49 UTC), so the walk's "invented name" plant still reds for
+   any other; `class: true` on the 13 goods of `CLASSES`; `reach: 'road'` on the six services of `SERVICES` marked
+   true, `reach: 'here'` on the other twelve. (b) `src/data/supplyRecipes.js`: `recipe()` and its typedef take `wins`,
+   `uses` (frozen like `needs`) and `tradeHouse`; paste `node tools/g2b-emit.mjs data/G2b-batch1-ids.txt "<the record's
+   entry of the ruling>"` (consts, then entries); drop exactly those 89 ids from `SUPPLY_RECIPES_OWED` (192 stay, its
+   ceiling lowered); each ground's `gives` from `GROUNDS`; remove the four pairs of `STANDIN_REMOVED` from
+   `standsInFor`; `SUPPLY_PLACE_GIVES` from `PLACE_GIVES`. (c) The two tests, each read whole first: the entry's allowed
+   keys grow by `wins`, `uses`, `tradeHouse`; arms: no recipe or ground names a class; `wins` names grounds and counts as
+   a need; `uses` at most three, never bought (no carried-only arm needed beyond the shape); no house needs or uses what
+   it makes; a house of trade makes a service only and takes no good of trade; no house of crime makes a carried good;
+   `reach` on every service and on nothing else; the owed list exactly the rest; THE SEVEN CASES as hand-built arms on
+   the two tables alone (SUPPLY 1's RESUME PLAN step 3; the look city's answers in this file under batch 1, the timber
+   brought in because a terrain gives no good). A plant for each arm, each file restored, sha256 equal. Tests by name
+   through `sh scripts/gate-tail.sh`; the base's ten reds held at "no more"; the sha to the chair at once.
+2. Batch 2 PROPOSED in three files (above), NOT YET SORTED BY THE TEST OF A.2: before the chair rules it, move each
+   row's JUDGED needs that the product is not made of into `uses`, take carried goods out of every house of crime's
+   `makes` (the smugglers' contraband), apply the one-step rule, re-run `tools/g2b-batch2.mjs` (teach it `uses` as
+   `g2b-batch1.mjs` now checks it), push, send. On each ruling, ONE COMMIT of batch 1's form, the last emptying the
+   owed list. `node tools/g2b-facts.mjs <ids> <out>` lists, for each id, its catalogue rows and every table row naming it.
 3. OWED last, only if the line holds it: the pick of `2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a` and its arm (E-89
    point 4).
 
@@ -509,7 +553,7 @@ G2b that the chair rules takes it or makes it, JUDGED with its source; none for 
 | bulk vessel supplies | Cordage, tar, timber fittings, and bulk vessel supplies |
 | ritual oil | Incense, ritual oil, and vestment materials; Incense, ritual oil, sacred texts, and vestment cloth (bulk) |
 
-## WHERE THE SEAT STANDS: THE CLOSE
+## WHERE SUPPLY 1 STOOD: ITS CLOSE
 
 `SUPPLY 1 BUILT e50f0ac407` (G0, G1 with its changes and its kit labels, G2a; G2a itself is `8f0c9a5b2b`). The seat closes at its context line by its own estimate:
 G2b's table of 281 rows and 33 grounds cannot be pushed whole in what is left.
