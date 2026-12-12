@@ -1277,7 +1277,9 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
    THE OWNER'S FACE (LOOK FRAME 5, unit C2, 2026-12-12), the samples' owner's bar promoted (look-rail.css): the kit's verbs in
    the bar's ink, their underline in its quiet ink; the choice of view at the bar's right on the name's line, the view shown
    in the gold and not underlined; the five steps on a line of their own under a rule of the quiet ink, the current one in
-   the gold. No new colour. */
+   the gold. No new colour.
+   THE PENCIL (LOOK FRAME 6, unit P, 2026-12-12; E-81 point 4 (i)): the rename primitive's pencil is not drawn in the bar, in no
+   state, and its box takes no room in the name's line; one plain rule inside the name, the primitive not edited. */
 
 .lk-db {
   --lk-db-ground: #1B1408;
@@ -1294,6 +1296,7 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 .lk-db__seal { display: inline-flex; flex: none; line-height: 0; }
 .lk-db__id { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
 .lk-db__name { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; line-height: 1.2; color: var(--lk-db-gold); overflow-wrap: anywhere; }
+.lk-db__name .editable-pencil { position: absolute; width: 0; overflow: hidden; visibility: hidden; }
 .lk-db__facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); }
 .lk-db__tier { font-weight: 700; text-transform: capitalize; }
 .lk-db .lk-word { color: var(--lk-db-gold); }
