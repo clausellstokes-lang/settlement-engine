@@ -1,7 +1,7 @@
 # THE CORPUS (720 births) BY THE ACCOUNT
 
-Written 12:47 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit D), on the tree of its commit. Old beside new:
-this file as of `cd71eacbac` (unit K's rows); every movement is unit D's (`D-run.md`, by `tools/oldnew-run.mjs`).
+Written 13:02 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit K2), on the tree of its commit. Old beside new:
+this file as of `1b02459930` (unit D); every movement is unit K2's (`K2-run.md`, by `tools/oldnew-run.mjs`).
 
 Houses with no recipe yet: 0. Roads: [["open",666],["closed",54]]. Food: [["over",195],["fed",18],["short",507]]. House states: [["short",498],["sound",26473],["stopped",139],["strained",2]].
 
@@ -17,7 +17,7 @@ malt 1
 
 Towns with a house on land the record does not name: 356. By house: subsistence_farming 199; common_grazing_land 152; farmland 97; fisher_s_landing 29; woodcutter_s_camp 28; shepherd_collective 22; hunter_s_lodge 21; shepherd 18; fishing_community 13; peat_cutter 9; wildfowler 2; beekeeper 2.
 
-Goods held, by reason (goods in towns): food 900; ownUse 229; unnamedLand 598; worked 3804.
+Goods held, by reason (goods in towns): food 900; ownUse 229; toOrder 58; unnamedLand 598; worked 3802.
 
 ## (f) Goods given by a house on unnamed land, by house and good (towns), and the home ground's goods never taken
 
@@ -51,24 +51,24 @@ planar_traders 2
 | thorp | 1 | 5 | 1 | 3 |
 | hamlet | 2 | 7 | 2 | 4 |
 | village | 6 | 11 | 4 | 5 |
-| town | 13 | 17 | 10 | 10 |
+| town | 13 | 16 | 10 | 10 |
 | city | 20 | 33 | 12 | 16 |
 | metropolis | 21 | 39 | 13 | 18 |
 
 | Law | Class | Breaches |
 |---|---|---|
-| 10 | BREACH | 15845 |
+| 10 | BREACH | 15796 |
 | 11 | BREACH | 291 |
 | 12 | BREACH | 776 |
 | 1 | BREACH | 5306 |
 | 1 | condition | 2 |
 | 1 | noRoad | 435 |
-| 2 | BREACH | 10741 |
+| 2 | BREACH | 10692 |
 | 2 | foodHeld | 1 |
 | 2 | noRoad | 264 |
 | 2 | service | 6116 |
 | 3 | BREACH | 3130 |
-| 4 | BREACH | 1153 |
+| 4 | BREACH | 1160 |
 | 5 | BREACH | 168 |
 | 5 | groundUnworkable | 507 |
 | 7 | BREACH | 1125 |

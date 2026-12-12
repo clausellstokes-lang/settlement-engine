@@ -74,9 +74,10 @@ describe('supplyRecipes: one entry a house of the catalogue, or the owed list', 
 describe('supplyRecipes: the shape of a recipe (R1 to R4, R6, R8 to R10)', () => {
   test.each(ENTRIES)('%s', (id, r) => {
     const fields = Object.keys(r).sort();
-    expect(fields.filter((f) => !['ruling', 'wins', 'uses', 'tradeHouse', 'deposit', 'ownUse', 'wants'].includes(f)), 'R6: exactly the closed fields, no source').toEqual(['doesWorkOf', 'facts', 'makes', 'needs']);
+    expect(fields.filter((f) => !['ruling', 'wins', 'uses', 'tradeHouse', 'deposit', 'ownUse', 'wants', 'toOrder'].includes(f)), 'R6: exactly the closed fields, no source').toEqual(['doesWorkOf', 'facts', 'makes', 'needs']);
     if ('deposit' in r) { expect(r.deposit, 'deposit: true or absent').toBe(true); expect((r.wins ?? []).length, 'deposit only with wins').toBeGreaterThan(0); }
     if ('ownUse' in r) expect(r.ownUse, 'ownUse: true or absent').toBe(true);
+    if ('toOrder' in r) { expect(r.toOrder.length, 'toOrder: one good at least').toBeGreaterThan(0); expect(Object.isFrozen(r.toOrder)).toBe(true); for (const g of r.toOrder) { expect(carried(g), `toOrder: ${g} carried`).toBe(true); expect(r.makes, `toOrder: ${g} not also its trade`).not.toContain(g); } }
     const wants = r.wants ?? [];
     expect(wants.length, 'three wants at most').toBeLessThanOrEqual(3);
     for (const w of wants) { expect(w.length).toBeGreaterThan(0); for (const g of w) expect(SUPPLY_GOODS[g], `want: ${g}`).toBeDefined(); }
@@ -113,7 +114,7 @@ describe('supplyRecipes: the rulings of G2b batch 1 (E-94 point 5)', () => {
   });
   test('no house needs or uses what it makes', () => {
     const own = [];
-    for (const [id, r] of ENTRIES) for (const g of [...r.needs.flat(), ...(r.uses ?? []).flat(), ...(r.wants ?? []).flat()]) if (r.makes.includes(g)) own.push(`${id}: ${g}`);
+    for (const [id, r] of ENTRIES) for (const g of [...r.needs.flat(), ...(r.uses ?? []).flat(), ...(r.wants ?? []).flat()]) if (r.makes.includes(g) || (r.toOrder ?? []).includes(g)) own.push(`${id}: ${g}`);
     expect(own).toEqual([]);
   });
   test('a house of trade gives a service only and takes no good of the trade (the caravanserai\'s fodder is its own, ruled)', () => {
@@ -207,9 +208,10 @@ describe('supplyRecipes: UNIT K\'S ROWS, as the chair ruled list K (E-107 point 
     for (const id of K_MILITARY) { expect(SUPPLY_RECIPES[id].needs, id).toContainEqual(['arms', 'bows', 'bar_iron']); expect(SUPPLY_RECIPES[id].needs, id).not.toContainEqual(['arms', 'bar_iron']); }
     expect(SUPPLY_RECIPES.dungeon_delving_supply_district.needs).toContainEqual(['arms', 'bar_iron']);
   });
-  test('THE BLACKSMITH AND THE BLACKSMITHS (3 TO 10) MAKE ARMS beside tools; the houses that make arms are exactly three', () => {
-    for (const id of ['blacksmith', 'blacksmiths_3_10']) expect(SUPPLY_RECIPES[id].makes, id).toEqual(['tools', 'nails', 'metal_goods', 'arms']);
-    expect(ENTRIES.filter(([, r]) => r.makes.includes('arms')).map(([id]) => id).sort()).toEqual(['blacksmith', 'blacksmiths_3_10', 'specialized_metalworkers']);
+  test('UNIT K2 (E-111 point 2 (b)): THE BLACKSMITH AND THE BLACKSMITHS (3 TO 10) MAKE ARMS TO ORDER; their tools, nails and metal goods stay their trade; arms are the trade of one house', () => {
+    for (const id of ['blacksmith', 'blacksmiths_3_10']) { expect(SUPPLY_RECIPES[id].makes, id).toEqual(['tools', 'nails', 'metal_goods']); expect(SUPPLY_RECIPES[id].toOrder, id).toEqual(['arms']); }
+    expect(ENTRIES.filter(([, r]) => r.makes.includes('arms')).map(([id]) => id).sort()).toEqual(['specialized_metalworkers']);
+    expect(ENTRIES.filter(([, r]) => r.toOrder).map(([id]) => id).sort()).toEqual(['blacksmith', 'blacksmiths_3_10']);
   });
   test('A SHARED RECIPE IS SPLIT where the change is not true of every id: the part-time smith, the divine healer, the other houses of magic', () => {
     const smith = SUPPLY_RECIPES.resident_smith_part_time;

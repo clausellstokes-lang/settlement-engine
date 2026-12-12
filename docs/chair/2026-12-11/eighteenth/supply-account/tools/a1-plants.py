@@ -56,6 +56,10 @@ PLANTS = [
   ('P50 a stopped winner opens it (SUPPLY 4)', "houseIds.some((id) => sound.has(id) && /** @type {any} */ (recipeOf.get(id)).wins.includes(key)));", "houseIds.some((id) => (sound.has(id) || at.get(id) === 'stopped') && /** @type {any} */ (recipeOf.get(id)).wins.includes(key)));"),
   ('P51 the goods\' makers ungated (SUPPLY 4)', "  for (const key of groundKeys) if (groundGives(key, sound)) for (const g of givesOf(key))", "  for (const key of groundKeys) if (groundUsable(key)) for (const g of givesOf(key))"),
   ('P52 the grounds\' use ungated (SUPPLY 4)', "    else if (!groundGives(key, sound)) use = 'unworked';\n", ""),
+  ('P53 a good made to order no home source (SUPPLY 4, K2)', "      if (makesHere(id).includes(g) || r.toOrder.includes(g)) out.push", "      if (makesHere(id).includes(g)) out.push"),
+  ('P54 a good made to order sold (SUPPLY 4, K2)', "        else if (toOrderOnly) heldBecause = 'toOrder';\n", ""),
+  ('P55 a good made to order said made where no one takes it (SUPPLY 4, K2)', "goodsOut[g]?.makers.some((/** @type {Source} */ m) => m.kind === 'house' && m.key === id));", "true);"),
+  ('P56 the townsfolk take a good made to order as a finished good (SUPPLY 4, K2)', "    ...houseIds.filter((id) => sound.has(id)).flatMap((id) => makesHere(id)),", "    ...houseIds.filter((id) => sound.has(id)).flatMap((id) => [...makesHere(id), .../** @type {any} */ (recipeOf.get(id)).toOrder]),"),
 ]
 # P17 (a label added to a predicate of src/domain/foodSurplus.js) touches another file: run by hand, in STATE.
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()

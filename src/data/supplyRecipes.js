@@ -26,7 +26,9 @@
  * 10:07 UTC) adds `wants`, the shape of `needs`: taken at home where made, brought in where the road is open and none is
  * made here, done without where it is closed; never a shortage (the engine's demand table, a consumer of finished goods).
  * UNIT K (E-107 point 2 (c) to (g)) writes the rest of that table's rows as the chair ruled them; the bows follow arms in
- * every military need; a recipe shared by an id the change is not true of is split, equal to what it was.
+ * every military need; a recipe shared by an id the change is not true of is split, equal to what it was. UNIT K2 (E-111
+ * point 2 (b)) adds `toOrder`: the carried goods a house makes TO ORDER, a home source for every taker here, with no end of
+ * its own (where no one here takes one it is not made, sold or listed); never also its `makes`.
  *
  * THE GROUNDS (R5): one entry a ground of RESOURCE_DATA. `gives` the goods it gives (G2b batch 1, ruled E-94 point 5;
  * a ground gives its goods with no house that wins it, and a terrain gives none); `standsInFor` the grounds it stands
@@ -60,6 +62,7 @@ import { SUPPLY_GOODS, CARRIED_KINDS } from './supplyGoods.js';
  *   deposit?: true,
  *   ownUse?: true,
  *   wants?: readonly (readonly string[])[],
+ *   toOrder?: readonly string[],
  * }} SupplyRecipe
  */
 /** @typedef {{ gives: readonly string[], standsInFor: readonly string[] }} SupplyGround */
@@ -70,6 +73,7 @@ const recipe = (r) => Object.freeze({
   ...(r.wins ? { wins: Object.freeze([...r.wins]) } : {}),
   ...(r.uses ? { uses: Object.freeze(r.uses.map((n) => Object.freeze([...n]))) } : {}),
   ...(r.wants ? { wants: Object.freeze(r.wants.map((n) => Object.freeze([...n]))) } : {}),
+  ...(r.toOrder ? { toOrder: Object.freeze([...r.toOrder]) } : {}),
   needs: Object.freeze(r.needs.map((n) => Object.freeze([...n]))),
   makes: Object.freeze([...r.makes]),
   doesWorkOf: Object.freeze([...r.doesWorkOf]),
@@ -216,8 +220,9 @@ const R_BARGE_AND_RIVER_TRANSPORT_COMPANY = recipe({ uses: [['river_craft']], wa
 // Its own hives forage the land: it takes no supply (the row's sentence; unit W moved it here). By K2 (c) it wins the
 // foraging grounds, its home ground first, and makes their honey and wax by derivation.
 const R_BEEKEEPER = recipe({ wins: ['foraging_areas', 'ancient_grove', 'marshlands'], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12); K2, the chair\'s K-rulings (09:03 UTC on 2026-12-12)' });
-// Unit K: the blacksmith and the blacksmiths (3 to 10) make arms beside tools (the engine's "Quality tools and weapons").
-const R_BLACKSMITH = recipe({ needs: [['bar_iron', 'iron_ore'], ['charcoal', 'coal']], makes: ['tools', 'nails', 'metal_goods', 'arms'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12); unit K, E-107 point 2' });
+// Unit K: the blacksmith and the blacksmiths (3 to 10) make arms (the engine's "Quality tools and weapons"); unit K2: TO ORDER,
+// for whoever here takes them (the engine's smith covers local demand); its tools, nails and metal goods stay its trade.
+const R_BLACKSMITH = recipe({ needs: [['bar_iron', 'iron_ore'], ['charcoal', 'coal']], makes: ['tools', 'nails', 'metal_goods'], toOrder: ['arms'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12); unit K, E-107 point 2; unit K2, E-111 point 2 (b)' });
 // Unit K split it from the blacksmith, equal to that recipe before K: it repairs tools and makes no arms.
 const R_RESIDENT_SMITH_PART_TIME = recipe({ needs: [['bar_iron', 'iron_ore'], ['charcoal', 'coal']], makes: ['tools', 'nails', 'metal_goods'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12); unit K, E-107 point 2 (d) (v)' });
 const R_BREWER = recipe({ needs: [['malt', 'grain'], ['hops'], ['fresh_water']], makes: ['ale', 'beer'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });

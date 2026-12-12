@@ -583,6 +583,34 @@ describe('the arms of law', () => {
     expect(peat.goods.coal.makers.map((m) => m.key)).toEqual(['coal_deposits', 'peat_cutter']);
     expect(peat.grounds.coal_deposits.use).toBe('worked');
   });
+  it('UNIT K2 (E-111 point 2 (b)): A GOOD MADE TO ORDER: a home source for every taker here; where no one here takes it, it is not made, sold, kept or listed', () => {
+    const smith = R([], ['tools'], { toOrder: ['arms'] });
+    const t = tables({ blacksmith: smith, garrison: R([['arms', 'bows', 'bar_iron']], ['defence']), warden_s_lodge: R([], ['defence'], { wants: [['arms', 'bows']] }), specialized_metalworkers: R([], ['arms']) }, {});
+    // a village with a smith and no taker of arms: no arms anywhere in the account
+    const village = supplyAccount(town(['blacksmith'], {}, { tier: 'village' }), t);
+    expect(village.goods.arms).toBe(undefined);
+    expect(village.exports.map((e) => e.good)).toEqual(['tools']);
+    expect(village.houses.blacksmith.makes).toEqual(['tools']);
+    // a town with a smith and a garrison: the garrison's need and the warden's want met at home; arms used here, never sold
+    const tn = supplyAccount(town(['blacksmith', 'garrison', 'warden_s_lodge'], {}, { tier: 'town' }), t);
+    expect(tn.houses.garrison.needs[0]).toMatchObject({ met: 'home', taken: [{ good: 'arms', from: { kind: 'house', key: 'blacksmith' } }] });
+    expect(tn.houses.warden_s_lodge.needs[0]).toMatchObject({ want: true, met: 'home' });
+    expect(tn.goods.arms).toMatchObject({ makers: [{ kind: 'house', key: 'blacksmith' }], takers: ['garrison', 'warden_s_lodge'], ends: ['used'], soldBecause: null, heldBecause: 'toOrder' });
+    expect(exportOf(tn, 'arms')).toBe(null);
+    expect(importOf(tn, 'arms')).toBe(null);
+    expect(tn.houses.blacksmith.makes).toEqual(['arms', 'tools']);
+    expect(tn.houses.households.needs.find((n) => n.key === 'finished').goods).not.toContain('arms');
+    // beside a house whose trade is arms, arms are sold by the rule of a made good
+    const trade = supplyAccount(town(['blacksmith', 'garrison', 'specialized_metalworkers'], {}, { tier: 'town' }), t);
+    expect(exportOf(trade, 'arms')).toEqual({ good: 'arms', makers: ['blacksmith', 'specialized_metalworkers'], because: 'usedAsIs' });
+    // the smith short: no arms to order, the garrison brings them in
+    const short = supplyAccount(town(['blacksmith', 'garrison'], {}, { tier: 'town' }), tables({ ...t.recipes, blacksmith: R([['bar_iron']], ['tools'], { toOrder: ['arms'] }) }, {}));
+    expect(short.houses.blacksmith.state).toBe('sound');
+    const shut = supplyAccount(town(['blacksmith', 'garrison'], {}, { tier: 'town', road: 'closed' }), tables({ ...t.recipes, blacksmith: R([['bar_iron']], ['tools'], { toOrder: ['arms'] }) }, {}));
+    expect(shut.houses.blacksmith.state).toBe('short');
+    expect(shut.houses.garrison.needs[0].met).toBe('unmet');
+    expect(causesOf(shut, 'garrison')).toContain('inherited:arms');
+  });
   it('THE TABLES AS THE DATA MODULES HOLD THEM TODAY are what the account reads by default', () => {
     expect(SUPPLY_TABLES.goods).toBe(SUPPLY_GOODS);
     expect(SUPPLY_TABLES.households).toBe(HOUSEHOLD_NEEDS);

@@ -1,9 +1,7 @@
 # THE SAMPLE CITY (look-city) BY THE ACCOUNT
 
-Written 12:47 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit D). Moved from this file as of `cd71eacbac`: THE
-QUARRY LIES UNWORKED (no quarry house here): the walls and the citadel bring cut stone in, which the record imports;
-the toll bridge's use of stone done without; stone sold no more (law 2 47 to 46, law 3 10 to 9, law 10 43 to 42; law 5's
-lawful class 0 to 1).
+Written 13:02 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit K2). Nothing moved from this file as of
+`1b02459930`: the city holds no blacksmith; its arms are the specialized metalworkers' trade.
 
 Input: tier city; road open; food short; place route:river, terrain:forest, water:river; grounds ancient_grove sound, foraging_areas sound, grain_fields sound, hunting_grounds sound, stone_quarry sound; houses 73 (stopped 0; unresolved 0).
 

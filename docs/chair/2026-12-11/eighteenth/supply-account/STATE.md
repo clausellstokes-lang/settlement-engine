@@ -92,19 +92,53 @@ citadel bring cut stone in, which the record imports; stone is sold no more; law
 OPTIONAL FOLLOW-UP, NOT BUILT: the recipes' join test works the owner's case (vi) on its own two-table model, in which
 the quarry ground gives with no house; the account no longer does. Its model is the tables', not the account's.
 
+PUSHED `1b0245993059f5330bbec8c46262468ba9f00ec3` (12:51 UTC; hook exit 0; sent at once).
+
+## THE CHAIR'S E-111 (written 12:42 UTC, read on the record at 12:52): THE ORDER NOW D; K2; S2; H; X; G and W
+
+(b) A GOOD MADE TO ORDER (unit K2); (c) the nine: a house none of whose own grounds is named, beside a named stand-in
+that is spent, reads as a house whose own named ground is spent (unit S2). H's arm, written before the fetch, is held in
+scratch and rebuilt after S2.
+
+## UNIT K2: A GOOD MADE TO ORDER (E-111 point 2 (b)) (BUILT, the commit after this line)
+
+TABLES: a closed field `toOrder` (carried goods, never also the house's `makes`); the blacksmith and the blacksmiths (3 to
+10) make arms TO ORDER, their tools, nails and metal goods their trade; arms are the trade of the specialized
+metalworkers alone. ACCOUNT: a good made to order is a home source for every taker here (a need, a want or a use, a
+house's or the townsfolk's rows; never the townsfolk's blanket use of finished goods made here, H1, which reads the trade
+alone); where it is taken it is used (`heldBecause: 'toOrder'`) and never sold; where no one takes it, it is not made:
+no good, no list, not among the house's `makes`; beside a maker whose trade it is, the rule of a made good holds. A
+short smith hands nothing on (the one rule of reach) and is a troubled candidate in the garrison's causes.
+
+| Step | Result |
+|---|---|
+| Red at the base | 2 of 377 (the account's arm and the tables' arm, both files at the base) |
+| Green | the five supply test files 720 of 720 |
+| Plants | `k-plants.py` K5 (none to order), K13 (arms a trade again), K14 (to order and trade both) and K1 to K12 each red; `a1-plants.py` P53 (no home source), P54 (sold), P55 (said made untaken), P56 (the townsfolk take it as finished) and P1 to P52 each red; LF1 to LF4 red; sha256 EQUAL after (recipes `ed3b823a...`, its test `5ce39e6d...`, account `93826639...`, its test `d3d79473...`) |
+| Walkers, doors, gates | both walkers 61 of 61; doors exit 0 (1767; 4639 and 109); ratchet 167; domain strict 1113; eslint on the four files exit 0 |
+
+THE RUN AGAIN (`data/K2-run.md`, old `1b02459930`): 78 towns' lists move, ARMS SOLD BACK TO 0, 0, 0, 0, 40, 11 (from 0,
+0, 31, 42, 45, 11; the arms of the specialized metalworkers alone), every difference gone. Law 2 10,741 to 10,692 and law
+10 15,845 to 15,796 (arms 81 to 32); LAW 4 1,153 TO 1,160 (the record sells arms in 7 more towns where no one takes the
+smith's arms, so none are made: the engine step's). Houses unmoved; medians: sold town 17 to 16. THE CITY unmoved (no
+blacksmith). NOT CARRIED, named for the engine step: the engine's export of a substantial surplus.
+
 ## THE ENGINE STEP (what it is owed; each in one sentence)
 
 1. A deposit house with no named ground (E-104 point 4 (e)), by the withholding law extended to the deposits; the bar names it apart (E-110 point 5 (b)).
 2. The draw among a town's MAY goods (E-105 point 4 (c) (vi)) and today's lists' breaches against the rule (E-105 point 4 (e)).
 3. The single towns of E-104 point 8 and E-105 point 2 (c) (two desert farms, the besieged coastal village, the isolated militias, the city's drink).
 4. Law 8's rise of the wants (E-105 point 5): cured when the lists are written from the account.
-5. NEW (unit K): arms sold from 31 villages and 42 towns, the smiths' arms used as is; the draw chooses whether a town is known for them.
+5. Unit K's arms sold from small places: CURED by K2 (made to order); the engine's export line for a substantial surplus is not carried (E-111 point 2 (b)).
+7. NEW (unit K2): the record sells arms in 7 more towns where the smith's arms are made for no one here: law 4's.
 6. NEW (unit D): today's record sells coal (98 towns), iron ore (36) and salt (8) where the deposit lies unworked: law 4's, cured when the lists are written from the account.
 
 ## RESUME PLAN (SUPPLY 4; kept current at every push)
 
-DONE: K's rows `cd71eacbac`; D (the commit after D's line). NEXT, in the chair's order: H, X (its one message before its
-build), then the lists G and W; each as SUPPLY 3's RESUME PLAN below words it (items 2 to 5), read against the record's
+DONE: K's rows `cd71eacbac`; D `1b02459930`; K2 (the commit after K2's line). NEXT, in the chair's order (E-111 point 2
+(d)): S2 (its arm is written, held in scratch), H (its arm held in scratch: the rows by tier READ from the engine's table,
+the town up JUDGED as the account's own rows before H; fuel), X (its one message before its build), then the lists G and
+W; each as SUPPLY 3's RESUME PLAN below words it (items 2 to 5), read against the record's
 newest entries first. THE RUN AGAIN for each unit: `tools/oldnew-run.mjs <the unit's parent> data/<unit>-run.md`, then
 `tools/a3-run.mjs city` and `corpus` into `data/`.
 
