@@ -44,6 +44,12 @@ figure and no list moves. The walker by name: 5 of 5 (13:47 UTC).
 | look-houses-services-players-thorp | 390 | 932 | 932 | 3: 25.44 | 3: 44 | EQUAL |
   (iii) the drift guard green on all 45 look pages; the 25 walker files the base's 18 failing tests and no more, first lines equal.
   THE CHAIR SIGNS THIS RE-MINTING (E-49 point 1 (c)) on the record.
+  THE HOUSES' OWN ANSWER TO K5 IS NOT ON THIS LANE (the chair's message of 16:06 UTC): after this lane parted from the houses'
+  at dac8870ae, the houses' lane gave the bill's sheet two rules (eb62143f9, a fold's head inside the criminal services' band
+  draws no rule and takes no room; ff035b0a22, the first fold under the search field draws no rule of its own), which this
+  lane does not pick since the bill's sheet is the houses' file, so this lane's copies of the four Services pages may show
+  the band's top doubled and a rule under the search field; not a stop, and the houses' eight pages are minted again on
+  the houses' lane from the joined tree.
 
 ## UNIT 4 (b) to (d): THE PEOPLE'S OWN FROZEN TOWNS AND THE FOUR PAGES
 A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE; ON A PLAYERS' PAGE A CARD PRINTS NO TIES.
