@@ -3957,3 +3957,159 @@ The pick-up file beside this one is kept current; this file is the record of rul
     - (f) NEXT FOR THE SEAT: C2's measure, the table that says where the frame mounts.
   - 6. THE COUNT IS FOUR, unchanged: LOOK FRAME 4, SERVER-VEIL 17, LOOK LEDGER PICTURES 1, LOOK HOUSES 6. The people's
     forms are the next entry.
+- **E-70 THE PEOPLE'S FORMS ARE RULED; LOOK LEDGER PICTURES 1 AND LOOK FRAME 4 CLOSED; SITE-PAGE CREATE S SEATED;
+  POWER'S NAMES FOR A SCREEN READER AND THE VEIL'S REACH RULED BY MESSAGE (written 01:09 UTC on 2026-12-12).**
+  - 1. PUSH 68 LANDED: `EXIT 0`, the remote equal to the head, 0f628fc2c807d6bf2200f7bd2b813d3bcbb1c79f, at 00:47 UTC.
+  - 2. LOOK LEDGER PICTURES 1 CLOSED, `TAKEN 211171a6ce` (the pictures at `e9f94d452d`; the branch's tip
+    3bfdd3ad7146dafa70358a0b19bc59df9685f126), read idle with nothing unpushed at 00:50 UTC. The harness counted
+    331,476 where its own line said 205,000.
+    - (a) WHAT IT TOOK: seventeen pictures in twenty-two files, with a README in a person's words, of Economics and
+      Resources rebuilt and MOUNTED IN THE APP IN A SCRATCH TREE beside the live tabs, the owner's and the players'
+      page, at 1440 and at 390, on three towns its own engine made (E-69 point 3); the keyboard's stops equal on the
+      four pages it walked (12, 10, 4 and 4). No picture carries metadata (read by the chair).
+    - (b) THE CHAIR LOOKED at pictures 01 (part 1), 05, 06, 14 and 18 and SENT FOUR TO THE OWNER AT 00:53 UTC, no
+      question asked: 01 part 1 (Economics, the owner's page, a desk), 05 (Resources, the owner's page, a desk), 14
+      (the "?" at rest and pressed) and 18 (a link's states), with the one fault named (a linked name still gold and
+      bold on the rebuilt tab; its cure is unit L, E-69 point 4) and the plain fact that the rebuilt Economics page is
+      about half as long again at a desk.
+    - (c) NAMED, NOT THE TWIN'S: in the whole-tab captures at 390 an ornament of the site's phone header lies over the
+      tab's first line on both sides; it is the capture's, and those pictures were not sent. NAMED, NOT CURED: on a
+      phone the kit's opened "?" lies over the second line of a head that wraps, while it is open; the live one opens
+      cut off and cannot be read at all.
+    - (d) LEFT, for a successor only if the chair asks: the players' pages of its second and third towns; the kinds
+      none of its three towns held (its README names them).
+  - 3. SITE-PAGE CREATE S SEATED at 00:51 UTC, `session_01FE9mEv2Xce2mSyNyrcL7oz`, by pointer, on
+    `lane/site-page-create-2026-12-08` at 61ebac7b4db195a48edcdc0849b1b9131ad3baff (read by name at 00:50 UTC; its
+    predecessor closed at E-67 point 1), on the start file of 00:25 UTC. It holds the fourth place, all else's turn
+    (E-68 point 5).
+  - 4. LOOK FRAME 4 CLOSED, `BUILT 9280eb84b7`: units C, A and M and unit C2's measure; C2 itself is not built.
+    - (a) C2'S MEASURE IS ACCEPTED as the frame's STATE holds it: what the live head hands the owner's saved face,
+      field by field; each thing the ruled bar carries on that face, with its device; what the part's guard gains; the
+      kinds built by hand; the size, one sitting's unit.
+    - (b) ITS THREE STOPS, RULED at 00:52 UTC for the successor. (i) THE RENAME: the app's own rename primitive is
+      mounted inside the part AS IT IS; at rest the name stands exactly as a visitor's bar draws it, with nothing
+      beside it; if the primitive draws a mark at rest that cannot be turned off without editing the primitive, that
+      is a STOP. No kit device is built for a rename. (ii) THE FIVE STEPS are the part's own list and not a kit
+      device: the live spine's words, read from the spine's own source; none acts; the current step is announced to a
+      screen reader. (iii) THE PROGRESS OF A NARRATION AND EDIT MODE'S PAID VERBS ARE THE RAIL'S, never the bar's: the
+      bar carries no chip and no paid verb.
+    - (c) OWED BY THE SEAT BEFORE IT IS FREE OF ITS LANE: the list's guard timed three times and the three times put
+      in STATE in one commit (E-69 point 5 (e)). At 00:59 UTC the runs were still going: the frame's lane keeps its
+      writer until that commit, and LOOK FRAME 5 is seated only after it, the tip read by name.
+    - (d) The harness counted 532,891 where the seat's own line said 300,000. All evening a builder's own figure has
+      stood at about three fifths of the harness's; the context lines in the start files are set with that in mind.
+  - 5. LOOK HOUSES 6, POWER: the guard is pushed alone and red, `241251376` (the full sha in the pick-up file). TWO
+    RULINGS BY MESSAGE.
+    - (a) At 00:50 UTC, THREE LIVE NAMES FOR A SCREEN READER (a card's toggle, a roster row's toggle, the jump from a
+      roster row to its power's card): the twin's controls are named by their words alone, and no word is added that
+      the tab prints nowhere. ONE PENDING LINE, "a control named by its words alone". The arm: what a reader hears for
+      each toggle holds the power's name.
+    - (b) At 00:58 UTC, THE JUMP, whose words alone ("Holds power", "Contests the seat", "Could contest the seat") do
+      not hold the name: THE LIVE LABEL, WORD FOR WORD AND FROM THE LIVE EXPRESSION, IS THE VERB'S HINT, the kit's own
+      description, heard after the name and drawn on hover or focus as the kit draws a hint. THE LOOK DOES NOT TAKE
+      FROM A SCREEN READER WHAT THE LIVE TAB GIVES IT; the kit already has the device, and no word is invented. The
+      arm: the entry's line the jump stands in opens on the power's name; the jump's description equals the live label
+      as a string; a press lands on that power's card. The pending line gains one clause, "the jump's live name is its
+      description". The hint's panel is looked at on the last row and at 390 before the twin's commit; if it is cut
+      off it is not cured in the kit: a picture to the chair.
+    - (c) The prose-numerics row is ONE and comes to the chair old beside new with the twin's sha BEFORE that commit,
+      for the signing E-66 point 4 (b) names.
+  - 6. SERVER-VEIL 17, by label.
+    - (a) STALE-KEY IS CURED AND ACCEPTED: `9246a2ee0` (STATE `47c8e1dd8`), the server and its twin together, its arm
+      red at `8d174b51b` and green there, its plants red. THE CHAIR READ THE DIFF at 01:00 UTC: the two sides say the
+      same thing, the stored row is untouched, no key is renamed or minted.
+    - (b) REACH IS RULED (00:50 UTC): the guarantee's second sentence keeps its reach as it is worded, a town whose
+      maker hid a power. Nothing is built for a town that hides none: what such a town's page withholds is the page's
+      own work, the product as built (E-69 point 2 (d)), and the owner is told so on the one checklist. The lane's
+      STATE says, in the chair's words, that the sentence does not hold beyond its reach, by ruling and not cured, and
+      that one road was not measured.
+    - (c) ONE UPKEEP LINE FOR THE SITE-DEFECTS LANE'S LIST, under the label STORE-UPKEEP: named, not built; its words
+      go to that lane's seat by message.
+    - (d) NEXT: unit 4 (the hash run and the table of bodies), then the close; SERVER-VEIL 18's start file is written
+      from that close (E-69 point 2 (g)).
+  - 7. THE PEOPLE'S FORMS ARE RULED (E-66 point 2 (c) owed them). The measure is LOOK LEDGER 4's, on the look's lane
+    (`docs/chair/2026-12-11/eighteenth/look-people/STATE.md`, its rows P(1) to P(12)); the shown form is the People
+    sample page of 2026-12-06, which the owner was sent and did not strike. THE PRINCIPLE: the twin prints what the
+    live tab prints, acts as it acts and hides what it hides, in the kit's devices; a part this point does not rule is
+    a STOP.
+    - (a) THE HEAD: the kit's section head with the "?" and the live help; "{n} Key Figures" in the kit's head case (a
+      letter that changes case goes on the pending list); the count unfiltered, as live. THE PINNED TALLY: a clerk's
+      word on the head's line, "{n} pinned", no tint and no box, its live title kept as the title of the twin's own
+      wrapper (the kit's word takes none); the owner's page only, by the live expression. REROLL: the kit's verb with
+      the word "Reroll" (the live "↺" is not drawn), handed and shown as live. THE SEARCH: the live field in the kit's
+      ruled slip, as the houses' bill draws its search, with the live name for a screen reader and the live hint; no
+      magnifier; the control that clears it drawn as the bill draws its own, named "Clear filter", by the people's own
+      sheet and with no picture imported; it filters as live (P(3)), and the unaffiliated are not filtered, as live.
+      THE EMPTY STATE: the live sentence as a plain line. THE NARRATIVE NOTE: the host hands none today; where one is
+      handed the live part is mounted as it is.
+    - (b) A GROUP: the kit's group label with its count, the count after the search, as live; derivation and order by
+      the live module (`cardPowers.js`), called and never re-derived. A GROUP DOES NOT FOLD IN THE LOOK, as the shown
+      page and Institutions' twin draw a group. Why: the kit's small fold and its group label do not compose without a
+      form of their own in the page's sheet, which K5 has just ruled out of a page's sheet for the section fold; every
+      card stands shut at first paint and the frame's list jumps to a group. If the pictures in the app show that a
+      long group wants folding, that is a kit unit on the look's lane and never a page's sheet. No category colour, on
+      a label or on a card's edge. Each label carries the address the frame's list reads; the twin does not mount the
+      list (the frame's part does, at the switch).
+    - (c) A CARD, SHUT: one entry across the full measure in the kit's small fold, as the shown page draws a person,
+      but SHUT AT FIRST PAINT AS LIVE (the sample opened the first card of each group: withdrawn). The live card's
+      address is kept, computed by the live function, and a link to the person opens the card, as live. THE LEAD as
+      shown, "Name, role · house · standing", the house as the look's link (`lookLink.js`); then every further
+      particular the live head and line print, in the live order (the title beside the name where the person has no
+      door, the archetype, a house's mark in italics, the honorific). A CARD SAYS A THING ONCE. THE PIN: the kit's
+      verb at the lead's end, its word "Pin" when the person is not pinned and "Pinned" when pinned; its hint the live
+      title of each state, word for word; no pressed state handed (the word says the state, and the live control
+      states none); a press pins or unpins and neither opens nor shuts the card; no purple edge; the owner's page
+      only, by the live expression. THE QUOTE under the lead: the live voice part, mounted as the houses' roll mounts
+      it, with no byline on a person's own card (E-40 point 3) and a liar's mark as the part draws it; printed only
+      where the part's own expressions print it.
+    - (d) A CARD, OPENED: entry lines whose labels carry no colon, in the live order. "Inspect person": the kit's
+      verb, shown as live. The traits: run-in labelled lines. THE ALLEGIANCE: one line whose label is the live badge's
+      words ("Hidden allegiance", the lifecycle's badge word, or "Exposed") and whose value is the live run; no box,
+      no red. The compromise phrase, the sentence of a person newly installed and the structural position: plain
+      sentence lines. WHEREABOUTS: one line labelled "Held" or "Away" with the live line; no red. TIES: a tie the
+      person holds is one entry line, its label the kind's word (or "Tie"), its value the other's name, the look's
+      link where live links it; a tie another holds to them is one plain line, the live sentence word for word; the
+      live order. The constraint: a plain labelled line, no red. "Wants", "Standing", "Disposition", "How they deal":
+      four labelled lines; Standing says once what the lead has not said and is dropped when nothing is left;
+      Disposition is dropped when it equals Temperament. THE SECRET: a labelled line; where the maker may write it,
+      the live editor mounted as it is.
+    - (e) THE AUTHOR'S TOOLS ARE MOUNTED LIVE, AS THEY ARE, IN THE FIRST TWIN: the lifecycle panel, the secret's
+      editor, the unaffiliated section whole with its controls, the narrative note. Their forms in the look are a
+      later unit; whether the switch waits on them is judged on the pictures in the app.
+    - (f) THE VEIL. Every part's players' form is the live expression's (the pointers of P(6)), proved by the guard in
+      every state, on both fixture towns, the births and the hand-built towns, on the owner's and the players' face.
+      TWO GUARANTEES OF THE TWIN'S OWN, each with a plant: (i) A CARD'S TIES ARE READ FROM THE PAGE'S OWN TOWN, THE
+      RECORD THE PAGE IS HANDED, AND PRINTED ON THE OWNER'S PAGE ALONE; (ii) ON A PLAYERS' PAGE A CARD PRINTS NO TIES,
+      in every state of the app's own store that the seating message names, as a visitor's page prints none today. The
+      finding of E-66 point 2 (d) goes to the builder by message alone, and to a security reader, who reads the live
+      tab for it before any switch.
+    - (g) THE PENDING LIST IS PRE-RULED, so that none of these stops the builder: labels with no colon; a card says a
+      thing once (Standing; Disposition beside Temperament); no byline under a person's own quote; the lead's order;
+      traits as run-in lines; a group does not fold; the folds' own mark in place of the live arrows; no category
+      colour, no purple edge, no red box or red word; a link in the look's form; "Reroll" without its arrow; the pin
+      as a word; the tally as a clerk's word; the search without its magnifier; on a players' page a card prints no
+      ties; a control named by its words alone, as point 5 (a) rules it for Power. A departure that is not one of
+      these is a STOP.
+    - (h) THE CENSUS, PRE-RULED: the goal's print-site walker takes the twin as ONE more caller, its figure sent to
+      the chair old beside new before the commit (a signing under E-49 point 1 (c), not a stop of the rest); no colour
+      literal, no picture import, no raw button; any other pinned total that would rise is a STOP.
+    - (i) THE UNITS OF LOOK PEOPLE 1: a short measure of the base (what the branch holds; whether the kit's small fold
+      carries the lead, the voice part and a verb in its summary without a kit change); the guard red and whole; the
+      twin green; THE PAGES MINTED FOR BOTH FACES AND BOTH FIXTURE TOWNS by the houses' towns tool, and their pictures
+      ALONE to the chair; the close. Relationships' forms are ruled in a brief of their own, after People's twin.
+  - 8. TWO EARLIER RULINGS AMENDED. E-66 POINT 2 (b), which had a players' People page drawn and shown BEFORE the twin
+    is built: a page drawn by hand before the twin would be a guess at what the live expressions give; THE PLAYERS'
+    PAGE IS MINTED FROM THE TWIN as soon as the twin is green, both towns, beside the owner's page, and its pictures
+    come to the chair, and go to the owner, BEFORE anything else is built on the twin. The switch still waits on
+    W-90's five. E-68 POINT 5, which cut the people's branch from the look's lane once K5 stands on it: THE PEOPLE'S
+    BRANCH IS `lane/dossier-look-people-2026-12-12`, CUT FROM THE HOUSES' BRANCH AT
+    dac8870aeeb5f4e0396cf1aec6152bef2bc82f8f (LOOK HOUSES 5's close), because that commit holds what a house-like twin
+    needs (the link's form, the mention mirrors, the view patterns, the app's providers for a guard, the towns tool,
+    the bill's search) and the kit's five commits, its kit files equal to the look's lane (read by the chair).
+    People's twin uses no section fold and does not wait on K5; the family picks K5 when the record names it.
+  - 9. THE COUNT IS FOUR: SERVER-VEIL 17, LOOK HOUSES 6, SITE-PAGE CREATE S, and LOOK FRAME 4 until its last commit.
+    THE ORDER OF THE PLACES, as E-68 point 5 has it and as point 8 amends it: the frame's place goes to LOOK FRAME 5;
+    the veil's to SERVER-VEIL 18; the fourth place, after SITE-PAGE CREATE S, to the look's third lane, where LOOK
+    PEOPLE 1 NOW STANDS BEFORE LOOK LEDGER 5: the people's twin is the longer road to a switch (a guard, a twin, a
+    players' page, a security reader), and K5 with unit L is one sitting that nothing but two switches waits on. If
+    two places are free at once, both are seated.
