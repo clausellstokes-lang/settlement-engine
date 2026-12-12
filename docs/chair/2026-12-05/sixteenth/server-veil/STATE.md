@@ -2140,3 +2140,19 @@ TESTS WHOSE TEXT THIS SEAT EDITED: `tests/security/functionGrantClasses.js`, two
 `"_gallery_dm_full_unseen(jsonb)": 'NOBODY',`: AFTER `"_gallery_event_legacy_id(jsonb,boolean)": 'NOBODY',` and
 `"_gallery_veil_event_fields(jsonb,jsonb,jsonb,jsonb)": 'NOBODY',`. The arm file gained R4's cases and two imports; no
 existing case or title changed.
+
+## THE PROOFS, ONCE: THE HASH RUN (written 2026-12-12 19:02 UTC; CONFIRMED)
+THE HASH RUN (38d5380df, SERVER-VEIL 19's seating tip, against df1ea1b6b, the last commit of the two seats that changes a
+function; both chains, the lane's 240 and the reader's 570 records, per record and at full size; the trees as worktrees in
+`<scratch>` with node_modules linked, the records by `measure/gen-records.mjs`, `S=<scratch> sh measure/jobs.sh base tip`, then
+`S=<scratch> python3 measure/compare.py base tip`; the jobs 17:51 to 18:59 UTC): every job ended with exit 0 (116 of 116);
+16,800 answers compared, 0 DIFFERENCES and 0 missing on every road, both chains, both sets (lane 2,522 keys, reader 5,878 keys,
+on each chain). Those records carry no maker's hide and no earlier name, and no cure's branch takes them.
+THE MADE RECORDS OF EVERY CURE OF THE TWO SEATS (a scratch test, git-excluded, deleted, run in each tree: the arm file's 20
+made records with their overrides, each read on the gallery read, the link, the map's member, both pages and the import; 120
+answers, the clock keys and the drawn pseudonym zeroed): 84 the same, 36 differ. EVERY CONTROL (a town that hides no power, no
+person revealed, a frozen copy taken after the hide, no copy, a narrated town that hides nothing, R13's branch on a town that
+hides nothing, R4's hides on a town that hides no power) IS THE SAME ON EVERY ROAD. The differences, each on a record its cure's
+branch takes, by label: R1 (two records: the gallery read, the link, both pages); R2 FROZEN (one: the gallery read, its page); R3
+NARRATED (two: the import); R13 (two: the gallery read, its page, the import); R4 (five: the gallery read and the link, and
+their pages but on the record changed after the hide).
