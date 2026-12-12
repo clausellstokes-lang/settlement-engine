@@ -25,6 +25,14 @@ class), a chance draw (DRAW), or a fixed cut (CUT).
 
 BY EXECUTION, THE LISTS (the dump's step snapshots, 720 births): the two trade lists are moved by THREE steps only,
 `generateEconomy` (684 towns), `economyReconcilePass` (447) and `generateNarratives` (377); nothing after the steps.
+BY EXECUTION, EVERY FIELD (`data/m1-trace.md`, `tools/m1-trace.mjs`, 720 births in 121 s): the grounds are written by
+`resolveResources` alone (720) and never after; the houses by `assembleInstitutions` (720), then `subsumptionPass`
+(189), `cascadePass` (442), `isolationPass` (32), and AFTER THE ECONOMY by `factionCorrelationPass` (92) and
+`coherenceRepairPass` (109); the economy (lists, lines and states, food record, trade dependencies, income) in
+`generateEconomy` (lines in 715, food record 720, dependencies 421; imports 4,323 labels added, exports 6,394) and
+AGAIN in `economyReconcilePass` (imports 442 towns: 440 labels added, 663 removed; exports 58 towns; lines' states 80;
+food record 154; dependencies 30); `generateNarratives` adds 817 import labels in 377 towns and writes the resource
+analysis (720) and the viability's dependencies (382).
 
 | # | Step (order) | File :: function | Writes | Reads | Rule |
 |---|---|---|---|---|---|
@@ -93,3 +101,60 @@ houses, 110 towns); the two desert farms and the other single towns of E-105 (c)
 record brings in and sells one good in one town 154 times now (luxury goods 43, reagents 34, candles 23: E-104 said 146),
 which a list written from the account cannot do; the export lists against MUST and MAY are law 2's row above; the draw
 is M6. NO CLASS IS LEFT WITHOUT A WRITER, but one: law 1's 202, which is the account's own defect.
+
+## M3. WHAT HOLDS IT
+
+Table: `data/m3-holders.md` (`tools/m3-holders.mjs`, read-only, about 3 s; it walks `tests/`, `docs/` and every stored
+JSON or snapshot outside `src`). The holder counts and governing sentences were gathered by a helper agent of this
+seat under my brief; I ran the tool again myself and it reproduces its table (only the head sha moves).
+
+| Holders that tests or registers check | Count | Moves when |
+|---|---|---|
+| Move on CONTENT (any holder derived from a birth: goldens, census registers, pins over a generated town) | 155 (among them 2,050 hash rows in three goldens) | the lists' goods or a line's state change |
+| Move on WORDS only (pins over hand-built records or tables; 1,371 label literals in tests) | 145 | a label's text changes |
+| Code-shape registers (field names, not values) | 5 | neither |
+| Stored towns in fixtures (loaded forever) | 4 (10 towns) | neither: they keep their old goods and words |
+| Not settled without a run (cartography 504 rows, the x46 person digests, goal hashes, the lighting witness) | 4 | unknown |
+| Dated records under `docs/` that check nothing | 247 | never re-taken |
+
+THE MOST CONSEQUENTIAL, with the rule that governs each (file:line in the table): the generator golden master (525
+whole-town rows; re-recorded only through its door with a signed shift record, the owner's hand), and with it the
+release line's version pin; the dossier prose manifest golden (1,050 rows; "only through the signed door"); the herald
+knowledge desk golden (475 rows; moved once already by an imports change); the two fixtures' hash pins in
+`worldFactRederive`; the fork census's control hash ("takes no update flag"); six "never re-recorded" pins of the
+edit tests; the PDF view model's snapshot (`topExport.label`: content and words); the sameness census register (642
+rows, 166 tied to the exports, the lines' outputs and the local production; a ceiling that only tightens); the
+presumed-things register. EVERY ONE OF THESE MOVES WITH THE ENGINE STEP: it is THE OWNER'S SIGNING (COMMON point 8),
+old beside new, at the step's own units.
+
+THE STORED TOWN: every one of these fields rides in the saved record as is; the migrations name none; nothing is
+re-derived on load (aliases are read at load only); a whole re-derivation runs only on an applied edit, and only for
+a town born by the current engine; no schema constrains their content (one database bound: at most 100 lines). An
+edge function's prompt reads the stored exports. So a town saved before the step keeps its old lists and states (M9).
+
+## M2. THE READERS
+
+Table: `data/m2-readers.md` (`tools/m2-readers.mjs`, read-only; by the same helper agent under my brief; I ran it
+again and it reproduces its table). 363 readers (one per file and function), 922 hits outside M1's writers. Mode: S
+splits or matches a label's text 76; T reads a line's state or a food band 133; P prints a label as it stands 30; C
+counts or copies 117; W writes the field outside M1's writers 7 (`mutateWorld.js` writes "<label> (transit)" itself).
+
+| Area | S / T / P / C / W | Break on goods' names | Maybe |
+|---|---|---|---|
+| display and prose helpers | 20 / 30 / 3 / 24 / 3 | 16 | 4 |
+| facts | 14 / 24 / 2 / 10 / 0 | 12 | 2 |
+| the living world | 14 / 10 / 4 / 23 / 0 | 3 | 11 |
+| other generator files | 12 / 19 / 4 / 11 / 2 | 3 | 9 |
+| pages and components | 7 / 17 / 4 / 3 / 0 | 5 | 2 |
+| other domain | 4 / 18 / 3 / 23 / 1 | 1 | 3 |
+| PDF; region; events; coherence; foundry export; AI prompts | 10 / 13 / 8 / 21 / 1 | 3 | 3 |
+
+43 readers BREAK if a list held goods' printed names in place of today's labels, 34 maybe. The heaviest: the trade
+list's printing (`tradeListDisplay.js`: its trade-mark regexes and three tables keyed by today's labels); the need not
+brought in (`needNotBroughtIn.js`); the economics page's transit and necessity matches; the economy's prose
+(`economyStateProse.js`: the transit pool key, the leading good's noun); the crisis rows' whole-word inputs; the iron
+at hand and the war's iron (regex over imports); the military strength's materiel pattern; the magic economy regex;
+a house's input at hand; a line at work; the neighbour's bias map; the commodity scan; the food surplus goods; the
+living world's calamity (exports matched inside the lines' outputs). The goods' table, probed: of its 214 goods, 115
+printed names reach the catalogue's same id as today's labels, 55 one of several, 44 an id no label of today reaches;
+the trade list's not-a-good table would lose 11 rows (Food, Commerce, Tolls, Transport and 7 more).
