@@ -158,7 +158,7 @@ describe('supplyGoods (c): letter for letter, case and outer spaces aside', () =
     expect(supplyGoodsOfName('  RAW HIDES ')).toEqual(['raw_hides']);
   });
   test('no plural struck or added, no part of a word, no bracket struck, no sign split', () => {
-    const held = new Set([...Object.values(SUPPLY_GOODS).flatMap((g) => g.names), ...Object.keys(SUPPLY_COMPOUND_NAMES)].map(fold));
+    const held = new Set([...Object.values(SUPPLY_GOODS).flatMap((g) => [g.name, ...g.names]), ...Object.keys(SUPPLY_COMPOUND_NAMES)].map(fold));
     const near = [];
     for (const n of held) for (const v of [`${n}s`, n.slice(0, -1), `${n} (local)`, n.split(' ')[0], `x${n}`]) if (!held.has(fold(v))) near.push(v);
     expect(near.filter((v) => supplyGoodsOfName(v) !== null)).toEqual([]);
