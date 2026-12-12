@@ -8894,3 +8894,75 @@ The pick-up file beside this one is kept current; this file is the record of rul
     after LOOK LEDGER 8: SERVER-VEIL CHECK 3 after the veil's last builder; a reader of the Create lane; the houses'
     next seat (its start file once K7 is built); T-68's table; a security reader; then the measure of the powers'
     names and the writing pass (E-119 point 3 (c)).
+- **E-122 THE FOOD BAR STANDS; LISTS G AND W BUILT, REFINED METAL OF THE FAR ROAD; R13 CURED; THE ENGINE STEP'S FIRST
+  STOP RULED; K7 MEASURED ONCE MORE (written 17:11 UTC on 2026-12-12).**
+  - 1. PUSH 118 LANDED at 16:52:49 UTC: the record's remote equal to its head at
+    `f70e639fe67a423b769064717256279ccf5e6ff6` (E-121). The hook exited 0. THE OWNER'S PRIVATE NOTES, section 21t,
+    sent to him at 16:53 UTC.
+  - 2. SUPPLY 5 COUNTED THE FOOD BAR AND NAMED LAW 8'S TWO, NOTHING BUILT, at `d0182a9a52` (queued 16:45:20 UTC; it
+    holds the chair's message of 16:36 UTC).
+    - (a) THE 369 BY THE TOWN'S FOOD: 366 in towns short of food, 3 in fed towns, all three honey; by good, honey 133
+      (130 short), flour 95, wildfowl 48, game 42, fish 29, dates 19, salted fish 2, grain 1, every one but honey
+      short. LAW 8'S TWO: one wartime village short of food makes malt with no brewer at work, so X sells the malt;
+      ale is brought in for the townsfolk, and the record's lists name neither, read once under each of the two
+      recipes that make ale.
+    - (b) RULED (sent 16:54 UTC): THE FOOD BAR STANDS AS BUILT. A town short of food keeps its food; in a fed town the
+      bar refuses honey in 3 towns and no wildfowl, so the eaten set by its letter is not too wide. Law 8's two
+      accepted as named, the engine step's lists to write. The one message after W carries the animal feed count
+      alone.
+  - 3. SERVER-VEIL 20: R13 CURED at `a514505cbf59ece17dbaf9080c1ed81cc990441c` (queued 16:45:50 UTC), red first, its
+    plants red, the conditions held by letter. The chair read its commit message and STATE for form only: ACCEPTED.
+    R4: THE SEAT ASKED THE CHAIR'S WORD BEFORE ITS BUILD (queued 16:48:42 UTC); THE WORD WAS GIVEN BY MESSAGE at 16:54
+    UTC, under the guarantee as it stands; nothing of it is written here. R4 next, then the proofs once.
+  - 4. ENGINE STEP 1 STOPPED AT UNIT 2 (queued 16:50:07 UTC), nothing of the unit committed; its measure pushed alone
+    at `03121da1d0`.
+    - (a) THE FIND: refusing the deposit houses that stand on no ground (125 to 0, in 110 towns) moves 160 other rows
+      of the roster in 45 towns, almost all through the cascade, which reads the houses that stand and draws from what
+      is left; a withheld winner of a group leaves its group open. Three hamlets move only a trace. It offered (A) the
+      45 towns as the unit's moved set, (B) every other house held still, the deposit house drawn and struck after the
+      roster passes, or (C).
+    - (b) RULED (A) (sent 16:54 UTC): the town is drawn as though the deposit house had never stood. (B) would leave a
+      cascade's boost, a faction's reading and a filled group resting on a house that does not stand, and is not
+      built. With the unit's push: the moved set listed by town and row, old beside new, beside the field proof, the
+      three hamlets named; the arm also holds that no house of the moved set is a deposit house with no ground; no
+      golden taken again, a golden or pin that reads a moved town staying red and named for the chair's signing. Then
+      unit 3 on the line ruled at 16:48 UTC.
+  - 5. SUPPLY 5 BUILT LIST G at `19c9371e5e` as ruled: dairy and rare texts raw; beeswax the beekeeper's; the magical
+    node gives conditions alone; the precious-metal ground gives precious ore alone; the marshlands give feathers; the
+    mine and the open-cast mine win the gem deposits and the precious-metal ground; a join arm holds the law of G,
+    every good a ground gives raw or a condition save the two found goods named. Red 4 of 739 first, then 739 of 739;
+    its plants red, digests equal. THE RUN: 362 towns' lists move; the gem deposits left unworked 6 to 101 and the
+    precious-metal ground 11 to 74, by tier in its data; law 5's breach 168 to 28; law 1 `noGround` 122 to 112; law 8
+    459 to 324; law 10 7,476 to 7,283; law 4 1,160 to 1,213, where today's lists sell gems, refined metal and beeswax
+    that nothing here makes now (the engine step's lists to write). Towns selling beeswax 118 to 5, refined precious
+    metals 71 to 0, gems 80 to 14, feathers 51 to 97. The chair read the tables' diff: ACCEPTED. Its STATE gives the
+    rulings' first line in the wrong count the chair sent and corrected at 16:48 UTC; the seat corrects it there.
+  - 6. LOOK LEDGER 8'S BASE (queued 16:59:40 UTC): its checkout stood on an older commit and was fast-forwarded by the
+    rule to `f42c3cc7f5`, equal letter for letter; the lane's named files 65 of 65 and the ledgers' 32 of 32; the
+    signing tool equal, 268 and 268; the reds at the base exactly those named (the walker that holds the four files,
+    the voices' two, one walker of the fact layers). ACCEPTED. K7's measure next, in one message.
+  - 7. SUPPLY 5 BUILT LIST W at `de1700ced1` as ruled: the six goods of the far road marked; the stable master makes
+    draft horses, its own need of them gone by the standing law that no house needs what it makes; canvas and linen
+    made to order by the weavers and glass by the glassmakers and the glassblower; the later members never reached,
+    pig iron and palm products struck; the grove's two goods used by the druids, sacred wood by the woodcarver; the
+    townsfolk's five uses that never fired struck. Join arms hold the law of W and the far road. Red 5 of 743 first,
+    then 743 of 743; plants red, digests equal. THE RUN: 274 towns' lists move; law 1 5,872 to 5,778; law 10 7,283 to
+    6,958; law 2 1,411 to 1,180; law 8 324 to 328; glass brought in 117 to 59 towns, canvas 39 to 6; pig iron sold
+    from 232 towns to 0, palm products from 14 to 0; draft horses sold from 15 villages; houses by state unmoved. The
+    chair read the tables' diff: ACCEPTED.
+    - (a) NAMED BY THE SEAT, RULED (sent 17:10 UTC): since list G refined precious metals are made nowhere, and eight
+      houses take them. THEY ARE A GOOD OF THE FAR ROAD, the seventh: the mint's own sentence reads "while metal comes
+      in", and the smelter's recipe cannot refine precious ore without making precious metal from iron ore too. A town
+      that wins precious ore sells it and brings refined metal in, a chain finished by trade. Built in a commit of its
+      own, with the STATE heading's wrong count corrected in it.
+  - 8. LOOK LEDGER 8 SENT K7'S MEASURE (queued 17:05:40 UTC), nothing built, over the minted pages of four lanes read
+    by name. The verb in a line of words makes the line 44 px tall where it would be 26.09 at 1440 (Power's and
+    People's rows, the overview's crisis line); 718 verbs not in a paragraph do not move under its proposal. PROPOSED:
+    in a paragraph the verb's box is its words' height, with an invisible target 2.75rem tall about it; a 9 by 9 grid
+    over each target lands on its verb; 61 of 412 pictures move, exactly the pages with a verb in a paragraph; no two
+    targets overlap. FOUND: the wider target covers neighbouring controls at 1,346 sample points against 328 today.
+    - (a) RULED (sent 17:10 UTC): the form accepted in principle; People's flex head left as it is and named; ONE MORE
+      MEASURE before anything is built, a narrow target only as wide as the verb's words, its covered points, grid
+      landings and moved pages beside the proposal's and today's. A target that takes presses meant for a neighbouring
+      control is worse than a line a little taller. The chair rules after the count. Unit C goes on meanwhile.
+  - 9. THE COUNT IS FOUR: SUPPLY 5, SERVER-VEIL 20, ENGINE STEP 1, LOOK LEDGER 8. The queue as E-121 point 7 gives it.
