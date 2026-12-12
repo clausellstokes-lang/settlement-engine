@@ -37,11 +37,11 @@ PLANTS = [
   ('P31 the own-use mark not read (K3 undone)', "        else if (ownUseOnly) heldBecause = 'ownUse';", ""),
   ('P32 the own-use mark holds a good another house makes', "    const ownUseOnly = madeHere && makers.every(", "    const ownUseOnly = madeHere && makers.some("),
   ('P33 a want read as a need (K5 undone)', "    if (opt.want) {", "    if (false) {"),
-  ('P34 a want never brought in', "      const first = roadOpen && input.tier !== 'thorp' ? need.find(carried) : undefined;", "      const first = undefined;"),
+  ('P34 a want never brought in', "      const first = roadOpen && (input.tier !== 'thorp' || self === HOUSEHOLDS) ? need.find(carried) : undefined;", "      const first = undefined;"),
   ('P35 a want makes a worker', "        if (!n.use && !n.want) a.needTakers.add(id);", "        if (!n.use) a.needTakers.add(id);"),
   ('P36 a want names nothing for the living land', "      return [...r.needs.flat(), ...r.uses.flat(), ...r.wants.flat()];", "      return [...r.needs.flat(), ...r.uses.flat()];"),
-  ('P37 a want brought in to a thorp (unit T undone; SUPPLY 3)', "      const first = roadOpen && input.tier !== 'thorp' ? need.find(carried) : undefined;", "      const first = roadOpen ? need.find(carried) : undefined;"),
-  ('P38 a want done without in a hamlet (unit T too wide; SUPPLY 3)', "      const first = roadOpen && input.tier !== 'thorp' ? need.find(carried) : undefined;", "      const first = roadOpen && input.tier !== 'thorp' && input.tier !== 'hamlet' ? need.find(carried) : undefined;"),
+  ('P37 a want brought in to a thorp (unit T undone; SUPPLY 3)', "      const first = roadOpen && (input.tier !== 'thorp' || self === HOUSEHOLDS) ? need.find(carried) : undefined;", "      const first = roadOpen ? need.find(carried) : undefined;"),
+  ('P38 a want done without in a hamlet (unit T too wide; SUPPLY 3)', "      const first = roadOpen && (input.tier !== 'thorp' || self === HOUSEHOLDS) ? need.find(carried) : undefined;", "      const first = roadOpen && (input.tier !== 'thorp' || self === HOUSEHOLDS) && input.tier !== 'hamlet' ? need.find(carried) : undefined;"),
   ('P39 a need of a thorp not brought in (unit T moves a need; SUPPLY 3)', "    if (roadOpen) {\n      const first", "    if (roadOpen && input.tier !== 'thorp') {\n      const first"),
   ('P40 the place gives a carried good no maker (unit F undone in the goods; SUPPLY 3)', "if (carried(g)) for (const fact of facts) if (place.has(fact)) goodAcc(g).makers.push", "if (false) for (const fact of facts) if (place.has(fact)) goodAcc(g).makers.push"),
   ('P41 the place a source of conditions only (unit F undone at home; SUPPLY 3)', "    else for (const fact of (own(placeGives, g) ? placeGives[g] : [])) if (place.has(fact))", "    else if (kindOf(g) === 'condition') for (const fact of (own(placeGives, g) ? placeGives[g] : [])) if (place.has(fact))"),
@@ -65,6 +65,12 @@ PLANTS = [
   ('P59 a ground that stands in for nothing of its own counted (SUPPLY 4)', "          && own(groundTable, k) && groundTable[k].standsInFor.some((w) => n.goods.includes(w)));", "          && own(groundTable, k));"),
   ('P60 the sold list names a maker to order (SUPPLY 4, the chair 13:09 UTC)', "    const tradeMakers = sorted(makers.filter((m) => !(m.kind === 'house'", "    const tradeMakers = sorted(makers.filter((m) => true || !(m.kind === 'house'"),
   ('P61 unit C undone: a need on its own ground carries no cause (SUPPLY 4)', "        /** @type {any} */ (n).causes = causes.slice(before).map((_, k) => before + k);\n        return;", "        return;"),
+  ('P62 the townsfolk\'s wants kept out of a thorp too (SUPPLY 4, H)', "(input.tier !== 'thorp' || self === HOUSEHOLDS)", "(input.tier !== 'thorp')"),
+  ('P63 a want of the townsfolk read as a use (SUPPLY 4, H)', "h.want ? { want: true } : { buys: h.buys }", "{ buys: h.buys }"),
+  ('P64 fuel below a town not gathered (SUPPLY 4, H)', "    if (h.gather && n.met === 'without') { n.met = 'gathered'; n.marks = [...n.marks, 'gathered']; }\n", ""),
+  ('P65 fuel bought below a town (SUPPLY 4, H)', "buys: false, gather: true, tiers: BELOW_TOWN", "buys: true, gather: true, tiers: BELOW_TOWN"),
+  ('P66 fuel a use from the town up (SUPPLY 4, H)', "'coal']), buys: true, tiers: TOWN_UP })", "'coal']), buys: false, tiers: TOWN_UP })"),
+  ('P67 a hamlet\'s wear not as the engine\'s table reads (SUPPLY 4, H)', "goods: Object.freeze(['fine_cloth']), buys: false, want: true, tiers: only('hamlet')", "goods: Object.freeze(['cloth']), buys: false, want: true, tiers: only('hamlet')"),
 ]
 # P17 (a label added to a predicate of src/domain/foodSurplus.js) touches another file: run by hand, in STATE.
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()

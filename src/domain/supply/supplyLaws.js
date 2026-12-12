@@ -10,7 +10,7 @@
  *   noRecipe          a house with no recipe yet (counted apart until the recipes are whole)
  *   foodHeld          a food the record holds (the town is not over), used here and not sold
  *   groundSpent       a house's own named ground (or, by unit S2, its named stand-in) is spent: the house is impaired
- * A breach in no lawful class is what the engine step cures. UNIT C (E-113 point 3): a need of a ground of its own that the
+ * A breach in no lawful class is what the engine step cures. UNIT C (E-113 point 2 (d)): a need of a ground of its own that the
  * record names nowhere, nor one standing in for it, is a breach of law 1 under its own label (`label: 'noGround'`): the
  * draw's fault, whose bar at the engine step is zero.
  *

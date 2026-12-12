@@ -1,8 +1,7 @@
 # THE CORPUS (720 births) BY THE ACCOUNT
 
-Written 13:35 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit C; the laws' table now counts a breach of no
-ground under its own label, `BREACH:noGround`). Old beside new: this file as of `4928a33231` (unit S2); every movement is
-unit C's (`C-run.md`): law 1's breach 5,306 to 5,104, `BREACH:noGround` 0 to 122, `groundSpent` 0 to 80.
+Written 13:49 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit H), on the tree of its commit. Old beside new:
+this file as of `af0db78ec6` (unit C); every movement is unit H's (`H-run.md`).
 
 Houses with no recipe yet: 0. Roads: [["open",666],["closed",54]]. Food: [["over",195],["fed",18],["short",507]]. House states: [["short",498],["sound",26473],["stopped",139],["strained",2]].
 
@@ -49,23 +48,23 @@ planar_traders 2
 
 | Tier | Account imports | Account exports | Record imports | Record exports |
 |---|---|---|---|---|
-| thorp | 1 | 5 | 1 | 3 |
-| hamlet | 2 | 7 | 2 | 4 |
-| village | 6 | 11 | 4 | 5 |
-| town | 13 | 16 | 10 | 10 |
+| thorp | 3 | 5 | 1 | 3 |
+| hamlet | 4 | 7 | 2 | 4 |
+| village | 8 | 11 | 4 | 5 |
+| town | 14 | 16 | 10 | 10 |
 | city | 20 | 33 | 12 | 16 |
 | metropolis | 21 | 39 | 13 | 18 |
 
 | Law | Class | Breaches |
 |---|---|---|
-| 10 | BREACH | 15796 |
+| 10 | BREACH | 16541 |
 | 11 | BREACH | 291 |
 | 12 | BREACH | 776 |
-| 1 | BREACH | 5104 |
+| 1 | BREACH | 5849 |
 | 1 | BREACH:noGround | 122 |
 | 1 | condition | 2 |
 | 1 | groundSpent | 80 |
-| 1 | noRoad | 435 |
+| 1 | noRoad | 432 |
 | 2 | BREACH | 10692 |
 | 2 | foodHeld | 1 |
 | 2 | noRoad | 264 |
@@ -75,7 +74,7 @@ planar_traders 2
 | 5 | BREACH | 168 |
 | 5 | groundUnworkable | 507 |
 | 7 | BREACH | 1125 |
-| 8 | BREACH | 210 |
+| 8 | BREACH | 378 |
 | 9 | BREACH | 1280 |
 
 ## The breaches no class holds, most frequent first (top 60)
@@ -93,6 +92,8 @@ planar_traders 2
 | 3 | raw_materials | 283 |
 | 2 | nails | 282 |
 | 10 | export:nails | 282 |
+| 1 | fine_cloth | 271 |
+| 10 | import:fine_cloth | 271 |
 | 2 | meat | 261 |
 | 10 | export:meat | 261 |
 | 2 | herbal_remedies | 259 |
@@ -105,6 +106,8 @@ planar_traders 2
 | 10 | export:honey | 254 |
 | 2 | livery | 253 |
 | 10 | export:livery | 253 |
+| 1 | metal_goods | 251 |
+| 10 | import:metal_goods | 251 |
 | 2 | decorative_items | 247 |
 | 10 | export:decorative_items | 247 |
 | 2 | boots | 244 |
@@ -138,7 +141,3 @@ planar_traders 2
 | 2 | barrels | 205 |
 | 10 | export:barrels | 205 |
 | 1 | ash_wood | 201 |
-| 1 | yew_wood | 201 |
-| 10 | import:ash_wood | 201 |
-| 10 | import:yew_wood | 201 |
-| 1 | cut_stone | 201 |

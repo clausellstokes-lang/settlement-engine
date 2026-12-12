@@ -50,7 +50,7 @@ import * as RECIPES_MODULE from '../../data/supplyRecipes.js';
  * }} RecipeLike
  * @typedef {{ kind: string, class?: boolean, reach?: 'here' | 'road' }} GoodLike
  * @typedef {{ gives: ReadonlyArray<string>, standsInFor: ReadonlyArray<string> }} GroundLike
- * @typedef {{ key: string, goods: ReadonlyArray<string>, buys: boolean, tiers: ReadonlyArray<Tier> }} HouseholdNeed
+ * @typedef {{ key: string, goods: ReadonlyArray<string>, buys: boolean, tiers: ReadonlyArray<Tier>, want?: boolean, gather?: boolean }} HouseholdNeed
  * @typedef {{
  *   recipes: Readonly<Record<string, RecipeLike>>, goods: Readonly<Record<string, GoodLike>>,
  *   grounds: Readonly<Record<string, GroundLike>>, placeGives: Readonly<Record<string, ReadonlyArray<string>>>,
@@ -61,20 +61,39 @@ import * as RECIPES_MODULE from '../../data/supplyRecipes.js';
 
 const ALL_TIERS = /** @type {ReadonlyArray<Tier>} */ (Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']));
 const CITY_UP = /** @type {ReadonlyArray<Tier>} */ (Object.freeze(['city', 'metropolis']));
+const TOWN_UP = /** @type {ReadonlyArray<Tier>} */ (Object.freeze(['town', 'city', 'metropolis']));
+const BELOW_TOWN = /** @type {ReadonlyArray<Tier>} */ (Object.freeze(['thorp', 'hamlet', 'village']));
+/** @param {Tier} t @returns {ReadonlyArray<Tier>} */
+const only = (t) => Object.freeze([t]);
 
 /**
  * THE HOUSEHOLDS OF THE TOWN (the chair's ruling (e) on A0), a taker named `households`. `buys: true`: a NEED, brought
  * in where not made here and the road is open, short where it is closed. `buys: false`: a USE (the chair's ruling of
  * 06:50 UTC, point 4), taken where made here, never brought in, never a shortage, never a cause. The order of a list is what is bought first.
+ * UNIT H (E-104 point 4 (h) and (i)): `want: true`, A WANT OF THE TOWNSFOLK (K5's shape: taken at home where made, brought
+ * in where the road is open and none is made here, a thorp included, done without where it is closed; never a shortage):
+ * wear and metal goods at every tier, each tier's goods READ from the engine's own `economy/tradeGoods.js ::
+ * UPGRADE_GOODS_BY_TIER` through the goods' table (thorp "Metal tools", "Cloth"; hamlet "Metal goods", "Quality cloth";
+ * village "Metal goods", "Specialized tools", "Quality cloth and clothing"); from the town up that table names none, and
+ * the rows are the account's own before H (JUDGED). `gather: true`, FUEL BELOW A TOWN: gathered from the land around unless
+ * made here (`met: 'gathered'`, marked; no good on a list, never short); from the town up burn is a need that buys,
+ * firewood first.
  * @type {ReadonlyArray<HouseholdNeed>}
  */
 export const HOUSEHOLD_NEEDS = Object.freeze([
   Object.freeze({ key: 'eat', goods: Object.freeze(['grain', 'flour', 'bread', 'fish', 'meat', 'game_meat']), buys: true, tiers: ALL_TIERS }),
   Object.freeze({ key: 'salt', goods: Object.freeze(['salt']), buys: true, tiers: ALL_TIERS }),
-  Object.freeze({ key: 'metalGoods', goods: Object.freeze(['metal_goods', 'tools']), buys: true, tiers: CITY_UP }),
+  Object.freeze({ key: 'metalGoods', goods: Object.freeze(['tools']), buys: false, want: true, tiers: only('thorp') }),
+  Object.freeze({ key: 'metalGoods', goods: Object.freeze(['metal_goods']), buys: false, want: true, tiers: only('hamlet') }),
+  Object.freeze({ key: 'metalGoods', goods: Object.freeze(['metal_goods', 'tools']), buys: false, want: true, tiers: only('village') }),
+  Object.freeze({ key: 'metalGoods', goods: Object.freeze(['metal_goods', 'tools']), buys: false, want: true, tiers: TOWN_UP }),
   Object.freeze({ key: 'buildingWood', goods: Object.freeze(['timber', 'sawn_timber']), buys: true, tiers: CITY_UP }),
-  Object.freeze({ key: 'wear', goods: Object.freeze(['clothing', 'cloth']), buys: false, tiers: ALL_TIERS }),
-  Object.freeze({ key: 'burn', goods: Object.freeze(['firewood', 'peat', 'charcoal', 'coal']), buys: false, tiers: ALL_TIERS }),
+  Object.freeze({ key: 'wear', goods: Object.freeze(['cloth']), buys: false, want: true, tiers: only('thorp') }),
+  Object.freeze({ key: 'wear', goods: Object.freeze(['fine_cloth']), buys: false, want: true, tiers: only('hamlet') }),
+  Object.freeze({ key: 'wear', goods: Object.freeze(['fine_cloth', 'clothing']), buys: false, want: true, tiers: only('village') }),
+  Object.freeze({ key: 'wear', goods: Object.freeze(['clothing', 'cloth']), buys: false, want: true, tiers: TOWN_UP }),
+  Object.freeze({ key: 'burn', goods: Object.freeze(['firewood', 'peat', 'charcoal', 'coal']), buys: false, gather: true, tiers: BELOW_TOWN }),
+  Object.freeze({ key: 'burn', goods: Object.freeze(['firewood', 'peat', 'charcoal', 'coal']), buys: true, tiers: TOWN_UP }),
   Object.freeze({ key: 'alsoEat', goods: Object.freeze(['dates', 'dairy', 'cheese', 'dried_fruit', 'preserved_meat', 'salted_fish', 'fruit', 'eggs', 'honey', 'waterfowl']), buys: false, tiers: ALL_TIERS }),
   Object.freeze({ key: 'drink', goods: Object.freeze(['ale', 'beer', 'mead', 'wine']), buys: false, tiers: ALL_TIERS }),
 ]);
@@ -321,7 +340,8 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     // UNIT T (E-101 point 8 (g)): A WANT IS NOT BROUGHT IN TO A THORP: there it is met at home or done without (the
     // engine brings no finished good of its demand table in below a hamlet, each category's `minTier`).
     if (opt.want) {
-      const first = roadOpen && input.tier !== 'thorp' ? need.find(carried) : undefined;
+      // UNIT H: the townsfolk's own wants ARE brought in to a thorp; a house's are not (unit T kept for a house).
+      const first = roadOpen && (input.tier !== 'thorp' || self === HOUSEHOLDS) ? need.find(carried) : undefined;
       if (first) return { met: 'broughtIn', taken: [{ good: first, from: /** @type {Source} */ ({ kind: 'road', key: 'road' }) }], marks: ['broughtIn'] };
       return { met: 'wantUnmet', taken, marks };
     }
@@ -399,7 +419,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
         else if (spentStandIns.length > 0) for (const k of spentStandIns) causes.push({ house: id, need: i, kind: 'groundSpent', good: k, from: k, chain: [id] });
         else causes.push({ house: id, need: i, kind: 'noGround', good: n.goods[0], from: null, chain: [id] });
         ownCause = true;
-        // UNIT C (E-113 point 3): the need on its own ground carries its causes, as every other need does.
+        // UNIT C (E-113 point 2 (d)): the need on its own ground carries its causes, as every other need does.
         /** @type {any} */ (n).causes = causes.slice(before).map((_, k) => before + k);
         return;
       }
@@ -447,7 +467,9 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   // THE HOUSEHOLDS.
   const foodShort = input.food === 'short';
   const hhNeeds = households.filter((h) => h.tiers.includes(input.tier)).map((h) => {
-    const n = { key: h.key, buys: h.buys, goods: [...h.goods], wins: false, use: !h.buys, foodShort: false, ...resolve([...h.goods], HOUSEHOLDS, sound, { buys: h.buys }) };
+    const n = { key: h.key, buys: h.buys, goods: [...h.goods], wins: false, use: !h.buys && !h.want, want: h.want === true, foodShort: false, ...resolve([...h.goods], HOUSEHOLDS, sound, h.want ? { want: true } : { buys: h.buys }) };
+    // UNIT H (ii): fuel below a town, not made here, is gathered from the land around: a line with its cause, no good.
+    if (h.gather && n.met === 'without') { n.met = 'gathered'; n.marks = [...n.marks, 'gathered']; }
     // A TOWN SHORT OF FOOD (A0b, ruled): grain brought in for the households beside what is made here; with no road, short.
     if (foodShort && h.key === 'eat') {
       n.foodShort = true;
@@ -467,14 +489,14 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     ...houseIds.filter((id) => sound.has(id)).flatMap((id) => makesHere(id)),
   ].filter((g) => kindOf(g) === 'finished'));
   if (finishedHere.length > 0) {
-    hhNeeds.push({ key: 'finished', buys: false, goods: finishedHere, wins: false, use: true, foodShort: false, ...resolve(finishedHere, HOUSEHOLDS, sound, { buys: false }) });
+    hhNeeds.push({ key: 'finished', buys: false, goods: finishedHere, wins: false, use: true, want: false, foodShort: false, ...resolve(finishedHere, HOUSEHOLDS, sound, { buys: false }) });
   }
   const hhCause = hhNeeds.some((n) => n.met === 'unmet') ? causesFor(HOUSEHOLDS, /** @type {any} */ (hhNeeds)) : null;
   houses[HOUSEHOLDS] = {
     state: hhNeeds.some((n) => n.met === 'unmet') ? 'short' : 'sound',
     marks: sorted(hhNeeds.flatMap((n) => n.marks)),
     cause: hhCause,
-    needs: hhNeeds.map((n) => ({ key: n.key, buys: n.buys, use: n.use, goods: n.goods, met: n.met, taken: sortTaken(n.taken), causes: /** @type {any} */ (n).causes || [] })),
+    needs: hhNeeds.map((n) => ({ key: n.key, buys: n.buys, use: n.use, want: n.want, goods: n.goods, met: n.met, taken: sortTaken(n.taken), causes: /** @type {any} */ (n).causes || [] })),
     makes: [],
   };
 

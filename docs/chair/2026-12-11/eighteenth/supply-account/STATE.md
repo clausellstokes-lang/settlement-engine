@@ -178,6 +178,46 @@ mine 0, 0, 2, 5, 1, 5; open cast mine 0, 7, 0, 0, 0, 0). NO HOUSE OF THE LIVING 
 no list, no state, no median. The city unmoved. The engine step's measure counts the deposit houses with no ground at 125
 in 110 towns; the account's 122 is by house, its own rule: the difference of 3 is named, not measured here.
 
+PUSHED `af0db78ec6da9bab91aeae00b847fd4029c2b6c6` (13:39 UTC; hook exit 0; sent at once; turn ended for the count). C
+ACCEPTED (the 3 of the measure: deposit houses the record stops, no ruling needed). THE HARNESS COUNTED 449,935 at that
+turn's end (estimate 380,000): H IS THIS SEAT'S LAST UNIT; X GOES TO A SUCCESSOR. The chair's pointer for unit C is E-113
+POINT 2 (d), not point 3: set right in H's commit (four comments; the heading above keeps the wrong pointer as written).
+
+## UNIT H: THE TOWNSFOLK'S WANTS AND THEIR FUEL (E-104 point 4 (h) and (i)) (BUILT, the commit after this line)
+
+`HOUSEHOLD_NEEDS` gains two forms. `want: true` (K5's shape): wear and metal goods at every tier, each tier's goods READ
+from `src/generators/economy/tradeGoods.js :: UPGRADE_GOODS_BY_TIER` through the goods' table, letter for letter:
+
+| Tier | Metal goods (want) | Wear (want) | Read from |
+|---|---|---|---|
+| thorp | tools | cloth | "Metal tools", "Cloth" |
+| hamlet | metal_goods | fine_cloth | "Metal goods", "Quality cloth" (the goods' table: fine cloth) |
+| village | metal_goods, tools | fine_cloth, clothing | "Metal goods", "Specialized tools", "Quality cloth and clothing" |
+| town, city, metropolis | metal_goods, tools | clothing, cloth | JUDGED: the engine's table names none from the town up; the account's own rows before H |
+
+They replace the use "wear" and the need "metal goods from the city up". The townsfolk's own wants ARE brought in to a
+thorp; a house's are not (unit T's predicate now takes the taker). `gather: true`: FUEL in a thorp, hamlet or village is
+gathered from the land unless made here (`met: 'gathered'`, marked `gathered`; no good, never short); from the town up
+burn is a need that buys, firewood first.
+
+| Step | Result |
+|---|---|
+| Red at the base | 4 of 65 (the two H arms, the rows-by-form pin, case 5's wear) |
+| Green | the five supply test files 724 of 724 (the food-short pin widened by the mark `gathered`, ruled) |
+| Plants | `a1-plants.py` P62 (the townsfolk's wants kept out of a thorp), P63 (a want read as a use), P64 (fuel not gathered), P65 (fuel bought below a town), P66 (fuel a use from the town up), P67 (a hamlet's wear not as read) and P1 to P61 each red (P34, P37, P38 re-anchored on the line H moved); laws plants again red; sha256 EQUAL (account `f339ec16...`, its test `5ab439f2...`) |
+| Gates | ratchet 167; domain strict 1113; eslint on the four files exit 0 |
+
+THE RUN AGAIN (`data/H-run.md`, old `af0db78ec6`): brought in, gained by tier (thorp to metropolis): tools 99, 0, 0, 0, 0,
+0; cloth 99, 0, 0, 0, 0, 0; fine cloth 0, 103, 97, 0, 0, 0; metal goods 0, 80, 82, 75, 0, 0; clothing 0, 0, 0, 55, 4, 0;
+firewood 0, 0, 0, 40, 11, 0. Medians brought in 1, 2, 6, 13, 20, 21 to 3, 4, 8, 14, 20, 21; sold unmoved. Law 1 5,104 to
+5,849 and law 10 15,796 to 16,541 (those imports, which the record lacks); law 8 210 to 378 (a raw good sold where the
+finished good the townsfolk want is bought: gems and precious metals beside metal goods at the great craft guilds, wool
+and flax beside cloth, finished cloth beside clothing, iron ore beside metal goods at the smiths); noRoad 435 to 432
+(the city-up households' metal goods a want now; two towns' fuel short on a closed road). Houses by state unmoved. THE
+CITY unmoved. NAMED FOR THE CHAIR: fine cloth brought in to 103 hamlets and 97 villages, as the engine's "Quality cloth"
+reads through the goods' table; if the chair reads "Quality cloth" as cloth, it is one row of the table of goods or of
+these rows.
+
 ## THE ENGINE STEP (what it is owed; each in one sentence)
 
 1. A deposit house with no named ground (E-104 point 4 (e)), by the withholding law extended to the deposits; since unit C it is law 1's `noGround` breach by name (122 by the account), the bar zero (E-110 point 5 (b)).
@@ -186,16 +226,47 @@ in 110 towns; the account's 122 is by house, its own rule: the difference of 3 i
 4. Law 8's rise of the wants (E-105 point 5): cured when the lists are written from the account.
 5. Unit K's arms sold from small places: CURED by K2 (made to order); the engine's export line for a substantial surplus is not carried (E-111 point 2 (b)).
 7. NEW (unit K2): the record sells arms in 7 more towns where the smith's arms are made for no one here: law 4's.
+8. NEW (unit H): law 8's rise of 168 where a raw good is sold and the townsfolk's wanted finished good bought; and the imports of the townsfolk's wants the record lacks (law 1 +745).
 6. NEW (unit D): today's record sells coal (98 towns), iron ore (36) and salt (8) where the deposit lies unworked: law 4's, cured when the lists are written from the account.
 
-## RESUME PLAN (SUPPLY 4; kept current at every push)
+## RESUME PLAN (SUPPLY 4, AT ITS CLOSE; a successor starts here alone)
 
-DONE: K's rows `cd71eacbac`; D `1b02459930`; K2 `08dfa07c49`; S2 `4928a33231`. NEXT, in the chair's order
-(13:09 UTC): unit C (the commit after C's line), then H (its arm held in scratch: the rows by tier READ from the engine's table,
-the town up JUDGED as the account's own rows before H; fuel), X (its one message before its build), then the lists G and
-W; each as SUPPLY 3's RESUME PLAN below words it (items 2 to 5), read against the record's
-newest entries first. THE RUN AGAIN for each unit: `tools/oldnew-run.mjs <the unit's parent> data/<unit>-run.md`, then
-`tools/a3-run.mjs city` and `corpus` into `data/`.
+BUILT BY SUPPLY 4, each accepted by the chair on its read of the diff (H's read is owed): K's rows `cd71eacbac`; D
+`1b02459930`; K2 `08dfa07c49`; S2 `4928a33231`; C `af0db78ec6`; H (the commit after H's line). The order and every ruling
+are on the chair's record (E-107 point 2, E-111, E-112, E-113, E-115 point 3).
+
+NEXT, IN THIS ORDER (the chair, 13:40 UTC):
+1. X, WHAT IS SOLD: MUST AND MAY (E-105 point 4 (c), its clauses (i) to (viii) word for word; (d) the widening). BEFORE
+   ITS BUILD ONE MESSAGE: how the record's export list is held as an input (through the goods' table letter for letter,
+   law 12: `supplyLaws.js :: goodsOfListName`; which entries resolve to a good, a service, a class name, a condition or
+   nothing); where the MUST and MAY pools stand in the account's output; which arms, red first. Then build on the chair's
+   line. THE CODE OFFERS: the end of a made good in the goods loop of `supplyAccount.js` (`soldBecause`, `heldBecause`,
+   `tradeMakers`, the K2 `toOrder` rule); the adapter `supplyTownInputs.js` (the input shape gains the export names
+   resolved). Its proof is clause (viii). A rule that never sells what the townsfolk take is NOT built.
+2. THE LISTS G AND W, machine-made and sent before anything is built (as `tools/k-list.mjs` made list K: it fails on a row
+   with no proposal; each fact READ or JUDGED). G: a ground gives raw goods and conditions only (each worked or finished
+   good a ground gives: its maker and the raw good instead, or a re-kinding); gems and precious metals each get a row with
+   what the catalogue says of who wins it, or that none does (the chair on D's reading (b)); beeswax and the beekeeper;
+   feathers. W: the world closes (every carried good taken is made or given; every one made or given is taken); the
+   chair's leaning of a good of the far road (E-107 point 2 (f)); paper and canvas need a maker or that mark.
+3. LIST P, NEW (E-115 point 3 (j)): the culture packs' own names for goods become wants of the townsfolk for goods of the
+   table, proposed row by row; the engine step's measure, row M9, names the labels (`lane/engine-step-measure-2026-12-12`
+   under `docs/chair/2026-12-11/eighteenth/engine-step/`).
+
+WHAT A SUCCESSOR NEED NOT READ AGAIN: SUPPLY ACCOUNT 1's and SUPPLY 3's sections below (history; their rulings are built);
+the reader's lane (its counts are folded into the rulings); `data/K-list.md` (ruled and built). READ: this section, the
+start file, COMMON, the chair's record from E-111; the account, the laws and the adapter whole before X.
+
+THE TOOLS AND PLANTS (under `tools/`, run from the root): `oldnew-run.mjs <old-commit> <out.md>` the run again old beside
+new, birth by birth over the 720 (the five supply files at the old commit written to os.tmpdir; laws by class with
+`BREACH:noGround`; states; medians; lists moved by tier; arms; K's wants; `noGround` by house and tier), about 3 minutes;
+`a3-run.mjs city|corpus <out.md>` the two standing files under `data/`, about 1 and 3 minutes; `s9-measure.mjs` the
+stand-in count. Plants: `a1-plants.py` P1 to P67 (the account; about 10 minutes), `laws-plants.py` (with C1 to C3),
+`adapter-plants.py`, `lf-plants.py` LF1 to LF4 and `k-plants.py` K1 to K14 (the tables). Each restores its file and shows
+its sha256 equal. The five supply test files, `tests/domain/supply/{supplyAccount,supplyLaws,supplyTownInputs}.test.js`
+and `tests/joins/{supplyGoods,supplyRecipes}.test.js`: 724 of 724 at H.
+
+# SUPPLY 3: STATE (the one supply builder of the eighteenth chair; its section, whole, below SUPPLY 4's)
 
 Seated on `lane/supply-account-2026-12-12` at `0879a6906a461d8e43db4c1c9a5dfa56f34cabcd` (equal to the seating message's
 expected tip), its one writer from now. Start file `docs/chair/2026-12-11/eighteenth/prompts/START-SUPPLY-3.txt` on the

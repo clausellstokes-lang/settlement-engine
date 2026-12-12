@@ -1,7 +1,7 @@
 # THE SAMPLE CITY (look-city) BY THE ACCOUNT
 
-Written 13:35 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit C). Nothing moved from this file as of
-`4928a33231`: the city holds no house short of a ground of its own.
+Written 13:49 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit H). Nothing moved from this file as of
+`af0db78ec6`: the city makes its metal goods, its clothing and its fuel.
 
 Input: tier city; road open; food short; place route:river, terrain:forest, water:river; grounds ancient_grove sound, foraging_areas sound, grain_fields sound, hunting_grounds sound, stone_quarry sound; houses 73 (stopped 0; unresolved 0).
 
