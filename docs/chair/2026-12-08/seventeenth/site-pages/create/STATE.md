@@ -3448,3 +3448,75 @@ and this seat's `pictures-v-foot` (row 3's, pushed alone at 8758aef905). History
 taken from their commits' shas. The lane's tools that took them stay in `tools/`. No picture file is left in this
 directory (read by `find` at 22:12 UTC on 2026-12-12).
 RESUME PLAN, CURRENT: rows 3, 4 and 5 built; row 6, the echo measured at the lane's close, next.
+
+### ROW 6, THE ECHO MEASURED AT THE LANE'S CLOSE (E-133 point 3 (c)): MEASURED (this commit; docs only)
+THE METHOD: the lane's tool `tools/echoMeasure.mjs` (the reader's: the browser's own trace, from the key's dispatch to
+the end of the first paint after its input event), unchanged. Three production builds by `rebuild-guard/tools/proofPages.mjs
+build`, each from a fresh scratch worktree:
+- the tip, fd87c11120 (its product is row 3's, 993b63854a: rows 4 and 5 change no product file);
+- the predecessor's tip, 3006e3da31;
+- the base, f9894f8f90.
+One machine (4 cores, Intel Xeon 2.10 GHz, 15 GB), nothing else heavy running. Three rounds, the order turned each round
+(tip, prev, base; prev, base, tip; base, tip, prev). Each tree's run in a round is one warm-up and ten runs a case. That is
+thirty runs a case a tree, every run drawn afresh, 22:21 to 22:53 UTC on 2026-12-12. Every run typed its text ("a",
+"ab") as sent.
+THE TABLE (median ms, worst run beside it; thirty runs each):
+| case | base f9894f8f90 | predecessor 3006e3da31 | tip fd87c11120 | tip / base | tip / predecessor |
+|---|---|---|---|---|---|
+| K1 "a" | 63.3 (106.8) | 58.8 (100.2) | 65.0 (95.3) | 1.03 | 1.11 |
+| K2 "a" | 70.7 (124.7) | 63.6 (87.7) | 64.2 (125.2) | 0.91 | 1.01 |
+| K2 "b" | 35.1 (64.0) | 34.9 (51.9) | 37.0 (56.5) | 1.05 | 1.06 |
+| K3 "a" | 27.6 (51.8) | 27.5 (37.3) | 28.1 (40.6) | 1.02 | 1.02 |
+| K4 "a" | 51.5 (83.1) | 62.6 (89.0) | 67.5 (110.8) | 1.31 | 1.08 |
+The rounds' medians (K1 to K4, in the table's order), to show the spread:
+- r1: tip 61.5 74.4 43.8 28.6 62.1; prev 59.5 60.9 32.2 26.4 60.5; base 61.6 70.7 33.3 22.8 54.0.
+- r2: tip 65.0 63.3 33.9 29.4 72.8; prev 63.0 71.3 38.8 26.5 64.3; base 66.2 60.5 35.3 27.6 56.6.
+- r3: tip 75.0 62.4 36.2 25.9 66.8; prev 55.7 62.1 29.9 31.4 61.5; base 69.8 80.3 36.1 30.0 49.9.
+THE LINE (E-133 point 3 (c)):
+NO STOP. No median stands over twice the base's (the most, K4 "a", 1.31 times), and none over 100 ms (the
+base reads every case under 100 ms on this machine).
+ONE CASE NAMED, K1 "a" (a key from rest): the tip's median, 65.0, stands 1.11 times over the predecessor's, 58.8, past the
+tenth.
+ITS CAUSE, SOUGHT BY TAKING THE CHANGE OUT: the product changes since 3006e3da31 are U's row 2 (Institutions on the sheet,
+2153bc3697) and this seat's row 3 (section (f), 993b63854a). K1 was measured alone (a scratch copy of the tool narrowed to
+K1, its method unchanged) on four trees alternated in three rounds, thirty runs each, 22:55 to 23:05 UTC:
+| tree | K1 "a" median (worst) | the rounds' medians |
+|---|---|---|
+| tip, fd87c11120 | 60.3 (88.9) | 57.1, 69.5, 60.1 |
+| tip without row 3 (U's tip, 8dbd0d7973) | 62.5 (94.9) | 67.7, 65.3, 56.8 |
+| tip without row 2 (row 2's product files reversed over the tip, scratch) | 61.1 (88.9) | 60.5, 61.9, 59.3 |
+| predecessor, 3006e3da31 | 69.0 (95.0) | 83.8, 60.2, 69.0 |
+THE CLIMB DOES NOT HOLD. On this second measure the tip stands under the predecessor (0.87 times), and the tip with either
+change taken out reads within 2.2 ms of the tip. Within one tree, a round's median of K1 moves by 10 to 24 ms (the
+predecessor 60.2 to 83.8). K1 types into a page at rest, where neither row draws anything before the key's paint
+(Institutions' panel is drawn only in a fold that is open; the foot is below the folds and is not redrawn by the search).
+FOR THE CHAIR TO RULE: K1's 1.11 is named as the rounds' spread, with no change carrying it; no cure is proposed. K4, the
+case E-133 point 3 (b) places as cure (d)'s price, reads 1.08 times the predecessor's, under the tenth.
+RESUME PLAN, CURRENT: rows 3 to 6 built; the lane's six rows (E-133) are whole.
+
+### THE CLOSE OF V: ROWS 3 TO 6 BUILT (2026-12-12 about 23:05 UTC)
+Built and pushed, each push from the repository's own checkout with the hook run, each push's end read through a file
+and the remote tip read by name equal to the local:
+- row 3, section (f), at 993b63854a: ACCEPTED (E-141 point 4);
+- its picture alone, at 8758aef905: SIGNED;
+- row 4, the desk base retired, at bbe20e6fcd, and row 5, the pictures removed, at fd87c11120: both ACCEPTED (E-142
+  point 3);
+- row 6, the echo at the lane's close: this commit, docs only.
+FOR THE OWNER'S SIGNING: nothing (no golden, snapshot, stored picture, stored figure, pin or census row moved; nothing
+stored; no word changed; `tintedCallouts` fell 160 to 158 through its door).
+FOR THE JOINER: the lane tool `tools/shootFoot.mjs` is new; `deepCraftKillList`'s `tintedCallouts` is 158; no shared file
+touched; the three base reds as named (proseNumerics, foundryWorldModule, sovereigntyLightingContract.walker); the phone
+census walk reads 1942 (red, never re-recorded; refreshed once at the release's last close). Named for the site's backlog
+and not built: Institutions' "Expand All" opens the categories only after a "Collapse All".
+FOR THE CHAIR TO RULE: K1 "a"'s 1.11 over the predecessor, named above with the measure that took each change out.
+
+### RESUME PLAN (for a successor, from this section alone)
+The Create lane's six rows (E-133) are built. Nothing of the lane is left open but the chair's ruling on K1 "a" (row 6).
+Units 3 to 5 of H's plan, the join and the scroll proof, are the joiner's (E-133 point 3 (d)), not this lane's. A seat
+given more work here runs as U's plan point 0 says (scratch worktrees outside the repository with `node_modules` linked;
+the 67 gate files by name through gate-tail, the three base reds by their failure blocks' md5 as this seat took them,
+78df3013, ace4fb86, 5956dd0b, over the full log from FAIL to "Test Files" with the timings stripped; both request walks
+after any product change; pushes only from the repository's own checkout).
+
+SITE-PAGE CREATE V BUILT (rows 3 to 6: section (f) and its picture, the desk base retired, the pictures removed, the echo
+measured at the lane's close)
