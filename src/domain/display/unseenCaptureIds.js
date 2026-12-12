@@ -112,7 +112,8 @@ export function veilCardId(kind, card) {
  * true id of a card the page draws under another id takes that id, and nothing else of the address moves; an id that is
  * the true id of a card the served record does not hold leaves the served copy with its whole entry; so does an id of a
  * kind the veil addresses that names no card of the record (a hide written before its card was renamed or removed;
- * SERVER-VEIL 17); any other address stands. No other string and no key moves.
+ * SERVER-VEIL 17); any other address stands. A key is an address by the same rule (SERVER-VEIL 19, R1); no other string
+ * moves.
  * @param {unknown} overrides the overrides served @param {unknown} record the record stored @param {unknown} served the
  * record served @returns {unknown}
  */
@@ -185,12 +186,20 @@ export function unseenVeilAddresses(overrides, record, served) {
     else if (to !== '') { changed = true; deltas.push({ ...d, address: a[3] !== undefined ? `field:${a[1]}:${to}:${a[3]}` : `card:${a[1]}:${to}` }); }
     else changed = true;
   }
-  // (SERVER-VEIL 17, the chair's E-67 point 6 (b)) A KEY IS AN ADDRESS: an entry whose key (a person's, every key but the
-  // reserved one) names no person the page draws and no person of the record leaves the served copy whole
-  const goneKeys = Object.keys(overrides).filter((k) => k !== '$veil' && !shown.has(`npc:${k}`) && !trues.has(`npc:${k}`));
+  // (SERVER-VEIL 17, the chair's E-67 point 6 (b)) A KEY IS AN ADDRESS, read by THE ONE RULE (SERVER-VEIL 19, R1): a key
+  // (a person's, every key but the reserved one) the page draws stands; a key whose person the page draws under another key
+  // takes that key (the smallest such key, where the key it would take is not already an entry); every other key leaves
+  // the served copy with its whole entry, a person's of the record that no road serves included
+  const goneKeys = Object.keys(overrides).filter((k) => k !== '$veil' && !shown.has(`npc:${k}`));
+  /** @type {Record<string, unknown>} */
+  const taken = {};
+  for (const k of [...goneKeys].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))) {
+    const to = moved.get(`npc:${k}`) ?? '';
+    if (to !== '' && to !== '$veil' && !Object.hasOwn(overrides, to) && !Object.hasOwn(taken, to)) taken[to] = overrides[k];
+  }
   if (!changed && !goneKeys.length) return overrides;
   /** @type {Record<string, unknown>} */
-  const out = Object.fromEntries(Object.entries(overrides).filter(([k]) => !goneKeys.includes(k)));
+  const out = { ...Object.fromEntries(Object.entries(overrides).filter(([k]) => !goneKeys.includes(k))), ...taken };
   if (marked && changed) out.$veil = { ...veil, deltas };
   return out;
 }

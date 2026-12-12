@@ -1866,3 +1866,39 @@ Gates after the comments: the six files by name, 136 of 136 green; eslint exit 0
 ## SERVER-VEIL 18 CLOSES: BUILT (FORMER and UNMARKED cured; the RATCHET's class confirmed; the proofs clean)
 THE RESUME PLAN above stands, its items 1 to 4 DONE (the hash run, the table, the three reds, the comments commit). LEFT for
 a successor: the chair's ruling on the printed-figures guard's one line (above); the veil's reader of units 1 and 2.
+
+# SERVER-VEIL 19 (seat of the eighteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating 38d5380df1809535fe639d8b4346277b0126b6f1, CONFIRMED by `git rev-parse HEAD` after a fast-forward with --ff-only from 5d7fe53dc2; opened 2026-12-12 12:18 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee; every particular of a find goes to the chair by
+message only (rule 13). CONFIRMED = executed here, on LOCAL PGlite chains in this container. The second reader's rows are
+cured under their labels; each label's word below says only what is guaranteed and whether it stands.
+
+## THE REPRODUCTIONS (written 2026-12-12 12:36 UTC)
+By execution on a local chain (a scratch test, git-excluded, moved out of `tests/` before any push), each beside its
+control. The lines went to the chair by message.
+| label | word |
+| --- | --- |
+| R1 (a), (b) | reproduces |
+| R2 FROZEN, with FORMER (i) | reproduces |
+| R3 NARRATED, with FORMER (i) | reproduces |
+| R4 STALE's limit | reproduces |
+| R13 | reproduces |
+| R12 (a) | red at the base, as named |
+
+## R1: CURED (the commit after 38d5380df; written 2026-12-12)
+THE GUARANTEE (the chair's ruling): A KEY IS AN ADDRESS, BY THE ONE RULE. ON A TOWN WHOSE MAKER HID A POWER, NO SERVED KEY
+SPELLS A HIDDEN NAME; A KEY THE PAGE DRAWS STANDS; A KEY WHOSE PERSON THE PAGE DRAWS UNDER ANOTHER KEY TAKES THAT KEY; A KEY
+OF A PERSON NO ROAD SERVES LEAVES THE SERVED COPY, AS A DELTA DOES. STALE-KEY's words ("no key is renamed or minted"; "and
+no person of the record") are narrowed so by the ruling: a key is moved only to a key the page draws, and none is minted
+otherwise. The stored row is untouched; a town that hides no power is served as written.
+BUILT: 217 (10) `_gallery_unseen_veil_addresses`, its key clause (signature, grant and rights unchanged). Client twin:
+`src/domain/display/unseenCaptureIds.js :: unseenVeilAddresses`, the same clause. Where two keys would take one key, the
+smallest takes it; a key already an entry is not taken.
+THE ARM (`tests/security/servedVeilWhole.pglite.test.jsx`, R1: 3 of 3 green): marked and unmarked entries for every person
+of a made town, both roads as anon and the production door: no served key spells a hidden name; every served key names a
+person the page draws; a person drawn under another key carries the entry written for it; the maker's row as written;
+the control (a town that hides no power) serves its keys as written; the twin, chain against client. RED FIRST at
+38d5380df (1 of 3). PLANT the server's key clause keeping a person's key of the record: red (the arm and the twin). PLANT
+the client's clause the same: the twin red. Restored: 217 sha256
+2d0224f9af6c930d88ddc35d8236903be970e579bc108c1f35ff945127b7a529, the twin
+0cfbc8f4562b389f1e406f0399017a7855beacea0e69e8544a28b4b2851d93c8, each equal before and after.

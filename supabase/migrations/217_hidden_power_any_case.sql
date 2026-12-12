@@ -40,6 +40,10 @@
 --     name names the card the served page mints from the served name. An id is parsed whole by its grammar and a string
 --     is compared whole: no part of a string that is not parsed moves, and no key moves. A record that hides nothing, or
 --     holds no such id, is served as before.
+--   (10; SERVER-VEIL 19, R1) A KEY IS AN ADDRESS, BY THE ONE RULE: on a town whose maker hid a power, no served key of the
+--     maker's overrides spells a hidden name; a key the page draws stands, a key whose person the page draws under another
+--     key takes that key, and every other key leaves the served copy with its whole entry, as a delta does. The stored row
+--     is untouched; a town that hides no power is served as written.
 --   (12; SERVER-VEIL 16) A COPY HELD BEFORE THE HIDE IS SERVED AS THE TOWN IS: what a visitor is served of a town whose
 --     maker hid a power carries no form minted from the hidden name on any copy of the town a road serves, whenever the
 --     copy was taken: a share's frozen copy and a narrated copy are cut as a copy taken after the hide would be. The cure
@@ -818,6 +822,7 @@ declare
   anonymous boolean;
   out_deltas jsonb;
   gone_keys text[];
+  taken_keys jsonb;
 begin
   -- (SERVER-VEIL 17) a key is an address too: overrides that hold neither hides nor a person's key are served as they are
   if jsonb_typeof(overrides) is distinct from 'object' or jsonb_typeof(record) is distinct from 'object'
@@ -908,17 +913,29 @@ begin
                               and not ((a.m[1] || ':' || a.m[2]) = any(shown))
                               and not ((a.m[1] || ':' || a.m[2]) = any(trues))
                               and not (anonymous and a.m[1] = 'event' and left(a.m[2], 13) = 'event.legacy-') as gone) as g;
-  -- (SERVER-VEIL 17, the chair's E-67 point 6 (b)) A KEY IS AN ADDRESS: an entry whose key (a person's, every key but
-  -- the reserved one) names no person the page draws and no person of the record leaves the served copy whole; no key is
-  -- renamed or minted
-  select coalesce(array_agg(k.key), '{}') into gone_keys
-    from jsonb_object_keys(overrides) as k(key)
-   where k.key <> '$veil' and not (('npc:' || k.key) = any(shown)) and not (('npc:' || k.key) = any(trues));
+  -- (SERVER-VEIL 17, the chair's E-67 point 6 (b)) A KEY IS AN ADDRESS, read by THE ONE RULE (SERVER-VEIL 19, R1): a key
+  -- (a person's, every key but the reserved one) the page draws stands; a key whose person the page draws under another
+  -- key takes that key (the smallest such key, where the key it would take is not already an entry); every other key
+  -- leaves the served copy with its whole entry, a person's of the record that no road serves included; no key is minted
+  -- but a key the page draws
+  with ks as (
+    select k.key, coalesce(moved ->> ('npc:' || k.key), '') as t
+      from jsonb_object_keys(overrides) as k(key)
+     where k.key <> '$veil' and not (('npc:' || k.key) = any(shown))
+  ), mv as (
+    select ks.key, ks.t,
+           ks.t <> '' and ks.t <> '$veil' and not (overrides ? ks.t)
+           and ks.key = min(ks.key collate "C") over (partition by ks.t) as takes
+      from ks
+  )
+  select coalesce(array_agg(mv.key), '{}'), coalesce(jsonb_object_agg(mv.t, overrides -> mv.key) filter (where mv.takes), '{}'::jsonb)
+    into gone_keys, taken_keys
+    from mv;
   if jsonb_typeof(overrides #> '{$veil,deltas}') = 'array' and out_deltas is distinct from overrides #> '{$veil,deltas}' then
     overrides := jsonb_set(overrides, '{$veil,deltas}', out_deltas);
   end if;
   if cardinality(gone_keys) > 0 then
-    overrides := overrides - gone_keys;
+    overrides := (overrides - gone_keys) || taken_keys;
   end if;
   return overrides;
 end;
