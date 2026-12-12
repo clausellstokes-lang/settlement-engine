@@ -1475,7 +1475,7 @@ Restored: 217 sha256 a6616f2b7934110ccb2f672828d61a2fc2dcc4c952308458e4917d70db1
 unit 1 were run at 2685ac3f0, on the code before this clause.)
 GREEN BY NAME at 9246a2ee0 (one run, 310 of 310): the list of unit 1 above. `typecheck:domain:strict` (1113, the ceiling);
 eslint on the changed files. The sixth red (the reader-with-no-writer ratchet): not re-run at 9246a2ee0 (its clause reads no field of a record, by code).
-NEXT: the hash run (8d174b51b against 9246a2ee0) and the md5 table; then the close.
+NEXT: the hash run and the md5 table (unit 4, below); then the close.
 
 ## RATCHET (the chair's ruling of 00:38 UTC on 2026-12-12, points 5 and 6; written 2026-12-12 00:51 UTC)
 The reader-with-no-writer ratchet (`node scripts/check-observed-shape-readers.mjs`) is red on this lane by name, on exactly
@@ -1495,3 +1495,58 @@ THE TOOL'S OWN REPORT LINES (at 8d174b51b and at 2685ac3f0 alike, executed; the 
 Besides these the tool prints four "STALE ROW" notes on `src/domain/dossier/realmEntityWeb.js`, not this lane's file.
 A SUCCESSOR CONFIRMS THE CLASS by execution with one made record (the chain and the twin agree on a power's row that carries
 the mark); a disagreement is a find, by message.
+
+## UNIT 4: THE HASH RUN AND THE TABLE FOR THE OWNER'S SIGNING (written 2026-12-12 02:19 UTC; CONFIRMED)
+THE HASH RUN (base 8d174b51b, the seating tip, against 9246a2ee0, this seat's last commit that changes a function; both
+chains, the lane's 240 and the reader's 570 records, per record and at full size; the trees as worktrees in `<scratch>`
+with node_modules linked, the records by `measure/gen-records.mjs`, then `S=<scratch> sh measure/jobs.sh base tip` and
+`S=<scratch> python3 measure/compare.py base tip`, the tools under this lane's `measure/`): every job ended with exit 0
+(116 of 116; a container restart stopped the run at 93 of 116, all exit 0, and the one rerun skipped each finished job and
+ran the rest); 16,800 answers compared, 0 DIFFERENCES and 0 missing on every road, both chains, both sets (lane 2,522
+keys, reader 5,878 keys, on each chain). Its records carry no maker's hide, so the run proves the readers' new shape moves
+no answer; the stale hides and keys themselves are proven by the arms.
+THE COST ARM: `tests/security/servedReadCost.pglite.test.js` green at 9246a2ee0 (in the 310 of 310), its pin unmoved (the
+file not edited).
+FOR THE OWNER'S SIGNING (md5 of each body, old at 8d174b51b beside new at 9246a2ee0, both chains alike; `node
+measure/catalog.mjs <out> hosted|nodefaults` in each tree; 13 failures on each chain, the same old and new):
+  _gallery_unseen_veil_addresses(jsonb,jsonb,jsonb)   d558a011eb3f7170282d03dfbba6377c  ->  27f82b3a46cc222a36786b0b129d4478
+  Its grant unchanged (its owner alone; with the hosted defaults service_role too, as every helper of the lane). No new
+  helper. Every other function's body and grant: equal old and new (the catalogues differ in this one line on each chain).
+
+## FOR THE READER SEAT (this seat's rows; the tables above continue)
+| unit | commit(s) | guarantee | arms (file) | plants |
+| 17.1 | 2685ac3f0 | (STALE) on a town whose maker hid a power, every card or field address a maker's hide holds names a card the served page draws, whenever the hide was written; an address that names no card of the record leaves the served copy whole; the page the same | `tests/security/servedStaleAddresses.pglite.test.jsx` (o), (p), (q), the twin | the server's clause; a drawn entry left out; the hidden names' guard; the client's clause (run at 2685ac3f0) |
+| 17.2 | 9246a2ee0 | (STALE-KEY) a key is an address: an entry whose key names no person the page draws and no person of the record leaves the served copy whole, marked or not | the same file, (r) and the twin's key cases | the server's key clause; the client's key clause |
+THE NAMED LIMIT (accepted by the chair): an event the page keys by a hash of its whole value has no id the chain computes;
+while the page draws any such event, an address of that hash form stands (it names no name).
+EVERY ARM FILE OF THE LANE, BY NAME (each run by name, 310 of 310 at 9246a2ee0): `tests/security/servedStaleAddresses.pglite.test.jsx`,
+`servedHeldCopies.pglite.test.jsx`, `servedReadCost.pglite.test.js`, `capturedHiddenPowerIds.pglite.test.jsx`,
+`servedVeilAddresses.pglite.test.jsx`, `hostedDefaultGrants.pglite.test.js`, `closeHead214.pglite.test.js`,
+`servedRefsKept.pglite.test.js`, `migration213AccessClosures.pglite.test.js`, `hiddenPowerAnyCase.pglite.test.js`,
+`hiddenPowerAnyCaseOnHistoryTab.test.jsx`, `servedVeilHelperGrants.pglite.test.js`, `partyLiveVersion.pglite.test.js`,
+`savedMapsGuardGrant.pglite.test.js`, `gallerySanitizeAllowlist.contract.test.js`, `pgliteHookTimeoutRatchet.test.js` (all
+under tests/security), `tests/lint/migrationSearchPathPin.test.js`, `tests/lint/migrationGrantPosturePin.test.js`,
+`tests/lint/negativeAssertionAnchor.walker.test.js`; the grant register `tests/security/functionGrantClasses.js` (read by
+`servedVeilHelperGrants`). RED BY NAME, the lane's (RATCHET above): `node scripts/check-observed-shape-readers.mjs`.
+TESTS WHOSE TEXT THIS SEAT EDITED: none of the existing tests; one new file (above). No test title changed; no golden
+re-recorded; `supabase/applied-head.json` and `supabase/functions` untouched; no bundle built.
+
+## FOR THE JOINER
+No file outside the lane's usual set (217, the twin, the lane's arm file, this STATE). No id family is touched: the cure
+reads each card's id by the lane's existing helpers (`_gallery_veil_card_id`, `galleryVeil.js :: CARD_KINDS`); where those
+move, the twin's pins and (o) go red at the join. The ratchet's one rung is minted at the landing (RATCHET above).
+
+## SERVER-VEIL 17 CLOSES: BUILT 9246a2ee0 (STALE and STALE-KEY cured; written 2026-12-12 02:19 UTC)
+RESUME PLAN, by label, for SERVER-VEIL 18 alone (`npm ci`; fetch this branch and fast-forward; the arms by name as "HOW
+THE SERVED HARNESS IS RUN" says; particulars from the chair by message):
+1. FORMER (unit 3, the stop lifted by the chair's message of 00:38 UTC, point 6): the field `formerNames` on a power's row,
+   written by the store's rename and the library's rename in their own write (the measure's (a)); the veil reads it on
+   every road and leaves it out of every served copy, Reveal DM's included (the changed body joins the md5 table); the
+   guarantees (i) to (v) of START-SERVER-VEIL-17, each with its arm red first and its plant; the ratchet red on exactly
+   the named identities (RATCHET), any other new identity a STOP; a move of the cost arm's pin said by message. The birth's
+   label close, the partner save and the narrated copy stay as named. Then the hash run and the md5 table again.
+2. UNMARKED's one cure (the chair's message of 00:38 UTC, point 4 (b)): A SHARE THAT CARRIES NO VEIL MARK IS SHOWN, ON
+   EVERY ROAD, AS A SHARE MARKED WITH THE DEFAULT SET, at the gallery road's page door; no migration, nothing stored, no
+   writer changed; arm red first with its plant.
+3. RATCHET's class: confirm by execution with one made record that the chain and the twin agree on a power's row that
+   carries the mark; a disagreement is a find, by message.
