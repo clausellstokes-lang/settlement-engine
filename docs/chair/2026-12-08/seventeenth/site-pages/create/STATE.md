@@ -3019,3 +3019,10 @@ THE READER'S TABLE, ADDED:
 | e2e/create-search-echo.spec.js | the frames read the field, the folds and the groups | and where the page stands (`y`); (4) added, as above |
 FOR THE JOINER: no shared file touched (`Disclosure.jsx`, `Button.jsx` unedited).
 RESUME PLAN, CURRENT: (e) built; its picture pair next, pushed alone; then (h); (i) at the close.
+
+### (e)'S PICTURE: PUSHED ALONE (this commit)
+`pictures-t-window/`: Designer mode at 1440 by 900, Available Services opened and every house expanded, the page six
+tenths of the way down that list, "temple" typed a key at a time: before (2c67e01da, the page at its own end, nothing that
+matches on screen) above after (7e3b3f88b, the sections just under the held field, Available Services' three matches in
+view); a production build of each tree by `tools/shootWindow.mjs` (new), a stand-in member. Looked at before the push.
+RESUME PLAN, CURRENT: (e) and its picture built; (h) next; (i) at the close.
