@@ -424,7 +424,7 @@ PUSHED WHOLE, EACH WITH ITS SHA:
 | G, the ribbon in the AI-media register | 112e3325b9, its record 4bc842422c; signed |
 | M3, the rail pages mount the live part, one minting | 44bb474e93, its record 782670dd2a; signed; 309188f573 a time label corrected |
 | V, the verbs as ruled (the busy line drawn; no filled box), one minting | 5184f5da6b; accepted |
-| V2, a second line binds to its own verb, one minting | the commit before this close |
+| V2, a second line binds to its own verb, one minting | 61ae7d8416 |
 WHAT A SUCCESSOR FINDS: the rail's part (`src/components/organic/DossierRail.jsx`, its sheet) is MOUNTED BY NOTHING that ships; the
 sample pages mount it through the frame's own helper; its switch into the product is the chair's when W-90's five conditions hold.
 What the hero's mount must give the part is in unit M3's section (WHAT THE MOUNT MUST GIVE THE PART). Not this seat's and not
