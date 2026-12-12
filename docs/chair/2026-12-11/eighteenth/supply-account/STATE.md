@@ -246,6 +246,36 @@ after:   primaryImports: (the same eight, unchanged)
 ```
 Both labels are of the criminal category: the account makes no want of them and law 12 reads them as `wantRefused`.
 
+PUSHED `25d5194d79` (hook exit 0: ratchet 167, strict 1113, lint 0 errors); sent to the chair.
+
+## RESUME PLAN (SUPPLY 6, AT ITS CLOSE; a successor starts here alone)
+
+SUPPLY 6 CLOSES AT ITS CONTEXT LINE (about 400,000 by its own estimate). BUILT AND PUSHED, each red first with plants and its run:
+unit AF `bd27104d52` (ACCEPTED); the grove counted `86bb11b34a` (RULED: sold as built); the presumption walker's three lines
+cured `1f42d5e43c` (ACCEPTED); spices the far road's eighth `cb546b59fb`; list P's STOP `6b2935c9ce` (RULED (B)); LIST P BUILT
+`25d5194d79` (the field, its writer and its reader). The walker and the five supply files 769 of 769; ratchet 167, strict 1113,
+lint 0 errors. Nothing unpushed.
+
+OWED TO THE CHAIR'S WORD (fetch the record first, COMMON point 12):
+1. THE CHAIR'S READ OF LIST P AT `25d5194d79`, and ITS SIGNING OF writerReach's figures (the table above: the field one new dark
+   write; 12,771 to 12,772; identities 1,406 to 1,407; the shapes digest). Not re-pinned by this lane: the register is the
+   chair's to rule (COMMON point 8).
+2. Spices at `cb546b59fb`: not yet read by the chair when this seat closed.
+
+STANDING FOR EVERY PUSH OF THE LANE (the chair, 17:58 UTC): the presumption walker by name beside the five files. The plant tools
+under `tools/`: `gw-plants.py` (G, W, AF, SP1; it runs the walker), `p-plants.py` (P1 to P10), `a1-plants.py` (P6 and P20 retired,
+green as named), `laws-plants.py`, `adapter-plants.py` (X5 re-anchored). The run tools: `oldnew-run.mjs` (old commit beside the
+working tree), `p-run.mjs` (list P's own run, a town read with the field and without), `grove-count.mjs`, `p-list.mjs` (`--emit`
+writes the ruled table), `af-count.mjs`.
+
+FOR THE ENGINE STEP (add to the lists below): at its 3b the demand pass's append to the import list retires and the field stays
+(the chair, 18:28 UTC); the account then reads the wants from the field alone, as built. Law 12's `wantRefused` labels are the
+engine step's lists to clear. Its successor merges this lane before touching the pass's lines.
+
+FOR THE OWNER'S SIGNING: nothing signed by this seat; writerReach's figures above go to the chair. The new stored shape
+`economicState.factionWants` granted by the chair under the owner's deferral (18:28 UTC); the owner's before and after above.
+Words a visitor reads: none changed.
+
 # SUPPLY 5: STATE (the one supply builder of the eighteenth chair; this section first)
 
 a32e9da9a2b1f96b150a4275650d99ae8fa12666
