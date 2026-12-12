@@ -54,8 +54,9 @@ record with no power hidden). The harness is a scratch test, git-excluded, never
 | C14 | finds (by message); a question of two rulings' words (by message) |
 | C15 | SV DOES NOT STAND |
 | C16 | SV DOES NOT STAND |
+| C17 | SV DOES NOT STAND |
 
 ## WHERE THIS SEAT STANDS (written 20:02 UTC)
-The message FOR THE BUILDER went to the chair by message. Left: C9 (b)'s figures when the run ends; a ruling of the chair's
-by message with one further row (C17), not yet received by this seat; the close. The scratch (the harness, the case set,
+The message FOR THE BUILDER went to the chair by message. Left: C9 (b)'s figures when the run ends; the close. The chair's rulings by message of 19:40, 19:55 and
+20:03 UTC are held. The scratch (the harness, the case set,
 the records, the worktrees) stays outside the repository and is not pushed.
