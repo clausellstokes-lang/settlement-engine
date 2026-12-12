@@ -1962,7 +1962,7 @@ scratch copy, git-excluded, deleted): the gallery read of a record that hides no
 names once (pin: 0, at most 1), as anon and signed in; of a record that hides a power, the names twice (pin: at most 3), the
 mask's calls the same before and after four more hiding records are published.
 
-## FOR THE OWNER'S SIGNING: THIS SEAT'S ROWS (written 2026-12-12 13:24 UTC; md5 of each body, old at 38d5380df beside new at 903fa711f, both chains alike; `node measure/catalog.mjs <out> hosted|nodefaults` in each tree; 13 failures on each chain, the same old and new)
+## FOR THE OWNER'S SIGNING: THIS SEAT'S ROWS (written 2026-12-12 13:20 UTC; md5 of each body, old at 38d5380df beside new at 903fa711f, both chains alike; `node measure/catalog.mjs <out> hosted|nodefaults` in each tree; 13 failures on each chain, the same old and new)
   _gallery_unseen_veil_addresses(jsonb,jsonb,jsonb)   27f82b3a46cc222a36786b0b129d4478  ->  560f0751db597a39b3c9719d03e811a1   (R1)
   _gallery_unseen_powers(jsonb,jsonb)                 bdf7dd79fa302f916171478c4f7f89ff  ->  a0f23ce3839c692d39e54240f0087cc4   (R2)
   import_gallery_dossier(text)                        f25080077f0f083587528e6dd13557cb  ->  391899471390ab7d96560ffb7db98a2c   (R3)
@@ -1986,7 +1986,7 @@ EVERY ARM FILE OF THE LANE, BY NAME: SERVER-VEIL 17's list, `servedFormerNames`,
 No file outside the lane's usual set but `tests/security/printedFiguresOnPlayersPage.test.js` (one row and its comment). Where
 `unseenPowers`' marking line changes, that row must change with it, or the guard reds at the join.
 
-## SERVER-VEIL 19 CLOSES: BUILT (R1, R2 FROZEN, R3 NARRATED with FORMER (i), and R12 (a) cured; written 2026-12-12 13:24 UTC)
+## SERVER-VEIL 19 CLOSES: BUILT (R1, R2 FROZEN, R3 NARRATED with FORMER (i), and R12 (a) cured; written 2026-12-12 13:20 UTC)
 | label | word |
 | --- | --- |
 | R1 (a), (b) | CURED (d3c58f216) |
