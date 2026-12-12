@@ -46,7 +46,9 @@ with `git cherry-pick -x`, never edited, both clean: K5 `aae99dc7d2` (here `74ca
 PROOF OF THE PICKS: `git diff 415250c792 --` is empty for `src/styles/organicDevices.css`, `src/styles/organicEconomicsLedger.css`,
 `tests/ui/organicDevices.test.jsx`, `src/components/organic/Devices.jsx`, `tests/ui/sectionFoldKit.test.js` and
 `tests/ui/verbHintPlace.test.jsx` (0 lines each); the two arms and the devices' test green by name, 53 of 53.
-THE BAND'S ONE EXCEPTION (ruled at 09:17 UTC on 2026-12-12), `src/styles/organicServicesBill.css` alone, one rule, no
+THE BAND'S ONE EXCEPTION (ruled at 09:07 UTC on 2026-12-12, E-100 point 8 (e) as E-103 point 5 (c) corrects the seating
+message's 09:17; the sheet's own comment and the commit message `eb62143f9` keep 09:17: the sheet is inlined in every look
+page, so its comment is not changed without a minting), `src/styles/organicServicesBill.css` alone, one rule, no
 !important, the kit untouched: `.lk-services-page .lk-services-cat--criminal > .lk-secfold { border-top: 0; padding-top: 0; }`.
 ITS ARM, `tests/ui/servicesBandFold.test.js`: on the laid sheets (the kit's, then the bill's, as a houses page lays them) over the
 markup the bill draws for a category, the winning declaration found as the browser finds it (the matching rules, specificity,

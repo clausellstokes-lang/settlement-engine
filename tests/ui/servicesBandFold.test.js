@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * servicesBandFold.test.js: THE BAND'S ONE EXCEPTION (LOOK HOUSES 9; ruled by the eighteenth chair at 09:17 UTC on
+ * servicesBandFold.test.js: THE BAND'S ONE EXCEPTION (LOOK HOUSES 9; ruled by the eighteenth chair at 09:07 UTC on
  * 2026-12-12). With the section fold's form the kit's (unit K5: its rule above and its room, unscoped), a fold inside the
  * Services page's band would draw a rule of its own under the band's top edge, and the band's top would be doubled. The band
  * is the houses' own class, so the exception is the houses' own: A FOLD'S HEAD INSIDE THE BAND DRAWS NO RULE AND TAKES NO
