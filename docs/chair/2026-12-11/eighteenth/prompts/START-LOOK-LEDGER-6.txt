@@ -1,0 +1,152 @@
+LOOK LEDGER 6: the start file (a builder of the eighteenth chair, on the look's own lane; FIRST THE OWNER'S WORD OF
+2026-12-12 ON A SUPPLY LINE'S STATE: "Vulnerable" gives way to "Trade dependent" where trade is the cause and to that
+cause's own word where it is not, measured first, through one function that every surface calls; then K5, K6 and unit
+L of its predecessor's file, one minting, and "Also earned"; written 04:05 UTC on 2026-12-12)
+
+You are LOOK LEDGER 6, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of LOOK LEDGER 5 on `lane/dossier-look-f2-2026-12-05`, the
+look's own lane (the expected tip is in your seating message; read it by name before anything and STOP if it differs).
+You are that lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
+
+WHERE THE LOOK STANDS. The owner ordered the dossier's new look for every tab before the release. A tab is rebuilt
+beside its live tab as a PROVING TWIN that nothing mounts, and is switched only when the chair orders it (E-49 point
+1): you switch nothing. On your lane stand Economics' and Resources' twins, THE KIT every twin draws with, and the
+order's one helper; both twins took the owner's order and four city pages were minted (`90888dbe3d`). The houses'
+twins, the frame and the people are built on branches of their own by other seats. A NEW TAB, "Supply Chains", is
+being designed by the chair and will be built by another seat on another lane; the flows' cards will move there later.
+IT IS NOT YOURS, and nothing in this file anticipates it, except that unit W's one function is the seam it will use.
+
+WHAT YOU READ FIRST. (1) On your lane, the first section of `docs/chair/2026-12-04/fifteenth/dossier-look/STATE.md`,
+"# LOOK LEDGER 5", WHOLE: its CLOSE and RESUME PLAN above all; step 1 of that plan is your step 1, as it words it. (2)
+On the chair's record, in `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-83 WHOLE (the owner's word
+and the chair's ruling of it); E-49 point 1 (c) (how the chair signs a figure that a ruled change moves); E-34 whole
+(the pattern's ten conditions); and every entry newer than this file that names the look, the kit, the word or your
+seat. (3) `prompts/START-LOOK-LEDGER-5.txt` on the record: its paragraphs UNIT K5, UNIT K6 and UNIT L, which bind you
+word for word with your seat's name in its place; its paragraph STATE; and, through its own pointer, the paragraphs
+GUARANTEES OF EVERY UNIT, THREE LOOK LANES RUN AT ONE TIME and NOT YOURS of `prompts/START-LOOK-LEDGER-3.txt`. They
+bind you too, WITH ONE EXCEPTION THAT THIS FILE MAKES: unit W edits live files, by the owner's order, and only the
+lines the chair's answer to its measure names. (4) Read by name on `lane/flows-measure-2026-12-12` and copied nowhere:
+of `docs/chair/2026-12-11/eighteenth/flows-measure/REPORT.md`, the parts A5 (every place a line's state is set) and B1
+(the causes the record keeps), and the head of `tools/birth-corpus.mjs` beside it (how the census's 720 towns are born
+without a page). Not the rest.
+
+THE OWNER'S WORD, at 03:41 UTC on 2026-12-12, in the chat, looking at the Economics tab's flows: "Also let's change
+the word "vulnerable" to "trade dependent" in the dossier". THE RULING IS E-83 POINT 4 ON THE RECORD; its words
+govern. In short: the word is changed FOR A SUPPLY LINE'S STATE and for what is derived from it, BY CAUSE; a sentence
+on a page must be true, so a line that stores that state for a cause that is not trade prints that cause's own word
+and never "Trade dependent"; the same word names bands of two other ladders in the dossier (a town's defence readiness
+and its stability), which measure other things, and THEY KEEP THEIR WORD.
+
+UNIT W, THE WORD. THE STORED STATE DOES NOT CHANGE: every record keeps `vulnerable` where it holds it today; no stored
+town, no golden of a generated town and no saved fixture moves, and one that would is a STOP. What changes is the word
+a surface prints for it.
+
+W0, MEASURE FIRST, one table to the chair and into STATE, nothing built.
+(1) EVERY PLACE UNDER `src` THAT PRINTS A SUPPLY LINE'S STATE AS A WORD, or a word derived from it: the Economics
+   tab's flow cards, their counts and their filter; the supply panel; Economics' twin and its view; a house's mark on
+   the Institutions tab; the print; the Compendium's reading of a chain's state; the humaniser of the engine's tokens;
+   the search; whatever hands a line's state in words to anything else. For each: the file and line; what it reads
+   (the stored state alone, the state as a crisis leaves it, or more); whether its word is a copy of its own or comes
+   from a shared source; and, for the Institutions mark, what sets it. The chair found three copies of one table of
+   words (the live tab's, the twin's, the print's) and one reader of the state as a crisis leaves it; say what else
+   there is.
+(2) EVERY SENTENCE UNDER `src` THAT USES THE WORD OF A SUPPLY LINE AS PROSE, not as a label: listed with its file and
+   line, NOT CHANGED in this unit, for the chair.
+(3) THE OTHER LADDERS THAT PRINT THE SAME WORD: by file, each with the table it reads, and the proof that no surface
+   draws a line's state from their tables or theirs from a line's. They are not touched.
+(4) THE CAUSES, COUNTED. On the census's 720 towns, born as the measure's tool births them, and on the look's two
+   sample towns alone: every line that stores `vulnerable`, counted into classes by the record's closed fields,
+   EXCLUSIVE, in this order of precedence, with beside it the count of lines that hold more than one: (a) a need of
+   one of its houses that is brought in, and not critical; (b) a feeder that is absent, its good on the list of goods
+   brought in; (c) a feeder that is absent, its good NOT on that list; (d) a substitute ground in use; (e) held up by
+   magic, by each branch of the magic step, each said in a person's words; (f) a feeder in trouble, split by the
+   feeder's own state today (impaired, or itself in one of these classes, and which); (g) lowered by the code's own
+   table, which keeps a sentence and no field; (h) none of these. The total must equal the count of lines that store
+   the state: say both.
+(5) WHAT HOLDS THE PRINTED WORD: every test, golden, census, manifest, baseline, ceiling, fixture and sample page that
+   holds the word as a surface prints it, by file, with the count of its rows. This is the list for the chair's
+   signing.
+(6) THE PLAYERS' FACE, BY MESSAGE TO THE CHAIR AND NOT INTO STATE: what a players' page prints of a line's state
+   today, and which of the fields of (4) the record a players' page is handed still holds. STATE says only that this
+   part was measured and sent.
+
+THE RULING, PRE-MADE WHERE YOUR TABLE AGREES (E-83 point 4); where the code says otherwise, STOP on that row alone and
+build the rest.
+THE WORDS, a closed list, for a line that stores `vulnerable`: (a) and (b) print "Trade dependent"; (d) prints "On a
+substitute"; (f) prints "Feeder impaired" where the line that feeds it is impaired, and otherwise the word its feeder
+prints, because it hangs on the same thing one step on; (g) prints "Feeder impaired"; (c) prints "Feeder missing"; a
+line whose record keeps no cause, on the face that is looking, prints "Strained", which is the engine's own name for
+this state (`src/domain/supplyChainState.js`). (e) and (h) are a STOP for the chair's word, with what each branch
+means. Where a line holds more than one cause, the first of this sequence that holds: trade, then a substitute, then
+the feeder's words.
+EVERY OTHER STATE PRINTS THE WORD IT PRINTS TODAY, to the letter, on each surface.
+THE COUNTS AND THE FILTER. A count that prints the old word with a number prints in its place the count of each word
+in use, in the sequence of the list above, a word with no line printing nothing. A filter that gathers lines by the
+stored state keeps what it gathers. No colour is added: every word of the old state draws as the old state drew on
+that surface.
+THE COMPENDIUM. The entry of the old word in the reading of a chain's state gives way to one entry a word, in the
+Compendium's own voice: "Trade dependent: the chain runs on a good that is brought in. A closed road, a siege or a
+blockade would stop it." "On a substitute: the chain runs on a stand-in for the source it wants. It holds while the
+stand-in does." "Feeder impaired: the chain still runs, but the chain that feeds it is impaired." "Feeder missing: the
+chain wants a good that nothing here makes and nothing brings in." "Strained: the chain still runs, under strain." A
+generated file is made again by its own command.
+NOTHING UNDER `supabase/` IS EDITED. If a file there holds the word as a line's state, it is a row of your table for
+the owner's checklist; if a gate pins such a file to the source and reds, STOP.
+
+W1, THE ONE FUNCTION, ONE COMMIT, red first, that adds one new file under `src/domain/display/` and its test and
+touches nothing else, so that another branch takes it by picking that one commit. WHAT IT GUARANTEES, an arm and a
+plant for each: handed a line and the record of the town it stands in, it returns one word of the closed list and the
+list's key for that word; it returns "Trade dependent" only where a good is brought in for the line, or for the line
+that feeds it; it never returns the old word; for every other stored state it returns that surface's word of today; it
+reads the record's closed fields and never a sentence, class (g) alone being known by the fields it lacks; it reads
+the record it is handed and no other, so that the same line on the same face prints the same word on every surface;
+over the census its classes equal W0's counts. It draws nothing. THE SHA GOES TO THE CHAIR AT ONCE: the chair names it
+on the record and the houses' branch picks it.
+
+W2, EVERY PLACE OF (1) CALLS IT, on the chair's answer to W0, red first, in as few commits as keep each one whole (the
+tab, the panel and the twin; the print; the Compendium, the humaniser and the search; the Institutions mark where your
+lane holds it). THE COPIES GO: where a surface kept its own table of the words, it keeps no entry for the old word.
+THE TWIN: Economics' twin prints the word through the function, and its guard's comparison of the twin with the live
+tab stands green in every state of its table, both calling the one function; the pending list gains no line: this is
+the live tab's own change, and the twin follows it. THE ARMS, a plant for each: no surface prints the old word for a
+line's state, on any town of the guard's table; every surface prints for one line the one word; the other ladders
+print their word as before; a players' page prints the word the function gives for the record that page is handed. ON
+A PLAYERS' PAGE, IF THE NEW WORD WOULD SAY A CAUSE THAT PAGE SAYS NOWHERE TODAY, STOP, by message alone.
+THE FIGURES THAT MOVE. Before any golden, census, manifest, baseline or sample page of (5) is taken again, send the
+chair each file with its rows old beside new, by the tool that took them, and the commit that moves them: THE CHAIR
+SIGNS BY MESSAGE (E-49 point 1 (c)), and until it has, none is taken again; build on with what waits on no signing. A
+row that moves for any reason but the state's word is a STOP.
+THEN ONE MINTING of the sample pages that print the word, with the proof, part by part and by the pixel, that nothing
+moved but the state's words, pushed alone, its sha to the chair at once: THE CHAIR TAKES THE OWNER'S PICTURES ITSELF.
+FOR THE OWNER, in STATE, old beside new in a person's words: each surface and what it printed and prints; the counts
+of (4); the sentences of (2), not changed; and the notes a card prints beside the new word where the supply measure
+found such a note untrue (its part B6), by count, as a thing this unit does not cure. FOR THE FAMILIES: W1's sha with
+the one command that picks it.
+
+THEN, IN THIS ORDER, each as `prompts/START-LOOK-LEDGER-5.txt` words it, measure first: UNIT K5 (the section fold's
+form is the kit's), UNIT K6 (a hint's panel stays inside the window), UNIT L (a name that is a link on the ledger's
+twins), then ONE minting for those three with the proof that nothing on the pages moved but what they name. LAST,
+"ALSO EARNED" (E-80 point 8; your predecessor's RESUME PLAN, item 6): Economics' closing line of the income account
+stands A to Z by the helper, and the strip row of the presumed-things register goes to the chair old beside new for
+its signing BEFORE that commit. A unit is not started that cannot be pushed whole; what is left goes into your close's
+RESUME PLAN. NOT IN THIS SITTING: the three units LOOK LEDGER 3 left (the stale sample towns, the failed card's
+colour, Resources' four sample pages).
+
+STATE is the look's own `STATE.md`, current at every push, in a new FIRST section "LOOK LEDGER 6" whose first line
+says `git rev-parse HEAD` at seating: W0's table whole, less its part (6); each commit with its arm red at its base
+and green at its tip, its plants and its gates by name; the signing tool's verdict (EQUAL, 202 and 202) before your
+first commit and after each; FOR THE OWNER; FOR THE OWNER'S SIGNING; FOR THE FAMILIES; and at the close a RESUME PLAN
+a successor can start from alone. Every time you write comes from `date -u`, with its date. CLOSE: `LOOK LEDGER 6
+BUILT <sha>` (saying which units) or `LOOK LEDGER 6 STOP <where>`.
+
+YOUR CONTEXT LINE: 250,000 by your own estimate; on this record a seat's own estimate has run from about half to nine
+tenths of the harness's count, and the line allows for the worst of that. End each message to the chair with one line,
+`context, by my estimate: <figure>`. A long run's output goes to a file and you read its tail; a file is read whole
+once. YOUR MESSAGES, each at most 300 words and one table: W0's table; its part (6), alone; W1's sha at once; the
+figures for the signing; W2's sha; the minting's sha; then as your predecessor's file lists them for K5, K6 and unit
+L; a STOP at once; the close. Say in one line in your first message that you hold your seating message, and in the
+next message after any message of the chair's that you hold it. Before each new unit and before your close, fetch the
+chair's record and read the chair's entries newer than your seating that name the look, the kit, the word or your seat
+(COMMON point 12).

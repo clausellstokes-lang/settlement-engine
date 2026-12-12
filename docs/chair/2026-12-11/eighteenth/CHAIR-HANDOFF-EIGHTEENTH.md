@@ -4906,3 +4906,209 @@ The pick-up file beside this one is kept current; this file is the record of rul
     set as if the estimate were half stays right.
   - 12. NOT DONE: the owner's pictures of Economics re-ordered as built (the four pages at `90888dbe3`), old beside
     new; the owner's bar as the live part draws it; the two start files owed; the private notes' next part.
+- **E-83 THE OWNER'S WORD ON THE SUPPLY CHAINS PAGE AND ON "VULNERABLE"; THE WORD RULED BY CAUSE; THE SUPPLY PROGRAM'S
+  FIRST RULINGS; ONE SEAT CLOSED, ONE SEATED, TWO RULED (written 04:05 UTC on 2026-12-12).**
+  - 1. PUSH 81 LANDED: EXIT 0, the remote equal to the head, `b714cdcef8f67f46328ce80784b4873434e4b8ce`, at 03:42 UTC
+    (E-82). SENT TO THE OWNER AT 03:40 UTC, with no question, after E-82 was written: three pictures of Economics as
+    LOOK LEDGER 5 built it, old beside new, taken by the chair from the page minted at `4627b7bdfc` (the flows by
+    kind, eleven kinds A to Z with their counts; the whole flows section; the trade lists A to Z). E-82 point 12 named
+    them as not done: they are done.
+  - 2. THE OWNER'S MESSAGE, at 03:41:46 UTC on 2026-12-12, word for word, the spelling his: "What do you
+    comprehensively, objectively, abd holistically think about the new supply chains section? Read it as though you
+    were a human reader, is it intuitive and organized?" and, below it: "Also let's change the word "vulnerable" to
+    "trade dependent" in the dossier".
+  - 3. WHAT THE CHAIR ANSWERED, at 03:45 UTC, in full and with no question: THE COMPOSED PAGE IS WELL ORGANIZED AND
+    ONLY HALF INTUITIVE. Its three parts are the right three and its middle table (one cause said once, with all it
+    reaches) is the best thing on it; its steps tables are accurate and slow, because the reader has to put the chain
+    together, which is the one thing the owner asked the page to do quickly.
+    - (a) WHERE A READER STUMBLES, eight things: a chain cannot be seen without reading three rows and matching "to
+      step 2" against "from step 1"; the step numbers promise a sequence that is not there (the Furrier's district is
+      "3" and follows nothing); "and" and "or" carry all of and any of inside one cell; A to Z puts a consumer (the
+      Garrison) before the line that supplies it; the head account is a part list that points elsewhere ("and fourteen
+      more", twice); each line says its ends twice and one column says "Brought in." seven times; "not given" reads as
+      an unfinished product; four lines fill two screens where this city would have fifteen or more. Not yet looked
+      at: the page at a phone's width.
+    - (b) WHAT THE CHAIR WOULD CHANGE, five things, RULED IN POINT 5.
+    - (c) THE MEASURE'S FIGURES, given to him as the seat's: handoffs between houses not held; the goods without a
+      usable identity; a whole recipe for 66 of 165 houses and 41 with neither a need nor a product; 7,234 printed
+      goods with no end, 2,824 cards with nothing going in, 493 towns with a ground nobody works, sells or mentions;
+      his case of a raw good sold and its worked good bought in 5 of the 71 towns where a middle house is missing.
+    - (d) TWO CORRECTIONS OF THAT ANSWER, said to him at 04:03 UTC (rule 18). ONE: the chair said that the full lists
+      of goods brought in and sold would MOVE from Economics to the new tab. His own words of 02:37 UTC were "imports
+      from economics", and a reader looks for a town's exports and imports on Economics first: ECONOMICS KEEPS ITS TWO
+      PLAIN LISTS; the new tab prints the same goods in full, each tied to its house; both read from one reader, so
+      they cannot disagree. This also amends E-80 point 4, which kept one copy. TWO: the chair gave "about 2,850 of
+      3,498" lines as trade dependent and the rest as on a stand-in ground (534), below a troubled feeder (179) or
+      held by magic; the 534 is every line on a substitute ground and overlaps the trade count. The exact split is
+      unit W's first measure (point 4 (g)).
+  - 4. THE WORD IS RULED: "TRADE DEPENDENT" FOR A SUPPLY LINE'S STATE, BY CAUSE, AND NOT AS A BLANKET REPLACEMENT.
+    Told to the owner in the answer of 03:45 UTC, his to strike.
+    - (a) WHY NOT EVERYWHERE. The word is a label on three ladders that measure three things: a supply line's state
+      (and a house's mark that is derived from it); a town's defence readiness; a town's stability. "Trade dependent"
+      is true only of the first. THE OTHER TWO KEEP THEIR WORD, and his change ends the double meaning.
+    - (b) WHY BY CAUSE. A sentence on a page must be true. By the supply measure (its part A5, read by the chair) a
+      line stores this state for a need of one of its houses that is brought in, for a missing feeder whose good is
+      bought, for a substitute ground, for a feeder in trouble, or by one branch of the magic step; a spent ground
+      makes a line impaired, not this. Only the first two are trade.
+    - (c) THE WORDS, a closed list, for a line that stores the state: a house's need that is brought in, or a missing
+      feeder's good that is brought in: "Trade dependent"; a substitute ground: "On a substitute"; a feeder that is
+      impaired, or the code's own table, which lowers a line only below an impaired one: "Feeder impaired"; a feeder
+      that itself stores this state: the word its feeder prints, because the line hangs on the same thing one step on;
+      a feeder that is absent and whose good is not among the goods brought in: "Feeder missing"; a line whose record,
+      on the face that is looking, keeps no cause: "Strained", the engine's own name for this state
+      (`src/domain/supplyChainState.js`). The magic step's branches and a line with none of these are the seat's STOP,
+      for the chair's word on its table. Where a line holds more than one cause: trade, then a substitute, then the
+      feeder's words.
+    - (d) THE STORED STATE DOES NOT CHANGE. No record, no golden of a generated town and no saved fixture moves; what
+      changes is the word a surface prints. ONE FUNCTION holds the rule and every surface calls it (the chair found
+      three copies of the table of words: the live tab's, the twin's and the print's): the Economics tab's cards,
+      counts and filter; the supply panel; Economics' twin; a house's mark on Institutions; the print; the
+      Compendium's reading of a chain's state, with one entry a word in sentences the chair worded (they stand in the
+      seat's start file); the humaniser; the search. Every other state prints its word of today. No colour is added.
+    - (e) IT EDITS LIVE FILES, the one exception to a look seat's guarantee, by the owner's order and only on the
+      lines the chair's answer to the measure names. The function is one commit of its own, so that the houses' branch
+      picks it for the Institutions twin's mark. Nothing under `supabase/` is edited: a file there that holds the word
+      is a row for the owner's checklist.
+    - (f) THE FIGURES IT MOVES (a census, a manifest, a baseline, a sample page that holds the printed word) come to
+      the chair old beside new before any is taken again, and the chair signs by message under E-49 point 1 (c). A row
+      that moves for any other reason is a STOP.
+    - (g) MEASURE FIRST (unit W0): every place that prints the word; every sentence that uses it of a supply line as
+      prose (listed, not changed); the other ladders, untouched; the causes counted on the census's 720 towns into
+      exclusive classes; what holds the printed word. The players' face is measured and sent by message alone; on a
+      players' page the word comes from the record that page is handed, and where the new word would say a cause that
+      page says nowhere today, the seat stops.
+    - (h) IN THE SAMPLE CITY, by the measure: eleven lines hang on a house's need that is brought in and two on a
+      missing feeder whose good is bought; one, Leatherworking, runs on the hunt in place of grazing land. Thirteen of
+      its fourteen would read "Trade dependent" and one "On a substitute".
+    - (i) WHAT THE WORD SHOWED THE CHAIR OF ITS OWN PAGE: the composed section "Troubles and their reach" held ten
+      rows of which nine are plain dependence on trade. The section splits in two (point 5 (f)).
+  - 5. THE SUPPLY CHAINS PAGE, ITS FORM RULED AGAIN after the owner's question (it amends E-80 point 4; a second
+    composition on the sample city is owed to him, labelled composed and sent with no question).
+    - (a) EVERY LINE LEADS WITH ITS RUN, ONE LINE OF TYPE FROM SOURCE TO END: for example "Hunting grounds → raw hides
+      → Tanner → leather → Cobbler's guild → boots and shoes, leather armour, saddles and harness · used here". One
+      run for each good that leaves the source. The state's word stands on the house that carries it. The arrow is a
+      mark of type that says a direction (E-81 point 4 (vii)), as the trade lines already use it; no diagram of boxes
+      is drawn.
+    - (b) THE RESTING PAGE IS THE LIST OF RUNS, AND A LINE OPENS TO ITS DETAIL, in the kit's fold: each house's needs
+      one to a row (all of), each need's sources in order (any of), and the houses that could stand in. No step
+      numbers.
+    - (c) THE ORDER FOLLOWS SUPPLY, AND THE PAGE SAYS SO: three groups in the sequence their labels say (lines that
+      start from the land; lines that start from goods brought in; lines fed by other lines), and A to Z by name
+      inside each. This is the exception the owner's own rule on order allows, an order the page shows; a supplier
+      then stands before what it feeds.
+    - (d) THE HEAD ACCOUNT IS THE FULL LEDGER OF ENDS: every good brought in with the house that takes it, every good
+      sold with the house that makes it, every ground with what works it. An import with no taker or a ground with no
+      work then shows as a line with nothing beside it, and the law of no gaps can be read off the page. Economics
+      keeps its two plain lists (point 3 (d)).
+    - (e) "NOT GIVEN" NEVER SHIPS. A missing answer is a failed test that is cured in the engine, or it is said as a
+      fact of the town ("Stone cutting is not done here").
+    - (f) THE MIDDLE SECTION IS TWO: "In trouble now" (what is impaired, with its cause and what it reaches) and
+      "Depends on trade" (what a siege, a closed road or a blockade would cut). Each cause is said once, and the lines
+      it reaches are named, not counted.
+  - 6. THE SUPPLY PROGRAM, ITS FIRST RULINGS. The chair read the measure's report whole
+    (`docs/chair/2026-12-11/eighteenth/flows-measure/REPORT.md` on `lane/flows-measure-2026-12-12`, 308 lines); its
+    figures are the seat's, taken by its tools, and the chair ran none of them again.
+    - (a) THE GOODS IDENTITY FOR SUPPLY, on which the seat said every build unit waits: A NEW CLOSED TABLE OF GOODS,
+      ONE ENTRY A GOOD, with its one printed name, its kind (a raw good, a worked good, a finished good, a service, or
+      a condition of the place that cannot be carried, such as a ley line or access to trade), and every name of the
+      supply tables that means it (the measure found 522 names, twins among them, and 25 raw inputs that can never
+      meet a maker). EVERY NAME A SUPPLY TABLE HOLDS RESOLVES TO EXACTLY ONE GOOD BY THAT TABLE, a curated list and
+      never a likeness of strings; a name that resolves to none or to two fails a test. THE REGIONAL CATALOGUE IS NOT
+      THE IDENTITY and is not changed: it sorts goods into 27 classes for regional trade and puts baked goods with
+      iron ore. The unit changes no printed word and no stored town.
+    - (b) THE RECIPE, one a house: what it needs (all of; three at most), what it makes, and which houses can do its
+      work. A NEED'S SOURCES ARE NOT WRITTEN BY HAND: they are derived by the identity, as the grounds that yield the
+      good, the houses here that make it, and trade where the good can be carried and the town has a road. So A
+      HANDOFF BETWEEN TWO HOUSES IS DERIVED, where one house here makes what another here needs, and is never written
+      and never guessed by matching names. No quantities. Where the tables give no whole recipe (99 of 165 houses),
+      the seat proposes one from the tables with its reason and the chair rules the table by coherence and
+      plausibility; a house whose work takes no supply says so in a closed field.
+    - (c) THE ORDER OF THE BUILD: the identity; the recipes; a view that derives runs, ends and reach from them over
+      today's record, moving no stored town; the six laws counted again by the identity, each count a ratchet that may
+      only fall; THEN the engine: the trade lists from the same account (a need with no source here is brought in
+      where a road exists, and its line is trade dependent; where none exists the house is short), and the state from
+      the recipe by one rule (trouble passes down a need only where that need has no other sound source; every cause
+      kept, not the first); THEN the page, the print, the players' face, the search. The engine's two units move
+      stored towns and the golden of generated towns: each such figure is signed by the chair on the record, old
+      beside new, under E-49 point 1 (c).
+    - (d) THE SEAT: SUPPLY 1, a builder, on a new branch `lane/supply-chains-2026-12-12`, cut from the measure's close
+      `5a1b9f434f8f0f3d93b34d8cab681aa98048a5a3` so that it holds the measure's tools and data. Its first sitting: the
+      identity and the recipes, with the laws counted again. ITS START FILE IS OWED.
+    - (e) FOUND IN THE REPORT AND KEPT FOR THAT SEAT: the code's own table of feeders disagrees with the tables' lists
+      on 20 lines; 98 of 460 and 153 of 179 of the reasons' sentences are untrue by the record's own facts; a line
+      keeps one cause and 612 hide a missing feeder; the import list is cut at ten and the export list at twelve
+      before later writers add to both.
+  - 7. FLOWS MEASURE 1 IS CLOSED: `FLOWS MEASURE 1 MEASURED 5a1b9f434f8f0f3d93b34d8cab681aa98048a5a3` (its message of
+    03:40 UTC; the lane by name at that sha at 03:45 UTC); read idle with nothing unpushed at 03:45 UTC. Parts A, B
+    (less B7) and C stand; nothing under `src` or `tests` changed. B7 was not begun, by its own right reason: it needs
+    the identity of point 6 (a). Its own estimate at the close was 222,000 where the harness counted 378,075.
+  - 8. LOOK FRAME 6's QUESTION IS RULED (its message of 03:40 UTC; the chair's answer at 03:51 UTC, sent to
+    interrupt).
+    - (a) ITS QUESTION: the bar's sheet is inlined in eleven sample pages (the six pages of the bar's read-only form
+      and the five owner's rail pages), so a rule added to it reds the samples' guard until a minting, and its start
+      file said the five owner's pages are not minted in this sitting. RULED: ONE MINTING OF THOSE ELEVEN PAGES IN
+      UNIT P, by the samples' own tool; a gate left red is not a state a lane carries from one sitting to the next,
+      and that sentence of its start file is withdrawn. FOUR GUARANTEES: only the inlined sheet moves (each page, old
+      against new, equal to the byte with that block cut out); by the pixel the six read-only pages are equal and the
+      five owner's pages move in the name's line alone, by the width the pencil's box gave up; no pushed commit leaves
+      the samples' guard red (the cure and the minting in one push); the minting's commit holds the eleven pages and
+      nothing else. The chair takes the owner's pictures of his bar from those pages.
+    - (b) ITS FIRST FINDING, ACCEPTED AS MEASURED: THE APP'S PENCIL IS DRAWN IN NO STATE TODAY. The rule meant to show
+      it under the pointer loses to the pencil's own style; only its empty box takes room. Unit P's guarantee stands
+      and its cure is the box alone, by one plain rule of the part's sheet. The primitive is not edited: it is named
+      in the seat's STATE for the owner and for the joiner, as owed to a later unit that owns the primitive. THE
+      CHAIR'S RULING (i) OF E-81 POINT 4 spoke of taking a pencil out of the bar that was in truth never drawn there;
+      what the unit takes out is its box.
+    - (c) ITS SECOND FINDING, ACCEPTED, AND RULING (i)'s SENTENCE AMENDED TO WHAT IS TRUE: under the pointer the name
+      shows the primitive's underline; under the keyboard's focus it shows the browser's ring, as everywhere in the
+      app today. THE PART ADDS NO UNDERLINE UNDER THE FOCUS. One guarantee in its place: no rule of the part's sheet
+      takes the ring away from the name; an arm for it if the guard's ground can say it in one assertion, the browser
+      measure in STATE if not.
+  - 9. LOOK PEOPLE 1 IS SEATED: 03:54 UTC, `session_01FE9mEudMax8HJK3Cy4GEv6`, in the look place FLOWS MEASURE 1
+    freed, on a NEW branch `lane/dossier-look-people-2026-12-12` cut from the houses' branch at
+    `dac8870aeeb5f4e0396cf1aec6152bef2bc82f8f` (LOOK HOUSES 5's close; the houses' branch by name at
+    `034d8e54b9ba049bd6cc1b0fdd9a1e84dbae22ab` and the remote holding no branch of the new name, both read at 03:53
+    UTC), the record at `b714cdcef8f67f46328ce80784b4873434e4b8ce`, its start file's label "written 01:40 UTC on
+    2026-12-12". SIX THINGS NEWER THAN ITS START FILE went in its seating message: the helper's two commits and the
+    one command that picks them (E-79); the rulings on order that bind every look lane, with one part added to its
+    unit 1 (every list a card prints inside itself, for the chair's ruling); the store's states its guard mounts and
+    one finding, by message alone; its line at 250,000 by its own estimate in place of 330,000; the three look lanes
+    beside it; how the chair's messages reach it.
+    - (a) ITS UNIT 1 CAME AT 04:01 UTC AND IS ACCEPTED: the branch cut and the helper picked clean (its sha256 as the
+      record names it, its test 17 of 17); the files of the base as the measure's row gives them; the kit's small fold
+      carries the lead and a verb in its summary without a kit change; the houses' towns tool keeps no ties, so the
+      people's own frozen towns hold them (unit 4, as its start file orders).
+    - (b) ITS STOP, RULED at 04:02 UTC: the live voice part always prints its byline and E-70 point 7 (c) wants none
+      on a person's own card. THE VOICE PART GAINS ONE PROP, in one commit of its own that touches the part and its
+      test alone: `byline`, true where it is not handed; every caller of today prints as before, to the byte; the
+      print's twin of the part is not touched. Not a rule of the people's sheet into a live part, and not a mirror:
+      the part holds the rule of who may hear a voice, and that rule stands in one file. THE TWIN DROPS THE BYLINE
+      ONLY WHERE THE SPEAKER IS THE CARD'S OWN PERSON, by the voices' own plan and never by comparing names. It is the
+      one live file that branch edits, named for the joiner.
+    - (c) ONE GUARANTEE OF THE TWIN WIDENED, in the record's public words: A CARD READS THE RECORD ITS PAGE IS HANDED
+      AND NOTHING ELSE, beside the two sentences of E-70 point 7 (f). The particulars and the guard's states went by
+      message at 04:02 UTC and stand in no file; what the seat counted of it reached the chair by message alone. The
+      whole of it is owed to a security reader before any switch and before the release.
+    - (d) THE LISTS INSIDE A CARD, RULED by the owner's rule on order: the ties a person holds, by the kind's printed
+      word A to Z with the fallback label last and by the other's printed name A to Z inside a kind, each line staying
+      one line; the ties another holds to them, which are sentences, in today's order; the split between the two
+      stays, the page shows it; the power tail by rank as today, equal ranks A to Z by the power's printed name;
+      Standing as today, A to Z where ever more than one; Wants, Disposition and the traits in today's sequence. All
+      by the helper.
+  - 10. THE COUNT IS FOUR. The look's three places: LOOK HOUSES 7 (its branch by name at
+    `034d8e54b9ba049bd6cc1b0fdd9a1e84dbae22ab`; H2 on Institutions pushed, by its message of 03:35 UTC: the
+    categories, the houses and the fabric through the helper, a house's Backs and Services A to Z, the Backs editor A
+    to Z on the page while Done writes the roster's order as today; 24 of 24 green, eight plants red; the samples'
+    drift guard red on the stale Institutions pages, as ordered, until its first minting; on Services, after which it
+    expects to close at its line), LOOK FRAME 6, LOOK PEOPLE 1. All else's place: SERVER-VEIL 18. WAITING FOR A LOOK
+    PLACE, in this order: LOOK LEDGER 6 (briefed with this entry: the word first), the houses' successor (Power, the
+    first minting, P3; its brief at LOOK HOUSES 7's close), SUPPLY 1 (start file owed). For all else's: Create's
+    successor (start file owed), then T-68's table.
+  - 11. LOOK LEDGER 6's START FILE IS WRITTEN: `prompts/START-LOOK-LEDGER-6.txt`, its first paragraph ending "written
+    04:05 UTC on 2026-12-12". Unit W whole (W0 the measure, W1 the one function, W2 every surface, the figures for the
+    chair's signing, one minting); then K5, K6 and unit L as its predecessor's file words them, one minting, and "Also
+    earned" last. Its line: 250,000 by its own estimate.
+  - 12. NOT DONE: the second composition of the Supply Chains page for the owner; SUPPLY 1's start file; Create's
+    successor's start file; the security reader's brief for the people's finding; the owner's bar pictures (after LOOK
+    FRAME 6's minting) and the houses re-ordered (after the houses' first minting); the private notes' next part; the
+    next check-in.
