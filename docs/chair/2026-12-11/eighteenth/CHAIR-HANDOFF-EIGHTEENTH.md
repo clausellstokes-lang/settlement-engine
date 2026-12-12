@@ -4548,3 +4548,159 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 5. FOR THE JOINER (the pick-up file's item 24): the helper arrives on the houses' branch and on the people's by
     pick; at the look's join each pick meets its own original, and a pick whose change is already there is dropped by
     git, not resolved by hand.
+- **E-80 THE OWNER OPENS ECONOMIC FLOWS AS SUPPLY CHAINS: FIVE MESSAGES WORD FOR WORD, WHAT THE CHAIR READ AND TOLD
+  HIM, A MEASURE BRIEFED FOR THE PLACE THE FRAME'S SEAT FREED; THE HOUSES' AND THE LEDGER'S RULINGS (written 03:06 UTC
+  on 2026-12-12).**
+  - 1. PUSH 78 (E-79) LANDED: EXIT 0, remote equal to head, `084e72eb353abe17f559ca69dfe6b60a748cb9da`, 02:38 UTC.
+  - 2. THE OWNER'S FIVE MESSAGES ON ECONOMIC FLOWS, each of which interrupted the chair's turn and was answered first
+    and in full (rule 41). Word for word:
+    - (a) 02:37 UTC: "Economic flows need some work and I want to figure this out with you. First, this is supply
+      chains as in we need to quickly establish for the user the chain of inputs to outputs from raw material from
+      resources or brought in to goods and services consumed or exported and everything in between. In the first
+      version we had them somewhat in a series of institutions. What we have now is more or less the institutions and
+      what they require and ship out but not the linkage or acknowledgment that those are terminus. This also has to
+      appropriately connect available resources, imports from economics, outputs and the flow of outputs, and exports
+      with no lawful gaps. And of course keep it immersive with the new dossier look. For now what are your ideas to
+      bring this together?"
+    - (b) 02:43 UTC: "And remember that some things can be substituted by another institution, or an institution or
+      resources supplies two or more different other institutions, and these all impact impair and other status or
+      conditions. A user should be able to easily figure out the institutions in a single supply chain, which ones are
+      vulnerable or impaired and the down stream effects, where the supply starts and ends from imports local
+      resources and trade to exports or locally consumed, and what each institution supplies to the next."
+    - (c) 02:54 UTC: "Oh and some institutions need multiple different supplies as well. So what are your thoughts on
+      how to make this work and do you agree?"
+    - (d) 02:58 UTC: "And some supply chains are disrupted and competed by trade. Let's take a hunting grounds for
+      example but we have no local tannery. So a city sells off raw hide and buys leather (both should be in exports
+      and imports) that completes the chain and other downstream effects. Some supply chains are simply incomplete
+      from a full industry. But every supply chain (according to each institution) should have resources going in and
+      going out where lawful." The chair read "competed" as "completed" and told him so.
+    - (e) 03:02 UTC: "Maybe this needs to be its own subtab in systems rather than in economics what do you think?"
+    - (f) These are another kind of word than the deferral of E-49: he asks to work it out together. The chair gives
+      its reading, a recommendation and a preview, attaches no question, and builds nothing before a measure.
+  - 3. WHAT THE CHAIR READ BEFORE IT ANSWERED, each READ on the look's lane (the files named), so that no answer
+    rested on a thing unread:
+    - (a) `src/data/supplyChainData.js`: 74 lines of supply under 11 needs. Each names one ground (16 name substitute
+      grounds), a flat list of houses, raw inputs, intermediate goods and outputs; 17 name the lines that feed them.
+    - (b) `src/generators/computeActiveChains.js`: a line stands in a town when any one house of its list is present.
+      The row it writes keeps the houses matched and up to four outputs. NOTHING SAYS WHICH HOUSE HANDS WHICH GOOD TO
+      WHICH; order exists only between whole lines.
+    - (c) STATE is one word a line (impaired, vulnerable, magically sustained, running, operational, entrepot), from
+      six causes: its ground is spent; it runs on a substitute ground; a house in it needs a good that is brought in;
+      a line that feeds it is missing; a line that feeds it is troubled; magic holds up a failed ground. A crisis in
+      force changes what a card prints (`src/domain/facts/tradeAtWork.js`). A house carries a state of its own from
+      events (`src/domain/entities/status.js`).
+    - (d) THE CASCADE reads every entry of a line's feeding list as required: a missing one lowers the line and adds
+      an import by a fixed table of thirteen labels; a troubled one lowers the line. The reason is kept as a sentence
+      of internal names; an earlier chair took those sentences off the page as false on its census (337 of 432 and 149
+      of 175, by the comments in `src/components/new/SupplyChainsPanel.jsx`).
+    - (e) EXPORTS: a ground's good is sold only where a house in the town works it; then the outputs of lines that may
+      export and that yield; the list is cut at twelve. IMPORTS: a house's need, by a table of 65 houses with a need
+      record, none of them a leather house; the necessities; the thirteen labels, none of them leather; the tier's
+      own; the list is cut at ten.
+    - (f) THREE TABLES SAY WHAT A HOUSE NEEDS, WHAT FINISHED GOODS A KIND OF HOUSE USES UP, AND WHAT A GROUND BECOMES
+      (`TRADE_DEPENDENCY_NEEDS`, `INSTITUTION_FINISHED_GOODS_DEMAND`, `RESOURCE_CHAINS`, named in
+      `src/data/goods/chains.js`). The first sets a line's state; none is used to say who hands what to whom.
+    - (g) `src/domain/supplyChainState.js` is an adapter from the same row toward a fuller state (a controller,
+      dependencies, substitutes, consequences).
+    - (h) THE DOSSIER'S GROUPS (`src/components/OutputContainer.jsx :: TAB_GROUPS`): Systems holds Institutions,
+      Services, Economics, Resources, Power, Defense, Magic and the Outlook. A separate supply view was folded into
+      Economics on 2026-10-30 because it printed every chain twice.
+    - (i) THE LOOK'S SAMPLE CITY, as its minted page prints it (38 cards): 14 read Vulnerable, 15 Operational, 8
+      Running, 1 Entrepot, none Impaired. Four cards start at the Hunting grounds and share the Tanner. The two
+      leather cards run from the Hunting grounds, read Vulnerable, and the import list holds raw hides, with no herds
+      line on the page: by the rule of (d) the engine asked for herds as well as the hunt. Brewing stands with a
+      Cooper as its only house and no output; Fortifications prints no output. The Garrison's card says it depends on
+      iron brought in, and the table names food processing as what feeds the garrison's line.
+    - (j) NOT READ, and said so to the owner where it bore on a sentence: this town's record itself (its page and the
+      rules were read); the necessities' list whole; whether the passes reach the end of a long run of lines. Each is
+      the measure's.
+  - 4. WHAT THE CHAIR TOLD HIM, in sum; each line is his to strike:
+    - (a) THE UNIT IS THE LINE OF SUPPLY, set out as numbered steps from its source to its ends; each step a house
+      with what it takes, what it hands on, who could stand in for it, and its own state with the cause named.
+    - (b) A RECIPE FOR EACH HOUSE: its needs (all of them); for each need its sources in order (any of them: the
+      town's ground, another house's goods, the road, a stand-in such as magic); what it makes; which houses could do
+      the same work. The engine keeps "all of" and "any of" in one flat list today, which is why its reasons went
+      false.
+    - (c) STATE COMES FROM THE RECIPE, and ONE RULE passes trouble on: down a need only where that need has no other
+      sound source. So a stand-in stops a cascade, a house with three needs has three ways to be hurt, and a source
+      that feeds four houses hurts four. The cause and the steps that only inherit it are marked apart.
+    - (d) TRADE IS A SOURCE AND AN END AT EVERY STEP. Each good has one account: who makes it here, who takes it here,
+      and the difference goes over the wall. A missing step is drawn as a step done abroad, with the raw good on the
+      export list and the worked good on the import list. The road is a source like a ground, with its own reach,
+      which is what a siege or a closed road cuts.
+    - (e) THE PAGE: a short account at its head (comes in, goes out); the troubles said once, each with its reach; the
+      lines with their steps; the sources the town leans on most; a trace both ways from any ground, house or good. No
+      drawing of boxes and arrows: it is not the look, and it fails on a phone and in print.
+    - (f) SIX LAWS, EACH WITH A TEST: every thing a line takes has a source; every output has an end; every import is
+      claimed; every export is traced; every ground is worked, sold raw or said to be unworked; every house has
+      something going in and something going out. Where the record has no answer the page says so plainly, and the
+      same place fails the test.
+    - (g) LIMITS THE CHAIR SET: a recipe names the two or three supplies whose loss would stop or hurt the house
+      within a season, or every trouble reaches everything and the state word means nothing; no quantities, since the
+      record holds none (a good is used here, sold abroad, or both); where there is no road a gap cannot be completed
+      and the page says so; the page never guesses a handoff by matching names.
+    - (h) THE COST: the engine's table restated as steps, state for each step, exports and imports from the same
+      table. Every stored test town moves, so it is measured first.
+    - (i) A TAB OF ITS OWN: yes. A sub-tab of Systems named "Supply Chains", after Resources. The flows and the custom
+      chains move to it; Economics keeps one line that links there and its export and import lists stay the one full
+      copy: a move, never a copy. Economics may switch with today's flows and loses them when the new tab exists.
+    - (j) PROMISED TO HIM: a composed preview on the sample city, drawn as that tab's page and labelled composed, this
+      night; the measure in the first seat that frees.
+  - 5. LOOK FRAME 5 CLOSED, `LOOK FRAME 5 BUILT b07414065f678b13cbc87aa8f9f7ef3430f7db2a` (its message of 02:45 UTC;
+    read idle with nothing unpushed, the lane equal by name at 02:51 UTC): units G, C2, M2 and unit R's measure.
+    - (a) C2, the bar's owner's face on the three rulings: its guard red first (`ec2966d0d9`), then green
+      (`7da5443db0`, 23 of 23, eleven plants).
+    - (b) M2, one minting (`c85d57dfb9`): the five owner's rail pages mount the part; by its pixel check only those
+      five differ, in their bar.
+    - (c) UNIT R, THE RAIL AS A LIVE PART, MEASURED ONLY: its table is in the lane's STATE. It asks seven rulings (the
+      narration's progress; the ribbon's files in the app; five shown and the rest folded; edit mode; the key's name;
+      the list's caret; one fault that is not the frame's), and the rename control's pencil and underline stand open
+      from its message of 02:36 UTC. NONE IS RULED YET: they are the chair's next work and LOOK FRAME 6's start file.
+    - (d) Its own estimate stood at 205,000 where the harness counted 406,525: half, as E-78 point 4 found.
+  - 6. THE PLACE IT FREED GOES TO A MEASURE OF THE FLOWS, AND THE ORDER OF THE WAITING SEATS IS RULED AGAIN (E-75
+    point 6 amended):
+    - (a) FLOWS MEASURE 1, a reader that builds nothing, is briefed: `prompts/START-FLOWS-MEASURE-1.txt`, on a new
+      branch `lane/flows-measure-2026-12-12` cut from the look's own lane. It measures what the engine's tables and
+      its towns hold of each thing the owner asks for, each figure marked READ, MEASURED or JUDGED. The chair told the
+      owner twice that the measure takes the first seat that frees.
+    - (b) After it, as look places free: LOOK FRAME 6 (the rail as a live part is a condition of every switch), LOOK
+      LEDGER 6 (K5, K6 and unit L are conditions of three switches), then LOOK PEOPLE 1 (one tab more, which cannot
+      switch before the rail either). LOOK PEOPLE 1 no longer takes the first place that frees.
+    - (c) The fourth place is unchanged: SERVER-VEIL 18 when the Create seat closes.
+  - 7. LOOK HOUSES 7: UNIT H1 ACCEPTED (the helper's two commits picked as E-79 names them, `421847896` and
+    `f454ffcc0` on its branch, the file's hash equal to the record's, 17 of 17). ITS STOP IN UNIT P2 IS LIFTED AND
+    H2'S TABLE IS RULED, by the chair's message of 02:59 UTC, sent to interrupt; the lane stood at
+    `c054048f04a1cb71f3294f1ab0a20cd59dae161f` by name at 02:51 UTC:
+    - (a) THE FROZEN TOWNS' SIZE BOUND goes from 400,000 to 450,000 bytes for the fields Power reads (the city's file
+      341,647 B to 401,400 B; the thorp's 11,197 B to 30,927 B). The bound's change stands as its own hunk with the
+      fields named above it. THE CHAIR SIGNS IT WHEN IT HAS READ THE DIFF AND NOT BEFORE; no other bound, pin or
+      ceiling moves.
+    - (b) THE SAMPLES' INDEX is minted again with P2: four notes' titles printed "undefined" where the town's name
+      belongs, because the owner's frozen state had never kept the name.
+    - (c) H2, EACH ROW THAT WANTED A RULING (the rule applied: an order stays only where the page shows what it
+      follows; a state orders nothing; content is not order; sentences keep today's order). Institutions: a house's
+      Backs A to Z (today's order follows a share that tab does not print); a house's Services line A to Z; the Backs
+      editor's powers A to Z on the page, the stored choice written exactly as today. Services: the names in its two
+      sentences A to Z. Power: the ruler first, the contenders A to Z whatever their word; THE ROSTER BY THE FIGURE
+      EACH ROW PRINTS, largest first, equal figures A to Z, and A to Z whole on a page where any row prints no figure;
+      the ladder's powers as the roster; the houses behind a power A to Z inside each group, the groups as today
+      (their labels are sentences, the last a catch-all); the owner's panel A to Z in each of its lists but the ruling
+      three, which keep their rank, and what a face lends, which is sentences. A tie of no kind stands under "Other",
+      last.
+    - (d) SERVICES' PENDING LINE, the chair's words: "Services: inside a category the services stand A to Z by name. A
+      service marked Impaired or Reduced no longer stands first in its category." The seat's fact stands behind it:
+      the live tab ranks by the printed state word, not by a stopped or short row.
+    - (e) Not yet shown held.
+  - 8. LOOK LEDGER 5: O2 ON ECONOMICS IS PUSHED, `095fe5ce2` (STATE `0b10c0f52`; the lane by name
+    `0b10c0f525b5610948b0441feb35696ad9ea6f20` at 02:51 UTC). By the seat (DATA): the guard 15 of 20 red on the old
+    twin and 21 of 21 at the commit; nine plants, each red; the custom chains A to Z with the state grouping out. ITS
+    ONE DEPARTURE IS RULED (the chair's message of 02:59 UTC): "Also earned" keeps today's order in this sitting. The
+    chair read why: its list comes from a display function three surfaces share, in a table's own sequence, and the
+    twin's strip mirrors the live tab's receiver by a row of the presumed-things register. The list is a list of
+    names, so the owner's rule reaches it: its order, with the register's row old beside new for the chair's signing,
+    is the last item of its successor's list. Then Resources and the minting; if both do not fit under its line, the
+    minting first, so that Economics' pages as re-ordered exist.
+  - 9. SITE-PAGE CREATE S, by its session's own summary (DATA, 02:59 UTC): cure (d) built and gated, pushing; then its
+    echo measure. Its two messages on its line are not yet shown held.
+  - 10. NOT DONE AT THIS ENTRY: unit R's seven rulings and the pencil; the composed preview for the owner; the
+    pictures of the owner's bar as the live part draws it; the private notes' next part.
