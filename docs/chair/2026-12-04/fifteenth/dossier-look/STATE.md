@@ -52,6 +52,60 @@ equal, one line for the colon). The guards before the move: 22 of 32 red, every 
 character); after: 32 of 32. Kit tests `organicDevices`, `organicOneForm`, `sectionFoldKit` 35 of 35; the walker 9 of 9; eslint
 clean on the ten files. `organicSamples` is red at this commit until the minting below (the pages carry the old labels).
 
+## THE MINTING OF THE COLON (CONFIRMED, the commit is this section's own, pushed alone)
+`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js` at 63eff76e59: 35 of the 37 look pages move, the
+two notes pages identical. THE PROOF BY PAGE (a scratch tool: in each new page every label of rule (1)'s classes loses its last
+colon, and the page is then equal to the old page as parsed, node for node):
+| Page | Labels that took a colon | Proof |
+|---|---|---|
+| `look-economics-city.html` | 2 | only labels moved |
+| `look-economics-players-city.html` | 2 | only labels moved |
+| `look-economics-players-thorp.html` | 2 | only labels moved |
+| `look-economics-thorp.html` | 1 | only labels moved |
+| `look-f1-economics-city.html` | 2 | only labels moved |
+| `look-f1-economics-thorp.html` | 1 | only labels moved |
+| `look-f1-history-city.html` | 3 | only labels moved |
+| `look-f1-history-thorp.html` | 4 | only labels moved |
+| `look-f1-overview-city.html` | 10 | only labels moved |
+| `look-f1-overview-thorp.html` | 10 | only labels moved |
+| `look-f2-economics-city.html` | 41 | only labels moved |
+| `look-f2-economics-players-city.html` | 40 | only labels moved |
+| `look-f2-economics-players-thorp.html` | 1 | only labels moved |
+| `look-f2-economics-thorp.html` | 1 | only labels moved |
+| `look-f3-economics-city.html` | 41 | only labels moved |
+| `look-f3-economics-players-city.html` | 40 | only labels moved |
+| `look-f3-economics-thorp.html` | 1 | only labels moved |
+| `look-f3-institutions-city.html` | 209 | only labels moved |
+| `look-f3-institutions-thorp.html` | 9 | only labels moved |
+| `look-f3-overview-city.html` | 10 | only labels moved |
+| `look-f3-overview-thorp.html` | 10 | only labels moved |
+| `look-f3-people-city.html` | 283 | only labels moved |
+| `look-f3-people-thorp.html` | 7 | only labels moved |
+| `look-history-city.html` | 3 | only labels moved |
+| `look-history-thorp.html` | 4 | only labels moved |
+| `look-institutions-city-a.html` | 209 | only labels moved |
+| `look-institutions-city-b.html` | 209 | only labels moved |
+| `look-institutions-city-c.html` | 209 | only labels moved |
+| `look-institutions-thorp-a.html` | 9 | only labels moved |
+| `look-institutions-thorp-b.html` | 9 | only labels moved |
+| `look-institutions-thorp-c.html` | 9 | only labels moved |
+| `look-notes-city.html` | 0 | identical |
+| `look-notes-thorp.html` | 0 | identical |
+| `look-overview-city.html` | 39 | only labels moved |
+| `look-overview-thorp.html` | 39 | only labels moved |
+| `look-people-city.html` | 283 | only labels moved |
+| `look-people-thorp.html` | 7 | only labels moved |
+TOTAL 1,759 labels; no page with any other change. THE WRAP (a scratch tool, the container's Chromium, 1440 and 390, every line
+that carries a label of rule (1), its height old beside new, and each page's height): ten lines wrap onto one more line because of
+the colon, every other line and every page height equal but one:
+| Page, width | Lines (old height to new) |
+|---|---|
+| `look-people-city` and `look-f3-people-city`, 1440 | six run-in lines 22.5 to 45 px: "How they deal: Takes the cloth, ...", "How they deal: Asks where you are bound ...", "Secret: Lets the rats in one store ...", "Wants: Keep the friendship with Gaius Rutilius ...", "Wants: Win over the best hands ...", "How they deal: Will arrange a performance ..." (page height equal) |
+| `look-people-city` and `look-f3-people-city`, 390 | "Wants: Collect every coin they are owed, however small." 21.05 to 42.09; "Secret: Lets the college's singers ..." 42.09 to 63.14 (page height equal) |
+| `look-institutions-city-a`, 390 | "Connection: Master of the Workhouse Laelia Capito" 21.05 to 42.09; the page 12,293 to 12,314 px |
+After: `organicSamples`, `organicOneForm`, `lookOrder`, `ledgerLinkForm`, `verbHintPlace` 54 of 54.
+THE COMMAND THAT PICKS IT, for the families: `git cherry-pick <this commit>` after `git cherry-pick 63eff76e5964cf3f2ba9306f39fab916adf1a962` (the colon); a family that mints its own pages mints them again instead of picking this one.
+
 ## FOR THE OWNER
 Every capitals label that its value follows now ends in a colon: "Wants: ...", "Temperament: Patient", "Connection: ...",
 "Backs: ...", "Governed by: ...", "Prosperity: Moderate", "DM: In truth ...". Group labels, heads, column heads, margin keys, the
@@ -59,7 +113,7 @@ clerk's word and the ledger's "Via" take none. On the sample pages 1,759 labels 
 more line because of it (named under THE MINTING).
 
 ## FOR THE FAMILIES
-The colon: the commit is this section's own (its sha in the next STATE write and in the message). Sites of other look lanes that
+The colon: `63eff76e5964cf3f2ba9306f39fab916adf1a962`, picked by `git cherry-pick 63eff76e59`; its minting below. Sites of other look lanes that
 print such a label outside the kit, read by name and never changed: on `lane/dossier-look-people-2026-12-12` at 0bbf67c88e,
 `src/components/organic/proving/PeopleRoll.jsx` (its own entry line, a tie's kind, and its head's comment that labels carry no
 colon; the same comment's twin at :43); on `lane/dossier-look-houses-2026-12-11` at ff035b0a22,
