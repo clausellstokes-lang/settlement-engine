@@ -80,15 +80,34 @@ A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE; ON A PLAYERS' PAGE 
   more, first lines equal, 482 passing; eslint on the tool, the registry and the samples' test clean; `signing-red-set.mjs`
   RED 202, LIST 202, EQUAL. No golden, pin or ceiling taken again; no census row moved.
 
+## UNIT 4 ACCEPTED (the chair's message of 16:26 UTC), WITH ONE CURE: THE ROW'S POINT KEEPS ITS FOLLOWING SPACE
+The chair read the pages and README of `823248e580` and took the pictures in a real browser. One defect of the rebuilt row,
+on both faces, at desk width: the point before a person's house lost its following space ("Chief Magistrate ·Multiple
+courthouses"), because a CSS hex escape takes the one white space after it (`organicPeopleRoll.css` line 40, ' \00B7 ').
+- RED FIRST, `06ca2448d3`: `tests/design/organicPeopleRollSheet.test.js`, which reads the rule's content as CSS reads it and
+  holds it to a space, the point, a space; red at that commit (it read ' ·').
+- THE CURE, `c038378cfe`: ' \00B7\0020'. Nothing else in the row changes. The arm green; THE PLANT (the old line put back)
+  red; the file restored, sha256 b1e740f3853a1942 read equal.
+- THE FOUR PAGES MINTED AGAIN, ALONE, `db9e48c174`: (i) each page's diff is that one line of its inlined sheet, 4 of 4 (a
+  scratch script); (ii) Chromium at 1440, old against new, by a scratch Playwright script:
+| Page (1440) | Height old | Height new | Pixels moved | Outside a lead line after its dot | Rows touched (of rows with a dot) | Visible text |
+|---|---|---|---|---|---|---|
+| look-people-roll-city.html | 4778 | 4778 | 204824 | 0 | 63 of 63 | EQUAL |
+| look-people-roll-players-city.html | 3590 | 3590 | 178720 | 0 | 59 of 59 | EQUAL |
+| look-people-roll-players-thorp.html | 980 | 980 | 2395 | 0 | 1 of 1 | EQUAL |
+| look-people-roll-thorp.html | 980 | 980 | 3013 | 0 | 1 of 1 | EQUAL |
+  (iii) the drift guard green on all its pages; the 25 walker files with the towns test and the arm: the base's 18 failing
+  tests and no more, first lines equal; eslint clean; `signing-red-set.mjs` EQUAL (202, 202). The chair signs the re-minting.
+
 ## FOR THE OWNER
 - The houses' four Services sample pages: each category's head now stands as the kit's section fold (a 44 px target, a
   hairline rule and room, the pointer, the kit's two marks for shut and open); their words are unchanged.
 - Four new sample pages of People in the new look, the owner's and the players' of both towns, as the README tells them, old
-  beside new against today's live tab. Nothing in the app has changed. No word of the twin is added or cut.
+  beside new against today's live tab; the point before a person's house now has a space on both sides. Nothing in the app has changed. No word of the twin is added or cut.
 
 ## FOR THE OWNER'S SIGNING
 - The houses' eight pages re-minted (above): signed by the chair, E-49 point 1 (c).
-- Nothing else.
+- The four People pages minted again for the cure (above): for the chair's signing on the diff of `db9e48c174`.
 
 ## FOR THE JOINER
 - Picked from the look's own lane: K5, K6 and its minting of them (three commits, unedited).
@@ -99,12 +118,24 @@ A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE; ON A PLAYERS' PAGE 
   four pages, `PAGES-README.md`.
 
 ## RESUME PLAN (a successor can start here alone)
-1. Fetch the record and read the chair's entries newer than E-115 that name the people, the look, the kit or this seat.
-2. UNIT 4 is BUILT AND PUSHED. NOTHING ELSE IS BUILT ON THE TWIN UNTIL THE CHAIR HAS RULED ON THE PAGES (E-70 point 8).
-3. To take the towns again (only when a test says a town has moved): `LOOK_PEOPLE_TOWNS=1 npx vitest run
+1. Fetch the record and read the chair's entries newer than E-115 that name the people, the look, the kit or this seat; a
+   ruling there binds before any unit.
+2. UNITS 0 AND 4 ARE BUILT, PUSHED AND ACCEPTED, with the chair's cure. NOTHING ELSE IS BUILT ON THE TWIN UNTIL THE CHAIR
+   ORDERS IT.
+3. WHAT STILL STANDS BEFORE ANY SWITCH OF PEOPLE:
+   (a) K7 picked, when the record names it on the look's own lane: unedited, then its minting by its lane's own, as this
+       sitting picked K5 and K6; until then a row whose lead line ends in "Pin" stands taller;
+   (b) the pictures in the app;
+   (c) a reader the chair seats.
+4. To take the towns again (only when a test says a town has moved): `LOOK_PEOPLE_TOWNS=1 npx vitest run
    tests/design/organicPeopleTowns.test.jsx`, then `UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js`,
-   and read that only the people's four pages and nothing else moved.
-4. K7, when the record names it on the look's own lane: picked unedited, its minting by its lane's own, as this sitting did.
+   and read that only the people's four pages moved.
+5. Scratch used here and not on the lane (each rebuilt in minutes): the sheet-alone and one-line proofs of a page's diff, the
+   pixel and height tables, the store check sent by message.
+
+## CLOSE
+`LOOK PEOPLE 3 BUILT` at the head of this push (unit 0; unit 4 with the kit's three picks, the houses' eight pages, the
+people's towns and pages, and the chair's cure). Closed on the chair's word, the remote equal to the head, nothing unpushed.
 
 `git rev-parse HEAD` at seating: 88e4dab753275dfb6fe1e66240218b897de2fbc2, read equal to `lane/dossier-look-people-2026-12-12` fetched by name at 11:20 UTC on 2026-12-12; the record at 41b197a53a.
 
