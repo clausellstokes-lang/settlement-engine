@@ -1,3 +1,58 @@
+# LOOK HOUSES 6 (the eighteenth chair; `git rev-parse HEAD` at seating: dac8870aeeb5f4e0396cf1aec6152bef2bc82f8f, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at seating, before 00:28 UTC on 2026-12-12 (the first run read that time); the record at 97a23de702)
+
+ONE UNIT, POWER (the start file, written 00:17 UTC on 2026-12-12): the guard alone and red, born on the module; then the
+twin green, drawn as E-66 point 4 rules each form. `signing-red-set.mjs` at seating: RED 202, LIST 202, EQUAL. Power is not
+measured again (the seating message): the measure is LOOK HOUSES 5's below, ruled in E-66 point 4.
+
+## UNIT P, COMMIT 1: POWER'S GUARD ALONE, RED (the register absent)
+`tests/ui/powerRegisterProves.test.jsx`, born on the pattern's module (`tests/ui/lookPatternGuard.js`), the arms of
+Services' guard with Power's lists. The register it proves is `src/components/organic/proving/PowerRegister.jsx` (with
+`powerView.js` and `src/styles/organicPowerRegister.css`), written in commit 2.
+- THE TABLE (conditions 2 to 4, 6): every state of the module's table, each distinct input mounted once a side through the
+  module's tracked reads, on both fixture towns, on the eight hand-built cases and on the table's births (the first three of
+  each size, seeds `power-<size>-<i>`; all ten a size the long run, `LOOK_PATTERN_LONG=1 npx vitest run
+  tests/ui/powerRegisterProves.test.jsx`, in no gate). On every page, at first paint and with every fold open: the
+  characters (text and the five reader attributes) EQUAL to the live tab's less the PENDING list; on every page that is not
+  the owner's no character more; every figure in the page's order less the NAMED lines; the lists in the live order (the
+  seat's powers, the roster, the web's kinds, each kind's ties, the ladder's powers, each power's rungs); EVERY ATTRIBUTE on
+  every page that is not the owner's, every fold open, less the register's named constants; THE TRACKED READS.
+- THE LIVE TAB'S ONE-AT-A-TIME FOLDS: a power card and a roster row open one at a time on the live tab, so "every fold open"
+  on the live side is read with each such detail opened in turn by its own control and kept in its place (the live tab's own
+  markup); the register's folds open together.
+- THE PENDING LIST (the measure's row 5, accepted E-66 point 4, and one line for each figure E-66 leaves unprinted): the fold
+  glyphs; the "↑"; the "↳"; the "⚠"; the web's kind glyphs; the bar's printed shares with its spoken name and percent; the heads
+  spelled by `DEVICE_CHOICES.headCase`; chips and badges unboxed (moves no count); the legitimacy score; a rung's standing; the
+  churn's figure. Each unprinted thing is read OFF THE LIVE PAGE, never re-derived. THE ORDER'S NAMED LINES: the score, the
+  bar's shares, the standings, the churn's figures, each removed by its kind (E-66 point 4 (b)).
+- THE REGISTER'S CONSTANTS (c): the kit's and its own classes (`lk-`, `oc-surface`), the Button primitive's two classes and
+  `white-space: nowrap`, the "?" mark's `role="img"`, the look's link form, and the Rating's measure (`data-look-bar="rule"`,
+  and `--lk-level: N%` only where N is a figure the live page prints for the same page).
+- THE HAND-BUILT CASES (P2; the measure's row 6), each with its non-vacuity on the town it built, each through every state:
+  a power its maker has hidden (look-city's "The Commercial Circle"); a governing modifier and the rule carried by another
+  word (look-thorp); an unrecorded seat (look-thorp, its seat candidates ousted); a power with no member and its leaderless
+  line (a town born under insurgency, the People's Council's memberships taken off); a share not known (look-city, the old
+  roster shape); a stable direction withheld by a high quarrel (look-city); a ladder (look-thorp, three rungs of its ruler,
+  churn 20); a vacant seat (a village born under succession_void). A power in a legitimacy crisis is carried by
+  `power-hamlet-2`, in every run's births, with its non-vacuity. NOT RUN, NAMED: the blocs; a narrative note.
+- BESIDE IT: (f) the twins (no proof); (g) the counter against `dossierDeviceCeilings.base.json`'s Power record, and the
+  tells (the voice's rule and the house link's roundings held to the live tab's own counts); (h) a link to a power lands
+  once on its own roster entry, opened; (i) the link's form, no link exempt; (j) the two states on all sixty.
+RED AT ITS BASE (dac8870ae): the file fails to resolve `PowerRegister.jsx`; no test runs. eslint clean on the file. The
+signing tool EQUAL (202, 202).
+
+## FOR THE OWNER (LOOK HOUSES 6; old beside new, nothing live changes)
+- None yet: the register is not written.
+
+## FOR THE OWNER'S SIGNING (LOOK HOUSES 6)
+- When the register is built: the share's one row in `tests/lint/.prose-numerics-baseline.json`, appended, no ceiling
+  raised (E-66 point 4 (b)).
+
+## RESUME PLAN (a successor can start here alone)
+1. Fetch this branch by name and stand at its tip; `npm ci`; the signing tool EQUAL (202, 202).
+2. Commit 2, the register green: `PowerRegister.jsx`, `powerView.js`, `organicPowerRegister.css`, the census rows (the
+   measure's row 4) and the share's one row of the prose-numerics baseline; the plants of this tab (START-LOOK-HOUSES-5, THE
+   PLANTS OF THIS TAB) and the reader's kinds, each red and restored with its sha256 equal; the gates by name.
+
 # LOOK HOUSES 5 (the eighteenth chair; `git rev-parse HEAD` at seating: d3c431a37d23fd5cb094ecb6df9c181c012c7f26, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 22:36 UTC, 2026-12-11; the record at 10d430879e)
 
 The units, in the start file's order: unit 0 (the resume plan of LOOK HOUSES 4: the kit's three picks; then unit P's step 0,
