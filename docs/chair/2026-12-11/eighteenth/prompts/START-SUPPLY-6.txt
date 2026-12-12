@@ -1,0 +1,53 @@
+SUPPLY 6: the start file (a builder seat of the eighteenth chair, seated BY POINTER: the one supply builder, successor
+of SUPPLY 5 on the account's lane: animal feed as ruled, built alone; the grove's two goods counted; then list P
+proposed row by row before anything is built; the engine is not switched by you; written 17:22 UTC on 2026-12-12)
+
+You are SUPPLY 6, a builder seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of SUPPLY 5 on `lane/supply-account-2026-12-12` (the expected
+tip is in your seating message; read it by name before anything) and the lane's one writer. Read
+`docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you.
+
+YOUR CHECKOUT MAY STAND ON AN OLDER COMMIT OF THE LANE (several seats of this chair found theirs so). If your HEAD is
+a strict ancestor of the expected tip, with nothing ahead and a clean worktree, fetch the lane by its explicit
+refspec, fast-forward with --ff-only to the expected tip, check HEAD letter for letter and say in your first message
+that you did. Anything else that differs from the expected tip is a STOP.
+
+YOUR PREDECESSOR'S START FILE BINDS YOU: `prompts/START-SUPPLY-5.txt` on the record. Its paragraphs WHAT THE LANE IS,
+EVERY UNIT, NOT YOURS, WHEN YOU END YOUR TURN and YOUR CONTEXT LINE bind you word for word, with your seat's name in
+its place. Its units 0 and X and its lists G and W are built and accepted; do not build them again.
+
+READ, WHOLE, IN THIS ORDER: COMMON; the lane's STATE (`docs/chair/2026-12-11/eighteenth/supply-account/STATE.md`),
+SUPPLY 5's section first, ITS RESUME PLAN FIRST OF ALL; on the chair's record E-105 point 4 (c), E-115 point 3 (e) and
+(j), E-120 point 3, E-121 point 4, E-122 points 2, 5 and 7, E-123, and every entry newer than this file that names
+your seat, the account or the engine step.
+
+STEP 1, THE BASE, your first message: the tip read by name; the five supply test files by name with their figure;
+the three push gates against the figures in STATE; any red at your base by name; one line that you hold your seating
+message.
+
+UNIT AF: ANIMAL FEED, RULED FORM (a) (E-123). Animal feed re-kinded RAW (fodder, hay and grain as the land gives it),
+given by grazing land, alpine pasture, grain fields and the fertile floodplain; the arm of W takes it out of
+`W_HELD`. Form (b) is not built: it sells feed from 67 towns and brings in no less anywhere, since where grain fields
+lie the stables already take grain. One tables commit alone, red first, a plant, the run again with the count beside
+SUPPLY 5's (made in 361 towns, a MUST sale in 132, brought in at town, city and metropolis 40, 31 and 38 against
+today's 45, 58 and 65).
+
+THE GROVE'S TWO GOODS, COUNTED, NOTHING BUILT (E-123). After W, ritual components and sacred wood are sold from 297
+towns each, where no druid circle, elder grove council or woodcarver uses them. Count over the 720, in one table: the
+towns whose export list today names either, the towns whose import list names either (the record's labels include
+one for a damaged grove), and the 297 by tier. The chair rules after the count.
+
+THEN LIST P, as SUPPLY 5's RESUME PLAN words it (E-115 point 3 (j)): the culture packs' own names for goods become
+wants of the townsfolk for goods of the table, active where today's rule makes them active; a name that is no carried
+good goes. Machine-made as `tools/gw-list.mjs` made G and W; proposed row by row, nothing built; END YOUR TURN for the
+chair's rulings.
+
+A GOOD OF THE FAR ROAD is a closed set of seven (E-121 point 4 (d), E-122 point 7 (a)): pack animals, dyes, paper,
+enslaved people, fine cloth, incense, refined precious metals. Name the slave market's two houses by catalogue id
+alone in anything you push.
+
+Your close: `SUPPLY 6 BUILT <sha>` or `SUPPLY 6 STOP <where>`, with a RESUME PLAN in your section of STATE from which
+a successor starts alone. STATE: a new first section "# SUPPLY 6", its first line `git rev-parse HEAD` at seating.
+Every time you write comes from `date -u`.

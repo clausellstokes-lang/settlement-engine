@@ -8966,3 +8966,65 @@ The pick-up file beside this one is kept current; this file is the record of rul
       landings and moved pages beside the proposal's and today's. A target that takes presses meant for a neighbouring
       control is worse than a line a little taller. The chair rules after the count. Unit C goes on meanwhile.
   - 9. THE COUNT IS FOUR: SUPPLY 5, SERVER-VEIL 20, ENGINE STEP 1, LOOK LEDGER 8. The queue as E-121 point 7 gives it.
+- **E-123 SUPPLY 5 AND ENGINE STEP 1 CLOSE AT THEIR LINES; ANIMAL FEED RULED; THE GROVE'S GOODS TO BE COUNTED; K7 AND
+  "ALSO EARNED" RULED; TWO START FILES (written 17:22 UTC on 2026-12-12).**
+  - 1. PUSH 119 LANDED at 17:14:09 UTC: the record's remote equal to its head at
+    `203e9b77678202f78a41c7a107fcaa1d9ca256ba` (E-122). The hook exited 0.
+  - 2. SUPPLY 5 CLOSED: `SUPPLY 5 BUILT ccdd1733615fc83d612e6317eb5d1fb30022c976` (queued 17:11:42 UTC), closing at
+    its line, about 420,000 by its own estimate; its count by the harness 466,722. It then held the chair's message of
+    17:10 UTC and built the seventh good of the far road at `e9cab506d6`, red first, a plant, the STATE heading's
+    count corrected; the mark moves no list (the account already brought refined metal in wherever taken), and 257
+    towns bring it in. Read idle with nothing unpushed at `e9cab506d6`. ITS RESUME PLAN is the first section of its
+    STATE.
+    - (a) ITS COUNT OF ANIMAL FEED, two forms, by tier: (a) the four grounds: made in 361 towns, a sale with no taker
+      in 132, brought in at town, city and metropolis 40, 31 and 38 against today's 45, 58 and 65; (b) arable only:
+      made in 217, a sale with no taker in 67, brought in unmoved, since where grain fields lie the stables already
+      take grain. Either raises the hamlet's and the village's sold median by one.
+    - (b) RULED, FORM (a): animal feed re-kinded raw, given by grazing land, alpine pasture, grain fields and the
+      fertile floodplain. Form (b) sells feed from 67 towns and brings in no less anywhere; form (a) lets a pasture
+      town's stables feed at home, a chain finished at home, at the cost of a pastoral town selling its hay. Built by
+      SUPPLY 6 alone.
+    - (c) THE GROVE'S TWO GOODS, MEASURED FIRST: after W, ritual components and sacred wood are sold from 297 towns
+      each, where no druid circle, elder grove council or woodcarver uses them. The record's own labels carry both as
+      goods of trade, one of them for a damaged grove. SUPPLY 6 counts the towns whose lists name either today before
+      the chair rules whether a grove's sacred goods are sold.
+  - 3. ENGINE STEP 1 CLOSED: `ENGINE STEP 1 BUILT 729fde65025b6c5a6f55183e4975600010fb8458` (queued 17:11:40 UTC),
+    units 1 and 2 pushed, unit 3's proposal not sent (its line came first). It holds the chair's messages of 16:12,
+    16:48 and 16:54 UTC; its STOP's head was not read from the clock, corrected by it.
+    - (a) UNIT 2 AS RULED (A): the arm red 6 of 11, then green 19 of 19, holding that after every roster pass no
+      deposit house stands with no ground; plants D1 to D5 red. Refused 125 to 0 in 110 towns; the moved set 160 rows
+      in 45 towns, listed by town and row with its source, the three hamlets that move only a trace named; the proof
+      by field 113 towns and 85 fields, none outside them; the four towns unmoved; 909 of 909 in 19 files; ratchet
+      167, strict 1113, lint 0.
+    - (b) HOLDERS NAMED RED, NONE TAKEN AGAIN: the fork census's A4, newly red; the herald desk's hash, which moves
+      again and was red at the base. Unchanged reds as named. OWED: the golden master's own corpus of 525 configs old
+      beside new by row, to name the golden rows unit 2 moves, for the chair's signing.
+    - (c) THE CHAIR'S READ: the unit's message against the ruling of 16:54 UTC; every clause met. ACCEPTED. Read idle
+      with nothing unpushed; its count by the harness 374,823, where it estimated 275,000.
+  - 4. LOOK LEDGER 8.
+    - (a) UNIT C PUSHED `0ff98235fa` (queued 17:09:25 UTC): the nine sites of the four test files each anchored on the
+      positive it rests on, three new positive lines where a test held none; none silenced, struck or listed; the
+      walker and the four files 63 of 63; four plants red. ACCEPTED. It corrected a time of its own not read from the
+      clock.
+    - (b) K7, THE NARROW VARIANT MEASURED (queued 17:17:19 UTC): a target only as wide as the verb is today's press
+      target to the pixel; only the line stops swelling. It still covers more than today, at most through the 9 px it
+      reaches into the line below: on Power the members' names under a lead line, on People's city at phone width the
+      "Go to" links and the secret marks.
+    - (c) K7 RULED (sent 17:19 UTC): one last variant measured inside the build, the narrow target anchored to the
+      bottom of its line. If it covers no more than today on Power and People, folds as minted and open, it is built;
+      otherwise the narrow variant as measured, with where it covers more named in STATE. Lifting other controls is
+      built in neither case. Then the two lines in the kit's sheet alone, red first, plants, the pixel proof, and the
+      sha to the chair at once.
+    - (d) "ALSO EARNED" MEASURED (queued 17:17:35 UTC): ordering the line A to Z moves no printed line on any town
+      measured (124 pages of the guard's table; 1,444 of the census, 24 printing the line); one function feeds four
+      surfaces. RULED AS PROPOSED (sent 17:19 UTC): the twin alone orders the line by the helper; the live tab, the
+      print and the journal keep theirs; the arm a hand-built record under E-34 condition 5, red at the base, a plant
+      restoring the table's order; a refusal by the declared-facts gate a STOP. THE STRIP ROW, old beside new, is
+      signed by the chair when built.
+  - 5. TWO START FILES, pushed with this entry: `prompts/START-SUPPLY-6.txt` (animal feed as ruled, built alone; the
+    grove's two goods counted; then list P proposed row by row) and `prompts/START-ENGINE-STEP-2.txt` (the golden rows
+    unit 2 moves, named for the chair's signing; then unit 3's proposal on the line ruled at 16:48 UTC, nothing
+    built). Each binds its predecessor's start file's standing paragraphs word for word. Each seat is seated by
+    pointer once this entry lands, in the place its predecessor freed.
+  - 6. THE COUNT: SERVER-VEIL 20 and LOOK LEDGER 8 active; SUPPLY 6 and ENGINE STEP 2 to be seated in the two freed
+    places, making four. The queue as E-121 point 7 gives it.
