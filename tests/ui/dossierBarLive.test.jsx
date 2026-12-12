@@ -23,8 +23,8 @@
  *  (7) is the towns' tool's and not this guard's. (10) is the switch's.
  *  (8) A PLANT FOR EACH GUARANTEE: the plants are edits of the part, each shown red and taken out (the lane's STATE lists
  *      each with the arm that reds it).
- *  (9) THE SAMPLE PAGES OF THE BAR'S READ-ONLY FORM are minted as the app would mount the part at the lane's next minting
- *      (E-62 point 2 (c): the sample pages are minted once and late); NAMED, not held here.
+ *  (9) THE SAMPLE PAGES OF THE BAR'S READ-ONLY FORM are minted as the app would mount the part (unit M's one minting, E-62
+ *      point 2 (c)): each page's bar is the part's markup for its town and its host's title; arm "(9)".
  * THE OWNER'S PAGE, the one state of the table that is not a visitor's, is unit C2's: not run here.
  */
 import React, { act } from 'react';
@@ -38,6 +38,9 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import DossierHeaderRow from '../../src/components/dossier/DossierHeaderRow.jsx';
 import DossierNarrativeButtons from '../../src/components/dossier/DossierNarrativeButtons.jsx';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
+import { TOWNS } from '../../src/components/organic/samples/look/townWords.js';
 import { FACE_STATES, pagesOf, figuresOf, figureOrderFaults, carriedBy, attributeFaults, trackReads, readFaults, supabaseStub } from './lookPatternGuard.js';
 
 /** The build the stub stands for: a configured one (its `isConfigured`), as every visitor's face is served. */
@@ -291,11 +294,29 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
     expect(rules).not.toMatch(/lk-rail|lk-bar\b|lk-f3|lk-sl/);
   });
   test('MOUNTED BY NOTHING: no file of the app imports the part or its sheet, and the part imports no sample', () => {
-    const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
+    // the samples are not the app (nothing of the app imports them: tests/design/organicFixtureLeak.test.js); they mount the
+    // part for condition (9), the arm below
+    const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? (f === 'samples' ? [] : walk(p)) : [p]; });
     const users = walk(resolve(ROOT, 'src')).filter((p) => /\.(jsx?|mjs|tsx?)$/.test(p) && !p.endsWith(join('organic', 'DossierBar.jsx')))
       .filter((p) => /DossierBar(\.jsx)?['"]|dossierBar\.css/.test(readFileSync(p, 'utf-8')));
     expect(users).toEqual([]);
     expect(SOURCE.length).toBeGreaterThan(0);
     expect(code).not.toMatch(/samples\/|LookRail|lk-rail/);
+  });
+  test('(9) THE SAMPLE PAGES OF THE READ-ONLY BAR are minted as the app would mount the part: each page\'s bar is the part\'s markup for its town and its host\'s title', async () => {
+    const P = await loadPart();
+    const pages = LOOK_SAMPLES.filter((x) => x.id.startsWith('look-frame-bar-'));
+    expect(pages.map((x) => x.id)).toEqual(['look-frame-bar-gallery-city', 'look-frame-bar-gallery-titled-city', 'look-frame-bar-gallery-thorp', 'look-frame-bar-players-city', 'look-frame-bar-players-shut-city', 'look-frame-bar-players-thorp']);
+    for (const x of pages) {
+      const doc = new DOMParser().parseFromString(`<!doctype html><html><body>${renderToStaticMarkup(x.render())}</body></html>`, 'text/html');
+      const bars = doc.querySelectorAll('.lk-db');
+      expect(bars.length, x.id).toBe(1);
+      const title = doc.querySelector('.lk-rail-host__title').textContent;
+      const town = TOWNS[x.id.endsWith('thorp') ? 'thorp' : 'city'].record;
+      const want = new DOMParser().parseFromString(`<!doctype html><html><body>${renderToStaticMarkup(<P settlement={town} stressObj={stressOf(town)} hostTitle={title} />)}</body></html>`, 'text/html');
+      expect(bars[0].outerHTML, x.id).toBe(want.body.firstElementChild.outerHTML); // both read through the same parse
+      expect(doc.querySelector('.lk-rail-bar--read'), x.id).toBeNull();
+    }
+    expect(LOOK_SAMPLES.find((x) => x.id === 'look-frame-bar-gallery-titled-city').stylesheet).toContain(SHEET_PATH);
   });
 });

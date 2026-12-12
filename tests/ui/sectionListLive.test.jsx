@@ -481,12 +481,13 @@ function listFaultsOn(container, ownerHeads) {
     if (e.words !== LEDGER_NAMES[e.href.slice(1)]) faults.push(`${e.href} reads "${e.words}", its head's name "${LEDGER_NAMES[e.href.slice(1)]}"`);
   }
   const chrome = [...container.querySelectorAll('nav.lk-sl-list, .lk-sl-jump')];
-  const words = chrome.map((el) => el.textContent).join(' | ');
-  const values = chrome.flatMap((el) => [el, ...el.querySelectorAll('*')]).flatMap((el) => [...el.attributes].map((a) => a.value)).join(' | ');
+  // case-blind, as the arm it replaces read the withheld words (the chair's amendment of unit A, 2026-12-12)
+  const words = chrome.map((el) => el.textContent).join(' | ').toLowerCase();
+  const values = chrome.flatMap((el) => [el, ...el.querySelectorAll('*')]).flatMap((el) => [...el.attributes].map((a) => a.value)).join(' | ').toLowerCase();
   for (const id of ownerHeads.filter((i) => !printed.includes(i))) {
-    if (values.includes(id)) faults.push(`withheld ${id}: its address stands in the list or the row`);
+    if (values.includes(id.toLowerCase())) faults.push(`withheld ${id}: its address stands in the list or the row`);
     const name = LEDGER_NAMES[id];
-    if (name && (words.includes(name) || values.includes(name))) faults.push(`withheld ${id}: its words "${name}" stand in the list or the row`);
+    if (name && (words.includes(name.toLowerCase()) || values.includes(name.toLowerCase()))) faults.push(`withheld ${id}: its words "${name}" stand in the list or the row`);
   }
   return { faults, printed };
 }

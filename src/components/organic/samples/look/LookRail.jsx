@@ -7,7 +7,9 @@ import { emblem } from '../../../../design/organic/ornament/compose.js';
 import { t } from '../../../../copy/index.js';
 import { getAiCost } from '../../../../config/pricing.js';
 import { AVAILABLE_AT_LAUNCH } from '../../../primitives/AvailableAtLaunchPill.jsx';
-import { RIBBON_MARKUP } from './ribbonMarkup.js';
+import RIBBON_BODY from './ribbon-body.png?inline';
+import RIBBON_SHADOW from './ribbon-shadow.png?inline';
+import DossierBar from '../../DossierBar.jsx';
 
 /**
  * samples/look/LookRail.jsx: THE FRAME'S SAMPLE PAGES (LOOK FRAME 2 drew them on E-48 points 6 and 7; LOOK FRAME 3 amended
@@ -21,7 +23,7 @@ import { RIBBON_MARKUP } from './ribbonMarkup.js';
  *    line each and no box: the main one the heaviest thing in the rail with its hint under it; a verb that costs
  *    credits with its cost beside it; a verb that waits for launch with "Available at launch" in words; every other
  *    hint the verb's description, shown on hover and on keyboard focus. Nothing of the frame stands on the right.
- *  - THE RAIL SHUT (E-57): nothing is left of it but the owner's ribbon, the chair's drawing taken whole, lying across
+ *  - THE RAIL SHUT (E-57, E-65): nothing is left of it but the owner's ribbon, his own picture taken whole, lying across
  *    the sheet's left edge, pinned as the rail is pinned. It is the same control (the head line is a native disclosure,
  *    announced open or shut): its name is spoken and never drawn. The sheet takes the rail's width.
  *  - NARROWER THAN 60rem: one docked row, "Jump to" at its left as the F3 pages draw it, and at its right one control,
@@ -79,14 +81,21 @@ export const SHOW_SECTIONS = 'Show sections';
 export const WAY_BACK = '‹ Library';
 
 /**
- * THE RIBBON (E-57; START-LOOK-FRAME-3 R2 as amended at 21:58 UTC): the owner's form, the chair's drawing, taken whole from
- * the record's file (`ribbonMarkup.js` says how). A box of 54 by 24 px, hidden from a screen reader; drawn only while the
- * rail is shut; it lies across the sheet's left edge (look-rail.css).
+ * THE RIBBON (E-65: the owner's own picture, in place of the chair's drawing, which is withdrawn): two layers taken whole
+ * from the record's two files (`ribbon/ribbon-body.png`, `ribbon/ribbon-shadow.png`, kept byte for byte beside this file),
+ * each 216 by 96 px with a see-through ground, drawn in the box of 54 by 24 css px: the shadow under the body, each filling
+ * the box. The page carries each file as a data address of its own exact bytes, so a minted page shows it opened alone and
+ * the site's policy for pictures (`img-src 'self' data:`) is not widened. Its red is the picture's own: no token colours it.
+ * Hidden from a screen reader; drawn only while the rail is shut; it lies across the sheet's left edge (look-rail.css). THE
+ * LIFT: a second copy of the shadow's layer, at no strength at rest and at half under a pointer or the focus.
  */
 function Ribbon() {
   return (
-    <svg className="lk-ribbon" xmlns="http://www.w3.org/2000/svg" width="54" height="24" viewBox="0 0 54 24" aria-hidden="true" focusable="false"
-      dangerouslySetInnerHTML={{ __html: RIBBON_MARKUP }} />
+    <span className="lk-ribbon" aria-hidden="true">
+      <img className="lk-ribbon__shadow" src={RIBBON_SHADOW} alt="" width="54" height="24" />
+      <img className="lk-ribbon__shadow lk-ribbon__lift" src={RIBBON_SHADOW} alt="" width="54" height="24" />
+      <img className="lk-ribbon__body" src={RIBBON_BODY} alt="" width="54" height="24" />
+    </span>
   );
 }
 
@@ -189,6 +198,9 @@ function Row({ heads, actions }) {
   );
 }
 
+/** The name on the owner's bar: the rename, the live bar's own control ("Edit settlement name"). */
+const nameOf = (record) => <span className="lk-bar__name lk-rail-bar__rename" role="button" tabIndex={0} aria-label="Edit settlement name">{record.name}</span>;
+
 /** THE BAR ON THE OWNER'S FACE: which town this is, the way back and the rename. */
 export function OwnerBar({ record }) {
   if (record.draft) {
@@ -205,14 +217,15 @@ export function OwnerBar({ record }) {
       <Verb>{WAY_BACK}</Verb>
       <span className="lk-rail-bar__seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: emblem(record.name, { mode: 'field', size: 38 }) }} />
       <div className="lk-bar__id">
-        <span className="lk-bar__name lk-rail-bar__rename" role="button" tabIndex={0} aria-label="Edit settlement name">{record.name}</span>
+        {record.narrated
+          ? <span className="lk-rail-bar__nameline">{nameOf(record)}<ViewChoice showing={record.showing || 'raw'} /></span>
+          : nameOf(record)}
         <span className="lk-rail-bar__facts">
           {record.particulars.map((p, k) => <span key={k} className={k === 0 ? 'lk-rail-bar__tier' : undefined}>{p}</span>)}
           {record.threat && <ClerksWord>{record.threat}</ClerksWord>}
           {record.stress && <ClerksWord>{record.stress}</ClerksWord>}
         </span>
       </div>
-      {record.narrated && <ViewChoice showing={record.showing || 'raw'} />}
       {record.stage && <Band stage={record.stage} />}
     </div>
   );
@@ -240,42 +253,31 @@ function Band({ stage }) {
 
 /**
  * R4 (i) THE CHOICE BETWEEN THE NARRATIVE AND THE RAW SIMULATION, a SELECTION OF TWO drawn once in the bar (E-51 point 3
- * (d) (i)), on a narrated town only. Its two words are the live chip's own (`state.badges`: "Narrated", "Raw"); the
- * current view is selected (the app shows the raw view at arrival). The chip and the one flipping button are not drawn.
+ * (d) (i)), on a narrated town only, AS E-59 POINT 3 (b) AMENDS IT: no box and no circles. Two words at the bar's right on
+ * the name's line, the kit's verb in its action form (inert here, as every verb of a sample); the view shown is the
+ * pressed one, printed in the bar's gold and not underlined, as the current step is; the other in the bar's ink with the
+ * verb's own underline, because it acts. For a screen reader the pair is one group named by the view shown, and each word
+ * says whether it is pressed. Both words are reached by the keyboard; the pressable height is the verb's own. Its two words
+ * are the live chip's (`state.badges`: "Narrated", "Raw"); the chip and the one flipping button are not drawn.
  */
+const INERT = () => {};
 function ViewChoice({ showing }) {
   return (
-    <span className="lk-rail-bar__choice">
-      {['narrated', 'raw'].map((v) => (
-        <label key={v} className="lk-rail-bar__opt" htmlFor={`lk-rail-view-${v}`}>
-          <input id={`lk-rail-view-${v}`} type="radio" name="lk-rail-view" value={v} defaultChecked={v === showing} aria-labelledby={`lk-rail-view-${v}-word`} />
-          <span id={`lk-rail-view-${v}-word`}>{t(`state.badges.${v}`)}</span>
-        </label>
-      ))}
+    <span className="lk-rail-bar__choice" role="group" aria-label={t(`state.badges.${showing}`)}>
+      {['narrated', 'raw'].map((v) => <Verb key={v} id={`lk-rail-view-${v}`} onAction={INERT} pressed={v === showing}>{t(`state.badges.${v}`)}</Verb>)}
     </span>
   );
 }
 
 /**
- * B2 · THE BAR'S READ-ONLY FORM (E-40 point 3): which town this is and no verb. THE NAME BY THE WORDS: printed unless the
- * host prints the same words as its title (`hostTitle`); where they differ both are printed, each once. The seal drawn
- * both ways (`seal`), the owner's to choose. The threat and the stress as clerk's words.
+ * B2 · THE BAR'S READ-ONLY FORM (E-40 point 3; E-54 point 4), drawn BY THE LIVE PART AS THE APP WOULD MOUNT IT
+ * (`organic/DossierBar.jsx`, LOOK FRAME 4's unit C; condition (9) of its guard): handed the record, the stress entry its
+ * host takes from it (`OutputContainer.jsx :: stressObj`) and the title the host prints. The name by the words; the seal
+ * on every face; the threat and the stress as clerk's words; no verb.
  */
-export function VisitorBar({ record, hostTitle = null, seal = true }) {
-  const named = hostTitle !== record.name;
-  return (
-    <div className="lk-bar lk-rail-bar lk-rail-bar--read">
-      {seal && <span className="lk-rail-bar__seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: emblem(record.name, { mode: 'field', size: 38 }) }} />}
-      <div className="lk-bar__id">
-        {named && <span className="lk-bar__name">{record.name}</span>}
-        <span className="lk-rail-bar__facts">
-          {record.particulars.map((p, k) => <span key={k} className={k === 0 ? 'lk-rail-bar__tier' : undefined}>{p}</span>)}
-          {record.threat && <ClerksWord>{record.threat}</ClerksWord>}
-          {record.stress && <ClerksWord>{record.stress}</ClerksWord>}
-        </span>
-      </div>
-    </div>
-  );
+const stressOf = (s) => (s?.stress ? (Array.isArray(s.stress) ? s.stress[0] : s.stress) : null);
+export function VisitorBar({ settlement, hostTitle = null }) {
+  return <DossierBar settlement={settlement} stressObj={stressOf(settlement)} hostTitle={hostTitle} />;
 }
 
 /** B2 · THE HOST'S HEAD as the host prints it today (its own words, none added): the Gallery's or the players' link's. */
@@ -296,7 +298,7 @@ export function HostHead({ host }) {
  * script: its control is the native disclosure; the list's mark is the F3 script's. Nothing is stored.
  */
 export function RailPage({ townId, title, tab, group, columnHtml, names = null, record, actions = OWNER_ACTIONS, shut = false,
-  host = null, seal = true }) {
+  host = null }) {
   const town = TOWNS[townId];
   const heads = entriesOf(columnHtml, names);
   const listed = heads.length >= LIST_MIN;
@@ -309,7 +311,7 @@ export function RailPage({ townId, title, tab, group, columnHtml, names = null, 
         <Surface className="lk-f3-site" aria-hidden="true" />
         <div className="lk-frame">
           {host && <HostHead host={host} />}
-          {host ? <VisitorBar record={record} hostTitle={host.title} seal={seal} /> : <OwnerBar record={record} />}
+          {host ? <VisitorBar settlement={town.record} hostTitle={host.title} /> : <OwnerBar record={record} />}
           <div className="lk-page lk-page--frame oc-surface" data-look-page="">
             <input className="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly />
             <IndexTabs groups={groups} active={group} tabs={subs} activeTab={tab} />

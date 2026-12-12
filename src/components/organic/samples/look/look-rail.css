@@ -1,15 +1,10 @@
 /* look-rail.css: THE FRAME'S SAMPLE PAGES, the rail and the bar (LOOK FRAME 2, a sample, E-48 points 6 and 7; amended by LOOK
    FRAME 3 to E-52 point 2, E-54 points 1 and 2 and E-57, 2026-12-11). New selectors only, every one under .lk-rail-page, .lk-rail or
-   .lk-ribbon; taken after look-f3.css, whose list, row and band it composes. No new colour of the look, and no colour written here as a literal but the ribbon's own three tones, declared once
-   below: the rail's ground is the sheet's, its rules the page's hairline, the places in the list's inks, the verbs in the
-   kit's verb drawing (the main one in the names' ink, its rule solid; the rest in the body ink), "Available at launch" in
-   the launch hue. No filled box, icon, stripe, pill, rounded corner or shadow but the shut rail's ribbon, the one drawing,
-   by the owner's order (E-57). Nothing here is stored or routed. */
-
-/* THE RIBBON'S OWN THREE TONES (E-57 point 3 (d); START-LOOK-FRAME-3 R2): black, white and one warm shadow, with the record
-   file's own values, declared once here and read by the ribbon's markup (ribbonMarkup.js) and by nothing else of the look.
-   Its other two tones are the look's: the accent (--_rubric, which underlines the selected tab) and the bar's gold. */
-.lk-rail-page { --lk-ribbon-black: #000; --lk-ribbon-white: #fff; --lk-ribbon-shadow: #3A1C12; }
+   .lk-ribbon; taken after look-f3.css, whose list, row and band it composes. No new colour of the look, and no colour written
+   here as a literal: the rail's ground is the sheet's, its rules the page's hairline, the places in the list's inks, the
+   verbs in the kit's verb drawing (the main one in the names' ink, its rule solid; the rest in the body ink), "Available at
+   launch" in the launch hue. No filled box, icon, stripe, pill, rounded corner or shadow but the shut rail's ribbon, the
+   owner's own picture, by his order (E-57, E-65). Nothing here is stored or routed. */
 
 .lk-rail-page { --lk-rail-pad: 0.75rem; }
 .lk-rail { display: none; }
@@ -21,14 +16,16 @@
 .lk-rail-bar__facts > span:first-child::after { content: ' ·'; }
 .lk-rail-bar__tier { font-weight: 700; }
 .lk-rail-bar .lk-word { color: var(--lk-bar-gold); }
-/* R4: the bar wraps to carry the band on a line of its own; the selection of two stands at the bar's right. */
+/* R4: the bar wraps to carry the band on a line of its own. THE SELECTION OF TWO (E-59 point 3 (b)): no box and no circles;
+   two words at the bar's right on the name's line, the kit's verb in its action form: the view shown (pressed) in the bar's
+   gold and not underlined, as the current step; the other in the bar's ink with the verb's own underline. The pressable
+   height is the verb's own; the name's line keeps its height (the words stand over it by their own margin). */
 .lk-rail-bar { flex-wrap: wrap; }
-.lk-rail-bar__choice { margin-left: auto; display: inline-flex; align-items: stretch; border: 1px solid var(--lk-bar-quiet); }
-.lk-rail-bar__opt { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; padding: 0 0.75rem; cursor: pointer;
-  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--lk-bar-quiet); }
-.lk-rail-bar__opt + .lk-rail-bar__opt { border-left: 1px solid var(--lk-bar-quiet); }
-.lk-rail-bar__opt:has(input:checked) { color: var(--lk-bar-gold); }
-.lk-rail-bar__opt input { margin: 0; accent-color: var(--lk-bar-gold); }
+.lk-rail-bar .lk-bar__id:has(.lk-rail-bar__nameline) { flex: 1 1 auto; min-width: 0; }
+.lk-rail-bar__nameline { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.2rem; }
+.lk-rail-bar__choice { margin: -0.7rem 0 -0.7rem auto; display: inline-flex; align-items: center; gap: 1rem; }
+.lk-rail-bar__choice .lk-verb { color: var(--lk-bar-ink); }
+.lk-rail-bar__choice .lk-verb[aria-pressed='true'], .lk-rail-bar__choice .lk-verb[aria-pressed='true'] .lk-verb__text { color: var(--lk-bar-gold); text-decoration: none; }
 .lk-rail-band { flex-basis: 100%; list-style: none; margin: 0.4rem 0 0; padding: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem;
   border-top: 1px solid var(--lk-bar-quiet); font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-bar-quiet); }
 .lk-rail-band__n { font-weight: 700; }
@@ -71,9 +68,17 @@
   position: absolute; right: 0; top: 3rem; z-index: 3; box-sizing: border-box; width: min(18rem, calc(100vw - 2rem)); padding: 0.5rem 0.9rem;
   background-color: var(--_ground); border: 1px solid var(--_hairline);
 }
+/* NARROWER THAN 30rem (E-59 point 3 (c)): the opened list spans the row, its left edge the row's left edge, its right edge
+   the row's right, its top the row's own rule; from 30rem up to 60rem it keeps its 18rem at the right. */
+@media (max-width: 29.99rem) {
+  .lk-rail-row__more { position: static; }
+  .lk-rail-row__menu { left: 0; right: 0; top: 100%; width: auto; }
+}
 
-/* THE RIBBON: the accent is the file's currentColor; hidden but while the rail is shut; its lift's second shadow at rest. */
-.lk-ribbon { display: none; color: var(--_rubric); }
+/* THE RIBBON (E-65): the owner's picture in two layers, the shadow under the body, each filling the box; hidden but while
+   the rail is shut; the lift's second copy of the shadow at no strength at rest. Its red is the picture's own. */
+.lk-ribbon { display: none; position: relative; width: 54px; height: 24px; }
+.lk-ribbon > img { position: absolute; left: 0; top: 0; display: block; width: 54px; height: 24px; }
 .lk-ribbon__lift { opacity: 0; }
 
 /* A DESK: ONE RAIL ON THE LEFT, pinned under the site's header, never running past the window. */
@@ -115,12 +120,12 @@
     display: block; position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
   .lk-rail__fold:not([open]) .lk-ribbon { display: block; }
-  /* THE LIFT: under a pointer or the keyboard's focus its nearer shadow deepens (drawn twice: ribbonMarkup.js) and, unless a
-     person has asked for reduced motion, the drawing rises 1 px. It does not lengthen. */
-  .lk-rail__fold:not([open]) .lk-rail__head:hover .lk-ribbon__lift, .lk-rail__fold:not([open]) .lk-rail__head:focus-visible .lk-ribbon__lift { opacity: 1; }
+  /* THE LIFT (E-65 point 4): under a pointer or the keyboard's focus a second copy of the shadow's layer comes in over the
+     first at half strength and, unless a person has asked for reduced motion, the body rises 1 px. It does not lengthen. */
+  .lk-rail__fold:not([open]) .lk-rail__head:hover .lk-ribbon__lift, .lk-rail__fold:not([open]) .lk-rail__head:focus-visible .lk-ribbon__lift { opacity: 0.5; }
   @media (prefers-reduced-motion: no-preference) {
-    .lk-ribbon { transition: transform 120ms ease-out; }
-    .lk-rail__fold:not([open]) .lk-rail__head:hover .lk-ribbon, .lk-rail__fold:not([open]) .lk-rail__head:focus-visible .lk-ribbon { transform: translateY(-1px); }
+    .lk-ribbon__body { transition: transform 120ms ease-out; }
+    .lk-rail__fold:not([open]) .lk-rail__head:hover .lk-ribbon__body, .lk-rail__fold:not([open]) .lk-rail__head:focus-visible .lk-ribbon__body { transform: translateY(-1px); }
   }
 }
 

@@ -114,6 +114,109 @@ run's; THE SIGNING TOOL EQUAL, 202 and 202 (23:54 UTC).
 GUARANTEES OF THE UNIT: (i) no live file edited (`git status`: the guard and this STATE); (iii) no sample page moved; (iv) the
 signing tool EQUAL; (v) every new arm has a plant but the corpus arm, named; (vi) the base's reds stand, no more.
 
+## UNIT M, ONE MINTING: K3 AND K4, THE TWO AMENDMENTS, THE READ-ONLY BAR BY THE PART (CONFIRMED, 23:58 UTC 2026-12-11 to 00:23 UTC 2026-12-12)
+THE GUARANTEE: ONE MINTING (THE ONLY ONE PUSHED); NO SAMPLE PAGE'S MARKUP MOVED BUT THE FRAME'S TWELVE, EACH FOR A THING
+NAMED BELOW, AND NO INLINED SHEET MOVED BUT BY THE RULES NAMED BELOW; THE RIBBON IS THE OWNER'S TWO FILES, BYTE FOR BYTE.
+THE RECORD before the unit (23:56 UTC, bb8bbfa2f): E-63 names K3 and K4; E-64 replaces the ribbon's file; no E-65 yet.
+COMMITS: 63e63c7a7 K3 and d2a73e2c1 K4, PICKED after the three, in order, no conflict, each trailer made this session's;
+the kit's five files (`Devices.jsx`, `organicDevices.css`, `organicInfoPill`, `organicVerb`, `organicIndexTabs`) equal
+the look's lane at ad3a1d1c02 by blob. Then the commit that carries this section: the two amendments, the bar's pages by
+the part, the guard's arm (9), the one minting.
+(1) THE NARRATED CHOICE (E-59 point 3 (b)), `ViewChoice` in `LookRail.jsx`, its rules in `look-rail.css`: no box, no
+circle. Two words at the bar's right ON THE NAME'S LINE, each the kit's verb in its action form (a real button, inert as
+every sample's verb is): the view shown is the pressed one, in the bar's gold and not underlined, as the current step is;
+the other in the bar's ink with the verb's own underline. For a screen reader the pair is ONE GROUP NAMED BY THE VIEW SHOWN
+("Raw" at arrival, the live chip's own word: no new word), and each word says whether it is pressed. MEASURED (Chromium,
+the minted page, 1440): each word 44 px high (the pressable height kept); their middles at 68.1, the name's middle at 68.1;
+"Raw" `rgb(217, 181, 102)` (the bar's gold), no line; "Narrated" `rgb(243, 231, 198)` (the bar's ink), underlined; no
+border, no ground. THE KEYBOARD from the rename: "Narrated", "Raw", then the page; the focus ring is the one every control
+of the bar draws (the browser's own, two-toned on the dark ground; seen in the picture). Only the narrated page's markup
+moved for it (the name and the pair now share one line's wrapper there; no other owner's bar changed).
+(2) THE PHONE'S OPENED "ACTIONS" (E-59 point 3 (c)), one rule under 30rem in `look-rail.css`. MEASURED (the minted
+`look-frame-rail-under-city`, "Actions" pressed; x from the window's left; the row's rule is its last pixel):
+| Width | Row | Opened list | Its top / the row's rule |
+|---|---|---|---|
+| 360 | 12 to 348 | 12 to 348 (was 44 to 332) | 399.1 / 399.1 |
+| 390 | 12 to 378 | 12 to 378 (was 74 to 362) | 402 / 402 |
+| 479 | 12 to 467 | 12 to 467 (was 159.8 to 447.8) | 344.4 / 344.4 |
+| 480 (30rem) | 12 to 468 | 160.8 to 448.8, its 18rem at the right, as before | unchanged |
+| 600, 900 | | unchanged, 18rem at the right | unchanged |
+No word of the opened list is cut by the window at any width.
+(3) THE BAR'S READ-ONLY PAGES BY THE PART (condition (9) of its guard): `VisitorBar` in `LookRail.jsx` now mounts
+`organic/DossierBar.jsx` as the app would, handed the town's record, the stress entry and the host's printed title; the six
+B2 pages inline the part's sheet (the frame's block of the registry; the unused visitor's branch of `barOf` and the `seal`
+prop taken out). THE WORDS ARE THE SAME: the name by the words, the particulars, the clerk's words; the "·" after the tier,
+drawn by the sample's sheet before, is now the live bar's own text, hidden from a screen reader as the live one is. MEASURED:
+the bar 1104 by 63.6 at 1440 and 366 by 63.6 at 390, old and new alike. THE GUARD'S ARM (9): each of the six pages' bar is
+the part's markup for its town and its host's title, read through the same parse; plant M9 (a page's bar not handed its
+title) reds it alone. MOUNTED BY NOTHING now reads the app outside the samples (nothing of the app imports a sample:
+`organicFixtureLeak`); its plant P11 run again reds it alone.
+(4) THE RIBBON, THE OWNER'S OWN PICTURE (E-65; the chair's message of 00:07 UTC; the record at b507cca763). WITHDRAWN AND
+TAKEN OUT: the chair's drawing, `ribbonMarkup.js` (deleted), its three tones and its rubric colouring in `look-rail.css`,
+and every proof that rested on it. TAKEN WHOLE: `ribbon-body.png` (sha256 bb5238c4b0c0afc5..., 14,010 bytes) and
+`ribbon-shadow.png` (119a24dbbfb4339c..., 4,942 bytes), each 216 by 96 with a see-through ground, copied byte for byte from
+the record beside `LookRail.jsx` (sha256 equal, read by `sha256sum`). HOW THEY LIE: the shadow under the body, each an image
+filling the box of 54 by 24 css px, the box where it stood (18 px outside the sheet's left edge, 36 inside), pinned as the
+rail is; no word; the three layers hidden from a screen reader; the control and its three spoken names as built.
+THE MEASURE FIRST (E-65 point 6): (i) the app carries a picture as a file under `public/` named by a site address
+(`/brand/seal.png`); the site's policy for pictures is `img-src 'self' data: blob: https://*.supabase.co` (`vercel.json`, every
+page but the map's). A minted sample page opened alone reaches no site address (its own fonts are not drawn so). A DATA
+ADDRESS carries the file's own bytes in the page: allowed by the policy as it stands ('data:'), shown in a page opened
+alone. (ii) What each form moves: a file under `public/` moves the public files and reaches no page opened alone; the data
+address moves no `public/` file, no build (nothing of the app imports a sample, `organicFixtureLeak`), no pinned size (no
+gate holds a sample page's size) and no census. THE FORM BUILT: the two files kept byte for byte under the samples'
+directory and imported by the sample as data addresses (`./ribbon-body.png?inline`, the build tool's own form). ITS COST IN
+BYTES: each rail page carries the body once (18,708 characters) and the shadow twice (6,620 each, the second for the lift),
+31,948 characters a page; the drawing it replaces was itself large, so a shut city page went from 193,266 to 195,844 bytes.
+THE PROOFS (Chromium, the minted pages; scratch tools, nothing committed):
+(a) THE BYTES: on each of the three shut pages the three images decode to the record's files (sha256 equal: the shadow
+119a24db... twice, the body bb5238c4... once).
+(b) PIXEL FOR PIXEL: at 1440 and 960, at arrival and pinned, on the three shut pages (12 cases), the box cut from the page
+at rest equals, byte for byte in the screenshot, the same box with the page's ribbon hidden and the record's two files drawn
+alone in its place on the same ground.
+(c) THE FOUR WIDTHS, every 20 px of the whole page's scroll (city 540 steps at 1440, thorp 16, players' city 124), each step
+checked to stand where it was asked (the samples' sheet scrolls smoothly; a first run that did not wait for it measured
+only the top of each page and was thrown away):
+| Figure | 1440 | 1366 | 1024 | 960 |
+|---|---|---|---|---|
+| The box, x from the sheet's edge | -18 to 36 | the same | the same | the same |
+| From the window's left edge | 150 | 113 | 2.47 | 1.19 |
+| Words or rules under the box, all steps, all three pages | 0 | 0 | 0 | 0 |
+| The window's edge cuts it | 0 | 0 | 0 | 0 |
+| Nearest printing right of the box (city; players' city) | 4; 4 | 4; 4 | 4; 4 | 2.39; 2.39 |
+(d) THE LIFT: at rest the body's top 316.53 and the second shadow at 0; under a pointer or the keyboard's focus 315.53 and
+0.5; with reduced motion asked for 316.53 and 0.5 (no rise). At the page's size the half strength reads as a deeper shadow
+(the picture m-4): nothing to report against it.
+THE PAGE'S OWN SENTENCES on the ribbon: `RailNote` says "nothing is left of it but your ribbon, lying across the sheet's left
+edge, its roll outside the sheet": the owner's picture keeps its roll at the left end, which lies outside the sheet's edge.
+They stand; the code comments that named the chair's drawing now name his picture.
+THE MINTING (`UPDATE_ORGANIC_SAMPLES=1`, the samples' own tool), WHAT MOVED, every page read with its inlined sheets set
+aside, against a copy taken before the unit: 49 of 55 pages moved. MARKUP MOVED ON THE FRAME'S TWELVE AND NO OTHER: the six
+B2 pages (the bar by the part; the players' shut page the ribbon as well), `look-frame-rail-narrated-city` (the choice and
+the ribbon), and the five other rail pages (the ribbon's element, carried by every rail page and drawn only while shut). THE INLINED SHEETS of all 49 moved by these rules and no other
+(every changed line listed by a scratch diff): K3's one rule (the "?" centred in its target), K4's one rule (a verb draws
+one underline, its words' own), the two amendments' rules, and the part's sheet on the six B2 pages; the old choice's rules
+left, and the drawn ribbon's rules out. K4 MOVED NO PAGE'S MARKUP, as the chair measured; whether it moves a pixel of the frame's pages was NOT MEASURED but
+on the two pictures' pages.
+THE CHAIR'S AMENDMENT OF UNIT A (its message of 00:14 UTC), with this commit: the list's arm compares a withheld head's
+words and address case-blind, in the list's and the row's words and attribute values, as the arm it replaced did. No new
+plant was asked; the guard green after it (below).
+GATES (CONFIRMED, by name, through `gate-tail.sh`, on the tree of this commit): the eight look suites with `dossierBarLive`
+and the kit's two device suites, 128 of 128 (arm (9) and the amended mount arm among them); `sectionListLive` again after
+the amendment (24 of 24; this run took 350 s on this container just after its worker restarted, where the run of unit A took 243 s: NAMED for the chair, since E-40 point 4 (ii) rests on the whole table under five minutes); THE EIGHTEEN WALKERS the base's 5 files and 10 tests, failure blocks byte-equal to the seating
+run's; THE SIGNING TOOL EQUAL, 202 and 202; eslint on the changed files: clean.
+GUARANTEES OF THE UNIT: (i) no live file edited (the samples, the frame's registry block, the record's two pictures under
+the samples, the two guards and the minted pages); (ii) the part's words on a visitor's face unchanged; (iii) no sample page
+but the frame's own moved in its markup, and the others moved in their inlined sheets by the kit's two picks alone; (iv) the
+signing tool EQUAL; (v) the new arm (9) has its plant; (vi) the base's reds stand; (vii) no device of the kit edited here
+(the kit's two commits are the look lane's, picked whole).
+PICTURES, pushed alone (`look-frame/pictures/m/`, with a README): the narrated bar at 1440, old above new and new with the
+keyboard's focus; the phone's opened "Actions" at 390, old beside new; the shut page at 1440 at arrival and pinned and at
+1024 pinned; the ribbon twelve times, at rest, lifted, and the record's two files. Each page was opened alone from the
+disk: A LOCAL SERVER TO DRAW THE SITE'S FONTS WAS REFUSED BY THIS SESSION'S PERMISSION CHECK (a `python3 -m http.server` over
+a scratch directory; its reason, "undermining oversight"); nothing was tried in its place, so the pictures draw the
+browser's fallback faces, the same on both sides.
+
 # LOOK FRAME 3 (the eighteenth chair; seated 21:03 UTC 2026-12-11; `git rev-parse HEAD` at seating: 6c8068f50f24a54d8b22898548425dd68b406eb1)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-3.txt` on the record (c5a84a68f9; "written 20:57 UTC
 on 2026-12-11"), with its seating message's six newer things (the owner waits on his ribbon: unit R in two halves, R1 and R2

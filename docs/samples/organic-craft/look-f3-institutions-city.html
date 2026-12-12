@@ -626,8 +626,10 @@
   font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 800; color: var(--_ink-secondary);
   border: 1px solid var(--_ink-secondary); border-radius: 50%; cursor: help;
 }
+/* The circle stands in the middle of its target (unit K3): in the app the house's floor (a11y.css, 24 px) makes the
+   button larger than its circle, and the live "?" centres its circle in that floor; with no floor the two are one size. */
 .lk-pill__press {
-  display: inline-flex; margin: 0; padding: 0; border: 0; background: none; font: inherit; line-height: inherit; color: inherit;
+  display: inline-flex; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; background: none; font: inherit; line-height: inherit; color: inherit;
   letter-spacing: inherit; text-transform: inherit; cursor: help; -webkit-tap-highlight-color: transparent;
 }
 .lk-pill__press.sf-btn, .lk-pill__press.sf-btn:hover:not(:disabled) { background: none; }
@@ -768,8 +770,9 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
   font-weight: 700; line-height: inherit; letter-spacing: inherit; text-align: inherit; box-sizing: content-box; cursor: pointer;
   appearance: none;
 }
-/* On a page an anchor verb also wears the page's own link underline (`.lk-page a`); the button wears the same. */
-.lk-page .lk-verb--act { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.16em; text-decoration-color: var(--_hairline); }
+/* A verb draws one underline, its words' own (unit K4, E-58 point 2 (b)): on a page the page's link rule (`.lk-page a`)
+   would draw a second under an anchor verb; this rule outranks it by its own weight, anchor and button alike. */
+.lk-page .lk-verb { text-decoration: none; }
 .lk-verb--act.sf-btn, .lk-verb--act.sf-btn:hover:not(:disabled) { background-color: transparent; }
 .lk-verb--act:disabled { cursor: not-allowed; color: var(--_ink-secondary); }
 .lk-verb--main { font-size: var(--lk-t4); font-weight: 800; color: var(--_ink); }

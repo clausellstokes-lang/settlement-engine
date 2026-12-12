@@ -159,7 +159,6 @@ import { threatDisplay, isCalmThreat } from '../../../map/settlementThreat.js';
 function barOf(townId, face) {
   const r = TOWNS[townId].record;
   if (face === 'draft') return { name: r.name, particulars: [r.tier, `Pop. ${formatCount(r.population)}`], draft: true };
-  if (face === 'visitor') return { ...barOf(townId, 'owner'), stage: null };
   const t = r.config?.monsterThreat;
   const stress = Array.isArray(r.stress) ? r.stress[0] : r.stress;
   return { name: r.name, particulars: [TIER_LABELS[r.tier] || r.tier, `${formatCount(r.population)} pop.`, ...(r.config?.tradeRouteAccess ? [displayLabel('tradeRouteAccess', r.config.tradeRouteAccess)] : [])],
@@ -202,8 +201,8 @@ function bar(id, title, townId, face, { seal = true, titled = false, shut = fals
   const column = () => t.column(townId, 'players');
   const host = hostOf(townId, face, titled);
   return Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
-    stylesheet: Object.freeze([...sheets(null), 'src/styles/organicEconomicsLedger.css', ...(column().includes('data-look-voice') ? [`${DIR}/look-voice.css`] : []), `${DIR}/look-f3.css`, `${DIR}/look-rail.css`]),
+    stylesheet: Object.freeze([...sheets(null), 'src/styles/organicEconomicsLedger.css', ...(column().includes('data-look-voice') ? [`${DIR}/look-voice.css`] : []), `${DIR}/look-f3.css`, `${DIR}/look-rail.css`, 'src/components/organic/dossierBar.css']),
     render: () => <RailPage townId={townId} title={`B2 bar ${townId} ${face}${titled ? ' titled' : ''}${seal ? '' : ' noseal'}${shut ? ' shut' : ''}`} tab="economics" group={t.group}
-      columnHtml={column()} names={t.names} record={barOf(townId, 'visitor')} actions={[]} shut={shut} host={host} seal={seal} />,
+      columnHtml={column()} names={t.names} actions={[]} shut={shut} host={host} />,
     note: () => <BarNote townId={townId} name={TOWNS[townId].record.name} tab={TOWNS[townId].frame.labels.economics} face={face} host={host} shut={shut} /> });
 }
