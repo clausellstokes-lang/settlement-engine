@@ -2261,8 +2261,7 @@ body re-applied with the one wrap) read their record through it (signature, gran
 Client twin: `unseenCaptureIds.js :: veilFieldsOf` (in the place of `unseenEventFields`), pinned.
 THE ROWS, by label and word: C17 (the maker's hides) holds; C6 holds; C15 holds; THE FAIL-CLOSED FORM holds, as the last
 layer. R4 (1) and R4 (e) stand as written. THE FAIL-CLOSED FORM errs toward hiding: a field whose hide truly lapsed is
-withheld from every event without an id or a name. A house's card hide withholds its depth fields on the chain, its
-removal whole stays the page's.
+withheld from every event without an id or a name. A house's card hide withholds its depth fields on the chain.
 THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`; the file 27 of 27 green), RED FIRST at ab0e8ee077 (9 red):
 - C17: every card kind, every field eye of the maker's own screen, a town that hides a power and one that hides none: no
   road serves the hidden words (the gallery read, the link, the map's member, the import as a premium reader, and a share's
@@ -2310,25 +2309,20 @@ FOR THE JOINER: `galleryMapMemberCount.pglite.test.js` is outside the lane's usu
 (`_gallery_veil_kinds`) is pinned against `galleryVeil.js :: CARD_KINDS`: where the page's table moves, the pin goes red.
 
 ## C17'S DEFAULT ROWS: MEASURED BY EXECUTION AT 7bb0afed3 (written 2026-12-12 22:15 UTC)
-A made town with a criminal power and houses of the page's default classes, a share marked with no delta, read as anon on
-the gallery read and the link beside the page on each road (a scratch test, git-excluded, deleted). The word: THE DEFAULT
-ROWS ARE SERVED ON BOTH ROADS AND WITHHELD BY THE PAGE, as read; the controls served and drawn; nothing else served that the
-page withholds. The counts and labels went to the chair by message.
+Measured by execution (a scratch test, git-excluded, deleted). The word: AS READ. The counts and labels went to the chair by message.
 
 ## SERVER-VEIL 21 CLOSES: BUILT (the load-order fault and C17 with C6, C15 and the fail-closed form cured for the maker's hides; the proofs not taken; written 2026-12-12 22:15 UTC)
 | label | word |
 | --- | --- |
 | THE LOAD-ORDER FAULT | CURED (e36d21045) |
 | C17, the maker's hides; C6; C15; THE FAIL-CLOSED FORM | CURED (7bb0afed3) |
-| C17's default rows | MEASURED (served on both roads, withheld by the page); NOT BUILT |
+| C17's default rows | MEASURED (as read); part B NOT BUILT; part C NOT BUILT, a named limit (the chair's word of 22:28 UTC) |
 | C16, C8 | NOT BUILT |
 | THE PROOFS | NOT TAKEN (they follow the last commit that changes a function) |
 RESUME PLAN (by label and word; the particulars travel by message, from the chair):
-1. C17's default rows, part B: a criminal power's depth, by its category, dropped where the page drops it, on every road; the
-   chair's ruling of 21:42 UTC lets it be built without asking again, the measure above having shown what was read. Its own
-   commit, red first, with the hash run's rule as amended for it in that ruling.
-2. C17's default rows, part C (the house rows): the chair's question on the one catalogue was answered by message at this
-   close; the chair rules it before the proofs.
+1. C17's default rows, part B: the chair's ruling of 21:42 UTC lets it be built without asking again, the measure above having
+   shown what was read. Its own commit, red first, with the hash run's rule as amended for it in that ruling.
+2. C17's default rows, part C: NOT BUILT by the chair's word of 22:28 UTC (a named limit).
 3. C16, then C8, in the chair's order, each red first with its plants.
 4. THE PROOFS, ONCE, from ab0e8ee077 to the last tip: the hash run (both chains; the lane's records and the made records of
    every cure), the cost arm beside its pin, the owner's table (this seat's rows: `get_gallery_dossier`, `_party_link_served`,
