@@ -1,3 +1,36 @@
+# LOOK LEDGER 10 (the eighteenth chair; `git rev-parse HEAD` at seating: 3ebf6b02b6ecb9606167efce5b889e7a4e369092; seated 2026-12-12, the first clock read 19:09 UTC; this section written from 19:22 UTC)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-10.txt` on the record (its first paragraph ends "written
+19:02 UTC on 2026-12-12)", checked; the record at fa7faadfb4); COMMON-EIGHTEENTH read whole; LOOK LEDGER 9 below read whole;
+START-LOOK-LEDGER-9 whole and START-LOOK-LEDGER-8's NOT YOURS, STATE and YOUR CONTEXT LINE; E-34 whole, E-49 point 1 (c), E-87
+point 6, E-116 point 4 (b), E-124 point 4 (by the start file of LOOK LEDGER 9), E-129, E-130, E-131. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 19:09 to 19:20 UTC)
+The clone was shallow and stood on a4d91908b3: deepened, a strict ancestor of the tip (0 ahead) with a clean worktree; fetched by
+the explicit refspec, fast-forwarded --ff-only; HEAD equal to the expected tip letter for letter. `npm ci` exit 0. By name:
+`organicOneForm`, `organicDevices`, `sectionFoldKit`, `negativeAssertionAnchor.walker` 44 of 44; `organicSamples` RED BY DESIGN
+(the drift guard alone: "Via" not minted); `economicsLedgerProves` and `resourcesLedgerProves` 32 of 32 (19:13 to 19:20 UTC);
+`signing-red-set.mjs` "RED 268 rows; LIST 268 rows." "EQUAL". THE REDS AT THE BASE by name: as LOOK LEDGER 9's and LOOK LEDGER 8's
+STEP 1 (`voiceMechanics`, `factLayers.walker`, LOOK LEDGER 7's second list, the golden master; `supplyLineWordSurfaces`' timeout
+on a 4-core container), named and not run here. No more reds found.
+
+## THE MINTING OF "VIA" (CONFIRMED, the commit is this section's own, pushed alone)
+`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js` at 3ebf6b02b6: 4 of the 37 look pages move, the
+other 33 byte-identical. THE PROOF BY PAGE (the scratch text proof: in each new page every rule (1) label reading "Via:" loses its
+last colon, and the page then equals the first minting's page as parsed, node for node):
+| Page | "Via" labels that took the colon | Proof |
+|---|---|---|
+| `look-f2-economics-city.html` | 38 | only labels moved |
+| `look-f2-economics-players-city.html` | 37 | only labels moved |
+| `look-f3-economics-city.html` | 38 | only labels moved |
+| `look-f3-economics-players-city.html` | 37 | only labels moved |
+TOTAL 150 (the arm's count at `26eae630f3`); no page with any other change. With the first minting's 1,759 labels on 35 pages,
+the colon has moved 1,909 labels against the base `988aa5c6c3`. THE WRAP (the scratch wrap check, the container's Chromium, 1440
+and 390, every line carrying a "Via" label, its height old beside new, and each page's height): 300 lines measured, none moved;
+every page height equal. The first minting's ten wrapped lines stand as LOOK LEDGER 9 named them.
+After: `organicSamples`, `organicOneForm`, `lookOrder`, `ledgerLinkForm`, `verbHintPlace` 54 of 54.
+FOR THE CHAIR'S SIGNING (E-49 point 1 (c)): the pages of both mintings, the colon's moved pins and the guards' PENDING lines, as
+LOOK LEDGER 9's UNIT CL and UNIT VIA name them.
+
 # LOOK LEDGER 9 (the eighteenth chair; `git rev-parse HEAD` at seating: 988aa5c6c39b4e7ec7bc2266701b6e96344f0677; seated 2026-12-12, the first clock read 17:40 UTC; this section written from 18:25 UTC; CLOSED `LOOK LEDGER 9 BUILT 6f45ad2b14`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-9.txt` on the record (its first paragraph ends "written
 17:32 UTC on 2026-12-12)", checked; the record at 497b26d66b); COMMON-EIGHTEENTH read whole; LOOK LEDGER 8 below read whole; E-34
