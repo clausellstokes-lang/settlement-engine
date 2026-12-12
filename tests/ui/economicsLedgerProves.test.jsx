@@ -156,20 +156,14 @@ const PENDING = [
       for (const [lo, n] of [['i', f.imported], ['b', f.byProv]]) if (n > 0) { take(lo, n); live.set(lo.toUpperCase(), (live.get(lo.toUpperCase()) || 0) + n); }
     },
   },
-  // UNIT 5, ONE FORM FOR A LABEL (the sixteenth chair's ruling of 2026-12-06), on the twin only.
+  // THE OWNER'S COLON (his word of 2026-12-12, ruled by the eighteenth chair, E-124 point 4, with the chair's correction of
+  // 18:36 UTC; it reverses unit 5 whole): the twin's "Inbound:", "Outbound:" and the service economy's "Via:" now equal the
+  // live tab's, so unit 5's two lines for them are gone.
   {
-    what: 'the service economy\'s label "Via:" -> "Via" (no colon after a capitals label), one per service the live tab prints',
-    why: 'the label\'s capitals already part it from its value; the flows\' own "Via" carries no colon, so the page printed one label two ways',
-    waits: 'the owner\'s veto on wordings (the chair\'s table of unit 5); the live tab keeps its colon until the switch',
-    apply: (live, rec, ledger, ctx) => { const n = ctx.facts.via; if (n > 0) live.set(':', live.get(':') - n); },
-  },
-  // THE OWNER'S COLON (his word of 2026-12-12, ruled by the eighteenth chair, E-124 point 4; it reverses unit 5 but for
-  // "Via"): the twin's "Inbound:" and "Outbound:" now equal the live tab's, so unit 5's line for them is gone.
-  {
-    what: 'the owner\'s colon: every label the twin prints through the kit (an entry\'s line, a field list) ends in one colon, "From:", "Outputs:", "Trade:" and the rest, where the live tab sets the label above its value with none; "Inbound:" and "Outbound:" carry it on both sides; "Via" on neither side of the twin (the line above)',
+    what: 'the owner\'s colon: every label the twin prints through the kit (an entry\'s line, a field list) ends in one colon, "From:", "Via:", "Outputs:", "Trade:" and the rest, where the live tab sets the label above its value with none (a chain\'s "From", "Via", "Outputs"); "Inbound:", "Outbound:" and a service\'s "Via:" carry it on both sides',
     why: 'a capitals label that its value follows on the same line ends in one colon, so a copied card, a print and a reader of the screen part the label from its value (E-124 point 4 (b))',
     waits: 'nothing: the owner\'s own word; the live tab keeps its labels until the switch',
-    apply: (live, rec, ledger, ctx) => { const n = ctx.labelColons - ctx.facts.drift; if (n !== 0) live.set(':', (live.get(':') || 0) + n); },
+    apply: (live, rec, ledger, ctx) => { const n = ctx.labelColons - ctx.facts.drift - ctx.facts.via; if (n !== 0) live.set(':', (live.get(':') || 0) + n); },
   },
   // UNIT 6, A CARD SAYS A THING ONCE, KIND 4 (the sixteenth chair's word of 2026-12-06), on the twin only.
   {

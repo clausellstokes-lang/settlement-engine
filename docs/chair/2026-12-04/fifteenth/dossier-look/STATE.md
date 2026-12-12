@@ -29,7 +29,7 @@ THE THREE RULES, BY CLASS (the classes the walk reads, every one in one list):
 |---|---|---|
 | (1) one colon | `.lk-entry__label`, `.lk-fields__label`, `.lk-head__label`, `.lk-situation th`, `.lk-voice__mark` | a card's rows (Wants, Temperament, Secret, How they deal, Standing, Hidden allegiance), a house's (Connection, Backs, Services), a chain's (From, Outputs), the field lists (Trade, Founded by, Early trial, How survived, Origin, Off-book), Governed by, the register's nine, DM |
 | (2) none | `.lk-group`, `.lk-entry__key`, `.lk-word`, `.lk-account__unit`, `.lk-schedule__th`, `.lk-roll__label`, `.lk-notes-label`, `.lk-timeline__end` | group labels with counts, margin keys, the clerk's word, an account's unit, column heads, a roll's label (Exports, Imports), Campaign Context, Founded / Now |
-| (3) none | `.lk-entry__label`, `.lk-fields__label` | Via |
+| (3) none | (withdrawn by the chair at 18:36 UTC: see UNIT VIA) | Via now takes the colon under rule (1) |
 READ BY ME AS SETTLED, NAMED FOR THE CHAIR: "From" (a chain's line beside "Via") is a ledger entry's label, rule (1), though it
 reads as a preposition; the situation register's labels are rule (1) as a field list is (beside their value at desk width, above it
 on a phone, as a field list); the voice's "DM" is rule (1) (its note follows on the line); "Governed by" is rule (1) (its value
@@ -105,6 +105,22 @@ the colon, every other line and every page height equal but one:
 | `look-institutions-city-a`, 390 | "Connection: Master of the Workhouse Laelia Capito" 21.05 to 42.09; the page 12,293 to 12,314 px |
 After: `organicSamples`, `organicOneForm`, `lookOrder`, `ledgerLinkForm`, `verbHintPlace` 54 of 54.
 THE COMMAND THAT PICKS IT, for the families: `git cherry-pick <this commit>` after `git cherry-pick 63eff76e5964cf3f2ba9306f39fab916adf1a962` (the colon); a family that mints its own pages mints them again instead of picking this one.
+
+## UNIT VIA, THE CHAIR'S CORRECTION OF 18:36 UTC (CONFIRMED, the commit is this section's own)
+THE CHAIR'S MESSAGE OF 18:36 UTC, held (and its message of 18:51 UTC, W3, held: built after this unit, before the one minting): the colon `63eff76e59` accepted; my four readings stand ("From", the register's labels,
+"DM", "Governed by" each take the colon); "VIA" TAKES IT TOO: the chair's exemption of 17:28 UTC withdrawn (in a chain's entry
+"Via" stands between "From" and "Outputs" as a field label and the three read alike; the live tab printed "Via:"); no word is
+exempt; built in a commit of its own, red first; then ONE minting over both, pushed alone (MY FIRST MINTING `26eae630f3` WAS
+ALREADY PUSHED when the message came, so the pages are minted again after this unit); then the pictures. The chair signs the
+moved pins and the guards' PENDING lines, with what this unit moves, on the minting's diff.
+BUILT: `Devices.jsx` drops `RUN_IN_LABELS`; `labelWords` gives every non-empty label one colon; its comment says no word is exempt.
+THE ARM (`organicOneForm`): "Via" is walked under rule (1); the kit holds no exemption list (`RUN_IN_LABELS` undefined); the twin's
+labels each take the colon, "Via:" with them. RED AT ITS BASE (`26eae630f3`): the walk 150 "Via" labels without their colon, the
+kit's list present, the twin's "Via" bare. GREEN: `organicOneForm` and `organicDevices` 29 of 29. PLANT CL4 (replacing the old
+CL4): the exemption put back in `labelWords` (a bare "Via"): red, the walk 150 faults and the twin's "Via" bare; taken out,
+`Devices.jsx` sha256 equal. Guards: `economicsLedgerProves` 21 of 21, `resourcesLedgerProves` 11 of 11. MOVED WITH IT: `economicsLedgerProves` PENDING, unit
+5's line for the service economy's "Via:" gone (the twin and the live tab now print the same), the colon line's count less the
+live tab's "Via:" as well.
 
 ## FOR THE OWNER
 Every capitals label that its value follows now ends in a colon: "Wants: ...", "Temperament: Patient", "Connection: ...",

@@ -208,14 +208,14 @@ export function Entry({ id, name, href, particulars: givenParts = null, word = n
  * printed words, so a copied card, a print and a reader of the screen all carry it. Written here and nowhere else: the
  * entry's lines, the field list and the situation register print their labels through it, and every other look site that
  * prints such a label calls it. A label alone on its line takes none (a group's label, a head, a margin key, the clerk's
- * word, a fold's label: those devices never call it). A word that reads as the first word of the words after it takes
- * none (RUN_IN_LABELS: the ledger's "Via"). A colon already ending the words is not doubled; an empty label stays empty.
+ * word, a fold's label: those devices never call it). NO WORD IS EXEMPT: the ledger's "Via" takes its colon as "From" and
+ * "Outputs" beside it do (the chair's correction of 18:36 UTC). A colon already ending the words is not doubled; an empty
+ * label stays empty.
  */
-export const RUN_IN_LABELS = Object.freeze(['Via']);
 export function labelWords(label) {
   if (typeof label !== 'string') return label;
   const words = label.replace(/\s*:\s*$/, '');
-  return words.trim() === '' || RUN_IN_LABELS.includes(words) ? words : `${words}:`;
+  return words.trim() === '' ? words : `${words}:`;
 }
 
 /** 9 · THE CLERK'S WORD. A status said once, as a rubric word beside the name. */
