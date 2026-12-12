@@ -4,6 +4,7 @@ through scripts/gate-tail.sh, restores the file and shows its sha256 equal. Run 
 import hashlib, subprocess, sys
 GOODS = 'src/data/supplyGoods.js'
 REC = 'src/data/supplyRecipes.js'
+ACC = 'src/domain/supply/supplyAccount.js'
 TESTS = ['tests/domain/supply/supplyAccount.test.js', 'tests/domain/supply/supplyLaws.test.js', 'tests/domain/supply/supplyTownInputs.test.js', 'tests/joins/supplyGoods.test.js', 'tests/joins/supplyRecipes.test.js']
 PLANTS = [
   ('G1 dairy finished again', GOODS, "  dairy: good('Dairy', 'raw', [", "  dairy: good('Dairy', 'finished', ["),
@@ -15,6 +16,17 @@ PLANTS = [
   ('G7 the marsh gives no feathers', REC, "'herbs', 'honey', 'feathers'], ['foraging_areas']),", "'herbs', 'honey'], ['foraging_areas']),"),
   ('G8 no house wins the gem deposits or the precious ground', REC, "'stone_quarry', 'gemstone_deposits', 'precious_metals'], deposit: true", "'stone_quarry'], deposit: true"),
   ('G9 a mine lists a deposit\'s good as made (the derivation broken)', REC, "'stone_quarry', 'gemstone_deposits', 'precious_metals'], deposit: true, needs: [], makes: []", "'stone_quarry', 'gemstone_deposits', 'precious_metals'], deposit: true, needs: [], makes: ['gems']"),
+  ('W1 incense not of the far road', GOODS, "  incense: good('Incense', 'finished', [], { farRoad: true }),", "  incense: good('Incense', 'finished', []),"),
+  ('W2 a far-road good made here (the weavers make dyes)', REC, "makes: ['cloth'], toOrder: ['canvas', 'linen'],", "makes: ['cloth', 'dyes'], toOrder: ['canvas', 'linen'],"),
+  ('W3 the stable master makes no draft horses', REC, "makes: ['trained_horses', 'hospitality', 'draft_horses'],", "makes: ['trained_horses', 'hospitality'],"),
+  ('W4 canvas a plain make of the weavers', REC, "makes: ['cloth'], toOrder: ['canvas', 'linen'],", "makes: ['cloth', 'canvas'], toOrder: ['linen'],"),
+  ('W5 the glassmakers make glass as their trade', REC, "makes: ['window_glass', 'glassware', 'mirrors'], toOrder: ['glass'],", "makes: ['window_glass', 'glassware', 'mirrors', 'glass'],"),
+  ('W6 a later member back (coin blanks)', REC, "const R_MINT = recipe({ needs: [['precious_metals']],", "const R_MINT = recipe({ needs: [['precious_metals', 'coin_blanks']],"),
+  ('W7 pig iron back', REC, "makes: ['bar_iron'],", "makes: ['bar_iron', 'pig_iron'],"),
+  ('W8 palm products back', REC, "  date_palms: ground(['dates'], []),", "  date_palms: ground(['dates', 'palm_products'], []),"),
+  ('W9 the druids use nothing of the grove', REC, "const R_DRUID_CIRCLE = recipe({ uses: [['ritual_components'], ['sacred_wood']], needs: [],", "const R_DRUID_CIRCLE = recipe({ needs: [],"),
+  ('W10 mead back in the townsfolk\'s drink', ACC, "goods: Object.freeze(['ale', 'beer', 'wine'])", "goods: Object.freeze(['ale', 'beer', 'mead', 'wine'])"),
+  ('W11 the woodcarver uses no sacred wood', REC, "const R_WOODCARVER = recipe({ uses: [['sacred_wood']], needs:", "const R_WOODCARVER = recipe({ needs:"),
 ]
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 files = sorted({p[1] for p in PLANTS}); orig = {f: open(f).read() for f in files}; h0 = {f: sha(f) for f in files}

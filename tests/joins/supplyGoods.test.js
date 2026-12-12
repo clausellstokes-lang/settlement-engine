@@ -243,7 +243,7 @@ describe('supplyGoods: the entry and its kind', () => {
   test('every entry has a lasting key, the closed fields and a kind', () => {
     for (const [key, g] of Object.entries(SUPPLY_GOODS)) {
       expect(key).toMatch(/^[a-z][a-z0-9_]*$/);
-      expect(Object.keys(g).filter((f) => !['class', 'reach'].includes(f)).sort(), key).toEqual(['kind', 'name', 'names']);
+      expect(Object.keys(g).filter((f) => !['class', 'reach', 'farRoad'].includes(f)).sort(), key).toEqual(['kind', 'name', 'names']);
       expect(SUPPLY_GOOD_KINDS, key).toContain(g.kind);
       expect(Object.isFrozen(g) && Object.isFrozen(g.names), key).toBe(true);
     }
@@ -264,6 +264,11 @@ describe('supplyGoods (i): the marks, as ruled (the chair\'s ruling of batch 1, 
       else expect('reach' in g, k).toBe(false);
     }
     expect(Object.keys(SUPPLY_GOODS).filter((k) => SUPPLY_GOODS[k].reach === 'road').sort()).toEqual(ROAD);
+  });
+  test('LIST W (the chair, 16:48 UTC): farRoad: true on exactly the six goods of the far road, each carried and no class, and never false', () => {
+    const FAR = ['dyes', 'enslaved_people', 'fine_cloth', 'incense', 'pack_animals', 'paper'];
+    expect(Object.keys(SUPPLY_GOODS).filter((k) => 'farRoad' in SUPPLY_GOODS[k]).sort()).toEqual(FAR);
+    for (const k of FAR) { expect(SUPPLY_GOODS[k].farRoad, k).toBe(true); expect(CARRIED_KINDS, k).toContain(SUPPLY_GOODS[k].kind); expect(SUPPLY_GOODS[k].class, k).toBeUndefined(); }
   });
 });
 

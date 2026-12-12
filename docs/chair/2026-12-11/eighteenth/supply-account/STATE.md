@@ -164,6 +164,36 @@ now); law 8 459 to 324; law 10 7,476 to 7,283. Towns selling: beeswax 118 to 5 (
 precious metals 71 to 0; precious ore 78 to 16; gems 80 to 14; reagents 135 to 101 (the alchemists'); rare texts 12 to 38;
 feathers 51 to 97 (the marsh). Medians sold 4, 5, 6, 6, 9, 6 to 4, 4, 5, 5, 8, 6; brought in unmoved.
 
+PUSHED `19c9371e5e4b31c13b03a41ab8e6f76c305cf4c4` (16:53 UTC; hook exit 0: ratchet 167, strict 1113, lint 0 errors).
+
+## LIST W, BUILT (one tables commit, the commit after this line; animal feed held out)
+
+TABLES: `farRoad: true` on the six goods of the far road (pack animals, dyes, paper, enslaved people, fine cloth, incense),
+a closed mark in the goods' table; the stable master makes draft horses (and its own need of them goes: the law "no house
+needs what it makes"; it trains them from livestock); the weavers make canvas and linen TO ORDER, the glassmakers and the
+glassblower glass TO ORDER; the later members struck (the fletchers' staves and shafts, the mint's coin blanks, the cut gems
+of the jeweller, the luxury quarter and the great craft guilds, the sage's paper materials, the printing house's rags);
+pig iron and palm products struck; the druid circle and the elder grove council use ritual components and sacred wood, the
+woodcarver sacred wood. ACCOUNT: the townsfolk's alsoEat row loses dried fruit, eggs, fruit and preserved meat, their drink
+row mead (the held foods keep preserved meat, by their join). Join arms read the law of W (every carried good taken is made,
+given or of the far road; every raw or worked good made or given is taken) and the far road (never made here).
+
+NAMED FOR THE CHAIR, NOT RULED: REFINED PRECIOUS METALS ARE MADE NOWHERE SINCE LIST G (the precious ground gives ore; the
+smelter does not refine it, not ordered), and eight houses take them. The arm of W holds it apart beside animal feed, each
+with its sentence, until the chair rules (the mint's own sentence, "while metal comes in", reads as the far road).
+
+| Step | Result |
+|---|---|
+| Red at the base | 5 of 743 (the far-road mark, the three arms of W, the smelter's pin moved) |
+| Green | the five supply test files 743 of 743 (the K2 pin of the houses that make to order widened to the five, ruled) |
+| Plants | `gw-plants.py` W1 to W11 and G1 to G9 each red (W2 re-anchored once on the weavers); `a1-plants.py` P1 to P79 red but P6 and P20 (retired at X), P18 re-anchored on the drink row without mead; sha256 EQUAL after (goods `7a20f2e9...`, recipes `df042d5d...`, account `4ac0e0b4...`) |
+
+THE RUN AGAIN (`data/W-run.md`, old `19c9371e5e`): 274 towns' lists move. Law 1 5,872 to 5,778 and law 10 7,283 to 6,958
+(glass brought in 117 to 59 towns, canvas 39 to 6, pack animals 27 to 24: made to order at home now, or the far road
+unchanged); law 2 1,411 to 1,180; law 8 324 to 328 (livestock to draft horses at the stable master, 4). Pig iron sold
+from 232 towns to 0, palm products from 14 to 0; draft horses sold from 15 villages (the stable master's, untaken).
+Houses by state unmoved; medians sold 4, 4, 5, 5, 8, 6 to 4, 4, 5, 5, 7, 5.
+
 # SUPPLY 4: STATE (the one supply builder of the eighteenth chair; this section first)
 
 Seated by pointer on `lane/supply-account-2026-12-12`, its one writer from now; the lane by name at the expected tip
