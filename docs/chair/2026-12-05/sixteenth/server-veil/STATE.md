@@ -1950,3 +1950,62 @@ e9e605897ca956ee02e40e2331187f1d4057923f9cb13c9bbdf330b292511504, the twin
 49ffc521bf0988fdb47b13d4835704c176a2cf63d6addb7fdf7c894879451ac0, each equal before and after.
 GREEN BY NAME at 485e29658 (one run, written 13:10 UTC): 25 files, 399 of 399 (the lane's arm files with the new arm,
 `gallerySeedLeak`, `logMask`, `printedFiguresOnPlayersPage` whole). eslint on the changed files exit 0.
+
+## R4 (g) (the chair's question, by execution at 38d5380df in a worktree; written 2026-12-12 13:14 UTC)
+| label | word |
+| --- | --- |
+| R4 (g) | a further breach, by execution |
+
+## THE COST ARM AT THE TIP (903fa711f; written 2026-12-12 13:20 UTC)
+`tests/security/servedReadCost.pglite.test.js` green, 4 of 4, the file not edited, its pins unmoved. Its figures (read by a
+scratch copy, git-excluded, deleted): the gallery read of a record that hides nothing calls the mask 0 times and reads its
+names once (pin: 0, at most 1), as anon and signed in; of a record that hides a power, the names twice (pin: at most 3), the
+mask's calls the same before and after four more hiding records are published.
+
+## FOR THE OWNER'S SIGNING: THIS SEAT'S ROWS (written 2026-12-12 13:24 UTC; md5 of each body, old at 38d5380df beside new at 903fa711f, both chains alike; `node measure/catalog.mjs <out> hosted|nodefaults` in each tree; 13 failures on each chain, the same old and new)
+  _gallery_unseen_veil_addresses(jsonb,jsonb,jsonb)   27f82b3a46cc222a36786b0b129d4478  ->  560f0751db597a39b3c9719d03e811a1   (R1)
+  _gallery_unseen_powers(jsonb,jsonb)                 bdf7dd79fa302f916171478c4f7f89ff  ->  a0f23ce3839c692d39e54240f0087cc4   (R2)
+  import_gallery_dossier(text)                        f25080077f0f083587528e6dd13557cb  ->  391899471390ab7d96560ffb7db98a2c   (R3)
+  Grants and rights unchanged: the two helpers executable by their owner alone (with the hosted defaults service_role too);
+  `import_gallery_dossier` a definer's function executable by signed-in users (with the hosted defaults, every role, as at
+  the base). No new helper; the grants' register (`tests/security/functionGrantClasses.js`) unchanged. Every other body and
+  grant: equal. These rows are not the table's last: R13 and R4 change more, and the table is closed after them.
+
+## FOR THE READER SEAT (this seat's rows; the tables above continue)
+| row | commit(s) | guarantee | arms (file) | plants |
+| R1 | d3c58f216 | a key is an address by the one rule: no served key spells a hidden name; a key drawn under another takes it; a key of a person no road serves leaves | `tests/security/servedVeilWhole.pglite.test.jsx` R1 (three cases) | the server's key clause; the client's key clause |
+| R2 FROZEN | ab509f5cc, 485e29658 | a share's frozen copy is served as a copy taken after the hide, earlier names included; a town with no earlier name reads as before | the same file, R2; FORMER's (iii) and twin; the held copies' twin | the server's carry; the client's carry |
+| R3 NARRATED | ab509f5cc | a narrated copy is served as the town is on every road, the import included | the same file, R3 | the import's base read raw |
+| R12 (a) | efe2a4473 | the one-writer guard: a served copy's mark is no second writer | `tests/security/printedFiguresOnPlayersPage.test.js` | the row out |
+EVERY ARM FILE OF THE LANE, BY NAME: SERVER-VEIL 17's list, `servedFormerNames`, `servedUnmarkedShare`, and
+`tests/security/servedVeilWhole.pglite.test.jsx`. TESTS WHOSE TEXT THIS SEAT EDITED: `printedFiguresOnPlayersPage.test.js`
+(R12 (a) above, word for word); one new file. No test title changed; no golden re-recorded; `supabase/applied-head.json` and
+`supabase/functions` untouched; no bundle.
+
+## FOR THE JOINER
+No file outside the lane's usual set but `tests/security/printedFiguresOnPlayersPage.test.js` (one row and its comment). Where
+`unseenPowers`' marking line changes, that row must change with it, or the guard reds at the join.
+
+## SERVER-VEIL 19 CLOSES: BUILT (R1, R2 FROZEN, R3 NARRATED with FORMER (i), and R12 (a) cured; written 2026-12-12 13:24 UTC)
+| label | word |
+| --- | --- |
+| R1 (a), (b) | CURED (d3c58f216) |
+| R2 FROZEN, with FORMER (i) | CURED (ab509f5cc; narrowed at 485e29658: a town with no earlier name reads as before) |
+| R3 NARRATED, with FORMER (i) | CURED (ab509f5cc) |
+| R12 (a) | CURED (efe2a4473) |
+| R13 | ruled by the chair; NOT BUILT (the next builder's) |
+| R4 STALE's limit, with R4 (g) | ruled by the chair; NOT BUILT (the next builder's) |
+NO HASH RUN in this seat, by the chair's ruling: it is run once, by the lane's last builder, from 38d5380df to the last commit
+that changes a function. A run started at 13:17 UTC was stopped at 0 of 116 jobs.
+RESUME PLAN, by label, for a successor alone (`npm ci`; fetch this branch and fast-forward; `git fetch --unshallow`; the arms by
+name as "HOW THE SERVED HARNESS IS RUN" says; the particulars from the chair by message, FOR THE NEXT BUILDER of 13:16 UTC and
+the chair's rulings of 12:36 and 13:18 UTC):
+1. R13: the chair's ruled form and conditions; its arms in `servedVeilWhole`, red first; server and twin together.
+2. R4 STALE's limit and R4 (g): the chair's ruled form and conditions (amended at 13:18 UTC); the twin's arm of the page's hash
+   first; its arms in `servedVeilWhole`, red first.
+3. THE HASH RUN, once, from 38d5380df to the last commit that changes a function (STATE's commands, "UNIT 4" of SERVER-VEIL
+   18); every difference named by the cure that made it.
+4. THE COST ARM again at that commit, its figures beside its pins.
+5. THE OWNER'S TABLE's last rows: R13's and R4's bodies and helpers beside this seat's rows above, then the table closed.
+A SUCCESSOR NEED NOT READ AGAIN: the reproductions (every find reproduced, above); the base reds (named in SERVER-VEIL 18's
+close; the corpus ratchet named, not run, by the chair's ruling); the R1, R2, R3 and R12 (a) cures and plants (above).
