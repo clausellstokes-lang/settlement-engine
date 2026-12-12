@@ -1485,7 +1485,7 @@ landing, in ONE rung for the lane's cause, minted by the landing's builder on th
 | --- | --- | --- | --- | --- |
 | `covert on factions` | `src/domain/display/unseenCaptureIds.js` | 1 | 384ec364e (SERVER-VEIL 15) | the twin's read of a mark the served copy's own rule drops wherever it stands (it mirrors the server's reading of the kept entities); no writer of the product puts it on this shape |
 | `covert on powerStructure` | `src/domain/display/unseenCaptureIds.js` | 1 | 384ec364e (SERVER-VEIL 15) | the same read, one level up |
-| `formerNames on factions` (TO COME, unit 3) | `src/domain/display/unseenCaptureIds.js` | 1 when built | unit 3's cure (a successor) | an EXPLAINED WRITER: the maker's rename writes it and the generated corpus runs no rename; admitted tagged in the same rung |
+| `formerNames on factions` (NOT COME: the cure landed in the two files below; the chair's message of 04:54 UTC on 2026-12-12, point 4: no row is minted for this file) | `src/domain/display/unseenCaptureIds.js` | 0 | unit 3's cure (a successor) | an EXPLAINED WRITER: the maker's rename writes it and the generated corpus runs no rename; admitted tagged in the same rung |
 | `formerNames on factions` (BUILT, SERVER-VEIL 18; it lands in these two files, not the twin's) | `src/domain/display/publicSafe.js` | 1 | the FORMER cure (SERVER-VEIL 18) | an EXPLAINED WRITER, as above |
 | `formerNames on factions` (BUILT, SERVER-VEIL 18) | `src/domain/factionRename.js` | 2 | the FORMER cure (SERVER-VEIL 18) | an EXPLAINED WRITER: the writer's own read of the list it extends |
 THE TOOL'S OWN REPORT LINES (at 8d174b51b and at 2685ac3f0 alike, executed; the tool prints a long dash where " - " stands):
