@@ -45,7 +45,7 @@ import * as RECIPES_MODULE from '../../data/supplyRecipes.js';
  * }} SupplyTownInput
  * @typedef {{
  *   needs: ReadonlyArray<ReadonlyArray<string>>, makes: ReadonlyArray<string>, doesWorkOf: ReadonlyArray<string>,
- *   uses?: ReadonlyArray<ReadonlyArray<string>>, wins?: ReadonlyArray<string>, tradeHouse?: boolean, deposit?: boolean,
+ *   uses?: ReadonlyArray<ReadonlyArray<string>>, wins?: ReadonlyArray<string>, tradeHouse?: boolean, deposit?: boolean, ownUse?: boolean,
  * }} RecipeLike
  * @typedef {{ kind: string, class?: boolean, reach?: 'here' | 'road' }} GoodLike
  * @typedef {{ gives: ReadonlyArray<string>, standsInFor: ReadonlyArray<string> }} GroundLike
@@ -167,7 +167,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   /** @type {Map<string, 'work' | 'stopped'>} */
   const at = new Map();
   for (const h of input.houses) at.set(h.id, at.get(h.id) === 'stopped' ? 'stopped' : h.at);
-  /** @type {Map<string, { needs: string[][], uses: string[][], makes: string[], doesWorkOf: string[], wins: string[], tradeHouse: boolean, deposit: boolean }>} */
+  /** @type {Map<string, { needs: string[][], uses: string[][], makes: string[], doesWorkOf: string[], wins: string[], tradeHouse: boolean, deposit: boolean, ownUse: boolean }>} */
   const recipeOf = new Map();
   for (const id of houseIds) {
     if (!own(recipes, id)) continue;
@@ -186,7 +186,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     }
     for (const g of r.makes) if (isClass(g)) refused.push({ house: id, field: 'makes', good: g });
     recipeOf.set(id, {
-      needs, uses, makes: r.makes.filter((g) => !isClass(g)), doesWorkOf: [...r.doesWorkOf], wins: [...(r.wins || [])], tradeHouse: r.tradeHouse === true, deposit: r.deposit === true,
+      needs, uses, makes: r.makes.filter((g) => !isClass(g)), doesWorkOf: [...r.doesWorkOf], wins: [...(r.wins || [])], tradeHouse: r.tradeHouse === true, deposit: r.deposit === true, ownUse: r.ownUse === true,
     });
   }
   const noRecipe = houseIds.filter((id) => !recipeOf.has(id));
@@ -470,12 +470,15 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     const ends = [];
     /** @type {'noTaker' | 'usedAsIs' | 'foodOver' | null} */
     let soldBecause = null;
-    /** @type {'worked' | 'food' | 'unnamedLand' | null} */
+    /** @type {'worked' | 'food' | 'unnamedLand' | 'ownUse' | null} */
     let heldBecause = null;
     const madeHere = makers.length > 0;
     // K2 (c): a good won from land the record does not name, made by no other source here, is never sold.
     const unnamedOnly = madeHere && makers.every((m) => m.kind === 'house' && onUnnamedLand(m.key) && unnamedGoodsOf(m.key).includes(g)
       && !/** @type {any} */ (recipeOf.get(m.key)).makes.includes(g));
+    // K3 (the chair's ruling of 09:03 UTC): what a house marked `ownUse` makes is never sold, unless a house without the
+    // mark, or a ground, makes it here too.
+    const ownUseOnly = madeHere && makers.every((m) => m.kind === 'house' && /** @type {any} */ (recipeOf.get(m.key))?.ownUse === true);
     if (kind === 'condition') ends.push(madeHere || takers.length > 0 ? 'had' : 'notHad');
     else if (kind === 'service') {
       if (madeHere) ends.push('given');
@@ -485,6 +488,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
       if (madeHere) {
         if (takers.length > 0) ends.push('used');
         if (unnamedOnly) heldBecause = 'unnamedLand';
+        else if (ownUseOnly) heldBecause = 'ownUse';
         else if (roadOpen && input.food === 'over' && FOOD_CROP.includes(g)) {
           ends.push('sold');
           soldBecause = 'foodOver';

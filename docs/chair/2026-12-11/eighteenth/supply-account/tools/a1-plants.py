@@ -34,6 +34,8 @@ PLANTS = [
   ('P28 the unnamed land wins every good of its ground', "    return row ? row.gives.filter((g) => !isClass(g) && takenHere.has(g)) : [];", "    return row ? row.gives.filter((g) => !isClass(g)) : [];"),
   ('P29 a good of the unnamed land sold', "        if (unnamedOnly) heldBecause = 'unnamedLand';\n        else if", "        if"),
   ('P30 a deposit worked unnamed', "    if (!r || r.wins.length === 0 || r.deposit) return false;", "    if (!r || r.wins.length === 0) return false;"),
+  ('P31 the own-use mark not read (K3 undone)', "        else if (ownUseOnly) heldBecause = 'ownUse';", ""),
+  ('P32 the own-use mark holds a good another house makes', "    const ownUseOnly = madeHere && makers.every(", "    const ownUseOnly = madeHere && makers.some("),
 ]
 # P17 (a label added to a predicate of src/domain/foodSurplus.js) touches another file: run by hand, in STATE.
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()

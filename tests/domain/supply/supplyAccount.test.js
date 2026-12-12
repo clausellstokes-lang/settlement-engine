@@ -472,6 +472,15 @@ describe('the arms of law', () => {
     const mine = supplyAccount(town(['mine']), t);
     expect(causesOf(mine, 'mine')).toEqual(['noGround:iron_deposits']);
   });
+  it('K3, A HOUSE FOR ITS OWN USE SELLS NOTHING: the external mill\'s flour is taken here and never sold; beside a mill of the town it is', () => {
+    const ext = R([['grain']], ['flour'], { doesWorkOf: ['mill'], ownUse: true });
+    const t = tables({ access_to_external_mill: ext, mill: R([['grain']], ['flour']) }, GRAIN);
+    const a = supplyAccount(town(['access_to_external_mill'], { grain_fields: 'sound' }, { tier: 'thorp' }), t);
+    expect(a.goods.flour).toMatchObject({ ends: ['used'], heldBecause: 'ownUse', takers: ['households'] });
+    expect(a.exports.map((e) => e.good)).not.toContain('flour');
+    const both = supplyAccount(town(['access_to_external_mill', 'mill'], { grain_fields: 'sound' }, { tier: 'thorp' }), t);
+    expect(both.goods.flour).toMatchObject({ ends: ['sold', 'used'], heldBecause: null, soldBecause: 'usedAsIs' });
+  });
   it('THE TABLES AS THE DATA MODULES HOLD THEM TODAY are what the account reads by default', () => {
     expect(SUPPLY_TABLES.goods).toBe(SUPPLY_GOODS);
     expect(SUPPLY_TABLES.households).toBe(HOUSEHOLD_NEEDS);

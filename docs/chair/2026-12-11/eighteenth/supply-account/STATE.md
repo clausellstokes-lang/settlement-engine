@@ -474,6 +474,13 @@ fixed point does not change. The grounds' use (law 5) counts the grounds the rec
 53 (the third arm, as now, green at the base by design); green 78 of 78; plants P27 to P30 red; P1 to P26 again, each red
 (P21's anchor moved, run again, red); sha256 EQUAL after.
 
+## K3: A HOUSE FOR ITS OWN USE SELLS NOTHING (BUILT, the commit after this line)
+
+A recipe with `ownUse: true` (SUPPLY 2 marks `access_to_external_mill`): what it makes is taken here by whoever takes it and
+never sold (`heldBecause: 'ownUse'`); a good also made here by a house without the mark, or a ground, follows the end of a
+made good as now. Red at the base 1 of 54; green 68 of 68 (account and laws); plants P31, P32 red; P1 to P30 again, each
+red; sha256 EQUAL after.
+
 ## RESUME PLAN (a successor starts here alone)
 
 READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), the record's
