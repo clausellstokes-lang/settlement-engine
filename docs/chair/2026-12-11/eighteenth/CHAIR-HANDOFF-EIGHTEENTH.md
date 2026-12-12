@@ -8377,3 +8377,126 @@ The pick-up file beside this one is kept current; this file is the record of rul
     place Create's builder frees. Then LOOK LEDGER 8; SERVER-VEIL CHECK 3 after the veil's last builder; the houses'
     next seat; the engine step's builder; T-68's table.
   - 6. THE COUNT IS FOUR: SUPPLY 4, SERVER-VEIL 19, SITE-PAGE CREATE T, ENGINE STEP MEASURE 1.
+- **E-115 THE ENGINE STEP RULED ON ITS MEASURE: ONE FUNCTION WRITES THE TWO TRADE LISTS FROM THE ACCOUNT, AND THE
+  MAKER'S OWN HAND KEEPS ITS FINAL SAY; LOOK PEOPLE 3 SEATED; CREATE'S ECHO READ BY THE LINE'S OTHER LIMB (written
+  13:39 UTC on 2026-12-12).**
+  - 1. PUSH 111 LANDED at 13:29:36 UTC: the record's remote equal to its head at
+    `09cd8f0ca650122e0608dd396f321ac754c093db` (E-114). The hook exited 0.
+  - 2. ENGINE STEP MEASURE 1 CLOSED: `ENGINE STEP MEASURE 1 READ 4db384db8cfd2497dc840b80cbf73c5e1783a42b` (queued
+    13:24:02 UTC), its lane by name at that commit, the seat read idle. It closed at its line.
+    - (a) WRITTEN, each row by a tool of its own under `docs/chair/2026-12-11/eighteenth/engine-step/` on
+      `lane/engine-step-measure-2026-12-12`, the counts at the account's tip `08dfa07c49` unless it says otherwise.
+      M1: three steps move the two lists (the economy in 684 towns of the 720, the reconcile step in 447, the
+      narratives in 377); eighteen writers in the birth's order, each with its rule. M2: 363 readers; 43 break if a
+      list holds goods' names, 34 may. M3: 155 holders move with the content, 145 only with the words; a stored town
+      keeps its lists, since nothing is derived again on load. M4: 352 distinct labels on the two lists. M5: every
+      class of breach has a writer; law 1's 202 are the account's own defect (unit C). M6: nothing of the export list
+      is drawn by chance today; one dead draw is load-bearing for the stream. M7: 125 deposit houses with no ground in
+      110 towns, 94 drawn by the houses' step and 31 on the roster with no catalogue id, their writer not seen. M8:
+      the seam, proposed. M9: what else the step reaches.
+    - (b) NOT WRITTEN: M10, the owner's table (point 3 (m)). NOT READ WHOLE BY THE SEAT, by its own word: the supply
+      reader's report and the flows measure's report (heads and tables only); the tables of M2 and M3 were gathered by
+      helpers under its brief, both tools run again by the seat, not every row read.
+    - (c) ONE LINE BY MESSAGE ALONE, on what a players' page prints of a town's trade: it goes into the security
+      reader's brief and into no file.
+    - (d) THE CHAIR READ `MEASURE.md` whole, the table of the words, and the engine's reconcile step whole
+      (`src/generators/steps/economyReconcilePass.js` at the account's tip). WHAT THE MEASURE DID NOT WEIGH, found
+      there: THE MAKER'S OWN CONTENT. A maker's authored trade goods (added or struck), the endpoints of a reviewed
+      custom chain, custom houses, grounds and services reach the two lists by roads of their own, and the last of
+      them is written to have the final say. The corpus holds none of it.
+  - 3. THE ENGINE STEP, RULED. Where this point and the measure differ, this point binds.
+    - (a) THE SEAM: ONE FUNCTION WRITES THE TWO LISTS FROM THE ACCOUNT, asked where the houses, the grounds, the road
+      and the food record are final: in the reconcile step, as the measure proposes, AND BEFORE THE MAKER'S OWN
+      AUTHORED GOODS TAKE THEIR FINAL SAY. THE MAKER'S HAND IS NOT THE ENGINE'S TO REWRITE: every road of point 2 (d)
+      stands as it is, its tests green and unedited at every unit, and the laws do not judge a name a maker wrote.
+      What the economy's own step derives from the lists (the income lines, the rows the page bears out) is made after
+      the function or made again. The exact line is measured first (unit 1).
+    - (b) WHAT IS RETIRED: the list writers the measure names (the lists' half of the chains' two derivations; the
+      shortage labels; the finished-goods step's labels and its bonus: that step writes nothing to a list, its demand
+      is the account's wants (list K), and its water route and its bonus stay not carried, as ruled (E-107 point 2
+      (e), E-111 point 2 (b)); the demand pass's labels; the birth's imports; the override; the canonicalising of
+      labels). WHAT IS KEPT: EVERY DRAW AS IT IS, the dead one among them, so that no stream moves.
+    - (c) THE FORM OF A LIST, the measure's proposal AMENDED: EACH ENTRY IS ONE GOOD OR ONE SERVICE OF THE GOODS'
+      TABLE, BY ITS ONE NAME. Never a condition, never a label that names several goods, never a class name. A SERVICE
+      STAYS: the measure proposed that no service stand on a list, which law 11 as narrowed on the owner's own words
+      refuses (E-98 point 5 (c)). The two lists stay lists of names, the stored shape; a town stored before the step
+      keeps its old labels, and every cured reader reads both. What rides today in a trailing bracket becomes a field
+      beside the list and is never text: each mark's fate is proposed with its readers at its unit.
+    - (d) WHAT IS BROUGHT IN IS WRITTEN WHOLE, with no cut: every good the account brings in. The cut at ten alone
+      made 4,117 breaches.
+    - (e) WHAT IS SOLD (E-105 point 4 (c), built): MUST whole; the services a house at work gives outsiders, by
+      today's own writer of them, where law 11 allows; MAY BY THE DRAW, under the bars of E-105 point 4 (c) (iv). THE
+      NUMBER: the list is filled to today's median length for the tier (3, 4, 5, 10, 16, 18) and is never cut below
+      MUST and the services. THE DRAW IS A RANK BY THE TOWN'S SEED AND THE GOOD, keyed, consuming nothing of any
+      stream: a good's leaving the pool moves no other good's place. A patron's good is taken first where the town
+      makes it, and is added nowhere else (law 4). The figure is the chair's to move at unit 4's table of lengths by
+      tier, old beside new.
+    - (f) THE ORDER OF A STORED LIST, which the prose reads for a town's leading good, is proposed by measure at units
+      3 and 4: among rules that read the account alone, the one that keeps today's leader in the most towns. The
+      page's own order is the owner's (by group, then A to Z) and is not this.
+    - (g) THE WITHHOLDING EXTENDED TO THE DEPOSITS: a house that wins a deposit is withheld where the record names
+      none of its grounds and no stand-in, on every terrain, at the call sites the law already has, its draw consumed.
+      The 31 with no catalogue id are traced to their writer first. THE TABLES ARE READ THROUGH `src/domain/supply/`
+      ALONE: the guard on their importers stands, and the domain answers the one question the draw asks. THE ENGINE'S
+      LANE EDITS NO FILE OF THE SUPPLY LANE'S (the account, the adapter, the laws, the two tables, their tests); it
+      adds files of its own; a need in those files is one line to the chair.
+    - (h) A LINE'S STATE FROM THE ACCOUNT, the principle: impaired where a house of the line is short or stopped;
+      trade dependent where each is sound and a need of one is met by the road; running where each is sound and every
+      need is met at home; unexploited where the ground lies unworked. The table old beside new is ruled at its unit.
+    - (i) THE REASONS OF TRADE from the account: a house hangs on trade exactly where its need is met by the road.
+    - (j) THE CULTURE PACKS' OWN NAMES FOR GOODS (law 12's largest writer, 418 breaches): A PACK'S DEMAND IS A WANT OF
+      THE TOWNSFOLK FOR GOODS OF THE TABLE, active where today's rule makes it active; a name that is no carried good
+      goes. LIST P, proposed by the supply lane's builder and ruled row by row; the demand pass's own labels go with
+      the unit of what is brought in.
+    - (k) AFTER BIRTH: wherever a record's houses, grounds or road change (an applied edit, the living world), the
+      same function writes the lists again. The living world's own patching of labels is retired in a unit of its own,
+      measured first, after the birth's units.
+    - (l) THE HOLDERS. Every content holder a unit moves is NAMED RED in the lane's STATE at that unit, with A PROOF
+      BY FIELD from a tool of the lane: which fields of a birth moved, in how many of the 720, none outside the unit's
+      declared set. NO GOLDEN, PIN, CENSUS OR REGISTER IS TAKEN AGAIN IN THE STEP'S SEATS: they are refreshed once, at
+      the release's last close, on the owner's checklist, as the record holds.
+    - (m) THE OWNER'S TABLE IS TAKEN WITH THE UNITS: each unit's proof shows his city, a thorp, a village and a town,
+      chosen by a rule stated first, today's beside the written (E-105 point 4 (g)).
+    - (n) THE UNITS, in order, each pushed alone: 1, the measures owed (the maker's roads by name and by test; the 31;
+      the seam's exact line) and the adapter asked of a town in the making, nothing written; 2, the deposits; 3, what
+      is brought in; 4, what is sold, after unit X; 5, the lines' states; 6, the reasons of trade; 7, after birth; 8,
+      THE BAR: zero breaches outside a lawful class over the 720, by the account's lane's own tool.
+  - 4. THE ENGINE STEP'S LANE AND ITS FIRST SEAT. `lane/engine-step-2026-12-12`, created by its builder at the
+    measure's tip (the measure's tools ride with it), the account's lane merged into it at each unit's start, one way
+    only. `prompts/START-ENGINE-STEP-1.txt`, pushed with this entry: ENGINE STEP 1 (builder, by pointer): units 1 and
+    2, then unit 3's proposal in one message, nothing of it built before the chair rules. It takes the place Create's
+    builder frees.
+  - 5. LOOK PEOPLE 3 SEATED at 13:30 UTC, `session_01FE9mEv1cHxxDe6CAmtvmS1`, in the place the measure freed: the
+    people's lane by name at `e7886f79bc01f505d85fad31358698afa53324f8` at 13:29 UTC, LOOK PEOPLE 2 read idle with
+    nothing unpushed. Its seating message carries one finding by message alone and what it means for its pages. It
+    ends its turn after its first message, after unit 0's push and after unit 4's push.
+  - 6. SUPPLY 4: UNIT S2 at `4928a332314552f00188d2e54dff936df644130b` (queued 13:21:10 UTC), ITS DIFF READ WHOLE AND
+    ACCEPTED: a house none of whose own grounds is named, beside a named stand-in that is spent, carries the spent
+    ground's cause on the stand-in; the sold list names as a good's makers only the houses whose trade it is, and the
+    good's own makers keep the smith; the join test's case (vi) takes the deposit rule in its model and is re-titled.
+    ITS PROOF (its word): red 1 of 63 and 1 of 378; the five supply files 721 of 721; plants P57 to P60 red, each hash
+    equal after; ratchet 167, strict 1113, lint 0. THE RUN MOVES NOTHING, since the laws do not yet read such a need's
+    cause (unit C); the nine houses each short, the cause on the spent stand-in. ITS COUNT BY THE HARNESS at its
+    turn's end, 13:21 UTC: 395,291, where it estimated 335,000. TOLD at 13:27 UTC: unit C, then H, its turn ended with
+    each push; X's one message only under 450,000 by the harness's count.
+  - 7. SITE-PAGE CREATE T STOPPED AT THE ECHO (queued 13:25:43 UTC), rightly: on its machine every tree reads a median
+    over 100 ms, the tree where the echo first passed among them (`f9894f8f90`: 104.3, 114.7, 32.2, 37.6 and 69.1 ms
+    on the five cases; the tip: 105.2, 131.2, 38.4, 38.5 and 126.8). Its machine reads the trees that passed 1.5 to
+    1.7 times slower than its predecessor's machine did.
+    - (a) RULED at 13:29 UTC: THE LINE HAS TWO LIMBS (E-1 point 5: a median over twice the base's, or over 100 ms),
+      AND ON A MACHINE THAT READS THE BASE ITSELF OVER 100 MS THE OTHER LIMB IS READ: no median over twice the base's,
+      the trees in one run on one machine. The tip against `f9894f8f90`, case by case: 1.01, 1.14, 1.19, 1.02 and 1.84
+      times. NO STOP OF THE LANE.
+    - (b) THE FIFTH CASE IS NAMED, NOT CLOSED (every group of the three folds opened by hand, then a key): its median
+      climbs with each tree (69.1, 79.2, 106.6, 126.8). One measure more before the seat's close, if it fits under its
+      line: that case alone, the tip and its predecessor's tip alternated, thirty runs each; if the tip stands 10 ms
+      or more over, once more with cure (e)'s read taken out in a scratch build. NO CURE IN ITS SEAT; the figures go
+      to the list's next reader. Then `SITE-PAGE CREATE T BUILT <sha>`.
+  - 8. SERVER-VEIL 19 had started the hash run at 13:17 UTC, before the ruling of E-114 point 3 (b) reached it, and
+    stopped its own job on the ruling. The lane by name at 13:29 UTC: `8a233b89103996ab02719b7f2c7824495144c8a3`, not
+    yet read by the chair. Its close is awaited.
+  - 9. THE QUEUE, AMENDED AGAIN: the veil's place to SERVER-VEIL 20 the minute its predecessor is read idle with
+    nothing unpushed; Create's place to ENGINE STEP 1 (the engine step is what the owner's newest words ask, and its
+    road is long); then LOOK LEDGER 8; SERVER-VEIL CHECK 3 after the veil's last builder; a successor of SUPPLY 4 for
+    unit X if the count says so; the houses' next seat; T-68's table. THE COUNT IS FOUR: SUPPLY 4, SERVER-VEIL 19,
+    SITE-PAGE CREATE T, LOOK PEOPLE 3.

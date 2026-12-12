@@ -1,0 +1,98 @@
+ENGINE STEP 1: the start file (a builder seat of the eighteenth chair, seated BY POINTER: the engine step's first
+sitting, on a lane of its own: the measures the ruling still owes, the adapter asked of a town in the making with
+nothing written, then the withholding extended to the deposits, pushed alone; then the proposal for what is brought
+in, in one message; written 13:39 UTC on 2026-12-12)
+
+You are ENGINE STEP 1, a builder seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
+
+YOUR BRANCH IS NEW AND YOU CREATE IT: `lane/engine-step-2026-12-12`. Your checkout stands on
+`lane/engine-step-measure-2026-12-12`, the closed measure's lane (its tip is in your seating message: read it by name;
+anything else is a STOP). FIRST ACT: create your branch at that tip, then merge the supply account's lane
+(`lane/supply-account-2026-12-12`) at its tip by name with an ordinary merge commit, and say in your first message
+which tip you merged. The measure changed nothing outside its own folder, so the merge has no conflict: a conflict is
+a STOP. BEFORE EACH LATER UNIT you merge the account's lane again at its tip by name. ONE WAY ONLY: the account's lane
+never takes yours. You are your lane's one writer. Never a rebase, never a forced push, never the measure's lane or
+the account's lane pushed by you.
+
+WHAT THE ENGINE STEP IS. The supply program built one pure account of a town's supply (`src/domain/supply/`: two
+closed tables, an adapter, the account, twelve laws) that the page and the laws read. The engine still writes a town's
+two trade lists by eighteen writers of its own, and the laws count what that costs: thousands of breaches over the 720
+towns of the corpus, by class. The owner's words ask that the classes be cured in the engine, not case by case; the
+bar is zero breaches outside a lawful class. THE STEP MAKES THE ENGINE WRITE THE TWO LISTS FROM THE ACCOUNT, in units
+small enough to prove alone.
+
+READ, WHOLE, IN THIS ORDER: COMMON; on your own lane `docs/chair/2026-12-11/eighteenth/engine-step/MEASURE.md` (the
+measure: rows M1 to M9, its tables under `data/`, its tools under `tools/`, its resume plan); on the chair's record
+E-115 (THE RULINGS: it amends the measure's proposals, and where the two differ E-115 binds), E-105 point 4 (what is
+sold: MUST and MAY), E-98 point 5 (c) (law 11 as narrowed), E-113 point 2 (d) (unit C), E-112 point 4, and every entry
+newer than this file that names your seat or the engine step; the account's lane's own STATE
+(`docs/chair/2026-12-11/eighteenth/supply-account/STATE.md`) for the base's reds by name, the laws' run tool and the
+plants' form.
+
+STEP 1, THE BASE, your first message: the two tips read by name and the merge's sha; the five supply test files by
+name; the reds at your base by name, against the account's lane's named set (a red that set does not name is named to
+the chair, not cured); one line that you hold your seating message.
+
+UNIT 1: THE MEASURES OWED, AND THE ADAPTER ASKED OF A TOWN IN THE MAKING. NOTHING A TOWN PRINTS OR STORES MOVES IN
+THIS UNIT.
+(a) THE MAKER'S OWN CONTENT, which the measure did not weigh (E-115 point 2 (d)): the roads by which a maker's
+   authored trade goods (added or struck), a reviewed custom chain's endpoints, custom houses, custom grounds and
+   custom services reach the two lists and the economy: by file and function, in the birth's order; the tests that
+   hold each road, by name; and, by execution on one hand-built town of each, what the adapter and the account make
+   today of a custom house and of a custom ground.
+(b) THE 31 DEPOSIT HOUSES THAT STAND ON A ROSTER WITH NO CATALOGUE ID (M7): their writer, by execution.
+(c) THE SEAM'S EXACT LINE (E-115 point 3 (a)): where the one function is asked so that the houses, the grounds, the
+   road and the food record are final and the maker's authored goods still take their final say after it; and what the
+   economy's own step derives from the lists after that line (the income lines, the rows the page bears out, the
+   neighbour's bias) and must therefore be made after it or again. One table, and your proposal in a line.
+(d) THE ADAPTER ASKED AT THAT LINE, NOTHING WRITTEN: its input equal, birth by birth over the 720, to the stored
+   record's own. An arm, red first, with a plant.
+(e) THE TOOL OF THE PROOF BY FIELD (E-115 point 3 (l)), under your lane's `tools/`: given two trees, the births of the
+   720 compared field by field at the record's top two levels: which fields differ, and in how many towns. On (d)'s
+   commit against its parent it says that nothing moves.
+(f) THE FOUR TOWNS OF THE OWNER'S TABLE (E-115 point 3 (m)): the owner's city (the look's own city, as the measure
+   names it) and one thorp, one village and one town chosen by a rule you state first; today's two lists and lines of
+   each beside the account's, good by good, as a table pinned under `data/`.
+One push; one message with (a) to (c) in one table and your proposal for the line. END YOUR TURN.
+
+UNIT 2: THE WITHHOLDING EXTENDED TO THE DEPOSITS (E-115 point 3 (g)), PUSHED ALONE, RED FIRST. A house that wins a
+deposit is withheld where the record names none of its grounds and no stand-in, on every terrain, at the call sites
+the law already has, its draw consumed; the 31 of (b) at their writer. The engine reads the tables through
+`src/domain/supply/` alone: the one question the draw asks is answered by a NEW file of yours there, the importers'
+guard green and unedited. PROOF: the deposit houses with no ground refused, by house and tier, old beside new at your
+tip (the measure counted 125 in 110 towns at `08dfa07c49`); NO OTHER HOUSE MOVED AND NO STREAM MOVED, by the tool of
+(e), with the fields that moved and their counts; `noGround` at zero in the laws' run where unit C is merged; a plant
+for each arm; the four towns. THE HOLDERS THE UNIT MOVES ARE NAMED RED in your STATE, by name, with the tool's table:
+NOT ONE IS TAKEN AGAIN (E-115 point 3 (l)). A STOP, at once: a house other than a deposit house with no ground moves;
+a draw's stream moves; a maker's road of (a) moves.
+END YOUR TURN with its message.
+
+THEN, IF YOUR LINE ALLOWS, THE PROPOSAL FOR UNIT 3 (WHAT IS BROUGHT IN), ONE MESSAGE, NOTHING BUILT (E-115 points 3
+(b), (c), (d), (f), (j)): the function's shape and where its file stands; which writers it retires and what each of
+their draws needs to stay as it is; each trailing mark's fate and its readers; the readers of M2 that the unit cures,
+by name, and how each reads a stored town's old labels too; the order of the stored list, by measure; the four towns
+old beside new. END YOUR TURN and wait for the chair's ruling. If your line comes first, close without it.
+
+NOT YOURS: any file of the supply lane's (the account, the adapter, the laws, the two tables, their tests): a need
+there is one line to the chair, who orders it of that lane's builder. Any golden, pin, census, register or snapshot
+taken again. The dossier's look, the pages, the served veil. What a players' page prints of a town's supply: nothing
+of it in a file; one line to the chair by message alone if you see a thing.
+
+GATES, by name through `sh scripts/gate-tail.sh`, never through a pipe: at each push the five supply files; the
+engine's own tests that hold the files you touch, named in STATE; the type ratchet, the strict domain check and lint,
+each figure against your base's. A red is named with its cause: the base's, or a holder your unit moves (named, with
+the tool's table), or yours to cure before the push.
+
+YOUR CONTEXT LINE IS READ BOTH WAYS: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells
+it to you, whichever comes first. The chair reads your count only when a turn of yours ends: END YOUR TURN with each
+message. End each message with one line, `context, by my estimate: <figure>`. YOUR MESSAGES, each at most 300 words
+and one table. A long job (the corpus's births take about twenty minutes) is started in the background, said in a
+line, and your turn ended while it runs. A STOP is sent at once. Your close: `ENGINE STEP 1 BUILT <sha>` (which units
+are pushed, and whether unit 3's proposal was sent) or `ENGINE STEP 1 STOP <where>`.
+STATE is your lane's own file, `docs/chair/2026-12-11/eighteenth/engine-step/STATE.md`, new: its first line says `git
+rev-parse HEAD` at seating; it is current at every push and ends with a RESUME PLAN from which a successor starts
+alone. Before each unit and before your close, fetch the chair's record and read the entries newer than your seating
+that name your seat or the engine step (COMMON point 12). Every time you write comes from `date -u`.
