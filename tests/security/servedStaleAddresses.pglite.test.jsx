@@ -221,6 +221,46 @@ describe('(q) a town that hides no power is served as before; the maker\'s row i
   }, 1_800_000);
 });
 
+/** A person's key entries (the per-person form a whole-person hide is stored in), marked and unmarked, before a change. */
+const KEYED = (marked) => (marked
+  ? writeShareVeil({}, [{ address: 'card:npc:npc.tob_lark', hidden: true }, { address: 'card:npc:npc_1', hidden: true }])
+  : { 'npc.tob_lark': { revealDm: false }, npc_1: { revealDm: false } });
+const KEY_EDITS = { 'unchanged (the control)': () => {}, ...Object.fromEntries(Object.entries(EDITS).filter(([k]) => k.startsWith('a person'))) };
+/** The keys of a served row's overrides (every key but the reserved one) that name no person the page draws. */
+function strayKeys(overrides, record) {
+  const ids = drawn(record, overrides?.$veil?.snapshot);
+  return Object.keys(overrides || {}).filter((k) => k !== '$veil' && !ids.has(`npc:${k}`));
+}
+
+describe('(r) a key is an address: an entry whose key names no person the served page draws leaves the served copy', () => {
+  it('on both roads, marked and unmarked, after each change; the control keeps its keys; the page the same; the maker\'s row as written', async () => {
+    let left = 0;
+    for (const marked of [true, false]) {
+      for (const [label, edit] of Object.entries(KEY_EDITS)) {
+        const town = TOWN(['Thornwood Compact']);
+        const after = clone(town); edit(after);
+        const ov = KEYED(marked);
+        const s = await serve(after, ov);
+        for (const [road, o, rec] of [['gallery', s.gallery.gallery_member_overrides, s.gallery.data], ['link', s.link.gallery_member_overrides, s.link.dossier]]) {
+          expect(strayKeys(o, rec), `${label} ${marked ? 'marked' : 'unmarked'} ${road}`).toEqual([]);
+          if (label.startsWith('unchanged')) expect(Object.keys(o).filter((k) => k !== '$veil').sort(), `${label} ${road}: the control keeps its keys`).toEqual(['npc.tob_lark', 'npc_1']);
+        }
+        const row = (await served.q('select gallery_member_overrides as o from public.settlements where public_slug = $1', [s.slug]))[0];
+        expect(row.o, `${label}: the maker's overrides`).toEqual(ov);
+        const out = Object.keys(ov).filter((k) => k !== '$veil' && !(k in s.gallery.gallery_member_overrides));
+        if (!out.length) continue;
+        left += out.length;
+        const without = await pages(s.slug);
+        H.extra = (o) => ({ ...o, ...Object.fromEntries(out.map((k) => [k, ov[k]])) });
+        const withIt = await pages(s.slug);
+        H.extra = null;
+        expect(withIt.map((d) => d.settlement), `${label}: the page's record`).toEqual(without.map((d) => d.settlement));
+      }
+    }
+    expect(left, 'the case set holds a key left out').toBeGreaterThan(0);
+  }, 1_800_000);
+});
+
 describe('the twin: the client module answers as the chain over the case set', () => {
   it('a maker\'s hides written before each change, on both roads, a town that hides a power and one that hides none', async () => {
     const sql = async (text, args) => (await served.q(text, args))[0].r;
@@ -229,6 +269,11 @@ describe('the twin: the client module answers as the chain over the case set', (
       for (const road of ['A', 'B']) {
         const ov = everyEyeHidden(c.before, road);
         expect(await sql('select public._gallery_unseen_veil_addresses($1::jsonb, $2::jsonb, $3::jsonb) as r', [JSON.stringify(ov), JSON.stringify(c.after), JSON.stringify(pub)]), `${c.label} ${road}`)
+          .toEqual(unseenVeilAddresses(ov, c.after, pub));
+      }
+      for (const marked of [true, false]) {
+        const ov = KEYED(marked);
+        expect(await sql('select public._gallery_unseen_veil_addresses($1::jsonb, $2::jsonb, $3::jsonb) as r', [JSON.stringify(ov), JSON.stringify(c.after), JSON.stringify(pub)]), `${c.label} keys ${marked}`)
           .toEqual(unseenVeilAddresses(ov, c.after, pub));
       }
     }

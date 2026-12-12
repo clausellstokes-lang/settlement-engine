@@ -793,8 +793,12 @@ declare
   trues text[];
   anonymous boolean;
   out_deltas jsonb;
+  gone_keys text[];
 begin
-  if jsonb_typeof(overrides #> '{$veil,deltas}') is distinct from 'array' or jsonb_typeof(record) is distinct from 'object' then
+  -- (SERVER-VEIL 17) a key is an address too: overrides that hold neither hides nor a person's key are served as they are
+  if jsonb_typeof(overrides) is distinct from 'object' or jsonb_typeof(record) is distinct from 'object'
+     or (jsonb_typeof(overrides #> '{$veil,deltas}') is distinct from 'array'
+         and not exists (select 1 from jsonb_object_keys(overrides) as k(key) where k.key <> '$veil')) then
     return overrides;
   end if;
   hidden_names := public._gallery_hidden_power_names(record);
@@ -869,7 +873,8 @@ begin
                                  when a.m[3] is null then jsonb_set(d, '{address}', to_jsonb('card:' || a.m[1] || ':' || v.s))
                                  else jsonb_set(d, '{address}', to_jsonb('field:' || a.m[1] || ':' || v.s || ':' || a.m[3])) end order by ord)
                     filter (where v.s is distinct from '' and not g.gone), '[]'::jsonb) into out_deltas
-    from jsonb_array_elements(overrides #> '{$veil,deltas}') with ordinality as t(d, ord)
+    from jsonb_array_elements(case when jsonb_typeof(overrides #> '{$veil,deltas}') = 'array' then overrides #> '{$veil,deltas}' else '[]'::jsonb end)
+         with ordinality as t(d, ord)
    cross join lateral (select case when jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'address') = 'string'
                                    then coalesce(regexp_match(d ->> 'address', '^card:([^:]+):(.+)$'),
                                                  regexp_match(d ->> 'address', '^field:([^:]+):(.+):([^:]+)$')) end as m) as a
@@ -879,10 +884,19 @@ begin
                               and not ((a.m[1] || ':' || a.m[2]) = any(shown))
                               and not ((a.m[1] || ':' || a.m[2]) = any(trues))
                               and not (anonymous and a.m[1] = 'event' and left(a.m[2], 13) = 'event.legacy-') as gone) as g;
-  if out_deltas = overrides #> '{$veil,deltas}' then
-    return overrides;
+  -- (SERVER-VEIL 17, the chair's E-67 point 6 (b)) A KEY IS AN ADDRESS: an entry whose key (a person's, every key but
+  -- the reserved one) names no person the page draws and no person of the record leaves the served copy whole; no key is
+  -- renamed or minted
+  select coalesce(array_agg(k.key), '{}') into gone_keys
+    from jsonb_object_keys(overrides) as k(key)
+   where k.key <> '$veil' and not (('npc:' || k.key) = any(shown)) and not (('npc:' || k.key) = any(trues));
+  if jsonb_typeof(overrides #> '{$veil,deltas}') = 'array' and out_deltas is distinct from overrides #> '{$veil,deltas}' then
+    overrides := jsonb_set(overrides, '{$veil,deltas}', out_deltas);
   end if;
-  return jsonb_set(overrides, '{$veil,deltas}', out_deltas);
+  if cardinality(gone_keys) > 0 then
+    overrides := overrides - gone_keys;
+  end if;
+  return overrides;
 end;
 $$;
 

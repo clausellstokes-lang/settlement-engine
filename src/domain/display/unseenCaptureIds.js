@@ -118,8 +118,10 @@ export function veilCardId(kind, card) {
  */
 export function unseenVeilAddresses(overrides, record, served) {
   if (!isRec(overrides) || !isRec(record)) return overrides;
-  const veil = overrides.$veil;
-  if (!isRec(veil) || !Array.isArray(veil.deltas)) return overrides;
+  const veil = isRec(overrides.$veil) ? overrides.$veil : {};
+  const marked = Array.isArray(veil.deltas);
+  // (SERVER-VEIL 17) a key is an address too: overrides that hold neither hides nor a person's key are served as they are
+  if (!marked && !Object.keys(overrides).some((k) => k !== '$veil')) return overrides;
   const hidden = hiddenPowerNamesOf(record);
   if (!hidden.length) return overrides;
   const kinds = Object.keys(CARD_KINDS);
@@ -173,7 +175,7 @@ export function unseenVeilAddresses(overrides, record, served) {
   let changed = false;
   /** @type {unknown[]} */
   const deltas = [];
-  for (const d of veil.deltas) {
+  for (const d of marked ? veil.deltas : []) {
     const a = isRec(d) && typeof d.address === 'string' ? (CARD.exec(d.address) || FIELD.exec(d.address)) : null;
     const to = a ? moved.get(`${a[1]}:${a[2]}`) : undefined;
     const gone = !!a && kinds.includes(a[1]) && !shown.has(`${a[1]}:${a[2]}`) && !trues.has(`${a[1]}:${a[2]}`)
@@ -183,7 +185,14 @@ export function unseenVeilAddresses(overrides, record, served) {
     else if (to !== '') { changed = true; deltas.push({ ...d, address: a[3] !== undefined ? `field:${a[1]}:${to}:${a[3]}` : `card:${a[1]}:${to}` }); }
     else changed = true;
   }
-  return changed ? { ...overrides, $veil: { ...veil, deltas } } : overrides;
+  // (SERVER-VEIL 17, the chair's E-67 point 6 (b)) A KEY IS AN ADDRESS: an entry whose key (a person's, every key but the
+  // reserved one) names no person the page draws and no person of the record leaves the served copy whole
+  const goneKeys = Object.keys(overrides).filter((k) => k !== '$veil' && !shown.has(`npc:${k}`) && !trues.has(`npc:${k}`));
+  if (!changed && !goneKeys.length) return overrides;
+  /** @type {Record<string, unknown>} */
+  const out = Object.fromEntries(Object.entries(overrides).filter(([k]) => !goneKeys.includes(k)));
+  if (marked && changed) out.$veil = { ...veil, deltas };
+  return out;
 }
 
 /**
