@@ -234,12 +234,10 @@ export function unseenPowers(value, record) {
   return { ...value, powerStructure: { ...ps, factions: ps.factions.map((f) => (marks(f) ? { ...f, hidden: true, ...(carry.length ? { formerNames: carry } : {}) } : f)) } };
 }
 
-const EVENT_FLOOR = ['id', 'name', 'title', 'type', 'templateType', 'yearsAgo', 'year', 'era', 'severity'];
 const COMPOSED = ['prominentRelationship.phrasing', 'prominentRelationship.tension', 'prominentRelationship.full', 'pressureSentence', 'history.siegeNarrative'];
-/** @param {string} f @returns {string[]} */
-const eventKeysOf = (f) => (f === 'description' ? ['description', 'desc'] : f === 'lastingEffects' ? ['lastingEffects'] : f === 'hooks' ? ['plotHooks'] : [f]);
-/** A list at a path of a record (the walk veilCardsOf takes). @param {unknown} root @param {string[]} path @returns {unknown} */
-const listAt = (root, path) => path.reduce((/** @type {unknown} */ cur, seg) => (isRec(cur) ? /** @type {Record<string, unknown>} */ (cur)[seg] : undefined), root);
+const ADDRESS_RE = /^((tab|block):.|class:[^:]+:.|card:[^:]+:.|field:[^:]+:[\s\S]+:[^:]+$)/;
+/** A list at a path of a record. @param {unknown} root @param {string[]} path @returns {unknown} */
+const listAt = (root, path) => path.reduce((/** @type {unknown} */ cur, seg) => (isRec(cur) || Array.isArray(cur) ? /** @type {any} */ (cur)[seg] : undefined), root);
 /**
  * galleryVeil.js :: textsOf. The floor set is read from CARD_KINDS when the walk is called, never at module load (this module
  * and galleryVeil.js import each other). @param {unknown} v @param {string[]} out @param {Set<string>} floor
@@ -256,77 +254,164 @@ const leavesOf = (v, out = []) => {
   else if (isRec(v)) Object.values(v).forEach((x) => leavesOf(x, out));
   return out;
 };
+/** publicSafe.js :: pruneUserEdits, on one card. @param {Record<string, any>} c */
+const pruneEdits = (c) => {
+  if (!isRec(c._userEdits)) return;
+  const kept = Object.fromEntries(Object.entries(c._userEdits).filter(([k]) => k && listAt(c, k.split('.')) !== undefined));
+  if (Object.keys(kept).length) c._userEdits = kept;
+  else { delete c._userEdits; delete c._authored; }
+};
 
 /**
- * A FIELD THE MAKER HID ON A CARD IS NOT SERVED, for an event without an id or a name as for every card (217 ::
- * `_gallery_veil_event_fields`' twin, the same rules in the same order): on a town that hides a power, each hide of such an
- * event whose key is the page's key of an event of the copy as stored resolves to it (the page's resolveVeil order); each
- * field resolved leaves the served event, and every composed field that holds a removed text leaves with it (the page's
- * withholdComposedFields: 12 UTF-16 units or more, compared folded). Where the two lists part in length, every served event
- * without an id or a name takes every field a resolved hide names. Pinned against the chain.
- * @param {unknown} served @param {unknown} stored @param {unknown} overrides @param {unknown} record @returns {unknown}
+ * A FIELD THE MAKER HID ON A CARD IS NOT SERVED, WHATEVER ROAD THE MAKER TOOK TO HIDE IT (217 :: `_gallery_veil_fields`'
+ * twin, the same rules in the same order): the share's hides read as the page reads them (readShareVeil, clampVeilDeltas,
+ * resolveVeil, over no default), each field resolved dropped from every card the page keys so, as applyVeil drops it, with a
+ * house's services and people, the edit entries of a field removed and every composed field that holds a removed text. An
+ * event without an id or a name: a hide resolves against the served event's own key and, but in a frozen copy, the stored
+ * event's key; a hide that resolves by neither fails closed (that field leaves every such event of the copy); a hide taken
+ * back on such an event does not spare it from a class switch. Pinned against the chain.
+ * @param {unknown} served @param {unknown} stored @param {unknown} overrides @param {boolean} [frozen] @returns {unknown}
  */
-export function unseenEventFields(served, stored, overrides, record) {
-  if (!isRec(served) || !isRec(stored) || !isRec(record) || !isRec(overrides)) return served;
-  const veil = isRec(overrides.$veil) ? overrides.$veil : {};
-  const deltas = Array.isArray(veil.deltas) ? veil.deltas : null;
-  if (!deltas || !deltas.some((d) => isRec(d) && typeof d.address === 'string' && /^(card|field):event:/.test(d.address))) return served;
-  if (!hiddenPowerNamesOf(record).length) return served;
+export function veilFieldsOf(served, stored, overrides, frozen = false) {
+  if (!isRec(served) || !isRec(overrides) || !isRec(overrides.$veil)) return served;
+  /** @type {Record<string, { floor: ReadonlyArray<string>, fields: Record<string, ReadonlyArray<string>> }>} */
+  const kinds = /** @type {any} */ (CARD_KINDS);
+  const anyFloor = new Set(Object.values(CARD_KINDS).flatMap((k) => k.floor));
+  /** @type {[string, boolean][]} */
+  const cards = Object.entries(overrides).filter(([k, v]) => k !== '$veil' && isRec(v) && v.revealDm === false).map(([k]) => [`card:npc:${k}`, true]);
+  /** @type {Map<string, boolean>} */
+  const last = new Map();
+  for (const d of Array.isArray(overrides.$veil.deltas) ? overrides.$veil.deltas : []) {
+    if (!isRec(d) || typeof d.hidden !== 'boolean' || typeof d.address !== 'string' || d.address.length > 300 || !ADDRESS_RE.test(d.address)) continue;
+    last.delete(d.address); last.set(d.address, d.hidden);
+  }
+  /** @type {string[]} */
+  let hid = [];
+  /** @type {string[]} */
+  let exc = [];
+  for (const [addr, hide] of [...cards, ...[...last].slice(-2000)]) {
+    if (/^(tab|block):/.test(addr)) continue;
+    let kind = addr.split(':')[1];
+    /** @type {string[]} */
+    let targets;
+    if (addr.startsWith('card:')) {
+      if (!Object.hasOwn(kinds, kind)) continue;
+      const id = addr.slice(`card:${kind}:`.length);
+      targets = kind === 'institution' ? [addr] : Object.keys(kinds[kind].fields).map((f) => `field:${kind}:${id}:${f}`);
+    } else targets = [addr];
+    for (const t of targets) {
+      let ok = true;
+      if (!t.startsWith('card:')) {
+        kind = t.split(':')[1];
+        const fld = t.startsWith('class:') ? t.slice(`class:${kind}:`.length) : t.slice(t.lastIndexOf(':') + 1);
+        ok = kind !== 'settlement' && Object.hasOwn(kinds, kind) && !kinds[kind].floor.includes(fld)
+          && !(Object.hasOwn(kinds[kind].fields, fld) ? kinds[kind].fields[fld] : []).some((x) => kinds[kind].floor.includes(x));
+      }
+      if (!ok) continue;
+      if (hide) { hid = [...hid.filter((x) => x !== t), t]; if (t.startsWith('field:')) exc = exc.filter((x) => x !== t); }
+      else { hid = hid.filter((x) => x !== t); if (t.startsWith('field:')) exc = [...exc.filter((x) => x !== t), t]; }
+    }
+  }
+  if (!hid.length) return served;
+  /** @type {Record<string, string[]>} */
+  const classes = {};
+  /** @type {Record<string, Record<string, string[]>>} */
+  const byId = {};
+  for (const t of hid) {
+    const kind = t.split(':')[1];
+    if (t.startsWith('class:')) { (classes[kind] ||= []).push(t.slice(`class:${kind}:`.length)); continue; }
+    let id; let targets;
+    if (t.startsWith('card:')) { id = t.slice('card:institution:'.length); targets = ['description', 'function', 'services', 'people']; }
+    else { const fld = t.slice(t.lastIndexOf(':') + 1); id = t.slice(`field:${kind}:`.length, t.length - fld.length - 1); targets = [fld]; }
+    const m = (byId[kind] ||= {});
+    (m[id] ||= []).push(...targets);
+  }
+  /** @param {unknown} root @returns {Record<string, any>[]} */
+  const namelessOf = (root) => [['history', 'historicalEvents'], ['history', 'eventsTimeline']]
+    .flatMap((p) => { const l = listAt(root, p); return Array.isArray(l) ? l.filter((e) => isRec(e) && nameless(e)) : []; });
+  const storedKeys = new Set(!frozen && isRec(stored) ? namelessOf(stored).map((e) => veilCardId('event', e)) : []);
+  const servedKeys = new Set(namelessOf(served).map((e) => veilCardId('event', e)));
+  const fc = [...new Set(Object.entries(byId.event || {}).filter(([k]) => /^event\.legacy-/.test(k) && !storedKeys.has(k) && !servedKeys.has(k)).flatMap(([, f]) => f))];
   /** @type {any} */
   const out = JSON.parse(JSON.stringify(served));
+  const factionsAt = (/** @type {string[]} */ p) => { const l = listAt(out, p); return Array.isArray(l) ? l : []; };
+  const buckets = listAt(out, ['defenseProfile', 'institutions']);
+  /** @type {[string, string[]][]} */
+  const homes = [['npc', ['npcs']],
+    ...factionsAt(['powerStructure', 'factions']).map((_, i) => /** @type {[string, string[]]} */ (['npc', ['powerStructure', 'factions', String(i), 'members']])),
+    ...factionsAt(['factions']).map((_, i) => /** @type {[string, string[]]} */ (['npc', ['factions', String(i), 'members']])),
+    ['institution', ['institutions']],
+    ...(isRec(buckets) ? Object.keys(buckets) : []).map((b) => /** @type {[string, string[]]} */ (['institution', ['defenseProfile', 'institutions', b]])),
+    ['faction', ['powerStructure', 'factions']], ['faction', ['factions']], ['event', ['history', 'historicalEvents']], ['event', ['history', 'eventsTimeline']],
+    ['tension', ['history', 'currentTensions']], ['conflict', ['conflicts']], ['conflict', ['powerStructure', 'conflicts']], ['relationship', ['relationships']]];
   /** @type {string[]} */
   const removed = [];
-  const anyFloor = new Set(Object.values(CARD_KINDS).flatMap((k) => k.floor));
-  for (const home of ['historicalEvents', 'eventsTimeline']) {
-    const sList = listAt(stored, ['history', home]);
-    const vList = listAt(out, ['history', home]);
-    if (!Array.isArray(sList) || !Array.isArray(vList)) continue;
-    /** @type {Map<number, string[]>} */
-    const hiddenAt = new Map();
-    sList.forEach((ev, i) => {
-      if (!isRec(ev) || !nameless(ev)) return;
-      const key = veilCardId('event', ev);
-      /** @type {string[]} */
-      let fields = [];
-      for (const d of deltas) {
-        if (!isRec(d) || typeof d.hidden !== 'boolean' || typeof d.address !== 'string' || d.address.length > 300) continue;
-        let targets;
-        if (d.address === `card:event:${key}`) targets = ['description', 'lastingEffects', 'hooks'];
-        else if (d.address.startsWith(`field:event:${key}:`)) {
-          const fld = d.address.slice(`field:event:${key}:`.length);
-          if (!fld || fld.includes(':')) continue;
-          targets = [fld];
-        } else continue;
-        for (const tg of targets) {
-          if (EVENT_FLOOR.includes(tg)) continue;
-          fields = fields.filter((f) => f !== tg);
-          if (d.hidden) fields.push(tg);
+  /** @type {string[]} */
+  const svc = [];
+  /** @type {string[]} */
+  const ppl = [];
+  for (const [kind, p] of homes) {
+    if (!(classes[kind] || byId[kind] || (kind === 'event' && fc.length))) continue;
+    const lst = listAt(out, p);
+    if (!Array.isArray(lst)) continue;
+    const slst = kind === 'event' && !frozen && isRec(stored) ? listAt(stored, p) : undefined;
+    lst.forEach((c, i) => {
+      if (!isRec(c)) return;
+      const id = String(veilCardId(kind, c));
+      const nl = kind === 'event' && nameless(c);
+      let flds = [...(classes[kind] || []).filter((f) => nl || !exc.includes(`field:${kind}:${id}:${f}`)), ...((byId[kind] || {})[id] || [])];
+      if (nl) {
+        if (Array.isArray(slst)) {
+          if (slst.length === lst.length) {
+            const sc = slst[i];
+            if (isRec(sc) && nameless(sc)) flds.push(...((byId.event || {})[String(veilCardId('event', sc))] || []));
+          } else flds.push(...Object.entries(byId.event || {}).filter(([k]) => storedKeys.has(k)).flatMap(([, f]) => f));
+        }
+        flds.push(...fc);
+      }
+      flds = [...new Set(flds)];
+      if (kind === 'institution' && typeof c.name === 'string' && c.name) {
+        if (flds.includes('services')) svc.push(c.name);
+        if (flds.includes('people')) ppl.push(c.name);
+      }
+      let touched = false;
+      for (const fld of flds) {
+        for (const k of Object.hasOwn(kinds[kind].fields, fld) ? kinds[kind].fields[fld] : [fld]) {
+          if (kinds[kind].floor.includes(k) || !Object.hasOwn(c, k)) continue;
+          textsOf(c[k], removed, anyFloor);
+          delete c[k];
+          touched = true;
         }
       }
-      if (fields.length) hiddenAt.set(i, fields);
+      if (touched) pruneEdits(c);
     });
-    if (!hiddenAt.size) continue;
-    const all = [...new Set([...hiddenAt.values()].flat())];
-    vList.forEach((ev, i) => {
-      if (!isRec(ev)) return;
-      const fields = sList.length === vList.length ? (hiddenAt.get(i) || []) : (nameless(ev) ? all : []);
-      for (const f of fields) {
-        for (const k of eventKeysOf(f)) {
-          if (EVENT_FLOOR.includes(k) || !Object.hasOwn(ev, k)) continue;
-          textsOf(ev[k], removed, anyFloor);
-          delete ev[k];
-        }
+  }
+  if (svc.length && isRec(out.availableServices)) {
+    for (const [cat, rows] of Object.entries(out.availableServices)) {
+      if (Array.isArray(rows)) out.availableServices[cat] = rows.filter((r) => !(isRec(r) && typeof r.institution === 'string' && svc.includes(r.institution)));
+    }
+  }
+  if (ppl.length) {
+    for (const [, p] of homes.filter(([k]) => k === 'npc')) {
+      const lst = listAt(out, p);
+      if (!Array.isArray(lst)) continue;
+      for (const c of lst) {
+        if (!isRec(c)) continue;
+        const inst = c.institution;
+        if (!((typeof inst === 'string' && ppl.includes(inst)) || (isRec(inst) && (ppl.includes(/** @type {any} */ (inst).name) || ppl.includes(/** @type {any} */ (inst).key))))) continue;
+        delete c.institution;
+        pruneEdits(c);
       }
-    });
+    }
   }
   const texts = [...new Set(removed.filter((t) => t.length >= 12).map(foldCase))];
   if (texts.length) {
     for (const path of COMPOSED) {
       const segs = path.split('.');
-      const last = /** @type {string} */ (segs.pop());
+      const lastSeg = /** @type {string} */ (segs.pop());
       const owner = segs.reduce((/** @type {any} */ cur, seg) => (isRec(cur) ? cur[seg] : undefined), out);
-      if (!isRec(owner) || !Object.hasOwn(owner, last)) continue;
-      if (leavesOf(owner[last]).some((l) => texts.some((t) => foldCase(l).includes(t)))) delete owner[last];
+      if (!isRec(owner) || !Object.hasOwn(owner, lastSeg)) continue;
+      if (leavesOf(owner[lastSeg]).some((l) => texts.some((t) => foldCase(l).includes(t)))) delete owner[lastSeg];
     }
   }
   return out;

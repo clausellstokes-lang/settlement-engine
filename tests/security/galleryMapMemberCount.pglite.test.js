@@ -96,7 +96,9 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
         -- get_gallery_map (088) deep-links each member to its own dossier when the
         -- member settlement is itself published, so it reads these columns.
         is_public boolean default false,
-        public_slug text
+        public_slug text,
+        -- 217 (17): get_gallery_map reads each member through the share's hides
+        gallery_member_overrides jsonb
       );
       create table public.saved_maps (
         id uuid primary key default gen_random_uuid(),
@@ -152,6 +154,9 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
       -- 216: the log's projection masked as the record is (its own test: logMask.pglite.test.js)
       create or replace function public._gallery_public_chronicle_json(p jsonb, r jsonb)
         returns jsonb language sql immutable as $$ select coalesce(p, '[]'::jsonb) $$;
+      -- 217 (17): the share's hides applied to a member (its own test: servedVeilWhole.pglite.test.jsx)
+      create or replace function public._gallery_veil_fields(p jsonb, s jsonb, o jsonb, f boolean)
+        returns jsonb language sql immutable as $$ select p $$;
     `);
     // publish_map (088) is SECURITY DEFINER and calls account_is_active + a slug
     // minter; stub both. account_is_active returns true (the account-gate path is

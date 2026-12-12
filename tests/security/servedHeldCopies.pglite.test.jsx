@@ -174,9 +174,11 @@ describe('(n) the served copy only; a town that hides nothing is served as befor
     // nothing hidden: the frozen copy as 204 serves it, the narrated copy as the sanitizer serves it
     const open = await serve(c.before, { news: c.news, overrides: ov, narrated: clone(c.before) });
     const want = (await served.q('select public._gallery_public_member_overrides($1::jsonb, false) as r', [JSON.stringify(ov)]))[0].r;
-    expect(open.gallery.gallery_member_overrides.$veil.snapshot).toEqual(want.$veil.snapshot);
+    // 217 (17): a field the maker hid leaves the served copy on every road, a town that hides no power included
+    const veiled = async (v, stored, isFrozen) => (await served.q('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, $4) as r', [JSON.stringify(v), JSON.stringify(stored), JSON.stringify(ov), isFrozen]))[0].r;
+    expect(open.gallery.gallery_member_overrides.$veil.snapshot).toEqual(await veiled(want.$veil.snapshot, null, true));
     const pub = (await served.q('select public._gallery_sanitize_public_json($1::jsonb) as r', [JSON.stringify(c.before)]))[0].r;
-    expect(open.link.dossier).toEqual((await served.q('select public._gallery_apply_member_overrides($1::jsonb, $1::jsonb, $2::jsonb, false, false, false) as r', [JSON.stringify(pub), JSON.stringify(ov)]))[0].r);
+    expect(open.link.dossier).toEqual(await veiled((await served.q('select public._gallery_apply_member_overrides($1::jsonb, $1::jsonb, $2::jsonb, false, false, false) as r', [JSON.stringify(pub), JSON.stringify(ov)]))[0].r, clone(c.before), false));
   }, 600_000);
 });
 

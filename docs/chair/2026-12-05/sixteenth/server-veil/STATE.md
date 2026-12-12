@@ -2217,7 +2217,7 @@ seats. A SUCCESSOR NEED NOT READ AGAIN: the reproductions; the base reds (named 
 
 # SERVER-VEIL 21 (seat of the eighteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating ab0e8ee077e6688625ac92d88698979be633a590, CONFIRMED by `git rev-parse HEAD` after a fast-forward with --ff-only from 5d7fe53dc2; opened 2026-12-12 21:05 UTC)
 
-The sections above stand as written. Seated by pointer and by guarantee, before the third reader's close; every particular
+The sections above stand as written. Seated by pointer and by guarantee, after the third reader's close; every particular
 goes to the chair by message only (rule 13). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
 
 ## THE BASE (written 2026-12-12 21:17 UTC)
@@ -2243,3 +2243,68 @@ PLANT, run on the six files: LOAD ORDER (a top-level read of the card table put 
 `unseenCaptureIds.js` sha256 449b6b94aa9b39755fa866d9bee767c3d9bc89f46f8343987b75ec5295f5f4af, equal before and after.
 GATES at the cure: the lane's 25 gate files and the six files, 31 files, 523 of 523 green; `typecheck:domain:strict`
 exit 0 (1113, the ceiling); eslint on the changed file exit 0. The predecessors' arms green by name (in the 25).
+
+## C17, WITH C6, C15 AND THE FAIL-CLOSED FORM: CURED, THE MAKER'S HIDES (the commit after e36d21045; written 2026-12-12)
+THE GUARANTEE (the lane's third sentence, as ruled): A FIELD THE MAKER HID ON A CARD IS NOT SERVED, WHATEVER ROAD THE MAKER
+TOOK TO HIDE IT. Served, not only drawn. This commit cures it for the maker's own hides (the share's deltas, read and
+resolved as the page reads them); the default set's rows are the next rows of the chair's order (C17's question, ruled by
+message).
+BUILT: 217 (17) `_gallery_veil_kinds()` (NEW: the page's card table as the veil reads it, pinned against the page) and
+`_gallery_veil_fields(jsonb, jsonb, jsonb, boolean)` (NEW, in the place of (16)'s `_gallery_veil_event_fields`, which is
+gone): each field the share's hides resolve is dropped from every card of the copy that the page keys so, for every card
+kind the veil names, as the page's own veil drops it, with the composed fields that hold its words. An event without an id or
+a name: a hide resolves by the key the maker's own screen writes and by the stored event's key; a frozen copy by its own
+keys, never by a list's position; a hide resolved by neither fails closed. Both new functions immutable, invoker's rights,
+no table, nothing stored, closed to every client role (the grants' register: NOBODY). `get_gallery_dossier` (its served
+record and a share's frozen copy), `_party_link_served`, `import_gallery_dossier` and `get_gallery_map` (each member; 216's
+body re-applied with the one wrap) read their record through it (signature, grant, rights and search path unchanged).
+Client twin: `unseenCaptureIds.js :: veilFieldsOf` (in the place of `unseenEventFields`), pinned.
+THE ROWS, by label and word: C17 (the maker's hides) holds; C6 holds; C15 holds; THE FAIL-CLOSED FORM holds, as the last
+layer. R4 (1) and R4 (e) stand as written. THE FAIL-CLOSED FORM errs toward hiding: a field whose hide truly lapsed is
+withheld from every event without an id or a name. A house's card hide withholds its depth fields on the chain, its
+removal whole stays the page's.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`; the file 27 of 27 green), RED FIRST at ab0e8ee077 (9 red):
+- C17: every card kind, every field eye of the maker's own screen, a town that hides a power and one that hides none: no
+  road serves the hidden words (the gallery read, the link, the map's member, the import as a premium reader, and a share's
+  frozen copy); the control (no hide) serves every one on every road. RED FIRST.
+- C17: a person's entry that reveals nothing, a house's card hide and a class switch, each withheld on every road as the page
+  withholds it; a field not hidden served. RED FIRST.
+- C17: the chain's card table is the page's (the pin). RED FIRST (no helper).
+- C6: the maker's own screen's hides of events without an id or a name: not served on either road, not drawn by either
+  page; a field not hidden served. RED FIRST.
+- C15: a copy frozen before the events were reordered and one was edited: the hidden field leaves the copy and its page.
+  RED FIRST.
+- THE FAIL-CLOSED FORM: a live hide the chain cannot key as the screen does, beside the resolved control; and a lapsed hide
+  (R4's arm of the event changed after the hide, its text changed as below). Each RED FIRST.
+- THE TWIN: the chain against `veilFieldsOf` over R4's hides and C17's, served, with the lists parting, and as a frozen copy;
+  a share with no veil served as it comes. RED FIRST (no helper).
+PLANTS, each run on its arms by name, red, the file restored: C17 SERVER DROP (2 red); C17 MEMBER (1); C17 IMPORT (1); C6
+SERVED KEY (1); C15 POSITION (the frozen copy read against the town by position: 1); FAIL CLOSED (2); PIN (1); CLIENT DROP
+(the twin: 1). Restored: 217 sha256 76e9203b49ca444e8f3bd45f71ff590964ba9397e77fbca357dfb9a2c416ed1c, `unseenCaptureIds.js`
+67610bbed1549efa59fb7f4bba53077910e5fb912409980b25d7e24e8dd0b1d3, each
+equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED: `tests/security/functionGrantClasses.js`: BEFORE
+`"_gallery_veil_event_fields(jsonb,jsonb,jsonb,jsonb)": 'NOBODY',` AFTER `"_gallery_veil_kinds()": 'NOBODY',` and
+`"_gallery_veil_fields(jsonb,jsonb,jsonb,boolean)": 'NOBODY',`. The arm file: `serve()` reads the map's member again after
+the maker's overrides are written (it read it before); R4's case titled "the control: an event changed after the maker hid
+its field: the address leaves, the field is served as the maker's page shows it" is now titled "a lapsed hide (an event
+changed after the maker hid its field) fails closed: the address leaves, and the field leaves every event without an id or
+a name" (the ruling withdrew the control's premise), its assertion that the field is served replaced by one that it and the
+other such event's field are not, and a named event's field still is; R4's twin case calls `_gallery_veil_fields` and
+`veilFieldsOf` in the place of the gone pair, over R4's and C17's hides, and its "a town that hides no power" line is now "a
+share with no veil"; R13's case (c), (e) reads its expected value through `_gallery_veil_fields` for the shares that reveal
+no person (an entry that reveals nobody is that person's card hide on the page). No other existing case or title changed.
+Two tests outside the arm file, edited for the same reason (their text, before and after):
+`tests/security/servedHeldCopies.pglite.test.jsx`, case "(n) ... with no power hidden the held copies are served as the chain
+serves them unstamped": its share carries field hides; BEFORE it expected the frozen copy as `_gallery_public_member_overrides`
+serves it and the link as `_gallery_apply_member_overrides` serves it; AFTER each expected value is read through
+`_gallery_veil_fields` (the frozen copy as a frozen copy, the link against the town as stored), under one comment line "217
+(17): a field the maker hid leaves the served copy on every road, a town that hides no power included". The case's title is
+unchanged. `tests/security/galleryMapMemberCount.pglite.test.js` (its fixture mirrors the columns and helpers
+`get_gallery_map` touches, as 216's stub of the log's projection did): the column `gallery_member_overrides jsonb` and a
+passthrough stub of `_gallery_veil_fields`, each under a comment line "217 (17)". No case or title of it changed.
+GATES at the cure: the lane's 25 gate files, the six files and every test that reads a reader this cure changed, the twin or
+the chain's veil helpers (a search: 52 files, 774 passed and 1 skipped as the file has it, after the two edits above; they
+were the only reds); `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed files exit 0.
+FOR THE JOINER: `galleryMapMemberCount.pglite.test.js` is outside the lane's usual set (its fixture). The chain's card table
+(`_gallery_veil_kinds`) is pinned against `galleryVeil.js :: CARD_KINDS`: where the page's table moves, the pin goes red.
