@@ -45,22 +45,13 @@
     "from public/brand/ribbon/ribbon-body.png and ribbon-shadow.png": [
       "src/components/organic/samples/look/ribbon-body.png",
       "src/components/organic/samples/look/ribbon-shadow.png",
-      "docs/samples/organic-craft/look-frame-bar-gallery-city.html",
-      "docs/samples/organic-craft/look-frame-bar-gallery-titled-city.html",
-      "docs/samples/organic-craft/look-frame-bar-players-city.html",
-      "docs/samples/organic-craft/look-frame-bar-players-shut-city.html",
       "docs/samples/organic-craft/look-frame-rail-draft-city.html",
-      "docs/samples/organic-craft/look-frame-rail-narrated-city.html",
-      "docs/samples/organic-craft/look-frame-rail-ribbon-city.html",
-      "docs/samples/organic-craft/look-frame-rail-ribbon-thorp.html",
-      "docs/samples/organic-craft/look-frame-rail-under-city.html",
-      "docs/samples/organic-craft/look-frame-rail-under-thorp.html",
       "docs/chair/2026-12-11/eighteenth/look-frame/pictures/m/m-3a-shut-1440-at-rest.png",
       "docs/chair/2026-12-11/eighteenth/look-frame/pictures/m/m-3b-shut-1440-pinned.png",
       "docs/chair/2026-12-11/eighteenth/look-frame/pictures/m/m-3c-shut-1024-pinned.png",
       "docs/chair/2026-12-11/eighteenth/look-frame/pictures/m/m-4-ribbon-x12-rest-lift-and-the-record-files.png"
     ],
-    "ribbon_note": "The shut rail's ribbon, the owner's picture, AI-made (the two rows public/brand/ribbon/ribbon-body.png and ribbon-shadow.png above carry the credit). Its bytes and pixels also stand, WITHOUT a credit, in the places listed under the key above: the look samples' own two copies (the record's two layers byte for byte, as cut, before the credit; imported by the sample module as data addresses); the ten minted sample pages that carry those data addresses; and four pictures taken for the owner (three of the sample's shut page, one of the ribbon enlarged beside the record's files). None of them is shipped by the site; they are named so that no copy of the picture's pixels in the tree is unrecorded. The look frame's pictures under pictures/r3/ show the chair's earlier drawn ribbon, withdrawn on 2026-12-12 (E-65), and carry none of these pixels."
+    "ribbon_note": "The shut rail's ribbon, the owner's picture, AI-made (the two rows public/brand/ribbon/ribbon-body.png and ribbon-shadow.png above carry the credit). Its bytes and pixels also stand, WITHOUT a credit, in the places listed under the key above: the look samples' own two copies (the record's two layers byte for byte, as cut, before the credit; imported by the sample module as data addresses); the one minted sample page that still carries those data addresses (the wizard's draft, whose rail is the sample's own; every other rail page mounts the live part since LOOK FRAME 7's unit M3 and names the two shipped files by address, carrying none of their bytes); and four pictures taken for the owner (three of the sample's shut page, one of the ribbon enlarged beside the record's files). None of them is shipped by the site; they are named so that no copy of the picture's pixels in the tree is unrecorded. The look frame's pictures under pictures/r3/ show the chair's earlier drawn ribbon, withdrawn on 2026-12-12 (E-65), and carry none of these pixels."
   },
   "assets": {
     "public/backgrounds/about.jpg": {

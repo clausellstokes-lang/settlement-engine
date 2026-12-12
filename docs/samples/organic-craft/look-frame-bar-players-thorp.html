@@ -1311,9 +1311,178 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 .lk-db__n { font-weight: 700; margin-right: 0.3em; }
 .lk-db__step--here { color: var(--lk-db-gold); font-weight: 700; }
 
+/* sectionList.css: THE SECTION LIST, the live component's sheet (LOOK FRAME 1, unit 1, 2026-12-11; organic/SectionList.jsx).
+   The F3 sample's sheet (in the look's samples directory) promoted, every selector under .lk-sl, with the frame's two conditions:
+   THE DESK FORM FOLLOWS THE LIST'S OWN CONTAINER (60rem and wider), NOT THE WINDOW (W-90, the third condition), and THE ROW
+   AND THE LIST DOCK UNDER WHATEVER HEADER THE PAGE HAS through ONE property, --lk-site-header (the fourth). No new colour:
+   the entries are in the page's inks (body ink at rest; the names' ink, bold, for the current one); the row's ground is the
+   sheet's and its rule the page's hairline. No stripe, pill, icon, rounded corner or shadow. NOTHING HERE REACHES A PART OF
+   THE PAGE THAT CARRIES A STYLE OF ITS OWN: the one rule on the page's elements sets where an addressed element lands when
+   jumped to (scroll-margin-top), which no part of the kit sets. */
+
+/* R10 · THE SITE'S HEADER, in ONE property: --lk-site-header, set by whatever header a page has on any ancestor; unset, the
+   product's own header height (--sf-header-h, which components/nav/ArrowHeader.jsx writes before first paint); with
+   neither, 0. --lk-sl-dock is the one place it is read. The root is the query container of the desk form (R3). */
+.lk-sl {
+  --lk-sl-dock: var(--lk-site-header, var(--sf-header-h, 0px));
+  --lk-sl-row: 3.25rem;
+  --lk-t5: var(--oc-type-uiS);
+  --_sans: 'Nunito', system-ui, sans-serif;
+  --_serif: 'Lora', 'Crimson Text', Georgia, serif;
+  container: lksl / inline-size;
+}
+
+/* The sheet: one ground; in the desk form, the margin (where the list stands) and the reading column. */
+.lk-sl-sheet { display: block; }
+.lk-sl-column { min-width: 0; }
+/* R5 · an addressed element jumped to lands whole below the docked row (narrow) or the site's header (desk). */
+.lk-sl .lk-sl-column [id] { scroll-margin-top: calc(var(--lk-sl-dock) + var(--lk-sl-row) + 0.75rem); }
+
+/* The list: one level, the heads' names, a link each. */
+.lk-sl-list { display: none; }
+.lk-sl-list__entries { list-style: none; margin: 0; padding: 0; }
+.lk-sl-list a {
+  display: block; padding: 0.3rem 0; font-family: var(--_sans); font-size: var(--lk-t5); line-height: 1.35;
+  color: var(--_ink-body); text-decoration: none;
+}
+.lk-sl-list a:hover { text-decoration: underline; text-decoration-color: var(--_hairline); text-underline-offset: 0.16em; }
+/* R4 · the current entry: the names' ink, bold. */
+.lk-sl-list a[aria-current] { color: var(--_ink); font-weight: 700; }
+
+/* R5 · the "Jump to" row: in the flow at the tab's head; it alone docks under the site's header once the head has gone. */
+.lk-sl-jump {
+  position: sticky; top: var(--lk-sl-dock); z-index: 2; display: flex; align-items: center; box-sizing: border-box;
+  height: var(--lk-sl-row); padding: 0 clamp(1rem, 4cqi, 2.5rem); background-color: var(--_ground); border-bottom: 1px solid var(--_hairline);
+}
+.lk-sl-jump__row { display: flex; flex: 1 1 auto; align-items: center; gap: 0.75rem; min-width: 0; }
+.lk-sl-jump__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
+.lk-sl-jump__field { position: relative; flex: 1 1 auto; min-width: 0; }
+.lk-sl-jump__field::after {
+  content: '▾'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none;
+  font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary);
+}
+.lk-sl-select {
+  appearance: none; -webkit-appearance: none; display: block; width: 100%; box-sizing: border-box; min-height: 2.75rem; margin: 0;
+  padding: 0.4rem 1.4rem 0.4rem 0; border: 0; border-radius: 0; box-shadow: none;
+  background: transparent; font-family: var(--_serif); font-size: 16px; color: var(--_ink); text-overflow: ellipsis;
+}
+
+/* R3 · the desk form, by THE LIST'S OWN CONTAINER: the margin always kept, so the column stands in the same place with a list
+   or without one. THE PIN IS THE RAIL'S (dossierRail.css, LOOK FRAME 7, unit R1): the list stands in the rail's column and
+   pins nothing of its own. */
+@container lksl (min-width: 60rem) {
+  .lk-sl-sheet { --lk-sl-margin: 13rem; --lk-sl-gutter: clamp(1rem, 2cqi, 1.5rem); display: grid; grid-template-columns: var(--lk-sl-margin) minmax(0, 1fr); }
+  .lk-sl-list {
+    display: block; grid-column: 1; grid-row: 1; align-self: start; box-sizing: border-box;
+    padding: clamp(1.25rem, 2.5cqi, 2rem) 0.5rem 1rem var(--lk-sl-gutter);
+  }
+  .lk-sl-column { grid-column: 2; grid-row: 1; }
+  .lk-sl-jump { display: none; }
+  .lk-sl .lk-sl-column [id] { scroll-margin-top: calc(var(--lk-sl-dock) + 0.75rem); }
+}
+
+/* R8 · not printed (the PDF is drawn by its own renderer and never draws this list). */
+@media print {
+  .lk-sl-list, .lk-sl-jump { display: none !important; }
+  .lk-sl-sheet { display: block; }
+}
+
+/* dossierRail.css: THE RAIL, the live part's sheet (LOOK FRAME 7, unit R1, the eighteenth chair, 2026-12-12; organic/DossierRail.jsx).
+   The sample rail's drawing (E-52 point 2, E-81 point 4) for a part the app may import, every selector under .lk-dr or
+   .lk-dr-frame. THE RAIL ASKS ITS OWN CONTAINER (the frame round the tab, 60rem and wider), NEVER THE WINDOW, and HOLDS THE PIN
+   the list held before it (the list's desk form now stands inside the rail and pins nothing). No new colour: the rail's ground
+   is the sheet's, its rules the page's hairline, the verbs the kit's verb drawing. No filled box, icon, stripe, pill, rounded
+   corner or shadow. The header the rail docks under is the list's one property (--lk-sl-dock, sectionList.css). */
+
+.lk-dr-frame { container: lkdr / inline-size; --lk-dr-pad: 0.75rem; }
+.lk-dr { display: none; }
+/* THE RIBBON (E-65): the owner's picture in two layers, the shade under the band, each filling the box; drawn only while the rail
+   is shut; the lift's second copy of the shade at no strength at rest. Its red is the picture's own. Its name is spoken only
+   while shut. */
+.lk-dr__spoken { display: none; }
+.lk-dr__ribbon { display: none; position: relative; width: 54px; height: 24px; }
+.lk-dr__ribbon > img { position: absolute; left: 0; top: 0; display: block; width: 54px; height: 24px; }
+.lk-dr__lift { opacity: 0; }
+
+/* THE VERBS, in the rail and in the row's menu alike: one line each and no box (the kit's verb draws each). A running verb
+   shows its hint line, the progress words, at rest. */
+.lk-dr__verbs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.lk-dr__act { display: flex; flex-direction: column; min-height: 2.25rem; justify-content: center; }
+.lk-dr__act--busy .lk-verb__hint { display: block; }
+
+/* NARROWER THAN 60rem: THE DOCKED ROW (the list's own row). "Jump to" at its left; at its right one control, "Actions", a word,
+   which opens every verb. With no list the row holds "Actions" alone, at its right. */
+.lk-dr-row__more { position: relative; flex: none; margin-left: auto; }
+.lk-dr-row__ctl {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem;
+  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong);
+  text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
+}
+.lk-dr-row__ctl::-webkit-details-marker { display: none; }
+.lk-dr-row__menu {
+  position: absolute; right: 0; top: 3rem; z-index: 3; box-sizing: border-box; width: min(18rem, calc(100cqi - 2rem)); padding: 0.5rem 0.9rem;
+  background-color: var(--_ground); border: 1px solid var(--_hairline);
+}
+/* NARROWER THAN 30rem: the opened list spans the row. */
+@container lkdr (max-width: 29.99rem) {
+  .lk-dr-row__more { position: static; }
+  .lk-dr-row__menu { left: 0; right: 0; top: 100%; width: auto; }
+}
+
+/* A DESK, BY THE RAIL'S OWN CONTAINER: ONE RAIL ON THE LEFT, in the list's margin, pinned under the site's header, never running
+   past the window. */
+@container lkdr (min-width: 60rem) {
+  .lk-dr {
+    display: flex; flex-direction: column; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: var(--lk-sl-dock); z-index: 2;
+    max-height: calc(100vh - var(--lk-sl-dock)); box-sizing: border-box; padding: 0 0.5rem 0 var(--lk-sl-gutter); background-color: var(--_ground);
+  }
+  /* THE HEAD LINE, a native disclosure: "Jump to" (or, with no list, "Actions") and "Hide". */
+  .lk-dr > details { flex: none; }
+  .lk-dr > details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; border-bottom: 1px solid var(--_hairline); }
+  .lk-dr > details > summary::-webkit-details-marker { display: none; }
+  .lk-dr__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
+  .lk-dr__hide {
+    margin: 0 0 0 auto; display: inline-flex; align-items: center; min-height: 2.75rem;
+    font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong);
+    text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
+  }
+  /* THE BODY: the list, which scrolls inside itself where the list and the actions do not both fit; one hairline; the actions,
+     which stay whole. */
+  .lk-dr__body { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; }
+  .lk-dr > details:not([open]) + .lk-dr__body { display: none; }
+  .lk-dr .lk-sl-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: var(--lk-dr-pad) 0; }
+  .lk-dr__actions { flex: none; border-top: 1px solid var(--_hairline); padding: var(--lk-dr-pad) 0 1rem; }
+  .lk-dr__body > .lk-dr__actions:first-child { border-top: 0; }
+  .lk-dr__actions > .lk-dr__label { display: block; margin: 0 0 0.25rem; }
+
+  /* SHUT (E-57, E-65): nothing is left but the ribbon, lying across the sheet's left edge: its box, 54 by 24 px and the pressable
+     area, stands 18 px outside the sheet's edge and 36 px inside it, its top 10 px below the top of where the rail's head stood,
+     pinned as the rail is pinned. Its name is spoken and never drawn. The sheet takes the rail's room. */
+  .lk-sl-sheet:has(> .lk-dr > details:not([open])) { grid-template-columns: 0 minmax(0, 1fr); }
+  .lk-sl-sheet:has(> .lk-dr > details:not([open])) > .lk-sl-column { grid-column: 1 / -1; }
+  .lk-dr:has(> details:not([open])) { width: 0; max-height: none; padding: 0; overflow: visible; background: none; }
+  .lk-dr > details:not([open]) > summary { display: block; width: 54px; min-height: 0; height: 24px; margin: 10px 0 0 -18px; padding: 0; border: 0; }
+  .lk-dr > details:not([open]) .lk-dr__label, .lk-dr > details:not([open]) .lk-dr__hide { display: none; }
+  .lk-dr > details:not([open]) .lk-dr__spoken {
+    display: block; position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .lk-dr > details:not([open]) .lk-dr__ribbon { display: block; }
+  /* THE LIFT (E-65 point 4): under a pointer or the keyboard's focus a second copy of the shade comes in at half strength and,
+     unless a person has asked for reduced motion, the band rises 1 px. */
+  .lk-dr > details:not([open]) > summary:hover .lk-dr__lift, .lk-dr > details:not([open]) > summary:focus-visible .lk-dr__lift { opacity: 0.5; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lk-dr__band { transition: transform 120ms ease-out; }
+    .lk-dr > details:not([open]) > summary:hover .lk-dr__band, .lk-dr > details:not([open]) > summary:focus-visible .lk-dr__band { transform: translateY(-1px); }
+  }
+}
+
+@media print {
+  .lk-dr, .lk-dr-row__more { display: none !important; }
+}
+
 </style>
 </head>
 <body class="oc-sample-page" data-posture="desk">
-<main class="oc-sample-frame"><div class="lk-sheet" data-look-sheet="B2 bar thorp players"><div class="lk-f3 lk-rail-page"><div class="oc-surface lk-f3-site" aria-hidden="true"></div><div class="lk-frame"><header class="lk-rail-host"><h1 class="lk-rail-host__title">Kalidvor</h1><p class="lk-rail-host__words">Shared with the players by A game master. This link is private; the town is not listed in the gallery through it.</p></header><div class="lk-db"><span class="lk-db__seal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="38" height="38" class="oc-ornament-svg" role="presentation" aria-hidden="true" focusable="false"><g fill="none" stroke="#D8C8A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40 L24 27"/><path d="M18 40 Q24 36 30 40"/><path d="M24 27 Q13 25 15 17 Q15 10 24 12 Q33 10 33 17 Q35 25 24 27 Z"/></g></svg></span><div class="lk-db__id"><div class="lk-db__facts"><span class="lk-db__tier">Thorpe<span aria-hidden="true"> ·</span></span><span>8 pop.</span><span>Port</span><span class="lk-word">Insurgency</span></div></div></div><div class="lk-page lk-page--frame oc-surface" data-look-page=""><input class="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly=""/><nav class="lk-tabs" aria-label="Dossier sections"><div class="lk-tabs__groups" role="tablist"><a role="tab" aria-selected="false" class="lk-tabs__group" href="#summary">Summary</a><a role="tab" aria-selected="true" class="lk-tabs__group is-on" href="#systems">Systems</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#world">World</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#notes">Notes</a></div><div class="lk-tabs__subs" role="tablist"><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#institutions">Institutions</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#services">Services</a><a role="tab" aria-selected="true" class="lk-tabs__sub is-on" href="#economics">Economics</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#resources">Resources</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#power">Power</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#defense">Defense</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#magic">Magic</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#viability">Outlook</a></div></nav></div><div class="oc-surface lk-f3-sheet lk-rail-sheet"><div class="lk-f3-column"><article class="oc-surface lk-page lk-ledger-page"><section class="lk-ledger-head"><p class="lk-ledger-rating">Comfortable</p><p class="lk-ledger-sub lk-i">Prosperous before the insurgency; Comfortable while it lasts.</p><p class="lk-ledger-sub">Subsistence economy</p><p class="lk-ledger-sub">It gets about two thirds of what its work could yield, held back by having no market.</p><dl class="lk-fields"><div class="lk-fields__row"><dt class="lk-fields__label">Trade</dt><dd class="lk-fields__value"><span class="lk-ledger-cap">port</span></dd></div></dl><p class="lk-ledger-under lk-i">With a little left over each year, Kalidvor gets by on a subsistence living, and every year people argue over how to spend it.</p></section><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-income">Income sources: shares of the income listed</h2></summary><div class="lk-secfold__body"><div class="lk-account"><table class="lk-account__table"><thead><tr><th class="lk-account__unit" colSpan="2" scope="col">%</th></tr></thead><tbody><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Harvest</span><span class="lk-account__note">What the households grow and raise on their holdings; the main living at this scale.</span></th><td class="lk-account__fig">100</td></tr></tbody></table></div></div></details><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-trade">Trade profile</h2></summary><div class="lk-secfold__body"><div class="lk-ledger-lists"><div><div class="lk-roll"><p class="lk-roll__label">Exports</p><ul class="lk-roll__list"><li class="lk-roll__item"><span>Recovered artefacts</span></li></ul></div></div><div><p class="lk-roll__label">Imports</p><p class="lk-ledger-line lk-i">No recorded imports.</p></div></div><p class="lk-ledger-desk">Ask what this thorp sells and you get one answer, given without hesitation and without a second item.</p></div></details><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-food">Food security</h2></summary><div class="lk-secfold__body"><div class="lk-account"><table class="lk-account__table"><thead><tr><th class="lk-account__unit" colSpan="2" scope="col">lbs/day</th></tr></thead><tbody><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Production</span></th><td class="lk-account__fig">16</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name"><span class="lk-ledger-need">Need</span></span></th><td class="lk-account__fig">16</td></tr></tbody></table></div><p class="lk-ledger-line">What is grown here covers each day&#x27;s food, with nothing to spare against a bad year.</p><p id="dossier-stores-economy-food-stores" class="lk-ledger-line">No granary; about two months in household stores.</p><p class="lk-ledger-line">Each holding grows for its own table, and beyond that its food is salted fish. Fermentation, pickling, and drying stretch the harvest through winter.</p></div></details><p class="lk-ledger-desk">Kalidvor is fed, but what it keeps put by would not outlast a run of poor harvests.</p><p class="lk-ledger-desk">Of the food Kalidvor raises for itself, its fishing and what each family grows on its own holding come first, and a poor season in either means less to go round.</p><p class="lk-ledger-desk">There is more to be had in the country around Kalidvor than the thorp takes, and an outsider with money could make use of it.</p></article></div></div></div></div></div></main>
+<main class="oc-sample-frame"><div class="lk-sheet" data-look-sheet="B2 bar thorp players"><div class="lk-f3 lk-rail-page"><div class="oc-surface lk-f3-site" aria-hidden="true"></div><div class="lk-frame"><header class="lk-rail-host"><h1 class="lk-rail-host__title">Kalidvor</h1><p class="lk-rail-host__words">Shared with the players by A game master. This link is private; the town is not listed in the gallery through it.</p></header><div class="lk-db"><span class="lk-db__seal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="38" height="38" class="oc-ornament-svg" role="presentation" aria-hidden="true" focusable="false"><g fill="none" stroke="#D8C8A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40 L24 27"/><path d="M18 40 Q24 36 30 40"/><path d="M24 27 Q13 25 15 17 Q15 10 24 12 Q33 10 33 17 Q35 25 24 27 Z"/></g></svg></span><div class="lk-db__id"><div class="lk-db__facts"><span class="lk-db__tier">Thorpe<span aria-hidden="true"> ·</span></span><span>8 pop.</span><span>Port</span><span class="lk-word">Insurgency</span></div></div></div><div class="lk-page lk-page--frame oc-surface" data-look-page=""><input class="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly=""/><nav class="lk-tabs" aria-label="Dossier sections"><div class="lk-tabs__groups" role="tablist"><a role="tab" aria-selected="false" class="lk-tabs__group" href="#summary">Summary</a><a role="tab" aria-selected="true" class="lk-tabs__group is-on" href="#systems">Systems</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#world">World</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#notes">Notes</a></div><div class="lk-tabs__subs" role="tablist"><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#institutions">Institutions</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#services">Services</a><a role="tab" aria-selected="true" class="lk-tabs__sub is-on" href="#economics">Economics</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#resources">Resources</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#power">Power</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#defense">Defense</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#magic">Magic</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#viability">Outlook</a></div></nav></div><div class="lk-rail-mount"><div class="lk-dr-frame"><div class="oc-surface lk-sl"><div class="lk-sl-sheet"><div class="lk-sl-column"><div><article class="oc-surface lk-page lk-ledger-page"><section class="lk-ledger-head"><p class="lk-ledger-rating">Comfortable</p><p class="lk-ledger-sub lk-i">Prosperous before the insurgency; Comfortable while it lasts.</p><p class="lk-ledger-sub">Subsistence economy</p><p class="lk-ledger-sub">It gets about two thirds of what its work could yield, held back by having no market.</p><dl class="lk-fields"><div class="lk-fields__row"><dt class="lk-fields__label">Trade</dt><dd class="lk-fields__value"><span class="lk-ledger-cap">port</span></dd></div></dl><p class="lk-ledger-under lk-i">With a little left over each year, Kalidvor gets by on a subsistence living, and every year people argue over how to spend it.</p></section><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-income">Income sources: shares of the income listed</h2></summary><div class="lk-secfold__body"><div class="lk-account"><table class="lk-account__table"><thead><tr><th class="lk-account__unit" colspan="2" scope="col">%</th></tr></thead><tbody><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Harvest</span><span class="lk-account__note">What the households grow and raise on their holdings; the main living at this scale.</span></th><td class="lk-account__fig">100</td></tr></tbody></table></div></div></details><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-trade">Trade profile</h2></summary><div class="lk-secfold__body"><div class="lk-ledger-lists"><div><div class="lk-roll"><p class="lk-roll__label">Exports</p><ul class="lk-roll__list"><li class="lk-roll__item"><span>Recovered artefacts</span></li></ul></div></div><div><p class="lk-roll__label">Imports</p><p class="lk-ledger-line lk-i">No recorded imports.</p></div></div><p class="lk-ledger-desk">Ask what this thorp sells and you get one answer, given without hesitation and without a second item.</p></div></details><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-food">Food security</h2></summary><div class="lk-secfold__body"><div class="lk-account"><table class="lk-account__table"><thead><tr><th class="lk-account__unit" colspan="2" scope="col">lbs/day</th></tr></thead><tbody><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Production</span></th><td class="lk-account__fig">16</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name"><span class="lk-ledger-need">Need</span></span></th><td class="lk-account__fig">16</td></tr></tbody></table></div><p class="lk-ledger-line">What is grown here covers each day's food, with nothing to spare against a bad year.</p><p id="dossier-stores-economy-food-stores" class="lk-ledger-line">No granary; about two months in household stores.</p><p class="lk-ledger-line">Each holding grows for its own table, and beyond that its food is salted fish. Fermentation, pickling, and drying stretch the harvest through winter.</p></div></details><p class="lk-ledger-desk">Kalidvor is fed, but what it keeps put by would not outlast a run of poor harvests.</p><p class="lk-ledger-desk">Of the food Kalidvor raises for itself, its fishing and what each family grows on its own holding come first, and a poor season in either means less to go round.</p><p class="lk-ledger-desk">There is more to be had in the country around Kalidvor than the thorp takes, and an outsider with money could make use of it.</p></article></div></div></div></div></div></div></div></div></div></main>
 </body>
 </html>

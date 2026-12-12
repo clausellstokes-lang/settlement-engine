@@ -230,6 +230,70 @@ addresses; (2) `RailPage` (LookRail.jsx) wraps the column in the sample's own sh
 whose list brings its own (`lk-sl`), changes that structure on the rail pages; (3) the store's persisted state warns without a
 `localStorage` at import in the samples' run (seen as no error in the measure).
 
+## UNIT M3, ONE MINTING: THE RAIL PAGES MOUNT THE LIVE PART (CONFIRMED, 08:00 to 08:22 UTC; way (a) on the chair's six conditions; G signed by the chair, its sixth signing: G 112e3325b9, the record 4bc842422c, run 48948425057)
+THE HELPER (`src/components/organic/samples/look/LookRailMount.jsx`, new, the frame's own, imported by the look samples' registry
+alone): the measure's way, built: a fresh window, the DOM globals set for the mount and every one restored, `react-dom` and
+`scheduler` taken fresh per mount, the store set through its own `setState` (the auth's tier with it), the tab's page as the
+part's children, effects let run, the part's markup read and kept WITHOUT SCRIPT. The registry hands each page's state; `RailPage`
+(LookRail.jsx) takes the markup in place of the sample's own sheet and drops the sample list's script there.
+EACH PAGE'S STATE, AS A USER OR THE APP REACHES IT (condition (iv)): the owner's pages, a Cartographer owner's saved draft before
+launch (the store: phase draft, no events, no narrative; tier premium; the hero's nine handlers, inert; `canEdit`); the narrated page
+the store holding the narrative; THE OWNER'S SHUT PAGES BY THE DEVICE'S KEY seeded before the mount (`shut`), which the part reads
+itself; edit mode with edit mode's three (the cost by the default model); a first narration running with the hero's three (the
+progress words the store's own first, "Summoning the scribes…"); THE VISITOR'S PAGES with no save (the list alone) and THE VISITOR'S
+SHUT PAGE BY A PRESS OF "Hide" on the real control after the mount (no key on a visitor's page). The wizard's draft page keeps the
+sample's rail: it is not the owner's saved dossier and the part is not its rail.
+THE PROOF (condition (vi)), the minted pages old (HEAD) against new, read by a scratch script through one parse:
+| Page | List entries | Head line | Open | Spoken name | Rungs (new; the old the same words in the same order) |
+|---|---|---|---|---|---|
+| rail-under-city | 11, SAME | Jump to | yes | Show sections and actions | Canonize for Campaign (main), Session Mode, Edit Dossier, Polish with AI, Export Dossier, Share to Gallery |
+| rail-ribbon-city | 11, SAME | Jump to | no (shut) | Show sections and actions | the same six |
+| rail-under-thorp | 0, SAME | Actions | yes | Show actions | the same six |
+| rail-ribbon-thorp | 0, SAME | Actions | no (shut) | Show actions | the same six |
+| rail-narrated-city | 11, SAME | Jump to | yes | Show sections and actions | the six with Regenerate narrative for Polish |
+| rail-edit-city (new) | 11 | Jump to | yes | Show sections and actions | Generate Narrative (5 credits) alone |
+| rail-running-city (new) | 11 | Jump to | yes | Show sections and actions | the six, Polish with AI inert, its line "Summoning the scribes…" |
+| bar-gallery-city, -titled-city, bar-players-city | 4, SAME | Jump to | yes | Show sections | none |
+| bar-players-shut-city | 4, SAME | Jump to | no (shut) | Show sections | none |
+| bar-gallery-thorp, bar-players-thorp | 0, SAME | (no rail, no row) | | | none |
+WHAT MOVED: 11 pages (the 11 above that stood before) and the index (each mounted page's entry gains the one line, MOUNTED_LINE:
+"The rail on this page is the live part (organic/DossierRail.jsx) mounted as the app mounts it, its state reached through the store
+and the device as a user reaches it, its markup kept without script."; the two new entries); 2 pages new; THE OTHER 43 FILES DID NOT
+MOVE A BYTE (no page of another family, nor the draft's). On the mounted pages the sample's list script is gone (no page carries the
+part's script), and the ribbon is named by the part's own address (`/brand/ribbon/...`, as ruled), where nine of them carried the
+sample's data addresses.
+THE STRUCTURE, OLD BESIDE NEW (each mounted page): old `.lk-frame > .lk-f3-sheet.lk-rail-sheet > [aside.lk-rail, .lk-f3-jump.lk-rail-row,
+.lk-f3-column]` and the list's script; new `.lk-frame > .lk-rail-mount > .lk-dr-frame > .lk-sl > .lk-sl-sheet > [aside.lk-dr,
+.lk-sl-jump, .lk-sl-column > div > the tab's page]`, no script; the page's outer frame (the site's band, the host's head, the bar,
+the search and the tabs) the sample's, unchanged; the part's two sheets inlined on those pages.
+WHAT THE MOUNT MUST GIVE THE PART (for the seat that builds the hero's mount): the header's height as `--lk-site-header` on an
+ancestor (the sample's frame sets it on `.lk-f3`; the product's `--sf-header-h` is the list's fallback); the room of the dossier's
+column (the part asks its own container); the hero's handlers and the narration's three; edit mode's three in edit mode; a save on
+the owner's dossier and none on a visitor's. Nothing else was needed.
+THE STORE'S MEMORY (the chair's point 3): the store loads with NO storage in the samples' run (it is imported where there is no
+window), so no state comes from a storage. THE FIGURE: the samples' check run again with an empty storage present when the store
+loads (a preload in each of the run's three processes): every page equal, 57 of 57.
+MINTED TWICE: 57 of 57 files equal byte for byte (condition (v)).
+NOT A BYTE MOVED (condition (ii)), sha256 before and after equal: `DossierRail.jsx` 58cbb8a537d049cf..., `dossierRail.css`
+e741773a2730ff3a..., `SectionList.jsx` 35eec31a5696f2dd..., `sectionList.css` ea789c2961e556fd...; THE SAMPLES' TOOL'S MACHINERY
+did not move; ITS PAGE REGISTER (`LOOK_IDS`) took the two ids by the chair's ruling of 08:13 UTC, its whole diff the two ids and their
+comment in the frame's own block, the look pages 48 to 50, the file's sha256 23206ce8cd096352... to 827fd7b54a6fdf54....
+MOUNTED BY NOTHING (condition (iii)): the rail's arm stands as the bar's has since M2 (the samples are not the app: nothing of the app
+imports them, `organicFixtureLeak`), unchanged and green; PLANT: a product file importing the part reds it (removed). THE LIST'S R8
+ARM, OLD BESIDE NEW: old, every file whose text names the list's component or its sheet counts as a user; new, the same, but that the
+look samples' registry's one literal `'src/components/organic/sectionList.css'` (the sheet's path, to inline it into the rail pages)
+is set aside in that one file; WHY IT HOLDS NO LESS: an import of the component or the sheet, in the registry or anywhere, still
+counts; PLANT: the registry importing the sheet reds it (restored, sha256 equal). THE BAR'S ARM (9) registers the two new pages.
+THE REGISTER'S NOTE KEPT TRUE (the chair's point 1): the minted pages that carry the ribbon's bytes are now ONE (the draft's), where
+they were ten; the note's list and its words corrected; THE REGISTER'S SHA256 e64ef7f9925536663f321e2c0036d05b64f6eedd748ffe59497692d7419ed307
+TO bb2138ff8755cfe7b87e10e0d67a824ad62098201c4825e40575784a61055f0b. RED BY NAME AT THIS COMMIT UNTIL THE RECORD IS RE-MINTED BY THE
+MACOS DOOR: `brandDerivatives` ARM B and its two counting plants. Nothing else.
+NAMED: the edit-mode page's bar is the saved owner's bar as on the read pages (the bar's edit-mode form is not the rail's unit).
+GATES (CONFIRMED, by name, through `gate-tail.sh`): the ten look files with `dossierRailLive` and the three register tests, 248 tests,
+the five reds of that run all named above and since cured but the three of ARM B (the samples' and the bar's lists by the two ids);
+`organicSamples`, `dossierBarLive`, `dossierRailLive`, `organicFixtureLeak` 61 of 61 after; `sectionListLive` 26 of 26 (R8 amended);
+THE EIGHTEEN WALKERS the base's set, no line naming the helper or the part; THE SIGNING TOOL EQUAL (08:19 UTC); eslint clean.
+
 ## FOR THE OWNER (old beside new, in a person's words)
 | Where | Old | New |
 |---|---|---|
@@ -255,25 +319,18 @@ narration when the frame's switch comes (E-81 point 4 (ii)). The edit mode's ver
 `onRegenerateAi`; the live edit mode acts by the dossier's own `runNarrativeLayer` (its own confirm for a full regeneration): the
 mount decides which it hands. Everything LOOK FRAME 6's "FOR THE JOINER" names stands.
 
-## CLOSE AND RESUME PLAN (written 07:52 UTC 2026-12-12)
-CLOSE: `LOOK FRAME 7 BUILT` this section's commit: R1 whole (fb64925214); R2's arms (89df063583) and R2 whole (e2e1fb69e7); the
-visitor's reload arm (03b8cb01a8); UNIT G whole (112e3325b9) with its record (4bc842422c), the floor green, its figures with the
-chair for signing; M3 STOPPED, RULED (way (a), six conditions) and its measure (i) DONE; M3 NOT BUILT. Nothing half pushed.
+## CLOSE AND RESUME PLAN (written 08:24 UTC 2026-12-12)
+BUILT AND PUSHED: R1 (fb64925214); R2's arms (89df063583) and R2 (e2e1fb69e7); the visitor's reload arm (03b8cb01a8); G
+(112e3325b9) with its record (4bc842422c), SIGNED; M3 (this section's commit), its record OWED (the register's note moved).
 A successor starts here:
-1. `npm ci`; read this file's LOOK FRAME 7 section whole (above all "UNIT M3"); run by name the ten look files with `dossierRailLive`
-   (147 of 147), `sectionListLive` whole (26 of 26), `aiMediaProvenance`, `brandDerivatives`, `arrowHeaderAssets` (101 of 101), the
-   eighteen walkers (the base's 5 files and 10 tests) and the signing tool (202 / 202).
-2. Read the chair's record after its entry for G's signing: rulings on the three NAMED points of M3 bind before the build.
-3. UNIT M3 BY WAY (a) ON ITS SIX CONDITIONS: the helper as the measure built it (globals set and restored, `react-dom` and
-   `scheduler` fresh per mount), in a new file of the frame's own under `src/components/organic/samples/look/`, imported by the
-   registry alone; the rail pages mount the part through it with each page's state reached by its setters, a seeded key or a press:
-   the owner's page open and shut, a visitor's page open and shut (shut by a press of "Hide": no key on a visitor's page), the phone's
-   row, a tab with fewer than four heads, edit mode, a run in flight; missing pages added in this lane's block of the registry; the
-   samples' own tool twice (`UPDATE_ORGANIC_SAMPLES=1 sh scripts/gate-tail.sh npx vitest run tests/design/organicSamples.test.js`);
-   the proof of (vi) with the sha256 of (ii). Read first: `src/components/organic/samples/look/LookRail.jsx` whole (316 lines) and
-   the registry's lines 128 to 210.
-4. NOT THIS SEAT'S, each a STOP: the hero's mount; the overlay's condition; the index tabs as a part; the search's slip; the foot;
-   any switch; the rename primitive; the kit and the order's helper; any file of another look lane; a pull request.
+1. `npm ci`; read this file's LOOK FRAME 7 section whole; run by name the ten look files with `dossierRailLive`, `sectionListLive`
+   whole (26 of 26), the three register tests, the eighteen walkers (the base's 5 files and 10 tests) and the signing tool (202 / 202).
+2. THE RECORD FOR M3's NOTE: the chair pushes this tip to `lane/brand-mint-2026-12-12` (a fast-forward); read the run by REST as
+   for G (SIGNATURE MATCH, the door's exit 0, the record alone, its sha256 equal to the log's); its diff ONLY the register's input
+   digest, to bb2138ff8755cfe7b87e10e0d67a824ad62098201c4825e40575784a61055f0b; commit it alone; the chair signs that digest.
+3. NOT THIS SEAT'S, each a STOP: the hero's mount (its needs are in M3's WHAT THE MOUNT MUST GIVE THE PART); the overlay's condition;
+   the index tabs as a part; the search's slip; the foot; any switch; the rename primitive; the kit and the order's helper; any file
+   of another look lane; a pull request.
 
 # LOOK FRAME 6 (the eighteenth chair; seated 03:36 UTC 2026-12-12; `git rev-parse HEAD` at seating: b07414065f678b13cbc87aa8f9f7ef3430f7db2a)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-6.txt` on the record (df3fd9663f; "written 03:12 UTC on

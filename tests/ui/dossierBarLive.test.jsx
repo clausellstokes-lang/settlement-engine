@@ -634,7 +634,9 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
     const P = await loadPart();
     const parse = (html) => new DOMParser().parseFromString(`<!doctype html><html><body>${html}</body></html>`, 'text/html');
     const pages = LOOK_SAMPLES.filter((x) => x.id.startsWith('look-frame-rail-') && !x.id.includes('draft'));
-    expect(pages.map((x) => x.id)).toEqual(['look-frame-rail-under-city', 'look-frame-rail-ribbon-city', 'look-frame-rail-under-thorp', 'look-frame-rail-ribbon-thorp', 'look-frame-rail-narrated-city']);
+    expect(pages.map((x) => x.id)).toEqual(['look-frame-rail-under-city', 'look-frame-rail-ribbon-city', 'look-frame-rail-under-thorp', 'look-frame-rail-ribbon-thorp', 'look-frame-rail-narrated-city',
+      // LOOK FRAME 7, unit M3: the two pages it adds (edit mode; a first narration running), their bar the saved owner's
+      'look-frame-rail-edit-city', 'look-frame-rail-running-city']);
     const INERT = () => {};
     for (const x of pages) {
       const doc = parse(renderToStaticMarkup(x.render()));

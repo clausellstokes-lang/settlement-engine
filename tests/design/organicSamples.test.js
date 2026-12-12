@@ -38,6 +38,8 @@ const LOOK_IDS = [
   // LOOK FRAME 2 (lane/dossier-look-frame-2026-12-11), B1: the owner's rail
   'look-frame-rail-under-city', 'look-frame-rail-ribbon-city', 'look-frame-rail-under-thorp', 'look-frame-rail-ribbon-thorp',
   'look-frame-rail-draft-city', 'look-frame-rail-narrated-city',
+  // LOOK FRAME 7, unit M3: the owner's rail in edit mode, and a first narration running (the live part mounted)
+  'look-frame-rail-edit-city', 'look-frame-rail-running-city',
   // LOOK FRAME 2, B2: the bar's read-only form
   'look-frame-bar-gallery-city', 'look-frame-bar-gallery-titled-city', 'look-frame-bar-gallery-thorp',
   'look-frame-bar-players-city', 'look-frame-bar-players-shut-city', 'look-frame-bar-players-thorp',

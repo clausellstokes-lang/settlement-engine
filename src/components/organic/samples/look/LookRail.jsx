@@ -257,7 +257,7 @@ export function HostHead({ host }) {
  * script: its control is the native disclosure; the list's mark is the F3 script's. Nothing is stored.
  */
 export function RailPage({ townId, title, tab, group, columnHtml, names = null, record, actions = OWNER_ACTIONS, shut = false,
-  host = null }) {
+  host = null, railHtml = null }) {
   const town = TOWNS[townId];
   const heads = entriesOf(columnHtml, names);
   const listed = heads.length >= LIST_MIN;
@@ -275,13 +275,19 @@ export function RailPage({ townId, title, tab, group, columnHtml, names = null, 
             <input className="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly />
             <IndexTabs groups={groups} active={group} tabs={subs} activeTab={tab} />
           </div>
-          <Surface className="lk-f3-sheet lk-rail-sheet">
-            {(listed || actions.length > 0) && <Rail heads={heads} name={name} actions={actions} shut={shut} visitor={!!host} />}
-            {(listed || actions.length > 0) && <Row heads={heads} actions={actions} />}
-            <div className="lk-f3-column" dangerouslySetInnerHTML={{ __html: columnHtml }} />
-          </Surface>
+          {railHtml !== null ? (
+            // LOOK FRAME 7, unit M3: THE RAIL IS THE LIVE PART, MOUNTED (samples/look/LookRailMount.jsx, by the registry), its
+            // markup kept without script: the part's own frame, list, rail and row, with the tab's page inside it.
+            <div className="lk-rail-mount" dangerouslySetInnerHTML={{ __html: railHtml }} />
+          ) : (
+            <Surface className="lk-f3-sheet lk-rail-sheet">
+              {(listed || actions.length > 0) && <Rail heads={heads} name={name} actions={actions} shut={shut} visitor={!!host} />}
+              {(listed || actions.length > 0) && <Row heads={heads} actions={actions} />}
+              <div className="lk-f3-column" dangerouslySetInnerHTML={{ __html: columnHtml }} />
+            </Surface>
+          )}
         </div>
-        {listed && <script dangerouslySetInnerHTML={{ __html: SECTION_LIST_SCRIPT }} />}
+        {listed && railHtml === null && <script dangerouslySetInnerHTML={{ __html: SECTION_LIST_SCRIPT }} />}
       </div>
     </SampleSheet>
   );
@@ -289,6 +295,7 @@ export function RailPage({ townId, title, tab, group, columnHtml, names = null, 
 
 /** The rail page's words for the owner: the samples' index entry (no note on the page). */
 export function RailNote({ townId, name, tab, columnHtml, shut, face = 'owner' }) {
+  if (face === 'edit' || face === 'running') return <MountedNote townId={townId} name={name} tab={tab} face={face} />;
   const heads = entriesOf(columnHtml).length;
   const draft = face === 'draft';
   const narrated = face === 'narrated';
@@ -300,7 +307,18 @@ export function RailNote({ townId, name, tab, columnHtml, shut, face = 'owner' }
     : 'The rail is shut: nothing is left of it but your ribbon, lying across the sheet’s left edge, its roll outside the sheet, pinned as the rail is pinned; it is the same control, its name spoken and never drawn. The sheet takes the rail’s width.';
   return (
     <SampleNote title={`The frame · ${draft ? 'the rail on the wizard’s draft' : narrated ? 'the owner’s bar on a narrated town' : 'the owner’s rail'} · ${shut ? 'shut' : 'open'} · ${tab} · ${name} (${townId}) · a sample, unrouted`}>
-      <p>{`One rail on the left at desk width: ${what}. No box: the main action is the heaviest thing in the rail${draft ? '' : ', with its hint under it; a verb that costs credits says its cost beside it; Export says “Available at launch” in words; every other hint shows on hover and on keyboard focus'}. ${state} Narrower than 60rem the rail is one docked row: “Jump to” at the left, and at the right one control, “Actions”, that opens every action, the main one first. ${draft ? 'The bar keeps the toolbar’s “Back”, the name and its line.' : 'The bar says which town this is; of your verbs only the rename and one way back stay with it (the page’s “Back to list” is not drawn). The five steps of the town’s standing stand in the bar, “Saved” the current one (none of them acts today); the “Draft” chip that repeats it is not drawn.'}${narrated ? ' This town carries a narrative: the choice between the narrative and the raw simulation is one selection of two in the bar, “Narrated” and “Raw”, the view shown selected; the chip and the one button that flips are not drawn.' : ''} Nothing is stored.`}</p>
+      <p>{`One rail on the left at desk width: ${what}. No box: the main action is the heaviest thing in the rail${draft ? '' : ', with its hint under it; a verb that costs credits says its cost beside it; Export says “Available at launch” in words; every other hint shows on hover and on keyboard focus'}. ${state} Narrower than 60rem the rail is one docked row: “Jump to” at the left, and at the right one control, “Actions”, that opens every action, the main one first. ${draft ? 'The bar keeps the toolbar’s “Back”, the name and its line.' : 'The bar says which town this is; of your verbs only the rename and one way back stay with it (the page’s “Back to list” is not drawn). The five steps of the town’s standing stand in the bar, “Saved” the current one (none of them acts today); the “Draft” chip that repeats it is not drawn.'}${narrated ? ' This town carries a narrative: the choice between the narrative and the raw simulation is one selection of two in the bar, “Narrated” and “Raw”, the view shown selected; the chip and the one button that flips are not drawn.' : ''} Nothing is stored.${draft ? '' : ` ${MOUNTED_LINE}`}`}</p>
+    </SampleNote>
+  );
+}
+
+/** LOOK FRAME 7, unit M3: the one line every page whose rail is the mounted part carries in its index entry. */
+export const MOUNTED_LINE = 'The rail on this page is the live part (organic/DossierRail.jsx) mounted as the app mounts it, its state reached through the store and the device as a user reaches it, its markup kept without script.';
+/** The index entry of the two pages unit M3 adds: edit mode, and a first narration running. */
+function MountedNote({ townId, name, tab, face }) {
+  return (
+    <SampleNote title={`The frame · the owner’s rail · ${face === 'edit' ? 'edit mode' : 'a first narration running'} · ${tab} · ${name} (${townId}) · a sample, unrouted`}>
+      <p>{`${face === 'edit' ? 'In edit mode the rail stands with the section list and, under “Actions”, edit mode’s paid verb alone, in its own words and cost.' : 'A first narration is running: its verb in the rail is inert and its line under it says the progress in the live words, with no star.'} ${MOUNTED_LINE}`}</p>
     </SampleNote>
   );
 }
@@ -310,7 +328,7 @@ export function BarNote({ townId, name, tab, face, host, shut }) {
   const same = host.title === name;
   return (
     <SampleNote title={`B2 · the bar's read-only form · ${face === 'gallery' ? 'the Gallery' : 'the players’ link'} · ${tab} · ${name} (${townId}) · a sample, unrouted`}>
-      <p>{`Under the host's own head${face === 'gallery' ? ', whose line now keeps only what the bar does not say (the terrain and the day it was shared; the tier and the population are the bar’s)' : ' as it prints it today'}, the bar says which town this is and offers no verb: no way back, no rename. ${same ? 'The host prints the town’s name as its title, so the bar does not say it again.' : `The host's title (“${host.title}”) is not the town's name, so the bar prints the name; each is printed once.`} The seal is drawn as the live bar has it, on every face. The threat and the stress are clerk's words. ${shut ? 'The rail is shut: your ribbon alone is left, its spoken name “Show sections”.' : 'The rail holds the list alone: a visitor has none of your verbs.'} “How this was simulated” stays the band it is today and is not drawn here.`}</p>
+      <p>{`Under the host's own head${face === 'gallery' ? ', whose line now keeps only what the bar does not say (the terrain and the day it was shared; the tier and the population are the bar’s)' : ' as it prints it today'}, the bar says which town this is and offers no verb: no way back, no rename. ${same ? 'The host prints the town’s name as its title, so the bar does not say it again.' : `The host's title (“${host.title}”) is not the town's name, so the bar prints the name; each is printed once.`} The seal is drawn as the live bar has it, on every face. The threat and the stress are clerk's words. ${shut ? 'The rail is shut: your ribbon alone is left, its spoken name “Show sections”.' : 'The rail holds the list alone: a visitor has none of your verbs.'} “How this was simulated” stays the band it is today and is not drawn here. ${MOUNTED_LINE}`}</p>
     </SampleNote>
   );
 }

@@ -466,8 +466,13 @@ describe('THE SECTION LIST, LIVE: R7, R8 (what it is called, and where it is not
     const print = CSS.slice(CSS.indexOf('@media print'));
     expect(print).toMatch(/\.lk-sl-list, \.lk-sl-jump \{ display: none !important; \}/);
     const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
+    // LOOK FRAME 7, unit M3: the look samples' registry names the sheet's path as a literal, to inline the sheet into the rail
+    // sample pages, which mount the rail's part (src/components/organic/samples/look/LookRailMount.jsx). That one literal in
+    // that one file is set aside; an import of the component or of its sheet, there or anywhere, is still a user.
+    const REGISTRY = join('components', 'organic', 'samples', 'look', 'registry.jsx');
+    const textOf = (p) => { const t = readFileSync(p, 'utf-8'); return p.endsWith(REGISTRY) ? t.split("'src/components/organic/sectionList.css'").join('') : t; };
     const users = walk(resolve(ROOT, 'src')).filter((p) => /\.(jsx?|mjs|tsx?)$/.test(p) && !p.endsWith(join('organic', 'SectionList.jsx')))
-      .filter((p) => /organic\/SectionList(\.jsx)?['"]|from '\.\/SectionList(\.jsx)?'|sectionList\.css/.test(readFileSync(p, 'utf-8')));
+      .filter((p) => /organic\/SectionList(\.jsx)?['"]|from '\.\/SectionList(\.jsx)?'|sectionList\.css/.test(textOf(p)));
     // the rail's part (LOOK FRAME 6, unit R1) carries the list, and nothing mounts the rail (tests/ui/dossierRailLive.test.jsx)
     expect(users.map((p) => p.slice(resolve(ROOT, 'src').length + 1))).toEqual([join('components', 'organic', 'DossierRail.jsx')]);
     // The app may not import the samples: the component imports none, and no copy of the sample's names is left in it.
