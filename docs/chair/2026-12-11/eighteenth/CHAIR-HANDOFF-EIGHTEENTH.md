@@ -4113,3 +4113,92 @@ The pick-up file beside this one is kept current; this file is the record of rul
     PEOPLE 1 NOW STANDS BEFORE LOOK LEDGER 5: the people's twin is the longer road to a switch (a guard, a twin, a
     players' page, a security reader), and K5 with unit L is one sitting that nothing but two switches waits on. If
     two places are free at once, both are seated.
+- **E-71 THE OWNER'S WORD ON ORDER: BY GROUP, THEN A TO Z; LOOK FRAME 4's LAST COMMIT AND LOOK FRAME 5 SEATED; POWER'S
+  ROW AND THE HINT'S PANEL; CREATE'S (m) RULED (written 01:20 UTC on 2026-12-12).**
+  - 1. PUSH 69 LANDED: `EXIT 0`, the remote equal to the head, 6982e03b1c00b7de3eaac187c2a671b34865a8b4, at 01:12 UTC.
+  - 2. THE OWNER'S WORD, at 01:13 UTC on 2026-12-12, as he looked at the rebuilt Economics tab in the pictures of
+    00:53 UTC, verbatim: "I'm I would like for economic flows, institutions, etc to be organized by grouping and then
+    alphabetically wherever possible (as I'm looking at the rebuilt economic flows. And anywhere else in the dossier
+    where it makes sense to organize them alphabetically". ANSWERED AT 01:16 UTC, no question asked. THE RULE, the
+    chair's reading of his word, told to him line by line and his to strike:
+    - (a) EVERY LIST OF NAMED THINGS ON A REBUILT TAB STANDS BY ITS GROUP, THE GROUP NAMED ONCE, AND A TO Z BY NAME
+      INSIDE THE GROUP.
+    - (b) THE TEST FOR AN EXCEPTION: WHERE THE PAGE PRINTS THE THING AN ORDER FOLLOWS, THAT ORDER STAYS, because A to
+      Z would bury what matters: a share (Power's roster and, after it, its cards), an amount (an account's rows,
+      largest first), a date (History), a sequence (the food account's rows, the five steps, a flow's own chain from
+      source to output), the user's own order (his notes). Where the page does not print it, A to Z.
+    - (c) A TO Z MEANS: by the name as printed; capitals and accents not counted; a leading "The", "A" or "An" not
+      counted; digits by value; equal names in the order handed; the same result on every device and in the tests. A
+      search's hits and a filter's cards keep the list's order.
+    - (d) THE GROUPS' OWN ORDER is the tab's own sequence where it has one (Institutions' and Services' categories;
+      the powers' order of standing on People; the stages on Resources; the flows' kinds in the model's own sequence),
+      and A to Z where it has none. A CATEGORY IS SAID ONCE, BY A GROUP LABEL; A STATUS STAYS THE CLERK'S WORD ON ITS
+      CARD.
+    - (e) TAB BY TAB, PRE-RULED; each is confirmed by its builder's measure, which stops on a list where the code says
+      otherwise. ECONOMICS: the flows by the kind each card prints today, each kind a group label with its count, A to
+      Z inside, and a card under a label no longer prints its kind; the service economy A to Z; Exports, Imports,
+      Produced locally and the criminal chains A to Z; trading partners A to Z, and each partner's goods; the custom
+      chains active before unavailable and A to Z inside; Income sources by share, the food rows and a flow's own
+      lines as today. RESOURCES: the cards in the stages' sequence, A to Z inside a stage; the rolls of grounds and of
+      commodities A to Z; the gaps and the export potential as the measure finds them (by severity or by value where
+      the page says it, else A to Z). INSTITUTIONS AND SERVICES: each category once, in the tab's own sequence, A to Z
+      inside. POWER: unchanged, by share. PEOPLE: the groups as E-70 point 7 (b) has them; INSIDE A GROUP THE CARDS
+      STAND A TO Z. E-70 point 7 (c) kept the live order there, which follows an influence figure the look no longer
+      prints, so that the order read as chance: AMENDED; who leads is said by the role on his line. RELATIONSHIPS,
+      HISTORY and the tabs not yet measured: by the rule, at their measures.
+    - (f) ONE HELPER HOLDS THE RULE, `src/design/organic/lookOrder.js` on the look's own lane, built first by LOOK
+      LEDGER 5 (its unit O1) and picked by every family as a kit commit is picked. No twin sorts a list by a
+      comparison of its own.
+    - (g) THE LIVE TABS ARE NOT EDITED: the order arrives with each tab's switch. THE PDFS AND THE OTHER EXPORTS KEEP
+      TODAY'S ORDER until their own pass (the reading of the exports, owed); he is told so.
+    - (h) THE GUARDS: a twin's order arm holds the ruled order (the live list's members, each matched by its address
+      or its name, in the helper's order) and its words are compared member by member; one pending line a tab, "by
+      group, then A to Z (the owner's word of 2026-12-12)". Plants: two members of a group out of order; a group's
+      label printed twice; a member under another group's label.
+    - (i) THE PLACES: his word of tonight goes before the queue. THE NEXT PLACE THAT FREES GOES TO LOOK LEDGER 5,
+      whichever chain frees it; that chain's successor takes the place after. LOOK PEOPLE 1 is seated once unit O1's
+      sha is on the record, so that it picks the helper at its seating. E-70 point 9's order of the fourth place is
+      amended so. LOOK LEDGER 5's start file is rewritten: O1; O2 (the two ledger twins take the order, a minting
+      after it for his pictures); K5; K6 (point 5 (c)); unit L; one more minting. LOOK LEDGER 3's three units go to
+      its successor. LOOK PEOPLE 1's start file is amended by one paragraph.
+  - 3. LOOK FRAME 4's LAST COMMIT, c2fc005c69bf5dc8f756a20726db5d59dd42ef91 (STATE only): the list's guard timed three
+    times, one after another on a quiet container, 349.72 s, 347.29 s and 374.60 s, each 24 of 24 green. THE MIDDLE
+    ONE PASSES FIVE MINUTES: the guard is narrowed in the form of E-40 point 4 (ii) by the successor, first. The seat
+    was read idle with nothing unpushed at 01:11 UTC; the harness counted 540,174 where its own line said 315,000.
+  - 4. LOOK FRAME 5 SEATED at 01:13 UTC, `session_01FE9mEw4k65U1e7kUv4Qg4P`, by pointer, on
+    `lane/dossier-look-frame-2026-12-11` at c2fc005c69bf5dc8f756a20726db5d59dd42ef91 (read by name at 01:13 UTC), the
+    record at 6982e03b1c, the start file of 01:09 UTC. Five things newer than the file went in its seating message:
+    the narrowing of the list's guard goes first, before the owner's bar; the three rulings on the bar are the
+    record's; K5 is picked at its minting only if the record names it by then; the chair takes the owner's pictures
+    itself; its line with the calibration of point 3.
+  - 5. LOOK HOUSES 6, POWER.
+    - (a) THE GUARD WHOLE AND GREEN ON THE FINAL TWIN, 20 of 20 in 260 s (every state on both fixture towns, eight
+      hand-built cases, eighteen births, the two-state arm on all sixty): under five minutes, so it runs whole in
+      every run. The plants were running at 01:06 UTC; the twin's commit follows them.
+    - (b) THE ROW FOR THE SIGNING, sent before the commit (the twin's file by its sha256,
+      4c6ee9eb4125728c8cb29863f043f505f06ea22f18f0a270cda42216b64edce0): in
+      `tests/lint/.prose-numerics-baseline.json`, rows 183 to 184; the kind of the row 124 to 125 against its reviewed
+      ceiling of 123; the other kind unmoved at 43 against 42; the total 183 to 184 against 181. The base stood over
+      its ceilings by its own rows; the one row is the twin's line that prints a power's share. IT IS AS E-66 POINT 4
+      (b) RULES: one row, no ceiling raised. THE CHAIR SIGNS ON THE RECORD ONCE IT HAS READ THE PUSHED DIFF; not yet
+      signed.
+    - (c) THE HINT'S PANEL AT 390 IS CUT OFF, found by the seat on the last roster row: the panel runs from 181 to 490
+      in a window of 390 and loses its middle; at 1440 it reads whole. Not cured by the seat, rightly. RULED: it is
+      the kit's, A NEW UNIT, K6: A HINT'S PANEL STAYS INSIDE THE WINDOW, on the look's own lane (LOOK LEDGER 5), and
+      Power's switch waits on it. The hint stays on the jump: what a screen reader hears does not depend on the panel.
+  - 6. SITE-PAGE CREATE S, (m): THE MEASURE ACCEPTED AND ITS THREE RULED (01:10 UTC).
+    - (a) THE CENSUS IS RE-MADE BY ITS OWN TOOL ALONE, 1032 and 1033 acts to 1415 and 1416, and the table explains
+      every act: thirteen heads gain the state that says whether they are open (Institutions' eleven categories,
+      Trade's two lists) and are opened where they were pressed; 396 acts a tier are new, the cards and goods inside
+      those heads, each one key of one bag, none forged; 1019 acts stand in both with every request equal and the
+      order kept, free and paid. (m) is built red first; the old rows and the new stand side by side in the lane's
+      STATE; THE CHAIR SIGNS ON THE RECORD ONCE IT HAS READ THE DIFF. A row that moves otherwise is a STOP.
+    - (b) THE ARM OF THE WALK UNDER A TYPED TEXT is edited, to hold more than before: under a text every card's act is
+      matched to its census row by name with its request equal; the only acts a text shows that the census does not
+      hold are heads standing open, each proved to be such a head and each sending nothing; the arm's old exemption
+      goes. Three plants, each red.
+    - (c) THE POLITE REGION: its words are the page's own; the colon and the full stop that join them are accepted,
+      the last sentence closing with a full stop too; written after 500 ms of an unchanged text, emptied when the text
+      changes, never on a key.
+    - (d) NAMED, NOT BUILT: a head's name for a screen reader runs its label, its count and its arrow together.
+  - 7. THE COUNT IS FOUR: SERVER-VEIL 17, LOOK HOUSES 6, SITE-PAGE CREATE S, LOOK FRAME 5.
