@@ -33,7 +33,7 @@ import EntityLink from '../../primitives/EntityLink.jsx';
 import CardVoice from '../../primitives/CardVoice.jsx';
 import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
-import { captureLabelOf, archetypeLabelOf, kindLabelOf, seatListTitle, shareKnown, chipDirection, PANEL_PLACE, PANEL_RANK_WORD, titleAfter } from './powerView.js';
+import { captureLabelOf, archetypeLabelOf, kindLabelOf, seatListTitle, shareKnown, chipDirection, PANEL_PLACE, PANEL_RANK_WORD, titleAfter, seatShownOf, rosterShownOf, ladderShownOf, webShownOf, supportShownOf, panelShownOf } from './powerView.js';
 
 /**
  * proving/PowerRegister.jsx: THE PROVING POWER TAB (LOOK HOUSES 6, 2026-12-12): the live Power tab
@@ -118,7 +118,7 @@ function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader, a
     <div className="lk-power-seat">
       <SectionFold head={seatListTitle(powers)}>
         <p className="lk-power-caption">Who holds and who contests the seat. Open a power to see the institutions behind it.</p>
-        {powers.map((p, i) => {
+        {seatShownOf(powers).map((p, i) => {
           const isRuler = p.role === 'ruler';
           const support = factionSupport.get(p.name) || [];
           const risk = isRuler ? rulerRiskOf(settlement) : null;
@@ -135,7 +135,7 @@ function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader, a
             </Entry>
           );
           if (!support.length) return <div key={`${p.name}-${i}`} className="lk-power-at">{entry}</div>;
-          const groups = groupSupportByBasis(support);
+          const groups = supportShownOf(groupSupportByBasis(support));
           return (
             <div key={`${p.name}-${i}`} className="lk-power-at">
               <Fold summary={entry}>
@@ -176,7 +176,7 @@ function TheFactions({ settlement, roster, reader, audience, rowRefs }) {
   return (
     <div className="lk-power-roster">
       <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`}>
-        {roster.map((row, i) => {
+        {rosterShownOf(roster).map(({ row, at: i }) => {
           const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {};
           const members = membersByRank(settlement?.npcs || [], r.name);
           const memberCount = members.length;
@@ -230,7 +230,7 @@ function TheWeb({ groups, conflicts = [] }) {
     <div className="lk-power-web">
       <SectionFold head={`The Web (${edgeCount})`}>
         <p className="lk-power-caption">How the powers stand to one another, grouped by the kind of tie.</p>
-        {groups.map((g) => (
+        {webShownOf(groups).map((g) => (
           <div key={g.kind} className="lk-power-kind">
             <GroupLabel count={`(${g.edges.length})`}>{kindLabelOf(g.kind)}</GroupLabel>
             {g.edges.map((e, i) => {
@@ -269,7 +269,7 @@ function Face({ face }) {
   return <EntityLink id={entityIdFor('npc', face, face.name)} type="npc" fallback={face.name} style={LOOK_LINK_STYLE} />;
 }
 function WhoRunsThisTown({ settlement }) {
-  const view = dmPowerViewOf(settlement);
+  const view = panelShownOf(dmPowerViewOf(settlement));
   if (!view) return null;
   return (
     <div className="lk-power-dm">
@@ -328,9 +328,9 @@ function WhoRunsThisTown({ settlement }) {
 }
 
 /** PowerTab's ladder: per power its name, its churn word, its desk line, and its rungs as a schedule. */
-function TheLadder({ settlement, factions, publicDossier, playerView }) {
+function TheLadder({ settlement, factions, roster, publicDossier, playerView }) {
   if (!hasLadder(settlement)) return null;
-  const rows = powerLadderRowsOf(settlement, factions);
+  const rows = ladderShownOf(powerLadderRowsOf(settlement, factions), rosterShownOf(roster));
   if (!rows.length) return null;
   const columns = [{ key: 'rank', label: '' }, { key: 'name', label: '' }, { key: 'measure', label: '' }];
   return (
@@ -421,7 +421,7 @@ export function PowerRegister({ powerStructure: r, settlement: s, narrativeNote,
       <DeskBlock head="Crime and the hall" lines={undersideLines} settlement={s} />
       {!publicDossier && !playerView && <WhoRunsThisTown settlement={s} />}
       <DeskBlock head="Sides and combinations" lines={blocLines} settlement={s} />
-      <TheLadder settlement={s} factions={pf} publicDossier={publicDossier} playerView={playerView} />
+      <TheLadder settlement={s} factions={pf} roster={roster} publicDossier={publicDossier} playerView={playerView} />
     </Surface>
   );
 }

@@ -13,7 +13,12 @@
  *   2. PowerStrata's ARCHETYPE_LABEL, RELATIONSHIP_META's labels (metaFor's fallback), `seatListTitle`, `shareKnown`,
  *      `chipDirection`: ARCHETYPE_LABEL, kindLabelOf, seatListTitle, shareKnown, chipDirection;
  *   3. WhoRunsThisTownPanel's PLACE, RANK_WORD, `carriesTitle`, `titleAfter`: PANEL_PLACE, PANEL_RANK_WORD, titleAfter.
+ * Section 4, THE OWNER'S ORDER (LOOK HOUSES 8, 2026-12-12), is the one place the register departs from the live order: each
+ * list as the chair ruled Power's rows (E-80 point 7 (c)), through the one helper; it orders what it is handed and changes
+ * nothing of it.
  */
+import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
+import { institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js';
 
 /** The live twin this view proves against (the mount walker's PROVING TWIN arm reads it). */
 export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/PowerTab.jsx']);
@@ -65,3 +70,69 @@ export const PANEL_RANK_WORD = Object.freeze({ 1: 'first', 2: 'second', 3: 'thir
 const carriesTitle = (/** @type {unknown} */ name, /** @type {string} */ title) => new RegExp(`(^|[^\\p{L}])${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'iu').test(String(name || ''));
 /** @param {{ name?: string, title?: string } | null | undefined} face */
 export const titleAfter = (face) => (face?.title && !carriesTitle(face.name, String(face.title)) ? `, ${face.title}` : '');
+
+// ── 4 · THE OWNER'S ORDER (his words of 2026-12-12; E-71 point 2 as E-73 point 2 amends it; the chair's rulings of Power's
+// rows, E-80 point 7 (c)). Every list of named things by its group and A to Z, through the one helper
+// (src/design/organic/lookOrder.js), each name as the register prints it; an order stays only where the page shows what it
+// follows. Content is not order: each function returns the things it is handed, every one, and adds or drops nothing. ──
+const houseNameOf = (/** @type {unknown} */ name) => institutionHouseLabel(/** @type {any} */ (name)) || 'Institution';
+
+/** P3, the seat's list: the ruler first (its word says so), then the contenders A to Z by name whatever their word. */
+export function seatShownOf(powers) {
+  const rulers = powers.filter((p) => p.role === 'ruler');
+  return [...rulers, ...orderByName(powers.filter((p) => p.role !== 'ruler'), (p) => p.name)];
+}
+
+/** The share a roster row prints (TheFactions: a share not known prints none). @param {any} row */
+export const printedShareOf = (row) => (shareKnown(row) ? row.power : '');
+
+/**
+ * P4, the roster: by the share each row prints, largest first, equal shares A to Z by the printed name; A to Z whole on a
+ * page where any row prints no share. Each row comes back with `at`, its place in the record (its jump's address and
+ * the focus's row stay its own).
+ * @template T @param {readonly T[]} roster @returns {{ row: T, at: number }[]}
+ */
+export function rosterShownOf(roster) {
+  const byName = orderByName(roster.map((row, at) => ({ row, at })), (x) => houseNameOf(/** @type {any} */ (x.row).name));
+  if (byName.some((x) => printedShareOf(x.row) === '')) return byName;
+  return byName.sort((a, b) => Number(printedShareOf(b.row)) - Number(printedShareOf(a.row)));
+}
+
+/** P7, the ladder's powers as the roster on this page; a power the roster does not hold after, as it stands. */
+export function ladderShownOf(rows, rosterShown) {
+  const names = rosterShown.map((x) => x.row.name);
+  const at = (r) => { const i = names.indexOf(r.f?.faction); return i < 0 ? names.length : i; };
+  return [...rows].sort((a, b) => at(a) - at(b));
+}
+
+/** The kind of no type (powerStrata :: groupRelationships), its group the web's catch-all. */
+const WEB_CATCH_ALL = Object.freeze([kindLabelOf('other')]);
+/**
+ * P1 and P2, the web: the kinds A to Z by label, the catch-all last; inside a kind the ties A to Z by the first name, then
+ * the second.
+ */
+export function webShownOf(groups) {
+  const tiesOf = (edges) => orderByName(orderByName(edges, (e) => e.pair[1]), (e) => e.pair[0]);
+  return orderByGroup(groups, { groupOf: (g) => kindLabelOf(g.kind), nameOf: () => '', catchAll: WEB_CATCH_ALL })
+    .flatMap(({ members }) => members.map((g) => ({ ...g, edges: tiesOf(g.edges) })));
+}
+
+/** P5, the houses behind a power: the groups as they stand (their labels are sentences, the last a catch-all), the houses A to Z inside. */
+export const supportShownOf = (groups) => groups.map((g) => ({ ...g, edges: orderByName(g.edges, (e) => houseNameOf(e.name)) }));
+
+/**
+ * P6, the owner's panel: the ruling three by rank and what a face lends, as they stand; a face's "also ... in" A to Z by the
+ * power's name; the guilds A to Z, their handlers A to Z, each handler's agents A to Z; the fronts by the house's printed
+ * label, then the face's name; the boosts A to Z.
+ */
+export function panelShownOf(view) {
+  if (!view) return view;
+  const faceName = (f) => f.name;
+  return {
+    ...view,
+    rulingThree: view.rulingThree.map((f) => ({ ...f, openPowers: orderByName(f.openPowers, (m) => m.powerName) })),
+    answers: orderByName(view.answers, (g) => g.guild).map((g) => ({ ...g, handlers: orderByName(g.handlers, faceName).map((h) => ({ ...h, agents: orderByName(h.agents, faceName) })) })),
+    fronts: orderByName(orderByName(view.fronts, faceName), (f) => institutionHouseLabel(f.house)),
+    boosts: orderByName(view.boosts, (b) => b.powerName),
+  };
+}

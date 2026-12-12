@@ -39,16 +39,102 @@ GATES BY NAME (04:53 to 04:54 UTC): THE SAMPLES' DRIFT GUARD (`organicSamples`) 
 20 against 19) and `proseNumerics` (its three ratchet lines) red as at the base; both walk `src/` alone and this commit
 changes nothing there. The signing tool on the minted tree, the commit's own (04:55 to 04:57 UTC): RED 202, LIST 202, EQUAL.
 
+## UNIT H2 ON POWER: THE REGISTER TAKES THE OWNER'S ORDER, ROW BY ROW AS RULED (E-80 point 7 (c))
+THE CHANGE, `src/components/organic/proving/powerView.js` (section 4, THE OWNER'S ORDER, every name through the helper,
+never edited) and its six call sites in `PowerRegister.jsx`:
+| Row | List | Old (the live tab's) | New (the register's) |
+|---|---|---|---|
+| P3 | the seat's list | the ruler, then the contenders by the coup's weight (a figure the page does not print) | the ruler first, the contenders A to Z by name whatever their word (`seatShownOf`) |
+| P4 | the roster | the record's order | by the share each row prints on the face that is looking, largest first, equal shares A to Z by the printed name; A to Z whole on a page where any row prints none (`rosterShownOf`; each row keeps its record place for its jump's address and the focus) |
+| P7 | the ladder's powers | the record's order | as the roster on that page (`ladderShownOf`) |
+| P1 | the web's kinds | a fixed sequence | A to Z by label, the kind of no type ("other", as the live tab prints it) a catch-all last (`webShownOf`) |
+| P2 | the ties inside a kind | the record's order | A to Z by the first name, then the second |
+| P5 | the houses behind a power | the record's order inside each group | A to Z inside each group, the groups as they stand (`supportShownOf`) |
+| P6 | the owner's panel | the view's order | guilds, handlers, agents, boosts and a face's "also ... in" A to Z; fronts by the house's label, then the face; the ruling three by rank and what a face lends as they stand (`panelShownOf`) |
+No word, figure or attribute is added or taken away (the guard's words arm holds the multiset equal).
+ONE FACT FOR THE CHAIR: a tie of no kind prints its group's word "other" in lower case on the live tab and the register
+alike (`kindLabelOf('other')`); E-80 point 7 (c) says "Other". The word is not changed (a layout seat changes no word); the
+group stands last as ruled.
+THE GUARD (`tests/ui/powerRegisterProves.test.jsx`), on this lane's pattern: the live page is read with each list's members
+SET IN THE RULED ORDER (`inRuledOrder`: each member moved whole by its top node under the members' common parent, its figures
+and its kept detail with it, then put back), each key as the live page prints it on the face that is looking (a roster row's
+share read off the row; a name as printed). The order arm's lists grow by the houses behind each power (each group's sentence
+with each house, so the groups' sequence is held equal to the live tab's), and the owner's panel: the ruling three by rank, a
+face's "also ... in", the guilds, each guild's handlers, each handler's agents, the fronts, the boosts. Arms (h) and (k) find a
+power's roster entry and card by its name and address, no longer by its record place. THREE HAND-BUILT CASES, each with its
+non-vacuity: "a tie of no kind, the catch-all" (look-city, a tie with no type, where a named kind stands after "other" by A to
+Z alone); "a ladder of two powers, the record and the roster apart" (power-metropolis-3, the corpus's one roster the share
+reorders); "a ruling face also in two powers" (look-city, two memberships written Z to A). ONE PENDING LINE, old beside new
+with its counts: "BY GROUP, THEN A TO Z (the owner's words of 2026-12-12), Power's rows as ruled", resting on E-71 point 2,
+E-73 point 2 and E-80 point 7 (c).
+THE ROSTER'S COUNTS (P4; MEASURED by a scratch test outside the repository, 05:13 to 05:15 UTC, on the 62 towns of the corpus
+and the fixtures, each face apart): owner's face 7 of the 44 pages with two or more rows move, players' face 7 of 44 (the same
+towns: power-city-9 and power-metropolis-0, 1, 3, 4, 6, 9); one (power-metropolis-3) by the figure, six by equal shares now A
+to Z. No page prints a row without a share on either face (so no page of the corpus stands A to Z whole; the hand-built old
+roster shape does).
+RED AT ITS BASE (302bfccfca, the finished guard in a scratch worktree over the base's register, 05:45 to 05:49 UTC): 13
+of 20 red (the table on the fixture towns, the hand-built cases and every size's births; the two states on every size), the
+faults in the seat's powers (559 lines), the web's kinds (535), the houses behind each power (451), the roster (94), the ties,
+the handlers and the figures' order; arms (f), (g), (h), (i) and (k) green there as at the tip.
+GREEN AT ITS TIP: the whole file, 20 of 20, in 234 s (05:14 to 05:18 UTC); after the ladder case and the ruling three's list,
+the fixture towns and hand-built cases again green (05:20 UTC). The every-run arm stays as built (E-40 point 4 (ii)).
+PLANTS (each alone in `powerView.js`, the fixture towns and the hand-built cases; 05:22 to 05:43 UTC; the boosts' plant on the
+corpus's every-run births, no fixture or hand-built town holding two boosts out of the view's order):
+| Plant | Arm that reds |
+|---|---|
+| houses: two members of a group out of order | the houses behind card N |
+| houses: the groups out of their live sequence | the houses behind card N |
+| web: two groups out of order | the figures' order; the web's kinds |
+| web: a group said twice | the words (the players' register prints more) |
+| web: a member under another group's word | the figures' order; the ties |
+| web: two ties of a kind out of order | the ties |
+| web: the catch-all before a named group | the web's kinds (the hand-built catch-all) |
+| roster: by name alone, the figure not followed | the roster; the figures' order; the ladder; the jumps' descriptions |
+| seat: the ruler not first | the seat's powers; the figures' order |
+| ladder: the record's order | the ladder's powers (the hand-built ladder of two) |
+| panel: the guilds in the view's order | the panel's guilds |
+| panel: a face's "also ... in" in the view's order | also of ruling face N (the hand-built face) |
+| panel: the ruling three out of rank | the ruling three, by rank |
+| panel: the fronts by the face alone | the fronts |
+| panel: the boosts in the view's order | the boosts (corpus arm) |
+Each red; the file restored, sha256 equal (powerView.js 009ca669c679c8df072696f52796bd352e643edd6ef68302706093d704a67768).
+GATES BY NAME (05:50 to 05:52 UTC): `lookOrder`, `organicHousesTowns`, `organicSamples` (the drift guard, green), `organicVars`,
+and the `chartProportionCensus`, `dossierMountRegistry`, `houseDescReader`, `nameListColumns` and `settlementMapSurfaceAllowlist`
+walkers with `institutionLabelSeam.census`: 123 of 123. THE BASE'S REDS, NO MORE: `houseDescReadCensus` (20 against 19) and
+`proseNumerics` (its three lines) fail with fault lines equal, line for line, to the base's (a first draft split the
+register's import line and moved the ratchet's recorded `{r.power}` from line 195 to 196; the line was joined again and the
+diff of the two runs' fault lines is empty). eslint clean on the three files. THE WHOLE FILE ONCE MORE on the final files before the push: 20 of 20 in 213 s (05:51 to
+05:54 UTC). The signing tool on the commit's own tree (05:54 to 05:56 UTC): RED 202, LIST 202, EQUAL.
+
 ## FOR THE OWNER (LOOK HOUSES 8; old beside new; nothing live changes until each tab's switch)
 - The sample pages now show his order: on Institutions' city pages each house's "Backs" and "Services" name their powers and
   services A to Z (before: the strongest backer first; the record's order); on Services' city pages "Food & drink" stands
   before "Goods & crafts". The houses, the runs and every other line stand as before.
+- Power (the proving tab; nothing live changes until its switch): the seat lists the ruler first and the contenders A to Z
+  (before: by the coup's weight, which the page does not print); the roster by each power's printed share, largest first,
+  equal shares A to Z (before: the record's order; on 7 of 44 pages a face, mostly equal shares now A to Z); the ladder's
+  powers as the roster; the web's kinds A to Z ("Competitive", "Corrupted", "Dependent", "Subordinate", "Symbiotic",
+  "Tense"), a tie of no kind last, and the ties inside A to Z; the houses behind a power A to Z inside each group; on the
+  owner's panel the guilds, handlers, agents, boosts, fronts and a face's "also ... in" A to Z, the ruling three by rank.
 
 ## FOR THE OWNER'S SIGNING (LOOK HOUSES 8)
 - Nothing new. LOOK HOUSES 7's `MAX_BYTES` (400,000 to 450,000) stands with the chair.
 
 ## FOR THE JOINER (LOOK HOUSES 8)
 - The samples' drift guard is green again on this branch from the first minting's commit.
+- Power's guard (`tests/ui/powerRegisterProves.test.jsx`) holds the register in the owner's order from H2 on Power's commit;
+  its every-run arms take about four minutes.
+
+## RESUME PLAN (LOOK HOUSES 8; a successor can start here alone)
+1. Fetch this branch by name and stand at its tip; `npm ci`; the signing tool EQUAL (202, 202). Read this section whole.
+2. DONE: the first minting (302bfccfca); H2 on Power (the commit after it).
+3. NEXT, UNIT P3, POWER'S PAGES (the second minting), as `START-LOOK-HOUSES-7.txt` words it: fetch the chair's record first;
+   if it names a commit of the kit beyond the five (K5, K6), pick each whole in the record's order (with K5, do what the
+   record orders of the bill's sheet; K5 named with nothing ordered for the bill is a STOP); if it names none, mint with the
+   kit as it stands and say so. Power's four pages, both towns and both faces, the register mounted as the host mounts the
+   live tab, the names resolved as the app resolves them; proof: no page outside those named moves a byte.
+4. OWED, NOT BUILT UNLESS THE RECORD ORDERS IT: the one function of the word a supply line's state prints, picked when the
+   record names its commit; Institutions' twin then prints a house's mark through it as the live tab does.
 
 # LOOK HOUSES 7 (the eighteenth chair; `git rev-parse HEAD` at seating: 588e4bc32c4610e821d5789e0c446c986a216b7d, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 02:24 UTC on 2026-12-12; the record at e868c5e4f1)
 
