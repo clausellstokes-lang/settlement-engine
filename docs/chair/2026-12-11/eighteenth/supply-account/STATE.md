@@ -1,3 +1,34 @@
+# SUPPLY 5: STATE (the one supply builder of the eighteenth chair; this section first)
+
+a32e9da9a2b1f96b150a4275650d99ae8fa12666
+
+Seated by pointer on `lane/supply-account-2026-12-12`, its one writer from now; the lane by name at the expected tip
+above. The checkout stood at `0879a6906a` (a strict ancestor, 31 behind, nothing ahead, clean): fetched by the explicit
+refspec, fast-forwarded with --ff-only; HEAD equal letter for letter. Start file `prompts/START-SUPPLY-5.txt` on the record
+at `87c45377c6` (its first paragraph ends "written 15:54 UTC on 2026-12-12)"). Unit 0 (the townsfolk's cloth, E-116 point 9
+(d)) was built by SUPPLY 4 at the tip and accepted by the chair. SUPPLY 4's sections follow below, whole.
+
+## THE BASE (sent 16:08 UTC)
+
+| Check | Result |
+|---|---|
+| The five supply test files by name | 725 of 725 |
+| Type ratchet | 167, ceiling 167, exit 0 |
+| Domain strict | 1113, ceiling 1113, exit 0 |
+| Lint | exit 0 (0 errors; warnings outside the lane) |
+| Red at the base | none |
+
+## X'S ONE MESSAGE (sent 16:12 UTC; the turn ended for the chair's line)
+
+Measured by the new `tools/x-measure.mjs` (output `data/X-measure.md`), the account as it stands. The export names resolve:
+carried 3,937, service 2,307, class 216, condition 82, nothing 71. PROPOSED: `input.listed` (carried goods of the record's
+export list, by the laws' `goodsOfListName`); output `must`, `may` (sorted, bars applied, empty with the road closed) and
+`goods[g].pool`; a MAY good sold where listed (`soldBecause: 'listed'`), else held `taken`. MEDIANS (H1 counted a taker,
+thorp to metropolis): MUST 3, 4, 5, 4, 3, 2; MAY 1, 2, 6, 13, 38, 48; listed MAY 0, 0, 1, 2, 5, 4 (H1 not counted: MUST 4,
+5, 7, 11, 22, 25). ASKED: (a) H1 a taker (leaning yes); (b) the bar's eaten set: the letter (eat, alsoEat, the held foods)
+refuses 369 listed sales, without alsoEat 186 (leaning the letter); (c) a listed good refused (a bar; arms made to order
+22) counted by law 4 under the label `refused`.
+
 # SUPPLY 4: STATE (the one supply builder of the eighteenth chair; this section first)
 
 Seated by pointer on `lane/supply-account-2026-12-12`, its one writer from now; the lane by name at the expected tip
