@@ -8,7 +8,7 @@ Branch `lane/supply-check-2026-12-12`, cut at the commit above (the tip of `lane
 10:15 UTC on 2026-12-12)"); the record stood at `4f5b26d9bad13244c650ad82cf22018cad9035f2` at seating, E-101 its newest
 entry. This seat changes no source, no test and no table; it writes this folder alone.
 
-Written 10:36 UTC on 2026-12-12; R2 and R4 added 10:41 UTC; R9, R5, R3, R6, R10 10:47 UTC.
+Written 10:36 UTC on 2026-12-12; R2 and R4 added 10:41 UTC; R9, R5, R3, R6, R10 10:47 UTC; R7, R8, K-tables 2 and the close 10:57 UTC.
 
 ## THE BASE (first message, sent 10:25 UTC)
 
@@ -146,10 +146,69 @@ siege. For a page to choose its first twelve truly the record would have to hold
 town takes (the making houses' count and scale beside the takers' count); today it holds neither. R3: the thorps buy salt
 (92), grain (40) and a palisade's timber (22): HOLDS.
 
-## ROWS NOT YET READ, IN THE START FILE'S ORDER
+## R7 THE ACCOUNT AGAINST TODAY'S RECORD: A CLASS (one, small), sent 10:50 UTC
 
-R7, R8; then the close. K-tables 2 (the houses of prayer's wants) is awaited from the chair: the
-two tables taken again into the worktree, the one run made again, and what moved said.
+`data/r7-account-vs-today.md` (`tools/c9-r7.mjs`), the words in `data/r7-verdicts.json`: all 167 rows (the fifty largest
+differences each way on each list, fewer where fewer differ). Brought in: ACCOUNT 64, TODAY 4, NEITHER 6. Sold: ACCOUNT 33,
+TODAY 23, NEITHER 37. TODAY's brought-in rows are K5's wants (incense, candles, sacred books; cured by K-tables 2) and R3-1's
+cloth; TODAY's sold rows are R11's (the townsfolk's own) and the services H3 lets stand (the account lists carried goods
+only); NEITHER is every craft sold from every maker (R11). NEW, R7-1 A RIVER OR SEA TOWN BUYS ITS FISH: `SUPPLY_PLACE_GIVES`
+gives conditions only, so the fish markets of 32 towns with a river or a coast bring fish in (r2r-town-3, r2r-town-31,
+r2r-town-35); the measure, the engine's own `LAND_GIVERS` (a port or river route gives fish); the proposal, `water:river` and
+`water:coast` give fish. Seen (NEITHER): feathers bought for fletchers in 179 towns; canvas, which no recipe takes or makes.
+
+## R8 TWELVE TOWNS READ WHOLE: A CLASS (one, new), sent 10:52 UTC
+
+`data/r8-towns.md` (`tools/c10-r8.mjs`). The twelve by the rule of 10:29 UTC: r2r-thorp-0, r2r-thorp-9, r2r-hamlet-1,
+r2r-hamlet-0, r2r-village-0, r2r-village-21, r2r-town-0, r2s-under_siege-town-0, r2r-city-0, r2s-under_siege-city-1,
+r2r-metropolis-0, r2r-metropolis-14 (the second of each tier with no road). NEW, R8-1 A DEPOSIT GIVES WITH NO HOUSE (the mirror
+of R1-2): a sound ground gives its goods with no house (E-94), also the grounds a deposit house wins (quarry, iron, coal, salt
+flats, desert salt): 322 towns, a good of it sold in 229 (a thorp of eleven sells stone from a quarry nobody works); the
+measure, the chair's own K2 from the catalogue's sentences (a deposit is worked by its house); the proposal, a deposit
+ground gives only where a house that wins it stands at work, else it lies unworked (law 5's lawful class); gems (115 towns)
+and precious metals (91), which no recipe wins, the same. Every other odd line of the twelve is a class already named (R11,
+R4-1, R2-2, R2-1, R3-1, R3-2, R1-1).
+
+## K-TABLES 2 (`da24980bda8f0e0f69debd063aa45bc35de958d9`, the record's E-103 point 2: passed at 10:34 UTC), ONE RUN AGAIN
+
+`data/k2-moved.md` (`tools/c11-moved.mjs`), `data/classes-k2.md`. Only `src/data/supplyRecipes.js` differs (sha256
+`ba186bfc2089...`); taken into the worktree only. WHAT MOVED: no house's state; nothing sold; brought in, candles 0 to 264
+towns and incense 0 to 464 (today's record: 263 and 410); breaches law 1 4,809 to 5,128, law 3 3,606 to 3,197, law 8 75 to
+216, law 10 15,353 to 15,672; the median list brought in, village 4 to 6, town 11 to 12, city 18 to 19, metropolis 19 to 20.
+OF THE CLASSES ONLY R2-1 MOVED: 358 to 472 towns, as incense is made by no house and given by no ground. No thorp brings a want
+in (E-101 point 8 (g) holds at K-tables 2 by the corpus).
+
+## THE CLASSES, ORDERED BY TOWNS TOUCHED (`data/classes.md` on K-tables 1, `tools/c12-classes.mjs`)
+
+| Class | Towns (of 720) | Three towns | The measure | Proposal |
+|---|---|---|---|---|
+| R11-1 WHAT IS SOLD: the end of a made good sells what the townsfolk live on | 654 (the message said 657: three towns whose only struck sale was a town's over crop, which C+R+O keeps) | r2r-village-0, r2r-village-1, r2r-village-2 | the engine's own lists (a choice by tier and by house); sense | C+R+O |
+| R4-1 A GROUND GIVES A WORKED OR FINISHED GOOD | 569 | r2r-thorp-0, r2r-thorp-1, r2r-thorp-2 | the goods table's own kinds | grounds give raw goods; the rest to their houses |
+| R2-2 MADE AND SOLD, TAKEN BY NO ONE | 494 | r2r-thorp-4, r2r-thorp-5, r2r-thorp-6 | sense; a taker missing | the trades' takers, or struck |
+| R2-1 BOUGHT EVERYWHERE, MADE NOWHERE | 358 (472 at K-tables 2) | r2r-village-4, r2r-village-26, r2r-city-0 | E-80 point 4 (d) | a maker for each |
+| R8-1 A DEPOSIT GIVES WITH NO HOUSE | 322 | r2r-thorp-0, r2r-thorp-1, r2r-thorp-2 | K2's own reading of a deposit | gives only with its house |
+| R3-2 NO FUEL | 312 | r2r-town-0, r2r-city-2, r2r-metropolis-3 | sense (the start file) | burn a need that buys |
+| R3-1 NO CLOTH, NO TOOLS IN A SMALL TOWN | 308 | r2r-thorp-0, r2r-hamlet-1, r2r-village-1 | the engine's basic imports | wear and metal goods needs from the thorp |
+| R9-1 SUPPLIERS THAT MAKE NOTHING OF THEIR CATEGORY | 280 | r2r-hamlet-10, r2r-city-0, r2r-town-51 | the engine's table, its supplier side | the tables agree; bows serve arms |
+| R1-1 MAGIC STRAINED NEARLY EVERYWHERE | 202 | r2r-city-0, r2r-city-1, r2r-metropolis-0 | E-80 point 4 (g) | ley line a use |
+| R10-1 NO WORD OF THE FIVE (short for its own ground) | 200 | r2r-thorp-8, r2r-hamlet-10 | E-87 point 6 | a sixth word |
+| R1-2 A DEPOSIT HOUSE WITH NO DEPOSIT | 107 | r2r-hamlet-23, r2r-village-13, r2r-hamlet-2 | sense; today's record gives it no line | the draw withholds it (or it proves its deposit) |
+| R4-2 SHORT BESIDE ITS OWN STAND-IN | 49 | r2r-hamlet-2, r2r-hamlet-6, r2r-hamlet-32 | the account's own stand-in | `wins` takes a stand-in |
+| R7-1 A RIVER OR SEA TOWN BUYS ITS FISH | 32 | r2r-town-3, r2r-town-31, r2r-town-35 | the engine's `LAND_GIVERS` | river and coast give fish |
+
+ROWS NOT READ: none. THE RULINGS JUDGED (COMMON point 13): K1 for the ley line (R1-1, wrong by E-80 point 4 (g)); K2's
+`deposit` both ways (R1-2, R8-1); the households' uses of A0 (e) for wear and burn (R3-1, R3-2: wrong for the small tiers and
+for fuel); the end of a made good (R11-1, as E-101 point 6 (b) already says); E-94's grounds giving worked goods (R4-1);
+E-101 point 8 (b), the military need, HOLDS (20 of its 22 short houses are under a siege).
+
+SINGLE TOWNS: two desert farms with no river, coast, oasis or palms (r2r-thorp-10, r2s-wartime-village-1); r2r-village-21,
+coastal on a river route under a siege, read closed while its record sells by sea ("naval route only"); two isolated
+hamlets' militias short for arms; r2r-city-0's townsfolk drink nothing while its veterans' lodge buys ale.
+
+## THE CLOSE
+
+All eleven rows read; the classes above; K-tables 2 run and what moved said. The two tables stand in this worktree as of
+K-tables 2, never committed. Scratch (the two runs' files) is outside the repository and is not kept.
 
 ## RESUME PLAN (a successor starts here alone)
 
@@ -157,4 +216,6 @@ READ this file, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/c
 newer than E-101 that name this seat or supply. `npm ci`. Take the two tables whole from K-tables 1 (or the newer sha the
 chair names) into the worktree only (`git show <sha>:src/data/supplyGoods.js > src/data/supplyGoods.js`, the same for the
 recipes; never commit them). Run `node docs/chair/2026-12-11/eighteenth/supply-check/tools/c1-run.mjs <scratch>/corpus.jsonl`
-(about 2 minutes), then each measure `node .../tools/<tool>.mjs <scratch>/corpus.jsonl .../data/<table>.md`. Rows owed as above.
+(about 2 minutes), then each measure `node .../tools/<tool>.mjs <scratch>/corpus.jsonl .../data/<table>.md` (`c8-rows.mjs` takes the
+`data/` folder; `c11-moved.mjs` takes an old and a new run). Nothing owed: the chair's rulings on the classes go to the one
+supply builder (E-102); a further unit for this seat comes by message.

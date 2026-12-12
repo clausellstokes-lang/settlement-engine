@@ -1,0 +1,670 @@
+{
+"alchemical_products|exp": [
+"NEITHER",
+"R11: crafts of the larger towns"
+],
+"ale|exp": [
+"ACCOUNT",
+"held by the food record"
+],
+"ale|imp": [
+"ACCOUNT",
+"the inns' drink where nothing is brewed or grown"
+],
+"animal_feed|imp": [
+"ACCOUNT",
+"the stables' need where no grain is grown (R2-1: made nowhere)"
+],
+"arcane_energy|imp": [
+"ACCOUNT",
+"a condition is never carried (law 11)"
+],
+"arms|exp": [
+"NEITHER",
+"the engine's smiths make arms, the recipes' do not (R9-1)"
+],
+"arms|imp": [
+"ACCOUNT",
+"the military need (the smiths' towns are R9-1's)"
+],
+"arrows|exp": [
+"NEITHER",
+"R11: sold from the larger towns at most"
+],
+"ash_wood|exp": [
+"ACCOUNT",
+"the forest's wood sold raw where no bowyer"
+],
+"ash_wood|imp": [
+"ACCOUNT",
+"the bowyers' need of arrow wood"
+],
+"bar_iron|imp": [
+"ACCOUNT",
+"home first: a smelter here makes the iron (law 7)"
+],
+"barrels|exp": [
+"NEITHER",
+"R11: the town's own cooperage"
+],
+"beer|exp": [
+"ACCOUNT",
+"held by the food record"
+],
+"books|exp": [
+"NEITHER",
+"R11: crafts of the larger towns"
+],
+"books|imp": [
+"TODAY",
+"the houses of prayer's sacred texts: K5's wants"
+],
+"boots|exp": [
+"TODAY",
+"the townsfolk wear them (R11)"
+],
+"bows|exp": [
+"NEITHER",
+"R11, as arrows (and R9: they serve the town's own watch)"
+],
+"bricks|exp": [
+"NEITHER",
+"R11: the town builds with its own bricks"
+],
+"building|exp": [
+"TODAY",
+"H3, as justice"
+],
+"camels|imp": [
+"ACCOUNT",
+"one town"
+],
+"candles|exp": [
+"NEITHER",
+"R11: the town's own light; the houses of prayer take them (K5)"
+],
+"candles|imp": [
+"TODAY",
+"the houses of prayer's candles where no chandler: K5's wants"
+],
+"canvas|imp": [
+"NEITHER",
+"ships take canvas for sails; no recipe takes or makes it"
+],
+"charcoal|imp": [
+"ACCOUNT",
+"the smiths' fuel where no burner or coal"
+],
+"clay|imp": [
+"ACCOUNT",
+"equal within four towns"
+],
+"clothing|exp": [
+"TODAY",
+"the townsfolk wear it (R11's named rows)"
+],
+"cloth|imp": [
+"TODAY",
+"the engine's basic imports bring cloth to the small towns; the account's townsfolk never buy wear (R3-1)"
+],
+"coal|exp": [
+"ACCOUNT",
+"the smiths here work the coal"
+],
+"coal|imp": [
+"ACCOUNT",
+"the same need of the smiths; charcoal its first member"
+],
+"commerce|exp": [
+"TODAY",
+"H3, as justice"
+],
+"contraband|exp": [
+"NEITHER",
+"no recipe makes contraband; the smugglers give a service"
+],
+"crossbow_bolts|exp": [
+"NEITHER",
+"R11: sold from the larger towns at most"
+],
+"cut_gems|exp": [
+"ACCOUNT",
+"no house here cuts gems"
+],
+"cut_stone|imp": [
+"ACCOUNT",
+"the walls' need where no stone is had here"
+],
+"dairy|imp": [
+"ACCOUNT",
+"fresh dairy is not carried far; the townsfolk's use"
+],
+"dates|exp": [
+"ACCOUNT",
+"held by the food record"
+],
+"dates|imp": [
+"ACCOUNT",
+"held by the food record"
+],
+"decorative_items|exp": [
+"NEITHER",
+"R11: crafts of the larger towns"
+],
+"defence|exp": [
+"TODAY",
+"H3, as justice"
+],
+"draft_horses|exp": [
+"TODAY",
+"horses are bred where there is grazing; nothing in the tables gives them (R2-1)"
+],
+"draft_horses|imp": [
+"ACCOUNT",
+"the relay, stables and carriers need horses (R2-1: bred nowhere)"
+],
+"dyes|exp": [
+"ACCOUNT",
+"nothing here makes dyes (law 4)"
+],
+"dyes|imp": [
+"ACCOUNT",
+"the dyer's need; made nowhere (R2-1)"
+],
+"entertainment|exp": [
+"TODAY",
+"H3, as justice"
+],
+"feathers|imp": [
+"NEITHER",
+"every village keeps geese; the table's only source of feathers is the hunting ground"
+],
+"finance|exp": [
+"TODAY",
+"H3, as justice"
+],
+"fine_arms|exp": [
+"NEITHER",
+"R11: crafts of the larger towns"
+],
+"fine_arms|imp": [
+"ACCOUNT",
+"one need of arms; the bulk label is today's scale of the same need"
+],
+"fine_cloth|exp": [
+"TODAY",
+"the dyer and the weavers make fine cloth; the tables do not (R2-1)"
+],
+"fine_cloth|imp": [
+"ACCOUNT",
+"the luxury quarter's need (R2-1: made nowhere)"
+],
+"finished_cloth|imp": [
+"ACCOUNT",
+"the tailor's first member"
+],
+"firewood|imp": [
+"ACCOUNT",
+"the potters' and brickmakers' fuel"
+],
+"fish_oil|exp": [
+"ACCOUNT",
+"nothing here makes fish oil (law 4)"
+],
+"fishing_boats|exp": [
+"NEITHER",
+"R11: the boatyard serves the town's own fishers"
+],
+"fish|exp": [
+"ACCOUNT",
+"the catch is sold, by the engine's own exemption"
+],
+"fish|imp": [
+"NEITHER",
+"the engine's own LAND_GIVERS: a river or port route gives fish; the account buys it, today lists none"
+],
+"flax|exp": [
+"ACCOUNT",
+"the fields' flax sold raw where no weaver"
+],
+"flax|imp": [
+"ACCOUNT",
+"the ropemakers' and weavers' need"
+],
+"flour|exp": [
+"TODAY",
+"the townsfolk eat their mill's flour (R11)"
+],
+"foraged_goods|imp": [
+"ACCOUNT",
+"a class names no good"
+],
+"fresh_water|exp": [
+"ACCOUNT",
+"a condition (law 11)"
+],
+"fruit|exp": [
+"NEITHER",
+"no ground gives fruit; orchards stand in no table"
+],
+"fuel|imp": [
+"ACCOUNT",
+"a class names no good"
+],
+"furniture|exp": [
+"NEITHER",
+"R11: A sells every maker's furniture; C+R+O keeps the small towns' at home"
+],
+"furs|imp": [
+"ACCOUNT",
+"the furriers' need"
+],
+"game_meat|imp": [
+"ACCOUNT",
+"game is not carried in; a spent ground's hunters buy grain"
+],
+"gems|imp": [
+"ACCOUNT",
+"the jewellers' need"
+],
+"glass_sand|imp": [
+"ACCOUNT",
+"the glassmakers' need"
+],
+"glassware|exp": [
+"NEITHER",
+"R11: crafts of the larger towns"
+],
+"glass|exp": [
+"ACCOUNT",
+"no house here makes glass blanks"
+],
+"glass|imp": [
+"ACCOUNT",
+"the craft guilds' need (no recipe makes glass blanks: R2-1)"
+],
+"grain|imp": [
+"ACCOUNT",
+"a town short of food brings grain in (the food record), and the mills and stables"
+],
+"herbal_remedies|exp": [
+"NEITHER",
+"R11, as medicines"
+],
+"herbs|exp": [
+"ACCOUNT",
+"a ground's raw good no house here works is sold raw"
+],
+"herbs|imp": [
+"ACCOUNT",
+"home first: the groves and foraging grounds give herbs (law 7)"
+],
+"honey|exp": [
+"TODAY",
+"the engine's own mark: the foraging line may not export; the townsfolk eat it"
+],
+"hops|exp": [
+"ACCOUNT",
+"the fields' hops sold raw where no brewer (law 5)"
+],
+"hops|imp": [
+"ACCOUNT",
+"the brewers' need"
+],
+"hospitality|exp": [
+"TODAY",
+"H3, as justice"
+],
+"hunting_dogs|exp": [
+"NEITHER",
+"R11: crafts of the larger towns"
+],
+"hunting_equipment|exp": [
+"NEITHER",
+"R11: crafts of the larger towns"
+],
+"hunting_trophies|exp": [
+"NEITHER",
+"a ground gives a finished good (R4-1)"
+],
+"incense|imp": [
+"TODAY",
+"the houses of prayer take incense and none is made: K5's wants (K-tables 2)"
+],
+"information|exp": [
+"TODAY",
+"H3, as justice"
+],
+"information|imp": [
+"ACCOUNT",
+"law 11 as narrowed"
+],
+"iron_ore|exp": [
+"ACCOUNT",
+"within eight towns"
+],
+"iron_ore|imp": [
+"ACCOUNT",
+"the smelter's need"
+],
+"jewellery|exp": [
+"NEITHER",
+"R11: crafts of the larger towns"
+],
+"justice|exp": [
+"TODAY",
+"H3: a service given here stands on the export list; the account lists carried goods only"
+],
+"leather|exp": [
+"ACCOUNT",
+"leather sold where tanners and no cobbler"
+],
+"leather|imp": [
+"ACCOUNT",
+"the cobbler's need"
+],
+"linen|imp": [
+"ACCOUNT",
+"the hospital's need"
+],
+"livery|exp": [
+"NEITHER",
+"R11: a tailor's livery serves the town's own houses"
+],
+"livestock|exp": [
+"ACCOUNT",
+"the butchers and dairies here work it"
+],
+"livestock|imp": [
+"ACCOUNT",
+"the butchers', dairies' and stables' need"
+],
+"luxury_goods|exp": [
+"ACCOUNT",
+"a class names no good"
+],
+"luxury_goods|imp": [
+"ACCOUNT",
+"a class names no good"
+],
+"luxury_materials|imp": [
+"ACCOUNT",
+"a class names no good"
+],
+"magic|exp": [
+"TODAY",
+"H3, as justice"
+],
+"malt|imp": [
+"ACCOUNT",
+"the brewers' need where no grain or maltster"
+],
+"manufactured_goods|exp": [
+"ACCOUNT",
+"a class names no good"
+],
+"maps|exp": [
+"NEITHER",
+"R11: crafts of the larger towns"
+],
+"maps|imp": [
+"ACCOUNT",
+"no house here takes maps"
+],
+"meat|exp": [
+"TODAY",
+"the townsfolk eat it; 253 of the towns short of food (R11)"
+],
+"meat|imp": [
+"ACCOUNT",
+"today's meat is the compound \"Raw hides and animal products\", a tanner's need"
+],
+"medicines|exp": [
+"NEITHER",
+"R11: the town's own healing; sold from a city at most"
+],
+"metal_goods|exp": [
+"TODAY",
+"the townsfolk's own tools; R11 (C+R+O sells them from the larger towns only)"
+],
+"metal_goods|imp": [
+"ACCOUNT",
+"a city's townsfolk with no smith"
+],
+"mirrors|exp": [
+"NEITHER",
+"R11: crafts of the larger towns"
+],
+"nails|exp": [
+"NEITHER",
+"R11: the town's own building; sold from a larger town at most"
+],
+"pack_animals|imp": [
+"ACCOUNT",
+"the pack animal trader's need"
+],
+"palm_sugar|exp": [
+"NEITHER",
+"no recipe makes palm sugar; the palms give palm products"
+],
+"paper_materials|imp": [
+"ACCOUNT",
+"no house here makes paper from its stuff; the takers want paper"
+],
+"paper|imp": [
+"ACCOUNT",
+"the scribes, sages and printers take paper; no house here makes it (its maker abroad is R2-1's)"
+],
+"peat|imp": [
+"ACCOUNT",
+"the same need; firewood its first member"
+],
+"pig_iron|exp": [
+"NEITHER",
+"no house of the world takes pig iron (R2-2)"
+],
+"planar_access|exp": [
+"ACCOUNT",
+"a condition (law 11)"
+],
+"potions|exp": [
+"ACCOUNT",
+"within the end of a made good"
+],
+"pottery|exp": [
+"NEITHER",
+"R11: the town's own wares"
+],
+"precious_metals|imp": [
+"ACCOUNT",
+"the jewellers', banks' and mints' need"
+],
+"precious_ore|exp": [
+"NEITHER",
+"no house of the world works the ore (R2-2; the bullion is R4-1's)"
+],
+"produce|imp": [
+"ACCOUNT",
+"a class names no good"
+],
+"provisions|exp": [
+"ACCOUNT",
+"a class names no good"
+],
+"provisions|imp": [
+"ACCOUNT",
+"a class names no good"
+],
+"rare_materials|imp": [
+"ACCOUNT",
+"a class names no good"
+],
+"rare_texts|exp": [
+"ACCOUNT",
+"no ruins, no texts: today sells them from 186 towns (law 4)"
+],
+"rare_texts|imp": [
+"ACCOUNT",
+"the great library's need"
+],
+"raw_hides|exp": [
+"ACCOUNT",
+"the owner's case 1: hides sold where no tanner"
+],
+"raw_hides|imp": [
+"ACCOUNT",
+"home first: the butchers and the grounds give hides here (law 7)"
+],
+"raw_materials|imp": [
+"ACCOUNT",
+"a class names no good"
+],
+"reagents|imp": [
+"ACCOUNT",
+"the wizards', enchanters' and scribes' need"
+],
+"recovered_artefacts|imp": [
+"ACCOUNT",
+"the library's same need; rare texts its first member"
+],
+"reeds|exp": [
+"ACCOUNT",
+"within the end of a raw good"
+],
+"reeds|imp": [
+"ACCOUNT",
+"the same need of the ropemaker; flax its first member"
+],
+"roof_tiles|exp": [
+"NEITHER",
+"R11, as bricks"
+],
+"rope|exp": [
+"NEITHER",
+"rope serves the town's carts, wells and farms, takers the recipes lack"
+],
+"rope|imp": [
+"ACCOUNT",
+"home first: the ropemakers here (law 7)"
+],
+"sacred_wood|imp": [
+"NEITHER",
+"no house of the world takes sacred wood (R2-2)"
+],
+"salted_fish|exp": [
+"ACCOUNT",
+"today sells salted fish with no fishmonger (law 4)"
+],
+"salted_fish|imp": [
+"NEITHER",
+"the fish market's same need; fish its first member"
+],
+"salt|imp": [
+"ACCOUNT",
+"a town with no salt ground brings salt in; today's rule spares river and port towns by assumption"
+],
+"sawn_timber|exp": [
+"ACCOUNT",
+"the carpenters here work it"
+],
+"sawn_timber|imp": [
+"ACCOUNT",
+"the carpenters' first member"
+],
+"sea_access|exp": [
+"ACCOUNT",
+"a condition is never carried (law 11)"
+],
+"ship_timber|imp": [
+"ACCOUNT",
+"the shipyard's need"
+],
+"soap|exp": [
+"NEITHER",
+"R11: the town's own soap"
+],
+"spices|exp": [
+"ACCOUNT",
+"nothing here makes spices (law 4)"
+],
+"stone|exp": [
+"ACCOUNT",
+"the owner's case 6: the quarry's stone has its end"
+],
+"stone|imp": [
+"NEITHER",
+"the same need of the walls, its first member differs (cut stone 226)"
+],
+"tallow|exp": [
+"ACCOUNT",
+"a by-product no house here works is sold"
+],
+"tallow|imp": [
+"ACCOUNT",
+"the chandler's need"
+],
+"teaching|exp": [
+"TODAY",
+"H3, as justice"
+],
+"timber|imp": [
+"ACCOUNT",
+"the carpenters' and docks' need (the owner's own case)"
+],
+"tolls|exp": [
+"TODAY",
+"H3, as justice"
+],
+"tools|exp": [
+"TODAY",
+"the townsfolk's own tools (R11)"
+],
+"trade_goods|exp": [
+"ACCOUNT",
+"a class names no good"
+],
+"trained_falcons|exp": [
+"NEITHER",
+"R11, as hunting dogs"
+],
+"trained_horses|exp": [
+"NEITHER",
+"R11: crafts of the larger towns"
+],
+"transport|exp": [
+"TODAY",
+"H3, as justice"
+],
+"transport|imp": [
+"ACCOUNT",
+"law 11 as narrowed: a service imported only where needed and not given"
+],
+"vinegar|exp": [
+"NEITHER",
+"R11: the vintner's by-product for the town"
+],
+"window_glass|exp": [
+"NEITHER",
+"R11: crafts of the larger towns"
+],
+"wine|exp": [
+"TODAY",
+"the townsfolk drink it (R11's named rows)"
+],
+"wool|exp": [
+"ACCOUNT",
+"the weavers here work the wool"
+],
+"wool|imp": [
+"ACCOUNT",
+"home first: the grazing grounds and shepherds give wool (law 7)"
+],
+"worship|exp": [
+"TODAY",
+"H3, as justice"
+],
+"yew_wood|imp": [
+"ACCOUNT",
+"the bowyers' need of staves"
+]
+}

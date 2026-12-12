@@ -65,3 +65,5 @@ By `tools/c8-rows.mjs` over the one run's file (the census's 720 births), on K-t
 | households | sound | marks: broughtIn+groundStandIn+houseStandIn+lifted+liftedInPart | 1 | r2r-city-6:households |
 | house | short | groundSpent+inherited+noRoad (cause both) | 1 | r2r-metropolis-14:smelter |
 | house | short | groundSpent+noRoad (cause own) | 1 | r2s-under_siege-town-0:blacksmiths_3_10 |
+
+Towns with a house short for want of its own ground (noGround or groundSpent among its causes): 200.

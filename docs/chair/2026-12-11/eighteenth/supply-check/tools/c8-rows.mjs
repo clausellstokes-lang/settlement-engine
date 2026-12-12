@@ -92,6 +92,8 @@ const kindOf = (t, g) => t.account.goods[g]?.kind;
   }
   const body = ['| Taker | State | Cause (or marks) | Count | Examples |', '|---|---|---|---|---|'];
   for (const [k, n] of desc(P)) { const [w, s, c] = k.split('|'); body.push(`| ${w} | ${s} | ${c} | ${n} | ${(ex.get(k) || []).join(', ')} |`); }
+  const own = towns.filter((t) => Object.entries(t.account.houses).some(([id, h]) => h.state === 'short' && t.account.causes.some((c) => c.house === id && (c.kind === 'noGround' || c.kind === 'groundSpent')))).length;
+  body.push('', `Towns with a house short for want of its own ground (noGround or groundSpent among its causes): ${own}.`);
   pin(`${dir}/r10-states.md`, 'R10: EVERY PAIR OF STATE AND CAUSE', head, 'c8-rows.mjs', body);
 }
 console.log(`c8-rows: r5-road, r3-households, r6-lists, r10-states -> ${dir}`);
