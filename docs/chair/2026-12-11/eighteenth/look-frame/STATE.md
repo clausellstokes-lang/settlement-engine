@@ -133,6 +133,83 @@ GATES (CONFIRMED, by name, through `gate-tail.sh`, on the tree of this commit): 
 (167.22 s); THE EIGHTEEN WALKERS the base's 5 files and 10 tests, no more, no line naming the part or the sample; THE SIGNING
 TOOL EQUAL, 202 and 202 (02:31 UTC); eslint on the changed files: clean.
 
+## UNIT R, THE RAIL AS A LIVE PART: THE MEASURE ONLY (CONFIRMED, 02:37 to 02:50 UTC; read in the code at c85d57dfb9; NOTHING BUILT)
+(a) WHAT THE LIVE PAGE HANDS TODAY'S "ACTIONS" PANEL, FIELD BY FIELD. ONE MOUNT: `SettlementDossierHero.jsx:103-112`, an `<aside>`
+(`flex 0 1 248px`, sticky under the site's arrow) beside the dossier's body, drawn only where a save is held (`saveId`) and edit mode
+is off; no width gate (narrow, it wraps below the whole body). `NextActionRail` is handed `settlement`, `save`, `simulated`
+(`isSettlementClockBound`), `handlers` (`useNextActionRailHandlers.js:110-131`), `canEdit` (`viewerCanAuthor`: premium, founder or
+elevated) and `galleryPublished` (`is_public`); it draws nothing with no items. `ActionRail` shows FIVE and folds the rest under
+"Show {n} more" / "Show fewer". The rungs, in order (`NextActionRail.jsx :: computeItems`):
+| Action (words) | Condition | Main | Hint | Cost | Busy / disabled | Calls |
+|---|---|---|---|---|---|---|
+| "Save Draft" | no save and `onSave` | yes | "Saving keeps this draft for later editing." | | | never wired here: unreachable |
+| "Canonize for Campaign" | phase draft, `canEdit` | yes | "Marks this town as part of your campaign world. Future changes become events on a timeline." | | | a confirm ("Mark settlement as canon?", "Canonize"), then `canonize()` |
+| "Send it to the Realm" | the Realm's door | yes | "Place this canon settlement in the Realm so the region advances around it." | | | unreachable: the door is closed (`underDevelopment.js:40`) |
+| "Apply your first event" / "Apply an event" | phase canon, `canEdit` | yes | "A change in the world becomes part of the timeline." / "Timeline has N entries." | | | edit mode, then focus on the event composer |
+| "Session Mode" | `flag('sessionMode')` (on) | | "A distraction-free run-of-play view for the table." | | | opens the session view |
+| "Edit Dossier" / "Edit (correction)" / "Edit (Cartographer)" | `onEdit`; by `canEdit` and phase | | three hints, the last "Manual editing is a Cartographer feature. Click to upgrade." | | the last DISABLED while purchases are closed, "Available at launch" on its hint line | edit mode, or the purchase dialog |
+| "Polish with AI" | not narrated, a save, a tier not anonymous | | "{cost} credits · streams section by section · partial failures keep your raw draft intact" | `getAiCost('narrative')` (live, else 5), IN THE HINT ONLY | NONE: stays pressable while a run goes (the store ignores it) | `requestNarrative(saveId)` |
+| "Regenerate narrative" | narrated | | "{cost} credits · replaces the current prose with a fresh pass" | the same | none | a confirm ("Regenerate the narrative?", "Regenerate"), then the same |
+| "Export Dossier" | always | | none | (a purchase where export is not allowed) | disabled with the pill where it is a purchase and purchases are closed; else the launch teaser (a dialog) unless staff or purchases open | the export sheet, or the $2.99 dialog |
+| "Share to Gallery" / "Edit Gallery Listing" | always (by `galleryPublished`) | | "Publish this dossier to the public gallery, or manage its listing." | | | the share panel |
+| "Open the Realm" | canon, simulated, the Realm's door | | its hint | | | unreachable |
+The panel's chrome: a card with the kicker "Actions" (no heading element; its section unnamed); each row a button named by its label,
+described by its hint, titled; the main one in a filled gold tone. NO GLYPH ON THE DOSSIER (its icons draw only inside the map).
+A premium owner's draft has six rows, so "Share to Gallery" folds away today; a free owner's has five and no main one. One
+ambiguity, named: the hero reads "narrated" from the store and the panel also from the save, so before hydration neither Polish nor
+Regenerate may draw. A VISITOR'S PAGE IS HANDED NO PANEL: the Gallery, the players' link and the campaign member page mount
+`PublicDossierView` (`OutputContainer readOnly`, no save), so no narration verb and no progress chip; they keep the search and the tab
+strips; their hosts' own verbs (the Gallery's Import, Vote, Share, Report; the link's Report) are the hosts'.
+TODAY'S LIST OF SECTIONS: NONE LIVE. The dossier has the search ("Search this dossier") and two tab strips (the groups, a tablist
+named "Dossier sections"; the sub-tabs, a phone strip apart); "Jump to" exists only in the list's component and the samples.
+(b) EACH THING THE RULED RAIL CARRIES, AND ITS DEVICE:
+| Thing | Device | |
+|---|---|---|
+| The head line ("Jump to" or "Actions", and "Hide") | NONE IN THE KIT: a native disclosure, as the samples draw it, the rail's own (as the list is the list's own) | to build |
+| The list | `organic/SectionList.jsx`, as it is, its entries, mark and row | moves into the rail (d) |
+| The actions, one line each, no box | the kit's verb in its action form (K2: `main`, `hint`, `cost`, `note`, `disabled`, `busy`, `launch`), one per rung, the live rungs' words and hints | the verb carries all; the five-and-fold is NOT carried (the ruled rail shows every action) |
+| The pin, moved to the rail | a rule of the rail's sheet (the list's own sticky rule moves to the rail; the hero's sticky aside goes) | |
+| The shut form, the owner's ribbon | NONE IN THE KIT: the record's two files. In the samples they are data addresses of their own bytes; in the app either the same (about 32 KB in the bundle, a pinned size may rise: the owner's signing) or two files under `public/` (the site's policy already allows its own address) | the chair's choice |
+| The device's memory of a shut rail | ONE browser storage key (E-49 point 1 (a)); the product has no shared door for its storage (eight modules each guard their own); the builder names the key and writes one guarded read and write | |
+| The phone's docked row, "Jump to" and "Actions" | the list's row (`lk-sl-jump`) and a native disclosure for "Actions", as the samples draw it | the "Actions" control to build |
+(c) WHERE THE PROGRESS OF A NARRATION AND EDIT MODE'S PAID VERBS STAND (E-70 point 4 (b) (iii)). TODAY: a first narration's chip
+(a spinning ✦, U+2726, and the rotating words, "Summoning the scribes…" first) stands in the bar's narrative slot, even at rest; a
+regeneration's progress only in the overlay over the tab's content, which dims to 0.6; the panel shows none. Edit mode has no panel:
+its paid verbs are the bar's "Generate Narrative (N credits)" / "Regenerate (N credits)" (N by the user's model, which may differ from
+the panel's default-model cost) and the inline card's "Polish with AI" (which says "Costs 1 credit": its cost is not handed), beside
+the edit toolbar. THE PLACES THE CODE ALLOWS:
+| Where | Place | Cost |
+|---|---|---|
+| A desk, open | the running verb's own line (Polish, Regenerate): the verb `busy`, its hint line the progress words; the overlay stays | the verb's `busy` exists (K2); the hero hands `aiLoading`, `aiRegenerating`, `displayProgress` to the rail (three props); no ✦ |
+| A desk, open | a line at the rail's head under "Actions" | a new line of the rail's own; reads as chrome |
+| Narrower than 60rem | the "Actions" control's own words while running (e.g. "Actions, polishing…") and the running verb's line inside its list | a word the samples lack (the owner's veto, WORDS-RULES); the row stays one line |
+| Shut | nothing on the ribbon (a picture of his own; E-65 forbids a word on it); the overlay over the content carries it, as today for a regeneration | a first narration then shows only in the overlay: the bar's chip is gone (iii) and the overlay today serves a regeneration only, so it must also take a first narration (one condition in `OutputContainer.jsx`) |
+| Edit mode | today no panel: the rail would draw in edit mode too, its rungs the edit toolbar's and the two paid verbs | the hero's single column in edit mode changes; the inline card's wrong "1 credit" is a fault apart, NAMED, not cured |
+(d) WHAT THE LIST'S COMPONENT MUST GAIN TO BE THE RAIL'S: a head line (the disclosure, "Jump to" or "Actions" and "Hide"); a slot for
+the actions under one hairline; the pin taken from its own list to the rail; the shut form (the ribbon, its three spoken names); the
+"Actions" control in its row; a list with fewer than four heads still draws the rail where actions stand. OF ITS FOURTEEN LAWS: R3
+changes (the desk form in the rail's column, still by its own container, never the window: the samples' rail asks the window,
+`@media (min-width: 60rem)`, and must not); R5 changes (the row holds "Actions" at its right, and stands with no list where actions
+stand); R9 changes (no list under four, but the rail and the row stand for the actions); R10 holds (the rail docks by the one
+property); R1, R2, R4, R6, R7, R8, R11 to R14 hold as they are. THE CARET of the row's select (▾, a glyph of the list's sheet) is
+NAMED for the chair under the owner's standing word; it stands today.
+(e) THE GUARD: `sectionListLive` arms R3, R5, R9 and MOUNTED BY NOTHING change; new arms: the actions are the live rungs, word for
+word, hint for hint, in order, each acting, the disabled and the launch states as live, by the live `computeItems` over the same
+props and never a list of the rail's own; every action drawn (no fold); the head line's control shuts and opens the rail and its
+spoken name follows the three; the key read and written once, the rail open where it reads nothing; the ribbon's bytes the record's;
+on a visitor's page no action and no "Actions" (the rail the list alone, "Show sections"); the progress where the chair places it.
+Plants: a rung dropped; a rung's hint another's; a fold of five; an action on a visitor's page; the rail asking the window; the key
+written twice or under a second name; the ribbon not the record's. KINDS THE FIXTURE TOWNS DO NOT HOLD (hand-built): a canon town
+(Apply an event, first and later); a free owner (no main rung; Edit (Cartographer) disabled); purchases closed and open; export a
+purchase; a published listing; narrated (Regenerate); a run in flight; a staff viewer; the Realm's door open (two rungs, today
+unreachable); a tab with no list.
+(f) THE SIZE: two sittings. One: the rail's part (about 220 lines and a sheet of about 120) and its guard red then green (about 400
+lines), the hero's mount untouched; two: the shut form, the key, the progress as ruled, the minting and the plants.
+(g) THE STOPS FOR THE CHAIR: (1) where the progress stands, from table (c); (2) the ribbon in the app, data addresses or two
+`public/` files; (3) the five-and-fold: the ruled rail shows every action (the samples do), the live panel folds after five;
+(4) edit mode: the rail in edit mode, or the edit toolbar as today; (5) the key's name; (6) the caret ▾; (7) the inline card's
+"Costs 1 credit", a fault found, its cure not the frame's.
+
 ## FOR THE OWNER (old beside new, in a person's words)
 | Where | Old | New |
 |---|---|---|
@@ -149,11 +226,18 @@ in unit G, in no gate. `src/components/organic/DossierBar.jsx` and its sheet car
 nothing; `tests/ui/dossierBarLive.test.jsx` runs whole in every run (about 205 s). Everything LOOK FRAME 4's "FOR THE JOINER"
 names stands.
 
-## RESUME PLAN (written 02:33 UTC; a successor starts here)
-1. `npm ci`; read this section whole; run by name the ten look files of AT SEATING, `sectionListLive` (narrowed), the eighteen
-   walkers (the base's 5 files and 10 tests, no more) and the signing tool (202 / 202).
-2. UNIT R'S MEASURE ONLY, one table to the chair and into STATE, nothing built (the start file's (a) to (g)).
-3. If the chair rules on the rename primitive's unseen pencil and underline (unit C2 (i)), that ruling's unit before R.
+## CLOSE AND RESUME PLAN (written 02:52 UTC)
+BUILT AND PUSHED: STEP 1 (the proofs at seating); UNIT G (8cbdaad974); UNIT C2 (ec2966d0d9 red, 7da5443db0 green, eleven plants);
+UNIT M2 (c85d57dfb9, one minting, the pixel proof); UNIT R'S MEASURE (the section above, sent to the chair). Nothing is left half
+pushed. A successor starts here:
+1. `npm ci`; read this section whole and the record's entries after E-76; run by name the ten look files of AT SEATING (118 of
+   118 at this close), `sectionListLive` (narrowed, 24 of 24), the eighteen walkers (the base's 5 files and 10 tests, no more) and
+   the signing tool (202 / 202).
+2. What the chair rules on the rename primitive's unseen pencil and underline (unit C2 (i)), if it orders a cure.
+3. THE RAIL AS A LIVE PART, on the chair's ruling of unit R's seven stops: two sittings, as (f) sizes them.
+THE SCRATCH (lost with this container): the copy of the minted pages before unit M2; the plant tool (one plant at a time, the
+planted file's sha256 read before and after); the pixel tool (each page opened alone from the disk, the whole page at 1440 and 390,
+scale 1, motion reduced, the project's Playwright pointed at the container's browser) and the name's measure.
 
 # LOOK FRAME 4 (the eighteenth chair; seated 22:57 UTC 2026-12-11; `git rev-parse HEAD` at seating: 69ccaf0b81c6cbae657db863cbac5eb108a22c17)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-4.txt` on the record (dd648dc54d; "written 22:53 UTC on
