@@ -79,10 +79,11 @@ A time in this table with no date is of 2026-12-11.
 | LOOK FRAME 4 (builder), successor of LOOK FRAME 3; BRIEFED (E-62 point 2); SEATED 22:56 UTC (E-63 point 1), `session_01FE9mEtaJmE4zdrRNHC2YkY`: the bar's part first, the list's players' arm, one minting with the two amendments, K3 and K4 and THE OWNER'S PICTURE AS THE RIBBON (E-65 point 6; the drawing withdrawn), then the bar's owner's face measured first; UNIT C BUILT `537b57fe41` (E-66 point 5); UNIT A BUILT `7319a5e001` (E-67 point 7); UNIT M BUILT `90f363ea0c`, its pictures `a68cd05173` (E-69 point 5); CLOSED `BUILT 9280eb84b7` (E-70 point 4): C2 measured, its three stops ruled; its last commit c2fc005c69 holds the list's guard's three times, the middle one over five minutes (E-71 point 3); read idle with nothing unpushed at 01:11 UTC on 2026-12-12 | `lane/dossier-look-frame-2026-12-11` | 69ccaf0b81 | `prompts/START-LOOK-FRAME-4.txt` | `LOOK FRAME 4 BUILT <sha>` or `LOOK FRAME 4 STOP <where>` |
 | LOOK HOUSES 6 (builder), successor of LOOK HOUSES 5; BRIEFED (E-67 point 5): Power alone, the guard red and whole, then the twin as E-66 point 4 rules; SEATED 00:20 UTC on 2026-12-12 (E-68 point 1), `session_01FE9mEvFrZBMEoTa4YdX5RL`; POWER'S GUARD PUSHED ALONE AND RED, 24125137641500aa9c3ff4a3008675f6875820fb; two rulings on a control's name for a screen reader (E-70 point 5); the guard whole and green on the final twin in 260 s; THE TWIN PUSHED, 8e94f54caf7d383298f7f70eccc1416940366299, AND ITS ONE ROW SIGNED BY THE CHAIR (E-72 point 5): 183 to 184, no ceiling moved; left to it: the guard's long run and its close; the jump's hint found cut off at 390, the kit's to cure as K6 (E-71 point 5) | `lane/dossier-look-houses-2026-12-11` | dac8870aee | `prompts/START-LOOK-HOUSES-6.txt` | `LOOK HOUSES 6 BUILT <sha>` or `LOOK HOUSES 6 STOP <where>` |
 | SITE-PAGE CREATE S (builder), successor of R; BRIEFED (E-68 point 4 (a)): (m) first, then (b), (d), (e), (h); SEATED 00:51 UTC on 2026-12-12 (E-70 point 3), `session_01FE9mEv2Xce2mSyNyrcL7oz`, in the fourth place; (m)'s MEASURE ACCEPTED AND RULED (E-71 point 6): the census re-made by its own tool, 1032 and 1033 to 1415 and 1416, signed once the diff is read | `lane/site-page-create-2026-12-08` | 61ebac7b4d | `prompts/START-SITE-PAGE-CREATE-S.txt` | `SITE-PAGE CREATE S BUILT <sha>` or `SITE-PAGE CREATE STOP (S, <where>)` |
-| LOOK LEDGER 5 (builder), successor of LOOK LEDGER 4; BRIEFED, NOT YET SEATED; THE START FILE REWRITTEN FOR THE OWNER'S WORD ON ORDER (E-71 point 2): O1, the order's one helper, first; O2, Economics' and Resources' twins by group and A to Z, with a minting for his pictures; K5, the section fold's form; K6, a hint's panel inside the window; unit L, the link's form; one more minting; LOOK LEDGER 3's three units go to its successor; IT TAKES THE NEXT PLACE THAT FREES, whichever chain frees it; its seating message names E-72 point 4 (the flows' groups, pre-ruled) as newer than its start file | `lane/dossier-look-f2-2026-12-05` | 302143f90b | `prompts/START-LOOK-LEDGER-5.txt` | `LOOK LEDGER 5 BUILT <sha>` or `LOOK LEDGER 5 STOP <where>` |
-| SERVER-VEIL 18 (builder, by pointer and by guarantee), successor of SERVER-VEIL 17; NOT YET BRIEFED (E-69 point 2 (g)): a power's earlier names (unit 3 of its predecessor's start file, the field `formerNames`, the stop lifted), UNMARKED's one cure, the class of the ratchet's two rows confirmed, REACH if it is not answered; its start file is written from SERVER-VEIL 17's close | `lane/server-veil-2026-12-06` | (its predecessor's close) | owed | `SERVER-VEIL 18 BUILT <sha>` or `SERVER-VEIL 18 STOP <where>` |
+| LOOK LEDGER 5 (builder), successor of LOOK LEDGER 4; BRIEFED, NOT YET SEATED; THE START FILE REWRITTEN FOR THE OWNER'S TWO WORDS ON ORDER (E-71 point 2 as E-73 point 2 amends it; the groups A to Z too): O1, the order's one helper, first; O2, Economics' and Resources' twins by group and A to Z, with a minting for his pictures; K5, the section fold's form; K6, a hint's panel inside the window; unit L, the link's form; one more minting; LOOK LEDGER 3's three units go to its successor; IT TAKES THE NEXT PLACE THAT FREES, whichever chain frees it; its start file names E-72 point 4 and E-73 | `lane/dossier-look-f2-2026-12-05` | 302143f90b | `prompts/START-LOOK-LEDGER-5.txt` | `LOOK LEDGER 5 BUILT <sha>` or `LOOK LEDGER 5 STOP <where>` |
+| LOOK HOUSES 7 (builder), successor of LOOK HOUSES 6; NOT YET BRIEFED: its start file is written from LOOK HOUSES 6's close. FIRST the owner's order on Institutions and Services (the categories A to Z, the houses and services A to Z inside; the helper picked by the sha the record names), then Power's kinds of tie A to Z, Power's frozen towns and pages, and one minting; IT TAKES THE PLACE AFTER LOOK LEDGER 5's (E-73 point 6) | `lane/dossier-look-houses-2026-12-11` | (its predecessor's close) | owed | `LOOK HOUSES 7 BUILT <sha>` or `LOOK HOUSES 7 STOP <where>` |
+| SERVER-VEIL 18 (builder, by pointer and by guarantee), successor of SERVER-VEIL 17; NOT YET BRIEFED (E-69 point 2 (g)): a power's earlier names (unit 3 of its predecessor's start file, the field `formerNames`, the stop lifted), UNMARKED's one cure, the class of the ratchet's two rows confirmed, REACH if it is not answered; its start file is written from SERVER-VEIL 17's close; it takes the place after LOOK PEOPLE 1's (E-73 point 6) | `lane/server-veil-2026-12-06` | (its predecessor's close) | owed | `SERVER-VEIL 18 BUILT <sha>` or `SERVER-VEIL 18 STOP <where>` |
 | LOOK FRAME 5 (builder), successor of LOOK FRAME 4; BRIEFED (E-70 point 4); SEATED 01:13 UTC on 2026-12-12 (E-71 point 4), `session_01FE9mEw4k65U1e7kUv4Qg4P`: THE LIST'S GUARD NARROWED FIRST, then the bar's owner's face on the three rulings, the guard's new arms red first; one minting in which the owner's-bar sample pages mount the part; the list's guard and five minutes; then the rail as a live part, MEASURED ONLY | `lane/dossier-look-frame-2026-12-11` | c2fc005c69 | `prompts/START-LOOK-FRAME-5.txt` | `LOOK FRAME 5 BUILT <sha>` or `LOOK FRAME 5 STOP <where>` |
-| LOOK PEOPLE 1 (builder), the first seat of the people's family; BRIEFED, NOT YET SEATED (E-70 points 7 and 8): a short measure of the base, People's guard alone and red, the twin green on the ruled forms, then the people's own frozen towns and the pages minted for both faces; one finding goes in its seating message alone; inside a group the cards A to Z by the look's helper (E-71 point 2 (e)); SEATED ONCE THE HELPER'S SHA IS ON THE RECORD, in the place that frees after LOOK LEDGER 5's | `lane/dossier-look-people-2026-12-12` (new, cut from the houses' branch) | dac8870aee | `prompts/START-LOOK-PEOPLE-1.txt` | `LOOK PEOPLE 1 BUILT <sha>` or `LOOK PEOPLE 1 STOP <where>` |
+| LOOK PEOPLE 1 (builder), the first seat of the people's family; BRIEFED, NOT YET SEATED (E-70 points 7 and 8): a short measure of the base, People's guard alone and red, the twin green on the ruled forms, then the people's own frozen towns and the pages minted for both faces; one finding goes in its seating message alone; the named powers A to Z with the two catch-alls last, and inside a group the cards A to Z, by the look's helper (E-71 point 2 (e), E-73 point 2 (e)); IT TAKES THE PLACE AFTER LOOK HOUSES 7's, or an earlier one if LOOK HOUSES 6 has not closed when a place frees (E-73 point 6) | `lane/dossier-look-people-2026-12-12` (new, cut from the houses' branch) | dac8870aee | `prompts/START-LOOK-PEOPLE-1.txt` | `LOOK PEOPLE 1 BUILT <sha>` or `LOOK PEOPLE 1 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -668,6 +669,16 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   baseline, 183 to 184, no ceiling moved: three doubled rows stand above the ceilings on the houses' branch until
   their tabs switch. RULED FOR THE WHOLE LOOK: a fold opens and shuts alone; the live Power tab's one card at a time
   is not carried.
+- HIS SECOND WORD ON ORDER: THE GROUPS A TO Z TOO (E-73, written 01:40 UTC on 2026-12-12): at 01:36 UTC, on the
+  preview, he asked whether the groupings were alphabetized where appropriate and why the flows' were not. The chair's
+  reason (the model's own sequence of kinds) did not hold: the page prints nothing of that sequence. RULED: the groups
+  of a list stand A to Z by their label; a groups' order stays only where the labels are a scale a reader knows from
+  the words or the page prints the figure they follow; a catch-all group stands last; a part of a page is not a group
+  and keeps its place. Pre-ruled tab by tab (E-73 point 2 (e)): the flows' kinds A to Z with the service economy among
+  them; Institutions' categories A to Z; Power's kinds of tie A to Z; People's named powers A to Z with the two
+  catch-alls last; Resources' stages keep their sequence. The corrected preview went to him at 01:38 UTC. The two
+  unseated start files are written again. THE ORDER OF PLACES: LOOK LEDGER 5, then LOOK HOUSES 7 (Institutions and
+  Services first), then LOOK PEOPLE 1, then SERVER-VEIL 18.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -806,12 +817,13 @@ pass by eye too.
 23. THE KIT'S SEVENTH COMMIT, K6 (E-71 point 5 (c)): a hint's panel stays inside the window. Until a family has picked
    it, a verb that carries a hint and stands in the right half of a narrow page opens its hint past the window's edge
    (Power's jump is the first such verb). Item 18's order gains K6 after K5.
-24. THE ORDER OF LISTS (E-71 point 2): the rebuilt tabs order every list by ONE helper,
-   `src/design/organic/lookOrder.js`, built on the look's own lane and picked by each family; a twin that sorts by a
-   comparison of its own has broken the ruling. The live tabs, the PDFs and the other exports keep today's order: at
-   each switch the joiner runs by name the tests that read a tab's lists beside an export
-   (`tests/pdf/leftPdfReadsTheTabs` above all), and a red there is a STOP for the chair's ruling, not a line to
-   re-take. Whether the exports take the helper is ruled at the reading of the exports.
+24. THE ORDER OF LISTS (E-71 point 2 as E-73 point 2 amends it: the groups A to Z by label too, a scale and a
+   catch-all excepted): the rebuilt tabs order every list by ONE helper, `src/design/organic/lookOrder.js`, built on
+   the look's own lane and picked by each family; a twin that sorts by a comparison of its own has broken the ruling.
+   The live tabs, the PDFs and the other exports keep today's order: at each switch the joiner runs by name the tests
+   that read a tab's lists beside an export (`tests/pdf/leftPdfReadsTheTabs` above all), and a red there is a STOP for
+   the chair's ruling, not a line to re-take. Whether the exports take the helper is ruled at the reading of the
+   exports.
 
 ## The owner: what is with him now
 
@@ -884,18 +896,21 @@ pass by eye too.
    UTC on 2026-12-12: four pictures of Economics and Resources rebuilt in the real app beside today's tabs, with the
    one fault named, a linked name still gold and bold, its cure ordered (E-70 point 2 (b)). SENT at 01:28 UTC on
    2026-12-12: a preview of his order on the Economic flows, today beside by kind and A to Z, composed by the chair on
-   the sample page and said to be no built code (E-72 point 2). OWED TO HIM NEXT: Economics and then each rebuilt tab
-   RE-ORDERED AS BUILT, old beside new, by his word of 01:13 UTC on 2026-12-12 (E-71 point 2); the bulk buttons in the
-   row's case, in a picture (SITE-PAGE CREATE R); Services' rebuilt page in the app, old beside new (its sample page
-   was SENT at 00:19 UTC on 2026-12-12, E-68 point 3); Power's pages old beside new, where figures and colours leave
-   (LOOK HOUSES 6 and its successor; E-66 point 4); a players' People page beside the owner's, minted from the twin
-   (LOOK PEOPLE 1; E-70 point 8); the doors' cures old beside new in pictures at DOORS 26's close; a link's three
-   states on the ledger's twins after unit L (LOOK LEDGER 5); the owner's bar as the live part draws it (LOOK FRAME
-   5's minting).
+   the sample page and said to be no built code (E-72 point 2). SENT at 01:38 UTC on 2026-12-12: the corrected
+   preview, the groups A to Z too (E-73 point 3). OWED TO HIM NEXT: Economics and then each rebuilt tab RE-ORDERED AS
+   BUILT, old beside new, by his word of 01:13 UTC on 2026-12-12 (E-71 point 2); the bulk buttons in the row's case,
+   in a picture (SITE-PAGE CREATE R); Services' rebuilt page in the app, old beside new (its sample page was SENT at
+   00:19 UTC on 2026-12-12, E-68 point 3); Power's pages old beside new, where figures and colours leave (LOOK HOUSES
+   6 and its successor; E-66 point 4); a players' People page beside the owner's, minted from the twin (LOOK PEOPLE 1;
+   E-70 point 8); the doors' cures old beside new in pictures at DOORS 26's close; a link's three states on the
+   ledger's twins after unit L (LOOK LEDGER 5); the owner's bar as the live part draws it (LOOK FRAME 5's minting).
 8. HIS WORD ON ORDER, at 01:13 UTC on 2026-12-12 (E-71 point 2, verbatim there): lists by grouping and then
    alphabetically wherever possible, anywhere in the dossier where it makes sense. The chair's rule and its exceptions
    were told to him at 01:16 UTC, line by line, with no question; each line is his to strike. A preview composed by
-   the chair went to him at 01:28 UTC (E-72 point 2). Nothing of it is built until LOOK LEDGER 5 is seated.
+   the chair went to him at 01:28 UTC (E-72 point 2). HIS SECOND WORD, at 01:36 UTC (E-73 point 2, verbatim there):
+   are the groupings alphabetized too, where appropriate, and why not the flows'. The chair's reason did not hold and
+   the groups stand A to Z by label, a scale and a catch-all excepted; told to him at 01:37 UTC and the corrected
+   preview sent at 01:38 UTC. Nothing of it is built until LOOK LEDGER 5 is seated.
 
 ## What stays the owner's alone
 

@@ -1,8 +1,8 @@
 LOOK LEDGER 5: the start file (a builder of the eighteenth chair, on the look's own lane; FIRST THE OWNER'S WORD OF
 2026-12-12 ON ORDER: one helper that holds the rule, then Economics' and Resources' twins by group and A to Z, and
 their pages minted; then the kit's two units, K5 the section fold's form and K6 a hint's panel inside the window; then
-the link's form on the ledger's twins; written 01:20 UTC on 2026-12-12, in place of the files of 00:25 and 00:44 UTC,
-which no seat was given)
+the link's form on the ledger's twins; written 01:40 UTC on 2026-12-12, in place of the files of 00:25, 00:44 and
+01:20 UTC, which no seat was given)
 
 You are LOOK LEDGER 5, a builder of the eighteenth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
@@ -25,19 +25,22 @@ WHAT YOU READ FIRST. (1) On your lane, the first section of `docs/chair/2026-12-
 LEDGER 3" for K1's minting and its proof that nothing but the pill moved, which is your model. (2) On the chair's
 record, in `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-34 whole (the pattern's ten conditions);
 E-57 point 6; E-58 points 1 and 2; E-63; E-66 point 1; E-67 points 2 and 3; E-68 point 2; E-28 point 6 and E-38 point
-5 (the link's form); E-69; E-70 point 5; E-71 WHOLE; and every entry newer than this file that names the look, the kit
-or your seat. (3) The kit's two files whole; `src/styles/organicEconomicsLedger.css` whole; the kit's tests under
-`tests/ui/`. (4) Of `prompts/START-LOOK-LEDGER-3.txt` on the record: its paragraphs GUARANTEES OF EVERY UNIT, THREE
-LOOK LANES RUN AT ONE TIME and NOT YOURS, which bind you word for word, with K5 and K6 in the place of its "units K1
-and K2" where it says in which units the kit is yours. (5) The two twins and their view modules whole, with their
-guards (`tests/ui/economicsLedgerProves.test.jsx` and Resources' own).
+5 (the link's form); E-69; E-70 point 5; E-71 WHOLE; E-72 point 4; E-73 WHOLE; and every entry newer than this file
+that names the look, the kit or your seat. (3) The kit's two files whole; `src/styles/organicEconomicsLedger.css`
+whole; the kit's tests under `tests/ui/`. (4) Of `prompts/START-LOOK-LEDGER-3.txt` on the record: its paragraphs
+GUARANTEES OF EVERY UNIT, THREE LOOK LANES RUN AT ONE TIME and NOT YOURS, which bind you word for word, with K5 and K6
+in the place of its "units K1 and K2" where it says in which units the kit is yours. (5) The two twins and their view
+modules whole, with their guards (`tests/ui/economicsLedgerProves.test.jsx` and Resources' own).
 
 THE OWNER'S WORD, at 01:13 UTC on 2026-12-12, looking at the rebuilt Economics tab in the app: he wants the economic
 flows, the institutions and the like "organized by grouping and then alphabetically wherever possible", and the same
-"anywhere else in the dossier where it makes sense". THE RULE IS E-71 POINT 2 ON THE RECORD, its (a) to (i); the
-record's words govern and this file does not restate them. In one line: every list of named things on a rebuilt tab
-stands by its group, the group named once, and A to Z by name inside the group; where the page prints the thing an
-order follows (a share, an amount, a date, a sequence), that order stays.
+"anywhere else in the dossier where it makes sense". HIS SECOND WORD, at 01:36 UTC, looking at the chair's preview of
+the flows by kind: "But are your groupings... where appropriate, also alphabetized?" THE RULE IS E-71 POINT 2 ON THE
+RECORD, its (a) to (i), AS E-73 POINT 2 AMENDS IT; the record's words govern and this file does not restate them. In
+one line: every list of named things on a rebuilt tab stands by its group, the group named once, THE GROUPS A TO Z BY
+THEIR LABEL and the members A to Z by name inside the group; where the page shows the thing an order follows (a share,
+an amount, a date, a sequence, a scale said by the labels themselves), that order stays; a catch-all group stands
+last.
 
 UNIT O1, THE ORDER'S ONE HELPER, FIRST. MEASURE FIRST, short, into STATE and in your first message: does the app
 already hold a comparison of names that does exactly what E-71 point 2 (c) asks (by the printed name; capitals and
@@ -46,28 +49,32 @@ same result in a browser and in the tests, whatever the device's language)? If i
 the helper is new. THEN ONE COMMIT, red first, that adds the helper and its test and touches nothing else, so that a
 family's branch takes it by picking that one commit: `src/design/organic/lookOrder.js`, beside the link's form, with
 its test under `tests/design/`. WHAT IT GUARANTEES, an arm and a plant for each: A LIST HANDED TO IT COMES BACK BY
-GROUP, IN THE GROUPS' ORDER IT IS HANDED, AND A TO Z BY NAME INSIDE A GROUP, as (c) words A to Z; it changes nothing
-it is handed; the same list in any order comes back the same, except where two names are equal; a name is the caller's
+GROUP, THE GROUPS A TO Z BY THEIR LABEL AND THE MEMBERS A TO Z BY NAME INSIDE A GROUP, as (c) words A to Z; where the
+caller hands a sequence of groups (a scale), the groups stand in that sequence; a group the caller names as a
+catch-all stands after every other, such groups in the order handed (E-73 point 2 (f)); it changes nothing it is
+handed; the same list in any order comes back the same, except where two names are equal; a name is the caller's
 printed name and never a key of the record. It draws nothing and reads no town. THE SHA GOES TO THE CHAIR AT ONCE: the
 chair names it on the record and each family picks it.
 
 UNIT O2, THE LEDGER'S TWINS TAKE THE ORDER. MEASURE FIRST, one table to the chair and into STATE, nothing built: EVERY
 LIST Economics' twin and Resources' twin print, each with what orders it today and where that is decided (the record's
 order, a sort, a fixed sequence), whether the page prints the thing the order follows, and the order E-71 point 2
-gives it. E-71 POINT 2 (e) PRE-RULES THE TWO TABS; WHERE YOUR TABLE AGREES WITH IT, BUILD WITHOUT WAITING; where the
-code says otherwise (a list whose order today means something the pre-ruling did not see; a kind with no sequence of
-its own; a name printed in two forms), STOP on that list alone and build the rest. THE FLOWS ABOVE ALL: by the kind
-each card prints today; each kind the kit's group label with the count of the cards shown under the filter; A to Z by
-the card's printed name inside; a card under a label no longer prints its kind; a kind with no card under a filter
-prints nothing; the one line the live tab prints on the first card that carries it stands on the first such card of
-the new order. THE BUILD, ONE COMMIT A TAB, red first: the guard's order arm holds the ruled order (the live list's
-members, each matched by its address or its name, in the helper's order) and its words are compared member by member;
-one line joins the pending list, "by group, then A to Z (the owner's word of 2026-12-12)"; the plants: two members of
-a group out of order; a group's label twice; a member under another group's label; a card that still prints its kind
-under a label. NOTHING BUT THE ORDER AND THE FLOWS' LABELS MOVES: every word, figure and attribute a page carried it
-still carries, the kinds on the flows' cards excepted; no pinned total moves, and one that would rise is a STOP. THEN
-ONE MINTING of the sample pages that move, with the proof by the pixel that nothing else moved, pushed alone, its sha
-to the chair at once: THE CHAIR TAKES THE OWNER'S PICTURES ITSELF from your minted pages; you take none for him.
+gives it. E-71 POINT 2 (e), E-72 POINT 4 (b) TO (e) AND E-73 POINT 2 (e) PRE-RULE THE TWO TABS; WHERE YOUR TABLE
+AGREES WITH IT, BUILD WITHOUT WAITING; where the code says otherwise (a list whose order today means something the
+pre-ruling did not see; a kind with no sequence of its own; a name printed in two forms), STOP on that list alone and
+build the rest. THE FLOWS ABOVE ALL: by the kind each card prints today; THE KINDS A TO Z BY THEIR LABEL, THE SERVICE
+ECONOMY AMONG THEM IN ITS OWN PLACE (the model's own sequence of kinds is read by no twin); each kind the kit's group
+label with the count of the cards shown under the filter; A to Z by the card's printed name inside; a card under a
+label no longer prints its kind; a kind with no card under a filter prints nothing; the one line the live tab prints
+on the first card that carries it stands on the first such card of the new order. THE BUILD, ONE COMMIT A TAB, red
+first: the guard's order arm holds the ruled order (the live list's members, each matched by its address or its name,
+in the helper's order) and its words are compared member by member; one line joins the pending list, "by group, then A
+to Z (the owner's word of 2026-12-12)"; the plants: two members of a group out of order; two groups out of order; a
+group's label twice; a member under another group's label; a card that still prints its kind under a label. NOTHING
+BUT THE ORDER AND THE FLOWS' LABELS MOVES: every word, figure and attribute a page carried it still carries, the kinds
+on the flows' cards excepted; no pinned total moves, and one that would rise is a STOP. THEN ONE MINTING of the sample
+pages that move, with the proof by the pixel that nothing else moved, pushed alone, its sha to the chair at once: THE
+CHAIR TAKES THE OWNER'S PICTURES ITSELF from your minted pages; you take none for him.
 
 UNIT K5, THE SECTION FOLD'S FORM IS THE KIT'S (E-67 point 3 as E-68 point 2 amends it). The kit's small fold draws its
 own marker in the kit's sheet. The kit's SECTION FOLD draws nothing of its own there: its rule above, the room above

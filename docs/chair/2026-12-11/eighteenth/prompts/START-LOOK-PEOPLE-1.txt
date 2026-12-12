@@ -1,6 +1,6 @@
 LOOK PEOPLE 1: the start file (a builder of the eighteenth chair; PEOPLE'S GUARD born on the pattern's module, alone
 and red; then PEOPLE'S TWIN drawn as the chair ruled each form; then its pages minted for the owner's and the players'
-face; written 01:20 UTC on 2026-12-12, in place of the file of 01:09 UTC, which no seat was given)
+face; written 01:40 UTC on 2026-12-12, in place of the files of 01:09 and 01:20 UTC, which no seat was given)
 
 You are LOOK PEOPLE 1, a builder of the eighteenth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
@@ -43,15 +43,17 @@ otherwise (its guarantee (v) yields to the departures E-70 point 7 (g) pre-rules
 and Relationships). (5) The live tab whole and whatever it imports to print a line; the measure's first paragraph
 under PEOPLE lists the files with their lines.
 
-THE RULING BINDS THE TWIN, FORM BY FORM: E-70 POINT 7, its (a) to (i), AS E-71 POINT 2 AMENDS IT. The record's words
-govern; this file does not restate them. THE AMENDMENT IS THE OWNER'S WORD OF 2026-12-12 ON ORDER: the groups stand as
-E-70 point 7 (b) has them, in the live order; INSIDE A GROUP THE CARDS STAND A TO Z BY THE PERSON'S PRINTED NAME, by
-the look's one helper (`src/design/organic/lookOrder.js`, built on the look's own lane; your seating message names its
-commit, which you pick before the guard and never rewrite). No comparison of your own sorts a list. A search's hits
-keep that order. WHERE THE RULING AND THE MEASURE LEAVE A THING UNRULED, YOU INVENT NO FORM: STOP at once with the
-thing named, what it is on the live tab today, its words, and what a players' page shows of it. You draw no picture,
-mark or glyph (the owner's standing word: no icons that are not logos). You add no word the live tab prints nowhere,
-except the words E-70 point 7 names ("Reroll", "Pin", "Pinned", "{n} pinned" are the live words or the ruled ones).
+THE RULING BINDS THE TWIN, FORM BY FORM: E-70 POINT 7, its (a) to (i), AS E-71 POINT 2 AND E-73 POINT 2 AMEND IT. The
+record's words govern; this file does not restate them. THE AMENDMENTS ARE THE OWNER'S TWO WORDS OF 2026-12-12 ON
+ORDER: the groups are derived by the live module as E-70 point 7 (b) has them, and THEY STAND A TO Z BY THEIR LABEL,
+the named powers first, then "Unranked members", then "In no power" (the two catch-alls, last, in today's order);
+INSIDE A GROUP THE CARDS STAND A TO Z BY THE PERSON'S PRINTED NAME; both by the look's one helper
+(`src/design/organic/lookOrder.js`, built on the look's own lane; your seating message names its commit, which you
+pick before the guard and never rewrite). No comparison of your own sorts a list. A search's hits keep that order.
+WHERE THE RULING AND THE MEASURE LEAVE A THING UNRULED, YOU INVENT NO FORM: STOP at once with the thing named, what it
+is on the live tab today, its words, and what a players' page shows of it. You draw no picture, mark or glyph (the
+owner's standing word: no icons that are not logos). You add no word the live tab prints nowhere, except the words
+E-70 point 7 names ("Reroll", "Pin", "Pinned", "{n} pinned" are the live words or the ruled ones).
 
 UNIT 1, A SHORT MEASURE OF THE BASE, to the chair in one table and into your STATE, nothing built: that the files
 named above stand at your base with the shas the measure's row P(10) gives; whether the kit's small fold carries in
@@ -70,17 +72,18 @@ command named in STATE, in no gate). THE STORE: the guard mounts the app's own p
 and the app's store in each state your seating message names. THE PENDING LIST is E-70 point 7 (g), each line resting
 on that point, and one line more, "by group, then A to Z (the owner's word of 2026-12-12)", resting on E-71 point 2; a
 departure outside it is a STOP. THE ARMS OF THIS TAB, beside STEP 3's: the search (hit, miss, the count after the
-search, the unaffiliated not filtered); the order of groups as live, and of cards in a group A to Z by the helper (the
-live group's members, each matched by its address, in the helper's order; the words compared card by card); every card
-shut at first paint; a link to a person opens that person's card; the pin (a press pins or unpins and neither opens
-nor shuts the card; its hint is the live title of each state; absent on every players' page); the two guarantees of
-E-70 point 7 (f) on a card's ties; an entry's address equal to the live card's on every face. THE PLANTS: STEP 3's
-seven kinds and the reader's kinds, with People's parts in their places, and for this tab: a quote on a players' page;
-the lead's role or house on a players' card where the live card prints none; a secret, an allegiance, a constraint or
-a wants line on a players' card where the live card withholds it; a group label the players' face does not hold; a tie
-on a players' page; two cards of a group out of A to Z order; the ties read from anywhere but the record the page is
-handed; the pin on a players' page; a press of the pin that opens the card. For each arm say which plant reds it. THE
-GUARD IS PUSHED ONLY WHOLE, and the twin is not begun before it is pushed.
+search, the unaffiliated not filtered); the order of groups A to Z by label with the two catch-alls last, and of cards
+in a group A to Z, both by the helper (the live groups and each live group's members, each matched by its address, in
+the helper's order; the words compared card by card); every card shut at first paint; a link to a person opens that
+person's card; the pin (a press pins or unpins and neither opens nor shuts the card; its hint is the live title of
+each state; absent on every players' page); the two guarantees of E-70 point 7 (f) on a card's ties; an entry's
+address equal to the live card's on every face. THE PLANTS: STEP 3's seven kinds and the reader's kinds, with People's
+parts in their places, and for this tab: a quote on a players' page; the lead's role or house on a players' card where
+the live card prints none; a secret, an allegiance, a constraint or a wants line on a players' card where the live
+card withholds it; a group label the players' face does not hold; a tie on a players' page; two cards of a group out
+of A to Z order; two groups out of order; a catch-all group before a named one; the ties read from anywhere but the
+record the page is handed; the pin on a players' page; a press of the pin that opens the card. For each arm say which
+plant reds it. THE GUARD IS PUSHED ONLY WHOLE, and the twin is not begun before it is pushed.
 
 UNIT 3, THE TWIN, GREEN: `src/components/organic/proving/PeopleRoll.jsx`, its view `peopleView.js` beside it, its
 sheet `src/styles/organicPeopleRoll.css`, the guard `tests/ui/peopleRollProves.test.jsx` (if a name is taken, choose

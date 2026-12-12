@@ -4274,3 +4274,51 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 6. THE SCRATCH SERVER the chair started for the preview was stopped by its own process at 01:28 UTC. THE COUNT IS
     FOUR and unchanged: SERVER-VEIL 17, LOOK HOUSES 6, SITE-PAGE CREATE S, LOOK FRAME 5. The next place that frees
     goes to LOOK LEDGER 5; its seating message names point 4 above as newer than its start file.
+- **E-73 THE OWNER'S SECOND WORD ON ORDER: THE GROUPS STAND A TO Z TOO; E-71 POINT 2 (d) AND E-72 POINT 4 (a) ARE
+  AMENDED; THE CORRECTED PREVIEW IS SENT; THE ORDER OF PLACES (written 01:40 UTC on 2026-12-12).**
+  - 1. PUSH 71 LANDED: the record at a99d298e3df01df35d958ab6105c0acd7fdc17aa, remote equal to head, 01:36 UTC.
+  - 2. HIS WORD, at 01:36 UTC on 2026-12-12, on the preview of E-72 point 2, verbatim: "But are your groupings...
+    where appropriate, also alphabetized? The economic flows doesn't have the groupings alphabetized is there a reason
+    for that?" THE CHAIR'S ANSWER, at 01:37 UTC, in its first sentence: no, and the reason does not hold. The
+    preview's groups stood in the model's own sequence because the chair read that sequence as a meaningful order,
+    staples before luxuries. The page prints nothing of it, so on the page it reads as no order at all. The test of
+    E-71 point 2 (b) was set for the members of a group and was not applied to the groups; applied, the sequence fails
+    it. RULED, AMENDING E-71 POINT 2 (d) AND E-72 POINT 4 (a); each line is his to strike.
+    - (a) THE GROUPS OF A LIST STAND A TO Z BY THEIR LABEL AS PRINTED, by the same comparison as names (E-71 point 2
+      (c)).
+    - (b) THE SAME TEST AS FOR MEMBERS decides an exception. A groups' order stays only where the page shows what it
+      follows: the labels are themselves a scale or a sequence a reader knows from the words (the stages of a
+      resource's use, dates, steps, ranks), or the page prints the figure the groups follow.
+    - (c) A CATCH-ALL GROUP, one that gathers what belongs to no named group ("Other", "In no power", "Unranked
+      members"), stands after every named group; several such stand in today's order.
+    - (d) A PART OF A PAGE IS NOT A GROUP. A part with a head of its own and its own kind of thing keeps its place:
+      Economics' Exports, Imports and Produced locally; the houses' roll and the fabric's; Services' black band; a
+      tab's sections. The rule orders the groups inside one list.
+    - (e) TAB BY TAB, PRE-RULED, each confirmed by its builder's measure. ECONOMICS: the flows' groups A to Z by
+      label, THE SERVICE ECONOMY AMONG THEM IN ITS OWN PLACE; the trading partners A to Z, as E-71 had them; the
+      custom chains' two groups by label, which leaves the active before the unavailable. RESOURCES: the stages keep
+      their sequence, a scale. INSTITUTIONS: the categories A to Z; today they stand in the record's sequence.
+      SERVICES: the categories A to Z, as today. POWER: the kinds of tie A to Z; the roster and the cards by share,
+      unchanged. PEOPLE: the named powers A to Z, then "Unranked members", then "In no power"; E-70 point 7 (b)'s
+      order by the live module is AMENDED, its derivation stands. RELATIONSHIPS, HISTORY and the tabs not yet
+      measured: by the rule, at their measures.
+    - (f) THE HELPER (unit O1) ORDERS THE GROUPS TOO. Handed a list by group, it returns the groups A to Z by label
+      and the members A to Z inside; where the caller hands a sequence of groups, that sequence stands; a group the
+      caller names as a catch-all stands last. An arm and a plant for each.
+    - (g) THE GUARDS: the order arm holds the groups' order as ruled. Two plants beside those of E-71 and E-72: two
+      groups out of order; a catch-all before a named group.
+  - 3. THE CORRECTED PREVIEW, SENT AT 01:38 UTC WITH NO QUESTION: the same section, today beside groups A to Z with
+    cards A to Z inside: Arcane & magical 2; Criminal economy 1; Defense & security 3; Entertainment & culture 2; Food
+    security 3; Healing & medicine 2; Knowledge & information 3; Manufacturing & crafts 5; Religion & civic 2; Service
+    economy 7; Trade & entrepôt 8. Composed as E-72 point 2 says: in the open page alone, no file of any lane edited;
+    the scratch server was started again for it and stopped by its own process.
+  - 4. WHAT OF E-72 POINT 4 STANDS: its (b) to (e) whole; of its (a), one sentence: a kind with no card drawn prints
+    no label. The model's sequence of kinds is read by no twin, and E-72 point 3 (b) is history.
+  - 5. THE TWO START FILES NO SEAT WAS GIVEN ARE WRITTEN AGAIN IN PLACE, each with a new first paragraph:
+    `prompts/START-LOOK-LEDGER-5.txt` (the helper orders groups too; the flows' kinds A to Z, the service economy
+    among them) and `prompts/START-LOOK-PEOPLE-1.txt` (the named powers A to Z, the two catch-alls last).
+  - 6. THE ORDER OF PLACES, amending E-71 point 2 (i). His first word names the institutions. So after LOOK LEDGER 5
+    the next place goes to LOOK HOUSES 7, whose first unit puts Institutions and Services in the ruled order and whose
+    second is Power's towns and pages; then LOOK PEOPLE 1; then SERVER-VEIL 18. LOOK HOUSES 7 waits on LOOK HOUSES 6's
+    close (one writer a branch); if a place frees before that close, LOOK PEOPLE 1 takes it. A seat that needs the
+    helper picks it by the sha the record names; LOOK LEDGER 5 builds it first.
