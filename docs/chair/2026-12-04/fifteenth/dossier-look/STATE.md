@@ -1,4 +1,4 @@
-# LOOK LEDGER 11 (the eighteenth chair; `git rev-parse HEAD` at seating: b20bf89b05505f532c6cb5e0a955d443d86be660; seated 2026-12-12, the first clock read 20:36 UTC; this section written from 20:44 UTC)
+# LOOK LEDGER 11 (the eighteenth chair; `git rev-parse HEAD` at seating: b20bf89b05505f532c6cb5e0a955d443d86be660; seated 2026-12-12, the first clock read 20:36 UTC; this section written from 20:44 UTC; CLOSED `LOOK LEDGER 11 BUILT 1a082fb120`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-11.txt` on the record (its first paragraph ends "written
 20:30 UTC on 2026-12-12)", checked; the record at 48046c230f); COMMON-EIGHTEENTH read whole; LOOK LEDGER 10 below read whole;
 START-LOOK-LEDGER-10 whole, START-LOOK-LEDGER-9 whole, START-LOOK-LEDGER-8's NOT YOURS, STATE and YOUR CONTEXT LINE; E-49 point 1
@@ -91,6 +91,43 @@ Sites of the other look lanes that print the word family outside the kit, read b
 ff035b0a22, `src/components/organic/proving/ServicesBill.jsx` ("N impaired", as LOOK LEDGER 10 named it); the people's lane at
 0bbf67c88e, the same `ServicesBill.jsx` line 188 ("N impaired", the clerk's word on a category head); its `EconomicsLedger.jsx` and
 `economicsView.js` are the look's own and take the word by the pick.
+
+## FOR THE OWNER (LOOK LEDGER 11)
+The event composer now says "Hamper institution" where it said "Impair institution", and its descriptions and gate lines say
+"hamper" and "hampered"; destroying a town warns that "institutions are hampered"; the successor prompt reads "The institution
+stays hampered until filled."; adding a power already present suggests you "weaken or restore it instead". The engine's own
+registry and the two AI bundles keep the old name (your merge checklist, below). W3's pictures show the new words in the app.
+FOR THE OWNER'S MERGE CHECKLIST: the registry's label (`src/domain/events/registry.js`) and the two edge bundles keep "Impair
+institution"; changing them together, the bundles rebuilt under `supabase/`, is his hands at merge, and optional.
+
+## GUARANTEES (LOOK LEDGER 11)
+No stored state, record, town, golden or picture taken again; nothing under `supabase/` edited (the arm holds both bundles' and the
+registry's sha256); no census figure re-pinned; every arm has its plant.
+
+## CLOSE (written 21:36 UTC 2026-12-12): `LOOK LEDGER 11 BUILT 1a082fb120` (step 1; the signing list `b04059424f`, EQUAL at 277; row 7 `201d420feb`; W3's pictures `1a082fb120`; K7, "Also earned", their minting and L's pictures NOT STARTED)
+Closed before K7 because K7 (a measure in a real browser, an arm, plants and a pixel proof over the minted pages) could not be
+pushed whole inside my line by the harness's count (194,534 at 20:42 UTC; my own count of the work since puts it near 340,000).
+THE COMPOSER'S PICTURE IS OPEN: the particulars of why it was not reached went to the chair by message; the chair's word decides
+whether a successor takes it.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci` (`git fetch --deepen` if shallow). By name: the kit and look set (`organicOneForm`, `organicDevices`, `sectionFoldKit`,
+   `negativeAssertionAnchor.walker`, `organicSamples`, `lookOrder`, `ledgerLinkForm`, `verbHintPlace`) 93; the arms
+   `supplyDisruptedWord` 7 and `hamperInstitutionWord` 4; the two ledger guards 32 (about 11 min on 4 cores);
+   `signing-red-set.mjs` EQUAL, RED 277 / LIST 277 (its two tests take about 4 min). Reds at the base: as LOOK LEDGER 9's and 8's
+   STEP 1, plus the edge bundles' freshness and reproducibility guards (7 tests, red at `b20bf89b05` too, on the record's shard
+   lists); nothing more.
+2. Fetch the record: the chair's word on the composer's picture, and its signing of W3's pictures.
+3. K7, "Also earned", their one minting and L's pictures, as START-LOOK-LEDGER-9.txt words them (LOOK LEDGER 8's RESUME PLAN
+   steps 3 to 6 as the chair ruled at 17:19 UTC). K7'S SHA TO THE CHAIR AT ONCE: the houses' and the people's lanes wait on it.
+4. Scratch used and not on the lane, each described well enough to write again: `compose_list.py` (the list's rows: each '-' row
+   of `w3-signing-rows.txt` replaced in place by its '+' row, the sha column the record's sha -> the dump's; the 9 new rows in a
+   part of their own; asserts every figure against the tool's lines and every old sha against the stored record); the words dump
+   (a scratch worktree whose copy of `dossierWordsHold.test.jsx` writes its `now` to a scratch file); the pictures: two
+   worktrees built by `proofPages.mjs build`, the pictures seat's `ledgerApp.mjs` with one tab marker per tab, a take script
+   (open every fold, sticky and fixed static, find the first element whose own text is the state word or the count, shoot its
+   enclosing card at deviceScaleFactor 2), a siege town by `makeTown.mjs` with stresses (`selectedStressesRandom: false`,
+   `selectedStresses`, `_randomizePriorities: true`), `compose.py` with its side labels changed; `plant.sh` (a plant, the arm by
+   name, the file restored and its sha256 compared).
 
 # LOOK LEDGER 10 (the eighteenth chair; `git rev-parse HEAD` at seating: 3ebf6b02b6ecb9606167efce5b889e7a4e369092; seated 2026-12-12, the first clock read 19:09 UTC; this section written from 19:22 UTC; CLOSED `LOOK LEDGER 10 BUILT 46e6a99cad`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-10.txt` on the record (its first paragraph ends "written
