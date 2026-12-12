@@ -324,13 +324,27 @@ recipe that makes mead of honey takes it out, by an entry of the record); it exe
 | Plants | P17 a label ("fresh fish") added to `foodSurplus.js`'s processed set: the join red (1), the file restored, sha256 EQUAL; P18 the households drink nothing (1 red); P19 meat held (1 red); P1 to P16 run again, each red. Module `dff0b212588ad1876ae65ab1e450ddc1e5f96eda17679d48a423e28502e0f424`, test `fc65162360481ee71663d7ae864178c010460255616bfe6f61cd707109cda18d`, EQUAL after |
 | Gates | ratchet, domain strict and eslint as at A1 (run before the push) |
 
+## THE ADAPTER (BUILT, the commit after this file's line)
+
+`src/domain/supply/supplyTownInputs.js` and `tests/domain/supply/supplyTownInputs.test.js`. Its readings as A0 and A0b
+ruled them (the file's header names each reader). Magical trade by the four exact ids (`MAGICAL_TRADE_IDS`), magic not
+dead; a route the record does not name is read as no isolated route (open), never invented.
+
+| Step | Result |
+|---|---|
+| Red at the base | the test alone at `499ee8db01`, in a scratch worktree: "Cannot find module '../../../src/domain/supply/supplyTownInputs.js'" |
+| Green | 11 of 11 |
+| Plants | `tools/adapter-plants.py`, nine, each red: A1 magical trade by a fragment of a name; A2 a port under siege closed; A3 the poor road ignored; A4 magic on a spent ground ignored; A5 food brought in by ordinary supply ignored; A6 an unresolved row dropped (2); A7 the intended stress not read; A8 the houses in the order given (3); A9 a stopped row read as at work. File restored, sha256 EQUAL `0ac08fb1cb3d95eca67bad36878392bea19e20e9d26738f45fd6eafdbc1795fe` |
+| Gates | ratchet 167 of 167; domain strict 1113 of 1113; eslint 0 |
+| Over the kept corpus (scratch tool, the corpus's kept fields) | road open 668, closed 54, EQUAL to A0's ruled partition; no row unresolved; grounds lifted 89, lifted in part 225. A SIEGE'S STOP OF A HOUSE IS NOT MEASURABLE ON THE KEPT CORPUS (it keeps no crisis container, which `crisisOf` reads): measured at A3 on full births |
+
 ## RESUME PLAN (a successor starts here alone)
 
 READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), the record's
 E-90, E-91 and every later entry that names supply, the account, the laws or this seat. Set up with `npm ci`. The corpus:
 `node docs/chair/2026-12-11/eighteenth/flows-measure/tools/birth-corpus.mjs <scratch>/corpus.json` (about 2 minutes),
 then `node docs/chair/2026-12-11/eighteenth/supply-account/tools/a0-inputs.mjs <scratch>/corpus.json`.
-OPEN, IN ORDER: (1) DONE at A1b. (3) THE ADAPTER, then (2) A2 (the chair's order of 07:18 UTC: the adapter first). A3 PRE-EMPTS WHATEVER IS IN HAND the moment the chair sends SUPPLY 2's built batch 1: the sample city's table first.
+OPEN, IN ORDER: (1) DONE at A1b. (3) THE ADAPTER DONE. (2) A2 (the chair's order of 07:18 UTC: the adapter first). A3 PRE-EMPTS WHATEVER IS IN HAND the moment the chair sends SUPPLY 2's built batch 1: the sample city's table first.
 (2) A2, THE TWELVE LAWS, one commit, red first (`src/domain/supply/supplyLaws.js` beside the account,
 each law a function of a stored town and its account returning breaches with the thing named and, where lawful, its
 closed class: noRoad, groundUnworkable, service, condition, noRecipe, and the class refused), each law armed on a planted
