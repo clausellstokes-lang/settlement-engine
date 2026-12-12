@@ -21,7 +21,7 @@ PLANTS = [
   ('P14 a winner makes nothing of its ground', "    return sorted([...r.makes, ...r.wins.filter(groundUsable).flatMap((k) => givesOf(k).filter(carried))]);", "    return sorted([...r.makes]);"),
   ('P15 the food goods not held (re-anchored by SUPPLY 5 on unit X\'s bar of food, which replaces the held line)', "        } else if (roadOpen && carried(g) && eaten.has(g) && input.food !== 'over') heldBecause = 'barFood';\n", "        }\n"),
   ('P16 a town short of food brings no grain', "  const foodShort = input.food === 'short';", "  const foodShort = false;"),
-  ('P18 the households drink nothing', "goods: Object.freeze(['ale', 'beer', 'mead', 'wine'])", "goods: Object.freeze([])"),
+  ('P18 the households drink nothing (re-anchored by SUPPLY 5: list W struck mead)', "goods: Object.freeze(['ale', 'beer', 'wine'])", "goods: Object.freeze([])"),
   ('P19 meat held', "'mead', 'preserved_meat']);", "'meat', 'mead', 'preserved_meat']);"),
   ('P20 a held food with no taker leaves no end', "        if (ends.length === 0) ends.push('kept');", ""),
   ('P21 the crop of a town over held as worked', "        else if (roadOpen && input.food === 'over' && FOOD_CROP.includes(g)) {", "        else if (false) {"),

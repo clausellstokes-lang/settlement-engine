@@ -91,6 +91,30 @@ widening of (d)). Sold no more where barred or unlisted, among them honey, flour
 
 PUSHED `6161d4794f1d05ca5bbcf6927d92d74a52369f40` (16:32 UTC; hook exit 0; sent at once).
 
+## UNIT X ACCEPTED (the chair, 16:36 UTC), AND ITS TWO ASKS, MEASURED (`tools/x-bar.mjs`, `data/X-bar.md`; nothing built)
+
+(1) LAW 8 457 TO 459, ONE TOWN, ONE GOOD, TWO RECIPES: r2s-wartime-village-3 (a village, food short) makes malt that no one
+there takes (no brewer at work), so X sells it as MUST (`noTaker`; before X it was kept as a held food); ale is brought in
+for the townsfolk, and the record does not list both, so law 8 reads `malt>ale` once under the brewer and once under the
+brewery, the two recipes that take malt into ale.
+
+(2) THE BAR OF FOOD'S 369, by good, by the town's food and by row:
+
+| Good | Row | Short | Fed | All |
+|---|---|---|---|---|
+| dates | alsoEat, held | 19 | 0 | 19 |
+| fish | eat | 29 | 0 | 29 |
+| flour | eat | 95 | 0 | 95 |
+| game meat | eat | 42 | 0 | 42 |
+| grain | eat, held | 1 | 0 | 1 |
+| honey | alsoEat | 130 | 3 | 133 |
+| salted fish | alsoEat | 2 | 0 | 2 |
+| wildfowl | alsoEat | 48 | 0 | 48 |
+| ALL | | 366 | 3 | 369 |
+
+366 of the 369 stand in towns SHORT of food; a fed town's refusal is honey alone, 3. X stands as built until the chair rules.
+Dropping `workers` is not ordered.
+
 ## LISTS G AND W, PROPOSED, NOTHING BUILT (sent for the chair's rulings row by row; the turn ends there)
 
 Machine-made by the new `tools/gw-list.mjs` (`data/GW-list.md`): 39 rows from the tables as they stand, each with a
@@ -107,6 +131,125 @@ pack animals, dyes, fine cloth, incense, paper and enslaved people); six later m
 the townsfolk's uses that never fire, struck; four made and taken nowhere (palm products and pig iron struck; the grove's
 ritual components and sacred wood used by the druids, and sacred wood by the woodcarver). Finished goods made and taken
 nowhere are closed by H1 (no row); goods neither taken nor made (38 names of today's tables) are outside the law (no row).
+
+## THE CHAIR'S RULINGS ON LISTS G AND W (16:48 UTC): 38 rows ruled and 1 held, 8 of the 38 amended (its correction of 16:48 UTC)
+
+AMENDED (eight: the three dairy rows, healing waters, hunting trophies, canvas, linen, glass): dairy NOT struck but re-kinded RAW (the dairy farmer stands only in hamlets and villages); healing waters and
+hunting trophies NOT re-kinded (found goods, finished, read by name as lawful); canvas, linen and glass made TO ORDER.
+HELD: animal feed, a count first (two forms), nothing built. The gems and precious ground: the lean ruled (the mines). The
+far road ruled as proposed: `farRoad: true` on six goods. The smelter does not refine precious ore (not ordered).
+
+## LIST G, BUILT (one tables commit, the commit after this line)
+
+TABLES: dairy and rare texts RAW; beeswax struck from the foraging areas and the beekeeper makes it; the magical node gives
+no reagents; the precious-metal ground gives precious ore alone; the marshlands give feathers; the mine and the open-cast
+mine (one recipe) win the gem deposits and the precious-metal ground, deposits under unit D. A join arm reads the law of
+G: every good a ground gives is raw or a condition, save the two found goods named with their sentences (healing waters,
+hunting trophies), each given by one ground.
+
+| Step | Result |
+|---|---|
+| Red at the base | 4 of 739 (the three join arms of G, the account's arm of the gems through a mine) |
+| Green | the five supply test files 739 of 739 (two pins of the beekeeper's makes moved to [beeswax], ruled) |
+| Plants | the new `tools/gw-plants.py` G1 to G9 each red; sha256 EQUAL after (goods `a02404a4...`, recipes `183a8258...`) |
+
+THE RUN AGAIN (`data/G-run.md`, old `d0182a9a52`; `oldnew-run.mjs` now also counts the grounds left unworked by ground
+and tier and the towns that sell each good): 362 towns' lists move. THE DEPOSITS LEFT UNWORKED, by tier (thorp to
+metropolis): gem deposits 4, 2, 0, 0, 0, 0 to 20, 20, 10, 22, 18, 11; the precious-metal ground 5, 4, 2, 0, 0, 0 to 17,
+14, 16, 7, 15, 5; the magical node 0 to 7, 11, 9, 7, 1, 1 (it gives conditions alone; worked where a house of magic takes
+its ley line); ancient ruins 0 to 1 village. Law 5's lawful class 507 to 702, its breach 168 to 28; law 1 `noGround` 122 to
+112 and short mines 36 to 26, open-cast 7 to 3 (a mine on a gem or precious deposit now has its ground); houses short 498 to
+487. Law 2 1,634 to 1,411; law 4 1,160 to 1,213 (the record sells gems, refined metal and beeswax where nothing makes them
+now); law 8 459 to 324; law 10 7,476 to 7,283. Towns selling: beeswax 118 to 5 (villages with a beekeeper); refined
+precious metals 71 to 0; precious ore 78 to 16; gems 80 to 14; reagents 135 to 101 (the alchemists'); rare texts 12 to 38;
+feathers 51 to 97 (the marsh). Medians sold 4, 5, 6, 6, 9, 6 to 4, 4, 5, 5, 8, 6; brought in unmoved.
+
+PUSHED `19c9371e5e4b31c13b03a41ab8e6f76c305cf4c4` (16:53 UTC; hook exit 0: ratchet 167, strict 1113, lint 0 errors).
+
+## LIST W, BUILT (one tables commit, the commit after this line; animal feed held out)
+
+TABLES: `farRoad: true` on the six goods of the far road (pack animals, dyes, paper, enslaved people, fine cloth, incense),
+a closed mark in the goods' table; the stable master makes draft horses (and its own need of them goes: the law "no house
+needs what it makes"; it trains them from livestock); the weavers make canvas and linen TO ORDER, the glassmakers and the
+glassblower glass TO ORDER; the later members struck (the fletchers' staves and shafts, the mint's coin blanks, the cut gems
+of the jeweller, the luxury quarter and the great craft guilds, the sage's paper materials, the printing house's rags);
+pig iron and palm products struck; the druid circle and the elder grove council use ritual components and sacred wood, the
+woodcarver sacred wood. ACCOUNT: the townsfolk's alsoEat row loses dried fruit, eggs, fruit and preserved meat, their drink
+row mead (the held foods keep preserved meat, by their join). Join arms read the law of W (every carried good taken is made,
+given or of the far road; every raw or worked good made or given is taken) and the far road (never made here).
+
+NAMED FOR THE CHAIR, NOT RULED: REFINED PRECIOUS METALS ARE MADE NOWHERE SINCE LIST G (the precious ground gives ore; the
+smelter does not refine it, not ordered), and eight houses take them. The arm of W holds it apart beside animal feed, each
+with its sentence, until the chair rules (the mint's own sentence, "while metal comes in", reads as the far road).
+
+| Step | Result |
+|---|---|
+| Red at the base | 5 of 743 (the far-road mark, the three arms of W, the smelter's pin moved) |
+| Green | the five supply test files 743 of 743 (the K2 pin of the houses that make to order widened to the five, ruled) |
+| Plants | `gw-plants.py` W1 to W11 and G1 to G9 each red (W2 re-anchored once on the weavers); `a1-plants.py` P1 to P79 red but P6 and P20 (retired at X), P18 re-anchored on the drink row without mead; sha256 EQUAL after (goods `7a20f2e9...`, recipes `df042d5d...`, account `4ac0e0b4...`) |
+
+THE RUN AGAIN (`data/W-run.md`, old `19c9371e5e`): 274 towns' lists move. Law 1 5,872 to 5,778 and law 10 7,283 to 6,958
+(glass brought in 117 to 59 towns, canvas 39 to 6, pack animals 27 to 24: made to order at home now, or the far road
+unchanged); law 2 1,411 to 1,180; law 8 324 to 328 (livestock to draft horses at the stable master, 4). Pig iron sold
+from 232 towns to 0, palm products from 14 to 0; draft horses sold from 15 villages (the stable master's, untaken).
+Houses by state unmoved; medians sold 4, 4, 5, 5, 8, 6 to 4, 4, 5, 5, 7, 5.
+
+PUSHED `de1700ced1821a6b64666ce8f5b19381734dd0db` (17:03 UTC; hook exit 0: ratchet 167, strict 1113, lint 0 errors).
+
+## AFTER THE CLOSE: G AND W ACCEPTED; REFINED PRECIOUS METALS, THE FAR ROAD'S SEVENTH (the chair, 17:10 UTC) (BUILT, the commit after this line)
+
+LISTS G AND W ACCEPTED by the chair on its reads of both diffs (the stable master's own need of draft horses goes by the
+standing law, accepted). THE FOOD BAR STANDS AS BUILT (16:54 UTC). RULED AND BUILT: refined precious metals `farRoad: true`,
+the seventh (the mint's sentence; the smelter cannot refine precious ore without making precious metal from iron ore too);
+the arm of W holds it apart no longer (`W_HELD` keeps animal feed alone). The mark moves no list: the account brought the
+metal in already wherever it is taken and the road is open. Red 3 of 743 (the mark's two arms, W's arm); 743 of 743;
+`gw-plants.py` W12 red with G1 to G9 and W1 to W11, sha256 EQUAL (goods `dd919b61...`). THE RUN'S LINE (`data/GW-count-after.md`
+by `gw-count.mjs`): TOWNS THAT BRING REFINED PRECIOUS METALS IN, 257 (227 before list G); gems brought in 221.
+
+## ANIMAL FEED, THE HELD ROW, COUNTED (`tools/af-count.mjs`, `data/AF-count.md`; the tables changed in memory only, nothing built)
+
+| Thorp to metropolis | Today | (a) four grounds | (b) arable only |
+|---|---|---|---|
+| towns where animal feed is made | 0 everywhere | 44, 57, 73, 43, 71, 73 | 15, 41, 56, 24, 38, 43 |
+| towns where it is a MUST sale | 0 everywhere | 39, 27, 29, 25, 8, 4 | 15, 17, 14, 12, 5, 4 |
+| towns that bring it in | 0, 0, 0, 45, 58, 65 | 0, 0, 0, 40, 31, 38 | 0, 0, 0, 45, 58, 65 (unmoved: where grain fields lie, the stables already take grain) |
+| MUST, median | 3, 3, 4, 3, 2, 0 | 3, 4, 4, 3, 2, 0 | 3, 4, 4, 3, 2, 0 |
+| sold, median (today's lists 3, 4, 5, 10, 16, 18) | 4, 4, 5, 5, 7, 5 | 4, 5, 6, 5, 7, 5 | 4, 5, 6, 5, 7, 5 |
+
+THE GROVE'S GOODS STILL SOLD after W (the druids are few): ritual components and sacred wood each 53, 58, 63, 50, 44, 29
+(297 towns). THE FOOD BAR'S COUNT is above, beside X (366 of 369 in towns short of food; 3 fed, all honey).
+
+## RESUME PLAN (SUPPLY 5, AT ITS CLOSE; a successor starts here alone)
+
+SUPPLY 5 CLOSES AT ITS CONTEXT LINE (about 420,000 by its own estimate). BUILT AND PUSHED: unit X `6161d4794f` (ACCEPTED
+by the chair, E-120); list G `19c9371e5e`; list W `de1700ced1` (G and W built on the chair's rulings of 16:48 UTC, E-121
+point 4; their reads are owed); the counts after them at the close commit. The five supply test files 743 of 743; ratchet
+167, strict 1113, lint 0 errors. Nothing unpushed.
+
+OWED TO THE CHAIR'S WORD (sent in the close message; a successor fetches the record for the rulings):
+1. ANIMAL FEED, held out of W: form (a), form (b) or neither, on the count above. Once ruled: one tables commit alone, red
+   first (the arm of W lists it in `W_HELD`; take it out of that list), a plant, the run again.
+2. REFINED PRECIOUS METALS: RULED AND BUILT (below): the far road's seventh.
+3. THE FOOD BAR: RULED, IT STANDS AS BUILT (the chair, 16:54 UTC); law 8's two accepted as named.
+
+NEXT AFTER THOSE: LIST P (E-115 point 3 (j)): the culture packs' own names for goods become wants of the townsfolk for goods
+of the table, active where today's rule makes them active; a name that is no carried good goes. The engine step's measure,
+row M9 and its data on `lane/engine-step-measure-2026-12-12` under `docs/chair/2026-12-11/eighteenth/engine-step/`, names
+the labels. Machine-made as `tools/gw-list.mjs` made G and W (a row with no proposal fails the tool), proposed row by row,
+nothing built before the chair rules.
+
+FOR THE ENGINE STEP (add to SUPPLY 4's list below): law 4 `refused`, 392 at X (the engine step's lists carry none; the
+fields `input.listed`, `must`, `may`, `pool`, `soldBecause: 'listed'` are fixed by name); after G, the gem deposits lie
+unworked in 101 towns and the precious-metal ground in 74 where no mine stands (the draw's, by the withholding law).
+
+THE TOOLS (under `tools/`, from the root): `x-measure.mjs`, `x-proof.mjs`, `x-bar.mjs` (X's measure, proof and the chair's
+two asks); `gw-list.mjs`, `gw-count.mjs` (the lists G and W and their facts); `af-count.mjs` (the held row in memory);
+`oldnew-run.mjs` (now also the grounds left unworked by ground and tier and the towns that sell each good). Plants:
+`a1-plants.py` P1 to P79 (P6 and P20 retired at X, named; P15 and P18 re-anchored), `laws-plants.py` (L4 re-anchored; X1
+to X4), `adapter-plants.py` (X1 to X5), `gw-plants.py` G1 to G9 and W1 to W11. Each restores its files and shows sha256
+equal. SUPPLY 4's sections below are history (their rulings built).
+
+FOR THE OWNER'S SIGNING: nothing. Words a visitor reads: none changed.
 
 # SUPPLY 4: STATE (the one supply builder of the eighteenth chair; this section first)
 

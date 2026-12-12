@@ -32,6 +32,7 @@ import { LAND_GIVERS } from '../../src/data/geographyData.js';
 import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
 import { SUPPLY_CHAIN_NEEDS, RESOURCE_CHAINS } from '../../src/data/goods/chains.js';
 import { resourceKeyForLabel } from '../../src/domain/resourceSemantics.js';
+import { HOUSEHOLD_NEEDS } from '../../src/domain/supply/supplyAccount.js';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 const CATALOGUE = new Set();
@@ -141,7 +142,7 @@ describe('supplyRecipes: the rulings of G2b batch 1 (E-94 point 5)', () => {
     expect(SUPPLY_RECIPES.mills_2_5.needs).toEqual([['grain']]);
     expect(SUPPLY_RECIPES.mills_2_5.uses).toEqual([['water_power']]);
     expect(ENTRIES.filter(([, r]) => r.deposit).map(([id]) => id).sort()).toEqual(['mine', 'mine_open_cast', 'salt_works', 'stone_quarry']);
-    expect(SUPPLY_RECIPES.beekeeper).toMatchObject({ wins: ['foraging_areas', 'ancient_grove', 'marshlands'], needs: [], makes: [] });
+    expect(SUPPLY_RECIPES.beekeeper).toMatchObject({ wins: ['foraging_areas', 'ancient_grove', 'marshlands'], needs: [], makes: ['beeswax'] }); // list G: beeswax its own
     expect(ENTRIES.filter(([, r]) => r.ownUse).map(([id]) => id)).toEqual(['access_to_external_mill']);
   });
   test('K5 (10:07 UTC): the houses of prayer want candles and incense, two lists; every other house that wants is one of K\'s rows', () => {
@@ -211,7 +212,7 @@ describe('supplyRecipes: UNIT K\'S ROWS, as the chair ruled list K (E-107 point 
   test('UNIT K2 (E-111 point 2 (b)): THE BLACKSMITH AND THE BLACKSMITHS (3 TO 10) MAKE ARMS TO ORDER; their tools, nails and metal goods stay their trade; arms are the trade of one house', () => {
     for (const id of ['blacksmith', 'blacksmiths_3_10']) { expect(SUPPLY_RECIPES[id].makes, id).toEqual(['tools', 'nails', 'metal_goods']); expect(SUPPLY_RECIPES[id].toOrder, id).toEqual(['arms']); }
     expect(ENTRIES.filter(([, r]) => r.makes.includes('arms')).map(([id]) => id).sort()).toEqual(['specialized_metalworkers']);
-    expect(ENTRIES.filter(([, r]) => r.toOrder).map(([id]) => id).sort()).toEqual(['blacksmith', 'blacksmiths_3_10']);
+    expect(ENTRIES.filter(([, r]) => r.toOrder).map(([id]) => id).sort()).toEqual(['blacksmith', 'blacksmiths_3_10', 'glassblower', 'glassmakers', 'weavers_textile_workers']); // list W (16:48 UTC): canvas, linen and glass to order
   });
   test('A SHARED RECIPE IS SPLIT where the change is not true of every id: the part-time smith, the divine healer, the other houses of magic', () => {
     const smith = SUPPLY_RECIPES.resident_smith_part_time;
@@ -226,8 +227,8 @@ describe('supplyRecipes: UNIT K\'S ROWS, as the chair ruled list K (E-107 point 
   });
   test('NOT CARRIED, as ruled: no house makes incense or dyes; the smelter, the beekeeper, the dyer and the apothecaries make nothing of their category', () => {
     expect(ENTRIES.filter(([, r]) => r.makes.includes('incense') || r.makes.includes('dyes')).map(([id]) => id)).toEqual([]);
-    expect(SUPPLY_RECIPES.smelter.makes).toEqual(['bar_iron', 'pig_iron']);
-    expect(SUPPLY_RECIPES.beekeeper.makes).toEqual([]);
+    expect(SUPPLY_RECIPES.smelter.makes).toEqual(['bar_iron']); // list W (16:48 UTC): pig iron struck, "raw ore to refined metal"
+    expect(SUPPLY_RECIPES.beekeeper.makes).toEqual(['beeswax']); // list G (16:48 UTC): beeswax, not candles of its category
     expect(SUPPLY_RECIPES.dyer.makes).toEqual(['finished_cloth']);
     for (const id of ['apothecary', 'apothecary_established', 'apothecary_district']) expect(SUPPLY_RECIPES[id].makes, id).not.toContain('reagents');
   });
@@ -367,6 +368,77 @@ describe('supplyRecipes: the owner\'s seven cases, on the two tables alone', () 
     expect(sourceOf(city, need('docks_port_facilities', 0))).toEqual({ home: ['sawn_timber<house:sawmill_commercial'] });
     const bought = city.houses.flatMap((h) => SUPPLY_RECIPES[h].needs.map((n) => sourceOf(city, n).bought)).filter(Boolean);
     expect(bought).toEqual(['timber']);
+  });
+});
+
+/** LIST G (the chair's rulings of 16:48 UTC on 2026-12-12): the found goods a ground may give though finished, each with its sentence. */
+const FOUND_GOODS = {
+  healing_waters: 'the hot springs\' water, found and finished as it comes; H1 takes it, sold where the record lists it (the chair, 16:48 UTC)',
+  hunting_trophies: 'the hunt\'s own trophy, found and finished as it comes; H1 takes it, sold where the record lists it (the chair, 16:48 UTC)',
+};
+
+describe('supplyRecipes: LIST G, A GROUND GIVES RAW GOODS AND CONDITIONS ONLY (E-104 point 4 (g); the chair, 16:48 UTC)', () => {
+  test('every good a ground gives is raw or a condition, save the found goods named with their sentences, each given by one ground', () => {
+    const off = [];
+    for (const [k, gr] of Object.entries(SUPPLY_GROUNDS)) for (const g of gr.gives) if (!['raw', 'condition'].includes(SUPPLY_GOODS[g].kind) && !FOUND_GOODS[g]) off.push(`${k}: ${g} (${SUPPLY_GOODS[g].kind})`);
+    expect(off).toEqual([]);
+    for (const [g, why] of Object.entries(FOUND_GOODS)) {
+      expect(why.length, g).toBeGreaterThan(0);
+      expect(SUPPLY_GOODS[g].kind, g).toBe('finished');
+      expect(Object.entries(SUPPLY_GROUNDS).filter(([, gr]) => gr.gives.includes(g)).map(([k]) => k), g).toEqual([g === 'healing_waters' ? 'hot_springs' : 'hunting_grounds']);
+    }
+  });
+  test('the rows as ruled: dairy and rare texts raw; beeswax the beekeeper\'s; the node gives no reagents; the precious ground gives ore; the marsh gives feathers', () => {
+    expect(SUPPLY_GOODS.dairy.kind).toBe('raw');
+    expect(SUPPLY_GOODS.rare_texts.kind).toBe('raw');
+    expect(SUPPLY_GROUNDS.foraging_areas.gives).not.toContain('beeswax');
+    expect(SUPPLY_RECIPES.beekeeper.makes).toEqual(['beeswax']);
+    expect(SUPPLY_GROUNDS.magical_node.gives).toEqual(['ley_line', 'arcane_energy']);
+    expect(SUPPLY_GROUNDS.precious_metals.gives).toEqual(['precious_ore']);
+    expect(SUPPLY_GROUNDS.marshlands.gives).toContain('feathers');
+    for (const k of ['alpine_pasture', 'camel_herds', 'grazing_land']) expect(SUPPLY_GROUNDS[k].gives, k).toContain('dairy');
+    expect(SUPPLY_RECIPES.dairy_farmer.makes).toEqual(['dairy', 'cheese']);
+  });
+  test('THE MINE AND THE OPEN-CAST MINE WIN THE GEM DEPOSITS AND THE PRECIOUS-METAL GROUND (deposits, unit D); no other house wins them', () => {
+    for (const id of ['mine', 'mine_open_cast']) expect(SUPPLY_RECIPES[id].wins, id).toEqual(['iron_deposits', 'coal_deposits', 'stone_quarry', 'gemstone_deposits', 'precious_metals']);
+    for (const k of ['gemstone_deposits', 'precious_metals']) {
+      expect(ENTRIES.filter(([, r]) => (r.wins ?? []).includes(k)).map(([id]) => id).sort(), k).toEqual(['mine', 'mine_open_cast']);
+      expect(DEPOSIT_GROUNDS.has(k), k).toBe(true);
+    }
+  });
+});
+
+/** LIST W (the chair's rulings of 16:48 UTC on 2026-12-12): a good held for the chair's count, outside the law until ruled. */
+const W_HELD = { animal_feed: 'held for a count of two forms (the chair, 16:48 UTC)' };
+
+describe('supplyRecipes: LIST W, THE WORLD CLOSES (E-104 point 4 (f), amended by the far road, E-107 point 2 (f); the chair, 16:48 UTC)', () => {
+  const carriedGood = (g) => carried(g) && !isClass(g);
+  const makers = (g) => [...ENTRIES.filter(([, r]) => r.makes.includes(g) || (r.toOrder ?? []).includes(g)).map(([id]) => id), ...Object.keys(SUPPLY_GROUNDS).filter((k) => SUPPLY_GROUNDS[k].gives.includes(g)), ...(SUPPLY_PLACE_GIVES[g] ? ['place'] : [])];
+  const takers = (g) => [...ENTRIES.filter(([, r]) => [...r.needs, ...(r.uses ?? []), ...(r.wants ?? [])].some((l) => l.includes(g))).map(([id]) => id), ...HOUSEHOLD_NEEDS.filter((h) => h.goods.includes(g)).map((h) => h.key)];
+  test('every carried good taken is made, given or of the far road; every raw or worked good made or given is taken (a finished one, by the townsfolk, H1)', () => {
+    const goods = Object.keys(SUPPLY_GOODS).filter(carriedGood);
+    expect(goods.filter((g) => takers(g).length > 0 && makers(g).length === 0 && SUPPLY_GOODS[g].farRoad !== true && !W_HELD[g])).toEqual([]);
+    expect(goods.filter((g) => makers(g).length > 0 && takers(g).length === 0 && SUPPLY_GOODS[g].kind !== 'finished')).toEqual([]);
+    for (const [g, why] of Object.entries(W_HELD)) { expect(why.length, g).toBeGreaterThan(0); expect(makers(g), g).toEqual([]); }
+  });
+  test('A GOOD OF THE FAR ROAD is never made here: no ground gives one and no house makes one, to order or as its trade', () => {
+    const far = Object.keys(SUPPLY_GOODS).filter((g) => SUPPLY_GOODS[g].farRoad === true);
+    expect(far.length).toBe(7); // refined precious metals the seventh (the chair, 17:10 UTC)
+    for (const g of far) expect(makers(g), g).toEqual([]);
+  });
+  test('the rows as ruled: the stable master\'s draft horses; canvas, linen and glass to order; the later members, the townsfolk\'s dead uses, palm products and pig iron struck; the grove\'s goods used', () => {
+    expect(SUPPLY_RECIPES.stable_master).toMatchObject({ needs: [['animal_feed', 'grain'], ['livestock']], makes: ['trained_horses', 'hospitality', 'draft_horses'] });
+    expect(SUPPLY_RECIPES.weavers_textile_workers).toMatchObject({ makes: ['cloth'], toOrder: ['canvas', 'linen'] });
+    for (const id of ['glassmakers', 'glassblower']) expect(SUPPLY_RECIPES[id].toOrder, id).toEqual(['glass']);
+    for (const id of ['bowyers_fletchers_guild', 'bowyer_fletcher']) expect(SUPPLY_RECIPES[id].needs, id).toEqual([['yew_wood'], ['ash_wood'], ['feathers']]);
+    for (const id of ['mint', 'mint_official']) expect(SUPPLY_RECIPES[id].needs, id).toEqual([['precious_metals']]);
+    for (const id of ['jeweller', 'luxury_goods_quarter', 'craft_guilds_100_150']) expect(SUPPLY_RECIPES[id].needs, id).toContainEqual(['gems']);
+    expect(SUPPLY_RECIPES.sage_s_quarter.needs).toEqual([['paper']]);
+    expect(SUPPLY_RECIPES.printing_house.needs).toEqual([['paper']]);
+    for (const g of ['bow_staves', 'arrow_shafts', 'coin_blanks', 'cut_gems', 'paper_materials', 'rags', 'dried_fruit', 'eggs', 'fruit', 'preserved_meat', 'mead']) expect(takers(g), g).toEqual([]);
+    expect(SUPPLY_GROUNDS.date_palms.gives).toEqual(['dates']);
+    for (const id of ['druid_circle', 'elder_grove_council']) expect(SUPPLY_RECIPES[id].uses, id).toEqual([['ritual_components'], ['sacred_wood']]);
+    expect(SUPPLY_RECIPES.woodcarver.uses).toEqual([['sacred_wood']]);
   });
 });
 

@@ -19,6 +19,10 @@
  * 'road' where it is also had over an open road, else 'here'. A GOOD RULED IN by the chair, named by no table of today,
  * is held by the test's closed list of such goods (tallow).
  *
+ * A GOOD OF THE FAR ROAD (list W, the chair's ruling of 16:48 UTC on 2026-12-12): `farRoad: true` on a closed set of seven
+ * (pack animals, dyes, paper, enslaved people, fine cloth, incense; refined precious metals, the chair at 17:10 UTC): always brought in where taken and the road is open,
+ * never made here (no ground gives one and no house makes one); the law of the world reads it as closed.
+ *
  * READ BY NOTHING under src but src/data/supplyRecipes.js and the account under src/domain/supply/ (the chair's unit T),
  * and by their tests and the supply program's tools:
  * tests/joins/supplyGoods.test.js walks today's tables and reds on a name this table does not resolve.
@@ -27,7 +31,7 @@
 
 /** @typedef {'raw' | 'worked' | 'finished' | 'service' | 'condition'} SupplyGoodKind */
 /** @typedef {'here' | 'road'} SupplyReach */
-/** @typedef {{ name: string, kind: SupplyGoodKind, names: readonly string[], class?: true, reach?: SupplyReach }} SupplyGood */
+/** @typedef {{ name: string, kind: SupplyGoodKind, names: readonly string[], class?: true, reach?: SupplyReach, farRoad?: true }} SupplyGood */
 
 /** The five kinds. @type {readonly SupplyGoodKind[]} */
 export const SUPPLY_GOOD_KINDS = Object.freeze(/** @type {SupplyGoodKind[]} */ (['raw', 'worked', 'finished', 'service', 'condition']));
@@ -37,7 +41,7 @@ export const CARRIED_KINDS = Object.freeze(/** @type {SupplyGoodKind[]} */ (['ra
 
 /**
  * @param {string} name @param {SupplyGoodKind} kind @param {string[]} names
- * @param {{ class?: true, reach?: SupplyReach }} [mark] @returns {Readonly<SupplyGood>}
+ * @param {{ class?: true, reach?: SupplyReach, farRoad?: true }} [mark] @returns {Readonly<SupplyGood>}
  */
 const good = (name, kind, names, mark = {}) => Object.freeze({ name, kind, names: Object.freeze(names), ...mark });
 
@@ -77,7 +81,7 @@ export const SUPPLY_GOODS = Object.freeze({
   mineral_salts: good('Mineral salts', 'raw', ['Mineral salts']),
   mineral_water: good('Mineral water', 'raw', ['mineral water', 'water from the hot springs']),
   monster_components: good('Monster components', 'raw', ['Monster components']),
-  pack_animals: good('Pack animals', 'raw', ['Pack animals', 'Draft animals', 'Working animals']),
+  pack_animals: good('Pack animals', 'raw', ['Pack animals', 'Draft animals', 'Working animals'], { farRoad: true }),
   palm_products: good('Palm products', 'raw', ['Palm products']),
   peat: good('Peat', 'raw', ['peat', 'Peat blocks', 'Peat fuel']),
   precious_ore: good('Precious ore', 'raw', ['gold or silver ore', 'gold/silver ore']),
@@ -118,7 +122,7 @@ export const SUPPLY_GOODS = Object.freeze({
   copper: good('Copper', 'worked', ['copper bars']),
   cut_stone: good('Cut stone', 'worked', ['cut stone', 'Cut stone and masonry', 'Dressed stone', 'Dressed stone (local quarry depleted)', 'stone blocks']),
   dressed_hides: good('Dressed hides', 'worked', ['Dressed hides', 'Prepared hides']),
-  dyes: good('Dyes', 'worked', ['Dyes']),
+  dyes: good('Dyes', 'worked', ['Dyes'], { farRoad: true }),
   felt: good('Felt', 'worked', ['felt']),
   finished_cloth: good('Finished cloth', 'worked', ['Finished cloth', 'Fulled cloth', 'Dyed cloth', 'dyed fabric', 'Processed textiles', 'processed_textiles']),
   fired_clay: good('Fired clay', 'worked', ['Fired clay', 'ceramic blanks', 'Unfired pottery']),
@@ -132,10 +136,10 @@ export const SUPPLY_GOODS = Object.freeze({
   malt: good('Malt', 'worked', ['Malt', 'Malted barley']),
   palm_oil: good('Palm oil', 'worked', ['Palm oil']),
   palm_sugar: good('Palm sugar', 'worked', ['Palm sugar']),
-  paper: good('Paper', 'worked', []),
+  paper: good('Paper', 'worked', [], { farRoad: true }),
   paper_materials: good('Paper materials', 'worked', ['Paper materials']),
   pig_iron: good('Pig iron', 'worked', ['Pig iron']),
-  precious_metals: good('Precious metals', 'worked', ['Precious metals', 'Precious metals and bullion', 'gold', 'silver', 'gold/silver bars', 'Precious metals (local gold and silver veins exhausted)']),
+  precious_metals: good('Precious metals', 'worked', ['Precious metals', 'Precious metals and bullion', 'gold', 'silver', 'gold/silver bars', 'Precious metals (local gold and silver veins exhausted)'], { farRoad: true }), // the far road's seventh (the chair, 17:10 UTC): "while metal comes in"
   reagents: good('Reagents', 'worked', ['Alchemical reagents', 'Arcane reagents']),
   rope: good('Rope', 'worked', ['Rope and cordage', 'Rope, oakum, and rigging supplies']),
   sawn_timber: good('Sawn timber', 'worked', ['Sawn timber', 'cut lumber', 'lumber', 'Milled lumber', 'Milled timber', 'planks', 'Planks and beams', 'Pine planks', 'Hardwood beams']),
@@ -170,15 +174,16 @@ export const SUPPLY_GOODS = Object.freeze({
   cookware: good('Cookware', 'finished', ['cookware']),
   crossbow_bolts: good('Crossbow bolts', 'finished', ['Crossbow bolts']),
   cut_gems: good('Cut gems', 'finished', ['cut gems', 'Cut gemstones']),
-  dairy: good('Dairy', 'finished', ['dairy', 'Dairy products', 'Alpine dairy', 'Fresh milk and dairy', 'Luxury dairy products', 'Mountain butter']),
+  // LIST G (the chair, 16:48 UTC): raw, the herds' milk as the grounds give it; the dairy farmer keeps its recipe.
+  dairy: good('Dairy', 'raw', ['dairy', 'Dairy products', 'Alpine dairy', 'Fresh milk and dairy', 'Luxury dairy products', 'Mountain butter']),
   decorative_glass: good('Decorative glass', 'finished', ['decorative glass', 'coloured glass']),
   decorative_items: good('Decorative items', 'finished', ['decorative items']),
   drainage_pipes: good('Drainage pipes', 'finished', ['Drainage pipes']),
   dried_fruit: good('Dried fruit', 'finished', ['Dried fruit', 'Preserved fruit']),
-  enslaved_people: good('Enslaved people', 'finished', ['Enslaved persons', 'War captives']),
+  enslaved_people: good('Enslaved people', 'finished', ['Enslaved persons', 'War captives'], { farRoad: true }),
   extraplanar_goods: good('Extraplanar goods', 'finished', ['Extraplanar goods']),
   fine_arms: good('Fine arms', 'finished', ['Advanced weapons and armor', 'Advanced weapons and armour (bulk contract)', 'Master-crafted weapons']),
-  fine_cloth: good('Fine cloth', 'finished', ['Fine textiles', 'Luxury textiles', 'Fine wool cloth', 'Quality cloth']),
+  fine_cloth: good('Fine cloth', 'finished', ['Fine textiles', 'Luxury textiles', 'Fine wool cloth', 'Quality cloth'], { farRoad: true }),
   fishing_boats: good('Fishing boats', 'finished', ['Fishing boats']),
   forged_documents: good('Forged documents', 'finished', ['Forged documents']),
   furniture: good('Furniture', 'finished', ['furniture']),
@@ -188,7 +193,7 @@ export const SUPPLY_GOODS = Object.freeze({
   hunting_dogs: good('Hunting dogs', 'finished', ['Hunting dogs']),
   hunting_equipment: good('Hunting equipment', 'finished', ['Hunting equipment']),
   hunting_trophies: good('Hunting trophies', 'finished', ['Hunting trophies']),
-  incense: good('Incense', 'finished', []),
+  incense: good('Incense', 'finished', [], { farRoad: true }),
   jewellery: good('Jewellery', 'finished', ['Jewellery', 'jewelry', 'Fine metalwork and jewelry']),
   leather_armour: good('Leather armour', 'finished', ['Leather armour']),
   livery: good('Livery', 'finished', ['Livery and uniforms']),
@@ -205,7 +210,8 @@ export const SUPPLY_GOODS = Object.freeze({
   pottery: good('Pottery', 'finished', ['pottery', 'clay pots', 'Pottery and ceramics']),
   preserved_meat: good('Preserved meat', 'finished', ['preserved meat']),
   provisions: good('Provisions', 'finished', ['Provisions', 'Preserved provisions', 'Preserved foods', 'Oasis provisions'], { class: true }),
-  rare_texts: good('Rare texts', 'finished', ['Rare texts']),
+  // LIST G (the chair, 16:48 UTC): raw, a find, as the ruins give it, like the recovered artefacts beside it.
+  rare_texts: good('Rare texts', 'raw', ['Rare texts']),
   religious_supplies: good('Religious supplies', 'finished', ['religious items'], { class: true }),
   river_craft: good('River craft', 'finished', ['River craft', 'River barges', 'Cargo barges']),
   roof_tiles: good('Roof tiles', 'finished', ['Roof tiles']),

@@ -102,8 +102,9 @@ export const HOUSEHOLD_NEEDS = Object.freeze([
   Object.freeze({ key: 'wear', goods: Object.freeze(['clothing', 'cloth']), buys: false, want: true, tiers: TOWN_UP }),
   Object.freeze({ key: 'burn', goods: Object.freeze(['firewood', 'peat', 'charcoal', 'coal']), buys: false, gather: true, tiers: BELOW_TOWN }),
   Object.freeze({ key: 'burn', goods: Object.freeze(['firewood', 'peat', 'charcoal', 'coal']), buys: true, tiers: TOWN_UP }),
-  Object.freeze({ key: 'alsoEat', goods: Object.freeze(['dates', 'dairy', 'cheese', 'dried_fruit', 'preserved_meat', 'salted_fish', 'fruit', 'eggs', 'honey', 'waterfowl']), buys: false, tiers: ALL_TIERS }),
-  Object.freeze({ key: 'drink', goods: Object.freeze(['ale', 'beer', 'mead', 'wine']), buys: false, tiers: ALL_TIERS }),
+  // LIST W (the chair, 16:48 UTC): dried fruit, eggs, fruit, preserved meat and mead struck: made nowhere, a use that never fired.
+  Object.freeze({ key: 'alsoEat', goods: Object.freeze(['dates', 'dairy', 'cheese', 'salted_fish', 'honey', 'waterfowl']), buys: false, tiers: ALL_TIERS }),
+  Object.freeze({ key: 'drink', goods: Object.freeze(['ale', 'beer', 'wine']), buys: false, tiers: ALL_TIERS }),
 ]);
 
 /**
