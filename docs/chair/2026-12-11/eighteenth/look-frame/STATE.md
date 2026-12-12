@@ -289,6 +289,19 @@ they were ten; the note's list and its words corrected; THE REGISTER'S SHA256 e6
 TO bb2138ff8755cfe7b87e10e0d67a824ad62098201c4825e40575784a61055f0b. RED BY NAME AT THIS COMMIT UNTIL THE RECORD IS RE-MINTED BY THE
 MACOS DOOR: `brandDerivatives` ARM B and its two counting plants. Nothing else.
 NAMED: the edit-mode page's bar is the saved owner's bar as on the read pages (the bar's edit-mode form is not the rail's unit).
+M3 ACCEPTED BY THE CHAIR (08:51 UTC). ITS RECORD (CONFIRMED, 08:52 to 08:56 UTC): the chair fast-forwarded `lane/brand-mint-2026-12-12` to
+44bb474e93; the door's run 48954467600, completed, success: SIGNATURE MATCH (darwin, arm64, sharp 0.35.3, vips 8.18.3), the door's
+step exit 0, the record alone changed (one line in, one out), its sha256 as printed
+9741168979fdfecc991a3942ba7fd15a3a68387d10ac1b09beb0c50be3d8ce84, the record taken from between the marks equal to it; ITS DIFF ONLY
+`inputs["scripts/ai-media-provenance.json"]` e64ef7f99255... to bb2138ff8755cfe7b87e10e0d67a824ad62098201c4825e40575784a61055f0b;
+`mintedOn`, the other inputs and the ten outputs unchanged. Committed alone with this STATE; `brandDerivatives`, `aiMediaProvenance`,
+`arrowHeaderAssets` 101 of 101; THE FLOOR IS GREEN.
+HOW A MINTED RAIL PAGE REACHES THE RIBBON (for the chair's pictures): the page asks for `/brand/ribbon/ribbon-shadow.png` (twice) and
+`/brand/ribbon/ribbon-body.png`, from the page's own origin, as it asks for `/fonts/...`. A root where `/brand/` and `/fonts/` are
+the repository's `public/brand` and `public/fonts` draws it: this seat served a scratch directory holding three links
+(`samples` to `docs/samples/organic-craft`, `fonts` to `public/fonts`, `brand` to `public/brand`) by `python3 -m http.server`, and
+opened `/samples/<page>.html` in Chromium at 1440: on `look-frame-rail-ribbon-city` and `look-frame-bar-players-shut-city` each of the
+three layers loaded (216 px natural) and drew 54 px wide, no request refused. Opened from the disk alone, the ribbon does not draw.
 GATES (CONFIRMED, by name, through `gate-tail.sh`): the ten look files with `dossierRailLive` and the three register tests, 248 tests,
 the five reds of that run all named above and since cured but the three of ARM B (the samples' and the bar's lists by the two ids);
 `organicSamples`, `dossierBarLive`, `dossierRailLive`, `organicFixtureLeak` 61 of 61 after; `sectionListLive` 26 of 26 (R8 amended);
@@ -321,13 +334,12 @@ mount decides which it hands. Everything LOOK FRAME 6's "FOR THE JOINER" names s
 
 ## CLOSE AND RESUME PLAN (written 08:24 UTC 2026-12-12)
 BUILT AND PUSHED: R1 (fb64925214); R2's arms (89df063583) and R2 (e2e1fb69e7); the visitor's reload arm (03b8cb01a8); G
-(112e3325b9) with its record (4bc842422c), SIGNED; M3 (this section's commit), its record OWED (the register's note moved).
+(112e3325b9) with its record (4bc842422c), SIGNED; M3 (44bb474e93), ACCEPTED, with its record (this section's commit), its digest
+for the chair's signing.
 A successor starts here:
 1. `npm ci`; read this file's LOOK FRAME 7 section whole; run by name the ten look files with `dossierRailLive`, `sectionListLive`
    whole (26 of 26), the three register tests, the eighteen walkers (the base's 5 files and 10 tests) and the signing tool (202 / 202).
-2. THE RECORD FOR M3's NOTE: the chair pushes this tip to `lane/brand-mint-2026-12-12` (a fast-forward); read the run by REST as
-   for G (SIGNATURE MATCH, the door's exit 0, the record alone, its sha256 equal to the log's); its diff ONLY the register's input
-   digest, to bb2138ff8755cfe7b87e10e0d67a824ad62098201c4825e40575784a61055f0b; commit it alone; the chair signs that digest.
+2. Nothing of this seat's units is owed but the chair's signing of M3's record digest; read the chair's record for it.
 3. NOT THIS SEAT'S, each a STOP: the hero's mount (its needs are in M3's WHAT THE MOUNT MUST GIVE THE PART); the overlay's condition;
    the index tabs as a part; the search's slip; the foot; any switch; the rename primitive; the kit and the order's helper; any file
    of another look lane; a pull request.
