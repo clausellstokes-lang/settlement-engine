@@ -16,11 +16,40 @@ The census row of `tests/lint/goalPrintSites.walker.test.js` (readers of `.goal`
 BY THE CHAIR, E-111 point 5 (a). Its three comments that said the row waits for the owner's signing now name that entry; no
 figure and no list moves. The walker by name: 5 of 5 (13:47 UTC).
 
+## UNIT 4 (a): THE KIT'S PICKS AND THE HOUSES' EIGHT PAGES (the chair's rulings of 15:55 and 16:02 UTC)
+- THREE PICKS, unedited, each applied clean: K5 `aae99dc7d2` as `d52b2d7747`; K6 `415250c792` as `4db108e833`; the look lane's
+  minting of K5 and K6 `8487e71bf1` as `84814d693e` (37 pages). The diff against 415250c792 on K5's and K6's six files is empty.
+  The diff against 8487e71bf1 on its 37 pages is not: 14 city pages differ by one body line each, and they differed by those
+  lines before the pick (the two diffs read equal line for line but for hunk offsets); this lane's pages are minted from its own
+  tree. The kit's arms `sectionFoldKit`, `verbHintPlace`, `organicDevices`: green.
+- A STOP AT THE KIT'S SHEET (15:51 UTC), ruled: K5 moves the kit's sheet, which every look page inlines; the look lane's minting
+  covers 37 pages and holds none of the houses' eight.
+- THE HOUSES' EIGHT PAGES (`look-houses-*`) RE-MINTED in a commit of their own by the samples' tool's UPDATE limited to those
+  eight (a scratch copy of the tool, not committed), in a clean scratch worktree. THE PROOF:
+  (i) each page's diff is the inlined kit sheet alone, 8 of 8 (a scratch script: the old page with the old kit sheet replaced by
+  the new one equals the new page, the old sheet inlined once in each).
+  (ii) pixels in Chromium at 1440 and 390, old against new: the four Institutions pages identical at both widths (PNG bytes
+  equal). A SECOND STOP (15:57 UTC), ruled at 16:02 UTC: the four Services pages move, because the Services bill draws its
+  categories with the kit's section fold and K5 makes that fold look and work as one wherever it is drawn (E-67 point 3 as
+  E-68 point 2 amends it). The change accepted by the chair, old beside new, by a scratch Playwright script:
+| Page | Width | Height old | Height new | Fold heads old (count: heights) | Fold heads new | Visible text |
+|---|---|---|---|---|---|---|
+| look-houses-services-city | 1440 | 12459 | 12914 | 11: 32.39 | 11: 44 | EQUAL |
+| look-houses-services-city | 390 | 13201 | 13733 | 11: 25.44 | 11: 44 | EQUAL |
+| look-houses-services-thorp | 1440 | 980 | 1083 | 4: 32.39 | 4: 44 | EQUAL |
+| look-houses-services-thorp | 390 | 932 | 1102 | 4: 25.44 | 4: 44 | EQUAL |
+| look-houses-services-players-city | 1440 | 11734 | 12148 | 10: 32.39 | 10: 44 | EQUAL |
+| look-houses-services-players-city | 390 | 12367 | 12850 | 10: 25.44 | 10: 44 | EQUAL |
+| look-houses-services-players-thorp | 1440 | 980 | 980 | 3: 32.39 | 3: 44 | EQUAL |
+| look-houses-services-players-thorp | 390 | 932 | 932 | 3: 25.44 | 3: 44 | EQUAL |
+  (iii) the drift guard green on all 45 look pages; the 25 walker files the base's 18 failing tests and no more, first lines equal.
+  THE CHAIR SIGNS THIS RE-MINTING (E-49 point 1 (c)) on the record.
+
 ## FOR THE OWNER
-Nothing a visitor or the owner sees has changed in this sitting so far.
+The houses' four Services sample pages: each category's head now stands as the kit's section fold (a 44 px target, a hairline rule and room, the pointer, the kit's two marks for shut and open); their words are unchanged. Nothing else a visitor or the owner sees has changed in this sitting.
 
 ## FOR THE OWNER'S SIGNING
-Nothing.
+- The houses' eight pages re-minted (above): signed by the chair, E-49 point 1 (c).
 
 ## RESUME PLAN (a successor can start here alone)
 1. Fetch the record and read the chair's entries newer than E-114 that name the people, the look, the kit or this seat.
