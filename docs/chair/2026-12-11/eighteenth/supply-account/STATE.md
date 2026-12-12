@@ -391,8 +391,8 @@ A RED OF THIS SEAT'S MAKING, sent 07:55 UTC: `tests/joins/supplyRecipes.test.js`
 (`cb1701f680`): the account imports the tables, as the start file rules, and SUPPLY 1's arm forbids any importer under src.
 AWAITING THE CHAIR: the arms to admit `src/domain/supply/` by path (SUPPLY's file, not this seat's).
 
-THE SAMPLE CITY: `data/sample-city.md` (written by `tools/a3-run.mjs city`), sent to the chair in two messages at 08:04 and
-08:05 UTC: road open, food short, five grounds sound, 73 houses all with a recipe; one house short (the wizard's tower, a ley
+THE SAMPLE CITY: `data/sample-city.md` (written by `tools/a3-run.mjs city`), sent to the chair in two messages before
+07:53 UTC (headed 08:04 and 08:05: times NOT read from the clock, the seat's fault, corrected to the chair): road open, food short, five grounds sound, 73 houses all with a recipe; one house short (the wizard's tower, a ley
 line); timber brought in for the sawmill and the charcoal burner; cut stone not bought; stone used by the walls, the citadel
 and the toll bridge and sold; breaches law 1 13, law 2 30, law 3 11, law 4 1, law 7 4, law 9 1, law 10 43, law 11 9, law 12 1.
 
