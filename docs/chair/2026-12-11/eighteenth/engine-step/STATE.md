@@ -30,6 +30,7 @@ THE TABLE `src/data/goodBuckets.js` (new, closed, one row a good, keyed by the g
 | THE PROOF (`tools/u5-buckets.mjs`, `data/u5-buckets.md`) | the table whole (214 goods: arcane 11, condition 14, finished_good 48, food 34, fuel 5, luxury 15, military 7, people 1, raw_material 51, service 19, transport 9; 124 with no catalogue id); the 36 rows: 3 move (Dyed cloth, Gem appraisal, camel_herds), 9 name no good and keep the label; 7 goods whose bucket differs from their entry's category; 55 goods between two buckets |
 | Luxury over the 720 (each tree's own births and reader) | banded entries 449 to 547, in 98 towns; PRINTED LISTS MOVED IN 0 TOWNS (every new banded entry stands in a village or above); `r2r-town-0`: none banded, both trees |
 | THE FIELD PROOF (`tools/field-proof.mjs`, `data/u5-field-proof.md`) | 0 towns, 0 fields (history and goals read the display at birth; nothing moved) |
+| The hook's ratchet (first push refused, nothing landed) | `luxuryRowOf`'s JSDoc return named `needs` required where the label rows carry it optional: +1 type error in `tradeListDisplay.js`. Widened to `needs?`, a type alone; the arm green again |
 
 FIVE GOODS PLACED BY MEASURE (named): a first draft put incense, recovered artefacts, rare texts, hunting trophies and precious metals in luxury; the display's own tests and the 720 showed a hamlet's shrine incense (dp-hamlet-82, Ringworth), a thorp's ruin finds (Knockwell) and six hamlets' bullion from their veins withheld. Each now sits in finished_good or raw_material, luxury named as its other bucket.
 

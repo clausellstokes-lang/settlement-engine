@@ -60,7 +60,7 @@ const LUXURY_BY_LABEL = new Map(LUXURY_CLASS.map((row) => [fold(row.text), row])
  * luxury by the goods' buckets (`data/goodBuckets.js`); an entry that names no good, a stored town's old label, keeps
  * today's label match (`LUXURY_CLASS`), so both forms are read.
  * @param {string} label the item's label, its trade mark struck
- * @returns {{ needs: ReadonlyArray<string> } | null}
+ * @returns {{ needs?: ReadonlyArray<string> } | null}
  */
 function luxuryRowOf(label) {
   const goods = goodsOfListName(label);
