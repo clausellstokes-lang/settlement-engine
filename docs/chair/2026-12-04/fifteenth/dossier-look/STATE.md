@@ -58,15 +58,53 @@ GATES BY NAME at the tip: `verbLineTarget`, `organicOneForm`, `organicDevices`, 
 this commit, the drift guard alone, until the minting), `lookOrder`, `ledgerLinkForm`: 118 of 118. eslint clean on the arm.
 `signing-red-set.mjs` after: "RED 277 rows; LIST 277 rows." EQUAL.
 
+## THE MINTING OF K7 AND "ALSO EARNED" (CONFIRMED, the commit is this section's own, pushed alone)
+`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js` at 6a5e74ee1b: all 37 look pages move by bytes, each
+by the one inserted rule and nothing else (the text proof under K7); by the pixel, only the six overview pages (the crisis line),
+as K7's pixel proof gives. "ALSO EARNED" MOVES NO PAGE: the drift guard is green against these pages with the twin's A to Z line in
+the tree and without it (no sample town prints a pair the order turns), so this is the one minting for both units. After:
+`organicSamples` 6 of 6.
+
+## "ALSO EARNED" (E-123 point 4 (d); BUILT IN THE TREE, NOT COMMITTED: A STOP WITH THE CHAIR, sent 22:28 UTC)
+THE STOP: the strip row cannot keep its reason. `presumedThings.walker`'s MIRROR ROWS lets an `after-base: look-twin` strip stand
+only while the live tab banks the same receiver under `not-a-draw`; the live tab keeps `revenuesOffTheLists(s)` by the ruling, so
+the twin's new receiver (`stripSites` on the draft: `orderByName(revenuesOffTheLists(s), (r) => r.text)`) is an orphan, red.
+PROPOSED (a), proven by the walker on the draft: the twin's row moves to the new receiver under `not-a-draw`, the live row's own
+reason; the walker is then green but for the base's red named below; look-twin rows 4 to 3. The register was restored, sha256
+equal. ASKED of the chair: sign (a), or rule otherwise.
+READY IN THE TREE (scratch copies outside the repository): the twin's line (`EconomicsLedger.jsx:322`, the list through
+`orderByName(..., (r) => r.text)`); the guard's order line's words (`economicsLedgerProves.test.jsx:177`, "Also earned" A to Z too,
+the live tab keeping the table's order); THE ARM, NEW, `tests/ui/alsoEarnedOrder.test.jsx`, 4 tests, a hand-built record (E-34
+condition 5: a born thorp, seed `look-thorp`, its lists naming all four homes with a gate, a market, a hospital and a road, no
+income row of their families): the declared-facts gate passes all four in the table's order; the twin prints them A to Z, each with
+its own words; the live tab, the print and the journal still spell the function's list unordered. RED AT THE BASE 1 of 4 (the order
+clause); GREEN 4 of 4. PLANTS (each taken out, sha256 equal): the table's order put back (1 red); a desc dropped (2); the live tab
+ordered (1). On the ruling: the comment at `EconomicsLedger.jsx:303` reworded to match, the register row, the gates by name, commit.
+A RED NAMED, NOT MINE: `presumedThings.walker` ARM 1 is red at this lane's base on `src/domain/display/impairedListShown.js ::
+siege :: "The siege has disrupted supply to "`; placed by bisect along the first parent: green at cb0bc50a88, red at 46e6a99cad
+(LOOK LEDGER 10's W3). Not on any list of the record (grepped); sent to the chair; nothing changed for it.
+
 ## FOR THE OWNER (LOOK LEDGER 12)
 A row whose first line carries a verb ("Holds power", "Pin", "Open the Crisis tab") is now as tall as a row without one: Power's
 city page 54 px shorter at desk width, People's city page 1,128 px shorter at desk width and 1,305 at phone width. The verb is
 pressed exactly where it was pressed before.
 
 ## FOR THE FAMILIES (LOOK LEDGER 12)
-K7: the commit that carries this section first (its sha is written here at the next push, and sent to the chair at once): `git
-cherry-pick <K7>` (the STATE hunk conflicts on a family's branch: take the family's own STATE). It changes the kit's sheet and adds
+K7 `6a5e74ee1ba63f24116efb744dcd472ffb6f9c85` (sent to the chair at 22:17 UTC): `git cherry-pick 6a5e74ee1b` (the STATE hunk conflicts on a family's branch: take the family's own STATE). It changes the kit's sheet and adds
 one test; every page that inlines the kit's sheet is minted again on the family's own lane.
+THE MINTING: this section's next commit; a family mints its own pages instead of picking it.
+
+## RESUME PLAN (LOOK LEDGER 12, interim, written 22:32 UTC; a successor starts here alone)
+1. As LOOK LEDGER 11's RESUME PLAN step 1, plus `verbLineTarget` 5; the reds at the base as named there, plus `presumedThings.walker`
+   ARM 1 (above).
+2. Fetch the record: the chair's word on "Also earned"'s strip row binds first. The three files above are in this checkout only;
+   a successor builds them again from this section's words if this checkout is lost.
+3. "Also earned" committed whole as ruled, then L's pictures (LOOK LEDGER 8's RESUME PLAN step 6), then the close.
+4. Scratch, not on the lane: `k7probe.cjs` (Chromium at 1440 and 390; per page and variant, folds as minted and all open: sticky and
+   fixed set static; sample points every 4 px over each line fragment of every `a[href]`, `button`, `summary`, `[tabindex]`, field,
+   counted where the hit lands on a `.lk-verb`, split by the row (`.lk-entry`, `li`, `tr`) of the control against the verb's; the
+   9x9 grid over each `p .lk-verb`'s 44 px square; the lead heights); `pixproof.cjs` (full-page screenshots old beside new, raw
+   pixels compared with sharp); `strips.mjs` (`stripSites` on a file); `plant.sh` as a shell function.
 
 # LOOK LEDGER 11 (the eighteenth chair; `git rev-parse HEAD` at seating: b20bf89b05505f532c6cb5e0a955d443d86be660; seated 2026-12-12, the first clock read 20:36 UTC; this section written from 20:44 UTC; CLOSED `LOOK LEDGER 11 BUILT 1a082fb120`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-11.txt` on the record (its first paragraph ends "written
