@@ -42,7 +42,7 @@ export function Voice({ words, by = null, dm = null, own = null }) {
       {/* Lines set as blocks, not paragraphs: no house rule for a card's paragraphs reaches the voice (one sheet draws it). */}
       <span className="lk-voice__words">{words}</span>
       {by && !ownLine && <span className="lk-voice__by">{by}</span>}
-      {dm && <span className="lk-voice__dm" data-layer="dm"><span className="lk-voice__mark">{dm[0]}</span> {dm.slice(1).join(' ')}</span>}
+      {dm && <span className="lk-voice__dm" data-layer="dm"><span className="lk-voice__mark">{Devices.labelWords(dm[0])}</span> {dm.slice(1).join(' ')}</span>}
     </div>
   );
 }
