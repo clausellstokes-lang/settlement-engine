@@ -441,10 +441,10 @@ async function arithmeticOf(rec, props, voices) {
     const entries = () => [...flows.querySelectorAll('.lk-ledger-flow')];
     const wordOf = (e) => e.querySelector('.lk-word')?.textContent || null;
     const all = entries();
-    const impaired = all.filter((e) => wordOf(e) === 'Impaired').length;
-    const active = all.filter((e) => wordOf(e) && wordOf(e) !== 'Impaired').length;
+    const impaired = all.filter((e) => wordOf(e) === 'Supply disrupted').length; // W3 (LOOK LEDGER 10)
+    const active = all.filter((e) => wordOf(e) && wordOf(e) !== 'Supply disrupted').length;
     const head = flows.querySelector('summary h2').textContent;
-    const want = active > 0 ? ` (${active} active${impaired > 0 ? ` · ${impaired} impaired` : ''})` : impaired > 0 ? ` (${impaired} impaired)` : '';
+    const want = active > 0 ? ` (${active} active${impaired > 0 ? ` · ${impaired} disrupted` : ''})` : impaired > 0 ? ` (${impaired} disrupted)` : '';
     if (head !== `Economic flows${want}`) misses.push(`flows head "${head}" over ${active} active, ${impaired} impaired`);
     for (const button of [...flows.querySelectorAll('.lk-ledger-filter')]) {
       const m = /^(.*) \((\d+)\)$/.exec(button.textContent);

@@ -171,7 +171,7 @@ function deriveResilience(s) {
   const impaired = countByStatus(s.institutions, ['impaired', 'critical'], { excludeCovertOnly: true });
   if (impaired > 0) {
     value -= Math.min(15, impaired * 4);
-    risks.push(`${impaired} impaired institution${impaired === 1 ? '' : 's'}`);
+    risks.push(`${impaired} hampered institution${impaired === 1 ? '' : 's'}`);
   }
 
   return finalize('resilience', value, drivers, risks);

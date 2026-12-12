@@ -21,7 +21,7 @@ import { supplyLineWord } from '../../domain/display/supplyLineWord.js';
 /** The tab's chip words by state (`EconomicsTab.jsx :: FLOW_STATUS`, its labels without their glyphs); a line's state by
  * cause has no entry: its word is the one function's. */
 export const CHAIN_STATE_WORDS = Object.freeze({
-  impaired: 'Impaired',
+  impaired: 'Supply disrupted',
   running: 'Running',
   entrepot: 'Entrepôt',
   magically_sustained: 'Magically Sustained',

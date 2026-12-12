@@ -72,7 +72,7 @@ export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDep
   // RUNG 3, THE STATUS VALUE — colour and weight carry the meaning in this pill, so the
   // case does not have to. The print twin already speaks these words (`Services.jsx`
   // renders 'Impaired'), so the screen was the half that was shouting.
-  const statusLabel = isImp ? ' Impaired' : isDeg ? ' Reduced' : isVul ? ` ${markWordOf({ vulnerableNeeds }, name, inst)}` : null; // W2 (R3): the word of the row's needs, never the old word
+  const statusLabel = isImp ? ' Supply disrupted' : isDeg ? ' Reduced' : isVul ? ` ${markWordOf({ vulnerableNeeds }, name, inst)}` : null; // W2 (R3): the word of the row's needs, never the old word
 
   return (
     <div ref={focusRef} id={entityAnchor('service', entity)} data-testid="service-row" style={{

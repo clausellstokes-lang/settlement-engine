@@ -82,7 +82,7 @@ function LiveTradeFlowSection({ drift, rung = null }) {
 // re-allocating per render of EconomicFlowsSection).
 // Exported for the cross-surface magic-colour contract test.
 export const FLOW_STATUS = {
-  impaired:            {label:'Impaired',             color:'#8b1a1a', bg:'#fdf4f4', border:'#e8c0c0'},
+  impaired:            {label:'Supply disrupted',           color:'#8b1a1a', bg:'#fdf4f4', border:'#e8c0c0'},
   vulnerable:          {color:'#8a4010', bg:'#fdf8f0', border:'#e0c090'}, // W2 (the owner's word, 2026-12-12): its chip's word is the line's cause (supplyLineWord.js)
   running:             {label:'✓ Running',           color:'#1a5a28', bg:'#f0faf4', border:'#a8d8b0'},
   entrepot:            {label:'Entrepôt',           color:'#a0762a', bg:'#faf6ec', border:'#d8c090'},
@@ -878,7 +878,7 @@ function flowHeaderCount(chains, services, impairedHouses, town = null) {
   const svcImpaired = services.filter((v) => serviceCardShown(town, /** @type {any} */ (v), serviceStateShown(/** @type {any} */ (v)?.institutions, impairedHouses)).state === 'impaired').length; // BAR6-ECON: the service card's own reading
   const impaired = chains.filter((c) => c.status === 'impaired').length + svcImpaired;
   const active = chains.filter((c) => c.status !== 'impaired' && c.status !== '').length + services.length - svcImpaired;
-  const words = active > 0 ? ` (${active} active${impaired > 0 ? ` · ${impaired} impaired` : ''})` : impaired > 0 ? ` (${impaired} impaired)` : '';
+  const words = active > 0 ? ` (${active} active${impaired > 0 ? ` · ${impaired} disrupted` : ''})` : impaired > 0 ? ` (${impaired} disrupted)` : '';
   return { active, impaired, words };
 }
 
