@@ -66,6 +66,30 @@ box (caption 250 pt, "10 chains · 3 impaired · 1 feeder impaired · 1 on a sub
 one line, no overflow. The worst legend label is 248 pt (all five words, r2r-metropolis-14); the legend is a wrapping row, and
 in 2 of the 722 towns its last swatch goes to a second line inside its box (the old row was 329 pt of 505). No overflow.
 
+## UNIT S, THE FROZEN TOWNS TAKEN AGAIN (the chair's ruling (b), received 08:17 UTC; E-32 point 4; CONFIRMED)
+`LOOK_SAMPLE_TOWNS=1 npx vitest run tests/design/organicSampleTowns.test.jsx` at `c1cbdd3e01` (08:17 UTC): the two frozen
+towns written again, nothing else. THE LIST, machine-made: `frozen-towns-list.md` beside this file, by
+`frozen-towns-list.mjs` (`node docs/chair/2026-12-04/fifteenth/dossier-look/frozen-towns-list.mjs c1cbdd3e01 <out>`), every
+moved leaf by its path, old beside new; the tool's own time stamp set aside; exit 0 (no leaf of neither class).
+| Town | Moved | Class W (the old word to one of the five) | Class S (stale at the lane's base) |
+|---|---|---|---|
+| `city.town.json` | 192 | 37: Economics owner 14, players 14, Institutions' tree 9 | 155: `printed.economics.players` 17; `printed.people.ownerTree` 138 |
+| `thorp.town.json` | 1 | 0 | 1: `printed.economics.players` 1 |
+The stored record and frame of each town are unmoved: only what the pages printed moved.
+CLASS S BY LABEL AND COUNT, with the commit the lane's log gives by the field: `printed.economics.players` (18 leaves, both
+towns: the players' income shares and their unit's words): `6761973cb` ("figures: a players' page says its shares are shares
+of the rows it lists"). `printed.people.ownerTree` (138 leaves, the city: the People page's entries in another order and
+seven goal sentences naming another person): the order, `143b8f1bc` ("look UNIT 4: the list on People takes its group
+labels"); the goal sentences, not found by the field's name in the log.
+THE PROOFS: `signing-red-set.mjs` after S prints exactly what it printed after W2 (NOT EQUAL by the word alone, as above; S
+moves no row); the size bound (`MAX_BYTES`, 400,000) unmoved, the towns at 161,357 and 19,857 bytes; the twin's guard
+`economicsLedgerProves` with `organicSampleTowns` and `organicLedgerTowns`, 27 of 27. THE PAGES THAT WILL MOVE AT THE
+MINTING (the samples' tool over these towns, measured in a scratch worktree): the index and fourteen pages,
+`look-economics-city`, `look-economics-players-city`, `look-economics-players-thorp`, `look-f1-economics-city`,
+`look-f2-economics-city`, `look-f2-economics-players-city`, `look-f3-economics-city`, `look-f3-economics-players-city`,
+`look-f3-institutions-city`, `look-institutions-city-a`, `-b`, `-c`, `look-f3-people-city`, `look-people-city`; each counted
+part by part at the minting.
+
 ## FOR THE OWNER (W2; what a person reads)
 | Surface | Printed | Prints now |
 |---|---|---|
@@ -93,7 +117,9 @@ its place and nothing else: Economics 244 "Trade dependent", 68 "Strained", 56 "
 Institutions 388 "Trade dependent", 28 "Strained"; Services 664 "Trade dependent", 76 "Strained". The list is the owner's
 (SIGNING-LIST-AFTER-THE-JOIN.md); it goes to the chair for its signing (E-49 point 1 (c)), and is not taken again here.
 
-## FOR THE OWNER'S SIGNING (the figures sent to the chair at 08:20 UTC, in one message; none taken again on the lane)
+## FOR THE OWNER'S SIGNING (the figures sent to the chair at about 08:13 UTC, in one message; none taken again on the lane)
+A CORRECTION: the message and this heading first said 08:20 UTC, a time not read from the clock; `date -u` read 08:13 UTC
+at the commit that followed it.
 Taken in a scratch worktree outside the tree at `ca3e842c9f`, by each file's own tool:
 | File | Tool | Old beside new |
 |---|---|---|
