@@ -288,7 +288,8 @@ const R = {
   hired_blades: { needs: [], uses: [['arms']], sentence: 'fighters for hire: their work depends on no supply' },
   rookery: { needs: [], uses: [['grain']], sentence: 'a loft of message birds: its work depends on no supply' },
   river_ferry: { needs: [], uses: [['river_craft']], sentence: 'a crossing: its work depends on no supply' },
-  assay_office: { needs: [], uses: [['precious_metals', 'precious_ore']], sentence: 'an assay: its work depends on no supply' },
+  // the chair's unit T (07:58 UTC): a paper of an office stands on no trade list; the office gives finance.
+  assay_office: { needs: [], uses: [['precious_metals', 'precious_ore']], makes: ['finance'], sentence: 'an assay: its work depends on no supply', f: { m: 'R CAT town "Charges fees per assay"; the chair\'s unit T' } },
   brothel_red_light_district: { needs: [], uses: [['wine', 'ale', 'beer']], sentence: 'its work depends on no supply' },
   enchanter_s_shop: { needs: [['reagents']], uses: [['gems', 'precious_metals']] },
   dungeon_delving_supply_district: { needs: [['arms', 'bar_iron'], ['precious_metals']], uses: [['rope']] },

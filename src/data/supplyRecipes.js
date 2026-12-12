@@ -34,7 +34,8 @@
  *
  * SUPPLY_RECIPES_OWED: the catalogue ids still without a recipe. It may only shrink, and is EMPTY since G2b batch 2.
  *
- * READ BY NOTHING under src: tests/joins/supplyRecipes.test.js and the supply program's tools read it.
+ * READ BY NOTHING under src but the account of supply under src/domain/supply/ (the chair's unit T, 07:58 UTC on
+ * 2026-12-12); tests/joins/supplyRecipes.test.js and the supply program's tools read it.
  */
 import { SUPPLY_GOODS, CARRIED_KINDS } from './supplyGoods.js';
 
@@ -77,7 +78,7 @@ const R_ALCHEMIST_QUARTER = recipe({ needs: [['herbs'], ['precious_metals', 'bar
 const R_ALMSHOUSE = recipe({ needs: [['grain', 'bread']], makes: ['worship'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
 const R_APOTHECARY_DISTRICT = recipe({ uses: [['honey']], needs: [['herbs']], makes: ['medicines', 'herbal_remedies', 'healing'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
 const R_AQUEDUCT_OR_WATER_SYSTEM = recipe({ needs: [], makes: ['fresh_water'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: a water row: it draws the place\'s water' });
-const R_ASSAY_OFFICE = recipe({ uses: [['precious_metals', 'precious_ore']], needs: [], makes: ['assay_certificates'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: an assay: its work depends on no supply' });
+const R_ASSAY_OFFICE = recipe({ uses: [['precious_metals', 'precious_ore']], needs: [], makes: ['finance'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5 and unit T: an assay: its work depends on no supply' });
 const R_BAKERS_5_15 = recipe({ uses: [['charcoal', 'firewood']], needs: [['flour', 'grain']], makes: ['bread'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
 const R_BANKING_HOUSES = recipe({ needs: [['precious_metals']], makes: ['finance'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
 const R_BARDIC_COLLEGE = recipe({ needs: [], makes: ['teaching', 'entertainment'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: music and teaching: instruments have no good' });

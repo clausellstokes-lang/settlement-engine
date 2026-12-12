@@ -217,6 +217,35 @@ more, each red at this seat's seating tip `ee6694b4a0` (run there in a scratch w
 `presumptionClasses.walker` 1 (BELOW: THE STOP). The pick adds no red: the three run again at `400297cc74`, before the
 pick, red alike, the walker with the same ten hits.
 
+## THE CHAIR'S MESSAGES OF 07:32, 07:46 AND 07:58 UTC, HELD (read at 08:07 UTC)
+
+07:32: BATCH 1 READ AND ACCEPTED (`14c22917c8`); batch 2 moves no row of batch 1 without a line first. 07:46: BATCH 2
+READ AND ACCEPTED (`400297cc74`): no recipe of batch 1 moved, the one ground moved as ruled, the goods table byte for byte
+batch 1's; the account seat takes the two tables and their two tests as whole files. 07:58: THE LINE IS 460,000; UNIT T.
+
+## UNIT T (the chair's message of 07:58 UTC): BUILT (this commit; its sha in the message to the chair)
+
+(a) THE READERS ALLOWED, by path: `src/data/supplyRecipes.js` of the goods' table, and any file under
+`src/domain/supply/` (the account, ruled there) of both tables; nothing else under `src`. Each arm's words and each
+table's header say so. (b) THE ASSAY OFFICE GIVES FINANCE AND MAKES NO WARE: uses unchanged, no need, makes `finance`
+alone, its sentence kept; `assay_certificates` stays in the goods' table and no recipe makes it; the rows file changed
+with the row (its mark: the catalogue's "Charges fees per assay" and unit T). AN ARM: no recipe makes
+`assay_certificates`, `bond_papers`, `way_bills` or `coins`. This moves one row of batch 1, by the chair's own ruling.
+
+| Step | Result |
+|---|---|
+| Red at the base (the tip's tests against the tables of `6627c53cc3`) | 1 arm red: no recipe makes a paper of an office or money |
+| Green | 625 of 625; eslint 0 |
+| Plants, each restored (the tables' and tests' sha256 equal; every planted file removed) | a reader planted under `src/domain/supply/`: green under the new arms, and red under the old arms (as the account met them); a reader planted under `src/lib/`: red on both arms; the assay office making certificates again: red |
+| Base reds, by name, with the presumption walker | 27 failed: the base's 26 in its ten files, and the walker's 1, still at ten hits (no more) |
+
+## FOR THE ENGINE STEP (the chair's hand-on lines)
+
+1. THE SLAVE MARKET NEEDS A CARRIED GOOD (enslaved people), so at the engine step it would stand on an import list: the
+   chair rules at the engine step how that need prints, with today's record as the measure.
+2. THE CHAIR NARROWED LAW 11: a service may stand on a trade list (the export list where a house at work here gives it
+   and the road is open; the import list where it is had over the road); a condition never.
+
 ## SUPPLY 2 STOP, AT THE PRESUMPTION WALKER (sent to the chair at about 08:03 UTC on 2026-12-12)
 
 `tests/lint/presumptionClasses.walker.test.js`, "no NEW undeclared line: every hit is banked", is RED AT THIS SEAT'S

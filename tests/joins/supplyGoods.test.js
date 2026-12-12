@@ -12,7 +12,8 @@
  *   (e) a name that says a class of goods is one entry (no members invented);
  *   (f) the 25 raw inputs that met no maker in the measure each resolve;
  *   (g) the printed name is plain: no "and", no bracket, no sign, a capital on the first word only;
- *   (h) nothing under `src` reads the table but the recipes' table;
+ *   (h) nothing under `src` reads the table but the recipes' table and the account under `src/domain/supply/` (the
+ *       chair's unit T, 07:58 UTC on 2026-12-12);
  *   (i) THE MARKS (SUPPLY 2, G2b batch 1, as the chair ruled it): `class: true` on exactly the thirteen names that stand
  *       for a set of goods; `reach` on every service and on nothing else ('road' on exactly six); a good named by no
  *       table of today stands only on the closed list of goods RULED IN, each with the record's entry that rules it.
@@ -287,11 +288,11 @@ describe('supplyGoods: the arm on the look\'s move of the supply lines\' tables 
   });
 });
 
-describe('supplyGoods (h): read by nothing under src but the recipes\' table', () => {
-  test('no file under src imports the table but src/data/supplyRecipes.js', () => {
+describe('supplyGoods (h): read by nothing under src but the recipes\' table and the account (unit T)', () => {
+  test('no file under src imports the table but src/data/supplyRecipes.js and files under src/domain/supply/', () => {
     const readers = [];
     const walk = (dir) => { for (const e of readdirSync(dir)) { const p = join(dir, e); if (statSync(p).isDirectory()) walk(p); else if (/\.(m?jsx?|tsx?)$/.test(e) && /supplyGoods(\.js)?['"]/.test(readFileSync(p, 'utf8'))) readers.push(relative(ROOT, p)); } };
     walk(join(ROOT, 'src'));
-    expect(readers.filter((r) => r !== 'src/data/supplyGoods.js' && r !== 'src/data/supplyRecipes.js')).toEqual([]);
+    expect(readers.filter((r) => r !== 'src/data/supplyGoods.js' && r !== 'src/data/supplyRecipes.js' && !r.startsWith('src/domain/supply/'))).toEqual([]);
   });
 });
