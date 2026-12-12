@@ -85,7 +85,7 @@ THE ARMS (what a twin must meet; its plants are run in the twin's commit, unit 3
 | (b) the order | the groups A to Z by label, catch-alls last; the cards A to Z by name; the hits; own ties by kind then name; the power tail's equal ranks; every figure | two cards of a group out of order; two groups out of order; a catch-all before a named group; two ties of one kind out of order; two kinds out of order; two powers of equal rank out of order; two rows trading places; a group's cards reversed |
 | (c) every attribute | on a players' page, less the roll's constants | a thing carried in an attribute outside the old five |
 | (d) the tracked reads | no field of the page's record the live tab does not read | a field read and printed nowhere |
-| (e) the record the page is handed | no field of the store's town read in any state; the owner's ties read from the page's record; a players' roll equal in both store states and to the live page with the store empty; no tie on a players' page | the ties read from anywhere but the record the page is handed; a tie on a players' page; a card that reads the store's town for its door, power tail, honorific or edit index |
+| (e) the record the page is handed | no field of the store's town read in any state; the owner's ties read from the page's record; a players' roll equal in both store states and to the live page with the store empty; no tie on a players' page | the ties read from anywhere but the record the page is handed; a tie on a players' page; a card that reads anything but the record its page is handed |
 | (f) the cards and the pin | every card shut at first paint; the pin a word with the live title as its hint; a press neither opens nor shuts; no pin or tally on a players' page | the pin on a players' page; a press of the pin that opens the card |
 | (g) the counter and the tells | at or below the live record (`dossierDeviceCeilings.base.json`, npcs) | a box round every entry |
 | (h) a link to a person | opens that card; an address held once | a person's address given to its group |
@@ -96,8 +96,8 @@ ruling 1); "Reroll" without its arrow; the pin as a word; on a players' page a c
 kit's head case (E-70 point 7 (a)); BY GROUP, THEN A TO Z (THE OWNER'S WORD OF 2026-12-12) (E-71 point 2; E-73 point 2;
 E-83 ruling 3). The look's styles (no fold on a group, no colour, the link's form, the slip without its magnifier, the
 tally as a clerk's word, a control named by its words) move no character and are held by (g) and (i).
-ONE READING OF MINE, for the chair: in the power tail an office that leads the line ("Master of the Guilds, first of X")
-stays first, and only the equal ranks after it stand A to Z.
+RULED AS READ (E-86 point 2): in the power tail an office that leads the line stays first, because the page shows what
+that place follows; only the equal ranks after it stand A to Z by the power's printed name, through the helper.
 THE ROLL'S MARKUP THE GUARD READS (the twin's contract): a group `.lk-people-group` under the kit's group label (its count
 "(n)"), the label's address `groupAddressOf(label)` exported by the twin (`people-group-` and the label); a card a
 `section.lk-entry` with the live card's address, its fold the kit's `<details>`, its name `.lk-entry__name`, its power
@@ -125,7 +125,7 @@ Nothing a visitor or the owner sees has changed: the voice part prints as before
 Nothing yet.
 
 ## FOR THE JOINER
-- `src/components/primitives/CardVoice.jsx`: THE ONE LIVE FILE THIS BRANCH EDITS (E-83 ruling 1), one prop added, every
+- `src/components/primitives/CardVoice.jsx` (f5d41960b7, accepted E-86 point 1): THE ONE LIVE FILE THIS BRANCH EDITS (E-83 ruling 1), one prop added, every
   caller of today printing as before; and its test `tests/components/CardVoice.test.jsx`, one block appended.
 - The helper's two commits, picked from the look's lane (files equal to that lane's).
 - `tests/ui/peopleRollProves.test.jsx`: a new file.
@@ -134,11 +134,8 @@ Nothing yet.
 - BUILT AND PUSHED: the helper's two picks (143b8decd4, 6f12db5943); the voice part's prop (f5d41960b7, E-83 ruling 1 (a));
   People's guard alone and red (061f28ed57). Units 1 and 2 of the start file are whole.
 - NOT BEGUN: unit 3 (the twin), unit 4 (the pages). Nothing of the twin is written; no scratch of it is kept.
-- STATE (i) OF A PLAYERS' FACE, MEASURED (for ruling 2 (b)): with the store empty the live card prints its door, its line
-  and its honorific and no tie; with the owner's record in the store it prints no other door and no other honorific, but
-  the governing office joins the power tail of the seat's holder and the ties appear (counts went to the chair by
-  message). So on a players' face the twin computes the door, the tail and the honorific with no store town (the live
-  card's state (i)), and on the owner's face from the record the page is handed.
+- E-83 RULING 2 (b) WAS MEASURED AND SENT TO THE CHAIR BY MESSAGE ALONE (E-86 point 3). The public guarantee stands as
+  ruled: a card reads the record its page is handed and nothing else.
 
 ## RESUME PLAN (a successor can start here alone)
 1. Fetch the record (`git fetch --depth 1 origin lane/chair-2026-11-08`) and read the chair's entries newer than E-83 that
@@ -158,6 +155,34 @@ Nothing yet.
 4. UNIT 4 only when the twin is green and pushed: the people's own frozen towns (a tool of this lane's own, holding the
    ties), the owner's and players' pages of both towns minted from the twin, the registry appended in a block of this
    lane's own; pushed alone with a README; the chair takes the pictures.
+
+## WHAT A SUCCESSOR READS BEFORE IT WRITES THE TWIN (E-86 point 4)
+- READ, WHOLE: `tests/ui/peopleRollProves.test.jsx` (the guard: its PENDING list, `liveOf`, `rollOf`, `cardListsOf`,
+  `tailInRuledOrder`, `rollConstant`, `hostOf`, `storesOf` and `tablePage` are the twin's specification); this file's unit
+  2 section (the markup contract and the arms table); `src/components/new/npcComponents.jsx` lines 76 to 129 and 237 to
+  630 (the group and the card: every expression the twin mirrors); `src/components/new/tabs/NPCsTab.jsx` lines 25 to 134;
+  `src/components/organic/proving/ServicesBill.jsx` whole (the pattern: the search, the clear control, the mention mirror);
+  `src/components/organic/Devices.jsx` lines 49 to 65 (SectionHead), 158 to 203 (GroupLabel, Entry), 491 to 549 (Fold,
+  Verb); E-70 point 7 (a) to (i) on the record, with E-71 point 2, E-73 point 2, E-83 and E-86.
+- NEED NOT READ, read for it here: `src/domain/people/cardPowers.js` and `membership.js` (groups by first rank;
+  `cardPowerLine` is called with an empty power order, so equal ranks stand in stored membership order before the ruled
+  sort); `src/domain/relationships/cardTies.js` (own ties first, then those naming the card, each in the record's order);
+  `src/domain/voices/cardsOf.js` and `voicePlan.js` (a person's card is spoken by that person alone); `CardVoice.jsx` (the
+  `byline` prop, f5d41960b7); `tests/ui/lookPatternGuard.js` (used through its exports only); `UnaffiliatesSection.jsx`,
+  `NpcLifecycleControls.jsx`, `EditableText.jsx` (mounted live as they are, with the live props of the measure's P(2)).
+- THE ARMS AND THE PLANT EACH OWES: the table in unit 2 above, row by row; every plant is run in the twin's commit
+  against its arm, the planted file restored and its sha256 read equal.
+- THE SCRATCH STAND-IN, lost with this container: one file at `src/components/organic/proving/PeopleRoll.jsx` that
+  re-exported the live `NPCsTab` as its default and exported `groupAddressOf = (l) => 'people-group-' + l`; it proved the
+  guard's live side runs end to end and that the pending lines move the live copy's characters (the arrows, the colons,
+  the head's case, the bylines). It was never committed.
+- THE BASE'S REDS BY NAME: NONE NAMED. This seat ran by name only the module's proof, Institutions' and Services' guards,
+  the voices' seven test files and the signing tool, all green; it did not run the 25 walker files of the houses' gate
+  list. The successor runs them at the base (636fa5b0e5 or later) before the twin's commit and names each red there.
+
+## A FAULT OF THIS SEAT (E-86 point 5)
+My message of the close was headed 04:35 UTC and reached the server at 04:28 UTC: the time was written without reading
+`date -u` at that moment. Every time in this file from here on was read from `date -u` as it was written.
 
 ## CLOSE
 `LOOK PEOPLE 1 BUILT 061f28ed57` (units 1 and 2; the voice part's prop of E-83 ruling 1; the tip after it carries this file alone). Sent to the chair at 04:35 UTC. Closed at the context line
