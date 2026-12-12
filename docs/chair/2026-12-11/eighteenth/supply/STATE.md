@@ -269,7 +269,7 @@ equal. OPEN on the chair's ruling. OWED with it: the three plants of the ruling 
 THE TWO REDS BEYOND THE TEN (the chair's ruling of 08:13, point 6): `generatorGoldenMaster` 1 and
 `worldFactRederive` 1 are the release line's own stored figures, named on the record, never taken again by a lane.
 
-## UNIT W2 (the chair's ruling of 08:48 UTC, E-100): BOTH WALKERS RULED AND BUILT (this commit; its sha in the message to the chair)
+## UNIT W2 (the chair's ruling of 08:48 UTC, E-100): BOTH WALKERS RULED AND BUILT, `adb91ec526`, READ AND ACCEPTED (09:30 UTC)
 
 HELD: the register shrinks by the five, by its door; the second walker ruled by its own forms; unit T accepted; THE LINE
 680,000 by this seat's estimate.
@@ -289,7 +289,7 @@ at the seating tip `ee6694b4a0`, 11 hits, all in `src/data/supplyGoods.js`; at `
 | Plants (`tools/g2b-w-plants.py`), each file restored with sha256 equal, the planted file removed | RED: the declaration struck (the seven return); a size word in the declared pool ("Tallow for every quarter of the city"); one more thing-naming name in the goods (the instruments' count arm); a ruling sentence naming a thing in the recipes ("a prison"). NOT RED, A FINDING FOR THE CHAIR: one of the seven ("Quality weapons and armour") planted in another file (`src/lib/zzPlant.js`) passes: the walker folds a text over every file that holds it and the best status wins, so once the declared pool reads it as the record's fact, every copy does (the same fold that made the five rows stale). Guarantee (iii) of the ruling of 08:13 does not hold under the walker's own law; the walker's code was not touched |
 | The ten base reds, by name | 26, each equal; both walkers are now green, so the reds beyond the ten are the release line's two alone (the golden master, worldFactRederive) |
 
-## THE K-RULINGS (the chair's message of 09:03 UTC on 2026-12-12), HELD; "K-TABLES 1" BUILT (this commit; its sha in the message to the chair)
+## THE K-RULINGS (the chair's message of 09:03 UTC on 2026-12-12), HELD; "K-TABLES 1" BUILT, `d95705a9df` (sent 09:49 UTC)
 
 K1: `mills_2_5`'s water power leaves `needs` and becomes a use (TDN: any of grain fields, floodplain or mill sites meets
 its need). K2 (a): `deposit: true` on `mine`, `mine_open_cast`, `stone_quarry`, `salt_works` and no other: each FAMILY'S
@@ -334,6 +334,9 @@ shrine, and `multiple_monasteries` itself (its name holds neither keyword, thoug
    chair rules at the engine step how that need prints, with today's record as the measure.
 2. THE CHAIR NARROWED LAW 11: a service may stand on a trade list (the export list where a house at work here gives it
    and the road is open; the import list where it is had over the road); a condition never.
+4. THE REACH OF THE DECLARED NAMES (the chair's ruling of 09:30 UTC on 2026-12-12): a literal equal to a declared name of
+   the goods' table passes the presumption walker in any file (the walker's own fold), so what holds a page to the table
+   is ruled at the engine step, with the page's reader in hand. Plant (iii) of 08:13 is struck from the proof.
 3. THE INSTRUMENT'S REASON (E-100): the day a printing file reads a good's name from the supply table, the admission of
    `src/data/supplyGoods.js` as an instrument of the presumed-things walker is false, and is ruled again there.
 
@@ -356,12 +359,12 @@ TOUCHED. Held: "no more" at each push is now read on the eleven files, the walke
 (a good's mark, `true`); `reach` (`'here'` or `'road'`, on every service); `tradeHouse` (a recipe's mark, `true`). To be
 built with batch 1's commit.
 
-## WHERE THE SEAT STANDS (09:22 UTC on 2026-12-12, read from the clock)
+## WHERE THE SEAT STANDS (09:51 UTC on 2026-12-12, read from the clock)
 
 Both builds (`14c22917c8`, `400297cc74`; THE OWED LIST EMPTY, 282 recipes), the pick and its arm (`6627c53cc3`), unit T
-(`c14ed16129`), W1 (`10c9044929`) and W2 (this push: both walkers green). OPEN: the finding of plant W3 (above), for the
-chair. NEXT, BY THE CHAIR'S MESSAGE OF 08:48 (point 7): class rulings out of the corpus, in the chair's next message; not
-started from this line.
+(`c14ed16129`), W1 (`10c9044929`), W2 (`adb91ec526`, accepted) and K-tables 1 (`d95705a9df`). OPEN, on the chair's
+ruling: K2 (b)'s home grounds and K5's wants (both sent at 09:49 UTC; the list `data/K5-wants.tsv`). On the wants'
+ruling: one commit, a `wants` field (the shape of `needs`) in the shape arm, the ruled rows, red first, plants.
 
 ## WHERE THE SEAT STOOD AT 08:46 UTC (two STOPs, both since ruled and built as W2)
 
