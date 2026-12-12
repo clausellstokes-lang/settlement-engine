@@ -437,6 +437,15 @@ beer 3 (towns); held with no taker: malt 1. RECORDS WITH NO FOOD RECORD: 0. POIN
 adapter throws on a record with no food record; red at the base 1 of 11; green 11 of 11; plant A10 red, A1 to A9 again,
 each red; sha256 EQUAL after.
 
+## THE TWO SHRINK-ONLY WALKERS (the chair's message queued 08:13 UTC), RUN BY NAME AT `e90c3b1e66`
+
+`tests/lint/presumptionClasses.walker.test.js` and `tests/lint/presumedThings.walker.test.js` together: 2 of 61 red. HITS
+BY FILE: presumptionClasses, `src/data/supplyGoods.js` 7 and `src/data/supplyRecipes.js` 3 (SUPPLY 2's own finding, ruled:
+the three sentences reworded in its table, the seven names declared in the walker's rule book on its lane, which this lane
+does not take); presumedThings ("every source literal that names a thing declares it"), `src/data/supplyGoods.js` 11 and
+`src/data/supplyRecipes.js` 10 (NOT in the chair's message: named for it). NO HIT in a file of this seat's own
+(`src/domain/supply/`, `tools/`). Both walkers stand red here BY NAME, SUPPLY's, to be green where the lanes meet.
+
 ## RESUME PLAN (a successor starts here alone)
 
 READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), the record's
