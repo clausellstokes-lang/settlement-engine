@@ -103,6 +103,31 @@ the pill under it ("...Click to upgrade." and "Available at launch") are two run
 THE PLANTS ARE THE PART'S SITTING'S (the start file's list: a rung dropped; a rung's hint another's; a fold of five; an action on
 a visitor's page; the rail asking the window), each red, each planted file restored with its sha256 equal.
 NAMED, NOT BUILT: no arm pins how many tabs a group holds or their names (the seating message's point (2)).
+THE CHAIR'S RULING OF THE SURPRISE (its message after 04:15 UTC, E-84): (a), with one change. (1) THE ONE WORD, ONE COMMIT OF ITS
+OWN, 48afb1ffe9 (after the guard's commit; the joiner meets it alone), its diff whole:
+```
+--- a/src/components/settlement/NextActionRail.jsx
++++ b/src/components/settlement/NextActionRail.jsx
+@@ -143,7 +143,7 @@ function lockForLaunch(item) {
+ }
+ 
+ /** Pure derivation (comment as the file has it) */
+-function computeItems({
++export function computeItems({
+   phase, eventCount, narrated, simulated, settlement, save, handlers, canEdit = false, galleryPublished = false,
+   purchasesAreOpen = true, exportIsPurchase = false,
+ }) {
+```
+(the context line's comment is shortened here only: the file's own comment holds a long dash, which no pushed file of this lane
+carries; the commit leaves that line as it was). The eight tests that name the live rail, by name: 90 of 90 (`exportLaunchTeaser`,
+`launchLock.dossier`, `nextActionRailNarrateGate`, `doorsWorksRows`, `settlementDossierHeroLiveState`, `actionsPanelRelocation`,
+`launchPillHostWrap.walker`, `lucideTotality`); eslint on the file clean. (2) NO ARM HOLDS THE LIVE FILE TO ITS BASE: arm (2) no
+longer reads the live file's text; it holds only that the function is exported (green from 48afb1ffe9). The four store reads are
+held by the actions' arm, the part against the live panel in every kind. (3) THE CONFIRM: a new arm, THE CONFIRM, reads the live
+panel's dialog as it draws it (the live file keeps its words in no constant) and holds the part's equal; its live half run alone
+(a scratch copy): "Regenerate the narrative? The current narrative and daily-life prose will be replaced by a fresh pass, and this
+spends credits. Chronicle history is preserved." with its two buttons. The guard now: 21 arms, 20 red, arm (2) green (04:17 UTC,
+run by name). PLANTS OWED with the part, two more: a store read changed in the part; a word of the confirm changed.
 
 ## FOR THE OWNER (old beside new, in a person's words)
 | Where | Old | New |
@@ -124,22 +149,37 @@ drawn in no state (its rule loses to the pencil's own inline opacity) and its bo
 underline under the focus. THE OVERLAY'S ONE CONDITION (`src/components/OutputContainer.jsx`: the overlay over the tab's content
 serves a regeneration only) must also take a first narration (E-81 point 4 (ii)); it changes with the frame's switch and is not
 the rail's seat's. `tests/ui/dossierRailLive.test.jsx` is RED at this tip by design (unit R1's guard, the part not built), as are
-five arms of `tests/ui/sectionListLive.test.jsx` (R3, R5, R5 in the rail, R9 in the rail, R8). Everything LOOK FRAME 5's "FOR THE
+five arms of `tests/ui/sectionListLive.test.jsx` (R3, R5, R5 in the rail, R9 in the rail, R8). THE ONE LIVE FILE THIS BRANCH EDITS:
+`src/components/settlement/NextActionRail.jsx`, the word `export` before `computeItems` and nothing else (48afb1ffe9, a commit of
+its own, E-84). Everything LOOK FRAME 5's "FOR THE
 JOINER" names stands.
 
 ## CLOSE AND RESUME PLAN (written 04:13 UTC 2026-12-12)
 BUILT AND PUSHED: STEP 1 (the proofs at seating); UNIT P whole (7bbc4f8929 red, 563e4a732f green with four plants, e213540c67 the
-one minting); UNIT R1'S GUARD, RED (this section's commit), named so. NOT BUILT: unit R1's part and its plants. Nothing is left
+one minting); UNIT R1'S GUARD, RED (dfccd74b57), named so; the one word (48afb1ffe9); the guard amended to E-84 (this section's
+last commit). NOT BUILT: unit R1's part and its plants. Nothing is left
 half pushed. A successor starts here:
 1. `npm ci`; read this section whole and the record's entries after E-83 (above all the chair's ruling on the surprise of 04:10 UTC,
-   `computeItems` and the store reads); run by name the ten look files of AT SEATING (119 of 119 at this close: `dossierBarLive`
-   25), `sectionListLive` (narrowed: 21 green and the five named red), `dossierRailLive` (20 of 20 red), the eighteen walkers (the
+   ruled at E-84: (a), the word exported at 48afb1ffe9); run by name the ten look files of AT SEATING (119 of 119 at this close: `dossierBarLive`
+   25), `sectionListLive` (narrowed: 21 green and the five named red), `dossierRailLive` (20 of 21 red, arm (2) green), the eighteen walkers (the
    base's 5 files and 10 tests) and the signing tool (202 / 202).
 2. UNIT R1, THE PART, GREEN: `DossierRail.jsx` and `dossierRail.css` as the guard's shape fixes them, on the chair's ruling of
    (a); the list's component gains only what the measure's (d) names (the row's "Actions" slot, the pin moved to the rail, the
    rail standing where actions stand under four); R3, R5, R9 as the measure words them, the other laws held. A correction of the
    guard's own reading found when the part first stands is named, as LOOK FRAME 5 named three. Then the plants: a rung dropped; a
-   rung's hint another's; a fold of five; an action on a visitor's page; the rail asking the window. `sectionListLive` whole and its
+   rung's hint another's; a fold of five; an action on a visitor's page; the rail asking the window; a store read changed in the
+   part; a word of the confirm changed (E-84 point 3).
+   WHAT TO READ BEFORE WRITING THE PART, and no more (this seat read the rest for you; its findings are in this section and in
+   LOOK FRAME 5's UNIT R): `tests/ui/dossierRailLive.test.jsx` whole (270 lines: the shape, the classes, the kinds); the five
+   changed arms of `tests/ui/sectionListLive.test.jsx` (lines 226 to 240, 270 to 330, 465 to 480; the rest of its 570 lines stands
+   and need not be read); `src/components/organic/SectionList.jsx` whole (268) and `sectionList.css` whole (75), which change;
+   `src/components/settlement/NextActionRail.jsx` lines 59 to 118 (the four reads and the confirm, to copy by the same expressions)
+   and 146 to 296 only to know the rung objects' fields (`primary`, `hint`, `tag`, `disabled`, `exportGate`); the kit's verb,
+   `src/components/organic/Devices.jsx` lines 520 to 549; `src/components/primitives/LaunchGatedExport.jsx` lines 1 to 50 (the
+   export's launch teaser, to wrap the export verb as the live panel does); `src/components/dossier/DossierNarrativeButtons.jsx`
+   lines 30 to 120 (edit mode's two paid verbs); the sample's rail as a model, `samples/look/LookRail.jsx` lines 120 to 200 and
+   `look-rail.css` (134). NOT NEEDED: `ActionRail.jsx` (its fold is not carried), `useNextActionRailHandlers.js` (the handlers come
+   as props), the hero. `sectionListLive` whole and its
    long run once (unit G's one command).
 3. THE SECOND SITTING (each a STOP for unit R1): the shut form and the ribbon (two files under `public/`, byte for byte the
    record's, E-81 point 4 (iii)); the device's memory (`sf:dossier:rail`, the word `shut` or absent, one guarded read at mount and

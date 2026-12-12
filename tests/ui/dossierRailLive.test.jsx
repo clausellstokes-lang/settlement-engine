@@ -32,13 +32,11 @@ import { SectionHead } from '../../src/components/organic/Devices.jsx';
 const ROOT = process.cwd();
 const PART_PATH = 'src/components/organic/DossierRail.jsx';
 const SHEET_PATH = 'src/components/organic/dossierRail.css';
-const LIVE_PATH = 'src/components/settlement/NextActionRail.jsx';
 const read = (p) => { try { return readFileSync(resolve(ROOT, p), 'utf-8'); } catch { return ''; } };
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
 const SOURCE = read(PART_PATH);
 const code = strip(SOURCE);
 const rules = read(SHEET_PATH).replace(/\/\*[\s\S]*?\*\//g, '');
-const LIVE = read(LIVE_PATH);
 
 let Part = null; // imported in beforeAll: a guard red on its base reds arm by arm
 async function loadPart() {
@@ -124,17 +122,32 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
     expect(code).toMatch(/import SectionList from '\.\/SectionList\.jsx';/);
     for (const words of ['Canonize', 'Apply an event', 'Session Mode', 'Edit Dossier', 'Share to Gallery', 'Polish with AI', 'Export Dossier']) expect(code, words).not.toContain(words);
   });
-  test('(2) THE LIVE FILE GAINS ONE WORD AND NOTHING ELSE: `computeItems` exported; the store reads the rungs take are the live panel\'s, character for character', () => {
+  test('(2) THE LIVE FUNCTION, EXPORTED (E-84 point 1: one word, its own commit; no arm holds the live file to its base, E-84 point 2): the part runs it', () => {
     expect(typeof LIVE_RAIL.computeItems, 'the live function, exported').toBe('function');
-    expect(LIVE).toContain('export function computeItems({');
-    for (const s of ['const phase      = useStore(s => s.phase);', 'const eventCount = useStore(s => s.eventLog?.length ?? 0);',
-      'const aiSettlement = useStore(s => s.aiSettlement);', 'const aiDailyLife  = useStore(s => s.aiDailyLife);',
-      'const purchasesAreOpen = purchasesOpen();', 'const exportIsPurchase = !resolveExportAccess({']) {
-      expect(LIVE, s).toContain(s);
-      expect(code, `the part reads as the live panel reads: ${s}`).toContain(s.replace(/\s+/g, ' '));
-    }
-    expect(code, 'the regenerate confirm, the live panel\'s own words').toContain('title="Regenerate the narrative?"');
+    // the four store reads the rungs take and the confirm are held by behaviour: the part's rows against the live panel's in
+    // every kind (the arm below) and the confirm's words against the live panel's (arm THE CONFIRM)
   });
+  test('THE CONFIRM (E-84 point 3): Regenerate asks in the live panel\'s own words, title, body and both buttons, read from the live panel as it draws them', async () => {
+    const P = await loadPart();
+    expect(P, 'the part is built').toBeTruthy();
+    const k = kind({ narrated: true });
+    const dialog = async (el, press) => {
+      setStore(k);
+      const { container } = await mount(el);
+      const b = press(container);
+      expect(b, 'the Regenerate rung').toBeTruthy();
+      await act(async () => { fireEvent.click(b); });
+      const d = document.querySelector('[role="dialog"], [role="alertdialog"]');
+      const words = d ? textOf(d).replace(/\s+/g, ' ').trim() : '';
+      cleanup();
+      return words;
+    };
+    const live = await dialog(<NextActionRail settlement={TOWN} save={k.save} handlers={handlersOf(k)} canEdit galleryPublished={false} />,
+      (c) => c.querySelector('button[aria-label="Regenerate narrative"]'));
+    expect(live, 'the live panel\'s confirm').toMatch(/Regenerate the narrative\?/);
+    const mine = await dialog(partOf(P, k, handlersOf(k)), (c) => [...c.querySelectorAll('.lk-dr__actions button')].find((x) => /^Regenerate narrative/.test(x.textContent)));
+    expect(mine).toBe(live);
+  }, 120000);
 });
 
 describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by hand', () => {
