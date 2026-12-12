@@ -6271,3 +6271,114 @@ The pick-up file beside this one is kept current; this file is the record of rul
     2's); R1's diff; the veil's comments' diff; the veil reader's start file; SERVER-VEIL 19's start file; a security
     reader's brief (by message); the private notes' next part; the closing message to the owner that E-94 point 6 (a)
     names, which has not yet gone, the turn being still open.
+
+- **E-96 TWO MORE BUILDERS PUT BACK TO WORK; THE HELD FOOD GOODS RULED AGAIN, THE CHAIR'S THREE WRONG ON MEAT; THE
+  RIBBON IS AI-MADE ART AND ENTERS THE REGISTER; THE VEIL READER'S START FILE (written 07:20 UTC on 2026-12-12).**
+  - 1. PUSH 93 LANDED: `3cc7d117ebf23c0ec1f0c171bae5088a0943c85b`, exit 0, remote equal to head, 07:09 UTC.
+  - 2. THE HELD FOOD GOODS: E-94 POINT 4 (h) NAMED MEAT AMONG THEM. WRONG (rule 18). It was found by the account
+    seat's own join test, which that point had ordered: its STOP was queued at 07:05 UTC and ruled at 07:12 UTC, the
+    chair having read `src/domain/foodSurplus.js` whole.
+    - (a) THE FILE'S OWN PRINCIPLE, KEPT: a food the place offers as a surplus of its crop, and a food made of its own
+      crop or herd, is sold only where the town grows more than it eats. The catch, the wild and milled flour keep
+      their own rule.
+    - (b) THE HELD SET, one closed constant of eleven: grain, dates; bread, malt, ale, beer, mead, cheese, dairy,
+      dried fruit; preserved meat. MEAT IS NOT HELD: the file never holds it, and a herding town sells its stock and
+      its meat and buys grain. SOLD whatever the food record says: flour, fish and game (as ruled), salted fish (the
+      catch), honey (the wild), fruit, eggs, wine. Preserved meat is ruled in by the file's own words: its header
+      names preserved meat, and its label for preserved foods resolves to a class whose other members are held already
+      or are the catch. THE FILE'S CONDITION BY LINE IS DROPPED: the account has no lines, and a held good is held
+      whoever made it and whatever fed it. A class holds nothing beyond the eleven.
+    - (c) THE JOIN TEST: every label of the goods table is put to the file's two predicates; the goods those labels
+      resolve to, less the classes, with preserved meat named by this ruling, EQUAL the constant; a plant adds a label
+      to a predicate and the test goes red. NAMED in the seat's STATE as what differs from the file: it exempts the
+      hives' mead by its line (no house makes mead, so nothing differs today; a recipe that makes mead of honey takes
+      mead out, by an entry of this record); it exempts preserved foods of the catch; its condition by line.
+    - (d) A HELD GOOD NEEDS AN END, AND A GROUND WHOSE GIFT IS EATEN HERE DOES NOT LIE UNWORKED. THE HOUSEHOLDS TAKE
+      EVERY FOOD AND DRINK MADE HERE, as two more uses (never bought, never a shortage, never stopping a sale): ALSO
+      EAT [dates | dairy | cheese | dried fruit | preserved meat | salted fish | fruit | eggs | honey | waterfowl];
+      DRINK [ale | beer | mead | wine]. Their need to eat, six goods with grain first, stands: a town that makes only
+      cheese still buys grain. AT A3 the seat counts apart, by name, the goods held by the food record whose only
+      taker is the households, and those held with no taker at all (malt where no brewer stands); the chair rules on
+      those with the figures.
+  - 3. SUPPLY ACCOUNT 1 CLOSED AT ITS OWN LINE AND WAS PUT BACK TO WORK: `SUPPLY ACCOUNT 1 BUILT
+    cb1701f680be831d5e82f5f2c414afead387f2d6` (its message queued 07:13 UTC; the branch read at that sha by name at
+    07:15 UTC). The chair's ruling of point 2 crossed its close; it had built the held set as its own first proposal,
+    ten goods, one line from the ruling.
+    - (a) A1 IS BUILT: `src/domain/supply/supplyAccount.js` with its test, 39 of 39 green, red at its base for want of
+      the module. It imports the two tables alone, and nothing under `src` imports it. Sixteen plants, each red, the
+      module and the test equal by sha256 after; its hook gates green. ITS ARMS: the owner's seven cases; the chair's
+      two market towns; a use makes a taker and never a worker; a winner's derived goods (a mine on coal deposits
+      makes no iron ore; a quarry house on a spent quarry makes no cut stone); food short with the road open and
+      closed; the held food goods; the join with the standing rule. THE CHAIR READS ITS DIFF: OWED.
+    - (b) It closed at 250,000 by its own estimate where the harness counted 265,289: this seat's estimate runs close
+      to the count, where two others' ran 1.4 and 1.7 times below. RULED at 07:18 UTC: its line is lifted to 420,000
+      by its own estimate and it goes on at its own tip: the held set as point 2 rules it; then the adapter; then A2,
+      the twelve laws; A3 the moment batch 1 stands, THE SAMPLE CITY FIRST, its table to the chair at once.
+  - 4. LOOK FRAME 7 CLOSED AT ITS OWN LINE AND WAS PUT BACK TO WORK: `LOOK FRAME 7 BUILT
+    e2e1fb69e702540a6633f6d78a07be259d4d9683` (its message queued 07:13 UTC; read by name at 07:15 UTC): R1 whole and
+    R2 whole; M3 not started.
+    - (a) R1's DIFF READ BY THE CHAIR AND ACCEPTED (`fb64925214`): the part reads the store by the live panel's own
+      four expressions and takes its rungs from the live function; its two busy words are edit mode's own. BOTH
+      CORRECTED ARMS HOLD MORE THAN THE OLD ONES DID: the signature is held equal to a longer named list; each press
+      is held equal to the live panel's press on five kinds where three stood, and every live press must act.
+    - (b) R2 AS THE SEAT REPORTS IT (`89df063583` the arms alone, five of seven red; `e2e1fb69e7` green, 28 of 28,
+      seven plants each red): "Hide" shuts the rail to the owner's ribbon alone, and the dossier takes its room; a
+      press of the ribbon opens it; the device's key is read once when the rail first stands and written once a press,
+      open by default; NO KEY IS READ OR WRITTEN ON A VISITOR'S PAGE OR ON THE PHONE (E-94 point 7); the content
+      security policy is not widened; the look's files with the rail's guard 147 of 147; the signing tool EQUAL. THE
+      CHAIR READS R2's DIFF with unit G: OWED.
+    - (c) RULED at 07:18 UTC: its line is lifted to 420,000 by its own estimate and it goes on at its own tip: UNIT G
+      (point 5), then M3, the one minting for the owner's pictures.
+  - 5. THE RIBBON IS AI-MADE ART; AND A FAULT OF THE CHAIR'S OWN, CORRECTED (rule 18).
+    - (a) THE FACT. The seat asked whether the owner's picture is AI-made. IT IS: the file he gave carries its maker's
+      signed credentials, read by the chair from the file itself. The repository keeps a floor for such art
+      (`tests/build/aiMediaProvenance.test.js`, `scripts/ai-media-provenance.json`): none enters the tree with its
+      origin unrecorded, and no marking it carries is removed. Its precedent is the owner's own earlier painting,
+      whose cuts stand in the register with their rows and their written credit.
+    - (b) THE CHAIR'S FAULT. When the chair put the owner's picture on this record (E-65) it saved a copy written
+      again by its own tool: THE PIXELS ARE EQUAL, every one (compared), AND THE MAKER'S SIGNED CREDENTIALS WERE
+      DROPPED FROM THAT COPY. That is the act the floor exists to prevent; the floor's walker does not reach this
+      folder, so nothing went red. CORRECTED in the commit that carries this entry:
+      `ribbon/ribbon-source-from-the-owner.png` is now the owner's file byte for byte (sha1
+      `818b0d93aa718ba96ad6e6d1134463fc3f075976`), its credentials whole; nothing in them names him. The cut-out tool,
+      run on that file, gives the record's two layers byte for byte (confirmed), so nothing else moves. The earlier
+      copy stays in this branch's history; no history is rewritten. TOLD TO THE OWNER in the closing message of the
+      turn that this entry closes.
+    - (c) RULED, UNIT G, for LOOK FRAME 7, before M3. The ribbon's two files enter the register as the precedent did:
+      under a root the floor's walker walks; a row each with its origin, its master (the owner's file, by its sha1)
+      and how it was cut, worded truthfully (the body is the picture's ribbon resampled on a see-through ground; the
+      shadow is one colour of the chair's choosing whose see-through part is measured from the picture's shade); the
+      credit written by the committed injector, with the floor's own proof that the write touches no pixel; every
+      other place in the tree where the ribbon's bytes or pixels stand, named in the register's note of derived marks;
+      the rail's arm becomes "the decoded pixels equal the record's two files, and the shipped bytes are the
+      injector's output over the record's bytes". STANDING THE FILES OUTSIDE THE WALKER'S ROOTS, which kept the floor
+      green, IS NOT ACCEPTED. The register's counts and the test's header figures move by named rows: THE CHAIR SIGNS
+      THEM old beside new (E-49 point 1 (c)). G comes before M3 so that no minted page carries the ribbon's bytes
+      without their credit.
+    - (d) NAMING. The register names a maker in its own form, as its standing rows do; this record, a seat's STATE and
+      a commit message say "the owner's picture, AI-made, entered in the register" and name no product. The two links
+      he gave stay in the chat.
+  - 6. THE VEIL. (a) THE COMMENTS' COMMIT READ BY THE CHAIR AND ACCEPTED (`38d5380df1`): outside the lane's STATE, 31
+    changed lines in six files, each a comment or the comment at the end of a line whose code is unchanged. (b) THE
+    READER'S START FILE IS WRITTEN AND PUSHED WITH THIS ENTRY: `prompts/START-SERVER-VEIL-CHECK-2.txt`, a reader by
+    pointer and by guarantee, on a new branch of its own (`lane/server-veil-check-2-2026-12-12`), with thirteen rows:
+    the lane's guarantee whole at the tip on a case set of its own; each label's cure since the first reader (FROZEN,
+    NARRATED, STALE, STALE-KEY, FORMER, UNMARKED); that the two sides agree; that nothing else moved, with one hash
+    run end to end from the first reader's tip; the catalogue and the owner's table; THE BUILDERS' PLANTS, which the
+    first reader did not read; the three red files at the lane's base; finds outside the table, by message only. (c)
+    RULED: THE READER TAKES THE NEXT PLACE THAT FREES, ahead of the look's seats: its chain (the reader, then
+    SERVER-VEIL 19, then the landing) is the longest left beside supply's.
+  - 7. THE QUEUE. FOUR ACTIVE, three of them put back to work at their own tips this hour: SUPPLY ACCOUNT 1, SUPPLY 2,
+    LOOK FRAME 7, LOOK LEDGER 7. THEN, as places free: SERVER-VEIL CHECK 2 (the reader); LOOK HOUSES 9; LOOK PEOPLE 2;
+    SITE-PAGE CREATE T; SERVER-VEIL 19 after the reader; T-68's table.
+  - 8. FOR THE JOINER. (a) A PICTURE THAT IS AI-MADE CARRIES ITS MAKER'S CREDENTIALS INSIDE THE FILE. Copy it byte for
+    byte and never save it again through a tool; read the file for its markings before it is put anywhere. (b) Art
+    that enters the product's tree goes through the register on the day it enters; a floor kept green by standing a
+    file outside its walker's roots is not green. (c) A join test ordered with a ruling finds the ruling's own error:
+    order one wherever a ruling restates a standing rule from a summary of it. (d) Three builders closed within one
+    hour at lines the chair had set too low; E-95 point 8's rule was applied to each: read the count, lift the line,
+    put the seat back.
+  - 9. NOT DONE. Batch 1's built sha, awaited, then THE OWNER'S CITY OLD BESIDE NEW; the account's A1 diff and R2's
+    diff to read; unit G's figures for the chair's signing; W2's figures for the chair's signing; SERVER-VEIL 19's
+    start file (after the reader); a security reader's brief for the look's players' faces (by message); the private
+    notes' next part; the closing message to the owner, with E-94 point 6 (a)'s correction and this entry's two.
