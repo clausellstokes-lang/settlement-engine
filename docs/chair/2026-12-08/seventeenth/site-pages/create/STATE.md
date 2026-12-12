@@ -3052,3 +3052,63 @@ THE READER'S TABLE, ADDED:
 FOR THE OWNER (h): nothing a person sees changes; the lane's proof that the search stores nothing in the browser now fails
 whenever something is stored, however the file's tests run.
 RESUME PLAN, CURRENT: (e), its picture and (h) built; (i), the echo's measure, at the close.
+
+### (i) THE ECHO'S MEASURE AT THE CLOSE (the lane's tool `tools/echoMeasure.mjs`, the reader's method, as R and S took it): A STOP
+The browser's own trace, each key sent by the input protocol without waiting on the page, from the keydown's dispatch to
+the end of the first Paint after the key's input event; a production build of each tree (`proofPages.mjs build`), 1440 by
+900, the page drawn afresh each run, one warm-up and ten runs a case; ms, the median with the worst run in brackets. Taken
+2026-12-12 13:10 to 13:25 UTC, the four trees one after another on this machine, nothing else running (checked). The tip's
+build is of 7e3b3f88b, whose product files are the tip's ((h) and the picture change no product file).
+| case | f9894f8f90 (before Q, R, S) | 201b7c4f9 (R's tip) | 498212600 (S's tip) | 7e3b3f88b (this seat's tip) |
+|---|---|---|---|---|
+| K1 "a" from rest | 104.3 (146.8) | 90.8 (113.7) | 107.4 (155.6) | 105.2 (129.8) |
+| K2 "a" | 114.7 (140.7) | 127.5 (140.3) | 123.3 (158.6) | 131.2 (153.2) |
+| K2 "b", 80 ms after "a" | 32.2 (48.1) | 33.2 (38.0) | 37.5 (50.8) | 38.4 (64.9) |
+| K3 the two folds opened by hand, then "a" | 37.6 (45.2) | 45.6 (48.4) | 42.6 (51.9) | 38.5 (56.4) |
+| K4 every group of the three folds opened by hand, then "a" | 69.1 (102.6) | 79.2 (93.4) | 106.6 (144.0) | 126.8 (136.3) |
+READ: K1 AND K2 ARE OVER THE LINE E-16 point 3 set (100 ms) AT EVERY TREE, THE OLDEST INCLUDED, AND K4 AT 498212600 AND THE TIP:
+BY THE START FILE'S LETTER, A STOP (sent to the chair at 13:26 UTC). This machine ran about 1.5 to 1.7 times slower than S's
+(498212600 read 71.6, 71.4, 64.4 for K1, K2, K4 there; 107.4, 123.3, 106.6 here), so only the columns of this table
+compare. Beside 498212600 the tip moves K1 -2, K2 +8, K3 -4 and K4 +20 ms; all but K4 lie within the runs' own spread. Cure
+(e)'s window read stands in the deferred render, not the key's; its deferred value makes the section itself render again
+in that pass. That K4's +20 is the machine's is NOT shown.
+
+### THE CLOSE OF T: STOP (T, (i) the echo's measure), cures (e) and (h) built
+Built and pushed, each armed red first with its plants red and its file restored equal: cure (e) (7e3b3f88b) and its
+picture alone (828c09901); cure (h) (562dd5020); the echo's measure (i), A STOP (this commit). Both request walks green at (e) with
+the expectation as signed; the named gates 56 of 58, the two reds the base's own (identical line for line). Each push's end
+read through a file and the remote tip read by name equal to the local. FOR THE OWNER'S SIGNING: nothing (no golden,
+snapshot, stored picture, stored figure, pin, ceiling or census row moved; the held case's rest pin unmoved; nothing stored;
+no word a visitor reads changed or added). FOR THE JOINER: new lane tool `tools/shootWindow.mjs`; no shared file touched
+(`Disclosure.jsx`, `Button.jsx`); `foundryWorldModule` red as placed (item 45).
+NAMED, NOT BUILT (optional follow-ups, not the findings cured): (1) a text typed again within one frame of its own clear
+(the deferred render of the clear not yet drawn) is read in the render where it first stands, so cure (e) reads nothing
+for it: the page is not moved for that one key (a person cannot type that fast; a script can); (2) where the person stood
+before the search is not given back at the clear (ruled so, E-42 point 3 (e)); (3) a row drawn in a fold under a text is
+taken as a match; Institutions' out-of-tier block draws its rows by its own rule.
+
+### RESUME PLAN (for a successor, from this section alone, with START-SITE-PAGE-CREATE-T.txt and the files it binds)
+0. `npm ci`. If the checkout's HEAD is a strict ancestor of the lane's tip with nothing ahead and a clean worktree,
+   fast-forward it (`git merge --ff-only`) and say so (E-110 point 3). Scratch worktrees OUTSIDE the repository with
+   `node_modules` linked; never `git stash`. Browser cases through a scratch config of your own (it imports the tree's
+   `playwright.config.js`, keeps the `chromium` project and the first web server with its `cwd` the tree and a port of
+   your own, workers 1, traces off, `launchOptions.executablePath` `/opt/pw-browsers/chromium`; never committed). Gates
+   through `sh scripts/gate-tail.sh`, by name, each to its own file: every test that reads the three panels, the section,
+   the strip, the wizard, Create's stylesheet or the census helper (a search over `tests/` naming
+   InstitutionalGrid, ServicesTogglePanel, TradeDynamicsPanel, LayeredConfigurationPanel, createForms.css, foldState,
+   searchWords, createAdvancedCensus, GenerateWizard, ConfigStrip), only `*.test.*` files, plus the files the earlier
+   sections name and `foundryWorldModule`: 58 files at this close. Production builds:
+   `rebuild-guard/tools/proofPages.mjs build --tree <worktree> --work <dir>`.
+1. BUILT AND TO KEEP HOLDING: (a), (c) (Q); (k), (f), (j), (g), (l), the held field's edges (R); (b), (m), (d) (S); (e),
+   (h) (this seat). The search's thirteen cures are all built; (i) is a measure, taken again by the joiner at the final
+   tree. Cure (e) lives in `ConstraintFolds` (a deferred value and one layout effect; its arm the echo case (4)); cure
+   (h) is the two storage arms' own start and whole read.
+2. NEXT, NOT THE SEARCH'S: the panels' insides (Institutions on the sheet, (e3)) and section (f): SITE-PAGE CREATE P's
+   resume plan, points 2 and 3, untouched, for the seat the chair seats on a start file of its own.
+3. (i) WAITS ON THE CHAIR'S RULING of the STOP above (its message, or its hand-off file on the record): either the table is
+   accepted as this machine's, or the tip is measured again beside 498212600, the trees alternated run by run, on a
+   quieter machine, with K4 also taken with cure (e)'s read taken out (a scratch tree; never pushed) to show what the read
+   costs. A median of K1 to K3 over the line on a machine where 498212600 stands under it is a STOP for cure (e).
+
+SITE-PAGE CREATE STOP (T, (i) the echo's measure: K1 and K2 over the line at every tree on this machine, K4 at the tip 126.8
+beside 498212600's 106.6; cures (e) with its picture and (h) built and pushed)
