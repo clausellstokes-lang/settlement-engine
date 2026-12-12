@@ -262,9 +262,9 @@ describe('the arms of law', () => {
     expect(a.exports).toEqual([]);
     expect(Object.values(a.goods).some((g) => g.ends.includes('sold') || g.ends.includes('broughtIn'))).toBe(false);
   });
-  it('A CONDITION IS NEVER BROUGHT IN: a ley line not had leaves its house short with the road open', () => {
+  it('A CONDITION IS NEVER BROUGHT IN: a ley line not had leaves its house strained (K1) with the road open', () => {
     const a = supplyAccount(town(['wizard_s_tower']), tables({ wizard_s_tower: R([['ley_line']], ['magic']) }, {}, { households: [] }));
-    expect(a.houses.wizard_s_tower).toMatchObject({ state: 'short', cause: 'own' });
+    expect(a.houses.wizard_s_tower).toMatchObject({ state: 'strained', cause: 'own' });
     expect(causesOf(a, 'wizard_s_tower')).toEqual(['noMaker:ley_line', 'notCarried:ley_line']);
     expect(a.imports).toEqual([]);
   });
@@ -431,6 +431,20 @@ describe('the arms of law', () => {
     const a = supplyAccount(town(['blacksmith', 'subsistence_farming'], { grain_fields: 'sound', hunting_grounds: 'sound' }), t);
     expect(a.goods.tools).toMatchObject({ ends: ['used'], heldBecause: 'worked', workers: ['subsistence_farming'] });
     expect(a.goods.raw_hides).toMatchObject({ ends: ['sold'], soldBecause: 'noTaker' });
+  });
+  it('K1, A NEED THAT CANNOT BE CARRIED STRAINS A HOUSE AND DOES NOT STOP IT: the mill with no water power works and hands on its flour', () => {
+    const t = tables({ mills_2_5: R([['grain'], ['water_power']], ['flour']), bakers_5_15: R([['flour']], ['bread']) }, GRAIN, { households: [] });
+    const a = supplyAccount(town(['mills_2_5', 'bakers_5_15'], { grain_fields: 'sound' }), t);
+    expect(a.houses.mills_2_5).toMatchObject({ state: 'strained', cause: 'own', makes: ['flour'] });
+    expect(causesOf(a, 'mills_2_5')).toEqual(['noMaker:water_power', 'notCarried:water_power']);
+    expect(a.houses.bakers_5_15).toMatchObject({ state: 'sound', cause: null });
+  });
+  it('K1: SHORT WINS (a carried need unmet as well); a service had only here strains; a need of trade access stays a need of the road', () => {
+    const t = tables({ mills_2_5: R([['grain'], ['water_power']], ['flour']), courthouse: R([['worship']], ['justice']), merchant_guilds_3_8: R([['trade_access']], ['commerce']) }, {}, { households: [] });
+    const a = supplyAccount(town(['mills_2_5', 'courthouse', 'merchant_guilds_3_8'], {}, { road: 'closed' }), t);
+    expect(a.houses.mills_2_5.state).toBe('short');
+    expect(a.houses.courthouse.state).toBe('strained');
+    expect(a.houses.merchant_guilds_3_8.state).toBe('short');
   });
   it('THE TABLES AS THE DATA MODULES HOLD THEM TODAY are what the account reads by default', () => {
     expect(SUPPLY_TABLES.goods).toBe(SUPPLY_GOODS);

@@ -9,7 +9,7 @@ PLANTS = [
   ('P2 the first member only taken', "    for (const g of need) for (const src of homeSources(g, self, sound)) {", "    for (const g of need.slice(0, 1)) for (const src of homeSources(g, self, sound)) {"),
   ('P3 a condition carried', "const carried = (g) => CARRIED_KINDS.includes(/** @type {any} */ (kindOf(g)));", "const carried = (g) => CARRIED_KINDS.includes(/** @type {any} */ (kindOf(g))) || kindOf(g) === 'condition';"),
   ('P4 a closed road still brings in', "    if (roadOpen) {\n      const first", "    if (true) {\n      const first"),
-  ('P5 a short house still hands on', "      if (needsOf(id, sound).some((n) => n.met === 'unmet')) { sound.delete(id); changed = true; }", "      if (false) { sound.delete(id); changed = true; }"),
+  ('P5 a short house still hands on', "      if (needsOf(id, sound).some((n) => n.met === 'unmet' && !notCarried(n))) { sound.delete(id); changed = true; }", "      if (false) { sound.delete(id); changed = true; }"),
   ('P6 a house making only services stops a sale', "sound.has(id) && makesHere(id).some(carried));", "sound.has(id) && makesHere(id).length > 0);"),
   ('P7 a class not refused', "const isClass = (g) => own(goods, g) && goods[g].class === true;", "const isClass = (g) => false && own(goods, g);"),
   ('P8 the order of houses kept as given', "  const houseIds = sorted(input.houses.map((h) => h.id));", "  const houseIds = input.houses.map((h) => h.id);"),
@@ -28,6 +28,8 @@ PLANTS = [
   ('P22 the food input not required', "  if (!input || !FOOD_INPUTS.includes(/** @type {any} */ (input.food))) throw", "  if (!input) throw"),
   ('P23 the households\' grain twice', "        if (!n.taken.some((t) => t.good === 'grain' && t.from.kind === 'road')) n.taken", "        n.taken"),
   ('P24 the townsfolk take no finished good', "  if (finishedHere.length > 0) {", "  if (false) {"),
+  ('P25 a need not carried stops its house (K1 undone)', "  const notCarried = (n) => !n.wins", "  const notCarried = (n) => false && !n.wins"),
+  ('P26 a strained house reads sound', "      state: strained ? 'strained' : isSound ? 'sound' : 'short',", "      state: isSound ? 'sound' : 'short',"),
 ]
 # P17 (a label added to a predicate of src/domain/foodSurplus.js) touches another file: run by hand, in STATE.
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()

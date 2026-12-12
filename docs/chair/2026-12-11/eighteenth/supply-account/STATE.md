@@ -446,6 +446,22 @@ does not take); presumedThings ("every source literal that names a thing declare
 `src/data/supplyRecipes.js` 10 (NOT in the chair's message: named for it). NO HIT in a file of this seat's own
 (`src/domain/supply/`, `tools/`). Both walkers stand red here BY NAME, SUPPLY's, to be green where the lanes meet.
 
+## THE CHAIR'S MESSAGE OF 09:03 UTC (K1, K2, K3, K5; the line 640,000 by the seat's estimate), HELD
+
+THE ORDER, each a commit of its own, red first, on hand-built towns and planted tables (the real tables do not carry the
+new fields yet), NOT running the city or the corpus between them: K1; K2; K3; K5. Then, on SUPPLY 2's sha carrying the
+fields (`deposit`, `ownUse`, `wants`): the two tables and their tests taken whole ONCE; the city and the corpus; the counts
+by law and the houses not at work by house, old beside new. STOP if a ruling contradicts a law as built, or if K2 (b)
+cannot be settled inside the fixed point.
+
+## K1: A NEED THAT CANNOT BE CARRIED STRAINS A HOUSE AND DOES NOT STOP IT (BUILT, the commit after this line)
+
+A need is NOT CARRIED where every member is a condition or a service whose reach is not `road`, and no member is
+`trade_access`. Unmet, it makes the house `strained`: at work, handing on all it makes, its causes kept; a carried need
+unmet as well makes it short. Red at the base 3 of 50; green 75 of 75 across the three files; plants P25 (K1 undone) and
+P26 (strained read as sound) red; P1 to P24 again, each red (P5's anchor moved with the fixed point, run again, red);
+sha256 EQUAL after.
+
 ## RESUME PLAN (a successor starts here alone)
 
 READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), the record's

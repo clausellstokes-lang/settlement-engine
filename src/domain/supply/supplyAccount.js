@@ -134,6 +134,13 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   const carried = (g) => CARRIED_KINDS.includes(/** @type {any} */ (kindOf(g)));
   /** @param {string} g */
   const overRoadService = (g) => kindOf(g) === 'service' && own(goods, g) && goods[g].reach === 'road';
+  /**
+   * K1 (the chair's ruling of 09:03 UTC): a need NOT CARRIED, none of whose members can come by the road (each a condition,
+   * or a service whose reach is `here`), and none `trade_access` (a need of the road itself). Unmet, it STRAINS a house and
+   * does not stop it. @param {{ goods: string[], wins?: boolean, use?: boolean }} n
+   */
+  const notCarried = (n) => !n.wins && !n.use && !n.goods.includes('trade_access')
+    && n.goods.every((g) => kindOf(g) === 'condition' || (kindOf(g) === 'service' && !overRoadService(g)));
 
   /** @type {{ house: string, field: string, good: string }[]} */
   const refused = [];
@@ -271,7 +278,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     changed = false;
     for (const id of houseIds) {
       if (!sound.has(id)) continue;
-      if (needsOf(id, sound).some((n) => n.met === 'unmet')) { sound.delete(id); changed = true; }
+      if (needsOf(id, sound).some((n) => n.met === 'unmet' && !notCarried(n))) { sound.delete(id); changed = true; }
     }
   }
 
@@ -346,10 +353,11 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     if (at.get(id) === 'stopped') { houses[id] = { state: 'stopped', marks: [], cause: null, needs: [], makes: [] }; continue; }
     const needs = /** @type {ReturnType<typeof needsOf>} */ (finalNeeds.get(id));
     const isSound = sound.has(id);
-    const cause = isSound ? null : causesFor(id, needs);
+    const strained = isSound && needs.some((n) => n.met === 'unmet');
+    const cause = isSound && !strained ? null : causesFor(id, needs);
     causeOf.set(id, cause);
     houses[id] = {
-      state: isSound ? 'sound' : 'short',
+      state: strained ? 'strained' : isSound ? 'sound' : 'short',
       marks: sorted(needs.flatMap((n) => n.marks)),
       cause,
       needs: needs.map((n) => ({ goods: n.goods, wins: n.wins, use: n.use, met: n.met, taken: sortTaken(n.taken), causes: /** @type {any} */ (n).causes || [] })),
