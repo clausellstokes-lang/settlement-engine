@@ -181,7 +181,7 @@ describe('(1) NO SURFACE PRINTS THE OLD WORD FOR A LINE\'S STATE, on any town of
     const view = await mount(<DossierSearchResults settlement={city.rec} query={house.inst.name} tabs={[{ id: 'institutions', label: 'Institutions' }, { id: 'services', label: 'Services' }]} onOpenTab={() => {}} />, city.rec, 'owner');
     const text = nodesText(view.container);
     cleanup();
-    expect(text).not.toMatch(OLD);
+    expect(text).not.toMatch(OLD); // anchored: the next line asserts the same text holds the mark in a new word
     expect(WORDS.some((w) => text.includes(`|${w}|`)), 'anchored: the search prints the mark in the new word').toBe(true);
     expect(new Set(WORDS.filter((w) => text.includes(`|${w}|`))), 'the card and its rows in the words the tabs read from the same needs').toEqual(want);
   });
