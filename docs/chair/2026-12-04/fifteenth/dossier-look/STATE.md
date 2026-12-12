@@ -1,4 +1,4 @@
-# LOOK LEDGER 9 (the eighteenth chair; `git rev-parse HEAD` at seating: 988aa5c6c39b4e7ec7bc2266701b6e96344f0677; seated 2026-12-12, the first clock read 17:40 UTC; this section written from 18:25 UTC)
+# LOOK LEDGER 9 (the eighteenth chair; `git rev-parse HEAD` at seating: 988aa5c6c39b4e7ec7bc2266701b6e96344f0677; seated 2026-12-12, the first clock read 17:40 UTC; this section written from 18:25 UTC; CLOSED `LOOK LEDGER 9 BUILT 6f45ad2b14`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-9.txt` on the record (its first paragraph ends "written
 17:32 UTC on 2026-12-12)", checked; the record at 497b26d66b); COMMON-EIGHTEENTH read whole; LOOK LEDGER 8 below read whole; E-34
 whole, E-49 point 1 (c), E-116 point 4 (b), E-123 point 4, E-124 whole; LOOK LEDGER 8's start file's NOT YOURS, STATE and YOUR
@@ -52,7 +52,7 @@ equal, one line for the colon). The guards before the move: 22 of 32 red, every 
 character); after: 32 of 32. Kit tests `organicDevices`, `organicOneForm`, `sectionFoldKit` 35 of 35; the walker 9 of 9; eslint
 clean on the ten files. `organicSamples` is red at this commit until the minting below (the pages carry the old labels).
 
-## THE MINTING OF THE COLON (CONFIRMED, the commit is this section's own, pushed alone)
+## THE FIRST MINTING OF THE COLON (CONFIRMED, `26eae630f3be5c1b04acd60098ab395b26a39623`, pushed alone; NOW STALE: "Via" moved after it, so the pages are minted again once, after W3, by the chair's 18:36 and 18:51 UTC messages)
 `UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js` at 63eff76e59: 35 of the 37 look pages move, the
 two notes pages identical. THE PROOF BY PAGE (a scratch tool: in each new page every label of rule (1)'s classes loses its last
 colon, and the page is then equal to the old page as parsed, node for node):
@@ -104,7 +104,7 @@ the colon, every other line and every page height equal but one:
 | `look-people-city` and `look-f3-people-city`, 390 | "Wants: Collect every coin they are owed, however small." 21.05 to 42.09; "Secret: Lets the college's singers ..." 42.09 to 63.14 (page height equal) |
 | `look-institutions-city-a`, 390 | "Connection: Master of the Workhouse Laelia Capito" 21.05 to 42.09; the page 12,293 to 12,314 px |
 After: `organicSamples`, `organicOneForm`, `lookOrder`, `ledgerLinkForm`, `verbHintPlace` 54 of 54.
-THE COMMAND THAT PICKS IT, for the families: `git cherry-pick <this commit>` after `git cherry-pick 63eff76e5964cf3f2ba9306f39fab916adf1a962` (the colon); a family that mints its own pages mints them again instead of picking this one.
+FOR THE FAMILIES: pick the colon `63eff76e59` and "Via" `6f45ad2b14`, not this minting (stale); a family mints its own pages.
 
 ## UNIT VIA, THE CHAIR'S CORRECTION OF 18:36 UTC (CONFIRMED, the commit is this section's own)
 THE CHAIR'S MESSAGE OF 18:36 UTC, held (and its message of 18:51 UTC, W3, held: built after this unit, before the one minting): the colon `63eff76e59` accepted; my four readings stand ("From", the register's labels,
@@ -129,7 +129,8 @@ clerk's word and the ledger's "Via" take none. On the sample pages 1,759 labels 
 more line because of it (named under THE MINTING).
 
 ## FOR THE FAMILIES
-The colon: `63eff76e5964cf3f2ba9306f39fab916adf1a962`, picked by `git cherry-pick 63eff76e59`; its minting below. Sites of other look lanes that
+The colon: `63eff76e5964cf3f2ba9306f39fab916adf1a962` and "Via" `6f45ad2b14f593724da6699cac61f951dc4d96ef`, picked by `git cherry-pick
+63eff76e59 6f45ad2b14` (in that order); the pages' minting is still owed (RESUME PLAN). Sites of other look lanes that
 print such a label outside the kit, read by name and never changed: on `lane/dossier-look-people-2026-12-12` at 0bbf67c88e,
 `src/components/organic/proving/PeopleRoll.jsx` (its own entry line, a tie's kind, and its head's comment that labels carry no
 colon; the same comment's twin at :43); on `lane/dossier-look-houses-2026-12-11` at ff035b0a22,
@@ -141,6 +142,54 @@ a capitals label, its head comment calling the colon the owner's open question, 
 ## GUARANTEES
 No stored state, record, town, golden or picture taken again; nothing under `supabase/` edited; the signing tool EQUAL, 268 and
 268, at seating; every arm has its plant.
+
+## CLOSE (written 18:58 UTC 2026-12-12): `LOOK LEDGER 9 BUILT 6f45ad2b14` (step 1; the colon `63eff76e59`; its first minting `26eae630f3`, now stale; "Via" `6f45ad2b14`; W3, the one minting, the pictures, K7, "Also earned", the second minting and L's pictures NOT STARTED)
+Closed at my line (250,000 by my own estimate, at about 235,000 counted high): W3 cannot be measured and pushed whole inside what
+is left. THE COLON IS BUILT AND PUSHED WHOLE; ITS MINTING AND PICTURES WAIT, BY THE CHAIR'S ORDER OF 18:51 UTC, ON W3, so that one
+minting covers the colon, "Via" and W3: this is the chair's reordering, not a colon left behind.
+THE CHAIR'S MESSAGE OF 18:51 UTC (held; it binds the successor word for word as the chair sent it; read it on the record's
+hand-off file, the entry after E-124 that names W3, or ask the chair): the owner's word, "impaired" becomes "Supply disrupted"
+as a state (a chip, a pill, a house's tag, the supply chains panel, the look's ledgers and views, the PDF, the compendium);
+"disrupted" in a count or where "supply" stands ("3 active · 1 disrupted", "Feeder disrupted", "Upstream supply disrupted: A or
+B", "The siege has disrupted supply to N institutions: ...", "would disrupt its supply"); nothing stored moves (the token
+'impaired', identifiers and the record's sentences stay; the display words the printed line); not the supply sense ("hampered":
+the airships' run under a blockade, an event's mark on a house, the composer's warning; a shared word map split by its callers'
+sense); a sentence none of this settles a STOP for that sentence alone; FIRST one message with every printed site of the family
+(impaired, impair, impairs, impairment) by surface and sense, counted, in one table, then build without waiting; THE ARM a walk
+over the minted pages and the tests' own DOM finding no printed form on any surface, red at the base, with plants; the players'
+face the same word, nothing new printed on it; W3's commits listed by sha in STATE for the houses' and people's lanes.
+A ROUGH COUNT, NOT THE TABLE (e) ASKS: `git grep -i impair -- src` gives 1,153 lines, mostly identifiers and the status token; a
+quoted-or-JSX-text filter leaves about 115 candidate lines (domain/display 31, domain/worldPulse 18, domain/events 13,
+components/new 10, domain 8, pdf/lib 4, domain/compendium 4, data 4, generators 9, the rest 1 to 3 each). Two lists of my start
+file's NOT YOURS meet W3 (the Supply Chains tab and the supply program; the engine): the chair's message names the supply chains
+panel itself, so the successor builds there by that word and names each such file; the engine's own files (the worldPulse
+kernels) print through display callers, and a site there that must change is a STOP to the chair.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci` (`git fetch --deepen` if shallow). By name: `organicOneForm` and `organicDevices` 29; `sectionFoldKit`; the walker 9;
+   `organicSamples` RED BY DESIGN at this tip ("Via" is not minted; nothing else); the two ledger guards 32 (about 8.5 min);
+   `signing-red-set.mjs` EQUAL 268. `supplyLineWordSurfaces` passes only with a longer timeout on a 4-core container (STEP 1).
+2. Fetch the record; the chair's entries after 18:51 UTC naming this lane bind first (the chair signs the colon's pins and the
+   guards' PENDING lines on the minting's diff).
+3. W3 as the chair's 18:51 UTC message rules it: (e) the table first, sent; then the arm red at the base, the build in commits of
+   its own, plants; the pins and texts that move named.
+4. ONE MINTING over the colon, "Via" and W3: `UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js`, pushed
+   alone, with the proof by page (the scratch text proof below: every rule (1) label loses its colon and W3's words go back, and
+   the page equals the old as parsed) and the wrap check; against the base `988aa5c6c3` for the colon's counts (1,759 labels on 35
+   pages at the first minting, plus 150 "Via" on the economics pages) and the lines that wrap (ten at the first minting).
+5. THE PICTURES, pushed alone, at 1440 and 390, deviceScaleFactor 2, Chromium (`/opt/pw-browsers/chromium`): the colon's five
+   rows (a city person's opened card `look-people-city #dossier-npc-npc-veiled-0cc567f344fbf2a4`, a house's card
+   `look-institutions-city-a #dossier-institution-hired-blades`, the field list `look-history-city .lk-fields`, the register
+   `look-f1-overview-city .lk-situation`, a ledger entry `look-f2-economics-city .lk-ledger-flow:has(.lk-entry__label)`), old
+   (`988aa5c6c3`) beside new; and W3's (a chain card, a service row, a house tag, the flows' count, the compendium entry). Laid out
+   by the pictures seat's `compose.py` (`lane/dossier-look-ledger-pictures-2026-12-11`, `docs/chair/2026-12-11/eighteenth/
+   look-ledger-pictures/tools/`), its two side labels changed. THE SHA TO THE CHAIR AT ONCE.
+6. Then LOOK LEDGER 8's RESUME PLAN steps 3 to 6 as the chair ruled at 17:19 UTC (K7, "Also earned", their one minting, L's
+   pictures), unchanged.
+7. Scratch used and not on the lane, each described well enough to write again: the label inventory (every element a page's
+   sheets set in capitals, by selector, with its words and what follows); the text proof (`textproof.mjs`: per page, strip the
+   last colon of each rule (1) label in the new page, then compare with the old page node for node); the wrap check
+   (`wrapproof.cjs`: each label-carrying line's height and the page height, old beside new, at 1440 and 390); the element shots
+   (`colonshots.cjs`: open every enclosing fold, screenshot the element, both trees).
 
 # LOOK LEDGER 8 (the eighteenth chair; `git rev-parse HEAD` at seating: f42c3cc7f5e12f12b264d83e82dd7e296a7b67b8; seated 2026-12-12, the first clock read 16:47 UTC; this section written from 17:02 UTC; CLOSED `LOOK LEDGER 8 BUILT 0ff98235fa`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-8.txt` on the record (its first paragraph ends "written
