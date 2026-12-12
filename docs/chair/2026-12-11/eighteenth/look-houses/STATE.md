@@ -127,7 +127,7 @@ diff of the two runs' fault lines is empty). eslint clean on the three files. TH
 
 ## RESUME PLAN (LOOK HOUSES 8; a successor can start here alone)
 1. Fetch this branch by name and stand at its tip; `npm ci`; the signing tool EQUAL (202, 202). Read this section whole.
-2. DONE: the first minting (302bfccfca); H2 on Power (the commit after it).
+2. DONE: the first minting (302bfccfca); H2 on Power (cd85e7372c).
 3. NEXT, UNIT P3, POWER'S PAGES (the second minting), as `START-LOOK-HOUSES-7.txt` words it: fetch the chair's record first;
    if it names a commit of the kit beyond the five (K5, K6), pick each whole in the record's order (with K5, do what the
    record orders of the bill's sheet; K5 named with nothing ordered for the bill is a STOP); if it names none, mint with the
@@ -135,6 +135,18 @@ diff of the two runs' fault lines is empty). eslint clean on the three files. TH
    live tab, the names resolved as the app resolves them; proof: no page outside those named moves a byte.
 4. OWED, NOT BUILT UNLESS THE RECORD ORDERS IT: the one function of the word a supply line's state prints, picked when the
    record names its commit; Institutions' twin then prints a house's mark through it as the live tab does.
+5. FOR P3'S REGISTRY AND PAGES, read first: LOOK HOUSES 5's UNIT 2 (c) in this file (how Services' four pages were added: the
+   houses' block at the end of `src/components/organic/samples/look/registry.jsx`, four ids appended in this lane's block of
+   `tests/design/organicSamples.test.js`, the pages' test in `tests/design/organicHousesTowns.test.jsx`), then mint with
+   `UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js`. The first minting's proof (above) is the
+   pattern of the measure: same tree with sibling order set aside, sizes, and `diff -rq` of `docs/samples` before and after.
+
+## CLOSE (LOOK HOUSES 8)
+`LOOK HOUSES 8 BUILT cd85e7372c`: the first minting (302bfccfca, accepted by the chair at 05:08 UTC); H2 on Power (cd85e7372c);
+this STATE's commit after it. Closed before P3 at the seat's line (its own estimate near 235,000 of 300,000; P3 could not be
+pushed whole inside it): P3, Power's pages, is the resume plan's. The record at e0aa432d2a, read at 06:00 UTC, names no
+commit of K5 or K6 and none of the word's function. Answered by message (05:59 UTC) and not built: the chair's question of
+05:33 UTC on which services on a house's line print as links.
 
 # LOOK HOUSES 7 (the eighteenth chair; `git rev-parse HEAD` at seating: 588e4bc32c4610e821d5789e0c446c986a216b7d, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 02:24 UTC on 2026-12-12; the record at e868c5e4f1)
 
