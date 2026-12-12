@@ -218,6 +218,29 @@ CITY unmoved. NAMED FOR THE CHAIR: fine cloth brought in to 103 hamlets and 97 v
 reads through the goods' table; if the chair reads "Quality cloth" as cloth, it is one row of the table of goods or of
 these rows.
 
+PUSHED `ce151fa977bba7a9da1a0f08ff1be78a4b84a658` (13:53 UTC; hook exit 0; sent at once; turn ended for the count). H
+ACCEPTED by the chair (its session down from about 13:45 to 15:45 UTC) WITH ONE CORRECTION; THE HARNESS COUNTED 482,379.
+
+## UNIT H, THE CHAIR'S CORRECTION (its message of 15:49 UTC) (BUILT, the commit after this line)
+
+THE TOWNSFOLK'S WEAR IN A HAMLET AND A VILLAGE IS PLAIN CLOTH (and clothing in a village), NOT FINE CLOTH: the rows below
+a town are the engine's labels with "Quality" not taken into fine cloth (JUDGED, the chair); fine cloth stays the great
+houses' want. Hamlet wear `[cloth]`; village wear `[cloth, clothing]`. THE GOODS' TABLE IS UNCHANGED ("Quality cloth" on a
+list still resolves to fine cloth; the lists are the engine step's).
+
+| Step | Result |
+|---|---|
+| Red at the base | 2 of 66 (the new arm; H (i)'s rows) |
+| The arm | a hamlet and a village with a weaver take its cloth at home and bring in none; with no weaver and the road open they bring in cloth, never fine cloth; a village's tailor's clothing taken at home |
+| Green | the five supply test files 725 of 725 |
+| Plants | P67 (a hamlet's wear fine cloth again), P68 (a village's) and P1 to P66 each red; sha256 EQUAL (account `272e8ab6...`, its test `0a46b7e8...`) |
+| Gates | ratchet 167; domain strict 1113; eslint exit 0 |
+
+THE RUN AGAIN (`data/H2-run.md`, old `ce151fa977`): brought in by tier (thorp to metropolis): fine cloth -0, 103, 97, 0,
+0, 0; cloth +0, 103, 90, 0, 0, 0 (seven villages make their cloth or clothing). Law 1 5,849 to 5,842 and law 10 16,541 to
+16,534 (fine cloth 271 to 71, cloth 115 to 308); law 8 378 to 457 (wool and flax sold beside cloth brought in: the weavers'
+middle step done abroad, law 8's own class). Medians, states and the city unmoved.
+
 ## THE ENGINE STEP (what it is owed; each in one sentence)
 
 1. A deposit house with no named ground (E-104 point 4 (e)), by the withholding law extended to the deposits; since unit C it is law 1's `noGround` breach by name (122 by the account), the bar zero (E-110 point 5 (b)).
@@ -231,8 +254,9 @@ these rows.
 
 ## RESUME PLAN (SUPPLY 4, AT ITS CLOSE; a successor starts here alone)
 
-BUILT BY SUPPLY 4, each accepted by the chair on its read of the diff (H's read is owed): K's rows `cd71eacbac`; D
-`1b02459930`; K2 `08dfa07c49`; S2 `4928a33231`; C `af0db78ec6`; H (the commit after H's line). The order and every ruling
+BUILT BY SUPPLY 4, each accepted by the chair on its read of the diff (the correction's read is owed): K's rows
+`cd71eacbac`; D `1b02459930`; K2 `08dfa07c49`; S2 `4928a33231`; C `af0db78ec6`; H `ce151fa977`; H's correction (the commit
+after its line). SUPPLY 4 CLOSED at it; SUPPLY 5 takes the lane from here. The order and every ruling
 are on the chair's record (E-107 point 2, E-111, E-112, E-113, E-115 point 3).
 
 NEXT, IN THIS ORDER (the chair, 13:40 UTC):
@@ -261,10 +285,10 @@ THE TOOLS AND PLANTS (under `tools/`, run from the root): `oldnew-run.mjs <old-c
 new, birth by birth over the 720 (the five supply files at the old commit written to os.tmpdir; laws by class with
 `BREACH:noGround`; states; medians; lists moved by tier; arms; K's wants; `noGround` by house and tier), about 3 minutes;
 `a3-run.mjs city|corpus <out.md>` the two standing files under `data/`, about 1 and 3 minutes; `s9-measure.mjs` the
-stand-in count. Plants: `a1-plants.py` P1 to P67 (the account; about 10 minutes), `laws-plants.py` (with C1 to C3),
+stand-in count. Plants: `a1-plants.py` P1 to P68 (the account; about 10 minutes), `laws-plants.py` (with C1 to C3),
 `adapter-plants.py`, `lf-plants.py` LF1 to LF4 and `k-plants.py` K1 to K14 (the tables). Each restores its file and shows
 its sha256 equal. The five supply test files, `tests/domain/supply/{supplyAccount,supplyLaws,supplyTownInputs}.test.js`
-and `tests/joins/{supplyGoods,supplyRecipes}.test.js`: 724 of 724 at H.
+and `tests/joins/{supplyGoods,supplyRecipes}.test.js`: 725 of 725 at the close.
 
 # SUPPLY 3: STATE (the one supply builder of the eighteenth chair; its section, whole, below SUPPLY 4's)
 

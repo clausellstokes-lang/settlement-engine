@@ -70,7 +70,8 @@ PLANTS = [
   ('P64 fuel below a town not gathered (SUPPLY 4, H)', "    if (h.gather && n.met === 'without') { n.met = 'gathered'; n.marks = [...n.marks, 'gathered']; }\n", ""),
   ('P65 fuel bought below a town (SUPPLY 4, H)', "buys: false, gather: true, tiers: BELOW_TOWN", "buys: true, gather: true, tiers: BELOW_TOWN"),
   ('P66 fuel a use from the town up (SUPPLY 4, H)', "'coal']), buys: true, tiers: TOWN_UP })", "'coal']), buys: false, tiers: TOWN_UP })"),
-  ('P67 a hamlet\'s wear not as the engine\'s table reads (SUPPLY 4, H)', "goods: Object.freeze(['fine_cloth']), buys: false, want: true, tiers: only('hamlet')", "goods: Object.freeze(['cloth']), buys: false, want: true, tiers: only('hamlet')"),
+  ('P67 a hamlet\'s wear fine cloth again (SUPPLY 4, H corrected)', "goods: Object.freeze(['cloth']), buys: false, want: true, tiers: only('hamlet')", "goods: Object.freeze(['fine_cloth']), buys: false, want: true, tiers: only('hamlet')"),
+  ('P68 a village\'s wear fine cloth again (SUPPLY 4, H corrected)', "goods: Object.freeze(['cloth', 'clothing']), buys: false, want: true, tiers: only('village')", "goods: Object.freeze(['fine_cloth', 'clothing']), buys: false, want: true, tiers: only('village')"),
 ]
 # P17 (a label added to a predicate of src/domain/foodSurplus.js) touches another file: run by hand, in STATE.
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()

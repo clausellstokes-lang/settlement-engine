@@ -74,8 +74,10 @@ const only = (t) => Object.freeze([t]);
  * in where the road is open and none is made here, a thorp included, done without where it is closed; never a shortage):
  * wear and metal goods at every tier, each tier's goods READ from the engine's own `economy/tradeGoods.js ::
  * UPGRADE_GOODS_BY_TIER` through the goods' table (thorp "Metal tools", "Cloth"; hamlet "Metal goods", "Quality cloth";
- * village "Metal goods", "Specialized tools", "Quality cloth and clothing"); from the town up that table names none, and
- * the rows are the account's own before H (JUDGED). `gather: true`, FUEL BELOW A TOWN: gathered from the land around unless
+ * village "Metal goods", "Specialized tools", "Quality cloth and clothing"), but "Quality" NOT taken into fine cloth below
+ * a town (JUDGED; the chair's correction of 15:49 UTC: a hamlet's and a village's wear is plain cloth, and clothing in a
+ * village; fine cloth stays the great houses' want; the goods' table is unchanged); from the town up that table names
+ * none, and the rows are the account's own before H (JUDGED). `gather: true`, FUEL BELOW A TOWN: gathered from the land around unless
  * made here (`met: 'gathered'`, marked; no good on a list, never short); from the town up burn is a need that buys,
  * firewood first.
  * @type {ReadonlyArray<HouseholdNeed>}
@@ -89,8 +91,8 @@ export const HOUSEHOLD_NEEDS = Object.freeze([
   Object.freeze({ key: 'metalGoods', goods: Object.freeze(['metal_goods', 'tools']), buys: false, want: true, tiers: TOWN_UP }),
   Object.freeze({ key: 'buildingWood', goods: Object.freeze(['timber', 'sawn_timber']), buys: true, tiers: CITY_UP }),
   Object.freeze({ key: 'wear', goods: Object.freeze(['cloth']), buys: false, want: true, tiers: only('thorp') }),
-  Object.freeze({ key: 'wear', goods: Object.freeze(['fine_cloth']), buys: false, want: true, tiers: only('hamlet') }),
-  Object.freeze({ key: 'wear', goods: Object.freeze(['fine_cloth', 'clothing']), buys: false, want: true, tiers: only('village') }),
+  Object.freeze({ key: 'wear', goods: Object.freeze(['cloth']), buys: false, want: true, tiers: only('hamlet') }),
+  Object.freeze({ key: 'wear', goods: Object.freeze(['cloth', 'clothing']), buys: false, want: true, tiers: only('village') }),
   Object.freeze({ key: 'wear', goods: Object.freeze(['clothing', 'cloth']), buys: false, want: true, tiers: TOWN_UP }),
   Object.freeze({ key: 'burn', goods: Object.freeze(['firewood', 'peat', 'charcoal', 'coal']), buys: false, gather: true, tiers: BELOW_TOWN }),
   Object.freeze({ key: 'burn', goods: Object.freeze(['firewood', 'peat', 'charcoal', 'coal']), buys: true, tiers: TOWN_UP }),

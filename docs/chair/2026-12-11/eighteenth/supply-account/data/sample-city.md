@@ -1,7 +1,7 @@
 # THE SAMPLE CITY (look-city) BY THE ACCOUNT
 
-Written 13:49 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit H). Nothing moved from this file as of
-`af0db78ec6`: the city makes its metal goods, its clothing and its fuel.
+Written 15:56 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, the chair's correction of unit H). Nothing moved
+from this file as of `ce151fa977`.
 
 Input: tier city; road open; food short; place route:river, terrain:forest, water:river; grounds ancient_grove sound, foraging_areas sound, grain_fields sound, hunting_grounds sound, stone_quarry sound; houses 73 (stopped 0; unresolved 0).
 

@@ -633,8 +633,8 @@ describe('the arms of law', () => {
   it('UNIT H (i) (E-104 point 4 (h)): WEAR AND METAL GOODS ARE THE TOWNSFOLK\'S WANTS AT EVERY TIER, rows read from the engine\'s UPGRADE_GOODS_BY_TIER', () => {
     const rowsAt = (tier) => HOUSEHOLD_NEEDS.filter((h) => h.tiers.includes(tier) && h.want).map((h) => `${h.key}:${h.goods.join('/')}`);
     expect(rowsAt('thorp')).toEqual(['metalGoods:tools', 'wear:cloth']);
-    expect(rowsAt('hamlet')).toEqual(['metalGoods:metal_goods', 'wear:fine_cloth']);
-    expect(rowsAt('village')).toEqual(['metalGoods:metal_goods/tools', 'wear:fine_cloth/clothing']);
+    expect(rowsAt('hamlet')).toEqual(['metalGoods:metal_goods', 'wear:cloth']);
+    expect(rowsAt('village')).toEqual(['metalGoods:metal_goods/tools', 'wear:cloth/clothing']);
     for (const tier of ['town', 'city', 'metropolis']) expect(rowsAt(tier), tier).toEqual(['metalGoods:metal_goods/tools', 'wear:clothing/cloth']);
     for (const tier of ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']) {
       const keys = HOUSEHOLD_NEEDS.filter((h) => h.tiers.includes(tier)).map((h) => h.key);
@@ -653,9 +653,25 @@ describe('the arms of law', () => {
     expect(home.houses.households.needs.find((n) => n.key === 'metalGoods')).toMatchObject({ met: 'home', taken: [{ good: 'metal_goods', from: { kind: 'house', key: 'blacksmith' } }, { good: 'tools', from: { kind: 'house', key: 'blacksmith' } }] });
     const closed = supplyAccount(town([], {}, { tier: 'hamlet', road: 'closed' }), t);
     for (const key of ['metalGoods', 'wear']) expect(closed.houses.households.needs.find((n) => n.key === key), key).toMatchObject({ want: true, met: 'wantUnmet', taken: [] });
-    expect(closed.causes.filter((c) => ['metal_goods', 'fine_cloth'].includes(c.good))).toEqual([]);
+    expect(closed.causes.filter((c) => ['metal_goods', 'cloth'].includes(c.good))).toEqual([]);
     // a want of the townsfolk never stops a sale: the blacksmith's tools, taken by them, are sold as used as is
     expect(home.goods.tools).toMatchObject({ takers: ['households'], ends: ['sold', 'used'], soldBecause: 'usedAsIs' });
+  });
+  it('UNIT H, THE CHAIR\'S CORRECTION (15:49 UTC): A HAMLET\'S AND A VILLAGE\'S WEAR IS PLAIN CLOTH (and clothing in a village), never fine cloth', () => {
+    const t = tables({ weavers_textile_workers: R([], ['cloth']), tailor: R([], ['clothing']) }, {});
+    const wear = (a) => a.houses.households.needs.find((n) => n.key === 'wear');
+    for (const tier of ['hamlet', 'village']) {
+      const home = supplyAccount(town(['weavers_textile_workers'], {}, { tier }), t);
+      expect(wear(home), tier).toMatchObject({ met: 'home', taken: [{ good: 'cloth', from: { kind: 'house', key: 'weavers_textile_workers' } }] });
+      expect(importOf(home, 'cloth'), tier).toBeNull();
+      expect(importOf(home, 'fine_cloth'), tier).toBeNull();
+      const none = supplyAccount(town([], {}, { tier }), t);
+      expect(importOf(none, 'cloth'), tier).toEqual({ good: 'cloth', takers: ['households'] });
+      expect(importOf(none, 'fine_cloth'), tier).toBeNull();
+    }
+    const tailor = supplyAccount(town(['tailor'], {}, { tier: 'village' }), t);
+    expect(wear(tailor)).toMatchObject({ met: 'home', taken: [{ good: 'clothing', from: { kind: 'house', key: 'tailor' } }] });
+    expect(importOf(tailor, 'cloth')).toBeNull();
   });
   it('UNIT H (ii) (E-104 point 4 (i)): FUEL: below a town gathered from the land unless a house here makes it; from the town up a need that buys, firewood first', () => {
     const t = tables({ charcoal_burner: R([['timber']], ['charcoal']) }, {});
