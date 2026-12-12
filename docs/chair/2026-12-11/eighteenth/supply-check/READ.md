@@ -1,0 +1,95 @@
+0879a6906a461d8e43db4c1c9a5dfa56f34cabcd
+
+# SUPPLY CHECK 1: READ (a reader of the eighteenth chair: the one account of supply read over the whole corpus, by class and with counts)
+
+Branch `lane/supply-check-2026-12-12`, cut at the commit above (the tip of `lane/supply-account-2026-12-12`, read by name at
+10:20 UTC on 2026-12-12, equal to the seating message's). Start file
+`docs/chair/2026-12-11/eighteenth/prompts/START-SUPPLY-CHECK-1.txt` on the chair's record (its first paragraph ends "written
+10:15 UTC on 2026-12-12)"); the record stood at `4f5b26d9bad13244c650ad82cf22018cad9035f2` at seating, E-101 its newest
+entry. This seat changes no source, no test and no table; it writes this folder alone.
+
+Written 10:36 UTC on 2026-12-12.
+
+## THE BASE (first message, sent 10:25 UTC)
+
+- `npm ci` exit 0. The two supply test folders at the tip (the committed tables, as of `400297cc74`), the five files by
+  name through `sh scripts/gate-tail.sh`: 700 of 702; the two red BY NAME are the known arms against importers under src
+  (`tests/joins/supplyGoods.test.js` "no file under src imports the table but src/data/supplyRecipes.js";
+  `tests/joins/supplyRecipes.test.js` "no file under src imports the recipes"). No other red.
+- THE TABLES READ: `src/data/supplyGoods.js` and `src/data/supplyRecipes.js` taken whole from K-tables 1,
+  `d95705a9df6a38209f0befee842b344c7c4a4a05` (`lane/supply-chains-2026-12-12`), IN THE WORKTREE ONLY, NEVER COMMITTED
+  (sha256 goods `8831fe06ca59...`, recipes `af9cb068dc4d...`). Every table pinned here names that sha.
+- THE FIRST CHECK: the account lane's own `tools/a3-run.mjs corpus` on those tables, 122 s, 138 lines, EQUAL line for line
+  to `supply-account/data/corpus.md` with its hand-written head (its lines 3 to 7) struck; sha256 `69c9c4f9...` both.
+
+## THE METHOD (sent 10:29 UTC)
+
+THE ONE RUN: `tools/c1-run.mjs <out.jsonl>` births the census's 720 exactly as `a3-run.mjs corpus` does (`censusPlan('r2')`,
+`configOf`, `birthConfig`, the seed), runs the adapter, the account and the twelve laws, and writes one JSON line per town:
+the input, the whole account, the breaches, and the slice of the stored record the rows measure against (the trade lists
+as stored, the trade needs, the lines, the houses by name and id, terrain, route, native grounds, the food record's band).
+116 s; 30.8 MB, kept in scratch OUTSIDE the repository. Its totals equal `corpus.md`'s (houses short 541, strained 331,
+stopped 139, sound 26,101 with the households; roads open 666, closed 54). Every count below comes from a tool of this
+folder reading that file (`tools/c-lib.mjs` the one reader) and is pinned under `data/`.
+
+RULES OF CHOICE, fixed before looking:
+
+| Row | Rule |
+|---|---|
+| R1 | A house is a catalogue id with a recipe; every id short or strained in more than a quarter of the towns where it stands is read |
+| R7 | Per good: n = towns whose stored list holds it (resolved letter for letter, compounds written out, trailing marks struck); m = towns where the account brings it in, or sells it; the fifty largest m minus n and the fifty largest n minus m, on each list; ties by key |
+| R8 | Per tier, in the plan's own order: town 1 the first with the road open; town 2 the first with the road closed where the tier has one, else the first under a crisis with the road open |
+| R9 | The engine's own matcher (a fragment of the name, as the engine reads it) over the catalogue's names; a category's goods are what its labels resolve to, classes struck; each consumer's recipe read for a need, a use or neither; each supplier's recipe for a good of the category |
+| R11 | A as built; B the chain starts at home (a house's good sold only where some maker is rooted: sound, every need met at home, down to the grounds, to a greatest fixed point); C the townsfolk's own (in a thorp, hamlet or village nothing the households take is sold); Crows (C with the households' named rows only); B+C; and this seat's own: C+F, C+R, C+R+O |
+| No end | made here, taken by no one here, road open, not sold under the rule |
+
+## R1 EVERY HOUSE, BY ITS STATE: A CLASS (two), sent 10:34 UTC
+
+`data/r1-houses.md` (`tools/c2-r1.mjs`): 278 houses with a recipe stand; 10 short or strained in more than a quarter of the
+towns where each stands. `data/r4c-deposits.md` (`tools/c4-deposits.mjs`): the deposits beside today's record.
+
+| Class | The rule | Count | Three towns | The measure | Proposal |
+|---|---|---|---|---|---|
+| R1-1 MAGIC STRAINED NEARLY EVERYWHERE | the recipe's NEED `[ley_line]` on academy_of_magic, mages_district, wizard_s_tower, mages_guild, teleportation_circle, planar_embassy, under K1 | 329 of 346 such houses strained, in 202 towns; 66 of 720 towns name a magical node | r2r-city-0, r2r-city-1, r2r-metropolis-0 | E-80 point 4 (g): a recipe names the supplies whose LOSS would stop or hurt the house within a season; a house founded where no ley line runs lost none; a state 95 in 100 of a house's towns share says nothing of a town | `ley_line` a USE (sound without; marked where had) |
+| R1-2 A DEPOSIT HOUSE WITH NO DEPOSIT | `deposit: true` (K2) on stone_quarry, mine, mine_open_cast, salt_works, the record naming none of the house's grounds | 122 houses short (noGround) in 107 towns: the quarry 54, the salt works 48, the mine 13, the open-cast mine 7 | r2r-hamlet-23, r2r-village-13, r2r-hamlet-2 | sense: the town says its quarry is idle for want of a quarry; today's record gives the 54 quarries, 13 mines and 7 open-cast mines no line at all and imports their stone in 28; it runs 26 of the 48 salt works by a line, 25 as entrepot | the chair's: the house proves its deposit (K2's unnamed land, for its own use, never sold), or the draw withholds a deposit house where no ground of it is named (the draw's own law, as `landWithholding.js`); the seat leans to the draw |
+
+HOLDS: a deposit house on a SPENT named ground, 50 towns (the quarry 31, the mine 23, the salt works 2): today's record says
+impaired and imports the good. Below the threshold, kept for R4 (b): `common_grazing_land` short in 47 towns for "no ground"
+where a ground that stands in for its own is named (K2's stand-in clause beside a `wins` need that takes no stand-in).
+
+## R11 WHAT IS SOLD: A CLASS, sent 10:35 UTC
+
+`data/r11-sold.md` (`tools/c3-r11.mjs`). A sells, in 657 of the 666 towns with an open road, a good its townsfolk live on.
+
+| Rule (median goods sold) | thorp | hamlet | village | town | city | metropolis | goods with no end | towns selling nothing, road open |
+|---|---|---|---|---|---|---|---|---|
+| The record | 3 | 4 | 5 | 10 | 16 | 18 | | |
+| A as built | 6 | 7 | 11 | 17 | 33 | 38 | 0 | 0 |
+| B | 6 | 7 | 9 | 8 | 12 | 15 | 371 | 0 |
+| C | 4 | 4 | 5 | 17 | 33 | 38 | 0 | 3 |
+| Crows | 4 | 5 | 8 | 17 | 33 | 38 | 0 | 0 |
+| B+C | 4 | 4 | 5 | 8 | 12 | 15 | 371 | 4 |
+| C+R+O | 4 | 4 | 5 | 13 | 27 | 32 | 0 | 4 |
+
+A's thirty most sold begin honey 425, metal goods 316, tools 316, clothing 307, furniture 300, medicines 288, nails 282, meat
+261; 400 towns short of food (grain brought in for the households) sell meat (253), flour (145) or fish (110). B LEAVES 371
+GOODS WITH NO END (pig iron 195, tallow 43, finished cloth 34, leather 29, rope 25, reagents 19, raw hides 17, sawn timber
+9), cuts the larger tiers below the record and leaves the thorp and the hamlet as A. TRUEST, C+R+O: C; in a town or larger
+the townsfolk's named rows (eat, drink, wear, burn) used at home; the crop of a town over still sold (47 sales C strikes).
+WHAT IT GETS WRONG: a small town's craft speciality goes with its everyday goods; the larger tiers still sell every craft good
+they make (medicines 270 towns, furniture 258, pottery 248), 1.3 to 1.8 times the record (whose list is cut at twelve):
+choosing among them needs a house's scale, which the record does not hold (K4's); goods no recipe takes stay sold wherever
+made (pig iron 232; ritual components, sacred wood 297), R2's. PROPOSAL: C+R+O the account's rule of sale.
+
+## ROWS NOT YET READ, IN THE START FILE'S ORDER
+
+R2, R4, R9, R5, R3, R6, R7, R8, R10; then the close. K-tables 2 (the houses of prayer's wants) is awaited from the chair: the
+two tables taken again into the worktree, the one run made again, and what moved said.
+
+## RESUME PLAN (a successor starts here alone)
+
+READ this file, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), and the record's entries
+newer than E-101 that name this seat or supply. `npm ci`. Take the two tables whole from K-tables 1 (or the newer sha the
+chair names) into the worktree only (`git show <sha>:src/data/supplyGoods.js > src/data/supplyGoods.js`, the same for the
+recipes; never commit them). Run `node docs/chair/2026-12-11/eighteenth/supply-check/tools/c1-run.mjs <scratch>/corpus.jsonl`
+(about 2 minutes), then each measure `node .../tools/<tool>.mjs <scratch>/corpus.jsonl .../data/<table>.md`. Rows owed as above.
