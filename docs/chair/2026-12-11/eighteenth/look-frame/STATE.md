@@ -143,6 +143,46 @@ files and 10 tests, the same set by test name, no line naming the part or the ne
 them (19 files, 344 tests, 10 red, all the base's); THE SIGNING TOOL EQUAL, 202 and 202 (07:07 UTC); eslint on the part clean.
 NO WORD IS NEW BUT THE THREE SPOKEN NAMES, which are the chair's (E-54 point 2 (d)), as the sample speaks them.
 
+## UNIT G, THE RIBBON ENTERS THE AI-MEDIA REGISTER (CONFIRMED, 07:19 to 07:32 UTC; the chair's messages after R2, 07:18 to 07:27 UTC)
+WHY: the owner's picture is AI-made and carries its maker's signed credentials (the chair read the owner's file). The repository's
+floor (`tests/build/aiMediaProvenance.test.js`, `scripts/ai-media-provenance.json`) holds that such art never enters the tree with its
+origin unrecorded; R2 had stood the two files outside the floor's roots, which kept it green and defeated it: struck by the chair.
+THE PRECEDENT: the arrow header's painting, also the owner's, AI-made (its four rows).
+WHAT G BUILDS:
+- (a) THE TWO FILES MOVE to `public/brand/ribbon/` (from `public/look/`), under the floor's root `public/brand`, as the precedent's;
+  no root changed. The part names `/brand/ribbon/ribbon-body.png` and `/brand/ribbon/ribbon-shadow.png`.
+- (b) A ROW EACH, written `absent` first, then THE COMMITTED INJECTOR (`node scripts/inject-ai-provenance.mjs`) wrote the credit
+  into exactly those two (+1998 and +2166 bytes; a PNG text chunk before the image data, no image byte rewritten), then both rows
+  flipped to `present`; `--check` after: nothing owing. The rows give the master (the owner's file, its size and sha1, supplied on
+  2026-12-11), the manifest's time and signer, the origin in the register's own form, `require` and `forbid` as the precedent's
+  (never a claim of a C2PA manifest), `restored` 2026-12-12. `mapped_by`: the body is the picture's own pixels resampled on a
+  see-through ground, no pixel synthesised; THE SHADOW IS ONE COLOUR OF THE CHAIR'S CHOOSING whose see-through part is measured from
+  the picture's shade, so its row does NOT say "no pixel synthesised". Both name the record's cut-out tool.
+- (d) THE OTHER PLACES THE RIBBON'S BYTES OR PIXELS STAND, NAMED in the register's note of derived marks (a key of their own and a
+  note): the look samples' own two copies (the record's bytes, no credit), the ten minted sample pages that carry them as data
+  addresses, and four pictures under `look-frame/pictures/m/`. The pictures under `pictures/r3/` show the chair's earlier drawn
+  ribbon, withdrawn (E-65), and carry none of these pixels.
+- (e) THE R2 ARM "THE RIBBON IS THE RECORD'S" BECOMES: THE DECODED PIXELS OF THE TWO SHIPPED FILES EQUAL THE RECORD'S TWO LAYERS (the
+  samples' copies, held to E-65's sha256), AND THE SHIPPED BYTES ARE THE COMMITTED INJECTOR'S OUTPUT OVER THE RECORD'S BYTES, run
+  again in the arm. WHY IT HOLDS MORE THAN THE OLD (byte equality to the record): the old could not hold a credited file at all; the
+  new holds the pixels (a picture swapped reds it), the row (present), and the credit's every byte as the committed tool writes it
+  from the register (a hand-edited or stale credit reds it). PLANTS: PG1 the band's file replaced by the shade's (red: the record's
+  pixels); PG2 one date of the credit hand-edited (red: the injector's output); the file restored, sha256 equal.
+- (f) THE FIGURES, FOR THE CHAIR'S SIGNING (it signs on this commit's diff): `PRESENT_COUNT` in the floor 68 to 70 and its header
+  line (the two ribbon rows named); the register's `_counts` present / total 68 / 91 to 70 / 93; and the brand-derivatives record
+  (`tests/fixtures/brand-derivatives.mint.json`), whose input digest of the register moves d9dfbd030fac... to the register's sha256
+  at this commit. THE RECORD'S GOVERNED RE-MINT (`node scripts/derive-brand-marks.mjs --record`) REFUSES ON THIS HOST, and on a clean
+  copy of the tip alike ("not what the script produces on this host": the record was minted on darwin, and the image library is
+  built per platform): a STOP sent at 07:25 UTC; RULED (07:27 UTC): no hand edit, ever; the house's macOS door
+  (`.github/workflows/brand-mint.yml`) re-mints it at a push of this commit as `lane/brand-mint-2026-12-12`, by the chair; this seat
+  reads the run and commits the record alone.
+RED BY NAME AT THIS COMMIT UNTIL THAT RECORD IS COMMITTED: `brandDerivatives` ARM B ("every input the derivation reads is the input
+the record was minted over") and its two counting plants ("a re-cut painting reds ARM B on every platform", "an edited script closure
+reds ARM B"). Nothing else.
+GATES (CONFIRMED, by name, through `gate-tail.sh`): `dossierRailLive` 28 of 28, `aiMediaProvenance` green (70 present),
+`arrowHeaderAssets` green, `brandDerivatives` the three named red (129 tests in the run); the eighteen walkers the base's set; eslint
+clean.
+
 ## FOR THE OWNER (old beside new, in a person's words)
 | Where | Old | New |
 |---|---|---|
@@ -153,13 +193,13 @@ NO WORD IS NEW BUT THE THREE SPOKEN NAMES, which are the chair's (E-54 point 2 (
 | Edit mode | the paid verbs in the bar | the rail stands, with the list and those two verbs alone, in those words and costs |
 | Your rail, shut (built, not yet on any page) | sample pages drawn by hand with your ribbon | "Hide" shuts it to your ribbon alone, at the sheet's left edge, and the dossier takes the room; a press of the ribbon opens it; the device remembers a shut rail by one word under one key (`sf:dossier:rail`); a first visit finds it open |
 | A visitor's rail | (none) | the list alone, shut the same way, remembered by nothing (the chair rules whether a visitor's page may remember it) |
-| Your picture of the ribbon | in the record and in the sample pages | the same two files, byte for byte, served from the site's own address; if your picture was made with an AI tool, the site's register of such pictures may want a line for it: yours to say |
+| Your picture of the ribbon | in the record and in the sample pages | the same picture, pixel for pixel, served from the site's own address, its two files carrying the site's written credit that it is AI-made, entered in the register of such pictures like your arrow header's painting |
 
 ## FOR THE OWNER'S SIGNING
 Nothing: no figure, record, budget or pin moved; nothing stored; no register row.
 
 ## FOR THE JOINER
-The ribbon's two files `public/look/ribbon-body.png` and `public/look/ribbon-shadow.png` are new (unit R2). The part `src/components/organic/DossierRail.jsx` and its sheet `dossierRail.css` are new and mounted by nothing; the list's
+The ribbon's two files `public/brand/ribbon/ribbon-body.png` and `public/brand/ribbon/ribbon-shadow.png` are new (unit R2, moved and credited at unit G, two register rows; the brand-derivatives record re-minted by the macOS door). The part `src/components/organic/DossierRail.jsx` and its sheet `dossierRail.css` are new and mounted by nothing; the list's
 component and sheet (`SectionList.jsx`, `sectionList.css`) change as unit R1 says (the `rail` and `more` slots; the desk list's
 pin, height and scroll moved to the rail's sheet; the mark's foot read from what pins the list). `tests/ui/dossierRailLive.test.jsx`
 and `tests/ui/sectionListLive.test.jsx` are green at this tip. THE ONE LIVE FILE THIS BRANCH EDITS is still
@@ -168,13 +208,19 @@ narration when the frame's switch comes (E-81 point 4 (ii)). The edit mode's ver
 `onRegenerateAi`; the live edit mode acts by the dossier's own `runNarrativeLayer` (its own confirm for a full regeneration): the
 mount decides which it hands. Everything LOOK FRAME 6's "FOR THE JOINER" names stands.
 
-## CLOSE AND RESUME PLAN (written 07:09 UTC 2026-12-12)
-BUILT AND PUSHED: STEP 1; UNIT R1 whole (fb64925214: the part, two corrected readings of the guard, seven plants); UNIT R2's arms,
-red (89df063583); UNIT R2 whole, green, with seven plants (this section's commit). The visitor's write ruled at 06:43 UTC (no key
-on a visitor's page) and built so. A successor starts here:
-1. `npm ci`; read this section whole; run by name the ten look files with `dossierRailLive` (147 of 147), `sectionListLive` whole
-   (26 of 26), the eighteen walkers (the base's 5 files and 10 tests) and the signing tool (202 / 202).
-2. THE CHAIR'S DIFF READING OF R1 IS OWED (its note after E-94); a ruling from it binds before M3.
+## CLOSE AND RESUME PLAN (written 07:09 UTC 2026-12-12; brought up to unit G at 07:31 UTC)
+BUILT AND PUSHED: STEP 1; UNIT R1 whole (fb64925214); UNIT R2's arms (89df063583); UNIT R2 whole (e2e1fb69e7); the visitor's reload
+arm (03b8cb01a8); UNIT G (this section's commit), its record OWED. A successor starts here:
+1. `npm ci`; read this section whole; run by name the ten look files with `dossierRailLive`, `sectionListLive` whole (26 of 26), the
+   eighteen walkers (the base's 5 files and 10 tests), the signing tool (202 / 202), and `aiMediaProvenance`, `brandDerivatives`,
+   `arrowHeaderAssets` (brandDerivatives' ARM B and two counting plants red until the record lands).
+2. THE RECORD (the chair's message of 07:27 UTC): the chair pushes G's sha as `lane/brand-mint-2026-12-12`; read the run by REST
+   (`gh api "repos/clausellstokes-lang/settlement-engine/actions/runs?branch=lane/brand-mint-2026-12-12"`, its jobs, the job's log);
+   check SIGNATURE MATCH, the door's step exit 0, "Only the record may differ" showing the record alone, the record's sha256; take
+   the record from between the markers byte for byte, its sha256 equal to the log's; its diff ONLY the register's input digest (to
+   the register's sha256 at G), `mintedOn` and the ten outputs unchanged, else STOP; commit it ALONE; both register tests green;
+   one message to the chair (G's sha, the record's sha, the run's number, the figures). Model:
+   `docs/chair/2026-11-10/BRAND-MINT-2026-11-10.md` on the chair's record, read whole.
 3. UNIT M3, ONE MINTING, as the start file words it: the sample pages that show the rail mount the part (the owner's page open and
    shut, a visitor's page open and shut, the phone's row, a tab with fewer than four heads, edit mode, a run in flight), as the
    owner's-bar pages mount the bar's part since LOOK FRAME 5's unit M2 (read LOOK FRAME 5's section "UNIT M2" in this file for the

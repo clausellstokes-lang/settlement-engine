@@ -33,8 +33,9 @@ import './dossierRail.css';
  * rungs call.
  *
  * THE RAIL SHUT (unit R2; E-54 point 2, E-57 point 3, E-65, E-81 point 4 (iii) and (vi)): "Hide" in the head line shuts it to ONE
- * RIBBON AND NO WORD where the rail would begin, the owner's own picture in its two layers, two files under public/look/ byte for
- * byte the record's, named by address from the page's own origin; a press of the ribbon opens it; shut, the dossier takes the
+ * RIBBON AND NO WORD where the rail would begin, the owner's own picture (AI-made, entered in the register
+ * of such pictures, scripts/ai-media-provenance.json) in its two layers, two files under public/brand/ribbon/ whose pixels are the
+ * record's and whose bytes carry the register's credit, named by address from the page's own origin; a press of the ribbon opens it; shut, the dossier takes the
  * rail's room. Its name is spoken and never drawn: "Show sections and actions", "Show actions" with no list, "Show sections" with
  * no action. THE DEVICE'S MEMORY: one key, `sf:dossier:rail`, the word `shut` or absent; absent, any other value and an unreadable
  * store all read open (THE DEFAULT IS OPEN); one guarded read when the rail first stands and one guarded write a press. A
@@ -52,8 +53,8 @@ const SHOW_SECTIONS = 'Show sections';
 /** THE DEVICE'S MEMORY: one key, the one word. */
 const KEY = 'sf:dossier:rail';
 const SHUT = 'shut';
-const RIBBON_BODY = '/look/ribbon-body.png';
-const RIBBON_SHADOW = '/look/ribbon-shadow.png';
+const RIBBON_BODY = '/brand/ribbon/ribbon-body.png';
+const RIBBON_SHADOW = '/brand/ribbon/ribbon-shadow.png';
 /** The rail stands as a rail (a desk), by its own container: the sheet hides it below 60rem. */
 const standsAsRail = (el) => !!el && el.isConnected && getComputedStyle(el).display !== 'none';
 

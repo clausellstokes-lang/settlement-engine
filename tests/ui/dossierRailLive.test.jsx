@@ -293,7 +293,7 @@ describe('THE RAIL, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
  * UNIT R2, THE RAIL SHUT (LOOK FRAME 7; the measure's second sitting, its first half; E-54 point 2, E-57 point 3 (e) and (f),
  * E-65 points 4 and 6, E-81 point 4 (iii) and (vi)). The shut form is the sample rail's: ONE RIBBON AND NO WORD where the rail
  * would begin, a press of it opens the rail, "Hide" in the head line shuts it, shut the dossier takes the rail's room; its three
- * spoken names; the ribbon two files under public/, byte for byte the record's; THE DEVICE'S MEMORY one key `sf:dossier:rail`,
+ * spoken names; the ribbon two files under public/brand/ribbon/, the record's pixels with the register's credit; THE DEVICE'S MEMORY one key `sf:dossier:rail`,
  * the word `shut` or absent, absent and unreadable reading open, one guarded read at mount and one guarded write a press, THE
  * DEFAULT OPEN. A VISITOR'S PAGE shuts the same way and reads and writes no key (the chair's ruling of 06:43 UTC on the seat's measure: a visitor's
  * page of today keeps no memory of its own, so the rail opens open at every visit and shuts for that visit only). ON THE PHONE the rail is the
@@ -301,8 +301,11 @@ describe('THE RAIL, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
  * query hides the rail), never the window. RED FIRST: pushed alone before the shut form is built.
  */
 const KEY = 'sf:dossier:rail';
-const RIBBON = { 'public/look/ribbon-body.png': 'bb5238c4b0c0afc517b3d5a5b95d985b0dcc4c7e8e0e6a9dc247872e959b48d7',
-  'public/look/ribbon-shadow.png': '119a24dbbfb4339c3a6e3a98b7f0edde45777d7854d512a1b71ac2fb80ccd063' }; // E-65 point 4
+/** THE RIBBON (unit G, the chair's message after R2): the owner's picture, AI-made, enters the register of such pictures. The record's
+ * two layers (E-65 point 4, their sha256) stand byte for byte in the look samples' own copies; the shipped files under
+ * public/brand/ribbon/ are those bytes with the register's credit written by the committed injector. */
+const RIBBON = { 'public/brand/ribbon/ribbon-body.png': ['src/components/organic/samples/look/ribbon-body.png', 'bb5238c4b0c0afc517b3d5a5b95d985b0dcc4c7e8e0e6a9dc247872e959b48d7'],
+  'public/brand/ribbon/ribbon-shadow.png': ['src/components/organic/samples/look/ribbon-shadow.png', '119a24dbbfb4339c3a6e3a98b7f0edde45777d7854d512a1b71ac2fb80ccd063'] };
 /** The device's store as the part meets it: every call recorded, and a read or a write that throws where asked. */
 function device({ stored = null, readThrows = false, writeThrows = false } = {}) {
   const calls = [];
@@ -335,7 +338,7 @@ describe('THE RAIL SHUT (unit R2): the ribbon, the device\'s memory, a visitor\'
       const ribbon = headOf(container).querySelector('.lk-dr__ribbon');
       expect(ribbon.getAttribute('aria-hidden'), 'the picture is not spoken').toBe('true');
       expect([...ribbon.querySelectorAll('img')].map((i) => [i.getAttribute('src'), i.getAttribute('alt')])).toEqual([
-        ['/look/ribbon-shadow.png', ''], ['/look/ribbon-shadow.png', ''], ['/look/ribbon-body.png', '']]);
+        ['/brand/ribbon/ribbon-shadow.png', ''], ['/brand/ribbon/ribbon-shadow.png', ''], ['/brand/ribbon/ribbon-body.png', '']]);
       expect(headOf(container).querySelector('.lk-dr__spoken').textContent, 'its spoken name').toBe(spoken);
       await press(container);
       expect(isShut(container), `${spoken}: opened by the ribbon`).toBe(false);
@@ -361,12 +364,22 @@ describe('THE RAIL SHUT (unit R2): the ribbon, the device\'s memory, a visitor\'
     expect(rules.match(/translateY/g), 'the only motion stands under no-preference').toHaveLength(1);
   });
 
-  test('THE RIBBON IS TWO FILES UNDER public/, BYTE FOR BYTE THE RECORD\'S (E-65 point 4); the part names them by address and no other picture', () => {
-    for (const [p, sha] of Object.entries(RIBBON)) {
-      let bytes = null; try { bytes = readFileSync(resolve(ROOT, p)); } catch { /* absent */ }
-      expect(bytes && createHash('sha256').update(bytes).digest('hex'), p).toBe(sha);
+  test('THE RIBBON IS TWO FILES UNDER public/brand/ribbon/: THEIR DECODED PIXELS ARE THE RECORD\'S TWO LAYERS, AND THEIR BYTES ARE THE COMMITTED INJECTOR\'S OUTPUT OVER THE RECORD\'S BYTES, run again here; the part names them by address and no other picture', async () => {
+    const sharp = (await import('sharp')).default;
+    const { injectFile } = await import('../../scripts/inject-ai-provenance.mjs');
+    const register = JSON.parse(readFileSync(resolve(ROOT, 'scripts/ai-media-provenance.json'), 'utf-8'));
+    const decoded = async (buf) => { const { data, info } = await sharp(buf).raw().toBuffer({ resolveWithObject: true }); return `${info.width}x${info.height}x${info.channels}:${createHash('sha256').update(data).digest('hex')}`; };
+    for (const [shipped, [recordCopy, sha]] of Object.entries(RIBBON)) {
+      const record = readFileSync(resolve(ROOT, recordCopy));
+      expect(createHash('sha256').update(record).digest('hex'), `${recordCopy}: the record's bytes (E-65 point 4)`).toBe(sha);
+      let bytes = null; try { bytes = readFileSync(resolve(ROOT, shipped)); } catch { /* absent */ }
+      expect(bytes, shipped).not.toBeNull();
+      expect(await decoded(bytes), `${shipped}: the record's pixels`).toBe(await decoded(record));
+      const row = register.assets[shipped];
+      expect(row && row.markers, `${shipped}: a register row, present`).toBe('present');
+      expect(injectFile(shipped, { ...row, markers: 'absent' }, record).equals(bytes), `${shipped}: the injector's output over the record's bytes`).toBe(true);
     }
-    expect([...code.matchAll(/['"`]([^'"`]*\.(?:png|jpe?g|gif|webp|svg|avif))['"`]/g)].map((m) => m[1]).sort()).toEqual(['/look/ribbon-body.png', '/look/ribbon-shadow.png']);
+    expect([...code.matchAll(/['"`]([^'"`]*\.(?:png|jpe?g|gif|webp|svg|avif))['"`]/g)].map((m) => m[1]).sort()).toEqual(['/brand/ribbon/ribbon-body.png', '/brand/ribbon/ribbon-shadow.png']);
     expect(code).not.toMatch(/\?inline|data:image/);
   });
 

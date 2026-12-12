@@ -22,10 +22,10 @@
   },
   "_indemnity_standing_risk": "NOBODY INDEMNIFIES THE ESTATE. Higgsfield offers IP indemnification on the Enterprise plan only and the account was a paid consumer subscription; BytePlus's indemnity runs one way, toward BytePlus, and its section 7.5(c) voids protection where output was 'modified, transformed, or combined with products or services not provided by BytePlus' - which describes every file listed here. Not curable by any change in this repository; recorded so it is not re-found as a bug.",
   "_counts": {
-    "present": 68,
+    "present": 70,
     "absent": 0,
     "n/a": 23,
-    "total": 91
+    "total": 93
   },
   "_derived_marks": {
     "what": "The brand derivatives the estate ships at the root of public/ are COMPOSITIONS: an estate-authored parchment ground, ink band, gold rule and Lora type, with a painted crop of the arrow header laid into them. The painted crops themselves are rows in `assets` above and carry the credit; these compositions embed those crops and are named here so no shipped pixel of the master's art is unrecorded, even where the walker's roots (directories of shipped art) do not reach.",
@@ -41,7 +41,26 @@
       "public/og-default.png",
       "public/og-craft.png"
     ],
-    "why no packet": "An ICO has no metadata slot at all, and a 1.7 KB XMP packet on a 16 px tab icon is several times the icon. The origin is recorded here and in the two rows these descend from; the estate asserts nothing about these files that those rows do not already carry."
+    "why no packet": "An ICO has no metadata slot at all, and a 1.7 KB XMP packet on a 16 px tab icon is several times the icon. The origin is recorded here and in the two rows these descend from; the estate asserts nothing about these files that those rows do not already carry.",
+    "from public/brand/ribbon/ribbon-body.png and ribbon-shadow.png": [
+      "src/components/organic/samples/look/ribbon-body.png",
+      "src/components/organic/samples/look/ribbon-shadow.png",
+      "docs/samples/organic-craft/look-frame-bar-gallery-city.html",
+      "docs/samples/organic-craft/look-frame-bar-gallery-titled-city.html",
+      "docs/samples/organic-craft/look-frame-bar-players-city.html",
+      "docs/samples/organic-craft/look-frame-bar-players-shut-city.html",
+      "docs/samples/organic-craft/look-frame-rail-draft-city.html",
+      "docs/samples/organic-craft/look-frame-rail-narrated-city.html",
+      "docs/samples/organic-craft/look-frame-rail-ribbon-city.html",
+      "docs/samples/organic-craft/look-frame-rail-ribbon-thorp.html",
+      "docs/samples/organic-craft/look-frame-rail-under-city.html",
+      "docs/samples/organic-craft/look-frame-rail-under-thorp.html",
+      "docs/chair/2026-12-11/eighteenth/look-frame/pictures/m/m-3a-shut-1440-at-rest.png",
+      "docs/chair/2026-12-11/eighteenth/look-frame/pictures/m/m-3b-shut-1440-pinned.png",
+      "docs/chair/2026-12-11/eighteenth/look-frame/pictures/m/m-3c-shut-1024-pinned.png",
+      "docs/chair/2026-12-11/eighteenth/look-frame/pictures/m/m-4-ribbon-x12-rest-lift-and-the-record-files.png"
+    ],
+    "ribbon_note": "The shut rail's ribbon, the owner's picture, AI-made (the two rows public/brand/ribbon/ribbon-body.png and ribbon-shadow.png above carry the credit). Its bytes and pixels also stand, WITHOUT a credit, in the places listed under the key above: the look samples' own two copies (the record's two layers byte for byte, as cut, before the credit; imported by the sample module as data addresses); the ten minted sample pages that carry those data addresses; and four pictures taken for the owner (three of the sample's shut page, one of the ribbon enlarged beside the record's files). None of them is shipped by the site; they are named so that no copy of the picture's pixels in the tree is unrecorded. The look frame's pictures under pictures/r3/ show the chair's earlier drawn ribbon, withdrawn on 2026-12-12 (E-65), and carry none of these pixels."
   },
   "assets": {
     "public/backgrounds/about.jpg": {
@@ -1543,6 +1562,52 @@
       ],
       "derived_from": "public/backgrounds/evolution-2-hamlet.jpg",
       "derived_by": "COMPENDIUM-HUB 2026-11-10: a crop for the compendium landing tile, 800 x 320 webp q60, sharp .keepMetadata()"
+    },
+    "public/brand/ribbon/ribbon-body.png": {
+      "origin": "openai:gpt-image@2026-12-11",
+      "markers": "present",
+      "master": "the owner's file (PNG, 1840 by 854, 2,242,642 bytes, sha1 818b0d93aa718ba96ad6e6d1134463fc3f075976), supplied in chat on 2026-12-11",
+      "model": "gpt-image (the softwareAgent the master's C2PA manifest names)",
+      "agent": "OpenAI",
+      "generated": "2026-12-11",
+      "credit": null,
+      "mapped_by": "the owner supplied the master on 2026-12-11 for the shut rail's ribbon; this layer is cut from it by docs/chair/2026-12-11/eighteenth/ribbon/ribbon-cutout.py (on the chair's record branch, lane/chair-2026-11-08), which run on the master gives this file byte for byte: the picture's ribbon alone (its paper dropped), its own pixels resampled with lanczos to 216x96 on a see-through ground, no pixel synthesised; then the credit written by scripts/inject-ai-provenance.mjs",
+      "manifest_when": "2026-12-11T23:36:59Z in the master's C2PA manifest (c2pa.created; digitalSourceType trainedAlgorithmicMedia), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "openai:gpt-image@2026-12-11",
+        "sfp:restoredOn=\"2026-12-12\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-12"
+    },
+    "public/brand/ribbon/ribbon-shadow.png": {
+      "origin": "openai:gpt-image@2026-12-11",
+      "markers": "present",
+      "master": "the owner's file (PNG, 1840 by 854, 2,242,642 bytes, sha1 818b0d93aa718ba96ad6e6d1134463fc3f075976), supplied in chat on 2026-12-11",
+      "model": "gpt-image (the softwareAgent the master's C2PA manifest names)",
+      "agent": "OpenAI",
+      "generated": "2026-12-11",
+      "credit": null,
+      "mapped_by": "the owner supplied the master on 2026-12-11 for the shut rail's ribbon; this layer is made from it by docs/chair/2026-12-11/eighteenth/ribbon/ribbon-cutout.py (on the chair's record branch, lane/chair-2026-11-08), which run on the master gives this file byte for byte: the shadow the ribbon throws in the picture, as ONE warm dark colour of the chair's choosing (not a colour of the picture) whose see-through part is measured from the picture's shade and carried in under the ribbon from its rim, 216x96; its colour is chosen, so this layer does NOT say no pixel synthesised; then the credit written by scripts/inject-ai-provenance.mjs",
+      "manifest_when": "2026-12-11T23:36:59Z in the master's C2PA manifest (c2pa.created; digitalSourceType trainedAlgorithmicMedia), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "openai:gpt-image@2026-12-11",
+        "sfp:restoredOn=\"2026-12-12\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-12"
     }
   },
   "_originals": {
