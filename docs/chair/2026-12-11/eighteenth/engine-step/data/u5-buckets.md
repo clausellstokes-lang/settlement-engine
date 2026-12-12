@@ -142,7 +142,7 @@ Old tree `07f4e264dc`; new tree `b2f133ba98`.
 | defence | Defence | service | military | military_services (military) | service | citadel, city_walls_and_gates, garrison, hired_blades, multiple_adventurers_guilds, professional_city_watch, adventurers_charter_hall, barracks, citizen_militia, free_company_hall, gates_if_walled, household_levy, massive_walls_and_fortifications, mercenary_quarter, multiple_garrisons, palisade, palisade_or_earthworks, town_walls, town_watch, veteran_s_lodge, village_watch, warden_s_lodge |
 | fine_arms | Fine arms | finished | military | arms (military) |  | dungeon_delving_supply_district, specialized_metalworkers |
 | leather_armour | Leather armour | finished | military | leather (finished_good) | finished_good | none (carried or named only) |
-| enslaved_people | Enslaved people | finished (far road) | people | none |  | none (carried or named only) |
+| enslaved_people | (named by its id alone, the chair at 23:23 UTC) | finished (far road) | people | none |  | none (carried or named only) |
 | alum | Alum | raw | raw_material | none |  | ground hot_springs_mineral |
 | arrow_shafts | Arrow shafts | worked | raw_material | none | military | none (carried or named only) |
 | ash_wood | Ash wood | raw | raw_material | timber (raw_material) |  | ground managed_forest |
