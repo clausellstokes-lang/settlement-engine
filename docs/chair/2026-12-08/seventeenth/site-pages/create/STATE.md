@@ -3393,3 +3393,13 @@ FOR THE JOINER: no shared file touched (`Button.jsx`, `Disclosure.jsx`, `Availab
 `deepCraftKillList`'s `tintedCallouts` lowered to 158.
 RESUME PLAN, CURRENT: row 3 built; its picture next, pushed alone (`tools/shootFoot.mjs`, new); then row 4, the desk base
 retired.
+
+### ROW 3'S PICTURE: PUSHED ALONE (this commit)
+`pictures-v-foot/`: the foot of Designer mode at 1440 by 900 and 2x, at rest, "Forge a draft" near the window's foot, a paid
+stand-in member (Place in Region shown) and a free one (shown none while the pages are closed): old (8dbd0d7973) beside new
+(993b63854a), each a production build by `tools/shootFoot.mjs` (new, a sibling of `shootInstitutions.mjs`), the new pane's
+tree moved onto the commit itself before its build. Both print the same words in the same order, only the case shown
+differs (the three labels set in capitals by style). Looked at before the push: the two sections stand under their
+headings on the paper as the constraints' section does; "Forge a draft" is the one gold thing at the foot; the small blank
+box at the left edge is in both trees.
+RESUME PLAN, CURRENT: row 3 and its picture built; row 4, the desk base retired, next.
