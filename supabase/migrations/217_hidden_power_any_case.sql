@@ -156,6 +156,14 @@
 --       import_gallery_dossier pass it as the per-member reveal's source only when the share is not Reveal DM and an
 --       entry carries a reveal; every other record is read as before. 204's per-member reveal is unchanged. Client twin:
 --       publicSafe.js :: toPublicSafe (the source of a revealed person, masked).
+--   (16) (SERVER-VEIL 20, R4) public._gallery_event_legacy_id(jsonb, boolean): the page's key of an event without an id or
+--       a name (entityLinks.js :: eventIdFor), read by _gallery_veil_card_id; and public._gallery_veil_event_fields(jsonb,
+--       jsonb, jsonb, jsonb): a hide of such an event that resolves to an event of the copy as stored leaves the served
+--       event as absent, with every composed field that holds what it removed (the page's own rule); (10) serves no address
+--       of such an event. NEW, both closed to every client role, invoker's rights, no table, nothing stored. NO SERVED
+--       ADDRESS IS MINTED FROM A HIDDEN NAME, AND NONE CONFIRMS A GUESS AT ONE. get_gallery_dossier (its served record and a
+--       share's frozen copy) and _party_link_served read their record through it. Client twin: unseenCaptureIds.js ::
+--       veilCardId, unseenVeilAddresses, unseenEventFields.
 -- NOTHING ELSE: no table, column, policy, row or stored data, no grant but (8) and no revoke but those named; every reader of the sanitizer, of the log's
 --   projection and of the tile rows stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
@@ -181,6 +189,9 @@
 --   lines marked (13).
 --   (15): re-apply this file's (11) and (14) bodies without their lines marked (15), then drop function if exists
 --   public._gallery_dm_full_unseen(jsonb).
+--   (16): re-apply this file's (10) and (11) bodies and _gallery_veil_card_id without their lines marked (16), then drop
+--   function if exists public._gallery_veil_event_fields(jsonb, jsonb, jsonb, jsonb), public._gallery_event_legacy_id(jsonb,
+--   boolean).
 --   Nothing is destroyed on reversal: no function holds state and no row was written.
 --   (8) and (9): none (a revoke stands; no client calls them), and do NOT revoke (8)'s grant on reversal: on a hosted project the same grant stood before this file by the
 --   default privileges, and a revoke would refuse every owner's save of a map.
@@ -750,14 +761,90 @@ as $$
            order by ord limit 1);
 $$;
 
+-- (16; SERVER-VEIL 20, R4) the key the page gives an event without an id or a name: entityLinks.js :: eventIdFor's last
+-- branch, `event.legacy-` and FNV-1a 32 (kernel/proseHash.js :: fnv1a32, over UTF-16 code units, unsigned, base 36) of
+-- JSON.stringify of stableEntityClone (an object's keys in JavaScript's order: its index keys by number, then the rest by
+-- UTF-16 code units; a number as JavaScript prints it, one past the double range as the text "Infinity"; a string as
+-- JSON.stringify quotes it). With `canonical` it answers that canonical text of the value itself.
+create or replace function public._gallery_event_legacy_id(v jsonb, canonical boolean default false)
+returns text
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  t text;
+  i integer;
+  c text;
+  cp integer;
+  h bigint := 2166136261;
+  r text := '';
+begin
+  if canonical then
+    case jsonb_typeof(v)
+      when 'object' then
+        return '{' || coalesce((
+          select string_agg(public._gallery_event_legacy_id(to_jsonb(e.key), true) || ':' || public._gallery_event_legacy_id(e.value, true), ','
+                            order by (e.key ~ '^(0|[1-9][0-9]{0,9})$' and e.key::bigint < 4294967295) desc,
+                                     case when e.key ~ '^(0|[1-9][0-9]{0,9})$' and e.key::bigint < 4294967295 then e.key::bigint end,
+                                     coalesce((select array_agg(u.x order by u.o)
+                                                 from (select 2 * k.o as o, case when ascii(k.ch) < 65536 then ascii(k.ch) else 55296 + ((ascii(k.ch) - 65536) >> 10) end as x
+                                                         from regexp_split_to_table(e.key, '') with ordinality as k(ch, o)
+                                                       union all
+                                                       select 2 * k.o + 1, 56320 + ((ascii(k.ch) - 65536) & 1023)
+                                                         from regexp_split_to_table(e.key, '') with ordinality as k(ch, o)
+                                                        where ascii(k.ch) >= 65536) as u), '{}'::integer[]))
+            from jsonb_each(v) as e), '') || '}';
+      when 'array' then
+        return '[' || coalesce((select string_agg(public._gallery_event_legacy_id(a.el, true), ',' order by a.ord)
+                                  from jsonb_array_elements(v) with ordinality as a(el, ord)), '') || ']';
+      when 'string' then
+        t := replace(replace(v #>> '{}', '\', '\\'), '"', '\"');
+        if t ~ '[\x01-\x1f]' then
+          for i in 1 .. 31 loop
+            t := replace(t, chr(i), case i when 8 then '\b' when 9 then '\t' when 10 then '\n' when 12 then '\f' when 13 then '\r'
+                                           else '\u00' || lpad(to_hex(i), 2, '0') end);
+          end loop;
+        end if;
+        return '"' || t || '"';
+      when 'number' then
+        t := public._gallery_js_number_text((v #>> '{}')::numeric);
+        return case when t <> '' then t when (v #>> '{}')::numeric > 0 then '"Infinity"' else '"-Infinity"' end;
+      when 'boolean' then
+        return v #>> '{}';
+      else
+        return 'null';
+    end case;
+  end if;
+  t := public._gallery_event_legacy_id(v, true);
+  foreach c in array regexp_split_to_array(t, '') loop
+    cp := ascii(c);
+    if cp < 65536 then
+      h := ((h # cp) * 16777619) & 4294967295;
+    else
+      h := ((h # (55296 + ((cp - 65536) >> 10))) * 16777619) & 4294967295;
+      h := ((h # (56320 + ((cp - 65536) & 1023))) * 16777619) & 4294967295;
+    end if;
+  end loop;
+  loop
+    r := substr('0123456789abcdefghijklmnopqrstuvwxyz', (h % 36)::integer + 1, 1) || r;
+    h := h / 36;
+    exit when h = 0;
+  end loop;
+  return 'event.legacy-' || r;
+end;
+$$;
+
+revoke execute on function public._gallery_event_legacy_id(jsonb, boolean) from public, anon, authenticated;
+
 create or replace function public._gallery_veil_card_id(kind text, c jsonb)
 returns text
 language sql
 immutable
 set search_path = public, pg_temp
 as $$
-  -- the id the page gives a card of the kind (galleryVeil.js :: CARD_KINDS[kind].idOf, and the functions it calls); null
-  -- for an event the page keys by a hash of its whole value (that key names no name)
+  -- the id the page gives a card of the kind (galleryVeil.js :: CARD_KINDS[kind].idOf, and the functions it calls); (16;
+  -- SERVER-VEIL 20, R4) an event without an id or a name by the page's key of its whole value
   select case kind
     when 'npc' then coalesce(nullif(case when coalesce(c -> 'id', 'null'::jsonb) <> 'null'::jsonb then public._gallery_js_text(c -> 'id') else '' end, ''),
                              'npc.' || lower(btrim(regexp_replace(coalesce(public._gallery_js_text(public._gallery_js_or(c, array['name'])), ''),
@@ -771,7 +858,8 @@ as $$
       nullif(case when jsonb_typeof(c -> 'id') = 'string' then c ->> 'id' end, ''),
       'faction.' || public._gallery_entity_slug(case jsonb_typeof(c -> 'name') when 'array' then public._gallery_js_text(c -> 'name', '-') else '' end))
     when 'event' then coalesce(nullif(case when jsonb_typeof(c -> 'id') = 'string' then c ->> 'id' end, ''),
-                               'event.' || public._gallery_entity_slug(public._gallery_js_text(public._gallery_js_or(c, array['name', 'title', 'label']))))
+                               'event.' || public._gallery_entity_slug(public._gallery_js_text(public._gallery_js_or(c, array['name', 'title', 'label']))),
+                               public._gallery_event_legacy_id(c))
     else coalesce(nullif(case when jsonb_typeof(c -> 'id') = 'string' then c ->> 'id' end, ''),
       kind || '.' || public._gallery_entity_slug((
         select coalesce(string_agg(x, '-' order by ord), '')
@@ -833,7 +921,7 @@ declare
   cards jsonb;
   moved jsonb;
   trues text[];
-  anonymous boolean;
+  legacy text[];
   out_deltas jsonb;
   gone_keys text[];
   taken_keys jsonb;
@@ -904,14 +992,19 @@ begin
            group by c.k, c.t) as x;
   -- (STALE; SERVER-VEIL 17) the true ids of every card of the record: an address of a kind the veil addresses whose id is
   -- neither drawn by the page nor one of these names no card the served copy serves (a hide written before its card was
-  -- renamed or removed) and leaves the served copy with its whole entry. An event the page keys by a hash of its whole
-  -- value has no id the chain computes: while the page draws such an event, an address of that hash form stands.
+  -- renamed or removed) and leaves the served copy with its whole entry.
   select coalesce(array_agg(distinct (x ->> 'k') || ':' || (x ->> 't')), '{}') into trues
     from jsonb_array_elements(cards) as x;
-  anonymous := exists (select 1
-                         from (select * from public._gallery_veil_cards(served)
-                               union all select * from public._gallery_veil_cards(overrides #> '{$veil,snapshot}')) as c
-                        where c.kind = 'event' and public._gallery_veil_card_id(c.kind, c.card) is null);
+  -- (16; SERVER-VEIL 20, R4) NO SERVED ADDRESS IS MINTED FROM A HIDDEN NAME, AND NONE CONFIRMS A GUESS AT ONE: an address of an
+  -- event without an id or a name (the page's key of its whole value, of the record, of the served record or of a served
+  -- frozen copy) leaves the served copy with its whole entry; (16)'s own function serves what such a hide hid as absent
+  select coalesce(array_agg(distinct 'event:' || public._gallery_veil_card_id('event', c.card)), '{}') into legacy
+    from (select * from public._gallery_veil_cards(record)
+          union all select * from public._gallery_veil_cards(served)
+          union all select * from public._gallery_veil_cards(overrides #> '{$veil,snapshot}')) as c
+   where c.kind = 'event'
+     and not coalesce(jsonb_typeof(c.card -> 'id') = 'string' and (c.card ->> 'id') <> '', false)
+     and public._gallery_js_or(c.card, array['name', 'title', 'label']) is null;
   select coalesce(jsonb_agg(case when v.s is null then d
                                  when a.m[3] is null then jsonb_set(d, '{address}', to_jsonb('card:' || a.m[1] || ':' || v.s))
                                  else jsonb_set(d, '{address}', to_jsonb('field:' || a.m[1] || ':' || v.s || ':' || a.m[3])) end order by ord)
@@ -923,10 +1016,10 @@ begin
                                                  regexp_match(d ->> 'address', '^field:([^:]+):(.+):([^:]+)$')) end as m) as a
    cross join lateral (select moved ->> (a.m[1] || ':' || a.m[2]) as s) as v
    cross join lateral (select a.m is not null
-                              and a.m[1] in ('npc', 'institution', 'faction', 'event', 'tension', 'conflict', 'relationship')
-                              and not ((a.m[1] || ':' || a.m[2]) = any(shown))
-                              and not ((a.m[1] || ':' || a.m[2]) = any(trues))
-                              and not (anonymous and a.m[1] = 'event' and left(a.m[2], 13) = 'event.legacy-') as gone) as g;
+                              and ((a.m[1] in ('npc', 'institution', 'faction', 'event', 'tension', 'conflict', 'relationship')
+                                    and not ((a.m[1] || ':' || a.m[2]) = any(shown))
+                                    and not ((a.m[1] || ':' || a.m[2]) = any(trues)))
+                                   or (a.m[1] = 'event' and (a.m[1] || ':' || a.m[2]) = any(legacy))) as gone) as g;
   -- (SERVER-VEIL 17, the chair's E-67 point 6 (b)) A KEY IS AN ADDRESS, read by THE ONE RULE (SERVER-VEIL 19, R1): a key
   -- (a person's, every key but the reserved one) the page draws stands; a key whose person the page draws under another
   -- key takes that key (the smallest such key, where the key it would take is not already an entry); every other key
@@ -1650,6 +1743,167 @@ as $$
   end;
 $$;
 
+-- ── (16) a hide of an event without an id or a name (SERVER-VEIL 20, R4) ─────────────────────────────────────────────
+-- A FIELD THE MAKER HID ON A CARD IS NOT SERVED, WHATEVER ROAD THE MAKER TOOK TO HIDE IT, for an event without an id or a
+-- name as for every card: on a town that hides a power, each hide of such an event whose key (16) is the page's key of an
+-- event of the copy as stored resolves to it, the hides read in order as the page reads them (galleryVeil.js ::
+-- resolveVeil: a card's hide is its depth fields; hidden false takes a field back; a field on the floor is never hidden).
+-- Each field resolved leaves the served event (dropField's keys, the floor kept), and every composed field that holds a
+-- removed text leaves with it, by the page's own rule (veilWithheld.js :: withholdComposedFields: the five composed fields,
+-- a removed text of 12 UTF-16 units or more, compared folded (1)). Where the served list and the stored list part in
+-- length, every served event without an id or a name takes every field a resolved hide names. A hide no stored event takes
+-- leaves no field (STALE). (10) serves no address of such an event. Any other copy is served as it comes.
+create or replace function public._gallery_veil_event_fields(served jsonb, stored jsonb, overrides jsonb, record jsonb)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  floor_keys constant text[] := array['id', 'name', 'title', 'type', 'templateType', 'yearsAgo', 'year', 'era', 'severity'];
+  any_floor constant text[] := array['id', 'name', 'role', 'title', 'category', 'gender', 'presentation', 'memberships', 'influence',
+    'priorityCategory', 'catalogId', 'tier', 'faction', 'power', 'rawPower', 'powerLabel', 'isGoverning', 'type', 'templateType',
+    'yearsAgo', 'year', 'era', 'severity', 'factions', 'parties', 'issue', 'intensity', 'typeName', 'strength', 'from', 'to',
+    'npc1Name', 'npc2Name', 'npc1Role', 'npc2Role'];
+  composed constant text[] := array['prominentRelationship.phrasing', 'prominentRelationship.tension', 'prominentRelationship.full',
+    'pressureSentence', 'history.siegeNarrative'];
+  out jsonb := served;
+  home text[];
+  s_list jsonb;
+  v_list jsonb;
+  hidden_at jsonb;
+  ev jsonb;
+  d jsonb;
+  i integer;
+  key text;
+  addr text;
+  fld text;
+  tg text;
+  k text;
+  targets text[];
+  fields text[];
+  keys text[];
+  removed text[] := '{}';
+  texts text[];
+  path text[];
+begin
+  if jsonb_typeof(served) is distinct from 'object' or jsonb_typeof(stored) is distinct from 'object'
+     or jsonb_typeof(record) is distinct from 'object' or jsonb_typeof(overrides #> '{$veil,deltas}') is distinct from 'array'
+     or not exists (select 1 from jsonb_array_elements(overrides #> '{$veil,deltas}') as x(dl)
+                     where jsonb_typeof(x.dl) = 'object' and jsonb_typeof(x.dl -> 'address') = 'string'
+                       and (x.dl ->> 'address') ~ '^(card|field):event:') then
+    return served;
+  end if;
+  if coalesce(array_length(public._gallery_hidden_power_names(record), 1), 0) = 0 then
+    return served;
+  end if;
+  foreach home slice 1 in array array[array['history', 'historicalEvents'], array['history', 'eventsTimeline']] loop
+    s_list := stored #> home;
+    v_list := out #> home;
+    continue when jsonb_typeof(s_list) is distinct from 'array' or jsonb_typeof(v_list) is distinct from 'array';
+    -- each stored event without an id or a name: the hides its key takes, in order
+    hidden_at := '{}'::jsonb;
+    for i, ev in select t.ord - 1, t.e from jsonb_array_elements(s_list) with ordinality as t(e, ord) loop
+      continue when jsonb_typeof(ev) is distinct from 'object'
+                 or coalesce(jsonb_typeof(ev -> 'id') = 'string' and (ev ->> 'id') <> '', false)
+                 or public._gallery_js_or(ev, array['name', 'title', 'label']) is not null;
+      key := public._gallery_event_legacy_id(ev);
+      fields := '{}';
+      for d in select x.dl from jsonb_array_elements(overrides #> '{$veil,deltas}') with ordinality as x(dl, ord) order by x.ord loop
+        continue when jsonb_typeof(d) is distinct from 'object' or jsonb_typeof(d -> 'hidden') is distinct from 'boolean'
+                   or jsonb_typeof(d -> 'address') is distinct from 'string' or char_length(d ->> 'address') > 300;
+        addr := d ->> 'address';
+        if addr = 'card:event:' || key then
+          targets := array['description', 'lastingEffects', 'hooks'];
+        elsif left(addr, char_length('field:event:' || key || ':')) = 'field:event:' || key || ':' then
+          fld := substr(addr, char_length('field:event:' || key || ':') + 1);
+          -- the field is the address's last segment (the page's grammar): a remainder that holds ':' names another id
+          continue when fld = '' or strpos(fld, ':') > 0;
+          targets := array[fld];
+        else
+          continue;
+        end if;
+        foreach tg in array targets loop
+          keys := case tg when 'description' then array['description', 'desc'] when 'lastingEffects' then array['lastingEffects']
+                          when 'hooks' then array['plotHooks'] else array[tg] end;
+          continue when tg = any(floor_keys) or (tg in ('description', 'lastingEffects', 'hooks') and keys && floor_keys);
+          fields := array_remove(fields, tg);
+          if (d -> 'hidden') = 'true'::jsonb then
+            fields := fields || tg;
+          end if;
+        end loop;
+      end loop;
+      if cardinality(fields) > 0 then
+        hidden_at := hidden_at || jsonb_build_object(i::text, to_jsonb(fields));
+      end if;
+    end loop;
+    continue when hidden_at = '{}'::jsonb;
+    for i in 0 .. jsonb_array_length(v_list) - 1 loop
+      ev := v_list -> i;
+      continue when jsonb_typeof(ev) is distinct from 'object';
+      if jsonb_array_length(s_list) = jsonb_array_length(v_list) then
+        fields := array(select jsonb_array_elements_text(coalesce(hidden_at -> i::text, '[]'::jsonb)));
+      else
+        -- the lists part: every served event without an id or a name takes every field a resolved hide names
+        continue when coalesce(jsonb_typeof(ev -> 'id') = 'string' and (ev ->> 'id') <> '', false)
+                   or public._gallery_js_or(ev, array['name', 'title', 'label']) is not null;
+        fields := array(select distinct f.v from jsonb_each(hidden_at) as x cross join lateral jsonb_array_elements_text(x.value) as f(v));
+      end if;
+      continue when coalesce(cardinality(fields), 0) = 0;
+      foreach fld in array fields loop
+        keys := case fld when 'description' then array['description', 'desc'] when 'lastingEffects' then array['lastingEffects']
+                         when 'hooks' then array['plotHooks'] else array[fld] end;
+        foreach k in array keys loop
+          continue when k = any(floor_keys) or not (ev ? k);
+          -- the words the drop removes (galleryVeil.js :: textsOf): a string; a list's strings, a record in it aside; a
+          -- record's own words, its floor keys aside
+          removed := removed || array(
+            with recursive w(v) as (
+              select ev -> k
+              union all
+              select c.v from w cross join lateral (
+                select a.el as v from jsonb_array_elements(case when jsonb_typeof(w.v) = 'array' then w.v else '[]'::jsonb end) as a(el)
+                 where jsonb_typeof(a.el) is distinct from 'object'
+                union all
+                select o.value from jsonb_each(case when jsonb_typeof(w.v) = 'object' then w.v else '{}'::jsonb end) as o
+                 where not (o.key = any(any_floor))) as c
+            )
+            select w.v #>> '{}' from w where jsonb_typeof(w.v) = 'string');
+          ev := ev - k;
+        end loop;
+      end loop;
+      v_list := jsonb_set(v_list, array[i::text], ev);
+    end loop;
+    out := jsonb_set(out, home, v_list);
+  end loop;
+  -- what the record ALSO states of what was just hidden (the page's LL-8)
+  texts := array(select distinct public._gallery_fold_case(t.x) from unnest(removed) as t(x)
+                  where char_length(t.x) + (select count(*) from regexp_split_to_table(t.x, '') as c(ch) where ascii(c.ch) > 65535) >= 12);
+  if cardinality(texts) > 0 then
+    foreach k in array composed loop
+      path := string_to_array(k, '.');
+      continue when (cardinality(path) > 1 and jsonb_typeof(out #> path[1:cardinality(path) - 1]) is distinct from 'object')
+                 or not (coalesce(out #> path[1:cardinality(path) - 1], out) ? path[cardinality(path)]);
+      if exists (with recursive w(v) as (
+                   select out #> path
+                   union all
+                   select c.v from w cross join lateral (
+                     select a.el as v from jsonb_array_elements(case when jsonb_typeof(w.v) = 'array' then w.v else '[]'::jsonb end) as a(el)
+                     union all
+                     select o.value from jsonb_each(case when jsonb_typeof(w.v) = 'object' then w.v else '{}'::jsonb end) as o) as c
+                 )
+                 select 1 from w cross join unnest(texts) as t(x)
+                  where jsonb_typeof(w.v) = 'string' and strpos(public._gallery_fold_case(w.v #>> '{}'), t.x) > 0) then
+        out := out #- path;
+      end if;
+    end loop;
+  end if;
+  return out;
+end;
+$$;
+
+revoke execute on function public._gallery_veil_event_fields(jsonb, jsonb, jsonb, jsonb) from public, anon, authenticated;
+
 -- ── (15) the DM projection of a copy, masked (SERVER-VEIL 20, R13) ────────────────────────────────────────────────
 -- The source of a revealed person on a share that is not Reveal DM: the whole of what the per-member reveal (204) reads,
 -- every string masked by the copy's hidden names (3) as the sanitizer's root pass masks every other text, an id never
@@ -1710,7 +1964,7 @@ as $$
     r.public_slug,
     r.name,
     r.tier,
-    srv.data,
+    fin.data,
     r.published_at,
     r.updated_at,
     r.view_count,
@@ -1722,7 +1976,7 @@ as $$
     s.gallery_share_dm,
     s.gallery_importable,
     -- 217 (10): each address of a maker's hide names a card the page draws, or leaves the served copy (the one rule)
-    public._gallery_unseen_veil_addresses(srv.ov, case when s.gallery_share_dm then null else base.j end, srv.data),
+    public._gallery_unseen_veil_addresses(fin.ov, case when s.gallery_share_dm then null else base.j end, fin.data),
     r.population,
     r.terrain,
     r.government_type,
@@ -1781,6 +2035,19 @@ as $$
     -- 217 (L, SERVER-VEIL 16): a fence, so the served record is computed once per read though two columns read it
     offset 0
   ) srv
+  -- 217 (16; SERVER-VEIL 20, R4): a hide of an event without an id or a name leaves the served record and a share's frozen
+  -- copy as absent (not under Reveal DM)
+  cross join lateral (
+    select public._gallery_veil_event_fields(srv.data, base.j, s.gallery_member_overrides,
+                                             case when s.gallery_share_dm then null else base.j end) as data,
+           case when s.gallery_share_dm is not true and jsonb_typeof(srv.ov #> '{$veil,snapshot}') = 'object'
+                -- a hide resolves against the frozen copy as stored, then against the town as stored
+                then jsonb_set(srv.ov, '{$veil,snapshot}', public._gallery_veil_event_fields(public._gallery_veil_event_fields(
+                       srv.ov #> '{$veil,snapshot}', s.gallery_member_overrides #> '{$veil,snapshot}', s.gallery_member_overrides, base.j),
+                       base.j, s.gallery_member_overrides, base.j))
+                else srv.ov end as ov
+    offset 0
+  ) fin
   where s.public_slug = dossier_slug
     and s.is_public = true
   limit 1;
@@ -1801,8 +2068,8 @@ as $$
     -- saved row, and its page reads neither.
     -- 217 (10): each address of a maker's hide names a card the page draws, or leaves the served copy (the one rule)
     'gallery_member_overrides', public._gallery_unseen_veil_addresses(
-      s.gallery_member_overrides #- '{$veil,snapshot}' #- '{$veil,at}' #- '{$veil,mode}', base.j, page.j),
-    'dossier', page.j
+      s.gallery_member_overrides #- '{$veil,snapshot}' #- '{$veil,at}' #- '{$veil,mode}', base.j, fin.j),
+    'dossier', fin.j
   )
   from (
     select case
@@ -1821,7 +2088,9 @@ as $$
   cross join lateral (select public._gallery_apply_member_overrides(
       pub.j, pub.j,
       s.gallery_member_overrides, false, s.gallery_importable, false
-    ) as j) page;
+    ) as j) page
+  -- 217 (16; SERVER-VEIL 20, R4): a hide of an event without an id or a name leaves the served record as absent
+  cross join lateral (select public._gallery_veil_event_fields(page.j, base.j, s.gallery_member_overrides, base.j) as j) fin;
 $$;
 
 revoke all on function public._party_link_served(public.settlements) from public, anon, authenticated;

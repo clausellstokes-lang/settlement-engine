@@ -2076,3 +2076,67 @@ GATES at the cure: the lane's 25 gate files and every test that reads the per-me
 153 files, 2,524 of 2,527; the three reds `foundryWorldModule` 1 and `pdfCureIncomeMixServed` 2, the base's); the files
 that read 217 again after the last body (10 files, 168 of 168); the lane's 25 gate files on the final body, 405 of
 405; `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed files exit 0.
+
+## R4: CURED (the commit after a514505cb; written 2026-12-12)
+THE GUARANTEE (the chair's ruling; STALE's named limit withdrawn as written), for an event without an id or a name on a town
+whose maker hid a power: NO SERVED ADDRESS IS MINTED FROM A HIDDEN NAME, AND NONE CONFIRMS A GUESS AT ONE; A FIELD THE MAKER
+HID ON A CARD IS NOT SERVED, WHATEVER ROAD THE MAKER TOOK TO HIDE IT, NOR ANY COMPOSED FIELD THAT HOLDS ITS WORDS; THE SERVED
+COPY CARRIES NO ADDRESS OF A THING IT DOES NOT SERVE. A hide no stored event takes is stale: its address leaves and no field
+leaves. A town that hides no power is served as before.
+BUILT: 217 (16) `_gallery_event_legacy_id(jsonb, boolean)` (NEW: the page's key of such an event, the twin of
+`entityLinks.js :: eventIdFor`), read by `_gallery_veil_card_id`; `_gallery_veil_event_fields(jsonb, jsonb, jsonb, jsonb)`
+(NEW: a hide whose key is the page's key of an event of the copy as stored resolves to it in the page's order; each field
+resolved leaves the served event, and each composed field that holds a removed text leaves with it, by the page's own rule);
+(10) serves no address of such an event (the clause that kept one while the page drew such an event is gone). Both new
+functions immutable, invoker's rights, no table, nothing stored, closed to every client role (the grants' register:
+NOBODY). `get_gallery_dossier` (its served record and a share's frozen copy) and `_party_link_served` read their record
+through it (signature, grant and rights unchanged). Client twin: `unseenCaptureIds.js :: veilCardId`, `unseenVeilAddresses`,
+`unseenEventFields` (new, pinned).
+THE ROADS: the gallery read and the party link carry a maker's hides; the import and the shared map's member serve none for
+any card (the product as built) and are not changed.
+THE CONDITIONS, by letter: (a) holds; (b) holds, as amended; (c) holds; (d) holds; (e) holds; (f) holds; (g) holds. The
+ruling of 16:54 UTC (the composed fields): holds.
+R4 (e): two such events whose served values are equal share a key on the page, so a hide on one hides on both: errs toward
+hiding.
+R4 (1): a hide taken back on one such event leaves with its address, so a class switch withholds that field: errs toward
+hiding.
+R4 (2): a hide of such an event's card withholds its depth fields (its description, lasting effects and hooks).
+R4 (g): a further breach, by execution (SERVER-VEIL 19); cured here, with an arm of its own (the third sentence's, red first).
+A further limit of the frozen copy was sent to the chair by message.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`, R4: 10 cases; the file 21 of 21 green), each RED FIRST at
+57a6a4817 (10 of 10):
+- the third sentence: the field not served on either road and not drawn by either page, nor the composed fields that hold
+  its words; every event still served, a field not hidden still served.
+- the ruled sentence: no served address confirms any of six guesses; the stored event's key is not served.
+- the second sentence: every served event address names an event the page draws.
+- (2) the card's hide; (1) the hide taken back; the frozen copy; the control (an event changed after the hide: the address
+  leaves, the field is served); (e) two equal events.
+- THE TWIN: the chain against the client (the served copy, the lists parting in length, the addresses), and a town that
+  hides no power served as it comes.
+- THE KEY'S TWIN: the chain's key against the page's own function over 24 values built to part them (text beyond the basic
+  plane, combining marks, number forms past the double range and below it, nesting, index keys and key order, empty and
+  long values, escapes): every one equal. OVER THE LANE'S SET (a scratch test, git-excluded, deleted): 810 towns (240 and
+  570), stored and served, hold no event without an id or a name; nothing to compare. No class where equality cannot be had
+  was found.
+PLANTS, each run on the arm file, red, the file restored: R4 SERVER KEY (6 red); R4 CLIENT KEY (the page's own function, 6
+red); R4 DROP (5 red); R4 COMPOSED (the composed copy served: 3 red, the third sentence's among them); R4 ADDRESS (2 red); R4
+FROZEN (the frozen copy read against the town as stored left out: 1 red); R4 CLIENT DROP (the twin red); R4 CLIENT ADDRESS
+(the twin red). Restored: 217 sha256 68cde7c73eb4b578159b3eaa36e26d31d66025d667cd53ae7728ba9cee8f657b, `unseenCaptureIds.js`
+3703ec060ef21e52888a0dc0270ee8d6f467fb1ff513a7d1917ec0c579822030, `entityLinks.js`
+82cb0a0271cc123720eb7ee049e5270b00fd7e3d76c9b1fedc421d70a584a258, each equal before and after. The twin's lists are then read
+through the walk `veilCardsOf` takes (no new identity of the observed-shape check): the two client plants again, red;
+`unseenCaptureIds.js` restored, sha256 0a25db733ffaf54062b8a3dd3658c464efc2626a3c49394eb1e5f951b44811ec, equal before and after.
+THE COST ((f); a scratch test, git-excluded, deleted; the largest record of the lane's set, `sv5-camp-15`, under the hosted
+defaults; names helper / mask calls per read as anon, old at a514505cb beside new): served as it stands, the gallery read
+94/10173 and the link 187/31599, EQUAL; with a hide of an event and a further power hidden, the gallery read 94/10104 to
+95/10106 and the link 187/31323 to 189/31325 (the new function reads the names once on each copy it serves). Medians of
+five reads, in milliseconds, noisy on this machine: 1212 to 1441 and 3747 to 4258 (equal calls); 1415 to 1571 and 4366 to
+4445. `servedReadCost` green, its pins unmoved (the file not edited).
+GATES at the cure: the lane's 25 gate files and every test that reads 217, the twin, the page's key or a served road (a
+search: 57 files, 905 passed, 1 skipped as the file has it); after the twin's last change, the eight files that read it, 93
+of 93; `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed files exit 0; the observed-shape check red
+on exactly the RATCHET block's identities.
+TESTS WHOSE TEXT THIS SEAT EDITED: `tests/security/functionGrantClasses.js`, two rows added after
+`"_gallery_dm_full_unseen(jsonb)": 'NOBODY',`: AFTER `"_gallery_event_legacy_id(jsonb,boolean)": 'NOBODY',` and
+`"_gallery_veil_event_fields(jsonb,jsonb,jsonb,jsonb)": 'NOBODY',`. The arm file gained R4's cases and two imports; no
+existing case or title changed.

@@ -14,6 +14,10 @@
  *   R13  a name the town hides is hidden in a revealed person's fields as in every other text of the served copy, on every
  *        road, a share's frozen copy included; Reveal DM's exclusion reaches a whole share alone, and serves what it
  *        served; every share that reveals no person is read as before (SERVER-VEIL 20).
+ *   R4   an event without an id or a name: no served address is minted from a hidden name, and none confirms a guess at
+ *        one; the field the maker hid is not served on any road that carries the maker's hides and not drawn by the page,
+ *        nor any composed field that holds its words; no address of a thing the copy does not serve. A hide of an event
+ *        changed after it is stale (SERVER-VEIL 20).
  *
  * The arms run the real writers (the export's own veil writer) through the LOCAL PGlite chain as anon, on the gallery
  * road and the party link's road, and through the production door (fetchPublicDossier, fetchPartyLinkDossier). THE
@@ -27,7 +31,8 @@ import { slugifyEntity } from '../../src/domain/dossier/entityLinks.js';
 import { galleryPayloadFor, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { withFactionRenamed } from '../../src/components/settlements/helpers.js';
 import { galleryMemberKey, toPublicSafe } from '../../src/domain/display/publicSafe.js';
-import { unseenVeilAddresses } from '../../src/domain/display/unseenCaptureIds.js';
+import { unseenVeilAddresses, unseenEventFields } from '../../src/domain/display/unseenCaptureIds.js';
+import { eventIdFor } from '../../src/domain/dossier/entityLinks.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -325,5 +330,140 @@ describe('R13: a name the town hides is hidden in a revealed person\'s fields as
     expect({ goal: clientNpc.goal, secret: clientNpc.secret }, 'chain against client').toEqual({ goal: chainNpc.goal, secret: chainNpc.secret });
     expect(toPublicSafe(clone(rec), { full: true, memberOverrides: mo }).npcs[0].secret, 'Reveal DM: the whole share as written').toBe(rec.npcs[0].secret);
     expect(toPublicSafe(clone(REVEALED(false)), { memberOverrides: mo }).npcs[0].secret, 'a town that hides nothing').toBe(REVEALED(false).npcs[0].secret);
+  }, 600_000);
+});
+
+/** A town that hides a power; two events without an id or a name, one whose words name the power; composed fields that quote them. */
+const R4TOWN = (p = POWER) => {
+  const t = hideOf(STORY(p), p);
+  t.history.historicalEvents.push(
+    { type: 'intrigue', yearsAgo: 3, description: `${p} bought the mill.`, lastingEffects: ['The mill grinds for a new master.'], plotHooks: ['Who paid the miller?'] },
+    { type: 'omen', yearsAgo: 2, description: 'A comet was seen over the salt flats.' },
+  );
+  t.pressureSentence = `Talk in the square: ${p} bought the mill.`;
+  t.history.siegeNarrative = 'They say: A comet was seen over the salt flats. The gates shut.';
+  return t;
+};
+const KEY = (rec, i) => eventIdFor(rec.history.historicalEvents[i]);
+const HIDE = (rec, deltas, mode) => writeShareVeil({}, deltas.map(([i, f, hidden = true]) => ({ address: f === 'card' ? `card:event:${KEY(rec, i)}` : `field:event:${KEY(rec, i)}:${f}`, hidden })), mode);
+const WORDS = ['bought the mill', 'comet was seen', 'grinds for a new master', 'paid the miller'];
+const said = (v, words = WORDS) => words.filter((w) => JSON.stringify(v ?? null).toLowerCase().includes(w));
+const addressesOf = (o) => [...(o?.$veil?.deltas || []).map((d) => d.address)];
+const hideRoads = (s) => [['the gallery read', s.gallery], ['the link', s.link], ['the gallery page', s.pages[0]], ['the link page', s.pages[1]]];
+
+describe('R4: an event without an id or a name', () => {
+  it('the field the maker hid is not served on the roads that carry the hides and not drawn by the page, nor a composed field holding its words', async () => {
+    const rec = R4TOWN();
+    const s = await serve(rec, HIDE(rec, [[1, 'description'], [2, 'description']]));
+    expect(hideRoads(s).map(([l, v]) => [l, said(v, WORDS.slice(0, 2))]).filter(([, w]) => w.length), 'the words of the hidden fields').toEqual([]);
+    for (const [label, d] of [['gallery', s.gallery.data], ['link', s.link.dossier]]) {
+      expect(d.history.historicalEvents.map((e) => e.yearsAgo), `${label}: every event served`).toEqual([5, 3, 2]);
+      expect(d.history.historicalEvents[1].lastingEffects, `${label}: a field not hidden is served`).toBeTruthy();
+    }
+  }, 600_000);
+
+  it('no served address is minted from a hidden name, and none confirms a guess at one', async () => {
+    const rec = R4TOWN();
+    const s = await serve(rec, HIDE(rec, [[1, 'description']]));
+    const served = [...addressesOf(s.gallery.gallery_member_overrides), ...addressesOf(s.link.gallery_member_overrides)];
+    const ev = { ...s.gallery.data.history.historicalEvents[1] };
+    const guesses = [POWER, OTHER, 'Town Council', 'Iron Hand Guild', 'Salt Exchange', 'an unseen interest'];
+    const confirmed = guesses.filter((g) => served.some((a) => a.includes(eventIdFor({ ...ev, description: `${g} bought the mill.` }))));
+    expect(confirmed, 'a guess the served copy confirms').toEqual([]);
+    expect(served.filter((a) => a.includes(KEY(rec, 1))), 'the key of the stored event').toEqual([]);
+  }, 600_000);
+
+  it('no address of a thing the copy does not serve: every served event address names an event the page draws', async () => {
+    const rec = R4TOWN();
+    for (const ov of [HIDE(rec, [[1, 'description'], [2, 'description'], [0, 'lastingEffects']]), HIDE(rec, [[1, 'card']])]) {
+      const s = await serve(rec, ov);
+      for (const [label, o, d] of [['gallery', s.gallery.gallery_member_overrides, s.gallery.data], ['link', s.link.gallery_member_overrides, s.link.dossier]]) {
+        const drawn = new Set(d.history.historicalEvents.map((e) => eventIdFor(e)));
+        const ids = addressesOf(o).filter((a) => a.startsWith('field:event:') || a.startsWith('card:event:')).map((a) => a.split(':')[2]);
+        expect(ids.filter((id) => !drawn.has(id)), label).toEqual([]);
+      }
+    }
+  }, 600_000);
+
+  it('(2) a hide of the card itself withholds its depth fields, on both roads', async () => {
+    const rec = R4TOWN();
+    const s = await serve(rec, HIDE(rec, [[1, 'card']]));
+    for (const d of [s.gallery.data, s.link.dossier]) {
+      const e = d.history.historicalEvents[1];
+      expect([e.description, e.lastingEffects, e.plotHooks], 'the depth fields').toEqual([undefined, undefined, undefined]);
+      expect([e.type, e.yearsAgo], 'the floor').toEqual(['intrigue', 3]);
+    }
+  }, 600_000);
+
+  it('(1) a hide taken back on one event (hidden false under a class switch) errs toward hiding: the class switch withholds it', async () => {
+    const rec = R4TOWN();
+    const ov = writeShareVeil({}, [{ address: 'class:event:description', hidden: true }, { address: `field:event:${KEY(rec, 2)}:description`, hidden: false }]);
+    const s = await serve(rec, ov);
+    expect(said(s.pages, ['comet was seen']), 'both pages').toEqual([]);
+    expect(addressesOf(s.gallery.gallery_member_overrides), 'the class switch served').toContain('class:event:description');
+  }, 600_000);
+
+  it('a share\'s frozen copy: the hidden fields leave it too', async () => {
+    const rec = R4TOWN();
+    for (const copyOf of [R4TOWN(), hideOf(clone(R4TOWN()), POWER)]) {
+      const deltas = [[1, 'description'], [2, 'description']];
+      const s = await serve(rec, HIDE(rec, deltas, { mode: 'snapshot', at: AT, snapshot: galleryPayloadFor(copyOf, { shareDm: false }) }));
+      expect(said([s.gallery.gallery_member_overrides, s.pages[0]], WORDS.slice(0, 2)), 'the frozen copy and its page').toEqual([]);
+    }
+  }, 600_000);
+
+  it('the control: an event changed after the maker hid its field: the address leaves, the field is served as the maker\'s page shows it', async () => {
+    const rec = R4TOWN();
+    const ov = HIDE(rec, [[2, 'description']]);
+    const changed = clone(rec); changed.history.historicalEvents[2].description = 'A comet was seen again, brighter.';
+    const s = await serve(changed, ov);
+    expect(said([s.gallery.data, s.link.dossier, s.pages], ['comet was seen again']).length, 'the field served').toBe(1);
+    expect(addressesOf(s.gallery.gallery_member_overrides).filter((a) => a.startsWith('field:event:event.legacy-')), 'the address').toEqual([]);
+  }, 600_000);
+
+  it('(e) two events whose values are equal share a key: a hide of one hides both', async () => {
+    const rec = R4TOWN();
+    rec.history.historicalEvents.push(clone(rec.history.historicalEvents[2]));
+    const s = await serve(rec, HIDE(rec, [[2, 'description']]));
+    expect(s.gallery.data.history.historicalEvents.slice(2).map((e) => e.description), 'both').toEqual([undefined, undefined]);
+  }, 600_000);
+
+  it('the twin: the client answers as the chain (the addresses, and the served copy with the hidden fields gone)', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    const rec = R4TOWN();
+    const pub = await sql('select public._gallery_sanitize_public_json($1::jsonb) as r', [JSON.stringify(rec)]);
+    const short = clone(pub); short.history.historicalEvents.splice(0, 1);
+    for (const ov of [HIDE(rec, [[1, 'description'], [2, 'description']]), HIDE(rec, [[1, 'card'], [2, 'description', false]]), HIDE(rec, [[1, 'type'], [1, 'x:y'], [2, 'lastingEffects']]),
+      writeShareVeil({}, [{ address: 'class:event:description', hidden: true }, { address: `field:event:${KEY(rec, 2)}:description`, hidden: false }])]) {
+      for (const [label, srv] of [['served', pub], ['the lists part', short]]) {
+        expect(await sql('select public._gallery_veil_event_fields($1::jsonb, $2::jsonb, $3::jsonb, $4::jsonb) as r', [JSON.stringify(srv), JSON.stringify(rec), JSON.stringify(ov), JSON.stringify(rec)]), label)
+          .toEqual(unseenEventFields(srv, rec, ov, rec));
+      }
+      expect(await sql('select public._gallery_unseen_veil_addresses($1::jsonb, $2::jsonb, $3::jsonb) as r', [JSON.stringify(ov), JSON.stringify(rec), JSON.stringify(pub)]), 'the addresses')
+        .toEqual(unseenVeilAddresses(clone(ov), rec, pub));
+    }
+    const plain = clone(rec); delete plain.powerStructure.factions[1].hidden;
+    const ov = HIDE(rec, [[2, 'description']]);
+    expect(await sql('select public._gallery_veil_event_fields($1::jsonb, $2::jsonb, $3::jsonb, $4::jsonb) as r', [JSON.stringify(pub), JSON.stringify(plain), JSON.stringify(ov), JSON.stringify(plain)]), 'a town that hides no power').toEqual(pub);
+  }, 600_000);
+});
+
+/** Values built to part the page's key and the chain's: text beyond the basic plane, marks, number forms, nesting, key order, empty and long. */
+const HASH_CASES = [
+  '{}', '{"a":1}', '{"b":"x","a":[1,2.5,null,true,false]}', '{"t":"\\ud801\\udc00 \\ud83d\\ude00 \\uffff \\ue000"}', '{"t":"e\\u0301 \\u00e9 \\u0130 \\u03a3"}',
+  '{"n":1.0}', '{"n":-0}', '{"n":1e21}', '{"n":1e-7}', '{"n":0.1}', '{"n":123456789012345678901234567890}', '{"n":1e400}', '{"n":-1e400}', '{"n":1e-400}', '{"n":5e-324}',
+  '{"n":0.30000000000000004}', '{"n":100}', '{"n":-12.5e3}', '{"o":{"z":{"y":[{"x":[[]]}]}},"a":{}}',
+  '{"10":1,"2":2,"a":3,"B":4,"\\u00e9":5,"\\ud83d\\ude00":6,"\\uffff":7,"4294967295":8,"4294967294":9,"01":10,"":11,"-1":12}',
+  '{"t":""}', `{"t":"${'long '.repeat(4000)}"}`, '{"t":"\\u0001\\b\\t\\n\\f\\r\\u001f\\"\\\\/ \\u2028\\u2029 \\u007f"}', '{"t":"<>&\\u0027"}',
+];
+
+describe('R4: the page\'s key of an event, on the chain (the twin of entityLinks.js :: eventIdFor)', () => {
+  it('equal over values built to part them', async () => {
+    const out = [];
+    for (const text of HASH_CASES) {
+      const r = (await served.q('select public._gallery_event_legacy_id($1::jsonb) as id', [text]))[0].id;
+      if (r !== eventIdFor(JSON.parse(text))) out.push(text.slice(0, 60));
+    }
+    expect(out, 'the values the two keys part on').toEqual([]);
   }, 600_000);
 });

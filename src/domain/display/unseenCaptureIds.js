@@ -15,7 +15,7 @@
  * publicVeilPass` after its mask and at the end of `maskChronicleHiddenNames`; on served data it finds nothing.
  */
 import { stablePart } from '../worldPulse/stablePart.js';
-import { hiddenPowerNamesOf, longestFirst, maskText } from './publicSafe.js';
+import { foldCase, hiddenPowerNamesOf, longestFirst, maskText } from './publicSafe.js';
 import { CARD_KINDS } from './galleryVeil.js';
 import { keptEntityIdsOf, unwrapUnkeptRefs } from './keptEntityRefs.js';
 import { factionDisplayNameOf } from '../factionRefs.js';
@@ -97,13 +97,15 @@ export function veilCardsOf(rec, kind) {
 }
 
 /**
- * The id the page gives a card (the page's own CARD_KINDS[kind].idOf); null for an event the page keys by a hash of its
- * whole value (that key names no name). @param {string} kind @param {Record<string, any>} card @returns {string|null}
+ * The id the page gives a card (the page's own CARD_KINDS[kind].idOf); (217 (16), SERVER-VEIL 20, R4) an event without an id
+ * or a name by the page's key of its whole value. @param {string} kind @param {Record<string, any>} card @returns {string|null}
  */
 export function veilCardId(kind, card) {
-  if (kind === 'event' && !(typeof card.id === 'string' && card.id) && !(card.name || card.title || card.label)) return null;
   return CARD_KINDS[kind].idOf(card) || null;
 }
+
+/** An event without an id or a name (the page keys it by its whole value). @param {Record<string, any>} card */
+const nameless = (card) => !(typeof card.id === 'string' && card.id) && !(card.name || card.title || card.label);
 
 /**
  * THE ONE RULE (217 :: `_gallery_unseen_veil_addresses`'s twin, the same rules in the same order): on a record that hides
@@ -167,10 +169,12 @@ export function unseenVeilAddresses(overrides, record, served) {
     moved.set(kt, [was ?? '', to].filter(Boolean).sort()[0] ?? '');
   }
   // (STALE; SERVER-VEIL 17) an address of a kind the veil addresses whose id is neither drawn by the page nor the true id
-  // of any card of the record names no card the served copy serves, and leaves it with its whole entry; while the page
-  // draws an event it keys by a hash of its whole value, an address of that hash form stands
+  // of any card of the record names no card the served copy serves, and leaves it with its whole entry
   const trues = new Set(cards.map((c) => `${c.k}:${c.t}`));
-  const anonymous = [served, veil.snapshot].some((from) => veilCardsOf(from, 'event').some((card) => veilCardId('event', card) === null));
+  // (217 (16), SERVER-VEIL 20, R4) an address of an event without an id or a name (of the record, of the served record or
+  // of a served frozen copy) leaves the served copy with its whole entry; unseenEventFields serves what it hid as absent
+  const legacy = new Set([record, served, veil.snapshot].flatMap((from) => veilCardsOf(from, 'event').filter(nameless)
+    .map((card) => `event:${veilCardId('event', card)}`)));
   const CARD = /^card:([^:]+):([\s\S]+)$/;
   const FIELD = /^field:([^:]+):([\s\S]+):([^:]+)$/;
   let changed = false;
@@ -179,8 +183,8 @@ export function unseenVeilAddresses(overrides, record, served) {
   for (const d of marked ? veil.deltas : []) {
     const a = isRec(d) && typeof d.address === 'string' ? (CARD.exec(d.address) || FIELD.exec(d.address)) : null;
     const to = a ? moved.get(`${a[1]}:${a[2]}`) : undefined;
-    const gone = !!a && kinds.includes(a[1]) && !shown.has(`${a[1]}:${a[2]}`) && !trues.has(`${a[1]}:${a[2]}`)
-      && !(anonymous && a[1] === 'event' && a[2].startsWith('event.legacy-'));
+    const gone = !!a && ((kinds.includes(a[1]) && !shown.has(`${a[1]}:${a[2]}`) && !trues.has(`${a[1]}:${a[2]}`))
+      || (a[1] === 'event' && legacy.has(`${a[1]}:${a[2]}`)));
     if (gone) changed = true;
     else if (!a || to === undefined) deltas.push(d);
     else if (to !== '') { changed = true; deltas.push({ ...d, address: a[3] !== undefined ? `field:${a[1]}:${to}:${a[3]}` : `card:${a[1]}:${to}` }); }
@@ -228,4 +232,99 @@ export function unseenPowers(value, record) {
   const marks = (/** @type {unknown} */ f) => isRec(f) && want.has(factionDisplayNameOf(f));
   if (!ps.factions.some((f) => marks(f) && (/** @type {Record<string, unknown>} */ (f).hidden !== true || carry.length > 0))) return value;
   return { ...value, powerStructure: { ...ps, factions: ps.factions.map((f) => (marks(f) ? { ...f, hidden: true, ...(carry.length ? { formerNames: carry } : {}) } : f)) } };
+}
+
+const EVENT_FLOOR = ['id', 'name', 'title', 'type', 'templateType', 'yearsAgo', 'year', 'era', 'severity'];
+const ANY_FLOOR = new Set(Object.values(CARD_KINDS).flatMap((k) => k.floor));
+const COMPOSED = ['prominentRelationship.phrasing', 'prominentRelationship.tension', 'prominentRelationship.full', 'pressureSentence', 'history.siegeNarrative'];
+/** @param {string} f @returns {string[]} */
+const eventKeysOf = (f) => (f === 'description' ? ['description', 'desc'] : f === 'lastingEffects' ? ['lastingEffects'] : f === 'hooks' ? ['plotHooks'] : [f]);
+/** A list at a path of a record (the walk veilCardsOf takes). @param {unknown} root @param {string[]} path @returns {unknown} */
+const listAt = (root, path) => path.reduce((/** @type {unknown} */ cur, seg) => (isRec(cur) ? /** @type {Record<string, unknown>} */ (cur)[seg] : undefined), root);
+/** galleryVeil.js :: textsOf. @param {unknown} v @param {string[]} out */
+function textsOf(v, out) {
+  if (typeof v === 'string') out.push(v);
+  else if (Array.isArray(v)) { for (const x of v) if (!isRec(x)) textsOf(x, out); }
+  else if (isRec(v)) { for (const [k, x] of Object.entries(v)) if (!ANY_FLOOR.has(k)) textsOf(x, out); }
+}
+/** @param {unknown} v @param {string[]} out @returns {string[]} */
+const leavesOf = (v, out = []) => {
+  if (typeof v === 'string') out.push(v);
+  else if (Array.isArray(v)) v.forEach((x) => leavesOf(x, out));
+  else if (isRec(v)) Object.values(v).forEach((x) => leavesOf(x, out));
+  return out;
+};
+
+/**
+ * A FIELD THE MAKER HID ON A CARD IS NOT SERVED, for an event without an id or a name as for every card (217 ::
+ * `_gallery_veil_event_fields`' twin, the same rules in the same order): on a town that hides a power, each hide of such an
+ * event whose key is the page's key of an event of the copy as stored resolves to it (the page's resolveVeil order); each
+ * field resolved leaves the served event, and every composed field that holds a removed text leaves with it (the page's
+ * withholdComposedFields: 12 UTF-16 units or more, compared folded). Where the two lists part in length, every served event
+ * without an id or a name takes every field a resolved hide names. Pinned against the chain.
+ * @param {unknown} served @param {unknown} stored @param {unknown} overrides @param {unknown} record @returns {unknown}
+ */
+export function unseenEventFields(served, stored, overrides, record) {
+  if (!isRec(served) || !isRec(stored) || !isRec(record) || !isRec(overrides)) return served;
+  const veil = isRec(overrides.$veil) ? overrides.$veil : {};
+  const deltas = Array.isArray(veil.deltas) ? veil.deltas : null;
+  if (!deltas || !deltas.some((d) => isRec(d) && typeof d.address === 'string' && /^(card|field):event:/.test(d.address))) return served;
+  if (!hiddenPowerNamesOf(record).length) return served;
+  /** @type {any} */
+  const out = JSON.parse(JSON.stringify(served));
+  /** @type {string[]} */
+  const removed = [];
+  for (const home of ['historicalEvents', 'eventsTimeline']) {
+    const sList = listAt(stored, ['history', home]);
+    const vList = listAt(out, ['history', home]);
+    if (!Array.isArray(sList) || !Array.isArray(vList)) continue;
+    /** @type {Map<number, string[]>} */
+    const hiddenAt = new Map();
+    sList.forEach((ev, i) => {
+      if (!isRec(ev) || !nameless(ev)) return;
+      const key = veilCardId('event', ev);
+      /** @type {string[]} */
+      let fields = [];
+      for (const d of deltas) {
+        if (!isRec(d) || typeof d.hidden !== 'boolean' || typeof d.address !== 'string' || d.address.length > 300) continue;
+        let targets;
+        if (d.address === `card:event:${key}`) targets = ['description', 'lastingEffects', 'hooks'];
+        else if (d.address.startsWith(`field:event:${key}:`)) {
+          const fld = d.address.slice(`field:event:${key}:`.length);
+          if (!fld || fld.includes(':')) continue;
+          targets = [fld];
+        } else continue;
+        for (const tg of targets) {
+          if (EVENT_FLOOR.includes(tg)) continue;
+          fields = fields.filter((f) => f !== tg);
+          if (d.hidden) fields.push(tg);
+        }
+      }
+      if (fields.length) hiddenAt.set(i, fields);
+    });
+    if (!hiddenAt.size) continue;
+    const all = [...new Set([...hiddenAt.values()].flat())];
+    vList.forEach((ev, i) => {
+      if (!isRec(ev)) return;
+      const fields = sList.length === vList.length ? (hiddenAt.get(i) || []) : (nameless(ev) ? all : []);
+      for (const f of fields) {
+        for (const k of eventKeysOf(f)) {
+          if (EVENT_FLOOR.includes(k) || !Object.hasOwn(ev, k)) continue;
+          textsOf(ev[k], removed);
+          delete ev[k];
+        }
+      }
+    });
+  }
+  const texts = [...new Set(removed.filter((t) => t.length >= 12).map(foldCase))];
+  if (texts.length) {
+    for (const path of COMPOSED) {
+      const segs = path.split('.');
+      const last = /** @type {string} */ (segs.pop());
+      const owner = segs.reduce((/** @type {any} */ cur, seg) => (isRec(cur) ? cur[seg] : undefined), out);
+      if (!isRec(owner) || !Object.hasOwn(owner, last)) continue;
+      if (leavesOf(owner[last]).some((l) => texts.some((t) => foldCase(l).includes(t)))) delete owner[last];
+    }
+  }
+  return out;
 }
