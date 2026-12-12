@@ -9073,3 +9073,29 @@ The pick-up file beside this one is kept current; this file is the record of rul
     look's lane; then SERVER-VEIL CHECK 3 after the veil's last builder; a reader of the Create lane; the houses' next
     seat (its start file once K7 and the colon are built); T-68's table; a security reader; then the measure of the
     powers' names and the writing pass (E-119 point 3 (c)).
+- **E-125 R4 CURED AND THE VEIL'S HASH RUN STARTED; ANIMAL FEED BUILT AND ACCEPTED; LOOK LEDGER 9 SEATED; THE OWNER
+  TOLD OF THE COLON (written 17:53 UTC on 2026-12-12).**
+  - 1. PUSH 121 LANDED at 17:37:12 UTC: the record's remote equal to its head at
+    `497b26d66b5f1d4bc90b6748edf2bdb85b9c6d4e` (E-124 with `prompts/START-LOOK-LEDGER-9.txt`). The hook exited 0.
+  - 2. LOOK LEDGER 9 SEATED BY POINTER at 17:37 UTC, `session_01FE9mEvP7rbj2yYQq2CZhLa`, in LOOK LEDGER 8's place, the
+    expected tip `988aa5c6c3`. Its seating message names the people's lane at `0bbf67c88e` and the houses' at
+    `ff035b0a22`, both waiting on the colon and on K7, and puts the colon first. THE OWNER WAS TOLD at 17:37 UTC in
+    the chat, with no question: a colon after every label its value follows; a label alone on its line bare, and
+    "Via"; the earlier rule reversed, and why; the colon in the printed text; built first; the people's page and the
+    houses' pages at their next seats; his pictures, old beside new, when built.
+  - 3. SUPPLY 6'S BASE HELD (queued 17:31:50 UTC): its checkout 50 commits behind the expected tip, fast-forwarded as
+    the start file asks; the five supply files 743 of 743; ratchet 167, strict 1113, lint 0; no red at the base. UNIT
+    AF PUSHED `bd27104d52` (queued 17:44:50 UTC): animal feed raw, given by grazing land, alpine pasture, grain fields
+    and the fertile floodplain and by no other ground, made by no house; list W's held set empty. Red 3 of 745 first,
+    then 745 of 745; five plants red, digests equal. THE RUN is the count to the town: made in 361 towns, a MUST sale
+    in 132, brought in at town and above in 40, 31 and 38 (45, 58 and 65 before); every one of the 191 towns that
+    moved moves by animal feed alone. Law 1 falls 168 to 109 for the feed; law 2 and law 10 rise by the 132 sales the
+    record does not yet name, the gap the engine step closes. READ WHOLE AND ACCEPTED (sent 17:45 UTC). It goes on to
+    the grove's count.
+  - 4. SERVER-VEIL 20 CURED R4 at `df1ea1b6bb` (queued 17:50:41 UTC): ten arms red first and green, the arm file 21 of
+    21, eight plants red with digests equal, the gates as its STATE names them. ACCEPTED ON A FORM READ (the commit
+    message and STATE), as R13 was (E-122 point 3); the third reader reads every cure again before anything of the
+    veil ships. ITS HASH RUN STARTED at 17:51 UTC, from `38d5380df1` to `df1ea1b6bb`, its end expected near 19:20 UTC;
+    the seat ends its turn until then, then pushes the run's result alone and closes. R4: TWO FURTHER POINTS WENT TO
+    THE CHAIR BY MESSAGE AND WERE RULED BY MESSAGE at 17:52 UTC; nothing of them is written here.
+  - 5. THE COUNT IS FOUR: SUPPLY 6, ENGINE STEP 2, SERVER-VEIL 20, LOOK LEDGER 9. The queue as E-124 point 6 gives it.
