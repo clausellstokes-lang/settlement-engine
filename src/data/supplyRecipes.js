@@ -14,12 +14,25 @@
  * here that make one, and trade where the good's kind is carried (supplyGoods.js :: CARRIED_KINDS). A handoff is derived
  * where one house makes what another needs. What a house takes and gives is derived too (takesOf, givesOf).
  *
- * THE GROUNDS (R5): one entry a ground of RESOURCE_DATA. `gives` the goods it gives (OWED: proposed in G2b, since today's
- * commodities are tags and not goods); `standsInFor` the grounds it stands in for, from the lines' substitute grounds
- * (SUPPLY_CHAIN_NEEDS :: resourceSubstitutes): for a good both give, the ground stood in for is the one wanted.
+ * G2b (SUPPLY 2; the chair's rulings E-92 point 3 and E-94 point 5) adds four closed fields to a recipe: `wins` (the
+ * grounds whose goods the house wins, any one serves; it counts as one of the three needs; the house makes what that
+ * ground gives here, by derivation, and its `makes` lists only what it adds, as the quarry's cut stone); `uses` (at most
+ * three lists, ordered like a need: what the house takes where it is made here and NEVER BUYS; it is never brought in,
+ * never makes the house short and never stops a sale); `tradeHouse` (true: the one shape of a house whose work is
+ * trade itself; it gives a service and takes no good of the trade). No house needs or uses what it makes.
  *
- * SUPPLY_RECIPES_OWED: the catalogue ids still without a recipe, waiting on the chair's ruling of G2b's table. It may
- * only shrink.
+ * THE GROUNDS (R5): one entry a ground of RESOURCE_DATA. `gives` the goods it gives (G2b batch 1, ruled E-94 point 5;
+ * a ground gives its goods with no house that wins it, and a terrain gives none); `standsInFor` the grounds it stands
+ * in for, from the lines' substitute grounds (SUPPLY_CHAIN_NEEDS :: resourceSubstitutes), but a pair whose grounds share
+ * no good, which stands in for nothing (four, removed by E-94 point 5): for a good both give, the ground stood in for is
+ * the one wanted.
+ *
+ * SUPPLY_PLACE_GIVES: the facts of the place that give a condition (E-90 point 5, accepted in form; E-94 point 5):
+ * `water:river`, `water:coast` (facts/water.js :: waterOf, as economy/viability.js :: deriveWaterDependencyAnalysis
+ * reads water for a works), `route:<road|river|port|crossroads>` (facts/terrain.js :: tradeRouteOf). A condition's
+ * other sources are the grounds' `gives` and a recipe's `makes` (the water rows).
+ *
+ * SUPPLY_RECIPES_OWED: the catalogue ids still without a recipe. It may only shrink, and is EMPTY since G2b batch 2.
  *
  * READ BY NOTHING under src: tests/joins/supplyRecipes.test.js and the supply program's tools read it.
  */
@@ -32,6 +45,9 @@ import { SUPPLY_GOODS, CARRIED_KINDS } from './supplyGoods.js';
  *   doesWorkOf: readonly string[],
  *   facts: 'tables' | 'ruled',
  *   ruling?: string,
+ *   wins?: readonly string[],
+ *   uses?: readonly (readonly string[])[],
+ *   tradeHouse?: true,
  * }} SupplyRecipe
  */
 /** @typedef {{ gives: readonly string[], standsInFor: readonly string[] }} SupplyGround */
@@ -39,133 +55,548 @@ import { SUPPLY_GOODS, CARRIED_KINDS } from './supplyGoods.js';
 /** @param {SupplyRecipe} r @returns {Readonly<SupplyRecipe>} */
 const recipe = (r) => Object.freeze({
   ...r,
+  ...(r.wins ? { wins: Object.freeze([...r.wins]) } : {}),
+  ...(r.uses ? { uses: Object.freeze(r.uses.map((n) => Object.freeze([...n]))) } : {}),
   needs: Object.freeze(r.needs.map((n) => Object.freeze([...n]))),
   makes: Object.freeze([...r.makes]),
   doesWorkOf: Object.freeze([...r.doesWorkOf]),
 });
 
-/** @param {string[]} standsInFor @returns {Readonly<SupplyGround>} */
-const ground = (standsInFor) => Object.freeze({ gives: Object.freeze([]), standsInFor: Object.freeze(standsInFor) });
+/** @param {string[]} gives @param {string[]} standsInFor @returns {Readonly<SupplyGround>} */
+const ground = (gives, standsInFor) => Object.freeze({ gives: Object.freeze(gives), standsInFor: Object.freeze(standsInFor) });
 
 // ── THE TABLES' OWN (G2a). The glassblower: RESOURCE_CHAINS.sand names it its only processor, takes glass sand and makes
 // windows, bottles and decorative glass. The measure's 66 whole recipes rest on likenesses of names but for four, and
 // three of those four were circular (SUPPLY 1's STATE, G2a); every other house waits on G2b.
 const GLASSBLOWER = recipe({ needs: [['glass_sand']], makes: ['window_glass', 'glassware', 'decorative_glass'], doesWorkOf: [], facts: 'tables' });
 
+// ── G2b BATCH 1, RULED (E-94 point 5): the owner's sample city, the seven cases, the houses of trade. One const a
+// written recipe; an id that shares one names its const. The rows and each fact's mark:
+// docs/chair/2026-12-11/eighteenth/supply/data/G2b-batch1.tsv.
+const R_ALCHEMIST_QUARTER = recipe({ needs: [['herbs'], ['precious_metals', 'bar_iron']], makes: ['alchemical_products', 'potions', 'reagents'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_ALMSHOUSE = recipe({ needs: [['grain', 'bread']], makes: ['worship'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_APOTHECARY_DISTRICT = recipe({ uses: [['honey']], needs: [['herbs']], makes: ['medicines', 'herbal_remedies', 'healing'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_AQUEDUCT_OR_WATER_SYSTEM = recipe({ needs: [], makes: ['fresh_water'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: a water row: it draws the place\'s water' });
+const R_ASSAY_OFFICE = recipe({ uses: [['precious_metals', 'precious_ore']], needs: [], makes: ['assay_certificates'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: an assay: its work depends on no supply' });
+const R_BAKERS_5_15 = recipe({ uses: [['charcoal', 'firewood']], needs: [['flour', 'grain']], makes: ['bread'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_BANKING_HOUSES = recipe({ needs: [['precious_metals']], makes: ['finance'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_BARDIC_COLLEGE = recipe({ needs: [], makes: ['teaching', 'entertainment'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: music and teaching: instruments have no good' });
+const R_BEAST_TRAINERS = recipe({ uses: [['meat', 'animal_feed']], needs: [['livestock', 'draft_horses']], makes: ['trained_horses', 'hunting_dogs', 'trained_falcons'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_BLACK_MARKET = recipe({ needs: [], makes: ['crime'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: a market of crime: no house of crime makes a carried good' });
+const R_BOWYERS_FLETCHERS_GUILD = recipe({ needs: [['yew_wood', 'bow_staves'], ['ash_wood', 'arrow_shafts'], ['feathers']], makes: ['bows', 'arrows', 'crossbow_bolts'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_BROTHEL_RED_LIGHT_DISTRICT = recipe({ uses: [['wine', 'ale', 'beer']], needs: [], makes: ['entertainment'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: its work depends on no supply' });
+const R_BURIAL_GROUNDS_AND_CHARNEL_HOUSE = recipe({ needs: [], makes: ['worship'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: a ground of the dead: its work takes no carried supply' });
+const R_BUTCHERS_3_8 = recipe({ needs: [['livestock', 'game_meat']], makes: ['meat', 'raw_hides', 'tallow'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_CARAVAN_MASTERS_EXCHANGE = recipe({ needs: [['trade_access'], ['finance']], makes: ['commerce', 'transport'], doesWorkOf: [], tradeHouse: true, facts: 'ruled', ruling: 'E-94 point 5' });
+const R_CARAVANEER_S_POST = recipe({ needs: [['trade_access']], makes: ['commerce', 'transport'], doesWorkOf: [], tradeHouse: true, facts: 'ruled', ruling: 'E-94 point 5' });
+const R_CARAVANSERAI = recipe({ needs: [['trade_access'], ['animal_feed', 'grain']], makes: ['hospitality', 'commerce'], doesWorkOf: [], tradeHouse: true, facts: 'ruled', ruling: 'E-94 point 5' });
+const R_CARPENTERS_5_15 = recipe({ needs: [['sawn_timber', 'timber']], makes: ['building', 'furniture'], doesWorkOf: ['cooper'], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_CARTOGRAPHER_S_GUILD = recipe({ needs: [['paper']], makes: ['maps'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_CHANDLER = recipe({ needs: [['tallow', 'beeswax']], makes: ['candles', 'soap'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_CHARCOAL_BURNER = recipe({ needs: [['timber', 'firewood']], makes: ['charcoal'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_CITADEL = recipe({ needs: [['cut_stone', 'stone'], ['arms', 'bar_iron'], ['grain', 'bread']], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_CITY_GRANARIES = recipe({ needs: [['grain']], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: a store: it hands on the grain it takes, unchanged' });
+const R_CITY_HALL = recipe({ uses: [['paper']], needs: [], makes: ['governance', 'justice'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: rule and record: its work depends on no supply' });
+const R_CITY_WALLS_AND_GATES = recipe({ needs: [['cut_stone', 'stone']], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_COACHING_INN = recipe({ needs: [['ale', 'beer', 'wine', 'grain'], ['grain', 'bread', 'meat'], ['animal_feed', 'grain']], makes: ['hospitality', 'transport'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_COBBLER_S_GUILD = recipe({ needs: [['leather']], makes: ['boots'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_COOPER = recipe({ needs: [['timber', 'sawn_timber']], makes: ['barrels'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_CRAFT_GUILDS_30_80 = recipe({ needs: [['precious_metals'], ['glass']], makes: ['mirrors', 'decorative_items'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_CUSTOMS_HOUSE = recipe({ needs: [['trade_access']], makes: ['tolls'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_DAILY_MARKETS = recipe({ needs: [], makes: ['commerce'], doesWorkOf: [], tradeHouse: true, facts: 'ruled', ruling: 'E-94 point 5: a market of the town\'s own exchange: it takes no carried supply and needs no road' });
+const R_DOCKS_PORT_FACILITIES = recipe({ needs: [['timber', 'sawn_timber', 'ship_timber']], makes: ['transport', 'building'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_DUNGEON_DELVING_SUPPLY_DISTRICT = recipe({ uses: [['rope']], needs: [['arms', 'bar_iron'], ['precious_metals']], makes: ['fine_arms', 'hunting_equipment'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_ENCHANTER_S_SHOP = recipe({ uses: [['gems', 'precious_metals']], needs: [['reagents']], makes: ['magic'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_FISH_MARKET = recipe({ needs: [['fish', 'salted_fish']], makes: ['commerce'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_FRONT_BUSINESSES = recipe({ needs: [], makes: ['crime'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: covers for crime: no carried supply of their own' });
+const R_FULLER = recipe({ needs: [['cloth']], makes: ['finished_cloth'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_FURRIER_S_DISTRICT = recipe({ needs: [['furs']], makes: ['clothing'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_GARRISON = recipe({ needs: [['grain', 'bread', 'meat'], ['arms', 'bar_iron'], ['charcoal', 'coal']], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_GUILD_CONSORTIUM = recipe({ needs: [], makes: ['governance'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: a body of guild masters: rule takes no carried supply' });
+const R_HIRED_BLADES = recipe({ uses: [['arms']], needs: [], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: fighters for hire: their work depends on no supply' });
+const R_HOUSING_500_4000_HOUSEHOLDS = recipe({ needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: a dwelling: no supply and nothing made (E-89)' });
+const R_INNS_AND_TAVERNS_DISTRICT = recipe({ needs: [['ale', 'beer', 'wine', 'grain'], ['grain', 'bread', 'meat']], makes: ['hospitality'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_INTERNATIONAL_TRADE_CENTER = recipe({ needs: [['trade_access', 'harbour']], makes: ['commerce', 'finance'], doesWorkOf: [], tradeHouse: true, facts: 'ruled', ruling: 'E-94 point 5' });
+const R_LUXURY_GOODS_QUARTER = recipe({ needs: [['precious_metals'], ['gems', 'cut_gems'], ['fine_cloth']], makes: ['jewellery', 'clothing', 'decorative_items'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_MAJOR_ANNUAL_FAIRS = recipe({ needs: [['trade_access'], ['finance']], makes: ['commerce'], doesWorkOf: [], tradeHouse: true, facts: 'ruled', ruling: 'E-94 point 5' });
+const R_MERCHANT_GUILDS_15_40 = recipe({ needs: [['trade_access']], makes: ['commerce'], doesWorkOf: [], tradeHouse: true, facts: 'ruled', ruling: 'E-94 point 5' });
+const R_MILL = recipe({ needs: [['grain']], makes: ['flour'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_MILLS_2_5 = recipe({ needs: [['grain'], ['water_power']], makes: ['flour'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_MULTIPLE_ADVENTURERS_GUILDS = recipe({ uses: [['arms', 'fine_arms'], ['potions', 'herbal_remedies']], needs: [], makes: ['adventuring', 'defence'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: adventurers: their work depends on no supply' });
+const R_MULTIPLE_COURTHOUSES = recipe({ uses: [['paper']], needs: [], makes: ['justice'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: courts: their work depends on no supply' });
+const R_MULTIPLE_CRIMINAL_FACTIONS = recipe({ needs: [], makes: ['crime'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: gangs: their work takes no carried supply' });
+const R_MULTIPLE_MONASTERIES = recipe({ uses: [['candles', 'incense'], ['paper']], needs: [], makes: ['worship', 'books', 'healing'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: a house of prayer: its work depends on no supply' });
+const R_PARISH_CHURCHES_10_30 = recipe({ uses: [['candles', 'incense']], needs: [], makes: ['worship'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: a house of prayer: its work depends on no supply' });
+const R_POST_RELAY_STATION = recipe({ needs: [['draft_horses'], ['animal_feed', 'grain']], makes: ['information'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_POTTER = recipe({ needs: [['clay'], ['firewood', 'peat', 'charcoal']], makes: ['pottery'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_PROFESSIONAL_CITY_WATCH = recipe({ needs: [['arms', 'bar_iron'], ['charcoal', 'coal', 'firewood']], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_PUBLIC_BATHHOUSE = recipe({ uses: [['firewood', 'charcoal', 'coal']], needs: [['fresh_water']], makes: ['hospitality'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_RIVER_BOATYARD = recipe({ needs: [['ship_timber', 'sawn_timber', 'timber'], ['rope']], makes: ['river_craft', 'fishing_boats'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_RIVER_FERRY = recipe({ uses: [['river_craft']], needs: [], makes: ['transport'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: a crossing: its work depends on no supply' });
+const R_ROOKERY = recipe({ uses: [['grain']], needs: [], makes: ['information'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: a loft of message birds: its work depends on no supply' });
+const R_SAGE_S_QUARTER = recipe({ uses: [['rare_texts']], needs: [['paper', 'paper_materials']], makes: ['teaching', 'books', 'information'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_SAWMILL_COMMERCIAL = recipe({ needs: [['timber', 'ship_timber']], makes: ['sawn_timber'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_SCROLL_SCRIBE = recipe({ needs: [['paper'], ['reagents']], makes: ['magic'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_SEWAGE_SYSTEM = recipe({ needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: drainage under the streets: nothing taken, nothing carried out' });
+const R_SPECIALIZED_METALWORKERS = recipe({ needs: [['bar_iron', 'iron_ore'], ['charcoal', 'coal'], ['precious_metals']], makes: ['fine_arms', 'arms', 'jewellery'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_STABLE_DISTRICT = recipe({ needs: [['animal_feed', 'grain'], ['draft_horses', 'livestock']], makes: ['hospitality', 'transport'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_STONE_QUARRY = recipe({ wins: ['stone_quarry'], needs: [], makes: ['cut_stone'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_TAILOR_S_GUILD = recipe({ needs: [['finished_cloth', 'cloth']], makes: ['clothing', 'livery'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_TANNERY = recipe({ needs: [['raw_hides'], ['fresh_water']], makes: ['leather'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_TOLL_BRIDGE = recipe({ uses: [['stone', 'timber']], needs: [['trade_access']], makes: ['tolls'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_TOWN_CRIER = recipe({ needs: [], makes: ['information'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: a voice in the square: it takes no carried supply' });
+const R_WAREHOUSE_DISTRICT = recipe({ needs: [['trade_access']], makes: ['transport'], doesWorkOf: [], tradeHouse: true, facts: 'ruled', ruling: 'E-94 point 5' });
+const R_WEAVERS_TEXTILE_WORKERS = recipe({ needs: [['wool', 'flax']], makes: ['cloth'], doesWorkOf: ['tailor_s_guild', 'dyer'], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_WIZARD_S_TOWER = recipe({ uses: [['paper', 'books']], needs: [['ley_line'], ['reagents']], makes: ['magic', 'teaching'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_WORKHOUSE = recipe({ needs: [['grain', 'bread']], makes: ['labour'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+
+
+// ── G2b BATCH 2, RULED (the chair's ruling of batch 2, its message of 06:59 UTC on 2026-12-12): every other house. An
+// id that shares a recipe of batch 1 names that const. The rows and each fact's mark:
+// docs/chair/2026-12-11/eighteenth/supply/data/G2b-batch2-{economy,civic,other}.tsv.
+const R_ACCESS_TO_EXTERNAL_MILL = recipe({ needs: [['grain']], makes: ['flour'], doesWorkOf: ['mill'], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_ACCESS_TO_PARISH_CHURCH = recipe({ needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): worship is had at another settlement\'s church: nothing taken, nothing carried' });
+const R_AIRSHIP_DOCKING_HIGH_MAGIC = recipe({ uses: [['sawn_timber', 'timber']], needs: [], makes: ['transport'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): mooring towers: their work depends on no supply' });
+const R_ALCHEMIST_SHOP = recipe({ needs: [['herbs']], makes: ['potions', 'alchemical_products'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_ALE_HOUSE = recipe({ needs: [['ale', 'beer', 'malt', 'grain']], makes: ['hospitality'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_APOTHECARY = recipe({ needs: [['herbs']], makes: ['herbal_remedies', 'medicines'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_BANDIT_AFFILIATE = recipe({ needs: [], makes: ['crime'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): criminal work: it takes no carried supply' });
+const R_BARGE_AND_RIVER_TRANSPORT_COMPANY = recipe({ uses: [['river_craft']], needs: [], makes: ['transport'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): a fleet on the river: its work depends on no supply' });
+const R_BEEKEEPER = recipe({ needs: [], makes: ['honey', 'beeswax'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): its own hives forage the land: it takes no supply' });
+const R_BLACKSMITH = recipe({ needs: [['bar_iron', 'iron_ore'], ['charcoal', 'coal']], makes: ['tools', 'nails', 'metal_goods'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_BREWER = recipe({ needs: [['malt', 'grain'], ['hops'], ['fresh_water']], makes: ['ale', 'beer'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_BRICKMAKER = recipe({ needs: [['clay'], ['firewood', 'peat', 'coal', 'charcoal']], makes: ['bricks', 'roof_tiles'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_CARPENTER = recipe({ needs: [['sawn_timber', 'timber']], makes: ['building', 'furniture'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_CARRIERS_GUILD = recipe({ needs: [['trade_access'], ['draft_horses', 'pack_animals'], ['animal_feed', 'grain']], makes: ['transport'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_CATHEDRAL_10_000_ONLY = recipe({ uses: [['candles', 'incense']], needs: [['cut_stone', 'stone']], makes: ['worship'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_CHARLATAN_FORTUNE_TELLERS = recipe({ needs: [], makes: ['entertainment'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): readings for coin: no supply' });
+const R_CHRONICLERS_EXCHANGE = recipe({ uses: [['paper']], needs: [['trade_access']], makes: ['information'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_CITIZEN_MILITIA = recipe({ needs: [['arms', 'bar_iron']], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_CITY_ADMINISTRATION = recipe({ uses: [['paper']], needs: [], makes: ['governance'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): clerks and officers: their work depends on no supply' });
+const R_COLOSSEUM_ARENA = recipe({ uses: [['arms']], needs: [], makes: ['entertainment'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): games and fights: their work depends on no supply' });
+const R_COMMON_GRAZING_LAND = recipe({ wins: ['grazing_land', 'fertile_floodplain'], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_CRAFT_GUILDS_100_150 = recipe({ needs: [['precious_metals'], ['gems', 'cut_gems'], ['bar_iron']], makes: ['jewellery', 'decorative_items', 'metal_goods'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_CRAFT_GUILDS_5_15 = recipe({ needs: [], makes: ['governance'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): a body of guilds that regulates: it takes no carried supply' });
+const R_DAIRY_FARMER = recipe({ needs: [['livestock']], makes: ['dairy', 'cheese'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_DRAGON_RESIDENT = recipe({ uses: [['livestock']], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): a wyrm in the city: it eats, and gives nothing the town trades' });
+const R_DREAM_PARLORS_HIGH_MAGIC = recipe({ needs: [], makes: ['entertainment', 'magic'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): dream-walking: it takes no carried supply' });
+const R_DRUID_CIRCLE = recipe({ needs: [], makes: ['worship'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): the land is its temple: it takes no carried supply' });
+const R_DYER = recipe({ needs: [['cloth'], ['dyes'], ['fresh_water']], makes: ['finished_cloth'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_ELDER_GROVE_COUNCIL = recipe({ needs: [], makes: ['governance', 'worship'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): a council of druids: it takes no carried supply' });
+const R_FARMLAND = recipe({ wins: ['grain_fields', 'fertile_floodplain'], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_FISHER_S_LANDING = recipe({ wins: ['fishing_grounds', 'river_fish'], uses: [['salt']], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_FISHING_COMMUNITY = recipe({ wins: ['fishing_grounds', 'river_fish'], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_FISHMONGER = recipe({ needs: [['fish'], ['salt']], makes: ['salted_fish'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_FREE_COMPANY_HALL = recipe({ needs: [['arms', 'bar_iron'], ['grain', 'bread', 'meat']], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_GAMBLING_DEN = recipe({ needs: [], makes: ['entertainment'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): games of chance: no carried supply' });
+const R_GATES_IF_WALLED = recipe({ needs: [], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): gatekeepers at the walls\' gates: no supply of their own' });
+const R_GLADIATORIAL_SCHOOL = recipe({ uses: [['arms'], ['grain', 'bread', 'meat']], needs: [], makes: ['entertainment', 'teaching'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): a school of fighters: its work depends on no supply' });
+const R_GLASSMAKERS = recipe({ uses: [['charcoal', 'coal', 'firewood']], needs: [['glass_sand', 'sand']], makes: ['window_glass', 'glassware', 'mirrors'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_GOLEM_WORKFORCE = recipe({ needs: [], makes: ['labour'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): constructed servants: no supply' });
+const R_GREAT_LIBRARY = recipe({ needs: [['paper', 'books'], ['rare_texts', 'recovered_artefacts']], makes: ['teaching', 'information'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_HARBOUR_MASTER_S_OFFICE = recipe({ needs: [['harbour', 'trade_access']], makes: ['tolls', 'governance'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_HEDGE_WIZARD = recipe({ needs: [['reagents', 'herbs']], makes: ['magic'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_HIRELING_HALL = recipe({ needs: [], makes: ['labour'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): a job board for porters: it takes no carried supply' });
+const R_HOUSEHOLD_LEVY = recipe({ needs: [], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): householders muster with their own bows and tools: no supply' });
+const R_HUMAN_TRAFFICKING_NETWORK = recipe({ needs: [], makes: ['crime'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): clandestine logistics: no house of crime makes or takes a carried good' });
+const R_HUNTER_S_LODGE = recipe({ wins: ['hunting_grounds'], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_JEWELLER = recipe({ needs: [['precious_metals'], ['gems', 'cut_gems']], makes: ['jewellery'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_KIDNAPPING_RING = recipe({ needs: [], makes: ['crime'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): crime against persons: no house of crime makes or takes a carried good' });
+const R_LARGE_PRISON = recipe({ uses: [['grain', 'bread']], needs: [], makes: ['justice'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): a prison: its work depends on no supply' });
+const R_LISTENING_POST = recipe({ needs: [['trade_access']], makes: ['information'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_MAJOR_HOSPITAL = recipe({ needs: [['herbs'], ['linen', 'cloth']], makes: ['healing'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_MALTSTER = recipe({ needs: [['grain']], makes: ['malt'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_MASSIVE_WALLS_AND_FORTIFICATIONS = recipe({ needs: [['cut_stone', 'stone'], ['bar_iron']], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_MAYOR_AND_COUNCIL = recipe({ needs: [], makes: ['governance'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): rule by council or custom: it takes no carried supply' });
+const R_MESSAGE_NETWORK_HIGH_MAGIC = recipe({ needs: [], makes: ['information'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): speaking stones: no supply' });
+const R_MIDWIFE = recipe({ needs: [['herbs']], makes: ['healing'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_MINE = recipe({ wins: ['iron_deposits', 'coal_deposits', 'stone_quarry'], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_MINT = recipe({ needs: [['precious_metals', 'coin_blanks']], makes: ['finance'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_PACK_ANIMAL_TRADER = recipe({ needs: [['pack_animals', 'draft_horses', 'camels'], ['animal_feed', 'grain']], makes: ['transport'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_PALISADE = recipe({ needs: [['timber']], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_PAWNBROKER = recipe({ needs: [], makes: ['finance'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): lends against pledges: it takes no carried supply' });
+const R_PEAT_CUTTER = recipe({ wins: ['marshlands', 'coal_deposits'], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_PLANAR_EMBASSY = recipe({ needs: [['ley_line']], makes: ['diplomatic_access', 'planar_access', 'information'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_PLANAR_TRADERS = recipe({ needs: [['planar_access']], makes: ['extraplanar_goods'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_PRINTING_HOUSE = recipe({ needs: [['paper', 'rags']], makes: ['books', 'broadsheets', 'information'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_ROPEMAKER = recipe({ needs: [['flax', 'reeds']], makes: ['rope'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_SALT_WORKS = recipe({ wins: ['salt_flats', 'desert_salt'], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_SHEPHERD = recipe({ wins: ['grazing_land', 'alpine_pasture'], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_SHIPYARD = recipe({ needs: [['ship_timber', 'timber', 'sawn_timber'], ['bar_iron', 'nails']], makes: ['ships', 'coastal_craft', 'building'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_SLAVE_MARKET = recipe({ needs: [['enslaved_people']], makes: ['labour'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_SMALL_HOSPITAL = recipe({ needs: [['herbs']], makes: ['healing'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_SMALL_PRISON_STOCKS = recipe({ needs: [], makes: ['justice'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): cells and stocks: it takes no carried supply' });
+const R_SMELTER = recipe({ needs: [['iron_ore'], ['charcoal', 'coal']], makes: ['bar_iron', 'pig_iron'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_SMUGGLING_NETWORK = recipe({ needs: [['trade_access']], makes: ['crime'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_STABLE_MASTER = recipe({ needs: [['animal_feed', 'grain'], ['draft_horses', 'livestock']], makes: ['trained_horses', 'hospitality'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_STABLE_YARD = recipe({ needs: [['animal_feed', 'grain']], makes: ['hospitality'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_TELEPORTATION_CIRCLE = recipe({ needs: [['ley_line']], makes: ['magic'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_THATCHER = recipe({ uses: [['reeds']], needs: [], makes: ['building'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): a roofer: its work depends on no supply' });
+const R_THEATERS = recipe({ uses: [['candles'], ['cloth', 'fine_cloth']], needs: [], makes: ['entertainment'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): a stage: its work depends on no supply' });
+const R_TRAVELING_PERFORMERS = recipe({ needs: [], makes: ['entertainment'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): players and musicians: no carried supply' });
+const R_VETERAN_S_LODGE = recipe({ needs: [['ale', 'beer', 'wine']], makes: ['hospitality', 'defence'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_VILLAGE_SCRIBE = recipe({ needs: [['paper']], makes: ['information'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_VINTNER = recipe({ needs: [], makes: ['wine', 'vinegar'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): its own vines: no ground of today reads grapes (RC.grapes depends on "hillside vineyards")' });
+const R_WARDEN_S_LODGE = recipe({ needs: [], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): rangers live off the wild they watch: no carried supply' });
+const R_WAYSIDE_SHRINE = recipe({ needs: [], makes: ['worship'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): a prayer marker: it takes no carried supply' });
+const R_WAYSTATION = recipe({ needs: [['trade_access'], ['animal_feed', 'grain']], makes: ['hospitality'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_WHISPER_MARKET = recipe({ needs: [], makes: ['information', 'crime'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): brokers of knowledge: no carried supply' });
+const R_WILDFOWLER = recipe({ wins: ['marshlands', 'hunting_grounds'], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_WOODCARVER = recipe({ needs: [['timber', 'sawn_timber']], makes: ['decorative_items'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_WOODCUTTER_S_CAMP = recipe({ wins: ['managed_forest', 'mountain_timber', 'shipbuilding_timber'], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+
 /** One entry a catalogue id. @type {Readonly<Record<string, Readonly<SupplyRecipe>>>} */
 export const SUPPLY_RECIPES = Object.freeze({
   glassblower: GLASSBLOWER,
+  alchemist_quarter: R_ALCHEMIST_QUARTER,
+  almshouse: R_ALMSHOUSE,
+  annual_fair: R_MERCHANT_GUILDS_15_40,
+  apothecary_district: R_APOTHECARY_DISTRICT,
+  aqueduct_or_water_system: R_AQUEDUCT_OR_WATER_SYSTEM,
+  assay_office: R_ASSAY_OFFICE,
+  auction_house: R_DAILY_MARKETS,
+  bakers_5_15: R_BAKERS_5_15,
+  banking_houses: R_BANKING_HOUSES,
+  bardic_college: R_BARDIC_COLLEGE,
+  beast_trainers: R_BEAST_TRAINERS,
+  black_market: R_BLACK_MARKET,
+  bowyers_fletchers_guild: R_BOWYERS_FLETCHERS_GUILD,
+  brothel_red_light_district: R_BROTHEL_RED_LIGHT_DISTRICT,
+  burial_grounds_and_charnel_house: R_BURIAL_GROUNDS_AND_CHARNEL_HOUSE,
+  butchers_3_8: R_BUTCHERS_3_8,
+  caravan_masters_exchange: R_CARAVAN_MASTERS_EXCHANGE,
+  caravaneer_s_post: R_CARAVANEER_S_POST,
+  caravanserai: R_CARAVANSERAI,
+  carpenters_5_15: R_CARPENTERS_5_15,
+  cartographer_s_guild: R_CARTOGRAPHER_S_GUILD,
+  chandler: R_CHANDLER,
+  charcoal_burner: R_CHARCOAL_BURNER,
+  citadel: R_CITADEL,
+  city_granaries: R_CITY_GRANARIES,
+  city_hall: R_CITY_HALL,
+  city_walls_and_gates: R_CITY_WALLS_AND_GATES,
+  coaching_inn: R_COACHING_INN,
+  cobbler: R_COBBLER_S_GUILD,
+  cobbler_s_guild: R_COBBLER_S_GUILD,
+  cooper: R_COOPER,
+  craft_guilds_30_80: R_CRAFT_GUILDS_30_80,
+  customs_house: R_CUSTOMS_HOUSE,
+  daily_markets: R_DAILY_MARKETS,
+  district_markets_5_10: R_DAILY_MARKETS,
+  docks_port_facilities: R_DOCKS_PORT_FACILITIES,
+  dungeon_delving_supply_district: R_DUNGEON_DELVING_SUPPLY_DISTRICT,
+  enchanter_s_shop: R_ENCHANTER_S_SHOP,
+  fish_market: R_FISH_MARKET,
+  front_businesses: R_FRONT_BUSINESSES,
+  fuller: R_FULLER,
+  furrier_s_district: R_FURRIER_S_DISTRICT,
+  garrison: R_GARRISON,
+  guild_consortium: R_GUILD_CONSORTIUM,
+  hired_blades: R_HIRED_BLADES,
+  housing_500_4000_households: R_HOUSING_500_4000_HOUSEHOLDS,
+  inns_and_taverns_district: R_INNS_AND_TAVERNS_DISTRICT,
+  international_trade_center: R_INTERNATIONAL_TRADE_CENTER,
+  luxury_goods_quarter: R_LUXURY_GOODS_QUARTER,
+  major_annual_fairs: R_MAJOR_ANNUAL_FAIRS,
+  market_square: R_DAILY_MARKETS,
+  merchant_guilds_15_40: R_MERCHANT_GUILDS_15_40,
+  merchant_guilds_3_8: R_MERCHANT_GUILDS_15_40,
+  merchant_guilds_50_100: R_MERCHANT_GUILDS_15_40,
+  merchant_warehouses: R_WAREHOUSE_DISTRICT,
+  mill: R_MILL,
+  mills_2_5: R_MILLS_2_5,
+  multiple_adventurers_guilds: R_MULTIPLE_ADVENTURERS_GUILDS,
+  multiple_courthouses: R_MULTIPLE_COURTHOUSES,
+  multiple_criminal_factions: R_MULTIPLE_CRIMINAL_FACTIONS,
+  multiple_market_squares: R_DAILY_MARKETS,
+  multiple_monasteries: R_MULTIPLE_MONASTERIES,
+  parish_churches_10_30: R_PARISH_CHURCHES_10_30,
+  periodic_market: R_DAILY_MARKETS,
+  post_relay_station: R_POST_RELAY_STATION,
+  potter: R_POTTER,
+  professional_city_watch: R_PROFESSIONAL_CITY_WATCH,
+  public_bathhouse: R_PUBLIC_BATHHOUSE,
+  river_boatyard: R_RIVER_BOATYARD,
+  river_ferry: R_RIVER_FERRY,
+  rookery: R_ROOKERY,
+  sage_s_quarter: R_SAGE_S_QUARTER,
+  sawmill_commercial: R_SAWMILL_COMMERCIAL,
+  scroll_scribe: R_SCROLL_SCRIBE,
+  sewage_system: R_SEWAGE_SYSTEM,
+  specialized_metalworkers: R_SPECIALIZED_METALWORKERS,
+  stable_district: R_STABLE_DISTRICT,
+  stone_quarry: R_STONE_QUARRY,
+  tailor_s_guild: R_TAILOR_S_GUILD,
+  tanner_established: R_TANNERY,
+  tanners: R_TANNERY,
+  tannery: R_TANNERY,
+  toll_bridge: R_TOLL_BRIDGE,
+  town_crier: R_TOWN_CRIER,
+  warehouse_district: R_WAREHOUSE_DISTRICT,
+  weavers_textile_workers: R_WEAVERS_TEXTILE_WORKERS,
+  weekly_market: R_DAILY_MARKETS,
+  wizard_s_tower: R_WIZARD_S_TOWER,
+  workhouse: R_WORKHOUSE,
+  // G2b batch 2
+  academy_of_magic: R_WIZARD_S_TOWER,
+  access_to_external_mill: R_ACCESS_TO_EXTERNAL_MILL,
+  access_to_parish_church: R_ACCESS_TO_PARISH_CHURCH,
+  advanced_water_infrastructure: R_AQUEDUCT_OR_WATER_SYSTEM,
+  adventurers_charter_hall: R_MULTIPLE_ADVENTURERS_GUILDS,
+  airship_docking_high_magic: R_AIRSHIP_DOCKING_HIGH_MAGIC,
+  alchemist_shop: R_ALCHEMIST_SHOP,
+  ale_house: R_ALE_HOUSE,
+  alehouse: R_ALE_HOUSE,
+  apothecary: R_APOTHECARY,
+  apothecary_established: R_APOTHECARY,
+  assassins_guild: R_BANDIT_AFFILIATE,
+  bandit_affiliate: R_BANDIT_AFFILIATE,
+  banking_district: R_BANKING_HOUSES,
+  barge_and_river_transport_company: R_BARGE_AND_RIVER_TRANSPORT_COMPANY,
+  barracks: R_GARRISON,
+  beekeeper: R_BEEKEEPER,
+  black_market_bazaar: R_BLACK_MARKET,
+  blacksmith: R_BLACKSMITH,
+  blacksmiths_3_10: R_BLACKSMITH,
+  bowyer_fletcher: R_BOWYERS_FLETCHERS_GUILD,
+  brewer: R_BREWER,
+  brewery: R_BREWER,
+  brickmaker: R_BRICKMAKER,
+  brothel: R_BROTHEL_RED_LIGHT_DISTRICT,
+  burial_ground: R_BURIAL_GROUNDS_AND_CHARNEL_HOUSE,
+  carpenter: R_CARPENTER,
+  carpenter_part_time: R_CARPENTER,
+  carriers_guild: R_CARRIERS_GUILD,
+  carriers_hiring_hall: R_CARRIERS_GUILD,
+  cartographer_s_workshop: R_CARTOGRAPHER_S_GUILD,
+  cathedral_10_000_only: R_CATHEDRAL_10_000_ONLY,
+  cemetery_network: R_BURIAL_GROUNDS_AND_CHARNEL_HOUSE,
+  charlatan_fortune_tellers: R_CHARLATAN_FORTUNE_TELLERS,
+  chroniclers_exchange: R_CHRONICLERS_EXCHANGE,
+  citizen_militia: R_CITIZEN_MILITIA,
+  city_administration: R_CITY_ADMINISTRATION,
+  city_state_government: R_MAYOR_AND_COUNCIL,
+  colosseum_arena: R_COLOSSEUM_ARENA,
+  common_grazing_land: R_COMMON_GRAZING_LAND,
+  communal_root_cellar: R_CITY_GRANARIES,
+  contract_killer: R_BANDIT_AFFILIATE,
+  courthouse: R_MULTIPLE_COURTHOUSES,
+  craft_guilds_100_150: R_CRAFT_GUILDS_100_150,
+  craft_guilds_5_15: R_CRAFT_GUILDS_5_15,
+  dairy_farmer: R_DAIRY_FARMER,
+  democratic_assembly: R_MAYOR_AND_COUNCIL,
+  dragon_resident: R_DRAGON_RESIDENT,
+  dream_parlors_high_magic: R_DREAM_PARLORS_HIGH_MAGIC,
+  druid_circle: R_DRUID_CIRCLE,
+  dwellings_15_100: R_HOUSING_500_4000_HOUSEHOLDS,
+  dwellings_1_8: R_HOUSING_500_4000_HOUSEHOLDS,
+  dwellings_5_25: R_HOUSING_500_4000_HOUSEHOLDS,
+  dyer: R_DYER,
+  elder_grove_council: R_ELDER_GROVE_COUNCIL,
+  farmland: R_FARMLAND,
+  fence_word_of_mouth: R_BANDIT_AFFILIATE,
+  fighting_pits: R_COLOSSEUM_ARENA,
+  fisher_s_landing: R_FISHER_S_LANDING,
+  fishing_community: R_FISHING_COMMUNITY,
+  fishmonger: R_FISHMONGER,
+  foundling_home: R_ALMSHOUSE,
+  free_company_hall: R_FREE_COMPANY_HALL,
+  gambling_den: R_GAMBLING_DEN,
+  gambling_district: R_GAMBLING_DEN,
+  gambling_halls: R_GAMBLING_DEN,
+  gates_if_walled: R_GATES_IF_WALLED,
+  gladiatorial_school: R_GLADIATORIAL_SCHOOL,
+  glassmakers: R_GLASSMAKERS,
+  golem_workforce: R_GOLEM_WORKFORCE,
+  graveyard: R_BURIAL_GROUNDS_AND_CHARNEL_HOUSE,
+  great_cathedral: R_CATHEDRAL_10_000_ONLY,
+  great_library: R_GREAT_LIBRARY,
+  guild_governance: R_GUILD_CONSORTIUM,
+  harbour_master_s_office: R_HARBOUR_MASTER_S_OFFICE,
+  head_of_household_consensus: R_MAYOR_AND_COUNCIL,
+  healer_divine_1st_level: R_SMALL_HOSPITAL,
+  hedge_wizard: R_HEDGE_WIZARD,
+  hireling_hall: R_HIRELING_HALL,
+  hospital_network: R_MAJOR_HOSPITAL,
+  household_elder: R_MAYOR_AND_COUNCIL,
+  household_levy: R_HOUSEHOLD_LEVY,
+  housing_3500_households: R_HOUSING_500_4000_HOUSEHOLDS,
+  housing_75_650_households: R_HOUSING_500_4000_HOUSEHOLDS,
+  human_trafficking_network: R_HUMAN_TRAFFICKING_NETWORK,
+  hunter_s_lodge: R_HUNTER_S_LODGE,
+  informal_elder_consensus: R_MAYOR_AND_COUNCIL,
+  inn_multiple: R_INNS_AND_TAVERNS_DISTRICT,
+  jeweller: R_JEWELLER,
+  kidnapping_ring: R_KIDNAPPING_RING,
+  large_prison: R_LARGE_PRISON,
+  listening_post: R_LISTENING_POST,
+  local_fence: R_BANDIT_AFFILIATE,
+  lord_s_appointee: R_MAYOR_AND_COUNCIL,
+  lord_s_reeve: R_MAYOR_AND_COUNCIL,
+  lord_s_steward: R_MAYOR_AND_COUNCIL,
+  mages_district: R_WIZARD_S_TOWER,
+  mages_guild: R_WIZARD_S_TOWER,
+  major_hospital: R_MAJOR_HOSPITAL,
+  major_monasteries_5_10: R_MULTIPLE_MONASTERIES,
+  maltster: R_MALTSTER,
+  massive_prison: R_LARGE_PRISON,
+  massive_walls_and_fortifications: R_MASSIVE_WALLS_AND_FORTIFICATIONS,
+  mayor_and_council: R_MAYOR_AND_COUNCIL,
+  mercenary_quarter: R_FREE_COMPANY_HALL,
+  merchant_oligarchy: R_MAYOR_AND_COUNCIL,
+  message_network_high_magic: R_MESSAGE_NETWORK_HIGH_MAGIC,
+  midwife: R_MIDWIFE,
+  mine: R_MINE,
+  mine_open_cast: R_MINE,
+  mint: R_MINT,
+  mint_official: R_MINT,
+  monastery_or_friary: R_MULTIPLE_MONASTERIES,
+  money_changers: R_BANKING_HOUSES,
+  multiple_court_buildings: R_MULTIPLE_COURTHOUSES,
+  multiple_garrisons: R_GARRISON,
+  multiple_theaters: R_THEATERS,
+  multiple_water_sources: R_AQUEDUCT_OR_WATER_SYSTEM,
+  noble_governor: R_MAYOR_AND_COUNCIL,
+  opera_house: R_THEATERS,
+  outlaw_shelter: R_BANDIT_AFFILIATE,
+  pack_animal_trader: R_PACK_ANIMAL_TRADER,
+  palace_government_complex: R_CITY_HALL,
+  palisade: R_PALISADE,
+  palisade_or_earthworks: R_PALISADE,
+  parish_burial_grounds: R_BURIAL_GROUNDS_AND_CHARNEL_HOUSE,
+  parish_church: R_PARISH_CHURCHES_10_30,
+  parish_churches_2_5: R_PARISH_CHURCHES_10_30,
+  parish_churches_50_100: R_PARISH_CHURCHES_10_30,
+  pawnbroker: R_PAWNBROKER,
+  peat_cutter: R_PEAT_CUTTER,
+  planar_embassy: R_PLANAR_EMBASSY,
+  planar_traders: R_PLANAR_TRADERS,
+  priest_resident: R_PARISH_CHURCHES_10_30,
+  printing_house: R_PRINTING_HOUSE,
+  red_light_district: R_BROTHEL_RED_LIGHT_DISTRICT,
+  resident_smith_part_time: R_BLACKSMITH,
+  ropemaker: R_ROPEMAKER,
+  royal_seat: R_CITY_HALL,
+  salt_works: R_SALT_WORKS,
+  sawmill: R_SAWMILL_COMMERCIAL,
+  shepherd: R_SHEPHERD,
+  shepherd_collective: R_SHEPHERD,
+  shipyard: R_SHIPYARD,
+  slave_market: R_SLAVE_MARKET,
+  slave_market_district: R_SLAVE_MARKET,
+  small_hospital: R_SMALL_HOSPITAL,
+  small_prison_stocks: R_SMALL_PRISON_STOCKS,
+  smelter: R_SMELTER,
+  smuggling_network: R_SMUGGLING_NETWORK,
+  smuggling_operation: R_SMUGGLING_NETWORK,
+  smuggling_waypoint: R_SMUGGLING_NETWORK,
+  stable_master: R_STABLE_MASTER,
+  stable_yard: R_STABLE_YARD,
+  state_granary_complex: R_CITY_GRANARIES,
+  street_gang: R_BANDIT_AFFILIATE,
+  subsistence_farming: R_FARMLAND,
+  tailor: R_TAILOR_S_GUILD,
+  taverns_5_20: R_INNS_AND_TAVERNS_DISTRICT,
+  teleportation_circle: R_TELEPORTATION_CIRCLE,
+  thatcher: R_THATCHER,
+  theaters: R_THEATERS,
+  thieves_guild_chapter: R_BANDIT_AFFILIATE,
+  thieves_guild_powerful: R_BANDIT_AFFILIATE,
+  town_council: R_MAYOR_AND_COUNCIL,
+  town_granary: R_CITY_GRANARIES,
+  town_hall: R_CITY_HALL,
+  town_walls: R_CITY_WALLS_AND_GATES,
+  town_watch: R_CITIZEN_MILITIA,
+  travelers_inn: R_INNS_AND_TAVERNS_DISTRICT,
+  traveling_hedge_wizard: R_HEDGE_WIZARD,
+  traveling_performers: R_TRAVELING_PERFORMERS,
+  undead_labor: R_GOLEM_WORKFORCE,
+  underground_city: R_BANDIT_AFFILIATE,
+  underground_network: R_BANDIT_AFFILIATE,
+  veteran_s_lodge: R_VETERAN_S_LODGE,
+  village_elder: R_MAYOR_AND_COUNCIL,
+  village_headman: R_MAYOR_AND_COUNCIL,
+  village_musician: R_TRAVELING_PERFORMERS,
+  village_reeve: R_MAYOR_AND_COUNCIL,
+  village_scribe: R_VILLAGE_SCRIBE,
+  village_watch: R_HOUSEHOLD_LEVY,
+  vintner: R_VINTNER,
+  warden_s_lodge: R_WARDEN_S_LODGE,
+  water_source: R_AQUEDUCT_OR_WATER_SYSTEM,
+  wayside_inn: R_INNS_AND_TAVERNS_DISTRICT,
+  wayside_shrine: R_WAYSIDE_SHRINE,
+  waystation: R_WAYSTATION,
+  whisper_market: R_WHISPER_MARKET,
+  wildfowler: R_WILDFOWLER,
+  woodcarver: R_WOODCARVER,
+  woodcutter_s_camp: R_WOODCUTTER_S_CAMP,
 });
 
 /** One entry a ground of RESOURCE_DATA. @type {Readonly<Record<string, Readonly<SupplyGround>>>} */
 export const SUPPLY_GROUNDS = Object.freeze({
-  alpine_pasture: ground(['grazing_land']),
-  ancient_grove: ground(['foraging_areas']),
-  ancient_ruins: ground([]),
-  camel_herds: ground(['grazing_land']),
-  coal_deposits: ground(['iron_deposits']),
-  crossroads_position: ground([]),
-  date_palms: ground(['grain_fields']),
-  deep_harbour: ground([]),
-  defended_pass: ground([]),
-  desert_salt: ground(['salt_flats']),
-  fertile_floodplain: ground(['grain_fields', 'grazing_land']),
-  fishing_grounds: ground([]),
-  foraging_areas: ground([]),
-  gemstone_deposits: ground(['precious_metals']),
-  glass_sand: ground([]),
-  grain_fields: ground([]),
-  grazing_land: ground([]),
-  hot_springs: ground([]),
-  hot_springs_mineral: ground([]),
-  hunting_grounds: ground(['grazing_land']),
-  iron_deposits: ground([]),
-  magical_node: ground([]),
-  managed_forest: ground([]),
-  marshlands: ground(['foraging_areas']),
-  mountain_timber: ground(['managed_forest']),
-  oasis_water: ground([]),
-  precious_metals: ground([]),
-  river_clay: ground([]),
-  river_fish: ground(['fishing_grounds']),
-  river_mills: ground([]),
-  salt_flats: ground([]),
-  shipbuilding_timber: ground(['managed_forest']),
-  stone_quarry: ground(['iron_deposits']),
+  alpine_pasture: ground(['wool', 'livestock', 'dairy', 'raw_hides', 'pasture'], ['grazing_land']),
+  ancient_grove: ground(['herbs', 'honey', 'sacred_wood', 'ritual_components'], ['foraging_areas']),
+  ancient_ruins: ground(['recovered_artefacts', 'rare_texts'], []),
+  camel_herds: ground(['camels', 'livestock', 'dairy', 'wool', 'raw_hides'], ['grazing_land']),
+  coal_deposits: ground(['coal', 'peat'], []),
+  crossroads_position: ground(['trade_access'], []),
+  date_palms: ground(['dates', 'palm_products'], []),
+  deep_harbour: ground(['harbour', 'sea_access'], []),
+  defended_pass: ground(['mountain_pass', 'strategic_position', 'trade_access'], []),
+  desert_salt: ground(['salt'], ['salt_flats']),
+  fertile_floodplain: ground(['grain', 'livestock', 'farmland'], ['grain_fields', 'grazing_land']),
+  fishing_grounds: ground(['fish'], []),
+  foraging_areas: ground(['herbs', 'honey', 'beeswax'], []),
+  gemstone_deposits: ground(['gems'], []),
+  glass_sand: ground(['glass_sand', 'sand'], []),
+  grain_fields: ground(['grain', 'flax', 'hops', 'farmland'], []),
+  grazing_land: ground(['livestock', 'wool', 'dairy', 'raw_hides', 'pasture'], []),
+  hot_springs: ground(['hot_springs', 'healing_waters'], []),
+  hot_springs_mineral: ground(['hot_springs', 'mineral_salts', 'alum', 'sulfur'], []),
+  hunting_grounds: ground(['game_meat', 'furs', 'raw_hides', 'hunting_trophies', 'feathers'], ['grazing_land']),
+  iron_deposits: ground(['iron_ore'], []),
+  magical_node: ground(['ley_line', 'arcane_energy', 'reagents'], []),
+  managed_forest: ground(['timber', 'firewood', 'yew_wood', 'ash_wood'], []),
+  marshlands: ground(['reeds', 'peat', 'waterfowl', 'herbs', 'honey'], ['foraging_areas']),
+  mountain_timber: ground(['timber', 'firewood'], ['managed_forest']),
+  oasis_water: ground(['fresh_water', 'dates'], []),
+  precious_metals: ground(['precious_ore', 'precious_metals'], []),
+  river_clay: ground(['clay'], []),
+  river_fish: ground(['fish'], ['fishing_grounds']),
+  river_mills: ground(['water_power'], []),
+  salt_flats: ground(['salt'], []),
+  shipbuilding_timber: ground(['ship_timber', 'timber'], ['managed_forest']),
+  stone_quarry: ground(['stone'], []),
 });
 
-/** The catalogue ids still without a recipe; it may only shrink. @type {readonly string[]} */
-export const SUPPLY_RECIPES_OWED = Object.freeze([
-  'academy_of_magic', 'access_to_external_mill', 'access_to_parish_church', 'advanced_water_infrastructure',
-  'adventurers_charter_hall', 'airship_docking_high_magic', 'alchemist_quarter', 'alchemist_shop', 'ale_house',
-  'alehouse', 'almshouse', 'annual_fair', 'apothecary', 'apothecary_district', 'apothecary_established',
-  'aqueduct_or_water_system', 'assassins_guild', 'assay_office', 'auction_house', 'bakers_5_15', 'bandit_affiliate',
-  'banking_district', 'banking_houses', 'bardic_college', 'barge_and_river_transport_company', 'barracks',
-  'beast_trainers', 'beekeeper', 'black_market', 'black_market_bazaar', 'blacksmith', 'blacksmiths_3_10',
-  'bowyer_fletcher', 'bowyers_fletchers_guild', 'brewer', 'brewery', 'brickmaker', 'brothel',
-  'brothel_red_light_district', 'burial_ground', 'burial_grounds_and_charnel_house', 'butchers_3_8',
-  'caravan_masters_exchange', 'caravaneer_s_post', 'caravanserai', 'carpenter', 'carpenter_part_time',
-  'carpenters_5_15', 'carriers_guild', 'carriers_hiring_hall', 'cartographer_s_guild', 'cartographer_s_workshop',
-  'cathedral_10_000_only', 'cemetery_network', 'chandler', 'charcoal_burner', 'charlatan_fortune_tellers',
-  'chroniclers_exchange', 'citadel', 'citizen_militia', 'city_administration', 'city_granaries', 'city_hall',
-  'city_state_government', 'city_walls_and_gates', 'coaching_inn', 'cobbler', 'cobbler_s_guild', 'colosseum_arena',
-  'common_grazing_land', 'communal_root_cellar', 'contract_killer', 'cooper', 'courthouse', 'craft_guilds_100_150',
-  'craft_guilds_30_80', 'craft_guilds_5_15', 'customs_house', 'daily_markets', 'dairy_farmer', 'democratic_assembly',
-  'district_markets_5_10', 'docks_port_facilities', 'dragon_resident', 'dream_parlors_high_magic', 'druid_circle',
-  'dungeon_delving_supply_district', 'dwellings_15_100', 'dwellings_1_8', 'dwellings_5_25', 'dyer',
-  'elder_grove_council', 'enchanter_s_shop', 'farmland', 'fence_word_of_mouth', 'fighting_pits', 'fish_market',
-  'fisher_s_landing', 'fishing_community', 'fishmonger', 'foundling_home', 'free_company_hall', 'front_businesses',
-  'fuller', 'furrier_s_district', 'gambling_den', 'gambling_district', 'gambling_halls', 'garrison',
-  'gates_if_walled', 'gladiatorial_school', 'glassmakers', 'golem_workforce', 'graveyard', 'great_cathedral',
-  'great_library', 'guild_consortium', 'guild_governance', 'harbour_master_s_office', 'head_of_household_consensus',
-  'healer_divine_1st_level', 'hedge_wizard', 'hired_blades', 'hireling_hall', 'hospital_network', 'household_elder',
-  'household_levy', 'housing_3500_households', 'housing_500_4000_households', 'housing_75_650_households',
-  'human_trafficking_network', 'hunter_s_lodge', 'informal_elder_consensus', 'inn_multiple',
-  'inns_and_taverns_district', 'international_trade_center', 'jeweller', 'kidnapping_ring', 'large_prison',
-  'listening_post', 'local_fence', 'lord_s_appointee', 'lord_s_reeve', 'lord_s_steward', 'luxury_goods_quarter',
-  'mages_district', 'mages_guild', 'major_annual_fairs', 'major_hospital', 'major_monasteries_5_10', 'maltster',
-  'market_square', 'massive_prison', 'massive_walls_and_fortifications', 'mayor_and_council', 'mercenary_quarter',
-  'merchant_guilds_15_40', 'merchant_guilds_3_8', 'merchant_guilds_50_100', 'merchant_oligarchy',
-  'merchant_warehouses', 'message_network_high_magic', 'midwife', 'mill', 'mills_2_5', 'mine', 'mine_open_cast',
-  'mint', 'mint_official', 'monastery_or_friary', 'money_changers', 'multiple_adventurers_guilds',
-  'multiple_court_buildings', 'multiple_courthouses', 'multiple_criminal_factions', 'multiple_garrisons',
-  'multiple_market_squares', 'multiple_monasteries', 'multiple_theaters', 'multiple_water_sources', 'noble_governor',
-  'opera_house', 'outlaw_shelter', 'pack_animal_trader', 'palace_government_complex', 'palisade',
-  'palisade_or_earthworks', 'parish_burial_grounds', 'parish_church', 'parish_churches_10_30', 'parish_churches_2_5',
-  'parish_churches_50_100', 'pawnbroker', 'peat_cutter', 'periodic_market', 'planar_embassy', 'planar_traders',
-  'post_relay_station', 'potter', 'priest_resident', 'printing_house', 'professional_city_watch', 'public_bathhouse',
-  'red_light_district', 'resident_smith_part_time', 'river_boatyard', 'river_ferry', 'rookery', 'ropemaker',
-  'royal_seat', 'sage_s_quarter', 'salt_works', 'sawmill', 'sawmill_commercial', 'scroll_scribe', 'sewage_system',
-  'shepherd', 'shepherd_collective', 'shipyard', 'slave_market', 'slave_market_district', 'small_hospital',
-  'small_prison_stocks', 'smelter', 'smuggling_network', 'smuggling_operation', 'smuggling_waypoint',
-  'specialized_metalworkers', 'stable_district', 'stable_master', 'stable_yard', 'state_granary_complex',
-  'stone_quarry', 'street_gang', 'subsistence_farming', 'tailor', 'tailor_s_guild', 'tanner_established', 'tanners',
-  'tannery', 'taverns_5_20', 'teleportation_circle', 'thatcher', 'theaters', 'thieves_guild_chapter',
-  'thieves_guild_powerful', 'toll_bridge', 'town_council', 'town_crier', 'town_granary', 'town_hall', 'town_walls',
-  'town_watch', 'travelers_inn', 'traveling_hedge_wizard', 'traveling_performers', 'undead_labor', 'underground_city',
-  'underground_network', 'veteran_s_lodge', 'village_elder', 'village_headman', 'village_musician', 'village_reeve',
-  'village_scribe', 'village_watch', 'vintner', 'warden_s_lodge', 'warehouse_district', 'water_source', 'wayside_inn',
-  'wayside_shrine', 'waystation', 'weavers_textile_workers', 'weekly_market', 'whisper_market', 'wildfowler',
-  'wizard_s_tower', 'woodcarver', 'woodcutter_s_camp', 'workhouse',
-]);
+/** The catalogue ids still without a recipe: EMPTY since G2b batch 2; it may only shrink. @type {readonly string[]} */
+export const SUPPLY_RECIPES_OWED = Object.freeze(/** @type {string[]} */ ([]));
+
+/** The facts of the place that give a condition. @type {Readonly<Record<string, readonly string[]>>} */
+export const SUPPLY_PLACE_GIVES = Object.freeze({
+  fresh_water: Object.freeze(['water:river', 'water:coast']),
+  trade_access: Object.freeze(['route:road', 'route:river', 'route:port', 'route:crossroads']),
+  harbour: Object.freeze(['route:port']),
+  water_power: Object.freeze(['water:river']),
+});
 
 /**
- * What a house takes, derived from its needs.
+ * What a house takes, derived from its needs and the grounds it wins.
  * @param {Readonly<SupplyRecipe>} r @returns {'supply' | 'none'}
  */
 export function takesOf(r) {
-  return r.needs.length > 0 ? 'supply' : 'none';
+  return r.needs.length > 0 || (r.wins?.length ?? 0) > 0 ? 'supply' : 'none';
 }
 
 /**
- * What a house gives, derived from the kinds of what it makes: `carried` (raw, worked or finished goods), `service`,
- * `condition`, `mixed` (more than one of the three), or `nothing`.
+ * What a house gives, derived from the kinds of what it makes and of what the grounds it wins give: `carried` (raw,
+ * worked or finished goods), `service`, `condition`, `mixed` (more than one of the three), or `nothing`.
  * @param {Readonly<SupplyRecipe>} r @returns {'carried' | 'service' | 'condition' | 'mixed' | 'nothing'}
  */
 export function givesOf(r) {
   /** @type {Set<'carried' | 'service' | 'condition'>} */
   const sorts = new Set();
-  for (const key of r.makes) {
+  for (const key of [...r.makes, ...(r.wins ?? []).flatMap((g) => SUPPLY_GROUNDS[g]?.gives ?? [])]) {
     const kind = SUPPLY_GOODS[key]?.kind;
     if (!kind) continue;
     sorts.add(CARRIED_KINDS.includes(kind) ? 'carried' : kind === 'service' ? 'service' : 'condition');

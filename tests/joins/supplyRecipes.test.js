@@ -12,14 +12,19 @@
  *        (a row naming the house exactly or by id: E-89 point 6), and a `ruled` one carries its ruling.
  * And: every house of the catalogue has one entry or stands on the owed list, never both; the owed list may only shrink;
  * ids of a family that do not differ share one written recipe; the table is read by nothing under src.
- * OWED TO G2b's COMMIT: the owner's seven cases, each a hand-built arm on the two tables alone.
+ * G2b BATCH 1 (SUPPLY 2; the chair's ruling E-94 point 5): `wins`, `uses`, `tradeHouse`; no recipe or ground names a
+ * class; no house needs or uses what it makes; a house of trade gives a service and takes no carried good; no house of
+ * crime makes a carried good; the four stand-in pairs that share no good removed; the facts of the place that give a
+ * condition (SUPPLY_PLACE_GIVES); and THE OWNER'S SEVEN CASES, each a hand-built town worked on the two tables alone:
+ * a need's sources are derived by the goods (the grounds' gives, the houses' makes and what a winner wins, the place's
+ * facts for a condition; else trade where the good is carried and the road is open; else the house is short).
  */
 import { describe, expect, test } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-import { SUPPLY_RECIPES, SUPPLY_GROUNDS, SUPPLY_RECIPES_OWED, takesOf, givesOf } from '../../src/data/supplyRecipes.js';
-import { SUPPLY_GOODS, supplyGoodsOfName } from '../../src/data/supplyGoods.js';
+import { SUPPLY_RECIPES, SUPPLY_GROUNDS, SUPPLY_RECIPES_OWED, SUPPLY_PLACE_GIVES, takesOf, givesOf } from '../../src/data/supplyRecipes.js';
+import { SUPPLY_GOODS, CARRIED_KINDS, supplyGoodsOfName } from '../../src/data/supplyGoods.js';
 import { institutionalCatalog, INSTITUTION_TIERS, INSTITUTION_FAMILIES, catalogIdForName } from '../../src/data/institutionalCatalog.js';
 import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
 import { SUPPLY_CHAIN_NEEDS, RESOURCE_CHAINS } from '../../src/data/goods/chains.js';
@@ -29,8 +34,12 @@ const ROOT = new URL('../../', import.meta.url).pathname;
 const CATALOGUE = new Set();
 for (const t of INSTITUTION_TIERS) for (const rows of Object.values(institutionalCatalog[t])) for (const n of Object.keys(rows)) CATALOGUE.add(catalogIdForName(n));
 const ENTRIES = Object.entries(SUPPLY_RECIPES);
-/** The owed list's length when G2a was written: a ceiling that may only fall. */
-const OWED_CEILING = 281;
+/** The owed list's ceiling, lowered by each ruled build (G2a 281; G2b batch 1, E-94 point 5: 192; G2b batch 2: 0). */
+const OWED_CEILING = 0;
+/** The stand-in pairs the lines name whose grounds share no good, removed by E-94 point 5: [stands in, stood in for]. */
+const STANDIN_REMOVED = [['coal_deposits', 'iron_deposits'], ['date_palms', 'grain_fields'], ['gemstone_deposits', 'precious_metals'], ['stone_quarry', 'iron_deposits']];
+const isClass = (g) => SUPPLY_GOODS[g]?.class === true;
+const carried = (g) => CARRIED_KINDS.includes(SUPPLY_GOODS[g]?.kind);
 
 /** THE TABLE OF PROOFS: for each `tables` recipe, the rows its facts rest on, each re-read here. */
 const PROOFS = {
@@ -62,9 +71,15 @@ describe('supplyRecipes: one entry a house of the catalogue, or the owed list', 
 describe('supplyRecipes: the shape of a recipe (R1 to R4, R6, R8 to R10)', () => {
   test.each(ENTRIES)('%s', (id, r) => {
     const fields = Object.keys(r).sort();
-    expect(fields.filter((f) => f !== 'ruling'), 'R6: exactly the closed fields, no source').toEqual(['doesWorkOf', 'facts', 'makes', 'needs']);
+    expect(fields.filter((f) => !['ruling', 'wins', 'uses', 'tradeHouse'].includes(f)), 'R6: exactly the closed fields, no source').toEqual(['doesWorkOf', 'facts', 'makes', 'needs']);
     expect(Object.isFrozen(r) && Object.isFrozen(r.needs) && Object.isFrozen(r.makes) && Object.isFrozen(r.doesWorkOf)).toBe(true);
-    expect(r.needs.length, 'R1: three needs at most').toBeLessThanOrEqual(3);
+    const wins = r.wins ?? [], uses = r.uses ?? [];
+    expect(r.needs.length + (wins.length ? 1 : 0), 'R1: three needs at most, winning a ground counting as one').toBeLessThanOrEqual(3);
+    expect(uses.length, 'three uses at most').toBeLessThanOrEqual(3);
+    for (const u of uses) { expect(u.length).toBeGreaterThan(0); for (const g of u) expect(SUPPLY_GOODS[g], `use: ${g}`).toBeDefined(); }
+    if ('wins' in r) { expect(wins.length).toBeGreaterThan(0); expect(Object.isFrozen(r.wins)).toBe(true); for (const w of wins) expect(SUPPLY_GROUNDS[w], `wins: ${w}`).toBeDefined(); }
+    if ('uses' in r) expect(Object.isFrozen(r.uses) && r.uses.every(Object.isFrozen)).toBe(true);
+    if ('tradeHouse' in r) expect(r.tradeHouse).toBe(true);
     for (const need of r.needs) {
       expect(need.length, 'R2: a need names at least one good').toBeGreaterThan(0);
       expect(new Set(need).size, 'R2: no good twice in a need').toBe(need.length);
@@ -73,10 +88,49 @@ describe('supplyRecipes: the shape of a recipe (R1 to R4, R6, R8 to R10)', () =>
     for (const g of r.makes) expect(SUPPLY_GOODS[g], `R9: ${g}`).toBeDefined();
     for (const w of r.doesWorkOf) { expect(CATALOGUE.has(w), `R4: ${w}`).toBe(true); expect(w).not.toBe(id); }
     expect(['tables', 'ruled'], 'R10').toContain(r.facts);
-    if (r.facts === 'ruled' || r.needs.length === 0 || r.makes.length === 0) {
+    if (r.facts === 'ruled' || (r.needs.length === 0 && wins.length === 0) || (r.makes.length === 0 && wins.length === 0)) {
       expect(typeof r.ruling === 'string' && r.ruling.trim().length > 0, 'R8, R10: its ruling sentence').toBe(true);
     }
     if (r.facts === 'tables') { expect(PROOFS[id], 'R10: a `tables` recipe stands in the table of proofs').toBeTypeOf('function'); PROOFS[id](); }
+  });
+});
+
+describe('supplyRecipes: the rulings of G2b batch 1 (E-94 point 5)', () => {
+  test('no recipe names a class, in a need, a use or what it makes; no ground gives one', () => {
+    const named = [];
+    for (const [id, r] of ENTRIES) for (const g of [...r.needs.flat(), ...(r.uses ?? []).flat(), ...r.makes]) if (isClass(g)) named.push(`${id}: ${g}`);
+    for (const [k, gr] of Object.entries(SUPPLY_GROUNDS)) for (const g of gr.gives) if (isClass(g)) named.push(`ground ${k}: ${g}`);
+    expect(named).toEqual([]);
+  });
+  test('no house needs or uses what it makes', () => {
+    const own = [];
+    for (const [id, r] of ENTRIES) for (const g of [...r.needs.flat(), ...(r.uses ?? []).flat()]) if (r.makes.includes(g)) own.push(`${id}: ${g}`);
+    expect(own).toEqual([]);
+  });
+  test('a house of trade gives a service only and takes no good of the trade (the caravanserai\'s fodder is its own, ruled)', () => {
+    const carriedNeeds = {};
+    for (const [id, r] of ENTRIES.filter(([, x]) => x.tradeHouse)) {
+      expect(r.makes.length, id).toBeGreaterThan(0);
+      for (const g of r.makes) expect(SUPPLY_GOODS[g].kind, `${id}: ${g}`).toBe('service');
+      const c = r.needs.flat().filter(carried); if (c.length) carriedNeeds[id] = c;
+    }
+    expect(carriedNeeds).toEqual({ caravanserai: ['animal_feed', 'grain'] });
+    expect(ENTRIES.filter(([, x]) => x.tradeHouse).length).toBeGreaterThan(0);
+  });
+  test('a house that wins a ground lists none of that ground\'s goods as made: it makes them by derivation (rule of 06:59 UTC)', () => {
+    const listed = [];
+    for (const [id, r] of ENTRIES) for (const w of r.wins ?? []) for (const g of r.makes) if (SUPPLY_GROUNDS[w].gives.includes(g)) listed.push(`${id}: ${g} of ${w}`);
+    expect(listed).toEqual([]);
+    expect(ENTRIES.filter(([, r]) => r.wins).length).toBeGreaterThan(1);
+  });
+  test('no house of crime makes a carried good', () => {
+    expect(ENTRIES.filter(([, r]) => r.makes.includes('crime') && r.makes.some(carried)).map(([id]) => id)).toEqual([]);
+  });
+  test('the place\'s facts give conditions only, each fact of a closed form', () => {
+    for (const [c, facts] of Object.entries(SUPPLY_PLACE_GIVES)) {
+      expect(SUPPLY_GOODS[c]?.kind, c).toBe('condition');
+      for (const f of facts) expect(f, c).toMatch(/^(water:(river|coast)|route:(road|river|port|crossroads)|terrain:[a-z_]+)$/);
+    }
   });
 });
 
@@ -126,7 +180,86 @@ describe('supplyRecipes: the grounds (R5, R9)', () => {
       expect(wanted && standIn, `${c.id}: ${sub}`).toBeTruthy();
       want[standIn].add(wanted);
     }
+    for (const [a, b] of STANDIN_REMOVED) { expect(want[a].has(b), `${a} for ${b}: still named by a line`).toBe(true); want[a].delete(b); }
     for (const [k, gr] of Object.entries(SUPPLY_GROUNDS)) expect([...gr.standsInFor].sort(), k).toEqual([...want[k]].sort());
+  });
+  test('a ground and the ground it stands in for share a good (E-94 point 5)', () => {
+    for (const [k, gr] of Object.entries(SUPPLY_GROUNDS)) for (const o of gr.standsInFor) {
+      expect(gr.gives.filter((g) => SUPPLY_GROUNDS[o].gives.includes(g)).length, `${k} for ${o}`).toBeGreaterThan(0);
+    }
+  });
+});
+
+// ── THE OWNER'S SEVEN CASES, worked on the two tables alone. A town: its grounds, its houses, its place's facts, its road.
+function madeHere(town) {
+  const made = new Map();
+  const add = (g, src) => made.set(g, [...(made.get(g) ?? []), src]);
+  for (const gr of town.grounds) for (const g of SUPPLY_GROUNDS[gr].gives) add(g, `ground:${gr}`);
+  for (const h of town.houses) {
+    const r = SUPPLY_RECIPES[h];
+    for (const g of r.makes) add(g, `house:${h}`);
+    for (const w of r.wins ?? []) if (town.grounds.includes(w)) for (const g of SUPPLY_GROUNDS[w].gives) add(g, `house:${h}`);
+  }
+  for (const [c, facts] of Object.entries(SUPPLY_PLACE_GIVES)) for (const f of facts) if (town.facts.includes(f)) add(c, `place:${f}`);
+  return made;
+}
+/** A need's sources: every member made here, taken; else the first carried member, bought where the road is open; else short. */
+function sourceOf(town, need) {
+  const made = madeHere(town);
+  const home = need.filter((g) => made.has(g));
+  if (home.length) return { home: home.flatMap((g) => made.get(g).map((s) => `${g}<${s}`)) };
+  const buy = need.find(carried);
+  return town.road && buy ? { bought: buy } : { short: true };
+}
+const need = (h, i) => SUPPLY_RECIPES[h].needs[i];
+
+describe('supplyRecipes: the owner\'s seven cases, on the two tables alone', () => {
+  test('(i) hides to boots: the grazing gives hides, the tanner makes leather, the cobbler takes it', () => {
+    const town = { grounds: ['grazing_land'], houses: ['tannery', 'cobbler'], facts: ['water:river'], road: true };
+    expect(sourceOf(town, need('tannery', 0))).toEqual({ home: ['raw_hides<ground:grazing_land'] });
+    expect(sourceOf(town, need('tannery', 1))).toEqual({ home: ['fresh_water<place:water:river'] });
+    expect(sourceOf(town, need('cobbler', 0))).toEqual({ home: ['leather<house:tannery'] });
+    expect(SUPPLY_RECIPES.cobbler.makes).toEqual(['boots']);
+  });
+  test('(ii) the missing tanner: leather is bought, and the hides no house here takes', () => {
+    const town = { grounds: ['grazing_land'], houses: ['cobbler'], facts: [], road: true };
+    expect(sourceOf(town, need('cobbler', 0))).toEqual({ bought: 'leather' });
+    expect(town.houses.some((h) => SUPPLY_RECIPES[h].needs.flat().includes('raw_hides'))).toBe(false);
+    expect(madeHere(town).has('raw_hides')).toBe(true);
+  });
+  test('(iii) grain to bread through a mill', () => {
+    const town = { grounds: ['grain_fields'], houses: ['mill', 'bakers_5_15'], facts: [], road: false };
+    expect(sourceOf(town, need('mill', 0))).toEqual({ home: ['grain<ground:grain_fields'] });
+    expect(sourceOf(town, need('bakers_5_15', 0)).home).toContain('flour<house:mill');
+    expect(SUPPLY_RECIPES.bakers_5_15.makes).toEqual(['bread']);
+  });
+  test('(iv) the garrison: provisions from either of two houses; arms and fuel only by trade', () => {
+    const town = { grounds: [], houses: ['garrison', 'bakers_5_15', 'butchers_3_8'], facts: [], road: true };
+    expect(sourceOf(town, need('garrison', 0))).toEqual({ home: ['bread<house:bakers_5_15', 'meat<house:butchers_3_8'] });
+    expect(sourceOf(town, need('garrison', 1))).toEqual({ bought: 'arms' });
+    expect(sourceOf(town, need('garrison', 2))).toEqual({ bought: 'charcoal' });
+    expect(sourceOf({ ...town, road: false }, need('garrison', 1))).toEqual({ short: true });
+  });
+  test('(v) the wizard\'s tower and its ley line: trade is never a source of a condition', () => {
+    expect(sourceOf({ grounds: [], houses: ['wizard_s_tower'], facts: ['route:road'], road: true }, need('wizard_s_tower', 0))).toEqual({ short: true });
+    expect(sourceOf({ grounds: ['magical_node'], houses: ['wizard_s_tower'], facts: [], road: true }, need('wizard_s_tower', 0))).toEqual({ home: ['ley_line<ground:magical_node'] });
+  });
+  test('(vi) the sample city\'s quarry: its stone serves the walls, and cut stone is not bought', () => {
+    const city = { grounds: ['grain_fields', 'ancient_grove', 'stone_quarry', 'foraging_areas', 'hunting_grounds'], houses: ['city_walls_and_gates'], facts: ['water:river', 'route:river'], road: true };
+    expect(need('city_walls_and_gates', 0)).toEqual(['cut_stone', 'stone']);
+    expect(sourceOf(city, need('city_walls_and_gates', 0))).toEqual({ home: ['stone<ground:stone_quarry'] });
+    const withQuarry = { ...city, houses: [...city.houses, 'stone_quarry'] };
+    expect(sourceOf(withQuarry, need('city_walls_and_gates', 0)).home).toEqual(['cut_stone<house:stone_quarry', 'stone<ground:stone_quarry', 'stone<house:stone_quarry']);
+  });
+  test('(vii) timber for the Carpenters and the Docks: the Sawmill\'s planks serve both; timber alone is brought in', () => {
+    const city = { grounds: ['grain_fields', 'ancient_grove', 'stone_quarry', 'foraging_areas', 'hunting_grounds'], houses: ['carpenters_5_15', 'docks_port_facilities', 'sawmill_commercial'], facts: ['water:river', 'route:river'], road: true };
+    expect(need('carpenters_5_15', 0)).toEqual(['sawn_timber', 'timber']);
+    expect(need('docks_port_facilities', 0)).toEqual(['timber', 'sawn_timber', 'ship_timber']);
+    expect(sourceOf(city, need('sawmill_commercial', 0))).toEqual({ bought: 'timber' });
+    expect(sourceOf(city, need('carpenters_5_15', 0))).toEqual({ home: ['sawn_timber<house:sawmill_commercial'] });
+    expect(sourceOf(city, need('docks_port_facilities', 0))).toEqual({ home: ['sawn_timber<house:sawmill_commercial'] });
+    const bought = city.houses.flatMap((h) => SUPPLY_RECIPES[h].needs.map((n) => sourceOf(city, n).bought)).filter(Boolean);
+    expect(bought).toEqual(['timber']);
   });
 });
 

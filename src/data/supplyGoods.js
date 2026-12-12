@@ -14,13 +14,19 @@
  * four lines and the grounds' trade goods, and the finished goods of leather in one (the leather goods line's outputs).
  * It resolves to leather here; the recipe of the house concerned writes what it truly makes.
  *
+ * THE MARKS (SUPPLY 2, G2b batch 1, the chair's rulings E-92 point 3 and its ruling of batch 1): `class: true` on a name
+ * that stands for a set of goods and that nothing yields (no recipe and no ground names one); `reach` on every service,
+ * 'road' where it is also had over an open road, else 'here'. A GOOD RULED IN by the chair, named by no table of today,
+ * is held by the test's closed list of such goods (tallow).
+ *
  * READ BY NOTHING under src but src/data/supplyRecipes.js, and by their tests and the supply program's tools:
  * tests/joins/supplyGoods.test.js walks today's tables and reds on a name this table does not resolve.
  * src/domain/region/goodsCatalog.js is a different table (27 classes for regional trade) and is not this identity.
  */
 
 /** @typedef {'raw' | 'worked' | 'finished' | 'service' | 'condition'} SupplyGoodKind */
-/** @typedef {{ name: string, kind: SupplyGoodKind, names: readonly string[] }} SupplyGood */
+/** @typedef {'here' | 'road'} SupplyReach */
+/** @typedef {{ name: string, kind: SupplyGoodKind, names: readonly string[], class?: true, reach?: SupplyReach }} SupplyGood */
 
 /** The five kinds. @type {readonly SupplyGoodKind[]} */
 export const SUPPLY_GOOD_KINDS = Object.freeze(/** @type {SupplyGoodKind[]} */ (['raw', 'worked', 'finished', 'service', 'condition']));
@@ -28,8 +34,11 @@ export const SUPPLY_GOOD_KINDS = Object.freeze(/** @type {SupplyGoodKind[]} */ (
 /** The kinds trade can be a source of. @type {readonly SupplyGoodKind[]} */
 export const CARRIED_KINDS = Object.freeze(/** @type {SupplyGoodKind[]} */ (['raw', 'worked', 'finished']));
 
-/** @param {string} name @param {SupplyGoodKind} kind @param {string[]} names @returns {Readonly<SupplyGood>} */
-const good = (name, kind, names) => Object.freeze({ name, kind, names: Object.freeze(names) });
+/**
+ * @param {string} name @param {SupplyGoodKind} kind @param {string[]} names
+ * @param {{ class?: true, reach?: SupplyReach }} [mark] @returns {Readonly<SupplyGood>}
+ */
+const good = (name, kind, names, mark = {}) => Object.freeze({ name, kind, names: Object.freeze(names), ...mark });
 
 /** One entry a good. @type {Readonly<Record<string, Readonly<SupplyGood>>>} */
 export const SUPPLY_GOODS = Object.freeze({
@@ -48,10 +57,10 @@ export const SUPPLY_GOODS = Object.freeze({
   firewood: good('Firewood', 'raw', ['Firewood', 'Fuel wood']),
   fish: good('Fish', 'raw', ['fish', 'Fish catch', 'Fresh fish', 'River fish', 'Freshwater catch', 'Gutted catch']),
   flax: good('Flax', 'raw', ['flax']),
-  food: good('Food', 'raw', ['Bulk food', 'Bulk food exports', 'Food surplus', 'Surplus food', 'Massive food requirements']),
-  foraged_goods: good('Foraged goods', 'raw', ['Foraged goods']),
+  food: good('Food', 'raw', ['Bulk food', 'Bulk food exports', 'Food surplus', 'Surplus food', 'Massive food requirements'], { class: true }),
+  foraged_goods: good('Foraged goods', 'raw', ['Foraged goods'], { class: true }),
   fruit: good('Fruit', 'raw', []),
-  fuel: good('Fuel', 'raw', []),
+  fuel: good('Fuel', 'raw', [], { class: true }),
   furs: good('Furs', 'raw', ['furs', 'Furs and pelts', 'Raw furs and pelts']),
   game_meat: good('Game', 'raw', ['Game meat', 'Dressed game', 'Small game']),
   gems: good('Gemstones', 'raw', ['Gemstones', 'Raw gemstones', 'Gemstones (local gem deposits exhausted)']),
@@ -71,11 +80,11 @@ export const SUPPLY_GOODS = Object.freeze({
   palm_products: good('Palm products', 'raw', ['Palm products']),
   peat: good('Peat', 'raw', ['peat', 'Peat blocks', 'Peat fuel']),
   precious_ore: good('Precious ore', 'raw', ['gold or silver ore', 'gold/silver ore']),
-  produce: good('Farm produce', 'raw', ['Agricultural produce', 'Agricultural surplus', 'fresh produce', 'Diverse crops', 'Alluvial soil crops', 'Oasis crops', 'Desert produce']),
+  produce: good('Farm produce', 'raw', ['Agricultural produce', 'Agricultural surplus', 'fresh produce', 'Diverse crops', 'Alluvial soil crops', 'Oasis crops', 'Desert produce'], { class: true }),
   rags: good('Rags', 'raw', []),
-  rare_materials: good('Rare materials', 'raw', ['Rare materials']),
+  rare_materials: good('Rare materials', 'raw', ['Rare materials'], { class: true }),
   raw_hides: good('Raw hides', 'raw', ['Raw hides', 'animal hides', 'hides', 'raw leather']),
-  raw_materials: good('Raw materials', 'raw', ['Raw materials']),
+  raw_materials: good('Raw materials', 'raw', ['Raw materials'], { class: true }),
   recovered_artefacts: good('Recovered artefacts', 'raw', ['Recovered artefacts', 'Recovered artefacts (local ruins exhausted)']),
   reeds: good('Reeds', 'raw', ['Dried reeds', 'Reeds and thatch']),
   ritual_components: good('Ritual components', 'raw', ['Ritual components']),
@@ -87,6 +96,7 @@ export const SUPPLY_GOODS = Object.freeze({
   sinew: good('Sinew', 'raw', ['Sinew']),
   stone: good('Stone', 'raw', ['stone', 'Quarried stone', 'Quarry rubble']),
   sulfur: good('Sulfur', 'raw', ['Sulfur']),
+  tallow: good('Tallow', 'raw', ['Tallow']),
   timber: good('Timber', 'raw', ['timber', 'Structural timber', 'building timber', 'Hewn timber', 'rough timber', 'Mountain timber', 'mountain_timber', 'High-altitude wood', 'Timber (local managed woodland cleared)', 'Timber (local mountain timber cleared)']),
   waterfowl: good('Waterfowl', 'raw', ['Waterfowl']),
   wool: good('Wool', 'raw', ['wool', 'Raw wool', 'highland wool', 'Mountain wool', 'Camel wool', 'washed fleece']),
@@ -99,7 +109,7 @@ export const SUPPLY_GOODS = Object.freeze({
   beeswax: good('Beeswax', 'worked', ['Beeswax', 'Refined beeswax', 'candle wax']),
   boat_components: good('Boat components', 'worked', ['Boat components']),
   bow_staves: good('Bow staves', 'worked', ['Bow staves']),
-  building_materials: good('Building materials', 'worked', ['Building materials']),
+  building_materials: good('Building materials', 'worked', ['Building materials'], { class: true }),
   canvas: good('Canvas', 'worked', ['canvas']),
   charcoal: good('Charcoal', 'worked', ['Charcoal', 'charcoal fuel']),
   cloth: good('Cloth', 'worked', ['cloth', 'Raw cloth', 'woolen cloth']),
@@ -117,7 +127,7 @@ export const SUPPLY_GOODS = Object.freeze({
   leather: good('Leather', 'worked', ['leather', 'Tanned leather', 'Camel leather', 'Leather goods']),
   linen: good('Linen', 'worked', ['linen cloth']),
   linen_thread: good('Linen thread', 'worked', ['linen thread']),
-  luxury_materials: good('Luxury materials', 'worked', ['Luxury materials']),
+  luxury_materials: good('Luxury materials', 'worked', ['Luxury materials'], { class: true }),
   malt: good('Malt', 'worked', ['Malt', 'Malted barley']),
   palm_oil: good('Palm oil', 'worked', ['Palm oil']),
   palm_sugar: good('Palm sugar', 'worked', ['Palm sugar']),
@@ -181,8 +191,8 @@ export const SUPPLY_GOODS = Object.freeze({
   jewellery: good('Jewellery', 'finished', ['Jewellery', 'jewelry', 'Fine metalwork and jewelry']),
   leather_armour: good('Leather armour', 'finished', ['Leather armour']),
   livery: good('Livery', 'finished', ['Livery and uniforms']),
-  luxury_goods: good('Luxury goods', 'finished', ['Luxury goods', 'luxury', 'Luxury imports', 'Exotic imports', 'Highest luxury goods', 'Extreme luxury goods', 'Luxury manufactured goods']),
-  manufactured_goods: good('Manufactured goods', 'finished', ['Manufactured goods', 'Guild-manufactured goods', 'Specialized guild crafts']),
+  luxury_goods: good('Luxury goods', 'finished', ['Luxury goods', 'luxury', 'Luxury imports', 'Exotic imports', 'Highest luxury goods', 'Extreme luxury goods', 'Luxury manufactured goods'], { class: true }),
+  manufactured_goods: good('Manufactured goods', 'finished', ['Manufactured goods', 'Guild-manufactured goods', 'Specialized guild crafts'], { class: true }),
   maps: good('Maps', 'finished', ['Maps and charts', 'Route maps']),
   mead: good('Mead', 'finished', ['Mead']),
   medicines: good('Medicines', 'finished', ['medicines']),
@@ -193,9 +203,9 @@ export const SUPPLY_GOODS = Object.freeze({
   potions: good('Potions', 'finished', ['potions', 'Potions and elixirs', 'healing potions', 'antidotes', 'tinctures']),
   pottery: good('Pottery', 'finished', ['pottery', 'clay pots', 'Pottery and ceramics']),
   preserved_meat: good('Preserved meat', 'finished', ['preserved meat']),
-  provisions: good('Provisions', 'finished', ['Provisions', 'Preserved provisions', 'Preserved foods', 'Oasis provisions']),
+  provisions: good('Provisions', 'finished', ['Provisions', 'Preserved provisions', 'Preserved foods', 'Oasis provisions'], { class: true }),
   rare_texts: good('Rare texts', 'finished', ['Rare texts']),
-  religious_supplies: good('Religious supplies', 'finished', ['religious items']),
+  religious_supplies: good('Religious supplies', 'finished', ['religious items'], { class: true }),
   river_craft: good('River craft', 'finished', ['River craft', 'River barges', 'Cargo barges']),
   roof_tiles: good('Roof tiles', 'finished', ['Roof tiles']),
   saddles: good('Saddles', 'finished', ['saddles', 'Saddles and harness']),
@@ -207,7 +217,7 @@ export const SUPPLY_GOODS = Object.freeze({
   spices: good('Spices', 'finished', []),
   tapestries: good('Tapestries', 'finished', ['tapestries']),
   tools: good('Tools', 'finished', ['tools', 'Metal tools', 'Specialized tools']),
-  trade_goods: good('Trade goods', 'finished', ['Trade goods', 'Caravan trade goods', 'Basic goods for resale']),
+  trade_goods: good('Trade goods', 'finished', ['Trade goods', 'Caravan trade goods', 'Basic goods for resale'], { class: true }),
   trained_falcons: good('Trained falcons', 'finished', ['Trained falcons']),
   trained_horses: good('Trained horses', 'finished', ['Trained horses', 'Cavalry mounts', 'riding animals']),
   vinegar: good('Vinegar', 'finished', ['vinegar']),
@@ -217,24 +227,24 @@ export const SUPPLY_GOODS = Object.freeze({
   woven_palm_goods: good('Woven palm goods', 'finished', ['Woven palm goods']),
 
   // ── SERVICE: given where it is made, never carried
-  adventuring: good('Adventuring', 'service', ['Dungeon clearance', 'Monster hunting services']),
-  building: good('Building', 'service', ['buildings', 'monuments', 'Architectural services', 'Ship construction', 'Ship repair', 'Vessel maintenance']),
-  commerce: good('Commerce', 'service', ['Market taxes', 'Transit trade', 'Pass transit trade', 'Trade traffic', 'Transit trade profit', 'Maritime trade revenue', 'Magical item market']),
-  crime: good('Crime', 'service', ['Illegal services', 'Fencing stolen goods', 'Import/export bypass', 'Intimidation services', 'Contract killing', 'Safe houses']),
-  defence: good('Defence', 'service', ['Armed escort & mercenary hire', 'Military contract services', 'Defence services', 'Armed escort', 'Escorted caravan', 'Mercenary hire', 'Military revenue', 'Guild protection']),
-  entertainment: good('Entertainment', 'service', ['Performances', 'Music and song', 'High art and culture', 'Entertainment & cultural tourism', 'Cultural tourism revenue', 'Public games', 'Gladiatorial combat', 'Magical entertainment', 'Monster exhibitions', 'Gambling', 'Games of chance']),
-  finance: good('Finance', 'service', ['Banking services', 'Financial services', 'Financial services (letters of credit)', 'International banking', 'International banking services', 'Coin minting', 'Gem appraisal']),
-  governance: good('Governance', 'service', ['Political influence', 'Political legitimacy', 'Record keeping', 'Slave registration']),
-  healing: good('Healing', 'service', ['Medical treatment', 'Medical care (basic)', 'Advanced medical care', 'Medical & surgical services', 'Surgery', 'restorative treatments', 'therapeutic pools', 'Quarantine']),
-  hospitality: good('Hospitality', 'service', ['Lodging', 'Hospitality for travellers', 'Pilgrim hospitality', 'Meals and drink', 'Stabling', 'caravan services', 'Caravan resupply', 'Water trade']),
-  information: good('Information', 'service', ['News and information', 'Official notices', 'Official proclamations', 'Public proclamations', 'Letters', 'Letters and dispatches', 'Long-distance messages', 'Message relay', 'Printing services', 'Publishing', 'Intelligence services', 'Information brokerage', 'Route intelligence', 'Planar travel information']),
-  justice: good('Justice', 'service', ['Legal services', 'Legal services (contracts, notarial)', 'Advanced legal expertise', 'Notary services', 'Civil disputes', 'Criminal trials']),
-  labour: good('Labour', 'service', ['Agricultural labour', 'Mine labour', 'Hiring hall', 'Domestic servants', 'Forced labour services', 'Debt bondage']),
-  magic: good('Magic', 'service', ['Arcane & spellcasting services', 'Magical services', 'Spellcasting (greater)', 'Spellcasting (minor)', 'Enchanting services', 'Utility enchantments', 'Weapon enchantment', 'Armour warding', 'Magical identification', 'Divination and scrying', 'Arcane scribing', 'Teleportation', 'Arcane services (identification, enchanting)']),
-  teaching: good('Teaching', 'service', ['Education (basic)', 'Educational services', 'Educational services (degrees, training)', 'Higher education', 'Musical education', 'Medical training', 'Training services', 'Weapons training', 'Research', 'Research & scholarly services']),
-  tolls: good('Tolls', 'service', ['Toll income', 'Toll revenue', 'Transit fees', 'Pass fees', 'Pass control', 'Harbour fees', 'Trade access fees']),
-  transport: good('Transport', 'service', ['Long-distance freight', 'Overland cargo transport', 'transport capacity', 'Camel transport capacity', 'Desert transport', 'Overland freight revenue', 'Waterborne freight services', 'Waterborne freight services (cargo, pilotage)', 'Ferries', 'Ship passage', 'Pack animal hire', 'Cargo handling', 'Warehousing and logistics services', 'Goods storage', 'Bonded cargo']),
-  worship: good('Worship', 'service', ['Religious services', 'Pilgrimage & religious tourism', 'Pilgrim donations', 'Sanctuary', 'Poor relief']),
+  adventuring: good('Adventuring', 'service', ['Dungeon clearance', 'Monster hunting services'], { reach: 'here' }),
+  building: good('Building', 'service', ['buildings', 'monuments', 'Architectural services', 'Ship construction', 'Ship repair', 'Vessel maintenance'], { reach: 'here' }),
+  commerce: good('Commerce', 'service', ['Market taxes', 'Transit trade', 'Pass transit trade', 'Trade traffic', 'Transit trade profit', 'Maritime trade revenue', 'Magical item market'], { reach: 'here' }),
+  crime: good('Crime', 'service', ['Illegal services', 'Fencing stolen goods', 'Import/export bypass', 'Intimidation services', 'Contract killing', 'Safe houses'], { reach: 'here' }),
+  defence: good('Defence', 'service', ['Armed escort & mercenary hire', 'Military contract services', 'Defence services', 'Armed escort', 'Escorted caravan', 'Mercenary hire', 'Military revenue', 'Guild protection'], { reach: 'here' }),
+  entertainment: good('Entertainment', 'service', ['Performances', 'Music and song', 'High art and culture', 'Entertainment & cultural tourism', 'Cultural tourism revenue', 'Public games', 'Gladiatorial combat', 'Magical entertainment', 'Monster exhibitions', 'Gambling', 'Games of chance'], { reach: 'here' }),
+  finance: good('Finance', 'service', ['Banking services', 'Financial services', 'Financial services (letters of credit)', 'International banking', 'International banking services', 'Coin minting', 'Gem appraisal'], { reach: 'road' }),
+  governance: good('Governance', 'service', ['Political influence', 'Political legitimacy', 'Record keeping', 'Slave registration'], { reach: 'road' }),
+  healing: good('Healing', 'service', ['Medical treatment', 'Medical care (basic)', 'Advanced medical care', 'Medical & surgical services', 'Surgery', 'restorative treatments', 'therapeutic pools', 'Quarantine'], { reach: 'road' }),
+  hospitality: good('Hospitality', 'service', ['Lodging', 'Hospitality for travellers', 'Pilgrim hospitality', 'Meals and drink', 'Stabling', 'caravan services', 'Caravan resupply', 'Water trade'], { reach: 'here' }),
+  information: good('Information', 'service', ['News and information', 'Official notices', 'Official proclamations', 'Public proclamations', 'Letters', 'Letters and dispatches', 'Long-distance messages', 'Message relay', 'Printing services', 'Publishing', 'Intelligence services', 'Information brokerage', 'Route intelligence', 'Planar travel information'], { reach: 'road' }),
+  justice: good('Justice', 'service', ['Legal services', 'Legal services (contracts, notarial)', 'Advanced legal expertise', 'Notary services', 'Civil disputes', 'Criminal trials'], { reach: 'road' }),
+  labour: good('Labour', 'service', ['Agricultural labour', 'Mine labour', 'Hiring hall', 'Domestic servants', 'Forced labour services', 'Debt bondage'], { reach: 'here' }),
+  magic: good('Magic', 'service', ['Arcane & spellcasting services', 'Magical services', 'Spellcasting (greater)', 'Spellcasting (minor)', 'Enchanting services', 'Utility enchantments', 'Weapon enchantment', 'Armour warding', 'Magical identification', 'Divination and scrying', 'Arcane scribing', 'Teleportation', 'Arcane services (identification, enchanting)'], { reach: 'here' }),
+  teaching: good('Teaching', 'service', ['Education (basic)', 'Educational services', 'Educational services (degrees, training)', 'Higher education', 'Musical education', 'Medical training', 'Training services', 'Weapons training', 'Research', 'Research & scholarly services'], { reach: 'here' }),
+  tolls: good('Tolls', 'service', ['Toll income', 'Toll revenue', 'Transit fees', 'Pass fees', 'Pass control', 'Harbour fees', 'Trade access fees'], { reach: 'here' }),
+  transport: good('Transport', 'service', ['Long-distance freight', 'Overland cargo transport', 'transport capacity', 'Camel transport capacity', 'Desert transport', 'Overland freight revenue', 'Waterborne freight services', 'Waterborne freight services (cargo, pilotage)', 'Ferries', 'Ship passage', 'Pack animal hire', 'Cargo handling', 'Warehousing and logistics services', 'Goods storage', 'Bonded cargo'], { reach: 'road' }),
+  worship: good('Worship', 'service', ['Religious services', 'Pilgrimage & religious tourism', 'Pilgrim donations', 'Sanctuary', 'Poor relief'], { reach: 'here' }),
 
   // ── CONDITION: a thing of the place that cannot be carried
   arcane_energy: good('Arcane energy', 'condition', ['Arcane energy']),

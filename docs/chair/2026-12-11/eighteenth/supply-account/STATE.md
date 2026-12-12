@@ -396,6 +396,16 @@ THE SAMPLE CITY: `data/sample-city.md` (written by `tools/a3-run.mjs city`), sen
 line); timber brought in for the sawmill and the charcoal burner; cut stone not bought; stone used by the walls, the citadel
 and the toll bridge and sold; breaches law 1 13, law 2 30, law 3 11, law 4 1, law 7 4, law 9 1, law 10 43, law 11 9, law 12 1.
 
+## THE LINE LIFTED TO 600,000 (the chair's message queued 07:58 UTC); THE TABLES AS OF BATCH 2 (BUILT, the commit after this line)
+
+WAY (b): `src/data/supplyGoods.js`, `src/data/supplyRecipes.js`, `tests/joins/supplyGoods.test.js`,
+`tests/joins/supplyRecipes.test.js` taken WHOLE as of SUPPLY 2's `400297cc74c602930960e099e200d5fee314cb0b`; `git diff
+400297cc74 -- <the four>` EMPTY after the commit. No file of SUPPLY 2's docs. The five tests together: 689 of 691; THE TWO
+RED BY NAME (the chair's ruling: they stand red here until SUPPLY 2's sha that admits `src/domain/supply/` by path comes and
+the four are taken again): `tests/joins/supplyRecipes.test.js` "no file under src imports the recipes";
+`tests/joins/supplyGoods.test.js` "no file under src imports the table but src/data/supplyRecipes.js". THE CURE OF THE
+FAULT, as the chair names it: a unit's proof runs the neighbouring tests of every file it imports.
+
 ## RESUME PLAN (a successor starts here alone)
 
 READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), the record's
