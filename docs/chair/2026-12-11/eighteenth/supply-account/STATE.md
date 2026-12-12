@@ -101,15 +101,64 @@ NAMED, NOT PROPOSED: no recipe makes paper and no ground gives it, so every want
 is open; the maritime category fires in the engine only on a water route (`routeRequired`), a fact the account does not
 carry; the export bonus of the military category resolves to tools and arms.
 
-NEXT: THE CHAIR'S RULING ON THE LIST, then its rows built as one commit and unit N run again; WHAT IS SOLD when ruled.
+PUSHED `cca677a4614c7b42ec6ac4a35da73861967d1fb0` (11:33 UTC; hook exit 0; sent at once).
+
+## THE CHAIR'S FOUR MESSAGES (queued 10:54, 11:01, 11:16, 11:28 UTC; they reached this seat at 11:34), HELD
+
+"BUILD units L, S, H" (E-104 point 5); "TWO RULINGS MORE" (units D and F, the order); "UNIT M ACCEPTED; WHAT IS SOLD IS
+RULED (UNIT X)"; "UNITS N AND T ACCEPTED; LAW 8 RULED" (the rise of 141 stands and is right; cured at the engine step).
+THE ORDER: L with F, S, D, H, X, each pushed alone with the run again; then the lists G and W (K is proposed). THE BOWS
+(ruled): a member of the military need after arms and before bar iron, for every military house; taken into K's build
+unless the chair orders it sooner. Unit H keeps unit T for a HOUSE's want and brings the townsfolk's own wants in to a
+thorp, an arm for each.
+
+## UNITS L AND F (BUILT, the commit after this line)
+
+L (tables): the ley line leaves the needs and is a use of the six houses of magic (`wizard_s_tower`, shared by
+`academy_of_magic`, `mages_district`, `mages_guild`; `planar_embassy`; `teleportation_circle`); each pointer gains
+"unit L", the words in a comment above. F (tables and account): `SUPPLY_PLACE_GIVES.fish` = `route:port`, `route:river`,
+EQUAL to the engine's `geographyData.js :: LAND_GIVERS.fish.routes` (the join test holds it; the chair's message said
+"river and coast", the engine's table says the two routes: the table followed). The account: the place is a home source
+of a carried good its table names, and a maker of it as a ground is (a condition stays no maker, as before).
+
+| Step | Result |
+|---|---|
+| Red at the base | 3 of 369 (the two join arms and the account's F arm) |
+| Green | the five supply test files 712 of 712 (the owner's case (v) reads the tower's ley line from its first use: its two assertions unchanged) |
+| Plants | `tools/lf-plants.py` (new, the tables) LF1 to LF4 each red; `tools/a1-plants.py` P40 to P42 (new) each red, P1 to P39 again each red; sha256 EQUAL after (recipes `9ea171c7...`, its test `a088154e...`, account `f592bd92...`, its test `af965745...`) |
+| Walkers, doors | both walkers green; presumption `--check` exit 0 (ceiling 1767); presumed-things `--check` exit 0 |
+| Gates | ratchet 167 of 167; domain strict 1113 of 1113; eslint on the four files exit 0 |
+
+THE RUN AGAIN (old: `743b31733d`): houses strained 331 to 2, sound 26,101 to 26,430, short 541 and stopped 139 unmoved;
+STILL STRAINED: the planar traders, 2 (their need of planar access, which a planar embassy gives). Law 1 5,128 to 5,100
+(fish markets fed at home), its lawful class condition 336 to 2; law 2 10,790 to 10,904 and law 10 15,672 to 15,758 (fish
+sold in 218 towns where taken here, by the end of a made good, until unit X); every other law unmoved. Held as unnamed
+land 640 to 598 (the fishers' fish now the place's). Median sold by tier: hamlet 7 to 8, metropolis 38 to 39, the rest
+unmoved; brought in unmoved. THE CITY: the tower sound; the fish market fed by the river; law 1 13 to 12, its condition
+class 1 to 0, law 2 29 to 30, law 10 42.
+
+## FOR THE ENGINE STEP (the chair's ruling of 10:54 UTC)
+
+A deposit house with no named ground (122 houses in 107 towns by the reader) is the engine step's, by the engine's own
+withholding law (`src/domain/landWithholding.js`) extended to the deposits; the account's word for it stands. No sixth
+word: a house on a spent named ground is impaired, its cause the spent ground.
+
+NEXT: UNIT S.
 
 ## RESUME PLAN (SUPPLY 3; a successor starts here alone)
 
-Read the start file, `COMMON-EIGHTEENTH.md` and this section. The units in order: M (`e64150831b`), N (`743b31733d`), T (`1bae47b34d`),
-K (the list pushed, awaiting the ruling); then the chair's rulings on the reader's classes, WHAT IS SOLD first (nothing of it before the ruling).
-Set up with `npm ci`. UNIT N: `node docs/chair/2026-12-11/eighteenth/supply-account/tools/a3-run.mjs city
-docs/chair/2026-12-11/eighteenth/supply-account/data/sample-city.md` and `... corpus .../data/corpus.md`, once each;
-old beside new against both files as of `e859572159` (`git show e859572159:<path>`).
+Read the start file, `COMMON-EIGHTEENTH.md`, this section and the chair's record from E-103 (E-104 point 5 and E-105 hold
+the four messages above). DONE: M `e64150831b`, N `743b31733d`, T `1bae47b34d`, K's list `cca677a461` (proposed, awaiting
+the ruling), L and F (the commit after their line). NEXT, IN ORDER, each pushed alone with the run again (`tools/a3-run.mjs
+city` and `corpus`, the lists' length by tier): S (a `wins` need takes a named ground standing in for one of its own,
+mark groundStandIn); D (a deposit ground gives only where a house that wins it stands at work; else unworked, on no list);
+H (the townsfolk: wear and metal goods their wants at every tier, by `tradeGoods.js :: UPGRADE_GOODS_BY_TIER`; their own
+wants come in to a thorp, a house's do not; fuel gathered from the land below a town, a need that buys from the town up);
+X (what is sold: MUST and MAY, the record's export list an input; the chair's message of 11:16 UTC, points (a) to (h)).
+Then the lists G (a ground gives raw goods and conditions only; gems and precious metals: which house wins each) and W
+(the world closes: every carried good taken is made or given, every one made or given is taken; feathers, canvas),
+proposed and not built. Set up with `npm ci`. Every unit: red first, a plant (`tools/a1-plants.py`, `laws-plants.py`,
+`adapter-plants.py`, `lf-plants.py`), the five supply tests by name, the walkers and doors where a table moves, the gates.
 
 # SUPPLY ACCOUNT 1: STATE (a builder of the eighteenth chair; the one account of supply and the twelve laws)
 

@@ -28,6 +28,7 @@ import { join, relative } from 'node:path';
 import { SUPPLY_RECIPES, SUPPLY_GROUNDS, SUPPLY_RECIPES_OWED, SUPPLY_PLACE_GIVES, takesOf, givesOf } from '../../src/data/supplyRecipes.js';
 import { SUPPLY_GOODS, CARRIED_KINDS, supplyGoodsOfName } from '../../src/data/supplyGoods.js';
 import { institutionalCatalog, INSTITUTION_TIERS, INSTITUTION_FAMILIES, catalogIdForName } from '../../src/data/institutionalCatalog.js';
+import { LAND_GIVERS } from '../../src/data/geographyData.js';
 import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
 import { SUPPLY_CHAIN_NEEDS, RESOURCE_CHAINS } from '../../src/data/goods/chains.js';
 import { resourceKeyForLabel } from '../../src/domain/resourceSemantics.js';
@@ -150,11 +151,19 @@ describe('supplyRecipes: the rulings of G2b batch 1 (E-94 point 5)', () => {
   test('no house of crime makes a carried good', () => {
     expect(ENTRIES.filter(([, r]) => r.makes.includes('crime') && r.makes.some(carried)).map(([id]) => id)).toEqual([]);
   });
-  test('the place\'s facts give conditions only, each fact of a closed form', () => {
+  test('the place\'s facts give conditions, and a carried good only where the engine\'s LAND_GIVERS gives it by a route (unit F: fish), each fact of a closed form', () => {
     for (const [c, facts] of Object.entries(SUPPLY_PLACE_GIVES)) {
-      expect(SUPPLY_GOODS[c]?.kind, c).toBe('condition');
+      if (SUPPLY_GOODS[c]?.kind !== 'condition') expect(facts, c).toEqual((LAND_GIVERS[c]?.routes ?? ['(no route of LAND_GIVERS)']).map((r) => `route:${r}`));
       for (const f of facts) expect(f, c).toMatch(/^(water:(river|coast)|route:(road|river|port|crossroads)|terrain:[a-z_]+)$/);
     }
+    expect(Object.keys(SUPPLY_PLACE_GIVES).filter((c) => SUPPLY_GOODS[c]?.kind !== 'condition')).toEqual(['fish']);
+    expect(SUPPLY_PLACE_GIVES.fish).toEqual(['route:port', 'route:river']);
+  });
+  test('UNIT L (the chair, 10:54 UTC): the ley line is a use of the six houses of magic that held it as a need, and no house needs it', () => {
+    const MAGIC = ['academy_of_magic', 'mages_district', 'mages_guild', 'planar_embassy', 'teleportation_circle', 'wizard_s_tower'];
+    expect(ENTRIES.filter(([, r]) => (r.uses ?? []).flat().includes('ley_line')).map(([id]) => id).sort()).toEqual(MAGIC);
+    expect(ENTRIES.filter(([, r]) => r.needs.flat().includes('ley_line')).map(([id]) => id)).toEqual([]);
+    for (const id of MAGIC) expect(SUPPLY_RECIPES[id].uses, id).toContainEqual(['ley_line']);
   });
 });
 
@@ -264,9 +273,11 @@ describe('supplyRecipes: the owner\'s seven cases, on the two tables alone', () 
     expect(sourceOf(town, need('garrison', 2))).toEqual({ bought: 'charcoal' });
     expect(sourceOf({ ...town, road: false }, need('garrison', 1))).toEqual({ short: true });
   });
-  test('(v) the wizard\'s tower and its ley line: trade is never a source of a condition', () => {
-    expect(sourceOf({ grounds: [], houses: ['wizard_s_tower'], facts: ['route:road'], road: true }, need('wizard_s_tower', 0))).toEqual({ short: true });
-    expect(sourceOf({ grounds: ['magical_node'], houses: ['wizard_s_tower'], facts: [], road: true }, need('wizard_s_tower', 0))).toEqual({ home: ['ley_line<ground:magical_node'] });
+  test('(v) the wizard\'s tower and its ley line: trade is never a source of a condition (a use since unit L: its first use)', () => {
+    const leyLine = SUPPLY_RECIPES.wizard_s_tower.uses[0];
+    expect(leyLine).toEqual(['ley_line']);
+    expect(sourceOf({ grounds: [], houses: ['wizard_s_tower'], facts: ['route:road'], road: true }, leyLine)).toEqual({ short: true });
+    expect(sourceOf({ grounds: ['magical_node'], houses: ['wizard_s_tower'], facts: [], road: true }, leyLine)).toEqual({ home: ['ley_line<ground:magical_node'] });
   });
   test('(vi) the sample city\'s quarry: its stone serves the walls, and cut stone is not bought', () => {
     const city = { grounds: ['grain_fields', 'ancient_grove', 'stone_quarry', 'foraging_areas', 'hunting_grounds'], houses: ['city_walls_and_gates'], facts: ['water:river', 'route:river'], road: true };

@@ -32,7 +32,8 @@
  * no good, which stands in for nothing (four, removed by E-94 point 5): for a good both give, the ground stood in for is
  * the one wanted.
  *
- * SUPPLY_PLACE_GIVES: the facts of the place that give a condition (E-90 point 5, accepted in form; E-94 point 5):
+ * SUPPLY_PLACE_GIVES: the facts of the place that give a condition (E-90 point 5, accepted in form; E-94 point 5), and
+ * fish, the one carried good a route gives (unit F: the engine's LAND_GIVERS):
  * `water:river`, `water:coast` (facts/water.js :: waterOf, as economy/viability.js :: deriveWaterDependencyAnalysis
  * reads water for a works), `route:<road|river|port|crossroads>` (facts/terrain.js :: tradeRouteOf). A condition's
  * other sources are the grounds' `gives` and a recipe's `makes` (the water rows).
@@ -180,7 +181,8 @@ const R_TOLL_BRIDGE = recipe({ uses: [['stone', 'timber']], needs: [['trade_acce
 const R_TOWN_CRIER = recipe({ needs: [], makes: ['information'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
 const R_WAREHOUSE_DISTRICT = recipe({ needs: [['trade_access']], makes: ['transport'], doesWorkOf: [], tradeHouse: true, facts: 'ruled', ruling: 'E-94 point 5' });
 const R_WEAVERS_TEXTILE_WORKERS = recipe({ needs: [['wool', 'flax']], makes: ['cloth'], doesWorkOf: ['tailor_s_guild', 'dyer'], facts: 'ruled', ruling: 'E-94 point 5' });
-const R_WIZARD_S_TOWER = recipe({ uses: [['paper', 'books']], needs: [['ley_line'], ['reagents']], makes: ['magic', 'teaching'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+// Unit L (the chair, 10:54 UTC on 2026-12-12): the ley line is a use, had where a ground here gives it; the house is sound without one.
+const R_WIZARD_S_TOWER = recipe({ uses: [['ley_line'], ['paper', 'books']], needs: [['reagents']], makes: ['magic', 'teaching'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5; unit L' });
 const R_WORKHOUSE = recipe({ needs: [['grain', 'bread']], makes: ['labour'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
 
 
@@ -276,7 +278,8 @@ const R_PALISADE = recipe({ needs: [['timber']], makes: ['defence'], doesWorkOf:
 // Lends against pledges: it takes no carried supply (the row's sentence; unit W moved it here).
 const R_PAWNBROKER = recipe({ needs: [], makes: ['finance'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_PEAT_CUTTER = recipe({ wins: ['marshlands', 'coal_deposits'], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
-const R_PLANAR_EMBASSY = recipe({ needs: [['ley_line']], makes: ['diplomatic_access', 'planar_access', 'information'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+// Unit L: the ley line is a use (as the wizard's tower).
+const R_PLANAR_EMBASSY = recipe({ uses: [['ley_line']], needs: [], makes: ['diplomatic_access', 'planar_access', 'information'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12); unit L' });
 const R_PLANAR_TRADERS = recipe({ needs: [['planar_access']], makes: ['extraplanar_goods'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_PRINTING_HOUSE = recipe({ needs: [['paper', 'rags']], makes: ['books', 'broadsheets', 'information'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_ROPEMAKER = recipe({ needs: [['flax', 'reeds']], makes: ['rope'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
@@ -291,7 +294,8 @@ const R_SMELTER = recipe({ needs: [['iron_ore'], ['charcoal', 'coal']], makes: [
 const R_SMUGGLING_NETWORK = recipe({ needs: [['trade_access']], makes: ['crime'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_STABLE_MASTER = recipe({ needs: [['animal_feed', 'grain'], ['draft_horses', 'livestock']], makes: ['trained_horses', 'hospitality'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_STABLE_YARD = recipe({ needs: [['animal_feed', 'grain']], makes: ['hospitality'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
-const R_TELEPORTATION_CIRCLE = recipe({ needs: [['ley_line']], makes: ['magic'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+// Unit L: the ley line is a use (as the wizard's tower).
+const R_TELEPORTATION_CIRCLE = recipe({ uses: [['ley_line']], needs: [], makes: ['magic'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12); unit L' });
 // A roofer: its work depends on no supply (the row's sentence; unit W moved it here).
 const R_THATCHER = recipe({ uses: [['reeds']], needs: [], makes: ['building'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 // A stage: its work depends on no supply (the row's sentence; unit W moved it here).
@@ -647,6 +651,9 @@ export const SUPPLY_PLACE_GIVES = Object.freeze({
   trade_access: Object.freeze(['route:road', 'route:river', 'route:port', 'route:crossroads']),
   harbour: Object.freeze(['route:port']),
   water_power: Object.freeze(['water:river']),
+  // Unit F (the chair, 11:01 UTC on 2026-12-12): a port or river route gives fish, by the engine's own
+  // geographyData.js :: LAND_GIVERS (its routes; the join test holds the two equal).
+  fish: Object.freeze(['route:port', 'route:river']),
 });
 
 /**

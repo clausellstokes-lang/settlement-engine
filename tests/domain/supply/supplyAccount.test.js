@@ -523,6 +523,19 @@ describe('the arms of law', () => {
     const thorpNeed = supplyAccount(town(['cobbler'], {}, { tier: 'thorp' }), need);
     expect(importOf(thorpNeed, 'leather')).toEqual({ good: 'leather', takers: ['cobbler'] });
   });
+  it('UNIT F (the chair, 11:01 UTC): THE PLACE GIVES A CARRIED GOOD ITS TABLE NAMES (fish by a river or port route), as a ground gives: made here, taken at home, never brought in', () => {
+    const t = tables({ fish_market: R([['fish', 'salted_fish']], ['commerce']) }, {}, { households: [], placeGives: { fish: ['route:port', 'route:river'] } });
+    const a = supplyAccount(town(['fish_market'], {}, { place: ['route:river'] }), t);
+    expect(a.houses.fish_market).toMatchObject({ state: 'sound', marks: [] });
+    expect(a.houses.fish_market.needs[0]).toMatchObject({ met: 'home', taken: [{ good: 'fish', from: { kind: 'place', key: 'route:river' } }] });
+    expect(importOf(a, 'fish')).toBeNull();
+    expect(a.goods.fish).toMatchObject({ makers: [{ kind: 'place', key: 'route:river' }], takers: ['fish_market'] });
+    const road = supplyAccount(town(['fish_market'], {}, { place: ['route:road'] }), t);
+    expect(importOf(road, 'fish')).toEqual({ good: 'fish', takers: ['fish_market'] });
+    // a condition the place gives is no maker, as before
+    const water = supplyAccount(town(['tannery'], {}, { place: ['water:river'] }), tables({ tannery: R([['fresh_water']], ['leather']) }, {}, { households: [], placeGives: { fresh_water: ['water:river'] } }));
+    expect(water.goods.fresh_water).toMatchObject({ makers: [], ends: ['had'] });
+  });
   it('THE TABLES AS THE DATA MODULES HOLD THEM TODAY are what the account reads by default', () => {
     expect(SUPPLY_TABLES.goods).toBe(SUPPLY_GOODS);
     expect(SUPPLY_TABLES.households).toBe(HOUSEHOLD_NEEDS);

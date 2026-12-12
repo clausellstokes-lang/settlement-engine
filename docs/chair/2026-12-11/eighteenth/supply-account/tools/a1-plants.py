@@ -43,6 +43,9 @@ PLANTS = [
   ('P37 a want brought in to a thorp (unit T undone; SUPPLY 3)', "      const first = roadOpen && input.tier !== 'thorp' ? need.find(carried) : undefined;", "      const first = roadOpen ? need.find(carried) : undefined;"),
   ('P38 a want done without in a hamlet (unit T too wide; SUPPLY 3)', "      const first = roadOpen && input.tier !== 'thorp' ? need.find(carried) : undefined;", "      const first = roadOpen && input.tier !== 'thorp' && input.tier !== 'hamlet' ? need.find(carried) : undefined;"),
   ('P39 a need of a thorp not brought in (unit T moves a need; SUPPLY 3)', "    if (roadOpen) {\n      const first", "    if (roadOpen && input.tier !== 'thorp') {\n      const first"),
+  ('P40 the place gives a carried good no maker (unit F undone in the goods; SUPPLY 3)', "if (carried(g)) for (const fact of facts) if (place.has(fact)) goodAcc(g).makers.push", "if (false) for (const fact of facts) if (place.has(fact)) goodAcc(g).makers.push"),
+  ('P41 the place a source of conditions only (unit F undone at home; SUPPLY 3)', "    else for (const fact of (own(placeGives, g) ? placeGives[g] : [])) if (place.has(fact))", "    else if (kindOf(g) === 'condition') for (const fact of (own(placeGives, g) ? placeGives[g] : [])) if (place.has(fact))"),
+  ('P42 a condition the place gives made a maker (unit F too wide; SUPPLY 3)', "if (carried(g)) for (const fact of facts) if (place.has(fact)) goodAcc(g).makers.push", "if (true) for (const fact of facts) if (place.has(fact)) goodAcc(g).makers.push"),
 ]
 # P17 (a label added to a predicate of src/domain/foodSurplus.js) touches another file: run by hand, in STATE.
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()

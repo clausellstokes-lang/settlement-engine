@@ -1,9 +1,9 @@
 # THE SAMPLE CITY (look-city) BY THE ACCOUNT
 
-Written 11:15 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 3, unit N), on the merged tree (tables as of K-tables 2,
-`da24980bda`, committed). WHAT MOVED from this file as of `e859572159`: the two houses of prayer here
-(multiple_monasteries, parish_churches_10_30) now WANT candles and incense; candles are made here (home), incense is
-brought in (takers the two houses); law 3 11 to 10 (incense, on the record's imports, now has a taker); nothing else.
+Written 11:44 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 3, units L and F). WHAT MOVED from this file as of
+`743b31733d`: the wizard's tower is sound (the ley line a use, done without); the fish market takes the river's fish at
+home and nothing is brought in for it; fish is used by the market and the households and sold (usedAsIs) until unit X;
+law 1 13 to 12 (fish), its condition class 1 to 0, law 2 29 to 30 (fish), law 10 42 (import:fish out, export:fish in).
 
 Input: tier city; road open; food short; place route:river, terrain:forest, water:river; grounds ancient_grove sound, foraging_areas sound, grain_fields sound, hunting_grounds sound, stone_quarry sound; houses 73 (stopped 0; unresolved 0).
 
@@ -44,7 +44,7 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | docks_port_facilities | sound |  |  | [timber/sawn_timber/ship_timber] home | building, transport |
 | dungeon_delving_supply_district | sound |  | broughtIn | [arms/bar_iron] home; [precious_metals] broughtIn; [rope] without | fine_arms, hunting_equipment |
 | enchanter_s_shop | sound |  |  | [reagents] home; [gems/precious_metals] without | magic |
-| fish_market | sound |  | broughtIn | [fish/salted_fish] broughtIn | commerce |
+| fish_market | sound |  |  | [fish/salted_fish] home | commerce |
 | front_businesses | sound |  |  |  | crime |
 | fuller | sound |  |  | [cloth] home | finished_cloth |
 | furrier_s_district | sound |  |  | [furs] home | clothing |
@@ -82,7 +82,7 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | town_crier | sound |  |  |  | information |
 | warehouse_district | sound |  |  | [trade_access] home | transport |
 | weavers_textile_workers | sound |  |  | [wool/flax] home | cloth |
-| wizard_s_tower | strained | own |  | [ley_line] unmet; [reagents] home; [paper/books] home | magic, teaching |
+| wizard_s_tower | sound |  |  | [reagents] home; [ley_line] without; [paper/books] home | magic, teaching |
 | workhouse | sound |  |  | [grain/bread] home | labour |
 | households | sound |  | broughtIn | [grain/flour/bread/fish/meat/game_meat] home; [salt] broughtIn; [metal_goods/tools] broughtIn; [timber/sawn_timber] home; [clothing/cloth] home; [firewood/peat/charcoal/coal] home; [dates/dairy/cheese/dried_fruit/preserved_meat/salted_fish/fruit/eggs/honey/waterfowl] home; [ale/beer/mead/wine] without; [alchemical_products/arms/arrows/barrels/books/boots/bows/bread/candles/clothing/crossbow_bolts/decorative_items/fine_arms/fishing_boats/furniture/herbal_remedies/hunting_dogs/hunting_equipment/hunting_trophies/jewellery/livery/maps/medicines/mirrors/potions/pottery/river_craft/soap/trained_falcons/trained_horses] home |  |
 
@@ -121,7 +121,7 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | fine_arms | finished | dungeon_delving_supply_district, specialized_metalworkers | households, multiple_adventurers_guilds | sold used | usedAsIs |  |
 | fine_cloth | finished |  | luxury_goods_quarter | broughtIn |  |  |
 | finished_cloth | worked | fuller, weavers_textile_workers | tailor_s_guild | used |  | worked |
-| fish | raw |  | fish_market | broughtIn |  |  |
+| fish | raw | route:river | fish_market, households | sold used | usedAsIs |  |
 | fishing_boats | finished | river_boatyard | households | sold used | usedAsIs |  |
 | flax | raw | grain_fields | weavers_textile_workers | used |  | worked |
 | flour | worked | mills_2_5 | bakers_5_15, households | used |  | worked |
@@ -148,7 +148,6 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | justice | service | city_hall, multiple_courthouses |  | given |  |  |
 | labour | service | workhouse |  | given |  |  |
 | leather | worked | tanner_established | cobbler_s_guild | used |  | worked |
-| ley_line | condition |  |  | notHad unmet |  |  |
 | livery | finished | tailor_s_guild | households | sold used | usedAsIs |  |
 | livestock | raw |  | beast_trainers | broughtIn |  |  |
 | magic | service | enchanter_s_shop, scroll_scribe, wizard_s_tower |  | given |  |  |
@@ -192,14 +191,13 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | Luxury materials = luxury_materials | clay: potter |
 | Precious metals = precious_metals | draft_horses: post_relay_station, stable_district |
 | Capital = UNRESOLVED | fine_cloth: luxury_goods_quarter |
-| Cut stone and masonry = cut_stone | fish: fish_market |
-| Raw hides and animal products = raw_hides+meat | gems: luxury_goods_quarter |
-| Luxury textiles and exotic goods = fine_cloth+luxury_goods | glass: craft_guilds_30_80 |
-| Replacement arms and basic equipment = arms | grain: households |
-| Incense and votive candles = incense+candles | incense: multiple_monasteries, parish_churches_10_30 |
-| Wool = wool | livestock: beast_trainers |
-| Clay and raw materials = clay+raw_materials | metal_goods: households |
-|  | paper: cartographer_s_guild, sage_s_quarter, scroll_scribe |
+| Cut stone and masonry = cut_stone | gems: luxury_goods_quarter |
+| Raw hides and animal products = raw_hides+meat | glass: craft_guilds_30_80 |
+| Luxury textiles and exotic goods = fine_cloth+luxury_goods | grain: households |
+| Replacement arms and basic equipment = arms | incense: multiple_monasteries, parish_churches_10_30 |
+| Incense and votive candles = incense+candles | livestock: beast_trainers |
+| Wool = wool | metal_goods: households |
+| Clay and raw materials = clay+raw_materials | paper: cartographer_s_guild, sage_s_quarter, scroll_scribe |
 |  | precious_metals: alchemist_quarter, banking_houses, craft_guilds_30_80, dungeon_delving_supply_district, luxury_goods_quarter, specialized_metalworkers |
 |  | rope: river_boatyard |
 |  | salt: households |
@@ -221,14 +219,15 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | Hunting trophies = hunting_trophies | crossbow_bolts: bowyers_fletchers_guild (usedAsIs) |
 | Spellcasting (minor) = magic | decorative_items: craft_guilds_30_80, luxury_goods_quarter (usedAsIs) |
 | Magical identification = magic | fine_arms: dungeon_delving_supply_district, specialized_metalworkers (usedAsIs) |
-| Magical item market = commerce | fishing_boats: river_boatyard (usedAsIs) |
-| Financial services (letters of credit) = finance | furniture: carpenters_5_15 (usedAsIs) |
-| Legal services (contracts, notarial) = justice | herbal_remedies: apothecary_district (usedAsIs) |
-| Military contract services = defence | honey: ancient_grove, foraging_areas (usedAsIs) |
-| Cultural tourism revenue = entertainment | hops: grain_fields (noTaker) |
-| Waterborne freight services (cargo, pilotage) = transport | hunting_dogs: beast_trainers (usedAsIs) |
-| Scholarly services (research access, rare texts) = teaching+rare_texts | hunting_equipment: dungeon_delving_supply_district (usedAsIs) |
-| Alchemical trade (potions, reagents) = potions+reagents | hunting_trophies: hunting_grounds (usedAsIs) |
+| Magical item market = commerce | fish: route:river (usedAsIs) |
+| Financial services (letters of credit) = finance | fishing_boats: river_boatyard (usedAsIs) |
+| Legal services (contracts, notarial) = justice | furniture: carpenters_5_15 (usedAsIs) |
+| Military contract services = defence | herbal_remedies: apothecary_district (usedAsIs) |
+| Cultural tourism revenue = entertainment | honey: ancient_grove, foraging_areas (usedAsIs) |
+| Waterborne freight services (cargo, pilotage) = transport | hops: grain_fields (noTaker) |
+| Scholarly services (research access, rare texts) = teaching+rare_texts | hunting_dogs: beast_trainers (usedAsIs) |
+| Alchemical trade (potions, reagents) = potions+reagents | hunting_equipment: dungeon_delving_supply_district (usedAsIs) |
+|  | hunting_trophies: hunting_grounds (usedAsIs) |
 |  | jewellery: luxury_goods_quarter, specialized_metalworkers (usedAsIs) |
 |  | livery: tailor_s_guild (usedAsIs) |
 |  | maps: cartographer_s_guild (usedAsIs) |
@@ -267,7 +266,6 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 |---|---|
 | ash_wood | bowyers_fletchers_guild |
 | draft_horses | post_relay_station, stable_district |
-| fish | fish_market |
 | gems | luxury_goods_quarter |
 | glass | craft_guilds_30_80 |
 | grain | households |
@@ -312,6 +310,7 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | crossbow_bolts | bowyers_fletchers_guild | usedAsIs |
 | decorative_items | craft_guilds_30_80, luxury_goods_quarter | usedAsIs |
 | fine_arms | dungeon_delving_supply_district, specialized_metalworkers | usedAsIs |
+| fish | route:river | usedAsIs |
 | fishing_boats | river_boatyard | usedAsIs |
 | furniture | carpenters_5_15 | usedAsIs |
 | herbal_remedies | apothecary_district | usedAsIs |
@@ -335,7 +334,6 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 
 | House | State | Cause | Causes (kind: good, from, chain) |
 |---|---|---|---|
-| wizard_s_tower | strained | own | notCarried: ley_line [wizard_s_tower]; noMaker: ley_line [wizard_s_tower] |
 
 ## Grounds' use
 
@@ -366,7 +364,6 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 |---|---|---|
 | 1 | ash_wood | BREACH |
 | 1 | draft_horses | BREACH |
-| 1 | fish | BREACH |
 | 1 | gems | BREACH |
 | 1 | glass | BREACH |
 | 1 | grain | BREACH |
@@ -376,7 +373,6 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | 1 | rope | BREACH |
 | 1 | salt | BREACH |
 | 1 | timber | BREACH |
-| 1 | wizard_s_tower:ley_line | condition |
 | 1 | yew_wood | BREACH |
 | 2 | adventuring | service |
 | 2 | alchemical_products | BREACH |
@@ -395,6 +391,7 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | 2 | defence | service |
 | 2 | entertainment | service |
 | 2 | fine_arms | BREACH |
+| 2 | fish | BREACH |
 | 2 | fishing_boats | BREACH |
 | 2 | furniture | BREACH |
 | 2 | governance | service |
@@ -451,6 +448,7 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | 10 | export:crossbow_bolts | BREACH |
 | 10 | export:decorative_items | BREACH |
 | 10 | export:fine_arms | BREACH |
+| 10 | export:fish | BREACH |
 | 10 | export:fishing_boats | BREACH |
 | 10 | export:furniture | BREACH |
 | 10 | export:herbal_remedies | BREACH |
@@ -471,7 +469,6 @@ Input: tier city; road open; food short; place route:river, terrain:forest, wate
 | 10 | export:trained_horses | BREACH |
 | 10 | import:ash_wood | BREACH |
 | 10 | import:draft_horses | BREACH |
-| 10 | import:fish | BREACH |
 | 10 | import:gems | BREACH |
 | 10 | import:glass | BREACH |
 | 10 | import:grain | BREACH |

@@ -258,10 +258,9 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
       if (makesHere(id).includes(g)) out.push({ from: { kind: 'house', key: id }, mark: null });
       else if (r.doesWorkOf.some((y) => !sound.has(y) && tableMakersOf(g).includes(y))) out.push({ from: { kind: 'house', key: id }, mark: 'houseStandIn' });
     }
-    if (kindOf(g) === 'condition') {
-      if (g === 'trade_access') { if (roadOpen) out.push({ from: { kind: 'place', key: 'road' }, mark: null }); }
-      else for (const fact of (own(placeGives, g) ? placeGives[g] : [])) if (place.has(fact)) out.push({ from: { kind: 'place', key: fact }, mark: null });
-    }
+    if (g === 'trade_access') { if (roadOpen) out.push({ from: { kind: 'place', key: 'road' }, mark: null }); }
+    // A condition the place gives; and unit F (the chair, 11:01 UTC): a carried good the place's table names (fish).
+    else for (const fact of (own(placeGives, g) ? placeGives[g] : [])) if (place.has(fact)) out.push({ from: { kind: 'place', key: fact }, mark: null });
     return out;
   };
 
@@ -455,6 +454,8 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   };
   for (const key of groundKeys) if (groundUsable(key)) for (const g of givesOf(key)) goodAcc(g).makers.push({ kind: 'ground', key });
   for (const id of houseIds) if (sound.has(id)) for (const g of makesHere(id)) goodAcc(g).makers.push({ kind: 'house', key: id });
+  // Unit F: the place gives a carried good its table names as a ground gives (a condition stays no maker, as before).
+  for (const [g, facts] of Object.entries(placeGives)) if (carried(g)) for (const fact of facts) if (place.has(fact)) goodAcc(g).makers.push({ kind: 'place', key: fact });
   for (const id of [...houseIds, HOUSEHOLDS]) {
     const h = houses[id];
     if (!h || h.state === 'stopped' || h.state === 'noRecipe') continue;

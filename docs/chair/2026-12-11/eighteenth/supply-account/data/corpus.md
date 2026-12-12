@@ -1,11 +1,12 @@
 # THE CORPUS (720 births) BY THE ACCOUNT
 
-Written 11:15 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 3, unit N), on the merged tree: the tables COMMITTED on
-this branch as of K-tables 2 (`da24980bda8f0e0f69debd063aa45bc35de958d9`, merged at `e64150831b`), the account as at
-`e859572159`. Old beside new: this file as of `e859572159` (K-tables 1). Every movement is the wants' alone: proven by
-`tools/n-wants.mjs`, which runs both tables on every birth and gives the old file's counts exactly beside these.
+Written 11:44 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 3, units L and F), on the tree of their commit. Old beside new:
+this file as of `743b31733d` (unit N). Moved: strained 331 to 2 (the ley line a use: what stays strained is the planar
+traders, 2, for want of planar access); the place gives fish on a river or port route (law 1 5,128 to 5,100; fish sold
+where taken here and the road open, law 2 10,790 to 10,904 and law 10 15,672 to 15,758, by the end of a made good until
+unit X); the lawful class "condition" of law 1, 336 to 2.
 
-Houses with no recipe yet: 0. Roads: [["open",666],["closed",54]]. Food: [["over",195],["fed",18],["short",507]]. House states: [["short",541],["sound",26101],["stopped",139],["strained",331]].
+Houses with no recipe yet: 0. Roads: [["open",666],["closed",54]]. Food: [["over",195],["fed",18],["short",507]]. House states: [["short",541],["sound",26430],["stopped",139],["strained",2]].
 
 RECORDS WITH NO FOOD RECORD (read as fed): 0.
 
@@ -19,7 +20,7 @@ malt 1
 
 Towns with a house on land the record does not name: 356. By house: subsistence_farming 199; common_grazing_land 152; farmland 97; fisher_s_landing 29; woodcutter_s_camp 28; shepherd_collective 22; hunter_s_lodge 21; shepherd 18; fishing_community 13; peat_cutter 9; wildfowler 2; beekeeper 2.
 
-Goods held, by reason (goods in towns): food 900; ownUse 229; unnamedLand 640; worked 3971.
+Goods held, by reason (goods in towns): food 900; ownUse 229; unnamedLand 598; worked 3973.
 
 ## (f) Goods given by a house on unnamed land, by house and good (towns), and the home ground's goods never taken
 
@@ -44,28 +45,28 @@ short|stone_quarry 85; short|households 54; short|salt_works 50; short|common_gr
 
 ## Strained houses, by house (towns)
 
-academy_of_magic 76; mages_district 76; teleportation_circle 57; wizard_s_tower 57; mages_guild 42; planar_embassy 21; planar_traders 2
+planar_traders 2
 
 ## Median list lengths by tier
 
 | Tier | Account imports | Account exports | Record imports | Record exports |
 |---|---|---|---|---|
 | thorp | 1 | 6 | 1 | 3 |
-| hamlet | 2 | 7 | 2 | 4 |
+| hamlet | 2 | 8 | 2 | 4 |
 | village | 6 | 11 | 4 | 5 |
 | town | 12 | 17 | 10 | 10 |
 | city | 19 | 33 | 12 | 16 |
-| metropolis | 20 | 38 | 13 | 18 |
+| metropolis | 20 | 39 | 13 | 18 |
 
 | Law | Class | Breaches |
 |---|---|---|
-| 10 | BREACH | 15672 |
+| 10 | BREACH | 15758 |
 | 11 | BREACH | 291 |
 | 12 | BREACH | 776 |
-| 1 | BREACH | 5128 |
-| 1 | condition | 336 |
+| 1 | BREACH | 5100 |
+| 1 | condition | 2 |
 | 1 | noRoad | 432 |
-| 2 | BREACH | 10790 |
+| 2 | BREACH | 10904 |
 | 2 | foodHeld | 1 |
 | 2 | noRoad | 285 |
 | 2 | service | 6116 |
@@ -124,6 +125,8 @@ academy_of_magic 76; mages_district 76; teleportation_circle 57; wizard_s_tower 
 | 10 | export:mirrors | 222 |
 | 2 | roof_tiles | 220 |
 | 10 | export:roof_tiles | 220 |
+| 2 | fish | 218 |
+| 10 | export:fish | 218 |
 | 1 | dyes | 218 |
 | 10 | import:dyes | 218 |
 | 2 | fine_arms | 213 |
@@ -139,5 +142,3 @@ academy_of_magic 76; mages_district 76; teleportation_circle 57; wizard_s_tower 
 | 2 | soap | 200 |
 | 10 | export:soap | 200 |
 | 2 | books | 196 |
-| 10 | export:books | 196 |
-| 1 | draft_horses | 190 |
