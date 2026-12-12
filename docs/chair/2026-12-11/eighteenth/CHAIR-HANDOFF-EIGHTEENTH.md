@@ -6180,3 +6180,94 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 10. NOT DONE. Batch 2's ruling (three files); batch 1's built sha to the account's seat, then the city's lists old
     beside new FOR THE OWNER; R1's diff read; the veil's comments diff read; the veil reader's start file; SERVER-VEIL
     19's start file; a security reader's brief (by message); the private notes' next part.
+
+- **E-95 THE RECIPES' SEAT PUT BACK TO WORK AT ITS OWN TIP; BATCH 2 RULED IN FULL; A HOUSE THAT WINS A GROUND MAKES
+  WHAT IT GIVES (written 07:06 UTC on 2026-12-12).**
+  - 1. PUSH 92 LANDED: `698e2dff659644eab162c9bb03f3acb5080cf9ff`, exit 0, remote equal to head, 06:58 UTC.
+  - 2. SUPPLY 2 CLOSED AT ITS OWN LINE WITH NOTHING BUILT, AND WAS PUT BACK TO WORK: `SUPPLY 2 BUILT
+    ddfd5d7ba90e0180032aff642ca6c4e6c5a7508c` (its message queued 06:57 UTC; the branch read at that sha by name; the
+    seat read idle with nothing unpushed).
+    - (a) WHAT THE CLOSE HOLDS: proposals only. No recipe is built and 281 ids are still owed. The chair's ruling of
+      batch 1 is applied to the rows as data (28 rows changed, the second list written, tallow pending, the four empty
+      stand-in pairs listed for removal: `docs/chair/2026-12-11/eighteenth/supply/tools/g2b-batch1-rows.mjs` and
+      `data/G2b-batch1.tsv` on its branch); its checker now checks the second list and that no house needs or uses
+      what it makes; the emitter writes the second list (`8d2a5a71f`). A coast as fresh water for a works is READ
+      (`viability.js`, `deriveWaterDependencyAnalysis`), so it stands. Its hook gates passed on all four pushes;
+      nothing under `src` or `tests` was touched; the ten reds at its base are as at its seating.
+    - (b) WHY IT CLOSED: the ruling reached it at about 255,000 by its own estimate, against its line of 300,000, and
+      the build touches both tables and both tests; it did not start what it could not push whole. RIGHT BY ITS LINE;
+      THE LINE WAS TOO LOW. The harness counted 378,677 for it where it estimated 268,000, and compacts a seat at
+      784,000.
+    - (c) RULED at 06:59 UTC: ITS LINE IS LIFTED TO 420,000 BY ITS OWN ESTIMATE, and it is put back to work on its own
+      branch at its own tip. One writer a branch holds: nobody was seated on it between its close and this message.
+      WHY NOT A SUCCESSOR: the owner waits on his city's lists, and a successor would spend a long first reading on
+      what this seat already holds.
+    - (d) ITS ORDER NOW: batch 1's build in one commit as its resume plan's step 1 words it, the sha to the chair at
+      once (it goes to the account's seat); then batch 2's build in one commit, the owed list emptied; then the arm
+      owed on `2f7b931fa4`, if its line holds it, else that arm stays owed by that sha.
+  - 3. A HOUSE THAT WINS A GROUND MAKES WHAT THAT GROUND GIVES HERE, BY DERIVATION (ruled for both supply seats; sent
+    to each at 06:59 UTC).
+    - (a) A recipe's list of what the house makes holds ONLY what the house adds to the ground's gift. The Stone
+      quarry, which wins the quarry ground, lists cut stone. These list nothing made: the mine, the open-cast mine,
+      the hunter's lodge, the shepherd, the shepherd collective, farmland, subsistence farming, the common grazing
+      land, the fishing community, the fisher's landing, the peat cutter, the salt works, the wildfowler, the
+      woodcutter's camp.
+    - (b) WHY: a mine wins iron deposits, coal deposits or a quarry, any one. A recipe that listed iron ore would make
+      iron ore on coal deposits. What a winner makes is what its ground here gives.
+    - (c) THE ACCOUNT names the winner a maker of every carried good that the ground it wins here gives, beside the
+      ground itself, and of what its own list adds. A winner whose ground is absent is short (`noGround`); where the
+      ground is spent and not lifted, short (`groundSpent`). The ground still gives with no house (E-94 point 4 (f)).
+      The recipes' checker counts the ground's gift as the winner's output, with no sentence owed. ARMS ORDERED: a
+      mine on coal deposits makes no iron ore; a quarry house on a spent quarry makes no cut stone.
+  - 4. TALLOW'S ARM. The goods' test refuses a name that no walked table holds, and tallow is such a name. RULED: one
+    closed list, in that test, of goods RULED IN BY THE CHAIR, each with the record's entry that rules it (tallow:
+    E-94 point 5 (c)); the arm admits nothing else, and a plant proves that it refuses an unlisted name. A good joins
+    that list only by an entry of this record.
+  - 5. BATCH 2 RULED at 06:59 UTC, all three files read whole by the chair at
+    `363372dab15cbd517e17167f180cd5dadfb296ec`: 192 houses (74, 69 and 49), 358 facts (291 READ, 16 READ with a judged
+    part, 51 JUDGED, none a likeness). EVERY ROW NOT NAMED HERE STANDS AS PROPOSED; a row that shares a recipe of
+    batch 1 follows that recipe as ruled (E-94 point 5 (c)).
+    - (a) THE SEAT'S THREE POINTS. THE CONDITIONS: accepted as written. Diplomatic access and planar access are made
+      by the planar embassy, and the planar traders need planar access; planar energy, spiritual energy and divine
+      favour have no fact in the record and no house needs them: they stay in the table with no source, and nothing is
+      invented for them. THE SHIPYARD'S CAULKING IS NOT RULED IN: no house and no ground makes pitch, so it would
+      always be bought and would stop every yard in a town with no road; it stays among the goods NAMED BY A LABEL.
+      THE FAULTS that SUPPLY 1 found in the 66 recipes today's tables hold whole are each answered in the rows (the
+      bakers buy flour first; the maltster makes malt; the sawmill makes sawn timber; the smiths buy bar iron and make
+      tools; the tannery makes leather; the mine, the salt works and the quarry win their grounds; the rest in its
+      STATE): held.
+    - (b) CRAFTS AND ECONOMY (74 houses). BECOME USES (the test of E-94 point 5 (a)): the glassmakers' second need;
+      the thatcher's; the barge and river transport company's; the chroniclers' exchange's second. THE ALE HOUSE (both
+      ids) needs [ale | beer | malt | grain] and makes hospitality alone: it brews for its own tables and sells no
+      ale. THE MINT (both ids) makes finance alone: money stands on no trade list. THE FISHER'S LANDING uses salt;
+      salted fish is the fishmonger's. THE GROUND OF PRECIOUS METALS gives precious ore AND precious metals (READ, the
+      record's own row), since no recipe can say which ore makes which metal. THE VINTNER: the seat names the ground
+      that today's grape chain reads; if one does, that ground gives grapes; if none does, the vintner needs nothing
+      and carries a sentence (its own vines), as the beekeeper does.
+    - (c) RELIGIOUS, INFRASTRUCTURE, GOVERNMENT AND DEFENCE (69 houses). BECOME USES: the cathedral's second need; the
+      large prison's, as [grain | bread]; the city administration's. THE FOUNDLING HOME follows the almshouse: [grain
+      | bread].
+    - (d) MAGIC, ADVENTURING, EXOTIC, CRIMINAL AND ENTERTAINMENT (49 houses). BECOME USES: the airship docking's; the
+      resident dragon's; the colosseum's; the gladiatorial school's two; the theatres' two. THE HOUSES OF CRIME, bound
+      by E-94 point 5 (c): two of them have no need and make crime alone, each with a sentence; the smuggling rows
+      keep their need of access to trade and make crime alone. No contraband stands as a good on any list.
+    - (e) ORDERED WITH IT: the seat sorts batch 2's rows by the test before it builds them (it proposed them before
+      the test was ruled) and takes every carried good out of every house of crime.
+  - 6. THE LANES, read by name at 07:03 UTC. The account's: `ec728f94b5761e56eb9b712a5d467ee43ebdc749` (its STATE with
+    A0 ruled, the road's count corrected and A0b proposed; no source yet). The frame's:
+    `89df063583c7a42824633fdabd1d92b558626aa9` (unit R2's arms alone, red, as its plan orders: the red commit before
+    the green one). The recipes' and the look's own: unchanged. THE CHAIR'S READING of R1's diff and of the veil's
+    comments' diff: STILL OWED.
+  - 7. THE QUEUE: unchanged. FOUR ACTIVE: SUPPLY ACCOUNT 1, SUPPLY 2, LOOK FRAME 7, LOOK LEDGER 7. After them the
+    order of E-94 point 8 stands, less a successor of SUPPLY 2, which is not needed while its lifted line holds.
+  - 8. FOR THE JOINER. (a) A SEAT'S LINE IS SET AGAINST THE HARNESS'S COUNT, NOT ITS OWN ESTIMATE. In two seats of
+    this day the estimate ran 1.4 and 1.7 times below the count, and a line of 300,000 by estimate closed a builder at
+    under half of what the harness allows. A builder's line is 420,000 by its own estimate. (b) BEFORE A CLOSE IS
+    ACCEPTED, read the session's own count (`get_session`). A seat that closed early, idle, with nothing unpushed, on
+    a branch where nobody else has been seated, is put back to work by one message. (c) A rule that binds two seats
+    goes to both in the same minute and in the same words.
+  - 9. NOT DONE. Batch 1's built sha, awaited, to the account's seat, then THE OWNER'S CITY OLD BESIDE NEW; the
+    receipts of the four messages of 06:43 to 06:59 UTC not yet seen (LOOK FRAME 7's, the account seat's two, SUPPLY
+    2's); R1's diff; the veil's comments' diff; the veil reader's start file; SERVER-VEIL 19's start file; a security
+    reader's brief (by message); the private notes' next part; the closing message to the owner that E-94 point 6 (a)
+    names, which has not yet gone, the turn being still open.
