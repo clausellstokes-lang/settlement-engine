@@ -54,7 +54,51 @@ Institutions' roll and fabric through the helper (no reader-visible move on the 
 the services A to Z inside, the search's hits in that order, the first-row lines on the ruled order; Power's kinds A to Z
 and the ties A to Z inside.
 
-## UNIT P2, THE HOUSES' FROZEN TOWNS HOLD POWER (stopped before 02:45 UTC on the bound and the index; both stops lifted by the chair's message read at 02:58 UTC; built)
+## UNIT H2, INSTITUTIONS TAKES THE OWNER'S ORDER (the chair's rulings of the table, read before 03:00 UTC: I4, I5, I6 ruled A to Z; the rest as the table agrees)
+THE CHANGE: `src/components/organic/proving/institutionsView.js`, the one place the roll departs from the live order,
+through the helper: each roll (the houses', the fabric's) by the printed category word, then A to Z by the printed label; a
+house's Backs A to Z by the printed name (`powerSentenceName`); its Services A to Z by the printed name
+(`institutionHouseLabel`); `shownPowersOf`, the Backs editor's powers A to Z. `InstitutionsRoll.jsx`: the editor shows
+`shownPowersOf(powers)`, and Done still writes `powers.filter(...)`, the roster's order, as the live editor writes it.
+WHERE THE ADDRESSES STAND: every house keeps its own address on its own entry; a run's address
+(`institutions-run-<category>`) stays on the run's category word, now on the run's first house in A to Z order; the fabric's
+address stays on its label. No word, figure or attribute is added or taken away.
+THE GUARD (`tests/ui/institutionsRollProves.test.jsx`): what the roll owes is the LIVE page's members in the helper's
+order (`ruledLive`): the counts, the runs' breaks and the lists (each roll's runs and houses, each Backs and Services line);
+the figures' order read with the live cards set in the ruled order (`inRuledOrder`; a figure in a house's name moves with
+the house). A HAND-BUILT CASE, "names the rule orders otherwise": the thorp given "The Almonry", "Stall 9" and "Stall 10" in
+its first category, through every state, with its non-vacuity (the live and the ruled orders part). An ARM FOR I6: on the
+owner's page in edit mode each side opens the same house's editor, presses every power not yet chosen, then Done; the
+roll's powers equal the live editor's in the helper's order and the store is handed the same; non-vacuity: a town whose
+live editor is not A to Z (look-city). ONE PENDING LINE, old beside new with its counts: "BY GROUP, THEN A TO Z (the owner's
+words of 2026-12-12)": houses (no page of the corpus moves; the hand-built case moves), Backs (old: by share, a figure this
+tab does not print; 280 of 656 houses move), Services (old: the record's order; 566 of 2,239 move), the editor (old: the
+roster's order; 33 of 62 owner's pages move); resting on E-71 point 2, E-73 point 2 and the chair's rulings I4 to I6.
+RED AT ITS BASE (0800631531, the guard alone, 03:10 UTC, the fixture towns, the hand-built cases and the editor's arm): the
+hand-built case red (counts, runs); look-city's Backs and Services lines red on every state (13 and 12 lines a page); the
+editor's arm red (look-city's powers in the roster's order).
+GREEN AT ITS TIP: the whole file, 24 of 24, in 379 s (03:19 to 03:25 UTC).
+PLANTS (each alone in the view or the roll, the fixture towns, the hand-built cases and the editor's arm; 03:25 to 03:28 UTC):
+| Plant | Arm that reds |
+|---|---|
+| two members of a group out of order | (a) the counts; the table (the runs' houses) |
+| two groups out of order | (a); the table |
+| a category said twice | (a) the runs' breaks; the table |
+| a member under another group's word | (a); the table |
+| a house's Backs in the share's order | the table (Backs) |
+| a house's Services in the record's order | the table (Services) |
+| the editor's powers in the roster's order | I6 |
+| the stored choice written in the page's order | I6 |
+Each red; the files restored, sha256 equal (institutionsView.js 8a9f568f73dcda251c812ce6bebb88b28ac4f90b6aefb2dcef6f390b5a956c56,
+InstitutionsRoll.jsx 6c6d5b09ea7d2091bf1b1d46bc7b239ddae0d3b65bc991bc4f47d904d1b0f596).
+GATES BY NAME (03:29 to 03:32 UTC): `lookOrder`, `institutionLabelSeam.census`, the `houseDescReader`, `nameListColumns`,
+`dossierMountRegistry`, `chartProportionCensus` and `settlementMapSurfaceAllowlist` walkers, `organicVars`: 111 of 111;
+`organicHousesTowns` green. `houseDescReadCensus` (its pinned total) and `proseNumerics` (three) red at the tip and at the
+base (0800631531, a scratch worktree) with the same failing lines: the base's own. THE SAMPLES' DRIFT GUARD
+(`organicSamples`) RED: the minted Institutions pages are now stale (look-city's Backs and Services lines moved); the first
+minting cures it, as the start file orders. eslint clean on the three files; the signing tool EQUAL (202, 202).
+
+## UNIT P2, THE HOUSES' FROZEN TOWNS HOLD POWER (stopped before 02:45 UTC on the bound and the index; both stops lifted by the chair's message, read before 03:00 UTC; built, pushed 0800631531)
 THE CHANGE: `tests/design/organicHousesTowns.test.jsx`: the live Power tab and the register join the tool's minted tabs,
 mounted as the host mounts the live tab (the record's power structure, no narrative note, no world: a sample town belongs
 to none); each must print a page (`POWER_FLOOR`, city 4,000 and thorp 1,000 characters, against 4,625 to 10,847 and 1,569

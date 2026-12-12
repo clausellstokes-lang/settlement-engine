@@ -16,22 +16,41 @@
  *      `status`, and a service door's stopped or short words: houseCardOf, serviceMarkWords.
  * The record's helpers (institutionsWithServices, houseStatus, institutionDescription, institutionBadge,
  * rosterPowerNames) are the live tab's own exports, called as it calls them.
+ *
+ * THE OWNER'S ORDER (E-71 point 2 and E-73 point 2, the owner's words of 2026-12-12; LOOK HOUSES 7, unit H2, with the chair's
+ * rulings of the houses' table): the one place the roll departs from the live tab's order, through the one helper
+ * (src/design/organic/lookOrder.js), each name as the roll prints it. In each roll the categories A to Z by the printed word
+ * and the houses A to Z by the printed label inside; a house's Backs and Services A to Z by the printed name; the Backs
+ * editor's powers A to Z on the page, the stored choice still written in the roster's order (content is not order).
  */
 import { computeChainSets } from '../../new/tabHelpers';
 import { cardOfficeOf } from '../../../domain/people/cardPowers.js';
 import { connectionOf } from '../../../domain/people/seatKeeperDisplay.js';
 import { stoppingCrisesOf, rowStoppedBy, rowShortOf, rowMarkText, STOPPED_WORD, SHORT_WORD, markedDescription, ordinaryTimesLine, setsWithMarkedHousesWorse, isVentureMark } from '../../../domain/display/crisisStoppedRow.js';
 import { institutionsWithServices, houseStatus, institutionDescription, institutionBadge, rosterPowerNames } from '../../new/tabs/InstitutionsTab.jsx';
+import { tokenCase } from '../../new/labelLadder.js';
+import { powerSentenceName } from '../../../domain/display/powerSentenceName.js';
+import { institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js';
+import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
 
 /** The live twin this view proves against (the mount walker's PROVING TWIN arm reads it). */
 export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/InstitutionsTab.jsx']);
 
-// ── 1 · the roster, split (InstitutionsTab :: entries, houses, fabric) ──
+// ── 1 · the roster, split (InstitutionsTab :: entries, houses, fabric), in the owner's order ──
+/** A house as the roll orders it: its Backs and Services A to Z by the printed name. @param {any} entry */
+const orderedHouse = (entry) => ({ ...entry,
+  backs: orderByName(entry.backs || [], (back) => powerSentenceName(back.faction)),
+  services: orderByName(entry.services || [], (svc) => institutionHouseLabel(svc.name)) });
+/** One roll by its printed category word, then A to Z by the printed label. @param {any[]} roll */
+const orderedRoll = (roll) => orderByGroup(roll, { groupOf: (entry) => (entry.category ? tokenCase(entry.category) : ''), nameOf: (entry) => entry.label })
+  .flatMap((group) => group.members).map(orderedHouse);
 /** @param {any} settlement @param {'owner'|'player'} audience */
 export function housesAndFabricOf(settlement, audience) {
   const entries = institutionsWithServices(settlement, { audience });
-  return { entries, houses: entries.filter((entry) => !entry.fabric), fabric: entries.filter((entry) => entry.fabric) };
+  return { entries, houses: orderedRoll(entries.filter((entry) => !entry.fabric)), fabric: orderedRoll(entries.filter((entry) => entry.fabric)) };
 }
+/** The Backs editor's powers as the page shows them, A to Z (the stored choice keeps the roster's order). @param {string[]} powers */
+export const shownPowersOf = (powers) => orderByName(powers, (name) => name);
 
 // ── 2 · the chain sets, the editor's powers and the roster (InstitutionsTab :: sets, powers, roster) ──
 /** @param {any} settlement */

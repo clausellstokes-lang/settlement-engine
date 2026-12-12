@@ -44,9 +44,10 @@ import { projectShareVeil, writeShareVeil, CARD_KINDS } from '../../src/domain/d
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import { entityAnchor, entityIdFor } from '../../src/domain/dossier/entityLinks.js';
 import { tokenCase } from '../../src/components/new/labelLadder.js';
-import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
+import InstitutionsTab, { institutionsWithServices } from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import InstitutionsRoll, { runAddressOf } from '../../src/components/organic/proving/InstitutionsRoll.jsx';
 import { housesAndFabricOf, marksOf, serviceMarkWords } from '../../src/components/organic/proving/institutionsView.js';
+import { orderByGroup, orderByName } from '../../src/design/organic/lookOrder.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../src/components/dossier/useNavigateToEntity.js';
 import {
@@ -95,6 +96,12 @@ const PENDING = [
     why: 'the sixteenth chair\'s unit 2 of SECTION LIST 3 (the look STATE, "UNIT 2, A RUN PRINTS ITS CATEGORY ONCE"), for the owner\'s veto: the run says its category once',
     waits: 'the owner\'s veto on wordings; the live tab keeps the word on every card until the switch',
     apply: (live, rec, roll, ctx) => { for (const word of repeatsOf(rec, ctx.audience)) for (const ch of word.replace(/\s/g, '')) live.set(ch, live.get(ch) - 1); },
+  },
+  {
+    what: 'BY GROUP, THEN A TO Z (the owner\'s words of 2026-12-12): in each roll the categories A to Z by the printed word and the houses A to Z by the printed label inside (on the corpus no page moves; the hand-built case moves); a house\'s Backs A to Z by the printed name (old: by share, a figure this tab does not print; 280 of 656 houses with two or more move); a house\'s Services A to Z by the printed name (old: the record\'s order; 566 of 2,239 move); the Backs editor\'s powers A to Z on the page, the stored choice written as today (old: the roster\'s order; 33 of 62 owner\'s pages move). The order arm holds the live members in the helper\'s order; no word moves',
+    why: 'E-71 point 2 and E-73 point 2 (the owner\'s words of 01:13 and 01:36 UTC), the chair\'s pre-ruling in LOOK HOUSES 7\'s start file and its rulings of the houses\' table (I4, I5, I6), through the one helper src/design/organic/lookOrder.js',
+    waits: 'the owner, who may strike any line of the rule; the live tab keeps today\'s order until the switch (E-71 point 2 (g))',
+    apply: () => {},
   },
 ];
 
@@ -195,7 +202,7 @@ async function wordsOf(T, states, state) {
     const breaks = side === 'live' ? liveBreaksOf(view.container) : rollBreaksOf(view.container);
     const digits = (view.container.textContent.match(/\d/g) || []).length;
     await openEverything(view.container);
-    out[side] = { visible, all: chars(view.container, false), cards, digits, breaks };
+    out[side] = { visible, all: chars(view.container, false), cards, digits, breaks, ...(side === 'live' ? ruledLive(view.container, { cards, breaks }) : {}) };
     cleanup();
   }
   const faults = [];
@@ -582,6 +589,56 @@ describe('E-28 point 5: every name of a Backs or Services line sits in the twin\
   });
 });
 
+// ── I6: THE BACKS EDITOR'S POWERS (the chair's ruling of LOOK HOUSES 7's table) ──────────────────────────────────────────
+/**
+ * The editor's powers stand A to Z on the page; the stored choice is written exactly as today. On the owner's page in edit
+ * mode, each side opens the same house's editor, presses every power not yet chosen and then Done: the roll's powers are the
+ * live editor's in the helper's order, and what the roll hands the store equals what the live tab hands it for the same
+ * presses. NON-VACUITY: on some town the live editor's order is not A to Z, so the two orders part.
+ */
+async function editorOf(El, rec, label) {
+  const calls = [];
+  const was = useStore.getState().applyUserEditAction;
+  await act(async () => { useStore.setState({ editMode: true, applyUserEditAction: (...a) => { calls.push(a); } }); });
+  const view = await mount(<El settlement={rec} canAuthor publicDossier={false} playerView={false} />, rec, 'owner');
+  const c = view.container;
+  const opener = label ? c.querySelector(`button[aria-label="Edit who ${label} backs"]`) : c.querySelector('button[aria-label^="Edit who "]');
+  const at = opener ? opener.getAttribute('aria-label').replace(/^Edit who /, '').replace(/ backs$/, '') : null;
+  if (opener) await act(async () => { fireEvent.click(opener); });
+  const editor = c.querySelector('[data-testid="institution-backs-editor"]');
+  const powers = editor ? [...editor.querySelectorAll('button[aria-pressed]')] : [];
+  const names = powers.map((b) => b.textContent);
+  for (const b of powers) if (b.getAttribute('aria-pressed') !== 'true') await act(async () => { fireEvent.click(b); });
+  const done = editor?.querySelector('button[aria-label^="Done editing who "]');
+  if (done) await act(async () => { fireEvent.click(done); });
+  cleanup();
+  await act(async () => { useStore.setState({ editMode: false, applyUserEditAction: was }); });
+  return { label: at, names, calls };
+}
+describe('I6: the Backs editor\'s powers A to Z on the page; the stored choice written as the live editor writes it', () => {
+  const now = {};
+  beforeAll(async () => {
+    shim(); await loadGenerationLawPayloads(); await loadVoices();
+    for (const t of FIXTURE_TOWNS) {
+      const rec = born(t.settType, t.seed);
+      const live = await editorOf(InstitutionsTab, rec, null);
+      const roll = await editorOf(InstitutionsRoll, rec, live.label);
+      now[t.seed] = { live, roll };
+    }
+  }, 600000);
+  test('the roll\'s powers are the live editor\'s in the helper\'s order, and the store is handed the same', () => {
+    const faults = [];
+    for (const [at, { live, roll }] of Object.entries(now)) {
+      if (!live.label) continue;
+      if (JSON.stringify(roll.names) !== JSON.stringify(orderByName(live.names, (n) => n))) faults.push(`${at}: the roll's powers ${JSON.stringify(roll.names)}`);
+      if (JSON.stringify(roll.calls) !== JSON.stringify(live.calls)) faults.push(`${at}: the roll hands the store ${JSON.stringify(roll.calls)}, the live tab ${JSON.stringify(live.calls)}`);
+    }
+    const parted = Object.values(now).filter(({ live }) => live.label && live.calls.length && JSON.stringify(live.names) !== JSON.stringify(orderByName(live.names, (n) => n)));
+    expect(parted.length, 'NON-VACUITY: a town whose live editor is not A to Z, and a choice written').toBeGreaterThan(0);
+    expect(faults).toEqual([]);
+  });
+});
+
 // ── E-28 point 6: THE LINK'S FORM ──────────────────────────────────────────────────────────────────────────────────────
 /**
  * THE LINK'S FORM (the chair's E-28 point 6): on a rebuilt tab a name that is a link is drawn as the kit draws a link, in
@@ -682,6 +739,61 @@ function rollOrdersOf(c) {
   return lists;
 }
 /**
+ * THE OWNER'S ORDER (E-71 point 2, E-73 point 2; the chair's rulings of LOOK HOUSES 7's table): what the roll owes is the
+ * LIVE page's members in the helper's order. Each roll's cards by their printed category word, then A to Z by their printed
+ * label; each Backs and Services line's names A to Z. The live tab itself keeps today's order until its switch.
+ */
+function liveHousesOf(c) {
+  return [['stack', '[data-testid="institutions-stack"]'], ['fabric', '[data-testid="institutions-fabric"]']].flatMap(([roll, sel]) =>
+    [...(c.querySelector(sel)?.querySelectorAll('[data-testid="institution-card"]') || [])].map((card) => ({ roll, id: card.id,
+      cat: [...card.firstElementChild.children].slice(1).find((el) => !el.dataset.testid && !MARKS.has(el.textContent))?.textContent || '',
+      label: card.firstElementChild.firstElementChild?.textContent || '' })));
+}
+/**
+ * The live page read with its cards SET IN THE RULED ORDER for the length of `read` (a figure inside a house's name or
+ * card moves with the house), then put back as they stood before React renders again.
+ */
+function inRuledOrder(c, read) {
+  const houses = liveHousesOf(c);
+  const cards = [...c.querySelectorAll('[data-testid="institution-card"]')];
+  const at = new Map(houses.map((h, i) => [h, i]));
+  // each roll's cards are the only children of their stack (InstitutionsTab's FLUSH_STACK), so appending moves them in place
+  const stacks = [...new Set(cards.map((card) => card.parentElement))];
+  if (stacks.some((st) => [...st.children].some((ch) => !cards.includes(ch)))) throw new Error('a live stack holds more than its cards');
+  for (const roll of ['stack', 'fabric']) {
+    for (const h of orderByGroup(houses.filter((x) => x.roll === roll), { groupOf: (x) => x.cat, nameOf: (x) => x.label }).flatMap((g) => g.members)) {
+      const card = cards[at.get(h)]; card.parentElement.appendChild(card);
+    }
+  }
+  const out = read();
+  for (const card of cards) card.parentElement.appendChild(card);
+  return out;
+}
+/** The live page's cards, breaks and lists, each set in the ruled order. */
+function ruledLive(c, { cards = null, breaks = null, orders = null }) {
+  const houses = liveHousesOf(c).map((h, at) => ({ ...h, at }));
+  const ruled = ['stack', 'fabric'].flatMap((roll) => orderByGroup(houses.filter((h) => h.roll === roll), { groupOf: (h) => h.cat, nameOf: (h) => h.label }).flatMap((g) => g.members));
+  const out = {};
+  if (cards) out.cards = ruled.map((h) => cards[h.at]);
+  if (breaks) out.breaks = ruled.map((h, i) => `${h.roll}:${i === 0 || ruled[i - 1].roll !== h.roll || ruled[i - 1].cat !== h.cat ? 'break' : 'same'}`);
+  if (orders) {
+    out.orders = {};
+    for (const [k, v] of Object.entries(orders)) {
+      if (/^(stack|fabric): (the runs|run \d+'s houses)$/.test(k)) continue;
+      out.orders[k] = /: (Backs|Services)$/.test(k) ? orderByName(v, (x) => x) : v;
+    }
+    for (const roll of ['stack', 'fabric']) {
+      const mine = ruled.filter((h) => h.roll === roll);
+      if (!mine.length) continue;
+      const runs = [];
+      mine.forEach((h, i) => { if (i === 0 || h.cat !== mine[i - 1].cat) runs.push({ word: lower(h.cat), ids: [] }); runs[runs.length - 1].ids.push(h.id); });
+      out.orders[`${roll}: the runs`] = runs.map((r) => r.word);
+      runs.forEach((r, k) => { out.orders[`${roll}: run ${k}'s houses`] = r.ids; });
+    }
+  }
+  return out;
+}
+/**
  * THE ROLL'S CONSTANTS (c): the kit's and the roll's own classes (`lk-`, and the kit's surface `oc-surface`), the "?"
  * mark's role, the two marks of the Button primitive the kit's "?" is drawn with since K1 (E-57 point 6 (c): its classes
  * `oc-m-press` and `sf-btn`, the same on every button of the app, as Services' guard names them), the roll's test hooks that the live tab also
@@ -715,16 +827,17 @@ async function tablePage(p) {
     const tr = trackReads(p.record);
     const view = await mount(<El settlement={tr.record} {...p.props} />, tr.record, p.voices);
     const c = view.container;
-    const visible = chars(c, true); const firstFigures = figuresOf(c, true);
+    const visible = chars(c, true); const firstFigures = side === 'live' ? inRuledOrder(c, () => figuresOf(c, true)) : figuresOf(c, true);
     const cards = side === 'live' ? liveCardsOf(c) : rollEntriesOf(c);
     const breaks = side === 'live' ? liveBreaksOf(c) : rollBreaksOf(c);
     const digits = (c.textContent.match(/\d/g) || []).length;
     await openEverything(c);
     const orders = side === 'live' ? liveOrdersOf(c) : rollOrdersOf(c);
+    const owed = side === 'live' ? ruledLive(c, { cards, breaks, orders }) : { cards, breaks, orders };
     if (side === 'live') carried = carriedBy(c);
     else if (p.players) { attrFaults = attributeFaults(carried, c, rollConstant); attrN = attributesOf(c).length; }
     if (side === 'roll') runText = strayRunTextOf(c);
-    out[side] = { visible, all: chars(c, false), firstFigures, allFigures: figuresOf(c, false), cards, breaks, digits, orders, fields: tr.fields };
+    out[side] = { visible, all: chars(c, false), firstFigures, allFigures: side === 'live' ? inRuledOrder(c, () => figuresOf(c, false)) : figuresOf(c, false), ...owed, digits, fields: tr.fields };
     cleanup();
   }
   const faults = [];
@@ -776,10 +889,21 @@ describe('THE PATTERN\'S GUARD on the two fixture towns and the hand-built case:
     now['hand-built: the thorp laid under siege'] = await tableOf(S);
     now.marks = (() => { const { entries } = housesAndFabricOf(S, 'owner'); const m = marksOf(S, entries);
       return entries.flatMap((e) => e.services || []).filter((svc) => serviceMarkWords(svc, m.serviceStoppedBy, m.serviceShortBy)).length; })();
+    // LOOK HOUSES 7 (H2): WHERE THE RULE'S ORDER IS NOT THE LIVE TAB'S. No generated town names a house so that the two
+    // orders part (the houses' table: no page of the corpus moves), so the thorp is given three houses in one of its
+    // categories, a leading article and two runs of digits, which the live tab's comparison sets otherwise than the rule.
+    const O = born('thorp', 'look-thorp');
+    const cat = housesAndFabricOf(O, 'owner').houses[0].category;
+    O.institutions = [...O.institutions, ...['The Almonry', 'Stall 9', 'Stall 10'].map((name) => ({ name, category: cat }))];
+    now['hand-built: names the rule orders otherwise'] = await tableOf(O);
+    now.moved = (() => { const live = institutionsWithServices(O, { audience: 'owner' }).filter((e) => !e.fabric).map((e) => e.label);
+      const ruled = orderByGroup(institutionsWithServices(O, { audience: 'owner' }).filter((e) => !e.fabric), { groupOf: (e) => tokenCase(e.category), nameOf: (e) => e.label }).flatMap((g) => g.members).map((e) => e.label);
+      return live.filter((l, i) => l !== ruled[i]).length; })();
   }, 900000);
   test('every state the module names is run on each town, and each page holds every arm', () => {
-    const { marks, ...towns } = now;
+    const { marks, moved, ...towns } = now;
     expect(marks, 'NON-VACUITY: the siege marks services of the thorp\'s houses').toBeGreaterThan(0);
+    expect(moved, 'NON-VACUITY: the hand-built houses stand otherwise in the live order than in the rule\'s').toBeGreaterThan(0);
     for (const [at, res] of Object.entries(towns)) {
       const states = new Set(Object.keys(res).map((k) => k.split(' / ')[0]));
       expect([...states], at).toEqual(FACE_STATES.map((s) => s.name));

@@ -22,7 +22,7 @@ import { powerSentenceName } from '../../../domain/display/powerSentenceName.js'
 import { institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js';
 import { factionIdFromName } from '../../../lib/entities.js';
 import { slugify } from '../../../kernel/slugify.js';
-import { housesAndFabricOf, setsOf, rosterOf, marksOf, houseCardOf, serviceMarkWords } from './institutionsView.js';
+import { housesAndFabricOf, setsOf, rosterOf, marksOf, houseCardOf, serviceMarkWords, shownPowersOf } from './institutionsView.js';
 
 /**
  * proving/InstitutionsRoll.jsx: THE PROVING INSTITUTIONS TAB (LOOK HOUSES 1, 2026-12-11): the live Institutions tab
@@ -64,13 +64,16 @@ function RollMentions({ text, selfId = null }) {
   return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
 }
 
-/** THE BACKS EDITOR (InstitutionsTab :: BacksEditor, X-45), its words and acts, set as words. */
+/**
+ * THE BACKS EDITOR (InstitutionsTab :: BacksEditor, X-45), its words and acts, set as words. Its powers stand A to Z on the
+ * page (the owner's order); Done writes the choice in the roster's order, as the live editor writes it.
+ */
 function RollBacksEditor({ label, powers, selected, authored, onDone, onRevert, onClose }) {
   const [chosen, setChosen] = useState(() => new Set(selected));
   const toggle = (name) => setChosen((prev) => { const next = new Set(prev); if (next.has(name)) next.delete(name); else next.add(name); return next; });
   return (
     <p className="lk-entry__line lk-houses-editor" data-testid="institution-backs-editor">
-      {powers.map((name) => (
+      {shownPowersOf(powers).map((name) => (
         <Button key={name} type="button" variant="ghost" className="lk-houses-verb" style={AS_WORDS} aria-pressed={chosen.has(name)} onClick={() => toggle(name)}>{name}</Button>
       ))}
       <Button type="button" variant="ghost" className="lk-houses-verb" style={AS_WORDS} onClick={() => onDone(powers.filter((name) => chosen.has(name)))} aria-label={`Done editing who ${label} backs`}>Done</Button>
@@ -147,7 +150,7 @@ function House({ entry, ctx, kind, runAddress }) {
 }
 
 /**
- * One roll of houses in the live order: UNIT 2, a run's first house prints its category, and in the houses' roll carries
+ * One roll of houses in the owner's order (institutionsView.js): UNIT 2, a run's first house prints its category, and in the houses' roll carries
  * the run's address on that word. The fabric's roll is one run, addressed on its own printed label (the sixteenth chair's
  * ruling (a) on LOOK STOP 7), so its houses' words carry none (`addressed` false).
  */
