@@ -55,9 +55,55 @@ reader's count took a named stand-in in any state, unit S takes a usable one (a 
 Common grazing land 8 (r2r-hamlet-46: hunting grounds spent; alpine pasture spent in 2, camel herds spent in 2), the
 shepherds' collective 1 (r2s-slave_revolt-thorp-0). Each reads short, cause `noGround`, its own grounds not named.
 
+PUSHED `cd71eacbaceb6e90362849869826860e3b9585ce` (12:40 UTC; hook exit 0; sent at once).
+
+## UNIT D: A DEPOSIT GROUND GIVES ONLY WHERE A HOUSE THAT WINS IT STANDS AT WORK (E-105 point 2 (a)) (BUILT, the commit after this line)
+
+`supplyAccount.js`: `depositGrounds` (the grounds a recipe of the table marked `deposit` wins: today the stone quarry, iron
+and coal deposits, the salt flats, the desert salt) and `groundGives(key, sound)`: usable, and for a deposit ground a
+house here that wins it is sound in the fixed point. It gates the home sources, the goods' makers, the townsfolk's
+finished goods and the grounds' use (`unworked`, law 5's lawful class, where the ground does not give). A winner's own
+need of its ground reads the ground's state, never the gift, so the fixed point stays monotone (the gift falls only as
+sound houses fall). READ OF THE RULING'S LETTER, "a house that wins it": ANY winner opens it, not only one marked
+`deposit` (the peat cutter on coal deposits works them; SUPPLY 3's plan said "with deposit"; a plant holds the
+difference). Gems and precious metals: no recipe wins those grounds, so they are no deposit ground by this derivation
+and still give: LIST G's, as the start file says ("they go on list G").
+
+| Step | Result |
+|---|---|
+| Red at the base | 1 of 61 (the arm: the walls on an unworked quarry read stone at home) |
+| Green | the five supply test files 719 of 719 |
+| The arm | no quarry house: cut stone brought in, no stone made, nothing sold, the ground unworked; the quarry house at work: as before; stopped: unworked; the hunting grounds give with no house; the salt flats with no salt works give nothing and the townsfolk's salt is brought in; the peat cutter opens coal deposits |
+| Plants (`tools/a1-plants.py`) | P47 (D undone), P48 (the living land gated too), P49 (only a `deposit` winner opens it), P50 (a stopped winner opens it), P51 (the makers ungated), P52 (the grounds' use ungated) EACH RED; P1 to P46 again each red; module `5bb5b051...` and test `a6ea6bc3...` sha256 EQUAL after |
+| Gates | ratchet 167 of 167; domain strict 1113 of 1113; eslint on both files exit 0 |
+
+THE RUN AGAIN (`data/D-run.md`, old `cd71eacbac`): 278 towns' lists move. LAW 5's LAWFUL CLASS 159 TO 507 (iron deposits
++120, coal deposits +113, stone quarry +84, salt flats +23, desert salt +8), its breach 272 to 168 (stone quarry -45, iron
+deposits -59: sold raw no more). Law 2 10,953 to 10,741 (stone sold 106 to 23, iron ore 59 to 0, peat 65 to 19, salt 39 to
+16, coal 1 to 0); law 10 15,914 to 15,845; law 1 5,163 to 5,306 (salt +29, charcoal +34, iron ore +27, cut stone +19,
+firewood +19, bar iron +15: brought in where the deposit lies unworked); LAW 4 1,011 TO 1,153 (the record sells coal in 98
+towns, iron ore in 36, salt in 8, where the deposit lies unworked: the engine step's); law 3 3,171 to 3,130; law 7 1,148
+to 1,125; law 8 239 to 210; law 9 1,289 to 1,280; noRoad 428 to 435 and 282 to 264. Houses: short 496 to 498 (a
+blacksmith and city walls on a closed road), sound 26,475 to 26,473. Medians sold thorp 6 to 5, hamlet 8 to 7, village 12
+to 11; brought in town 12 to 13, city 19 to 20. THE CITY: the quarry lies unworked (no quarry house): the walls and the
+citadel bring cut stone in, which the record imports; stone is sold no more; law 2 47 to 46, law 3 10 to 9, law 10 43 to
+42, law 5's lawful class 0 to 1.
+
+OPTIONAL FOLLOW-UP, NOT BUILT: the recipes' join test works the owner's case (vi) on its own two-table model, in which
+the quarry ground gives with no house; the account no longer does. Its model is the tables', not the account's.
+
+## THE ENGINE STEP (what it is owed; each in one sentence)
+
+1. A deposit house with no named ground (E-104 point 4 (e)), by the withholding law extended to the deposits; the bar names it apart (E-110 point 5 (b)).
+2. The draw among a town's MAY goods (E-105 point 4 (c) (vi)) and today's lists' breaches against the rule (E-105 point 4 (e)).
+3. The single towns of E-104 point 8 and E-105 point 2 (c) (two desert farms, the besieged coastal village, the isolated militias, the city's drink).
+4. Law 8's rise of the wants (E-105 point 5): cured when the lists are written from the account.
+5. NEW (unit K): arms sold from 31 villages and 42 towns, the smiths' arms used as is; the draw chooses whether a town is known for them.
+6. NEW (unit D): today's record sells coal (98 towns), iron ore (36) and salt (8) where the deposit lies unworked: law 4's, cured when the lists are written from the account.
+
 ## RESUME PLAN (SUPPLY 4; kept current at every push)
 
-DONE: K's rows (the commit after this section's K line). NEXT, in the chair's order: D, H, X (its one message before its
+DONE: K's rows `cd71eacbac`; D (the commit after D's line). NEXT, in the chair's order: H, X (its one message before its
 build), then the lists G and W; each as SUPPLY 3's RESUME PLAN below words it (items 2 to 5), read against the record's
 newest entries first. THE RUN AGAIN for each unit: `tools/oldnew-run.mjs <the unit's parent> data/<unit>-run.md`, then
 `tools/a3-run.mjs city` and `corpus` into `data/`.

@@ -7,7 +7,7 @@
  * page will draw it, and the laws test the record against it. It returns keys and closed states, never a sentence.
  *
  * A NEED FINDS ITS SOURCE IN THIS ORDER. At home: a sound ground that gives a member (a ground spent and lifted by magic
- * counts, marked); a house here at work and not short that makes it; a house here that does the work of a maker of it
+ * counts, marked; a deposit ground only where a house that wins it is at work, unit D); a house here at work and not short that makes it; a house here that does the work of a maker of it
  * that is not at work here (marked); a fact of the place, for a condition; `trade_access` is had exactly where the road
  * is open. Every member made at home is taken. Where none is made at home: the road, if open, brings in the FIRST
  * member of the list that can be carried, or gives the first service whose `reach` is `road`; a condition never comes
@@ -248,6 +248,16 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   };
   /** The maker ids of a good in the whole recipe table (for a stand-in). @param {string} g */
   const tableMakersOf = (g) => Object.keys(recipes).filter((id) => recipes[id].makes.includes(g));
+  /**
+   * UNIT D (E-105 point 2 (a)): A DEPOSIT GROUND (one that a recipe of the table marked `deposit` wins) GIVES ONLY WHERE A
+   * HOUSE THAT WINS IT STANDS AT WORK here (sound in the fixed point); else it lies unworked, law 5's lawful class, and
+   * nothing of it is on any list. The living land gives with no house, to the townsfolk's own hands. Monotone: the gift
+   * falls only as the sound houses fall, and a winner's own need of its ground reads the ground's state, never the gift.
+   */
+  const depositGrounds = new Set(Object.values(recipes).filter((r) => r.deposit === true).flatMap((r) => [...(r.wins || [])]));
+  /** @param {string} key @param {Set<string>} sound */
+  const groundGives = (key, sound) => groundUsable(key)
+    && (!depositGrounds.has(key) || houseIds.some((id) => sound.has(id) && /** @type {any} */ (recipeOf.get(id)).wins.includes(key)));
 
   /**
    * The home sources of one member, given the houses now sound.
@@ -258,7 +268,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     /** @type {{ from: Source, mark: string | null }[]} */
     const out = [];
     for (const key of groundKeys) {
-      if (!groundUsable(key) || !givesOf(key).includes(g)) continue;
+      if (!groundGives(key, sound) || !givesOf(key).includes(g)) continue;
       const s = groundState.get(key);
       const row = own(groundTable, key) ? groundTable[key] : null;
       const standsIn = !!row && row.standsInFor.some((other) => !groundUsable(other) && givesOf(other).includes(g)
@@ -444,7 +454,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   // H1 (the chair's ruling of 07:58 UTC, point 4): THE TOWNSFOLK ARE THE FIRST MARKET OF EVERY FINISHED GOOD MADE HERE, a use
   // like their others (never bought, never a shortage, never a cause, never stopping a sale), by the goods' kind alone.
   const finishedHere = sorted([
-    ...groundKeys.filter(groundUsable).flatMap((k) => givesOf(k)),
+    ...groundKeys.filter((k) => groundGives(k, sound)).flatMap((k) => givesOf(k)),
     ...houseIds.filter((id) => sound.has(id)).flatMap((id) => makesHere(id)),
   ].filter((g) => kindOf(g) === 'finished'));
   if (finishedHere.length > 0) {
@@ -467,7 +477,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     if (!acc.has(g)) acc.set(g, { makers: [], takers: new Set(), needTakers: new Set(), broughtIn: new Set(), overRoad: new Set(), unmet: new Set() });
     return /** @type {NonNullable<ReturnType<typeof acc.get>>} */ (acc.get(g));
   };
-  for (const key of groundKeys) if (groundUsable(key)) for (const g of givesOf(key)) goodAcc(g).makers.push({ kind: 'ground', key });
+  for (const key of groundKeys) if (groundGives(key, sound)) for (const g of givesOf(key)) goodAcc(g).makers.push({ kind: 'ground', key });
   for (const id of houseIds) if (sound.has(id)) for (const g of makesHere(id)) goodAcc(g).makers.push({ kind: 'house', key: id });
   // Unit F: the place gives a carried good its table names as a ground gives (a condition stays no maker, as before).
   for (const [g, facts] of Object.entries(placeGives)) if (carried(g)) for (const fact of facts) if (place.has(fact)) goodAcc(g).makers.push({ kind: 'place', key: fact });
@@ -547,6 +557,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     const state = /** @type {GroundState} */ (groundState.get(key));
     let use = /** @type {'worked' | 'soldRaw' | 'unworked' | 'spent'} */ ('unworked');
     if (!groundUsable(key)) use = 'spent';
+    else if (!groundGives(key, sound)) use = 'unworked';
     else if (houseIds.some((id) => recipeOf.has(id) && at.get(id) === 'work' && /** @type {any} */ (recipeOf.get(id)).wins.includes(key))
       || givesOf(key).some((g) => goodsOut[g] && goodsOut[g].takers.length > 0)) use = 'worked';
     else if (givesOf(key).some((g) => goodsOut[g] && goodsOut[g].ends.includes('sold'))) use = 'soldRaw';

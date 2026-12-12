@@ -50,6 +50,12 @@ PLANTS = [
   ('P45 a winner on a stand-in makes every good of it (unit S too wide; SUPPLY 3)', "givesOf(k).filter((g) => carried(g) && ownGives.has(g))", "givesOf(k).filter((g) => carried(g))"),
   ('P46 a spent stand-in taken (unit S too wide; SUPPLY 3)', "return groundKeys.filter((k) => !r.wins.includes(k) && groundUsable(k) && own(groundTable, k)", "return groundKeys.filter((k) => !r.wins.includes(k) && own(groundTable, k)"),
   ('P42 a condition the place gives made a maker (unit F too wide; SUPPLY 3)', "if (carried(g)) for (const fact of facts) if (place.has(fact)) goodAcc(g).makers.push", "if (true) for (const fact of facts) if (place.has(fact)) goodAcc(g).makers.push"),
+  ('P47 unit D undone: a deposit ground gives with no house (SUPPLY 4)', "    && (!depositGrounds.has(key) ||", "    && (true ||"),
+  ('P48 the living land gated too (SUPPLY 4)', "    && (!depositGrounds.has(key) ||", "    && (false ||"),
+  ('P49 only a winner marked deposit opens a deposit ground (SUPPLY 4)', "houseIds.some((id) => sound.has(id) && /** @type {any} */ (recipeOf.get(id)).wins.includes(key)));", "houseIds.some((id) => sound.has(id) && /** @type {any} */ (recipeOf.get(id)).deposit && /** @type {any} */ (recipeOf.get(id)).wins.includes(key)));"),
+  ('P50 a stopped winner opens it (SUPPLY 4)', "houseIds.some((id) => sound.has(id) && /** @type {any} */ (recipeOf.get(id)).wins.includes(key)));", "houseIds.some((id) => (sound.has(id) || at.get(id) === 'stopped') && /** @type {any} */ (recipeOf.get(id)).wins.includes(key)));"),
+  ('P51 the goods\' makers ungated (SUPPLY 4)', "  for (const key of groundKeys) if (groundGives(key, sound)) for (const g of givesOf(key))", "  for (const key of groundKeys) if (groundUsable(key)) for (const g of givesOf(key))"),
+  ('P52 the grounds\' use ungated (SUPPLY 4)', "    else if (!groundGives(key, sound)) use = 'unworked';\n", ""),
 ]
 # P17 (a label added to a predicate of src/domain/foodSurplus.js) touches another file: run by hand, in STATE.
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()

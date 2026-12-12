@@ -549,6 +549,40 @@ describe('the arms of law', () => {
     const spent = supplyAccount(town(['grazier'], { hunting_grounds: 'spent' }), t);
     expect(spent.houses.grazier.state).toBe('short');
   });
+  it('UNIT D (E-105 point 2 (a)): A DEPOSIT GROUND GIVES ONLY WHERE A HOUSE THAT WINS IT STANDS AT WORK; else it lies unworked and nothing of it is on a list', () => {
+    // A deposit ground: one a recipe marked `deposit` wins, in the tables the account reads.
+    const quarry = R([], ['cut_stone'], { wins: ['stone_quarry'], deposit: true });
+    const walls = R([['cut_stone', 'stone']], ['defence']);
+    const grounds = { stone_quarry: G(['stone']), salt_flats: G(['salt']), hunting_grounds: G(['game_meat', 'furs']), coal_deposits: G(['coal', 'peat']) };
+    const t = tables({ stone_quarry: quarry, city_walls_and_gates: walls, salt_works: R([], [], { wins: ['salt_flats'], deposit: true }), mine: R([], [], { wins: ['coal_deposits'], deposit: true }), peat_cutter: R([], [], { wins: ['coal_deposits'] }) }, grounds, { households: [] });
+    // no quarry house: the walls bring cut stone in, the ground lies unworked, its stone is made by no one and sold nowhere
+    const none = supplyAccount(town(['city_walls_and_gates'], { stone_quarry: 'sound' }, { tier: 'city' }), t);
+    expect(none.houses.city_walls_and_gates.needs[0]).toMatchObject({ met: 'broughtIn', taken: [{ good: 'cut_stone', from: { kind: 'road', key: 'road' } }] });
+    expect(none.goods.stone).toBe(undefined);
+    expect(none.exports).toEqual([]);
+    expect(none.grounds.stone_quarry.use).toBe('unworked');
+    // the quarry house at work: the ground gives, its stone and the house's cut stone serve the walls
+    const worked = supplyAccount(town(['city_walls_and_gates', 'stone_quarry'], { stone_quarry: 'sound' }, { tier: 'city' }), t);
+    expect(worked.houses.city_walls_and_gates.needs[0].taken.map((x) => `${x.good}<${x.from.key}`)).toEqual(['cut_stone<stone_quarry', 'stone<stone_quarry', 'stone<stone_quarry']);
+    expect(worked.grounds.stone_quarry.use).toBe('worked');
+    // the quarry house stopped: unworked again, and the road brings cut stone
+    const stopped = supplyAccount(town(['city_walls_and_gates', { id: 'stone_quarry', at: 'stopped' }], { stone_quarry: 'sound' }, { tier: 'city' }), t);
+    expect(stopped.goods.stone).toBe(undefined);
+    expect(stopped.grounds.stone_quarry.use).toBe('unworked');
+    expect(stopped.imports.map((i) => i.good)).toEqual(['cut_stone']);
+    // THE LIVING LAND STILL GIVES to the townsfolk's own hands: the hunting grounds with no house; the salt flats without salt works do not
+    const hh = tables(t.recipes, grounds);
+    const land = supplyAccount(town([], { hunting_grounds: 'sound', salt_flats: 'sound' }), hh);
+    expect(land.goods.game_meat.makers).toEqual([{ kind: 'ground', key: 'hunting_grounds' }]);
+    expect(land.goods.salt.makers).toEqual([]);
+    expect(importOf(land, 'salt')).toEqual({ good: 'salt', takers: ['households'] });
+    expect(land.grounds.salt_flats.use).toBe('unworked');
+    expect(supplyAccount(town(['salt_works'], { salt_flats: 'sound' }), hh).goods.salt.makers).toEqual([{ kind: 'ground', key: 'salt_flats' }, { kind: 'house', key: 'salt_works' }]);
+    // a deposit ground any house that wins it works: the peat cutter on coal deposits, with no mine
+    const peat = supplyAccount(town(['peat_cutter'], { coal_deposits: 'sound' }), t);
+    expect(peat.goods.coal.makers.map((m) => m.key)).toEqual(['coal_deposits', 'peat_cutter']);
+    expect(peat.grounds.coal_deposits.use).toBe('worked');
+  });
   it('THE TABLES AS THE DATA MODULES HOLD THEM TODAY are what the account reads by default', () => {
     expect(SUPPLY_TABLES.goods).toBe(SUPPLY_GOODS);
     expect(SUPPLY_TABLES.households).toBe(HOUSEHOLD_NEEDS);

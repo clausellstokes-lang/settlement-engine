@@ -1,9 +1,9 @@
 # THE CORPUS (720 births) BY THE ACCOUNT
 
-Written 12:36 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit K's rows), on the tree of its commit. Old beside
-new: this file as of `cdec820982` (unit S); every movement is unit K's (`K-run.md`, by `tools/oldnew-run.mjs`).
+Written 12:47 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit D), on the tree of its commit. Old beside new:
+this file as of `cd71eacbac` (unit K's rows); every movement is unit D's (`D-run.md`, by `tools/oldnew-run.mjs`).
 
-Houses with no recipe yet: 0. Roads: [["open",666],["closed",54]]. Food: [["over",195],["fed",18],["short",507]]. House states: [["short",496],["sound",26475],["stopped",139],["strained",2]].
+Houses with no recipe yet: 0. Roads: [["open",666],["closed",54]]. Food: [["over",195],["fed",18],["short",507]]. House states: [["short",498],["sound",26473],["stopped",139],["strained",2]].
 
 RECORDS WITH NO FOOD RECORD (read as fed): 0.
 
@@ -17,7 +17,7 @@ malt 1
 
 Towns with a house on land the record does not name: 356. By house: subsistence_farming 199; common_grazing_land 152; farmland 97; fisher_s_landing 29; woodcutter_s_camp 28; shepherd_collective 22; hunter_s_lodge 21; shepherd 18; fishing_community 13; peat_cutter 9; wildfowler 2; beekeeper 2.
 
-Goods held, by reason (goods in towns): food 900; ownUse 229; unnamedLand 598; worked 3975.
+Goods held, by reason (goods in towns): food 900; ownUse 229; unnamedLand 598; worked 3804.
 
 ## (f) Goods given by a house on unnamed land, by house and good (towns), and the home ground's goods never taken
 
@@ -38,7 +38,7 @@ Goods held, by reason (goods in towns): food 900; ownUse 229; unnamedLand 598; w
 
 ## Houses not at work, by house (towns)
 
-short|stone_quarry 85; short|households 54; short|salt_works 50; short|mine 36; stopped|fish_market 13; stopped|access_to_external_mill 11; stopped|access_to_parish_church 10; short|common_grazing_land 10; short|potter 10; stopped|butchers_3_8 10; stopped|customs_house 9; short|mills_2_5 9; stopped|toll_bridge 9; short|mine_open_cast 7; short|dyer 7; short|blacksmiths_3_10 7; stopped|chroniclers_exchange 7; stopped|major_annual_fairs 7; short|tailor_s_guild 7; short|bakers_5_15 6; short|bowyers_fletchers_guild 5; short|brickmaker 5; stopped|international_trade_center 5; short|sage_s_quarter 5; short|smelter 5; short|palisade 4; stopped|fishing_community 4; short|fisher_s_landing 4; short|brewery 4; short|cartographer_s_guild 4; short|coaching_inn 4; short|glassmakers 4; short|inns_and_taverns_district 4; short|luxury_goods_quarter 4; short|mercenary_quarter 4; stopped|post_relay_station 4; short|professional_city_watch 4; short|ropemaker 4; stopped|smuggling_network 4; short|specialized_metalworkers 4; stopped|stone_quarry 4; stopped|river_ferry 4; short|beast_trainers 4; stopped|weekly_market 4; short|warehouse_district 4; stopped|stable_district 4; short|citizen_militia 3; short|citadel 3; short|cooper 3; short|craft_guilds_100_150 3; short|dungeon_delving_supply_district 3; short|enchanter_s_shop 3; short|great_cathedral 3; short|great_library 3; short|massive_walls_and_fortifications 3; short|multiple_garrisons 3; short|scroll_scribe 3; short|state_granary_complex 3; short|woodcarver 3; short|workhouse 3; stopped|fisher_s_landing 3; short|river_boatyard 3; short|taverns_5_20 3; short|town_granary 3; short|town_watch 3; short|chandler 3; stopped|docks_port_facilities 3; stopped|harbour_master_s_office 3; short|city_granaries 3; short|craft_guilds_30_80 3; short|merchant_guilds_15_40 3; stopped|inns_and_taverns_district 3; short|weavers_textile_workers 3; short|palisade_or_earthworks 2; short|shepherd 2; short|peat_cutter 2; short|blacksmith 2; short|banking_district 2; short|carpenters_5_15 2; short|mages_district 2; short|sawmill_commercial 2; short|stable_district 2; short|cartographer_s_workshop 2; stopped|annual_fair 2; stopped|carriers_guild 2; stopped|inn_multiple 2; short|merchant_guilds_3_8 2; short|tanner_established 2; short|cobbler_s_guild 2; short|banking_houses 2; short|city_walls_and_gates 2; short|garrison 2; short|printing_house 2; stopped|luxury_goods_quarter 2; short|fuller 2; short|hospital_network 2; short|mint_official 2; stopped|cemetery_network 2; short|shepherd_collective 2; short|wildfowler 1; short|charcoal_burner 1; stopped|wayside_inn 1; short|dairy_farmer 1; stopped|periodic_market 1; short|resident_smith_part_time 1; stopped|stable_yard 1; stopped|caravaneer_s_post 1; stopped|hunter_s_lodge 1; stopped|caravanserai 1; short|foundling_home 1; short|wizard_s_tower 1; short|inn_multiple 1; short|jeweller 1; short|money_changers 1; short|town_walls 1; short|major_hospital 1; short|tanners 1; short|almshouse 1; stopped|caravan_masters_exchange 1; short|mages_guild 1; short|alchemist_quarter 1; short|veteran_s_lodge 1; short|academy_of_magic 1; short|merchant_guilds_50_100 1; stopped|barge_and_river_transport_company 1; short|subsistence_farming 1; short|fishing_community 1; short|hunter_s_lodge 1
+short|stone_quarry 85; short|households 54; short|salt_works 50; short|mine 36; stopped|fish_market 13; stopped|access_to_external_mill 11; stopped|access_to_parish_church 10; short|common_grazing_land 10; short|potter 10; stopped|butchers_3_8 10; stopped|customs_house 9; short|mills_2_5 9; stopped|toll_bridge 9; short|mine_open_cast 7; short|dyer 7; short|blacksmiths_3_10 7; stopped|chroniclers_exchange 7; stopped|major_annual_fairs 7; short|tailor_s_guild 7; short|bakers_5_15 6; short|bowyers_fletchers_guild 5; short|brickmaker 5; stopped|international_trade_center 5; short|sage_s_quarter 5; short|smelter 5; short|palisade 4; stopped|fishing_community 4; short|fisher_s_landing 4; short|brewery 4; short|cartographer_s_guild 4; short|coaching_inn 4; short|glassmakers 4; short|inns_and_taverns_district 4; short|luxury_goods_quarter 4; short|mercenary_quarter 4; stopped|post_relay_station 4; short|professional_city_watch 4; short|ropemaker 4; stopped|smuggling_network 4; short|specialized_metalworkers 4; stopped|stone_quarry 4; stopped|river_ferry 4; short|beast_trainers 4; stopped|weekly_market 4; short|warehouse_district 4; stopped|stable_district 4; short|citizen_militia 3; short|blacksmith 3; short|citadel 3; short|cooper 3; short|craft_guilds_100_150 3; short|dungeon_delving_supply_district 3; short|enchanter_s_shop 3; short|great_cathedral 3; short|great_library 3; short|massive_walls_and_fortifications 3; short|multiple_garrisons 3; short|scroll_scribe 3; short|state_granary_complex 3; short|woodcarver 3; short|workhouse 3; stopped|fisher_s_landing 3; short|river_boatyard 3; short|taverns_5_20 3; short|town_granary 3; short|town_watch 3; short|chandler 3; stopped|docks_port_facilities 3; stopped|harbour_master_s_office 3; short|city_granaries 3; short|city_walls_and_gates 3; short|craft_guilds_30_80 3; short|merchant_guilds_15_40 3; stopped|inns_and_taverns_district 3; short|weavers_textile_workers 3; short|palisade_or_earthworks 2; short|shepherd 2; short|peat_cutter 2; short|banking_district 2; short|carpenters_5_15 2; short|mages_district 2; short|sawmill_commercial 2; short|stable_district 2; short|cartographer_s_workshop 2; stopped|annual_fair 2; stopped|carriers_guild 2; stopped|inn_multiple 2; short|merchant_guilds_3_8 2; short|tanner_established 2; short|cobbler_s_guild 2; short|banking_houses 2; short|garrison 2; short|printing_house 2; stopped|luxury_goods_quarter 2; short|fuller 2; short|hospital_network 2; short|mint_official 2; stopped|cemetery_network 2; short|shepherd_collective 2; short|wildfowler 1; short|charcoal_burner 1; stopped|wayside_inn 1; short|dairy_farmer 1; stopped|periodic_market 1; short|resident_smith_part_time 1; stopped|stable_yard 1; stopped|caravaneer_s_post 1; stopped|hunter_s_lodge 1; stopped|caravanserai 1; short|foundling_home 1; short|wizard_s_tower 1; short|inn_multiple 1; short|jeweller 1; short|money_changers 1; short|town_walls 1; short|major_hospital 1; short|tanners 1; short|almshouse 1; stopped|caravan_masters_exchange 1; short|mages_guild 1; short|alchemist_quarter 1; short|veteran_s_lodge 1; short|academy_of_magic 1; short|merchant_guilds_50_100 1; stopped|barge_and_river_transport_company 1; short|subsistence_farming 1; short|fishing_community 1; short|hunter_s_lodge 1
 
 ## Strained houses, by house (towns)
 
@@ -48,32 +48,32 @@ planar_traders 2
 
 | Tier | Account imports | Account exports | Record imports | Record exports |
 |---|---|---|---|---|
-| thorp | 1 | 6 | 1 | 3 |
-| hamlet | 2 | 8 | 2 | 4 |
-| village | 6 | 12 | 4 | 5 |
-| town | 12 | 17 | 10 | 10 |
-| city | 19 | 33 | 12 | 16 |
+| thorp | 1 | 5 | 1 | 3 |
+| hamlet | 2 | 7 | 2 | 4 |
+| village | 6 | 11 | 4 | 5 |
+| town | 13 | 17 | 10 | 10 |
+| city | 20 | 33 | 12 | 16 |
 | metropolis | 21 | 39 | 13 | 18 |
 
 | Law | Class | Breaches |
 |---|---|---|
-| 10 | BREACH | 15914 |
+| 10 | BREACH | 15845 |
 | 11 | BREACH | 291 |
 | 12 | BREACH | 776 |
-| 1 | BREACH | 5163 |
+| 1 | BREACH | 5306 |
 | 1 | condition | 2 |
-| 1 | noRoad | 428 |
-| 2 | BREACH | 10953 |
+| 1 | noRoad | 435 |
+| 2 | BREACH | 10741 |
 | 2 | foodHeld | 1 |
-| 2 | noRoad | 282 |
+| 2 | noRoad | 264 |
 | 2 | service | 6116 |
-| 3 | BREACH | 3171 |
-| 4 | BREACH | 1011 |
-| 5 | BREACH | 272 |
-| 5 | groundUnworkable | 159 |
-| 7 | BREACH | 1148 |
-| 8 | BREACH | 239 |
-| 9 | BREACH | 1289 |
+| 3 | BREACH | 3130 |
+| 4 | BREACH | 1153 |
+| 5 | BREACH | 168 |
+| 5 | groundUnworkable | 507 |
+| 7 | BREACH | 1125 |
+| 8 | BREACH | 210 |
+| 9 | BREACH | 1280 |
 
 ## The breaches no class holds, most frequent first (top 60)
 
@@ -112,6 +112,8 @@ planar_traders 2
 | 10 | export:arrows | 240 |
 | 2 | bows | 238 |
 | 10 | export:bows | 238 |
+| 1 | salt | 232 |
+| 10 | import:salt | 232 |
 | 2 | pig_iron | 229 |
 | 10 | export:pig_iron | 229 |
 | 2 | tools | 228 |
@@ -128,14 +130,12 @@ planar_traders 2
 | 10 | import:dyes | 218 |
 | 2 | fine_arms | 213 |
 | 10 | export:fine_arms | 213 |
+| 1 | charcoal | 207 |
+| 10 | import:charcoal | 207 |
 | 2 | barrels | 205 |
 | 10 | export:barrels | 205 |
-| 1 | salt | 203 |
-| 10 | import:salt | 203 |
 | 1 | ash_wood | 201 |
 | 1 | yew_wood | 201 |
 | 10 | import:ash_wood | 201 |
 | 10 | import:yew_wood | 201 |
-| 2 | soap | 200 |
-| 10 | export:soap | 200 |
-| 2 | books | 196 |
+| 1 | cut_stone | 201 |
