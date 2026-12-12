@@ -10,7 +10,7 @@ import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
 import { useStore } from '../../../store/index.js';
 
 import {NarrativeNote} from '../NarrativeNote';
-import { chainFlowFacts } from '../SupplyChainsPanel';
+import { chainFlowFacts } from '../SupplyChainsPanel'; import { supplyLineWord } from '../../../domain/display/supplyLineWord.js'; // W2 (LOOK LEDGER 7): a line's state in the owner's word, by cause
 import { displayLabel, humanizeToken } from '../../../domain/display/humanizeEngineTokens.js';
 import { deriveFoodBalance, deriveGranaryOutlook, deriveTreasuryGlance, foodBarSegments } from '../../../domain/display/dossierViewModel.js';
 import { economicsDeskArgs, flowDriftOf } from '../deskHostArgs.js';
@@ -83,7 +83,7 @@ function LiveTradeFlowSection({ drift, rung = null }) {
 // Exported for the cross-surface magic-colour contract test.
 export const FLOW_STATUS = {
   impaired:            {label:'Impaired',             color:'#8b1a1a', bg:'#fdf4f4', border:'#e8c0c0'},
-  vulnerable:          {label:'Vulnerable',           color:'#8a4010', bg:'#fdf8f0', border:'#e0c090'},
+  vulnerable:          {color:'#8a4010', bg:'#fdf8f0', border:'#e0c090'}, // W2 (the owner's word, 2026-12-12): its chip's word is the line's cause (supplyLineWord.js)
   running:             {label:'✓ Running',           color:'#1a5a28', bg:'#f0faf4', border:'#a8d8b0'},
   entrepot:            {label:'Entrepôt',           color:'#a0762a', bg:'#faf6ec', border:'#d8c090'},
   magically_sustained: {label:'✦ Magically Sustained', color: swatch.info, bg: swatch.infoBg, border:'#a0b0d8'}, // info-blue, matches the magic tag + SupplyChainsPanel chip (ported master fix)
@@ -153,7 +153,7 @@ function EconomicFlowsSection({ chains: chainsAsRead, institutionalServices = []
       {/* Chain cards */}
       <div style={{display:'flex',flexDirection:'column',gap:6}}>
         {filtered.map((chain, i) => {
-          const st = FLOW_STATUS[chain.status] || FLOW_STATUS.operational;
+          const st = FLOW_STATUS[chain.status] || FLOW_STATUS.operational; const stWord = supplyLineWord(chain, town, { [chain.status]: st.label }).word; // W2: the one function; every other state keeps its chip's word
           // A chain may lack a label; default to '' so .split(' ')[0] is always
           // a defined string before .toLowerCase() (matches a malformed entry).
           // BAR7-ECON item 1 (8f.chain, 2026-11-17): the share this card says it feeds
@@ -186,7 +186,7 @@ function EconomicFlowsSection({ chains: chainsAsRead, institutionalServices = []
                     retired Supply Chains diagram's need header read it (T2-6 fold). */}
                 {chain.needIcon && <span data-testid="flow-need-icon" style={{fontSize: FS['14']}}>{chain.needIcon}</span>}
                 <span style={{fontSize:chromeFontSize(FS.micro, mobile),color:chain.needColor,background:`${chain.needColor}15`,padding:'0 5px',fontWeight:700}}>{tokenCase(chain.needLabel)}</span>
-                {chain.status!==''&&<span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:st.color,background:`${st.color}15`,padding:'0 5px',marginLeft:'auto'}}>{st.label}</span>}
+                {chain.status!==''&&<span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:st.color,background:`${st.color}15`,padding:'0 5px',marginLeft:'auto'}}>{stWord}</span>}
               </div>
 
               {/* Resource + upstream imports + institutions + outputs */}

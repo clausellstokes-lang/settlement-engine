@@ -104,7 +104,7 @@ export function markOnPage(settlement, kind, row) {
  */
 export function chainCardOnPage(chain, town) {
   const shown = town ? chainCardUnderSiege(town, /** @type {Record<string, unknown>} */ (/** @type {unknown} */ (chain)), chainAsShown(chain, town)) : chain;
-  return chainStateOnPage(shown, null);
+  return chainStateOnPage(shown, null, town); // W2: the word read from the record the page is handed
 }
 
 /**

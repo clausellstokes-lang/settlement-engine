@@ -172,7 +172,7 @@ describe('5. the house wears one tag; the doors carry none (X-41)', () => {
     const sets = { impaired: new Set(['Grain sale']), degraded: new Set(['Root storage']), vulnerable: new Set(['Lodging']) };
     expect(houseStatus([GRAIN, ROOTS], sets)?.label).toBe('Impaired');
     expect(houseStatus([ROOTS, LODGING], sets)?.label).toBe('Reduced');
-    expect(houseStatus([LODGING], sets)?.label).toBe('Vulnerable');
+    expect(houseStatus([LODGING], sets)?.label).toBe('Strained');
     expect(houseStatus([], sets)).toBeNull();
     expect(houseStatus([GRAIN], { impaired: new Set(), degraded: new Set(), vulnerable: new Set() })).toBeNull();
   });
@@ -182,9 +182,9 @@ describe('5. the house wears one tag; the doors carry none (X-41)', () => {
     const sets = { impaired: new Set(), degraded: new Set(), vulnerable: new Set(['Grain sale']) };
     const { container } = render(<InstitutionCard {...house} sets={sets} />);
     const tag = container.querySelector('[data-testid="institution-status"]');
-    expect(tag.textContent).toBe('Vulnerable');
+    expect(tag.textContent).toBe('Strained');
     const doors = container.querySelector('[data-testid="institution-services"]');
-    expect(doors.textContent).not.toContain('Vulnerable'); // anchored: the tag above carries the word
+    expect(doors.textContent).not.toContain('Strained'); // anchored: the tag above carries the word
     expect(tag.compareDocumentPosition(doors) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

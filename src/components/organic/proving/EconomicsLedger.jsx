@@ -35,7 +35,7 @@ import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js'
 import {
   economicsViewOf, flowFiltersOf, flowGroupsOf, isTerrainCritical, isNecessity, isTransit, neededNamesOf, tradeLinksByPartner, marketPricesOf,
   FLOW_STATUS_WORDS, FOOD_UNIT, upperFirst,
-} from './economicsView.js';
+} from './economicsView.js'; import { supplyLineWord } from '../../../domain/display/supplyLineWord.js'; // W2: the live tab's own call (the one function)
 
 /**
  * proving/EconomicsLedger.jsx — THE PROVING ECONOMICS TAB (F2, 2026-12-05): the live Economics tab
@@ -215,7 +215,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
         return (
           <Entry key={k} className="lk-ledger-flow" lines={lines}
             name={<>{chain.resourceIcon && <span>{chain.resourceIcon} </span>}{shown.label}{chain.needIcon && <span> {chain.needIcon}</span>}</>}
-            word={chain.status !== '' ? (FLOW_STATUS_WORDS[chain.status] || FLOW_STATUS_WORDS.operational) : null}>
+            word={chain.status !== '' ? supplyLineWord(chain, town, { [chain.status]: FLOW_STATUS_WORDS[chain.status] || FLOW_STATUS_WORDS.operational }).word : null}>
             {notes.length > 0 ? notes : null}
           </Entry>
         );

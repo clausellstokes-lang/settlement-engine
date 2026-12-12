@@ -44,7 +44,7 @@ const cardHeaders = (town, label) => {
   unmount();
   return rows;
 };
-const CHIPS = ['✓ Running', '○ Operational', 'Impaired', 'Vulnerable', 'Entrepôt'];
+const CHIPS = ['✓ Running', '○ Operational', 'Impaired', 'Feeder impaired', 'Feeder missing', 'On a substitute', 'Strained', 'Trade dependent', 'Entrepôt']; // W2: the five words of a line's state by cause in the old word's place
 /** @param {any} town */
 const names = (town) => town.institutions.map((/** @type {any} */ i) => i.name);
 

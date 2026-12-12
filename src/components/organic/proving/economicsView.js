@@ -49,9 +49,9 @@ import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js'
 /** The live twin this view proves against (the mount walker's PROVING TWIN arm reads it). */
 export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/EconomicsTab.jsx', 'src/components/new/tabs/EconomicsGlance.jsx']);
 
-/** EconomicsTab :: FLOW_STATUS, its words only (the ledger draws no colour), less the glyphs "✓" and "○" (MIRROR ROWS 2). */
+/** EconomicsTab :: FLOW_STATUS, its words only (the ledger draws no colour), less the glyphs "✓" and "○" (MIRROR ROWS 2); a line's state by cause has no entry: its word is the one function's (W2, `supplyLineWord.js`). */
 export const FLOW_STATUS_WORDS = Object.freeze({
-  impaired: 'Impaired', vulnerable: 'Vulnerable', running: 'Running', entrepot: 'Entrepôt',
+  impaired: 'Impaired', running: 'Running', entrepot: 'Entrepôt',
   magically_sustained: '✦ Magically Sustained', operational: 'Operational',
 });
 /** F2 SHOWN A3: the food account's unit, printed once in its head (as Income sources prints "%"). */
