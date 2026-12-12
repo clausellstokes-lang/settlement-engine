@@ -534,13 +534,14 @@ describe('the guards', () => {
     // Pinned precondition: the one place a power is minted hidden, and the category it is minted in. A second writer, or a
     // second category, turns this red: re-measure F5-H before it ships.
     const ONE_MINT = "pushPoolNamed(factions, 'other', 15, 'An external interest with its own people placed inside the settlement. Its presence is not known to the settlement.', { hidden: true }),";
-    /** The other writes of `hidden: true` in src: none of them mints a power (a person's ledger leg, a transit flag, a veil delta, a card's allegiance). */
+    /** The other writes of `hidden: true` in src: none of them mints a power (a person's ledger leg, a transit flag, a veil delta, a card's allegiance, the mark on a copy that is served: it mints nothing and writes no stored record). */
     const NOT_A_POWER = Object.freeze({
       'src/domain/worldPulse/npcLedger.js': ['if (r.hidden === true) leg.hidden = true;'],
       'src/domain/worldPulse/npcCirculationTransit.js': ['hidden = true;'],
       'src/domain/worldPulse/namedPersonTransit.js': ['if (a.hidden === true) leg.hidden = true;'],
       'src/domain/display/galleryVeil.js': ['if (ov.revealDm === false) cardDeltas.push({ address: `card:npc:${key}`, hidden: true });'],
       'src/domain/people/allegiance.js': ['return { power: a.power, rank: null, share: a.share, hidden: true };'],
+      'src/domain/display/unseenCaptureIds.js': ['return { ...value, powerStructure: { ...ps, factions: ps.factions.map((f) => (marks(f) ? { ...f, hidden: true, ...(carry.length ? { formerNames: carry } : {}) } : f)) } };'],
     });
     const WRITE = /\bhidden\s*[:=]\s*(?:true|!0)\b/;
     const found = [];

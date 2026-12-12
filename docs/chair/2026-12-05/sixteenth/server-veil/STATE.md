@@ -1926,3 +1926,15 @@ THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`, 5 of 5 green):
 - THE TWIN: `tests/security/servedHeldCopies.pglite.test.jsx`'s twin (unchanged, green). PLANT the client's carry back: red.
 Restored: 217 sha256 42f2b060717222dbaec6af03f4304823f50b8395f4067c9da837556f79f55773, the twin
 2e421f751861f545d811ebdc2ed9e8aae4f0b4acde2bed7e3e3e91d22db26020, each equal before and after (three plants).
+
+## R12 (a): THE GUARD'S ONE ROW (the chair's ruling, E-103 point 6 (d); the commit after ab509f5cc)
+THE WORD (ruled): the line the guard finds marks a copy that is served; it mints nothing and writes no stored record; it is no
+second writer. BUILT: one row in the guard's own list of exceptions, with that reason in the guard's own comment.
+`tests/security/printedFiguresOnPlayersPage.test.js`, "a hidden power has one writer and one category": RED at 38d5380df (run
+here alone, 1 of 25), GREEN with the row (by name), RED with the row taken out (the plant); restored, sha256
+db071ffdd992448c51002ac999067d4e90bc99838b396aeae07b64732b0543df before and after. The guard is weakened for no other writer.
+TEST TEXT EDITED, before and after word for word:
+  BEFORE `    /** The other writes of `hidden: true` in src: none of them mints a power (a person's ledger leg, a transit flag, a veil delta, a card's allegiance). */`
+  AFTER  `    /** The other writes of `hidden: true` in src: none of them mints a power (a person's ledger leg, a transit flag, a veil delta, a card's allegiance, the mark on a copy that is served: it mints nothing and writes no stored record). */`
+  ADDED after the row of `src/domain/people/allegiance.js`: the row of `src/domain/display/unseenCaptureIds.js`, holding the one
+  line of `unseenPowers` that marks a held copy's row (its text as it stands in that file, character for character).
