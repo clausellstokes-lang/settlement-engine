@@ -1,0 +1,2744 @@
+{
+ "whole-Economics-owner-desk-live": {
+  "tab": 6104,
+  "page": 6752,
+  "sidewaysScrollPx": 0
+ },
+ "whole-Economics-owner-desk-twin": {
+  "tab": 9247,
+  "page": 9884,
+  "sidewaysScrollPx": 0
+ },
+ "whole-Economics-owner-phone-live": {
+  "tab": 10937,
+  "page": 12316,
+  "sidewaysScrollPx": 0
+ },
+ "whole-Economics-owner-phone-twin": {
+  "tab": 11784,
+  "page": 13151,
+  "sidewaysScrollPx": 0
+ },
+ "whole-Economics-players-desk-live": {
+  "tab": 5372,
+  "page": 6063,
+  "sidewaysScrollPx": 0
+ },
+ "whole-Economics-players-desk-twin": {
+  "tab": 7913,
+  "page": 8605,
+  "sidewaysScrollPx": 0
+ },
+ "whole-Economics-players-phone-live": {
+  "tab": 11276,
+  "page": 12225,
+  "sidewaysScrollPx": 0
+ },
+ "whole-Economics-players-phone-twin": {
+  "tab": 10792,
+  "page": 11742,
+  "sidewaysScrollPx": 0
+ },
+ "whole-Resources-owner-desk-live": {
+  "tab": 758,
+  "page": 1394,
+  "sidewaysScrollPx": 0
+ },
+ "whole-Resources-owner-desk-twin": {
+  "tab": 1244,
+  "page": 1881,
+  "sidewaysScrollPx": 0
+ },
+ "whole-Resources-owner-phone-live": {
+  "tab": 1097,
+  "page": 2463,
+  "sidewaysScrollPx": 0
+ },
+ "whole-Resources-owner-phone-twin": {
+  "tab": 1640,
+  "page": 3008,
+  "sidewaysScrollPx": 0
+ },
+ "whole-Resources-players-desk-live": {
+  "tab": 703,
+  "page": 1394,
+  "sidewaysScrollPx": 0
+ },
+ "whole-Resources-players-desk-twin": {
+  "tab": 1116,
+  "page": 1808,
+  "sidewaysScrollPx": 0
+ },
+ "whole-Resources-players-phone-live": {
+  "tab": 997,
+  "page": 1946,
+  "sidewaysScrollPx": 0
+ },
+ "whole-Resources-players-phone-twin": {
+  "tab": 1450,
+  "page": 2399,
+  "sidewaysScrollPx": 0
+ },
+ "lines-account-desk": {
+  "live": [
+   {
+    "top": 629,
+    "startsPx": 14,
+    "text": "Income Sources"
+   },
+   {
+    "top": 631,
+    "startsPx": 1099.6,
+    "text": "▲"
+   },
+   {
+    "top": 678,
+    "startsPx": 20,
+    "text": "25"
+   },
+   {
+    "top": 701,
+    "startsPx": 62.1,
+    "text": "Smuggling Network Revenu"
+   },
+   {
+    "top": 703,
+    "startsPx": 18,
+    "text": "Criminal"
+   },
+   {
+    "top": 728,
+    "startsPx": 20,
+    "text": "18"
+   },
+   {
+    "top": 751,
+    "startsPx": 14,
+    "text": "Market Taxes"
+   },
+   {
+    "top": 778,
+    "startsPx": 20,
+    "text": "8"
+   },
+   {
+    "top": 801,
+    "startsPx": 14,
+    "text": "Entrepôt Trade"
+   },
+   {
+    "top": 828,
+    "startsPx": 20,
+    "text": "8"
+   },
+   {
+    "top": 851,
+    "startsPx": 14,
+    "text": "Toll Revenue"
+   },
+   {
+    "top": 878,
+    "startsPx": 101.8,
+    "text": "7"
+   },
+   {
+    "top": 901,
+    "startsPx": 14,
+    "text": "Guild Fees"
+   },
+   {
+    "top": 928,
+    "startsPx": 90.9,
+    "text": "6"
+   },
+   {
+    "top": 951,
+    "startsPx": 14,
+    "text": "Banking Fees"
+   },
+   {
+    "top": 977,
+    "startsPx": 90.9,
+    "text": "6"
+   },
+   {
+    "top": 1000,
+    "startsPx": 14,
+    "text": "Property Rents"
+   },
+   {
+    "top": 1027,
+    "startsPx": 79.9,
+    "text": "5"
+   },
+   {
+    "top": 1050,
+    "startsPx": 14,
+    "text": "Military Levy"
+   },
+   {
+    "top": 1077,
+    "startsPx": 68.9,
+    "text": "4"
+   },
+   {
+    "top": 1100,
+    "startsPx": 14,
+    "text": "Court Fees & Fines"
+   },
+   {
+    "top": 1127,
+    "startsPx": 57.9,
+    "text": "3"
+   },
+   {
+    "top": 1150,
+    "startsPx": 14,
+    "text": "Fish & Preserved Produce"
+   },
+   {
+    "top": 1177,
+    "startsPx": 57.9,
+    "text": "3"
+   },
+   {
+    "top": 1200,
+    "startsPx": 14,
+    "text": "Iron & Metalwork"
+   },
+   {
+    "top": 1227,
+    "startsPx": 57.9,
+    "text": "3"
+   },
+   {
+    "top": 1250,
+    "startsPx": 14,
+    "text": "Wool & Textile Trade"
+   },
+   {
+    "top": 1277,
+    "startsPx": 46.9,
+    "text": "2"
+   },
+   {
+    "top": 1300,
+    "startsPx": 14,
+    "text": "Grain Sales"
+   },
+   {
+    "top": 1327,
+    "startsPx": 46.9,
+    "text": "2"
+   },
+   {
+    "top": 1350,
+    "startsPx": 14,
+    "text": "Herbalist & Apothecary"
+   }
+  ],
+  "twin": [
+   {
+    "top": 762,
+    "startsPx": 0,
+    "text": "Income sources"
+   },
+   {
+    "top": 814,
+    "startsPx": 724.2,
+    "text": "%"
+   },
+   {
+    "top": 845,
+    "startsPx": 56.7,
+    "text": "Smuggling Network Revenu"
+   },
+   {
+    "top": 850,
+    "startsPx": 1.9,
+    "text": "Criminal"
+   },
+   {
+    "top": 873,
+    "startsPx": 0,
+    "text": "Smuggling, contraband an"
+   },
+   {
+    "top": 896,
+    "startsPx": 0,
+    "text": "Smuggling, contraband an"
+   },
+   {
+    "top": 931,
+    "startsPx": 0,
+    "text": "Market Taxes"
+   },
+   {
+    "top": 959,
+    "startsPx": 0,
+    "text": "District-level duties on"
+   },
+   {
+    "top": 983,
+    "startsPx": 0,
+    "text": "District-level duties on"
+   },
+   {
+    "top": 1018,
+    "startsPx": 0,
+    "text": "Entrepôt Trade"
+   },
+   {
+    "top": 1046,
+    "startsPx": 0,
+    "text": "Transit duties, warehous"
+   },
+   {
+    "top": 1069,
+    "startsPx": 0,
+    "text": "Transit duties, warehous"
+   },
+   {
+    "top": 1105,
+    "startsPx": 0,
+    "text": "Toll Revenue"
+   },
+   {
+    "top": 1133,
+    "startsPx": 0,
+    "text": "Tolls taken on the roads"
+   },
+   {
+    "top": 1168,
+    "startsPx": 0,
+    "text": "Guild Fees"
+   },
+   {
+    "top": 1196,
+    "startsPx": 0,
+    "text": "Annual licensing fees an"
+   },
+   {
+    "top": 1231,
+    "startsPx": 0,
+    "text": "Banking Fees"
+   },
+   {
+    "top": 1259,
+    "startsPx": 0,
+    "text": "Interest income, currenc"
+   },
+   {
+    "top": 1295,
+    "startsPx": 0,
+    "text": "Property Rents"
+   },
+   {
+    "top": 1322,
+    "startsPx": 0,
+    "text": "Ground rents on civic-ow"
+   },
+   {
+    "top": 1358,
+    "startsPx": 0,
+    "text": "Military Levy"
+   },
+   {
+    "top": 1386,
+    "startsPx": 0,
+    "text": "Emergency and standing l"
+   },
+   {
+    "top": 1421,
+    "startsPx": 0,
+    "text": "Court Fees & Fines"
+   },
+   {
+    "top": 1449,
+    "startsPx": 0,
+    "text": "Filing fees, fines levie"
+   },
+   {
+    "top": 1485,
+    "startsPx": 0,
+    "text": "Fish & Preserved Produce"
+   },
+   {
+    "top": 1512,
+    "startsPx": 0,
+    "text": "Fish is sold here, fresh"
+   },
+   {
+    "top": 1548,
+    "startsPx": 0,
+    "text": "Iron & Metalwork"
+   },
+   {
+    "top": 1576,
+    "startsPx": 0,
+    "text": "Local ore feeds the smit"
+   },
+   {
+    "top": 1611,
+    "startsPx": 0,
+    "text": "Wool & Textile Trade"
+   },
+   {
+    "top": 1639,
+    "startsPx": 0,
+    "text": "Short of wool. Little cl"
+   },
+   {
+    "top": 1675,
+    "startsPx": 0,
+    "text": "Grain Sales"
+   },
+   {
+    "top": 1715,
+    "startsPx": 0,
+    "text": "Herbalist & Apothecary"
+   },
+   {
+    "top": 1743,
+    "startsPx": 0,
+    "text": "Herbal remedies, minor a"
+   },
+   {
+    "top": 1766,
+    "startsPx": 0,
+    "text": "Herbal remedies, minor a"
+   }
+  ]
+ },
+ "figs-account-desk": [
+  [
+   {
+    "t": "25%",
+    "right": 66.5,
+    "clipped": false
+   },
+   {
+    "t": "18%",
+    "right": 66.5,
+    "clipped": false
+   },
+   {
+    "t": "8%",
+    "right": 60.5,
+    "clipped": false
+   },
+   {
+    "t": "8%",
+    "right": 60.5,
+    "clipped": false
+   },
+   {
+    "t": "7%",
+    "right": 142.3,
+    "clipped": false
+   },
+   {
+    "t": "6%",
+    "right": 131.3,
+    "clipped": false
+   },
+   {
+    "t": "6%",
+    "right": 131.3,
+    "clipped": false
+   },
+   {
+    "t": "5%",
+    "right": 120.3,
+    "clipped": false
+   },
+   {
+    "t": "4%",
+    "right": 109.3,
+    "clipped": false
+   },
+   {
+    "t": "3%",
+    "right": 98.4,
+    "clipped": false
+   },
+   {
+    "t": "3%",
+    "right": 98.4,
+    "clipped": false
+   },
+   {
+    "t": "3%",
+    "right": 98.4,
+    "clipped": false
+   },
+   {
+    "t": "2%",
+    "right": 87.4,
+    "clipped": false
+   },
+   {
+    "t": "2%",
+    "right": 87.4,
+    "clipped": false
+   }
+  ],
+  [
+   {
+    "t": "25",
+    "right": 801,
+    "clipped": false
+   },
+   {
+    "t": "18",
+    "right": 801,
+    "clipped": false
+   },
+   {
+    "t": "8",
+    "right": 801,
+    "clipped": false
+   },
+   {
+    "t": "8",
+    "right": 801,
+    "clipped": false
+   },
+   {
+    "t": "7",
+    "right": 801,
+    "clipped": false
+   },
+   {
+    "t": "6",
+    "right": 801,
+    "clipped": false
+   },
+   {
+    "t": "6",
+    "right": 801,
+    "clipped": false
+   },
+   {
+    "t": "5",
+    "right": 801,
+    "clipped": false
+   },
+   {
+    "t": "4",
+    "right": 801,
+    "clipped": false
+   },
+   {
+    "t": "3",
+    "right": 801,
+    "clipped": false
+   },
+   {
+    "t": "3",
+    "right": 801,
+    "clipped": false
+   },
+   {
+    "t": "3",
+    "right": 801,
+    "clipped": false
+   },
+   {
+    "t": "2",
+    "right": 801,
+    "clipped": false
+   },
+   {
+    "t": "2",
+    "right": 801,
+    "clipped": false
+   }
+  ]
+ ],
+ "lines-account-phone": {
+  "live": [
+   {
+    "top": 816,
+    "startsPx": 14,
+    "text": "Income Sources"
+   },
+   {
+    "top": 817,
+    "startsPx": 337.6,
+    "text": "▲"
+   },
+   {
+    "top": 865,
+    "startsPx": 20,
+    "text": "25"
+   },
+   {
+    "top": 889,
+    "startsPx": 74.1,
+    "text": "Smuggling Network Revenu"
+   },
+   {
+    "top": 891,
+    "startsPx": 18,
+    "text": "Criminal"
+   },
+   {
+    "top": 909,
+    "startsPx": 14,
+    "text": "Smuggling, contraband an"
+   },
+   {
+    "top": 930,
+    "startsPx": 14,
+    "text": "Smuggling, contraband an"
+   },
+   {
+    "top": 950,
+    "startsPx": 14,
+    "text": "Smuggling, contraband an"
+   },
+   {
+    "top": 980,
+    "startsPx": 20,
+    "text": "18"
+   },
+   {
+    "top": 1004,
+    "startsPx": 14,
+    "text": "Market Taxes"
+   },
+   {
+    "top": 1025,
+    "startsPx": 14,
+    "text": "District-level duties on"
+   },
+   {
+    "top": 1045,
+    "startsPx": 14,
+    "text": "District-level duties on"
+   },
+   {
+    "top": 1075,
+    "startsPx": 20,
+    "text": "8"
+   },
+   {
+    "top": 1099,
+    "startsPx": 14,
+    "text": "Entrepôt Trade"
+   },
+   {
+    "top": 1119,
+    "startsPx": 14,
+    "text": "Transit duties, warehous"
+   },
+   {
+    "top": 1140,
+    "startsPx": 14,
+    "text": "Transit duties, warehous"
+   },
+   {
+    "top": 1170,
+    "startsPx": 20,
+    "text": "8"
+   },
+   {
+    "top": 1194,
+    "startsPx": 14,
+    "text": "Toll Revenue"
+   },
+   {
+    "top": 1214,
+    "startsPx": 14,
+    "text": "Tolls taken on the roads"
+   },
+   {
+    "top": 1245,
+    "startsPx": 40.9,
+    "text": "7"
+   },
+   {
+    "top": 1269,
+    "startsPx": 14,
+    "text": "Guild Fees"
+   },
+   {
+    "top": 1289,
+    "startsPx": 14,
+    "text": "Annual licensing fees an"
+   },
+   {
+    "top": 1319,
+    "startsPx": 37.5,
+    "text": "6"
+   },
+   {
+    "top": 1343,
+    "startsPx": 14,
+    "text": "Banking Fees"
+   },
+   {
+    "top": 1363,
+    "startsPx": 14,
+    "text": "Interest income, currenc"
+   },
+   {
+    "top": 1394,
+    "startsPx": 37.5,
+    "text": "6"
+   },
+   {
+    "top": 1418,
+    "startsPx": 14,
+    "text": "Property Rents"
+   },
+   {
+    "top": 1438,
+    "startsPx": 14,
+    "text": "Ground rents on civic-ow"
+   },
+   {
+    "top": 1458,
+    "startsPx": 14,
+    "text": "Ground rents on civic-ow"
+   },
+   {
+    "top": 1489,
+    "startsPx": 34.2,
+    "text": "5"
+   },
+   {
+    "top": 1513,
+    "startsPx": 14,
+    "text": "Military Levy"
+   },
+   {
+    "top": 1533,
+    "startsPx": 14,
+    "text": "Emergency and standing l"
+   },
+   {
+    "top": 1563,
+    "startsPx": 30.8,
+    "text": "4"
+   },
+   {
+    "top": 1587,
+    "startsPx": 14,
+    "text": "Court Fees & Fines"
+   },
+   {
+    "top": 1608,
+    "startsPx": 14,
+    "text": "Filing fees, fines levie"
+   },
+   {
+    "top": 1628,
+    "startsPx": 14,
+    "text": "Filing fees, fines levie"
+   },
+   {
+    "top": 1658,
+    "startsPx": 27.4,
+    "text": "3"
+   },
+   {
+    "top": 1682,
+    "startsPx": 14,
+    "text": "Fish & Preserved Produce"
+   },
+   {
+    "top": 1702,
+    "startsPx": 14,
+    "text": "Fish is sold here, fresh"
+   },
+   {
+    "top": 1733,
+    "startsPx": 27.4,
+    "text": "3"
+   },
+   {
+    "top": 1757,
+    "startsPx": 14,
+    "text": "Iron & Metalwork"
+   },
+   {
+    "top": 1777,
+    "startsPx": 14,
+    "text": "Local ore feeds the smit"
+   },
+   {
+    "top": 1807,
+    "startsPx": 27.4,
+    "text": "3"
+   },
+   {
+    "top": 1831,
+    "startsPx": 14,
+    "text": "Wool & Textile Trade"
+   },
+   {
+    "top": 1852,
+    "startsPx": 14,
+    "text": "Short of wool. Little cl"
+   },
+   {
+    "top": 1872,
+    "startsPx": 14,
+    "text": "Short of wool. Little cl"
+   },
+   {
+    "top": 1902,
+    "startsPx": 24.1,
+    "text": "2"
+   },
+   {
+    "top": 1926,
+    "startsPx": 14,
+    "text": "Grain Sales"
+   },
+   {
+    "top": 1957,
+    "startsPx": 24.1,
+    "text": "2"
+   },
+   {
+    "top": 1981,
+    "startsPx": 14,
+    "text": "Herbalist & Apothecary"
+   },
+   {
+    "top": 2001,
+    "startsPx": 14,
+    "text": "Herbal remedies, minor a"
+   },
+   {
+    "top": 2021,
+    "startsPx": 14,
+    "text": "Herbal remedies, minor a"
+   }
+  ],
+  "twin": [
+   {
+    "top": 860,
+    "startsPx": 0,
+    "text": "Income sources"
+   },
+   {
+    "top": 913,
+    "startsPx": 320.7,
+    "text": "%"
+   },
+   {
+    "top": 943,
+    "startsPx": 54.1,
+    "text": "Smuggling Network Revenu"
+   },
+   {
+    "top": 947,
+    "startsPx": 1.8,
+    "text": "Criminal"
+   },
+   {
+    "top": 967,
+    "startsPx": 0,
+    "text": "Smuggling Network Revenu"
+   },
+   {
+    "top": 991,
+    "startsPx": 0,
+    "text": "Smuggling, contraband an"
+   },
+   {
+    "top": 1013,
+    "startsPx": 0,
+    "text": "Smuggling, contraband an"
+   },
+   {
+    "top": 1035,
+    "startsPx": 0,
+    "text": "Smuggling, contraband an"
+   },
+   {
+    "top": 1057,
+    "startsPx": 0,
+    "text": "Smuggling, contraband an"
+   },
+   {
+    "top": 1091,
+    "startsPx": 0,
+    "text": "Market Taxes"
+   },
+   {
+    "top": 1115,
+    "startsPx": 0,
+    "text": "District-level duties on"
+   },
+   {
+    "top": 1137,
+    "startsPx": 0,
+    "text": "District-level duties on"
+   },
+   {
+    "top": 1159,
+    "startsPx": 0,
+    "text": "District-level duties on"
+   },
+   {
+    "top": 1194,
+    "startsPx": 0,
+    "text": "Entrepôt Trade"
+   },
+   {
+    "top": 1218,
+    "startsPx": 0,
+    "text": "Transit duties, warehous"
+   },
+   {
+    "top": 1239,
+    "startsPx": 0,
+    "text": "Transit duties, warehous"
+   },
+   {
+    "top": 1261,
+    "startsPx": 0,
+    "text": "Transit duties, warehous"
+   },
+   {
+    "top": 1296,
+    "startsPx": 0,
+    "text": "Toll Revenue"
+   },
+   {
+    "top": 1320,
+    "startsPx": 0,
+    "text": "Tolls taken on the roads"
+   },
+   {
+    "top": 1342,
+    "startsPx": 0,
+    "text": "Tolls taken on the roads"
+   },
+   {
+    "top": 1377,
+    "startsPx": 0,
+    "text": "Guild Fees"
+   },
+   {
+    "top": 1400,
+    "startsPx": 0,
+    "text": "Annual licensing fees an"
+   },
+   {
+    "top": 1422,
+    "startsPx": 0,
+    "text": "Annual licensing fees an"
+   },
+   {
+    "top": 1457,
+    "startsPx": 0,
+    "text": "Banking Fees"
+   },
+   {
+    "top": 1481,
+    "startsPx": 0,
+    "text": "Interest income, currenc"
+   },
+   {
+    "top": 1503,
+    "startsPx": 0,
+    "text": "Interest income, currenc"
+   },
+   {
+    "top": 1524,
+    "startsPx": 0,
+    "text": "Interest income, currenc"
+   },
+   {
+    "top": 1559,
+    "startsPx": 0,
+    "text": "Property Rents"
+   },
+   {
+    "top": 1583,
+    "startsPx": 0,
+    "text": "Ground rents on civic-ow"
+   },
+   {
+    "top": 1605,
+    "startsPx": 0,
+    "text": "Ground rents on civic-ow"
+   },
+   {
+    "top": 1627,
+    "startsPx": 0,
+    "text": "Ground rents on civic-ow"
+   },
+   {
+    "top": 1662,
+    "startsPx": 0,
+    "text": "Military Levy"
+   },
+   {
+    "top": 1686,
+    "startsPx": 0,
+    "text": "Emergency and standing l"
+   },
+   {
+    "top": 1707,
+    "startsPx": 0,
+    "text": "Emergency and standing l"
+   },
+   {
+    "top": 1742,
+    "startsPx": 0,
+    "text": "Court Fees & Fines"
+   },
+   {
+    "top": 1766,
+    "startsPx": 0,
+    "text": "Filing fees, fines levie"
+   },
+   {
+    "top": 1788,
+    "startsPx": 0,
+    "text": "Filing fees, fines levie"
+   },
+   {
+    "top": 1810,
+    "startsPx": 0,
+    "text": "Filing fees, fines levie"
+   },
+   {
+    "top": 1844,
+    "startsPx": 0,
+    "text": "Fish & Preserved Produce"
+   },
+   {
+    "top": 1868,
+    "startsPx": 0,
+    "text": "Fish is sold here, fresh"
+   },
+   {
+    "top": 1903,
+    "startsPx": 0,
+    "text": "Iron & Metalwork"
+   },
+   {
+    "top": 1927,
+    "startsPx": 0,
+    "text": "Local ore feeds the smit"
+   },
+   {
+    "top": 1949,
+    "startsPx": 0,
+    "text": "Local ore feeds the smit"
+   },
+   {
+    "top": 1971,
+    "startsPx": 0,
+    "text": "Local ore feeds the smit"
+   },
+   {
+    "top": 2006,
+    "startsPx": 0,
+    "text": "Wool & Textile Trade"
+   },
+   {
+    "top": 2029,
+    "startsPx": 0,
+    "text": "Short of wool. Little cl"
+   },
+   {
+    "top": 2051,
+    "startsPx": 0,
+    "text": "Short of wool. Little cl"
+   },
+   {
+    "top": 2073,
+    "startsPx": 0,
+    "text": "Short of wool. Little cl"
+   },
+   {
+    "top": 2108,
+    "startsPx": 0,
+    "text": "Grain Sales"
+   },
+   {
+    "top": 2145,
+    "startsPx": 0,
+    "text": "Herbalist & Apothecary"
+   },
+   {
+    "top": 2169,
+    "startsPx": 0,
+    "text": "Herbal remedies, minor a"
+   },
+   {
+    "top": 2191,
+    "startsPx": 0,
+    "text": "Herbal remedies, minor a"
+   },
+   {
+    "top": 2212,
+    "startsPx": 0,
+    "text": "Herbal remedies, minor a"
+   },
+   {
+    "top": 2234,
+    "startsPx": 0,
+    "text": "Herbal remedies, minor a"
+   }
+  ]
+ },
+ "figs-account-phone": [
+  [
+   {
+    "t": "25%",
+    "right": 58.8,
+    "clipped": false
+   },
+   {
+    "t": "18%",
+    "right": 58.8,
+    "clipped": false
+   },
+   {
+    "t": "8%",
+    "right": 51.5,
+    "clipped": false
+   },
+   {
+    "t": "8%",
+    "right": 51.5,
+    "clipped": false
+   },
+   {
+    "t": "7%",
+    "right": 72.4,
+    "clipped": false
+   },
+   {
+    "t": "6%",
+    "right": 69.1,
+    "clipped": false
+   },
+   {
+    "t": "6%",
+    "right": 69.1,
+    "clipped": false
+   },
+   {
+    "t": "5%",
+    "right": 65.7,
+    "clipped": false
+   },
+   {
+    "t": "4%",
+    "right": 62.3,
+    "clipped": false
+   },
+   {
+    "t": "3%",
+    "right": 59,
+    "clipped": false
+   },
+   {
+    "t": "3%",
+    "right": 59,
+    "clipped": false
+   },
+   {
+    "t": "3%",
+    "right": 59,
+    "clipped": false
+   },
+   {
+    "t": "2%",
+    "right": 55.6,
+    "clipped": false
+   },
+   {
+    "t": "2%",
+    "right": 55.6,
+    "clipped": false
+   }
+  ],
+  [
+   {
+    "t": "25",
+    "right": 361,
+    "clipped": false
+   },
+   {
+    "t": "18",
+    "right": 361,
+    "clipped": false
+   },
+   {
+    "t": "8",
+    "right": 361,
+    "clipped": false
+   },
+   {
+    "t": "8",
+    "right": 361,
+    "clipped": false
+   },
+   {
+    "t": "7",
+    "right": 361,
+    "clipped": false
+   },
+   {
+    "t": "6",
+    "right": 361,
+    "clipped": false
+   },
+   {
+    "t": "6",
+    "right": 361,
+    "clipped": false
+   },
+   {
+    "t": "5",
+    "right": 361,
+    "clipped": false
+   },
+   {
+    "t": "4",
+    "right": 361,
+    "clipped": false
+   },
+   {
+    "t": "3",
+    "right": 361,
+    "clipped": false
+   },
+   {
+    "t": "3",
+    "right": 361,
+    "clipped": false
+   },
+   {
+    "t": "3",
+    "right": 361,
+    "clipped": false
+   },
+   {
+    "t": "2",
+    "right": 361,
+    "clipped": false
+   },
+   {
+    "t": "2",
+    "right": 361,
+    "clipped": false
+   }
+  ]
+ ],
+ "lines-trade-desk": {
+  "live": [
+   {
+    "top": 1444,
+    "startsPx": 14,
+    "text": "Trade Profile"
+   },
+   {
+    "top": 1446,
+    "startsPx": 1099.6,
+    "text": "▲"
+   },
+   {
+    "top": 1487,
+    "startsPx": 14,
+    "text": "Exports"
+   },
+   {
+    "top": 1511,
+    "startsPx": 24,
+    "text": "River fish"
+   },
+   {
+    "top": 1538,
+    "startsPx": 24,
+    "text": "Smoked seafood"
+   },
+   {
+    "top": 1565,
+    "startsPx": 24,
+    "text": "Financial services (lett"
+   },
+   {
+    "top": 1592,
+    "startsPx": 24,
+    "text": "Military contract servic"
+   },
+   {
+    "top": 1619,
+    "startsPx": 24,
+    "text": "Alchemical trade (potion"
+   },
+   {
+    "top": 1646,
+    "startsPx": 14,
+    "text": "Blue = re-exported trans"
+   },
+   {
+    "top": 1666,
+    "startsPx": 569,
+    "text": "Needed, and not brought "
+   },
+   {
+    "top": 1695,
+    "startsPx": 14,
+    "text": "The trade here is in the"
+   },
+   {
+    "top": 1738,
+    "startsPx": 14,
+    "text": "Produced locally"
+   },
+   {
+    "top": 1760,
+    "startsPx": 22,
+    "text": "fish"
+   },
+   {
+    "top": 1781,
+    "startsPx": 22,
+    "text": "Quality tools and weapon"
+   }
+  ],
+  "twin": [
+   {
+    "top": 1982,
+    "startsPx": 0,
+    "text": "Trade profile"
+   },
+   {
+    "top": 2039,
+    "startsPx": 0,
+    "text": "Exports"
+   },
+   {
+    "top": 2065,
+    "startsPx": 0,
+    "text": "River fish"
+   },
+   {
+    "top": 2092,
+    "startsPx": 0,
+    "text": "Freshwater catch"
+   },
+   {
+    "top": 2119,
+    "startsPx": 0,
+    "text": "Milled flour"
+   },
+   {
+    "top": 2146,
+    "startsPx": 0,
+    "text": "Iron ore"
+   },
+   {
+    "top": 2173,
+    "startsPx": 0,
+    "text": "Weapons and armour"
+   },
+   {
+    "top": 2200,
+    "startsPx": 0,
+    "text": "Salted fish"
+   },
+   {
+    "top": 2228,
+    "startsPx": 0,
+    "text": "Smoked seafood"
+   },
+   {
+    "top": 2255,
+    "startsPx": 0,
+    "text": "Rare spices and exotic d"
+   },
+   {
+    "top": 2282,
+    "startsPx": 0,
+    "text": "Spellcasting (minor)"
+   },
+   {
+    "top": 2309,
+    "startsPx": 0,
+    "text": "Financial services (lett"
+   },
+   {
+    "top": 2336,
+    "startsPx": 0,
+    "text": "Legal services (contract"
+   },
+   {
+    "top": 2363,
+    "startsPx": 0,
+    "text": "Military contract servic"
+   },
+   {
+    "top": 2390,
+    "startsPx": 0,
+    "text": "Scholarly services (rese"
+   },
+   {
+    "top": 2398,
+    "startsPx": 539,
+    "text": "*"
+   },
+   {
+    "top": 2417,
+    "startsPx": 0,
+    "text": "Alchemical trade (potion"
+   },
+   {
+    "top": 2426,
+    "startsPx": 539,
+    "text": "Needed, and not brought "
+   },
+   {
+    "top": 2452,
+    "startsPx": 0,
+    "text": "†"
+   },
+   {
+    "top": 2475,
+    "startsPx": 0,
+    "text": "The trade here is in the"
+   },
+   {
+    "top": 2503,
+    "startsPx": 0,
+    "text": "The trade here is in the"
+   },
+   {
+    "top": 2561,
+    "startsPx": 0,
+    "text": "Produced locally"
+   },
+   {
+    "top": 2587,
+    "startsPx": 0,
+    "text": "Fish"
+   },
+   {
+    "top": 2614,
+    "startsPx": 0,
+    "text": "Grain"
+   },
+   {
+    "top": 2642,
+    "startsPx": 0,
+    "text": "Flour"
+   },
+   {
+    "top": 2669,
+    "startsPx": 0,
+    "text": "Iron"
+   },
+   {
+    "top": 2696,
+    "startsPx": 0,
+    "text": "Metalwork"
+   },
+   {
+    "top": 2723,
+    "startsPx": 0,
+    "text": "Salted fish"
+   },
+   {
+    "top": 2750,
+    "startsPx": 0,
+    "text": "Smoked seafood"
+   },
+   {
+    "top": 2777,
+    "startsPx": 0,
+    "text": "Baked goods"
+   }
+  ]
+ },
+ "lines-trade-phone": {
+  "live": [
+   {
+    "top": 2241,
+    "startsPx": 14,
+    "text": "Trade Profile"
+   },
+   {
+    "top": 2242,
+    "startsPx": 337.6,
+    "text": "▲"
+   },
+   {
+    "top": 2285,
+    "startsPx": 14,
+    "text": "Exports"
+   },
+   {
+    "top": 2311,
+    "startsPx": 24,
+    "text": "River fish"
+   },
+   {
+    "top": 2339,
+    "startsPx": 24,
+    "text": "Iron ore"
+   },
+   {
+    "top": 2367,
+    "startsPx": 24,
+    "text": "Smoked seafood"
+   },
+   {
+    "top": 2395,
+    "startsPx": 24,
+    "text": "Rare spices and exotic d"
+   },
+   {
+    "top": 2423,
+    "startsPx": 24,
+    "text": "Spellcasting (minor)"
+   },
+   {
+    "top": 2451,
+    "startsPx": 24,
+    "text": "Financial services (lett"
+   },
+   {
+    "top": 2479,
+    "startsPx": 24,
+    "text": "Legal services (contract"
+   },
+   {
+    "top": 2507,
+    "startsPx": 24,
+    "text": "Military contract servic"
+   },
+   {
+    "top": 2535,
+    "startsPx": 24,
+    "text": "Scholarly services (rese"
+   },
+   {
+    "top": 2563,
+    "startsPx": 24,
+    "text": "Alchemical trade (potion"
+   },
+   {
+    "top": 2591,
+    "startsPx": 14,
+    "text": "Blue = re-exported trans"
+   },
+   {
+    "top": 2619,
+    "startsPx": 14,
+    "text": "Imports"
+   },
+   {
+    "top": 2645,
+    "startsPx": 24,
+    "text": "Charcoal and fuel"
+   },
+   {
+    "top": 2673,
+    "startsPx": 24,
+    "text": "Dressed stone (local qua"
+   },
+   {
+    "top": 2701,
+    "startsPx": 24,
+    "text": "Grapes and must"
+   },
+   {
+    "top": 2729,
+    "startsPx": 24,
+    "text": "Incense, ritual oil, and"
+   },
+   {
+    "top": 2757,
+    "startsPx": 24,
+    "text": "Livestock and dairy (loc"
+   },
+   {
+    "top": 2785,
+    "startsPx": 24,
+    "text": "Luxury materials"
+   },
+   {
+    "top": 2813,
+    "startsPx": 24,
+    "text": "Medicinal herbs"
+   },
+   {
+    "top": 2841,
+    "startsPx": 24,
+    "text": "Precious metal veins"
+   },
+   {
+    "top": 2869,
+    "startsPx": 14,
+    "text": "Terrain cannot produce"
+   },
+   {
+    "top": 2894,
+    "startsPx": 14,
+    "text": "Needed, and not brought "
+   },
+   {
+    "top": 2914,
+    "startsPx": 14,
+    "text": "copper ore, mountain tim"
+   },
+   {
+    "top": 2949,
+    "startsPx": 14,
+    "text": "The trade here is in the"
+   },
+   {
+    "top": 2972,
+    "startsPx": 14,
+    "text": "The trade here is in the"
+   },
+   {
+    "top": 3016,
+    "startsPx": 14,
+    "text": "Produced locally"
+   },
+   {
+    "top": 3040,
+    "startsPx": 22,
+    "text": "fish"
+   },
+   {
+    "top": 3063,
+    "startsPx": 22,
+    "text": "Smoked seafood"
+   },
+   {
+    "top": 3086,
+    "startsPx": 22,
+    "text": "Financial services"
+   },
+   {
+    "top": 3109,
+    "startsPx": 22,
+    "text": "Freshwater catch"
+   },
+   {
+    "top": 3132,
+    "startsPx": 22,
+    "text": "Quality tools and weapon"
+   },
+   {
+    "top": 3155,
+    "startsPx": 22,
+    "text": "Advanced weapons and arm"
+   },
+   {
+    "top": 3178,
+    "startsPx": 22,
+    "text": "Pig iron"
+   },
+   {
+    "top": 3201,
+    "startsPx": 22,
+    "text": "Overland cargo transport"
+   }
+  ],
+  "twin": [
+   {
+    "top": 2509,
+    "startsPx": 0,
+    "text": "Trade profile"
+   },
+   {
+    "top": 2566,
+    "startsPx": 0,
+    "text": "Exports"
+   },
+   {
+    "top": 2591,
+    "startsPx": 0,
+    "text": "River fish"
+   },
+   {
+    "top": 2616,
+    "startsPx": 0,
+    "text": "Freshwater catch"
+   },
+   {
+    "top": 2642,
+    "startsPx": 0,
+    "text": "Milled flour"
+   },
+   {
+    "top": 2667,
+    "startsPx": 0,
+    "text": "Iron ore"
+   },
+   {
+    "top": 2693,
+    "startsPx": 0,
+    "text": "Weapons and armour"
+   },
+   {
+    "top": 2719,
+    "startsPx": 0,
+    "text": "Salted fish"
+   },
+   {
+    "top": 2744,
+    "startsPx": 0,
+    "text": "Smoked seafood"
+   },
+   {
+    "top": 2770,
+    "startsPx": 0,
+    "text": "Rare spices and exotic d"
+   },
+   {
+    "top": 2795,
+    "startsPx": 0,
+    "text": "Spellcasting (minor)"
+   },
+   {
+    "top": 2821,
+    "startsPx": 0,
+    "text": "Financial services (lett"
+   },
+   {
+    "top": 2846,
+    "startsPx": 0,
+    "text": "Legal services (contract"
+   },
+   {
+    "top": 2872,
+    "startsPx": 0,
+    "text": "Military contract servic"
+   },
+   {
+    "top": 2897,
+    "startsPx": 0,
+    "text": "Scholarly services (rese"
+   },
+   {
+    "top": 2923,
+    "startsPx": 0,
+    "text": "Alchemical trade (potion"
+   },
+   {
+    "top": 2956,
+    "startsPx": 0,
+    "text": "†"
+   },
+   {
+    "top": 2989,
+    "startsPx": 0,
+    "text": "Imports"
+   },
+   {
+    "top": 3014,
+    "startsPx": 0,
+    "text": "Charcoal and fuel"
+   },
+   {
+    "top": 3039,
+    "startsPx": 0,
+    "text": "Clay and raw materials"
+   },
+   {
+    "top": 3065,
+    "startsPx": 0,
+    "text": "Dressed stone (local qua"
+   },
+   {
+    "top": 3090,
+    "startsPx": 0,
+    "text": "Grapes and must"
+   },
+   {
+    "top": 3116,
+    "startsPx": 0,
+    "text": "Incense, ritual oil, and"
+   },
+   {
+    "top": 3141,
+    "startsPx": 0,
+    "text": "Livestock and dairy (loc"
+   },
+   {
+    "top": 3167,
+    "startsPx": 0,
+    "text": "Luxury materials"
+   },
+   {
+    "top": 3192,
+    "startsPx": 0,
+    "text": "Luxury textiles and exot"
+   },
+   {
+    "top": 3218,
+    "startsPx": 0,
+    "text": "Medicinal herbs"
+   },
+   {
+    "top": 3243,
+    "startsPx": 0,
+    "text": "Paper materials"
+   },
+   {
+    "top": 3269,
+    "startsPx": 0,
+    "text": "Precious metal veins"
+   },
+   {
+    "top": 3295,
+    "startsPx": 0,
+    "text": "Salt"
+   },
+   {
+    "top": 3328,
+    "startsPx": 0,
+    "text": "*"
+   },
+   {
+    "top": 3355,
+    "startsPx": 0,
+    "text": "Needed, and not brought "
+   },
+   {
+    "top": 3377,
+    "startsPx": 0,
+    "text": "copper ore, mountain tim"
+   },
+   {
+    "top": 3400,
+    "startsPx": 0,
+    "text": "The trade here is in the"
+   },
+   {
+    "top": 3424,
+    "startsPx": 0,
+    "text": "The trade here is in the"
+   },
+   {
+    "top": 3480,
+    "startsPx": 0,
+    "text": "Produced locally"
+   },
+   {
+    "top": 3504,
+    "startsPx": 0,
+    "text": "Fish"
+   },
+   {
+    "top": 3530,
+    "startsPx": 0,
+    "text": "Grain"
+   },
+   {
+    "top": 3555,
+    "startsPx": 0,
+    "text": "Flour"
+   },
+   {
+    "top": 3581,
+    "startsPx": 0,
+    "text": "Iron"
+   },
+   {
+    "top": 3606,
+    "startsPx": 0,
+    "text": "Metalwork"
+   },
+   {
+    "top": 3632,
+    "startsPx": 0,
+    "text": "Salted fish"
+   },
+   {
+    "top": 3658,
+    "startsPx": 0,
+    "text": "Smoked seafood"
+   },
+   {
+    "top": 3683,
+    "startsPx": 0,
+    "text": "Baked goods"
+   },
+   {
+    "top": 3709,
+    "startsPx": 0,
+    "text": "Preserved foods"
+   },
+   {
+    "top": 3734,
+    "startsPx": 0,
+    "text": "Financial services"
+   },
+   {
+    "top": 3760,
+    "startsPx": 0,
+    "text": "International banking se"
+   },
+   {
+    "top": 3785,
+    "startsPx": 0,
+    "text": "Freshwater catch"
+   },
+   {
+    "top": 3811,
+    "startsPx": 0,
+    "text": "Ale (barrel)"
+   },
+   {
+    "top": 3836,
+    "startsPx": 0,
+    "text": "Beer (barrel)"
+   },
+   {
+    "top": 3862,
+    "startsPx": 0,
+    "text": "Quality tools and weapon"
+   },
+   {
+    "top": 3887,
+    "startsPx": 0,
+    "text": "Advanced weapons and arm"
+   },
+   {
+    "top": 3913,
+    "startsPx": 0,
+    "text": "Refined iron ingots"
+   },
+   {
+    "top": 3939,
+    "startsPx": 0,
+    "text": "Pig iron"
+   },
+   {
+    "top": 3964,
+    "startsPx": 0,
+    "text": "Cargo handling"
+   },
+   {
+    "top": 3990,
+    "startsPx": 0,
+    "text": "Goods storage"
+   },
+   {
+    "top": 4015,
+    "startsPx": 0,
+    "text": "Overland cargo transport"
+   },
+   {
+    "top": 4041,
+    "startsPx": 0,
+    "text": "Escorted caravan"
+   }
+  ]
+ },
+ "lines-food-desk": {
+  "live": [
+   {
+    "top": 1821,
+    "startsPx": 16,
+    "text": "Food Security"
+   },
+   {
+    "top": 1822,
+    "startsPx": 1099.6,
+    "text": "▲"
+   },
+   {
+    "top": 1863,
+    "startsPx": 16,
+    "text": "Production:"
+   },
+   {
+    "top": 1912,
+    "startsPx": 31,
+    "text": "What is grown here and b"
+   },
+   {
+    "top": 1946,
+    "startsPx": 16,
+    "text": "Stores: a granary, about"
+   },
+   {
+    "top": 1968,
+    "startsPx": 16,
+    "text": "Porridge and bread of th"
+   }
+  ],
+  "twin": [
+   {
+    "top": 2843,
+    "startsPx": 0,
+    "text": "Food security"
+   },
+   {
+    "top": 2896,
+    "startsPx": 694.4,
+    "text": "lbs/day"
+   },
+   {
+    "top": 2926,
+    "startsPx": 0,
+    "text": "Production"
+   },
+   {
+    "top": 2966,
+    "startsPx": 0,
+    "text": "Imported"
+   },
+   {
+    "top": 3006,
+    "startsPx": 0,
+    "text": "Need"
+   },
+   {
+    "top": 3046,
+    "startsPx": 0,
+    "text": "What is grown here and b"
+   },
+   {
+    "top": 3074,
+    "startsPx": 0,
+    "text": "Stores: a granary, about"
+   },
+   {
+    "top": 3103,
+    "startsPx": 0,
+    "text": "Porridge and bread of th"
+   },
+   {
+    "top": 3126,
+    "startsPx": 0,
+    "text": "Porridge and bread of th"
+   },
+   {
+    "top": 3150,
+    "startsPx": 0,
+    "text": "Porridge and bread of th"
+   }
+  ]
+ },
+ "figs-food-desk": [
+  [],
+  [
+   {
+    "t": "15,119",
+    "right": 801,
+    "clipped": false
+   },
+   {
+    "t": "3,723",
+    "right": 801,
+    "clipped": false
+   },
+   {
+    "t": "18,842",
+    "right": 801,
+    "clipped": false
+   }
+  ]
+ ],
+ "lines-food-phone": {
+  "live": [
+   {
+    "top": 3244,
+    "startsPx": 16,
+    "text": "Food Security"
+   },
+   {
+    "top": 3246,
+    "startsPx": 337.6,
+    "text": "▲"
+   },
+   {
+    "top": 3289,
+    "startsPx": 16,
+    "text": "Production:"
+   },
+   {
+    "top": 3308,
+    "startsPx": 16,
+    "text": "lbs/day"
+   },
+   {
+    "top": 3361,
+    "startsPx": 31,
+    "text": "What is grown here and b"
+   },
+   {
+    "top": 3382,
+    "startsPx": 31,
+    "text": "What is grown here and b"
+   },
+   {
+    "top": 3419,
+    "startsPx": 16,
+    "text": "Stores: a granary, about"
+   },
+   {
+    "top": 3444,
+    "startsPx": 16,
+    "text": "Porridge and bread of th"
+   },
+   {
+    "top": 3463,
+    "startsPx": 16,
+    "text": "Porridge and bread of th"
+   },
+   {
+    "top": 3482,
+    "startsPx": 16,
+    "text": "Porridge and bread of th"
+   },
+   {
+    "top": 3501,
+    "startsPx": 16,
+    "text": "Porridge and bread of th"
+   }
+  ],
+  "twin": [
+   {
+    "top": 4107,
+    "startsPx": 0,
+    "text": "Food security"
+   },
+   {
+    "top": 4159,
+    "startsPx": 292.1,
+    "text": "lbs/day"
+   },
+   {
+    "top": 4189,
+    "startsPx": 0,
+    "text": "Production"
+   },
+   {
+    "top": 4226,
+    "startsPx": 0,
+    "text": "Imported"
+   },
+   {
+    "top": 4263,
+    "startsPx": 0,
+    "text": "Need"
+   },
+   {
+    "top": 4298,
+    "startsPx": 0,
+    "text": "What is grown here and b"
+   },
+   {
+    "top": 4320,
+    "startsPx": 0,
+    "text": "What is grown here and b"
+   },
+   {
+    "top": 4347,
+    "startsPx": 0,
+    "text": "Stores: a granary, about"
+   },
+   {
+    "top": 4375,
+    "startsPx": 0,
+    "text": "Porridge and bread of th"
+   },
+   {
+    "top": 4396,
+    "startsPx": 0,
+    "text": "Porridge and bread of th"
+   },
+   {
+    "top": 4418,
+    "startsPx": 0,
+    "text": "Porridge and bread of th"
+   },
+   {
+    "top": 4440,
+    "startsPx": 0,
+    "text": "Porridge and bread of th"
+   }
+  ]
+ },
+ "figs-food-phone": [
+  [],
+  [
+   {
+    "t": "15,119",
+    "right": 361,
+    "clipped": false
+   },
+   {
+    "t": "3,723",
+    "right": 361,
+    "clipped": false
+   },
+   {
+    "t": "18,842",
+    "right": 361,
+    "clipped": false
+   }
+  ]
+ ],
+ "figs-food-C-phone": [
+  [],
+  [
+   {
+    "t": "144,729",
+    "left": 281,
+    "right": 361,
+    "clipped": false,
+    "overflowsWindow": false
+   },
+   {
+    "t": "183,394",
+    "left": 281,
+    "right": 361,
+    "clipped": false,
+    "overflowsWindow": false
+   },
+   {
+    "t": "365,326",
+    "left": 281,
+    "right": 361,
+    "clipped": false,
+    "overflowsWindow": false
+   },
+   {
+    "t": "37,203",
+    "left": 281,
+    "right": 361,
+    "clipped": false,
+    "overflowsWindow": false
+   }
+  ]
+ ],
+ "flowcard-desk-live": {
+  "borderLeft": "3px rgb(139, 26, 26)",
+  "background": "rgb(253, 244, 244)",
+  "word": "rgb(139, 26, 26)",
+  "wordBg": "rgba(139, 26, 26, 0.082)"
+ },
+ "help-desk-live": {
+  "pressed": {
+   "left": 1116,
+   "right": 1336,
+   "top": 562.7,
+   "bottom": 612.5,
+   "insideWindow": true,
+   "pointsCoveredOrOutside": 3,
+   "words": "What is made here and what it depends on."
+  }
+ },
+ "flowcard-desk-twin": {
+  "borderLeft": "0px rgb(74, 59, 34)",
+  "background": "rgba(0, 0, 0, 0)",
+  "word": "rgb(139, 46, 46)",
+  "wordBg": "rgba(0, 0, 0, 0)"
+ },
+ "help-desk-twin": {
+  "pressed": {
+   "left": 566,
+   "right": 878.4,
+   "top": 562.6,
+   "bottom": 627.1,
+   "insideWindow": true,
+   "pointsCoveredOrOutside": 0,
+   "words": "What is made here and what it depends on."
+  }
+ },
+ "flowcard-phone-live": {
+  "borderLeft": "3px rgb(139, 26, 26)",
+  "background": "rgb(253, 244, 244)",
+  "word": "rgb(139, 26, 26)",
+  "wordBg": "rgba(139, 26, 26, 0.082)"
+ },
+ "help-phone-live": {
+  "pressed": {
+   "left": 342,
+   "right": 562,
+   "top": 537.6,
+   "bottom": 596.2,
+   "insideWindow": false,
+   "pointsCoveredOrOutside": 3,
+   "words": "What is made here and what it depends on."
+  }
+ },
+ "flowcard-phone-twin": {
+  "borderLeft": "0px rgb(74, 59, 34)",
+  "background": "rgba(0, 0, 0, 0)",
+  "word": "rgb(139, 46, 46)",
+  "wordBg": "rgba(0, 0, 0, 0)"
+ },
+ "help-phone-twin": {
+  "pressed": {
+   "left": 69.6,
+   "right": 382,
+   "top": 537.4,
+   "bottom": 577.2,
+   "insideWindow": true,
+   "pointsCoveredOrOutside": 0,
+   "words": "What is made here and what it depends on."
+  }
+ },
+ "lines-nearby-desk": {
+  "live": [
+   {
+    "top": 786,
+    "startsPx": 14,
+    "text": "Nearby Resources"
+   },
+   {
+    "top": 787,
+    "startsPx": 1099.6,
+    "text": "▲"
+   },
+   {
+    "top": 828,
+    "startsPx": 14,
+    "text": "Depleted"
+   },
+   {
+    "top": 849,
+    "startsPx": 24,
+    "text": "Open Grazing Land"
+   },
+   {
+    "top": 875,
+    "startsPx": 14,
+    "text": "Abundant"
+   },
+   {
+    "top": 896,
+    "startsPx": 24,
+    "text": "Strategic Crossroads"
+   },
+   {
+    "top": 929,
+    "startsPx": 14,
+    "text": "Commodities available"
+   },
+   {
+    "top": 950,
+    "startsPx": 24,
+    "text": "River Fisheries"
+   }
+  ],
+  "twin": [
+   {
+    "top": 1004,
+    "startsPx": 0,
+    "text": "Nearby resources"
+   },
+   {
+    "top": 1061,
+    "startsPx": 0,
+    "text": "Depleted"
+   },
+   {
+    "top": 1088,
+    "startsPx": 0,
+    "text": "Open Grazing Land"
+   },
+   {
+    "top": 1121,
+    "startsPx": 0,
+    "text": "Abundant"
+   },
+   {
+    "top": 1148,
+    "startsPx": 0,
+    "text": "Strategic Crossroads"
+   },
+   {
+    "top": 1175,
+    "startsPx": 0,
+    "text": "Extensive Grain Fields"
+   },
+   {
+    "top": 1208,
+    "startsPx": 0,
+    "text": "Commodities available"
+   },
+   {
+    "top": 1235,
+    "startsPx": 0,
+    "text": "River Fisheries"
+   },
+   {
+    "top": 1262,
+    "startsPx": 0,
+    "text": "Fish"
+   },
+   {
+    "top": 1289,
+    "startsPx": 0,
+    "text": "Extensive Grain Fields"
+   },
+   {
+    "top": 1316,
+    "startsPx": 0,
+    "text": "Grain"
+   }
+  ]
+ },
+ "lines-nearby-phone": {
+  "live": [
+   {
+    "top": 1000,
+    "startsPx": 14,
+    "text": "Nearby Resources"
+   },
+   {
+    "top": 1001,
+    "startsPx": 337.6,
+    "text": "▲"
+   },
+   {
+    "top": 1044,
+    "startsPx": 14,
+    "text": "Depleted"
+   },
+   {
+    "top": 1067,
+    "startsPx": 24,
+    "text": "Open Grazing Land"
+   },
+   {
+    "top": 1094,
+    "startsPx": 24,
+    "text": "Stone quarry"
+   },
+   {
+    "top": 1121,
+    "startsPx": 14,
+    "text": "Abundant"
+   },
+   {
+    "top": 1144,
+    "startsPx": 24,
+    "text": "Strategic Crossroads"
+   },
+   {
+    "top": 1171,
+    "startsPx": 24,
+    "text": "Iron Ore Deposits"
+   },
+   {
+    "top": 1205,
+    "startsPx": 14,
+    "text": "Commodities available"
+   },
+   {
+    "top": 1228,
+    "startsPx": 24,
+    "text": "River Fisheries"
+   },
+   {
+    "top": 1255,
+    "startsPx": 24,
+    "text": "grain"
+   },
+   {
+    "top": 1282,
+    "startsPx": 24,
+    "text": "Iron Ore Deposits"
+   }
+  ],
+  "twin": [
+   {
+    "top": 1165,
+    "startsPx": 0,
+    "text": "Nearby resources"
+   },
+   {
+    "top": 1222,
+    "startsPx": 0,
+    "text": "Depleted"
+   },
+   {
+    "top": 1247,
+    "startsPx": 0,
+    "text": "Open Grazing Land"
+   },
+   {
+    "top": 1272,
+    "startsPx": 0,
+    "text": "Managed Woodland"
+   },
+   {
+    "top": 1298,
+    "startsPx": 0,
+    "text": "Stone quarry"
+   },
+   {
+    "top": 1331,
+    "startsPx": 0,
+    "text": "Abundant"
+   },
+   {
+    "top": 1356,
+    "startsPx": 0,
+    "text": "Strategic Crossroads"
+   },
+   {
+    "top": 1381,
+    "startsPx": 0,
+    "text": "Extensive Grain Fields"
+   },
+   {
+    "top": 1407,
+    "startsPx": 0,
+    "text": "Iron Ore Deposits"
+   },
+   {
+    "top": 1432,
+    "startsPx": 0,
+    "text": "River Fisheries"
+   },
+   {
+    "top": 1466,
+    "startsPx": 0,
+    "text": "Commodities available"
+   },
+   {
+    "top": 1490,
+    "startsPx": 0,
+    "text": "River Fisheries"
+   },
+   {
+    "top": 1516,
+    "startsPx": 0,
+    "text": "Fish"
+   },
+   {
+    "top": 1541,
+    "startsPx": 0,
+    "text": "Extensive Grain Fields"
+   },
+   {
+    "top": 1567,
+    "startsPx": 0,
+    "text": "Grain"
+   },
+   {
+    "top": 1592,
+    "startsPx": 0,
+    "text": "Flour"
+   },
+   {
+    "top": 1618,
+    "startsPx": 0,
+    "text": "Strategic Crossroads"
+   },
+   {
+    "top": 1643,
+    "startsPx": 0,
+    "text": "Trade access"
+   },
+   {
+    "top": 1669,
+    "startsPx": 0,
+    "text": "Iron Ore Deposits"
+   },
+   {
+    "top": 1694,
+    "startsPx": 0,
+    "text": "Iron"
+   },
+   {
+    "top": 1720,
+    "startsPx": 0,
+    "text": "Metalwork"
+   }
+  ]
+ },
+ "failed-desk-live": {
+  "word": "✗ Failed this year",
+  "wordColour": "rgb(122, 80, 16)",
+  "wordBg": "rgb(245, 232, 192)",
+  "cardBorderLeft": "3px solid rgb(138, 42, 26)",
+  "cardBorder": "1px rgb(224, 192, 96)",
+  "cardBg": "rgb(253, 248, 232)"
+ },
+ "failed-desk-twin": {
+  "word": "Failed this year",
+  "wordColour": "rgb(139, 46, 46)",
+  "wordBg": "rgba(0, 0, 0, 0)",
+  "cardBorderLeft": "0px none rgb(74, 59, 34)",
+  "cardBorder": "1px rgb(200, 184, 154)",
+  "cardBg": "rgba(0, 0, 0, 0)"
+ },
+ "failed-phone-live": {
+  "word": "✗ Failed this year",
+  "wordColour": "rgb(122, 80, 16)",
+  "wordBg": "rgb(245, 232, 192)",
+  "cardBorderLeft": "3px solid rgb(138, 42, 26)",
+  "cardBorder": "1px rgb(224, 192, 96)",
+  "cardBg": "rgb(253, 248, 232)"
+ },
+ "failed-phone-twin": {
+  "word": "Failed this year",
+  "wordColour": "rgb(139, 46, 46)",
+  "wordBg": "rgba(0, 0, 0, 0)",
+  "cardBorderLeft": "0px none rgb(74, 59, 34)",
+  "cardBorder": "1px rgb(200, 184, 154)",
+  "cardBg": "rgba(0, 0, 0, 0)"
+ },
+ "link-desk-live": {
+  "rest": {
+   "text": "Underground network",
+   "colour": "rgb(160, 118, 42)",
+   "weight": "700",
+   "family": "Nunito",
+   "size": "13px",
+   "underline": "underline auto rgba(160, 118, 42, 0.5)",
+   "innerUnderline": "underline rgba(160, 118, 42, 0.5)",
+   "background": "rgba(0, 0, 0, 0)",
+   "outline": "none 3px rgb(160, 118, 42)"
+  },
+  "hover": {
+   "text": "Underground network",
+   "colour": "rgb(160, 118, 42)",
+   "weight": "700",
+   "family": "Nunito",
+   "size": "13px",
+   "underline": "underline auto rgba(160, 118, 42, 0.5)",
+   "innerUnderline": "underline rgba(160, 118, 42, 0.5)",
+   "background": "rgba(0, 0, 0, 0)",
+   "outline": "none 3px rgb(160, 118, 42)"
+  },
+  "focus": {
+   "text": "Underground network",
+   "colour": "rgb(160, 118, 42)",
+   "weight": "700",
+   "family": "Nunito",
+   "size": "13px",
+   "underline": "underline auto rgba(160, 118, 42, 0.5)",
+   "innerUnderline": "underline rgba(160, 118, 42, 0.5)",
+   "background": "rgba(0, 0, 0, 0)",
+   "outline": "solid 3px rgb(160, 118, 42)",
+   "focused": true
+  }
+ },
+ "link-desk-twin": {
+  "rest": {
+   "text": "Underground network",
+   "colour": "rgb(160, 118, 42)",
+   "weight": "700",
+   "family": "Lora",
+   "size": "18px",
+   "underline": "underline auto rgba(160, 118, 42, 0.5)",
+   "innerUnderline": "underline rgba(160, 118, 42, 0.5)",
+   "background": "rgba(0, 0, 0, 0)",
+   "outline": "none 3px rgb(160, 118, 42)"
+  },
+  "hover": {
+   "text": "Underground network",
+   "colour": "rgb(160, 118, 42)",
+   "weight": "700",
+   "family": "Lora",
+   "size": "18px",
+   "underline": "underline auto rgba(160, 118, 42, 0.5)",
+   "innerUnderline": "underline rgba(160, 118, 42, 0.5)",
+   "background": "rgba(0, 0, 0, 0)",
+   "outline": "none 3px rgb(160, 118, 42)"
+  },
+  "focus": {
+   "text": "Underground network",
+   "colour": "rgb(160, 118, 42)",
+   "weight": "700",
+   "family": "Lora",
+   "size": "18px",
+   "underline": "underline auto rgba(160, 118, 42, 0.5)",
+   "innerUnderline": "underline rgba(160, 118, 42, 0.5)",
+   "background": "rgba(0, 0, 0, 0)",
+   "outline": "solid 3px rgb(160, 118, 42)",
+   "focused": true
+  }
+ },
+ "link-phone-live": {
+  "rest": {
+   "text": "Underground network",
+   "colour": "rgb(160, 118, 42)",
+   "weight": "700",
+   "family": "Nunito",
+   "size": "14px",
+   "underline": "underline auto rgba(160, 118, 42, 0.5)",
+   "innerUnderline": "underline rgba(160, 118, 42, 0.5)",
+   "background": "rgba(0, 0, 0, 0)",
+   "outline": "none 3px rgb(160, 118, 42)"
+  },
+  "hover": {
+   "text": "Underground network",
+   "colour": "rgb(160, 118, 42)",
+   "weight": "700",
+   "family": "Nunito",
+   "size": "14px",
+   "underline": "underline auto rgba(160, 118, 42, 0.5)",
+   "innerUnderline": "underline rgba(160, 118, 42, 0.5)",
+   "background": "rgba(0, 0, 0, 0)",
+   "outline": "none 3px rgb(160, 118, 42)"
+  },
+  "focus": {
+   "text": "Underground network",
+   "colour": "rgb(160, 118, 42)",
+   "weight": "700",
+   "family": "Nunito",
+   "size": "14px",
+   "underline": "underline auto rgba(160, 118, 42, 0.5)",
+   "innerUnderline": "underline rgba(160, 118, 42, 0.5)",
+   "background": "rgba(0, 0, 0, 0)",
+   "outline": "solid 3px rgb(160, 118, 42)",
+   "focused": true
+  }
+ },
+ "link-phone-twin": {
+  "rest": {
+   "text": "Underground network",
+   "colour": "rgb(160, 118, 42)",
+   "weight": "700",
+   "family": "Lora",
+   "size": "16.0689px",
+   "underline": "underline auto rgba(160, 118, 42, 0.5)",
+   "innerUnderline": "underline rgba(160, 118, 42, 0.5)",
+   "background": "rgba(0, 0, 0, 0)",
+   "outline": "none 3px rgb(160, 118, 42)"
+  },
+  "hover": {
+   "text": "Underground network",
+   "colour": "rgb(160, 118, 42)",
+   "weight": "700",
+   "family": "Lora",
+   "size": "16.0689px",
+   "underline": "underline auto rgba(160, 118, 42, 0.5)",
+   "innerUnderline": "underline rgba(160, 118, 42, 0.5)",
+   "background": "rgba(0, 0, 0, 0)",
+   "outline": "none 3px rgb(160, 118, 42)"
+  },
+  "focus": {
+   "text": "Underground network",
+   "colour": "rgb(160, 118, 42)",
+   "weight": "700",
+   "family": "Lora",
+   "size": "16.0689px",
+   "underline": "underline auto rgba(160, 118, 42, 0.5)",
+   "innerUnderline": "underline rgba(160, 118, 42, 0.5)",
+   "background": "rgba(0, 0, 0, 0)",
+   "outline": "solid 3px rgb(160, 118, 42)",
+   "focused": true
+  }
+ }
+}

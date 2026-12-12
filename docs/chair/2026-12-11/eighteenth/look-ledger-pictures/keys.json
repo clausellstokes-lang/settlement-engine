@@ -1,0 +1,142 @@
+{
+ "Economics-owner": {
+  "live": [
+   "button: Income Sources▲ [expanded=true]",
+   "button: Trade Profile▲ [expanded=true]",
+   "button: Food Security▲ [expanded=true]",
+   "button: Economic Flows (41 active · 7 impaired)▲ [expanded=true]",
+   "button: What this shows [expanded=false]",
+   "button: All (48) [pressed=true]",
+   "button: Issues (20) [pressed=false]",
+   "button: ✓ Productive (6) [pressed=false]",
+   "button: Entrepôt (10) [pressed=false]",
+   "button: Services (8) [pressed=false]",
+   "button: Shadow Economy: 25% of trade unrecorded▲ [expanded=true]",
+   "button: Go to Underground network"
+  ],
+  "twin": [
+   "summary: Income sources",
+   "summary: Trade profile",
+   "summary: Food security",
+   "summary: Economic flows (41 active · 7 impaired)?What is made here an",
+   "button: What this shows [expanded=false]",
+   "button: All (48) [pressed=true]",
+   "button: Issues (20) [pressed=false]",
+   "button: Productive (6) [pressed=false]",
+   "button: Entrepôt (10) [pressed=false]",
+   "button: Services (8) [pressed=false]",
+   "summary: Shadow economy: 25% of trade unrecorded",
+   "button: Go to Underground network"
+  ],
+  "press": {
+   "live": {
+    "head": "Income Sources▲",
+    "before": "true",
+    "afterEnter": "false",
+    "helpAfterEnter": true,
+    "helpAfterEscape": true
+   },
+   "twin": {
+    "head": "Income sources",
+    "before": true,
+    "afterEnter": false,
+    "helpAfterEnter": true,
+    "helpAfterEscape": false
+   }
+  }
+ },
+ "Economics-players": {
+  "live": [
+   "button: Income Sources: shares of the income listed▲ [expanded=true]",
+   "button: Trade Profile▲ [expanded=true]",
+   "button: Food Security▲ [expanded=true]",
+   "button: Economic Flows (39 active · 7 impaired)▲ [expanded=true]",
+   "button: What this shows [expanded=false]",
+   "button: All (46) [pressed=true]",
+   "button: Issues (20) [pressed=false]",
+   "button: ✓ Productive (6) [pressed=false]",
+   "button: Entrepôt (9) [pressed=false]",
+   "button: Services (8) [pressed=false]"
+  ],
+  "twin": [
+   "summary: Income sources: shares of the income listed",
+   "summary: Trade profile",
+   "summary: Food security",
+   "summary: Economic flows (39 active · 7 impaired)?What is made here an",
+   "button: What this shows [expanded=false]",
+   "button: All (46) [pressed=true]",
+   "button: Issues (20) [pressed=false]",
+   "button: Productive (6) [pressed=false]",
+   "button: Entrepôt (9) [pressed=false]",
+   "button: Services (8) [pressed=false]"
+  ],
+  "press": {
+   "live": {
+    "head": "Income Sources: shares of the ",
+    "before": "true",
+    "afterEnter": "false",
+    "helpAfterEnter": true,
+    "helpAfterEscape": true
+   },
+   "twin": {
+    "head": "Income sources: shares of the ",
+    "before": true,
+    "afterEnter": false,
+    "helpAfterEnter": true,
+    "helpAfterEscape": false
+   }
+  }
+ },
+ "Resources-owner": {
+  "live": [
+   "button: Resource Exploitation▲ [expanded=true]",
+   "button: Nearby Resources▲ [expanded=true]",
+   "button: Gaps & Opportunities▲ [expanded=true]",
+   "button: Export Potential▼ [expanded=false]"
+  ],
+  "twin": [
+   "summary: Resource exploitation",
+   "summary: Nearby resources",
+   "summary: Gaps & opportunities",
+   "summary: Export potential"
+  ],
+  "press": {
+   "live": {
+    "head": "Resource Exploitation▲",
+    "before": "true",
+    "afterEnter": "false"
+   },
+   "twin": {
+    "head": "Resource exploitation",
+    "before": true,
+    "afterEnter": false
+   }
+  }
+ },
+ "Resources-players": {
+  "live": [
+   "button: Resource Exploitation▲ [expanded=true]",
+   "button: Nearby Resources▲ [expanded=true]",
+   "button: Gaps & Opportunities▲ [expanded=true]",
+   "button: Export Potential▼ [expanded=false]"
+  ],
+  "twin": [
+   "summary: Resource exploitation",
+   "summary: Nearby resources",
+   "summary: Gaps & opportunities",
+   "summary: Export potential"
+  ],
+  "press": {
+   "live": {
+    "head": "Resource Exploitation▲",
+    "before": "true",
+    "afterEnter": "false"
+   },
+   "twin": {
+    "head": "Resource exploitation",
+    "before": true,
+    "afterEnter": false
+   }
+  }
+ }
+}
