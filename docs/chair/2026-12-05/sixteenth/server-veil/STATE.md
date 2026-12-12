@@ -2272,14 +2272,14 @@ THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`; the file 27 of 27 gr
 - C17: the chain's card table is the page's (the pin). RED FIRST (no helper).
 - C6: the maker's own screen's hides of events without an id or a name: not served on either road, not drawn by either
   page; a field not hidden served. RED FIRST.
-- C15: a copy frozen before the events were reordered and one was edited: the hidden field leaves the copy and its page.
+- C15: a share's frozen copy read by its own keys: the hidden field leaves the copy and its page.
   RED FIRST.
 - THE FAIL-CLOSED FORM: a live hide the chain cannot key as the screen does, beside the resolved control; and a lapsed hide
   (R4's arm of the event changed after the hide, its text changed as below). Each RED FIRST.
 - THE TWIN: the chain against `veilFieldsOf` over R4's hides and C17's, served, with the lists parting, and as a frozen copy;
   a share with no veil served as it comes. RED FIRST (no helper).
 PLANTS, each run on its arms by name, red, the file restored: C17 SERVER DROP (2 red); C17 MEMBER (1); C17 IMPORT (1); C6
-SERVED KEY (1); C15 POSITION (the frozen copy read against the town by position: 1); FAIL CLOSED (2); PIN (1); CLIENT DROP
+SERVED KEY (1); C15 POSITION (1); FAIL CLOSED (2); PIN (1); CLIENT DROP
 (the twin: 1). Restored: 217 sha256 76e9203b49ca444e8f3bd45f71ff590964ba9397e77fbca357dfb9a2c416ed1c, `unseenCaptureIds.js`
 67610bbed1549efa59fb7f4bba53077910e5fb912409980b25d7e24e8dd0b1d3, each
 equal before and after.
@@ -2308,3 +2308,31 @@ the chain's veil helpers (a search: 52 files, 774 passed and 1 skipped as the fi
 were the only reds); `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed files exit 0.
 FOR THE JOINER: `galleryMapMemberCount.pglite.test.js` is outside the lane's usual set (its fixture). The chain's card table
 (`_gallery_veil_kinds`) is pinned against `galleryVeil.js :: CARD_KINDS`: where the page's table moves, the pin goes red.
+
+## C17'S DEFAULT ROWS: MEASURED BY EXECUTION AT 7bb0afed3 (written 2026-12-12 22:15 UTC)
+A made town with a criminal power and houses of the page's default classes, a share marked with no delta, read as anon on
+the gallery read and the link beside the page on each road (a scratch test, git-excluded, deleted). The word: THE DEFAULT
+ROWS ARE SERVED ON BOTH ROADS AND WITHHELD BY THE PAGE, as read; the controls served and drawn; nothing else served that the
+page withholds. The counts and labels went to the chair by message.
+
+## SERVER-VEIL 21 CLOSES: BUILT (the load-order fault and C17 with C6, C15 and the fail-closed form cured for the maker's hides; the proofs not taken; written 2026-12-12 22:15 UTC)
+| label | word |
+| --- | --- |
+| THE LOAD-ORDER FAULT | CURED (e36d21045) |
+| C17, the maker's hides; C6; C15; THE FAIL-CLOSED FORM | CURED (7bb0afed3) |
+| C17's default rows | MEASURED (served on both roads, withheld by the page); NOT BUILT |
+| C16, C8 | NOT BUILT |
+| THE PROOFS | NOT TAKEN (they follow the last commit that changes a function) |
+RESUME PLAN (by label and word; the particulars travel by message, from the chair):
+1. C17's default rows, part B: a criminal power's depth, by its category, dropped where the page drops it, on every road; the
+   chair's ruling of 21:42 UTC lets it be built without asking again, the measure above having shown what was read. Its own
+   commit, red first, with the hash run's rule as amended for it in that ruling.
+2. C17's default rows, part C (the house rows): the chair's question on the one catalogue was answered by message at this
+   close; the chair rules it before the proofs.
+3. C16, then C8, in the chair's order, each red first with its plants.
+4. THE PROOFS, ONCE, from ab0e8ee077 to the last tip: the hash run (both chains; the lane's records and the made records of
+   every cure), the cost arm beside its pin, the owner's table (this seat's rows: `get_gallery_dossier`, `_party_link_served`,
+   `import_gallery_dossier`, `get_gallery_map` changed; `_gallery_veil_kinds()` and `_gallery_veil_fields(jsonb, jsonb, jsonb,
+   boolean)` new; `_gallery_veil_event_fields` gone).
+A SUCCESSOR NEED NOT READ AGAIN: the base reds (THE BASE above); the cures, arms and plants (above); STATE before "#
+SERVER-VEIL 13" (by search only).
