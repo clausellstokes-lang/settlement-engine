@@ -1,4 +1,4 @@
-# LOOK LEDGER 6 (the eighteenth chair; `git rev-parse HEAD` at seating: 4627b7bdfc641bb1126ac239e176b6792c07a6be; seated 04:38 UTC 2026-12-12; this section written from 04:55 UTC)
+# LOOK LEDGER 6 (the eighteenth chair; `git rev-parse HEAD` at seating: 4627b7bdfc641bb1126ac239e176b6792c07a6be; seated 04:38 UTC 2026-12-12; this section written from 04:55 UTC; W1 written 05:57 UTC)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-6.txt` on the record (its first paragraph ends "written
 04:32 UTC on 2026-12-12, in place of the file of 04:05 UTC, which no seat was given", checked; the record at 071d8cc5df);
 COMMON-EIGHTEENTH read whole; E-83 and E-85 point 2 read whole, E-49 point 1 (c) and E-34; the seating message's five newer
@@ -99,6 +99,86 @@ Measured and sent to the chair by message (04:54 UTC).
 output-neutral, or not); R2 (g) and (h) differ only by a sentence (suggested: (g) by the code's own `CHAIN_DEPS`, else
 "Strained"); R3 the house mark is set by a need, not a line (suggested: W1 words a need too); R4 the humaniser feeds two
 pinned edge bundles (suggested: its table untouched, its caller calls the function); R5 the print's legend and caption.
+
+## THE CHAIR'S RULING OF W0 (received 04:59 UTC by message; E-87 point 6 on the record)
+The census and the classes accepted; five words; (e), (a3) and (h) print "Strained"; R1 allowed as two commits (the move
+alone, then the function); R2 (g) by `CHAIN_DEPS`; R3 the house mark by its needs; R4 the humaniser's table and its caller
+untouched (no line on that caller's path stores the state; the two edge bundles and their freshness pins do not move); R5
+the print's legend and caption by the words in use; the words A to Z where they stand together; the prose not changed.
+THE WORD ON A PLAYERS' PAGE IS MADE FROM THE RECORD THAT PAGE IS HANDED AND FROM NOTHING ELSE; the players' face was
+measured, sent to the chair and ruled.
+
+## THE STOP AT W1a AND ITS RULING (stop sent 05:16 UTC; ruled by message, received about 05:29 UTC)
+The first shape (the three tables whole, the eleven labels as a union of two named sets) was output-neutral and red on two
+shrink-only walkers green at the base: `presumedThings` arm 1 (the harbour label moved; its banked row went stale) and
+`presumptionClasses` (five new lines). Committed nothing. RULED: move only what the word's function reads. The five
+labels of access to trade stay in the generator to the byte; the module holds the six things that cannot be carried,
+`UPSTREAM_IMPORT_LABELS` and `CHAIN_DEPS`; `presumptionClasses` admits the module's pool by its own form, one declaration.
+
+## UNIT W1a, THE MOVE (CONFIRMED, 2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a)
+Adds `src/data/supplyLineTables.js` (imports nothing; sha256 8efe5822c26c3790225d129a18a614d413d4545643cc54ac3d98ebc33a342573):
+`CHAIN_DEPS` and `UPSTREAM_IMPORT_LABELS` word for word (frozen), and `NOT_CARRIED_NEEDS`, the six. `computeActiveChains.js`
+imports the three and builds its `ABSTRACT_IMPORTS` in place from the six and its own five labels, the harbour line
+unchanged to the byte. `tests/lint/presumptionClasses.shared.mjs` and its walker's pin gain one line each.
+THE PROOF: the 720 births by the measure's tool (an untracked copy, deleted after) hash
+151dca8fd4526cc7c990484b7b19ae53aaacd2e21acd59be99bbafed7a085573 before and after, equal (a measure, in no gate); the 18
+test files that import the generator, 160 of 160; the walkers `presumedThings` (untouched, green), `presumptionClasses`
+(its one declaration), `chainPrintSites`, `tradeListWriters`, `institutionRegistry`, `copyCorruption`,
+`partyPlacingLines`, `stepPresentationEngineFence`, 104 of 104; `node scripts/presumed-things-door.mjs --check` exit 0;
+`node scripts/presumption-classes-door.mjs --check` exit 0; eslint clean; `signing-red-set.mjs` EQUAL, 202 / 202.
+`scripts/boot-smoke.mjs` not run here (it needs a built `dist/`; the module imports nothing).
+THE DECLARATION, old beside new (`tests/lint/presumptionClasses.walker.test.js`, the pinned list of `RECORD_FACT_POOLS`):
+old, seven lines ending `'src/data/economicData.js :: TRADE_DEPENDENCY_NEEDS :: resource,goods',` then
+`'src/generators/structuralValidator.js :: FUNDED_EMBATTLED :: office',`; new, the same with one line between those two:
+`'src/data/supplyLineTables.js :: UPSTREAM_IMPORT_LABELS :: goods,resource',`. In the shared file, beside
+`TRADE_DEPENDENCY_NEEDS`'s: `{ file: 'src/data/supplyLineTables.js', pool: 'UPSTREAM_IMPORT_LABELS', classes: ['goods',
+'resource'], reason: 'the good a line buys where its feeder is missing: a want and no presence' }`. Its register and its
+ceiling do not move.
+THE LINE IN `houseKinds.js`, its mechanism: the walker folds a text over every file that holds it, each class taking the best
+status any occurrence earns; at the base "Raw hides and animal products" stood also in `computeActiveChains.js`, one of the
+walker's bound files (`BOUND_FILES`), so `houseKinds.js`'s copy took that line's "bound" answer, and the move left the text in
+no bound file; the declaration gives the module's occurrence the status "record", and the fold answers `houseKinds.js` again
+by the same rule (green, `houseKinds.js` not edited).
+Red at the base and not this lane's: `voiceMechanics` (2), `factLayers.walker` (the `ConfigurationPanel.jsx` row), and the
+golden master `tests/property/generatorGoldenMaster.test.js`, read red at f223babd1c ("every config produces byte-identical
+output to the golden master": expected 525 configs to equal none), the same 525 at the move. Not cured, not taken again.
+
+## UNIT W1b, THE FUNCTION (CONFIRMED, 2ae3ae61a2e7787eedc8b3f7055015895b049cde)
+Adds `src/domain/display/supplyLineWord.js` (sha256 915ec2a503959cb04f11335e21a083c41bff106381d0250b3794fa13f7008268)
+and `tests/domain/supplyLineWord.test.js`; touches nothing else. `supplyLineWord(line, town, surfaceWords)` returns
+`{ key, word }`: for a line that stores the state, a key of `LINE_WORDS` and its word by the ruled precedence; for any other
+state, the state and the surface's own word (null where its table holds none). `needsWord(needs)` words a house's mark
+(E-87 point 5). `LINE_WORD_ORDER` is the words A to Z as printed (E-87 point 8). It imports only the data module; it reads
+the six for (a3) and never the five labels of access to trade.
+RED FIRST: at 2f7b931fa4 the test file is RED (the module does not exist). At 2ae3ae61a2: 17 of 17; eslint clean;
+`presumedThings`, `presumptionClasses`, `chainPrintSites` 67 of 67 with it in the tree.
+THE CENSUS ARM, on the towns the lane's guards birth (W0's counts, written in the test): the sample city 11 Trade
+dependent, 1 On a substitute, 2 Strained; the thorp none; the look corpus's sixty births, 275 lines: Trade dependent 189,
+On a substitute 38, Feeder impaired 10, Feeder missing 1, Strained 37 (by W0's classes: a1 98, a2 5, a4 29, b 45 and the
+feeders' trade 12; d 38; f over an impaired feeder 3, g 5, f over g 2; c 1; a3 22, e 15).
+| Plant (each taken out; the file's sha256 equal after every plant) | Red arms |
+|---|---|
+| P1 the old word for "Strained" | (1), (2), (5), (6), (8) |
+| P2 a need that cannot be carried counts as trade | (2), (6), (8) |
+| P3 a copy of the six in place of the import | (3) |
+| P4 every other state loses the surface's word | (4) |
+| P5 (g) read from the note's sentence | (3), (5) |
+| P6 a substitute before trade | (2), (8) |
+| P7 a feeder that stores the state is not asked | (5), (8) |
+| P8 a read of a field the players' record lacks (`needIcon`) | (7) |
+| P9 the house mark prefers "Strained" | (6) |
+| P10 the words not A to Z | (1) |
+| P11 not pure (every second call differs) | (2), (5), (7), (8) |
+| P12 the import list not read for a missing feeder | (2), (8) |
+| P13 (g) not known | (5), (8) |
+After W1b: `signing-red-set.mjs` EQUAL, 202 / 202 (05:56 UTC).
+
+## FOR THE FAMILIES
+THE WORD'S FUNCTION IS TWO COMMITS, picked together, in order:
+| Unit | Commits | Pick |
+|---|---|---|
+| W1, the state's word | 2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a, then 2ae3ae61a2e7787eedc8b3f7055015895b049cde | `git cherry-pick 2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a 2ae3ae61a2e7787eedc8b3f7055015895b049cde` |
+
 
 # LOOK LEDGER 5 (the eighteenth chair; `git rev-parse HEAD` at seating: 302143f90b7da8258301623ffbb8705726fa6e41; seated 01:44 UTC 2026-12-12; this section written from 01:51 UTC; the line moved to 250,000 by the chair at about 02:28 UTC; CLOSED `LOOK LEDGER 5 BUILT 90888dbe3d`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-5.txt` on the record ("written 01:40 UTC on
