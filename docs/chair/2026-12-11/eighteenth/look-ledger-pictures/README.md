@@ -61,7 +61,7 @@ tab MOUNTED IN THE APP IN A SCRATCH TREE: it is live nowhere. Only the tab's own
 | `15-cut-resources-cards-and-rolls.png` | Resources, owner, 1440 and 390 | the resource cards and their words; the rolls of grounds and goods |
 | `16-cut-resources-fold.png` | Resources, owner, 1440 and 390 | a fold shut, and open after one press |
 | `17-cut-town-b-trade-stopped-and-failed.png` | town B, owner, 1440 and 390 | Economics' Trade profile with trade stopped; Resources' cards with one failed |
-| `18-cut-link-states.png` | Economics, owner, 1440 and 390 | a name that is a link, at rest, under the pointer, holding the focus |
+| `18-cut-link-states.png` | Economics, owner, 1440 and 390 | a name that is a link, at rest, under the pointer, holding the focus: found; its cure is ordered. Resources prints no link in town A |
 
 `figures.json` holds the figures below as the tools wrote them; `keys.json` the keyboard's lists; `measure.json` the
 measure.
@@ -128,8 +128,9 @@ depends on."
 **A name that is a link (18; drawn style from `figures.json`).** "Underground network" in the Shadow economy's
 paragraph. Both sides draw it in gold (rgb 160, 118, 42), bold (700), with a half-gold underline; the left in Nunito
 13 px (14 px at 390), the right in Lora 18 px (16.07 px at 390). Under the pointer neither side changes anything a
-picture shows. Holding the keyboard's focus, both draw the same 3 px gold outline. This was reported to the chair (see
-the last section).
+picture shows. Holding the keyboard's focus, both draw the same 3 px gold outline. FOUND; ITS CURE IS ORDERED: the
+chair ruled (by message, 00:38 UTC) that the rebuilt ledger tabs hand the link the look's form, built on the look's
+lane by its next builder. Resources prints no link in town A, so no picture shows one there.
 
 **Resources' cards and rolls (15).** The left prints a card's grade as a green boxed "✓ FULLY EXPLOITED" above the
 name, the value as a coloured word; the right prints "Fully exploited" as a small red word after the name, and "medium
@@ -180,5 +181,5 @@ Read at 1440 on town A, inside the tab's panel, in the page's order (`keys.json`
 
 - The link "Underground network" on the rebuilt Economics tab is drawn in the link's own gold and bold, not in the form
   the look rules for a link on a rebuilt tab (the words' own colour and weight, a hairline underline).
-- The times in that message and in the measure's message were written without reading the clock (they say 00:58 and
-  01:31 UTC; the clock read 00:33 UTC after both).
+- The times in that message and in the measure's message were written without reading the clock: they say 00:58 and
+  01:31 UTC, and the messages were queued at 00:24 and 00:30 UTC.
