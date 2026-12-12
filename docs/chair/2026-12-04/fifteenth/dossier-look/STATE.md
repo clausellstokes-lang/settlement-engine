@@ -97,6 +97,17 @@ EQUAL, 268 and 268, at seating (unit C moves no row it reads); every arm has its
 ## CLOSE (written 17:18 UTC 2026-12-12): `LOOK LEDGER 8 BUILT 0ff98235fa` (step 1, unit C; K7 and "Also earned" MEASURED and sent, NOT BUILT, each waiting on the chair's line; the minting and L's pictures NOT STARTED)
 Closed at my line (250,000 by my own estimate, at about 220,000): K7's build (the rule, its arm, a plant a clause, the browser
 measure, the kit's tests, the pixel proof) cannot be pushed whole inside what is left.
+THE CHAIR'S RULINGS OF 17:19 UTC (received after this close, read 17:22 UTC; they bind the successor and supersede steps 2 to 4
+below where they differ): UNIT C ACCEPTED. K7 RULED: measure ONE VARIANT MORE inside the build, the narrow target ANCHORED TO THE
+BOTTOM OF ITS LINE (the verb's width, 44 px tall, reaching up into the row's own top space and not down), with the same columns
+as the narrow table above plus the points it covers in the row before (folds as minted and open); IF IT COVERS NO MORE THAN TODAY
+on both Power and People, folds as minted and open, BUILD IT; OTHERWISE BUILD THE NARROW VARIANT as measured and name in STATE
+where it covers more than today. Lifting other controls is NOT built in either case. Then the build as the start file gives it
+(the two lines in the kit's sheet alone, an arm red first, a plant a clause, the pixel proof, the sha to the chair at once),
+WITHOUT ASKING AGAIN. "ALSO EARNED" RULED AS PROPOSED: the twin alone orders the line A to Z by the helper; the live tab, the print
+and the journal keep theirs; the guard's order line changes its words; the arm a hand-built record (E-34 condition 5), red at the
+base, a plant restoring the table's order; the declared-facts gate refusing such a record is a STOP; the strip row signed by the
+chair when built (E-49 point 1 (c)). Then the one minting and L's pictures.
 RESUME PLAN (a successor starts here alone):
 1. `npm ci` (`git fetch --deepen` if the clone is shallow). By name: `sectionFoldKit` (6), `verbHintPlace` (23),
    `ledgerLinkForm` (3), `supplyLineWordSurfaces` (10), `organicSamples` with `lookOrder` (23 with 17 in lookOrder), the walker
