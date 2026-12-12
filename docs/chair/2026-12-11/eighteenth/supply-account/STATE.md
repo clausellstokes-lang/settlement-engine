@@ -91,6 +91,30 @@ widening of (d)). Sold no more where barred or unlisted, among them honey, flour
 
 PUSHED `6161d4794f1d05ca5bbcf6927d92d74a52369f40` (16:32 UTC; hook exit 0; sent at once).
 
+## UNIT X ACCEPTED (the chair, 16:36 UTC), AND ITS TWO ASKS, MEASURED (`tools/x-bar.mjs`, `data/X-bar.md`; nothing built)
+
+(1) LAW 8 457 TO 459, ONE TOWN, ONE GOOD, TWO RECIPES: r2s-wartime-village-3 (a village, food short) makes malt that no one
+there takes (no brewer at work), so X sells it as MUST (`noTaker`; before X it was kept as a held food); ale is brought in
+for the townsfolk, and the record does not list both, so law 8 reads `malt>ale` once under the brewer and once under the
+brewery, the two recipes that take malt into ale.
+
+(2) THE BAR OF FOOD'S 369, by good, by the town's food and by row:
+
+| Good | Row | Short | Fed | All |
+|---|---|---|---|---|
+| dates | alsoEat, held | 19 | 0 | 19 |
+| fish | eat | 29 | 0 | 29 |
+| flour | eat | 95 | 0 | 95 |
+| game meat | eat | 42 | 0 | 42 |
+| grain | eat, held | 1 | 0 | 1 |
+| honey | alsoEat | 130 | 3 | 133 |
+| salted fish | alsoEat | 2 | 0 | 2 |
+| wildfowl | alsoEat | 48 | 0 | 48 |
+| ALL | | 366 | 3 | 369 |
+
+366 of the 369 stand in towns SHORT of food; a fed town's refusal is honey alone, 3. X stands as built until the chair rules.
+Dropping `workers` is not ordered.
+
 ## LISTS G AND W, PROPOSED, NOTHING BUILT (sent for the chair's rulings row by row; the turn ends there)
 
 Machine-made by the new `tools/gw-list.mjs` (`data/GW-list.md`): 39 rows from the tables as they stand, each with a
