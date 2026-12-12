@@ -6618,3 +6618,349 @@ The pick-up file beside this one is kept current; this file is the record of rul
     security reader's brief for the look's players' faces (by message); the closing message to the owner, sent with
     this entry: his city old beside new, the three rulings, and the corrections owed aloud (E-94 point 6 (a); E-96
     points 2 and 5; point 5 (c) here).
+
+- **E-99 THE OWNER HAS HIS CITY AND THE WHOLE MESSAGE; THE PRESUMPTION WALKER RULED BY ITS OWN LAW; THE TOWNSFOLK'S
+  MARKET AND THE NARROWED LAW BUILT AND READ; THE OWNER'S WORD BUILT ON EVERY SURFACE AND READ, ONE READING REWORDED;
+  THE LEDGER'S FROZEN TOWNS TAKEN AGAIN NOW (written 08:28 UTC on 2026-12-12).**
+  - 1. PUSH 96 LANDED at 08:05 UTC: the remote read by name equals the head,
+    `55abdbb8d43bd511dad066bb449b75700f32611d` (E-98 and the city's page).
+  - 2. THE OWNER HAS IT WHOLE, at 08:19 UTC, with no question, each thing his to strike. The city's page went to him
+    as a file at 08:15 UTC, and the private notes beside it.
+    - (a) FIRST, HIS CITY OLD BESIDE NEW: his two cases in a line each; the seventeen goods brought in, each with its
+      takers; what left the import list and why; the thirty-five goods sold, each with its makers, raw, worked and
+      finished apart; what left the export list and why; the one house that is short; today's lists measured against
+      the account.
+    - (b) THE THREE RULINGS OF E-98 POINT 5, the third told as a correction of the law 11 he was given at 06:15 UTC.
+    - (c) THE CORRECTIONS OWED ALOUD: the quarry's house and the quarry's ground; meat and the eleven held food goods;
+      his ribbon picture's credentials, the register and THE SIXTH SIGNING.
+    - (d) ONE FACT WITH A RECOMMENDATION: his city stands in forest and has no woodland among its grounds, so timber
+      is brought in; a terrain gives no good, the grounds alone do; the other reading is one line in a table and would
+      change every forest town; the chair recommends the grounds as the only source of raw goods.
+    - (e) NAMED AND LEFT AS THE RECORD HAS IT: fish for the fish market; the hops sold raw; metal goods for the
+      households.
+    - (f) HOW THE ACCOUNT DECIDES, in six lines; four faults of today's engine; the four seats and what he gets next.
+    - (g) BEFORE IT WENT the chair ran the seat's tool again on H1's commit (point 3 (e)), so that the lists he reads
+      are the ones the code gives.
+  - 3. SUPPLY ACCOUNT 1, FOUR UNITS, EACH READ.
+    - (a) Its close and its return crossed. At 08:02 UTC it held the ruling of the pick and had not built it (its
+      STATE at `0cc1c5c02e`); at 08:07 UTC it held the lifted line and went on.
+    - (b) THE PICK, way (b): `1c25af86892711d1017657c614382f1ee8aaf350`. By the chair's own read the diff of the four
+      files against SUPPLY 2's `400297cc74` is empty. By the seat: the five supply tests 689 of 691, the two red being
+      the named arms (E-98 point 3 (c)).
+    - (c) H1: `324122043b4974cdf331b4529204388d639c3aa3`. READ: nine lines of the account. The households gain one use
+      that holds every finished good made here by a house at work or a sound ground, by the goods' kind alone. With a
+      road a finished good is used and sold; with none it is used and never kept; a finished good that a house here
+      works into a good is held as worked. The join tests' classes now come from the mark `class: true`. By the seat:
+      73 of 73 over three files; plant P24 red, P1 to P23 red again.
+    - (d) H3: `da35082ed210da858a8fc11563543811c515c0a5`. READ: law 11 as E-98 point 5 (c) narrows it. A condition on
+      either list is a breach. A service exported is a breach where no house at work here gives it or the road is
+      closed. A service imported is a breach where a house here gives it, or its reach is here, or no house needs it,
+      or the road is closed. The account carries the road and the food record on its output. By the seat: 62 of 62;
+      plants L11, L11b and L11c red.
+    - (e) THE CITY AGAIN, TWICE: the chair's own run on H1's commit in its scratch worktree, and the seat's on the
+      committed tree (`f677533224e5f3f18f2c910441dd69cb18a850d8`, the table at `supply-account/data/sample-city.md` on
+      its branch). The two tables are equal line for line but for the seat's head paragraph and law 11's nine rows,
+      which H3 removes. WHAT MOVED FROM THE FIRST TABLE: the imports and their takers are the same; the exports are
+      the same; 24 finished goods' reason now reads that the townsfolk take them; `noTaker` stays on three raw goods
+      (hops, ritual components, sacred wood); one mark is new, the tailor's need of finished cloth has the weavers as
+      a stand-in source as well. TODAY'S RECORD AGAINST THE ACCOUNT, in this city: law 1, 13 and one lawful condition;
+      law 2, 30 and 17 lawful services; law 3, 11; law 4, 1; law 7, 4; law 9, 1; law 10, 43; law 11, none; law 12, 1.
+    - (f) NEXT, as ordered at 08:13 UTC: the two walkers run by name on its tree (point 4 (f)); the corpus by law and
+      by class; the count of towns that keep no food record. A2's diff and the four changes' diff are still owed a
+      read by the chair, with the corpus.
+  - 4. THE PRESUMPTION WALKER ON THE SUPPLY LANE, RULED BY ITS OWN LAW (08:13 UTC).
+    - (a) SUPPLY 2's STOP (08:03 UTC) WAS RIGHT. `tests/lint/presumptionClasses.walker.test.js` stood red at its
+      seating tip with seven hits, every one a long name in the goods' table, and SUPPLY 1 never named it. Its two
+      batches added three, each a `ruling` string of the recipes' table. Ten in all. The pick of the look's move adds
+      none.
+    - (b) THE CHAIR READ THE WALKER'S LAW FIRST, as at the look's move (E-89 point 4). It reads every prose literal of
+      four words or more under four roots of `src`. Its register is shrink-only and written only by its door; its
+      ceiling may only fall. An exemption is a rule and never a row, and the chair admits a rule.
+    - (c) THE THREE SENTENCES ARE REWORDED IN THE TABLE. A recipe's `ruling` is a pointer of provenance and no line of
+      a town's page: it gets no rule and no row. Each keeps its pointer; the class word goes; a particular that would
+      be lost with the word moves word for word into a comment above its recipe.
+    - (d) THE SEVEN NAMES GET ONE DECLARATION AMONG THE POOLS DECLARED BY RULE: the goods' file; the pool by the name
+      the walker gives; the classes exactly those of the seven hits (goods, resource, outside, plenty); the reason,
+      that a good's own names as today's tables write them are the keys by which the record's lines resolve to a good,
+      that no name is invented (the goods' join test holds it), and that a good stands on a page only where the record
+      places it. The seat's manifest is widened by exactly the walker's rule book and its test, for that one line and
+      its plants. The register and its ceiling do not move.
+    - (e) THREE PLANTS (the declaration struck; a class outside the declared ones in the same pool; one of the names
+      in another file) and TWO STOPS (a second pool; a class that cannot be declared without a change of the walker's
+      code). PROOF: both shrink-only walkers by name with their counts, each door's check with its exit code, the ten
+      base reds equal. A commit of its own, named beside unit T's in the hand-on.
+    - (f) THE ACCOUNT LANE DOES NOT TAKE THE WALKER'S FILES: it names the seven as SUPPLY's until the two lanes meet
+      at the engine step's base. Its own files are its own: it runs both walkers by name and gives the hits by file; a
+      literal only a maintainer reads is reworded or made a comment; a sentence a page will print is a STOP.
+    - (g) TWO MORE REDS BEYOND SUPPLY 2's TEN, both the release line's own stored figures and both on this record: the
+      golden master, and `worldFactRederive` on the goldens. Named in its STATE; never taken again by a lane.
+    - (h) ALSO PUSHED BY SUPPLY 2: `6627c53cc390bbce3d05b2980106d2066ebc91ae`, on the pick of the look's move
+      (`efaecc86e`), the arm owed on it (E-89 point 4 (h)): the six needs that cannot be carried resolve to
+      conditions; the thirteen labels resolve by their exact names; the five labels of access to trade are held by the
+      walk. By the seat 624 of 624 and three plants. The arm's diff is read with unit T.
+  - 5. LOOK FRAME 7's QUESTION, RULED (a) (08:13 UTC). The start file orders sample pages for edit mode and for a run
+    in flight; the chair's condition of 07:43 UTC holds the samples' tool unmoved;
+    `tests/design/organicSamples.test.js` holds the exact list of look page ids, so two new pages red it. RULED: the
+    two ids are appended in the frame's own block of that list and nothing else of the file moves. The condition holds
+    the tool's machinery; the list is the register that every unit which adds a page appends to. It is a registration
+    by a ruled unit and needs no signing. The proof names the file's sha256 old beside new, the count of look pages 48
+    to 50, and the file's whole diff.
+  - 6. THE OWNER'S WORD IS BUILT ON EVERY SURFACE: W2, `e7bfded5b617a71dc1dcbb492e4497e7b1d26077`, by LOOK LEDGER 7
+    (its message of 08:13 UTC; the lane's tip `c1cbdd3e014b32f3420da6d3a978a20df3851da1`).
+    - (a) BY THE SEAT: the arms `tests/ui/supplyLineWordSurfaces.test.jsx` 8 of 9 red at the base and 10 of 10 at the
+      tip, twelve plants each red; the twin's guard 32 of 32; every test file that names a changed file shows the
+      base's red set and no more; the print's boxes hold in the census's worst town (the group's head 330 of 491
+      points, on one line; the legend wraps its last swatch to a second line inside its box in 2 of the 722 towns).
+    - (b) THE CHAIR READ ALL 22 FILES. Every surface of W0's table calls the one function, or `needsWord` for a
+      house's mark: the Economics tab's chip and its twin; the print's chain card, flow, legend and captions; the
+      journal through the print's helper; the Compendium; the mark on Institutions, on a Services row and in the
+      search. The map of a mark's needs passes through the wrapper that lifts marked houses. The panel prints no state
+      label, so its struck label leaves no blank. The existing tests' lines moved word for word. ACCEPTED, WITH ONE
+      WORDING, (c).
+    - (c) THE COMPENDIUM'S FIVE READINGS, in the old word's place, A to Z. "Feeder impaired: The chain still runs, but
+      the chain that feeds it is impaired." "Feeder missing: The chain wants a good that nothing here makes and
+      nothing brings in." "On a substitute: The chain runs on a stand-in for the source it wants. It holds while the
+      stand-in does." "Strained: The chain still runs, under strain." "Trade dependent: The chain runs on a good that
+      is brought in. A closed road, a siege or a blockade would impair it." THE LAST SENTENCE IS THE CHAIR'S: the seat
+      wrote "would stop it"; the record's own sentence for the same need says "would impair operations", and the
+      ladder's next entry reads what Impaired is. Ordered at 08:24 UTC as a commit of its own.
+    - (d) THE SIGNING LIST. The look's list for one signing after the join holds 202 rows. After W2 its tool reads NOT
+      EQUAL: 268 red rows; 58 listed rows read another figure and 124 stand red in their place (Economics 52,
+      Institutions 36, Services 36); the device counter's rows did not move. The seat's proof that nothing moved but
+      the word: the guard's 18 towns, four page states and three tabs, 216 cells, 124 moved, and every differing node
+      is the old word with one of the five in its place. RULED: A SIGNING NEEDS A COMMIT. The list is amended by the
+      tool's own output under a new cause, the owner's word: the 58 replaced by their lines as printed today, each
+      keeping its first cause; the rows red by the word alone added; the tool then ends EQUAL. THE CHAIR SIGNS ON THAT
+      COMMIT, after its read of the list's diff and its own run of the tool. The two stored records stay red and
+      unedited until the release's last close. THE CHAIR'S OWN RUN of the tool on the lane's tip (08:25 to 08:27 UTC,
+      in a scratch worktree) AGREES WITH THE SEAT'S COUNT: NOT EQUAL; 268 red rows, 258 of the words and 10 of the
+      counter; 124 red and not listed, 58 listed and not red. The 124 are the same 58 cells with another figure and 66
+      new cells, by tab 52, 36 and 36; no listed cell went green. In every one of the 124 the base's figure and the
+      opened figures stand, and the tip's word count rose (by 2 to 47 words), as a word that becomes two or three
+      does.
+    - (e) NOT YET MINTED: four sample pages show the new words in the seat's scratch run (the sample city's fourteen
+      lines: eleven "Trade dependent", one "On a substitute", two "Strained"); the samples' drift guard stands red on
+      them by design until the minting.
+    - (f) ONE FRESHNESS PIN GROWS BY ONE, NAMED: the drift list of `observedShapeReaders.walker`, red at the base with
+      four inputs, holds five with the generated Compendium file. The release line's own; never taken again by a lane.
+    - (g) THE LANE'S REDS AT ITS BASE are named by file in its STATE: the seat ran, by name and at the base, every
+      test file that names a file W2 changes. They are read against this record at the look's join.
+  - 7. THE LEDGER'S FROZEN TOWNS ARE TAKEN AGAIN NOW, AS UNIT S (ruled 08:17 UTC).
+    - (a) THE SEAT'S STOP: taking the city's frozen town again moves the 37 leaves the word expects (28 on Economics,
+      9 house marks) and 155 others in the players' state, stale at the base, and one in the thorp's. It proposed to
+      leave the towns for the unit that E-32 point 4 rules.
+    - (b) RULED: THAT UNIT IS ITS OWN NOW. It is the lane's oldest owed unit, the seat is the lane's one writer, and
+      the word's pictures need the towns: seven sample pages are drawn from the frozen words. ONE COMMIT, the two
+      towns taken again through their own tool. A LIST, machine-made, of every moved leaf by its path, old beside new,
+      in two classes: W, the 37; S, the stale leaves, counted by field. A leaf in neither class is a STOP. CLASS S IS
+      GIVEN BY LABEL AND COUNT ONLY. The proofs of E-32 point 4: the signing tool's verdict after it; the towns' size
+      bound unmoved; the twin's guard green; the pages that will move at the minting, by name and count.
+    - (c) THEN THE MINTING, every page drawn from the towns, and the two older players' pages of the earlier sample of
+      Economics minted again and not retired (E-32 point 4 (b)); what leaves or moves on those two pages is named for
+      the owner by label.
+  - 8. THE COUNT IS FOUR: SUPPLY ACCOUNT 1, SUPPLY 2, LOOK FRAME 7, LOOK LEDGER 7. THE NEXT FREE PLACE goes to
+    SERVER-VEIL CHECK 2, the reader. RECEIPTS NOT YET SEEN: SUPPLY 2's for the chair's messages of 07:46, 07:58 and
+    08:13 UTC; LOOK FRAME 7's and SUPPLY ACCOUNT 1's for 08:13 UTC; LOOK LEDGER 7's for 08:17 and 08:24 UTC.
+  - 9. FOR THE JOINER.
+    - (a) THE TWO SHRINK-ONLY WALKERS READ EVERY NEW TABLE UNDER `src`. A seat that adds a file under the four roots
+      runs both by name before its first push, and its start file says so. A note of provenance kept in a string is a
+      line to them.
+    - (b) A LIST OF NAMES THAT JOINS TODAY'S TABLES IS DECLARED BY RULE, BY THE CHAIR, AND NEVER BANKED. This is the
+      second such declaration (the first: E-89 point 4 (d)); at a join both stand in the one list, each with its
+      reason.
+    - (c) A REGISTER OF PAGE IDS IS NOT THE SAMPLES' TOOL: a unit that adds a page appends its id in its own block.
+
+- **E-100 THE TWELVE LAWS COUNTED OVER THE CORPUS; THE ACCOUNT NOT YET TRUE AT SCALE, BY THE CHAIR'S OWN MEASURE, AND
+  FOUR CLASS RULINGS FROM THE ENGINE'S OWN RULES (K1, K2, K3, K5); THE SEVENTH AND THE EIGHTH SIGNING; TWO WALKERS
+  RULED; THE RAIL'S PICTURES TAKEN AND TWO DEFECTS SENT BACK; THE WORD'S PICTURES SENT (written 09:28 UTC on
+  2026-12-12).**
+  - 1. THE CORPUS IS COUNTED. SUPPLY ACCOUNT 1's A3, `702929688e7fed299909702d8f92a35e4d9ece2e`: today's record
+    against the account, law by law and class by class, over the census's 720 towns (the "722" of earlier entries are
+    these and the owner's two sample towns).
+    - (a) THE BASELINE, breaches by law: law 1, 5,849 (and lawful: 625 conditions, 487 with no road); law 2, 10,964
+      (and lawful: 6,030 services, 284 with no road, 1 food held); law 3, 3,606; law 4, 1,108; law 5, 272 (and 160
+      grounds that cannot be worked); law 6, none; law 7, 1,125; law 8, 75; law 9, 1,285; law 10, 15,977; law 11, 356;
+      law 12, 776. The engine step drives each to zero.
+    - (b) POINT 6, `e90c3b1e667b4981d1890ebe978156b9e7695ec1`: none of the 722 lacks a food record, and the adapter
+      refuses a record with none.
+    - (c) THE TWO WALKERS ON ITS TREE, `8242aba06a395f1bca0f154b5ad912a30539dacc`: every hit lies in SUPPLY's two
+      tables and none in its own files.
+  - 2. THE ACCOUNT IS NOT YET TRUE AT SCALE, AND THE FAULTS ARE IN THE CHAIR'S RULINGS, not in the towns and not in
+    the seats' builds. Found by the chair's own measures over the 720 (three scratch tools beside the seat's, never
+    pushed; the last ended 08:58 UTC) and its own runs on a thorp, a hamlet and a village.
+    - (a) A THING NO ROAD CARRIES STOPPED A HOUSE. 334 of 346 houses of magic read short for a ley line, and 268 of
+      360 town mills for water power. The chair had told the owner of the Wizard's tower in his city as a fact of his
+      city; it is a class. Today's engine never stops a house for it.
+    - (b) LAND THE RECORD DOES NOT NAME STOPPED THE HOUSES THAT WORK IT: 199 of 240 subsistence farms, 199 of 240
+      common grazing lands, 97 of 120 farmlands, 28 of 34 woodcutters' camps, 46 of 56 shepherds, 21 of 32 hunters'
+      lodges.
+    - (c) 201 thorps and hamlets would sell flour ground at their access to a mill elsewhere, which the engine's own
+      rule never sells.
+    - (d) 410 towns bring in incense today and the account gave it no taker.
+    - (e) 427 towns sell honey by the account; where no foraging ground is named it is made from nothing.
+    - (f) THE LISTS ROUGHLY DOUBLE: the median export list by the account against today's, thorp 7 against 3, hamlet 8
+      against 4, village 11 against 5, town 16 against 10, city 34 against 16, metropolis 38 against 18. Today's
+      engine cuts its list at twelve and adds services.
+  - 3. THE ENGINE'S OWN RULES, READ BY THE CHAIR BEFORE IT RULED (each ruling of point 4 names its source here).
+    - (a) The need rule (`src/generators/economy/economicState.js`): an unmet need makes a line trade dependent and
+      the house runs; a house stops only under stress or isolation.
+    - (b) The table of needs (`src/data/economicData.js`): the town mills need "Grain + water power"; six houses of
+      magic need "Magical ley lines".
+    - (c) The local supply evidence (`src/generators/economy/localSupplyEvidence.js`): a house that uses the land
+      (subsistence farming, farmland, common grazing land) proves locally worked land; a processor proves nothing.
+    - (d) The land's withholding (`src/domain/landWithholding.js` with the givers of `src/data/geographyData.js`): a
+      house is withheld where the land withholds what it lives on and neither the place's route nor its nearby grounds
+      give it. A house that stands is therefore evidence of its land.
+    - (e) The catalogue's own sentences: a mine is "worked whenever ore can be had", a quarry "whenever good stone can
+      be had", a salt works "whenever brine can be had"; the houses of the living land carry no such condition.
+    - (f) The export derivation (`src/generators/computeActiveChains.js`): raw goods of named grounds, at most the
+      first two outputs of each running chain that may export, goods in transit, cut at twelve; and the mill
+      elsewhere: "the grain chain functions (food security is real) but surplus cannot be exported".
+    - (g) The chains' marks (`src/data/supplyChainData.js`): the one chain of goods that may not export is foraging
+      (honey, beeswax, foraged goods).
+    - (h) The table of demands (`src/data/finishedGoodsCategory.js`): five kinds of finished goods, each with the
+      houses that want them; a demand writes an import and never impairs a house.
+  - 4. FOUR CLASS RULINGS, sent to both supply seats at 09:03 UTC.
+    - (a) K1, from (a) and (b): A NEED NONE OF WHOSE MEMBERS CAN COME BY THE ROAD (each a condition, or a service
+      whose reach is here; never the need of access to trade) STRAINS A HOUSE AND DOES NOT STOP IT. The house is at
+      work, hands on all it makes and keeps its cause. Short wins over strained. The owner's word "Strained" already
+      stands for it. In the tables the town mills' water power becomes a use.
+    - (b) K2, from (c), (d) and (e): A HOUSE THAT WORKS THE LIVING LAND WORKS IT WHERE THE RECORD NAMES NONE OF ITS
+      GROUNDS. Its home ground is the first of its `wins`; it wins exactly those of that ground's goods that a house
+      or the households here take; THOSE GOODS ARE NEVER SOLD and stand on no trade list. A named ground that cannot
+      be worked leaves the house short as now; a named ground that can is as now to the byte. A DEPOSIT IS WORKED ONLY
+      WHERE THE RECORD NAMES IT: the mine, the open-cast mine, the stone quarry and the salt works carry `deposit:
+      true`, and no other house. The order of each `wins` is now a fact: one row each, READ or JUDGED with its source,
+      proposed by SUPPLY 2 and ruled by the chair. THE BEEKEEPER becomes a house that wins a foraging ground and makes
+      nothing of its own.
+    - (c) K3, from (f): the access to a mill elsewhere carries `ownUse: true`; what such a house makes is taken here
+      and never sold, unless a house without the mark makes it too.
+    - (d) K5, from (h): A WANT, in the shape of a need. It is taken at home where made; where none is made and the
+      road is open the first carried member is brought in and the house is its taker; where the road is closed the
+      house does without, with no shortage, no cause and no change of state. THE WANTS ARE READ FROM THE ENGINE'S OWN
+      TABLE OF DEMANDS: SUPPLY 2 proposes one machine-made list and builds nothing of it until it is ruled; the houses
+      of prayer come first (candles and incense).
+    - (e) THE LISTS' LENGTH (K4): the record holds the whole lists; which goods a page prints first is ruled at the
+      engine step with today's record as the measure.
+    - (f) WHAT STAYS TRUE OF THE OWNER'S CITY: it has no woodcutter's camp, so its timber is still brought in. The
+      chair's recommendation to him (E-99 point 2 (d): a terrain gives no good, the grounds alone do) is refined: a
+      house that works the land proves its land.
+    - (g) THE ORDER. SUPPLY ACCOUNT 1: K1, K2, K3, K5, each a commit, red at the base first, on hand-built towns and
+      planted tables, the city and the corpus not run between. SUPPLY 2, after unit W: the tables' part of K1, K2 and
+      K3 as ONE commit, "K-tables 1", whose sha the chair passes to the account seat; that seat takes the tables once,
+      then runs the city and the corpus, the counts by law and the houses not at work old beside new.
+    - (h) BUILT SO FAR, the account's source diff READ WHOLE by the chair: K1
+      `47ad42b00d434da2b2becce753b2920564afec56`, K2 `4cb7ad2f0e962320de2ac844fec65c3665b8d09a`, K3
+      `7d788afa8c993ac74d9b90907d674d299544fac2` (the lane's tip by name at 09:20 UTC). K1 is one predicate and one
+      state. K2 tests that no ground of the house is named in any state and none stands in for one, takes the home
+      ground's goods that the houses standing at work or the households list, marks the source as unnamed and holds
+      those goods as won from unnamed land. K3 holds a good as for own use where every maker here carries the mark. By
+      the seat: K1 red at the base 3 of 50 and green 75 of 75; K2 red at the base 2 of 53 and green 78 of 78; plants
+      P25 to P30 red, the older ones red again. A service that reaches over the road still leaves a house short where
+      there is no road, as ruled.
+  - 5. THE TWO SHRINK-ONLY WALKERS ON THE SUPPLY LANE, ruled at 08:47 UTC.
+    - (a) SUPPLY 2 STOPPED AT THE DECLARATION (its message of 08:31 UTC): with the goods' names declared, five banked
+      rows of other files go stale (three of `src/data/finishedGoodsCategory.js`, one of
+      `src/domain/facts/houseInputAtHand.js`, one of `src/generators/computeActiveChains.js`), since the walker folds
+      a text over every file that holds it and the best status wins.
+    - (b) RULED, FROM THE DOOR'S OWN LAW: THE REGISTER SHRINKS BY THOSE FIVE, BY ITS OWN DOOR
+      (`scripts/presumption-classes-door.mjs --shrink` removes stale rows, lowers the ceiling and never adds). The
+      proof: five rows gone, the ceiling lower by five, the door's check with exit 0; any other row or count is a
+      STOP. THIS AMENDS E-99 point 4 (d), which said the register and its ceiling do not move.
+    - (c) THE SECOND WALKER (`tests/lint/presumedThings.walker.test.js`), by SUPPLY 2's count at its tip: 20 hits, 11
+      in the goods' table (the names by which today's record writes a spent ground's shortage) and 9 in the recipes'
+      table (sentences of provenance that name a house or a place). RULED: each sentence leaves its string and stands
+      as a comment above its recipe, the pointer staying; the goods' table is ADMITTED BY NAME among the walker's own
+      instruments, with its exact count of hits, no strip site and a reason. FOR THE ENGINE STEP: the day a file that
+      prints reads a good's name from the table, the admission is ruled again.
+    - (d) ONE COMMIT for the two walkers' rules, the shrink and the sentences; three plants.
+    - (e) ALSO: UNIT T ACCEPTED, `c14ed16129029f11c17a9eda188f5ec68b6813db` (the two arms' readers by path; the assay
+      office gives finance and an office's papers are no ware). W1 pushed, `10c9044929c8966b679930f5d40305431dc755ca`
+      (the three sentences reworded).
+  - 6. THE LINE RULE CORRECTED (E-98 point 7). A seat's own estimate runs above the harness's count as well as below
+    it: read at about 08:45 UTC, LOOK LEDGER 7 stood at 385,627 by the harness and 292,000 by its own estimate, SUPPLY
+    2 at 378,677 and 425,000, SUPPLY ACCOUNT 1 at 519,228 and 525,000, LOOK FRAME 7 at 482,251 and 425,000. A LINE IS
+    SET FROM A FRESH READ AT EVERY RULING, never from an old ratio. LINES NOW, each by the seat's own estimate: SUPPLY
+    ACCOUNT 1 640,000; SUPPLY 2 680,000; LOOK LEDGER 7 470,000 (it had closed at 08:42 UTC on a line set too low and
+    went on at its own tip); LOOK FRAME 7 540,000.
+  - 7. THE RIBBON'S RECORD AFTER M3, AND THE SEVENTH SIGNING.
+    - (a) M3, `44bb474e93490d4d593986788375b39086c13d97`, READ WHOLE AND ACCEPTED at 08:51 UTC: the rail's sample
+      pages mount the live part and no longer carry the ribbon's bytes; two pages are new (edit mode; a first
+      narration running); the register's list of places falls from ten minted pages to one, the draft's, and its note
+      is reworded, true, and names no product.
+    - (b) THE CHAIR PUSHED THAT SHA to `lane/brand-mint-2026-12-12` by fast-forward, through the hook: landed 08:51:02
+      UTC. The house's door ran (run 48954467600, success, 08:52:06 UTC).
+    - (c) THE CHAIR'S OWN VERIFICATION. The record decoded from the job's log has sha256
+      `9741168979fdfecc991a3942ba7fd15a3a68387d10ac1b09beb0c50be3d8ce84`. Its one difference from the fixture at M3 is
+      the register's digest, `e64ef7f9925536663f321e2c0036d05b64f6eedd748ffe59497692d7419ed307` to
+      `bb2138ff8755cfe7b87e10e0d67a824ad62098201c4825e40575784a61055f0b`; the chair computed the register file's
+      sha256 at both tips and they are those two values. The fixture committed at
+      `782670dd2a9da2f89000a72b5de793d2e2ca8da6` equals the door's record byte for byte.
+    - (d) THE SEVENTH SIGNING BY THE CHAIR, on the owner's deferral (E-49 point 1 (c)), at 09:07 UTC: the
+      brand-derivatives record's one moved line, on `782670dd2a9da2f89000a72b5de793d2e2ca8da6`. Told to the owner, his
+      to strike.
+    - (e) A MINTED RAIL PAGE NOW REACHES THE RIBBON BY ADDRESS: it asks its own origin for the ribbon's layers and the
+      fonts. Opened from the disk alone the ribbon does not draw; served from a directory of three links (the samples,
+      the fonts, the brand) it does.
+  - 8. THE LOOK'S SIGNING LIST, AND THE EIGHTH SIGNING.
+    - (a) UNIT S, `b6686529ec49a996510bc1ce46ef5224c7051b2a` (the two frozen towns taken again: the city 192 leaves,
+      37 of class W and 155 of class S; the thorp one of class S); THE MINTING,
+      `be633bcea503fd7860e5ca77a4040718ed4b2131`; the Compendium's reading as worded,
+      `21d721956f7bbefd5e663c9f629d126e731360ac`.
+    - (b) THE LIST AMENDED, `9c94d1c1306d0c9838582f162d7e683a6e425204`: 124 cells under the owner's word (58 changed,
+      66 new); the list holds 268 rows. THE CHAIR'S OWN RUN of the tool on that commit, in a scratch worktree, ended
+      09:06:30 UTC: 268 red rows, 268 listed, EQUAL, exit 0. The list's diff read.
+    - (c) THE EIGHTH SIGNING BY THE CHAIR, at 09:07 UTC: the look's signing list for the owner's word, on
+      `9c94d1c1306d0c9838582f162d7e683a6e425204`. Told to the owner, his to strike. E-99 point 6 (d) and the pick-up's
+      owner item 20 called this one the seventh before the ribbon's came first.
+    - (d) THE MACHINE-MADE LIST OF MOVED LEAVES (`frozen-towns-list.md` on the look's lane) STANDS AS PUSHED: it is
+      the fixture's own diff and public with it. Class S stays by label and count in every sentence.
+    - (e) K5, K6 AND UNIT L RULED at 09:07 UTC: the section fold's six lines move to the kit; a verb's hint is placed
+      inside the window by the kit's own measure, at rest no page moving; the link style becomes one file equal byte
+      for byte to the houses'. BUILT: K5 `aae99dc7d2eff370d7f48bf9a42029963428dc65`, K6
+      `415250c7927efdd7e76c227d1886cafb5030c132` (the lane's tip `dba0f56d4055fb9fada299243a07b5b9bcb9f3be` by name at
+      09:18 UTC); their diffs are OWED a read by the chair. THE BAND'S DOUBLED TOP is the houses' own class
+      (`organicServicesBill.css`): it goes in LOOK HOUSES 9's seating message.
+  - 9. THE OWNER'S WORD, HIS PICTURES SENT at 09:23 UTC, no question with them: Economics and Institutions old beside
+    new, and the players' Economics as it reads now, taken by the chair in a real browser from the look lane's minted
+    pages at its tip and from the same pages at `7feb45a22`. In his sample city the 14 lines that read the old word
+    read by cause: 11 "Trade dependent", 2 "Strained", 1 "On a substitute". The defence ladder keeps its word, as E-83
+    point 4 (a) ruled and he was told.
+  - 10. THE RAIL'S PICTURES, AND TWO DEFECTS SENT BACK.
+    - (a) THE CHAIR TOOK THE PICTURES ITSELF (09:08 UTC) from the frame lane's minted pages at
+      `309188f573873cdbb451f022f4b185257260b255`, served by address, in a real browser at 1440: the rail open, shut,
+      in edit mode, with a narration running, the players' page shut, the thorp shut, and at 390.
+    - (b) AS RULED: shut, nothing of the rail is left but the owner's ribbon, 54 by 24 px at the sheet's left edge,
+      all three layers loaded; open, "Jump to", "Hide", the list, "Actions" and the live verbs; at 390 no rail and no
+      ribbon, the narrow row in their place.
+    - (c) DEFECT 1, THE BUSY LINE IS NOT DRAWN. While a narration runs the verb goes inert and its line of progress
+      stands in the markup and computes to no display: the kit's rule that hides a hint outweighs the rail's rule that
+      shows it. A sighted person sees a greyed verb and no word.
+    - (d) DEFECT 2, A FILLED BOX IN THE RAIL. The verb that waits for launch draws the kit's launch ground, an edge
+      and gold words, on every page where the rail is open, against E-52 point 2 (c) and against the rail's own
+      sheet's head.
+    - (e) LOOK FRAME 7 HAD CLOSED `BUILT 7d8658162394f64b9150d60786643345c403d82d` (its message queued 09:12 UTC). ITS
+      CLOSE IS HELD: UNIT V, ruled at 09:20 UTC. The busy line is drawn at rest, in the flow, in the form of the main
+      verb's hint, and does not float under a pointer; a launch verb in the rail and in the narrow row's menu is drawn
+      as its siblings, "Available at launch" after it as now; both cures in the rail's own sheet and none in the
+      kit's; the proof in a real browser, old beside new, with a table of every verb on every page that mounts the
+      rail; one line on why its guard was green; one minting. Nothing of the rail goes to the owner before it.
+    - (f) The frame's pages still print the old word: that lane does not hold W2, and the two meet at the join.
+  - 11. THE COUNT IS FOUR: SUPPLY ACCOUNT 1, SUPPLY 2, LOOK FRAME 7 (unit V, then its close), LOOK LEDGER 7. THE NEXT
+    FREE PLACE goes to SERVER-VEIL CHECK 2, the reader, the moment the frame's close is clean; the veil lane's tip
+    read by name at 09:18 UTC is `38d5380df1809535fe639d8b4346277b0126b6f1` and the reader's branch does not exist
+    yet. THEN: LOOK HOUSES 9, LOOK PEOPLE 2, SITE-PAGE CREATE T, SERVER-VEIL 19 after the reader, and for supply a
+    READER of plausibility over the corpus run again (to hand it: goods sold today that the account buys, such as rare
+    texts; goods sold today with no maker, such as salted fish, fish oil, dyes, spices and beeswax; the culture packs'
+    own import names under law 12; the labels of classes), then the engine step.
+  - 12. FOR THE JOINER.
+    - (a) A DECLARATION BY RULE CAN MAKE BANKED ROWS OF OTHER FILES STALE. The register then shrinks by its own door,
+      and the proof names the rows and the ceiling.
+    - (b) A TABLE THAT PRINTS NOTHING IS ADMITTED AMONG A WALKER'S INSTRUMENTS BY NAME, with its exact count; the
+      admission is ruled again the day a printing file reads it.
+    - (c) A CASCADE IS PROVEN IN A REAL BROWSER. The tests' own DOM did not show that a stronger rule hid the rail's
+      busy line. A seat that asserts what is drawn says how its arm weighs two rules.
+    - (d) THE FRAME'S BUSY LINE AND THE KIT'S K6 MEET AT THE JOIN: K6 places a hint's panel under a pointer; the busy
+      line stays in the flow. Measure it there.
+    - (e) A PICTURE FOR THE OWNER IS TAKEN AND LOOKED AT BY THE CHAIR BEFORE IT IS SENT. Both defects of point 10
+      stood in pages whose guards were green.
