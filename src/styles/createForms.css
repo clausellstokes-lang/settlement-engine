@@ -168,3 +168,23 @@
    strike; "NN%" and "excl." are the row's meta words, in the secondary ink. */
 .sg .cr-good-meta { color: var(--oc-ink-secondary); }
 .sg .cr-good-line > .cr-good-state { margin-left: auto; }
+
+/* (f) PLACE IN REGION AND THE CLOSE-OUT ("Your settings"), SITE-PAGE CREATE V: sections of the sheet, as the
+   constraints' section. Place in Region's heading carries its qualifier at its right, as a fold's head carries its
+   hint; its fields are the grammar's in the page's grid, a field's note the grammar's help line under its select. The
+   close-out's focal line is the sheet's serif at 18 px, its quieter lines 14 px in the body's ink, its six facts a
+   plain row of label and value; no box, band, ground or gold ink. */
+.sg .cr-h2-hint { display: flex; align-items: baseline; gap: var(--space-3); }
+.sg .cr-h2-note { margin-left: auto; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400; color: var(--oc-ink-secondary); }
+.sg .sg-field > .sg-help-line { display: block; }
+.sg .cr-place-outcome { margin: var(--space-5) 0 0; max-width: 51.25rem; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-body); }
+.sg .cr-place-outcome strong { color: var(--oc-ink-strong); }
+.sg .cr-closeout { margin: 0; }
+.sg .cr-closeout-focal { font-family: 'Lora', Georgia, serif; font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--oc-ink-deepest); }
+.sg .cr-closeout-sub { display: block; margin-top: var(--space-1); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.45; color: var(--oc-ink-body); }
+.sg .cr-closeout-place { font-weight: 600; color: var(--oc-ink-strong); }
+.sg .cr-closeout-inline { display: inline; margin: 0; }
+.sg .cr-facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: var(--space-4) 0 0; }
+.sg .cr-fact { display: inline-flex; align-items: baseline; gap: var(--space-2); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; }
+.sg .cr-fact-label { color: var(--oc-ink-secondary); }
+.sg .cr-fact-value { font-weight: 700; color: var(--oc-ink-strong); }

@@ -3285,3 +3285,111 @@ NAMED, NOT BUILT: the grid's "Expand All" opens Institutions' categories only af
    rules: five cases, the final tip beside 3006e3da31 and f9894f8f90, three alternated rounds, thirty runs a tree).
 
 SITE-PAGE CREATE U BUILT 4d571620de (rows 1 and 2, with row 2's picture); rows 3 to 6 left whole in the resume plan
+
+## SITE-PAGE CREATE V (the lane's last four rows, E-133 rows 3 to 6; 2026-12-12 from 21:06 UTC)
+Seated on `git rev-parse HEAD` = 8dbd0d79730797297bde5c0b1bc56258c1b2ceae (the expected tip, read by name by `git ls-remote`
+at about 21:07 UTC on 2026-12-12; the checkout stood at 8b28637c9, a strict ancestor with nothing ahead and a clean worktree,
+fast-forwarded by `git merge --ff-only` as the start file orders; `npm ci` exit 0). The start file is
+`prompts/START-SITE-PAGE-CREATE-V.txt` on the chair's record at 2bea3f25f8 ("written 20:57 UTC on 2026-12-12"): rows 3 to 6
+as U's file words them (section (f) and its picture; the desk base retired; the pictures removed; the echo measured at the
+lane's close), binding Q's WHAT MUST NOT MOVE, WHAT STANDS FROM THE EARLIER FILES and STATE, R's WHAT YOUR PREDECESSOR'S
+BUILD ADDS, S's PICTURES FOR THE OWNER, T's STOP, YOUR STATE and YOUR CONTEXT LINE, U's NOT YOURS and YOUR MESSAGES.
+
+### THE BASE (8dbd0d7973), the reds by name (sent to the chair at 21:17 UTC)
+The gate list: U's 67 files (T's search recipe, 55 files at this base, plus U's twelve named), each through gate-tail to its
+own file (21:01 to 21:14 UTC): 64 green. RED AND NOT MINE, the three U names, each failure the same: `proseNumerics` (1 of
+29), `foundryWorldModule` (1 of 12), `sovereigntyLightingContract.walker` (1 of 34, 4187 against 3996). Their failure
+blocks' md5, taken over the full log from FAIL to "Test Files" with the timings stripped (Q to T's cut; proseNumerics
+reproduces their 78df3013; U's figures 9301eade, 54990571, 7cfd3af4 were taken by another cut): 78df3013, ace4fb86,
+5956dd0b. A SLIP, SAID TO THE CHAIR: for forty seconds (21:11:13 to 21:11:53 UTC) row 3's first draft stood in the
+repository's own checkout while the base run read it; moved to a scratch worktree and both files restored from HEAD; the
+three files that ran in that window (sectionSearch, servicesExcludeHolds, silentRefusalSurfaces) run again on the clean
+checkout: 55 passed and 2 skipped, 8, 7, green. Nothing was committed from it.
+
+### ROW 3, SECTION (f): PLACE IN REGION AND THE CLOSE-OUT ON THE SHEET (E-133 row 3; H's plan line (f)): BUILT (this commit)
+GUARANTEE: IN DESIGNER MODE, PLACE IN REGION AND THE CLOSE-OUT "YOUR SETTINGS" ARE SECTIONS OF THE SHEET, AS THE CONSTRAINTS'
+SECTION IS (THE GRAMMAR'S H2, ITS HELP LINE), NOT CARDS: NO EDGE, STRIPE, BAND, GROUND, CHIP BOX OR TEXT UNDER 14 PX.
+PLACE IN REGION'S LOCKED PURCHASE CONTROL ("Upgrade") KEEPS ITS ACT, ITS WORDS AND ITS GOLD EXACTLY. "FORGE A DRAFT" STAYS THE
+ONE GOLD ACTION. EVERY WORD KEPT; NO CONTROL'S NAME, TEXT OR ORDER MOVED; NO REQUEST AND NO CENSUS ROW MOVED.
+THE MEANS:
+- `PlaceInRegionCard.jsx`: the card's box (edge, gold left stripe, ground) is gone. It is a `section.cr-section` (its
+  `data-testid` kept), labelled by the grammar's h2 "Place in Region" (a span before). "premium" stands at the heading's
+  right (`cr-h2-note`), as a fold's hint stands at its head's right. The line under it is `sg-help-line`. The two fields
+  are the grammar's (`label.sg-field`, `sg-field-label` over a select the grammar draws, no inline style) in the page's grid
+  (`cr-grid`). Each label keeps its content in its order (label words, select, note), so each select's name is today's.
+  A field's note is a help line. The outcome line ("On save, ...") is `cr-place-outcome`, 14 px in the body's ink. Its
+  top rule is gone. THE TEASER (a free account while the Realm and custom content pages are open; withheld in this
+  release, as before) is the same section: its sentence a help line in `cr-line-tools`, and the Upgrade beside it. THE
+  UPGRADE'S LINE IS BYTE FOR BYTE TODAY'S: `variant="gold"`, `size="sm"`, disabled while purchases are closed, its act
+  `setPurchaseModalOpen(true)`, its closed-only `flexWrap`, its pill.
+- `WizardCloseout.jsx`: a `section.cr-section.cr-closeout` keeping `role="group"` and the name "Configuration summary".
+  "Your settings" is its h2 (a capitals span in a tinted header band before). The focal line is `cr-closeout-focal`
+  (Lora 18 px), its quieter lines `cr-closeout-sub`, 14 px in the body's ink ("Placed in ..." in the strong ink, where
+  it was gold ink). The six facts are `cr-fact`: label in the secondary ink, value heavy, with no gold ground and no
+  box. The element tree and every text node are today's, so every test that finds a line by its text holds. The pure
+  builder is unchanged.
+- `createForms.css`: the classes above (tokens only).
+- `deepCraftKillList.test.js`: `tintedCallouts` 160 to 158, through its own door, with its note. The close-out's
+  `GOLD_BG` import and its chips' ground were the two lines. A shrink locked, never a rise; rawColorLiteral green at
+  its exact budget, unmoved.
+THE ARM, `tests/components/createFormFrame.test.jsx`:
+- 'place' added to `REBUILT`.
+- Two arms "advanced, desk, <tier>: Place in Region is a section of the sheet; ...":
+  - premium: the section, its h2 and note, its help line; the field in the grid with no drawing of its own; no button;
+    `drawsNothing` on the part, at rest and with a campaign chosen; the pages opened: the patron's field joins the grid,
+    drawn the same way.
+  - free: nothing drawn while the pages are closed; opened, the teaser is a section and its one control is the locked
+    Upgrade, its `outerHTML` equal to the shared Button's gold Upgrade with the pill, byte for byte.
+  - free, purchases open (the launch gate's flag stubbed in the test): the Upgrade is the gold Button byte for byte,
+    live, and its click asks the purchase window open.
+- Four arms "advanced, desk|phone, <tier>: the close-out "Your settings" is a section of the sheet; ...": its h2, the
+  six facts each label and value, no button, and `drawsNothing` in three states (fully procedural; steered by an
+  emphasis, a forced and an excluded house and a campaign; steered by a foundation alone).
+- A doors switch for the file (`doors.open`, false by default, so every other arm reads the closed pages as the release
+  does), with the env stubs undone after each test.
+RED AT THE BASE (8dbd0d7973, the arm alone put in): 6 failed of 33 ("is a section of the sheet"). GREEN here: 33 of 33.
+PLANTS, each red, the file restored from its copy and its sha256 read equal after (`PlaceInRegionCard.jsx` 3789dc11560c3724;
+`WizardCloseout.jsx` f7704ed9f3103497, then 14cf02eeeff32c87 after two comments lost their long dashes):
+- P1, the campaign select given an inline size: red, "carries no drawing of its own".
+- P2, "Your settings" put back in a tinted band: red 4, the h2.
+- P3, the Upgrade's variant gold changed to primary: red, "the open Upgrade is the gold Button exactly".
+- P4, a fact given a ground and 11 px: red 4, "no text under 14 px".
+- P5, the Upgrade's act taken out: red, "its act".
+P3 FIRST STAYED GREEN. While purchases are closed, the pill puts the launch skin on the Button whatever its variant, so
+the gold shows only once purchases open. The purchases-open render was added for that, and P3 and P5 then read red.
+(P1, P2 and P4 were run on the arm before that addition; they red at assertions it does not touch.)
+WALKS (each end read through a file, in the scratch tree of this commit's files): `CREATE_ADVANCED_REQUESTS=1` on
+`sectionSearch.test.jsx` -t "point \(6\)": 2 passed, exit 0 (21:27:18 UTC); on `createAdvancedCensus.test.jsx`: 4 passed,
+exit 0 (21:39:24 UTC): NO REQUEST AND NO CENSUS ROW MOVED. (Two comment lines of `WizardCloseout.jsx` lost their long dashes
+while the census walk ran: comments alone.)
+GATES by name: the 67 files in the scratch tree (21:14 to 21:25 UTC): 63 green. The three base reds failed as at the base,
+their failure blocks identical (78df3013, ace4fb86, 5956dd0b). `deepCraftKillList` was red at "tintedCallouts shrank to
+158", cured by its door above (4 of 4). At the final files, the readers of the two components and the stylesheet ran
+again, 16 files, all green: createFormFrame 33, wizardCloseout 11 and 5, customContentDrawCloseout 3, placeInRegionCard 5,
+launchLock.upsells 12, launchPillHostWrap.walker 8, createHeadersOnPlates 3, layeredConfigurationPanel 13,
+generateWizardFocus 4, silentRefusalSurfaces 7, wizardBackOrigin 4, createModeAsksBeforeDiscard 4, deepCraftKillList 4,
+siteGrammarSheet 17 (+2 skipped), rawColorLiteral 18. NO SELLING PIN LOOSENED OR RED. eslint clean on the four files.
+Browser cases (the scratch config): echo and held, 8 of 8.
+THE PHONE CENSUS WALK (the close-out is drawn on a phone in Designer mode too): `phoneChromeFloor.census` "the walk is
+live", 1949 at the base (read today; 1970 was its last count in this STATE), 1942 here (-7: the walk reads the two files' 11 px
+sizes, six in Place in Region and one in the close-out, gone for the classes' 14 px). Red at both, as before, never re-recorded. Its row arm is red at both
+with the same failure block (md5 a54ee8b4).
+THE READER'S TABLE, ADDED:
+| file | old (its guarantee) | new (its guarantee) |
+|---|---|---|
+| tests/components/createFormFrame.test.jsx | `REBUILT = ['character', 'config', 'constraints']`: the 'place' part held equal to the base | `[..., 'place']`: the 'place' part held by its own arm |
+| tests/components/createFormFrame.test.jsx | (none) | two arms "advanced, desk, <tier>: Place in Region is a section of the sheet; ...", and four "advanced, desk\|phone, <tier>: the close-out "Your settings" is a section of the sheet; ...", as above; a doors switch, false by default |
+| tests/design/deepCraftKillList.test.js | `tintedCallouts: 160` | `tintedCallouts: 158` (a shrink locked through its door) |
+FOR THE OWNER (row 3), his to strike:
+- At the foot of Designer mode, "Place in Region" (a member's) and "Your settings" now read as parts of the page,
+  each under a heading like "Foundations" above them. Before, they were boxed cards: Place in Region had a gold
+  stripe at its left; Your settings had a tinted header band and its six facts sat in small gold boxes.
+- NO WORD CHANGED. CHANGES OF CASE AS SHOWN: "Your settings" was set in capitals by style ("YOUR SETTINGS"), and
+  so were the field labels ("CAMPAIGN / REGION", "PATRON DEITY AT BIRTH"). They now show as written, as Foundations'
+  labels do; the text itself is unchanged.
+- "Placed in ..." is now in dark ink, not gold, so the one gold thing near the foot is "Forge a draft".
+- The locked "Upgrade" (never shown in this release while the Realm and custom content are closed) is untouched.
+FOR THE JOINER: no shared file touched (`Button.jsx`, `Disclosure.jsx`, `AvailableAtLaunchPill.jsx` unedited);
+`deepCraftKillList`'s `tintedCallouts` lowered to 158.
+RESUME PLAN, CURRENT: row 3 built; its picture next, pushed alone (`tools/shootFoot.mjs`, new); then row 4, the desk base
+retired.

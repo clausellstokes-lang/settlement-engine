@@ -18,6 +18,15 @@ vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => M.mobile, getI
 vi.mock('../../src/lib/analytics.js', () => ({
   track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
+// (f): the Realm and custom content pages are closed in this release (src/lib/underDevelopment.js); an arm that sets
+// `doors.open = true` reads them opened by the shared helper (tests/helpers/openDoors.js), so Place in Region's locked
+// teaser is drawn. Every other arm reads the closed pages, as the release does.
+const doors = vi.hoisted(() => ({ open: false }));
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  const opened = (await import('../helpers/openDoors.js')).openDoors(actual, ['realm', 'custom-content']);
+  return { ...actual, doorClosed: (name) => (doors.open ? opened.doorClosed(name) : actual.doorClosed(name)) };
+});
 
 import { useStore } from '../../src/store/index.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
@@ -26,9 +35,11 @@ import LayeredConfigurationPanel from '../../src/components/generate/LayeredConf
 import ADVANCED_DESK_BASE from './createFormFrame.advancedDesk.base.json';
 import Disclosure from '../../src/components/primitives/Disclosure.jsx';
 import DISCLOSURE_BASE from './createFormFrame.disclosureDefault.base.json';
+import Button from '../../src/components/primitives/Button.jsx';
+import AvailableAtLaunchPill from '../../src/components/primitives/AvailableAtLaunchPill.jsx';
 
 const INITIAL = useStore.getState();
-afterEach(() => { cleanup(); useStore.setState(INITIAL, true); M.mobile = false; });
+afterEach(() => { cleanup(); useStore.setState(INITIAL, true); M.mobile = false; doors.open = false; vi.unstubAllEnvs(); });
 
 function seat(mode) {
   useStore.setState({
@@ -178,7 +189,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
   // (taken at 4d1d4d2f2 through the same render; React's generated ids read as one). Before this seat the whole
   // panel was held equal to the base (the arm "advanced, desk, <tier>: the panel is equal to the base").
   const PARTS = ['character', 'config', 'constraints', 'place'];
-  const REBUILT = ['character', 'config', 'constraints'];
+  const REBUILT = ['character', 'config', 'constraints', 'place'];
   const seatTier = (tier) => useStore.setState({ ...INITIAL, settlement: null, wizardMode: 'advanced', auth: { ...INITIAL.auth, tier, role: 'user', user: { id: 'u1' } } }, true);
   const partsOf = (root) => [...root.querySelector('[data-testid="pre-gen-options"]').children];
   // Nothing in a rebuilt part draws a card, a band, a corner or a shadow, or sets text under 14 px (inline: the house
@@ -454,6 +465,120 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       expect(strip.textContent).toMatch(/1 forced · \d excluded/);
       drawsNothing(body, 'Institutions');
     });
+  }
+
+  // (f) PLACE IN REGION AND THE CLOSE-OUT (SITE-PAGE CREATE V, E-133 row 3): each a section of the sheet, as the
+  // constraints' section is (the grammar's h2, its help line), not a card: no edge, stripe, band, ground, chip box or
+  // text under 14 px. Place in Region's fields are the grammar's in the page's grid. ITS LOCKED PURCHASE CONTROL
+  // ("Upgrade", gold, disabled while purchases are closed, its Available at launch pill) KEEPS ITS ACT, ITS WORDS AND
+  // ITS GOLD EXACTLY: it is drawn as the shared Button draws that control, byte for byte. "Forge a draft" stays the one
+  // gold action: neither section holds another button.
+  for (const tier of ['free', 'premium']) {
+    test(`advanced, desk, ${tier}: Place in Region is a section of the sheet; no card, band, corner, shadow or text under 14 px`, () => {
+      M.mobile = false;
+      seatTier(tier);
+      const { container } = render(<GenerateWizard isMobile={false} />);
+      const part = () => partsOf(container)[3];
+      const card = () => part().querySelector('[data-testid="place-in-region-card"]');
+      if (tier === 'free') {
+        // closed pages: nothing is sold and nothing drawn (the teaser sells the Realm and custom content)
+        expect(part().children.length, 'a free account sees nothing while the pages are closed').toBe(0);
+        cleanup(); doors.open = true; seatTier(tier);
+        const opened = render(<GenerateWizard isMobile={false} />);
+        const section = partsOf(opened.container)[3].querySelector('[data-testid="place-in-region-card"]');
+        expect(section.matches('.sg-sheet section.cr-section'), 'the teaser is a section of the sheet').toBe(true);
+        const h2 = section.firstElementChild;
+        expect([h2.tagName, h2.firstChild.textContent, h2.querySelector('.cr-h2-note')?.textContent]).toEqual(['H2', 'Place in Region', 'premium']);
+        expect(section.getAttribute('aria-labelledby')).toBe(h2.id);
+        const buttons = [...section.querySelectorAll('button')];
+        expect(buttons.map((b) => b.textContent), 'one control, the locked Upgrade').toEqual(['UpgradeAvailable at launch']);
+        const [upgrade] = buttons;
+        expect([upgrade.disabled, upgrade.querySelector('[data-launch-pill]')?.textContent]).toEqual([true, 'Available at launch']);
+        const ref = render(
+          <Button variant="gold" size="sm" disabled onClick={() => {}} style={{ flexWrap: 'wrap' }}>
+            Upgrade
+            <AvailableAtLaunchPill style={{ marginLeft: 6 }} />
+          </Button>,
+        ).container.firstElementChild;
+        expect(upgrade.outerHTML, 'the locked Upgrade keeps its gold exactly').toBe(ref.outerHTML);
+        expect(upgrade.parentElement.querySelector('.sg-help-line')?.textContent.trim())
+          .toBe('Assign this settlement to a campaign and a patron deity at birth, then advance the region for years.');
+        drawsNothing(section, 'Place in Region, the teaser', (el) => !!el.closest('button'));
+        // purchases open (the launch gate's flag): the pill is gone, the launch skin with it, and the control is the
+        // shared Button's gold, byte for byte; its act opens the purchase window
+        cleanup(); vi.stubEnv('VITE_PURCHASES_OPEN', 'true'); seatTier(tier);
+        const asked = vi.fn(); useStore.setState({ setPurchaseModalOpen: asked });
+        const live = render(<GenerateWizard isMobile={false} />);
+        const liveUpgrade = partsOf(live.container)[3].querySelector('[data-testid="place-in-region-card"] button');
+        const goldRef = render(<Button variant="gold" size="sm" onClick={() => {}}>Upgrade</Button>).container.firstElementChild;
+        expect([liveUpgrade.textContent, liveUpgrade.disabled]).toEqual(['Upgrade', false]);
+        expect(liveUpgrade.outerHTML, 'the open Upgrade is the gold Button exactly').toBe(goldRef.outerHTML);
+        fireEvent.click(liveUpgrade);
+        expect(asked.mock.calls, 'its act: the purchase window asked open').toEqual([[true]]);
+        return;
+      }
+      const section = card();
+      expect(section.matches('.sg-sheet section.cr-section'), 'Place in Region is a section of the sheet').toBe(true);
+      expect(section.parentElement, 'the panel\'s fourth part holds it alone').toBe(part());
+      const h2 = section.firstElementChild;
+      expect([h2.tagName, h2.firstChild.textContent, h2.querySelector('.cr-h2-note')?.textContent]).toEqual(['H2', 'Place in Region', 'premium']);
+      expect(section.getAttribute('aria-labelledby')).toBe(h2.id);
+      expect(h2.nextElementSibling.matches('p.sg-help-line')).toBe(true);
+      expect(h2.nextElementSibling.textContent.trim()).toBe('Optional. Choose where this settlement is born and who its people pray to. You can change both later.');
+      const fields = (root) => [...root.querySelectorAll('select')].map((sel) => {
+        const field = sel.closest('.sg-field');
+        expect(field?.parentElement.classList.contains('cr-grid'), `"${sel.id}" is a field of the page's grid`).toBe(true);
+        expect(sel.getAttribute('style'), `"${sel.id}" carries no drawing of its own`).toBeNull();
+        return [sel.id, field.querySelector(':scope > .sg-field-label')?.textContent];
+      });
+      expect(fields(section)).toEqual([['place-campaign', 'Campaign / region']]);
+      expect(section.querySelector('.sg-field > .sg-help-line')?.textContent).toBe('No campaigns yet. Create one in the Library, then return here.');
+      expect(section.querySelector('button'), 'no button: "Forge a draft" is the one gold action').toBeNull();
+      drawsNothing(part(), 'Place in Region');
+      // a campaign chosen: the outcome line is drawn, on the paper
+      act(() => { useStore.setState({ campaigns: [{ id: 'c1', name: 'The Marches' }] }); useStore.getState().updateConfig({ targetCampaignId: 'c1' }); });
+      expect(card().querySelector('.cr-place-outcome')?.textContent).toBe('On save, this settlement will be offered to The Marches.');
+      drawsNothing(part(), 'Place in Region, a campaign chosen');
+      // the pages opened: the patron's field joins the grid, drawn the same way
+      cleanup(); doors.open = true; seatTier(tier);
+      const opened = render(<GenerateWizard isMobile={false} />);
+      const openPart = partsOf(opened.container)[3];
+      expect(fields(openPart)).toEqual([['place-campaign', 'Campaign / region'], ['place-deity', 'Patron deity at birth']]);
+      drawsNothing(openPart, 'Place in Region, the pages opened');
+    });
+  }
+
+  for (const tier of ['free', 'premium']) {
+    for (const mobile of [false, true]) {
+      test(`advanced, ${mobile ? 'phone' : 'desk'}, ${tier}: the close-out "Your settings" is a section of the sheet; no card, band, chip box or text under 14 px`, () => {
+        M.mobile = mobile;
+        seatTier(tier);
+        const { container } = render(<GenerateWizard isMobile={mobile} />);
+        const closeout = () => container.querySelector('[role="group"][aria-label="Configuration summary"]');
+        expect(closeout().matches('.sg-sheet section.cr-section'), 'the close-out is a section of the sheet').toBe(true);
+        expect([closeout().firstElementChild.tagName, closeout().firstElementChild.textContent]).toEqual(['H2', 'Your settings']);
+        const facts = () => [...closeout().querySelectorAll('.cr-fact')].map((f) => [...f.children].map((c) => c.className));
+        expect(facts().length, 'the six facts').toBe(6);
+        expect(facts().every((f) => f.join() === 'cr-fact-label,cr-fact-value'), 'each fact its label and its value').toBe(true);
+        expect(closeout().querySelector('.cr-closeout-focal')?.firstChild.textContent).toBe('Fully procedural');
+        expect(closeout().querySelector('button'), 'no button: "Forge a draft" is the one gold action').toBeNull();
+        drawsNothing(closeout(), 'the close-out, fully procedural');
+        // steered: an emphasis, a forced and an excluded house, a campaign: every line it can draw, on the paper
+        act(() => {
+          useStore.setState({ campaigns: [{ id: 'c1', name: 'The Marches' }], institutionToggles: { a: { require: true }, b: { forceExclude: true } } });
+          useStore.getState().updateConfig({ priorityEconomy: 80, targetCampaignId: 'c1' });
+        });
+        expect(closeout().querySelector('.cr-closeout-focal')?.textContent).toBe('Economy-led, 1 forced · 1 excludedPlaced in The Marches');
+        drawsNothing(closeout(), 'the close-out, steered');
+        // steered by a foundation alone
+        act(() => {
+          useStore.setState({ institutionToggles: {} });
+          useStore.getState().updateConfig({ priorityEconomy: 50, targetCampaignId: null, culture: 'germanic' });
+        });
+        expect(closeout().querySelector('.cr-closeout-inline')?.textContent.trim()).toBe('Forging from your chosen foundations below.');
+        drawsNothing(closeout(), 'the close-out, by a foundation');
+      });
+    }
   }
 
   // (c) DISCLOSURE IS SHARED: its opt-in `sheet` leaves every other caller's render as it was, byte for byte (the

@@ -307,7 +307,9 @@ const CEILINGS = Object.freeze({
                         // left its gold wash for the sheet's chip face; win locked)
                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
                         // was cut by RULED-1 L9 and its paragraph's rgba ink went with it; win locked)
-  tintedCallouts: 160,  // the tinted callout box — replaced by rubric-headed clerk's notes
+  tintedCallouts: 158,  // the tinted callout box: replaced by rubric-headed clerk's notes
+                        // (160->158, SITE-PAGE CREATE V (f), 2026-12-12: the close-out "Your settings" left its
+                        // GOLD_BG fact chips for the sheet's plain row, its import with them; win locked)
 });
 
 const PATTERNS = Object.freeze({
