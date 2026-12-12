@@ -65,21 +65,32 @@ as K7's pixel proof gives. "ALSO EARNED" MOVES NO PAGE: the drift guard is green
 the tree and without it (no sample town prints a pair the order turns), so this is the one minting for both units. After:
 `organicSamples` 6 of 6.
 
-## "ALSO EARNED" (E-123 point 4 (d); BUILT IN THE TREE, NOT COMMITTED: A STOP WITH THE CHAIR, sent 22:28 UTC)
-THE STOP: the strip row cannot keep its reason. `presumedThings.walker`'s MIRROR ROWS lets an `after-base: look-twin` strip stand
-only while the live tab banks the same receiver under `not-a-draw`; the live tab keeps `revenuesOffTheLists(s)` by the ruling, so
-the twin's new receiver (`stripSites` on the draft: `orderByName(revenuesOffTheLists(s), (r) => r.text)`) is an orphan, red.
-PROPOSED (a), proven by the walker on the draft: the twin's row moves to the new receiver under `not-a-draw`, the live row's own
-reason; the walker is then green but for the base's red named below; look-twin rows 4 to 3. The register was restored, sha256
-equal. ASKED of the chair: sign (a), or rule otherwise.
-READY IN THE TREE (scratch copies outside the repository): the twin's line (`EconomicsLedger.jsx:322`, the list through
-`orderByName(..., (r) => r.text)`); the guard's order line's words (`economicsLedgerProves.test.jsx:177`, "Also earned" A to Z too,
-the live tab keeping the table's order); THE ARM, NEW, `tests/ui/alsoEarnedOrder.test.jsx`, 4 tests, a hand-built record (E-34
-condition 5: a born thorp, seed `look-thorp`, its lists naming all four homes with a gate, a market, a hospital and a road, no
-income row of their families): the declared-facts gate passes all four in the table's order; the twin prints them A to Z, each with
-its own words; the live tab, the print and the journal still spell the function's list unordered. RED AT THE BASE 1 of 4 (the order
+## "ALSO EARNED" (E-123 point 4 (d); the strip row RULED (a) at 22:37 UTC; CONFIRMED, the commit is this section's own)
+MY STOP (22:28 UTC): the strip row could not keep its reason. `presumedThings.walker`'s MIRROR ROWS lets an `after-base: look-twin`
+strip stand only while the live tab banks the same receiver under `not-a-draw`; the live tab keeps `revenuesOffTheLists(s)` by the
+ruling, so the twin's new receiver was an orphan, red (run by name on the draft).
+THE CHAIR'S RULING (22:37 UTC, by message): (a). The twin's strip row takes the new receiver under its own reason, `not-a-draw`:
+the same fixed homes, only reordered, so no draw; the look-twin mirror goes because the twin no longer spells the live receiver.
+A row following its re-spelled site, no new words printed. The look-twin count falls from 4 to 3 and never rises.
+THE STRIP ROW, OLD BESIDE NEW (by `stripSites`; `tests/lint/presumedThings.widened.register.json`):
+| Row | File | Receiver | Reason |
+|---|---|---|---|
+| OLD | `src/components/organic/proving/EconomicsLedger.jsx` | `revenuesOffTheLists(s)` | after-base: look-twin |
+| NEW | the same | `orderByName(revenuesOffTheLists(s), (r) => r.text)` | not-a-draw |
+BUILT: the twin's line (`EconomicsLedger.jsx:322`, the list through the look's helper); the MIRROR ROWS comment above it reworded
+(the twin orders the line alone; its strip banked under its own reason); the register row; the guard's order line's words
+(`economicsLedgerProves.test.jsx:177`: "Also earned" A to Z too, the live tab keeping the table's order); THE ARM, NEW,
+`tests/ui/alsoEarnedOrder.test.jsx`, 4 tests, a hand-built record (E-34 condition 5: a born thorp, seed `look-thorp`, its lists
+naming all four homes with a gate, a market, a hospital and a road, no income row of their families): the declared-facts gate
+passes all four in the table's order (Tolls, Transit trade, Market taxes, Medical care); the twin prints them A to Z, each with its
+own words; the live tab, the print and the journal still spell the function's list unordered. RED AT THE BASE 1 of 4 (the order
 clause); GREEN 4 of 4. PLANTS (each taken out, sha256 equal): the table's order put back (1 red); a desc dropped (2); the live tab
-ordered (1). On the ruling: the comment at `EconomicsLedger.jsx:303` reworded to match, the register row, the gates by name, commit.
+ordered (1). No printed line moves on any town measured (LOOK LEDGER 8's measure: no town lists a pair the order turns).
+GATES BY NAME: `presumedThings.walker` 43 of 44, the one red ARM 1 at the base's siege line (below; W3b cures it), MIRROR ROWS and
+ARM 3 green; `alsoEarnedOrder`, `negativeAssertionAnchor.walker`, `lookOrder`, `revenuesOffTheLists` with it: 78 of 79 in all (the
+same one red); `economicsLedgerProves` 21 of 21 (425 s; W3b's three files stood edited in the tree for part of that run, the
+guard reads no Outlook line, and they were set aside before this commit); eslint clean on the three files. `signing-red-set.mjs`
+after: "RED 277 rows; LIST 277 rows." EQUAL. NO PAGE MOVES (the minting's drift guard, above).
 A RED NAMED, NOT MINE: `presumedThings.walker` ARM 1 is red at this lane's base on `src/domain/display/impairedListShown.js ::
 siege :: "The siege has disrupted supply to "`; placed by bisect along the first parent: green at cb0bc50a88, red at 46e6a99cad
 (LOOK LEDGER 10's W3). Not on any list of the record (grepped); sent to the chair; nothing changed for it.

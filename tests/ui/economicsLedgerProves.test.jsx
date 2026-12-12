@@ -174,7 +174,7 @@ const PENDING = [
   },
   // THE OWNER'S WORD ON ORDER (2026-12-12; E-71 point 2, E-72 point 4, E-73 point 2), on the twin only.
   {
-    what: 'by group, then A to Z (the owner\'s word of 2026-12-12): the flows by kind, the kinds A to Z by label and the cards A to Z inside; the rolls (Exports, Imports, Produced locally, the criminal supply chains), the needs line, the neighbours and their goods, and the custom chains A to Z; Income sources by share, the food account, a flow\'s own lines and "Also earned" as today',
+    what: 'by group, then A to Z (the owner\'s word of 2026-12-12): the flows by kind, the kinds A to Z by label and the cards A to Z inside; the rolls (Exports, Imports, Produced locally, the criminal supply chains), the needs line, the neighbours and their goods, and the custom chains A to Z; "Also earned" A to Z too (the chair\'s ruling of 17:19 UTC on 2026-12-12, E-123 point 4 (d); the live tab keeps the table\'s order); Income sources by share, the food account and a flow\'s own lines as today',
     why: 'the owner\'s word: "organized by grouping and then alphabetically wherever possible", and the groups A to Z too; an order moves no character, so this line moves no count (the order arm holds it, with the named figure line)',
     waits: 'the owner\'s veto (he was shown the flows\' preview, E-73 point 3); the live tab keeps its order until the switch',
     apply: () => {},
