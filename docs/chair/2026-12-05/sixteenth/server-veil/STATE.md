@@ -1369,7 +1369,7 @@ SERVED HARNESS IS RUN" says; particulars from the chair by message):
    message, a label and one word here.
 3. FORMER: the guarantee's new sentence for a successor (E-53 point 2 (b)); what a cure needs went to the chair by message.
 
-# SERVER-VEIL 17 (seat of the eighteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating 8d174b51b29e492397d60a5fbb217e05c041ec25, CONFIRMED by `git rev-parse HEAD` after a fast-forward; opened 2026-12-11 23:50 UTC)
+# SERVER-VEIL 17 (seat of the eighteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating 8d174b51b29e492397d60a5fbb217e05c041ec25, CONFIRMED by `git rev-parse HEAD` after a fast-forward; opened 2026-12-11, its first measure ending 23:51 UTC)
 
 The sections above stand as written. Seated by pointer and by guarantee; every particular of a find went to the chair by
 message only (rule 13). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
@@ -1413,3 +1413,57 @@ GREEN BY NAME (one run, 309 of 309): the arm; `servedHeldCopies`, `servedReadCos
 `migrationGrantPosturePin`, `negativeAssertionAnchor.walker`. `typecheck:domain:strict` (1113, the ceiling); eslint on the
 changed files. No existing test's text was edited; no new helper (the grant register is unchanged).
 NEXT: unit 2 (UNMARKED), unit 3 (FORMER), then the hash run and the md5 table (unit 4).
+
+## A SIXTH RED AT THE LANE'S BASE (sent to the chair by message; a ruling is asked)
+`node scripts/check-observed-shape-readers.mjs` (the reader-with-no-writer ratchet) exits 1 at the seating tip 8d174b51b
+(CONFIRMED in a worktree) and at 2685ac3f0, the same two NEW rows, both on the lane's twin
+`src/domain/display/unseenCaptureIds.js` (`covert on factions`, `covert on powerStructure`, ceiling 0). Placed: the reads came
+in with 384ec364e (SERVER-VEIL 15), by `git log -S`. No arm list of the lane ran this check; it is added to the list below
+as a red at the base. STALE's cure adds no row. Not cured (the baseline is never hand-edited; its re-freeze or an
+explained-writer row is the owner's, COMMON 8).
+
+## UNIT 2, UNMARKED: MEASURED (written 2026-12-12 00:28 UTC)
+By execution on a local chain (a scratch test, git-excluded, moved out of tests/ before any push), every road as anon and
+through the production door, an unmarked share beside a marked control; the writers run as the owner on the chain. The
+fact went to the chair by message. Nothing is built for it.
+| label | word |
+| --- | --- |
+| UNMARKED | not applied (the fact and its writers by message; the chair rules) |
+
+## UNIT 3, FORMER: MEASURED; THE CURE IS A STOP (written 2026-12-12 00:28 UTC)
+THE FIELD NAMED: `formerNames`, on a power's row (`powerStructure.factions[]`), a list of the names the power carried
+before; the record's own style (camelCase; cf. `lifecycleHistory[].formerName`). Not written by any code at this tip.
+The table (a) to (d) went to the chair by message; its labels:
+| label | word |
+| --- | --- |
+| (a) the writers that rename a power | measured: two would write it; three named, with why they cannot |
+| (b) where a served copy is made | measured, both roads, server and client; a question of Reveal DM sent for a ruling |
+| (c) the censuses that pin the row's fields | STOP: the reader-with-no-writer ratchet would take a NEW row (EXECUTED with a scratch read of the field in the twin, then restored); the raise is the owner's |
+| (d) save and load | holds (the load normalizer, executed); the maker's own export named, not changed |
+A NAMED LIMIT (the chair's E-60 point 5 (c)): a power renamed before the field exists keeps no memory of its earlier name.
+Nothing has shipped, so no record is owed a cure.
+BUILT FOR UNIT 3: nothing (the start file: a pinned total that would rise is a STOP).
+
+## STALE-KEY: CURED BY THE CHAIR'S RULING (E-67 point 6 (b)); THE REACH MEASURED (E-67 point 6 (c)) (written 2026-12-12 00:38 UTC)
+| label | word |
+| --- | --- |
+| STALE-KEY | did not hold at 8d174b51b; CURED (9246a2ee0) |
+| REACH | does not hold; not cured, the chair's to rule (sent by message) |
+THE GUARANTEE (the ruling's words): A KEY IS AN ADDRESS. ON A TOWN WHOSE MAKER HID A POWER, AN ENTRY OF A MAKER'S OVERRIDES
+WHOSE KEY (EVERY KEY BUT THE RESERVED ONE) NAMES NO PERSON THE SERVED PAGE DRAWS AND NO PERSON OF THE RECORD LEAVES THE
+SERVED COPY WHOLE, ON EVERY ROAD, WHETHER THE SHARE IS MARKED OR NOT. No key is renamed or minted; the stored row is
+untouched; nothing of what a maker is shown of his own town changes.
+BUILT: 217 (10) `_gallery_unseen_veil_addresses`: its first guard now passes overrides that hold a person's key though no
+hides; one clause at its end (the keys that name no person, left out). Client twin: `unseenVeilAddresses`, the same.
+THE ARM: (r) in `tests/security/servedStaleAddresses.pglite.test.jsx` (now 5 of 5): a person's key entries, marked and
+unmarked, after a person is renamed or removed, beside the unchanged control (its keys kept); the page the same with and
+without the entry left out; the maker's row as written. RED FIRST at 8d174b51b (the arm file run in a worktree there:
+(o), (p), (r) red; (q) and the twin green). PLANT the server's key clause read as nothing: (r) red (the twin red as a
+neighbour). PLANT the client's key clause: the twin red. The twin's case set gained the key entries, marked and unmarked.
+Restored: 217 sha256 a6616f2b7934110ccb2f672828d61a2fc2dcc4c952308458e4917d70db123574, the twin
+3be63a8d5c3f0150dbc3f5291827d838b9efd9ba6bd96a1d1e18568f0d1534d6, the arm
+146e510046ffd51228e4612d5c81016eafa4b28fcfb5c165e5e7073ca02359a0, each equal before and after. (The four plants of
+unit 1 were run at 2685ac3f0, on the code before this clause.)
+GREEN BY NAME at 9246a2ee0 (one run, 310 of 310): the list of unit 1 above. `typecheck:domain:strict` (1113, the ceiling);
+eslint on the changed files. The sixth red (the reader-with-no-writer ratchet) as at the base: this clause reads no new key.
+NEXT: the hash run (8d174b51b against 9246a2ee0) and the md5 table; then the close.
