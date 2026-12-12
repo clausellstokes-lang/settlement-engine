@@ -42,7 +42,10 @@
   --_hairline: var(--lk-services-band-edge);
 }
 .lk-services-page .lk-services-at--criminal { background: var(--lk-services-band-row); }
-/* THE BAND'S ONE EXCEPTION (LOOK HOUSES 9; ruled at 09:17 UTC on 2026-12-12): the section fold's form is the kit's (unit
+/* THE BAND'S ONE EXCEPTION (LOOK HOUSES 9; ruled at 09:07 UTC on 2026-12-12): the section fold's form is the kit's (unit
    K5: its rule above and its room), but a fold's head inside the band draws no rule and takes no room of its own, so the
    band's top is its one edge. */
 .lk-services-page .lk-services-cat--criminal > .lk-secfold { border-top: 0; padding-top: 0; }
+/* UNIT T, THE TOP (LOOK HOUSES 9; ruled at 11:18 UTC on 2026-12-12): the first fold under the search field draws no rule of
+   its own, so the field's underline is the one line there; the fold keeps the kit's room above its head. */
+.lk-services-page .lk-services-search + .lk-services-cat > .lk-secfold { border-top: 0; }

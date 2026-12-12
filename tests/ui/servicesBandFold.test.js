@@ -43,6 +43,8 @@ const SETTERS = {
   'border-top-style': ['border', 'border-top', 'border-style', 'border-top-style'],
   'padding-top': ['padding', 'padding-top'],
   'margin-top': ['margin', 'margin-top'],
+  'border-bottom-width': ['border', 'border-bottom', 'border-width', 'border-bottom-width'],
+  'border-bottom-style': ['border', 'border-bottom', 'border-style', 'border-bottom-style'],
 };
 /** The value that wins for `prop` on element `el`, read off the laid sheets ('' where no rule sets it). */
 function won(el, prop) {
@@ -65,8 +67,8 @@ function won(el, prop) {
   if (!best) return '';
   if (best.name === prop) return best.v.trim();
   const parts = best.v.trim().split(/\s+/);
-  if (prop === 'border-top-width') return parts.find((p) => /^(\d|thin|medium|thick)/.test(p)) || (parts.includes('none') || parts[0] === '0' ? '0' : 'medium');
-  if (prop === 'border-top-style') return parts.find((p) => /^(none|hidden|solid|dashed|dotted|double|groove|ridge|inset|outset)$/.test(p)) || (parts[0] === '0' ? 'none' : 'none');
+  if (prop === 'border-top-width' || prop === 'border-bottom-width') return parts.find((p) => /^(\d|thin|medium|thick)/.test(p)) || (parts.includes('none') || parts[0] === '0' ? '0' : 'medium');
+  if (prop === 'border-top-style' || prop === 'border-bottom-style') return parts.find((p) => /^(none|hidden|solid|dashed|dotted|double|groove|ridge|inset|outset)$/.test(p)) || (parts[0] === '0' ? 'none' : 'none');
   return parts[0]; // padding / margin: the first value is the top
 }
 const nil = (v) => v === '' || /^0(px|rem|em)?$/.test(v);
@@ -98,5 +100,44 @@ describe('a section fold\'s head inside the band draws no rule and takes no room
   test('said without !important, in the bill\'s sheet', () => {
     expect(BILL).not.toMatch(/!important/);
     expect(KIT).not.toMatch(/lk-services-/);
+  });
+});
+
+/*
+ * UNIT T, THE TOP (LOOK HOUSES 9; ruled by the eighteenth chair at 11:18 UTC on 2026-12-12): on a Services page whose first
+ * category is not the band, the search field's underline and the first fold's rule stood 8 px apart, two lines one under the
+ * other. THE FIRST FOLD UNDER THE SEARCH FIELD DRAWS NO RULE OF ITS OWN: the field's underline is the one line there. The fold
+ * KEEPS its room above (the kit's), so its head does not move up against the field. Said in the bill's sheet alone.
+ */
+/** The page as the bill draws it at rest: the search field, then its categories, the first `first` ('plain' or the band). */
+function laidTop(first) {
+  document.head.innerHTML = '';
+  for (const css of [KIT, BILL]) { const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); }
+  const cat = (id, band) => `<div class="lk-services-cat${band ? ' lk-services-cat--criminal' : ''}" data-cat="${id}"><details class="lk-secfold" open><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text">${id}</h2></summary><div class="lk-secfold__body"></div></details></div>`;
+  document.body.innerHTML = `<article class="lk-page lk-services-page"><div><div class="lk-services-search"><input class="lk-search" aria-label="Search services"></div>${first === 'band' ? cat('criminal', true) : cat('first', false)}${cat('second', false)}</div></article>`;
+  return (id, sel) => document.querySelector(`[data-cat="${id}"] ${sel}`);
+}
+const drawsUnderline = (el) => !nil(won(el, 'border-bottom-width')) && !['', 'none', 'hidden'].includes(won(el, 'border-bottom-style'));
+
+describe('UNIT T: the first fold under the search field draws no rule of its own; the field\'s underline is the one line', () => {
+  test('ANCHOR: the field draws its underline, and a fold that is not the first keeps the kit\'s rule (so the reading reads)', () => {
+    const at = laidTop('plain');
+    expect(drawsUnderline(document.querySelector('.lk-search'))).toBe(true);
+    expect(drawsRule(at('second', '.lk-secfold'))).toBe(true);
+  });
+  test('the first fold under the field: no rule on the fold, its head or the head\'s words', () => {
+    const at = laidTop('plain');
+    for (const sel of ['.lk-secfold', '.lk-secfold__summary', '.lk-sechead__text']) expect(drawsRule(at('first', sel)), sel).toBe(false);
+  });
+  test('the first fold under the field keeps its room above (the kit\'s), so its head does not move up against the field', () => {
+    const at = laidTop('plain');
+    expect(won(at('first', '.lk-secfold'), 'padding-top')).toBe(won(at('second', '.lk-secfold'), 'padding-top'));
+    expect(nil(won(at('first', '.lk-secfold'), 'padding-top'))).toBe(false);
+  });
+  test('where the band is first, the band\'s exception stands: no rule and no room of its own, the band\'s edge the one', () => {
+    const at = laidTop('band');
+    expect(drawsRule(at('criminal', '.lk-secfold'))).toBe(false);
+    expect(nil(won(at('criminal', '.lk-secfold'), 'padding-top'))).toBe(true);
+    expect(drawsRule(document.querySelector('[data-cat="criminal"]'))).toBe(true);
   });
 });

@@ -112,6 +112,34 @@ drift guard), `organicHousesTowns`, `dossierMountRegistry.walker`, `organicVars`
 by name, green; eslint clean. THE BASE'S REDS, NO MORE (11:05 UTC): `houseDescReadCensus` and `proseNumerics`, their fault lines
 equal to the base's line for line. THE SIGNING TOOL on the unit's tree (11:05 to 11:08 UTC): RED 202, LIST 202, EQUAL.
 
+## UNIT T, THE TOP: THE FIRST FOLD UNDER THE SEARCH FIELD DRAWS NO RULE OF ITS OWN (the chair's message of 11:18 UTC; pushed alone)
+THE DEFECT (the chair's measure at `1fa519d564`): on every Services page whose first category is not the band (the thorp's and
+both players' pages) the search field's underline and the first fold's rule stood 8 px apart, two lines one under the other.
+THE CHANGE, `src/styles/organicServicesBill.css` alone, beside the band's exception, no !important, the kit untouched:
+`.lk-services-page .lk-services-search + .lk-services-cat > .lk-secfold { border-top: 0; }` (the fold keeps the kit's room
+above its head). With this minting the band's comment in the same sheet takes the ruling's true time, 09:07 UTC.
+ITS ARM, in `tests/ui/servicesBandFold.test.js` (one reader of the laid sheets for both rules): the field draws its underline
+and a fold that is not the first keeps the kit's rule (the anchor); the first fold under the field draws no rule on the fold,
+its head or the head's words; it keeps the same room above as the kit's fold; where the band is first the band's exception
+stands. RED without the rule (1 of 9: the rule), GREEN with it (9 of 9; the band's arms green throughout). PLANT: the rule
+taken out, red (1 of 9); the file restored, sha256 equal (6424d97859648e5de3ced8a88d2a29095b0bffa7a4c919160e7ecf16754f2fb5,
+before the band comment's time was corrected in the same sheet).
+THE MINTING (11:21 UTC), 6 of 6: Services' four pages move, and only in their inlined sheet (markup equal byte for byte); nothing
+outside Services moves a byte.
+PROOF IN A REAL BROWSER, old (`1fa519d564`'s minting) beside new, at 1440 and 390:
+| Page | Lines between the field's words and the first head's words, old to new | First head's words (1440; 390) |
+|---|---|---|
+| Services, thorp | 2 (the field's underline; the fold's rule) to 1 (the field's underline) | 162.58 to 161.58; 122.58 to 121.58 |
+| Services, players, city | 2 to 1, the same | the same: up 1.00 px |
+| Services, players, thorp | 2 to 1, the same | the same: up 1.00 px |
+| Services, maker's city (the band first) | the field's underline and the band's own edge, unchanged | 143.39; 103.39, unchanged |
+THE MOVE IS THE RULE'S OWN PIXEL: the room above the head is kept, and the head stands 1.00 px higher because the 1 px rule is
+gone. BY PIXELS: the maker's city page is identical at both widths; on the other three the one changed row is the old rule's
+(142 at 1440, 102 at 390), and every row below it equals the old row one pixel lower (0 rows differ).
+GATES BY NAME (11:22 to 11:23 UTC): `servicesBandFold`, `sectionFoldKit`, `organicSamples`, `organicHousesTowns`,
+`dossierMountRegistry.walker`, `organicVars`: 66 of 66; Services' guard's band sheet arm green; eslint clean. THE BASE'S REDS, NO
+MORE: their fault lines equal to the base's. THE SIGNING TOOL (11:23 to 11:25 UTC): RED 202, LIST 202, EQUAL.
+
 ## FOR THE OWNER (LOOK HOUSES 9; old beside new: today's live Power tab beside the new pages; nothing live changes until the tab's switch)
 Power has sample pages now, for both towns and both faces. Read from the live tab rendered on the same frozen city and from
 the new page:
@@ -132,6 +160,8 @@ the new page:
   Before, the head was a plain heading with no rule and no mark. Inside the black band of criminal services the head draws no
   rule of its own, so the band's top shows one edge, as before. On the Institutions pages and every other page nothing
   looks different.
+- (unit T) On Services pages whose first section is not the black band, the line under the search box is now the only line
+  above the first section's heading. Before, a second line stood 8 px below it.
 - (the second unit) A small hint that opens beside a verb now stays inside the window on a narrow screen. Before, near the
   right edge it ran past the window.
 
@@ -147,11 +177,13 @@ the new page:
    its body is part of the fold, RULED WITHIN, and no stop was owed. Found by the chair's own measure and sent to the look's own
    lane, not this lane's: in "The powers" a row whose lead line holds a status verb stands 17.9 px taller at 1440 (the verb's
    press target swells its line), a thing of the kit.
+5. DONE: UNIT T (the chair's message of 11:18 UTC; the second unit accepted at `1fa519d564`): the first fold under the search
+   field draws no rule of its own, pushed alone.
 
 ## CLOSE (LOOK HOUSES 9)
 `LOOK HOUSES 9 BUILT` (the branch's tip at the close, its sha in the seat's last message): P3 (`450fc4938a`, pushed alone,
 accepted) and the second unit (`1fa519d564`: the two picks, the band's exception with its arm, the minting), then two STATE
-commits (`652eca2cf`, the ruling's time; this one, the chair's rulings of 11:16 UTC).
+commits (`652eca2cf`, the ruling's time; `8aca2d73c`, the chair's rulings of 11:16 UTC); then unit T (this push, alone).
 
 # LOOK HOUSES 8 (the eighteenth chair; `git rev-parse HEAD` at seating: 5877c16fba98c153af89001cd5ff8b0c54319062, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 04:47 UTC on 2026-12-12; the record at f398789b3b)
 
