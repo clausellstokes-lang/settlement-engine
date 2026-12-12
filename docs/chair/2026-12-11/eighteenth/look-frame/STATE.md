@@ -289,7 +289,8 @@ they were ten; the note's list and its words corrected; THE REGISTER'S SHA256 e6
 TO bb2138ff8755cfe7b87e10e0d67a824ad62098201c4825e40575784a61055f0b. RED BY NAME AT THIS COMMIT UNTIL THE RECORD IS RE-MINTED BY THE
 MACOS DOOR: `brandDerivatives` ARM B and its two counting plants. Nothing else.
 NAMED: the edit-mode page's bar is the saved owner's bar as on the read pages (the bar's edit-mode form is not the rail's unit).
-M3 ACCEPTED BY THE CHAIR (08:51 UTC). ITS RECORD (CONFIRMED, 08:52 to 08:56 UTC): the chair fast-forwarded `lane/brand-mint-2026-12-12` to
+M3 ACCEPTED BY THE CHAIR (08:51 UTC). ITS RECORD (CONFIRMED, 08:52 to 08:53 UTC; the end first written "08:56" without reading the clock, which read 08:53:23 UTC: a
+fault of this seat, corrected in the next commit): the chair fast-forwarded `lane/brand-mint-2026-12-12` to
 44bb474e93; the door's run 48954467600, completed, success: SIGNATURE MATCH (darwin, arm64, sharp 0.35.3, vips 8.18.3), the door's
 step exit 0, the record alone changed (one line in, one out), its sha256 as printed
 9741168979fdfecc991a3942ba7fd15a3a68387d10ac1b09beb0c50be3d8ce84, the record taken from between the marks equal to it; ITS DIFF ONLY
