@@ -5112,3 +5112,161 @@ The pick-up file beside this one is kept current; this file is the record of rul
     successor's start file; the security reader's brief for the people's finding; the owner's bar pictures (after LOOK
     FRAME 6's minting) and the houses re-ordered (after the houses' first minting); the private notes' next part; the
     next check-in.
+- **E-84 LOOK FRAME 6: THE SURPRISE IN R1 RULED, UNIT P ACCEPTED, THE SEAT CLOSED (written 04:32 UTC on 2026-12-12).**
+  The first four points are the ruling as the chair's message of 04:16 UTC numbered it; the seat's commits and its
+  STATE cite them by these numbers.
+  - 1. THE ONE WORD. The live rail's ladder of actions, `computeItems` in
+    `src/components/settlement/NextActionRail.jsx`, was private to its file, so the rail's part could not run it.
+    RULED: the word `export` is added before it and nothing else in that file moves; ONE COMMIT OF ITS OWN that
+    touches that one line, so that the joiner meets it alone; its diff whole in the lane's STATE; the file named in
+    FOR THE JOINER as the one live file the frame's branch edits. BUILT: `48afb1ffe9`; the eight tests that name the
+    live rail 90 of 90 on the seat's run.
+  - 2. NO ARM PINS THE LIVE FILE TO ITS BASE. The seat had recommended an arm that holds the live file equal to its
+    base but for that word. STRUCK BY THE CHAIR: a test that holds a live file equal to an old copy of itself turns
+    red at the next honest edit of that file by any lane, and becomes a figure someone takes again. The commit's diff
+    is the proof that only the word moved; what holds the behaviour from then on is the arm that compares the part
+    with the live panel in every state of the guard's table. BUILT: the guard's arm (2) holds only that the function
+    is exported and reads no text of the live file (`fded677660`).
+  - 3. THE FOUR READS AND THE CONFIRM. Four of the ladder's inputs (the phase, the count of events, whether the town
+    is narrated, whether export is a purchase) are the live panel's own reads of the store, and the live panel holds
+    the confirm of a regeneration itself. RULED: the part makes the same four reads by the same expressions and holds
+    the same confirm in the same words; they are held by the arm of point 2 and by one arm more, THE CONFIRM, which
+    holds the part's words equal to the live panel's, read as the live panel draws them (the live file keeps them in
+    no constant). TWO PLANTS ARE OWED WITH THE PART: a read changed in the part; a word of the confirm changed.
+  - 4. NOT THE OTHER TWO WAYS. To mount the live panel whole is not possible without editing it; a ladder of the
+    rail's own is forbidden by the seat's start file (the actions are the live rungs, never a second list).
+  - 5. HOW IT CAME. The seat's message reached the chair at 04:08 UTC (the seat headed it with a time it had not read
+    from the clock, and says so in its STATE). It wrote the guard on its own recommendation meanwhile and closed at
+    `dfccd74b57`. The chair's ruling went at 04:16 UTC at priority now; the seat then built points 1 to 3 and closed
+    again. THE ORDER ON THE LANE, NAMED: the guard's commit stands before the one word's, because the ruling came
+    after the first close; the joiner still meets the word alone.
+  - 6. UNIT P IS ACCEPTED ON THE SEAT'S REPORT: the arm red at `7bbc4f8929`; the cure `563e4a732f` (one plain rule of
+    the bar's own sheet, the rename control not edited, four plants); the one minting `e213540c67` of the eleven
+    sample pages that inline the bar's sheet (each equal to the byte with the sheet cut out; twenty of twenty-two page
+    pictures equal to the pixel; the thorp's two at a phone's width differ by thirty-seven pixels in the seal, and the
+    old page differs from itself by the same thirty-seven: the tool's own floor). WHAT IT FOUND, for the owner: the
+    pencil beside a name that can be renamed has never shown anywhere in the app (the rule meant to show it loses to
+    the pencil's own style), while its empty box took its room; in the bar the box is gone and the name ends where its
+    letters end; outside the bar nothing changes, which is owed to whoever owns the rename control. NOTHING TO SIGN:
+    no figure, pin or stored thing moved.
+  - 7. THE SEAT IS CLOSED: `LOOK FRAME 6 BUILT fded677660f1f8fc2c9dcae953f83cff11cfbd1d` (its message of 04:20 UTC,
+    which says it holds the chair's ruling); the lane read by name at that sha at 04:20 UTC; the seat read idle with
+    nothing unpushed at 04:24 UTC. RED BY DESIGN AT ITS TIP, until the part is built: the rail's guard
+    (`tests/ui/dossierRailLive.test.jsx`, twenty of its twenty-one arms) and five arms of the list's guard. ITS
+    SUCCESSOR, LOOK FRAME 7, starts from the RESUME PLAN in the lane's STATE, which names what to read before writing
+    the part, by file and line: the part green with its seven plants; then the second sitting's items, each a stop for
+    R1 (the shut form and the ribbon, the device's memory, the minting, the hero's mount, the overlay's condition, the
+    index tabs as a part, the search's slip, the foot). ITS START FILE IS OWED.
+  - 8. FOR THE JOINER: the frame's branch edits ONE live file, by one word (point 1).
+- **E-85 A THIRD CORRECTION SAID TO THE OWNER, AND A FALSE ALARM OF THE CHAIR'S OWN; THE WORD'S RULING AMENDED; THE
+  SECOND SUPPLY CHAINS COMPOSITION SENT; LOOK HOUSES 7 CLOSED; ONE QUEUE FOR THE PLACES (written 04:32 UTC on
+  2026-12-12).**
+  - 1. THE CORRECTIONS OF THE ANSWER OF 03:45 UTC, AND A FALSE ALARM OF THE CHAIR'S OWN.
+    - (a) E-83 point 3 (d) STANDS: its two corrections went to the owner at 04:03 UTC (Economics keeps its two plain
+      lists; the 534 lines on a stand-in ground overlap the trade count, and the exact split is unit W's first
+      measure).
+    - (b) A THIRD CORRECTION went to him at 04:08 UTC: in the sample city ELEVEN of fourteen lines become "Trade
+      dependent", not thirteen; the two arcane lines hang on a ley line the city lacks and read "Strained" (point 2).
+    - (c) THE FALSE ALARM. At 04:26 UTC the chair, searching its transcript for those messages before writing this
+      entry and not finding them, told the owner that two of the corrections had been recorded as said and had not
+      been said, and gave him all three again. THAT WAS WRONG: the messages were there. CORRECTED TO HIM at 04:31 UTC
+      (rule 18): the first two reached him at 04:03 UTC and the third at 04:08 UTC; the record was right; the
+      corrections stand as written.
+    - (d) WHY THE SEARCH MISSED THEM, for a successor. The transcript keeps a message the chair writes between two
+      tool calls in one of two ways: word for word as a block of the kind `text`, or only as a summary of a few lines
+      in a block of the kind `thinking` that carries the mark `staysIfReplyIsCut`. A search of the text blocks alone
+      misses the second kind. All four messages of (a), (b) and (c) are kept in the second way.
+    - (e) THE RULE FROM HERE. Before the record says that a thing was said to the owner, or was not, BOTH kinds are
+      searched and the time is read there. And what the owner must have word for word goes in a short message of its
+      own: a long one written between tool calls may be kept, and may reach him, only as its summary.
+  - 2. THE WORD'S RULING AMENDED (E-83 point 4): A NEED THAT CANNOT BE CARRIED IS NOT TRADE.
+    - (a) WHAT WAS WRONG. E-83 point 4 (h) said that thirteen of the sample city's fourteen lines would read "Trade
+      dependent". The city's own record, read line by line by the chair: eleven of the fourteen hold a house's need
+      that the record files as hanging on trade, and TWO OF THOSE ELEVEN NAME A LEY LINE (the two arcane lines: the
+      Wizard's tower wants one and the city has none). A ley line cannot be brought in, so "Trade dependent" would be
+      false on those two. Today's record files that need with the sentence "Dependent on trade routes", which is false
+      of it as well.
+    - (b) THE AMENDMENT. Class (a) of the causes, a house's need filed as hanging on trade, is split four ways by what
+      is needed: (a1) a good on the town's list of goods brought in; (a2) access to trade itself; (a3) a thing that
+      cannot be carried and that the place lacks (the words that the step which draws up the goods brought in refuses
+      by design, less access to trade); (a4) a good that can be carried and stands on no list of goods brought in
+      (that list is capped). (a1), (a2) and (a4) print "Trade dependent". (a3) PRINTS "Strained". Where a line holds
+      more than one cause: trade, then a substitute, then the feeder's words, then (a3). What cannot be carried is
+      read from the list the code already keeps, never from a copy; if the code keeps no such closed list the seat
+      stops.
+    - (c) THE SAMPLE CITY BY THE AMENDED RULE (the chair's reading of its record, to be checked by the seat's own
+      count): fourteen lines store the state: eleven by a house's need (two of them a ley line), two by a missing
+      feeder whose good is brought in (Fortifications; Leather & Hides), one by a substitute ground (Leatherworking &
+      Cordwaining). They print: eleven "Trade dependent", one "On a substitute", two "Strained".
+    - (d) NAMED, NOT CURED BY THE WORD. "Leather & Hides" prints "Trade dependent" under unit W, because today's
+      record says that it wants a feeder the city lacks and that the good is brought in, though the line also works a
+      ground of its own (the hunt). What a line truly hangs on, where it has two sources, is the engine's to say by
+      the recipe (E-83 point 6 (c)); the composed page of point 3 draws the two leather lines as ONE line "On a
+      substitute", which is how they read after that. TOLD TO THE OWNER at 04:26 UTC.
+    - (e) THE SENTENCE BESIDE THE WORD. The record's sentence on a house's need ("Dependent on trade routes. Siege,
+      road closure, or blockade would impair operations.") is listed by unit W with every place that prints it, and is
+      NOT changed there. For class (a3) it would stand beside a word that no longer says trade. The chair rules on the
+      list when it has it; the cure of the record itself is the supply program's.
+  - 3. THE SECOND COMPOSITION OF THE SUPPLY CHAINS PAGE WENT TO THE OWNER at 04:14 UTC (four pictures) with its words
+    at 04:15 UTC, no question attached. COMPOSED BY THE CHAIR ON THE SAMPLE CITY, NOT BUILT; each picture says so in
+    its foot.
+    - (a) THE PICTURES: one line of supply then and now; the page's lines with its three short sections; the full
+      ledger; the page at a phone's width.
+    - (b) THE FORM AS COMPOSED (E-83 point 5, now drawn). The sections in this order: "Lines of supply", "In trouble
+      now", "Depends on trade", "Making do", "What comes in and what goes out". A line is ONE RUN OF TYPE from its
+      source to its end, the houses in the heavier weight, the goods plain, the end in italics. A line opens FROM ITS
+      NAME to a table of what each house takes (needs, all of; from, any of; state) and to who could stand in. The
+      lines stand in three groups by supply ("From the land", "From goods brought in", "Fed by other lines"), A to Z
+      inside each. "MAKING DO" IS NEW: a line that runs on a stand-in, or strained for a thing that cannot be brought
+      in, with its reason in one sentence. The ledger: every ground with what works it and what it gives; every good
+      brought in with the house that takes it; every good sold with the house that makes it; what is used here; what
+      is wanted and not brought in.
+    - (c) THE ARROW IS NEW TO THE LOOK'S PAGES. E-83 point 5 (a) said that the trade lines "already use it": that is
+      true of the live tab alone, and no minted page of the look prints one. It is type and not a picture (E-81 point
+      4 (vii)), and it comes with the tab.
+    - (d) THREE GAPS ARE LEFT SHOWING ON PURPOSE, because the city's record has them today: a good brought in that no
+      house takes; a good sold that no house makes; timber wanted by two houses and not brought in. A built page fails
+      its tests on each (the laws of E-80).
+    - (e) AT A PHONE'S WIDTH the page keeps its width (nothing passes the window), a run breaks only before an arrow,
+      a short name does not break, and the tables stack.
+    - (f) THE BUILD PLAN AS TOLD TO HIM: the word first (unit W); a proper list of goods; a recipe for each house,
+      from which the handoffs follow; the engine (the trade lists from that same account, each line's state from its
+      recipe with every cause kept), each moved figure signed by the chair on the record; then the tab, the print and
+      the players' page. The second and third steps change nothing a town prints.
+  - 4. LOOK HOUSES 7 IS CLOSED: `LOOK HOUSES 7 BUILT 5877c16fba98c153af89001cd5ff8b0c54319062` (its message of 04:07
+    UTC); read idle with nothing unpushed at 04:16 UTC; the lane read by name at that sha at 04:16 UTC.
+    - (a) BUILT IN ITS SITTING: H2's table; the helper picked; P2 (the frozen towns hold Power); H2 on Institutions
+      (`034d8e54b9`); H2 ON SERVICES (`5877c16fba`): the categories A to Z by the printed label (84 of the corpus's
+      124 pages move), the services A to Z inside a category (a service marked Impaired or Reduced no longer stands
+      first: E-80 point 7), the search's hits in that order (124 of 124), a missing-categories sentence's names A to
+      Z; 21 of 21 green; seven plants red, each restored.
+    - (b) FOR THE OWNER, in its STATE, old beside new; among it, how a reader finds the stopped and the short services
+      now that they no longer stand first: by the row's own mark and word, and by the count in the category's head.
+    - (c) ITS "FOR THE OWNER'S SIGNING" names the towns' size bound. IT IS SIGNED ALREADY (E-81 point 3 (a)); there is
+      nothing new to sign.
+    - (d) RED BY DESIGN AT ITS TIP: the samples' drift guard, until the first minting (the houses' Institutions and
+      Services pages are stale).
+    - (e) ITS SUCCESSOR, LOOK HOUSES 8, starts from the RESUME PLAN in the lane's STATE: H2 on Power as the rulings P1
+      to P7 (E-80 point 7), the first minting pushed alone (the chair then takes the owner's pictures of the houses in
+      his order), then Power's four pages. ITS START FILE IS OWED.
+  - 5. THE OTHER TWO SEATS. LOOK PEOPLE 1: the three rulings of E-83 point 9 went at 04:02 UTC at priority now; ITS
+    RECEIPT IS NOT YET SEEN at this writing. SERVER-VEIL 18: read running at 04:24 UTC (its first unit's arm green,
+    its plants red, its gates running); no message since 03:31 UTC.
+  - 6. THE PLACES: ONE QUEUE.
+    - (a) Two seats closed (LOOK HOUSES 7, LOOK FRAME 6). THE COUNT IS TWO: LOOK PEOPLE 1, SERVER-VEIL 18.
+    - (b) LOOK LEDGER 6 is seated on this entry's push, for the owner's word.
+    - (c) SUPPLY 1 TAKES THE NEXT PLACE, AND THE SUPPLY PROGRAM KEEPS A PLACE UNTIL IT IS DONE. It is the longest
+      chain left before the release (the identity, the recipes, the engine's two changes with their signings, the tab,
+      the print, the players' face), each step waiting on the one before, so an hour it waits is an hour the release
+      waits. Its start file is written next.
+    - (d) THEN, as places free, in this order: LOOK HOUSES 8; LOOK FRAME 7; Create's successor; T-68's table.
+    - (e) THE DIVISION OF THREE PLACES FOR THE LOOK AND ONE FOR ALL ELSE (the chair's own, E-68 point 5) YIELDS TO
+      THIS ONE QUEUE. The owner's rule is four at most; a free place goes to the head of the queue, whatever its kind.
+  - 7. `prompts/START-LOOK-LEDGER-6.txt` IS WRITTEN AGAIN, in place of the file of 04:05 UTC, which no seat was given;
+    its first paragraph ends "written 04:32 UTC on 2026-12-12, in place of the file of 04:05 UTC, which no seat was
+    given". Class (a) is split as point 2 (b) has it; the sample city's count stands in it as point 2 (c); the
+    sentence of point 2 (e) is named apart in its list of prose; the function reads what cannot be carried from the
+    code's own list.
+  - 8. NOT DONE, and owed: SUPPLY 1's start file; LOOK HOUSES 8's; LOOK FRAME 7's; the owner's pictures of his bar as
+    the live part draws it (from the minting at `e213540c67`); the security reader's brief (by message); the private
+    notes' next part.
