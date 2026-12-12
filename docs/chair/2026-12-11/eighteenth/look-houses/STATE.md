@@ -54,6 +54,28 @@ Institutions' roll and fabric through the helper (no reader-visible move on the 
 the services A to Z inside, the search's hits in that order, the first-row lines on the ruled order; Power's kinds A to Z
 and the ties A to Z inside.
 
+## UNIT P2, THE HOUSES' FROZEN TOWNS HOLD POWER: STOPPED (sent to the chair at 02:47 UTC; nothing of it pushed)
+THE CHANGE MADE AND KEPT OUT OF THE TREE (the seat's scratch; a successor rebuilds it from these lines):
+`tests/design/organicHousesTowns.test.jsx`: the live Power tab and the register join the tool's minted tabs, mounted as the
+host mounts the live tab (the record's power structure, no narrative note, no world: a sample town belongs to none); each
+must print a page; the head comment and the record's note name Power.
+RED FIRST (02:40 UTC, the towns as they stood): the every-run proof red on exactly the eight Power renders (both towns, both
+states: "city / owner: the live Power tab", ...); Institutions and Services unmoved.
+THE TOWNS TAKEN AGAIN (`LOOK_HOUSES_TOWNS=1 npx vitest run tests/design/organicHousesTowns.test.jsx`, 02:41 to 02:43 UTC):
+each tab and twin prints from each frozen state what it prints from a fresh birth (green). Fields added, none dropped or
+changed but one: the city's owner state gains `name`, `tier`, `relationships` (40,017 B) and `stress`; its players' state
+gains `publicProse` (17,676 B); the thorp's owner state gains `name`, `economicState`, `stressors` and `id` and drops
+`generatorVersion`; its players' state gains `publicProse`.
+WHAT STOPS IT, each the chair's:
+| | Old | New | The test that holds it |
+|---|---|---|---|
+| city.houses.json | 341,647 B | 401,400 B, over the tool's bound of 400,000 B | `organicHousesTowns`, "the city record ... stays under its size bound" |
+| thorp.houses.json | 11,197 B | 30,927 B (under) | the same |
+| the samples' index: four owner's notes' titles | "undefined (city)", "undefined (thorp)" | the town's name | `organicSamples`, the drift guard (the index); the eight pages' own files do not move |
+The bound is a size (COMMON point 8): not signed here. The index moves because the note's title prints the record's
+`name`, which the owner's state never kept until Power read it. The tree was put back to 1751cb2bb5; both town files
+sha256-equal to it (2aa18456..., bd6aaada...).
+
 # LOOK HOUSES 6 (the eighteenth chair; `git rev-parse HEAD` at seating: dac8870aeeb5f4e0396cf1aec6152bef2bc82f8f, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at seating, before 00:28 UTC on 2026-12-12 (the first run read that time); the record at 97a23de702)
 
 ONE UNIT, POWER (the start file, written 00:17 UTC on 2026-12-12): the guard alone and red, born on the module; then the
