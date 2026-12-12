@@ -3237,3 +3237,11 @@ FOR THE JOINER: `src/components/generate/groupHead.js` is new (`GROUP_HEAD`, mov
 no shared file (`Disclosure.jsx`, `Button.jsx`) touched.
 RESUME PLAN, CURRENT: rows 1 and 2 built; row 2's picture next, pushed alone (`tools/shootInstitutions.mjs`, new); then
 row 3, section (f).
+
+### ROW 2'S PICTURE: PUSHED ALONE (this commit)
+`pictures-u-institutions/`: Designer mode at 1440 by 900 and 2x, Institutions opened, two categories opened, a house
+forced, one excluded and a required one overridden: old (b39161d850) beside new (2153bc3697), each a production build by
+`tools/shootInstitutions.mjs`, a stand-in member; both print the same words in the same order. Looked at before the
+push (the first take of the new pane showed the focus ring cutting the word's last letter; cured in row 2's commit
+before it was pushed, the ring drawn outside the row).
+RESUME PLAN, CURRENT: rows 1 and 2 and row 2's picture built; row 3, section (f), next.
