@@ -8076,3 +8076,91 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 8. THE COUNT IS FOUR, as E-109 point 8. THE QUEUE unchanged: ENGINE STEP MEASURE 1; LOOK LEDGER 8; the houses'
     next seat (its start file is written once LOOK LEDGER 8 has built K7, which it picks); SERVER-VEIL CHECK 3 after
     SERVER-VEIL 19; T-68's table.
+
+- **E-111 ARMS ARE MADE TO ORDER; THE VEIL'S FINDS ALL REPRODUCE AND TWO FORMS HAVE THE CHAIR'S LINE; CREATE'S CURE
+  (e) ACCEPTED; THE PEOPLE'S TWIN PUSHED AND ITS CENSUS ROW SIGNED (written 12:42 UTC on 2026-12-12).**
+  - 1. PUSH 107 LANDED at 12:32:42 UTC: the record's remote equal to its head at
+    `05590128cef69c5cd05d877c775f9ab5d443f70a` (E-110). The hook exited 0.
+  - 2. SUPPLY 4, LIST K'S ROWS PUSHED at `cd71eacbaceb6e90362849869826860e3b9585ce` (queued 12:40:12 UTC), one tables
+    commit as E-107 point 2 rules: the bows in the nine military needs; the seventeen consumers' wants; the blacksmith
+    and the blacksmiths (3 to 10) make arms; three recipes split, each equal to its form before K (the part-time
+    smith, the divine healer, and the academy of magic apart from the tower, the mages' district and the mages' guild,
+    which keep paper a use). ITS PROOF, the seat's own (DATA): red at the base 5 of 315; the five supply test files
+    718 of 718; plants K1 to K12 and LF1 to LF4 each red, sha256 equal after; walkers green, doors exit 0; ratchet
+    167, domain strict 1113, eslint 0. The chair's read of the diff is owed and comes next.
+    - (a) THE RUN, old `cdec820982` beside new, over the 720: law 1 5,056 to 5,163; law 2 10,904 to 10,953; law 3
+      3,197 to 3,171; law 4 1,041 to 1,011; law 7 1,138 to 1,148; law 8 216 to 239; law 10 15,758 to 15,914; houses
+      short 497 to 496. Arms brought in, thorp to metropolis: 0, 29, 24, 86, 9, 0 to 0, 36, 23, 29, 5, 0. ARMS SOLD:
+      0, 0, 0, 0, 40, 11 to 0, 0, 31, 42, 45, 11. Brought in for K's wants: rope in 30 villages, 33 towns, 13 cities,
+      1 metropolis; canvas in 10 towns, 15 cities, 17 metropolises; sulfur in 62 cities and 36 metropolises; paper in
+      78 metropolises. The owner's city: the military need met at home; the docks and the ferry bring rope in; the
+      alchemist quarter brings sulfur in.
+    - (b) RULED, THE CHAIR'S WATCH OF E-107 POINT 2 (g): A GOOD MADE TO ORDER. Arms sold from 31 villages and 42 towns
+      is not right: a village smith forges arms for whoever here takes them and not for the road. The engine's own
+      rule says the same: its smith covers local demand, and its export line fires only where supply substantially
+      exceeds demand (`src/generators/economy/finishedGoodsDemand.js`), a count the account does not hold. BY CLASS: a
+      recipe may name goods it makes TO ORDER, in a closed field of its own. Such a good is a home source for every
+      taker here, a need or a want, a house's or the townsfolk's. IT HAS NO END OF ITS OWN: where no one here takes
+      it, it is not made: not sold, not kept, on no list, no breach of law 2, and not among what the house is said to
+      make in that town. THE BLACKSMITH AND THE BLACKSMITHS (3 TO 10) MAKE ARMS TO ORDER; their tools, nails and metal
+      goods stay their trade. Arms are sold only from a house whose trade is arms. The engine's export line for a
+      substantial surplus is NOT CARRIED, as the water route is not: named for the engine step. UNIT K2, one commit of
+      its own after D: red first; an arm for a village with a smith and no taker and one for a town with a smith and a
+      garrison; a plant for each; the run again, arms sold by tier back to 0, 0, 0, 0, 40, 11 or each difference
+      named.
+    - (c) THE NINE HOUSES UNIT S LEFT SHORT (E-109 point 2 (b)), MEASURED BY THE SEAT: ONE CLASS, A SPENT STAND-IN
+      (common grazing land 8, shepherds' collective 1): the reader's rule took a named stand-in in any state, unit S
+      takes a usable one. RULED: a house none of whose own grounds is named, beside a named stand-in that is spent,
+      reads AS A HOUSE WHOSE OWN NAMED GROUND IS SPENT: the same state and the same cause, the spent ground being the
+      stand-in; no sixth word. UNIT S2, small, after K2.
+    - (d) ITS ORDER NOW: D; K2; S2; H; X (its one message first); the lists G and W. Sent to it at 12:41 UTC; it reads
+      this entry at its next fetch.
+  - 3. SERVER-VEIL 19: EVERY FIND REPRODUCES (queued 12:32:51 UTC), each on a made record of its own beside its
+    control. It proposed a form for every row. Four rows and the guard's row need no line (E-109 point 6 (b)). TWO
+    ROWS NEEDED THE CHAIR'S LINE AND HAVE IT (12:36 UTC, by message alone): R13 and R4 (STALE's limit), each because a
+    body the reader's message does not name would change and a new helper is added. BOTH FORMS ARE APPROVED ON
+    CONDITIONS, by label: every sentence that is guaranteed there holds together, each with an assertion of its own;
+    the cure fails closed; a twin of a computation has an arm of its own; a new helper is granted to no client role,
+    stores nothing, reads no table and does not run with its definer's rights; signatures, grants and rights are
+    unchanged; the whole-share switch serves what it served; the cost arm's pin is not moved. One line is owed by the
+    seat, by execution at its base. The corpus ratchet is not wanted: the release line's own, named and not run. THE
+    HARNESS COUNTED IT at 264,168 at 12:28 UTC where it estimated 135,000: its line is 600,000 by the harness's count,
+    and it builds what goes whole under it; the proofs follow the last commit that changes a function, in its seat or
+    the next.
+  - 4. SITE-PAGE CREATE T: CURE (e) ACCEPTED at `7e3b3f88ba9d0f040f2dde848ddc139d5fa77175` (queued 12:32:40 UTC) on
+    the chair's read of its diff whole. In `src/components/generate/LayeredConfigurationPanel.jsx`: one read of the
+    window once the panels have drawn the settled text; where a fold shows a match and no matching row stands in the
+    window, the head of the first fold that shows a match is brought just under the held field; never while a match is
+    in view, never twice for one text, never in the key's own frame; where the person stood is not given back at the
+    clear, as ruled. Its arm records every call that scrolls, with its text and frame, from three depths of a long
+    open list and from the section's top, where nothing may move. ITS PROOF, the seat's own (DATA): red at the base,
+    green 1 of 1; plants E1 to E5 each red, the file's sha256 equal after; the two walks green with no request moved;
+    gates 56 of 58, the two known reds. Next: the picture pair pushed alone, which the chair looks at and sends to the
+    owner; then (h); then the echo's table. Its line as E-109 point 7.
+  - 5. LOOK PEOPLE 2: THE TWIN IS PUSHED at `d88088909f9235115cc59fcaf4e773bd8d8f91af` (queued 12:39:00 UTC): People's
+    twin (`PeopleRoll.jsx`, `peopleView.js`, its sheet), green on its guard. ITS PROOF, the seat's own (DATA): the
+    guard whole 14 of 14; the 25 walker files red in the base's 18 and no more; 69 of 69 over the census walker with
+    its rows, the module's proof, the order and the voices' seven; eslint clean; the plants each alone, each file
+    restored.
+    - (a) THE NINTH SIGNING BY THE CHAIR (E-49 point 1 (c)): `tests/lint/goalPrintSites.walker.test.js`, the pinned
+      count of the files that read a person's goal in the print code, 15 TO 16, with one more file in each of the
+      walker's two lists: the proving People view, which mirrors the live card's goal text unchanged, through the
+      door. Ruled in E-70 point 7 (h) and E-108 point 4; read by the chair in the commit's diff. The three comments
+      that say the row waits for the owner's signing are changed by the successor to name this entry.
+    - (b) THE GUARD'S FIVE CORRECTIONS, read by the chair in the diff of `tests/ui/peopleRollProves.test.jsx`:
+      ACCEPTED. The live tail is read as a line of standings, so a role sentence that holds an "of" is no tail; the
+      live pin is read inside the card's own toggle; each card's hint is held to its own live title by the card's
+      address, since the cards stand in the ruled order; one hand-built person who holds several ties carries the
+      ruled order of a card's own ties, with a line against an empty proof. The tally on a players' page is held to
+      the live expression: ACCEPTED IN FORM, since the twin prints what the live page prints; one fact on it is asked
+      by message alone and joins the security reader's brief.
+    - (c) TWO PLANTS NOT RED, NAMED, NOTHING HARDENED: the audience read from one prop alone (every players' state of
+      the module hands both); a box round every entry (the live record boxes every card itself, so the ceiling is not
+      passed).
+    - (d) IT CLOSES AT ITS LINE: unit 4 (the kit's K5 and K6 picked, the people's frozen towns, the pages for both
+      faces) is not begun and goes to LOOK PEOPLE 3, whose start file is owed. The owner's pictures of People follow
+      those pages.
+  - 6. THE COUNT IS FOUR until LOOK PEOPLE 2 is read idle; ENGINE STEP MEASURE 1 then takes its place, seated at the
+    builders' effort. Then LOOK PEOPLE 3 in the next place, before LOOK LEDGER 8: the owner waits on People's pages.
+  - 7. THE OWNER: two notes at the ends of two turns (the first sent after E-110's push, the second a few minutes
+    later), no question in either. No word of his since 05:36 UTC.
