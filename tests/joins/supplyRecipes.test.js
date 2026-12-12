@@ -409,10 +409,7 @@ describe('supplyRecipes: LIST G, A GROUND GIVES RAW GOODS AND CONDITIONS ONLY (E
 });
 
 /** LIST W (the chair's rulings of 16:48 UTC on 2026-12-12): a good held for the chair's count, outside the law until ruled. */
-const W_HELD = {
-  animal_feed: 'held for a count of two forms (the chair, 16:48 UTC)',
-  precious_metals: 'made nowhere since list G (the precious ground gives ore; the smelter does not refine it, not ordered): named for the chair, no row ruled',
-};
+const W_HELD = { animal_feed: 'held for a count of two forms (the chair, 16:48 UTC)' };
 
 describe('supplyRecipes: LIST W, THE WORLD CLOSES (E-104 point 4 (f), amended by the far road, E-107 point 2 (f); the chair, 16:48 UTC)', () => {
   const carriedGood = (g) => carried(g) && !isClass(g);
@@ -426,7 +423,7 @@ describe('supplyRecipes: LIST W, THE WORLD CLOSES (E-104 point 4 (f), amended by
   });
   test('A GOOD OF THE FAR ROAD is never made here: no ground gives one and no house makes one, to order or as its trade', () => {
     const far = Object.keys(SUPPLY_GOODS).filter((g) => SUPPLY_GOODS[g].farRoad === true);
-    expect(far.length).toBe(6);
+    expect(far.length).toBe(7); // refined precious metals the seventh (the chair, 17:10 UTC)
     for (const g of far) expect(makers(g), g).toEqual([]);
   });
   test('the rows as ruled: the stable master\'s draft horses; canvas, linen and glass to order; the later members, the townsfolk\'s dead uses, palm products and pig iron struck; the grove\'s goods used', () => {

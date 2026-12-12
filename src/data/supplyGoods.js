@@ -19,8 +19,8 @@
  * 'road' where it is also had over an open road, else 'here'. A GOOD RULED IN by the chair, named by no table of today,
  * is held by the test's closed list of such goods (tallow).
  *
- * A GOOD OF THE FAR ROAD (list W, the chair's ruling of 16:48 UTC on 2026-12-12): `farRoad: true` on a closed set of six
- * (pack animals, dyes, paper, enslaved people, fine cloth, incense): always brought in where taken and the road is open,
+ * A GOOD OF THE FAR ROAD (list W, the chair's ruling of 16:48 UTC on 2026-12-12): `farRoad: true` on a closed set of seven
+ * (pack animals, dyes, paper, enslaved people, fine cloth, incense; refined precious metals, the chair at 17:10 UTC): always brought in where taken and the road is open,
  * never made here (no ground gives one and no house makes one); the law of the world reads it as closed.
  *
  * READ BY NOTHING under src but src/data/supplyRecipes.js and the account under src/domain/supply/ (the chair's unit T),
@@ -139,7 +139,7 @@ export const SUPPLY_GOODS = Object.freeze({
   paper: good('Paper', 'worked', [], { farRoad: true }),
   paper_materials: good('Paper materials', 'worked', ['Paper materials']),
   pig_iron: good('Pig iron', 'worked', ['Pig iron']),
-  precious_metals: good('Precious metals', 'worked', ['Precious metals', 'Precious metals and bullion', 'gold', 'silver', 'gold/silver bars', 'Precious metals (local gold and silver veins exhausted)']),
+  precious_metals: good('Precious metals', 'worked', ['Precious metals', 'Precious metals and bullion', 'gold', 'silver', 'gold/silver bars', 'Precious metals (local gold and silver veins exhausted)'], { farRoad: true }), // the far road's seventh (the chair, 17:10 UTC): "while metal comes in"
   reagents: good('Reagents', 'worked', ['Alchemical reagents', 'Arcane reagents']),
   rope: good('Rope', 'worked', ['Rope and cordage', 'Rope, oakum, and rigging supplies']),
   sawn_timber: good('Sawn timber', 'worked', ['Sawn timber', 'cut lumber', 'lumber', 'Milled lumber', 'Milled timber', 'planks', 'Planks and beams', 'Pine planks', 'Hardwood beams']),

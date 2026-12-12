@@ -132,9 +132,9 @@ the townsfolk's uses that never fire, struck; four made and taken nowhere (palm 
 ritual components and sacred wood used by the druids, and sacred wood by the woodcarver). Finished goods made and taken
 nowhere are closed by H1 (no row); goods neither taken nor made (38 names of today's tables) are outside the law (no row).
 
-## THE CHAIR'S RULINGS ON LISTS G AND W (its message queued 16:47:50 UTC): 35 rows ruled, 3 amended, 1 held
+## THE CHAIR'S RULINGS ON LISTS G AND W (16:48 UTC): 38 rows ruled and 1 held, 8 of the 38 amended (its correction of 16:48 UTC)
 
-AMENDED: dairy NOT struck but re-kinded RAW (the dairy farmer stands only in hamlets and villages); healing waters and
+AMENDED (eight: the three dairy rows, healing waters, hunting trophies, canvas, linen, glass): dairy NOT struck but re-kinded RAW (the dairy farmer stands only in hamlets and villages); healing waters and
 hunting trophies NOT re-kinded (found goods, finished, read by name as lawful); canvas, linen and glass made TO ORDER.
 HELD: animal feed, a count first (two forms), nothing built. The gems and precious ground: the lean ruled (the mines). The
 far road ruled as proposed: `farRoad: true` on six goods. The smelter does not refine precious ore (not ordered).
@@ -196,6 +196,16 @@ Houses by state unmoved; medians sold 4, 4, 5, 5, 8, 6 to 4, 4, 5, 5, 7, 5.
 
 PUSHED `de1700ced1821a6b64666ce8f5b19381734dd0db` (17:03 UTC; hook exit 0: ratchet 167, strict 1113, lint 0 errors).
 
+## AFTER THE CLOSE: G AND W ACCEPTED; REFINED PRECIOUS METALS, THE FAR ROAD'S SEVENTH (the chair, 17:10 UTC) (BUILT, the commit after this line)
+
+LISTS G AND W ACCEPTED by the chair on its reads of both diffs (the stable master's own need of draft horses goes by the
+standing law, accepted). THE FOOD BAR STANDS AS BUILT (16:54 UTC). RULED AND BUILT: refined precious metals `farRoad: true`,
+the seventh (the mint's sentence; the smelter cannot refine precious ore without making precious metal from iron ore too);
+the arm of W holds it apart no longer (`W_HELD` keeps animal feed alone). The mark moves no list: the account brought the
+metal in already wherever it is taken and the road is open. Red 3 of 743 (the mark's two arms, W's arm); 743 of 743;
+`gw-plants.py` W12 red with G1 to G9 and W1 to W11, sha256 EQUAL (goods `dd919b61...`). THE RUN'S LINE (`data/GW-count-after.md`
+by `gw-count.mjs`): TOWNS THAT BRING REFINED PRECIOUS METALS IN, 257 (227 before list G); gems brought in 221.
+
 ## ANIMAL FEED, THE HELD ROW, COUNTED (`tools/af-count.mjs`, `data/AF-count.md`; the tables changed in memory only, nothing built)
 
 | Thorp to metropolis | Today | (a) four grounds | (b) arable only |
@@ -219,9 +229,8 @@ point 4; their reads are owed); the counts after them at the close commit. The f
 OWED TO THE CHAIR'S WORD (sent in the close message; a successor fetches the record for the rulings):
 1. ANIMAL FEED, held out of W: form (a), form (b) or neither, on the count above. Once ruled: one tables commit alone, red
    first (the arm of W lists it in `W_HELD`; take it out of that list), a plant, the run again.
-2. REFINED PRECIOUS METALS, made nowhere since list G (eight houses take them; the arm of W holds them in `W_HELD`, named):
-   a ruling (the far road, as the mint's sentence reads, or a maker). Then as 1.
-3. THE FOOD BAR (E-120 point 3 (c)): the chair rules on the count; X stands as built until then.
+2. REFINED PRECIOUS METALS: RULED AND BUILT (below): the far road's seventh.
+3. THE FOOD BAR: RULED, IT STANDS AS BUILT (the chair, 16:54 UTC); law 8's two accepted as named.
 
 NEXT AFTER THOSE: LIST P (E-115 point 3 (j)): the culture packs' own names for goods become wants of the townsfolk for goods
 of the table, active where today's rule makes them active; a name that is no carried good goes. The engine step's measure,

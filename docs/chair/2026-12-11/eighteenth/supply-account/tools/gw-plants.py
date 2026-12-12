@@ -27,6 +27,7 @@ PLANTS = [
   ('W9 the druids use nothing of the grove', REC, "const R_DRUID_CIRCLE = recipe({ uses: [['ritual_components'], ['sacred_wood']], needs: [],", "const R_DRUID_CIRCLE = recipe({ needs: [],"),
   ('W10 mead back in the townsfolk\'s drink', ACC, "goods: Object.freeze(['ale', 'beer', 'wine'])", "goods: Object.freeze(['ale', 'beer', 'mead', 'wine'])"),
   ('W11 the woodcarver uses no sacred wood', REC, "const R_WOODCARVER = recipe({ uses: [['sacred_wood']], needs:", "const R_WOODCARVER = recipe({ needs:"),
+  ('W12 refined precious metals not of the far road', GOODS, "'Precious metals (local gold and silver veins exhausted)'], { farRoad: true }),", "'Precious metals (local gold and silver veins exhausted)']),"),
 ]
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 files = sorted({p[1] for p in PLANTS}); orig = {f: open(f).read() for f in files}; h0 = {f: sha(f) for f in files}
