@@ -8,7 +8,7 @@ Start file `docs/chair/2026-12-11/eighteenth/prompts/START-SUPPLY-1.txt` on the 
 Every row carries a mark: READ (in the code, file and function named), MEASURED (by a tool under `supply/tools/` or the
 measure's, on the corpus named), JUDGED (this seat's judgement, with a phrase of reason).
 
-Written 05:43 UTC on 2026-12-12.
+Written 05:47 UTC on 2026-12-12.
 
 ## G0: MEASURE AND PROPOSE (nothing built)
 
@@ -235,7 +235,7 @@ equal to that declaration read from the source.
 | desert_routes | | | terrain:desert |
 | planar_access, planar_energy, spiritual_energy, divine_favour, diplomatic_access | NO READING IN THE CODE FOUND: proposed in G2b as JUDGED, a house each or a ruling sentence | | |
 
-## G2a: A SURPRISE, SENT AT 05:47 UTC ON 2026-12-12, AWAITING THE CHAIR
+## G2a: A SURPRISE, SENT AT ABOUT 05:41 UTC ON 2026-12-12 (the message was headed 05:47, a time the seat did not read from the clock: its fault, said to the chair), AWAITING THE CHAIR
 
 MEASURED (from the measure's `data/recipes-whole.json`, by the `from` of each fact): by E-89 point 6 (a `tables` recipe
 rests only on a row that names the house exactly or by its id), THE 66 WHOLE RECIPES SHRINK TO 4. What a house makes
@@ -259,6 +259,21 @@ PROPOSED TO THE CHAIR (option A): G2a builds the module and its test with the sh
 `RESOURCE_DATA` and the lines' substitute grounds, the one right exact recipe as `tables`, and 281 houses on the owed
 list; every other row, the houses that work a ground among them (their need the ground's good, their make the worked
 good), comes in G2b's one proposed table, and the five owner's cases are built as arms in G2b's commit.
+
+## THE GROUNDS' TABLE, MEASURED (after the surprise was sent)
+
+The proposal named `RESOURCE_DATA` commodities as the source of what a ground gives. MEASURED (each ground's
+`commodities` resolved through G1): THEY ARE TAGS, NOT GOODS, in at least eight grounds: the iron deposits "give" iron
+and metalwork (bar iron, metal goods, not ore: the word "iron" serves the ground's ore and the smiths' bar iron at
+once); the river mills give flour and processed textiles (what the site enables); the precious metal veins and gem
+deposits give "luxury"; the ancient ruins and the defended pass give "trade_access"; the magical node gives herbs; the
+hot springs and mineral springs give nothing; the river clay gives pottery; the grain fields give flour. The lines'
+substitute grounds resolve cleanly (every one a ground key by `resourceSemantics.js :: resourceKeyForLabel`), and the
+stand-ins they imply are recorded in the seat's scratch: fertile floodplain for grain fields (grain) and grazing land
+(livestock); river fisheries for fishing grounds; hunting grounds for grazing land (raw hides); ancient grove and
+marshlands for foraging areas (honey); stone quarry and coal deposits for iron deposits; desert salt for salt flats;
+camel herds and alpine pasture for grazing land. SO THE GROUNDS' TABLE IS A PROPOSED TABLE TOO (33 rows, each fact READ
+or JUDGED), with G2b; said to the chair in the seat's next message.
 
 ## G3 AS THE OWNER'S WORD OF 05:36 UTC CHANGED IT (the chair's message of 05:40 UTC, held)
 
