@@ -2,7 +2,11 @@
    samples' bar (look.css's .lk-bar, look-rail.css's bar rules, which no live part may import) promoted, every selector under
    .lk-db. No new colour: the bar's four tones are the samples' own, declared once here with their values (the ground, the
    ink, the gold of the name and of a clerk's word, the quiet ink of the particulars). No icon, stripe, pill, rounded corner
-   or shadow; the seal is the town's own, drawn as the live bar draws it. The name wraps and is never cut. */
+   or shadow; the seal is the town's own, drawn as the live bar draws it. The name wraps and is never cut.
+   THE OWNER'S FACE (LOOK FRAME 5, unit C2, 2026-12-12), the samples' owner's bar promoted (look-rail.css): the kit's verbs in
+   the bar's ink, their underline in its quiet ink; the choice of view at the bar's right on the name's line, the view shown
+   in the gold and not underlined; the five steps on a line of their own under a rule of the quiet ink, the current one in
+   the gold. No new colour. */
 
 .lk-db {
   --lk-db-ground: #1B1408;
@@ -22,3 +26,13 @@
 .lk-db__facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); }
 .lk-db__tier { font-weight: 700; text-transform: capitalize; }
 .lk-db .lk-word { color: var(--lk-db-gold); }
+.lk-db .lk-verb { color: var(--lk-db-ink); }
+.lk-db .lk-verb__text { text-decoration-color: var(--lk-db-quiet); }
+.lk-db__id--wide { flex: 1 1 auto; }
+.lk-db__nameline { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.2rem; }
+.lk-db__choice { margin: -0.7rem 0 -0.7rem auto; display: inline-flex; align-items: center; gap: 1rem; }
+.lk-db__choice .lk-verb[aria-pressed='true'], .lk-db__choice .lk-verb[aria-pressed='true'] .lk-verb__text { color: var(--lk-db-gold); text-decoration: none; }
+.lk-db__steps { flex-basis: 100%; list-style: none; margin: 0.4rem 0 0; padding: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem;
+  border-top: 1px solid var(--lk-db-quiet); font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); }
+.lk-db__n { font-weight: 700; margin-right: 0.3em; }
+.lk-db__step--here { color: var(--lk-db-gold); font-weight: 700; }

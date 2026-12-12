@@ -109,7 +109,7 @@ const NB = read('src/components/dossier/DossierNarrativeButtons.jsx');
 /** The live band's way back, its words read from the host's own source (OutputContainer.jsx, the lifecycle band). */
 const WAY_BACK = (OC.match(/onClick=\{\(\) => navigate\('settlements'\)\}[^>]*>\{'([^']+)'\}<\/Button>/) || [])[1];
 /** The live toggle's two words (DossierNarrativeButtons.jsx), the one flipping button the choice replaces. */
-const TOGGLE_WORDS = (NB.match(/\{inNarrativeView \? '([^']+)' : '([^']+)'\}/) || []).slice(1);
+const TOGGLE_WORDS = (NB.match(/>\s*\{inNarrativeView \? '([^']+)' : '([^']+)'\}\s*<\/Button>/) || []).slice(1);
 const CHOICE_WORDS = ['narrated', 'raw'].map((v) => t(`state.badges.${v}`)); // the chip's own words (E-58 point 4 (c))
 const OWNER_SAVE = 'look-save';
 /** The owner's face: its stage, the narrative's state, edit mode, and a spy for each callback its host holds. */
@@ -198,7 +198,10 @@ const constant = (name, value) => name === 'class' && value.split(' ').every((c)
  *  - "Back to list", the phase chip and the "Narrated"/"Raw" chip are the host's strip (SettlementDetail.jsx), not the live
  *    row's: not drawn, and not read here.
  */
+/** The kit's verb draws through the app's own button (Devices.jsx :: Verb), which carries its two classes of its own. */
+const VERB_CLASSES = new Set(['oc-m-press', 'sf-btn']);
 const ownerConstant = (name, value, tag) => constant(name, value)
+  || (name === 'class' && tag === 'BUTTON' && value.split(' ').every((c) => c.startsWith('lk-') || VERB_CLASSES.has(c)))
   || (name === 'aria-pressed' && tag === 'BUTTON' && /^(true|false)$/.test(value)) // the choice's pressed word
   || (name === 'role' && value === 'group') || (name === 'aria-label' && CHOICE_WORDS.includes(value)); // its one group, named by the view shown
 /** A copy of a page with the elements matched taken out, in order: the words left are read from it. */
@@ -501,7 +504,7 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
     const trigger = mine.querySelector('[role="button"]');
     expect(trigger.getAttribute('aria-label')).toBe('Edit settlement name');
     // the type is the name's own: the primitive's trigger declares none of its own
-    expect(trigger.getAttribute('style')).not.toMatch(/font|color|line-height|letter-spacing|text-transform|text-decoration/);
+    expect(trigger.getAttribute('style')).not.toMatch(/(^|;\s*)(font[\w-]*|color|line-height|letter-spacing|text-transform|text-decoration[\w-]*)\s*:/);
     // the primitive's one mark is its own and drawn only on hover and focus: at rest it is not seen (named for the chair)
     const marks = [...mine.querySelectorAll('[aria-hidden="true"]')];
     expect(marks.map((m) => [m.className, m.style.opacity])).toEqual([['editable-pencil', '0']]);

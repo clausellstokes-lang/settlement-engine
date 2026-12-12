@@ -41,33 +41,87 @@ out of every earlier plant's run for its time.
 | G2, every head's name carried in an attribute of the list (a withheld head's words on a players' page) | 3: the city's table arm, the corpus's town and metropolis arms; on births of the two-state arm too (`f2-ledger-metropolis-4`, `-6`: the players' at rest, each face) |
 No other arm moved; eslint on the file: clean.
 
-## UNIT C2, THE BAR'S OWNER'S FACE (IN HAND; the guard's new arms pushed alone and RED at 01:52 UTC)
-THE GUARD'S NEW ARMS, RED FIRST (`tests/ui/dossierBarLive.test.jsx`, the part unchanged): 16 of 23 red, 7 green (196.96 s,
-01:49 to 01:53 UTC). Red: (1) the signature (the live props by their live names); (2) the audience by the live expressions,
-character for character; both fixture towns' arms and all six corpus arms (the owner's page joins each: "the way back: live
-["‹ Library"], part []"); the owner's hand-built kinds; each verb acts; a rename in flight; no step acts and the current step
-announced as the live spine announces it; the choice inert while a regeneration runs; the name at rest as a visitor's bar
-draws it. Green and unmoved: the visitor's hand-built cases (4), the sheet, MOUNTED BY NOTHING, (9). The part's owner's face,
-its plants and this section whole follow.
+## UNIT C2, THE BAR'S OWNER'S FACE (CONFIRMED, 01:49 to 02:21 UTC; E-70 point 4 (b); the measure of LOOK FRAME 4's STATE)
+THE GUARANTEE: ON THE OWNER'S SAVED FACE THE PART PRINTS EXACTLY THE LIVE HEAD'S WORDS, FIGURES AND ATTRIBUTES LESS THE PENDING
+LIST, READS NO FIELD THE LIVE HEAD DOES NOT, AND OFFERS EXACTLY ITS VERBS: THE ONE WAY BACK, THE RENAME (THE APP'S OWN PRIMITIVE,
+MOUNTED AS IT IS) AND, ON A NARRATED TOWN, THE CHOICE OF VIEW, EACH OF WHICH ACTS; NO STEP ACTS; THE CHOICE IS INERT WHILE A
+REGENERATION RUNS; IT DRAWS NO PROGRESS CHIP AND NO PAID VERB; ITS AUDIENCE IS DECIDED BY THE LIVE EXPRESSIONS OVER THE SAME
+PROPS; ON EVERY VISITOR'S FACE IT STILL OFFERS NO CONTROL; NOTHING MOUNTS IT.
+COMMITS: ec2966d0d9 the guard's new arms alone, RED (16 of 23, the part unchanged; 196.96 s); the commit that carries this
+section: the part's owner's face and its sheet, GREEN (23 of 23, 204.12 s, the corpus included), with three corrections of the
+guard's own reading found when the part first stood (each a reading of the guard, none of the part: the live toggle's words read
+from the button's children and not its variant; "border-color" no longer read as a colour of the name's type; the kit's verb's two
+classes of the app's own button, `oc-m-press` and `sf-btn`, counted as the verb's constants on a button). Then unit M2 below,
+in the same push: until its one minting the six B2 pages' inlined sheet is stale, so `organicSamples` is red at this commit alone
+and green at the next (NAMED).
+THE PART (`src/components/organic/DossierBar.jsx`, 43 lines to 111; its sheet 24 to 35): handed, by their live names, what the
+live row is handed, the five things the narrative slot reads to draw the free toggle (`narrativeEnabled`, `aiSettlement`,
+`aiLoading`, `aiRegenerating`, `storeShowNarrative`, `setShowNarrative`) and what the band reads (`playerView`, `stage`, `onBack`,
+the host's navigation), with `hostTitle`; its defaults are a visitor's face. THE THREE RULINGS:
+(i) THE RENAME: `EditableInline` mounted as it is, with the live row's own `nameEditable`, `commitRename`, label, event and
+provenance, no `textStyle` (it takes the name's own type). AT REST, MEASURED (Chromium, the minted pages, the owner's rail page against the Gallery page titled apart, which prints the name; the same town): the same characters in the same computed type at 1440 and at 390 (Lora, 18 px and 16.07 px, 700, the bar's gold, line 21.6 px and 19.28 px); the run of glyphs the same size to the pixel (120.02 by 20; 107 by 17); the pencil at opacity 0. THE NAME'S BOX IS 1 PX TALLER (22.59 against 21.59; 20.27 against 19.27): the primitive's own underline, transparent at rest, 1 px under the name. Nothing is seen of it; at a desk the bar keeps its height, at 390 it grows by that 1 px (unit M2's proof). AND THE PENCIL, UNSEEN AT REST, STILL HOLDS ITS PLACE beside the name: where the name's box takes its content's width (the narrated page's name line) it is 15.3 px wider than the name (135.33 against 120.02 at 1440; 121.11 against 107 at 390), the pencil's 4 px margin and its glyph; where the box is the column's width (every other page) nothing moves. NAMED FOR THE CHAIR, NOT A STOP: neither draws a mark (the ruling stops on a mark drawn at rest); it is cured only by editing the primitive or overriding its inline rule. A crop of the two names' pixels differs, the two pages setting the name at different fractions of a pixel (0.06 and 0.19 across), and proves nothing either way.
+NAMED FOR THE CHAIR'S RULING, NOT CURED: the primitive carries a pencil glyph (U+270E), hidden from a screen reader, at opacity
+0 at rest and drawn on hover and on keyboard focus by its own rule; and a dashed underline of its own on hover. Neither is seen
+at rest; neither can be taken out without editing the primitive or overriding its rule from the part's sheet, so neither was
+touched. The owner's standing word ("no icons that are not logos") meets the pencil on hover: the chair rules.
+(ii) THE FIVE STEPS: the part's own list, its words and hints from `tx('lifecycle.labels')` and `tx('lifecycle.hints')` (the
+spine's own source), the order the labels' own, an unknown stage marking the first as the spine does; the number hidden from a
+screen reader, the current step `aria-current="step"`, the list named "Settlement lifecycle" as the live list is; none acts.
+The arm reads all this against the live `LifecycleSpine` rendered beside it, for each of the five stages.
+(iii) NO PROGRESS CHIP, NO PAID VERB: the choice stands only where the live toggle stands (states 3 and 4 of
+`DossierNarrativeButtons`); a first narration in flight draws nothing in the bar; edit mode's Generate and Regenerate are not drawn.
+THE PENDING LIST gains the measure's lines for the owner's face and no other: the one way back and the five steps stand in the
+bar (each read as its own run against the live band's); the choice's two words "Narrated" and "Raw" where the live head prints
+"View Narrative" / "View Raw Simulation", one group named by the view shown, each word saying whether it is pressed; the
+progress of a narration and edit mode's paid verbs drawn nowhere in the bar; "Back to list" and the two chips are the host's
+strip, not the live row's, and not read.
+THE GUARD'S NEW ARMS (`tests/ui/dossierBarLive.test.jsx`, 322 lines to 517; 16 tests to 23):
+| Arm | Held |
+|---|---|
+| (1) | the signature, the live props by their live names, its defaults a visitor's face; the imports read whole |
+| (2) the audience | `nameEditable`, `commitRename`, `publicDossier`, the band's gate and the toggle's conditions, each character for character in the live source and in the part |
+| (3)(4) | the owner's page joins both fixture towns' arms and every birth of the corpus arm; the visitor's faces handed the host's own props for them, callbacks included |
+| (5) THE OWNER'S FACE | eleven kinds against the live head (saved; draft, canon, simulated, shared; a stage no table names; narrated showing each view; a regeneration in flight; a first narration in flight; edit mode narrated and not; a players' page handed a save, which no host hands today: the band's gate held as an expression); each verb acts; a rename in flight (the same field, the same commit to the same callback); no step acts and the current step said as the live spine says it; the choice inert while a regeneration runs; the name at rest as a visitor's bar draws it |
+THE PLANTS (edits of the part; each run by name with the six corpus arms left out for their time, the file restored and its
+sha256 equal, 8df84bff..., read by `sha256sum`):
+| Plant | Guarantee | Red |
+|---|---|---|
+| Q1 the way back drawn on every face | no verb on a visitor's face | both towns' arms, the four visitor's hand-built cases, the owner's kinds (7) |
+| Q2 a step that acts (a button calling the way back) | no step acts | both towns, the owner's kinds, NO STEP ACTS (4) |
+| Q3 the rename decided by a prop of the part's own (`owner`) | the audience by the live expressions | (1), both towns, the owner's kinds, the rename in flight, the name at rest (6) |
+| Q4 the choice handed a word the chip does not print ("View Narrative") | the chip's own words | the owner's kinds, EACH VERB ACTS, the choice inert (3) |
+| Q5 the steps drawn where only the save is held (the gate less `!playerView`) | the band's gate | the owner's kinds (1: the players' page handed a save) |
+| Q6 the choice not inert while a regeneration runs | inert while busy | THE CHOICE IS INERT (1) |
+| Q7 the way back calling nothing | each verb acts | EACH VERB ACTS (1) |
+| Q8 a progress chip in the bar during a first narration | the rail's, never the bar's | the owner's kinds (1) |
+| Q9 a paid verb beside the choice | the rail's, never the bar's | the owner's kinds (1) |
+| Q10 the rename handed a type of its own | the same type | both towns, the owner's kinds, the name at rest (4) |
+| Q11 the current step not announced | announced as the live spine | both towns, the owner's kinds, NO STEP ACTS (4) |
+AN ARM NO PLANT WAS RUN AGAINST, NAMED: THE CORPUS ARM (six tests), the same `ownerFaults` and `tableFaults` as the fixture
+towns' arms over sixty births; left out of the plants' runs for their time and NOT SHOWN RED.
+GATES (CONFIRMED, by name, through `gate-tail.sh`): `dossierBarLive` 23 of 23 (204.12 s); eslint on the part and the guard:
+clean; THE EIGHTEEN WALKERS the base's 5 files and 10 tests, no more, no line naming the part (02:16 UTC).
 
 ## FOR THE OWNER (old beside new, in a person's words)
 | Where | Old | New |
 |---|---|---|
-| Nothing a person sees, yet | | the list's own check now runs a shorter table every time and the whole table on demand |
+| Nothing a person sees from unit G | | the list's own check now runs a shorter table every time and the whole table on demand |
+| Your bar on your saved dossier (built, not yet mounted) | the way back and the five steps in a pale band under the dark bar; the name, with a pencil on hover; "View Narrative" / "View Raw Simulation" as one button that flips; "Back to list", a "Saved" chip and a "Raw" chip above it all | one dark bar: "‹ Library" first, the seal, your name (still renamed by clicking it, the app's own control), on a narrated town "Narrated" and "Raw" at the right of the name's line, the particulars, then the five steps under a fine rule, "Saved" in gold; no chip, no "Back to list"; the narration's progress and the paid verbs go to the rail |
 
 ## FOR THE OWNER'S SIGNING
 Nothing of this sitting so far: no figure, record, budget or pin moved; nothing stored; no register row.
 
 ## FOR THE JOINER
 `tests/ui/sectionListLive.test.jsx` runs its narrowed table in every run (about 160 s here); the whole table is the long run named
-in unit G, in no gate. Everything LOOK FRAME 4's "FOR THE JOINER" names stands.
+in unit G, in no gate. `src/components/organic/DossierBar.jsx` and its sheet carry the owner's face (unit C2), still mounted by
+nothing; `tests/ui/dossierBarLive.test.jsx` runs whole in every run (about 205 s). Everything LOOK FRAME 4's "FOR THE JOINER"
+names stands.
 
-## RESUME PLAN (written 01:46 UTC; a successor starts here)
+## RESUME PLAN (written 02:33 UTC; a successor starts here)
 1. `npm ci`; read this section whole; run by name the ten look files of AT SEATING, `sectionListLive` (narrowed), the eighteen
    walkers (the base's 5 files and 10 tests, no more) and the signing tool (202 / 202).
-2. UNIT C2 (E-70 point 4 (b)): the guard's new arms on `dossierBarLive` red first, pushed alone; then the part's owner's face;
-   then its plants, each restored with its sha256 equal.
-3. UNIT M2, then UNIT R's measure, as the start file orders them.
+2. UNIT M2 (the owner's-bar sample pages mount the part; one minting; every page old against new by the pixel), then UNIT R's
+   measure, as the start file orders them.
 
 # LOOK FRAME 4 (the eighteenth chair; seated 22:57 UTC 2026-12-11; `git rev-parse HEAD` at seating: 69ccaf0b81c6cbae657db863cbac5eb108a22c17)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-4.txt` on the record (dd648dc54d; "written 22:53 UTC on
