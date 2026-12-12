@@ -8164,3 +8164,92 @@ The pick-up file beside this one is kept current; this file is the record of rul
     builders' effort. Then LOOK PEOPLE 3 in the next place, before LOOK LEDGER 8: the owner waits on People's pages.
   - 7. THE OWNER: two notes at the ends of two turns (the first sent after E-110's push, the second a few minutes
     later), no question in either. No word of his since 05:36 UTC.
+- **E-112 THE PEOPLE'S BUILDER CLOSED AND ITS SUCCESSOR BRIEFED; THE ENGINE STEP'S MEASURE SEATED; LIST K'S ROWS AND
+  THE DEPOSITS ACCEPTED; CREATE'S PICTURE OF CURE (e) LOOKED AT AND SENT (written 12:58 UTC on 2026-12-12).**
+  - 1. PUSH 108 LANDED at 12:46:18 UTC: the record's remote equal to its head at
+    `24d1baa203daa9be8d347b56c22ea34d4724b529` (E-111). The hook exited 0.
+  - 2. LOOK PEOPLE 2 CLOSED: `LOOK PEOPLE 2 BUILT d88088909f` (its messages queued 12:42:20 and 12:43:06 UTC). READ BY
+    THE CHAIR at 12:43 UTC: the session idle with nothing unpushed; the lane by name at
+    `e7886f79bc01f505d85fad31358698afa53324f8` (the twin's commit `d88088909f9235115cc59fcaf4e773bd8d8f91af`, then its
+    STATE at the close). The harness counted 359,271 where its own estimate said 250,000. ITS RESUME PLAN, read whole
+    by the chair, is right: unit 4 whole or not begun (the kit's two commits picked unedited; the people's own frozen
+    towns, holding the ties; the pages of both faces and both towns minted; pushed alone with a README). ONE FACT IT
+    GAVE BY MESSAGE ALONE, on the tally of pins on a players' page: a line for the security reader's brief, confirmed
+    there by execution.
+  - 3. `prompts/START-LOOK-PEOPLE-3.txt`, pushed with this entry: the successor on the people's lane. UNIT 0: the
+    three comments in the goal walker's test that say the row waits for the owner's signing name E-111 point 5 (a)
+    instead; no figure and no list moves. UNIT 4 WHOLE as the resume plan words it; the players' town frozen from the
+    record a players' host hands its page (E-70 point 7 (f)); K7 is not its to build (picked after K6 if the record
+    says by then that it stands on the look's own lane; otherwise minted without, and the README says so in one
+    sentence); a census row is never moved by the seat (the figure old beside new to the chair, who signs on the
+    commit's diff); its line 250,000 by its own estimate or 600,000 by the harness's count. ITS SEATING MESSAGE
+    CARRIES ONE THING BY MESSAGE ALONE. It is seated in the next freed place, BEFORE LOOK LEDGER 8: the owner waits on
+    People's pages.
+  - 4. ENGINE STEP MEASURE 1 SEATED at 12:44 UTC, `session_01FE9mEuGVUSoyxkcbVKiTq7`, a reader at the builders'
+    effort, in the place the people's builder freed; its own new branch `lane/engine-step-measure-2026-12-12`, cut
+    from the account's lane as it stood then (`cd71eacbac`); its start file `prompts/START-ENGINE-STEP-MEASURE-1.txt`
+    (rows M1 to M10). TOLD at 12:56 UTC, and it stands here for its next fetch:
+    - (a) THE ACCOUNT'S LANE MOVES UNDER IT (unit D now; K2, S2, H and X to come). Every figure names the account's
+      tip. The account's lane is never merged into its own: it is read in a worktree of its own at the tip named. Rows
+      that only read the engine do not wait; a count by law is taken at the newest tip then; M10's four towns LAST.
+    - (b) A CLASS NEW WITH UNIT D, the mirror of E-110 point 5 (b): TODAY'S RECORD SELLS THE GOODS OF A DEPOSIT THAT
+      NO HOUSE WORKS (the builder's figures, data until counted: coal from 98 towns, iron ore from 36, salt from 8;
+      law 4 from 1,011 to 1,153). For M5 and M8: which writer puts such a good on the sold list; what the seam does
+      with a deposit that has no house; how many such towns by tier, with a taker of the good in the town or none.
+      Whether the draw then gives the town the house is the chair's to rule on those counts.
+  - 5. SUPPLY 4.
+    - (a) LIST K's ROWS, `cd71eacbaceb6e90362849869826860e3b9585ce`: THE RECIPES' DIFF AND THE JOIN TEST'S DIFF READ
+      WHOLE by the chair. They match E-107 point 2 (c) and (d) row by row: the wants by catalogue id (seventeen ids);
+      the bows after arms in the nine military needs and not in the maker's; the three splits (the academy of magic,
+      the part-time smith, the divine healer); nothing makes incense or dyes. ACCEPTED. The smiths' arms are reworked
+      by unit K2 (E-111 point 2 (b)).
+    - (b) UNIT D, `1b0245993059f5330bbec8c46262468ba9f00ec3` (queued 12:51:21 UTC): A DEPOSIT GROUND GIVES ONLY WHERE
+      A HOUSE THAT WINS IT STANDS AT WORK (E-105 point 2 (a)). The account's diff (19 lines) and its arm READ WHOLE:
+      one function decides whether a ground gives, and it is read by the home sources, the goods' makers, the
+      townsfolk's finished goods and the ground's use; a winner's own need of its ground reads the ground's state and
+      never the gift, so the fixed point falls one way only. ACCEPTED. ITS TWO READINGS RULED RIGHT: (i) ANY house
+      that wins the ground opens it, the ruling's letter (the peat cutter on the coal deposits); (ii) gems and
+      precious metals, won by no recipe, give as before until list G, where each gets a row with what the catalogue's
+      own sentences say of who wins it, or that none does.
+    - (c) ITS PROOF (the seat's, data): red at its base 1 of 61; the five files 719 of 719; plants P47 to P52 red and
+      P1 to P46 again, the files' hashes equal after; the ratchet 167, strict 1113, lint 0. THE RUN, old
+      (`cd71eacbac`) beside new: law 5, lawful and breach, 159 and 272 to 507 and 168; law 2 10,953 to 10,741; law 10
+      15,914 to 15,845 (stone sold from 106 towns to 23, iron ore 59 to 0, peat 65 to 19, salt 39 to 16); law 1 5,163
+      to 5,306 (a need its deposit met is now brought in or, where the road is closed, unmet: salt, charcoal, iron
+      ore, cut stone, firewood, bar iron); law 4 1,011 to 1,153 (point 4 (b)); laws 3, 7, 8 and 9 from 3,171, 1,148,
+      239 and 1,289 to 3,130, 1,125, 210 and 1,280; houses short 496 to 498; the median sold one lower in thorp,
+      hamlet and village (5, 7, 11); the median brought in one higher in town and city (13, 20).
+    - (d) THE OWNER'S CITY: THE QUARRY LIES UNWORKED, since no quarry house stands there: the walls and the citadel
+      bring cut stone in, which the record imports already, and stone is sold no more. This is the owner's second
+      example (the quarry's stone had no end while cut stone was bought) answered by the class: the ground is in a
+      lawful state that the page can say, and the purchase is right. Whether a city with a quarry and walls should be
+      born with the house is the engine step's (point 4 (b)).
+    - (e) RULED WITH IT (sent 12:56 UTC). THE JOIN TEST'S CASE (vi) says in its title of the sample city what the
+      account no longer says: in the seat's next commit that touches the tables' tests its model takes the deposit
+      rule, or the case is re-titled to what it holds (the tables' closure alone, never a town's account). K2, ONE
+      WORD MORE: A USE IS A TAKER TOO: a good made to order is a home source for a use as for a need or a want (three
+      houses use arms); a use still never brings in and never makes a house short. THE SEAT'S COUNT: it has worked in
+      one turn since its seating, so the harness shows the chair no count for it; it ends its turn with its message
+      after K2's push so that the count can be read.
+  - 6. SITE-PAGE CREATE T: THE PICTURE OF CURE (e), `828c0990171d6f8c761d459b6fc0b1b20d78a040` (queued 12:43:31 UTC),
+    pushed alone with a README and the tool that took it. LOOKED AT BY THE CHAIR and SENT TO THE OWNER at 12:53 UTC
+    with no question: above, before, the page has dropped to its own end and nothing that matches is on screen; below,
+    after, the page has moved once and the matching houses stand under the held field. READ WITH IT, so that the
+    picture is not misread:
+    - (a) the foot of the after pane shows the site's footer over the list: at a desk the footer is held at the
+      window's foot showing its first strip, on every page; nothing of the cure.
+    - (b) "3 matches" on Available Services counts HOUSES that hold a match, and such a house shows all its services:
+      the panel's own rule from before this chair (a house matches by its name or by a service's name or description).
+      NAMED, NOT ORDERED: a person may read the count as services; a narrower rule (only the services that match)
+      would change what the fold's three buttons act on, and is not built now. The owner was told in the picture's
+      caption.
+    - (c) The seat goes on with cure (h).
+  - 7. SERVER-VEIL 19: idle at 12:51:58 UTC with two commits waiting on their gates before the push (its own word);
+    the harness counted 334,899 (its own estimate was 135,000 at 12:32 UTC). Nothing of them is recorded until they
+    stand on the lane.
+  - 8. THE COUNT IS FOUR: SUPPLY 4, SERVER-VEIL 19, SITE-PAGE CREATE T, ENGINE STEP MEASURE 1. THEN, as places free,
+    in this order: LOOK PEOPLE 3; LOOK LEDGER 8; a successor on the veil's lane if its builder closes before every
+    cure and the proofs; SERVER-VEIL CHECK 3 after the veil's last builder; the houses' next seat; the engine step's
+    builder; T-68's table.
+  - 9. THE OWNER: two notes at about 12:33 and 12:37 UTC, with no question; Create's picture at 12:53 UTC. No word of
+    his since 05:36:55 UTC.
