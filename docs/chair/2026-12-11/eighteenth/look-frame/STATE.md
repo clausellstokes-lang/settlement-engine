@@ -376,7 +376,8 @@ narration when the frame's switch comes (E-81 point 4 (ii)). The edit mode's ver
 `onRegenerateAi`; the live edit mode acts by the dossier's own `runNarrativeLayer` (its own confirm for a full regeneration): the
 mount decides which it hands. Everything LOOK FRAME 6's "FOR THE JOINER" names stands.
 
-## CLOSE (written 09:08 UTC 2026-12-12; the chair's message of 09:07 UTC)
+## CLOSE (written 09:08 UTC 2026-12-12 on the chair's message of 09:07 UTC; held by the chair at 09:20 UTC for unit V; written again
+at 09:47 UTC with unit V)
 SIGNED BY THE CHAIR (the eighteenth chair, E-100; its signing on the owner's deferral, E-49 point 1 (c)): THE BRAND-DERIVATIVES
 RECORD'S ONE MOVED LINE, the register's digest e64ef7f9925536663f321e2c0036d05b64f6eedd748ffe59497692d7419ed307 to
 bb2138ff8755cfe7b87e10e0d67a824ad62098201c4825e40575784a61055f0b, on 782670dd2a. The chair decoded run 48954467600's record itself
@@ -390,12 +391,13 @@ PUSHED WHOLE, EACH WITH ITS SHA:
 | R2, the rail shut | 89df063583 (the arms, red), e2e1fb69e7 (green, seven plants), 03b8cb01a8 (a visitor's reload arm) |
 | G, the ribbon in the AI-media register | 112e3325b9, its record 4bc842422c; signed |
 | M3, the rail pages mount the live part, one minting | 44bb474e93, its record 782670dd2a; signed; 309188f573 a time label corrected |
+| V, the verbs as ruled (the busy line drawn; no filled box), one minting | 5184f5da6b |
 WHAT A SUCCESSOR FINDS: the rail's part (`src/components/organic/DossierRail.jsx`, its sheet) is MOUNTED BY NOTHING that ships; the
 sample pages mount it through the frame's own helper; its switch into the product is the chair's when W-90's five conditions hold.
 What the hero's mount must give the part is in unit M3's section (WHAT THE MOUNT MUST GIVE THE PART). Not this seat's and not
 built: the hero's mount; the overlay's one condition (`OutputContainer.jsx`); the index tabs as a part; the search's slip; the foot;
 any switch; the rename primitive. The gates at this tip: the look files, the rail's and the list's guards, the three register tests
-green; the eighteen walkers the base's set; the signing tool EQUAL.
+green (`dossierRailLive` 30 of 30); the eighteen walkers the base's set; the signing tool EQUAL.
 
 # LOOK FRAME 6 (the eighteenth chair; seated 03:36 UTC 2026-12-12; `git rev-parse HEAD` at seating: b07414065f678b13cbc87aa8f9f7ef3430f7db2a)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-6.txt` on the record (df3fd9663f; "written 03:12 UTC on
