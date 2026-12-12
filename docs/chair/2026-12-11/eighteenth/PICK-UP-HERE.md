@@ -31,6 +31,8 @@ pick-up file says.
 
 ## The seats of this chair
 
+A time in this table with no date is of 2026-12-11.
+
 | seat | branch | from | its brief | its closing word |
 |---|---|---|---|---|
 | SITE-PAGE CREATE N (builder) | `lane/site-page-create-2026-12-08` | 8b28637c92 | `prompts/START-SITE-PAGE-CREATE-N.txt` | `SITE-PAGE CREATE N BUILT <sha>` or `SITE-PAGE CREATE STOP (N, <where>)` |
@@ -60,10 +62,10 @@ pick-up file says.
 | SIGNIN CHECK 1 (reader); BRIEFED, NOT YET SEATED | `lane/site-page-signin-check-2026-12-11` (new, to be cut from the sign-in lane at the commit SIGNIN 16's close names) | named at seating | `prompts/START-SIGNIN-CHECK-1.txt` | `SIGNIN CHECK 1 READ <sha>` or `SIGNIN CHECK 1 STOP <where>` |
 | ENGINE-CURE 16 (builder), successor of the seventeenth chair's ENGINE-CURE 15 | `lane/engine-cure-2026-12-06` | d647ad6b2b | `prompts/START-ENGINE-CURE-16.txt` | `ENGINE-CURE 16 BUILT <sha>` or `ENGINE-CURE 16 STOP <where>` |
 | SITE-PAGE CREATE Q (builder), successor of P; CLOSED `BUILT 2582b1dee` (E-56 point 1: unit 1 and cures (a) and (c)), `session_01FE9mEvDyCB5SXnB7cJ9CwP` | `lane/site-page-create-2026-12-08` | f9894f8f90 | `prompts/START-SITE-PAGE-CREATE-Q.txt` (rewritten by E-42: the search's cures; amended by E-48: four more) | `SITE-PAGE CREATE Q BUILT <sha>` or `SITE-PAGE CREATE STOP (Q, <where>)` |
-| SITE-PAGE CREATE R (builder), successor of Q; SEATED 22:03 UTC (E-58), `session_01FE9mEuJfwAr5yzqnMygF5t`; cure (k) built (`a9a713b5f`, E-61 point 4), its three words ruled into the row's case and the held field's edges sent back as (l) (E-62 point 3) | `lane/site-page-create-2026-12-08` | 2582b1deee | `prompts/START-SITE-PAGE-CREATE-R.txt` | `SITE-PAGE CREATE R BUILT <sha>` or `SITE-PAGE CREATE STOP (R, <where>)` |
+| SITE-PAGE CREATE R (builder), successor of Q; SEATED 22:03 UTC (E-58), `session_01FE9mEuJfwAr5yzqnMygF5t`; cure (k) built (`a9a713b5f`, E-61 point 4), its three words ruled into the row's case and the held field's edges sent back as (l) (E-62 point 3); THE CASE `687c7eba8`, (f) AND (j) `06d3519c1`, THE HELD EDGES CURED `db40d917b` (E-66 point 6) | `lane/site-page-create-2026-12-08` | 2582b1deee | `prompts/START-SITE-PAGE-CREATE-R.txt` | `SITE-PAGE CREATE R BUILT <sha>` or `SITE-PAGE CREATE STOP (R, <where>)` |
 | LOOK FRAME 2 (builder), successor of LOOK FRAME 1; CLOSED `BUILT 6c8068f50f` (E-54 point 3: the pick and unit B), `session_01FE9mEu48KfzigTzPVydd7M` | `lane/dossier-look-frame-2026-12-11` | 1703c15cca | `prompts/START-LOOK-FRAME-2.txt` (amended by E-48: the owner's rail first) | `LOOK FRAME 2 BUILT <sha>` or `LOOK FRAME 2 STOP <where>` |
 | SERVER-VEIL 16 (builder, by pointer and by guarantee), successor of the seventeenth chair's SERVER-VEIL 15; SEATED 20:21 UTC (E-51); CLOSED `BUILT 7b8c02809`, tip 8d174b51b2 (E-60 point 4), `session_01FE9mEv58dkJDAADK7nxig9` | `lane/server-veil-2026-12-06` | 5d7fe53dc2 | `prompts/START-SERVER-VEIL-16.txt` (amended by E-48 point 8) | `SERVER-VEIL 16 BUILT <sha>` or `SERVER-VEIL 16 STOP <where>` |
-| LOOK LEDGER PICTURES 1 (pictures in the app); BRIEFED, NOT YET SEATED; A SEAT OF ITS OWN AGAIN (E-59 point 1 (c), which undoes E-58 point 6 (a)); K3 and K4 stand on the look's lane (E-63); it is seated in the look's third lane's turn, after SERVER-VEIL 17 (E-62 point 4) | `lane/dossier-look-ledger-pictures-2026-12-11` (new, to be cut from the look's lane at the commit its seating names) | named at seating | `prompts/START-LOOK-LEDGER-PICTURES-1.txt` | `LOOK LEDGER PICTURES 1 TAKEN <sha>` or `LOOK LEDGER PICTURES 1 STOP <where>` |
+| LOOK LEDGER PICTURES 1 (pictures in the app); BRIEFED, NOT YET SEATED; A SEAT OF ITS OWN AGAIN (E-59 point 1 (c), which undoes E-58 point 6 (a)); K3 and K4 stand on the look's lane (E-63); SERVER-VEIL 17 being seated (E-66 point 3), it takes the next place that frees, as the look's third lane | `lane/dossier-look-ledger-pictures-2026-12-11` (new, to be cut from the look's lane at the commit its seating names) | named at seating | `prompts/START-LOOK-LEDGER-PICTURES-1.txt` | `LOOK LEDGER PICTURES 1 TAKEN <sha>` or `LOOK LEDGER PICTURES 1 STOP <where>` |
 | LOOK HOUSES 4 (builder), successor of LOOK HOUSES 3; SEATED 20:04 UTC (E-50); CLOSED `STOP` at its line, tip d3c431a37d (E-60 point 1), `session_01FE9mEu16WVPoASXinQtg3C` | `lane/dossier-look-houses-2026-12-11` | cc62572c31 | `prompts/START-LOOK-HOUSES-4.txt` | `LOOK HOUSES 4 BUILT <sha>` or `LOOK HOUSES 4 STOP <where>` |
 | SITE-PAGE SIGNIN 17 (builder), successor of 16; BRIEFED, NOT YET SEATED | `lane/site-page-signin-2026-12-08` | c08b185b53 | `prompts/START-SITE-PAGE-SIGNIN-17.txt` | `SITE-PAGE SIGNIN 17 BUILT <sha>` or `SITE-PAGE SIGNIN 17 STOP <where>` |
 | ENGINE-CURE 17 (builder), successor of 16; BRIEFED, NOT YET SEATED | `lane/engine-cure-2026-12-06` | b8b69232d1 | `prompts/START-ENGINE-CURE-17.txt` | `ENGINE-CURE 17 BUILT <sha>` or `ENGINE-CURE 17 STOP <where>` |
@@ -71,10 +73,10 @@ pick-up file says.
 | DOORS 26 (builder), successor of the seventeenth chair's DOORS 25; BRIEFED, NOT YET SEATED | `lane/doors-cures-2026-12-08` | 32e27953b2 | `prompts/START-DOORS-26.txt` | `DOORS 26 BUILT <sha>` or `DOORS 26 STOP <where>` |
 | SITE-DEFECTS J (builder), successor of the seventeenth chair's seats on the lane; BRIEFED, NOT YET SEATED | `lane/site-defects-e-2026-12-08` | 202d9709b9 | `prompts/START-SITE-DEFECTS-J.txt` (amended by E-55: unit 3, the keyboard and "How this was simulated") | `SITE-DEFECTS J BUILT <sha>` or `SITE-DEFECTS J STOP <where>` |
 | LOOK FRAME 3 (builder), successor of LOOK FRAME 2; SEATED 21:03 UTC (E-56); ITS R2 AMENDED BY E-57 (the ribbon's form, the owner's); one walker row ruled (E-57 point 5); its second half accepted with two amendments (E-59 point 3); the ribbon on the pages accepted and the walker's row signed (E-61 points 2 and 3); CLOSED `BUILT 69ccaf0b81c6`, tip 69ccaf0b81 (E-62 point 1: unit R whole; units A and C not started), `session_01FE9mEwihsHWBm17VcuebcW` | `lane/dossier-look-frame-2026-12-11` | 6c8068f50f | `prompts/START-LOOK-FRAME-3.txt` | `LOOK FRAME 3 BUILT <sha>` or `LOOK FRAME 3 STOP <where>` |
-| LOOK LEDGER 4 (builder), successor of LOOK LEDGER 3; SEATED 22:27 UTC (E-60 point 3), `session_01FE9mEwF6wkCpaTSPsSAUaF`: K3 `d2a48041e2` and K4 `ad3a1d1c02` BUILT AND NAMED (E-63 point 2); then one minting, then the people's measure | `lane/dossier-look-f2-2026-12-05` | b9ea6a8436 | `prompts/START-LOOK-LEDGER-4.txt` | `LOOK LEDGER 4 BUILT <sha>` or `LOOK LEDGER 4 STOP <where>` |
-| LOOK HOUSES 5 (builder), successor of LOOK HOUSES 4; SEATED 22:36 UTC (E-61 point 1), `session_01FE9mExF7DPo8brRJ6m2jX5`: the kit's picks, Power measured first, Services' pages, then Power's guard and twin | `lane/dossier-look-houses-2026-12-11` | d3c431a37d | `prompts/START-LOOK-HOUSES-5.txt` | `LOOK HOUSES 5 BUILT <sha>` or `LOOK HOUSES 5 STOP <where>` |
-| SERVER-VEIL 17 (builder, by pointer and by guarantee), successor of SERVER-VEIL 16; BRIEFED, NOT YET SEATED (E-61 point 5): STALE, the fact UNMARKED, a power's earlier names, the proofs; IT TAKES THE FIRST PLACE THAT FREES (E-62 point 4 (c)) | `lane/server-veil-2026-12-06` | 8d174b51b2 | `prompts/START-SERVER-VEIL-17.txt` | `SERVER-VEIL 17 BUILT <sha>` or `SERVER-VEIL 17 STOP <where>` |
-| LOOK FRAME 4 (builder), successor of LOOK FRAME 3; BRIEFED (E-62 point 2); SEATED 22:56 UTC (E-63 point 1), `session_01FE9mEtaJmE4zdrRNHC2YkY`: the bar's part first, the list's players' arm, one minting with the two amendments, K3 and K4 and THE RIBBON'S NEW FILE (E-64 point 5), then the bar's owner's face measured first | `lane/dossier-look-frame-2026-12-11` | 69ccaf0b81 | `prompts/START-LOOK-FRAME-4.txt` | `LOOK FRAME 4 BUILT <sha>` or `LOOK FRAME 4 STOP <where>` |
+| LOOK LEDGER 4 (builder), successor of LOOK LEDGER 3; SEATED 22:27 UTC (E-60 point 3), `session_01FE9mEwF6wkCpaTSPsSAUaF`: K3 `d2a48041e2` and K4 `ad3a1d1c02` BUILT AND NAMED (E-63 point 2); then one minting, then the people's measure; CLOSED `BUILT e452acf058`, tip 302143f90b (E-66 point 1) | `lane/dossier-look-f2-2026-12-05` | b9ea6a8436 | `prompts/START-LOOK-LEDGER-4.txt` | `LOOK LEDGER 4 BUILT <sha>` or `LOOK LEDGER 4 STOP <where>` |
+| LOOK HOUSES 5 (builder), successor of LOOK HOUSES 4; SEATED 22:36 UTC (E-61 point 1), `session_01FE9mExF7DPo8brRJ6m2jX5`: the kit's picks (done), Power measured first (done; ITS FORMS RULED, E-66 point 4), Services' pages, then Power's guard and twin | `lane/dossier-look-houses-2026-12-11` | d3c431a37d | `prompts/START-LOOK-HOUSES-5.txt` | `LOOK HOUSES 5 BUILT <sha>` or `LOOK HOUSES 5 STOP <where>` |
+| SERVER-VEIL 17 (builder, by pointer and by guarantee), successor of SERVER-VEIL 16; BRIEFED (E-61 point 5): STALE, the fact UNMARKED, a power's earlier names, the proofs; SEATED 23:48 UTC (E-66 point 3), `session_01FE9mEwAvfG7TLTpCF5X6i2` | `lane/server-veil-2026-12-06` | 8d174b51b2 | `prompts/START-SERVER-VEIL-17.txt` | `SERVER-VEIL 17 BUILT <sha>` or `SERVER-VEIL 17 STOP <where>` |
+| LOOK FRAME 4 (builder), successor of LOOK FRAME 3; BRIEFED (E-62 point 2); SEATED 22:56 UTC (E-63 point 1), `session_01FE9mEtaJmE4zdrRNHC2YkY`: the bar's part first, the list's players' arm, one minting with the two amendments, K3 and K4 and THE OWNER'S PICTURE AS THE RIBBON (E-65 point 6; the drawing withdrawn), then the bar's owner's face measured first; UNIT C BUILT `537b57fe41` (E-66 point 5) | `lane/dossier-look-frame-2026-12-11` | 69ccaf0b81 | `prompts/START-LOOK-FRAME-4.txt` | `LOOK FRAME 4 BUILT <sha>` or `LOOK FRAME 4 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -587,6 +589,25 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   `ribbon/ribbon-unrolled.svg`, sha256 `bc3971281c935cce7334fb0d9b2d6a6e9ea81b3e312b6eb60b9489406ed671ba`, with its
   generator; the same box and place. Sent to him at 23:13 UTC, no question. LOOK FRAME 4 takes the new file in its
   unit M; until then the sample pages carry the earlier drawing.
+- THE OWNER'S OWN PICTURE IS THE RIBBON; THE DRAWN RIBBON IS WITHDRAWN (E-65). At 23:29 and at 23:38 UTC on 2026-12-11
+  he gave two pictures, the second "instead" of the first, and at 23:37: "But add the shadow effects back in however
+  appropriate once it's in the dossier". The chair cut the ribbon out of his second picture: `ribbon/ribbon-body.png`
+  (sha256 `bb5238c4b0c0afc517b3d5a5b95d985b0dcc4c7e8e0e6a9dc247872e959b48d7`) and its shadow as a layer of its own,
+  `ribbon/ribbon-shadow.png` (sha256 `119a24dbbfb4339c3a6e3a98b7f0edde45777d7854d512a1b71ac2fb80ccd063`), each the box
+  at four times; the source and the tool stand beside them; nothing of the picture's paper is kept. The same box and
+  place; it covers no word and no rule. Sent to him in place at 23:46 UTC on 2026-12-11, no question. LOOK FRAME 4
+  takes the two layers in its unit M, having first measured how a page carries a picture file.
+- LOOK LEDGER 4 CLOSED, SERVER-VEIL 17 SEATED, THE PEOPLE'S STOP AND POWER'S FORMS RULED (E-66). LOOK LEDGER 4 `BUILT
+  e452acf058` (tip 302143f90b7da8258301623ffbb8705726fa6e41, idle, nothing unpushed): K3, K4, one minting, K4's pair,
+  and the measure of People and Relationships whole, nothing of the people built. THE PEOPLE'S STOP: no players'
+  People page was ever drawn; each part's players' form comes from its live expression, and a players' page is drawn
+  and shown before the twin is built; the people's first brief is owed. SERVER-VEIL 17,
+  `session_01FE9mEwAvfG7TLTpCF5X6i2`, seated 23:48 UTC on 2026-12-11 at 8d174b51b2: THE COUNT IS FOUR, and the look's
+  third lane takes the next place. POWER'S FORMS (LOOK HOUSES 5): a power's share printed once on its row, its one row
+  appended to the prose-numerics baseline with no ceiling raised; no other engine figure printed; no bar, no factions'
+  colours, no glyphs; one rubric rule for a power in crisis. LOOK FRAME 4's bar is built as a part mounted by nothing
+  (`537b57fe41`). SITE-PAGE CREATE R: the bulk words' case, every word in any order, and the held field's edges cured;
+  two pictures sent to the owner at 23:49 UTC on 2026-12-11.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -696,6 +717,12 @@ pass by eye too.
    (`src/components/organic/Devices.jsx`, `src/styles/organicDevices.css`, the kit's tests under `tests/ui/`) equal
    the lane's own, and a branch that lacks a pick is picked up before it is merged. THE WALKER'S ONE ROW for the
    frame's sample verb (E-57 point 5) leaves with the sample page, or when the rail's live part is handed its verbs.
+19. THE HOUSES' POWER TWIN APPENDS ONE ROW TO THE PROSE-NUMERICS BASELINE AND RAISES NO CEILING (E-66 point 4 (b)):
+   `tests/lint/.prose-numerics-baseline.json` is one file for every look lane (Economics' twin holds two rows of it),
+   so the joiner meets it at each join; the rows are taken again by the test's own scanner, and the figure found is
+   shown equal to the pinned ceiling and the lanes' appended rows before the signing. ALSO FOR THE SITE-DEFECTS LANE'S
+   LIST (E-66 point 2 (e)): a plot hook's mark printed as the characters of its code on Relationships' neighbour
+   cards.
 
 ## The owner: what is with him now
 
@@ -722,12 +749,14 @@ pass by eye too.
    between 20:41 and 20:45 UTC, which struck the chair's worded slip (E-54 points 1 and 2): the one drawn exception to
    his standing word on icons, and leave for no other. HIS FIVE MESSAGES between 21:09 and 21:48 UTC then gave the
    ribbon its form (E-57): lying, thinner, the forked tail pointing into the page, the ribbon running over the top of
-   a small roll at its left end, the roll under it and of a turn and a half, in full detail. The chair's drawing is
-   `ribbon/ribbon-unrolled.svg` on this record. The gold threads along its edges are the chair's addition and his to
-   strike. IT STOOD ON THE SAMPLE PAGES from 22:32 UTC on 2026-12-11 (E-61 point 2) and was sent to him at 22:37 UTC.
-   HIS SIXTH WORD, at 23:00 UTC (E-64): the point of view as though looking directly over it, the roll only slightly
-   revealed. Redrawn by the chair so, the record's file replaced in place, and sent to him at 23:13 UTC; the sample
-   pages carry the earlier drawing until LOOK FRAME 4's unit M. Silence is not approval: a strike of his undoes it.
+   a small roll at its left end, the roll under it and of a turn and a half, in full detail. The chair drew it so,
+   redrew it on his sixth word at 23:00 UTC (E-64) and was redrawing it on his seventh at 23:15 UTC WHEN HE GAVE HIS
+   OWN PICTURE TO BE THE RIBBON (E-65; at 23:29 and 23:38 UTC on 2026-12-11, the second picture "instead" of the
+   first). THE DRAWN RIBBON IS WITHDRAWN. The ribbon is his second picture, cut out of its paper by the chair, its
+   shadow laid back under it as a layer of its own by his word of 23:37 UTC: `ribbon/ribbon-body.png` and
+   `ribbon/ribbon-shadow.png` on this record, with the source and the tool. Sent to him in place at 23:46 UTC on
+   2026-12-11. Its red is the picture's own and does not follow the rubric colour. The sample pages carry the drawing
+   until LOOK FRAME 4's unit M. Silence is not approval: a strike of his undoes it.
 6. NEVER ASKED AGAIN: the Kickstarter line; the mail; the maker's player view. NEVER PITCHED AGAIN: the tan paper. THE
    MAP stays tabled. His standing words: T-68 point 4.
 7. SENT TO HIM TODAY FOR HIS VETO, each old beside new with its wave and its tree (nothing is built on a strike he has
@@ -755,11 +784,15 @@ pass by eye too.
    closes, and the one new stored field the chair granted the server veil (E-60 point 5). SENT at 22:48 UTC: Create's
    bulk buttons at rest and narrowed (SITE-PAGE CREATE R; E-62 point 3), with the chair's ruling on their case. SENT
    at 23:13 UTC: his ribbon seen from over it, on the sample page and enlarged, the earlier drawing above the new
-   (E-64). OWED TO HIM NEXT: the ribbon from over it on the minted shut pages (LOOK FRAME 4's unit M); the narrated
-   choice without its box and circles and the phone's opened list as wide as its row, in pictures (LOOK FRAME 4's unit
-   M); the kit's one underline under a verb, old beside new (LOOK LEDGER 4's K4); the bulk buttons in the row's case
-   with the held field's edges cured, in one picture (SITE-PAGE CREATE R); the doors' cures old beside new in pictures
-   at DOORS 26's close; Economics and Resources in the app (LOOK LEDGER PICTURES 1).
+   (E-64). SENT at 23:46 UTC on 2026-12-11: his own picture as the ribbon, in place on the sample page at three views
+   and enlarged on the dossier's papers (E-65). SENT at 23:49 UTC on 2026-12-11: the kit's one underline under a verb,
+   and Create's held field with no passing line between the field and its ring, each old beside new (E-66 points 1 and
+   6). OWED TO HIM NEXT: his ribbon on the minted shut pages (LOOK FRAME 4's unit M); the narrated choice without its
+   box and circles and the phone's opened list as wide as its row, in pictures (LOOK FRAME 4's unit M); the bulk
+   buttons in the row's case, in a picture (SITE-PAGE CREATE R); Power's pages old beside new, where figures and
+   colours leave (LOOK HOUSES 5; E-66 point 4); a players' People page beside the owner's (the people's first seat;
+   E-66 point 2); the doors' cures old beside new in pictures at DOORS 26's close; Economics and Resources in the app
+   (LOOK LEDGER PICTURES 1).
 
 ## What stays the owner's alone
 

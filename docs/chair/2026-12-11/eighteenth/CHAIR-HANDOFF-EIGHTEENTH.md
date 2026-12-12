@@ -3603,3 +3603,121 @@ The pick-up file beside this one is kept current; this file is the record of rul
     pixel; the four widths measured; pictures of the shut page pushed alone, their sha to the chair. Told by message.
     If the owner changes the ribbon again before that minting, this record's file changes again, and the seat takes it
     as it then stands, by the sha256 the newest entry names.
+- **E-65 THE OWNER GAVE HIS OWN PICTURE TO BE THE RIBBON; THE DRAWN RIBBON IS WITHDRAWN; THE CHAIR CUT THE RIBBON OUT
+  AND LAID ITS SHADOW UNDER IT (written 00:05 UTC on 2026-12-12).**
+  - 1. HIS WORDS, in their order, each time read from the session's transcript. EVERY TIME NAMED IN THIS ENTRY IS OF
+    2026-12-11, the day before its writing. (a) At 23:15 UTC, his seventh word on the drawn ribbon: "So have it so
+    that the gold is consistenttly spaced but not the edge. That way the edge remains red and when it tucks in right
+    before it cuts off, we can give it the illusion of blending in to itself rather than an abrupt end. Make sure that
+    the whole image remains detail, photorealistic even." (b) At 23:29 UTC, with a picture: "Here use this". (c) At
+    23:37 UTC: "But add the shadow effects back in however appropriate once it's in the dossier". (d) At 23:38 UTC,
+    with a second picture and two links to it: "And use this instead!".
+  - 2. WHAT IS STRUCK AND WHAT STANDS.
+    - (a) STRUCK: in E-54 point 2 (b), "no picture file": the ribbon is a picture now. E-57 point 3 (a) to (d), as
+      E-64 point 3 (a) to (e) redrew them: the chair's drawing, its detail, its five tones, and what a page needed to
+      know of its file. E-64 point 5: point 6 below stands in its place. The file `ribbon/ribbon-unrolled.svg`, its
+      generator and its picture leave this folder with this entry; they are this record's history at bb8bbfa2f6. The
+      seventh word was being drawn when the first picture came: that drawing was not finished and nothing of it is
+      kept.
+    - (b) STANDS: of E-54 point 2, (a), (d) as E-57 point 3 (f) amended it, (f), (g) and (h): nothing else is left of
+      the shut rail, no word is drawn, it is a real control with its three spoken names, it is there only while the
+      rail is shut, there is none on a phone, and it is the one exception to his standing word on icons, by his own
+      order, and leave for no other. Of E-57 point 3, (e) and (f): its place, the guarantee at its four widths, the
+      box as the pressable area, the lift, nothing moving under reduced motion.
+    - (c) His picture carries what his seven words asked: the ribbon lying, a little winding, its forked tail towards
+      the page, the roll at its left end and under it, seen from over it, a gold thread a steady way in from each
+      edge, the edge red.
+  - 3. THE RIBBON IS THE OWNER'S SECOND PICTURE: a picture he made and gave in this chat, 1840 by 854 px, kept here as
+    `ribbon/ribbon-source-from-the-owner.png`, its pixels as given and nothing else of the file (sha256
+    `9e10919704a852824e0d78c5178136986c5196d4538f22efdca20041f4110b8d`). The two links open the same picture at a
+    smaller size (opened by the chair and looked at beside it; not kept). The first picture is not used and not kept.
+  - 4. THE CUT-OUT is the chair's work, by `ribbon/ribbon-cutout.py` (sha256
+    `6e209aea9d71609015f2252dc9129404cfaf0a42e1f191332be97fc60e7e758c`), which makes both layers from the source byte
+    for byte (run again from this folder and compared). (a) `ribbon/ribbon-body.png` (sha256
+    `bb5238c4b0c0afc517b3d5a5b95d985b0dcc4c7e8e0e6a9dc247872e959b48d7`): the ribbon alone on a see-through ground, 216
+    by 96 px, which is its box at four times. NOTHING OF THE PICTURE'S TAN PAPER IS KEPT: the paper keeps its original
+    colour, his standing word. (b) `ribbon/ribbon-shadow.png` (sha256
+    `119a24dbbfb4339c3a6e3a98b7f0edde45777d7854d512a1b71ac2fb80ccd063`): the shadow the ribbon throws in his picture,
+    as one warm dark see-through layer of the same size, to lie under the body. Its depth is the picture's own: the
+    chair looked at it on the page and left it so, and may lay it lighter by the tool's one figure. Under the body the
+    shade is carried in from its rim, so that a copy of it moved a little has no hole. (c) THE PLACE: the same box as
+    the drawing's, 54 by 24 css px, the sheet's left edge at x = 18 of it; the roll's left side at x = 3, the tail's
+    farthest tip at x = 52; the body from y = 6.8 to 16, the shade to 19.3. Nothing of either layer lies outside the
+    box, so the figures of the guarantee stand as E-57 point 3 (e) has them. The band is about 6.5 px wide where the
+    drawing's was 5.2.
+  - 5. LOOKED AT BY THE CHAIR on the sample page `look-frame-rail-shut-city` at 1440 (at rest and scrolled) and at
+    1024 (scrolled): it covers no word and no rule. SENT TO THE OWNER at 23:46 UTC with no question:
+    `ribbon/ribbon-in-place-on-the-dossier.png` (the three views at the page's real size, and the ribbon at twelve
+    times on the dossier's two papers). TOLD TO HIM, as what follows from its being a picture: its red is the
+    picture's own and no longer follows the look's rubric colour, and it is a little bolder than the drawing.
+  - 6. THE PAGE'S NEEDS, for LOOK FRAME 4's unit M (held by the chair's message of 23:32 UTC until this entry): (a)
+    the two layers taken whole, the shade under the body, each filling the box; (b) the lift as built, on a second
+    copy of the shade's layer where the drawing had a second copy of its nearer shadow; (c) no word; hidden from a
+    screen reader; reduced motion as built; (d) MEASURED FIRST, and told to the chair before it is built: how a page
+    of the app and a minted sample page carry a picture file, from the same origin and with the page's content
+    security policy not widened; (e) the drawing's markup module and the proofs that rest on it leave in the same
+    unit; in their place, a proof that the page's ribbon is these two files, byte for byte, and that at rest the page
+    draws them as the same browser draws them alone in the same box, pixel for pixel; (f) the four widths measured
+    again, and pictures of the shut pages pushed alone, their sha to the chair.
+- **E-66 LOOK LEDGER 4 CLOSED; SERVER-VEIL 17 SEATED; THE PEOPLE'S STOP AND POWER'S FORMS RULED; THE BAR'S PART BUILT;
+  CREATE'S THREE CURES (written 00:05 UTC on 2026-12-12).**
+  - 1. EVERY TIME NAMED IN THIS ENTRY IS OF 2026-12-11, the day before its writing. LOOK LEDGER 4 CLOSED `LOOK LEDGER
+    4 BUILT e452acf058` (its message of 23:32 UTC). READ BY THE CHAIR at 23:47 UTC: the session idle with nothing
+    unpushed; the look's lane by name at 302143f90b7da8258301623ffbb8705726fa6e41, the close's commit. The harness
+    counted 383,000 where its own estimate was 280,000. WHAT IT BUILT: K3 and K4 (E-63); THE ONE MINTING `99cf50e615`
+    (37 look pages; with the old sheet put back each old page comes back byte for byte; 48 of 74 pictures identical,
+    and in the 26 that differ every changed pixel lies under a verb); K4's picture pair `7c8333e2d2`; unit M, the
+    measure of People and of Relationships, whole in `look-people/STATE.md` on the look's lane; nothing of the people
+    built. RULED: (a) K4 leaves the launch verb inside a page with no line of its own, which the seat named: ACCEPTED,
+    its ground marks it; (b) the pair was looked at by the chair and sent to the owner at 23:49 UTC, old beside new.
+  - 2. THE PEOPLE'S STOP IS RULED. The seat stopped at its measure's last row: every People page shown so far is the
+    owner's page, and no players' form of People was ever drawn. RULED: (a) each part's players' form is taken from
+    the live tab's own expression for it, part by part, as conditions 1 and 2 of the pattern order; (b) a players'
+    People page is drawn and shown, to the chair and then to the owner beside the owner's page, BEFORE the twin is
+    built (the first condition of a switch, met early). (c) The forms of People and of Relationships, the controls
+    that carry a glyph, and where the people's branch is cut are ruled in the people's first brief, which is owed. (d)
+    ONE FINDING OF THE SEAT CAME BY MESSAGE ONLY, of the veil's class and unchecked: it is in no file; it goes by
+    pointer and by guarantee to the people's builder and to a security reader. (e) A LIVE FAULT NAMED, not the look's:
+    on Relationships' neighbour cards a plot hook's mark is printed as the characters of its code, on both faces
+    (`Primitives.jsx`, the plot hook); it joins the site-defects lane's list.
+  - 3. SERVER-VEIL 17 IS SEATED: 23:48 UTC, `session_01FE9mEwAvfG7TLTpCF5X6i2`, on `lane/server-veil-2026-12-06` at
+    8d174b51b29e492397d60a5fbb217e05c041ec25 (read by name at 23:47 UTC, its predecessor idle with nothing unpushed),
+    the record at bb8bbfa2f68d1d6588dd5591ccb6bedb6251a459, by pointer and by guarantee, its seating message of the
+    five parts as E-49 point 3 orders. It took the place LOOK LEDGER 4 left, as E-62 point 4 (c) ordered. THE COUNT IS
+    FOUR: SITE-PAGE CREATE R, LOOK HOUSES 5, LOOK FRAME 4, SERVER-VEIL 17. The look's third lane takes the next place
+    that frees: LOOK LEDGER PICTURES 1, then the people's first seat.
+  - 4. LOOK HOUSES 5. (a) THE KIT'S THREE PICKS stand on the houses' branch (`28e0ec9641`, `598c724262`,
+    `65f91c0424`). Institutions' guard then failed on one kind alone, two classes of the house's own button on K1's
+    "?"; the seat's cure is one line of the guard (`a4b6c898f6`), read by the chair: ACCEPTED (the two classes are the
+    button's marks, the same on every button, as Services' guard already names them; the plant still reds). (b)
+    POWER'S STEP 0 IS MEASURED (nine rows, in the lane's STATE) AND ITS FORMS ARE RULED, by message at 23:53 UTC and
+    here. THE FIGURES: a power's share is PRINTED ONCE, on its roster row, as the live roster row prints it, blank
+    where it is not known (it is the record's declared whole share, and the head's tail says what it is); the
+    legitimacy score is not printed: the kit's Rating, its word the label, its measure drawn to the score; a rung's
+    standing is not printed: a Schedule of rank, name and the Rating's measure alone, the rank carrying the order for
+    a screen reader (if the kit refuses a Rating with no word, that is a STOP); the churn's figure is not printed: the
+    churn word alone. Each figure not printed is a line of the guard's pending list resting on this point. THE SEAT'S
+    STOP (the prose-numerics baseline, which only shrinks) is answered so: THE SHARE'S OWN ROW IS APPENDED AND NO
+    CEILING IS RAISED (E-21 point 5's form); the file stands red by that row, listed for the signing; more than that
+    row is a STOP. WHAT NO DEVICE CARRIED: the distribution bar is NOT DRAWN; the factions' colours are NONE anywhere,
+    a power being known by its name; the kinds of tie are the group's label with its count and the direction a clerk's
+    word, with no glyph and no colour; chips and badges are clerk's words, unboxed; coloured edges and grounds are
+    NONE but one, the Entry's rubric rule on a power in a legitimacy crisis, which stands for the live mark, tint and
+    ground together; the jump control is the kit's Verb, its words alone. The pending list as the seat wrote it is
+    accepted; the kinds no town carries are hand-built; the blocs and the narrative note stand NOT RUN, named; a
+    census row for each drawn measure is appended in the lane's own block, and a pinned total that would rise is a
+    STOP; three births a size in every run of the guard, sixty in the long run.
+  - 5. LOOK FRAME 4, UNIT C IS BUILT: the bar's guard alone and red `ba4b4c15c6` (16 of 16), the part green
+    `537b57fe41` (`src/components/organic/DossierBar.jsx` with its sheet), mounted by nothing; read by the chair (43
+    lines: the seal as the live bar draws it, the name unless its host prints the same words, the tier, the population
+    and the route, the threat and the stress as clerk's words, no control; it reads no store). Its guard runs every
+    visitor's state of the table on both fixture towns, seven hand-built cases and the corpus of sixty in under five
+    minutes; its corpus arm was not run under the plants and is named so. ITS READING IS ACCEPTED: condition 9, the
+    pages minted as the app mounts the part, rides unit M's one minting. So the second condition of a switch has its
+    part; no tab is switched by it.
+  - 6. SITE-PAGE CREATE R: the three bulk words in the row's case `687c7eba8`; cures (f) and (j) `06d3519c1` (several
+    words match in any order; spaces at a text's ends count for nothing, and a text of spaces is no text); THE HELD
+    FIELD'S EDGES CURED `db40d917b`, one rule of Create's stylesheet, read by the chair: while the held field has the
+    focus a ground of the page's own colour lies under the field and its ring, so no passing line shows between them
+    nor in the seam under the navigation; its picture `9b6535b58` looked at and sent to the owner at 23:49 UTC, old
+    above new. The line that passes below the ring, cut by it, stands as told to him. It goes on with its next cure.
