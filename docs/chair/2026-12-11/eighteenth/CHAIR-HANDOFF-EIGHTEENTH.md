@@ -8253,3 +8253,89 @@ The pick-up file beside this one is kept current; this file is the record of rul
     builder; T-68's table.
   - 9. THE OWNER: two notes at about 12:33 and 12:37 UTC, with no question; Create's picture at 12:53 UTC. No word of
     his since 05:36:55 UTC.
+- **E-113 THE MEASURE'S FIRST FIND: A HOUSE'S OWN GROUND LOSES ITS CAUSE, AND E-110 POINT 5 (b) IS CORRECTED; ARMS TO
+  ORDER ACCEPTED; THE SUPPLY BUILDER'S COUNT READ BY AN INTERRUPT; THE VEIL'S FIRST CURE ON ITS LANE; CREATE'S CURE
+  (h) ACCEPTED (written 13:11 UTC on 2026-12-12).**
+  - 1. PUSH 109 LANDED at 13:02:20 UTC: the record's remote equal to its head at
+    `d82f3bba9fc10aa273d31a0e97d96f7c5565326c` (E-112). The hook exited 0.
+  - 2. THE ENGINE STEP'S MEASURE.
+    - (a) ITS FIRST MESSAGE (queued 13:03:51 UTC): its checkout stood at the commit its seating named; its branch is
+      cut there and lands with its first row; the five supply files 718 of 718; the base's reds equal to the builder's
+      named set, both walkers green. First sights: the function that derives a town's exports from its chains draws
+      nothing by chance (two outputs a chain, twelve on the list, ten brought in); the lists' chance enters through
+      the houses drawn; the withholding law is applied after each draw, so a withheld house consumes its draw.
+    - (b) ITS FIND (queued 13:07:05 UTC), READ BY THE CHAIR IN THE LINES AT THE ACCOUNT'S TIP AND RIGHT: in the
+      account, the branch that names the cause of an unmet need on a house's own ground (`noGround`, `groundSpent`)
+      pushes the cause and returns before the need's own list of causes is written. The laws read that list. So every
+      such need counts as a breach of law 1 in no class. COUNTED by the measure at `cd71eacbac` (data): law 1's 202
+      unmet breaches in no class are ALL such needs: the stone quarry 85, the salt works 50, the mine 36, the
+      open-cast mine 7, common grazing land 10, and 14 more on the living land. By its own tool: houses that win a
+      deposit where the record names no such ground, 125 in 110 towns (the quarry 57, the salt works 48, the mine 13,
+      the open-cast mine 7); houses that win a deposit on a named ground that is spent, 57 (the quarry 32, the mine
+      23, the salt works 2).
+    - (c) E-110 POINT 5 (b) IS CORRECTED (rule 18). The chair wrote there that the laws put such a need in a lawful
+      class, from reading the laws' function alone. The function says so; the account never hands it the cause. The
+      fault was the chair's: a claim about two files made from one. JOINER ITEM 52 of the pick-up file is corrected
+      with it.
+    - (d) RULED, sent to the account's builder and to the measure at 13:09 UTC. UNIT C, next after S2 and before H,
+      pushed alone, red first: A NEED ON A HOUSE'S OWN GROUND CARRIES ITS CAUSE as every other need does. AND THE LAWS
+      NAME THE TWO APART, in place of the line that puts both in one class: `groundSpent` (a named ground of its own,
+      or its named stand-in, is spent) is LAWFUL, a class under its own name: the page can say that the ground is
+      worked out and the house stands short. `noGround` (the record names no ground of its own and no stand-in; after
+      the living land's rule and unit S2 it is left to the houses that win a deposit) is A BREACH, not a class: it is
+      the draw's fault, and the laws' table counts it under its own label. SO THE ENGINE STEP'S BAR NEEDS NO SECOND
+      CLAUSE: zero breaches outside a lawful class says it. If the living land shows a `noGround` after S2, the houses
+      are named to the chair.
+    - (e) FOR THE MEASURE'S ROWS: `noGround` by its maker (which step of the draw gives such a house to a town without
+      the ground, by house and by tier, and what the draw would have to read never to do it), beside its mirror of
+      E-112 point 4 (b). The two together are the draw's part of M8. One fault of the seat named: a message headed
+      with a time it had not read.
+  - 3. SUPPLY 4.
+    - (a) UNIT K2, `08dfa07c49b8538d1d4b4b3a8e4262a4f58c0df5` (queued 13:06:13 UTC): A GOOD MADE TO ORDER (E-111 point
+      2 (b)). The recipes' diff, the account's diff and both arms READ WHOLE by the chair. A closed field of the
+      recipe names the goods a house makes to order (carried goods, never also its trade); such a good is a home
+      source for every taker here; taken, it is used and never sold; untaken, it is not made, on no list and not among
+      what the house makes. ACCEPTED, WITH THE SEAT'S READING: a house's use is a taker (E-112 point 5 (e)); the
+      townsfolk's blanket use of the finished goods made here is not, or every smith's arms would be taken; the
+      townsfolk's named wants are.
+    - (b) ONE CORRECTION BY THE CHAIR: THE SOLD LIST NAMES AS A GOOD'S MAKERS ONLY THE HOUSES WHOSE TRADE IT IS.
+      Beside a house whose trade is arms the arm's export named the smith as well; the smith's arms are made to order
+      and never sold. One assertion and its line, with the next commit.
+    - (c) ITS PROOF (data): red at its base 2 of 377; the five files 720 of 720; plants K13, K14 and P53 to P56 red
+      with every earlier plant, the files' hashes equal after; the walkers 61 of 61; the ratchet 167, strict 1113,
+      lint 0. THE RUN, old (`1b02459930`) beside new: ARMS SOLD BY TIER FROM 0, 0, 31, 42, 45, 11 BACK TO 0, 0, 0, 0,
+      40, 11, every difference gone; law 2 10,741 to 10,692; law 10 15,845 to 15,796; law 4 1,153 to 1,160 (today's
+      record sells arms in 7 more towns where no one takes the smith's arms: the engine step's); the houses unmoved;
+      the median sold in a town 17 to 16; the owner's city unmoved (it has no blacksmith).
+    - (d) ITS COUNT, READ BY AN INTERRUPT. The seat had worked in one turn since its seating, so the harness showed no
+      count, and its own estimate rose from 215,000 to 285,000 in fifteen minutes. The chair sent one message at the
+      priority that interrupts (13:06:48 UTC): end the turn, one line back, then wait. BORNE OUT: the turn ended, the
+      line came (queued 13:07:46 UTC), and after its next turn's end at 13:08:31 UTC the harness showed 381,445. ITS
+      LINE IS NOW READ BOTH WAYS: 600,000 by the harness's count or 450,000 by its own estimate, whichever first; it
+      ends its turn with each push's message.
+    - (e) AT THE INTERRUPT unit S2 stood built and uncommitted (its arm red 1 of 63 at K2's tip, then 721 of 721,
+      plants P57 to P59 red; the seat's word): told to commit and push it as built, with the join test's case (vi) set
+      right.
+    - (f) ITS ORDER NOW: S2; unit C (point 2 (d)); H; then X's one message, at which the chair reads the count: X IS
+      BEGUN ONLY UNDER 450,000 BY THE HARNESS'S COUNT; above it X goes to a successor with a full line, and the seat
+      closes with its resume plan, the lists G and W proposed first if they fit.
+  - 4. SERVER-VEIL 19: ITS FIRST CURE STANDS ON THE LANE, `d3c58f216cd24bfa104402ffa8091965285f2f46` (the lane by name
+    at 13:10 UTC): R1, by label: CURED, the builder's word, its arm 3 of 3 and red first at its base. THE CHAIR READ
+    THE COMMIT'S PUBLIC TEXT (its section of the lane's STATE, the arm's titles, the comments): each says what is
+    guaranteed and whether it stands, nothing of where. No message of the seat on it has come yet; nothing more is
+    recorded until the third reader has read the cure.
+  - 5. SITE-PAGE CREATE T: CURE (h), `562dd50204197ec39e65d40d2845d75cae500c86` (queued 13:02:34 UTC): "nothing is
+    stored" is proven as the suite runs. A test's text only, READ WHOLE by the chair: each of the two storage arms
+    sets its own start (both storages emptied, one known pair seeded in each), reads the seed back, and compares every
+    name and value of both storages before and after. ACCEPTED (sent 13:04 UTC): the old arms compared names alone, on
+    a storage that carried over from the tests before. Its proof (data): each find reproduced at the old arms; 55
+    passed; the plants red in the file's run and alone; the product file's hash equal after. NEXT: the echo's measure,
+    then its close; the place it frees goes to the people's pages.
+  - 6. THE PEOPLE'S TWIN, ITS OWN THREE FILES READ WHOLE BY THE CHAIR (the view, the roll, the sheet): consistent with
+    the forms as ruled; nothing to rule before the pages. To look at on the pages: the lead line's height with the pin
+    as a verb at its end (K7); the mark that clears the filter; the mark at the lead's end; the group labels with
+    their counts. The successor's seating message is drafted.
+  - 7. THE OWNER: his private notes went to him as a file at 13:02 UTC, part 21q new; a closing note after it with no
+    question. No word of his since 05:36:55 UTC.
+  - 8. THE COUNT IS FOUR: SUPPLY 4, SERVER-VEIL 19, SITE-PAGE CREATE T, ENGINE STEP MEASURE 1. The queue stands as
+    E-112 point 8 has it.
