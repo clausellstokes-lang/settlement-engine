@@ -1428,7 +1428,13 @@ through the production door, an unmarked share beside a marked control; the writ
 fact went to the chair by message. Nothing is built for it.
 | label | word |
 | --- | --- |
-| UNMARKED | not applied (the fact and its writers by message; the chair rules) |
+| UNMARKED, the gallery road's page | not applied |
+| UNMARKED, the party link's page | applied |
+| UNMARKED, the shared map member's page | applied |
+RULED (the chair's message of 00:38 UTC, point 4): the fact stands; ONE CURE FOR A SUCCESSOR, at the page's own door (A
+SHARE THAT CARRIES NO VEIL MARK IS SHOWN, ON EVERY ROAD, AS A SHARE MARKED WITH THE DEFAULT SET; no migration, nothing
+stored, no writer changed; arm red first with its plant); what the served copy carries of the default set is outside this
+lane's guarantee (named to the owner by the chair).
 
 ## UNIT 3, FORMER: MEASURED; THE CURE IS A STOP (written 2026-12-12 00:28 UTC)
 THE FIELD NAMED: `formerNames`, on a power's row (`powerStructure.factions[]`), a list of the names the power carried
@@ -1438,7 +1444,7 @@ The table (a) to (d) went to the chair by message; its labels:
 | --- | --- |
 | (a) the writers that rename a power | measured: two would write it; three named, with why they cannot |
 | (b) where a served copy is made | measured, both roads, server and client; a question of Reveal DM sent for a ruling |
-| (c) the censuses that pin the row's fields | STOP: the reader-with-no-writer ratchet would take a NEW row (EXECUTED with a scratch read of the field in the twin, then restored); the raise is the owner's |
+| (c) the censuses that pin the row's fields | STOP: the reader-with-no-writer ratchet would take a NEW row (EXECUTED with a scratch read of the field in the twin, then restored); the STOP IS LIFTED for a successor by the chair (00:38 UTC, point 6): an explained writer, admitted tagged at the landing (RATCHET below) |
 | (d) save and load | holds (the load normalizer, executed); the maker's own export named, not changed |
 A NAMED LIMIT (the chair's E-60 point 5 (c)): a power renamed before the field exists keeps no memory of its earlier name.
 Nothing has shipped, so no record is owed a cure.
@@ -1448,7 +1454,10 @@ BUILT FOR UNIT 3: nothing (the start file: a pinned total that would rise is a S
 | label | word |
 | --- | --- |
 | STALE-KEY | did not hold at 8d174b51b; CURED (9246a2ee0) |
-| REACH | does not hold; not cured, the chair's to rule (sent by message) |
+| REACH | does not hold beyond a town that hides a power; outside the lane's guarantee by the chair's ruling; not cured |
+The shared map member's road: not measured.
+KINDS THE CURE DOES NOT ADDRESS (they stand as before, by the chair's ruling): the grouping addresses (`tab`, `block`), the
+class switches (`class`), and a card or field address of a kind outside the veil's seven card kinds.
 THE GUARANTEE (the ruling's words): A KEY IS AN ADDRESS. ON A TOWN WHOSE MAKER HID A POWER, AN ENTRY OF A MAKER'S OVERRIDES
 WHOSE KEY (EVERY KEY BUT THE RESERVED ONE) NAMES NO PERSON THE SERVED PAGE DRAWS AND NO PERSON OF THE RECORD LEAVES THE
 SERVED COPY WHOLE, ON EVERY ROAD, WHETHER THE SHARE IS MARKED OR NOT. No key is renamed or minted; the stored row is
@@ -1465,5 +1474,24 @@ Restored: 217 sha256 a6616f2b7934110ccb2f672828d61a2fc2dcc4c952308458e4917d70db1
 146e510046ffd51228e4612d5c81016eafa4b28fcfb5c165e5e7073ca02359a0, each equal before and after. (The four plants of
 unit 1 were run at 2685ac3f0, on the code before this clause.)
 GREEN BY NAME at 9246a2ee0 (one run, 310 of 310): the list of unit 1 above. `typecheck:domain:strict` (1113, the ceiling);
-eslint on the changed files. The sixth red (the reader-with-no-writer ratchet) as at the base: this clause reads no new key.
+eslint on the changed files. The sixth red (the reader-with-no-writer ratchet): not re-run at 9246a2ee0 (its clause reads no field of a record, by code).
 NEXT: the hash run (8d174b51b against 9246a2ee0) and the md5 table; then the close.
+
+## RATCHET (the chair's ruling of 00:38 UTC on 2026-12-12, points 5 and 6; written 2026-12-12 00:51 UTC)
+The reader-with-no-writer ratchet (`node scripts/check-observed-shape-readers.mjs`) is red on this lane by name, on exactly
+these identities. NO HAND ON THE LANE CURES IT: they are admitted by the ratchet's own governed write at the lane's
+landing, in ONE rung for the lane's cause, minted by the landing's builder on the joined tree; the chair signs its figures.
+| identity | file | count | brought by | class |
+| --- | --- | --- | --- | --- |
+| `covert on factions` | `src/domain/display/unseenCaptureIds.js` | 1 | 384ec364e (SERVER-VEIL 15) | the twin's read of a mark the served copy's own rule drops wherever it stands (it mirrors the server's reading of the kept entities); no writer of the product puts it on this shape |
+| `covert on powerStructure` | `src/domain/display/unseenCaptureIds.js` | 1 | 384ec364e (SERVER-VEIL 15) | the same read, one level up |
+| `formerNames on factions` (TO COME, unit 3) | `src/domain/display/unseenCaptureIds.js` | 1 when built | unit 3's cure (a successor) | an EXPLAINED WRITER: the maker's rename writes it and the generated corpus runs no rename; admitted tagged in the same rung |
+THE TOOL'S OWN REPORT LINES (at 8d174b51b and at 2685ac3f0 alike, executed; the tool prints a long dash where " - " stands):
+  src/domain/display/unseenCaptureIds.js: read(s) of a key no writer produces, outside the frozen inventory:
+      NEW      covert on factions - 1 read(s); this file has no frozen row for it (ceiling 0)
+      NEW      covert on powerStructure - 1 read(s); this file has no frozen row for it (ceiling 0)
+  and, with a scratch read of the field (executed, then restored):
+      NEW      formerNames on factions - 1 read(s); this file has no frozen row for it (ceiling 0)
+Besides these the tool prints four "STALE ROW" notes on `src/domain/dossier/realmEntityWeb.js`, not this lane's file.
+A SUCCESSOR CONFIRMS THE CLASS by execution with one made record (the chain and the twin agree on a power's row that carries
+the mark); a disagreement is a find, by message.
