@@ -3403,3 +3403,38 @@ differs (the three labels set in capitals by style). Looked at before the push: 
 headings on the paper as the constraints' section does; "Forge a draft" is the one gold thing at the foot; the small blank
 box at the left edge is in both trees.
 RESUME PLAN, CURRENT: row 3 and its picture built; row 4, the desk base retired, next.
+
+### ROW 4, THE DESK BASE RETIRED (E-133 row 4; H's plan point 1 (f)): BUILT (this commit; tests only)
+GUARANTEE: IN DESIGNER MODE AT A DESK, THE PANEL'S FOUR PARTS ARE EACH A SECTION OF THE SHEET UNDER THE GRAMMAR'S H2
+(CHARACTER, FOUNDATIONS, INSTITUTIONS SERVICES AND TRADE, PLACE IN REGION, THE LAST A MEMBER'S ALONE), AND WITH EVERY FOLD
+OPENED AND EVERY PANEL'S GROUPS OPENED NOTHING IN THEM DRAWS A CARD, BAND, CORNER OR SHADOW OR SETS TEXT UNDER 14 PX. NO PART
+IS HELD TO AN OLD RENDER ANY MORE: THE BUILT FORM IS HELD WHOLE.
+THE MEANS: the two arms "advanced, desk, <tier>: the parts not yet rebuilt are equal to the base" and
+`tests/components/createFormFrame.advancedDesk.base.json` (the render taken at 4d1d4d2f2) are gone. Two arms "advanced,
+desk, <tier>: the panel is the sheet's four sections; every fold opened, no card, band, corner, shadow or text under 14 px"
+take their place. Each renders the whole page, reads the four parts' sections and their h2s in order (a free account's
+fourth part is empty), opens Fine-tune and the three folds (all four `aria-expanded` true), opens every group head inside
+the folds (more than ten), and runs `drawsNothing` over each part, the Help marks left out as the other arms leave them.
+`REBUILT` (every part in it since row 3) and the unused `LayeredConfigurationPanel` import go with the old arm; `PARTS` now
+names the four headings.
+RED AT THE BASE (8dbd0d7973, before (f), the new arm alone put in): the premium arm red (its fourth part was a card, so no
+section and no h2), the free arm green there (a free account is shown no Place in Region at either tree). GREEN here: the
+file 33 of 33 (two arms out, two in).
+PLANTS, each red, the file restored and its sha256 read equal after (`LayeredConfigurationPanel.jsx` 58c5e8fd01f561fd,
+`InstitutionalGrid.jsx` cacadda16757c3e4):
+- Q1, Foundations' section drawn without `cr-section`: both arms red, "the four sections".
+- Q2, Institutions' "excl." given 11 px: both arms red, "no text under 14 px (part 3", seen only because the arm opens
+  every category.
+GATES by name: the 67 files in the scratch tree of this commit's files (21:58 to 22:08 UTC): 64 green; the three base
+reds failed as at the base, their failure blocks identical (78df3013, ace4fb86, 5956dd0b); testRatchet 86 of 86.
+eslint clean on the test file. (No product file changed, so no walk runs: no request can move.)
+THE READER'S TABLE, ADDED (the text of the edited test, old beside new):
+| file | old (its guarantee) | new (its guarantee) |
+|---|---|---|
+| tests/components/createFormFrame.test.jsx | "advanced, desk, <tier>: the parts not yet rebuilt are equal to the base": `LayeredConfigurationPanel` rendered alone; four parts at the base and the tip; each part not in `REBUILT` equal byte for byte to `ADVANCED_DESK_BASE[tier]` (React's ids read as one). Since row 3 every part was in `REBUILT`, so it held only the count of four. | "advanced, desk, <tier>: the panel is the sheet's four sections; every fold opened, no card, band, corner, shadow or text under 14 px": the whole page rendered; four parts; each a `.sg-sheet section.cr-section` whose h2 reads, in order, Character, Foundations, Institutions, services and trade, Place in Region (a free account's fourth part empty); Fine-tune and the three folds opened, every group head inside them opened; `drawsNothing` over each part |
+| tests/components/createFormFrame.test.jsx | `const PARTS = ['character', 'config', 'constraints', 'place']; const REBUILT = [...]` and the block's comment "SECTION BY SECTION" | `const PARTS = ['Character', 'Foundations', 'Institutions, services and trade', 'Place in Region']`; the comment says the built form is held whole and names the retired base |
+| tests/components/createFormFrame.advancedDesk.base.json | the base render (free and premium) taken at 4d1d4d2f2 | removed (history keeps it) |
+FOR THE OWNER (row 4): nothing a person sees changes; the proof no longer compares any part of Designer mode with an old
+render, and instead holds the whole built form, every fold and group opened.
+NO PRODUCT FILE CHANGES. No request, census row, word or stored key moves.
+RESUME PLAN, CURRENT: rows 3 and 4 built, row 3's picture pushed; row 5, the pictures removed, next; then row 6, the echo.

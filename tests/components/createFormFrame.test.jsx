@@ -31,8 +31,6 @@ vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
 import { useStore } from '../../src/store/index.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
 import { resolveViewBackground } from '../../src/config/pageBackgrounds.js';
-import LayeredConfigurationPanel from '../../src/components/generate/LayeredConfigurationPanel.jsx';
-import ADVANCED_DESK_BASE from './createFormFrame.advancedDesk.base.json';
 import Disclosure from '../../src/components/primitives/Disclosure.jsx';
 import DISCLOSURE_BASE from './createFormFrame.disclosureDefault.base.json';
 import Button from '../../src/components/primitives/Button.jsx';
@@ -182,14 +180,13 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
     });
   }
 
-  // ADVANCED AT A DESK, SECTION BY SECTION (SITE-PAGE CREATE G, 2026-12-09; F's resume plan point 1). The panel's four
-  // parts (the fieldset's children: Character, Foundations with Fine-tune, the constraints, Place in Region) are
-  // rebuilt onto the sheet one a commit. A REBUILT part is a section of the sheet with no card, band, corner or
-  // shadow drawn and no text set under 14 px in it; a part NOT YET REBUILT stays equal byte for byte to the base's
-  // (taken at 4d1d4d2f2 through the same render; React's generated ids read as one). Before this seat the whole
-  // panel was held equal to the base (the arm "advanced, desk, <tier>: the panel is equal to the base").
-  const PARTS = ['character', 'config', 'constraints', 'place'];
-  const REBUILT = ['character', 'config', 'constraints', 'place'];
+  // ADVANCED AT A DESK, ON THE SHEET (SITE-PAGE CREATE G, 2026-12-09, a part a commit; built whole at SITE-PAGE CREATE V,
+  // 2026-12-12). The panel's four parts (the fieldset's children: Character, Foundations with Fine-tune, the constraints,
+  // Place in Region) are each a section of the sheet under the grammar's h2, with no card, band, corner or shadow drawn
+  // and no text set under 14 px in them. Until every part was rebuilt, a part not yet rebuilt was held equal byte for
+  // byte to a base render taken at 4d1d4d2f2 (`createFormFrame.advancedDesk.base.json`, retired with that arm, E-133
+  // row 4); the arm below holds the built form whole in its place.
+  const PARTS = ['Character', 'Foundations', 'Institutions, services and trade', 'Place in Region'];
   const seatTier = (tier) => useStore.setState({ ...INITIAL, settlement: null, wizardMode: 'advanced', auth: { ...INITIAL.auth, tier, role: 'user', user: { id: 'u1' } } }, true);
   const partsOf = (root) => [...root.querySelector('[data-testid="pre-gen-options"]').children];
   // Nothing in a rebuilt part draws a card, a band, a corner or a shadow, or sets text under 14 px (inline: the house
@@ -208,18 +205,26 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
     }
   }
   for (const tier of ['free', 'premium']) {
-    test(`advanced, desk, ${tier}: the parts not yet rebuilt are equal to the base`, () => {
+    test(`advanced, desk, ${tier}: the panel is the sheet's four sections; every fold opened, no card, band, corner, shadow or text under 14 px`, () => {
       M.mobile = false;
       seatTier(tier);
-      const { container } = render(<LayeredConfigurationPanel mode="advanced" />);
-      const ids = (html) => html.replace(/_r_[0-9a-z]+_/g, '_r_id_'); // React's useId counter runs across renders
-      const base = document.createElement('div');
-      base.innerHTML = ADVANCED_DESK_BASE[tier];
-      const was = partsOf(base); const now = partsOf(container);
-      expect([was.length, now.length], 'four parts, base and tip').toEqual([4, 4]);
-      PARTS.forEach((name, i) => {
-        if (!REBUILT.includes(name)) expect(ids(now[i].outerHTML), `${name} is today's`).toBe(ids(was[i].outerHTML));
-      });
+      const { container } = render(<GenerateWizard isMobile={false} />);
+      const parts = partsOf(container);
+      expect(parts.length, 'four parts').toBe(4);
+      // Place in Region is a member's: a free account is shown none of it while the Realm and custom content are closed
+      const sections = parts.map((p) => (p.matches('section') ? p : p.querySelector(':scope > section')));
+      const drawn = tier === 'premium' ? PARTS : PARTS.slice(0, 3);
+      expect(parts[3].children.length, 'Place in Region: a member\'s alone').toBe(tier === 'premium' ? 1 : 0);
+      expect(sections.slice(0, drawn.length).map((sec) => sec?.matches('.sg-sheet section.cr-section') && sec.querySelector(':scope > h2')?.firstChild.textContent))
+        .toEqual(drawn);
+      // every fold opened: Fine-tune and the three constraint folds, then each panel's groups by their heads
+      for (const head of [...container.querySelectorAll('[data-testid="pre-gen-options"] section.sheet-fold > button[aria-expanded="false"]')]) fireEvent.click(head);
+      expect([...container.querySelectorAll('section.sheet-fold > button')].map((b) => b.getAttribute('aria-expanded')))
+        .toEqual(['true', 'true', 'true', 'true']);
+      for (const head of [...container.querySelectorAll('.sheet-fold-body button[aria-expanded="false"]:not([aria-label^="Help: "])')]) fireEvent.click(head);
+      expect(container.querySelectorAll('.sheet-fold-body button[aria-expanded="true"]').length, 'the panels\' groups opened').toBeGreaterThan(10);
+      const helpOwn = (el) => !!el.closest('button[aria-label^="Help: "]');
+      parts.forEach((part, k) => drawsNothing(part, `part ${k + 1}`, helpOwn));
     });
 
     test(`advanced, desk, ${tier}: Character is a section of the sheet; no card, band, corner, shadow or text under 14 px`, () => {
