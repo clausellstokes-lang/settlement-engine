@@ -77,6 +77,54 @@ writerReach's figures, OLD BESIDE NEW (this lane's tree holds unit 2, so they di
 
 FOR THE CHAIR'S SIGNING: the 307 rows, the one field `economicState.factionWants` alone moving.
 
+PUSHED `05f669de0c` with the merge (hook exit 0); THE BASE SENT to the chair (one message, after the push).
+
+## UNIT 3A: THE MEASURE FIRST, AND A STOP (nothing of the product built; written 20:03 UTC)
+
+TOOL: `tools/u3a-forms.mjs`, TABLE `data/u3a-forms.md`. It changes nothing. It asks a reader's own test of an entry of both forms: TODAY'S LABEL (every name the goods' table resolves, 632) and THE WRITTEN FORM (a good's one printed name, `SUPPLY_GOODS[k].name`, 214 goods).
+
+(1) A SURPRISE, SENT TO THE CHAIR AT ONCE (it bears on 3b): A GOOD'S PRINTED NAME DOES NOT ALWAYS RESOLVE. `supplyGoodsOfName` indexes each good's `names` (today's labels) and the compound names, not the good's own name. So the laws' `goodsOfListName` reads nothing for 61 of the 214 printed names:
+- 34 carried: "Food", "Fruit", "Fuel", "Game", "Herbs", "Precious ore", "Farm produce", "Rags", "Reeds", "Sand", "Copper", "Linen", "Paper", "Reagents", "Rope", "Ale", "Arms", "Arrows", "Baskets", "Books", "Bows", "Candles", "Coin", "Contraband", "Enslaved people", "Fine arms", "Fine cloth", "Healing waters", "Incense", "Livery", "Maps", "Religious supplies", "Soap", "Spices";
+- 18 services and 9 conditions;
+- none resolves to another good.
+
+A list written by those names would be law 12's unresolved names, so 3b's bar (law 12 on imports at zero) cannot be met as the table stands. THE CURE IS THE SUPPLY LANE'S (its index, `src/data/supplyGoods.js`): each good's own name indexed, refused by the test where it collides. The account's lane is parked; the chair orders it. NOT MINE.
+
+(2) THE READERS WHOSE TEST IS THEIR OWN WORDS ON THE LABEL READ THE WRITTEN FORM BY THOSE WORDS ALREADY. Measured: `warIronHook.js :: warHoldsIron` (through it `warReach :: warTakesOf`, `tradeAtWork`, `houseInputAtHand`), `supplyStory.js :: importsName`, `chainWorking.js :: houseWorksGood`. No printed name answers yes where no label of its good does (GAINED none). What the written form changes is a good's MEANING, where an old label of a good carried a material's word that the good's name does not (LOST):
+- iron or metal: tools ("Metal tools"), jewellery ("Fine metalwork and jewelry");
+- clay: pottery ("clay pots");
+- grain: flour ("Processed grain");
+- wool: fine cloth ("Fine wool cloth");
+- the charcoal burner's timber: firewood ("Fuel wood").
+
+An arm "red first" on these readers cannot be had by form: a printed name such as "Iron ore" or "Salt" is read by the same words. A cure through `goodsOfListName` first would change nothing for the written form, and would move today's births wherever a LOST label stands. PROPOSED: these readers are named sound and left as they stand; the LOST meanings are named in 3b's proof as content the written list moves, each for the chair's word (most are cures in substance: "clay pots" is not clay).
+
+(3) THE READERS KEYED BY A LABEL LETTER FOR LETTER DO BREAK ON THE WRITTEN FORM. `tradeListDisplay.js`:
+- `LUXURY_BY_LABEL` (36 rows of `LUXURY_CLASS`): 21 rows are met through a good's printed name. 4 are lost: "Cut gemstones", "Dyed cloth", "Gem appraisal", "camel_herds". 11 name no good ("Spices", "Silk", "Gems", "Fine cloth" among them, item (1)).
+- `revenuesOffTheLists` (9 labels of `REVENUE_HOMES`): every one names a service ("Tolls", "Commerce", "Transport", "Healing"). The account's imports are carried goods only, so the written import list never meets them; the export list is untouched until unit 4.
+
+A cure here needs a rule: which goods a luxury row means. Reading it off the labels as `goodsOfListName` resolves them would make iron ore a luxury, through "Metal ore + gems". So that rule is the chair's, not invented.
+
+NOT MEASURED (left for the successor, by the same tool): `readerBattery :: recordHoldsGood` (a word in common, by design its own simple reader), `dossierViewModel :: outlookFactsOf`, `economyStateProse :: tradeProfilePoolKey` (the export's mark), `houseInputAtHand :: importsBring, housesWantingTradeInput`, `needNotBroughtIn :: stockHad, needListOf`, `generationCoherence :: projectionAgreementFindings` (the grain words; the "a little" mark retires at 3b), `neighbourGenerator :: getNeighbourEconomicBias` (keyed by the economy's candidate labels: expected to break), and the nine maybes of the proposal (f).
+
+STOP AT 3A, sent to the chair: (1) is the supply lane's to cure before 3b; (2) and (3) need the chair's word on what a reader of the written form means, before any reader is changed.
+
+## RESUME PLAN (ENGINE STEP 3; a successor starts here alone)
+
+Read COMMON, `prompts/START-ENGINE-STEP-3.txt`, this section, ENGINE STEP 2's and ENGINE STEP 1's below, and the record from E-128 to its end (E-132 holds this seat's seating). Then `npm ci`. Worktrees go outside the repository with `node_modules` linked (the walkers' report door `node scripts/check-writer-reach.mjs --report-to=<scratch path>` runs in any tree; `scripts/check-observed-shape-readers.mjs` refuses a shallow clone, so use the walker test by name).
+
+BUILT AND PUSHED: the base (the merge `760cdb8051`; STATE, the signed walkers' reds by name, the golden rows by hash `05f669de0c`). Then 3a's measure (the commit after this line: `tools/u3a-forms.mjs`, `data/u3a-forms.md`). NOTHING OF THE PRODUCT CHANGED BY THIS SEAT.
+
+OWED TO THE CHAIR'S WORD:
+1. The 307 golden rows of the merge (factionWants alone), for signing.
+2. `presumedThings.walker` red 1, the merge's: the beekeeper's sentence in the supply lane's `supplyRecipes.js` :228, reworded by `1f42d5e43c`. The supply lane's to cure.
+3. Item (1) above, the printed names: the supply lane's to cure before 3b.
+4. Items (2) and (3) above: the ruling on what the readers of the written form mean.
+
+NEXT, AS THE CHAIR RULES: merge the account's lane at its tip by name at the unit's start. Finish the measure of the readers not measured (item NOT MEASURED), then build 3a as ruled: each reader that breaks gets its arm, red first, with plants and the proof by field (`tools/field-proof.mjs` against the push's parent: 0 towns moved). Push 3a alone with the three walkers by name. Then 3b: the writer as E-127 point 5 rules, amended by E-128 point 5. The demand pass's append retires; the field `economicState.factionWants` stays, written by the pass. The proof gives law 12's `wantRefused` count (52 on the 720 in SUPPLY 6's run) and its plain count (358), old beside new.
+
+EVERY PUSH: both walkers by name, red by exactly THE WALKERS' REDS SIGNED BY THE CHAIR above, presumptionClasses green; an identity beyond that list is a STOP. The five supply files, the 19 gate files, ratchet 167, strict 1113, lint 0 errors.
+
 # ENGINE STEP 2
 
 `git rev-parse HEAD` at seating: `729fde65025b6c5a6f55183e4975600010fb8458` (the lane by name at seating; the expected tip, equal letter for letter; no fast-forward was needed).
