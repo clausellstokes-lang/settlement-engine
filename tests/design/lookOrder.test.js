@@ -163,10 +163,39 @@ describe('lookOrder: a list by group (E-73 point 2 (a), (c), (f))', () => {
     expect(read).toEqual([]);
     expect(groups.map((g) => [g.label, g.members.map((t) => printed.get(t)[0])])).toEqual([['Food', ['Ale', 'Bread']], ['Trade', ['Wool trade']]]);
     expect(flat.map((t) => printed.get(t)[0])).toEqual(['Ale', 'Bread', 'Wool trade']);
-    expect(() => orderByName([{ name: 3 }], (x) => x.name)).toThrow(TypeError);
+    expect(() => orderByName([{ name: {} }], (x) => x.name)).toThrow(TypeError);
   });
 
   it('(13) it draws nothing and reads no town: the file imports nothing', () => {
     expect(SOURCE).not.toMatch(/^\s*import\b|\brequire\(/m);
+  });
+
+  // THE AMENDMENT (the chair's ruling of 2026-12-12, E-76): a name and a group's label are read as the page prints them.
+  it('(14) a number is read as its digits', () => {
+    const list = [{ n: 'Ward 3' }, { n: 12 }, { n: 'Ale' }, { n: 2 }];
+    expect(orderByName(list, (x) => x.n).map((x) => x.n)).toEqual([2, 12, 'Ale', 'Ward 3']);
+    expect(compareNames(12, '12')).toBe(0);
+    expect(orderByGroup([{ n: 'a', g: 2 }, { n: 'b', g: 'Ale' }], { nameOf: (x) => x.n, groupOf: (x) => x.g }).map((g) => g.label)).toEqual(['2', 'Ale']);
+  });
+
+  it('(15) null, undefined, true and false are the empty name', () => {
+    const list = [{ n: 'Bread', id: 1 }, { n: null, id: 2 }, { n: undefined, id: 3 }, { n: true, id: 4 }, { n: false, id: 5 }];
+    expect(orderByName(list, (x) => x.n).map((x) => x.id)).toEqual([2, 3, 4, 5, 1]);
+    for (const v of [null, undefined, true, false]) expect(compareNames(v, '')).toBe(0);
+  });
+
+  it('(16) anything else throws', () => {
+    for (const v of [{}, [], () => 'x', Symbol('x'), 1n]) {
+      expect(() => orderByName([{ n: v }], (x) => x.n), String(typeof v)).toThrow(TypeError);
+      expect(() => orderByGroup([{ n: 'a', g: v }], { nameOf: (x) => x.n, groupOf: (x) => x.g }), String(typeof v)).toThrow(TypeError);
+    }
+  });
+
+  it('(17) a thing with an empty label stands in one group after every named group and before the catch-alls', () => {
+    const list = [item('Odo', 'In no power'), item('Zed', null), item('Brann', 'Wardens'), item('Ann', ''), item('Cyra', undefined), item('Aldo', 'Abbey')];
+    const groups = orderByGroup(list, { nameOf: (x) => x.name, groupOf: (x) => x.group, catchAll: ['In no power'] });
+    expect(shape(groups)).toEqual([['Abbey', ['Aldo']], ['Wardens', ['Brann']], ['', ['Ann', 'Cyra', 'Zed']], ['In no power', ['Odo']]]);
+    const scaled = orderByGroup(list, { nameOf: (x) => x.name, groupOf: (x) => x.group, sequence: ['Wardens', 'Abbey'] });
+    expect(scaled.map((g) => g.label)).toEqual(['Wardens', 'Abbey', 'In no power', '']);
   });
 });

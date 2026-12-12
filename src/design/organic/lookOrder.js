@@ -8,7 +8,8 @@
  * every other group, several such in the order the caller names them.
  *
  * A TO Z MEANS: by the name as printed; capitals and accents not counted; a leading "The", "A" or "An" not counted;
- * digits by value; equal names in the order handed; the same result on every device and in the tests. So the
+ * digits by value; equal names in the order handed; the same result on every device and in the tests. A name is read as
+ * the page prints it: a number as its digits, null, undefined, true and false as the empty name; anything else throws. So the
  * comparison is written here by code point on a folded name and asks nothing of the device's language.
  *
  * GUARANTEES (each an arm of tests/design/lookOrder.test.js with a plant that reds it): it changes nothing it is
@@ -68,13 +69,17 @@ function compareFolded(a, b) {
 }
 
 /**
+ * A name or a group's label as the page prints it: a string as itself; a number as its digits; null, undefined, true and
+ * false as the empty name (a page prints nothing for them); anything else throws.
  * @param {unknown} name
  * @param {string} what
  * @returns {string}
  */
 function printed(name, what) {
-  if (typeof name !== 'string') throw new TypeError(`lookOrder: a ${what} must be the printed string, not ${typeof name}`);
-  return name;
+  if (typeof name === 'string') return name;
+  if (typeof name === 'number') return String(name);
+  if (name === null || name === undefined || name === true || name === false) return '';
+  throw new TypeError(`lookOrder: a ${what} must be what the page prints, not ${typeof name}`);
 }
 
 /**
@@ -102,8 +107,9 @@ export function orderByName(list, nameOf) {
 
 /**
  * The things handed, by group: each group once, under the label `groupOf` gives; the groups A to Z by label, or in
- * the caller's `sequence` where it hands one (labels it does not hold follow, A to Z); the caller's `catchAll` labels
- * after every other, in the order named there; the members A to Z by `nameOf` inside each group.
+ * the caller's `sequence` where it hands one (labels it does not hold follow, A to Z); the things whose label is empty in
+ * one group after every named group, its label the empty string; the caller's `catchAll` labels after every other, in the
+ * order named there; the members A to Z by `nameOf` inside each group.
  * @template T
  * @param {readonly T[]} list
  * @param {{ nameOf: (thing: T) => string, groupOf: (thing: T) => string,
@@ -124,9 +130,10 @@ export function orderByGroup(list, how) {
   const caught = new Set(catchAll);
   const inSequence = sequence.filter((l) => byLabel.has(l) && !caught.has(l));
   const sequenced = new Set(inSequence);
-  const named = orderByName(labels.filter((l) => !sequenced.has(l) && !caught.has(l)), (l) => l);
+  const named = orderByName(labels.filter((l) => l !== '' && !sequenced.has(l) && !caught.has(l)), (l) => l);
+  const unlabelled = byLabel.has('') && !sequenced.has('') && !caught.has('') ? [''] : [];
   const last = catchAll.filter((l, at) => byLabel.has(l) && catchAll.indexOf(l) === at);
-  return [...new Set([...inSequence, ...named, ...last])].map((label) => ({
+  return [...new Set([...inSequence, ...named, ...unlabelled, ...last])].map((label) => ({
     label,
     members: orderByName(/** @type {T[]} */ (byLabel.get(label)), nameOf),
   }));
