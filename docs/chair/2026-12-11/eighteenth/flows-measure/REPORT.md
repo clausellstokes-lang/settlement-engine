@@ -241,11 +241,68 @@ named in the resume plan below and was not begun.
 
 ## PART C: WHAT A RESTATEMENT WOULD MOVE (READ; nothing built)
 
-(Written in the next push.)
+### C1. Who reads the lines, the export list and the import list
+
+152 files under `src` (tests aside) read `economicState.activeChains`, `primaryExports` or `primaryImports` (MEASURED by
+name). By reader, with what each needs of the row:
+
+| Reader | Files (READ) | Needs of the row |
+|---|---|---|
+| The Economics tab and its flow cards | `components/new/tabs/EconomicsTab.jsx`, `components/new/SupplyChainsPanel.jsx`, `components/new/tabHelpers.js`, `components/organic/proving/EconomicsLedger.jsx`, `economicsView.js` | each line's label, need, state word, ground, houses, outputs, notes; the counts by state; both trade lists |
+| The card's crisis word and the arrival scene | `domain/facts/tradeAtWork.js` (`chainCrisisStateShown`, `tradeAtWorkOf`), `facts/chainWorking.js`, `facts/chainRites.js` | state, ground, need, houses |
+| The record's other facts | `domain/facts/houseInputAtHand.js` (houses short of a good read the lines' grounds and houses), `defenseGenerator.js` (a healthy line feeds the defence), `safetyProfile.js` (criminal lines), `chainYield.js` (an impaired line yields nothing) | state, dependency, substitute, houses |
+| The display layer | 16 files of `domain/display` (the general desk, search, Resources, validation lines, the players' veil) | lines and both lists |
+| The print | `pdf/sections/SupplyChainFlow.jsx`, `EconomicsTrade.jsx`, `ResourcesProduction.jsx`, `Services.jsx`, `pdf/lib/viewModel.js`, `viewModelBodySlices.js`, `headlines.js` | as the tab |
+| The prose | 6 files of `data/dossierStateProse` and `domain/display/stateProse`; `narrativeGenerator.js` (tab economics) | lines, states, both lists |
+| The world's later turns | 9 to 14 files of `domain/worldPulse` (calamity, lifecycle, resource dynamics, supply completeness); `domain/region` (regional goods), `domain/events` | lines rebuilt; both lists as goods |
+| Editing and invariants | `domain/edit/recordInvariants.js` and two more | the count and roster of lines |
+| Out of the app | `supabase/functions/_shared/engineBundle.js` and the AI grounding, charter and output-schema bundles; `generate-narrative/prompts.ts`; migration 215 | both lists and the lines as the AI reads them |
+| Tests | 205 files read the lines, 418 the exports, 362 the imports (by name) | |
+
+### C2. What holds those lists or a line's state
+
+| Holder | What (READ) |
+|---|---|
+| The golden master | `tests/fixtures/generator-golden-master.json` over `tests/property/generatorGoldenMaster.test.js`: 525 configurations at four seeds; a restated line moves every row |
+| The look's frozen towns | `src/components/organic/samples/towns/city.town.json`, `city.ledger.json`, `thorp.town.json`, `thorp.ledger.json`, and every minted look page of Economics under `docs/samples/organic-craft/` |
+| Saved towns | `tests/fixtures/save-museum` (2 files), `tests/fixtures/legacy-saves` (1), one more fixture and one lint fixture hold the lists |
+| Censuses | the page census (`scripts/census/page-census.mjs`, its register: no row is named for lines, exports or imports by its id, but its page checks read the page these print on); the composed-prose manifest (`tests/property/dossierProseManifest.test.js`) |
+| Guards that pin a figure | the device ceilings (`tests/design/dossierDeviceCeilings.base.json`), the frozen towns' size bound (`tests/design/organicSampleTowns.test.jsx`) |
+
+Every one of these is the owner's to sign when it moves (COMMON point 8); none was touched.
+
+### C3. A tab of its own in Systems
+
+| File | What a new sub-tab touches (READ) |
+|---|---|
+| `src/components/OutputContainer.jsx` | the routes' table (`TABS`, L133-138), the groups' table (`TAB_GROUPS.systems`, L111), the tab's render case (L713) |
+| `src/components/HowToUse.jsx` | the how-to page's table of tabs (L404) |
+| `src/pdf/SettlementPDF.jsx` | the print's groups (it reads `TAB_GROUPS`) and `pdf/sections/SupplyChainFlow.jsx` |
+| `src/domain/dossier/dossierSearch.js` | the search index by tab |
+| `src/domain/display/galleryVeil.js` | the players' page and the gallery by tab |
+| `src/components/dossier/DossierNarrativeBanner.jsx` | the tabs that carry a narrative note (L30) |
+| `src/components/new/generalDeskRead.js` | the general desk's links to a tab (L146) |
+| `src/generators/narrativeGenerator.js` | a note addressed to the economics tab (L595) |
+| `src/components/organic/samples/look/LookOverview.jsx`, `registry.jsx` | the look's samples by tab |
+| Guards that count tabs | `tests/ui/dossierTabGroups.walker.test.js`, `tests/ui/dossier.smoke.test.jsx`, `tests/ui/versionsMount.test.jsx`, `tests/components/aboutCurrent.test.jsx`, `tests/design/organicSampleTowns.test.jsx`, `tests/design/dossierDeviceCeilings.test.jsx`, `tests/lint/proseNumerics.test.js`, `tests/domain/dossier/entityIndex.test.js` |
+
+No other tab links to Economics by a call naming it (MEASURED: none).
+
+### C4. The units a build would fall into (JUDGED)
+
+1. **A goods identity for supply**: one name per good, the twins joined, the 25 inputs that meet no maker given one. Moves the tables' words only; the regional catalogue is too coarse to serve.
+2. **The recipes**: per house its needs (all of), each need's sources (any of), what it makes, who can do the same work. 66 come whole from the tables; 99 want facts the owner signs.
+3. **The line as steps**: each line's houses in order; 32 mixed house lists split, 42 parted outputs given to their houses; the feeders as needs of a step; the code's second table merged or retired (20 disagreements).
+4. **State from the recipe and the one rule**: every cause kept, not the first (612 hidden today), the reasons in closed words (251 false sentences go). Moves every line's state, so every stored town: the golden master, the frozen towns, the saved fixtures.
+5. **Trade from the same account**: exports and imports as the difference of what is made and taken here; the caps and the writers that come after them ruled (250 and 130 towns past the caps today); the necessities and the 13 labels folded in.
+6. **The tab**: Supply Chains in Systems, the flows and the custom chains moved, Economics keeping its lists and one link; the files of C3, the print, the players' page; the look's pages minted again.
+7. **The owner's signing**: the golden master, the frozen towns and their size bound, the ceilings, the prose manifest, as each unit moves them.
 
 ## RESUME PLAN
 
 A successor starts here alone. The corpus: `node docs/chair/2026-12-11/eighteenth/flows-measure/tools/birth-corpus.mjs
-<scratch>/corpus.json` (87 s); every other tool names its one command in its head. Open: PART C if this section still says
-"next push"; then B7, a script outside `src` that applies `data/recipes-whole.json` and the one rule to each town and
-compares the troubled lines and houses with today's count (B1), only if it fits whole.
+<scratch>/corpus.json` (87 s); every other tool names its one command in its head. Parts A to C stand. Open: B7, a script
+outside `src` that applies `data/recipes-whole.json` and the one rule ("trouble passes down a need only where that need has
+no other sound source") to each town and compares the troubled lines and houses with today's count (B1: 4,620 lines). It
+needs a goods identity to join a need to a maker (A3): without one it would match names, which the chair ruled out, so
+its first step is to say which identity it uses.
