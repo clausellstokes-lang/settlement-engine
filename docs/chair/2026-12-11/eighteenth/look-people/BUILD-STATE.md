@@ -1,3 +1,134 @@
+`git rev-parse HEAD` at seating: 88e4dab753275dfb6fe1e66240218b897de2fbc2, read equal to `lane/dossier-look-people-2026-12-12` fetched by name at 11:20 UTC on 2026-12-12; the record at 41b197a53a.
+
+# LOOK PEOPLE 2 (the eighteenth chair; the people's own build file)
+
+Seated by the chair's message of about 11:19 UTC, 2026-12-12; start file `prompts/START-LOOK-PEOPLE-2.txt` on the record
+(written 05:12 UTC), read whole with `COMMON-EIGHTEENTH.md`. Every time here is UTC, from `date -u`, on 2026-12-12.
+
+## THE PROOFS AT SEATING (11:27 to 11:30 UTC)
+- `tests/ui/lookPatternGuard.test.jsx` (the module's proof) and the voices' seven test files (`CardVoice`, `cardVoiceSites`,
+  `voicesOnlyInTheSlot`, `cardVoiceSession`, `cardVoiceSessionPlan`, `voicesShareSilent`, `voicesFollowRiteEdit`): 43 of 43.
+- `signing-red-set.mjs`: RED 202, LIST 202, EQUAL.
+
+## THE BASE'S REDS, BY NAME (sent to the chair at 11:30 UTC)
+The 25 walker files of the houses' gate list (the 21 walkers LOOK HOUSES 3 named, with `organicSamples`,
+`organicHousesTowns`, `organicOneForm`, `organicVoice`), run by name at 88e4dab753 (11:23 UTC): 8 files red, 18 tests failing,
+415 passing. The same 8 files at dac8870aee (the commit this branch was cut from, in a scratch worktree): the same 18 failing
+tests and first error lines, read equal line for line. NONE IS THIS BRANCH'S (its commits touch none of what they walk); no
+bisect was run, so none is placed further.
+| File | Failing tests | First failing line |
+|---|---|---|
+| `houseDescReadCensus` | 1 | the pinned total: expected 20 to be 19 |
+| `proseNumerics` | 3 | the baseline: 185 rows against 183 |
+| `proseWiringCensus.walker` | 9 | predicates over a field no composer holds: expected 112 to be 108 |
+| `factLayers.walker` | 1 | READERS: 108 files against 107 |
+| `phoneChromeFloor.census` | 1 | 23 surfaces off their registry rows |
+| `economyReadModelCoverage.walker` | 1 | one unclassified reader: the samples' registry |
+| `styleShorthandLonghand.walker` | 1 | expected 180 to be at least 186 |
+| `writerReach.walker` | 1 | stressTypes on _config is missing from the frozen surfaceReach |
+From here this branch holds NO MORE: these 18 by name, their first lines equal, at each push.
+
+## UNIT 3, THE TWIN, GREEN: A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE
+`src/components/organic/proving/PeopleRoll.jsx` (exporting `groupAddressOf`), its view `peopleView.js`, its sheet
+`src/styles/organicPeopleRoll.css`. THE TWIN PRINTS WHAT THE LIVE TAB PRINTS, ACTS AS IT ACTS AND HIDES WHAT IT HIDES, in the
+kit's devices, drawn as E-70 point 7 rules each form (as E-71 point 2, E-73 point 2, E-83 and E-86 amend it). A CARD'S TIES ARE
+READ FROM THE PAGE'S OWN TOWN, THE RECORD THE PAGE IS HANDED, AND PRINTED ON THE OWNER'S PAGE ALONE; ON A PLAYERS' PAGE A CARD
+PRINTS NO TIES. A card's ties, its door, its power tail, its honorific and its edit index are read from the record the page
+is handed on the owner's page and from nothing on a players' page; the twin reads no field of the app's store's town.
+EVERY ORDER BY THE HELPER ALONE: the groups (derived by the live module, `groupCardsByFirstPower`, called), the cards, a card's
+own ties, the power tail's equal ranks after an office that leads the line, the standing's powers. THE VOICE PART with
+`byline={false}` on every person's card. THE AUTHOR'S TOOLS mounted live as they are: the lifecycle panel, the secret's
+editor, the unaffiliated section, the narrative note.
+THE GUARD WHOLE (11:37 to 11:42 UTC, 313 s): 13 of 14, one birth's order fault on a players' face, cured by correction 4
+below; the metropolis births rerun green (11:44 UTC). The whole file again before the push: see GATES.
+
+### FOUR READINGS OF THE GUARD'S OWN THAT PROVED WRONG WHEN THE TWIN STOOD, CORRECTED (old beside new; each marked in the file)
+1. (f) the owner's pins. OLD: each card's hint compared with the live titles in page order. NEW: each card's hint compared with
+   its own live title, matched by the card's address. Why: the cards stand A to Z by the owner's word, not in the live order.
+2. (f) a players' page. OLD: "no pin and no tally". NEW: no pin, and the tally as the live page prints it. Why: the guard's own
+   host hands pins on every face, and the live expression (E-70 point 7 (a): "by the live expression") then prints the tally;
+   arm (a) holds the twin to the live page's words, which carry it. Sent to the chair for its ruling.
+3. The pending line "the pin as a word". OLD: every span with a button role and a title inside a card. NEW: that span inside the
+   card's own toggle. Why: in edit mode the secret's live editor is such a span too, and is not a pin.
+4. The live card's power tail (`liveTailNode`). OLD: the line's last text wherever it holds an "of". NEW: only where every part
+   is a rank of a power, as the guard's own `tailInRuledOrder` reads one. Why: a person in no power whose role sentence holds
+   an "of" prints no tail.
+
+### THE PLANTS (each in the twin's file, run alone against the arm named, the file restored and its sha256 read equal after
+each: `PeopleRoll.jsx` 1828f4e05ffd644e, `peopleView.js` 5df7a3f0f387063f), 11:49 to 12:15 UTC
+| Plant (named by what it breaks) | Arm run | Result |
+|---|---|---|
+| a1 a word on a players' page | the table | RED (the players' roll prints more) |
+| a2 a gate miss (the tally whatever the pins) | the table | RED (the players' roll prints more) |
+| a3 a quote on a players' page (the owner's audience handed the voice part) | the table | RED |
+| a4 the lead's house on a players' card where live prints none | the table | RED |
+| a5 a secret line where live withholds it | the table | RED |
+| a6 a group label the players' face does not hold | the table | RED |
+| a7 the audience read from one prop alone | the table | NOT RED: every players' state of the module hands both props, so one prop alone reads the same. Named, not hardened |
+| b1 two cards of a group out of order | the table | RED (the order arm) |
+| b2 two groups out of order | the table | RED |
+| b3 a catch-all before a named group | the table | RED |
+| b4 two ties of one kind out of order | the table | NOT RED on the fixture towns, the hand-built cases or the corpus (no person there holds two ties of their own); RED with correction 5's case |
+| b5 two kinds out of order | the table | as b4: NOT RED before correction 5, RED with its case |
+| b6 two powers of equal rank out of order | the table | RED |
+| b7 two rows trading places (a card of one group and of the next) | the table | RED |
+| b8 a group's cards reversed | the table | RED |
+| c1 a thing carried in an attribute outside the old five | the table | RED (the attribute arm) |
+| d1 a field read and printed nowhere | the table | RED (read `.npcs[].dmNotes`) |
+| e1 the ties read from anywhere but the record the page is handed | the table | RED |
+| e2 a tie on a players' page | the table | RED |
+| e3 the door read from anywhere but the record the page is handed | the table | RED |
+| e4 the power tail read from anywhere but the record the page is handed | the table | RED |
+| e5 the honorific read from anywhere but the record the page is handed | the table | RED |
+| e6 the edit index read from anywhere but the record the page is handed | the table | RED |
+| f1 the pin on a players' page | (f) | RED |
+| f2 a press of the pin that opens the card | (f) | RED |
+| g1 a box round every entry | (g) | NOT RED: the live record already draws a box round each card (the city 126 boxes for 63 people, the thorp 2 and 1 for its one), so a box per entry stays at or below it. Named, not hardened |
+| h1 a person's address given to its group | (h) | RED |
+| i1 a link in gold | (i) | RED |
+5. A CARRIER ADDED (correction 5, marked in the file). OLD: the hand-built cases held no person with two ties of their own, and
+   no town the guard runs gives one. NEW: one hand-built case on the thorp, "a person who holds several ties", four ties of
+   their own handed out of order (two of one kind, one of another, one with no kind) and one tie held to them, through every
+   state, with a non-vacuity line (more than four tie lines on the owner's page). Why: the order of a card's own ties is a
+   ruled order (E-83 ruling 3), and without a carrier plants b4 and b5 could not red it.
+
+### GATES BY NAME at the twin's commit
+- THE GUARD WHOLE, with the five corrections (12:29 to 12:35 UTC): 14 of 14, 335 s (the table's births three a size; the
+  long run over the whole corpus not run, in no gate).
+- The 25 walker files with the twin in place (11:45 UTC, `proseNumerics` again at 11:48 after the rename): the base's 18
+  failing tests, NO MORE, each first line equal to the base's.
+- `goalPrintSites.walker` with its rows, `lookPatternGuard`, `lookOrder`, `goalNotCrossed` and the voices' seven files
+  (12:28 UTC): 69 of 69.
+- eslint on the twin's two files and the guard: clean. No colour literal, no picture import, no raw button in the twin.
+
+## THE CENSUS (E-70 point 7 (h)), sent to the chair at 11:49 UTC, before the twin's commit
+`tests/lint/goalPrintSites.walker.test.js` takes the twin's view `src/components/organic/proving/peopleView.js` as ONE more file,
+appended in a block of this lane's own: THE READERS OF `.goal` 15 TO 16 (THROUGH 8 to 9; line 147, the live card's goal text
+mirrored unchanged); THE GOAL HELPERS' CALLERS 5 TO 6 (HELPER_CALLERS 4 to 5; lines 136, 146, 148). Each reads a person's goal
+only through the door, as the live card does. No other pinned total moves: the 25 walker files with the twin in place give the
+base's 18 failing tests, first lines equal. ONE NEAR MISS, CURED IN THE TWIN BEFORE ANY COMMIT: `proseNumerics`' heuristic reads
+a field named `standing` as a figure; the field holds words, and the twin names it `standingWords`, as the live card names it
+`standingWord`. No baseline is touched.
+
+## FOR THE OWNER (old beside new, in a person's words)
+Nothing a visitor or the owner sees has changed: the twin is mounted nowhere. When the chair switches it, the People tab
+reads as E-70 point 7 rules it: each group a label with its count and no fold, the groups A to Z with "Unranked members" and
+"In no power" last, the people A to Z by name inside a group (today: by influence, then power, then name); a person's ties
+of their own by kind A to Z, "Tie" last; equal ranks in a person's line of powers A to Z; "Reroll" without its arrow; the pin
+the word "Pin" or "Pinned"; labels without colons; Standing said once; Disposition dropped beside an equal Temperament; no
+byline under a person's own quote. No word is added or cut.
+
+## FOR THE OWNER'S SIGNING
+- THE CENSUS ROW above: `goalPrintSites.walker`, readers of `.goal` 15 to 16, its helpers' callers 5 to 6, one file.
+- Nothing else.
+
+## FOR THE JOINER
+- New files: `src/components/organic/proving/PeopleRoll.jsx`, `src/components/organic/proving/peopleView.js`,
+  `src/styles/organicPeopleRoll.css`.
+- `tests/ui/peopleRollProves.test.jsx`: five corrections (four readings and one carrier), each marked "LOOK PEOPLE 2's correction".
+- `tests/lint/goalPrintSites.walker.test.js`: one block of this lane's own in two lists, and the pinned count 15 to 16.
+- The look samples' registry is not touched by this unit (unit 4 appends to it).
+
 `git rev-parse HEAD` at seating: 034d8e54b9ba049bd6cc1b0fdd9a1e84dbae22ab (the container's start, the houses' branch); the branch cut at dac8870aeeb5f4e0396cf1aec6152bef2bc82f8f (LOOK HOUSES 5's close) at 03:54 UTC on 2026-12-12, the remote holding no branch of this name.
 
 # LOOK PEOPLE 1 (the eighteenth chair; the people's own build file; the measure keeps its own file on the look's lane)

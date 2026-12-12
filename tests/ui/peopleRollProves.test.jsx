@@ -191,7 +191,10 @@ const RANK = new Set([...Object.values(RANK_WORD), UNRANKED_WORD]);
 function liveTailNode(card) {
   const line = card.querySelector('[data-testid="npc-card-line"]')?.firstElementChild;
   const last = line?.lastChild;
-  return last && last.nodeType === 3 && /\bof\b/.test(last.nodeValue || '') ? last : null;
+  // LOOK PEOPLE 2's correction (named in STATE): a tail is a line of standings, each part a rank of a power, as tailInRuledOrder
+  // reads it; a card in no power whose role sentence holds an "of" ("the guildmaster of thieves") prints no tail
+  const isTail = (t) => t.split(' · ').every((p) => { const m = /^(?:(.+), )?(\S+) of (.+)$/.exec(p); return !!m && RANK.has(m[2]); });
+  return last && last.nodeType === 3 && /\bof\b/.test(last.nodeValue || '') && isTail(last.nodeValue) ? last : null;
 }
 /** The live page's groups, cards and the lists inside each card, in the page's order. */
 function liveOf(c) {
@@ -271,7 +274,9 @@ const PENDING = [
   { what: '"Reroll" without its arrow', why: 'E-70 point 7 (a) and (g)', waits: 'nothing: pre-ruled by the chair',
     apply: (root) => { for (const b of root.querySelectorAll('button')) if (norm(b.textContent) === '↺ Reroll') b.textContent = 'Reroll'; } },
   { what: 'the pin as a word ("Pin", "Pinned"), its hint the live title of each state', why: 'E-70 point 7 (c) and (g)', waits: 'nothing: pre-ruled by the chair',
-    apply: (root) => { for (const p of root.querySelectorAll(`${CARD} span[role="button"][title]`)) p.append(p.getAttribute('title').startsWith('Pinned') ? 'Pinned' : 'Pin'); } },
+    // LOOK PEOPLE 2's correction (named in STATE): the live pin is the one inside the card's own toggle; the secret's editor in edit
+    // mode is also a span with a role of button and a title, and is not a pin
+    apply: (root) => { for (const p of root.querySelectorAll(`${CARD} > button span[role="button"][title]`)) p.append(p.getAttribute('title').startsWith('Pinned') ? 'Pinned' : 'Pin'); } },
   { what: 'on a players\' page a card prints no ties', why: 'E-70 point 7 (f) and (g)', waits: 'nothing: pre-ruled by the chair',
     apply: (root, ctx) => { if (ctx.players) for (const t of root.querySelectorAll('[data-testid="npc-card-ties"]')) t.remove(); } },
   { what: 'the head\'s count in the kit\'s head case ("63 key figures")', why: 'E-70 point 7 (a): a letter that changes case goes on the pending list', waits: 'nothing: pre-ruled by the chair',
@@ -465,6 +470,15 @@ const HAND_BUILT = {
       { ...structuredClone(base), id: 'npc_hand_c', name: 'Tam Ashby', replacedNpc: 'Gerrit Vole' },
       { ...structuredClone(base), id: 'npc_hand_d', name: 'Bryn Holt', whereabouts: { state: 'hostage', placeId: 'elsewhere' } },
       { ...structuredClone(base), id: 'npc_hand_e', name: 'Cora Fenn', whereabouts: { state: 'traveling', placeId: 'elsewhere', purposeKind: 'trade' } }]; } },
+  // LOOK PEOPLE 2's correction (named in STATE): no fixture or corpus town gives one person two ties of their own, so the order of
+  // a card's own ties (by kind, "Tie" last, then by name) was carried by no town; this case carries it, a tie held to them beside
+  'a person who holds several ties (two kinds and a tie with no kind, handed out of order; one held to them)': { town: (T) => {
+    const p0 = T.npcs[0];
+    const mk = (id, name) => ({ ...structuredClone(p0), id, name });
+    T.npcs = [...T.npcs, mk('npc_hand_zed', 'Zed Quill'), mk('npc_hand_bo', 'Bo Kett'), mk('npc_hand_mia', 'Mia Thorn'), mk('npc_hand_abe', 'Abe Lund')];
+    const tie = (to, toName, type) => ({ from: p0.id, to, npc1Name: p0.name, npc2Name: toName, ...(type ? { type } : {}) });
+    T.relationships = [tie('npc_hand_zed', 'Zed Quill', 'Rival'), tie('npc_hand_bo', 'Bo Kett', null), tie('npc_hand_mia', 'Mia Thorn', 'Ally'),
+      tie('npc_hand_abe', 'Abe Lund', 'Rival'), { from: 'npc_hand_zed', to: p0.id, npc1Name: 'Zed Quill', npc2Name: p0.name, type: 'Debtor' }]; } },
   'a house\'s mark (the thorp laid under siege)': { town: (T) => { T.stress = [...(Array.isArray(T.stress) ? T.stress : T.stress ? [T.stress] : []), { type: 'under_siege', label: 'Under siege' }]; } },
   'the unaffiliated: a row of the realm\'s ledger': { mount: (T) => realmOf(T, true) },
   'the unaffiliated: the realm\'s door open, no row': { mount: (T) => realmOf(T, false) },
@@ -498,6 +512,7 @@ describe('THE PATTERN\'S GUARD on the two fixture towns and the hand-built cases
     expect(owner.liveStoreFields, 'the live card reads the store\'s town').toBeGreaterThan(0);
     expect(now['look-city']['players at rest, stamped / link'].attributes).toBeGreaterThan(100);
     expect(now['hand-built: a person the maker wrote (no house: the title beside the name, a role line, an archetype)']['the owner\'s page / the owner\'s own dossier'].cards).toBe(2);
+    expect(now['hand-built: a person who holds several ties (two kinds and a tie with no kind, handed out of order; one held to them)']['the owner\'s page / the owner\'s own dossier'].ties, 'NON-VACUITY: a card\'s own ties to order').toBeGreaterThan(4);
     expect(Object.entries(now).flatMap(([at, res]) => faultsOf(res, at))).toEqual([]);
   });
 });
@@ -552,18 +567,23 @@ describe('(f) THE PIN: a word at the lead\'s end, its hint the live title, a pre
   test('on the owner\'s page each card\'s pin says its state in a word, hints the live title, and a press pins without opening or shutting the card', () => {
     const o = now['the owner\'s page'];
     expect(o.liveTitles.length, 'NON-VACUITY: the live owner\'s page pins').toBe(63);
-    expect(o.hints).toEqual(o.liveTitles);
+    // LOOK PEOPLE 2's correction (named in STATE): each card's hint held to its own live title, matched by the card's address;
+    // the cards stand in the ruled order, not the live order (E-71 point 2), so the lists are read by address
+    const byId = (l) => [...l].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    expect(byId(o.hints)).toEqual(byId(o.liveTitles));
     expect(o.words.filter((w) => w === 'Pinned')).toHaveLength(1);
     expect(o.tally).toBe(norm(o.liveTally));
     expect(o.pressed).toHaveLength(3);
     expect(o.pressed.filter((x) => !x.stayed), 'a press of the pin opens or shuts the card').toEqual([]);
     expect(o.keys).toHaveLength(3);
   });
-  test('on a players\' page no pin and no tally', () => {
+  test('on a players\' page no pin, and the tally as the live page prints it', () => {
     const p = now['players at rest, stamped'];
     expect(p.liveTitles).toEqual([]);
     expect(p.hints).toEqual([]);
-    expect(p.tally).toBe('');
+    // LOOK PEOPLE 2's correction (named in STATE): the tally by the live expression (E-70 point 7 (a)), as the live page prints
+    // it for the pins this host hands
+    expect(p.tally).toBe(norm(p.liveTally));
   });
 });
 

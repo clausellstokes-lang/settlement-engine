@@ -1,0 +1,51 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicPeopleRoll.css: THE PROVING PEOPLE TAB'S OWN CLASSES (LOOK PEOPLE 2,
+   2026-12-12): src/components/organic/proving/PeopleRoll.jsx, beside the devices'
+   sheet (organicDevices.css). New selectors only, every one under the prefix .lk-people-;
+   the five sizes of writing only (--lk-t1..t5); no colour of its own. Not eager: the roll
+   imports it.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* The head: the section head, the pinned tally as a clerk's word, Reroll as a verb, on one line. */
+.lk-people-page .lk-people-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+.lk-people-page .lk-people-head > .lk-sechead { flex: 1 1 auto; }
+.lk-people-page .lk-people-empty { font-size: var(--lk-t4); line-height: 1.5; font-style: italic; color: var(--_ink-body); margin: 0.4rem 0; }
+.lk-people-page .lk-i { font-style: italic; }
+
+/* The search: the kit's ruled slip, the clear word beside it (its mark drawn here, never printed: the live tab draws a
+   picture there, no character). */
+.lk-people-page .lk-people-search { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.5rem; }
+.lk-people-page .lk-people-clear { background: none; cursor: pointer; font: inherit; color: var(--_ink-secondary); min-width: 2.75rem; min-height: 2.75rem; }
+.lk-people-page .lk-people-clear::before { content: "\00D7"; font-size: var(--lk-t3); }
+
+/* A group: its label, then its people; a group does not fold (E-70 point 7 (b)). */
+.lk-people-page .lk-people-group .lk-group { margin-top: 1.6rem; }
+.lk-people-page .lk-people-group:first-of-type .lk-group { margin-top: 1rem; }
+
+/* A person: an entry whose summary is the lead (full measure), the house's mark and the quote; the fold beneath, shut at
+   first paint. The fold's own mark stands at the lead's end, drawn here, never printed. */
+.lk-people-page .lk-people-person { padding: 0; }
+.lk-people-page .lk-people-person > .lk-fold { border-top: 0; }
+.lk-people-page .lk-people-person .lk-fold__summary { padding: 0.65rem 0 0.6rem; }
+.lk-people-page .lk-people-person .lk-fold > .lk-fold__summary::after { content: none; }
+.lk-people-page .lk-people-person .lk-fold__body { padding: 0 0 0.85rem; }
+.lk-people-page .lk-people-line { max-width: none; color: var(--_ink-strong); }
+.lk-people-page .lk-people-line::after { content: '\25BE'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); margin-left: 0.5em; }
+.lk-people-page .lk-fold[open] .lk-people-line::after { content: '\25B4'; }
+/* "Name, role · house · standing": the comma after the name and the point before the line are drawn here; a point the
+   live line prints is the page's own. */
+.lk-people-page .lk-people-title { color: var(--_ink-secondary); margin-left: 0.35em; }
+.lk-people-page .lk-people-role::before { content: ', '; }
+.lk-people-page .lk-people-parts { color: var(--_ink-secondary); }
+.lk-people-page .lk-people-parts::before { content: ' \00B7 '; }
+.lk-people-page .lk-people-house { white-space: nowrap; }
+.lk-people-page .lk-people-mark { font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.1rem 0 0; }
+
+/* The fold's body: run-in lines one size smaller, held to the reading measure; a sentence line in italics. */
+.lk-people-page .lk-people-fold { max-width: var(--lk-measure); font-size: var(--lk-t4); }
+.lk-people-page .lk-people-fold .lk-entry__line { margin-top: 0.15rem; }
+.lk-people-page .lk-people-sentence { font-style: italic; }
+
+/* Each person stands in its own landing element: the hairline is given back between two people, as the kit draws it
+   between entries. */
+.lk-people-page .lk-people-person + .lk-people-person { border-top: 1px solid var(--_hairline); }

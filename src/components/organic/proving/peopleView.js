@@ -1,0 +1,187 @@
+/**
+ * proving/peopleView.js: THE PROVING PEOPLE TAB'S VIEW (LOOK PEOPLE 2, 2026-12-12). What the live People tab prints, read
+ * through the same exported helpers the live tab calls, for the roll beside it (PeopleRoll.jsx). It computes nothing new:
+ * every value is a record field, an exported helper's answer, or one of the live tab's own inline derivations mirrored
+ * here UNCHANGED, but for the forms the chair ruled (E-70 point 7, as E-71 point 2, E-73 point 2, E-83 and E-86 amend it),
+ * each named where it stands.
+ *
+ * THE DOUBLING EXISTS UNTIL THE SWITCH (the fifteenth chair's ruling on F2, item 4, with People in Economics' place). The
+ * live tab keeps its own copy of each mirrored derivation; the guard (tests/ui/peopleRollProves.test.jsx) holds the printed
+ * result equal on the fixture towns, the corpus and the hand-built cases. The mirrored derivations, each named by the live
+ * symbol it mirrors in src/components/new/npcComponents.jsx (NPCCategoryGroup, NPCInlineCard) and
+ * src/components/new/tabs/NPCsTab.jsx:
+ *   1. the groups (groupCardsByFirstPower, called) and the search's filter: groupsOf, matchesSearch;
+ *   2. npcPinKey, durableNpcId and uniqueNpcIndex: pinKeyOf, durableIdOf, uniqueIndexOf;
+ *   3. NPCInlineCard's reads, the card's line and its opened lines: personOf.
+ *
+ * A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE (E-70 point 7 (f); E-83 ruling 2). `town` is the record the
+ * page is handed on the owner's page and nothing on a players' page: a card's ties, its door, its power tail, its honorific
+ * and its edit index are read from it, so a card's ties are read from the page's own town and printed on the owner's page
+ * alone, and on a players' page a card prints no ties.
+ *
+ * EVERY ORDER BY THE LOOK'S ONE HELPER (src/design/organic/lookOrder.js; E-71 point 2 (f)): the groups A to Z by label,
+ * the two catch-alls last; the cards A to Z by name; a card's own ties by kind ("Tie" last), then by the other's name; the
+ * power tail's equal ranks after an office that leads the line A to Z by the power's printed name (E-86 point 2); the
+ * standing's powers A to Z where more than one (E-83 ruling 3).
+ */
+import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
+import { cardCategoryShownOf } from '../../../domain/display/cardCategoryShown.js';
+import { isEdited, getOriginalValue } from '../../../domain/userEdits.js';
+import { normalizeNpcTraits } from '../../../domain/dossier/entityLinks.js';
+import { describeCompromiseConjunction } from '../../../domain/display/causeConjunctionContent.js';
+import { npcGoalShownOf, npcInteriority } from '../../../domain/display/npcInteriorityRead.js';
+import { cardFirstOfWeights } from '../../../domain/display/cardStandingRead.js';
+import { whereaboutsLine, whereaboutsBadge } from '../../../domain/roads/whereaboutsDisplay.js';
+import { cardTieLines } from '../../../domain/relationships/cardTies.js';
+import {
+  cardPowerParts, cardPowerNames, cardHouseOf, governingNameOf, cardOfficeOf, caretakerFormOf, groupCardsByFirstPower,
+  UNRANKED_GROUP, NO_POWER_GROUP,
+} from '../../../domain/people/cardPowers.js';
+import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../../domain/people/cardDoor.js';
+import { seatKeeperOf } from '../../../domain/people/seatKeeper.js';
+import { shownHonorificOf } from '../../../domain/people/seatKeeperDisplay.js';
+import { allegianceOf, handlerNameableOf } from '../../../domain/people/allegiance.js';
+import { officeAsHeld } from '../../../data/officeHolderForms.js';
+import { roleSearchWordsOf } from '../../../data/copiedRoleAsHeld.js';
+import { NPC_GOALS, NPC_ROLE_ARCHETYPES, npcFacetOf } from '../../../domain/npc/npcBank.js';
+import { humanizeNpcFacet } from '../../new/NpcLifecycleControls.jsx';
+import { dealingShown, houseMarkShown } from '../../new/npcComponents.jsx';
+
+/** The live twin this view proves against (the mount walker's PROVING TWIN arm reads it). */
+export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/NPCsTab.jsx']);
+
+/** npcPinKey: `npc.id` when defined, otherwise `npc.name` (the backend's filter contract). */
+export function pinKeyOf(npc) {
+  if (npc?.id != null) return String(npc.id);
+  if (npc?.name != null) return String(npc.name);
+  return null;
+}
+
+/** durableNpcId. */
+export function durableIdOf(npc) {
+  const id = npc?.id == null ? '' : String(npc.id).trim();
+  return id || null;
+}
+
+/** uniqueNpcIndex: the one index of a durable id in a roster, or -1. */
+export function uniqueIndexOf(npcs, npcId) {
+  if (!Array.isArray(npcs) || !npcId) return -1;
+  let match = -1;
+  for (let index = 0; index < npcs.length; index += 1) {
+    if (durableIdOf(npcs[index]) !== npcId) continue;
+    if (match >= 0) return -1;
+    match = index;
+  }
+  return match;
+}
+
+/** NPCCategoryGroup's filter, unchanged: the name, the role as printed and as stored, the powers, the house. */
+export function matchesSearch(npc, q) {
+  if (!q) return true;
+  return (npc.name || '').toLowerCase().includes(q)
+    || roleSearchWordsOf(npc).some((w) => w.toLowerCase().includes(q))
+    || cardPowerNames(npc).some((p) => p.toLowerCase().includes(q))
+    || (cardHouseOf(npc) || '').toLowerCase().includes(q);
+}
+
+/**
+ * The groups as the live module derives them (groupCardsByFirstPower, called), each card under its group's label, then
+ * BY GROUP, THEN A TO Z (the owner's word of 2026-12-12) through the helper, the two catch-alls last.
+ * @returns {{ label: string, members: any[] }[]}
+ */
+export function groupsOf(npcs, settlement) {
+  const all = groupCardsByFirstPower(npcs, settlement).flatMap(({ key, cards }) => cards.map((npc) => ({ npc, label: key })));
+  return orderByGroup(all, { nameOf: (k) => k.npc.name, groupOf: (k) => k.label, catchAll: [UNRANKED_GROUP, NO_POWER_GROUP] })
+    .map(({ label, members }) => ({ label, members: members.map((k) => k.npc) }));
+}
+
+/**
+ * The power tail (cardPowers.js :: cardPowerLine, its own steps over its own exported parts): the office leads the line
+ * where the card holds the governing seat, then the card's standings by rank, EQUAL RANKS A TO Z by the power's printed
+ * name (E-83 ruling 3; E-86 point 2). '' for a card in no power.
+ */
+export function powerTailOf(card, governing, keeper) {
+  const held = officeAsHeld(card, cardOfficeOf(card));
+  const office = held && keeper ? caretakerFormOf(held, governing) : held;
+  const parts = cardPowerParts(card, []);
+  const seat = office && governing ? parts.find((p) => p.power === governing && p.rank === 1) : null;
+  const rest = seat ? parts.filter((p) => p !== seat) : parts;
+  const runs = [];
+  for (const p of rest) { const run = runs[runs.length - 1]; if (run && run[0].word === p.word) run.push(p); else runs.push([p]); }
+  const ruled = runs.flatMap((run) => orderByName(run, (p) => p.power)).map((p) => p.label);
+  return (seat ? [`${office}, ${seat.label}`, ...ruled] : ruled).join(' · ');
+}
+
+/**
+ * NPCInlineCard's reads, mirrored. `page` is the record the page is handed; `town` is that record on the owner's page and
+ * null on a players' page (the live card's store reads, each named: the ties, the door, the power tail, the honorific, the
+ * edit index). `reader` is the live card's `reader` (a players' page).
+ */
+export function personOf(npc, { page, town, reader, savedSettlements, canAuthorNpc, editMode }) {
+  const resolvePlaceName = (() => {
+    const map = new Map((savedSettlements || []).map((s) => [String(s?.id), s?.settlement?.name || s?.name]));
+    return (id) => map.get(String(id)) || null;
+  })();
+  const wLine = whereaboutsLine(npc.whereabouts, resolvePlaceName);
+  const tieLines = town ? cardTieLines(town.relationships, npc?.id) : [];
+  const wBadge = whereaboutsBadge(npc.whereabouts);
+  const npcId = durableIdOf(npc);
+  const editIndex = () => (town ? uniqueIndexOf(town.npcs, npcId) : -1);
+  const authorEditMode = canAuthorNpc && editMode;
+  const canEditSecret = authorEditMode && editIndex() >= 0;
+  const secretText = typeof npc.secret === 'string' ? npc.secret : (npc.secret?.what || '');
+  const secretIsEdited = isEdited(npc, 'secret.what');
+  const secretOriginal = getOriginalValue(npc, 'secret.what');
+  const shownCategory = cardCategoryShownOf(npc, reader);
+  const traits = normalizeNpcTraits(npcGoalShownOf(page, npc));
+  const roleFacet = npcFacetOf(shownCategory === npc.category ? npc : { ...npc, category: undefined }, 'role');
+  const roleArchetype = NPC_ROLE_ARCHETYPES.includes(roleFacet) ? humanizeNpcFacet(roleFacet) : '';
+  const cardDoor = cardInstitutionDoorOf(npc, town);
+  const cardPowerTail = powerTailOf(npc, governingNameOf(town), !!npc?.id && seatKeeperOf(town)?.id === npc.id);
+  const cardLineTail = cardDoor || cardPowerTail;
+  const honorific = shownHonorificOf(npc, town, page) || cardRoleWordWithheldOf(npc, page);
+  const nativeRole = cardDoor ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role) ? humanizeNpcFacet(npc.role) : (officeAsHeld(npc) || '');
+  const showRoleArchetype = roleArchetype && String(roleFacet) !== String(npc.role || '');
+  const hasSubline = Boolean(nativeRole || showRoleArchetype || cardLineTail || honorific);
+  const goalFacet = npcFacetOf(npcGoalShownOf(page, npc), 'goal');
+  const goalText = NPC_GOALS.includes(goalFacet) ? humanizeNpcFacet(goalFacet) : (npcGoalShownOf(page, npc).goal?.short || goalFacet || '');
+  const interiority = npcInteriority({ npc: npcGoalShownOf(page, npc) });
+  const readWants = (interiority?.wants || []).map((value) => (NPC_GOALS.includes(value) ? humanizeNpcFacet(value) : value));
+  const wants = readWants.length > 0 ? readWants : (goalText ? [goalText] : []);
+  const disposition = interiority?.disposition || [];
+  const firstOf = cardFirstOfWeights(npc, page);
+  const dealing = dealingShown(npc, page);
+  const houseMark = houseMarkShown(npc, page);
+  const printedWants = new Set([...(interiority?.wants || []), ...wants].map((w) => String(w).trim().toLowerCase()));
+  const publicTraits = traits.filter((t) => t.visibility !== 'gm' && !printedWants.has(String(t.value).trim().toLowerCase()));
+  const compromiseLc = describeCompromiseConjunction(npc.compromiseLifecycle, pinKeyOf(npc));
+  const allegiance = allegianceOf(npc);
+  const allegianceGuild = allegiance ? (allegiance.power || allegiance.house || null) : null;
+  const handlerCard = allegiance?.handler ? (page?.npcs || []).find((n) => String(n?.id) === allegiance.handler) || null : null;
+  const handlerOfHouse = !!handlerCard && !!allegianceGuild && (String(handlerCard.institution?.key || '') === allegianceGuild
+    || (Array.isArray(handlerCard.memberships) && handlerCard.memberships.some((m) => m?.power === allegianceGuild)));
+  const allegianceHandler = handlerOfHouse && handlerNameableOf(page)(allegianceGuild, handlerCard) ? handlerCard?.name || null : null;
+
+  // A CARD SAYS A THING ONCE (E-70 point 7 (d)): Standing says what the lead has not said, the powers A to Z by name where
+  // more than one (E-83 ruling 3), and is dropped when nothing is left; Disposition is dropped where it equals Temperament.
+  const lead = [nativeRole, showRoleArchetype ? `${roleArchetype} archetype` : '', cardDoor ? cardDoor.name : '', cardPowerTail, houseMark || '', honorific || ''].join(' ');
+  const standingWords = orderByName(firstOf, (p) => p.power)
+    .map((p) => (lead.includes(`first of ${p.power}`) ? (p.weightHere || '') : p.weightHere ? `first of ${p.power}, ${p.weightHere}` : `first of ${p.power}`))
+    .filter(Boolean).join('; ');
+  const temper = publicTraits.find((t) => `${t.label}: ${t.value}`.startsWith('Temperament'));
+  const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+  const dispositionShown = disposition.length > 0 && !(temper && norm(disposition.join(', ')) === norm(temper.value)) ? disposition.join(', ') : '';
+
+  // a card's own ties by kind A to Z ("Tie" last), then by the other's name; the ties another holds to them as handed
+  const own = tieLines.filter((t) => t.direction === 'own');
+  const ties = [
+    ...orderByGroup(own, { nameOf: (t) => t.withName, groupOf: (t) => t.kind || 'Tie', catchAll: ['Tie'] }).flatMap((g) => g.members),
+    ...tieLines.filter((t) => t.direction !== 'own'),
+  ];
+
+  return {
+    npcId, wLine, wBadge, ties, authorEditMode, canEditSecret, editIndex, secretText, secretIsEdited, secretOriginal,
+    roleArchetype, showRoleArchetype, cardDoor, cardPowerTail, cardLineTail, honorific, nativeRole, hasSubline, wants,
+    standingWords, dispositionShown, dealing, houseMark, publicTraits, compromiseLc, allegiance, allegianceGuild, allegianceHandler,
+  };
+}
