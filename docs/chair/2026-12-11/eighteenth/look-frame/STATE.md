@@ -183,7 +183,8 @@ GATES (CONFIRMED, by name, through `gate-tail.sh`): `dossierRailLive` 28 of 28, 
 `arrowHeaderAssets` green, `brandDerivatives` the three named red (129 tests in the run); the eighteen walkers the base's set; eslint
 clean.
 
-## UNIT G's RECORD, THE MACOS DOOR'S RE-MINT (CONFIRMED, 07:43 to 07:47 UTC; the chair's messages of 07:27 and 07:43 UTC)
+## UNIT G's RECORD, THE MACOS DOOR'S RE-MINT (CONFIRMED, 07:43 to 07:45 UTC; THE END OF THIS LABEL WAS FIRST WRITTEN "07:47" WITHOUT
+READING THE CLOCK, which read 07:45:02 UTC before the commit: a fault of this seat, corrected here; the chair's messages of 07:27 and 07:43 UTC)
 The chair pushed G's sha 112e3325b9 as `lane/brand-mint-2026-12-12`; the run "Brand mint (darwin/arm64)", id 48948425057 (run
 number 10), read by REST: completed, success. In its log, in order: SIGNATURE MATCH (host darwin, arm64, sharp 0.35.3, vips 8.18.3,
 equal to the record's `mintedOn`); the door's step (`--record`) exit 0, "6 inputs, 10 outputs"; "Only the record may differ": the
@@ -194,6 +195,40 @@ e64ef7f9925536663f321e2c0036d05b64f6eedd748ffe59497692d7419ed307 (the register's
 all ten outputs unchanged. Committed ALONE (with this STATE). `brandDerivatives` ARM B and its two counting plants GREEN:
 `brandDerivatives`, `aiMediaProvenance`, `arrowHeaderAssets` 101 of 101. THE FLOOR IS GREEN; the chair signs the figures on G's and
 this commit.
+
+## UNIT M3, THE MINTING: STOPPED, RULED, MEASURED; NOT BUILT (CONFIRMED, 07:37 to 07:51 UTC)
+THE STOP (sent 07:39 UTC), measured by a scratch render, not committed: the samples' tool mints by `renderToStaticMarkup`, which runs
+no effects. The part so rendered on a page of five heads, a canon town with two events set in the store: NO LIST (nav 0, select 0),
+the head line "Actions", the rungs of the store's INITIAL state (Canonize: a draft). Two causes: the list reads the page after mount
+(law R2), and the store's hooks give a static render its initial state.
+RULED (the chair, 07:43 UTC): WAY (a), a real mount in a DOM by a helper of the frame's own among the samples; (b) a prop for samples
+and (c) the sample's own rail REFUSED. SIX CONDITIONS: (i) measure first, no new dependency, a STOP if the shared samples' tool must
+change; (ii) not a byte of the part, its sheet, the list, its sheet or the shared samples' tool moves (sha256 before and after);
+(iii) the helper the frame's own file, imported by the samples' registry alone; MOUNTED BY NOTHING keeps its meaning (if it must
+name the helper, that one file, and a plant of a product file importing the part reds it); (iv) each page's state reached as a user
+or the app reaches it: the store through its setters, the heads in the DOM before the part mounts, effects run, a shut rail by the
+device's key seeded before the mount or by a press of "Hide" (say which per page; the owner's shut and the visitor's shut differ as
+they truly do); nothing written into the markup by hand; (v) minted twice, every page equal byte for byte; (vi) the proof: pages
+moved and not; on each moved page the list's entries the same before and after and the rungs its stated state gives; no page of
+another family moves a byte; one line in each rail page's text (or STATE) that its rail is the live part mounted, its markup kept
+without script. The pictures are the chair's.
+THE MEASURE OF (i), DONE (a scratch test in the samples' own environment, `node`, not committed): a helper can host a DOM with what
+the repository has (jsdom, react-dom/client), touching no shared file. Its way: a fresh `JSDOM` (`pretendToBeVisual`, url
+`http://localhost/`); for the mount only, the globals `window, document, navigator, HTMLElement, Element, Node, MutationObserver,
+getComputedStyle, requestAnimationFrame, cancelAnimationFrame, localStorage, IS_REACT_ACT_ENVIRONMENT` set from it and RESTORED
+after (their descriptors saved); the page's setup (the store's own `setState`, a seeded key) run inside; `createRoot` and `act`;
+the host's `innerHTML` read; unmounted; the window closed. RESULT on the same page as the STOP: nav 1, select 1, the head line
+"Jump to", the rungs of the store as set (Apply an event, no Canonize); after it the globals are gone and a static render works.
+ONE FINDING CURED IN THE MEASURE: React's `useId` counts across roots, so two mounts differed in the select's id (`_r_0_` and
+`_r_1_`); taking `react-dom` and `scheduler` out of Node's require cache before each mount (a fresh copy, React itself kept) makes
+two mounts EQUAL BYTE FOR BYTE (4,318 characters each).
+NOT BUILT, AND WHY: this seat's estimate stood at about 335,000 of its 420,000 when the measure closed; the build (the helper, the
+rail pages' restructure round the part, five new page states, the minting twice and its proof) would not be pushed whole inside it.
+NAMED FOR THE BUILDER (each to measure or put to the chair before writing): (1) the ribbon's address on a minted page: the part names
+`/brand/ribbon/...` (as the pages' fonts name `/fonts/...`), where E-81 point 4 (iii) and the start file kept the samples' data
+addresses; (2) `RailPage` (LookRail.jsx) wraps the column in the sample's own sheet grid (`lk-f3-*`, `lk-rail-*`); mounting the part,
+whose list brings its own (`lk-sl`), changes that structure on the rail pages; (3) the store's persisted state warns without a
+`localStorage` at import in the samples' run (seen as no error in the measure).
 
 ## FOR THE OWNER (old beside new, in a person's words)
 | Where | Old | New |
@@ -220,28 +255,23 @@ narration when the frame's switch comes (E-81 point 4 (ii)). The edit mode's ver
 `onRegenerateAi`; the live edit mode acts by the dossier's own `runNarrativeLayer` (its own confirm for a full regeneration): the
 mount decides which it hands. Everything LOOK FRAME 6's "FOR THE JOINER" names stands.
 
-## CLOSE AND RESUME PLAN (written 07:09 UTC 2026-12-12; brought up to unit G at 07:31 UTC)
-BUILT AND PUSHED: STEP 1; UNIT R1 whole (fb64925214); UNIT R2's arms (89df063583); UNIT R2 whole (e2e1fb69e7); the visitor's reload
-arm (03b8cb01a8); UNIT G (this section's commit), its record OWED. A successor starts here:
-1. `npm ci`; read this section whole; run by name the ten look files with `dossierRailLive`, `sectionListLive` whole (26 of 26), the
-   eighteen walkers (the base's 5 files and 10 tests), the signing tool (202 / 202), and `aiMediaProvenance`, `brandDerivatives`,
-   `arrowHeaderAssets` (brandDerivatives' ARM B and two counting plants red until the record lands).
-2. THE RECORD (the chair's message of 07:27 UTC): the chair pushes G's sha as `lane/brand-mint-2026-12-12`; read the run by REST
-   (`gh api "repos/clausellstokes-lang/settlement-engine/actions/runs?branch=lane/brand-mint-2026-12-12"`, its jobs, the job's log);
-   check SIGNATURE MATCH, the door's step exit 0, "Only the record may differ" showing the record alone, the record's sha256; take
-   the record from between the markers byte for byte, its sha256 equal to the log's; its diff ONLY the register's input digest (to
-   the register's sha256 at G), `mintedOn` and the ten outputs unchanged, else STOP; commit it ALONE; both register tests green;
-   one message to the chair (G's sha, the record's sha, the run's number, the figures). Model:
-   `docs/chair/2026-11-10/BRAND-MINT-2026-11-10.md` on the chair's record, read whole.
-3. UNIT M3, ONE MINTING, as the start file words it: the sample pages that show the rail mount the part (the owner's page open and
-   shut, a visitor's page open and shut, the phone's row, a tab with fewer than four heads, edit mode, a run in flight), as the
-   owner's-bar pages mount the bar's part since LOOK FRAME 5's unit M2 (read LOOK FRAME 5's section "UNIT M2" in this file for the
-   way and the proof's form); missing pages added in a block of the frame's own in the registry; the samples' own tool
-   (`UPDATE_ORGANIC_SAMPLES=1 sh scripts/gate-tail.sh npx vitest run tests/design/organicSamples.test.js`); THE PROOF with its
-   figures: which pages moved, the list's entries the same before and after on each, no page of another family moved a byte; then
-   THE FOUR WIDTHS' FIGURES of the shut ribbon measured in a browser on the minted shut pages (E-57 point 3 (e)). Read first: the
-   sample rail's registry entries and its page module (`src/components/organic/samples/look/LookRail.jsx` whole, and the
-   registry's rail block, `grep -n "look-frame-rail" src/components/organic/samples/look/registry.jsx`).
+## CLOSE AND RESUME PLAN (written 07:52 UTC 2026-12-12)
+CLOSE: `LOOK FRAME 7 BUILT` this section's commit: R1 whole (fb64925214); R2's arms (89df063583) and R2 whole (e2e1fb69e7); the
+visitor's reload arm (03b8cb01a8); UNIT G whole (112e3325b9) with its record (4bc842422c), the floor green, its figures with the
+chair for signing; M3 STOPPED, RULED (way (a), six conditions) and its measure (i) DONE; M3 NOT BUILT. Nothing half pushed.
+A successor starts here:
+1. `npm ci`; read this file's LOOK FRAME 7 section whole (above all "UNIT M3"); run by name the ten look files with `dossierRailLive`
+   (147 of 147), `sectionListLive` whole (26 of 26), `aiMediaProvenance`, `brandDerivatives`, `arrowHeaderAssets` (101 of 101), the
+   eighteen walkers (the base's 5 files and 10 tests) and the signing tool (202 / 202).
+2. Read the chair's record after its entry for G's signing: rulings on the three NAMED points of M3 bind before the build.
+3. UNIT M3 BY WAY (a) ON ITS SIX CONDITIONS: the helper as the measure built it (globals set and restored, `react-dom` and
+   `scheduler` fresh per mount), in a new file of the frame's own under `src/components/organic/samples/look/`, imported by the
+   registry alone; the rail pages mount the part through it with each page's state reached by its setters, a seeded key or a press:
+   the owner's page open and shut, a visitor's page open and shut (shut by a press of "Hide": no key on a visitor's page), the phone's
+   row, a tab with fewer than four heads, edit mode, a run in flight; missing pages added in this lane's block of the registry; the
+   samples' own tool twice (`UPDATE_ORGANIC_SAMPLES=1 sh scripts/gate-tail.sh npx vitest run tests/design/organicSamples.test.js`);
+   the proof of (vi) with the sha256 of (ii). Read first: `src/components/organic/samples/look/LookRail.jsx` whole (316 lines) and
+   the registry's lines 128 to 210.
 4. NOT THIS SEAT'S, each a STOP: the hero's mount; the overlay's condition; the index tabs as a part; the search's slip; the foot;
    any switch; the rename primitive; the kit and the order's helper; any file of another look lane; a pull request.
 
