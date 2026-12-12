@@ -6382,3 +6382,94 @@ The pick-up file beside this one is kept current; this file is the record of rul
     diff to read; unit G's figures for the chair's signing; W2's figures for the chair's signing; SERVER-VEIL 19's
     start file (after the reader); a security reader's brief for the look's players' faces (by message); the private
     notes' next part; the closing message to the owner, with E-94 point 6 (a)'s correction and this entry's two.
+
+- **E-97 BATCH 1 OF THE RECIPES BUILT, READ AND ACCEPTED; THE ACCOUNT'S MODULE READ WHOLE, FOUR CHANGES; THE OWNER'S
+  CITY ORDERED FIRST; UNIT G: A SIGNING NEEDS A COMMIT, AND THE FIXTURE GOES THROUGH THE HOUSE'S OWN RE-MINT (written
+  07:34 UTC on 2026-12-12).**
+  - 1. PUSH 94 LANDED: `4cecd22ca5f0f54b3a842e974ad2370f0976637d`, exit 0, remote equal to head, 07:24 UTC.
+  - 2. SUPPLY 2's BATCH 1 IS BUILT: `SUPPLY 2 BATCH 1 BUILT 14c22917c8eea85f794742296d04b892ec699df4` (its message
+    queued 07:24 UTC; the branch read at that sha by name at 07:32 UTC).
+    - (a) WHAT IT HOLDS, by the seat: 76 written recipes for 89 ids, with the three new fields (`wins`, `uses`,
+      `tradeHouse`); the owed list from 281 to 192; what each of the 33 grounds gives; the four stand-in pairs whose
+      grounds share no good removed, with an arm that a ground and the ground it stands in for share a good; the
+      place's facts that give a condition (`SUPPLY_PLACE_GIVES`); tallow ruled in by a closed list in the goods' test,
+      each good on it citing its entry of this record; `class` on thirteen goods; `reach` on all eighteen services,
+      over the road on six. 427 of 427 green; 15 new arms red at its base; 19 plants each red; the base reds unchanged
+      (ten files). The vintner needs nothing and carries a sentence: the line that grows grapes today names a ground
+      that is not one of the 33.
+    - (b) READ BY THE CHAIR AND ACCEPTED at 07:32 UTC: the recipes' table whole at that commit, and the diffs of the
+      goods' table and of the two join tests against the seat's base `ddfd5d7ba9`. Each is as ruled (E-94 point 5;
+      E-95 points 3 and 4). Nothing to change.
+    - (c) THE OWNER'S TWO CASES STAND AS ARMS ON THE TWO TABLES ALONE. THE STONE: in the sample city the quarry ground
+      gives stone with no house; the walls need cut stone or stone and take the ground's stone; cut stone is not
+      bought. Where the quarry house stands it makes cut stone and the walls take that too. THE TIMBER: the Sawmill
+      needs timber and none is made in the city, so timber is bought; the Carpenters and the Docks each take the
+      Sawmill's sawn timber; among those three houses timber alone is bought.
+    - (d) Batch 2's commit moves no row of batch 1 (no recipe of the 89 ids, no ground's gives, no mark) without a
+      line to the chair first: a moved row moves the owner's table.
+  - 3. THE ACCOUNT'S MODULE READ WHOLE BY THE CHAIR AND ACCEPTED WITH FOUR CHANGES (`cb1701f680`,
+    `src/domain/supply/supplyAccount.js`, all 460 lines; sent at 07:22 UTC).
+    - (a) A GOOD HELD BY THE FOOD RECORD THAT NOTHING HERE TAKES IS KEPT, and says so: its end is `kept` and its
+      reason the food record. As built it left the account with no end at all. NO MADE GOOD LEAVES THE ACCOUNT WITHOUT
+      AN END: one arm over every arm's output.
+    - (b) THE CROP OF A TOWN THAT GROWS MORE THAN IT EATS IS SOLD WHATEVER WORKS IT. Where the food record says the
+      town is over and the road is open, the grain and the dates made here are sold though a house here works them:
+      both used and sold, the reason `foodOver`. As built, a mill in such a town held all its grain as worked and the
+      town sold none, against its own food page, which says it has grain to spare. One closed constant of the crop,
+      joined to the food file's own predicate.
+    - (c) THE FOOD RECORD IS REQUIRED. As built a missing value was read silently as not over. A missing or unknown
+      value now throws.
+    - (d) ONE ENTRY for the households' grain where the town is short: it stood twice in what they take.
+    - (e) READ AND STANDING: a winner's derived goods; the fixed point over every house at work; a use makes a taker
+      and never a worker; the grounds' use; the causes and the chains.
+  - 4. A1b BUILT, by the seat's report: `499ee8db01d85281c93f4fbf4ae25e9c796ce654` (its message queued 07:25 UTC; the
+    branch read at that sha by name at 07:32 UTC): the held set of eleven, the households' two more uses, the join
+    test against the food file; 41 of 41, three red at its base, plants P1 to P19 each red. NOT YET READ BY THE CHAIR.
+    Its message queued 07:17 UTC is held: the chair's ruling of E-96 point 2 crossed its close and it wrote the ruling
+    into its STATE (`8d291ffa4d`) before the line was lifted.
+  - 5. THE OWNER'S CITY FIRST (sent at 07:25 UTC). The account's seat picks batch 1 and draws the sample city through
+    the least adapter that reads it truthfully, before everything else it owes. Its table comes to the chair at once
+    and is written to `data/sample-city.md` on its branch: (a) the inputs as the adapter read them; (b) THE IMPORT
+    LIST OLD (today's record, as the town holds it) BESIDE NEW (the account), each new import with its takers; (c) THE
+    EXPORT LIST OLD BESIDE NEW, each new export with its makers and its reason; (d) every house not sound with its
+    cause and its chain, every ground's use, every good kept or held by the food record; (e) timber and stone in a
+    line each. The chair reads it against the built tables and sends it to the owner with no question.
+  - 6. LOOK FRAME 7.
+    - (a) A NEW TIP: `03b8cb01a8804ddb6a007af2a6ed538539d304ca` (queued 07:18 UTC): one arm more, that a visitor's
+      page shut and loaded again opens. R2's DIFF READ BY THE CHAIR AND ACCEPTED (`fb64925214` to `03b8cb01a8`), the
+      two files' place aside (unit G moves them): the device's key is read once, when the rail first stands as a rail,
+      and written or removed at a press; where the page is handed no way to save (a visitor's page) nothing is read or
+      written; the ribbon is three picture layers hidden from a screen reader, and the button carries the spoken name.
+    - (b) UNIT G BUILT AND NOT COMMITTED (queued 07:22 UTC): the two files under `public/brand/ribbon/`; a row each in
+      the register; each file marked by the house's own injector; the floor's own check owes nothing. THE FIGURES IT
+      MOVES, by the seat, for the chair's signing: the floor's count of marked files 68 to 70; the register's counts
+      68 of 91 to 70 of 93; the fixture's digest of the register.
+    - (c) RULED at 07:24 UTC: A SIGNING NEEDS A COMMIT. A tree that is not committed cannot be read by the chair; the
+      seat commits unit G alone and pushes; the signing follows the chair's reading of that commit; a figure refused
+      is undone by a new commit.
+    - (d) THE STOP AT THE FIXTURE (queued 07:25 UTC), RULED at 07:27 UTC. The fixture
+      `tests/fixtures/brand-derivatives.mint.json` holds the register's digest as one of its inputs and is written
+      only by the governed re-mint, which refuses on a machine of this kind. The seat named three ways: commit with
+      that arm red until a re-mint on a machine of the owner's; edit the fixture by hand; wait. RULED: BY HAND NEVER
+      (the file's own head says so). AND NO MACHINE OF THE OWNER'S IS NEEDED: THE HOUSE HAS ITS OWN DOOR, found by a
+      search of this whole record: `.github/workflows/brand-mint.yml` on the lane, with its precedent
+      `docs/chair/2026-11-10/BRAND-MINT-2026-11-10.md`. A push to a branch named `lane/brand-mint-**` runs the re-mint
+      on the house's own runner of the right kind, with leave to read only, and prints the record between two marks.
+      THE ORDER: the seat commits G with that one arm red BY NAME and sends the sha; the chair pushes that same sha as
+      `lane/brand-mint-2026-12-12` (a lane of the chair's; never deleted); the seat reads the run, takes the record
+      from between the marks, checks its sha256 and that ONLY the register's digest among the inputs moves (the ten
+      outputs and the line that says where it was minted unchanged), and commits the record alone; then the figures to
+      the chair for the signing. M3 starts when G is pushed.
+  - 7. THE QUEUE, unchanged. FOUR ACTIVE: SUPPLY ACCOUNT 1, SUPPLY 2, LOOK FRAME 7, LOOK LEDGER 7 (each read running
+    at 07:32 UTC). THEN, as places free: SERVER-VEIL CHECK 2 (the reader); LOOK HOUSES 9; LOOK PEOPLE 2; SITE-PAGE
+    CREATE T; SERVER-VEIL 19 after the reader; T-68's table.
+  - 8. FOR THE JOINER. (a) A SIGNING NEEDS A COMMIT: ask for the sha before the figures. (b) BEFORE A THING IS CARRIED
+    TO THE OWNER'S HANDS, SEARCH THE WHOLE RECORD FOR THE HOUSE'S OWN DOOR (`grep -rn <name> docs/chair`): the seat's
+    three ways each cost the owner something, and the fourth stood on this record since 2026-11-10. (c) READ A BUILT
+    MODULE WHOLE BEFORE THE NEXT UNIT STANDS ON IT: 39 green arms did not show the four faults of point 3; each was a
+    case no arm had built.
+  - 9. NOT DONE. THE OWNER'S CITY OLD BESIDE NEW (point 5), awaited; A1b's diff to read; batch 2's build; unit G's
+    commit, the chair's push of the re-mint branch, the record's commit and the signing; W2's figures for the chair's
+    signing; SERVER-VEIL 19's start file (after the reader); a security reader's brief for the look's players' faces
+    (by message); the private notes' next part; the closing message to the owner, with the corrections owed aloud
+    (E-94 point 6 (a); E-96 points 2 and 5).
