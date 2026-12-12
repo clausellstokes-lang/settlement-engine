@@ -1,3 +1,58 @@
+# ENGINE STEP 5
+
+`git rev-parse HEAD` at seating: `729fde65025b6c5a6f55183e4975600010fb8458`, a strict ancestor of the expected tip `07f4e264dc7043758f8424369c29f91f11698a58` (31 behind, nothing ahead, clean; the clone shallow, deepened first): the lane fetched by its explicit refspec, fast-forwarded with --ff-only, HEAD equal to the expected tip letter for letter.
+
+A builder seat of the eighteenth chair, the engine step's fifth sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-5.txt` on the record at `3459bb5bb8` (its first paragraph ends "written 22:14 UTC on 2026-12-12)"). The seating message of 22:17 UTC is held. Every time below is from `date -u`.
+
+## THE BASE (sent to the chair at 22:42 UTC; it asked nothing)
+
+| Item | Read |
+|---|---|
+| Lane by name | `07f4e264dc`, fast-forwarded to it (above), clean |
+| Account's lane by name | `a62f60a763`, already an ancestor of HEAD: a merge brings nothing, none made |
+| The 19 gate files and `tests/joins/supplyPrintedNames.test.js` (the five supply files within) | 930 of 930 |
+| Push gates | ratchet 167 (ceiling 167); strict 1113 (ceiling 1113); lint 0 errors (40 warnings) |
+| presumptionClasses; presumedThings | green; green |
+| writerReach | red 9 of 52; by the report door judged 12,835, DARK 1,412; the 22 red identities exactly THE WALKERS' REDS SIGNED BY THE CHAIR (ENGINE STEP 3's section), letter for letter, and no more |
+| observedShapeReaders | red 5, the signed set |
+| The 23 named files in one run (a clean worktree at the tip, outside the repository) | 46 failed of 450 in 17 files: ENGINE STEP 4's base set exactly. Green: presumptionClasses, presumedThings, tradeListWriters, generatorVersionRelease, goldenViewModel, dataFlowContract. No other red |
+
+## UNIT 3: THE GOODS' BUCKETS WITH THE CATALOGUE COLUMN (BUILT, FOR THE CHAIR'S SIGNING; written 23:18 UTC)
+
+THE TABLE `src/data/goodBuckets.js` (new, closed, one row a good, keyed by the goods' table's key): `bucket`, one of the catalogue's ten categories or a tag of its own (`GOOD_BUCKET_TAGS`: `condition`, `people`, each for the chair's word); `catalogueId`, the catalogue's own id or null; `between`, the other bucket where a good stood between two. No row takes "other". Neither the catalogue's file nor the goods' table's file is edited. THE BAND: `tradeListDisplay.js :: luxuryRowOf`: an entry that names a good (the laws' `goodsOfListName`, its trade mark struck) carries the band where ONE of its goods is a luxury by the table; an entry that names none keeps today's label match (`LUXURY_CLASS`). `tradeListDeclarations.js` exports `LUXURY_BAND`, that word alone. THE TEST `tests/joins/goodBuckets.test.js` (13 cases: closed, buckets, ids held to the catalogue, the rulings' goods, the band's arm).
+
+| Step | Read |
+|---|---|
+| Red first (a worktree at the tip with the table and the test, the band unchanged) | red 2 of 13: the band's two cases where old and new differ ("Cut gems" not banded; "Dyed cloth" banded) |
+| Green | 13 of 13 |
+| PLANT 1 | the band read by label again: red 2; restored, sha256 `7d65afca...` equal |
+| PLANT 2 | spices `food`, copper ore's id `copper`: red 4; restored, sha256 `3e66ed48...` equal |
+| THE PROOF (`tools/u5-buckets.mjs`, `data/u5-buckets.md`) | the table whole (214 goods: arcane 11, condition 14, finished_good 48, food 34, fuel 5, luxury 15, military 7, people 1, raw_material 51, service 19, transport 9; 124 with no catalogue id); the 36 rows: 3 move (Dyed cloth, Gem appraisal, camel_herds), 9 name no good and keep the label; 7 goods whose bucket differs from their entry's category; 55 goods between two buckets |
+| Luxury over the 720 (each tree's own births and reader) | banded entries 449 to 547, in 98 towns; PRINTED LISTS MOVED IN 0 TOWNS (every new banded entry stands in a village or above); `r2r-town-0`: none banded, both trees |
+| THE FIELD PROOF (`tools/field-proof.mjs`, `data/u5-field-proof.md`) | 0 towns, 0 fields (history and goals read the display at birth; nothing moved) |
+
+FIVE GOODS PLACED BY MEASURE (named): a first draft put incense, recovered artefacts, rare texts, hunting trophies and precious metals in luxury; the display's own tests and the 720 showed a hamlet's shrine incense (dp-hamlet-82, Ringworth), a thorp's ruin finds (Knockwell) and six hamlets' bullion from their veins withheld. Each now sits in finished_good or raw_material, luxury named as its other bucket.
+
+A HOLDER MOVED, NAMED RED FOR THE CHAIR: `tests/domain/display/tradeListDisplay.test.js` "a thorp and a hamlet print no luxury import", its `camel_herds` line: camel herds resolve to camels (transport), so a thorp prints them. Not edited.
+
+THE DISPLAY'S READERS (54 test files that import it, and the layer guard): base 4 reds (printedTradeListsRoute, vendorPdfLazy, tailDefeconCatalogueCommodities, safetyReaderBytes), the same 4 here and the holder above; no other.
+
+## THE STOP AT THE WALKER (sent before 23:22 UTC with unit 3's proof; AWAITING THE CHAIR'S WORD. Unit 3 `b2f133ba9` is pushed with this STATE, on the environment's stop hook, so nothing is lost; the push is not a reading of the STOP)
+
+`luxuryRowOf` imports `goodsOfListName` from `supply/supplyLaws.js`, which brings the account into a counting surface's reach. writerReach stays red 9 of 52 (its case titles equal to the base's by md5) but two identities move: `factionWants on economicState` leaves the DARK list (now lit), and `because on plan`, a banked member, is now LIT-NAME, a new "STALE bank member" red. Judged 12,835 equal; DARK 1,412 to 1,410; LIT-NAME 10,713 to 10,715. Folding it out needs `--write`, a register write no seat makes. Unit 2's keyed readers will import the same function. observedShapeReaders: its five failure titles equal to the base's (md5).
+
+## RESUME PLAN (ENGINE STEP 5, written 23:23 UTC; a successor starts here alone)
+
+Read COMMON, `prompts/START-ENGINE-STEP-5.txt` (and the successor's own), this section whole, ENGINE STEP 4's section (THE CHAIR'S MESSAGES OF 21:18 AND 22:06 UTC, HELD) and ENGINE STEP 3's (THE WALKERS' REDS SIGNED BY THE CHAIR), and the record from E-141 to its end: THE CHAIR'S WORD ON THE STOP ABOVE COMES FIRST. `npm ci`. Worktrees outside the repository with `node_modules` linked; push only from the repository's own checkout. Never write a file a running proof reads (a plant overlapped a proof once here; the proof was run again).
+
+PUSHED BY THIS SEAT: unit 3 `b2f133ba9` (the table, its test, the band, the tools `u5-buckets.mjs` and `u5-luxury-digest.mjs`) and this STATE with `data/u5-buckets.md` and `data/u5-field-proof.md`. FOR THE CHAIR: the signing of unit 3 (the table, the two tags, the 55 between, the 7 differences, the three rows that move, the holder's camel_herds line) and the STOP's two writerReach identities.
+
+OWED BEFORE THE NEXT UNIT: the 54 test files that import `tradeListDisplay.js` and `tests/architecture/layerBoundaries.test.js`, run again on this tip (the last full run preceded the moves of recovered artefacts, rare texts, hunting trophies and precious metals; the base's 4 reds are named above).
+
+NEXT, IN THE CHAIR'S ORDER OF 22:06 UTC, once the STOP is ruled: 2, the readers keyed, three commits (a) `normalizeGood` reads `GOOD_BUCKETS[k].catalogueId` for an entry naming a good; NOTE for the chair's eye there: where a good has no id the ruling reads its printed name as a name is read today, and the catalogue's fuzzy match gives some printed names an id anyway ("Herbs" arcane_reagents); (b) `housesShortOf`, `housesOnSpentGround`, `importsBring`, `importsBroughtAtBirth`; (c) `needListOf`'s stock test and `recordHoldsGood`. Each red first with a plant, its field proof on today's lists (`u4-readers.mjs` turned to old beside keyed; the links, the world pulse, `tools/golden-rows.mjs`), all three for signing in one message. Expect the same walker move as this STOP wherever a reader newly imports `goodsOfListName`. 3, then unit 3b.
+
+EVERY PUSH: the 19 gate files, `supplyPrintedNames`, `goodBuckets`, the four walkers by name (writerReach by the report door, its identities against the signed list as the chair rules it), ratchet 167, strict 1113, lint 0 errors.
+
 # ENGINE STEP 4
 
 `git rev-parse HEAD` at seating: `729fde65025b6c5a6f55183e4975600010fb8458`, a strict ancestor of the expected tip `127783f213bd552ac95a30d716f714c1f5285afb` (28 behind, nothing ahead, clean): the lane fetched by its explicit refspec, fast-forwarded with --ff-only, HEAD equal to the expected tip letter for letter.
