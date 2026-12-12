@@ -7,7 +7,7 @@ import { institutionalCatalog, institutionRowGuardsPass } from '../data/institut
 import { densityFactor, isDensityExempt, scaleChance } from '../data/institutionBudget.js';
 import { institutionToggleFor } from './institutionToggleReader.js';
 import { SUPPLY_CHAIN_NEEDS } from '../data/goods/chains.js';
-import { landWithholdsHouse } from '../domain/landWithholding.js';
+import { landWithholdsHouse } from '../domain/landWithholding.js'; import { depositWithholdsHouse } from '../domain/supply/depositWithholding.js'; // ENGINE STEP 1 unit 2: the deposits (E-115 point 3 (g)), on the same line
 import {
   nativeSemanticName,
 } from '../domain/content/customContentSemanticAuthority.js';
@@ -210,7 +210,7 @@ function applyCascadeInstitutions(institutions, tier, opts = {}) {
         if (taken >= cascadeCap) return; // cap reached
         if (_rng() < cascadeChance) {
           taken++;
-          if (landWithholdsHouse({ terrainType, tradeRoute, nearbyResources }, name)) {
+          if (landWithholdsHouse({ terrainType, tradeRoute, nearbyResources }, name) || depositWithholdsHouse({ nearbyResources }, name)) { // ENGINE STEP 1 unit 2: a deposit house with no ground of its own named is withheld after its draw, its place under the cap taken
             existingMKs.add(nameMK);
             existingNames.add(name);
             if (data.exclusiveGroup) takenGroups.add(data.exclusiveGroup);

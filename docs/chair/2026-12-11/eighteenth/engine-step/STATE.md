@@ -106,37 +106,65 @@ the city 19 sold and 12 brought in today, the account 35 and 19 ("Capital" names
 
 THE HOLDERS UNIT 1 MOVES: NONE (the proof by field).
 
-## UNIT 2: THE WITHHOLDING EXTENDED TO THE DEPOSITS (STOPPED, the message sent about 16:50 UTC: OTHER HOUSES MOVE; NOTHING OF IT PUSHED)
+## UNIT 2: THE WITHHOLDING EXTENDED TO THE DEPOSITS (BUILT, the commit after this line)
 
-Started at 16:41 UTC: the account's lane merged at its tip `bc915971d5` (SUPPLY 5's X and lists G, W proposed) by an
-ordinary merge, `da5fb7befa`, no conflict. BUILT IN THE WORKTREE, UNCOMMITTED: `src/domain/supply/depositWithholding.js`
-(new: `depositWithholdsHouse(land, house)`), the three call sites each on its own line (`assembleInstitutions.js` :26 and
-:451, `cascadeGenerator.js` :10 and :213, `factionCorrelation.js` :17 and :227), the arm
-`tests/generators/depositWithholding.test.js` (new). Red at `da5fb7befa` 6 of 11; green 11 of 11 with
-`desertWithholdsHouses`, `supplyRecipes`, `supplyGoods`; plants D1 (cascade site unasked) 1 red, D2 (draw site unasked) 3,
-D3 (terrain-keyed) 4, D4 (a custom row withheld) 1, D5 (own ground ignored) 4; sha256 equal after.
+THE CHAIR'S MESSAGES HELD: base accepted (16:12 UTC); unit 1 accepted and the seam's line ruled as proposed (16:48 UTC);
+the STOP at unit 2 ruled (A) (16:54 UTC): the 45 towns are the unit's moved set, every move following from the roster; (B)
+is not built. The account's lane merged at its tip `bc915971d5` (SUPPLY 5's X; lists G and W proposed), by an ordinary
+merge, `da5fb7befa`, no conflict: the unit's base.
 
-THE MEASURE (`data/u2-rosters.md`, `data/u2-field-proof.md`, old `da5fb7befa` beside the worktree): deposit houses with no
-ground 125 to 0 in 110 towns; OTHER ROSTER ROWS MOVED 160 IN 45 TOWNS (cascade 73 added, 76 removed; coherence_repair 3
-and 2; generated 3 and 2; faction_boost 1 removed): THE STOP of the start file. Three hamlets moved only `simulationTrace`
-and the coherence receipt's judgments with no house moved. The cause: the cascade reads the roster the draw kept (its
-boosts and its cap), and a withheld group winner leaves its group open. SENT TO THE CHAIR with (A) accept the 45 towns, (B)
-draw and keep the deposit house for the roster passes, then strike it, (C) the chair's word. AWAITING THE RULING.
+CODE: `src/domain/supply/depositWithholding.js` (new; `depositWithholdsHouse(land, house)`: a house whose recipe wins a
+deposit, none of its grounds named among the native keys in any state, no stand-in named, on every terrain; a custom
+row never). The three call sites ask it beside `landWithholdsHouse` after their draw, each on its own line, no cited
+line moved: `assembleInstitutions.js` :26 and :451 (the draw and the exclusive group's winner, :581 and :631),
+`cascadeGenerator.js` :10 and :213 (the 31 of unit 1 (b); the cascade's place under its cap taken),
+`factionCorrelation.js` :17 and :227. The recipes' importers' guard green and unedited. ARM:
+`tests/generators/depositWithholding.test.js` (new).
+
+| Step | Result |
+|---|---|
+| Red at `da5fb7befa` | 6 of 11 (the four named births, two cases of the one question) |
+| Green | 19 of 19 (with the ruling's hold: after every roster pass no deposit house stands with no ground, on the four named and four towns of the moved set) |
+| Plants | D1 cascade site unasked 1 red; D2 draw site unasked 3; D3 terrain-keyed 4; D4 a custom row withheld 1; D5 own ground ignored 4; sha256 equal after (`7c739380...`, `7fc22f7d...`, `b0cf8c50...`) |
+| The refused, old beside new (`data/u2-rosters.md`) | deposit houses with no ground 125 to 0 in 110 towns (stone quarry 57, salt works 48, mine 13, open cast mine 7, by tier in the table) |
+| THE MOVED SET (ruled (A)) | 160 other roster rows in 45 towns, listed by town and row with its source: cascade 73 added, 76 removed; coherence_repair 3 and 2; generated 3 and 2; faction_boost 1 removed. Three hamlets moved only `simulationTrace` and the coherence receipt (`r2r-hamlet-24`, `r2s-occupied-hamlet-1`, `r2s-recently_betrayed-hamlet-2`) |
+| The proof by field (`data/u2-field-proof.md`) | 113 towns, 85 fields, every one a town with a house moved or one of the three hamlets; no field moved in any other town |
+| `noGround` | 0 by construction (no deposit house with no ground stands after the roster passes, over the 720, by the tool) |
+| The four towns (`data/u2-four-towns.md`) | UNMOVED by unit 2 (the tool at `da5fb7befa` and in the unit's tree equal); their account side differs from unit 1's table by SUPPLY 5's X, not by this unit |
+| Gates | five supply files, the maker's roads set, the two arms, `desertWithholdsHouses`: 909 of 909 in 19 files; ratchet 167; strict 1113; lint 0 |
+
+THE HOLDERS (E-115 point 3 (l); NOT ONE TAKEN AGAIN), the eight content holders run by name at the base and with the unit:
+
+| Holder | At the base `da5fb7befa` | With unit 2 |
+|---|---|---|
+| `tests/property/generatorGoldenMaster.test.js` | red 1 (the named set) | red 1; the whole-town rows of the 45 towns' configs where its corpus meets them: NOT SEPARATED (its corpus is its own 525, not the 720; owed below) |
+| `tests/domain/worldFactRederive.test.js` | red 1 (the named set) | red 1 |
+| `tests/property/dossierProseManifest.test.js` | red 3 (all 1,050 rows already moved at the base) | red 3 |
+| `tests/property/heraldKnowledgeDeskGolden.test.js` | red 1 (desk hash `ec4380ee...`) | red 1, THE HASH MOVES AGAIN (`fb1d24ad...`): NAMED RED for the chair's signing |
+| `tests/domain/editWorldFactResources.test.js` | red 2 | red 2 |
+| `tests/generators/generationForkCensus.test.js` | red 1 (A1) | RED 2: A4 NEW ("both landing triples re-executed ... zero differing landing paths"): NAMED RED for the chair's signing |
+| `tests/lint/generatorVersionRelease.test.js`, `tests/pdf/goldenViewModel.test.js` | green | green |
+
+THE BASE'S REDS NAMED HERE (not this unit's; not cured): at `da5fb7befa` the prose manifest 3, the herald desk 1, the
+edit pins 2 and the fork census 1 stand red beside the named set.
 
 ## RESUME PLAN (a successor starts here alone)
 
-Read COMMON, the start file, this file, E-115 to the record's end. `npm ci`. A base worktree outside the repository at
-the parent of the unit under proof, with `node_modules` linked, for `tools/field-proof.mjs`.
+Read COMMON, the start file, this file, the record from E-115 to its end. `npm ci`. A base worktree outside the repository
+at the parent of the unit under proof, `node_modules` linked, for `tools/field-proof.mjs` (its scratch keeps `old.jsonl`
+and `new.jsonl` for `tools/u2-rosters.mjs`).
 
-NOW: UNIT 2 IS STOPPED AT ITS MEASURE (above); read the chair's ruling on the record. The build stands uncommitted in
-the first seat's worktree; if that is lost, it is rebuilt from this file. The plan as first written follows.
-UNIT 2, THE WITHHOLDING EXTENDED TO THE DEPOSITS (E-115 point 3 (g)), pushed alone, red first. First merge the
-account's lane at its tip by name (`a32e9da9a2` or newer, E-118 point 4). A new file under `src/domain/supply/` answers
-the draw's one question (does this land withhold this deposit house: the house wins a deposit, and the native roster in
-any state names none of its grounds and no stand-in); the three call sites ask it beside `landWithholdsHouse`
-(`assembleInstitutions.js` :451's `withheld`, used at :581 and :631; `cascadeGenerator.js` :213, the 31; 
-`factionCorrelation.js` :227), each after its draw, the draw consumed. The guard of the recipes' importers stays green
-and unedited. Proof: the refused by house and tier old beside new (`u1-roster31.mjs` reads them), the proof by field
-(only the houses and what reads them may move; any other house, a stream, or a maker's road moving is a STOP),
-`noGround` at zero by the account lane's `tools/a3-run.mjs corpus`, plants, the four towns; the moved holders named red
-here with the tool's table. THEN unit 3's proposal, one message, nothing built.
+BUILT: unit 1 (`1b8320f986`, accepted), unit 2 (the commit after its line). NEXT, IN ORDER:
+1. UNIT 3'S PROPOSAL, ONE MESSAGE, NOTHING BUILT (start file; E-115 points 3 (b), (c), (d), (f), (j)), ON THE LINE RULED
+   AT 16:48 UTC: the one writer in `economyReconcilePass` right after the native services (:204); the demand imports and
+   the canonicalising part of `finalizeTradeLists` retire; the authored goods below it keep the final say; the income
+   rows and sentences, the prosperity pair, the situation line, the complexity, the stores and the neighbour's links made
+   again; the services NOT made again. The proposal names: the function's shape and file (beside
+   `src/generators/economy/supplyAtSeam.js`); the import writers it retires (M1 3h, 3j, 3k's labels, the demand pass, the
+   birth's imports of `generateNarratives`) and what each one's draw needs to stay as it is (the dead draws of
+   `getGoodsModifiers` and the slave label kept); each trailing mark's fate and readers (`supplyLaws.js :: TRAILING_MARKS`);
+   M2's import readers it cures and how each reads a stored town's old labels; the stored list's order by measure; the
+   four towns old beside new. The account's lane at its tip first (X's `input.listed`, `must`, `may`, `pool`; lists G and
+   W being built: `farRoad`).
+2. OWED FROM UNIT 2: the generator golden master's own corpus (525 configs) old beside new, by row, to name the golden
+   rows unit 2 moves (a tool like `field-proof.mjs` over that corpus); the chair signs.

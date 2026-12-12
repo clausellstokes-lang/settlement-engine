@@ -17,7 +17,7 @@ DEPOSIT HOUSES WITH NO GROUND: OLD 125, NEW 0. OTHER HOUSES MOVED: 160 rows. TOW
 
 None.
 
-## Every other house that moved
+## Every other house that moved (THE MOVED SET, by row)
 
 | Row | thorp | hamlet | village | town | city | metropolis | All |
 |---|---|---|---|---|---|---|---|
@@ -120,24 +120,59 @@ None.
 | `removed alchemist_quarter|generated` | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 | `removed wizard_s_tower|generated` | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
 
-- r2r-hamlet-10: removed Resident smith (part-time)|cascade
-- r2r-hamlet-45: removed Stable yard|cascade
-- r2r-village-36: removed Pack animal trader|cascade, removed Cooper|cascade, added Stable master|cascade, added Carpenter|cascade
-- r2r-village-38: removed Stable master|cascade, added River ferry|cascade
-- r2r-village-51: removed Pack animal trader|cascade
-- r2r-town-3: removed Merchant guilds (3-8)|cascade, removed Harbour master's office|cascade, added Weavers/Textile workers|cascade
-- r2r-town-15: removed Coaching inn|cascade, removed Tanners|cascade, added Merchant guilds (3-8)|cascade, added Almshouse|cascade
-- r2r-town-28: removed Annual fair|cascade, removed Bowyers & fletchers (guild)|cascade, removed Fuller|cascade, added Cooper|cascade, added Vintner|cascade
-- r2r-town-29: removed Potter|cascade, added Fuller|cascade, added Midwife|cascade
-- r2r-city-3: removed Beast trainers|cascade, removed Foundling home|cascade, removed Veteran's lodge|cascade, removed Major hospital|faction_boost, added Major hospital|cascade
-- r2r-city-22: removed River ferry|cascade, removed Fuller|cascade, removed Sage's quarter|cascade, removed Bardic college|coherence_repair, added Caravan masters' exchange|cascade, added Cooper|cascade, added Brickmaker|cascade, added Veteran's lodge|cascade
-- r2r-city-41: removed Toll bridge|cascade, removed Brickmaker|cascade, removed Citadel|cascade, removed Enchanter's shop|cascade, added Luxury goods quarter|cascade, added Bakers (5-15)|cascade, added Elder Grove Council|cascade, added Wizard's tower|cascade
+## The moved set, by town (45 towns; each row added or removed with its source)
+
+- r2r-hamlet-10 (hamlet): removed Resident smith (part-time)|cascade
+- r2r-hamlet-45 (hamlet): removed Stable yard|cascade
+- r2r-village-36 (village): removed Pack animal trader|cascade, removed Cooper|cascade, added Stable master|cascade, added Carpenter|cascade
+- r2r-village-38 (village): removed Stable master|cascade, added River ferry|cascade
+- r2r-village-51 (village): removed Pack animal trader|cascade
+- r2r-town-3 (town): removed Merchant guilds (3-8)|cascade, removed Harbour master's office|cascade, added Weavers/Textile workers|cascade
+- r2r-town-15 (town): removed Coaching inn|cascade, removed Tanners|cascade, added Merchant guilds (3-8)|cascade, added Almshouse|cascade
+- r2r-town-28 (town): removed Annual fair|cascade, removed Bowyers & fletchers (guild)|cascade, removed Fuller|cascade, added Cooper|cascade, added Vintner|cascade
+- r2r-town-29 (town): removed Potter|cascade, added Fuller|cascade, added Midwife|cascade
+- r2r-city-3 (city): removed Beast trainers|cascade, removed Foundling home|cascade, removed Veteran's lodge|cascade, removed Major hospital|faction_boost, added Major hospital|cascade
+- r2r-city-22 (city): removed River ferry|cascade, removed Fuller|cascade, removed Sage's quarter|cascade, removed Bardic college|coherence_repair, added Caravan masters' exchange|cascade, added Cooper|cascade, added Brickmaker|cascade, added Veteran's lodge|cascade
+- r2r-city-41 (city): removed Toll bridge|cascade, removed Brickmaker|cascade, removed Citadel|cascade, removed Enchanter's shop|cascade, added Luxury goods quarter|cascade, added Bakers (5-15)|cascade, added Elder Grove Council|cascade, added Wizard's tower|cascade
+- r2r-metropolis-2 (metropolis): removed Veteran's lodge|cascade, added Scroll scribe|cascade
+- r2r-metropolis-6 (metropolis): added Elder Grove Council|cascade
+- r2r-metropolis-20 (metropolis): removed Beast trainers|cascade, removed Luxury goods quarter|cascade, removed Wizard's tower|cascade, added Harbour master's office|cascade
+- r2r-metropolis-37 (metropolis): removed alchemist_quarter|generated, added Fuller|cascade, added Mages' district|cascade
+- r2r-metropolis-52 (metropolis): removed Furrier's district|cascade, removed Wizard's tower|cascade, added International trade center|cascade, added Veteran's lodge|cascade
+- r2r-metropolis-55 (metropolis): added Elder Grove Council|cascade
+- r2r-metropolis-58 (metropolis): removed Front businesses|cascade
+- r2s-under_siege-metropolis-0 (metropolis): removed Luxury goods quarter|cascade, removed Butchers (3-8)|cascade, removed Elder Grove Council|cascade, added Vintner|cascade, added Wizard's tower|cascade
+- r2s-under_siege-metropolis-2 (metropolis): removed Post relay station|cascade, added Luxury goods quarter|cascade
+- r2s-under_siege-metropolis-3 (metropolis): removed Elder Grove Council|cascade, added Veteran's lodge|cascade
+- r2s-famine-city-2 (city): removed Fuller|cascade, removed Major hospital|cascade, removed Veteran's lodge|cascade, added almshouse|generated, added Chandler|cascade, added Foundling home|cascade
+- r2s-famine-metropolis-3 (metropolis): removed Caravan masters' exchange|cascade, removed Post relay station|cascade, removed Harbour master's office|cascade, removed Veteran's lodge|cascade, added International trade center|cascade, added Beast trainers|cascade, added River boatyard|cascade, added Cobbler's guild|cascade
+- r2s-occupied-city-2 (city): removed Chandler|cascade, removed Bardic college|coherence_repair, added Harbour master's office|cascade, added Midwife|cascade, added Printing house|cascade
+- r2s-politically_fractured-metropolis-3 (metropolis): removed Elder Grove Council|cascade, added Veteran's lodge|cascade
+- r2s-indebted-hamlet-2 (hamlet): added Carpenter (part-time)|cascade
+- r2s-indebted-metropolis-0 (metropolis): removed Coaching inn|cascade
+- r2s-infiltrated-city-0 (city): removed Major hospital|cascade, removed Enchanter's shop|cascade, added almshouse|generated, added Chandler|cascade, added Foundling home|cascade, added Wizard's tower|cascade, added Front businesses|cascade
+- r2s-infiltrated-city-2 (city): removed Cooper|cascade, removed Scroll scribe|cascade, added Ropemaker|cascade
+- r2s-infiltrated-metropolis-3 (metropolis): removed Cobbler's guild|cascade, removed Cartographer's guild|cascade, added Tailor's guild|cascade
+- r2s-succession_void-metropolis-3 (metropolis): removed Post relay station|cascade, removed Bakers (5-15)|cascade, added Luxury goods quarter|cascade
+- r2s-monster_pressure-city-2 (city): removed Bakers (5-15)|cascade, removed Chandler|cascade, removed Mages' guild|cascade, removed Front businesses|cascade, added wizard_s_tower|generated, added Smelter|cascade, added Ropemaker|cascade, added Citadel|cascade, added Sage's quarter|cascade, added Bardic college|coherence_repair
+- r2s-insurgency-village-1 (village): removed Pack animal trader|cascade, removed Cooper|cascade, added Stable master|cascade, added Sawmill|cascade
+- r2s-insurgency-city-3 (city): removed Citadel|cascade, removed Wizard's tower|cascade, added Bakers (5-15)|cascade, added Wizard's tower|coherence_repair
+- r2s-religious_conversion-hamlet-0 (hamlet): removed Resident smith (part-time)|cascade, added Wayside inn|cascade
+- r2s-religious_conversion-village-0 (village): added River boatyard|cascade
+- r2s-religious_conversion-village-3 (village): removed River ferry|cascade
+- r2s-religious_conversion-city-2 (city): removed Cobbler's guild|cascade, removed Ropemaker|cascade, added Toll bridge|cascade, added Smelter|cascade, added Citadel|cascade
+- r2s-slave_revolt-city-1 (city): removed wizard_s_tower|generated, removed Ropemaker|cascade, added Furrier's district|cascade, added Barge and river transport company|cascade, added Midwife|cascade, added Mages' guild|cascade
+- r2s-slave_revolt-metropolis-3 (metropolis): removed Salt works|cascade, removed Multiple adventurers' guilds|cascade, added Multiple adventurers' guilds|coherence_repair
+- r2s-wartime-hamlet-0 (hamlet): removed Mine (open cast)|cascade, added Wayside inn|cascade
+- r2s-wartime-town-1 (town): removed Cooper|cascade, removed Apothecary (established)|cascade, removed Courthouse|cascade, added Public bathhouse|cascade, added Bowyers & fletchers (guild)|cascade, added Bakers (5-15)|cascade
+- r2s-wartime-town-3 (town): removed Dyer|cascade, added Fuller|cascade
+- r2s-mass_migration-metropolis-0 (metropolis): removed Elder Grove Council|cascade, removed Academy of magic|cascade, added River boatyard|cascade, added Major monasteries (5-10)|cascade, added Veteran's lodge|cascade
 
 ## The stream: births with no house moved and a field moved
 
-- r2r-hamlet-24: simulationTrace, generationCoherenceReceipt, generationCoherenceReceipt.judgments
-- r2s-occupied-hamlet-1: simulationTrace, generationCoherenceReceipt, generationCoherenceReceipt.judgments
-- r2s-recently_betrayed-hamlet-2: simulationTrace, generationCoherenceReceipt, generationCoherenceReceipt.judgments
+- r2r-hamlet-24 (hamlet): ONLY simulationTrace, generationCoherenceReceipt, generationCoherenceReceipt.judgments (no house moved)
+- r2s-occupied-hamlet-1 (hamlet): ONLY simulationTrace, generationCoherenceReceipt, generationCoherenceReceipt.judgments (no house moved)
+- r2s-recently_betrayed-hamlet-2 (hamlet): ONLY simulationTrace, generationCoherenceReceipt, generationCoherenceReceipt.judgments (no house moved)
 
 ## Fields moved, in towns with a house moved
 

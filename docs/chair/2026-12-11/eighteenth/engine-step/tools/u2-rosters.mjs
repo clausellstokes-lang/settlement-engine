@@ -36,10 +36,10 @@ for (const [seed, x] of a) {
   const gone = minus(x.roster, y.roster); const came = minus(y.roster, x.roster);
   const others = [...gone.filter((r) => !noGround(r, x.grounds)).map((r) => `removed ${r}`), ...came.map((r) => `added ${r}`)];
   for (const o of others) inc(otherMoved, o, x.tier);
-  if (others.length && otherSeeds.length < 12) otherSeeds.push(`${seed}: ${others.join(', ')}`);
+  if (others.length) otherSeeds.push(`${seed} (${x.tier}): ${others.join(', ')}`);
   const houseMoved = gone.length + came.length > 0;
   const moved = Object.keys({ ...x.f, ...y.f }).filter((k) => x.f[k] !== y.f[k]);
-  if (houseMoved) townsHouse += 1; else if (moved.length) { townsStream += 1; if (streamSeeds.length < 12) streamSeeds.push(`${seed}: ${moved.slice(0, 6).join(', ')}`); }
+  if (houseMoved) townsHouse += 1; else if (moved.length) { townsStream += 1; streamSeeds.push(`${seed} (${x.tier}): ONLY ${moved.join(', ')} (no house moved)`); }
   for (const k of moved) inc(houseMoved ? fieldsWith : fieldsWithout, k, x.tier);
 }
 const table = (m, head) => { const L = [`| ${head} | ${TIERS.join(' | ')} | All |`, `|---|${TIERS.map(() => '---').join('|')}|---|`]; for (const [k, t] of [...m].sort((p, q) => (q[1].get('all') - p[1].get('all')) || (p[0] < q[0] ? -1 : 1))) L.push(`| \`${k}\` | ${TIERS.map((x) => t.get(x) || 0).join(' | ')} | ${t.get('all')} |`); return L; };
@@ -48,7 +48,7 @@ const L = ['# UNIT 2: THE DEPOSIT HOUSES REFUSED, AND WHAT ELSE MOVED (720 birth
   `Files: \`${oldF}\` beside \`${newF}\` (field-proof.mjs's scratch). Tool: \`tools/u2-rosters.mjs\`.`, '',
   `DEPOSIT HOUSES WITH NO GROUND: OLD ${sum(refusedOld)}, NEW ${sum(refusedNew)}. OTHER HOUSES MOVED: ${sum(otherMoved)} rows. TOWNS WITH A HOUSE MOVED: ${townsHouse}. TOWNS WITH NO HOUSE MOVED BUT A FIELD MOVED (A STREAM): ${townsStream}.`, '',
   '## Old', '', ...table(refusedOld, 'House'), '', '## New', '', ...(refusedNew.size ? table(refusedNew, 'House') : ['None.']), '',
-  '## Every other house that moved', '', ...(otherMoved.size ? [...table(otherMoved, 'Row'), '', ...otherSeeds.map((s) => `- ${s}`)] : ['None.']), '',
+  '## Every other house that moved (THE MOVED SET, by row)', '', ...(otherMoved.size ? table(otherMoved, 'Row') : ['None.']), '', `## The moved set, by town (${otherSeeds.length} towns; each row added or removed with its source)`, '', ...(otherSeeds.length ? otherSeeds.map((s) => `- ${s}`) : ['None.']), '',
   '## The stream: births with no house moved and a field moved', '', ...(streamSeeds.length ? streamSeeds.map((s) => `- ${s}`) : ['None.']), '',
   '## Fields moved, in towns with a house moved', '', ...(fieldsWith.size ? table(fieldsWith, 'Field') : ['None.']), '',
   '## Fields moved, in towns with no house moved', '', ...(fieldsWithout.size ? table(fieldsWithout, 'Field') : ['None.'])];
