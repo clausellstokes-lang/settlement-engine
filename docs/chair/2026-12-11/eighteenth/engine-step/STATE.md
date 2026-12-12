@@ -106,12 +106,31 @@ the city 19 sold and 12 brought in today, the account 35 and 19 ("Capital" names
 
 THE HOLDERS UNIT 1 MOVES: NONE (the proof by field).
 
+## UNIT 2: THE WITHHOLDING EXTENDED TO THE DEPOSITS (STOPPED, the message sent about 16:50 UTC: OTHER HOUSES MOVE; NOTHING OF IT PUSHED)
+
+Started at 16:41 UTC: the account's lane merged at its tip `bc915971d5` (SUPPLY 5's X and lists G, W proposed) by an
+ordinary merge, `da5fb7befa`, no conflict. BUILT IN THE WORKTREE, UNCOMMITTED: `src/domain/supply/depositWithholding.js`
+(new: `depositWithholdsHouse(land, house)`), the three call sites each on its own line (`assembleInstitutions.js` :26 and
+:451, `cascadeGenerator.js` :10 and :213, `factionCorrelation.js` :17 and :227), the arm
+`tests/generators/depositWithholding.test.js` (new). Red at `da5fb7befa` 6 of 11; green 11 of 11 with
+`desertWithholdsHouses`, `supplyRecipes`, `supplyGoods`; plants D1 (cascade site unasked) 1 red, D2 (draw site unasked) 3,
+D3 (terrain-keyed) 4, D4 (a custom row withheld) 1, D5 (own ground ignored) 4; sha256 equal after.
+
+THE MEASURE (`data/u2-rosters.md`, `data/u2-field-proof.md`, old `da5fb7befa` beside the worktree): deposit houses with no
+ground 125 to 0 in 110 towns; OTHER ROSTER ROWS MOVED 160 IN 45 TOWNS (cascade 73 added, 76 removed; coherence_repair 3
+and 2; generated 3 and 2; faction_boost 1 removed): THE STOP of the start file. Three hamlets moved only `simulationTrace`
+and the coherence receipt's judgments with no house moved. The cause: the cascade reads the roster the draw kept (its
+boosts and its cap), and a withheld group winner leaves its group open. SENT TO THE CHAIR with (A) accept the 45 towns, (B)
+draw and keep the deposit house for the roster passes, then strike it, (C) the chair's word. AWAITING THE RULING.
+
 ## RESUME PLAN (a successor starts here alone)
 
 Read COMMON, the start file, this file, E-115 to the record's end. `npm ci`. A base worktree outside the repository at
 the parent of the unit under proof, with `node_modules` linked, for `tools/field-proof.mjs`.
 
-NEXT: UNIT 2, THE WITHHOLDING EXTENDED TO THE DEPOSITS (E-115 point 3 (g)), pushed alone, red first. First merge the
+NOW: UNIT 2 IS STOPPED AT ITS MEASURE (above); read the chair's ruling on the record. The build stands uncommitted in
+the first seat's worktree; if that is lost, it is rebuilt from this file. The plan as first written follows.
+UNIT 2, THE WITHHOLDING EXTENDED TO THE DEPOSITS (E-115 point 3 (g)), pushed alone, red first. First merge the
 account's lane at its tip by name (`a32e9da9a2` or newer, E-118 point 4). A new file under `src/domain/supply/` answers
 the draw's one question (does this land withhold this deposit house: the house wins a deposit, and the native roster in
 any state names none of its grounds and no stand-in); the three call sites ask it beside `landWithholdsHouse`
