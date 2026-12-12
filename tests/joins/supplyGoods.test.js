@@ -1,0 +1,211 @@
+/**
+ * supplyGoods.test.js: THE GOODS OF SUPPLY (SUPPLY 1, G1; the chair's rulings E-83 point 6 (a) and the start file's G1).
+ *
+ * `src/data/supplyGoods.js` is a closed, curated table: one entry a good, with one printed name, a kind, and every name of
+ * today's supply tables that means it. THIS FILE WALKS TODAY'S TABLES THEMSELVES, so a name added to any of them tomorrow
+ * without an entry here reds. The guarantees, one arm or more each:
+ *   (a) every name the walked tables hold resolves;
+ *   (b) a name resolves to exactly one good, or, where it says several at once, to the list written out in the table;
+ *   (c) a name is compared letter for letter, case and outer spaces aside: nothing splits, strikes a plural or a bracket,
+ *       or matches part of a word;
+ *   (d) two names of one good are one entry (the measure's twins); two goods are never one entry;
+ *   (e) a name that says a class of goods is one entry (no members invented);
+ *   (f) the 25 raw inputs that met no maker in the measure each resolve;
+ *   (g) the printed name is plain: no "and", no bracket, no sign, a capital on the first word only;
+ *   (h) nothing under `src` reads the table but the recipes' table.
+ * Kinds: trade can be a source of a raw, a worked or a finished good and never of a service or a condition. OWED (E-89
+ * point 7): the arm that each thing the import step refuses resolves to a condition, built when the record names the
+ * look's commit that moves that list into a data module.
+ * The index never throws at load (E-89 point 2 (a)): a name under two entries is refused here, by arm (b).
+ */
+import { describe, expect, test } from 'vitest';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+import { SUPPLY_GOODS, SUPPLY_COMPOUND_NAMES, SUPPLY_GOOD_KINDS, CARRIED_KINDS, supplyGoodsOfName } from '../../src/data/supplyGoods.js';
+import { SUPPLY_CHAIN_NEEDS, TRADE_DEPENDENCY_NEEDS, RESOURCE_CHAINS, INSTITUTION_FINISHED_GOODS_DEMAND, INDUSTRY_WATER_NEEDS } from '../../src/data/goods/chains.js';
+import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
+import { IMPORT_GOODS_BY_TIER, GOODS_MODIFIERS_BY_TIER, COMMODITY_CATEGORY_MAP } from '../../src/data/tradeGoodsData.js';
+import { CHAIN_INPUTS } from '../../src/domain/facts/houseInputAtHand.js';
+import { RUNS_ON_BOUGHT } from '../../src/domain/facts/houseKinds.js';
+import { RESOURCE_SEMANTICS } from '../../src/domain/resourceSemantics.js';
+import { GRAIN_TOP_UP } from '../../src/generators/economy/primaryTradeLists.js';
+
+const ROOT = new URL('../../', import.meta.url).pathname;
+const text = (rel) => readFileSync(join(ROOT, rel), 'utf8');
+const fold = (s) => String(s).trim().toLowerCase();
+
+// ── THE SOURCE READERS. A module-private table is read by its declaration (an object or array literal of strings); a
+// literal the trade lists add inside a function is read as the string argument of its add( or push( calls there.
+function block(src, decl, open = '{', close = '}') {
+  const at = src.indexOf(decl);
+  if (at < 0) throw new Error(`declaration not found: ${decl}`);
+  const o = src.indexOf(open, at); let d = 0;
+  for (let i = o; i < src.length; i++) { if (src[i] === open) d++; else if (src[i] === close && --d === 0) return src.slice(o, i + 1); }
+  throw new Error(`unclosed: ${decl}`);
+}
+const literal = (src, decl, args = {}) => Function(...Object.keys(args), `return (${block(src, decl)});`)(...Object.values(args));
+const strings = (s) => [...s.matchAll(/'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"/g)].map((m) => (m[1] ?? m[2]).replace(/\\'/g, "'"));
+function fnText(src, decl) {
+  const at = src.indexOf(decl);
+  if (at < 0) throw new Error(`function not found: ${decl}`);
+  const next = src.slice(at + decl.length).search(/\n(?:export |const |function |let )/);
+  return src.slice(at, next < 0 ? undefined : at + decl.length + next);
+}
+const callArgs = (src, decl, callee) => [...fnText(src, decl).matchAll(new RegExp(`${callee}\\(\\s*('(?:[^'\\\\]|\\\\.)*'|"(?:[^"\\\\]|\\\\.)*")\\s*\\)`, 'g'))]
+  .map((m) => m[1].slice(1, -1).replace(/\\'/g, "'"));
+
+const CAC = text('src/generators/computeActiveChains.js');
+const TG = text('src/generators/economy/tradeGoods.js');
+const PTL = text('src/generators/economy/primaryTradeLists.js');
+const FINE_ARMS_MAKERS = ['blacksmiths (', 'metalworker'];
+const LINES = Object.values(SUPPLY_CHAIN_NEEDS).flatMap((n) => n.chains);
+const SERVICE_MAP = block(CAC, 'const INSTITUTIONAL_SERVICE_MAP = [', '[', ']');
+const serviceNames = [...SERVICE_MAP.matchAll(/(?:output|exportLabel)\s*:\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")/g)].map((m) => m[1].slice(1, -1).replace(/\\'/g, "'"));
+const ABSTRACT_IMPORTS = strings(block(CAC, 'const ABSTRACT_IMPORTS = new Set(', '[', ']'));
+
+/** THE WALK: every table of today that names a good a line, a house, a ground or a trade list carries. */
+const WALK = [
+  ['SUPPLY_CHAIN_NEEDS: raw inputs', LINES.flatMap((c) => c.rawInputs || [])],
+  ['SUPPLY_CHAIN_NEEDS: intermediate goods', LINES.flatMap((c) => c.intermediateGoods || [])],
+  ['SUPPLY_CHAIN_NEEDS: outputs', LINES.flatMap((c) => [...(c.outputs || []), ...Object.values(c.outputsByResource || {}).flat()])],
+  ['RESOURCE_DATA: commodities and trade goods', Object.values(RESOURCE_DATA).flatMap((r) => [...(r.commodities || []), ...(r.tradeGoods || [])])],
+  ['RESOURCE_CHAINS: raw, intermediate and final', Object.values(RESOURCE_CHAINS).flatMap((r) => [r.rawResource, ...(r.intermediateGoods || []), ...(r.finalProducts || [])])],
+  ['TRADE_DEPENDENCY_NEEDS: labels', Object.values(TRADE_DEPENDENCY_NEEDS).map((t) => t.label)],
+  ['INDUSTRY_WATER_NEEDS: the good', Object.keys(INDUSTRY_WATER_NEEDS).length ? ['water'] : []],
+  ['UPSTREAM_IMPORT_LABELS (deriveImportsFromChains)', Object.values(literal(CAC, 'const UPSTREAM_IMPORT_LABELS = '))],
+  ['the tier\'s rule (deriveImportsFromChains, imports.add)', callArgs(CAC, 'export function deriveImportsFromChains', 'imports\\.add')],
+  ['ABSTRACT_IMPORTS (deriveImportsFromChains)', ABSTRACT_IMPORTS],
+  ['INSTITUTION_FINISHED_GOODS_DEMAND: import labels', Object.values(INSTITUTION_FINISHED_GOODS_DEMAND).flatMap((r) => r.importLabels || [])],
+  ['the necessities (tradeGoods.js :: deriveNecessityImports)', callArgs(TG, 'const deriveNecessityImports = ', 'needed\\.push')],
+  ['the necessities (primaryTradeLists.js :: buildPrimaryTradeLists)', callArgs(PTL, 'export function buildPrimaryTradeLists', 'necessityImports\\.push')],
+  ['GRAIN_TOP_UP', [GRAIN_TOP_UP]],
+  ['IMPORT_GOODS_BY_TIER: names', Object.values(IMPORT_GOODS_BY_TIER).flatMap((t) => Object.values(t).flat().map((g) => g.name))],
+  ['GOODS_MODIFIERS_BY_TIER: names', Object.values(GOODS_MODIFIERS_BY_TIER).flatMap((t) => Object.keys(t))],
+  ['COMMODITY_CATEGORY_MAP: keys', Object.keys(COMMODITY_CATEGORY_MAP)],
+  ['RESOURCE_SEMANTICS: shortage imports', Object.values(RESOURCE_SEMANTICS).map((r) => r.shortageImport).filter(Boolean)],
+  ['GOOD_WORKING_HOUSES: goods', Object.keys(literal(CAC, 'const GOOD_WORKING_HOUSES = Object.freeze(', { FINE_ARMS_MAKERS }))],
+  ['CHAIN_OUTPUT_INST_GATES: goods', Object.keys(literal(CAC, 'const CHAIN_OUTPUT_INST_GATES = ', { FINE_ARMS_MAKERS }))],
+  ['RESOURCE_GOOD_INST_GATES: goods', Object.values(literal(CAC, 'const RESOURCE_GOOD_INST_GATES = ', { FINE_ARMS_MAKERS })).flatMap((g) => Object.keys(g))],
+  ['INSTITUTIONAL_SERVICE_MAP: outputs and export labels', serviceNames],
+  ['CHAIN_INPUTS: nouns', Object.values(CHAIN_INPUTS).map((c) => c.noun)],
+  ['RUNS_ON_BOUGHT: goods', Object.values(RUNS_ON_BOUGHT)],
+];
+const WALKED = new Map();
+for (const [table, names] of WALK) for (const n of names) if (n) { const k = fold(n); if (!WALKED.has(k)) WALKED.set(k, { name: n, tables: [] }); WALKED.get(k).tables.push(table); }
+
+describe('supplyGoods: the walk is not vacuous', () => {
+  test.each(WALK.map(([t, ns]) => [t, ns.filter(Boolean).length]))('%s yields names (%i)', (_t, n) => {
+    expect(n).toBeGreaterThan(0);
+  });
+  test('the walk holds at least the 631 names it held when the table was written', () => {
+    expect(WALKED.size).toBeGreaterThanOrEqual(631);
+  });
+});
+
+describe('supplyGoods (a): every name of today\'s supply tables resolves', () => {
+  test('no walked name resolves to nothing', () => {
+    const missing = [...WALKED.values()].filter((w) => supplyGoodsOfName(w.name) === null).map((w) => `${w.name} [${w.tables.join('; ')}]`);
+    expect(missing).toEqual([]);
+  });
+});
+
+describe('supplyGoods (b): one good, or the list a name says, and never two entries', () => {
+  const owners = new Map();
+  for (const [key, g] of Object.entries(SUPPLY_GOODS)) for (const n of g.names) { const k = fold(n); owners.set(k, [...(owners.get(k) || []), key]); }
+  for (const n of Object.keys(SUPPLY_COMPOUND_NAMES)) { const k = fold(n); owners.set(k, [...(owners.get(k) || []), `compound:${n}`]); }
+  test('no name stands under two entries', () => {
+    expect([...owners.entries()].filter(([, o]) => o.length > 1).map(([n, o]) => `${n}: ${o.join(', ')}`)).toEqual([]);
+  });
+  test('a name of an entry resolves to that entry alone', () => {
+    for (const [key, g] of Object.entries(SUPPLY_GOODS)) for (const n of g.names) expect(supplyGoodsOfName(n), n).toEqual([key]);
+  });
+  test('a name that says several goods resolves to its written list, two goods or more, each an entry', () => {
+    for (const [n, keys] of Object.entries(SUPPLY_COMPOUND_NAMES)) {
+      expect(supplyGoodsOfName(n), n).toEqual(keys);
+      expect(keys.length, n).toBeGreaterThanOrEqual(2);
+      expect(new Set(keys).size, n).toBe(keys.length);
+      for (const k of keys) expect(SUPPLY_GOODS[k], `${n} -> ${k}`).toBeDefined();
+    }
+  });
+  test('every name the table holds is a name of today\'s tables (no invented name)', () => {
+    const held = [...Object.values(SUPPLY_GOODS).flatMap((g) => g.names), ...Object.keys(SUPPLY_COMPOUND_NAMES)];
+    expect(held.filter((n) => !WALKED.has(fold(n)))).toEqual([]);
+  });
+});
+
+describe('supplyGoods (c): letter for letter, case and outer spaces aside', () => {
+  test('case and outer spaces aside', () => {
+    expect(supplyGoodsOfName('  RAW HIDES ')).toEqual(['raw_hides']);
+  });
+  test('no plural struck or added, no part of a word, no bracket struck, no sign split', () => {
+    const held = new Set([...Object.values(SUPPLY_GOODS).flatMap((g) => g.names), ...Object.keys(SUPPLY_COMPOUND_NAMES)].map(fold));
+    const near = [];
+    for (const n of held) for (const v of [`${n}s`, n.slice(0, -1), `${n} (local)`, n.split(' ')[0], `x${n}`]) if (!held.has(fold(v))) near.push(v);
+    expect(near.filter((v) => supplyGoodsOfName(v) !== null)).toEqual([]);
+    expect(supplyGoodsOfName('Iron')).toEqual(['bar_iron']);
+    expect(supplyGoodsOfName('Iron +')).toBeNull();
+  });
+});
+
+describe('supplyGoods (d): twins are one entry, two goods are never one', () => {
+  test.each([
+    ['Milled timber', 'Milled lumber'], ['Sea salt', 'Salt for preservation'], ['Toll income', 'Toll revenue'],
+    ['Flour and meal', 'Milled flour'], ['Milled flour', 'flour'], ['Raw hides', 'animal hides'],
+  ])('%s and %s are one good', (a, b) => {
+    expect(supplyGoodsOfName(a)).toEqual(supplyGoodsOfName(b));
+    expect(supplyGoodsOfName(a)).toHaveLength(1);
+  });
+  test.each([
+    ['Raw hides', 'Tanned leather'], ['Tanned leather', 'Boots and shoes'], ['grain', 'flour'], ['flour', 'bread'],
+    ['Iron ore', 'Refined iron'], ['timber', 'Sawn timber'], ['wool', 'cloth'], ['cloth', 'clothing'], ['Clay', 'pottery'],
+  ])('%s and %s are two goods', (a, b) => {
+    expect(supplyGoodsOfName(a)).not.toEqual(supplyGoodsOfName(b));
+  });
+});
+
+describe('supplyGoods (e): a class of goods is one entry', () => {
+  test.each(['Luxury materials', 'Replacement arms and basic equipment', 'Luxury goods', 'Raw materials', 'Building materials', 'Foraged goods', 'Contraband goods', 'Manufactured goods', 'Trade goods'])('%s is one entry', (n) => {
+    expect(supplyGoodsOfName(n)).toHaveLength(1);
+  });
+});
+
+describe('supplyGoods (f): the 25 raw inputs that met no maker each have an entry', () => {
+  test.each(['Eggs', 'Hops', 'Rope and cordage', 'Harbour capacity', 'Dockside access', 'Water power', 'Alluvial soil crops', 'Flood-fed grain', 'High-altitude wood', 'Fresh water', 'Oasis crops', 'Fine glass sand', 'Feathers', 'Sinew', 'Dyes', 'Beeswax', 'Rare spices and dyes', 'Pack animals', 'Trade traffic', 'Camel transport capacity', 'Pass control', 'Strategic chokepoint', 'Official proclamations', 'War captives', 'Debt bondage'])('%s', (n) => {
+    expect(supplyGoodsOfName(n)).not.toBeNull();
+  });
+});
+
+describe('supplyGoods (g): the printed name', () => {
+  test.each(Object.entries(SUPPLY_GOODS).map(([k, g]) => [k, g.name]))('%s prints "%s"', (_k, name) => {
+    expect(name).toBe(name.trim());
+    expect(name).not.toMatch(/\band\b|[()+/&,]/);
+    expect(name[0]).toBe(name[0].toUpperCase());
+    expect(name.slice(1)).toBe(name.slice(1).toLowerCase());
+  });
+});
+
+describe('supplyGoods: the entry and its kind', () => {
+  test('the kinds are the five, and trade carries three of them', () => {
+    expect(SUPPLY_GOOD_KINDS).toEqual(['raw', 'worked', 'finished', 'service', 'condition']);
+    expect(CARRIED_KINDS).toEqual(['raw', 'worked', 'finished']);
+  });
+  test('every entry has a lasting key, the closed fields and a kind', () => {
+    for (const [key, g] of Object.entries(SUPPLY_GOODS)) {
+      expect(key).toMatch(/^[a-z][a-z0-9_]*$/);
+      expect(Object.keys(g).sort(), key).toEqual(['kind', 'name', 'names']);
+      expect(SUPPLY_GOOD_KINDS, key).toContain(g.kind);
+      expect(Object.isFrozen(g) && Object.isFrozen(g.names), key).toBe(true);
+    }
+    expect(Object.isFrozen(SUPPLY_GOODS) && Object.isFrozen(SUPPLY_COMPOUND_NAMES)).toBe(true);
+  });
+});
+
+describe('supplyGoods (h): read by nothing under src but the recipes\' table', () => {
+  test('no file under src imports the table but src/data/supplyRecipes.js', () => {
+    const readers = [];
+    const walk = (dir) => { for (const e of readdirSync(dir)) { const p = join(dir, e); if (statSync(p).isDirectory()) walk(p); else if (/\.(m?jsx?|tsx?)$/.test(e) && /supplyGoods(\.js)?['"]/.test(readFileSync(p, 'utf8'))) readers.push(relative(ROOT, p)); } };
+    walk(join(ROOT, 'src'));
+    expect(readers.filter((r) => r !== 'src/data/supplyGoods.js' && r !== 'src/data/supplyRecipes.js')).toEqual([]);
+  });
+});
