@@ -7241,3 +7241,136 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 5. THE COUNT IS FOUR: SUPPLY 2 (K-tables 2, its hand-on, its close), LOOK FRAME 7 (unit V2, its close),
     SERVER-VEIL CHECK 2, SUPPLY CHECK 1. As places free: SUPPLY 3 in SUPPLY 2's place; LOOK HOUSES 9 in LOOK FRAME
     7's.
+- **E-103 SUPPLY 2 AND LOOK FRAME 7 CLOSED CLEAN; K-TABLES 2 AND UNIT V2 READ AND ACCEPTED; SUPPLY 3 AND LOOK HOUSES 9
+  SEATED, THE COUNT IS FOUR; THE VEIL'S READER: FIVE ROWS DO NOT STAND, BY LABEL, AND WHAT THE CHAIR RULED; A RED
+  PLACED ON THE RELEASE LINE AND THE CHAIR'S OWN TEST FOR IT CORRECTED (written 10:43 UTC on 2026-12-12).**
+  - 1. PUSH 99 LANDED at 10:25 UTC: the record at `cec7c5b2e6cd8b4db9781cf04bbd45d9c1bfa96e` (E-102 and
+    `prompts/START-SUPPLY-3.txt`); the hook's gates green, nothing refused.
+  - 2. SUPPLY 2 CLOSED: `SUPPLY 2 BUILT da24980bda8f0e0f69debd063aa45bc35de958d9` (its message queued 10:29 UTC), the
+    lane at that sha by name, the seat read idle with nothing unpushed at 10:32 UTC. The harness counted 641,830 where
+    it estimated 627,000.
+    - (a) K-TABLES 2, READ BY THE CHAIR AND ACCEPTED. Ten houses of prayer (`parish_church`, `parish_churches_2_5`,
+      `parish_churches_10_30`, `parish_churches_50_100`, `priest_resident`, `monastery_or_friary`,
+      `multiple_monasteries`, `major_monasteries_5_10`, `cathedral_10_000_only`, `great_cathedral`) hold `wants:
+      [['candles'], ['incense']]` in place of their use of candles and incense; the monasteries keep their use of
+      paper; the shape of a recipe admits `wants` (three lists at most, no class, never a good the house makes); one
+      arm pins the ten and their two lists. By the seat: red at the base on that arm, green 627 of 627, three plants
+      red with the file restored, both walkers and both join tests green, both doors' check clean (the register's
+      ceiling 1767, unmoved), the ten base reds equal.
+    - (b) ONE DEPARTURE, NAMED: the order was K-tables 2 pushed alone and its sha at once; the seat pushed it in one
+      commit with its hand-on and its close, 22 minutes after the order. Outside `docs/chair` that commit moves the
+      recipes' table and its join test and nothing else (the chair's own read), so it is accepted as it stands; the
+      supply reader had the sha at 10:34 UTC.
+    - (c) THE HAND-ON, READ BY THE CHAIR: `supply/STATE.md` on the supply lane, the section HAND-ON. It holds the
+      tables' rules in order; how the rows files, the checkers and the emitter reproduce a table; the two walkers with
+      their registers and doors; K5 word for word as ruled (E-101 point 8); what of K5 is built (the houses of prayer)
+      and what is owed: a use that becomes a want for the adventurers' two rows, the theatres and the opera house;
+      wants for the military rows that hold no arms, the maritime, luxury and alchemical rows and the hospitals; the
+      engine's suppliers as a list. It names one thing the chair had not: its list `supply/data/K5-wants.tsv` still
+      matches a house by a fragment of its name, as the engine does, and must be cut again by catalogue id before unit
+      K.
+  - 3. LOOK FRAME 7 CLOSED: `LOOK FRAME 7 BUILT 49691ff02d05e5343d1f8b2db099e039b7793902` (queued 10:28 UTC), the lane
+    at that sha by name, idle with nothing unpushed at 10:32 UTC. The harness counted 560,675 where it estimated
+    560,000.
+    - (a) UNIT V2, `61ae7d8416c90ca3bfa007e99a724e58bb6b27f0`, READ BY THE CHAIR AND ACCEPTED: ten lines in the rail's
+      sheet alone, no `!important`, the kit untouched. The main verb's hint, the busy line and (in the rail) the note
+      are drawn up into the foot of their verb's box and take no presses, so a press on a verb's box still lands on
+      the verb; the note is a remark in the serif small type at regular weight in the launch hue, and in the narrow
+      row's menu it stays beside its verb. Two arms on the laid sheets, red first, a plant each; ONE MINTING of the 13
+      rail pages; the rail's guard 32 of 32; the signing tool EQUAL; the ribbon's record does not move. The close is
+      `297b53b5a1`, and `49691ff02d` corrects the close's own time label, which the seat had written unread and then
+      read from the clock.
+    - (b) THE CHAIR'S OWN MEASURE IN A REAL BROWSER at `49691ff02d` (10:38 UTC), equal to the seat's table. At 1440:
+      from a verb's words down to its second line 1.6 px (the main verb's hint), 3.1 (the busy line), 3.1 (the note);
+      from the second line down to the next verb's words 13.5; before, the second lines stood 12 to 13.5 above and
+      13.5 below. At 390, in the row's menu: 2.1 and 3.6 above, 14 below; the note on its verb's own line. The note's
+      face is the serif at weight 400 at both widths. THE RULING'S BOUND (at most 6 px, and at most half the gap
+      below) HOLDS.
+    - (c) THE OWNER'S PICTURES: three sent at 10:39 UTC, the chair's own, each looked at: the rail's column before,
+      the same after, and the row's menu at 390 after. No question.
+  - 4. SUPPLY 3 SEATED at 10:36 UTC, by pointer: `session_01FE9mEszNq8Kg36r2Agupir`, THE ONE SUPPLY BUILDER, on
+    `lane/supply-account-2026-12-12`. Checked at 10:36 UTC before the seating: that lane at
+    `0879a6906a461d8e43db4c1c9a5dfa56f34cabcd` and the supply lane at `da24980bda8f0e0f69debd063aa45bc35de958d9`, both
+    by name; SUPPLY ACCOUNT 1 and SUPPLY 2 idle with nothing unpushed; the start file's first paragraph on the record
+    as written. THE SEATING MESSAGE ADDS SEVEN THINGS: its first message; K-tables 2 is in the lane it merges and
+    changes nothing in unit M (the same four files); the hand-on, with the start file and the seating message ruling
+    where they differ; unit N's old figures stand on K-tables 1, so every movement that is not the wants' is named;
+    the reader is seated and a count of the reader's is never an order; the order of its units M, N, T, K, each pushed
+    alone; its line, 420,000 by its own estimate until the harness's count is read.
+  - 5. LOOK HOUSES 9 SEATED at 10:38 UTC, by pointer: `session_01FE9mEtPabPKNAH1avk6svP`, on
+    `lane/dossier-look-houses-2026-12-11` at `1c90ea6e5703e36f826fea8a97715b95f27e9604` by name, LOOK HOUSES 8 read
+    idle with nothing unpushed. THE SEATING MESSAGE ADDS SEVEN THINGS, of which these change its sitting:
+    - (a) UNIT P3 FIRST AND UNCHANGED: Power's four pages with the kit as it stands, pushed alone, from which the
+      chair takes the owner's pictures of Power.
+    - (b) A SECOND UNIT, NEW: THE KIT'S K5 AND K6 PICKED WHOLE from the look's own lane
+      (`aae99dc7d2eff370d7f48bf9a42029963428dc65`, then `415250c7927efdd7e76c227d1886cafb5030c132`), each a commit of
+      its own, never edited by hand. The chair read at 10:35 UTC that the four files those commits change are byte
+      equal on the houses' lane to K5's parent, so both apply clean; the proof is that each file then equals the look
+      lane's at K6. The start file's two lines that put K5 and K6 outside the sitting are superseded for this unit
+      alone.
+    - (c) THE BAND'S ONE EXCEPTION, in the houses' own sheet (`organicServicesBill.css`, the band of the Services
+      page): with the fold's six lines unscoped a fold's head inside the band draws a rule under the band's top edge,
+      and the top is doubled. As ruled at 09:07 UTC (E-100 point 8 (e)): A FOLD'S HEAD INSIDE THE BAND DRAWS NO RULE
+      AND TAKES NO ROOM OF ITS OWN. Red first, one plant. A SLIP, NAMED: the seating message gives that ruling's time
+      as 09:17; the transcript has it at 09:07. It changes nothing the seat does, and the seat is told in the chair's
+      next message to it.
+    - (d) ONE MINTING of the houses' pages for that unit, proven by pixels at 1440 and 390 with a table of which pages
+      move and where (a page that moves anywhere but a section fold's head or the band's top is a STOP), and in a real
+      browser: the band's top one edge; a hint at the right edge at 390 inside the window, which is also K6's owed
+      proof (E-101 point 10 (b)), taken on the houses' pages. The chair then takes the owner's pictures: these are
+      pages he has seen, and they change.
+    - (e) ITS LINE: 420,000 by its own estimate; the start file's 300,000 and its ratio are withdrawn (E-100 point 6).
+  - 6. THE VEIL'S READER, SERVER-VEIL CHECK 2, BY LABEL AND BY ITS WORD ONLY. Every particular is in its messages
+    (queued 10:22 and 10:29 UTC) and in the chair's two answers (10:26 and 10:34 UTC), and in no file.
+    - (a) ITS METHOD, in a sentence: it runs the served roads on local chains in its own container, with cases of its
+      own beside the lane's, and gives each row a word.
+    - (b) THE ROWS SO FAR. STAND: R7 UNMARKED (12 cases); R8, the twin (72 compared, none differ; going on); R1 on two
+      born towns. DO NOT STAND: R3 NARRATED, on the import road; R2 FROZEN with R6 FORMER (i); R1, its first sentence,
+      in a KEY; R1, its second sentence, in a KEY; R13, a road no row held. NOT TRUE IN FULL: the words of the one
+      named limit under R4.
+    - (c) WHAT THE CHAIR RULED, by message. Where a guarantee and words written under it part, THE GUARANTEE RULES:
+      two wordings are narrowed as the reader proposed, the named limit's words are withdrawn as written, and for R13
+      the chair said what the guarantee is there. None of the five is cured by the reader; each is the next veil
+      builder's.
+    - (d) R12, THE THREE REDS NAMED AT THE LAST BUILDER'S CLOSE (E-94 point 2 (d)). `printedFiguresOnPlayersPage`, its
+      one arm: read whole by the reader with both writers; the line the guard finds is the lane's own and IS NOT A
+      SECOND WRITER (it marks a copy that is served; it mints nothing and writes no stored record). RULED: one row in
+      the guard's own list of exceptions with that reason, by the next veil builder, red at the tip, green with the
+      row, the row taken out as its plant; the guard's file joins that builder's manifest. `foundryWorldModule`: point
+      7. `editCorpusRatchet`: named, not read (the release line's own, E-94).
+    - (e) AT ITS CLOSE the reader sends ONE message headed FOR THE BUILDER, complete in itself; the chair passes it on
+      unchanged in SERVER-VEIL 19's seating message. SERVER-VEIL 19's start file, by pointer and by guarantee, is owed
+      by the chair. The reader's long run on local chains ends at about 12:15 UTC by its own estimate; the harness has
+      not yet counted a finished turn of it.
+    - (f) NOTHING OF THE VEIL HAS SHIPPED: its migration is applied by the owner's hands and is not on the hosted
+      database. It stays off his checklist until the five rows are cured and read again.
+  - 7. A RED PLACED, AND THE CHAIR'S OWN TEST FOR IT CORRECTED. `foundryWorldModule` (1 of 12) is THE RELEASE LINE'S,
+    NOT THE VEIL LANE'S. By the veil's reader: green alone at the join's tip `f4d5d3e1f3`; red at the veil lane's base
+    `b76253a2a` and at its tip; a first-parent bisect puts the first red at the merge `60f05058d` (the fourth join's
+    fifth of six, `lane/player-files-2026-12-05` at `cc0d8157b1`), and both parents of that merge are green alone: the
+    merge itself brought it. THE CORRECTION: E-94 point 2 (d) said "red there, it is the line's and is named; green
+    there, it is the lane's". That test is too simple and placed nothing here: the veil's lane was cut from the fourth
+    join's line and carries 243 of its first-parent commits after the join's tip, so a red can be green at the merge
+    base and still not be the lane's. A RED IS PLACED BY A BISECT ALONG THE FIRST PARENT, not by one run at a merge
+    base. For the joiner (PICK-UP-HERE, item 45).
+  - 8. SUPPLY CHECK 1. Its first message (queued 10:25 UTC): the lane as named; the five supply test files at the tip
+    700 of 702, the two reds the known ones; ITS FIRST CHECK PASSES (its own run of the lane's tool on K-tables 1, 122
+    seconds, equal to the lane's `corpus.md` but its hand-written head). Its method (queued 10:29 UTC), every rule of
+    choice fixed before it looked at a row: one run that writes one line a town outside git, its totals equal to the
+    lane's (houses short 541, strained 331, stopped 139; roads open 666, closed 54); R1 reads every house short or
+    strained in more than a quarter of the towns where it stands; R7 takes the fifty largest differences each way on
+    each list; R8 takes two towns a tier by a fixed rule; R9 runs the engine's own matcher; R11 counts the candidates
+    of E-101 point 6 and one of its own beside them (the townsfolk's rule with the households' named rows only), and
+    for each rule the goods left with no end. THE CHAIR'S MESSAGE at 10:34 UTC: K-tables 2's sha; take the two files
+    again, run again, one table of what moved; every row from here on K-tables 2; count a thorp's wants both ways
+    (unit T).
+  - 9. THE COUNT IS FOUR: SUPPLY 3, LOOK HOUSES 9, SERVER-VEIL CHECK 2, SUPPLY CHECK 1. THEN, as places free: LOOK
+    PEOPLE 2; SITE-PAGE CREATE T; a short sitting on the look's lane (E-101 point 10 (e), less K6's proof if the
+    houses' unit gives it); SERVER-VEIL 19 after the reader; the engine step; T-68's table.
+  - 10. ESTIMATES AGAINST THE HARNESS, two more readings (E-101 point 14): SUPPLY 2 estimated 627,000 where the
+    harness counted 641,830; LOOK FRAME 7 560,000 where it counted 560,675. Both closed inside their lines.
+  - 11. NOT DONE. The chair's reads still owed (the account lane's A2 diff, `a3b17be1d5`, `e90c3b1e66`, `1457158d4f`);
+    SERVER-VEIL 19's start file; the engine step's start file; the security reader's brief by message. OWED TO THE
+    OWNER, word for word, in the closing message of the turn this entry is written in: the count old beside new; the
+    correction that what is sold is not yet ruled and that the chair's K4 was too little; the veil's reader's rows by
+    label; the two closes and the two seatings; the private notes as a file.
