@@ -289,13 +289,22 @@ E3 named; the chair's case-blind amendment in 90f363ea0c); UNIT M (K3 63e63c7a7,
 minting with the owner's ribbon; pictures a68cd05173); UNIT C2'S MEASURE (this section's table, sent to the chair).
 NOT BUILT: UNIT C2 ITSELF (it waits on the chair's ruling of the table and its three stops, and does not fit whole in this
 seat's line).
+THE LIST'S GUARD, TIMED THREE TIMES AT A QUIET MOMENT (the chair's message of 00:38 UTC; 00:46 to 01:03 UTC, one after
+another, nothing else running, `sectionListLive` by name through `gate-tail.sh`, each 24 of 24 green): 349.72 s, 347.29 s,
+374.60 s. THE MIDDLE ONE, 349.72 s, PASSES FIVE MINUTES (unit A's run of 243 s was on a quieter container). By the chair's
+word of 00:52 UTC this seat narrows nothing: its successor narrows the guard as E-40 point 4 (ii) rules (step 2 below).
 A successor starts here:
 1. `npm ci`; read this file's LOOK FRAME 4 section whole and the record's entries after E-66; run by name the eight look
    suites with `dossierBarLive` (16 + its arm (9): 17) and the kit's two device suites (128 in all at this close), the
    eighteen walkers (the base's 5 files and 10 tests, no more) and the signing tool (202 / 202).
-2. UNIT C2 on the chair's ruling of the table above: the guard's new arms red first on `dossierBarLive`, then the part's
+2. THE LIST'S GUARD NARROWED, in a commit of its own, red first where an arm moves (the three times above): in every run
+   every state on both fixture towns, the hand-built cases and three births of each size; the whole corpus a long run by
+   one command named in STATE, in no gate.
+3. UNIT C2 on the chair's ruling of the table above (its three stops ruled at 00:52 UTC: the live rename primitive mounted
+   inside the part as it is; the five steps the part's own list; a narration's progress and edit mode's paid verbs the
+   rail's, never the bar's): the guard's new arms red first on `dossierBarLive`, then the part's
    owner's face, then its plants; the sample pages' owner's bar may then mount the part (a minting, the chair's to order).
-3. Then what the chair's next brief names (the rail as a live part is LOOK FRAME 5's, measured first).
+4. Then what the chair's next brief names (the rail as a live part is LOOK FRAME 5's, measured first).
 THE SCRATCH (lost with this container): the copy of the minted pages before unit M; the plant tool (one plant at a time,
 the planted file's sha256 read before and after); the browser scripts of unit M's measures and pictures (pages opened from
 the disk; a page's own scroll is smooth, so a measure scrolls with `behavior: 'instant'` and checks where it stands).
