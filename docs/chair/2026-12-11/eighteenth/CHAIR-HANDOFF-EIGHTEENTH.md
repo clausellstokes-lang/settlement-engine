@@ -5811,3 +5811,158 @@ The pick-up file beside this one is kept current; this file is the record of rul
     the supply program then holds two of the four places, on two branches.
   - 5. NOT DONE. The receipts of LOOK LEDGER 6 and SERVER-VEIL 18 for the messages of 05:29; SUPPLY 1's for 05:45 and
     05:50. Owed as before: a security reader's brief (by message).
+- **E-92 THREE SEATS CLOSE WHOLE AT THEIR LINES; THE KIT LABELS, A CLASS, A HOUSE OF TRADE AND A SERVICE OVER THE ROAD
+  RULED; SUPPLY ACCOUNT 1 AND LOOK FRAME 7 SEATED; SUPPLY 2 BRIEFED (written 06:15 UTC on 2026-12-12).**
+  - 1. PUSH 89 LANDED: `e0aa432d2a0d3521699dd919f69da32af436fb45`, exit 0, remote equal to head, 05:54 UTC.
+  - 2. SUPPLY 1 CLOSED: `SUPPLY 1 BUILT e50f0ac407` (its messages queued at 05:51, 06:01, 06:04 and 06:08 UTC). Read
+    idle with nothing unpushed at 06:11 UTC; the branch `lane/supply-chains-2026-12-12` at
+    `ee6694b4a00a9c28fa080a772063a07d6c297cda` by name. It closed at its line by its own estimate, 235,000, where the
+    harness counted 456,576.
+    - (a) G1 AS THE CHAIR CHANGED IT: `79c3d416518960ac61acefbedc7ca98244a61fb8`, the table and its test alone:
+      capital is finance, replacement arms are arms. Goods 217 to 216, tests 301 to 302, names 631. Accepted.
+    - (b) G2a: `8f0c9a5b2b6bd1a4b3d2ff96094c935954770fed`, `src/data/supplyRecipes.js` and its test alone, the module
+      read by the chair whole. A recipe writes its needs (three at most; each need a list of goods any one of which
+      meets it, in the order the house wants them), what it makes and whose work it does, with where its facts come
+      from. ONE recipe stands, the glassblower's, the only one today's tables hold by an exact row and without a
+      circle. 281 catalogue ids stand on an owed list whose ceiling may only fall. The 33 grounds stand with the
+      stand-ins the lines name (14 grounds stand in for another) and with what they give owed. What a house takes and
+      gives is derived. Sixteen plants, each red. ONE SHAPE CHANGE, accepted: a ground's stand-ins are a list of
+      grounds, and the good for which it stands in is derived as one both give.
+    - (c) THE KIT LABELS: `e50f0ac40796c06bc9b8573734def765504e4e51`, built after its close on the ruling of point 3
+      (a), read by the chair row by row and ACCEPTED: goods 216 to 213, compound names 57 to 66, names 631, the goods'
+      test 302 to 310, each label pinned.
+    - (d) Its resume plan stands in its STATE; point 7 orders it anew for SUPPLY 2. G3 is the account seat's (E-91
+      point 3 (e)); the seat received that message only after its close message, at its turn's end, and corrected its
+      STATE.
+  - 3. THE CHAIR'S RULINGS OF 06:02 UTC, to SUPPLY 1 (it holds them; they bind SUPPLY 2 and the account).
+    - (a) THE KIT LABELS ARE WRITTEN OUT AS THE GOODS THEY NAME, ten labels. "Alchemical reagents and scribal
+      supplies": reagents, paper. "Alchemical reagents, rare minerals, and imported inks": reagents, rare materials.
+      "Alchemical reagents, rare minerals, inks, and binding materials (bulk)": reagents, rare materials. "Rope,
+      oakum, and rigging supplies": rope, as one more name of that good. "Cordage, canvas, and vessel-maintenance
+      supplies": rope, canvas. "Cordage, tar, timber fittings, and bulk vessel supplies": rope, sawn timber. "Incense,
+      ritual oil, and vestment materials": incense, cloth. "Incense, ritual oil, sacred texts, and vestment cloth
+      (bulk)": incense, books, cloth. "Silk, fine dyes, and imported cloth": fine cloth, dyes, cloth. "Silk, fine
+      dyes, exotic textiles, and finished luxury garments": fine cloth, dyes, clothing. The goods that held them whole
+      (arcane supplies, ship's stores, fine cloth goods) leave the list; religious supplies stays with its one name.
+    - (b) SEVEN PARTS OF THOSE LABELS HAVE NO GOOD: inks, binding materials, oakum, vessel-maintenance supplies, tar,
+      bulk vessel supplies, ritual oil. The chair checked the goods' list: none has a home there. They are listed in
+      the lane's STATE as named by a label and taken and made by no house. A part comes back as a good only where a
+      recipe the chair rules takes it or makes it; none comes back for a label's sake.
+    - (c) A GOOD THAT NAMES A CLASS (22 needs of today's tables touch one: fuel 7, produce 3, trade goods 3, building
+      materials 2, extraplanar goods 2, five others once each). THE WAY, as the seat proposed it: the need is written
+      in the recipe as a list of exact goods. RULED WITH IT: the list is in order; any member made at home is taken
+      before any is bought; where none is made at home the member bought is the first of the list that can be carried.
+      A name that stands for a set of goods and that nothing yields carries one closed mark, CLASS, in the goods'
+      table, and stays there only so that today's names resolve. A broad name that a ground or a ruled recipe yields
+      is a plain good. NO RULED RECIPE AND NO GROUND NAMES A CLASS, in a need, in what is made or in what a ground
+      gives. Which names are classes is proposed with the recipes.
+    - (d) A HOUSE WHOSE WORK IS TRADE ITSELF (a market, a merchant's house, a warehouse, a caravanserai) has one
+      closed shape, proposed with the recipes. The chair's leaning: it needs the condition of an open road, and
+      finance where today's table says capital; it gives a service; and it is the one kind of house of which the
+      account says that the town's trade passes through it. It carries no list of every good.
+    - (e) A SERVICE IS HAD WHERE IT IS GIVEN, EXCEPT A CLOSED FEW THAT ARE ALSO HAD OVER AN OPEN ROAD. That is a state
+      of its own: never "brought in", never on a trade list (the eleventh law holds). It is a fact of the service: one
+      closed field on a service's row in the goods' table, proposed for all eighteen services with the recipes and
+      ruled by the chair. FINANCE is had over an open road, by this ruling: a merchant's credit comes from
+      correspondents abroad; with no road the house that needs it is short and says so. THIS AMENDS
+      `prompts/START-SUPPLY-ACCOUNT-1.txt`, point 3: the account's seat does not propose that list; it reads the
+      field.
+  - 4. LOOK LEDGER 6 CLOSED: `LOOK LEDGER 6 BUILT 2ae3ae61a2` (its messages queued at 06:00 and 06:04 UTC): W0 and W1
+    whole; W2, K5, K6, unit L and "Also earned" not started. Read idle with nothing unpushed at 06:05 UTC; the lane at
+    `7feb45a223a4cdc954bd130f277aa16c5972f4fd` by name; its own estimate 214,000 where the harness counted 386,434.
+    - (a) W1a, THE MOVE: `2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a`, read by the chair whole and ACCEPTED.
+      `src/data/supplyLineTables.js` holds the table of feeders, the thirteen import labels and the six needs that
+      cannot be carried, each equal to what stood in the generator; the generator imports them back and builds its set
+      in place from the six and its own five labels of access to trade, which stay written there. By the seat: the
+      hash of 720 births equal before and after; the generator's tests 160 of 160; the walkers 104 of 104, the
+      word-to-thing walker untouched, the presumption-classes walker with its one declaration and its pin; each door's
+      check exit 0; the signing tool EQUAL, 202 and 202.
+    - (b) THE LINE THAT TURNED IN AN UNTOUCHED FILE, explained by the seat as ordered: the presumption-classes walker
+      folds a text over every file that holds it and the best status wins; at the base the same text stood in the
+      generator, a bound file, so the copy in `src/domain/facts/houseKinds.js` read as bound; after the move the
+      declaration gives the module's occurrence the status of a record fact and the same fold answers the copy. Green;
+      that file not edited.
+    - (c) W1b, THE ONE FUNCTION: `2ae3ae61a2e7787eedc8b3f7055015895b049cde`, `src/domain/display/supplyLineWord.js`
+      and its test, the function read by the chair whole and ACCEPTED: the five words by cause in the ruled precedence
+      (trade, then a substitute, then the feeder's words, then "Strained"); a feeder that itself stores the state
+      gives its own word one step on, and a loop ends; it reads the record it is handed and no other, never a
+      sentence; the house's mark by its needs. By the seat: red at the move, 17 of 17 at its tip, thirteen plants; the
+      sample city 11, 1 and 2; the look corpus's sixty births 275 lines (189 trade dependent, 38 strained, 10 on a
+      substitute, 1 feeder missing, 37 feeder impaired). THE PICK, for a lane that needs both: `git cherry-pick
+      2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a 2ae3ae61a2e7787eedc8b3f7055015895b049cde`.
+    - (d) THE GOLDEN MASTER IS NAMED: `tests/property/generatorGoldenMaster.test.js` reads red at the lane's base
+      `f223babd1c` ("every config produces byte-identical output to the golden master", all 525 configurations). It is
+      a red of the base, equal before and after the move; not cured, not taken again. WHY ALL 525 DIFFER IS NOT KNOWN
+      AND IS OWED AS A MEASURE to the lane's next seat: the same test at master's tip and at the release line's, in
+      the same container, and the first key that differs. Nothing is signed on it until that is read.
+    - (e) NAMED BY THE SEAT, NOT CURED: 265 ley-line lines carry the trade sentence where it prints (Services'
+      impaired rows, the search); and eight of the sample city's fourteen cards carry a new word that no line of the
+      card's own text explains (its STATE's table of point 13). Both are W2's to answer, by the chair's ruling when
+      W2's seat proposes. THE THREE LADDERS THAT PRINT A LIKE WORD KEEP THEIRS, as told to the owner at 03:45 UTC:
+      defence readiness, the settlement's stability, the government's stability.
+  - 5. LOOK HOUSES 8 CLOSED: `LOOK HOUSES 8 BUILT cd85e7372c` (its messages queued at 05:59 and 06:03 UTC): the first
+    minting (E-88 point 2) and H2 on Power; P3, Power's pages, not started. Read idle with nothing unpushed at 06:11
+    UTC; the lane at `1c90ea6e5703e36f826fea8a97715b95f27e9604` by name; its own estimate 240,000 where the harness
+    counted 331,398.
+    - (a) H2 ON POWER: `cd85e7372c9867165931074e07c7736541cb10ef`, the source diff read by the chair whole and
+      ACCEPTED: Power's proving view orders every list through the one helper as P1 to P7 rule (E-80 point 7 (c)): the
+      seat's ruler first and the contenders A to Z; the roster by the share each row prints, largest first, equal
+      shares A to Z, and A to Z whole on a page where a row prints none; the ladder as the roster; the web's kinds A
+      to Z with the tie of no kind last and the ties A to Z; the houses behind a power A to Z inside each group; the
+      owner's panel A to Z but for the ruling three and what a face lends. Each function returns what it is handed and
+      adds or drops nothing. By the seat: the guard red at the base 13 of 20 and green 20 of 20; three hand-built
+      cases; fifteen plants; gates 123 of 123; the signing tool EQUAL.
+    - (b) THE ROSTER'S COUNT, by the seat: of 44 sample pages with two or more rows, 7 move on each face: 1 by the
+      figure, 6 because equal shares now stand A to Z; none prints a row with no share.
+    - (c) ONE WORD: the web's group of no kind prints "other" in lower case, live and proving alike, where E-80 point
+      7 (c) wrote "Other". RULED: it stays as the live page prints it; an order unit moves no word; the capital was
+      the record's writing and no ruling of a word.
+    - (d) ITS ANSWER ON WHAT MAKES A SERVICE A LINK (the chair's question of 05:33 UTC): a service on a house's line
+      is a link where it is a stored row of the page's own record; a service the town's offers derive prints as plain
+      words, on Services as well. A players' page follows the same rule from the record it is handed. So the plain
+      "Artisan hire" beside two links on the city hall's card is the record's own difference and no fault of the page.
+  - 6. SEATED, the count never above four. SUPPLY ACCOUNT 1 at 06:06 UTC, `session_01FE9mEvGH6tmavnAhmhHZyU`, in the
+    place LOOK LEDGER 6 freed; its branch `lane/supply-account-2026-12-12` is new, cut from the supply branch at
+    `0f8e88a05b8c7f658bce4fe9ffcee38b679ebecd`, and it picks the kit labels' commit by the chair's message of 06:12
+    UTC. EIGHT THINGS NEWER THAN ITS START FILE went in its seating message: SUPPLY 2 stands where the file says
+    SUPPLY 1; a need of alternatives (it proposes whether a house takes every member made at home or the first only;
+    the chair leans to every member); a class is refused by the account; the service over the road is read, not
+    proposed (point 3 (e)); the house of trade, with ONE case of the chair's worked by hand beside the owner's seven
+    (a market town with a road and one with none); the word's function to read and not to pick (point 4 (c)); AN EARLY
+    PROOF ON THE OWNER'S CITY (point 7 (b)), for which the account says by name which houses of a town have no recipe
+    yet, a closed state counted apart. LOOK FRAME 7 at 06:07 UTC, `session_01FE9mEtPkknWfG4T279kQAw`, in the place
+    LOOK HOUSES 8 freed, on `lane/dossier-look-frame-2026-12-11` at `fded677660f1f8fc2c9dcae953f83cff11cfbd1d`, its
+    predecessor read idle with nothing unpushed.
+  - 7. SUPPLY 2 IS BRIEFED: `prompts/START-SUPPLY-2.txt`, pushed with this entry; it is seated on the supply branch as
+    this entry lands, in SUPPLY 1's place.
+    - (a) A RECIPE FOR EACH OF THE 281 HOUSES AND WHAT EACH OF THE 33 GROUNDS GIVES, every fact a proposal until the
+      chair rules it: READ with its exact row, or JUDGED in twelve words at most; a fact today's tables hold only by a
+      likeness of names is marked so and stands only as judged (the twelfth law).
+    - (b) IN TWO BATCHES, THE OWNER'S SAMPLE CITY FIRST: every house that stands in the look's sample city, every
+      house of the seven cases, the houses of trade, and their grounds. When that batch is ruled and built its sha
+      goes to the account's seat, which then draws the city's trade lists old beside new, ahead of the corpus. The
+      rest follows family by family, in files of eighty rows at most, each ruled as it comes; the seat is never idle
+      on a ruling.
+    - (c) EIGHT POINTS BIND EVERY ROW: a house that wins a ground's good needs the ground (the quarry has dressing
+      yards and makes cut stone); a need is a list in order; no recipe names a class; the one shape of a house of
+      trade; the field of a service over the road; nothing that cannot be carried is brought in; every house has
+      something in and out or says why not; three needs at most, never a fourth in silence.
+    - (d) LAST, if its line holds it: the pick of the look's move commit and the arm owed on it (E-89 point 4). Its
+      line is 300,000 by its own estimate.
+  - 8. THE QUEUE, the count four: SERVER-VEIL 18, SUPPLY ACCOUNT 1, LOOK FRAME 7, SUPPLY 2. THE NEXT PLACE (the
+    veil's, when it closes) GOES TO LOOK LEDGER 7, which carries the owner's word of 03:41 UTC onto the live surfaces
+    (W2: its start file is owed and is written next); then LOOK HOUSES 9 (Power's pages; start file owed), LOOK PEOPLE
+    2, SITE-PAGE CREATE T, the veil's reader, T-68's table. LOOK FRAME 7 went ahead of LOOK LEDGER 7 for one reason:
+    its file stood ready while a place stood empty.
+  - 9. FOR THE JOINER. (a) Three seats this hour closed at a line of their own estimate that the harness counted at
+    about twice (SUPPLY 1, LOOK LEDGER 6) or at four thirds (LOOK HOUSES 8): a line of 250,000 by a seat's estimate
+    has ended sittings well short of the harness's own limit. SUPPLY 2's line is 300,000. (b) A seat that has sent its
+    close can still build on a ruling that reaches it afterwards, as SUPPLY 1 did with the kit labels: read the branch
+    by name again before seating its successor. (c) A seat cut from another's branch needs every later commit of that
+    branch sent to it by sha.
+  - 10. NOT DONE. SERVER-VEIL 18's hash run, its three reds alone, its comments commit and its close; the start files
+    of LOOK LEDGER 7 and LOOK HOUSES 9; the measure of the golden master (point 4 (d)); a security reader's brief (by
+    message), which now also carries the order of a roster on a players' page and the word of a line's state on a
+    players' page; the veil's reader's start file; the private notes' next part. OWED TO THE OWNER, word for word, in
+    the last message of the chair's turn that this entry closes: the two further classes (the eleventh and twelfth
+    laws), the quarry's dressing yards, the second supply seat, and that his city's lists come first.

@@ -1,0 +1,133 @@
+SUPPLY 2: the start file (a builder seat of the eighteenth chair, on the supply program's data branch; a recipe for
+every house and what every ground gives, PROPOSED, RULED BY THE CHAIR AND BUILT IN TWO BATCHES, THE OWNER'S SAMPLE
+CITY FIRST; nothing a town prints or stores moves; written 06:15 UTC on 2026-12-12)
+
+You are SUPPLY 2, a builder seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of SUPPLY 1 on `lane/supply-chains-2026-12-12` (the expected
+tip is in your seating message; read it by name before anything and STOP if it differs). You are that branch's one
+writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record (`lane/chair-2026-11-08`)
+whole: it binds you.
+
+WHY THIS SEAT. The owner asked that supply be shown from source to end with every handoff and "no lawful gaps". A
+measure found the laws of no gaps broken in thousands of places, and at 05:36 UTC on 2026-12-12 he named two gaps on
+his sample city's page and said they "show categorical things (examples and should not be considered the sole limit of
+issues) that need to be fixed". THE CHAIR RULED: fixed by class, in the engine; the laws are twelve; the engine step
+ends at zero breaches of each over the corpus (E-90). The cure rests on two closed tables, the goods and the recipes,
+and on one account that reads them (SUPPLY ACCOUNT 1, on its own branch). The goods stand. Of 282 houses ONE has a
+recipe. YOU WRITE THE OTHER 281 AND WHAT EACH OF THE 33 GROUNDS GIVES. Every fact of them is a proposal until the
+chair rules it. HIS SAMPLE CITY COMES FIRST: the first thing he is owed is that city's trade lists old beside new, and
+the account can draw them the moment the city's own houses are ruled.
+
+WHAT YOU READ FIRST. (1) On your branch, `docs/chair/2026-12-11/eighteenth/supply/STATE.md` WHOLE: your predecessor's
+finds and its RESUME PLAN, which this file orders anew where the two differ. The two tables with their tests
+(`src/data/supplyGoods.js`, `src/data/supplyRecipes.js`, `tests/joins/supplyGoods.test.js`,
+`tests/joins/supplyRecipes.test.js`). `docs/chair/2026-12-11/eighteenth/flows-measure/REPORT.md`, its first screen and
+part B. (2) On the chair's record, in `CHAIR-HANDOFF-EIGHTEENTH.md`: E-83 point 6; E-89 point 2; E-90 WHOLE; E-91;
+E-92 WHOLE (the rulings of the kit labels, of a good that names a class, of a house of trade and of a service over the
+road stand there word for word); and every entry newer than this file that names supply, the goods, the recipes, the
+account or your seat. (3) `prompts/START-SUPPLY-1.txt` on the record: its paragraphs on what binds every unit and on
+STATE bind you word for word with your seat's name in its place, except where this file orders otherwise.
+`prompts/START-SUPPLY-ACCOUNT-1.txt`: read it once, to know what reads your tables.
+
+STEP 1, FIRST: the proofs at seating, by name, as your predecessor's RESUME PLAN gives them (the two tests; the three
+push gates; the base's reds, which you hold at "no more" by name at each push). One message: the tip you read, the
+reds, one line that you hold your seating message.
+
+UNIT K, THE KIT LABELS, IS BUILT AND ACCEPTED: `e50f0ac40796c06bc9b8573734def765504e4e51`, by your predecessor after
+its close, on the chair's ruling (E-92 point 3 (a)), read by the chair row by row: the ten labels resolve to the goods
+they name, each pinned in the test; `arcane_supplies`, `ship_stores` and `fine_cloth_goods` have left the list;
+`religious_supplies` keeps its one name; the goods are 213, the names 631. The SEVEN dropped parts (inks, binding
+materials, oakum, vessel-maintenance supplies, tar, bulk vessel supplies, ritual oil) stand in STATE under NAMED BY A
+LABEL, TAKEN AND MADE BY NO HOUSE. Nothing of unit K is yours but this: A PART COMES BACK AS A GOOD ONLY WHERE A
+RECIPE THE CHAIR RULES TAKES IT OR MAKES IT (a shipwright's caulking and a scriptorium's ink are yours to judge in
+your proposal, each JUDGED, each with its source); none comes back for a label's sake.
+
+UNIT G2b, THE RECIPES AND THE GROUNDS, IN TWO BATCHES. Each batch is PROPOSED in a file, RULED by the chair row by
+row, then BUILT in one commit.
+
+THE PROPOSAL'S FORM. A file under `docs/chair/2026-12-11/eighteenth/supply/data/`, a row a house: its catalogue id;
+its family (ids that do not differ share one recipe by reference); its needs, three at most, each need written as a
+list of exact goods in the order the house wants them, or as the grounds it wins; what it makes; whose work it can do;
+and FOR EACH FACT ITS MARK: READ, with the exact row of today's tables or of the catalogue that says it; or JUDGED,
+with twelve words at most that say why; and a column of doubt, empty where you have none. A fact that today's tables
+hold only by a likeness of names (a keyword inside a house's name) IS NOT READ: mark it LIKENESS and judge it
+yourself; it stands only as JUDGED (law 12). The grounds likewise, a row a ground: what it gives, each good READ or
+JUDGED; and for each pair of `standsInFor` the good both give, a pair with none listed as such and not removed. A row
+is right when a reader who knows the trade would nod: the chair rules by coherence and plausibility, never by story.
+
+WHAT BINDS EVERY ROW, AS RULED.
+1. A HOUSE THAT WINS A GROUND'S GOOD NEEDS THE GROUND, NEVER THE GROUND'S GOOD (E-90 point 6). Propose the one closed
+   field (your predecessor's word for it: `wins`, a list of grounds, any one of which serves) and build it with batch
+   1. It makes the ground's good, and the worked good too where the catalogue's own description says it works it: THE
+   STONE QUARRY HAS DRESSING YARDS, SO IT MAKES STONE AND CUT STONE, and a town with a quarry does not buy cut stone
+   for its walls.
+2. A NEED IS A LIST IN ORDER (E-92). Any member made at home is taken before any is bought; where none is made at home
+   the member bought is the first that can be carried. Write first what that house would buy.
+3. A CLASS (E-92). A name that stands for a set of goods and that nothing yields is marked a CLASS in the goods' table
+   by one closed field. NO RECIPE AND NO GROUND NAMES A CLASS, in a need, in what is made or in what a ground gives. A
+   broad name that a ground or a ruled recipe yields is a plain good. Propose with batch 1, in one table with the
+   count, which names are classes; build the mark and its arm with batch 1.
+4. A HOUSE WHOSE WORK IS TRADE ITSELF (a market, a merchant's house, a warehouse, a caravanserai) has ONE closed
+   shape, proposed with batch 1 (E-92). The chair's leaning, yours to better: it needs the condition of an open road
+   (and finance where today's table says capital), it gives a service, and it is the one kind of house of which the
+   account says that the town's trade passes through it. No list of every good.
+5. A SERVICE IS HAD WHERE IT IS GIVEN, EXCEPT A CLOSED FEW THAT ARE ALSO HAD OVER AN OPEN ROAD (E-92): one closed
+   field on a service's row, proposed for all eighteen services with batch 1 (READ where a table of today says the
+   service is bought from abroad, else JUDGED). FINANCE is had over an open road, by ruling, and stands on no trade
+   list. THE ACCOUNT'S SEAT READS THIS FIELD, THE CLASS MARK AND `wins`: where the chair sends you a name that seat
+   proposed, use it; otherwise name each field in STATE the moment you build it.
+6. NOTHING THAT CANNOT BE CARRIED IS BROUGHT IN (law 11): a condition is given by a place or a house and never by
+   trade; the five conditions with no reading in the code and `SUPPLY_PLACE_GIVES` (form accepted, E-90 point 5) come
+   with the batch whose houses need them.
+7. EVERY HOUSE HAS SOMETHING GOING IN AND SOMETHING COMING OUT, OR SAYS WHY NOT (law 6): a recipe with no need or
+   nothing made carries its sentence, and the sentence is a proposal like any fact.
+8. THREE NEEDS AT MOST. Where a house's work truly cannot be said in three, say so in the doubt column and propose the
+   three that matter; never a fourth in silence.
+
+BATCH 1, THE OWNER'S CITY. Every house that stands in the look's sample city (`look-city`, as the measure's REPORT
+names the look's two sample towns; measure the list and give its count), every house of the seven cases as your
+predecessor's RESUME PLAN words them (its step 3), the houses of trade of point 4, and every ground that city has or a
+case names. One file, `G2b-batch1.tsv`, with the proposals of points 1, 3, 4 and 5 in STATE. Push it; its sha to the
+chair in a message of 300 words at most with the counts (rows; facts READ, JUDGED, LIKENESS; doubts) and your three
+gravest doubts. WHILE THE CHAIR RULES, GO ON TO BATCH 2's PROPOSAL: a seat is never idle on a ruling. ON THE RULING:
+ONE COMMIT, red first: the ruled rows as `ruled` with the ruling's sentence, the owed list shorter by exactly those
+ids (its ceiling lowered), the grounds' `gives` for those grounds, the fields of points 1, 3 and 5, and THE SEVEN
+CASES AS HAND-BUILT ARMS on the two tables alone, each handoff derived by the goods; a plant for each arm, each
+planted file restored with its sha256 read equal. Its sha to the chair AT ONCE: the account's seat is waiting on it.
+
+BATCH 2, THE REST, family by family, in files of eighty rows at most (`G2b-batch2-<family>.tsv`), each pushed and sent
+as it stands; the chair rules each as it comes and you build each ruled file in one commit of the same form. The last
+commit empties the owed list.
+
+THE OWED ARM (your predecessor's RESUME PLAN, step 5), LAST AND ONLY IF YOUR LINE HOLDS IT WHOLE: the look's move
+commit now stands, `2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a` on `lane/dossier-look-f2-2026-12-05` (the supply lines'
+tables moved to `src/data/supplyLineTables.js`, the output equal to the byte). Pick it alone; turn the walk of names
+to read the three tables where they now stand; arm it as E-89 point 4 words it (each of the six resolves to a
+condition; each of the thirteen labels resolves to a good by exact name; the five held by the walk). If your line does
+not hold it, it stays OWED in your RESUME PLAN, by that sha.
+
+A STOP, AT ONCE, WITH WHAT YOU FOUND: a house whose work none of the shapes above can say; a good a recipe needs that
+the goods' table lacks (name it with its kind and its names; the chair rules it into the table); a file outside the
+two tables, their tests, your tools and your STATE that would have to move; anything a town prints or stores that
+would move; a walker or gate red that your predecessor's STATE does not name.
+
+NOT YOURS: the account and the laws (SUPPLY ACCOUNT 1, on `lane/supply-account-2026-12-12`, which you never push; a
+fault you find in its start file goes to the chair in a line); the engine, a trade list, a line's state or its word;
+the tab, the print, the players' page, the search; a pull request, ever. The two tables stay READ BY NOTHING under
+`src` in your sitting.
+
+STATE is your predecessor's file, your section first, current at every push: each proposal's file with its counts;
+each ruling held, by the entry of the record that carries it; each commit with its arms red at its base and green at
+its tip, its plants, its gates by name through `sh scripts/gate-tail.sh`; the fields' names; FOR THE JOINER; a RESUME
+PLAN a successor can start from alone. Every time you write comes from `date -u`, read when you write it, with its
+date. CLOSE: `SUPPLY 2 BUILT <sha>` (saying which units and how many houses are still owed) or `SUPPLY 2 STOP
+<where>`.
+
+YOUR CONTEXT LINE: 300,000 by your own estimate. This night's seats have estimated between half and nine tenths of
+what the harness counts, and the harness compacts a seat by itself at 784,000: a unit is not started that cannot be
+pushed whole under your line, and a batch proposed and pushed is a whole unit. End each message to the chair with one
+line, `context, by my estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table: your first; each
+proposal's sha with its counts and doubts; each ruled commit's sha; a STOP at once; the close. Before each unit and
+before your close, fetch the chair's record and read the chair's entries newer than your seating that name supply, the
+goods, the recipes, the account or your seat (COMMON point 12).
