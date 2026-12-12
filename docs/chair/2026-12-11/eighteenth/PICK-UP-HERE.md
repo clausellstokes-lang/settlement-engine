@@ -969,6 +969,16 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   message; each cure the next veil builder's; nothing of the veil has shipped. `foundryWorldModule` is the release
   line's red, brought by a merge of the fourth join; a red is placed by a bisect, not by one run at a merge base. THE
   COUNT IS FOUR: SUPPLY 3, LOOK HOUSES 9, SERVER-VEIL CHECK 2, SUPPLY CHECK 1.
+- THE SUPPLY READER HAS COUNTED; NINE CLASS RULINGS; WHAT IS SOLD WAITS ON ONE COUNT MORE (E-104, written 10:56 UTC on
+  2026-12-12). The rule as built sells about twice today's lists; the chair's leaning (a chain that starts at home)
+  leaves 371 goods with no end and is struck; the reader's own rule (the townsfolk's goods stay home) fits the small
+  tiers and leaves the larger at 1.3 to 1.8 times the record. One candidate more is counted before the ruling: a good
+  with no other end MUST be sold, a good the townsfolk also use MAY be, and which of those is sold is the draw's
+  choice, the record's export list becoming an input. RULED: the ley line a use; a deposit house with no deposit is
+  the draw's at the engine step; the world closes (a law of the tables); a ground gives raw goods and conditions only;
+  the stand-in; the townsfolk want cloth and tools at every tier (the chair's earlier ruling was wrong for the small
+  tiers); fuel; the bows; no sixth word. The builder builds three units and proposes three lists. A slip of the
+  chair's own in E-103 (where a find lies, beside three rows) is struck at the tip.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -1275,6 +1285,13 @@ pass by eye too.
    after it (the veil's among them). Cured by no seat. It is cured on the join, with T-68's table; a lane that stands
    on that line names it and never cures it. HOW A RED IS PLACED: by a bisect along the first parent; one run at a
    merge base places nothing where a lane was cut after the join's tip (E-94 point 2 (d) is corrected).
+46. SUPPLY, WHAT IS RULED AND NOT YET BUILT (E-104 point 4): the ley line a use; a `wins` need takes its own stand-in;
+   the townsfolk's wants of cloth and tools at every tier, and fuel; then three lists the builder proposes and the
+   chair rules before anything is built (the wants and the engine's suppliers; a ground gives raw goods and conditions
+   only; the world closes). WHAT IS SOLD IS NOT RULED: the candidates and their counts are in E-104 point 4 (a) to
+   (c). FOR THE ENGINE STEP, by name: a deposit house is drawn only where the land gives its deposit (122 houses in
+   107 towns stand without one today); the draw chooses a town's specialities among the goods the account says may be
+   sold, if SOLD-M is ruled. Show no town's lists as final before these are built and run again.
 
 ## The owner: what is with him now
 
@@ -1501,6 +1518,10 @@ pass by eye too.
    (from LOOK HOUSES 9's first push); the houses' pages old beside new after the kit's two commits and the band's
    exception; a thorp, a village and a town old beside new once what is sold is ruled, before anything is switched;
    the pictures of the link's three states; the one checklist at the merge.
+24. ADDED TO WHAT IS OWED HIM IN THAT SAME CLOSING MESSAGE (E-104 point 9): what the supply reader counted on what is
+   sold; that the chair's own leaning failed its test; the nine rulings in a few lines; the two corrections of the
+   chair's own rulings; the slip in the record that was struck at the tip, and the reader's like slip on its own
+   branch. His private notes went to him as a file at 10:44 UTC.
 
 ## What stays the owner's alone
 

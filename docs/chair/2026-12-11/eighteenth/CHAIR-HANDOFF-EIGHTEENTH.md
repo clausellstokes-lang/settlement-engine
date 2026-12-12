@@ -7324,10 +7324,11 @@ The pick-up file beside this one is kept current; this file is the record of rul
     (queued 10:22 and 10:29 UTC) and in the chair's two answers (10:26 and 10:34 UTC), and in no file.
     - (a) ITS METHOD, in a sentence: it runs the served roads on local chains in its own container, with cases of its
       own beside the lane's, and gives each row a word.
-    - (b) THE ROWS SO FAR. STAND: R7 UNMARKED (12 cases); R8, the twin (72 compared, none differ; going on); R1 on two
-      born towns. DO NOT STAND: R3 NARRATED, on the import road; R2 FROZEN with R6 FORMER (i); R1, its first sentence,
-      in a KEY; R1, its second sentence, in a KEY; R13, a road no row held. NOT TRUE IN FULL: the words of the one
-      named limit under R4.
+    - (b) THE ROWS SO FAR, each by its label and its word (worded again at E-104 point 2: the first wording said
+      more). STAND: R5 STALE-KEY as its words go; R6 FORMER (ii), (iv), (v) and its named limits; R7 UNMARKED (12
+      cases); R8, the two sides agree (none differ so far); R10. DO NOT STAND: R1 (two finds); R2 FROZEN; R3 NARRATED;
+      R6 FORMER (i), by the finds of R2 and R3; R13, a find outside the table. R4 STALE stands outside its named
+      limit; the limit's words are NOT TRUE IN FULL.
     - (c) WHAT THE CHAIR RULED, by message. Where a guarantee and words written under it part, THE GUARANTEE RULES:
       two wordings are narrowed as the reader proposed, the named limit's words are withdrawn as written, and for R13
       the chair said what the guarantee is there. None of the five is cured by the reader; each is the next veil
@@ -7374,3 +7375,114 @@ The pick-up file beside this one is kept current; this file is the record of rul
     OWNER, word for word, in the closing message of the turn this entry is written in: the count old beside new; the
     correction that what is sold is not yet ruled and that the chair's K4 was too little; the veil's reader's rows by
     label; the two closes and the two seatings; the private notes as a file.
+- **E-104 THE SUPPLY READER HAS COUNTED: WHAT IS SOLD (THE CHAIR'S LEANING FAILS ITS OWN TEST; ONE CANDIDATE MORE
+  BEFORE THE RULING) AND NINE CLASS RULINGS; A SLIP OF THE CHAIR'S OWN IN E-103 STRUCK AT THE TIP (written 10:56 UTC
+  on 2026-12-12).**
+  - 1. PUSH 100 LANDED at 10:46 UTC: the record at `cf541d9f21fcb97d2dc20776c64332bb8e2cf24a` (E-103); the hook's
+    gates green, nothing refused.
+  - 2. A SLIP OF THE CHAIR'S OWN, STRUCK AT THE TIP. E-103 point 6 (b), as pushed at `cf541d9f21`, named beside three
+    rows of the veil's reader where each find lies. That is more than a row's label and its word (COMMON point 7). In
+    this push the point is worded again by label and word only; the first wording stays in the branch's history, and
+    no history is rewritten. The reader made the same slip in its own STATE (its first push, `be7829fc5c`, 10:30 UTC),
+    struck it at its second (`8c3bdfa78`, 10:38 UTC) and said so at once. WEIGHED BY THE CHAIR: it stands as cured; no
+    forced push and no branch deleted. What was said is where finds lie on a lane that has not shipped and does not
+    ship until each is cured and read again. The owner is told. FROM HERE, for the chair and the reader both: a row's
+    label and its word, nothing of where.
+  - 3. THE VEIL'S READER, its message queued 10:44 UTC, by label and word: the check the chair ordered under R4 DOES
+    NOT HOLD; the chair's question under R13 is answered by execution; 10 of the builders' 20 plants are run, each red
+    and each file restored; 28 of the hash run's 128 jobs, every one exit 0, its end now about 12:25 UTC by its
+    estimate. Its estimate of itself 300,000; its line stays 420,000; if the line comes first, FOR THE BUILDER goes
+    first and whole, and the run's end may be left to the next builder's own proof.
+  - 4. SUPPLY CHECK 1 HAS COUNTED (six messages queued 10:34 to 10:46 UTC; its branch pushed at `6db586aab`; every
+    count pinned under `supply-check/data/` with the tables' sha). The counts stand on K-tables 1; it runs again on
+    K-tables 2.
+    - (a) R11, WHAT IS SOLD: the median number of goods a town sells, by tier (thorp, hamlet, village, town, city,
+      metropolis). The record: 3, 4, 5, 10, 16, 18. A, as built: 6, 7, 11, 17, 33, 38. B: 6, 7, 9, 8, 12, 15, with 371
+      goods left with no end. C: 4, 4, 5, 17, 33, 38. B with C: 4, 4, 5, 8, 12, 15, with 371. The reader's own, C+R+O:
+      4, 4, 5, 13, 27, 32, with none left without an end. Under A, 657 of the 666 towns with an open road sell a good
+      their townsfolk live on, and 400 towns that are short of food sell meat, flour or fish.
+    - (b) B FAILS THE CHAIR'S OWN TEST (no rule may leave a good with no end) AND IS STRUCK, and with it the chair's
+      leaning (B with C; E-101 point 6 named it and did not rule it). C+R+O says: in a thorp, hamlet or village
+      nothing the townsfolk take is sold; from the town up the townsfolk's named rows (eat, drink, wear, burn) are
+      used at home; the crop of a town whose food stands over is still sold. What it gets wrong, by the reader: a
+      small town's craft speciality goes with its everyday goods; the larger tiers still sell every craft they make
+      (1.3 to 1.8 times the record), and choosing among them needs a house's scale, which the record does not hold.
+    - (c) NOT YET RULED; ONE CANDIDATE MORE IS COUNTED FIRST: SOLD-M, MUST AND MAY. The two faults are one: a fixed
+      rule asks the account to choose what only the draw can. MUST: a carried good made here by a house at work, the
+      road open, that no house here works on and the townsfolk do not take, is sold, for it has no other end; so is
+      the crop of a town whose food stands over. MAY: a carried good the townsfolk also take is used at home, and is
+      sold only where the draw chose it (the town's speciality); never a food good where the town's food is short or
+      only fed. THE RECORD'S EXPORT LIST BECOMES AN INPUT of the account, as the food record is (E-94): a listed good
+      in MAY is used and sold; a listed good not made here stays a breach of law 4; a MUST good the list lacks is a
+      breach of law 10. At the engine step the draw would then choose among the lawful goods, a town would keep its
+      character, and its list would stay near today's length plus what must be sold. The reader counts it by tier
+      against today's lists and says which of the two it would rule and what M gets wrong.
+    - (d) R1-1, THE LEY LINE, RULED AS PROPOSED: a USE on the six houses of magic (sound without one, marked where it
+      is had). 329 of the 346 such houses stood strained in 202 towns, while 66 of 720 towns name a magical node: a
+      state nearly every such house shares says nothing of any town (the chair's own limit, E-80 point 4 (g)). K1's
+      state stays for what is left.
+    - (e) R1-2, A DEPOSIT HOUSE WITH NO DEPOSIT (122 houses in 107 towns: quarry 54, salt works 48, mine 13, open cast
+      mine 7), RULED: THE DRAW'S, AT THE ENGINE STEP, by the engine's own law (`src/domain/landWithholding.js`: a
+      house is not taken where the land withholds what it lives on and neither the route nor a native ground gives
+      it), extended from fish, timber and game to the deposits. Until then the account's word for such a house stands
+      and the count is carried by name as the engine step's, not as a fault of the account. The salt works' reading as
+      an entrepot in today's record is the engine step's to keep or drop. A deposit house on a SPENT named ground
+      holds (50 towns; today's record calls it impaired and brings the good in too).
+    - (f) R2, THE WORLD CLOSES, RULED BY CLASS AS A LAW OF THE TABLES: every carried good a recipe or the townsfolk
+      take is made by a recipe or given by a ground, and every carried good made or given is taken by a recipe or by
+      the townsfolk. Today seven goods are taken and made nowhere (paper, brought in by 270 towns; dyes 218; fine
+      cloth 208; draft horses 190; animal feed 168; glass 117; pack animals 27) and eight are made and taken nowhere
+      (ritual components and sacred wood, sold from 297 towns; pig iron 232; precious ore 79; recovered artefacts 38;
+      alum, sulfur and mineral salts 33 each). The builder proposes a maker or a taker for each, READ or JUDGED, or
+      strikes the good; the chair rules the list.
+    - (g) R4-1, A GROUND GIVES RAW GOODS AND CONDITIONS ONLY, RULED BY CLASS. It corrects E-94 point 5 wherever a
+      ground gives a worked or finished good: beeswax, dairy, trophies, bottled healing waters, refined precious
+      metals, reagents, rare texts; 569 towns; refined metals are sold today from 50 towns with no mine, smelter or
+      mint. Row by row on the builder's list. R4-2, THE STAND-IN, RULED AS PROPOSED: a `wins` need takes a named
+      ground that stands in for one of its own (53 houses in 49 towns read "no ground" beside their own stand-in).
+    - (h) R3-1, THE TOWNSFOLK'S CLOTH AND TOOLS, RULED WITH ONE CHANGE. By the reader, 308 small towns with an open
+      road take no cloth or clothing (299) or no tools or metal goods (261). The engine's own table
+      (`src/generators/economy/tradeGoods.js :: UPGRADE_GOODS_BY_TIER`, read by the chair) brings salt, metal tools
+      and cloth to every thorp, metal goods, salt and cloth to every hamlet and village, and nothing to an isolated
+      place. RULED: wear and metal goods are THE TOWNSFOLK'S WANTS at every tier (K5's shape), not needs as the reader
+      proposed: an isolated place does without and is not short. THE CHAIR'S RULING (e) ON A0 (wear a use; metal goods
+      from the city up) WAS WRONG FOR THE SMALL TIERS. A house's want is still not brought in to a thorp (E-101 point
+      8 (g)); the townsfolk's own wants are.
+    - (i) R3-2, FUEL, RULED, AND JUDGED (the engine's trade tables say nothing of fuel): in a thorp, hamlet or village
+      the townsfolk gather their fuel from the land around unless a house here makes it (a line with its cause, no
+      good on a list, never short); from the town up burn is a need that buys, firewood first, met at home where made,
+      short where the road is closed. Today 312 towns burn nothing made here and the account is silent.
+    - (j) R9, THE WANTS. The engine's table names suppliers whose recipes make nothing of their category (280 towns:
+      the smith family and the smelter; the dyer; the apothecaries and the foraging grounds; the beekeeper; the
+      managed forest) and consumers that hold none of their category's goods; both go to the builder's list (unit K).
+      THE BOWS, RULED: a member of the military need after arms and before bar iron, for every military house (52
+      towns with a sound bowyer bring in arms today). The chair's ruling on the military need holds: of 22 military
+      houses short for arms with the road closed, 20 are under siege.
+    - (k) R10-1, NO SIXTH WORD: a house on a spent named ground is IMPAIRED, today's record's own word, cause: its
+      ground is spent. A house with no ground of its own does not arise once (e) and (g) are built. R5 (the road) and
+      R6 (the lists) HOLD.
+    - (l) ITS LINE is lifted to 480,000 by its own estimate (330,000 at 10:46 UTC; the harness has counted no finished
+      turn of it). The count of (c) comes first, then the run again on K-tables 2, R7, R8, its close. The chair's
+      message went at 10:54 UTC.
+  - 5. SUPPLY 3. Its first message (queued 10:39 UTC) holds the seating: both lanes at the expected tips; the merge
+    base as expected; outside `docs/chair` both lanes changed the same four files and the supply lane alone brings the
+    two files and the walkers' five that the start file names; the hand-on differs from the start file in nothing of
+    substance. THE CHAIR'S RULINGS WENT TO IT at 10:54 UTC, as units after M, N and T. BUILD: unit L (the ley line a
+    use), unit S (the stand-in), unit H (the townsfolk's wants; fuel). PROPOSE, each as one machine-made list before
+    anything of it is built: unit K (the wants and the engine's suppliers, with the reader's rows as input; the
+    chair's leanings marked as leanings: the blacksmith and the blacksmiths make arms beside tools, the part-time
+    resident smith does not; the dyer's finished cloth serves the need of fine cloth; the apothecaries and the
+    foraging grounds are no suppliers of reagents), unit G (a ground gives raw goods only), unit W (the world closes).
+    NOT BUILT: what is sold; the deposits. This is more than one sitting, and it closes at its line with a resume
+    plan.
+  - 6. LOOK HOUSES 9. Its first message (queued 10:42 UTC) holds the seating: the lane at the expected tip; the reds
+    at its base are the two its predecessor's STATE names and no other; the signing tool EQUAL (202 red, 202 listed);
+    K5 and K6 fetched. P3 first and alone.
+  - 7. THE COUNT IS FOUR, unchanged: SUPPLY 3, LOOK HOUSES 9, SERVER-VEIL CHECK 2, SUPPLY CHECK 1.
+  - 8. FOR THE ENGINE STEP's start file, three things more: the withholding law extended to the deposits (point 4
+    (e)); two desert farms with no water, named by the reader as single towns (the same law's); and today's record
+    brings in and sells one good in one town 146 times (luxury goods 43, reagents 34, candles 23), the record's own
+    breach, which the account cannot make.
+  - 9. OWED TO THE OWNER in the closing message of this turn: all that E-103 point 11 names, and with it what the
+    reader counted on what is sold; that the chair's leaning failed its own test; the rulings of point 4 in a few
+    lines; the two corrections of the chair's own rulings (point 4 (g) and (h)); the slip of point 2.
