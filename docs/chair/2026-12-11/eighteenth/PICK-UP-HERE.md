@@ -1094,6 +1094,12 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   5's X message ruled: the townsfolk's use a taker, the food bar by its letter, a refused listing law 4's breach
   labelled `refused`, the pools' fields fixed by name. ENGINE STEP 1's base accepted. LOOK PEOPLE 3's picks and eight
   pages at `f390b5237d` read by the chair and signed. The count is four.
+- A VIEW OF THE CHAIR'S CORRECTED; THE COLD READ OF ONE CITY DONE (E-119, written 16:20 UTC on 2026-12-12). The
+  chair's view that the dossier tells too little of what is happening was wrong and is corrected aloud: Summary,
+  History, Crisis and Plot Hooks give situations; the lead of ranked hooks is withdrawn. The cold read of the sample
+  city went to the owner: a strong book for a game master; worst, three merchant powers with near-identical names,
+  then the catalogue's voice, a template seam, a slip of tense and small slips, and symbols beside Traditions'
+  festivals. The powers' names are measured before any ruling; the writing pass takes the rest. The count is four.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -1746,6 +1752,9 @@ pass by eye too.
    was answered in the chat. OWED TO HIM, with no question: a cold read of one city from its head to its foot, as a
    game master reads it, with the chair's notes; the writing pass on the catalogue's voice is queued after the supply
    work.
+34. THE CHAIR'S VIEW OF 16:10 UTC CORRECTED ALOUD in the chat (E-119 point 2): the dossier does give situations. THE
+   COLD READ OF ONE CITY SENT TO HIM as a file at 16:19 UTC (E-119 point 3), item 33 done; owed to him later, with no
+   question: the measure of the powers' names and its ruling.
 
 ## What stays the owner's alone
 

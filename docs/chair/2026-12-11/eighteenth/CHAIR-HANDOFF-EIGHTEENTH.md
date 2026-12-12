@@ -8719,3 +8719,37 @@ The pick-up file beside this one is kept current; this file is the record of rul
       beside new by the seat's tool, the diff read by the chair.
   - 6. THE COUNT IS FOUR: SUPPLY 5, SERVER-VEIL 20, LOOK PEOPLE 3, ENGINE STEP 1. The queue as E-117 point 5 gives it,
     the writing pass of point 2 (c) after the supply work.
+- **E-119 A VIEW OF THE CHAIR'S CORRECTED: THE DOSSIER GIVES SITUATIONS; THE COLD READ OF ONE CITY DONE AND SENT
+  (written 16:20 UTC on 2026-12-12).**
+  - 1. PUSH 115 LANDED at 16:16:48 UTC: the record's remote equal to its head at
+    `94015e9e3b669ba062fca53c72b8550b8dce16b5` (E-118). The hook exited 0.
+  - 2. A WRONG VIEW OF THE CHAIR'S, CORRECTED ALOUD in this chat before this entry: the chair told the owner at 16:10
+    UTC that the dossier is "an encyclopedia more than a situation" and tells too little of what is happening. IT IS
+    WRONG. The sample city's Summary opens on its crisis in a voice of its own; each tension has its sides, and on
+    History a named townsperson speaking; the Crisis tab and Plot Hooks hold the rest (point 3). THE LEAD OF RANKED
+    HOOKS ON THE SUMMARY (E-118 point 2 (c)) IS WITHDRAWN: the page already does that work.
+  - 3. THE COLD READ OF ONE CITY IS DONE AND SENT TO THE OWNER as a file at 16:19 UTC (owner item 33): Sanctamagnum,
+    the sample city of the look's pictures, generated from its seed on the houses' lane's tip in the chair's scratch
+    copy, every tab read on the owner's face with every fold open; nothing written on any lane.
+    - (a) THE VERDICT: a strong book for a game master. Its best parts are the Crisis tab (instigator and target, the
+      stakes of four powers, the levers each with its holder, what the players see first, what follows if nothing is
+      done, and a hook) and Plot Hooks (over sixty named townsfolk, each with a secret, and each tension's hooks with
+      a clock on them). The tabs agree with each other; Daily Life even says why the accounts balance while taxes go
+      unpaid.
+    - (b) WORST FIRST, WHAT FALLS SHORT: THREE MERCHANT POWERS WITH NEAR-IDENTICAL NAMES (the Merchant Guild Council
+      governs; the Merchant Guilds "hold the governing seat"; The Commercial Circle contests it; Power's head reads
+      "Seat held by Merchant Guilds holds the governing seat."), so a game master cannot tell the players who rules in
+      one sentence; THE CATALOGUE'S VOICE ("Multiple adventurers' guilds", "Docks/port facilities", "Flee/hide",
+      "Infiltration Fear Event", Magic's "Envelope" and "Service cost costly"); TEMPLATE SEAMS in a sentence of the
+      Plot Hooks' insurgency; ONE SLIP OF TENSE (a hook under an event of forty years ago reads "is about to be
+      executed"); small slips (a "Landfall Contest" of boats coming ashore in a river city founded by a military
+      command; the Traditions tab draws a symbol beside each festival, against the owner's standing word of no icons
+      that are not logos; a stray "Forest" under the Overview's quote, and the quote without its full stop); four thin
+      tabs by design (the compass waiting on the narrative layer, Rumors and War waiting on launch, Faith leaving the
+      god to the owner).
+    - (c) WHAT FOLLOWS, nothing built now and no seat free: THE POWERS' NAMES are measured first (how often over the
+      720 two or more powers share a name's main word), then ruled; the writing pass on the catalogue's voice, queued
+      after the supply work (E-118 point 2 (c)), takes the voice, the seams, the tense and the small slips as its
+      first examples; WHEN TRADITIONS IS REBUILT IN THE LOOK IT DRAWS NO SYMBOLS.
+  - 4. THE COUNT IS FOUR: SUPPLY 5, SERVER-VEIL 20, LOOK PEOPLE 3, ENGINE STEP 1. The queue as E-117 point 5 gives it,
+    then the measure of the powers' names and the writing pass.
