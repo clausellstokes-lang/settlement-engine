@@ -16,7 +16,11 @@
  *   (2) A STALE TEXT OPENS NOTHING: "a" then "b" typed 80 ms apart, and "b" typed after "a"'s groups stand open: in no
  *       frame while the field holds a text does a group stand open that this text, settled, does not open;
  *   (3) A GROUP THAT STANDS OPEN AND HOLDS A MATCH STAYS OPEN THROUGH THE KEY (SITE-PAGE CREATE S, cure (d)): groups
- *       opened by hand, then "a": in the frame that first shows the letter, each of them drawn there stands open.
+ *       opened by hand, then "a": in the frame that first shows the letter, each of them drawn there stands open;
+ *   (4) WHAT MATCHES IS IN THE WINDOW (SITE-PAGE CREATE T, cure (e)): "temple" typed from three depths of Available
+ *       Services' open list: once it stands, a matching row stands in the window and the head of the first fold that
+ *       shows a match stands just under the held field; the page never moves in a key's own frame, nor twice for one
+ *       key; typed at the section's top, where a match stands in the window, the page never moves.
  * Desktop Chromium only: it sets its own viewport.
  */
 
@@ -89,6 +93,7 @@ function startFrames() {
     const tradeHeads = trade ? [...trade.querySelectorAll('.cr-goods-head')] : [];
     return {
       v: field.value,
+      y: Math.round(scrollY), // where the page stands (SITE-PAGE CREATE T, cure (e))
       folds: { institutions: fold('institutions'), services: fold('services') },
       drawn: svcHeads.length + instHeads.length + tradeHeads.length,
       // every group drawn, named as `open` names it (SITE-PAGE CREATE S, cure (d))
@@ -230,5 +235,99 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
     const heldThere = byHand.filter((g) => first.names.includes(g));
     expect(heldThere.length, 'groups opened by hand that hold a match of "a"').toBeGreaterThan(2);
     expect(heldThere.filter((g) => !first.open.includes(g)), 'in the key\'s frame, each stands open').toEqual([]);
+  });
+
+  // SITE-PAGE CREATE T, cure (e) (E-42 point 3 (e)): WHAT MATCHES IS IN THE WINDOW. After a key's paint, where a fold
+  // shows a match and no row that matches stands in the window, the page moves so that the head of the first fold that
+  // shows a match stands just under the held field; never while a matching row stands in the window, never twice for
+  // one key, never in the key's own frame. Read from three depths of Available Services' open list (every house
+  // expanded); "temple" leaves no match in the window there before the cure (three houses of Available Services, about
+  // a thousand pixels above it).
+  test('(4) what matches is in the window: typed from three depths of a long open list, and never moved where a match stands in it', async ({ page }) => {
+    const TEXT = 'temple';
+    await openDesigner(page);
+    await page.locator(`${SECTION} [data-section-id="services"] .sheet-fold-head`).click();
+    await settle(page);
+    await page.locator(`${SECTION} [data-section-id="services"]`).getByRole('button', { name: /Expand All/ }).first().click();
+    await settle(page);
+    const field = page.getByRole('textbox', { name: FIELD });
+    const span = await page.evaluate((sel) => {
+      const r = document.querySelector(`${sel} [data-section-id="services"]`).getBoundingClientRect();
+      return { top: r.top + scrollY, bottom: r.bottom + scrollY };
+    }, SECTION);
+    expect(span.bottom - span.top, 'the long list is open').toBeGreaterThan(20000);
+    // the window once the text stands: the matching rows in it (below the held field), and each fold's head and line
+    const windowNow = () => page.evaluate(() => {
+      const sec = document.querySelector('section[aria-labelledby="cr-constraints"]');
+      const fieldBottom = sec.querySelector('.cr-search').getBoundingClientRect().bottom;
+      const inView = [...sec.querySelectorAll('.cr-folds .sheet-fold-body [role="button"]')].filter((row) => {
+        const r = row.getBoundingClientRect();
+        return r.height > 0 && r.bottom > fieldBottom && r.top < innerHeight;
+      }).length;
+      const folds = ['institutions', 'services', 'trade'].map((id) => {
+        const head = sec.querySelector(`[data-section-id="${id}"] .sheet-fold-head`);
+        return { id, top: head.getBoundingClientRect().top, shows: /\d+ match(es)?$/.test(head.textContent.trim()) };
+      });
+      return { fieldBottom, inView, folds };
+    });
+    // every move the page makes (a call that scrolls), with the field's text and the frames read when it is made: the
+    // page shrinking under a text moves the scroll by itself, which is the browser's and no move of the page's
+    await page.evaluate(() => {
+      const calls = []; window.__echoMoves = calls;
+      const sec = document.querySelector('section[aria-labelledby="cr-constraints"]');
+      // where the element a move brings to stands once it is moved: its fold, how far under the held field's foot, and
+      // the first fold whose line then shows a match
+      const landed = (el) => (el instanceof Element ? {
+        fold: el.closest('[data-section-id]')?.getAttribute('data-section-id') ?? null,
+        head: el.classList.contains('sheet-fold-head'),
+        under: Math.round(el.getBoundingClientRect().top - sec.querySelector('.cr-search').getBoundingClientRect().bottom),
+        firstShowing: ['institutions', 'services', 'trade'].find((id) => /\d+ match(es)?$/.test(sec.querySelector(`[data-section-id="${id}"] .sheet-fold-head`).textContent.trim())) ?? null,
+      } : {});
+      for (const [o, k] of [[window, 'scrollTo'], [window, 'scrollBy'], [window, 'scroll'], [Element.prototype, 'scrollIntoView'], [Element.prototype, 'scrollTo'], [Element.prototype, 'scrollBy']]) {
+        const was = o[k];
+        o[k] = function moved(...a) {
+          const rec = window.__echoRec;
+          const call = { how: k, v: sec.querySelector('.cr-search input').value, n: rec && !rec.stop ? rec.frames.length : -1 };
+          const out = was.apply(this, a);
+          calls.push({ ...call, ...landed(this) });
+          return out;
+        };
+      }
+    });
+    // a move made before the frame that first shows its text was read is painted in that key's own frame
+    const keyFrameMoves = (frames, moves) => moves.filter((m) => m.n <= frames.findIndex((f) => f.v === m.v));
+    const typeFrom = async (y) => {
+      await page.evaluate((t) => window.scrollTo({ top: t, behavior: 'instant' }), y);
+      await settle(page);
+      await field.focus();
+      await settle(page);
+      await page.evaluate(() => { window.__echoMoves.length = 0; });
+      await page.evaluate(startFrames);
+      await page.keyboard.type(TEXT, { delay: 120 });
+      const frames = await framesWhenStill(page);
+      await page.waitForTimeout(600);  // past the region's pause
+      await settle(page);
+      const moves = await page.evaluate(() => window.__echoMoves.slice());
+      return { frames, moves, seen: await windowNow() };
+    };
+    for (const depth of [0.3, 0.6, 0.9]) {
+      const { frames, moves, seen } = await typeFrom(Math.round(span.top + (span.bottom - span.top) * depth));
+      expect(frames[frames.length - 1].v).toBe(TEXT);
+      expect(keyFrameMoves(frames, moves), `from ${depth}: never in a key's own frame`).toEqual([]);
+      expect(moves.filter((m, k) => moves.findIndex((o) => o.v === m.v) !== k), `from ${depth}: never twice for one key`).toEqual([]);
+      expect(seen.inView, `from ${depth}: once the text stands, a matching row stands in the window`).toBeGreaterThan(0);
+      expect(seen.folds.find((f) => f.shows)?.id, `from ${depth}: the first fold that shows a match`).toBe('services');
+      expect(moves.length, `from ${depth}: the page moved`).toBeGreaterThan(0);
+      // each move brings the head of the first fold that then shows a match just under the held field
+      expect(moves.filter((m) => !m.head || m.fold !== m.firstShowing || m.under < 0 || m.under > 16),
+        `from ${depth}: each move brings the first showing fold's head just under the held field`).toEqual([]);
+      await clearField(page);
+    }
+    // at the section's top, a match stands in the window from the first key on: the page never moves
+    const top = await page.evaluate((sel) => Math.round(document.querySelector(sel).getBoundingClientRect().top + scrollY - 120), SECTION);
+    const still = await typeFrom(top);
+    expect(still.seen.inView, 'at the top: a matching row stands in the window').toBeGreaterThan(0);
+    expect(still.moves, 'at the top: the page never moves').toEqual([]);
+    expect(still.frames.map((f) => f.y).filter((y) => y !== still.frames[0].y), 'at the top: the page never moves').toEqual([]);
   });
 });

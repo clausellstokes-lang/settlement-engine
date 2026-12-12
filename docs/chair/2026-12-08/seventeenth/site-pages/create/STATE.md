@@ -2945,3 +2945,77 @@ FOR THE JOINER: new lane tool `tools/shootTradeLists.mjs`; no shared file touche
 
 SITE-PAGE CREATE S BUILT <this commit> (cures (b) with its picture, (m) with its census signed, (d), and (i) the echo's
 measure; (e) and (h) not started)
+
+## SITE-PAGE CREATE T (the owner's search: (e), then (h), and (i) at the close; 2026-12-12 from 11:32 UTC)
+Seated on `git rev-parse HEAD` = 2c67e01da2a614866ce8163763151e31ac56391c (the expected tip, read by name at 11:32 UTC on
+2026-12-12; the container's checkout stood at 8b28637c9, a strict ancestor with nothing ahead and a clean worktree: the
+seat stopped, the chair ruled the fast-forward by its message of 11:37 UTC, `git merge --ff-only`; `npm ci`). The start
+file is `prompts/START-SITE-PAGE-CREATE-T.txt` on the chair's record at 40ae89f398 ("written 05:46 UTC on 2026-12-12"),
+which binds Q's start file word for word with its own changes, R's paragraph WHAT YOUR PREDECESSOR'S BUILD ADDS TO WHAT
+MUST HOLD, and S's paragraphs PICTURES FOR THE OWNER and NOT YOURS: (e), (h), (i) at the close.
+
+### THE BASE (2c67e01da), the reds by name (sent to the chair at 11:47 UTC)
+The lane's gate list, rebuilt by search (every test that reads the three panels, the section, the strip, the wizard,
+Create's stylesheet or the census helper) with the files the earlier sections name and `foundryWorldModule`: 58 files,
+each through gate-tail to its own file: 56 green. RED AND NOT MINE: `proseNumerics` (1 of 29; the base red this STATE
+names); `foundryWorldModule` (1 of 12, "still renders the public settlement (not vacuous)"; the red placed on the fourth
+join's line, the record's pick-up file, For the joiner, item 45). Neither cured.
+
+### CURE (e), WHAT MATCHES IS IN THE WINDOW (E-42 point 3 (e); Q's start file (e)): BUILT (this commit)
+GUARANTEE: AFTER A KEY'S PAINT, ONCE THE PANELS HAVE DRAWN THE SETTLED TEXT, ONE READ OF THE WINDOW: WHERE A FOLD SHOWS A MATCH
+AND NO ROW THAT MATCHES STANDS IN THE WINDOW (BETWEEN THE HELD FIELD'S FOOT AND THE WINDOW'S, INSIDE TRADE'S SCROLLING LIST
+WHERE A GOOD STANDS IN ONE), THE PAGE MOVES SO THAT THE HEAD OF THE FIRST FOLD THAT SHOWS A MATCH STANDS JUST UNDER THE HELD
+FIELD. NEVER WHILE A MATCHING ROW STANDS IN THE WINDOW, NEVER TWICE FOR ONE TEXT, NEVER IN THE KEY'S OWN FRAME. In memory
+only; no new word; no stored key.
+THE MEASURE FIRST (a probe at 2c67e01da, a stand-in member, Available Services opened and every house expanded, the list
+about 66,000 px): from 25, 50 and 85 hundredths of its depth, "temple" typed into the held field leaves the page clamped
+at its new foot with NO matching row in the window (Available Services' three houses about 1,000 px above it); "guild" and
+"smith" the same, but with one good of Trade's standing in the window at the page's foot, so the ruling leaves the page
+where it is for them. Clearing at the base gives back the depth the person stood at (the browser's own scroll keeps it).
+WHICH FOLD: "a fold that holds a match" is read as a fold whose line then shows a match (the count under its own filter,
+cure (c)); a fold whose pressed filter hides every match is passed over, its head saying "No matches".
+THE MEANS (`LayeredConfigurationPanel.jsx` alone): in `ConstraintFolds`, the text's deferred value (`useDeferredValue`,
+the same deferred render in which the panels open their groups, E-16 point 3) and a layout effect: it reads nothing in
+the render where the text first stands (`fresh`), nor before the settled text is the text, nor twice for one text, nor
+where nothing is laid out (the field has no box: jsdom); else, where no row of the folds (`.sheet-fold-body
+[role="button"]`) stands in the window, `scrollIntoView({ block: 'start' })` on the first showing fold's head, which stops
+under the held field by the folds' own scroll margin (createForms.css line 120; 8 px under the field's foot).
+THE ARM, a browser case, `e2e/create-search-echo.spec.js` (4): Available Services opened and every house expanded;
+"temple" typed a key at a time from 30, 60 and 90 hundredths of its depth: once the text stands a matching row stands in
+the window and the first fold showing a match is Available Services; the page moved; every move the page makes (each call
+that scrolls, recorded with the field's text and the frames read when it is made) is the head of the first fold then
+showing a match brought to 0 to 16 px under the held field, none made before the frame that first shows its text, none
+twice for one text; then at the section's top, where a match stands in the window from the first key, no move and the
+scroll never changes. The page shrinking under a text moves the scroll by itself (the browser clamps it), which the arm
+does not count as a move of the page's. RED AT 2c67e01da (the arm written first): "from 0.3: a matching row stands in the
+window", 0. GREEN at this commit: 1 of 1; at each depth exactly one move ("temp" from 30 and 60 hundredths, the head of
+Institutions, then the first showing fold; "temple" from 90, the head of Available Services), each 8 px under the field;
+none at the top. Echo (1) to (3) and held (1) to (5) green beside it.
+PLANTS, each red at its own assertion, `LayeredConfigurationPanel.jsx` restored each time with its sha256 shown equal
+(58c5e8fd01f561fd): E1 the read made in the render where the text first stands ("from 0.3: never in a key's own frame");
+E2 the move made though a match stands in the window ("at the top: the page never moves"); E3 the move never made
+("from 0.3: once the text stands, a matching row stands in the window"); E4 the last showing fold's head brought in place
+of the first ("each move brings the first showing fold's head just under the held field"); E5 the read made on every
+render of a settled text and the window not read ("never twice for one key").
+WHERE THE PERSON STOOD, AT THE CLEAR (not given back, as ruled; measured at this commit): after a move, clearing the text leaves
+the page where the move put it (about 2,460 px down, at the folds' heads, the long list opened again below), not at the
+depth the person typed from; where the page did not move (a match stood in the window), the browser keeps the depth as
+before.
+WALKS (each end read through a file): `CREATE_ADVANCED_REQUESTS=1` on `sectionSearch.test.jsx` -t "point \(6\)": 2 passed,
+exit 0 (to 11:59 UTC); on `createAdvancedCensus.test.jsx`: 4 passed, exit 0 (to about 12:12 UTC), the expectation as
+signed: NO REQUEST MOVED.
+GATES by name: the 58 files of the base's list, each through gate-tail to its own file: 56 green; `proseNumerics` and
+`foundryWorldModule` red, each failure block identical line for line to its block at the base (md5 9301eade and 54990571,
+the run's times taken out). eslint clean on both files. Browser cases (the scratch config): echo 4 of 4, held 4 of 4 (its
+rest pin unmoved: nothing moves at rest, the cure reads only under a text).
+ITS BOUND, K1 to K4 under the line: the read lands in the deferred render, not the key's; measured at the close, (i).
+FOR THE OWNER (e), his to strike: when he types a search from deep in a long open list and nothing that matches is left on
+screen, the page now moves up once so that the first section with matches starts just under the search field (old: the
+page stayed at the bottom with every match out of sight above). It never moves while a match is on screen, and clearing
+the search does not take him back to where he was.
+THE READER'S TABLE, ADDED:
+| file | old (its guarantee) | new (its guarantee) |
+|---|---|---|
+| e2e/create-search-echo.spec.js | the frames read the field, the folds and the groups | and where the page stands (`y`); (4) added, as above |
+FOR THE JOINER: no shared file touched (`Disclosure.jsx`, `Button.jsx` unedited).
+RESUME PLAN, CURRENT: (e) built; its picture pair next, pushed alone; then (h); (i) at the close.

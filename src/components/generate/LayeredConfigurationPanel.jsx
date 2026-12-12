@@ -35,7 +35,7 @@
  * @enforced-by tests/ui/anonPreGenLocked.test.jsx
  */
 
-import { useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { track, EVENTS } from '../../lib/analytics.js';
 import { useStore } from '../../store/index.js';
 import ConfigurationPanel from '../ConfigurationPanel.jsx';
@@ -105,6 +105,20 @@ function matchWords(n) {
   return n === 0 ? 'No matches' : n === 1 ? '1 match' : `${n} matches`;
 }
 
+// SITE-PAGE CREATE T, cure (e): whether a row of the folds (under a text, every row a panel draws is a match) stands in the
+// window between the held field's foot and the window's, inside the list that scrolls it, if one does.
+function matchInWindow(wrap, folds) {
+  const top = wrap.getBoundingClientRect().bottom;
+  for (const row of folds.querySelectorAll('.sheet-fold-body [role="button"]')) {
+    const r = row.getBoundingClientRect();
+    const clip = row.closest('.cr-goods-list')?.getBoundingClientRect();
+    const lo = clip ? Math.max(top, clip.top) : top;
+    const hi = clip ? Math.min(window.innerHeight, clip.bottom) : window.innerHeight;
+    if (r.height > 0 && r.bottom > lo && r.top < hi) return true;
+  }
+  return false;
+}
+
 /**
  * THE ONE SEARCH (SITE-PAGE CREATE M, commit 2b; the owner, 2026-12-09: "there's needs to be a search engine because
  * that's over 300 items to choose from"): one field on the section's line filters the three folds at once, each by its
@@ -153,16 +167,38 @@ function ConstraintFolds() {
     if (searchText(text) !== query) setRested('');
     if (!searchText(text)) setQueryOpen({});
   };
+  // SITE-PAGE CREATE T, cure (e) (E-42 point 3 (e)): WHAT MATCHES IS IN THE WINDOW. Once the panels have drawn the settled
+  // text (the render a key's deferred value brings, which opens the groups: after the key's own frame), one read of the
+  // window: where a fold shows a match and no row that matches stands in the window, the page moves so that the head of
+  // the first fold that shows a match stands just under the held field (the folds' scroll margin, createForms.css). Never
+  // while a matching row stands in the window, never twice for one text, never in the render where the text first
+  // stands. Nothing laid out (no box for the field), nothing read. Where the person stood is not given back at the clear.
+  const settled = useDeferredValue(query, '');
+  const wrapRef = useRef(null);
+  const foldsRef = useRef(null);
+  const seen = useRef({ query: '', read: '' });
+  useLayoutEffect(() => {
+    const s = seen.current;
+    const fresh = s.query !== query;
+    s.query = query;
+    if (!query) { s.read = ''; return; }
+    if (fresh || settled !== query || s.read === query) return;
+    s.read = query;
+    const wrap = wrapRef.current; const folds = foldsRef.current;
+    const first = DEEP_SECTIONS.find((d) => counts[d.id] > 0);
+    if (!first || !wrap || !folds || wrap.getBoundingClientRect().height === 0 || matchInWindow(wrap, folds)) return;
+    folds.querySelector(`[data-section-id="${first.id}"] .sheet-fold-head`)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
   const openOf = (id) => (query ? (queryOpen[id] ?? matched[id] > 0) : !!restOpen[id]);
   const setOpenOf = (id) => (next) => (query
     ? setQueryOpen((m) => ({ ...m, [id]: next }))
     : setRestOpen((m) => ({ ...m, [id]: next })));
   return (
     <>
-      <div className="cr-search">
+      <div className="cr-search" ref={wrapRef}>
         <StripSearch search={typed} setSearch={onQuery} placeholder="Search institutions, services and goods" />
       </div>
-      <div className="cr-folds">
+      <div className="cr-folds" ref={foldsRef}>
         {DEEP_SECTIONS.map((s) => (
           <DeepSection
             key={s.id} {...s}
