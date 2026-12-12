@@ -16,6 +16,7 @@ import { censusPlan, configOf } from '../../../../../../tests/components/pageCen
 import { supplyTownInputs } from '../../../../../../src/domain/supply/supplyTownInputs.js';
 import { supplyAccount } from '../../../../../../src/domain/supply/supplyAccount.js';
 import { supplyLaws, goodsOfListName } from '../../../../../../src/domain/supply/supplyLaws.js';
+import { SUPPLY_RECIPES, SUPPLY_GROUNDS } from '../../../../../../src/data/supplyRecipes.js';
 
 const [mode, out] = process.argv.slice(2);
 await loadGenerationLawPayloads();
@@ -80,7 +81,7 @@ if (mode === 'city') {
   const by = new Map(); const unclassed = new Map(); let towns = 0; let noRecipe = 0;
   const heldHh = new Map(), heldNone = new Map(), noFood = []; const roads = new Map(), foods = new Map(), states = new Map();
   const notAtWork = new Map(), strainedBy = new Map(), unnamedTowns = new Map(); let unnamedTownCount = 0; const heldBy = new Map();
-  const lens = new Map(); const inc = (m, k) => m.set(k, (m.get(k) || 0) + 1);
+  const lens = new Map(); const inc = (m, k) => m.set(k, (m.get(k) || 0) + 1); const unnamedGive = new Map(); const unnamedHomeGives = new Map();
   const median = (xs) => { const v = [...xs].sort((x, y) => x - y); return v.length ? v[Math.floor((v.length - 1) / 2)] : 0; };
   for (const row of rows) {
     const s = generateSettlementPipeline(configOf(row, DEFAULT_CONFIG, birthConfig), null, { seed: row.seed, customContent: {} });
@@ -94,7 +95,12 @@ if (mode === 'city') {
     for (const [id, h] of Object.entries(a.houses)) {
       if (h.state === 'short' || h.state === 'stopped') inc(notAtWork, `${h.state}|${id}`);
       if (h.state === 'strained') inc(strainedBy, id);
-      if ((h.marks || []).includes('unnamedGround')) { inc(unnamedTowns, id); unnamedHere = true; }
+      if ((h.marks || []).includes('unnamedGround')) {
+        inc(unnamedTowns, id); unnamedHere = true;
+        const r = SUPPLY_RECIPES[id]; const home = r?.wins?.[0]; const gives = SUPPLY_GROUNDS[home]?.gives || [];
+        unnamedHomeGives.set(id, { home, gives });
+        for (const g of h.makes) if (gives.includes(g) && !(r.makes || []).includes(g)) inc(unnamedGive, `${id}|${home}|${g}`);
+      }
     }
     if (unnamedHere) unnamedTownCount += 1;
     for (const x of Object.values(a.goods)) if (x.heldBecause) inc(heldBy, x.heldBecause);
@@ -118,6 +124,14 @@ if (mode === 'city') {
   md('## Goods held by the food record with no taker at all, by name (towns)'); md(); md(`${[...heldNone].sort((x, y) => y[1] - x[1]).map(([g, n]) => `${g} ${n}`).join('; ') || 'none'}`); md();
   md(`Towns with a house on land the record does not name: ${unnamedTownCount}. By house: ${[...unnamedTowns].sort((x, y) => y[1] - x[1]).map(([k, n]) => `${k} ${n}`).join('; ') || 'none'}.`); md();
   md(`Goods held, by reason (goods in towns): ${[...heldBy].sort().map(([k, n]) => `${k} ${n}`).join('; ') || 'none'}.`); md();
+  md('## (f) Goods given by a house on unnamed land, by house and good (towns), and the home ground\'s goods never taken'); md();
+  md('| House | Home ground | Good given (towns) | Never taken in any town |'); md('|---|---|---|---|');
+  for (const [id, { home, gives }] of [...unnamedHomeGives].sort()) {
+    const given = [...unnamedGive].filter(([k]) => k.startsWith(`${id}|`)).map(([k, n]) => [k.split('|')[2], n]).sort((x, y) => y[1] - x[1]);
+    const never = gives.filter((g) => !given.some(([x]) => x === g));
+    md(`| ${id} | ${home} | ${given.map(([g, n]) => `${g} ${n}`).join('; ')} | ${never.join(', ') || 'none'} |`);
+  }
+  md();
   md('## Houses not at work, by house (towns)'); md(); md(`${[...notAtWork].sort((x, y) => y[1] - x[1]).map(([k, n]) => `${k} ${n}`).join('; ') || 'none'}`); md();
   md('## Strained houses, by house (towns)'); md(); md(`${[...strainedBy].sort((x, y) => y[1] - x[1]).map(([k, n]) => `${k} ${n}`).join('; ') || 'none'}`); md();
   md('## Median list lengths by tier'); md(); md('| Tier | Account imports | Account exports | Record imports | Record exports |'); md('|---|---|---|---|---|');
