@@ -3438,3 +3438,13 @@ FOR THE OWNER (row 4): nothing a person sees changes; the proof no longer compar
 render, and instead holds the whole built form, every fold and group opened.
 NO PRODUCT FILE CHANGES. No request, census row, word or stored key moves.
 RESUME PLAN, CURRENT: rows 3 and 4 built, row 3's picture pushed; row 5, the pictures removed, next; then row 6, the echo.
+
+### ROW 5, THE PICTURES REMOVED (E-133 row 5): BUILT (this commit; docs only)
+Every picture folder under this directory taken out, 16 folders and their 64 files (pictures and READMEs), read by no code
+and no test: `pictures-g`, `pictures-h-b`, `pictures-h-close`, `pictures-i-close`, `pictures-i-designer`,
+`pictures-j-trade-open`, `pictures-m-search`, `pictures-n-held`, `pictures-p-echo`, `pictures-q-services`,
+`pictures-r-held-edges`, `pictures-r-strip`, `pictures-s-trade-lists`, `pictures-t-window`, `pictures-u-institutions`
+and this seat's `pictures-v-foot` (row 3's, pushed alone at 8758aef905). History keeps each: the owner's pictures are
+taken from their commits' shas. The lane's tools that took them stay in `tools/`. No picture file is left in this
+directory (read by `find` at 22:12 UTC on 2026-12-12).
+RESUME PLAN, CURRENT: rows 3, 4 and 5 built; row 6, the echo measured at the lane's close, next.
