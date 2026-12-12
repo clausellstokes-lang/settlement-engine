@@ -40,6 +40,76 @@ GATES BY NAME (10:45 to 10:46 UTC): `organicSamples` (the drift guard), `organic
 fail, and their fault lines equal the base run's line for line (the diff of the two runs' failure lines is empty).
 THE SIGNING TOOL on the minted tree, the commit's own (10:46 to 10:48 UTC): RED 202, LIST 202, EQUAL.
 
+## THE SECOND UNIT: THE KIT'S K5 AND K6 PICKED WHOLE, THE BAND'S ONE EXCEPTION, ONE MINTING (the seating message, points 3 to 5)
+THE PICKS (10:52 UTC), from `lane/dossier-look-f2-2026-12-05` fetched by name (tip `f42c3cc7f5`), in the record's order, each
+with `git cherry-pick -x`, never edited, both clean: K5 `aae99dc7d2` (here `74ca134b8`), K6 `415250c792` (here `f2af1bb52`).
+PROOF OF THE PICKS: `git diff 415250c792 --` is empty for `src/styles/organicDevices.css`, `src/styles/organicEconomicsLedger.css`,
+`tests/ui/organicDevices.test.jsx`, `src/components/organic/Devices.jsx`, `tests/ui/sectionFoldKit.test.js` and
+`tests/ui/verbHintPlace.test.jsx` (0 lines each); the two arms and the devices' test green by name, 53 of 53.
+THE BAND'S ONE EXCEPTION (ruled at 09:17 UTC on 2026-12-12), `src/styles/organicServicesBill.css` alone, one rule, no
+!important, the kit untouched: `.lk-services-page .lk-services-cat--criminal > .lk-secfold { border-top: 0; padding-top: 0; }`.
+ITS ARM, `tests/ui/servicesBandFold.test.js`: on the laid sheets (the kit's, then the bill's, as a houses page lays them) over the
+markup the bill draws for a category, the winning declaration found as the browser finds it (the matching rules, specificity,
+then order). It holds the ruled sentence: inside the band no rule and no room above the fold's head, on the fold, its head or
+the head's words; outside the band the kit's fold keeps its rule and room (the anchor); the band keeps its own top edge; no
+!important. RED on the picked kit without the exception (2 of 5: the rule, the room), GREEN with it (5 of 5). PLANT: the rule
+taken out, red (2 of 5); the file restored, sha256 equal (7b4cc09a126adfbabb9839f3a087ace41f380e5a64c2c1d61c387cd9b706cb11).
+THE MINTING (10:53 UTC, after the picks and the exception), as before, 6 of 6: 49 pages move, every look page and every houses
+page, and NOTHING IN ANY PAGE'S MARKUP: with each page's inlined sheets set aside, all 49 are equal to P3's minting byte for
+byte (the kit's sheet is inlined whole on every look page). The samples' index does not move.
+PROOF (a), BY PIXELS, each page at rest, old (P3's minting) beside new, at 1440 and 390 (a real browser, the full page, the
+pictures' rows aligned as lines of text are; each changed row of the new picture placed in the new page's boxes): 82 of 98
+pictures identical (every page but Power's four and Services' four at both widths: the 37 other look pages and Institutions'
+four, which draw no section fold). The sixteen that move:
+| Page | Width | Height, px | Changed rows: fold heads | fold feet (K5's room below) | band top | rows elsewhere, the same row moved | rows elsewhere, redrawn |
+|---|---|---|---|---|---|---|---|
+| power-city | 1440 | 3039 to 3170 | 92 | 27 | 0 | 48 | 34 |
+| power-city | 390 | 4068 to 4220 | 132 | 36 | 0 | 23 | 37 |
+| power-players-city | 1440 | 2051 to 2181 | 92 | 37 | 0 | 29 | 24 |
+| power-players-city | 390 | 2661 to 2794 | 119 | 23 | 0 | 22 | 6 |
+| power-players-thorp | 1440 | 986 to 1072 | 76 | 10 | 0 | 15 | 0 |
+| power-players-thorp | 390 | 1202 to 1284 | 72 | 11 | 0 | 18 | 0 |
+| power-thorp | 1440 | 1199 to 1285 | 76 | 10 | 0 | 16 | 0 |
+| power-thorp | 390 | 1438 to 1538 | 86 | 11 | 0 | 18 | 0 |
+| services-city | 1440 | 12459 to 12894 | 335 | 124 | 0 | 159 | 71 |
+| services-city | 390 | 13201 to 13712 | 366 | 141 | 0 | 158 | 55 |
+| services-players-city | 1440 | 11734 to 12148 | 298 | 116 | 0 | 148 | 52 |
+| services-players-city | 390 | 12367 to 12850 | 365 | 122 | 0 | 99 | 34 |
+| services-players-thorp | 1440 | 980 to 980 | 89 | 28 | 0 | 28 | 2 |
+| services-players-thorp | 390 | 932 to 932 | 125 | 25 | 0 | 16 | 2 |
+| services-thorp | 1440 | 980 to 1083 | 107 | 46 | 0 | 42 | 2 |
+| services-thorp | 390 | 932 to 1102 | 149 | 41 | 0 | 19 | 13 |
+WHAT THE ROWS ELSEWHERE ARE, by a second measure in the same browser: every element's box, old beside new, on the sixteen. NO
+ELEMENT CHANGES ITS SIZE OR ITS PLACE ACROSS outside a section fold (the fold, its head and words, its body), the band and the
+boxes that hold them: 0 of 436, 343, 107, 121, 1173, 1107, 63 and 77 elements on the eight pages at each width. Everything
+else only moves down, by what the folds above it grew, in fractions of a pixel (20.19, 30.19, 71.58, 85.97 px ...). "The same
+row moved": a row found unchanged within three rows of where the alignment puts it. "Redrawn": a row of words or a link's
+underline drawn again at its new fraction of a pixel, the same words at the same place across. Shown by eye in one pair
+(Power's city at 1440, the rows below a head), and measured: on Services' pages at 390 a redrawn row differs by at most 5 of
+255. THE BAND'S TOP: 0 changed rows: it is drawn as it was before K5. WHAT THE CHAIR RULES, named and not decided by this
+seat: the fold's room BELOW its body (K5's 0.9rem) is part of the fold's form and lies outside its head.
+PROOF (b), IN A REAL BROWSER: THE BAND'S TOP IS ONE EDGE. On Services' city page, every drawn top or bottom border of the band
+and of anything in it between the band's top and its head's words:
+| Width | Before K5 (P3) | With the exception (this push) | The exception taken out (the plant, in the browser) |
+|---|---|---|---|
+| 1440 | 1 edge: the band's, 1 px at 0 px | 1 edge: the band's, 1 px at 0 px | 2 edges: the band's at 0 px and the fold's own, 1 px at 1 px |
+| 390 | 1 edge, the same | 1 edge, the same | 2 edges, the same |
+The head's words stand 1 px below the band's top with the exception, as before K5; 21.19 px below it without (the fold's room).
+A HINT AT THE RIGHT EDGE AT 390 STAYS INSIDE THE WINDOW (K6's proof, E-101 point 10 (b)): Power's city page drawn by the app's
+React in a real browser at 390 by 844 (a scratch server outside the repository; the page's own markup and sheets). Of the
+page's three verbs that are not the main verb and carry a hint, the one furthest right ("Could contest the seat", its verb's
+right edge at 307.88 px): at rest its panel is not shown; after the pointer enters, its panel's box is 72.81 px to 382 px,
+309.19 px wide, against a window of 390 px: its right edge stands 8 px inside the window (the kit's measure set its offset,
+-103.19 px). After the focus lands, the same: 72.81 to 382 px. Without the offset the sheet's own `left: 0` would have put
+its right edge at 485.19 px, 95.19 px past the window.
+PROOF (c), THE PICTURES, in `docs/chair/2026-12-11/eighteenth/look-houses/pictures/`: `k5-fold-head-old-new-1440.png` and
+`-390.png` (Power's city page, its first section fold's head, old beside new); `band-top-old-new-plant-1440.png` and
+`-390.png` (Services' city page, the band's top: old, new, and the plant beside them); `k6-hint-right-edge-390.png`.
+GATES BY NAME (11:04 to 11:05 UTC): `sectionFoldKit`, `verbHintPlace`, `organicDevices`, `servicesBandFold`, `organicSamples` (the
+drift guard), `organicHousesTowns`, `dossierMountRegistry.walker`, `organicVars`: 109 of 109; Services' guard's band sheet arm
+by name, green; eslint clean. THE BASE'S REDS, NO MORE (11:05 UTC): `houseDescReadCensus` and `proseNumerics`, their fault lines
+equal to the base's line for line. THE SIGNING TOOL on the unit's tree (11:05 to 11:08 UTC): RED 202, LIST 202, EQUAL.
+
 ## FOR THE OWNER (LOOK HOUSES 9; old beside new: today's live Power tab beside the new pages; nothing live changes until the tab's switch)
 Power has sample pages now, for both towns and both faces. Read from the live tab rendered on the same frozen city and from
 the new page:
@@ -55,22 +125,27 @@ the new page:
   Cobbler's guild, Fish market.
 - The houses behind a power: A to Z inside each group (today the record's order; the live tab shows them only when a power
   is opened). The thorp has one power, so its seat, powers and web each show one entry or none.
+- (the second unit) On the Services and Power pages each section's head is now drawn as the kit draws a section fold
+  everywhere: a rule above it, room above and below, and a small mark after its title (pointing down when shut, up when open).
+  Before, the head was a plain heading with no rule and no mark. Inside the black band of criminal services the head draws no
+  rule of its own, so the band's top shows one edge, as before. On the Institutions pages and every other page nothing
+  looks different.
+- (the second unit) A small hint that opens beside a verb now stays inside the window on a narrow screen. Before, near the
+  right edge it ran past the window.
 
 ## FOR THE OWNER'S SIGNING (LOOK HOUSES 9)
 - Nothing new.
 
 ## RESUME PLAN (LOOK HOUSES 9; a successor can start here alone)
 1. Fetch this branch by name and stand at its tip; `npm ci`; the signing tool EQUAL (202, 202). Read this section whole.
-2. DONE: P3, Power's four pages (this push).
-3. NEXT, THE SECOND UNIT (the seating message, points 3 to 5): pick K5 `aae99dc7d2eff370d7f48bf9a42029963428dc65` and then
-   K6 `415250c7927efdd7e76c227d1886cafb5030c132` from `lane/dossier-look-f2-2026-12-05` (fetch by name), each with
-   `git cherry-pick -x`, never edited; a conflict is a STOP with the file's name. Prove each pick: `git diff 415250c792 --`
-   on the four kit files and the two arm files is empty; the arms `tests/ui/sectionFoldKit.test.js` and
-   `tests/ui/verbHintPlace.test.jsx` green by name. Then THE BAND'S EXCEPTION in `src/styles/organicServicesBill.css` alone:
-   a fold's head inside `.lk-services-cat--criminal` draws no rule and takes no room of its own (no !important); red first
-   on an arm over the laid sheets, one plant. Then one minting of every houses page, with the pixel table at 1440 and 390,
-   the browser measures (the band's top is one edge; a hint at the right edge at 390 stays inside the window) and two
-   picture pairs. Push the unit together.
+2. DONE: P3, Power's four pages (`450fc4938a`); the second unit (K5 and K6 picked, the band's exception `eb62143f9`, the minting).
+3. OWED, NOT BUILT UNLESS THE RECORD ORDERS IT: the word of a supply line's state on a house's mark (its function stands on the
+   look's own lane; picked only when the chair sends the live change's commits); any switch. The chair rules whether the fold's
+   room below its body (K5's form) is within "a section fold's head" (proof (a) above names it).
+
+## CLOSE (LOOK HOUSES 9)
+`LOOK HOUSES 9 BUILT` at the tip of the second unit's push (its sha in the seat's message): P3 (`450fc4938a`, pushed alone) and
+the second unit (the two picks, the band's exception with its arm, the minting, this STATE).
 
 # LOOK HOUSES 8 (the eighteenth chair; `git rev-parse HEAD` at seating: 5877c16fba98c153af89001cd5ff8b0c54319062, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 04:47 UTC on 2026-12-12; the record at f398789b3b)
 
