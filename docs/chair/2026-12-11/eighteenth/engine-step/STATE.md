@@ -1,3 +1,82 @@
+# ENGINE STEP 3
+
+`git rev-parse HEAD` at seating: `729fde65025b6c5a6f55183e4975600010fb8458`, a strict ancestor of the expected tip `e961ae815d8b2e9d83a2c109e279bce0ddbb2ff2` (14 behind, nothing ahead, clean): the lane fetched by its explicit refspec, fast-forwarded with --ff-only, HEAD equal to the expected tip letter for letter.
+
+A builder seat of the eighteenth chair, the engine step's third sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-3.txt` on the record at `fa7faadfb4` (its first paragraph ends "written 18:38 UTC on 2026-12-12)"); it binds ENGINE STEP 1's start file's standing paragraphs. The seating message of 19:13 UTC is held (list P accepted at `25d5194d79`; the account's lane parked at `a62f60a763`; writerReach's one more identity signed; the golden rows measured by hash; law 12's two counts for 3b). Every time below is from `date -u`. Written 19:55 UTC on 2026-12-12.
+
+## THE BASE
+
+| Item | Read |
+|---|---|
+| Lane by name | `e961ae815d`, fast-forwarded to it (above), clean |
+| Account's lane merged by name | `a62f60a763` (SUPPLY 6's resume plan; list P `25d5194d79` and the field `economicState.factionWants` in it) by an ordinary merge, `760cdb8051`, no conflict |
+| The five supply files | 752 of 752 |
+| The 19 gate files (the five, the maker's roads set of eleven, `supplyAtSeam`, `depositWithholding`, `desertWithholdsHouses`) | 927 of 927 |
+| Push gates | ratchet 167 (ceiling 167); strict 1113 (ceiling 1113); lint 0 errors (40 warnings) |
+| presumptionClasses walker | GREEN 17 of 17 (the supply lane's cure `1f42d5e43c`, merged) |
+| writerReach walker | red 9 cases of 52: exactly the identities below, and no more |
+| observedShapeReaders walker | red 5 cases: the base's 4 and the signed one; its failures letter for letter equal at `e961ae815d` (the field moves nothing there) |
+| The 23 named files in one run | 47 failed of 450 in 18 files: the named set of ENGINE STEP 2's base with presumptionClasses green, and ONE MORE, below |
+| ONE MORE RED, THE MERGE'S (the supply lane's file, NOT CURED, named to the chair) | `tests/lint/presumedThings.walker.test.js` 1 ("every source literal that names a thing declares it, or has its row"): the beekeeper's ruling sentence in `src/data/supplyRecipes.js` :228 as `1f42d5e43c` reworded it. Green at `e961ae815d` by name |
+
+## THE WALKERS' REDS SIGNED BY THE CHAIR
+
+E-128 point 2 (b), and the chair's seating message of 19:13 UTC point 3 for the one identity of list P. Each named here by running both walkers at this base (`scripts/check-writer-reach.mjs --report-to=<scratch>` and the walkers by name), from the walkers' own corpus town (config 1, seed `osr-a`, plain and with famine). The 21 identities of unit 2 are the same list, letter for letter, at unit 2 `729fde6502`, at `e961ae815d` and at this base; the base adds the one identity of list P alone. From here every push runs both walkers by name; AN IDENTITY BEYOND THIS LIST IS A STOP. Nothing is taken again (E-115 point 3 (l)): raised once, at the release's last close, on the owner's checklist.
+
+writerReach, THE 13 DARK IDENTITIES OF UNIT 2 (DARK and unregistered):
+- `clock.bread_riot.chain.food_security.forage on clockStages`
+- `custom.candles_and_wax on osr004`
+- `custom.quality_tools_and_weapons on osr004`
+- `custom.wild_honey on osr004`
+- `originTick on osr004:npc_fuller`
+- `priorCauses on osr004:npc_fuller`
+- `proud on osr004:npc_elder_grove_council`
+- `proud on osr004:npc_mercenary_quarter`
+- `resolveHold on osr004:npc_fuller`
+- `weakness on osr004:npc_elder_grove_council`
+- `weakness on osr004:npc_fuller`
+- `weakness on osr004:npc_luxury_goods_quarter`
+- `weakness on osr004:npc_mercenary_quarter`
+
+writerReach, THE 8 STALE BANKED MEMBERS OF UNIT 2 (no longer written):
+- `custom.books_and_manuscripts on osr004`
+- `custom.glassware on osr004`
+- `desert_salt on reasons`
+- `proud on osr004:npc_major_hospital`
+- `proud on osr004:npc_veteran_s_lodge`
+- `weakness on osr004:npc_banking_houses`
+- `weakness on osr004:npc_multiple_adventurers_guilds`
+- `weakness on osr004:npc_tanner_established`
+
+writerReach, THE ONE IDENTITY OF LIST P (DARK and unregistered): `factionWants on economicState`.
+
+writerReach, its shapes 1746 (frozen) to 1741 (unit 2); and the base's own red since ENGINE STEP 1, `stressTypes on _config is missing from the frozen surfaceReach` (the round-trip case).
+
+observedShapeReaders, THE ONE OF UNIT 2: the corpus's pulse totals of wizard news, `wizardNewsAccumulatedEntries` 2647 to 2597, `wizardNewsFinalEntries` 419 to 411, `wizardNewsUnique` 421 to 413. Beside it the base's four (the shrink-only inventory, 6 violations; the provenance drift of four sample towns; the schema-7 figures; the unreviewed-UI cohort), named since ENGINE STEP 1.
+
+writerReach's figures, OLD BESIDE NEW (this lane's tree holds unit 2, so they differ from the account lane's; nothing re-pinned):
+
+| Figure | Frozen register | `e961ae815d` | This base `760cdb8051` | The account's lane, SUPPLY 6's (for comparison) |
+|---|---|---|---|---|
+| judged write population | | 12,834 | 12,835 | 12,771 to 12,772 |
+| DARK identities (the swap mutant's count) | 1,406 | 1,411 | 1,412 | 1,406 to 1,407 |
+| the shapes digest (two arms) | `e5a7c99d4477...` | `1e1d2f0561e5...` | `90d18aa9f3b8...` | `e5a7c99d` to `80bed76e` |
+| shapes | 1,746 | 1,741 | 1,741 | |
+| red cases | | 9 of 52 | 9 of 52 | |
+
+## THE GOLDEN ROWS THE MERGE MOVES, BY HASH (the seating message point 4; `data/s3-base-golden-rows.md`; NOTHING TAKEN AGAIN)
+
+`tools/golden-rows.mjs`, `e961ae815d` beside this base `760cdb8051`, the golden master's own 525 configs. The stored manifest read, the same file in both trees: red 525 of 525 at both, as it has stood since its last signing.
+
+| Read | Count |
+|---|---|
+| ROWS MOVED BY THE MERGE | 307 of 525 (village 72, town 91, city 72, metropolis 72; thorp and hamlet 0) |
+| THE FIELDS THAT MOVE | `economicState.factionWants` ALONE (at the top two levels: `economicState`, and in it only `factionWants`), in each of the 307 |
+| Roster rows out or in | none |
+| Newly red, or healed | none |
+
+FOR THE CHAIR'S SIGNING: the 307 rows, the one field `economicState.factionWants` alone moving.
+
 # ENGINE STEP 2
 
 `git rev-parse HEAD` at seating: `729fde65025b6c5a6f55183e4975600010fb8458` (the lane by name at seating; the expected tip, equal letter for letter; no fast-forward was needed).
