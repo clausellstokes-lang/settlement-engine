@@ -52,6 +52,59 @@ At dadbd8ebb2: 17 of 17; eslint clean.
 | (16) anything else throws (an object, an array, a function, a symbol, a bigint), name and label | read by `String` | 12, 16 |
 | (17) the empty label: one group after every named group, before the catch-alls | the empty label sorted among the named | 17 |
 
+## UNIT O2, THE MEASURE (CONFIRMED, 01:55 to 01:58 UTC; sent to the chair; nothing built before it)
+Each list of the two twins as printed, measured on both fixture towns and three births of each size (`f2-ledger-<size>-<0..2>`),
+the owner's page and the players' page stamped at rest, each checked against the helper ("not A to Z" counts lists of
+two or more).
+| List | Today's order, where it is decided | The page prints what it follows? | The order built |
+|---|---|---|---|
+| ECONOMICS, the flows | the record (`eco.activeChains`, `flowFiltersOf`); the city's 38 by state, ten kinds mixed | no | the kind each card prints, the kinds A to Z by label with the count of the cards drawn, the cards A to Z by printed name (`chainPrintName`); no kind on a card |
+| the services | the record (`eco.institutionalServices`); not A to Z on 14 of 16 | no | under "Service economy" (a group among the kinds, A to Z), A to Z; no "Service"; "Export" after the clerk's word |
+| Exports; Produced locally; the needs line | the record (`tradeListsAsPrinted`; the needs); not A to Z on 32/32, 30/30, 6/6 | no | A to Z by the printed word |
+| Imports | `.sort()` on the raw word (`economicsViewOf`); A to Z on 28/28 | no | A to Z through the helper |
+| the neighbours and their goods; the criminal chains | the record; no list of two in the corpus | no | A to Z |
+| "Also earned" | the record | no | **as today**: ordering it renames a strip row of the presumed-things register (shrink-only); sent to the chair |
+| the custom chains | the record; none in the corpus | the state is the clerk's word | A to Z by printed name (E-76 point 3 (a); my table's "active first" withdrawn) |
+| Income sources; the food account; a flow's own lines | share; sequence | yes | unchanged |
+| the market prices | the live part, drawn as is | | unchanged (not the twin's code) |
+| RESOURCES, the cards | the stage (a scale), then the record's key by `localeCompare` | the stage is the clerk's word | the stages as today; A to Z by printed name inside |
+| what the land offers; the grounds (three rolls); the export potential; the terrain's effects | `localeCompare`; the key's code point (Abundant not A to Z on 24 of 40); the value, then the good (the value is not printed under accent b); the record | no | A to Z by printed name |
+| Commodities available | the record: each ground, then what it yields ("Extensive Grain Fields, grain, flour, Ancient Grove, medicinal herbs, honey") | the pairing is not printed, but the list reads as one | RULED A to Z by the printed word, the failed mark not counted (E-76 point 3 (b)) |
+| the gaps | `resourceGapLines`; a colour by severity, no word | no name is printed: a sentence each | RULED: today's order (E-76 point 3 (c)) |
+
+## UNIT O2, ECONOMICS (CONFIRMED, 095fe5ce29cbdefdc2d924afe490c60dda71398a)
+Changes `EconomicsLedger.jsx`, `economicsView.js` and `tests/ui/economicsLedgerProves.test.jsx`; nothing else. The flows'
+groups come from `flowGroupsOf` (the view) through the helper; the line a card prints only on its first carrier reads the
+new order. Line 213 (the income line's two prose-numerics rows) did not move. THE GUARD: the order arm holds the ruled
+order (rolls, the needs line and the custom chains A to Z, each row the live section's; the accounts in the live order;
+the flows by `flowGroupFaults`: the live cards by the kind each prints, in the helper's order, each label once with its
+count, no kind under a label); a named figure line ("the flows in the ruled order") moves the live cards' figures into
+that order with each label's count; three pending lines (the order; the kind said by its label; a service without
+"Service"); the arithmetic arm counts the cards under each label under every filter; arm (e), a hand-built thorp with
+three custom chains of two states.
+At 6ddbf120f (the guard on the old twin): 15 of 20 RED. At 095fe5ce29: 21 of 21 (about 7.5 min, 02:36 to 02:44 UTC).
+| Plant (each taken out; `economicsView.js`, `EconomicsLedger.jsx` sha256 equal after) | Red |
+|---|---|
+| two members of a group out of order | the arms (flows by group) |
+| two groups out of order | the arms (flows by group, figures) |
+| a member under another group's label | the arms, the arithmetic |
+| a group's label twice | the arms, the words, the arithmetic |
+| a label that counts a card not drawn | the arms, the words, the arithmetic |
+| a card that prints its kind under its label | the arms (prints its kind), the words |
+| a service's card that prints "Service" | the arms (prints its kind), the words |
+| a roll out of order (Exports in the record's order) | the arms (by group, then A to Z) |
+| a custom chain's state that moves its card (the active first) | (e) |
+SIDE GATES, by name: `organicSectionList`, `organicLedgerTowns`, `organicOneForm`, `chainPrintSites` (green after the custom
+chains' order moved into the ledger: the view may not read a chain's label), `houseDescReader`, `economyReadModelCoverage`,
+`dossierMountRegistry`, `proseMoveGrammar`, `presumedThings` (44 of 44): green. `factLayers.walker` (1 red, a row of
+`src/components/ConfigurationPanel.jsx`) and `proseNumerics` (3 red) are red at the base 6d429f42c with the same faults:
+not this lane's. `organicSamples` reds until the minting.
+FOR THE OWNER, old beside new (no word new; the words moved are E-72's pending lines): the flows stood in the record's order,
+each card with its kind in the margin ("Trade & entrepôt", "Food security"...); now under eleven labels A to Z, each with
+its count ("Arcane & magical 2" ... "Service economy 7", "Trade & entrepôt 8" on the sample city), the cards A to Z and
+flush left; a service's card reads "Banking & Finance  Operational Export" where it read "Banking & Finance  Service Export
+Operational" with "Service" and "Export" in the margin. The exports, local goods and needs read A to Z.
+
 ## FOR THE FAMILIES
 THE HELPER IS TWO COMMITS, picked together, in order:
 | Unit | Commits | Pick |
