@@ -1943,8 +1943,8 @@ TEST TEXT EDITED, before and after word for word:
 ## R2's FORM NARROWED (written 2026-12-12 13:05 UTC; the commit after efe2a4473)
 The gates at efe2a4473 (25 files: the lane's arm files, `gallerySeedLeak`, `logMask`, `printedFiguresOnPlayersPage`): 398 of
 399, the one red FORMER (iii) of `servedFormerNames` (a record that carries no earlier name: the helper answers as its body
-before the field). R2's carry was taken on every town; it is now taken only where the town carries an earlier name, which is
-where R2's guarantee did not stand. The R2 and R3 arms, FORMER's seven and the held copies' four: 16 of 16 green. PLANTS again:
+before the field). R2's carry was taken on every town; it is now taken only where the town carries an earlier name.
+The R2 and R3 arms, FORMER's seven and the held copies' four: 16 of 16 green. PLANTS again:
 the server's carry without the clause, R2 red; the client's carry back, FORMER's twin red. Restored: 217 sha256
 e9e605897ca956ee02e40e2331187f1d4057923f9cb13c9bbdf330b292511504, the twin
 49ffc521bf0988fdb47b13d4835704c176a2cf63d6addb7fdf7c894879451ac0, each equal before and after.
@@ -2008,4 +2008,18 @@ the chair's rulings of 12:36 and 13:18 UTC):
 4. THE COST ARM again at that commit, its figures beside its pins.
 5. THE OWNER'S TABLE's last rows: R13's and R4's bodies and helpers beside this seat's rows above, then the table closed.
 A SUCCESSOR NEED NOT READ AGAIN: the reproductions (every find reproduced, above); the base reds (named in SERVER-VEIL 18's
-close; the corpus ratchet named, not run, by the chair's ruling); the R1, R2, R3 and R12 (a) cures and plants (above).
+close; the corpus ratchet named, not run, by the chair's ruling); the R1, R2, R3 and R12 (a) cures and plants (above); STATE
+before "# SERVER-VEIL 13" (by search only).
+THE ARM FILE: `tests/security/servedVeilWhole.pglite.test.jsx`. Its `serve(rec, overrides, { narrated })` writes the row
+(importable, the overrides given, a narrated copy where given) and reads, as anon, the gallery read, the party link and the
+shared map's member, both pages through the production door, and the import as a premium signed-in reader. R13's and R4's
+arms join it, red first.
+HOW THIS SEAT RAN THE SERVED HARNESS: `npm ci`; each arm file by name through `sh scripts/gate-tail.sh npx vitest run <file>`
+(a file boots the local PGlite chain through 217 in seconds); the gates as one run of the lane's arm files by name with
+`gallerySeedLeak`, `logMask` and `printedFiguresOnPlayersPage` (about seven minutes, in the background, read through its log);
+a scratch measure as a test file listed in `.git/info/exclude`, moved out of `tests/` before any push; the catalogue by
+`node --import <measure>/env-register.mjs <measure>/catalog.mjs <out> hosted|nodefaults` in a worktree of each tree.
+THIS SEAT'S PLANTS, BY NAME (each run on its arm, red, the file restored, its sha256 read equal): R1 SERVER KEY CLAUSE (217's
+key clause keeping a person's key of the record); R1 CLIENT KEY CLAUSE (the twin's the same); R2 SERVER CARRY (217 (12)
+without the clause that carries every name); R2 CLIENT CARRY (the twin's carry back to the earlier names alone); R3 IMPORT
+BASE (217 (14) reading the narrated copy raw); R12 (a) ROW OUT (the guard's row taken out).
