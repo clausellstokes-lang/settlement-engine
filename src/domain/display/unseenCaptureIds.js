@@ -110,8 +110,9 @@ export function veilCardId(kind, card) {
  * a power, every address of a card or of a card's field (`card:<kind>:<id>`, `field:<kind>:<id>:<field>`) names a card
  * the page draws from the served record (or from a served frozen copy): an id the page draws stands; an id that is the
  * true id of a card the page draws under another id takes that id, and nothing else of the address moves; an id that is
- * the true id of a card the served record does not hold leaves the served copy with its whole entry; any other address
- * stands. No other string and no key moves.
+ * the true id of a card the served record does not hold leaves the served copy with its whole entry; so does an id of a
+ * kind the veil addresses that names no card of the record (a hide written before its card was renamed or removed;
+ * SERVER-VEIL 17); any other address stands. No other string and no key moves.
  * @param {unknown} overrides the overrides served @param {unknown} record the record stored @param {unknown} served the
  * record served @returns {unknown}
  */
@@ -162,18 +163,27 @@ export function unseenVeilAddresses(overrides, record, served) {
     const was = moved.get(kt);
     moved.set(kt, [was ?? '', to].filter(Boolean).sort()[0] ?? '');
   }
-  if (!moved.size) return overrides;
+  // (STALE; SERVER-VEIL 17) an address of a kind the veil addresses whose id is neither drawn by the page nor the true id
+  // of any card of the record names no card the served copy serves, and leaves it with its whole entry; while the page
+  // draws an event it keys by a hash of its whole value, an address of that hash form stands
+  const trues = new Set(cards.map((c) => `${c.k}:${c.t}`));
+  const anonymous = [served, veil.snapshot].some((from) => veilCardsOf(from, 'event').some((card) => veilCardId('event', card) === null));
   const CARD = /^card:([^:]+):([\s\S]+)$/;
   const FIELD = /^field:([^:]+):([\s\S]+):([^:]+)$/;
+  let changed = false;
   /** @type {unknown[]} */
   const deltas = [];
   for (const d of veil.deltas) {
     const a = isRec(d) && typeof d.address === 'string' ? (CARD.exec(d.address) || FIELD.exec(d.address)) : null;
     const to = a ? moved.get(`${a[1]}:${a[2]}`) : undefined;
-    if (!a || to === undefined) deltas.push(d);
-    else if (to !== '') deltas.push({ ...d, address: a[3] !== undefined ? `field:${a[1]}:${to}:${a[3]}` : `card:${a[1]}:${to}` });
+    const gone = !!a && kinds.includes(a[1]) && !shown.has(`${a[1]}:${a[2]}`) && !trues.has(`${a[1]}:${a[2]}`)
+      && !(anonymous && a[1] === 'event' && a[2].startsWith('event.legacy-'));
+    if (gone) changed = true;
+    else if (!a || to === undefined) deltas.push(d);
+    else if (to !== '') { changed = true; deltas.push({ ...d, address: a[3] !== undefined ? `field:${a[1]}:${to}:${a[3]}` : `card:${a[1]}:${to}` }); }
+    else changed = true;
   }
-  return { ...overrides, $veil: { ...veil, deltas } };
+  return changed ? { ...overrides, $veil: { ...veil, deltas } } : overrides;
 }
 
 /**

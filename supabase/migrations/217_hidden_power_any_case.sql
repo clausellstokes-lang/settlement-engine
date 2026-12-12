@@ -115,7 +115,8 @@
 --   (10) public._gallery_stable_part(text) (worldPulse/stablePart.js :: stablePart's twin); public._gallery_unseen_capture_id(
 --       text, text[]) (one id parsed whole); public._gallery_unseen_capture_ids(jsonb, text[]) (a value's ids, called last in
 --       (6)'s root and at the end of (5)); public._gallery_unseen_veil_addresses(jsonb, jsonb, jsonb) (a maker's hides: every address
---       of a card or of a card's field names a card the served page draws, or leaves the served copy whole; SERVER-VEIL 15),
+--       of a card or of a card's field names a card the served page draws, or leaves the served copy whole; SERVER-VEIL 15;
+--       and so whenever the hide was written, before or after its card was renamed or removed: SERVER-VEIL 17),
 --       with the page's ids of the cards the veil addresses: public._gallery_veil_cards(jsonb) (each kind's homes),
 --       public._gallery_veil_card_id(text, jsonb) (each kind's id), public._gallery_js_text(jsonb, text) and
 --       public._gallery_js_or(jsonb, text[]) (a value's text and truth as the page reads them). NEW, closed to every client
@@ -170,6 +171,9 @@
 --   maker's row, the hard names, each served card's id as the page's, and the twin).
 --   tests/security/servedHeldCopies.pglite.test.jsx ((12), SERVER-VEIL 16: a frozen copy and a narrated copy taken before the
 --   hide, both roads and the production door, beside their controls; the maker's row; a town that hides nothing; the twin).
+--   tests/security/servedStaleAddresses.pglite.test.jsx ((10), SERVER-VEIL 17: a maker's hides written before the town
+--   changed, both roads and the production door, beside their controls; the page the same; a town that hides nothing and
+--   the maker's row; the twin).
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ── (1), (2): the fold and the one text mask ──────────────────────────────────
@@ -786,6 +790,9 @@ declare
   same text[];
   cards jsonb;
   moved jsonb;
+  trues text[];
+  anonymous boolean;
+  out_deltas jsonb;
 begin
   if jsonb_typeof(overrides #> '{$veil,deltas}') is distinct from 'array' or jsonb_typeof(record) is distinct from 'object' then
     return overrides;
@@ -838,7 +845,8 @@ begin
     from jsonb_array_elements(cards) as x where (x ->> 's') = (x ->> 't');
   -- THE ONE RULE, for every address of a card or of a card's field: an id the page draws stands; an id that is the true id
   -- of a card the page draws under another id takes that id (nothing else of the address moves); an id that is the true id
-  -- of a card the served record does not hold leaves the served copy with its whole entry; any other address stands.
+  -- of a card the served record does not hold leaves the served copy with its whole entry; so does an id of a kind the veil
+  -- addresses that names no card of the record (SERVER-VEIL 17, below); any other address stands.
   -- `moved`: each such true id (kind:id) to the id the page draws, or '' where the served record does not hold the card
   -- (a served id that a card of the record bears unchanged names that card, never a card renamed to it)
   select coalesce(jsonb_object_agg(x.kt, coalesce(x.s, '')), '{}'::jsonb) into moved
@@ -847,19 +855,34 @@ begin
             from jsonb_to_recordset(cards) as c(k text, t text, s text)
            where not ((c.k || ':' || c.t) = any(shown))
            group by c.k, c.t) as x;
-  if moved = '{}'::jsonb then
+  -- (STALE; SERVER-VEIL 17) the true ids of every card of the record: an address of a kind the veil addresses whose id is
+  -- neither drawn by the page nor one of these names no card the served copy serves (a hide written before its card was
+  -- renamed or removed) and leaves the served copy with its whole entry. An event the page keys by a hash of its whole
+  -- value has no id the chain computes: while the page draws such an event, an address of that hash form stands.
+  select coalesce(array_agg(distinct (x ->> 'k') || ':' || (x ->> 't')), '{}') into trues
+    from jsonb_array_elements(cards) as x;
+  anonymous := exists (select 1
+                         from (select * from public._gallery_veil_cards(served)
+                               union all select * from public._gallery_veil_cards(overrides #> '{$veil,snapshot}')) as c
+                        where c.kind = 'event' and public._gallery_veil_card_id(c.kind, c.card) is null);
+  select coalesce(jsonb_agg(case when v.s is null then d
+                                 when a.m[3] is null then jsonb_set(d, '{address}', to_jsonb('card:' || a.m[1] || ':' || v.s))
+                                 else jsonb_set(d, '{address}', to_jsonb('field:' || a.m[1] || ':' || v.s || ':' || a.m[3])) end order by ord)
+                    filter (where v.s is distinct from '' and not g.gone), '[]'::jsonb) into out_deltas
+    from jsonb_array_elements(overrides #> '{$veil,deltas}') with ordinality as t(d, ord)
+   cross join lateral (select case when jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'address') = 'string'
+                                   then coalesce(regexp_match(d ->> 'address', '^card:([^:]+):(.+)$'),
+                                                 regexp_match(d ->> 'address', '^field:([^:]+):(.+):([^:]+)$')) end as m) as a
+   cross join lateral (select moved ->> (a.m[1] || ':' || a.m[2]) as s) as v
+   cross join lateral (select a.m is not null
+                              and a.m[1] in ('npc', 'institution', 'faction', 'event', 'tension', 'conflict', 'relationship')
+                              and not ((a.m[1] || ':' || a.m[2]) = any(shown))
+                              and not ((a.m[1] || ':' || a.m[2]) = any(trues))
+                              and not (anonymous and a.m[1] = 'event' and left(a.m[2], 13) = 'event.legacy-') as gone) as g;
+  if out_deltas = overrides #> '{$veil,deltas}' then
     return overrides;
   end if;
-  return jsonb_set(overrides, '{$veil,deltas}', (
-    select coalesce(jsonb_agg(case when v.s is null then d
-                                   when a.m[3] is null then jsonb_set(d, '{address}', to_jsonb('card:' || a.m[1] || ':' || v.s))
-                                   else jsonb_set(d, '{address}', to_jsonb('field:' || a.m[1] || ':' || v.s || ':' || a.m[3])) end order by ord)
-                      filter (where v.s is distinct from ''), '[]'::jsonb)
-      from jsonb_array_elements(overrides #> '{$veil,deltas}') with ordinality as t(d, ord)
-     cross join lateral (select case when jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'address') = 'string'
-                                     then coalesce(regexp_match(d ->> 'address', '^card:([^:]+):(.+)$'),
-                                                   regexp_match(d ->> 'address', '^field:([^:]+):(.+):([^:]+)$')) end as m) as a
-     cross join lateral (select moved ->> (a.m[1] || ':' || a.m[2]) as s) as v));
+  return jsonb_set(overrides, '{$veil,deltas}', out_deltas);
 end;
 $$;
 
