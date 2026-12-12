@@ -1,4 +1,4 @@
-# LOOK LEDGER 8 (the eighteenth chair; `git rev-parse HEAD` at seating: f42c3cc7f5e12f12b264d83e82dd7e296a7b67b8; seated 2026-12-12, the first clock read 16:47 UTC; this section written from 17:02 UTC)
+# LOOK LEDGER 8 (the eighteenth chair; `git rev-parse HEAD` at seating: f42c3cc7f5e12f12b264d83e82dd7e296a7b67b8; seated 2026-12-12, the first clock read 16:47 UTC; this section written from 17:02 UTC; CLOSED `LOOK LEDGER 8 BUILT 0ff98235fa`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-8.txt` on the record (its first paragraph ends "written
 11:50 UTC on 2026-12-12)", checked; the record at fee4467e6e); COMMON-EIGHTEENTH read whole; LOOK LEDGER 7 below read whole; E-34
 whole, E-49 point 1 (c), E-80 point 8, E-101 point 10, E-105 point 6 (b) and (c), E-106 points 4 and 5, and the entries after
@@ -33,6 +33,94 @@ sha256 equal): C-P1 `lookOrder.js` asks `localeCompare` (`lookOrder` (6) red); C
 (`supplyLineWord` (3) red); C-P3 `.lk-pill__press` takes a `min-height` (`organicInfoPill` (11) red); C-P4 `.lk-verb__note`
 takes a `border` (`organicVerb` (6) red). IN THE SAME COMMIT: `Devices.jsx :: SectionFold`'s comment now says the kit's sheet
 draws the marker (since K5), where it said the ledger's sheet did. A comment alone: no page moves.
+
+## UNIT K7, THE MEASURE (sent to the chair; nothing of K7 built)
+Taken in Chromium at 1440 and 390 over the minted pages of four lanes, read by name (`f42c3cc7f5` here, the houses' lane at
+`ff035b0a22`, the people's at `0bbf67c88e`, the frame's at `49691ff02d`), each page's sheets as minted, a candidate rule added as a
+style tag; scratch tools, not on the lane (a verb probe, a hit grid, a covered-points count by line fragments, full-page pictures
+compared pixel by pixel).
+| Place (a): a verb in a line of words | Pages | Line with verb / without, 1440 | 390 |
+|---|---|---|---|
+| Power, a row's lead (a `p`) | houses' 4 | 44 / 26.09 | 44 or 67.28 / 23.28 or 46.56 |
+| People, a row's lead (a `p`), 63 pins on the city | people's 2 | 44 / 26.09 | 44 to 90.56 / 23.28 to 69.84 |
+| Overview, the crisis line (a `p`, flex) | 6, on all four lanes | 57.88 / 53.03 | 91.23 / 65.84 |
+| People's head, "Reroll" (a `div`, flex) | people's 2 | 44.89 / 43.58 | 44.19 / 37.50 |
+(b) 718 verbs not in a paragraph (the bars, their menus, the frame's foot, the rail's lines and choices, the main verbs, People's
+head): under every candidate none changes its size or its x; only the overview foot's verbs move up by the crisis line's shrink.
+(c) PROPOSED: `p .lk-verb { min-height: 0; position: relative }` and a `::after` 2.75rem tall, centred, invisible. In a paragraph
+the verb's box is its words' height (18.13 px at 1440, 17.42 at 390). PIXELS, 412 pictures: exactly the 60 pictures of the pages
+holding a verb in a paragraph move (Power city 3170 to 3116 px; People city at 390 6617 to 5311); every other page identical
+(one frame picture, `look-frame-rail-under-thorp` at 390, differs on a plain repeat in 1 of 3 runs).
+(d) No two targets overlap: the densest list, People's 63 pins, stands at a pitch of at least 47.1 px (1440) and 44.3 (390).
+FOUND: a 44 px target over a 26 px line reaches about 9 px into the line below and covers parts of nearby controls.
+| Covered sample points (by line fragment) | Today | (c), width max(100%, 2.75rem) | NARROW, width 100% |
+|---|---|---|---|
+| Folds as minted: Power / People | 14 / 314 | 150 / 1,196 | 150 / 477 |
+| Every fold open: Power / People | 0 / 0 | 128 / 203 | 128 / 86 |
+| 9x9 grid over each verb's 44 px square, landing on it, 1440 / 390 | 62% / 59% | 100% / 100% | 62% / 60% |
+The narrow target is today's press target across (the verb's width, 44 px tall); narrowest verb "Pin", 19.28 px at 1440, 18.50
+at 390. Where narrow still covers more than today: Power's members' names under a lead line (0 to 12 or 30 points a page),
+the house name beside the verb (2 to 4, 1 to 8), People city at 390 the "Go to" links (223 to 342) and the secret marks (86 to
+126). Lifting the covered controls (`.lk-entry :is(a, button, [tabindex]):not(.lk-verb) { position: relative; z-index: 1 }`)
+cures Power but moves 60 more pictures (Institutions, People, the frame's rail pages) and does not reach People's open fold
+bodies: NOT PROPOSED, NOT BUILT.
+THE CHAIR'S LINE OF 17:10 UTC (read 17:11 UTC): the form of (c) accepted in principle; PEOPLE'S HEAD IS LEFT (a head, not a
+row's lead line: 1.3 px at 1440, 6.7 at 390); one more measure, the narrow variant, taken above and sent. The chair rules after
+the count: (c), the narrow variant, or (c) with the covered controls lifted.
+
+## "ALSO EARNED", THE MEASURE (sent to the chair; nothing built)
+By a scratch test (the guard's own births and faces; `revenuesOffTheLists` as printed today against `orderByName(..., (r) =>
+r.text)`): on the guard's table (124 pages) 4 print the line, "Transit trade" alone (f2-ledger-thorp-6, f2-ledger-village-1,
+both faces); over the census's 720 births and the fixture towns (1,444 pages) 24 print it, "Transit trade" or "Tolls, Transit
+trade", already A to Z. A TO Z MOVES NO PRINTED LINE ON ANY TOWN MEASURED (the table's order, Tolls, Transit trade, Market taxes,
+Medical care, is not A to Z; no town lists a pair it turns). Four surfaces print the list through the one function: the live
+tab, the twin, the print (`EconomicsTrade.jsx`), the Foundry journal. PROPOSED: the twin alone (`EconomicsLedger.jsx:322`). Files
+holding the line: the four sources; the guard's named order line (`economicsLedgerProves.test.jsx:181`, "... and "Also earned"
+as today"); the register; `tests/domain/display/revenuesOffTheLists.test.js` (unmoved); no minted page. THE STRIP ROW by
+`stripSites` on the draft: old `EconomicsLedger.jsx :: revenuesOffTheLists(s)` ("after-base: look-twin"), new
+`EconomicsLedger.jsx :: orderByName(revenuesOffTheLists(s), (r) => r.text)`, the same reason; no other row moves. The arm needs
+a hand-built record (E-34 condition 5); if the function's declared-facts gate refuses one, a STOP.
+
+## FOR THE OWNER
+Nothing a person sees has changed in this sitting (unit C is tests and a comment). K7, when built, makes a row whose lead line
+carries a verb ("Holds power", "Pin", "Open the Crisis tab") as tall as a row without one: Power's city page 54 px shorter,
+People's city page at phone width 1,306 px shorter.
+
+## FOR THE FAMILIES
+Unit C `0ff98235fae58b5a807a1e0d669be87f35c455b1` (tests and a comment; the four test files are this lane's). K7 not yet built:
+the houses' and the people's lanes still wait on its sha.
+
+## GUARANTEES
+No stored state, record, town, golden or picture taken again; no page minted; nothing under `supabase/` edited; the signing tool
+EQUAL, 268 and 268, at seating (unit C moves no row it reads); every arm has its plant.
+
+## CLOSE (written 17:18 UTC 2026-12-12): `LOOK LEDGER 8 BUILT 0ff98235fa` (step 1, unit C; K7 and "Also earned" MEASURED and sent, NOT BUILT, each waiting on the chair's line; the minting and L's pictures NOT STARTED)
+Closed at my line (250,000 by my own estimate, at about 220,000): K7's build (the rule, its arm, a plant a clause, the browser
+measure, the kit's tests, the pixel proof) cannot be pushed whole inside what is left.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci` (`git fetch --deepen` if the clone is shallow). By name: `sectionFoldKit` (6), `verbHintPlace` (23),
+   `ledgerLinkForm` (3), `supplyLineWordSurfaces` (10), `organicSamples` with `lookOrder` (23 with 17 in lookOrder), the walker
+   with the four files of unit C (63 of 63), the two ledger guards (32, about 7.5 min); `signing-red-set.mjs` EQUAL on 268.
+   Reds at the base by name: STEP 1 above (`voiceMechanics` 2, `factLayers.walker` 1, LOOK LEDGER 7's second list, the golden
+   master); the negative-assertion walker is no longer red on this lane's files.
+2. Fetch the record; the chair's rulings after 17:10 UTC on K7 (which of (c), narrow, or (c) lifted) and on "Also earned" (the
+   twin alone; the strip row's signing) bind first.
+3. K7 as ruled: the rule in `src/styles/organicDevices.css` after the `.lk-verb` block and nowhere else; an arm laying the kit's
+   sheet as `tests/ui/sectionFoldKit.test.js` does (red at the base: no rule for a verb in a paragraph); a plant a clause (the
+   least height kept; no target; the target's height; the selector reaching a verb not in a paragraph); a real browser's measure
+   beside it (this section's numbers are the expectation: the lead 26.09 at 1440, 23.28 at 390; 718 verbs unmoved); the kit's
+   tests by name; the 37 pages of this lane minted again (`UPDATE_ORGANIC_SAMPLES=1 npx vitest run
+   tests/design/organicSamples.test.js`) with the pixel proof: only the six overview pages move here (the crisis line), every
+   other identical. ITS SHA TO THE CHAIR AT ONCE (the houses' lane and the people's wait on it).
+4. "Also earned" as ruled (the hand-built arm first; then the strip row in the register by the chair's signing).
+5. One minting for what K7 and "Also earned" move, pushed alone (the six overview pages; "Also earned" moves none).
+6. L's pictures, pushed alone: the link's three states (rest, pointer, focus) old beside new at 1440 and 390, in the app, the
+   town `f2-ledger-metropolis-0`, Economics, the Shadow economy's desk ("Underground network"); the pictures seat's tools on
+   `lane/dossier-look-ledger-pictures-2026-12-11`, read by name.
+7. Scratch used and not on the lane, each described above well enough to write again: the verb probe, the hit grid, the
+   covered-points count (sample points over each control's line fragments, with folds as minted and all opened), the full-page
+   pixel comparer (sharp, raw buffers), the "Also earned" scratch test (run by `npx vitest run --dir <scratch> <file>`).
+
 
 # LOOK LEDGER 7 (the eighteenth chair; `git rev-parse HEAD` at seating: 7feb45a223a4cdc954bd130f277aa16c5972f4fd; seated 06:36 UTC 2026-12-12; this section written from 07:55 UTC; CLOSED `LOOK LEDGER 7 BUILT 8487e71bf1`, see THE SECOND CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-7.txt` on the record (its first paragraph ends "written
