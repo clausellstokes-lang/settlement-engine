@@ -9028,3 +9028,48 @@ The pick-up file beside this one is kept current; this file is the record of rul
     pointer once this entry lands, in the place its predecessor freed.
   - 6. THE COUNT: SERVER-VEIL 20 and LOOK LEDGER 8 active; SUPPLY 6 and ENGINE STEP 2 to be seated in the two freed
     places, making four. The queue as E-121 point 7 gives it.
+- **E-124 THE OWNER'S COLON RULED AND BRIEFED FIRST; LOOK LEDGER 8 CLOSED; SUPPLY 6 AND ENGINE STEP 2 SEATED (written
+  17:33 UTC on 2026-12-12).**
+  - 1. PUSH 120 LANDED at 17:24:58 UTC: the record's remote equal to its head at
+    `821b4f421f26588fccbf159f864d9e131ddd0806` (E-123 with two start files). The hook exited 0.
+  - 2. SEATED BY POINTER, each in the place its predecessor freed: SUPPLY 6 at 17:25 UTC,
+    `session_01FE9mEv54RGCiVWGv1EkNJt`, the expected tip `e9cab506d6`; ENGINE STEP 2 at 17:25 UTC,
+    `session_01FE9mExCDaYEpSQjZhhe1oC`, the expected tip `729fde6502`. Each seating message carries the start file by
+    path and the record's sha.
+  - 3. LOOK LEDGER 8 CLOSED `LOOK LEDGER 8 BUILT 0ff98235fa` (queued 17:22:03 UTC): step 1 and unit C; K7 and "Also
+    earned" measured and not built. It closed at its line before the chair's rulings of 17:19 UTC reached it; on
+    reading them it wrote them word for word into its STATE's CLOSE above the RESUME PLAN, binding the successor, at
+    `988aa5c6c3` (queued 17:26:06 UTC), STATE alone. Read idle with nothing unpushed; its count by the harness 311,400
+    where it estimated 232,000. ITS PLACE GOES TO ITS SUCCESSOR AT ONCE: the houses' and the people's lanes wait on
+    K7's sha, and the owner's colon (point 4) is built on this lane.
+  - 4. THE OWNER'S WORD, read by the chair at 17:28 UTC, word for word: "after want, temperment, outstanding, etc,
+    please add a ":"". He names the labels of a person's card in the look (Wants, Temperament, a tie's kind such as
+    Outstanding Debt) and every label like them. RULED, with no question to him (E-49 point 1):
+    - (a) THE SIXTEENTH CHAIR'S UNIT 5, no colon after a capitals label on any look page (2026-12-06), IS REVERSED BY
+      HIS WORD. One form still holds, flipped.
+    - (b) A capitals label that its value follows on the same line ends in one colon, in the label's own type, then
+      one space, then the value. This takes in a card's rows, a tie's kind, a field list's labels, a ledger entry's
+      labels, the twins' lists, and "Connection", whose word is his own of 2026-11-09.
+    - (c) A capitals label alone on its line takes none: a group's label with its count, a head, a margin key, the
+      clerk's word, a fold's own label.
+    - (d) A capitals word that reads as the first word of what follows takes none; the ledger's "Via" is the case. A
+      label none of (b) to (d) settles is a STOP for that label alone.
+    - (e) THE COLON IS PART OF THE PRINTED TEXT, written once in the kit (its entry line, its field list, and one
+      helper every other site calls), so that a card copied into a game master's notes, a print and a reader of the
+      screen all carry it. It is not drawn by a sheet.
+    - (f) THE LOOK'S OWN LANE BUILDS IT FIRST, before K7: the arm is unit 5's walk flipped; its minting and its
+      pictures are pushed alone. The people's roll prints its own labels on its own lane and takes the kit's helper,
+      with K7, at that lane's next seat; the houses' next seat likewise. The pictures, old beside new, go to the owner
+      when built.
+    - (g) WHY THE CHAIR AGREES: the look's labels are short and their values often open with a capital, so
+      "Temperament Patient" reads as one phrase; the colon parts them in plain text, as the live card already does.
+  - 5. ONE START FILE, pushed with this entry: `prompts/START-LOOK-LEDGER-9.txt`: the colon first, built, minted and
+    pictured; then K7 and "Also earned" as ruled at 17:19 UTC; one minting; the link's three states. It binds
+    `prompts/START-LOOK-LEDGER-8.txt`'s paragraphs NOT YOURS, STATE and YOUR CONTEXT LINE word for word. LOOK LEDGER 9
+    is seated by pointer once this entry lands, in LOOK LEDGER 8's place.
+  - 6. THE COUNT: SUPPLY 6, ENGINE STEP 2 and SERVER-VEIL 20 active, LOOK LEDGER 9 to be seated: four. THE QUEUE: the
+    people's lane's next seat (LOOK PEOPLE 4: K7 and the colon picked from the look's lane, the roll's own labels
+    given the kit's helper, its pages minted and signed) takes the next place that frees once both are built on the
+    look's lane; then SERVER-VEIL CHECK 3 after the veil's last builder; a reader of the Create lane; the houses' next
+    seat (its start file once K7 and the colon are built); T-68's table; a security reader; then the measure of the
+    powers' names and the writing pass (E-119 point 3 (c)).
