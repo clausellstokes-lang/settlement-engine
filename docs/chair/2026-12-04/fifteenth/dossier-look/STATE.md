@@ -1,4 +1,4 @@
-# LOOK LEDGER 10 (the eighteenth chair; `git rev-parse HEAD` at seating: 3ebf6b02b6ecb9606167efce5b889e7a4e369092; seated 2026-12-12, the first clock read 19:09 UTC; this section written from 19:22 UTC)
+# LOOK LEDGER 10 (the eighteenth chair; `git rev-parse HEAD` at seating: 3ebf6b02b6ecb9606167efce5b889e7a4e369092; seated 2026-12-12, the first clock read 19:09 UTC; this section written from 19:22 UTC; CLOSED `LOOK LEDGER 10 BUILT 46e6a99cad`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-10.txt` on the record (its first paragraph ends "written
 19:02 UTC on 2026-12-12)", checked; the record at fa7faadfb4); COMMON-EIGHTEENTH read whole; LOOK LEDGER 9 below read whole;
 START-LOOK-LEDGER-9 whole and START-LOOK-LEDGER-8's NOT YOURS, STATE and YOUR CONTEXT LINE; E-34 whole, E-49 point 1 (c), E-87
@@ -99,6 +99,52 @@ two tests (`dossierWordsHold`, `dossierDeviceCeilings`) are red at the base; W3 
 the supply state ("Supply disrupted" is two words where "Impaired" was one): 47 listed rows take a new figure and 9 rows are newly
 red. Every row, old beside new: `docs/chair/2026-12-04/fifteenth/dossier-look/w3-signing-rows.txt`. Nothing re-pinned.
 W3'S MINTING: none is owed. `organicSamples` is green at the W3 commit: no look page printed the family, so no page moves.
+
+## FOR THE OWNER
+The colon now stands after every capitals label that its value follows, "Via" included, on every sample page (1,909 labels against
+the base). The supply state reads "Supply disrupted" wherever it read "Impaired": a chain's chip, a service's pill, a house's tag,
+the supply chains panel, the print, the Compendium; a count reads "3 active · 1 disrupted"; "Feeder disrupted"; the Outlook reads
+"The siege has disrupted supply to 7 institutions: ...". Where the word never meant supply it reads "hampered" (the airships under
+a blockade; a house's own status in the resilience risk and the print's house card). The event composer still says "Impair
+institution": that waits on the chair's word.
+
+## FOR THE FAMILIES
+The colon `63eff76e59`, "Via" `6f45ad2b14` (`git cherry-pick 63eff76e59 6f45ad2b14`, in that order; a family mints its own pages).
+W3 `46e6a99cadc02f34185bb05f7fe72c234b93f325`, picked by `git cherry-pick 46e6a99cad` after the two (its STATE hunk will conflict on
+a family's branch: take the family's own STATE). Sites of the other look lanes that print the word outside the kit, read by name
+and never changed: on `lane/dossier-look-houses-2026-12-11` at ff035b0a22, `src/components/organic/proving/ServicesBill.jsx` ("N
+impaired"); on `lane/dossier-look-people-2026-12-12` at 0bbf67c88e, not read by this seat (OWED: the people's lane's printed sites
+of the family, by name, RESUME PLAN step 3).
+
+## GUARANTEES
+No stored state, record, town, golden or picture taken again; nothing under `supabase/` edited; no census figure re-pinned (W3's
+rows are listed for signing); every arm has its plant.
+
+## CLOSE (written 20:07 UTC 2026-12-12): `LOOK LEDGER 10 BUILT 46e6a99cad` (step 1; "Via" minted `d3ff7026f6`; the colon's pictures `cb0bc50a88`; W3's count sent; W3 `46e6a99cad`; W3's minting none owed; W3's pictures, K7, "Also earned", their minting and L's pictures NOT STARTED)
+Closed at my line (250,000 by my own estimate, at about 235,000 counted high). W3 IS BUILT AND PUSHED WHOLE; its pictures are the
+first item owed, and they cannot be taken and pushed whole in what was left. ONE STOP STANDS WITH THE CHAIR: the event composer's 8
+lines (W3's count, row 7). No message of the chair's reached this seat before its close; the record at 4c6c460275 (20:00 UTC) held
+no ruling naming this seat after its seating.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci` (`git fetch --deepen` if shallow). By name: the kit and look set (`organicOneForm`, `organicDevices`, `sectionFoldKit`,
+   `negativeAssertionAnchor.walker`, `organicSamples`, `lookOrder`, `ledgerLinkForm`, `verbHintPlace`) 93; the arm
+   `supplyDisruptedWord` 7; the two ledger guards 32 (about 7 min); `signing-red-set.mjs` NOT EQUAL by design, RED 277 / LIST 268,
+   the rows in `w3-signing-rows.txt` until the chair signs them. Reds at the base: as LOOK LEDGER 9's and 8's STEP 1, plus nothing.
+2. Fetch the record: the chair's word on the event composer's 8 lines binds first (built as W3 was: the arm's surfaces widened to
+   the composer, red first, a plant), and its signing of W3's census rows.
+3. W3'S PICTURES, pushed alone, the sha to the chair at once: old (`cb0bc50a88`) beside new (`46e6a99cad`), at 1440 and 390,
+   deviceScaleFactor 2, Chromium, IN THE APP (no sample page prints the word): a chain card's chip (Economics, `rw3-metropolis-
+   under_siege-1`, Hunting & Trapping), a service row's pill (Services, the same town), a house's tag (Institutions), the flows'
+   count (Economics' head), the Compendium's ladder entry. The pictures seat's tools (`lane/dossier-look-ledger-pictures-2026-12-11`
+   at 3bfdd3ad71: `ledgerApp.mjs` opens a tab in the app for a town; `compose.py` with its side labels changed). Also read by name
+   the people's lane for printed sites of the family (FOR THE FAMILIES).
+4. Then K7, "Also earned", their one minting and L's pictures, as START-LOOK-LEDGER-9.txt words them (LOOK LEDGER 8's RESUME PLAN
+   steps 3 to 6 as the chair ruled at 17:19 UTC). K7'S SHA TO THE CHAIR AT ONCE.
+5. Scratch used and not on the lane, each described well enough to write again: `textproof.mjs` (per page, every rule (1) label
+   reading "Via:" loses its last colon, then the page equals the old as parsed by jsdom, serialized); `wrapproof.cjs` (Chromium at
+   1440 and 390, the pages served with `/fonts` and `/textures` from `public/`: each label's line height and the page height, old
+   beside new); `elemshots.cjs` (per row and side: open every enclosing and inner fold, set sticky and fixed elements static,
+   screenshot the element at deviceScaleFactor 2; writes `compose.py`'s spec).
 
 # LOOK LEDGER 9 (the eighteenth chair; `git rev-parse HEAD` at seating: 988aa5c6c39b4e7ec7bc2266701b6e96344f0677; seated 2026-12-12, the first clock read 17:40 UTC; this section written from 18:25 UTC; CLOSED `LOOK LEDGER 9 BUILT 6f45ad2b14`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-9.txt` on the record (its first paragraph ends "written
