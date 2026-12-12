@@ -27,7 +27,7 @@ _The actions a DM can apply to a settlement, and the dials each exposes._
 | Add NPC | People | A People verb the DM can apply to the settlement, with the option Importance. | `Importance` |
 | Kill / remove NPC | People | A People verb the DM can apply to the settlement. | — |
 | Assign NPC to role | People | A People verb the DM can apply to the settlement, with the option Quality. | `Quality` |
-| Impair institution | Economy | An Economy verb the DM can apply to the settlement. | — |
+| Hamper institution | Economy | An Economy verb the DM can apply to the settlement. | — |
 | Restore institution | Economy | An Economy verb the DM can apply to the settlement. | — |
 | Weaken a power | Power | A Power verb the DM can apply to the settlement. | — |
 | Restore a power | Power | A Power verb the DM can apply to the settlement. | — |

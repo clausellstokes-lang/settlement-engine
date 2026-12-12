@@ -67,11 +67,11 @@ export const EVENT_PROSE = {
     targetPrompt: 'NPC name to assign',
   },
   IMPAIR_INSTITUTION: {
-    description: 'Mark an institution as impaired along a chosen dimension (legitimacy, influence, capacity, etc.).',
+    description: 'Mark an institution as hampered along a chosen dimension (legitimacy, influence, capacity, etc.).',
     targetPrompt: 'Institution name',
   },
   RESTORE_INSTITUTION: {
-    description: 'Recovery from a prior impairment. Removes impairments tagged with the chosen cause event.',
+    description: 'Recovery for a hampered institution. Removes the marks tagged with the chosen cause event.',
     targetPrompt: 'Institution name',
   },
   IMPAIR_FACTION: {
@@ -79,7 +79,7 @@ export const EVENT_PROSE = {
     targetPrompt: 'Name of the power',
   },
   RESTORE_FACTION: {
-    description: 'A power recovers from a prior impairment.',
+    description: 'A hampered power recovers.',
     targetPrompt: 'Name of the power',
   },
   ADD_FACTION: {

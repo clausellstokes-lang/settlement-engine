@@ -22,7 +22,7 @@ import { AFFORDANCE_MANIFEST, authorableVerbs, criminalOrgOptions, vetoProse } f
 import { eventStalenessKey } from '../../domain/events/stalenessKey.js';
 // registryFull = registry + composer prose (description/targetPrompt) — see
 // registryProse.js; registry.js alone carries only the eager pipeline fields.
-import { EVENT_REGISTRY } from '../../domain/events/registryFull.js';
+import { EVENT_REGISTRY, actionLabel } from '../../domain/events/registryFull.js';
 import { rolesForInstitution, importanceForRole } from '../../domain/roles/roleCatalog.js';
 import { factionCompendium } from '../../domain/factions/factionCatalog.js';
 import { buildInstitutionCatalog } from '../../domain/institutions/institutionCatalog.js';
@@ -426,7 +426,7 @@ export default function EventComposer({ onLink = null }) {
     // settlement only QUEUED the event (entry.queued) — nothing changed yet,
     // so the narrative isn't stale until the next World Pulse resolves it.
     if (entry && !entry.queued && narrated) {
-      setStaleNotice({ label: EVENT_REGISTRY[evType]?.label || evType });
+      setStaleNotice({ label: actionLabel(evType) });
     }
   }
 

@@ -11,7 +11,8 @@ and look set (`organicOneForm`, `organicDevices`, `sectionFoldKit`, `negativeAss
 `ledgerLinkForm`, `verbHintPlace`) and the arm `supplyDisruptedWord`: 100 of 100 (93 and 7). The signing tool at the base (its two
 tests run in a scratch worktree at the tip, the tool reading that log): "RED 277 rows; LIST 268 rows." NOT EQUAL, by design, the 56
 and 47 rows of `w3-signing-rows.txt` exactly. THE REDS AT THE BASE by name: as LOOK LEDGER 9's and LOOK LEDGER 8's STEP 1, named
-and not run here. No more reds found.
+and not run here. No more reds found. The two ledger guards (`economicsLedgerProves`, `resourcesLedgerProves`): 32 of 32
+(20:44 to 20:55 UTC).
 
 ## THE CHAIR'S RECORD OF SIGNINGS, OWED BY LOOK LEDGER 10'S CLOSE (E-136 point 2)
 - THE COLON SIGNED at 19:35 UTC (E-134 point 3): the pages of both mintings (`26eae630f3`, `d3ff7026f6`), the colon's moved pins and
@@ -30,7 +31,7 @@ worktree (the test's `now` written to a scratch file; nothing stored taken again
 the tool's lines and every old sha against the stored record. THE TOOL AFTER: "RED 277 rows; LIST 277 rows." EQUAL. The two stored
 records are not taken again (E-115 point 3 (l)).
 
-## ROW 7: THE CHAIR'S RULING ON MY STOP (received 20:43 UTC by message; NOT YET BUILT at this commit)
+## ROW 7: THE CHAIR'S RULING ON MY STOP (received 20:43 UTC by message; BUILT, see ROW 7 OF W3 below)
 My STOP (20:42 UTC): `src/domain/events/registry.js` is an input of two committed edge bundles, each with a freshness guard, so the
 label cannot move there. RULED, OPTION (a): registry.js and both bundles stay byte for byte; the registry's label is treated like
 a stored string and the display words the printed line; ONE DISPLAY FUNCTION keyed by the action's key gives "Hamper institution",
@@ -41,6 +42,38 @@ the base. ACCEPTED, beyond the count: the destroy warning "institutions are hamp
 hampered until filled."; the veto line "weaken or restore it instead".
 FOR THE OWNER'S MERGE CHECKLIST: the registry's label and the two edge bundles (`aiCharterBundle`, `aiOutputSchemaBundle`) keep
 "Impair institution". Changing them together, with the bundles rebuilt under `supabase/`, is his hands at merge, and optional.
+
+## ROW 7 OF W3, THE EVENT COMPOSER (CONFIRMED, the commit is this section's own)
+THE PRINTED LINES AND WHAT EACH NOW PRINTS (old beside new; the action's key `IMPAIR_INSTITUTION` and every stored string kept):
+| Site | File | Old | New |
+|---|---|---|---|
+| the action's printed name (the manifest entry; the composer's stale notice; the batch cart; the pipeline's "requires a target" and refusal lines; the batch's warning and refusal lines; the glossary's row) | `actionLabel.js` (NEW, the one display function, keyed by the action's key), `affordanceManifest.js`, `EventComposer.jsx` (through `registryFull.js`, which re-exports it), `BatchCart.jsx`, `eventPipeline.js`, `batch.js`, `docs/glossary.md` (by `npm run gen:glossary`: that row alone moved) | Impair institution | Hamper institution |
+| the description of the action | `registryProse.js` | Mark an institution as impaired along a chosen dimension (...) | Mark an institution as hampered along a chosen dimension (...) |
+| the description of its restore | `registryProse.js` | Recovery from a prior impairment. Removes impairments tagged with the chosen cause event. | Recovery for a hampered institution. Removes the marks tagged with the chosen cause event. |
+| the description of a power's restore | `registryProse.js` | A power recovers from a prior impairment. | A hampered power recovers. |
+| the gate line on an empty town | `affordanceManifest.js` | No institutions to impair. | No institutions to hamper. |
+| the restore's gate line | `affordanceManifest.js` | No institution is impaired. | No institution is hampered. |
+| the fold's note and reason (Damage) | `affordanceManifest.js` (through `actionLabel`) | Damage is authored as Impair institution (...) / Folded into Impair institution. | Damage is authored as Hamper institution (...) / Folded into Hamper institution. |
+| BEYOND THE COUNT, ACCEPTED (20:43 UTC): the destroy warning | `ApplyControls.jsx` | ...institutions are impaired... | ...institutions are hampered... |
+| BEYOND THE COUNT, ACCEPTED: the successor prompt | `SuccessorPrompt.jsx` | The impairment will persist until filled. | The institution stays hampered until filled. |
+| BEYOND THE COUNT, ACCEPTED: the veto line (a power) | `affordanceManifest.js` | ...is already present; impair or restore it instead of adding it again. | ...weaken or restore it instead... |
+| BEYOND THE CHAIR'S FOUR CALLERS, the same function: the pipeline's "requires a target" line and the batch's warning line | `eventPipeline.js`, `batch.js` | Impair institution requires a target / Impair institution: "X" isn't in the settlement... | Hamper institution ... |
+NOT YOURS LIFTED FOR THESE WORDS ALONE (E-130 point 3 (h)), file by file: `actionLabel.js`, `registryFull.js`, `affordanceManifest.js`,
+`registryProse.js`, `EventComposer.jsx`, `BatchCart.jsx`, `eventPipeline.js`, `batch.js`, `ApplyControls.jsx`, `SuccessorPrompt.jsx`,
+`docs/glossary.md`. `registry.js` and both edge bundles are byte for byte as at the base (the arm holds their sha256). No pin moved.
+THE ARM, NEW: `tests/ui/hamperInstitutionWord.test.jsx`, 4 tests: (1) every manifest label, fold note, dial label, gate line (an empty
+town and a town with a house), refusal line and description is free of the family, anchored on the new words, and only the one
+action's printed name differs from the registry's label; (2) the batch cart, the destroy warning and the successor prompt as they
+mount; (3) the pipeline's and the batch's own lines for the action; (4) `registry.js`, `aiCharterBundle.js` and
+`aiOutputSchemaBundle.js` equal their sha256 at the base. RED AT THE BASE (`b20bf89b05`, in a scratch worktree): 3 of 4 (the
+bytes' clause green there by construction). GREEN AT THE TIP: 4 of 4. PLANTS (each taken out, the file's sha256 equal): P1 the
+printed name map emptied (3 red); P2 a description back to "impairment" (1); P3 the destroy warning back (1); P4 the veto line
+back (1); P5 one comment line added to `registry.js` (1).
+GATES BY NAME at the tip: 27 files (the composer's, the events' walkers and tests, the destroy and successor surfaces, the glossary,
+the lucide and prose walkers, the negative-assertion walker, the three edge-bundle guards, both W3 arms): 275 of 282; the 7 red are
+the edge bundles' freshness and reproducibility guards, red identically at the base (7 of 7 there) and on the record's own lists
+of reds (`shards/PREJOIN`, `shards/PDFTIP`). eslint clean on the 11 changed files. The composer is in neither stored record's tabs,
+so the signing tool's rows do not move.
 
 # LOOK LEDGER 10 (the eighteenth chair; `git rev-parse HEAD` at seating: 3ebf6b02b6ecb9606167efce5b889e7a4e369092; seated 2026-12-12, the first clock read 19:09 UTC; this section written from 19:22 UTC; CLOSED `LOOK LEDGER 10 BUILT 46e6a99cad`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-10.txt` on the record (its first paragraph ends "written
