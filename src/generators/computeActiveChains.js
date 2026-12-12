@@ -9,6 +9,7 @@ import {RESOURCE_CHAINS} from '../data/goods/chains.js';
 import {institutionHasAnyTag} from '../lib/entities.js';
 import {TERRAIN_DATA} from '../data/geographyData.js';
 import {applyMagicSubstitution} from './chainMagicSubstitution.js';
+import { CHAIN_DEPS, NOT_CARRIED_NEEDS, UPSTREAM_IMPORT_LABELS } from '../data/supplyLineTables.js'; // LOOK LEDGER 6, W1 (E-87 point 3): two tables moved whole, and the things that cannot be carried
 import { MAGIC_TRADITION_HOUSES } from '../data/magicTraditionHouses.js'; // W2-A-LEAVES: one tradition table, read by the leaf that names magic's source
 import { chainNeedsMagic } from '../domain/magicReliance.js';
 import {RESOURCE_DATA} from '../data/goods/identity.js';
@@ -469,22 +470,7 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
   // textile_finishing ← textiles | ceramics_brick ← fuel | weapons_armor ← smelting
   const chainById = Object.fromEntries(activeChains.map(c => [c.chainId, c]));
 
-  const CHAIN_DEPS = {
-    brewing:          ['grain'],
-    food_processing:  ['grain'],
-    animal_husbandry: ['livestock','forage'],
-    smelting:         ['fuel','timber'],
-    weapons_armor:    ['iron','smelting'],
-    ceramics_brick:   ['fuel','reed_marsh'],
-    textile_finishing:['textiles'],
-    leather_goods:    ['leather','livestock','hunting'],
-    bowyer_fletcher:  ['timber'],
-    shipbuilding:     ['timber'],
-    coastal_shipbuilding: ['timber'],
-    beekeeping_wax:   ['forage'],
-    precious_metals_mining: ['fuel'],
-    caravan_trade:    ['animal_husbandry','grain'],
-  };
+  // CHAIN_DEPS: the code's own table of feeders, moved whole to `data/supplyLineTables.js` (LOOK LEDGER 6, W1; E-87 point 3).
 
   Object.entries(CHAIN_DEPS).forEach(([downstreamId, upstreamIds]) => {
     const downstream = chainById[downstreamId];
@@ -950,21 +936,7 @@ export function deriveImportsFromChains(activeChains, nearbyResources, tier, rou
 
   // 3. Upstream dependency imports — chains running without their upstream chain
   // These represent intermediate goods that must be imported to sustain the chain
-  const UPSTREAM_IMPORT_LABELS = {
-    'iron':              'Iron ore',
-    'fuel':              'Charcoal and fuel',
-    'grain':             'Grain and malt',
-    'livestock':         'Raw hides and animal products',
-    'textiles':          'Raw cloth',
-    'clay':              'Clay and raw materials',
-    'food_processing':   'Preserved provisions',
-    'smelting':          'Refined iron and metalwork',
-    'warehouse_logistics': 'Warehousing and logistics services',
-    'cartography':       'Route maps and intelligence',
-    'hunting':           'Raw furs and pelts',
-    'precious_metals_mining': 'Precious metals and bullion',
-    'stone':             'Cut stone and masonry',
-  };
+  // UPSTREAM_IMPORT_LABELS: moved whole to `data/supplyLineTables.js` (LOOK LEDGER 6, W1; E-87 point 3).
   activeChains.forEach(chain => {
     if (!chain.upstreamMissing || chain.upstreamMissing.length === 0) return;
     if (['isolated', 'none'].includes(route) && !hasMagicTrade) return;
@@ -989,8 +961,7 @@ export function deriveImportsFromChains(activeChains, nearbyResources, tier, rou
   // Remove anything already in exports (avoid import=export duplicates)
   // Also filter abstract/internal labels that aren't real tradeable goods
   const ABSTRACT_IMPORTS = new Set([
-    'Magical ley lines', 'Trade access', 'Ley line access', 'Arcane energy',
-    'Planar energy', 'Divine favor', 'Spiritual energy',
+    ...NOT_CARRIED_NEEDS, 'Trade access', // the things that cannot be carried (`data/supplyLineTables.js`, LOOK LEDGER 6, W1)
     'Trade access + grain', 'Trade access + commodities',
     'Trade access + harbour', 'Trade route access',
   ]);
