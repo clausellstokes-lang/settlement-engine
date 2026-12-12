@@ -494,6 +494,21 @@ THE FOUR ARE BUILT. NEXT, ON THE CHAIR'S SHA: SUPPLY 2's tables carrying `deposi
 the city and the corpus (`tools/a3-run.mjs city|corpus`); the counts by law, and the houses not at work by house, old
 beside new (old: `data/corpus.md` at `702929688e`).
 
+## THE RUN ON K-TABLES 1 (`d95705a9df`) AND THE CLOSE
+
+K-tables 1 TOOK NOT CLEAN as whole files: its `tests/joins/supplyGoods.test.js` imports `src/data/supplyLineTables.js` (the
+look lane's W1a, `2f7b931fa4`, which SUPPLY 2 holds and this branch does not; that commit also changes an engine file, so it
+is not picked here). STOP sent 09:59 UTC, AWAITING THE CHAIR: (a) take `src/data/supplyLineTables.js` alone, whole as of
+`2f7b931fa4`, beside the four; or (b) take three and leave the goods test at `400297cc74`. The run was made with the four in
+the worktree, uncommitted (as at batch 1); they are NOT on this branch; this branch's tables stay as of `400297cc74`.
+THE FIGURES (`e859572159`): `data/corpus.md` (new), `data/corpus-baseline-702929688e.md` (old, the same tool), and
+`data/sample-city.md`; sent to the chair in two messages at 10:03 and 10:04 UTC. In short: law 1 5,849 to 4,809; houses short
+1,790 to 541, strained 0 to 331; 356 towns with a house on unnamed land; goods held as unnamed land 640, as own use 229; the
+city's lists the same but assay certificates; the (f) table of goods a house on unnamed land gives (the peat cutter's honey
+and waterfowl, the wildfowler's peat), for the chair's ruling.
+
+`SUPPLY ACCOUNT 1 BUILT e859572159` at the line (650,000 of 690,000 by the seat's estimate); the close commit follows.
+
 ## RESUME PLAN (a successor starts here alone)
 
 READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), the record's
@@ -514,6 +529,15 @@ precious metals, now gives precious ore and precious metals). (v) The corpus (`t
 and class by class, with the two food counts kept apart. STILL OPEN with the chair: the two supply arms red since A1
 (admit `src/domain/supply/` by path). The A2 diff is read by the chair with the corpus's counts.
 
+OPEN NOW, IN ORDER, FOR A SUCCESSOR (start here): (1) the chair's ruling on the 09:59 STOP; then take the tables whole as
+ruled, as of the chair's sha, in one commit naming it (`git diff <sha> -- <the files>` empty after). (2) The wants: SUPPLY
+2's second tables commit (after the chair rules its list); take it the same way; run `node
+docs/chair/2026-12-11/eighteenth/supply-account/tools/a3-run.mjs city docs/chair/2026-12-11/eighteenth/supply-account/data/sample-city.md`
+and `... corpus .../data/corpus.md` ONCE; send old beside new against `data/corpus.md` at `e859572159`. (3) The two supply
+arms (src importers) stay red by name until SUPPLY 2's sha admits `src/domain/supply/`. (4) The chair's ruling on (f).
+Every unit: red at the base first, the plants (`tools/a1-plants.py`, `tools/laws-plants.py`, `tools/adapter-plants.py`),
+the five supply tests by name (the cure of A1's fault: the neighbouring tests of every file a unit imports), gates through
+`sh scripts/gate-tail.sh`. HISTORY OF THE ORDER BELOW:
 OPEN, IN ORDER: (1) DONE at A1b. (3) THE ADAPTER DONE. (2) A2 DONE. A3's FIRST PART (THE SAMPLE CITY) DONE on batch 1 in the worktree. NEXT: the chair's rulings on the pick and on the two supply arms; then A3's corpus (`tools/a3-run.mjs corpus <out>`, with the two counts the chair asked kept apart: food held whose only taker is the households; food held with no taker). (old text follows) A2 (the chair's order of 07:18 UTC: the adapter first). A3 PRE-EMPTS WHATEVER IS IN HAND the moment the chair sends SUPPLY 2's built batch 1: the sample city's table first.
 (2) A2, THE TWELVE LAWS, one commit, red first (`src/domain/supply/supplyLaws.js` beside the account,
 each law a function of a stored town and its account returning breaches with the thing named and, where lawful, its
