@@ -1,3 +1,39 @@
+# LOOK FRAME 6 (the eighteenth chair; seated 03:36 UTC 2026-12-12; `git rev-parse HEAD` at seating: b07414065f678b13cbc87aa8f9f7ef3430f7db2a)
+Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-6.txt` on the record (df3fd9663f; "written 03:12 UTC on
+2026-12-12"), with its seating message's four newer things: the context line, 250,000 by this seat's own estimate; no arm pins how
+many tabs a group holds or their names beyond what the live list gives at the run; rulings reach this seat by message or by the
+record; every time from `date -u`. The record's newest entry at seating: E-81. CONFIRMED = run here by this seat.
+
+## AT SEATING (CONFIRMED, 03:36 to 03:47 UTC)
+- HEAD equal to the expected tip after a fast-forward; the record at df3fd9663f. `npm ci` clean.
+- By name, through `gate-tail.sh`: the ten look files of LOOK FRAME 5's AT SEATING, 118 of 118 (170.73 s); `sectionListLive`
+  (narrowed) 24 of 24 (133.33 s).
+- THE EIGHTEEN WALKERS by name: the base's 5 files and 10 tests red (`phoneChromeFloor.census` 1, `factLayers.walker` 1,
+  `observedShapeReaders.walker` 4, `proseNumerics` 3, `styleShorthandLonghand.walker` 1), no more; 13 files green.
+- THE SIGNING TOOL: RED 202, LIST 202, EQUAL (03:47 UTC).
+
+## UNIT P, THE PENCIL (E-81 point 4 (i); IN HAND)
+THE GUARANTEE: THE RENAME PRIMITIVE'S PENCIL IS NOT DRAWN IN THE BAR, NOT AT REST, NOT UNDER THE POINTER, NOT UNDER THE KEYBOARD'S
+FOCUS, AND ITS BOX TAKES NO ROOM IN THE NAME'S LINE; THE PART'S OWN SHEET DOES IT INSIDE THE BAR ALONE BY A PLAIN RULE; THE
+PRIMITIVE IS NOT EDITED; THE NAME STILL SAYS IT CAN BE EDITED (THE TEXT CURSOR, ITS SPOKEN NAME, THE PRIMITIVE'S UNDERLINE UNDER
+THE POINTER).
+MEASURED FIRST (Chromium, a scratch page carrying the primitive's own markup and rule; sent to the chair at 03:40 UTC):
+| Finding | Measured |
+|---|---|
+| THE APP'S PENCIL IS NEVER DRAWN, ANYWHERE: the primitive's rule that sets opacity 1 under the pointer and the focus comes from a style element, and the pencil's own inline `opacity: 0` wins over it | opacity 0 at rest, under the pointer, under keyboard focus; its box 11.31 px wide and a 4 px margin in each |
+| NO UNDERLINE UNDER THE FOCUS: the primitive draws its underline on the pointer's entry alone (an inline colour set by script); under keyboard focus only the browser's ring shows. The part's sheet cannot draw it without `!important` (the border is inline) | ruling (i) names "the underline under the pointer and under the focus" |
+| The part's sheet is inlined in 11 sample pages (the six B2 pages, the five owner's rail pages): a rule added to it makes them stale and reds `organicSamples` until a minting | registry.jsx; the start file mints none in this sitting: QUESTION TO THE CHAIR, 03:40 UTC |
+THE ARM, RED FIRST (`tests/ui/dossierBarLive.test.jsx`): jsdom draws no pointer and no focus ring, so the guard lays the part's
+sheet and the primitive's own rule on the mounted page and reaches each state by the rules' own text (`:hover` and
+`:focus-visible` read as a mark it sets on the trigger), then reads the pencil's computed style on the owner's page at rest and on
+a narrated town's name line: hidden, out of the line, no width; the cursor, the spoken name and, under the pointer, the underline.
+RED ON THE BASE (03:47 UTC, by name with `-t`): 2 of 2 (`visible, static, auto` where `hidden, absolute, 0px` is held).
+THE ARM THAT PINNED THE PENCIL, OLD BESIDE NEW:
+| | Old | New |
+|---|---|---|
+| Title | THE NAME AT REST stands as a visitor's bar draws it: the same characters in the same type, nothing beside it | THE NAME AT REST stands as a visitor's bar draws it: the same characters in the same type, nothing beside it, no pencil; not equal to the pixel in one line, the rename's transparent underline at rest (E-81 point 4 (i)) |
+| Expectation | the one mark's class and inline opacity: `[['editable-pencil', '0']]` | the one mark's class and computed visibility and position with the part's sheet laid: `[['editable-pencil', 'hidden', 'absolute']]` |
+
 # LOOK FRAME 5 (the eighteenth chair; seated 01:14 UTC 2026-12-12; `git rev-parse HEAD` at seating: c2fc005c69bf5dc8f756a20726db5d59dd42ef91)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-5.txt` on the record (6982e03b1c; "written 01:09 UTC on
 2026-12-12"), with its seating message's five newer things: UNIT G FIRST, right after step 1 (the order is then step 1, unit G,

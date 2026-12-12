@@ -34,6 +34,9 @@
  * gate; the choice of view where the live toggle stands), never by a prop of its own. Each verb acts; no step acts; the
  * choice is inert while a regeneration runs; on every visitor's face it still offers no control. The kinds the fixture
  * towns do not hold are built by hand (arm "(5) THE OWNER'S FACE").
+ * THE PENCIL (LOOK FRAME 6, unit P; E-81 point 4 (i)): the rename primitive's pencil is not drawn in the bar, not at rest, not
+ * under the pointer, not under the keyboard's focus, and its box takes no room in the name's line; the part's own sheet does
+ * it inside the bar alone, by a plain rule; the primitive is not edited (arm "THE PENCIL IS NOT DRAWN IN THE BAR").
  */
 import React, { act } from 'react';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -208,6 +211,27 @@ const ownerConstant = (name, value, tag) => constant(name, value)
 /** A copy of a page with the elements matched taken out, in order: the words left are read from it. */
 const less = (c, sels) => { const copy = c.cloneNode(true); for (const sel of sels) copy.querySelectorAll(sel).forEach((e) => e.remove()); return copy; };
 const flat = (els) => els.flatMap((e) => wordsOf(e));
+
+/**
+ * THE SHEETS LAID ON A MOUNTED PAGE (jsdom draws no pointer and no focus ring): the part's sheet, and the primitive's own rule
+ * as it renders it, each with a state reached by the rules' own text, `:hover` and `:focus-visible` read as a mark the guard
+ * sets on the trigger. Returns the trigger; the laid sheet goes with `cleanup`'s next page.
+ */
+const STATE_MARK = { 'at rest': null, 'under the pointer': 'hover', 'under the keyboard\'s focus': 'focus-visible' };
+const inState = (css) => css.replace(/:hover\b/g, '[data-lk-state="hover"]').replace(/:focus-visible\b/g, '[data-lk-state="focus-visible"]');
+function laid(c, state = 'at rest') {
+  const sheet = c.ownerDocument.createElement('style');
+  sheet.textContent = inState(rules);
+  c.appendChild(sheet);
+  const trigger = c.querySelector('.lk-db__name [role="button"]');
+  if (!trigger) return null;
+  const own = trigger.querySelector('style');
+  if (own) own.textContent = inState(own.textContent);
+  if (STATE_MARK[state]) trigger.setAttribute('data-lk-state', STATE_MARK[state]);
+  if (state === 'under the pointer') fireEvent.mouseEnter(trigger);
+  if (state === 'under the keyboard\'s focus') trigger.focus();
+  return trigger;
+}
 
 async function mount(el) {
   let view;
@@ -494,7 +518,33 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
     expect(verb(live, TOGGLE_WORDS[0]).disabled).toBe(true);
     cleanup();
   }, 600000);
-  test('THE NAME AT REST stands as a visitor\'s bar draws it: the same characters in the same type, nothing beside it', async () => {
+  test('THE PENCIL IS NOT DRAWN IN THE BAR (E-81 point 4 (i)): at rest, under the pointer and under the keyboard\'s focus, by the computed style; its box takes no room in the name\'s line; the name still says it can be edited', async () => {
+    // the name's box the column's width (the owner's page at rest) and its content's width (a narrated town's name line)
+    for (const [kind, o] of [['at rest, saved', {}], ['narrated', { narr: { ...NARR, showing: false } }]]) {
+      for (const state of Object.keys(STATE_MARK)) {
+        const { c } = await part(o);
+        const trigger = laid(c, state);
+        expect(trigger, `${kind}, ${state}: the rename`).toBeTruthy();
+        const pencils = [...c.querySelectorAll('.lk-db .editable-pencil')];
+        expect(pencils.length, `${kind}, ${state}`).toBe(1);
+        const cs = getComputedStyle(pencils[0]);
+        // not drawn: hidden by the part's own rule, which no opacity of the primitive's undoes; no room: out of the line, no width
+        expect([cs.visibility, cs.position, cs.width, cs.overflow], `${kind}, ${state}`).toEqual(['hidden', 'absolute', '0px', 'hidden']);
+        // the name still says that it can be edited: the text cursor and its spoken name; under the pointer the primitive's own
+        // underline (its colour is the primitive's, not the look's: named for the owner)
+        expect([trigger.style.cursor, trigger.getAttribute('aria-label')], `${kind}, ${state}`).toEqual(['text', 'Edit settlement name']);
+        if (state === 'under the pointer') expect(trigger.style.borderBottomColor, kind).not.toBe('transparent');
+        cleanup();
+      }
+    }
+    // a plain rule of the part's sheet, inside the bar alone; the primitive is not edited and keeps its pencil elsewhere
+    expect(rules).not.toMatch(/!important/);
+    expect(block('.lk-db__name .editable-pencil'), 'the rule, inside the name').toBeTruthy();
+    const primitive = read('src/components/primitives/EditableInline.jsx');
+    expect(primitive).toContain('className="editable-pencil"');
+    expect(primitive).toContain('[role="button"]:hover > .editable-pencil,');
+  }, 600000);
+  test('THE NAME AT REST stands as a visitor\'s bar draws it: the same characters in the same type, nothing beside it, no pencil; not equal to the pixel in one line, the rename\'s transparent underline at rest (E-81 point 4 (i))', async () => {
     const P = await loadPart();
     const { c } = await part({});
     const mine = c.querySelector('.lk-db__name');
@@ -506,9 +556,11 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
     expect(trigger.getAttribute('aria-label')).toBe('Edit settlement name');
     // the type is the name's own: the primitive's trigger declares none of its own
     expect(trigger.getAttribute('style')).not.toMatch(/(^|;\s*)(font[\w-]*|color|line-height|letter-spacing|text-transform|text-decoration[\w-]*)\s*:/);
-    // the primitive's one mark is its own and drawn only on hover and focus: at rest it is not seen (named for the chair)
+    // the primitive's one mark, its pencil, is not drawn in the bar and takes no room (the arm above, in every state); the
+    // primitive's transparent underline at rest stays, 1 px under the name (LOOK FRAME 5's STATE, unit C2 (i))
+    laid(c);
     const marks = [...mine.querySelectorAll('[aria-hidden="true"]')];
-    expect(marks.map((m) => [m.className, m.style.opacity])).toEqual([['editable-pencil', '0']]);
+    expect(marks.map((m) => [m.className, getComputedStyle(m).visibility, getComputedStyle(m).position])).toEqual([['editable-pencil', 'hidden', 'absolute']]);
     cleanup();
   }, 600000);
 });
