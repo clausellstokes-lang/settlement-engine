@@ -11,8 +11,9 @@
  *   one of two lists: (1) a label that its value follows on the same line (a card's rows, a tie's kind, a field list, the
  *   head's "Governed by", the situation register, the voice's "DM") ends in EXACTLY ONE colon; (2) a label alone on its line
  *   (a group's label, a margin key, the clerk's word, a column's or an account's head, a roll's label, the notes' label, the
- *   timeline's ends) ends in none. (3) A word that reads as the first word of the words after it takes none: the ledger's
- *   "Via". No label is followed by a run that opens with a colon. The colon is printed by the kit's one helper
+ *   timeline's ends) ends in none. NO WORD IS EXEMPT: the ledger's "Via" takes its colon as "From" and "Outputs" beside it do
+ *   (the chair's correction of 18:36 UTC on 2026-12-12; the live tab printed "Via:"). No label is followed by a run that opens
+ *   with a colon. The colon is printed by the kit's one helper
  *   (Devices.jsx :: labelWords); "Connection" keeps the owner's word of 2026-11-09.
  * UNIT 6 · A CARD SAYS A THING ONCE (the owner's order of unit 2, read as a rule by the chair; his word to build given):
  *   KIND 2 the standing: the head keeps it; the "Standing" row drops the words the head prints and keeps the rest; where
@@ -33,7 +34,9 @@ import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry
 import { onceOnCard } from '../../src/components/organic/samples/look/LookPeople.jsx';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { PRINTED_FIGURE_WORDS } from '../../src/data/printedFigureWords.js';
-import { labelWords, RUN_IN_LABELS } from '../../src/components/organic/Devices.jsx';
+import * as Kit from '../../src/components/organic/Devices.jsx';
+
+const { labelWords } = Kit;
 
 const ROOT = process.cwd();
 const docOf = (id) => new JSDOM(`<!doctype html><html lang="en"><body>${renderToStaticMarkup(LOOK_SAMPLES.find((s) => s.id === id).render())}</body></html>`).window.document;
@@ -54,13 +57,12 @@ function capitalsSelectors(sheets) {
 const TAKES_COLON = ['.lk-entry__label', '.lk-fields__label', '.lk-head__label', '.lk-situation th', '.lk-voice__mark'];
 const TAKES_NONE = ['.lk-account__unit', '.lk-entry__key', '.lk-group', '.lk-notes-label', '.lk-roll__label', '.lk-schedule__th',
   '.lk-timeline__end', '.lk-word'];
-const RUNS_IN = ['Via']; // rule (3): reads as the first word of the words after it
 
 describe('UNIT 5, FLIPPED · the owner\'s colon: a capitals label that its value follows ends in one colon, on every look page', () => {
-  it('every look page, every capitals label: rule (1) ends in exactly one colon; rules (2) and (3) in none; none is followed by a colon run', () => {
+  it('every look page, every capitals label: rule (1) ends in exactly one colon; rule (2) in none, "Via" included in rule (1); none is followed by a colon run', () => {
     const minted = readdirSync(resolve(ROOT, 'docs/samples/organic-craft')).filter((f) => /^look-.*\.html$/.test(f)).map((f) => f.replace(/\.html$/, '')).sort();
     expect(LOOK_SAMPLES.map((s) => s.id).sort()).toEqual(minted); // the walk covers every minted look page
-    expect(RUN_IN_LABELS).toEqual(RUNS_IN); // the kit's rule (3) list is the ruling's
+    expect(Kit.RUN_IN_LABELS).toBeUndefined(); // anchored: no word is exempt (the chair, 18:36 UTC); every label of rule (1) is walked below
     const read = new Set();
     let n = 0;
     let colons = 0;
@@ -79,7 +81,7 @@ describe('UNIT 5, FLIPPED · the owner\'s colon: a capitals label that its value
           n += 1;
           const bare = words.replace(/:+\s*$/, '');
           seen[bare] = (seen[bare] || 0) + 1;
-          const takes = TAKES_COLON.includes(sel) && !RUNS_IN.includes(bare);
+          const takes = TAKES_COLON.includes(sel);
           if (takes && !/[^:]:$/.test(words)) faults.push(`${s.id}: "${words}" (${sel}) does not end in one colon`);
           const parts = [...el.querySelectorAll('*')].concat(el).map((x) => [...x.childNodes].filter((t) => t.nodeType === 3).map((t) => t.textContent).join(''));
           if (!takes && parts.some((t) => /:\s*$/.test(t))) faults.push(`${s.id}: "${words}" (${sel}) ends in a colon`); // a part too: a group's words before its count
@@ -109,8 +111,8 @@ describe('UNIT 5, FLIPPED · the owner\'s colon: a capitals label that its value
     expect(labels).toEqual(expect.arrayContaining(['Trade', 'From', 'Via', 'Season', 'Treasury', 'Inbound', 'Outbound'])); // the walk is live
     expect(labels.filter((l) => /:\s*$/.test(l))).toEqual([]);
     expect(src).not.toMatch(/lk-(fields|entry)__label/); // anchored: the labels above are read from this source; the kit alone prints them
-    expect(labels.map(labelWords)).toEqual(labels.map((l) => (RUNS_IN.includes(l) ? l : `${l}:`)));
-    expect([labelWords('Wants:'), labelWords(''), labelWords('Via:')]).toEqual(['Wants:', '', 'Via']); // never doubled; empty stays empty
+    expect(labels.map(labelWords)).toEqual(labels.map((l) => `${l}:`)); // "Via:" too
+    expect([labelWords('Wants:'), labelWords(''), labelWords('Via'), labelWords('Via:')]).toEqual(['Wants:', '', 'Via:', 'Via:']); // never doubled; empty stays empty
   });
 });
 
