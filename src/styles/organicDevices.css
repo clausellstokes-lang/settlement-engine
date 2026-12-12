@@ -222,6 +222,10 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 
 /* ── 13 · The verbs, search as a ruled slip, the index tabs (the crisis tab black and red; the launch skin purple) ── */
 .lk-verb { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong); text-decoration: none; white-space: nowrap; min-height: 2.75rem; display: inline-flex; align-items: center; }
+/* A verb in a line of words does not make the line taller (unit K7, E-105 point 6 (b) (i)): in a paragraph its box is its
+   words' height, and an unseen target 44 px tall, as wide as the verb and centred on it, keeps its press where it was. */
+p .lk-verb { min-height: 0; position: relative; }
+p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 50%; height: 2.75rem; transform: translateY(-50%); }
 .lk-verb__text { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline); }
 /* A verb handed an action (unit K2) is a button with the same drawing: every mark a button draws of its own undone here,
    before the launch drawing, which keeps its ground. */
