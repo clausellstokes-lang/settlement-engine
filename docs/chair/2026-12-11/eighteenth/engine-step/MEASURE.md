@@ -346,3 +346,37 @@ what one proof must show.
   and list W's others: paper (six houses), draft horses or pack animals (three), glass, fine cloth, dyes.
 - WHAT A PLAYERS' PAGE PRINTS of a town's supply is not my row: the helper's reading touched it; said to the chair by
   message only.
+
+## M10. THE OWNER'S CITY AND THREE MORE: NOT WRITTEN
+
+Not written: my context line came first. What stands for it: the owner's city's two lists old beside new, good by
+good, in `data/m4-words.md` (the account at `08dfa07c49`, before unit X). The tools to take it are in place.
+
+## THE CLOSE
+
+THE RECORD READ AT THE CLOSE: `cfd642f855`, through E-113 (its point 2 records this seat's first message and find,
+and rules unit C; nothing in it asks more of these rows than M5, M7 and M8 now say).
+
+| Row | Words | Pinned |
+|---|---|---|
+| M1 | 3 steps move the lists (684, 447, 377 towns); 18 writers in the birth's order, each by its rule; every supply field by step | `data/m1-trace.md`, `data/m1-fgd.md` |
+| M2 | 363 readers; 43 break on goods' names, 34 may | `data/m2-readers.md` |
+| M3 | 155 content holders, 145 words-only; the goldens the owner's; a stored town keeps its lists | `data/m3-holders.md` |
+| M4 | 352 labels; (a) proposed | `data/m4-words.md` |
+| M5 | every class has a writer; law 1's 202 the account's defect (now unit C) | `data/m5-makers.md` |
+| M6 | nothing of the export list drawn today; the draw needs a pool, a number, a forked stream | `data/m6-draw.md` |
+| M7 | 125 deposit houses in 110 towns; 94 drawn by `assembleInstitutions` | `data/m7-deposits.md`, `data/m7-steps.md` |
+| M8 | (A) at the end of `economyReconcilePass`; seven units | this file |
+| M9 | stored towns, the living world, the culture packs, the finished-goods step, 14 needs no house makes | `data/m9-unmade.md` |
+| M10 | NOT WRITTEN | |
+
+NOT READ WHOLE: the supply reader's `READ.md` (its heads and class tables only) and the flows measure's `REPORT.md`
+(its head only). M2's and M3's tables were gathered by helper agents of this seat under my brief; I ran both tools
+again and read their summaries, not every row.
+
+RESUME PLAN (a successor starts here alone): read COMMON, the start file and this file; `npm ci`; a worktree of the
+account's lane at its newest tip with `node_modules` linked and these tools copied in; `tools/corpus-dump.mjs <out>`
+(about 20 minutes) and `<out> city`; then M10: the owner's city and one thorp, one village, one town chosen by a rule
+stated first (e.g. the first of each tier in the plan's order with the road open), each as today's two lists and lines
+beside the account's, good by good, with the quarry of E-112 point 5 (d) said so. Re-run `m5-makers.mjs` after units C,
+S2, H and X land.
