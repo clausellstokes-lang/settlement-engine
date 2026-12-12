@@ -1,3 +1,38 @@
+# ENGINE STEP 4
+
+`git rev-parse HEAD` at seating: `729fde65025b6c5a6f55183e4975600010fb8458`, a strict ancestor of the expected tip `127783f213bd552ac95a30d716f714c1f5285afb` (28 behind, nothing ahead, clean): the lane fetched by its explicit refspec, fast-forwarded with --ff-only, HEAD equal to the expected tip letter for letter.
+
+A builder seat of the eighteenth chair, the engine step's fourth sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-4.txt` on the record at `2bea3f25f8` (its first paragraph ends "written 20:57 UTC on 2026-12-12)"). The seating message of 21:01 UTC is held. Every time below is from `date -u`. Written 21:46 UTC on 2026-12-12.
+
+## THE BASE (sent to the chair at 21:30 UTC; it asked nothing)
+
+| Item | Read |
+|---|---|
+| Lane by name | `127783f213`, fast-forwarded to it (above), clean |
+| Account's lane by name | `a62f60a763`, already an ancestor of HEAD: a merge brings nothing, none made |
+| The five supply files | 752 of 752 |
+| The 19 gate files and `tests/joins/supplyPrintedNames.test.js` | 930 of 930 (927 and 3) |
+| Push gates | ratchet 167 (ceiling 167); strict 1113 (ceiling 1113); lint 0 errors (40 warnings) |
+| presumptionClasses; presumedThings | green 17 of 17; green |
+| writerReach | red 9 of 52; by the report door judged 12,835, DARK 1,412, the red identities exactly THE WALKERS' REDS SIGNED BY THE CHAIR (ENGINE STEP 3's section), letter for letter, and no more |
+| observedShapeReaders | red 5, the signed set |
+| The 23 named files in one run | 46 failed of 450 in 17 files: ENGINE STEP 3's named set with presumedThings cured. Green: presumptionClasses, presumedThings, tradeListWriters, generatorVersionRelease, goldenViewModel, dataFlowContract. No other red |
+
+## UNIT 1: THE FIREWOOD WORD (E-136 point 4 (a); BUILT, the commit after this line, FOR THE CHAIR'S SIGNING)
+
+`src/domain/facts/chainWorking.js :: WORKED_BY_HOUSE`, the charcoal burner's entry: its `brought` test (read by `houseWorksGood`) takes "firewood" beside timber, wood and lumber, and its cause names the ruling. `\bwood\b` never met "Firewood" (no word boundary inside the word), so the good's written name read as no bought wood where today's label "Fuel wood" did.
+
+| Step | Read |
+|---|---|
+| The arm (`tests/domain/facts/charcoalBurnerWorksTheTimber.test.js`, the unit case): a burner on a live forest with "Firewood" brought in does not work the timber; and with "Fuel wood" | RED at the base on "firewood bought, by its written name" alone (expected true to be false); then green |
+| Green | the arm, `chainWorking`, the apothecary's and the trade's leaf tests, `gapLineReadsChainLeaf`, `faultsNeed`, presumedThings, presumptionClasses: 88 of 88 |
+| PLANT | the test without the word: the arm red on the same case; restored, sha256 `22b2af22...` equal |
+| THE FIELD PROOF (`tools/field-proof.mjs`, `127783f213` beside this tree; `data/u4-firewood-field-proof.md`) | 0 towns, 0 fields over the 720 |
+| What the leaf answers (`tools/u4-firewood.mjs`, `data/u4-firewood.md`) | no birth today holds an import the burner meets only by the word (0 of 720), so no town and no printed line moves today. The word keeps the burner's meaning for 3b, where the written list names the good "Firewood" |
+| Gates | the 19 gate files, `supplyPrintedNames`, the arm and the four walkers by name: 1,092 tests, 14 failed, exactly writerReach 9 and observedShapeReaders 5; writerReach's identities by the report door equal to the base's letter for letter (judged 12,835, DARK 1,412); observedShapeReaders' five failure titles equal to the base's (md5) |
+
+FOR THE CHAIR'S SIGNING: the word, its 0 towns and 0 fields today.
+
 # ENGINE STEP 3
 
 `git rev-parse HEAD` at seating: `729fde65025b6c5a6f55183e4975600010fb8458`, a strict ancestor of the expected tip `e961ae815d8b2e9d83a2c109e279bce0ddbb2ff2` (14 behind, nothing ahead, clean): the lane fetched by its explicit refspec, fast-forwarded with --ff-only, HEAD equal to the expected tip letter for letter.
