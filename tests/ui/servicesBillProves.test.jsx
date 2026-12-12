@@ -51,7 +51,10 @@ import { Ts } from '../../src/components/new/tabConstants';
 import { LOOK_LINK_STYLE } from '../../src/design/organic/lookLink.js';
 import ServicesTab from '../../src/components/new/tabs/ServicesTab.jsx';
 import ServicesBill from '../../src/components/organic/proving/ServicesBill.jsx';
-import { servicesOf } from '../../src/components/organic/proving/servicesView.js';
+import { servicesOf, billOf } from '../../src/components/organic/proving/servicesView.js';
+import { tokenCase } from '../../src/components/new/labelLadder.js';
+import { institutionDisplayName } from '../../src/domain/display/institutionDisplayName.js';
+import { orderByName } from '../../src/design/organic/lookOrder.js';
 import { rowShortOf, rowStoppedBy, stoppingCrisesOf } from '../../src/domain/display/crisisStoppedRow.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../src/components/dossier/useNavigateToEntity.js';
@@ -107,6 +110,18 @@ const PENDING = [
     why: 'the live tab prints a glyph in each fold\'s header button; a SectionFold draws its marker in the sheet, never as text (the fifteenth chair\'s fold device, F2, as the Economics guard names it)',
     waits: 'the chair, who rules the look in the owner\'s place (E-49 point 1); the live tab keeps its glyphs until the switch',
     apply: (live) => { live.delete('▲'); live.delete('▼'); },
+  },
+  {
+    what: 'BY GROUP, THEN A TO Z (the owner\'s words of 2026-12-12): the categories A to Z by the printed label (old: by their key, so "Goods & crafts" before "Food & drink"; 84 of 124 pages move); the search\'s hits in that order, by category label and A to Z inside (old: the record\'s order; every page\'s hits move, 124 of 124); a missing-categories sentence\'s names A to Z by the printed label (old: the tier\'s fixed sequence; no page of the corpus names two, the hand-built village moves). The order arm reads the live page set in the helper\'s order; no word moves',
+    why: 'E-71 point 2 and E-73 point 2 (the owner\'s words of 01:13 and 01:36 UTC), the chair\'s pre-ruling in LOOK HOUSES 7\'s start file and its ruling of the houses\' table (S4), through the one helper src/design/organic/lookOrder.js',
+    waits: 'the owner, who may strike any line of the rule; the live tab keeps today\'s order until the switch (E-71 point 2 (g))',
+    apply: () => {},
+  },
+  {
+    what: 'Services: inside a category the services stand A to Z by name. A service marked Impaired or Reduced no longer stands first in its category (old: the state word Impaired, then Reduced, then the rest; 4 categories over the 124 pages move, each by that word alone). A line printed on the first row that carries it (a shared impact, the impaired house\'s desk line) stands on the first such row of the new order (no page of the corpus moves it)',
+    why: 'the chair\'s words for this line (its ruling of the houses\' table, S2), on E-74 point 6 (b): a state orders nothing, and the row\'s state stays the clerk\'s word on its line',
+    waits: 'the owner, with the pictures old beside new; the live tab keeps its rank until the switch',
+    apply: () => {},
   },
 ];
 
@@ -191,6 +206,45 @@ function billOrdersOf(c) {
   return lists;
 }
 
+/**
+ * THE OWNER'S ORDER (E-71 point 2, E-73 point 2; the chair's rulings of LOOK HOUSES 7's table): what the bill owes is the
+ * LIVE page's members in the helper's order, so the live page is read with its categories, its rows and its search's hits
+ * SET IN THAT ORDER (each moved whole, a figure with its row) and put back as they stood before React renders again.
+ */
+function ruledServicesOf(rec, audience) {
+  const services = servicesOf(rec, rec?.availableServices, audience) || {};
+  const labelOf = (cat) => tokenCase((Ts[cat] || { label: cat }).label);
+  const nameById = new Map();
+  for (const list of Object.values(services)) for (const svc of list || []) nameById.set(entityAnchor('service', serviceEntityOf(svc)), institutionDisplayName(typeof svc === 'string' ? svc : svc?.name || ''));
+  const all = orderByName(Object.keys(services).filter((k) => services[k]?.length), labelOf)
+    .flatMap((cat) => orderByName(services[cat], (svc) => institutionDisplayName(typeof svc === 'string' ? svc : svc?.name || '')).map((svc) => entityAnchor('service', serviceEntityOf(svc))));
+  return { labelOf, nameById, all };
+}
+function inRuledOrder(c, R, read) {
+  const touched = new Map();
+  // each member is moved by its own top node under the members' lowest common parent (a live hit stands in a wrapper with
+  // its category word), so a member moves whole
+  const place = (els, order) => {
+    if (els.length < 2) return;
+    let parent = els[0].parentElement;
+    while (parent && !els.every((el) => parent.contains(el))) parent = parent.parentElement;
+    const topOf = (el) => { let n = el; while (n.parentElement !== parent) n = n.parentElement; return n; };
+    const tops = new Map(els.map((el) => [el, topOf(el)]));
+    if (new Set(tops.values()).size !== els.length) throw new Error('two members of a live list share one node');
+    if (!touched.has(parent)) touched.set(parent, [...parent.childNodes]);
+    const anchor = tops.get(els[els.length - 1]).nextSibling;
+    for (const el of order(els)) parent.insertBefore(tops.get(el), anchor);
+  };
+  const cats = [...c.querySelectorAll('[id^="svc-cat-"]')];
+  place(cats, (els) => orderByName(els, (el) => R.labelOf(el.id.slice('svc-cat-'.length))));
+  for (const cat of cats) place([...cat.querySelectorAll('[data-testid="service-row"]')], (els) => orderByName(els, (el) => R.nameById.get(el.id) ?? ''));
+  const hits = [...c.querySelectorAll('[data-testid="service-row"]')].filter((r) => !r.closest('[id^="svc-cat-"]'));
+  place(hits, (els) => { const left = [...R.all]; return els.map((el) => ({ el, at: (() => { const i = left.indexOf(el.id); if (i >= 0) left[i] = null; return i; })() })).sort((x, y) => x.at - y.at).map((x) => x.el); });
+  const out = read();
+  for (const [parent, kids] of touched) for (const n of kids) parent.appendChild(n);
+  return out;
+}
+
 /** (e) THE BAND: the category bands a page draws. */
 const bandsOf = (c) => c.querySelectorAll('.lk-services-cat--criminal').length;
 
@@ -227,20 +281,22 @@ function readPage(c, side) {
 /** One page of the table, both sides, every arm: its faults. */
 async function tablePage(p) {
   const out = {};
+  const R = ruledServicesOf(p.record, p.players ? 'player' : 'owner');
   for (const [side, El] of [['live', ServicesTab], ['bill', ServicesBill]]) {
     const tr = trackReads(p.record);
     const view = await mount(page(El, tr.record, p.props), tr.record, p.voices);
     const c = view.container;
-    const first = { visible: chars(c, true), figures: figuresOf(c, true) };
-    const rows = side === 'live' ? liveRowsOf(c) : billRowsOf(c);
+    const asOwed = (read) => (side === 'live' ? inRuledOrder(c, R, read) : read());
+    const first = asOwed(() => ({ visible: chars(c, true), figures: figuresOf(c, true) }));
+    const rows = side === 'live' ? asOwed(() => liveRowsOf(c)) : billRowsOf(c);
     const digits = (c.textContent.match(/\d/g) || []).length;
     await openEverything(c);
-    const states = { 'every fold open': readPage(c, side) };
+    const states = { 'every fold open': asOwed(() => readPage(c, side)) };
     // the band at rest, against the live tab's criminal category; with the search typed no category stands on either side
     const bands = side === 'bill' ? { bands: bandsOf(c), typed: 0 } : { live: c.querySelectorAll('[id="svc-cat-criminal"]').length };
     for (const q of TYPED) {
       await typeSearch(c, q);
-      states[`the search "${q}"`] = readPage(c, side);
+      states[`the search "${q}"`] = asOwed(() => readPage(c, side));
       if (side === 'bill') bands.typed += bandsOf(c);
       if (side === 'bill' && p.players) out.attrFaults = [...(out.attrFaults || []), ...attributeFaults(out.live.states[`the search "${q}"`].carried, c, billConstant).map((f) => `the search "${q}": ${f}`)];
     }
@@ -361,6 +417,39 @@ describe.each(CORPUS_SIZES)('THE PATTERN\'S GUARD on the corpus: the table\'s %s
   });
 });
 
+// ── S4: A MISSING-CATEGORIES SENTENCE'S NAMES A TO Z (the chair's ruling of LOOK HOUSES 7's table) ─────────────────────
+/**
+ * Both sentences that name a tier's missing categories ("Not available for a ...:" at rest, "Missing categories:" under a
+ * search no row answers) name them A to Z by the printed label. No town of the corpus misses two, so a village is built
+ * without its healing and its goods (its tier expects food, healing and goods, in that sequence): the live sentence names
+ * them in the tier's sequence, the bill's A to Z. NON-VACUITY: the live names are two and not A to Z.
+ */
+describe('S4: a missing-categories sentence names its categories A to Z by the printed label', () => {
+  const now = {};
+  beforeAll(async () => {
+    await ready();
+    const V = born('village', 'services-bill-village-0');
+    const stored = { ...(V.availableServices || {}) }; delete stored.healing; delete stored.equipment; V.availableServices = stored;
+    now.missing = billOf(V, servicesOf(V, V.availableServices, 'owner')).missing.length;
+    for (const [side, El] of [['live', ServicesTab], ['bill', ServicesBill]]) {
+      const view = await mount(page(El, V, { publicDossier: false, playerView: false }), V, 'owner');
+      const names = (re) => (re.exec(view.container.textContent.replace(/\s+/g, ' ')) || [null, ''])[1].split(', ').filter(Boolean);
+      const atRest = names(/Not available for a [a-z]+: ([^.]*)\./);
+      await typeSearch(view.container, 'zzqx');
+      now[side] = { atRest, searched: names(/Missing categories: ([^.]*)\./) };
+      cleanup();
+    }
+  }, 300000);
+  test('the bill names the live sentence\'s categories in the helper\'s order, at rest and under a search', () => {
+    expect(now.missing, 'NON-VACUITY: the village misses two categories').toBe(2);
+    expect(now.live.atRest.length).toBe(2);
+    expect(now.live.atRest, 'NON-VACUITY: the live sentence is not A to Z').not.toEqual(orderByName(now.live.atRest, (n) => n));
+    expect(now.bill.atRest).toEqual(orderByName(now.live.atRest, (n) => n));
+    expect(now.bill.searched).toEqual(orderByName(now.live.searched, (n) => n));
+    expect(now.live.searched.length).toBe(2);
+  });
+});
+
 // ── (j) THE TWO STATES ON ALL SIXTY ──────────────────────────────────────────────────────────────────────────────────
 /** Both pins, the counts and the players' rule for one town in one state; `typed` adds the search typed. */
 async function wordsOf(T, states, state, typed = []) {
@@ -370,7 +459,7 @@ async function wordsOf(T, states, state, typed = []) {
   for (const [side, El] of [['live', ServicesTab], ['bill', ServicesBill]]) {
     const view = await mount(page(El, rec, props), rec, voices);
     const visible = chars(view.container, true);
-    const rows = side === 'live' ? liveRowsOf(view.container) : billRowsOf(view.container);
+    const rows = side === 'live' ? inRuledOrder(view.container, ruledServicesOf(rec, audience), () => liveRowsOf(view.container)) : billRowsOf(view.container);
     const digits = (view.container.textContent.match(/\d/g) || []).length;
     await openEverything(view.container);
     out[side] = { visible, all: chars(view.container, false), rows, digits };

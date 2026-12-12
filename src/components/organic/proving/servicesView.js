@@ -9,16 +9,26 @@
  * holds the printed result equal on the fixture towns and a sixty-birth corpus. The mirrored derivations, each named by the
  * live symbol it mirrors in src/components/new/tabs/ServicesTab.jsx (and, for a row, serviceComponents.jsx :: ServiceItem):
  *   1. `services` (servicesShownOf by audience): servicesOf;
- *   2. `serviceOrder` and `institutionOf`: serviceOrder, institutionOf;
+ *   2. `institutionOf`: institutionOf (the live `serviceOrder` is NOT mirrored: see THE OWNER'S ORDER below);
  *   3. the chain sets (setsWithMarkedHousesWorse over computeChainSets), `allServices`, the crisis marks (`stoppedBy`,
  *      `shortBy`, `shown`, `ordinaryLine`), `missing`, `hasCustom`, `catStats`, `catOrder`, `impairedInstitution` and
  *      `impairedRow`: billOf;
  *   4. `impactPlan` (over the open categories): impactPlanOf;
  *   5. ServiceItem's own reads: the printed name, the description, the provider (no provenance word), the custom mark,
  *      the status word, the need and its impact sentence: rowOf.
+ *
+ * THE OWNER'S ORDER (E-71 point 2 and E-73 point 2, the owner's words of 2026-12-12; LOOK HOUSES 7, unit H2, with the chair's
+ * rulings of the houses' table): the one place the bill departs from the live tab's order, through the one helper
+ * (src/design/organic/lookOrder.js), each name as the bill prints it. The categories A to Z by the printed label (the live
+ * tab sorts their keys); inside a category the services A to Z by the printed name (a state orders nothing: the live tab's
+ * Impaired-then-Reduced rank is not carried); the search's hits in that order; the names of a missing-categories sentence A
+ * to Z. A line the live tab prints on the first row that carries it (a shared impact, the impaired house's desk line) stands
+ * on the first such row of this order.
  */
 import { computeChainSets } from '../../new/tabHelpers';
-import { J0 } from '../../new/tabConstants';
+import { J0, Ts } from '../../new/tabConstants';
+import { tokenCase } from '../../new/labelLadder.js';
+import { compareNames, orderByName } from '../../../design/organic/lookOrder.js';
 import { serviceImpactReason } from '../../new/serviceComponents';
 import { truncateAtWord } from '../../../lib/text.js';
 import { resourceDisplayName } from '../../../domain/display/resourceDisplayName.js';
@@ -35,23 +45,13 @@ export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/ServicesTab.
 /** @param {any} settlement @param {any} stored @param {'owner'|'player'} audience */
 export const servicesOf = (settlement, stored, audience) => servicesShownOf(settlement, { audience, stored });
 
-// ── 2 · the category's render order (ServicesTab :: serviceOrder, institutionOf), verbatim ──
-/** @param {Set<string>} impaired @param {Set<string>} degraded @returns {(a: any, b: any) => number} */
-export function serviceOrder(impaired, degraded) {
-  const rank = (svc) => {
-    const name = typeof svc === 'string' ? svc : svc?.name || '';
-    const inst = typeof svc === 'object' ? svc?.institution || '' : '';
-    return (impaired.has(name) || impaired.has(inst)) ? 2
-      : (degraded.has(name) || degraded.has(inst)) ? 1 : 0;
-  };
-  return (a, b) => {
-    const diff = rank(b) - rank(a);
-    if (diff !== 0) return diff;
-    const na = typeof a === 'string' ? a : a?.name || '';
-    const nb = typeof b === 'string' ? b : b?.name || '';
-    return na.localeCompare(nb);
-  };
-}
+// ── 2 · the owner's order, and the row's house (ServicesTab :: institutionOf, verbatim) ──
+/** A category's printed label (the bill's fold head). @param {string} cat */
+export const categoryLabelOf = (cat) => tokenCase((Ts[cat] || { label: cat }).label);
+/** A row's printed name (ServiceItem :: displayName). @param {any} svc */
+const printedNameOf = (svc) => institutionDisplayName(typeof svc === 'string' ? svc : svc?.name || '');
+/** Two rows A to Z by the printed name (the helper's comparison; equal names keep the order handed). @param {any} a @param {any} b */
+export const rowOrder = (a, b) => compareNames(printedNameOf(a), printedNameOf(b));
 /** @param {any} svc */
 export const institutionOf = (svc) => (typeof svc === 'object' ? svc?.institution || '' : '');
 
@@ -63,8 +63,9 @@ export function billOf(settlement, services) {
   const { impaired, degraded, vulnerable } = sets;
   /** @type {Array<{ cat: string, svc: any, text: string }>} */
   const allServices = [];
-  Object.entries(services || {}).forEach(([cat, list]) => {
-    (list || []).forEach((svc) => {
+  // the search's hits keep the list's order: every row, by category label, then A to Z
+  orderByName(Object.keys(services || {}), categoryLabelOf).forEach((cat) => {
+    [...(services[cat] || [])].sort(rowOrder).forEach((svc) => {
       const name = typeof svc === 'string' ? svc : svc.name || '';
       const desc = typeof svc === 'object' ? (svc.desc || '') : '';
       const inst = typeof svc === 'object' ? (svc.institution || '') : '';
@@ -80,7 +81,7 @@ export function billOf(settlement, services) {
     return { ...svc, desc: markedDescription(rowMarkText(settlement, 'service', svc, crises), svc.desc) };
   };
   const ordinaryLine = ordinaryTimesLine([...stoppedBy.values()].filter(Boolean), [...shortBy.values()]);
-  const missing = (J0[tier] || []).filter((k) => !services?.[k]?.length);
+  const missing = orderByName((J0[tier] || []).filter((k) => !services?.[k]?.length), (k) => Ts[k]?.label ?? '');
   const hasCustom = allServices.some((s) => typeof s.svc === 'object' && (s.svc.custom === true || s.svc.source === 'custom'));
   /** @type {Record<string, { total: number, imp: number, deg: number }>} */
   const catStats = {};
@@ -94,9 +95,9 @@ export function billOf(settlement, services) {
     });
     catStats[cat] = { total: list?.length || 0, imp, deg };
   });
-  const catOrder = Object.keys(services || {}).filter((k) => services[k]?.length).sort((a, b) => a.localeCompare(b));
+  const catOrder = orderByName(Object.keys(services || {}).filter((k) => services[k]?.length), categoryLabelOf);
   const impairedInstitution = impairedInstitutionOf(services, impaired);
-  const cmp = serviceOrder(impaired, degraded);
+  const cmp = rowOrder;
   const impairedRow = (() => {
     if (!impairedInstitution) return null;
     for (const cat of catOrder) {

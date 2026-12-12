@@ -54,6 +54,92 @@ Institutions' roll and fabric through the helper (no reader-visible move on the 
 the services A to Z inside, the search's hits in that order, the first-row lines on the ruled order; Power's kinds A to Z
 and the ties A to Z inside.
 
+## UNIT H2, SERVICES TAKES THE OWNER'S ORDER (the table's AGREES rows; S4 and S2's words as the chair ruled them)
+THE CHANGE, `src/components/organic/proving/servicesView.js` alone (the bill reads its order from the view): the categories
+A to Z by the printed label (`categoryLabelOf`); inside a category the services A to Z by the printed name (`rowOrder`, the
+helper's `compareNames`; the live Impaired-then-Reduced rank is not carried, and the live `serviceOrder` is no longer
+mirrored); the search's hits in that order (`allServices` built by category label, A to Z inside); a missing-categories
+sentence's names A to Z by the printed label. The shared impact and the impaired house's desk line follow `catOrder` and
+`cmp`, so they stand on the first such row of the new order. WHERE THE ADDRESSES STAND: every service keeps its own address
+on its own entry; each category its fold's address (`svc-cat-<key>`), the fold now in its A to Z place; the black band
+stands first as before ("Criminal services" is first by label too).
+THE GUARD (`tests/ui/servicesBillProves.test.jsx`): the live page is read with its categories, rows and search hits SET IN
+THE HELPER'S ORDER (`inRuledOrder`, each member moved whole by its top node under the members' common parent, a figure with
+its row, then put back), so the counts, the figures' order and the lists hold the live members in the ruled order. An ARM
+FOR S4, hand-built: a village without its healing and its goods; both sentences ("Not available for a village:", and
+"Missing categories:" under a search no row answers) name the live sentence's categories in the helper's order; non-
+vacuity: the live names are two and not A to Z. TWO PENDING LINES, old beside new with their counts: "BY GROUP, THEN A TO Z
+(the owner's words of 2026-12-12)" (categories 84 of 124 pages; hits 124 of 124; the missing names: no corpus page names
+two, the hand-built village moves); and the chair's words, "Services: inside a category the services stand A to Z by name.
+A service marked Impaired or Reduced no longer stands first in its category." (4 categories over the 124 pages move, each by
+that word alone; the first-row lines: no corpus page moves them).
+RED AT ITS BASE (034d8e54b9, the new guard in a scratch worktree, 03:37 to 03:40 UTC): look-city red on every state (the
+counts, the figures, the categories); S4 red ("Healing", "Goods & Crafts").
+GREEN AT ITS TIP: the whole file, 21 of 21, in 692 s (03:41 to 03:53 UTC). The every-run arm stays as built (E-40 point 4
+(ii)): three births a size and the two-state arm on all sixty.
+PLANTS (each alone; the fixture towns, the hand-built cases and S4; the rank's plant on the hamlet births; 03:53 to 04:01 UTC):
+| Plant | Arm that reds |
+|---|---|
+| two members of a group out of order | the table (counts, rows) |
+| two groups out of order | the table (categories) |
+| a category said twice | the table |
+| a member under another group's word (look-city) | the table (counts, rows) |
+| an Impaired service first again | the table on the corpus (hamlet-0) |
+| the search's hits in the record's order | the table (the search's hits) |
+| a missing-categories sentence in the tier's sequence | S4 |
+Each red; the files restored, sha256 equal (servicesView.js 520b37efbf28b358992d89df52850f568175e26b267ccb177548936b7f43c4c0,
+ServicesBill.jsx 65540235c40deaceb61187674ef0c42189faeff4b47440c5f42fa9744ccb9c90). The fourth plant first crashed on the
+thorp (one category) and was run again written safely: red by its arm.
+GATES BY NAME (04:01 to 04:03 UTC): the nine of Institutions' list with `organicHousesTowns`: 117 of 117; `houseDescReadCensus`
+and `proseNumerics` red with the base's own lines; THE SAMPLES' DRIFT GUARD stays red (the minted Institutions and Services
+pages stale) until the first minting; eslint clean; the signing tool EQUAL (202, 202).
+
+## FOR THE OWNER (LOOK HOUSES 7; old beside new; nothing live changes until each tab's switch)
+- Institutions: the houses stand as before (by category, A to Z); each house's "Backs" names its powers A to Z, where it
+  named the strongest backer first; its "Services" A to Z, where they stood in the record's order; the editor of who a house
+  backs lists the powers A to Z.
+- Services: the categories A to Z by their names ("Food & drink" now before "Goods & crafts"); inside a category A to Z; a
+  search's results in the same order; "Not available for a village: Goods & Crafts, Healing" A to Z.
+- HOW A READER FINDS THE STOPPED AND THE SHORT SERVICES ONCE THEY NO LONGER STAND FIRST: the page says at its head that the
+  descriptions are of ordinary times and that a row a crisis touches is marked; each such row opens its description with its
+  mark ("Stopped by ..." or "No ... reaches ..."); where a row's state is Impaired or Reduced that word stands on its line,
+  and the category's head counts them ("(12) 2 impaired"). A reader reads down a category for the mark or the word. The
+  search finds a row by its name, description and provider, not by its mark.
+
+## FOR THE OWNER'S SIGNING (LOOK HOUSES 7)
+- `MAX_BYTES` in `tests/design/organicHousesTowns.test.jsx`, 400,000 to 450,000 (P2's own hunk, 0800631531), by the chair's
+  ruling; the chair signs or strikes it on the record.
+
+## FOR THE JOINER (LOOK HOUSES 7)
+- The helper arrives on this branch by pick (421847896, f454ffcc0): at the look's join each meets its original.
+- The samples' drift guard is red on this branch from 034d8e54b9 until the first minting (the houses' Institutions and
+  Services pages stale), by the start file's order of units.
+
+## RESUME PLAN (a successor can start here alone)
+1. Fetch this branch by name and stand at its tip; `npm ci`; the signing tool EQUAL (202, 202). Read this section whole and
+   the chair's message of rulings (on the record as the entry after E-79 that names this seat's table; if not there, ask).
+2. H2 POWER, one commit, red first, as the chair ruled each row (all in `powerView.js`, names through the helper, never
+   edited): P1 the web's kinds A to Z by label, a tie of no kind under "Other" as a catch-all last (hand-built arm); P2 the
+   ties A to Z by the first name as printed, then the second; P3 the ruler first, the contenders A to Z by name whatever
+   their word; P4 the roster by the figure each row prints, largest first, equal figures A to Z, and the whole roster A to Z
+   on a page where any row prints none (the key is the printed value; count the pages that move, each face); P7 the
+   ladder's powers as the roster on that page; P5 the houses behind a power: the groups as today with an arm that their
+   sequence equals the live tab's, the houses A to Z inside; P6 the owner's panel: the ruling three by rank; "also ... in"
+   A to Z by the power's printed name (hand-built arm); lends as today; the guilds A to Z, their handlers A to Z, the
+   handlers' agents A to Z; the fronts by the house's printed label then the face's name; the boosts A to Z. The pending
+   line with counts (12 of 66; 316 of 334; the panel's 9 of 13, 8 of 13, 1 of 4, 6 of 9, 3 of 6; P4's to count). The
+   guards' pattern of this lane: the live page read with its members set in the ruled order, then put back. Plants: the
+   four of the rule, a catch-all before a named group, and one a ruled list.
+3. THE FIRST MINTING, pushed alone, its sha to the chair: `UPDATE_ORGANIC_SAMPLES=1 npx vitest run
+   tests/design/organicSamples.test.js`; proof: on each of the eight houses pages the same entries before and after, each
+   entry's markup equal, the sequence the helper's; no other page moves a byte.
+4. P3, Power's four pages, as the start file orders (the record's K5 and K6 first if named).
+
+## CLOSE
+`LOOK HOUSES 7 BUILT <this STATE's commit>`: H2's table (1751cb2bb5); H1, the helper picked (c054048f04); P2, the frozen towns
+hold Power (0800631531); H2 Institutions (034d8e54b9); H2 Services (this commit). Closed at the seat's line (its own
+estimate near 380,000 of 420,000): H2 Power, the first minting and P3 are the resume plan's.
+
 ## UNIT H2, INSTITUTIONS TAKES THE OWNER'S ORDER (the chair's rulings of the table, read before 03:00 UTC: I4, I5, I6 ruled A to Z; the rest as the table agrees)
 THE CHANGE: `src/components/organic/proving/institutionsView.js`, the one place the roll departs from the live order,
 through the helper: each roll (the houses', the fabric's) by the printed category word, then A to Z by the printed label; a
