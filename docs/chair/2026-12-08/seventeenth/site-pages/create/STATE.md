@@ -2619,3 +2619,66 @@ WALKS: `CREATE_ADVANCED_REQUESTS=1` on `sectionSearch.test.jsx` -t "point \(6\)"
 on `createAdvancedCensus.test.jsx`: 4 passed (4), exit 0 (to 23:46 UTC), the expectation unedited: NO REQUEST MOVED.
 GATES: (k)'s list, 65 green; `proseNumerics` red, identical line for line to the base's. eslint clean. Browser cases
 held 4 of 4, echo 2 of 2.
+
+### (i) THE ECHO'S MEASURE AT THE CLOSE (the reader's method, by a new lane tool `tools/echoMeasure.mjs`)
+THE TWO ECHO CASES (`e2e/create-search-echo.spec.js`) HOLD THE ORDER, NOT A TIME: the letter is painted before the
+lists' work, and a stale text opens nothing; nothing in the suite holds a time and none was added. THE LINE IS HELD BY
+THIS MEASURE: the browser's own trace (Chromium's timeline), each key sent by the input protocol without waiting on the
+page, from the keydown's dispatch on the main thread to the end of the first Paint after the key's input event; a
+production build of each tree (the rebuild guard's `proofPages.mjs build`), 1440 by 900, the page drawn afresh each run,
+one warm-up and ten runs a case; ms, the median with the worst run in brackets; every run's key was echoed and typed.
+Taken 2026-12-11 23:57 to 2026-12-12 00:04 UTC.
+| case | f9894f8f90 (before Q and R) | 201b7c4f9 (this seat's tip) |
+|---|---|---|
+| K1 "a" from rest | 52.5 (55.4) | 55.5 (103.2) |
+| K2 "a" | 54.8 (57.8) | 53.5 (65.4) |
+| K2 "b", 80 ms after "a" | 29.6 (39.5) | 29.4 (33.4) |
+| K3 the two folds opened by hand, then "a" | 22.5 (31.9) | 23.9 (30.1) |
+| K4 every group of the three folds opened by hand, then "a" | 43.6 (65.9) | 51.5 (79.3) |
+READ: every median is under the line E-16 point 3 set (100 ms), at both trees: NO STOP. What cures (c), (k) and (j) cost
+the echo: about 3 ms on K1 and 8 ms on K4 at the median (the two filter passes a key that (c) added, over the opened
+lists in K4), nothing on K2 and K3 beyond the machine's noise; one K1 run of ten at the tip went over 100 (103.2). This
+seat's K2 "b" is not the reader's (94.1 there): here the driver waits 80 ms after the first key's dispatch returns, so
+the second key lands after the first key's frame; both trees were measured the same way, so the comparison holds.
+
+### THE CLOSE OF R
+Built and pushed, each armed red first with its plants red and its files restored equal, both request walks green with
+the census unedited, the named gates green but the base's own `proseNumerics`: cure (k) (a9a713b5f) and its picture
+alone (652851610); (k)'s words in the row's case (687c7eba8, E-62 point 3); cures (f) and (j) (06d3519c1); the held
+field's edges (db40d917b) and its picture alone (9b6535b58); cures (g) and (l) (201b7c4f9); the echo's measure (i) (this
+commit). Each push's end read through a file and the remote tip read by name equal to the local. Not started, by this
+seat's context line: (m), (b), (d), (e), (h); the resume plan below. FOR THE OWNER'S SIGNING: nothing (no census row,
+golden, snapshot, stored picture, stored figure or ceiling moved; nothing stored; the pin unmoved).
+
+### RESUME PLAN (for a successor, from this section alone, with START-SITE-PAGE-CREATE-R.txt and Q's start file it binds)
+0. `npm ci`. Scratch worktrees OUTSIDE the repository with `node_modules` linked; never `git stash` (to move uncommitted
+   work across a commit made elsewhere, save `git diff` of the file to a patch in scratch and `git apply --3way` it).
+   Browser cases through a scratch config of the tree's own (chromium only, `/opt/pw-browsers/chromium`, workers 1,
+   traces off). Gates through `sh scripts/gate-tail.sh`, by name, each to its own file: the list is (k)'s above (Q's 46
+   and 20 more that read the strip, the panels, the section or the wizard). Production builds for pictures and measures:
+   `node docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs build --tree <worktree> --work <dir>`.
+1. BUILT AND TO KEEP HOLDING: (a), (c) (Q); (k) with its words in the row's case, (f) and (j), the held field's edges,
+   (g) and (l) (this seat). The bulk buttons read `narrowed` (a text, or a filter other than "All"); the one word rule is
+   `src/components/generate/searchWords.js`, and `ConstraintFolds` hands everything `searchText(typed)` while the field
+   keeps `typed`; `StripSearch` owns the clear and Escape. Every fold's insides live in `ConstraintFolds`' held map.
+2. NEXT, IN THE START FILE'S ORDER: (m), (b), (d), (e), (h). WHAT THIS SEAT READ OF EACH, not built:
+   (m) MOVES THE CENSUS: `aria-expanded` on Institutions' category heads and Trade's two heads changes the census rows'
+   open state (folded and opened), and the request walk (`tests/helpers/createCensus.js` `requests`) treats a control
+   with `aria-expanded="false"` as a disclosure to walk into at depth 1, so the walk's acts and the requests list change
+   too: re-made only by `takeAdvanced`, old beside new, and the walk of point (6) read again. The polite region belongs
+   in `ConstraintFolds` (the three labels of `DEEP_SECTIONS` and `matchWords`), written after about 500 ms of an
+   unchanged `query`, emptied with it, never per key (a timer reset on each change).
+   (b) Trade's two lists: a hand state under a text like Services' `handOpen`, the settled text opening a list that
+   holds a match (`useDeferredValue`, as the other panels), the lists' own state already held (cure (a)).
+   (d) Services: `isOpen = search ? (handOpen[k] ?? openedBy.has(k)) : !!expanded[k]` shuts a house opened by hand for
+   the frame of the first key, until `openedBy` settles; `?? (openedBy.has(k) || !!expanded[k])` keeps it (a drawn
+   house holds a match). Institutions the same with its own held collapse. Its arm is a browser case, the frame of the
+   first letter (the echo case's way); its bound is K1 to K4 under the line.
+   (e) one read of the window after the key's paint; never moves while a matching row is in view, never twice a key.
+   (h) the storage arm compares names AND values from a start it sets itself (both storages cleared and seeded in the
+   arm), the reader's plant (the text written on each key) red in the file's own run and alone.
+3. The panels' insides (Institutions on the sheet, (e3)) and section (f): SITE-PAGE CREATE P's resume plan points 2 and
+   3, untouched.
+
+SITE-PAGE CREATE R BUILT <this commit> (cures (k) with its words' case, (f), (j), (g), (l), the held field's edges, and
+(i) the echo's measure; (m), (b), (d), (e), (h) not started)
