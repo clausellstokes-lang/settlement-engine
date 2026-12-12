@@ -9153,3 +9153,53 @@ The pick-up file beside this one is kept current; this file is the record of rul
       it, with law 12 before and after, the goods brought in that moved, the wants met at home, the refused criminal
       labels and the grove's 47. A row moved by any other cause is a STOP.
   - 6. THE COUNT IS FOUR: SUPPLY 6, ENGINE STEP 2, SERVER-VEIL 20, LOOK LEDGER 9. The queue as E-124 point 6 gives it.
+- **E-127 THE OWNER ASKED HOW FAR THE RELEASE IS; THE SITE'S BACKLOG MOVED UP AND THE SCOPE HELD; UNIT 3 RULED, THE
+  TOWNSFOLK'S GOODS LEAD; THE WALKER'S CURE ACCEPTED; LOOK LEDGER 9'S BASE HELD (written 18:12 UTC on 2026-12-12).**
+  - 1. PUSH 123 LANDED at 18:06:45 UTC: the record's remote equal to its head at
+    `fc8788f3b2b482b9e921d570b23b3cb9fbad6cd3` (E-126). The hook exited 0. THE OWNER WAS TOLD in the chat at 18:06
+    UTC, with no question, the two content rulings of E-126 point 5: a criminal power puts no line on a trade list;
+    the other powers' tastes become goods, at most one a label; spices the far road's eighth; a label naming a good
+    the world lacks dropped; the grove's goods as they are.
+  - 2. HE ASKED, at 18:06 UTC: "how far are we from release?". ANSWERED in the chat at 18:09 UTC: about a week; a
+    realistic date near 2026-12-20 and the best case near 2026-12-16; what is left by block, in sittings (the site's
+    backlog 20 to 25, the dossier's look 10 to 15, the supply chains 8 to 12, the veil 2 to 3, the final assembly 4 to
+    6), about 40 to 50 hours of running at this chair's pace (some 33 sittings closed in its first 29 hours); what
+    decides the date. THREE STEPS, told as decisions, his to strike:
+    - (a) THE SITE'S BACKLOG (T-68's table, point 5 of the pick-up file's owed work) MOVES UP: it takes every other
+      place that frees, from the next one, beside the dossier's and the supply's work.
+    - (b) THE RELEASE'S SCOPE IS HELD: a new design request goes after the release unless it cures a thing that is
+      wrong. The colon is in. The writing pass on the catalogue's voice and the measure of the powers' names go after
+      the release.
+    - (c) HIS CHECKLIST as it stands, with the note that the lawyer's reading of the Terms' sentence depends on
+      nothing else and can begin now.
+  - 3. LOOK LEDGER 9'S BASE HELD (queued 17:59:34 UTC): its clone shallow on an older commit, deepened and
+    fast-forwarded to `988aa5c6c3`; the kit's and the look's files green by name; the walker and unit C's four files
+    63 of 63; the two ledgers' proofs 32 of 32; the signing tool EQUAL at 268. ONE RED NOT ON ITS LISTS, NAMED:
+    `supplyLineWordSurfaces` times out at the repository's 20 seconds on its container and passes 10 of 10 with a
+    longer limit, so it is the machine's speed and not the code's; nothing was changed for it and no timeout raised.
+    It builds the colon.
+  - 4. ENGINE STEP 2 PUSHED UNIT 2B at `1285ac73ae` (queued 18:02:52 UTC), a measure: 4 of the 525 reference rows
+    moved by unit 2, two towns' salt works and two towns' stone quarry withheld, their 43 fields listed; the stored
+    manifest red 525 of 525 at both trees, as it has stood since its last signing. MY MESSAGE OF 17:58 UTC HAD NOT
+    REACHED ITS TURN by its own events, so it measured before 2C: READ AND NOT SIGNED; the whole of E-126 point 2 sent
+    again at 18:10 UTC; the rows are measured again over the cured unit and signed then. It corrected a time of its
+    own not read from the clock. It merged the account's lane again at `86bb11b34a` and sent unit 3's proposal at
+    `e6dfe7d14`.
+  - 5. UNIT 3, WHAT IS BROUGHT IN, RULED (sent 18:11 UTC), to be built after 2C and the rows: one writer beside the
+    seam writes the account's imports whole, each good by its one printed name, asked right after the native services,
+    the authored goods below it keeping the last word; the upstream writers still run so that no stream moves; the
+    export list untouched until unit 4; no new stored field. THE FACTIONS' DEMAND PASS RETIRES ONLY ONCE THE ACCOUNT
+    CARRIES THE FACTIONS' WANTS: 3b merges the account's lane after list P's build, else a STOP. THE DEPARTURE from
+    the line of 16:48 UTC accepted: what reads only the export list or the rows is made again at unit 4. THE STORED
+    ORDER, which the prose reads for a town's leading good: no rule keeps today's leader in most towns (the best, 103
+    of 631), so plausibility decides: THE TOWNSFOLK'S GOODS FIRST, THEN MOST TAKERS, THEN A TO Z, the good that feeds
+    or serves the most people leading. The page's own order stays the owner's, by group and then A to Z. The four
+    towns at 3b today beside written, each good with its takers; the owner's city goes to him from that table.
+  - 6. SUPPLY 6 CURED THE WALKER'S RED at `1f42d5e43c` (queued 18:03:45 UTC): the three lines were list G's ruling
+    sentences on the beekeeper and the mine, reworded; no recipe field moved; the rule book and the register
+    untouched; the walker 17 of 17 and the five files 745 of 745; each old sentence red when put back. READ AND
+    ACCEPTED (sent 18:11 UTC). From here every push of its lane runs the walker by name.
+  - 7. THE COUNT IS FOUR: SUPPLY 6, ENGINE STEP 2, SERVER-VEIL 20, LOOK LEDGER 9. THE QUEUE, AMENDED by point 2 (a):
+    the next place that frees goes to T-68's table (its first seat: the Create lane's reader, cure (d)'s diff and the
+    fifth case); then LOOK PEOPLE 4 once K7 and the colon are built; then SERVER-VEIL CHECK 3 after the veil's last
+    builder; then the site's backlog and the dossier's and supply's next seats in turn, one place each.
