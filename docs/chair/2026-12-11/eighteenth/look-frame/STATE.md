@@ -133,6 +133,10 @@ THE PLANTS (each an edit, run with `-t 'RAIL SHUT'`, the file restored and its s
 | PL12 a ribbon that is not the record's (the band's file replaced by the shade's) | byte for byte | THE RIBBON IS TWO FILES |
 | PL13 the key read on a visitor's page | none there | A VISITOR'S PAGE |
 | PL14 the key read on the phone | none there | ON THE PHONE |
+THE CHAIR'S MESSAGE OF 06:43 UTC (it reached this seat at 07:13 UTC, after the close; its rulings were read on the record before
+the build): one thing more armed at 07:14 UTC, A VISITOR'S PAGE SHUT AND RELOADED OPENS OPEN (the arm mounts the page again after
+the shut and holds it open, with no key read or written across both visits); `-t 'RAIL SHUT'` 7 of 7; plant PL13 (the key read on
+a visitor's page) reds it, the part restored, sha256 equal (844c12ce...).
 GATES (CONFIRMED, by name, through `gate-tail.sh`, on the tree of the commit): `dossierRailLive` 28 of 28 with the ten look files,
 147 of 147 (`organicSamples` green: no sample page moved); `sectionListLive` whole, 26 of 26; THE EIGHTEEN WALKERS the base's 5
 files and 10 tests, the same set by test name, no line naming the part or the new files, with `aiMediaProvenance` green beside

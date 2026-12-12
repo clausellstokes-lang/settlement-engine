@@ -417,6 +417,9 @@ describe('THE RAIL SHUT (unit R2): the ribbon, the device\'s memory, a visitor\'
     expect(isShut(container), 'a visitor finds it open').toBe(false);
     await press(container);
     expect(isShut(container)).toBe(true);
+    cleanup();
+    const again = await mount(partOf(P, k, handlersOf(k))); // the page reloaded: the shut was that visit's alone
+    expect(isShut(again.container), 'shut and reloaded, a visitor finds it open').toBe(false);
     expect(calls, 'no key read or written').toEqual([]);
   }, 120000);
 
