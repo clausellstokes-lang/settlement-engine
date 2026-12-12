@@ -1,3 +1,73 @@
+# LOOK LEDGER 12 (the eighteenth chair; `git rev-parse HEAD` at seating: 6fe6aee2a521647e7ec31573254be327b1bb4b3d; seated 2026-12-12, the first clock read 21:53 UTC; this section written from 22:16 UTC)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-12.txt` on the record (its first paragraph ends "written
+21:46 UTC on 2026-12-12)", checked; the record at d3e20989be); COMMON-EIGHTEENTH read whole; LOOK LEDGER 11 below read whole; by
+search LOOK LEDGER 10, LOOK LEDGER 8's K7 measures, its "Also earned" measure and the rulings of 17:19 UTC; START-LOOK-LEDGER-9 whole;
+START-LOOK-LEDGER-8's NOT YOURS, STATE and YOUR CONTEXT LINE; E-34, E-49 point 1 (c), E-115 point 3 (l), E-116 point 4 (b), E-123
+point 4, E-137 point 3, E-139 point 2, E-140. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 21:53 to 22:04 UTC)
+The clone was shallow and stood on a4d91908b3: deepened, a strict ancestor of the tip (911 behind, 0 ahead) with a clean worktree;
+fetched by the explicit refspec, fast-forwarded --ff-only; HEAD equal to the expected tip letter for letter. `npm ci` exit 0. By
+name: the kit and look set (`organicOneForm`, `organicDevices`, `sectionFoldKit`, `negativeAssertionAnchor.walker`, `organicSamples`,
+`lookOrder`, `ledgerLinkForm`, `verbHintPlace`) with the arms `supplyDisruptedWord` and `hamperInstitutionWord`: 104 of 104; the two
+ledger guards 32 of 32 (433 s); `signing-red-set.mjs` "RED 277 rows; LIST 277 rows." EQUAL. THE REDS AT THE BASE by name: as LOOK
+LEDGER 9's and LOOK LEDGER 8's STEP 1, plus the edge bundles' 7 freshness and reproducibility guards; named, not run here. No more.
+
+## UNIT K7 OF THE KIT (E-105 point 6 (b) (i); built as ruled at 17:19 UTC, E-123 point 4 (c); CONFIRMED, the commit is this section's own)
+THE LAST VARIANT, MEASURED INSIDE THE BUILD: the narrow target anchored to the bottom of its line (`bottom: 0`, the verb's width,
+44 px tall, reaching up and not down), beside today and the narrow target centred, in the container's Chromium at 1440 and 390,
+over Power's four pages (the houses' lane at ff035b0a22) and People's four (the people's lane at 0bbf67c88e), as minted, the rule
+added as a style tag. Covered sample points: every 4 px over each line fragment of every other control (`a[href]`, `button`,
+`summary`, `[tabindex]`, fields), a point counted where the hit lands on a verb; sticky and fixed set static. Scratch tool
+`k7probe.cjs`, not on the lane (described in the RESUME PLAN).
+| Covered points (in the row before) | Today | Narrow, centred | Narrow, anchored to the bottom |
+|---|---|---|---|
+| Power, folds as minted | 122 (122) | 546 (290) | 578 (578) |
+| Power, every fold open | 0 | 256 (0) | 0 |
+| People, folds as minted | 449 (449) | 1,165 (545) | 2,457 (1,359) |
+| People, every fold open | 0 | 366 (0) | 1,098 (0) |
+| 9x9 grid over each verb's 44 px square landing on it, 1440 / 390 | 36% / 36% | 36% / 36% | 27% / 27% |
+THE BOTTOM-ANCHORED TARGET COVERS MORE THAN TODAY on Power (folds as minted) and on People (both states): where a lead line runs to
+two or three lines, 44 px upward reaches the line above in the same paragraph and the row before. SO, BY THE RULING, THE NARROW
+VARIANT IS BUILT, and where it covers more than today is named here: Power at 1440, the members' names under a lead line (90 to 119
+points a city page, 38 a thorp's) and at 390 the house names of the row before (50 to 96); People's city at 390 the "Go to" links
+(356 points, folds open or shut) and the folds' summaries of the row before (254, folds shut); People's city at 1440 two names (32);
+People's thorp at 390 one link (10). Lifting other controls: NOT BUILT. The narrow target is today's press target (the grid equal).
+THE RULE, in `src/styles/organicDevices.css` after the `.lk-verb` rule and nowhere else, two lines and their comment:
+`p .lk-verb { min-height: 0; position: relative; }` and `p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%;
+top: 50%; height: 2.75rem; transform: translateY(-50%); }`.
+THE ARM, NEW: `tests/ui/verbLineTarget.test.js`, 5 tests, laying the kit's sheet as `sectionFoldKit` does: (1) in a paragraph the
+verb's least height is undone and it frames the target; (2) the target 44 px tall, as wide as the verb, centred, and drawing
+nothing; (3) the verb's own rule keeps 2.75rem and only the paragraph's rule undoes it; (4) no other sheet under `src/styles` or
+`src/components/organic` sets a verb's height or target. RED AT THE BASE: 4 of 5 (clause (4) green there by construction). GREEN AT
+THE TIP: 5 of 5. PLANTS (each taken out, the file's sha256 equal): P1 the least height kept (2 red); P2 no target (2); P3 the
+target 2rem (1); P4 a rule undoing a verb's height in a verbline, not a paragraph (1); P5 the target drawn (1); P6 a target rule in
+the ledger's sheet (1).
+A REAL BROWSER'S MEASURE BESIDE THE ARM (the tests' own DOM draws no height): the lead line of a row with a verb, with the rule,
+26.09 px at 1440 (44 today) on Power and People, as a row without one; at 390 46.56 (67.28 today) on Power; the verb's box
+18.13 px at 1440 and 17.42 at 390 (44 today).
+THE PIXEL PROOF (scratch `pixproof.cjs`: full page, 1440 and 390, deviceScaleFactor 1, old beside new): this lane's 37 pages
+minted again in the tree (not committed here; THE MINTING follows, pushed alone) against the base's, and the houses' 12, the
+people's 4 roll pages and the frame's 14 (at 49691ff02d) as minted against the same with the rule added: 134 comparisons, 110
+identical to the pixel; the 24 that move are exactly the 12 pages that hold a verb in a paragraph, at both widths: here the six
+overview pages (the crisis line; 5 or 6 px shorter at 1440, 25 or 26 at 390), Power's four (18 to 54 px at 1440, 20 to 62 at 390),
+People's city (4,831 to 3,703 at 1440; 6,897 to 5,592 at 390) and People's thorp (same height, its rows rise). TEXT PROOF: each of
+the 37 pages differs from the base by the one inserted rule and nothing else.
+GATES BY NAME at the tip: `verbLineTarget`, `organicOneForm`, `organicDevices`, `sectionFoldKit`, `verbHintPlace`, `organicVerb`,
+`organicInfoPill`, `negativeAssertionAnchor.walker`, `organicSamples` (green with the pages minted in the tree; RED BY DESIGN at
+this commit, the drift guard alone, until the minting), `lookOrder`, `ledgerLinkForm`: 118 of 118. eslint clean on the arm.
+`signing-red-set.mjs` after: "RED 277 rows; LIST 277 rows." EQUAL.
+
+## FOR THE OWNER (LOOK LEDGER 12)
+A row whose first line carries a verb ("Holds power", "Pin", "Open the Crisis tab") is now as tall as a row without one: Power's
+city page 54 px shorter at desk width, People's city page 1,128 px shorter at desk width and 1,305 at phone width. The verb is
+pressed exactly where it was pressed before.
+
+## FOR THE FAMILIES (LOOK LEDGER 12)
+K7: the commit that carries this section first (its sha is written here at the next push, and sent to the chair at once): `git
+cherry-pick <K7>` (the STATE hunk conflicts on a family's branch: take the family's own STATE). It changes the kit's sheet and adds
+one test; every page that inlines the kit's sheet is minted again on the family's own lane.
+
 # LOOK LEDGER 11 (the eighteenth chair; `git rev-parse HEAD` at seating: b20bf89b05505f532c6cb5e0a955d443d86be660; seated 2026-12-12, the first clock read 20:36 UTC; this section written from 20:44 UTC; CLOSED `LOOK LEDGER 11 BUILT 1a082fb120`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-11.txt` on the record (its first paragraph ends "written
 20:30 UTC on 2026-12-12)", checked; the record at 48046c230f); COMMON-EIGHTEENTH read whole; LOOK LEDGER 10 below read whole;
