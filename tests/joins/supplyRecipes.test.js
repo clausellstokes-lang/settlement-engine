@@ -408,8 +408,9 @@ describe('supplyRecipes: LIST G, A GROUND GIVES RAW GOODS AND CONDITIONS ONLY (E
   });
 });
 
-/** LIST W (the chair's rulings of 16:48 UTC on 2026-12-12): a good held for the chair's count, outside the law until ruled. */
-const W_HELD = { animal_feed: 'held for a count of two forms (the chair, 16:48 UTC)' };
+/** LIST W (the chair's rulings of 16:48 UTC on 2026-12-12): a good held for the chair's count, outside the law until ruled. EMPTY
+ * since unit AF (E-123 point 2 (b)): animal feed, the one good held, is raw and given by four grounds. */
+const W_HELD = {};
 
 describe('supplyRecipes: LIST W, THE WORLD CLOSES (E-104 point 4 (f), amended by the far road, E-107 point 2 (f); the chair, 16:48 UTC)', () => {
   const carriedGood = (g) => carried(g) && !isClass(g);
@@ -439,6 +440,11 @@ describe('supplyRecipes: LIST W, THE WORLD CLOSES (E-104 point 4 (f), amended by
     expect(SUPPLY_GROUNDS.date_palms.gives).toEqual(['dates']);
     for (const id of ['druid_circle', 'elder_grove_council']) expect(SUPPLY_RECIPES[id].uses, id).toEqual([['ritual_components'], ['sacred_wood']]);
     expect(SUPPLY_RECIPES.woodcarver.uses).toEqual([['sacred_wood']]);
+  });
+  test('UNIT AF (E-123 point 2 (b), form (a)): ANIMAL FEED IS RAW, given by grazing land, alpine pasture, grain fields and the fertile floodplain and by no other ground; no house makes it', () => {
+    expect(SUPPLY_GOODS.animal_feed.kind).toBe('raw');
+    expect(Object.keys(SUPPLY_GROUNDS).filter((k) => SUPPLY_GROUNDS[k].gives.includes('animal_feed')).sort()).toEqual(['alpine_pasture', 'fertile_floodplain', 'grain_fields', 'grazing_land']);
+    expect(ENTRIES.filter(([, r]) => r.makes.includes('animal_feed') || (r.toOrder ?? []).includes('animal_feed')).map(([id]) => id)).toEqual([]);
   });
 });
 

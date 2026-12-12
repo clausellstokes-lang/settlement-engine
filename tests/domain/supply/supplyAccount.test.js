@@ -789,6 +789,16 @@ describe('the arms of law', () => {
     expect(mine.goods.precious_metals).toBe(undefined);
     expect(mine.grounds.gemstone_deposits.use).toBe('worked');
   });
+  it('UNIT AF (E-123 point 2 (b)): ANIMAL FEED IS RAW AND THE PASTURE GIVES IT: a pasture village\'s stables feed at home and bring nothing in; with no stable the feed is sold, having no other end', () => {
+    const fed = supplyAccount(town(['stable_yard'], { grazing_land: 'sound' }));
+    expect(fed.goods.animal_feed).toMatchObject({ makers: [{ key: 'grazing_land', kind: 'ground' }], takers: ['stable_yard'], ends: ['used'], pool: 'may' });
+    expect(fed.houses.stable_yard.state).toBe('sound');
+    expect(importOf(fed, 'animal_feed')).toBe(null);
+    expect(importOf(fed, 'grain')).toEqual({ good: 'grain', takers: ['households'] }); // the townsfolk's, never the stable's
+    const none = supplyAccount(town([], { alpine_pasture: 'sound' }));
+    expect(exportOf(none, 'animal_feed')).toEqual({ good: 'animal_feed', makers: ['alpine_pasture'], because: 'noTaker' });
+    expect(none.must).toContain('animal_feed');
+  });
   it('THE TABLES AS THE DATA MODULES HOLD THEM TODAY are what the account reads by default', () => {
     expect(SUPPLY_TABLES.goods).toBe(SUPPLY_GOODS);
     expect(SUPPLY_TABLES.households).toBe(HOUSEHOLD_NEEDS);

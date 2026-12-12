@@ -50,6 +50,8 @@ export const SUPPLY_GOODS = Object.freeze({
   // ── RAW: as a ground gives it
   alum: good('Alum', 'raw', ['Alum']),
   amber: good('Amber', 'raw', ['amber']),
+  // UNIT AF (E-123 point 2 (b), form (a)): raw, fodder, hay and grain as the land gives it; given by four grounds.
+  animal_feed: good('Animal feed', 'raw', ['animal feed']),
   ash_wood: good('Ash wood', 'raw', ['Ash wood']),
   camels: good('Camels', 'raw', ['camels', 'camel_herds', 'Draft camels']),
   clay: good('Clay', 'raw', ['Clay', 'Clay and ceramics materials (local clay pits exhausted)']),
@@ -108,7 +110,6 @@ export const SUPPLY_GOODS = Object.freeze({
   yew_wood: good('Yew wood', 'raw', ['Yew wood']),
 
   // ── WORKED: made to be made into something else
-  animal_feed: good('Animal feed', 'worked', ['animal feed']),
   arrow_shafts: good('Arrow shafts', 'worked', ['Arrow shafts']),
   bar_iron: good('Iron', 'worked', ['iron', 'iron bars', 'Refined iron', 'Refined iron ingots', 'Refined ingots', 'Iron (weapons)']),
   beeswax: good('Beeswax', 'worked', ['Beeswax', 'Refined beeswax', 'candle wax']),
