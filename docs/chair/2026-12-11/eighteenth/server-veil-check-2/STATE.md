@@ -49,7 +49,7 @@ pushed. About 70 served rows, each read on up to seven roads.
 | R8 the two sides agree | SV STANDS (so far) | 138 comparisons, the chain against the client, 0 differ; the twin's pins: the lane's arm files green alone |
 | R9 nothing else moved | (a) SV STANDS (below); (b) the hash run started 10:16 UTC | |
 | R10 the catalogue and the owner's table | SV STANDS | below |
-| R11 the builders' plants | (running, 20 plants) | |
+| R11 the builders' plants | SV STANDS | every arm file STATE names green alone at the tip (28 files, 458 of 458); 20 plants (SERVER-VEIL 16: 5, 17: 6, 18: 9), each applied in a scratch worktree of the tip, its arm run by name, red, taken out, the planted file's sha256 read equal; UNMARKED's plant reds its arm and the six inverted cases; one plant's first form of the reader's own did not reach its arm's cases, and its second form (every drawn power's entry left out) is red |
 | R12 three red files at the lane's base | (a) read and ruled (by message); (b) THE RELEASE LINE'S (below); (c) named, not read | |
 | R13 finds outside the table | SV DOES NOT STAND (a find, by message; ruled by the chair) | |
 
