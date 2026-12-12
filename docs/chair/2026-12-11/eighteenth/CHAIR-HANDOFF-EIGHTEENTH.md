@@ -9833,3 +9833,43 @@ The pick-up file beside this one is kept current; this file is the record of rul
     SERVER-VEIL 21. SITE-PAGE CREATE V sits when a place frees.
   - 8. THE QUEUE: SITE-PAGE CREATE V at the next free place; LOOK PEOPLE 4 and the houses' next seat once K7 is built
     on the look's lane; then the site's backlog, every other place.
+- **E-138 THE VEIL'S THIRD READER CLOSED BEFORE ITS SUCCESSOR SAT, AND E-137 POINT 5 IS CORRECTED; THREE BUILDERS
+  SEATED; THE COUNT FOUR (written 21:07 UTC on 2026-12-12).**
+  - 1. PUSH 134 LANDED at 21:01 UTC: the record's remote equal to its head at
+    `2bea3f25f8cf0dbcfd9888cf7398708960694e1b` (E-137 and three start files). The hook exited 0.
+  - 2. SERVER-VEIL CHECK 3 CLOSED, `SERVER-VEIL CHECK 3 READ 0ca1c3b42c`, queued at 20:56 UTC; its message reached the
+    chair at 21:05 UTC. Idle, nothing unpushed, its scratch outside the repository; about 406,000 by the harness's
+    count against its own estimate of 320,000.
+    - ITS ROWS: C1 R1 (a), C2 R1 (b), C3 R2 FROZEN, C4 R3 NARRATED, C5 R13, C7 R12 (a), C9 (a), C10, C11, C12 and C13
+      SV STANDS. C6 R4, C8 (narrowly), C15, C16 and C17 SV DOES NOT STAND. C14: finds by message, and a question of
+      two rulings' words, ruled by message (E-135 point 3).
+    - C9 (b) SV STANDS: its hash run, the second reader's tip `38d5380df1` against `ab0e8ee077`, both chains, the
+      lane's 240 records and its own 570, 116 of 116 jobs, 0 differences and 0 missing on every road; its own made
+      records differ only where a cure's branch takes them.
+    - NOT READ: the release line's corpus ratchet; whether a built page reaches the load-order fault (the builder's,
+      by the chair's word); C14 beyond what was sent, at its line.
+    - ITS STATE, read by the chair for form: each row its letter and its word, every particular by message. NOTHING OF
+      THE VEIL HAS SHIPPED.
+  - 3. E-137 POINT 5 IS CORRECTED, by the chair's own rule. The reader had already closed when that entry was written;
+    its close reached the chair after SERVER-VEIL 21 sat. So SERVER-VEIL 21 SAT AFTER THE READER'S CLOSE, not before
+    it, and its start file's words that the reader is still reading and that it sits before the close do not hold. The
+    seat was told by message at 21:06 UTC: no further row comes from the reader, and its order and parts stand
+    unchanged. E-137 point 7's count is corrected with it: three with ENGINE STEP 4 and SERVER-VEIL 21, and four with
+    SITE-PAGE CREATE V (point 4).
+  - 4. SEATED:
+    - ENGINE STEP 4 at 21:01 UTC on 2026-12-12, `session_01FE9mEwwmRGksv1BMkLoWg9`, on `lane/engine-step-2026-12-12`
+      at `127783f213`, ENGINE STEP 3 idle with nothing unpushed.
+    - SERVER-VEIL 21 at 21:04 UTC on 2026-12-12, `session_01FE9mEsdUUmNoAkpQL61LxA`, on `lane/server-veil-2026-12-06`
+      at `ab0e8ee077`, SERVER-VEIL 20 idle with nothing unpushed. Its seating message carries every particular by
+      message alone: the third reader's finds and message FOR THE BUILDER, the chair's rulings on them, the earlier
+      parts they rest on, and THE ORDER of its cures (the load-order fault; then C17 with C6, C15 and the fail-closed
+      form inside it; then C16; then C8; then the proofs once). No file does. A copying slip in one of its parts was
+      corrected to the seat by message at 21:05 UTC.
+    - SITE-PAGE CREATE V at 21:06 UTC on 2026-12-12, `session_01FE9mEtD8YPrTyRPUHsWCoR`, on
+      `lane/site-page-create-2026-12-08` at `8dbd0d7973`, SITE-PAGE CREATE U idle with nothing unpushed, in the place
+      the reader's close freed.
+  - 5. A HEAD CORRECTED: the chair's message recorded at 19:55 UTC (E-135 point 3) was sent at 19:54 UTC; its head ran
+    ahead. The clock is read immediately before each head.
+  - 6. THE COUNT: four. LOOK LEDGER 11; ENGINE STEP 4; SERVER-VEIL 21; SITE-PAGE CREATE V.
+  - 7. THE QUEUE: LOOK PEOPLE 4 and the houses' next seat once K7 is built on the look's lane; a fourth reader of the
+    served veil once SERVER-VEIL 21 closes BUILT; then the site's backlog, every other place.
