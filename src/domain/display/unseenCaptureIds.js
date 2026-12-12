@@ -265,7 +265,7 @@ const pruneEdits = (c) => {
 /**
  * A FIELD THE MAKER HID ON A CARD IS NOT SERVED, WHATEVER ROAD THE MAKER TOOK TO HIDE IT (217 :: `_gallery_veil_fields`'
  * twin, the same rules in the same order): the share's hides read as the page reads them (readShareVeil, clampVeilDeltas,
- * resolveVeil, over no default), each field resolved dropped from every card the page keys so, as applyVeil drops it, with a
+ * resolveVeil, over the default set's criminal-faction row, on every share, marked or not), each field resolved dropped from every card the page keys so, as applyVeil drops it, with a
  * house's services and people, the edit entries of a field removed and every composed field that holds a removed text. An
  * event without an id or a name: a hide resolves against the served event's own key and, but in a frozen copy, the stored
  * event's key; a hide that resolves by neither fails closed (that field leaves every such event of the copy); a hide taken
@@ -273,20 +273,36 @@ const pruneEdits = (c) => {
  * @param {unknown} served @param {unknown} stored @param {unknown} overrides @param {boolean} [frozen] @returns {unknown}
  */
 export function veilFieldsOf(served, stored, overrides, frozen = false) {
-  if (!isRec(served) || !isRec(overrides) || !isRec(overrides.$veil)) return served;
+  if (!isRec(served)) return served;
   /** @type {Record<string, { floor: ReadonlyArray<string>, fields: Record<string, ReadonlyArray<string>> }>} */
   const kinds = /** @type {any} */ (CARD_KINDS);
   const anyFloor = new Set(Object.values(CARD_KINDS).flatMap((k) => k.floor));
+  // C17's default rows, part B (galleryVeil.js :: defaultVeilFor, its criminal-faction row), on every share, marked or not
+  /** @type {string[]} */
+  let hid = [];
+  for (const path of [['powerStructure', 'factions'], ['factions']]) {
+    const l = listAt(served, path);
+    for (const f of Array.isArray(l) ? l : []) {
+      if (!isRec(f) || typeof f.category !== 'string' || f.category.toLowerCase() !== 'criminal') continue;
+      const id = veilCardId('faction', f);
+      if (typeof id !== 'string' || !id) continue;
+      for (const fld of ['members', 'goals', 'conflicts', 'description']) {
+        const t = `field:faction:${id}:${fld}`;
+        if (t.length <= 300) hid = [...hid.filter((x) => x !== t), t];
+      }
+    }
+  }
+  /** @type {Record<string, any>} */
+  const ov = isRec(overrides) ? overrides : {};
   /** @type {[string, boolean][]} */
-  const cards = Object.entries(overrides).filter(([k, v]) => k !== '$veil' && isRec(v) && v.revealDm === false).map(([k]) => [`card:npc:${k}`, true]);
+  const cards = Object.entries(ov).filter(([k, v]) => k !== '$veil' && isRec(v) && v.revealDm === false).map(([k]) => [`card:npc:${k}`, true]);
   /** @type {Map<string, boolean>} */
   const last = new Map();
-  for (const d of Array.isArray(overrides.$veil.deltas) ? overrides.$veil.deltas : []) {
+  const veil = isRec(ov.$veil) ? ov.$veil : {};
+  for (const d of Array.isArray(veil.deltas) ? veil.deltas : []) {
     if (!isRec(d) || typeof d.hidden !== 'boolean' || typeof d.address !== 'string' || d.address.length > 300 || !ADDRESS_RE.test(d.address)) continue;
     last.delete(d.address); last.set(d.address, d.hidden);
   }
-  /** @type {string[]} */
-  let hid = [];
   /** @type {string[]} */
   let exc = [];
   for (const [addr, hide] of [...cards, ...[...last].slice(-2000)]) {

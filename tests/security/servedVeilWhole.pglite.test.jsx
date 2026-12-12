@@ -304,13 +304,15 @@ describe('R13: a name the town hides is hidden in a revealed person\'s fields as
     // (c) the whole-share switch, a person revealed beside it and the control (no person revealed)
     for (const ov of [REVEAL(), writeShareVeil({}, [])]) {
       const s = await serve(rec, ov);
+      // 217 (17), part B: the default set's rows leave every share, a Reveal DM share included, as the page withholds them
+      const veiled = async (v) => sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(v), JSON.stringify(rec), JSON.stringify(ov)]);
       await served.q('update public.settlements set gallery_share_dm = true where public_slug = $1', [s.slug]);
       const g = await served.anon(async () => (await served.q('select data from public.get_gallery_dossier($1)', [s.slug]))[0].data);
-      expect(g, 'Reveal DM: the gallery read').toEqual(await asBuilt(true, ov, false));
+      expect(g, 'Reveal DM: the gallery read').toEqual(await veiled(await asBuilt(true, ov, false)));
       await chain.exec('set role authenticated'); await chain.exec(`set test.uid = '${READER}'`);
       let imp;
       try { imp = (await served.q('select data from public.import_gallery_dossier($1)', [s.slug]))[0].data; } finally { await chain.exec('reset role'); await chain.exec("set test.uid = ''"); }
-      expect(imp, 'Reveal DM: the import').toEqual(await asBuilt(true, ov, true));
+      expect(imp, 'Reveal DM: the import').toEqual(await veiled(await asBuilt(true, ov, true)));
     }
     // (e) no person revealed: an entry that reveals nobody, and none
     for (const ov of [writeShareVeil({ npc_1: { revealDm: false } }, []), writeShareVeil({}, []), {}]) {
@@ -450,8 +452,8 @@ describe('R4: an event without an id or a name', () => {
         expect(await sql('select public._gallery_unseen_veil_addresses($1::jsonb, $2::jsonb, $3::jsonb) as r', [JSON.stringify(ov), JSON.stringify(rec), JSON.stringify(pub)]), 'the addresses')
           .toEqual(unseenVeilAddresses(clone(ov), rec, pub));
       }
-      expect(await sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(pub), JSON.stringify(rec), JSON.stringify({ npc_9: { revealDm: true } })]), 'a share with no veil')
-        .toEqual(pub);
+      expect(await sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(pub), JSON.stringify(rec), JSON.stringify({ npc_9: { revealDm: true } })]), 'a share with no veil: the default set alone')
+        .toEqual((pub.powerStructure?.factions || []).some((f) => String(f.category).toLowerCase() === 'criminal') ? veilFieldsOf(pub, rec, { npc_9: { revealDm: true } }) : pub);
     }
   }, 600_000);
 });
@@ -564,5 +566,56 @@ describe('THE FAIL-CLOSED FORM: a hide of an event without an id or a name that 
     expect(said([s.gallery.data, s.link.dossier, s.pages], ['heron nested', 'comet was seen']), 'the fields served').toEqual([]);
     const c = await serve(R4TOWN(), HIDE(R4TOWN(), [[2, 'description']]));
     expect(said([c.gallery.data, c.link.dossier], ['comet was seen', 'bought the mill']), 'the resolved control').toEqual(['bought the mill']);
+  }, 600_000);
+});
+
+/** C17's default rows, part B: a criminal power's depth, and a public power and house beside it; a composed field quoting it. */
+const BTOWN = () => ({
+  name: 'Kettlewick', tier: 'town', thesis: 'Kettlewick lives by the kiln.',
+  pressureSentence: 'Rumour has it: Hand words uniform twentyone here. Nobody says more.',
+  powerStructure: { factions: [
+    { faction: 'Kiln Guild', category: 'civic', power: 50, isGoverning: true, desc: 'Guild words sierra nineteen here.', goals: ['Guild goal tango twenty'] },
+    { faction: 'Ashen Hand', category: 'Criminal', power: 20, desc: 'Hand words uniform twentyone here.', goals: ['Hand goal victor twentytwo'],
+      agenda: 'Hand agenda whiskey twentythree', conflicts: ['Hand conflict xray twentyfour'] },
+  ] },
+  institutions: [{ name: 'Kiln Hall', category: 'civic', description: 'House words yankee twentyfive here.' }],
+  npcs: [{ id: 'npc_7', name: 'Ora Pell', role: 'Kilnmaster', personality: 'steady' }],
+  history: { historicalEvents: [{ name: 'The Cracking', type: 'disaster', yearsAgo: 3, description: 'The great kiln cracked.' }] },
+  conflicts: [],
+});
+const HAND = ['uniform twentyone', 'victor twentytwo', 'whiskey twentythree', 'xray twentyfour'];
+const PUBLIC = ['sierra nineteen', 'tango twenty', 'yankee twentyfive'];
+const handId = (rec) => CARD_KINDS.faction.idOf(galleryPayloadFor(rec, { shareDm: false }).powerStructure.factions[1]);
+
+describe('C17\'s default rows, part B: a default row the maker leaves standing is a hide the maker took', () => {
+  it('a criminal power\'s depth is not served on any road, a share with no veil mark and a frozen copy included; a public power and house are served', async () => {
+    const rec = BTOWN();
+    for (const [label, ov] of [['no veil mark', {}], ['marked, no delta', writeShareVeil({}, [])]]) {
+      const s = await serve(rec, ov);
+      expect([...allRoads(s), ['the pages', s.pages]].map(([l, v]) => [l, said(v, HAND)]).filter(([, w]) => w.length), `withheld (${label})`).toEqual([]);
+      expect(allRoads(s).map(([l, v]) => [l, said(v, PUBLIC).length]), `served (${label})`).toEqual(allRoads(s).map(([l]) => [l, PUBLIC.length]));
+    }
+    const f = await serve(rec, writeShareVeil({}, [], { mode: 'snapshot', at: AT, snapshot: galleryPayloadFor(rec, { shareDm: false }) }));
+    expect(said([f.gallery.gallery_member_overrides?.$veil?.snapshot, f.pages[0]], HAND), 'the frozen copy and its page').toEqual([]);
+    expect(said(f.gallery.gallery_member_overrides?.$veil?.snapshot, PUBLIC), 'the frozen copy serves the public cards').toEqual(PUBLIC);
+  }, 600_000);
+
+  it('a default the maker took back (hidden false) is served on every road; the rest of the power\'s depth is not', async () => {
+    const rec = BTOWN();
+    const s = await serve(rec, writeShareVeil({}, [{ address: `field:faction:${handId(rec)}:description`, hidden: false }]));
+    expect(allRoads(s).map(([l, v]) => [l, said(v, HAND)]), 'served').toEqual(allRoads(s).map(([l]) => [l, ['uniform twentyone']]));
+  }, 600_000);
+
+  it('the twin: the client answers as the chain over the default rows, marked or not, taken back, and as a frozen copy', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    const rec = BTOWN();
+    const pub = await sql('select public._gallery_sanitize_public_json($1::jsonb) as r', [JSON.stringify(rec)]);
+    for (const ov of [{}, null, { npc_7: { revealDm: false } }, writeShareVeil({}, []), writeShareVeil({}, [{ address: `field:faction:${handId(rec)}:goals`, hidden: false }])]) {
+      for (const frozen of [false, true]) {
+        const got = await sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, $4) as r', [JSON.stringify(pub), JSON.stringify(rec), JSON.stringify(ov), frozen]);
+        expect(got, JSON.stringify(ov)).toEqual(veilFieldsOf(pub, rec, ov, frozen));
+        expect(said(got, HAND).length, 'the chain withholds').toBeLessThan(HAND.length);
+      }
+    }
   }, 600_000);
 });

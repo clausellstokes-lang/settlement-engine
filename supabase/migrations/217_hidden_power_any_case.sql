@@ -1763,6 +1763,8 @@ $$;
 -- stored event; never by a list's position in a frozen copy; a hide that resolves by neither FAILS CLOSED: that field
 -- leaves every event without an id or a name of the copy (errs toward hiding); a hide taken back on such an event does
 -- not spare it from a class switch (errs toward hiding). A copy whose share carries no hide is served as it comes.
+-- (SERVER-VEIL 22, C17's default rows, part B) the default set's criminal-faction row is read on every share, marked or not,
+-- before the share's hides, as the page reads it.
 create or replace function public._gallery_veil_kinds()
 returns jsonb
 language sql
@@ -1835,9 +1837,31 @@ declare
   removed text[] := '{}';
   texts text[];
 begin
-  if jsonb_typeof(served) is distinct from 'object' or jsonb_typeof(overrides) is distinct from 'object'
-     or jsonb_typeof(overrides -> '$veil') is distinct from 'object' then
+  if jsonb_typeof(served) is distinct from 'object' then
     return served;
+  end if;
+  -- C17's default rows, part B (galleryVeil.js :: defaultVeilFor, its criminal-faction row): a share carries the one default
+  -- set whether or not it is marked (a share with no veil mark is read as one marked with the default set, on every road);
+  -- each power of the copy whose category, lower-cased, is criminal has its depth hidden, keyed as the page keys it; the
+  -- share's hides resolve over them in the page's order (hidden false takes a field back)
+  for c in
+    select f.v from unnest(array['{powerStructure,factions}', '{factions}']::text[]) with ordinality as h(path, o)
+     cross join lateral jsonb_array_elements(case when jsonb_typeof(served #> h.path::text[]) = 'array' then served #> h.path::text[] else '[]'::jsonb end)
+           with ordinality as f(v, ord)
+     where jsonb_typeof(f.v) = 'object' and jsonb_typeof(f.v -> 'category') = 'string'
+       and translate(f.v ->> 'category', 'CRIMNAL', 'crimnal') = 'criminal'
+     order by h.o, f.ord
+  loop
+    id := public._gallery_veil_card_id('faction', c);
+    continue when id is null or id = '';
+    foreach fld in array array['members', 'goals', 'conflicts', 'description'] loop
+      t := 'field:faction:' || id || ':' || fld;
+      continue when char_length(t) + (select count(*) from regexp_split_to_table(t, '') as ch(v) where ascii(ch.v) > 65535) > 300;
+      hid := array_append(array_remove(hid, t), t);
+    end loop;
+  end loop;
+  if jsonb_typeof(overrides) is distinct from 'object' then
+    overrides := '{}'::jsonb;
   end if;
   -- the share's hides as the page reads them: a member entry that reveals nothing is its card's hide; then each address's
   -- last hide in the order of its last writing, the newest 2000; then resolved in that order

@@ -22,6 +22,7 @@ import { toPublicSafe, publicVeiledRecordOf, recordWithRoleTitlesFollowed } from
 import { applyUserEdit } from '../../src/domain/userEdits.js';
 import { replaceOustedNpcs } from '../../src/domain/worldPulse/successorNpc.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
@@ -311,7 +312,8 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
       const edited = withRolesRewritten(whole.born[i]);
       const plain = JSON.parse(JSON.stringify(toPublicSafe(whole.born[i])));
       const served = await whole.dossier(`close-edit-${i}`);
-      expect(sorted(served), `born ${i}`).toBe(sorted(JSON.parse(JSON.stringify(toPublicSafe(edited)))));
+      // 217 (17), part B: the default set's rows leave the served copy as the page withholds them
+      expect(sorted(served), `born ${i}`).toBe(sorted(veilFieldsOf(JSON.parse(JSON.stringify(toPublicSafe(edited))), edited, null)));
       for (const c of served.npcs) {
         const was = plain.npcs.find((p) => p.id === c.id);
         const own = whole.born[i].npcs.find((p) => p.id === c.id);
@@ -353,11 +355,13 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
   });
 
   it('server == client (toPublicSafe) on the town and on born towns of the line', async () => {
-    expect(sorted(await whole.dossier('close-ford'))).toBe(sorted(JSON.parse(JSON.stringify(toPublicSafe(TOWN)))));
-    expect(sorted(await whole.dossier('close-mere'))).toBe(sorted(JSON.parse(JSON.stringify(toPublicSafe(VEILED_ROW_TOWN)))));
-    expect(sorted(await whole.dossier('close-weir'))).toBe(sorted(JSON.parse(JSON.stringify(toPublicSafe(EDIT_TOWN)))));
+    // 217 (17), part B: the default set's rows leave the served copy as the page withholds them
+    const client = (rec) => veilFieldsOf(JSON.parse(JSON.stringify(toPublicSafe(rec))), rec, null);
+    expect(sorted(await whole.dossier('close-ford'))).toBe(sorted(client(TOWN)));
+    expect(sorted(await whole.dossier('close-mere'))).toBe(sorted(client(VEILED_ROW_TOWN)));
+    expect(sorted(await whole.dossier('close-weir'))).toBe(sorted(client(EDIT_TOWN)));
     for (const [i, born] of whole.born.entries()) {
-      expect(sorted(await whole.dossier(`close-born-${i}`)), `born ${i}`).toBe(sorted(JSON.parse(JSON.stringify(toPublicSafe(born)))));
+      expect(sorted(await whole.dossier(`close-born-${i}`)), `born ${i}`).toBe(sorted(client(born)));
     }
   });
 });

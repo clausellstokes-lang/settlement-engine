@@ -22,6 +22,9 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { toPublicSafe, galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { galleryPayloadFor, clampHeldSnapshot, writeShareVeil, readShareMode } from '../../src/domain/display/galleryVeil.js';
 import { EDITABLE_FIELDS, applyUserEdit } from '../../src/domain/userEdits.js';
+import { veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
+// 217 (17), part B: the default set's rows leave a served frozen copy as the page withholds them
+const veiledHeld = (ov, stored) => { const o = JSON.parse(JSON.stringify(ov)); if (o?.$veil?.snapshot) o.$veil.snapshot = veilFieldsOf(o.$veil.snapshot, null, stored, true); return o; };
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 const CURE = join(MIGRATIONS_DIR, '204_bare_user_edit_ledgers_public.sql');
@@ -150,7 +153,7 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
         expect(worded(reveal.data) + originals(reveal.data)).toBe(0);
         expect(reveal.data.npcs[0]).toHaveProperty('secret');
         const dm = await dossier(`${seed}-dm`);
-        expect(sorted(dm.gallery_member_overrides)).toBe(sorted(frozen));
+        expect(sorted(dm.gallery_member_overrides)).toBe(sorted(veiledHeld(frozen, frozen)));
         expect(worded(dm.data)).toBeGreaterThan(0); // the owner's own share travels whole, by rule
       } catch (e) { failures.push(`${seed}: ${e.message}`); }
     }
@@ -165,7 +168,7 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
         const held = writeShareVeil({ [one]: { revealDm: true } }, [], { mode: 'snapshot', at: '2026-01-01T00:00:00.000Z', snapshot: galleryPayloadFor(rec, { shareDm: true }) });
         await insertRow(`${seed}-held`, rec, { overrides: held });
         const { gallery_member_overrides: got } = await dossier(`${seed}-held`);
-        expect(sorted(got)).toBe(sorted(json(clampHeldSnapshot(held, false))));
+        expect(sorted(got)).toBe(sorted(veiledHeld(json(clampHeldSnapshot(held, false)), held)));
         const snap = readShareMode(got).snapshot;
         expect(snap.npcs.filter(n => 'secret' in n).length).toBe('secret' in rec.npcs[0] ? 1 : 0);
         expect(readShareMode(got).at).toBe('2026-01-01T00:00:00.000Z');

@@ -2330,3 +2330,49 @@ RESUME PLAN (by label and word; the particulars travel by message, from the chai
    boolean)` new; `_gallery_veil_event_fields` gone).
 A SUCCESSOR NEED NOT READ AGAIN: the base reds (THE BASE above); the cures, arms and plants (above); STATE before "#
 SERVER-VEIL 13" (by search only).
+
+# SERVER-VEIL 22 (seat of the eighteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating 46d6c9da0cf8bf476ad283f16b423ca102ffdd3a, CONFIRMED by `git rev-parse HEAD` after a fast-forward with --ff-only from 5d7fe53dc2; opened 2026-12-12 23:03 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee; every particular goes to the chair by message only
+(rule 13). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## THE BASE (written 2026-12-12 23:17 UTC)
+At 46d6c9da0c, by name: the lane's 25 gate files, the six load-order files and `galleryMapMemberCount`, 32 files, 540 of 540
+green; `typecheck:domain:strict` exit 0 (1113, the ceiling). Known reds carried by name, not run again: `foundryWorldModule`
+(1 of 12), `pdfCureIncomeMixServed` (2 of 5), the observed-shape check on the RATCHET block's identities. No new red.
+
+## C17'S DEFAULT ROWS, PART B: CURED (its own commit; written 2026-12-12)
+THE GUARANTEE: A FIELD THE MAKER HID ON A CARD IS NOT SERVED, WHATEVER ROAD THE MAKER TOOK TO HIDE IT; A DEFAULT ROW THE MAKER
+LEAVES STANDING IS A HIDE THE MAKER TOOK. BUILT: 217 (17) `_gallery_veil_fields` reads the default set's criminal-faction row
+(galleryVeil.js :: defaultVeilFor) on every share, marked or not, before the share's hides, as the page reads it; a default the
+maker took back is served. Its signature, grant, rights and search path unchanged; no reader's body moves. Client twin:
+`unseenCaptureIds.js :: veilFieldsOf`, the same. THE ROW, by label and word: C17's default rows, part B, holds. Part C: NOT
+BUILT, a named limit (the chair's word).
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`), RED FIRST at 46d6c9da0c (3 red), green here:
+- part B: a criminal power's depth is not served on any road (the gallery read, the link, the map's member, the import as a
+  premium reader), a share with no veil mark and a frozen copy included; a public power and house are served. RED FIRST.
+- part B: a default the maker took back is served on every road; the rest is not. RED FIRST.
+- part B, the twin: the chain against `veilFieldsOf`, marked or not, taken back, and as a frozen copy. RED FIRST.
+PLANTS, each run on part B's arms by name, red, the file restored: B SERVER (3 red); B ORDER (2); B CLIENT (1).
+TESTS WHOSE TEXT THIS SEAT EDITED (the arm file): R4's twin case, its line titled 'a share with no veil' is now 'a share with
+no veil: the default set alone', its expected value read through `veilFieldsOf` where the copy holds a criminal power (it was
+the copy as it comes); R13's case (c), (e): its two Reveal DM expectations are read through `_gallery_veil_fields`, under one
+comment line "217 (17), part B: the default set's rows leave every share, a Reveal DM share included, as the page withholds
+them" (they were the per-member reveal's output as built). No title of a case changed.
+Two tests outside the arm file, edited for the same reason (their text, before and after), each under one comment line "217
+(17), part B: the default set's rows leave the served copy as the page withholds them" (in the second file: "... leave a
+served frozen copy as the page withholds them"):
+`tests/security/closeHead214.pglite.test.js`: case "D-10a: ..." BEFORE `toBe(sorted(JSON.parse(JSON.stringify(toPublicSafe(edited)))))`
+AFTER `toBe(sorted(veilFieldsOf(JSON.parse(JSON.stringify(toPublicSafe(edited))), edited, null)))`; case "server == client
+(toPublicSafe) on the town and on born towns of the line": BEFORE each expected value `JSON.parse(JSON.stringify(toPublicSafe(x)))`,
+AFTER `client(x)`, a local `const client = (rec) => veilFieldsOf(JSON.parse(JSON.stringify(toPublicSafe(rec))), rec, null)`; one
+import added (`veilFieldsOf`). `tests/security/ledgerLeakSql.pglite.test.js` (green at 46d6c9da0c, 8 of 8; outside the lane's
+usual set): a top-level helper `veiledHeld(ov, stored)` (the served frozen copy read through `veilFieldsOf` as a frozen copy) and
+one import; case "every anon answer is bare: ...": BEFORE `toBe(sorted(frozen))` AFTER `toBe(sorted(veiledHeld(frozen, frozen)))`;
+case "LL-6: ...": BEFORE `toBe(sorted(json(clampHeldSnapshot(held, false))))` AFTER `toBe(sorted(veiledHeld(json(clampHeldSnapshot(held,
+false)), held)))`. No case or title of either changed.
+GATES at the cure: the lane's 32 files and every test that reads a reader of the served veil, the twin or the page's projection
+(a search: 131 files, 2199 passed, 1 skipped as the file has it; red: `pdfCureIncomeMixServed` 2 of 5, known, and the four cases
+above before their edits, green after: `closeHead214` 12 of 12, `ledgerLeakSql` 8 of 8); the arm file 30 of 30;
+`typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed files exit 0.
+FOR THE JOINER: `ledgerLeakSql.pglite.test.js` is outside the lane's usual set.
