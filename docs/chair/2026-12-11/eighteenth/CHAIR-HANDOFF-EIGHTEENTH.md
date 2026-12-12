@@ -5344,3 +5344,134 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 6. NOT DONE, and owed: LOOK FRAME 7's and LOOK PEOPLE 2's start files; the owner's pictures of his bar as the live
     part draws it (from the minting at `e213540c67`); the security reader's brief (by message); the private notes'
     next part.
+- **E-87 THE OWNER'S BAR SENT TO HIM AS BUILT; SUPPLY 1 AND LOOK HOUSES 8 SEATED, THE COUNT IS FOUR; LOOK PEOPLE 1
+  CLOSED; THE VEIL'S FIRST UNIT ACCEPTED AND A FIFTH SIGNING; UNIT W0 RULED: THE WORDS ARE FIVE (written 05:03 UTC on
+  2026-12-12).**
+  - 1. PUSH 84 LANDED: EXIT 0, the remote equal to the head, `f398789b3b185e6757581c074e8f297adb0f047e`, at 04:45 UTC
+    (E-86 and the two start files).
+  - 2. TWO SEATS SEATED, BY POINTER, and THE COUNT IS FOUR (SERVER-VEIL 18, LOOK LEDGER 6, SUPPLY 1, LOOK HOUSES 8):
+    - (a) SUPPLY 1: 04:46 UTC, `session_01FE9mEv5ZBd7SW7DA66Lt9x`, on the start file of 04:42 UTC. Its branch
+      `lane/supply-chains-2026-12-12` is NEW and the seat creates it from the measure's close,
+      `5a1b9f434f8f0f3d93b34d8cab681aa98048a5a3` (no branch of that name stood on the remote at 04:45 UTC, by name;
+      none yet at 04:59 UTC: its first push makes it). SIX THINGS NEWER THAN ITS FILE went in its seating message: its
+      first message is G0's table and proposal, answered at once; WHAT THE TWO TABLES ARE FOR, as a test the seat can
+      make itself: THE TABLES ARE RIGHT WHEN THE PAGE COMPOSED FOR THE OWNER (E-85 point 3) CAN BE DERIVED FROM THEM
+      AND A TOWN'S RECORD WITH NO FACT WRITTEN BY HAND FOR THE PAGE; the names the trade lists print are names of
+      today's tables too, so G1's walk covers them and the 522 may grow, a finding and no fault; a recipe of the
+      measure's 66 that is wrong by the table it rests on is NAMED, never fixed in silence; its line, 250,000 by its
+      own estimate; every time from the clock.
+    - (b) LOOK HOUSES 8: 04:47 UTC, `session_01FE9mEtKG8HMx9Uj4h7wd3M`, on the start file of 04:42 UTC, on the houses'
+      lane at `5877c16fba98c153af89001cd5ff8b0c54319062` (by name at 04:45 UTC; LOOK HOUSES 7 read idle with nothing
+      unpushed at 04:16 UTC). FOUR THINGS NEWER: THE FIRST MINTING IS ITS FIRST PUSH AND THE OWNER WAITS ON IT (the
+      proofs the minting needs and no more; mint; prove; push it alone; send the sha; the chair takes his pictures
+      from its pages); the base's reds held at "no more", by name; its line, 300,000 by its own estimate; every time
+      from the clock.
+    - (c) Read at 05:00 UTC: both RUNNING (SUPPLY 1 on a probe of the base's tests; LOOK HOUSES 8 seated at its tip
+      with the signing tool EQUAL, minting next).
+  - 3. LOOK PEOPLE 1 IS CLOSED: `LOOK PEOPLE 1 BUILT 88e4dab753275dfb6fe1e66240218b897de2fbc2` (its message queued
+    04:42 UTC; it holds the chair's message of E-86 point 3); read idle with nothing unpushed at 04:46 UTC, the lane
+    at that sha by name.
+    - (a) WHAT STANDS: units 1 and 2 and the voice part's prop (`f5d41960b7`), the guard alone and red by design
+      (`061f28ed57`), and a STATE whose "WHAT A SUCCESSOR READS" names the files by line. NOT BUILT: the twin, the
+      people's frozen towns, the pages.
+    - (b) THE BASE'S REDS ARE NOT NAMED: its STATE says NONE because the seat did not run the 25 walker files. LOOK
+      PEOPLE 2 runs them at the base first and names the reds; until then "no more" on that branch has nothing to hold
+      to.
+    - (c) A LINE REMOVED FROM ITS BRANCH FILE. At `636fa5b0e5` one line of `look-people/BUILD-STATE.md` said more of
+      how one measure was taken than this record's guarantee does (E-70 point 7 (f): A CARD READS THE RECORD ITS PAGE
+      IS HANDED AND NOTHING ELSE). The seat took it out at `88e4dab753`; it stays in that branch's history. The chair
+      read the line and judges that it gives a reader nothing to use. NO HISTORY IS REWRITTEN: this chair never forces
+      a push. The owner was told at 04:52 UTC, with no question. The measure itself went by message alone and is owed
+      to a security reader, by message, before any switch (E-86 point 3).
+    - (d) Calibration: its own last figure was 245,000 where the harness counted 424,358.
+  - 4. THE OWNER'S BAR, SENT TO HIM AS THE LIVE PART DRAWS IT: two pictures at 04:51 UTC, with a few words at 04:52
+    UTC (the transcript keeps those words as a summary of two sentences), no question attached.
+    - (a) THE DESK PICTURE, four panes: today's app (his saved dossier's head: "Back to list", two chips above the
+      bar, the steps in a pale band); the bar as built on his page; on a narrated town; what his players see. THE
+      PHONE PICTURE: his bar on a narrated town beside the players' page.
+    - (b) WHAT CHANGES FOR HIM, as he was told: one dark bar in place of three bands; "‹ Library" is the way back, so
+      "Back to list" and the chips go; on a narrated town "Narrated" and "Raw" stand at the right of the name's line
+      in place of one button that flips; the five steps under a fine rule, the current one in gold; the pencil never
+      showed anywhere in the app, and the bar keeps no place for it (the name is still renamed by clicking it); at a
+      phone's width the fifth step falls to a second line, left as it is. BUILT AS A LIVE PART ON ITS BRANCH, NOT
+      MOUNTED: mounting waits on the rail beside it.
+    - (c) HOW THEY WERE TAKEN: the frame lane's minted pages at `fded677660f1f8fc2c9dcae953f83cff11cfbd1d`, served in
+      scratch, at two device pixels with motion reduced; today's pane cut from LOOK FRAME 2's picture of the app at
+      `af70cd1820` (one device pixel, doubled, and labelled so). The pictures carry no metadata. On his page at 1440
+      the bar measures 1104 by 110; at 390 it measures 366 by 175 and the page does not scroll sideways.
+  - 5. SERVER-VEIL 18, UNIT 1 (FORMER): BUILT `92a99934bb483966429248f6bf166bf9341b6810` (its message queued 04:45
+    UTC; the lane at that sha by name at 04:52 UTC), READ BY THE CHAIR (its STATE's section, the two tests' diffs, the
+    migration's changed lines) AND ACCEPTED at 04:54 UTC, subject to the veil's reader. The ruling's particulars stand
+    in its message and in the lane's STATE, not here.
+    - (a) THE GUARANTEE, in the lane's public words: a name a power carried before its maker renamed it is hidden with
+      it, on every road, held copies included; the field that remembers such names is served to no visitor on any
+      road; a record that carries no earlier name is served as before; nothing else that is stored moves; the rename
+      writes the field in its own write.
+    - (b) THE FIFTH SIGNING BY THE CHAIR (E-49 point 1 (c)): the presence pin of
+      `tests/security/closeHead214.pglite.test.js`. Three lines are added to its expected list, which are the
+      migration's own three new lines and no other, and its count of the earlier body's lines that are not carried
+      moves 17 to 19, the two lines those replace. The change is ruled (E-60 point 5; E-69 point 2 (f)); the seat
+      gives old beside new word for word in its STATE; the chair read the diff.
+    - (c) ACCEPTED, NOT A WEAKENING: `tests/domain/powerRenameWritesOnce.test.js`. Its "rename back, byte for byte"
+      still holds on everything but the new field, and the field is pinned exactly before it is set aside. That a
+      record renamed and renamed back now differs by that one field is the guarantee's own need, so the older property
+      yields by ruling.
+    - (d) THE RATCHET: the field's own identity shows in two files; read as an explained writer, NOT A STOP; the two
+      rows stand in the lane's block for the landing's builder, and the row an older plan named "to come" in a third
+      file is marked NOT COME.
+    - (e) THREE RED FILES THE SEAT PLACES AT ITS BASE (`printedFiguresOnPlayersPage` 1, `foundryWorldModule` 1,
+      `editCorpusRatchet` 3), where an earlier seat's STATE names only the first, as a timeout under load that is
+      green alone: the seat runs each ALONE at `bc269c740` and says red or green in one line each. No cure is asked of
+      it. OWED TO THE JOINER until that line arrives.
+    - (f) ONE NAMED LIMIT, NOT BUILT, by ruling (no unrequested hardening; it fails closed): it stands in the lane's
+      STATE and goes on the reader's list. NEXT: its unit 2, then 3, then 4.
+  - 6. UNIT W0 RULED (LOOK LEDGER 6's three messages, queued 04:53 to 04:54 UTC; the chair's ruling at 04:59 UTC; the
+    look's lane at `f223babd1c4d2b15c8666b432326d5d3c1b6680a` by name, W0's STATE). The chair read the engine's lines
+    and the sample city's fourteen lines itself before ruling.
+    - (a) THE CENSUS, by the measure's tool over the 720 births: 3,498 lines store the state; 77 hold two causes. By
+      class (E-85 point 2): a1 1,245; a2 118; a3 273, every one a ley line, 265 of them carrying the trade sentence;
+      a4 361; b 434; c 26; d 512; e 304; f 179; g 46; h 0. THE SAMPLE CITY: 11 "Trade dependent", 1 "On a substitute",
+      2 "Strained", the seat's measure and the chair's reading alike.
+    - (b) THE WORDS ARE FIVE: "Trade dependent", "On a substitute", "Feeder impaired", "Feeder missing", "Strained".
+      (e) IS RULED "Strained": every such line is a spent ground that magic lifts in part; the engine keeps its own
+      stored word for a full recovery, which does not move. Over the census: Trade dependent 2,280; On a substitute
+      514; Feeder impaired 91; Feeder missing 32; Strained 581.
+    - (c) R1, THE ENGINE'S THREE LOCAL TABLES (`ABSTRACT_IMPORTS`, `UPSTREAM_IMPORT_LABELS`, `CHAIN_DEPS`, all inside
+      `src/generators/computeActiveChains.js`, none exported): ALLOWED TO MOVE, whole and word for word, into one new
+      data module under `src/data/` that imports nothing; the generator imports them back and the display function
+      imports the same module; no display leaf imports the generator. IN TWO COMMITS: the move alone, proved to change
+      no output (the generator's own tests by name; the 720 births hashed before and after, equal; the signing tool
+      EQUAL 202 of 202), then the function and its test. `ABSTRACT_IMPORTS` is written there as the union of two named
+      sets, the six things that cannot be carried and the five labels that mean access to trade itself, so that the
+      function tells them apart by the table and tests no name for a word. THIS IS THE ONE ENGINE FILE A LOOK LANE
+      TOUCHES, by this ruling, for this move alone; a byte of any birth changed is a STOP.
+    - (d) R2: a line the engine's table lowered (g) is known by `CHAIN_DEPS` and prints "Feeder impaired", true by the
+      engine's own branch; no sentence is parsed anywhere.
+    - (e) R3, THE HOUSE MARK (Institutions, the Services pill and counts, search) is set by a house's need and not by
+      a line: worded by the same rule, "Trade dependent", or "Strained" where the need cannot be carried (census:
+      3,967 trade needs, 304 ley-line needs; the sample city 8 and 1). A count counts by word. The old word is no
+      longer a search term.
+    - (f) R4: the table of engine tokens (`humanizeEngineTokens.js`) and its one caller are UNTOUCHED (no line on that
+      caller's path stores the state, measured); the two edge bundles it feeds and their freshness pins do not move;
+      STATE lists the file as a holder of the old word with that reason.
+    - (g) R5, THE PRINT: its legend names that swatch by the words in use in the town and its caption counts by word;
+      rows stay colour only. An overflow in the census's worst town is a STOP.
+    - (h) THE ORDER WHEREVER SEVERAL OF THE WORDS STAND TOGETHER: A to Z as printed, by the owner's order rule (states
+      by cause, no scale; precedence picks the one word a line prints and is not shown as an order).
+    - (i) NAMED, NOT CURED: the 265 ley-line lines that carry the trade sentence, listed in STATE with where it
+      prints; the supply program cures the record. THE OTHER LADDERS that print the old word for other things keep it:
+      the seat counts three and names them, and the owner is told where the old word stays.
+    - (j) WHAT HOLDS THE WORD: the frozen town (28) and seven sample pages (14 each) are re-taken by the lane's own
+      minting command, old beside new, for the chair's signing at W1's close; one test's line and one script's line
+      move with the word, word for word in STATE.
+    - (k) THE PLAYERS' FACE was measured, sent by message alone and ruled: "On a substitute" stands on both faces. THE
+      GUARANTEE: THE WORD ON A PLAYERS' PAGE IS MADE FROM THE RECORD THAT PAGE IS HANDED AND FROM NOTHING ELSE; one
+      arm holds it, red first with a plant. A security reader reads W2's players' face before the join.
+    - (l) THE CARDS gain no sentence; a table of the words whose card says no cause today is information for the
+      supply page.
+  - 7. FOR THE JOINER: unit W makes TWO commits a family picks in order (the tables' move, then the function); a
+    branch that edits `computeActiveChains.js` by its own hand picks the move first, and the supply program's engine
+    step is such a branch.
+  - 8. NOT DONE, and owed: LOOK FRAME 7's and LOOK PEOPLE 2's start files; the security reader's brief (by message);
+    the veil's reader; the owner's pictures of the houses in his order, the minute LOOK HOUSES 8's minting lands; the
+    private notes' next part.
