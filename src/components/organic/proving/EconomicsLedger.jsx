@@ -4,7 +4,7 @@ import '../../../styles/organicDevices.css';
 import '../../../styles/organicEconomicsLedger.css';
 import { Surface } from '../Manuscript.jsx';
 import { SectionFold, FieldList, Account, Roll, MarkKey, ClerksWord, Entry, GroupLabel, Fold, CommaLine } from '../Devices.jsx';
-import { DEVICE_CHOICES, TRANSIT_KEYS } from '../../../design/organic/deviceChoices.js';
+import { DEVICE_CHOICES, TRANSIT_KEYS } from '../../../design/organic/deviceChoices.js'; import { orderByName } from '../../../design/organic/lookOrder.js';
 import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import { tokenCase } from '../../new/labelLadder.js';
 import { useStore } from '../../../store/index.js';
@@ -33,7 +33,7 @@ import { econOrdinaryTimesLine, incomeDescShown, serviceCardShown, EXPORT_STOPPE
 import { ordinaryIncomeLineOf } from '../../../generators/economy/incomeLineSiblings.js';
 import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js'; import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js'; // FIGURES, mirrored: a players' page's words beside its shares, from the live tab's one place (on this line, so no cited line moves)
 import {
-  economicsViewOf, flowFiltersOf, isTerrainCritical, isNecessity, isTransit, neededNamesOf, tradeLinksByPartner, marketPricesOf,
+  economicsViewOf, flowFiltersOf, flowGroupsOf, isTerrainCritical, isNecessity, isTransit, neededNamesOf, tradeLinksByPartner, marketPricesOf,
   FLOW_STATUS_WORDS, FOOD_UNIT, upperFirst,
 } from './economicsView.js';
 
@@ -184,7 +184,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
   const [flowFilter, setFlowFilter] = useState('all');
   const services = eco.institutionalServices || [];
   const instNames = (town?.institutions || []).map((i) => i?.name || '');
-  const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter });
+  const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter }); const fg = flowGroupsOf(f.filtered, flowFilter === 'all' || flowFilter === 'services' ? services : [], (c) => chainPrintName(c, town).label, (c) => tokenCase(c.needLabel));
   return (
     <SectionFold head={`${LEDGER_HEADS['economics-flows']}${f.flowCount.words}`} open={f.impairedCount > 0} pill={SECTION_HELP.supplyChains} id="economics-flows">
       <p className="lk-ledger-filters">
@@ -192,12 +192,12 @@ function LedgerFlows({ eco, town, offerAudience }) {
           <Button key={x.key} type="button" variant="ghost" className="lk-ledger-filter" style={AS_WORDS} aria-pressed={flowFilter === x.key} onClick={() => setFlowFilter(x.key)}>{x.label}</Button>
         ))}
       </p>
-      {f.filtered.map((chain, i) => {
+      {fg.groups.map((g) => <React.Fragment key={g.label}>{g.label && <GroupLabel count={g.members.length}>{g.label}</GroupLabel>}{g.members.map((m, k) => (m.svc ? <LedgerService key={k} svc={m.svc} town={town} impairedHouses={f.impairedHouses} /> : (() => { const { chain, at: i } = m;
         const incomeEntry = incomeShareOfChain(chain, f.safeIncome);
         const shown = chainPrintName(chain, town);
         const facts = chainFlowFacts(chain, instNames, shown, town);
         const outs = chainOutputsOnCard(chain, town, { audience: offerAudience });
-        const needFirst = !f.filtered.slice(0, i).some((prev) => chainNeedLine(prev, town));
+        const needFirst = !fg.ordered.slice(0, i).some((prev) => chainNeedLine(prev, town));
         const needLine = chainNeedLine(chain, town, needFirst);
         const lines = [
           ...((facts.resource || facts.importedUpstream.length > 0) ? [{ label: 'From', value: [facts.resource && `${facts.resource}${facts.resourceDepleted ? ' (depleted)' : ''}`, ...facts.importedUpstream.map((imp) => `Import: ${imp}`)].filter(Boolean).join(' · ') }] : []),
@@ -213,31 +213,31 @@ function LedgerFlows({ eco, town, offerAudience }) {
           incomeEntry && !f.crisisMarks.incomeStopped(incomeEntry) && <p key="i">Contributes {incomeDisplayName(incomeEntry) === shown.label ? null : <>to <strong>{incomeDisplayName(incomeEntry)}</strong>, </>}{incomeEntry.percentage}%{incomeTailAfterSign(offerAudience)}</p>, // UNIT 6 kind 4: a card's line never names the card itself; FIGURES: the tail by audience (incomeTailAfterSign)
         ].filter(Boolean);
         return (
-          <Entry key={i} className="lk-ledger-flow" lines={lines}
+          <Entry key={k} className="lk-ledger-flow" lines={lines}
             name={<>{chain.resourceIcon && <span>{chain.resourceIcon} </span>}{shown.label}{chain.needIcon && <span> {chain.needIcon}</span>}</>}
-            word={chain.status !== '' ? (FLOW_STATUS_WORDS[chain.status] || FLOW_STATUS_WORDS.operational) : null}
-            kind={tokenCase(chain.needLabel)}>
+            word={chain.status !== '' ? (FLOW_STATUS_WORDS[chain.status] || FLOW_STATUS_WORDS.operational) : null}>
             {notes.length > 0 ? notes : null}
           </Entry>
         );
-      })}
-      {services.length > 0 && (flowFilter === 'all' || flowFilter === 'services') && (
-        <>
-          <GroupLabel>Service economy</GroupLabel>
-          {services.map((svc, i) => {
-            const card = serviceCardShown(town, svc, serviceStateShown(svc.institutions, f.impairedHouses));
-            return (
-              <Entry key={i} className="lk-ledger-flow" name={svc.label}
-                kind={<>Service{svc.exportable && <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span>}</>}
-                word={card.state === 'impaired' ? FLOW_STATUS_WORDS.impaired : FLOW_STATUS_WORDS.operational}
-                lines={[{ label: 'Via', value: svc.institutions.map(institutionHouseLabel).join(' · ') }]}>
-                {svc.output}
-              </Entry>
-            );
-          })}
-        </>
-      )}
+      })()))}</React.Fragment>)}
     </SectionFold>
+  );
+}
+
+/**
+ * A service of the service economy, a card under its group's label (E-72 point 4 (c)): the label says "Service", so the
+ * card does not; its "Export", or the tag that its export has stopped, runs in after the clerk's word as the entry's
+ * particular, in today's words.
+ */
+function LedgerService({ svc, town, impairedHouses }) {
+  const card = serviceCardShown(town, svc, serviceStateShown(svc.institutions, impairedHouses));
+  return (
+    <Entry className="lk-ledger-flow" name={svc.label}
+      particulars={svc.exportable ? <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span> : null}
+      word={card.state === 'impaired' ? FLOW_STATUS_WORDS.impaired : FLOW_STATUS_WORDS.operational}
+      lines={[{ label: 'Via', value: svc.institutions.map(institutionHouseLabel).join(' · ') }]}>
+      {svc.output}
+    </Entry>
   );
 }
 
@@ -339,7 +339,7 @@ export function EconomicsLedger({ economicState, settlement, narrativeNote, save
                 second statement of it ("N%" over "Off-book") is not printed again here. */}
             {sh.dragDesc && <p className="lk-ledger-line lk-i">{sh.dragDesc}</p>}
             {sh.crimChains.length > 0 && (
-              <Roll label="Criminal supply chains" items={sh.crimChains.map((c) => `${tokenCase(humanizeToken(c.chainId))} · ${displayLabel('supplyChainStatus', c.status)}`)} />
+              <Roll label="Criminal supply chains" items={orderByName(sh.crimChains.map((c) => `${tokenCase(humanizeToken(c.chainId))} · ${displayLabel('supplyChainStatus', c.status)}`), String)} />
             )}
           </SectionFold>
           <p className="lk-ledger-desk">{drawnAtMount(SHADOW_ECONOMY_MOUNT, deskProse.shadowEconomy)?.sentence || sh.scaleNote}</p>
@@ -349,7 +349,8 @@ export function EconomicsLedger({ economicState, settlement, narrativeNote, save
 
       {v.custom.views.length > 0 && (
         <SectionFold head={`${LEDGER_HEADS['economics-custom-chains']} (${v.custom.active} active · ${v.custom.views.length - v.custom.active} unavailable)`} open={false} id="economics-custom-chains">
-          {v.custom.views.map(({ chain: c, presentation }, i) => {
+          {/* A to Z by the printed name (the owner's word of 2026-12-12; E-76 point 3 (a)): a state orders nothing, it stays the clerk's word. */}
+          {orderByName(v.custom.views, (x) => x.chain.label).map(({ chain: c, presentation }, i) => {
             const nodes = [c.resource, ...(c.processingInstitutions || []), ...((c.outputs || []).slice(0, 3))].filter(Boolean);
             const reasons = presentation.reasons.slice(0, 3);
             return (

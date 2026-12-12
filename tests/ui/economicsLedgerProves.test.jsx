@@ -49,6 +49,7 @@ import { economicsViewOf, isTransit, shadowOf } from '../../src/components/organ
 import { TRANSIT_KEYS, sentenceCase } from '../../src/design/organic/deviceChoices.js';
 import { PRINTED_FIGURE_WORDS } from '../../src/data/printedFigureWords.js';
 import { pagesOf, inputOf, figuresOf, figureOrderFaults, rowOrderFaults, carriedBy, attributeFaults, trackReads, readFaults } from './lookPatternGuard.js';
+import { orderByGroup, orderByName } from '../../src/design/organic/lookOrder.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp' }];
@@ -175,7 +176,61 @@ const PENDING = [
     waits: 'the owner\'s veto on wordings (the chair\'s table of unit 6); the live tab keeps its line until the switch (another lane carries the live cards)',
     apply: (live, rec, ledger, ctx) => { for (const x of ctx.facts.contributesOwn) for (const ch of `to${x},`.replace(/\s/g, '')) live.set(ch, live.get(ch) - 1); },
   },
+  // THE OWNER'S WORD ON ORDER (2026-12-12; E-71 point 2, E-72 point 4, E-73 point 2), on the twin only.
+  {
+    what: 'by group, then A to Z (the owner\'s word of 2026-12-12): the flows by kind, the kinds A to Z by label and the cards A to Z inside; the rolls (Exports, Imports, Produced locally, the criminal supply chains), the needs line, the neighbours and their goods, and the custom chains A to Z; Income sources by share, the food account, a flow\'s own lines and "Also earned" as today',
+    why: 'the owner\'s word: "organized by grouping and then alphabetically wherever possible", and the groups A to Z too; an order moves no character, so this line moves no count (the order arm holds it, with the named figure line)',
+    waits: 'the owner\'s veto (he was shown the flows\' preview, E-73 point 3); the live tab keeps its order until the switch',
+    apply: () => {},
+  },
+  {
+    what: 'a flow\'s kind said once, by its group\'s label with its count: each card\'s kind in its header ("Trade & entrepôt") -> one label over the kind\'s cards ("Trade & entrepôt 8"); the service economy\'s label takes its count ("Service economy" -> "Service economy 7")',
+    why: 'a category is said once, by a group label (E-71 point 2 (d)); a label\'s words are the kind as the card prints it today, no word new (E-72 point 4 (b)); the count is the cards drawn under it',
+    waits: 'the owner\'s veto (E-73 point 3\'s preview); the live tab prints a kind on each card until the switch',
+    apply: (live, rec, ledger, ctx) => {
+      const by = new Map();
+      for (const c of ctx.facts.flows.cards) if (c.kind !== SERVICE_KIND && c.kind) by.set(c.kind, (by.get(c.kind) || 0) + 1);
+      const services = ctx.facts.flows.cards.filter((c) => c.kind === SERVICE_KIND).length;
+      for (const [kind, n] of by) { takeChars(live, kind, n - 1); addChars(live, String(n)); }
+      if (services > 0) addChars(live, String(services));
+    },
+  },
+  {
+    what: 'a service\'s card without the word "Service" (the label "Service economy" says it); its "Export", or the tag that its export has stopped, after the clerk\'s word as the entry\'s particular',
+    why: 'the card stands under its group\'s label and says its kind no more (E-72 point 4 (c)); "Export" keeps today\'s words',
+    waits: 'the owner\'s veto (E-73 point 3\'s preview); the live tab prints "Service" on each card until the switch',
+    apply: (live, rec, ledger, ctx) => takeChars(live, SERVICE_KIND, ctx.facts.flows.cards.filter((c) => c.kind === SERVICE_KIND).length),
+  },
 ];
+/** The word a live service's card prints where a flow's card prints its kind. */
+const SERVICE_KIND = 'Service';
+/** The flows' order (E-71 point 2, E-73 point 2): a card's group is the kind it prints, a service's the service economy. */
+const FLOW_ORDER = Object.freeze({ nameOf: (c) => c.name, groupOf: (c) => (c.kind === SERVICE_KIND ? 'Service economy' : c.kind) });
+function takeChars(m, str, n) { for (let k = 0; k < n; k++) for (const ch of str.replace(/\s/g, '')) m.set(ch, (m.get(ch) || 0) - 1); }
+function addChars(m, str) { for (const ch of str.replace(/\s/g, '')) m.set(ch, (m.get(ch) || 0) + 1); }
+const FIGURE = /\d(?:[\d,.]*\d)?/g;
+/**
+ * The live flows' cards in the live order (EconomicsTab :: EconomicFlowsSection): each card's name (its header's bold span
+ * with no ground), the kind its header prints (its bold span on a ground: the need's label, or "Service" on a service's
+ * card) and its figures, seen or all; and `before`, the page's figures ahead of the first card.
+ */
+function liveFlowsOf(container, visibleOnly) {
+  const head = [...container.querySelectorAll('button[aria-expanded] > span:first-child')].find((t) => /^Economic Flows/.test(t.textContent));
+  const root = head?.parentElement?.parentElement?.parentElement;
+  const bold = (el) => el.tagName === 'SPAN' && el.style.fontWeight === '700';
+  const ground = (el) => !!(el.style.background || el.style.backgroundColor);
+  const rows = root ? [...root.querySelectorAll('div')].filter((d) => [...d.children].some((el) => bold(el) && !ground(el)) && (!visibleOnly || seen(d, container))) : [];
+  const cardOf = (row) => { let a = row; while (a && a !== root && a.style?.borderLeftWidth !== '3px') a = a.parentElement; return a && a !== root ? a : row; };
+  const figs = (el) => { let t = ''; const w = el.ownerDocument.createTreeWalker(el, 4); for (let n = w.nextNode(); n; n = w.nextNode()) if (!visibleOnly || seen(n.parentElement, container)) t += ` ${n.nodeValue}`; return t.match(FIGURE) || []; };
+  const cards = rows.map((row) => ({ name: [...row.children].find((el) => bold(el) && !ground(el)).textContent,
+    kind: [...row.children].find((el) => bold(el) && ground(el))?.textContent ?? '', figures: figs(cardOf(row)), el: cardOf(row) }));
+  let before = 0;
+  if (cards.length) {
+    const w = container.ownerDocument.createTreeWalker(container, 4);
+    for (let n = w.nextNode(); n && !(cards[0].el.compareDocumentPosition(n) & 16); n = w.nextNode()) if (!visibleOnly || seen(n.parentElement, container)) before += (n.nodeValue.match(FIGURE) || []).length;
+  }
+  return { cards: cards.map(({ el, ...c }) => c), before };
+}
 
 /**
  * The live tab's "Contributes to X - N% of income" lines (the ones MIRROR ROWS 2 re-punctuates), seen or all. On a players'
@@ -207,6 +262,7 @@ function liveFactsOf(container, visibleOnly) {
     via: spans.filter((t) => t === 'Via:').length,
     drift: spans.filter((t) => t === 'Inbound:' || t === 'Outbound:').length,
     contributesOwn: contributesOwnOf(container, visibleOnly),
+    flows: liveFlowsOf(container, visibleOnly),
     localLower: goods.map((g) => g.textContent.trim()[0]).filter((ch) => /[a-z]/.test(ch || '')),
     food: {
       colon: spans.filter((t) => /^(Production|Need|Short): [\d,]+ lbs\/day$/.test(t)).length,
@@ -304,7 +360,7 @@ async function wordsOfPage(p, arms = false) {
       Object.assign(out[side], { fields: tracked.fields, figures: { visible: figVisible, all: figuresOf(view.container, false) } });
       if (side === 'live') Object.assign(out.live, { carried: carriedBy(view.container), sections: liveSectionsOf(view.container) });
       else Object.assign(out.ledger, { attrs: p.players ? attributeFaults(out.live.carried, view.container, TWIN_CONSTANT) : [],
-        order: rowListFaults(out.live.sections, view.container) });
+        order: [...rowListFaults(out.live.sections, view.container), ...flowGroupFaults(out.live.facts.all.flows.cards, view.container)] });
     }
     cleanup();
   }
@@ -323,7 +379,7 @@ async function wordsOfPage(p, arms = false) {
   const total = (m) => [...m.values()].reduce((a, b) => a + b, 0);
   const result = { faults, inked: out.live.inked, size: { visible: total(out.ledger.visible), all: total(out.ledger.all) } };
   if (!arms) return result;
-  const order = [...['visible', 'all'].flatMap((pin) => figureOrderFaults(out.live.figures[pin], out.ledger.figures[pin], FIGURE_LINES, { pin, rec })
+  const order = [...['visible', 'all'].flatMap((pin) => figureOrderFaults(out.live.figures[pin], out.ledger.figures[pin], FIGURE_LINES, { pin, rec, flows: out.live.facts[pin].flows })
     .map((f) => `${pin} ${f}`)), ...out.ledger.order];
   return { ...result, order, attrs: out.ledger.attrs, reads: readFaults(out.live.fields, out.ledger.fields) };
 }
@@ -344,6 +400,17 @@ async function wordsOfPage(p, arms = false) {
  */
 const TABLE_BIRTHS = process.env.LOOK_PATTERN_LONG === '1' ? CORPUS_PER_SIZE : 3;
 const FIGURE_LINES = [{
+  what: 'the flows in the ruled order: by the kind each card prints, the kinds A to Z by label, each label\'s count before its cards, the cards A to Z inside, each card\'s figures in its own order',
+  ruling: 'the owner\'s word of 2026-12-12 (E-71 point 2 (e) and (h), E-72 point 4 (b) to (e), E-73 point 2); the live cards read from the live page',
+  apply: (figures, { flows }) => {
+    if (!flows || flows.cards.length === 0) return figures;
+    const block = flows.cards.flatMap((c) => c.figures);
+    const at = flows.before;
+    if (block.some((f, i) => figures[at + i] !== f)) return figures;
+    const ruled = orderByGroup(flows.cards, FLOW_ORDER).flatMap((g) => [...(g.label ? [String(g.members.length)] : []), ...g.members.flatMap((c) => c.figures)]);
+    return [...figures.slice(0, at), ...ruled, ...figures.slice(at + block.length)];
+  },
+}, {
   what: 'the Shadow economy block\'s level, printed once: the figure over "Off-book" leaves (the PENDING list\'s "a level stated once")',
   ruling: 'the chair\'s choice "a level stated once" (roadmap 6.4); the same line as the PENDING item, its figure only',
   apply: (figures, { pin, rec }) => {
@@ -375,26 +442,76 @@ const nameOf = (el) => { const w = el.ownerDocument.createTreeWalker(el, 4); for
 /** The live element that sets a row's name: the name itself, or the name with its colon and figure ("Need: 30 lbs/day"),
  * or a figure before it ("+ 340 imported"), as the live food account prints its rows. */
 const names = (w, n) => w === n || w.startsWith(`${n}:`) || w.endsWith(` ${n}`);
+/** A row's words that are its own: an entry's name less the pictures beside it (a flow's resource and need icons). */
+const ownText = (el) => lower([...(el?.childNodes || [])].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join(''));
+const NEEDS = 'Needed, and not brought in: ';
+/**
+ * THE ORDER OF EVERY LIST (the owner's word of 2026-12-12; E-71 point 2 (h)). The accounts (Income sources by share, the
+ * food account) stand in the live tab's order, each row found by its name in the live section after the row before it.
+ * Every other list stands in the ruled order: each row the live section's (found by its name), and the rows in the
+ * helper's order (src/design/organic/lookOrder.js): the rolls, the needs line and the custom chains A to Z (a chain's state
+ * orders nothing, E-76 point 3 (a)). The flows are held by flowGroupFaults.
+ */
 function rowListFaults(liveSections, twin) {
   const faults = [];
   for (const d of twin.querySelectorAll('details')) {
     const head = d.querySelector('summary h2')?.textContent;
-    const lists = [...d.querySelectorAll('.lk-roll')].map((r) => [lower(r.querySelector('.lk-roll__label')?.textContent), [...r.querySelectorAll('.lk-roll__item')]])
-      .concat([...d.querySelectorAll('.lk-account')].map((a) => [null, [...a.querySelectorAll('.lk-account__name')]]))
-      .concat([[null, [...d.querySelectorAll('.lk-entry__name')]]]);
+    const flows = /^Economic flows/.test(head || '');
+    const lists = [...d.querySelectorAll('.lk-roll')].map((r) => [lower(r.querySelector('.lk-roll__label')?.textContent), [...r.querySelectorAll('.lk-roll__item')], 'roll'])
+      .concat([...d.querySelectorAll('.lk-account')].map((a) => [null, [...a.querySelectorAll('.lk-account__name')], 'account']))
+      .concat(flows ? [] : [[null, [...d.querySelectorAll('.lk-entry__name')], 'entries']]);
+    const needs = [...d.querySelectorAll('p.lk-ledger-line')].filter((p) => p.textContent.startsWith(NEEDS))
+      .map((p) => p.textContent.slice(NEEDS.length).replace(/\.$/, '').split(', '));
+    for (const n of needs) faults.push(...rowOrderFaults(`rows ${head} / the needs line (by group, then A to Z)`, orderByName(n, (x) => x), n));
     if (!lists.some(([, rows]) => rows.length)) continue;
     const live = liveSections.find((x) => head && (x.head === head || head.startsWith(x.head) || x.head.startsWith(head.replace(/ \(.*$/, ''))));
     if (!live) { faults.push(`rows: the twin's section "${head}" has no live section`); continue; }
-    for (const [label, rows] of lists) {
-      // Each row in turn, found in the live section after the row before it (a roll's rows after the live roll's label).
-      let at = label ? live.words.indexOf(label) + 1 : 0;
-      for (const n of rows.map(nameOf).filter(Boolean)) {
-        const next = live.words.findIndex((w, i) => i >= at && names(w, n));
-        if (next < 0) { faults.push(...rowOrderFaults(`rows ${head} / ${label || 'entries'}`, ['(the live order)'], [n])); break; }
-        at = next + 1;
+    for (const [label, rows, form] of lists) {
+      const ns = rows.map(nameOf).filter(Boolean);
+      if (form === 'account') {
+        // Each row in turn, found in the live section after the row before it.
+        let at = 0;
+        for (const n of ns) {
+          const next = live.words.findIndex((w, i) => i >= at && names(w, n));
+          if (next < 0) { faults.push(...rowOrderFaults(`rows ${head} / ${label || 'entries'}`, ['(the live order)'], [n])); break; }
+          at = next + 1;
+        }
+        continue;
       }
+      for (const n of ns) if (!live.words.some((w) => names(w, n))) faults.push(`rows ${head} / ${label || 'entries'}: "${n}" is not the live section's`);
+      const want = orderByName(ns, (x) => x);
+      faults.push(...rowOrderFaults(`rows ${head} / ${label || 'entries'} (by group, then A to Z)`, want, ns));
     }
   }
+  return faults;
+}
+
+/**
+ * THE FLOWS BY GROUP (E-71 point 2 (e), E-72 point 4, E-73 point 2): the live cards, each by the kind it prints (a
+ * service's by the service economy), in the helper's order; the twin prints each group once, its label the kind's words
+ * with the count of its cards, its cards in that order, and no card under a label prints its kind.
+ */
+function flowGroupFaults(cards, twin) {
+  const flows = [...twin.querySelectorAll('details')].find((d) => /^Economic flows/.test(d.querySelector('summary')?.textContent || ''));
+  if (!flows) return cards.length ? ['flows: the twin draws no flows section'] : [];
+  const want = orderByGroup(cards, FLOW_ORDER).map((g) => `${lower(g.label)} ${g.members.length}: ${g.members.map((c) => lower(c.name)).join(' | ')}`);
+  const got = [];
+  const faults = [];
+  let cur = null;
+  for (const el of flows.querySelectorAll('.lk-group, .lk-entry')) {
+    if (el.classList.contains('lk-group')) {
+      cur = { label: lower(el.querySelector('.lk-group__text')?.textContent), count: el.querySelector('.lk-group__count')?.textContent ?? '', names: [] };
+      got.push(cur);
+      continue;
+    }
+    const name = ownText(el.querySelector('.lk-entry__name'));
+    if (!cur) { faults.push(`flows: the card "${name}" stands under no label`); continue; }
+    cur.names.push(name);
+    const parts = lower(el.querySelector('.lk-entry__parts')?.textContent);
+    if (el.querySelector('.lk-entry__key') || /^service\b/.test(parts) || (cur.label && parts.includes(cur.label))) faults.push(`flows: the card "${name}" prints its kind under the label "${cur.label}"`);
+  }
+  const shown = got.map((g) => `${g.label} ${g.count}: ${g.names.join(' | ')}`);
+  if (JSON.stringify(shown) !== JSON.stringify(want)) faults.push(`flows by group: live in the ruled order ${JSON.stringify(want)}, twin ${JSON.stringify(shown)}`);
   return faults;
 }
 
@@ -561,7 +678,14 @@ async function arithmeticOf(rec, props, voices) {
       const m = /^(.*) \((\d+)\)$/.exec(button.textContent);
       await act(async () => { fireEvent.click(button); });
       const shown = entries();
-      const services = shown.filter((e) => e.previousElementSibling?.classList.contains('lk-group') || e.querySelector('.lk-entry__key')?.textContent.startsWith('Service')).length;
+      // Each label's count is the cards drawn under it, and a label stands over at least one (E-72 point 4 (d)).
+      const under = new Map();
+      let label = null;
+      for (const el of flows.querySelectorAll('.lk-group, .lk-ledger-flow')) {
+        if (el.classList.contains('lk-group')) { label = el; under.set(el, 0); } else if (label) under.set(label, under.get(label) + 1);
+      }
+      for (const [g, n] of under) if (g.querySelector('.lk-group__count')?.textContent !== String(n) || n === 0) misses.push(`filter "${button.textContent}": the label "${g.textContent}" over ${n} card(s)`);
+      const services = shown.filter((e) => { let a = e.previousElementSibling; while (a && !a.classList.contains('lk-group')) a = a.previousElementSibling; return a?.querySelector('.lk-group__text')?.textContent === 'Service economy'; }).length;
       const n = /Services/.test(m[1]) ? services : /^All/.test(m[1]) ? shown.length : shown.length - (/^All/.test(m[1]) ? 0 : services);
       if (Number(m[2]) === n) continue;
       // KNOWN, the live tab's own (EconomicsTab :: EconomicFlowsSection): "✓ Productive (N)" counts the RUNNING cards
@@ -593,6 +717,24 @@ describe('(c) THE ARITHMETIC on the two fixture towns, both states (and the corp
     // The known live mismatch is measured, not hidden: it was met on these pages (the city births all print it).
     expect(KNOWN_PRODUCTIVE.count).toBeGreaterThan(0);
   });
+});
+
+// ── (e) THE CUSTOM CHAINS A TO Z (E-76 point 3 (a)): no birth holds one, so a hand-built town ─────────────────────────
+describe('(e) THE CUSTOM CHAINS: A to Z by the printed name, whatever their state', () => {
+  test('three chains of two states stand A to Z, each keeping its clerk\'s word', async () => {
+    shim();
+    await loadGenerationLawPayloads();
+    await loadVoices();
+    const T = born('thorp', 'look-thorp');
+    const chains = [['Zinc works', 'active'], ['Amber road', 'blocked'], ['Mead hall', 'active']].map(([label, state], i) => ({ chainId: `look-custom-${i}`, label, activation: { state, reasons: [] } }));
+    const rec = { ...T, economicState: { ...T.economicState, customChains: chains } };
+    const view = await mount(<EconomicsLedger settlement={rec} narrativeNote={null} saveId={null} {...STATES.owner.props} />, rec, 'owner');
+    await openEverything(view.container);
+    const fold = [...view.container.querySelectorAll('details')].find((d) => /^Custom supply chains/.test(d.querySelector('summary')?.textContent || ''));
+    const rows = [...fold.querySelectorAll('.lk-entry__lead')].map((p) => [ownText(p.querySelector('.lk-entry__name')), p.querySelector('.lk-word')?.textContent]);
+    cleanup();
+    expect(rows).toEqual([['amber road', 'Blocked'], ['mead hall', 'Active'], ['zinc works', 'Active']]);
+  }, 120000);
 });
 
 // ── (d) THE COUNTER (tests/design/dossierDeviceCeilings.test.jsx's definitions, mirrored) ─────────────────────────────

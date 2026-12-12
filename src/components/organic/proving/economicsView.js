@@ -43,6 +43,8 @@ import { neededNamesShown } from '../../../domain/display/criticalImportsShown.j
 import { setsWithMarkedHousesWorse } from '../../../domain/display/crisisStoppedRow.js';
 import { computeChainSets } from '../../new/tabHelpers.js';
 import { chainCardUnderSiege, flowCrisisMarks, serviceCardShown } from '../../../domain/display/economicsCrisisMarks.js';
+import { tradePillWord } from '../../../domain/display/tradePillWord.js';
+import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
 
 /** The live twin this view proves against (the mount walker's PROVING TWIN arm reads it). */
 export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/EconomicsTab.jsx', 'src/components/new/tabs/EconomicsGlance.jsx']);
@@ -169,14 +171,16 @@ export function shadowOf(s) {
 
 // ── 6 · the needs no import meets (EconomicsTab :: NeedsNotMet) ──
 /** @param {ReadonlyArray<string>} needs @returns {string[]} */
-export const neededNamesOf = (needs) => neededNamesShown(needs.map((n) => plainGoodName(resourceDisplayName(n) || n)).map((n) => n.charAt(0).toLowerCase() + n.slice(1)));
+export const neededNamesOf = (needs) => orderByName(neededNamesShown(needs.map((n) => plainGoodName(resourceDisplayName(n) || n)).map((n) => n.charAt(0).toLowerCase() + n.slice(1))), String); // A to Z (the owner's word of 2026-12-12)
 
 // ── 7 · trade with neighbours (EconomicsTab :: byPartner) ──
 /** @param {ReadonlyArray<{partner: string, direction: string, good: string}>} links */
 export function tradeLinksByPartner(links) {
   const byPartner = {};
   for (const l of links) { const b = byPartner[l.partner] = byPartner[l.partner] || { imports: [], exports: [] }; (l.direction === 'import' ? b.imports : b.exports).push(l.good); }
-  return Object.entries(byPartner);
+  // A to Z, the partners and each partner's goods (the owner's word of 2026-12-12; E-71 point 2 (e)).
+  return orderByName(Object.entries(byPartner), ([partner]) => String(partner))
+    .map(([partner, g]) => [partner, { imports: orderByName(g.imports, String), exports: orderByName(g.exports, String) }]);
 }
 
 // ── 8 · the custom chains, the trade label and the market prices (EconomicsTab :: customChainViews, tradeLabel, marketPrices) ──
@@ -194,6 +198,26 @@ export function marketPricesOf({ s, eco, campaigns, saveId, flowDrift, offerAudi
   const campaign = Array.isArray(campaigns) ? campaigns.find(c => (c?.settlementIds || []).map(String).includes(sid)) : null;
   const lists = tradeListsAsPrinted({ ...s, economicState: eco }, { audience: offerAudience });
   return deriveMarketPrices({ economicState: eco, worldState: campaign?.worldState || null, settlementId: sid, flowDrift, exportsShown: lists.exports, importsShown: lists.imports });
+}
+
+/** The service economy's label (the live tab's own words over its services). */
+export const SERVICE_ECONOMY = 'Service economy';
+/**
+ * THE FLOWS BY GROUP (the owner's word of 2026-12-12; E-71 point 2 (e), E-72 point 4, E-73 point 2): the cards drawn, each
+ * by the kind it prints (`kindOf`), the services (those drawn) by the service economy; the groups A to Z by label, the
+ * cards A to Z by the name each prints (`nameOf`). `at` is a flow's place among the flows in that order, `ordered` the
+ * flows so: the line a card prints only on the first card that carries it reads this order.
+ * @param {any[]} filtered @param {any[]} services @param {(chain: any) => string} nameOf @param {(chain: any) => string} kindOf
+ */
+export function flowGroupsOf(filtered, services, nameOf, kindOf) {
+  const members = [...filtered.map((chain) => ({ chain, svc: null, at: -1 })), ...services.map((svc) => ({ chain: null, svc, at: -1 }))];
+  const groups = orderByGroup(members, {
+    nameOf: (m) => String((m.chain ? nameOf(m.chain) : m.svc.label) ?? ''),
+    groupOf: (m) => String((m.chain ? kindOf(m.chain) : SERVICE_ECONOMY) ?? ''),
+  });
+  const ordered = [];
+  for (const g of groups) for (const m of g.members) if (m.chain) { m.at = ordered.length; ordered.push(m.chain); }
+  return { groups, ordered };
 }
 
 /**
@@ -230,7 +254,9 @@ export function economicsViewOf({ settlement: s, economicState, offerAudience })
   } : null;
   return {
     eco, food, storesLine, foodwaysLine, terrainCriticals,
-    shownExports, shownImports: [...shownImports].sort(), unmetNeeds, shownLocal,
+    // BY GROUP, THEN A TO Z (the owner's word of 2026-12-12): each roll A to Z by the word it prints.
+    shownExports: orderByName(shownExports, (e) => tradePillWord(e, 'exports')), shownImports: orderByName(shownImports, (imp) => tradePillWord(imp, 'imports')),
+    unmetNeeds, shownLocal: orderByName(shownLocal, (p) => upperFirst(String(p).replace(/_/g, ' '))),
     exportMarks: tradeMarksOnPage(shownExports),
     shownCriticals: shownCriticalsOf(terrainCriticals, shownImports),
     tradeStopped: tradeStoppedHere(s),
