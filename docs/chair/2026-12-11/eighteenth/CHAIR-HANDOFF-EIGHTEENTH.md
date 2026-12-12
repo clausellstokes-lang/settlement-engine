@@ -4393,3 +4393,63 @@ The pick-up file beside this one is kept current; this file is the record of rul
     else's in turn. Tonight all else holds two (Create and the veil) and the look two. So SERVER-VEIL 17's place goes
     to LOOK HOUSES 7; when the Create seat closes, all else's place goes to SERVER-VEIL 18; LOOK PEOPLE 1 takes the
     first look place that frees after LOOK HOUSES 7 is seated.
+- **E-76 THE ORDER'S HELPER IS BUILT AND ACCEPTED WITH ONE AMENDMENT ORDERED; O2's TABLE RULED: THE COMMODITIES A TO
+  Z, THE GAPS AS TODAY, A CUSTOM CHAIN'S STATE ORDERS NOTHING; THE VEIL'S RUN RESTARTED (written 02:06 UTC on
+  2026-12-12).**
+  - 1. PUSH 74 LANDED: the record at 269506f0cb548abd2b37877fa4d2777b9d12f5f7, remote equal to head, 01:53 UTC.
+  - 2. UNIT O1 IS BUILT, six minutes after the seating: ONE commit on the look's own lane,
+    `d51b025bb56c683e0bfaf38990f25e2aeac25673`, the helper `src/design/organic/lookOrder.js` and its test
+    `tests/design/lookOrder.test.js`; the lane's STATE at `6d429f42cb91d431e1a5a6c95d526b498915b50f`. THE CHAIR READ
+    BOTH FILES WHOLE.
+    - (a) What it holds. Three functions: two names compared; a list ordered by name; a list ordered by group, which
+      returns each group's label and its members. A name is folded before it is compared: accents off, capitals down,
+      runs of spaces to one, a leading "The", "A" or "An" not counted; then compared by code unit, a run of digits by
+      its value; equal names keep the order handed. Groups stand A to Z by label; a caller may name a sequence (a
+      scale), whose labels then stand first in that sequence, and catch-alls, which stand last in the order named. It
+      imports nothing and reads no device's language.
+    - (b) The seat's measure, by its STATE: the comparison most of today's code uses depends on the language of the
+      reader's device, so two readers could see two orders; the helper's does not. Thirteen arms, each with a plant.
+    - (c) ACCEPTED, WITH ONE AMENDMENT ORDERED at 01:56 UTC, before any family picks it. As built the helper throws on
+      a name that is not a string. THE HELPER NEVER MAKES A REBUILT TAB FAIL WHERE TODAY'S TAB DRAWS: a name, and a
+      group's label, is read as the page prints it (a string as itself; a number as its digits; null, undefined, true
+      and false as the empty name; anything else throws). A thing whose group label is empty stands in one group after
+      every named group and before the caller's catch-alls, its label empty and no label drawn. One commit after the
+      first, four arms with plants.
+    - (d) NOT YET PUSHED at 02:01 UTC (the lane read by name, still 6d429f42cb). NO FAMILY PICKS THE HELPER UNTIL THE
+      RECORD NAMES BOTH COMMITS; a later entry names them.
+  - 3. O2's TABLE CAME at 01:57 UTC (DATA): every list of Economics' and Resources' twins, today's order and where the
+    code decides it, whether the page shows what the order follows, and the order to build; measured on both fixture
+    towns and three births a size, both faces. Two rows were STOPs. THE CHAIR READ THE CODE BEHIND THREE ROWS and
+    RULED at 02:05 UTC; each fact in (a), (b) and (c) was READ in the code, not assumed.
+    - (a) RESOURCES' "Commodities available": A TO Z BY THE PRINTED WORD, through the helper; the failed mark after a
+      name is not counted. Today the line follows the record: a ground, then the goods after it. READ in the
+      generator: the record's list is a set, each ground followed by the goods it ADDED, a good an earlier ground gave
+      not repeated; so the sequence is not what each ground yields, the page prints no pairing, and a pairing drawn
+      from it would say a false thing of a later ground. The grounds stand in their own rolls above in the same fold.
+      No pairs are drawn and no ground is taken out of the line: both are content, not order.
+    - (b) RESOURCES' gaps: TODAY'S ORDER STAYS. READ: a sentence each, in the record's order, no name printed. The
+      rule orders named things and does not reach a list of sentences; no sort by severity is added. The guard holds
+      the live order there.
+    - (c) ECONOMICS' custom chains: A TO Z BY THE PRINTED NAME, not "active first" as the table had it. READ: one list
+      in one fold, no group label drawn, four states as the clerk's word. A state orders nothing (E-74 point 6 (b)),
+      as in Services. E-71 point 2 (e)'s words "custom chains' two groups by label" were an assumption the chair had
+      not read: WITHDRAWN. The fold's head and its two counts stay.
+    - (d) RESOURCES' cards keep the four stages in their sequence, A to Z inside. A SCALE IS NOT A STATE: the stages
+      are the steps of one scale, and the fold's own subject is that scale.
+    - (e) ACCEPTED AS WRITTEN: the flows under kinds A to Z by label with the count, the cards A to Z, the margin's
+      kind dropped; the service economy among the kinds, its cards A to Z; exports, Produced locally and the needed
+      line A to Z; imports A to Z through the helper; partners and their goods, criminal chains, and the revenues with
+      no share recorded A to Z; income by share; food rows and a card's own lines as today; Resources' strengths, the
+      grounds' three rolls, export potential and terrain effects A to Z; the market prices are the live part,
+      unchanged.
+    - (f) THE GUARDS: the figure-order arm's named line says the flows stand in the ruled order, read from the live
+      cards; the words arm carries E-72's three pending lines; the plants of E-71 and E-73, and one more: a custom
+      chain's state that moves its card.
+  - 4. TWO SENTENCES FOR EVERY BUILDER OF AN ORDER. Content is not order: a unit of order adds no words, takes none
+    away and draws no new pairing. And a row of a table that orders by a state is sent back.
+  - 5. SERVER-VEIL 17's long run was stopped by a restart of its container at about 02:02 UTC, not by a fault of the
+    run: 93 of 116 jobs had ended, each clean; its scratch and both worktrees survived and its branch is clean at
+    9b5fdb0ac4. It restarted the run once at 02:03 UTC (a finished job is skipped) and expects the end at about 02:25
+    UTC; if the run dies again it stops and sends its last lines. Its own estimate stands at 270,000.
+  - 6. THE FRAME'S LANE moved to ec2966d0d9 (by name, 02:01 UTC); LOOK FRAME 5's message on it has not come. THE COUNT
+    IS FOUR, unchanged: SERVER-VEIL 17, SITE-PAGE CREATE S, LOOK FRAME 5, LOOK LEDGER 5.
