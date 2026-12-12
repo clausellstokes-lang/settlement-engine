@@ -8024,3 +8024,55 @@ The pick-up file beside this one is kept current; this file is the record of rul
     SERVER-VEIL 19 (start file owed); T-68's table.
   - 9. THE OWNER: no word of his since 05:36 UTC. His private notes gain a part (in no pushed file) and go to him at
     this turn's end as a file, with a closing note and no question.
+
+- **E-110 THE TWO NEW SEATS' FIRST WORDS; THE LAWS' FILE READ BY THE CHAIR AND ONE THING NOTED FOR THE ENGINE STEP'S
+  BAR; THE THIRD VEIL READER BRIEFED (written 12:29 UTC on 2026-12-12).**
+  - 1. PUSH 106 LANDED at 12:24:55 UTC: the record's remote equal to its head at
+    `f647e22e0cee613b106344fb8fe780e97ece7f61` (E-109). The hook exited 0.
+  - 2. SERVER-VEIL 19, ITS FIRST MESSAGE (queued 12:23:57 UTC). The lane by name at the expected tip. Its checkout
+    stood 17 commits behind, a strict ancestor with nothing ahead and a clean worktree: fast-forwarded by the
+    seating's rule, HEAD equal letter for letter. THE REDS AT ITS BASE, each known: `foundryWorldModule` 1 of 12 (the
+    release line's, E-103 point 7); the one-writer guard 1 of 25 (its own to cure by its one row); `editCorpusRatchet`
+    3 of 8 (the release line's own); the observed-shape script, red on exactly the lane's RATCHET block;
+    `pdfCureIncomeMixServed` 2 of 5, the base's, which three earlier chairs' handoffs name (the chair's search of the
+    whole record before calling it known). It holds its seating message and the reader's message within it. Next: its
+    reproductions, one line a label.
+  - 3. SUPPLY 4, ITS FIRST MESSAGE (queued 12:26:49 UTC). The lane by name at the expected tip. Its checkout stood 24
+    commits behind, a strict ancestor: fast-forwarded the same way. At the base: the five supply test files 713 of
+    713; the base's reds EQUAL to unit M's named set (28 failed of 337 in 12 files, one run by name); both walkers
+    green; no other red. K's rows are under way (their join arm red at the base, 5 of 315); the measure of the 9 goes
+    with K's message.
+  - 4. A STALE CHECKOUT IS THE RULE AND NOT THE EXCEPTION: three seats in a row, seated on a lane that others had
+    built on, found their container behind the lane (28, 17 and 24 commits). The fast-forward rule stands in every
+    seating message and every start file from E-107 point 3 on.
+  - 5. THE CHAIR'S OWED READ: `src/domain/supply/supplyLaws.js` at the account lane's tip, whole (271 lines). TWO
+    THINGS NOTED FOR THE RULING ON THE ENGINE STEP, neither a change to the lane now.
+    - (a) Every law is a function of the stored town and its account: most compare the record's two trade lists with
+      what the account brings in and sells. If the engine writes the two lists from the account, laws 2 (what is
+      sold), 3, 4, 7, 8, 10 and 12 should hold by construction: the chair's reading, which the measure confirms or
+      corrects. What is left to cure otherwise: law 1's unmet needs outside a lawful class; law 5; law 6 (the recipes
+      whole); law 9 (the record's reasons of trade, written elsewhere in the engine); law 11. The measure's rows M1,
+      M4 and M8 are read with this in hand.
+    - (b) THE LAWS COUNT A DEPOSIT HOUSE WITH NO GROUND AS LAWFUL: a `wins` need that has no ground, or a spent one,
+      falls in the lawful class "condition" (`unmetClass`). The chair ruled that house the engine step's to cure, by
+      the draw (E-104 point 4 (e)). So "zero breaches outside a lawful class" would not see it. THE ENGINE STEP'S BAR
+      THEREFORE NAMES IT APART: zero breaches outside a lawful class, AND no house that wins a deposit is drawn where
+      the record names neither a ground of its own nor one that stands in for it. A spent named ground stays lawful:
+      the house is impaired and says why.
+  - 6. `prompts/START-SERVER-VEIL-CHECK-3.txt`, written 12:28 UTC and pushed with this entry: the reader of every cure
+    SERVER-VEIL 19 makes, BY POINTER AND BY GUARANTEE, on a new branch of its own. Rows C1 to C14. EACH CURED LABEL IN
+    THREE STEPS, IN THIS ORDER: the reader's own cases from the ruled sentence alone; then the second reader's case,
+    red at the builder's base and gone at the tip; then the class and not the case, by variants. Besides: the guard's
+    one row weakens the guard for no other writer (a planted second writer still reds it); the two sides agree;
+    nothing else moved (the diff file by file; one hash run); the catalogue and the owner's table, with the four
+    conditions of E-109 point 6 (b) confirmed for each body; the builder's plants; the two things the second reader
+    read by search and did not execute; the cost arm; finds outside the table. Its seating message carries the ruled
+    sentences and the second reader's message, and no file does. ITS LINE: 350,000 by its own estimate or 600,000 by
+    the harness's count, whichever first. THE THREE SLIPS OF THE LAST READ are named in it as a lesson: before every
+    push it reads its whole STATE once for any phrase that tells a stranger where to look. NOT SEATED: after
+    SERVER-VEIL 19's close.
+  - 7. THE OWNER: his private notes went to him as a file at 12:26 UTC (the new part 21p; in no pushed file). The
+    closing note of this turn follows this entry's push, no question in it.
+  - 8. THE COUNT IS FOUR, as E-109 point 8. THE QUEUE unchanged: ENGINE STEP MEASURE 1; LOOK LEDGER 8; the houses'
+    next seat (its start file is written once LOOK LEDGER 8 has built K7, which it picks); SERVER-VEIL CHECK 3 after
+    SERVER-VEIL 19; T-68's table.
