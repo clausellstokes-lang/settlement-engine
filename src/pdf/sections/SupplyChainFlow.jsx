@@ -35,7 +35,7 @@ const STATUS = {
   entrepot:            { color: '#a0762a', bg: '#faf6ec', border: '#d8c090', label: 'Entrepot' },
   magically_sustained: { color: '#5a2a8a', bg: '#f8f0ff', border: '#c0a0e0', label: 'Magically Sustained' },
   vulnerable:          { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070' }, // W2: its word is the line's cause (wordsInUse, below)
-  impaired:            { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', label: 'Impaired' },
+  impaired:            { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', label: 'Supply disrupted' },
   broken:              { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', label: 'Broken' },
 };
 // SURFACES-1 item 1: a chain the tab's card gives no state (chainStateShown.js :: NO_STATE_SHOWN) takes the tab's neutral
@@ -193,7 +193,7 @@ function Legend({ words = [] }) {
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 4 }}>
       <Swatch color={STATUS.running.bg} border={STATUS.running.border} label="Running" />
       {words.length > 0 && <Swatch color={STATUS.vulnerable.bg} border={STATUS.vulnerable.border} label={words.join(' / ')} />}
-      <Swatch color={STATUS.impaired.bg} border={STATUS.impaired.border} label="Impaired / institution missing" />
+      <Swatch color={STATUS.impaired.bg} border={STATUS.impaired.border} label="Supply disrupted / institution missing" />
       <Swatch color={EXPORT.bg} border={EXPORT.border} label="EXPORT = exported for income" />
     </View>
   );
@@ -226,7 +226,7 @@ function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
         </Text>
         <Text style={{ ...type.caption, fontSize: pt['7'], color: palette.muted }}>
           {chains.length} chain{chains.length === 1 ? '' : 's'}
-          {impaired > 0 ? ` · ${impaired} impaired` : ''}
+          {impaired > 0 ? ` · ${impaired} disrupted` : ''}
           {byWord}
         </Text>
       </View>

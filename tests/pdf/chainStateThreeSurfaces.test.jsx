@@ -86,9 +86,9 @@ const disagreements = (town) => {
     if (String(row.props.chain.status ?? '') !== t.key) out.push(`flow ${t.label}: ${row.props.chain.status} / ${t.key}`);
   }
   for (const g of find(et, (n) => typeof n.type === 'function' && n.type.name === 'CategoryGroup')) {
-    const printed = +(leaves(g).join(' ').match(/· (\d+) impaired/)?.[1] ?? 0);
+    const printed = +(leaves(g).join(' ').match(/· (\d+) disrupted/)?.[1] ?? 0);
     const want = tab.filter((/** @type {any} */ t) => t.need === g.props.needKey && t.raw !== 'unexploited' && t.key === 'impaired').length;
-    if (printed !== want) out.push(`header ${g.props.needKey}: ${printed} impaired / ${want}`);
+    if (printed !== want) out.push(`header ${g.props.needKey}: ${printed} disrupted / ${want}`);
   }
   const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Economics & Trade')?.markdown || '';
   const lines = (md.split('## Supply chains')[1] || '').split('\n').filter((l) => l.startsWith('- **'));
@@ -130,12 +130,12 @@ describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURF
     expect(Object.keys(CHAIN_STATE_WORDS).sort()).toEqual(Object.keys(FLOW_STATUS).filter((k) => /** @type {any} */ (FLOW_STATUS)[k].label).sort()); // W2: the state by cause keeps its colour and no word in either table
   });
 
-  test('under a siege the card, the flow and the journal say Impaired where the tab does (r2r-hamlet-0, r2r-metropolis-14)', () => {
+  test('under a siege the card, the flow and the journal say Supply disrupted where the tab does (r2r-hamlet-0, r2r-metropolis-14)', () => {
     const rows = ['r2r-hamlet-0', 'r2r-metropolis-14'].map((seed) => ({ seed, out: disagreements(birth720(seed)) }));
     const hamlet = birth720('r2r-hamlet-0');
     const grain = hamlet.economicState.activeChains.find((/** @type {any} */ c) => chainPrintName(c, hamlet).label === 'Grain & Bread');
     expect(grain?.status, 'anchored: the record stores the calm state').toBe('running');
-    expect(cardOf(hamlet, 'Grain & Bread')?.statusLabel).toBe('Impaired');
+    expect(cardOf(hamlet, 'Grain & Bread')?.statusLabel).toBe('Supply disrupted');
     expect(rows).toEqual([{ seed: 'r2r-hamlet-0', out: [] }, { seed: 'r2r-metropolis-14', out: [] }]);
   }, 180000);
 

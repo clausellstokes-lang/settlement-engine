@@ -19,7 +19,7 @@ const SOURCE = readFileSync(join(ROOT, 'src/domain/display/supplyLineWord.js'), 
 const WORDS = new Set(Object.values(LINE_WORDS));
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** A surface's words for the other states (the twin's, for the arm of every other state). */
-const SURFACE = Object.freeze({ impaired: 'Impaired', running: 'Running', entrepot: 'Entrepôt', magically_sustained: '✦ Magically Sustained', operational: 'Operational' });
+const SURFACE = Object.freeze({ impaired: 'Supply disrupted', running: 'Running', entrepot: 'Entrepôt', magically_sustained: '✦ Magically Sustained', operational: 'Operational' });
 
 const born = {};
 const birth = (settType, seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType }), null, { seed, customContent: {} });
@@ -55,7 +55,7 @@ describe('(1) THE CLOSED LIST: a line that stores the state prints one of five w
     }
   });
   test('the five words, A to Z as printed where they stand together (E-87 point 8)', () => {
-    expect(Object.values(LINE_WORDS).sort()).toEqual(['Feeder impaired', 'Feeder missing', 'On a substitute', 'Strained', 'Trade dependent']);
+    expect(Object.values(LINE_WORDS).sort()).toEqual(['Feeder disrupted', 'Feeder missing', 'On a substitute', 'Strained', 'Trade dependent']);
     expect(LINE_WORD_ORDER.map((k) => LINE_WORDS[k])).toEqual(orderByName(Object.values(LINE_WORDS), (w) => w));
   });
 });
@@ -79,7 +79,7 @@ describe('(2) "TRADE DEPENDENT" ONLY WHERE A THING THAT CAN BE CARRIED, OR ACCES
     expect(supplyLineWord({ status: 'vulnerable', chainId: 'x', dependency: need('Iron'), substituteActive: true }, townOf([])).word).toBe('Trade dependent');
     expect(supplyLineWord({ status: 'vulnerable', chainId: 'x', dependency: need('Magical ley lines'), substituteActive: true }, townOf([])).word).toBe('On a substitute');
     expect(supplyLineWord({ status: 'vulnerable', chainId: 'x', substituteActive: true, upstreamWeak: ['iron'] }, townOf([imp])).word).toBe('On a substitute');
-    expect(supplyLineWord({ status: 'vulnerable', chainId: 'x', dependency: need('Magical ley lines'), upstreamWeak: ['iron'] }, townOf([imp])).word).toBe('Feeder impaired');
+    expect(supplyLineWord({ status: 'vulnerable', chainId: 'x', dependency: need('Magical ley lines'), upstreamWeak: ['iron'] }, townOf([imp])).word).toBe('Feeder disrupted');
   });
 });
 
@@ -105,9 +105,9 @@ describe('(4) EVERY OTHER STATE PRINTS THE SURFACE\'S WORD OF TODAY', () => {
 });
 
 describe('(5) THE CLOSED FIELDS, NEVER A SENTENCE', () => {
-  test('(g): the code\'s own table, an upstream note and no other cause field, prints "Feeder impaired", whatever the note says', () => {
+  test('(g): the code\'s own table, an upstream note and no other cause field, prints "Feeder disrupted", whatever the note says', () => {
     for (const note of ['Upstream supply chain impaired: grain disrupted', 'anything', 'Needs imported grain: no local source'])
-      expect(supplyLineWord({ status: 'vulnerable', chainId: 'brewing', upstreamNote: note }, townOf([])).word).toBe('Feeder impaired');
+      expect(supplyLineWord({ status: 'vulnerable', chainId: 'brewing', upstreamNote: note }, townOf([])).word).toBe('Feeder disrupted');
   });
   test('a line outside the table with a note, or with no cause at all, prints "Strained"', () => {
     expect(supplyLineWord({ status: 'vulnerable', chainId: 'spellcasting', upstreamNote: 'Upstream supply chain impaired: x' }, townOf([])).word).toBe('Strained');
@@ -165,6 +165,6 @@ describe('(8) OVER THE TOWNS THE LANE\'S GUARDS BIRTH, THE WORDS EQUAL W0\'S COU
     expect(wordCounts([born.thorp])).toEqual({});
   });
   test('the look corpus\'s sixty births: 275 lines', () => {
-    expect(wordCounts(born.corpus)).toEqual({ 'Trade dependent': 189, 'On a substitute': 38, 'Feeder impaired': 10, 'Feeder missing': 1, Strained: 37 });
+    expect(wordCounts(born.corpus)).toEqual({ 'Trade dependent': 189, 'On a substitute': 38, 'Feeder disrupted': 10, 'Feeder missing': 1, Strained: 37 });
   });
 });

@@ -170,7 +170,7 @@ void useState;
 describe('5. the house wears one tag; the doors carry none (X-41)', () => {
   it('houseStatus is the worst state across the services, impaired over reduced over vulnerable', () => {
     const sets = { impaired: new Set(['Grain sale']), degraded: new Set(['Root storage']), vulnerable: new Set(['Lodging']) };
-    expect(houseStatus([GRAIN, ROOTS], sets)?.label).toBe('Impaired');
+    expect(houseStatus([GRAIN, ROOTS], sets)?.label).toBe('Supply disrupted'); // W3 (LOOK LEDGER 10)
     expect(houseStatus([ROOTS, LODGING], sets)?.label).toBe('Reduced');
     expect(houseStatus([LODGING], sets)?.label).toBe('Strained');
     expect(houseStatus([], sets)).toBeNull();

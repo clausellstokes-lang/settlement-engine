@@ -187,7 +187,7 @@ export function institutionsWithServices(settlement, { audience = 'player' } = {
 function statusOf(svc, sets) {
   const name = String(svc.name || '');
   const inst = String(svc.institution || '');
-  if (sets.impaired.has(name) || sets.impaired.has(inst)) return { label: 'Impaired', color: '#8b1a1a', rank: 3 };
+  if (sets.impaired.has(name) || sets.impaired.has(inst)) return { label: 'Supply disrupted', color: '#8b1a1a', rank: 3 };
   if (sets.degraded.has(name) || sets.degraded.has(inst)) return { label: 'Reduced', color: swatch['#8A4010'], rank: 2 };
   if (sets.vulnerable.has(name) || sets.vulnerable.has(inst)) return { label: markWordOf(sets, inst, name), color: swatch['#7A5010'], rank: 1 }; // W2: the word of the house's needs (R3), never the old word
   return null;

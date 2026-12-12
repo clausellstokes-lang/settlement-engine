@@ -28,7 +28,7 @@ import { CHAIN_DEPS, NOT_CARRIED_NEEDS, UPSTREAM_IMPORT_LABELS } from '../../dat
 
 /** The closed list of words for a line that stores `vulnerable`, by key. */
 export const LINE_WORDS = Object.freeze({
-  feederImpaired: 'Feeder impaired',
+  feederImpaired: 'Feeder disrupted',
   feederMissing: 'Feeder missing',
   substitute: 'On a substitute',
   strained: 'Strained',

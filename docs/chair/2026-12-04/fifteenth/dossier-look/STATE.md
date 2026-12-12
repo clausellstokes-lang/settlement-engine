@@ -41,6 +41,65 @@ element's own folds, sticky heads set in place, the element's screenshot). NAMED
 (the people's cards' labels are Flaw, Temperament, Constraint, Wants, Standing, How they deal, Secret, Hidden allegiance), so the
 card row shows none; the row's title says so.
 
+## UNIT W3, THE OWNER'S NEWER WORD (E-130 point 3, E-131 point 3 (b); CONFIRMED, the commit is this section's own)
+HIS WORD (18:46 UTC): "change "impaired" to "supply lines disrupted" or a more appropriate term". THE COUNT (E-130 (e)) went to the
+chair at 19:34 UTC before the build, one table: 1,157 src lines name the family, mostly identifiers and the status token.
+THE PRINTED SITES AND WHAT EACH NOW PRINTS (display unless named; old beside new):
+| Site | File | Sense | Old | New |
+|---|---|---|---|---|
+| a chain card's chip | `EconomicsTab.jsx`, `economicsView.js` (the twin), `SupplyChainsPanel.jsx` (the panel's rows), `pdf/lib/chainStateOnPage.js`, `pdf/sections/SupplyChainFlow.jsx` | supply | Impaired | Supply disrupted |
+| a service row's pill (and the Economics service card, which reads the chip's label) | `serviceComponents.jsx` | supply | Impaired | Supply disrupted |
+| a house's tag on Institutions | `InstitutionsTab.jsx :: houseStatus` | supply | Impaired | Supply disrupted |
+| the flows' count, the tab, the twin, the print's caption | `EconomicsTab.jsx`, `economicsView.js`, `SupplyChainFlow.jsx` | supply | "(3 active · 1 impaired)" | "(3 active · 1 disrupted)" |
+| a category's tag on Services | `ServicesTab.jsx` | supply | "2 impaired" | "2 disrupted" |
+| the print's flow legend | `SupplyChainFlow.jsx` | supply | Impaired / institution missing | Supply disrupted / institution missing |
+| a line's word, every surface through the one function | `supplyLineWord.js` | supply | Feeder impaired | Feeder disrupted |
+| the Compendium's ladder (and its generated data, by `npm run gen:compendium-data`: those four strings alone moved) | `bandLadders.js`, `compendiumData.generated.js` | supply | Feeder impaired / "...the chain that feeds it is impaired." / "...would impair it." / Impaired | Feeder disrupted / "...is disrupted." / "...would disrupt its supply." / Supply disrupted |
+| the Compendium's Economy card | `CatalogTabs.jsx` | supply | "...a siege or blockade would impair it" | "...would disrupt its supply" |
+| the Outlook's siege list, the tab and the print (the record keeps its sentence; the display words every such line, recounted or not) | `impairedListShown.js` | supply | "7 institutions critically impaired by siege: A, B." | "The siege has disrupted supply to 7 institutions: A, B." |
+| the pipeline trace's result word | `tracePresentation.js` | supply (a chain's result) | Impaired | Supply disrupted |
+| the airships under a blockade | `defenseDisplay.js`, `dossierViewModel.js` | not supply | "impaired by siege countermeasures" | "hampered by siege countermeasures" |
+| the resilience risk (a house's own status, set by events and the world pulse) and its reader | `domain/state/deriveSystemState.js`, `systemStateLinesShown.js` | an event's mark | "2 impaired institutions" | "2 hampered institutions" |
+| the print's house pill and its category tag (a house's own status) | `pdf/sections/Institutions.jsx` | an event's mark | Impaired / "1 impaired" | Hampered / "1 hampered" |
+NOT YOURS LIFTED FOR THESE WORDS ALONE (E-131 point 3 (b)), file by file: every file in the table but `economicsView.js` (the
+look's own). The supply chains panel is `SupplyChainsPanel.jsx`. Nothing any file decides moved; no stored string moved.
+NOT BUILT, A STOP SENT (19:34 UTC, row 7 of the count): THE EVENT COMPOSER, 8 printed lines (`domain/events/registry.js` the action
+"Impair institution"; `registryProse.js` 3 descriptions; `affordanceManifest.js` 4 gate lines). An action's name is not a state,
+and "hampered" does not settle "Impair institution". They wait on the chair's word.
+NOT CHANGED, NAMED (E-131 point 3 (b)): `humanizeEngineTokens.js` 'Impaired' (1; it feeds two edge bundles, so a change moves their
+pins; its callers that pass the token sit on the Realm, a closed door). STORED, IN THE ENGINE'S OWN FILES, COUNTED: the upstream
+note (`computeActiveChains.js`, 3 forms; printed nowhere: `chainFlowFacts` hands every card a null note); "Siege, road closure, or
+blockade would impair operations" (`economicState.js`, 1; the need's line words it "would cut them off"); the airship channel "airship
+runs (impaired by siege)" (`foodBalance.js`, 1); the world pulse's lift summary and reason (`institutionStatusLifecycle.js`, 2);
+"Impairment: <type>" defaults (`entities/status.js`, `events/mutateEntities.js`, 2); the siege list (`viability.js`, 1; worded by
+the display, above). Internal rows not read on a visitor's surface by this unit (where they print was not traced): the institution
+table's "impaired: <type>" (`institutionTable.js`), the certification rows (`subsystemRowsWaves.js`), the visibility audit's label.
+THE ARM, NEW: `tests/ui/supplyDisruptedWord.test.jsx`, 7 tests: (1) the minted look pages print no form of the word; (2) Economics,
+its twin, Services, Institutions and the Outlook as the app mounts them, every fold opened, on both faces (owner; players at rest),
+the panel's rows and the print's flow and chain cards, on `look-city`, `look-thorp` and three crisis towns
+(`rw3-metropolis-under_siege-1`, `rw3-town-under_siege+famine-1`, `rw3-thorp-famine-1`), text and titles: no form; anchored, the
+chip says "Supply disrupted" on the tab, the twin and the print, and a flows head ends "N disrupted"; (3) the one function's
+words, the Compendium's ladder and Economy card, the siege's list in its new words. RED AT THE BASE (`cb0bc50a88`, in a scratch
+worktree): 6 of 7 (the minted pages' clause is green there: no page ever printed the word). GREEN AT THE TIP: 7 of 7 (24 s).
+PLANTS (each taken out, the file's sha256 equal): P1 the tab's chip back to "Impaired" (2 red); P2 the twin's count "impaired" (1);
+P3 "Feeder impaired" (2); P4 the siege's list "has impaired supply" (2); P5 the Services tag "impaired" (1); P6 a minted page with
+the word typed in (1).
+PINS AND TEXTS MOVED WITH THE RULED CHANGE, IN THE SAME COMMIT, word for word as the table: `bar7CardsMarkOnce` (the siege list's
+pattern), `economicsChainStateUnderCrisis` (3 tests' "Impaired"), `institutionsInverted` (houseStatus), `servicesRowMachinery` (the
+pill), `supplyLineWord` (the word, its count key in the corpus pin "'Feeder disrupted': 10"), `chainStateThreeSurfaces` (the chip
+and the flow's caption), `labelLadderParity` (the print's house pill "Hampered" and tag "hampered"), `economicsLedgerProves` (the
+flows head), `supplyLineWordSurfaces` (the ladder's names and readings). Those ten files with the arm: 99 of 99.
+GATES BY NAME: the 53 files that pin the family's printed forms, run at the tip before the pins moved: 10 red, every one a moved
+word but `dossierProseManifest` (3), on LOOK LEDGER 7's list of reds at the base; after: the ten 99 of 99. Kit and look:
+`organicOneForm`, `organicDevices`, `sectionFoldKit`, `negativeAssertionAnchor.walker`, `organicSamples`, `lookOrder`,
+`ledgerLinkForm`, `verbHintPlace` 93 of 93. eslint clean on the 28 changed files (one old warning in `dossierViewModel.js` :868,
+not touched).
+FOR THE OWNER'S SIGNING (COMMON point 8; E-49 point 1 (c)): THE SIGNING TOOL READS NOT EQUAL after W3: RED 277 rows, LIST 268. Its
+two tests (`dossierWordsHold`, `dossierDeviceCeilings`) are red at the base; W3 moves the words census of every tab that prints
+the supply state ("Supply disrupted" is two words where "Impaired" was one): 47 listed rows take a new figure and 9 rows are newly
+red. Every row, old beside new: `docs/chair/2026-12-04/fifteenth/dossier-look/w3-signing-rows.txt`. Nothing re-pinned.
+W3'S MINTING: none is owed. `organicSamples` is green at the W3 commit: no look page printed the family, so no page moves.
+
 # LOOK LEDGER 9 (the eighteenth chair; `git rev-parse HEAD` at seating: 988aa5c6c39b4e7ec7bc2266701b6e96344f0677; seated 2026-12-12, the first clock read 17:40 UTC; this section written from 18:25 UTC; CLOSED `LOOK LEDGER 9 BUILT 6f45ad2b14`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-9.txt` on the record (its first paragraph ends "written
 17:32 UTC on 2026-12-12)", checked; the record at 497b26d66b); COMMON-EIGHTEENTH read whole; LOOK LEDGER 8 below read whole; E-34
