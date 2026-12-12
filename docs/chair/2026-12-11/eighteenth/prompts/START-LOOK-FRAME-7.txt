@@ -1,0 +1,107 @@
+LOOK FRAME 7: the start file (a builder of the eighteenth chair, on the frame's branch; THE RAIL'S LIVE PART GREEN on
+the guard that stands red, with its seven plants; then THE RAIL SHUT: the owner's ribbon as two files and the device's
+memory; then one minting for the owner's pictures of the rail; mounted by nothing; written 05:12 UTC on 2026-12-12)
+
+You are LOOK FRAME 7, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of LOOK FRAME 6 on `lane/dossier-look-frame-2026-12-11` (the
+expected tip is in your seating message; read it by name before anything and STOP if it differs). You are that
+branch's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
+
+WHERE THE FRAME STANDS. Every switch of a rebuilt tab waits on the frame (E-59 point 1). BUILT, as live components
+that nothing mounts: the section list with its players' arm; the bar's part for a visitor's face and for the owner's,
+the pencil taken out of it. OF THE RAIL there stand: its measure (your branch's STATE, LOOK FRAME 5's section "UNIT
+R"); the chair's rulings (E-81 point 4; E-84); ITS GUARD, RED BY DESIGN (`tests/ui/dossierRailLive.test.jsx`, 21 arms,
+20 red; and five arms of `tests/ui/sectionListLive.test.jsx`); and one word exported in one live file (`48afb1ffe9`).
+THE PART IS NOT BUILT. THE OWNER ORDERED THE RAIL HIMSELF: the list of a tab's sections and the page's actions in one
+rail at the left, which a user can shut; shut, it is one ribbon with no word, a picture he made and gave. He has seen
+it only on sample pages drawn by hand.
+
+WHAT YOU READ FIRST, AND NO MORE THAN THIS. (1) On your branch,
+`docs/chair/2026-12-11/eighteenth/look-frame/STATE.md`: its first section (LOOK FRAME 6) WHOLE. Its CLOSE AND RESUME
+PLAN names, by file and line, what to read before writing the part, AND NO MORE: your predecessor read the rest for
+you. Of LOOK FRAME 5's section only UNIT R, the measure. (2) On the chair's record, `CHAIR-HANDOFF-EIGHTEENTH.md`:
+E-34 (the pattern's ten conditions); E-81 point 4 WHOLE (the eight rulings); E-84 points 1 to 4 (the one word; no arm
+pins a live file to an old copy of itself; the four store reads and the confirm; the two plants owed); E-65 points 3,
+4 and 6 (the ribbon: the owner's picture, its two layers with their sha256, what a page needs of them); E-54 points 1
+and 2 (his words on the shut rail); and every entry newer than this file that names the look, the frame, the rail, the
+ribbon, the kit or your seat. (3) On the chair's record, `prompts/START-LOOK-FRAME-6.txt`: its paragraph UNIT R1 (what
+the part carries, THE RULINGS THAT BIND IT, THE ACTIONS ARE THE LIVE RUNGS); `prompts/START-LOOK-FRAME-2.txt`:
+GUARANTEES OF EVERY UNIT and SECURITY; `prompts/START-LOOK-FRAME-5.txt`: WHAT BINDS EVERY UNIT and STATE. They bind
+you word for word, with your seat's name in its place, except where this file orders otherwise.
+
+STEP 1, FIRST: your predecessor's RESUME PLAN step 1, as it words it (the proofs at seating, by name; the reds named
+there are the base's and the two guards' own, and you hold "no more" by name at each push).
+
+UNIT R1, THE PART, GREEN: the RESUME PLAN's step 2, as it words it. `src/components/organic/DossierRail.jsx` and
+`dossierRail.css` as the guard's shape fixes them; the list's component gains only what the measure's (d) names. THE
+PART MAKES THE LIVE PANEL'S FOUR STORE READS BY THE SAME EXPRESSIONS AND HOLDS THE CONFIRM IN THE LIVE WORDS (E-84
+point 3). A reading of the guard's own that proves wrong when the part first stands is corrected AND NAMED, old beside
+new, in STATE and in your message: never an arm edited in silence, never an arm loosened to pass. THEN THE SEVEN
+PLANTS, each red against its arm, each planted file restored with its sha256 read equal: a rung dropped; a rung's hint
+another's; a fold of five; an action on a visitor's page; the rail asking the window; a store read changed in the
+part; a word of the confirm changed. NOTHING MOUNTS THE PART. One commit for the part with its plants proved; its sha
+to the chair at once.
+
+UNIT R2, THE RAIL SHUT (the measure's second sitting, its first half): the guard's new arms first, pushed alone and
+red; then green; then the plants.
+(a) THE SHUT FORM IS THE SAMPLE RAIL'S, as the minted pages `look-frame-rail-shut-*` on your branch draw it and as the
+   owner was sent it (E-65 point 5): ONE RIBBON AND NO WORD where the rail would begin; a press of it opens the rail;
+   "Hide" in the rail's head line shuts it; shut, the dossier takes the rail's room. Its three spoken names, its focus
+   ring, its lift under the pointer and its form under reduced motion are the sample's as built. THE GUARANTEE'S
+   FIGURES STAND as E-57 point 3 (e) and E-65 point 4 (c) give them: at each of the four widths it covers no word and
+   no rule of the page. Nothing stands on the ribbon, ever (E-81 point 4 (ii)).
+(b) THE RIBBON IN THE APP IS TWO FILES UNDER `public/`, beside the site's other pictures, BYTE FOR BYTE the record's
+   `ribbon/ribbon-body.png` and `ribbon/ribbon-shadow.png` (their sha256 in E-65 point 4), so that the bundle's pinned
+   size does not move (E-81 point 4 (iii)). The part names them by address from the page's own origin; the content
+   security policy is not widened; the sample pages keep their data addresses. ARMS: the two files' sha256 are the
+   record's; the part and its sheet name no other picture. PLANT: a ribbon that is not the record's.
+(c) THE DEVICE'S MEMORY (E-81 point 4 (vi); the owner granted the key in chat on 2026-12-11): ONE key,
+   `sf:dossier:rail`, on the device only, holding the one word `shut` or absent; absent and unreadable both read as
+   open; one guarded read at mount and one guarded write a press. THE DEFAULT IS OPEN: his words are that a user who
+   opens the page finds everything already open. ARMS: absent reads open; `shut` reads shut; any other value reads
+   open; a store that throws on a read or on a write changes nothing a user sees; a press writes once. PLANTS: the
+   default shut; the key written twice; a second key; a write at mount.
+(d) A VISITOR'S PAGE: the rail there is the list alone and shuts the same way (the measure's (e): its ribbon's spoken
+   name is "Show sections"). MEASURE FIRST, one line to the chair and into STATE: does a visitor's page of today (the
+   Gallery, the players' link, the campaign member's page) write any key to the device? If it writes one, the rail's
+   key follows the same rule there. IF IT WRITES NONE, STOP before the visitor's write, send that line, and build the
+   rest: the chair rules it.
+(e) ON THE PHONE the rail is the docked row and has no shut form; the key is neither read nor written there. Say in
+   STATE how the part knows it is the row: by its own container, never the window.
+
+UNIT M3, ONE MINTING, pushed alone, its sha to the chair at once: THE SAMPLE PAGES THAT SHOW THE RAIL MOUNT THE PART,
+as the owner's-bar pages mount the bar's part since LOOK FRAME 5's unit M2: the owner's page open and shut, a
+visitor's page open and shut, the phone's row, a tab with fewer than four heads, edit mode, a run in flight. Where the
+registry lacks a page for one of these, add it in a block of the frame's own. PROOF, as a measure with its figures:
+which pages moved and which did not; on each moved page the list's entries the same before and after; no page of
+another family moves a byte. THE CHAIR TAKES THE OWNER'S PICTURES ITSELF from your minted pages, old beside new; you
+take none for him.
+
+NOT YOURS, each named in your RESUME PLAN and a STOP if your work reaches it: the hero's mount; the overlay's one
+condition in `OutputContainer.jsx` (E-81 point 4 (ii)); the index tabs as a part; the search's slip; the foot; any
+switch; the rename primitive (`EditableInline.jsx`); the kit and the order's helper (never edited on your branch; a
+want of either is a STOP for the chair); any file of another look lane; a live file other than the rail's own part and
+sheet and the list's component and sheet; a pull request, ever.
+
+THE ORDER: step 1; unit R1's part and its plants; unit R2's arms, red; R2 green and its plants; unit M3. A unit is not
+started that cannot be pushed whole; your close says exactly where each stands.
+
+STATE: a new FIRST section "LOOK FRAME 7", as `START-LOOK-FRAME-5.txt` words it: each commit with its arm red at its
+base and green at its tip, its plants and its gates by name; FOR THE OWNER (old beside new, in a person's words); FOR
+THE OWNER'S SIGNING (nothing is expected: a figure, bound or pin that would move is a STOP); FOR THE JOINER; and at
+the close a RESUME PLAN a successor can start from alone, with what to read by file and line, as your predecessor left
+it for you. Every time you write comes from `date -u`, with its date, read at the moment you write it. CLOSE: `LOOK
+FRAME 7 BUILT <sha>` (saying which units) or `LOOK FRAME 7 STOP <where>`.
+
+YOUR CONTEXT LINE: 250,000 by your own estimate; on this record a seat's own estimate has run from about half to nine
+tenths of the harness's count, and the line allows for the worst of that. End each message to the chair with one line,
+`context, by my estimate: <figure>`. KEEP THE LINE FOR THE BUILD: a long run's output goes to a file and you read its
+tail; a file is read whole once; the list's guard runs for minutes, so run an arm by name while you build and the
+whole file once before a push. YOUR MESSAGES, each at most 300 words and one table: the part's sha with its plants;
+the one line of R2 (d); R2's sha; the minting's sha with its proof's figures; a STOP at once; the close. Say in one
+line in your first message that you hold your seating message, and in the next message after any message of the
+chair's that you hold it. Before each new unit and before your close, fetch the chair's record and read the chair's
+entries newer than your seating that name the look, the frame, the rail, the ribbon, the kit or your seat (COMMON
+point 12).

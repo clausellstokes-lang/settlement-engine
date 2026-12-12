@@ -5475,3 +5475,71 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 8. NOT DONE, and owed: LOOK FRAME 7's and LOOK PEOPLE 2's start files; the security reader's brief (by message);
     the veil's reader; the owner's pictures of the houses in his order, the minute LOOK HOUSES 8's minting lands; the
     private notes' next part.
+- **E-88 THE HOUSES' FIRST MINTING ACCEPTED AND THE OWNER'S PICTURES OF INSTITUTIONS AND SERVICES SENT; THE VEIL'S
+  STOP AT ITS SECOND UNIT RULED; LOOK FRAME 7 AND LOOK PEOPLE 2 BRIEFED (written 05:12 UTC on 2026-12-12).**
+  - 1. PUSH 85 LANDED: EXIT 0, the remote equal to the head, `4c690836a8b7738b762ea8d677ec0d4cfb3585d4`, at 05:06 UTC
+    (E-87).
+  - 2. LOOK HOUSES 8, THE FIRST MINTING: `302bfccfca15c5c152b5ccff641b897bbb0245a9` (its message queued 05:00 UTC; it
+    holds its seating message; the lane at that sha by name at 05:12 UTC), pushed alone: samples and STATE, no source.
+    ACCEPTED at 05:08 UTC on its proof.
+    - (a) FOUR PAGES MOVED, the city's, both faces of Institutions and of Services; the thorp's four and the samples'
+      index did not. Each moved page is the same tree before and after with sibling order set aside, at every depth,
+      and the same size to the byte (257,440; 246,690; 215,082; 207,151). Every list of two or more on all eight pages
+      reads in the helper's order after. Lists that moved: Institutions, the owner's page 13 (4 "Backs" lines, 9
+      "Services" lines) and the players' page 12; Services, 1 on each face ("Food & drink" before "Goods & crafts").
+    - (b) GATES BY NAME: the samples' drift guard GREEN AGAIN (it stood red by design since E-85 point 4 (d)), with
+      three more files, 51 of 51. The base's two reds, no more (`houseDescReadCensus`, `proseNumerics`), both of which
+      walk `src/` alone.
+    - (c) THE OWNER'S PICTURES, TAKEN BY THE CHAIR from the pages before and after (the lane at `5877c16fba` and at
+      `302bfccfca`, served in scratch, two device pixels, motion reduced; no metadata) AND SENT at 05:11 UTC with no
+      question. INSTITUTIONS: the page's first screen as minted, then three houses before beside now (Dungeon delving
+      supply district, Docks/port facilities, City hall). SERVICES: the page's eleven category heads, cut out and
+      stacked in page order, before beside now. Each says in its foot that it is built on its branch and that the live
+      tab is not switched.
+    - (d) SEEN BY THE CHAIR ON THE PAGE, to ask the seat: on a house's "Services" line some services are links and
+      some are plain words (City hall: two links, three plain). One line is asked of the seat on what decides it; if
+      it is the live tab's own rule the twin keeps it, and it is named for the owner.
+    - (e) NEXT: unit H2 on Power (P1 to P7), red first.
+  - 3. SERVER-VEIL 18 (its messages queued 05:01 and 05:06 UTC; ruled by the chair at 05:08 UTC; the particulars stand
+    in the messages and in the lane's STATE):
+    - (a) ITS STOP AT UNIT 2, RULED. The cure of the label UNMARKED is built and proved and was not committed, because
+      existing tests of other lanes hold, in seven cases by the seat's count, that a share carrying no veil mark is
+      served as before. THE GUARANTEE IS ALREADY RULED (E-69 point 2 (d)): A SHARE THAT CARRIES NO VEIL MARK IS SHOWN,
+      ON EVERY ROAD, AS A SHARE MARKED WITH THE DEFAULT SET. The comment at the page's door said that the owner rules
+      on pages made before the veil: that judgement waited on his word, so since E-49 it is the chair's, and E-69 made
+      it; nothing has shipped, so no such page exists outside test data and none is owed the earlier behaviour. RULED:
+      THE SEVEN CASES ARE INVERTED, titles included, in the cure's own commit, under four conditions: each inverted
+      case holds an EQUALITY (what the unmarked share is served equals, whole, what the same share is served with the
+      default set's mark), none weakened, deleted, skipped or merged; each is red against the plant and green on the
+      cure, said case by case; old beside new, word for word, in the lane's STATE; nothing else in those files moves,
+      with the count of cases in each file before and after. THE CHAIR READS THAT DIFF WHEN IT LANDS and accepts or
+      strikes it then, as a signing is read. For the joiner: those files are other lanes' text that the veil's lane
+      now changes.
+    - (b) UNIT 3, THE RATCHET'S CLASS: confirmed by execution with one made record, four variants; the chain and the
+      client's twin agree, compared whole. One line in the lane's STATE.
+    - (c) UNIT 4, THE HASH RUN: started 05:04 UTC, 116 jobs, the lane before unit 1 against the lane after it;
+      expected end about 06:35 UTC. The table of the bodies the migration changes follows it and goes to the owner's
+      one checklist (E-60 point 4 (c)).
+    - (d) ITS LINE: 215,000 by its own estimate at 05:06 UTC. Told: commit unit 2, then wait on the run without
+      spending the line; a close with the run's raw output named and the table owed to a successor is a right close.
+    - (e) The lane by name at 05:12 UTC: `e0ae08d00127c36c07522171f206aea621af149a`, not yet read by the chair.
+  - 4. TOLD TO THE OWNER at 05:11 UTC, three things for his information and no question (the transcript keeps the
+    message as a summary; the five words go to him word for word at the turn's end): Institutions and Services in his
+    order; the word measured and ruled in five words by cause; a share with no veil mark shown as with the default set
+    on every road. Each is his to strike.
+  - 5. TWO START FILES, written from the two lanes' own resume plans, so that each seat can be seated the minute a
+    place frees (the count is four):
+    - (a) `prompts/START-LOOK-FRAME-7.txt`: THE RAIL'S PART GREEN on the guard that stands red, with its seven plants;
+      then THE RAIL SHUT: the shut form as the sample's rail draws it, the owner's ribbon as two files under
+      `public/`, byte for byte the record's, and the device's one key, open by default; then ONE MINTING in which the
+      rail's sample pages mount the part, for the owner's pictures. One measure first: whether a visitor's page of
+      today writes any key to the device; if it writes none, the visitor's write is a STOP for the chair. The hero's
+      mount, the overlay's condition and every switch stay out.
+    - (b) `prompts/START-LOOK-PEOPLE-2.txt`: THE BASE'S REDS NAMED FIRST (its predecessor ran none of the walker
+      files); then PEOPLE'S TWIN GREEN on the guard, every order by the helper alone, the census row sent before its
+      commit; then the people's own frozen towns and the pages for both faces. The one finding goes in its seating
+      message alone.
+    - (c) THE QUEUE: LOOK FRAME 7, then LOOK PEOPLE 2, then Create's successor (its start file owed), then T-68's
+      table.
+  - 6. NOT DONE, and owed: the security reader's brief (by message) and the veil's reader; Create's successor's start
+    file; the private notes' next part; the reading of the veil lane's newest commit.
