@@ -55,12 +55,218 @@ reader's count took a named stand-in in any state, unit S takes a usable one (a 
 Common grazing land 8 (r2r-hamlet-46: hunting grounds spent; alpine pasture spent in 2, camel herds spent in 2), the
 shepherds' collective 1 (r2s-slave_revolt-thorp-0). Each reads short, cause `noGround`, its own grounds not named.
 
-## RESUME PLAN (SUPPLY 4; kept current at every push)
+PUSHED `cd71eacbaceb6e90362849869826860e3b9585ce` (12:40 UTC; hook exit 0; sent at once).
 
-DONE: K's rows (the commit after this section's K line). NEXT, in the chair's order: D, H, X (its one message before its
-build), then the lists G and W; each as SUPPLY 3's RESUME PLAN below words it (items 2 to 5), read against the record's
-newest entries first. THE RUN AGAIN for each unit: `tools/oldnew-run.mjs <the unit's parent> data/<unit>-run.md`, then
-`tools/a3-run.mjs city` and `corpus` into `data/`.
+## UNIT D: A DEPOSIT GROUND GIVES ONLY WHERE A HOUSE THAT WINS IT STANDS AT WORK (E-105 point 2 (a)) (BUILT, the commit after this line)
+
+`supplyAccount.js`: `depositGrounds` (the grounds a recipe of the table marked `deposit` wins: today the stone quarry, iron
+and coal deposits, the salt flats, the desert salt) and `groundGives(key, sound)`: usable, and for a deposit ground a
+house here that wins it is sound in the fixed point. It gates the home sources, the goods' makers, the townsfolk's
+finished goods and the grounds' use (`unworked`, law 5's lawful class, where the ground does not give). A winner's own
+need of its ground reads the ground's state, never the gift, so the fixed point stays monotone (the gift falls only as
+sound houses fall). READ OF THE RULING'S LETTER, "a house that wins it": ANY winner opens it, not only one marked
+`deposit` (the peat cutter on coal deposits works them; SUPPLY 3's plan said "with deposit"; a plant holds the
+difference). Gems and precious metals: no recipe wins those grounds, so they are no deposit ground by this derivation
+and still give: LIST G's, as the start file says ("they go on list G").
+
+| Step | Result |
+|---|---|
+| Red at the base | 1 of 61 (the arm: the walls on an unworked quarry read stone at home) |
+| Green | the five supply test files 719 of 719 |
+| The arm | no quarry house: cut stone brought in, no stone made, nothing sold, the ground unworked; the quarry house at work: as before; stopped: unworked; the hunting grounds give with no house; the salt flats with no salt works give nothing and the townsfolk's salt is brought in; the peat cutter opens coal deposits |
+| Plants (`tools/a1-plants.py`) | P47 (D undone), P48 (the living land gated too), P49 (only a `deposit` winner opens it), P50 (a stopped winner opens it), P51 (the makers ungated), P52 (the grounds' use ungated) EACH RED; P1 to P46 again each red; module `5bb5b051...` and test `a6ea6bc3...` sha256 EQUAL after |
+| Gates | ratchet 167 of 167; domain strict 1113 of 1113; eslint on both files exit 0 |
+
+THE RUN AGAIN (`data/D-run.md`, old `cd71eacbac`): 278 towns' lists move. LAW 5's LAWFUL CLASS 159 TO 507 (iron deposits
++120, coal deposits +113, stone quarry +84, salt flats +23, desert salt +8), its breach 272 to 168 (stone quarry -45, iron
+deposits -59: sold raw no more). Law 2 10,953 to 10,741 (stone sold 106 to 23, iron ore 59 to 0, peat 65 to 19, salt 39 to
+16, coal 1 to 0); law 10 15,914 to 15,845; law 1 5,163 to 5,306 (salt +29, charcoal +34, iron ore +27, cut stone +19,
+firewood +19, bar iron +15: brought in where the deposit lies unworked); LAW 4 1,011 TO 1,153 (the record sells coal in 98
+towns, iron ore in 36, salt in 8, where the deposit lies unworked: the engine step's); law 3 3,171 to 3,130; law 7 1,148
+to 1,125; law 8 239 to 210; law 9 1,289 to 1,280; noRoad 428 to 435 and 282 to 264. Houses: short 496 to 498 (a
+blacksmith and city walls on a closed road), sound 26,475 to 26,473. Medians sold thorp 6 to 5, hamlet 8 to 7, village 12
+to 11; brought in town 12 to 13, city 19 to 20. THE CITY: the quarry lies unworked (no quarry house): the walls and the
+citadel bring cut stone in, which the record imports; stone is sold no more; law 2 47 to 46, law 3 10 to 9, law 10 43 to
+42, law 5's lawful class 0 to 1.
+
+OPTIONAL FOLLOW-UP, NOT BUILT: the recipes' join test works the owner's case (vi) on its own two-table model, in which
+the quarry ground gives with no house; the account no longer does. Its model is the tables', not the account's.
+
+PUSHED `1b0245993059f5330bbec8c46262468ba9f00ec3` (12:51 UTC; hook exit 0; sent at once).
+
+## THE CHAIR'S E-111 (written 12:42 UTC, read on the record at 12:52): THE ORDER NOW D; K2; S2; H; X; G and W
+
+(b) A GOOD MADE TO ORDER (unit K2); (c) the nine: a house none of whose own grounds is named, beside a named stand-in
+that is spent, reads as a house whose own named ground is spent (unit S2). H's arm, written before the fetch, is held in
+scratch and rebuilt after S2.
+
+## UNIT K2: A GOOD MADE TO ORDER (E-111 point 2 (b)) (BUILT, the commit after this line)
+
+TABLES: a closed field `toOrder` (carried goods, never also the house's `makes`); the blacksmith and the blacksmiths (3 to
+10) make arms TO ORDER, their tools, nails and metal goods their trade; arms are the trade of the specialized
+metalworkers alone. ACCOUNT: a good made to order is a home source for every taker here (a need, a want or a use, a
+house's or the townsfolk's rows; never the townsfolk's blanket use of finished goods made here, H1, which reads the trade
+alone); where it is taken it is used (`heldBecause: 'toOrder'`) and never sold; where no one takes it, it is not made:
+no good, no list, not among the house's `makes`; beside a maker whose trade it is, the rule of a made good holds. A
+short smith hands nothing on (the one rule of reach) and is a troubled candidate in the garrison's causes.
+
+| Step | Result |
+|---|---|
+| Red at the base | 2 of 377 (the account's arm and the tables' arm, both files at the base) |
+| Green | the five supply test files 720 of 720 |
+| Plants | `k-plants.py` K5 (none to order), K13 (arms a trade again), K14 (to order and trade both) and K1 to K12 each red; `a1-plants.py` P53 (no home source), P54 (sold), P55 (said made untaken), P56 (the townsfolk take it as finished) and P1 to P52 each red; LF1 to LF4 red; sha256 EQUAL after (recipes `ed3b823a...`, its test `5ce39e6d...`, account `93826639...`, its test `d3d79473...`) |
+| Walkers, doors, gates | both walkers 61 of 61; doors exit 0 (1767; 4639 and 109); ratchet 167; domain strict 1113; eslint on the four files exit 0 |
+
+THE RUN AGAIN (`data/K2-run.md`, old `1b02459930`): 78 towns' lists move, ARMS SOLD BACK TO 0, 0, 0, 0, 40, 11 (from 0,
+0, 31, 42, 45, 11; the arms of the specialized metalworkers alone), every difference gone. Law 2 10,741 to 10,692 and law
+10 15,845 to 15,796 (arms 81 to 32); LAW 4 1,153 TO 1,160 (the record sells arms in 7 more towns where no one takes the
+smith's arms, so none are made: the engine step's). Houses unmoved; medians: sold town 17 to 16. THE CITY unmoved (no
+blacksmith). NOT CARRIED, named for the engine step: the engine's export of a substantial surplus.
+
+PUSHED `08dfa07c49b8538d1d4b4b3a8e4262a4f58c0df5` (13:06 UTC; hook exit 0; sent at once). TURN ENDED FOR THE COUNT at the
+chair's word: the harness counted 381,445 where this seat estimated 285,000. THE LINE NOW READ BOTH WAYS: 600,000 by the
+harness's count as the chair tells it, or 450,000 by the seat's own estimate, whichever comes first; each push's message
+ends the turn. K's rows, D and K2 ACCEPTED by the chair on its reads of the diffs (K2 with the reading that a house's use
+takes a good made to order and the townsfolk's blanket use does not).
+
+## UNIT S2 (E-111 point 2 (c)), WITH THE CHAIR'S TWO SMALL ORDERS OF 12:56 AND 13:09 UTC (BUILT, the commit after this line)
+
+(a) S2: in `causesFor`, a `wins` need with none of its own grounds named and a named stand-in that is spent reads as a
+house whose own named ground is spent: cause `groundSpent`, the stand-in its good and its source; nothing named at all
+stays `noGround`; a spent ground that stands in for none of its own is no cause. (b) THE SOLD LIST NAMES AS A GOOD'S
+MAKERS ONLY THE HOUSES WHOSE TRADE IT IS (13:09 UTC): `tradeMakers`, a maker to order struck from an export's makers (the
+good's makers in `goods` keep it). (c) THE JOIN TEST'S CASE (vi) SET RIGHT (12:56 UTC): its two-table model takes the
+deposit rule (a ground a `deposit` recipe wins gives only where a house here wins it); the sample city with no quarry
+house buys cut stone; with the quarry house, as before; re-titled to say so.
+
+| Step | Result |
+|---|---|
+| Red | S2's arm 1 of 63 at `08dfa07c49`; the export's makers 1 of 378 (K2's arm, its third case) |
+| Green | the five supply test files 721 of 721 |
+| Plants | P57 (S2 undone), P58 (the cause names its own ground), P59 (an unrelated spent ground counted), P60 (a maker to order on the sold list) and P1 to P56 each red; K1 to K14 and LF1 to LF4 each red; sha256 EQUAL after (account `7574c065...`, its test `5b173b22...`, recipes `ed3b823a...`, its test `a7d8df7a...`) |
+| Gates | ratchet 167; domain strict 1113; eslint on the three files exit 0 |
+
+THE RUN AGAIN (`data/S2-run.md`, old `08dfa07c49`): NOTHING MOVES, no list, no law, no state: the laws do not read a
+`wins` need's causes (the finding unit C cures). THE NINE NOW (`data/S2-nine.md`, by `tools/s9-measure.mjs`): each short,
+cause `groundSpent` on its spent stand-in (alpine pasture 2, hunting grounds 5, camel herds 2).
+
+PUSHED `4928a332314552f00188d2e54dff936df644130b` (13:21 UTC; hook exit 0; sent at once; turn ended for the count). S2
+ACCEPTED by the chair on its read of the diff; THE HARNESS COUNTED 395,291 at that turn's end (estimate 335,000).
+
+## UNIT C: A NEED ON A HOUSE'S OWN GROUND CARRIES ITS CAUSE (E-113 point 3) (BUILT, the commit after this line)
+
+ACCOUNT: in `causesFor` the branch of a `wins` need wrote its cause and returned before the need's own list of causes, so
+the laws never saw `noGround` or `groundSpent` there; now it carries them as every other need does. LAWS: `unmetClass`
+names the two apart in place of the line that put both in `condition`: `groundSpent` (its own named ground, or by S2 its
+named stand-in, is spent) a LAWFUL CLASS under its own name; `noGround` (the record names neither) NO CLASS: law 1 gives
+that breach a label of its own (`label: 'noGround'`; the breach's shape is unchanged else). The lane's tools count it under
+`BREACH:noGround` (`a3-run.mjs`, `oldnew-run.mjs`, the latter also by house and tier).
+
+| Step | Result |
+|---|---|
+| Red at the base | 1 of 15 (the laws' arm); the account's added lines 1 of 63 at the base account |
+| Green | the five supply test files 722 of 722 |
+| Plants | `laws-plants.py` C1 (spent back in condition), C2 (no ground a class), C3 (unlabelled) and the laws' own each red; `a1-plants.py` P61 (no cause carried) and P1 to P60 each red; sha256 EQUAL after (laws `1ae3fa23...`, its test `ebb3e473...`, account `cabbc835...`, its test `5c33c41e...`) |
+| Gates | ratchet 167; domain strict 1113; eslint on the four files exit 0 |
+
+THE RUN AGAIN (`data/C-run.md`, old `4928a33231`): law 1's breach in no class 5,306 to 5,104 (the 202, every one a `wins`
+need); `groundSpent` 0 to 80 (stone quarry 31, mine 23, common grazing land 10, fisher's landing 4, two each the peat
+cutter, salt works, shepherd and shepherds' collective, one each the fishing community, hunter's lodge, subsistence
+farming and wildfowler); `BREACH:noGround` 0 to 122, EVERY ONE A HOUSE THAT WINS A DEPOSIT (stone quarry 54, salt works 48,
+mine 13, open cast mine 7; by tier thorp to metropolis: stone quarry 0, 5, 5, 5, 11, 28; salt works 0, 8, 11, 10, 9, 10;
+mine 0, 0, 2, 5, 1, 5; open cast mine 0, 7, 0, 0, 0, 0). NO HOUSE OF THE LIVING LAND reads `noGround`. Nothing else moves:
+no list, no state, no median. The city unmoved. The engine step's measure counts the deposit houses with no ground at 125
+in 110 towns; the account's 122 is by house, its own rule: the difference of 3 is named, not measured here.
+
+PUSHED `af0db78ec6da9bab91aeae00b847fd4029c2b6c6` (13:39 UTC; hook exit 0; sent at once; turn ended for the count). C
+ACCEPTED (the 3 of the measure: deposit houses the record stops, no ruling needed). THE HARNESS COUNTED 449,935 at that
+turn's end (estimate 380,000): H IS THIS SEAT'S LAST UNIT; X GOES TO A SUCCESSOR. The chair's pointer for unit C is E-113
+POINT 2 (d), not point 3: set right in H's commit (four comments; the heading above keeps the wrong pointer as written).
+
+## UNIT H: THE TOWNSFOLK'S WANTS AND THEIR FUEL (E-104 point 4 (h) and (i)) (BUILT, the commit after this line)
+
+`HOUSEHOLD_NEEDS` gains two forms. `want: true` (K5's shape): wear and metal goods at every tier, each tier's goods READ
+from `src/generators/economy/tradeGoods.js :: UPGRADE_GOODS_BY_TIER` through the goods' table, letter for letter:
+
+| Tier | Metal goods (want) | Wear (want) | Read from |
+|---|---|---|---|
+| thorp | tools | cloth | "Metal tools", "Cloth" |
+| hamlet | metal_goods | fine_cloth | "Metal goods", "Quality cloth" (the goods' table: fine cloth) |
+| village | metal_goods, tools | fine_cloth, clothing | "Metal goods", "Specialized tools", "Quality cloth and clothing" |
+| town, city, metropolis | metal_goods, tools | clothing, cloth | JUDGED: the engine's table names none from the town up; the account's own rows before H |
+
+They replace the use "wear" and the need "metal goods from the city up". The townsfolk's own wants ARE brought in to a
+thorp; a house's are not (unit T's predicate now takes the taker). `gather: true`: FUEL in a thorp, hamlet or village is
+gathered from the land unless made here (`met: 'gathered'`, marked `gathered`; no good, never short); from the town up
+burn is a need that buys, firewood first.
+
+| Step | Result |
+|---|---|
+| Red at the base | 4 of 65 (the two H arms, the rows-by-form pin, case 5's wear) |
+| Green | the five supply test files 724 of 724 (the food-short pin widened by the mark `gathered`, ruled) |
+| Plants | `a1-plants.py` P62 (the townsfolk's wants kept out of a thorp), P63 (a want read as a use), P64 (fuel not gathered), P65 (fuel bought below a town), P66 (fuel a use from the town up), P67 (a hamlet's wear not as read) and P1 to P61 each red (P34, P37, P38 re-anchored on the line H moved); laws plants again red; sha256 EQUAL (account `f339ec16...`, its test `5ab439f2...`) |
+| Gates | ratchet 167; domain strict 1113; eslint on the four files exit 0 |
+
+THE RUN AGAIN (`data/H-run.md`, old `af0db78ec6`): brought in, gained by tier (thorp to metropolis): tools 99, 0, 0, 0, 0,
+0; cloth 99, 0, 0, 0, 0, 0; fine cloth 0, 103, 97, 0, 0, 0; metal goods 0, 80, 82, 75, 0, 0; clothing 0, 0, 0, 55, 4, 0;
+firewood 0, 0, 0, 40, 11, 0. Medians brought in 1, 2, 6, 13, 20, 21 to 3, 4, 8, 14, 20, 21; sold unmoved. Law 1 5,104 to
+5,849 and law 10 15,796 to 16,541 (those imports, which the record lacks); law 8 210 to 378 (a raw good sold where the
+finished good the townsfolk want is bought: gems and precious metals beside metal goods at the great craft guilds, wool
+and flax beside cloth, finished cloth beside clothing, iron ore beside metal goods at the smiths); noRoad 435 to 432
+(the city-up households' metal goods a want now; two towns' fuel short on a closed road). Houses by state unmoved. THE
+CITY unmoved. NAMED FOR THE CHAIR: fine cloth brought in to 103 hamlets and 97 villages, as the engine's "Quality cloth"
+reads through the goods' table; if the chair reads "Quality cloth" as cloth, it is one row of the table of goods or of
+these rows.
+
+## THE ENGINE STEP (what it is owed; each in one sentence)
+
+1. A deposit house with no named ground (E-104 point 4 (e)), by the withholding law extended to the deposits; since unit C it is law 1's `noGround` breach by name (122 by the account), the bar zero (E-110 point 5 (b)).
+2. The draw among a town's MAY goods (E-105 point 4 (c) (vi)) and today's lists' breaches against the rule (E-105 point 4 (e)).
+3. The single towns of E-104 point 8 and E-105 point 2 (c) (two desert farms, the besieged coastal village, the isolated militias, the city's drink).
+4. Law 8's rise of the wants (E-105 point 5): cured when the lists are written from the account.
+5. Unit K's arms sold from small places: CURED by K2 (made to order); the engine's export line for a substantial surplus is not carried (E-111 point 2 (b)).
+7. NEW (unit K2): the record sells arms in 7 more towns where the smith's arms are made for no one here: law 4's.
+8. NEW (unit H): law 8's rise of 168 where a raw good is sold and the townsfolk's wanted finished good bought; and the imports of the townsfolk's wants the record lacks (law 1 +745).
+6. NEW (unit D): today's record sells coal (98 towns), iron ore (36) and salt (8) where the deposit lies unworked: law 4's, cured when the lists are written from the account.
+
+## RESUME PLAN (SUPPLY 4, AT ITS CLOSE; a successor starts here alone)
+
+BUILT BY SUPPLY 4, each accepted by the chair on its read of the diff (H's read is owed): K's rows `cd71eacbac`; D
+`1b02459930`; K2 `08dfa07c49`; S2 `4928a33231`; C `af0db78ec6`; H (the commit after H's line). The order and every ruling
+are on the chair's record (E-107 point 2, E-111, E-112, E-113, E-115 point 3).
+
+NEXT, IN THIS ORDER (the chair, 13:40 UTC):
+1. X, WHAT IS SOLD: MUST AND MAY (E-105 point 4 (c), its clauses (i) to (viii) word for word; (d) the widening). BEFORE
+   ITS BUILD ONE MESSAGE: how the record's export list is held as an input (through the goods' table letter for letter,
+   law 12: `supplyLaws.js :: goodsOfListName`; which entries resolve to a good, a service, a class name, a condition or
+   nothing); where the MUST and MAY pools stand in the account's output; which arms, red first. Then build on the chair's
+   line. THE CODE OFFERS: the end of a made good in the goods loop of `supplyAccount.js` (`soldBecause`, `heldBecause`,
+   `tradeMakers`, the K2 `toOrder` rule); the adapter `supplyTownInputs.js` (the input shape gains the export names
+   resolved). Its proof is clause (viii). A rule that never sells what the townsfolk take is NOT built.
+2. THE LISTS G AND W, machine-made and sent before anything is built (as `tools/k-list.mjs` made list K: it fails on a row
+   with no proposal; each fact READ or JUDGED). G: a ground gives raw goods and conditions only (each worked or finished
+   good a ground gives: its maker and the raw good instead, or a re-kinding); gems and precious metals each get a row with
+   what the catalogue says of who wins it, or that none does (the chair on D's reading (b)); beeswax and the beekeeper;
+   feathers. W: the world closes (every carried good taken is made or given; every one made or given is taken); the
+   chair's leaning of a good of the far road (E-107 point 2 (f)); paper and canvas need a maker or that mark.
+3. LIST P, NEW (E-115 point 3 (j)): the culture packs' own names for goods become wants of the townsfolk for goods of the
+   table, proposed row by row; the engine step's measure, row M9, names the labels (`lane/engine-step-measure-2026-12-12`
+   under `docs/chair/2026-12-11/eighteenth/engine-step/`).
+
+WHAT A SUCCESSOR NEED NOT READ AGAIN: SUPPLY ACCOUNT 1's and SUPPLY 3's sections below (history; their rulings are built);
+the reader's lane (its counts are folded into the rulings); `data/K-list.md` (ruled and built). READ: this section, the
+start file, COMMON, the chair's record from E-111; the account, the laws and the adapter whole before X.
+
+THE TOOLS AND PLANTS (under `tools/`, run from the root): `oldnew-run.mjs <old-commit> <out.md>` the run again old beside
+new, birth by birth over the 720 (the five supply files at the old commit written to os.tmpdir; laws by class with
+`BREACH:noGround`; states; medians; lists moved by tier; arms; K's wants; `noGround` by house and tier), about 3 minutes;
+`a3-run.mjs city|corpus <out.md>` the two standing files under `data/`, about 1 and 3 minutes; `s9-measure.mjs` the
+stand-in count. Plants: `a1-plants.py` P1 to P67 (the account; about 10 minutes), `laws-plants.py` (with C1 to C3),
+`adapter-plants.py`, `lf-plants.py` LF1 to LF4 and `k-plants.py` K1 to K14 (the tables). Each restores its file and shows
+its sha256 equal. The five supply test files, `tests/domain/supply/{supplyAccount,supplyLaws,supplyTownInputs}.test.js`
+and `tests/joins/{supplyGoods,supplyRecipes}.test.js`: 724 of 724 at H.
+
+# SUPPLY 3: STATE (the one supply builder of the eighteenth chair; its section, whole, below SUPPLY 4's)
 
 Seated on `lane/supply-account-2026-12-12` at `0879a6906a461d8e43db4c1c9a5dfa56f34cabcd` (equal to the seating message's
 expected tip), its one writer from now. Start file `docs/chair/2026-12-11/eighteenth/prompts/START-SUPPLY-3.txt` on the

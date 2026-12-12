@@ -19,6 +19,9 @@ PLANTS = [
   ('L11b a service imported that a house here gives', "        return givenHere(k) || !reachRoad(k) || !neededHere(k) || !roadOpen;", "        return false;"),
   ('L11c a condition on a list passes', "        if (kind === 'condition') return true;", "        if (kind === 'condition') return false;"),
   ('L12 a name matched by likeness', "  const whole = supplyGoodsOfName(name);", "  const whole = supplyGoodsOfName(name) || supplyGoodsOfName(String(name).split(',')[0]);"),
+  ('C1 a spent ground of its own back in condition (SUPPLY 4, unit C)', "if (need.wins && kinds.some((/** @type {any} */ c) => c.kind === 'groundSpent')) return 'groundSpent';", "if (need.wins && kinds.some((/** @type {any} */ c) => c.kind === 'groundSpent')) return 'condition';"),
+  ('C2 no ground a lawful class (SUPPLY 4, unit C)', "if (need.wins && kinds.some((/** @type {any} */ c) => c.kind === 'noGround')) return null;", "if (need.wins && kinds.some((/** @type {any} */ c) => c.kind === 'noGround')) return 'condition';"),
+  ('C3 no ground unlabelled (SUPPLY 4, unit C)', "    out.push(noGround ? { ...breach(1, `${id}:${n.goods[0]}`), label: /** @type {'noGround'} */ ('noGround') } : breach(1, `${id}:${n.goods[0]}`, cls));", "    out.push(breach(1, `${id}:${n.goods[0]}`, cls));"),
 ]
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 orig = open(F).read(); h0 = sha(F); ht = sha(T); bad = 0

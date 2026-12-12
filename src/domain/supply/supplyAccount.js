@@ -7,7 +7,7 @@
  * page will draw it, and the laws test the record against it. It returns keys and closed states, never a sentence.
  *
  * A NEED FINDS ITS SOURCE IN THIS ORDER. At home: a sound ground that gives a member (a ground spent and lifted by magic
- * counts, marked); a house here at work and not short that makes it; a house here that does the work of a maker of it
+ * counts, marked; a deposit ground only where a house that wins it is at work, unit D); a house here at work and not short that makes it; a house here that does the work of a maker of it
  * that is not at work here (marked); a fact of the place, for a condition; `trade_access` is had exactly where the road
  * is open. Every member made at home is taken. Where none is made at home: the road, if open, brings in the FIRST
  * member of the list that can be carried, or gives the first service whose `reach` is `road`; a condition never comes
@@ -21,7 +21,8 @@
  * THE END OF A MADE GOOD (the chair's ruling (g) on A0): a good that can be carried, made here, is SOLD where the road
  * is open unless a house here works it into a good (a sound taker whose recipe makes a good that can be carried); the
  * households and a house that makes only services use it and do not stop its sale, so it is both used and sold, the
- * reason kept. With the road closed nothing is sold: used where taken, kept where not.
+ * reason kept. With the road closed nothing is sold: used where taken, kept where not. A good a house makes TO ORDER
+ * (unit K2) is a home source for every taker here and has no end of its own: never sold, and not made where none takes it.
  *
  * A CLASS (a good marked `class: true`) is refused wherever a recipe or a ground names it, and listed. A house of the
  * town with no recipe is counted apart (`noRecipe`), never a source and never a taker.
@@ -45,11 +46,11 @@ import * as RECIPES_MODULE from '../../data/supplyRecipes.js';
  * }} SupplyTownInput
  * @typedef {{
  *   needs: ReadonlyArray<ReadonlyArray<string>>, makes: ReadonlyArray<string>, doesWorkOf: ReadonlyArray<string>,
- *   uses?: ReadonlyArray<ReadonlyArray<string>>, wants?: ReadonlyArray<ReadonlyArray<string>>, wins?: ReadonlyArray<string>, tradeHouse?: boolean, deposit?: boolean, ownUse?: boolean,
+ *   uses?: ReadonlyArray<ReadonlyArray<string>>, wants?: ReadonlyArray<ReadonlyArray<string>>, wins?: ReadonlyArray<string>, tradeHouse?: boolean, deposit?: boolean, ownUse?: boolean, toOrder?: ReadonlyArray<string>,
  * }} RecipeLike
  * @typedef {{ kind: string, class?: boolean, reach?: 'here' | 'road' }} GoodLike
  * @typedef {{ gives: ReadonlyArray<string>, standsInFor: ReadonlyArray<string> }} GroundLike
- * @typedef {{ key: string, goods: ReadonlyArray<string>, buys: boolean, tiers: ReadonlyArray<Tier> }} HouseholdNeed
+ * @typedef {{ key: string, goods: ReadonlyArray<string>, buys: boolean, tiers: ReadonlyArray<Tier>, want?: boolean, gather?: boolean }} HouseholdNeed
  * @typedef {{
  *   recipes: Readonly<Record<string, RecipeLike>>, goods: Readonly<Record<string, GoodLike>>,
  *   grounds: Readonly<Record<string, GroundLike>>, placeGives: Readonly<Record<string, ReadonlyArray<string>>>,
@@ -60,20 +61,39 @@ import * as RECIPES_MODULE from '../../data/supplyRecipes.js';
 
 const ALL_TIERS = /** @type {ReadonlyArray<Tier>} */ (Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']));
 const CITY_UP = /** @type {ReadonlyArray<Tier>} */ (Object.freeze(['city', 'metropolis']));
+const TOWN_UP = /** @type {ReadonlyArray<Tier>} */ (Object.freeze(['town', 'city', 'metropolis']));
+const BELOW_TOWN = /** @type {ReadonlyArray<Tier>} */ (Object.freeze(['thorp', 'hamlet', 'village']));
+/** @param {Tier} t @returns {ReadonlyArray<Tier>} */
+const only = (t) => Object.freeze([t]);
 
 /**
  * THE HOUSEHOLDS OF THE TOWN (the chair's ruling (e) on A0), a taker named `households`. `buys: true`: a NEED, brought
  * in where not made here and the road is open, short where it is closed. `buys: false`: a USE (the chair's ruling of
  * 06:50 UTC, point 4), taken where made here, never brought in, never a shortage, never a cause. The order of a list is what is bought first.
+ * UNIT H (E-104 point 4 (h) and (i)): `want: true`, A WANT OF THE TOWNSFOLK (K5's shape: taken at home where made, brought
+ * in where the road is open and none is made here, a thorp included, done without where it is closed; never a shortage):
+ * wear and metal goods at every tier, each tier's goods READ from the engine's own `economy/tradeGoods.js ::
+ * UPGRADE_GOODS_BY_TIER` through the goods' table (thorp "Metal tools", "Cloth"; hamlet "Metal goods", "Quality cloth";
+ * village "Metal goods", "Specialized tools", "Quality cloth and clothing"); from the town up that table names none, and
+ * the rows are the account's own before H (JUDGED). `gather: true`, FUEL BELOW A TOWN: gathered from the land around unless
+ * made here (`met: 'gathered'`, marked; no good on a list, never short); from the town up burn is a need that buys,
+ * firewood first.
  * @type {ReadonlyArray<HouseholdNeed>}
  */
 export const HOUSEHOLD_NEEDS = Object.freeze([
   Object.freeze({ key: 'eat', goods: Object.freeze(['grain', 'flour', 'bread', 'fish', 'meat', 'game_meat']), buys: true, tiers: ALL_TIERS }),
   Object.freeze({ key: 'salt', goods: Object.freeze(['salt']), buys: true, tiers: ALL_TIERS }),
-  Object.freeze({ key: 'metalGoods', goods: Object.freeze(['metal_goods', 'tools']), buys: true, tiers: CITY_UP }),
+  Object.freeze({ key: 'metalGoods', goods: Object.freeze(['tools']), buys: false, want: true, tiers: only('thorp') }),
+  Object.freeze({ key: 'metalGoods', goods: Object.freeze(['metal_goods']), buys: false, want: true, tiers: only('hamlet') }),
+  Object.freeze({ key: 'metalGoods', goods: Object.freeze(['metal_goods', 'tools']), buys: false, want: true, tiers: only('village') }),
+  Object.freeze({ key: 'metalGoods', goods: Object.freeze(['metal_goods', 'tools']), buys: false, want: true, tiers: TOWN_UP }),
   Object.freeze({ key: 'buildingWood', goods: Object.freeze(['timber', 'sawn_timber']), buys: true, tiers: CITY_UP }),
-  Object.freeze({ key: 'wear', goods: Object.freeze(['clothing', 'cloth']), buys: false, tiers: ALL_TIERS }),
-  Object.freeze({ key: 'burn', goods: Object.freeze(['firewood', 'peat', 'charcoal', 'coal']), buys: false, tiers: ALL_TIERS }),
+  Object.freeze({ key: 'wear', goods: Object.freeze(['cloth']), buys: false, want: true, tiers: only('thorp') }),
+  Object.freeze({ key: 'wear', goods: Object.freeze(['fine_cloth']), buys: false, want: true, tiers: only('hamlet') }),
+  Object.freeze({ key: 'wear', goods: Object.freeze(['fine_cloth', 'clothing']), buys: false, want: true, tiers: only('village') }),
+  Object.freeze({ key: 'wear', goods: Object.freeze(['clothing', 'cloth']), buys: false, want: true, tiers: TOWN_UP }),
+  Object.freeze({ key: 'burn', goods: Object.freeze(['firewood', 'peat', 'charcoal', 'coal']), buys: false, gather: true, tiers: BELOW_TOWN }),
+  Object.freeze({ key: 'burn', goods: Object.freeze(['firewood', 'peat', 'charcoal', 'coal']), buys: true, tiers: TOWN_UP }),
   Object.freeze({ key: 'alsoEat', goods: Object.freeze(['dates', 'dairy', 'cheese', 'dried_fruit', 'preserved_meat', 'salted_fish', 'fruit', 'eggs', 'honey', 'waterfowl']), buys: false, tiers: ALL_TIERS }),
   Object.freeze({ key: 'drink', goods: Object.freeze(['ale', 'beer', 'mead', 'wine']), buys: false, tiers: ALL_TIERS }),
 ]);
@@ -167,7 +187,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   /** @type {Map<string, 'work' | 'stopped'>} */
   const at = new Map();
   for (const h of input.houses) at.set(h.id, at.get(h.id) === 'stopped' ? 'stopped' : h.at);
-  /** @type {Map<string, { needs: string[][], uses: string[][], wants: string[][], makes: string[], doesWorkOf: string[], wins: string[], tradeHouse: boolean, deposit: boolean, ownUse: boolean }>} */
+  /** @type {Map<string, { needs: string[][], uses: string[][], wants: string[][], makes: string[], toOrder: string[], doesWorkOf: string[], wins: string[], tradeHouse: boolean, deposit: boolean, ownUse: boolean }>} */
   const recipeOf = new Map();
   for (const id of houseIds) {
     if (!own(recipes, id)) continue;
@@ -191,8 +211,9 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
       if (kept.length > 0) wants.push(kept);
     }
     for (const g of r.makes) if (isClass(g)) refused.push({ house: id, field: 'makes', good: g });
+    for (const g of r.toOrder || []) if (isClass(g)) refused.push({ house: id, field: 'toOrder', good: g });
     recipeOf.set(id, {
-      needs, uses, wants, makes: r.makes.filter((g) => !isClass(g)), doesWorkOf: [...r.doesWorkOf], wins: [...(r.wins || [])], tradeHouse: r.tradeHouse === true, deposit: r.deposit === true, ownUse: r.ownUse === true,
+      needs, uses, wants, makes: r.makes.filter((g) => !isClass(g)), toOrder: (r.toOrder || []).filter((g) => !isClass(g)), doesWorkOf: [...r.doesWorkOf], wins: [...(r.wins || [])], tradeHouse: r.tradeHouse === true, deposit: r.deposit === true, ownUse: r.ownUse === true,
     });
   }
   const noRecipe = houseIds.filter((id) => !recipeOf.has(id));
@@ -248,6 +269,16 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   };
   /** The maker ids of a good in the whole recipe table (for a stand-in). @param {string} g */
   const tableMakersOf = (g) => Object.keys(recipes).filter((id) => recipes[id].makes.includes(g));
+  /**
+   * UNIT D (E-105 point 2 (a)): A DEPOSIT GROUND (one that a recipe of the table marked `deposit` wins) GIVES ONLY WHERE A
+   * HOUSE THAT WINS IT STANDS AT WORK here (sound in the fixed point); else it lies unworked, law 5's lawful class, and
+   * nothing of it is on any list. The living land gives with no house, to the townsfolk's own hands. Monotone: the gift
+   * falls only as the sound houses fall, and a winner's own need of its ground reads the ground's state, never the gift.
+   */
+  const depositGrounds = new Set(Object.values(recipes).filter((r) => r.deposit === true).flatMap((r) => [...(r.wins || [])]));
+  /** @param {string} key @param {Set<string>} sound */
+  const groundGives = (key, sound) => groundUsable(key)
+    && (!depositGrounds.has(key) || houseIds.some((id) => sound.has(id) && /** @type {any} */ (recipeOf.get(id)).wins.includes(key)));
 
   /**
    * The home sources of one member, given the houses now sound.
@@ -258,7 +289,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     /** @type {{ from: Source, mark: string | null }[]} */
     const out = [];
     for (const key of groundKeys) {
-      if (!groundUsable(key) || !givesOf(key).includes(g)) continue;
+      if (!groundGives(key, sound) || !givesOf(key).includes(g)) continue;
       const s = groundState.get(key);
       const row = own(groundTable, key) ? groundTable[key] : null;
       const standsIn = !!row && row.standsInFor.some((other) => !groundUsable(other) && givesOf(other).includes(g)
@@ -268,7 +299,8 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     for (const id of houseIds) {
       if (id === self || !sound.has(id)) continue;
       const r = /** @type {NonNullable<ReturnType<typeof recipeOf.get>>} */ (recipeOf.get(id));
-      if (makesHere(id).includes(g)) out.push({ from: { kind: 'house', key: id }, mark: null });
+      // UNIT K2 (E-111 point 2 (b)): a good it makes TO ORDER is a home source for every taker here, as one it makes.
+      if (makesHere(id).includes(g) || r.toOrder.includes(g)) out.push({ from: { kind: 'house', key: id }, mark: null });
       else if (r.doesWorkOf.some((y) => !sound.has(y) && tableMakersOf(g).includes(y))) out.push({ from: { kind: 'house', key: id }, mark: 'houseStandIn' });
     }
     if (g === 'trade_access') { if (roadOpen) out.push({ from: { kind: 'place', key: 'road' }, mark: null }); }
@@ -308,7 +340,8 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     // UNIT T (E-101 point 8 (g)): A WANT IS NOT BROUGHT IN TO A THORP: there it is met at home or done without (the
     // engine brings no finished good of its demand table in below a hamlet, each category's `minTier`).
     if (opt.want) {
-      const first = roadOpen && input.tier !== 'thorp' ? need.find(carried) : undefined;
+      // UNIT H: the townsfolk's own wants ARE brought in to a thorp; a house's are not (unit T kept for a house).
+      const first = roadOpen && (input.tier !== 'thorp' || self === HOUSEHOLDS) ? need.find(carried) : undefined;
       if (first) return { met: 'broughtIn', taken: [{ good: first, from: /** @type {Source} */ ({ kind: 'road', key: 'road' }) }], marks: ['broughtIn'] };
       return { met: 'wantUnmet', taken, marks };
     }
@@ -344,7 +377,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
 
   /** The candidates here that could have met a member but are short or stopped. @param {string[]} need @param {string} self */
   const troubledCandidates = (need, self) => houseIds.filter((id) => id !== self && recipeOf.has(id) && !sound.has(id)
-    && need.some((g) => { const r = /** @type {NonNullable<ReturnType<typeof recipeOf.get>>} */ (recipeOf.get(id)); return r.makes.includes(g) || r.doesWorkOf.some((y) => tableMakersOf(g).includes(y)); }));
+    && need.some((g) => { const r = /** @type {NonNullable<ReturnType<typeof recipeOf.get>>} */ (recipeOf.get(id)); return r.makes.includes(g) || r.toOrder.includes(g) || r.doesWorkOf.some((y) => tableMakersOf(g).includes(y)); }));
 
   // THE HOUSES, final.
   /** @type {Record<string, any>} */
@@ -379,9 +412,15 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
       const before = causes.length;
       if (n.wins) {
         const here = n.goods.filter((k) => groundState.has(k));
+        // UNIT S2 (E-111 point 2 (c)): none of its own named, a named stand-in that is spent reads as its own spent ground.
+        const spentStandIns = here.length > 0 ? [] : groundKeys.filter((k) => !n.goods.includes(k) && !groundUsable(k)
+          && own(groundTable, k) && groundTable[k].standsInFor.some((w) => n.goods.includes(w)));
         if (here.length > 0) for (const k of here) causes.push({ house: id, need: i, kind: 'groundSpent', good: k, from: k, chain: [id] });
+        else if (spentStandIns.length > 0) for (const k of spentStandIns) causes.push({ house: id, need: i, kind: 'groundSpent', good: k, from: k, chain: [id] });
         else causes.push({ house: id, need: i, kind: 'noGround', good: n.goods[0], from: null, chain: [id] });
         ownCause = true;
+        // UNIT C (E-113 point 2 (d)): the need on its own ground carries its causes, as every other need does.
+        /** @type {any} */ (n).causes = causes.slice(before).map((_, k) => before + k);
         return;
       }
       const firstCarried = n.goods.find(carried);
@@ -396,11 +435,11 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
       }
       const cands = troubledCandidates(n.goods, id);
       for (const c of cands) {
-        const g = /** @type {string} */ (n.goods.find((m) => { const r = /** @type {NonNullable<ReturnType<typeof recipeOf.get>>} */ (recipeOf.get(c)); return r.makes.includes(m) || r.doesWorkOf.some((y) => tableMakersOf(m).includes(y)); }));
+        const g = /** @type {string} */ (n.goods.find((m) => { const r = /** @type {NonNullable<ReturnType<typeof recipeOf.get>>} */ (recipeOf.get(c)); return r.makes.includes(m) || r.toOrder.includes(m) || r.doesWorkOf.some((y) => tableMakersOf(m).includes(y)); }));
         causes.push({ house: id, need: i, kind: at.get(c) === 'stopped' ? 'stopped' : 'inherited', good: g, from: c, chain: [id, ...chainFrom(c, new Set([id]))] });
       }
       const madeAnywhere = n.goods.some((g) => groundKeys.some((k) => own(groundTable, k) && groundTable[k].gives.includes(g))
-        || houseIds.some((h) => recipeOf.has(h) && /** @type {any} */ (recipeOf.get(h)).makes.includes(g)));
+        || houseIds.some((h) => recipeOf.has(h) && (/** @type {any} */ (recipeOf.get(h)).makes.includes(g) || /** @type {any} */ (recipeOf.get(h)).toOrder.includes(g))));
       if (!madeAnywhere) causes.push({ house: id, need: i, kind: 'noMaker', good: n.goods[0], from: null, chain: [id] });
       if (cands.length > 0) inherited = true; else ownCause = true;
       /** @type {any} */ (n).causes = causes.slice(before).map((_, k) => before + k);
@@ -428,7 +467,9 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   // THE HOUSEHOLDS.
   const foodShort = input.food === 'short';
   const hhNeeds = households.filter((h) => h.tiers.includes(input.tier)).map((h) => {
-    const n = { key: h.key, buys: h.buys, goods: [...h.goods], wins: false, use: !h.buys, foodShort: false, ...resolve([...h.goods], HOUSEHOLDS, sound, { buys: h.buys }) };
+    const n = { key: h.key, buys: h.buys, goods: [...h.goods], wins: false, use: !h.buys && !h.want, want: h.want === true, foodShort: false, ...resolve([...h.goods], HOUSEHOLDS, sound, h.want ? { want: true } : { buys: h.buys }) };
+    // UNIT H (ii): fuel below a town, not made here, is gathered from the land around: a line with its cause, no good.
+    if (h.gather && n.met === 'without') { n.met = 'gathered'; n.marks = [...n.marks, 'gathered']; }
     // A TOWN SHORT OF FOOD (A0b, ruled): grain brought in for the households beside what is made here; with no road, short.
     if (foodShort && h.key === 'eat') {
       n.foodShort = true;
@@ -444,18 +485,18 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   // H1 (the chair's ruling of 07:58 UTC, point 4): THE TOWNSFOLK ARE THE FIRST MARKET OF EVERY FINISHED GOOD MADE HERE, a use
   // like their others (never bought, never a shortage, never a cause, never stopping a sale), by the goods' kind alone.
   const finishedHere = sorted([
-    ...groundKeys.filter(groundUsable).flatMap((k) => givesOf(k)),
+    ...groundKeys.filter((k) => groundGives(k, sound)).flatMap((k) => givesOf(k)),
     ...houseIds.filter((id) => sound.has(id)).flatMap((id) => makesHere(id)),
   ].filter((g) => kindOf(g) === 'finished'));
   if (finishedHere.length > 0) {
-    hhNeeds.push({ key: 'finished', buys: false, goods: finishedHere, wins: false, use: true, foodShort: false, ...resolve(finishedHere, HOUSEHOLDS, sound, { buys: false }) });
+    hhNeeds.push({ key: 'finished', buys: false, goods: finishedHere, wins: false, use: true, want: false, foodShort: false, ...resolve(finishedHere, HOUSEHOLDS, sound, { buys: false }) });
   }
   const hhCause = hhNeeds.some((n) => n.met === 'unmet') ? causesFor(HOUSEHOLDS, /** @type {any} */ (hhNeeds)) : null;
   houses[HOUSEHOLDS] = {
     state: hhNeeds.some((n) => n.met === 'unmet') ? 'short' : 'sound',
     marks: sorted(hhNeeds.flatMap((n) => n.marks)),
     cause: hhCause,
-    needs: hhNeeds.map((n) => ({ key: n.key, buys: n.buys, use: n.use, goods: n.goods, met: n.met, taken: sortTaken(n.taken), causes: /** @type {any} */ (n).causes || [] })),
+    needs: hhNeeds.map((n) => ({ key: n.key, buys: n.buys, use: n.use, want: n.want, goods: n.goods, met: n.met, taken: sortTaken(n.taken), causes: /** @type {any} */ (n).causes || [] })),
     makes: [],
   };
 
@@ -467,7 +508,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     if (!acc.has(g)) acc.set(g, { makers: [], takers: new Set(), needTakers: new Set(), broughtIn: new Set(), overRoad: new Set(), unmet: new Set() });
     return /** @type {NonNullable<ReturnType<typeof acc.get>>} */ (acc.get(g));
   };
-  for (const key of groundKeys) if (groundUsable(key)) for (const g of givesOf(key)) goodAcc(g).makers.push({ kind: 'ground', key });
+  for (const key of groundKeys) if (groundGives(key, sound)) for (const g of givesOf(key)) goodAcc(g).makers.push({ kind: 'ground', key });
   for (const id of houseIds) if (sound.has(id)) for (const g of makesHere(id)) goodAcc(g).makers.push({ kind: 'house', key: id });
   // Unit F: the place gives a carried good its table names as a ground gives (a condition stays no maker, as before).
   for (const [g, facts] of Object.entries(placeGives)) if (carried(g)) for (const fact of facts) if (place.has(fact)) goodAcc(g).makers.push({ kind: 'place', key: fact });
@@ -502,7 +543,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     const ends = [];
     /** @type {'noTaker' | 'usedAsIs' | 'foodOver' | null} */
     let soldBecause = null;
-    /** @type {'worked' | 'food' | 'unnamedLand' | 'ownUse' | null} */
+    /** @type {'worked' | 'food' | 'unnamedLand' | 'ownUse' | 'toOrder' | null} */
     let heldBecause = null;
     const madeHere = makers.length > 0;
     // K2 (c): a good won from land the record does not name, made by no other source here, is never sold.
@@ -511,6 +552,10 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     // K3 (the chair's ruling of 09:03 UTC): what a house marked `ownUse` makes is never sold, unless a house without the
     // mark, or a ground, makes it here too.
     const ownUseOnly = madeHere && makers.every((m) => m.kind === 'house' && /** @type {any} */ (recipeOf.get(m.key))?.ownUse === true);
+    // UNIT K2: a good made here only TO ORDER (no maker here makes it as its trade) is used by its takers and never sold.
+    // E-113 (the chair, 13:09 UTC): the sold list names as a good's makers only those whose trade it is (not to order).
+    const tradeMakers = sorted(makers.filter((m) => !(m.kind === 'house' && /** @type {any} */ (recipeOf.get(m.key))?.toOrder.includes(g) && !makesHere(m.key).includes(g))).map((m) => m.key));
+    const toOrderOnly = madeHere && makers.every((m) => m.kind === 'house' && /** @type {any} */ (recipeOf.get(m.key))?.toOrder.includes(g) && !makesHere(m.key).includes(g));
     if (kind === 'condition') ends.push(madeHere || takers.length > 0 ? 'had' : 'notHad');
     else if (kind === 'service') {
       if (madeHere) ends.push('given');
@@ -521,16 +566,17 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
         if (takers.length > 0) ends.push('used');
         if (unnamedOnly) heldBecause = 'unnamedLand';
         else if (ownUseOnly) heldBecause = 'ownUse';
+        else if (toOrderOnly) heldBecause = 'toOrder';
         else if (roadOpen && input.food === 'over' && FOOD_CROP.includes(g)) {
           ends.push('sold');
           soldBecause = 'foodOver';
-          exports.push({ good: g, makers: sorted(makers.map((m) => m.key)), because: soldBecause });
+          exports.push({ good: g, makers: tradeMakers, because: soldBecause });
         } else if (roadOpen && carried(g) && workers.length > 0) heldBecause = 'worked';
         else if (roadOpen && carried(g) && FOOD_HELD.includes(g) && input.food !== 'over') heldBecause = 'food';
         else if (roadOpen && carried(g)) {
           ends.push('sold');
           soldBecause = takers.length > 0 ? 'usedAsIs' : 'noTaker';
-          exports.push({ good: g, makers: sorted(makers.map((m) => m.key)), because: soldBecause });
+          exports.push({ good: g, makers: tradeMakers, because: soldBecause });
         } else if (!roadOpen && takers.length === 0) ends.push('kept');
         else if (takers.length === 0) ends.push('kept');
         if (ends.length === 0) ends.push('kept');
@@ -540,6 +586,13 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     goodsOut[g] = { kind, makers, takers, workers, ends: sorted(ends), soldBecause, heldBecause };
   }
 
+  // UNIT K2: a house is said to make a good TO ORDER only in a town where one here takes it of that house.
+  for (const id of houseIds) {
+    if (!sound.has(id)) continue;
+    const ordered = /** @type {any} */ (recipeOf.get(id)).toOrder.filter((/** @type {string} */ g) => goodsOut[g]?.makers.some((/** @type {Source} */ m) => m.kind === 'house' && m.key === id));
+    if (ordered.length > 0) houses[id].makes = sorted([...houses[id].makes, ...ordered]);
+  }
+
   // THE GROUNDS' USE (law 5).
   /** @type {Record<string, { state: GroundState, use: 'worked' | 'soldRaw' | 'unworked' | 'spent' }>} */
   const groundsOut = {};
@@ -547,6 +600,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     const state = /** @type {GroundState} */ (groundState.get(key));
     let use = /** @type {'worked' | 'soldRaw' | 'unworked' | 'spent'} */ ('unworked');
     if (!groundUsable(key)) use = 'spent';
+    else if (!groundGives(key, sound)) use = 'unworked';
     else if (houseIds.some((id) => recipeOf.has(id) && at.get(id) === 'work' && /** @type {any} */ (recipeOf.get(id)).wins.includes(key))
       || givesOf(key).some((g) => goodsOut[g] && goodsOut[g].takers.length > 0)) use = 'worked';
     else if (givesOf(key).some((g) => goodsOut[g] && goodsOut[g].ends.includes('sold'))) use = 'soldRaw';

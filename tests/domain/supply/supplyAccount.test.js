@@ -152,7 +152,7 @@ describe('the owner\'s case 5: an industry left incomplete', () => {
     expect(a.goods.wool.ends).toEqual(['kept']);
     expect(a.houses.tailor).toMatchObject({ state: 'short', cause: 'own' });
     const wear = a.houses.households.needs.find((n) => n.key === 'wear');
-    expect(wear.met).toBe('without');
+    expect(wear).toMatchObject({ want: true, met: 'wantUnmet' }); // unit H: a want of the townsfolk, done without
     expect(a.causes.some((c) => c.house === 'households' && c.good === 'clothing')).toBe(false);
   });
   it('THE ONE-STEP RULE (the chair\'s ruling (a)): a tailor that lists wool beside cloth takes the wool, and the picture of case 5 is gone', () => {
@@ -335,9 +335,10 @@ describe('the arms of law', () => {
     expect(none.houses.town_hall.needs[0]).toMatchObject({ use: true, met: 'without' });
     expect(supplyAccount(town(['town_hall']), t).imports).toEqual([]);
   });
-  it('THE HOUSEHOLDS\' WEAR AND BURN ARE USES', () => {
-    expect(HOUSEHOLD_NEEDS.filter((h) => !h.buys).map((h) => h.key)).toEqual(['wear', 'burn', 'alsoEat', 'drink']);
-    expect(HOUSEHOLD_NEEDS.filter((h) => h.buys).map((h) => h.key)).toEqual(['eat', 'salt', 'metalGoods', 'buildingWood']);
+  it('THE HOUSEHOLDS\' ROWS BY FORM (unit H: wear and metal goods wants; burn gathered below a town, bought from the town up)', () => {
+    expect(HOUSEHOLD_NEEDS.filter((h) => !h.buys && !h.want).map((h) => `${h.key}${h.gather ? ':gather' : ''}`)).toEqual(['burn:gather', 'alsoEat', 'drink']);
+    expect(HOUSEHOLD_NEEDS.filter((h) => h.buys).map((h) => h.key)).toEqual(['eat', 'salt', 'buildingWood', 'burn']);
+    expect(HOUSEHOLD_NEEDS.filter((h) => h.want).map((h) => h.key)).toEqual(['metalGoods', 'metalGoods', 'metalGoods', 'metalGoods', 'wear', 'wear', 'wear', 'wear']);
   });
   it('EVERY MEMBER OF THE HOUSEHOLDS\' LISTS IS A GOOD OF THE TABLE, and no class', () => {
     for (const h of HOUSEHOLD_NEEDS) for (const g of h.goods) {
@@ -367,7 +368,7 @@ describe('the arms of law', () => {
     const open = supplyAccount(town([], { grain_fields: 'sound' }, { food: 'short' }), t);
     expect(importOf(open, 'grain')).toEqual({ good: 'grain', takers: ['households'] });
     expect(open.goods.grain.ends).toEqual(['broughtIn', 'used']);
-    expect(open.houses.households).toMatchObject({ state: 'sound', marks: ['broughtIn'] });
+    expect(open.houses.households).toMatchObject({ state: 'sound', marks: ['broughtIn', 'gathered'] }); // unit H (ii): a village gathers its fuel
     const closed = supplyAccount(town([], { grain_fields: 'sound' }, { food: 'short', road: 'closed' }), t);
     expect(causesOf(closed, 'households')).toEqual(['foodShort:grain', 'noRoad:grain', 'noRoad:salt', 'noMaker:salt'].sort());
     const fed = supplyAccount(town([], { grain_fields: 'sound' }, { food: 'fed' }), t);
@@ -548,6 +549,132 @@ describe('the arms of law', () => {
     // a stand-in that is spent serves no more than none: noGround, as before
     const spent = supplyAccount(town(['grazier'], { hunting_grounds: 'spent' }), t);
     expect(spent.houses.grazier.state).toBe('short');
+  });
+  it('UNIT S2 (E-111 point 2 (c)): NONE OF ITS OWN GROUNDS NAMED, BESIDE A NAMED STAND-IN THAT IS SPENT, a house reads as one whose own named ground is spent', () => {
+    const t = tables({ grazier: R([], [], { wins: ['grazing_land'] }) }, { grazing_land: G(['livestock', 'raw_hides', 'wool']), hunting_grounds: G(['game_meat', 'raw_hides'], ['grazing_land']) }, { households: [] });
+    const standIn = supplyAccount(town(['grazier'], { hunting_grounds: 'spent' }), t);
+    const own = supplyAccount(town(['grazier'], { grazing_land: 'spent' }), t);
+    expect(standIn.houses.grazier).toMatchObject({ state: own.houses.grazier.state, cause: own.houses.grazier.cause, marks: [] });
+    expect(standIn.houses.grazier.state).toBe('short');
+    expect(standIn.causes).toEqual([{ house: 'grazier', need: 0, kind: 'groundSpent', good: 'hunting_grounds', from: 'hunting_grounds', chain: ['grazier'] }]);
+    expect(own.causes).toEqual([{ house: 'grazier', need: 0, kind: 'groundSpent', good: 'grazing_land', from: 'grazing_land', chain: ['grazier'] }]);
+    // UNIT C (E-113 point 2 (d)): the need on its own ground carries its causes, as every other need does
+    expect(standIn.houses.grazier.needs[0].causes).toEqual([0]);
+    expect(own.houses.grazier.needs[0].causes).toEqual([0]);
+    // nothing named at all: noGround, as before (K2 puts a house of the living land on unnamed land; a deposit house reads noGround)
+    const deposit = tables({ mine: R([], [], { wins: ['iron_deposits'], deposit: true }) }, { iron_deposits: G(['iron_ore']), salt_flats: G(['salt']) }, { households: [] });
+    expect(supplyAccount(town(['mine'], {}), deposit).causes.map((c) => `${c.kind}:${c.good}`)).toEqual(['noGround:iron_deposits']);
+    // a spent ground that stands in for none of its own is no cause of it
+    expect(supplyAccount(town(['mine'], { salt_flats: 'spent' }), deposit).causes.map((c) => `${c.kind}:${c.good}`)).toEqual(['noGround:iron_deposits']);
+  });
+  it('UNIT D (E-105 point 2 (a)): A DEPOSIT GROUND GIVES ONLY WHERE A HOUSE THAT WINS IT STANDS AT WORK; else it lies unworked and nothing of it is on a list', () => {
+    // A deposit ground: one a recipe marked `deposit` wins, in the tables the account reads.
+    const quarry = R([], ['cut_stone'], { wins: ['stone_quarry'], deposit: true });
+    const walls = R([['cut_stone', 'stone']], ['defence']);
+    const grounds = { stone_quarry: G(['stone']), salt_flats: G(['salt']), hunting_grounds: G(['game_meat', 'furs']), coal_deposits: G(['coal', 'peat']) };
+    const t = tables({ stone_quarry: quarry, city_walls_and_gates: walls, salt_works: R([], [], { wins: ['salt_flats'], deposit: true }), mine: R([], [], { wins: ['coal_deposits'], deposit: true }), peat_cutter: R([], [], { wins: ['coal_deposits'] }) }, grounds, { households: [] });
+    // no quarry house: the walls bring cut stone in, the ground lies unworked, its stone is made by no one and sold nowhere
+    const none = supplyAccount(town(['city_walls_and_gates'], { stone_quarry: 'sound' }, { tier: 'city' }), t);
+    expect(none.houses.city_walls_and_gates.needs[0]).toMatchObject({ met: 'broughtIn', taken: [{ good: 'cut_stone', from: { kind: 'road', key: 'road' } }] });
+    expect(none.goods.stone).toBe(undefined);
+    expect(none.exports).toEqual([]);
+    expect(none.grounds.stone_quarry.use).toBe('unworked');
+    // the quarry house at work: the ground gives, its stone and the house's cut stone serve the walls
+    const worked = supplyAccount(town(['city_walls_and_gates', 'stone_quarry'], { stone_quarry: 'sound' }, { tier: 'city' }), t);
+    expect(worked.houses.city_walls_and_gates.needs[0].taken.map((x) => `${x.good}<${x.from.key}`)).toEqual(['cut_stone<stone_quarry', 'stone<stone_quarry', 'stone<stone_quarry']);
+    expect(worked.grounds.stone_quarry.use).toBe('worked');
+    // the quarry house stopped: unworked again, and the road brings cut stone
+    const stopped = supplyAccount(town(['city_walls_and_gates', { id: 'stone_quarry', at: 'stopped' }], { stone_quarry: 'sound' }, { tier: 'city' }), t);
+    expect(stopped.goods.stone).toBe(undefined);
+    expect(stopped.grounds.stone_quarry.use).toBe('unworked');
+    expect(stopped.imports.map((i) => i.good)).toEqual(['cut_stone']);
+    // THE LIVING LAND STILL GIVES to the townsfolk's own hands: the hunting grounds with no house; the salt flats without salt works do not
+    const hh = tables(t.recipes, grounds);
+    const land = supplyAccount(town([], { hunting_grounds: 'sound', salt_flats: 'sound' }), hh);
+    expect(land.goods.game_meat.makers).toEqual([{ kind: 'ground', key: 'hunting_grounds' }]);
+    expect(land.goods.salt.makers).toEqual([]);
+    expect(importOf(land, 'salt')).toEqual({ good: 'salt', takers: ['households'] });
+    expect(land.grounds.salt_flats.use).toBe('unworked');
+    expect(supplyAccount(town(['salt_works'], { salt_flats: 'sound' }), hh).goods.salt.makers).toEqual([{ kind: 'ground', key: 'salt_flats' }, { kind: 'house', key: 'salt_works' }]);
+    // a deposit ground any house that wins it works: the peat cutter on coal deposits, with no mine
+    const peat = supplyAccount(town(['peat_cutter'], { coal_deposits: 'sound' }), t);
+    expect(peat.goods.coal.makers.map((m) => m.key)).toEqual(['coal_deposits', 'peat_cutter']);
+    expect(peat.grounds.coal_deposits.use).toBe('worked');
+  });
+  it('UNIT K2 (E-111 point 2 (b)): A GOOD MADE TO ORDER: a home source for every taker here; where no one here takes it, it is not made, sold, kept or listed', () => {
+    const smith = R([], ['tools'], { toOrder: ['arms'] });
+    const t = tables({ blacksmith: smith, garrison: R([['arms', 'bows', 'bar_iron']], ['defence']), warden_s_lodge: R([], ['defence'], { wants: [['arms', 'bows']] }), specialized_metalworkers: R([], ['arms']) }, {});
+    // a village with a smith and no taker of arms: no arms anywhere in the account
+    const village = supplyAccount(town(['blacksmith'], {}, { tier: 'village' }), t);
+    expect(village.goods.arms).toBe(undefined);
+    expect(village.exports.map((e) => e.good)).toEqual(['tools']);
+    expect(village.houses.blacksmith.makes).toEqual(['tools']);
+    // a town with a smith and a garrison: the garrison's need and the warden's want met at home; arms used here, never sold
+    const tn = supplyAccount(town(['blacksmith', 'garrison', 'warden_s_lodge'], {}, { tier: 'town' }), t);
+    expect(tn.houses.garrison.needs[0]).toMatchObject({ met: 'home', taken: [{ good: 'arms', from: { kind: 'house', key: 'blacksmith' } }] });
+    expect(tn.houses.warden_s_lodge.needs[0]).toMatchObject({ want: true, met: 'home' });
+    expect(tn.goods.arms).toMatchObject({ makers: [{ kind: 'house', key: 'blacksmith' }], takers: ['garrison', 'warden_s_lodge'], ends: ['used'], soldBecause: null, heldBecause: 'toOrder' });
+    expect(exportOf(tn, 'arms')).toBe(null);
+    expect(importOf(tn, 'arms')).toBe(null);
+    expect(tn.houses.blacksmith.makes).toEqual(['arms', 'tools']);
+    expect(tn.houses.households.needs.find((n) => n.key === 'finished').goods).not.toContain('arms');
+    // beside a house whose trade is arms, arms are sold by the rule of a made good
+    const trade = supplyAccount(town(['blacksmith', 'garrison', 'specialized_metalworkers'], {}, { tier: 'town' }), t);
+    expect(exportOf(trade, 'arms')).toEqual({ good: 'arms', makers: ['specialized_metalworkers'], because: 'usedAsIs' });
+    expect(trade.goods.arms.makers.map((m) => m.key)).toEqual(['blacksmith', 'specialized_metalworkers']);
+    // the smith short: no arms to order, the garrison brings them in
+    const short = supplyAccount(town(['blacksmith', 'garrison'], {}, { tier: 'town' }), tables({ ...t.recipes, blacksmith: R([['bar_iron']], ['tools'], { toOrder: ['arms'] }) }, {}));
+    expect(short.houses.blacksmith.state).toBe('sound');
+    const shut = supplyAccount(town(['blacksmith', 'garrison'], {}, { tier: 'town', road: 'closed' }), tables({ ...t.recipes, blacksmith: R([['bar_iron']], ['tools'], { toOrder: ['arms'] }) }, {}));
+    expect(shut.houses.blacksmith.state).toBe('short');
+    expect(shut.houses.garrison.needs[0].met).toBe('unmet');
+    expect(causesOf(shut, 'garrison')).toContain('inherited:arms');
+  });
+  it('UNIT H (i) (E-104 point 4 (h)): WEAR AND METAL GOODS ARE THE TOWNSFOLK\'S WANTS AT EVERY TIER, rows read from the engine\'s UPGRADE_GOODS_BY_TIER', () => {
+    const rowsAt = (tier) => HOUSEHOLD_NEEDS.filter((h) => h.tiers.includes(tier) && h.want).map((h) => `${h.key}:${h.goods.join('/')}`);
+    expect(rowsAt('thorp')).toEqual(['metalGoods:tools', 'wear:cloth']);
+    expect(rowsAt('hamlet')).toEqual(['metalGoods:metal_goods', 'wear:fine_cloth']);
+    expect(rowsAt('village')).toEqual(['metalGoods:metal_goods/tools', 'wear:fine_cloth/clothing']);
+    for (const tier of ['town', 'city', 'metropolis']) expect(rowsAt(tier), tier).toEqual(['metalGoods:metal_goods/tools', 'wear:clothing/cloth']);
+    for (const tier of ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']) {
+      const keys = HOUSEHOLD_NEEDS.filter((h) => h.tiers.includes(tier)).map((h) => h.key);
+      expect(new Set(keys).size, `${tier}: one row a key`).toBe(keys.length);
+    }
+    const t = tables({ parish_church: R([], ['worship'], { wants: [['candles']] }), blacksmith: R([], ['tools', 'metal_goods']) }, {});
+    // THE TOWNSFOLK'S OWN WANTS ARE BROUGHT IN TO A THORP; A HOUSE'S WANT IS NOT (unit T kept for a house)
+    const thorp = supplyAccount(town(['parish_church'], {}, { tier: 'thorp' }), t);
+    expect(importOf(thorp, 'tools')).toEqual({ good: 'tools', takers: ['households'] });
+    expect(importOf(thorp, 'cloth')).toEqual({ good: 'cloth', takers: ['households'] });
+    expect(thorp.houses.households.needs.find((n) => n.key === 'metalGoods')).toMatchObject({ want: true, met: 'broughtIn' });
+    expect(thorp.houses.parish_church.needs[0]).toMatchObject({ want: true, met: 'wantUnmet', taken: [] });
+    expect(importOf(thorp, 'candles')).toBeNull();
+    // made at home: taken at home; the road closed: done without, never short, no cause
+    const home = supplyAccount(town(['blacksmith'], {}, { tier: 'village' }), t);
+    expect(home.houses.households.needs.find((n) => n.key === 'metalGoods')).toMatchObject({ met: 'home', taken: [{ good: 'metal_goods', from: { kind: 'house', key: 'blacksmith' } }, { good: 'tools', from: { kind: 'house', key: 'blacksmith' } }] });
+    const closed = supplyAccount(town([], {}, { tier: 'hamlet', road: 'closed' }), t);
+    for (const key of ['metalGoods', 'wear']) expect(closed.houses.households.needs.find((n) => n.key === key), key).toMatchObject({ want: true, met: 'wantUnmet', taken: [] });
+    expect(closed.causes.filter((c) => ['metal_goods', 'fine_cloth'].includes(c.good))).toEqual([]);
+    // a want of the townsfolk never stops a sale: the blacksmith's tools, taken by them, are sold as used as is
+    expect(home.goods.tools).toMatchObject({ takers: ['households'], ends: ['sold', 'used'], soldBecause: 'usedAsIs' });
+  });
+  it('UNIT H (ii) (E-104 point 4 (i)): FUEL: below a town gathered from the land unless a house here makes it; from the town up a need that buys, firewood first', () => {
+    const t = tables({ charcoal_burner: R([['timber']], ['charcoal']) }, {});
+    const burn = (a) => a.houses.households.needs.find((n) => n.key === 'burn');
+    for (const tier of ['thorp', 'hamlet', 'village']) {
+      const a = supplyAccount(town([], {}, { tier }), t);
+      expect(burn(a), tier).toMatchObject({ met: 'gathered', taken: [], use: true });
+      expect(a.houses.households.marks, tier).toContain('gathered');
+      expect(a.goods.firewood, tier).toBe(undefined);
+      expect(a.imports.map((i) => i.good), tier).not.toContain('firewood');
+    }
+    expect(burn(supplyAccount(town(['charcoal_burner'], {}, { tier: 'village' }), t))).toMatchObject({ met: 'home', taken: [{ good: 'charcoal', from: { kind: 'house', key: 'charcoal_burner' } }] });
+    const open = supplyAccount(town([], {}, { tier: 'town' }), t);
+    expect(burn(open)).toMatchObject({ met: 'broughtIn', use: false });
+    expect(importOf(open, 'firewood')).toEqual({ good: 'firewood', takers: ['households'] });
+    const closed = supplyAccount(town([], {}, { tier: 'town', road: 'closed' }), t);
+    expect(burn(closed).met).toBe('unmet');
+    expect(causesOf(closed, 'households')).toContain('noRoad:firewood');
+    expect(burn(supplyAccount(town(['charcoal_burner'], {}, { tier: 'city', road: 'closed' }), tables({ charcoal_burner: R([], ['charcoal']) }, {}))).met).toBe('home');
   });
   it('THE TABLES AS THE DATA MODULES HOLD THEM TODAY are what the account reads by default', () => {
     expect(SUPPLY_TABLES.goods).toBe(SUPPLY_GOODS);
