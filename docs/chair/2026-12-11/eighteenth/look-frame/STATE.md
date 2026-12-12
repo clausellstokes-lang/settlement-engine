@@ -133,7 +133,7 @@ GATES (CONFIRMED, by name, through `gate-tail.sh`, on the tree of this commit): 
 (167.22 s); THE EIGHTEEN WALKERS the base's 5 files and 10 tests, no more, no line naming the part or the sample; THE SIGNING
 TOOL EQUAL, 202 and 202 (02:31 UTC); eslint on the changed files: clean.
 
-## UNIT R, THE RAIL AS A LIVE PART: THE MEASURE ONLY (CONFIRMED, 02:37 to 02:50 UTC; read in the code at c85d57dfb9; NOTHING BUILT)
+## UNIT R, THE RAIL AS A LIVE PART: THE MEASURE ONLY (CONFIRMED, 02:36 to 02:38 UTC; read in the code at c85d57dfb9; NOTHING BUILT)
 (a) WHAT THE LIVE PAGE HANDS TODAY'S "ACTIONS" PANEL, FIELD BY FIELD. ONE MOUNT: `SettlementDossierHero.jsx:103-112`, an `<aside>`
 (`flex 0 1 248px`, sticky under the site's arrow) beside the dossier's body, drawn only where a save is held (`saveId`) and edit mode
 is off; no width gate (narrow, it wraps below the whole body). `NextActionRail` is handed `settlement`, `save`, `simulated`
@@ -226,7 +226,7 @@ in unit G, in no gate. `src/components/organic/DossierBar.jsx` and its sheet car
 nothing; `tests/ui/dossierBarLive.test.jsx` runs whole in every run (about 205 s). Everything LOOK FRAME 4's "FOR THE JOINER"
 names stands.
 
-## CLOSE AND RESUME PLAN (written 02:52 UTC)
+## CLOSE AND RESUME PLAN (written 02:38 UTC; two time labels corrected from `date -u` at 02:42 UTC)
 BUILT AND PUSHED: STEP 1 (the proofs at seating); UNIT G (8cbdaad974); UNIT C2 (ec2966d0d9 red, 7da5443db0 green, eleven plants);
 UNIT M2 (c85d57dfb9, one minting, the pixel proof); UNIT R'S MEASURE (the section above, sent to the chair). Nothing is left half
 pushed. A successor starts here:
