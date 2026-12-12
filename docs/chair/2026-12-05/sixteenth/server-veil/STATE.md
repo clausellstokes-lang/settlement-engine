@@ -2214,3 +2214,32 @@ RESUME PLAN: no unit of the lane is left to a builder by this seat. Two further 
 ruled by message at 17:52 UTC; they travel by message. The third reader (SERVER-VEIL CHECK 3) reads every cure of the two
 seats. A SUCCESSOR NEED NOT READ AGAIN: the reproductions; the base reds (named in THE BASE above); the cures, arms and plants
 (above); STATE before "# SERVER-VEIL 13" (by search only).
+
+# SERVER-VEIL 21 (seat of the eighteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating ab0e8ee077e6688625ac92d88698979be633a590, CONFIRMED by `git rev-parse HEAD` after a fast-forward with --ff-only from 5d7fe53dc2; opened 2026-12-12 21:05 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee, before the third reader's close; every particular
+goes to the chair by message only (rule 13). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## THE BASE (written 2026-12-12 21:17 UTC)
+At ab0e8ee077, by name: the lane's 25 gate files (SERVER-VEIL 17's 19, `servedFormerNames`, `servedUnmarkedShare`,
+`servedVeilWhole`, `gallerySeedLeak`, `logMask`, `printedFiguresOnPlayersPage`), 415 of 415 green. RED: the six files of
+the load-order fault (`tests/domain/traditionDescription.test.js`, `tests/domain/renameKeepsThePage.test.js`,
+`tests/domain/nameHoldsItsRole.test.js`, `tests/domain/traditionPresiderTitle127.test.js`,
+`tests/security/functionEyeCopy.test.js`, `tests/lint/traditionDescriptionFrames.walker.test.js`), 6 of 6 failing at load.
+Known reds carried by name (the third reader's account): `foundryWorldModule` (1 of 12), `pdfCureIncomeMixServed` (2 of
+5), the observed-shape check on the RATCHET block's identities.
+
+## THE LOAD-ORDER FAULT: CURED (its own commit; written 2026-12-12 21:25 UTC)
+NO SECURITY PARTICULAR. The client twin read the page's card table at module load, inside an import cycle; it now reads
+it when its function is called. `src/domain/display/unseenCaptureIds.js` alone changes; no chain body moves.
+THE ARM, RED FIRST: the six files above, by name, 6 of 6 red at ab0e8ee077, 6 of 6 green here (108 of 108). Plain Node,
+each module imported first in a fresh process (`galleryVeil.js`, `veilRename.js`, `traditionDescription.js`,
+`unseenCaptureIds.js`, `publicSafe.js`): three throw at ab0e8ee077, all five load here.
+THE BUILT PAGE (a production build of each tree into scratch, served locally, a fresh browser context per case): the
+gallery page, a dossier page and the players' page's chunk load in both trees; every chunk of the build imported, in the
+listed order and reversed, loads here and throws at ab0e8ee077 in one chunk; that chunk is the PDF render worker, and
+started as a worker it fails at ab0e8ee077 and runs here.
+PLANT, run on the six files: LOAD ORDER (a top-level read of the card table put back: 6 of 6 red). Restored:
+`unseenCaptureIds.js` sha256 449b6b94aa9b39755fa866d9bee767c3d9bc89f46f8343987b75ec5295f5f4af, equal before and after.
+GATES at the cure: the lane's 25 gate files and the six files, 31 files, 523 of 523 green; `typecheck:domain:strict`
+exit 0 (1113, the ceiling); eslint on the changed file exit 0. The predecessors' arms green by name (in the 25).

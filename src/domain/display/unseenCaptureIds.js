@@ -235,17 +235,19 @@ export function unseenPowers(value, record) {
 }
 
 const EVENT_FLOOR = ['id', 'name', 'title', 'type', 'templateType', 'yearsAgo', 'year', 'era', 'severity'];
-const ANY_FLOOR = new Set(Object.values(CARD_KINDS).flatMap((k) => k.floor));
 const COMPOSED = ['prominentRelationship.phrasing', 'prominentRelationship.tension', 'prominentRelationship.full', 'pressureSentence', 'history.siegeNarrative'];
 /** @param {string} f @returns {string[]} */
 const eventKeysOf = (f) => (f === 'description' ? ['description', 'desc'] : f === 'lastingEffects' ? ['lastingEffects'] : f === 'hooks' ? ['plotHooks'] : [f]);
 /** A list at a path of a record (the walk veilCardsOf takes). @param {unknown} root @param {string[]} path @returns {unknown} */
 const listAt = (root, path) => path.reduce((/** @type {unknown} */ cur, seg) => (isRec(cur) ? /** @type {Record<string, unknown>} */ (cur)[seg] : undefined), root);
-/** galleryVeil.js :: textsOf. @param {unknown} v @param {string[]} out */
-function textsOf(v, out) {
+/**
+ * galleryVeil.js :: textsOf. The floor set is read from CARD_KINDS when the walk is called, never at module load (this module
+ * and galleryVeil.js import each other). @param {unknown} v @param {string[]} out @param {Set<string>} floor
+ */
+function textsOf(v, out, floor) {
   if (typeof v === 'string') out.push(v);
-  else if (Array.isArray(v)) { for (const x of v) if (!isRec(x)) textsOf(x, out); }
-  else if (isRec(v)) { for (const [k, x] of Object.entries(v)) if (!ANY_FLOOR.has(k)) textsOf(x, out); }
+  else if (Array.isArray(v)) { for (const x of v) if (!isRec(x)) textsOf(x, out, floor); }
+  else if (isRec(v)) { for (const [k, x] of Object.entries(v)) if (!floor.has(k)) textsOf(x, out, floor); }
 }
 /** @param {unknown} v @param {string[]} out @returns {string[]} */
 const leavesOf = (v, out = []) => {
@@ -274,6 +276,7 @@ export function unseenEventFields(served, stored, overrides, record) {
   const out = JSON.parse(JSON.stringify(served));
   /** @type {string[]} */
   const removed = [];
+  const anyFloor = new Set(Object.values(CARD_KINDS).flatMap((k) => k.floor));
   for (const home of ['historicalEvents', 'eventsTimeline']) {
     const sList = listAt(stored, ['history', home]);
     const vList = listAt(out, ['history', home]);
@@ -310,7 +313,7 @@ export function unseenEventFields(served, stored, overrides, record) {
       for (const f of fields) {
         for (const k of eventKeysOf(f)) {
           if (EVENT_FLOOR.includes(k) || !Object.hasOwn(ev, k)) continue;
-          textsOf(ev[k], removed);
+          textsOf(ev[k], removed, anyFloor);
           delete ev[k];
         }
       }
