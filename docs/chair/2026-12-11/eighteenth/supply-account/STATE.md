@@ -402,6 +402,20 @@ READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`
 E-90, E-91 and every later entry that names supply, the account, the laws or this seat. Set up with `npm ci`. The corpus:
 `node docs/chair/2026-12-11/eighteenth/flows-measure/tools/birth-corpus.mjs <scratch>/corpus.json` (about 2 minutes),
 then `node docs/chair/2026-12-11/eighteenth/supply-account/tools/a0-inputs.mjs <scratch>/corpus.json`.
+THE CHAIR'S RULING OF THE PICK (queued 07:46 UTC, received 07:57, after the close), FOR THE SUCCESSOR, IN ORDER:
+(ii) WAY (b) AT BATCH 2's SHA: the two tables and their two tests (`src/data/supplyGoods.js`, `src/data/supplyRecipes.js`,
+`tests/joins/supplyGoods.test.js`, `tests/joins/supplyRecipes.test.js`) enter this branch as whole files as of
+`400297cc74c602930960e099e200d5fee314cb0b` (`git checkout 400297cc74 -- <the four>`), in ONE commit whose message names the
+sha, `git diff 400297cc74 -- <the four>` empty after it; no file of SUPPLY 2's docs comes. The owed list is then empty (282
+recipes). (iii) The join tests' set of classes (`tests/domain/supply/supplyAccount.test.js`, the two join arms) DERIVED
+from the goods table's own `class: true` mark, not listed by hand (the chair's four changes of 07:22 are built, at
+`a3b17be1d5`). (iv) The city run again on the committed tree (`node docs/chair/2026-12-11/eighteenth/supply-account/tools/a3-run.mjs
+city docs/chair/2026-12-11/eighteenth/supply-account/data/sample-city.md`), one line to the chair: whether anything moved
+from the table sent before 07:53 UTC (the chair expects nothing: batch 2 moved no recipe of batch 1's ids; one ground,
+precious metals, now gives precious ore and precious metals). (v) The corpus (`tools/a3-run.mjs corpus <out>`), law by law
+and class by class, with the two food counts kept apart. STILL OPEN with the chair: the two supply arms red since A1
+(admit `src/domain/supply/` by path). The A2 diff is read by the chair with the corpus's counts.
+
 OPEN, IN ORDER: (1) DONE at A1b. (3) THE ADAPTER DONE. (2) A2 DONE. A3's FIRST PART (THE SAMPLE CITY) DONE on batch 1 in the worktree. NEXT: the chair's rulings on the pick and on the two supply arms; then A3's corpus (`tools/a3-run.mjs corpus <out>`, with the two counts the chair asked kept apart: food held whose only taker is the households; food held with no taker). (old text follows) A2 (the chair's order of 07:18 UTC: the adapter first). A3 PRE-EMPTS WHATEVER IS IN HAND the moment the chair sends SUPPLY 2's built batch 1: the sample city's table first.
 (2) A2, THE TWELVE LAWS, one commit, red first (`src/domain/supply/supplyLaws.js` beside the account,
 each law a function of a stored town and its account returning breaches with the thing named and, where lawful, its
