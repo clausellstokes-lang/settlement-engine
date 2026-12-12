@@ -8753,3 +8753,50 @@ The pick-up file beside this one is kept current; this file is the record of rul
       first examples; WHEN TRADITIONS IS REBUILT IN THE LOOK IT DRAWS NO SYMBOLS.
   - 4. THE COUNT IS FOUR: SUPPLY 5, SERVER-VEIL 20, LOOK PEOPLE 3, ENGINE STEP 1. The queue as E-117 point 5 gives it,
     then the measure of the powers' names and the writing pass.
+- **E-120 WHAT IS SOLD IS BUILT AND ACCEPTED, ITS FOOD BAR TO BE COUNTED; PEOPLE IN THE LOOK ACCEPTED WITH ONE CURE
+  AND PICTURED (written 16:38 UTC on 2026-12-12).**
+  - 1. PUSH 116 LANDED at 16:23:24 UTC: the record's remote equal to its head at
+    `acd06d8f4d173126658bbb632eb67e823875a55a` (E-119). The hook exited 0.
+  - 2. LOOK PEOPLE 3, UNIT 4 PUSHED `823248e580` (queued 16:24:37 UTC): the people's own frozen towns, the pages of
+    both faces for the city and the thorp, their README and their test.
+    - (a) THE CHAIR'S OWN READ: the README and the four pages read; pictures taken in a real browser with the site's
+      typefaces at 1440 and 390 wide, both faces, no request failed. ONE DEFECT: the space after the dot between a
+      role and its parts is lost ("Chief Magistrate ·Multiple courthouses"), on both faces at desk width; on the
+      players' phone page the dot begins the second line. The cause is a hex escape in the people's own sheet, which
+      swallows the one space after it; no other sheet of the look has it.
+    - (b) SEEN AND NOT THE UNIT'S DEFECTS: the rebuilt pages show no quotes (the voices are not in the sample tool);
+      every card is shut at first paint.
+    - (c) RULED (sent 16:26 UTC): ACCEPTED WITH ONE CURE. The dot's space, red first; the four People pages re-minted
+      alone; the proof that the diff is one line of the inlined sheet in 4 of 4 and that pixels move only at the dots;
+      then the close, `LOOK PEOPLE 3 BUILT <sha>`, with a resume plan naming K7, pictures in the app, and a reader the
+      chair seats.
+    - (d) The seat answered a point of its seating by message. The answer is carried by message alone to the security
+      reader's brief, owed before any switch of People and before release; nothing of it is written here.
+    - (e) THE PEOPLE PICTURES WERE SENT TO THE OWNER at 16:27 UTC, old beside new, with no question.
+    - (f) PUSHED `023a5a4506` (queued 16:28:48 UTC): STATE alone, holding the chair's message of 16:06 UTC.
+  - 3. SUPPLY 5, UNIT X PUSHED `6161d4794f1d05ca5bbcf6927d92d74a52369f40` (queued 16:32:11 UTC): what is sold, MUST
+    and MAY, as E-105 point 4 (c) and E-118 point 3 rule it.
+    - (a) THE SEAT'S FIGURES: red 10 of 102 at the base; the five supply files 735 of 735; ratchet 167, strict 1113,
+      lint 0; the plants red and the files' digests equal after; GOODS MADE HERE WITHOUT AN END 0 over the 720.
+      Medians by tier (thorp to metropolis): MUST 3, 4, 5, 4, 3, 2; MAY 1, 2, 6, 13, 38, 48; MAY that today's list
+      names 0, 0, 1, 2, 5, 4; sold 5, 7, 11, 16, 33, 39 to 4, 5, 6, 6, 9, 6 (today's lists 3, 4, 5, 10, 16, 18: the
+      draw's to fill). Law 4 `refused` 392: the food bar 369, made to order 22, own use 1. 641 towns' lists move; law
+      2 10,692 to 1,634; law 10 16,534 to 7,476; law 8 457 to 459; houses by state unmoved; arms sold in cities and
+      metropolises 40 and 11 to 56 and 17, by the widening of E-105 point 4 (d). Three towns sell a listed salt, game
+      or wildfowl; one planted town refuses a listed food while short.
+    - (b) THE CHAIR'S OWN READ: the three source files read whole. EACH MOVED PIN IS THE RULED CHANGE AND NONE IS
+      LOOSENED: the boots, the clothing, the bread, the paper, the tools and the honey go from sold as used to MAY
+      held as taken; the fed town's flour and fish, the ale and the mill's grain go to barred as eaten; malt with no
+      brewer goes from kept to MUST and sold, having no other end. The two plants that now pass (P6, P20) guarded
+      rules X replaces; they are named and retired. No use of the retired reasons is left on the lane. The bar of a
+      taker short of a good cannot arise with the road open (a carried need unmet is brought in): built as ruled, and
+      harmless.
+    - (c) ACCEPTED (sent 16:36 UTC). Two things for STATE, no code: law 8's two by name, and THE FOOD BAR COUNTED,
+      NOTHING BUILT: the 369 by the town's food (short or fed) and by row (eat, alsoEat, held foods), by good. Honey
+      tops the 369, and a fed town's honey or wildfowl may be where the bar is too wide (E-105 point 4 (b) named a
+      marsh town's wildfowl and a hunting town's game as rightly sold). The chair rules after the count; X stands
+      until then. Then the lists G and W, proposed row by row. Dropping the `workers` field, which no law reads, is
+      not ordered.
+  - 4. ENGINE STEP 1: no message since its base; its lane is not yet on the remote. The corrected time (16:11 UTC,
+    E-118 point 4) goes in the chair's next message to it.
+  - 5. THE COUNT IS FOUR: SUPPLY 5, SERVER-VEIL 20, LOOK PEOPLE 3, ENGINE STEP 1. The queue as E-119 point 4 gives it.
