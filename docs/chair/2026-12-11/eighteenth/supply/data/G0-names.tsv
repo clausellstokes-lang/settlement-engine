@@ -1,0 +1,630 @@
+name	in the measure's walk	tables
+Advanced legal expertise	NEW	IMPORT_GOODS_BY_TIER: names
+Advanced medical care	NEW	IMPORT_GOODS_BY_TIER: names
+Advanced weapons and armor	yes	lines: raw inputs; lines: outputs; GOODS_MODIFIERS_BY_TIER: names; GOOD_WORKING_HOUSES: goods
+Advanced weapons and armour (bulk contract)	yes	INSTITUTION_FINISHED_GOODS_DEMAND: import labels
+Aged cheese	yes	lines: outputs
+aged wine	yes	RESOURCE_CHAINS: raw, intermediate, final
+Agricultural labour	yes	lines: outputs
+Agricultural produce	yes	lines: outputs
+Agricultural surplus	yes	lines: raw inputs; lines: outputs; RESOURCE_DATA: commodities and trade goods; GOODS_MODIFIERS_BY_TIER: names
+Alchemical products	yes	lines: outputs
+Alchemical products & services	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Alchemical reagents	yes	lines: raw inputs; lines: intermediate goods; lines: outputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+Alchemical reagents and scribal supplies	yes	INSTITUTION_FINISHED_GOODS_DEMAND: import labels
+Alchemical reagents, rare minerals, and imported inks	yes	INSTITUTION_FINISHED_GOODS_DEMAND: import labels
+Alchemical reagents, rare minerals, inks, and binding materials (bulk)	yes	INSTITUTION_FINISHED_GOODS_DEMAND: import labels
+Alchemical trade (potions, reagents)	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Ale (barrel)	yes	lines: outputs; GOODS_MODIFIERS_BY_TIER: names
+Ale (wholesale)	NEW	GOODS_MODIFIERS_BY_TIER: names
+Alluvial soil crops	yes	lines: raw inputs
+Alpine cheese	yes	lines: intermediate goods
+Alpine dairy	yes	lines: raw inputs
+alpine_pasture	yes	RESOURCE_CHAINS: raw, intermediate, final
+Alum	yes	RESOURCE_DATA: commodities and trade goods
+amber	NEW	COMMODITY_CATEGORY_MAP: keys
+animal feed	yes	RESOURCE_CHAINS: raw, intermediate, final
+animal hides	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; COMMODITY_CATEGORY_MAP: keys
+antidotes	yes	RESOURCE_CHAINS: raw, intermediate, final
+Arcane & spellcasting services	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Arcane energy	NEW	ABSTRACT_IMPORTS (what the import step refuses)
+Arcane reagents	yes	lines: raw inputs; RESOURCE_DATA: commodities and trade goods; RESOURCE_GOOD_INST_GATES: goods
+Arcane reagents and energy (local ley node exhausted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Arcane scribing	yes	lines: intermediate goods
+Arcane services (identification, enchanting)	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Architectural services	NEW	GOODS_MODIFIERS_BY_TIER: names
+Armed escort	yes	lines: outputs
+armor	yes	RESOURCE_CHAINS: raw, intermediate, final
+Armour warding	yes	lines: outputs
+Arrow shafts	yes	lines: intermediate goods
+Arrows (sheaf)	yes	lines: outputs; GOOD_WORKING_HOUSES: goods
+Ash wood	yes	lines: raw inputs
+Assay certificates	yes	lines: intermediate goods; lines: outputs
+baked bricks	NEW	COMMODITY_CATEGORY_MAP: keys
+Baked goods	yes	lines: outputs; GOODS_MODIFIERS_BY_TIER: names; GOOD_WORKING_HOUSES: goods
+Banking services	NEW	IMPORT_GOODS_BY_TIER: names
+barrels	yes	RESOURCE_CHAINS: raw, intermediate, final
+Barrels and containers	yes	lines: outputs; GOODS_MODIFIERS_BY_TIER: names; GOOD_WORKING_HOUSES: goods
+Basic goods for resale	NEW	IMPORT_GOODS_BY_TIER: names
+Basic metalwork	yes	lines: raw inputs; lines: intermediate goods; RESOURCE_DATA: commodities and trade goods; GOODS_MODIFIERS_BY_TIER: names; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+Basket goods	yes	lines: outputs
+bedding	yes	RESOURCE_CHAINS: raw, intermediate, final
+beer	yes	RESOURCE_CHAINS: raw, intermediate, final
+Beer (barrel)	yes	lines: outputs
+Beeswax	yes	lines: raw inputs
+belts	yes	RESOURCE_CHAINS: raw, intermediate, final
+Belts and straps	yes	lines: outputs; GOOD_WORKING_HOUSES: goods
+blown glass	yes	RESOURCE_CHAINS: raw, intermediate, final
+Boat components	yes	lines: intermediate goods
+Boatbuilding timber	yes	lines: raw inputs
+Bond papers	yes	lines: intermediate goods
+Bonded cargo	yes	lines: intermediate goods
+Books and manuscripts	yes	lines: intermediate goods; lines: outputs; GOODS_MODIFIERS_BY_TIER: names; GOOD_WORKING_HOUSES: goods
+boots	yes	RESOURCE_CHAINS: raw, intermediate, final
+Boots and shoes	yes	lines: outputs; GOOD_WORKING_HOUSES: goods; CHAIN_OUTPUT_INST_GATES: goods
+bottles	yes	RESOURCE_CHAINS: raw, intermediate, final
+Bow staves	yes	lines: intermediate goods
+Bows and crossbows	yes	lines: outputs; GOOD_WORKING_HOUSES: goods
+bread	yes	RESOURCE_CHAINS: raw, intermediate, final
+bricks	yes	RESOURCE_CHAINS: raw, intermediate, final
+Broadsheets	yes	lines: intermediate goods; lines: outputs
+Building materials	yes	lines: raw inputs; lines: outputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+building timber	yes	RESOURCE_CHAINS: raw, intermediate, final
+buildings	yes	RESOURCE_CHAINS: raw, intermediate, final
+Bulk food	NEW	IMPORT_GOODS_BY_TIER: names
+Bulk food exports	yes	lines: outputs; RESOURCE_DATA: commodities and trade goods
+Bulk grain (local grain fields depleted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Bulk grain and foodstuffs	NEW	the tier's rule (deriveImportsFromChains, imports.add)
+Bulk raw materials and agricultural goods	NEW	the tier's rule (deriveImportsFromChains, imports.add)
+Camel leather	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; GOOD_WORKING_HOUSES: goods
+Camel transport capacity	yes	lines: raw inputs
+Camel wool	yes	RESOURCE_DATA: commodities and trade goods
+camel_herds	yes	RESOURCE_CHAINS: raw, intermediate, final
+camels	NEW	CHAIN_INPUTS: nouns
+Camels and pack animals (local camel herds depleted)	NEW	RESOURCE_SEMANTICS: shortage imports
+candle wax	NEW	COMMODITY_CATEGORY_MAP: keys
+Candles and soap	NEW	GOODS_MODIFIERS_BY_TIER: names
+Candles and wax	yes	lines: outputs
+canvas	yes	RESOURCE_CHAINS: raw, intermediate, final
+Capital + trade access	yes	TRADE_DEPENDENCY_NEEDS: labels
+Caravan resupply	yes	lines: outputs
+caravan services	yes	RESOURCE_CHAINS: raw, intermediate, final
+Caravan trade goods	yes	lines: outputs
+Cargo barges	yes	lines: outputs
+Cargo handling	yes	lines: outputs
+Cast iron goods	yes	lines: outputs
+Cavalry mounts	yes	lines: outputs
+ceramic blanks	yes	RESOURCE_CHAINS: raw, intermediate, final
+Charcoal	yes	lines: raw inputs; lines: intermediate goods; lines: outputs; RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; GOODS_MODIFIERS_BY_TIER: names; RESOURCE_GOOD_INST_GATES: goods
+Charcoal and fuel	yes	UPSTREAM_IMPORT_LABELS (the step that buys in for a missing line)
+charcoal fuel	yes	RESOURCE_CHAINS: raw, intermediate, final
+cheese	yes	RESOURCE_CHAINS: raw, intermediate, final
+Civil disputes	yes	lines: outputs
+Clay	yes	lines: raw inputs; RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; COMMODITY_CATEGORY_MAP: keys; CHAIN_INPUTS: nouns
+Clay and ceramics materials (local clay pits exhausted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Clay and raw materials	yes	UPSTREAM_IMPORT_LABELS (the step that buys in for a missing line)
+clay pots	NEW	COMMODITY_CATEGORY_MAP: keys
+cloth	yes	RESOURCE_CHAINS: raw, intermediate, final; IMPORT_GOODS_BY_TIER: names
+clothing	yes	RESOURCE_CHAINS: raw, intermediate, final
+Coal	yes	lines: raw inputs; lines: intermediate goods; lines: outputs; RESOURCE_DATA: commodities and trade goods; COMMODITY_CATEGORY_MAP: keys
+Coal and fuel (local seams exhausted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Coastal craft	yes	lines: outputs
+Coastal timber	yes	lines: raw inputs
+Coin blanks	yes	lines: intermediate goods
+Coin minting	yes	lines: outputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+coins	yes	RESOURCE_CHAINS: raw, intermediate, final
+coloured glass	yes	RESOURCE_CHAINS: raw, intermediate, final
+Comprehensive black market	yes	lines: outputs
+Contraband goods	yes	lines: raw inputs; lines: intermediate goods; lines: outputs
+Contract killing	yes	lines: outputs
+cookware	yes	RESOURCE_CHAINS: raw, intermediate, final
+copper bars	yes	RESOURCE_CHAINS: raw, intermediate, final
+copper ore	yes	RESOURCE_CHAINS: raw, intermediate, final; CHAIN_INPUTS: nouns
+Cordage, canvas, and vessel-maintenance supplies	yes	INSTITUTION_FINISHED_GOODS_DEMAND: import labels
+Cordage, tar, timber fittings, and bulk vessel supplies	yes	INSTITUTION_FINISHED_GOODS_DEMAND: import labels
+Criminal trials	yes	lines: outputs
+Crossbow bolts	yes	lines: outputs
+Cultural tourism revenue	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+cut gems	yes	RESOURCE_CHAINS: raw, intermediate, final
+Cut gemstones	yes	lines: outputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+cut lumber	NEW	COMMODITY_CATEGORY_MAP: keys
+cut stone	yes	RESOURCE_CHAINS: raw, intermediate, final
+Cut stone and masonry	yes	UPSTREAM_IMPORT_LABELS (the step that buys in for a missing line)
+dairy	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; COMMODITY_CATEGORY_MAP: keys
+Dairy products	yes	lines: raw inputs; lines: intermediate goods; RESOURCE_DATA: commodities and trade goods; GOODS_MODIFIERS_BY_TIER: names; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+Date export	yes	lines: outputs
+Date harvest	yes	RESOURCE_DATA: commodities and trade goods
+Date surplus	yes	RESOURCE_DATA: commodities and trade goods
+date wine	yes	RESOURCE_CHAINS: raw, intermediate, final
+Dates	yes	lines: raw inputs; RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; CHAIN_INPUTS: nouns
+Dates and desert produce (local orchards unproductive)	NEW	RESOURCE_SEMANTICS: shortage imports
+Dates and fruit	yes	lines: outputs
+Debt bondage	yes	lines: raw inputs
+decorative glass	yes	RESOURCE_CHAINS: raw, intermediate, final
+decorative items	yes	RESOURCE_CHAINS: raw, intermediate, final
+Deepwater harbour access (local anchorage unavailable)	NEW	RESOURCE_SEMANTICS: shortage imports
+Defence services	yes	lines: outputs
+Desert produce	yes	lines: intermediate goods
+Desert routes	yes	lines: raw inputs
+Desert silica	yes	lines: raw inputs
+Desert transport	yes	lines: intermediate goods
+desert_salt	yes	RESOURCE_CHAINS: raw, intermediate, final
+Diplomatic access	yes	lines: outputs
+Diverse crops	yes	lines: intermediate goods
+Divination and scrying	yes	lines: outputs
+Divine favor	NEW	ABSTRACT_IMPORTS (what the import step refuses)
+Dockside access	yes	lines: raw inputs
+Domestic servants	yes	lines: outputs
+Draft animals	yes	lines: intermediate goods
+Draft camels	yes	RESOURCE_DATA: commodities and trade goods
+Draft horses	yes	lines: outputs
+Drainage pipes	yes	lines: outputs
+Dressed game	yes	lines: intermediate goods
+Dressed hides	yes	lines: intermediate goods
+Dressed stone	yes	lines: intermediate goods
+Dressed stone (local quarry depleted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Dried dates	yes	lines: intermediate goods; RESOURCE_CHAINS: raw, intermediate, final
+Dried fruit	yes	RESOURCE_DATA: commodities and trade goods
+Dried reeds	yes	lines: intermediate goods
+Dungeon clearance	yes	lines: outputs
+Dyed cloth	yes	lines: intermediate goods; lines: outputs; GOODS_MODIFIERS_BY_TIER: names; GOOD_WORKING_HOUSES: goods
+dyed fabric	yes	RESOURCE_CHAINS: raw, intermediate, final
+Dyes	yes	lines: raw inputs
+Education (basic)	yes	lines: outputs
+Educational services	NEW	GOODS_MODIFIERS_BY_TIER: names
+Educational services (degrees, training)	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Eggs	yes	lines: raw inputs; GOODS_MODIFIERS_BY_TIER: names
+Eggs and dairy	yes	lines: raw inputs; GOODS_MODIFIERS_BY_TIER: names
+Enchanting services	yes	lines: outputs
+Enslaved persons	NEW	IMPORT_GOODS_BY_TIER: names; GOODS_MODIFIERS_BY_TIER: names
+Entertainment & cultural tourism	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Escorted caravan	yes	lines: outputs
+Evaporated salt	yes	RESOURCE_DATA: commodities and trade goods
+Exotic imports	yes	lines: outputs
+Extraplanar goods	yes	lines: raw inputs; lines: intermediate goods; lines: outputs
+Extraplanar goods & services	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Extreme luxury goods	yes	lines: outputs; GOODS_MODIFIERS_BY_TIER: names
+Farmland	yes	TRADE_DEPENDENCY_NEEDS: labels
+Feathers	yes	lines: raw inputs
+felt	yes	RESOURCE_CHAINS: raw, intermediate, final
+Fencing stolen goods	yes	lines: outputs
+Ferries	yes	lines: outputs
+Financial services	yes	lines: intermediate goods; lines: outputs; GOODS_MODIFIERS_BY_TIER: names; INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Financial services (letters of credit)	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Fine glass sand	yes	lines: raw inputs
+Fine metalwork and jewelry	yes	lines: intermediate goods; lines: outputs; GOODS_MODIFIERS_BY_TIER: names; GOOD_WORKING_HOUSES: goods
+Fine textiles	yes	lines: raw inputs; lines: intermediate goods; lines: outputs; GOODS_MODIFIERS_BY_TIER: names; GOOD_WORKING_HOUSES: goods
+Fine wool cloth	yes	lines: outputs; GOOD_WORKING_HOUSES: goods
+Finished cloth	yes	lines: intermediate goods
+Finished clothing	yes	lines: outputs; GOOD_WORKING_HOUSES: goods
+Finished garments	NEW	GOODS_MODIFIERS_BY_TIER: names
+Fired brick	yes	lines: raw inputs; lines: intermediate goods; lines: outputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+Fired clay	yes	lines: intermediate goods; RESOURCE_CHAINS: raw, intermediate, final
+Firewood	yes	lines: raw inputs; lines: intermediate goods
+fish	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; COMMODITY_CATEGORY_MAP: keys; CHAIN_INPUTS: nouns
+Fish catch	yes	lines: raw inputs
+Fish oil	yes	lines: outputs; RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final
+Fishing + timber	yes	TRADE_DEPENDENCY_NEEDS: labels
+Fishing boats	yes	lines: outputs
+flax	yes	RESOURCE_CHAINS: raw, intermediate, final; COMMODITY_CATEGORY_MAP: keys; CHAIN_INPUTS: nouns
+Flood-fed grain	yes	lines: raw inputs
+flour	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; COMMODITY_CATEGORY_MAP: keys; GOOD_WORKING_HOUSES: goods
+Flour and meal	yes	lines: outputs; GOOD_WORKING_HOUSES: goods
+Food surplus	NEW	IMPORT_GOODS_BY_TIER: names
+Foraged goods	yes	lines: raw inputs; lines: intermediate goods; lines: outputs; GOODS_MODIFIERS_BY_TIER: names
+Forced labour services	yes	lines: outputs
+forest herbs	NEW	COMMODITY_CATEGORY_MAP: keys
+Forged documents	yes	lines: outputs
+Fresh fish	yes	lines: intermediate goods; RESOURCE_CHAINS: raw, intermediate, final; GOODS_MODIFIERS_BY_TIER: names
+Fresh milk and dairy	NEW	GOODS_MODIFIERS_BY_TIER: names
+fresh produce	yes	RESOURCE_CHAINS: raw, intermediate, final
+Fresh water	yes	lines: raw inputs
+Fresh water (local oasis unavailable)	NEW	RESOURCE_SEMANTICS: shortage imports
+Fresh water supply	yes	lines: intermediate goods
+Freshwater catch	yes	lines: raw inputs; lines: outputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods
+Fuel wood	yes	lines: outputs
+Fulled cloth	yes	lines: intermediate goods; lines: outputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+furniture	yes	RESOURCE_CHAINS: raw, intermediate, final
+furs	yes	RESOURCE_DATA: commodities and trade goods; COMMODITY_CATEGORY_MAP: keys
+Furs and pelts	yes	lines: raw inputs; lines: intermediate goods; lines: outputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods
+Gambling	yes	lines: outputs
+Game and hides (local hunting grounds exhausted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Game meat	yes	lines: raw inputs; lines: outputs; RESOURCE_DATA: commodities and trade goods; GOODS_MODIFIERS_BY_TIER: names; COMMODITY_CATEGORY_MAP: keys; CHAIN_OUTPUT_INST_GATES: goods
+Games of chance	yes	lines: outputs
+Gem appraisal	yes	lines: outputs
+Gemstones	yes	lines: raw inputs; RESOURCE_CHAINS: raw, intermediate, final; CHAIN_INPUTS: nouns
+Gemstones (local gem deposits exhausted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Gladiatorial combat	yes	lines: outputs
+glass	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; GOOD_WORKING_HOUSES: goods
+Glass blanks	yes	lines: intermediate goods; RESOURCE_DATA: commodities and trade goods; GOOD_WORKING_HOUSES: goods
+glass sand	yes	RESOURCE_CHAINS: raw, intermediate, final; CHAIN_INPUTS: nouns
+Glass sand (local sand pits exhausted)	NEW	RESOURCE_SEMANTICS: shortage imports
+glass vessels	yes	RESOURCE_CHAINS: raw, intermediate, final
+glass_sand	yes	RESOURCE_CHAINS: raw, intermediate, final
+Glassware	yes	lines: intermediate goods; lines: outputs; GOODS_MODIFIERS_BY_TIER: names; GOOD_WORKING_HOUSES: goods
+gold	NEW	COMMODITY_CATEGORY_MAP: keys
+gold or silver ore	NEW	CHAIN_INPUTS: nouns
+gold/silver bars	yes	RESOURCE_CHAINS: raw, intermediate, final
+gold/silver ore	yes	RESOURCE_CHAINS: raw, intermediate, final
+Goods storage	yes	lines: outputs
+grain	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; TRADE_DEPENDENCY_NEEDS: labels; the necessities (deriveNecessityImports; primaryTradeLists stress pushes); COMMODITY_CATEGORY_MAP: keys; CHAIN_INPUTS: nouns
+Grain (a little, beside its own harvest)	NEW	GRAIN_TOP_UP
+Grain + water power	yes	TRADE_DEPENDENCY_NEEDS: labels
+Grain and malt	yes	UPSTREAM_IMPORT_LABELS (the step that buys in for a missing line)
+Grain and produce (local floodplain unproductive)	NEW	RESOURCE_SEMANTICS: shortage imports
+Grain export	yes	lines: outputs
+Grain for milling	yes	lines: raw inputs
+Grain surplus	yes	lines: raw inputs; lines: intermediate goods; lines: outputs; RESOURCE_DATA: commodities and trade goods; GOODS_MODIFIERS_BY_TIER: names
+grapes	yes	RESOURCE_CHAINS: raw, intermediate, final; CHAIN_INPUTS: nouns
+Grazing land	yes	TRADE_DEPENDENCY_NEEDS: labels
+Guild protection	yes	lines: outputs
+Guild-manufactured goods	yes	lines: outputs; GOODS_MODIFIERS_BY_TIER: names
+Gutted catch	yes	lines: intermediate goods
+Harbour capacity	yes	lines: raw inputs
+Harbour fees	yes	lines: intermediate goods
+Hardwood beams	yes	lines: raw inputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+healing potions	yes	RESOURCE_CHAINS: raw, intermediate, final
+Healing waters (bottled)	yes	lines: raw inputs; RESOURCE_DATA: commodities and trade goods
+Healing waters (local hot springs unavailable)	NEW	RESOURCE_SEMANTICS: shortage imports
+Herbal remedies	yes	lines: outputs
+Herbs + metals	yes	TRADE_DEPENDENCY_NEEDS: labels
+Herbs and forage (local gathering areas exhausted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Hewn timber	yes	lines: intermediate goods; RESOURCE_DATA: commodities and trade goods
+hides	yes	RESOURCE_CHAINS: raw, intermediate, final; CHAIN_INPUTS: nouns
+High art and culture	NEW	GOODS_MODIFIERS_BY_TIER: names
+High-altitude wood	yes	lines: raw inputs
+Higher education	yes	lines: outputs; INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Highest luxury goods	NEW	IMPORT_GOODS_BY_TIER: names
+highland wool	yes	RESOURCE_CHAINS: raw, intermediate, final
+Hiring hall	yes	lines: outputs
+Honey	yes	lines: intermediate goods; RESOURCE_DATA: commodities and trade goods
+Honey and beeswax	yes	lines: raw inputs; lines: intermediate goods; lines: outputs; GOODS_MODIFIERS_BY_TIER: names
+Hops	yes	lines: raw inputs
+Hospitality for travellers	yes	lines: outputs; GOOD_WORKING_HOUSES: goods
+hot_springs_mineral	yes	RESOURCE_CHAINS: raw, intermediate, final
+Hunting dogs	yes	lines: outputs
+Hunting equipment	yes	lines: outputs
+Hunting trophies	yes	lines: raw inputs; lines: outputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods
+Illegal services	yes	lines: outputs
+Illuminated manuscripts	yes	lines: outputs
+Import/export bypass	yes	lines: outputs
+Incense and votive candles	yes	INSTITUTION_FINISHED_GOODS_DEMAND: import labels
+Incense, ritual oil, and vestment materials	yes	INSTITUTION_FINISHED_GOODS_DEMAND: import labels
+Incense, ritual oil, sacred texts, and vestment cloth (bulk)	yes	INSTITUTION_FINISHED_GOODS_DEMAND: import labels
+Information brokerage	yes	lines: outputs
+Intelligence services	yes	lines: outputs
+International banking	NEW	IMPORT_GOODS_BY_TIER: names
+International banking services	yes	lines: intermediate goods; lines: outputs; GOODS_MODIFIERS_BY_TIER: names
+Intimidation services	yes	lines: outputs
+iron	yes	RESOURCE_DATA: commodities and trade goods; TRADE_DEPENDENCY_NEEDS: labels; the necessities (deriveNecessityImports; primaryTradeLists stress pushes); COMMODITY_CATEGORY_MAP: keys
+Iron (weapons)	NEW	the necessities (deriveNecessityImports; primaryTradeLists stress pushes)
+Iron + fuel	yes	TRADE_DEPENDENCY_NEEDS: labels
+Iron + grain	yes	TRADE_DEPENDENCY_NEEDS: labels
+Iron + grain + fuel	yes	TRADE_DEPENDENCY_NEEDS: labels
+iron bars	yes	RESOURCE_CHAINS: raw, intermediate, final
+Iron ore	yes	lines: raw inputs; lines: intermediate goods; lines: outputs; RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; UPSTREAM_IMPORT_LABELS (the step that buys in for a missing line); CHAIN_OUTPUT_INST_GATES: goods; CHAIN_INPUTS: nouns
+Iron ore (local iron mines exhausted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Jewellery	yes	RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+jewelry	yes	RESOURCE_CHAINS: raw, intermediate, final
+leather	yes	RESOURCE_CHAINS: raw, intermediate, final
+Leather armour	yes	lines: outputs; GOOD_WORKING_HOUSES: goods; CHAIN_OUTPUT_INST_GATES: goods
+Leather goods	yes	lines: outputs; RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; GOODS_MODIFIERS_BY_TIER: names; GOOD_WORKING_HOUSES: goods; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+Legal services	yes	lines: outputs; IMPORT_GOODS_BY_TIER: names; GOODS_MODIFIERS_BY_TIER: names; INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Legal services (contracts, notarial)	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Letters	yes	lines: intermediate goods
+Letters and dispatches	yes	lines: raw inputs
+Ley line access	NEW	ABSTRACT_IMPORTS (what the import step refuses)
+linen cloth	yes	RESOURCE_CHAINS: raw, intermediate, final
+linen thread	yes	RESOURCE_CHAINS: raw, intermediate, final
+Live sheep	yes	RESOURCE_DATA: commodities and trade goods
+Livery and uniforms	yes	lines: outputs
+Livestock	yes	lines: raw inputs; lines: intermediate goods; RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; GOODS_MODIFIERS_BY_TIER: names; COMMODITY_CATEGORY_MAP: keys; CHAIN_INPUTS: nouns; RUNS_ON_BOUGHT: goods
+Livestock / game	yes	TRADE_DEPENDENCY_NEEDS: labels
+Livestock and dairy (local grazing land depleted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Lodging	yes	lines: outputs
+Long-distance freight	yes	lines: intermediate goods
+Long-distance messages	yes	lines: outputs
+lumber	yes	RESOURCE_CHAINS: raw, intermediate, final
+luxury	yes	RESOURCE_DATA: commodities and trade goods
+Luxury dairy products	yes	lines: outputs
+Luxury goods	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_GOOD_INST_GATES: goods
+Luxury imports	NEW	IMPORT_GOODS_BY_TIER: names
+Luxury manufactured goods	yes	lines: outputs; GOODS_MODIFIERS_BY_TIER: names
+Luxury materials	yes	TRADE_DEPENDENCY_NEEDS: labels
+Luxury textiles	yes	lines: raw inputs; lines: intermediate goods; IMPORT_GOODS_BY_TIER: names
+Luxury textiles and exotic goods	yes	INSTITUTION_FINISHED_GOODS_DEMAND: import labels; the tier's rule (deriveImportsFromChains, imports.add)
+Magical entertainment	yes	lines: outputs
+Magical identification	yes	lines: outputs
+Magical item market	yes	lines: outputs
+Magical ley lines	yes	TRADE_DEPENDENCY_NEEDS: labels; ABSTRACT_IMPORTS (what the import step refuses)
+Magical services	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_GOOD_INST_GATES: goods
+Malt	yes	lines: outputs
+Malted barley	yes	lines: raw inputs; lines: intermediate goods; GOODS_MODIFIERS_BY_TIER: names
+Manufactured goods	NEW	IMPORT_GOODS_BY_TIER: names
+Maps and charts	yes	lines: outputs
+Maritime trade access	yes	RESOURCE_DATA: commodities and trade goods
+Maritime trade revenue	yes	lines: outputs
+maritime_access	yes	RESOURCE_DATA: commodities and trade goods
+Market taxes	yes	lines: outputs
+Massive food requirements	NEW	IMPORT_GOODS_BY_TIER: names
+Master-crafted weapons	yes	lines: outputs; GOODS_MODIFIERS_BY_TIER: names; GOOD_WORKING_HOUSES: goods
+Mead	yes	lines: outputs
+Meals and drink	yes	lines: outputs
+meat	yes	RESOURCE_CHAINS: raw, intermediate, final
+Medical & surgical services	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Medical care (basic)	yes	lines: outputs
+Medical training	yes	lines: outputs
+Medical treatment	yes	lines: outputs
+Medicinal herbs	yes	lines: raw inputs; lines: intermediate goods; RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; TRADE_DEPENDENCY_NEEDS: labels; the necessities (deriveNecessityImports; primaryTradeLists stress pushes); CHAIN_INPUTS: nouns
+Medicinal herbs + supplies	yes	TRADE_DEPENDENCY_NEEDS: labels
+Medicinal honey	yes	lines: outputs
+medicinal_herbs	yes	RESOURCE_DATA: commodities and trade goods
+medicines	yes	RESOURCE_CHAINS: raw, intermediate, final
+Mercenary hire	yes	lines: outputs
+Message relay	yes	lines: outputs
+Metal goods	NEW	IMPORT_GOODS_BY_TIER: names
+Metal ore + fuel	yes	TRADE_DEPENDENCY_NEEDS: labels
+Metal ore + gems	yes	TRADE_DEPENDENCY_NEEDS: labels
+Metal tools	NEW	IMPORT_GOODS_BY_TIER: names
+metalwork	yes	RESOURCE_DATA: commodities and trade goods; COMMODITY_CATEGORY_MAP: keys
+Military revenue	yes	lines: intermediate goods
+Milled flour	yes	lines: intermediate goods; RESOURCE_DATA: commodities and trade goods; GOODS_MODIFIERS_BY_TIER: names; GOOD_WORKING_HOUSES: goods; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+Milled lumber	yes	lines: raw inputs; lines: outputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+Milled timber	yes	lines: raw inputs; lines: intermediate goods; RESOURCE_DATA: commodities and trade goods; GOODS_MODIFIERS_BY_TIER: names; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+Milling capacity (local mill sites unavailable)	NEW	RESOURCE_SEMANTICS: shortage imports
+Mine labour	yes	lines: outputs
+Mineral salts	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final
+Mineral salts and medicinal waters (local mineral springs unavailable)	NEW	RESOURCE_SEMANTICS: shortage imports
+mineral water	yes	RESOURCE_CHAINS: raw, intermediate, final
+mirrors	yes	RESOURCE_CHAINS: raw, intermediate, final
+Monster components	yes	lines: raw inputs
+Monster exhibitions	yes	lines: outputs
+Monster hunting services	yes	lines: outputs
+monuments	yes	RESOURCE_CHAINS: raw, intermediate, final
+Mountain butter	yes	lines: intermediate goods
+Mountain cheese	yes	RESOURCE_DATA: commodities and trade goods
+Mountain timber	yes	lines: raw inputs
+Mountain wool	yes	lines: raw inputs
+mountain_timber	yes	RESOURCE_CHAINS: raw, intermediate, final
+Mountain-route access (local pass unavailable)	NEW	RESOURCE_SEMANTICS: shortage imports
+Music and song	yes	lines: outputs
+Musical education	yes	lines: outputs
+nails	yes	RESOURCE_CHAINS: raw, intermediate, final
+News and information	yes	lines: outputs
+Notary services	yes	lines: outputs
+Oasis crops	yes	lines: raw inputs
+Oasis provisions	yes	RESOURCE_DATA: commodities and trade goods
+oasis_water	yes	RESOURCE_CHAINS: raw, intermediate, final
+Ocean-going vessels	yes	lines: outputs; GOOD_WORKING_HOUSES: goods
+Official notices	yes	lines: intermediate goods
+Official proclamations	yes	lines: raw inputs
+Optical glass	yes	lines: outputs
+Overland cargo transport	yes	lines: outputs
+Overland freight revenue	yes	lines: outputs
+Overland trade access (local crossroads unavailable)	NEW	RESOURCE_SEMANTICS: shortage imports
+Pack animal hire	yes	lines: outputs
+Pack animals	yes	lines: raw inputs
+Palm oil	yes	lines: intermediate goods
+Palm products	yes	lines: raw inputs
+Palm sugar	yes	lines: outputs
+Paper + knowledge sources	yes	TRADE_DEPENDENCY_NEEDS: labels
+Paper materials	yes	TRADE_DEPENDENCY_NEEDS: labels
+Pass control	yes	lines: raw inputs
+Pass fees	yes	lines: intermediate goods
+Pass transit trade	yes	RESOURCE_DATA: commodities and trade goods
+peat	yes	RESOURCE_DATA: commodities and trade goods; COMMODITY_CATEGORY_MAP: keys
+Peat blocks	yes	lines: intermediate goods
+Peat fuel	yes	lines: raw inputs; lines: intermediate goods; lines: outputs; RESOURCE_DATA: commodities and trade goods; GOODS_MODIFIERS_BY_TIER: names
+Performances	yes	lines: outputs
+Pig iron	yes	lines: intermediate goods; lines: outputs; RESOURCE_CHAINS: raw, intermediate, final
+Pilgrim donations	yes	lines: raw inputs
+Pilgrim hospitality	yes	RESOURCE_DATA: commodities and trade goods; GOOD_WORKING_HOUSES: goods
+Pilgrimage & religious tourism	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Pine planks	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_GOOD_INST_GATES: goods
+Planar energy	NEW	ABSTRACT_IMPORTS (what the import step refuses)
+Planar trade access	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Planar travel information	yes	lines: outputs
+planks	yes	RESOURCE_CHAINS: raw, intermediate, final
+Planks and beams	yes	lines: intermediate goods
+Political influence	NEW	GOODS_MODIFIERS_BY_TIER: names
+Political legitimacy	NEW	IMPORT_GOODS_BY_TIER: names
+Poor relief	yes	lines: outputs
+potions	yes	RESOURCE_CHAINS: raw, intermediate, final
+Potions and elixirs	yes	lines: outputs
+pottery	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; COMMODITY_CATEGORY_MAP: keys; GOOD_WORKING_HOUSES: goods
+Pottery and ceramics	yes	lines: raw inputs; lines: intermediate goods; lines: outputs; RESOURCE_DATA: commodities and trade goods; GOODS_MODIFIERS_BY_TIER: names; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+Precious metals	yes	lines: raw inputs; lines: outputs; RESOURCE_DATA: commodities and trade goods; TRADE_DEPENDENCY_NEEDS: labels; GOOD_WORKING_HOUSES: goods; CHAIN_OUTPUT_INST_GATES: goods
+Precious metals (local gold and silver veins exhausted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Precious metals and bullion	yes	UPSTREAM_IMPORT_LABELS (the step that buys in for a missing line)
+Prepared hides	yes	lines: intermediate goods
+preserved fish	yes	RESOURCE_CHAINS: raw, intermediate, final
+Preserved foods	yes	lines: outputs; GOODS_MODIFIERS_BY_TIER: names
+Preserved fruit	yes	lines: outputs
+preserved meat	yes	RESOURCE_CHAINS: raw, intermediate, final
+Preserved provisions	yes	UPSTREAM_IMPORT_LABELS (the step that buys in for a missing line)
+Pressed dates	yes	RESOURCE_DATA: commodities and trade goods
+Printing services	yes	lines: outputs; GOODS_MODIFIERS_BY_TIER: names
+Processed grain	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_GOOD_INST_GATES: goods
+Processed textiles	yes	lines: raw inputs; lines: intermediate goods; lines: outputs; GOODS_MODIFIERS_BY_TIER: names; GOOD_WORKING_HOUSES: goods
+processed_textiles	yes	RESOURCE_DATA: commodities and trade goods
+Provisions	yes	lines: raw inputs
+Public games	yes	lines: outputs
+Public proclamations	yes	lines: outputs
+Publishing	yes	lines: outputs
+purified salt	yes	RESOURCE_CHAINS: raw, intermediate, final
+Quality boots and shoes	NEW	GOODS_MODIFIERS_BY_TIER: names
+Quality cloth	NEW	IMPORT_GOODS_BY_TIER: names
+Quality cloth and clothing	NEW	IMPORT_GOODS_BY_TIER: names
+Quality tools and weapons	yes	lines: raw inputs; lines: intermediate goods; lines: outputs; GOODS_MODIFIERS_BY_TIER: names; GOOD_WORKING_HOUSES: goods
+Quality weapons and armour	yes	INSTITUTION_FINISHED_GOODS_DEMAND: import labels
+Quarantine	yes	lines: outputs
+Quarried stone	yes	lines: raw inputs; lines: intermediate goods; lines: outputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods
+Quarry rubble	yes	lines: intermediate goods
+Rare materials	NEW	IMPORT_GOODS_BY_TIER: names
+Rare spices and dyes	yes	lines: raw inputs; lines: intermediate goods; GOODS_MODIFIERS_BY_TIER: names
+Rare spices and exotic dyes	yes	lines: outputs
+Rare texts	yes	lines: raw inputs; RESOURCE_DATA: commodities and trade goods; RESOURCE_GOOD_INST_GATES: goods
+Raw cloth	yes	UPSTREAM_IMPORT_LABELS (the step that buys in for a missing line)
+Raw furs and pelts	yes	UPSTREAM_IMPORT_LABELS (the step that buys in for a missing line)
+Raw gemstones	yes	lines: outputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods
+Raw glass	yes	lines: intermediate goods
+Raw hides	yes	lines: raw inputs
+Raw hides and animal products	yes	UPSTREAM_IMPORT_LABELS (the step that buys in for a missing line)
+raw leather	NEW	COMMODITY_CATEGORY_MAP: keys
+Raw materials	NEW	IMPORT_GOODS_BY_TIER: names
+Raw ore	yes	lines: raw inputs
+raw salt	yes	RESOURCE_CHAINS: raw, intermediate, final
+Raw sand	yes	RESOURCE_DATA: commodities and trade goods; GOOD_WORKING_HOUSES: goods
+Raw wool	yes	lines: raw inputs; lines: intermediate goods; RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; GOODS_MODIFIERS_BY_TIER: names
+Raw wool and hides	yes	lines: raw inputs; lines: intermediate goods; IMPORT_GOODS_BY_TIER: names; GOODS_MODIFIERS_BY_TIER: names
+Record keeping	yes	lines: outputs
+Recovered artefacts	yes	lines: raw inputs; RESOURCE_DATA: commodities and trade goods
+Recovered artefacts (local ruins exhausted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Reeds and thatch	yes	lines: raw inputs; lines: outputs; RESOURCE_DATA: commodities and trade goods
+Reeds, peat, and marsh herbs (local wetlands exhausted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Refined beeswax	yes	lines: intermediate goods
+Refined ingots	yes	lines: intermediate goods; lines: outputs
+Refined iron	yes	lines: intermediate goods
+Refined iron and metalwork	yes	UPSTREAM_IMPORT_LABELS (the step that buys in for a missing line)
+Refined iron ingots	yes	lines: outputs; GOODS_MODIFIERS_BY_TIER: names
+religious items	yes	RESOURCE_CHAINS: raw, intermediate, final
+Religious services	yes	lines: outputs; INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Replacement arms and basic equipment	yes	INSTITUTION_FINISHED_GOODS_DEMAND: import labels
+Research	yes	lines: outputs
+Research & scholarly services	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+restorative treatments	yes	RESOURCE_CHAINS: raw, intermediate, final
+riding animals	yes	RESOURCE_CHAINS: raw, intermediate, final
+Ritual components	yes	lines: raw inputs; RESOURCE_DATA: commodities and trade goods
+Ritual wood and herbs (ancient grove damaged)	NEW	RESOURCE_SEMANTICS: shortage imports
+River barges	yes	lines: outputs; GOOD_WORKING_HOUSES: goods
+River craft	yes	lines: outputs; GOOD_WORKING_HOUSES: goods
+River fish	yes	lines: raw inputs; lines: outputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods
+Rock salt	yes	RESOURCE_DATA: commodities and trade goods; COMMODITY_CATEGORY_MAP: keys
+Roof tiles	yes	lines: raw inputs; lines: outputs; RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+Rope and cordage	yes	lines: raw inputs; GOODS_MODIFIERS_BY_TIER: names
+Rope, oakum, and rigging supplies	yes	INSTITUTION_FINISHED_GOODS_DEMAND: import labels
+Rough ore	yes	lines: intermediate goods
+rough timber	NEW	COMMODITY_CATEGORY_MAP: keys
+Route intelligence	yes	lines: outputs
+Route maps	yes	lines: intermediate goods
+Route maps and intelligence	yes	UPSTREAM_IMPORT_LABELS (the step that buys in for a missing line)
+Sacred wood	yes	RESOURCE_DATA: commodities and trade goods
+saddles	yes	RESOURCE_CHAINS: raw, intermediate, final
+Saddles and harness	yes	lines: outputs; GOOD_WORKING_HOUSES: goods; CHAIN_OUTPUT_INST_GATES: goods
+Safe houses	yes	lines: outputs
+sails	yes	RESOURCE_CHAINS: raw, intermediate, final
+salt	yes	RESOURCE_DATA: commodities and trade goods; the necessities (deriveNecessityImports; primaryTradeLists stress pushes); IMPORT_GOODS_BY_TIER: names; COMMODITY_CATEGORY_MAP: keys; CHAIN_INPUTS: nouns; RUNS_ON_BOUGHT: goods
+Salt (local desert pans exhausted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Salt (local salt flats exhausted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Salt blocks	yes	RESOURCE_DATA: commodities and trade goods
+Salt for preservation	yes	lines: raw inputs; lines: intermediate goods; RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; IMPORT_GOODS_BY_TIER: names; GOOD_WORKING_HOUSES: goods
+salt for trade	yes	RESOURCE_CHAINS: raw, intermediate, final
+salt_flat	NEW	COMMODITY_CATEGORY_MAP: keys
+Salted fish	yes	lines: outputs; RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; GOODS_MODIFIERS_BY_TIER: names; CHAIN_OUTPUT_INST_GATES: goods
+Salted fish (local river fishery exhausted)	NEW	RESOURCE_SEMANTICS: shortage imports
+Salted fish (local sea fisheries exhausted)	NEW	RESOURCE_SEMANTICS: shortage imports
+salts	yes	RESOURCE_CHAINS: raw, intermediate, final
+Sanctuary	yes	lines: outputs
+Sawn timber	yes	lines: intermediate goods
+Scholarly services (research access, rare texts)	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+sculpture	yes	RESOURCE_CHAINS: raw, intermediate, final
+Sea salt	yes	lines: raw inputs; RESOURCE_DATA: commodities and trade goods; COMMODITY_CATEGORY_MAP: keys; GOOD_WORKING_HOUSES: goods
+Ship construction	yes	lines: outputs; GOOD_WORKING_HOUSES: goods
+Ship passage	yes	RESOURCE_DATA: commodities and trade goods
+Ship repair	yes	lines: intermediate goods
+Ship timber	yes	lines: intermediate goods
+Shipbuilding timber	yes	lines: raw inputs; RESOURCE_DATA: commodities and trade goods
+Shipbuilding timber (local shipbuilding stands cleared)	NEW	RESOURCE_SEMANTICS: shortage imports
+Shipbuilding wood	yes	lines: raw inputs
+ships	yes	RESOURCE_CHAINS: raw, intermediate, final
+silk cocoons	NEW	COMMODITY_CATEGORY_MAP: keys
+Silk, fine dyes, and imported cloth	yes	INSTITUTION_FINISHED_GOODS_DEMAND: import labels
+Silk, fine dyes, exotic textiles, and finished luxury garments	yes	INSTITUTION_FINISHED_GOODS_DEMAND: import labels
+silver	NEW	COMMODITY_CATEGORY_MAP: keys
+Sinew	yes	lines: raw inputs
+Slave registration	yes	lines: intermediate goods
+Small game	NEW	GOODS_MODIFIERS_BY_TIER: names
+Smoked seafood	yes	lines: outputs; RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods
+Specialized guild crafts	NEW	GOODS_MODIFIERS_BY_TIER: names
+Specialized tools	NEW	IMPORT_GOODS_BY_TIER: names
+Spellcasting (greater)	yes	lines: outputs
+Spellcasting (minor)	yes	lines: outputs
+Spices and exotic dyes	NEW	IMPORT_GOODS_BY_TIER: names
+Spiritual energy	NEW	ABSTRACT_IMPORTS (what the import step refuses)
+Stabling	yes	lines: outputs
+stone	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; TRADE_DEPENDENCY_NEEDS: labels; COMMODITY_CATEGORY_MAP: keys; CHAIN_INPUTS: nouns
+Stone + iron	yes	TRADE_DEPENDENCY_NEEDS: labels
+Stone + iron + grain	yes	TRADE_DEPENDENCY_NEEDS: labels
+stone blocks	yes	RESOURCE_CHAINS: raw, intermediate, final
+stored grain	yes	RESOURCE_CHAINS: raw, intermediate, final
+Strategic chokepoint	yes	lines: raw inputs
+Strategic control	yes	lines: outputs
+Structural timber	yes	lines: outputs
+Sulfur	yes	RESOURCE_DATA: commodities and trade goods
+Surgery	yes	lines: outputs
+Surplus food	yes	lines: outputs
+table salt	yes	RESOURCE_CHAINS: raw, intermediate, final
+Tailored garments	yes	lines: outputs
+Tanned leather	yes	lines: raw inputs; lines: intermediate goods; GOODS_MODIFIERS_BY_TIER: names; CHAIN_OUTPUT_INST_GATES: goods
+tapestries	yes	RESOURCE_CHAINS: raw, intermediate, final
+Teleportation	yes	lines: outputs
+therapeutic pools	yes	RESOURCE_CHAINS: raw, intermediate, final
+timber	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; TRADE_DEPENDENCY_NEEDS: labels; the necessities (deriveNecessityImports; primaryTradeLists stress pushes); IMPORT_GOODS_BY_TIER: names; COMMODITY_CATEGORY_MAP: keys; CHAIN_INPUTS: nouns; RUNS_ON_BOUGHT: goods
+Timber (local managed woodland cleared)	NEW	RESOURCE_SEMANTICS: shortage imports
+Timber (local mountain timber cleared)	NEW	RESOURCE_SEMANTICS: shortage imports
+Timber + iron	yes	TRADE_DEPENDENCY_NEEDS: labels
+Timber/rags (paper)	yes	TRADE_DEPENDENCY_NEEDS: labels
+tinctures	yes	RESOURCE_CHAINS: raw, intermediate, final
+Toll income	yes	lines: outputs; GOOD_WORKING_HOUSES: goods
+Toll revenue	yes	lines: raw inputs; lines: intermediate goods; RESOURCE_DATA: commodities and trade goods; GOOD_WORKING_HOUSES: goods
+tools	yes	RESOURCE_CHAINS: raw, intermediate, final
+Trade access	yes	TRADE_DEPENDENCY_NEEDS: labels; ABSTRACT_IMPORTS (what the import step refuses)
+Trade access + commodities	yes	TRADE_DEPENDENCY_NEEDS: labels; ABSTRACT_IMPORTS (what the import step refuses)
+Trade access + grain	yes	TRADE_DEPENDENCY_NEEDS: labels; ABSTRACT_IMPORTS (what the import step refuses)
+Trade access + harbour	yes	TRADE_DEPENDENCY_NEEDS: labels; ABSTRACT_IMPORTS (what the import step refuses)
+Trade access fees	yes	lines: outputs
+Trade goods	yes	lines: raw inputs
+Trade route access	NEW	ABSTRACT_IMPORTS (what the import step refuses)
+Trade traffic	yes	lines: raw inputs
+trade_access	yes	RESOURCE_DATA: commodities and trade goods
+Trained falcons	yes	lines: outputs
+Trained horses	yes	lines: intermediate goods
+Training services	yes	lines: outputs
+Transit fees	yes	lines: intermediate goods
+Transit trade	yes	lines: raw inputs; RESOURCE_DATA: commodities and trade goods
+Transit trade profit	yes	lines: outputs
+transport capacity	yes	RESOURCE_CHAINS: raw, intermediate, final
+Unfired pottery	yes	lines: intermediate goods
+Utility enchantments	yes	lines: outputs
+Vessel maintenance	yes	lines: outputs
+vinegar	yes	RESOURCE_CHAINS: raw, intermediate, final
+War captives	yes	lines: raw inputs
+Warehousing and logistics services	yes	UPSTREAM_IMPORT_LABELS (the step that buys in for a missing line)
+washed fleece	yes	RESOURCE_CHAINS: raw, intermediate, final
+water	yes	RESOURCE_DATA: commodities and trade goods; INDUSTRY_WATER_NEEDS (water)
+water from the hot springs	NEW	CHAIN_INPUTS: nouns
+Water power	yes	lines: raw inputs
+Water rights	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final
+water supply	yes	RESOURCE_CHAINS: raw, intermediate, final
+Water trade	yes	lines: outputs
+Waterborne freight services	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Waterborne freight services (cargo, pilotage)	NEW	INSTITUTIONAL_SERVICE_MAP: outputs and export labels
+Waterfowl	yes	lines: raw inputs; lines: outputs; RESOURCE_DATA: commodities and trade goods
+Way-bills	yes	lines: intermediate goods
+Weapon enchantment	yes	lines: outputs
+weapons	yes	RESOURCE_CHAINS: raw, intermediate, final
+Weapons and armour	yes	RESOURCE_DATA: commodities and trade goods; CHAIN_OUTPUT_INST_GATES: goods; RESOURCE_GOOD_INST_GATES: goods
+Weapons training	yes	lines: outputs
+Wild honey	yes	lines: raw inputs; lines: outputs; RESOURCE_DATA: commodities and trade goods
+Window glass	yes	lines: outputs; GOOD_WORKING_HOUSES: goods
+windows	yes	RESOURCE_CHAINS: raw, intermediate, final
+wine	yes	RESOURCE_CHAINS: raw, intermediate, final
+wire	yes	RESOURCE_CHAINS: raw, intermediate, final
+wool	yes	RESOURCE_DATA: commodities and trade goods; RESOURCE_CHAINS: raw, intermediate, final; COMMODITY_CATEGORY_MAP: keys; CHAIN_INPUTS: nouns
+Wool / flax	yes	TRADE_DEPENDENCY_NEEDS: labels
+Wool, dairy, and livestock (local alpine pasture depleted)	NEW	RESOURCE_SEMANTICS: shortage imports
+woolen cloth	yes	RESOURCE_CHAINS: raw, intermediate, final
+Working animals	yes	lines: raw inputs; lines: outputs
+Wort	yes	lines: intermediate goods
+Woven palm goods	yes	lines: intermediate goods
+Yew wood	yes	lines: raw inputs
