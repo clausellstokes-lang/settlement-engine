@@ -4528,3 +4528,23 @@ The pick-up file beside this one is kept current; this file is the record of rul
     its resume plan.
   - 5. THE CALIBRATION FOR EVERY LATER SEATING MESSAGE: seats' own estimates have run from under half to nine tenths
     of the harness's count; a start file's line is set as if the estimate were half.
+- **E-79 THE HELPER IS NAMED: TWO COMMITS, ONE PICK COMMAND (written 02:35 UTC on 2026-12-12).**
+  - 1. PUSH 77 LANDED: the record at 5619484fbb3c4a7165626839904a7f8b1a0a99fd, remote equal to head, 02:34 UTC.
+  - 2. THE HELPER'S AMENDMENT IS PUSHED, `dadbd8ebb2c77d8283e6cb03fcdb1a8b5a08d764` on the look's own lane (its STATE
+    at `6ddbf120f9e0aeb788036cc6403e19b1820a0455`), 02:34 UTC. THE CHAIR READ ITS DIFF, both files: it is E-76 point 2
+    (c) as ordered, and it touches the helper and its test alone. Four new arms, (14) to (17), each with a plant that
+    reds it (the seat's table, DATA); 17 of 17 at the tip; arm (12)'s last line now throws on an object. The helper
+    file's sha256 at the tip: 3e57601a534ba8ab4ad97acf314e36a190095ebd003794c6238aed2890375df7.
+  - 3. EVERY FAMILY PICKS THE HELPER SO, AND NO OTHER WAY: `git fetch origin lane/dossier-look-f2-2026-12-05`, then
+    `git cherry-pick d51b025bb56c683e0bfaf38990f25e2aeac25673 dadbd8ebb2c77d8283e6cb03fcdb1a8b5a08d764`, in that
+    order, never the first alone; then `tests/design/lookOrder.test.js` by name, 17 arms. No family edits either file;
+    a want of the helper is a STOP for the chair, who orders it of the look's own lane. Sent to LOOK HOUSES 7 by
+    message at 02:35 UTC; LOOK PEOPLE 1's seating message carries it.
+  - 4. LOOK LEDGER 5 HOLDS THE INTERRUPTING MESSAGE (its word at 02:34 UTC): the amendment first, done; O2's table as
+    E-76 point 3 rules it; its line at 250,000. O2 ON ECONOMICS STANDS BUILT IN ITS TREE, not yet committed: the guard
+    red at the base (15 of 20) and green at the cure (20 of 20, about seven minutes), eight plants each red. It takes
+    the state out of the custom chains' order and adds that plant, then commits; Resources follows, then the minting.
+    Its own estimate stands at 200,000.
+  - 5. FOR THE JOINER (the pick-up file's item 24): the helper arrives on the houses' branch and on the people's by
+    pick; at the look's join each pick meets its own original, and a pick whose change is already there is dropped by
+    git, not resolved by hand.
