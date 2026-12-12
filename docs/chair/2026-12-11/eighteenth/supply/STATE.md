@@ -1,3 +1,102 @@
+ee6694b4a00a9c28fa080a772063a07d6c297cda
+
+# SUPPLY 2: STATE (a builder of the eighteenth chair; the second sitting of the supply program; this section first)
+
+Seated on `lane/supply-chains-2026-12-12` at the sha above (the first line: `git rev-parse HEAD` at seating, equal to the
+expected tip). Start file `docs/chair/2026-12-11/eighteenth/prompts/START-SUPPLY-2.txt` on the chair's record (its first
+paragraph ends "written 06:15 UTC on 2026-12-12)"); the record stood at `fd543a206e20bd69dc147595cd6c95557183fe2b`.
+SUPPLY 1's sections follow below, whole, its seating sha `5a1b9f434f8f0f3d93b34d8cab681aa98048a5a3`.
+
+Written 06:36 UTC on 2026-12-12.
+
+## STEP 1: THE PROOFS AT SEATING
+
+| Proof | Result |
+|---|---|
+| The tip | fast-forwarded `0f8e88a05b` to `ee6694b4a0`, equal to the seating message's expected tip |
+| `npm ci` | exit 0 |
+| The two tests (`supplyGoods`, `supplyRecipes`, by name through `sh scripts/gate-tail.sh`) | exit 0, 321 of 321 |
+| The base's reds, by name (one run of the ten files) | `proseWiringCensus.walker` 9, `observedShapeReaders.walker` 4, `proseNumerics` 3, `voiceMechanics` 2, `espionageDormancyFence` 1, `guidanceRegistry.walker` 1, `playerFilesAtRest` 1, `styleShorthandLonghand.walker` 1, `sectionHelp` 1, `editCorpusRatchet` 3 (of 8): each equal to SUPPLY 1's count, 26 failures in all, nothing new |
+| The three push gates | read in the hook of this sitting's first push (below) |
+
+## G2b BATCH 1: THE PROPOSAL (PUSHED, AWAITING THE CHAIR'S RULING)
+
+THE FILE: `data/G2b-batch1.tsv`, written by `tools/g2b-batch1.mjs` from the rows held as data in
+`tools/g2b-batch1-rows.mjs` (the build reads the same rows once ruled); the batch's ids in `data/G2b-batch1-ids.txt`.
+The tool checks every key against the goods table, every id against the owed list, three needs at most with `wins`
+counted as one, no class named in a need, a make or a ground's gives, and a sentence wherever nothing is taken or made.
+
+THE BATCH, 89 HOUSES. THE LOOK CITY (`look-city`, born by `tools/g2b-lookcity.mjs` exactly as the measure's corpus
+births it): 73 houses on 73 catalogue ids, none twice (64 carry the id on the record, 9 carry none and resolve by name:
+River ferry, Fuller, Citadel, Enchanter's shop, Sage's quarter, Front businesses, Rookery, Bardic college, Multiple
+adventurers' guilds); its grounds grain fields, ancient grove, stone quarry, foraging areas, hunting grounds; route
+river, terrain forest; NO STONE QUARRY HOUSE AND NO WOODLAND GROUND. THE CASES add 5 (cobbler, tannery, tanners, mill,
+stone quarry). THE HOUSES OF TRADE add 11 (weekly, periodic, market square, district markets, annual fair, merchant
+guilds 3-8 and 50-100, merchant warehouses, caravanserai, caravaneer's post, international trade center). 76 recipes
+written, 13 ids sharing one by reference. ALL 33 GROUNDS are proposed with this batch, so that every pair of
+`standsInFor` is settled at once.
+
+THE COUNTS: 207 facts of the houses: READ 138, READ with a judged part (an order or a fault of the row) 21, JUDGED 45,
+LIKENESS judged 3; doubts 34 rows. The grounds: 82 goods given; of the 14 pairs that stand in, 10 share a good and 4 share
+none (coal deposits for iron deposits, date palms for grain fields, gemstone deposits for precious metal veins, stone
+quarry for iron deposits: each a line's substitute for the line, not for a good), listed and not removed.
+
+THE PROPOSALS OF POINTS 1, 3, 4 AND 5 (names of fields this seat's own until the chair sends the account's):
+1. `wins` on a recipe: a list of ground keys, any one serves; it counts as one of the three needs; the house makes the
+   ground's goods and, where its catalogue row says it works them, the worked good (the Stone quarry: stone and cut
+   stone). A GROUND'S `gives` ARE HAD IN THE TOWN BY THE GROUND ITSELF (its countryside's households: no farm, herd or
+   hunter is a house of a city's catalogue), so a house that wins a ground adds the worked good, and the stone of a
+   quarry ground reaches the walls with or without a quarry house. THE CHAIR RULES THIS READING (doubt 1 below).
+3. THE CLASS MARK, `class: true` on a good: 13 names (fuel, food, produce, raw materials, trade goods, building
+   materials, luxury goods, luxury materials, manufactured goods, foraged goods, provisions, rare materials, religious
+   supplies). Plain, though broad: metal goods, extraplanar goods, dairy (a ground or a later recipe yields each).
+4. THE HOUSE OF TRADE, `tradeHouse: true` on a recipe; it makes a service (commerce; transport for a warehouse;
+   hospitality beside commerce for a caravanserai) and carries no list of goods. TWO FORMS, the seat's betterment of the
+   leaning: a house of LONG-DISTANCE trade (merchant guilds, fairs, caravan exchange and post, caravanserai, warehouses,
+   international trade center) needs the condition `trade_access`, and finance where today's table says capital (the
+   caravan exchange) or its row says letters of credit (the major fairs); a LOCAL MARKET (daily, weekly, periodic,
+   market square, multiple squares, district markets, auction house) needs nothing, with its sentence: a town with no
+   road still has its market day.
+5. `overRoad: true` on a service: finance (ruling), justice, transport, information, healing, governance (READ: today's
+   import tables name "Legal services", "Advanced legal expertise", "Warehousing and logistics services", "Route maps
+   and intelligence", "Advanced medical care", "Political legitimacy"); the other twelve no (JUDGED).
+6. `SUPPLY_PLACE_GIVES` for the conditions this batch needs: fresh water (river, coast), access to trade (road, river,
+   port, crossroads), harbour (port), and WATER POWER FROM A RIVER (new, JUDGED: a river city has mill sites without the
+   ground). The five conditions with no reading are needed by no house of this batch: they come with batch 2.
+7. THE KIT PARTS judged: tar and oakum not brought back for the river boatyard (flat river craft); ink not brought back
+   for the scroll scribe (the scribe makes it). Neither the shipyard nor a scriptorium is in this batch.
+
+THE OWNER'S TWO, AS THE TABLES WOULD ANSWER: the Carpenters need sawn timber first, timber the stand-in; the Docks need
+timber first, then sawn timber, then ship timber; the city's Sawmill takes timber and makes sawn timber; the city has no
+woodland ground, so TIMBER IS BROUGHT IN, for the Sawmill, whose planks then serve both (home first). The city's quarry
+ground gives stone; the walls need cut stone first and stone the stand-in, so the ground's stone serves the walls and CUT
+STONE IS NOT BOUGHT; a Stone quarry house, where it stands, makes the cut stone too.
+
+THE THREE GRAVEST DOUBTS: (1) whether a ground gives its goods with no house that wins it (point 1 above; law 5's
+"said to lie unworked" may read otherwise); (2) the two forms of the house of trade (a local market with no need of a
+road); (3) the services over the road read from import tables that also hold healing and governance.
+
+## FIELDS THE ACCOUNT READS (this seat's names, until the chair settles the account seat's)
+
+`wins` (a recipe's grounds, any one serves); `class` (a good's mark, `true`); `overRoad` (a service's mark, `true`);
+`tradeHouse` (a recipe's mark, `true`). Built with batch 1's commit.
+
+## RESUME PLAN (SUPPLY 2; a successor starts here alone)
+
+1. Batch 1 PROPOSED at this push; on the ruling, ONE COMMIT red first as the start file words it (the rows ruled, the
+   owed list shorter by exactly those ids, the grounds' gives, the four fields, `SUPPLY_PLACE_GIVES`, the seven cases as
+   hand-built arms; a plant for each arm). The rows to build from: `tools/g2b-batch1-rows.mjs` with the ruling's changes.
+2. Batch 2, the rest (192 ids: the owed list less batch 1's 89), family by family, files of eighty rows at most:
+   `node tools/g2b-facts.mjs <ids> <out>` lists, for each id, its catalogue rows and every table row that names it,
+   exact or by likeness; copy the form of `g2b-batch1-rows.mjs` and `g2b-batch1.mjs`.
+3. OWED last, only if the line holds it: the pick of `2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a` and its arm (E-89
+   point 4).
+
+HELD AT "NO MORE" AT EACH PUSH: the three push gates (0 errors; type ceilings 167 and 1113); the ten base reds above.
+Nothing a town prints or stores moved: no file under `src`, `tests`, `supabase/` or any census is touched by this push.
+
+---
+
 5a1b9f434f8f0f3d93b34d8cab681aa98048a5a3
 
 # SUPPLY 1: STATE (a builder of the eighteenth chair; the first sitting of the supply program)
