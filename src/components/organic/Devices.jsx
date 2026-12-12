@@ -501,9 +501,8 @@ export function Fold({ summary, children, open = false }) {
  * A SECTION FOLD (F2, the proving Economics tab, 2026-12-05): a section whose head is its own control, kept where the live
  * page folds a section (its "▲/▼" header button). A <details> whose summary is the section head at the head size, the
  * "?" pill beside it when the live page prints one; `open` is the live section's first-paint state (the live
- * `defaultOpen`), open unless told otherwise. The marker is drawn by a sheet, never printed: by its first adopter's sheet
- * (src/styles/organicEconomicsLedger.css) until organicDevices.css is re-minted, since the look pages inline that sheet
- * whole and are held byte-identical.
+ * `defaultOpen`), open unless told otherwise. The marker is drawn by a sheet, never printed: by the kit's own sheet
+ * (src/styles/organicDevices.css) since unit K5, with the fold's rule, its room and its 44 px target.
  */
 export function SectionFold({ head, pill = null, open = true, id, headCase = DEVICE_CHOICES.headCase, children }) {
   return (

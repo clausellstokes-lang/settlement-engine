@@ -51,7 +51,7 @@ describe('(1) THE CLOSED LIST: a line that stores the state prints one of five w
       if (c.status !== 'vulnerable') continue;
       expect(WORDS.has(r.word)).toBe(true);
       expect(LINE_WORDS[r.key]).toBe(r.word);
-      expect(r.word).not.toMatch(/vulnerab/i);
+      expect(r.word).not.toMatch(/vulnerab/i); // anchored: the two lines above prove r.word is one of the five live words
     }
   });
   test('the five words, A to Z as printed where they stand together (E-87 point 8)', () => {
@@ -91,7 +91,8 @@ describe('(3) WHAT CANNOT BE CARRIED IS READ FROM THE ENGINE\'S OWN TABLE, NEVER
     expect(SOURCE).toMatch(/from '\.\.\/\.\.\/data\/supplyLineTables\.js'/);
     const code = SOURCE.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
     for (const label of [...NOT_CARRIED_NEEDS, 'Trade access + harbour', 'Iron ore', 'Cut stone and masonry']) expect(code.includes(`'${label}'`)).toBe(false);
-    expect(code).not.toMatch(/\.test\(|\.match\(|\.search\(|RegExp|\.startsWith\(|\.endsWith\(|\.indexOf\(/);
+    expect(code).toMatch(/export function supplyLineWord\(/);
+    expect(code).not.toMatch(/\.test\(|\.match\(|\.search\(|RegExp|\.startsWith\(|\.endsWith\(|\.indexOf\(/); // anchored: the line above proves code still holds the function's body
   });
 });
 

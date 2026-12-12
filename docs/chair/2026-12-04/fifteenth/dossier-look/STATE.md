@@ -1,3 +1,39 @@
+# LOOK LEDGER 8 (the eighteenth chair; `git rev-parse HEAD` at seating: f42c3cc7f5e12f12b264d83e82dd7e296a7b67b8; seated 2026-12-12, the first clock read 16:47 UTC; this section written from 17:02 UTC)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-8.txt` on the record (its first paragraph ends "written
+11:50 UTC on 2026-12-12)", checked; the record at fee4467e6e); COMMON-EIGHTEENTH read whole; LOOK LEDGER 7 below read whole; E-34
+whole, E-49 point 1 (c), E-80 point 8, E-101 point 10, E-105 point 6 (b) and (c), E-106 points 4 and 5, and the entries after
+the start file that name the look, the kit or this seat (E-107 point 6, E-113 point 6, E-115 point 8, E-116 point 4, E-117
+point 4, E-118 point 5, E-120 point 2). The seating message's three newer things held. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 16:47 to 16:58 UTC)
+The clone was shallow and stood on a4d91908b3: deepened, a strict ancestor of the tip with nothing ahead and a clean worktree;
+fetched by the explicit refspec, fast-forwarded --ff-only; HEAD equal to the expected tip letter for letter. `npm ci` exit 0;
+`supplyLineWordSurfaces`, `sectionFoldKit`, `verbHintPlace`, `ledgerLinkForm`, `organicSamples`, `lookOrder` 65 of 65;
+`economicsLedgerProves` and `resourcesLedgerProves` 32 of 32 (448 s); `signing-red-set.mjs` "RED 268 rows; LIST 268 rows."
+"EQUAL". THE REDS AT THE BASE, run by name: `negativeAssertionAnchor.walker` (1 test: the four files, nine sites, unit C below),
+`voiceMechanics` (2), `factLayers.walker` (1); named and not run here: LOOK LEDGER 7 STEP 1's second list and the golden master
+(the release line's own). No more reds than named. A CORRECTION: the first message to the chair gave the runs' end as 17:06 UTC,
+a time not read from the clock; they ended at 16:58 UTC.
+
+## UNIT C, THE CURE OF FOUR TEST FILES (E-101 point 10 (e); CONFIRMED, the commit is this section's own)
+The walker's rule (its head): a `not.toContain|not.toMatch|not.toHaveProperty` is anchored by the helper on its line or by
+`// anchored: <why>` on its own line or the one above, on one line. Each of the nine sites took the anchor it asks, in the form of
+W2's anchor (`e310e5833a`): a marker on the assertion's own line naming the positive it rests on. Where the test held no positive
+on the same subject (`lookOrder` (6) and (13), `supplyLineWord`'s source scan), one positive line was added above the site, the
+module's own export read from the same text (`compareNames`, `orderByGroup`, `supplyLineWord`). NO SITE SILENCED, STRUCK OR LISTED.
+| File | Sites | Anchor |
+|---|---|---|
+| `tests/design/lookOrder.test.js` | (6), (13) | a new positive: SOURCE holds `export function compareNames(` / `orderByGroup(`; the marker |
+| `tests/domain/supplyLineWord.test.js` | the closed list; the source scan | the two lines above (the word is one of the five); a new positive: `code` holds `export function supplyLineWord(` |
+| `tests/ui/organicInfoPill.test.jsx` | (9) twice; (11) | the pill's markup asserted above; the button's own rule asserted above |
+| `tests/ui/organicVerb.test.jsx` | the launch verb; the note | the whole launch verb asserted above; the note's own rule asserted above |
+RED AT THE BASE: the walker, its one test, on exactly these four files and nine sites. AT THE TIP: the walker and the four files
+63 of 63; eslint clean on the five files. PLANTS (each in the subject the anchored assertion reads; each taken out, the file's
+sha256 equal): C-P1 `lookOrder.js` asks `localeCompare` (`lookOrder` (6) red); C-P2 `supplyLineWord.js` calls `.indexOf(`
+(`supplyLineWord` (3) red); C-P3 `.lk-pill__press` takes a `min-height` (`organicInfoPill` (11) red); C-P4 `.lk-verb__note`
+takes a `border` (`organicVerb` (6) red). IN THE SAME COMMIT: `Devices.jsx :: SectionFold`'s comment now says the kit's sheet
+draws the marker (since K5), where it said the ledger's sheet did. A comment alone: no page moves.
+
 # LOOK LEDGER 7 (the eighteenth chair; `git rev-parse HEAD` at seating: 7feb45a223a4cdc954bd130f277aa16c5972f4fd; seated 06:36 UTC 2026-12-12; this section written from 07:55 UTC; CLOSED `LOOK LEDGER 7 BUILT 8487e71bf1`, see THE SECOND CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-7.txt` on the record (its first paragraph ends "written
 06:23 UTC on 2026-12-12)", checked; the record at 1aa08df550); COMMON-EIGHTEENTH read whole; E-83 whole, E-85 point 2, E-87

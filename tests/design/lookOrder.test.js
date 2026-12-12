@@ -77,7 +77,8 @@ describe('lookOrder: A to Z as E-71 point 2 (c) words it', () => {
   });
 
   it('(6) the same result on every device: the file asks no language of the device', () => {
-    expect(SOURCE).not.toMatch(/localeCompare|Intl\b|toLocale(Lower|Upper)Case|navigator|\blocale\b/);
+    expect(SOURCE).toMatch(/^export function compareNames\(/m);
+    expect(SOURCE).not.toMatch(/localeCompare|Intl\b|toLocale(Lower|Upper)Case|navigator|\blocale\b/); // anchored: the line above proves SOURCE is the module that compares the names
   });
 });
 
@@ -167,7 +168,8 @@ describe('lookOrder: a list by group (E-73 point 2 (a), (c), (f))', () => {
   });
 
   it('(13) it draws nothing and reads no town: the file imports nothing', () => {
-    expect(SOURCE).not.toMatch(/^\s*import\b|\brequire\(/m);
+    expect(SOURCE).toMatch(/^export function orderByGroup\(/m);
+    expect(SOURCE).not.toMatch(/^\s*import\b|\brequire\(/m); // anchored: the line above proves SOURCE is the module whose head is read
   });
 
   // THE AMENDMENT (the chair's ruling of 2026-12-12, E-76): a name and a group's label are read as the page prints them.
