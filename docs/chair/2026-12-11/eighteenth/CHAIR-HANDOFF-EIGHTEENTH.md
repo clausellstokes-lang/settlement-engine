@@ -9331,3 +9331,41 @@ The pick-up file beside this one is kept current; this file is the record of rul
     - E-127 POINT 5 (b) IS AMENDED BY E-128 POINT 5: the demand pass is not removed. Only its append retires at 3b.
       Its choice stays, written by the same pass into the field the account's lane adds, and `demandProfile.js` stays
       as it is.
+- **E-130 THE OWNER'S WORD: "IMPAIRED" GIVES WAY TO "SUPPLY DISRUPTED", RULED AND SENT TO THE LOOK'S BUILDER BEFORE
+  ITS ONE MINTING; THE OWNER TOLD OF E-128 AND E-129 (written 18:52 UTC on 2026-12-12).**
+  - 1. PUSH 126 LANDED at 18:42 UTC: the record's remote equal to its head at
+    `dbb22dc09bd3824c5493e44775d1e5d38b540eb7` (E-129). The hook exited 0. THE OWNER WAS TOLD in the chat at 18:42
+    UTC, with no question: the two walkers red by name and unit 2's four rows, both signed; the new stored field of
+    the townsfolk's wants, granted; the chair's exemption of "Via" corrected; CREATE SEARCH CHECK 2 seated; the
+    release's estimate unchanged.
+  - 2. HIS WORD, at 18:46 UTC: "change "impaired" to "supply lines disrupted" or a more appropriate term".
+  - 3. RULED at 18:51 UTC as unit W3. It was sent to LOOK LEDGER 9 by a message that interrupted it, so that one
+    minting covers the colon, "Via" and this word.
+    - (a) THE SUPPLY STATE prints "Supply disrupted" wherever "Impaired" names it as a state: a chain card's chip, a
+      service row's pill, a house's tag on Institutions, the supply chains panel, the look's ledgers and views, the
+      PDF (chains, institutions, services, the flow's legend), and the compendium's ladder and its generated blurb.
+      - WHY NOT HIS LONGER FORM: "lines" fits a cut road, but a spent ground or a failed feeder sets the same state.
+        The engine marks a chain so where its ground is spent or a good it needs cannot come in. And a chip and a
+        count want two words.
+    - (b) IN A COUNT, or where "supply" already stands in the sentence, the word is "disrupted": "3 active · 1
+      disrupted", "2 disrupted" on a tag.
+      - "Feeder impaired" becomes "Feeder disrupted".
+      - The upstream note reads "Upstream supply disrupted: A or B".
+      - The Outlook's siege list reads "The siege has disrupted supply to N institutions: ...".
+      - A verb in the supply sense ("would impair it") becomes "would disrupt its supply".
+    - (c) NOTHING STORED MOVES. The status token, every identifier and the record's own sentences stay. Where the
+      record holds a sentence with the old word, the display words the printed line. Births do not move.
+    - (d) NOT THE SUPPLY SENSE: the airships' run under a blockade, an event's mark on a house, the event composer's
+      warning. These take "hampered" by default. A shared word map that serves both senses is split by its callers'
+      sense; it never gives one word for both. A sentence none of this settles is a STOP for that sentence alone.
+    - (e) FIRST, one message: every printed site of the word family, by surface and by sense, counted. Then the seat
+      builds without waiting, unless a site's sense is unclear.
+    - (f) THE ARM: a walk over the minted pages and the tests' own DOM finds no printed form of the word on any
+      surface. It is red at the base, with plants. The pins and texts that move with the ruled change are named.
+    - (g) The players' face takes the same word, and nothing new is printed on it.
+    - (h) ORDER: "Via"; then W3 in commits of its own, red first; then ONE minting over all three, pushed alone; then
+      the pictures for the owner, old beside new. W3's commits are listed by sha in the look's STATE, for the houses'
+      and the people's lanes to pick as they pick the colon. The houses' Services bill prints the old word on that
+      lane's own branch and takes the new one at that lane's next seat.
+  - 4. THE COUNT is four: SUPPLY 6, SERVER-VEIL 20, LOOK LEDGER 9 and CREATE SEARCH CHECK 2. The queue stands as E-128
+    point 7 gives it.
