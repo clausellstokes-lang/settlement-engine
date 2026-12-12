@@ -5660,3 +5660,107 @@ The pick-up file beside this one is kept current; this file is the record of rul
     and of SUPPLY 1 are not yet seen. Owed as before: a security reader's brief (by message); the veil's reader; a
     start file for Create's successor; the question to LOOK HOUSES 8 on what makes a service on a house's line a link.
     THE COUNT IS FOUR; LOOK FRAME 7 and LOOK PEOPLE 2 wait briefed.
+
+- **E-90 THE OWNER'S WORD ON THE GAPS: FIXED BY CLASS, IN THE ENGINE; THE LAWS ARE TWELVE AND THE BAR IS ZERO; THE
+  GOODS LIST RULED ROW BY ROW (written 05:46 UTC on 2026-12-12).**
+  - 1. PUSH 87 LANDED: `2ca8decd98fbd0fe20db79be0dc8f8da23dfc045`, exit 0, remote equal to head, 05:35 UTC. The
+    chair's last message of that turn went to the owner at 05:36 UTC with the five words and their figures, the
+    corrected figure, the veil's ruling and the line of E-87 point 3 (c), word for word.
+  - 2. THE OWNER'S WORD, at 05:36 UTC on 2026-12-12, verbatim: "These show categorical things (examples and should not
+    be considered the sole limit of issues) that need to be fixed: Two gaps the record itself shows here, both on the
+    picture • Timber is asked for by the Carpenters and the Docks, and is not among the goods brought in. • The
+    quarry's stone has no end, while cut stone is bought." He quotes the chair's own caption of 03:35 UTC under the
+    composed Supply Chains page of the sample city.
+  - 3. THE CHAIR'S ANSWER, at 05:39 UTC, before anything else and with no question; each line is his to strike.
+    - (a) THE READING: fixed BY CLASS, IN THE ENGINE, so that no town is born with such a gap; cured in the record,
+      not merely shown honestly on the page.
+    - (b) HIS TWO, PLACED: timber for the Carpenters and the Docks is a need with no source; the quarry's stone is two
+      classes at once, an output with no end and buying what stands at home.
+    - (c) THE CLASSES, each with the measure's count over its 720 towns (the reader's figures of
+      `docs/chair/2026-12-11/eighteenth/flows-measure/REPORT.md`; the chair ran none again) and the rule that cures
+      it: ten, set out in point 4.
+    - (d) WHAT CHANGES ON HIS WORD: the bar is zero; what stays lawful is said as a state; his sample city is the
+      proof, every breach in it listed by name and class.
+    - (e) THE ORDER OF THE BUILD does not change: the goods, a recipe for each kind of house, then the engine (the
+      trade lists and each line's state from the one account), then the page. The engine step changes what every town
+      is born with; the chair signs each moved figure old beside new and shows him the sample city before and after.
+  - 4. THE LAWS ARE TWELVE. E-80 point 4 (f) gave six. E-83 point 6 (c) is amended: a count is no longer a ratchet
+    that may only fall.
+    - (a) THE SIX: 1, every need has a source (the measure: 367 house needs and 652 feeder goods neither made here nor
+      brought in, in 352 towns); 2, every output has an end (7,234 goods in 548 towns); 3, every import has a taker
+      (971 in 445 towns); 4, every export has a maker (63 in 60 towns); 5, every ground is worked, sold raw or said to
+      lie unworked (493 towns); 6, every house has something going in and something coming out, or says that its work
+      takes no supply (2,824 cards with nothing in, 122 with nothing out).
+    - (b) FOUR ON HIS WORD, for what the six do not catch: 7, HOME FIRST: nothing is bought that a sound source here
+      supplies (98 of 460 sentences of "no local source" are false beside the town's own ground); 8, A MISSING MIDDLE
+      STEP IS DONE ABROAD ON BOTH LISTS, the raw good out and the worked good in, wherever there is a road (so done in
+      5 of 71 such towns); 9, EVERY REASON IS TRUE AND EVERY CAUSE IS KEPT (153 of 179 sentences of an impaired feeder
+      are false; 612 lines hide a second cause behind a first); 10, THE RECORD'S LISTS ARE WHOLE AND A NEED OF TWO
+      GOODS IS TWO NEEDS (imports cut at ten, 261 lost; exports at twelve, 2,490 lost; a need written as two goods
+      brings in the first alone).
+    - (c) TWO FROM THE SUPPLY SEAT'S OWN FINDS OF THIS HOUR: 11, NOTHING STANDS ON A TRADE LIST THAT CANNOT BE CARRIED
+      (five shortage imports bring in a condition of the place: fresh water, a harbour, mill sites, access to trade, a
+      pass; one buy-in label imports a service of place); 12, NO FACT RESTS ON A LIKENESS OF NAMES (point 6 (a)).
+    - (d) THE BAR OF THE ENGINE STEP IS ZERO over the corpus, for each of the twelve. Each count at G3 is the baseline
+      of that cure. Beside each count stand THE LAWFUL STATES, closed classes each with its own count: a need that
+      cannot be met because the town has no road (the house is short, and says so); a ground that no house here can
+      work (said to lie unworked); a service, used where it is given; a condition, which nothing carries. A breach in
+      no lawful class is what the engine step cures. A class of breach that is none of the twelve is NAMED by the seat
+      that meets it: the owner said that his two are not the limit.
+    - (e) THE SAMPLE CITY, BY NAME: at G3, one table of every breach of every law in the look city's record, his two
+      among them. It is what he checks the cure against.
+  - 5. SUPPLY 1: G1 BUILT `acdb851b78` (its message queued 05:38 UTC); the branch `lane/supply-chains-2026-12-12` now
+    stands on the remote, at `c1b939f52791b3d00159f993c1a1b483096414a3` by name. By its report: 217 goods (raw 57,
+    worked 38, finished 86, service 18, condition 18); 631 names of 631 resolved; 57 compound names written out; red
+    at the base, green 301 of 301; 13 plants, each red on its arm. THE CHAIR READ ALL 217 ROWS of
+    `docs/chair/2026-12-11/eighteenth/supply/data/G1-goods.md` AND ACCEPTED THE LIST WITH SIX CHANGES, at 05:45 UTC.
+    - (a) "CAPITAL" IS FINANCE, NOT COIN: `src/data/tradeListDeclarations.js` already rules it money and no good
+      brought in; a caravan master's capital comes from a banker here or, through trade, from one abroad, never from a
+      mint.
+    - (b) "REPLACEMENT ARMS AND BASIC EQUIPMENT" ANSWERS TO ARMS, and the good that held it alone leaves the list: a
+      town that makes arms does not buy replacement arms.
+    - (c) THE KIT LABELS ARE COMPOUNDS: a demand label that enumerates several things is written out as the goods of
+      the list it names, so that a recipe drawn from it needs goods a maker at home can meet. The seat proposes each
+      label with its parts in one table; the chair rules the table before it is built.
+    - (d) "LEATHER GOODS" stays leather; the one table where it means finished goods is a fault owed to the engine
+      step, and the recipe of the house concerned writes what it truly makes.
+    - (e) A GOOD THAT NAMES A CLASS (food, fuel, raw materials and the like): a need of one must be able to find a
+      source; the seat proposes one way, with the count of needs it touches.
+    - (f) The eleventh law, counted at G3; fresh water stays a condition.
+    - (g) ACCEPTED AS BUILT, among the rows the seat was least sure of: an income resolves to the service it is paid
+      for; enslaved people as finished (a kind says how a thing moves through supply, not what it is); strategic
+      position, diplomatic access, the energies, divine favour, pasture and farmland as conditions; "Raw hides and
+      animal products" as hides and meat. Its proposal of a condition's sources is accepted in form.
+  - 6. SUPPLY 1's FIND AT G2a, AND ITS PLAN RULED, in the same message.
+    - (a) THE FIND: held to exact rows (a house named exactly or by id), the measure's 66 recipes whole from the
+      tables shrink to 4, and three of the four are circular (a house that takes a ground's good and makes the same
+      good). WHAT A HOUSE MAKES COMES, IN 62 OF THE 66, ONLY FROM A LIKENESS: the engine's gates give a house its
+      goods by a keyword inside its name, so the sawmill is given flour and both tanners camel leather. It is the
+      twelfth law's class, and it goes to the owner as one.
+    - (b) THE PLAN, as the seat proposed it: G2a is the module and its test with the arms of shape, the grounds from
+      the exact keys, the one true recipe of the tables, and 281 on the owed list. G2b is ONE proposed table of 281
+      rows, each fact marked READ (with the row it rests on, exact or pattern) or JUDGED, ruled by the chair before it
+      is built; the owner's cases are arms in G2b's commit, and they are SEVEN now: his two of this hour join the
+      five.
+    - (c) THE SHAPE OF A HOUSE THAT WINS A GROUND'S GOOD: ITS NEED IS THE GROUND, NEVER THE GROUND'S GOOD. A quarry
+      needs the outcrop and makes stone; nothing is circular; the ground is a fact of the place and nothing carries
+      it. The seat proposes the one closed field for it with G2b's table. And where the house's own description says
+      that it works what it wins, it makes the worked good too: the catalogue says of the Stone quarry "a stone quarry
+      and its dressing yards", so THE QUARRY MAKES CUT STONE, and a town with a quarry does not buy cut stone for its
+      walls.
+  - 7. MESSAGES. (a) The chair's note of 05:30 UTC to SUPPLY 1, sent at the priority that joins a running turn, had
+    not reached the seat by its messages of 05:38 and 05:39; its substance went again inside the ruling of 05:45, at
+    the default priority. LESSON: a ruling goes at the default priority or at the one that interrupts; the middle one
+    is not relied on. (b) The owner's word went to the seat at 05:40 UTC; the chair's ruling message named that
+    message as of 05:39, from memory, and corrected it to the seat in a line at once. (c) The seat headed a message
+    05:47 UTC that the server queued at 05:39; told.
+  - 8. ALSO THIS HOUR. (a) `prompts/START-SITE-PAGE-CREATE-T.txt` is written and pushed with this entry: Create's
+    successor takes the search's two cures left, (e) and (h), and measures the echo again; the panels' insides stay
+    for the seat after it. It waits in the queue after LOOK FRAME 7 and LOOK PEOPLE 2. (b) LOOK HOUSES 8 was asked at
+    05:33 UTC what decides whether a service on a house's line is a link; by its own log (DATA) it has the answer and
+    sends it with H2's sha: a service that is a stored row of the page's own record is a link, and one that the town's
+    offers derive prints as plain words, on Services too. (c) A check of the chair's own is set for 06:40 UTC, when
+    the veil's hash run is due.
+  - 9. NOT DONE. The receipts of LOOK LEDGER 6 and SERVER-VEIL 18 for the messages of 05:29, and of SUPPLY 1 for 05:40
+    and 05:45. Owed as before: a security reader's brief (by message); the veil's reader, when SERVER-VEIL 18 closes.
+    THE COUNT IS FOUR.
