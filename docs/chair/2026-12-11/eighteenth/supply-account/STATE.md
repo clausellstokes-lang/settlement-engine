@@ -1,0 +1,212 @@
+0f8e88a05b8c7f658bce4fe9ffcee38b679ebecd
+
+# SUPPLY ACCOUNT 1: STATE (a builder of the eighteenth chair; the one account of supply and the twelve laws)
+
+Branch `lane/supply-account-2026-12-12`, cut at the commit above (G2a on the supply branch, the chair's sha), its one
+writer this seat. Start file `docs/chair/2026-12-11/eighteenth/prompts/START-SUPPLY-ACCOUNT-1.txt` on the chair's record
+(its first paragraph ends "written 05:51 UTC on 2026-12-12)"); the record stood at
+`e0aa432d2a0d3521699dd919f69da32af436fb45` at seating. The seating message added eight points (SUPPLY 2 succeeds SUPPLY 1;
+a need of alternatives; a class refused; a service over the road as a field of the goods; a house whose work is trade; the
+look's state-word function; an early proof on the sample city; a house with no recipe counted apart).
+Every row carries a mark: READ (in the code, file and function named), MEASURED (by `tools/a0-inputs.mjs` on the corpus
+named), JUDGED (this seat's judgement, with a phrase of reason).
+
+Written 06:31 UTC on 2026-12-12.
+
+## THE BASE (first message, sent 06:26 UTC)
+
+The remote held no branch of this name; `origin/lane/supply-chains-2026-12-12` read `0f8e88a05b` (the cut sha itself).
+`npm ci` exit 0. Each through `sh scripts/gate-tail.sh`: `typecheck:ratchet` 0 (167 of 167), `typecheck:domain:strict` 0
+(1113 of 1113), `lint` 0 errors, 40 warnings. The ten base reds by name, run together with the two supply tests: 12 files,
+26 of 579 failing, EQUAL to the supply branch's STATE (`proseWiringCensus.walker` 9, `observedShapeReaders.walker` 4,
+`proseNumerics` 3, `editCorpusRatchet` 3, `voiceMechanics` 2, `espionageDormancyFence` 1, `guidanceRegistry.walker` 1,
+`playerFilesAtRest` 1, `styleShorthandLonghand.walker` 1, `sectionHelp` 1); `supplyGoods` and `supplyRecipes` green, 313
+of 313. NO NEW RED.
+
+## A0: MEASURE AND PROPOSE (nothing built but this file and its tool)
+
+THE CORPUS: the flows measure's own (`flows-measure/tools/birth-corpus.mjs`), 722 towns (the census's 720 and the look's
+two) in 125 s, kept in scratch. The tool: `tools/a0-inputs.mjs <corpus.json>`.
+
+### A0 (1): WHAT A STORED TOWN HOLDS FOR EACH INPUT
+
+| Input | What the stored town holds | Mark |
+|---|---|---|
+| The houses that stand | `institutions[]`, 26,471 rows over 722 towns. 24,833 carry `catalogId` (the exact name agrees in every one); 1,638 carry none and resolve by EXACT NAME through `institutionalCatalog.js :: catalogIdForName` (in the sample city 9 of 73: River ferry, Fuller, Citadel, Enchanter's shop, Sage's quarter, Front businesses, Rookery, Bardic college, Multiple adventurers' guilds). NONE resolves to neither; none is outside the 282; no id stands twice in one town. So the adapter reads `catalogId`, else the exact name: no likeness. | MEASURED |
+| A house's own state | `status` and `condition` are absent on all 26,471 rows at birth: a house's state comes from events in the world's later turns (`entities/status.js`: active, impaired, removed, destroyed, vacant) and from a siege (`facts/tradeAtWork.js :: houseStoppedBySiege`, computed at read, not stored). The adapter gives `at: 'stopped'` to a house whose effective status is not active, or that a siege stops; else `work`. | MEASURED, READ |
+| The grounds | `config.nearbyResourcesNative` (equal to `nearbyResources` in all 722) and `config.nearbyResourcesNativeDepleted` (`resourceSemantics.js :: availableNativeResourceKeys`, the depletion sidecar authoritative). 3,512 grounds: 2,526 sound, 986 spent. | MEASURED, READ |
+| A ground held up by magic | NOT A FACT OF THE GROUND: magic is applied per LINE (`chainMagicSubstitution.js :: applyMagicSubstitution`, by line id, with a recovery share) and kept on the line (`magicNote`, `magicRecovery`). 484 lines: 124 "magically sustained" (in full), 360 vulnerable (in part, the word "Strained"). The adapter reads a spent ground as `lifted` where a line on that ground (`resourceKey`) holds a magic note: `lifted` where that line is magically sustained, `liftedInPart` otherwise. A ground two lines read with different magic is counted at A3 (not yet measured). | MEASURED, READ |
+| A ground standing in for another | Kept on the line (`substituteActive`, `resourceInputKey`; 535 lines). NOT AN INPUT of the account: it is derived from `SUPPLY_GROUNDS[*].standsInFor` (a ground that stands in for a ground that is not sound here, for a good both give). | MEASURED, JUDGED (derived beats copied) |
+| The facts of the place | `facts/water.js :: waterOf` (river, maritime, none), `facts/terrain.js :: tradeRouteOf`, `terrainClassOf`: the keys of SUPPLY 1's `SUPPLY_PLACE_GIVES` proposal (`water:river`, `water:coast`, `route:<...>`, `terrain:<class>`). | READ |
+| THE ROAD | `config.tradeRouteAccess`: road 303, river 150, crossroads 115, port 93, isolated 61 (no town holds `none`). A siege: `config.stressTypes` or `intendedStressTypes` holds `under_siege` (31 towns; none by the intended list alone). Magical trade: `priorityHelpers.js :: hasTeleportationInfra` (63 towns; it matches name fragments, "teleportation", "planar", "extradimensional", "airship": a LIKENESS, law 12's class; by the four exact ids `teleportation_circle`, `airship_docking_high_magic`, `planar_embassy`, `planar_traders` with magic on, the same 63). The poor road: `facts/tradeReach.js :: minorRoutesReach` (isolated, no siege, village or larger), the one reader the economy ruled. | MEASURED, READ |
+| The road, as the adapter would read it | OPEN 656: an ordinary route 586; magical trade 63 (metropolis 29, city 18, town 16); a poor road 17 (isolated village 15, town 2). CLOSED 64: isolated thorp or hamlet 28; a siege 26. BY SEA ONLY 2: a siege at a port (today's exports "naval route only"). THE START FILE'S ONE FACT IS A YES OR NO; the two by sea are named for the chair (proposed: open, since goods are carried). | MEASURED, JUDGED |
+| Today's engine reads the road three ways | `deriveImportsFromChains` brings nothing in only for an isolated thorp, hamlet or village; `deriveNecessityImports` brings in nothing for ANY isolated town; the trade needs call an isolated village or larger a poor road. The account takes the one reader (`minorRoutesReach`) and the engine step inherits it. NAMED: a fault of today's engine, a class of law 9 (a reason untrue by the record's own facts), not cured here. | READ |
+
+### A0 (2): THE ACCOUNT'S SHAPES (proposed)
+
+WHERE: `src/domain/supply/supplyAccount.js` (imports `src/data/supplyGoods.js` and `src/data/supplyRecipes.js`, nothing
+else), the adapter `src/domain/supply/supplyTownInputs.js` (reads a stored town; imports the catalogue's
+`catalogIdForName`, `resourceSemantics`, `tradeReach`, `terrain`, `water`; nothing under `src` imports either in this
+sitting), tests `tests/domain/supply/supplyAccount.test.js` and, at A2, `supplyLaws.js` with its test.
+
+THE INPUT, plain values, frozen by the caller or not, never changed:
+
+```
+SupplyTownInput = {
+  tier: 'thorp' | 'hamlet' | 'village' | 'town' | 'city' | 'metropolis',   // the households' needs
+  houses: readonly { id: string, at: 'work' | 'stopped' }[],            // catalogue ids
+  grounds: readonly { key: string, state: 'sound' | 'spent' | 'lifted' | 'liftedInPart' }[],
+  place: readonly string[],                                               // PlaceFact keys
+  road: 'open' | 'closed',
+}
+```
+
+THE OUTPUT (keys and closed states; no sentence; every list sorted by key, so the bytes are fixed):
+
+```
+SupplyAccount = {
+  houses:  { [id | 'households']: {
+             state: 'sound' | 'short' | 'stopped' | 'noRecipe',
+             marks: readonly ('broughtIn' | 'overRoad' | 'groundStandIn' | 'houseStandIn' | 'lifted' | 'liftedInPart')[],
+             cause: 'own' | 'inherited' | 'both' | null,             // for 'short'
+             needs: readonly { goods, met: 'home' | 'broughtIn' | 'overRoad' | 'unmet',
+                               taken: readonly { good, from: { kind: 'ground' | 'house' | 'place' | 'road', key } }[],
+                               causes: readonly number[] }[],      // indexes into causes
+             makes: readonly string[] } },                         // empty when short, stopped or noRecipe
+  goods:   { [key]: { kind, makers: readonly { kind: 'ground' | 'house' | 'place', key }[], takers: readonly string[],
+             state: 'used' | 'sold' | 'kept' | 'broughtIn' | 'unmet' | 'given' | 'overRoad' | 'had' | 'notHad' } },
+  imports: readonly { good, takers }[],      exports: readonly { good, makers }[],
+  grounds: { [key]: { state, use: 'worked' | 'soldRaw' | 'unworked' | 'spent' } },
+  causes:  readonly { house, need, kind: 'noRoad' | 'notCarried' | 'groundSpent' | 'stopped' | 'noMaker', good,
+                      chain: readonly string[] }[],                // the chain: from the house back to its first cause
+  tradeThrough: readonly string[],          // the houses of trade itself, where the road is open
+  noRecipe: readonly string[],              refused: readonly { house, field, good }[],   // a class named
+}
+```
+
+A NEED FINDS ITS SOURCE (start file point 3, seating point 3): for a need `[g1 ... gn]`, (i) AT HOME: a sound or lifted
+ground that gives a member; a house here at work and not short that makes it (never the house itself); a house here that
+`doesWorkOf` a maker of it (mark `houseStandIn`); a fact of the place, for a condition; a ground that gives it and stands
+in for a ground that gives it and is not sound here is marked `groundStandIn`. EVERY MEMBER MADE AT HOME IS TAKEN (A0
+(4)); (ii) where none is made at home: THE ROAD, if open, for the FIRST member of the list whose kind can be carried
+(`broughtIn`), or the first service whose field says it reaches over the road (`overRoad`); a condition never; (iii)
+else UNMET and the house is SHORT, every cause kept: `noRoad` (a carried member, the road closed), `notCarried` (only
+services had where given, or conditions, and none here), `groundSpent` (a ground here would give it but is spent),
+`noMaker` (nothing here could make it), and for each house here that could make a member but is short or stopped, its
+cause inherited with the chain. A house that wins a ground needs the ground (SUPPLY 2's field): sources the grounds of
+that list here, sound or lifted; never the road.
+
+THE FIXED POINT: from "every house with a recipe is at work and sound", repeat over the houses in id order: a house any
+of whose needs is unmet is short; a house short, stopped or with no recipe is no source. The set of sound houses only
+shrinks, so it ends (at most one pass per house); it is the greatest fixed point, so two houses that feed each other and
+lack nothing else stay sound.
+
+A GOOD'S STATE (no quantities, start file point 7: exactly one state, each with its reason): made by a source here and
+taken here: `used`; made, not taken, carried kind, road open: `sold`; road closed: `kept`; taken, made by no source
+here, brought in: `broughtIn`; taken and not met: `unmet`; a service made here: `given` (taken or not: the lawful class
+"a service, used where it is given"); a service had over the road: `overRoad`; a condition: `had` or `notHad`. A good
+both used here and sold, or both brought in and made here, cannot arise: the account can say no reason for it.
+A CLASS (seating point 4): a good under SUPPLY 2's closed mark is refused wherever a recipe or a ground names it: the
+need or output is dropped and listed in `refused`, never imported, exported, taken or made. A house of the town with no
+recipe yet (seating point 8) is `noRecipe`: no source, no taker, counted apart, never a breach and never skipped.
+
+A GROUND'S USE (law 5): `worked` where a house here wins it or any good it gives is taken here; else `soldRaw` where a
+good it gives is sold; else `unworked` (road closed and no taker: the lawful class "a ground no house here can work");
+`spent` where spent and not lifted.
+
+### A0 (3): THE HOUSEHOLDS' NEEDS BY TIER (a taker named `households`)
+
+| Need (members in order) | Tiers | Mark |
+|---|---|---|
+| EAT: bread, flour, grain, fish, meat, game_meat | all | READ: the food record's five sources (`economy/foodBalance.js`, `foodSources`: grain, mill, livestock, fish, game) and today's necessity "Grain" (`tradeGoods.js :: deriveNecessityImports`, a port, a city, a metropolis); the order JUDGED (the baked loaf first) |
+| SALT: salt | all | READ: `deriveNecessityImports` "Salt", every tier (where no salt is made here and the town is not a port or on a river: the account says the same by home first) |
+| IRON GOODS: metal_goods, tools, bar_iron | city, metropolis | READ: "Iron" for a city or metropolis with no smith (`deriveNecessityImports`); the worked members JUDGED (a smith here meets it) |
+| BUILDING WOOD: sawn_timber, timber | city, metropolis | READ: "Timber" for a city or metropolis with no carpenter or sawmill |
+| WEAR: clothing, cloth | all | JUDGED: no rule of today's names it; for the chair to keep or strike |
+| BURN: firewood, peat, charcoal, coal | all | JUDGED: no rule of today's names it; for the chair to keep or strike |
+
+The stress rows of `primaryTradeLists.js :: buildPrimaryTradeLists` (a siege or famine adds grain and salt; a siege iron
+for weapons; a plague herbs) are rules of what a cut road buys, not needs: they are not households' needs (JUDGED); the
+garrison's arms and the healers' herbs are their recipes'.
+
+### A0 (4): A NEED OF ALTERNATIVES: THE TAKER OF EVERY MEMBER MADE AT HOME, OR OF THE FIRST ONLY
+
+| | Every member made at home (the chair's leaning; PROPOSED) | The first only |
+|---|---|---|
+| Law 2 (every output has an end) | Each member made here has a taker beside any house that could use it: fewer goods sold, none kept beside a taker | A second member made here is sold (road) or KEPT (no road) beside a house that lists it: lawful by the letter, wrong to read |
+| Law 8 (a missing middle step done abroad) | Holds ONLY where a need never lists a raw good as a stand-in for its own worked good: households wearing [clothing, cloth, wool] would take the shepherd's wool, and the owner's case 5 (wool sold, cloth bought) would vanish | Holds |
+| Rule it asks of SUPPLY 2's rows | A need lists goods of ONE STEP (stand-ins of like kind); a raw good beside its own worked good only where the house truly works either (the Carpenters' sawn timber or timber) | None |
+
+THE SEAT PROPOSES the chair's leaning WITH that rule on the rows, an arm at A1 (a planted need of two steps changes case 5).
+
+### A0 (5): A SERVICE OVER THE ROAD, A CLASS, A HOUSE OF TRADE
+
+- THE FIELD THE ACCOUNT READS (seating point 5): on a service's row of `SUPPLY_GOODS`, `reach: 'here' | 'road'`
+  (`here`: had only where it is given; `road`: also over an open road). Absent on every other kind. Finance `road`, by
+  ruling.
+- THE CLASS MARK (seating point 4): the account reads one closed boolean field on the good's row, `class: true`; the
+  name is SUPPLY 2's.
+- A HOUSE OF TRADE (seating point 6): THE SEAT PROPOSES that the condition `trade_access` is had EXACTLY where the road is
+  open (the road fact its one source), so the account and the road can never disagree; a house of trade is known by its
+  recipe, never its name: it needs `trade_access` and makes `commerce` (or `transport` for a warehouse or caravanserai);
+  `tradeThrough` lists such houses, at work and sound. The places SUPPLY 1 proposed as sources of `trade_access`
+  (crossroads ground; `route:*`) then say only why the road is open.
+
+### A0 (6): HOW THE ACCOUNT'S STATES MEET THE FIVE WORDS (the look's `supplyLineWord.js`, `2ae3ae61a2` on `2f7b931fa4`; read, not picked)
+
+| The account says of a house | The function's class today | New? |
+|---|---|---|
+| sound, every need at home | not `vulnerable`: the surface's own word (running, operational) | no |
+| sound, a need `broughtIn` | `trade` ("Trade dependent") | no |
+| sound, a need met by a `groundStandIn` | `substitute` ("On a substitute") | no |
+| sound, a need met by a `houseStandIn` | none: a sound source at home | no (no word) |
+| sound, a need met by a ground `liftedInPart` | `strained` ("Strained") | no |
+| sound, a ground `lifted` in full | "magically sustained" (the surface's word) | no |
+| sound, a service `overRoad` | none of the five: a state of its own (seating point 5) | NEW STATE, its word the chair's |
+| short, cause inherited (a source house is short or stopped) | `feederImpaired` ("Feeder impaired") | no |
+| short, own cause, a maker missing and no road | `feederMissing` ("Feeder missing") nearest; today the line runs | SHORT IS NEW |
+| short, own cause, the road closed for a carried good | today "Trade dependent" with severity critical, or impaired | SHORT IS NEW |
+| short, a condition not had (a ley line) | `strained` today | SHORT IS NEW (today's "Strained" for a ley line is the 265 named in E-87 (i)) |
+| stopped (an event, a siege) | impaired (the surface's word) | no |
+| noRecipe | none: counted apart | NEW, CLOSED, temporary |
+
+THE SIXTH STATE, SHORT: a house with a need unmet; it hands nothing on. Precedence where several marks stand, as the
+function's: trade, substitute, the feeder words, strained.
+
+### A0 (7): THE SEVEN CASES AND THE CHAIR'S TWO, WORKED BY HAND
+
+Recipes are written in the test in the ruled shape, keys of `supplyGoods.js`, ids of the catalogue; they stand for
+SUPPLY 2's rows and decide none of them. `[a, b]` is one need of alternatives; `wins` is SUPPLY 2's field. Every town:
+road open unless said.
+
+| Case | The small town | What the account must return |
+|---|---|---|
+| 1 HIDES, NO TANNERY (E-80 (d)) | ground hunting_grounds (gives raw_hides, game_meat, furs); cobbler needs [leather], makes boots | raw_hides SOLD (maker hunting_grounds), leather BROUGHT IN (taker cobbler), boots SOLD (maker cobbler); cobbler sound, mark broughtIn; ground soldRaw. ROAD CLOSED: raw_hides KEPT, cobbler SHORT (own, noRoad, leather), nothing sold, ground unworked |
+| 2 SEVERAL NEEDS (E-80 (c)) | grain_fields; mill [grain] makes flour; bakers [flour] makes bread; garrison [bread, provisions, grain], [bar_iron], [charcoal, coal], makes defence | garrison takes bread AND grain (both made here); bar_iron and charcoal BROUGHT IN (taker garrison: charcoal first of the list that can be carried); defence GIVEN. ROAD CLOSED: garrison SHORT, own, TWO causes kept (noRoad bar_iron; noRoad charcoal) |
+| 3 A HOUSE STANDS IN (E-80 (b)) | (a) resident_smith_part_time [bar_iron], makes nothing, doesWorkOf blacksmith (blacksmith absent; its recipe makes tools); subsistence_farming wins grain_fields, needs [tools], makes grain. (b) the sample city's own: hunting_grounds standsInFor grazing_land; tanner [raw_hides] makes leather; no grazing_land | (a) tools from the resident smith, mark houseStandIn; bar_iron BROUGHT IN for it; nothing else bought. (b) tanner sound, mark groundStandIn ("On a substitute"); raw_hides used |
+| 4 ONE SOURCE FEEDS SEVERAL (E-80 (b)) | grain_fields; mill [grain] flour; maltster [grain] malt; bakers [flour] bread; households | grain USED (takers households, maltster, mill). GROUND SPENT, road open: grain BROUGHT IN, takers maltster and mill (households take bread and flour, made here). SPENT AND ROAD CLOSED: mill and maltster SHORT (own: noRoad, groundSpent); bakers SHORT (inherited, chain bakers, mill); households SHORT (both: noRoad on grain; inherited from bakers and mill) |
+| 5 AN INDUSTRY LEFT INCOMPLETE (E-80 (d)) | shepherd wins grazing_land, makes wool; tailor [cloth] makes clothing; no weavers; households | wool SOLD, cloth BROUGHT IN (taker tailor), clothing USED (households); the middle step done abroad on both lists. ROAD CLOSED: wool KEPT, tailor SHORT (noRoad), households SHORT of wear (inherited from tailor; noRoad on cloth) |
+| 6 THE QUARRY (05:36 UTC) | the sample city: ground stone_quarry (gives stone), no quarry house; city_walls_and_gates and citadel [cut_stone, stone] | stone USED (takers citadel, city_walls_and_gates); cut stone NOT bought (a member made at home is taken first); old list "Cut stone and masonry" goes. WITH THE QUARRY HOUSE (wins stone_quarry, makes stone and cut_stone): walls take both, nothing bought, nothing sold |
+| 7 TIMBER (05:36 UTC) | the sample city: no forest ground; sawmill_commercial [timber] makes sawn_timber; carpenters_5_15 [sawn_timber, timber]; docks_port_facilities [ship_timber, sawn_timber, timber]; charcoal_burner [timber, firewood]; road open (river) | timber BROUGHT IN, takers charcoal_burner and sawmill_commercial; carpenters and docks take sawn_timber from the sawmill (home first: nothing bought for them); old list lacks timber, new holds it with its takers |
+| THE CHAIR'S: A MARKET TOWN WITH A ROAD | hamlet, grain_fields; weekly_market [trade_access], [grain, produce], makes commerce; households | market sound; grain USED (households, market); commerce GIVEN; tradeThrough [weekly_market]; salt BROUGHT IN for households |
+| AND WITH NONE (an isolated hamlet) | the same, road closed | trade_access not had: market SHORT (own: noRoad); commerce not given; tradeThrough empty; households SHORT of salt (noRoad); no import, no export; the lawful class "no road" |
+
+A STOP? None: each case returns rightly in the shape above. Two things the account needs that the town holds only by a
+line, named: a ground held up by magic, and a siege's stop of a house (read at print); both have readers today.
+
+### FOR THE CHAIR'S RULING AT A0
+
+(a) every member made at home, with the one-step rule on the rows; (b) the field names `reach: 'here' | 'road'` and
+`class: true`; (c) `trade_access` had exactly where the road is open; (d) the road by sea under a siege counted open;
+(e) the households' two JUDGED rows (wear, burn); (f) the sixth state SHORT and the state of a service over the road.
+
+## RESUME PLAN (a successor starts here alone)
+
+READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), the record's
+E-90, E-91 and every later entry that names supply, the account, the laws or this seat. Set up with `npm ci`. The corpus:
+`node docs/chair/2026-12-11/eighteenth/flows-measure/tools/birth-corpus.mjs <scratch>/corpus.json` (about 2 minutes),
+then `node docs/chair/2026-12-11/eighteenth/supply-account/tools/a0-inputs.mjs <scratch>/corpus.json`.
+OPEN: A0's ruling (sent at 06:33 UTC); then A1 (the account, red first, the seven cases and the chair's two as arms),
+A2 (the twelve laws), A3 (on SUPPLY 2's ruled recipes, first batch: the sample city's table at once).
+
+HELD AT "NO MORE" AT EACH PUSH: the three push gates (0 errors; ceilings 167 and 1113); the ten base reds by name.
