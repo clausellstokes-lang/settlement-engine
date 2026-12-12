@@ -161,17 +161,17 @@ RESUME PLAN (a successor starts here alone):
    `signing-red-set.mjs` (EQUAL, 202 / 202). Red at the base and not this lane's: `factLayers.walker` (a row of
    `ConfigurationPanel.jsx`), `proseNumerics` (3).
 2. Fetch the record; rulings newer than E-81 that name the look's lane bind first.
-3. "ALSO EARNED" (E-80 point 8): Economics' closing line of the income account, A to Z, with the presumed-things register's
-   strip row (`EconomicsLedger.jsx :: revenuesOffTheLists(s)`) old beside new for the chair's signing; keep the receiver's
-   shape the live tab's mirror needs, or name the row's new key.
-4. K5 (the section fold's form to the kit), K6 (a hint's panel inside the window), unit L (a link's form on the twins), then
+3. K5 (the section fold's form to the kit), K6 (a hint's panel inside the window), unit L (a link's form on the twins), then
    one minting for the three, each as `prompts/START-LOOK-LEDGER-5.txt` on the record orders it, measure first. K5's
    measure (4) reads the houses' branch by name at the tip found.
-5. A KIT OR TWIN CHANGE MOVES PAGES: mint in the commit after, and prove it as THE MINTING above (the part-by-part markup,
+4. A KIT OR TWIN CHANGE MOVES PAGES: mint in the commit after, and prove it as THE MINTING above (the part-by-part markup,
    and the pixels with the moved sections set aside; a section's id stands on its heading, so set aside
    `details:has(#id)`). The scratch tools (not on the lane): a static server over the samples and `public/fonts`,
    Playwright on the container's Chromium.
-6. LOOK LEDGER 3's three units (the stale sample towns, the failed card's colour, Resources' four sample pages) stand.
+5. LOOK LEDGER 3's three units (the stale sample towns, the failed card's colour, Resources' four sample pages) stand.
+6. LAST (E-80 point 8, the chair's message of 02:59 UTC): "ALSO EARNED", Economics' closing line of the income account, A
+   to Z, with the presumed-things register's strip row (`EconomicsLedger.jsx :: revenuesOffTheLists(s)`) old beside new for
+   the chair's signing. Not built in this sitting.
 
 ## FOR THE FAMILIES
 THE HELPER IS TWO COMMITS, picked together, in order:
