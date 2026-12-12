@@ -8,7 +8,7 @@ Start file `docs/chair/2026-12-11/eighteenth/prompts/START-SUPPLY-1.txt` on the 
 Every row carries a mark: READ (in the code, file and function named), MEASURED (by a tool under `supply/tools/` or the
 measure's, on the corpus named), JUDGED (this seat's judgement, with a phrase of reason).
 
-Written 06:02 UTC on 2026-12-12.
+Written 06:06 UTC on 2026-12-12.
 
 ## G0: MEASURE AND PROPOSE (nothing built)
 
@@ -338,9 +338,47 @@ nothing made with no ruling; a house neither entered nor owed; a house both ente
 list; two equal recipes of one family written twice (tannery, tanners); R5 a stand-in no line names; `givesOf` reading
 no kind; a second import; a file under `src` importing the recipes.
 
+## THE CHAIR'S RULING OF 06:02 UTC ON 2026-12-12, HELD
+
+G1's small commit accepted (subject to the chair's reading of its diff, now on the branch). THE KIT LABELS accepted, all
+ten rows as proposed. A GOOD THAT NAMES A CLASS: accepted in form, the ordered list written in the recipe, with four
+points: (a) every member an exact good; home first, and where none is made at home the member bought is the first of the
+list that can be carried, so each list is written with what that house would buy first; (b) THE MARK: a name that stands
+for a set of goods and that nothing yields is marked a CLASS by one closed field on the good (proposed with G2b in one
+table with its count); a broad name a ground or a ruled recipe yields is a plain good and carries no mark; (c) THE ARM:
+no ruled recipe and no ground names a class, in a need, in an output or in what a ground gives; (d) A HOUSE WHOSE WORK IS
+TRADE ITSELF (market, merchant's house, warehouse, caravanserai) gets ONE closed shape, proposed with G2b (the chair's
+leaning: it needs the condition of an open road, and finance where today's table says capital; it gives a service; the
+account says the town's trade passes through it). FINANCE: a service is had where it is given, EXCEPT A CLOSED FEW ALSO
+HAD OVER AN OPEN ROAD, never "brought in" and never on a list; ONE CLOSED FIELD on a service's row, proposed for all
+eighteen services with G2b (READ where a table of today says the service is bought from abroad, else JUDGED); finance is
+had over an open road by this ruling; with no road the house that needs it is short. The account's seat reads that field
+here once it is built.
+
+## G1's KIT LABELS (BUILT, `e50f0ac407`)
+
+Table and test only. Red first: eleven new arms failed at the base (`8f0c9a5b2b`'s tip), then green, 321 of 321 with the
+recipes' test. Plants: K1 a kit label back to one opaque good, red; K2 a label's parts out of their order, red; each
+restored, sha256 equal. Lint 0. Old beside new: goods 216 to 213 (worked 38 to 37, finished 85 to 83: `arcane_supplies`,
+`ship_stores`, `fine_cloth_goods` out); compound names 57 to 66; names in entries 574 to 565; names in all 631, unchanged;
+the goods' test 302 to 310. Table sha256 `69d5da0719c7b3637ca907d9432158e557e5b2ee6e4937d76b6c5a1d7e6b576f`.
+
+NAMED BY A LABEL, TAKEN AND MADE BY NO HOUSE (the seven dropped parts; one comes back as a good only where a recipe of
+G2b that the chair rules takes it or makes it, JUDGED with its source; none for a label's sake):
+
+| Part | Label |
+|---|---|
+| inks | Alchemical reagents, rare minerals, and imported inks; Alchemical reagents, rare minerals, inks, and binding materials (bulk) |
+| binding materials | Alchemical reagents, rare minerals, inks, and binding materials (bulk) |
+| oakum | Rope, oakum, and rigging supplies |
+| vessel-maintenance supplies | Cordage, canvas, and vessel-maintenance supplies |
+| tar | Cordage, tar, timber fittings, and bulk vessel supplies |
+| bulk vessel supplies | Cordage, tar, timber fittings, and bulk vessel supplies |
+| ritual oil | Incense, ritual oil, and vestment materials; Incense, ritual oil, sacred texts, and vestment cloth (bulk) |
+
 ## WHERE THE SEAT STANDS: THE CLOSE
 
-`SUPPLY 1 BUILT 8f0c9a5b2b` (G0, G1 with its changes, G2a). The seat closes at its context line by its own estimate:
+`SUPPLY 1 BUILT e50f0ac407` (G0, G1 with its changes and its kit labels, G2a; G2a itself is `8f0c9a5b2b`). The seat closes at its context line by its own estimate:
 G2b's table of 281 rows and 33 grounds cannot be pushed whole in what is left.
 
 ## RESUME PLAN (a successor starts here alone)
@@ -352,18 +390,17 @@ tables and their tests: `src/data/supplyGoods.js`, `src/data/supplyRecipes.js`, 
 corpus: `node docs/chair/2026-12-11/eighteenth/flows-measure/tools/birth-corpus.mjs <scratch>/corpus.json` (82 s).
 
 OPEN, IN ORDER:
-1. THE CHAIR'S RULING OF THE KIT LABELS AND OF THE CLASS NEEDS (the seat's message of 05:52 UTC; the record holds it once
-   ruled). On it: ONE COMMIT on G1's table and test: the ten kit labels written as compounds (the table in that message:
-   e.g. "Cordage, canvas, and vessel-maintenance supplies" to rope and canvas), `arcane_supplies`, `ship_stores`,
-   `fine_cloth_goods` out, the dropped parts noted in STATE; red first, a plant each. The generator the seat used is not
-   committed (its scratch is lost); edit `src/data/supplyGoods.js` by hand, keeping its order by kind and key.
+1. DONE: the kit labels (`e50f0ac407`). For any later change of G1's table, edit `src/data/supplyGoods.js` by hand, keeping
+   its order by kind and key (the seat's generator stood in its scratch, which a successor does not have).
 2. G2b, ONE PROPOSED TABLE, into STATE whole and as `data/G2b-recipes.tsv`: a row a house of the 281 owed (and 33 rows of
    grounds: what each gives, READ from `RESOURCE_DATA`, `RESOURCE_CHAINS` raw resources and the lines' grounds, or JUDGED),
    each fact marked READ (the row: exact, or pattern) or JUDGED (twelve words at most), and a doubt column. AS RULED: a
    house that wins a ground's good needs THE GROUND (propose the one closed field, e.g. `wins: [ground keys]`, any one
    serves) and makes its good, and makes the worked good too where its catalogue description says it works it (the
    quarry: stone and cut stone); a class need is written as an any-of list of members in the recipe (if the chair so
-   rules); a family's equal ids share one recipe; "Access to external mill" needs grain, makes flour, does the mill's
+   rules, as the chair did at 06:02 UTC: ordered, what the house would buy first); THE CLASS MARK, its table and count; THE
+   ONE SHAPE OF A HOUSE WHOSE WORK IS TRADE ITSELF; THE CLOSED FIELD OF THE SERVICES ALSO HAD OVER AN OPEN ROAD, all
+   eighteen rows (finance: yes, by ruling); a family's equal ids share one recipe; "Access to external mill" needs grain, makes flour, does the mill's
    work; dwellings and "Access to parish church" no need, nothing made, each with its sentence; the water rows make fresh
    water. THE FAULTS OF THE 66 to be answered in it are listed in this file under G2a's surprise. The five conditions with
    no reading in the code (planar access, planar energy, spiritual energy, divine favour, diplomatic access): propose
