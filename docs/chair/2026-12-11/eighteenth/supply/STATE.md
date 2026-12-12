@@ -76,6 +76,30 @@ THE THREE GRAVEST DOUBTS: (1) whether a ground gives its goods with no house tha
 "said to lie unworked" may read otherwise); (2) the two forms of the house of trade (a local market with no need of a
 road); (3) the services over the road read from import tables that also hold healing and governance.
 
+## G2b BATCH 2: THE PROPOSAL, THREE FILES (PUSHED, AWAITING THE CHAIR'S RULING)
+
+Written 06:43 UTC on 2026-12-12 (read from the clock). The rest of the owed list, 192 ids, by catalogue shelf, each file under eighty rows,
+each checked by `tools/g2b-batch2.mjs <file> data/G2b-batch2-<file>-ids.txt` (the checks of batch 1; a share may name a
+written row of batch 1 or of any file of batch 2). With batch 1, ALL 281 OWED IDS STAND IN A PROPOSAL, none twice.
+
+| File | Shelves | Houses (written, by reference) | Facts: READ, READ with a judged part, JUDGED, LIKENESS | Doubts |
+|---|---|---|---|---|
+| `data/G2b-batch2-economy.tsv` | Crafts 30, Economy 44 | 74 (49, 25) | 176: 148, 8, 20, 0 | 20 |
+| `data/G2b-batch2-civic.tsv` | Religious 20, Infrastructure 16, Government 18, Defense 15 | 69 (20, 49) | 105: 89, 6, 10, 0 | 5 |
+| `data/G2b-batch2-other.tsv` | Magic 8, Adventuring 2, Exotic 7, Criminal 18, Entertainment 14 | 49 (21, 28) | 77: 54, 2, 21, 0 | 7 |
+
+WHAT BATCH 2 SETTLES BESIDE THE ROWS. THE FIVE CONDITIONS WITH NO READING: diplomatic access and planar access are MADE BY
+the planar embassy (the planar line's output "Diplomatic access" READ; planar access JUDGED), and planar access is
+needed by the planar traders; planar energy, spiritual energy and divine favour: THE RECORD HOLDS NO FACT, no house of
+either batch needs them, and no source is written. THE KIT PARTS: the shipyard's caulking (tar, oakum) is NOT written,
+the table holding no good for it (a doubt the chair may rule into the table: a STOP only if ruled so); no scriptorium
+ink. THE FAULTS OF THE 66 ANSWERED, as SUPPLY 1's STATE lists them: bakers buy flour first; the maltster makes malt;
+the sawmill makes sawn timber; smiths buy bar iron and make tools, the smelter makes bar and pig iron; the cobbler takes
+leather; the tannery makes leather; the fuller takes cloth; the glassmakers make glass goods from glass sand; the fish
+market gives selling, the fisher's landing wins the fishery, the fishmonger salts; the ferry and the barge company give
+transport; the harbour master gives tolls and governance; the great library needs paper and texts and gives teaching;
+the mine, salt works and quarry win their grounds; the apothecary makes remedies.
+
 ## FIELDS THE ACCOUNT READS (this seat's names, until the chair settles the account seat's)
 
 `wins` (a recipe's grounds, any one serves); `class` (a good's mark, `true`); `overRoad` (a service's mark, `true`);
@@ -86,9 +110,8 @@ road); (3) the services over the road read from import tables that also hold hea
 1. Batch 1 PROPOSED at this push; on the ruling, ONE COMMIT red first as the start file words it (the rows ruled, the
    owed list shorter by exactly those ids, the grounds' gives, the four fields, `SUPPLY_PLACE_GIVES`, the seven cases as
    hand-built arms; a plant for each arm). The rows to build from: `tools/g2b-batch1-rows.mjs` with the ruling's changes.
-2. Batch 2, the rest (192 ids: the owed list less batch 1's 89), family by family, files of eighty rows at most:
-   `node tools/g2b-facts.mjs <ids> <out>` lists, for each id, its catalogue rows and every table row that names it,
-   exact or by likeness; copy the form of `g2b-batch1-rows.mjs` and `g2b-batch1.mjs`.
+2. Batch 2 PROPOSED in three files (above); on each ruling, ONE COMMIT of the same form, the last emptying the owed
+   list. `node tools/g2b-facts.mjs <ids> <out>` lists, for each id, its catalogue rows and every table row naming it.
 3. OWED last, only if the line holds it: the pick of `2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a` and its arm (E-89
    point 4).
 
