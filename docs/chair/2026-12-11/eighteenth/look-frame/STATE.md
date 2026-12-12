@@ -70,6 +70,24 @@ NO LIVE FILE IS EDITED, NOTHING IS ROUTED: the part, its sheet and the list's co
 mounts them; `NextActionRail.jsx` is not touched by this unit. NO WORD A PERSON READS IS NEW: every word of the part is a live
 panel's, edit mode's, the list's or the sample rail's ("Actions", "Hide").
 
+## UNIT R2, THE RAIL SHUT: THE ARMS ALONE, RED (CONFIRMED, 06:45 to 06:55 UTC; on R1's tip fb64925214)
+THE GUARANTEES, for the build to meet: THE SHUT FORM IS THE SAMPLE RAIL'S: ONE RIBBON AND NO WORD WHERE THE RAIL WOULD BEGIN; "HIDE"
+SHUTS IT, A PRESS OF THE RIBBON OPENS IT; SHUT, THE DOSSIER TAKES THE RAIL'S ROOM; ITS THREE SPOKEN NAMES ("Show sections and
+actions", "Show actions", "Show sections"); ITS BOX, PLACE, LIFT AND REDUCED-MOTION FORM AS THE SAMPLE'S. THE RIBBON IS TWO FILES
+UNDER `public/look/`, BYTE FOR BYTE THE RECORD'S (E-65 point 4), NAMED BY ADDRESS, NO OTHER PICTURE. THE DEVICE'S MEMORY: ONE KEY
+`sf:dossier:rail`, THE WORD `shut` OR ABSENT; ABSENT, ANY OTHER VALUE AND A READ THAT THROWS ALL READ OPEN; ONE READ AT MOUNT AND
+NO WRITE THERE; ONE WRITE A PRESS (`shut` set, or the key taken away); A WRITE THAT THROWS CHANGES NOTHING A USER SEES. A VISITOR'S
+PAGE SHUTS THE SAME WAY AND READS AND WRITES NO KEY (the chair's ruling pending). ON THE PHONE NO SHUT FORM AND NO KEY.
+THE ARMS (`tests/ui/dossierRailLive.test.jsx`, a new block of seven): THE SHUT FORM; THE SHUT FORM IN THE SHEET; THE RIBBON IS TWO
+FILES; THE DEVICE'S MEMORY; A PRESS WRITES ONCE; A VISITOR'S PAGE; ON THE PHONE. RED ON R1'S TIP (by name, `-t 'RAIL SHUT'`): 5 of
+7; the visitor's and the phone's arms green there because R1 reads no key at all; each has a plant of its own with the build (the
+key read on a visitor's page; the key read on the phone). One reading of the arms' own corrected before this commit: the device's
+spy starts after the store is set, because the store's own persisted state (`settlementforge`) is written when a test sets it.
+R2 (d), THE MEASURE (read in the code, not run; sent to the chair at 06:41 UTC): the four visitor pages (the Gallery's dossier, the
+players' link, the campaign world, the public dossier) and the read-only dossier they mount write NO KEY OF THEIR OWN; the one
+dossier key (the welcome card's dismissal) is not mounted read-only; the app's own libraries write their own keys on any page (the
+session's id, consent, analytics), none a page's memory. So the visitor's write waits on the chair; the rest is built.
+
 ## FOR THE OWNER (old beside new, in a person's words)
 | Where | Old | New |
 |---|---|---|

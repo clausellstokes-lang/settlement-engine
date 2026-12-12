@@ -20,6 +20,7 @@
  */
 import React, { act } from 'react';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { resolve, join } from 'node:path';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, fireEvent } from '@testing-library/react';
@@ -286,4 +287,152 @@ describe('THE RAIL, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
     expect(SOURCE.length, 'the part is built').toBeGreaterThan(0);
     expect(code).not.toMatch(/samples\/|LookRail|lk-rail/);
   });
+});
+
+/**
+ * UNIT R2, THE RAIL SHUT (LOOK FRAME 7; the measure's second sitting, its first half; E-54 point 2, E-57 point 3 (e) and (f),
+ * E-65 points 4 and 6, E-81 point 4 (iii) and (vi)). The shut form is the sample rail's: ONE RIBBON AND NO WORD where the rail
+ * would begin, a press of it opens the rail, "Hide" in the head line shuts it, shut the dossier takes the rail's room; its three
+ * spoken names; the ribbon two files under public/, byte for byte the record's; THE DEVICE'S MEMORY one key `sf:dossier:rail`,
+ * the word `shut` or absent, absent and unreadable reading open, one guarded read at mount and one guarded write a press, THE
+ * DEFAULT OPEN. A VISITOR'S PAGE shuts the same way and reads and writes no key (the chair's ruling of the visitor's write is
+ * pending: the seat's measure found that a visitor's page of today writes no key of its own). ON THE PHONE the rail is the
+ * docked row: no shut form, the key neither read nor written; the part knows it by its own container (the sheet's container
+ * query hides the rail), never the window. RED FIRST: pushed alone before the shut form is built.
+ */
+const KEY = 'sf:dossier:rail';
+const RIBBON = { 'public/look/ribbon-body.png': 'bb5238c4b0c0afc517b3d5a5b95d985b0dcc4c7e8e0e6a9dc247872e959b48d7',
+  'public/look/ribbon-shadow.png': '119a24dbbfb4339c3a6e3a98b7f0edde45777d7854d512a1b71ac2fb80ccd063' }; // E-65 point 4
+/** The device's store as the part meets it: every call recorded, and a read or a write that throws where asked. */
+function device({ stored = null, readThrows = false, writeThrows = false } = {}) {
+  const calls = [];
+  vi.spyOn(Storage.prototype, 'getItem').mockImplementation((k) => { calls.push(['get', k]); if (readThrows) throw new Error('blocked'); return k === KEY ? stored : null; });
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation((k, v) => { calls.push(['set', k, v]); if (writeThrows) throw new Error('blocked'); });
+  vi.spyOn(Storage.prototype, 'removeItem').mockImplementation((k) => { calls.push(['remove', k]); if (writeThrows) throw new Error('blocked'); });
+  return calls;
+}
+const writes = (calls) => calls.filter(([op]) => op !== 'get');
+const headOf = (c) => c.querySelector('.lk-dr > details > summary');
+const isShut = (c) => !c.querySelector('.lk-dr > details').open;
+async function press(c) { await act(async () => { fireEvent.click(headOf(c)); }); }
+
+describe('THE RAIL SHUT (unit R2): the ribbon, the device\'s memory, a visitor\'s page, the phone', () => {
+  afterEach(() => { vi.restoreAllMocks(); document.head.querySelectorAll('style[data-rail-test]').forEach((n) => n.remove()); });
+
+  test('THE SHUT FORM: "Hide" shuts the rail to the ribbon and its spoken name; a press of the ribbon opens it; the three spoken names', async () => {
+    const P = await loadPart();
+    expect(P, 'the part is built').toBeTruthy();
+    for (const [o, spoken] of [[{}, 'Show sections and actions'], [{ heads: 3 }, 'Show actions'], [{ save: null }, 'Show sections']]) {
+      const k = kind(o);
+      setStore(k);
+      device();
+      const { container } = await mount(partOf(P, k, handlersOf(k)));
+      expect(isShut(container), `${spoken}: open at arrival`).toBe(false);
+      expect(container.querySelectorAll('.lk-dr__ribbon').length, `${spoken}: one ribbon, in the head line`).toBe(1);
+      expect(headOf(container).querySelector('.lk-dr__ribbon')).not.toBeNull();
+      await press(container);
+      expect(isShut(container), `${spoken}: shut by "Hide"`).toBe(true);
+      const ribbon = headOf(container).querySelector('.lk-dr__ribbon');
+      expect(ribbon.getAttribute('aria-hidden'), 'the picture is not spoken').toBe('true');
+      expect([...ribbon.querySelectorAll('img')].map((i) => [i.getAttribute('src'), i.getAttribute('alt')])).toEqual([
+        ['/look/ribbon-shadow.png', ''], ['/look/ribbon-shadow.png', ''], ['/look/ribbon-body.png', '']]);
+      expect(headOf(container).querySelector('.lk-dr__spoken').textContent, 'its spoken name').toBe(spoken);
+      await press(container);
+      expect(isShut(container), `${spoken}: opened by the ribbon`).toBe(false);
+      cleanup();
+      vi.restoreAllMocks();
+    }
+  }, 120000);
+
+  test('THE SHUT FORM IN THE SHEET: nothing but the ribbon (no word drawn, the name hidden but spoken), the sheet takes the rail\'s room, the box and place as the sample\'s, the lift, reduced motion', () => {
+    const at = rules.indexOf('@container lkdr (min-width: 60rem)');
+    const desk = rules.slice(at);
+    expect(at).toBeGreaterThan(-1);
+    expect(rules.slice(0, at)).toMatch(/\.lk-dr__ribbon \{[^}]*display: none;/); // the ribbon drawn only while shut
+    expect(rules.slice(0, at)).toMatch(/\.lk-dr__spoken \{[^}]*display: none;/);
+    expect(desk).toMatch(/\.lk-sl-sheet:has\(> \.lk-dr > details:not\(\[open\]\)\) \{[^}]*grid-template-columns: 0 minmax\(0, 1fr\);/);
+    expect(desk).toMatch(/\.lk-sl-sheet:has\(> \.lk-dr > details:not\(\[open\]\)\) > \.lk-sl-column \{[^}]*grid-column: 1 \/ -1;/);
+    expect(desk).toMatch(/details:not\(\[open\]\) > summary \{[^}]*width: 54px;[^}]*height: 24px;[^}]*margin: 10px 0 0 -18px;/);
+    expect(desk).toMatch(/details:not\(\[open\]\) \.lk-dr__label, \.lk-dr > details:not\(\[open\]\) \.lk-dr__hide \{ display: none; \}/);
+    expect(desk).toMatch(/details:not\(\[open\]\) \.lk-dr__spoken \{[^}]*position: absolute; width: 1px; height: 1px;[^}]*clip: rect\(0 0 0 0\);/);
+    expect(desk).toMatch(/details:not\(\[open\]\) \.lk-dr__ribbon \{ display: block; \}/);
+    expect(desk).toMatch(/summary:hover \.lk-dr__lift, [^{]*summary:focus-visible \.lk-dr__lift \{ opacity: 0\.5; \}/);
+    expect(desk).toMatch(/@media \(prefers-reduced-motion: no-preference\) \{[^@]*transform: translateY\(-1px\);/);
+    expect(rules.match(/translateY/g), 'the only motion stands under no-preference').toHaveLength(1);
+  });
+
+  test('THE RIBBON IS TWO FILES UNDER public/, BYTE FOR BYTE THE RECORD\'S (E-65 point 4); the part names them by address and no other picture', () => {
+    for (const [p, sha] of Object.entries(RIBBON)) {
+      let bytes = null; try { bytes = readFileSync(resolve(ROOT, p)); } catch { /* absent */ }
+      expect(bytes && createHash('sha256').update(bytes).digest('hex'), p).toBe(sha);
+    }
+    expect([...code.matchAll(/['"`]([^'"`]*\.(?:png|jpe?g|gif|webp|svg|avif))['"`]/g)].map((m) => m[1]).sort()).toEqual(['/look/ribbon-body.png', '/look/ribbon-shadow.png']);
+    expect(code).not.toMatch(/\?inline|data:image/);
+  });
+
+  test('THE DEVICE\'S MEMORY: absent reads open, `shut` reads shut, any other value open, a read that throws open; one read at mount and no write; one key', async () => {
+    const P = await loadPart();
+    expect(P, 'the part is built').toBeTruthy();
+    for (const [store, shut] of [[{}, false], [{ stored: 'shut' }, true], [{ stored: 'open' }, false], [{ stored: 'Shut' }, false], [{ stored: '' }, false], [{ readThrows: true }, false]]) {
+      const k = kind();
+      setStore(k);
+      const calls = device(store);
+      const { container } = await mount(partOf(P, k, handlersOf(k)));
+      expect(isShut(container), JSON.stringify(store)).toBe(shut);
+      expect(calls.filter(([op, key]) => op === 'get' && key === KEY).length, `${JSON.stringify(store)}: one read at mount`).toBe(1);
+      expect(writes(calls), `${JSON.stringify(store)}: no write at mount`).toEqual([]);
+      expect([...new Set(calls.map(([, key]) => key))], 'one key').toEqual([KEY]);
+      cleanup();
+      vi.restoreAllMocks();
+    }
+  }, 120000);
+
+  test('A PRESS WRITES ONCE: shutting writes the word `shut`, opening takes it away; a store that throws on a write changes nothing a user sees', async () => {
+    const P = await loadPart();
+    expect(P, 'the part is built').toBeTruthy();
+    for (const writeThrows of [false, true]) {
+      const k = kind();
+      setStore(k);
+      const calls = device({ writeThrows });
+      const { container } = await mount(partOf(P, k, handlersOf(k)));
+      await press(container);
+      expect(isShut(container), `throws ${writeThrows}: shut`).toBe(true);
+      expect(writes(calls), `throws ${writeThrows}: one write`).toEqual([['set', KEY, 'shut']]);
+      await press(container);
+      expect(isShut(container), `throws ${writeThrows}: open`).toBe(false);
+      expect(writes(calls), `throws ${writeThrows}: one write a press`).toEqual([['set', KEY, 'shut'], ['remove', KEY]]);
+      expect(calls.filter(([op]) => op === 'get').length, 'no read but the one at mount').toBe(1);
+      cleanup();
+      vi.restoreAllMocks();
+    }
+  }, 120000);
+
+  test('A VISITOR\'S PAGE shuts the same way and reads and writes no key (pending the chair\'s ruling of the visitor\'s write)', async () => {
+    const P = await loadPart();
+    expect(P, 'the part is built').toBeTruthy();
+    const k = kind({ save: null });
+    setStore(k);
+    const calls = device({ stored: 'shut' });
+    const { container } = await mount(partOf(P, k, handlersOf(k)));
+    expect(isShut(container), 'a visitor finds it open').toBe(false);
+    await press(container);
+    expect(isShut(container)).toBe(true);
+    expect(calls, 'no key read or written').toEqual([]);
+  }, 120000);
+
+  test('ON THE PHONE (the rail hidden by its own container): the docked row, no shut form, the key neither read nor written', async () => {
+    const P = await loadPart();
+    expect(P, 'the part is built').toBeTruthy();
+    const style = document.createElement('style');
+    style.setAttribute('data-rail-test', '');
+    style.textContent = '.lk-dr { display: none; }'; // what the sheet's container query does below 60rem (jsdom lays out no container)
+    document.head.appendChild(style);
+    const k = kind();
+    setStore(k);
+    const calls = device({ stored: 'shut' });
+    const { container } = await mount(partOf(P, k, handlersOf(k)));
+    expect(container.querySelector('.lk-sl-jump'), 'the row').not.toBeNull();
+    expect(isShut(container), 'nothing shut').toBe(false);
+    expect(calls, 'no key read or written').toEqual([]);
+  }, 120000);
 });
