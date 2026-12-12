@@ -9656,3 +9656,73 @@ The pick-up file beside this one is kept current; this file is the record of rul
       signed only by the three things. 3b's bar stands.
   - 5. THE COUNT IS FOUR: LOOK LEDGER 10, ENGINE STEP 3, SERVER-VEIL CHECK 3, SITE-PAGE CREATE U. The queue is
     unchanged (E-134 point 6).
+- **E-136 THE OWNER'S WORD W3 BUILT AND SIGNED; LOOK LEDGER 10 CLOSES AND LOOK LEDGER 11 IS BRIEFED; A CHAIR'S MESSAGE
+  REACHES A SEAT ONLY AT ITS TURN'S END; THE ENGINE STEP STOPS AT 3A AND IS RULED; THE VEIL'S THIRD READER'S C17
+  (written 20:30 UTC on 2026-12-12).**
+  - 1. PUSH 132 LANDED at 20:09 UTC: the record's remote equal to its head at
+    `09f5e0b4e534096a5e34bb8215831345d569f24a` (E-135). The hook exited 0.
+  - 2. LOOK LEDGER 10 CLOSED (queued 20:10:51 UTC): `LOOK LEDGER 10 BUILT 46e6a99cad`, its STATE at `b20bf89b05`, at
+    its line (about 240,000 by its own estimate).
+    - W3, THE OWNER'S WORD, BUILT at `46e6a99cad` (queued 20:06:48 UTC). The supply state prints "Supply disrupted"; a
+      count "N disrupted"; "Feeder disrupted"; the Outlook's siege line "The siege has disrupted supply to N
+      institutions: ..."; the Compendium "would disrupt its supply". The airships' run and a house's own status take
+      "hampered". Nothing stored moved. Its arm is red at its base 6 of 7 and green 7 of 7, with six plants; nine pin
+      files moved with the ruled change, named in the commit; the kit and the look 93 of 93. Two sites it found beyond
+      its count are right: the print's house pill reads the house's own status, not its supply, so it takes
+      "Hampered", and the Services tag counts the services' supply, so it reads "N disrupted".
+    - W3'S CENSUS ROWS SIGNED at 20:09 UTC under the owner's deferral, by the three things: the owner's word of 18:46
+      UTC as ruled (E-130 point 3); the seat's tool's rows old beside new (`w3-signing-rows.txt` at `46e6a99cad`: RED
+      277 against LIST 268; 47 listed rows take a new figure and 9 rows join); and the diff, read by the chair. Every
+      delta is the same across a tab's four views, each is the count of the words the change adds (one per "Supply
+      disrupted", two per siege line), and "opened" moves nowhere. W3's nine moved pins are signed with it. The
+      signing list takes the rows in a commit of its own, LOOK LEDGER 11's first unit; the two stored records are not
+      taken again (E-115 point 3 (l)).
+    - A CHAIR'S MESSAGE REACHES A SEAT ONLY WHEN THE SEAT'S TURN ENDS. The chair's messages of 19:35 UTC (the colon
+      signed; row 7 of W3's count ruled "Hamper institution") and 20:09 UTC reached LOOK LEDGER 10 only after its
+      close. So row 7, the event composer's eight printed lines, is NOT BUILT, and its STATE asked again for a signing
+      already given. The chair stopped the seat's new turn at 20:13 UTC and bounded it by message at 20:14 UTC: the
+      list's commit, and STATE's close amended (the colon signed at 19:35 UTC; W3's rows at 20:09 UTC; row 7 ruled and
+      not built); nothing else. The stop left the list half-written in the seat's worktree, and the seat asked whether
+      to finish it; the chair said yes at 20:23 UTC, the list to be pushed only if the tool reads EQUAL. The seat
+      asked again, and at 20:30 UTC the chair left it closed, pushing nothing more: the list's commit and the STATE
+      lines go to LOOK LEDGER 11 as its first unit. A seat's harness count read about 322,000 there, against its own
+      estimate of 240,000.
+    - THEREFORE, ADDED TO E-116 POINT 4 (b): a seat's message that asks the chair's word (a STOP or a signing) ends
+      its turn once sent. A ruling that changes what a seat is building at that moment goes with the priority that
+      stops the seat's turn, so it is read at once; any other waits for the turn's end.
+  - 3. SERVER-VEIL CHECK 3 (queued 20:07:42 UTC): C17 SV DOES NOT STAND, by message, its case into no file; C11 SV
+    STANDS. The seat's container clock reads right: its earlier heads were its own estimates, and every head now comes
+    from `date -u`. RULED at 20:10 UTC: C9's figures when its hash run ends (near 21:05 UTC by the run's pace), C14 as
+    far as its line allows, then the close; if its line comes first, C9 (b) closes NOT READ with the run's state, and
+    the next reader takes the run at the new tip. The owner was told at about 20:10 UTC, with no question, that C17
+    does not stand and goes to the next builder. NOTHING OF THE VEIL HAS SHIPPED.
+  - 4. ENGINE STEP 3 STOPPED AT 3A, pushed at `8f550b128a` (queued 20:10:09 UTC). Nothing of the product changed, and
+    the walkers are red exactly as signed. The measure and its tool are on the lane (`tools/u3a-forms.mjs`,
+    `data/u3a-forms.md`). The chair's messages of 20:01 and 20:05 UTC reached it only after this stop (point 2).
+    - THE MEASURE: three readers that test a list's entry by their own words already read the written form, and no
+      printed name answers yes where no label of its good does. What changes is meaning, where an old label carried a
+      material's word: five goods. The luxury band's table, keyed by label letter for letter, breaks on the written
+      form: 21 of its 36 rows are met, 4 are lost, and 11 name no good. The revenues' 9 labels are services, which the
+      written import list never carries.
+    - RULED at 20:15 UTC:
+      - (a) THE WORD-READERS STAY. Four lost meanings are ACCEPTED as content moved, because each good is a made thing
+        and the reader asks for its material: tools and jewellery are not iron or metal; pottery is not clay; flour is
+        not grain; fine cloth is not wool. They are named in 3b's proof and signed with it. ONE IS KEPT: firewood is
+        wood to the charcoal burner. The word joins that house's test in a commit of its own, red first, and its field
+        proof names every town it moves, for signing.
+      - (b) THE LUXURY BAND IS A CLOSED LIST OF GOODS, keyed by good and never read off a label. It is drafted from
+        today's 36 rows by five rules: a row's class goes to a good only where that good is the luxury the label
+        means; of several goods, only the luxuries take it (never iron ore); a good broader than the luxury takes
+        none; a service takes none; and a row whose words name exactly one good gives that good its class. A row that
+        fits no rule is a STOP. It is signed at its commit, by a table old beside new.
+      - (c) The revenues' reader is named for unit 4, when the export list is written.
+      - The readers not yet measured are measured by the same tool before 3b's first line; a reader that breaks is a
+        STOP. THE ORDER: the beekeeper string, the index, the firewood word, the remaining measure, the luxury list,
+        then 3b.
+  - 5. LOOK LEDGER 11 BRIEFED: `prompts/START-LOOK-LEDGER-11.txt` (the signing list first, then row 7 of W3, then W3's
+    pictures, sent at once, then K7, "Also earned", their minting and L's pictures; a message that asks the chair's
+    word ends its turn). It sits on the lane at `b20bf89b05` once LOOK LEDGER 10 is idle; that seat's one uncommitted
+    edit is never pushed (the chair, 20:30 UTC). THE COUNT: three at LOOK LEDGER 10's close; four again with LOOK
+    LEDGER 11.
+  - 6. THE QUEUE: LOOK PEOPLE 4 and the houses' next seat, once K7 is built on the look's lane; the veil's next
+    builder at the third reader's close; then the site's backlog, every other place.
