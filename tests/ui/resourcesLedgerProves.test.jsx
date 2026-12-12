@@ -43,6 +43,8 @@ import ResourcesTab from '../../src/components/new/tabs/ResourcesTab.jsx';
 import ResourcesLedger from '../../src/components/organic/proving/ResourcesLedger.jsx';
 import { sentenceCase } from '../../src/design/organic/deviceChoices.js';
 import { pagesOf, inputOf, figuresOf, figureOrderFaults, rowOrderFaults, carriedBy, attributeFaults, trackReads, readFaults } from './lookPatternGuard.js';
+import { orderByName } from '../../src/design/organic/lookOrder.js';
+import { exploitationGroupsShown } from '../../src/domain/display/validationOnPage.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp' }];
@@ -132,6 +134,13 @@ const PENDING = [
     waits: 'the owner\'s veto on wordings (roadmap 6.4); the live tab keeps its display case until the switch',
     apply: (live, ctx) => { for (const ch of ctx.facts.commodLower) { live.set(ch, live.get(ch) - 1); const up = ch.toUpperCase(); live.set(up, (live.get(up) || 0) + 1); } },
   },
+  // THE OWNER'S WORD ON ORDER (2026-12-12; E-71 point 2, E-73 point 2), on the twin only.
+  {
+    what: 'by group, then A to Z (the owner\'s word of 2026-12-12): the cards in the stages\' sequence and A to Z by name inside a stage; what the land offers, the grounds\' rolls, the commodities (the failed mark not counted), the export potential and the terrain\'s effects A to Z; the gaps as today (E-76 point 3)',
+    why: 'the owner\'s word: "organized by grouping and then alphabetically wherever possible"; an order moves no character, so this line moves no count (the order arm holds it)',
+    waits: 'the owner\'s veto; the live tab keeps its order until the switch',
+    apply: () => {},
+  },
 ];
 
 /** The heads the ledger spells by the head case (its SectionFolds). */
@@ -217,9 +226,9 @@ const ledgerRowsOf = (c) => ({
 /**
  * THE PATTERN'S ARMS (E-34; tests/ui/lookPatternGuard.js), beside the characters' comparison and in the same render.
  * (b) ORDER: every figure the page prints, in the page's order, first paint and every fold open; and each list of rows
- *     the twin prints in the live tab's order: its ENTRIES (each card, gap and export, as one) and its ROLL ITEMS (each
- *     strength, ground and commodity), each row known by its words (lower case, letters and digits only, so the PENDING
- *     list's glyphs, colons and case move no row). No named line: the twin re-orders nothing.
+ *     the twin prints in the RULED ORDER (ruledLiveListsOf: the live rows in the helper's order): its ENTRIES (each card,
+ *     gap and export, as one) and its ROLL ITEMS (each strength, ground and commodity), each row known by its words (lower
+ *     case, letters and digits only, so the PENDING list's glyphs, colons and case move no row).
  * (c) EVERY ATTRIBUTE on a players' page, against the live page for the same town in the same state, less the twin's
  *     own constants below.
  * (d) THE TRACKED READS: the twin reads no field of the record that the live tab does not read in the same state.
@@ -237,10 +246,38 @@ function rowKey(el) {
   for (let n = w.nextNode(); n; n = w.nextNode()) text += ` ${n.nodeValue}`;
   return [...new Set(text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [])].sort().join(' ');
 }
-const liveRowListsOf = (c) => ({
-  entries: [...c.querySelectorAll('div')].filter((el) => el.style.borderLeftWidth === '3px' && !el.querySelector('button[aria-expanded]')).map(rowKey),
-  items: [...c.querySelectorAll('span[style*="padding: 2px 9px"]')].map(rowKey),
-});
+/**
+ * THE RULED ORDER (the owner's word of 2026-12-12; E-71 point 2 (e) and (h), E-73 point 2 (e)), read from the live page:
+ * the live rows, each known by its words, put in the helper's order. ENTRIES: in each live section in the live order;
+ * the exploitation's cards in the stages' sequence (the stages' sizes the record's own groups, as the live tab draws them),
+ * A to Z by the name each card prints inside a stage; the export potential A to Z by name; the gaps as the live tab has
+ * them (sentences, no name: E-76 point 3 (c)). ROLL ITEMS: each live roll A to Z by its printed words, a commodity's failed
+ * mark not counted (E-76 point 3 (b)).
+ */
+const boldName = (el) => [...el.querySelectorAll('span, div')].find((x) => x.style.fontWeight === '700')?.textContent ?? '';
+const chipName = (el) => el.textContent.replace(/^[\s\u2713]+/u, '').replace(/[\s\u2726]+$/u, '').replace(/\s*\([^)]*\)$/, '');
+function ruledLiveListsOf(c, rec) {
+  const entries = [];
+  for (const t of c.querySelectorAll('button[aria-expanded] > span:first-child')) {
+    const root = t.parentElement?.parentElement?.parentElement;
+    if (!root) continue;
+    const rows = [...root.querySelectorAll('div')].filter((el) => el.style.borderLeftWidth === '3px' && !el.querySelector('button[aria-expanded]'));
+    if (/^Resource Exploitation/.test(t.textContent)) {
+      const shown = exploitationGroupsShown(rec);
+      let at = 0;
+      for (const n of [shown.unexploited.length, shown.partial.length, shown.full.length, shown.failed.length]) {
+        entries.push(...orderByName(rows.slice(at, at + n), boldName));
+        at += n;
+      }
+      entries.push(...rows.slice(at));
+    } else if (/^Export Potential/.test(t.textContent)) entries.push(...orderByName(rows, boldName));
+    else entries.push(...rows);
+  }
+  const rolls = new Map();
+  for (const chip of c.querySelectorAll('span[style*="padding: 2px 9px"]')) { const box = chip.parentElement; rolls.set(box, [...(rolls.get(box) || []), chip]); }
+  const items = [...rolls].flatMap(([, chips]) => orderByName(chips, chipName));
+  return { entries: entries.map(rowKey), items: items.map(rowKey) };
+}
 const ledgerRowListsOf = (c) => ({ entries: [...c.querySelectorAll('.lk-entry')].map(rowKey), items: [...c.querySelectorAll('.lk-roll__item')].map(rowKey) });
 
 /** Both pins, the counts and the pattern's arms for one page of the table (lookPatternGuard :: pagesOf). */
@@ -257,7 +294,7 @@ async function wordsOf(p) {
       facts: side === 'live' ? { visible: factsSeen, all: liveFactsOf(view.container, false) } : null,
       rows: side === 'live' ? liveRowsOf(view.container) : ledgerRowsOf(view.container), text: view.container.textContent,
       figures: { visible: figVisible, all: figuresOf(view.container, false) }, fields,
-      lists: side === 'live' ? liveRowListsOf(view.container) : ledgerRowListsOf(view.container),
+      lists: side === 'live' ? ruledLiveListsOf(view.container, p.record) : ledgerRowListsOf(view.container),
       carried: side === 'live' ? carriedBy(view.container) : null,
       attrs: side === 'ledger' && p.players ? attributeFaults(out.live.carried, view.container, TWIN_CONSTANT) : [] };
     cleanup();

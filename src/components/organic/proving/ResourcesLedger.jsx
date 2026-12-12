@@ -16,6 +16,7 @@ import { plainGoodName } from '../../../domain/display/tradeListDisplay.js';
 import { commoditiesShown, FAILED_MARK } from '../../../domain/display/commoditiesShown.js';
 import { upperFirst } from './economicsView.js';
 import { exploitationOf, cardStripeOf, strengthsOf, groundsOf, gapStripeOf, exportsOf, valColor } from './resourcesView.js';
+import { orderByName } from '../../../design/organic/lookOrder.js';
 
 /**
  * proving/ResourcesLedger.jsx: THE PROVING RESOURCES TAB (LOOK LEDGER 1, 2026-12-11): the live Resources tab
@@ -142,7 +143,7 @@ export function ResourcesLedger({ settlement: r, narrativeNote, publicDossier = 
           {g.depleted.length > 0 && <Roll label="Depleted" items={g.depleted.map((rk) => groundItem(g, rk))} />}
           {!g.besieged && g.abundant.length > 0 && <Roll label="Abundant" items={g.abundant.map((rk) => groundItem(g, rk))} />}
           {res.availableResources?.length > 0 && (
-            <Roll label="Commodities available" items={commoditiesShown(r).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />
+            <Roll label="Commodities available" items={orderByName(commoditiesShown(r), (item) => upperFirst(item.label)).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />
           )}
         </SectionFold>
       )}
@@ -163,7 +164,7 @@ export function ResourcesLedger({ settlement: r, narrativeNote, publicDossier = 
 
       {res.featureEffects?.length > 0 && (
         <SectionFold head={RESOURCES_HEADS['resources-effects']} open={false} id="resources-effects">
-          {res.featureEffects.map((e, i) => <p key={i} className="lk-ledger-line"><strong>{e.feature}:</strong> {e.effect}</p>)}
+          {orderByName(res.featureEffects, (e) => String(e.feature ?? '')).map((e, i) => <p key={i} className="lk-ledger-line"><strong>{e.feature}:</strong> {e.effect}</p>)}
         </SectionFold>
       )}
     </Surface>
