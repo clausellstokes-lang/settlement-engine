@@ -452,11 +452,19 @@ describe('THE SECTION LIST, LIVE: R7, R8 (what it is called, and where it is not
  * twin: HELD IN EVERY STATE, the list's entries are exactly the heads that page prints, in the page's order, each landing on
  * an address printed once, each in its head's own name; the row's options are the same; and no entry, no option, no
  * address and no word of the list or the row stands for a head the owner's page of the same town prints and that page
- * withholds. THE TIME OF THE GUARD (E-40 point 4 (ii)): the whole table, both fixture towns and the corpus of sixty
- * births, every state, runs in under five minutes here (the sixty in 223 s), so it runs whole in every run.
+ * withholds. THE TIME OF THE GUARD (E-40 point 4 (ii); E-69 point 5 (e)): the whole table passed five minutes on this lane's
+ * container (349.72 s, 347.29 s, 374.60 s, timed one after another by LOOK FRAME 4), so the guard is narrowed in the ruled
+ * form. IN EVERY RUN: every state on both fixture towns; the hand-built pages (the arms above); every state on THE FIRST
+ * THREE BIRTHS OF EACH SIZE, in the corpus's own order; and the two-state arm, the owner's page and the players' page at
+ * rest, stamped, on all sixty. THE LONG RUN, the same arm over every state of all sixty and not a second piece of code, in
+ * no gate: SECTION_LIST_LONG_RUN=1 npx vitest run tests/ui/sectionListLive.test.jsx
  */
 const CORPUS_SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const CORPUS_PER_SIZE = 10; // the corpus of sixty births, in its own order (the families' guards' seeds)
+/** THE RULE OF E-40 POINT 4 (ii), written in the guard: every state on the first three of each size, two on the rest. */
+const LONG_RUN = process.env.SECTION_LIST_LONG_RUN === '1';
+const EVERY_STATE_PER_SIZE = 3;
+const TWO_STATES = Object.freeze(['the owner\'s page', 'players at rest, stamped']);
 /** A birth as a save holds it (a plain copy: the module's roads read a saved row). */
 const savedBirth = (settType, seed) => structuredClone(born(settType, seed));
 async function ledgerPage(page) {
@@ -492,8 +500,8 @@ function listFaultsOn(container, ownerHeads) {
   return { faults, printed };
 }
 /** Every state of the table for one town (the owner's page first, for the heads it prints): faults by state and face. */
-async function listTableFaults(T) {
-  const pages = await pagesOf(T, { vi });
+async function listTableFaults(T, states = null) {
+  const pages = await pagesOf(T, { vi, states });
   const out = []; const seen = new Set(); let ownerHeads = null; let withheld = 0;
   for (const p of pages) {
     const { container } = await ledgerPage(p);
@@ -518,14 +526,18 @@ describe('THE SECTION LIST, LIVE: R2, THE PLAYERS\' ARM ON THE PATTERN\'S MODULE
     if (town === 'city') expect(withheld, 'the city\'s players\' faces withhold the shadow economy').toBeGreaterThan(0);
   }, 900000);
 
-  test.each(CORPUS_SIZES)('ten %s births of the corpus, every state of the table', async (size) => {
-    const all = [];
+  test.each(CORPUS_SIZES)(`ten %s births of the corpus: every state of the table on ${LONG_RUN ? 'all ten (THE LONG RUN)' : `the first ${EVERY_STATE_PER_SIZE}, the owner's and the players' page on the rest`}`, async (size) => {
+    expect(TWO_STATES.every((n) => FACE_STATES.some((s) => s.name === n)), 'the two states are the table\'s').toBe(true);
+    const all = []; let whole = 0;
     for (let i = 0; i < CORPUS_PER_SIZE; i++) {
       const seed = `f2-ledger-${size}-${i}`;
-      const { faults, seen } = await listTableFaults(savedBirth(size, seed));
-      expect(seen.length, seed).toBe(FACE_STATES.length);
+      const states = LONG_RUN || i < EVERY_STATE_PER_SIZE ? null : TWO_STATES;
+      const { faults, seen } = await listTableFaults(savedBirth(size, seed), states);
+      expect(seen, seed).toEqual(states ? [...states] : FACE_STATES.map((s) => s.name));
+      if (!states) whole++;
       all.push(...faults.map((f) => `${seed}: ${f}`));
     }
+    expect(whole, 'births run through every state').toBe(LONG_RUN ? CORPUS_PER_SIZE : EVERY_STATE_PER_SIZE);
     expect(all).toEqual([]);
   }, 900000);
 });

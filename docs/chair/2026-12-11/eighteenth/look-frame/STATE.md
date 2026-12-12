@@ -1,3 +1,65 @@
+# LOOK FRAME 5 (the eighteenth chair; seated 01:14 UTC 2026-12-12; `git rev-parse HEAD` at seating: c2fc005c69bf5dc8f756a20726db5d59dd42ef91)
+Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-5.txt` on the record (6982e03b1c; "written 01:09 UTC on
+2026-12-12"), with its seating message's five newer things: UNIT G FIRST, right after step 1 (the order is then step 1, unit G,
+unit C2, unit M2, unit R's measure); C2's three stops as E-70 point 4 (b) rules them (the record's words govern); the kit's K5 is
+picked at unit M2 only if the record names it by its sha; the chair takes the owner's pictures itself from the minted pages;
+the context line. CONFIRMED = run here by this seat.
+
+## AT SEATING (CONFIRMED, 01:14 to 01:31 UTC)
+- HEAD equal to the expected tip after a fast-forward; the record at 6982e03b1c. `npm ci` clean.
+- By name, through `gate-tail.sh`: `organicSamples`, `organicFixtureLeak`, `organicSectionList`, `lookPatternGuard`, `organicInfoPill`,
+  `organicVerb`, `organicIndexTabs`, `dossierBarLive`, `organicDevices`, `organicPrimitives`: 10 files, 111 of 111 (172 s).
+  `sectionListLive` unmodified: 24 of 24, 286.60 s (01:19:03 to 01:23:50 UTC; a fourth time beside LOOK FRAME 4's three).
+- THE EIGHTEEN WALKERS by name: the base's 5 files and 10 tests red (`phoneChromeFloor.census` 1, `factLayers.walker` 1,
+  `observedShapeReaders.walker` 4, `proseNumerics` 3, `styleShorthandLonghand.walker` 1), no more; 13 files green.
+- THE SIGNING TOOL: RED 202, LIST 202, EQUAL.
+
+## UNIT G, THE LIST'S GUARD AND FIVE MINUTES (CONFIRMED, 01:30 to 01:44 UTC; E-69 point 5 (e), E-40 point 4 (ii))
+THE GUARANTEE: IN EVERY RUN THE LIST'S PLAYERS' ARM HOLDS EVERY STATE OF THE TABLE ON BOTH FIXTURE TOWNS AND ON THE FIRST THREE
+BIRTHS OF EACH SIZE, AND THE OWNER'S PAGE AND THE PLAYERS' PAGE AT REST ON ALL SIXTY; THE WHOLE TABLE ON ALL SIXTY IS A LONG RUN
+BY ONE COMMAND, IN NO GATE; NO OTHER ARM MOVES.
+WHY: LOOK FRAME 4's three times one after another (349.72 s, 347.29 s, 374.60 s): the middle one passes five minutes. This seat's
+seating run of the unmodified file took 286.60 s; one run under moves nothing against the three (E-69 point 5 (e)), and the
+seating message ordered the narrowing.
+ONE FILE: `tests/ui/sectionListLive.test.jsx`, the corpus arm only. THE RULE, written in the guard: `EVERY_STATE_PER_SIZE = 3`
+(the first three of each size in the corpus's own order, `f2-ledger-<size>-0` to `-2`) run every state of the module's table;
+the other seven of each size run `TWO_STATES`, "the owner's page" and "players at rest, stamped" (the module's `pagesOf`
+narrowed by name; the arm asserts the two are the table's and that each birth ran exactly the states it was given). THE SAME
+ARM, NOT A SECOND PIECE OF CODE, runs the whole table where `SECTION_LIST_LONG_RUN=1`.
+THE LONG RUN, ITS ONE COMMAND: `SECTION_LIST_LONG_RUN=1 sh scripts/gate-tail.sh npx vitest run tests/ui/sectionListLive.test.jsx`
+(owed again at the switch, where condition 10's reader runs it).
+| Run | Tests | Time |
+|---|---|---|
+| Every run, the narrowed file (01:30:57 to 01:33:37 UTC) | 24 of 24 | 159.26 s |
+| THE LONG RUN at this commit (01:39:30 to 01:44:46 UTC) | 24 of 24 | 315.34 s |
+THE PLANTS (edits of `src/components/organic/SectionList.jsx`, each run with the narrowed corpus arm IN, the file restored and its
+sha256 equal, 598c2d9f... before and after, read by `sha256sum`). Shown red here for the first time: the corpus arm was left
+out of every earlier plant's run for its time.
+| Plant | Red |
+|---|---|
+| G1, the row's options in the reverse order of the entries | 8: R1, the city's table arm, ALL SIX corpus arms; on births of the two-state arm too (`f2-ledger-city-3`: the owner's page and the players' at rest, each face) |
+| G2, every head's name carried in an attribute of the list (a withheld head's words on a players' page) | 3: the city's table arm, the corpus's town and metropolis arms; on births of the two-state arm too (`f2-ledger-metropolis-4`, `-6`: the players' at rest, each face) |
+No other arm moved; eslint on the file: clean.
+
+## FOR THE OWNER (old beside new, in a person's words)
+| Where | Old | New |
+|---|---|---|
+| Nothing a person sees, yet | | the list's own check now runs a shorter table every time and the whole table on demand |
+
+## FOR THE OWNER'S SIGNING
+Nothing of this sitting so far: no figure, record, budget or pin moved; nothing stored; no register row.
+
+## FOR THE JOINER
+`tests/ui/sectionListLive.test.jsx` runs its narrowed table in every run (about 160 s here); the whole table is the long run named
+in unit G, in no gate. Everything LOOK FRAME 4's "FOR THE JOINER" names stands.
+
+## RESUME PLAN (written 01:46 UTC; a successor starts here)
+1. `npm ci`; read this section whole; run by name the ten look files of AT SEATING, `sectionListLive` (narrowed), the eighteen
+   walkers (the base's 5 files and 10 tests, no more) and the signing tool (202 / 202).
+2. UNIT C2 (E-70 point 4 (b)): the guard's new arms on `dossierBarLive` red first, pushed alone; then the part's owner's face;
+   then its plants, each restored with its sha256 equal.
+3. UNIT M2, then UNIT R's measure, as the start file orders them.
+
 # LOOK FRAME 4 (the eighteenth chair; seated 22:57 UTC 2026-12-11; `git rev-parse HEAD` at seating: 69ccaf0b81c6cbae657db863cbac5eb108a22c17)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-4.txt` on the record (dd648dc54d; "written 22:53 UTC on
 2026-12-11"), with its seating message's four newer things (the order is the start file's: unit C, then unit A, then unit M;
