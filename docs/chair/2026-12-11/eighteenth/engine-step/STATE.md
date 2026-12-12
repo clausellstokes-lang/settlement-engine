@@ -109,21 +109,48 @@ NOT MEASURED (left for the successor, by the same tool): `readerBattery :: recor
 
 STOP AT 3A, sent to the chair: (1) is the supply lane's to cure before 3b; (2) and (3) need the chair's word on what a reader of the written form means, before any reader is changed.
 
-## RESUME PLAN (ENGINE STEP 3; a successor starts here alone)
+## THE CHAIR'S MESSAGES OF 20:01, 20:05 AND 20:15 UTC, HELD (written 20:38 UTC)
 
-Read COMMON, `prompts/START-ENGINE-STEP-3.txt`, this section, ENGINE STEP 2's and ENGINE STEP 1's below, and the record from E-128 to its end (E-132 holds this seat's seating). Then `npm ci`. Worktrees go outside the repository with `node_modules` linked (the walkers' report door `node scripts/check-writer-reach.mjs --report-to=<scratch path>` runs in any tree; `scripts/check-observed-shape-readers.mjs` refuses a shallow clone, so use the walker test by name).
+20:01 UTC: the base held; THE 307 GOLDEN ROWS SIGNED (factionWants alone); the walkers hold as signed; the presumedThings red is this lane's to cure, NOT YOURS lifted for the beekeeper's string alone.
+20:05 UTC: the printed-name find held; THE CURE IS THIS LANE'S, NOT YOURS lifted for the index of `src/data/supplyGoods.js` alone (each good's printed name indexed beside its names, for all 214; no name, recipe, law, walker, rule book or register moves); in a commit of its own, red first, with a test that every printed name resolves to its good alone and one that refuses a collision (a real collision is a STOP); measured old beside new (law 12 by label on `r2r-town-0` and the 720, the golden rows by hash, the five files, the walkers).
+20:15 UTC, 3A RULED: (a) the word-readers are sound and stay; tools and jewellery not iron or metal, pottery not clay, flour not grain, fine cloth not wool: ACCEPTED as content moved, named in 3b's proof; FIREWOOD IS KEPT for the charcoal burner: in `chainWorking.js :: houseWorksGood` the burner's word test takes "firewood", in a commit of its own, red first (an arm where a written "Firewood" meets the burner; plant the test without the word), its field proof naming every town it moves, for signing. (b) THE LUXURY BAND IS A CLOSED LIST OF GOODS, keyed by good, drafted from today's 36 rows by the chair's rules (i) to (v) (a good takes the class only where it is the luxury the label means; of several goods only the luxuries, never iron ore; a broader good takes none, "Dyed cloth" does not make finished cloth a luxury; a service none; a row naming exactly one good once printed names resolve gives it to that good); a row fitting no rule is a STOP on that row; its commit alone with a table old beside new (each row and its goods, base and after; the goods marked luxury on `r2r-town-0` and over the 720). (c) `revenuesOffTheLists` is unit 4's; nothing at 3b. The readers not measured are measured by `tools/u3a-forms.mjs` before 3b's first line; a reader that breaks is a STOP with its table. THE ORDER: the beekeeper string; the index; the firewood word; the remaining measure; the luxury list; then 3b. Each commit pushed alone with the walkers by name.
 
-BUILT AND PUSHED: the base (the merge `760cdb8051`; STATE, the signed walkers' reds by name, the golden rows by hash `05f669de0c`). Then 3a's measure (the commit after this line: `tools/u3a-forms.mjs`, `data/u3a-forms.md`). NOTHING OF THE PRODUCT CHANGED BY THIS SEAT.
+## THE BEEKEEPER STRING (BUILT, PUSHED `e97d697988`)
 
-OWED TO THE CHAIR'S WORD:
-1. The 307 golden rows of the merge (factionWants alone), for signing.
-2. `presumedThings.walker` red 1, the merge's: the beekeeper's sentence in the supply lane's `supplyRecipes.js` :228, reworded by `1f42d5e43c`. The supply lane's to cure.
-3. Item (1) above, the printed names: the supply lane's to cure before 3b.
-4. Items (2) and (3) above: the ruling on what the readers of the written form mean.
+`src/data/supplyRecipes.js` :228, the ruling text after "list G, the chair (16:48 UTC):" now reads "what it makes is its own, by its catalogue sentence". No recipe field moved. presumedThings red 1 at the base, then green 44 of 44; presumptionClasses 17 of 17; the five supply files whole (813 with the two walkers); writerReach and observedShapeReaders the signed set. PLANT: the old string, red; restored, sha256 `351dcacc...` equal.
 
-NEXT, AS THE CHAIR RULES: merge the account's lane at its tip by name at the unit's start. Finish the measure of the readers not measured (item NOT MEASURED), then build 3a as ruled: each reader that breaks gets its arm, red first, with plants and the proof by field (`tools/field-proof.mjs` against the push's parent: 0 towns moved). Push 3a alone with the three walkers by name. Then 3b: the writer as E-127 point 5 rules, amended by E-128 point 5. The demand pass's append retires; the field `economicState.factionWants` stays, written by the pass. The proof gives law 12's `wantRefused` count (52 on the 720 in SUPPLY 6's run) and its plain count (358), old beside new.
+## THE INDEX: BUILT, MEASURED, NOT PUSHED, AND A STOP (sent 20:32 UTC; awaiting the chair's word)
 
-EVERY PUSH: both walkers by name, red by exactly THE WALKERS' REDS SIGNED BY THE CHAIR above, presumptionClasses green; an identity beyond that list is a STOP. The five supply files, the 19 gate files, ratchet 167, strict 1113, lint 0 errors.
+BUILT in this seat's checkout as `19d0bdfce0` (and the tool `tools/s3-law12.mjs` as `fc2131d411` after it), NEITHER PUSHED: the session closes at its line, so both are lost with it. Their content is on the lane, inert, for the successor: the index's diff `data/s3-index-cure.patch.txt` (apply with `git apply`), the new test `data/s3-supplyPrintedNames.test.js.txt` (to `tests/joins/supplyPrintedNames.test.js`), and the tool (pushed here).
+
+| Step | Read |
+|---|---|
+| Collisions, measured first | none (no printed name shared, none a label of another good, none a compound name) |
+| The new test, at the base | red on exactly the 61 printed names; the collision cases green |
+| With the index | green 3 of 3; PLANTS: the index without the printed names red; a collision planted in the table (alum given the label "Coal") red; sha256 `3a864ca6...` equal after |
+| Golden rows by hash, `e97d697988` beside `19d0bdfce0` | 0 of 525 |
+| Law 12 over the 720 (`tools/s3-law12.mjs`) | imports, plain: 289 to 186 ("Paper" 93 and "Herbs" 10 resolve); imports, `wantRefused`: 52 to 52; exports, plain: 71 to 71. `r2r-town-0`: `wantRefused` 2 on imports, plain 0, UNMOVED |
+| Beyond law 12, the same cause (the records' labels "Paper" and "Herbs" now read as goods; `supply-account/tools/oldnew-run.mjs`) | law 1: 5778 to 5685; law 10: 7083 to 6990 (import:paper 239 to 149, import:herbs 34 to 31); law 3: 3211 to 3214 (paper 4 to 7). No list moved; houses by state unmoved |
+| THE STOP | `tests/joins/supplyGoods.test.js`, case (c) "no plural struck or added, no part of a word, no bracket struck, no sign split": RED 1. Its `held` set is each good's `names` and the compound names only, so 42 near-variants that are now printed names resolve ("copper", the first word of "copper ore"; "paper", "ale", "spices", ...). THE SUPPLY LANE'S TEST, outside the lift |
+
+PROPOSED to the chair, measured in scratch: ONE LINE of case (c): `held` counts each good's printed name beside its names (`flatMap((g) => [g.name, ...g.names])`). Then 0 near-variants resolve, and the printed names' own near-variants are checked as well: stronger, not weaker.
+
+## RESUME PLAN (ENGINE STEP 3, AT ITS CLOSE; a successor starts here alone)
+
+ENGINE STEP 3 CLOSES AT ITS CONTEXT LINE. Read COMMON, `prompts/START-ENGINE-STEP-3.txt`, this section and the rulings held above, ENGINE STEP 2's and ENGINE STEP 1's sections below, and the record from E-128 to its end. Then `npm ci`. Worktrees go outside the repository with `node_modules` linked. The walkers' report door is `node scripts/check-writer-reach.mjs --report-to=<scratch path>`; `scripts/check-observed-shape-readers.mjs` refuses a shallow clone, so use the walker test by name. A walker run reports its red cases in parallel order, so compare them sorted.
+
+PUSHED BY THIS SEAT: the base (merge `760cdb8051`, STATE `05f669de0c`); 3a's measure and STOP (`8f550b128a`); the beekeeper string (`e97d697988`); this close. NOTHING ELSE OF THE PRODUCT CHANGED.
+
+NEXT, IN THE CHAIR'S ORDER (fetch the record first: an entry newer than 20:38 UTC may rule the STOP above):
+1. THE INDEX: apply `data/s3-index-cure.patch.txt`, add the test from `data/s3-supplyPrintedNames.test.js.txt`, and, ON THE CHAIR'S WORD ONLY, case (c)'s one line as proposed. Show it red first at the base, the plants, and the gates; then measure again as in the table above; push it alone.
+2. THE FIREWOOD WORD (20:15 (a)).
+3. The remaining readers measured by `tools/u3a-forms.mjs` (STATE's "NOT MEASURED" list in unit 3a above); a reader that breaks is a STOP with its table.
+4. THE LUXURY LIST (20:15 (b)).
+5. 3b as briefed, its bar law 12 on imports at zero; the four LOST meanings of (a) named in its proof; law 12's `wantRefused` and plain counts old beside new.
+
+Merge the account's lane at its tip by name at each unit's start (parked at `a62f60a763`, already merged).
+
+EVERY PUSH: the three walkers by name (writerReach and observedShapeReaders red by exactly THE WALKERS' REDS SIGNED BY THE CHAIR above; presumptionClasses 17 of 17) and presumedThings, now green. Also the five supply files, the 19 gate files, ratchet 167, strict 1113, lint 0 errors.
 
 # ENGINE STEP 2
 
