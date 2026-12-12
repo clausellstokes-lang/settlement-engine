@@ -242,7 +242,7 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 .lk-verb__note { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--lk-launch-edge); }
 .lk-verbline:not(.lk-verbline--main) > .lk-verb__hint { display: none; }
 .lk-verbline:hover > .lk-verb__hint, .lk-verbline:focus-within > .lk-verb__hint {
-  display: block; position: absolute; left: 0; top: 100%; z-index: 2; width: max-content; max-width: 18rem; padding: 0.4rem 0.6rem;
+  display: block; position: absolute; left: var(--lk-hint-x, 0); top: 100%; z-index: 2; width: max-content; max-width: var(--lk-hint-width, 18rem); padding: 0.4rem 0.6rem;
   font-family: var(--_serif); font-size: var(--lk-t5); line-height: 1.45; color: var(--_ink-body); background: var(--_panel); border: 1px solid var(--_hairline);
 }
 .lk-verbline--main > .lk-verb__hint {

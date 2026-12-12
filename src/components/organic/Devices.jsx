@@ -518,6 +518,27 @@ export function SectionFold({ head, pill = null, open = true, id, headCase = DEV
 }
 
 /**
+ * A HINT'S PANEL STAYS INSIDE THE WINDOW (unit K6, E-71 point 5 (c)): when a verb's hint is shown (a pointer in, the focus
+ * in), it is placed by the "?"'s own measure (`pillTipPlace`, its horizontal part): as wide as its words or the window less
+ * 8 px a side, moved left or right so that the whole panel lies 8 px inside the window. Where it fits as it stands it keeps
+ * no offset and its own width, so the sheet's own values hold (`left: 0`, `max-width: 18rem`). The main verb's hint, static
+ * under the verb, is never placed.
+ * @param {{ currentTarget: HTMLElement }} event
+ */
+function placeHint(event) {
+  const line = event.currentTarget;
+  const tip = line && line.querySelector(':scope > .lk-verb__hint');
+  if (!tip || typeof window === 'undefined') return;
+  tip.style.removeProperty('--lk-hint-width');
+  tip.style.removeProperty('--lk-hint-x');
+  const q = line.getBoundingClientRect();
+  const r = tip.getBoundingClientRect();
+  const at = pillTipPlace(q, { width: r.width, height: r.height }, { width: window.innerWidth, height: window.innerHeight });
+  if (at.width < r.width) tip.style.setProperty('--lk-hint-width', `${at.width}px`);
+  if (at.left !== q.left) tip.style.setProperty('--lk-hint-x', `${at.left - q.left}px`);
+}
+
+/**
  * A quiet text control (a verb the page offers), set as an instrument, never a box. HANDED AN ADDRESS (`href`) it draws
  * an anchor, as it always has. HANDED AN ACTION (`onAction`, unit K2) it draws a real button with the same drawing (the
  * house's Button, its box unset, as the "?" is), and it can carry what the live rail and bar carry: `disabled` and `busy`
@@ -541,7 +562,8 @@ export function Verb({ children, launch = false, href = '#', onAction = null, id
   );
   if (!parts.length) return button;
   return (
-    <span className={cx('lk-verbline', main && 'lk-verbline--main')}>
+    <span className={cx('lk-verbline', main && 'lk-verbline--main')} onPointerEnter={hint && !main ? placeHint : undefined}
+      onFocus={hint && !main ? placeHint : undefined}>
       {button}
       {parts.map(([k, v]) => <span key={k} id={`${name}-${k}`} className={`lk-verb__${k}`}>{v}</span>)}
     </span>
