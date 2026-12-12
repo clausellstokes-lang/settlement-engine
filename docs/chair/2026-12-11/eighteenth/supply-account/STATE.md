@@ -424,6 +424,19 @@ whose `reach` is `here`, or that no house here needs (a need, not a use), or whe
 carries `road` and `food` on its output (the laws read the road from it). Red at the base 1 of 14; green 14 of 14 (62 of
 62 with the account); plants L11, L11b, L11c each red, the other eleven again, each red; sha256 EQUAL after.
 
+## A3: THE CITY ON THE COMMITTED TREE, THE CORPUS, AND POINT 6 (BUILT)
+
+THE CITY (`f677533224`, `data/sample-city.md`): the same imports with the same takers and the same exports as the table
+sent before 07:53; H1's 24 finished goods read `usedAsIs`; law 11's nine gone by H3; one stand-in mark new (the tailor's
+finished cloth, the weavers doing the work of a house batch 2 gave a recipe). THE CORPUS (`702929688e`, `data/corpus.md`):
+720 births; no house without a recipe; roads open 666 closed 54; food over 195, short 507, fed 18; houses sound 25,183,
+short 1,790, stopped 139. Breaches (unclassed): law 1 5,849; 2 10,964; 3 3,606; 4 1,108; 5 272; 6 0; 7 1,125; 8 75;
+9 1,285; 10 15,977; 11 356; 12 776. Lawful: law 1 condition 625, noRoad 487; law 2 service 6,030, noRoad 284, foodHeld 1;
+law 5 groundUnworkable 160. Held by the food record with the households alone: dairy 167, dates 26, cheese 13, ale 3,
+beer 3 (towns); held with no taker: malt 1. RECORDS WITH NO FOOD RECORD: 0. POINT 6 (the commit after this line): the
+adapter throws on a record with no food record; red at the base 1 of 11; green 11 of 11; plant A10 red, A1 to A9 again,
+each red; sha256 EQUAL after.
+
 ## RESUME PLAN (a successor starts here alone)
 
 READ this file whole, the start file and `COMMON-EIGHTEENTH.md` on the record (`lane/chair-2026-11-08`), the record's

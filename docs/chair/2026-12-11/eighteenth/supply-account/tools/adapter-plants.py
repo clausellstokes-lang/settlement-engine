@@ -14,6 +14,7 @@ PLANTS = [
   ('A7 the intended stress not read', "  const stresses = [...arr(config.stressTypes), ...arr(config.intendedStressTypes)];", "  const stresses = [...arr(config.stressTypes)];"),
   ('A8 the houses in the order given', "  const houses = [...at.keys()].sort(byCode)", "  const houses = [...at.keys()]"),
   ('A9 a stopped row read as at work', "    const stopped = effectiveStatus(row) !== STATUS_ACTIVE || houseStoppedBySiege(r, row);", "    const stopped = houseStoppedBySiege(r, row);"),
+  ('A10 a record with no food record read as fed', "  if (!fr || typeof fr !== 'object') throw new Error(", "  if (false) throw new Error("),
 ]
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 orig = open(F).read(); h0 = sha(F); ht = sha(T); bad = 0

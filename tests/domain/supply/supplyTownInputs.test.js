@@ -7,7 +7,8 @@ import { describe, it, expect } from 'vitest';
 import { supplyTownInputs, MAGICAL_TRADE_IDS } from '../../../src/domain/supply/supplyTownInputs.js';
 import { supplyAccount } from '../../../src/domain/supply/supplyAccount.js';
 
-const rec = ({ tier = 'town', route = 'road', terrain = 'plains', houses = [], native = [], depleted = [], stress = [], intended = [], lines = [], food, magicExists } = {}) => ({
+const FED = { growsMoreThanEats: false, band: 'secure', normalImportPct: 0 };
+const rec = ({ tier = 'town', route = 'road', terrain = 'plains', houses = [], native = [], depleted = [], stress = [], intended = [], lines = [], food = FED, magicExists } = {}) => ({
   tier,
   config: { tradeRouteAccess: route, terrainType: terrain, nearbyResources: native, nearbyResourcesNative: native, nearbyResourcesNativeDepleted: depleted, stressTypes: stress, intendedStressTypes: intended, ...(magicExists === false ? { magicExists: false } : {}) },
   institutions: houses,
@@ -77,14 +78,14 @@ describe('the road: the whole partition', () => {
 });
 
 describe('the food input', () => {
-  it('over where the record offers a surplus; short where a gap remains or food comes in; else fed; fed with no record', () => {
+  it('over where the record offers a surplus; short where a gap remains or food comes in; else fed; a record with none refused', () => {
     const f = (food) => supplyTownInputs(rec({ food })).input.food;
     expect(f({ growsMoreThanEats: true, band: 'secure', normalImportPct: 0 })).toBe('over');
     expect(f({ growsMoreThanEats: true, band: 'famine', normalImportPct: 0 })).toBe('short');
     expect(f({ growsMoreThanEats: false, band: 'pressured', normalImportPct: 0 })).toBe('short');
     expect(f({ growsMoreThanEats: false, band: 'secure', normalImportPct: 12 })).toBe('short');
     expect(f({ growsMoreThanEats: false, band: 'secure', normalImportPct: 0 })).toBe('fed');
-    expect(f(undefined)).toBe('fed');
+    expect(() => f(null)).toThrow(/food record/);
   });
 });
 

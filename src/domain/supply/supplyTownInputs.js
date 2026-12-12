@@ -17,7 +17,7 @@
  *            reaches (`facts/tradeReach.js :: minorRoutesReach`), else closed; else open.
  *   food     from `economicState.foodSecurity.foodRecord`: `over` where `foodSurplus.js :: offersFoodSurplus` holds;
  *            `short` where a gap remains (famine, deficit, import dependent, pressured) or ordinary supply brings food in
- *            (`normalImportPct` above zero); else `fed` (and `fed` where the record keeps no food record).
+ *            (`normalImportPct` above zero); else `fed`. A record with no food record is refused (it throws).
  *
  * Pure: no randomness, no clock, no write; the same record gives the same bytes (every list sorted).
  */
@@ -93,11 +93,11 @@ export function supplyTownInputs(record) {
   else if (isTradeRouteDisconnected(route)) road = minorRoutesReach({ route, tier, siege }) ? 'open' : 'closed';
 
   const fr = econ.foodSecurity && typeof econ.foodSecurity === 'object' ? econ.foodSecurity.foodRecord : null;
+  // THE FOOD RECORD IS REQUIRED (the chair's ruling of 07:58 UTC, point 6: no record of the 722 lacks one), as the account requires `food`.
+  if (!fr || typeof fr !== 'object') throw new Error('supplyTownInputs: the record keeps no food record (economicState.foodSecurity.foodRecord)');
   let food = /** @type {'over' | 'short' | 'fed'} */ ('fed');
-  if (fr && typeof fr === 'object') {
-    if (offersFoodSurplus(fr)) food = 'over';
-    else if (GAP_BANDS.includes(String(fr.band)) || Number(fr.normalImportPct) > 0) food = 'short';
-  }
+  if (offersFoodSurplus(fr)) food = 'over';
+  else if (GAP_BANDS.includes(String(fr.band)) || Number(fr.normalImportPct) > 0) food = 'short';
 
   return { input: { tier, houses, grounds, place, road, food }, unresolved: [...new Set(unresolved)].sort(byCode) };
 }
