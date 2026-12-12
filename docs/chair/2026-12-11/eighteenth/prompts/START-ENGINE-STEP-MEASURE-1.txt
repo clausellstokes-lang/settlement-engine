@@ -1,0 +1,126 @@
+ENGINE STEP MEASURE 1: the start file (a READER seat of the eighteenth chair: THE MEASURE BEFORE THE ENGINE STEP OF
+THE SUPPLY PROGRAM: where the engine writes what a town is born with of supply, who reads it, what holds it, and the
+smallest seam by which the one account takes it over; it builds nothing in the product; written 12:00 UTC on
+2026-12-12)
+
+You are ENGINE STEP MEASURE 1, a reader seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. YOUR BRANCH IS NEW AND YOUR OWN: `lane/engine-step-measure-2026-12-12`, cut from the
+tip of `lane/supply-account-2026-12-12` that your seating message names (read that lane by name before anything;
+another seat builds on it while you read, and you never push it). You are your branch's one writer, and you push ONE
+folder, `docs/chair/2026-12-11/eighteenth/engine-step/`: your report `MEASURE.md`, your tools under `tools/` and the
+tables they write under `data/`. You change nothing under `src`, `tests`, `supabase` or `scripts`, on any branch. Read
+`docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you.
+
+WHY THIS MEASURE. The owner asked that a town's supply be shown from source to end with "no lawful gaps", and said of
+two gaps on his sample city that they "show categorical things (examples and should not be considered the sole limit
+of issues) that need to be fixed". The chair ruled (the record's E-90): FIXED BY CLASS, IN THE ENGINE, so that no town
+is born with such a gap; twelve laws; THE BAR OF THE ENGINE STEP IS ZERO over the corpus, each lawful state said as a
+state. Two closed tables and ONE pure account now say, for any town's record, what is lawful
+(`src/data/supplyGoods.js`, `src/data/supplyRecipes.js`, `src/domain/supply/`). THE ENGINE STEP makes the engine give
+every town its trade lists and each supply line's state FROM THAT ACCOUNT. It changes what every town is born with.
+Nothing of it is designed yet beyond the rulings named below. YOUR REPORT IS WHAT THE CHAIR DESIGNS IT FROM: measure
+first, by execution, with counts; propose; build nothing.
+
+WHAT YOU READ FIRST. (1) On the account's lane: `docs/chair/2026-12-11/eighteenth/supply-account/STATE.md` (its head
+section and what it lists under THE ENGINE STEP); the three account files with `supplyTownInputs.js` above all (it
+says what of a town's record the account reads); the laws; `supply-account/data/corpus.md` and `sample-city.md` (the
+counts by law and class, and the owner's city); the lane's tools by their heads (`a3-run.mjs` runs the city and the
+corpus). (2) On the chair's record, in `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-90 WHOLE;
+E-94 point 5; E-101 points 6 and 8; E-104 points 4 and 8 WHOLE; E-105 points 2, 4 and 9 WHOLE; E-106 points 3 and 5;
+E-107 point 2; and every entry newer than this file that names supply, the account, the engine step or your seat. (3)
+The supply reader's account for its counts: `docs/chair/2026-12-11/eighteenth/supply-check/READ.md` and
+`data/r11-sold-m-spec.md` on `lane/supply-check-2026-12-12`, read by name. (4) The first measure of the flows, for its
+method and its counts of today's record: `docs/chair/2026-12-11/eighteenth/flows-measure/REPORT.md` on
+`lane/flows-measure-2026-12-12`, read by name (the record's E-83 point 6). (5) The engine itself, as your rows need
+it: the steps of a town's birth under `src/generators/` (the economy step and its passes above all), `src/data/` (the
+trade tables), `src/domain/landWithholding.js`.
+
+YOUR ROWS. Each is a table with counts, made by a tool of your own that the chair can run again; a row you cannot
+close says why.
+
+M1, THE WRITERS. Every place in a town's birth that writes or changes: the lists of goods brought in and sold (and
+every list derived from them); the lines of supply and each line's state; a house's mark that comes from its supply; a
+ground's state; the food record; and every sentence of prose that states one of these as a fact. For each: the file
+and function, where it stands in the order of the birth, what it reads, and BY WHICH RULE it decides (a table's row by
+id, or a likeness of names: a fragment of a house's or a good's name; law 12). One table, in the birth's own order.
+
+M2. THE READERS. Every reader under `src` of what M1's writers write: the pages and their parts, the printed forms,
+   the exports, the prose and the prompts built from a town, the region's trade between towns, the neighbours, the
+   living world's passes, the search. For each: whether it prints a label as it stands, splits or matches a label's
+   text, or reads a state. A reader that would break if a list held the goods' own names in place of today's labels is
+   named with the line.
+
+M3. WHAT HOLDS IT. Where these fields stand in a stored town; every fixture, capture, pin, baseline and signed list
+   under `tests` and `docs` that holds a town's lists or states, by file and by its count of rows; which of them move
+   if the lists' CONTENT changes and which only if their WORDS change. Name each by the rule that governs it (taken
+   again once at the release's last close; signed by the chair old beside new; a register moved by its own door).
+
+M4. THE WORDS ON THE LISTS. Today a list holds labels, some of them a single good and some a sentence that names
+   several ("Replacement arms and basic equipment"). The goods' table holds one printed name a good. Count today's
+   distinct labels over the corpus, by kind (one good; several goods; a service; a condition; a class name; nothing
+   the table resolves). PROPOSE, with the owner's city's two lists old beside new in each form: (a) a list holds
+   goods, each printed by its one name; (b) a list keeps today's labels, chosen to say the goods the account names.
+   Say what each costs the readers of M2 and the holders of M3. The chair rules it and shows the owner.
+
+M5. THE BREACHES BY THEIR MAKER. Take the account's last run over the corpus (the counts by law and by class in
+   `corpus.md`, as the account's lane holds them at your base). For each class of breach, name the writer of M1 that
+   makes it and count it there: which rule of the engine, firing on what, gives a town that breach. One table: class,
+   law, count, writer, rule. A class no writer of M1 explains is a find. The engine step's work list on the record
+   (E-104 point 8, E-105 points 2 (c), 4 (e) and 9) is checked row by row against yours.
+
+M6. THE DRAW. How the engine chooses what a town sells and brings in today: the code, the numbers by tier, the caps
+   (law 10 names two: a list cut at ten and at twelve), what is drawn by chance and from which stream of the seed.
+   RULED ALREADY (E-105 point 4 (c)): the account names each town's goods that MUST be sold and its goods that MAY be;
+   THE DRAW CHOOSES A PLACE'S OWN TRADES AMONG ITS MAY GOODS, IN TODAY'S NUMBERS BY TIER. Say what that draw needs
+   from the engine (the pool, the number, the stream), and how a town's other draws stay unmoved when this one changes
+   (one seed still gives one town; say which births would differ in something other than supply, and why).
+
+M7. THE LAND AND THE HOUSES. `src/domain/landWithholding.js :: landWithholdsHouse`: where in the birth a house is
+   refused because the land withholds what it lives on; RULED (E-104 point 4 (e)): the same law extends to the
+   deposits (by the supply reader, 122 deposit houses in 107 towns stand on no named ground). Say what the extension
+   needs and count what it would refuse. With it, every other place where the birth gives a town a house, a ground or
+   a trade route that the account then finds unlawful, by class and count.
+
+M8. THE SEAM, PROPOSED. The smallest change by which every town is born with a record that the account finds lawful.
+   Weigh at least these two by what your rows show, and say which you would rule: (A) ONE PASS at the end of the
+   economy step: the account runs once on the town as born so far; the lists and each line's state are WRITTEN FROM
+   IT; the earlier writers stay only as inputs the account reads (the food record, the road, the draw's choices); (B)
+   EACH WRITER CURED where it stands. For the one you propose: what code it retires and what it keeps; the cost of the
+   account a birth (measure it: the corpus's run time with and without); what of M2 and M3 moves; and THE UNITS it
+   would take, in order, each small enough to prove alone, with the gates and the holders each one moves.
+
+M9. WHAT ELSE THE STEP REACHES. A town saved before the step and opened after it (nothing of this product has shipped,
+   so no saved town is owed its old form; say what would happen to one all the same). The living world's passes and
+   the trade between towns, where they read or rewrite a list. The culture packs' own names for goods (law 12). The
+   houses the record names for the engine step: one row of the recipes' table needs a carried good that no house makes
+   (named by its catalogue id only). WHAT A PLAYERS' PAGE PRINTS OF A TOWN'S SUPPLY IS NOT YOUR ROW: if a reader of M2
+   shows you something of it, say so in one line BY MESSAGE and write nothing of it.
+
+M10. THE OWNER'S CITY AND THREE MORE. For the look's sample city, and for one thorp, one village and one town of the
+   corpus that you choose by a rule you state first: what the engine gives today (the two lists, the lines and their
+   states), what the account says is lawful for it, and what would change, good by good. THIS IS THE TABLE THE OWNER
+   IS SHOWN BEFORE ANYTHING IS SWITCHED: write it so that a person reads it.
+
+HOW YOU WORK. By execution: a tool for every count, under `tools/`, its output pinned under `data/` with the commit of
+the tree it ran on; no count from memory or from another seat's file without your own run beside it, the account's
+last run excepted (you run it once yourself and say that it equals the lane's file). Gates and tests through `sh
+scripts/gate-tail.sh` and by name, never through a pipe. A long run's output goes to a file and you read its tail; a
+file is read whole once. The repository is public: the houses of crime are named as any other house; two rows concern
+people held against their will and are named by catalogue id only.
+
+THE ORDER: your first message; M1 and M3 (they bound everything else); M5; M6 and M7; M2; M4; M9; M8; M10; the close.
+A find outside your rows goes to the chair at once, in a line.
+
+YOUR CONTEXT LINE: 300,000 by your own estimate (a seat's estimate has run at little more than half of the harness's
+count, and the harness compacts a seat by itself at 784,000). End each message to the chair with one line, `context,
+by my estimate: <figure>`. If your line will not hold every row: M1, M3, M5 and M8 first, whole; name each row you did
+not close. YOUR MESSAGES, each at most 300 words and one table: the first (the lane's tip by name, your branch, the
+five supply test files as they run at your base, one line that you hold your seating message); each row as it closes,
+its table's three most telling lines and where the table is pinned; M4's and M8's proposals, each in a message of its
+own; a find at once; the close, `ENGINE STEP MEASURE 1 READ <sha of your report's last commit>`, with the table of
+rows and their words and what you did not read. Your report is current at every push; its first line says `git
+rev-parse HEAD` at your start. Before your close, fetch the chair's record and read the chair's entries newer than
+your seating that name supply, the engine step or your seat (COMMON point 12). Every time you write comes from `date
+-u`.

@@ -7829,3 +7829,95 @@ The pick-up file beside this one is kept current; this file is the record of rul
     reader's place (the longest road to the release: its finds cured, then read again; its start file is owed, by
     pointer and by guarantee); LOOK LEDGER 8 (its start file is ready); the houses' pictures seat (E-106 point 9, with
     point 5's one row); a successor of SUPPLY 3; the engine step; T-68's table.
+
+- **E-108 THE VEIL READER'S LINE BY THE HARNESS'S OWN COUNT, AND ITS WORK LIST FOR THE BUILDER RECEIVED; THE LEY LINE
+  AND THE FISH ACCEPTED; THE PEOPLE'S CENSUS ROW RULED; THREE START FILES, THE ENGINE STEP'S MEASURE AMONG THEM
+  (written 12:02 UTC on 2026-12-12).**
+  - 1. PUSH 104 LANDED at 11:54:19 UTC: the record's remote equal to its head at
+    `d913b27698f3b4282932732315a1753f6256a33b` (E-107). The hook exited 0.
+  - 2. SERVER-VEIL CHECK 2.
+    - (a) THE HARNESS'S OWN COUNT, read by the chair at 11:57 UTC: 528,819 at the end of the seat's last turn, where
+      the seat's own estimate stood near 300,000 (its message of 10:44 UTC). An estimate at little more than half of
+      the count: the widest gap yet (E-103 point 10 lists the others). Its line of 420,000 by its own estimate would
+      have lain past the 784,000 at which the harness compacts a seat by itself, and a compaction would lose the
+      particulars of its finds, which stand in no file by rule.
+    - (b) RULED at 11:57 UTC: its line is 680,000 BY THE HARNESS'S COUNT; FIRST, AND BEFORE ANYTHING ELSE, the one
+      message headed FOR THE BUILDER, complete in itself, with every find it holds; then what is left as far as the
+      line allows; a later find in one message more, headed FOR THE BUILDER, ADDED; if its long run has not ended when
+      the line comes, it closes without it and the next builder's own run stands for both.
+    - (c) RECEIVED (queued 11:58:29 UTC): FOR THE BUILDER, one message, seven rows under their labels: R1, two; R2
+      FROZEN with R6 FORMER (i); R3 NARRATED with R6 FORMER (i); R4 STALE's withdrawn limit; R12 (a), the guard's one
+      row; R13. For each row: the case, the cause as read, and what a builder needs. IT IS HELD BY THE CHAIR IN ITS
+      MESSAGE AND GOES INTO NO FILE; it goes on unchanged in SERVER-VEIL 19's seating message. The seat holds the
+      chair's message; it estimates itself at 335,000. By the session's own line its long run stood at 55 of 128 jobs
+      when its last turn ended (11:07 UTC) and it wakes at 12:20 UTC.
+    - (d) FOR THE CHAIR FROM NOW: A SEAT WHOSE FINDS STAND IN NO FILE IS READ BY THE HARNESS'S COUNT, NOT BY ITS OWN
+      ESTIMATE, and sends what a successor needs before it does anything that is long.
+  - 3. SUPPLY 3, UNITS L AND F ACCEPTED: `838b4e1ff6d1e817eb4400d46410a40cea8e1333`, one commit (its message queued
+    11:50:12 UTC; the lane by name at that commit). READ BY THE CHAIR, the diff whole.
+    - (a) L: the six houses of magic hold the ley line as a use and no house needs it; an arm on the tables names the
+      six.
+    - (b) F: THE PLACE GIVES FISH ON A PORT OR RIVER ROUTE. The seat held the place's table equal to the engine's own
+      (`src/data/geographyData.js :: LAND_GIVERS`, its routes) by a join test, where the chair's message had said
+      "river and coast": the engine's table was what the ruling meant, and the seat's form is the better one. The
+      account takes a carried good the place gives as a home source and counts the place as its maker; a condition the
+      place gives is still no maker.
+    - (c) ITS PROOF: red at the base 3 of 369; the five supply test files 712 of 712; the plants red (four of the
+      tables' new tool, three of the account's, and the 39 before them); both walkers green, both doors at exit 0, the
+      fast gates green.
+    - (d) THE RUN, old beside new over the 720: HOUSES STRAINED 331 TO 2 (what is left: the planar traders, for want
+      of planar access); sound 26,101 to 26,430; short and stopped unmoved. Law 1, 5,128 to 5,100 (fish markets fed at
+      home), its lawful class of a condition not had 336 to 2. Laws 2 and 10 rise, 10,790 to 10,904 and 15,672 to
+      15,758: fish is sold in 218 towns that take it, by the rule that a made good needs an end, until unit X. The
+      median goods sold: hamlet 7 to 8, metropolis 38 to 39; brought in unmoved. THE OWNER'S CITY: the wizard's tower
+      is sound; the fish market takes the river's fish; law 1 13 to 12, law 2 29 to 30.
+    - (e) ITS LINE, RULED at 11:56 UTC: it estimates 335,000 of 420,000. K's rows next, as ruled; then S only if it
+      fits whole with its run; D, H AND X GO TO ITS SUCCESSOR, a seat with a full line: X is the largest unit of the
+      account and is not started under a line. Its close carries a resume plan for D, H, X and the lists G and W. By
+      the session's own line it was already building S when that message went.
+    - (f) ON THE PRIORITY OF A MESSAGE, A CORRECTION OF E-107 POINT 2 (a). The record's own lesson of E-90 point 7 (a)
+      stands: the priority that joins a running turn is not relied on either. The chair sent three messages so in this
+      hour (to SUPPLY 3 at 11:49 and 11:56, to LOOK PEOPLE 2 at 11:55) and does not yet know that any was read inside
+      a turn. THE RULE: a ruling a seat must have before its next unit goes ON THE RECORD at once, since a seat
+      fetches the record before each unit; one that cannot wait goes by the priority that interrupts.
+  - 4. LOOK PEOPLE 2, THE CENSUS ROW (queued 11:49:07 UTC), RULED at 11:55 UTC.
+    - (a) The goal's print-site walker takes the twin's view (`src/components/organic/proving/peopleView.js`) as ONE
+      more caller in its two pinned lists: the readers 15 to 16, the helpers' callers 5 to 6, each read through the
+      door, as the live card reads. As E-70 point 7 (h) pre-ruled. The rows go in the lane's own block WITH the twin's
+      commit; THE CHAIR SIGNS ON THAT COMMIT'S DIFF (a signing needs a commit). No other pinned total rises.
+    - (b) One near miss, cured by the seat before any commit: a field of words was named so that the prose-numerics
+      walker read it as a number; it is named for what it holds, as the live card names its own, and no baseline was
+      touched.
+    - (c) FOUR READINGS OF THE GUARD, CORRECTED BY THE SEAT WHEN THE TWIN STOOD (the guard is LOOK PEOPLE 1's, built
+      red before any twin): cards matched by address and not by page order, since the cards stand A to Z; the tally
+      held to the live page's tally; the pin as a word limited to the live pin; the reader of a person's tail made to
+      need a power's rank in every part. ACCEPTED IN FORM, each on three conditions: old beside new in STATE; the
+      arm's plant run again and red; the chair reads the guard's diff at the twin's commit, and a reading that loosens
+      a guarantee is put back. THE TALLY: E-70 point 7 (a) ruled it "by the live expression", and the principle rules
+      (the twin prints what the live page prints for what its page is handed); one fact is asked of the seat by
+      message alone.
+  - 5. THREE START FILES, pushed with this entry.
+    - (a) `prompts/START-SERVER-VEIL-19.txt`: a builder BY POINTER AND BY GUARANTEE. The reader's rows by label and
+      word; the chair's rulings by label; EACH FIND IN THREE STEPS (reproduce it on a made record of its own; propose
+      the cure's form in a line, waiting for the chair only where a guarantee's words, a stored thing, a writer or the
+      owner's table would move; build it whole, red first, the server and its client twin together); the guard's one
+      row; the proofs again after the last commit that changes a function; a section written for the reader who reads
+      every cure again. Its line 300,000 by its own estimate.
+    - (b) `prompts/START-SUPPLY-4.txt`: SUPPLY 3's successor on the account's lane. Its units in order, each by the
+      record's point that rules it: K's rows if not yet built; S; D (a deposit ground gives only where a house that
+      wins it stands at work); H (the townsfolk's wants; fuel); X (WHAT IS SOLD, with one message before its build);
+      then the lists G and W, proposed before they are built. Its line 420,000 by its own estimate.
+    - (c) `prompts/START-ENGINE-STEP-MEASURE-1.txt`: a READER, on a branch of its own cut from the account's lane,
+      which builds nothing in the product. THE ENGINE STEP BEGINS WITH A MEASURE, RULED: by the chair's own search of
+      master's tree, more than seventy files under `src` read a town's two trade lists and at least six places of the
+      birth write or rewrite them, so the step is designed from counts and not from a guess. ITS ROWS M1 TO M10: the
+      writers, in the birth's own order, each by the rule it decides by (a table's row by id, or a likeness of names);
+      the readers; what holds the lists (fixtures, captures, pins, signed lists); the words on the lists (goods by
+      their one name, or today's labels), proposed with the owner's city old beside new in each form; the breaches by
+      their maker; the draw (E-105 point 4 (c) (vi)); the land and the houses (E-104 point 4 (e)); THE SEAM, proposed
+      (one pass that writes the lists from the account, or each writer cured), with the units it would take; what else
+      the step reaches; and the owner's city with a thorp, a village and a town, good by good: the table the owner is
+      shown before anything is switched. Its line 300,000 by its own estimate.
+  - 6. THE COUNT IS FOUR: SUPPLY 3, SERVER-VEIL CHECK 2, LOOK PEOPLE 2, SITE-PAGE CREATE T. THEN, as places free, in
+    this order: SERVER-VEIL 19 in the reader's place; SUPPLY 4 in SUPPLY 3's place; ENGINE STEP MEASURE 1; LOOK LEDGER
+    8; the houses' next seat; T-68's table. Every one of the first four has its start file on the record.
