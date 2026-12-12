@@ -72,7 +72,8 @@ import { SUPPLY_GOODS, CARRIED_KINDS } from './supplyGoods.js';
 // so its own need of them goes); the weavers make canvas and linen TO ORDER, the glassmakers and the glassblower glass TO
 // ORDER; the later members never reached struck (staves, shafts, coin blanks, cut gems, paper materials, rags); pig iron
 // and palm products struck; the druids and the elder grove council use the grove's ritual components and sacred wood, the
-// woodcarver sacred wood.
+// woodcarver sacred wood. UNIT AF (E-123 point 2 (b), form (a)): animal feed, the one row W held, is raw and given by grazing
+// land, alpine pasture, grain fields and the fertile floodplain; no house makes it.
 const recipe = (r) => Object.freeze({
   ...r,
   ...(r.wins ? { wins: Object.freeze([...r.wins]) } : {}),
@@ -639,7 +640,7 @@ export const SUPPLY_RECIPES = Object.freeze({
 
 /** One entry a ground of RESOURCE_DATA. @type {Readonly<Record<string, Readonly<SupplyGround>>>} */
 export const SUPPLY_GROUNDS = Object.freeze({
-  alpine_pasture: ground(['wool', 'livestock', 'dairy', 'raw_hides', 'pasture'], ['grazing_land']),
+  alpine_pasture: ground(['wool', 'livestock', 'dairy', 'raw_hides', 'pasture', 'animal_feed'], ['grazing_land']), // unit AF: animal feed
   ancient_grove: ground(['herbs', 'honey', 'sacred_wood', 'ritual_components'], ['foraging_areas']),
   ancient_ruins: ground(['recovered_artefacts', 'rare_texts'], []),
   camel_herds: ground(['camels', 'livestock', 'dairy', 'wool', 'raw_hides'], ['grazing_land']),
@@ -649,13 +650,13 @@ export const SUPPLY_GROUNDS = Object.freeze({
   deep_harbour: ground(['harbour', 'sea_access'], []),
   defended_pass: ground(['mountain_pass', 'strategic_position', 'trade_access'], []),
   desert_salt: ground(['salt'], ['salt_flats']),
-  fertile_floodplain: ground(['grain', 'livestock', 'farmland'], ['grain_fields', 'grazing_land']),
+  fertile_floodplain: ground(['grain', 'livestock', 'farmland', 'animal_feed'], ['grain_fields', 'grazing_land']), // unit AF: animal feed
   fishing_grounds: ground(['fish'], []),
   foraging_areas: ground(['herbs', 'honey'], []), // list G: beeswax the beekeeper's
   gemstone_deposits: ground(['gems'], []),
   glass_sand: ground(['glass_sand', 'sand'], []),
-  grain_fields: ground(['grain', 'flax', 'hops', 'farmland'], []),
-  grazing_land: ground(['livestock', 'wool', 'dairy', 'raw_hides', 'pasture'], []),
+  grain_fields: ground(['grain', 'flax', 'hops', 'farmland', 'animal_feed'], []), // unit AF: animal feed
+  grazing_land: ground(['livestock', 'wool', 'dairy', 'raw_hides', 'pasture', 'animal_feed'], []), // unit AF: animal feed
   hot_springs: ground(['hot_springs', 'healing_waters'], []),
   hot_springs_mineral: ground(['hot_springs', 'mineral_salts', 'alum', 'sulfur'], []),
   hunting_grounds: ground(['game_meat', 'furs', 'raw_hides', 'hunting_trophies', 'feathers'], ['grazing_land']),

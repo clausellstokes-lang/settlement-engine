@@ -1,3 +1,52 @@
+# SUPPLY 6: STATE (the one supply builder of the eighteenth chair; this section first)
+
+e9cab506d606293c1457ddda5acfd924c6e46986
+
+Seated by pointer on `lane/supply-account-2026-12-12`, its one writer from now; the lane by name at the expected tip
+above. The checkout stood at `0879a6906a` (a strict ancestor, 50 behind, nothing ahead, clean): fetched by the explicit
+refspec, fast-forwarded with --ff-only; HEAD equal letter for letter. Start file `prompts/START-SUPPLY-6.txt` on the record
+at `821b4f421f` (its first paragraph ends "written 17:22 UTC on 2026-12-12)"). SUPPLY 5's sections follow below, whole.
+
+## THE BASE (sent 17:30 UTC)
+
+| Check | Result |
+|---|---|
+| The five supply test files by name | 743 of 743 |
+| Type ratchet | 167, ceiling 167, exit 0 |
+| Domain strict | 1113, ceiling 1113, exit 0 |
+| Lint | exit 0 (0 errors; warnings outside the lane) |
+| Red at the base | none |
+
+## UNIT AF: ANIMAL FEED, RULED FORM (a) (E-123 point 2 (b)) (BUILT, the commit after this line)
+
+TABLES: animal feed re-kinded RAW (fodder, hay and grain as the land gives it), moved to the raw goods; given by grazing
+land, alpine pasture, grain fields and the fertile floodplain (appended to each ground's gives); no house makes it. The arm of
+W takes it out of `W_HELD`, which is now empty. A join arm reads the rows (raw; exactly the four grounds; no maker). An account
+arm on the real tables: a pasture village's stable yard takes the pasture's feed at home and is sound, nothing brought in for it
+(grain is brought in for the townsfolk alone); with no stable, the alpine pasture's feed is a MUST sale (`noTaker`).
+
+| Step | Result |
+|---|---|
+| Red at the base | 3 of 745 (the arm of W, the join arm of AF, the account arm), each for its own reason; the corrected account arm red again on the old tables (restored, sha256 equal) |
+| Green | the five supply test files 745 of 745 |
+| Plants | `gw-plants.py` AF1 to AF5 each red (feed worked again; the grazing land, then the grain fields, give none; a fifth ground gives it; the farmland makes it), G1 to G9 and W1 to W12 red again; sha256 EQUAL after (goods `394211a8...`, recipes `bfa6e414...`, account `4ac0e0b4...`) |
+
+TWO LINES OF THE ACCOUNT ARM CORRECTED BEFORE GREEN, NEITHER A LOOSENING: the makers' shape is the account's own
+(`{ key, kind }`), and grain IS brought in for the townsfolk's bread in a village with no grain fields, so the line holds its
+takers equal to the townsfolk alone (the stable is fed at home).
+
+THE RUN AGAIN (`data/AF-run.md`, old `e9cab506d6`): 191 towns' lists move, every move animal feed. SOLD from 39, 27, 29, 25,
+8, 4 towns (132; SUPPLY 5's count: a MUST sale in 132); BROUGHT IN at town, city and metropolis 45, 58, 65 to 40, 31, 38
+(SUPPLY 5's count: 40, 31, 38). Law 10 6,958 to 7,031 (132 sales today's lists lack, 59 fewer imports they carry); law 2 1,180
+to 1,312 (the same 132, the engine step's lists to write) and its lawful `noRoad` 234 to 250 (16 towns with the road closed
+make feed no one there takes); law 1 5,778 to 5,719 (the stables' feed brought in no longer); houses short 487 to 486 (one
+stable district fed at home). Medians sold 4, 4, 5, 5, 7, 5 to 4, 5, 6, 5, 7, 5 (the hamlet and the village by one, as the
+count said); brought in at city and metropolis 20, 21 to 19, 20.
+
+THE COUNT BESIDE SUPPLY 5'S (`af-count.mjs` on the built tables, its "today" column): MADE in 44, 57, 73, 43, 71, 73 towns
+(361; SUPPLY 5's form (a): 361); a MUST sale in 39, 27, 29, 25, 8, 4 (132; 132); brought in at town, city and metropolis
+40, 31, 38 (40, 31, 38). Equal row for row. (Its two form columns now add the feed a second time and read the same.)
+
 # SUPPLY 5: STATE (the one supply builder of the eighteenth chair; this section first)
 
 a32e9da9a2b1f96b150a4275650d99ae8fa12666

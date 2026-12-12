@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gw-plants.py (SUPPLY 5, lists G and W): each plant breaks one table one way, runs the five supply test files by name
+"""gw-plants.py (SUPPLY 5, lists G and W; SUPPLY 6, unit AF): each plant breaks one table one way, runs the five supply test files by name
 through scripts/gate-tail.sh, restores the file and shows its sha256 equal. Run from the repository root."""
 import hashlib, subprocess, sys
 GOODS = 'src/data/supplyGoods.js'
@@ -28,6 +28,12 @@ PLANTS = [
   ('W10 mead back in the townsfolk\'s drink', ACC, "goods: Object.freeze(['ale', 'beer', 'wine'])", "goods: Object.freeze(['ale', 'beer', 'mead', 'wine'])"),
   ('W11 the woodcarver uses no sacred wood', REC, "const R_WOODCARVER = recipe({ uses: [['sacred_wood']], needs:", "const R_WOODCARVER = recipe({ needs:"),
   ('W12 refined precious metals not of the far road', GOODS, "'Precious metals (local gold and silver veins exhausted)'], { farRoad: true }),", "'Precious metals (local gold and silver veins exhausted)']),"),
+  # UNIT AF (SUPPLY 6; E-123 point 2 (b), form (a)): animal feed raw, given by the four grounds.
+  ('AF1 animal feed worked again', GOODS, "  animal_feed: good('Animal feed', 'raw', ['animal feed']),", "  animal_feed: good('Animal feed', 'worked', ['animal feed']),"),
+  ('AF2 the grazing land gives no animal feed', REC, "'raw_hides', 'pasture', 'animal_feed'], []),", "'raw_hides', 'pasture'], []),"),
+  ('AF3 the grain fields give no animal feed', REC, "  grain_fields: ground(['grain', 'flax', 'hops', 'farmland', 'animal_feed'], []),", "  grain_fields: ground(['grain', 'flax', 'hops', 'farmland'], []),"),
+  ('AF4 a fifth ground gives animal feed (the hunting grounds)', REC, "'hunting_trophies', 'feathers'], ['grazing_land']),", "'hunting_trophies', 'feathers', 'animal_feed'], ['grazing_land']),"),
+  ('AF5 a house makes animal feed (the farmland)', REC, "const R_FARMLAND = recipe({ wins: ['grain_fields', 'fertile_floodplain'], needs: [], makes: [],", "const R_FARMLAND = recipe({ wins: ['grain_fields', 'fertile_floodplain'], needs: [], makes: ['animal_feed'],"),
 ]
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 files = sorted({p[1] for p in PLANTS}); orig = {f: open(f).read() for f in files}; h0 = {f: sha(f) for f in files}
