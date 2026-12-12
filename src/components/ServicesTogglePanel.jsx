@@ -14,6 +14,9 @@ import { resolveServiceCatalogKey } from '../generators/services/institutionServ
 import { serviceLabel } from '../domain/display/servicesDisplay.js';
 import { useFoldState } from './generate/foldState.js';
 import { wordsOf, everyWord } from './generate/searchWords.js';
+// A house's head on the sheet (SITE-PAGE CREATE P, unit 3): the shared group head (SITE-PAGE CREATE U, (e3), moved out
+// unchanged so Institutions' categories draw by it too).
+import { GROUP_HEAD } from './generate/groupHead.js';
 
 // Card-click cycle: allow → force → exclude → allow
 // On the sheet (SITE-PAGE CREATE P, unit 3, as Trade's goods): a row over a hairline, drawn by the classes `cr-good*`
@@ -45,15 +48,6 @@ function ServiceCard({ svcName, def, toggled, onCycle, categoryLabel }) {
     </div>
   );
 }
-
-// A house's head on the sheet (SITE-PAGE CREATE P, unit 3): the goods' head line (createForms.css `.cr-goods-head`) as
-// the style the shared Button is handed; house tokens only.
-const GROUP_HEAD = {
-  display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: 'var(--space-3)', minHeight: 44,
-  padding: 'var(--space-2) 0', border: 0, borderTop: '1px solid var(--oc-ink-hairline)', borderRadius: 0,
-  '--sf-btn-bg': 'transparent', color: 'var(--oc-ink-secondary)', fontSize: 14, fontWeight: 400,
-  whiteSpace: 'normal', textAlign: 'left',
-};
 
 // The panel's groups and the query half of its filter, each moved verbatim out of the panel (SITE-PAGE CREATE L, commit
 // 2a) so the one search of Create's section counts a shut fold's matches by the panel's own rule; the panel uses them

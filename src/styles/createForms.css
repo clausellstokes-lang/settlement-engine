@@ -162,3 +162,9 @@
 /* AVAILABLE SERVICES (ServicesTogglePanel.jsx, SITE-PAGE CREATE P unit 3): each house's head is the goods' head line, its
    name in the ink's own weight (not the label voice: a house is named, not titled); its services are the goods' rows. */
 .sg .cr-group-name { font-weight: 700; color: var(--oc-ink-strong); }
+
+/* INSTITUTIONS (InstitutionalGrid.jsx, SITE-PAGE CREATE U): each category's head is Available Services' house head (the
+   shared group head), its counts heavy; each house is the goods' row, its state told by its word and its weight or
+   strike; "NN%" and "excl." are the row's meta words, in the secondary ink. */
+.sg .cr-good-meta { color: var(--oc-ink-secondary); }
+.sg .cr-good-line > .cr-good-state { margin-left: auto; }

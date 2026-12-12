@@ -349,7 +349,8 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
   // heavy, its word; excluded: struck through, its word), no control gaining a pressed state.
   // (e2) Available Services (SITE-PAGE CREATE P, unit 3): its houses' heads and its service rows the sheet's, as Trade's;
   // a house's open state told by its mark and aria-expanded, a service's state by its word and weight or strike.
-  const PANELS_REBUILT = ['Trade Dynamics', 'Available Services'];
+  // (e3) Institutions (SITE-PAGE CREATE U): its categories' heads and its houses' rows the sheet's, as Services'.
+  const PANELS_REBUILT = ['Trade Dynamics', 'Available Services', 'Institutions'];
   for (const tier of ['free', 'premium']) {
     test(`advanced, desk, ${tier}: Trade Dynamics' panel is the sheet's; no band, ground, stripe or text under 14 px`, () => {
       M.mobile = false;
@@ -403,6 +404,55 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       expect([...body.querySelectorAll('[aria-pressed]')].length, 'no control gains a pressed state').toBe(pressedBefore);
       expect(strip.textContent).toMatch(/1 forced · 1 excluded/);
       drawsNothing(body, 'Available Services');
+    });
+  }
+
+  // (e3) Institutions (SITE-PAGE CREATE U, E-133; P's resume plan point 2): each category's head is Available Services'
+  // house head (its counts heavy, no tint), each house Services' row: its state told by its word and its weight or strike,
+  // never by a stripe or a ground; "NN%" and "excl." the row's meta words; no control gains a pressed state.
+  for (const tier of ['free', 'premium']) {
+    test(`advanced, desk, ${tier}: Institutions' panel is the sheet's; no band, ground, stripe or text under 14 px`, () => {
+      M.mobile = false;
+      seatTier(tier);
+      const { container } = render(<GenerateWizard isMobile={false} />);
+      const fold = [...container.querySelectorAll('section.sheet-fold')].find((f) => /^▸Institutions/.test(f.querySelector(':scope > button').textContent));
+      fireEvent.click(fold.querySelector(':scope > button'));
+      const body = fold.querySelector(':scope > .sheet-fold-body');
+      const strip = body.querySelector('.cr-strip');
+      const pressedBefore = [...body.querySelectorAll('[aria-pressed]')].length;
+      // each category opened by its own head (the grid's Expand All opens them only after a Collapse All: named, not cured)
+      const headsNow = () => [...body.querySelectorAll('button[aria-expanded]')].filter((b) => /[▲▼]$/.test(b.textContent));
+      for (const h of headsNow()) if (h.getAttribute('aria-expanded') !== 'true') fireEvent.click(h);
+      const heads = headsNow();
+      expect(heads.length, 'every category a head').toBeGreaterThan(3);
+      expect(heads.filter((b) => b.getAttribute('aria-expanded') !== 'true' || !b.textContent.endsWith('▲')).length, 'open: aria-expanded and its mark').toBe(0);
+      expect(heads.every((b) => b.querySelector('.cr-group-name')), 'each head names its category as a house head does').toBe(true);
+      const rows = () => [...body.querySelectorAll('[role="button"].cr-good')];
+      expect(rows().length, 'every house of every category').toBeGreaterThan(10);
+      const plain = rows().filter((g) => !g.title.startsWith('Required') && !g.title.startsWith('Out-of-tier'));
+      const [a, b, c] = plain.map((g) => g.querySelector('.cr-good-name').textContent);
+      const row = (name) => rows().find((g) => g.querySelector('.cr-good-name').textContent === name);
+      const word = (g) => g.querySelector('.cr-good-state')?.textContent ?? null;
+      fireEvent.click(row(a)); fireEvent.click(row(a)); // allow > forced > excluded
+      fireEvent.click(row(b)); // allow > forced
+      expect([word(row(a)), row(a).className], 'excluded: its word, struck').toEqual(['Excluded', 'cr-good cr-good--excluded']);
+      expect([word(row(b)), row(b).className], 'forced: its word, heavy').toEqual(['Forced', 'cr-good cr-good--forced']);
+      expect([word(row(c)), row(c).className], 'allowed: no word, plain').toEqual([null, 'cr-good']);
+      const req = rows().find((g) => g.title.startsWith('Required'));
+      if (req) {
+        const name = req.querySelector('.cr-good-name').textContent;
+        expect([word(row(name)), row(name).className], 'required: its word, plain').toEqual(['Required', 'cr-good']);
+        fireEvent.click(row(name)); // required > overridden
+        expect([word(row(name)), row(name).className], 'overridden: its word, struck').toEqual(['✕ Overridden', 'cr-good cr-good--excluded']);
+      }
+      const meta = [...body.querySelectorAll('.cr-good-meta')].map((m) => m.textContent);
+      expect(meta.length, 'a row\'s meta words are drawn').toBeGreaterThan(0);
+      expect(meta.filter((t) => !/^(\d+%|excl\.)$/.test(t)), 'a row\'s meta words are its share and "excl."').toEqual([]);
+      const heavy = heads.flatMap((h) => [...h.querySelectorAll('.cr-goods-strong')].map((s) => s.textContent));
+      expect([heavy.some((t) => / forced$/.test(t)), heavy.some((t) => / excluded$/.test(t))], 'a category\'s counts are heavy').toEqual([true, true]);
+      expect([...body.querySelectorAll('[aria-pressed]')].length, 'no control gains a pressed state').toBe(pressedBefore);
+      expect(strip.textContent).toMatch(/1 forced · \d excluded/);
+      drawsNothing(body, 'Institutions');
     });
   }
 

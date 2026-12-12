@@ -3168,3 +3168,72 @@ THE READER'S TABLE, ADDED:
 FOR THE OWNER (row 1): nothing a person sees changes; the proof that your opened groups stay open while you type now
 reads every key, forward and back, not only the first letter.
 RESUME PLAN, CURRENT: row 1 built; row 2, (e3), next (its draft follows P's plan point 2).
+
+### ROW 2, (e3) INSTITUTIONS' INSIDES ON THE SHEET (P's resume plan point 2; E-133): BUILT (this commit)
+GUARANTEE: IN DESIGNER MODE AT A DESK, INSTITUTIONS' CATEGORIES AND HOUSES ARE DRAWN AS AVAILABLE SERVICES' HEADS AND ROWS: NO
+CARD, BAND, GROUND, STRIPE OR TEXT UNDER 14 PX; EACH HOUSE'S STATE TOLD BY ITS WORD AND ITS WEIGHT OR STRIKE, NEVER BY COLOUR
+ALONE; EVERY WORD, TITLE, ROLE, KEY AND PRINTED ORDER KEPT; NO NEW PRESSED STATE; NO REQUEST AND NO CENSUS ROW MOVED.
+THE MEANS:
+- `InstitutionalGrid.jsx`, `InstitutionCard`: the row is `cr-good` (`cr-good--forced` for "Forced" and "Cross-tier",
+  `cr-good--excluded` for "Excluded" and "✕ Overridden"; "Required" its word alone, plain; an allowed house no word, as
+  before); its name `cr-good-name`; "NN%" and "excl." `cr-good-meta` (new, the secondary ink); its word `cr-good-state` ON
+  THE NAME'S LINE, at its right, BEFORE the description, so the card's printed text keeps its order (a first draft put
+  the word after the description, as Services' rows do; the search's request walk went red on five cards, whose acts
+  the census names by their printed text; it was moved back before any commit); the description `cr-good-desc`. Kept:
+  `role="button"`, `tabIndex`, the keys, the focus ring (its inline outline, now drawn 2 px OUTSIDE the row: the
+  row has no side padding now, and at -2 px the ring cut the word's last letter in the picture), every `title`, the
+  click cycle. The four
+  stripes, grounds, hues and tinted tags are gone. Line 249 and its snippet (prose numerics) do not move: the card is
+  redrawn above it line for line, the freed lines holding the card's comment; the category hues (`CAT_COLORS`, read by
+  nothing now) keep their lines as `_CAT_COLORS`. The theme imports the grid no longer reads are dropped (one line).
+- `CategorySection`'s head: the shared Button, `variant="ghost"`, handed `GROUP_HEAD` (Services' house head) with
+  `aria-expanded` as before; the category in `cr-goods-title` > `cr-group-name`; "n forced", "n excluded", "n req.
+  overridden" heavy (`cr-goods-strong`), no tint; "N allowed" and the mark plain. The category's wrapper and the list's
+  wrapper lose their hairlines (each head draws its own). "Category disabled ..." (never drawn: every category is
+  enabled) a `sg-help-line`.
+- The grid: the help line (`institutions-force-help`) and the notes (`institutions-force-notes`) are `sg-help-line`
+  (their test ids kept); "No institutions match." is `cr-goods-none`, as Services' "No services match".
+- `src/components/generate/groupHead.js` (new): `GROUP_HEAD`, moved out of `ServicesTogglePanel.jsx` unchanged (Services
+  imports it; its render is the same). `createForms.css`: `.cr-good-meta` and the word's place on the name's line.
+THE ARM, `tests/components/createFormFrame.test.jsx`: 'Institutions' added to `PANELS_REBUILT` (so the constraints'
+arm now holds Institutions' insides by `drawsNothing` too), and two arms "advanced, desk, <tier>: Institutions' panel is
+the sheet's; no band, ground, stripe or text under 14 px": every category opened by its head and open by its mark and
+`aria-expanded`, each head naming it in `cr-group-name`; a house cycled to "Excluded" (struck), one to "Forced" (heavy), a
+third allowed (no word, plain); a required house "Required" (plain), then "✕ Overridden" (struck); the meta words only
+shares and "excl."; a category's counts heavy; no new `aria-pressed`; `drawsNothing` on the fold's body. RED AT THE BASE
+(b39161d850, the arm alone put in): 4 failed (the constraints' arm, "no text under 14 px" on the help line; the new arm,
+"each head names its category"). GREEN at this commit: 27 of 27.
+NAMED, NOT CURED (found by the arm): the grid's "Expand All" opens the categories only after a "Collapse All" (it acts on
+the bulk state's edge; with no Collapse All before it nothing opens). The arm opens each category by its own head.
+PLANTS, each red, `InstitutionalGrid.jsx` restored each time with its sha256 read equal: I1 a forced row drawn without its
+weight ("forced: its word, heavy"); I2 a category's count drawn in the old tag ("a category's counts are heavy"); I3
+"excl." drawn as the old tinted tag at 11 px ("a row's meta words are drawn"); I4 the category named in the old serif
+span ("each head names its category as a house head does"). Run on the final file; restored, sha256 cacadda16757c3e4.
+WALKS (each end read through a file, at the final tree but the focus ring's offset, a style alone):
+`CREATE_ADVANCED_REQUESTS=1` on `sectionSearch.test.jsx` -t "point \(6\)": 2 passed, exit 0 (20:10:57 UTC); on
+`createAdvancedCensus.test.jsx`: 4 passed, exit 0 (20:21:51 UTC), the expectation as signed: NO REQUEST AND NO CENSUS ROW
+MOVED. (The first draft's red search walk, above, is why the word stands before the description.)
+GATES by name: the 67 files of the base's list in a scratch tree of this commit's files, each through gate-tail to its
+own file (20:22 to 20:28 UTC): 64 green; `proseNumerics`, `foundryWorldModule` and `sovereigntyLightingContract.walker`
+red, each failure block identical line for line to its block at the base (md5 9301eade, 54990571, 7cfd3af4, the run's
+times taken out); after the ring's offset, `createFormFrame` 27 of 27 and `proseNumerics` 9301eade again. rawColorLiteral
+green at its exact `BUDGET` 1168: THE BUDGET DOES NOT MOVE (the grid's colours were `swatch[...]` and templates, which it
+does not count). deepCraftKillList 4 of 4. eslint clean on the four source files. Browser cases (the scratch config): echo
+4 of 4, held 4 of 4 (20:30 UTC). THE PHONE CENSUS WALK: not run; the panel is drawn only at a desk
+(`advancedOnDesktop`), so no phone page changed (1970 at its last count, never re-recorded).
+THE READER'S TABLE, ADDED:
+| file | old (its guarantee) | new (its guarantee) |
+|---|---|---|
+| tests/components/createFormFrame.test.jsx | `PANELS_REBUILT = ['Trade Dynamics', 'Available Services']`: the constraints' arm left Institutions' insides out of `drawsNothing` | `[..., 'Institutions']`: the constraints' arm holds Institutions' insides too |
+| tests/components/createFormFrame.test.jsx | (none) | two arms "advanced, desk, <tier>: Institutions' panel is the sheet's; no band, ground, stripe or text under 14 px", as above |
+FOR THE OWNER (row 2), his to strike: in Designer mode, the Institutions list now reads like Available Services: each
+category is a plain line with its counts in bold (old: a tinted band with coloured count tags); each house is a plain
+row, its state a word at the right of its name, bold for "Forced" and "Cross-tier", struck through for "Excluded" and
+"✕ Overridden" (old: coloured stripes, tinted grounds and coloured tags). NO WORD CHANGED. ONE CHANGE OF CASE AS SHOWN: the
+state words were set in capitals by style ("FORCED", "EXCLUDED", "REQUIRED", "✕ OVERRIDDEN") and now show as written
+("Forced", "Excluded", "Required", "✕ Overridden"), as Services' words do; the text itself is unchanged. A house's
+description now wraps instead of being cut to one line with an ellipsis, so a long one is read whole.
+FOR THE JOINER: `src/components/generate/groupHead.js` is new (`GROUP_HEAD`, moved out of `ServicesTogglePanel.jsx`);
+no shared file (`Disclosure.jsx`, `Button.jsx`) touched.
+RESUME PLAN, CURRENT: rows 1 and 2 built; row 2's picture next, pushed alone (`tools/shootInstitutions.mjs`, new); then
+row 3, section (f).

@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useRef, useDeferredValue } from 'r
 import {filterCatalogForMagic} from '../domain/magicFilter.js';
 import ControlsStrip from './ControlsStrip.jsx';
 import Button from './primitives/Button.jsx';
-import { GOLD as gold, INK as ink, MUTED as muted, BODY as body, BORDER as border, CARD_HDR, sans, FS, swatch, MUTED } from './theme.js';
+import { GOLD as gold, BODY as body, FS, swatch, MUTED } from './theme.js';
 import { useStore } from '../store/index.js';
 import { selectTierForGrid, selectCurrentCatalog, selectTierInstitutionNames, selectIsManualTier } from '../store/selectors.js';
 // Direct catalog imports keep the generator pipeline out of this
@@ -13,7 +13,7 @@ import { truncateAtWord } from '../lib/text.js';
 // Category accent colours route through the exact-value swatch escape hatch.
 // The handful with no exact swatch key map to the nearest existing entry
 // (sub-perceptual near-dupes, consistent with the forked-colour burndown).
-const CAT_COLORS = {
+const _CAT_COLORS = { // read by nothing since (e3), SITE-PAGE CREATE U: kept so no line above line 249 moves
   Essential:      swatch['#1A4A2A'],
   Economy:        swatch['#A0762A'],
   Crafts:         swatch['#8A5A20'],
@@ -160,10 +160,8 @@ function OutOfTierSection({ category, institutions, tier, toggles, onToggle, for
 
 function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTier }) {
   const { allow, require: req, forceExclude } = state;
-  const catColor = CAT_COLORS[category] || muted;
   const reqOverridden = def.required && forceExclude;
   const isExcluded   = forceExclude || (!allow && !req && !def.required);
-  const _isDimmed     = isExcluded || (isOutOfTier && !req);
 
   const handleClick = () => {
     if (def.required) {
@@ -182,45 +180,58 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
     else                                 onToggle(tier, category, name, 'allow');
   };
 
-  const borderLeft = reqOverridden     ? `3px solid ${swatch['#8B1A1A']}`
-    : req && isOutOfTier               ? `3px solid ${swatch['#C05010']}`
-    : req                              ? `3px solid ${catColor}`
-    : def.required && !reqOverridden   ? `3px solid ${catColor}60`
-    : '3px solid transparent';
-
-  const bg = reqOverridden             ? swatch['#FDF0F0']
-    : req && isOutOfTier               ? swatch['#FFF0E0']
-    : req                              ? swatch['#F0E8D8']
-    : swatch['#FAF6EF'];
-
-  const nameColor = reqOverridden ? swatch['#8B1A1A']
-    : req && isOutOfTier         ? swatch['#8A3010']
-    : req                        ? catColor
-    : isExcluded                 ? muted
-    : ink;
-
   // Two channels for every pole of the constraint (P7): excluded carries an
-  // uppercase EXCLUDED text label, not strikethrough + opacity alone, mirroring
-  // the Forced chip so colour is never the sole carrier of state.
+  // EXCLUDED word, not strikethrough alone, mirroring the Forced word so colour is
+  // never the sole carrier of state. On the sheet (SITE-PAGE CREATE U, (e3)): a house
+  // is Available Services' row over a hairline, drawn by the classes `cr-good*`
+  // (createForms.css); its state told by its word AND its weight (forced, cross-tier:
+  // heavy) or its strike (excluded, overridden), never by a stripe, a hue or a ground.
+  // "Required" is told by its word, as a service's "Allow" is.
   const labelText = reqOverridden                  ? '✕ Overridden'
     : def.required && !reqOverridden               ? 'Required'
     : req && isOutOfTier                           ? 'Cross-tier'
     : req                                          ? 'Forced'
     : isExcluded                                   ? 'Excluded'
     : null;
+  const cls = isExcluded ? 'cr-good cr-good--excluded'
+    : req                ? 'cr-good cr-good--forced'
+    : 'cr-good';
 
-  const labelColor = reqOverridden ? swatch['#8B1A1A']
-    : req && isOutOfTier         ? swatch['#8A3010']
-    : req                        ? catColor
-    : muted;
-
+  // (e3), Institutions' insides on the sheet: SITE-PAGE CREATE P's resume plan point 2 (E-133).
+  // Before (e3) the card drew its state by four coloured devices beside its word: a left
+  // stripe, a ground, its name's hue and a tinted tag, the hue its category's (_CAT_COLORS,
+  // which nothing reads now; the head no longer tints either). The classes are Trade's and
+  // Available Services' own: a row over a hairline, its name in the strong ink, its
+  // description under it in the secondary ink, its word right of its name. A house of another
+  // size (a manual size) is a row like any other, and its title says so.
+  //
+  // Each state, as the row tells it (the word is the state's own, printed as before; old: the
+  // card's left stripe, its ground and its name's hue carried the state beside the word):
+  //   "✕ Overridden"  a required house force-excluded: its name struck, its word heavy
+  //                   (old: a dark red stripe and a pink ground);
+  //   "Required"      a required house left as it is: its word, plain (old: a pale stripe in
+  //                   the category's hue);
+  //   "Cross-tier"    a house of another size forced in: its name and its word heavy (old: an
+  //                   orange stripe and ground);
+  //   "Forced"        a house required by the person: its name and its word heavy (old: a
+  //                   stripe in the category's hue and a tan ground);
+  //   "Excluded"      a house excluded, or of another size and left out: its name struck, its
+  //                   word heavy (old: the name and description struck and dimmed);
+  //   no word         a house allowed: its name, plain.
+  // "NN%" (how often the house appears at this size) and "excl." (one of a group that exclude
+  // each other) are the row's meta words, in the secondary ink (old: two tinted tags).
+  // The row keeps the card's role, keyboard, focus ring and title; no pressed state is added.
+  // The lines above the percentage keep their count: proseNumerics holds that line by its
+  // path, line and snippet, so the card is redrawn above it line for line. The row's own rules
+  // are createForms.css's, under "INSTITUTIONS (InstitutionalGrid.jsx, SITE-PAGE CREATE U)".
   return (
     <div
       role="button"
       tabIndex={0}
+      className={cls}
       onClick={handleClick}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleClick(e); } }}
-      onFocus={(e) => { e.currentTarget.style.outline = `2px solid ${gold}`; e.currentTarget.style.outlineOffset = '-2px'; }}
+      onFocus={(e) => { e.currentTarget.style.outline = `2px solid ${gold}`; e.currentTarget.style.outlineOffset = '2px'; }}
       onBlur={(e) => { e.currentTarget.style.outline = 'none'; }}
       title={
         reqOverridden           ? 'Force-excluded. Click to restore'
@@ -229,48 +240,22 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
         : def.required          ? 'Required. Click to force-exclude'
         : def.desc
       }
-      style={{
-        display: 'flex', alignItems: 'flex-start', gap: 8,
-        padding: '6px 12px 6px 10px',
-        background: bg, borderLeft,
-        borderBottom: `1px solid ${swatch['#F0E8D8']}`,
-        cursor: 'pointer', userSelect: 'none',
-        WebkitTapHighlightColor: 'transparent',
-        transition: 'all 0.12s',
-      }}
     >
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-          <span style={{ fontWeight: 600, fontSize: FS.sm, color: nameColor,
-                textDecoration: isExcluded ? 'line-through' : 'none',
-                opacity: isExcluded ? 0.7 : 1 }}>{name}</span>
+      <div className="cr-good-main">
+        <div className="cr-good-line">
+          <span className="cr-good-name">{name}</span>
           {def.p !== undefined && (
-            <span style={{ fontSize: FS.xxs, color: muted, background: swatch['#F0EAD8'], padding: '0 4px' }}>
+            <span className="cr-good-meta">
               {Math.round((def.p || 0) * 100)}%
             </span>
           )}
           {def.exclusiveGroup && !def.required && (
-            <span style={{ fontSize: FS.xxs, color: swatch.danger, background: swatch['#FDF0F0'], padding: '0 4px' }}>
-              excl.
-            </span>
+            <span className="cr-good-meta">excl.</span>
           )}
-          {labelText && (
-            <span style={{ fontSize: FS.micro, fontWeight: 700, color: labelColor,
-              background: `${labelColor}15`, border: `1px solid ${labelColor}40`,
-              padding: '1px 4px',
-              textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              {labelText}
-            </span>
-          )}
+          {/* the word stands on the name's line, at its right, before the description, as the card printed it */}
+          {labelText && <span className="cr-good-state">{labelText}</span>}
         </div>
-        {def.desc && (
-          <p style={{ fontSize: FS.xxs, color: body, margin: '2px 0 0',
-            lineHeight: 1.35, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
-            textDecoration: isExcluded ? 'line-through' : 'none',
-            opacity: isExcluded ? 0.6 : 1 }}>
-            {def.desc}
-          </p>
-        )}
+        {def.desc && <p className="cr-good-desc">{def.desc}</p>}
       </div>
     </div>
   );
@@ -309,7 +294,6 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
   const restCollapsed = localOverride ? collapsed : (forceCollapsed || collapsed); const isCollapsed = searching ? !(handOpen ?? (openedBy || !restCollapsed)) : restCollapsed; // SITE-PAGE CREATE S, cure (d): one that stood open stays open through the key
   const onHeader = searching ? () => onHand(isCollapsed) : handleHeaderToggle;
   if (hidden) return null;
-  const catColor = CAT_COLORS[category] || muted;
   const forceCount = Object.entries(toggles).filter(([k, v]) => k.startsWith(`${tier}::${category}::`) && v.require).length;
   const excludeCount = Object.entries(toggles).filter(([k, v]) => k.startsWith(`${tier}::${category}::`) && v.forceExclude).length;
   const overrideCount = Object.entries(toggles).filter(([k, v]) => {
@@ -320,50 +304,23 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
   }).length;
 
   return (
-    <div style={{ borderBottom: `1px solid ${border}` }}>
-      {/* Category header */}
-      <Button
-        variant="secondary"
-        fullWidth aria-expanded={!isCollapsed}
-        onClick={onHeader}
-        style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: 8,
-          padding: '7px 12px', minHeight: 0,
-          background: isCollapsed ? CARD_HDR : swatch['#F0EAD8'],
-          borderTop: `1px solid ${border}`,
-          border: 'none', borderRadius: 0, fontWeight: 400,
-          textAlign: 'left', userSelect: 'none', whiteSpace: 'normal',
-          WebkitTapHighlightColor: 'transparent',
-        }}
-      >
-        <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 7 }}>
-          <span style={{ fontSize: FS.sm, fontWeight: 700, color: ink, fontFamily: "'Crimson Text', Georgia, serif" }}>
-            {category}
-          </span>
-          {forceCount > 0 && (
-            <span style={{ fontSize: FS.micro, fontWeight: 700, color: catColor, background: `${catColor}20`, padding: '1px 5px' }}>
-              {forceCount} forced
-            </span>
-          )}
-          {excludeCount > 0 && (
-            <span style={{ fontSize: FS.micro, fontWeight: 700, color: swatch.danger, background: swatch['#FDF0F0'], padding: '1px 5px' }}>
-              {excludeCount} excluded
-            </span>
-          )}
-          {overrideCount > 0 && (
-            <span style={{ fontSize: FS.micro, fontWeight: 700, color: swatch.danger, background: swatch['#FDF0F0'], border: `1px solid ${swatch['#C88A8A']}`, padding: '1px 5px' }}>
-              {overrideCount} req. overridden
-            </span>
-          )}
-        </div>
-        <span style={{ fontSize: FS.micro, color: muted, background: swatch['#EDE3CC'], padding: '1px 5px', marginRight: 4 }}>
-          {Object.keys(institutions).length - forceCount - excludeCount} allowed
+    <div>
+      {/* On the sheet (SITE-PAGE CREATE U, (e3)): a category's head is Available Services' house head, a line under a
+          hairline (the shared Button handed GROUP_HEAD); its counts heavy, no tint; open or shut told by its mark and
+          aria-expanded, never by a ground. */}
+      <Button variant="ghost" fullWidth aria-expanded={!isCollapsed} onClick={onHeader} style={GROUP_HEAD}>
+        <span className="cr-goods-title">
+          <span className="cr-group-name">{category}</span>
         </span>
-        <span style={{ fontSize: FS.xxs, color: muted, marginRight: 4 }}>{isCollapsed ? '▼' : '▲'}</span>
+        {forceCount > 0 && <span className="cr-goods-strong">{forceCount} forced</span>}
+        {excludeCount > 0 && <span className="cr-goods-strong">{excludeCount} excluded</span>}
+        {overrideCount > 0 && <span className="cr-goods-strong">{overrideCount} req. overridden</span>}
+        <span>{Object.keys(institutions).length - forceCount - excludeCount} allowed</span>
+        <span>{isCollapsed ? '▼' : '▲'}</span>
       </Button>
 
       {!isCollapsed && (
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
+        <div>
           {Object.entries(institutions).sort(([a],[b])=>a.localeCompare(b)).map(([name, def]) => (
             <InstitutionCard
               key={name}
@@ -380,9 +337,9 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
       )}
 
       {!isCollapsed && !isEnabled && (
-        <div style={{ padding: '6px 12px', fontSize: FS.xs, color: body, fontStyle: 'italic' }}>
+        <p className="sg-help-line">
           Category disabled - no institutions from this category will appear.
-        </div>
+        </p>
       )}
     </div>
   );
@@ -467,7 +424,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
   }
 
   return (
-    <div style={{ fontFamily: sans }}>
+    <div>
 
       <ControlsStrip
         onForceAll={onBulkForce}
@@ -485,17 +442,17 @@ export default function InstitutionalGrid({ query = '' } = {}) {
 
       {/* FORCED-A (3), the chair's ruling of 2026-12-05: what a force does and does not promise, beside the control that
           forces a house (a NEW WORDING under the owner's veto) */}
-      <div data-testid="institutions-force-help" style={{ padding: '4px 12px 8px', fontSize: FS.xs, color: body, lineHeight: 1.45 }}>
+      <div data-testid="institutions-force-help" className="sg-help-line">
         {FORCED_HOUSE_HELP}
       </div>
       {forcedNotes.length > 0 && (
-        <div data-testid="institutions-force-notes" style={{ padding: '0 12px 8px', fontSize: FS.xs, color: body, lineHeight: 1.45 }}>
+        <div data-testid="institutions-force-notes" className="sg-help-line">
           {forcedNotes.map((n) => <div key={n.name}>{n.line}</div>)}
         </div>
       )}
 
-      {/* Category sections */}
-      <div style={{ borderTop: `1px solid ${border}` }}>
+      {/* Category sections (on the sheet, SITE-PAGE CREATE U, (e3): each head draws its own hairline) */}
+      <div>
       {Object.entries(restCatalog).sort(([a],[b])=>a.localeCompare(b)).map(([category, restInsts]) => {
         const shown = !!filteredCatalog[category];
         const rawInsts = shown ? filteredCatalog[category] : restInsts;
@@ -532,7 +489,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
       })}
       </div>
       {Object.keys(filteredCatalog).length === 0 && (
-        <div style={{ padding: '20px 0', textAlign: 'center', color: body, fontSize: FS.sm }}>
+        <div className="cr-goods-none">
           No institutions match.
         </div>
       )}
@@ -542,6 +499,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
 import { useFoldState } from './generate/foldState.js'; // SITE-PAGE CREATE Q, cure (a), at the foot so no line above moves (proseNumerics' exact identity)
 import { wordsOf, everyWord } from './generate/searchWords.js'; // SITE-PAGE CREATE R, cures (f) and (j), at the foot so no line above moves (proseNumerics' exact identity)
 import { forcedHouseNotesOf } from './forcedHouseNotes.js'; // FORCED-A (2), at the foot so no line above moves (proseNumerics' exact identity): the configuration's notes on a required house
+import { GROUP_HEAD } from './generate/groupHead.js'; // SITE-PAGE CREATE U, (e3): a category's head is Available Services' house head; at the foot so no line above moves (proseNumerics' exact identity)
 
 // The grid's filter, its memo's body moved verbatim (SITE-PAGE CREATE L, commit 2a) so the one search of Create's
 // section counts a shut fold's matches by the grid's own rule; the grid uses it itself. At the file's foot, with the
