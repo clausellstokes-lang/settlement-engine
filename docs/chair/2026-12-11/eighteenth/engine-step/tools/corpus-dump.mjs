@@ -3,6 +3,7 @@
  * corpus-dump.mjs (ENGINE STEP MEASURE 1; a measure, it changes nothing under src or tests).
  *
  *   node docs/chair/2026-12-11/eighteenth/engine-step/tools/corpus-dump.mjs <out.jsonl> [limit]
+ *   node docs/chair/2026-12-11/eighteenth/engine-step/tools/corpus-dump.mjs <out.jsonl> city   (the look's sample city alone, as a3-run.mjs births it)
  *
  * ONE pass over the corpus as the account lane's a3-run.mjs births it (censusPlan('r2'), the same configs and seeds),
  * with the pipeline's onStep hook. Per birth, one JSON line: the two lists as they stood after each step that moved
@@ -20,19 +21,20 @@ import { supplyAccount } from '../../../../../../src/domain/supply/supplyAccount
 import { supplyLaws } from '../../../../../../src/domain/supply/supplyLaws.js';
 
 const [out, limitArg] = process.argv.slice(2);
-const limit = limitArg ? Number(limitArg) : Infinity;
+const cityOnly = limitArg === 'city';
+const limit = cityOnly ? 1 : limitArg ? Number(limitArg) : Infinity;
 await loadGenerationLawPayloads();
 const arr = (v) => (Array.isArray(v) ? v : []);
 writeFileSync(out, '');
 let n = 0; let birthNs = 0n; let accountNs = 0n;
-for (const row of censusPlan('r2')) {
+for (const row of (cityOnly ? [{ seed: 'look-city', city: true }] : censusPlan('r2'))) {
   if (n >= limit) break;
   const steps = []; let pi = '[]', pe = '[]';
   const onStep = (name, ctx) => {
     const i = JSON.stringify(arr(ctx.economicState?.primaryImports)), e = JSON.stringify(arr(ctx.economicState?.primaryExports));
     if (i !== pi || e !== pe) { steps.push({ step: name, imports: JSON.parse(i), exports: JSON.parse(e) }); pi = i; pe = e; }
   };
-  const cfg = configOf(row, DEFAULT_CONFIG, birthConfig);
+  const cfg = row.city ? birthConfig({ ...DEFAULT_CONFIG, settType: 'city' }) : configOf(row, DEFAULT_CONFIG, birthConfig);
   const t0 = process.hrtime.bigint();
   const s = generateSettlementPipeline(cfg, null, { seed: row.seed, customContent: {}, onStep });
   const t1 = process.hrtime.bigint();
