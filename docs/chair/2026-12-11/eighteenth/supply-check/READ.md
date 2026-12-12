@@ -8,7 +8,7 @@ Branch `lane/supply-check-2026-12-12`, cut at the commit above (the tip of `lane
 10:15 UTC on 2026-12-12)"); the record stood at `4f5b26d9bad13244c650ad82cf22018cad9035f2` at seating, E-101 its newest
 entry. This seat changes no source, no test and no table; it writes this folder alone.
 
-Written 10:36 UTC on 2026-12-12; R2 and R4 added 10:41 UTC.
+Written 10:36 UTC on 2026-12-12; R2 and R4 added 10:41 UTC; R9, R5, R3, R6, R10 10:47 UTC.
 
 ## THE BASE (first message, sent 10:25 UTC)
 
@@ -113,9 +113,42 @@ woodcutter stands in forest, no hunter in desert. (c) as R1-2 (the 107 towns) an
 grounds no recipe wins; their raw goods and conditions as ruled; their worked goods are R4-1. Single towns: two desert farms
 with no river, coast, oasis or palms (r2r-thorp-10, r2s-wartime-village-1).
 
+## R9 THE WANTS: A CLASS, sent 10:44 UTC
+
+`data/r9-wants.md` (`tools/c7-r9.mjs`). K-tables 1 holds no want: the engine's table of demands read against the recipes as
+they stand, both its sides, by the engine's own matcher.
+
+| Class | The rule | Count | Three towns | The measure | Proposal |
+|---|---|---|---|---|---|
+| R9-1 SUPPLIERS THAT MAKE NOTHING OF THEIR CATEGORY | `INSTITUTION_FINISHED_GOODS_DEMAND` names suppliers whose recipes make no good of the category: the smith family and the smelter (military); the dyer (luxury); the apothecaries and the foraging grounds (alchemical); the beekeeper and the apothecaries (religious); the managed forest (maritime) | 280 towns where such a supplier stands beside a consumer and the account brings a good of the category in (military 43, religious 15, maritime 10, luxury 185, alchemical 214) | r2r-hamlet-10, r2r-city-0, r2r-town-51 | the engine's own table, its supplier side | the two tables made to agree, row by row: the smiths make arms beside tools (the chair's case: 43 towns, 36 of them buying iron too); the dyer's finished cloth serves the luxury quarter's need of fine cloth; the apothecaries and the foraging grounds leave the alchemical suppliers |
+
+THE BOWS: 52 towns with a sound bowyer and a military house bring in arms; the seat's answer: yes, bows serve the military
+need as a member after arms. THE CONSUMERS: needs stand (E-101 point 8 (b)); uses become wants by (c); holding none of their
+category: the palisade, the veteran's lodge, the warden's lodge, the harbour master, the barge company, the river ferry,
+the auction house, the bardic college, the small hospital, the alchemist shop and quarter (the alchemists MAKE reagents: a
+maker counted a consumer). THE MILITARY NEED HOLDS: of 22 military houses short for arms with no road, 20 are under siege (the
+engine buys iron for weapons under a siege); 2 are isolated hamlets' militias (single towns).
+
+## R5, R3, R6, R10, sent together 10:46 UTC
+
+`data/r5-road.md`, `data/r3-households.md`, `data/r6-lists.md`, `data/r10-states.md` (`tools/c8-rows.mjs`).
+
+| Row: class | The rule | Count | Three towns | The measure | Proposal |
+|---|---|---|---|---|---|
+| R3-1 NO CLOTH, NO TOOLS IN A SMALL TOWN | `HOUSEHOLD_NEEDS`: wear a use never bought; metal goods a row of the city and the metropolis only | 308 small towns with an open road (no cloth or clothing 299; no tools or metal goods 261) | r2r-thorp-0, r2r-hamlet-1, r2r-village-1 | the engine's own basic imports (`tradeGoods.js :: UPGRADE_GOODS_BY_TIER`): metal tools and cloth to every thorp; metal goods and cloth to every hamlet and village | wear and metal goods NEEDS that buy, from the thorp up (the chair's ruling (e) on A0 wrong for the small tiers) |
+| R3-2 NO FUEL | burn a use, never a shortage | 312 towns burn nothing made here; 18 of them with no road, the account silent | r2r-town-0, r2r-city-2, r2r-metropolis-3 | sense; the start file: fuel among what no town lives without | burn a need that buys, firewood first, short with no road |
+| R10-1 NO WORD OF THE FIVE | a house short for want of its own ground (no feeder, no trade, no stand-in) | 246 houses (noGround 175, groundSpent 71) and 19 compounds | r2r-thorp-8, r2r-hamlet-10 | E-87 point 6: none of the five is true | a sixth word, or the surface's own ("idle"); a service over the road (20) new, as named at A0 |
+
+R5 HOLDS: the 54 towns with no road are short of salt (54) and of food (47), and say so; services over an open road, 15
+towns, finance only. R6 HOLDS: medians brought in 1/2/4/11/18/19, sold 6/7/11/17/33/38; the 38 thorps selling a finished good
+sell bottled waters and trophies from grounds (R4-1); the 6 cities and metropolises that bring nothing in are all under
+siege. For a page to choose its first twelve truly the record would have to hold, per good, how much is made beyond what the
+town takes (the making houses' count and scale beside the takers' count); today it holds neither. R3: the thorps buy salt
+(92), grain (40) and a palisade's timber (22): HOLDS.
+
 ## ROWS NOT YET READ, IN THE START FILE'S ORDER
 
-R9, R5, R3, R6, R7, R8, R10; then the close. K-tables 2 (the houses of prayer's wants) is awaited from the chair: the
+R7, R8; then the close. K-tables 2 (the houses of prayer's wants) is awaited from the chair: the
 two tables taken again into the worktree, the one run made again, and what moved said.
 
 ## RESUME PLAN (a successor starts here alone)
