@@ -19,7 +19,7 @@ PLANTS = [
   ('P12 the no-recipe house a source', "  const sound = new Set(houseIds.filter((id) => recipeOf.has(id) && at.get(id) === 'work'));", "  const sound = new Set(houseIds.filter((id) => at.get(id) === 'work'));"),
   ('P13 a use makes its house a worker', "        if (!n.use && !n.want) a.needTakers.add(id);", "        if (!n.want) a.needTakers.add(id);"),
   ('P14 a winner makes nothing of its ground', "    return sorted([...r.makes, ...r.wins.filter(groundUsable).flatMap((k) => givesOf(k).filter(carried))]);", "    return sorted([...r.makes]);"),
-  ('P15 the food goods not held', "        else if (roadOpen && carried(g) && FOOD_HELD.includes(g) && input.food !== 'over') heldBecause = 'food';", ""),
+  ('P15 the food goods not held (re-anchored by SUPPLY 5 on unit X\'s bar of food, which replaces the held line)', "        } else if (roadOpen && carried(g) && eaten.has(g) && input.food !== 'over') heldBecause = 'barFood';\n", "        }\n"),
   ('P16 a town short of food brings no grain', "  const foodShort = input.food === 'short';", "  const foodShort = false;"),
   ('P18 the households drink nothing', "goods: Object.freeze(['ale', 'beer', 'mead', 'wine'])", "goods: Object.freeze([])"),
   ('P19 meat held', "'mead', 'preserved_meat']);", "'meat', 'mead', 'preserved_meat']);"),
@@ -72,6 +72,17 @@ PLANTS = [
   ('P66 fuel a use from the town up (SUPPLY 4, H)', "'coal']), buys: true, tiers: TOWN_UP })", "'coal']), buys: false, tiers: TOWN_UP })"),
   ('P67 a hamlet\'s wear fine cloth again (SUPPLY 4, H corrected)', "goods: Object.freeze(['cloth']), buys: false, want: true, tiers: only('hamlet')", "goods: Object.freeze(['fine_cloth']), buys: false, want: true, tiers: only('hamlet')"),
   ('P68 a village\'s wear fine cloth again (SUPPLY 4, H corrected)', "goods: Object.freeze(['cloth', 'clothing']), buys: false, want: true, tiers: only('village')", "goods: Object.freeze(['fine_cloth', 'clothing']), buys: false, want: true, tiers: only('village')"),
+  ('P69 a MAY good sold off the list (SUPPLY 5, X)', "          if (listed.has(g)) {", "          if (true) {"),
+  ('P70 a good someone takes sold as MUST (SUPPLY 5, X)', "        } else if (roadOpen && carried(g) && takers.length === 0) {", "        } else if (roadOpen && carried(g) && takers.length >= 0) {"),
+  ('P71 the townsfolk\'s use of a finished good no taker (SUPPLY 5, X (a))', "        a.takers.add(id);", "        if (!(id === HOUSEHOLDS && n.key === 'finished')) a.takers.add(id);"),
+  ('P72 the bar of food on a town over too (SUPPLY 5, X (iv))', "eaten.has(g) && input.food !== 'over') heldBecause = 'barFood';", "eaten.has(g)) heldBecause = 'barFood';"),
+  ('P73 alsoEat not counted eaten (SUPPLY 5, X (b))', "h.key === 'eat' || h.key === 'alsoEat'", "h.key === 'eat'"),
+  ('P74 the held foods not counted eaten (SUPPLY 5, X (b))', "  const eaten = new Set([...FOOD_HELD, ...households", "  const eaten = new Set([...households"),
+  ('P75 the MAY pool not named (SUPPLY 5, X (vi))', "    if (pool === 'may') may.push(g);\n", ""),
+  ('P76 the MUST pool not named (SUPPLY 5, X (vi))', "    if (pool === 'must') must.push(g);\n", ""),
+  ('P77 the crop of a town over not MUST (SUPPLY 5, X)', "          pool = 'must';\n          ends.push('sold');\n          soldBecause = 'foodOver';", "          ends.push('sold');\n          soldBecause = 'foodOver';"),
+  ('P78 a listed sale without its own cause (SUPPLY 5, X (iii))', "            soldBecause = 'listed';", "            soldBecause = 'noTaker';"),
+  ('P79 a MAY good not held as taken (SUPPLY 5, X)', "          } else heldBecause = 'taken';", "          }"),
 ]
 # P17 (a label added to a predicate of src/domain/foodSurplus.js) touches another file: run by hand, in STATE.
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()

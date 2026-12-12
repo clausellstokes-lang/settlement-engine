@@ -37,7 +37,7 @@ describe('the twelve laws, each broken and held', () => {
     expect(things(law1(record(), hides('closed').a))).toEqual(['cobbler:leather|noRoad']);
   });
   it('LAW 2, every output has an end: the hide the account sells, not on the exports, breaks it; kept with no road is lawful', () => {
-    expect(things(law2(record(['Tanned leather'], []), hides().a))).toEqual(['boots', 'raw_hides']);
+    expect(things(law2(record(['Tanned leather'], []), hides().a))).toEqual(['raw_hides']); // unit X: the boots, worn here, are MAY
     expect(law2(record(['Tanned leather'], ['Raw hides', 'Boots and shoes']), hides().a)).toEqual([]);
     expect(things(law2(record(), hides('closed').a))).toEqual(['raw_hides|noRoad']);
   });
@@ -82,7 +82,7 @@ describe('the twelve laws, each broken and held', () => {
     expect(law9(record([], [], dep('Trade access')), a)).toEqual([]);
   });
   it('LAW 10, the lists whole: an import and an export the account writes, missing from the record, break it', () => {
-    expect(things(law10(record(), hides().a))).toEqual(['export:boots', 'export:raw_hides', 'import:leather']);
+    expect(things(law10(record(), hides().a))).toEqual(['export:raw_hides', 'import:leather']); // unit X: the boots are MAY
     expect(law10(record(['Tanned leather'], ['Raw hides', 'Boots and shoes']), hides().a)).toEqual([]);
   });
   it('LAW 11, AS NARROWED (H3): a condition never stands on a list; a service stands where the account can say why', () => {
@@ -113,6 +113,21 @@ describe('the twelve laws, each broken and held', () => {
     expect(law1(record(), none)).toEqual([{ law: 1, thing: 'mine:iron_deposits', cls: null, label: 'noGround' }]);
     // the label rides only on a breach of no ground; every other breach keeps its shape
     expect(law1(record(), hides('closed').a)).toEqual([{ law: 1, thing: 'cobbler:leather', cls: 'noRoad' }]);
+  });
+  it('UNIT X (the chair\'s line of 16:11 UTC, (c)): A LISTED GOOD MADE HERE THAT THE ACCOUNT REFUSES is law 4\'s breach under its own label, `refused`; a listed MAY good sold, or a good not made here, keeps its shape', () => {
+    const t = tables({ blacksmith: R([], ['tools'], { toOrder: ['arms'] }), garrison: R([['arms']], ['defence']) }, { hunting_grounds: G(['game_meat']) }, HOUSEHOLD_NEEDS);
+    const ex = ['Game meat', 'Weapons and armour', 'Refined iron', 'Metal tools'];
+    const a = supplyAccount({ ...input(['blacksmith', 'garrison'], { hunting_grounds: 'sound' }, 'open', 'town'), listed: ['arms', 'bar_iron', 'game_meat', 'tools'] }, t);
+    expect(law4(record([], ex), a).sort((x, y) => (x.thing < y.thing ? -1 : 1))).toEqual([
+      { law: 4, thing: 'arms', cls: null, label: 'refused' },
+      { law: 4, thing: 'bar_iron', cls: null },
+      { law: 4, thing: 'game_meat', cls: null, label: 'refused' },
+    ]);
+    // over, the game is MAY and sold; the road closed, nothing is refused (nothing is sold there by rule (i))
+    const over = supplyAccount({ ...input(['blacksmith', 'garrison'], { hunting_grounds: 'sound' }, 'open', 'town'), food: 'over', listed: ['game_meat'] }, t);
+    expect(law4(record([], ['Game meat']), over)).toEqual([]);
+    const closed = supplyAccount({ ...input(['blacksmith', 'garrison'], { hunting_grounds: 'sound' }, 'closed', 'town'), listed: ['arms', 'game_meat'] }, t);
+    expect(law4(record([], ['Game meat', 'Weapons and armour']), closed)).toEqual([]);
   });
   it('ALL TWELVE: a town whose record agrees with its account holds every law but the lawful states', () => {
     const { t, a } = hides();

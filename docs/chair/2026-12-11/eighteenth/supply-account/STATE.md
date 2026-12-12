@@ -29,6 +29,66 @@ thorp to metropolis): MUST 3, 4, 5, 4, 3, 2; MAY 1, 2, 6, 13, 38, 48; listed MAY
 refuses 369 listed sales, without alsoEat 186 (leaning the letter); (c) a listed good refused (a bar; arms made to order
 22) counted by law 4 under the label `refused`.
 
+## THE CHAIR'S LINE ON X (its message queued 16:11 UTC; on the record as E-118 point 3)
+
+The input, the two pools and the arms ACCEPTED as proposed. (a) H1, the townsfolk's use of every finished good made here,
+IS A TAKER (E-105 point 4 (c) (iii)): such a good is MAY. (b) THE BAR'S EATEN SET BY THE LETTER: the eat and alsoEat rows
+and the held foods; the run names the 369 by good and tier. (c) A listed good made here that the account refuses is LAW 4'S
+BREACH under its own label `refused`, counted and not cured; the count by cause. THE FIELDS ARE FIXED BY NAME (the engine
+step reads them): `input.listed`, the output's `must` and `may`, each good's `pool`, `soldBecause: 'listed'`.
+
+## UNIT X: WHAT IS SOLD, MUST AND MAY (E-105 point 4 (c), the widening of (d)) (BUILT, the commit after this line)
+
+ADAPTER: `input.listed`, the carried goods of `economicState.primaryExports`, each name by the laws' `goodsOfListName`
+(letter for letter, a code's trailing mark struck); a service, a condition, a class name or an unresolved name is not handed
+on; sorted. ACCOUNT, the road open: MUST, a carried good made here that no one here takes (`noTaker`), or the crop of a town
+over (`foodOver`), sold; MAY, one someone here takes (a house's need, use or want, or the townsfolk's, H1 among them), used,
+and sold only where listed (`soldBecause: 'listed'`), else held `taken`; THE BARS: a good the townsfolk eat while the town is
+short or only fed (`barFood`), a good a taker here is short of (`barShort`): in no pool, never sold; the standing rules (made
+to order, own use, unnamed land) in no pool. Output `must`, `may` (sorted; empty with the road closed) and each good's `pool`.
+The held line of the food goods (`heldBecause: 'food'`) and the worked line (`'worked'`) and the sale `usedAsIs` are gone:
+X replaces them. LAWS: law 4 counts a listed good made here that the account refuses, the road open, under `label:
+'refused'` (the bars, made to order, own use, unnamed land).
+
+| Step | Result |
+|---|---|
+| Red at the base | 10 of 102 in the three domain files (the eight account arms, the adapter's, the laws'), every one new |
+| Green | the five supply test files 735 of 735 |
+| Plants | `a1-plants.py` P69 to P79 each red, P1 to P68 again red but two (below); P15 re-anchored on X's bar of food; `laws-plants.py` X1 to X4 and the laws' own red (L4 re-anchored: its line now heads an else); `adapter-plants.py` X1 to X5 and A1 to A10 red; sha256 EQUAL after (account `58388a04...`, its test `2dc37162...`, laws `3f954745...`, its test `32d084f9...`, adapter `bf0e7e2e...`, its test `97ea381c...`) |
+
+TWO PLANTS NOW GREEN, EACH NAMED, NOT RE-ARMED: P6 ("a house making only services stops a sale") and P20 ("a held food
+with no taker leaves no end"). P6 guarded the rule that only a house working a good into a carried good stops its sale,
+which X (d) strikes: any taker makes a good MAY; the output's `workers` field stays and no law reads it (OPTIONAL FOLLOW-UP,
+NOT BUILT: drop it). P20's case, malt with no brewer in a town not over, is now MUST and sold (clause (ii): it has no other
+end); the line it plants on (`kept` where nothing else gave an end) now serves only a good of own use that no one takes,
+which no arm builds.
+
+PINS MOVED TO X'S RULE (old, then new; each the ruled change, none loosened): case 1 boots, case 5 clothing, the end of a
+made good's bread, the town hall's paper, H1's tools, K5's honey with a chandler, unit H's tools: sold `usedAsIs`, then MAY
+held `taken`; case 6 stone: the same, and listed it is sold `listed` (added); the ale, the fed town's flour and fish, the
+grain with no mill, the mill's grain not over: held `food` or `worked`, then `barFood`; malt with no brewer: kept, then
+MUST sold `noTaker`; K3 beside a mill: sold `usedAsIs`, then (the town over, flour listed) sold `listed`; K2's village smith:
+tools sold, then MAY unlisted, no sale; K2's arms beside the metalworkers: `usedAsIs`, then listed and `listed`; the laws'
+law 2 and law 10 pins: the boots no longer sold off the list. Four titles say so.
+
+THE PROOF (clause (viii); `tools/x-proof.mjs`, `data/X-proof.md`): GOODS MADE HERE WITHOUT AN END 0 over the 720. Medians
+by tier (thorp to metropolis): MUST 3, 4, 5, 4, 3, 2 (the reader 0, 0, 1, 1, 3, 3 before the living land's raw goods); MAY
+1, 2, 6, 13, 38, 48 (the reader 1, 2, 7, 12, 28, 35; the widening and H1 add the rest); MAY today's list names 0, 0, 1, 2,
+5, 4; sold 4, 5, 6, 6, 9, 6 (today's lists 3, 4, 5, 10, 16, 18: the draw's to fill). LAW 4 `refused` 392: the bar of food
+369 (13, 13, 30, 83, 130, 100), a short taker 0 (it cannot arise with the road open: a carried need unmet there is brought
+in), made to order 22 (0, 0, 3, 19, 0, 0), own use 1, unnamed land 0. THE 369 BY GOOD: honey 133, flour 95, wildfowl 48,
+game 42, fish 29, dates 19, salted fish 2, grain 1. A LISTED SALT, GAME OR WILDFOWL SOLD: 61 sales (three: r2r-hamlet-3
+salt, r2r-hamlet-38 game, r2r-thorp-3 wildfowl, each where food is over or the good is salt). A LISTED FOOD REFUSED WHILE
+FOOD IS SHORT: the planted town of the bar's arm (game meat, short and fed).
+
+THE RUN AGAIN (`data/X-run.md`, old `a32e9da9a2`): 641 towns' lists move. Law 2 10,692 to 1,634 and law 10 16,534 to 7,476
+(what the townsfolk or a house take is no longer sold off the list); law 2's lawful `foodHeld` 1 to 0; LAW 4 `refused` 0 to
+392 (the engine step's: its lists carry none); law 8 457 to 459. Houses by state unmoved. Medians sold 5, 7, 11, 16, 33, 39
+to 4, 5, 6, 6, 9, 6; brought in unmoved. ARMS SOLD 0, 0, 0, 0, 40, 11 to 0, 0, 0, 0, 56, 17: the metalworkers' arms, taken
+by a house that makes a carried good, were held as worked and are now MAY, sold where today's list names them (the
+widening of (d)). Sold no more where barred or unlisted, among them honey, flour, fish, wildfowl and game; sold newly, fish
+2, flour 4, malt 1 (MUST or listed).
+
 # SUPPLY 4: STATE (the one supply builder of the eighteenth chair; this section first)
 
 Seated by pointer on `lane/supply-account-2026-12-12`, its one writer from now; the lane by name at the expected tip

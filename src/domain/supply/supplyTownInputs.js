@@ -18,6 +18,9 @@
  *   food     from `economicState.foodSecurity.foodRecord`: `over` where `foodSurplus.js :: offersFoodSurplus` holds;
  *            `short` where a gap remains (famine, deficit, import dependent, pressured) or ordinary supply brings food in
  *            (`normalImportPct` above zero); else `fed`. A record with no food record is refused (it throws).
+ *   listed   UNIT X (E-105 point 4 (c) (v)): the carried goods the record's export list names (`economicState.primaryExports`),
+ *            each name read by the laws' own `goodsOfListName` (the goods' table letter for letter, a code's trailing mark
+ *            struck); a service, a condition, a class name or a name the table does not resolve is not handed on.
  *
  * Pure: no randomness, no clock, no write; the same record gives the same bytes (every list sorted).
  */
@@ -30,6 +33,8 @@ import { waterOf } from '../facts/water.js';
 import { offersFoodSurplus } from '../foodSurplus.js';
 import { effectiveStatus, STATUS_ACTIVE } from '../entities/status.js';
 import { houseStoppedBySiege } from '../facts/tradeAtWork.js';
+import { SUPPLY_GOODS, CARRIED_KINDS } from '../../data/supplyGoods.js';
+import { goodsOfListName } from './supplyLaws.js';
 
 /** THE HOUSES OF MAGICAL TRADE, by exact catalogue id (the chair's ruling (d) on A0: never by fragments of names). */
 export const MAGICAL_TRADE_IDS = Object.freeze(['airship_docking_high_magic', 'planar_embassy', 'planar_traders', 'teleportation_circle']);
@@ -99,5 +104,15 @@ export function supplyTownInputs(record) {
   if (offersFoodSurplus(fr)) food = 'over';
   else if (GAP_BANDS.includes(String(fr.band)) || Number(fr.normalImportPct) > 0) food = 'short';
 
-  return { input: { tier, houses, grounds, place, road, food }, unresolved: [...new Set(unresolved)].sort(byCode) };
+  /** @type {Set<string>} */
+  const listed = new Set();
+  for (const n of arr(econ.primaryExports)) {
+    if (typeof n !== 'string') continue;
+    for (const k of goodsOfListName(n) || []) {
+      const g = /** @type {any} */ (SUPPLY_GOODS)[k];
+      if (g && g.class !== true && CARRIED_KINDS.includes(g.kind)) listed.add(k);
+    }
+  }
+
+  return { input: { tier, houses, grounds, place, road, food, listed: [...listed].sort(byCode) }, unresolved: [...new Set(unresolved)].sort(byCode) };
 }

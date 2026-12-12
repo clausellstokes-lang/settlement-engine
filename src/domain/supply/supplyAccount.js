@@ -18,11 +18,16 @@
  * fixed point from "every house with a recipe at work is sound", so two houses that feed each other and lack nothing
  * else stay sound.
  *
- * THE END OF A MADE GOOD (the chair's ruling (g) on A0): a good that can be carried, made here, is SOLD where the road
- * is open unless a house here works it into a good (a sound taker whose recipe makes a good that can be carried); the
- * households and a house that makes only services use it and do not stop its sale, so it is both used and sold, the
- * reason kept. With the road closed nothing is sold: used where taken, kept where not. A good a house makes TO ORDER
- * (unit K2) is a home source for every taker here and has no end of its own: never sold, and not made where none takes it.
+ * WHAT IS SOLD, MUST AND MAY (unit X, E-105 point 4 (c); the chair's line of 16:11 UTC). With the road open: MUST, a carried
+ * good made here that NO ONE here takes, is sold (`noTaker`), and so is the crop of a town whose food is over (`foodOver`);
+ * MAY, one that SOMEONE here takes (a house's need, use or want, or the townsfolk's, H1 among them), is used at home and
+ * sold ONLY where the record's export list names it (`input.listed`; `soldBecause: 'listed'`), else held as `taken`. THE
+ * BARS ON MAY: a good the townsfolk eat (the eat and alsoEat rows and the held foods) while the town is short or only fed
+ * (`barFood`), and a good a taker here is short of (`barShort`), are in no pool and never sold. The output names each
+ * town's pools (`must`, `may`, sorted; each good's `pool`): the engine step draws among MAY. With the road closed nothing
+ * is sold and both pools are empty: used where taken, kept where not. A good a house makes TO ORDER (unit K2) is a home
+ * source for every taker here and has no end of its own: never sold, and not made where none takes it; so are a good for
+ * a house's own use and one won from land the record does not name (K3, K2 (c)): in no pool.
  *
  * A CLASS (a good marked `class: true`) is refused wherever a recipe or a ground names it, and listed. A house of the
  * town with no recipe is counted apart (`noRecipe`), never a source and never a taker.
@@ -43,6 +48,7 @@ import * as RECIPES_MODULE from '../../data/supplyRecipes.js';
  *   place: ReadonlyArray<string>,
  *   road: 'open' | 'closed',
  *   food?: 'over' | 'short' | 'fed',
+ *   listed?: ReadonlyArray<string>,
  * }} SupplyTownInput
  * @typedef {{
  *   needs: ReadonlyArray<ReadonlyArray<string>>, makes: ReadonlyArray<string>, doesWorkOf: ReadonlyArray<string>,
@@ -485,7 +491,8 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     return n;
   });
   // H1 (the chair's ruling of 07:58 UTC, point 4): THE TOWNSFOLK ARE THE FIRST MARKET OF EVERY FINISHED GOOD MADE HERE, a use
-  // like their others (never bought, never a shortage, never a cause, never stopping a sale), by the goods' kind alone.
+  // like their others (never bought, never a shortage, never a cause), by the goods' kind alone. UNIT X (a): a taker, so such
+  // a good is MAY, sold where the record's list names it.
   const finishedHere = sorted([
     ...groundKeys.filter((k) => groundGives(k, sound)).flatMap((k) => givesOf(k)),
     ...houseIds.filter((id) => sound.has(id)).flatMap((id) => makesHere(id)),
@@ -533,8 +540,16 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
   const goodsOut = {};
   /** @type {{ good: string, takers: string[] }[]} */
   const imports = [];
-  /** @type {{ good: string, makers: string[], because: 'noTaker' | 'usedAsIs' | 'foodOver' }[]} */
+  /** @type {{ good: string, makers: string[], because: 'noTaker' | 'foodOver' | 'listed' }[]} */
   const exports = [];
+  /** @type {string[]} */
+  const must = [];
+  /** @type {string[]} */
+  const may = [];
+  /** UNIT X: the carried goods the record's export list names (the draw's choice of the place's own trades). */
+  const listed = new Set(input.listed || []);
+  /** UNIT X (iv), THE BAR OF FOOD (the chair, (b)): what the townsfolk eat: the eat and alsoEat rows and the held foods. */
+  const eaten = new Set([...FOOD_HELD, ...households.filter((h) => h.key === 'eat' || h.key === 'alsoEat').flatMap((h) => h.goods)]);
   for (const g of sorted([...acc.keys()])) {
     const a = /** @type {NonNullable<ReturnType<typeof acc.get>>} */ (acc.get(g));
     const kind = kindOf(g);
@@ -543,10 +558,12 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     const workers = sorted([...a.needTakers]).filter((id) => id !== HOUSEHOLDS && sound.has(id) && makesHere(id).some(carried));
     /** @type {string[]} */
     const ends = [];
-    /** @type {'noTaker' | 'usedAsIs' | 'foodOver' | null} */
+    /** @type {'noTaker' | 'foodOver' | 'listed' | null} */
     let soldBecause = null;
-    /** @type {'worked' | 'food' | 'unnamedLand' | 'ownUse' | 'toOrder' | null} */
+    /** @type {'taken' | 'barFood' | 'barShort' | 'unnamedLand' | 'ownUse' | 'toOrder' | null} */
     let heldBecause = null;
+    /** @type {'must' | 'may' | null} */
+    let pool = null;
     const madeHere = makers.length > 0;
     // K2 (c): a good won from land the record does not name, made by no other source here, is never sold.
     const unnamedOnly = madeHere && makers.every((m) => m.kind === 'house' && onUnnamedLand(m.key) && unnamedGoodsOf(m.key).includes(g)
@@ -570,22 +587,35 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
         else if (ownUseOnly) heldBecause = 'ownUse';
         else if (toOrderOnly) heldBecause = 'toOrder';
         else if (roadOpen && input.food === 'over' && FOOD_CROP.includes(g)) {
+          pool = 'must';
           ends.push('sold');
           soldBecause = 'foodOver';
           exports.push({ good: g, makers: tradeMakers, because: soldBecause });
-        } else if (roadOpen && carried(g) && workers.length > 0) heldBecause = 'worked';
-        else if (roadOpen && carried(g) && FOOD_HELD.includes(g) && input.food !== 'over') heldBecause = 'food';
-        else if (roadOpen && carried(g)) {
+        } else if (roadOpen && carried(g) && takers.length === 0) {
+          // UNIT X (ii), MUST: no one here takes it; it has no other end.
+          pool = 'must';
           ends.push('sold');
-          soldBecause = takers.length > 0 ? 'usedAsIs' : 'noTaker';
+          soldBecause = 'noTaker';
           exports.push({ good: g, makers: tradeMakers, because: soldBecause });
+        } else if (roadOpen && carried(g) && eaten.has(g) && input.food !== 'over') heldBecause = 'barFood';
+        else if (roadOpen && carried(g) && a.unmet.size > 0) heldBecause = 'barShort';
+        else if (roadOpen && carried(g)) {
+          // UNIT X (iii), MAY: someone here takes it; used, and sold only where the record's list names it.
+          pool = 'may';
+          if (listed.has(g)) {
+            ends.push('sold');
+            soldBecause = 'listed';
+            exports.push({ good: g, makers: tradeMakers, because: soldBecause });
+          } else heldBecause = 'taken';
         } else if (!roadOpen && takers.length === 0) ends.push('kept');
         else if (takers.length === 0) ends.push('kept');
         if (ends.length === 0) ends.push('kept');
       }
     }
     if (a.unmet.size > 0) ends.push('unmet');
-    goodsOut[g] = { kind, makers, takers, workers, ends: sorted(ends), soldBecause, heldBecause };
+    if (pool === 'must') must.push(g);
+    if (pool === 'may') may.push(g);
+    goodsOut[g] = { kind, makers, takers, workers, ends: sorted(ends), soldBecause, heldBecause, pool };
   }
 
   // UNIT K2: a house is said to make a good TO ORDER only in a town where one here takes it of that house.
@@ -613,7 +643,7 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
 
   return {
     road: input.road, food: input.food,
-    houses, goods: goodsOut, imports, exports, grounds: groundsOut, causes, tradeThrough, noRecipe,
+    houses, goods: goodsOut, imports, exports, must, may, grounds: groundsOut, causes, tradeThrough, noRecipe,
     refused: refused.sort((x, y) => byCode(`${x.house}|${x.field}|${x.good}`, `${y.house}|${y.field}|${y.good}`)),
   };
 }
