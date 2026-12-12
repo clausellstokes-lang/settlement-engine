@@ -1,0 +1,75 @@
+need	line	ground	substitutes	SUB judged	houses	H judged	raw inputs	RAW judged	intermediates	MID judged	outputs	OUT judged	feeders (table)	UP judged	feeders (code table CHAIN_DEPS)	judgement and code part on	why (JUDGED)
+food_security	grain	Grain fields	Fertile Floodplain	S	4	M	2	A	1	S	4	P		-		H OUT	H: the mills and the external mill grind, the maltster malts; OUT: baked goods need a baker, not in the list
+food_security	livestock	Grazing land	Fertile Floodplain; Camel Herds; Alpine Pastures	A	8	M	3	M	2	M	2	P		-		H OUT	H: herders raise, a cooper makes casks, stables and traders keep or sell beasts; OUT: leather needs a tanner, preserved food a butcher
+food_security	salt	Salt flats	Salt Pans	S	1	S	2	A	1	S	1	S		-			RAW: one good under two names
+food_security	forage	Foraging areas	Ancient Grove; Marshlands	A	3	M	3	A	2	A	2	P		-		H OUT	H: gatherers gather, the beekeeper keeps bees; OUT: honey is the beekeeper's alone
+food_security	fishing	Fishing grounds	River fisheries	S	8	M	3	A	2	L	5	P		-		H OUT	H: the landing catches, the fishmongers and markets sell, the cooper makes casks, the salt works salts; OUT: salted fish needs the salt works
+food_security	river_fishing	River fisheries		-	5	M	2	A	1	S	3	P		-		H OUT	H: catch, sale and casks are three trades; OUT: salted fish needs salt, no salt works in the list
+food_security	hunting	Hunting grounds		-	4	M	3	Y	2	A	4	P		-		H OUT	H: hunters, wardens and wildfowlers hunt, the tanner tans; RAW names the hunt's yields; OUT: leather goods are the tanner's
+food_security	brewing	Grain fields	Fertile Floodplain; Date Palms and Orchards	A	5	M	3	M	2	L	4	P	grain	S	grain	H OUT	H: brewers and alehouses brew, a cooper only makes the casks; RAW: grain or malt, hops for beer only; OUT: mead is honey's, malt the maltster's
+food_security	animal_husbandry	Grazing land	Fertile Floodplain; Camel Herds; Alpine Pastures	A	6	M	2	A	2	A	5	P		-	livestock; forage	H OUT	H: stables and trainers breed and train, traders and guilds sell; OUT: falcons and dogs are the trainers'
+raw_extraction	timber	Managed woodland	Coastal Timber; Mountain Timber	A	6	M	4	Y	2	A	2	P		-		H OUT	H: the sawmill saws, carpenters join, a thatcher works reed; RAW names the line's yields; OUT: barrels are a cooper's, not in the list
+raw_extraction	iron	Iron ore deposits		-	5	M	2	M	2	L	3	P		-		H OUT	H: mines dig, smiths work; OUT: a mine alone makes no tools
+raw_extraction	stone	Stone quarry		-	2	M	2	Y	1	S	2	O		-		H	H: the quarry cuts stone, a brickmaker fires clay; RAW names the line's yields
+raw_extraction	fuel	Coal or peat deposits		-	2	A	2	A	3	A	2	O		-			
+raw_extraction	clay	Clay deposits		-	2	A	3	Y	2	A	2	P		-		OUT	RAW names the line's yields; OUT: barrels are a cooper's, not clay's
+raw_extraction	smelting	Iron ore deposits		-	2	M	3	M	3	L	3	O	iron; fuel	L	fuel; timber	H	H: the smelter smelts, metalworkers work bought iron; RAW: ore and (charcoal or coal)
+raw_extraction	reed_marsh	Marshlands		-	7	M	3	A	2	A	4	P		-		H OUT	H: each house works a different good of the marsh; OUT: each good is its own house's
+raw_extraction	shipbuilding	Managed woodland	Coastal timber	A	4	M	3	M	2	L	4	O		-	timber	H	H: boatyards build, a ferry and a barge company use boats; RAW: timber or lumber, and rope
+raw_extraction	precious_metals_mining	Precious metal veins	Gemstone deposits	S	2	M	2	A	3	L	4	P		-	fuel	H OUT	H: neither house mines (no mine in the list); OUT: coin needs a mint
+raw_extraction	petty_mining	Iron ore deposits	Stone quarry; Coal or peat deposits	A	2	A	3	A	3	A	4	O		-			the code keys houses and outputs by ground, as judged
+raw_extraction	harbour_trade	Deep Natural Harbour		-	3	M	2	L	2	A	3	P		-		H OUT	H: the shipyard builds, the docks and the harbour master handle; OUT: ships are the shipyard's
+raw_extraction	coastal_shipbuilding	Coastal Timber		-	3	M	2	A	2	L	3	P		-	timber	H OUT	H: the sawmill saws planks, the yards build; OUT: ocean-going vessels need the shipyard
+raw_extraction	river_milling	Mill Sites		-	3	M	2	M	2	A	3	P		-		H OUT	H: grain mills grind, the sawmill saws; OUT: fulled cloth needs a fuller, not in the list
+raw_extraction	floodplain_agriculture	Fertile Floodplain		-	3	M	2	A	2	A	3	O		-		H	H: the farm grows, the mill grinds, the granary stores
+raw_extraction	mountain_timber_harvest	Mountain Timber		-	3	M	2	A	3	A	3	P		-		H OUT	H: saw, charcoal and carpentry are three trades; OUT: charcoal is the burner's
+raw_extraction	alpine_wool	Alpine Pastures		-	4	M	2	A	3	A	3	P		-		H OUT	H: the shepherd raises, weavers weave, the dairy makes cheese; OUT: cloth is the weavers', cheese the dairy's
+raw_extraction	oasis_agriculture	Oasis and Water Rights		-	3	M	2	A	2	A	3	P		-		H OUT	H: the farm grows, traders and the caravanserai serve caravans; OUT: resupply is the caravanserai's
+raw_extraction	date_palm_harvest	Date Palms and Orchards		-	5	M	2	A	3	A	3	O		-		H	H: growers grow, the caravanserai and the market sell
+raw_extraction	desert_glasswork	Fine Glass Sand		-	2	A	2	A	2	L	3	O		-			
+manufacturing	textiles	Grazing land	Alpine Pastures	S	5	M	2	A	2	M	4	P		-		H OUT	H: shepherd, weaver, fuller, dyer and tailor are five steps; OUT: dyed cloth needs the dyer
+manufacturing	leather	Hunting grounds		-	4	M	2	A	1	S	2	O	livestock	S*		H UP	H: tanners tan, the cobbler and the furrier work the leather and fur; UP: herds are an alternative to the line's own ground (the hunt), not a further need
+manufacturing	food_processing	Grain fields	Fertile Floodplain; Date Palms and Orchards	A	3	M	3	M	2	A	2	P	grain	S*	grain	H OUT UP	H: the dairy, the bakers and the butchers each make their own food; UP: grain is the bakers' need only
+manufacturing	weapons_armor	Iron ore deposits		-	2	A	2	A	1	S	3	O	smelting	S	iron; smelting		
+manufacturing	luxury_goods	Precious metal veins		-	2	A	3	A	2	A	4	O	precious_metals_mining	S			
+manufacturing	glass_print			-	3	M	0	-	2	A	3	P	clay	S*		H OUT UP	H: glass and printing are two trades; UP: clay feeds neither glass nor print
+manufacturing	bowyer_fletcher	Managed woodland		-	3	A	4	M	2	A	4	O		-	timber		RAW: yew or ash, and feathers and sinew
+manufacturing	textile_finishing	Grazing land		-	4	M	3	M	3	L	4	P	textiles	S	textiles	H OUT	H: fuller, dyer and tailor are three steps; OUT: clothing is the tailor's, dyed cloth the dyer's
+manufacturing	leather_goods	Grazing land	Hunting grounds	A	4	M	2	A	2	L	5	P	livestock	S*	leather; livestock; hunting	H OUT UP	H: tanners tan, the cobbler finishes; OUT: boots and saddles are the cobbler's (the export gate says so); UP: herds are an alternative to the hunt it may run on
+manufacturing	ceramics_brick	Clay deposits		-	3	A	3	M	2	L	4	P	clay	S	fuel; reed_marsh	OUT	RAW: clay and (peat or firewood); OUT: pottery is the potter's, brick and tile the brickmaker's
+manufacturing	beekeeping_wax	Wild foraging areas	Ancient grove	A	3	M	2	A	2	A	4	P		-	forage	H OUT	H: the beekeeper keeps bees, the chandler makes candles; OUT: mead needs a brewer, not in the list
+trade_entrepot	spices_dyes			-	4	A	1	S	1	S	1	S		-			
+trade_entrepot	silk_luxury_textiles			-	3	A	2	A	2	A	2	O		-			
+trade_entrepot	transit_finance			-	3	A	0	-	2	A	2	O	warehouse_logistics	S*		UP	UP: letters of credit do not need a warehouse
+trade_entrepot	warehouse_logistics			-	3	A	2	M	0	-	2	O		-			RAW: toll revenue is not an input
+trade_entrepot	furs_north	Hunting grounds		-	2	M	2	A	1	S	2	P	hunting	S		H OUT	H: the hunter traps, the furrier works furs; OUT: leather goods need a tanner
+trade_entrepot	wine_spirits			-	3	A	0	-	0	-	2	P		-		OUT	OUT: meals are a tavern's, not a vintner's; RAW is empty (no grapes)
+trade_entrepot	caravan_trade			-	7	A	3	L	3	A	4	O	warehouse_logistics	S*	animal_husbandry; grain	UP	RAW: beasts, goods and provisions all; UP: a caravan does not need a warehouse (the code's own table names herds and grain)
+trade_entrepot	crossroads_trade	Strategic Crossroads		-	4	A	2	M	2	A	3	P		-		OUT	OUT: toll income needs a toll house (the export gate asks one)
+trade_entrepot	camel_caravan	Camel Herds		-	3	A	2	L	2	A	3	O		-			
+trade_entrepot	mountain_pass_trade	Mountain Pass		-	3	A	2	L	2	A	3	O		-			
+defense_security	garrison			-	4	A	2	A	0	-	2	O	food_processing	S*		UP	UP: names food alone; the line's own inputs are arms, and no arms line feeds it
+defense_security	fortification	Stone quarry		-	4	A	2	A	0	-	0	-	stone	S*		UP	OUT is empty; UP: stone for walls, timber for a palisade (houses of one list)
+defense_security	mercenary			-	2	A	0	-	0	-	3	O		-			
+defense_security	adventuring_escort			-	4	A	0	-	0	-	3	O		-			
+healing_medicine	herbalism	Wild foraging areas		-	4	A	3	A	2	A	2	P		-		OUT	OUT: potions need an apothecary, not a midwife or a warden
+healing_medicine	hospital			-	5	A	0	-	0	-	4	P		-		OUT	OUT: surgery and training need a hospital, not an almshouse or a foundling home
+healing_medicine	divine_healing	Hot springs		-	5	A	1	S	0	-	2	O		-			
+knowledge_information	cartography			-	3	A	0	-	0	-	2	P		-		OUT	OUT: maps are the cartographers', news the network's
+knowledge_information	scholarship	Ancient ruins		-	2	A	2	A	1	S	5	P		-		OUT	OUT: printing needs a press, not in the list
+knowledge_information	intelligence			-	2	M	0	-	0	-	4	P	cartography	S*		H OUT UP	H: the relay carries messages, the sages divine; UP: messages do not need maps
+knowledge_information	news_information			-	1	S	2	A	3	A	5	P	cartography	S		OUT	OUT: broadsheets and printing need a press; the one house is a cartographers' guild
+arcane_magical	alchemy	Magical ley line node		-	3	A	3	A	1	S	3	O		-			
+arcane_magical	spellcasting			-	4	A	0	-	0	-	5	P		-		OUT	OUT: teleportation and greater spells are not a hedge wizard's
+arcane_magical	magical_goods	Magical ley line node		-	5	A	2	A	1	S	5	P		-		OUT	OUT: extraplanar goods need planar trade
+arcane_magical	planar			-	2	A	2	A	1	S	3	O		-			
+religion_civic	parish			-	8	A	2	A	0	-	7	P		-		OUT	OUT: manuscripts are a monastery's, poor relief an almshouse's; a wayside shrine teaches no one
+religion_civic	law_governance			-	4	A	0	-	0	-	4	O		-			
+religion_civic	pilgrimage	Hot springs		-	6	A	2	A	0	-	3	P		-		OUT	OUT: hospitality needs an inn (the export gate asks one)
+entertainment_culture	tavern_social			-	6	A	0	-	0	-	6	P		-		OUT	OUT: a bathhouse lodges no one, an alehouse keeps no stable
+entertainment_culture	performance			-	3	A	0	-	0	-	4	P		-		OUT	OUT: musical education is a bardic college's
+entertainment_culture	gambling_arena			-	4	A	0	-	0	-	4	O		-			the code ties the arena's outputs to the arena, as judged
+criminal_economy	smuggling			-	5	A	1	S	1	S	3	O		-			
+criminal_economy	black_market			-	5	A	0	-	0	-	4	O		-			
+criminal_economy	guild_crime			-	2	A	0	-	0	-	5	P		-		OUT	OUT: a street gang runs no comprehensive black market
+criminal_economy	slave_trade			-	2	A	2	A	2	A	4	O		-			

@@ -1,0 +1,166 @@
+house	catalogue id	lines it stands in	recipe from the tables	needs (table)	makes or serves	same work (FINISHING_TRADES)
+Academy of magic	academy_of_magic	magical_goods	whole	Magical ley lines [TRADE_DEPENDENCY_NEEDS]; alchemical finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.alchemical]	Higher education; Arcane & spellcasting services	
+Access to external mill	access_to_external_mill	grain	in part	Grain [TRADE_DEPENDENCY_NEEDS]; grain [RESOURCE_CHAINS.grain]		
+Adventurers' charter hall	adventurers_charter_hall	adventuring_escort	in part	military finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.military]		
+Adventurers' guild		adventuring_escort	not at all			
+Alchemist		alchemy	in part		Alchemical reagents; Arcane reagents	apothecary: apothecar/herbalist/alchemist | alchemist shop: alchemist/apothecar
+Ale house	ale_house	brewing	whole	Grain [TRADE_DEPENDENCY_NEEDS]	Pilgrim hospitality; Hospitality for travellers	
+Alehouse	alehouse	brewing; tavern_social	whole	Grain [TRADE_DEPENDENCY_NEEDS]	Pilgrim hospitality; Hospitality for travellers	
+Almshouse	almshouse	hospital; parish; pilgrimage	not at all			
+Annual fair	annual_fair	spices_dyes	not at all			
+Apothecary	apothecary	herbalism	whole	medicinal herbs [RESOURCE_CHAINS.herbs]; hot_springs_mineral [RESOURCE_CHAINS.mineralHot]; medicinal herbs [MATERIAL_OF]	religious finished goods; alchemical finished goods	apothecary: apothecar/herbalist/alchemist | alchemist shop: alchemist/apothecar
+Apothecary (established)	apothecary_established	beekeeping_wax	whole	medicinal herbs [HOUSE_NEED_INPUT]	religious finished goods; alchemical finished goods	apothecary: apothecar/herbalist/alchemist | alchemist shop: alchemist/apothecar
+Arena		gambling_arena	in part		Entertainment & cultural tourism	
+Bakers (5-15)	bakers_5_15	food_processing	whole	Grain [TRADE_DEPENDENCY_NEEDS]; grain [RESOURCE_CHAINS.grain]; grain [HOUSE_TRADE_INPUT]	Baked goods	
+Banking district	banking_district	transit_finance	whole	Precious metals [TRADE_DEPENDENCY_NEEDS]	Financial services	
+Banking houses	banking_houses	transit_finance	whole	Precious metals [TRADE_DEPENDENCY_NEEDS]	Financial services	
+Bardic college	bardic_college	performance	whole	luxury finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.luxury]	Entertainment & cultural tourism	
+Barge and river transport company	barge_and_river_transport_company	shipbuilding; warehouse_logistics	whole	maritime finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.maritime]	Salted fish; River fish; Freshwater catch	
+Barracks	barracks	garrison	in part	Iron + grain + fuel [TRADE_DEPENDENCY_NEEDS]; military finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.military]		
+Beast trainers	beast_trainers	animal_husbandry	not at all			
+Beekeeper	beekeeper	forage; beekeeping_wax	in part		religious finished goods	
+Black market	black_market	black_market	not at all			
+Blacksmith	blacksmith	iron	whole	iron ore [HOUSE_TRADE_INPUT]	Quality tools and weapons; Basic metalwork; Weapons and armour; Iron ore; military finished goods	blacksmiths' guild: blacksmith/smithy/smith/armourer/armorer/weaponsmith/metalworker
+Blacksmiths (3-10)	blacksmiths_3_10	iron; weapons_armor	whole	Iron + fuel [TRADE_DEPENDENCY_NEEDS]; iron ore [HOUSE_TRADE_INPUT]	Advanced weapons and armor; Master-crafted weapons; Quality tools and weapons; Basic metalwork; Weapons and armour; Iron ore; military finished goods	blacksmiths' guild: blacksmith/smithy/smith/armourer/armorer/weaponsmith/metalworker
+Boatyard		shipbuilding	in part		River craft; Ship construction; River barges	
+Bowyer & fletcher	bowyer_fletcher	bowyer_fletcher	in part		Bows and crossbows; Arrows (sheaf)	
+Bowyers & fletchers (guild)	bowyers_fletchers_guild	bowyer_fletcher	in part		Bows and crossbows; Arrows (sheaf)	
+Brewer	brewer	brewing; wine_spirits	in part	grain [HOUSE_TRADE_INPUT]		
+Brewery	brewery	brewing; wine_spirits	in part	water [INDUSTRY_WATER_NEEDS]; grain [HOUSE_TRADE_INPUT]		
+Brickmaker	brickmaker	stone; clay; ceramics_brick	whole	clay [RESOURCE_CHAINS.clay]; clay [MATERIAL_OF]	Fired brick; Roof tiles	brickmaker: brickmaker/brickworks/potter
+Butchers (3-8)	butchers_3_8	food_processing	in part	Livestock / game [TRADE_DEPENDENCY_NEEDS]; livestock [HOUSE_NEED_INPUT]		
+Caravan masters' exchange	caravan_masters_exchange	warehouse_logistics; caravan_trade; camel_caravan	in part	Capital + trade access [TRADE_DEPENDENCY_NEEDS]		
+Caravaneer's post	caravaneer_s_post	date_palm_harvest; warehouse_logistics; caravan_trade; crossroads_trade; camel_caravan	not at all			
+Caravanserai	caravanserai	oasis_agriculture; date_palm_harvest; caravan_trade	whole	camel_herds [RESOURCE_CHAINS.camelCaravan]	Pilgrim hospitality; Hospitality for travellers	
+Carpenter	carpenter	timber	whole	timber [HOUSE_TRADE_INPUT]	Hardwood beams	carpenters' guild: carpenter/joiner/cooper/wheelwright
+Carpenter (part-time)	carpenter_part_time	timber; mountain_timber_harvest	whole	Timber [TRADE_DEPENDENCY_NEEDS]; timber [HOUSE_TRADE_INPUT]	Hardwood beams	carpenters' guild: carpenter/joiner/cooper/wheelwright
+Carpenters (5-15)	carpenters_5_15	timber	whole	Timber [TRADE_DEPENDENCY_NEEDS]; timber [HOUSE_TRADE_INPUT]	Hardwood beams	carpenters' guild: carpenter/joiner/cooper/wheelwright
+Carriers' guild	carriers_guild	caravan_trade	not at all			
+Carriers' hiring hall	carriers_hiring_hall	caravan_trade	not at all			
+Cartographer's guild	cartographer_s_guild	cartography; news_information	in part		News and information; Broadsheets; Public proclamations; Message relay; Printing services	
+Cathedral		divine_healing; parish; pilgrimage	in part		Religious services	
+Chandler	chandler	reed_marsh; beekeeping_wax	in part		religious finished goods	
+Charcoal burner	charcoal_burner	fuel; petty_mining; mountain_timber_harvest	whole	mountain_timber [RESOURCE_CHAINS.mountainTimber]; timber [MATERIAL_OF]; Timber [RUNS_ON_BOUGHT]	Charcoal	
+Citadel	citadel	fortification	in part	Stone + iron + grain [TRADE_DEPENDENCY_NEEDS]; military finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.military]		
+City hall	city_hall	law_governance	not at all			
+City walls and gates	city_walls_and_gates	fortification	whole	Stone [TRADE_DEPENDENCY_NEEDS]	Toll revenue; Toll income	
+Coaching inn	coaching_inn	crossroads_trade	in part		Pilgrim hospitality; Hospitality for travellers	
+Cobbler's guild	cobbler_s_guild	leather; leather_goods	whole	hides [HOUSE_TRADE_INPUT]	Boots and shoes; Leather goods; Saddles and harness; Leather armour; Belts and straps	leatherworkers' guild: leatherwork/cobbler/furrier/saddler/cordwainer/shoemaker
+Common grazing land	common_grazing_land	livestock	in part	Grazing land [TRADE_DEPENDENCY_NEEDS]		
+Cooper	cooper	livestock; fishing; river_fishing; brewing	whole	timber [HOUSE_TRADE_INPUT]	Barrels and containers	carpenters' guild: carpenter/joiner/cooper/wheelwright
+Courthouse	courthouse	law_governance	in part		Legal services	
+Craft guilds (5-15)	craft_guilds_5_15	bowyer_fletcher; ceramics_brick	not at all			
+Customs house	customs_house	crossroads_trade; mountain_pass_trade	in part		Toll revenue; Toll income	
+Dairy farmer	dairy_farmer	livestock; alpine_wool; food_processing	whole	livestock [RESOURCE_CHAINS.livestock]; livestock [MATERIAL_OF]; Livestock [RUNS_ON_BOUGHT]	Dairy products	
+Docks/port facilities	docks_port_facilities	harbour_trade	whole	Timber [TRADE_DEPENDENCY_NEEDS]; maritime finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.maritime]	Salted fish; Smoked seafood; River fish; Freshwater catch; Waterborne freight services	
+Dyer	dyer	textiles; textile_finishing	in part		Dyed cloth; luxury finished goods	dyers' guild: dyer
+Elder Grove Council	elder_grove_council	forage; herbalism	not at all			
+Enchanter's shop	enchanter_s_shop	magical_goods	in part	alchemical finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.alchemical]		
+Farmland	farmland	floodplain_agriculture; oasis_agriculture; date_palm_harvest	not at all			
+Fence (word of mouth)	fence_word_of_mouth	black_market	not at all			
+Fish market	fish_market	fishing	whole	fish [MATERIAL_OF]	Salted fish; Smoked seafood; River fish; Freshwater catch	
+Fisher's landing	fisher_s_landing	fishing; river_fishing	whole	fish [MATERIAL_OF]	Salted fish; Smoked seafood; River fish; Freshwater catch	
+Fishmonger	fishmonger	fishing; river_fishing; reed_marsh	whole	fish [RESOURCE_CHAINS.fish]; fish [MATERIAL_OF]	Salted fish; Smoked seafood; River fish; Freshwater catch	
+Foundling home	foundling_home	hospital; parish	not at all			
+Free company hall	free_company_hall	mercenary	in part	Iron + grain [TRADE_DEPENDENCY_NEEDS]; military finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.military]		
+Front businesses	front_businesses	black_market	not at all			
+Fuller	fuller	alpine_wool; textiles; textile_finishing	whole	wool [HOUSE_TRADE_INPUT]	processed textiles; Processed textiles; Fine wool cloth; Fulled cloth	fulling mill: fuller/fulling
+Furrier's district	furrier_s_district	leather; furs_north	in part		Game meat; Furs and pelts	leatherworkers' guild: leatherwork/cobbler/furrier/saddler/cordwainer/shoemaker
+Gambling den	gambling_den	gambling_arena	not at all			
+Gambling district	gambling_district	gambling_arena	not at all			
+Gambling halls	gambling_halls	gambling_arena	not at all			
+Garrison	garrison	mountain_pass_trade; garrison	in part	Iron + grain + fuel [TRADE_DEPENDENCY_NEEDS]; military finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.military]		
+Glassblower	glassblower	desert_glasswork; glass_print	whole	glass sand [RESOURCE_CHAINS.sand]; glass_sand [RESOURCE_CHAINS.desertGlass]; glass sand [MATERIAL_OF]	Glass blanks; Glassware; Raw sand; glass; Window glass; windows; bottles; decorative glass	glassblower: glassblow/glassmaker/glassworks
+Glassmakers	glassmakers	desert_glasswork; glass_print	whole	glass sand [HOUSE_TRADE_INPUT]	Glass blanks; Glassware; Raw sand; glass; Window glass	glassblower: glassblow/glassmaker/glassworks
+Great library	great_library	cartography	whole	Paper + knowledge sources [TRADE_DEPENDENCY_NEEDS]; alchemical finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.alchemical]	Books and manuscripts; Research & scholarly services	
+Harbour master's office	harbour_master_s_office	harbour_trade	whole	Fishing + timber [TRADE_DEPENDENCY_NEEDS]; maritime finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.maritime]	Salted fish; Smoked seafood; River fish; Freshwater catch	
+Hedge wizard	hedge_wizard	alchemy; spellcasting	in part		Books and manuscripts; Magical services	
+Hospital network	hospital_network	hospital	whole	Medicinal herbs + supplies [TRADE_DEPENDENCY_NEEDS]; religious finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.religious]	Medical & surgical services	
+Hunter's lodge	hunter_s_lodge	hunting; furs_north	in part		Game meat; Furs and pelts; Hunting trophies	
+Inns and taverns (district)	inns_and_taverns_district	tavern_social	whole	Grain [TRADE_DEPENDENCY_NEEDS]	Pilgrim hospitality; Hospitality for travellers	
+International trade center	international_trade_center	silk_luxury_textiles	in part	Trade access + harbour [TRADE_DEPENDENCY_NEEDS]		
+Jeweller	jeweller	precious_metals_mining	in part		Precious metals; Fine metalwork and jewelry; Jewellery; Cut gemstones; Luxury goods; Raw gemstones; Gem appraisal	goldsmiths' guild: goldsmith/silversmith/jeweler/jeweller | jewelers' guild: jeweler/jeweller/gem cutter/lapidar/goldsmith
+Local fence	local_fence	smuggling; black_market	not at all			
+Luxury goods quarter	luxury_goods_quarter	luxury_goods; spices_dyes; silk_luxury_textiles	whole	Luxury materials [TRADE_DEPENDENCY_NEEDS]; luxury [HOUSE_TRADE_INPUT]; luxury finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.luxury]	Fine metalwork and jewelry; luxury finished goods	
+Mages' district	mages_district	spellcasting; magical_goods	in part	Magical ley lines [TRADE_DEPENDENCY_NEEDS]		
+Mages' guild	mages_guild	spellcasting	whole	Magical ley lines [TRADE_DEPENDENCY_NEEDS]	Arcane & spellcasting services	
+Major hospital	major_hospital	hospital	whole	Medicinal herbs + supplies [TRADE_DEPENDENCY_NEEDS]; religious finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.religious]	Medical & surgical services	
+Major monasteries		divine_healing; parish; pilgrimage	whole	religious finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.religious]	Books and manuscripts; Religious services	
+Maltster	maltster	grain	whole	grain [HOUSE_TRADE_INPUT]	Milled flour; Processed grain	
+Market square	market_square	date_palm_harvest	in part	Trade access [TRADE_DEPENDENCY_NEEDS]		
+Mercenary quarter	mercenary_quarter	mercenary	whole	Iron + grain [TRADE_DEPENDENCY_NEEDS]; military finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.military]	Armed escort & mercenary hire	
+Merchant guilds (15-40)	merchant_guilds_15_40	animal_husbandry; spices_dyes; silk_luxury_textiles	not at all			
+Merchant guilds (3-8)	merchant_guilds_3_8	fishing; river_fishing; animal_husbandry; reed_marsh; spices_dyes	not at all			
+Message Network		cartography	in part		Rare texts; Research & scholarly services	
+Midwife	midwife	herbalism	not at all			
+Mill	mill	grain; river_milling	whole	Grain [TRADE_DEPENDENCY_NEEDS]; grain [RESOURCE_CHAINS.grain]; grain [HOUSE_TRADE_INPUT]	flour; Flour and meal; Milled flour; Processed grain	
+Mills (2-5)	mills_2_5	grain; river_milling; floodplain_agriculture	whole	Grain + water power [TRADE_DEPENDENCY_NEEDS]; grain [HOUSE_TRADE_INPUT]	flour; Flour and meal; Milled flour; Processed grain	
+Mine	mine	iron	whole	iron ore [MATERIAL_OF]	Precious metals; Raw gemstones; Iron ore	
+Mine (open cast)	mine_open_cast	iron; petty_mining	whole	iron ore [MATERIAL_OF]	Precious metals; Raw gemstones; Iron ore	
+Monastery		divine_healing; parish; pilgrimage	in part		Books and manuscripts; Religious services	
+Money changers	money_changers	transit_finance	whole	Precious metals [TRADE_DEPENDENCY_NEEDS]	Financial services	
+Multiple adventurers' guilds	multiple_adventurers_guilds	adventuring_escort	in part	military finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.military]		
+Multiple court buildings	multiple_court_buildings	law_governance	in part		Legal services	
+Multiple monasteries	multiple_monasteries	divine_healing; parish; pilgrimage	in part		Books and manuscripts	
+Outlaw shelter	outlaw_shelter	smuggling	not at all			
+Pack animal trader	pack_animal_trader	livestock; animal_husbandry; oasis_agriculture; caravan_trade; camel_caravan	not at all			
+Palisade	palisade	fortification	not at all			
+Parish church	parish_church	divine_healing; parish; pilgrimage	in part	religious finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.religious]		
+Peat cutter	peat_cutter	fuel; reed_marsh; petty_mining	in part	peat [MATERIAL_OF]		
+Planar embassy	planar_embassy	planar	whole	Magical ley lines [TRADE_DEPENDENCY_NEEDS]	Extraplanar goods & services	
+Planar traders	planar_traders	planar	in part		Extraplanar goods & services	
+Post relay station	post_relay_station	intelligence	not at all			
+Potter	potter	clay; ceramics_brick	whole	clay [RESOURCE_CHAINS.clay]; clay [MATERIAL_OF]	pottery; Pottery and ceramics	potter: potter/pottery | brickmaker: brickmaker/brickworks/potter
+Printing house	printing_house	glass_print	whole	Timber/rags (paper) [TRADE_DEPENDENCY_NEEDS]; alchemical finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.alchemical]	Books and manuscripts	
+Professional city watch	professional_city_watch	garrison	in part	Iron + fuel [TRADE_DEPENDENCY_NEEDS]; military finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.military]		
+Public bathhouse	public_bathhouse	tavern_social	in part		Pilgrim hospitality; Hospitality for travellers	
+Resident smith (part-time)	resident_smith_part_time	iron	whole	Iron + fuel [TRADE_DEPENDENCY_NEEDS]; iron ore [HOUSE_TRADE_INPUT]	Quality tools and weapons; military finished goods	blacksmiths' guild: blacksmith/smithy/smith/armourer/armorer/weaponsmith/metalworker
+River boatyard	river_boatyard	shipbuilding; coastal_shipbuilding	whole	maritime finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.maritime]	River craft; Ship construction; River barges	
+River ferry	river_ferry	shipbuilding	whole	maritime finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.maritime]	River fish; Freshwater catch	
+Ropemaker	ropemaker	reed_marsh	in part		maritime finished goods	
+Sage's quarter	sage_s_quarter	scholarship; intelligence	whole	Paper materials [TRADE_DEPENDENCY_NEEDS]; alchemical finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.alchemical]	Books and manuscripts; Rare texts; Research & scholarly services	
+Salt works	salt_works	salt; fishing	whole	desert_salt [RESOURCE_CHAINS.desertSalt]; salt [MATERIAL_OF]; Salt [RUNS_ON_BOUGHT]	Sea salt; Salt for preservation; Preserved foods; table salt; salt for preservation; salt for trade	
+Sawmill	sawmill	timber; coastal_shipbuilding; river_milling; mountain_timber_harvest	whole	timber [RESOURCE_CHAINS.timber]; mountain_timber [RESOURCE_CHAINS.mountainTimber]; timber [HOUSE_TRADE_INPUT]	Milled flour; Milled timber; Milled lumber; Processed grain; Pine planks	sawmill: sawmill/sawyer/lumber
+Scroll scribe	scroll_scribe	magical_goods	whole	alchemical finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.alchemical]	Books and manuscripts	
+Shepherd	shepherd	livestock; alpine_wool; textiles	in part	wool [MATERIAL_OF]		
+Shipyard	shipyard	harbour_trade; coastal_shipbuilding	whole	Timber + iron [TRADE_DEPENDENCY_NEEDS]; timber [HOUSE_TRADE_INPUT]; maritime finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.maritime]	River craft; Ship construction; Ocean-going vessels; River barges; Port & maritime services	
+Slave market	slave_market	slave_trade	not at all			
+Small hospital	small_hospital	hospital	whole	Medicinal herbs [TRADE_DEPENDENCY_NEEDS]; religious finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.religious]	Medical & surgical services	
+Smelter	smelter	smelting	whole	iron ore [RESOURCE_CHAINS.ironOre]; copper ore [RESOURCE_CHAINS.copperOre]; gold/silver ore [RESOURCE_CHAINS.preciousMetals]; iron ore [HOUSE_TRADE_INPUT]	Precious metals; Iron ore; military finished goods	smelter: smelter/foundry/ironworks
+Smuggling network	smuggling_network	smuggling	not at all			
+Smuggling operation	smuggling_operation	smuggling	not at all			
+Smuggling waypoint	smuggling_waypoint	smuggling	not at all			
+Specialized metalworkers	specialized_metalworkers	smelting; precious_metals_mining; weapons_armor; luxury_goods	whole	Metal ore + fuel [TRADE_DEPENDENCY_NEEDS]; iron ore [HOUSE_TRADE_INPUT]	Precious metals; Advanced weapons and armor; Master-crafted weapons; Quality tools and weapons; Fine metalwork and jewelry; military finished goods	blacksmiths' guild: blacksmith/smithy/smith/armourer/armorer/weaponsmith/metalworker
+Stable district	stable_district	livestock	not at all			
+Stable master	stable_master	livestock; animal_husbandry	not at all			
+Stable yard	stable_yard	livestock; animal_husbandry	not at all			
+Stone quarry	stone_quarry	stone; petty_mining	whole	stone [RESOURCE_CHAINS.stone]; stone [MATERIAL_OF]	Quarried stone; Building materials	
+Street gang	street_gang	guild_crime	not at all			
+Subsistence farming	subsistence_farming	forage; date_palm_harvest	in part	Farmland [TRADE_DEPENDENCY_NEEDS]		
+Tailor	tailor	textile_finishing	in part		Finished clothing; Fine textiles; luxury finished goods	
+Tailor's guild	tailor_s_guild	textiles; textile_finishing	in part		Finished clothing; Fine textiles; luxury finished goods	
+Tanner (established)	tanner_established	hunting; leather; leather_goods	whole	hides [HOUSE_TRADE_INPUT]	Camel leather	
+Tanners	tanners	leather_goods	whole	hides [HOUSE_TRADE_INPUT]	Camel leather	
+Tannery	tannery	leather; leather_goods	whole	water [INDUSTRY_WATER_NEEDS]; livestock [RESOURCE_CHAINS.livestock]; animal hides [RESOURCE_CHAINS.hides]; hides [HOUSE_TRADE_INPUT]	Camel leather; Leather goods; Leather armour; Boots and shoes; Saddles and harness; Tanned leather	
+Taverns (5-20)	taverns_5_20	tavern_social	whole	Grain [TRADE_DEPENDENCY_NEEDS]	Pilgrim hospitality; Hospitality for travellers	
+Thatcher	thatcher	timber; reed_marsh	not at all			
+Theater		performance	not at all			
+Thieves' guild (powerful)	thieves_guild_powerful	black_market; guild_crime	not at all			
+Toll bridge	toll_bridge	crossroads_trade; mountain_pass_trade	in part		Toll revenue; Toll income	
+Town granary	town_granary	floodplain_agriculture	in part	Grain [TRADE_DEPENDENCY_NEEDS]		
+Town hall	town_hall	law_governance	not at all			
+Town walls	town_walls	fortification	in part	Stone [TRADE_DEPENDENCY_NEEDS]		
+Town watch	town_watch	garrison	in part	Iron [TRADE_DEPENDENCY_NEEDS]; military finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.military]		
+Travelers' inn	travelers_inn	tavern_social	in part		Pilgrim hospitality; Hospitality for travellers	
+Traveling performers	traveling_performers	performance	not at all			
+Veteran's lodge	veteran_s_lodge	adventuring_escort	in part	military finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.military]		
+Vintner	vintner	wine_spirits	in part	grapes [RESOURCE_CHAINS.grapes]; grapes [MATERIAL_OF]		
+Warden's Lodge	warden_s_lodge	hunting; herbalism	whole	military finished goods [INSTITUTION_FINISHED_GOODS_DEMAND.military]	Game meat; Furs and pelts; Hunting trophies	
+Wayside inn	wayside_inn	tavern_social	in part		Pilgrim hospitality; Hospitality for travellers	
+Wayside shrine	wayside_shrine	parish	not at all			
+Waystation	waystation	caravan_trade	in part		Pilgrim hospitality; Hospitality for travellers	
+Weavers/Textile workers	weavers_textile_workers	alpine_wool; textiles	whole	Wool / flax [TRADE_DEPENDENCY_NEEDS]; wool [HOUSE_TRADE_INPUT]	processed textiles; Processed textiles; Fine wool cloth; Fine textiles; luxury finished goods	weavers' guild: weaver/textile/cloth
+Weekly market	weekly_market	fishing; river_fishing	in part	Trade access + grain [TRADE_DEPENDENCY_NEEDS]		
+Wildfowler	wildfowler	hunting; reed_marsh	in part		Game meat; Furs and pelts; Hunting trophies	
+Wizard's tower	wizard_s_tower	scholarship; alchemy; spellcasting; magical_goods	whole	Magical ley lines [TRADE_DEPENDENCY_NEEDS]	Books and manuscripts; Magical services	
+Workhouse	workhouse	slave_trade	not at all			
