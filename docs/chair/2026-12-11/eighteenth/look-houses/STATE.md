@@ -54,27 +54,44 @@ Institutions' roll and fabric through the helper (no reader-visible move on the 
 the services A to Z inside, the search's hits in that order, the first-row lines on the ruled order; Power's kinds A to Z
 and the ties A to Z inside.
 
-## UNIT P2, THE HOUSES' FROZEN TOWNS HOLD POWER: STOPPED (sent to the chair before 02:45 UTC; nothing of it pushed)
-THE CHANGE MADE AND KEPT OUT OF THE TREE (the seat's scratch; a successor rebuilds it from these lines):
-`tests/design/organicHousesTowns.test.jsx`: the live Power tab and the register join the tool's minted tabs, mounted as the
-host mounts the live tab (the record's power structure, no narrative note, no world: a sample town belongs to none); each
-must print a page; the head comment and the record's note name Power.
+## UNIT P2, THE HOUSES' FROZEN TOWNS HOLD POWER (stopped before 02:45 UTC on the bound and the index; both stops lifted by the chair's message read at 02:58 UTC; built)
+THE CHANGE: `tests/design/organicHousesTowns.test.jsx`: the live Power tab and the register join the tool's minted tabs,
+mounted as the host mounts the live tab (the record's power structure, no narrative note, no world: a sample town belongs
+to none); each must print a page (`POWER_FLOOR`, city 4,000 and thorp 1,000 characters, against 4,625 to 10,847 and 1,569
+to 2,214 printed); the head comment and the record's note name Power. THE BOUND, ITS OWN HUNK, BY THE CHAIR'S RULING (the
+chair signs or strikes it on the record): `MAX_BYTES` 400,000 to 450,000, its comment naming the fields and the sizes.
 RED FIRST (02:40 UTC, the towns as they stood): the every-run proof red on exactly the eight Power renders (both towns, both
-states: "city / owner: the live Power tab", ...); Institutions and Services unmoved.
+states); Institutions and Services unmoved.
 THE TOWNS TAKEN AGAIN (`LOOK_HOUSES_TOWNS=1 npx vitest run tests/design/organicHousesTowns.test.jsx`, 02:41 to 02:43 UTC):
-each tab and twin prints from each frozen state what it prints from a fresh birth (green). Fields added, none dropped or
-changed but one: the city's owner state gains `name`, `tier`, `relationships` (40,017 B) and `stress`; its players' state
-gains `publicProse` (17,676 B); the thorp's owner state gains `name`, `economicState`, `stressors` and `id` and drops
-`generatorVersion`; its players' state gains `publicProse`.
-WHAT STOPS IT, each the chair's:
-| | Old | New | The test that holds it |
+each tab and twin prints from each frozen state what it prints from a fresh birth. The city's owner state gains `name`,
+`tier`, `relationships` (40,017 B) and `stress`; its players' state gains `publicProse` (17,676 B); the thorp's owner state
+gains `name`, `economicState`, `stressors` and `id` and drops `generatorVersion`; its players' state gains `publicProse`. No
+kept field changed.
+| Record | Old | New | Bound |
 |---|---|---|---|
-| city.houses.json | 341,647 B | 401,400 B, over the tool's bound of 400,000 B | `organicHousesTowns`, "the city record ... stays under its size bound" |
-| thorp.houses.json | 11,197 B | 30,927 B (under) | the same |
-| the samples' index: four owner's notes' titles | "undefined (city)", "undefined (thorp)" | the town's name | `organicSamples`, the drift guard (the index); the eight pages' own files do not move |
-The bound is a size (COMMON point 8): not signed here. The index moves because the note's title prints the record's
-`name`, which the owner's state never kept until Power read it. The tree was put back to 1751cb2bb5; both town files
-sha256-equal to it (2aa18456..., bd6aaada...).
+| city.houses.json | 341,647 B | 401,400 B | 450,000 B (was 400,000) |
+| thorp.houses.json | 11,197 B | 30,927 B | the same |
+WHY THE THORP'S OWNER STATE NO LONGER KEEPS `generatorVersion` (MEASURED, a scratch render at 03:00 UTC): on the old owner
+state the live Institutions tab without it printed a card's quote where it prints "Connection: ..." (1,049 against 1,136
+characters), so the trim kept it; on the new owner state, which keeps `id`, `name`, `economicState` and `stressors`, the
+live Institutions, Services and Power tabs each print the same with it and without it, so the trim drops it.
+THE INDEX MINTED AGAIN (`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js`, 03:03 UTC), by the
+chair's ruling. Four notes' titles, old beside new:
+| Note | Old | New |
+|---|---|---|
+| Houses, the proving Institutions roll, the owner's page, the city | "... · undefined (city) · ..." | "... · Sanctamagnum (city) · ..." |
+| the same, the thorp | "... · undefined (thorp) · ..." | "... · Kalidvor (thorp) · ..." |
+| Houses, the proving Services bill, the owner's page, the city | "... · undefined (city) · ..." | "... · Sanctamagnum (city) · ..." |
+| the same, the thorp | "... · undefined (thorp) · ..." | "... · Kalidvor (thorp) · ..." |
+HOW I KNOW NOTHING ELSE MINTED MOVED: after the minting `git status` shows `docs/samples/organic-craft/index.html` alone
+among the samples, its diff four lines (53, 54, 57, 58), each equal to its old line once the town's name in the title is
+read back as "undefined". The players' notes still print "undefined": their state keeps no `name` (not cured here).
+CONDITION 7 WITH POWER: the test stands as LOOK HOUSES 4 wrote it and now holds the stored players' power structure too.
+THE PLANT: the city's stored players' `powerStructure` replaced by the owner's (which carries the criminal capture the
+players' copy withholds): RED ("city: the stored players' powerStructure is not what the projection hands today"); the
+record restored, sha256 equal (45d10f5e11d93ae45cb60453ccf0fd260d81c3ab4410231e5ce623deac3d171c).
+GATES BY NAME (03:04 to 03:05 UTC): `organicHousesTowns`, `organicSamples`, `dossierMountRegistry.walker`, `organicVars`: 51
+of 51; eslint clean on the tool; the signing tool EQUAL (202, 202).
 
 ## UNIT H1, THE HELPER PICKED (E-79 point 3, read on the record at 084e72eb35 at 02:47 UTC)
 `git fetch origin lane/dossier-look-f2-2026-12-05`, then `git cherry-pick d51b025bb56c683e0bfaf38990f25e2aeac25673

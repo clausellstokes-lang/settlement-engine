@@ -12,8 +12,8 @@
  * Each record is TRIMMED as the ledger's are: its top-level fields tried in order of size, a field dropped only when EVERY
  * TAB THE FAMILY MINTS FROM THESE TOWNS, the live tab and its twin each, rendered from the record without it, prints
  * exactly what it prints from the whole record (every character and reader attribute, in order): today Institutions (the
- * live tab, the roll) and Services (the live tab, the bill; LOOK HOUSES 4, unit 2 (a), E-29 point 3). The tool refuses to
- * write a record whose renders differ.
+ * live tab, the roll), Services (the live tab, the bill; LOOK HOUSES 4, unit 2 (a), E-29 point 3) and Power (the live tab,
+ * the register; LOOK HOUSES 7, unit P2). The tool refuses to write a record whose renders differ.
  *
  * THE GUARD (every run): each record exists, names its town, seed and state, stays under its size bound, each tab and its
  * twin rendered from it still print a page, each twin prints from the frozen state what it prints from a fresh birth of
@@ -43,12 +43,18 @@ import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import InstitutionsRoll from '../../src/components/organic/proving/InstitutionsRoll.jsx';
 import ServicesTab from '../../src/components/new/tabs/ServicesTab.jsx';
 import ServicesBill from '../../src/components/organic/proving/ServicesBill.jsx';
+import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
+import PowerRegister from '../../src/components/organic/proving/PowerRegister.jsx';
 
 const RECORD = process.env.LOOK_HOUSES_TOWNS === '1';
 const DIR = resolve(process.cwd(), 'src', 'components', 'organic', 'samples', 'towns');
 // The city's record keeps its people (the houses' faces and the quote read them): about 342 kB over both states, so the
-// bound is the ledger's 250 kB raised for that one field; the thorp's is about 11 kB.
-const MAX_BYTES = 400_000;
+// bound is the ledger's 250 kB raised for that one field; the thorp's is about 11 kB. RAISED TO 450 kB BY THE CHAIR'S RULING
+// for the fields Power reads (LOOK HOUSES 7, unit P2): the owner's state keeps name, tier, relationships and stress, the
+// players' state publicProse; the city 341,647 B to 401,400 B, the thorp 11,197 B to 30,927 B.
+const MAX_BYTES = 450_000;
+/** What the live Power tab and the register each print at the least from a town's record, in characters (unit P2). */
+const POWER_FLOOR = Object.freeze({ city: 4000, thorp: 1000 });
 const TOWNS = [{ id: 'city', settType: 'city', seed: 'look-city' }, { id: 'thorp', settType: 'thorp', seed: 'look-thorp' }];
 const READER_ATTRS = ['title', 'aria-label', 'aria-description', 'alt', 'placeholder'];
 const playersAtRest = (s) => projectShareVeil(toPublicSafe(withPublicProse(s, composePublicProse(s))), writeShareVeil({}, []));
@@ -76,7 +82,8 @@ const joinedOf = (container) => `${[...container.querySelectorAll('*')].flatMap(
 
 /**
  * THE TABS THE FAMILY MINTS FROM THESE TOWNS, each live tab and its twin, mounted as the host mounts them (OutputContainer:
- * Services is handed the record's stored rows): [name, element of a record and the state's props]. A category of Services
+ * Services is handed the record's stored rows; Power its power structure, no narrative note and no world, a sample town
+ * belonging to none): [name, element of a record and the state's props]. A category of Services
  * opens on first paint on both sides, so what they print at rest is every row. Each is drawn with the town's names resolved
  * as the app resolves them (the samples' HousesAsTheApp, LOOK HOUSES 5 unit 2 (c)), so the trim keeps every field a link
  * reads and the pages draw a link wherever the app draws one.
@@ -86,6 +93,8 @@ const MINTED = Object.freeze([
   ['the Institutions roll', (rec, props) => <InstitutionsRoll settlement={rec} {...props} />],
   ['the live Services tab', (rec, props) => <ServicesTab services={rec.availableServices} settlement={rec} narrativeNote={null} {...props} />],
   ['the Services bill', (rec, props) => <ServicesBill services={rec.availableServices} settlement={rec} narrativeNote={null} {...props} />],
+  ['the live Power tab', (rec, props) => <PowerTab powerStructure={rec.powerStructure} settlement={rec} narrativeNote={null} {...props} />],
+  ['the Power register', (rec, props) => <PowerRegister powerStructure={rec.powerStructure} settlement={rec} narrativeNote={null} {...props} />],
 ]);
 /** What every minted tab and twin print from one record. */
 async function signatureOf(rec, state) {
@@ -120,7 +129,7 @@ if (RECORD) {
       for (const t of TOWNS) {
         const whole = bornOf(t);
         const out = {
-          _doc: 'FROZEN: the record the houses sample pages render the proving Institutions roll and the proving Services bill from, trimmed to the fields the live tabs and their twins read (tests/design/organicHousesTowns.test.jsx). Not a golden of the generator.',
+          _doc: 'FROZEN: the record the houses sample pages render the proving Institutions roll, the proving Services bill and the proving Power register from, trimmed to the fields the live tabs and their twins read (tests/design/organicHousesTowns.test.jsx). Not a golden of the generator.',
           id: t.id, seed: t.seed, settType: t.settType, states: {},
         };
         for (const state of Object.keys(HOUSES_STATES)) out.states[state] = await trimmedOf(JSON.parse(JSON.stringify(HOUSES_STATES[state].project(whole))), state);
@@ -161,11 +170,13 @@ describe('the houses sample pages\' towns: frozen records the roll renders from'
       expect(Object.keys(f.states)).toEqual(Object.keys(HOUSES_STATES));
       for (const state of Object.keys(HOUSES_STATES)) {
         expect(f.states[state].institutions?.length, `${t.id} / ${state}: the houses are kept`).toBeGreaterThan(0);
-        const [live, roll, liveServices, bill] = sizes[`${t.id} / ${state}`];
+        const [live, roll, liveServices, bill, livePower, register] = sizes[`${t.id} / ${state}`];
         expect(live, `${t.id} / ${state}: the live tab prints a page`).toBeGreaterThan(t.id === 'city' ? 10000 : 800);
         expect(roll, `${t.id} / ${state}: the roll prints a page`).toBeGreaterThan(t.id === 'city' ? 10000 : 800);
         expect(liveServices, `${t.id} / ${state}: the live Services tab prints a page`).toBeGreaterThan(t.id === 'city' ? 8000 : 400);
         expect(bill, `${t.id} / ${state}: the bill prints a page`).toBeGreaterThan(t.id === 'city' ? 8000 : 400);
+        expect(livePower, `${t.id} / ${state}: the live Power tab prints a page`).toBeGreaterThan(POWER_FLOOR[t.id]);
+        expect(register, `${t.id} / ${state}: the register prints a page`).toBeGreaterThan(POWER_FLOOR[t.id]);
       }
     });
   }
