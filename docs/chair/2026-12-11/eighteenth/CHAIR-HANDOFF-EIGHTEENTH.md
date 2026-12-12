@@ -4453,3 +4453,42 @@ The pick-up file beside this one is kept current; this file is the record of rul
     UTC; if the run dies again it stops and sends its last lines. Its own estimate stands at 270,000.
   - 6. THE FRAME'S LANE moved to ec2966d0d9 (by name, 02:01 UTC); LOOK FRAME 5's message on it has not come. THE COUNT
     IS FOUR, unchanged: SERVER-VEIL 17, SITE-PAGE CREATE S, LOOK FRAME 5, LOOK LEDGER 5.
+- **E-77 SERVER-VEIL 17 CLOSED BUILT, ITS PROOFS CLEAN; LOOK HOUSES 7 SEATED IN ITS PLACE; SERVER-VEIL 18 BRIEFED
+  (written 02:27 UTC on 2026-12-12).**
+  - 1. PUSH 75 LANDED: the record at e868c5e4f13a83690b72db9307b2ac4c277d2893, remote equal to head, 02:09 UTC.
+  - 2. SERVER-VEIL 17 CLOSED at 02:23 UTC: `SERVER-VEIL 17 BUILT 9246a2ee0` (STALE cured at `2685ac3f0`, STALE-KEY at
+    `9246a2ee0`). The lane's tip by name is bc269c7402bb237d248116575862ef16e958d575; the seat was read idle with
+    nothing unpushed. ITS PROOFS, by its close (DATA) and its STATE, which the chair read:
+    - (a) THE HASH RUN, its seating tip 8d174b51b against 9246a2ee0, both chains, both sets: 116 of 116 jobs clean
+      (one restart of its container at 93 of them; the one rerun finished the rest); 16,800 answers compared, no
+      difference and none missing.
+    - (b) The cost arm green at 9246a2ee0 with its pin unmoved; the lane's gates by name 310 of 310; the strict types
+      at their ceiling.
+    - (c) FOR THE OWNER'S CHECKLIST AT THE MERGE: one function's body changed, its hash old beside new in the lane's
+      STATE, both chains alike; its grant unchanged; no new helper; every other body and grant equal.
+    - (d) Its STATE carries each label with its word, the named limit, the RATCHET block, the reader's table with
+      every arm file by name, the joiner's note and a RESUME PLAN by label. Its own estimate at the close was 280,000;
+      the harness counted 352,000.
+  - 3. LOOK HOUSES 7 SEATED at 02:24 UTC in the freed place (E-75 point 6): `session_01FE9mEuRArho1FqiJC6Xxhr`, on
+    `lane/dossier-look-houses-2026-12-11` at 588e4bc32c4610e821d5789e0c446c986a216b7d (by name at 02:23 UTC, with LOOK
+    HOUSES 6 read idle and nothing unpushed), the record at e868c5e4f1. ITS SEATING MESSAGE NAMES FOUR THINGS NEWER
+    THAN ITS START FILE: the helper will be two commits and the second is not yet pushed, so the seat begins with unit
+    H2's TABLE (a measure, which needs no helper) and then unit P2, and picks both commits, never the first alone,
+    when the record names them; E-76 points 3 and 4 bind its table, each row saying whether its fact was read or
+    measured; the calibration of its line; the one-line receipt.
+  - 4. SERVER-VEIL 18 IS BRIEFED: `prompts/START-SERVER-VEIL-18.txt`, by pointer and by guarantee, from its
+    predecessor's RESUME PLAN. Unit 1, FORMER, BUILT WHOLE: the field `formerNames`; the five guarantees, each with
+    its arm and its plant; the ratchet red on exactly the named identities; a move of the cost arm's pin said by
+    message and ruled by the chair, never moved by the seat. Unit 2, UNMARKED's one cure, at the page's own door. Unit
+    3, the ratchet's class confirmed by execution with one made record. Unit 4, the proofs again. IT TAKES ALL ELSE'S
+    PLACE WHEN THE CREATE SEAT CLOSES (E-75 point 6); its seating message carries, by message, the few particulars its
+    plan needs.
+  - 5. THE LOOK'S OWN LANE stood at 6d429f42cb at 02:23 UTC: the helper's second commit is not pushed, and LOOK LEDGER
+    5 has not yet said that it holds the chair's two messages (the amendment, 01:56 UTC; O2's ruling, 02:05 UTC). It
+    is running (read at 02:10 UTC, on Economics' guard). If its next message does not show both held, both go again
+    (E-69 point 2 (b)).
+  - 6. SITE-PAGE CREATE S was read at 02:10 UTC: cure (m) is built and its gates run before the commit and the push.
+    The harness counted 336,000 there, where the seat's own estimate at 01:37 UTC was 150,000: under half, the lowest
+    of any seat tonight. Said to the seat with the chair's next message.
+  - 7. THE COUNT IS FOUR: SITE-PAGE CREATE S, LOOK FRAME 5, LOOK LEDGER 5, LOOK HOUSES 7. WAITING: LOOK PEOPLE 1 (the
+    first look place that frees), SERVER-VEIL 18 (all else's place, when the Create seat closes).
