@@ -3127,3 +3127,44 @@ taken as a match; Institutions' out-of-tier block draws its rows by its own rule
 
 SITE-PAGE CREATE T BUILT 7e3b3f88b (cure (e)), 828c09901 (its picture), 562dd5020 (cure (h)); (i) measured, ruled no stop of
 the lane; K4 named, the measure with the read taken out left first in the resume plan
+
+## SITE-PAGE CREATE U (the lane's last work: six rows, E-133; 2026-12-12 from 19:31 UTC)
+Seated on `git rev-parse HEAD` = 3006e3da31d8cdd66c3e78144c14a36ecffa939d (the expected tip, read by name at 19:31 UTC on
+2026-12-12; the checkout stood at 8b28637c9, a strict ancestor with nothing ahead and a clean worktree, fast-forwarded by
+`git merge --ff-only` as the seating message orders; `npm ci`). The start file is `prompts/START-SITE-PAGE-CREATE-U.txt` on
+the chair's record at 4c6c460275 ("written 19:26 UTC on 2026-12-12"), which binds Q's paragraphs WHAT MUST NOT MOVE, WHAT
+STANDS FROM THE EARLIER FILES and STATE, R's WHAT YOUR PREDECESSOR'S BUILD ADDS TO WHAT MUST HOLD, S's PICTURES FOR THE
+OWNER and T's STOP, YOUR STATE and YOUR CONTEXT LINE. Its six rows, in order: (1) cure (d)'s arm made to hold every key;
+(2) (e3) Institutions' insides on the sheet, its picture pushed alone; (3) section (f), its picture pushed alone; (4) the
+desk base retired; (5) the pictures removed; (6) the echo measured at the lane's close (E-133 point 3 (c)).
+
+### THE BASE (3006e3da31), the reds by name (sent to the chair at 19:42 UTC)
+Machine: 4 cores (Intel Xeon 2.10 GHz), 15 GB. The gate list: T's search recipe (55 files) with P's and O's named list
+and `foundryWorldModule`: 67 files, each through gate-tail to its own file (19:34 to 19:41 UTC): 64 green. RED AND NOT
+MINE, each named in this STATE: `proseNumerics` (1 of 29); `foundryWorldModule` (1 of 12, item 45 for the joiner);
+`sovereigntyLightingContract.walker` (1 of 34, the estate's file count 4187 against the banked 3996, as H, N and O name
+it; T's list of 58 did not hold that file). None cured.
+
+### ROW 1, CURE (d)'S ARM MADE TO HOLD EVERY KEY (E-133 point 3 (a)): BUILT (this commit; tests only)
+GUARANTEE (cure (d)'s, unchanged): A GROUP OPENED BY HAND THAT HOLDS A MATCH OF THE TEXT STAYS OPEN THROUGH EVERY KEY. THE ARM
+NOW READS EVERY FRAME WHILE THE FIELD HOLDS A TEXT, PAST THE FIRST LETTER AND BACK, A BACKSPACE AMONG THE KEYS.
+THE ARM, `e2e/create-search-echo.spec.js` case (3), rewritten as the second reader's probe: nine groups opened by hand (four
+categories of Institutions, four houses of Available Services, "Export Goods"; it was two, two and one); then 23 keys a
+quarter second apart ("arm", three Backspaces, "temple", six Backspaces, "guild"); every animation frame read while the
+field holds a text: each hand-opened group that frame draws stands open. Its teeth, asserted: the first letter's frame
+draws more than two of them; frames past the first letter draw them under more than three texts; "ar" is read after a
+Backspace from "arm". The first letter's assertion of the old case stands inside the new one.
+GREEN at the tip (the product is 3006e3da31's): 1 of 1 alone; the echo case whole 4 of 4 (19:44 UTC). eslint clean.
+PLANTS, each red at the arm's last assertion, each file restored and its sha256 read equal after (`ServicesTogglePanel.jsx`
+a5c3837aa602ade5, `InstitutionalGrid.jsx` d51d744eca0f9301, `TradeDynamicsPanel.jsx` d32c81dcc4ce0fc5):
+P1, THE READER'S (Services' rest state read under a text only while the text is one letter long): red twice, 7 frames
+over "ar", "te" and "tem", none on a first letter (the old arm stayed green under it, READ R1); D0, CURE (d) TAKEN OUT (its
+three expressions as before 498212600): red, 51 groups drawn shut from "a" on.
+NO PRODUCT FILE CHANGES. No request, census row, word or stored key moves.
+THE READER'S TABLE, ADDED:
+| file | old (its guarantee) | new (its guarantee) |
+|---|---|---|
+| e2e/create-search-echo.spec.js | (3) 'groups opened by hand that hold a match stand open in the frame of the first letter': five groups by hand, "a", the first frame that shows the letter | (3) 'groups opened by hand that hold a match stand open in every frame while a text stands, past the first letter and back': nine groups by hand, 23 keys with Backspaces, every frame while a text stands, the first letter's frame among them |
+FOR THE OWNER (row 1): nothing a person sees changes; the proof that your opened groups stay open while you type now
+reads every key, forward and back, not only the first letter.
+RESUME PLAN, CURRENT: row 1 built; row 2, (e3), next (its draft follows P's plan point 2).

@@ -16,7 +16,8 @@
  *   (2) A STALE TEXT OPENS NOTHING: "a" then "b" typed 80 ms apart, and "b" typed after "a"'s groups stand open: in no
  *       frame while the field holds a text does a group stand open that this text, settled, does not open;
  *   (3) A GROUP THAT STANDS OPEN AND HOLDS A MATCH STAYS OPEN THROUGH THE KEY (SITE-PAGE CREATE S, cure (d)): groups
- *       opened by hand, then "a": in the frame that first shows the letter, each of them drawn there stands open;
+ *       opened by hand, then keys typed on past the first letter and back, a Backspace among them (SITE-PAGE CREATE U,
+ *       E-133 point 3 (a)): in every frame while the field holds a text, each of them drawn there stands open;
  *   (4) WHAT MATCHES IS IN THE WINDOW (SITE-PAGE CREATE T, cure (e)): "temple" typed from three depths of Available
  *       Services' open list: once it stands, a matching row stands in the window and the head of the first fold that
  *       shows a match stands just under the held field; the page never moves in a key's own frame, nor twice for one
@@ -207,34 +208,44 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
   });
 
   // SITE-PAGE CREATE S, cure (d) (E-42 point 3 (d)): A GROUP THAT STANDS OPEN AND HOLDS A MATCH STAYS OPEN THROUGH THE KEY.
-  // Groups opened by hand in each panel (two categories, two houses, "Export Goods"), then "a": in the frame that first
-  // shows the letter, every one of them that the frame draws (a group drawn under a text holds a match) stands open.
-  test('(3) groups opened by hand that hold a match stand open in the frame of the first letter', async ({ page }) => {
+  // Groups opened by hand in each panel (four categories, four houses, "Export Goods"), then 23 keys a quarter second
+  // apart, on past the first letter and back, Backspaces among them ("arm", three Backspaces, "temple", six Backspaces,
+  // "guild"; SITE-PAGE CREATE U, E-133 point 3 (a), the second reader's probe): in EVERY frame while the field holds a
+  // text, every one of them that the frame draws (a group drawn under a text holds a match) stands open.
+  test('(3) groups opened by hand that hold a match stand open in every frame while a text stands, past the first letter and back', async ({ page }) => {
     await openDesigner(page);
     for (const id of ['institutions', 'services', 'trade']) {
       await page.locator(`${SECTION} [data-section-id="${id}"] .sheet-fold-head`).click();
       await settle(page);
     }
     const inst = page.locator(`${SECTION} [data-section-id="institutions"] button`).filter({ hasText: /▼$/ });
-    for (const k of [0, 1]) { await inst.nth(k).click(); await settle(page); }
+    for (const k of [0, 1, 2, 3]) { await inst.nth(k).click(); await settle(page); }
     const svc = page.locator(`${SECTION} [data-section-id="services"] button[aria-label$=" services, expand"]`);
-    for (const k of [0, 1]) { await svc.nth(k).click(); await settle(page); }
+    for (const k of [0, 1, 2, 3]) { await svc.nth(k).click(); await settle(page); }
     await page.locator(`${SECTION} [data-section-id="trade"] .cr-goods-head`).first().click();
     await settle(page);
     await page.evaluate(startFrames);
     await page.waitForFunction(() => window.__echoRec.frames.length > 2, null, { polling: 'raf' });
     const byHand = await page.evaluate(() => { const r = window.__echoRec; r.stop = true; return r.frames[r.frames.length - 1].open; });
-    expect(byHand.length, 'five groups opened by hand').toBe(5);
+    expect(byHand.length, 'nine groups opened by hand').toBe(9);
     await page.getByRole('textbox', { name: FIELD }).click();
     await settle(page);
     await page.evaluate(startFrames);
-    await page.keyboard.press('a');
+    const keys = [...'arm', 'Backspace', 'Backspace', 'Backspace', ...'temple', ...Array(6).fill('Backspace'), ...'guild'];
+    for (const k of keys) { await page.keyboard.press(k); await page.waitForTimeout(250); }
     const frames = await framesWhenStill(page);
+    expect(frames[frames.length - 1].v).toBe('guild');
     const first = frames.find((f) => f.v === 'a');
     expect(first, 'a frame shows the letter').toBeTruthy();
     const heldThere = byHand.filter((g) => first.names.includes(g));
     expect(heldThere.length, 'groups opened by hand that hold a match of "a"').toBeGreaterThan(2);
-    expect(heldThere.filter((g) => !first.open.includes(g)), 'in the key\'s frame, each stands open').toEqual([]);
+    // every frame while a text stands: the groups opened by hand that it draws, and of those any it draws shut
+    const read = frames.filter((f) => f.v !== '').map((f) => ({ v: f.v, held: byHand.filter((g) => f.names.includes(g)), open: f.open }));
+    const texts = new Set(read.filter((f) => f.held.length > 0).map((f) => f.v));
+    expect([...texts].filter((v) => v.length > 1).length, 'the arm reads hand-opened groups drawn under texts past the first letter').toBeGreaterThan(3);
+    expect(texts.has('ar') && frames.some((f, k) => f.v === 'ar' && frames.slice(0, k).some((o) => o.v === 'arm')), 'and under a text a Backspace made').toBe(true);
+    expect([...new Set(read.flatMap((f) => f.held.filter((g) => !f.open.includes(g)).map((g) => `${f.v}: ${g}`)))],
+      'in every frame while a text stands, each group opened by hand that it draws stands open').toEqual([]);
   });
 
   // SITE-PAGE CREATE T, cure (e) (E-42 point 3 (e)): WHAT MATCHES IS IN THE WINDOW. After a key's paint, where a fold
