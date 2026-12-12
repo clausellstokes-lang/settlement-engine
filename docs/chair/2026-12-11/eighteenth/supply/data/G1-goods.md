@@ -97,7 +97,7 @@
 | `wort` | Wort | worked | 1 | 0 | Wort |
 | `alchemical_products` | Alchemical products | finished | 1 | 1 | Alchemical products |
 | `ale` | Ale | finished | 2 | 0 | Ale (barrel); Ale (wholesale) |
-| `arms` | Arms | finished | 4 | 1 | weapons; armor; Weapons and armour; Quality weapons and armour |
+| `arms` | Arms | finished | 5 | 1 | weapons; armor; Weapons and armour; Quality weapons and armour; Replacement arms and basic equipment |
 | `arrows` | Arrows | finished | 1 | 0 | Arrows (sheaf) |
 | `assay_certificates` | Assay certificates | finished | 1 | 0 | Assay certificates |
 | `barrels` | Barrels | finished | 2 | 0 | barrels; Barrels and containers |
@@ -117,7 +117,7 @@
 | `cheese` | Cheese | finished | 4 | 0 | cheese; Aged cheese; Alpine cheese; Mountain cheese |
 | `clothing` | Clothing | finished | 4 | 1 | clothing; Finished clothing; Finished garments; Tailored garments |
 | `coastal_craft` | Coastal craft | finished | 1 | 0 | Coastal craft |
-| `coins` | Coin | finished | 1 | 1 | coins |
+| `coins` | Coin | finished | 1 | 0 | coins |
 | `contraband` | Contraband | finished | 2 | 0 | Contraband goods; Comprehensive black market |
 | `cookware` | Cookware | finished | 1 | 0 | cookware |
 | `crossbow_bolts` | Crossbow bolts | finished | 1 | 0 | Crossbow bolts |
@@ -151,7 +151,6 @@
 | `mead` | Mead | finished | 1 | 0 | Mead |
 | `medicines` | Medicines | finished | 1 | 1 | medicines |
 | `metal_goods` | Metal goods | finished | 3 | 1 | Metal goods; metalwork; Basic metalwork |
-| `military_equipment` | Military equipment | finished | 1 | 0 | Replacement arms and basic equipment |
 | `mirrors` | Mirrors | finished | 1 | 0 | mirrors |
 | `nails` | Nails | finished | 1 | 0 | nails |
 | `optical_glass` | Optical glass | finished | 1 | 0 | Optical glass |
@@ -187,7 +186,7 @@
 | `crime` | Crime | service | 6 | 0 | Illegal services; Fencing stolen goods; Import/export bypass; Intimidation services; Contract killing; Safe houses |
 | `defence` | Defence | service | 8 | 0 | Armed escort & mercenary hire; Military contract services; Defence services; Armed escort; Escorted caravan; Mercenary hire; Military revenue; Guild protection |
 | `entertainment` | Entertainment | service | 11 | 0 | Performances; Music and song; High art and culture; Entertainment & cultural tourism; Cultural tourism revenue; Public games; Gladiatorial combat; Magical entertainment; Monster exhibitions; Gambling; Games of chance |
-| `finance` | Finance | service | 7 | 0 | Banking services; Financial services; Financial services (letters of credit); International banking; International banking services; Coin minting; Gem appraisal |
+| `finance` | Finance | service | 7 | 1 | Banking services; Financial services; Financial services (letters of credit); International banking; International banking services; Coin minting; Gem appraisal |
 | `governance` | Governance | service | 4 | 0 | Political influence; Political legitimacy; Record keeping; Slave registration |
 | `healing` | Healing | service | 8 | 0 | Medical treatment; Medical care (basic); Advanced medical care; Medical & surgical services; Surgery; restorative treatments; therapeutic pools; Quarantine |
 | `hospitality` | Hospitality | service | 8 | 0 | Lodging; Hospitality for travellers; Pilgrim hospitality; Meals and drink; Stabling; caravan services; Caravan resupply; Water trade |
@@ -228,7 +227,7 @@
 | Camels and pack animals (local camel herds depleted) | `camels`, `pack_animals` |
 | Candles and soap | `candles`, `soap` |
 | Candles and wax | `candles`, `beeswax` |
-| Capital + trade access | `coins`, `trade_access` |
+| Capital + trade access | `finance`, `trade_access` |
 | Charcoal and fuel | `charcoal`, `fuel` |
 | Clay and raw materials | `clay`, `raw_materials` |
 | Coal and fuel (local seams exhausted) | `coal`, `fuel` |

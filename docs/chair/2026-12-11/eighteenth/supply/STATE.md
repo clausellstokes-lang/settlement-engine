@@ -8,7 +8,7 @@ Start file `docs/chair/2026-12-11/eighteenth/prompts/START-SUPPLY-1.txt` on the 
 Every row carries a mark: READ (in the code, file and function named), MEASURED (by a tool under `supply/tools/` or the
 measure's, on the corpus named), JUDGED (this seat's judgement, with a phrase of reason).
 
-Written 05:47 UTC on 2026-12-12.
+Written 05:58 UTC on 2026-12-12.
 
 ## G0: MEASURE AND PROPOSE (nothing built)
 
@@ -91,7 +91,8 @@ tables treat alike get two equal entries).
 ## THE LOOK'S SIGNING TOOL
 
 Before the first commit (`node docs/chair/2026-12-04/fifteenth/dossier-look/signing-red-set.mjs`, exit 0, 05:24 UTC on
-2026-12-12): RED 202 rows; LIST 202 rows; EQUAL.
+2026-12-12): RED 202 rows; LIST 202 rows; EQUAL. AT THE CLOSE (exit 0, 05:57 UTC on 2026-12-12): RED 202 rows; LIST 202
+rows; EQUAL. Nothing of the look moved.
 
 ## THE CHAIR'S RULING ON G0 (E-89), HELD
 
@@ -290,7 +291,100 @@ the engine's to cure; a class of breach that is none of the ten is NAMED. (c) TH
 breach of the ten in the look city's record, by name and class, the owner's two among them. (d) G3's message says which of
 the ten the goods and recipes can already decide and which need a fact the tables do not hold.
 
-## WHERE THE SEAT STANDS
+## THE CHAIR'S RULING OF 05:45 UTC ON 2026-12-12, HELD (with its time corrected at 05:46: the owner's word went at 05:40)
 
-G1 built and pushed (`acdb851b78`); its list waits on the chair's ruling row by row. G2a waits on the chair's answer to
-the surprise above. The chair's messages of 05:30 and 05:40 UTC reached the seat at 05:43 UTC and are held.
+PLAN A RULED as proposed. A house that wins a ground's good NEEDS THE GROUND, never the good (a quarry needs the outcrop and
+makes stone); one closed field saying which grounds a house wins (any one serves) is to be proposed with G2b. Where the
+house's own description says it also works what it wins, it makes the worked good too (the Stone quarry, "a stone quarry
+and its dressing yards", makes cut stone as well). G1 ACCEPTED with changes: (a) "Capital" is finance; (b) "Replacement
+arms and basic equipment" answers to arms, `military_equipment` leaves; (c) the kit labels become compounds (PROPOSED in
+the seat's message of 05:52 UTC, AWAITING THE RULING); (d) "Leather goods" stays leather, the fault noted and owed to the
+engine; (e) a need of a class good must find a source (the seat PROPOSED the any-of list written in the recipe, 22 needs
+touched, AWAITING THE RULING); (f) THE ELEVENTH LAW, nothing on a trade list that cannot be carried. THE TWELFTH LAW: no
+fact rests on a likeness of names. The owner's two cases join the hand-built cases: SEVEN. The condition sources' form
+accepted; the five conditions with no reading come with G2b. The laws counted at G3 are TWELVE.
+
+## G1's CHANGES (a), (b), (d) (BUILT, `79c3d41651`)
+
+Table and test only. Red first: two new arms failed at the base (`acdb851b78`'s tip), then green, 302 of 302. Plants: Q1
+capital back to coin, red on its arm; Q2 the good of military equipment back, red on its arm; each restored, sha256
+equal. Lint 0. Old beside new: goods 217 to 216 (finished 86 to 85); tests 301 to 302; names 631 unchanged. Table sha256
+`0e33391dc4c514e8f5ee1e65a74ea5dabe155c6c799aa2f810151dcc3c092904`, test `348be2956ff0dacfaa2eeaa0570743824c4693f34ecca46c5bed6e7e841561dd`.
+`data/G1-goods.md` written again by `tools/g1-list.mjs`. FOR THE CHAIR: finance is a service, so by the kinds' law
+capital never comes by trade; said in the message.
+
+## G2a: THE RECIPES' TABLE (BUILT, `8f0c9a5b2b`)
+
+`src/data/supplyRecipes.js` and `tests/joins/supplyRecipes.test.js`, nothing else. To pick: `git cherry-pick acdb851b78
+79c3d41651 8f0c9a5b2b` (G1, its changes, G2a; the recipes import the goods).
+
+| Step | Result |
+|---|---|
+| Red at the base | the test alone: exit 1, "Cannot find module '../../src/data/supplyRecipes.js'" |
+| Green | 313 of 313 with the goods' test (`supplyRecipes` 11, `supplyGoods` 302) |
+| Gates | `typecheck:ratchet` 167 of 167; `typecheck:domain:strict` 1113 of 1113; eslint 0 |
+| sha256 | module `724e07fd2be28b44e40f6c935e7beb2486c9ab0014fed68b1202e334f6631225`, test `9750b0b53b747799707f7474c0250bb0a00020e075e017be24b8a1039e31393d` |
+
+WHAT IT HOLDS: `SUPPLY_RECIPES` (one entry: `glassblower`, `tables`, needs glass sand, makes window glass, glassware,
+decorative glass, proved by `RESOURCE_CHAINS.sand`); `SUPPLY_GROUNDS` (33, one a ground of `RESOURCE_DATA`; `gives` empty
+and owed to G2b; `standsInFor` the grounds each stands in for by the lines' substitute grounds, 14 grounds standing in);
+`SUPPLY_RECIPES_OWED` (281); `takesOf`, `givesOf` (derived). ONE SHAPE CHANGE FROM THE PROPOSAL, named: a ground's
+`standsInFor` is a list of grounds, not a map by good: the lines say which ground stands in for which, exactly; for which
+good is derived (a good both give), so nothing is guessed while `gives` is owed.
+
+THE PLANTS (`tools/g2a-plants.py`), each red, each restored with sha256 equal: R1 four needs; R2 an empty need; R9 a good
+not of the table; R4 its own work; R6 a source written; R10 a `tables` fact not on its row; R10 ruled with no ruling; R8
+nothing made with no ruling; a house neither entered nor owed; a house both entered and owed; a stranger on the owed
+list; two equal recipes of one family written twice (tannery, tanners); R5 a stand-in no line names; `givesOf` reading
+no kind; a second import; a file under `src` importing the recipes.
+
+## WHERE THE SEAT STANDS: THE CLOSE
+
+`SUPPLY 1 BUILT 8f0c9a5b2b` (G0, G1 with its changes, G2a). The seat closes at its context line by its own estimate:
+G2b's table of 281 rows and 33 grounds cannot be pushed whole in what is left.
+
+## RESUME PLAN (a successor starts here alone)
+
+READ: this file whole; the start file `prompts/START-SUPPLY-1.txt` and `COMMON-EIGHTEENTH.md` on the record
+(`lane/chair-2026-11-08`); the record's E-89 and every entry after it that names supply. Set up with `npm ci`. The two
+tables and their tests: `src/data/supplyGoods.js`, `src/data/supplyRecipes.js`, `tests/joins/supplyGoods.test.js`,
+`tests/joins/supplyRecipes.test.js` (run by name through `sh scripts/gate-tail.sh npx vitest run <file>`). The measure's
+corpus: `node docs/chair/2026-12-11/eighteenth/flows-measure/tools/birth-corpus.mjs <scratch>/corpus.json` (82 s).
+
+OPEN, IN ORDER:
+1. THE CHAIR'S RULING OF THE KIT LABELS AND OF THE CLASS NEEDS (the seat's message of 05:52 UTC; the record holds it once
+   ruled). On it: ONE COMMIT on G1's table and test: the ten kit labels written as compounds (the table in that message:
+   e.g. "Cordage, canvas, and vessel-maintenance supplies" to rope and canvas), `arcane_supplies`, `ship_stores`,
+   `fine_cloth_goods` out, the dropped parts noted in STATE; red first, a plant each. The generator the seat used is not
+   committed (its scratch is lost); edit `src/data/supplyGoods.js` by hand, keeping its order by kind and key.
+2. G2b, ONE PROPOSED TABLE, into STATE whole and as `data/G2b-recipes.tsv`: a row a house of the 281 owed (and 33 rows of
+   grounds: what each gives, READ from `RESOURCE_DATA`, `RESOURCE_CHAINS` raw resources and the lines' grounds, or JUDGED),
+   each fact marked READ (the row: exact, or pattern) or JUDGED (twelve words at most), and a doubt column. AS RULED: a
+   house that wins a ground's good needs THE GROUND (propose the one closed field, e.g. `wins: [ground keys]`, any one
+   serves) and makes its good, and makes the worked good too where its catalogue description says it works it (the
+   quarry: stone and cut stone); a class need is written as an any-of list of members in the recipe (if the chair so
+   rules); a family's equal ids share one recipe; "Access to external mill" needs grain, makes flour, does the mill's
+   work; dwellings and "Access to parish church" no need, nothing made, each with its sentence; the water rows make fresh
+   water. THE FAULTS OF THE 66 to be answered in it are listed in this file under G2a's surprise. The five conditions with
+   no reading in the code (planar access, planar energy, spiritual energy, divine favour, diplomatic access): propose
+   what stands for each, or say the record holds no fact. `SUPPLY_PLACE_GIVES` (the condition sources' third kind, form
+   accepted) goes with G2b. Use `data/A2-houses.tsv` of the measure and `data/G0-universe.tsv` here: they list, per
+   house, the tables keyed to it.
+3. THE CHAIR RULES G2b row by row. THEN ONE COMMIT, red first: the rows as `ruled`, the owed list empty, the grounds'
+   `gives`, and THE SEVEN OWNER'S CASES as hand-built arms on the two tables alone: (i) hides to boots (a ground gives raw
+   hides, a tanner makes leather, a cobbler makes boots, each handoff derived); (ii) the missing tanner (raw hides sold,
+   leather bought); (iii) grain to bread through a mill; (iv) the garrison's two needs (provisions from either of two
+   houses, iron and fuel only by trade); (v) the wizard's tower and its ley line (trade is not a source); (vi) the
+   sample city's quarry, its walls and the cut stone bought; (vii) timber asked for by the Carpenters and the Docks (who
+   needs which of timber, sawn timber and ship timber; the city's Sawmill; what must be brought in).
+4. G3 (outside `src`, beside the measure's tools): the recipes and the one rule applied to each town of the corpus; the
+   TWELVE LAWS counted by the identity with three examples each, each count with what stays above zero BY LAW as closed
+   classes; every breach of the twelve in the look city by name and class; which laws the tables can decide and which need
+   a fact they do not hold. Nothing of it is a gate.
+5. OWED: the arm on the look lane's move commit, in the chair's words above, when the chair names its sha.
+
+HELD AT "NO MORE" AT EACH PUSH: the three push gates (0 errors; type ceilings 167 and 1113); the ten base reds by name
+(`proseWiringCensus.walker` 9, `observedShapeReaders.walker` 4, `proseNumerics` 3, `editCorpusRatchet` 3,
+`voiceMechanics` 2, `espionageDormancyFence` 1, `guidanceRegistry.walker` 1, `playerFilesAtRest` 1,
+`styleShorthandLonghand.walker` 1, `sectionHelp` 1). Nothing a town prints or stores moved: no file under `tests/fixtures`,
+`src/components`, `src/generators`, `supabase/` or any census was touched; the look's signing tool EQUAL at both ends.
