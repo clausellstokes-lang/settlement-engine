@@ -452,3 +452,58 @@ describe('THE RAIL SHUT (unit R2): the ribbon, the device\'s memory, a visitor\'
     expect(calls, 'no key read or written').toEqual([]);
   }, 120000);
 });
+
+/**
+ * UNIT V, THE VERBS AS RULED (LOOK FRAME 7; the chair's message of 09:20 UTC, on E-52 point 2 (c) and E-81 point 4 (ii)). The
+ * guard above read the busy line's words through the verb's description, which stand in the markup whatever the cascade
+ * draws, and laid no sheet of the kit, so it could not see that the kit's rule outweighed the rail's: here the kit's sheet and
+ * the rail's are laid on the mounted part (jsdom weighs rules by their selectors, measured: a rule of three classes wins over
+ * one of two, in either order) and the computed drawing is read, at rest and with the pointer's rule (the kit's `:hover` and
+ * `:focus-within` read as a mark this arm sets, jsdom drawing no pointer). Container queries jsdom does not apply: both cures
+ * stand outside them, for the rail and the narrow row's menu alike.
+ */
+describe('THE VERBS AS RULED (unit V): the busy line drawn, no filled box', () => {
+  const KIT = read('src/styles/organicDevices.css').replace(/:hover/g, '.is-hover').replace(/:focus-within/g, '.is-focus');
+  const lay = () => { const st = document.createElement('style'); st.setAttribute('data-rail-test', ''); st.textContent = `${KIT}\n${read(SHEET_PATH)}`; document.head.appendChild(st); };
+  afterEach(() => { document.head.querySelectorAll('style[data-rail-test]').forEach((n) => n.remove()); });
+
+  test('THE BUSY LINE: drawn at rest under its inert verb, in the flow, in the form of the main verb\'s hint, in the rail and in the row\'s menu; it stays in the flow under the pointer and the focus', async () => {
+    const P = await loadPart();
+    expect(P, 'the part is built').toBeTruthy();
+    lay();
+    const k = kind({ run: 'first' });
+    setStore(k);
+    const { container } = await mount(partOf(P, k, handlersOf(k)));
+    const lines = [...container.querySelectorAll('.lk-dr__act--busy .lk-verbline')];
+    expect(lines.length, 'the busy verb in the rail and in the row\'s menu').toBe(2);
+    for (const line of lines) {
+      const hint = line.querySelector(':scope > .lk-verb__hint');
+      expect(hint && hint.textContent).toBe('Weaving the market, 40%');
+      for (const mark of [null, 'is-hover', 'is-focus']) {
+        if (mark) line.classList.add(mark);
+        const cs = getComputedStyle(hint);
+        expect([cs.display, cs.position, cs.backgroundColor || 'none', cs.borderTopStyle || 'none', cs.paddingTop], mark || 'at rest').toEqual(['block', 'static', expect.stringMatching(/^(none|transparent|rgba\(0, 0, 0, 0\))$/), expect.stringMatching(/^(none|)$/), '0px']);
+        if (mark) line.classList.remove(mark);
+      }
+    }
+  }, 120000);
+
+  test('A LAUNCH VERB IS DRAWN AS ITS SIBLINGS: no ground, no edge, no padding of its own, the siblings\' ink and their one underline; "Available at launch" after it in words', async () => {
+    const P = await loadPart();
+    expect(P, 'the part is built').toBeTruthy();
+    lay();
+    const k = kind();
+    setStore(k);
+    const { container } = await mount(partOf(P, k, handlersOf(k)));
+    for (const place of ['.lk-dr__actions', '.lk-dr-row__menu']) {
+      const verbs = [...container.querySelectorAll(`${place} button.lk-verb`)];
+      const launch = verbs.find((b) => b.classList.contains('lk-verb--launch'));
+      const sibling = verbs.find((b) => !b.classList.contains('lk-verb--launch') && !b.classList.contains('lk-verb--main'));
+      expect(launch && sibling, place).toBeTruthy();
+      const draw = (b) => { const cs = getComputedStyle(b); const t = getComputedStyle(b.querySelector('.lk-verb__text'));
+        return { ground: cs.backgroundImage || 'none', edge: cs.borderTopWidth || '0px', pad: [cs.paddingLeft, cs.paddingRight], ink: t.color, underline: t.textDecorationLine || t.textDecoration }; };
+      expect(draw(launch), place).toEqual(draw(sibling));
+      expect(launch.parentElement.querySelector('.lk-verb__note').textContent, place).toBe('Available at launch');
+    }
+  }, 120000);
+});

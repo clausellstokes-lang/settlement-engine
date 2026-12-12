@@ -1359,7 +1359,20 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
    shows its hint line, the progress words, at rest. */
 .lk-dr__verbs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
 .lk-dr__act { display: flex; flex-direction: column; min-height: 2.25rem; justify-content: center; }
-.lk-dr__act--busy .lk-verb__hint { display: block; }
+/* UNIT V (the chair's ruling of 09:20 UTC): THE BUSY LINE IS DRAWN AT REST under its inert verb, in the flow, in the form of the
+   main verb's hint (the kit's rule for it), no ground and no edge; under the pointer and the focus it stays in the flow. The kit
+   hides a hint that is not the main verb's, and floats it under the pointer, by rules of three classes: these weigh four, so
+   they win in any order, and they set the place outright (position, left, top, width), so no custom property of the kit's
+   pointer rule moves the line. */
+.lk-dr .lk-dr__act--busy > .lk-verbline > .lk-verb__hint,
+.lk-dr-row__menu .lk-dr__act--busy > .lk-verbline > .lk-verb__hint {
+  display: block; flex-basis: 100%; position: static; left: auto; top: auto; z-index: auto; width: auto; max-width: var(--lk-measure);
+  padding: 0; border: 0; background: none; font-family: var(--_serif); font-size: var(--lk-t5); line-height: 1.45; color: var(--_ink-body);
+}
+/* UNIT V: A LAUNCH VERB IN THE RAIL AND IN THE ROW'S MENU IS DRAWN AS ITS SIBLINGS (E-52 point 2 (c)): no ground, no edge, no
+   padding of its own, the siblings' ink and their one underline; "Available at launch" stays after it, the kit's note. */
+.lk-dr .lk-verb--launch, .lk-dr-row__menu .lk-verb--launch { background: none; border: 0; padding: 0; }
+.lk-dr .lk-verb--launch .lk-verb__text, .lk-dr-row__menu .lk-verb--launch .lk-verb__text { color: inherit; text-decoration: underline 1px var(--_hairline); }
 
 /* NARROWER THAN 60rem: THE DOCKED ROW (the list's own row). "Jump to" at its left; at its right one control, "Actions", a word,
    which opens every verb. With no list the row holds "Actions" alone, at its right. */

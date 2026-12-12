@@ -308,6 +308,49 @@ the five reds of that run all named above and since cured but the three of ARM B
 `organicSamples`, `dossierBarLive`, `dossierRailLive`, `organicFixtureLeak` 61 of 61 after; `sectionListLive` 26 of 26 (R8 amended);
 THE EIGHTEEN WALKERS the base's set, no line naming the helper or the part; THE SIGNING TOOL EQUAL (08:19 UTC); eslint clean.
 
+## UNIT V, THE VERBS AS RULED (CONFIRMED, 09:21 to 09:42 UTC; the chair's message of 09:20 UTC: the close held for two defects
+the chair found in a real browser on the minted pages at 309188f573)
+THE DEFECTS, CONFIRMED BY THIS SEAT'S OWN BROWSER (Chromium, the pages served by address as for the pictures, scale 1, motion reduced):
+(1) THE BUSY LINE NOT DRAWN: the rail's rule for it (two classes) lost to the kit's `.lk-verbline:not(.lk-verbline--main) >
+.lk-verb__hint { display: none; }` (three); under the pointer the kit's rule floated it as a tip (absolute, a panel's ground and
+edge). (2) A FILLED BOX: the kit's `.lk-verb--launch` drew Export with the launch ground, a 1 px edge in the launch hue, 16 px
+padding and gold words without the underline (E-52 point 2 (c): no filled box in the rail).
+THE CURES (`src/components/organic/dossierRail.css` alone, outside its container queries so that the rail and the narrow row's menu
+take them alike; no `!important`; the kit not touched; sha256 da3faa6c30fc6ad59eb2ebe470a60a80b83a41e79641c09a2390e2198306af73):
+(a) the busy line, by two selectors of four classes (the rail's, the menu's), in the form of the main verb's hint: block, in the
+flow (`position: static`, `left`, `top` and `width` set outright), no ground, no edge, no padding, the serif small type; it stays the
+verb's description. (b) a launch verb in the rail and the menu: no ground, no edge, no padding; its words in the siblings' ink with
+their one underline; "Available at launch" after it as before.
+OLD BESIDE NEW, BY THE BROWSER (the running page; the same on every page where the verb stands):
+| Thing | 1440 old | 1440 new | 390 (the row's menu) old | 390 new |
+|---|---|---|---|---|
+| the busy line at rest | display none, 0 by 0 | block, static, 178 by 18 | display none | block, static, 227 by 17 |
+| the busy line under the pointer | absolute, left 0, 168 by 33, a panel's ground | block, static, left auto, 178 by 18, no ground | absolute, 162 by 32, a ground | block, static, 227 by 17, no ground |
+| Export: ground / edge / padding | the launch gradient / 1px / 16px | none / 0px / 0px | the same as 1440 old | none / 0px / 0px |
+| Export: words' ink / underline | rgb(217, 181, 102) / none | rgb(44, 34, 16) / underline (its sibling Session Mode's: the same) | the same as 1440 old | the same as its siblings |
+EVERY VERB ON EVERY PAGE THAT MOUNTS THE RAIL (13 pages, the rail at 1440 and the row's menu opened at 390; 74 verb rows): OLD, the
+filled box on Export on six owner's pages at both widths (12 rows) and the busy line hidden on the running page at both (2 rows);
+every other verb as its siblings but the main verb's weight and hint. NEW: every verb as its siblings but the main verb's weight
+and hint and the busy line, which is drawn as ruled. THERE IS NO THIRD.
+PICTURES (for the chair; scale 2): `look-frame/pictures/v/v-1-running-old.png` and `-new.png` (the rail's column, a narration
+running), `v-2-open-old.png` and `-new.png` (the rail open).
+WHY THE GUARD WAS GREEN: its progress arm read the busy line's words through the verb's description, which stand in the markup
+whatever the cascade draws, and no arm laid the kit's sheet or read a launch verb's drawing. MEASURED: jsdom weighs rules by their
+selectors (a rule of three classes won over one of two in either order), so an arm in jsdom that lays the kit's sheet and the
+rail's can see this cascade (container queries it does not apply; both cures stand outside them).
+THE ARMS (`tests/ui/dossierRailLive.test.jsx`, a new block, THE VERBS AS RULED): THE BUSY LINE (the kit's sheet and the rail's laid on
+the mounted part; at rest, under the pointer's rule and the focus's: block, static, no ground, no edge, no padding; in the rail and
+in the menu); A LAUNCH VERB IS DRAWN AS ITS SIBLINGS (ground, edge, padding, ink, underline equal to a sibling's, in the rail and in
+the menu; the note after it). RED ON THE BASE, both (09:27 UTC). PLANTS (the sheet restored, sha256 equal): PV1 the busy rule put back
+at two classes (red: THE BUSY LINE); PV2 the launch rule without its `padding: 0` (red: A LAUNCH VERB).
+FOR THE JOINER, ONE SENTENCE: at the join with the look's unit K6, measure in a browser that the busy line still computes `position:
+static`, `left: auto` and `width: auto` under the pointer and the focus once K6's hover rule reads `--lk-hint-x` and `--lk-hint-width`.
+THE MINTING: 13 pages moved (every page that mounts the rail), each EQUAL BYTE FOR BYTE WITH ITS INLINED RAIL SHEET CUT OUT (old
+sheet from old, new from new); the index and every other page did not move.
+THE RIBBON'S RECORD DOES NOT MOVE: the register and the fixture are untouched (the rail's sheet is not among the record's inputs).
+GATES (CONFIRMED, by name): the ten look files with `dossierRailLive` (30 of 30) and the three register tests, 250 of 250;
+`sectionListLive` 26 of 26; THE EIGHTEEN WALKERS the base's set; THE SIGNING TOOL EQUAL (09:41 UTC); eslint clean.
+
 ## FOR THE OWNER (old beside new, in a person's words)
 | Where | Old | New |
 |---|---|---|
