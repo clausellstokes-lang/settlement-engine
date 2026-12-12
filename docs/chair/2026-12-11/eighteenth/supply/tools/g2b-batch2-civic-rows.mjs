@@ -106,3 +106,6 @@ const R = {
   city_administration: { needs: [], uses: [['paper']], sentence: 'clerks and officers: their work depends on no supply' },
 };
 for (const h of HOUSES) if (R[h.id]) Object.assign(h, R[h.id], { ruled: 'changed by the ruling' });
+
+// ── K5 (the chair's ruling of 10:07 UTC on 2026-12-12): the cathedral wants candles and incense, in place of the use.
+for (const h of HOUSES) if (h.id === 'cathedral_10_000_only') { delete h.uses; h.wants = [['candles'], ['incense']]; h.ruled = 'changed by K5'; }

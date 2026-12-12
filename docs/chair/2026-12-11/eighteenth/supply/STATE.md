@@ -337,6 +337,10 @@ shrine, and `multiple_monasteries` itself (its name holds neither keyword, thoug
 4. THE REACH OF THE DECLARED NAMES (the chair's ruling of 09:30 UTC on 2026-12-12): a literal equal to a declared name of
    the goods' table passes the presumption walker in any file (the walker's own fold), so what holds a page to the table
    is ruled at the engine step, with the page's reader in hand. Plant (iii) of 08:13 is struck from the proof.
+5. A GOOD FROM LAND (the chair's ruling of 10:07 UTC): a good from land is printed as the land's, and the house as working
+   that land (the peat cutter proves the marsh and works it; no page says it makes honey).
+6. THE ENGINE FINDS A CONSUMER OF FINISHED GOODS BY A FRAGMENT OF ITS NAME (`finishedGoodsDemand.js :: hasInst`): law 12
+   cures it. THE ENGINE BRINGS NONE OF THOSE GOODS IN TO A THORP (each category's `minTier`), ruled into the account.
 3. THE INSTRUMENT'S REASON (E-100): the day a printing file reads a good's name from the supply table, the admission of
    `src/data/supplyGoods.js` as an instrument of the presumed-things walker is false, and is ruled again there.
 
@@ -359,12 +363,68 @@ TOUCHED. Held: "no more" at each push is now read on the eleven files, the walke
 (a good's mark, `true`); `reach` (`'here'` or `'road'`, on every service); `tradeHouse` (a recipe's mark, `true`). To be
 built with batch 1's commit.
 
-## WHERE THE SEAT STANDS (09:51 UTC on 2026-12-12, read from the clock)
+## HAND-ON (SUPPLY 2's close, for the one builder who holds the tables and the account together; written 10:09 UTC on
+## 2026-12-12, read from the clock)
 
-Both builds (`14c22917c8`, `400297cc74`; THE OWED LIST EMPTY, 282 recipes), the pick and its arm (`6627c53cc3`), unit T
-(`c14ed16129`), W1 (`10c9044929`), W2 (`adb91ec526`, accepted) and K-tables 1 (`d95705a9df`). OPEN, on the chair's
-ruling: K2 (b)'s home grounds and K5's wants (both sent at 09:49 UTC; the list `data/K5-wants.tsv`). On the wants'
-ruling: one commit, a `wants` field (the shape of `needs`) in the shape arm, the ruled rows, red first, plants.
+THE CLOSE: `SUPPLY 2 BUILT` at the tip of the push carrying this section (its sha in the close message): both batches,
+the pick and its arm, units T, W1, W2, K-tables 1 and K-tables 2; THE OWED LIST IS EMPTY (282 recipes). Accepted by the
+chair: batch 1 (`14c22917c8`), batch 2 (`400297cc74`), unit T (`c14ed16129`), W2 (`adb91ec526`), K-tables 1
+(`d95705a9df`). K-tables 2 sent at its push. You work on the account's lane and merge this lane whole.
+
+K-TABLES 2 (the houses of prayer's wants, the chair's ruling of 10:07 UTC, and nothing else): the shape admits `wants`
+(the shape of `needs`; no class; never a good the house makes; three at most); one arm pins the ten ids and their two
+lists; red at the base (the table of `ede0bd477e`) on that arm; green 627 of 627; plants (`tools/g2b-k2-plants.py`) 3
+red (a class among the wants; a want of what the house makes; an eleventh house wanting), the file restored with
+sha256 equal; the rows files carry a `K5` block and the emitter writes `wants`. Both walkers, both doors and the ten
+base reds: both walkers and both join tests green; the ten base reds 26, each equal (954 tests in one run); both doors `--check` exit 0 (fresh 0, stale 0; ceiling 1767).
+
+1. THE TABLES' RULES, IN ORDER. Goods (`src/data/supplyGoods.js`): one entry a good, one printed name, a kind of five,
+   every name of today's tables that means it; a name resolves letter for letter (case and outer spaces aside); compounds
+   written out; `class: true` on the thirteen names that stand for a set (no recipe or ground names one); `reach` on every
+   service ('road' on finance, governance, healing, information, justice, transport); a good no table names stands only on
+   the test's closed `RULED_IN` list (tallow, E-94 point 5 (c)). Recipes (`src/data/supplyRecipes.js`): one entry a
+   catalogue id (282); `needs` (three at most, `wins` counted as one; each an ordered list, any member serves, every
+   member made here taken, else the first carried member bought where the road is open, else the house is short); `uses`
+   (taken where made here, never bought, never short); `wants` (K5: taken where made, bought where the road is open, done
+   without where it is closed; never a shortage); `makes` (never a good the house needs, uses or wants; a winner lists
+   only what it adds, its ground's goods made by derivation); `doesWorkOf`; `wins` (grounds, the FIRST the home ground);
+   `deposit` (a deposit worked only where the record names its ground: mine, open cast mine, quarry, salt works);
+   `ownUse` (made here, never sold: the external mill); `tradeHouse` (a service, no good of the trade but the caravanserai's
+   fodder); `facts` and `ruling` (a pointer of provenance alone; a row's sentence stands in a comment above its recipe).
+   No house of crime makes a carried good; no recipe makes an office's paper or money. The grounds give their goods with
+   no house; a terrain gives none; a stand-in shares a good. `SUPPLY_PLACE_GIVES`: the place's facts that give conditions.
+   READERS: the goods by `src/data/supplyRecipes.js` and `src/domain/supply/`; the recipes by `src/domain/supply/` alone.
+2. HOW A TABLE IS REPRODUCED. The rows are data in `tools/g2b-batch1-rows.mjs` and `tools/g2b-batch2-{economy,civic,
+   other}-rows.mjs`, each proposal as proposed and every ruling applied as a block at its end (`R`, `K`, `K5`); the
+   checkers `tools/g2b-batch1.mjs <ids>` and `tools/g2b-batch2.mjs <file> <ids>` write the TSVs under `data/`; the emitter
+   `tools/g2b-emit.mjs <ids> "<pointer>" [built-ids]` prints the consts and entries the module holds (the module's comments
+   and pointers since unit W are written by hand over the emitted lines). `tools/g2b-facts.mjs` lists a house's catalogue
+   rows and every table row naming it, exact or by likeness. Plants: `tools/g2b-build1-plants.py`, `g2b-build2-`,
+   `g2b-move-`, `g2b-w-`, `g2b-k1-`, `g2b-k2-plants.py`.
+3. THE TWO WALKERS. `tests/lint/presumptionClasses.walker.test.js`: the goods' seven names declared by rule
+   (`RECORD_FACT_POOLS`, `src/data/supplyGoods.js` :: `SUPPLY_GOODS`, goods, resource, outside, plenty); its register
+   `tests/lint/presumptionClasses.register.json` (ceiling 1767), shrink only by `node scripts/presumption-classes-door.mjs
+   --shrink`, checked by `--check`. A declared name passes in ANY file (the fold; ruled to stand). `tests/lint/
+   presumedThings.walker.test.js`: the goods' table an admitted instrument (`ARM1_INSTRUMENTS`, hits 11, strips 0, E-100),
+   its count exact (a new name in the goods table moves it); door `node scripts/presumed-things-door.mjs --check`. The
+   recipes' table reads 0 hits in both: keep every sentence out of `ruling`.
+4. K5, RULED AT 10:07 UTC (the engine's own table, `INSTITUTION_FINISHED_GOODS_DEMAND`): (a) every consumer row, matched
+   BY CATALOGUE ID, never by a likeness; `access_to_parish_church` gets no want; a house two rows match counts once. (b) a
+   need wins: where a need holds a good of the category it stays whole (the military [arms | bar iron] one need, not
+   split). (c) a use becomes a want where the table names the house a consumer of that good (the houses of prayer; the two
+   adventurers' rows; the theatres and the opera house). (d) where the recipe holds none: wants of the category's goods the
+   house itself takes, three lists at most, the most wanted first, each fact READ or JUDGED, never a good it makes. (e) the
+   houses of prayer: BUILT (K-tables 2): `wants: [['candles'], ['incense']]` on the parish family, the monastery family and
+   the two cathedrals (ten ids). (f) OWED AS A LIST BEFORE ANY BUILD: the engine's SUPPLIERS of each category, each
+   keyword's catalogue ids, which goods of the category its recipe makes, and a proposal (it makes it; or the fact is not
+   carried, with the reason); named by the chair: the smith family is a supplier of arms and makes none today. (g) for the
+   engine step, below. THE LIST: `data/K5-wants.tsv` by `tools/g2b-k5-wants.mjs` (matching by name, as the engine does:
+   re-cut it by catalogue id for (a)). OWED TO THE SUCCESSOR: (c) for the adventurers, theatres and opera house; (d) for
+   the military rows holding no arms (palisade or earthworks, veteran's lodge, warden's lodge, massive walls), the
+   maritime, luxury and alchemical rows and the hospitals; (f) the suppliers' list.
+5. OPEN QUESTIONS OF THIS SEAT, BY NAME: none waits on the chair. Named in this file for the engine step and below: the
+   slave market's carried need; law 11 narrowed; the instrument's reason; the reach of the declared names; a good from
+   land; the engine's fragment matcher and its thorp gate.
 
 ## WHERE THE SEAT STOOD AT 08:46 UTC (two STOPs, both since ruled and built as W2)
 

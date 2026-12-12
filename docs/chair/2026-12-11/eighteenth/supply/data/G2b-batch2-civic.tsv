@@ -5,20 +5,20 @@ burial_ground	shares burial_grounds_and_charnel_house						worship			a ground of
 cemetery_network	shares burial_grounds_and_charnel_house						worship			a ground of the dead: its work takes no carried supply	m: R CAT "grounds beyond every gate"	
 graveyard	shares burial_grounds_and_charnel_house						worship			a ground of the dead: its work takes no carried supply	m: R CAT "Consecrated ground beside the house of worship"	
 parish_burial_grounds	shares burial_grounds_and_charnel_house						worship			a ground of the dead: its work takes no carried supply	m: R CAT "Each congregation keeps its own burial ground"	
-cathedral_10_000_only			cut_stone | stone			candles | incense	worship				n1: R TDN "Stone" ("quarried stone for cathedral maintenance"); J dressed first // n2: J rites take candles // m: R CAT "Bishop's seat"	changed by the ruling
-great_cathedral	shares cathedral_10_000_only		cut_stone | stone			candles | incense	worship				n1: R TDN "Stone"; FGD religious consumer // m: R CAT "Seat of the highest regional religious authority"	
+cathedral_10_000_only			cut_stone | stone				worship				n1: R TDN "Stone" ("quarried stone for cathedral maintenance"); J dressed first // n2: J rites take candles // m: R CAT "Bishop's seat"	changed by K5
+great_cathedral	shares cathedral_10_000_only		cut_stone | stone				worship				n1: R TDN "Stone"; FGD religious consumer // m: R CAT "Seat of the highest regional religious authority"	
 druid_circle							worship			the land is its temple: it takes no carried supply	m: R CAT "A circle of druids tied to the land"	
 elder_grove_council							governance, worship			a council of druids: it takes no carried supply	m: R CAT "govern their circle's relationship with the settlement"	
 foundling_home	shares almshouse		grain | bread				worship				n1: J the children are fed // m: R CAT "providing basic care"; LINE parish out Poor relief	
 major_hospital			herbs	linen | cloth			healing				n1: R TDN "Medicinal herbs + supplies" // n2: R TDN "+ supplies"; J bandages of linen // m: R LINE hospital out Medical treatment, Surgery	
 hospital_network	shares major_hospital		herbs	linen | cloth			healing				n1: R TDN "Medicinal herbs + supplies" // m: R LINE hospital out Medical treatment	
 small_hospital			herbs				healing				n1: R TDN "Medicinal herbs" // m: R TDN svcs healing; LINE hospital	
-major_monasteries_5_10	shares multiple_monasteries					candles | incense ; paper	worship, books, healing			a house of prayer: its work depends on no supply	m: R CAT "scholarly, contemplative, and charitable functions"	
-monastery_or_friary	shares multiple_monasteries					candles | incense ; paper	worship, books, healing			a house of prayer: its work depends on no supply	n1: R FGD religious consumer // m: R CAT "Religious community. May operate hospital/school"	
-parish_church	shares parish_churches_10_30					candles | incense	worship			a house of prayer: its work depends on no supply	n1: R FGD religious consumer "parish church" // m: R LINE parish out Religious services	
-parish_churches_2_5	shares parish_churches_10_30					candles | incense	worship			a house of prayer: its work depends on no supply	n1: R FGD religious consumer // m: R CAT "Several houses of worship"	
-parish_churches_50_100	shares parish_churches_10_30					candles | incense	worship			a house of prayer: its work depends on no supply	n1: R FGD religious consumer // m: R CAT "Scores of parishes"	
-priest_resident	shares parish_churches_10_30					candles | incense	worship			a house of prayer: its work depends on no supply	n1: J sacraments take candles // m: R CAT "Performs sacraments"	a priest with no church named: the parish row serves
+major_monasteries_5_10	shares multiple_monasteries					paper	worship, books, healing			a house of prayer: its work depends on no supply	m: R CAT "scholarly, contemplative, and charitable functions"	
+monastery_or_friary	shares multiple_monasteries					paper	worship, books, healing			a house of prayer: its work depends on no supply	n1: R FGD religious consumer // m: R CAT "Religious community. May operate hospital/school"	
+parish_church	shares parish_churches_10_30						worship			a house of prayer: its work depends on no supply	n1: R FGD religious consumer "parish church" // m: R LINE parish out Religious services	
+parish_churches_2_5	shares parish_churches_10_30						worship			a house of prayer: its work depends on no supply	n1: R FGD religious consumer // m: R CAT "Several houses of worship"	
+parish_churches_50_100	shares parish_churches_10_30						worship			a house of prayer: its work depends on no supply	n1: R FGD religious consumer // m: R CAT "Scores of parishes"	
+priest_resident	shares parish_churches_10_30						worship			a house of prayer: its work depends on no supply	n1: J sacraments take candles // m: R CAT "Performs sacraments"	a priest with no church named: the parish row serves
 wayside_shrine							worship			a prayer marker: it takes no carried supply	m: R CAT "Simple prayer marker"; LINE parish	
 advanced_water_infrastructure	shares aqueduct_or_water_system						fresh_water			a water row: it draws the place's water	m: R E-89 (water rows); CAT "aqueducts, cisterns"	
 multiple_water_sources	shares aqueduct_or_water_system						fresh_water			a water row: it draws the place's water	m: R E-89 (water rows); CAT "Wells and springs"	

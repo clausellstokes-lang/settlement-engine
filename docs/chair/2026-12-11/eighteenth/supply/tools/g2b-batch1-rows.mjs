@@ -308,3 +308,11 @@ const K = {
   stone_quarry: { deposit: true },
 };
 for (const h of HOUSES) if (K[h.id]) Object.assign(h, K[h.id], { ruled: 'changed by the K-rulings' });
+
+// ── K5 (the chair's ruling of 10:07 UTC on 2026-12-12): the houses of prayer want candles and incense, two lists, in
+// place of the use; the monasteries keep their use of paper.
+const K5 = {
+  parish_churches_10_30: { uses: undefined, wants: [['candles'], ['incense']] },
+  multiple_monasteries: { uses: [['paper']], wants: [['candles'], ['incense']] },
+};
+for (const h of HOUSES) if (K5[h.id]) { Object.assign(h, K5[h.id], { ruled: 'changed by K5' }); if (!h.uses) delete h.uses; }

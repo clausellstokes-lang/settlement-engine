@@ -28,6 +28,7 @@ for (const id of [...written].sort()) {
   if (h.wins?.length) parts.push(`wins: ${arr(h.wins)}`);
   if (h.deposit) parts.push('deposit: true');
   if (h.uses?.length) parts.push(`uses: [${h.uses.map(arr).join(', ')}]`);
+  if (h.wants?.length) parts.push(`wants: [${h.wants.map(arr).join(', ')}]`);
   parts.push(`needs: [${(h.needs || []).map(arr).join(', ')}]`, `makes: ${arr(h.makes || [])}`, `doesWorkOf: ${arr(h.dw || [])}`);
   if (h.trade) parts.push('tradeHouse: true');
   if (h.ownUse) parts.push('ownUse: true');

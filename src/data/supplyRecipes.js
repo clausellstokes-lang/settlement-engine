@@ -22,7 +22,9 @@
  * trade itself; it gives a service and takes no good of the trade). No house needs or uses what it makes. THE K-RULINGS
  * (the chair, 09:03 UTC on 2026-12-12) add two: `deposit` (true: a house that wins works a deposit only where the record
  * names its ground; every other winner works land the record does not name, for the town's own use, from its home
- * ground, the FIRST of its `wins`); `ownUse` (true: what the house makes is taken here and never sold).
+ * ground, the FIRST of its `wins`); `ownUse` (true: what the house makes is taken here and never sold). K5 (the chair,
+ * 10:07 UTC) adds `wants`, the shape of `needs`: taken at home where made, brought in where the road is open and none is
+ * made here, done without where it is closed; never a shortage (the engine's demand table, a consumer of finished goods).
  *
  * THE GROUNDS (R5): one entry a ground of RESOURCE_DATA. `gives` the goods it gives (G2b batch 1, ruled E-94 point 5;
  * a ground gives its goods with no house that wins it, and a terrain gives none); `standsInFor` the grounds it stands
@@ -54,6 +56,7 @@ import { SUPPLY_GOODS, CARRIED_KINDS } from './supplyGoods.js';
  *   tradeHouse?: true,
  *   deposit?: true,
  *   ownUse?: true,
+ *   wants?: readonly (readonly string[])[],
  * }} SupplyRecipe
  */
 /** @typedef {{ gives: readonly string[], standsInFor: readonly string[] }} SupplyGround */
@@ -63,6 +66,7 @@ const recipe = (r) => Object.freeze({
   ...r,
   ...(r.wins ? { wins: Object.freeze([...r.wins]) } : {}),
   ...(r.uses ? { uses: Object.freeze(r.uses.map((n) => Object.freeze([...n]))) } : {}),
+  ...(r.wants ? { wants: Object.freeze(r.wants.map((n) => Object.freeze([...n]))) } : {}),
   needs: Object.freeze(r.needs.map((n) => Object.freeze([...n]))),
   makes: Object.freeze([...r.makes]),
   doesWorkOf: Object.freeze([...r.doesWorkOf]),
@@ -149,9 +153,9 @@ const R_MULTIPLE_COURTHOUSES = recipe({ uses: [['paper']], needs: [], makes: ['j
 // Gangs: their work takes no carried supply (the row's sentence; unit W moved it here).
 const R_MULTIPLE_CRIMINAL_FACTIONS = recipe({ needs: [], makes: ['crime'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
 // A house of prayer: its work depends on no supply (the row's sentence; unit W moved it here).
-const R_MULTIPLE_MONASTERIES = recipe({ uses: [['candles', 'incense'], ['paper']], needs: [], makes: ['worship', 'books', 'healing'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_MULTIPLE_MONASTERIES = recipe({ uses: [['paper']], wants: [['candles'], ['incense']], needs: [], makes: ['worship', 'books', 'healing'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5; K5, the chair\'s ruling of 10:07 UTC on 2026-12-12' });
 // A house of prayer: its work depends on no supply (the row's sentence; unit W moved it here).
-const R_PARISH_CHURCHES_10_30 = recipe({ uses: [['candles', 'incense']], needs: [], makes: ['worship'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
+const R_PARISH_CHURCHES_10_30 = recipe({ wants: [['candles'], ['incense']], needs: [], makes: ['worship'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5; K5, the chair\'s ruling of 10:07 UTC on 2026-12-12' });
 const R_POST_RELAY_STATION = recipe({ needs: [['draft_horses'], ['animal_feed', 'grain']], makes: ['information'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
 const R_POTTER = recipe({ needs: [['clay'], ['firewood', 'peat', 'charcoal']], makes: ['pottery'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
 const R_PROFESSIONAL_CITY_WATCH = recipe({ needs: [['arms', 'bar_iron'], ['charcoal', 'coal', 'firewood']], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
@@ -204,7 +208,7 @@ const R_BREWER = recipe({ needs: [['malt', 'grain'], ['hops'], ['fresh_water']],
 const R_BRICKMAKER = recipe({ needs: [['clay'], ['firewood', 'peat', 'coal', 'charcoal']], makes: ['bricks', 'roof_tiles'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_CARPENTER = recipe({ needs: [['sawn_timber', 'timber']], makes: ['building', 'furniture'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_CARRIERS_GUILD = recipe({ needs: [['trade_access'], ['draft_horses', 'pack_animals'], ['animal_feed', 'grain']], makes: ['transport'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
-const R_CATHEDRAL_10_000_ONLY = recipe({ uses: [['candles', 'incense']], needs: [['cut_stone', 'stone']], makes: ['worship'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
+const R_CATHEDRAL_10_000_ONLY = recipe({ wants: [['candles'], ['incense']], needs: [['cut_stone', 'stone']], makes: ['worship'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12); K5, the chair\'s ruling of 10:07 UTC on 2026-12-12' });
 // Readings for coin: no supply (the row's sentence; unit W moved it here).
 const R_CHARLATAN_FORTUNE_TELLERS = recipe({ needs: [], makes: ['entertainment'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_CHRONICLERS_EXCHANGE = recipe({ uses: [['paper']], needs: [['trade_access']], makes: ['information'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
