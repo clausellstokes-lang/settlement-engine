@@ -138,7 +138,8 @@ const R_ROOKERY = recipe({ uses: [['grain']], needs: [], makes: ['information'],
 const R_SAGE_S_QUARTER = recipe({ uses: [['rare_texts']], needs: [['paper', 'paper_materials']], makes: ['teaching', 'books', 'information'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
 const R_SAWMILL_COMMERCIAL = recipe({ needs: [['timber', 'ship_timber']], makes: ['sawn_timber'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
 const R_SCROLL_SCRIBE = recipe({ needs: [['paper'], ['reagents']], makes: ['magic'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
-const R_SEWAGE_SYSTEM = recipe({ needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5: drainage under the streets: nothing taken, nothing carried out' });
+// Drainage under the streets: nothing taken, nothing carried out (the row's sentence; unit W moved it here).
+const R_SEWAGE_SYSTEM = recipe({ needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
 const R_SPECIALIZED_METALWORKERS = recipe({ needs: [['bar_iron', 'iron_ore'], ['charcoal', 'coal'], ['precious_metals']], makes: ['fine_arms', 'arms', 'jewellery'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
 const R_STABLE_DISTRICT = recipe({ needs: [['animal_feed', 'grain'], ['draft_horses', 'livestock']], makes: ['hospitality', 'transport'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
 const R_STONE_QUARRY = recipe({ wins: ['stone_quarry'], needs: [], makes: ['cut_stone'], doesWorkOf: [], facts: 'ruled', ruling: 'E-94 point 5' });
@@ -197,7 +198,8 @@ const R_GOLEM_WORKFORCE = recipe({ needs: [], makes: ['labour'], doesWorkOf: [],
 const R_GREAT_LIBRARY = recipe({ needs: [['paper', 'books'], ['rare_texts', 'recovered_artefacts']], makes: ['teaching', 'information'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_HARBOUR_MASTER_S_OFFICE = recipe({ needs: [['harbour', 'trade_access']], makes: ['tolls', 'governance'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_HEDGE_WIZARD = recipe({ needs: [['reagents', 'herbs']], makes: ['magic'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
-const R_HIRELING_HALL = recipe({ needs: [], makes: ['labour'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): a job board for porters: it takes no carried supply' });
+// A job board for porters: it takes no carried supply (the row's sentence; unit W moved it here).
+const R_HIRELING_HALL = recipe({ needs: [], makes: ['labour'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_HOUSEHOLD_LEVY = recipe({ needs: [], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): householders muster with their own bows and tools: no supply' });
 const R_HUMAN_TRAFFICKING_NETWORK = recipe({ needs: [], makes: ['crime'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): clandestine logistics: no house of crime makes or takes a carried good' });
 const R_HUNTER_S_LODGE = recipe({ wins: ['hunting_grounds'], needs: [], makes: [], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
@@ -237,7 +239,9 @@ const R_THEATERS = recipe({ uses: [['candles'], ['cloth', 'fine_cloth']], needs:
 const R_TRAVELING_PERFORMERS = recipe({ needs: [], makes: ['entertainment'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): players and musicians: no carried supply' });
 const R_VETERAN_S_LODGE = recipe({ needs: [['ale', 'beer', 'wine']], makes: ['hospitality', 'defence'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_VILLAGE_SCRIBE = recipe({ needs: [['paper']], makes: ['information'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
-const R_VINTNER = recipe({ needs: [], makes: ['wine', 'vinegar'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): its own vines: no ground of today reads grapes (RC.grapes depends on "hillside vineyards")' });
+// Its own vines: no ground of today reads grapes (RC.grapes depends on "hillside vineyards") (the row's sentence; unit W
+// moved it here).
+const R_VINTNER = recipe({ needs: [], makes: ['wine', 'vinegar'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });
 const R_WARDEN_S_LODGE = recipe({ needs: [], makes: ['defence'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): rangers live off the wild they watch: no carried supply' });
 const R_WAYSIDE_SHRINE = recipe({ needs: [], makes: ['worship'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12): a prayer marker: it takes no carried supply' });
 const R_WAYSTATION = recipe({ needs: [['trade_access'], ['animal_feed', 'grain']], makes: ['hospitality'], doesWorkOf: [], facts: 'ruled', ruling: 'the chair\'s ruling of batch 2 (06:59 UTC on 2026-12-12)' });

@@ -239,6 +239,36 @@ with the row (its mark: the catalogue's "Charges fees per assay" and unit T). AN
 | Plants, each restored (the tables' and tests' sha256 equal; every planted file removed) | a reader planted under `src/domain/supply/`: green under the new arms, and red under the old arms (as the account met them); a reader planted under `src/lib/`: red on both arms; the assay office making certificates again: red |
 | Base reds, by name, with the presumption walker | 27 failed: the base's 26 in its ten files, and the walker's 1, still at ten hits (no more) |
 
+## UNIT W (the chair's ruling of 08:13 UTC on the presumption walker): PART BUILT, A SECOND STOP
+
+HELD: the STOP was right; the three sentences REWORDED; the seven DECLARED by rule, the manifest widened by exactly
+`tests/lint/presumptionClasses.shared.mjs` (one line) and `tests/lint/presumptionClasses.walker.test.js` (ARM 5's list).
+
+BUILT (W1, this commit): the three sentences of `src/data/supplyRecipes.js`, old beside new; each keeps its pointer, and
+its words move word for word into a comment on the line above its recipe (a comment is no literal):
+- sewage system: `ruling: 'E-94 point 5: drainage under the streets: nothing taken, nothing carried out'` becomes
+  `ruling: 'E-94 point 5'`;
+- hireling hall: `ruling: 'the chair's ruling of batch 2 (06:59 UTC on 2026-12-12): a job board for porters: it takes no
+  carried supply'` becomes `ruling: 'the chair's ruling of batch 2 (06:59 UTC on 2026-12-12)'`;
+- vintner: `ruling: '... (06:59 UTC on 2026-12-12): its own vines: no ground of today reads grapes (RC.grapes depends on
+  "hillside vineyards")'` becomes the pointer alone, the particular in the comment above.
+The rows files keep the sentences (the proposal as ruled). The walker: 7 hits, the seven names alone.
+
+NOT BUILT, A SECOND STOP (sent to the chair just before 08:31 UTC, by the clock; the message itself was misheaded 08:36): the walker's scanner gives the seven one pool,
+`SUPPLY_GOODS`, and its rule book reaches the record rule for any class, so the one declaration holds:
+
+    { file: 'src/data/supplyGoods.js', pool: 'SUPPLY_GOODS', classes: ['goods', 'resource', 'outside', 'plenty'], reason: 'a good\'s own names as today\'s tables write them: the keys by which the record\'s lines resolve to a good; no name is invented (the goods\' join test), and a good stands on a page only where the record places it' }, // the chair's ruling on SUPPLY 2's stop at the walker (2026-12-12)
+
+With it and ARM 5's list gaining `'src/data/supplyGoods.js :: SUPPLY_GOODS :: goods,resource,outside,plenty'`, "no NEW
+undeclared line" goes green, and "no stale row" goes RED on 5 banked rows of other files (the fold of one text over
+every file that holds it, the best status winning, E-92 point 4 (b)): `src/data/finishedGoodsCategory.js` goods three
+times, `src/domain/facts/houseInputAtHand.js` resource, `src/generators/computeActiveChains.js` outside. Their cure is
+the door's `--shrink` of those five rows, and the register was ruled not to move: both walker files restored, sha256
+equal. OPEN on the chair's ruling. OWED with it: the three plants of the ruling of 08:13 and the doors' `--check`.
+
+THE TWO REDS BEYOND THE TEN (the chair's ruling of 08:13, point 6): `generatorGoldenMaster` 1 and
+`worldFactRederive` 1 are the release line's own stored figures, named on the record, never taken again by a lane.
+
 ## FOR THE ENGINE STEP (the chair's hand-on lines)
 
 1. THE SLAVE MARKET NEEDS A CARRIED GOOD (enslaved people), so at the engine step it would stand on an import list: the
@@ -265,7 +295,14 @@ TOUCHED. Held: "no more" at each push is now read on the eleven files, the walke
 (a good's mark, `true`); `reach` (`'here'` or `'road'`, on every service); `tradeHouse` (a recipe's mark, `true`). To be
 built with batch 1's commit.
 
-## WHERE THE SEAT STANDS (08:03 UTC on 2026-12-12, read from the clock)
+## WHERE THE SEAT STANDS AT ITS CLOSE (08:46 UTC on 2026-12-12, read from the clock)
+
+`SUPPLY 2 STOP presumedThings.walker and presumptionClasses.walker`: both builds, the pick and its arm, unit T
+(`c14ed16129`) and W1 (this push, the three sentences) stand; THE OWED LIST IS EMPTY. OPEN, on the chair's ruling: the
+declaration of the seven with its five stale rows; the presumed-things walker's 20 hits of the two tables. A successor
+starts at those two, from this file's unit W section.
+
+## WHERE THE SEAT STOOD (08:03 UTC on 2026-12-12, read from the clock)
 
 `SUPPLY 2 STOP presumptionClasses.walker`: batch 1 built (`14c22917c8`), batch 2 built (`400297cc74`), the owed list
 EMPTY (282 recipes); the look's move picked and armed (this push). Held for the chair's ruling on the walker.
