@@ -8500,3 +8500,100 @@ The pick-up file beside this one is kept current; this file is the record of rul
     road is long); then LOOK LEDGER 8; SERVER-VEIL CHECK 3 after the veil's last builder; a successor of SUPPLY 4 for
     unit X if the count says so; the houses' next seat; T-68's table. THE COUNT IS FOUR: SUPPLY 4, SERVER-VEIL 19,
     SITE-PAGE CREATE T, LOOK PEOPLE 3.
+- **E-116 THE SESSION WAS DOWN TWO HOURS AND THE SEATS WAITED ON ITS WORD: A SEAT NOW ENDS ITS TURN ONLY FOR THE
+  CHAIR'S WORD; THE VEIL'S AND CREATE'S BUILDERS CLOSED; SERVER-VEIL 20 AND ENGINE STEP 1 SEATED; UNITS C AND H
+  ACCEPTED, H WITH ONE CORRECTION (written 15:54 UTC on 2026-12-12).**
+  - 1. PUSH 112 LANDED at 13:43:02 UTC: the record's remote equal to its head at
+    `8dec18a6eeb4fe054b93042f9bbff0b446f8d4c4` (E-115). The hook exited 0.
+  - 2. SERVER-VEIL 19 CLOSED: `SERVER-VEIL 19 BUILT 57a6a4817c108c78babe6cc9b8c3aa7d91a12b78` (queued 13:31:42 UTC; a
+    first close at `8a233b8910`, queued 13:27:27 UTC, and the last commit STATE alone). BY LABEL AND WORD: R1, R2
+    FROZEN with FORMER (i), R3 NARRATED with FORMER (i), and R12 (a) CURED; R13 and R4, with R4 (g), NOT BUILT, its
+    successor's. The hash run it had begun stopped before any job ran. The cost arm at its tip green, 4 of 4, its pins
+    unmoved. ITS ROWS OF THE OWNER'S TABLE ARE WRITTEN: three bodies old beside new with their hashes; the grants and
+    the grants' register unchanged; no new helper. It corrected two time labels of its own STATE from `date -u`. Read
+    idle with nothing unpushed; its count by the harness at its turn's end 368,356, where it estimated 262,000. THE
+    CHAIR READ ITS CLOSE'S PUBLIC TEXT FOR FORM: the clause of E-114 point 3 (e) is reworded as ordered, and the rest
+    says what holds.
+  - 3. SERVER-VEIL 20 SEATED at 13:43 UTC, `session_01FE9mEv2MSp97V7qwj6ufbm`, in the veil's place: the lane by name
+    at `57a6a4817c` at 13:40 UTC, its predecessor read idle with nothing unpushed. ITS SEATING MESSAGE CARRIES FIVE
+    MESSAGES BY MESSAGE ALONE (the second reader's; its predecessor's of its reproductions and forms; the chair's two;
+    its predecessor's for the next builder: the start file's three things, the second and the third each in two
+    parts), EACH COMPARED BY SCRIPT WITH ITS SOURCE: EQUAL, letter for letter. ITS BASE (queued 13:55:23 UTC): its
+    checkout fast-forwarded from an older commit by the rule; the lane's arms with the three guards, 25 files, 399 of
+    399 green; three reds of the base, each named before (the release line's one; the base's two; the observed-shape
+    readers' check red on the lane's own marked identities alone); the corpus ratchet named, not run. Its count
+    180,713 where it estimated 100,000. R13 next.
+  - 4. THIS SESSION WAS DOWN FROM ABOUT 13:45 TO 15:45 UTC: its worker restarted. EVERY SEAT THAT HAD ENDED ITS TURN
+    WAITED ON THE CHAIR'S WORD: LOOK PEOPLE 3 from 13:52, SUPPLY 4 from 13:54, SERVER-VEIL 20 from 13:55; Create's
+    builder closed at 13:59 and its place stood empty. About two hours of four seats were lost.
+    - (a) THE CAUSE IS THE CHAIR'S OWN RULE: a seat ends its turn with each message so that its count can be read
+      (E-112 point 5 (e)). It made the chair the clock of every seat: a seat whose turn has ended does nothing until a
+      message comes.
+    - (b) RULED, sent to each seat at 15:49 to 15:50 UTC and binding every seat from this entry: A SEAT ENDS ITS TURN
+      ONLY where it needs the chair's word, at a STOP, at its close, or when the chair asks for its count by a message
+      that interrupts (joiner item 55). AFTER A PUSH WHOSE MESSAGE ASKS NOTHING OF THE CHAIR, IT GOES ON IN THE SAME
+      TURN. A long job in the background is still a time to end a turn. The chair reads a seat's count by an interrupt
+      when it needs one.
+  - 5. THE OWNER MOVED THIS CHAIR'S OWN SESSION TO ANOTHER MODEL at 15:44 UTC and told it to continue (15:44:22 and
+    15:44:50 UTC, in this chat). The chair continues on the record as it stands. Which model architects and which
+    builds is the owner's to set (the operating standard's rule 1); this is his setting for this session. Nothing else
+    of the program changes.
+  - 6. SITE-PAGE CREATE T CLOSED: `SITE-PAGE CREATE T BUILT 3006e3da31d8cdd66c3e78144c14a36ecffa939d` (queued 13:59:29
+    UTC). Cures (e) and (h) built and accepted; (e)'s picture pushed alone and sent to the owner; (i) measured and
+    ruled no stop (E-115 point 7 (a)). THE FIFTH CASE ALONE, the tip and its predecessor's tip alternated in rounds of
+    ten, thirty runs each: the tip's median 113.0 ms (worst 148.6), its predecessor's 100.8 (worst 153.8): THE TIP
+    STANDS 12.2 MS OVER, past the mark of E-115 point 7 (b). The measure with cure (e)'s read taken out did not fit
+    under its line and stands first in its RESUME PLAN; no cure in its seat. Read idle with nothing unpushed; its
+    count by the harness 314,441, where it estimated 238,000. FOR THE OWNER'S SIGNING: nothing. ALL THIRTEEN OF THE
+    SEARCH'S CURES ARE BUILT. LEFT ON THE CREATE LANE, for a reader: cure (d)'s diff, accepted on its seat's report
+    (E-82 point 2 (c)), and the fifth case's measure with cure (e)'s read taken out.
+  - 7. ENGINE STEP 1 SEATED at 15:50 UTC, `session_01FE9mEsrYHaKunMZ6RzhNcz`, in Create's place: the measure's lane by
+    name at `4db384db8c` at 15:45 UTC, the measure's seat read idle with nothing unpushed (its count by the harness at
+    its close 381,352, where it estimated 288,000). Its seating message amends its start file's turn rule as point 4
+    (b) rules: after unit 1's message it goes on to unit 2 in the same turn, since the seam's line is ruled before
+    unit 3.
+  - 8. LOOK PEOPLE 3. ITS BASE (queued 13:47:21 UTC): its checkout fast-forwarded by the rule; the module's guard and
+    the voices' seven files 43 of 43; the signing tool equal, 202 and 202; the 25 walker files, eight red with 18
+    failing tests, the very set its predecessor named; the twin's guard 14 of 14. UNIT 0 PUSHED,
+    `4be4b7dba9bc981609c8a9d7dcee1f2b6323f398` (queued 13:52:05 UTC): THE DIFF READ BY THE CHAIR, three comments of
+    the walker naming E-111 point 5 (a), no figure moved: ACCEPTED. Its count 218,068 at 13:52 UTC, where it estimated
+    110,000. Told at 15:49 UTC: unit 4 next; K7 is not on the record, so its pages are minted without it and its
+    README says so.
+  - 9. SUPPLY 4.
+    - (a) UNIT C, `af0db78ec6da9bab91aeae00b847fd4029c2b6c6` (queued 13:39:18 UTC), ITS TWO SOURCE DIFFS READ WHOLE
+      AND ACCEPTED (13:40 UTC): the need carries its causes; `groundSpent` a lawful class under its own name;
+      `noGround` no class, a breach of law 1 under its own label. THE RUN: law 1's 202 parted into 80 lawful
+      (`groundSpent`) and 122 `noGround` breaches, EVERY ONE A DEPOSIT HOUSE, none of the living land. The measure's
+      125 less these 122 are three deposit houses the record itself stops, whose needs are not counted unmet: the
+      withholding refuses all 125 at the draw. A WRONG POINTER OF THE CHAIR'S, corrected (rule 18): its message of
+      13:27 UTC cited E-113 point 3 for unit C; it is E-113 point 2 (d), and the seat set its four comments right in
+      its next commit.
+    - (b) ITS COUNT 449,935 at 13:39 UTC, where it estimated 380,000: X goes to its successor; H is its last unit.
+    - (c) UNIT H, `ce151fa977bba7a9da1a0f08ff1be78a4b84a658` (queued 13:53:51 UTC), ITS SOURCE DIFF READ WHOLE: THE
+      TOWNSFOLK'S WANTS AND THEIR FUEL as E-104 point 4 (h) and (i) rule them: wear and metal goods are the
+      townsfolk's wants at every tier, each tier's goods read from the engine's own table of upgrade goods through the
+      goods' table, and from the town up judged; the townsfolk's own wants are brought in to a thorp, a house's are
+      not; fuel below a town is gathered unless made here, and from the town up is a need that buys, firewood first.
+      ITS PROOF (its word): red 4 of 65; the five supply files 724 of 724; plants P62 to P67 red with every earlier
+      plant, each hash equal after; ratchet 167, strict 1113, lint 0. THE RUN, old `af0db78ec6` beside new: brought
+      in, the medians by tier 1, 2, 6, 13, 20, 21 to 3, 4, 8, 14, 20, 21; sold unmoved; law 1 5,104 to 5,849 and law
+      10 15,796 to 16,541 (those goods brought in, on no list of today's); law 8 210 to 378 (a raw good sold beside
+      the finished good bought: the owner's own case of the hide and the leather, which the engine step writes on both
+      lists); the states and the owner's city unmoved. Its count 482,379 at 13:54 UTC, where it estimated 425,000.
+    - (d) ACCEPTED WITH ONE CORRECTION OF TWO ROWS (sent 15:49 UTC): THE TOWNSFOLK'S WEAR IN A HAMLET AND A VILLAGE IS
+      PLAIN CLOTH (and clothing in a village), NOT FINE CLOTH. E-104 point 4 (h) rests on the reader's finding that
+      small places took no cloth or clothing, and it reads the engine's table as bringing "cloth to every hamlet and
+      village". The engine's word "Quality", read through the goods' table letter for letter, made a hamlet's and a
+      village's people want fine cloth (103 hamlets and 97 villages) and refuse the cloth their own weaver makes. Fine
+      cloth stays the great houses' want. THE GOODS' TABLE IS NOT CHANGED: that label on a list still resolves to fine
+      cloth, and the lists are the engine step's. Pushed alone, red first, with an arm, a plant and the run; then its
+      close, X and the lists G, W and P in its RESUME PLAN, the correction first in it if the seat judges it will not
+      fit under its line.
+  - 10. `prompts/START-SUPPLY-5.txt`, pushed with this entry: SUPPLY 5, the one supply builder, successor of SUPPLY 4,
+    by pointer to SUPPLY 4's RESUME PLAN: the correction of point 9 (d) if its predecessor left it; X, with its one
+    message before its build; then the lists G and W, and list P, each proposed before anything is built.
+  - 11. THE QUEUE, AMENDED (E-115 point 9): SUPPLY 4's place goes to SUPPLY 5 the minute SUPPLY 4 is read idle with
+    nothing unpushed, BEFORE LOOK LEDGER 8: unit X stands on the engine step's road (its unit 4), and the engine's
+    lane merges the account's lane at each unit, so the account's lane does not stand without its writer. Then LOOK
+    LEDGER 8; SERVER-VEIL CHECK 3 after the veil's last builder; a reader of the Create lane (point 6); the houses'
+    next seat; T-68's table. THE COUNT IS FOUR: SUPPLY 4, SERVER-VEIL 20, LOOK PEOPLE 3, ENGINE STEP 1.
