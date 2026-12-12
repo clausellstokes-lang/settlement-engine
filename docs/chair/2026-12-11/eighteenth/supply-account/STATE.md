@@ -123,6 +123,33 @@ THE RUN AGAIN (`data/K2-run.md`, old `1b02459930`): 78 towns' lists move, ARMS S
 smith's arms, so none are made: the engine step's). Houses unmoved; medians: sold town 17 to 16. THE CITY unmoved (no
 blacksmith). NOT CARRIED, named for the engine step: the engine's export of a substantial surplus.
 
+PUSHED `08dfa07c49b8538d1d4b4b3a8e4262a4f58c0df5` (13:06 UTC; hook exit 0; sent at once). TURN ENDED FOR THE COUNT at the
+chair's word: the harness counted 381,445 where this seat estimated 285,000. THE LINE NOW READ BOTH WAYS: 600,000 by the
+harness's count as the chair tells it, or 450,000 by the seat's own estimate, whichever comes first; each push's message
+ends the turn. K's rows, D and K2 ACCEPTED by the chair on its reads of the diffs (K2 with the reading that a house's use
+takes a good made to order and the townsfolk's blanket use does not).
+
+## UNIT S2 (E-111 point 2 (c)), WITH THE CHAIR'S TWO SMALL ORDERS OF 12:56 AND 13:09 UTC (BUILT, the commit after this line)
+
+(a) S2: in `causesFor`, a `wins` need with none of its own grounds named and a named stand-in that is spent reads as a
+house whose own named ground is spent: cause `groundSpent`, the stand-in its good and its source; nothing named at all
+stays `noGround`; a spent ground that stands in for none of its own is no cause. (b) THE SOLD LIST NAMES AS A GOOD'S
+MAKERS ONLY THE HOUSES WHOSE TRADE IT IS (13:09 UTC): `tradeMakers`, a maker to order struck from an export's makers (the
+good's makers in `goods` keep it). (c) THE JOIN TEST'S CASE (vi) SET RIGHT (12:56 UTC): its two-table model takes the
+deposit rule (a ground a `deposit` recipe wins gives only where a house here wins it); the sample city with no quarry
+house buys cut stone; with the quarry house, as before; re-titled to say so.
+
+| Step | Result |
+|---|---|
+| Red | S2's arm 1 of 63 at `08dfa07c49`; the export's makers 1 of 378 (K2's arm, its third case) |
+| Green | the five supply test files 721 of 721 |
+| Plants | P57 (S2 undone), P58 (the cause names its own ground), P59 (an unrelated spent ground counted), P60 (a maker to order on the sold list) and P1 to P56 each red; K1 to K14 and LF1 to LF4 each red; sha256 EQUAL after (account `7574c065...`, its test `5b173b22...`, recipes `ed3b823a...`, its test `a7d8df7a...`) |
+| Gates | ratchet 167; domain strict 1113; eslint on the three files exit 0 |
+
+THE RUN AGAIN (`data/S2-run.md`, old `08dfa07c49`): NOTHING MOVES, no list, no law, no state: the laws do not read a
+`wins` need's causes (the finding unit C cures). THE NINE NOW (`data/S2-nine.md`, by `tools/s9-measure.mjs`): each short,
+cause `groundSpent` on its spent stand-in (alpine pasture 2, hunting grounds 5, camel herds 2).
+
 ## THE ENGINE STEP (what it is owed; each in one sentence)
 
 1. A deposit house with no named ground (E-104 point 4 (e)), by the withholding law extended to the deposits; the bar names it apart (E-110 point 5 (b)).
@@ -135,8 +162,9 @@ blacksmith). NOT CARRIED, named for the engine step: the engine's export of a su
 
 ## RESUME PLAN (SUPPLY 4; kept current at every push)
 
-DONE: K's rows `cd71eacbac`; D `1b02459930`; K2 (the commit after K2's line). NEXT, in the chair's order (E-111 point 2
-(d)): S2 (its arm is written, held in scratch), H (its arm held in scratch: the rows by tier READ from the engine's table,
+DONE: K's rows `cd71eacbac`; D `1b02459930`; K2 `08dfa07c49`; S2 (the commit after S2's line). NEXT, in the chair's order
+(13:09 UTC): UNIT C (a need on a house's own ground carries its cause; the laws name `groundSpent` a lawful class of its
+own and `noGround` a breach under its own label; plants; the run by class and `noGround` by house and tier), then H (its arm held in scratch: the rows by tier READ from the engine's table,
 the town up JUDGED as the account's own rows before H; fuel), X (its one message before its build), then the lists G and
 W; each as SUPPLY 3's RESUME PLAN below words it (items 2 to 5), read against the record's
 newest entries first. THE RUN AGAIN for each unit: `tools/oldnew-run.mjs <the unit's parent> data/<unit>-run.md`, then

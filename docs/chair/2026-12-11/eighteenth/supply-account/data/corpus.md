@@ -1,7 +1,7 @@
 # THE CORPUS (720 births) BY THE ACCOUNT
 
-Written 13:02 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit K2), on the tree of its commit. Old beside new:
-this file as of `1b02459930` (unit D); every movement is unit K2's (`K2-run.md`, by `tools/oldnew-run.mjs`).
+Written 13:18 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit S2), on the tree of its commit. Nothing moved
+from this file as of `08dfa07c49` (unit K2): the laws do not yet read a `wins` need's causes (unit C).
 
 Houses with no recipe yet: 0. Roads: [["open",666],["closed",54]]. Food: [["over",195],["fed",18],["short",507]]. House states: [["short",498],["sound",26473],["stopped",139],["strained",2]].
 

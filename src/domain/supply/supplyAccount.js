@@ -392,7 +392,11 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
       const before = causes.length;
       if (n.wins) {
         const here = n.goods.filter((k) => groundState.has(k));
+        // UNIT S2 (E-111 point 2 (c)): none of its own named, a named stand-in that is spent reads as its own spent ground.
+        const spentStandIns = here.length > 0 ? [] : groundKeys.filter((k) => !n.goods.includes(k) && !groundUsable(k)
+          && own(groundTable, k) && groundTable[k].standsInFor.some((w) => n.goods.includes(w)));
         if (here.length > 0) for (const k of here) causes.push({ house: id, need: i, kind: 'groundSpent', good: k, from: k, chain: [id] });
+        else if (spentStandIns.length > 0) for (const k of spentStandIns) causes.push({ house: id, need: i, kind: 'groundSpent', good: k, from: k, chain: [id] });
         else causes.push({ house: id, need: i, kind: 'noGround', good: n.goods[0], from: null, chain: [id] });
         ownCause = true;
         return;
@@ -525,6 +529,8 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
     // mark, or a ground, makes it here too.
     const ownUseOnly = madeHere && makers.every((m) => m.kind === 'house' && /** @type {any} */ (recipeOf.get(m.key))?.ownUse === true);
     // UNIT K2: a good made here only TO ORDER (no maker here makes it as its trade) is used by its takers and never sold.
+    // E-113 (the chair, 13:09 UTC): the sold list names as a good's makers only those whose trade it is (not to order).
+    const tradeMakers = sorted(makers.filter((m) => !(m.kind === 'house' && /** @type {any} */ (recipeOf.get(m.key))?.toOrder.includes(g) && !makesHere(m.key).includes(g))).map((m) => m.key));
     const toOrderOnly = madeHere && makers.every((m) => m.kind === 'house' && /** @type {any} */ (recipeOf.get(m.key))?.toOrder.includes(g) && !makesHere(m.key).includes(g));
     if (kind === 'condition') ends.push(madeHere || takers.length > 0 ? 'had' : 'notHad');
     else if (kind === 'service') {
@@ -540,13 +546,13 @@ export function supplyAccount(input, tables = SUPPLY_TABLES) {
         else if (roadOpen && input.food === 'over' && FOOD_CROP.includes(g)) {
           ends.push('sold');
           soldBecause = 'foodOver';
-          exports.push({ good: g, makers: sorted(makers.map((m) => m.key)), because: soldBecause });
+          exports.push({ good: g, makers: tradeMakers, because: soldBecause });
         } else if (roadOpen && carried(g) && workers.length > 0) heldBecause = 'worked';
         else if (roadOpen && carried(g) && FOOD_HELD.includes(g) && input.food !== 'over') heldBecause = 'food';
         else if (roadOpen && carried(g)) {
           ends.push('sold');
           soldBecause = takers.length > 0 ? 'usedAsIs' : 'noTaker';
-          exports.push({ good: g, makers: sorted(makers.map((m) => m.key)), because: soldBecause });
+          exports.push({ good: g, makers: tradeMakers, because: soldBecause });
         } else if (!roadOpen && takers.length === 0) ends.push('kept');
         else if (takers.length === 0) ends.push('kept');
         if (ends.length === 0) ends.push('kept');

@@ -60,6 +60,10 @@ PLANTS = [
   ('P54 a good made to order sold (SUPPLY 4, K2)', "        else if (toOrderOnly) heldBecause = 'toOrder';\n", ""),
   ('P55 a good made to order said made where no one takes it (SUPPLY 4, K2)', "goodsOut[g]?.makers.some((/** @type {Source} */ m) => m.kind === 'house' && m.key === id));", "true);"),
   ('P56 the townsfolk take a good made to order as a finished good (SUPPLY 4, K2)', "    ...houseIds.filter((id) => sound.has(id)).flatMap((id) => makesHere(id)),", "    ...houseIds.filter((id) => sound.has(id)).flatMap((id) => [...makesHere(id), .../** @type {any} */ (recipeOf.get(id)).toOrder]),"),
+  ('P57 unit S2 undone: a spent stand-in reads noGround (SUPPLY 4)', "        else if (spentStandIns.length > 0) for (const k of spentStandIns)", "        else if (false) for (const k of spentStandIns)"),
+  ('P58 the spent stand-in\'s cause names the house\'s own ground (SUPPLY 4)', "for (const k of spentStandIns) causes.push({ house: id, need: i, kind: 'groundSpent', good: k, from: k, chain: [id] });", "for (const k of spentStandIns) causes.push({ house: id, need: i, kind: 'groundSpent', good: n.goods[0], from: k, chain: [id] });"),
+  ('P59 a ground that stands in for nothing of its own counted (SUPPLY 4)', "          && own(groundTable, k) && groundTable[k].standsInFor.some((w) => n.goods.includes(w)));", "          && own(groundTable, k));"),
+  ('P60 the sold list names a maker to order (SUPPLY 4, the chair 13:09 UTC)', "    const tradeMakers = sorted(makers.filter((m) => !(m.kind === 'house'", "    const tradeMakers = sorted(makers.filter((m) => true || !(m.kind === 'house'"),
 ]
 # P17 (a label added to a predicate of src/domain/foodSurplus.js) touches another file: run by hand, in STATE.
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()

@@ -1,7 +1,7 @@
 # THE SAMPLE CITY (look-city) BY THE ACCOUNT
 
-Written 13:02 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit K2). Nothing moved from this file as of
-`1b02459930`: the city holds no blacksmith; its arms are the specialized metalworkers' trade.
+Written 13:18 UTC on 2026-12-12 by `tools/a3-run.mjs` (SUPPLY 4, unit S2). Nothing moved from this file as of
+`08dfa07c49`.
 
 Input: tier city; road open; food short; place route:river, terrain:forest, water:river; grounds ancient_grove sound, foraging_areas sound, grain_fields sound, hunting_grounds sound, stone_quarry sound; houses 73 (stopped 0; unresolved 0).
 

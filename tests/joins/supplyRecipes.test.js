@@ -290,10 +290,15 @@ describe('supplyRecipes: the grounds (R5, R9)', () => {
 });
 
 // ── THE OWNER'S SEVEN CASES, worked on the two tables alone. A town: its grounds, its houses, its place's facts, its road.
+/** Unit D (E-105 point 2 (a)): a ground a recipe marked `deposit` wins gives only where a house here wins it. */
+const DEPOSIT_GROUNDS = new Set(Object.values(SUPPLY_RECIPES).filter((r) => r.deposit).flatMap((r) => r.wins));
 function madeHere(town) {
   const made = new Map();
   const add = (g, src) => made.set(g, [...(made.get(g) ?? []), src]);
-  for (const gr of town.grounds) for (const g of SUPPLY_GROUNDS[gr].gives) add(g, `ground:${gr}`);
+  for (const gr of town.grounds) {
+    if (DEPOSIT_GROUNDS.has(gr) && !town.houses.some((h) => (SUPPLY_RECIPES[h].wins ?? []).includes(gr))) continue;
+    for (const g of SUPPLY_GROUNDS[gr].gives) add(g, `ground:${gr}`);
+  }
   for (const h of town.houses) {
     const r = SUPPLY_RECIPES[h];
     for (const g of r.makes) add(g, `house:${h}`);
@@ -345,10 +350,11 @@ describe('supplyRecipes: the owner\'s seven cases, on the two tables alone', () 
     expect(sourceOf({ grounds: [], houses: ['wizard_s_tower'], facts: ['route:road'], road: true }, leyLine)).toEqual({ short: true });
     expect(sourceOf({ grounds: ['magical_node'], houses: ['wizard_s_tower'], facts: [], road: true }, leyLine)).toEqual({ home: ['ley_line<ground:magical_node'] });
   });
-  test('(vi) the sample city\'s quarry: its stone serves the walls, and cut stone is not bought', () => {
+  test('(vi) the sample city\'s quarry: with no quarry house it lies unworked and the walls buy cut stone (unit D); with one, its cut stone and stone serve them', () => {
     const city = { grounds: ['grain_fields', 'ancient_grove', 'stone_quarry', 'foraging_areas', 'hunting_grounds'], houses: ['city_walls_and_gates'], facts: ['water:river', 'route:river'], road: true };
     expect(need('city_walls_and_gates', 0)).toEqual(['cut_stone', 'stone']);
-    expect(sourceOf(city, need('city_walls_and_gates', 0))).toEqual({ home: ['stone<ground:stone_quarry'] });
+    expect(DEPOSIT_GROUNDS.has('stone_quarry')).toBe(true);
+    expect(sourceOf(city, need('city_walls_and_gates', 0))).toEqual({ bought: 'cut_stone' });
     const withQuarry = { ...city, houses: [...city.houses, 'stone_quarry'] };
     expect(sourceOf(withQuarry, need('city_walls_and_gates', 0)).home).toEqual(['cut_stone<house:stone_quarry', 'stone<ground:stone_quarry', 'stone<house:stone_quarry']);
   });
