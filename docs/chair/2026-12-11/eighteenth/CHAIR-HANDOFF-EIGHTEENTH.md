@@ -5966,3 +5966,67 @@ The pick-up file beside this one is kept current; this file is the record of rul
     players' page; the veil's reader's start file; the private notes' next part. OWED TO THE OWNER, word for word, in
     the last message of the chair's turn that this entry closes: the two further classes (the eleventh and twelfth
     laws), the quarry's dressing yards, the second supply seat, and that his city's lists come first.
+- **E-93 A CORRECTION: THE GOLDEN MASTER'S RED IS THE RELEASE LINE'S OWN AND KNOWN; SUPPLY 2 SEATED, THE COUNT IS
+  FOUR; THE OWNER TOLD OF THE TWELVE; LOOK LEDGER 7 AND LOOK HOUSES 9 BRIEFED (written 06:23 UTC on 2026-12-12).**
+  - 1. PUSH 90 LANDED: `fd543a206e20bd69dc147595cd6c95557183fe2b`, exit 0, remote equal to head, 06:18 UTC.
+  - 2. A CORRECTION OF E-92 POINT 4 (d), OF ITS POINT 10 AND OF WHAT THE OWNER WAS TOLD AT 06:15 UTC. E-92 said that
+    why the golden master reads red at all 525 configurations "is not known" and owed a measure of it. THAT WAS WRONG:
+    the chair had searched only its own folder for the test's name. THE RECORD OF EARLIER CHAIRS EXPLAINS IT.
+    - (a) THE FACTS, each read by the chair on this record. `tests/property/generatorGoldenMaster.test.js` holds a
+      stored capture of 525 reference towns. The release's ruled cures have moved those towns many times (the
+      fifteenth chair's veto list counts, for single cures, 521, 517, 489 and 422 of the 525). The eleventh chair's
+      handoff lists "the golden master (525 configs)" among the named reds, "nothing re-recorded"; the tenth chair's
+      landing files class it as named for the owner's signing; the fifteenth chair's start files give the standing
+      rule in these words: stored figures a cure moves "are NAMED with their figures in your STATE, NOT refreshed: the
+      refresh is the release's last close and runs after every cure"; the seventeenth chair's pick-up says the stored
+      figures are refreshed once, on the final tree, after the rebuild.
+    - (b) SO: the red is the release line's own, known and listed. It is no fault of the look's lane and no finding of
+      this night. A LANE NAMES IT AND HOLDS IT AT "NO MORE"; no lane takes the capture again; it is refreshed once, at
+      the release's last close, and its figures go to the owner then.
+    - (c) THE MEASURE E-92 OWED IS WITHDRAWN. It was written into no seat's start file. In the pick-up, the joiner's
+      item 34 and LOOK LEDGER 7's row are written again; the list line of E-92 stands as written and this entry
+      corrects it.
+    - (d) TOLD TO THE OWNER as soon as found, at 06:20 UTC, in a few lines (the transcript keeps them as a summary),
+      and whole in the closing message of that turn.
+    - (e) THE LESSON, for the joiner: before a red is called unknown or new, search THE WHOLE RECORD for the test's
+      name, the earlier chairs' folders with it (`grep -rn <name> docs/chair`); this chair's folder is only the newest
+      of the record's dated folders.
+  - 3. SUPPLY 2 SEATED at 06:18 UTC, `session_01FE9mEusA4Sbqti7n6QxPZM`, on `lane/supply-chains-2026-12-12` at
+    `ee6694b4a00a9c28fa080a772063a07d6c297cda` by name, its predecessor read idle with nothing unpushed. THE COUNT IS
+    FOUR: SERVER-VEIL 18, SUPPLY ACCOUNT 1, LOOK FRAME 7, SUPPLY 2. FIVE THINGS NEWER THAN ITS START FILE went in its
+    seating message: its first message; THE OWNER WAITS ON BATCH 1, so the first proposal is sent the minute it
+    stands, a doubt written in its column and not polished away; his two cases stand in batch 1 by name (the
+    Carpenters and the Docks, with which of timber, sawn timber and ship timber each needs and what the city's Sawmill
+    makes; the Stone quarry, the walls and cut stone), and the proposal's message says in a line each what the two
+    tables would now answer for them; the three fields the account reads (the grounds a house wins, the mark of a
+    class, a service over the road) take the names the account's seat proposes where the chair has sent them, else the
+    seat's own, named in STATE; its line.
+  - 4. THE OWNER WAS TOLD AT 06:15 UTC, in the closing message of that turn, whole and with no question (E-92 point
+    10's debt): the eleventh and twelfth classes with what was found under each (five shortage imports bring in a
+    condition of the place and one label a service; the sawmill given flour and both tanners camel leather by a
+    keyword in a name; 4 of 66 recipes left when held to exact rows, 3 of them circular; a ground's gift a tag in at
+    least 8 of 33 grounds); that every house gets a written recipe and every ground a written list; his two cases as
+    ruled (the quarry's dressing yards; timber one of seven cases worked by hand before any code is accepted); the
+    four supply rulings of E-92 point 3, each his to strike; the two supply seats, and that HIS SAMPLE CITY'S LISTS
+    COME FIRST, old beside new, good by good, each import with its taker and each export with its maker; the word's
+    function built with no page printing it yet; Power in his order; the rail's seat; the veil's run. Its one wrong
+    line is corrected at point 2.
+  - 5. TWO START FILES, pushed with this entry.
+    - (a) `prompts/START-LOOK-LEDGER-7.txt`: UNIT W2, the owner's word on every surface that prints a supply line's
+      state, by pointer to its predecessor's resume plan (the tab, the panel and the twin; the print; the Compendium;
+      the house's mark) and to E-87 point 6, whose letters bind it; what W2 does not do (no sentence added to a card;
+      the sentence a need carries in the record untouched; no stored state moved); the figures for the chair's signing
+      before any is taken again; one minting, from which the chair takes the owner's pictures; then K5, K6 and unit L,
+      each kit commit's sha to the chair at once because the houses' lane and the frame's wait on them; "Also earned"
+      last. It names the golden master as the line's own red. Its line is 300,000.
+    - (b) `prompts/START-LOOK-HOUSES-9.txt`: UNIT P3 alone, Power's four pages, both towns and both faces, minted with
+      the kit as it stands and pushed alone; the chair takes the owner's pictures of Power from them. The word on a
+      house's mark is not picked there: the houses' twins follow the live tabs when W2's commits stand.
+    - (c) THE QUEUE: the next place that frees goes to LOOK LEDGER 7, then LOOK HOUSES 9, LOOK PEOPLE 2, SITE-PAGE
+      CREATE T, the veil's reader, T-68's table.
+  - 6. LOOK FRAME 7's FIRST MESSAGE (queued 06:20 UTC): it holds its seating message; the tip as expected; the reds at
+    its base are the base's own five walker files and the rail's guard by design, no more; the signing tool EQUAL;
+    unit R1's part is written and going under its guard.
+  - 7. NOT DONE. SUPPLY ACCOUNT 1's and SUPPLY 2's first messages; SERVER-VEIL 18's hash run, its three reds alone,
+    its comments commit and its close; a security reader's brief (by message); the veil's reader's start file; the
+    private notes' next part.
