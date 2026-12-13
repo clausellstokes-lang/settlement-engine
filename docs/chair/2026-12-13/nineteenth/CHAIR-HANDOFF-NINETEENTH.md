@@ -7959,3 +7959,92 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 3. **ITS PLACE**: with THE PEOPLE'S VOICES, at the head of the seventh part. `prompts/START-PEOPLE-VOICES-1.txt`
     IS REPLACED WHOLE (written 22:34 UTC, in place of the file of 20:26 UTC, which no seat read): twelve grounds, and
     two items more in its measure.
+
+- **N-96 THE OWNER'S TWO WORDS: WHAT OF THE PROCESS IS RELEASED, AND THE ROOTS AS ONE LINE OF A PERSON'S CARD; JOIN
+  CURES 2 CLOSED; TWO LANES NAMED TO THE JOINER; THE FIRST SCREENS' PROPOSAL RULED AND PLAIN BUILD 1 BRIEFED (written
+  23:00 UTC on 2026-12-13).**
+  - 1. THE OWNER'S WORD OF ABOUT 22:52 UTC: "how come everything is taking so long, can you safely release some of the
+    process to make it more efficient?" ANSWERED FIRST IN CHAT, THEN RULED, HIS TO STRIKE.
+    - (a) WHY IT WAS SLOW, as told to him: the chair read every change and wrote an entry an event; seats stopped for
+      the chair's signing of mechanical moves; a count, a ruling, a build and a second reading stood as separate
+      passes even for words; every successor ran its base again on a tree already run; and the work grew by his own
+      words.
+    - (b) RELEASED: COMMON point 16, new with this entry, binds every seat from its next unit and is newer than every
+      start file. A seat signs its own mechanical moves and lists them; it does not stop for a choice between two
+      honest readings on words, on the order of its work, on a test's form or between two equal cures; for words red
+      first is released; the base is run once for a tree; for words, names, quotes and titles there is no separate
+      measure.
+    - (c) KEPT, EACH A STOP AS BEFORE: what a page withholds, a served record, the sign-in, a grant, anything under
+      `supabase`; a golden, a stored figure of births, a move of a birth no signed unit explains; a new stored setting
+      or shape; a ceiling that would rise; a row that lets a file off a guard; a test that would have to be skipped or
+      weakened; a file or branch not the seat's own; a measure that refutes a start file.
+    - (d) THE CHAIR'S OWN: it reads every change of security, every sentence a reader sees and every move of births,
+      and samples the rest. ONE ENTRY A BATCH, short. A ruling a seat waits on goes by message as well as here.
+    - (e) NOT RELEASED, BY NAME: the veil's proof run, whole; the one reading of the veil's cures; the owner's
+      old-beside-new lists; what is the owner's alone.
+    - (f) THE METER, NOT THE COUNT, IS THE LIMIT, as told to him: at six seats the week's allowance ends near the
+      close of 2026-12-14 UTC and returns at 18:00 UTC on 2026-12-20. The chair's two lines stand (N-45 point 3). The
+      PICK-UP is kept so that a chair on another account starts from it alone.
+  - 2. THE OWNER'S WORD OF ABOUT 22:48 UTC, OF THE ROOTS (N-95 point 2 (j)): "i'll take it". THE ROOTS AS ONE LINE OF
+    A PERSON'S CARD, ORDERED. RULED, HIS TO STRIKE.
+    - (a) FROM THE ONE FACT THE VOICES READ: a card's line and a quote never tell two stories.
+    - (b) ONE SHORT LINE, not a quote: the kind, and for one who came grown the how, the why and the years since. A
+      few wordings a kind.
+    - (c) THE YEARS ARE HONEST: never more than the person has been grown, never more than the town has stood; those
+      who came together carry the same years.
+    - (d) NO LINE FOR ONE WHOSE STORED SECRET IS THEIR PAST.
+    - (e) ON THE MAKER'S OWN PAGE ALONE: NO READER'S PAGE GAINS THE LINE, as none gains a quote (N-77 point 3 (g)).
+    - (f) The printed dossier's entry rides only if the same function serves it at the cost of one line and no
+      export's guard moves; otherwise named, not built.
+    - (g) It rides with the voices and adds no seat. PEOPLE VOICES 1's start file is REPLACED WHOLE (written 22:58
+      UTC): the line, and by point 1 its measure and its build in one sitting. The mix's table and six sample cards go
+      to the owner as soon as they stand, and the seat builds on. Way (B) for holding the roots stays a stop of its
+      own.
+  - 3. JOIN CURES 2 CLOSED WHOLE at 22:48 UTC, `JOIN CURES 2 BUILT 02eb03e6b021`, idle with nothing unpushed; its six
+    units read by the chair.
+    - READ AND ACCEPTED: unit 1 (the manifest's eleven rows), unit 2 (the twenty-nine bare negatives, each anchored by
+      a positive line), unit 2b (the park-debt arm under its ceiling, the ceiling NOT raised), unit 5 (two citations).
+    - SIGNED: the fact layers' one row (readers 465 to 466); the pool census's one stale row out; the presumed things'
+      one row re-aimed; the economy census's one routing-only row; unit 4's line pin 151 to 152. READ: the sameness
+      census's two lines.
+    - THE THREE RULINGS SENT AT 22:43 UTC, WHICH THE SEAT'S FILES CITE AS N-96 (a), (b) AND (c): (a) `tuningRegister`
+      IS HELD FOR THE JOIN'S ONE SIGNING: no refreeze by a seat; the three tables' dependents and the base's own two
+      (541 to 543) stand in the seat's STATE under that head. (b) ONE ROW in the legacy readers' other shapes for
+      `src/components/organic/proving/PowerRegister.jsx`, the proving twin of the Power tab, SIGNED; one of the two
+      rows leaves when the tab's switch retires its twin. (c) UNIT 6: THE EXEMPT ROW, NOT THE FILTER, for
+      `src/domain/supply/supplyTownInputs.js`: birth seam only; ON A LIVED TOWN THE RUIN FILTER IS OWED BEFORE IT IS
+      WIRED; the roster's pin 120 to 121 SIGNED with it.
+    - OWED TO A SUCCESSOR, briefed when the joiner's table stands: unit 7, the meetings' reds, a measure and no cure
+      without a ruling.
+  - 4. CURES CHECK 1: W8 TO W11 ALL STAND, NO FIND (its message of 22:32 UTC; its lane at `fe2b150f1dc0`, STATE
+    alone). Nothing for signing. Not read, named as before: a phone's width; the gallery page and the shared world as
+    mounts of their own; a shared chronicle with entries; store states beyond its twelve. Row G next. S5 and S6 wait
+    for the chair's message at the veil builder's close.
+    - TWO LANES NAMED TO THE JOINER, in the order it finds cheaper: MERGE 9, `lane/tabs-build-2026-12-13` at
+      `24ade437cb5b8ae2c0528929d21be0539f32df2a` (A TAB'S SWITCH STAYS HELD FOR THE OWNER'S WORD); MERGE 10,
+      `lane/join-cures-2-2026-12-13` at `02eb03e6b021d1d83eaec3ca7cc689f7c544ae7a`, cut at the join's own tip.
+  - 5. ENGINE STEP 16: (b) PUSHED `bd50a491144113c5` at 22:34 UTC with the holder's move as N-87 had signed it, before
+    N-93 reached the seat (a message reaches a seat only at its turn's end: COMMON point 12). IT IS CURING WITHIN N-93
+    point 1 (c) in its next commit: the holder back to the tip's text, one predicate for the herbs of a house of
+    medicine, the arm red first. The chair reads that commit when it stands. NAMED FOR THE JOIN'S ONE SIGNING: the
+    first-paint closure, 371 raw bytes more by (b).
+  - 6. THE FIRST SCREENS' PROPOSAL (PLAIN MEASURE 1's unit 3, `FIRST-SCREENS.md` on its lane at `250ce563de9d`) READ
+    WHOLE AND RULED: IT STANDS ROW BY ROW AS PROPOSED, EXCEPT AS `prompts/START-PLAIN-BUILD-1.txt` WORDS IN ITS
+    RULINGS (a) TO (o), which are this point's. The owner was sent the whole list old beside new at 22:57 UTC, his two
+    sentences first, and may strike any line.
+    - THE CALLS HE WAS SHOWN FIRST: the sentence that the same choices make the same town GOES from the landing page
+      and from the generation drawer, since with the seed shown to no one it is false as a person meets it; the
+      sign-in button that does not work yet is not shown until it works; the sizes' lines are made shorter, not taken
+      out; the hero's own line and one promise to a buyer are not touched: they are his.
+    - THE SIGN-IN'S SENTENCES KEEP THEIR MEANING: no new sentence says a message was sent where the old one did not;
+      no two errors are merged and none is split. THE SIGN-IN'S ROWS ARE BUILT LAST, once an entry says the sign-in's
+      lane stands in the join.
+    - THE RAIL (N-93 point 4 (c)): candidate (A): a step shows its name and its one summary line and no line of its
+      trace. One test holds it, red first.
+    - A PROMISE THAT STAYS IS READ AGAINST THE CODE THAT KEEPS IT; a promise the code does not keep is a stop.
+    - NAMED, NOT BUILT: the generation drawer taken out whole; the reason line's grammar, which prints nowhere after
+      (A).
+    - PLAIN BUILD 1 BRIEFED (`prompts/START-PLAIN-BUILD-1.txt`, written 22:57 UTC): a new lane
+      `lane/plain-build-2026-12-13` cut at the join's tip; the owner's two sentences pushed first and alone; seated in
+      the place JOIN CURES 2's close freed. PLAIN MEASURE 1 goes on with its units 4 to 9; its later proposals are
+      built as proposed, by point 1, and read by the chair old beside new at the build's close.

@@ -89,3 +89,25 @@ STATE and its other files stay at the paths they have.
    congratulation for an ordinary act, no reassurance, and no selling outside the landing page and the pricing page.
    The town's own voice is not the app's and is not bound by this point. If your unit must print a sentence that is
    none of the five kinds, bring it to the chair old beside new before you build it.
+16. **WHAT OF THE PROCESS IS RELEASED** (the owner's word of 2026-12-13, N-96: "can you safely release some of the
+   process to make it more efficient?"). This point is newer than points 4 and 8 and than every start file: where they
+   differ on a RELEASED matter, this point governs. RELEASED: (a) YOU SIGN YOUR OWN MECHANICAL MOVES: a count's pin
+   that moves by exactly the rows your own change adds or takes out, each row named; a register's row that counts a
+   file your own unit adds or moves, worded by what the file is; a line number re-aimed where the line read is itself
+   unchanged; a test that pins a sentence, re-aimed to a sentence the chair has ruled. List each in STATE under
+   "SIGNED BY THE SEAT (N-96)": the file, old, new, and the cause in a few words. The chair reads the list once, at
+   your close. (b) YOU DO NOT STOP FOR A CHOICE BETWEEN TWO HONEST READINGS of your brief on a matter of words, of the
+   order of your work, of a test's form, or of which of two equal cures: take the cheaper one the release bar allows
+   (N-77), name it in the same list, and build on. The chair overrules at your close if it must. (c) FOR WORDS, RED
+   FIRST IS RELEASED: a sentence and the test that pins it move in one commit, and no plant is owed. Red first and the
+   plant stay for behaviour and for security. (d) THE BASE IS RUN ONCE FOR A TREE: a successor on a lane whose tip is
+   the one its predecessor's STATE names takes that STATE's base figures as its own, and runs, before it changes them,
+   only the files its unit touches. (e) FOR WORDS, NAMES, QUOTES AND TITLES THERE IS NO SEPARATE MEASURE: one seat
+   counts and builds in one sitting and shows old beside new at its close, which the owner may strike. What the owner
+   is owed first by name (a table, a size) is pushed and sent to the chair as soon as it stands, and the seat builds
+   on without waiting. KEPT, EACH A STOP AS BEFORE: (1) anything of what a page withholds, of a served record, of the
+   sign-in, of a grant, or under `supabase`; (2) a golden, a stored figure of births, and any move of a birth that no
+   signed unit explains; (3) a new stored setting or stored shape; (4) a ceiling that would rise: a size, a time, a
+   count of debts; (5) a row that lets a file off a guard; (6) a test that would have to be skipped or weakened; (7) a
+   file or a branch that is not yours; (8) a measure that refutes your start file. The chair for its part reads every
+   change of security, every sentence a reader sees and every move of births, and samples the rest.
