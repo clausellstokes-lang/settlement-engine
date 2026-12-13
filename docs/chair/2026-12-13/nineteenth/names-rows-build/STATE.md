@@ -700,6 +700,24 @@ FOR THE CULTURES' LANE (the honorific a built face wants, the reader's `TABLE-2.
 judge, the first of the clans, the khan's appointee ("Lord's Agent" stands), the judge, the speaker of the great
 assembly ("Speaker" stands), the master of the hall, the loft boss, the labour-house master.
 
+## N-41 POINT 4, RULED FOR THIS SEAT (read at 14:01 UTC, record `fbbb84ceef63`): BUILT BEFORE ANY LOWER UNIT
+
+(e) `5e5e85879`: the Arabic-inspired courts' twin "appellate, (and )?ecclesiastical" -> "appellate, $1religious" written as
+two twins, no replacement opening a word on a group. The print unchanged (read by execution); the field below moves no
+Arabic-inspired line.
+
+(c) `889021934`: THE MESOAMERICAN-INSPIRED COURTS PRINT. Multiple courthouses -> Judges' courts; Multiple court buildings
+-> High courts; the face the chief magistrate -> the chief judge. Their lines in "religious" as the Arabic-inspired
+("criminal, and religious"; "for crime, and for religious law"; "appellate, religious"; "appellate, and religious"),
+and the measure's lower courts' twin. The walker is not widened. Red first 4 of 314; the ten files 446 of 446; plants
+(a twin out 1 red; the role word out 1 red; the measure's "for the temples" back, the walker red 1 of 45), sha256
+equal. THE FIELD, the Steppe unit against `889021934`, 192 births: 43 lines in 4 Mesoamerican-inspired towns, 0
+elsewhere both ways; every one a court's name, the face, or a line that names them.
+
+(d) NEXT: the binding's amendment in the walker's shared file, within N-41 point 4 (d)'s four bounds; then the
+monastery family's rows and "Major monasteries (5-10)" (its wait by name ends).
+
 ## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES ROWS BUILD 4)
 
-The record at `68aaa6265afb` (13:35 UTC) and again before the Steppe unit: nothing newer than N-40.
+The record at `68aaa6265afb` (13:35 UTC) and again before the Steppe unit: nothing newer than N-40. At 14:01 UTC at
+`fbbb84ceef63`: N-41, its point 4 (above) rules this seat's next units.
