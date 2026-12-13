@@ -313,3 +313,53 @@ Nothing is unpushed. A successor starts here alone:
    MEASURE 5's STATE names at `59659c914610`, named by catalogue id alone) are owed as a TABLED PROPOSAL, a cell for each
    of the five and the plain column, nothing printed until ruled.
    (d) N-27 point 6 (f): the twins proposal of point 3 above, old beside new by culture.
+
+# NAMES ROWS BUILD 2: STATE (carried on from NAMES ROWS BUILD 1 above)
+
+- **Seat:** NAMES ROWS BUILD 2, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB),
+  the one writer of `lane/names-rows-2026-12-13` from `b0c6add53e44`. Start file:
+  `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-ROWS-BUILD-2.txt` on the record at `19a2e2413ee9`, its sha256
+  `e38e441b...6d17b` matched. COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-1, this STATE, N-25 points 7 and 8, N-26 point 3,
+  N-27 point 6, N-28 point 5 and N-29 read whole.
+
+## STEP 1, THE BASE (10:43 to 10:58 UTC)
+
+| check | figure |
+|---|---|
+| the lane read by name | `b0c6add53e44` letter for letter; the checkout deepened |
+| `npm ci` | exit 0 |
+| `typecheck:ratchet`, `typecheck:domain:strict`, `lint` | exit 0: 167, 1113, 0 errors (40 warnings) |
+| the nine named files (both walkers, the leaf's, the guarantee's, the seam's, the six surfaces', the scan, this lane's two) | 235 of 235 |
+| THE FIELD, the plan of 120 births, base `41a27bbe1109` against `b0c6add53e44` | 317,618 lines; South-Asian-inspired 817 moved in 64 of 66 towns; East-Asian-inspired 233 in 12; 0 elsewhere |
+
+THE FIELD'S TOOLS, rebuilt (the predecessor's scratch was lost): the plan is 42 `sa1r-<size>-<terrain>` (`TIER_ORDER` by
+`TERRAINS`, culture south_asian), 24 `sa1s-<crisis>-<size>` (famine, under_siege, religious_conversion, plague_onset), 48
+`sab-<culture>-<size>-<plains|coastal>` (arabic, east_asian, mesoamerican, steppe), 6 `sab-germanic-<size>` on plains; the
+compare reads every view of every seed as a multiset and counts the lines of the earlier render absent from the later.
+
+## UNIT 2, THE AMENDED CELLS ON ROWS ALREADY BUILT (N-28 point 5, N-29 point 3 (d))
+
+(a) `f8f0513c3`: the South-Asian-inspired "Democratic assembly" cell struck. NOCOUNTER: the house prints "Democratic
+assembly" (was "Great assembly"); its 8 twins leave, so its lines print as stored ("An assembly of the city's householders"
+to "A citizen assembly" and "an assembly of citizens"; "A householders' assembly" to "A citizens' assembly"; "Eligible
+householders" to "Eligible citizens"; "householders' grievances" to "citizen grievances"; "where householders can speak" to
+"where citizens can speak"; "Registration of members" to "Citizen registration"; "Register as a member" to "Register as a
+citizen"). Red first 2 of 121; green, the nine files 233 of 233 (the row's two guarantee cases leave with it); plants: the
+door's cell back 2 red of 26, the twins back 8 twins red by unit 3's header arm; sha256 equal.
+
+(b) `f6ec495c5`: the East-Asian-inspired face "the exchange master" prints "the trade superintendent" (was "the trade
+commissioner"). Red first 1 of 95; green 233 of 233; plant 1 red of 95; sha256 equal.
+
+THE FIELD, `b0c6add53e44` against `f6ec495c5`: 9 lines move, in 2 East-Asian-inspired towns (the title); 0 elsewhere. No
+town of the 120 holds a Democratic assembly, so the struck cell moves none here; its test carries its proof.
+
+"The school's master" is carried to the commit in which its rows print (they wait on their lines).
+
+FOR THE CULTURES' LANE (not written by me): the East-Asian-inspired honorific of "the exchange master", the reader's "Trade
+Commissioner", is now "Trade Superintendent" beside the title (N-28 point 5 (c)).
+
+## RESUME PLAN (NAMES ROWS BUILD 2, written 11:09 UTC)
+
+PUSHED: STEP 1, unit 2 (a) and (b). NEXT: unit 3 (a twin touches its own house's lines alone; its test drafted in the
+working tree, `tests/domain/display/houseNameTwinsOwnHouse.test.js`, not yet committed), then unit 4, unit 5 (the Arabic-,
+the Mesoamerican-, the Steppe-inspired), unit 6 (the twins proposal), each as the start file words it.
