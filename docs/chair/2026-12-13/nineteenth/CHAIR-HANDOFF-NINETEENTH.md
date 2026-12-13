@@ -1933,3 +1933,317 @@ They stand until an entry here rules otherwise.
     his to strike ((b), (e) and (g)); point 3's figures; the third slur by its slot; the row he loses on his own view
     of a players' page (N-18 point 7 (d)); the meter's reading, in the chat alone. WITH THIS ENTRY: point 4 (the maize
     towns' mill and Bakers, and the line); point 7 (b)'s wording; point 11; point 13.
+
+- **N-20 NINE SEATED, THE FIVE'S HOUSE NAMES AND TWO MORE CULTURES' NAME FORMS RULED, A STEPPE-INSPIRED LORD IS NO
+  KHAN (written 08:36 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS. Push 18 put N-19 and its eight start files on the remote at 08:01 UTC
+    (`0d2bfc9ad1e6`). STAPLE BUILD 5 closed at 07:58 UTC at `f30228c5e304`, its third cut held as a patch beside
+    STATE. SEATED at 08:05 UTC, each by its numbered preface alone: HOUSE NAMES MEASURE 4
+    (`session_01FbPLbbYYaQS5UM5nDDCBqE`) and 5 (`session_01FbPLbeo6WzQfpk6rx24cMy`), readers, each a new branch made
+    at `7c979411d8ce`; STAPLE BUILD 6 (`session_01FbPLbcwy1wJbyiRHvVekhe`) at `f30228c5e304`; ENGINE STEP 9
+    (`session_01FbPLbdjWSExRRxekriduAJ`) at `077fbe38eb1c`; TABS BUILD 2 (`session_01FbPLbeqz9R8hLznHyXurkh`) at
+    `1658daee5f90`. SEATED at 08:06 UTC: NAME FORMS CHECK 1 (`session_01FbPLbdxCRcygZoKnRajr4i`), a new branch made at
+    `b869145bbf4d`; CULTURES MEASURE 5 (`session_01FbPLbdEfr6Q4dwvVRGYGRP`) at `e3495247151d`; CULTURES MEASURE 6
+    (`session_01FbPLbfBW9heSB9ocaKkxWt`) at `d7e966e3c561`. With SERVER-VEIL CHECK 4, SOUTH ASIAN BUILD 3, HOUSE NAMES
+    MEASURE 2 and 3, NAMES BUILD 1 and NAME FORMS BUILD 1 that was FOURTEEN at 08:06 UTC, the most (N-18 point 14). By
+    08:25 UTC four of them had closed (NAMES BUILD 1, HOUSE NAMES MEASURE 2 and 3, SERVER-VEIL CHECK 4) and
+    SERVER-VEIL 24 was seated (point 12): ELEVEN RUN. The chair tapers from here by not seating every successor, as
+    the account's weekly meter reads.
+    - (a) THE TABS' PARTICULARS. At 08:07 UTC the chair asked TABS CHECK 1, closed, to send its row for the one find
+      its builder left, in its own words, by a typed message to TABS BUILD 2's session and to no file. Nothing of it
+      comes to the chair or to the record.
+    - (b) THE STAPLE'S COUNT, RECONCILED (N-19 point 4 (e)). By STAPLE BUILD 5's close: the 33 births are 31 of the
+      rice key at a bread share of .2 (the East-Asian-inspired 13, the South-Asian-inspired 18) and 2 bread-leaning
+      births at .8 on strictly wet ground (one Slavic-inspired, one Greek-inspired). Its message had misnamed the two;
+      its STATE says so.
+  - 2. THE ARABIC- AND THE STEPPE-INSPIRED NAME FORMS, RULED. NAME FORMS MEASURE 2's report and samples
+    (`f42d32e1c9d8`) are read whole by the chair. THE FORMS ARE ACCEPTED AS THE REPORT TABLES THEM (twelve
+    Arabic-inspired forms, eight Steppe-inspired; their parts, their weights by standing and tier, their woman's
+    forms, their data lines), with the rulings of points 3 to 6, each the owner's to strike. THE FOOTING IS THIN, by
+    the report's own word: every source is a search's summary or a work recalled, and no source gives a share of forms
+    by standing, so every weight is the reader's proposal. NAME FORMS CHECK 1 reads these two as well.
+  - 3. THE ARABIC-INSPIRED.
+    - (a) THE RULE, in plain words. A person has a given name and, most often, the father's after it ("Yusuf ibn
+      Ahmad", "Layla bint Ahmad"). Many are known instead by one further name: the own trade ("al-Tahhan", the
+      miller), the father's trade ("Ibn al-Haddad", the smith's son, which is the owner's Smithson in this world),
+      where the family comes from, a family, a tribe, a nickname in plain English ("the Lame"), or a name of honour
+      after a son ("Abu Ali Yusuf", "Umm Sadiq Jamilah"). NO ONE BEARS A FAMILY'S SURNAME BY DEFAULT.
+    - (b) THE NOBLE PAIRING. A noble bears the house's name after the father's ("Ali ibn Hamid al-Khalidi"; a woman
+      "al-Khalidiyya"). A sovereign bears a title of reign before the name ("al-Mansur Yusuf"). THE HOUSE'S OWN
+      SERVANTS BEAR ITS NAME TOO, six in ten of them, as that world's clients bore a patron's: ACCEPTED, as the
+      Celtic-inspired kin are (N-18 point 5 (b)); it is the owner's pairing in this culture's own terms, since the
+      house's servants are of the house. A fifth of the high bear the house's form, and a fifth of the high men a
+      granted honorific: ACCEPTED, the owner's "mostly".
+    - (c) ONE NAME ALONE (N-18 point 3 (d), N-19 point 9): NONE IS DRAWN. In that world's writing the unfree alone
+      bore a given name with no father's, and the cast makes no unfree person. The name of honour after a son carries
+      the everyday use, at double weight for women (ten of a hundred middling, twenty of a hundred countryfolk). The
+      shares are the reader's proposal.
+    - (d) THE FAMILY'S, THE TRIBE'S AND THE HOUSE'S NAMES ARE AN AUTHORED, CLOSED LIST, NEVER MADE BY A RULE over the
+      given names. A rule would make, by accident, the name of a community of faith, of a sacred lineage or of a
+      dynasty. Each row is checked against the kinds that leave: a community of faith; a sacred lineage; a dynasty or
+      a state, past or living; a living people; one famous person's own name; a real city or land. This narrows the
+      report, whose family form took an ancestor's name by rule.
+    - (e) A WOMAN SOVEREIGN bears her house's form under her title. No title of reign is made for her: NOTHING IS
+      INVENTED that the sources do not give.
+    - (f) "Abdullah" STAYS: a compound that holds a god's name stays, and the bare name leaves a person's label (N-19
+      point 8 (f), read for it).
+    - (g) THE TRADE'S WORDS STAY THE CULTURE'S OWN ("al-Tahhan", "Ibn al-Haddad"), as the Germanic-inspired trade name
+      stays its own; the card prints the trade beside the name. The plain English "son of the smith" is the owner's to
+      choose in their place.
+    - (h) A NICKNAME prints in plain English, from an authored list. A COLOUR WORD IS NOT AMONG THEM, here or among
+      the Steppe-inspired traits: in English it does not carry the sense it had.
+  - 4. THE STEPPE-INSPIRED.
+    - (a) THE RULE, in plain words. A person bears ONE name and no family name. Where a second word is needed it says
+      where the person belongs, and every tag prints in plain English: the clan ("Badai of the Jalayir"), the father
+      ("Temur son of Bayan"), a trait ("Qutula the Wise"), a town for a townsman ("of Qaratala"), an office for a
+      lord's servant ("the Steward"). A woman keeps her birth clan for life.
+    - (b) ONE NAME ALONE: three in ten of the countryfolk, as the report tables it, under the guards of N-18 point 3
+      (c) and N-19 point 8 (h), and never for a given name of more than one word.
+    - (c) THE NOBLE PAIRING. NOTHING IN A NAME IMPLIES NOBILITY IN THIS WORLD: the title does, and which clan. A noble
+      house bears one great clan. ITS POORER CLANSMEN BEAR IT TOO, ten of a hundred countryfolk and eight of a hundred
+      middling, only where the town holds that noble power: ACCEPTED, as the Celtic-inspired kin are. A quarter of the
+      high bear a great clan as its younger kin. "of the Golden Kin" is the ruler's alone.
+    - (d) A WIFE NEVER BEARS HER HUSBAND'S CLAN. A noble wife bears a consort clan of her own. WHAT A SPOUSE AND WHAT
+      KIN SHARE IS A COLUMN OF THE TABLE OF FORMS, culture by culture, and never a branch of code written for the six.
+    - (e) A LIVING PEOPLE'S NAME IS NO CLAN'S TAG. The report keeps six peoples of the age in the pool beside the 26
+      clans; RULED: the 26 clans serve, and the peoples' names leave, for the reason a real city's does. This narrows
+      the report.
+    - (f) THE TOWN OF AN OASIS, named in that world in the Arabic manner: NAMED BY THE REPORT, NOT BUILT. One rule
+      serves the key.
+    - (g) A given name of two words must read back from its string (N-18 point 5 (g)); if it cannot, it goes to the
+      given names' cure and the builder says so.
+  - 5. A STEPPE-INSPIRED LORD IS NO KHAN: N-12 POINT 5 (e) IS AMENDED.
+    - (a) WHAT WAS RULED. CULTURES MEASURE 2 found that a town's lord styled "Khan" misreads, and proposed lowering
+      the lord's word. N-12 point 5 (e) refused that and raised the sovereign instead, to keep the ladder.
+    - (b) WHAT IS NEW. NAME FORMS MEASURE 2, by a search of its own, bears the first reader out: after 1206 "khan" was
+      the ruling line's alone, a norm its sources show broken once. And the forms of point 4 (c) make the old ruling
+      contradict itself on the page: a lord would print "Khan" beside a great clan that is not the ruler's.
+    - (c) RULED, the owner's to strike. THE LORD OF A NOBLE HOUSE IS "Noyan", and a lady "Khatun". "Khan" AND "Khagan"
+      ARE THE RULER'S ALONE. ONE OFFICE, ONE WORD: the monarch's word is the one the culture's office table already
+      prints for a sovereign at that tier ("Khan" in a town or a city, "Khagan" in a metropolis), and a woman who
+      rules is "Great Khatun", which the report grades RIGHT. "Great Khan" is not printed.
+    - (d) REJECTED: "Great Khan" kept beside the office table's "Khagan" (two words for one office); "Khan" kept for
+      the lord (the two readers' finding).
+    - (e) THE REVERSAL: the cells of two tables. WHAT MOVES: every Steppe-inspired page that prints a noble house's
+      lord; the goldens that print one are named for the chair's signing when it is built.
+    - (f) HOW IT IS BUILT: by the cultures' lane, in its Steppe-inspired unit, A MEASURE FIRST: what prints today for
+      the monarch, the sovereign by tier, the lord and the war-leader, and which word prints where one card is both a
+      face and an office's holder. The chair rules the cells on that table.
+  - 6. FOR BOTH CULTURES, AND FOR THE TABLE OF FORMS AT LARGE.
+    - (a) THE HONORIFIC'S PLACE IS DATA, ROW BY ROW. In the Arabic-inspired a title stands before the name, as today.
+      In the Steppe-inspired a title of that world follows the given name ("Batu Khan of the Golden Kin", "Enkhbold
+      Noyan of the Qatagin"); a plain English word stays before. ACCEPTED. NOTHING IS STORED FOR IT: the one reader of
+      a name's parts says where the given name ends. It is built after the Steppe-inspired forms, a measure first
+      (every site that prints an honorific with a name), by the cultures' lane, whose file the honorifics' table is.
+    - (b) THE HOUSE'S NAME IS ONE POWER'S. Two noble powers of one town never draw one house's name or one great clan,
+      in any culture, unless the town's own ties make them kin. The report's Arabic-inspired sample shows two powers
+      of one city under one house's name: that is its sample tool's, and it is not built so.
+    - (c) THE LATER MENTION IS A COLUMN OF THE TABLE: which part. The Arabic-inspired: the given name where the form
+      ends in a father's name or a father's trade, in a nickname, or begins with a name of honour; the last name where
+      the form ends in one of trade, origin, family, tribe or house; the title of reign for a sovereign. NEVER "ibn"
+      and a father's name alone, which names the father. The Steppe-inspired: the one name, always.
+    - (d) THE POSSESSIVE (N-19 point 8 (j), read for the two, and under point 9 (a)). At a later mention "ibn" and
+      "bint" with what follows them, "son of", "daughter of", "of the" and "of" take the given name's possessive
+      ("Layla's", "Badai's"). A form that ends in a name of trade, origin, family, tribe or house, a trait and an
+      office take the whole's.
+    - (e) Under an honorific that names the person's trade or office, the father's form prints (N-19 point 8 (k)).
+    - (f) A leading "al-" takes its capital at a sentence's head. The builder measures the sites first.
+    - (g) WHAT IS AUTHORED, AND BY WHOM. The two cultures' lists (the Arabic-inspired trade words, inherited trades,
+      nicknames, place-words, families, tribes, houses, titles of reign and granted honorifics; the Steppe-inspired
+      traits, office words and consort clans) are A READER'S UNIT, row by row, each row with its plain meaning, its
+      grade and its check against the kinds of point 3 (d). The chair rules the rows, the owner is shown them, and
+      only then does a builder take them. The same holds for what the other three of the five must author. A place for
+      that reader is the chair's later word, as the meter allows.
+    - (h) THE ORDER, unchanged (N-19 point 8 (l)): the five's rows join NAME FORMS BUILD 1's table as data after the
+      six.
+    - (i) THE OWNER WAS SHOWN the two cultures' rules, sample people and the chair's five departures from the report
+      in the chat at 08:13 UTC, with the sample sheet. N-15 point 4 (f)'s condition is met for the two.
+  - 7. THE TABS' AND THE PEOPLE'S COMMITS, READ AND SIGNED. The chair read the source lines of each whole.
+    - (a) TABS BUILD 1, units 1 to 4: `1190759d18ed`, `7e6175c23539`, `5c41296b7b44`, `1658daee5f90`. Each is one
+      cause in the fewest lines, no line of any file moved, with its arm red at the base and green at the cure by the
+      seat's own run (19 of 19; 7 of 7; 3 of 3; 2 of 2), and the line returned red again as a plant. Both surfaces
+      that mount the live card hand it the page's record. SIGNED. No golden, census figure or stored picture moved.
+      THREE ASSERTIONS of existing tests take the guarantee: SIGNED.
+    - (b) ONE VISIBLE CHANGE FOR THE MAKER, the owner's to strike: the maker's own players' view now prints what a
+      visitor's page prints. A part of the People page that the maker's preview alone showed no longer shows there.
+    - (c) LOOK PEOPLE 5: `82c62c454f`, `345acde662`, and its build file `c1910a800d4e`. The twin's card takes nothing
+      but the handed record, beside the names of places its maker hands on the owner's page. Its guard stands 16 of 16
+      by the seat's run; no golden, pin or stored page moved. SIGNED. Its one visible word is N-17 point 4's.
+    - (d) NAMED BY THAT SEAT, NOT BUILT, and named to the owner as optional follow-ups: an arm for a link inside a
+      card's line, whose index every arm builds from the page's own record today; and a face of the guard's table that
+      hands the players' view alone. Neither is a find: each is a guard beyond the finding cured.
+  - 8. A GATE RED AT THE JOIN BASE, FOUND BY CULTURES MEASURE 6; N-19 POINT 12 IS CORRECTED.
+    - (a) WHAT IS SO, by the seat's run and the chair's own read of the trees. On every lane cut from the join base
+      (the cultures', the tabs', the engine's, the staple's, the readers'), `src/copy/pricingPage.js` holds the line
+      an earlier chair's record rules as the words that stay, and the packet manifest's DOM-3 row still requires the
+      line it replaced. `validate:packets` is red there. Master and the record hold the older line in the source and
+      are green.
+    - (b) WHY NO HOOK SHOWED IT. The push hook runs three gates for a push of lane refs alone, and the whole check
+      otherwise. A push of an equal head hands the hook no ref, so it ran the whole check: that is the one red
+      CULTURES MEASURE 4 met.
+    - (c) THE CORRECTION, by name (rule 18): N-19 point 12 said the same gate had passed in that seat's hooks and that
+      the failure was not reproduced. THE GATE HAD NEVER RUN IN A LANE'S HOOK, and the run that did not reproduce it
+      was on the record's tree, which is another tree. The chair wrote both without checking which tree and which
+      gates.
+    - (d) RULED: THE RED IS THE JOIN BASE'S. No seat of this chair repairs it; a reader names it in STATE and goes on.
+      THE CURE IS A JOINER'S UNIT: the manifest's row brought to the ruled words, red first by the gate itself. NO
+      SEAT PUSHES AN EQUAL HEAD.
+    - (e) WHICH LINE IS THE NEWER IS THE CHAIR'S INFERENCE from an earlier chair's record, and is not read from the
+      history: the chair's clone is shallow. The joiner reads the history first and says which of the two lines was
+      ruled last. If it is the manifest's, the cure is the source's line and not the row.
+  - 9. NAME FORMS BUILD 1: its base held (`11784d94f143`), its first measure read, one STOP ruled. By message at 08:19
+    UTC, bound here.
+    - (a) A FIRST MENTION PRINTS THE WHOLE NAME AS STORED, in every form of every culture, and takes the whole's
+      possessive, as today. THE GIVEN NAME'S POSSESSIVE IS A LATER MENTION'S ALONE. N-18 POINT 5 (i) AND N-19 POINT 8
+      (j) ARE AMENDED so, on the builder's finding that the readers of a whole name need it at a first mention. No
+      template is changed for it.
+    - (b) WHAT HOLDS FOR A NAME OF TODAY'S SHAPE HOLDS FOR EVERY NEW FORM, in every reader of a whole name and in what
+      a served page withholds. It is proved on the lane, red first wherever a form breaks a reader, before a culture's
+      rows are offered for signing. A form that cannot be made to hold is a STOP.
+    - (c) THE RANDOM STREAM DOES NOT MOVE: the maker spends today's draws exactly, and every further choice is a keyed
+      hash. ACCEPTED as measured. The names move, and the ties drawn on them.
+    - (d) THE LAND AND THE LOW CRAFTS of a town and above (N-18 point 3 (c)): a Crafts or Economy face titled by a
+      plain trade, with no master, guild, senior, chief, keeper or office (miller, collier, potter, cooper,
+      brickmaker, dyer, fuller, ropemaker, sawyer, woodcarver, tanner, chandler, cobbler, ferryman). ACCEPTED, a list
+      in data.
+    - (e) THE GUARD'S LISTS (N-19 point 8 (h)) are data, the chair's: the given names under four letters as the
+      builder lists them; of ordinary English words, Pilgrim, Bard, Pall, Mist, Rind and Honor are in, and Martin and
+      Hector are names first and are out.
+    - (f) Its base's reds, named: of the 33 test files the report lists, 8 are red at the base, 17 tests. They are the
+      lane's own to cure or to name as it builds.
+  - 10. NAMES BUILD 1 CLOSED AT ITS LINE, BUILT IN PART (`1bbc65d41f` at 08:15 UTC; its lane stands at
+    `41a27bbe1109`). Unit 2 so far: the scan of the label seam's callers as a test, 39 pending at first and 33 at its
+    head, one of them named beyond the seam, pinned exactly; the two link primitives, the service row and the DM
+    panel, the Summary roster and a quarter's landmarks ORDERED BY THE PRINTED NAME, and the print's crisis page read
+    the door, each red at the base and green. The six print byte for byte: 0 of 317,618 lines moved over 120 births.
+    - (a) THE ONE PIN, SIGNED. The diff of `03edd07f14` is read. `tests/pdf/whoRunsThisTownDm.test.jsx`, in its case
+      on the Power Structure chapter's mount, pins a source's shape: old `<WhoRunsThisTown dm={vm?.dm} />`, new
+      `<WhoRunsThisTown dm={vm?.dm} settlement={settlement} />`. WHAT THE PIN STANDS FOR HOLDS: the chapter mounts the
+      block, and the block is gated on the DM layer alone. The record it is handed besides is the one the chapter
+      itself is handed. The seat built the move, took it back for the chair's word (`d00aa43fd3`) and listed it: its
+      successor builds it first, in a commit of its own with a dated note.
+    - (b) A SITE FOUND BEYOND THE SCAN, which prints a house's stored name raw, IS OF THE UNIT: it joined the scan's
+      list by name (`41a27bbe1109`) and is cured with the rest. A further site of that kind joins the same list and is
+      named to the chair.
+    - (c) ONE VISIBLE CHANGE, the owner's to strike: in a town of the five the Summary roster orders a category by the
+      name it prints and no longer by the stored name (N-8 point 4 (b)).
+    - (d) NAMES BUILD 2's start file is on the record with this entry (`prompts/START-NAMES-BUILD-2.txt`): the signed
+      pin, the rest of unit 2, the table whole by test, then THE FOUR CULTURES' ROWS AS DATA (point 11). It is seated
+      as the meter allows.
+  - 11. THE HOUSES' NAMES OF THE FIVE, RULED. HOUSE NAMES MEASURE 2 closed the East-Asian- and the
+    South-Asian-inspired (`45b2f2966cd2`), and HOUSE NAMES MEASURE 3 the Arabic-, the Mesoamerican- and the
+    Steppe-inspired (READ `fdc6cbcc8bd5` at 08:24 UTC, which also sets right one column of its earlier rows; no
+    verdict moved). Each read all 282 names and gave every cell its reason: NEW, RULED, the SAME in that world, NO
+    WORD a table would know, NO COUNTERPART, the GAME's own, or the STAPLE's. The chair read each reader's sheet for
+    the owner whole and its report's table, faces, findings and judgement of the chair's earlier rulings.
+    - (a) ACCEPTED AS TABLED, each the owner's to strike: the East-Asian-inspired, 21 names and 7 faces; the
+      South-Asian-inspired, 13 and 1; the Arabic-inspired, 18 and 5; the Mesoamerican-inspired, 25 and 8, one of the
+      25 waiting under (d); the Steppe-inspired, 18 and 5, two of the 18 amended under (j). The collisions' run exits
+      0 in each; every line that carried an old word is made true by a declared phrase, save (d).
+    - (b) THE ARABIC-INSPIRED MARKET SQUARES: N-11 POINT 5 IS AMENDED on the reader's finding that such a market ran
+      along roofed streets and not round a square. They print "Covered market" and "Covered markets". The reader
+      proposed "Bazaar"; that word stays the South-Asian-inspired towns' alone, so that two cultures do not print one
+      word. "Souk" is the owner's to choose in its place.
+    - (c) THE MESOAMERICAN-INSPIRED CITY-STATE'S HEAD prints "the ruler": N-11 POINT 5 (a) IS AMENDED for this culture
+      alone, on the reader's finding. The face's honorific is the culture's lord's, a row for the cultures' lane.
+    - (d) TWO NAMES WAIT ON THEIR LINES and print as today until a reader tables phrases that make them true: the
+      East-Asian-inspired aqueduct, "Canals and wells" (the reader's candidate was "Water canals"), and the
+      Mesoamerican-inspired shipyard, "Canoe yard".
+    - (e) NO HOUSE IS TAKEN FROM A CULTURE (N-12 point 5 (d)), and the readers applied it: a house that world had not
+      keeps its name and stands. Whether a culture's towns should lack a house is another and a larger change, to how
+      a town is made and stored, and it is not ordered. The owner is told so.
+    - (f) FOUR NAMES ARE OUT OF PLACE IN EVERY CULTURE, by HOUSE NAMES MEASURE 3: "Red light district", "International
+      trade center", "Advanced water infrastructure" and "Palace/government complex" hold phrases of a later age. The
+      five's tables carry a counterpart for each, save two cells that print as today (the East-Asian-inspired water
+      house, the South-Asian-inspired palace). HOUSE NAMES MEASURE 4 and 5 table them for the six. THE PLAIN COLUMN,
+      which a blended town and a record of no culture print, is ruled when the six's tables are in, and the two cells
+      with it.
+    - (g) THE FACES' HONORIFICS that follow the new names are the cultures' lane's rows (N-12 point 5 (e)).
+    - (h) THE FOOTING: works recalled and searches' summaries, by the readers' own word.
+    - (i) THE OWNER WAS SHOWN the four cultures' names old beside new, the two readers' sheets and the chair's three
+      departures in the chat at 08:20 UTC. THE ROWS GO TO THE NAMES' BUILDER AS DATA, from the two readers' lanes at
+      the shas above with (b) to (d): one culture a commit, its collisions' and lines' proofs run again on the
+      builder's lane, every moved golden named for the chair's signing.
+    - (j) THE STEPPE-INSPIRED: ACCEPTED AS TABLED, WITH TWO NAMES AMENDED UNDER POINT 5. The reader read at a base
+      where the lord's card said "Khan" and the monarch's was to say "Great Khan", and judged that right; point 5 (b)
+      holds against it, on two readers' finds. "Khan's overseer", "Khan's steward" and "Khan's appointee" STAND: by
+      the reader's own reasons each is the ruler's man, and "Khan" is the ruler's. "Great Khan's governor" and "Great
+      Khan's court" print "Khan's governor" and "Khan's court": "Great Khan" is not printed (point 5 (c)), a house's
+      name is one string at every tier, and the ruler of a metropolis is a khan too. In those two houses' phrases the
+      builder brings "the great khan" to "the khan" and proves the lines again; a line that then reads untrue is named
+      and its row waits. No house names a noble house's lord: a town can hold the khan's overseer beside a noble house
+      under its Noyan, and the page reads true. The owner is shown the Steppe-inspired sheet as amended, in the chat,
+      with this entry.
+  - 12. THE VEIL: THE FOURTH READER CLOSED, THE BUILDER'S SUCCESSOR SEATED. SERVER-VEIL CHECK 4 closed whole, READ
+    `fbe4aa31d7ff` (08:24 UTC; it replaces `ed9a0884e057` and adds one row to its STATE). Its rows, by label and word,
+    and nothing of where:
+    - (a) D1 STANDS. D2 DOES NOT STAND. D3 STANDS. D4 STANDS. D5 DOES NOT STAND. D6 TRUE AS WORDED, with an open part
+      under (c). D7 and D8 DO NOT STAND, each of D5's cause. D9 STANDS. D10 (a) and (b) STAND, (b) by the reader's own
+      run, which met the builder's figures. D11 STANDS. D12 STANDS. D13: nothing further stands against a guarantee.
+      What it did not read is listed in its STATE.
+    - (b) SERVER-VEIL 24 WAS SEATED at 08:22 UTC (`session_01FbPLbeyAVQ6wyjUH16fz1s`), a builder on
+      `lane/server-veil-2026-12-06` at `0db0e4abd5b1`, BY POINTER AND BY GUARANTEE, its seating message naming its
+      start file by a sha256 equal to the record's. Its rows: D2, then D5 with D7 and D8. The reader sent it its table
+      for the builder at 08:28 UTC by a typed message of its own, in no file. ONE ROW MORE, for the chair's signing
+      and by message alone: a source check of the lane's own that the reader ran red at the tip. The builder measures
+      it first and builds nothing for it until the chair has signed its row or ruled the read reshaped.
+    - (c) D6'S OPEN PART STAYS A NAMED LIMIT, NOT BUILT. The chair names it to the owner in plain words in the chat;
+      it is built only if he asks. It is not the builder's row, and a cure that would move what the limit covers is a
+      STOP.
+    - (d) A fifth reader follows the builder's cures.
+  - 13. THE CULTURES' LANE: THE TWO CELLS SIGNED, N-17 POINT 9 (b) CORRECTED, THE THIRD CELL ORDERED.
+    - (a) `2f6a3885f89b`, SIGNED. The chair read the diff: two lines of the names' data, one cell each, replaced in
+      place, with a pin red 2 of 2 at the base and green. The South-Asian-inspired smuggler's title is the plain
+      "Smuggler"; the Arabic-inspired surname at index 28 is "al-Warraq", a trade's name, and its list keeps its
+      length.
+    - (b) THE COUNT, SIGNED, by the seat's census of the 525 golden rows and the 120 births, each person's stored
+      record compared field by field. People whose stored name moves, all of them Arabic-inspired: in the births, 1 in
+      a town, 1 in a city, 3 in a metropolis; in the golden corpus, 7 in towns and 13 in metropolises. People whose
+      stored goal or secret names one of them: 1, 0 and 3; 9 and 11. Towns: 18 in all, 4 of the births and 14 of the
+      golden corpus. Every other culture and tier: 0. No stored title moves: no such smuggler is born in either
+      corpus.
+    - (c) THE CORRECTION, by name (rule 18). N-17 point 9 (b) held that a cell replaced in place moves the bearer's
+      printed name and nothing more. By the seat's read-back, 642 of the 645 records are byte for byte the base's; in
+      3 golden rows a tie's prose is drawn from the names, so 18 ties draw their prose again, 15 of which name no
+      bearer. ONE CAUSE, the cell: signed with the count. A saved town keeps what it was born with.
+    - (d) THE ONE HOLDER the count moves, `personRenameHeldForms.test.js`, its case "C dp-town-297", is SIGNED to be
+      pinned again in a commit of its own with a dated note, its premise written with the new surname.
+    - (e) THE THIRD CELL WAS ORDERED by message, by file, key and index alone: `src/data/namingData.js`,
+      `celtic.maleNames`, index 51, replaced in place by "Tuathal", which stands nowhere in that culture's lists
+      today; pinned red first, counted as the two.
+    - (f) THE OLD WORDS THAT STILL STAND OUTSIDE THE DATA. A legacy fixture and two tests: MEASURE FIRST, and each is
+      replaced only where nothing but its own line moves; what else would move is tabled for signing. The two edge
+      bundles are the owner's to rebuild. Earlier seats' files under `docs/chair/` are history and are not rewritten.
+    - (g) A WRONG TIME, corrected (rule 29). The chair's message that carried (a) to (f) was headed 08:33 UTC and was
+      sent at about 08:28 UTC: its heading was not read from the clock.
+  - 14. NAME FORMS CHECK 1: ITS FIRST TWO FINDS, RULED. It reads the six first, then the five, and sends a form that
+    does not stand at once. By message to the builder at 08:32 UTC, bound here.
+    - (a) THE GERMANIC-INSPIRED SOVEREIGN (N-18's and N-19's acceptance of that row is AMENDED). The measure's row, a
+      number with "von" and the seat, is a later reference book's form: in the age a king was styled by his given name
+      and his title, "von" and a seat were a count's form laid down at his election, and a number stood only now and
+      then, in solemn styles. RULED: THE SOVEREIGN BEARS THE GIVEN NAME ALONE UNDER THE TITLE, and no seat. A number
+      follows it for half of the kings ("Konrad III") and for no queen: nothing is invented that the sources do not
+      give. The half is the chair's choice within what the sources attest, a cell of the table, the owner's to move:
+      his own word asked for numbered names, and this is where that age knew them. The ruler's kin keep the house's
+      seat ("Adelheid von Hohenburg").
+    - (b) A WOMAN'S "-in". The measure held it to a thorp, a hamlet and a village and kept it off a name of origin.
+      The records the check found put it in towns and cities too, and on names of origin. RULED: "-in" AT EVERY TIER,
+      on the trade's, the origin's, the nickname's and the office's byname, for three in ten of the women who bear one
+      ("Grete Müllerin", "Anna Nürnbergerin"). WHAT KIN SHARE IS THE STEM.
+    - (c) NAMED, NOT BUILT: a woman's genitive "-s" on a trade's or a nickname's byname, the commonest woman's form in
+      one town's list by the check, and the Low German "-sche". In an English page the first reads as another family's
+      name; the father's-name form keeps its own "-s" as tabled. The owner's to choose.
+    - (d) THE FOOTING: a search's summaries from three origins each, by the check's own word; one town's list for the
+      figures.
+    - (e) THE BUILDER DOES NOT WAIT ON THE CHECK: it builds a culture as tabled and takes an amended row as a commit
+      of its own.
+  - 15. THE BASES HELD. Each of the eight seated at 08:05 and 08:06 UTC read its start file equal to the record's and
+    its base equal to its seating message. Reds at a base, named for the joiner and not the seats' to cure: TABS BUILD
+    2 names five test files red at its base beyond its predecessor's two; STAPLE BUILD 6's 36 red tests are its
+    predecessor's list, case for case; ENGINE STEP 9 names 14 red tests in two test files at its base and holds the
+    base; NAME FORMS BUILD 1's are in point 9 (f). HOUSE NAMES MEASURE 4 and 5 ran the first reader's tools once at
+    their base, each equal to its pushed table (282 names, 180 families, 11 shelves; 6,071 rows).
+  - 16. WHAT THE CHAIR OWES NEXT, in this order as the meter allows: NAMES BUILD 2 seated on this entry; the plain
+    column for the four names of point 11 (f), with the six's tables; the two gate tables read whole and the units of
+    N-19 point 16 ruled as rows; a reader for the authored lists of point 6 (g); a fifth veil reader after the cures;
+    the joiner's unit of point 8.
