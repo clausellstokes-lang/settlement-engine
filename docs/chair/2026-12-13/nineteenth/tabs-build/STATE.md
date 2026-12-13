@@ -71,6 +71,17 @@ reads as today (N-16 point 4 (a)).
 - VISIBLE LINES THAT MOVE: on a reader's page the section of people without a place prints nothing (rubric and rows); on the maker's
   own page nothing moves.
 
+## UNIT 3, A PART OF THE RELATIONSHIPS TAB
+- THE GUARANTEE: on a reader's page the tab's lines that name a partner in another settlement draw from the record the page is
+  handed and nothing else, and where it holds nothing they print as a visitor's page printed with an empty store; the maker's own
+  page reads as today.
+- THE ARM, `tests/security/relationshipsPartnerReadsThePage.test.jsx`: both faces of a shared page, two states of the app's own
+  store, the maker's own page the control. RED AT THE BASE, 2 of 3 (by 07:19 UTC); 3 of 3 at the cure.
+- THE CURE: one line, `RelationshipsTab.jsx` 47, no line moved. THE PLANT, the line returned: RED (2 of 3), taken out, the
+  file's sha256 df38d2a9ea182882 read equal. The tab's tests by name at the cure: 11 files, 138 of 138 (by 07:19 UTC).
+- VISIBLE LINES THAT MOVE: on a reader's page a partner's office in another settlement prints as the record stores it, as a
+  visitor's page printed it; on the maker's own page nothing moves.
+
 ## FOR THE JOINER
 `src/components/new/npcComponents.jsx` (SOUTH ASIAN BUILD 2 also changes lines of this file). Seven lines, each changed in place:
 - 132: old `export function NPCRelCard2({rel, style={...}, settlement=null}) {`, new the same with `, reader=false` after
@@ -85,7 +96,10 @@ reads as today (N-16 point 4 (a)).
 - 269: old `const resolveNpcIndex = () => uniqueNpcIndex(settlement?.npcs, npcId);`, new `const editSettlement = useStore(s =>
   s.settlement); const resolveNpcIndex = () => uniqueNpcIndex(editSettlement?.npcs, npcId);` and its comment.
 - 469 and 472: each `<CardVoice kind="person" id={personCardId(npc)} ... />` gains `settlement={placeSettlement}`.
-`src/components/new/tabs/RelationshipsTab.jsx` 244: the tie card gains `reader={playerView||publicDossier}`.
+`src/components/new/tabs/RelationshipsTab.jsx` 244: the tie card gains `reader={playerView||publicDossier}`; 47 (unit 3): old
+`(savedSettlements || []).find(`, new `(playerView || publicDossier ? [] : (savedSettlements || [])).find(`, and a comment.
+`src/components/new/tabs/UnaffiliatesSection.jsx` 113 (unit 2): old `if (!sid || !Array.isArray(campaigns)) return null;`, new
+`if (!seesCovert || !sid || !Array.isArray(campaigns)) return null;` and a comment.
 `src/components/dossier/DossierSearchResults.jsx` 77 and 120: the person card gains `settlement: ctx.reader ? null : ctx.settlement`,
 the tie card gains `reader: !!ctx.reader`.
 
@@ -108,8 +122,8 @@ message of 07:12 UTC (each on a reader's page; each half on the maker's own page
    there binds before anything else.
 2. Check the branch's remote tip equals HEAD. Run the arm by name (`sh scripts/gate-tail.sh npx vitest run
    tests/security/liveCardReadsItsPage.test.jsx`): 19 of 19 expected.
-3. UNITS 1 AND 2 ARE PUSHED. UNITS 3, 4 AND 5 ARE RULED BUILT by the chair's message, in that order, each a commit of its own,
-   red first, the maker's own page the control, each to the page's guarantee: UNIT 3, a part of the Relationships tab; UNIT 4, a
+3. UNITS 1, 2 AND 3 ARE PUSHED. UNITS 4 AND 5 ARE RULED BUILT by the chair's message, in that order, each a commit of its own,
+   red first, the maker's own page the control, each to the page's guarantee: UNIT 4, a
    part of the dossier's simulation drawer; UNIT 5, the dossier's session notices and its regeneration overlay. The particulars
    come from the chair by message, or are found from the guarantee's sentence by execution and sent before a cure.
 4. UNIT 6 AND AFTER: what TABS CHECK 1 finds, as the chair rules it, in the chair's order.

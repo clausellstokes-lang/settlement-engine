@@ -44,7 +44,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
   const includeGroundTruth = !playerView && !publicDossier;
   // CULTURE-TRUE 127 (127-33): a link's copy of a person's role prints through the one door, by that person (the partner town's
   // card from the saved towns, where the page holds them)
-  const partnerPeople = (/** @type {unknown} */ town) => (savedSettlements || []).find(x => (x?.settlement?.name || x?.name) === town)?.settlement?.npcs;
+  const partnerPeople = (/** @type {unknown} */ town) => (playerView || publicDossier ? [] : (savedSettlements || [])).find(x => (x?.settlement?.name || x?.name) === town)?.settlement?.npcs; // N-16: a reader's page reads no saved town
   // `sid` is derived OUTSIDE the memo deliberately: it keeps `r` out of the memo
   // body entirely, so the inferred dependency is this one string rather than the
   // whole settlement object that re-allocates on unrelated state changes.
