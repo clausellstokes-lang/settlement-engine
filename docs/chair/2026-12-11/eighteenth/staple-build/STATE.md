@@ -70,20 +70,53 @@ git rev-parse HEAD at seating: 2b61153e9f784885134cdd4fbec359fefca8a897
 - ITS PROOF, the dump beside the second cut's tip: over the 1245, 0 births move; of the 84 blends, 0. It held as the
   chair expected: no rice key in the corpus stands on strictly wet ground off the three terrains.
 
-## RESUME PLAN (STAPLE BUILD 5, written at U5's second cut)
+## U5, THIRD CUT: THE MILL AND THE BAKERS BY THE BREAD SHARE: BUILT, HELD AS A PATCH; A STOP (a band moves)
+
+- Built on `1758198fd` on the chair's word of 07:28 UTC (N-19); the STOP sent at 07:4x UTC.
+- THE CUT (`U5-MILL-BAKERS-PROOF.md`, every figure and line there): a maize-whole place keeps no required row that works
+  bread grain (withdrawn by the roster step after every draw; withheld by the cascade after its draw, its place under
+  the cap taken); the Bakers' chance, in the draw and in the cascade, is the authored chance times the bread share
+  (`stapleOf.js :: chanceByBreadShare`, `BREAD_SHARE_ROWS`); the line printed where a mill is withheld says what the
+  place lives on (`LIVES_ON_WORDS`, N-10 point 7 (a)). The roster step and the cascade read the blend's keys
+  (`culturalIdentity` joins both steps' `reads`). Every changed line in the step files is changed in place.
+- RED FIRST: `tests/generators/stapleMillBakersByBread.test.js` red 8 of 9 at `1758198fd`, green 9 of 9; four plants
+  red (3, 4, 1, 3), each file restored with sha256 equal. The named tests were NOT run on it.
+- THE STOP: over the 1245 the mill rows leave 75 births (every maize-whole birth that held one), the Bakers 71 (38
+  maize-whole, 33 rice births at bread .2), and THE BAND MOVES IN ONE: `r2s-succession_void-town-1` (a Mesoamerican-
+  inspired mountain town), Secure to Pressured; its gap 2% to 5% and its stores 5.8 to 4.3 months as it loses the mill
+  (the food writer's stores term: storage months times 1.25 where a mill stands). By field over the 720: 170 births,
+  88 fields (64 rosters; `simulationTrace` 170 by the reworded line).
+- HELD, NOT ON THE PRODUCT: the cut is `U5-CUT3-MILL-BAKERS.patch` (applies clean on `1758198fd`, sha256 0a2e8fe6...),
+  with its test inside it; the source on this branch stands at `1758198fd`. Sent to the chair as a STOP with the table.
+- THE VISIBLE LINE, the owner's to veto: old "This <tier> feeds itself from what its own land gives."; new "This <tier>
+  lives on the fish of its own waters." / "its own herds." / "the game of its own land." / for maize, "This <tier>
+  lives on maize, which it grinds at home."
+
+## FOR THE OWNER'S SIGNING (STAPLE BUILD 5)
+
+- Signed by the chair (07:28 UTC, N-19): the second cut's stored mix of new births (70 of the 1245; 25 of 84 blends).
+- Not signed: the third cut, held as a patch, its band move and its visible line above.
+- No golden taken again; no holder pinned again; no stored key added.
+
+## RESUME PLAN (STAPLE BUILD 5, written at its stop in the third cut)
 
 A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-5.txt` on the record (its ORDER), this section, and
-STAPLE BUILD 4's RESUME PLAN below (its points 1, 3 (3) and (4), 4 and 5 stand). Read every record entry newer than N-17
-that names the staple or this lane.
-1. SET UP as STAPLE BUILD 3's point 1 says. The named tests: the 110 of `named` in STAPLE BUILD 4's point 1, the 11
-   beside them (`grep -rlE "foodLand|stapleOfLand|foodRowShown|viabilitySummary" tests`, less the 110) and
-   `tests/generators/stapleWetGroundAndBlend.test.js`. Their reds: the 27 by name of STAPLE BUILD 4's point 1, and
-   beside them `proseNumerics` 3 and `viabilityTruePage` 6, inherited.
-2. THE PROOF TOOLS: `tools/u5-staple-births.mjs dump <tree> <out.json>` (every birth of the 1245: mix, need, mills,
-   Bakers, hullers, band; about 2 min 20 s) then `moved`, `rice` or `blends`; `tools/u5-blend-sample.mjs` for blends.
-3. NEXT (the second cut and its amendment signed or built): the third cut (the mill rows and the Bakers by the bread share; the roster
-   step takes the blend's keys there, through `assembleInstitutions.js`'s `stapleOfLand` call), then the fourth (the
-   huller with its goods), the need's measure, U6, the walker's keys, as the start file orders.
+STAPLE BUILD 4's RESUME PLAN below (its points 3 (4), 4 and 5 stand). FIRST read the record for the chair's ruling on
+this stop (N-19 and after) and every entry naming the staple.
+1. SET UP as STAPLE BUILD 3's point 1. The named tests: the 110 of STAPLE BUILD 4's point 1, the 11 beside them (`grep
+   -rlE "foodLand|stapleOfLand|foodRowShown|viabilitySummary" tests`, less the 110) and
+   `tests/generators/stapleWetGroundAndBlend.test.js`. Their reds at `1758198fd`: the 27 by name of STAPLE BUILD 4's
+   point 1, beside them `proseNumerics` 3 and `viabilityTruePage` 6, inherited; `worldFactRederive` 1 (A7).
+2. DONE AND PUSHED: the base; the second cut `7e5e7db28` and its amendment `1758198fd`, both signed (N-19).
+3. THE THIRD CUT, AS THE CHAIR RULES THE STOP: `git apply docs/chair/2026-12-11/eighteenth/staple-build/U5-CUT3-MILL-BAKERS.patch`
+   (check its sha256 first), show its test red on `1758198fd` by applying the source part alone after the test, run
+   the named tests with it and `stapleMillOnNeed`, `dataFlowContract`, and build what the ruling adds (for instance, if
+   the chair rules that the mill's stores term follows the grain the place grinds, that term in `foodGenerator.js`).
+   A band that still moves is the chair's again.
+4. THEN the fourth cut (the huller with its goods; its stored name in a line of its own), the need's measure, U6 (its
+   sha in a line of its own for the cultures' lane), the walker's keys, as the start file orders.
+5. PROOF TOOLS: `tools/u5-staple-births.mjs dump <tree> <out.json>` (about 2 min 20 s), then `moved`, `rice` or
+   `blends`; `tools/u5-blend-sample.mjs` for blends; `tools/field-proof-cached.mjs`.
 
 ---
 
