@@ -47,9 +47,23 @@
 
 | culture | state |
 |---|---|
-| Latin-inspired | BEGUN 08:12 UTC |
+| Latin-inspired | CLOSED 08:30 UTC: TABLE-2 (467 rows, sha256 `6a778354...`), the report's section, the owner's sheet; NEW 19, RULED 18 (5 judged wrong or partly wrong beside the ruling: the Colosseum, the Workhouse, the Rookery), SAME 170, NOWORD 26, NOCOUNTER 10, GAME 35, STAPLE 4; faces NEW 9; collisions exit 0; a NEW name in 27 of 63 banked towns |
 | Greek-inspired | not begun |
 | Slavic-inspired | not begun |
+
+## THE TOOLS (in `tools/` beside this file; each from the repository root)
+
+| tool | what | runs |
+|---|---|---|
+| `hn5-proposals.mjs` | the cells as data, by culture; the faces; the old words and their twins | (data) |
+| `hn5-table.mjs <out.tsv> <cultures>` | TABLE-2, the first reader's twelve columns; throws on a gap | none |
+| `hn5-collisions.mjs <table.tsv>` | the first reader's collision tool, unchanged but its header; exit 1 on a clash | none |
+| `hn5-lines.mjs <table.tsv> <culture> <detail.md>` | the old word in each renamed house's lines, with its twin | none |
+| `hn5-scan.mjs <table.tsv> <out.json> r2` | the towns of the banked 720 where each new name stands | about 130 seconds |
+
+## THE RECORD READ BEFORE EACH PUSH
+
+- Before push 2 (08:30 UTC): the record at `0d2bfc9ad1e6`, unmoved since seating; no entry newer than N-19.
 
 ## FOR THE OWNER'S SIGNING
 
@@ -59,4 +73,11 @@ Nothing: a reader signs nothing and moves no figure. Every proposed word is a wo
 
 From the repository root on this branch: `npm ci`; read COMMON-NINETEENTH, the start file, N-18 and N-19 on the record
 (`git fetch origin lane/chair-2026-11-08`, then `git show FETCH_HEAD:<path>`), then the record's entries newer than N-19
-that name this seat. Then take the cultures not closed in PROGRESS, in order, each as METHOD says.
+that name this seat. Then take the cultures not closed in PROGRESS, in order, each as METHOD says:
+1. Add the culture's cells to `tools/hn5-proposals.mjs` (an export `GREEK` or `SLAVIC`, every one of the 282 names; its
+   faces under `FACES`; its old words under `LINE_WORDS`), read against its profile in `src/data/cultureProfiles.js`
+   and the cultures' readers' sections of it (CULTURES MEASURE 4's lane, `d7e966e3c561`, for `git show` alone).
+2. `node tools/hn5-table.mjs TABLE-2.tsv latin,<the closed cultures>,<this one>`; `hn5-collisions.mjs` over it (exit 0);
+   `hn5-lines.mjs TABLE-2.tsv <culture> LINES-<culture>.md`; `hn5-scan.mjs` over it to a scratch json (about 130 s).
+3. The report's section and the owner's sheet for the culture, as the Latin-inspired's; this file; commit by explicit
+   paths; push by the refspec; one line to the chair with the NEW cells by shelf.
