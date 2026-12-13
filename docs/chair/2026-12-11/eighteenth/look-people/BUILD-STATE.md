@@ -77,10 +77,27 @@ label, `</dt>` of a field list, `</th>` of the register), and nothing else; 49 o
   taken again. `economicsLedgerProves` stays red as named under unit 1 (the look's, for the join).
 - THE README `PAGES-README.md`: its table's colon row and its K7 sentence now say what the pages show (old beside new below).
 
+## UNIT 4, THE PICTURES (00:24 to 00:28 UTC on 2026-12-13), pushed alone
+`pictures-4/` beside this file: 16 pictures and a README in a person's words. Chromium (the container's own), deviceScaleFactor
+2, at 1440 and 390, the city's maker's page and players' page, old (the pages at 0bbf67c88e) beside new (as minted in unit 3),
+one person, Vergilius Tacitus (his card carries the owner's own example, "Outstanding Debt"): the row shut, and the card opened.
+A scratch Playwright script (not on the lane) took them and measured every row's first line:
+| Page | Width | Lead line with "Pin", old | New | Page height shut, old / new |
+|---|---|---|---|---|
+| maker's city | 1440 | 44 (63 of 63 rows) | 26.09 (63 of 63) | 4,777 / 3,649 |
+| maker's city | 390 | 44 to 90.56 | 23.28 to 69.84 | 6,617 / 5,311 |
+| players' city (no pin) | 1440 | 26.09 | 26.09 | 3,590 / 3,590 |
+| players' city (no pin) | 390 | 23.28 to 69.84 | 23.28 to 69.84 | 4,944 / 4,944 |
+A row with "Pin" now stands exactly as tall as the players' row without it. The players' row pictures are byte-identical old
+and new. Opened, the card's labels read "Flaw:", "Temperament:", "Outstanding Debt:", "Constraint:", "Wants:", "Standing:", "How
+they deal:", "Secret:" on the maker's page and "Flaw:", "Temperament:", "Standing:", "How they deal:" on the players' page (old:
+the same words bare). FOR THE CHAIR TO LOOK AT AND SEND TO THE OWNER.
+
 ## FOR THE OWNER
 - People's sample cards now print the colon after every label its value follows, as the look's own pages do since your
-  word ("Wants: ...", "Temperament: Patient", "Outstanding Debt: <name>"). The pages show it once minted (unit 3).
-- A row whose lead line holds "Pin" no longer stands taller (K7, picked); the pages show it once minted.
+  word ("Wants: ...", "Temperament: Patient", "Outstanding Debt: <name>"), on the minted pages and in `pictures-4/`.
+- A row whose lead line holds "Pin" no longer stands taller (K7, picked): on the maker's city page each such row's first line
+  is 26.09 px at desk width, as tall as the players' row without a pin (44 before). See `pictures-4/README.md`.
 
 ## FOR THE OWNER'S SIGNING
 - Unit 3's three mintings (`acc5e82b44`, `8b8f9a5b2a`, `a207548c93`): for the chair's signing on their diffs (E-49 point 1 (c)).
@@ -99,7 +116,8 @@ label, `</dt>` of a field list, `</th>` of the register), and nothing else; 49 o
 
 ## RESUME PLAN (a successor can start here alone)
 1. Fetch the record; read the chair's entries newer than E-147 that name the people, the look, the kit or this seat.
-2. UNITS 1 AND 2 BUILT AND PUSHED in one push (E-147 point 3); UNIT 3 BUILT AND PUSHED alone.
+2. UNITS 1 AND 2 BUILT AND PUSHED in one push (E-147 point 3); UNIT 3 AND UNIT 4 BUILT AND PUSHED, each alone. NOTHING ELSE IS
+   BUILT ON THE TWIN UNTIL THE CHAIR ORDERS IT.
 3. (DONE, kept for a later minting) UNIT 3, THE PAGES MINTED AGAIN, pushed alone: in a clean scratch worktree at the tip, `UPDATE_ORGANIC_SAMPLES=1 npx vitest
    run tests/design/organicSamples.test.js`; expect the people's four roll pages (kit sheet with K7's rule, the colon's
    labels) and the houses' eight `look-houses-*` (kit sheet) and the look's own pages to move. COMMIT ONLY THIS LANE'S: the
@@ -107,11 +125,14 @@ label, `</dt>` of a field list, `</th>` of the register), and nothing else; 49 o
    scratch copy of the tool limited to those pages if the tool writes others). Proof table: each page's diff is the kit's
    sheet and the colon's labels alone. Then the drift guard green on those pages (it stays red on the look's own pages this
    lane does not mint? read it: if so, name it, do not mint the look's pages).
-4. UNIT 4, THE PICTURES, pushed alone, as the start file words it.
-5. Scratch of this seat (not on the lane): worktrees at 0bbf67c88e and 6f45ad2b14 for the economics placement.
+4. (DONE) UNIT 4, THE PICTURES. WHAT STILL STANDS BEFORE ANY SWITCH OF PEOPLE: the pictures in the app; a reader the chair seats;
+   the chair's signing of unit 3's three mintings.
+5. Scratch of this seat (not on the lane; each rebuilt in minutes): worktrees at 0bbf67c88e and 6f45ad2b14 for the economics
+   placement; the minting's linear-scan proof; the pictures' Playwright script and its row measure.
 
 ## CLOSE
-Not closed: units 1, 2 and 3 pushed; unit 4 next.
+`LOOK PEOPLE 4 BUILT` at the head of this push (step 1; unit 1, the three picks; unit 2, the roll's labels take the owner's colon;
+unit 3, the pages minted again; unit 4, the pictures), the remote equal to the head, nothing unpushed.
 
 `git rev-parse HEAD` at seating: 88e4dab753275dfb6fe1e66240218b897de2fbc2, a strict ancestor of the lane's tip; fetched by its explicit refspec and fast-forwarded to e7886f79bc01f505d85fad31358698afa53324f8, read equal to `lane/dossier-look-people-2026-12-12` by name at 13:30 UTC on 2026-12-12; the record at 09cd8f0ca6.
 
