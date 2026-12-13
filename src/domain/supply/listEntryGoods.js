@@ -83,6 +83,17 @@ export function keyedGoodId(value) {
 }
 
 /**
+ * A handed-on id AS A SENTENCE PRINTS IT (ENGINE STEP 7, unit 2 (a2) (iii); N-12): a good's own id prints as its good's
+ * printed name in the sentence's case (mid-sentence, lower case), BY RULE for every good of the table; a catalogue id or a
+ * `custom.` id prints as it does today, unchanged.
+ * @param {unknown} id @returns {string}
+ */
+export function goodWordOfId(id) {
+  const own = typeof id === 'string' ? ownGoodOf(id) : null;
+  return own ? String(own.label).toLowerCase() : String(id);
+}
+
+/**
  * The catalogue's goods an entry of a trade list means: one per good it names, keyed, in the order the goods' table
  * resolves them, no id twice; an entry that names no good, as the catalogue reads it today.
  * @param {GoodInput} value @returns {EntryGood[]}

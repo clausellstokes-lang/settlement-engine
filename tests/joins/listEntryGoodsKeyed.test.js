@@ -15,6 +15,8 @@ import { supplyCompleteness } from '../../src/domain/worldPulse/supplyCompletene
 import { readFileSync } from 'node:fs';
 import { goodClassOf } from '../../src/domain/worldPulse/beliefScarcity.js';
 import { arteryGoodId } from '../../src/domain/worldPulse/routeNetworkConsumersInterdiction.js';
+import { goodWordOfId } from '../../src/domain/supply/listEntryGoods.js';
+import { SUPPLY_GOODS } from '../../src/data/supplyGoods.js';
 
 const ids = (/** @type {string} */ e) => catalogueGoodsOfEntry(e).map((g) => g.id);
 const neighbour = (/** @type {string[]} */ exports, /** @type {string[]} */ imports = []) => ({
@@ -102,5 +104,25 @@ describe('(a2) (ii): one reading at the door of a value that carries a good\'s o
       expect(body).toContain('return keyedGoodId(');
       expect(body).not.toContain('normalizeGood');
     }
+  });
+});
+
+describe('(a2) (iii): the four sentences of supplyWebWarfare print a good\'s own id as its printed name (N-12)', () => {
+  test('over the goods\' table whole, no own id prints its prefix: each prints its good\'s name, in the sentence\'s case', () => {
+    for (const [k, g] of Object.entries(SUPPLY_GOODS)) {
+      const word = goodWordOfId(`supply.${k}`);
+      expect(word.startsWith('supply.')).toBe(false);
+      expect(word).toBe(g.name.toLowerCase());
+    }
+  });
+  test('a catalogue id and a custom id print as today', () => {
+    for (const id of ['arcane_reagents', 'grain', 'custom.grapes_and_must']) expect(goodWordOfId(id)).toBe(id);
+  });
+  test('the four sentences print the input through the door, and no sentence prints it raw', () => {
+    const src = readFileSync(new URL('../../src/domain/worldPulse/supplyWebWarfare.js', import.meta.url), 'utf8');
+    const body = src.slice(src.indexOf('function raidNews('), src.indexOf('severity: 0.65', src.indexOf('function raidNews(')));
+    expect(body).toContain('const good = goodWordOfId(stage.input);');
+    expect(body.match(/\$\{good\}/g)?.length).toBe(4);
+    expect(src).not.toMatch(/\$\{[^}]*\.input\}/);
   });
 });
