@@ -382,7 +382,7 @@ lines. NAMED, NOT BUILT: a guard that binds a twin only where every literal its 
 
 WAITING ON THE CHAIR'S WORD: the amendment, signed on that table, then built in a commit of its own with a dated note.
 
-## THE WALKERS' AMENDMENT, BUILT (signed as drafted by the chair at 10:40 UTC; ruled on the record as N-29; 10:40 to 10:48 UTC)
+## THE WALKERS' AMENDMENT, BUILT (signed as drafted by the chair at 10:40 UTC; ruled on the record as N-30 point 3, which the chair's message named N-29; 10:40 to 10:48 UTC)
 
 The draft of `walkers-unit/AMENDMENT.diff`, built as drafted, test-side only, the registers untouched and no row added:
 `tests/lint/houseNameBinding.shared.mjs` (new), `presumedThings.shared.mjs`, `presumptionClasses.shared.mjs` and one planted
@@ -405,7 +405,7 @@ atom, so that the monastery's stored name names a thing whose atoms answer its p
 ## RESUME PLAN (NAMES BUILD 3, at the walkers' amendment built, 10:48 UTC; a successor starts here alone)
 
 1. As NAMES BUILD 2's RESUME PLAN point 1, with `prompts/START-NAMES-BUILD-3.txt`. Read the chair's entries newer than
-   N-28 that name this seat or this lane (N-29 rules the walkers' amendment and the twins' test).
+   N-28 that name this seat or this lane (N-30 point 3 signs the walkers' amendment; N-29 point 3 (c) rules the twins' test).
 2. The walkers' amendment is BUILT. The joining of the rows' lane is the rows' seat's merge of this lane, one way, at the
    chair's word; nothing of it is this seat's until the chair says.
 3. NAMES BUILD 2's RESUME PLAN points 2 and 3 (unit 2's batches left, the scan from 25 to nothing pending), then its point
