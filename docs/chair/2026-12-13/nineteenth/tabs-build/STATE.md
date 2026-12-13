@@ -82,6 +82,16 @@ reads as today (N-16 point 4 (a)).
 - VISIBLE LINES THAT MOVE: on a reader's page a partner's office in another settlement prints as the record stores it, as a
   visitor's page printed it; on the maker's own page nothing moves.
 
+## UNIT 4, A PART OF THE DOSSIER'S SIMULATION DRAWER
+- THE GUARANTEE: handed a page's record, the "How this was simulated" rail draws from that record and nothing else; the maker's
+  own mounting, handed nothing, reads as today.
+- THE ARM, `tests/security/simulationRailReadsThePage.test.jsx`: the rail handed a page's record in three states of the app's own
+  store, the maker's own mounting the control. RED AT THE BASE, 1 of 2 (by 07:23 UTC); 2 of 2 at the cure.
+- THE CURE: one line, `PipelineRail.jsx` 253, no line moved. THE PLANT, the line returned: RED (1 of 2), taken out, the file's
+  sha256 0cc1c0a1edaa771c read equal. The rail's tests by name at the cure: 10 files, 60 of 60 (07:23 UTC).
+- VISIBLE LINES THAT MOVE: on a reader's page the rail prints the page's own spine alone, as a visitor's page with an empty store
+  printed it (no step list and no legend); on the maker's own page nothing moves.
+
 ## FOR THE JOINER
 `src/components/new/npcComponents.jsx` (SOUTH ASIAN BUILD 2 also changes lines of this file). Seven lines, each changed in place:
 - 132: old `export function NPCRelCard2({rel, style={...}, settlement=null}) {`, new the same with `, reader=false` after
@@ -98,6 +108,8 @@ reads as today (N-16 point 4 (a)).
 - 469 and 472: each `<CardVoice kind="person" id={personCardId(npc)} ... />` gains `settlement={placeSettlement}`.
 `src/components/new/tabs/RelationshipsTab.jsx` 244: the tie card gains `reader={playerView||publicDossier}`; 47 (unit 3): old
 `(savedSettlements || []).find(`, new `(playerView || publicDossier ? [] : (savedSettlements || [])).find(`, and a comment.
+`src/components/PipelineRail.jsx` 253 (unit 4): old `const viewerMode = !!settlementProp && (!history || history.length === 0);`,
+new `const viewerMode = !!settlementProp;` and a comment.
 `src/components/new/tabs/UnaffiliatesSection.jsx` 113 (unit 2): old `if (!sid || !Array.isArray(campaigns)) return null;`, new
 `if (!seesCovert || !sid || !Array.isArray(campaigns)) return null;` and a comment.
 `src/components/dossier/DossierSearchResults.jsx` 77 and 120: the person card gains `settlement: ctx.reader ? null : ctx.settlement`,
@@ -118,12 +130,22 @@ message of 07:12 UTC (each on a reader's page; each half on the maker's own page
   People tab's card: kept as built by the chair's word; named to the owner as a follow-up of his choosing.
 
 ## RESUME PLAN (a successor, on any account, starts here with the guarantees alone)
-1. Fetch the record; read the chair's entries newer than N-16 that name this seat, the dossier's tabs or the People page. A ruling
+THIS SEAT CLOSED AT ITS LINE after unit 4, with the remote equal to its head. Units 1 to 4 are pushed.
+1. Fetch the record; read the chair's entries newer than N-17 that name this seat, the dossier's tabs or the People page. A ruling
    there binds before anything else.
-2. Check the branch's remote tip equals HEAD. Run the arm by name (`sh scripts/gate-tail.sh npx vitest run
-   tests/security/liveCardReadsItsPage.test.jsx`): 19 of 19 expected.
-3. UNITS 1, 2 AND 3 ARE PUSHED. UNITS 4 AND 5 ARE RULED BUILT by the chair's message, in that order, each a commit of its own,
-   red first, the maker's own page the control, each to the page's guarantee: UNIT 4, a
-   part of the dossier's simulation drawer; UNIT 5, the dossier's session notices and its regeneration overlay. The particulars
-   come from the chair by message, or are found from the guarantee's sentence by execution and sent before a cure.
+2. Check the branch's remote tip equals HEAD. Run the four arms by name, each through `sh scripts/gate-tail.sh npx vitest run`:
+   `tests/security/liveCardReadsItsPage.test.jsx` (19 of 19), `tests/security/unaffiliatesOnAReadersPage.test.jsx` (7 of 7),
+   `tests/security/relationshipsPartnerReadsThePage.test.jsx` (3 of 3), `tests/security/simulationRailReadsThePage.test.jsx`
+   (2 of 2).
+3. UNIT 5, RULED BUILT BY THE CHAIR AND NOT BUILT HERE (it needs `src/components/OutputContainer.jsx` read whole, which would
+   have crossed this seat's line): THE DOSSIER'S SESSION NOTICES AND ITS REGENERATION OVERLAY. The guarantee: on a reader's page
+   they draw nothing from the record a page is not handed; on the maker's own page they read as today. A commit of its own, red
+   first on both faces of a shared page in the states of the app's own store a successor can make, the maker's own page the
+   control; a plant red and taken out with the file's sha256 read equal. The particulars come from the chair by message, or are
+   found from the guarantee's sentence by execution and sent before a cure. That file also carries lines named in the base's red
+   prose-numerics baseline: change no line's position.
 4. UNIT 6 AND AFTER: what TABS CHECK 1 finds, as the chair rules it, in the chair's order.
+5. NOT BUILT, by the chair's word: the search's person result on a reader's page handed the page's record (a follow-up the chair
+   names to the owner).
+6. A PLANT WHOSE TEXT OCCURS TWICE IN ITS FILE cannot be reversed by replacing text: restore the file from a byte copy taken before
+   the plant, then read its sha256 equal. This seat met that twice, and restored each file by its whole line, its sha256 equal.
