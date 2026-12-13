@@ -63,3 +63,58 @@ College of music, Martial school, Great arena, Labour house, Message loft.
 - Hospitals and the almshouse: that world had them, run by the faith or the state, but their own names need a footnote.
   The plain names stay.
 - The sawmills: timber there was sawn by hand. The names stay, since no house is taken from a culture.
+
+## The South-Asian-inspired towns
+
+These towns draw on medieval India, north and south. Unlike the East, that world did have lords, nobles and kings, so
+the lord's, the noble's and the crown's houses keep the names they print today. What changes is where that world had
+its own institution with a name you would know.
+
+**Changed names, old to new:**
+
+| shelf | today | proposed |
+|---|---|---|
+| Government | Mayor and council | Council of five (its head: the head of the five) |
+| Government | Democratic assembly | Great assembly |
+| Infrastructure | Multiple water sources | Wells and tanks |
+| Infrastructure | Advanced water infrastructure | Stepwells and great tanks |
+| Defense | Citizen militia | Village militia |
+| Economy | Annual fair; Major annual fairs | Temple fair; Temple fairs |
+| Economy | International trade center | Foreign merchants' exchange |
+| Economy | Wayside inn; Travelers' inn | Wayside rest house; Travelers' rest house |
+| Religious | Almshouse | Feeding house |
+| Entertainment | Red light district; Brothel (red light district) | Courtesans' quarter; Brothel (courtesans' quarter) |
+
+**Why some of these may surprise you:**
+
+- Council of five: medieval Indian towns were run by a board of five (the root of the word "panchayat"), not a mayor.
+- Great assembly: the southern assemblies that chose their committees by lot called themselves "the great assembly";
+  "democratic" is a Greek word.
+- Wells and tanks, Stepwells and great tanks: a "tank" there is a stepped reservoir, the profile's own word. A great
+  city's water came from stepwells and great tanks, not aqueducts. The city rung between them is already "Tanks and
+  water channels".
+- Rest houses: travellers and pilgrims lodged at rest houses that kings and merchants endowed.
+- Feeding house: that world's charity was food for pilgrims, the poor and the old; the profile itself names "feeding".
+- Courtesans' quarter: "red light" is a nineteenth-century phrase.
+
+**Already ruled before this pass and unchanged by it:** Temple and Temples, the cremation grounds, Grove Circle,
+Palm-wine house and Palm-wine maker, Relay inn, Bazaar and Bazaars, Daily bazaars, District bazaars, Tanks and water
+channels, Mercenary hall, Hall of music and dance, College of music, Wrestling school, Great arena, Labour house,
+Message loft.
+
+**Weighed and left, with the reason in a few words:**
+
+- The lord's, noble's and crown's houses: that world had them, so they keep their names.
+- "Durbar" for the royal seat, "sarai" for the caravanserai: words of the later Persian-speaking courts.
+  "Caravanserai" stays, since English has it.
+- "Panchayat", "sabha", "mela", "ghat" and their like: they need a footnote at most tables, so the plain words carry
+  them.
+- "Bathing ghats" for the public bathhouse: that world bathed at the steps of its tanks and rivers, but the word needs
+  a footnote. The bathhouse stays.
+- Taverns: that world's drinking houses had a name of their own that needs a footnote. "Taverns" stays.
+- The black market's "bazaar": English took that word from this very world, so it stays.
+- Houses that world did not have keep their names, since no house is taken from a culture: the cooper (stores went in
+  jars and leather), the chandler (oil lamps, not tallow candles), the sawmills (timber was sawn by hand), the
+  printing house (books were copied by hand until the Portuguese brought printing in 1556) and the foundling home.
+  Where these stand is for the chair to rule.
+- Living faiths' own words for a temple, a priest or a rite: never printed.

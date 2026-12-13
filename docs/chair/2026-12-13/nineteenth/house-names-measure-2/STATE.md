@@ -18,8 +18,13 @@
   eighteenth chair's `START-SOUTH-ASIAN-BUILD-1.txt`; the first reader's REPORT, STATE and tools; the two profiles in
   `src/data/cultureProfiles.js`; `src/data/cultureOfficeTitles.js`; the whole catalogue, shelf by shelf (descriptions,
   services, faces).
-- **The record read again** at 07:36 and 07:59 UTC: unmoved at `612f25bc5ebe`; no entry newer than the seating.
-- **Messages:** 07:36 UTC, the first (base held; asks nothing).
+- **The record read again** at 07:36 and 07:59 UTC (unmoved at `612f25bc5ebe`), and at 08:11 UTC at `0d2bfc9ad1e6`:
+  N-19 names this seat only as seated (point 1 (a)), its first message (point 1 (c)) and the chair's owing a ruling on
+  each house reader's table as its culture closes (point 16); no ruling binds this seat beyond its start file.
+- **Pushes:** 1 `968b3b3be39b` at 08:06 UTC (the East-Asian-inspired; the hook exited 0; the branch made on the remote).
+  2: the South-Asian-inspired and this close (this file).
+- **Messages:** 07:36 UTC, the first (base held; asks nothing); after 08:06 UTC, the East-Asian-inspired's push line; at push
+  2, its line and the close.
 
 ## METHOD
 
@@ -30,49 +35,57 @@ STAPLE (a face may be ELSEWHERE). The proposals are data in `tools/hn2-proposals
 `TABLE-2.tsv` (it throws on a name without a verdict) and reads the RULED cells from the first reader's
 `cn-proposals.mjs` and the chair's N-11 table; `hn2-collisions.mjs` checks the ladder; `hn2-lines.mjs` gives every NEW
 cell's lines that carry an old word and the phrase that stands in its place (NOT PRINTABLE YET where none does);
-`hn2-scan.mjs` counts the towns of the banked 720. Web searches give summaries only (MAP); no page opens.
+`hn2-scan.mjs` counts the towns of the banked 720. Five web searches were run; their summaries are graded MAP and what
+they did not find SNF; no page opens here.
 
 ## PROGRESS
 
 | unit | state |
 |---|---|
 | base read, tools run once, first message | DONE 07:36 UTC |
-| East-Asian-inspired: table, collisions (exit 0), lines (0 NOT PRINTABLE YET), scan (exit 0), report section, owner's sheet | DONE 08:05 UTC; pushed with this STATE |
-| South-Asian-inspired | NOT BEGUN |
-| the close | NOT BEGUN |
+| East-Asian-inspired: table, collisions (exit 0), lines (0 NOT PRINTABLE YET), scan (exit 0), report section, owner's sheet | DONE, pushed `968b3b3be39b` at 08:06 UTC |
+| South-Asian-inspired: the same | DONE 08:13 UTC; pushed with this STATE |
+| the close | DONE with push 2 |
 
-## THE ANSWERS SO FAR
+## THE ANSWERS
 
 - East Asian: 21 NEW houses (Government 7, Infrastructure 1, Defense 1, Economy 9, Entertainment 2, Criminal 1), 29
-  RULED, 179 SAME, 7 NOWORD, 7 NOCOUNTER, 35 GAME, 4 STAPLE; 7 NEW faces. Collisions 0. Lines: 37 carry an old word,
-  all covered. Towns: a renamed or ruled house in all 67 East Asian births.
+  RULED, 179 SAME, 7 NOWORD, 7 NOCOUNTER, 35 GAME, 4 STAPLE; 7 NEW faces. Lines: 37 carry an old word, all covered.
+  A renamed or ruled house in all 67 East Asian births of the 720.
+- South Asian: 13 NEW houses (Government 2, Infrastructure 2, Defense 1, Economy 5, Religious 1, Entertainment 2), 29
+  RULED, 184 SAME, 8 NOWORD, 9 NOCOUNTER, 35 GAME, 4 STAPLE; 1 NEW face. Lines: 19 carry an old word, all covered. A
+  renamed or ruled house in all 74 South Asian births.
+- Collisions: exit 0 in both. The honorifics the new faces need are tabled FOR THE CULTURES' LANE in the report.
 
 ## FOR THE OWNER'S SIGNING
 
-Nothing: a reader signs nothing and moves no figure. Every proposed word is a new wording under the owner's veto.
+Nothing: a reader signs nothing and moves no figure. Every proposed word is a new wording under the owner's veto;
+`FOR-THE-OWNER.md` is his sheet for both cultures.
 
 ## FINDINGS SENT BY MESSAGE ONLY
 
 None.
 
+## WHAT WAS NOT READ OR NOT DONE
+
+- No page of any source was opened (the web's pages do not open here): every source is RECALLED or a search's MAP.
+  Five claims rest on this reader's memory alone and are marked "not searched" in their cells: the East Asian and
+  South Asian sawmills, the South Asian cooper, chandler and foundling home.
+- The lines of KEPT houses that read another world without carrying a renamed house's old word are named in the
+  report's findings and not authored.
+- The RULED rows' lines (the first reader's further unit (e)) are the names' builder's, as N-11 point 5 (e) has them.
+
 ## OPTIONAL FOLLOW-UPS, NOT DONE
 
-- The lines of KEPT houses that read another world without carrying a renamed house's old word (named in the report's
-  findings): not authored here.
-- A source pass that opens pages (the summaries here are MAPs; most sources are RECALLED).
+- A source pass that opens pages, above all for the RECALLED absences (the NOCOUNTER cells) and the MAP claims.
+- The East Asian "Water canals" for the aqueduct rung, which the chair ruled kept (named in the report).
 
 ## RESUME PLAN
 
-From the repository root on this branch: `npm ci`; read COMMON-NINETEENTH, the start file and N-18 on the record (`git
-fetch origin lane/chair-2026-11-08`, then `git show FETCH_HEAD:<path>`), and the record's entries newer than N-18 that
-name this seat. Scratch stands outside the repository. Then:
-1. `node docs/chair/2026-12-13/nineteenth/house-names-measure-2/tools/hn2-table.mjs docs/chair/2026-12-13/nineteenth/house-names-measure-2/TABLE-2.tsv`
-   and `hn2-collisions.mjs` over it (exit 0 expected) and `hn2-lines.mjs` (0 NOT PRINTABLE YET expected).
-2. THE SOUTH-ASIAN-INSPIRED: add `SOUTH_ASIAN` to `hn2-proposals.mjs` (every one of the 282 names, as `EAST_ASIAN`
-   is), its RULED_AS_TODAY cells (the Cathedral and the Great cathedral, N-11 point 5), its FACES and FACE_NOTES, its
-   phrases in LINES; add `south_asian` to `CULTURES` and to `BY_CULTURE`; run the four tools; write its report
-   section and its owner's sheet; push; one line to the chair with its NEW count by shelf. WHERE TO LOOK HARDEST: the
-   Government shelf against U3 of the eighteenth chair's `START-SOUTH-ASIAN-BUILD-1.txt` and the office register
-   (`cultureOfficeTitles.js`, whose Mughal-age words are later than the profile's age).
-3. The close: fetch the record, read the chair's entries newer than the seating that name this seat, write this file
-   whole, push, and send `HOUSE NAMES MEASURE 2 READ <sha>`.
+The seat's two cultures are closed and pushed. A successor, or the chair, starts from the repository root on this
+branch: `npm ci`; then `node docs/chair/2026-12-13/nineteenth/house-names-measure-2/tools/hn2-table.mjs
+docs/chair/2026-12-13/nineteenth/house-names-measure-2/TABLE-2.tsv` (934 rows, equal to the pushed file),
+`hn2-collisions.mjs <TABLE-2.tsv>` (exit 0), `hn2-lines.mjs <TABLE-2.tsv>` (0 NOT PRINTABLE YET) and `hn2-scan.mjs
+<TABLE-2.tsv> <scratch>/scan.json r2` (about 90 seconds). A ruling of the chair that strikes or changes a word is
+made in `hn2-proposals.mjs` (the culture's map, its FACES and its LINES), and the four tools run again. A further
+culture joins by a map of its own beside `EAST_ASIAN` and `SOUTH_ASIAN`, added to `CULTURES` and `BY_CULTURE`.
