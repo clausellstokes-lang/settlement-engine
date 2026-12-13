@@ -406,8 +406,9 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
     // THE STAPLE (STAPLE BUILD 1, unit U2): the one reader's output, from this writer's own land read (foodLand.js ::
     // stapleOfLand, which the roster step asks too). No import list is handed to it: the lists this writer could see
     // are the stage lists the chains (which read this record) replace, so bought kinds here are a town's hinterland
-    // share alone.
-    staple: stapleOfLand(tier, institutions, config, route, importPct),
+    // share alone. Trade buys by the route a siege leaves (`effectiveRoute`, isolated under a siege), as the hinterland's
+    // carts read it: under a siege nothing is bought by route (E-158 point 4 (a)).
+    staple: stapleOfLand(tier, institutions, config, route, importPct, effectiveRoute),
   });
   // THE KINDS TERM (STAPLE BUILD 2, unit U4; E-143 point 5 (C)): a place short of the kinds of food its size expects
   // has its band read 5 points of gap lower for each kind it lacks (data/foodKindsTerm.js :: foodKindsGapOf). The label

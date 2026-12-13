@@ -158,7 +158,8 @@ export function stapleMixOf(culture, wet) {
  *   - `land.available`: the available native resource keys (resourceSemantics.js);
  *   - `routeConnected`: a trade route reaches the place (tradeRouteSemantics.js :: hasTradeRouteConnection over the
  *     config's `tradeRouteAccess`, E-153 point 3 (a): road, river, port, crossroads and mountain pass are routes;
- *     isolated and none are not); a place on a route buys the animal and plant kinds it lacks (U4);
+ *     isolated and none are not); a place on a route buys the animal and plant kinds it lacks (U4); under a siege the
+ *     caller hands the route the siege leaves, isolated, so nothing is bought (E-158 point 4 (a));
  *   - `imports`: the primary import list; `normalImportPct`: the record's hinterland-and-trade share of the need;
  *   - `roster`: the roster's native names.
  * @returns {Staple}
@@ -176,7 +177,10 @@ export function stapleOf(input) {
   // ── THE KINDS (E-143 point 5 (C); E-144 point 3 (a): the field row on workable ground is a starch) ──
   const workable = Math.round(agri * 100) >= STAPLE_FIGURES.workableAgriculturePct || available.some((k) => OASIS.includes(k));
   const namesStarch = sources.includes('grain') || sources.includes('mill');
-  const starch = namesStarch || (workable && roster.some((n) => FIELD_ROWS.includes(n)));
+  // U4 again (E-158 point 4 (b)): a town and above on workable ground whose own land grows a share of the need it feeds
+  // itself farms its starch there, as its food record counts that harvest, though its land rolled no grain fields.
+  const growsStarch = rank >= 3 && workable && (Number(input?.grownShareOfNeed) || 0) > 0;
+  const starch = namesStarch || (workable && roster.some((n) => FIELD_ROWS.includes(n))) || growsStarch;
   const animal = sources.some((s) => s === 'livestock' || s === 'fish' || s === 'game');
   const plants = workable || FORAGE_TERRAINS.includes(terrain) || available.includes('foraging_areas');
   /** @type {Set<'starch'|'animal'|'plants'>} */

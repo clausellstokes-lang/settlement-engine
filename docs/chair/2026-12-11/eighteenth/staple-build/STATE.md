@@ -34,7 +34,47 @@ git rev-parse HEAD at seating: 51338672964e4756e3199e828818090548390a2e
 
 - `tests/domain/worldFactRederive.test.js`, the dated note above the culture register's `stapleOf.js` row: U1 was cited
   by STAPLE BUILD 1's close `d59d468d6a`; now by U1's own commit `c139d6af47` (`git log` on `src/generators/stapleOf.js`).
-  A comment only; A4 green.
+  A comment only; A4 green. Pushed `cd9be397ba`.
+
+## ORDER STEP 2, U4 AGAIN (E-158 point 4 (a) and (b)): BUILT
+
+- THE MEASURE FIRST (`U4-AGAIN-PROOF.md`, its first table): of the eight towns E-158 point 4 (b) names, seven are plains
+  towns on a route, not besieged, buying nothing (import share 0%), whose own land grows 100% or more of their need; no
+  grain source is named because their land rolled no grain fields, and a town's roster has no field row, so the reader
+  missed the starch the record counts. CURED HERE from the record's own figure. The eighth, `r2r-metropolis-14`, is
+  BESIEGED (a drawn siege, its record's `hasSiege` true; grown 17%, Deficit): it falls under (a), not (b).
+- THE CURE:
+  - (a) `foodGenerator.js` hands the reader the route trade travels, `effectiveRoute` (isolated under a siege, as the
+    hinterland's carts read it), through `foodLand.js :: stapleOfLand`'s new last argument `tradeRoute`; the land read
+    keeps the configured route. Under a siege nothing is bought by route: no animal or plant kind, no hinterland starch.
+  - (b) `stapleOf.js`: a town and above on workable ground whose own land grows a share of the need it feeds itself
+    (`grownShareOfNeed`) holds the starch, as the field row does below a town (E-144 point 3 (a)). The need is untouched.
+- Red first: `tests/generators/stapleKindsTerm.test.js`, six new arms, red 3 at the base; green 17 of 17.
+- Plants, each red, each file restored with sha256 equal: the writer hands the configured route (1 red); the grown starch
+  dropped (2 red); the grown starch at every tier (1 red); the grown share not read (1 red).
+- WHICH BIRTHS MOVE (`tools/u4again-moves.mjs`): 235 births' stored kinds; by the siege alone 5, by both 6, by the grown
+  starch alone 224 (78 towns, 68 cities, 78 metropolises), 22 of which change their shortfall. Every one of the eight is
+  short 0 now, save `r2r-metropolis-14` (short 1: it lacks the animal food it can no longer buy under its siege).
+- THE BANDS: 4 births move: `r2r-town-9` Import-Dependent to Pressured; `r2r-city-49`, `r2r-metropolis-9` and
+  `r2s-politically_fractured-town-2` Pressured to Secure (isolated places whose own land grows their starch).
+- THE PROOF BY FIELD: 235 births, 9 fields (`U4-AGAIN-PROOF.md`): `economicState.foodSecurity` 235; `culturalIdentity.foodways`
+  12; `powerStructure` and `simulationTrace` 5 (the legitimacy's food term in 4, one metropolis's factions).
+- VISIBLE LINES, old beside new, for the owner's veto (no new words; U4's own lines move):
+  - "Its table lacks variety for a place of its size." is no longer printed in 11 births: `r2r-town-10`, `r2r-town-21`,
+    `r2r-town-34`, `r2r-town-35`, `r2s-recently_betrayed-town-3`, `r2s-infiltrated-town-3`,
+    `r2s-religious_conversion-town-1`, `r2s-under_siege-town-0`, `r2s-under_siege-city-1`, `r2s-under_siege-city-3`,
+    `r2s-under_siege-metropolis-1`; it is newly printed in 1, `r2s-under_siege-village-0` (its siege cuts the herds' meat
+    it bought by road).
+  - The band's label in the 4 births above.
+- THE NAMED TESTS (the 109 of the base): 1477 of 1539 (33 skipped); the reds are the base's 29 by name, and only the six
+  new arms moved. The tests naming `foodLand` or `stapleOfLand` beyond them, with U4's other holder (7 files): 92 of 93
+  at the base and with the cure, the one red `close7FoodFact` (d), U4's holder, unchanged.
+- The walkers by name: presumedThings and presumptionClasses green. The type ratchet 167; eslint clean on the files.
+- U4's two holders stand red and NOT pinned again: `close7FoodFact` (d) `dp-village-31`; `foodBaseNumbers` its isolated
+  town's band.
+- OPTIONAL FOLLOW-UP (named, not built): a town that buys nothing and grows its need still reads its staple's NEED
+  "bought" (the need reads a named grain or mill alone); nothing reads the difference between farmed and bought above a
+  village today.
 
 ---
 

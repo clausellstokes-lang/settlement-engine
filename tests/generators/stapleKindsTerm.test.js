@@ -38,6 +38,42 @@ describe('the route buys the kinds a place lacks', () => {
   });
 });
 
+describe('U4 again (E-158 point 4): under a siege nothing is bought by route', () => {
+  const MOUNTAIN_VILLAGE = { terrainType: 'mountain', nearbyResources: [], tradeRouteAccess: 'road', cultureProfileKey: 'germanic', _population: 150 };
+  it('a village on a road buys the animal and plant kinds it lacks', () => {
+    const staple = generateFoodSecurity('village', [], MOUNTAIN_VILLAGE).foodRecord.staple;
+    expect(staple.kinds.bought).toEqual(['animal', 'plants']);
+    expect(staple.short).toBe(1);
+  });
+  it('the same village under a siege buys nothing, as its hinterland\'s carts are cut', () => {
+    const staple = generateFoodSecurity('village', [], { ...MOUNTAIN_VILLAGE, stressTypes: ['under_siege'] }).foodRecord.staple;
+    expect(staple.kinds.bought).toEqual([]);
+    expect(staple.short).toBe(3);
+  });
+});
+
+describe('U4 again (E-158 point 4 (b)): a town that grows its own need on workable ground holds its starch', () => {
+  const PLAINS = { terrain: 'plains', agricultureCapacity: 1.5, available: [] };
+  it('a town on workable ground whose land grows a share of its need holds the starch, as its record counts it', () => {
+    const s = stapleOf(base({ tier: 'town', land: PLAINS, grownShareOfNeed: 0.99, normalImportPct: 0, foodSources: ['fish'] }));
+    expect(s.kinds.starch).toBe(true);
+    expect(s.short).toBe(0);
+    expect(s.need).toBe('bought'); // the need is not this unit's: it still reads the named grain or mill alone
+  });
+  it('a town whose ground is not workable, or whose land grows none of its need, does not', () => {
+    expect(stapleOf(base({ tier: 'town', grownShareOfNeed: 0.99 })).kinds.starch).toBe(false);
+    expect(stapleOf(base({ tier: 'town', land: PLAINS, grownShareOfNeed: 0 })).kinds.starch).toBe(false);
+  });
+  it('a village on workable ground with no field row reads as before: its starch is the field row\'s', () => {
+    expect(stapleOf(base({ tier: 'village', land: PLAINS, grownShareOfNeed: 1 })).kinds.starch).toBe(false);
+  });
+  it('the writer: a plains town on a road that feeds itself is not short of its starch', () => {
+    const rec = generateFoodSecurity('town', [], { terrainType: 'plains', nearbyResources: [], tradeRouteAccess: 'road', cultureProfileKey: 'germanic', _population: 2000 }).foodRecord;
+    expect(rec.staple.kinds.starch).toBe(true);
+    expect(rec.staple.short).toBe(0);
+  });
+});
+
 describe('the shortfall lowers food security', () => {
   it('holds the starting figure, 5 points of gap per missing kind', () => {
     expect(FOOD_KINDS_TERM).toEqual({ gapPctPerKind: 5 });

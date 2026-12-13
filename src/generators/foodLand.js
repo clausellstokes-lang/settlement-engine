@@ -216,8 +216,10 @@ export function foodLandOf(tier, institutions, config, landRoute) {
  * @param {string} tier @param {Array<any>} institutions @param {Record<string, any>} config
  * @param {string=} landRoute the route, where the caller holds it apart from the config
  * @param {number=} normalImportPct the food record's import share, where the caller holds it (a town's bought staple)
+ * @param {string=} tradeRoute the route trade travels, where the caller holds it apart from the land's: the food writer
+ *   hands the route a siege leaves (isolated), so a besieged place buys nothing by route (E-158 point 4 (a))
  */
-export function stapleOfLand(tier, institutions, config, landRoute, normalImportPct = 0) {
+export function stapleOfLand(tier, institutions, config, landRoute, normalImportPct = 0, tradeRoute = undefined) {
   const land = foodLandOf(tier, institutions, config, landRoute);
   return stapleOf({
     tier,
@@ -225,7 +227,7 @@ export function stapleOfLand(tier, institutions, config, landRoute, normalImport
     grownShareOfNeed: land.grownShareOfNeed,
     land: { terrain: land.terrain, agricultureCapacity: land.terrainAgri, available: availableNativeResourceKeys(config) },
     culture: { key: config.cultureProfileKey },
-    routeConnected: hasTradeRouteConnection(landRoute || config.tradeRouteAccess || 'road'),
+    routeConnected: hasTradeRouteConnection(tradeRoute || landRoute || config.tradeRouteAccess || 'road'),
     normalImportPct,
     roster: nativeSemanticNames(institutions || []),
   });
