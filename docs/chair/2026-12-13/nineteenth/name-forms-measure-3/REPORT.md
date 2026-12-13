@@ -14,9 +14,9 @@ figure names the tool that took it; the tools are in `tools/` beside this file. 
 | (1) WHAT THIS SEAT RAN AGAIN | NAME FORMS MEASURE 1's births remade and read by its own tools: the output equal to its own, byte for byte. Whole names drawn twice in one town, for the three: none below a town; East Asian 8 towns of 97 births, South Asian 7 of 104, Mesoamerican 9 of 85, all at a town or above. East Asian people whose two names share no language block: 1,930 of 3,248 (59.4%). | See (1). |
 | (2) and (3): EAST ASIAN | THIN. Three worlds in one key, each of the medieval frame: Song China, Heian Japan, Goryeo Korea. All three put the family name first. Song: a surname for everyone, number-names among the countryfolk, a woman's own surname kept, nothing in a name marking rank. Heian: the court's clan with "no", a ruler with no clan name, warriors' house names and birth-order calling names, one name for most commoners. Goryeo: a surname spreading downward, one name for many commoners and all bondsmen, the great known by their clan's seat. Today's Japanese surnames are of the 1870s. | A RULE FOR EACH BLOCK and a town of one block by its seed (Chinese half, Japanese and Korean a quarter each): ten forms, family name first, in the language's own shape; one religious name for monks and nuns; no mark of a generation in any block (a child never bears a parent's name). |
 | (2) and (3): SOUTH ASIAN | THIN. No family name in the age: inscriptions name a person by a given name with the father, the village, the lineage and a title (the Chola five slots), donors by their trade; family names from places came later (after about 1150), and today's list is later family names, offices of later ages, community and faith words (82 read entry by entry). The Gupta is an older world; its heir differs little. Nobility lay in titles and in a lineage known by its seat; a ruler's wife in "-devi". | ONE RULE: six forms in plain English: "son of" or "daughter of" the father (most), "from" a village, "the" trade, one name for many countryfolk, "of" the seat for the great (ladies in "-devi"), one religious name for the cloistered. No caste's name and no faith's word as a label; no mark of a generation; the early medieval heir proposed. |
-| (2) and (3): MESOAMERICAN | (in hand) | (in hand) |
-| (4) | (in hand) | (in hand) |
-| (5) | (in hand) | (in hand) |
+| (2) and (3): MESOAMERICAN | THIN, half of it a helper's, its key claims checked. Three worlds in one key, each its own: the Nahua bore one name (men's individual, women's by birth order), "-tzin" for respect, "the elder" and "the younger" for namesakes; the Maya a given name and the father's lineage, at marriage the mother's too, lineages exogamous; the Zapotecs a day name. That world named people with animal and thing words in its own tongue, and scholars print them so. | A RULE FOR EACH BLOCK and a town of one block (Nahua and Maya two fifths each, Zapotec one fifth): seven forms; names in their own tongue, day names and "the Younger" in plain English; "-tzin" for the Nahua lords alone; no noble mark in a Maya or Zapotec name; no monks, so no cloistered form. |
+| (4) | East Asian order: family name first in all three blocks, due with the stored parts. EA-5 and C-5's one-block draws are carried by the forms' block by seed; their in-place cures stand. The South Asian slur does not wait; U4's "Kaur" cure is replaced, its titles stand. A title before the whole name reads true; the trade form under a trade's honorific says it twice. | See (4). |
+| (5) | NF-2 must carry one name alone, more than two words, particles, a family name first and a block for a town; NF-3's later mention reads the given name in South Asia; NF-5's shared-part claim fails where no part is shared. About 170 entries to author over the three, and five rules. | See (5). |
 
 ## (1) WHAT THIS SEAT RAN AGAIN, FOR ITS CULTURES
 
@@ -410,3 +410,249 @@ RULED, apart from the forms: the modern slur among the titles leaves in SOUTH AS
 and the sacred syllable "Om" (and "Omkara") as a man's name.
 
 THE SAMPLES: `SAMPLES.md`, SOUTH ASIAN, by `nf-samples.mjs --culture=south_asian`.
+
+### MESOAMERICAN-INSPIRED (`mesoamerican`), CLOSED WHOLE. THE FOOTING: THIN
+
+THE FOOTING, said first: this culture's research was given to one helper of this seat's own (the start file allows one);
+its report is a claim save where this seat checked it by its own searches, marked "checked" below. The rest is the
+helper's summary of a summary, said so. No share of forms by standing was found.
+
+THE RULE, IN PLAIN WORDS. Three worlds share this key, and each town is one of them, by its seed: Nahua (about two
+fifths), Maya (two fifths), Zapotec (one fifth). A Nahua-inspired person bears ONE NAME and no family name: a man his
+own name (Tochtli, Ozomatli) or the day of his birth ("Ten House"); a woman most often a name that tells her place among
+her sisters (Tiacapan "first-born", Teicuh, Tlaco "middle", Xoco "youngest"); a lord's or lady's name takes the respectful
+"-tzin" (Tochtzin, Xocotzin); a son who bears a forebear's name is "the Younger". A Maya-inspired person bears a given
+name and the father's lineage name (Xoc May), and once married the mother's lineage as well (Dzuna Kin Chi); kin share
+the father's lineage and never marry within it. A Zapotec-inspired person is called by the day of birth ("Six Deer").
+Rank is in the title, not the name, save the Nahua lords' "-tzin". That world had temples and no monks: its priests
+take the ordinary forms.
+
+THE REASONS. A census of about 1540 near Cuernavaca shows the Nahua men's names individual and diverse, the women's few
+and by birth order (M-S1, checked); a name came from the birth day, a forebear or the birth's events (M-S3); no family
+name was inherited before 1521, lords' titles passing with their lord-houses (M-S2, M-S4); "-tzin" was respect or
+affection, not birth (M-S2); the two Moteucçomas were told apart as the elder and the younger (M-S2). In Yucatán a child
+bore the father's name, and at marriage the names of both father and mother (M-S5, checked); patronym groups were
+exogamous (M-S5, M-S6). The Zapotecs were named for the day of their birth (M-S8, checked). WHERE THE GAME DEPARTS, AND
+WHY: "-tzin" prints for the lords and their kin alone, since a table must read one sign of rank and in life it marked
+respect for anyone; the Maya prefixes ("Ah" for a man, "Ix" for a woman) and the married name's "Na" do not print, since
+a table cannot read them and a given name shows the sex; "the Younger" prints in plain English (the attested "huehue" and
+"xocoyotl" would need a gloss); a calendar name prints in plain English ("Six Deer"), since a table knows numbers and
+animals without a gloss and the Zapotec day words are scholars' reconstructions (M-S8).
+
+TODAY'S TWELVE GIVEN NAMES OF TWO ENGLISH WORDS (N-12 point 6 (a)): THAT WORLD NAMED PEOPLE WITH SUCH WORDS, IN ITS OWN
+TONGUE: Nahua men's names were often animals and things (M-S1), Maya rulers' names binomials of animals (M-S9). SCHOLARS
+PRINT THEM IN THAT TONGUE: the epigraphers' English nicknames (Bird Jaguar) were provisional and give way to Maya readings
+(Yaxuun Bahlam) (M-S9, checked); English survives in fiction and in the Mixtec codices' calendar names (recalled). So an
+English epithet as a given name leaves (CULTURES MEASURE 2's C-5 stands); a calendar name in English is the one English
+form proposed, and the chair rules whether it reads as the caricature C-5 cured.
+
+THE AGE. The list names the Postclassic (about 900 to 1521) city-states and trade; the profile (a ritual plaza, tribute,
+waterworks and gardens) is the Postclassic city-state, the Nahua above all. The witness is the early colonial record.
+THE LIST'S AGE, ONE LINE: the Maya lineage names are of the age (patronyms of the colonial records, recalled, Roys); the
+given names mix three tongues with gods' names, English epithets, office words and modern names (C-5); the Postclassic
+form is as above.
+
+ONE RULE OR A RULE FOR EACH BLOCK: A RULE FOR EACH BLOCK, AND A TOWN OF ONE BLOCK. The three worlds differ in the very
+parts: one name in the Nahua world, an inherited lineage name in the Maya, a day name in the Zapotec.
+
+THE SOURCES.
+- M-S1 (map; checked): Robert McCaa, "Gender and 'Earthly Names' among the Rural Nahua at Contact" (slides, about 1999),
+  on the census of about 1540 near Cuernavaca transcribed by S. L. Cline: men's names individual, symbolic, diverse;
+  women's categorical, by birth order. The helper adds (map) Magnus Pharao Hansen's Nahuatl Studies blog (2014): 427
+  men's names against 57 women's.
+- M-S2 (map; the helper's): the Online Nahuatl Dictionary, after Molina (1571) and James Lockhart: women's birth-order
+  names Tiacapan, Teicuh, Tlaco, Xoco; "-tzin" reverential and also tender; a ruler's personal name and his title apart;
+  a lord's title held by the head of a lord-house; Huehue Moteucçoma and Moteucçoma Xocoyotzin; no regnal numbers.
+- M-S3 (map; the helper's): an article in "Estudios de Cultura Náhuatl" quoting Motolinía: a name from the birth day, a
+  forebear or the birth's events; another name might be taken later.
+- M-S4 (map; the helper's): Hansen and an article in "Dimensión Antropológica" after Lockhart; Fernando Horcasitas,
+  "Cambio y evolución en la antroponimia náhuatl" (1973): no family names before 1521; after it a Christian name with a
+  Nahuatl one, nobles taking "don" and Spanish surnames.
+- M-S5 (map; checked): Diego de Landa, "Relación de las cosas de Yucatán" (about 1566), William Gates's translation
+  (1937): named after their fathers until married, then by the names of both father and mother. The helper (map), of a
+  Spanish edition: the father's name their own, the mother's an appellative ("Nachanchel", the son of Chel and Chan);
+  those of one name held kin; none married one of the same name.
+- M-S6 (map; the helper's): Matthew Restall, "The Ties That Bind" (Journal of Family History, 1998) and "The Maya World"
+  (1997): strictly exogamous patronym groups (chibal); a colonial grammar's "Ah Na Menche Uc" and "Ix Na Kin Couoh".
+- M-S7 (map; the helper's): Peter Mathews, "Who's Who in the Classic Maya World" (FAMSI): almehen, noble, of the words
+  for a mother's and a father's offspring; offices apart (batab, halach uinic).
+- M-S8 (map; checked): John Justeson and Justin Lowry (Latin American Antiquity, 2026), citing Justeson and Tavárez
+  (2007): Zapotecs preferentially named for the day of birth in the 260-day count; such names well attested in colonial
+  documents; the number fused into the day's name; the word for "ruler" before a year's name.
+- M-S9 (map; checked): Christophe Helmke and Sergei Vepretskii (The PARI Journal, 2022) and FAMSI's note on names: the
+  English nicknames of Classic Maya rulers were provisional; most epigraphers print the Maya reading.
+- M-S10 (map; the helper's): the Multepal project: K'iche' lords by calendar names (Oxib Keh, "3 Deer", 1524); Mallory
+  Matsumoto (The Americas, 2023): highland Maya named children for the birth date; the Zapotec rulers Cosijoeza and
+  Cosijopii, descriptive names; "coqui", lord.
+- RECALLED: James Lockhart, "The Nahuas After the Conquest" (1992); S. L. Cline, "The Book of Tributes" (1993); Ralph L.
+  Roys, "The Indian Background of Colonial Yucatan" (1943); Alfred M. Tozzer (ed.), "Landa's Relación de las cosas de
+  Yucatan" (1941); Joyce Marcus and Kent Flannery, "Zapotec Civilization" (1996); the day signs' English glosses as in
+  Bruce Byland and John Pohl, "In the Realm of 8 Deer" (1994).
+- THE COUNTER-CLAIMS, each searched twice by the helper: "the Nahua were named by their birth day" (one source among
+  several); "no Nahua bore a family name" (none; the lords' titles passed with the house); "'-tzin' marks high birth"
+  (respect or affection); "Maya patronyms passed in the male line and were exogamous" (holds; Haviland, 1973, warns on
+  colonial sources; the married name counts the mother's line); "the Zapotecs were named by their birth day" (standard,
+  "preferentially"); "Yucatec children took calendar names" (not found: a highland practice).
+- SEARCHED AND NOT FOUND (the helper's): Roys's "Personal Names of the Maya of Yucatan" (1940) itself; any Maya marriage
+  within one patronym; Zapotec women's forms, and the names of Zapotec commoners, the unfree and priests; a change of name
+  at marriage among the Nahua or Zapotecs; the names of the unfree in all three (the Nahua slave recorded by status alone,
+  a weak source).
+
+(2) THE CONVENTIONS, BY BLOCK. NAHUA: THE GREAT: one name, with "-tzin" in respectful speech, the lord-house's title
+(M-S2); THE TOWNSFOLK AND COUNTRYFOLK: one name, a man's individual or his day's, a woman's by birth order (M-S1, M-S3);
+THE UNFREE: one name (weak); THE PRIESTS: a title over the name (M-S2, recalled); BY SEX: men's names many, women's few
+(M-S1); TWO OF ONE NAME: elder and younger (M-S2). MAYA: THE GREAT: given name and lineages, the title apart (M-S7);
+EVERYONE: given name and the father's lineage, at marriage the mother's as well (M-S5); THE UNFREE: not found; BY SEX:
+"Ix" for a woman (M-S6); TWO OF ONE NAME: by the lineages. ZAPOTEC: everyone a day name (M-S8); lords also a descriptive
+name, unproven (M-S10); women, commoners, the unfree: not found.
+
+(3) THE TABLE OF FORMS. Personal and lineage names print in their own tongue; a day name and "the Younger" in plain
+English.
+
+| form | parts, in order | reads | a woman's form |
+|---|---|---|---|
+| MN1 ONE NAME (Nahua) | one personal name ("Tochtli") | the person | the same, the rarer women's names ("Quetzalxochitl") |
+| MN2 DAY NAME (Nahua) | a number and a day sign in English ("Ten House") | the day of birth | none found for women |
+| MN3 BIRTH ORDER (Nahua) | a woman's birth-order name ("Tiacapan") | her place among her sisters | (a woman's form) |
+| MN4 LORD (Nahua) | one name + "-tzin" ("Tochtzin") | the lord-house and its kin | the same ("Xocotzin") |
+| MM1 FATHER'S LINEAGE (Maya) | given + the father's lineage ("Xoc May") | the father: kin share it | the same |
+| MM2 BOTH LINEAGES (Maya) | given + the mother's lineage + the father's ("Dzuna Kin Chi") | married; and every noble (descent known on both sides); the house's lineage last, shared by its kin | the same |
+| MZ1 DAY NAME (Zapotec) | a number and a day sign in English ("Six Deer") | the day of birth; anyone, lord or labourer | the same |
+
+| standing (Mesoamerican) | MN1 | MN2 | MN3 | MN4 | MM1 | MM2 | MZ1 |
+|---|---|---|---|---|---|---|---|
+| noble | | | | all | | all | all |
+| the lord's servants | 70 of men; 30 of women | 30 of men | 70 of women | | 50 | 50 | all |
+| high clergy and commanders | as middling | | | 25 (a lord's younger kin) | 50 | 50 | all |
+| middling | 70 of men; 30 of women | 30 of men | 70 of women | | 50 | 50 | all |
+| countryfolk and labourers | as middling | | | never | 70 | 30 | all |
+
+Each block reads its own columns. THE BLOCK: Nahua two fifths, Maya two fifths, Zapotec one fifth, by the town's seed
+(this seat's proposal; the Zapotec fifth because its whole form is one rule, and today's list can carry a Maya town
+alone, C-5).
+
+TWO OF ONE NAME, THE MARK OF A GENERATION: NAHUA: "the Younger" (huehue and xocoyotl, M-S2), on a man of the noble and
+high about one in ten (a lord's heir named for a forebear), elsewhere about one in forty; "the Elder" where the card's
+age reads old. MAYA: NONE IN THIS WORLD: the lineages tell kin apart. ZAPOTEC: not found: NONE. No whole name twice in a
+town: NF-4's re-pick (the samples re-pick, and say so).
+
+THE NOBLE PAIRING. NAHUA: "-tzin" on the lords, their kin and a quarter of the high; never a labourer; the lord-house's
+title prints as the honorific. MAYA: NONE IN THIS WORLD in the name (almehen and the titles, M-S7); a house's lineage is
+shared by its kin. ZAPOTEC: NONE IN THIS WORLD in the name (the title, "coqui", prints as "Lord").
+
+THE DATA. SERVE AS THEY ARE: the Maya lineage names as MM's patronyms (52, less C-5's office, god's and place words);
+the Nahuatl and Maya given names after C-5's cures. AUTHOR: the women's birth-order names (4 to 6); the day names by
+rule (13 numbers and 20 signs in English, no list); the "-tzin" rule (the ending "-tli", "-tl" or "-li" gives way); the
+block by seed. NAMED FOR THE GIVEN NAMES' CURE (N-12 point 5 (h), "a name that reads as one famous person"): Moctezuma,
+Cuauhtemoc, Nezahualcoyotl, Axayacatl, Ahuitzotl, Itzcoatl, Tezozomoc, Acamapichtli, Tlacaelel, Pakal; the samples' pools
+leave them out. No cloistered form: NONE IN THIS WORLD.
+
+THE SAMPLES: `SAMPLES.md`, MESOAMERICAN, by `nf-samples.mjs --culture=mesoamerican`.
+
+## (4) HOW IT MEETS WHAT IS RULED AND WHAT IS BEING BUILT, FOR THE THREE
+
+- **EAST ASIAN: THE ORDER AT PRINT** (N-8 point 7 (d), N-12 point 6 (f)). FAMILY NAME FIRST, IN ALL THREE BLOCKS AND ALL
+  THREE AGES: every world of the key put it first (E-S9, E-S15; recalled for China), and English histories print the
+  premodern names so ("Fujiwara no Michinaga", recalled: Morris, 1964). A table reads a family-first name as the
+  histories, films and games of that past print it. With NAME FORMS MEASURE 1's (4): DUE WITH THE STORED PARTS (NF-2) AND
+  THE READERS THAT READ THEM (NF-3), NOT BEFORE; today every reader of its (1b) takes the last word as the family name and
+  would read "Wang Jian" backwards. ASIAN MEASURE 1'S EA-5: its one-block draw IS REPLACED by the forms' block by the
+  town's seed (the same idea, carried in the table); its measure (each block's pools against the largest cast, no whole
+  name twice) is answered by NF-4's re-pick, the Korean block the smallest (21 men's, 13 women's given names; 19 surnames);
+  its in-place cures STAND (Kita and Nishi, the doubled entries, the latent titles); its reading of the Korean single
+  syllables as halves of names THIS SEAT WOULD NOT CURE (one-character given names of the Goryeo great, recalled): the
+  chair rules.
+- **SOUTH ASIAN** (the first South Asian measure's U4; N-12 point 5 (e) and (h)). THE SLUR DOES NOT WAIT: "Smuggler", in
+  SOUTH ASIAN BUILD 3's second commit (N-17 point 9 (a)). U4's "grad" STANDS (a town half). U4's "Kaur kept to women" IS
+  REPLACED: the forms take the whole second-name list out of a person's label, "Kaur" with it. U4's "Kshatriya" (a varna,
+  a title) and "Mahapurohit" STAND (titles, not forms). N-12 point 5 (e), "Purohit" out and "Priest" in: STANDS, and reads
+  true before the forms ("Priest Madhava son of Govinda"). N-12 point 5 (h)'s surname re-sort: NOT NEEDED, the list leaves
+  the label whole. IN NAME FORMS MEASURE 1'S ORDER: after the slur and the given names; this culture's rows join NF-1's
+  table as data when the chair rules them.
+- **MESOAMERICAN** (CULTURES MEASURE 2's section, C-4 and C-5; N-12 point 5 (e) and (h)). C-5's one-block question IS
+  ANSWERED by the forms' block by seed (Nahua, Maya, Zapotec); its in-place cures STAND (gods' names, English epithets,
+  wrong sex, office and place words, another world's words, the truncation, the bare numbers, the town halves); the Nahua
+  block needs no surname list (one name), the Zapotec none at all (day names by rule), so C-5's "give the Nahuatl and
+  Zapotec blocks second names of their own" falls away. N-12 point 5 (e): "Tlatoani", "Huey Tlatoani" and "Tlamacazqui"
+  leave this blended key: STANDS while the honorifics are keyed by culture; once a town's block is stored (NF-2), each
+  block's own titles could be ruled back (a Nahua block's "Tlatoani"): named for the chair, not proposed now.
+- **A TITLE BEFORE A NAME** (`src/data/faceHonorifics.js`; the owner's "Pastor Robert Thomas"; N-8 point 7 (c), N-12 point
+  5 (e)). The honorific, then the whole name as formed: "Lord Fujiwara no Michitaka", "Priest Wang Jian", "Lady
+  Ananyadevi of Suryagram", "Lord Tochtzin", "Lord Six Deer". It READS TRUE for all three, though in East Asia titles
+  followed names (recalled). WHERE A FORM SAYS IT TWICE: the trade form ("Jai the bowyer") under an honorific that names
+  the trade ("Master Bowyer"): the builder prints the father's form there; "-devi" and "-tzin" under "Lady" and "Lord"
+  carry the respect twice, as the period itself did ("Queen Kumaradevi", recalled); no mark of a generation follows in East
+  or South Asia; "the Younger" follows a Nahua name.
+- **THE LIST'S AGE AGAINST THE MEDIEVAL FRAME, AND THE FOOTING, GRADED** (one line a culture; in brackets, the works to
+  check before anything is built):
+  - EAST ASIAN: Chinese surnames of every age in today's order; Japanese surnames of the 1870s, not the Heian's court and
+    register clans; Korean surnames of the age in today's spellings; many given names modern. FOOTING THIN (Adamek, 2012;
+    Tackett, 2014; Ebrey, 1991; Morris, 1964; Tsunoda Bun'ei, "Nihon no josei-mei"; the "Goryeosa").
+  - SOUTH ASIAN: second names of later centuries and the colonial records; given names of the twentieth century; the
+    medieval form a given name with father, village, lineage and title. FOOTING THIN (Sharma, 1978; Karashima,
+    Subbarayalu and Matsui, 1978; Sircar, "Indian Epigraphical Glossary", 1966).
+  - MESOAMERICAN: lineage names of the age; given names of three tongues with English, divine and modern entries.
+    FOOTING THIN, half of it the helper's (Lockhart, 1992, its naming section; Roys, "Personal Names of the Maya of
+    Yucatan", 1940; Tozzer's Landa, 1941; Whitecotton, "The Zapotecs", 1977).
+
+## (5) THE UNITS, FOR THE THREE (what they ask of NAME FORMS MEASURE 1's NF-1 to NF-7)
+
+- **NF-2, THE STORED PARTS**, must carry for these three what a given name and one second name do not: ONE NAME ALONE
+  (EJ0, EJ4, EK2, the cloistered of East and South Asia, SA4, MN1 to MN4, MZ1); MORE THAN TWO WORDS ("Madhava son of
+  Govinda", "Fujiwara no Michitaka", "Dzuna Kin Chi", "Ten House"); PARTICLES ("no", "son of", "daughter of", "wife of",
+  "from", "of", "the"); A FAMILY NAME FIRST (all East Asian); A BLOCK FOR A TOWN (East Asian and Mesoamerican: stored on
+  the town at birth, so a saved town reads as born); parts stored and not printed (the Korean clan seat; a woman's natal
+  surname in China and Korea; the father in SA1 as a name, though no card is the father).
+- **NF-3, THE LATER MENTION**: East Asian, the family part, first word (a clan or house for EJ1 to EJ3); a one-name form,
+  the name; South Asian, THE GIVEN NAME, never the last word (today's reader would print "Govinda" for "Madhava son of
+  Govinda", or "Suryapat"); Maya, the given name; Nahua and Zapotec, the whole name. READERS OF (1b) THAT BREAK ON THESE
+  FORMS: `laterMentionWords` (FIRST in East Asia, SUFFIX in South Asia, THREE in the Maya); the rename guard (it compares
+  a surname alone); "still calls ${r.name} by surname" (`npcData.js:2378`) must not be drawn where a culture has no
+  family part; the possessive templates ("Madhava son of Govinda's"); `rosterFrame.js`'s substring mask and the narrative
+  linker's two-letter floor: a ONE that is a common English word or two letters ("Oh", "Ho", "Ki", "Il", "Ji" among the
+  Korean given names) masks or links inside other words.
+- **NF-4, NO WHOLE NAME TWICE**: the re-pick reaches the one-name forms, whose pools are small (four women's birth-order
+  names; 260 day names; the Korean block's 13 women's names), as the samples show. The veiled card's age epithet retires
+  (a false "Younger" in East and South Asia, where no such mark exists).
+- **NF-5, KIN**: China and Korea: a noble power's kin share its surname, a wife keeps her own; Japan: a house's kin share
+  its clan; South Asia: kin share the father's name in SA1, not a family name, so NF-5's proof reads that part; Maya:
+  kin share the father's lineage, a married pair never one lineage; Nahua and Zapotec: kin share no part.
+- **NF-6 and NF-7** hold as written; a blended person of these cultures takes a block too.
+- **DATA TO AUTHOR, BY COUNT**: East Asian about 120 entries (10 court clans, 16 register clans, 13 number-names, 10
+  calling names, 25 women's names in "-me" and "-ko", 10 clan seats, 24 religious names); South Asian about 50 (40 trade
+  words, 10 religious names) and three rules (seat and village from the town halves, "-devi"); Mesoamerican 4 to 6
+  birth-order names and two rules (day names, "-tzin").
+- **THE PROOF FOR THE THREE**, over the banked and fresh births: the forms' shares by standing, tier and block against
+  the tables; EJ1, SA5 and MN4 outside the noble standing only within the quarter of the high; sex honoured ("-ko", "-me",
+  "-devi", "-niang", "daughter of" and "wife of" on women alone; "-lang" and "son of" on men alone); kin as above; one
+  block a town; no whole name twice.
+- **WHERE A UNIT OF NAME FORMS MEASURE 1 WOULD NOT HOLD**: its NF-5 line "'married into' and 'in-laws' need two names"
+  holds, but "half-siblings raised in one house and cousins of one house need the shared part" does not hold for the
+  Nahua and Zapotec blocks (no shared part) nor for South Asia (a father's name, not a house's): there the tie's prose
+  must not claim a shared name.
+
+## THE CHAIR'S RULINGS MET, JUDGED (COMMON point 13)
+
+- N-12 point 5 (h), "a god's name" leaves the lists: RIGHT for a bare god's name; for the South-Asian-inspired, the
+  period's ordinary names were often compounds of a god's name (Vishnugupta, Harisvamini: S-S1, S-S8): the cure is the
+  bare name, and a compound may stay. The chair rules.
+- N-12 point 6 (b), the chair's footing: Japan and Korea "by one source each", South Asia "nothing established": now
+  several summaries each and two scholarly works for South Asia, STILL THIN, as said at each section's head.
+- N-15 point 4 (a) (ii), a name that implies nobility BY THE CULTURE'S OWN CONVENTION: for the Chinese, Korean, Maya and
+  Zapotec blocks it is a ruled cell, NONE IN THIS WORLD; the owner's "mostly" then needs no share there.
+- N-12 point 5 (e), "Daimyo" out of the East-Asian-inspired honorifics: RIGHT, and more so: the word is of a later Japan
+  than the Heian the list names.
+- ASIAN MEASURE 1's EA-5, the Korean given names as halves: see (4), East Asian.
+
+## APPENDIX: THE TOOLS AND HOW THEY RAN
+
+1. `npm ci`, then `node tools/nf-cast.mjs <s>/cast.jsonl --banked --fresh=5` (NAME FORMS MEASURE 1's tool, copied
+   unchanged; 1,080 births, about three minutes).
+2. `node tools/nf-read.mjs <s>/cast.jsonl --set=all` (copied unchanged): equal byte for byte to NAME FORMS MEASURE 1's
+   `data/nf-read-all.txt`.
+3. `node tools/nf3-shared.mjs <s>/cast.jsonl` (this seat's own): REPORT (1)'s whole names shared and the East Asian
+   blocks.
+4. `node tools/nf-samples.mjs <s>/cast.jsonl --culture=<key>`: NAME FORMS MEASURE 1's tool copied, its six rows unchanged
+   (the Germanic output equal to the original's); this seat added the three rows, the block picker and, in the
+   Mesoamerican row, the re-pick. The Mesoamerican row reads CULTURES MEASURE 2's language and defect sets from
+   `cultures-measure-2/tools/cm-naming.mjs` on the base.

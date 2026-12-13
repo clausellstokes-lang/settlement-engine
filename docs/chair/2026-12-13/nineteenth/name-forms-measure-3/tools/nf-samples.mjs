@@ -332,6 +332,61 @@ const FORMS = {
       return { form: `given name, ${kin} of the father`, name: `${given} ${kin} of ${pickOf(FATHERS, k + 'f')}` };
     };
   })(),
+  mesoamerican: (() => {
+    const d = NAMING_DATA.mesoamerican;
+    // The language blocks and the defect classes are CULTURES MEASURE 2's (cm-naming.mjs on this seat's base), read from its text.
+    const cm = readFileSync(resolve(ROOT, 'docs/chair/2026-12-13/nineteenth/cultures-measure-2/tools/cm-naming.mjs'), 'utf8');
+    const grab = (label) => { const m = cm.match(new RegExp(`${label}: W\\((['"])(.*?)\\1\\)`)); return m ? W(m[2]) : []; };
+    const NAHUATL = new Set(grab('Nahuatl')); const MAYA = new Set(grab('Maya'));
+    const DEFECT = new Set([...grab('"a god\'s name \\(the game has its own gods\\)"'), ...grab('"a place\'s, people\'s or festival\'s name"'), ...grab("'a direction or a calendar unit'"), ...grab("'an office, rank or class word'"), ...grab("'an English epithet'"), ...grab('"another world\'s word \\(Spanish, Quechua; in another culture\'s list\\)"'), ...grab("'a modern given name'"), ...grab("'a truncation'"), 'Xib', 'Ek Chuah', 'Hunahpu', 'Kinich', 'Tlazolteotl', 'Moctezuma', 'Cuauhtemoc', 'Nezahualcoyotl', 'Tlacaelel', 'Acamapichtli', 'Ahuitzotl', 'Axayacatl', 'Itzcoatl', 'Tezozomoc', 'Pakal']);
+    const ok = (arr, set) => arr.filter((n) => set.has(n) && !DEFECT.has(n));
+    const N_MEN = ok(d.maleNames, NAHUATL); const N_WOMEN = ok(d.femaleNames, NAHUATL);
+    const M_MEN = ok(d.maleNames, MAYA); const M_WOMEN = ok(d.femaleNames, MAYA); const PATRONYM = ok(d.surnames, MAYA);
+    const ORDER = W('Tiacapan,Teicuh,Tlaco,Xoco'); // a woman's birth-order names (sample data; McCaa's census reading)
+    const NUM = W('One,Two,Three,Four,Five,Six,Seven,Eight,Nine,Ten,Eleven,Twelve,Thirteen');
+    const SIGN = W('Crocodile,Wind,House,Lizard,Serpent,Death,Deer,Rabbit,Water,Dog,Monkey,Grass,Reed,Jaguar,Eagle,Vulture,Movement,Flint,Rain,Flower');
+    const day = (k) => `${pickOf(NUM, k + 'dn')} ${pickOf(SIGN, k + 'ds')}`;
+    const tzin = (n) => `${n.replace(/(tli|tl|li)$/, '')}tzin`;
+    const blockOf = (b) => { const r = roll(`${b.seed}::block`); return r < 0.4 ? 'Nahua' : r < 0.8 ? 'Maya' : 'Zapotec'; };
+    const USED = new Map(); // no whole name twice in a town: a deterministic re-pick by the card's key, as NF-4 proposes
+    const f = (p, b, st, k) => {
+      const used = USED.get(b.seed) || new Set(); USED.set(b.seed, used);
+      for (let i = 0; i < 40; i++) {
+        const r = inner(p, b, st, i ? `${k}#${i}` : k, i > 0, k);
+        if (!used.has(r.name)) { used.add(r.name); return i ? { ...r, form: `${r.form}; re-picked (no whole name twice)` } : r; }
+      }
+      return inner(p, b, st, k, false, k);
+    };
+    const inner = (p, b, st, k, repick, k0) => {
+      const blk = blockOf(b); const woman = p.g === 'female'; const today = repick ? '' : givenOf(p.n);
+      const houseKey = b.seed + '::' + (p.ik === 'power' ? p.ikey : k0);
+      const lordly = st === 'noble' || (st === 'high' && roll(k0 + 'hi') < 0.25);
+      const share = st === 'noble' ? 'lord' : 'a lord\'s younger kin (the "mostly" share)';
+      if (blk === 'Zapotec') return { form: `${lordly ? `${share}: ` : ''}a calendar name, the day of birth, in plain English (the rank in the title alone)`, name: day(k) };
+      if (blk === 'Nahua') {
+        const pool = woman ? N_WOMEN : N_MEN;
+        let base; let how;
+        if (woman && roll(k + 'ord') < 0.7) { base = pickOf(ORDER, k + 'o'); how = "a woman's birth-order name"; }
+        else if (!woman && !lordly && roll(k + 'cal') < 0.3) { base = day(k); how = 'a calendar name, the day of birth, in plain English'; }
+        else { base = pool.includes(today) ? today : pickOf(pool, k + 'g'); how = 'one personal name' + (pool.includes(today) ? '' : ' (a Nahuatl name of the block)'); }
+        const isDay = /^(One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve|Thirteen) /.test(base);
+        if (lordly && !isDay) return { form: `${share}: one name with the reverential "-tzin"`, name: tzin(base) };
+        const younger = !woman && roll(k + 'yg') < (['noble', 'high'].includes(st) ? 0.1 : 0.025);
+        return { form: (lordly ? `${share}: ` : '') + how + (younger ? '; the Younger (a forebear\'s name)' : ''), name: base + (younger ? ' the Younger' : '') };
+      }
+      // Maya
+      const pool = woman ? M_WOMEN : M_MEN;
+      const given = pool.includes(today) ? today : pickOf(pool, k + 'g');
+      const gl = pool.includes(today) ? '' : '; a Maya given name of the block';
+      const father = st === 'noble' ? pickOf(PATRONYM, houseKey + 'pat') : pickOf(PATRONYM, k + 'pat');
+      const married = st === 'noble' || roll(k + 'm') < (st === 'country' ? 0.3 : 0.5);
+      if (!married) return { form: "given name and the father's lineage name" + gl, name: `${given} ${father}` };
+      const mother = pickOf(PATRONYM.filter((x) => x !== father), k + 'mat');
+      return { form: `${st === 'noble' ? "noble (the house's lineage last, shared by its kin): " : 'married: '}given name, the mother's lineage, the father's lineage` + gl, name: `${given} ${mother} ${father}` };
+    };
+    f.blockOf = blockOf; f.blocks = ['Nahua', 'Maya', 'Zapotec'];
+    return f;
+  })(),
 };
 
 const make = FORMS[CULTURE];
@@ -343,7 +398,7 @@ const pick = [thorps[0], ...['village', 'town'].map((s) => births.find((b) => b.
 // NAME FORMS MEASURE 3: a culture ruled by blocks shows every block. A missing block takes the place of a slot (the
 // village, then the town, then the thorp) whose block stands twice among the four, by the first fresh birth of that
 // slot's tier in the missing block.
-if (make.blockOf) for (const blk of ['Chinese', 'Japanese', 'Korean']) {
+if (make.blockOf) for (const blk of (make.blocks || ['Chinese', 'Japanese', 'Korean'])) {
   if (pick.some((b) => make.blockOf(b) === blk)) continue;
   for (const i of [1, 2, 0]) {
     const mine = make.blockOf(pick[i]);

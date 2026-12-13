@@ -109,3 +109,53 @@ today in these samples carries the modern slur (checked; the word is not written
 | metropolis Kamalapur | International trade center | the exchange master | middling | Hemant Bajaj | Hemant from Amarghat | given name, from a village (where the family came from) |
 | metropolis Kamalapur | Mages' district | the guild archmage | middling | Abhimanyu Mehta | Abhimanyu from Navapur | given name, from a village (where the family came from) |
 
+## MESOAMERICAN-INSPIRED
+
+THE FOOTING: THIN (half of it a helper's research through search summaries; its key claims checked by this seat).
+
+THE RULE. This culture is three worlds, and each town belongs to one of them: Nahua, Maya or Zapotec. A Nahua-inspired
+person has one name and no family name: a man his own name (Tochtli) or his birth day ("Ten House"); a woman most often
+a name that tells her place among her sisters (Tiacapan "first-born", Tlaco "middle", Xoco "youngest"); lords' and
+ladies' names end in "-tzin" (Tochtzin); a son named for a forebear is "the Younger". A Maya-inspired person has a given
+name and the father's lineage name (Xoc May), and once married the mother's lineage too (Dzuna Kin Chi). A
+Zapotec-inspired person is called by the day of birth ("Six Deer"). Rank shows in the title, not the name, except the
+Nahua lords' "-tzin"; there are no monks, only temple priests. This is how central Mexico, Yucatán and Oaxaca named
+people in the centuries before 1521.
+
+WHAT A NAME TELLS YOU HERE: in a Nahua-inspired town "-tzin" means a lord's house; in a Maya-inspired town the last name
+is the father's lineage, and a third name means married (or noble); a day name tells the birth day.
+
+Each birth names its block. The town's own name prints as it does today. Where two people would share a whole name, the
+second is re-picked, as the product's rule asks, and the row says so.
+
+| birth | house | trade (title) | standing | today | new | the form |
+|---|---|---|---|---|---|---|
+| thorp Chaloatl (Zapotec block) | Fishing community | the boat-master | middling | Malinalxochitl Chan | Three Rabbit | a calendar name, the day of birth, in plain English (the rank in the title alone) |
+| thorp Chaloatl (Zapotec block) | Woodcutter's camp | the camp foreman | country | Zac Chan | One Rabbit | a calendar name, the day of birth, in plain English (the rank in the title alone) |
+| thorp Chaloatl (Zapotec block) | - | undefined | middling | Imix Caan | Four Dog | a calendar name, the day of birth, in plain English (the rank in the title alone) |
+| village Uaxacpeten (Maya block) | Caravanserai | the caravanserai keeper | middling | Ome Chel | Chan Uc Zo | married: given name, the mother's lineage, the father's lineage; a Maya given name of the block |
+| village Uaxacpeten (Maya block) | Blacksmith | the smith | country | Star Coh | Imix Chuc | given name and the father's lineage name; a Maya given name of the block |
+| village Uaxacpeten (Maya block) | Mill | the miller | country | Xoc Ku | Xoc May | given name and the father's lineage name |
+| village Uaxacpeten (Maya block) | Tailor | the tailor | middling | Huitzilxochitl Koh | Pixan Cauac | given name and the father's lineage name; a Maya given name of the block |
+| village Uaxacpeten (Maya block) | Dyer | the dyer | middling | Venus Woman Itza | Zipna Zam | given name and the father's lineage name; a Maya given name of the block |
+| village Uaxacpeten (Maya block) | Carpenter | the carpenter | middling | Quetzal Chel | Chan Cohuoh Uc | married: given name, the mother's lineage, the father's lineage; a Maya given name of the block |
+| village Uaxacpeten (Maya block) | Parish church | the priestess | middling | Thunder Chel | Dzuna Kin Chi | married: given name, the mother's lineage, the father's lineage; a Maya given name of the block |
+| town Muulpeten (Nahua block) | Parish churches (2-5) | the senior priest | middling | Bakab Batab | Cipactli | one personal name (a Nahuatl name of the block) |
+| town Muulpeten (Nahua block) | Town watch | the watch captain | middling | Yaocihuatl Dzul | Yaocihuatl | one personal name |
+| town Muulpeten (Nahua block) | Landed Gentry | the lady | noble | Noh Ek Kanil | Teicuhtzin | lord: one name with the reverential "-tzin" |
+| town Muulpeten (Nahua block) | Small prison/stocks | the gaoler | middling | Ozomatli Ek | Ozomatli | one personal name |
+| town Muulpeten (Nahua block) | Merchant guilds (3-8) | the senior guild master | middling | Tochtli May | Tochtli | one personal name |
+| town Muulpeten (Nahua block) | Merchant warehouses | the warehouse factor | middling | Xoc Hau | Tlaco | a woman's birth-order name |
+| town Muulpeten (Nahua block) | Hireling hall | the hiring master | middling | Ollin Ku | Ollin | one personal name |
+| town Muulpeten (Nahua block) | Mills (2-5) | the miller | middling | Pitao Ku | Iztli the Younger | one personal name (a Nahuatl name of the block); the Younger (a forebear's name) |
+| town Muulpeten (Nahua block) | Inn (multiple) | the innkeeper | middling | Chimalli Koh | Teicuh | a woman's birth-order name |
+| metropolis Uxmaltun (Nahua block) | Noble Houses | the lord | noble | Hunab Zaz | Tochtzin | lord: one name with the reverential "-tzin" |
+| metropolis Uxmaltun (Nahua block) | The Highborn Circle | the lady | noble | Yax Itza | Xocotzin | lord: one name with the reverential "-tzin" |
+| metropolis Uxmaltun (Nahua block) | Multiple garrisons | the garrison commander | high | Chac Chel Kin | Quetzalxochitl | one personal name (a Nahuatl name of the block) |
+| metropolis Uxmaltun (Nahua block) | Academy of magic | the chancellor | high | Dzuna Hau | Xoco | a woman's birth-order name |
+| metropolis Uxmaltun (Nahua block) | Great cathedral | the chief priestess | high | Water Lily Itzam | Tiacapan | a woman's birth-order name; re-picked (no whole name twice) |
+| metropolis Uxmaltun (Nahua block) | Citadel | the castellan | high | Quetzalli Kanil | Quetzalli | one personal name |
+| metropolis Uxmaltun (Nahua block) | Major monasteries (5-10) | the senior abbot | high | Reed Yax | Quetzaltzin | a lord's younger kin (the "mostly" share): one name with the reverential "-tzin"; re-picked (no whole name twice) |
+| metropolis Uxmaltun (Nahua block) | Great library | the librarian | middling | Xochicueitl Nah | Tlaco | a woman's birth-order name |
+| metropolis Uxmaltun (Nahua block) | Parish churches (50-100+) | the senior priest | middling | Cuauhtli Jalach | Ten House | a calendar name, the day of birth, in plain English |
+
