@@ -1005,6 +1005,28 @@ registerStep('assembleInstitutions', {
     }
   }
 
+  // THE MILL ON NEED (STAPLE BUILD 1, unit U3; E-143 point 5 (A) amended, E-144). A required row that works a staple
+  // grain (the mill rows, the stand-in among them: institutionalCatalog.js :: worksStapleOf) is kept only where the
+  // place's staple need is not a substitute: a thorp, a hamlet or a village that lives on a wild source its land gives,
+  // within that source's ceiling, needs no mill (foodLand.js :: stapleOfLand, the food writer's own question). The row
+  // was placed in catalogue order as every required row is and is withdrawn here, after every draw of this step, so
+  // no draw moves; a required row draws nothing.
+  const staple = stapleOfLand(tier, institutions, effectiveConfig, tradeRoute);
+  if (staple.need === 'substitute') {
+    for (let i = institutions.length - 1; i >= 0; i -= 1) {
+      const inst = institutions[i];
+      if (inst.source !== 'required' || worksStapleOf(inst.name) !== 'bread_grain') continue;
+      institutions.splice(i, 1);
+      recordTrace(ctx, {
+        targetType: 'institution',
+        targetId:   instId(inst.name),
+        step:       'assembleInstitutions',
+        result:     'withheld',
+        causes: [{ source: 'staple.substitute', effect: 'withheld', reason: `This ${tier} feeds itself from what its own land gives.` }],
+      });
+    }
+  }
+
   // Structural validation moved to structuralValidationPass (Wave 4b): it
   // must run AFTER the last roster mutation (subsumption / cascade /
   // isolation / factionCorrelation) or the coherence receipt describes a
@@ -1023,6 +1045,8 @@ registerStep('assembleInstitutions', {
 // draws, and no pool byte moves. @enforced-by tests/generators/tierNounPoolDraws.test.js
 import { speakTierNoun } from '../../domain/display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
+import { stapleOfLand } from '../foodLand.js'; // STAPLE BUILD 1 U3: at the end of the file with the others (imports hoist), so no cited line moves
+import { worksStapleOf } from '../../data/institutionalCatalog.js';
 
 /**
  * THE CRISES A DESCRIPTION DRAWN HERE MAY READ (W2-FIX-DATA-3, REVIEW-W2-FIX-DATA F1). The draw above

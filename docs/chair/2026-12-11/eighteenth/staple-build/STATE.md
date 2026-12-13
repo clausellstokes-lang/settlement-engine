@@ -111,6 +111,34 @@ git rev-parse HEAD at seating: 22285397c24276c93aea7a6df943d48b81dc6bb8
     1406). They light as U4 and U6 give them readers; the rest are for the register's refresh at the release's close.
   - `tests/property/generatorGoldenMaster.test.js`: every birth's food record carries the staple.
 
+### U3, THE MILL ON NEED: BUILT, NOT PUSHED (a STOP at 00:31 UTC on 2026-12-13)
+
+- `src/data/institutionalCatalog.js`: a registry-only mark `worksStaple` (beside `livesOn`), `'bread_grain'` on the mill
+  family (the stand-in, the Mill, Mills (2-5)), read through `worksStapleOf`. Every edit is on an existing line or at
+  the file's end, so no cited line moves.
+- `src/generators/foodLand.js :: stapleOfLand`: the reader asked with the land read; the food writer now asks it (no
+  change of output) and so does the roster step.
+- `src/generators/steps/assembleInstitutions.js`: after every draw of the step, a required row that works the bread
+  grain is withdrawn where the staple need reads substitute, with a trace (below the fork census's cited line; the
+  imports at the file's end).
+- `src/generators/economy/tradeGoods.js`: the "Grain" necessity reads the need (a substitute is not asked for grain).
+- Red first: `tests/generators/stapleMillOnNeed.test.js` red 6 of 8 at U2's tip; green 8 of 8.
+- THE PROOF BY FIELD (`U3-PROOF.md`): 106 births moved beyond the staple (42 thorps, 44 hamlets, 20 villages), none
+  at a town or above. THE ROSTERS (`U3-ROSTERS.md`, `tools/u3-rosters.mjs`): each of the 106 loses its mill row
+  (42 + 44 stand-ins, 20 village Mills). In 2 villages the cascade pass adds a Mill back. In 4 villages the cascade's
+  rows shift: a Blacksmith or a Carpenter comes; a Midwife or a Sawmill goes.
+- THE NEW VISIBLE LINE, old beside new (the trace's reason, read on the rail): old, none; new, "This <tier> feeds
+  itself from what its own land gives."
+- THE STOP: `tests/lint/presumedThings.walker.test.js`, green at base, is red on U3:
+  - ARM 2 prints three lines that name a mill in a village where U3 withdrew it: the layout "Village green beside the
+    mill, the river road running through the centre" (`spatialGenerator.js:343`, which already declares
+    `institution: mill`), and the NPC secret pair "Has been taking timber from the river's driftwood that belongs to the
+    mill upstream" / "The miller has started counting logs and asking where they went" (`titleSecretsPresentations.js`,
+    which declares only `river`).
+  - ARM 1 named my first trace reason, which named the mill. The reworded reason above names no thing.
+  - The cure is a declaration and its twin, which is new words. The chair rules.
+- NOT RUN YET at U3: the 148 named tests; the push gates (the hook runs them).
+
 ## FOR THE OWNER'S SIGNING
 
 Nothing yet.
@@ -129,6 +157,10 @@ None yet.
 
 ## RESUME PLAN
 
-U1 and U2 are pushed. Next: U3, the mill on need. A successor starts at the branch's tip, reads this file, the start file and COMMON,
+U1 and U2 are pushed. U3 is committed locally and NOT pushed, held at the STOP above. On the chair's word: cure the
+three lines as ruled (or name them red, if so ruled), run `presumedThings.walker` and the 148 named tests by name, push
+U3 with this file. Then U4, after the chair's ruling on the bought kinds (FOR THE CHAIR'S RULING). Then the STOP before
+U5: ask the chair for the engine lane's tip (the record names `c96026e7cf`, E-147 point 7) and merge it one way only
+when named. A successor starts at the branch's tip, reads this file, the start file and COMMON,
 makes a base worktree outside the repository with `node_modules` linked, births its base once with
 `engine-step/tools/field-digest.mjs`, and proves each unit with `tools/field-proof-cached.mjs`.

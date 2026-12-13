@@ -85,7 +85,7 @@ const ROW_KEYS = Object.freeze([
 const GUARD_KEYS = Object.freeze(['minPopulation', 'requiresAny']);
 /** The registry-only marks a tier entry may declare (the fabric and the rarity, X-46 car 3; the face
  *  and its no-power flag, the people car; what the house lives on, B1(i) R24b); never on a row. */
-const MARK_KEYS = Object.freeze(['fabric', 'rare', 'face', 'noPower', 'front', 'lawEnforcement', 'livesOn']); const NOTE_KEYS = Object.freeze(['thresholdNote']); // CENSUS-4 R8: the designer's threshold note ("viable above 5,000 souls"), registry-only, never on a row or a page
+const MARK_KEYS = Object.freeze(['fabric', 'rare', 'face', 'noPower', 'front', 'lawEnforcement', 'livesOn', 'worksStaple']); const NOTE_KEYS = Object.freeze(['thresholdNote']); // CENSUS-4 R8: the designer's threshold note ("viable above 5,000 souls"), registry-only, never on a row or a page
 /**
  * THE FRONT MARK (the allegiance train, car 1, ALLEGIANCE-CAR1, 2026-11-08; the design §1.4 and the
  * chair's ruling J-7): a legitimate family whose house's face can carry a hidden allegiance AS A FRONT
@@ -605,7 +605,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     // One identity name ('Mills (2-5)') from town up; the display seam drops the count so a city never
     // reads 'Mills (2-5)'.
     {
-      shared: { front: 'prime', name: 'Mills (2-5)', face: 'the miller', required: true, desc: 'Wheels turn on every usable watercourse, many under guild or civic licence.', tags: ['essential'], priorityCategory: 'economy' },
+      shared: { front: 'prime', name: 'Mills (2-5)', face: 'the miller', required: true, worksStaple: 'bread_grain', desc: 'Wheels turn on every usable watercourse, many under guild or civic licence.', tags: ['essential'], priorityCategory: 'economy' },
       at: {
         thorp: { name: 'Access to external mill', fabric: true, desc: 'Must travel to manor/village mill. Home grinding often illegal.', tags: ['essential', 'agriculture'] },
         hamlet: { name: 'Access to external mill', fabric: true, desc: 'Grain is taken out of the hamlet to be ground.', tags: ['essential', 'agriculture'] },
@@ -1759,8 +1759,8 @@ function deriveRow(fam, tier) {
   }
   // A FABRIC ROW HAS NO FACE WHATEVER ITS FAMILY SAYS (R-P1 a): the walk to another's mill is not a miller.
   const fabric = merged.fabric === true;
-  if (merged.livesOn !== undefined && !(typeof merged.livesOn === 'string' && merged.livesOn.trim())) throw new Error(`institutionalCatalog: livesOn on ${tier} / ${name} must be a thing's name or absent`);
-  return { name, row, guards, fabric, rare: merged.rare === true, face: fabric ? null : /** @type {string | null} */ (face), noPower: merged.noPower === true, front: typeof merged.front === 'string' ? merged.front : null, lawEnforcement: merged.lawEnforcement === true, livesOn: typeof merged.livesOn === 'string' ? merged.livesOn : null };
+  if (merged.livesOn !== undefined && !(typeof merged.livesOn === 'string' && merged.livesOn.trim())) throw new Error(`institutionalCatalog: livesOn on ${tier} / ${name} must be a thing's name or absent`); if (merged.worksStaple !== undefined && !(typeof merged.worksStaple === 'string' && merged.worksStaple.trim())) throw new Error(`institutionalCatalog: worksStaple on ${tier} / ${name} must be a staple grain's name or absent`); // STAPLE BUILD 1 U3: one line, so no cited line moves
+  return { name, row, guards, fabric, rare: merged.rare === true, face: fabric ? null : /** @type {string | null} */ (face), noPower: merged.noPower === true, front: typeof merged.front === 'string' ? merged.front : null, lawEnforcement: merged.lawEnforcement === true, livesOn: typeof merged.livesOn === 'string' ? merged.livesOn : null, worksStaple: typeof merged.worksStaple === 'string' ? merged.worksStaple : null };
 }
 
 /**
@@ -1791,7 +1791,7 @@ const FRONT_BY_NAME = new Map();
 /** THE LAW MARK by name (ALLEGIANCE-CAR4, J-14). Registry-only. @type {Set<string>} */
 const LAW_NAMES = new Set();
 /** WHAT A HOUSE LIVES ON by name (B1(i), RULING-R24 R24b): 'fish' | 'timber' | 'game'. Registry-only. @type {Map<string, string>} */
-const LIVES_ON_BY_NAME = new Map();
+const LIVES_ON_BY_NAME = new Map(); /** THE STAPLE A HOUSE WORKS by name (STAPLE BUILD 1 U3): 'bread_grain' on the mill rows. Registry-only. @type {Map<string, string>} */ const WORKS_STAPLE_BY_NAME = new Map();
 
 /** @returns {Record<string, Record<string, Record<string, Record<string, any>>>>} */
 function buildCatalog() {
@@ -1803,7 +1803,7 @@ function buildCatalog() {
     for (const shelf of SHELF_ORDER) {
       for (const fam of INSTITUTION_FAMILIES) {
         if (fam.shelf !== shelf || !fam.at[tier]) continue;
-        const { name, row, guards, fabric, rare, face, noPower, front, lawEnforcement, livesOn } = deriveRow(fam, tier);
+        const { name, row, guards, fabric, rare, face, noPower, front, lawEnforcement, livesOn, worksStaple } = deriveRow(fam, tier);
         if (guards) GUARDS_BY_ROW.set(guardKey(tier, name), Object.freeze(guards));
         if (fabric) { FABRIC_ROWS.add(guardKey(tier, name)); FABRIC_NAMES.add(name); }
         if (rare) RARE_ROWS.add(guardKey(tier, name));
@@ -1815,7 +1815,7 @@ function buildCatalog() {
         if (noPower) NO_POWER_NAMES.add(name);
         if (front) FRONT_BY_NAME.set(name, front);
         if (lawEnforcement) LAW_NAMES.add(name);
-        if (livesOn) LIVES_ON_BY_NAME.set(name, livesOn);
+        if (livesOn) LIVES_ON_BY_NAME.set(name, livesOn); if (worksStaple) WORKS_STAPLE_BY_NAME.set(name, worksStaple);
         if (!block[shelf]) block[shelf] = {};
         for (const other of Object.values(block)) {
           if (other[name]) throw new Error(`institutionalCatalog: "${name}" listed twice at ${tier}`);
@@ -2110,4 +2110,18 @@ const CATALOG_ID_BY_NAME = buildCatalogIdIndex();
 export function catalogIdForName(name) {
   if (name == null) return null;
   return CATALOG_ID_BY_NAME.get(String(name).trim().toLowerCase()) ?? null;
+}
+
+/**
+ * THE STAPLE GRAIN A CATALOGUE HOUSE WORKS (STAPLE BUILD 1, unit U3; E-143 point 5 (B): the mill is no food source of
+ * its own, it works grain): 'bread_grain' for the mill rows at every tier, the stand-in among them, or null. Registry-only
+ * (`worksStaple` on the family), never on a row or a save; read by the roster step, which keeps a required row that works
+ * a grain only where the place's staple need is not a substitute. A custom or DM-authored house works nothing here.
+ * @param {{ name?: unknown, isCustom?: unknown, source?: unknown } | string | null | undefined} institution a roster row or a catalogue name
+ * @returns {string | null}
+ */
+export function worksStapleOf(institution) {
+  if (typeof institution === 'string') return WORKS_STAPLE_BY_NAME.get(institution) ?? null;
+  if (isStrangerHouse(institution)) return null;
+  return WORKS_STAPLE_BY_NAME.get(String(institution?.name ?? '')) ?? null;
 }

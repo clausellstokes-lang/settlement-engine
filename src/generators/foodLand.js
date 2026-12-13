@@ -13,9 +13,10 @@ import { TERRAIN_DATA } from '../data/geographyData.js';
 import { customDeps } from '../lib/dependencyEngine.js';
 import { nativeSemanticNames } from '../domain/content/customContentSemanticAuthority.js';
 import { availableNativeResourceKeys } from '../domain/resourceSemantics.js';
-import { waterAccessKind } from '../domain/tradeRouteSemantics.js';
+import { hasTradeRouteConnection, waterAccessKind } from '../domain/tradeRouteSemantics.js';
 import { hasMarketInstitution } from '../domain/facts/market.js';
 import { grownShareOf, hasImportProcessor, hinterlandShareOf } from './economy/foodBalance.js';
+import { stapleOf } from './stapleOf.js';
 
 // Registered custom food effects are deliberately small and bounded. These
 // constants live beside the canonical food writer so generation, prosperity,
@@ -206,4 +207,26 @@ export function foodLandOf(tier, institutions, config, landRoute) {
     customFoodImpact, customProducerCapacityBonus, customConsumerNeedBonus,
     hinterlandShare, grownShareOfNeed,
   };
+}
+
+/**
+ * THE STAPLE OF THIS LAND (STAPLE BUILD 1, unit U3): the one reader (stapleOf.js) asked with this file's own land read,
+ * so the food writer that stores it and the roster step that keeps or withdraws the mill row ask one question of one
+ * figure. Pure, as foodLandOf is; no draw.
+ * @param {string} tier @param {Array<any>} institutions @param {Record<string, any>} config
+ * @param {string=} landRoute the route, where the caller holds it apart from the config
+ * @param {number=} normalImportPct the food record's import share, where the caller holds it (a town's bought staple)
+ */
+export function stapleOfLand(tier, institutions, config, landRoute, normalImportPct = 0) {
+  const land = foodLandOf(tier, institutions, config, landRoute);
+  return stapleOf({
+    tier,
+    foodSources: land.foodSources,
+    grownShareOfNeed: land.grownShareOfNeed,
+    land: { terrain: land.terrain, agricultureCapacity: land.terrainAgri, available: availableNativeResourceKeys(config) },
+    culture: { key: config.cultureProfileKey },
+    routeConnected: hasTradeRouteConnection(landRoute || config.tradeRouteAccess || 'road'),
+    normalImportPct,
+    roster: nativeSemanticNames(institutions || []),
+  });
 }
