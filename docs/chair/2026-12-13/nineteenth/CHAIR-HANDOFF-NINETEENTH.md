@@ -6978,3 +6978,29 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
       THE SEVENTH READER takes a row for it and for (b)'s gap: whether any road of the product itself makes either. If
       only a hand in a file can, it is a named limit and is not built; if a road of the product does, it is a row for
       the builder.
+
+- **N-63 THE VEIL'S TWENTY-SIXTH BUILDER CLOSED, ITS SEVENTH READER BRIEFED AND SEATED; THE TABS' UNIT 6 WIDENED BY
+  ONE LINE (written 18:20 UTC on 2026-12-13).**
+  - 1. THE VEIL. SERVER-VEIL 26 CLOSED AT ITS LINE: BUILT `0bd023522` (18:19 UTC), the lane by name equal. By the
+    builder's word, each row awaiting its reader:
+    - (a) G1: CURED, `b03c4e492`. G6: CURED, `ecec1d0e4`, one line, nothing served before or after. G2: THE ARM OWED
+      BUILT, `3ee2d2b37`, no change of the product; green with no plant, red under the reader's kind planted. G3:
+      CURED, `0bd023522`, one fence; the row's one pin red at its parent and green at the tip; no other pin moved; the
+      read's time within noise, no figure signed on it. The builder found G3's case from the guarantee alone; it is
+      the reader's.
+    - (b) NOT TAKEN, at its line: THE PROOFS (the hash run, the owner's table for the three bodies that moved, the
+      cost arm beside its pins) and the made records' census. SERVER-VEIL 27 IS OWED A BRIEF BY POINTER, the proofs
+      alone and no cure, seated when the sixth reader closes.
+    - (c) SERVER-VEIL CHECK 7 BRIEFED (`prompts/START-SERVER-VEIL-CHECK-7.txt`), by pointer and by guarantee, AND
+      SEATED when this entry is on the remote, in the place the builder freed: it reads the code at `0bd023522`; one
+      row of its own for a town after a maker's edits by the product's own roads (N-62 point 3 (c)); the table and the
+      limit's row read at the tip the chair names when the proofs are pushed. THE MIGRATION STAYS OFF THE OWNER'S
+      CHECKLIST until that read is closed and ruled.
+  - 2. THE TABS. TABS BUILD 3, 18:13 UTC, on N-61 point 2:
+    - (a) POINT (c) MEASURED: a reader's page can print it, on all three faces. CURED IN UNIT 6, a fifth line by the
+      same gate, with its state, its maker's control and its plant.
+    - (b) A SIXTH EXISTING ASSERTION, in the same case as one of the five and masked by it: RULED IN, brought as that
+      one is. A seventh is a STOP by name.
+    - (c) ORDERED PUSHED: the arm, the cure, and the six assertions in a commit of their own, named for signing.
+  - 3. THE COUNT: SIX. SERVER-VEIL CHECK 7 takes SERVER-VEIL 26's place; SERVER-VEIL CHECK 6, TABS BUILD 3, FIFTH JOIN
+    1, ENGINE STEP 14 and STAPLE BUILD 10 run.
