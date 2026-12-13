@@ -7292,3 +7292,34 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     every figure. (a5) is measured first; a STOP with its table is expected.
   - 7. THE HEARTBEAT OF 19:30 UTC. Six seats at most: SERVER-VEIL CHECK 7, TABS CHECK 3, FIFTH JOIN 2, JOIN CURES 1,
     ENGINE STEP 15, and STAPLE BUILD 11 when seated. The next at 20:15 UTC.
+
+- **N-74 STAPLE BUILD 11 SEATED; THE JOINER'S STOP ON THE KIT'S TWO FILES RULED; ITS MEASURE OF THE FIVE CARRIED LANES
+  RULED (written 19:39 UTC on 2026-12-13).**
+  - 1. STAPLE BUILD 11 SEATED 19:37 UTC, `session_01FbPLbboWzRPAk1cEb7Zz2Z`, in its predecessor's place, on
+    `lane/staple-build-2026-12-12` at `baa8eed3a59528afcb1b4908535268f629577391`, by pointer to
+    `prompts/START-STAPLE-BUILD-11.txt` at the record's `6d0c8a2ce18b`, bound by N-73 point 5: K8 first, by reading
+    (A).
+  - 2. FIFTH JOIN 2, MERGE 4 PUSHED `26014b0f46` (the people's at `c1910a800d`; the 16 pages minted again equal; the
+    gates equal); the lane at `2bd9f49dd9`. ITS NEW RED ROWS, CLASSED: 2 bare negatives in the people's files;
+    `factLayers` naming the houses' `PowerRegister.jsx`; `economyReadModelCoverage` naming the samples' registry:
+    DEFECTS A LANE BROUGHT, for the join's next cures. `organicPeopleTowns`: A MEETING'S RED, measured with the
+    houses' CONDITION 7 (N-73 point 4 (c)).
+  - 3. ITS STOP AT THE FRAME'S MERGE, RULED. Of the frame's 44 files, 38 are pages, ruled before; the kit's two files
+    were not (N-56 point 3 (d)). RULED: THE JOINED TREE'S SIDE, WHOLE, IN BOTH (`Devices.jsx`, `organicDevices.css`).
+    WHY: the frame's side there is the look's own earlier file, byte-equal by the joiner's read, and holds no change
+    of the frame's; the look's later work stands. The joiner shows each byte-equality by hash in its STATE, and after
+    the merge that each file equals the joined tree's own copy before it.
+  - 4. THE MEASURE OF THE FIVE CARRIED LANES (N-60 point 5 (a)), RULED. Of 33 commits: 12 have twins on the join's
+    line: carried. 7 are carried by edited picks whose notes name them: carried. 3 of the forced lane's were LEFT by
+    the owner's veto, as recorded. 1 stands whole without a note: the joiner names it and writes its note. THE 10
+    DOCS-ONLY COMMITS OF THE HEADLINES' LANE (the drafts for pull request 75; three measures): LEFT, BY THIS RULING:
+    no product or test line is in them; they stay on their lane, which is never deleted; the joiner's STATE lists them
+    by sha so the closing read finds the drafts.
+  - 5. THE JOINER'S ORDER FROM HERE: the doors' lane at `bda96c8b2d840c705cd473fd6713cfb075d04708`; the frame's merge
+    again by point 3; the one set of runs, `tests/architecture/` in it. The join-cures lane is named for it in a later
+    entry.
+  - 6. THE TABS' THIRD READER, V9 (N-73 point 3), ruled by message at 19:37 UTC as recorded there: the find of form
+    NOTED, NOT CURED; the three comments a row for TABS BUILD 4.
+  - 7. FOR THE JOIN'S NEXT CURES (JOIN CURES 2, briefed when the joiner's runs give its table; a new lane cut at the
+    joiner's tip then): 6 bare negatives (4 in the houses' files, 2 in the people's); the two registers' rows of point
+    2; the two meetings' reds, measured first.
