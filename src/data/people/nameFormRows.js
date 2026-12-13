@@ -17,6 +17,7 @@
  *   - `numbers`: a sovereign's numbers, and the share of the men who bear one (no queen bears one).
  *   - `pools`: the words each form draws from (see the culture's own file).
  */
+import { GERMANIC_POOLS } from './nameFormPoolsGermanic.js';
 
 /** The houses whose face is a SOVEREIGN (NAME FORMS MEASURE 1's standings: the ruler of a Royal seat or a Palace). */
 export const SOVEREIGN_HOUSES = Object.freeze(['Royal seat', 'Palace/government complex']);
@@ -54,7 +55,48 @@ export const VILLAGE_LAND = Object.freeze([...LAND_AND_LOW_CRAFTS, 'the head she
  */
 
 /**
+ * THE GERMANIC-INSPIRED ROW (NAME FORMS BUILD 4, unit 4d-ii): NAME FORMS MEASURE 1's table as N-18 point 5 accepted it, with
+ * the one name alone (N-18 point 3, N-21 point 3 (a)), the sovereign and the woman's "-in" (N-20 point 14), the bishop (N-21
+ * point 3 (b)), the marks (N-21 point 3 (c): a woman half as often as a man), and the ornamental shape not formed (N-38 point 6
+ * (f), in the pools). G1 own and inherited, G2 father, G3 origin, G4 dwelling, G5 nickname, G6 house, G7 sovereign, G8 office.
+ */
+const GERMANIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  forms: {
+    alone: { kind: 'alone', kin: 'none', later: 'whole', before: false },
+    tradeOwn: { kind: 'tradeOwn', kin: 'stem', later: 'second', before: false, woman: 'in' },
+    tradeInherited: { kind: 'tradeInherited', kin: 'stem', later: 'second', before: false, woman: 'in' },
+    father: { kind: 'father', kin: 'none', later: 'second', before: false },
+    origin: { kind: 'origin', kin: 'stem', later: 'second', before: false, woman: 'in' },
+    dwelling: { kind: 'dwelling', kin: 'second', later: 'second', before: false },
+    nickname: { kind: 'nickname', kin: 'stem', later: 'second', before: false, woman: 'in' },
+    house: { kind: 'house', kin: 'house', later: 'house', before: false },
+    sovereign: { kind: 'sovereign', kin: 'none', later: 'whole', before: false },
+    office: { kind: 'office', kin: 'stem', later: 'second', before: false, woman: 'in' },
+  },
+  standings: {
+    sovereign: { sovereign: 1 },
+    noble: { house: 1 },
+    servant: { house: 25, office: 75 },
+    high: { mix: 'middling', house: 0.25, houseTiers: ['city', 'metropolis'] },
+    bishop: { mix: 'middling', house: 0.75 },
+    middling: { tradeOwn: 15, tradeInherited: 30, father: 15, origin: 15, dwelling: 10, nickname: 15 },
+    country: { tradeOwn: 30, father: 30, dwelling: 20, nickname: 20 },
+  },
+  alone: { thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 10, city: 1 / 20, metropolis: 1 / 20 },
+  womanEnding: 0.3,
+  marks: [
+    { mark: 'the Younger', share: 1 / 20, standings: ['middling', 'noble'], sex: 'male' },
+    { mark: 'the Younger', share: 1 / 40, standings: ['middling', 'noble'], sex: 'female' },
+    { mark: 'the Elder', share: 1 / 50, standings: ['middling', 'noble'], sex: 'male', old: true },
+    { mark: 'the Elder', share: 1 / 100, standings: ['middling', 'noble'], sex: 'female', old: true },
+  ],
+  numbers: { words: ['II', 'III', 'IV', 'V'], share: 0.5 },
+  pools: GERMANIC_POOLS,
+  guard: { shorterThan: 4, words: ['Pilgrim', 'Bard', 'Pall', 'Mist', 'Rind', 'Honor'] },
+})));
+
+/**
  * THE ROWS, BY CULTURE. A culture with no row here is named by today's rule (`npcGenerator.js :: pickFirst`).
  * @type {Readonly<Record<string, NameFormRow>>}
  */
-export const NAME_FORM_ROWS = Object.freeze({});
+export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC });

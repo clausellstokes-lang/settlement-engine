@@ -84,6 +84,23 @@ function weightsOf(row, standing, tier) {
 export const withWomansEnding = (/** @type {string} */ second) => (/in$/.test(second) ? second : `${second.replace(/e$/, '')}in`);
 
 /**
+ * WHETHER THE ROW FORMS A COMPOUND of a prefix and an ending: never one of the ornamental shape of a later age (N-38 point 6 (f):
+ * a prefix of `pools.notFormed` takes none of its endings).
+ * @param {Record<string, any>} pools @param {string} prefix @param {string} ending
+ */
+const isFormed = (pools, prefix, ending) => !(pools.notFormed?.prefixes.includes(prefix) && pools.notFormed.endings.includes(ending));
+/**
+ * EVERY COMPOUND THE ROW CAN FORM of a seat or of an origin's place, in the pools' order (prefix by ending), none of the shape
+ * the row does not form.
+ * @param {Record<string, any>} pools @param {'seat' | 'origin'} which
+ * @returns {string[]}
+ */
+export function formedCompounds(pools, which) {
+  const [prefixes, endings] = which === 'seat' ? [pools.seatPrefixes, pools.seatEndings] : [pools.originPrefixes, pools.originEndings];
+  return prefixes.flatMap((/** @type {string} */ p) => endings.filter((/** @type {string} */ e) => isFormed(pools, p, e)).map((/** @type {string} */ e) => `${p}${e}`));
+}
+
+/**
  * THE SEATS OF A TOWN'S NOBLE POWERS, one each and never one shared (N-20 point 6 (b)), in the order handed: each power's seat is
  * its own keyed pick of the culture's seat words; a seat an earlier power holds is passed over.
  * @param {string} culture @param {ReadonlyArray<string>} powers the noble powers' names, in the town's order
@@ -94,8 +111,7 @@ export function seatsFor(culture, powers, rows = NAME_FORM_ROWS, heldSeats = new
   const row = rows[culture];
   /** @type {Map<string, string>} */ const out = new Map();
   if (!row) return out;
-  const { seatPrefixes, seatEndings } = row.pools;
-  const all = seatPrefixes.flatMap((/** @type {string} */ p) => seatEndings.map((/** @type {string} */ e) => `${p}${e}`));
+  const all = formedCompounds(row.pools, 'seat');
   const held = new Set(heldSeats);
   for (const power of powers) {
     if (out.has(power)) continue;
@@ -126,8 +142,9 @@ function secondOf(row, kind, input, k) {
     case 'origin': {
       const town = String(input.townName || '').toLowerCase();
       for (let j = 0; j < 8; j += 1) {
-        const place = `${pickAt(p.originPrefixes, at(`origin-a:${j}`))}${pickAt(p.originEndings, at(`origin-b:${j}`))}`;
-        if (place.toLowerCase() !== town) return /e$/.test(place) ? `${place}r` : `${place}er`;
+        const prefix = pickAt(p.originPrefixes, at(`origin-a:${j}`)); const ending = pickAt(p.originEndings, at(`origin-b:${j}`));
+        const place = `${prefix}${ending}`;
+        if (isFormed(p, prefix, ending) && place.toLowerCase() !== town) return /e$/.test(place) ? `${place}r` : `${place}er`;
       }
       return null;
     }
@@ -153,7 +170,7 @@ export function makeName(input, rows = NAME_FORM_ROWS) {
   const female = input.gender === 'female';
   const weights = weightsOf(row, standing, tier);
   // a veiled card never bears its own trade's or its office's word (what a served page withholds, N-20 point 9 (b))
-  if (input.veiled) { weights.tradeInherited = (weights.tradeInherited || 0) + (weights.tradeOwn || 0) + (weights.office || 0); delete weights.tradeOwn; delete weights.office; }
+  if (input.veiled) { weights.tradeInherited = (weights.tradeInherited || 0) + (weights.tradeOwn || 0) + (weights.office || 0); delete weights.tradeOwn; delete weights.office; delete weights.house; }
   if (weights.tradeOwn && !row.pools.tradeOf[String(input.title || '')]) { weights.tradeInherited = (weights.tradeInherited || 0) + weights.tradeOwn; delete weights.tradeOwn; }
   // ONE NAME ALONE (N-18 point 3 (c), N-21 point 3 (a)): the countryfolk's row, under the guard and the condition
   const share = standing === 'country' ? Number(row.alone[tier] || 0) : 0;
@@ -192,6 +209,7 @@ export function makeName(input, rows = NAME_FORM_ROWS) {
   for (let k = 0; k < 24; k += 1) {
     const second = secondOf(row, kind, input, k);
     if (!second) break;
+    if (input.veiled && (second === row.pools.tradeOf[String(input.title || '')] || second === row.pools.officeOf[String(input.title || '')])) continue;
     const candidate = whole(ending ? withWomansEnding(second) : second);
     name = name || candidate;
     if (!taken.has(candidate.toLowerCase())) return { name: candidate, form };
@@ -263,7 +281,7 @@ export function originPlacesOf(culture, cast, rows = NAME_FORM_ROWS) {
   /** @type {Set<string>} */ const out = new Set();
   const row = rows[culture];
   if (!row || !cast) return out;
-  const places = new Set(row.pools.originPrefixes.flatMap((/** @type {string} */ p) => row.pools.originEndings.map((/** @type {string} */ e) => `${p}${e}`.toLowerCase())));
+  const places = new Set(formedCompounds(row.pools, 'origin').map((w) => w.toLowerCase()));
   for (const card of cast) {
     const second = readNameParts(String(card?.name || '').replace(/\s+\([^()]*\)$/, '')).second;
     if (!second) continue;
