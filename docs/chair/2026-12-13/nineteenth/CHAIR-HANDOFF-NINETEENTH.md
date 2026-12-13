@@ -7459,3 +7459,70 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     wording, by COMMON point 13: accepted.)
   - 6. THE COUNT: six run: SERVER-VEIL CHECK 7, FIFTH JOIN 2, JOIN CURES 1, ENGINE STEP 15, STAPLE BUILD 11, TABS
     BUILD 4.
+
+- **N-78 THE VEIL'S SEVENTH READER CLOSED WITH ONE FIND; THE JOIN'S CURES CLOSED AND THEIR MEASURE RULED; THE ENGINE'S
+  STOP AT (b) RULED; THE PEOPLE'S VOICES WIDENED BY THE OWNER'S WORDS (written 20:10 UTC on 2026-12-13).**
+  - 1. THE OWNER'S TWO WORDS ON THE PEOPLE'S VOICES (N-77 point 3), read between 20:03 and 20:08 UTC: the new lines
+    vary by personality as the lines before them do, and are not held to seventy; and any person but the settlement's
+    ruler and those right under the ruler may speak of the ruler and of the state of the economy or the settlement.
+    RULED, HIS TO STRIKE:
+    - (a) N-77 point 3 (h)'s "about seventy lines" IS REPLACED. THE SIZE IS SET BY DEPTH: every pool at least as deep
+      as today's shallowest, five lines, each in its four versions by disposition.
+    - (b) WHAT A PERSON SAYS OF THEMSELVES IS CHOSEN BY THEIR STORED TEMPERAMENT AS WELL, the temperaments grouped
+      into a few families, beside the family of their want.
+    - (c) A SIXTH GROUND, THE TOWN'S TALK: any person but the head of the seat and those of its inner circle may speak
+      of the ruler, of the economy or of the settlement. Of the ruler: by title and name through the one name door, by
+      the seat's stored state (the four the power's pools know today). Of the economy and the settlement: by the
+      record's own stored state (its prosperity, a shortage, a crisis), asked through the one door, so that no line
+      gainsays its page.
+    - (d) ON A PAGE NO TWO PEOPLE'S CARDS SPEAK ON THE SAME GROUND where another can be had.
+    - (e) The size by the chair's estimate: 160 to 180 lines.
+    - (f) CORRECTED BY NAME: N-77 point 3 says "334 lines"; the count on the joined tree is 328.
+  - 2. SERVER-VEIL CHECK 7 CLOSED `READ 6e72cdbe5189` at 20:00 UTC; its branch stands at `72f74dec552a` with its
+    STATE. BY LABEL AND WORD: H1, H2, H4, H6, H7, H8, H9 (a), H9 (b) and H10 STAND; H3 DOES NOT STAND (the arm;
+    nothing is served); H5's first half NONE; H5's SECOND HALF: A FIND, MADE BY A ROAD OF THE PRODUCT, and none in the
+    towns the product makes itself; H11 green; H12 TRUE AS WORDED, THE NAMED LIMIT UNMOVED; H13 nothing beyond the
+    rows. NOT READ, NAMED: the readers' made records; a second carded town's time; one ratchet named, not read. It
+    judged the chair's rulings on its rows: none wrong. RULED:
+    - (a) H5's SECOND HALF IS ROW H5b FOR THE BUILDER, of the bar's first kind (N-77 point 1 (a)): CURED BEFORE
+      RELEASE, red first, WORDED BY MESSAGE ALONE.
+    - (b) H3 UNDER THE BAR: N-70's ruling and row (1) of `START-SERVER-VEIL-27.txt` ARE NARROWED. The arm guards one
+      function of the chain; the product is right at the tip on every card the reader ran. THE ARM IS WIDENED ONLY IF
+      THE CURE OF H5b TOUCHES THAT FUNCTION; otherwise H3 is NAMED, NOT BUILT.
+    - (c) H8's two reds are TWO STALE HOLDERS, no guarantee's word: each is named by the builder and brought to the
+      chair for signing by the cheapest honest move.
+    - (d) SERVER-VEIL 27 IS SEATED in the reader's place: row H5b, H8's two holders, H3 as (b) rules, then its start
+      file's row (3). ITS ONE READER, within the lines H5b's cure moves, is the reader of the tabs' three cures: ONE
+      SEAT FOR BOTH (N-77 point 2 (b), (c), (d)). The migration stays off the owner's checklist until that read.
+  - 3. JOIN CURES 1 CLOSED `BUILT 4b18dda21e6e` at 20:02 UTC: units 1 to 6 built, read and accepted (N-73, N-76); unit
+    7, the measure, classed 13 files at the base `cdd43784ba` and at its tip, none of them the container's. RULED BY
+    THE BAR:
+    - (a) FOR JOIN CURES 2, each by the cheapest honest move: `mutationCoverageManifest` (every file the runs list
+      without a row); `noLegacyFactionReaders.walker` (one reader); `poolDominance.walker` (one row);
+      `ruinFilterRoster.walker` (the supply's town inputs read through the filter, or exempt by a reason: MEASURED
+      FIRST, since a ruined house that supplies would be a false line); `samenessCensus.walker` (14 fixed captions);
+      `sourceCitationIntegrity.walker` (two citations); `tuningRegister.walker` (the look's part). Beside them N-74
+      point 5's rows (six bare negatives, two registers' rows, the two meetings' reds measured first) and the doors'
+      own two of point 4.
+    - (b) HELD FOR THE ONE SIGNING AT THE CLOSE, NAMED, NOT CURED: `domainAnyCastBaseline` (four new files, 89 holes:
+      25, 54, 4 and 6); the rows the engine's step holds (`institutionTable.walker`, `proseFamilyContract.walker`, the
+      two news contracts); the base's own reds (`proseCorpusBytes`, and two of `tuningRegister.walker`).
+    - (c) JOIN CURES 2 is cut at the joiner's tip once that tip holds JOIN CURES 1's lane. NOT BRIEFED YET.
+  - 4. FIFTH JOIN 2: merge 6, the doors', PUSHED `54a1a34c46a4`, clean, the three gates equal. Of its 23 test files 4
+    are red: two THE DOORS' OWN (`presumedThings` arm 1; the manifest's totality lacks one file), for JOIN CURES 2;
+    one the held base red (`safetyReaderBytes`, 3,239 before and 3,300 after: named for the signing); and a fault of
+    the joiner's own corrected by name in its STATE (the manifest's list holds 10, not 7). THE JOINER'S ORDER: the
+    frame's merge as N-74 point 3 rules; THEN JOIN CURES 1's LANE at `4b18dda21e6e8ce6e3bfe162cc8056c52ce70031`; then
+    the one set of runs.
+  - 5. ENGINE STEP 15: its (a5) note and arm `40bc66e204` READ AND ACCEPTED (four lines of comment in
+    `src/domain/region/tradeLinks.js`, one arm; the arm's comment cites N-76 point 1 where the ruling is point 4: put
+    right in its next commit, no commit of its own). ITS STOP AT (b), THE READERS KEYED (`457c1e2d5e7a`: a tool, a
+    table, STATE; the build held as a patch, nothing of the product committed): keyed whole, the four readers would
+    print a false "short of" line in 153 of the 720 towns, since the goods' table keeps apart a raw good and its
+    worked kin that the word reading joined. RULED BY THE BAR: ITS READING (ii): A KEY THAT MEETS COUNTS; WHERE NONE
+    MEETS, THE WORDS DECIDE AS TODAY. No feed is lost; every row that moves is shown old beside new for signing. Its
+    reading (i), a signed table of what each chain's houses buy, is NAMED, NOT BUILT: the owner's optional follow-up.
+    Its reading (iii), the words alone, is the fall-back if (ii)'s measure moves a row for the worse. If its line does
+    not hold (ii) and (c), it closes whole with a RESUME PLAN and its successor takes them.
+  - 6. THE COUNT: SERVER-VEIL CHECK 7 and JOIN CURES 1 closed. SERVER-VEIL 27 takes the first's place and SIGNIN 18
+    the second's (N-75 point 4): six run once both are seated.
