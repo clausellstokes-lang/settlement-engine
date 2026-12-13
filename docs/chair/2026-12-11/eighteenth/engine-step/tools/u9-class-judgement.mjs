@@ -73,3 +73,19 @@ export function judge(id, entry) {
   return ['UNJUDGED', ''];
 }
 export const MAKING = new Set(['MAKER', 'WINNER', 'GIVER']);
+
+// THE CHAIR'S RULING OF 14:28 UTC ON 2026-12-13 (to go on the record as N-43), point 2: every pair judged MAKER, WINNER
+// or GIVER enters the makers' table EXCEPT these (the chair's judgement, by each house's own catalogue words).
+const RULED_OUT = [
+  ['Airship freight services (cargo, mooring)', ['barge_and_river_transport_company', 'docks_port_facilities', 'river_ferry']], // (a)
+  ['Books and manuscripts', ['chroniclers_exchange', 'great_library', 'wizard_s_tower']], // (b)
+  ['Hospitality for travellers', ['public_bathhouse']], ['Pilgrim hospitality', ['public_bathhouse']], // (c)
+  ['Military contract services', ['hireling_hall']], // (d)
+  ['Milled timber', ['woodcutter_s_camp']], ['Hardwood beams', ['woodcutter_s_camp']], // (e)
+];
+/** Does the pair enter the makers' table by the ruling? (f): an entry that is not exported and keys no good holds no row. */
+export function enters(id, entry) {
+  if (!MAKING.has(judge(id, entry)[0])) return false;
+  if (/^\(.*not exported\)$/.test(entry)) return false; // (f)
+  return !RULED_OUT.some(([e, ids]) => e === entry && ids.includes(id));
+}

@@ -11,7 +11,7 @@
 // Run from the repository root: node <this file> <tree> <pairs.json> <out.md>
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { judge, MAKING } from './u9-class-judgement.mjs';
+import { judge, enters } from './u9-class-judgement.mjs';
 
 const [tree, pairsPath, out] = process.argv.slice(2);
 const at = (p) => import(resolve(tree, p));
@@ -103,7 +103,7 @@ function makingHousesWith(table, settlement, goodId) {
   return [...houses].filter((h) => !counting.some((c) => (c?.processingInstitutions || []).some((p) => institutionMatchesProcessor(h, p))));
 }
 const WIDE = Object.fromEntries(Object.entries(ENTRY_MAKING_HOUSES).map(([e, ids]) => [e, [...ids]]));
-for (const r of rows.values()) if (MAKING.has(r.role)) { WIDE[r.entry] ||= []; if (!WIDE[r.entry].includes(r.id)) WIDE[r.entry].push(r.id); }
+for (const r of rows.values()) if (enters(r.id, r.entry)) { WIDE[r.entry] ||= []; if (!WIDE[r.entry].includes(r.id)) WIDE[r.entry].push(r.id); }
 let producers = 0; let selfDiff = 0; const moves = [];
 for (let i = 0; i < births.length; i += 6) {
   const snapshot = { settlements: births.slice(i, i + 6) };
@@ -152,16 +152,16 @@ const roles = {}; for (const r of R) roles[r.role] = (roles[r.role] || 0) + 1;
 const L = [];
 L.push('# ENGINE STEP 12: THE CLASS MEASURE (N-34 point 2 (g) as N-38 point 2 (k) rules it; tools `u9-class-pairs.mjs`, `u9-class-measure.mjs`, `u9-class-judgement.mjs`)', '');
 L.push(`Births: ${births.length} (the corpus \`r2\`). Pairs of a gate's word and a catalogue house, by the writer's own matchers: ${pairs.length} over ${new Set(pairs.map((p) => `${p.table}|${p.key}`)).size} gates; by (house, entry): ${R.length}. Read inside a longer word: ${count((r) => r.place === 'inside')}; at a word's start, the word running on: ${count((r) => r.place === 'start')}; a whole word: ${count((r) => r.place === 'whole')}; the writer's own predicate with no letters shared (the mill's): ${count((r) => r.place === 'none')}. THE JUDGEMENT: ${Object.entries(roles).map(([k, v]) => `${k} ${v}`).join(', ')}.`, '');
-L.push(`THE PRODUCERS THAT WOULD MOVE were every pair judged MAKER, WINNER or GIVER added to the makers' table: ${moves.length} of ${producers} (the kernel's read copied with its table a parameter equals the kernel's own on the signed table in ${producers - selfDiff} of ${producers} producers).`, '');
+L.push(`THE PRODUCERS THAT WOULD MOVE with the makers' table AS RULED (the chair, 14:28 UTC, N-43: every pair judged MAKER, WINNER or GIVER, but the pairs ruled out): ${moves.length} of ${producers} (the kernel's read copied with its table a parameter equals the kernel's own on the signed table in ${producers - selfDiff} of ${producers} producers).`, '');
 L.push('## THE PAIRS, BY HOUSE AND ENTRY', '');
 L.push('Columns: the house; the entry (its keyed goods); the words that reach it, with the tables; where the word is read (whole, start, INSIDE, none); THE JUDGEMENT and its reason; TIED (that house alone, with the entry\'s ground at hand, makes the writer write the entry); births where the house stands; births where it alone opens a gate of the pair while the town writes the entry.', '');
-L.push('| House | Entry (goods) | Words (tables) | Read | Judgement | Reason | Tied | Stands | Alone |', '|---|---|---|---|---|---|---|---|---|');
+L.push('| House | Entry (goods) | Words (tables) | Read | Judgement | Reason | Enters (N-43) | Tied | Stands | Alone |', '|---|---|---|---|---|---|---|---|---|---|');
 const short = (t) => t.replace('INSTITUTIONAL_SERVICE_MAP', 'service map').replace('RESOURCE_GOOD_INST_GATES', 'land good').replace('RESOURCE_EXTRACTION_GATES', 'extraction').replace('CHAIN_OUTPUT_INST_GATES', 'chain output').replace('GOOD_WORKING_HOUSES', 'working houses').replace('MADE_HERE_WORKING_HOUSES', 'made list').replace('MADE_HERE_KEYWORD_WIDENING', 'made widening').replace('LAND_GOOD_HOUSES', 'land good houses').replace('WATER_WORKING_HOUSES', 'water houses').replace(' (deriveInstitutionalServices)', '');
 for (const r of R) {
   const tw = [...new Set(r.gates.map((g) => `\`${g.word}\` (${short(g.table)})`))].join(', ');
-  L.push(`| ${r.house} | "${r.entry}" (${r.goods.join(', ') || 'none'}) | ${tw} | ${r.place === 'inside' ? 'INSIDE' : r.place} | ${r.role} | ${r.why} | ${r.tied ? 'yes' : 'no'} | ${r.stands} | ${r.alone} |`);
+  L.push(`| ${r.house} | "${r.entry}" (${r.goods.join(', ') || 'none'}) | ${tw} | ${r.place === 'inside' ? 'INSIDE' : r.place} | ${r.role} | ${r.why} | ${enters(r.id, r.entry) ? 'ENTERS' : 'no'} | ${r.tied ? 'yes' : 'no'} | ${r.stands} | ${r.alone} |`);
 }
-L.push('', '## THE PRODUCERS THAT WOULD MOVE, BY ENTRY (every pair judged MAKER, WINNER or GIVER added; old rate beside new)', '');
+L.push('', '## THE PRODUCERS THAT WOULD MOVE, BY ENTRY (the makers\' table as ruled by the chair at 14:28 UTC; old rate beside new)', '');
 L.push('| Entry | Good | Producers moved | Old to new (producers) | The houses counted |', '|---|---|---|---|---|');
 const byEntry = new Map(); for (const m of moves) { if (!byEntry.has(m.entry)) byEntry.set(m.entry, []); byEntry.get(m.entry).push(m); }
 for (const [e, M] of [...byEntry].sort((a, b) => b[1].length - a[1].length)) {
