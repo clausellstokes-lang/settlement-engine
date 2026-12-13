@@ -64,6 +64,18 @@ THREE OF THE PEOPLE'S, `tests/design/organicPeopleRollColon.test.jsx`, `organicP
 | `tests/ui/safetyReaderBytes.test.jsx` | every reader surface hashes as pinned: 3,300 unequal | THE BASE'S, NAMED AND HELD (N-60 point 2 (c)): 3,239 at merge 4's tip, 3,300 at the doors' tip and at the join. Its pins are taken once, on a signing; nothing recorded again |
 | `tests/lint/negativeAssertionAnchor.walker.test.js` | the rows of merges 2 to 4 | as classed; the doors add none |
 
+MERGE 6 PUSHED: `54a1a34c46` at 19:58 UTC; the hook's gates 167 / 167, 1,113 / 1,113, lint 0 errors and 40 warnings.
+
+| 7 | the frame's, `lane/dossier-look-frame-2026-12-11` | `49691ff02d05e5343d1f8b2db099e039b7793902` (read by name at 19:59 UTC: equal) | `773306ea158bf3b276a410e80bbacedf1399091b` | 44 FILES. THE KIT'S TWO FILES by N-74 point 3, the joined tree's side whole: after the merge each EQUALS the joined tree's own copy before it, by sha256 (`Devices.jsx` `491dc872961f9ec1...` = `491dc872961f9ec1...`; `organicDevices.css` `2b10d337c8731840...` = `2b10d337c8731840...`). (a) by N-60 point 1 (a): `organicInfoPill`, `organicVerb`, 2 hunks each, f2's anchored lines; each file then equals the joined tree's copy. (c): the samples' registry and the drift guard's list. IN THE REGISTRY EACH SIDE'S HUNK CLOSED THE ARRAY AND APPENDED ITS FUNCTIONS, so the two sides set end to end would have left the frame's entries outside the array and the people's function unclosed: the region was built by structure, every entry of both sides inside the one array, then the houses' and the people's functions, then the frame's; read after: NO LINE OF EITHER SIDE IS LOST (against the joined tree 0 removed, 116 added; against the frame 0 removed, 119 added), the file parses, the drift guard reads it green. (a) by N-56 point 3 (b): 38 minted pages, the lane's side, then minted again: 37 EQUAL THE JOINED TREE'S COPIES; the index adds the frame's 14 lines alone; the frame's 14 pages added. FOUR PAGES OF THE HOUSES MOVED, `look-houses-institutions-{city,thorp,players-city,players-thorp}.html`: one sentence each, THE DOORS' (merge 6, `src/copy/sectionHelp.js`, the closed Realm): "The badge says who put it here: you, the living world, or a dependency." becomes "The badge says who put it here: you or a dependency." MERGE 6 LEFT THEM STALE: the drift guard was not in merge 6's run. The commit hook changed nothing | 13 files by name, 20:00 to 20:05 UTC: the 5 test files the merge changes, the two resolved test files, `organicDevices`, `organicOneForm`, `dossierMountRegistry.walker`, `presumedThings.walker`, the anchors' walker and the manifest's test: 10 green, 3 red (260 of 265 tests green); below | at the push |
+
+### Merge 7: the three red files
+
+| file | the failing case | class |
+|---|---|---|
+| `tests/lint/negativeAssertionAnchor.walker.test.js` | merge 6's rows AND 23 MORE in three of the frame's files: `tests/ui/dossierBarLive.test.jsx` (8), `tests/ui/dossierRailLive.test.jsx` (8), `tests/ui/sectionListLive.test.jsx` (7) | THE FRAME'S LANE'S: the same three files and counts red at its tip `49691ff02d` (run alone in a scratch worktree, 20:05 UTC) |
+| `tests/lint/presumedThings.walker.test.js` | the doors' two arms | as at merge 6 |
+| `tests/lint/mutationCoverageManifest.test.js` | 11 files | as at merge 6 |
+
 ## THE STOPS (FIFTH JOIN 2)
 
 THE FRAME'S MERGE (N-60 point 5 (g)), `lane/dossier-look-frame-2026-12-11` at `49691ff02d05e5343d1f8b2db099e039b7793902`
@@ -126,18 +138,24 @@ foodBalance.coveragePct"), one file, `src/pdf/lib/headlines.js`: CARRIED. No pic
 (`git diff c4e4d777d6^ c4e4d777d6` applies in reverse to the joined tree's index, `git apply --check -R`, read at 19:20
 UTC on `d088e61b96`).
 
-## RESUME PLAN (FIFTH JOIN 2; a successor starts here alone)
+## RESUME PLAN (FIFTH JOIN 2; CLOSED AT ITS LINE, 2026-12-13; a successor starts here alone)
 
-1. As FIFTH JOIN 1's plan, step 1. Then read this section.
-2. MADE AND PUSHED: merges 3 (the houses') and 4 (the people's), their rows above; N-60 point 5 (a)'s measure, above.
-3. STOPPED: the frame's merge, on the kit's two files (THE STOPS above), sent to the chair at the STOP; it waits for a
-   resolution worded by the chair (read the record's entries newer than 19:33 UTC that name the join).
-4. NEXT: the doors' at `bda96c8b2d840c705cd473fd6713cfb075d04708` (clean by `git merge-tree`); the frame's again on the
-   chair's word; the lane of the join's cures only at a sha a later entry names; one set of runs after the last merge.
-5. THE CHAIR'S MESSAGE OF 19:27 UTC (N-73), read at 19:38 UTC: merge 3 held; merge 3's two new reds classed (the anchors, a
-   lane's defect for the join's next cures; `organicHousesTowns`, a meeting's red not classed yet); THE ONE SET OF RUNS
-   COVERS `tests/architecture/` AND SAYS SO IN ITS TABLE (JOIN CURES 1 found `factHomesLazy` 2 and `engineCoreLazyEdge` 2
-   red at `c1c205e7c6`); the join-cures lane is named by sha in a later entry when its seven units close.
+1. As FIFTH JOIN 1's plan, step 1. Then read this section, and the record's entries newer than N-74 that name the join.
+2. MADE AND PUSHED, each by the chair's order: merges 3 (the houses'), 4 (the people's), 6 (the doors') and 7 (the frame's,
+   after its STOP was ruled by N-74 point 3); N-60 point 5 (a)'s measure, ruled by N-74 point 4. Every row above. The
+   order of N-66 point 1 (a) to (c) is WHOLE.
+3. NOT REACHED: N-66 point 1 (e), THE ONE SET OF RUNS on the joined tree (the tip after merge 7), as FIFTH JOIN 1's start
+   file words it: `tests/lint`, `tests/security` and `tests/architecture/` whole (N-73: and the table says so); every
+   directory of `tests` that holds a file a merged lane changed, whole (by merges 1 to 7: build, components, copy,
+   design, domain, foundry, generators, helpers, joins, lib, pdf, ui, and any more `git diff --name-only
+   cdd43784ba HEAD -- tests` shows); `npm run build`, then `VERIFY_DIST=1` on `tests/build`; FIRST PAINT by
+   `tests/build/vendorPdfLazy.test.js`'s functions (FIFTH JOIN 1's figures are the base's and merge 5's). One heavy run
+   at a time, each to its own log, the turn kept by foreground waits under ten minutes; `tests/lint` alone took 22
+   minutes. Read the reds by file against FIFTH JOIN 1's table and the merge rows above.
+4. NOT BEFORE A LATER ENTRY NAMES IT BY SHA: `lane/join-cures-2026-12-13` (N-66 point 1 (d), N-74 point 5).
+5. The chair's rulings of this seat: N-73 (merge 3 held; its two reds classed; `tests/architecture/` in the runs); N-74
+   (merge 4 held, its reds classed; the kit's two files ruled; the measure ruled). The reds this seat added to the
+   table and sent: merge 6's two of the doors', the people's three manifest rows, merge 7's 23 anchors of the frame.
 
 # FIFTH JOIN 1: STATE (kept current at every push)
 
