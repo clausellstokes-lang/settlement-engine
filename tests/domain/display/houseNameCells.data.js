@@ -324,9 +324,8 @@ export const HOUSE_NAME_CELLS = Object.freeze({
 
 /** The cultures whose NEW and RULED cells wait whole: unit 5 builds them one culture a commit, in the order South-Asian-,
  * East-Asian-, Arabic-, Mesoamerican-, Steppe-inspired (START-NAMES-BUILD-2 step 5 (b)). */
-export const NOT_YET_BUILT = Object.freeze(['steppe']);
+export const NOT_YET_BUILT = Object.freeze([]);
 
-const LEAF_TEST = "the leaf's test, churchLinesElsewhere.test.js, N-8 point 4 (c): two rows never print one name in one culture (a STOP sent to the chair, 2026-12-13)";
 const CREMATION = "the South Asian cremation rungs: the names' builder's step 6 (START-NAMES-ROWS-BUILD-1 point 5)";
 const WALKER_AFTER = "presumedThings.walker, ARM 1, after the walkers' amendment (N-31 point 6): its twin \"a permanent underground market\" names the thing market, which its house's stored name does not answer for the books";
 const WALKER_THINGS = "presumedThings.walker, ARM 1: its twins (or its face) name a thing (temple, clergy) that its house's stored name does not answer for the books; it waits as the East-Asian-inspired Black market bazaar does";
@@ -396,10 +395,17 @@ export const WAITING = Object.freeze({
     'Shipyard': 'N-20 point 11 (d): the Canoe yard waits on its lines and prints as today',
   }),
   steppe: Object.freeze({
-    'Alehouse': LEAF_TEST,
-    'Ale house': LEAF_TEST,
-    'Graveyard': LEAF_TEST,
-    'Parish burial grounds': LEAF_TEST,
+    'Alehouse': LINES,
+    'Ale house': LINES,
+    'Coaching inn': LINES,
+    'Graveyard': LINES,
+    'Parish burial grounds': LINES,
+    'Burial grounds and charnel house': LINES,
+    'Cathedral (10,000+ only)': LINES,
+    'Great cathedral': LINES,
+    'Bardic college': LINES,
+    'Gladiatorial school': LINES,
+    'Colosseum/arena': LINES,
   }),
 });
 
@@ -512,6 +518,29 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Brothel (red light district)': /\bred[- ]light\b/i,
     'Red light district': /\bred[- ]light\b/i,
   }),
+  steppe: Object.freeze({
+    'International trade center': /\binternational\b/i,
+    'Wayside shrine': /\b(at the parish edge|left at the shrine|the edge of the parish|where the parish ends|a small shrine by the road|wayside shrine)\b/i,
+    'Lord\'s reeve': /\breeve\b/i,
+    'Lord\'s steward': /\b(collects rents|the rents|takes in rent|rental rolls|manor authority|the manor's|noble authority|the noble's will|bound village|bound to it)\b/i,
+    'Lord\'s appointee': /\b(noble authority|noble warrant)\b/i,
+    'Noble governor': /\b(royal or ducal appointee|king or duke|noble'?s? fief|the crown or great noble house|noble administration|noble patronage|noble court circles)\b/i,
+    'Town council': /\b(a council of prominent citizens|a loose council of leading citizens|the town's notables gather|market charter|the charter, rolls, and civic archive)\b/i,
+    'Democratic assembly': /\b(a citizen assembly|eligible voters|eligible citizens|citizen grievances|citizens can speak|citizen registration|register as a citizen|an assembly of citizens|those entitled to vote|a citizens' assembly)\b/i,
+    'Royal seat': /\b(the crown's own seat of government|in the crown's name|royal administration|the crown|through a royal governor|a viceroy)\b/i,
+    'Advanced water infrastructure': /\b(aqueducts|standpipes)\b/i,
+    'Town hall': /\bbefore a magistrate\b/i,
+    'City hall': /\b(lower magistrates|impressive civic building)\b/i,
+    'Courthouse': /\b(borough court|the borough's court)\b/i,
+    'Multiple courthouses': /\b(ecclesiastical|for the church)\b/i,
+    'Multiple court buildings': /\b(ecclesiastical|lower magistrate courts)\b/i,
+    'Workhouse': /\bworkhouses?\b/i,
+    'Free company hall': /\bfree compan\w*/i,
+    'Rookery': /\brook\w*\b/i,
+    'Opera house': /\bopera\b/i,
+    'Brothel (red light district)': /\bred[- ]light\b/i,
+    'Red light district': /\bred[- ]light\b/i,
+  }),
 });
 
 /** A face's role word that follows a built row, by culture and the stored title (the readers' faces as N-20 point 11
@@ -551,6 +580,16 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the magistrate': 'the judge',
     'the reeve': 'the tribute collector',
     'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
+  steppe: Object.freeze({
+    'the chief magistrate': 'the chief judge',
+    'the first councillor': 'the first of the clans',
+    'the impresario': 'the master of the hall',
+    'the lord\'s appointee': 'the khan\'s appointee',
+    'the magistrate': 'the judge',
+    'the rookery boss': 'the loft boss',
+    'the speaker of the assembly': 'the speaker of the great assembly',
     'the workhouse master': 'the labour-house master',
   }),
 });
