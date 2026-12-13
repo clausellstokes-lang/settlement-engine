@@ -10,9 +10,8 @@ import { View, Text } from '@react-pdf/renderer';
 import { Callout } from '../primitives/Callout.jsx';
 import { type, palette, pt, space } from '../theme.js';
 import { boostWords, rulingHeadOf } from '../../data/people/dmPowerLines.js';
-// ROUND THREE, ruling (a): a person's house is printed by its label, the one display leaf the page reads; NAMES BUILD 1,
-// unit 2 (CN-4): through the door, handed the print's record.
-import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
+// ROUND THREE, ruling (a): a person's house is printed by its label, the one display leaf the page reads.
+import { institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
 
 const PLACE = Object.freeze({ 1: 'Head', 2: 'Second', 3: 'Third', steward: 'Steward' });
 const RANK_WORD = Object.freeze({ 1: 'first', 2: 'second', 3: 'third' });
@@ -29,8 +28,8 @@ const headStyle = { ...type.label, color: palette.gold, fontSize: pt['8'], margi
 const rowStyle = { ...type.body, fontSize: pt['9'] };
 const lineStyle = { ...type.body, fontSize: pt['9'], fontStyle: 'italic', marginLeft: 8, marginBottom: 2 };
 
-/** @param {{ dm?: ReturnType<typeof import('../../domain/people/patronage.js').dmPowerViewOf>, settlement?: unknown }} props */
-export function WhoRunsThisTown({ dm, settlement }) {
+/** @param {{ dm?: ReturnType<typeof import('../../domain/people/patronage.js').dmPowerViewOf> }} props */
+export function WhoRunsThisTown({ dm }) {
   if (!dm) return null;
   // ⛔ NO WRAPPER AROUND THE CALLOUT (PDF-FOOT, the fifteenth chair's ruling, 2026-12-05). A View holding only this
   // breakable Callout, begun so near the page foot that none of the Callout's children fit, made react-pdf
@@ -59,10 +58,10 @@ export function WhoRunsThisTown({ dm, settlement }) {
             <Text style={rowStyle}>{`${g.guild}${g.boss ? ` · led by ${g.boss.name}${titleAfter(g.boss)}` : ''}`}</Text>
             {g.handlers.map((h) => (
               <View key={h.id} style={{ marginLeft: 8 }}>
-                <Text style={rowStyle}>{`handled by ${h.name}${titleAfter(h)}${h.house ? ` (${institutionHouseLabelShownIn(h.house, /** @type {never} */ (settlement))})` : ''}`}</Text>
+                <Text style={rowStyle}>{`handled by ${h.name}${titleAfter(h)}${h.house ? ` (${institutionHouseLabel(h.house)})` : ''}`}</Text>
                 {h.agents.map((a) => (
                   <Text key={a.id} style={{ ...rowStyle, marginLeft: 8 }}>
-                    {`${a.name}${titleAfter(a)}${a.house ? ` (${institutionHouseLabelShownIn(a.house, /** @type {never} */ (settlement))})` : ''} · brings ${a.brings}${a.tie ? ` · ${a.tie}` : ''}`}
+                    {`${a.name}${titleAfter(a)}${a.house ? ` (${institutionHouseLabel(a.house)})` : ''} · brings ${a.brings}${a.tie ? ` · ${a.tie}` : ''}`}
                   </Text>
                 ))}
               </View>
@@ -72,7 +71,7 @@ export function WhoRunsThisTown({ dm, settlement }) {
 
         {dm.fronts.length > 0 && <Text style={headStyle}>THE FRONTS</Text>}
         {dm.fronts.map((f) => (
-          <Text key={f.id} style={rowStyle}>{`${institutionHouseLabelShownIn(f.house, /** @type {never} */ (settlement))} · ${f.name} · fronts for ${f.guild}${f.handler ? ` · handled by ${f.handler}` : ''}`}</Text>
+          <Text key={f.id} style={rowStyle}>{`${institutionHouseLabel(f.house)} · ${f.name} · fronts for ${f.guild}${f.handler ? ` · handled by ${f.handler}` : ''}`}</Text>
         ))}
 
         <Text style={headStyle}>THE HALL</Text>
