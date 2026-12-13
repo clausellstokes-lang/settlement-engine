@@ -224,3 +224,53 @@ They stand until an entry here rules otherwise.
       whether one did.
   - 6. THE COUNT IS SIX. Two seats have not sent their bases at this entry, SOUTH ASIAN BUILD 2 and ENGINE STEP 6;
     ASIAN MEASURE 1's and LOOK HOUSES 11's stand at N-3 and N-4.
+- **N-6 PUSH 5 LANDED; SOUTH ASIAN BUILD 2'S BASE HELD, ITS TESTS-ONLY COMMIT READ, AND ITS STOP ON THE HOUSE'S NAME
+  RULED; ENGINE STEP 6'S BASE HELD; STAPLE BUILD 3'S CITATION PUSHED; EVERY SEAT'S BASE NOW STANDS (written 03:40 UTC
+  on 2026-12-13).**
+  - 1. PUSH 5 LANDED at 03:38 UTC: the record's remote equal to its head at `ef9d75cd4059` (N-5). The hook exited 0.
+  - 2. SOUTH ASIAN BUILD 2 (queued 03:36:47 UTC). ITS BASE HELD: its tip `201d400cd7` read by name; the push gates at
+    167, 1113 and 0 errors; both walkers green; the seven reds of U1b (1)'s holders exactly as its predecessor left
+    them. ACCEPTED by message at 03:41 UTC.
+    - U1b (1) PUSHED `ed92f2f6f`, tests only. THE DIFF READ BY THE CHAIR, which closes the signing of E-157 point 3:
+      the two holders' expected lines take the culture's words in their town of the five, and the six keep the line as
+      written; the prose register's one row is re-keyed by hand to its new source text, and nothing is regenerated.
+      The register's three cases red at the base stay red as the base's.
+    - ITS STOP: the house named "Druid Circle" has no home at print at the label seam. The seam takes a house or its
+      name and never the record, and 55 files call it. Over the 120 births the stored name prints in 3 towns of the
+      five, on six surfaces: Institutions, Services and Power of the Systems group, the people's cards, and the
+      print's Institutions and Notable people.
+  - 3. RULED at 03:41 UTC, under the deferral, by message and here: A THIN TWIN IN THE LEAF.
+    - ONE function in `src/domain/display/churchLinesElsewhere.js` takes the house or its name and the record, and
+      returns the seam's own name read through the same gate. In a town of the five "Druid Circle" prints "Grove
+      Circle", one declared phrase; a record that names no culture, or one of the six, prints as stored. THE SEAM'S
+      OWN FILE AND ITS 55 CALLERS ARE NOT EDITED: the look's lanes call it, and a join must not meet it changed.
+    - It is read at the six surfaces, each with the record it already holds. There, a list ordered A to Z by a house's
+      printed name is ordered by the name as printed (the owner's rule on order reads the printed name); a search that
+      matches a house's name matches the name as printed; ids, keys and anchors stay on the stored name.
+    - Every other caller of the seam that prints a house's name to a reader goes into the lane's STATE by file and
+      surface, NAMED AND NOT BUILT. The look's twins that print it go under FOR THE JOIN.
+    - ITS PROOF: red first, an arm over the six surfaces in one town of the five that holds the house, and one
+      European control; a plant; both walkers; over the 120 births, the towns of the five that print the stored name,
+      3 to 0, the control unchanged.
+    - A surface that holds no record where it prints the name is named alone in STATE, and the rest is built.
+  - 4. THE TIE SENTENCES, RULED IN. The seat found the role word printing in a tie's sentence ("the senior abbot"),
+    one line under a tie label that E-157 point 4 (b) already rules. It is the same residue of the same ruled change:
+    one phrase per word in the leaf, through the same gate with its twin, on the relationships' surface and the print,
+    in the same commit as the role word on the tie labels. Its proof counts the sentences it moves over the 120
+    births.
+  - 5. ENGINE STEP 6'S BASE HELD (queued 03:36:59 UTC; it asks nothing): its tip `c96026e7cf` read by name, its
+    checkout on it letter for letter; the 19 gate files with `supplyPrintedNames`, `goodBuckets` and the four walkers,
+    1,089 passed and 14 failed, the 14 being the walker's 9 and the signed five and no other; the walker's 22 red
+    identities equal to the list held, letter for letter; of the 54 files that import the trade list's display and the
+    layer guard, the base's four reds and no other; the push gates at 167, 1113 and 0 errors. Its STATE held no md5 of
+    the case titles to compare with; it recorded them now, its source being equal to its predecessor's close but for
+    three docs files. Its one docs line is next.
+  - 6. STAPLE BUILD 3, STEP 1 PUSHED `cd9be397ba` (queued 03:38:19 UTC; it asks nothing): the culture register's note
+    cites U1's own commit `c139d6af47`, a comment only; the register's case green; the hook at exit 0. ACCEPTED.
+    - THE ORDER OF N-5 POINT 5, AMENDED: the seat's message says it goes on to U4 again, and N-5 landed fifteen
+      seconds after that message. If U4 again was in hand when the ruling reached the seat, STEP 1b (the measure of
+      the mill's withdrawal) and its cure follow U4 again directly, before the merge of the engine's goods. The two
+      causes stay in commits of their own either way.
+  - 7. EVERY SEAT'S BASE NOW STANDS, each with the line that it holds its seating message: ASIAN MEASURE 1 (N-3), LOOK
+    HOUSES 11 (N-4), SERVER-VEIL 23 and STAPLE BUILD 3 (N-5), SOUTH ASIAN BUILD 2 and ENGINE STEP 6 (this entry). THE
+    COUNT IS SIX.
