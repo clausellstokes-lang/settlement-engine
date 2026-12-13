@@ -86,27 +86,43 @@ WORDS A VISITOR WILL READ (the owner's veto), old beside new, on the houses' sam
 "Stability", "Public legitimacy", "The seat" and the rest) now ends in one colon; a service's or a house's "Vulnerable" now reads
 "Trade dependent" or "Strained" by its needs. No other word moves.
 
+## UNIT 5, THE PICTURES (CONFIRMED, the commit is this section's own; FOR THE CHAIR TO LOOK AT AND SEND)
+Unit 4 SIGNED by the chair (its message of 04:21 UTC: kit labels' colons 295 on institutions and 19 on power, "Vulnerable" in
+56 places to "Trade dependent" 50 and "Strained" 6, K7's one rule; the drift guard's red stands as named for the joiner).
+THE PICTURES, in `pictures/unit5/` beside this file, with a README in a person's words: Chromium, deviceScaleFactor 2, at 1440
+(old above new) and 390 (old left, new right); old the lane at `ff035b0a22`, new at `29a3c65f1c`; the city's owner's sample
+pages, served locally with the site's fonts and textures (a scratch server and script, outside the repository):
+`services-rows-status-word`, `institutions-house-state-word-and-labels`, `power-roster-row-verb-line`, `power-labels`, each
+`-old-new-1440.png` and `-old-new-390.png`. K7 MEASURED (the lead line holding the verb "Holds power", a roster row of "The
+powers"): 44 px to 26.1 px at 1440; 67.3 px to 46.6 px at 390 (two lines). The city has no Services head with a disrupted
+count, so no picture shows "N disrupted"; the README says so.
+FOR THE JOINER (the chair's message of 04:21 UTC, point 4): the owner's newer word of 2026-12-13 (the record's N-8) is that a
+house prints its culture's name through one door at print; the look's twins that print a house's name take that door at the
+join. Nothing for this lane to build.
+
 ## FOR THE OWNER (LOOK HOUSES 11)
 - The houses' twelve sample pages minted again (unit 4): the owner's colon on the kit labels, his W2 words, K7's rule.
 
 ## FOR THE OWNER'S SIGNING (LOOK HOUSES 11)
 - The two guards' moved pins of unit 3 (above), as E-156 point 3 rules them: pins moved with the ruled change.
-- UNIT 4'S TWELVE PAGES, old beside new as its table gives them, FOR THE CHAIR'S SIGNING on the commit's diff.
+- UNIT 4'S TWELVE PAGES: SIGNED by the chair (04:21 UTC).
+- UNIT 5'S PICTURES: for the chair to look at and send to the owner.
 
 ## FOR THE JOINER (LOOK HOUSES 11)
 - The houses' signing list is stale at 202 since unit 1; the look's list at `9d2ea580ea` holds at this lane's tip (EQUAL at 277);
   the joiner takes the look's list and adds what this lane's units moved, as signed (N-4 point 3).
 - `supplyLineWordSurfaces` is red here on the Economics twin, which this lane keeps as it held it; green on the look's lane.
 - The samples' drift guard is red here on 37 look pages (stale since unit 1's sheet); the joiner takes the look's own minted pages.
+- N-8: a house prints its culture's name through one door at print; the look's twins that print a house's name take that door at the join.
 
 ## RESUME PLAN (LOOK HOUSES 11; a successor can start here alone)
 1. Fetch this branch by name and stand at its tip; `npm ci`; the signing check as N-4 rules it (the tool's red set against the
    look's list at `9d2ea580ea`, EQUAL at 277; feed the tool a raw vitest log of its two tests with a scratch copy of the look's
    list beside a copy of the tool). Read this section and the chair's entries newer than this commit that name the houses.
-2. DONE: units 1, 2 (accepted, N-1 point 4), 3 (`12357018bb`, not yet read by the chair) and 4 (this commit, sent FOR THE
-   CHAIR'S SIGNING; its message ended the turn).
-3. NEXT: read the chair's ruling of unit 4 on the record (and of unit 3); a ruling against unit 4 is built before unit 5.
-4. THEN UNIT 5, the pictures, as the start file orders, pushed alone for the chair to look at and send.
+2. DONE: units 1, 2 (accepted, N-1 point 4), 3 (`12357018bb`, read by the chair), 4 (`29a3c65f1c`, SIGNED) and 5 (this
+   commit, the pictures, sent for the chair to look at; its message ended the turn).
+3. NEXT: nothing is owed by the start file. Read the chair's entries newer than this commit that name the houses; a ruling on
+   the pictures binds as a unit.
 
 # LOOK HOUSES 10 (the eighteenth chair; `git rev-parse HEAD` at seating: ff035b0a2260454dbfb07842972ca29dfd6d9f77, read equal to `lane/dossier-look-houses-2026-12-11` by name at 01:15 UTC on 2026-12-13; the record at de2560305; the look's lane at 9d2ea580ea)
 
