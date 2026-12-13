@@ -1,7 +1,8 @@
-PLAIN MEASURE 1: the start file (a MEASURE seat of the nineteenth chair: the owner's word of 2026-12-13 that THE APP
-DOES NOT SPEAK OF ITSELF, N-90: every sentence a person can see is counted and classed, each sentence of the machinery
-gets a proposal, and the guard is designed and measured; NO BUILD: it changes nothing of the product and no test;
-written 21:19 UTC on 2026-12-13)
+PLAIN MEASURE 1: the start file (a MEASURE seat of the nineteenth chair: the owner's words of 2026-12-13 that THE APP
+DOES NOT SPEAK OF ITSELF, N-90, and that this work is COMPREHENSIVE AND EXHAUSTIVE, N-91: every text a person can
+read, on every surface, is counted and classed; each sentence of the machinery gets a proposal; the machinery's words
+inside a town's content are measured; the guard is designed and measured; NO BUILD: it changes nothing of the product
+and no test; written 21:23 UTC on 2026-12-13, in place of the file of 21:19 UTC, which no seat read)
 
 You are PLAIN MEASURE 1, a measure seat of the nineteenth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
@@ -13,70 +14,105 @@ explicit refspec `git push origin HEAD:refs/heads/lane/plain-surface-2026-12-13`
 EVER. Read `docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`)
 whole: it binds you, its points 9 and 15 above all.
 
-READ, in this order: COMMON whole; this file; of the chair's file on the record, N-90 whole (THE RULE, which this file
-does not repeat), N-77 points 1 and 2 (THE RELEASE BAR, which binds you: good enough for release, not perfection), the
-entry that seats you, and every entry newer than this file that names your seat or your lane; the words' rule book
-COMMON point 9 names; `src/copy/sectionHelp.js` with its head note, which holds the owner's earlier word on the pills.
+READ, in this order: COMMON whole; this file; of the chair's file on the record, N-90 and N-91 whole (THE RULE and its
+reach, which this file does not repeat), the entry that seats you, and every entry newer than this file that names
+your seat or your lane; the words' rule book COMMON point 9 names; `src/copy/sectionHelp.js` with its head note, which
+holds the owner's earlier word on the pills.
+
+THE OWNER'S WORD ON YOUR REACH: COMPREHENSIVE AND EXHAUSTIVE. No surface a person can read is left out because it is
+small, late, rare or hard to reach. What you cannot reach is NAMED, with why, and counted as not reached: it is never
+passed over in silence. THE RELEASE BAR (N-77) bounds what is BUILT after you; it does not bound what you COUNT.
 
 WHAT YOU MAKE: ONE TABLE AND ITS TOOL, and nothing of the product. Your STATE is
 `docs/chair/2026-12-13/nineteenth/plain-surface/STATE.md`; your tool and its output live beside it. The tool is a
-script a successor can run again on a later tree with one command; it reads source and writes the table; it needs no
-browser.
+script a successor can run again on a later tree with one command; it reads source and writes the table. The rendered
+check of unit 4 has its own small script beside it.
 
-YOUR UNITS, each pushed alone.
+YOUR UNITS, IN THE ORDER OF WORTH, each pushed alone, so that a builder can begin on the first screens while you
+measure the rest.
 
 1. STEP 1, THE BASE, your first message, which asks nothing: the lane made at the commit you were given; `npm ci`; the
    three push gates; one line saying you hold your seating message.
 
-2. THE CENSUS: EVERY TEXT A PERSON CAN SEE, AND WHOSE VOICE IT IS. (a) The copy files under `src/copy/`, every one.
-   (b) The text written in the screens themselves: the text of the components and the pages, and every string handed
-   to a part that prints it (a title, a label, a placeholder, a tooltip, an empty state, a toast, a dialog). (c) The
-   app's own words printed from data files (a closed door's line, a tier's hint, a caption of an export). (d) NOT
-   COUNTED, and said so by count: the town's own voice (what a generator writes of a settlement, its people and its
-   houses), the screen readers' labels, the admin's pages, tests, comments. For each counted row: the file, the key or
-   the line, the text, the surface it prints on (the page and the place on it, as far as the source says), and ITS
-   KIND, one of: a LABEL; an ACTION; a STATE; an ERROR WITH ITS REMEDY; a PROMISE (a price, a consent, what a share
-   shows, the Terms); HELP IN ITS HOME (the Guide; a pill); SELLING IN ITS HOME (the landing page, the pricing page);
-   or MACHINERY, with its sort as N-90 point 1 (c) lists them. Counts by kind and by surface. A row you cannot class
-   is its own kind, UNSURE, with one line why; do not force it.
+2. THE CENSUS OF THE APP'S VOICE, EVERY SURFACE. (a) The copy files under `src/copy/`, every one. (b) The text written
+   in the screens themselves: every component and every page: the text between tags, every string handed to a part
+   that prints it (a title, a label, a placeholder, a tooltip, an empty state, a toast, a dialog, a banner, a badge),
+   and every sentence built from pieces. (c) The app's own words printed from data files (a closed door's line, a
+   tier's hint, a caption). (d) THE EXPORTS: every heading, caption, label and note that an export of any form prints
+   and that is the app's and not the town's. (e) THE E-MAILS the product sends, wherever their words live in the
+   repository: counted and proposed; a change under `supabase` or on the hosted side is the owner's to apply and is
+   listed for him apart. (f) What stands outside the site: the titles a browser's tab shows, the descriptions a search
+   engine or a shared link shows, the manifest's words. (g) The error screens and the page that is not found. (h) The
+   admin's pages: counted apart, proposed last. (i) The screen readers' labels: counted apart; they stay; listed only
+   where one names the machinery. NOT COUNTED: tests and comments. For each row: the file, the key or the line, the
+   text, the surface it prints on (the page and the place on it, as far as the source says), and ITS KIND, one of: a
+   LABEL; an ACTION; a STATE; an ERROR WITH ITS REMEDY; a PROMISE (a price, a consent, what a share shows, the Terms);
+   HELP IN ITS HOME (the Guide; a pill); SELLING IN ITS HOME (the landing page, the pricing page); or MACHINERY, with
+   its sort as N-90 point 1 (c) lists them. Counts by kind and by surface. A row you cannot class is its own kind,
+   UNSURE, with one line why; do not force it.
 
-3. THE PROPOSAL, for every row of MACHINERY and every row longer than its kind needs: one of GONE; A LABEL IN ITS
-   PLACE (the label named, and the control it belongs to); SHORTER (old beside new, the new at most one short
-   sentence); MOVED TO THE GUIDE (where). For a state while a thing runs: what shows today while it runs (motion, a
-   word, the steps), so that the chair can see a forecast's removal leaves the state in place. For errors: old beside
-   new. WHAT MUST STAY, each with its reason in a few words: a sentence where a person must act or must wait before
-   acting; a promise. THE TWO SENTENCES N-90 POINT 3 NAMES head the table. You write the new words plainly: no
-   ornament, no figure of speech, no "we", no word for the machinery.
+3. THE PROPOSAL FOR THE FIRST SCREENS, pushed as soon as it stands: the landing page, the page that makes a
+   settlement, the sign-in and its pages, a dossier's page (its tabs' and sections' names, its pills, every word of
+   the app's that stands in a town's content), the first-run's words. For every row of MACHINERY and every row longer
+   than its kind needs: one of GONE; A LABEL IN ITS PLACE (the label named, and the control it belongs to); SHORTER
+   (old beside new, the new at most one short sentence); MOVED TO THE GUIDE (where). For a state while a thing runs:
+   what shows today while it runs (motion, a word, the steps), so that the chair can see a forecast's removal leaves
+   the state in place. For errors: old beside new. WHAT MUST STAY, each with its reason in a few words: a sentence
+   where a person must act or must wait before acting; a promise. THE TWO SENTENCES N-90 POINT 3 NAMES head the table.
+   EVERY PILL is held to the owner's word of 2026-11-02 and to N-90 (never of the page): which red, old beside new.
+   You write the new words plainly: no ornament, no figure of speech, no "we", no word for the machinery.
 
-4. ONE WORD FOR ONE THING: the nouns the surface uses for a settlement and the verbs it uses for making one, the names
+4. THE RENDERED CHECK, so that nothing built at run time is missed: with the browser your container has, on every page
+   the repository's own browser suite can reach, signed out and signed in by the suite's own means, in each state the
+   suite already makes (empty, filled, an error it can make), the text a person can see is taken from the page, and
+   each sentence is matched to a row of the census. A sentence that meets no row is a row the census missed: found in
+   the source and added. The count of rows so found, by page; the pages and states NOT REACHED, by name.
+
+5. THE PROPOSAL FOR EVERYTHING ELSE, in the form of unit 3: every remaining page and dialog; THE GUIDE ITSELF,
+   instruction's own home, held to the owner's word (curt, simple, single): each of its sections kept, shorter or
+   gone, old beside new, where it says a thing twice, says what the screen already shows, or runs past what a person
+   needs at the start; the pricing page, the footer and the support page in the same plain voice; the exports; the
+   e-mails; what stands outside the site; the admin's pages last.
+
+6. THE MACHINERY'S WORDS INSIDE A TOWN'S CONTENT. The town's own voice is not rewritten here: IT IS MEASURED. Over the
+   test towns the repository already makes (say which set and how many), across a settlement's page, its people's
+   cards, its houses' rows and its exports, every printed sentence or entry that: (i) names the machinery (the
+   simulation, the generator, a seed, a tier by its number, a setting, a slider, a priority, the engine, a model);
+   (ii) speaks to the reader as the app does (you can; see the tab; press); (iii) carries a tool's mark: a raw key or
+   id, a code's token, an underscore, a bracketed cause or condition after an entry's name, a figure with more places
+   than a person would say; (iv) reads as a form's field and not as a town's line. Counted by sort and by where it
+   prints, five examples of each, and the writer of each sort by file. FOR THE CHAIR'S RULING: you propose no sentence
+   here, only the count and, in one line each, the shape of the cheapest cure.
+
+7. ONE WORD FOR ONE THING: the nouns the surface uses for a settlement and the verbs it uses for making one, the names
    it uses for what makes it, each with its count and its surfaces; ONE of each proposed, with the count of rows the
    choice would move. The product's own name is not a row.
 
-5. THE GUARD, DESIGNED AND MEASURED, NOT BUILT. (a) What holds the surface's words today: each test or scanner that
+8. THE GUARD, DESIGNED AND MEASURED, NOT BUILT. (a) What holds the surface's words today: each test or scanner that
    reads on-screen text (the pills' test and its rule; any rule on the copy files), by file, with its rule in a line.
-   (b) Which holders a removal or a rewrite of unit 3 would red, by name (a twin that pins a sentence, a count, a
-   picture baseline): the list the builder will need. (c) THE CHEAPEST WALKER THAT HOLDS N-90: its rule book on one
-   page (what it reads, what it reds, its register shrink-only), and ITS FIGURE ON TODAY'S TREE by your tool: how many
-   rows it would red at its birth (the register's size before the build) and how many after unit 3's proposals (the
-   size the build should leave). (d) The pills' test widened to every word for a part of the screen: which pills red
-   today.
+   (b) Which holders a removal or a rewrite would red, by name (a twin that pins a sentence, a count, a picture
+   baseline): the list the builder will need. (c) THE CHEAPEST WALKER THAT HOLDS N-90 OVER EVERY SURFACE OF UNIT 2,
+   and a second over the sorts of unit 6 on the test towns: each one's rule book on one page (what it reads, what it
+   reds, its register shrink-only), and ITS FIGURE ON TODAY'S TREE by your tool: how many rows it would red at its
+   birth and how many after your proposals. (d) The pills' test widened to every word for a part of the screen: which
+   pills red today.
 
-6. THE CLOSE: the table's counts in your message (one table); FOR THE BUILDER, the order you would build in (first
-   screens first: the landing page, the Create page, the sign-in; then the dossier; then the rest), sized by rows; FOR
-   THE OWNER, the twenty rows a visitor meets first, old beside new, in plain words.
+9. THE CLOSE: the table's counts in your message (one table); what was NOT REACHED, by name; FOR THE BUILDER, the
+   order you would build in, sized by rows; FOR THE OWNER, the twenty rows a visitor meets first, old beside new, in
+   plain words.
 
 WHAT YOU DO NOT DO: you change no source and no test; you propose no change of layout beyond a label for a control
 that exists (where a sentence stands in for a control that does not exist, say so in one line: the chair rules it);
-you judge no sentence of the town's own voice; you run no browser census (the source is the measure; a surface you
-cannot place from the source is marked so).
+you rewrite no sentence of the town's own voice.
 
 BESIDE YOU, none of it yours: the joiner on `lane/fifth-join-2026-12-13` and the builder of the join's cures; every
 builder and reader the record names. You write to no lane but your own and message none but the chair.
 
-YOUR LINE IS READ BOTH WAYS: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to
+YOUR LINE IS READ BOTH WAYS: 350,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to
 you, whichever comes first. Before each unit, add its estimate to your figure; if the unit would cross the line, close
-first with a RESUME PLAN that names it. One heavy run at a time. A MESSAGE OF YOURS THAT ASKS THE CHAIR'S WORD AS A
-GATE ENDS YOUR TURN ONCE SENT. YOUR MESSAGES, each at most 300 words and one table: the first (step 1); a STOP at
-once; one line at each push; the close. End each with one line, `context, by my estimate: <figure>`. Your close:
-`PLAIN MEASURE 1 MEASURED <sha>`, with the remote equal to the head and nothing unpushed. Your STATE ends with a
-RESUME PLAN from which a builder starts alone. Every time you write comes from `date -u`.
+first with a RESUME PLAN that names it: A SUCCESSOR CARRIES THE COUNT ON, and nothing is dropped to fit a line. One
+heavy run at a time. A MESSAGE OF YOURS THAT ASKS THE CHAIR'S WORD AS A GATE ENDS YOUR TURN ONCE SENT. YOUR MESSAGES,
+each at most 300 words and one table: the first (step 1); a STOP at once; one line at each push, and at unit 3's push
+its table's counts; the close. End each with one line, `context, by my estimate: <figure>`. Your close: `PLAIN MEASURE
+1 MEASURED <sha>` (which units are pushed), with the remote equal to the head and nothing unpushed. Your STATE ends
+with a RESUME PLAN from which a successor or a builder starts alone. Every time you write comes from `date -u`.

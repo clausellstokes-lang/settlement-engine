@@ -7789,3 +7789,26 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     STEP 16. THE PEOPLE'S VOICES are the town's voice and stand as ruled; their builder is bound by point 1 (e).
   - 6. THE CHAIR'S FIRST COUNT, rough, on the joined tree: the main copy file holds 1,119 strings, 347 of them of nine
     words or more; five more copy files and the screens' own text are not yet counted.
+
+- **N-91 THE OWNER'S WORD ON THE PLAIN SURFACE: COMPREHENSIVE AND EXHAUSTIVE; THE MEASURE'S REACH WIDENED (written
+  21:24 UTC on 2026-12-13).**
+  - 1. THE OWNER'S WORD, read at 21:21 UTC: "be comprehensive and exhaustive with this!" RULED: NO SURFACE A PERSON
+    CAN READ IS LEFT OUT because it is small, late, rare or hard to reach; what cannot be reached is named and counted
+    as not reached. THE RELEASE BAR bounds what is built after the measure; it does not bound what is counted.
+  - 2. THE REACH (N-90 point 2 widened): (a) every page, dialog, tooltip, empty state, toast, banner, badge, error
+    screen and the page that is not found; (b) THE GUIDE ITSELF, instruction's own home, held to his word (curt,
+    simple, single); (c) every pill, held to his word of 2026-11-02 and to N-90; (d) the landing page, the pricing
+    page, the footer and the support page, in the same plain voice; (e) THE EXPORTS, every heading, caption and note
+    that is the app's; (f) THE E-MAILS the product sends: counted and proposed; a change under `supabase` or on the
+    hosted side is listed for the owner apart and is his to apply; (g) what stands outside the site: a browser tab's
+    title, what a search engine or a shared link shows; (h) the admin's pages, counted apart and proposed last; (i) A
+    RENDERED CHECK: the running pages read in a browser and matched to the count, so that a sentence built at run time
+    is not missed; (j) THE MACHINERY'S WORDS INSIDE A TOWN'S CONTENT: MEASURED, NOT REWRITTEN: over the test towns,
+    every printed line that names the machinery, speaks as the app, carries a tool's mark (a raw key or id, a
+    bracketed cause after an entry's name) or reads as a form's field: counted by sort and by writer, FOR THE CHAIR'S
+    RULING AND THE OWNER'S EYE; N-90 point 1 (d) stands until that count is ruled.
+  - 3. THE GUARD reaches as far as the count: every surface of point 2, and the sorts of (j) over the test towns.
+  - 4. THE MEASURE'S UNITS RUN IN THE ORDER OF WORTH: the first screens' proposal is pushed first, so that the build
+    can begin on them while the rest is counted; a successor carries the count on if a line comes first: NOTHING IS
+    DROPPED TO FIT A LINE. `prompts/START-PLAIN-MEASURE-1.txt` IS REPLACED WHOLE (no seat had read the file of 21:19
+    UTC).
