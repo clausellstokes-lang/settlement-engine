@@ -1,0 +1,169 @@
+diff --git a/tests/lint/presumedThings.shared.mjs b/tests/lint/presumedThings.shared.mjs
+index f42cea234..81cf51c2e 100644
+--- a/tests/lint/presumedThings.shared.mjs
++++ b/tests/lint/presumedThings.shared.mjs
+@@ -39 +39 @@
+-  THINGS, declarationImplies, newWordsDeniedIn, newWordsNamedIn, sentencesOf, thingsNamedIn, thingsDeniedIn, presentForDenial,
++  REGISTERED_WORDS, THINGS, declarationImplies, newWordsDeniedIn, newWordsNamedIn, sentencesOf, thingsNamedIn, thingsDeniedIn, presentForDenial,
+@@ -41,0 +42,2 @@
++import { populationBandOf } from '../../src/domain/facts/populationBand.js';
++import { bandOfHouses, housesOfLiteral } from './houseNameBinding.shared.mjs';
+@@ -507,0 +510 @@
++      /** @type {Set<string>} */ let bound = new Set();
+@@ -512 +515,4 @@
+-          if (!declared) { declared = declarationAround(n, rel, drawn, builders); const k = keyed.get(text); if (k) addDecl(declared, k); }
++          if (!declared) { declared = declarationAround(n, rel, drawn, builders); const k = keyed.get(text); if (k) addDecl(declared, k); bound = boundTo(rel, src, n, declared); }
++          // N-27 point 6: a line of the names' three files is bound to its house: the thing its house's stored name names
++          // is answered where the line prints; never a size (met by the band its house's shelves add) nor a state
++          if (side === 'names' && bound.has(thing)) continue;
+@@ -523,0 +530,15 @@
++/**
++ * N-27 point 6: the house a line of the names' three files is bound to (`houseNameBinding.shared.mjs`). Adds the band of
++ * its shelves to the declaration (`tier: ≥ <lowest shelf>`, and its population band) with the atoms of the things its
++ * stored name names, and returns those things (a thing, never a size, a state or a count). Nothing for any other file.
++ * @param {string} rel @param {string} src @param {any} node @param {{ needs: string[] }} declared @returns {Set<string>}
++ */
++function boundTo(rel, src, node, declared) {
++  const houses = housesOfLiteral(rel, src, node.getStart());
++  const band = bandOfHouses(houses);
++  if (!band) return new Set();
++  const own = houses.flatMap((h) => [...thingsNamedIn(h), ...newWordsNamedIn(h).filter((id) => REGISTERED_WORDS[id]?.kind === 'thing')]);
++  declared.needs.push(`tier: ≥ ${band.lowest}`, `population: ≥ ${populationBandOf({ tier: band.lowest })}`, ...own.flatMap((id) => REGISTERED_WORDS[id]?.atoms || []));
++  return new Set(own);
++}
++
+diff --git a/tests/lint/presumedThings.walker.test.js b/tests/lint/presumedThings.walker.test.js
+index b613f63f6..5c8429015 100644
+--- a/tests/lint/presumedThings.walker.test.js
++++ b/tests/lint/presumedThings.walker.test.js
+@@ -279,0 +280,13 @@
++  test('N-27 point 6: a line of the names\' three files is bound to its house: its own thing answers, never a size or another house', () => {
++    const N = 'src/data/houseNamesByCulture.js';
++    const cell = (/** @type {string} */ house, /** @type {string} */ text) => `export const HOUSE_NAMES_BY_CULTURE = Object.freeze({\n  '${house}': Object.freeze({ south_asian: '${text}' }),\n});\n`;
++    const things = (/** @type {string} */ rel, /** @type {string} */ src) => scanSource(rel, src).map((h) => `${h.thing} :: ${h.text}`);
++    const own = "Brothel (courtesans\\' quarter)";
++    expect(things(N, cell('Brothel (red light district)', own))).toEqual([]); // its own house
++    expect(things('src/data/plantedNames.js', cell('Brothel (red light district)', own))).toEqual(["house: brothel :: Brothel (courtesans' quarter)"]); // outside the three
++    expect(things(N, cell('Opera house', 'A hall beside the brothel'))).toEqual(['house: brothel :: A hall beside the brothel']); // another house's thing
++    expect(things(N, cell('Parish church', 'House of worship for the ward'))).toEqual([]); // its own thing's atom
++    expect(things(N, cell('Multiple water sources', 'Wells of the poor quarters'))).toEqual(['quarters :: Wells of the poor quarters']); // below the band
++    expect(things(N, cell('Advanced water infrastructure', 'Wells of the poor quarters'))).toEqual([]); // the band answers
++  });
++
+diff --git a/tests/lint/presumptionClasses.shared.mjs b/tests/lint/presumptionClasses.shared.mjs
+index 79dd27ef4..9704acf3e 100644
+--- a/tests/lint/presumptionClasses.shared.mjs
++++ b/tests/lint/presumptionClasses.shared.mjs
+@@ -33,0 +34 @@
++import { bandOfHouses, housesOfLiteral } from './houseNameBinding.shared.mjs';
+@@ -252,0 +254,2 @@
++  // N-27 point 6: a line of the names' three files is bound to its house; its size word meets that house's shelves
++  if (cls === 'size' && d.houseBand) return bandAnswers(at.text, { ...band, lo: d.houseBand.lo, hi: d.houseBand.hi }) ? 'bound' : 'band';
+@@ -262 +265 @@
+-  if (BOUND_CLASSES.has(cls) && (BOUND_FILES.test(at.file) || (inVoices(at.file) && d.cardBound))) return 'bound';
++  if (BOUND_CLASSES.has(cls) && (BOUND_FILES.test(at.file) || d.houseBand || (inVoices(at.file) && d.cardBound))) return 'bound';
+@@ -368 +371,2 @@
+-    rows.push({ file: rel, pool: sub ? `${pool}.${sub}` : pool, line: src.slice(0, l.start).split('\n').length, text: t, decl: { atoms, twin, colour, keyGate, tierKey, ...said } });
++    const houseBand = bandOfHouses(housesOfLiteral(rel, src, l.start));
++    rows.push({ file: rel, pool: sub ? `${pool}.${sub}` : pool, line: src.slice(0, l.start).split('\n').length, text: t, decl: { atoms, twin, colour, keyGate, tierKey, ...said, ...(houseBand ? { houseBand } : {}) } });
+diff --git a/tests/lint/presumptionClasses.walker.test.js b/tests/lint/presumptionClasses.walker.test.js
+index c4c02d3e4..6c1a5d506 100644
+--- a/tests/lint/presumptionClasses.walker.test.js
++++ b/tests/lint/presumptionClasses.walker.test.js
+@@ -167,0 +168,19 @@
++  test('N-27 point 6: the names\' three files are bound to their house, never for size; a size word meets its shelves', () => {
++    const L = 'src/data/houseNameLinesByCulture.js';
++    const lines = (/** @type {string} */ house, /** @type {string} */ text) => `export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({\n  south_asian: Object.freeze([\n    // ${house}\n    twin(/\\bx\\b/g, '${text}'),\n  ]),\n});\n`;
++    const q = 'Stepwells, great tanks, and channels to every quarter';
++    expect(planted(L, lines('Advanced water infrastructure', q))).toEqual([]); // a metropolis's shelf: the band answers
++    expect(planted(L, lines('Multiple water sources', q))).toEqual([`size:band :: ${q}`]); // a village's and a town's: below it
++    expect(planted(L, lines('A house no catalogue holds', q))).toEqual([`size:none :: ${q}`]); // no house: read as today
++    expect(planted('src/data/plantedLines.js', lines('Advanced water infrastructure', q))).toEqual([`size:none :: ${q}`]); // outside the three
++    const N = 'src/data/houseNamesByCulture.js';
++    const cell = (/** @type {string} */ house, /** @type {string} */ text) => `export const HOUSE_NAMES_BY_CULTURE = Object.freeze({\n  '${house}': Object.freeze({ south_asian: '${text}' }),\n});\n`;
++    const g = 'Hall of the silk and spice sellers';
++    expect(planted(N, cell('Opera house', g))).toEqual([]); // a class word in a name's cell: bound
++    expect(planted('src/data/plantedNames.js', cell('Opera house', g))).toEqual([`goods:none :: ${g}`]); // outside the three
++    const R = 'src/data/houseRoleWordsByCulture.js';
++    const role = (/** @type {string} */ title, /** @type {string} */ text) => `export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({\n  south_asian: Object.freeze({\n    '${title}': '${text}',\n  }),\n});\n`;
++    const w = 'the keeper of every quarter';
++    expect(planted(R, role('the madam', w))).toEqual([]); // the madam's houses stand at a town and above
++    expect(planted(R, role('a title no face holds', w))).toEqual([`size:none :: ${w}`]);
++  });
+diff --git a/tests/lint/houseNameBinding.shared.mjs b/tests/lint/houseNameBinding.shared.mjs
+new file mode 100644
+index 000000000..bcefc5381
+--- /dev/null
++++ b/tests/lint/houseNameBinding.shared.mjs
+@@ -0,0 +1,71 @@
++/**
++ * houseNameBinding.shared.mjs - THE NAMES' THREE FILES READ AS BOUND TO THEIR HOUSE (the nineteenth chair's N-27 point 6),
++ * for both walkers (`presumedThings.walker`, `presumptionClasses.walker`). A PROPOSAL, signed by the chair on its table.
++ *
++ * The names' seam prints three kinds of line, each only where a house stands:
++ *   `src/data/houseNamesByCulture.js`      a name's cell, keyed by the house's STORED name (the table's top-level key);
++ *   `src/data/houseNameLinesByCulture.js`  a twin line, under the group header that names its house (`// <stored name>`);
++ *   `src/data/houseRoleWordsByCulture.js`  a face's role word, keyed by the stored title: the houses whose face it is.
++ * Such a line is a BOUND line of that house: exempt as a bound line is, NEVER FOR SIZE; a size word in it meets the BAND of
++ * that house's own shelves in the catalogue (`institutionalCatalog.js`, the tiers its stored name stands at). A line in
++ * any other file, or in one of the three under no house the catalogue knows, binds to nothing and is read as today.
++ *
++ * Pure: reads only the source it is handed and the catalogue.
++ */
++import { INSTITUTION_TIERS, faceRows, institutionalCatalog } from '../../src/data/institutionalCatalog.js';
++
++export const HOUSE_NAME_FILES = Object.freeze(['src/data/houseNamesByCulture.js', 'src/data/houseNameLinesByCulture.js', 'src/data/houseRoleWordsByCulture.js']);
++export const isHouseNameFile = (/** @type {string} */ rel) => HOUSE_NAME_FILES.includes(rel);
++
++/** The tiers a stored name stands at in the catalogue. @param {string} name @returns {string[]} */
++export const shelvesOf = (name) => INSTITUTION_TIERS.filter((t) => Object.values(institutionalCatalog[t] || {}).some((s) => s && Object.hasOwn(s, name)));
++
++/** The band of some houses' shelves, as tier indices, or null where none stands in the catalogue. @param {string[]} names */
++export function bandOfHouses(names) {
++  const at = names.flatMap(shelvesOf).map((t) => INSTITUTION_TIERS.indexOf(t));
++  return at.length ? { lo: Math.min(...at), hi: Math.max(...at), lowest: INSTITUTION_TIERS[Math.min(...at)] } : null;
++}
++
++/**
++ * The houses a literal of one of the three files is bound to (stored names the catalogue knows), or [] for none.
++ * @param {string} rel @param {string} src @param {number} at the literal's offset
++ * @returns {string[]}
++ */
++export function housesOfLiteral(rel, src, at) {
++  if (!isHouseNameFile(rel)) return [];
++  const lines = src.slice(0, at).split('\n');
++  const own = lines[lines.length - 1] + src.slice(at, src.indexOf('\n', at) < 0 ? src.length : src.indexOf('\n', at));
++  const known = (/** @type {string} */ n) => shelvesOf(n).length > 0;
++  const unq = (/** @type {string} */ s) => s.replace(/\\'/g, "'");
++  if (rel === HOUSE_NAME_FILES[0]) {
++    // the table's top-level key: the literal's own line, or the nearest line above at the key's indentation
++    for (let k = lines.length - 1; k >= 0; k--) {
++      const L = k === lines.length - 1 ? own : lines[k];
++      const m = L.match(/^ {2}(['"])((?:\\.|(?!\1).)+)\1\s*:/);
++      if (m) return known(unq(m[2])) ? [unq(m[2])] : [];
++      if (/^(export\s+)?const\s/.test(L)) return [];
++    }
++    return [];
++  }
++  if (rel === HOUSE_NAME_FILES[1]) {
++    // the group header above the twin, within its culture's list
++    for (let k = lines.length - 2; k >= 0; k--) {
++      const L = lines[k];
++      const h = L.match(/^\s*\/\/\s*(.+?)\s*$/);
++      if (h) return known(h[1]) ? [h[1]] : [];
++      if (/^\s*[a-z_]+\s*:\s*Object\.freeze\(\[/.test(L) || /^(export\s+)?const\s/.test(L)) return [];
++    }
++    return [];
++  }
++  // the role words: the stored title keyed on the literal's own line, or the nearest key above (a cell by sex)
++  for (let k = lines.length - 1; k >= 0; k--) {
++    const L = k === lines.length - 1 ? own : lines[k];
++    const m = L.match(/^\s*(['"])(the (?:\\.|(?!\1).)+)\1\s*:/i);
++    if (m) {
++      const title = unq(m[2]).toLowerCase();
++      return [...new Set(faceRows().filter((r) => typeof r.face === 'string' && r.face.toLowerCase() === title).map((r) => r.name))];
++    }
++    if (/^\s*[a-z_]+\s*:\s*Object\.freeze\(\{/.test(L) || /^(export\s+)?const\s/.test(L)) return [];
++  }
++  return [];
++}

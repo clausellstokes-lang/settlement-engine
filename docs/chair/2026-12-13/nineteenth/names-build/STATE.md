@@ -317,3 +317,78 @@ Closed at my line by my own estimate, built in part: the signed pin; unit 2's ba
 4. Then unit 4 (CN-5, the stored sentences, through the door's twin of `houseLabelsInText`, `ViabilityTab.jsx` among
    them, counted by path against the culture names report's (4) (b)), and the South Asian cremation rungs said rung by
    rung in one message first.
+
+# NAMES BUILD 3: STATE (carried on from NAMES BUILD 2's, above)
+
+- **Seat:** NAMES BUILD 3, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the one
+  writer of `lane/names-build-2026-12-13`, seated at `266092d35ac3d649d8ef82c7fe1ead98eef0d1f6` (read by name, equal to the
+  checkout). Start file `prompts/START-NAMES-BUILD-3.txt` on the record at `037c1f395e`, its sha256 `f544d52a...233a1f`
+  matched; COMMON-NINETEENTH, START-NAMES-BUILD-2, this STATE, N-23 point 6, N-25 points 7 and 8, N-26 points 3 and 5 and
+  N-27 read.
+
+## STEP 1, THE BASE (10:07 to 10:16 UTC; my message to the chair said "to 10:31", a label written without the clock)
+
+`npm ci` exit 0; `typecheck:ratchet` 167, ceiling 167; `typecheck:domain:strict` 1113, ceiling 1113; `lint` 0 errors, 40
+warnings; both walkers, `doorFormsWithheld`, `houseNamesSeam`, `churchLinesElsewhere`, `groveCircleSixSurfaces`, the scan,
+`institutionLabelSeam.census`, `whoRunsThisTownDm` and unit 2's seven batch tests by name: 16 files, 241 of 242, the one red
+the base's (`whoRunsThisTownDm` > "the view model carries `dm` only on the DM layer"). The scan: 25 pending. THE FIELD (the
+plan of 120 births rebuilt as the RESUME PLAN point 3 has it), base `eff5c5af3e` against `266092d35a`: 317,618 printed
+lines, 0 move, 0 towns.
+
+## THE WALKERS' UNIT (N-27 point 6): A MEASURE AND A PROPOSAL (10:16 to 10:29 UTC); NOTHING OF THE PRODUCT CHANGED
+
+Measured on NAMES ROWS BUILD 1's tip, `lane/names-rows-2026-12-13` at `d82e50ee9f37`, read by name in a scratch worktree
+outside the repository (nothing written to that lane). The tools and the draft are in `walkers-unit/` beside this file:
+`walkers-measure.mjs` (both walkers' source arms over a tree, against their registers), `twin-binding.mjs` (the stored
+lines each twin's pattern rewrites), `plant-all-cells.mjs` (every NEW and RULED cell of the rows' table written into a
+scratch door's table), `AMENDMENT.diff` (the draft, test-side only).
+
+HOW EACH WALKER CLASSES A LINE KEYED BY ITS HOUSE TODAY. `presumptionClasses`: a line of `BOUND_FILES` (the catalogue, the
+descriptions' variants and colour, the services, the vocabulary, a title's lines) is `bound` for a goods, resource,
+office, iron or animals word, never a size or crisis word; a size word is answered only by declared tier or population
+atoms, a verified tier key (`tierKeyOf`) or a tier-named pool. The three files are in no list: their keys are stored
+names, cultures and titles, so a line there reads as an ordinary pool line. `presumedThings`: no bound rule at all (the
+catalogue's own lines that name their house are banked debt under `family`); a line is declared only through a door's
+carriers, which a string cell cannot carry.
+
+| tree (both walkers' source arms) | presumedThings fresh | presumptionClasses fresh | stale |
+|---|---|---|---|
+| the rows' tip as it stands | 0 | 0 | 0 |
+| the tip with its two waiting rows planted | 1: `house: brothel` on "Brothel (courtesans' quarter)" | 1: `size:none` on "Stepwells, great tanks, and channels to every quarter" | 0 |
+| the same, with the draft | 0 | 0 | 0 |
+| every NEW and RULED cell of the five (72 rows) and the water twins, without the draft | 8 | 3 | 0 |
+| the same, with the draft | 1: `clergy` on the Mesoamerican-inspired "Major priests' schools" ('Major monasteries (5-10)', whose stored name names nothing the vocabulary knows) | 0 | 0 |
+
+THE DRAFT (test-side only; the registers untouched, no row added): a new rule book `tests/lint/houseNameBinding.shared.mjs`
+reads a literal's house in each of the three files (the door's table: its top-level key; the lines: the group header
+`// <stored name>` above the twin, within its culture's list; the role words: the stored title, so the houses whose face it
+is) and the band of that house's shelves (`institutionalCatalog`). `presumptionClasses.shared.mjs`: such a line is
+`bound` as a line of `BOUND_FILES` is, and a size word in it meets the band (`bandAnswers`), `bound` where it answers and
+`band` where not. `presumedThings.shared.mjs`: the thing its house's stored name names is answered, with that thing's
+atoms, never a size or a state; the band of its shelves is declared (`tier: >= <lowest shelf>` and its population band).
+A line under no house the catalogue holds, and any line outside the three files, reads as today. PLANTED ARMS, one in
+each walker: a twin with a size word on a house whose shelves are below the band reds (`size:band`; `quarters`); a name's
+cell with a class word reads as bound; another house's thing in a cell reds; a line under no known house, and the same
+text in a file outside the three, are not exempt. With the draft and the two rows planted: `presumptionClasses.walker` 18
+of 18, `presumedThings.walker` 45 of 45. The two new arms on the unamended rule books: 2 red (the rest skipped by name);
+the amended copies restored, sha256 equal.
+
+A FIND THE RULING'S READING DID NOT STATE: a twin is bound by the fragment it rewrites, not by the file's shape (the leaf
+rewrites the fragment in any line of that culture). Of the 16 twins on the rows' tip, 14 rewrite only lines of their
+house's own files; 2 ("Last rites of the poor", "Registration of members") also rewrite service names in
+`crisisDependence.js`, `serviceCategoryTables.js` and `holderTable.js`; the 3 water twins rewrite only their house's
+lines. NAMED, NOT BUILT: a guard that binds a twin only where every literal its pattern rewrites stands in a bound file
+(it would unbind those 2; neither carries a class word today).
+
+WAITING ON THE CHAIR'S WORD: the amendment, signed on that table, then built in a commit of its own with a dated note.
+
+## RESUME PLAN (NAMES BUILD 3, at the walkers' proposal, 10:29 UTC; a successor starts here alone)
+
+1. As NAMES BUILD 2's RESUME PLAN point 1, with `prompts/START-NAMES-BUILD-3.txt`. Read the chair's entries newer than
+   N-27 that name this seat or this lane: the walkers' amendment is signed or amended there.
+2. ON THE CHAIR'S SIGNING: build `walkers-unit/AMENDMENT.diff` (its four test files) in a commit of its own with a dated
+   note naming the entry; red first: the two new arms red on the base's rule books, then green; plants (the size band
+   dropped from the bound reading; the house's own thing widened to every thing) each red, taken out, sha256 equal; both
+   walkers by name green; the rows' tip with its two waiting rows planted read again by `walkers-measure.mjs` (0 and 0).
+3. Then NAMES BUILD 2's RESUME PLAN points 2 and 3 (unit 2's batches left, the scan from 25 to nothing pending), then its
+   point 4 (unit 4 and the cremation rungs said rung by rung in one message first).
