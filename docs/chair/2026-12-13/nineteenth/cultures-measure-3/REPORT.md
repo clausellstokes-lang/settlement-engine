@@ -48,9 +48,12 @@ script and read whole). Counted from nought.
   summaries (an encyclopaedia's entry on the slur, a dictionary of slang, a wiki dictionary's entry and two name
   dictionaries, each read as a summary). THE COUNTER-CLAIM was searched: the spelling is also a real surname; that holds,
   and does not lift the given name's sense, nor the list's second spelling of one name. Sent to the chair at once. The
-  word is written in no file and no message. The cure is the builder's: N-18 point 6 replaces it in place by "Tuathal". THAT WORD STANDS: a men's name of
-  early medieval Ireland borne by many kings in the annals, held nowhere else in the list (RECALLED: the Annals of the
-  Four Masters, compiled 1632 to 1636; not searched this session).
+  word is written in no file and no message. The cure is the builder's: N-18 point 6 replaces it in place by "Tuathal". THAT WORD STANDS for the age: an Old Irish men's name (in its period
+  spelling "Túathal"), borne by kings in the annals from the sixth century to the tenth (a king of Tara who died in 544;
+  two kings of Leinster who died in 854 and 958), held nowhere else in the list. READ THIS SESSION: one search's summary
+  (an encyclopaedia's entries on those kings, a name dictionary citing Kathleen M. O'Brien's index of names in the Irish
+  annals, and a dictionary of medieval names). The counter-claim searched: the name's meaning is disputed ("ruler of the
+  people" or "valour of the tribe"), which does not touch whether it stands.
 - **Norse-inspired:** no slur in any list, its titles table or its 900 town names.
 - **Germanic-inspired:** no slur in any list, its titles table or its 900 town names.
 - Two finds of another kind, NOT slurs, for question (4) of their cultures: the Germanic halves "Hart" (prefix 28) and

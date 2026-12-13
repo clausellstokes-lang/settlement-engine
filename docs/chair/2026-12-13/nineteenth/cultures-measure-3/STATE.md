@@ -22,12 +22,15 @@
   N-18 names this seat twice. Point 4 (e): CULTURES MEASURE 3 and 4 take the house names' pass for their three cultures,
   after the gate's measure and the slur pass and BEFORE the rest of their order. It reached this seat after its Norse
   reading was pushed; that pass is the first item of the resume plan below. Point 6: the slur's cell replaced in place by
-  "Tuathal", the chair asking whether it stands: IT STANDS, a men's name of early medieval Ireland borne by many kings
-  in the annals, and the list holds it nowhere else (RECALLED: the Annals of the Four Masters, compiled 1632 to 1636; not
-  searched this session).
+  "Tuathal", the chair asking whether it stands: IT STANDS, an Old Irish men's name borne by kings of the sixth to
+  the tenth century in the annals, held nowhere else in the list (READ THIS SESSION by 07:36 UTC, after the chair's
+  message of 07:34 UTC asked it again: one search's summary; the report's slur pass gives the sources by name).
 - **Pushes:** 1 `8d9481b7ee` at 07:19 UTC (the slur pass, the gate's measure; the hook exited 0; the branch made on the
-  remote). 2 `7459cbb473` at 07:31 UTC (the Norse-inspired read whole; the hook exited 0). 3: this commit (N-18 read; the resume plan
-  with the house names' pass first; the slur's new cell judged).
+  remote). 2 `7459cbb473` at 07:31 UTC (the Norse-inspired read whole; the hook exited 0). 3 `da5393499b` at 07:35 UTC (N-18 read; the resume plan
+  with the house names' pass first; the slur's new cell judged). 4: this commit (that judgement's source, read this session).
+- **The chair's message of 07:34 UTC** (it crossed the close): N-18 point 4's pass first, which this seat's line does not
+  hold, so it stands first in the resume plan; the gate's proposal ACCEPTED in its structure (N-19 to come; nothing more
+  owed); the check on the slur's new cell, answered by message after push 4.
 - **Messages:** 06:52 UTC (seated, the tips, asks nothing); the slur find, at once, at about 06:56 UTC (asks nothing);
   07:19 UTC the gate's measure (asks nothing), with A CORRECTION OF MY OWN TIME, said aloud: the slur message was headed
   "07:13 UTC", a time not read from the clock; the close, after push 2.
