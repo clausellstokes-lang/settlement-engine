@@ -80,7 +80,7 @@ registerStep('generateNarratives', {
   const nearbyResources = resolveNearbyCommodities(effectiveConfig, terrainT);
   const specialResources = effectiveConfig.specialResources || [];
   // The reconciled economy rides along so a gap line says which kind it is (REVIEW-INTAKE-3 R9).
-  const resourceAnalysis = generateResourceAnalysis(terrainT, nearbyResources, specialResources, institutions, effectiveConfig, economicState, ctx._seed);
+  const resourceAnalysis = generateResourceAnalysis(terrainT, nearbyResources, specialResources, institutions, effectiveConfig, economicState, ctx._seed, ctx._stapleWithheld || []); // STAPLE BUILD 8, K7: the rows the staple withheld
   // BAR8-FISH-ROWS (BR24): the imports are written; where they buy in the fish of a spent fishery, the catch rows say so.
   boughtFishRowsInPlace({ config: effectiveConfig, economicState, institutions, resourceAnalysis }, ctx.availableServices);
   // Viability first: settlementReason is deficit-aware — an isolated settlement

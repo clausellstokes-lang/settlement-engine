@@ -332,3 +332,23 @@ export function storedStapleOf(foodRecord) {
   const staple = foodRecord && typeof foodRecord === 'object' ? foodRecord.staple : null;
   return staple && typeof staple === 'object' ? staple : STAPLE_OF_AN_OLD_TOWN;
 }
+
+/**
+ * NO STORED LIST OF A CHAIN'S OR A RESOURCE'S HOUSES NAMES A WITHHELD HOUSE (STAPLE BUILD 8, unit 5 K7; N-33 point 2 (g)).
+ * A list keeps every house a live row of the roster bears by name. Of the rest it drops a withheld row's own name and,
+ * where a withheld row works a staple grain, every house that works the same grain (a mill by any of its names; a
+ * sawmill or a fulling mill works none). The reader of a house's grain is handed in (`institutionalCatalog.js ::
+ * worksStapleOf`), since this leaf imports nothing. Where nothing is withheld the list is returned as it came.
+ * @param {unknown} names a stored list of house names
+ * @param {ReadonlyArray<{ name?: unknown }> | null | undefined} withheld the rows the staple withheld, as the draw gave them
+ * @param {ReadonlyArray<{ name?: unknown }> | null | undefined} roster the roster as it stands
+ * @param {(name: string) => string | null} worksStaple the staple grain a house works, or null
+ * @returns {unknown}
+ */
+export function housesNotWithheld(names, withheld, roster, worksStaple) {
+  if (!Array.isArray(names) || !withheld?.length) return names;
+  const live = new Set((roster || []).map((row) => String(row?.name ?? '')));
+  const own = new Set(withheld.map((row) => String(row?.name ?? '')));
+  const grains = new Set(withheld.map((row) => worksStaple(String(row?.name ?? ''))).filter(Boolean));
+  return names.filter((name) => live.has(String(name)) || !(own.has(String(name)) || grains.has(worksStaple(String(name)))));
+}

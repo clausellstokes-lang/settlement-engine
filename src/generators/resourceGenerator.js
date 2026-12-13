@@ -26,7 +26,7 @@ import { BIRTH_PICKS, FAMILY_NOUN, rowGoodOf, rowNamesGround, boughtAtBirth, gro
 import { liveInstitutions } from '../domain/institutions/institutionRoster.js';
 import { HOUSE_TRADE_INPUT, SPENT_GROUND_YIELD } from '../data/crisisDependence.js';
 import { subsumeTradeGoods } from '../domain/region/goodsCatalog.js';
-import { catalogIdForName } from '../data/institutionalCatalog.js';
+import { catalogIdForName, worksStapleOf } from '../data/institutionalCatalog.js'; import { housesNotWithheld } from './stapleOf.js'; // STAPLE BUILD 8, K7
 
 // ─── THE TOWN'S OWN ANSWER OVER THE TERRAIN'S TABLE (COHERENCE-AGREE, 2026-11-11) ──────────────
 // The terrain table (`TERRAIN_DATA`) says what a kind of ground usually lacks and yields. The town's
@@ -861,7 +861,7 @@ export const generateResourceAnalysis = (
   institutions,
   config = {},
   economicState = null,
-  seed = undefined,
+  seed = undefined, stapleWithheld = [], // STAPLE BUILD 8, K7: the rows the staple withheld, as the draw gave them (generateNarratives.js)
 ) => {
   const terrain = TERRAIN_DATA[terrainType];
   if (!terrain) {
@@ -884,7 +884,7 @@ export const generateResourceAnalysis = (
     institution => !isMaterializedCustomContent(institution),
   );
   const activeChains   = evaluateEconomicActivity(terrainType, nearbyResources, waterAccessKind(terrainType, config.tradeRouteAccess));
-  const exploitation   = evaluateInstitutions(nativeInstitutions, activeChains);
+  const exploitation   = evaluateInstitutions(nativeInstitutions, activeChains); const heldChain = (/** @type {any} */ chain) => (stapleWithheld.length ? { ...chain, processingInstitutions: housesNotWithheld(chain.processingInstitutions, stapleWithheld, institutions, worksStapleOf) } : chain); // STAPLE BUILD 8, K7 (N-33 point 2 (g)): NO STORED LIST OF A RESOURCE'S HOUSES NAMES A WITHHELD HOUSE
   // BIRTH-2 (BR4 (b)): THE GROUND A HOUSE PROVES, THERE BY THE SEED, is no critical import: the need list ("Needed, and not
   // brought in: timber") does not stand beside the woodland the charcoal burner stands in. Read over the record in the making
   // with the generator's seed; it builds no chain and no export (the economy's hour is past: the audit's V2)
@@ -968,8 +968,8 @@ export const generateResourceAnalysis = (
     availableResources: nearbyResources,
     resourceConditions,
     conditionNotes,
-    resourceChains:   activeChains,
-    exploitation,
+    resourceChains:   stapleWithheld.length ? activeChains.map(heldChain) : activeChains, // STAPLE BUILD 8, K7
+    exploitation:     stapleWithheld.length ? { ...exploitation, fullyExploited: exploitation.fullyExploited.map(heldChain), partiallyExploited: exploitation.partiallyExploited.map(heldChain), unexploited: exploitation.unexploited.map(heldChain) } : exploitation, // STAPLE BUILD 8, K7
     imports,
     exports,
     gaps,

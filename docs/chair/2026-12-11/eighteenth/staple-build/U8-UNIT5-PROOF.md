@@ -71,3 +71,40 @@ Written 12:31 UTC on 2026-12-13.
   `thorp|<key>|riverside|river|civilized|golden-master-v3`). The cause in each: the suggestion gone, as above.
 - NAMED, NOT BUILT (N-33 point 2 (c)): whether a river place with no mill of any kind should be told of docks or
   fishmongers.
+
+## K7: NO STORED LIST OF A CHAIN'S OR A RESOURCE'S HOUSES NAMES A WITHHELD HOUSE (N-33 point 2 (g))
+
+Written 12:53 UTC on 2026-12-13.
+
+- THE RULE AS BUILT (`stapleOf.js :: housesNotWithheld`, new, at the end of the leaf): a stored list keeps every house a
+  live row of the roster bears by name; of the rest it drops a withheld row's own name and, where a withheld row works
+  a staple grain, every house that works the same grain (`institutionalCatalog.js :: worksStapleOf`: "Mill", "Mills
+  (2-5)", "Access to external mill"; a sawmill or a fulling mill works none). Where nothing is withheld a list is
+  returned as it came.
+- WHERE IT IS READ (each changed line changed in place, the imports on existing import lines): the economy's chains as
+  stored (`economy/economicState.js`, the map after `computeActiveChains`, so its processors and the chain's line in the
+  trace, which reads the stored list, follow); the resource record's chains and its three exploitation lists as stored
+  (`resourceGenerator.js :: generateResourceAnalysis`, a last argument, `stapleWithheld`, read at its return alone);
+  the narratives step hands the rows (`steps/generateNarratives.js`). `computeActiveChains.js` IS NOT CHANGED: what it
+  matches, the dependency it joins and the chains it activates read the roster as before.
+- RED FIRST at `62d7184e1`: 4 of 4 red (K1's and K2's 8 green). `r2r-metropolis-6` (the grain chain listed "Mill", the
+  sawmill read as its processor, and its trace line "processor.Mill"); `r2r-hamlet-40` (the resource record's grain
+  listed "Mill" and "Access to external mill"); `r2r-city-42` (it listed "Bakers (5-15)"); a made list (a live "Mill"
+  stays beside a withheld "Mills (2-5)"; a sawmill and a fulling mill stay; nothing withheld, nothing dropped).
+  Green 12 of 12.
+- PLANTS, each red, each file restored with sha256 equal: the economy's chains unfiltered (1 red; `economicState.js`
+  b138b6ef543225bd); the resource record unfiltered (2 red; `resourceGenerator.js` 05730fc5ed34e759); the helper blind
+  to the live roster (1 red; `stapleOf.js` 3208b50ffd11a42b).
+- THE PROOF over the 1,245 beside K2 (`62d7184e1`): the whole record moves in 19 births, the food record in 0, the
+  roster in 0. BY CAUSE: (1) a stored chain's houses, "Mill" gone, in 13 (the grain chain in 12, read by a sawmill; the
+  river mills' chain in `r2s-wartime-city-3`), in 12 of them the list left empty; (2) the chain's line in the trace
+  (`economyReconcilePass`, its result as before: stable 6, strained 4, substituted 2, scarce 1) without its cause "Mill
+  converts raw inputs into chain output.", in the same 13; (3) the resource record's grain row and its fully worked
+  row, "Mill", "Access to external mill" or "Bakers (5-15)" gone, in 7, in 2 of them the list left empty. Nothing else
+  moves. The 12 of the 720: `r2r-hamlet-40`, `r2r-city-42`, `r2r-metropolis-6`, `r2s-politically_fractured-metropolis-0`,
+  `r2s-indebted-village-0`, `r2s-indebted-city-0`, `r2s-infiltrated-metropolis-1`, `r2s-infiltrated-metropolis-2`,
+  `r2s-plague_onset-city-3`, `r2s-succession_void-metropolis-0`, `r2s-insurgency-town-1`, `r2s-wartime-city-3`. 7 GOLDEN
+  ROWS, ALL AMONG THE THIRD CUT'S 49: K7 adds no golden row.
+- FOR K3'S TABLE (not built here): a chain whose one listed house was a withheld mill (12 grain chains read by a
+  sawmill, and the river mills' chain of `r2s-wartime-city-3`) now stands with an empty list. Whether it stands at all
+  is K3's and K4's question, on the chair's table.

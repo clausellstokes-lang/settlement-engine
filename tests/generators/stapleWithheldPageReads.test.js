@@ -10,6 +10,12 @@
  * river places were told "A river settlement should exploit its water access: mills, docks, or fishmongers." with a
  * "Mill" suggested, each where the row the staple withheld had answered it; the suggestion reads the roster as drawn. A
  * river place that drew no mill, no docks and no fishmongers is still told. Red on `d13c07760`.
+ *
+ * K7 (N-33 point 2 (g)): NO STORED LIST OF A CHAIN'S OR A RESOURCE'S HOUSES NAMES A WITHHELD HOUSE. Over the 1,245 the
+ * grain chain listed "Mill" (a sawmill read as its processor) in 13 births and the resource record listed "Mill",
+ * "Access to external mill" or "Bakers (5-15)" in 9, each where the staple withheld that house; the chain's line in the
+ * trace named it too. A house a live row bears by name stays listed, and a sawmill or a fulling mill is no grain mill.
+ * Red on `62d7184e1`.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -18,6 +24,8 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { censusPlan, configOf } from '../components/pageCensusWalk.shared.mjs';
 import { deriveFoodBalanceAnalysis } from '../../src/generators/economy/foodBalance.js';
 import { checkStructuralValidity } from '../../src/generators/structuralValidator.js';
+import * as stapleOf from '../../src/generators/stapleOf.js';
+import { worksStapleOf } from '../../src/data/institutionalCatalog.js';
 
 const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
 const birth = (seed) => generateSettlementPipeline(configOf(plan.get(seed), DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
@@ -58,5 +66,39 @@ describe('K2: the river\'s suggestion does not come where the withheld row answe
       .suggestions.map((x) => x.reason);
     expect(reasons([])).toContain(RIVER_REASON);
     expect(reasons([{ name: 'Access to external mill', source: 'required' }])).not.toContain(RIVER_REASON);
+  });
+});
+
+const GRAIN_MILLS = ['Mill', 'Mills (2-5)', 'Access to external mill'];
+const storedHouseLists = (s) => [
+  ...(s.economicState?.activeChains || []).map((c) => [`chain ${c.chainId}`, c.processingInstitutions || []]),
+  ...(s.resourceAnalysis?.resourceChains || []).map((c) => [`resource ${c.chainKey}`, c.processingInstitutions || []]),
+  ...['fullyExploited', 'partiallyExploited', 'unexploited'].flatMap((k) => (s.resourceAnalysis?.exploitation?.[k] || [])
+    .map((c) => [`${k} ${c.chainKey}`, c.processingInstitutions || []])),
+];
+const namingWithheld = (s) => {
+  const live = new Set(s.institutions.map((i) => i.name)); const ids = withheldIds(s);
+  const named = [...(ids.some((id) => id.includes('mill')) ? GRAIN_MILLS : []), ...(ids.includes('institution.bakers_5_15') ? ['Bakers (5-15)'] : [])];
+  const lists = storedHouseLists(s).flatMap(([where, names]) => names.filter((n) => named.includes(n) && !live.has(n)).map((n) => `${where}: ${n}`));
+  const trace = (s.simulationTrace || []).flatMap((t) => (t.causes || []).map((c) => String(c.source)))
+    .filter((src) => src.startsWith('processor.') && named.includes(src.slice('processor.'.length)) && !live.has(src.slice('processor.'.length)));
+  return [...lists, ...trace.map((src) => `trace ${src}`)];
+};
+
+describe('K7: no stored list of a chain\'s or a resource\'s houses names a withheld house', () => {
+  it.each([
+    ['r2r-metropolis-6', 'chain grain'],
+    ['r2r-hamlet-40', 'resource grain'],
+    ['r2r-city-42', 'resource grain'],
+  ])('%s (%s)', (seed) => {
+    const s = birth(seed);
+    expect(withheldIds(s).length).toBeGreaterThan(0);
+    expect(namingWithheld(s)).toEqual([]);
+  }, 60_000);
+  it('a house a live row bears stays listed; a sawmill and a fulling mill are no grain mill (a made list)', () => {
+    expect(stapleOf.housesNotWithheld?.(['Mill', 'Mills (2-5)', 'Access to external mill', 'Sawmill', 'Fulling mill', 'Bakers (5-15)'],
+      [{ name: 'Mills (2-5)' }], [{ name: 'Mill' }], worksStapleOf)).toEqual(['Mill', 'Sawmill', 'Fulling mill', 'Bakers (5-15)']);
+    expect(stapleOf.housesNotWithheld?.(['Mill', 'Bakers (5-15)'], [{ name: 'Bakers (5-15)' }], [], worksStapleOf)).toEqual(['Mill']);
+    expect(stapleOf.housesNotWithheld?.(['Mill'], [], [], worksStapleOf)).toEqual(['Mill']);
   });
 });
