@@ -2530,7 +2530,8 @@ as $$
     ) as j offset 0) page -- (SERVER-VEIL 25, F8) a fence: the served record computed once a read, though read twice below
   -- 217 (16; SERVER-VEIL 20, R4): a hide of an event without an id or a name leaves the served record as absent
   cross join lateral (select public._gallery_veil_fields(page.j, base.j,
-      public._gallery_veil_drawn(s.gallery_member_overrides, base.j, page.j, null), false) as j) fin; -- (17); (18; SERVER-VEIL 24, D2)
+      public._gallery_veil_drawn(s.gallery_member_overrides, base.j, page.j, null), false) as j
+    offset 0) fin; -- (17); (18; SERVER-VEIL 24, D2); (SERVER-VEIL 26, G3) a fence: the veil's work done once a read, though read twice above
 $$;
 
 revoke all on function public._party_link_served(public.settlements) from public, anon, authenticated;

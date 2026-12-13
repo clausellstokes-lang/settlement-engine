@@ -2866,7 +2866,7 @@ RESUME PLAN, for the reader after this seat, who has none of the seats' messages
 # SERVER-VEIL 26 (seat of the nineteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating f17c6feb063eb877f3c59e08ceab9cc8c8ca67d2, CONFIRMED by `git rev-parse HEAD`, equal to the branch's remote tip read by name, no fast-forward needed; opened 2026-12-13, its first measure at 17:14 UTC)
 
 The sections above stand as written. Seated by pointer and by guarantee while the sixth reader (SERVER-VEIL CHECK 6) reads
-SERVER-VEIL 25's tip on a lane of its own. This seat's rows, in the chair's order: G1; G6; G2; then the proofs for its cures and the
+SERVER-VEIL 25's tip on a lane of its own. This seat's rows, in the chair's order: G1; G6; G2; G3 (N-60 point 3 (c)); then the proofs for its cures and the
 owner's table, and the first open step of SERVER-VEIL 25's RESUME PLAN. Every particular goes to the chair by message only (COMMON
 point 7). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
 
@@ -2934,10 +2934,48 @@ equal before and after.
 TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its end). No existing case, title or assertion changed.
 GATES: the arm file whole, 50 of 50; eslint on it exit 0. No product file changed.
 
-RESUME PLAN (for a successor who has none of this seat's messages):
-1. G1 and G6 are cured and G2's arm is built (their sections above). Next by the start file's row (3): the proofs for this seat's cures (the hash run from f17c6feb0 to
-   the tip, the owner's table checked whole, the cost arm beside its pins) and the first open step of SERVER-VEIL 25's RESUME PLAN
-   (the made records' census).
-2. The gate files of the lane, by name: the 35 of SERVER-VEIL 24's RESUME PLAN item 2 (590 of 590 at G6's cure).
-3. The migration stays off the owner's checklist until a seventh reader has read this seat's cures; it is applied by the owner's
+
+## G3: CURED, A COST AND NOT A WITHHOLDING (its own commit; written 2026-12-13 18:15 UTC; CONFIRMED)
+THE GUARANTEE (the cost arm's own, F8's sentence): THE SERVED VEIL'S WORK IS THE ROWS A READ SERVES; the link computes its served
+record once a read, as the other three readers do. NOTHING SERVED DIFFERS (the reader's word).
+THE ROW: the sixth reader's G3, ordered cured by the chair (N-60 point 3 (c)) as the row the start file keeps for the reader's
+addition. Its case found here from the guarantee and sent to the chair by message only.
+BUILT: 217 `_party_link_served`: one fence (`offset 0`) on the lateral that does the veil's own work (17, 18), as `get_gallery_dossier`
+fences its own. Signature, grant, rights and search path unchanged; no helper new or gone; no answer moves.
+THE READ'S TIME, old beside new: within the noise of thirty reads a role, at the arm's record size; its figures went to the chair by
+message. THE ROW, by label and word: G3 holds.
+THE ARM, the row's one pin (`tests/security/servedReadCost.pglite.test.js`, one case, new): 'G3: the link does the veil's own work
+once a read, as the gallery read does: ...': the count of the veil's two functions on a link read, as each role reads it. RED FIRST
+at 3ee2d2b37; green here. No other pin added or moved.
+PLANT, run on the cost arm by name: G3 FENCE (1 red, that case alone). Restored: 217 sha256
+984917a6573aa07eb867558410c51cc0a46ec84c80c1279ccebc7711ff012d70, equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED: `servedReadCost` (the case above, new, at its end; it restores the two records' overrides after
+it). No existing case, title or assertion changed.
+GATES at the cure: the lane's 35 gate files, 592 of 592 (G2's and G3's arms among them); eslint on the arm file exit 0; no client
+file changed.
+FOR THE OWNER'S TABLE (the proofs take it whole): `_party_link_served` changed (its body alone).
+FOR THE OWNER'S SIGNING: nothing; no pinned figure rises.
+
+## SERVER-VEIL 26 CLOSES: BUILT (written 2026-12-13 18:15 UTC)
+| label | word |
+| --- | --- |
+| G1 (F1) | CURED (b03c4e492); holds on every kind, live and as a frozen copy |
+| G6 | CURED (ecec1d0e4); the two sides agree; nothing served before or after |
+| G2 (F2) | THE ARM OWED BUILT (3ee2d2b37); holds; no change of the product |
+| G3 (F8) | CURED (this seat's last commit); holds; a cost and not a withholding |
+| THE PROOFS (the hash run, the owner's table, the cost arm beside its pins) | NOT TAKEN: this seat's line (the resume plan) |
+| THE MADE RECORDS' CENSUS (SERVER-VEIL 25's RESUME PLAN item 3) | NOT TAKEN (the resume plan) |
+| C17's default rows, part C; D6's open part | NOT THIS SEAT'S; named limits, NOT BUILT (the chair's word) |
+RESUME PLAN, for the seventh reader and the lane's next builder, who have none of this seat's messages:
+1. Each cure is found by its label in its own section above, opening with THE GUARANTEE's sentence, then BUILT, THE ARMS (by case
+   title) and the PLANTS: G1 (b03c4e492); G6 (ecec1d0e4); G2 (3ee2d2b37, an arm alone); G3 (this seat's last commit). Read each cure
+   from its guarantee's sentence alone; a case that sentence would need and the arms lack is a finding.
+2. THE PROOFS, NOT TAKEN, first for the next builder: the hash run from f17c6feb0 (this seat's seating tip) to the tip, both chains,
+   the lane's 240 and the reader's 570 records made fresh by `measure/gen-records.mjs`, as SERVER-VEIL 25's section says; the owner's
+   table by `measure/catalog.mjs` in f17c6feb0, b03c4e492, ecec1d0e4 and the tip (the bodies that move: `_gallery_veil_one_rule_at`,
+   `_gallery_veil_drawn`, `_party_link_served`, as this seat's sections name them, and no other); the cost arm beside its pins. Then
+   SERVER-VEIL 25's RESUME PLAN item 3, the made records' census.
+3. The gate files of the lane, by name: the 35 of SERVER-VEIL 24's RESUME PLAN item 2 (592 of 592 at G3's cure); the known reds as
+   this seat's THE BASE names them.
+4. The migration stays off the owner's checklist until a seventh reader has read this seat's cures; it is applied by the owner's
    hands alone.

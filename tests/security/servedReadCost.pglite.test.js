@@ -138,4 +138,32 @@ describe('servedReadCost — the served veil masks the rows a read serves (217, 
       expect(r.names, role).toBeLessThanOrEqual(hidingPublic);
     }
   });
+
+  it('G3: the link does the veil\'s own work once a read, as the gallery read does: a record whose maker hid fields', async () => {
+    const VEIL = `select coalesce(sum(calls) filter (where funcname in ('_gallery_veil_fields', '_gallery_veil_drawn')), 0)::int as veil
+      from pg_stat_xact_user_functions`;
+    const ov = { $veil: { v: 1, deltas: [{ address: 'class:npc:personality', hidden: true }] } };
+    const slugs = ['plain-0', 'hiding-0'];
+    const was = (await db.query('select public_slug, gallery_member_overrides as o from public.settlements where public_slug = any($1)', [slugs])).rows;
+    try {
+      await db.query('update public.settlements set gallery_member_overrides = $2::jsonb where public_slug = any($1)', [slugs, JSON.stringify(ov)]);
+      for (const role of ROLES) {
+        for (const slug of slugs) {
+          await db.exec('begin');
+          try {
+            await db.exec(`select set_config('test.uid', '${role === 'authenticated' ? OWNER : ''}', true)`);
+            const before = (await db.query(VEIL)).rows[0].veil;
+            await db.exec(`set local role ${role}`);
+            await db.query('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]);
+            await db.exec('reset role');
+            expect({ role, slug, veil: (await db.query(VEIL)).rows[0].veil - before }).toEqual({ role, slug, veil: 2 });
+          } finally {
+            await db.exec('commit');
+          }
+        }
+      }
+    } finally {
+      for (const r of was) await db.query('update public.settlements set gallery_member_overrides = $2::jsonb where public_slug = $1', [r.public_slug, r.o === null ? null : JSON.stringify(r.o)]);
+    }
+  });
 });
