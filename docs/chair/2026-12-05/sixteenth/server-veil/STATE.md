@@ -2634,11 +2634,13 @@ code. The chair SIGNED THE ROW AS TABLED: it joins the RATCHET block above by na
 one rung; nothing is built for it. The check's tool line: `NEW name on institution - 1 read(s); this file has no frozen row for it
 (ceiling 0)` (the tool prints a long dash where " - " stands).
 
-## THE PROOFS: THE HASH RUN AND ITS COMPARE (written 2026-12-13 10:13 UTC; RUNNING)
+## THE PROOFS: THE HASH RUN AND ITS COMPARE (written 2026-12-13 11:00 UTC; CONFIRMED)
 From 0db0e4abd (this seat's seating tip) to b53841aa0 (its last commit that changes a function): both chains, the lane's 240 and the
 reader's 570 records made fresh here by `measure/gen-records.mjs`; the trees as worktrees in this seat's scratch with node_modules
-linked; `S=<scratch> sh measure/jobs.sh base tip`, started 09:42 UTC; at 10:13 UTC 54 of 116 jobs ended, each exit 0. Then
-`S=<scratch> python3 measure/compare.py base tip`.
+linked; `S=<scratch> sh measure/jobs.sh base tip`, 09:42 to 10:59 UTC, 116 of 116 jobs exit 0, no restart; then `S=<scratch> python3
+measure/compare.py base tip`. Keys: lane 2,522, reader 5,878, on each chain, none missing (SERVER-VEIL 23's figures).
+THE COMPARE, each chain alike: 11 of 11 roads with no difference, on the lane's records and the reader's; no record differs. The cures'
+own cases are the made records above.
 
 ## FOR THE OWNER'S SIGNING: THE TABLE, CHECKED WHOLE (written 2026-12-13 09:54 UTC; CONFIRMED)
 `node measure/catalog.mjs <out> hosted|nodefaults` in three trees (0db0e4abd, 6c74e807c, b53841aa0); md5 of each body; 13 failures on
@@ -2682,11 +2684,26 @@ scratch copy (outside the tree, deleted), each beside its pin, as each role read
 No figure over its pin. THE PIN IS NOT MOVED. A share that carries hides of the maker's, on a record that hides a power, now reads
 the one rule once more for the veil (D2); the arm's records carry none, so no pinned figure moves.
 
-## RESUME PLAN (written 2026-12-13 10:14 UTC)
-1. D2: CURED. 2. D5 with D7 and D8, one cause: CURED. 3. THE RATCHET'S ROW: SIGNED AS TABLED by the chair; in the RATCHET
-block by name; admitted only at the landing; nothing built.
-4. THE PROOFS, from 0db0e4abd to b53841aa0: the made records, the cost arm and the owner's table TAKEN (above). The hash run is
-RUNNING (above); if this seat closes before its compare, a successor takes it from its start, as SERVER-VEIL 22's RESUME PLAN item 2
-gives the commands, with base 0db0e4abd and tip b53841aa0: any difference on a record that carries no hide and no earlier name, which
-no cure's own branch takes, goes to the chair by label and count.
-5. Then a fifth reader reads this seat's cures. D6 is not this seat's.
+## SERVER-VEIL 24 CLOSES: BUILT (written 2026-12-13 11:00 UTC)
+| label | word |
+| --- | --- |
+| D2 | CURED (6c74e807c); holds |
+| D5, with D7 and D8 (one cause) | CURED (b53841aa0); D5 holds, D7 holds as the last layer, D8 holds |
+| THE RATCHET'S ROW | SIGNED AS TABLED by the chair; in the RATCHET block by name; admitted only at the landing |
+| THE HASH RUN | WHOLE AND COMPARED; no difference on either chain |
+| THE MADE RECORDS OF EVERY CURE | TAKEN (above) |
+| THE COST ARM | beside its pin; no figure over it |
+| THE OWNER'S TABLE | UP TO DATE, CHECKED WHOLE |
+| THE PROOFS for SERVER-VEIL 24 | WHOLE |
+| D6 (C17's default rows, part C) | NOT THIS SEAT'S; a named limit, NOT BUILT (the chair's word) |
+RESUME PLAN, for the fifth reader of the served veil, who has none of the seats' messages:
+1. Each cure is found by its label in its own section above, opening with THE GUARANTEE's sentence, then BUILT (the functions that
+   move and the client twin), THE ARMS (by case title, in `tests/security/servedVeilWhole.pglite.test.jsx`) and the PLANTS: D2
+   (6c74e807c); D5 with D7 and D8 (b53841aa0). Read each cure from its guarantee's sentence alone; a case that sentence would need and
+   the arms lack is a finding.
+2. The gate files of the lane, by name: the 33 of SERVER-VEIL 23's RESUME PLAN item 2 (558 of 558 at 6c74e807c), with
+   `migrationRehearsal` and `oldRosterShapeOnPlayersPage` (35 files, 580 of 580 at b53841aa0); the known reds as this seat's THE BASE
+   names them.
+3. The tools of the proofs are in `measure/` beside this file, run as SERVER-VEIL 23's sections and this seat's say.
+4. The migration stays off the owner's checklist until the fifth reader has read this seat's cures; it is applied by the owner's
+   hands alone.
