@@ -45,12 +45,10 @@ const NAMED = Object.freeze({
 /** The print sites not yet moved to the door; this list only shrinks. */
 const PENDING = Object.freeze([
   'src/components/new/tabs/ViabilityTab.jsx',
-  'src/domain/display/chainHouses.js',
   'src/domain/display/defenseDisplay.js',
   'src/domain/display/dossierViewModel.js',
   'src/domain/display/impairedListShown.js',
   'src/domain/display/institutionProfile.js',
-  'src/domain/display/institutionSentenceNoun.js',
   'src/domain/display/validationOnPage.js',
   'src/domain/dossier/dossierSearch.js',
   'src/domain/dossier/entityLinks.js',
@@ -76,10 +74,13 @@ const PENDING = Object.freeze([
  */
 const PENDING_BEYOND = Object.freeze({
   'src/components/new/tabs/MagicTab.jsx': 'line 176: the magic supplier\'s stored name printed raw ("supplied by ...")',
+  // NAMES BUILD 4 (batch `src/domain/display` (a)): the sentence noun reads the door when handed a record; the daily life
+  // lines that print it (`sayDeclared`, the Daily Life tab's `{house}`) hand it none yet, and import no seam.
+  'src/domain/dailyLife.js': 'sayDeclared: a daily life line\'s `{house}`, said through `institutionSentenceNoun` without the record',
 });
 
 /** THE PENDING FIGURE, exact: both lists together; lowered by each batch that moves a file. */
-const PENDING_FIGURE = 23;
+const PENDING_FIGURE = 22;
 
 /** Does this file's text import the seam, or the seam through the door? @param {string} source @returns {boolean} */
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);

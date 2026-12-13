@@ -482,3 +482,64 @@ LINE, with a card word its house does not hold is refused there"; `dossierDevice
 4. Then unit 4 (CN-5, the stored sentences through the door's twin of `houseLabelsInText`: `ViabilityTab.jsx`, the
    journal's two lines, the goal's "the druid circle" of N-31 point 3 (c) among them), and the South-Asian-inspired
    cremation rungs said rung by rung in one message first (N-12 point 4 (f)).
+
+# NAMES BUILD 4: STATE (carried on from NAMES BUILD 3's, above)
+
+- **Seat:** NAMES BUILD 4, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the one
+  writer of `lane/names-build-2026-12-13`, seated at `a2945aa8f36c7d3f218ef64646ff9d5fecdd8e07` (read by name, equal to the
+  checkout). Start file `prompts/START-NAMES-BUILD-4.txt` on the record at `77bc57e34e`, its sha256 `6f79d97c...6752b0e`
+  matched; COMMON-NINETEENTH, START-NAMES-BUILD-3, this STATE, N-33, N-32 point 6, N-31 point 3, N-30 point 3, N-12 point 4
+  (f) and N-8 point 4 (b) read.
+
+## STEP 1, THE BASE (11:35 to 11:48 UTC)
+
+`npm ci` exit 0; `typecheck:ratchet` 167, ceiling 167; `typecheck:domain:strict` 1113, ceiling 1113; `lint` 0 errors, 40
+warnings. The predecessors' 18 proof files by name (both walkers, `doorFormsWithheld`, `houseNamesSeam`,
+`churchLinesElsewhere`, `groveCircleSixSurfaces`, the scan at 23, `institutionLabelSeam.census`, `whoRunsThisTownDm`, the
+nine batch tests): 273 of 274, the one red the base's (`whoRunsThisTownDm` > "the view model carries `dm` only on the DM
+layer"). The base's other named reds, one case each, red as the STATE names them: `factLayers.walker` > "READERS",
+`voicePlan`, `dossierDeviceCeilings`, `dossierWordsHold`. THE FIELD (the plan rebuilt as NAMES BUILD 3's RESUME PLAN point
+3 has it), base `eff5c5af3e` against `a2945aa8f3`: 317,618 printed lines, 0 move.
+
+THE BASE'S REDS MET SINCE (each red at the seating head `a2945aa8f3` too, case for case, by a run on a worktree there):
+`close7SickCare` and `dailyLifeOffice` > "(e) the door: ... the eager first-paint graph ..."; `newsHeadlineContract.walker`
+("introductions drifted: expected 421, got 413"); `pdfCureChainVenture` (pdfcure-city-16's Salt works); and in batch (a)'s
+wide run, 15 cases in 10 files, the same 15 at the seating head: `printedTradeListsRoute`, `bar2ServicesRows`,
+`crisisStoppedRows`, `dossierPhoneFloorAllViews`, `publicProseEquality`, `dossierDeviceCeilings`, `proseNumerics`,
+`ruinFilterRoster.walker`, `pdfCureChainVenture`, `dossierWordsHold`.
+
+## UNIT 2, BATCH `src/domain/display` (a) (12:00 to 12:25 UTC)
+
+`chainHouses.js :: chainHousesOf` names each house of a chain card, and the abandoned venture with its mark, through the
+door (`institutionHouseLabelShownIn`), handed the card's town (`onCard.town`, which the Services and supply-chain pages
+already hand it); without a town, the label as before. `institutionSentenceNoun.js` takes an optional record and reads
+`institutionDisplayNameShownIn`; handed none, as before. Test `tests/domain/display/houseNamesDisplayBatchA.test.js` (the
+planted table, and the venture planted by a module mock): red at the seating head's files 9 of 19, green 19 of 19; a
+plant (the card's house not handed the town) reds 3, taken out, sha256 equal (`0d424982...cb5243a`). The scan 23 to 22.
+
+TAKEN BACK, FOR THE OWNER'S SIGNING: `institutionProfile.js`'s heading through the door reds the exact pin
+`tests/domain/display/institutionProfile.test.js` > "village: every profile is well-formed" (`expect(p.name).toBe(
+institutionHouseLabel(inst))`; its village draws a culture of the five, "Grove Circle" against "Druid Circle"). The move
+is taken back (the file's sha256 equal to the committed blob, `c176178f...dd2105`); the file stays PENDING.
+
+FOUND BEYOND THE SEAM, joined to `PENDING_BEYOND` and named to the chair (my message of 11:48 UTC): `src/domain/dailyLife.js
+:: sayDeclared` says a daily life line's `{house}` through `institutionSentenceNoun` without the record (the Daily Life
+tab; it imports no seam). NAMED, NOT HANDED: the world pulse's power-move lines (`worldPulse/factionCompetition.js`) call
+the noun with no record: they are written as the world moves, not at print.
+
+PROOFS: the 86 test files that import a changed file or its importers, with the scan and the census, ran on the cure with
+the profile still moved: 4 red files, each the base's (above), and the profile's pin (taken back; its file then 68 of 68
+with the batch's test, the scan, the census and the noun's own test). The chain card's 119 importer and neighbour files: 15
+red cases, the same 15 at the seating head. Typechecks 167 and 1113 (a typing line added for the card's town, after which
+the batch test, its plant and the 119 files ran again). THE FIELD, base `eff5c5af3e` against the batch's cure: 317,618
+printed lines, 0 move.
+
+VISIBLE WORDS: a chain card's houses (the Services and supply-chain pages, the card's town handed) and a sentence noun
+handed a record, in a town of the five or a blend, name a house by the door's cell where the table holds one (today only
+"Druid Circle" to "Grove Circle"); the six and no culture as before.
+
+## FOR THE OWNER'S SIGNING (NAMES BUILD 4)
+
+| holder | old | new | why |
+|---|---|---|---|
+| `tests/domain/display/institutionProfile.test.js` > "<label>: every profile is well-formed and oneLiner is authored-or-null" | `expect(p.name).toBe(institutionHouseLabel(inst))` | `expect(p.name).toBe(institutionHouseLabelShownIn(inst, settlement))` | the institution card's heading reads the door, handed the settlement the card is handed; NOT BUILT until signed (the move taken back in batch (a)) |
