@@ -6680,3 +6680,72 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     - (c) Until 18:00 UTC there run the six, and beside them DOORS 27, ENGINE-CURE 18, NAME FORMS BUILD 5 and JOIN
       MEASURE 1 until their closes: ten at most, and a reader's helper where it has one. After 18:00 UTC six at most,
       of every kind.
+
+- **N-57 THE VEIL'S BUILDER SEATED WITH THREE ROWS; S1 SIGNED; THE JOIN'S MEASURE CLOSED AND ITS ORDER TAKEN; THE NAME
+  FORMS' BUILDER CLOSED; THE PRICE LIST RULED (written 17:17 UTC on 2026-12-13).**
+  - 1. THE VEIL. SERVER-VEIL 26 SEATED at 17:13 UTC (`session_01FbPLbfnfFWq5ANkfhWFTsH`), on
+    `lane/server-veil-2026-12-06` at `f17c6feb063e`, the reader's words by message alone. The reader brought two rows
+    more, at 17:05 and 17:08 UTC, BY MESSAGE: G2 (F2'S ARM): THE ARM DOES NOT HOLD ITS CLASS WHOLE, one kind of seven
+    is not in it; NOTHING IS SERVED, the sentence itself holds at the tip on the reader's cases. G6 (THE TWO SIDES
+    AGREE): THE TWO SIDES PART ON ONE CLASS, brought by F1's cure; NOTHING IS SERVED. D8 STANDS on the reader's cases
+    at the tip.
+    - (a) THE BUILDER'S ORDER, by the chair's word: G1, which serves; then G6, red first on its class, the cure in the
+      fewest lines on the side F1's cure moved; then G2, AN ARM OWED AND NO CHANGE OF THE PRODUCT. Each relayed in the
+      reader's own words at about 17:14 UTC.
+  - 2. THE DOORS' LANE. S1: SIGNED. The cure's diff is read by the chair (`src/lib/exportSeedStrip.js`, with its arm
+    `tests/lib/accountExportCarriesNoSeed.test.js`); the ruled guarantee is the export's own (ruling 129-S4, as its
+    comment cites); the figure is the builder's measure, old beside new.
+    - (a) ROW (A): A NAMED LIMIT, NOT BUILT; told to the owner in the chat at about 17:15 UTC with the chair's
+      recommendation, which is to leave it. ROW (B): ORDERED MEASURED NOW, before the rest of unit X; found, it is
+      cured red first by the file's own means, signed in advance within those bounds.
+    - (b) Unit X's first row built (`ca4eb3ce56`, `4d81108697`): with the Realm closed the Systems Health pill and the
+      document's caption read "As judged at the first survey." where they read "As judged at the first survey · Food
+      Security is re-judged as your campaign goes on."; today's sentence returns when the door opens. The diff of
+      `src/copy/sectionHelp.js` is read; its one re-aimed test line is named for signing in the lane's table at the
+      close.
+  - 3. THE JOIN. JOIN MEASURE 1 CLOSED: MEASURED `ff9a7516685a` (17:04 UTC), at its line. Each head merged alone onto
+    `9344ec0633`, the merge and no tests: CLEAN are the Create page's, the veil's, the tabs', the frame's, the engine
+    cure's, the doors', the ground with its 4 pages, the shared controls', 5 of the site's lanes and 7 of the 12 lanes
+    no record names. IN CONFLICT are f2 (2 files), the houses' (41), the people's (39), the sign-in's (4 files, 7
+    hunks), the figures' (4 files, 9 hunks, one of them `publicSafe.js`) and 5 of the lanes no record names. MEETINGS:
+    the engine's then the staple's, both clean; the Create page's then the sign-in's, the sign-in's conflicts as
+    alone; f2 stops the stack of f2 and the frame. NOT REACHED: the base's run of the trials' named tests, so the reds
+    of three trials are not classed; the 140 older heads.
+    - (a) ITS ORDER IS TAKEN AS THE CHAIR'S, about 25 joins: NOW the Create page's; AFTER N-56 point 3's resolutions
+      f2, the houses', the people's; AT ITS SEAT'S CLOSE the engine's then the staple's, the cultures' with the names'
+      rows, the names', the name forms', the engine cure's, the doors', the figures', and the site's shapes,
+      compendium, guide, paper cost and defects; AFTER ITS READER the veil's, the sign-in's, the tabs', the shared
+      controls'; LAST the ground with gallery, create-first, landing and pricing. NOT FOR THIS RELEASE:
+      `site-paper-tone`, withdrawn by the owner, and `share`, stopped by his order.
+    - (b) OWED BY THE CHAIR before an order: the frame's state; the ten lanes no record names, each read for what it
+      holds and whether the trunk already holds it.
+    - (c) WHAT THE TRUNK HOLDS THAT WAITS ON A WORD, by the measure: no tab's switch (no live file imports the look's
+      samples, ledgers or kit) and no account switched in (no generator or page imports the supply account). The
+      generator reads `depositWithholding.js` from three files, and that moves births: named here, classed with the
+      joiner's reds.
+  - 4. THE NAME FORMS. NAME FORMS BUILD 5 CLOSED: BUILT `51cb5a82b` (17:10 UTC), before its line, since no culture of
+    unit 5 closes whole by 17:45 UTC. Find 2 (`e9dd8667e`); THE PINS (`bfe3d8ec6`), each a name, a count or a digest
+    alone with a dated note, as signed in advance (N-43 point 4 (h)): READ BY THE CHAIR AND ACCEPTED, six holders:
+    `bar2Places2Rows`, `holderTitleForms`, `handlerPoolAdmits`, the two rename bars (263 bracketed people become 245,
+    since a town draws no whole name twice) and the fork census with its register (54 becomes 127, the name maker's
+    keyed hash, no stream draws).
+    - (a) ITS THREE ROWS, RULED for its successor. (1) A1's control digest WAITS FOR THE GOLDEN'S ONE SIGNING, since
+      A1 asserts the golden's row equals it. (2) `bar3PeopleTies` KEEP: the pick is made again by the test's own
+      predicate and named for signing. (3) `dp-thorp-109`, three files: THE PREMISE IS THE SHAPE AND NOT THE TOWN: a
+      birth that holds the shape under the forms as built, found by the files' own rule and named for signing; a
+      culture pinned to step round the forms is refused. The rename bar's goals figure is NOT RETAKEN and is named for
+      the join.
+  - 5. THE ENGINE. ENGINE STEP 14 at 17:10 UTC, the base equal: (a4), the printed price list, MEASURED over the 720
+    and HELD, since a holder pins the earlier reading (`tests/domain/display/priceListNames.test.js`, with
+    `marketPrices.test.js`). The measure: 658 towns move; 7,911 rows become 9,139; 105 distinct moves; a row that
+    names a good its entry does not name: 0. RULED AND SIGNED WITHIN BOUNDS, the seat's first course: A PRICE LIST'S
+    ROW IS A GOOD ITS ENTRY NAMES BY THE GOODS' TABLE; A SERVICE BY THE TABLE PRINTS NO PRICE ROW; THE REVIEWED TABLE
+    (RULING N) GOVERNS ONLY AN ENTRY THAT NAMES NO GOOD; RULING N IS SUPERSEDED FOR AN ENTRY THAT NAMES ONE. The
+    holder is re-aimed in a commit of its own, every arm kept; the build red first with a plant; THE ENTRY AS PRINTED
+    DOES NOT MOVE; the 105 moves stand in the seat's table for the owner's veto, the three kinds first (a row renamed;
+    one row become several; a service's row gone, 203, and a row where none was, 526).
+  - 6. CORRECTED BY NAME (rule 29). The chair's messages labelled 17:15 UTC to DOORS 27, 17:17 UTC to SERVER-VEIL 26
+    and 17:19 UTC to ENGINE STEP 14, and its status to the owner labelled 17:20 UTC, were written between 17:13 and
+    17:16 UTC: the labels were estimates and ran ahead of the clock. The words they carry stand.
+  - 7. THE COUNT: eight seats run (SERVER-VEIL CHECK 6, SERVER-VEIL 26, FIFTH JOIN 1, ENGINE STEP 14, STAPLE BUILD 10,
+    SIGNIN CHECK 1, DOORS 27, ENGINE-CURE 18). The six of N-56 point 4 stand.
