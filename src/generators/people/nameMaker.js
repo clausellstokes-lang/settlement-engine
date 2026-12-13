@@ -1,0 +1,207 @@
+/**
+ * generators/people/nameMaker.js: THE MAKER OF A PERSON'S NAME BY THEIR CULTURE'S OWN RULE (NAME FORMS BUILD 2, unit 4; the
+ * nineteenth chair's N-15 point 4, N-18 points 3 and 5, N-19 point 8, N-20 points 6, 9 and 14, N-21 point 3).
+ *
+ * A PURE FUNCTION. It reads the two draws the birth already spent (the given name, and the second draw's value, which today
+ * picks a second name) and the person and the town as the caller hands them, and returns the one stored string. EVERY FURTHER
+ * CHOICE IS A KEYED HASH of the second draw's value and the card's id (N-20 point 9 (c)): no stream draws again, so no other
+ * stream moves. A culture with no row in the table (`data/people/nameFormRows.js`) is named by today's rule, byte for byte.
+ *
+ * THE TOWN'S RULE (N-18 points 3 (c) and 5 (h)), read from what the caller hands: NO TWO PEOPLE OF A TOWN SHARE A WHOLE NAME AT
+ * THE DRAW (a second pick within the form's own pool, keyed by the card's id); ONE NAME ALONE only where no card drawn before
+ * bears that given name, and never for a given name the guard holds (N-19 point 8 (h)); A HOUSE'S NAME IS ONE POWER'S (N-20
+ * point 6 (b)): `seatsFor` gives each noble power of the town its own seat, in the powers' order.
+ * @enforced-by tests/generators/people/nameMaker.test.js
+ */
+import { fnv1a32 } from '../../kernel/proseHash.js';
+import { readNameParts } from '../../data/people/nameParts.js';
+import {
+  BISHOP_TITLES, HIGH_TITLES, LAND_AND_LOW_CRAFTS, NAME_FORM_ROWS, NOBLE_HOUSES, SERVANT_HOUSES, SOVEREIGN_HOUSES, VILLAGE_LAND,
+} from '../../data/people/nameFormRows.js';
+
+/** @typedef {import('../../data/people/nameFormRows.js').NameFormRow} NameFormRow */
+/**
+ * @typedef {{ culture: string, gender: string, given: string, second: string, value: number, id: string, title?: string | null,
+ *   houseKey?: string | null, noblePower?: string | null, seat?: string | null, veiled?: boolean, tier?: string, townName?: string | null,
+ *   age?: string | null, takenNames?: ReadonlySet<string>, takenGivens?: ReadonlySet<string> }} NameInput
+ */
+
+/** A keyed hash in [0, 1) of the second draw's value, the card's id and a label: the maker's only source of choice. */
+function keyed(/** @type {number} */ value, /** @type {string} */ id, /** @type {string} */ label) {
+  return fnv1a32(`${value}|${id}|${label}`) / 4294967296;
+}
+/** @template T @param {ReadonlyArray<T>} list @param {number} at @returns {T} */
+const pickAt = (list, at) => list[Math.floor(at * list.length) % list.length];
+
+/** THE NAME OF TODAY'S RULE: the given name and the second name the second draw picked. */
+const todaysName = (/** @type {NameInput} */ input) => `${input.given} ${input.second}`;
+
+/**
+ * THE STANDING a row's weights are read by (NAME FORMS MEASURE 1's standings, N-18 points 3 and 5).
+ * @param {NameInput} input
+ * @returns {'sovereign' | 'noble' | 'servant' | 'bishop' | 'high' | 'middling' | 'country'}
+ */
+export function standingOf(input) {
+  const title = String(input.title || '');
+  const house = String(input.houseKey || '');
+  const tier = String(input.tier || 'town');
+  if (!input.veiled) {
+    if (SOVEREIGN_HOUSES.includes(house)) return 'sovereign';
+    if (NOBLE_HOUSES.includes(house) || input.noblePower) return 'noble';
+    if (SERVANT_HOUSES.includes(house)) return 'servant';
+  }
+  if (BISHOP_TITLES.includes(title)) return 'bishop';
+  if (HIGH_TITLES.includes(title)) return 'high';
+  if (tier === 'thorp' || tier === 'hamlet') return 'country';
+  if (tier === 'village') return VILLAGE_LAND.includes(title) ? 'country' : 'middling';
+  return LAND_AND_LOW_CRAFTS.includes(title) ? 'country' : 'middling';
+}
+
+/**
+ * A standing's weights over the form keys at a tier, a mixed standing blended into its base by the house's share.
+ * @param {NameFormRow} row @param {string} standing @param {string} tier
+ * @returns {Record<string, number>}
+ */
+function weightsOf(row, standing, tier) {
+  const own = row.standings[standing] || row.standings.middling;
+  if (!own.mix) return /** @type {Record<string, number>} */ (Object.fromEntries(Object.entries(own).filter(([, v]) => typeof v === 'number')));
+  const base = weightsOf(row, own.mix, tier);
+  const total = Object.values(base).reduce((a, b) => a + b, 0);
+  const share = !own.houseTiers || own.houseTiers.includes(tier) ? Number(own.house || 0) : 0;
+  const out = Object.fromEntries(Object.entries(base).map(([k, v]) => [k, v * (1 - share)]));
+  out.house = (out.house || 0) + total * share;
+  return out;
+}
+
+/** The woman's ending "-in" on a second part ("Müller", "Müllerin"; "Lange", "Langin"). */
+export const withWomansEnding = (/** @type {string} */ second) => (/in$/.test(second) ? second : `${second.replace(/e$/, '')}in`);
+
+/**
+ * THE SEATS OF A TOWN'S NOBLE POWERS, one each and never one shared (N-20 point 6 (b)), in the order handed: each power's seat is
+ * its own keyed pick of the culture's seat words; a seat an earlier power holds is passed over.
+ * @param {string} culture @param {ReadonlyArray<string>} powers the noble powers' names, in the town's order
+ * @param {Readonly<Record<string, NameFormRow>>} [rows]
+ * @returns {Map<string, string>}
+ */
+export function seatsFor(culture, powers, rows = NAME_FORM_ROWS) {
+  const row = rows[culture];
+  /** @type {Map<string, string>} */ const out = new Map();
+  if (!row) return out;
+  const { seatPrefixes, seatEndings } = row.pools;
+  const all = seatPrefixes.flatMap((/** @type {string} */ p) => seatEndings.map((/** @type {string} */ e) => `${p}${e}`));
+  const held = new Set();
+  for (const power of powers) {
+    if (out.has(power)) continue;
+    const start = fnv1a32(`seat|${power}`) % all.length;
+    let seat = all[start];
+    for (let k = 1; held.has(seat) && k < all.length; k += 1) seat = all[(start + k) % all.length];
+    held.add(seat);
+    out.set(power, seat);
+  }
+  return out;
+}
+
+/**
+ * THE SECOND PART OF A FORM, its `k`th keyed pick within the form's own pool (k = 0 the first).
+ * @param {NameFormRow} row @param {string} kind @param {NameInput} input @param {number} k
+ * @returns {string | null} null where the form has no part to give
+ */
+function secondOf(row, kind, input, k) {
+  const at = (/** @type {string} */ label) => keyed(input.value, input.id, k ? `${label}:${k}` : label);
+  const p = row.pools;
+  switch (kind) {
+    case 'tradeOwn': return k ? pickAt(p.trades, at('trade')) : p.tradeOf[String(input.title || '')] || null;
+    case 'tradeInherited': return pickAt(p.trades, at('trade'));
+    case 'father': {
+      const father = pickAt(p.fathers, at('father'));
+      return keyed(input.value, input.id, 'genitive') < p.fatherGenitive && !/[sxz]$/.test(father) ? `${father}s` : father;
+    }
+    case 'origin': {
+      const town = String(input.townName || '').toLowerCase();
+      for (let j = 0; j < 8; j += 1) {
+        const place = `${pickAt(p.originPrefixes, at(`origin-a:${j}`))}${pickAt(p.originEndings, at(`origin-b:${j}`))}`;
+        if (place.toLowerCase() !== town) return /e$/.test(place) ? `${place}r` : `${place}er`;
+      }
+      return null;
+    }
+    case 'dwelling': return pickAt(p.dwellings, at('dwelling'));
+    case 'nickname': return pickAt(p.nicknames, at('nickname'));
+    case 'office': return k ? null : p.officeOf[String(input.title || '')] || null;
+    default: return null;
+  }
+}
+
+/**
+ * THE NAME, by the person's culture's own rule.
+ * @param {NameInput} input
+ * @param {Readonly<Record<string, NameFormRow>>} [rows] the table's rows (the product's by default)
+ * @returns {{ name: string, form: string | null }}
+ */
+export function makeName(input, rows = NAME_FORM_ROWS) {
+  const row = rows[input.culture];
+  if (!row) return { name: todaysName(input), form: null };
+  const tier = String(input.tier || 'town');
+  const at = (/** @type {string} */ label) => keyed(input.value, input.id, label);
+  const standing = standingOf(input);
+  const female = input.gender === 'female';
+  const weights = weightsOf(row, standing, tier);
+  // a veiled card never bears its own trade's or its office's word (what a served page withholds, N-20 point 9 (b))
+  if (input.veiled) { weights.tradeInherited = (weights.tradeInherited || 0) + (weights.tradeOwn || 0) + (weights.office || 0); delete weights.tradeOwn; delete weights.office; }
+  if (weights.tradeOwn && !row.pools.tradeOf[String(input.title || '')]) { weights.tradeInherited = (weights.tradeInherited || 0) + weights.tradeOwn; delete weights.tradeOwn; }
+  // ONE NAME ALONE (N-18 point 3 (c), N-21 point 3 (a)): the countryfolk's row, under the guard and the condition
+  const share = standing === 'country' ? Number(row.alone[tier] || 0) : 0;
+  const guarded = input.given.length < row.guard.shorterThan || row.guard.words.includes(input.given) || /\s/.test(input.given);
+  if (share > 0 && !guarded && !input.takenGivens?.has(input.given)) {
+    const total = Object.values(weights).reduce((a, b) => a + b, 0);
+    for (const key of Object.keys(weights)) weights[key] *= 1 - share;
+    weights.alone = total * share;
+  }
+  const entries = Object.entries(weights).filter(([, v]) => v > 0);
+  const sum = entries.reduce((a, [, v]) => a + v, 0);
+  let roll = at('form') * sum;
+  let form = entries[entries.length - 1][0];
+  for (const [key, v] of entries) { if (roll < v) { form = key; break; } roll -= v; }
+  const columns = row.forms[form];
+  const kind = columns.kind;
+  if (kind === 'alone') return { name: input.given, form };
+  if (kind === 'sovereign') {
+    const numbered = !female && at('number') < row.numbers.share;
+    return { name: numbered ? `${input.given} ${pickAt(row.numbers.words, at('number-word'))}` : input.given, form };
+  }
+  const taken = input.takenNames || new Set();
+  const ending = female && columns.woman === 'in' && at('woman') < row.womanEnding;
+  const mark = row.marks.find((m) => m.standings.includes(standing) && (m.sex === 'any' || m.sex === input.gender)
+    && (!m.old || /sixties|seventies/.test(String(input.age || ''))) && at(`mark:${m.mark}`) < m.share);
+  const whole = (/** @type {string} */ second) => `${input.given} ${second}${mark ? ` ${mark.mark}` : ''}`;
+  if (kind === 'house') {
+    const seat = input.seat || seatsFor(input.culture, [String(input.noblePower || input.houseKey || input.id)], rows).get(String(input.noblePower || input.houseKey || input.id));
+    return { name: whole(`${row.pools.houseParticle} ${seat}`), form };
+  }
+  // NO WHOLE NAME TWICE AT THE DRAW: a second pick within the form's own pool, keyed by the card's id
+  let name = null;
+  for (let k = 0; k < 24; k += 1) {
+    const second = secondOf(row, kind, input, k);
+    if (!second) break;
+    const candidate = whole(ending ? withWomansEnding(second) : second);
+    name = name || candidate;
+    if (!taken.has(candidate.toLowerCase())) return { name: candidate, form };
+  }
+  return { name: name || todaysName(input), form };
+}
+
+/**
+ * The town's names as the rule reads them: the whole names (lower-case, a qualifier set aside) and the given names.
+ * @param {Iterable<{ name?: unknown } | null | undefined>} cards
+ * @returns {{ takenNames: Set<string>, takenGivens: Set<string> }}
+ */
+export function townNamesOf(cards) {
+  const takenNames = new Set(); const takenGivens = new Set();
+  for (const card of cards) {
+    const name = String(card?.name || '').trim();
+    if (!name) continue;
+    takenNames.add(name.replace(/\s+\([^()]*\)$/, '').toLowerCase());
+    const given = readNameParts(name).given;
+    if (given) takenGivens.add(given);
+  }
+  return { takenNames, takenGivens };
+}

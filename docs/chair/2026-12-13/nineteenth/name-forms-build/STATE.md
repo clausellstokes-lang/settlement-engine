@@ -83,7 +83,7 @@ CLOSED AT ITS LINE at 08:33 UTC, after unit 3 (`0c4c26a63c5f`), by its own estim
 line of 350,000: unit 4 whole would cross it. Nothing unpushed. The record read at `0d2bfc9ad1e6` (N-19 the newest; N-20,
 the chair's word of 08:19 UTC, not yet on it).
 
-## RESUME PLAN
+## RESUME PLAN (NAME FORMS BUILD 1's, taken up by NAME FORMS BUILD 2 below)
 
 Units 1 to 3 are pushed. Read COMMON, the start file, N-18, N-19 point 8 and N-20 (the chair's word of 08:19 UTC above)
 first. Scratch is lost with the session: remake the births with NAME FORMS MEASURE 1's `tools/nf-cast.mjs` (copy it
@@ -126,3 +126,47 @@ beside tip, the base from a clean worktree outside the repository with `node_mod
      table with the push, each searched for a modern derogatory sense first, and STATE says how.
 2. UNIT 5, the five others one a commit (Norse, Celtic, Slavic, Latin, Greek), as the report and N-18 point 5 word them.
 3. UNIT 6, kin (NF-5), the successor and the stand-in (NF-6), the blend (NF-7), each a commit.
+
+# NAME FORMS BUILD 2: STATE, CARRIED ON
+
+A builder seat of the nineteenth chair, seated about 08:47 UTC on 2026-12-13, the successor of NAME FORMS BUILD 1 by
+pointer. Its lane read by name at seating: `4955149674ab`, equal to HEAD letter for letter. Start file
+`prompts/START-NAME-FORMS-BUILD-2.txt` on the record at `25d454bdc737`, its sha256 `0e51a965...3b3070` matched. Read:
+COMMON whole, both start files, this STATE, N-18, N-19 point 8, N-20 points 2 to 6, 9 and 14, N-21; NAME FORMS MEASURE
+1's REPORT ((1a) to (1f) and the Germanic-inspired section) and NAME FORMS CHECK 1's REPORT (the Germanic-inspired).
+
+## STEP 1, THE BASE (09:0x UTC)
+
+- Deepened; `npm ci` exit 0. Ratchet 167 (ceiling 167), strict domain 1113, lint 0 errors (40 warnings): each exit 0.
+- `nameParts` 36 of 36. The readers' and the (1f) files by name, 35 files, 392 tests: 27 whole, 8 red, 17 tests, every
+  one the predecessor's base's case for case: `generatorGoldenMaster` 1 of 3; `goalSentencesOnceInTown` 7 of 9;
+  `dossierProseManifest` 3 of 20; `bar3People2Rows` 1 of 13; `bar3PeopleTies` 2 of 12; `people/holderTitleForms` 1 of 2;
+  `personRenameAiCopyBar` 1 of 6; `personRenameHeldForms` 1 of 20.
+
+## UNIT 4, CUT (the start file's word): 4a the table and its maker with no caller; 4b the draw's wiring; 4c the town's
+## rule; 4d the Germanic-inspired rows
+
+### 4a, THE TABLE AND ITS MAKER, NO CALLER
+
+- NEW `src/data/people/nameFormRows.js`: the rows' shape (each form's kind and its THREE COLUMNS: what kin share, which
+  part a later mention prints, whether a part stands before the given name; each standing's weights; the one name's
+  share by tier; the woman's ending; the marks; the sovereign's numbers; the pools; the guard) and the standings' lists
+  as data: SOVEREIGN_HOUSES, NOBLE_HOUSES, NOBLE_GOVERNING_POWERS, SERVANT_HOUSES, HIGH_TITLES, BISHOP_TITLES,
+  LAND_AND_LOW_CRAFTS (the chair's list, N-20 point 9 (d)) and VILLAGE_LAND (this seat's list, the chair's to change: the
+  faces of the land in a village, the measure's "the countryfolk's row for the faces of the land"). THE PRODUCT'S ROWS
+  ARE EMPTY: every culture is named by today's rule.
+- NEW `src/generators/people/nameMaker.js`: `makeName` (pure; every choice a keyed hash, `fnv1a32` of the second draw's
+  value, the card's id and a label), `standingOf`, `seatsFor` (each noble power its own seat, in the order handed),
+  `townNamesOf`, `withWomansEnding`. A VEILED CARD bears no house's, sovereign's, own trade's or office's word.
+- NEW `tests/generators/people/nameMaker.test.js`, on a HANDED table: 10 tests. RED at the base (the module absent);
+  10 of 10 on the tree. THREE PLANTS, each red and taken out, `nameMaker.js` sha256 `0913600f70e75d46` before and after
+  each: the one name's condition dropped (2 red); the second pick dropped (1 red); a seat shared (1 red; first planted
+  with sequential power names, which hash apart by construction and stayed green, so the test now names real powers).
+  A cast for the ratchet after (sha256 now `1655163a14581001`). Nothing of the product calls it: no birth moves.
+
+## RESUME PLAN (NAME FORMS BUILD 2's, current)
+
+4a is pushed. Next: 4b, the draw's wiring (`npcGenerator.js`: the two draws spent as today, the maker called after the
+card's age is drawn, handed the face's title, house, id, veil, the town's names and the noble seat; its callers in
+`representatives.js`, `castPowers.js`, `resolveCrisisCast.js`); proven byte for byte over births with the rows empty.
+Then 4c, 4d, unit 5, unit 6, as the start file orders.
