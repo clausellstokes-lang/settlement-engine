@@ -92,6 +92,34 @@ reads as today (N-16 point 4 (a)).
 - VISIBLE LINES THAT MOVE: on a reader's page the rail prints the page's own spine alone, as a visitor's page with an empty store
   printed it (no step list and no legend); on the maker's own page nothing moves.
 
+## UNIT 9, THE V7 FIND
+- THE GUARANTEE (N-17 point 4): ON A READER'S PAGE A CARD PRINTS WHAT A VISITOR'S PAGE PRINTS TODAY, WHATEVER THE APP'S OWN STORE
+  HOLDS; with the widening of N-77 point 5, under N-75 point 1's sentence too: what stands open when a reader's page opens, a card
+  and a row of a tab's roster alike, is the page's own choice and after that the reader's.
+- THE ARM, `tests/security/cardFocusReadsThePage.test.jsx`: both faces of a shared page and the players' link, every group and tab
+  walked and the dossier's search, the page's text and attributes and the scrolls asked, in the states of the app's own store it
+  makes against an empty store; on each face a case of its own holds a reader's own click on a link inside the page opening its
+  card or its roster row; the maker's own page the control. RED AT THE BASE, 3 of 7 failed (the three walk cases), the three click
+  cases and the control green (20:28 UTC); 7 of 7 at the cure (20:30 UTC).
+- THE CURE: on a reader's page (`playerView || publicDossier`) the focus target the app's own store held when the page opened opens
+  and scrolls nothing; a target stamped after that, by the reader's own click, does. The navigator
+  (`src/components/dossier/useNavigateToEntity.js`) keeps that held target in the dossier's context; the focus convention's one home
+  (`src/components/dossier/useEntityFocus.js`) gains `usePageFocusTarget`, read by every card of the convention and by the Power
+  tab's roster (`src/components/new/tabs/PowerTab.jsx` 9 and 172, changed in place, no line moved); the context's type
+  (`src/components/dossier/DossierEntityContext.jsx` 22) names the field.
+- THE PLANTS, three, each RED against the arm (3 of 7 each), each restored from a byte copy, the file's sha256 read equal: the
+  convention's read returned to the store's (useEntityFocus 45ef4540ffd4); the Power tab returned to its base text (PowerTab
+  cf70bc1bc29a); the held target never kept (useNavigateToEntity c9a821426cb0).
+- THE NAMED RUN AT THE CURE (20:32 to 20:42 UTC), the 71 test files that name the changed files, `focusedEntity` or `focusEntity`:
+  1191 of 1227 (28 skipped). Five reds are the base's own as TABS BUILD 2's and 3's STEP 1 name them: `dossierPhoneFloorAllViews` (2),
+  `phoneChromeFloor.census` (1), `proseNumerics` (1; no row names a changed line), `styleShorthandLonghand.walker` (1). Three are
+  unit 10's own arm, red before its cure.
+
+### VISIBLE LINES THAT MOVE, old beside new (the owner's to veto)
+- On a reader's page, both faces and the players' link: old, a card or a roster row could stand open, and the page scroll to it, as
+  the app's own store named it; new, each stands as an empty store leaves it until the reader opens it. No line's words move.
+- On the maker's own page nothing moves (the control).
+
 ## FOR THE JOINER
 `src/components/new/npcComponents.jsx` (SOUTH ASIAN BUILD 2 also changes lines of this file). Seven lines, each changed in place:
 - 132: old `export function NPCRelCard2({rel, style={...}, settlement=null}) {`, new the same with `, reader=false` after
@@ -344,7 +372,7 @@ written here.
 
 ## THE FINDS
 - V11 FIND 1 (unit 8): CURED.
-- THE V7 FIND (unit 9): OPEN.
+- THE V7 FIND (unit 9): CURED.
 - V11 FIND 2 (unit 10): OPEN.
 - V9, the comments (unit 11): OPEN.
 
@@ -378,12 +406,17 @@ written here.
 ## FOR THE JOINER (this seat)
 - `src/components/new/tabs/DailyLifeTab.jsx` 73: old `const aiDailyLife = useStore(s => s.aiDailyLife);`, new
   `const aiDailyLife = useStore(s => (publicDossier || playerView ? null : s.aiDailyLife));` and a comment.
+- `src/components/new/tabs/PowerTab.jsx` 9: old `import { useStore } from '../../../store/index.js';`, new
+  `import { usePageFocusTarget } from '../../dossier/useEntityFocus.js';` and a comment; 172: old
+  `const focusedEntity = useStore(state => state.focusedEntity);`, new `const focusedEntity = usePageFocusTarget();` and a comment.
+- `src/components/dossier/useEntityFocus.js` (a new export, `usePageFocusTarget`, and its read), `useNavigateToEntity.js` (the held
+  target, one line, and the returned field), `DossierEntityContext.jsx` 22 (the type): no line of these is keyed by a register.
 
 ## RESUME PLAN (TABS BUILD 4's; a successor, on any account, starts here with the guarantees alone)
 1. Fetch the record; read the chair's entries newer than N-80 that name this seat or this lane. A ruling there binds first.
-2. Check the branch's remote tip equals HEAD. Run the arms of units 1 to 8 by name, each through `sh scripts/gate-tail.sh npx vitest
+2. Check the branch's remote tip equals HEAD. Run the arms of units 1 to 9 by name, each through `sh scripts/gate-tail.sh npx vitest
    run`, with the figures above.
-3. Units 9, 10 and 11 as the start file and N-75 point 1 word them, unit 9 under the widening of N-77 point 5. With no message in
+3. Units 10 and 11 as the start file and N-75 point 1 word them, With no message in
    context, find each part from its guarantee's sentence by execution, send what you find to the chair by message only, and wait for
    its ruling before you cure.
 4. A plant is restored from a byte copy taken before it, and the file's sha256 read equal.
