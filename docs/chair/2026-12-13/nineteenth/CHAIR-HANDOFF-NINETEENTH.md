@@ -6084,3 +6084,34 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     - (e) AFTER THE RESET six seats spend a week's allowance in about a day of unbroken running. THE CHAIR STOPS
       SEATING AT A LINE OF ITS OWN BEFORE THE LIMIT, so that the owner's own use and the chair's answers to him are
       never stopped by it. What would shorten the calendar beyond that is the plan's allowance, which is his.
+
+- **N-46 FIVE SEATED, TWELVE RUN; TWO READERS BRIEFED; THE NEXT PLACE NAMED; THREE PUSHES READ (written 15:34 UTC on
+  2026-12-13).**
+  - 1. SEATED, as N-45 point 7 (c) ordered, each on a reading taken at its seating: JOIN MEASURE 1 at 15:27 UTC,
+    `session_01FbPLbcdzX6NufWcvwLixVc`; EXPORTS CHECK 1 at 15:27 UTC, `session_01FbPLbdJscCMxEJTUd9okXW`; NAME FORMS
+    BUILD 5 at 15:28 UTC, `session_01FbPLbdnbixa5Ehci2v6mHC`; NAMES ROWS BUILD 5 at 15:28 UTC,
+    `session_01FbPLbeDEJoePZB3Njq6xqR`. AND ONE MORE, of point 1 (a)'s fourth part: DOORS 26 at 15:31 UTC,
+    `session_01FbPLbfahRExu8z914v1Tuw`, on the eighteenth chair's start file, the doors' lane at `32e27953b207`: the
+    ruled sentences of E-51 point 5 built; told to close whole by 17:45 UTC. TWELVE RUN. With the lists' reader's two
+    helpers the count stands at its fourteen: NO PLACE MORE UNTIL A SEAT CLOSES.
+  - 2. BRIEFED WITH THIS ENTRY.
+    - (a) SERVER-VEIL CHECK 6 (`prompts/START-SERVER-VEIL-CHECK-6.txt`), by pointer and by guarantee, a new lane cut
+      from the veil's lane's tip: what SERVER-VEIL 25 made, read on the reader's own cases first. Seated at
+      SERVER-VEIL 25's close; among the six.
+    - (b) TABS CHECK 2 (`prompts/START-TABS-CHECK-2.txt`), by pointer and by guarantee, a new lane cut from the tabs'
+      lane's tip `32c80827f37c`: the five units of TABS BUILD 1 and 2 read on the reader's own cases first. THE TABS'
+      LANE DOES NOT JOIN UNTIL THIS READ IS CLOSED AND WHAT IT FINDS IS RULED. Seated when a place frees.
+    - (c) THE NEXT PLACE THAT FREES goes to ENGINE-CURE 17, on the eighteenth chair's start file
+      (`lane/engine-cure-2026-12-06` at `b8b69232d1`), before the tabs' reader: its one unit holds that a commit never
+      writes the town on screen over a change another device stored, and that is a person's data.
+  - 3. PUSHES READ, each by a message that asks nothing.
+    - (a) ENGINE STEP 13, `39fbddf57c5a`, the tie widened: of the 206 pairs as ruled, 8 leave as words of the made
+      list (five words; "salt" by the same rule of N-44 point 3: ACCEPTED); of the 198 searched, 138 tie alone, 28
+      with companions, 32 do not tie and are NOT ENTERED, each named in its table. Fewer than one in five, so no stop.
+      The moves without the made words are 614, equal to the ruled table line for line. It goes on to the class build.
+    - (b) STAPLE BUILD 9, `f3d46d56e`, N-43 point 6's cure: a card with no house prints no "Via" line. Over its field:
+      12 births, 24 cards, each losing that one line and nothing else. K3 next.
+    - (c) NAMES BUILD 5, `1c221ddec43d`, the dossier's batch: the scan 15 to 13.
+    - (d) LISTS CHECK 2: its base; 1,871 given names and 630 halves are unread.
+  - 4. FAMILY C'S TABLE (N-44 point 1 (c)) IS RULED WITH THE CULTURES' NEXT BUILDER'S BRIEF, by pointer to the
+    reader's own table. No seat can build it before a place frees after 18:00 UTC, so nothing waits on it today.

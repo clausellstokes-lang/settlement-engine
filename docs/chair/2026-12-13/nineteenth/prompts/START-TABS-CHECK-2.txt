@@ -1,0 +1,69 @@
+TABS CHECK 2: the start file (a READER seat of the nineteenth chair, seated BY POINTER AND BY GUARANTEE: the cures the
+tabs' two builders made in the live dossier are read against the guarantee each claims, by execution, on the reader's
+own cases first; then the lane whole at its tip; it is the reading owed before the tabs' lane joins; it builds nothing
+in the product; written 15:34 UTC on 2026-12-13)
+
+You are TABS CHECK 2, a reader seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOUR BRANCH IS NEW AND YOUR OWN: `lane/tabs-check-2-2026-12-13`, cut from the tip of
+`lane/tabs-build-2026-12-13` that your seating message names (read that lane by name before anything, and deepen a
+shallow checkout first). You are your branch's one writer, and the one file you push is your own account,
+`docs/chair/2026-12-13/nineteenth/tabs-check-2/STATE.md`. You change nothing under `src`, `tests`, `supabase` or
+`scripts`, on any branch. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/tabs-check-2-2026-12-13`, never forced, never with --no-verify, only from the repository's own
+checkout, where the hook runs, and never an equal head. NO PULL REQUEST, EVER. Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you, its points 7 and 13 above all.
+
+BY POINTER. `docs/chair/2026-12-13/nineteenth/prompts/START-TABS-CHECK-1.txt` on the record binds you word for word,
+with your seat's name read for its, in these paragraphs: BY POINTER (and so the paragraphs of the people's reader's
+start file that it names: you need no particulars, and nothing of your case set or of a find goes into any file,
+commit message, test title or comment); THE GUARANTEE; the three steps of a row and a row's closing words (STANDS,
+DOES NOT STAND, NOT READ); A FIND IS SENT AT ONCE, BY MESSAGE ONLY, with its weight said in one line of your own; WHAT
+YOU DO NOT READ; and its last paragraph's line, turn and times, with your seat's name in the close. ITS ROWS ARE NOT
+YOURS: yours are below.
+
+WHERE THIS STANDS. TABS CHECK 1 read the live dossier at the fourth join and closed READ (its account,
+`docs/chair/2026-12-13/nineteenth/tabs-check/STATE.md` on `lane/tabs-check-2026-12-13`, is your model for method; its
+case set is in no file). Its finds went by message, and on the record each is a label and a word. TABS BUILD 1 and
+TABS BUILD 2 cured them in place on `lane/tabs-build-2026-12-13`, in five units: the lane's account,
+`docs/chair/2026-12-13/nineteenth/tabs-build/STATE.md`, gives each unit with THE GUARANTEE's sentence, its arms and
+its plants, and its two sections FOR THE JOINER. Beside N-16's sentence, the ruled words are N-17 point 4 of this
+chair's file (ON A READER'S PAGE A CARD PRINTS WHAT A VISITOR'S PAGE PRINTS TODAY, WHATEVER THE APP'S OWN STORE HOLDS;
+ON THE MAKER'S OWN PAGE A CARD READS THE PAGE'S OWN RECORD; A RAW ID NEVER PRINTS) and N-22 point 8 for unit 5. THE
+LANE DOES NOT JOIN UNTIL YOUR READ IS CLOSED AND WHAT IT FINDS IS RULED (N-45 point 2; N-46).
+
+YOUR ROWS. Each closes with one word.
+- U1 TO U5, ONE ROW FOR EACH UNIT of the lane's account, each in the three steps, your own cases before anyone else's:
+  (i) from the guarantee's sentence alone, on a reader's page of a thorp, a town and a metropolis, in every state of
+  the app's own store that you can make, each with its control: the page prints the same in every state, or the row
+  does not stand; (ii) THE BUILDERS' ARMS: each arm the unit names, red on a scratch worktree of the cure's parent
+  commit and green at the tip; each plant applied, its arm run by name, red, taken out, the planted file's sha256 read
+  equal; (iii) THE CLASS AND NOT THE CASE: every part of the tab or surface that the unit touches, and every other
+  part of the dossier that reads the same thing the cure stopped it reading.
+- U6, THE CENSUS AGAIN: the first reader's census taken at the tip, by the code's own mounting and by execution. A
+  tab, section or surface that a reader's page mounts and that neither a unit nor a row of the first reader's holds is
+  named and read in step (i).
+- U7, THE MAKER'S OWN PAGE PRINTS AS BEFORE THE CURES: by execution, the maker's own page of a thorp, a town and a
+  metropolis at the fourth join's tip and at the lane's tip, every tab, equal; a difference is named by the unit that
+  made it, and a difference no unit names is a find.
+- U8, NOTHING ELSE MOVED: the diff from the fourth join's tip `cdd43784ba` to the lane's tip named file by file, every
+  changed file one a unit names; every existing test whose text a builder edited read line by line against what its
+  unit says of it: an existing case, title or assertion that changed is a find.
+- U9, A RAW ID NEVER PRINTS: on a reader's page of each kind, in every state you can make, no raw id prints anywhere
+  in the dossier; the one ruled word stands where a name cannot be drawn.
+- U10, FINDS OUTSIDE THE TABLE: whatever stands against the guarantee on a face, a state or a part that no row holds.
+  BY MESSAGE ONLY.
+
+WHAT YOU READ FIRST: COMMON whole; this file; the start file it points to and the one that file points to; the first
+reader's account; the lane's account whole; on the record, of this chair's file N-13 points 4 and 5, N-16, N-17 point
+4, N-22 point 8, N-45 point 2, the entry that holds this brief, and every entry newer than this file that names your
+seat or the dossier's tabs.
+
+THE ORDER: your first message (the tip read by name, your branch made, `npm ci`, one line that you hold your seating
+message); your method and the size of your case set; step (i) of U1 to U5 before step (ii) of any; U6; U7; U8; U9;
+U10; the close, `TABS CHECK 2 READ <sha of your STATE's last commit>`, with the table of rows and their words and what
+you did not read. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to
+you, whichever comes first; close the row in hand whole and end with a RESUME PLAN that names the next. One heavy run
+at a time; while a long run goes in the background, keep your turn (COMMON point 14). End each message to the chair
+with one line, `context, by my estimate: <figure>`. Every time you write comes from `date -u`.
