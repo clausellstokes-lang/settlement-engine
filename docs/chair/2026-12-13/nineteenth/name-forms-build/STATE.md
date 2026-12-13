@@ -358,14 +358,75 @@ COMMON whole, both start files, this STATE, N-27 points 3 to 5, N-28 points 3 an
 - HOW OFTEN, in the Germanic-inspired lists: 30 prefixes by 30 suffixes; 14 of the origin's 14 endings are town
   suffixes, so one origin-bearing card in 900 names the drawn town.
 
+## THE CHAIR'S WORD SINCE SEATING
+
+- Its message of 11:20 UTC (N-32): the frame's red cured as this seat proposed, a commit of its own; the Greek-inspired
+  kindred's name RULED TO BE BUILT, narrow and rare, BUT ONLY WHEN AN ENTRY NAMES ITS FOUNDERS' TABLE'S COMMIT (N-32
+  point 4); two rows of the five amended (N-32 point 5), not this seat's yet.
+- N-33 point 4 (11:28 UTC): THE ONE LINE IN `assembleSettlement.js` GRANTED for the origin's second half, on N-27 point 5
+  (b)'s terms; every birth whose town's name moves is named for the chair's signing.
+
+## THE FRAME'S RED CURED (`f24dbc211`, committed 11:40 UTC)
+
+- `npc/rosterFrame.js`: the mask splits on the name again (the masking steps countable) and rejoins with '@' only where
+  no letter or digit stands on either side, as the text stood before that name's pass. Equal to 4d-i's mask over 200,000
+  random texts.
+- `crimeLevelFrameWork` 2 of 2 (red 1 of 2 at `85f0a72e2345`); the guarantee's file 3 of 3. TWO PLANTS, each red and
+  taken out, `rosterFrame.js` ef1eb2cefd43e7bb before and after: no split (the frame's test red); '@' everywhere (the
+  guarantee's test red). 864 births equal; the 41 named files as at the base, less this red.
+
+## THE ORIGIN'S CURE, BOTH HALVES (`977298462`, `1db60411f`)
+
+- FIRST HALF, HELD BY A TEST (`tests/generators/people/nameOriginNotTown.test.js`, on the wiring's handed row). FOUND by
+  it: the maker's keyed hash (FNV-1a) moved only its low bits when two labels differed in their last letter, so the
+  origin's eight retries picked one place, and a card whose pick was the town fell back to today's second name (34 of
+  607 origin cards); the same root made a whole-name retry repeat its taken name (7 of 4,000). CURED in `keyed`: the
+  hash's high bits mixed (murmur3's 32-bit finalizer). No draw; no culture has rows, so no birth moves. Red 1 of 3 at
+  the base, 3 of 3 here; a plant (the town not skipped) red, `nameMaker.js` 4c738723967875dc before and after.
+- SECOND HALF, THE TOWN'S NAME YIELDS (`assembleSettlement.js:132`, the one line granted: the cast handed to
+  `generateSettlementName`). `npcGenerator.js :: generateSettlementName` spends today's two draws in today's order and
+  asks `nameMaker.js :: townNameYielding`: where `originPlacesOf` reads a person of the cast as come from a place of the
+  drawn name (a second part read back to a place of the culture's origin pools, the woman's "-in" and the origin's
+  "-er" or "-r" set aside), the town takes the next pair in its culture's own order (the suffix's, then the prefix's). A
+  culture with no row bears no origin; a custom or held name never yields (A NAMED LIMIT, said at the line); the people
+  keep their names. `npcGenerator.js` keeps its line count (1,325).
+- `tests/generators/people/nameTownYields.test.js`, 5 tests, on a handed row and ON A MADE CAST through the product's
+  birth (the maker's choices spend no draw, so a birth's town name is the same whatever the row: a first birth with no
+  row reads it; the same seed handed a row whose every origin is that name yields it, with the same cards, titles and
+  houses). Red 4 of 5 at the base (the made cast's town keeps its name); 5 of 5 here. Plants, each red and taken out:
+  the cast not handed (`assembleSettlement.js` d5c926f6fefa4e37); the woman's "-in" kept (`nameMaker.js`
+  8526ea4185df7425).
+- OVER THE 864 BIRTHS, 3,335,851 strings, every digest equal base beside tip: NO BIRTH'S TOWN NAME MOVES while no
+  culture has rows. The count of births whose town's name yielded is 4d-ii's to table, old (0) beside new.
+- The 43 named files (the 41 and the two new): case for case as at the base, less the frame's cured red.
+
+## FOR THE JOIN (NAME FORMS BUILD 3)
+
+- `src/generators/steps/assembleSettlement.js`, line 132, the one line granted (N-33 point 4). Old:
+  `const settlementName = (effectiveConfig.customName?.trim()) || generateSettlementName(culture);` New:
+  `... || generateSettlementName(culture, npcs);` with a comment naming the ruling.
+
+## FOR THE CHAIR'S SIGNING (NAME FORMS BUILD 3)
+
+Nothing: no stored string moves over the 864 births.
+
+## FOR 4d-ii, FOUND BEFORE IT (not built)
+
+- The culture's town prefixes hold "Gold": the seat rule (prefix with -stein) would form "Goldstein", which leaves every
+  pool by N-21 point 3 (d). The rows must exclude it by name ("Rosen" is no prefix, so "Rosenfeld" cannot form).
+
 ## RESUME PLAN (NAME FORMS BUILD 3's, current: a successor starts here alone)
 
-Read COMMON, the start files, this STATE whole and every chair's entry newer than N-29 naming this lane. Scratch is
-lost: remake the base worktree and the births tool as above (`births.mjs`: every string of the record by sorted path,
-its sha256 cut to 16, and the cast by id, name, gender, title, `institution`, `category`, veiled by the id's prefix).
-0. THE ORIGIN'S CURE: its second half waits on the chair's word on the STOP above. Then (a) a test that holds the first
-   half on a handed row (the maker handed a town name never gives it as an origin), shown red by a plant; (b) the
-   second half if ruled, else its named limit in STATE.
-0b. The `crimeLevelFrameWork` cure above, a commit of its own, red at `85f0a72e2345`, a plant.
-1. Then the predecessor's RESUME PLAN from its item 1 (4d-ii, the Germanic-inspired rows), item 2 (unit 5, in the
-   start file's order: Norse, Celtic, Latin, Slavic, the Greek-inspired last as N-29 point 4 rules it) and item 3.
+Units 1 to 3, 4a, 4b with 4c, 4d-i, the frame's cure and the origin's cure are pushed. Read COMMON, your start file, this
+STATE whole and every chair's entry newer than N-33 naming this lane. Scratch is lost: remake the base worktree and the
+births tool (`births.mjs`: the banked 720 and `nf-<culture>-<size>-<i>`, two a tier for each of the eleven cultures and
+'mixed'; every string of the record by sorted path, its sha256 cut to 16, and the cast by id, name, gender, title,
+`institution`, `category`, veiled by the id's prefix; about two minutes). The named files are the 41 of STEP 1 and the two
+new ones above.
+1. 4d-ii, THE GERMANIC-INSPIRED ROWS, as NAME FORMS BUILD 2's RESUME PLAN item 1 words them (the weights, the one name
+   alone, the sovereign, the woman's ending, the marks, the pools, the trade names by face), with "Goldstein" kept out of
+   the seats (above). The authored words' search: see the section below when it is filled; the table goes to the chair
+   with the push. In its proof, the count of births whose town's name yielded, old (0) beside new.
+2. UNIT 5, the other cultures of the six, one a commit: Norse, Celtic, Latin, Slavic, then the Greek-inspired LAST as N-29
+   point 4 rules it, its kindred's name only when an entry names the founders' table's commit (N-32 point 4).
+3. UNIT 6, kin, the successor and the stand-in, the blend, each a commit.
