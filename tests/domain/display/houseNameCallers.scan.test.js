@@ -1,0 +1,164 @@
+/**
+ * houseNameCallers.scan.test.js - THE LABEL SEAM'S CALLERS, READ AGAINST THE DOOR (NAMES BUILD 1, unit 2; the chair's N-8
+ * point 4 (a) and (b), N-13 point 2 (d), N-17 point 8 (b); CULTURE NAMES MEASURE 1's CN-4, its first half).
+ *
+ * A source scan over every file under `src/` that imports the label seam (`domain/display/institutionDisplayName.js`) or
+ * the seam read through the door (`domain/display/institutionDisplayNameShown.js`). Each such file is one of three:
+ *   - IT READS THE DOOR: it calls `houseNameShownIn`, `institutionHouseLabelShownIn` or `institutionDisplayNameShownIn`,
+ *     and is in neither list below;
+ *   - NAMED: it prints no house's name to a reader of a town, or is not this lane's to write, and the reason stands beside
+ *     it; it never moves;
+ *   - PENDING: a print site not yet moved to the door, moved by a later batch of this unit. THE LIST ONLY SHRINKS: its
+ *     length is pinned exactly, so a batch that moves a file takes its row out and lowers the figure.
+ * A new importer that is in neither list and does not read the door reds here. A row whose file no longer imports the
+ * seam reds here (a stale row). The scan is by file: a file that reads the door at one site and prints the seam at
+ * another stays PENDING until every print site in it reads the door (STATE names the sites).
+ *
+ * REDS WHEN: an importer is unclassed; a row is stale; the PENDING figure is not exact; the detector cannot tell a file
+ * that reads the door from one that does not.
+ */
+import { describe, expect, test } from 'vitest';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
+
+/** The files that never move, each with why. */
+const NAMED = Object.freeze({
+  'src/domain/display/churchLinesElsewhere.js': 'the door itself (the cultures\' lane\'s leaf)',
+  'src/domain/display/institutionDisplayNameShown.js': 'the seam read through the door (this unit\'s own)',
+  'src/components/compendium/CatalogTabs.jsx': 'the Compendium: a browse of the catalogue with no town in view prints the neutral name',
+  'src/components/compendium/institutionSearchEntries.js': 'the Compendium\'s search entries: no town in view',
+  'src/generators/economy/viability.js': 'writes a stored sentence at birth; nothing stored moves; read at print by unit 4 (CN-5)',
+  'src/generators/people/goals.js': 'writes a stored sentence at birth (a goal); nothing stored moves; read at print by unit 4 (CN-5)',
+  'src/generators/resourceGenerator.js': 'writes a stored sentence at birth; nothing stored moves; read at print by unit 4 (CN-5)',
+  'src/domain/display/galleryVeil.js': 'lists a house\'s printed forms for a veil (reads `houseNameFormsOf`); prints nothing',
+  'src/domain/display/playersFeedAtRest.js': 'lists a house\'s printed forms for a veil (reads `houseNameFormsOf`); prints nothing',
+  'src/domain/coherence/pageCensusFindings.js': 'a census finding that tests a display name for a count range; prints no house\'s name',
+  'src/components/organic/proving/EconomicsLedger.jsx': 'the look\'s twin, the look\'s lanes\' to write (FOR THE JOIN)',
+  'src/components/organic/proving/ResourcesLedger.jsx': 'the look\'s twin, the look\'s lanes\' to write (FOR THE JOIN)',
+});
+
+/** The print sites not yet moved to the door; this list only shrinks. */
+const PENDING = Object.freeze([
+  'src/components/interior/InteriorView.jsx',
+  'src/components/new/SummaryTab.jsx',
+  'src/components/new/SupplyChainsPanel.jsx',
+  'src/components/new/serviceComponents.jsx',
+  'src/components/new/tabs/DefenseTab.jsx',
+  'src/components/new/tabs/EconomicsTab.jsx',
+  'src/components/new/tabs/InstitutionsTab.jsx',
+  'src/components/new/tabs/ResourcesTab.jsx',
+  'src/components/new/tabs/ViabilityTab.jsx',
+  'src/components/new/tabs/WhoRunsThisTownPanel.jsx',
+  'src/components/primitives/EntityLink.jsx',
+  'src/components/primitives/InstitutionLink.jsx',
+  'src/domain/crisis/crisisHooks.js',
+  'src/domain/display/chainHouses.js',
+  'src/domain/display/defenseDisplay.js',
+  'src/domain/display/dossierViewModel.js',
+  'src/domain/display/impairedListShown.js',
+  'src/domain/display/institutionProfile.js',
+  'src/domain/display/institutionSentenceNoun.js',
+  'src/domain/display/validationOnPage.js',
+  'src/domain/dossier/dossierSearch.js',
+  'src/domain/dossier/entityLinks.js',
+  'src/domain/summary/settlementQuickGuide.js',
+  'src/domain/summary/tonightSheet.js',
+  'src/domain/traditions/traditionDescription.js',
+  'src/foundry/journalPages.js',
+  'src/pdf/lib/headlines.js',
+  'src/pdf/lib/viewModelBodySlices.js',
+  'src/pdf/primitives/EntityRef.jsx',
+  'src/pdf/sections/CrisisSections.jsx',
+  'src/pdf/sections/DefenseSecurity.jsx',
+  'src/pdf/sections/EconomicsTrade.jsx',
+  'src/pdf/sections/HistoryFounding.jsx',
+  'src/pdf/sections/Institutions.jsx',
+  'src/pdf/sections/NotableNPCs.jsx',
+  'src/pdf/sections/Services.jsx',
+  'src/pdf/sections/SupplyChainFlow.jsx',
+  'src/pdf/sections/ViabilityAssessment.jsx',
+  'src/pdf/sections/WhoRunsThisTown.jsx',
+]);
+
+/** THE PENDING FIGURE, exact: lowered by each batch that moves a file. */
+const PENDING_FIGURE = 39;
+
+/** Does this file's text import the seam, or the seam through the door? @param {string} source @returns {boolean} */
+export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);
+
+/** Does this file's text call the door? @param {string} source @returns {boolean} */
+export const readsTheDoor = (source) => /\b(?:houseNameShownIn|institutionHouseLabelShownIn|institutionDisplayNameShownIn)\s*\(/.test(source);
+
+/** @param {string} dir @returns {string[]} every .js and .jsx file under it, relative to the root */
+function walk(dir) {
+  /** @type {string[]} */ const out = [];
+  for (const entry of readdirSync(join(ROOT, dir))) {
+    const rel = `${dir}/${entry}`;
+    if (statSync(join(ROOT, rel)).isDirectory()) out.push(...walk(rel));
+    else if (/\.(?:js|jsx)$/.test(entry)) out.push(rel);
+  }
+  return out;
+}
+
+const IMPORTERS = walk('src').filter((f) => importsTheSeam(readFileSync(join(ROOT, f), 'utf8')))
+  .filter((f) => f !== 'src/domain/display/institutionDisplayName.js').sort();
+
+describe('unit 2: every caller of the label seam reads the door, or is named with why, or is pending', () => {
+  test('the scan finds the seam\'s callers (anchored: the door\'s own surfaces are among them)', () => {
+    expect(IMPORTERS.length).toBeGreaterThan(40);
+    expect(IMPORTERS).toContain('src/components/new/tabs/InstitutionsTab.jsx');
+    expect(relative(ROOT, join(ROOT, 'src'))).toBe('src');
+  });
+
+  test('no importer is unclassed: each is named, pending, or reads the door', () => {
+    const unclassed = IMPORTERS.filter((f) => !Object.hasOwn(NAMED, f) && !PENDING.includes(f)
+      && !readsTheDoor(readFileSync(join(ROOT, f), 'utf8')));
+    expect(unclassed, 'importers of the seam that do not read the door and are in no list').toEqual([]);
+  });
+
+  test('no row is stale: every named and pending file still imports the seam', () => {
+    const stale = [...Object.keys(NAMED), ...PENDING].filter((f) => !IMPORTERS.includes(f));
+    expect(stale).toEqual([]);
+  });
+
+  test('the pending list only shrinks: its figure is exact', () => {
+    expect(PENDING.length).toBe(PENDING_FIGURE);
+    expect(new Set(PENDING).size).toBe(PENDING.length);
+  });
+
+  test('the detector can see: a file that reads the door is told from one that prints the seam alone', () => {
+    const seamAlone = "import { institutionHouseLabel } from '../domain/display/institutionDisplayName.js';\nconst a = institutionHouseLabel(h);";
+    const door = "import { institutionHouseLabelShownIn } from '../domain/display/institutionDisplayNameShown.js';\nconst a = institutionHouseLabelShownIn(h, town);";
+    expect(importsTheSeam(seamAlone)).toBe(true);
+    expect(readsTheDoor(seamAlone)).toBe(false);
+    expect(importsTheSeam(door)).toBe(true);
+    expect(readsTheDoor(door)).toBe(true);
+  });
+});
+
+describe('unit 2: the seam read through the door (`institutionDisplayNameShown.js`)', async () => {
+  const { institutionHouseLabelShownIn, institutionDisplayNameShownIn } = await import('../../../src/domain/display/institutionDisplayNameShown.js');
+  const { institutionDisplayName, institutionHouseLabel } = await import('../../../src/domain/display/institutionDisplayName.js');
+  const RECORDS = { south_asian: { config: { culture: 'south_asian' } }, blend: { config: { culture: 'mixed' } }, germanic: { config: { culture: 'germanic' } }, none: {} };
+
+  test('the one row the table holds: "Druid Circle" prints "Grove Circle" in a town of the five and a blend, as stored in the six and with no culture', () => {
+    for (const read of [institutionHouseLabelShownIn, institutionDisplayNameShownIn]) {
+      expect(read('Druid Circle', RECORDS.south_asian)).toBe('Grove Circle');
+      expect(read({ name: 'Druid Circle' }, RECORDS.blend)).toBe('Grove Circle');
+      expect(read('Druid Circle', RECORDS.germanic)).toBe('Druid Circle');
+      expect(read('Druid Circle', RECORDS.none)).toBe('Druid Circle');
+    }
+  });
+
+  test('a house with no row prints exactly what the seam prints today, in every culture: the label, or the display name with its brackets', () => {
+    for (const name of ['Merchant guilds (15-40)', 'Parish churches (2-5)', 'Inn (multiple)', 'Cathedral (10,000+ only)', 'Stormwatch Keep']) {
+      for (const record of Object.values(RECORDS)) {
+        expect(institutionHouseLabelShownIn(name, record)).toBe(institutionHouseLabel(name));
+        expect(institutionDisplayNameShownIn(name, record)).toBe(institutionDisplayName(name));
+      }
+    }
+  });
+});
