@@ -20,7 +20,7 @@
  *
  * @enforced-by tests/domain/display/churchLinesElsewhere.test.js
  */
-import { churchWordsHeld, CHURCH_WORD_CULTURES } from './churchWordCultures.js';
+import { churchWordsHeld, druidWordsHeld, CHURCH_WORD_CULTURES } from './churchWordCultures.js';
 import { resolveSettlementCulture } from '../resolveCulture.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -38,14 +38,19 @@ export { HOUSE_NAMES_BY_CULTURE };
  * @typedef {Readonly<{ text: string, needs?: ReadonlyArray<string>, twinOf?: string }>} PhraseLine a line of a phrase's
  *   declared set: the culture's line first, naming the thing and declaring what it needs; then its twin, which presumes
  *   nothing, for a town that lacks it (the declared draw's own idiom, `drawDeclared.js :: resolveDeclared`)
- * @typedef {Readonly<{ re: RegExp, lines: ReadonlyArray<PhraseLine> }>} PhraseTwin a phrase as its writer stores it, and
- *   its declared set outside the six
+ * @typedef {Readonly<{ re: RegExp, lines: ReadonlyArray<PhraseLine>, holds?: 'church' | 'druid' }>} PhraseTwin a phrase as its
+ *   writer stores it, and its declared set outside the six; `holds` names the gate's predicate it belongs to (N-19 point 6
+ *   (a): the church's words, or the druid's), the church's where none is named
  */
 
 /** @param {RegExp} re @param {string} text @param {ReadonlyArray<string>} [needs] @param {string} [twin] @returns {PhraseTwin} */
-const phrase = (re, text, needs, twin) => Object.freeze({ re, lines: Object.freeze(needs
+const phrase = (re, text, needs, twin) => Object.freeze({ re, holds: /** @type {const} */ ('church'), lines: Object.freeze(needs
   ? [Object.freeze({ text, needs }), Object.freeze({ text: /** @type {string} */ (twin), twinOf: text })]
   : [Object.freeze({ text })]) });
+
+/** A phrase of the druid's words: held by the gate's second predicate (`churchWordCultures.js :: druidWordsHeld`; N-19
+ * point 6 (a)). @param {PhraseTwin} entry @returns {PhraseTwin} */
+const druid = (entry) => Object.freeze({ ...entry, holds: /** @type {const} */ ('druid') });
 
 /** An income row's label as the label seam prints it (`incomeDisplayName.js :: INCOME_DISPLAY_NAMES`, the one home of the
  * label's words), matched whole. @param {string} label the label as the seam prints it @returns {RegExp} */
@@ -66,7 +71,7 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   phrase(/\bEvery parish served\./g, 'Every quarter served.'),
   phrase(/\bsaid by the parish priest\b/g, 'said by the priest', ['priest'], 'said by an officiant'),
   phrase(/\bFormal church forgiveness, delivered by clergy with flexible interpretations of canon\./g, 'Formal absolution, delivered by priests with flexible readings of the sacred law.', ['priest'], 'Formal absolution, sold with flexible readings of the sacred law.'),
-  phrase(/^Druidic consultation$/g, 'Counsel on the land'),
+  druid(phrase(/^Druidic consultation$/g, 'Counsel on the land')),
   // the crisis stake (domain/crisis/crisisCast.js)
   phrase(/\bthe church gains while the seat struggles\b/g, 'the temple gains while the seat struggles', ['church'], 'the faith gains while the seat struggles'),
   // the religious power's description (generators/power/rulingStructure.js; generators/power/factionStanding.js)
@@ -86,7 +91,7 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   phrase(/\bThe cathedral bell tower is the first thing visible\b/g, 'The great temple\'s tower is the first thing visible', ['church'], 'A tower is the first thing visible'),
   // the crime and the plot hook (generators/safetyProfile.js)
   phrase(/\bThe church's moral authority provides cover for sophisticated fraud\. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity\./g, 'The temple\'s moral authority provides cover for sophisticated fraud. Fake relics, forged grants, and corrupt priests who treat their position as a commercial opportunity.', ['church', 'priest'], 'Religious authority provides cover for sophisticated fraud: fake relics, forged grants, and sellers of blessings who treat the faith as a commercial opportunity.'),
-  Object.freeze({ re: /\bThe garrison chaplain and the commander are the same person, who is authorizing\b/g, lines: Object.freeze([
+  Object.freeze({ re: /\bThe garrison chaplain and the commander are the same person, who is authorizing\b/g, holds: /** @type {const} */ ('church'), lines: Object.freeze([
     Object.freeze({ text: 'The garrison\'s priest also leads it, and is authorizing', needs: ['garrison', 'priest'] }),
     Object.freeze({ text: 'The one who keeps the rites also gives the orders, and is authorizing', twinOf: 'The garrison\'s priest also leads it, and is authorizing' }),
   ]) }),
@@ -94,19 +99,19 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   // the governance conflict (generators/power/governanceNarrative.js)
   phrase(/\bThe church is demanding veto power over council appointments\./g, 'The temple is demanding veto power over council appointments.', ['church'], 'The faith\'s leaders are demanding veto power over council appointments.'),
   // the druid's words in the grove houses' descriptions (data/institutionalCatalog.js, data/institutionDescVariants.js)
-  phrase(/\bdruids\b/g, 'grove keepers'),
-  phrase(/\bDruids\b/g, 'Grove keepers'),
+  druid(phrase(/\bdruids\b/g, 'grove keepers')),
+  druid(phrase(/\bDruids\b/g, 'Grove keepers')),
   // SOUTH ASIAN BUILD 2, U1b (3), U1's residue (E-157 point 4 (b)). The role word in a tie's sentence (data/npcData.js,
   // ruled in by the chair, N-6), one phrase per word, the first letter's case kept:
   phrase(/\b([Tt])he senior abbot\b/g, '$1he head monk'),
   phrase(/\b([Tt])he senior abbess\b/g, '$1he head nun'),
   phrase(/\b([Tt])he abbot\b/g, '$1he head monk'),
   phrase(/\b([Tt])he abbess\b/g, '$1he head nun'),
-  phrase(/\b([Tt])he archdruid\b/g, '$1he grove keeper'),
+  druid(phrase(/\b([Tt])he archdruid\b/g, '$1he grove keeper')),
   // the magic economy's druid lines (generators/chainMagicSubstitution.js; the food record's channel word, "druidic
   // provision", one word as its printers read it), in the grove keepers' plain register:
-  phrase(/\bDruidic\b/g, 'The grove keepers\''),
-  phrase(/\bdruidic\b/g, 'grove'),
+  druid(phrase(/\bDruidic\b/g, 'The grove keepers\'')),
+  druid(phrase(/\bdruidic\b/g, 'grove')),
   // the village layout lines that cluster around a church and a green (generators/spatialGenerator.js), in the temple's
   // word; the twin where the village holds no house of worship:
   phrase(/\bClustered around church and green\b/g, 'Clustered around temple and green', ['church'], 'Clustered around the green'),
@@ -167,15 +172,20 @@ export function churchLineShown(line, record) {
   if (typeof line !== 'string' || !line) return line;
   const houseLines = namesCellOf(HOUSE_NAME_LINES_BY_CULTURE, namesKeyOf(record));
   const named = houseLines ? phrasesShownIn(houseLines, line, record, HOUSE_LINES_POOL) : line;
-  if (churchWordsHeld(record)) return /** @type {T} */ (/** @type {unknown} */ (named));
-  return /** @type {T} */ (/** @type {unknown} */ (phrasesShownIn(CHURCH_PHRASES_ELSEWHERE, named, record)));
+  const churchHeld = churchWordsHeld(record); const druidHeld = druidWordsHeld(record);
+  if (churchHeld && druidHeld) return /** @type {T} */ (/** @type {unknown} */ (named));
+  /** @param {PhraseTwin} entry @returns {boolean} the phrase's own predicate holds it */
+  const held = (entry) => (entry.holds === 'druid' ? druidHeld : churchHeld);
+  return /** @type {T} */ (/** @type {unknown} */ (phrasesShownIn(CHURCH_PHRASES_ELSEWHERE, named, record, CHURCH_POOL, held)));
 }
 
 /** A line read through a table of phrases, in this town. @param {ReadonlyArray<PhraseTwin>} table
- * @param {string} line @param {unknown} record @param {string} [poolId] @returns {string} */
-function phrasesShownIn(table, line, record, poolId = CHURCH_POOL) {
+ * @param {string} line @param {unknown} record @param {string} [poolId] @param {(entry: PhraseTwin) => boolean} [held] a
+ * phrase this town keeps as stored (its predicate holds it) @returns {string} */
+function phrasesShownIn(table, line, record, poolId = CHURCH_POOL, held) {
   let out = line;
   for (const entry of table) {
+    if (held && held(entry)) continue;
     entry.re.lastIndex = 0;
     if (!entry.re.test(out)) continue;
     entry.re.lastIndex = 0;
@@ -247,6 +257,10 @@ const TITLES_ELSEWHERE = Object.freeze({
   'the archdruid': 'the grove keeper',
 });
 
+/** The titles of the druid's words, held by the gate's second predicate (N-19 point 6 (a)); every other title above is the
+ * church's. */
+export const DRUID_TITLES = Object.freeze(['the archdruid']);
+
 /**
  * A card's printed title (the house's title as the card stores it, or the holder's form of it: "the senior abbess") in
  * this town: first a face's role word that follows a renamed house, for the town's culture where the names' set has a key
@@ -261,7 +275,7 @@ export function titleShownIn(title, record, gender) {
   const stored = title.trim().toLowerCase();
   const roleWords = namesCellOf(HOUSE_ROLE_WORDS_BY_CULTURE, namesKeyOf(record));
   const named = roleWords && Object.hasOwn(roleWords, stored) ? roleWords[stored] : null;
-  if (!named && churchWordsHeld(record)) return title;
+  if (!named && (DRUID_TITLES.includes(stored) ? druidWordsHeld(record) : churchWordsHeld(record))) return title;
   const cell = named ?? TITLES_ELSEWHERE[stored];
   if (!cell) return title;
   const sexed = typeof cell === 'string' || Array.isArray(cell) ? cell

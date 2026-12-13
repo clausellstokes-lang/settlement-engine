@@ -5,7 +5,7 @@
 - **Seat:** SOUTH ASIAN BUILD 3, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB),
   THE CULTURES' BUILDER of N-12 point 7 (b). Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-3.txt`
   on the record at `a1335fbb0a25`, its sha256 `1bac0cdf...e01600` matched; COMMON-NINETEENTH; N-17 points 7 to 9.
-- **Written:** 07:19 UTC on 2026-12-13 (STEP 1; the names' seam, pushed `eff5c5af3`); 08:12 UTC (the two cells, pushed `2f6a3885f`); 08:40 UTC (the third cell, N-18 point 6).
+- **Written:** 07:19 UTC on 2026-12-13 (STEP 1; the names' seam, pushed `eff5c5af3`); 08:12 UTC (the two cells, pushed `2f6a3885f`); 08:40 UTC (the third cell, pushed `e44ba1513`); 09:00 UTC (the gate's two predicates; the close).
 
 ## STEP 1, THE BASE (06:52 to 06:56 UTC)
 
@@ -89,6 +89,72 @@ city 3, metropolis 4; the 120 births hold no Celtic-inspired town, and every oth
 again (16, 4, 4, 7 and 5; 3 of them name a bearer); nothing else moves there. THE HOLDERS: the 93 files and the pin, run by
 name: the same 17 red cases as at `2f6a3885f`, case for case; no holder moves. The slot's old word still stands in the
 committed edge bundle and in measures' files under `docs/chair/` (named, not written by this seat).
+
+## THE GATE'S TWO PREDICATES (N-19 point 6 (a) and (d); built 08:41 to 09:00 UTC), STRUCTURE ALONE
+
+`churchWordCultures.js`: a second predicate, `druidWordsHeld(record)`, with its own list `DRUID_WORD_CULTURES`, which
+stands at the six today, as the church's does, so no printed line moves; a blend holds neither, and a record with no
+culture holds both. `churchLinesElsewhere.js`: every phrase carries `holds`, 'church' or 'druid' (the six druid phrases:
+"Druidic consultation", "druids", "Druids", "the archdruid", "Druidic", "druidic"); `DRUID_TITLES` names the archdruid;
+`churchLineShown` and `titleShownIn` read each phrase and title through its own predicate. NOT BUILT, ruled and not
+ordered as a print change: the druid list narrowed to the Celtic-inspired (it would move lines in the other five of the
+six); the four cultures' leaving of the church's words. NAMED, NOT TAGGED (homes of the druid's words outside the leaf,
+each still behind `churchWordsHeld`): `institutionDescShown.js`'s twin sets for the grove houses' descriptions, and the
+honorifics' overlay ("Grove Keeper") in `faceHonorifics.js`.
+
+PROOF. `tests/domain/display/gateTwoPredicates.test.js` (new; its narrowed list is planted by a module mock, never real):
+red at `e44ba1513`, 3 of 3; green 3 of 3. Plants: the leaf reads the church's predicate for every phrase, reds 1 of 3; one
+druid phrase left with the church's tag, reds 2 of 3; taken out, sha256 `b0564cab...0d5a5cf3` before and after. A first
+cure filtered the table before the draw and the presumed-things walker could no longer trace the table to its door (22
+rows); the cure skips a held phrase inside the loop instead. Green by name: the new test, the leaf's, the seam's, the
+guarantee's, the six surfaces', `institutionLabelSeam.census` and both walkers, 8 files, 137 of 137. THE FIELD, 120 births,
+base `e44ba1513` against the cure: 317,618 printed lines, 0 move, in 0 towns. Gates: 167, 1113, lint 0 errors and 40
+warnings. NOT RUN: the sweep of every test file that imports the two changed files (about forty minutes); the field and the
+named files are the proof.
+
+## THE CLOSE (09:00 UTC): SOUTH ASIAN BUILD 3 closed near its line
+
+Pushed: the names' seam `eff5c5af3`; the two cells `2f6a3885f`; the third cell `e44ba1513`; the gate's two predicates
+with this STATE (the commit after it). FOR THE CHAIR'S SIGNING: the cells' counts (above), and the holder
+`tests/store/personRenameHeldForms.test.js` > K12-S2 > "C dp-town-297", red since `2f6a3885f`.
+
+## RESUME PLAN (SOUTH ASIAN BUILD 3, written at its close, 09:00 UTC)
+
+A successor starts here alone:
+1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, the start file
+   `START-SOUTH-ASIAN-BUILD-3.txt` (its order binds a successor with its own name in place), this STATE whole, and on the
+   record N-17 (7 to 9), N-18 (6, 8, 10), N-19 (2, 6, 10) and every entry after this close that names this seat or lane.
+2. IF THE CHAIR HAS SIGNED THE CELLS' COUNT: pin `personRenameHeldForms`'s case "C dp-town-297" again in a commit of its
+   own with a dated note: its premise's two people now bear "al-Warraq" (the test's own text names the old surname; the
+   re-pin writes the new one, and the old word leaves the file). Run it by name; nothing else.
+3. THE ALIAS (N-19 point 6 (c)), a unit of its own, red first: the legacy key `mediterranean` resolves in ONE place, the
+   alias table alone, inside `resolveSettlementCulture`; the 84 rows of the dossier's prose manifest that a Latin-inspired
+   print change moves are signed by the chair when it is built.
+4. Then the start file's order from its point 3: U1c widened (each new phrase TAGGED 'church' or 'druid', the druid's
+   through `druid(phrase(...))`, and read through the leaf; check each against ASIAN MEASURE 1's table first); U2 the
+   five meat lines from `u2-draft/`; the honorific cells (`faceHonorifics.js`); the demand rows (`demandProfile.js`);
+   U3; U4 (its names to the chair, which ends the turn); U5 with the keywords; U6 after the staple's U6; U7.
+   ALSO THE LANE'S, BY N-20 (read on the record at `25d454bdc737` at this close, not yet built, order by the chair's
+   word): the Steppe-inspired unit, A MEASURE FIRST, of what prints for the monarch, the sovereign by tier, the lord and the
+   war-leader (N-20 point 5 (f)), then the cells the chair rules ("Noyan", "Khatun"); the honorific's place as data, row by
+   row, after the Steppe-inspired forms, a measure first of every site that prints an honorific with a name (point 6
+   (a)); the faces' honorifics that follow the new names; the given names' cure list (N-21 point 3 (e)).
+5. THE THREE DATA FILES of the names' seam (`src/data/houseNamesByCulture.js`, `houseNameLinesByCulture.js`,
+   `houseRoleWordsByCulture.js`) are NAMES BUILD 1's: never write them. A line both lanes would change is a STOP.
+6. THE PROOF RENDER: `node <tools>/sab3-plan.mjs <scratch>/plan.json` (the 120 births); a base worktree OUTSIDE the
+   repository (`git worktree add --detach <scratch>/base <sha>`, `node_modules` linked); `node <tools>/sab-render.mjs
+   <plan.json> <out> 4` from each tree (about three minutes); `node <tools>/sab3-lines-equal.mjs <baseOut> <tipOut>` (every
+   printed line, view by view) or `sab-words.mjs <out> <family>`.
+7. A STORED COUNT (a name list, a title, an honorific, an import label): `<tools>/sab3-people.census.test.js` and
+   `sab3-whole.census.test.js` through a scratch vitest config outside the repository whose `include` names the file, with
+   env ROOT (the tree), PLAN and OUT, run from each tree with `--root <tree>`; `sab3-people-diff.mjs <base> <cure>` (env
+   NEWW, the new word) counts people by culture and tier; the whole census with READBACK=1, BASEROOT (a scratch folder
+   holding `old.json`, the old words read from the base tree's module at run time, never typed) and NEWW proves which
+   records differ beyond the word; `sab3-ties.mjs` counts the ties drawn again. A tie's prose variant is drawn from the
+   names, so a renamed bearer can move other ties' prose: say so in the count.
+8. THE HOLDERS: every test file that imports a changed file, by search, run by name with `--reporter=json`; each red file
+   run again at the base tree and compared case by case. The cells' 93 files hold 17 red cases at the base, all named
+   above.
 
 # SOUTH ASIAN BUILD 2: STATE
 
