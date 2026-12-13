@@ -4378,3 +4378,353 @@ TABLE A (point 1 (c)): the given names at LISTS CHECK 1's base, by its own count
 | steppe | 90 | 68 |
 | slavic | 110 | 89 |
 | germanic | 119 | 103 |
+
+- **N-38 THE ENGINE'S RULE AMENDED ON ITS OWN MEASURE (WHO MAKES, NOT WHO OPENS); THE SIX'S 46 UNITS RULED AS ROWS;
+  THE LATIN-, GREEK- AND NORSE-INSPIRED NAMES READ AND SEVEN CELLS RULED AGAIN; THE NAME FORMS' BUILDER CLOSED, ITS
+  SUCCESSOR BRIEFED (written 12:45 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS. Push 36 put N-37 on the remote at 12:16 UTC (`1f8cd1c147b7`).
+    - (a) CLOSED, one builder. NAME FORMS BUILD 3: `NAME FORMS BUILD 3 BUILT 54fb922fdb54` (12:26 UTC), before 4d-ii,
+      at about 225,000 by its own estimate against its line of 350,000, since 4d-ii whole would cross it; its STATE
+      took the chair's late messages at `9162b09f8686`. Its three commits are accepted in point 6.
+    - (b) BRIEFED BY THIS ENTRY, seated once it is on the remote, at its predecessor's close as N-28 point 1 (c)
+      orders: NAME FORMS BUILD 4 (`prompts/START-NAME-FORMS-BUILD-4.txt`), by pointer, on
+      `lane/name-forms-build-2026-12-13` at `9162b09f8686`.
+    - (c) A BASE HELD, nothing asked. NAMES ROWS BUILD 3 at `507668c625ff`: its start file's sha256 matched; the push
+      gates 167, 1113, 0 errors; the ten named files 256 of 256; the field of 120 births 317,618 lines, of which,
+      against the lane's first base, 1034 moved in 64 South-Asian-inspired towns and 264 in 12 East-Asian-inspired,
+      and none elsewhere; 20 reds in 10 files, every one inherited, by name.
+    - (d) PUSHED, by their seats' own figures. STAPLE BUILD 8, unit 5's K1 (`d13c07760`): the town's mill warning and
+      its fix no longer come where the staple withholds the mill; red 4 of 4 at the base, green 4 of 4, two plants
+      red; over the 1,245 births 9 move, all by that one cause, and the food record and the roster move in none; 4
+      golden towns move, all among the third cut's 49; `presumedThings.walker` 13 lines to 12. The chair's reading of
+      its diff is owed (point 11). NAMES BUILD 4, batch (a) of `src/domain/display` (`680b27e30a08`): the chain card's
+      houses and the sentence noun through the door; red 9 of 19, green 19, a plant red 3; the scan 23 to 22; no line
+      of the field moved.
+    - (e) NINE RUN once NAME FORMS BUILD 4 is seated: the builders STAPLE BUILD 8, NAMES BUILD 4, NAMES ROWS BUILD 3,
+      NAME FORMS BUILD 4, SOUTH ASIAN BUILD 5 and ENGINE STEP 11; the readers SERVER-VEIL CHECK 5, HOUSE NAMES CHECK 2
+      and LISTS CHECK 1.
+    - (f) THREE LABELS OF THE CHAIR'S RAN AHEAD OF THE CLOCK, said by name (rule 29): its messages to ENGINE STEP 11,
+      NAMES ROWS BUILD 3 and HOUSE NAMES CHECK 2, labelled 12:37, 12:40 and 12:41 UTC, were sent at about 12:33, 12:36
+      and 12:36 UTC. The times in this entry are the clock's. The clock is read before a label is written.
+  - 2. THE ENGINE: (A) AS BUILT IS NOT PUSHED, AND THE CHAIR'S OWN RULE IS AMENDED ON THE SEAT'S MEASURE (ENGINE STEP
+    11 at `bb985087c4b9`, documents and a tool; the build held as an inert patch, which the chair read whole with
+    `data/u8-build.md`, the head of `data/u8-rate-moves-every.md`, the gate tables at the lane's tip and the boundary
+    test; ruled by message at about 12:33 UTC, of which this is the record).
+    - (a) THE SEAT BUILT THE SIGNED RULE FAITHFULLY AND HELD ITS PUSH, as N-34 point 2 (e) orders. By the seat: red
+      first 5 of 36, green 36 of 36; two plants red and taken out, the sums equal; over the 720 births no town and no
+      field moves; its 26 files 1,130 passed and 9 failed, the same nine; the report's door unchanged; the push gates
+      167, 1113 and 0 errors.
+    - (b) WHAT THE MEASURE SHOWS. 616 producers move: 98 of the five signed entries, and 518 OUTSIDE THE FIVE, in
+      twelve entries (table A).
+    - (c) THE FAULT IS IN THE CHAIR'S RULE, NOT IN THE BUILD (N-29 point 7 (d) and N-34 point 2 (b), said by name):
+      THE WRITER'S GATE ANSWERS WHO OPENS THE WAY, AND THE RULE READ IT AS WHO MAKES. For the five's rows the two are
+      the same houses. Outside them they part: the extraction gates and the port's row list houses of access and of
+      sale beside the true makers. The docks, the harbour master's office and the barge company would each count as a
+      maker of fish oil; the markets, the caravanserai and the stables as makers of camel wool; and one town's camel
+      wool would go from 12 to 42 on five such houses. That is not plausible, and the 518 are NOT SIGNED AS BUILT.
+    - (d) THE RULE AS AMENDED: AN EXPORT ENTRY HOLDS THE CHAIN OF EACH HOUSE OF THE TOWN THAT MAKES, WINS OR GIVES ITS
+      GOOD, each house once across every entry that names the good, unless a chain of that house already counts for
+      it. A house that only opens the way to a ground, or sells what the land gives, holds no chain.
+    - (e) WHICH HOUSES THOSE ARE IS A DATUM OF ITS OWN, since the gates do not hold makers apart from the rest: ONE
+      TABLE, entry by entry, OF CATALOGUE HOUSES BY ID. No word is matched by its letters in it, so the class of slips
+      cannot arise in it. It starts with the houses of the five signed entries and nothing else: "Alchemical
+      reagents", the Alchemist quarter and the Alchemist shop; "Planar trade access", the Planar traders and the
+      Planar embassy; "Rare texts", the Sage's quarter; "Precious metals", the Mine, the Mine (open cast) and the
+      Smelter; "Raw gemstones", the Mine and the Mine (open cast). IT GROWS ONLY BY THE CHAIR'S RULING, PAIR BY PAIR,
+      on the class table. A house with no catalogue id is not counted, so custom houses stay untouched. N-34 point 2
+      (b)'s "NO NEW ROW" is amended by this.
+    - (f) THE TIE TO THE WRITER, BY EXECUTION, in place of N-34 point 2 (e)'s one read: for EVERY pair of the table,
+      that house alone, with the entry's ground at hand where the land gives it, makes the export writer write the
+      entry. A walker over the whole table, red first on a planted pair that the writer does not write. So the table
+      never names a house on whose standing the entry is not written, and if a gate is narrowed later the table reds
+      until it follows.
+    - (g) ONE PRODUCER A GOOD: EVERY ENTRY THAT NAMES THE GOOD, EACH HOUSE ONCE, as the seat built it. SIGNED. The
+      other reading, the first entry alone, is rejected: a good's rate must not hang on the order of a list, and by it
+      six towns would hold 3 because the grove's entry is listed first.
+    - (h) THE MESSAGE NETWORK IS NOT IN THE TABLE (N-34 point 2 (c) and (f) amended). The chair ruled it no house of
+      texts, and a table of makers cannot hold it. So "Rare texts" reads 6 in all 12 towns, where N-34 signed 6 in 11
+      and 12 in 1. The gate's own slip stays for the class table, as the writer's matter.
+    - (i) THE LAYERING HOLDER IS NEITHER WIDENED NOR WORKED AROUND. The build as made added a sixth import from the
+      domain into the generators, and `tests/build/domainGeneratorsBoundary.test.js` reds on it by design. With the
+      table the kernel asks nothing of the generators' file: the baseline stays at 4 files and 5 edges, and the gates
+      do not move. THE WRITER'S FILE IS NOT CHANGED AT ALL, which leaves untouched the loop where the staple's unit 5
+      will work and keeps the file under its ceiling. For "unless a chain of that house already counts", the seat
+      takes the smallest road that adds no edge: where a counting chain's own record already names its houses, that;
+      otherwise the processor matching moves down to a domain leaf whole and unchanged and is exported again from its
+      old home, so that every import keeps its path.
+    - (j) THE FIGURES THE CHAIR EXPECTS over the 720, by the seat's tool: "Alchemical reagents" 6 in all 25; "Planar
+      trade access" 12 in 22 and 6 in 2; "Rare texts" 6 in all 12; "Precious metals" 18 in 9, 12 in 13 and 6 in 8;
+      "Raw gemstones" 6 in 5, 12 in 4, 18 in 1, 24 in 2 and 30 in 1; and no producer of any other good. IF THE MEASURE
+      READS EXACTLY THAT, THE SEAT PUSHES WITHOUT ASKING AGAIN, the build and its proofs in one commit. If any other
+      producer moves or a figure differs, it holds the push and sends the rows.
+    - (k) THE CLASS MEASURE (N-34 point 2 (g)) GAINS ONE COLUMN. For each pair of a gate's word or a service row's
+      pattern with a catalogue house it matches: is the word read inside a longer word of the name; is it read at a
+      word's start for a house plainly of another trade; and, apart from the matching, IS THE HOUSE A MAKER, A WINNER
+      OR A GIVER OF THAT ENTRY'S GOOD, OR A HOUSE OF ACCESS OR OF SALE. The seat gives its own judgement in that
+      column with one reason each, and for the pairs it judges makers it tables the producers that would move, old
+      beside new. The chair rules pair by pair. Likely first rows, NOT SIGNED: the scholarly service's Sage's quarter
+      and Great library; the alchemical trade's two houses; the hunting trophies' Furrier's district; the charcoal's
+      Charcoal burner; the sand's and the glass's Glassmakers; the fish oil's Fishing community and Fish market.
+    - (l) NAMED, NOT BUILT: the supply recipes as the one store of who makes what stay as N-34 point 2 (i) left them.
+      The makers' table copies no recipe: the recipes are silent on exactly these.
+  - 3. THE SIX'S NAMES: THE LATIN-, GREEK- AND NORSE-INSPIRED READ (HOUSE NAMES CHECK 2, `32113fab2759`,
+    `1ab9c3b724b8` and `99bba506a26d`, the hook's gates exit 0 at each), AND SEVEN CELLS RULED AGAIN, by messages at
+    12:18 and about 12:36 UTC.
+    - (a) THE LATIN-INSPIRED: 52 names read, 20 stand, 30 stand thin, NONE does not stand, 2 not found (the faces "the
+      keeper of the citadel" and "the horse-dealer", left as the five's plain words). Named beside rows and left:
+      "Cohorts of the watch" were Rome's alone, which the ruled age is; "Relay inn" stands thin on the state's
+      stations. ONE ROW FOR THE CULTURES' BUILDER: the readings give two equal chief magistrates, and the first
+      magistrate's honorific still prints "Mayor"; it prints "Magistrate".
+    - (b) THE GREEK-INSPIRED: 43 names read, asked of the polis, whole; 21 stand, 19 stand thin, 3 do not stand, none
+      not found.
+      - "Coaching inn": "Relay inn" and "the relay-inn keeper" ARE STRUCK (N-23 point 3 (a) amended): the relay of
+        post horses was another empire's, and the polis kept no post. THE CELL IS "Guest house", ITS FACE "the
+        guest-house keeper": the reader's own reading gives the great hostel for visitors at a sanctuary or a
+        festival. THE CHAIR FIRST RULED "Inn" AND "the innkeeper" (12:18 UTC) AND AMENDED IT ON THE READER'S LINE THE
+        SAME HOUR, the slip its own: it had checked the name against the catalogue's keys and labels (by execution, no
+        clash) and not against the roster's look, where "Inn" beside the culture's "Inns" reads as one house counted
+        twice. No catalogue name holds "guest" (by execution at the names' rows lane's tip). The row WAITS ON ITS
+        LINES: a line that speaks of coaches or of a relay of horses takes a twin or is withheld.
+      - "Colosseum/arena": "Hippodrome" IS STRUCK (N-23 point 3 (b) and N-25 point 6 amended for this culture): the
+        polis's hippodromes ran chariot races at the festivals, armed fights came to its cities only under a later
+        rule, and the measure's ground was a later city's, which N-29 point 4 took out of this culture. NO COUNTERPART
+        IN KIND: it prints the plain "Great arena", as today. N-25 point 6's twins stand in their plain parts and lose
+        the racing ground's words: "Armed bouts or monster fights. Massive scale."; "Armed fighters, or beasts set to
+        fight, on a massive scale."; "Games of the great arena, armed bouts or monster fights, staged at great size.";
+        the service "Armed combat" with its line "Scheduled armed bouts."; and no line says gladiator in a
+        Greek-inspired town. THE RULE IS N-12 POINT 5 (d): a house with no counterpart keeps its neutral name or takes
+        a plain true one with its lines. The chair first cited another point to the reader and corrected the citation
+        within the minute.
+      - "the chief physician" prints "the public physician", the polis's own word in plain English. "Palace" and "the
+        keeper of the acropolis" stand thin, as read.
+      - TWO FACES OF ONE TITLE IN ONE TOWN ARE NO CLASH: two houses have two keepers. The door's clash rule is not
+        widened.
+    - (c) THE NORSE-INSPIRED: 61 names read, asked of the Viking age (no age is ruled for this culture; the reader
+      read it from the profile and the table); 21 stand, 33 stand thin, 3 do not stand, 4 not found.
+      - "Ringwork" IS STRUCK (N-23 point 2 (a) and (b) amended; the chair doubted the word and left it, and the
+        leaving was wrong): it is a later age's term for another people's small earthwork castle, and the profile's
+        own word is the same term. "Town walls" prints "Earthen ramparts", as the Celtic-inspired town prints it, so
+        the two cultures share one set of the lines' twins. The profile's word goes with it where it prints: a row for
+        the cultures' builder.
+      - The face "the master of arms" IS STRUCK: it is the title N-28 point 5 (d) took out of two cultures. The face
+        is "the school's master". The house keeps its plain name, "School of arms": a house that world lacked, named
+        plainly.
+      - "Workhouse" prints "Labour house", its face "the labour-house master" (N-12 point 4 (d) amended): the word and
+        the house are one country's of a later century. The Celtic- and Germanic-inspired take the same unless the
+        reader's sections for them find otherwise.
+      - NOT FOUND, left as plain names: "Trading hall", "Assembly hall", "Brothels" and "Brothel quarter".
+      - NAMED FOR THE PLAIN COLUMN (N-25 point 7), not ruled: "Coaching inn" where it prints as stored, in the Norse-
+        and Celtic-inspired; and the word "hardtack" in the caravan's service line that every culture shares, a later
+        navy's word (CULTURES MEASURE 3's find).
+    - (d) THE ORDER FOR THE SIX'S ROWS, owed since N-34: the Latin-inspired, the Greek-inspired, the Norse-inspired,
+      the Celtic-inspired, the Germanic-inspired, the Slavic-inspired, each only after the reader's section for it is
+      ruled. The first three are ruled by this entry. The names' rows builder takes them after the three of the five
+      still unbuilt.
+  - 4. THE NAMES' ROWS: A STALE SAMPLE (NAMES ROWS BUILD 3's STOP of 12:29 UTC, ruled by message at about 12:36 UTC).
+    - (a) THE UNIT IS BUILT AND NOT COMMITTED: the two church rungs print "Temples" in the South-Asian- and
+      East-Asian-inspired, with N-36 point 2 (c)'s twins. ONE RED, 263 of 264 in the ten files:
+      `tests/domain/display/houseNameCallers.scan.test.js`, the case "a house with no row prints exactly what the seam
+      prints today, in every culture", samples "Parish churches (2-5)" as a house with no row, and the ruled row gives
+      it one. The case's property stands; its sample is stale.
+    - (b) RULED: THE BUILDER SWAPS THE SAMPLE, in that one line, to "Carpenters (5-15)", in a commit of its own placed
+      BEFORE the unit's, with a dated note at the line. So no commit of the lane stands red. "Cathedral (10,000+
+      only)" in the same case is not touched.
+    - (c) THE RULE FOR EVERY LATER ROW: A SAMPLE THAT A RULED ROW MAKES STALE IS SWAPPED BY THE BUILDER OF THAT ROW,
+      in a commit of its own before the row, with a dated note; the case's property is never changed, and a sample is
+      never swapped ahead of need. It is N-35 point 2's rule read the other way: a holder is set right where its cause
+      is made.
+    - (d) FOR THE JOIN: the names' lane counts a figure down in the same file, on other lines.
+  - 5. THE NAMES' LANE: ONE PIN SIGNED (NAMES BUILD 4, by message at 12:39 UTC).
+    - (a) `tests/domain/display/institutionProfile.test.js`, "every profile is well-formed and oneLiner is
+      authored-or-null". OLD: `expect(p.name).toBe(institutionHouseLabel(inst))`. NEW:
+      `expect(p.name).toBe(institutionHouseLabelShownIn(inst, settlement))`. WHY: the ruled change is that every place
+      a house's name prints reads the door, and the institution card's heading is such a place; the old pin held the
+      heading to the seam's label, which the change replaces. The seat had taken its move back and listed the pin; it
+      now builds the heading in a commit of its own, red first on the old pin, the field's moved lines counted by
+      culture, and nothing outside the five's towns and the blends may move.
+    - (b) A HOLDER THAT A LANE'S STATE LISTS "FOR THE OWNER'S SIGNING" COMES TO THE CHAIR, which signs it or says why
+      not, under the owner's deferral of judgement; he is shown it old beside new, with no question, and may strike
+      it.
+  - 6. THE NAME FORMS: THREE COMMITS ACCEPTED, AND TWO RULINGS BEFORE THE GERMANIC-INSPIRED ROWS (NAME FORMS BUILD 3;
+    each diff read by the chair).
+    - (a) `f24dbc2118`, THE FRAME'S RED CURED, in a commit of its own, its test unchanged; by the seat the result
+      equals the earlier one over 200,000 texts, with two plants. Nothing of how is recorded, as N-32 point 1 (g) has
+      it.
+    - (b) `977298462e`, AN ORIGIN IS NEVER THE TOWN'S OWN NAME WHERE THE MAKER IS HANDED IT. Its new test FOUND A
+      FAULT IN THE MAKER: the keyed hash moved only its low bits when two labels differed in their last letter, so the
+      origin's eight retries were one pick, and 34 of 607 origin cards fell back to today's second name; the same root
+      made 7 of 4,000 whole-name retries repeat. Cured by mixing the hash's high bits: 0 and 0. Red 1 of 3 at the
+      base, one plant.
+    - (c) `1db60411f1`, THE TOWN'S NAME YIELDS: where a person of the cast bears an origin of that name, the town
+      takes the next pair in its culture's own order, with no draw more; a custom or a held name never yields. It is
+      the one line N-33 point 4 granted in `src/generators/steps/assembleSettlement.js`. Red 4 of 5 at the base, two
+      plants.
+    - (d) OVER THE 864 BIRTHS EVERY DIGEST IS EQUAL: no town's name moves while no culture has rows. NOTHING WAITS FOR
+      A SIGNING.
+    - (e) THE FOUR TRADE NAMES STAND. The seat searched its 42 authored words and found no slur; four have a second
+      sense in everyday speech (Schuster, Schneider, Schnitzer and Bader). Each is the trade's own ordinary name, and
+      a second colloquial sense of the common noun is no slur on a bearer.
+    - (f) THE ORNAMENTAL SHAPE OF A LATER AGE IS NOT FORMED (N-21 point 3 (d), read for the maker's own compounds, as
+      the seat proposed): the prefixes "Gold" and "Silber" take none of the endings -stein, -berg, -thal and -feld, in
+      a seat or in an origin. The colour prefixes stay: their compounds are place names of the age. Held by a test
+      that walks every compound the rows can form.
+    - (g) TWO PROOFS BY EXECUTION ARE ORDERED FOR 4d-ii, over the Germanic-inspired births themselves: no card's
+      origin reads back to its own town's name, with the count of births whose town's name yielded, old beside new;
+      and no name of the ornamental shape is borne by any card or any town.
+    - (h) NAMED FOR UNIT 6, read by the chair in (c): the yield reads the rows of the town's own culture, and a blend
+      has no row of its own. When the blend takes its people's names from several cultures' rows, the yield must read
+      the origins those people in fact bear; red first on a made blend.
+  - 7. THE VEIL'S FIFTH READER, BY LABEL AND WORD (SERVER-VEIL CHECK 5; its finds came by message alone and their
+    particulars go into no file).
+    - (a) F8: THE NOTE IS TRUE AS WORDED. ONE COST FIGURE NO PIN HOLDS, a cost and not a withholding: A ROW FOR THE
+      NEXT BUILDER, red first by its own pin, which is the cure's proof and no more. No pin is ordered for the note's
+      own record: that goes beyond the find, is named to the owner as an optional follow-up, and is not built unless
+      he asks.
+    - (b) F1: OPEN, AND WIDER THAN FIRST READ. One row for the next builder, whole.
+    - (c) THE NEXT BUILDER'S ORDER, as it now stands: F1 (one case first, then the row whole); F2's arm; F8's row; D8
+      last.
+    - (d) THE READER'S STATE is on its lane at `a70b41199338` and says nothing of where. Its hash run ends near 13:25
+      UTC; it then compares and closes, and SERVER-VEIL 25 is seated in its place (N-37 point 2).
+  - 8. THE 46 UNITS OF THE TWO CULTURES' MEASURES RULED AS ROWS (CULTURES MEASURE 3's M3-1 to M3-25 and CULTURES
+    MEASURE 4's M4-1 to M4-21, each read whole by the chair; owed since N-19 point 16 and N-27 point 13). Table B
+    gives every unit its family and its seat. A culture's own word waits for a searching reader; a plain word is ruled
+    here, each the owner's to strike.
+    - (a) FAMILY A, THE GATE AND THE LEAVING (M3-1, M3-3, M3-4, M3-20, M4-1, M4-2). The gate's two predicates are
+      BUILT; the Celtic-inspired twins' table is accepted (N-34 point 5); the alias is built and accepted (N-36 point
+      3). The four cultures' leaving of the church's words is ORDERED (N-31 point 2), the Celtic-inspired last. M4-2's
+      twins of their own (the churchyard's two lines, the graveyard's line, the temple's tower) are built in that
+      culture's leaving commit, their words tabled old beside new. M3-4 is ANSWERED by N-20 point 11 (a) and is no
+      unit. M3-20, the temple's word in a parish world, is HELD FOR THE OWNER: his word of 2026-09-18 took the
+      church's words off the roster, and the chair does not put them back unasked.
+    - (b) FAMILY B, U1c's WRITERS (M3-2, M3-12, M4-3). U1c (a) is built and signed (N-29 point 8); U1c (b) is ordered.
+      "Clergy" takes no twin (N-19 point 6 (b)), so M4-3 IS NOT BUILT as widened. The lines that remain to twin (the
+      Celtic-inspired 91, the Norse-inspired 79) are built in that culture's leaving commit.
+    - (c) FAMILY C, THE OFFICES AND THE HONORIFICS' CELLS (M3-7, M3-15, M3-22, M4-4, M4-12, and in part M4-9, M4-16,
+      M4-20): the cultures' builder. RULED NOW, by the standing rule that the counterpart comes first: "Schultheiss"
+      IS NOT BUILT, and with it M3-24's "the elected Schultheiss": "Burgomaster" stays, a word a table knows, and the
+      reeve's plain word is family E's. "Vergobret" IS STRUCK: another world's and another age's, it falls back to
+      today's title. The Celtic-inspired list's latent titles of a later age or another country take the plain words
+      the other cultures' tables use. The Latin-inspired first magistrate's honorific prints "Magistrate" (point 3
+      (a)). WAITING FOR THE SEARCHING READER: the Celtic-inspired sovereign beside its headman, the Greek-inspired
+      commander's and high priest's cells, the Slavic-inspired "Golova", the Latin-inspired "First Consul", the
+      Norse-inspired headman's honorific.
+    - (d) FAMILY D, THE RENAMED FAMILIES' LINES (M3-5, M3-13, M3-19, M3-25, M4-5, M4-11, M4-18): THE NAMES' ROWS
+      BUILDER, with the six's rows, in point 3 (d)'s order; each renamed house's lines take their twins in the same
+      commit as its row, and a twin touches its own house's lines alone. M3-25 is split: the service "Monastic
+      schools" prints "Priests' schools", with the catalogue's lines, in the Mesoamerican-inspired row (the names'
+      rows builder); the quarter's "cloisters" print "temple courts" and the gate's writers of the monastery follow
+      (the cultures' builder).
+    - (e) FAMILY E, THE ESTATE AND THE LAW, U3 KEYED BY CULTURE (M3-6, M3-14, M3-24, M4-6, M4-13). Not built for any
+      culture, the five included. ONE UNIT OF THE CULTURES' LANE, AFTER THE LEAVINGS, its words by culture in one
+      table that the chair rules on the searching reader's rows. Plain words the chair will accept where the reader
+      finds no better: "the keeper of the stronghold", "the guild's elders", "the first of the merchants", "the
+      unfree", "the merchants' council", "the elected headman". A culture's own word waits for the reader.
+    - (f) FAMILY F, THE NAMING LISTS (M3-8, M3-16, M3-23, M4-7, M4-14, M4-19). The given names: LISTS CHECK 1, then
+      the cultures' builder on tables the chair signs. THE TOWN HALVES OF EVERY CULTURE: a unit for the lists' next
+      reader. The surname entries: the name forms' builder, as N-18 point 5 (k) has them.
+    - (g) FAMILY G, THE KEYWORDS, U5 (M3-9 and M3-17 in part, M4-8, M4-15, M4-20 in part). A profile's keyword read
+      inside a house's name (`hall`, `ship`, `dock`, `livestock`, `council`, `academy`, `timber`) is the same class as
+      the engine's gate words. New births' rosters would move, so A MEASURE FIRST, OVER ALL ELEVEN PROFILES, tabled
+      pair by pair as the engine's class measure is, and built only on a table the chair signs. The Celtic-inspired
+      profile's own lines (M3-17) go with it.
+    - (h) FAMILY H, THE DEMAND ROWS (M3-9 in part, M3-21, M4-9, M4-16, M4-20 in part): the cultures' builder; a stored
+      import label of a new birth moves, named red and signed by count. RULED NOW, plain words, each the owner's to
+      strike. The Germanic-inspired: "Rune-worthy bone and antler" prints "Carved bone and antler". The
+      Latin-inspired: "Lead for pipe organs" prints "Lead for temple roofs"; "Lorica segmentata fittings" prints
+      "Segmented armour fittings" (the measure's candidate was "Plate armour fittings"; the chair's word is the
+      plainer true one). The Greek-inspired: "Rare earths and pigments" prints "Ochre and mineral pigments"; "Sulfur
+      and brimstone" prints "Sulfur and pitch"; "Bronze armour components" prints "Bronze armour fittings". The
+      Slavic-inspired: "Folklore herbs and mushrooms" prints "Wild herbs and mushrooms". The Norse-inspired: "Salted
+      fish and hardtack" prints "Salted fish and dried bread", as the Arabic-inspired row was ruled; the seat's named
+      latent line of the criminal row prints "Untaxed amber", as N-12 point 5 (f) ruled its like; the magic row's
+      latent line prints "Seers' herbs", a plain word in place of that world's own term and without the mushrooms,
+      which are a later myth.
+    - (i) FAMILY I, THE FOOD WORDS, U6 (M3-10, M3-18, M4-10, M4-17, M4-21): the staple's lane after its unit 5, ONE
+      TABLE FIRST (which food words print in which culture; the manor's mill law held to the cultures whose profile
+      names an estate; the food card admitting each culture's first foodways line). The meat line for the six, where a
+      reader's line rules one, is the cultures' builder's.
+    - (j) FAMILY J, THE PICTURES, U7 (M3-11, with the pictures each measure names): last, at each culture's close.
+    - (k) TWO READERS THESE ROWS CALL FOR, briefed ahead of need and seated when a reading shows room or a reader's
+      place frees: THE TOWN HALVES OF EVERY CULTURE (the lists' reader's successor), and A SEARCHING READER OF THE
+      WORDS (the offices, the estate's words and the food words of the six, with the five's where none was read).
+  - 9. THE COUNT. A reading at 12:34 UTC shows room for the ninth seat, which NAME FORMS BUILD 4 takes, and for a
+    tenth. The tenth is the searching reader of the words, once its brief is on the record. N-36 point 1 (a) stands:
+    no reader's place that frees after about 16:30 UTC is filled, and at 18:00 UTC six run at most.
+  - 10. THE OWNER IS SHOWN, in the chat, with no question: the engine's rule amended and why; the cells ruled again,
+    old beside new ("Guest house", "Great arena", "the public physician", "Earthen ramparts", "the school's master",
+    "Labour house", "Magistrate"); the demand rows' plain words; the pin of point 5; the two rulings of point 6; and,
+    in plain words, what the veil's reader found.
+  - 11. OWED BY THE CHAIR: the seating of NAME FORMS BUILD 4; STAPLE BUILD 8's K1 read; the brief for the searching
+    reader of the words and for the town halves; SERVER-VEIL 25 seated at the reader's close, its rows' particulars by
+    message; ENGINE STEP 11's push read, then its class table ruled pair by pair; a successor briefed for ENGINE STEP
+    11 ahead of need; HOUSE NAMES CHECK 2's Celtic-, Germanic- and Slavic-inspired sections ruled as they come; and
+    what N-34 point 8 and the entries since still list.
+
+TABLE A (point 2 (b)): the producers outside the five signed entries that the build as made would move, by ENGINE STEP
+11's tool over the 720 births at `bb985087c4b9`; a rate is 6 a chain, with a floor of 3. NOT SIGNED.
+
+| entry | producers | old to new (producers) | the houses the build counts |
+|---|---|---|---|
+| "Scholarly services (research access, rare texts)" | 174 | 3 to 6 (70); 3 to 12 (77); 3 to 18 (27) | the Sage's quarter, the Great library; the Message network by the gate's slip |
+| "Alchemical trade (potions, reagents)" | 150 | 3 to 6 (104); 6 to 12 (46) | the Alchemist quarter, the Alchemist shop |
+| "Fish oil" | 44 | 3 to 6 (10); 6 to 12 (5); 6 to 18 (24); 6 to 24 (5) | the Fishing community, the Fish market; and the docks, the harbour master's office, the barge company |
+| "Maritime trade access" | 43 | 3 to 6 (1); 3 to 12 (4); 3 to 18 (31); 3 to 24 (2); 3 to 30 (5) | the docks, the harbour master's office, the shipyard; one more house by a slip |
+| "Ritual components" | 35 | 3 to 6 (35) | none of its own: the same good's other entry |
+| "Hunting trophies" | 34 | 3 to 6 (18); 6 to 12 (16) | the Furrier's district |
+| "Airship freight services (cargo, mooring)" | 11 | 3 to 6 (11) | the docks |
+| "Charcoal" | 9 | 3 to 6 (2); 6 to 12 (2); 12 to 18 (2); 18 to 24 (3) | the Charcoal burner |
+| "Potions and elixirs" | 8 | 6 to 12 (8) | none of its own: the same good's other entry |
+| "Camel wool" | 6 | 3 to 6 (2); 3 to 12 (1); 3 to 18 (2); 12 to 42 (1) | the caravanserai, the markets, the stables; one house of crime by the gate's word |
+| "Raw sand" | 2 | 3 to 6 (2) | the Glassmakers |
+| "Glass blanks" | 2 | 3 to 6 (2) | the Glassmakers |
+
+TABLE B (point 8): the 46 units, each with its family and its seat.
+
+| unit | what it is | family | the seat | where it stands |
+|---|---|---|---|---|
+| M3-1 | the gate tells two families apart; the Norse-inspired leaves the church's words | A | the cultures' builder | the gate BUILT; the leaving ORDERED |
+| M3-2 | U1c's writers, the Norse rows | B | the cultures' builder | 79 lines remain, with the leaving |
+| M3-3 | the Celtic-inspired's twins | A | the cultures' builder | table (a) ACCEPTED; built last of the four |
+| M3-4 | the monastery in the worlds that kept no monks | A | none | ANSWERED (N-20 point 11 (a)) |
+| M3-5 | the renamed families' lines, Norse | D | the names' rows builder | with the Norse-inspired rows |
+| M3-6 | the estate and the law, Norse | E | the cultures' builder | one unit, U3, after the leavings |
+| M3-7 | the offices, Norse | C | the cultures' builder | waits for the searching reader |
+| M3-8 | the naming list, Norse | F | the lists' reader; the cultures' builder | on signed tables |
+| M3-9 | the keywords and the demand rows, Norse | G, H | the cultures' builder | keywords: a measure first; demand rows RULED |
+| M3-10 | the food, Norse | I | the staple's lane | one table first |
+| M3-11 | the pictures | J | the cultures' builder | last |
+| M3-12 | U1c's writers, the Celtic rows | B | the cultures' builder | 91 lines remain, with the leaving |
+| M3-13 | the renamed families' lines, Celtic | D | the names' rows builder | with the Celtic-inspired rows |
+| M3-14 | the estate and the law, Celtic | E | the cultures' builder | one unit, U3 |
+| M3-15 | the offices, Celtic | C | the cultures' builder | "Vergobret" STRUCK; the rest waits |
+| M3-16 | the naming list, Celtic | F | the lists' reader; the cultures' builder | on signed tables |
+| M3-17 | the profile's own lines and the keywords, Celtic | G | the cultures' builder | a measure first |
+| M3-18 | the food, Celtic | I | the staple's lane | one table first |
+| M3-19 | the renamed families' lines, Germanic | D | the names' rows builder | with the Germanic-inspired rows |
+| M3-20 | the temple's word in a parish world | A | none | HELD FOR THE OWNER |
+| M3-21 | the demand row, Germanic | H | the cultures' builder | RULED |
+| M3-22 | the offices, Germanic | C | none | NOT BUILT: "Burgomaster" stays |
+| M3-23 | the naming list, Germanic | F | the lists' reader; the cultures' builder; the name forms' builder | on signed tables |
+| M3-24 | the estate's words, Germanic | E | the cultures' builder | one unit, U3; "the elected Schultheiss" NOT BUILT, a plain word in its place |
+| M3-25 | the monastery's lines beyond the catalogue, Mesoamerican-inspired | D | the names' rows builder; the cultures' builder | split, RULED |
+| M4-1 | the gate parts and the alias resolves | A | the cultures' builder | BUILT and ACCEPTED |
+| M4-2 | the twins of their own | A | the cultures' builder | with the Latin- and Greek-inspired leavings |
+| M4-3 | U1c widened by the clergy writers | B | none | NOT BUILT as widened |
+| M4-4 | the honorifics' cells, Latin | C | the cultures' builder | waits for the searching reader |
+| M4-5 | the Latin rows and their lines | D | the names' rows builder | with the Latin-inspired rows |
+| M4-6 | the estate's words, Latin | E | the cultures' builder | one unit, U3 |
+| M4-7 | the naming list, Latin | F | the lists' reader; the cultures' builder | on signed tables |
+| M4-8 | the keyword `council` | G | the cultures' builder | a measure first |
+| M4-9 | the demand rows and "First Consul" | H, C | the cultures' builder | demand rows RULED; the office waits |
+| M4-10 | the food words, Latin | I | the staple's lane | one table first |
+| M4-11 | the Greek rows' lines | D | the names' rows builder | with the Greek-inspired rows |
+| M4-12 | the Greek honorific cells | C | the cultures' builder | waits for the searching reader |
+| M4-13 | the Greek estate's words | E | the cultures' builder | one unit, U3 |
+| M4-14 | the Greek naming lists | F | the lists' reader; the cultures' builder | on signed tables |
+| M4-15 | the Greek keywords | G | the cultures' builder | a measure first |
+| M4-16 | the Greek demand goods and titles | H, C | the cultures' builder | demand rows RULED; the titles wait |
+| M4-17 | the Greek food words | I | the staple's lane | one table first |
+| M4-18 | the Slavic rows' lines | D | the names' rows builder | with the Slavic-inspired rows |
+| M4-19 | the Slavic naming lists | F | the lists' reader; the cultures' builder | on signed tables |
+| M4-20 | the Slavic keyword, office and titles | G, C, H | the cultures' builder | the keyword: a measure first; the office waits; the demand row RULED |
+| M4-21 | the Slavic food words | I | the staple's lane | one table first |
