@@ -174,3 +174,53 @@ They stand until an entry here rules otherwise.
       moved, as signed.
     - The seat's own section of STATE says that the 202 of its predecessor's sections is true before the picks only.
   - 4. THE COUNT IS SIX.
+- **N-5 PUSH 4 LANDED; SERVER-VEIL 23'S BASE HELD AND ITS HASH RUN STARTED; STAPLE BUILD 3'S BASE HELD, AND A HOLDER
+  U3 MOVED THAT NO SEAT HAD RUN IS RULED: A PLACE THAT LIVES ON A SUBSTITUTE LOSES NO FOOD BY LOSING A MILL IT HAS NO
+  GRAIN FOR (written 03:35 UTC on 2026-12-13).**
+  - 1. PUSH 4 LANDED at 03:31 UTC: the record's remote equal to its head at `e97c08dc4b0f` (N-4). The hook exited 0.
+    The ruling of N-4 also went to LOOK HOUSES 11 by message at 03:31 UTC.
+  - 2. SERVER-VEIL 23, by label only (queued 03:28:08 and 03:30:40 UTC; it asks nothing):
+    - ITS BASE HELD: its tip `9db4da33ea` read by name, equal letter for letter; the lane's gate files green by name,
+      555 of 555; the arms of SERVER-VEIL 21's and 22's cures green; the strict domain check at its ceiling; the
+      base's known reds carried by name. No new red against its predecessor's base.
+    - THE HASH RUN STARTED at 03:30:29 UTC, from its start: `ab0e8ee077` against `9110b73702`, both chains, the
+      records made fresh, 116 jobs, its end expected near 05:00 UTC. The seat keeps its turn while it runs. Its
+      compare follows, by the stop rule of N-1 point 5.
+  - 3. STAPLE BUILD 3'S BASE HELD (queued 03:34:09 UTC). ACCEPTED by message at 03:35 UTC.
+    - Its tip `5133867296` read by name, equal letter for letter; the push gates equal to its predecessor's (the type
+      ratchet 167, the strict domain 1113, lint 0 errors).
+    - The tests that name the food writer, the reader, the balance and the kinds term, with the walkers: 109 files, 99
+      green. Seven red files are the ones its predecessors named. TWO MORE ARE THE BASE'S AND WERE NOT NAMED, each red
+      at `22285397c2` too: `proseWiringCensus.walker` (9 cases) and `bar3Defecon2Lines` (1). They are named now.
+  - 4. ITS FIND: A HOLDER U3 MOVED THAT NEITHER PREDECESSOR RAN. `hookTruthAtBirth`, its case of one village of the
+    golden corpus (Germanic, coastal, a port; not among the 720), is green at U2 (`3994bbaa72`) and red at U3
+    (`7c69673d7`).
+    - WHAT MOVED, as the seat read it: U3 withdraws that village's mill, its need reading a substitute. Its viability
+      summary read "VIABLE", with one operational dependency and its count of hooks. It now reads "VIABLE WITH
+      PROVISIONING STRAIN", with one hundredth of its daily food need said to remain uncovered. The test finds no
+      count of hooks in the new form and reds.
+    - WHY IT MATTERS: the staple's reader says this village feeds itself from what its own land gives, and U3's trace
+      line prints that. A summary that then says a share of its need is uncovered, once its mill goes, contradicts it.
+      It is the principle of E-158 point 4 (b) again: a place's record must not say two things about how it is fed.
+  - 5. RULED at 03:35 UTC, under the deferral, by message and here: A RED THE LANE CAUSED, MEASURED FIRST.
+    - STEP 1b, after the citation and BEFORE U4 again: a measure, pushed alone with its table, no product change. Over
+      the 106 births U3 moved and that village, old (U2, `3994bbaa72`) beside new (U3 as closed, `d59d468d6a`), by
+      town: the food record's need, its covered and uncovered share, the food security band and label, and the
+      viability summary's line and form. Then the cause by symbol: what the mill row gave the food record's
+      arithmetic, or the summary's choice of form.
+    - THE RULE: A PLACE THAT LIVES ON A SUBSTITUTE LOSES NO FOOD BY LOSING A MILL IT HAS NO GRAIN FOR. Its mill's
+      withdrawal moves no share of its need from covered to uncovered, and no band.
+    - (a) IF THE RECORD'S ARITHMETIC COUNTED THE WITHDRAWN MILL TOWARD THE COVERED SHARE: cured in the code, red first
+      with a plant, in a commit of its own before U4 again, so that the covered share stands as it stood with the
+      mill, from the record's own figures. If the record's own figures cannot carry that, STOP with the table.
+    - (b) IF NO SHARE MOVED AND ONLY THE SUMMARY'S FORM MOVED, the uncovered share having been there before U3:
+      nothing is cured. The seat sends the table of every place the reader calls fed by a substitute whose uncovered
+      share is above zero, with the reader's own test beside it, for the chair's word on that test. That message does
+      not end its turn; it goes on to U4 again.
+    - THE HOLDER STANDS AS WRITTEN: not edited, not skipped, not pinned again; named red in STATE with its cause,
+      until the cause is ruled.
+    - NAMED FOR THE EIGHTEENTH CHAIR'S RECORD: E-151 point 2 accepted U3's field proof "as measured", with its ripple
+      in 106 births. That proof did not show a food share or a viability form among what moved. This measure says
+      whether one did.
+  - 6. THE COUNT IS SIX. Two seats have not sent their bases at this entry, SOUTH ASIAN BUILD 2 and ENGINE STEP 6;
+    ASIAN MEASURE 1's and LOOK HOUSES 11's stand at N-3 and N-4.
