@@ -79,9 +79,9 @@ execution (the tool under `tools/`, on the towns `tools/TOWNS.md` names).
 | step | status |
 |---|---|
 | 1 the base | DONE (`a7f5a9706`) |
-| 2 row 15 | DONE (`4bea5bd27`): X1, X2 |
-| 3 E1 the settlement's PDF | DONE (this commit): X3 to X9; 21 dossiers made by `generateSettlementPDF` itself |
-| 4 E2 and E3 the JSON | NEXT: add a `json` arm that writes the Library's bulk file exactly as `useLibraryBulkSelect.js:98-127` does (`filesWithoutSeeds({ saves }).saves`) for the towns made today and the linked ones; read every string field for a stored sentence naming a closed thing; then the TABLE OF DATA (start file point 4): for a town made today, the count of fields of each closed thing's data the file carries, no judgement. Then E3, the account file (`accountData.js:573-622`), by the source |
-| 5 E4 the campaign's PDF | owed |
-| 6 E5 the World Book | owed |
+| 2 row 15 | DONE (`4bea5bd27`): X1 (RULED LEFT, N-48 point 5), X2 |
+| 3 E1 the settlement's PDF | DONE (`86376a354`): X3 to X9; 21 dossiers made by `generateSettlementPDF` itself |
+| 4 E2 and E3 the JSON | DONE (this commit): X10, X11 (LEFT); THE DATA TABLE in `REPORT.md`; the `json` arm writes E2 as the Library writes it and E3 by `buildAccountExport`. A FINDING OF ANOTHER CLASS went to the chair by message at 16:07 UTC (COMMON point 7): nothing of it is in any file |
+| 5 E4 the campaign's PDF | NEXT: its 8 PDFs are made by the `campaign` arm already (run it again: `EXPORTS_ONLY=campaign`); write up from them: "No cross-settlement NPC contacts recorded." with "Link settlements in the Settlements panel to automatically generate paired NPC contacts between them." (`generateCampaignPDF.js:472-476`, reached today: UNSURE or LEFT by the link card, DOORS 26 measure (c)); "NETWORK EFFECTS APPENDIX" (linked); the "STATE OF THE REALM" chapter (`buildLivingWorld`, :801-866) only with older data (`worldState.canonizedAt`); read the rest of the file's literals by the source |
+| 6 E5 the World Book | owed: its 16 books are made; write up the chronicle's empty line, "RECEIPTS - THE FORCES BETWEEN PLACES" (linked; its rows print a bare "-", not words), "STATE OF THE REALM" (older only), and the Player Book's face |
 | 7 E6 to E9 | owed |

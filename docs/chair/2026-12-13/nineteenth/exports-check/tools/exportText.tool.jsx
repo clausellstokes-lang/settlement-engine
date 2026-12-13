@@ -321,6 +321,79 @@ describe('EXPORTS CHECK 1: make every export and take its text out', () => {
       }
     }
 
+    if (ONLY.has('json')) {
+      // E2: the Library's bulk "Export JSON", written exactly as useLibraryBulkSelect.js:98-127 writes it, over save
+      // entries shaped as the store persists them (lib/saves.js :: mutationRow's fields; the campaignState of
+      // store/settlementSliceHelpers.js :: pickleCampaignState for a canon town).
+      const { filesWithoutSeeds } = await import('../../../../../../src/lib/exportSeedStrip.js');
+      const { pickleCampaignState } = await import('../../../../../../src/store/settlementSliceHelpers.js');
+      const { deriveSystemState } = await import('../../../../../../src/domain/state/deriveSystemState.js');
+      const at = '2026-12-13T00:00:00.000Z';
+      const entryOf = (t) => ({
+        id: t.id, name: t.name, tier: t.tier, settlement: t.settlement, config: t.settlement.config || null,
+        seed: t.id, aiData: null,
+        campaignState: pickleCampaignState({ phase: 'canon', eventLog: [], systemState: deriveSystemState(t.settlement), generatedAt: at, canonizedAt: at }, { now: at }),
+      });
+      for (const [key, list] of [['today', towns], ['today-linked', linkedTowns]]) {
+        const dir = join(OUT, 'json', key);
+        mkdirSync(dir, { recursive: true });
+        const file = join(dir, `settlements-export-${list.length}.json`);
+        const saves = filesWithoutSeeds({ saves: list.map(entryOf) }).saves;
+        writeFileSync(file, JSON.stringify(saves, null, 2));
+        // The sentences the file stores: every string value holding a space, with its path (a field's NAME is no
+        // sentence, start file point 4).
+        const lines = [];
+        const keys = new Map(); // key path with [] for indices -> { n, nonEmpty }
+        const walk = (v, path) => {
+          const norm = path.replace(/\[\d+\]/g, '[]');
+          if (path) {
+            const k = keys.get(norm) || { n: 0, nonEmpty: 0 };
+            k.n += 1;
+            const empty = v == null || v === '' || (Array.isArray(v) && v.length === 0) || (typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === 0);
+            if (!empty) k.nonEmpty += 1;
+            keys.set(norm, k);
+          }
+          if (typeof v === 'string') { if (/\s/.test(v)) lines.push(`${path}\t${v.replace(/\s+/g, ' ')}`); return; }
+          if (Array.isArray(v)) { v.forEach((x, i) => walk(x, `${path}[${i}]`)); return; }
+          if (v && typeof v === 'object') { for (const [k2, x] of Object.entries(v)) walk(x, path ? `${path}.${k2}` : k2); }
+        };
+        walk(saves, '');
+        const txt = file.replace(/\.json$/, '.txt');
+        writeFileSync(txt, lines.join('\n'));
+        writeFileSync(file.replace(/\.json$/, '.keys.json'), JSON.stringify(Object.fromEntries(keys), null, 1));
+        record('E2 Library JSON', `${key} (${list.length} saves)`, txt);
+      }
+      // E3: the Account page's "Export my data", by its pure builder (lib/accountData.js :: buildAccountExport),
+      // over a store snapshot of a Cartographer holding the linked towns and the campaign made today with its imported
+      // chronicle; no custom content (the door is closed); a placeholder identity, never a real account.
+      const { buildAccountExport } = await import('../../../../../../src/lib/accountData.js');
+      try {
+        const payload = buildAccountExport({
+          auth: { user: { id: 'reader-0000', email: 'reader@example.invalid' }, tier: 'premium' },
+          savedSettlements: linkedTowns.map(entryOf),
+          campaigns: [imported],
+          customContent: {},
+          serviceRecords: null,
+        });
+        const dir = join(OUT, 'json', 'account');
+        mkdirSync(dir, { recursive: true });
+        const file = join(dir, 'account-export.json');
+        writeFileSync(file, JSON.stringify(payload, null, 2));
+        const lines = [];
+        const walkA = (v, path) => {
+          if (typeof v === 'string') { if (/\s/.test(v)) lines.push(`${path}\t${v.replace(/\s+/g, ' ')}`); return; }
+          if (Array.isArray(v)) { v.forEach((x, i) => walkA(x, `${path}[${i}]`)); return; }
+          if (v && typeof v === 'object') { for (const [k2, x] of Object.entries(v)) walkA(x, path ? `${path}.${k2}` : k2); }
+        };
+        walkA(payload, '');
+        const txt = file.replace(/\.json$/, '.txt');
+        writeFileSync(txt, lines.join('\n'));
+        record('E3 account JSON', 'linked towns + campaign today-imported', txt);
+      } catch (err) {
+        writeFileSync(join(OUT, 'json', 'account-error.txt'), String(err && (err.stack || err.message || err)));
+      }
+    }
+
     writeFileSync(join(OUT, 'RUNS.json'), JSON.stringify(RUNS, null, 1));
     writeFileSync(join(OUT, 'TOWNS.json'), JSON.stringify({
       towns: towns.map((t) => ({ id: t.id, name: t.name, tier: t.tier, population: t.settlement.population })),
