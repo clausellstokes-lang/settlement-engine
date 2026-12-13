@@ -29,6 +29,11 @@
 import { canonExports, canonImports } from '../canonicalAccessors.js';
 // ENGINE STEP 7 unit 2 (a2) (i), N-7 and N-12: a list's entry is read as its goods, keyed; a handed-on id read back at the door
 import { catalogueGoodsOfEntry, catalogueEntryOfId } from '../supply/listEntryGoods.js';
+// ENGINE STEP 11 (N-29 point 7 (d), amended by the chair at 12:37 UTC on 2026-12-13): the makers' table, and the processor join
+import { ENTRY_MAKING_HOUSES } from '../../data/entryMakingHouses.js';
+import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
+import { catalogIdForName } from '../../data/institutionalCatalog.js';
+import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
 import { warFrontsInto, warFrontsFrom } from './warFrontReads.js';
 import { withImpairment, withoutEventImpairments } from '../entities/status.js';
 import {
@@ -372,6 +377,37 @@ export function countProducingChains(settlement, goodId) {
 }
 
 /**
+ * THE HOUSES THAT MAKE, WIN OR GIVE A PRODUCER'S GOOD, EACH COUNTED AS ITS OWN CHAIN (ENGINE STEP 11; N-29 point 7 (d) as
+ * amended by the chair at 12:37 UTC on 2026-12-13): the houses of the town that the makers' table names for any export
+ * entry naming the good (`data/entryMakingHouses.js`, by catalogue id, or by its exact catalogue name where its birth left a
+ * native house unstamped; a custom house never: the chair, 12:51 UTC; the entry's marks of occupation and siege peeled; a
+ * transit entry is a chain's and names none), each house once, but a house a chain counting the good already names.
+ * @param {SupplySettlement} settlement @param {string} goodId @returns {SupplyInstitution[]}
+ */
+export function makingHousesOf(settlement, goodId) {
+  /** @type {Set<SupplyInstitution>} */
+  const houses = new Set();
+  for (const entry of canonExports(settlement) || []) {
+    const text = String(entry ?? '');
+    if (text.includes(' (transit)')) continue;
+    if (!catalogueGoodsOfEntry(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (entry)).some((g) => g.id === goodId)) continue;
+    const ids = ENTRY_MAKING_HOUSES[text.replace(/( \((taxed by occupation|naval route only)\))+$/, '')] || [];
+    for (const house of settlement?.institutions || []) {
+      const id = /** @type {{ catalogId?: string }} */ (house)?.catalogId || (isMaterializedCustomContent(house) ? null : catalogIdForName(String(/** @type {{ name?: string }} */ (house)?.name || '')));
+      if (id && ids.includes(id)) houses.add(house);
+    }
+  }
+  if (!houses.size) return [];
+  const counting = (settlement?.economicState?.activeChains || []).filter((chain) => countProducingChains({ economicState: { activeChains: [chain] } }, goodId) > 0);
+  return [...houses].filter((house) => !counting.some((chain) => (chain?.processingInstitutions || []).some((p) => institutionMatchesProcessor(house, p))));
+}
+
+/** The number of `makingHousesOf` (ENGINE STEP 11). @param {SupplySettlement} settlement @param {string} goodId @returns {number} */
+export function countMakingHouses(settlement, goodId) {
+  return makingHousesOf(settlement, goodId).length;
+}
+
+/**
  * The sparse producer sources: each (settlement, good) that EXPORTS a shippable good,
  * with a finite production RATE derived from its activeChains + the warehouse cap. A
  * producer is materialized ONLY for goods it actually exports (sparse — no dense matrix).
@@ -392,7 +428,7 @@ export function buildProducers(snapshot, localSettlements) {
         const pk = `${sid}:${g.id}`;
         if (seen.has(pk)) continue;
         seen.add(pk);
-        const rate = productionRateFor({ producingChainCount: countProducingChains(settlement, g.id) });
+        const rate = productionRateFor({ producingChainCount: countProducingChains(settlement, g.id) + countMakingHouses(settlement, g.id) });
         producers.push({ settlementId: sid, good: g.id, rate, cap: originStockCap(rate) });
       }
     }

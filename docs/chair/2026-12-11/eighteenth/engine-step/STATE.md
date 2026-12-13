@@ -1,3 +1,51 @@
+# ENGINE STEP 12
+
+`git rev-parse HEAD` at seating: `f20f89d98f5af8d4ed44f612cf3451dfed28767a`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; deepened, no fast-forward needed).
+
+A builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the engine step's twelfth sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-12.txt` on the record (its sha256 `7f64d0c9...cac73270` equal to the seating message's; its first paragraph ends "written 13:19 UTC on 2026-12-13)"), read with `COMMON-NINETEENTH.md`, `prompts/START-ENGINE-STEP-11.txt`, N-34 point 2, N-38 point 2, N-39 point 2 and N-40 point 2, the record at `68aaa6265afb`. ENGINE STEP 11's, 10's, 9's and 8's sections read whole; the older sections by heading and by search. The seating message is held. Every time below is from `date -u`, on 2026-12-13.
+
+## THE BASE (sent to the chair at 13:31 UTC; it asked nothing)
+
+| Item | Read |
+|---|---|
+| Lane by name | `f20f89d98f`, clean; `npm ci` exit 0 |
+| The 26 files, by name, one run | 1,124 passed, 9 failed: writerReach 4, observedShapeReaders 5, no other |
+| Failure titles by md5 (THE FORM) | writerReach `b0c6d910b5f3c591708668fe2a9e8ff5`; observedShapeReaders `926ae756b1955b015bf3a44609ffb922`: both equal |
+| writerReach by the report door | 0 lines, exit 0; judged 12,858, LIT 710, LIT-NAME 10,729, DARK 1,419 (reviewable 393): equal |
+| Ratchet; strict; lint | 167 (167); 1113 (1113); 0 errors (40 warnings) |
+
+THE OBSERVED SHAPES' READERS' FIVE, each a stored figure against the live one, none cured here: (1) "the producers ran": the corpus pulse's wizard-news totals (stored 2647, 419, 421) differ live since ENGINE STEP 2's unit 2; (2) "SHRINK-ONLY": the live heuristic inventory against the frozen one, 7 violations live (ENGINE STEP 3's note said 6; the title's md5 unchanged); (3) "the provenance drift classifier ... THE LIVE ESTATE INSTANCE": four sample-town inputs (`city`, `thorp`, town and ledger) drifted since the mint; (4) "A1/A7: schema-7 filters": stored reads 2197, identities 1552, files 446 against live 2216, 1563, 453; (5) "the UNREVIEWED-UI cohort": stored files 49, identities 129, counts 190 against live 53, 135, 199.
+
+## UNIT 2: BUILD B, AS SIGNED (N-39 point 2; N-40 point 2): APPLIED, PROVEN AGAIN BY THIS SEAT, PUSHED
+
+`data/u8-build-b.patch.txt` applied clean at the lane's tip (five files: `src/data/entryMakingHouses.js`, `src/domain/institutions/processorMatch.js`, `src/domain/worldPulse/supplyKernel.js`, `src/generators/computeActiveChains.js`, `tests/joins/listEntryGoodsKeyed.test.js`). Every proof run again by this seat on the final tree; a worktree at `f20f89d98f` (its source equal to `769e15082`'s, by `git diff`) is the base.
+
+| Step | Read |
+|---|---|
+| Red first (the base's source with the build's arm) | red 7 of 38, exactly the seven new cases (the no-double-count case green there, as a guard is) |
+| Green | 38 of 38 |
+| PLANT 1: "Raw gemstones" gains `smelter` (a pair the writer does not write) | red 1, THE MAKERS' TABLE IS TIED TO THE WRITER |
+| PLANT 2: the kernel reads the first entry alone | red 1, one producer however many entries |
+| PLANT 3: the kernel reads the id alone | red 1, the unstamped native house by its exact name |
+| Plants taken out | sha256 equal: `entryMakingHouses.js` `84131415b188...`, `supplyKernel.js` `4c5ff58dfb78...` |
+| THE MEASURE (`tools/u8-rate-moves.mjs`, `data/u9-rate-moves-final.md`) | 720 births, 2,967 producers, 104 moves (the five 98; the six "Ritual components" producers of the reagents' good): EQUAL LINE FOR LINE to `data/u8-rate-moves-b-byname.md` from its fifth line |
+| Field proof (`data/u9-field-proof.md`) | 0 towns, 0 fields: no birth moves |
+| The 26 files | 1,132 passed, 9 failed: writerReach 4, observedShapeReaders 5; both md5 equal |
+| writerReach by the report door | 0 lines, exit 0; judged 12,858, LIT-NAME 10,729, DARK 1,419, reviewable 393: equal |
+| The 48 test files naming `supplyKernel` or `computeActiveChains` outside the 26, base beside build | the base's 8 reds by title the same (worldFactRederive 1, tailDefeconCatalogueCommodities 1, tailDefeconExportSide 1, tailDefeconMadeListWhole 1, ruinFilterRoster 2, pdfCureChainVenture 1, generatorGoldenMaster 1); ONE MORE on the build, the signed holder: `tests/joins/labelJoins.test.js` "no file gains a label-join site" (`processorMatch.js` 1, frozen at 0). The boundary ratchet green. (ENGINE STEP 11 counted 42 such files and 7 base reds; its search was not recorded; this seat's is `grep -rlE "supplyKernel|computeActiveChains" tests`) |
+| THE INVENTORY, AS SIGNED (N-40 point 2 (c)), its own commit with a dated note | `computeActiveChains.js` 10 to 9; `processorMatch.js` enters at 1; the tree's total unchanged. `labelJoins`, the boundary ratchet and the arm: 45 of 45 |
+| Ratchet; strict; lint (the final tree) | 167 (167); 1113 (1113); 0 errors (40 warnings) |
+
+## FOR THE JOIN
+
+The staple's lane (`lane/staple-build-2026-12-12`, read at `49baf6563517`) last merged this lane at `c96026e7c` (ENGINE STEP 5's close), its merge base with this lane. Since then this lane has changed `src/generators/computeActiveChains.js` in ONE hunk, by this unit: the old lines 59 to 103 (the processor join: `fuzzyProcessorMatch`, `_patternIdSets`, `processorPatternIdSet`, `institutionMatchesProcessor`) become four lines that import the two exported functions from `domain/institutions/processorMatch.js` and export them again. The staple's lane has changed none of `computeActiveChains.js`, `supplyKernel.js`, `labelJoins.test.js` or `listEntryGoodsKeyed.test.js` since that base, so they merge without conflict. After the merge the staple's holders read the inventory as moved here, if it adds no label-join site of its own. Not run on a merged tree.
+
+## RESUME PLAN (ENGINE STEP 12, after unit 2; written 13:55 UTC; a successor starts here alone)
+
+BUILD B IS ON THE LANE with the signed inventory (this push: the build and its proofs, then the inventory's commit). NEXT, unit 3, THE CLASS MEASURE (N-34 point 2 (g) as N-38 point 2 (k) rules it), ONE TABLE, no source changed: for each pair of a gate's word, or a service row's pattern, with a catalogue house it matches: is the word read inside a longer word of the name; is it read at a word's start for a house plainly of another trade; and IS THE HOUSE A MAKER, A WINNER OR A GIVER OF THAT ENTRY'S GOOD, OR A HOUSE OF ACCESS OR OF SALE (a judgement, one reason each); for the pairs judged makers, the producers that would move over the 720, old beside new. With it, NAMED AND NOT BUILT, two lines each (N-39 point 2 (e)): which birth leaves a native house unstamped, by path and by count over the 720 for every house; how a house an event has impaired or closed is read by the chains' count and by the makers' count (if they differ, the case to the chair before anything is built). Pushed as a document; its head and counts sent in a message that ends the turn. Then the pairs the chair signs, each a build; then (a4), (a5), (b), (c), each on the chair's word.
+
+EVERY PUSH FROM HERE: the 26 files (1,132 passed, 9 failed: writerReach 4, observedShapeReaders 5; md5 `b0c6d910...`, `926ae756...`), writerReach by the report door (0 lines; judged 12,858; DARK 1,419; reviewable 393), the arm 38 of 38, `labelJoins` green, the boundary ratchet (4 files, 5 specifiers) green and never widened, ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red; no equal head is pushed.
+
 # ENGINE STEP 11
 
 `git rev-parse HEAD` at seating: `7ff92ca8349574562deeeab93bdad4708d0f51a7`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; deepened, no fast-forward needed).

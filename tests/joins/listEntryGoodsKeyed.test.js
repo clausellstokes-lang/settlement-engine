@@ -186,6 +186,59 @@ describe('(a2) (i): the world pulse\'s other readers and the regional state read
     const settlement = { ...town('a', [entry]), economicState: { primaryExports: [entry], activeChains: [{ outputs: ['Contraband goods'] }] } };
     expect(buildProducers({ settlements: [{ id: 'a', settlement: /** @type {never} */ (settlement) }] }, new Map()).map((p) => [p.good, p.rate])).toEqual([['supply.contraband', productionRateFor({ producingChainCount: 1 })]]);
   });
+  // ENGINE STEP 11 (N-29 point 7 (d) as amended by the chair at 12:37 UTC on 2026-12-13): AN EXPORT ENTRY HOLDS THE CHAIN
+  // OF EACH HOUSE OF THE TOWN THAT MAKES, WINS OR GIVES ITS GOOD (the makers' table, by catalogue id), each house once.
+  const house = (/** @type {string} */ name, /** @type {string} */ catalogId) => ({ name, catalogId });
+  const madeTown = (/** @type {string[]} */ exports, /** @type {object[]} */ institutions, /** @type {string[]} */ nearbyResources, /** @type {object[]} */ activeChains = []) => ({
+    ...town('a', exports), tier: 'town', institutions, config: { nearbyResources }, economicState: { primaryExports: exports, activeChains },
+  });
+  const rateOf = async (/** @type {object} */ settlement) => {
+    const { buildProducers } = await import('../../src/domain/worldPulse/supplyKernel.js');
+    return buildProducers({ settlements: [{ id: 'a', settlement: /** @type {never} */ (settlement) }] }, new Map()).map((p) => [p.good, p.rate]);
+  };
+  const perChain = async (/** @type {number} */ n) => (await import('../../src/domain/spatial/commodityFlow.js')).productionRateFor({ producingChainCount: n });
+  test('a land good\'s maker: "Alchemical reagents" of the Alchemist shop holds its chain, one chain\'s rate (ENGINE STEP 11)', async () => {
+    expect(await rateOf(madeTown(['Alchemical reagents'], [house('Alchemist shop', 'alchemist_shop')], ['foraging_areas']))).toEqual([['arcane_reagents', await perChain(1)]]);
+  });
+  test('the deposit\'s winners and its maker: "Precious metals" of a Mine and a Smelter holds two chains, each house once (ENGINE STEP 11)', async () => {
+    expect(await rateOf(madeTown(['Precious metals'], [house('Mine', 'mine'), house('Smelter', 'smelter')], ['precious_metals']))).toEqual([['supply.precious_metals', await perChain(2)]]);
+  });
+  test('a service\'s givers: "Planar trade access" of the Planar traders and the Planar embassy holds two chains (ENGINE STEP 11)', async () => {
+    expect(await rateOf(madeTown(['Planar trade access'], [house('Planar traders', 'planar_traders'), house('Planar embassy', 'planar_embassy')], []))).toEqual([['supply.planar_access', await perChain(2)]]);
+  });
+  test('makers only, by id: the Message network beside the Sage\'s quarter is no house of texts (ENGINE STEP 11)', async () => {
+    expect(await rateOf(madeTown(['Rare texts'], [house("Sage's quarter", 'sage_s_quarter'), house('Message network (high magic)', 'message_network_high_magic')], ['ancient_ruins']))).toEqual([['supply.rare_texts', await perChain(1)]]);
+  });
+  test('a native house its birth left unstamped is read by its exact catalogue name; a custom house of the same name never (the chair, 12:51 UTC; ENGINE STEP 11)', async () => {
+    expect(await rateOf(madeTown(['Rare texts'], [{ name: "Sage's quarter" }], ['ancient_ruins']))).toEqual([['supply.rare_texts', await perChain(1)]]);
+    expect(await rateOf(madeTown(['Rare texts'], [{ name: "Sage's quarter", isCustom: true }], ['ancient_ruins']))).toEqual([['supply.rare_texts', await perChain(0)]]);
+  });
+  test('a house whose own chain already counts for the good is not counted again; the land alone gives no house\'s chain (ENGINE STEP 11)', async () => {
+    expect(await rateOf(madeTown(['Precious metals'], [house('Mine', 'mine')], ['precious_metals'], [{ outputs: ['Precious metals'], processingInstitutions: ['Mine'] }]))).toEqual([['supply.precious_metals', await perChain(1)]]);
+    expect(await rateOf(madeTown(['Sacred wood'], [house('Beekeeper', 'beekeeper')], ['ancient_grove']))).toEqual([['supply.sacred_wood', await perChain(0)]]);
+  });
+  test('a good is one producer however many entries name it: "Alchemical reagents" after the grove\'s "Ritual components" (the same good) still holds the Alchemist quarter\'s chain (ENGINE STEP 11)', async () => {
+    expect(await rateOf(madeTown(['Ritual components', 'Alchemical reagents'], [house('Alchemist quarter', 'alchemist_quarter')], ['ancient_grove', 'foraging_areas']))).toEqual([['arcane_reagents', await perChain(1)]]);
+  });
+  test('THE MAKERS\' TABLE IS TIED TO THE WRITER: every pair\'s house alone, with the entry\'s ground at hand where the land gives it, makes the export writer write the entry (ENGINE STEP 11)', async () => {
+    const { ENTRY_MAKING_HOUSES } = await import('../../src/data/entryMakingHouses.js');
+    const { RESOURCE_DATA } = await import('../../src/data/goods/identity.js');
+    const { catalogIdForName } = await import('../../src/data/institutionalCatalog.js');
+    const { ALL_CATALOG_NAMES } = await import('../../src/domain/institutions/institutionCategory.js');
+    const CAC = await import('../../src/generators/computeActiveChains.js');
+    const nameOf = (/** @type {string} */ id) => ALL_CATALOG_NAMES.find((n) => catalogIdForName(n) === id);
+    const unwritten = [];
+    for (const [entry, ids] of Object.entries(ENTRY_MAKING_HOUSES)) {
+      const grounds = Object.keys(RESOURCE_DATA).filter((rk) => (RESOURCE_DATA[rk]?.tradeGoods || []).includes(entry));
+      for (const id of ids) {
+        const h = { name: nameOf(id), catalogId: id };
+        const writes = grounds.some((rk) => CAC.deriveExportsFromChains([], [rk], 'town', 'road', [], {}, [], [h]).includes(entry))
+          || CAC.deriveServiceExports(CAC.deriveInstitutionalServices([h])).includes(entry);
+        if (!h.name || !writes) unwritten.push(`${entry}: ${id}`);
+      }
+    }
+    expect(unwritten).toEqual([]);
+  });
   test('the research fingerprint reads its trade lists through the door: "Sacred wood" is copied as its own good, not fuel; "Incense and votive candles" is copied, not counted; a custom entry is still counted (N-7 point 4 (1) (a3))', async () => {
     const { extractSettlementFingerprint } = await import('../../src/lib/structuralFingerprint.js');
     const fp = extractSettlementFingerprint({ tier: 'town', economicState: { primaryExports: ['Sacred wood', 'Salt', 'Voss family heirloom daggers'], primaryImports: ['Incense and votive candles', 'Grain'] } });

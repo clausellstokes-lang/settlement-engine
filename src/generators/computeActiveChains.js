@@ -56,51 +56,10 @@ function chainLabelFor(chain, resourceInputKey, facts) {
   return label;
 }
 
-// ── Id-first processor matching (Cohesion Wave 8 — structural prevention) ────
-// chain.processingInstitutions patterns are static data written for the fuzzy
-// 12-char-prefix matcher below. Each pattern is resolved ONCE (memoized) to
-// the SET of catalog ids whose names the fuzzy matcher accepts; thereafter
-// stamped institutions (inst.catalogId, assembleInstitutions) compare by id —
-// exact and rename-proof. Because the id-set is BUILT from the fuzzy matcher,
-// the id path selects EXACTLY the institutions the fuzzy path selected for
-// generated rosters (pinned in tests/joins/institutionIdentity.test.js); the
-// known false matches ('Mill' pattern → 'Access to external mill') are frozen
-// as-is, not silently changed. Institutions WITHOUT a catalogId (legacy saves,
-// custom/DM content, cascade additions) keep the original fuzzy name match.
-
-const fuzzyProcessorMatch = (lowerName, pattern) =>
-  lowerName.includes(String(pattern || '').toLowerCase().slice(0, 12));
-
-const _patternIdSets = new Map();
-
-/** Catalog-id set a processor pattern resolves to under the legacy fuzzy matcher. */
-export function processorPatternIdSet(pattern) {
-  const key = String(pattern || '');
-  let set = _patternIdSets.get(key);
-  if (!set) {
-    set = new Set();
-    for (const name of ALL_CATALOG_NAMES) {
-      if (fuzzyProcessorMatch(name.toLowerCase(), key)) {
-        const id = catalogIdForName(name);
-        if (id) set.add(id);
-      }
-    }
-    _patternIdSets.set(key, set);
-  }
-  return set;
-}
-
-/**
- * Does this settlement institution process this chain pattern?
- * Id-first when the institution is stamped; legacy fuzzy name match otherwise.
- * The shared join for every chain-processor site (institutionLifecycle's
- * PROCESSOR_MATCH included) — new joins must use this, not name.includes().
- */
-export function institutionMatchesProcessor(inst, pattern) {
-  if (inst?.catalogId) return processorPatternIdSet(pattern).has(inst.catalogId);
-  if (isMaterializedCustomContent(inst)) return false;
-  return fuzzyProcessorMatch(String(inst?.name || '').toLowerCase(), pattern);
-}
+// ── Id-first processor matching (Cohesion Wave 8): moved WHOLE AND UNCHANGED to `domain/institutions/processorMatch.js`
+// (ENGINE STEP 11, the chair's ruling of 12:37 UTC on 2026-12-13), re-exported here so that every import keeps its path.
+import { processorPatternIdSet, institutionMatchesProcessor } from '../domain/institutions/processorMatch.js';
+export { processorPatternIdSet, institutionMatchesProcessor };
 
 // ── Keyword (substring) id-set and `institutionMatchesKeyword` (A+ generators.4) moved to
 // `domain/institutions/institutionCategory.js` with the one guild reader (CENSUS-4c, the chair's
