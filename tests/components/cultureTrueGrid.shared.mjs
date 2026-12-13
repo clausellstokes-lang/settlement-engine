@@ -136,10 +136,8 @@ export const ALLOWANCES = Object.freeze([
   { id: 'church-embedded', unit: '127c', source: 'power/rulingStructure.js:598 -> powerStructure', pages: ['owner', 'players'], re: /Church institutions are well-embedded in civic life/ },
   { id: 'church-temporal', unit: '127c', source: 'power/rulingStructure.js, power/claimStanding.js -> powerStructure', pages: ['owner', 'players'], re: /Church holds substantial temporal power/ },
   { id: 'woodcarver-church', unit: '127c', source: 'institutionalCatalog.js / institutionDescVariants.js (Woodcarver) -> institutions[].desc', pages: ['owner', 'players'], re: /sacred images and reliquaries/ },
-  { id: 'church-land', unit: '127c', source: 'factionDynamics.js:764 -> powerStructure.factionRelationships[].narrative', pages: ['owner', 'players'], re: /Church land exemptions and the church's rules/ },
   { id: 'church-endowment', unit: '127c', source: 'institutionDescVariants.js (Almshouse) -> institutions[].desc', pages: ['owner', 'players'], re: /church endowment/i },
   { id: 'council-aldermen', unit: '127c', source: 'power/rulingStructure.js -> powerStructure.factions[].desc', pages: ['owner', 'players'], re: /A full council governs the city: aldermen/ },
-  { id: 'parish-priest-rites', unit: '127c', source: 'institutionServices.js (Access to parish church) -> availableServices', pages: ['owner', 'players'], re: /said by the parish priest/ },
   { id: 'npc-no-say-church', unit: '127c', source: 'npcStructureVariants.js -> npcs[] constraint', pages: ['owner'], re: /no say over the church or its clergy/ },
   // 127c's DISPLAY pool (not stored; named to the chair as an omission of TABLE-127): the Overview's town-image desk
   { id: 'overview-cathedral', unit: '127c', source: 'data/dossierStateProse/general.generated.js (the Overview desk)', pages: ['owner', 'players'], re: /given it from the cathedral|cathedral stands taller|keeps a cathedral, a bishop's church|by the cathedral bells|cathedral dominates the skyline|cathedral's spire/ },
@@ -154,7 +152,10 @@ export const ALLOWANCES = Object.freeze([
 // SOUTH ASIAN BUILD 1, U1 (E-150): 14 -> 11. Three allowances read no line of the grid any more and leave by this file's law:
 // parish-served, crisis-church-gains and parishioner-hook, which `churchLinesElsewhere.js` now prints in the culture's plain
 // word in a town of the five (the services leaf, the crisis page, the plot hooks). The six keep these words by the same ruling.
-export const ALLOWANCE_CEILING = 11;
+// SOUTH ASIAN BUILD 6, the Latin-inspired leaving (N-31 point 2 (e)): 11 -> 9, signed by the chair (N-53 point 4). Two
+// allowances read no line of the grid any more and leave by this file's law: church-land and parish-priest-rites, which the
+// leaf now prints in the plain word in the grid's Latin-inspired row.
+export const ALLOWANCE_CEILING = 9;
 
 /**
  * Judge one page's views. @param {Record<string, string[]>} views @param {string} culture @param {RegExp} frozen

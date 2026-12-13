@@ -184,6 +184,7 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
     latin: {
       'the lord': ['Dominus', 'Domina'], 'the high priest': ['Pontifex', 'Pontifex'], 'the watch captain': ['Tribune', 'Tribune'],
       'the watch commander': ['Prefect', 'Prefect'], 'the garrison commander': ['Prefect', 'Prefect'],
+      'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6), the Latin-inspired leaving, signed by the chair (N-53 point 4)
       'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'],
     },
     celtic: {
@@ -234,7 +235,7 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
       }
     }
     expect(Object.keys(FACE_HONORIFICS_BY_CULTURE).sort()).toEqual([...CULTURES].sort());
-    expect(Object.values(PINS).reduce((n, t) => n + Object.keys(t).length, 0)).toBe(79); // SOUTH ASIAN BUILD 1, U1: 47 + 4 faith titles in each of the five; SOUTH ASIAN BUILD 6, 2026-12-13: + the 12 cells pinned again above
+    expect(Object.values(PINS).reduce((n, t) => n + Object.keys(t).length, 0)).toBe(81); // SOUTH ASIAN BUILD 1, U1: 47 + 4 faith titles in each of the five; SOUTH ASIAN BUILD 6, 2026-12-13: + the 12 cells pinned again above; + the Latin-inspired abbot's 2 (N-53 point 4)
   });
 
   it('every (culture, title) reads exactly its pinned forms by gender, through the resolver and the card door', () => {

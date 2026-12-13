@@ -40,7 +40,9 @@ describe('W2-FIX-DATA-14: the measured rows in the data lane\'s files', () => {
       for (const d of deps) expect(d.affectedServices, seed).toEqual(['cathedral repairs']);
       const lines = (town.economicState?.activeChains || []).map((/** @type {any} */ c) => chainNeedLine(c, town)).filter(Boolean);
       expect(lines.filter((l) => /religious services|pilgrimage|theological|diocesan/i.test(l)), seed).toEqual([]);
-      expect(lines.some((l) => /^Cathedral repairs here depend on stone/.test(l)), `${seed} keeps the cathedral's need line`).toBe(true);
+      // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6), the Latin-inspired leaving, signed by the chair (N-53 point 4): r2s-under_siege-city-0 is Latin-inspired, and prints the house's word as the leaf prints it
+      const word = seed === 'r2s-under_siege-city-0' ? 'Temple' : 'Cathedral';
+      expect(lines.some((l) => new RegExp(`^${word} repairs here depend on stone`).test(l)), `${seed} keeps the cathedral's need line`).toBe(true);
     }), 'no cathedral need line names worship, pilgrimage or teaching');
   }, 240_000);
 
