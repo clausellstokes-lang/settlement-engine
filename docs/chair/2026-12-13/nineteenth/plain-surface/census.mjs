@@ -37,7 +37,7 @@ const OUT = path.dirname(new URL(import.meta.url).pathname);
 
 // ── which files ──────────────────────────────────────────────────────────────────────
 const APP_DIRS = ['src/copy', 'src/components', 'src/hooks', 'src/store', 'src/application', 'src/lib',
-  'src/config', 'src/domain/display', 'src/pdf', 'src/foundry', 'src/utils', 'src/design', 'src/workers', 'src/kernel', 'src/engine'];
+  'src/config', 'src/data', 'src/domain/display', 'src/pdf', 'src/foundry', 'src/utils', 'src/design', 'src/workers', 'src/kernel', 'src/engine'];
 const APP_FILES = ['src/App.jsx', 'src/AppViews.jsx', 'src/main.jsx'];
 const MAIL_DIR = 'supabase/functions';
 const isTest = f => /(\.test\.|\.spec\.|__tests__|\/tests?\/|\.stories\.)/.test(f);
@@ -93,6 +93,8 @@ const SURFACES = [
   [/^src\/lib\/seo|^index\.html/, 'OUTSIDE-SITE'],
   [/^supabase\/functions\/(send-email|retention-warning-cron|unsubscribe|operator-message-worker|account-deletion-worker|payment-refund-worker)|_shared\/(operatorMessageEmail|referralEmails|mailAdapter)/, 'EMAILS'],
   [/^supabase\/functions\//, 'SERVER-REPLIES'],
+  [/^src\/data\/roadmapLedger/, 'ROADMAP'],
+  [/^src\/data\//, 'DATA(app words and town catalog mixed, split by unit 6)'],
   [/^src\/domain\/display\//, 'DOMAIN-DISPLAY(town voice and app labels, split by unit 6)'],
   [/^src\/copy\/en\.js/, 'COPY(by key)'],
   [/^src\/components\//, 'SCREENS(other)'],
@@ -241,6 +243,7 @@ function contextOf(p) {
     if (par.isJSXAttribute()) return { attr: par.node.name.name && (par.node.name.namespace ? par.node.name.namespace.name + ':' + par.node.name.name.name : par.node.name.name) };
     if (par.isJSXExpressionContainer() && par.parentPath.isJSXElement()) return { child: true };
     if (par.isThrowStatement() || par.isNewExpression() && /Error$/.test(par.node.callee.name || '')) return { throw: true };
+    if (par.isCallExpression() && i > 0 && !cur.isTemplateLiteral() && !cur.isBinaryExpression()) return { nested: true };
     if (par.isCallExpression()) {
       const c = par.node.callee;
       const name = c.type === 'MemberExpression' ? (c.object.name || '') + '.' + (c.property.name || '') : c.name || '';
@@ -271,8 +274,23 @@ function scanCode(file, src, opts = {}) {
     const line = p.node.loc ? p.node.loc.start.line : 0;
     rows.push(mkRow(file, line, keyHint, t));
   };
+  const INLINE = /^(strong|b|em|i|a|span|code|kbd|abbr|mark|small|u|s|sup|sub|Link|Strong|Em)$/;
+  const inlineText = el => el.children.map(c => c.type === 'JSXText' ? c.value
+    : c.type === 'JSXElement' && INLINE.test(c.openingElement.name.name || '') ? inlineText(c)
+    : c.type === 'JSXExpressionContainer' ? (c.expression.type === 'StringLiteral' ? c.expression.value : c.expression.type === 'JSXEmptyExpression' ? '' : '{·}') : '{·}').join('');
+  const joined = new WeakSet();
   traverse(ast, {
+    JSXElement(p) {
+      const kids = p.node.children;
+      const hasText = kids.some(c => c.type === 'JSXText' && hasLetters(c.value));
+      const hasInline = kids.some(c => c.type === 'JSXElement' && INLINE.test(c.openingElement.name.name || '') && c.children.some(k => k.type === 'JSXText' && hasLetters(k.value)));
+      if (!hasText || !hasInline) return;
+      if (p.parentPath.isJSXElement() && INLINE.test(p.node.openingElement.name.name || '')) return; // the parent carries it
+      const t = inlineText(p.node).replace(/\s+/g, ' ').trim();
+      if (t && hasLetters(t)) { take(p, t, 'jsx-text'); p.traverse({ JSXText(q) { joined.add(q.node); } }); }
+    },
     JSXText(p) {
+      if (joined.has(p.node)) return;
       const t = p.node.value.replace(/\s+/g, ' ').trim();
       if (t && hasLetters(t)) take(p, t, 'jsx-text');
     },
@@ -409,7 +427,9 @@ for (const r of outRows) { tally[r.surface] ??= {}; tally[r.surface][r.kind] = (
 let md = `# Census counts (by rule)\n\nTree: ${process.env.CENSUS_TREE || '(set CENSUS_TREE)'}. Rows: ${outRows.length}. Files read: ${files.length + mailFiles.length} code, plus index.html and the manifest.\n\n`;
 md += '| surface | ' + KINDS.join(' | ') + ' | all |\n|' + '---|'.repeat(KINDS.length + 2) + '\n';
 for (const s of surfaces) md += `| ${s} | ` + KINDS.map(k => tally[s][k] || 0).join(' | ') + ` | ${Object.values(tally[s]).reduce((a, b) => a + b, 0)} |\n`;
-md += '| ALL | ' + KINDS.map(k => outRows.filter(r => r.kind === k).length).join(' | ') + ` | ${outRows.length} |\n\n`;
+md += '| ALL | ' + KINDS.map(k => outRows.filter(r => r.kind === k).length).join(' | ') + ` | ${outRows.length} |\n`;
+const appOnly = outRows.filter(r => !/^(DATA|DOMAIN-DISPLAY|NOT-IN-APP)/.test(r.surface));
+md += '| ALL BUT THE TWO MIXED SURFACES AND NOT-IN-APP | ' + KINDS.map(k => appOnly.filter(r => r.kind === k).length).join(' | ') + ` | ${appOnly.length} |\n\n`;
 const sortNames = SORTS.map(([n]) => n);
 md += '## Machinery sorts (a row may carry more than one), rows of kind MACHINERY or with a sort flagged in a home\n\n| surface | ' + sortNames.join(' | ') + ' |\n|' + '---|'.repeat(sortNames.length + 1) + '\n';
 for (const s of surfaces) {

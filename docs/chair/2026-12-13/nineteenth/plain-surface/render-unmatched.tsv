@@ -1,0 +1,330 @@
+state	line
+OUT /	NPC
+OUT /	CNOCBY ⇆ KESHIGORDU · TRADE PARTNER
+OUT /	PENSHAW ⤬ CNOCBY · BORDER INCIDENT
+OUT /home	NPC
+OUT /home	CNOCBY ⇆ KESHIGORDU · TRADE PARTNER
+OUT /home	PENSHAW ⤬ CNOCBY · BORDER INCIDENT
+OUT /home	Village · Mountain
+OUT /home	Town · Coastal
+OUT /home	City · Mountain
+OUT /create	Village · Mountain
+OUT /create	Town · Coastal
+OUT /create	City · Mountain
+OUT /pricing	The chairs are not for sale. A seated chair carries 30 credits.
+OUT /pricing	$0.20/ea
+OUT /pricing	$0.17/ea
+OUT /pricing	17% OFF
+OUT /pricing	$0.13/ea
+OUT /pricing	34% OFF
+OUT /pricing	Capability Free Cartographer
+OUT /pricing	Library saves 3 saves unlimited
+OUT /about	seed
+OUT /about/guide	To get a specific service such as Remove Curse or Healing, find the institution that provides it in the Compendium's Institutions tab, then force that institution in Advanced mode's Institutions step.
+OUT /about/guide	47%, ascendant, peaceful and good, legitimacy tenuous
+OUT /about/guide	36%, established, warlike and evil, legitimacy established
+OUT /about/guide	Advance time across a realm of your canon settlements, and save as many settlements as you like. $5.99 a month.Under development
+OUT /about/guide	Dossier tabs: Summary
+OUT /about/guide	Dossier tabs: Systems
+OUT /about/what-this-is	seed
+OUT /how-to	seed
+OUT /gallery	0 public settlements
+OUT /account	OR
+OUT /signin	OR
+OUT /founders	The First Hundred is a different roll, and an open one: an unpriced thank-you to the first hundred people to make a home here. Read the roll.
+OUT /first-hundred	The founder chairs are a separate thing, with their own page: the Founders’ Hall.
+OUT /bounty	seed
+OUT /compare	seed
+OUT /compare/chatgpt	seed
+OUT /compare/kanka	seed
+OUT /compare/worldographer	seed
+OUT /workshop	Village · Mountain
+OUT /workshop	Town · Coastal
+OUT /workshop	City · Mountain
+OUT /no-such-page-xyz	Village · Mountain
+OUT /no-such-page-xyz	Town · Coastal
+OUT /no-such-page-xyz	City · Mountain
+OUT dialog:sign-in	Village · Mountain
+OUT dialog:sign-in	Town · Coastal
+OUT dialog:sign-in	City · Mountain
+OUT dialog:sign-in	OR
+OUT dialog:register	Village · Mountain
+OUT dialog:register	Town · Coastal
+OUT dialog:register	City · Mountain
+OUT /create made	Chernonick
+OUT /create made	TOWN · POP. 627
+OUT /create made	· 627 pop.
+OUT /create made	· River
+OUT /create made	· 208 years old
+OUT /create made	Slavic-inspired, and it shows: built in timber compounds on common land, by the river. Governed by Feudal Appointee · Stable
+OUT /create made	"An ordinary place that has outlasted grander neighbours by getting the small things right, year after year"
+OUT /create made	Chernonick runs along the water the way settlements do when water is the reason they exist: practical, a little chaotic at the waterfront, tidier as you move inland. The gatehouse arch frames the main road. Racks of new ironwork stand outside the workshops, waiting for the carts. An elder of the household stands at the door and sends each of the younger ones off to their share of the day's work. Window boxes of flowers hang below more than one sill.
+OUT /create made	Strong
+OUT /create made	Chernonick's market lives off through-traffic. A newcomer with a trade at Chernonick must be taken on by its guild before they can work here. The town pays wages for its defense as well as keeping its walls.
+OUT /create made	Feudal Appointee vs Merchant Guilds
+OUT /create made	The right to raise a new levy
+OUT /create made	It stands on the bank, and the current does the hauling; every trade here is priced against what the water carries for nothing.
+OUT /create made	Eva Frolov and Gordanka Tarasov are tied by a debt not yet paid. Gordanka Tarasov is about to call it in.
+OUT dossier tab:Summary	Chernonick
+OUT dossier tab:Summary	TOWN · POP. 627
+OUT dossier tab:Summary	· 627 pop.
+OUT dossier tab:Summary	· River
+OUT dossier tab:Summary	· 208 years old
+OUT dossier tab:Summary	Slavic-inspired, and it shows: built in timber compounds on common land, by the river. Governed by Feudal Appointee · Stable
+OUT dossier tab:Summary	"An ordinary place that has outlasted grander neighbours by getting the small things right, year after year"
+OUT dossier tab:Summary	Chernonick runs along the water the way settlements do when water is the reason they exist: practical, a little chaotic at the waterfront, tidier as you move inland. The gatehouse arch frames the main road. Racks of new ironwork stand outside the workshops, waiting for the carts. An elder of the household stands at the door and sends each of the younger ones off to their share of the day's work. Window boxes of flowers hang below more than one sill.
+OUT dossier tab:Summary	Strong
+OUT dossier tab:Summary	Chernonick's market lives off through-traffic. A newcomer with a trade at Chernonick must be taken on by its guild before they can work here. The town pays wages for its defense as well as keeping its walls.
+OUT dossier tab:Summary	Feudal Appointee vs Merchant Guilds
+OUT dossier tab:Summary	The right to raise a new levy
+OUT dossier tab:Summary	It stands on the bank, and the current does the hauling; every trade here is priced against what the water carries for nothing.
+OUT dossier tab:Summary	Eva Frolov and Gordanka Tarasov are tied by a debt not yet paid. Gordanka Tarasov is about to call it in.
+OUT dossier tab:Systems	Chernonick
+OUT dossier tab:Systems	TOWN · POP. 627
+OUT dossier tab:Systems	Connection: Hiring Master Pavel Bogdanov
+OUT dossier tab:Systems	Laborer hire
+OUT dossier tab:Systems	Specialist hire
+OUT dossier tab:Systems	Connection: Smith-master Agata Titov
+OUT dossier tab:Systems	Repairs
+OUT dossier tab:Systems	Tool manufacture
+OUT dossier tab:Systems	Gordanka Tarasov, the bowyer
+OUT dossier tab:Systems	Connection: Bowyer Gordanka Tarasov
+OUT dossier tab:Systems	Feudal Appointee
+OUT dossier tab:Systems	Military supply
+OUT dossier tab:Systems	Connection: Master Brickmaker Yaroslav Aleksandrov
+OUT dossier tab:Systems	Connection: Master Cooper Rumena Golubev
+OUT dossier tab:Systems	Craft guilds
+OUT dossier tab:Systems	Connection: Guildmaster Jagoda Karpov
+OUT dossier tab:Systems	Connection: Master Miller Gleb Makarov
+OUT dossier tab:Systems	Landed Gentry
+OUT dossier tab:Systems	Grain grinding
+OUT dossier tab:Systems	Connection: Master Smelter Oleg Tarasov
+OUT dossier tab:Systems	Iron refining
+OUT dossier tab:Systems	Connection: Captain Nikolai Frolov
+OUT dossier tab:Systems	Gate duty
+OUT dossier tab:Systems	Night patrol
+OUT dossier tab:Systems	Connection: Master of Barges Vera Ivanov
+OUT dossier tab:Systems	Cargo freight
+OUT dossier tab:Systems	Connection: Wharfinger Veronika Andreyev
+OUT dossier tab:Systems	Vessel mooring
+OUT dossier tab:Systems	Cargo loading and unloading
+OUT dossier tab:Systems	Connection: Dockmaster Mirjana Krylov
+OUT dossier tab:Systems	Berth assignment
+OUT dossier tab:Systems	Pilotage
+OUT dossier tab:Systems	Vessel clearance
+OUT dossier tab:Systems	Connection: Host Jagoda Smirnov
+OUT dossier tab:Systems	Accommodation
+OUT dossier tab:Systems	Connection: Boatwright Zhanna Vasilyev
+OUT dossier tab:Systems	Barge construction
+OUT dossier tab:Systems	Connection: Ferry Keeper Eva Frolov
+OUT dossier tab:Systems	River crossing
+OUT dossier tab:Systems	Connection: Stablemaster Vsevolod Stepanov
+OUT dossier tab:Systems	Horse hire
+OUT dossier tab:Systems	Livery and boarding
+OUT dossier tab:Systems	Taverns
+OUT dossier tab:Systems	Connection: Host Tanya Titov
+OUT dossier tab:Systems	Drink service
+OUT dossier tab:Systems	Connection: Granary Keeper Emilia Kudryavtsev
+OUT dossier tab:Systems	General trade
+OUT dossier tab:Systems	Tax collection
+OUT dossier tab:Systems	Connection: Troupe Leader Zdravko Bogdanov
+OUT dossier tab:Systems	Public performance
+OUT dossier tab:Systems	Connection: Bailiff Olga Orlov
+OUT dossier tab:Systems	Administrative orders
+OUT dossier tab:Systems	Permit applications
+OUT dossier tab:Systems	Register of the dead
+OUT dossier tab:Systems	Burial
+OUT dossier tab:Systems	Houses of worship
+OUT dossier tab:Systems	Connection: Senior Priest Evtim Kuznetsov
+OUT dossier tab:Systems	Life ceremonies
+OUT dossier tab:Systems	Housing
+OUT dossier tab:Systems	Lodging (rooms to let)
+OUT dossier tab:World	Chernonick
+OUT dossier tab:World	TOWN · POP. 627
+OUT dossier tab:World	FEUDAL APPOINTEE (3)
+OUT dossier tab:World	Olga Orlov
+OUT dossier tab:World	Lord's appointee · first of Landed Gentry · first of Feudal Appointee
+OUT dossier tab:World	Emilia Kudryavtsev
+OUT dossier tab:World	Town granary · third of Feudal Appointee
+OUT dossier tab:World	Gleb Makarov
+OUT dossier tab:World	Mills · second of Feudal Appointee
+OUT dossier tab:World	Tanya Titov
+OUT dossier tab:World	Taverns · third of Merchant Guilds
+OUT dossier tab:World	Vsevolod Stepanov
+OUT dossier tab:World	Vera Ivanov
+OUT dossier tab:World	UNRANKED MEMBERS (13)
+OUT dossier tab:World	Jagoda Karpov
+OUT dossier tab:World	Craft guilds · member of Merchant Guilds
+OUT dossier tab:World	Nikolai Frolov
+OUT dossier tab:World	Town watch · member of Feudal Appointee
+OUT dossier tab:World	Oleg Tarasov
+OUT dossier tab:World	Smelter · member of Merchant Guilds
+OUT dossier tab:World	Veronika Andreyev
+OUT dossier tab:World	Docks/port facilities · member of Merchant Guilds · member of Feudal Appointee
+OUT dossier tab:World	Yaroslav Aleksandrov
+OUT dossier tab:World	Brickmaker · member of Feudal Appointee
+OUT dossier tab:World	Agata Titov
+OUT dossier tab:World	Blacksmiths · member of Merchant Guilds
+OUT dossier tab:World	Gordanka Tarasov
+OUT dossier tab:World	Bowyers & fletchers (guild) · member of Feudal Appointee
+OUT dossier tab:World	Jagoda Smirnov
+OUT dossier tab:World	Inns · member of Merchant Guilds
+OUT dossier tab:World	Mirjana Krylov
+OUT dossier tab:World	Zhanna Vasilyev
+OUT dossier tab:World	Eva Frolov
+OUT dossier tab:World	River ferry · member of Feudal Appointee
+OUT dossier tab:World	Pavel Bogdanov
+OUT dossier tab:World	Rumena Golubev
+OUT dossier tab:World	Cooper · member of Feudal Appointee
+OUT dossier tab:World	IN NO POWER (2)
+OUT dossier tab:World	Evtim Kuznetsov
+OUT dossier tab:World	Houses of worship
+OUT dossier tab:World	Zdravko Bogdanov
+OUT dossier tab:Notes	Chernonick
+OUT dossier tab:Notes	TOWN · POP. 627
+OUT dossier tab:DM Notes	Chernonick
+OUT dossier tab:DM Notes	TOWN · POP. 627
+OUT dossier tab:AI Notes	Chernonick
+OUT dossier tab:AI Notes	TOWN · POP. 627
+OUT dossier tab:Chronicle	Chernonick
+OUT dossier tab:Chronicle	TOWN · POP. 627
+IN /	NPC
+IN /	CNOCBY ⇆ KESHIGORDU · TRADE PARTNER
+IN /	PENSHAW ⤬ CNOCBY · BORDER INCIDENT
+IN /home	NPC
+IN /home	CNOCBY ⇆ KESHIGORDU · TRADE PARTNER
+IN /home	PENSHAW ⤬ CNOCBY · BORDER INCIDENT
+IN /home	Village · Mountain
+IN /home	Town · Coastal
+IN /home	City · Mountain
+IN /create	Welcome back, Wanderer.
+IN /create	Village · Mountain
+IN /create	Town · Coastal
+IN /create	City · Mountain
+IN /pricing	The chairs are not for sale. A seated chair carries 30 credits.
+IN /pricing	$0.20/ea
+IN /pricing	$0.17/ea
+IN /pricing	17% OFF
+IN /pricing	$0.13/ea
+IN /pricing	34% OFF
+IN /pricing	Capability Free Cartographer
+IN /pricing	Library saves 3 saves unlimited
+IN /about	seed
+IN /about/guide	To get a specific service such as Remove Curse or Healing, find the institution that provides it in the Compendium's Institutions tab, then force that institution in Advanced mode's Institutions step.
+IN /about/guide	47%, ascendant, peaceful and good, legitimacy tenuous
+IN /about/guide	36%, established, warlike and evil, legitimacy established
+IN /about/guide	Advance time across a realm of your canon settlements, and save as many settlements as you like. $5.99 a month.Under development
+IN /about/guide	Dossier tabs: Summary
+IN /about/guide	Dossier tabs: Systems
+IN /about/what-this-is	seed
+IN /how-to	seed
+IN /gallery	0 public settlements
+IN /account	wanderer@example.test
+IN /signin	Welcome back, Wanderer.
+IN /signin	Village · Mountain
+IN /signin	Town · Coastal
+IN /signin	City · Mountain
+IN /register	Welcome back, Wanderer.
+IN /register	Village · Mountain
+IN /register	Town · Coastal
+IN /register	City · Mountain
+IN /founders	The First Hundred is a different roll, and an open one: an unpriced thank-you to the first hundred people to make a home here. Read the roll.
+IN /first-hundred	The founder chairs are a separate thing, with their own page: the Founders’ Hall.
+IN /bounty	seed
+IN /compare	seed
+IN /compare/chatgpt	seed
+IN /compare/kanka	seed
+IN /compare/worldographer	seed
+IN /workshop	Welcome back, Wanderer.
+IN /workshop	Village · Mountain
+IN /workshop	Town · Coastal
+IN /workshop	City · Mountain
+IN /no-such-page-xyz	Welcome back, Wanderer.
+IN /no-such-page-xyz	Village · Mountain
+IN /no-such-page-xyz	Town · Coastal
+IN /no-such-page-xyz	City · Mountain
+IN /create made	Brahmabari
+IN /create made	VILLAGE · POP. 322
+IN /create made	· 322 pop.
+IN /create made	· Crossroads
+IN /create made	· 70 years old
+IN /create made	South-Asian-inspired: built around the bazaar, under the temple. Governed by Household Council · Tense {long-dash} regional monster threat
+IN /create made	"The Tyranny left the buildings standing and changed everything else; the place was rebuilt afterwards, down to what people believe about it"
+IN /create made	Brahmabari's market handles more than its own people could ever use. The guilds are a power at Brahmabari all the same. The village keeps people under arms for its defence.
+IN /create made	Household Council
+IN /create made	Household Council vs Military/Guard
+IN /create made	An unpaid debt between the two powers
+IN /create made	It stands where the roads meet, on ground travellers stopped at long before anyone built here.
+IN dossier tab:Summary	Brahmabari
+IN dossier tab:Summary	VILLAGE · POP. 322
+IN dossier tab:Summary	· 322 pop.
+IN dossier tab:Summary	· Crossroads
+IN dossier tab:Summary	· 70 years old
+IN dossier tab:Summary	South-Asian-inspired: built around the bazaar, under the temple. Governed by Household Council · Tense {long-dash} regional monster threat
+IN dossier tab:Summary	"The Tyranny left the buildings standing and changed everything else; the place was rebuilt afterwards, down to what people believe about it"
+IN dossier tab:Summary	Brahmabari's market handles more than its own people could ever use. The guilds are a power at Brahmabari all the same. The village keeps people under arms for its defence.
+IN dossier tab:Summary	Household Council
+IN dossier tab:Summary	Household Council vs Military/Guard
+IN dossier tab:Summary	An unpaid debt between the two powers
+IN dossier tab:Summary	It stands where the roads meet, on ground travellers stopped at long before anyone built here.
+IN dossier tab:Systems	Brahmabari
+IN dossier tab:Systems	VILLAGE · POP. 322
+IN dossier tab:Systems	Connection: Chartermaster Ishan Kapoor
+IN dossier tab:Systems	Household Council
+IN dossier tab:Systems	Monster bounties
+IN dossier tab:Systems	Meera Iyer, the smith
+IN dossier tab:Systems	Connection: Blacksmith Meera Iyer
+IN dossier tab:Systems	Horseshoeing (short)
+IN dossier tab:Systems	Tool repair (short)
+IN dossier tab:Systems	Connection: Master Miller Suresh Chaudhary
+IN dossier tab:Systems	Grain milling
+IN dossier tab:Systems	Connection: Master Tailor Bharat Chatterjee
+IN dossier tab:Systems	Garment repair
+IN dossier tab:Systems	Connection: Captain Diya Khanna
+IN dossier tab:Systems	Emergency defense
+IN dossier tab:Systems	Connection: Sergeant Ishan Desai
+IN dossier tab:Systems	Night watch
+IN dossier tab:Systems	Pasturage
+IN dossier tab:Systems	Connection: Dairy Farmer Sona Kapoor
+IN dossier tab:Systems	Fresh milk
+IN dossier tab:Systems	Grain at harvest
+IN dossier tab:Systems	Wholesale trade
+IN dossier tab:Systems	Connection: Horse-Dealer Omkara Basu
+IN dossier tab:Systems	Pack animal sales
+IN dossier tab:Systems	Connection: Quarrymaster Radha Dubey
+IN dossier tab:Systems	General trade
+IN dossier tab:Systems	Dispute mediation
+IN dossier tab:Systems	Burial
+IN dossier tab:Systems	Connection: Purohit Bharat Choudhry
+IN dossier tab:Systems	Life ceremonies
+IN dossier tab:Systems	Dwellings
+IN dossier tab:World	Brahmabari
+IN dossier tab:World	VILLAGE · POP. 322
+IN dossier tab:World	HOUSEHOLD COUNCIL (2)
+IN dossier tab:World	Supriya Khanna
+IN dossier tab:World	Fish market · Household Elder, first of Household Council · first of Merchant Guilds
+IN dossier tab:World	Suresh Chaudhary
+IN dossier tab:World	Mill · second of Household Council
+IN dossier tab:World	Radha Dubey
+IN dossier tab:World	Sona Kapoor
+IN dossier tab:World	Diya Khanna
+IN dossier tab:World	Citizen militia · second of Military/Guard · member of Household Council
+IN dossier tab:World	Ishan Desai
+IN dossier tab:World	Village watch · third of Military/Guard · member of Household Council
+IN dossier tab:World	Ishan Kapoor
+IN dossier tab:World	UNRANKED MEMBERS (3)
+IN dossier tab:World	Omkara Basu
+IN dossier tab:World	Bharat Chatterjee
+IN dossier tab:World	Tailor · member of Household Council
+IN dossier tab:World	Meera Iyer
+IN dossier tab:World	Blacksmith · member of Merchant Guilds
+IN dossier tab:World	IN NO POWER (1)
+IN dossier tab:World	Bharat Choudhry
+IN dossier tab:Notes	Brahmabari
+IN dossier tab:Notes	VILLAGE · POP. 322
+IN dossier tab:DM Notes	Brahmabari
+IN dossier tab:DM Notes	VILLAGE · POP. 322
+IN dossier tab:AI Notes	Brahmabari
+IN dossier tab:AI Notes	VILLAGE · POP. 322
+IN dossier tab:Chronicle	Brahmabari
+IN dossier tab:Chronicle	VILLAGE · POP. 322
