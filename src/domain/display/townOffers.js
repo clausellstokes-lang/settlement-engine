@@ -305,7 +305,7 @@ function cultureWordsOfServices(services, record) {
     const out = list.map((row) => {
       if (!row || typeof row !== 'object') return row;
       const r = /** @type {{ name?: unknown, desc?: unknown }} */ (row);
-      const name = churchLineShown(r.name, record); const desc = churchLineShown(r.desc, record);
+      const name = churchLineShown(r.name, /** @type {never} */ (record)); const desc = churchLineShown(r.desc, /** @type {never} */ (record));
       if (name === r.name && desc === r.desc) return row;
       moved = true;
       return { ...row, name, desc };
