@@ -7657,3 +7657,33 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 3. SIGNIN 18's unit 1, the two tabs, PUSHED `3ce64739d` at 20:38 UTC: its arm red first (6 of 7 cases at the
     base), 7 green with the cure, two plants red and out, the lane's 101 browser arms green, the three gates green;
     one unit file red that is the base's own. Nothing stored, no request, no sentence moved. Unit 2 next.
+
+- **N-86 K8 RULED: THE TWIN CARRIES ITS OWN LINE'S BANKED DEBT; THE VEIL'S FIRST KIND CURED (written 20:57 UTC on
+  2026-12-13).**
+  - 1. STAPLE BUILD 11's K8, MEASURED AS RULED (N-73 point 5, reading (A)) at `07fd2b3df1dc`, a STOP for that kind
+    alone: red first 3 of 4 at `baa8eed3a` with the control green, 29 of 29 green with the cure, two plants red; OF
+    THE 1,245 TEST TOWNS 92 MOVE, ONE LINE EACH AND NOTHING ELSE (7 whose staple withheld the Bakers, 85 that never
+    drew them); THE BOUND HOLDS: where the Bakers' row stands (379 births) the twin prints in none. The chair read the
+    cure whole (three files).
+    - (a) FOR THE OWNER, old beside new, his to strike: on a miller's card whose secret is the flour, where the town
+      holds no house of the bakers' trade, "The bakers would turn on the miller at once, and the people who ate the
+      bread would not forgive it" becomes "The households who buy the flour would turn on the miller at once, and none
+      of them would forgive it".
+    - (b) THE STOP: one new red, `presumedThings.walker` arm 1, on the twin's line (it names the miller; the walker
+      counts no declaration on the twins' table). RULED BY THE BAR'S CHEAPEST HONEST MOVE: THE TWIN CARRIES ITS OWN
+      LINE'S BANKED DEBT: ONE ROW in `presumedThings.register.json` BESIDE THE OLD LINE'S, the same thing (mill), the
+      same reason (after-release), true by the register's own reason (the corpus never prints it false: the mill as a
+      need moves 0 of 1,245). Arm 1 holds 743 rows at that tip by the chair's count, 744 with the row. A MOVE THE
+      CHAIR SIGNS WHEN ITS PUSHED DIFF IS READ, because the register's own note says a row is never added to absorb a
+      new line: THE NOTE STANDS FOR EVERY LINE THAT IS NOT A BANKED LINE'S TWIN.
+    - (c) NAMED, NOT BUILT: the walker reading the title lines' twins as a declared table (after the release, with its
+      class). NOT TAKEN: a twin's sentence that names no miller (a sentence is not bent to a test's form).
+    - (d) Then K10 and K11, read and said; then the goldens' one signing.
+  - 2. SERVER-VEIL 27: H5b's FIRST KIND, CURED WHERE IT IS MADE, PUSHED `309c8eb95076` (N-84 point 1 (a)): one product
+    file, 12 lines, READ BY THE CHAIR; its arm with it, red first 16 of 16 at `580e05f1c7bc` by its word, one plant
+    red and out; the lane's 35 files and 57 further files green, the strict gate at its ceiling. FOR THE OWNER: a town
+    made before the cure keeps what it was made with, and a replay of such a town's log is a named limit (nothing has
+    shipped). Next: the served side's one rule, measured first, and H3's arm with it.
+  - 3. By their builders' word, not yet read: SIGNIN 18's unit 2 `04c95bf07` (an arm alone, no product file); TABS
+    BUILD 4's unit 9 `6234a6cff163` (its arm red first 3 of 7, three plants red); its unit 10 next, then its close,
+    and CURES CHECK 1 in its place.
