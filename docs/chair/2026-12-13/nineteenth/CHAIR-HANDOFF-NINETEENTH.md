@@ -6627,3 +6627,56 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     ten seats run and no helper. WHICH SEATS GO ON PAST 18:00 UTC IS SAID BY AN ENTRY OF ABOUT 17:30 UTC, from what
     has closed by then: six at most, security's rows first. Until that entry DOORS 27, ENGINE-CURE 18, TABS BUILD 3
     and NAME FORMS BUILD 5 each plan to close whole by 17:45 UTC.
+
+- **N-56 THE VEIL'S SIXTH READER'S FIRST FIND AND THE LANE'S NEXT BUILDER; S1 CURED; THE LOOK'S THREE LANES MEET THE
+  TRUNK IN CONFLICT; THE SIX AT 18:00 UTC (written 17:09 UTC on 2026-12-13).**
+  - 1. THE VEIL. SERVER-VEIL CHECK 6, at 17:02 UTC, BY MESSAGE, its particulars in no file: G1 (F1'S SENTENCE): DOES
+    NOT STAND on one class of the reader's own cases, base beside tip, on every road; on the classes SERVER-VEIL 25
+    armed, the reader's own cases STAND; a second thing is NOT YET WEIGHED and is read under G12. The reader reads on.
+    - (a) N-53 point 1 recorded F1 CURED on the builder's word and signed nothing on it. BY THE READER'S ROW: F1 IS
+      CURED ON THE CLASSES THE BUILDER ARMED AND OPEN ON ONE MORE.
+    - (b) RULED: the row is cured, red first on its class and not on its case, on the chain and on its client twin
+      together; the cure of a ruled guarantee is no hardening. SERVER-VEIL 26 BRIEFED
+      (`prompts/START-SERVER-VEIL-26.txt`), by pointer and by guarantee, SEATED WHEN THIS ENTRY IS ON THE REMOTE. IT
+      BUILDS WHILE THE READER READS ON: the reader reads the tip `f17c6feb063e` and not the builder's pushes; a row
+      the reader adds reaches the builder by the chair's message.
+    - (c) A SEVENTH READER reads SERVER-VEIL 26's cures. The migration stays off the owner's checklist until that read
+      is closed and ruled.
+  - 2. THE DOORS' LANE. DOORS 27 at 17:00 UTC: THE BASE EQUAL (the lane by name at `4eabc2e3d512`; the three gates
+    green; the standing reds DOORS 26's own by name, none added). S1: CURED: arm `634f7810d`, red at the base on the
+    reader's case; cure `fbda6d47a`; one push; a plant red on both cases, the planted file's sha256 equal after; the
+    round trip of export, import and export holds; NO ROAD BREAKS. Read by the chair before it is signed.
+    - (a) Two rows the builder names beyond S1, BY MESSAGE ALONE. (A) NAMED, NOT BUILT: it lies beyond the finding
+      cured, so it is told to the owner in the chat with the chair's recommendation and is built only on his word. (B)
+      NOT MEASURED: ORDERED MEASURED on the doors' lane inside S1's own guarantee, a measure and no build, by message.
+  - 3. THE JOIN. JOIN MEASURE 1 at 17:01 UTC, each lane merged alone onto the fifth join's tip `9344ec0633` and pushed
+    nowhere: the look's f2 CONFLICTS in 2 files, 2 hunks (`tests/lint/presumptionClasses.shared.mjs`,
+    `tests/lint/presumptionClasses.walker.test.js`); the houses' in 41 files, 42 hunks (37 minted pages
+    `docs/samples/organic-craft/look-*.html`; `src/components/organic/Devices.jsx`, 2 hunks;
+    `src/styles/organicDevices.css`, 1; the same two lint files); the people's in 39 files, 65 hunks (the 37 pages;
+    `Devices.jsx`, 2; `organicDevices.css`, 1); the Create page's is CLEAN. THE CAUSE as the measure reads it: the
+    trunk carries the kit's files and its samples as the supply's and the engine's seats left them, and the look's
+    lanes moved the same files after; alone onto the fourth join all three were clean.
+    - (a) N-54 point 2's order stands, and a STOP holds its own lane alone: MERGE 5, the Create page's, is merged
+      whatever merges 2 to 4 meet.
+    - (b) RULED, the joiner's class (a), worded here: A MINTED PAGE UNDER `docs/samples/organic-craft/` IS AN OUTPUT
+      OF THE TREE AND IS NEVER MERGED BY HAND. In a conflict the joiner takes the merged lane's side of each page,
+      then mints the pages again on the joined tree by the kit's own tool, as the look's STATE names it, and commits
+      what the tool gives; the samples' drift guard is green after, or the merge is a STOP.
+    - (c) The two lint lists: the joiner's class (c) where each side only added rows; else a STOP.
+    - (d) THE TWO KIT FILES (`Devices.jsx`, `organicDevices.css`): a STOP by the joiner's class (d) UNTIL THE CHAIR
+      WORDS THEIR RESOLUTION. The chair reads the hunks of each lane and words it in an entry, or seats a cure on the
+      look's lane.
+  - 4. THE SIX AT 18:00 UTC, SECURITY'S ROWS FIRST (the owner's order, N-45 point 1): SERVER-VEIL CHECK 6; SERVER-VEIL
+    26; FIFTH JOIN 1; ENGINE STEP 14; STAPLE BUILD 10; SIGNIN CHECK 1. JOIN MEASURE 1 closes by 17:40 UTC, and its
+    place is the veil's builder's.
+    - (a) N-55 point 6 said TABS BUILD 3 is seated when N-55 is on the remote. CORRECTED BY NAME: IT IS NOT SEATED
+      YET; the veil's find takes the place. TABS BUILD 3 IS SEATED AT THE FIRST PLACE THAT FREES AFTER 18:00 UTC,
+      before any other seat that waits.
+    - (b) DOORS 27, ENGINE-CURE 18 AND NAME FORMS BUILD 5 ARE NOT AMONG THE SIX: each closes whole by 17:45 UTC, as
+      its seating message says, with a RESUME PLAN, nothing half built and nothing unpushed. After TABS BUILD 3 the
+      places that free go, in this order, to the doors' lane's next builder, to the engine-cure lane's, then to the
+      cultures' seats.
+    - (c) Until 18:00 UTC there run the six, and beside them DOORS 27, ENGINE-CURE 18, NAME FORMS BUILD 5 and JOIN
+      MEASURE 1 until their closes: ten at most, and a reader's helper where it has one. After 18:00 UTC six at most,
+      of every kind.
