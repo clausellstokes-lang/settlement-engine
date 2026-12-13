@@ -6,7 +6,7 @@
   CULTURES' BUILDER, by pointer. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-6.txt` on the
   record at `fbbb84ceef63`, its sha256 `a88cf278...8236b8c` matched; COMMON-NINETEENTH; START-SOUTH-ASIAN-BUILD-5; N-34
   points 5 and 6, N-36 point 3, N-38 point 8, N-39 points 3, 4 and 5, N-40 points 3 and 4, N-41 points 6 and 7.
-- **Written:** 14:53 UTC on 2026-12-13 (STEP 1; the 18 pinned, pushed `a250660b7`, hook exit 0 at 14:56 UTC); 16:30 UTC (the Latin-inspired leaving, pushed `ef8010f82`); 16:34 UTC (its nine pinned).
+- **Written:** 14:53 UTC on 2026-12-13 (STEP 1; the 18 pinned, pushed `a250660b7`, hook exit 0 at 14:56 UTC); 16:30 UTC (the Latin-inspired leaving, pushed `ef8010f82`); 16:34 UTC (its nine pinned, pushed `c3cb315de`); 16:41 UTC (N-45 point 4; the close).
 
 ## STEP 1, THE BASE (13:55 to 14:51 UTC; sent to the chair, asking nothing)
 
@@ -168,6 +168,76 @@ each moved for the Latin-inspired alone to its leaf words, as tabled above (the 
 control is now the Germanic-inspired). The 7 files 46 of 46 green; a plant (the key back on the list) reds 8 (the ninth,
 the Norse-inspired test's "still held" case, names the Latin-inspired no more, so the plant cannot red it); taken out,
 `churchWordCultures.js` sha256 equal. The four holders of no signed class stay red, for the chair.
+
+## THE MESOAMERICAN-INSPIRED HEAD PRIEST (the chair's N-45 point 4; built 16:37 to 16:50 UTC)
+
+`faceHonorifics.js`, the Mesoamerican-inspired overlay: the abbot's and the senior abbot's cells, which printed "Head Monk"
+and "Head Nun" (and so before the abbess and the senior abbess, the holder's forms of those titles through the card door),
+print "Head Priest" and "Head Priestess". No other culture's cell moves.
+
+PROOF. `tests/data/mesoamericanHeadPriest.test.js` (new): red at `c3cb315de` 1 of 2 (its second case, no other culture
+moves, green before and after); green 2 of 2. PLANT: the senior abbot's cell back to the head monk reds 1 of 2; taken out,
+`faceHonorifics.js` sha256 `774c2b81...` before and after. THE FIELD: this seat's plan holds no Mesoamerican-inspired birth,
+so its render cannot see the unit; the honorific is read at print alone, and the test proves the other cultures' cells.
+THE HOLDERS: 26 files (every importer of the honorifics or the card door, every test holding the head monk's words, both
+walkers), 296 of 305; 7 red cases are base reds (`faceHonorificsHolder`, `storedTitleHonorific127`, `bar3People2Rows`,
+`bar8People`, `ruinFilterRoster.walker` 2, `samenessCensus.walker` 1), and 2 cases are moved by the ruled change, named red
+and not edited, FOR THE CHAIR'S SIGNING (N-45 point 4):
+
+| holder | old expected | prints now |
+|---|---|---|
+| `churchLinesElsewhere.test.js` > "the printed title and the honorific: Head Monk and Head Nun ... in the five" | the Mesoamerican-inspired abbot: Head Nun, Head Monk | Head Priestess, Head Priest |
+| `faceHonorifics.test.js` > "every (culture, title) reads exactly its pinned forms" | mesoamerican "the abbot", "the senior abbot": Head Monk, Head Nun | Head Priest, Head Priestess (beside the Latin-inspired's 2 cells, waiting) |
+
+VISIBLE WORDS CHANGED, the owner's to strike: a Mesoamerican-inspired abbot's or abbess's honorific, "Head Monk" to "Head
+Priest", "Head Nun" to "Head Priestess" (World/NPCs and wherever the honorific prints). Gates at the push's hook.
+
+## THE CLOSE (16:41 UTC): SOUTH ASIAN BUILD 6 closes whole before 17:45 UTC (N-45 point 7 (d))
+
+Pushed: the 18 signed holder cases pinned `a250660b7`; the Latin-inspired leaving `d42c4f648` with `ef8010f82`; its nine
+holders of the signed class pinned `c3cb315de`; the Mesoamerican-inspired head priest and this STATE (the commit after
+them). The next unit (the two ruled phrases) would cross the 17:45 UTC close and is not begun. FOR THE CHAIR: the Latin-
+inspired leaving's four holders of no signed class and its three rows named, not built (above); the two Mesoamerican-inspired holders of N-45 point 4 (above).
+
+## RESUME PLAN (SOUTH ASIAN BUILD 6, written at its close)
+
+A successor starts here alone:
+1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, START-SOUTH-ASIAN-BUILD-6 and -5 (their order
+   binds a successor with its own name in place), this STATE whole, and on the record N-41 points 6 and 7, N-44 point 10, N-45
+   (its point 3 (b): one message a unit, one line a commit, a STOP only where the plan or the brief names one) and every entry
+   after them that names this seat or lane.
+2. DONE: STEP 1; the 18 pinned; the Latin-inspired leaving with its nine pinned; N-45 point 4. FIRST: READ THE RECORD for the
+   chair's word on the four Latin-inspired holders of no signed class (faceHonorifics' table, LV-CATHEDRAL, the grid's two
+   allowances), on the graveyard's line and the spire's sibling, and on the Mesoamerican-inspired holders named above; pin
+   each signed holder in a commit of its own with a dated note.
+3. THEN, in this order (START-SOUTH-ASIAN-BUILD-6 point 3 onward): THE GREEK-INSPIRED LEAVING, as the Latin-inspired was
+   built: the key out of `CHURCH_WORD_CULTURES`, red first; the abbot's two cells "Head Monk" and "Head Nun" in its overlay;
+   M4-2's words as a `byCulture` cell for `greek` beside each `latin` cell (the tower in `churchLinesElsewhere.js`, the
+   churchyard's two lines in `institutionDescChurchTwins.js`: the same words unless a ruling gives the Greek-inspired its
+   own); the field over the plan (only the Greek-inspired moves); the class signed in advance pinned in a commit of its own
+   (in each test the leaving culture joins `CHURCH_LEFT`, the church's list is counted at three, `STILL_HELD` loses it in
+   `norseLeavesChurchWords` and `latinLeavesChurchWords`); any other holder named for signing. Expect, by the Latin-inspired
+   leaving's kinds: faceHonorifics' table (2 cells), the grid's allowances, data rows that pin a Greek-inspired town's
+   "Cathedral repairs". THEN THE CELTIC-INSPIRED LAST, its words of N-34 point 5 (a) as `byCulture` cells for `celtic` on the
+   leaf's temple lines (the one mechanism is built: `cultureWordOf`, `cultureTextOf`); its three lines not worded print the
+   twin (N-34 point 5 (b)).
+   THEN THE TWO RULED PHRASES (N-41 point 6 (d)), one commit, red first: the service line "The sexton records who lies
+   where." prints "The grounds keeper records who lies where.", the rest as stored; "the church holds little civic
+   authority" takes the house's word as the crisis stake prints it (a declared set: "the temple ..." needing `church`, its
+   twin "the faith ..."); both read through the leaf for every culture outside the church's list; the field old beside new.
+   THEN THE SIGNED LISTS, each a commit, each swap at its own index (START-SOUTH-ASIAN-BUILD-6 point 5; N-41 point 7; N-44
+   point 10 adds `greek.femaleNames`, TABLE C of N-44, 69 swaps and index 17 standing, three spares at 40, 46, 72). THEN THE
+   NINE RULED HONORIFIC CELLS and the class's measure (START-SOUTH-ASIAN-BUILD-6 point 6). THEN U1c (b), the Steppe-inspired
+   cells (N-34 point 6), the demand rows, U3 to U7 (N-38 point 8; N-42's U3 measure first).
+4. THE PROOF RENDER: the plan by `node docs/chair/2026-12-11/eighteenth/south-asian-build/tools/sab5-plan.mjs <scratch>/plan.json`
+   from the repository root (it imports by a path relative to its own home); the render `SAB_ROOT=<tree> node <tools>/sab5-render.mjs
+   <plan.json> <out> 4` (about eight minutes); the base in a worktree outside the repository with `node_modules` linked; the
+   tree is read at run time, so no source is edited while a render of the checkout runs. `sab5-moves.mjs`, `sab5-setdiff.mjs
+   --n=2000`, `sab5-kinds.mjs <out> <culture> --n=40`.
+5. THE HOLDERS: this seat's rule (STEP 1) widened by every test naming the leaving culture beside a church word and every
+   importer of the description's leaves: about 146 files, about 35 minutes in the background; each red case against the
+   base's 56 by name (STEP 1's 53 and the two walkers' 3). The push's hook runs the strict domain gate: run `npm run
+   typecheck:domain:strict` before committing a change to `src/domain`.
 
 # SOUTH ASIAN BUILD 5: STATE
 

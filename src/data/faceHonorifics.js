@@ -348,8 +348,10 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
     "the lord": ["Tlatoani"],
     "the monarch": ["Huey Tlatoani"],
     "the priest": ["Tlamacazqui"],
-    "the abbot": [{ male: "Head Monk", female: "Head Nun" }], // SOUTH ASIAN BUILD 1, U1: as the arabic overlay's note says
-    "the senior abbot": [{ male: "Head Monk", female: "Head Nun" }],
+    // SOUTH ASIAN BUILD 6 (the chair's N-45 point 4): the abbot's and the abbess's cells print the head priest and the head
+    // priestess here, where they printed the head monk and the head nun (SOUTH ASIAN BUILD 1, U1)
+    "the abbot": [{ male: "Head Priest", female: "Head Priestess" }],
+    "the senior abbot": [{ male: "Head Priest", female: "Head Priestess" }],
     "the archdruid": ["Grove Keeper"],
     "the grove elder": ["Elder"],
   }),
