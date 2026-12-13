@@ -468,3 +468,167 @@ new ones above.
 
 THE ORDER, said plainly: the chair's message of 11:21 UTC ordered the first half's test before the frame's cure; this seat
 had committed the frame's cure first (`f24dbc211`), on the chair's word of 11:20 UTC, before that message reached it.
+
+# NAME FORMS BUILD 4: STATE, CARRIED ON
+
+A builder seat of the nineteenth chair, seated at 12:52 UTC on 2026-12-13 (N-39 point 1 (b)), session
+`session_01FbPLbf3UwxyUpGCpQhqYKG`, the successor of NAME FORMS BUILD 3 by pointer and by guarantee. Its lane read by name
+at seating: `9162b09f8686`, equal to HEAD letter for letter. Start file `prompts/START-NAME-FORMS-BUILD-4.txt` on the
+record at `639cab04956c`, its sha256 `2492535a...9cd9` matched. Read: COMMON whole, the start files 4 and 3, this STATE,
+N-18 points 3 and 5, N-20 points 9 and 14, N-21 point 3, N-38 point 6; NAME FORMS MEASURE 1's Germanic-inspired section.
+
+## STEP 1, THE BASE (13:20 UTC, by message, asking nothing)
+
+- Deepened; `npm ci` exit 0. Ratchet 167 (ceiling 167), strict domain 1113, lint 0 errors (40 warnings): each exit 0.
+- THE BIRTHS TOOL remade outside the repository: 864 births, every digest equal, a clean base worktree at `9162b09f8686`
+  beside the tree. Its walker skips an object met twice, so it counts 3,257,966 strings where the predecessor's counted
+  3,335,851: the same records.
+- THE NAMED FILES. The predecessor's STATE never listed its 43 whole; rebuilt from its three STEP 1 sections, 44 files, 557
+  tests, and from 4d-ii the row's own file (45): `property/generatorGoldenMaster`, `property/generatorGoldenMasterLit`,
+  `generators/people/goalSentencesOnceInTown`, `property/dossierProseManifest`, `generators/bar3People2Rows`,
+  `generators/bar3PeopleTies`, `generators/people/holderTitleForms`, `store/personRenameAiCopyBar`,
+  `store/personRenameHeldForms`, `generators/generationForkCensus`, `lint/proseWiringCensus.walker`,
+  `generators/crimeLevelFrameWork`, `generators/bar2Places2Rows`, `generators/people/handlerPoolAdmits`,
+  `domain/personMention`, `lint/nameListColumns.walker`, `lint/namesInSentences.walker`, `store/personRenameAiCopy`,
+  `store/personRenameAiCopyHomes`, `store/personRenameAiCopyServerBar`, `store/personRenameCopyReferences`,
+  `store/personRenameDuringAdvance`, `store/personRenameGrid`, `store/personRenameGuard`, `store/personRenameGuardWide`,
+  `domain/personRenameReachesSentences`, `foundry/personRenamePrints`, `data/goalSecretRefusals`,
+  `generators/people/goalSecretRefusals`, `domain/editPools`, `domain/npc/npcOps`, `domain/successorNpc`,
+  `generators/narrativeQualityCorpus`, `generators/departedNameProseBoundary`, `generators/tieKeyFace127`,
+  `data/namingDecontamination`, `data/people/nameParts`, `generators/people/nameMaker`,
+  `generators/people/nameMakerWiring`, `generators/people/nameFormsGuarantee`, `domain/traditionDescription`,
+  `generators/tieProseDeclared`, `generators/people/nameOriginNotTown`, `generators/people/nameTownYields` (each under
+  `tests/`, `.test.js`). AT THE BASE: 33 whole, 11 red, the predecessor's case for case less the frame's cured red:
+  `generatorGoldenMaster` 1 of 3; `generatorGoldenMasterLit` 3 of 3; `goalSentencesOnceInTown` 7 of 9;
+  `dossierProseManifest` 3 of 20; `bar3People2Rows` 1 of 13; `bar3PeopleTies` 2 of 12; `people/holderTitleForms` 1 of 2;
+  `personRenameAiCopyBar` 1 of 6; `personRenameHeldForms` 1 of 20; `generationForkCensus` 2 of 7;
+  `proseWiringCensus.walker` 9 of 79.
+
+## UNIT 4d-ii, THE GERMANIC-INSPIRED ROWS
+
+- NEW `src/data/people/nameFormPoolsGermanic.js`: the pools. The trade's own name by the face's title (the 47 titles of the
+  draft, each a title the product declares; the 42 words searched by NAME FORMS BUILD 3, none added or changed, the four of
+  a second colloquial sense standing by N-38 point 6 (e)); the offices Meyer (the steward) and Schulz (the reeve); the
+  inherited trades, the naming list's 36 names of a trade or an office (NAME FORMS MEASURE 1's kinds); the 8 dwellings;
+  the list's 27 nicknames LESS ONE, the nickname the predecessors named (a modern disparaging word for a priest), which
+  leaves this pool and no list (named again for the lists' reader); the fathers, the culture's men's list; seats and
+  origins from the culture's town prefixes, with -burg, -stein, -berg, -eck, -fels and the fourteen origin endings; and
+  `notFormed`, "Gold" and "Silber" against -stein, -berg, -thal and -feld (N-38 point 6 (f)). The rank words, the bare
+  words and the two ornamental names of the list are in no pool.
+- CHANGED `src/data/people/nameFormRows.js`: `NAME_FORM_ROWS.germanic`, the row as the RESUME PLAN words it (the
+  weights, the one name alone by tier, the guard, the sovereign's number for half the kings and no queen, "-in" for three
+  in ten, the bishop three in four). THE MARKS as NAME FORMS MEASURE 1 tables them and N-18 point 5 (e) accepted: "the
+  Younger" one man in twenty, "the Elder" one in fifty where the age reads old, a woman either at half that share. The
+  table's "only where her mother's name is hers" cannot be read, since no card is another's parent; this seat's reading,
+  the chair's to strike.
+- CHANGED `src/generators/people/nameMaker.js`: `formedCompounds` (every compound of a seat or an origin the row can
+  form, none of the shape `notFormed` names), read by `seatsFor`, by the origin's pick (a compound not formed is passed
+  over like the town's own name, no draw) and by `originPlacesOf`. TWO FINDS OF THE GUARANTEE on a veiled card, cured red
+  first in the maker and held by the row's test; their particulars sent to the chair by message alone.
+- NEW `tests/generators/people/nameRowsGermanic.test.js`, 6 tests on the product's row: the walk of every compound (none
+  of the ornamental shape; the colour prefixes stay); the maker's own output (every seat a town's powers can hold, the
+  origins of 40,000 made names); the sovereign; the woman's "-in"; the one name alone by tier and standing; a veiled
+  card's words and the name read back. RED FIRST: 4 of 6 with the maker at HEAD and the row landed. THREE PLANTS, each red
+  and taken out, `nameMaker.js` 6e7ca973fb3e3d4f before and after: every compound formed (2 red); the veiled card's first
+  hold out (1 red); its second hold out (1 red).
+- Gates: ratchet 167 (a new file is typecheck-clean: the row is typed through `unknown`, since the predecessor's
+  `StandingWeights` holds a string `mix` beside a number index), strict domain 1113, lint 0 errors on the changed files.
+  The maker's and the reader's seven files 67 of 67.
+
+### THE PROOFS BY EXECUTION (the 864, and 360 fresh Germanic-inspired births `nfx-germanic-<size>-<i>`, base beside tip)
+
+- EVERY GERMANIC-INSPIRED BIRTH MOVES, 81 of 81; EVERY OTHER CULTURE'S AND THE BLEND'S STAY BYTE FOR BYTE, 783 births.
+- N-38 POINT 6 (g), FIRST: NO CARD'S ORIGIN READS BACK TO ITS OWN TOWN'S NAME, asked of the births' own cards through
+  `originPlacesOf`: 0 of 2,295 cards (the 81) and 0 of 10,622 (the 360). THE TOWN'S NAME YIELDED: old 0, new 0 of the 81;
+  old 0, new 2 of the 360 (Niederthal to Niedermark, beside a "Niederthaler"; Breitenthal to Breitenmark, beside a
+  "Breitenthaler").
+- N-38 POINT 6 (g), SECOND: NO CARD BEARS A NAME OF THE ORNAMENTAL SHAPE: 0 of 12,917. TWO TOWNS DO, by today's rule of a
+  town's name, at the base as at the tip: Silberfeld and Goldberg, 2 of 441 Germanic-inspired births (6 of the list's 900
+  pairs). Not formed by the rows; for the chair below.
+- No whole name twice in a town: 0. Every name reads back to its given name: 0 fail. A queen numbered: 0. A woman's
+  ending on a man: 0 (a man's "-in" is the word's own: Klein, Wendelin, Valentin). A veiled card with a house's, a
+  sovereign's, its own trade's or its office's word: 0. No kings numbered of the 6 born (half expected; the maker numbers
+  985 of 2,000 when executed with drawn values, so it is chance).
+- THE SHARES BY STANDING, of the 441 (the forms read back from the names): the middling of a city and a metropolis about
+  33 inherited trade, 17 father, 15 nickname, 12 origin, 11 dwelling, 8 own trade, 2 house, 1 alone; a thorp's and a
+  hamlet's about half alone; a village's 19 alone; the noble 100 house; the high 20 house; every sovereign by the given
+  name alone or numbered. The lord's servants, below.
+
+## FOR THE CHAIR'S SIGNING (NAME FORMS BUILD 4, 4d-ii): what the row moves, named, never taken again by this seat
+
+| file | red, base | red, tip | what moves |
+|---|---|---|---|
+| `generatorGoldenMaster` | 1 of 3 (525 configs) | 1 of 3 (525) | the stored golden: already red whole at the base |
+| `dossierProseManifest` | 3 of 20 (1050 rows) | 3 of 20 (1050) | the drift arm: already red whole at the base |
+| `goalSentencesOnceInTown` | 7 of 9 | 7 of 9 | holdings moved against the reference: hamlet 0 to 23, village 0 to 11, town 0 to 106, metropolis 217 to 318 |
+| `generationForkCensus` | 2 of 7 | 3 of 7 | A6: `fnv1a32` external callers 54 to 127 (the maker's keyed hash); A1's control digest moves |
+| `bar2Places2Rows` | whole | 1 of 5 | a pinned name, "Bertram Krüger" now "Bertram Forster" |
+| `bar3PeopleTies` | 2 of 12 | 3 of 12 | a pinned sentence, "Hildegard Goldstein took Norbert Meyer..." (the name leaves by N-21 point 3 (d)) |
+| `people/holderTitleForms` | 1 of 2 | 2 of 2 | KEEP's pinned "Radbot Klein" (r2r-village-27) |
+| `handlerPoolAdmits` | whole | 1 of 3 | D-2's re-deals pinned by name in Breitenholz; its guarantee test stays green |
+| `personRenameReachesSentences` | whole | 2 of 37 | the premise: dp-thorp-109's "Gregor Weber" is renamed by the row |
+| `personRenameAiCopy` | whole | 1 of 4 | the same premise ("another man's surname is Schneider") |
+| `personRenameAiCopyHomes` | whole | 15 of 27 | the same fixture person |
+| `personRenameAiCopyServerBar` | whole | 2 of 8 | its count of bracketed people 263 to 245, put back 262 to 244: no whole name twice at the draw leaves fewer to bracket |
+| `personRenameAiCopyBar` | 1 of 6 | 1 of 6 | K12-S13: 167 goals for 163 at the base; now its anti-vacuity, 245 for 263 |
+
+Every other named file stands as at the base, case for case. None of these reds is a reader failing a new form: each is
+a name, a sentence, a count or a digest that the row moves.
+
+### TEN PEOPLE A TIER, OLD BESIDE NEW (the first ten cards of the Germanic-inspired births, by birth)
+
+| tier | old → new (title) |
+|---|---|
+| thorp | Devota Koch → Devota von Steinstein (the overseer); Moritz Fischer → Moritz (the eldest); Christine Fischer → Christine von Steinstein (the overseer); Cunigund Wagner → Cunigund Johanns (the head shepherd); Klaus Bauer → Klaus Fuchs (the eldest); Thecla Schulz → Thecla Haas (the boat-master); Paul Schulz → Paul Weis (a veiled card); Liutgar Schulz → Liutgar (the eldest householder); Udelhild Schneider → Udelhild Wulfram (the eldest householder); Beatrix Fischer → Beatrix (the boat-master) |
+| hamlet | Tassilo Bauer → Tassilo von Steinstein (the steward); Guta Müller → Guta (the boat-master); Ottmar Schmidt → Ottmar (the charter master); Burkhard Wagner → Burkhard Simons (the salt master); Gottfried Fischer → Gottfried (the carpenter); Sabine Schröder → Sabine (the militia captain); Xantippa Wolf → Xantippa (the mine captain); Eberhard Bauer → Eberhard Reinhards (the militia captain); Gunter Schneider → Gunter Sauer (the head shepherd); Folker Wolf → Folker (the horse-coper) |
+| village | Hildegard Maier → Hildegard Moser (the dairy farmer); Imma Bauer → Imma Mayer (the priestess); Volker Neumann → Volker (the miller); Zita Lange → Zita Waldmann (the thatcher); Ermintrude Bauer → Ermintrude Schröder (the midwife); Ilse Schwarz → Ilse Peppos (the potter); Wendelgard Krause → Wendelgard (the smith); Hinrik Krause → Hinrik Mayer (the brewer); Tobias Zimmermann → Tobias Adler (the cartographer); Radbot Schmidt → Radbot Säger (the sawyer) |
+| town | Uta Klein → Uta Moser (the wizard); Notburga Fischer → Notburga Fischbach (the senior guild master); Diemut Rosenfeld → Diemut Schmidt (the senior craft-guild master); Mathias Naumann → Mathias Gärtner (the watch captain); Aleidis Krüger → Aleidis Schenkin (the wharfinger); Gregor Vogel → Gregor Forster (the harbour master); Aleidis Eisenberg → Aleidis Schubert (the master shipwright); Reinhard Vogel → Reinhard Schröder (the warehouse factor); Berchta Meyer → Berchta (the cooper); Hadwige Schmitt → Hadwige Seilerin (the ropemaker) |
+| city | Dietmar Lange → Dietmar Waldmann (the senior priest); Mechthild Huber → Mechthild Jungin (the senior abbess); Cuno Pfeiffer → Cuno von Goldburg (the chief priest); Kunigunde Engel → Kunigunde Dietwald (the senior guild master); Aleidis Lehmann → Aleidis Schröder (the banker); Ernst Koch → Ernst Moser (the master carpenter); Notburga Zimmermann → Notburga Lehmann the Younger (the chief magistrate); Ortlieb Brauer → Ortlieb Koch (the foundling-keeper); Theotmar Schäfer → Theotmar Ignatz (the sage); Wendelin Zimmermann → Wendelin Neugrunder the Younger (the midwife) |
+| metropolis | Emmerich Fink → Emmerich Schneider (the senior priest); Leonhard Frank → Leonhard Eisenbacher (a veiled card); Oda Kauf → Oda (the monarch); Franz Treue → Franz von Hartburg (the lord); Dietmar Licht → Dietmar von Kleineck the Younger (the lord); Theodelinde Neu → Theodelinde von Langenfels (the lady); Judith Weis → Judith von Hartberg the Younger (the lady); Salome Noll → Salome Reinhards (the chief priestess); Hans Baum → Hans Wolf (the watch commander); Herbert Schröder → Herbert Leopolds (the mine captain) |
+
+## FOUND BY 4d-ii, NAMED FOR THE CHAIR, NOT BUILT
+
+1. THE LORD'S SERVANTS NEVER BEAR THE OFFICE'S FORM. In every birth read, the reeve's and the steward's houses are the
+   town's governing house, so 4b's wiring (the seat's card of a power of `NOBLE_GOVERNING_POWERS` is of the noble
+   standing, NAME FORMS MEASURE 1 (1c)) makes their face noble: 24 of 24 bear "von" and their lord's seat, and G8
+   (Meyer, Schulz) never prints. Two accepted rules meet here; the chair's to rule. THIS SEAT'S PROPOSAL: a house of
+   `SERVANT_HOUSES` reads the servant's row even as the seat's card, a knightly servant's seat its own and never his
+   lord's, and the reeve's thorp face "the overseer" takes Schulz (a word already searched). A commit of its own, red
+   first; it moves the Germanic-inspired births again.
+2. ONE SEAT IN EVERY TOWN. The governing power's seat is keyed by the power's name alone, and a house's form not of a
+   noble power by the card's id alone, which is its house's slug: so every Germanic-inspired town of one governing power
+   bears one seat ("von Steinstein" on all 24 of those servants, in every such town read), and every city's cathedral face that
+   bears a house's form bears "von Goldburg". Coherent within a town; repeated across towns. PROPOSAL: key both by the
+   birth as well (the second draw's value for a card's own seat; for the governing seat a value every seam of one birth
+   shares). Not built.
+3. A SEAT OF ONE WORD TWICE: the rule forms "Steinstein" and "Bergberg" (a prefix equal to its ending). PROPOSAL: not
+   formed, as data beside `notFormed`. Not built.
+4. THE ORNAMENTAL SHAPE IN A TOWN'S NAME: today's town rule pairs "Gold" and "Silber" with -feld, -thal and -berg (6 of
+   900 pairs; Silberfeld and Goldberg here, at the base too). N-38 point 6 (f) rules a seat and an origin; a town's name
+   is not formed by the rows, and Goldberg and Silberberg are place names of the age. THIS SEAT'S READING: they stand;
+   the town's yield could pass them over with no draw more, one line in the maker, if the chair rules otherwise.
+
+## WORDS A VISITOR WILL READ (COMMON point 9)
+
+No template line changes: only the generated names of the Germanic-inspired people move, as ruled.
+
+## FOR THE JOIN (NAME FORMS BUILD 4)
+
+Nothing outside the lane's own files: `nameFormRows.js`, `nameMaker.js`, and two new files.
+
+## RESUME PLAN (NAME FORMS BUILD 4's, current: a successor starts here alone)
+
+Units 1 to 3, 4a, 4b with 4c, 4d-i, the frame's cure, the origin's cure and 4d-ii are pushed; 4d-ii's moved holders wait
+for the chair's signing (above) and are pinned again only as signed, in a commit of its own with a dated note. Read
+COMMON, your start file, this STATE whole and every chair's entry newer than N-40 naming this lane. Scratch is lost:
+remake the base worktree and the births tool (above; `--extra` adds 360 fresh Germanic-inspired births for the yield's
+count). The named files are the 45 listed in STEP 1 above.
+1. THE CHAIR'S WORD ON 4d-ii's FOUR FINDS: each ruled change a commit of its own, red first.
+2. UNIT 5, the other cultures of the six, one a commit: Norse (N-18 point 5, N-25 point 4, N-26 point 6, N-27 point 4),
+   Celtic (N-18 point 5 (f), N-27 point 3 (a) to (e) and (g), N-28 point 4), Latin (N-23 point 4), Slavic (N-28 point 3,
+   N-29, and N-40 point 3 if it names the forms), the Greek-inspired LAST (N-29 point 4, N-34 point 4, row GR-K2 at
+   `0fba2221f8d3`). Each culture's row in `NAME_FORM_ROWS` and its pools in a file of its own; the row typed through
+   `unknown` as the Germanic-inspired is. Read the newest entry naming the culture first.
+3. UNIT 6, kin, the successor and the stand-in, the blend, each a commit (N-38 point 6 (h): the yield reads the origins
+   the blend's people in fact bear; red first on a made blend).
+4. THE FIVE'S ROWS, when the chair's word gives them to this lane (N-34 point 3 first).
