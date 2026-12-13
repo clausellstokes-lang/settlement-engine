@@ -387,10 +387,38 @@ THE FIELD, `f6ec495c5` against `ee1a47c9b` (the merge's callers and the four row
 my count (the label as a whole phrase, the line not carrying the new name): at `b0c6add53e44` 263 and 62 (the predecessor's
 own method read 265 and 72); at `ee1a47c9b` 214 South-Asian-inspired, 63 East-Asian-inspired: FOR THE JOIN.
 
-## RESUME PLAN (NAMES ROWS BUILD 2, written 11:29 UTC)
+## UNIT 3, A TWIN TOUCHES ITS OWN HOUSE'S LINES ALONE (N-29 point 3 (c), N-31 point 6 (a))
 
-PUSHED: STEP 1; unit 2 (a) and (b); unit 7 (the merge at `7610aae04625`, and the four rows that waited on a walker). NEXT:
-unit 3 (a twin touches its own house's lines alone; its test drafted in the working tree,
-`tests/domain/display/houseNameTwinsOwnHouse.test.js`, not yet committed: the East-Asian cure lengthens each lord house's
-phrase to its own fragment and strikes the two twins that read no line), then unit 4, unit 5 (the Arabic-, the Mesoamerican-,
+`fc338f306`. THE TEST, `tests/domain/display/houseNameTwinsOwnHouse.test.js`: a twin's house is the group header above it
+(`// <stored name>`), proved true (a house the door's table renames in that culture, whose lines the twin or its case pair
+reads); over every line the catalogue and the services hold, with the services' index tables (`SERVICE_CATEGORY_MAP`,
+`SERVICE_DEPENDENCE`, `SERVICE_DEPENDENCE_BY_DESC`, `HOLDER_RECORDS`: a key is a line of every house that holds that service,
+or of no house), no twin reads a line another house (or no house) holds, by its phrase on the stored line or as it fires in
+the leaf's order. NAMES BUILD 3's two ("Burial of the poor", "Citizen registration") are named in an arm of their own: each
+its house's service alone.
+
+THE CURE, East-Asian-inspired, in the data: the Estate steward's phrases lengthened to its own fragments ("the lord's
+(service|properties|household)", "for the lord", "enforces / speaks for noble authority"), the County office's likewise
+("noble authority (supersedes|overrides)", "the lord's (choosing|appointee|directives|interests)"); the two twins that read no
+line ("the heartbeat of the week", both cases) struck. No phrase had to be tabled.
+
+Red first 2 of 8 (18 reaches, 2 twins reading no line); green 8 of 8, with the nine files 252 of 252; plants (the short "the
+lord" back 2 red; "Burial of the poor" given to a second house 2 red; a twin under another header 1 red), sha256 equal.
+
+THE FIELD, `ee1a47c9b` against `fc338f306`: 18 lines in 5 East-Asian-inspired towns; 0 elsewhere. Old beside new (the
+owner's to strike): "Implement the proprietor's directives at local level." to "Implement the court's directives ..."; "One of
+the proprietor's choosing governs, and the proprietor's authority overrides ..." to "One of the court's choosing governs, and
+the court's authority overrides ..."; RETURNED TO THEIR STORED WORDS, lines of other houses or of none that the short twin
+reached: "A share goes to the proprietor or municipality." to "... the lord or municipality." (the Weekly market);
+"Collect dues owed to the proprietor ..." to "... the lord ..." (the Village reeve); "Hold fields or a plot from the
+proprietor, for rent or service." to "... from the lord ..." (`townOffers.js`); "The steward rules in the proprietor's
+name, ..." to "... the lord's name, ..." (`factionStanding.js`).
+
+OPTIONAL FOLLOW-UP, named, not built: the twins of a culture still read stored sentences beyond the catalogue and the
+services (the last two lines above were such); a test over every string literal under `src` would bind them too.
+
+## RESUME PLAN (NAMES ROWS BUILD 2, written 11:40 UTC)
+
+PUSHED: STEP 1; unit 2 (a) and (b); unit 7 (the merge at `7610aae04625`, and the four rows that waited on a walker); unit
+3. NEXT: unit 4, unit 5 (the Arabic-, the Mesoamerican-,
 the Steppe-inspired), unit 6 (the twins proposal), each as the start file words it.
