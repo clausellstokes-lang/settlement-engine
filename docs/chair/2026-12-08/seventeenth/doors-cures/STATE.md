@@ -1260,7 +1260,9 @@ seat among the six (the seating message, point 10).
 
 S1: CURED. The arm 634f7810d (red at the base), the cure the commit that carries this section. A finding was sent
 to the chair by message; its particulars are in no file.
-S1's further measure ordered by N-56 point 2 (a): MEASURED, nothing built; sent by message.
+S1 (A): A NAMED LIMIT, NOT BUILT (N-56 point 2 (a)).
+S1 (B): MEASURED, NONE. The measure is kept as an arm, the fourth case of
+`tests/lib/accountExportCarriesNoSeed.test.js` (a plant of the cure reds it; the file's sha256 equal after).
 
 ## UNIT X (a), X3 AND X4: MEASURED; X4 BUILT; X3 BUILT
 

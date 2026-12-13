@@ -26,6 +26,8 @@ import { buildNewCampaign } from '../../src/store/campaignImportedCreation.js';
 import { createAccountImportSlice } from '../../src/store/accountImportSlice.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { ensureWorldState } from '../../src/domain/worldPulse/worldState.js';
+import { simulateCampaignWorldInterval } from '../../src/domain/worldPulse/advanceInterval.js';
+import { ensureRegionalGraph } from '../../src/domain/region/index.js';
 
 const TOWN_SEED = 'account-export-town-seed';
 
@@ -117,4 +119,30 @@ describe('the account\'s export file carries no seed, by key or by value (129-S4
     // Only the import's own writes move: its stamp, and the links it resets.
     expect(moved).toEqual(['neighbourNetwork', 'interSettlementRelationships', 'importedFrom']);
   });
+
+  test('the account\'s export file carries no seed, by key or by value: after the world goes on', async () => {
+    const NOW = '2026-12-13T00:00:00.000Z';
+    const towns = ['a', 'b'].map((id, i) => {
+      const s = generateSettlementPipeline({ tier: 'town' }, null, { seed: `${TOWN_SEED}-${i}`, customContent: {} });
+      return { id, name: s.name, tier: s.tier, phase: 'canon', settlement: s, campaignState: { phase: 'canon', eventLog: [], locks: {} } };
+    });
+    const made = buildNewCampaign({}, 'Harrowmere', { settlementIds: ['a', 'b'] });
+    const campaign = {
+      ...made,
+      regionalGraph: ensureRegionalGraph({ edges: [{ id: 'edge.a.b', from: 'a', to: 'b', relationshipType: 'trade_partner' }] }, { now: NOW }),
+      worldState: { ...made.worldState, canonizedAt: NOW },
+    };
+    const res = await simulateCampaignWorldInterval({ campaign, saves: towns, interval: 'one_month', commit: true, now: NOW, autoResolve: true });
+    // ANCHOR: the world went on.
+    expect(res.worldState.tick).toBeGreaterThan(0);
+    const file = exportOf(towns, [{ ...campaign, worldState: res.worldState }]);
+    expect(file.campaigns[0].worldState.tick).toBe(res.worldState.tick);
+    const strings = [];
+    (function walk(v) {
+      if (Array.isArray(v)) { v.forEach(walk); return; }
+      if (v && typeof v === 'object') { for (const [k, x] of Object.entries(v)) { strings.push(k); walk(x); } return; }
+      if (typeof v === 'string') strings.push(v);
+    })(file);
+    expect(strings.filter((t) => t.includes(campaign.worldState.rngSeed) || t.includes(`world-pulse:${campaign.id}`))).toEqual([]);
+  }, 120000);
 });
