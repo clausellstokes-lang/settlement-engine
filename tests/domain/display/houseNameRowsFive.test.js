@@ -4,10 +4,12 @@
  * not in `NOT_YET_BUILT` (`houseNameCells.data.js`).
  *
  * REDS WHEN, for a culture built: a built row does not print its new name through the door in a town of that culture,
- * or prints anything but today's label in the six, in a record that names no culture, or anything but the plain column in a
+ * or prints anything but today's label in a culture where it has no cell built (A CULTURE WITH NO CELL PRINTS AS TODAY; the
+ * six, until each culture's commit), in a record that names no culture, or anything but the plain column in a
  * blend; a line of a built house (its catalogue descriptions at each tier, their variants and late siblings, its services'
  * names and lines), as a town of that culture prints it, still carries the word its new name leaves; a face's role word
- * that follows a built row is not printed in that culture, or moves in the six or with no culture; THE DOOR'S GUARANTEE
+ * that follows a built row is not printed in that culture, or moves in a culture of the six with no role word for it or with
+ * no culture; THE DOOR'S GUARANTEE
  * (N-11 point 6) fails for a built row: the house withheld, a line naming it as the door prints it in that culture and in a
  * blend is still on the players' record at rest or in the realm feed made for players.
  */
@@ -28,6 +30,15 @@ import { CELL_CULTURES, HOUSE_NAME_CELLS, LINE_OLD_WORDS, NOT_YET_BUILT, ROLE_WO
 
 const town = (/** @type {string} */ culture) => ({ config: { culture } });
 const BUILT = CELL_CULTURES.filter((c) => !NOT_YET_BUILT.includes(c));
+
+/** NAMES ROWS BUILD 5 (2026-12-13; START-NAMES-ROWS-BUILD-4 point 4): A CULTURE WITH NO CELL PRINTS AS TODAY. The cultures of
+ * the six in which a stored house has no cell built (today all six, every one waiting in `NOT_YET_BUILT`), and those with no
+ * role word for a stored title. @param {string} stored */
+const noCellIn = (stored) => CHURCH_WORD_CULTURES.filter((c) => {
+  const cell = HOUSE_NAME_CELLS[stored]?.[c];
+  return !(cell && (cell.kind === 'NEW' || cell.kind === 'RULED') && !NOT_YET_BUILT.includes(c) && !Object.hasOwn(WAITING[c] || {}, stored));
+});
+const noRoleWordIn = (/** @type {string} */ title) => CHURCH_WORD_CULTURES.filter((c) => !Object.hasOwn(ROLE_WORDS_SHOWN[c] || {}, title));
 
 /** The built rows of a culture: a NEW or RULED cell whose name is not today's label, and that does not wait.
  * @param {string} culture @returns {Array<[string, string]>} */
@@ -58,12 +69,12 @@ const linesOf = (name) => {
 describe.each(BUILT.length ? BUILT : ['(none built)'])('THE ROWS OF %s', (culture) => {
   const rows = BUILT.includes(culture) ? rowsOf(culture) : [];
 
-  test('a town of the culture prints each new name; the six, a record of no culture and a blend print as before', () => {
+  test('a town of the culture prints each new name; a culture with no cell, a record of no culture and a blend print as before', () => {
     const wrong = [];
     for (const [stored, name] of rows) {
       const label = institutionHouseLabel(stored);
       if (houseNameShownIn(stored, town(culture)) !== name) wrong.push(`${culture}: ${stored} prints "${houseNameShownIn(stored, town(culture))}", not "${name}"`);
-      for (const other of CHURCH_WORD_CULTURES) if (houseNameShownIn(stored, town(other)) !== label) wrong.push(`${other}: ${stored}`);
+      for (const other of noCellIn(stored)) if (houseNameShownIn(stored, town(other)) !== label) wrong.push(`${other}: ${stored}`);
       if (houseNameShownIn(stored, {}) !== label) wrong.push(`no culture: ${stored}`);
       const plain = Object.hasOwn(HOUSE_NAMES_BY_CULTURE, stored) && HOUSE_NAMES_BY_CULTURE[stored].plain ? HOUSE_NAMES_BY_CULTURE[stored].plain : label;
       if (houseNameShownIn(stored, town('mixed')) !== plain) wrong.push(`blend: ${stored} (the plain column, N-20 point 11 (f))`);
@@ -84,13 +95,13 @@ describe.each(BUILT.length ? BUILT : ['(none built)'])('THE ROWS OF %s', (cultur
     expect(stuck).toEqual([]);
   });
 
-  test('a face\'s role word that follows a built row prints in the culture, and as before in the six and with no culture', () => {
+  test('a face\'s role word that follows a built row prints in the culture, and as before in a culture with no role word for it and with no culture', () => {
     const wrong = [];
     for (const [stored, word] of Object.entries(ROLE_WORDS_SHOWN[culture] || {})) {
       if (titleShownIn(stored, town(culture)) !== word) wrong.push(`${culture}: ${stored}`);
       const cap = stored.charAt(0).toUpperCase() + stored.slice(1);
       if (titleShownIn(cap, town(culture)) !== word.charAt(0).toUpperCase() + word.slice(1)) wrong.push(`${culture}: ${cap}`);
-      for (const other of CHURCH_WORD_CULTURES) if (titleShownIn(stored, town(other)) !== stored) wrong.push(`${other}: ${stored}`);
+      for (const other of noRoleWordIn(stored)) if (titleShownIn(stored, town(other)) !== stored) wrong.push(`${other}: ${stored}`);
       if (titleShownIn(stored, {}) !== stored) wrong.push(`no culture: ${stored}`);
     }
     expect(wrong).toEqual([]);
@@ -98,13 +109,13 @@ describe.each(BUILT.length ? BUILT : ['(none built)'])('THE ROWS OF %s', (cultur
 });
 
 // N-44 point 4 (c) (2026-12-13; NAMES ROWS BUILD 5): in the Mesoamerican-inspired, a woman who holds the abbot's or the
-// senior abbot's seat prints "the head priestess" beside the man's "the head priest"; the six and no culture as before.
+// senior abbot's seat prints "the head priestess" beside the man's "the head priest"; a culture with no role word for it and no culture as before.
 test('N-44 point 4 (c): the abbot\'s and the senior abbot\'s seats print the head priest, and for a woman the head priestess', () => {
   const wrong = [];
   for (const stored of ['the abbot', 'the senior abbot']) {
     for (const [gender, word] of /** @type {Array<[string | undefined, string]>} */ ([[undefined, 'the head priest'], ['male', 'the head priest'], ['female', 'the head priestess']])) {
       if (titleShownIn(stored, town('mesoamerican'), gender) !== word) wrong.push(`mesoamerican ${gender}: ${stored}`);
-      for (const other of CHURCH_WORD_CULTURES) if (titleShownIn(stored, town(other), gender) !== stored) wrong.push(`${other} ${gender}: ${stored}`);
+      for (const other of noRoleWordIn(stored)) if (titleShownIn(stored, town(other), gender) !== stored) wrong.push(`${other} ${gender}: ${stored}`);
       if (titleShownIn(stored, {}, gender) !== stored) wrong.push(`no culture ${gender}: ${stored}`);
     }
   }
