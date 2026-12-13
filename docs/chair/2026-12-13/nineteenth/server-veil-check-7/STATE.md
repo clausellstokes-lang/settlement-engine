@@ -24,5 +24,37 @@ are the same objects at both.
 | `tests/property/editCorpusRatchet.test.js` | named, not read (the release line's own) |
 No new red.
 
+## METHOD (written 18:53 UTC)
+THE CASE SET, this seat's own, made from each guarantee's sentence alone. H1: made towns holding every card kind, in
+three shapes, beside the same town with every power public as the control; the maker's hides written by the product's
+own writers as the maker's screen keys them (the curate screen's model and its toggle, the share's writer, Done's
+clamp, the export's frozen copy), in five forms (a field hide, a card hide, a person's entry, a class switch with an
+exception, a take-back before a hide), the eyes flipped on the town as stored and on an earlier state of it; live and
+as a frozen copy; with and without Reveal DM; one power hidden and two. 334 served rows, each
+read on nine roads, at the base and the tip. THE ROADS: the gallery read as anon and as a premium signed-in reader, the
+link, the map's member, the import and the map's import as a premium signed-in reader, the gallery page and the link
+page through the production door, the member page. THE ORACLE: each card's planted words searched in every road's
+whole answer; the words the maker hid are the words the maker's own preview stops showing; beside the controls (the same
+town with no hide; the same hides with no power hidden); every road's whole answer hashed, the clock keys and the drawn
+pseudonym blanked; the chain against the client twin on every row (`_gallery_veil_drawn`,
+`_gallery_unseen_veil_addresses`, `_gallery_veil_fields` against `veilDrawnOf`, `unseenVeilAddresses`, `veilFieldsOf`).
+H2: a delta whose `hidden` holds each of eleven forms, before and after a hide, at an id the page draws as its own and
+at ids it does not, every kind, live and frozen, the power hidden and public (the class as the lane's STATE words it).
+H3: 93,790 cards, every kind, every key the page's id reads, alone and in ordered pairs, 35 values of many forms: the
+chain's card id against the page's; and 4 plants of this seat's own inside the arm's class. H4: on this seat's own towns,
+every public function's calls per read on every road as each role reads it, and every answer hashed, at G3's parent and
+the tip. The harness, the case set, the records and the worktrees are scratch, outside the repository, never pushed.
+
+STEP (ii): the tip's arm files under scratch names at each cure's own parent (G1: f17c6feb0; G6: b03c4e492; G2:
+ecec1d0e4; G3: 3ee2d2b37), run by the cures' case titles, and at a scratch worktree of the tip. PLANTS: 10, each applied
+in a scratch worktree of the tip, its arms run by name, taken out, the file's sha256 read equal: the builder's 6 (G1
+SERVER, G1 STAND, G1 CLIENT, G6 FILTER, G2C, G3 FENCE), each written by this seat from its name alone; and this seat's
+own 4 inside G2's arm's class.
+
 ## ROWS (the word; the particulars of any find by message only)
-Being read, in the start file's order.
+| row | word |
+| --- | --- |
+| H1 G1's cure | SV STANDS. (i) on this seat's own cases the cure's sentence holds at the tip on every kind the served copy carries, every form, both writers, live and frozen, with and without Reveal DM, on nine roads: the hidden words served at the base on 428 road-rows, at the tip on none; every move from the base a withholding; no control moves, nor any town whose power is public; the twin agrees on every row at both trees. (ii) its 2 arms: the class red at f17c6feb0, the twin green at both (as SERVER-VEIL 26 says), both green at the tip; G1 SERVER 2 red, G1 STAND 2, G1 CLIENT 1 (the twin); restored equal (217 984917a6..., `unseenCaptureIds.js` 6c5e552d...). (iii) another kind, a held copy, Reveal DM, a second power hidden, both states of the town: hold; a rename by the product's writer: read under H5 |
+| H2 G6's cure | SV STANDS. (i) on this seat's 3,696 cases the two sides agree at the tip; 40 part at G6's parent, each of the class the cure names; the served copies agree at both. (ii) the arm red at b03c4e492, green at the tip; G6 FILTER 1 red; restored equal. (iii) every kind that has such an id, live and frozen, before and after a hide, the power hidden and public: hold |
+| H3 G2's arm | SV DOES NOT STAND (a find, by message): THE ARM STAYS GREEN UNDER FOUR PLANTS OF THIS SEAT'S THAT BREAK THE SENTENCE, each inside the arm's class; nothing is served by it: the sentence holds at the tip on this seat's 93,790 cases, every kind. (ii) the arm green at ecec1d0e4 and at the tip (as SERVER-VEIL 26 says); G2C red on the G2 arm alone, F2's and D5's arms green under it (as SERVER-VEIL 26 says); restored equal |
+| H4 G3's cure | SV STANDS on what is served and on the count; THE READ'S TIME waits for a quiet machine after the hash run. (i) on this seat's own records every road and both pages byte-equal at G3's parent (3ee2d2b37) and the tip (208 rows, nine roads each; clocks and the drawn pseudonym blanked); the veil's two functions on a link read: 4 calls at the parent, 2 at the tip, on all 80 link reads (40 records, each role, two carded towns among them), the same as the map's member and the gallery read (2; 3 where a frozen copy is read too); every function whose calls moved moved on the link alone and fell. (ii) the pin red at 3ee2d2b37, green at the tip; G3 FENCE 1 red; restored equal |
