@@ -23,7 +23,9 @@ matched. Times are from `date -u`.
 - THE HARNESS'S LIMIT: every web search after the 200th of one turn is refused, the helpers' counted with the seat's.
   This seat's first turn spent its 200 at the Norse-inspired culture (85 and 5, 66 and 2, 41 and 1); it ended the turn
   with a message to itself set two minutes ahead (`send_later`), and the count began again (N-25 point 9 binds every
-  searching seat so). Its second turn, from 09:17 UTC, spent about 172.
+  searching seat so). Its second turn, from 09:17 UTC, spent 167: 367 searches in all. Two helpers' returns were cut
+  short by the first turn's limit (the Norse-inspired A at its 25th search, B at its 16th); their rows were searched in
+  the second turn by a third helper.
 
 ## DONE (six cultures closed; the one table is in REPORT.md)
 
@@ -51,7 +53,12 @@ Germanic and Latin sections were not read from `date -u`; the third commit set t
    `lane/name-forms-build-2026-12-13`, read it name by name against the endings in REPORT's Norse section (the name
    guide's list: "-dan", "-endr", "-freðr", "-gautr", "-mundr", "-undr", "-un(n)", "-urðr", "-varðr", "-viðr",
    "-vindr", "-þórðr", and "-bjorn" as "-bjarnar"; Hakon too), and send any name it gets wrong. Not drafted at 09:48 UTC.
-3. A message of the chair's sent at 09:54 UTC had not reached this seat's turn at its close (N-27 point 8 names it).
+3. NOT MADE, for the successor: THE TABLE OF THE CHAIR'S MESSAGE OF 09:33 UTC (N-25 point 4), which reached this seat
+   only after its close: for every man's name of `norse.maleNames` and every woman's name of `norse.femaleNames` in
+   `src/data/namingData.js`, the ending it takes as a parent's name, in the table's plain spelling, with a grade for each
+   kind ("-i" to "-a"; "-ir" to "-is"; the "-ar" kinds by the endings in item 2; a woman's "-a" to "-u"; else "-s"). The
+   builder's table is checked against it. The chair's messages of 09:51, 09:54 and 10:12 UTC asked nothing more of this
+   seat's six cultures (the 10:12 message withdrew the 09:54 question on C1's woman's form).
 
 ## RESUME PLAN (for a successor who starts alone)
 
