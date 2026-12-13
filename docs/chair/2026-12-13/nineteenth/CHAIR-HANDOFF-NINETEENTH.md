@@ -3200,3 +3200,209 @@ They stand until an entry here rules otherwise.
     the four cells of point 5.
   - 10. OWED: as N-26 point 11, less what this entry does; the check's close and its Greek-inspired rows; the engine's
     two commits and its walker's reds; the staple's and the names' builders' first messages.
+
+- **N-29 THREE SEATS CLOSED AND TWO BUILDERS FOLLOWED; THE GREEK-INSPIRED NAME FORMS RULED ANEW, ONE AGE; THE
+  SLAVIC-INSPIRED AGE READ BESIDE N-23; A TWIN TOUCHES ITS OWN HOUSE'S LINES ALONE; THE ENGINE'S REGISTER LANDED AND
+  THE LENT CHAINS' PRODUCERS RULED; TWO ARABIC-INSPIRED NAMES AMENDED; THE OLD WORDS OUT OF SOURCE AND TESTS (written
+  10:36 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS. Push 27 put N-28 and the check's successor's start file on the remote at 10:20 UTC
+    (`b4c6ec773cd0`).
+    - (a) CLOSED SINCE N-28, three. NAME FORMS BUILD 2: `NAME FORMS BUILD 2 BUILT 85f0a72e2345`, at its line, units
+      4a, 4b with 4c and 4d-i pushed, nothing unpushed, closed before 4d-ii (point 2). NAMES ROWS BUILD 1: `NAMES ROWS
+      BUILD 1 BUILT 1ecc9d559b73`, at its line, the lane at `b0c6add53e44` with its RESUME PLAN (point 3). NAME FORMS
+      CHECK 1: `NAME FORMS CHECK 1 READ 6f81178cfd88`, the lane at `bb486d803801` by a later commit that changes its
+      STATE alone; the six closed whole, 367 searches in two turns (point 4 (j)).
+    - (b) THE CHAIR'S MESSAGES OF 09:33 TO 10:12 UTC REACHED NEITHER OF THE TWO LATTER SEATS BEFORE ITS CLOSE: each
+      ran one long turn, and a message typed to a running seat arrives when its turn ends. Nothing was built on them
+      and nothing was lost: what they held is in N-25 to N-28 and in each lane's RESUME PLAN, and binds the successors
+      from there (COMMON point 12). FOR THE CHAIR: a ruling a builder must hold before a unit goes on the record, and
+      the builder's start file orders the newest entry read before each unit, as both successors' files do.
+    - (c) BRIEFED BY THIS ENTRY and seated when it is on the remote, each by pointer, as N-28 point 1 (c) rules a
+      builder's successor. NAME FORMS BUILD 3 (`prompts/START-NAME-FORMS-BUILD-3.txt`): the origin's cure first, then
+      the Germanic-inspired rows, then the other cultures of the six one a commit, the Greek-inspired last. NAMES ROWS
+      BUILD 2 (`prompts/START-NAMES-ROWS-BUILD-2.txt`): the amended cells first, then the test of point 3 (c), the
+      leaf's case and the waiting pairs, then the Arabic-, the Mesoamerican- and the Steppe-inspired rows one a
+      commit.
+    - (d) EIGHT RUN ONCE THEY ARE SEATED: the builders STAPLE BUILD 7, SERVER-VEIL 24, NAMES BUILD 3, SOUTH ASIAN
+      BUILD 4, ENGINE STEP 10, NAME FORMS BUILD 3 and NAMES ROWS BUILD 2; the reader HOUSE NAMES CHECK 1. NAME FORMS
+      CHECK 2 STAYS BRIEFED AND UNSEATED (N-28 point 1 (c)): the readings since N-28 show room for the two builders
+      and not for a ninth seat. Its base is the lane at `bb486d803801`.
+    - (e) FOR NAME FORMS CHECK 2, added and withdrawn. ADDED: the kindred's name of point 4 (c), one row to read.
+      WITHDRAWN: the chair's ask of 09:33 UTC that the reader itself make the Norse-inspired table of the parents'
+      endings; the table is the builder's proof and the reader reads it name by name (its start file, point 3). Its
+      predecessor confirmed the names the chair recalled as taking "-ar": none struck, "Bard" and "Gizur" thin.
+  - 2. NAME FORMS BUILD 2'S LAST UNIT ACCEPTED (4d-i, `d4dec747e599`; its source files and its test read whole by the
+    chair).
+    - (a) WHAT IT HOLDS, as its public title words it: the guarantee in the readers the forms reach. Three readers of
+      a whole name hold for every new form. By the seat: `tests/generators/people/nameFormsGuarantee.test.js` red 3 of
+      3 at the base, green at the tip, three plants red and taken out; over the 864 births 3,335,851 strings equal,
+      base beside tip. Nothing waits for a signing.
+    - (b) ONE VISIBLE LINE, THE OWNER'S TO STRIKE. Of a card that bears one name alone, or a sovereign's given name,
+      the tie line "X married into Y's family. Y opposed the match and still calls X by surname." would speak of a
+      surname the card does not bear. For such a card it prints "X married into Y's family. Y opposed the match and
+      has never once called X kin." A card with a second name prints the line as today. No birth prints the new line
+      while no culture has rows.
+    - (c) FOR THE JOIN: `src/data/npcData.js` is touched (one import, the tie line).
+    - (d) NAMED BY THE SEAT, for the cultures' lane and the lists' reader: "Pfaff", a nickname of the
+      Germanic-inspired pool, carries a modern disparaging sense for a priest. It stays out of the rows' pools; it
+      leaves no list by the forms' builder's hand.
+  - 3. THE SOUTH-ASIAN- AND THE EAST-ASIAN-INSPIRED HOUSE NAMES ARE BUILT AND ACCEPTED; A TWIN'S REACH RULED (NAMES
+    ROWS BUILD 1; its STATE read by the chair, the tables of both cultures line by line).
+    - (a) THE SOUTH-ASIAN-INSPIRED ROWS (`d82e50ee9f`): 20 rows, 19 twin lines, 4 role words. THE FIELD, 120 births,
+      317,618 printed lines read, base `41a27bbe1109` beside the commit: 817 lines move, in 64 of the 66
+      South-Asian-inspired towns; none outside them. Red first 4 of 72; three plants red and taken out.
+    - (b) THE EAST-ASIAN-INSPIRED ROWS (`1ecc9d559b`): 23 rows, 72 twin lines, 9 role words. The same field: 233 lines
+      move, in 12 East-Asian-inspired towns; none outside the two cultures. Red first 4 of 123; three plants red and
+      taken out.
+    - (c) A TWIN TOUCHES ITS OWN HOUSE'S LINES ALONE. FOUND BY THE SEAT: the twins' file is keyed by culture alone, so
+      a phrase is read in every line a town of the culture prints. Over the catalogue's lines every twin of the two
+      cultures touches its own house alone, save "the lord" and "the lord's" (the Lord's steward's), which also read
+      the Lord's appointee's, the Weekly market's and the Village reeve's lines; in the field no line outside the
+      renamed houses moved. RULED: by a test over the catalogue's and the services' lines, each twin of a house
+      changes that house's lines and no other's. The cure is in the data: the phrase is lengthened to its own house's
+      fragment. A phrase that cannot be made its own is tabled for the chair. If the leaf itself must learn its line's
+      house, that is a STOP with a proposal. WHY: a house that takes a new name must not reword its neighbour.
+      REJECTED: leaving it to the field, which reads the towns of one plan and not every line a twin could meet.
+    - (d) THE AMENDED CELLS (N-28 point 5) TOUCH TWO BUILT ROWS, each set right by the successor in a commit of its
+      own: the South-Asian-inspired "Democratic assembly" loses "Great assembly" and its 8 twins (NOCOUNTER: the house
+      prints its stored name); the East-Asian-inspired face prints "the trade superintendent". "The school's master"
+      touches no built row: its houses wait on their lines.
+    - (e) NOT BUILT, THE SUCCESSOR'S: the leaf's case narrowed and the waiting pairs (N-26 point 3; by the seat each
+      waiting pair is one family's rungs, so the exception of that entry's point 5 meets none); the plain column (N-25
+      point 7), where the seat names that the door prints the label of a record of no culture before it reads the
+      table: if a cell of no culture needs the door, that is a STOP, the door being the names' lane's; the crime
+      names' table; the twins proposal.
+    - (f) BY THE SEAT, WHAT STILL DENIES A NEW NAME: 265 lines at its tip print a built row's old label in a
+      South-Asian-inspired town, on the sites that do not yet follow the seam (the Economics' and the print's service
+      lists, the Defense lists, the Crisis rows) and in two honorifics. The sites are the pending batches of NAMES
+      BUILD 3's unit 2; the honorifics are the cultures' lane's, with the three the seat tables for it ("Master of the
+      Hall", "Head of the Five", "Labour-House Master"). AT THE JOIN OF THE NAMES' TWO LANES THE FIELD IS READ AGAIN:
+      NO VIEW OF A TOWN PRINTS A HOUSE'S OLD NAME BESIDE ITS NEW ONE, or each such line is named with what it waits
+      for.
+  - 4. THE GREEK-INSPIRED NAME FORMS, RULED ANEW ON THE CHECK'S READING (NAME FORMS CHECK 1, `6f81178cfd88`; 8 rows: 3
+    stand, 2 stand thin, 3 do not stand). N-18 POINT 5 (c) AND THE LAST SENTENCE OF N-23 POINT 5 (a) WERE WRONG AND
+    ARE CORRECTED: they let the polis's forms and the later empire's great houses stand together in one culture, and
+    the check reads that the blend of two ages does not stand.
+    - (a) ONE AGE: THE POLIS, WHOLE, as N-23 point 5 (a) already rules the profile, the houses and the offices. The
+      later empire's great houses' names LEAVE: no card bears one. WHY: two ages a thousand years apart in one name is
+      what N-23 point 4 took out of the Latin-inspired.
+    - (b) THE FORM OF THE FREE, rich and poor alike: the given name and the father's, "X son of Y", "X daughter of Y".
+      A home elsewhere is said by the city, "X of <city>", as tabled.
+    - (c) NO FORM IMPLIES NOBILITY IN THIS CULTURE; THE OFFICE DOES, as in the Norse-inspired. PROPOSED BY THE CHAIR
+      FROM MEMORY, NOT SEARCHED, AND NOT BUILT until an entry says the check has read it: a great kindred's name after
+      the father's, in the English form of the histories ("of the Alcmaeonids", "of the Bacchiads"), made from a
+      founder's given name and never a real kindred's, for the houses of the noble standing alone.
+    - (d) THE TRADE'S FORM LEAVES: not found for the polis, as N-23 point 4 (f) rules the Latin-inspired. Its weight
+      goes to the father's form.
+    - (e) ONE NAME ALONE stands, thin, by the shares of N-18 point 3 (c).
+    - (f) THE MARK OF A GENERATION LEAVES: every free card bears its father's name already, and the age named a first
+      son for his father's father. That rule, and a wife said by her husband's name, are named, not built.
+    - (g) THE BUILDER TABLES THE WEIGHTS as they stand once the two forms have left, in its push message; this culture
+      is its last.
+    - (h) A NAMED LIMIT UNTIL THE LISTS ARE SORTED: the polis's forms will print over given names that are mostly the
+      later empire's. FOR THE LISTS' READER, ITS FIRST WORK, by the check: of the polis only "Aristoteles" and
+      "Diogenes" were found borne; "Tryphon" and "Trifena" are Hellenistic; "Christos" is a modern given name and one
+      faith's own title; "Laskaris" and "Apokaukos" are family names set as fathers' names; "Agamemnon" and "Heracles"
+      were not found as people's names; "Michail", "Irini" and "Pavlos" are modern spellings; "Maroula" is a pet form;
+      "Hypatia" was found for one woman of the fifth century alone.
+    - (i) REJECTED: the later empire as the one age, which would keep the lists and lose the profile, the offices and
+      every house's name ruled on them; and two blocks in one culture, as the Slavic-inspired has, which the lists
+      could bear and the houses could not: one town would print an assembly of citizens beside an emperor's kin.
+    - (j) THE SIX BY THE CHECK, IN ONE LINE: 58 rows read; the Germanic-inspired 12 (9 stand, 1 thin, 2 do not), the
+      Latin-inspired 11 (6, 0, 5), the Norse-inspired 9 (6, 1, 2), the Celtic-inspired 9 (3, 3, 2, and 1 not found),
+      the Slavic-inspired 9 (2, 3, 4), the Greek-inspired 8 (3, 2, 3). Every row that did not stand is ruled: N-23
+      point 4, N-25 point 4, N-27 point 3, N-28 point 3, this point. NOT READ BY IT: the five; the builder's tables.
+  - 5. THE SLAVIC-INSPIRED AGE, READ BESIDE N-23 POINT 5 (b): N-28 POINT 3 (a) WAS WRITTEN WITHOUT IT AND IS
+    CORRECTED. N-23 ruled the culture early Rus'; N-28 set its forms in Muscovy's age and did not say how the two
+    stand together. RULED: THE CULTURE IS RUS' FROM ITS PRINCIPALITIES TO THE FIRST TSARS, as its houses already have
+    it (the ruler a prince, a grand prince or a tsar by the town's size, N-25 point 5 (a)). Its given names stand as
+    N-23 point 5 (b) sorts them. Its forms are the later centuries' of that span (N-28 point 3), because the earlier
+    centuries give the great no house's name at all. A NAMED DEPARTURE, unlike the Latin- and the Greek-inspired, each
+    held to one age: an old given name of two parts may stand in one name beside a later form. THE OWNER'S TO NARROW
+    to one century; the chair's pointer if he does: the later one.
+  - 6. THE HOUSES' NAMES, THE CHECK'S FURTHER ROWS (HOUSE NAMES CHECK 1; the South-Asian-inspired closed at
+    `a70b244be294`, the East-Asian-inspired at `f90a9af0d4f6`, the Arabic-inspired at `f7990a85afe8`, whose two rows
+    that do not stand the chair read in its REPORT; its thin rows are left as the first two cultures').
+    - (a) ITS THIN ROWS OF THE FIRST TWO CULTURES, READ AND LEFT. "Prefecture", "County office" and "Council of ward
+      heads" are true of one of the three peoples the East-Asian-inspired is made of, and stand: the culture is a
+      composite. "The first citizen" there and in the South-Asian-inspired stands thin, its house being NOCOUNTER. The
+      plain names of houses that world lacked ("Message loft", "College of music", "Labour house") stand as plain
+      names and join the owner's question of N-18 point 4 on houses a world never had.
+    - (b) THE ARABIC-INSPIRED "Mayor and council": "Mayor and notables" DOES NOT STAND. The check's readings give that
+      world's cities a head of the city beside its leading families, and none calls him a mayor. THE HOUSE PRINTS
+      "Town head and notables"; ITS FACE, "the town head".
+    - (c) THE ARABIC-INSPIRED FACE OF "City-state government": "the first citizen" DOES NOT STAND THERE, where the
+      house itself stands (a city under its own lord): the phrase is Rome's and presumes citizens. THE FACE IS "the
+      lord of the city". The phrase is the chair's, in plain words, from the check's reading that such a city was led
+      by its town head or by its lord; the check is asked to read it.
+    - (d) "Emir's overseer" and "Emir's steward": NOT FOUND, the first reader's one recalled source standing alone.
+      LEFT AS PLAIN NAMES, thin: each says in plain words what the house is, and the lord's own card already reads
+      "Emir".
+    - (e) FOR THE CULTURES' LANE: the honorific of the town head's card, to agree with (b).
+  - 7. THE ENGINE (ENGINE STEP 10; the lane at `78045cdb44`).
+    - (a) THE REGISTER LANDED AS SIGNED, checked by content by the chair. `4570305b29`: of
+      `scripts/.writer-reach-baseline.json` only `darkUnregistered` differs from the file at `f81b803443ca`, 1,366
+      rows to 1,379, 72 leaving and 85 entering, none twice; the file equals the chair's own patched copy byte for
+      byte. `ae3742fcf5`: only `population.dark` (1406 to 1419) and `reviewableDarkCount` (395 to 393) differ. No
+      third figure moved.
+    - (b) THE WALKER'S REDS, by the seat: 9 of 52 before the register, 7 after it, 4 after the two figures. THE FOUR
+      STAND UNDER E-128 POINT 2 (b), each waiting for a rebank of the corpus under a charter, which is the owner's:
+      the producers' stored count of shapes (1746 stored, 1755 live); the frozen digest of shapes; the lit arm that
+      changes no draw; the round trip of the surface's grammar, where `stressTypes` on the config has been absent
+      since ENGINE STEP 1. THE FIGURES THE LANE HOLDS NOW: 26 files, 1,123 passed, 9 failed (the writer's reach 4, the
+      observed shapes' readers 5); the report's door 0 lines; judged 12,858; DARK 1,419; reviewable 393.
+    - (c) UNIT 3, THE MEASURE OF WHO WRITES THE LENT CHAINS' ENTRIES, READ (`78045cdb44`, documents and a tool alone;
+      N-25 point 2 (c) (2)). Over the 720 births, 676 export entries of the seven written goods, each town's own call
+      rebuilt from its record and run again with its chains, its resources or each single house taken away; none not
+      reproduced. THE LAND ALONE writes "Sacred wood" and "Ritual components" (the ancient grove, 286 towns each, no
+      house asked): BY THE RULE THE FLOOR RATE STANDS AND NOTHING IS BUILT, which settles most of the 57 rows. A HOUSE
+      writes the other five.
+    - (d) THE FIVE, RULED PAIR BY PAIR: AN ENTRY A HOUSE WRITES HOLDS THAT HOUSE'S OWN CHAIN, once for each such house
+      that stands in the town, and by this ruling no chain of any other house. "Alchemical reagents": the Alchemist
+      quarter (19 towns) and the Alchemist shop (6). "Planar trade access": the Planar traders and the Planar embassy
+      (24). "Rare texts": the Sage's quarter (11), and in one town one of several houses the seat is to name.
+      "Precious metals": the Smelter (15), the Mine (open cast) (6), and one of several (9), named likewise. "Raw
+      gemstones": the Mine (12) and the Mine (open cast) (1).
+    - (e) WHAT IS TRUE OF EACH HOUSE, RULED, wherever the engine stores it: the Alchemist shop makes reagents; the
+      Planar traders give planar access beside their goods; the Sage's quarter wins the ancient ruins, whose ground
+      gives the rare texts; the mines win the deposit of precious metals, whose ground gives the ore, and the Smelter
+      makes precious metals of it. WHY: the engine's own writer already exports each good on that house's standing,
+      and the silence beside it is what left the entry without a chain. Where a mine stands without a smelter and the
+      entry still reads "Precious metals", the entry stands as written: named, not cured.
+    - (f) A TABLE FIRST, FOR SIGNING, NOTHING BUILT BEFORE: for each pair, the house's row as it stands; why its chain
+      does not reach the entry today; the smallest datum that makes it reach; every other reader of that datum, by
+      file; and over the 720 each entry's rate old beside new, with a line for every entry that would rise above what
+      it held before the goods were keyed. The seat tables it after (a3)'s measure is sent, or names it first in its
+      RESUME PLAN if its line comes first.
+    - (g) REJECTED: a chain for the grove's two goods by the beekeeper's row, which wins the grove in the catalogue:
+      the writer asks no house, and N-25's rule reads the writer.
+  - 8. THE THREE OLD WORDS ARE OUT OF THE SOURCE AND THE TESTS (SOUTH ASIAN BUILD 4, `807eb9da052b`), READ MASKED AND
+    SIGNED. The chair's check takes each old word by its file, key and index from an older copy of the naming file and
+    prints counts alone: at the tip no file under `src` or `tests` holds any of the three, and the commit's six files
+    hold none. WHAT MOVED: one line of the legacy fixture (by the seat 35 leaves: the title's 4 and the surname's 31)
+    and one test's comment. The fixture's move is signed by the word alone; its reader stands 28 of 28 before and
+    after, by the seat. STILL STANDING, each named before: the committed edge bundle, which is the owner's to rebuild,
+    and earlier seats' files, which are history.
+  - 9. BASES AND SMALL THINGS.
+    - (a) STAPLE BUILD 7'S BASE: equal; its 32 reds at the base are its predecessor's, name for name. ITS FIND, AND A
+      STATEMENT OF THE CHAIR'S CORRECTED: N-26 point 2 (e) said the mill is safe because its test reads `required`. It
+      is not: a maker's toggle on a required row leaves the row's source as required, with no mark of the toggle, so a
+      Mill a maker forces on in a town whose staple is whole maize is still withheld. The ruling of that point binds
+      the mill too: A ROW THE MAKER FORCED ON STANDS. Its push `42d8bb4c2809`, titled as that ruling, is on the lane
+      and is read with its message.
+    - (b) NAMES BUILD 3'S BASE: equal, as its predecessor's STATE has it, the scan at 25 pending, the field unmoved;
+      the walkers' measure and proposal are on its lane at `9f8fe396a946`, documents alone, and are read with its
+      message.
+    - (c) SERVER-VEIL 24: its lane stands at `a4a604bf50b8`; its message is awaited and nothing of that push is ruled
+      here.
+    - (d) A TIME LABEL, by its seat: the rows' lane's pushed STATE reads 10:19 UTC for one measure whose write began
+      at 10:18 UTC; said in its message, not changed in the file.
+  - 10. THE OWNER IS SHOWN, in the chat, with no question: the two cultures' house names old beside new, each his to
+    strike; the tie line of point 2 (b); the Greek-inspired ruling and the chair's earlier blend, wrong by the check;
+    the Slavic-inspired age and its named departure; the two Arabic-inspired cells; the engine's landing, the four
+    reds that wait for his rebank, and the five producers ruled; the old words gone from source and tests.
+  - 11. OWED: as N-26 point 11, less what this entry does; NAME FORMS CHECK 2, the lists' reader and a second check of
+    the houses' names when a reading shows room, the lists' reader first for the Greek-inspired lists; the staple's
+    unit 2 with the mill; the names' builder's walkers' table; the veil's proofs' figures; the engine's (a3) and the
+    table of point 7 (f); the cultures' builder's widened unit and its successor's brief; the check's Arabic-,
+    Mesoamerican- and Steppe-inspired rows.
