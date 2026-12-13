@@ -88,14 +88,14 @@ describe('LibraryToolbar — mobile filter sheet', () => {
     const panel = screen.getByTestId('library-filter-panel');
     expect(panel).toBeTruthy();
     // A secondary chip is present once the inline disclosure is open.
-    expect(screen.getByRole('button', { name: 'Has deity' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Has neighbours' })).toBeTruthy();
   });
 
   test('mobile: Filters is a sheet trigger; chips are hidden until opened', () => {
     setViewportWidth(360);
     render(<LibraryToolbar {...toolbarProps()} />);
     // Search + Sort + a Filters trigger; the secondary chips are NOT yet mounted.
-    expect(screen.queryByRole('button', { name: 'Has deity' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Has neighbours' })).toBeNull();
     expect(screen.queryByTestId('library-filter-panel')).toBeNull();
     const trigger = screen.getByRole('button', { name: /Filters/i });
     expect(trigger.getAttribute('aria-haspopup')).toBe('dialog');

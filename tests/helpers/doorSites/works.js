@@ -30,6 +30,7 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/store/settlementRegenAction.js', doors: ['realm'], cure: 'withheld', what: 'the regen burst pricing moment' },
   { file: 'src/components/screen/DmScreen.jsx', doors: ['realm'], cure: 'withheld', what: "the DM Screen's letter under Session prep, the Auspice and the temper picker (D10, D11, D12), and the empty line's auspices" },
   { file: 'src/components/new/tabs/RumorsTab.jsx', doors: ['realm'], cure: 'marked', what: "the Rumors teaser: the mark ends its paragraph and the launch pill is not drawn (row 10, E-51 point 5 (a))" },
+  { file: 'src/components/library/LibraryToolbar.jsx', doors: ['realm', 'custom-content'], cure: 'withheld', what: "the Library's chips At war (the Realm) and Has deity (the Realm and custom content), neither drawn nor applied (row 13, E-51 point 5 (d))" },
   { file: 'src/copy/sectionHelp.js', doors: ['realm'], cure: 'withheld', what: "the Institutions help leaves the living world out, where its words are made (row 8, E-51 point 5 (b))" },
   { file: 'src/components/new/tabs/WarTab.jsx', doors: ['realm'], cure: 'marked', what: "the War teaser: the mark ends its paragraph and the launch pill is not drawn (U4, E-51 point 5 (a))" },
 ]);

@@ -908,7 +908,7 @@ doors closed), NO. Paths as DOORS 25 and the reader gave them.
 | 10 | Any dossier's Rumors tab, with no rumor ledger | "What {name} has heard from the rest of the realm, true or not, as the news reaches it." (owner view adds " Beside each telling, what the DM knows to be true."), under the pill "Available at launch" | R; YES (measure (a)) | PLAIN | `RumorsTab.jsx:189` | BUILT, unit 1 (see its section) |
 | 11 | The Compendium's Living World page, its title and description for a search | "The systems that wake once a campaign advances: the causal substrate, pressures, the world pulse, the war layer, and the living pantheon. Opt-in, off by default." | R; YES | SEARCH | `seoCompendium.js:131` | LEFT: it says what its reference page holds |
 | 12 | The Gallery's hubs "Settlements at War" and "The Most Alive Worlds", the blurbs | "Public settlements published from campaigns whose realms are at war: sieges underway, trade wars flipped." / "Settlements from the most deeply simulated campaigns: ranked by lived world-time and pulse history, not clicks." | R; YES | PLAIN | `galleryHubs.js:57,64` | LEFT: published, stored data |
-| 13 | The Library's filters, at five or more saves | chips "At war" (tip "Show settlements under siege or besieging a neighbour.") and "Has deity" (tip "Show settlements with a patron deity.") | R; CC; YES (measure (a)) | PLAIN | `LibraryToolbar.jsx:232-233` | TO BUILD, unit 2 (c): "At war" withheld while R is closed; "Has deity" withheld while R and CC are closed (measure (b) found no open road) |
+| 13 | The Library's filters, at five or more saves | chips "At war" (tip "Show settlements under siege or besieging a neighbour.") and "Has deity" (tip "Show settlements with a patron deity.") | R; CC; YES (measure (a)) | PLAIN | `LibraryToolbar.jsx:232-233` | BUILT, unit 2 (c), the Library half: "At war" withheld while R is closed; "Has deity" withheld while R and CC are closed (measure (b) found no open road) |
 | 14 | A card after a free account's third save | "You're building a campaign." / "Wanderer caps at 3 saves. Cartographer unlocks unlimited saves, the neighbour network, and full export." | R; YES (measure (a)) | SELLING | `en.js:1503` via `PricingMomentCard.jsx` | TO BUILD, unit 2 (i) |
 | 15 | A campaign folder's World Book, a PDF | chapter "THE REALM MAP"; "No settlements are bound into a realm yet." | R; NO for a customer before launch | EXPORT | `generateWorldBook.js:399,402` | NOT BUILT, NAMED: every export is owed a reading of its own (EXPORTS CHECK 1 reads it on its own lane) |
 | 16 | The Terms, "The service" | "SettlementForge is a tool for game masters that generates tabletop-RPG settlements from a constraint-based simulation and, optionally, runs them forward as a living world. ..." | R; YES | LEGAL | `TermsPage.jsx:52-54` | THE OWNER'S HANDS: legal text is changed by no seat |
@@ -1153,3 +1153,97 @@ diff naming no file of this unit. eslint on the three changed files: clean.
 
 FOR THE JOINER: `src/copy/sectionHelp.js` (the shared copy; the dossier's new look reads the same entry);
 `tests/helpers/doorSites/works.js`.
+
+## UNIT 2 (c), THE LIBRARY HALF: BUILT (row 13; the Gallery's U3 is the resume plan's first step)
+
+WHAT THE LIBRARY AND THE GALLERY KEEP OF A FILTER'S STATE TODAY (said first, as the start file asks): THE LIBRARY, in
+the page's memory only (`SettlementsPanel.jsx` `useState({})`, cleared by "Clear filters"): not in the address, not in
+the browser's storage. THE GALLERY, in the page's memory only too (`useGalleryPageState.js`, `useState` from
+`EMPTY_GALLERY_FILTERS`, where `hasDeity` starts false; the address carries only a dossier's slug), and the query
+sends it on through `normalizeGalleryFilters` (`src/lib/gallery.js:1013`), which forwards `hasDeity` to the server.
+The hub "Settlements at War" sets its own `atWar` query (row 12 and U10, LEFT).
+
+THE GUARANTEE: WHILE THE REALM IS CLOSED THE LIBRARY DOES NOT DRAW "At war"; WHILE THE REALM AND CUSTOM CONTENT ARE
+BOTH CLOSED IT DOES NOT DRAW "Has deity". A FILTER THAT IS NOT DRAWN IS NOT APPLIED: a state naming a withheld filter
+narrows nothing and is not counted as an active filter. "Has neighbours" and the other chips stand (measure (c)).
+Opened by the helper: both chips, both filters as today.
+
+THE CURE: `src/components/library/LibraryToolbar.jsx` (read: lines 1 to 250 whole, the rest by search for every use
+of `filters`, `atWar`, `hasDeity` and the count; it is the controlled toolbar and the shared `applyLibraryFilters`).
+One function, `withheldFilterKeys()`, asks the registry at each read; `applyLibraryFilters` skips a withheld key; the
+count of active filters skips it; the two chips are not drawn while withheld. TABLE ROW:
+`tests/helpers/doorSites/works.js`, cure `withheld`.
+
+THE ARM: `tests/components/doorsCuresLibraryFilters.test.jsx` (new), four rows: both doors closed, the chips (anchored
+on "Has neighbours"); both doors closed, a state naming both filters narrows nothing and the Filters button counts
+none; custom content alone opened, "At war" still withheld and "Has deity" drawn and applied; the Realm opened, both
+drawn, counted, applied. RED FIRST (CONFIRMED): at the arm's commit, 3 failed (the closed rows), 1 passed (opened).
+AT THE TIP: 4 of 4.
+
+PLANTS (CONFIRMED), each taken out, `LibraryToolbar.jsx` equal by sha256 (cb9e14d334f8197a): PLANT 32 (a withheld
+"Has deity" still applied) RED 1 of 4; PLANT 33 ("At war" drawn while withheld) RED 2 of 4; PLANT 34 (a withheld
+filter counted as active) RED 1 of 4; PLANT 35 ("Has deity" withheld on the Realm alone) RED 1 of 4.
+
+TESTS RE-AIMED, FOR THE OWNER'S SIGNING (COMMON point 8): `tests/components/libraryToolbar.test.js` pinned the two
+filters' semantics with the doors closed (3 rows red under the cure); the file now opens the Realm by the one helper
+for its rows (a module double at its head, with a comment), so they hold the filters as they stand opened; the closed
+state is the new arm's. `tests/components/libraryMobile.test.jsx` named the chip "Has deity" (twice: present once
+the desktop disclosure opens; not mounted before the phone's sheet opens); it now names "Has neighbours", a chip that
+stands.
+
+FOR THE OWNER, the visible change (while the doors are closed; opened, the old returns):
+
+| where | old | new |
+|---|---|---|
+| the Library, Filters, at five or more saves | chips "Pending edits", "Has neighbours", "At war", "Has deity", "In crisis" | chips "Pending edits", "Has neighbours", "In crisis" ("At war" and "Has deity" not drawn) |
+
+THE RUNS, by name: the arm; every test that reads `LibraryToolbar` by search (`libraryToolbar`,
+`libraryShelfCounts`, `editorHalo`, `libraryMobile`, `livingWorldSignals`, `libraryShelfFaces`,
+`phoneChromeFloor.census`, `phantomMint`, `phantomPromotion`, `phantomSaves`, `phantoms`, `wordsBuildC.pins`);
+`doorSites.walker`; `underDevelopmentDoors`; `presumedThings.walker`; `negativeAssertionAnchor.walker`;
+`doorMounts.walker`; `presumptionClasses.walker`; `proseNumerics`; `launchPillHostWrap.walker`. After the re-aim, two
+reds stand, BOTH THE BASE'S: `proseNumerics` (its diff names no file of this unit) and `phoneChromeFloor.census` (its
+whole list of moved rows identical, line for line, to the base 886f4ae20's, run in a scratch worktree). eslint on the
+five changed files: clean. `npm run typecheck:ratchet`: OK.
+
+FOR THE JOINER: `src/components/library/LibraryToolbar.jsx`; `tests/components/libraryToolbar.test.js`;
+`tests/components/libraryMobile.test.jsx`; `tests/helpers/doorSites/works.js`.
+
+## FOR THE OWNER'S SIGNING (DOORS 26, all units)
+
+Nothing re-recorded, no figure moved, no golden. Test lines re-aimed by the rulings (old beside new in each unit's
+section): `dossierDepthTabs.test.jsx` (unit 1; the chair did not veto it, N-48 point 3 (c));
+`libraryToolbar.test.js` and `libraryMobile.test.jsx` (unit 2 (c)).
+
+## CLOSE AND RESUME PLAN (DOORS 26)
+
+DOORS 26 STOPS AT ITS CONTEXT LINE, the lane green at its tip (the commit that carries this section). Built and
+pushed: unit 0 (886f4ae20), unit 1 (arm 5d82c12a0, cure 7f9d6f2b2), unit 3 (d90372f28), unit 2 (a) (arm ff8b090fd,
+cure 16000d6d3), unit 2 (b) (cure 0e3bbc5a0, arm before it), unit 2 (c)'s Library half (the arm and the cure in the
+two commits before this one). No unit is half built: the Gallery half of (c) is a step of its own, not begun.
+
+A SUCCESSOR STARTS HERE, alone, in this order (the start file's, from where it stopped):
+1. (c), THE GALLERY HALF (U3): `src/components/gallery/GallerySidebar.jsx:99` draws "Has patron deity"; withhold it
+   while the Realm and custom content are both closed (measure (b): no open road), and make it NOT APPLIED where the
+   query is made, `normalizeGalleryFilters` in `src/lib/gallery.js:1013` (drop `hasDeity` while withheld; read that
+   file whole first, 1,407 lines). Arm first, red at the base; opened, today's. A table row in `works.js`.
+2. (i) rows 14 and N2, the two cards that name the paid tier: `src/copy/en.js:1474-1477,1503` via
+   `PricingMomentCard.jsx`; the ruled sentences in the start file. Cure where the words are made (the copy), the way
+   (b) did (a getter that asks the registry), or in the card; N2 beside row 14.
+3. (j) row 5, the three search lines (`src/lib/seo.js:33,89,91`): say which are baked into prerendered pages at build.
+4. (d) U5, (g) U1, (h) row 4: `HowToUse.jsx:497-499` (one mark ends the run: move the mark after "Custom items appear
+   ... account."; `tests/components/doorsGuideHowToUse.test.jsx` pins today's order and must be re-aimed and named for
+   signing), `AboutManifesto.jsx:247-253` (one mark at the paragraph's end), `HowToUse.jsx` `SECTION_BLURBS.living`
+   in the index (the mark ends it). The Guide's arm file `tests/components/doorsCuresGuide.test.jsx` exists; join
+   them there.
+5. (e) row 7, the band: its two measures first, in Chromium at 390, 768, 1280, and what it draws on a shared town.
+6. (f) row 9's two lines (`RegionalImpactInbox.jsx:155,166`, `RegionalGraphSummary.jsx:227`): built, as measure (a)
+   found it reached; the chair ruled its page-behaviour sentence NAMED, NOT BUILT (N-48 point 3 (b)).
+7. THE PICTURES, pushed alone, as the start file lists them (Chromium, old beside new at 1280 and 390; a scratch config
+   pointing at `/opt/pw-browsers/chromium`, never committed).
+
+Standing reds at this tip, all the base's, none cured, none added: `proseNumerics`, `playerFilesAtRest` (f),
+`sourceCitationIntegrity.walker` ARM 2, `phoneChromeFloor.census`.
+
+DOORS 26 BUILT, its tip the commit that carries this section; closed by its context line at 16:31 UTC by `date -u`.
+No pull request.

@@ -13,6 +13,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const H = vi.hoisted(() => ({ open: null }));
 
@@ -45,8 +46,8 @@ describe('the doors closed: "At war" and "Has deity" are neither drawn nor appli
     const chips = toolbar();
     expect(chips).toContain('Has neighbours');
     expect(chips).toContain('In crisis');
-    expect(chips).not.toContain('At war');
-    expect(chips).not.toContain('Has deity');
+    expectAbsentWithAnchor(chips, 'At war', 'Has neighbours', 'the Library chips, doors closed');
+    expectAbsentWithAnchor(chips, 'Has deity', 'Has neighbours', 'the Library chips, doors closed');
   });
 
   test('a state naming a withheld filter narrows nothing, and is not counted', () => {
@@ -59,7 +60,7 @@ describe('the doors closed: "At war" and "Has deity" are neither drawn nor appli
   test('only custom content opened: "At war" still withheld; "Has deity" drawn and applied', () => {
     H.open = ['custom-content'];
     const chips = toolbar();
-    expect(chips).not.toContain('At war');
+    expectAbsentWithAnchor(chips, 'At war', 'Has deity', 'the Library chips, custom content opened');
     expect(chips).toContain('Has deity');
     expect(ids(applyLibraryFilters(SAVES, { filters: { hasDeity: true } }))).toEqual(['a']);
     expect(ids(applyLibraryFilters(SAVES, { filters: { atWar: true } }, WAR_CONTEXT))).toEqual(['a', 'b']);
