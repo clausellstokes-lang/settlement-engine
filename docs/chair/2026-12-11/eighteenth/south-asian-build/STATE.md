@@ -7,7 +7,7 @@
   record at `aaa9b66b777a`, its sha256 `9e5120e5...51de12` matched; COMMON-NINETEENTH; START-SOUTH-ASIAN-BUILD-3; N-20 (5,
   6, 13), N-22 (2, 7, 8), N-23 (5, 6, 8), N-24; read since: N-25 (the record at `5d2209f8fc49`), whose point 1 (b) sets the
   East-Asian-inspired meat line as built here.
-- **Written:** 10:02 UTC on 2026-12-13 (STEP 1; U2).
+- **Written:** 10:02 UTC on 2026-12-13 (STEP 1; U2, pushed `4d3eb0ab5`, hook exit 0 at 10:06 UTC); 10:08 UTC (the old words).
 
 ## STEP 1, THE BASE (09:19 to 09:26 UTC; sent to the chair, asking nothing)
 
@@ -57,17 +57,33 @@ VISIBLE WORDS CHANGED, old beside new, each the owner's to strike (Services tab 
 
 FOR THE OWNER'S SIGNING: nothing stored moves, no golden, pin or figure; the five lines above are his to veto.
 
-## RESUME PLAN (SOUTH ASIAN BUILD 4, written 10:02 UTC)
+## THE OLD WORDS OUTSIDE THE DATA (N-20 point 13 (f); SOUTH ASIAN BUILD 3's RESUME PLAN item 2; built 10:06 to 10:08 UTC)
+
+MEASURE FIRST (`tools/sab4-old-words-files.mjs`, the old words read at run time from the data module at `eff5c5af3`, never
+typed): of every file under `src` and `tests`, two hold an old cell's word, and no file holds the Celtic-inspired cell's.
+`tests/fixtures/legacy-saves/people-car-v1-2026-11-07.json`: 35 leaves, `south_asian.titles.smuggler` 4 (two saves, each a
+card's title and its grouping member's) and `arabic.surnames` index 28 31 (two saves: two cards' names, their grouping
+members, and the ties' names and prose that name them). Its one reader, `tests/domain/settlementMigrations.test.js`, migrated
+the fixture as it stood and a scratch copy with the words alone replaced (`tools/sab4-fixture-measure.mjs`): 31 migrated
+leaves differ, each by the word alone (the other 4 sit in the grouping the migration drops); the migration reports are
+identical; no report names an old word. `tests/store/personRenameAiCopyBar.test.js`: 1, inside a comment (a dated note
+of a keyed goal's tie). NOTHING BUT THE CELLS' OWN WORDS MOVES, so both are replaced, in one commit, each word by its cell's
+new word, word-bounded: the fixture's 35 leaves; the test's one comment, with a dated note beside it. PROOF: the reader 28
+of 28 before and after (its pinned figures equal); the measure after finds 0 differing leaves and no old word in `src` or
+`tests`; the test's code, comments and positions stripped, parses equal before and after (`tools/sab4-code-equal.cjs`; its
+negative control, a figure changed, reads unequal); sha256 after: the fixture `77bc3271...b74969`, the test
+`f7dfba6d...ce29`. Not run: `personRenameAiCopyBar` (two plans of up to thirty minutes each, red at the base by SOUTH ASIAN
+BUILD 3's list); its code does not change. NOT WRITTEN, as ruled: the edge bundles (the owner's) and earlier seats' files
+under `docs/chair/` (history).
+
+## RESUME PLAN (SOUTH ASIAN BUILD 4, written 10:08 UTC)
 
 A successor starts here alone:
 1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, START-SOUTH-ASIAN-BUILD-4 and -3 (their
    order binds a successor with its own name in place), this STATE whole, and on the record every entry after N-25 that
    names this seat or lane.
-2. DONE: U2 (above). NEXT, the start file's point 3: THE MEASURE of SOUTH ASIAN BUILD 3's RESUME PLAN item 2, measure
-   first: the old words in `tests/fixtures/legacy-saves/people-car-v1-2026-11-07.json` and in
-   `tests/store/personRenameAiCopyBar.test.js`, each named by file, key and index alone, never written; replaced only where
-   nothing but that cell's own line moves.
-3. Then U1c widened (SOUTH ASIAN BUILD 3's item 4); the Steppe-inspired unit, A MEASURE FIRST, its table in a message that
+2. DONE: U2; the old words outside the data (above). NEXT, the start file's point 4:
+3. U1c widened (SOUTH ASIAN BUILD 3's item 4); the Steppe-inspired unit, A MEASURE FIRST, its table in a message that
    ends the turn (N-20 point 5 (f)); then the honorific cells, the alias (N-19 point 6 (c)), the demand rows, U3 to U7.
    NOT ORDERED: the druid list's narrowing and the four cultures' leaving of the church's words; the church's own names for
    the Germanic- and the Slavic-inspired (held for the owner, N-22 point 2 (b), N-25 point 5 (c)); the given names' cells

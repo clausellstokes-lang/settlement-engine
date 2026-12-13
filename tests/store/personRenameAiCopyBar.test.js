@@ -108,11 +108,13 @@ describe('K12-S13: THE BAR. On the bracketed people of the born corpora, after e
   // accepted at D-4 (b)); green at f4a1ca6d2b (before D-4), red at d52c329a79. The 263 bracketed people are the same; the goals keyed to
   // nine of them moved (old -> new keyed goals, by the card that holds them): C dp-city-21 Pakal Dzunum (the senior craft-guild master)
   // +1 (Yaxal Kab); V dp-city-78 Chac Chel Koh (the senior guild master) -1 (Nakul Tec's long); V dp-metropolis-72 Saida ibn Qutayba
-  // (the master carpenter) +1 (Yara al-Wahabi), (the master metalworker) 0 (Sabir ibn Rushd's short re-worded); V dp-metropolis-78
+  // (the master carpenter) +1 (Yara al-Warraq), (the master metalworker) 0 (Sabir ibn Rushd's short re-worded); V dp-metropolis-78
   // Halfdan Hrafnsson (the garrison commander) +3 (Iðunn Randversson, Idun Ketilsson, Ragna Ogmundsson); V dp-town-35 Bozhena Kozlov
   // (the pawnbroker) 0 (two out, two in); V dp-city-15 Naoise Sweetman (the college master) 0 (re-worded); V dp-metropolis-86 Hoelun
   // Tayichi'ud (the chief priest) 0 (one out, one in); V dp-metropolis-98 Úna MacCulloch (the miller) +1 (Credhe O'Riordan). Net +5.
   // Every keyed goal still follows in the record and in the copy, and none is left under the bare base.
+  // 2026-12-13 (SOUTH ASIAN BUILD 4, the chair's N-20 point 13 (f)): the carpenter's tie above names the surname at
+  // `arabic.surnames` index 28 as the cell now stands (N-17 point 9); a comment only, no figure moves.
   it('the rows of both corpora: 263 people; probe 21: the 163 goals keyed by id to the person follow in the copy as in the record, none left under the bare base', () => {
     expect(ROWS.people, 'the 263 (anti-vacuity: both corpora ran)').toBe(263);
     expect(ROWS.keyedGoals, 'the goals keyed by id to the renamed person').toBe(163);
