@@ -1,3 +1,36 @@
+# ENGINE STEP 7
+
+`git rev-parse HEAD` at seating: `17074b9385316d60883b8039c17516a35bf628b0`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; no fast-forward needed).
+
+A builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the engine step's seventh sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-7.txt` on the record (its first paragraph ends "written 04:24 UTC on 2026-12-13)"), read with `COMMON-NINETEENTH.md`, N-7, N-9 point 3 and N-10 point 4, the record at `1d91bae553`. The seating message is held. Every time below is from `date -u`, on 2026-12-13.
+
+## THE BASE (sent to the chair at 04:44 UTC; it asked nothing)
+
+| Item | Read |
+|---|---|
+| Lane by name | `17074b9385`, clean |
+| The 25 files and the arm (26 files, one run) | 1,099 passed, 14 failed: writerReach 9, observedShapeReaders 5, no other |
+| Failure titles by md5 | writerReach `88bdbb35081b5be7d1cd024fd2944d1d`; observedShapeReaders `926ae756b1955b015bf3a44609ffb922`: both equal to the base's. THE FORM, written here for the first time: the log's lines holding `FAIL` and the walker's name, the leading `FAIL` and its spaces stripped (`sed 's/^ *FAIL *//'`), sorted, `md5sum` |
+| writerReach by the report door | judged 12,835, LIT-NAME 10,715, DARK 1,410; its 22 identities equal to THE LIST HELD FROM NOW |
+| The 43 reader files (every test file naming tradeLinks, tradeSalience, tradeWar or routeNetworkFlowsMaterial) | 12 failed in 5 files: vendorPdfLazy 1, domainAnyCastBaseline 4, negativeAssertionAnchor 2, proseNumerics 3, ruinFilterRoster 2, the predecessor's set |
+| Push gates | ratchet 167 (167); strict 1113 (1113); lint 0 errors (40 warnings) |
+
+THE 25 FILES BY PATH (STATE named them by kind until now): the five supply files `tests/domain/supply/{supplyAccount,supplyLaws,supplyTownInputs}.test.js`, `tests/joins/{supplyGoods,supplyRecipes}.test.js`; the maker's roads set of eleven (ENGINE STEP 1's section); `tests/generators/{supplyAtSeam,depositWithholding,desertWithholdsHouses}.test.js`; `tests/joins/{supplyPrintedNames,goodBuckets}.test.js`; the four walkers `tests/lint/{presumptionClasses,presumedThings,writerReach,observedShapeReaders}.walker.test.js`. The arm: `tests/joins/listEntryGoodsKeyed.test.js`.
+
+## UNIT 2 (a2): THE MEASURE FIRST, AND A STOP (sent to the chair at the time of the message below; nothing of the product changed)
+
+The measure (`tools/u6-a2.mjs`, `data/u6-a2-measure.md`), over the 720, each reader's read today beside keyed, the door simulated (nothing switched). Towns whose read moves: kernel producers 636; kernel consuming links 586; reagent exports 640; reagent declared imports 586; belief categories produced 550, imported 513, needed 28; regional node exports 642, imports 587.
+
+THE SIGNING'S COUNT (N-9 point 3 (d)), import ids (town by id) that no other town of the pool exports by the same id: today 1,446 of 4,572; THE GAP since (a1) (buyer keyed, supplier read today) 2,751 of 5,906; after (a2) (both keyed) 1,907 of 5,906. What stays unanswered after (a2) is mostly the table's none: `supply.incense` 410 towns, `raw_materials` 282, `supply.raw_hides` 187, `supply.paper_materials` 160, then `custom.` labels.
+
+FIND 1 (by reading, then by execution): `normalizeGood` keeps an object's id only where the catalogue holds it; otherwise it loose-matches the object's label. A node good carrying a good's own id (`supply.raw_hides`) is read back as textiles, `supply.herbs` as arcane_reagents, `supply.fish_oil` as fish. So the RESUME PLAN's "`discoverDependencyCandidates`' `goodsIntersect` matches by id unchanged" does not hold. After (a2), 679 towns' node goods carry an own id. They reach the channels (`graph.js :: normalizeChannel` keeps goods as objects), and through them: the channel's own id (`graph.js` :165, built from the goods' ids), `tradeSalience :: suppliersInto` and `supplyCompleteness :: inboundCommodityChannels` (both through a `goodId` that re-reads an object loosely), propagation's match by id (:232; consistent, both sides keyed), its printed goods labels (:875, :1009; the Realm's, tabled) and `wizardNews` (:671).
+
+FIND 2: `supplyWebWarfare` takes `supplyKernel :: deriveConsumingLinks` and prints a link's `input`, an id, raw in four chronicle sentences (:934, :938, :945, :946). After (a2), eight goods with no catalogue id reach those links with a producer elsewhere in the pool: candles 265 towns, herbs 211, precious_metals 112, sacred_wood 48, books 42, reeds 39, maps 26, recovered_artefacts 16. TODAY THE SAME LINES ALREADY PRINT RAW KEYS for those goods (`custom.candles`, `arcane_reagents` or `medical_services`, `iron`, `fuel`, `custom.books`, `custom.reeds`, `custom.maps`, `custom.recovered_artefacts`): (a2) moves a printed raw key to another (`supply.candles`). A printed line moves: the STOP named at the base.
+
+NOTHING BUILT: no source, no test changed. The checkout stands on the pushed source.
+
+IF THIS SEAT IS LOST BEFORE THE RULING: ENGINE STEP 6's RESUME PLAN (below) stands for (a2), with these two finds before it: the chair's ruling on this STOP, found on the record (N entries newer than N-10 naming ENGINE STEP 7), decides whether the channels' readers and `supplyWebWarfare` come inside (a2). THE LANE IS STILL NOT JOINABLE BETWEEN (a1) AND (a2).
+
 # ENGINE STEP 6
 
 `git rev-parse HEAD` at seating: `c96026e7cf8e8e2a3c8f7e365c932f699c60a1bc`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; no fast-forward needed).
