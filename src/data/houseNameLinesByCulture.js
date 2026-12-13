@@ -98,6 +98,12 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // Citizen militia
     twin(/\barmed citizen response\b/g, 'armed villagers\' response'),
     twin(/\bArmed citizen response\b/g, 'Armed villagers\' response'),
+    // Parish churches (2-5)
+    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed temple records'),
+    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed temple records'),
+    // Parish churches (50-100+)
+    twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own temple'),
+    twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
   ]),
   south_asian: Object.freeze([
     // International trade center
@@ -118,5 +124,9 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bMultiple aqueducts, cisterns, and distributed fountains\b/g, 'Stepwells, great tanks, and channels to every quarter'),
     twin(/\bAqueducts, cisterns, and fountains throughout\b/g, 'Stepwells, tanks, and channels throughout'),
     twin(/\bSeveral aqueducts feed cisterns and fountains\b/g, 'Several great tanks feed channels and stepwells'),
+    // Parish churches (2-5)
+    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed temple records'),
+    // Parish churches (50-100+)
+    twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
   ]),
 });
