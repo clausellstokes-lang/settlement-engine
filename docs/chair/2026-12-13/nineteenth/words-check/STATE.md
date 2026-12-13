@@ -1,6 +1,6 @@
 a81a3e0bb06e2be9257f034b308e997af3874bd5
 
-# WORDS CHECK 1: STATE (a reader seat of the nineteenth chair; written 13:42 UTC on 2026-12-13)
+# WORDS CHECK 1: STATE (a reader seat of the nineteenth chair; written 13:42 UTC, family C added 14:17 UTC, on 2026-12-13)
 
 The line above is `git rev-parse HEAD` at my start: the tip of `lane/south-asian-build-2026-12-13`, read by name at
 seating and equal letter for letter. My branch `lane/words-check-2026-12-13` was made there and follows no lane.
@@ -62,14 +62,28 @@ scratch only; the report keeps each helper's table and every query it ran.
   by name). My own reading beyond the helpers' grades: the seat titles "Burgomaster", "Lord Burgomaster" and "Doge"
   are nations' own words, so where a world had no merchants' government the plain "the first of the merchants" prints
   (report note 1; FOR-THE-BUILDER's last section).
-- FAMILY C: not begun. FAMILY I: not begun.
+- FAMILY C: DONE, in its own push, in a second turn (the search count restarted by a scheduled message to myself at
+  13:44 UTC). 334 rows graded over the overlay, the ladders, the latent title lists (by class) and the stored-face
+  class; 176 searches: stands 117, thin 35, do not stand 141 (93 print today, 48 latent), not found 9, no counterpart
+  32. Every row that did not stand was sent to the chair as its helper closed (five messages, 14:11 to 14:16 UTC; one
+  label, 14:13, ran about a minute ahead and was said so). The five waiting cells read: four do not stand, "Strategos"
+  stands. My own finding beyond the helpers: a ladder cell of a family with no base ladder cannot be emptied, since it
+  falls back to the culture-blind seat title ("Burgomaster", "Doge", "Alderman", "Mayor"); FOR-THE-BUILDER gives the
+  in-cell words. The stored-face class: the four built cultures' 28 pairs by execution (the names' rows lane at
+  `49edaa3e8dc1`), the six's pairs as the record names them; the census of the six is the builder's measure (N-40
+  point 4 (c)).
+- READ AT THE RECORD'S `3cda12c129ba` BEFORE THIS PUSH: N-41 point 8 (NOCOUNTER prints the plain word naming the
+  game's own office; a nation's own title never prints outside its culture) and N-42 point 7 (family E's table ruled;
+  a cross-table first; its (i) names four items for family C and its (j) sends the claim "First Senator" for the
+  Latin-inspired seat of the Doge). THOSE ARE FAMILY C'S ADDENDUM, read next in this turn's remaining searches.
+- FAMILY I: not begun.
 
 ## RESUME PLAN (a successor starts here alone)
 
 1. Fetch the record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`)
    and read the chair's entries newer than N-40 that name this seat, the cultures' words or a ruled age. A ruling on
    family E's rows binds as a message does.
-2. FAMILY C in a NEW TURN (the search count restarts per turn). The cells: `FACE_HONORIFICS_BY_CULTURE`
+2. (DONE at 14:17 UTC; kept for the record of how it was asked.) FAMILY C in a NEW TURN (the search count restarts per turn). The cells: `FACE_HONORIFICS_BY_CULTURE`
    (`faceHonorifics.js:272-406`), `CULTURE_OFFICE_TITLES` (`cultureOfficeTitles.js:135-226`), each culture's `titles`
    in `namingData.js`. FIRST the cells that wait (the Celtic-inspired sovereign beside its headman; the Greek-inspired
    commander's and high priest's cells; the Slavic-inspired "Golova"; the Latin-inspired "First Consul"; the
