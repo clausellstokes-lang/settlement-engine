@@ -93,8 +93,9 @@ function Shell() {
     : { onNavigate: () => {}, isMobile: false, onSignIn: () => {} };
   return React.createElement(Suspense, { fallback: null }, React.createElement(V, props));
 }
+// The entries that remain for review: staged, or refused as changed and kept (not applied, not reverted).
 const staged = () => (useStore.getState().pendingEditsQueue || [])
-  .filter((e) => !e?.reverted && !e?.committed && e?.status === 'staged').length;
+  .filter((e) => !e?.reverted && !e?.committed && e?.status !== 'applied').length;
 const rawRows = () => localStorage.getItem(LOCAL_KEY) || '[]';
 const storedRow = () => (JSON.parse(rawRows())).find((r) => String(r.id) === SAVE_ID) || null;
 const said = (view) => [...view.container.querySelectorAll('[role="alert"]')]
