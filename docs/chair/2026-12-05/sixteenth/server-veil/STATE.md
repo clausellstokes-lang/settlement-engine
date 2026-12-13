@@ -1488,6 +1488,7 @@ landing, in ONE rung for the lane's cause, minted by the landing's builder on th
 | `formerNames on factions` (NOT COME: the cure landed in the two files below; the chair's message of 04:54 UTC on 2026-12-12, point 4: no row is minted for this file) | `src/domain/display/unseenCaptureIds.js` | 0 | unit 3's cure (a successor) | an EXPLAINED WRITER: the maker's rename writes it and the generated corpus runs no rename; admitted tagged in the same rung |
 | `formerNames on factions` (BUILT, SERVER-VEIL 18; it lands in these two files, not the twin's) | `src/domain/display/publicSafe.js` | 1 | the FORMER cure (SERVER-VEIL 18) | an EXPLAINED WRITER, as above |
 | `formerNames on factions` (BUILT, SERVER-VEIL 18) | `src/domain/factionRename.js` | 2 | the FORMER cure (SERVER-VEIL 18) | an EXPLAINED WRITER: the writer's own read of the list it extends |
+| `name on institution` (SERVER-VEIL 24; the chair's N entry: SIGNED AS TABLED) | `src/domain/display/unseenCaptureIds.js` | 1 | 7bb0afed3 (SERVER-VEIL 21; absent at e36d21045) | an EXPLAINED READ: the twin's drop of a house's people links mirrors the chain's, which mirrors the page's own reader (`cardPowers.js :: cardInstitutionOf`, its frozen row `name on institution` 1); admitted at the landing in the same rung |
 THE TOOL'S OWN REPORT LINES (at 8d174b51b and at 2685ac3f0 alike, executed; the tool prints a long dash where " - " stands):
   src/domain/display/unseenCaptureIds.js: read(s) of a key no writer produces, outside the frozen inventory:
       NEW      covert on factions - 1 read(s); this file has no frozen row for it (ceiling 0)
@@ -2627,10 +2628,65 @@ the arm file exit 0.
 FOR THE OWNER'S TABLE (the proofs take it whole): `_gallery_js_or`, `_gallery_js_number_text`, `_gallery_js_text` changed (each its
 body alone).
 
-## RESUME PLAN (written 2026-12-13 09:36 UTC)
-1. D2: CURED. 2. D5 with D7 and D8, one cause: CURED. 3. THE RATCHET'S ROW: measured and sent to the chair by message (the
-check, the file and key, the commit that brought it, the page's own reader's row, the frozen row old beside new, its class);
-nothing is built for it until the chair signs the row or rules the read reshaped.
-4. THE PROOFS, once, from 0db0e4abd to the last commit that changes a function: the hash run (both chains, the lane's and the
-readers' records, as SERVER-VEIL 23's sections give the commands), the made records of D2's and D5's cures, the cost arm beside
-its pin, the owner's table with this seat's rows. 5. Then a fifth reader reads this seat's cures. D6 is not this seat's.
+## THE RATCHET'S ROW: SIGNED AS TABLED (written 2026-12-13 10:04 UTC)
+Classed first (CONFIRMED: the check run at e36d21045, 7bb0afed3, 0db0e4abd and 6c74e807c): an explained read, not a fault of the
+code. The chair SIGNED THE ROW AS TABLED: it joins the RATCHET block above by name and is admitted only at the landing, in the lane's
+one rung; nothing is built for it. The check's tool line: `NEW name on institution - 1 read(s); this file has no frozen row for it
+(ceiling 0)` (the tool prints a long dash where " - " stands).
+
+## THE PROOFS: THE HASH RUN AND ITS COMPARE (written 2026-12-13 10:13 UTC; RUNNING)
+From 0db0e4abd (this seat's seating tip) to b53841aa0 (its last commit that changes a function): both chains, the lane's 240 and the
+reader's 570 records made fresh here by `measure/gen-records.mjs`; the trees as worktrees in this seat's scratch with node_modules
+linked; `S=<scratch> sh measure/jobs.sh base tip`, started 09:42 UTC; at 10:13 UTC 54 of 116 jobs ended, each exit 0. Then
+`S=<scratch> python3 measure/compare.py base tip`.
+
+## FOR THE OWNER'S SIGNING: THE TABLE, CHECKED WHOLE (written 2026-12-13 09:54 UTC; CONFIRMED)
+`node measure/catalog.mjs <out> hosted|nodefaults` in three trees (0db0e4abd, 6c74e807c, b53841aa0); md5 of each body; 13 failures on
+each chain in every tree. Every body is alike on both chains; base to tip, 10 lines differ on each chain, these and no other:
+D2's rows (6c74e807c):
+  get_gallery_dossier(text)                           9572c8eb84829b18f8daf7584b6230e1  ->  556ad355a4edb19682283b0b9b3121a8
+  _party_link_served(settlements)                     317e4d82f9590302a63e8fd36e5fdf35  ->  b71f9befb1a235574100fdb2ec470e5b
+  import_gallery_dossier(text)                        c270bc5e70addc710dfd565c0e498230  ->  f7acb3d3677f567a289fd1ef792a5d51
+  get_gallery_map(text)                               fbdac320e7d655197f61df7785d69bc5  ->  f0fb45f3ee7201417dc0e35c2ad82b93
+  _gallery_unseen_veil_addresses(jsonb,jsonb,jsonb)   454d0da3ad10f2778170d63706eb81cb  ->  5be96ebea174664a1e6b2a119ab201fd
+  NEW _gallery_veil_one_rule(jsonb,jsonb,jsonb)       454d0da3ad10f2778170d63706eb81cb  (the body of the line above, unchanged)
+  NEW _gallery_veil_drawn(jsonb,jsonb,jsonb,jsonb)    d85cf0fb1055605666cd925b5fcc55fb
+  Each new helper's grant: its owner alone, with the hosted defaults service_role too (as every helper of the lane); invoker's
+  rights; search path `public, pg_temp`. Each changed function: its body alone moves (grant, rights and search path equal).
+D5's rows (b53841aa0; each a body alone; grant, rights and search path equal; no helper new or gone):
+  _gallery_js_or(jsonb,text[])                        bbe506be5743bc78fe895f4aba5441c2  ->  769e402c3b5bf5cbe2ce0f1c373a00c0
+  _gallery_js_number_text(numeric)                    f7977b14f8a5cb2ef376c30b7b60f5ea  ->  bce5c9e18f4c06daf52fcd6093e18c37
+  _gallery_js_text(jsonb,text)                        83dee694119fd7ee7a4363813568f4ec  ->  21cfcbf7c5db28a78b0c5377bab7017b
+CHECKED WHOLE: the step-by-step compare of the three catalogues names exactly these rows, as this seat's two sections name them;
+nothing else moves on either chain. Each base hash above equals SERVER-VEIL 23's table at its tip.
+
+## THE PROOFS: THE MADE RECORDS OF EVERY CURE (written 2026-12-13 09:54 UTC; CONFIRMED)
+A scratch copy of `tests/security/servedVeilWhole.pglite.test.jsx` (outside the tree, deleted after; its assertions soft; each made
+record's seven answers, the gallery read, the link, the map's member, the import, both pages and the served overrides, written
+whole with the clock keys, the drawn pseudonym and the record's own slug zeroed), run in three trees: 0db0e4abd (5 of 40 cases red,
+the arms of D2 and D5 that were red first), 6c74e807c, b53841aa0 (40 of 40 green). 67 made records, aligned by content, in each tree;
+469 answers: 430 the same, 39 moved, each moved by a cure's own commit (D2 35, D5 4), every move a withholding; nothing served at the
+tip that the base withheld. 58 made records are the same on every road.
+
+## THE PROOFS: THE COST ARM BESIDE ITS PIN (written 2026-12-13 09:54 UTC; CONFIRMED)
+`tests/security/servedReadCost.pglite.test.js` at b53841aa0, 4 of 4 green; the file not edited since a8ed2e4f5; its figures read by a
+scratch copy (outside the tree, deleted), each beside its pin, as each role reads it, and each equal to SERVER-VEIL 23's:
+| read | figure | pin |
+| --- | --- | --- |
+| a record that hides nothing, the gallery read | mask 0, names 1 | mask 0, names at most 1 |
+| the same record, the link | mask 0 | mask 0 |
+| a record that hides a power | names 2; mask 10, equal after four more such records | names at most 3; mask equal |
+| a creator's other works, one kept | mask 9 | at most 9 |
+| the owner's own list (4 hiding rows) | mask 36, names 4 | at most 36, at most 4 |
+| the listing (8 hiding rows) | mask 72, names 8 | at most 72, at most 8 |
+No figure over its pin. THE PIN IS NOT MOVED. A share that carries hides of the maker's, on a record that hides a power, now reads
+the one rule once more for the veil (D2); the arm's records carry none, so no pinned figure moves.
+
+## RESUME PLAN (written 2026-12-13 10:14 UTC)
+1. D2: CURED. 2. D5 with D7 and D8, one cause: CURED. 3. THE RATCHET'S ROW: SIGNED AS TABLED by the chair; in the RATCHET
+block by name; admitted only at the landing; nothing built.
+4. THE PROOFS, from 0db0e4abd to b53841aa0: the made records, the cost arm and the owner's table TAKEN (above). The hash run is
+RUNNING (above); if this seat closes before its compare, a successor takes it from its start, as SERVER-VEIL 22's RESUME PLAN item 2
+gives the commands, with base 0db0e4abd and tip b53841aa0: any difference on a record that carries no hide and no earlier name, which
+no cure's own branch takes, goes to the chair by label and count.
+5. Then a fifth reader reads this seat's cures. D6 is not this seat's.
