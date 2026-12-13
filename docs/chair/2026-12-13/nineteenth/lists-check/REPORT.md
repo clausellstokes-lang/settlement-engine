@@ -29,6 +29,7 @@ ruling: the chair signs each list's table before a cell moves.
 | greek first halves (`settlementPrefixes`), LISTS CHECK 2 | 30 | 12 (9 on recall) | 13 | 5 | 34 |
 | greek second halves (`settlementSuffixes`), LISTS CHECK 2 | 30 | 12 (8 on recall) | 17 | 1 | 37 (34, and 3 by this seat) |
 | norse men (`maleNames`), LISTS CHECK 2 | 100 | 61 (58 on recall) | 31 | 8 | 48 (42, and 6 by this seat) |
+| norse women (`femaleNames`), LISTS CHECK 2 | 86 | 35 (22 on recall) | 33 | 18 | 65 (42, and 23 by this seat) |
 
 ## THE LISTS AT THE BASE
 
@@ -655,3 +656,114 @@ THE QUERIES (the words of this seat's briefs; each helper's rewords as it report
 - THIS SEAT: M1 Conan, Irish and Breton; Conan I of Rennes | M2 Domaldi; Nidudr | M3 Ingvar the Far-Travelled; Thorvald
   and Torvald | M4 Thorfinn Karlsefni; Thorfinn the Mighty; Tryggvi | M5 Viga-Glumr; Bolli; Vesteinn; Kolskeggr | M6
   Thjodolfr of Hvinir; Ottarr svarti; Halldor Snorrason; Erlend Thorfinnsson
+
+## NORSE-INSPIRED WOMEN'S LIST (`norse.femaleNames`), CLOSED BY LISTS CHECK 2 (16:46 UTC)
+
+THE AGE ASKED: THE VIKING AGE (N-40 point 5 (a)), as for the men's list. COUNTS: 86 read; 35 STAND (22 on recall); 33
+LEAVE; 18 NOT FOUND. 65 searches: two helpers on this list alone (WA: 20; WB: 22) and 23 by this seat (F1 to F23).
+Every reading is a search's summary (MAP) unless it says RECALLED; a swap marked thin rests on one weak reading. N-37
+point 1 (d)'s rows: "Ljot" (43) stands here as in the men's list, the woman's name the man's feminine; four cells are
+second spellings or forms of names the list holds (51, 62, 71, 80). Index 14 stands beside 0 by the chair's own reading
+of two forms of one word in the age's own records. The leads (N-25 point 4 (f), N-26 point 6 (c), NAME FORMS CHECK 1)
+were searched: the goddesses, valkyries, norns and giantesses they name leave; "Idun" STANDS against N-25 point 4 (f),
+since women of the age bore it (the men's list's NA-N3). A swap is a woman of the age found by a search; three legends'
+names the searches did not reach (66, 67, 73) stay NOT FOUND, their claim not shown.
+
+| index | the name | verdict | kind | the claim's reading | the denial's reading | the swap | the swap's reading |
+|---|---|---|---|---|---|---|---|
+| 1 | Brynhild | LEAVES | (2) | Volsunga saga, her source, "composed in the 13th century, and not in the Viking Age" (an encyclopaedia's "Shieldmaiden") (WA-W5) | no historical bearer or runestone (WA-W5) | Gunnhild | Gunnhild, Mother of Kings, Eric Bloodaxe's wife, "a quasi-historical figure" (an encyclopaedia) (WB-W31); POINT 4 |
+| 2 | Freya | LEAVES | (1) | the goddess's name, "an epithet in origin", meaning "lady" (an encyclopaedia's "Freya (given name)") (WA-W2); in Gylfaginning 35 among the goddesses (a mythology encyclopaedia) (F7) | no woman of the age so named; names of gods "gained ground" in the age, the excerpt not saying whether whole or as parts (an onomastics abstract; a national museum) (WA-W1, its reword) | Gudrid | Gudridr Thorbjarnardottir of both Vinland sagas (encyclopaedias) (WB-W32); POINT 4 |
+| 8 | Liv | LEAVES | (4), thin | a younger form of the Norse name (H)lif; first recorded in Norway in the 19th century, by a site citing nothing (a Norwegian encyclopaedia; names sites) (WA-W9) | no bearer of the age (WA-W9) | Gyda | Gytha Thorkelsdottir, mother of Harold Godwinson (an encyclopaedia; history blogs) (WB-W39); Gyda Eiriksdottir of Heimskringla (WB-W31) |
+| 10 | Solveig | NOT FOUND |  |  | no bearer in Landnamabok, Sturlunga saga or the age; a forum post, citing nothing, says it was used through the Middle Ages (WA-W16) |  |  |
+| 11 | Yrsa | LEAVES | (2) | the legend's wife of King Eadgils and mother of Hrolfr kraki, in Skjoldunga saga and Hrolfs saga kraka (an encyclopaedia) (F9) | no historical bearer found; one result places her in Laxdaela saga, not verified (WA-W5) | Asta | Asta Gudbrandsdatter, mother of Olaf II and of Harald Hardrada (an encyclopaedia; a Norwegian encyclopaedia) (F13); POINT 4 |
+| 13 | Bodil | STANDS |  |  | a national museum's list of Viking Age women's names; Queen Boedil, died 1103 (WB-W21) |  |  |
+| 14 | Estrid | STANDS |  |  | Estrid Svendsdatter, Cnut's sister, also "Astrith" (an encyclopaedia) (WA-W13); Estrid, the 11th-century matriarch of Jarlabanki's runestones (an encyclopaedia) (F10); a second form of 0, each form in the age's own records, as N-39 point 5 (d) read "pura" and "puram" |  |  |
+| 18 | Edda | LEAVES | (3) (2) (4) | in Rigsthula the thralls' ancestress, read as "great-grandmother"; first a personal name in Bosa saga, probably 14th century (an Icelandic journal, 1977; an etymology dictionary) (WA-W10) | neither use widespread in medieval Iceland (the same) | Thjodhild | Thjodhildr, Erik the Red's wife, whose church at Brattahlid is dated to the late 900s (encyclopaedias) (F1); POINT 4 |
+| 19 | Geira | STANDS, thin |  |  | a Wendish princess "attested by Old Norse sagas", wife of Olaf Tryggvason about 982 (an encyclopaedia; a Heimskringla translation) (WB-W23); POINT 4 |  |  |
+| 20 | Hild | STANDS |  |  | Hildr and Gunnr "among the most popular" women's names in the age (a university project on early runic names) (WA-W3); Hildr a single-element name (a database of Viking-age names in England) (WA-W15) |  |  |
+| 22 | Jora | NOT FOUND |  |  | no result (WB-W24) |  |  |
+| 23 | Katla | STANDS, thin |  |  | Katla, Oddr's mother in Eyrbyggja saga (an encyclopaedia) (WB-W22) |  |  |
+| 24 | Lofn | LEAVES | (1) | a goddess of Gylfaginning 35, "an arranger of marriages" (a mythology encyclopaedia; an encyclopaedia's "Lofn") (F7) | no woman so named (WA-W1, its reword) | Thorgerd | Thorgerdr Egilsdottir, "a tenth-century Icelandic woman" (an encyclopaedia) (WB-W34); POINT 4 |
+| 25 | Magnhild | LEAVES | (4) (5), thin | probably German (Old High German "Magin-hild"); spread by the 19th-century revival (a Norwegian encyclopaedia) (WA-W18) | no result in the age (WA-W18) | Holmfrid | Holmfridr, wife of Sveinn Hakonarson, daughter or sister of King Olafr of Sweden (an encyclopaedia) (F21) |
+| 26 | Nanna | LEAVES | (1) | a goddess of Skaldskaparmal and the thulur (a mythology encyclopaedia; an encyclopaedia's "Aesir") (F7) | no woman so named (WA-W1, its reword) | Ingigerd | Ingegerd Olofsdotter, who married Yaroslav in 1019 (an encyclopaedia) (WB-W39); POINT 4 |
+| 27 | Oddny | STANDS |  |  | Oddny eykyndill of Bjarnar saga (a saga-text site; an encyclopaedia) (WB-W30) |  |  |
+| 29 | Sif | LEAVES | (1) | a goddess of Skaldskaparmal 33 (a mythology encyclopaedia) (F7) | no woman so named (WA-W1, its reword); N-25 point 4 (f)'s lead the same | Hallveig | Hallveig Frodadottir, "traditionally considered Iceland's first female settler" (encyclopaedias) (WB-W33; F11); POINT 4 |
+| 31 | Unn | STANDS |  |  | "Audr and Unnr are not different names, but variant forms of the same name": Unnr the Deep-Minded (a Scandinavian-studies journal) (WA-W14) |  |  |
+| 35 | Dagny | NOT FOUND |  | "revived in Iceland in the 20th century" (names sites) (WA-W17) | "appears in Old Norse sources", no bearer named (the same) |  |  |
+| 36 | Eilif | LEAVES | (9) a man's name | Eilifr Godrunarson, a skald of the late 10th century (an encyclopaedia; a Norwegian encyclopaedia) (WA-W11) | nothing on Eilif as a woman's name (WA-W11) | Thurid | Thuridr, Thorgerdr Egilsdottir's daughter, wife of Geirmundr (an encyclopaedia) (WB-W34) |
+| 37 | Frigg | LEAVES | (1) | the first goddess of Gylfaginning 35 (a mythology encyclopaedia) (F7) | no woman so named (WA-W1, its reword) | Bergthora | Bergthora Skarphedinsdottir, Njall's wife, who chose to die with him (encyclopaedias) (F2); POINT 4 |
+| 40 | Idun | STANDS |  |  | Idunn Arnardottir and Idunn Molda-Gnupsdottir in Landnamabok; a woman's name "since the pagan period" (an encyclopaedia; a Norwegian encyclopaedia) (NA-N3); also a goddess of Skaldskaparmal (F7): a name women of the age bore is not struck for being a goddess's too (N-43 point 10 (b)'s reading) |  |  |
+| 41 | Jorunn | STANDS |  |  | Jorunn skaldmaer, a skald of the first half of the 10th century (encyclopaedias) (WB-W28); POINT 4 |  |  |
+| 43 | Ljot | STANDS |  |  | Ljot, Hrolleifr's mother in Vatnsdaela saga, the feminine of Ljotr (a saga translation; a heritage page) (WA-W19) |  |  |
+| 44 | Nerthus | LEAVES | (1) (5) | the goddess of seven Suebian peoples in Tacitus, Germania 40, about AD 98 (an encyclopaedia; a university-press chapter) (WA-W7) | no woman so named | Thorunn | Thorunn hyrna, who settled Eyjafjordur with Helgi magri (an encyclopaedia) (F11) |
+| 45 | Olof | LEAVES | (9) a man's name | the Swedish form of the man's name Olafr: Olof Skotkonung, about 995 to 1022 (an encyclopaedia) (WA-W20) | nothing on a woman so named (WA-W20) | Asgerd | Asgerdr Bjarnardottir, wife of Thorolfr and then of Egill (an encyclopaedia; a saga edition) (F18); POINT 4 |
+| 46 | Ragna | STANDS, thin |  |  | "Old Norse short form of names containing RAGN", in Old Danish and Old Swedish too (a Nordic names wiki) (WB-W24) |  |  |
+| 47 | Skuld | LEAVES | (1) (2) | a norn, with Urdr and Verdandi (an encyclopaedia's "Norns") (F8); a valkyrie (WA-W3) | no woman so named (WA-W3) | Steinunn | Steinunn the Old, Ingolfr's kinswoman, a settler of Landnamabok (a history site; an encyclopaedia) (F11) |
+| 49 | Valdis | NOT FOUND |  |  | a names site, citing nothing, says it was used from the settlement; not in Landnamabok (WA-W18) |  |  |
+| 50 | Walpurga | LEAVES | (5) (7) | an Anglo-Saxon missionary born about 710, abbess of Heidenheim, a saint from about 870 (an encyclopaedia) (WA-W8) | its Swedish form Valborg, its first use undated (WA-W8) | Ulfhild | Ulvhild Olavsdotter, St Olaf's daughter, who married Ordulf of Saxony about 1042 (an encyclopaedia; a Norwegian encyclopaedia) (F17); POINT 4 |
+| 51 | Audr | LEAVES | (6) one name with 31 | "Audr and Unnr are not different names, but variant forms of the same name" (WA-W14) | the same | Geirrid | Geirridr, Katla's rival in Eyrbyggja saga (an encyclopaedia) (WB-W22) |
+| 52 | Borgny | NOT FOUND |  |  | listed only as the Old Norse form of Borgny (a names site) (WB-W25) |  |  |
+| 53 | Dyrfinna | NOT FOUND |  |  | only an etymology (WB-W25) |  |  |
+| 54 | Eivor | NOT FOUND |  | its famous bearers are a singer born 1983 and a game's heroine (names sites) (WA-W12) | an Old Norse form "Eyvor" given, no bearer of the age (an encyclopaedia; a Norwegian encyclopaedia) (WA-W12) |  |  |
+| 55 | Grima | STANDS, thin |  |  | "of women Grima, Hall-grima" (an Old Norse dictionary) (WB-W26) |  |  |
+| 56 | Hervor | LEAVES | (2) | named among the valkyries (an encyclopaedia's "Shieldmaiden") (WA-W5) | no historical bearer (WA-W5) | Freydis | Freydis Eiriksdottir of both Vinland sagas (an encyclopaedia) (WB-W32); POINT 4 |
+| 57 | Isgerdr | NOT FOUND |  |  | nothing (WB-W25) |  |  |
+| 58 | Jarnsaxa | LEAVES | (1) (2) | a giantess, Thor's lover, in myth alone (an encyclopaedia's "Jarnsaxa") (WA-W4) | no use as a woman's name (WA-W4) | Gunnvor | Gunnvor, Thrydrikr's daughter, who made a bridge for her daughter Astridr, the Dynna stone of about 1040 to 1050 (an encyclopaedia; a Norwegian encyclopaedia) (F15) |
+| 59 | Kjara | NOT FOUND |  |  | no result (WB-W24) |  |  |
+| 60 | Mist | LEAVES | (1) (2) | a valkyrie alone (an encyclopaedia's list of valkyrie names) (WA-W3) | no woman so named (WA-W3) | Tola | Tola, who raised the Gripsholm stone, So 179, for her son Harald, Ingvar's brother (an encyclopaedia's "Ingvar runestones") (WB-W35, its reword) |
+| 62 | Unnr | LEAVES | (6) a second spelling of 31 | WA-W14 | the same | Thora | Tora Torbergsdatter, Harald Hardrada's consort, mother of Magnus II and Olaf Kyrre (encyclopaedias) (F12); Tora Mosterstong, mother of Hakon the Good (F23) |
+| 63 | Vidr | NOT FOUND |  |  | nothing (WB-W27 and its reword) |  |  |
+| 64 | Rodla | NOT FOUND |  | "rodull", a common noun, "halo", in poetry "the sun" (an Old Norse dictionary) (WB-W27) | nothing on "Rodla" (WB-W27) |  |  |
+| 65 | Alfdis | STANDS |  |  | Alfdis Konalsdottir and Alfdis Gamlisdottir in Landnamabok; in Laxdaela saga the wife of Olafr feilan (a name-study site; a names site) (WB-W25) |  |  |
+| 66 | Bodvildr | NOT FOUND |  |  | no historical bearer (WA-W5); its legend not reached by a search (F8) |  |  |
+| 67 | Drifa | NOT FOUND |  |  | no historical bearer (WA-W5); its legend not reached by a search (F8) |  |  |
+| 68 | Eir | LEAVES | (1) | a goddess of Gylfaginning 35 (a mythology encyclopaedia) (F7) | no woman so named (WA-W1, its reword) | Ingibjorg | Ingibjorg Finnsdottir, Thorfinn earl of Orkney's wife (an encyclopaedia) (WB-W33); POINT 4 |
+| 69 | Gondul | LEAVES | (1) (2) | a valkyrie alone (an encyclopaedia's list of valkyrie names) (WA-W3) | no woman so named (WA-W3) | Gerlog | Gerlog of Hillersjo, an 11th-century woman of several runestones (an encyclopaedia's "Gerlog and Inga") (F10); POINT 4 |
+| 70 | Hlif | NOT FOUND |  |  | nothing (WB-W26); a Norwegian encyclopaedia derives Liv from "the Norse name (H)lif" (WA-W9) |  |  |
+| 71 | Idunn | LEAVES | (6) a second spelling of 40 | NA-N3; the list itself | the same | Asfrid | Asfridr, Odinkarr's daughter, who raised the Hedeby stones DR 2 and DR 4 for her son King Sigtrygg after 934 (encyclopaedias) (F3); POINT 4 |
+| 72 | Jorunnaek | NOT FOUND |  |  | nothing in any spelling (WB-W28); its first six letters are 41, Jorunn |  |  |
+| 73 | Kraka | NOT FOUND |  |  | no historical bearer (WA-W5); its legend not reached by a search (F8) |  |  |
+| 74 | Lofthaena | NOT FOUND |  |  | nothing (WB-W27 and its reword) |  |  |
+| 75 | Mornir | NOT FOUND |  |  | nothing (WA-W4) |  |  |
+| 76 | Nott | LEAVES | (1) (2) | listed among the giants, in myth alone (an encyclopaedia) (WA-W4) | no use as a woman's name (WA-W4) | Gillaug | Gillaug, for whom her mother raised Uppland's U 489 (a university project on Viking women) (F6) |
+| 77 | Thrudr | LEAVES | (1) (2) | a valkyrie alone (WA-W3) | no woman so named (WA-W3) | Thorgunna | Thorgunna the Hebridean of Eyrbyggja saga, whose death begins the Froda wonders (a travel site; a study) (F4); POINT 4 |
+| 78 | Sigyn | LEAVES | (1) | a goddess of Skaldskaparmal 1 and the thulur (a mythology encyclopaedia; an encyclopaedia) (F7) | no woman so named (WA-W1) | Hrodny | Hrodny, Njall's concubine, mother of Hoskuldr Njalsson (encyclopaedias) (F19, F20); POINT 4 |
+| 79 | Geirthrudr | LEAVES | (5), thin | "originally a German female name", though it "already exists in Old Norse" (a Norwegian encyclopaedia) (WB-W29) | no Viking Age woman so named (WB-W29) | Gunnor | Gunnor, wife of Richard I of Normandy, died about 1031, her Danish birth contested (encyclopaedias) (F14); POINT 4 |
+| 80 | Hildr | LEAVES | (6) a second spelling of 20 | WA-W15; the list itself | the same | Ingirun | Ingirun(?), Hardr's daughter, of the lost stone U 605, bound for Jerusalem (an encyclopaedia), thin (F5) |
+| 81 | Menja | LEAVES | (2) | the giantess who turns the mill Grotti, in myth alone (an encyclopaedia) (WA-W4) | no use as a woman's name (WA-W4) | Gullaug | Gullaug, the mother who raised U 489, "probably" so called (a university project on Viking women), thin (F6) |
+| 82 | Rind | LEAVES | (1) | a goddess of the thulur (an encyclopaedia's "Aesir") (F7) | no woman so named | Hrefna | Hrefna, a woman of Laxdaela saga (a journal article), thin (WB-W34) |
+| 83 | Skadi | LEAVES | (1) | a goddess of Skaldskaparmal 33 (a mythology encyclopaedia) (F7) | no woman so named | Ingunn | Ingunn of Laxdaela saga (a Viking society's wiki), thin (WB-W36) |
+| 84 | Verdandi | LEAVES | (1) | a norn, "that which is becoming" (an encyclopaedia's "Norns") (F8) | no woman so named | Ashild | Ashildr, a wife of Harald Fairhair in Snorri's saga (an encyclopaedia), thin (F23) |
+| 85 | Gefjon | LEAVES | (1) | a goddess of Gylfaginning 35 and of Aegir's feast (a mythology encyclopaedia; an encyclopaedia's "Gefjun") (F7) | no woman so named | Hallkatla | Hallkatla of Droplaugarsona saga (a book on saga studies), thin (WB-W37) |
+
+The table writes Old Norse names in plain letters; the cells are named by index, and several stand in the source with
+accents and the letters eth and thorn.
+
+STAND ON RECALL (22): 0 Astrid, 3 Gudrun, 4 Helga, 5 Ingrid, 6 Sigrid, 7 Thyra (on four Danish runestones, WB-W38), 9
+Ragnhild (the Glavendrup stone, F6), 12 Asa, 15 Alfhild, 16 Bergljot, 17 Dalla, 21 Inga (Gerlog's daughter, F10), 28
+Ranveig, 30 Thordis, 32 Vigdis, 33 Asdis, 34 Bera, 38 Hallgerd (F2), 39 Hildigunn, 42 Kolfinna, 48 Tofa, 61 Thorbjorg.
+
+POINT 4, ONE FAMOUS WOMAN'S WHOLE NAME, AMONG THE NAMES THAT STAND: 7 Thyra, 38 Hallgerd, 39 Hildigunn and 48 Tofa
+(RECALLED), 19 Geira and 41 Jorunn (searched). Seventeen swaps bear POINT 4 (1, 2, 11, 18, 24, 26, 29, 37, 45, 50, 56,
+68, 69, 71, 77, 78, 79); sixteen do not. NOT FOUND ROWS: eighteen (10, 22, 35, 49, 52, 53, 54, 57, 59, 63, 64, 66, 67,
+70, 72, 73, 74, 75), and no sourced spare is left for them: should the chair move any on its shape (72 most of all),
+swaps are owed by a later reader. Six swaps are thin (80, 81, 82, 83, 84, 85), each resting on one weak reading.
+
+THE QUERIES (the words of this seat's briefs; each helper's rewords as it reported them):
+- WA: W1 goddesses as Viking Age women's names (reworded: theophoric personal names, scholarship) | W2 Freyja, "lady" |
+  W3 valkyries and norns | W4 giantesses | W5 legendary women | W7 Nerthus | W8 Walpurga, Valborg | W9 Liv | W10 Edda |
+  W11 Eilifr | W12 Eivor | W13 Estrid and Astrid | W14 Unnr and Audr | W15 Hild and Hildr | W16 Solveig | W17 Dagny |
+  W18 Valdis, Magnhildr | W19 Ljot | W20 Olof as a man's and a woman's name
+- WB: W21 Bodil | W22 Katla | W23 Geira | W24 Jora, Ragna, Kjara | W25 Borgny, Dyrfinna, Isgerdr, Alfdis | W26 Grima,
+  Hlif | W27 Rodla, Vidr, Lofthaena (reworded once) | W28 "Jorunnaek"; Jorunn skaldmaer | W29 Geirthrudr | W30 Oddny,
+  Kolfinna, Bergljot | W31 to W40 the swaps: Gunnhildr, Thora, Gyda | Gudridr, Freydis, Thjodhildr | Ingibjorg,
+  Hallveig, Steinunn | Thorgerdr, Hrefna, Thuridr, Halla | Gyridr, Tola, Gunnborga, Asfridr (reworded: the Gripsholm
+  stone) | Signy, Gro, Jofridr, Ingunn, Thorunn | Ragnfridr, Thorkatla, Arnbjorg, Herdis, Ketilbjorg | the common names
+  of the runestones | Ingigerdr, Gytha, Bergthora, Asgerdr | Thorhildr, Ulfhildr, Valgerdr, Ragnheidr
+- THIS SEAT: F1 Tora Torbergsdatter, Gunnor, Thjodhildr | F2 Bergthora, Steinunn Refsdottir, Asgerdr | F3 Asfridr,
+  Gyrid, Thorunn hyrna | F4 Thorgunna, Thorhildr, Hrefna | F5 Ingirun, Gunnvor, Holmfridr | F6 Ragnhildr of Glavendrup,
+  Gillaug, Ragnfridr | F7 the goddesses of Gylfaginning | F8 the norns; Bodvildr, Kraka, Drifa | F9 Yrsa | F10 women
+  who raised runestones: Gerlog, Inga, Estrid | F11 the female settlers of Landnamabok | F12 Tora Torbergsdatter | F13
+  Asta Gudbrandsdatter; Ulvhild | F14 Gunnor | F15 the Dynna stone | F16 Gyrid | F17 Ulvhild | F18 Asgerdr | F19, F20
+  the women of Njals saga | F21 Holmfrid | F22 Yngvildr (12th-century; not used) | F23 Tora Mosterstong, Snaefridr,
+  Ashildr

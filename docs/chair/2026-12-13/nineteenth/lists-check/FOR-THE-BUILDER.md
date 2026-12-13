@@ -176,6 +176,9 @@ sourced spares, Phye, Pheretime and Thargelia, read here in the order the entry 
 Each swap keeps the ending of the cell it replaces (a vowel for a vowel, a consonant for a consonant). Not moved: five
 NOT FOUND cells (1, 10, 11, 19, 26). The readings and two joins of each swap are in `REPORT.md`, in its section.
 
+SIGNED BY THE CHAIR, N-50 point 6 on the record, by pointer to this file at `1aeff36674ee`: the 13 cells as tabled,
+built with the cultures' next brief.
+
 | index | the cell | kind | the swap |
 |---|---|---|---|
 | 3 | Agios | (7) (8) | Aigos |
@@ -197,6 +200,10 @@ NOT FOUND cells (1, 10, 11, 19, 26). The readings and two joins of each swap are
 Every swap begins with a consonant, since 18 of the 30 first halves end in a vowel. Not moved: one NOT FOUND cell (11);
 six cells that stand and begin with a vowel are named in the report with their joins, as are the two joins of one word
 twice.
+
+SIGNED BY THE CHAIR, N-50 point 6 on the record, by pointer to this file at `1aeff36674ee`: the 17 cells as tabled,
+built with the cultures' next brief; the six cells that begin with a vowel and the two joins of one word twice are
+named there and not moved.
 
 | index | the cell | kind | the swap |
 |---|---|---|---|
@@ -224,6 +231,10 @@ The age asked: the Viking Age. Not moved: eight NOT FOUND cells (17, 49, 54, 57,
 named in the report. Index 46 is marked AT THE AGE'S EDGE: if the chair reads the age to take in a king who reigned from
 about 1079, it stays and its swap is not built. A swap marked POINT 4 is one famous man's name alone, for the guard; nine
 names that stand are marked so in the report.
+
+SIGNED BY THE CHAIR, N-52 point 6 on the record, by pointer to this file at `5615fbc468`: 30 swaps built, with the
+cultures' next brief. INDEX 46 STANDS AND ITS SWAP (Einar) IS NOT BUILT: by the chair's reckoning a man who reigned from
+about 1079 was born within the age. The guard's rows marked here join the guard's list (N-52 point 6 (b)).
 
 | index | the cell | kind | the swap |
 |---|---|---|---|
@@ -258,3 +269,50 @@ names that stand are marked so in the report.
 | 92 | Myrkjartan | (5) | Arnor (POINT 4) |
 | 95 | Sigmundr | (6) of 53, thin | Eyvind (POINT 4) |
 | 99 | Yngvi | (1), thin | Thorgeir (POINT 4) |
+
+## `src/data/namingData.js`, `norse.femaleNames` (the women's given names; 33 of 86 leave), LISTS CHECK 2
+
+The age asked: the Viking Age. Not moved: eighteen NOT FOUND cells (10, 22, 35, 49, 52, 53, 54, 57, 59, 63, 64, 66, 67,
+70, 72, 73, 74, 75), for which no sourced spare is left. Index 40 STANDS against N-25 point 4 (f) (women of the age bore
+it); index 14 stands beside 0 as two forms of one name in the age's own records. A swap marked POINT 4 is one famous
+woman's name alone, for the guard; a swap marked thin rests on one weak reading.
+
+N-52 point 6 (c), ON THE RECORD BEFORE THIS LIST WAS SENT: N-25 point 4 (f) is corrected by name; "Idun" is a woman's
+name of the age, its cell stands, and of its two spellings one is kept. This table keeps 40 and moves 71. Not yet
+signed.
+
+| index | the cell | kind | the swap |
+|---|---|---|---|
+| 1 | Brynhild | (2) | Gunnhild (POINT 4) |
+| 2 | Freya | (1) | Gudrid (POINT 4) |
+| 8 | Liv | (4), thin | Gyda |
+| 11 | Yrsa | (2) | Asta (POINT 4) |
+| 18 | Edda | (3) (2) (4) | Thjodhild (POINT 4) |
+| 24 | Lofn | (1) | Thorgerd (POINT 4) |
+| 25 | Magnhild | (4) (5), thin | Holmfrid |
+| 26 | Nanna | (1) | Ingigerd (POINT 4) |
+| 29 | Sif | (1) | Hallveig (POINT 4) |
+| 36 | Eilif | (9) a man's name | Thurid |
+| 37 | Frigg | (1) | Bergthora (POINT 4) |
+| 44 | Nerthus | (1) (5) | Thorunn |
+| 45 | Olof | (9) a man's name | Asgerd (POINT 4) |
+| 47 | Skuld | (1) (2) | Steinunn |
+| 50 | Walpurga | (5) (7) | Ulfhild (POINT 4) |
+| 51 | Audr | (6) one name with 31 | Geirrid |
+| 56 | Hervor | (2) | Freydis (POINT 4) |
+| 58 | Jarnsaxa | (1) (2) | Gunnvor |
+| 60 | Mist | (1) (2) | Tola |
+| 62 | Unnr | (6) a second spelling of 31 | Thora |
+| 68 | Eir | (1) | Ingibjorg (POINT 4) |
+| 69 | Gondul | (1) (2) | Gerlog (POINT 4) |
+| 71 | Idunn | (6) a second spelling of 40 | Asfrid (POINT 4) |
+| 76 | Nott | (1) (2) | Gillaug |
+| 77 | Thrudr | (1) (2) | Thorgunna (POINT 4) |
+| 78 | Sigyn | (1) | Hrodny (POINT 4) |
+| 79 | Geirthrudr | (5), thin | Gunnor (POINT 4) |
+| 80 | Hildr | (6) a second spelling of 20 | Ingirun (thin) |
+| 81 | Menja | (2) | Gullaug (thin) |
+| 82 | Rind | (1) | Hrefna (thin) |
+| 83 | Skadi | (1) | Ingunn (thin) |
+| 84 | Verdandi | (1) | Ashild (thin) |
+| 85 | Gefjon | (1) | Hallkatla (thin) |

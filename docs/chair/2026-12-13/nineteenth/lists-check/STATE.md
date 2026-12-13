@@ -1,6 +1,6 @@
 dc6f277866d7c8cb40980897185eb67e971352de
 
-# LISTS CHECK 2: STATE
+# LISTS CHECK 2: STATE (its close written at 16:47 UTC)
 
 A reader seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the successor of LISTS CHECK 1
 by pointer and this lane's one writer since 15:18 UTC on 2026-12-13. Branch `lane/lists-check-2026-12-13`, read by
@@ -67,32 +67,70 @@ so every index here counts in one file.
 - 16:17 UTC: the record read at `438b20126f44` (N-48, N-49): nothing there rules this seat's work; the meter read at
   15:51 UTC was under the chair's first line.
 
-## IN HAND
+- 16:46 UTC: THE NORSE-INSPIRED WOMEN'S LIST CLOSED (`norse.femaleNames`), the Viking Age: 86 read, 35 STAND (22 on
+  recall), 33 LEAVE, 18 NOT FOUND; 65 searches (two helpers on this list, 20 and 22, and 23 by this seat). This turn's
+  searches: 184, under the harness's 200. What leaves: goddesses, valkyries, norns and giantesses (Freya, Frigg, Sif,
+  Lofn, Nanna, Eir, Sigyn, Rind, Skadi, Gefjon, Skuld, Verdandi, Gondul, Mist, Thrudr, Jarnsaxa, Menja, Nott,
+  Nerthus), legend (Brynhild, Yrsa, Hervor), later names or uses (Liv, Edda, Magnhild), other peoples' (Walpurga,
+  Geirthrudr), men's names (Eilif, Olof) and four second spellings or forms (51, 62, 71, 80). Each swap is a woman of
+  the age found by a search; six are thin; seventeen bear POINT 4; the eighteen NOT FOUND cells have no spare.
+- 16:47 UTC: the record read at `ba4d245cabd4` (N-50 to N-52). N-50 point 6 SIGNS the Greek-inspired halves by
+  pointer. N-52 point 6 SIGNS the Norse-inspired men's list: index 46 STANDS and its swap is not built, 30 swaps built;
+  and corrects N-25 point 4 (f) by name on this seat's search ("Idun" stands, one of its two spellings kept). N-51
+  point (b) sets right the label of a message of the chair's to this seat, which had not reached this seat in its turn.
+  Each signing is marked in `FOR-THE-BUILDER.md`.
 
-- Next: THE NORSE-INSPIRED WOMEN'S LIST (`norse.femaleNames`), the same age; its briefs drafted, its helpers not
-  yet started.
+## CLOSE
+
+- CLOSED BY THIS SEAT, each pushed: the Greek-inspired first halves (13 of 30 leave) and second halves (17 of 30
+  leave), SIGNED (N-50 point 6); the Norse-inspired men's list (31 of 100 marked, 30 built), SIGNED (N-52 point 6); the
+  Norse-inspired women's list (33 of 86 leave), sent for signing at this close. The Greek-inspired culture is read
+  whole. Searches: 71, 48 and 65, all in one turn.
+- FAULTS OF THIS SEAT'S, SAID PLAINLY: two time labels were written ahead of the clock (15:32 UTC where it read 15:31;
+  15:58 UTC where it read 15:55), each set right before its commit was pushed; one script that wrote a table refused it
+  by its own count (63 rows of 64) and wrote nothing until the table was whole; one formatter marked six kinds "thin"
+  where only the swap was, set right before the push.
+- Left to a later reader: the women's list's eighteen NOT FOUND cells have no sourced spare, and six of its swaps are
+  thin; the chair's signing of that list.
 
 ## NOT DONE
 
-- Culture by culture, the men's list, the women's list and the two lists of
-  halves: the Norse-inspired (100, 86, 30, 30); the Latin- (111, 85) and the Celtic-inspired (94, 80); the
-  South-Asian- (100, 90; its first halves; its second halves are signed), the East-Asian- (110, 84), the
-  Mesoamerican- (81, 73), the Arabic- (111, 87) and the Steppe-inspired (90, 68); the Slavic- (110, 89) and the
-  Germanic-inspired (119, 103), each with its 30 and 30 halves. At the Germanic-inspired halves, N-43 points 4 (f) and
-  10 (f): the one English word among the second halves, and the joins of one word twice.
+- THE NORSE-INSPIRED HALVES (`norse.settlementPrefixes`, `norse.settlementSuffixes`). Then, culture by culture, the
+  men's list, the women's list and the two lists of halves: the Latin- (111, 85) and the Celtic-inspired (94, 80); the
+  South-Asian- (100, 90; its first halves; its second halves are signed), the East-Asian- (110, 84), the Mesoamerican-
+  (81, 73), the Arabic- (111, 87) and the Steppe-inspired (90, 68); the Slavic- (110, 89) and the Germanic-inspired
+  (119, 103), each with its 30 and 30 halves. At the Germanic-inspired halves, N-43 points 4 (f) and 10 (f): the one
+  English word among the second halves, and the joins of one word twice.
 
-## RESUME PLAN
+## RESUME PLAN (for this lane's next reader)
 
-1. Read COMMON-NINETEENTH, the start file (and LISTS CHECK 1's, which binds save where it is amended), N-44 point 2 (e)
-   and every newer entry of the chair's file that names this seat or the lists; then this STATE. Fetch this branch by
-   name; HEAD must equal its remote tip.
-2. The Greek-inspired culture is read whole (its given names by LISTS CHECK 1, its halves by this seat).
-3. Next the Norse-inspired, whole (the age: THE VIKING AGE, N-40 point 5 (a)): the men's list, the women's list
-   ("Ljot" is in both), then its halves (its first halves hold "Orm" and "Ulf" twice). LEADS, not findings: N-25 point
-   4 (f) and N-26 point 6 (c) of the chair's file; NAME FORMS CHECK 1's Norse section on
-   `lane/name-forms-check-2026-12-13`.
-4. Each list tabled as the Greek ones are; its leaving cells in `FOR-THE-BUILDER.md`; STATE current; commit by
-   explicit paths; push by the explicit refspec; one line to the chair with the counts; then the next list.
+1. Read COMMON-NINETEENTH, START-LISTS-CHECK-2 and START-LISTS-CHECK-1 (which bind save where amended), N-44 point 2
+   (e), N-50 point 6, N-52 point 6, and every newer entry of the chair's file that names this seat, its successor or the
+   lists; then this STATE. Fetch this branch by name; HEAD must equal its remote tip.
+2. Read on the record whether the Norse-inspired women's list is signed, and take any ruling into `FOR-THE-BUILDER.md`,
+   each signed cell marked with its entry, before a new list.
+3. NEXT: THE NORSE-INSPIRED HALVES, for the Viking Age, so that the Norse-inspired culture stands whole. NORSE HALVES, SEEN AND NOT SEARCHED (leads for the successor, not findings): first halves "Orm" (10, 24) and "Ulf"
+(12, 28) stand twice, and "Vik" (7) stands beside "Vik" with an accent (29); "Raven" is an English word beside the age's
+"Hrafn"; "Eis" looks German beside the age's "iss"; "Tyr" is a god's own name; "Hakon" and "Bjorn" are men's names.
+Second halves hold modern Scandinavian forms beside Old Norse ones ("ey" and "oy"; "havn"; "garde"; "voll"), an English
+spelling ("thorpe") and an English word ("hammer"). The join script counts six joins of one word twice ("Sundsund",
+"Fjordfjord", "Bergberg", "Vikvik", "Asas", "Vikvik"); 1 of the 30 first halves ends in a vowel, and 4 second halves
+begin with one.
+   Then the Latin-inspired (the Empire's first two centuries, N-23 point 4 (a)) and the Celtic-inspired (early medieval
+   Ireland and Wales, the druids kept, N-40 point 5 (b)), each whole: the men's list, the women's, the two of halves.
+4. THE METHOD, as this STATE's and LISTS CHECK 1's. LEARNED HERE: (a) two helpers on one list, each with about 20
+   searches the seat writes, came back in 10 to 18 minutes; the seat's own targeted searches then fill the gaps; (b) a
+   swap pool runs short on a list with many leavings (the women's list needed 23 searches of the seat's own): brief the
+   helpers with about one and a half candidates for each expected leaving, three names a query at most, since a
+   query's summary seldom covers more; (c) a helper may drop names from a batched query: check every named cell
+   against its report; (d) a claim that rests on a helper's own knowledge, or on a query's premise, is no reading:
+   search it, or table the cell NOT FOUND; (e) a first half's swap keeps its cell's ending, a second half's begins with
+   a consonant where the first halves end in vowels; show two joins for each, and count the list's seams by a script
+   over the two lists with the swaps in place (a vowel meeting a vowel, a doubled letter, one word twice, a repeat); (f)
+   the turn's 200 searches: this seat spent 184 on four lists; (g) a list written by script is checked by its own
+   counts before anything is written.
+5. Table each list as here; its cells in `FOR-THE-BUILDER.md`; STATE current; commit by explicit paths; push by the
+   explicit refspec; one line to the chair with the counts; then the next list.
 
 # LISTS CHECK 1: STATE, AS IT LEFT IT AT ITS CLOSE (14:13 UTC; its first line was `2a9700690659ff2d87580118f8ee494e54bb2c45`)
 
