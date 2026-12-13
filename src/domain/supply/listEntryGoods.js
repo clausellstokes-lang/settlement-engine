@@ -56,11 +56,40 @@ export function catalogueEntryOfId(id) {
 }
 
 /**
+ * ONE READING OF A VALUE THAT CARRIES A GOOD'S OWN ID (ENGINE STEP 7, unit 2 (a2) (ii); the chair's ruling of 05:00 UTC on
+ * 2026-12-13, N-12): a string `supply.<key>`, or an object whose `id` is one (a keyed reader's node or channel good), is
+ * its good by its key, and its label is never matched. Any other value answers null.
+ * @param {unknown} value @returns {EntryGood | null}
+ */
+export function ownGoodOf(value) {
+  const id = typeof value === 'string' ? value : (value && typeof value === 'object' ? /** @type {{ id?: unknown }} */ (value).id : null);
+  if (typeof id !== 'string' || !id.startsWith(OWN_GOOD_ID_PREFIX)) return null;
+  const own = ownGoodOfKey(id.slice(OWN_GOOD_ID_PREFIX.length));
+  if (!own || typeof value === 'string') return own;
+  const v = /** @type {{ label?: unknown, name?: unknown }} */ (value);
+  return { ...own, sourceLabel: String(v.label || v.name || own.label) };
+}
+
+/**
+ * A good's id as a reader compares it: a value carrying a good's own id is that id, never re-read by its label; any other
+ * value as the catalogue reads it today. The one `goodId` of the world pulse's readers (N-12 (ii)).
+ * @param {unknown} value @returns {string | null}
+ */
+export function keyedGoodId(value) {
+  const id = typeof value === 'string' ? value : (value && typeof value === 'object' ? /** @type {{ id?: unknown }} */ (value).id : null);
+  if (typeof id === 'string' && id.startsWith(OWN_GOOD_ID_PREFIX)) return id;
+  const good = normalizeGood(/** @type {GoodInput} */ (value));
+  return good ? good.id : null;
+}
+
+/**
  * The catalogue's goods an entry of a trade list means: one per good it names, keyed, in the order the goods' table
  * resolves them, no id twice; an entry that names no good, as the catalogue reads it today.
  * @param {GoodInput} value @returns {EntryGood[]}
  */
 export function catalogueGoodsOfEntry(value) {
+  const own = ownGoodOf(value);
+  if (own) return [own];
   const goods = typeof value === 'string' ? goodsOfListName(value) : null;
   if (!goods) {
     const good = normalizeGood(value);

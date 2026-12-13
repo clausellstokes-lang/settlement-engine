@@ -34,9 +34,8 @@
  * Mounted nowhere on the OFF path ⇒ byte-identical.
  */
 
-import { normalizeGood } from '../region/goodsCatalog.js';
 // ENGINE STEP 6 unit 2 (a1), the chair's principle (E-141 point 5 (a); N-7): a list's entry is read as its goods, keyed
-import { catalogueGoodsOfEntry, catalogueEntryOfId, OWN_GOOD_ID_PREFIX } from '../supply/listEntryGoods.js';
+import { catalogueGoodsOfEntry, catalogueEntryOfId, keyedGoodId } from '../supply/listEntryGoods.js';
 import { foodLedger } from '../foodLedger.js';
 import { deriveMilitaryCapacity } from './militaryStrength.js';
 import { supplyCompleteness } from './supplyCompleteness.js';
@@ -48,9 +47,7 @@ const codepoint = (/** @type {string} */ a, /** @type {string} */ b) => (a < b ?
 
 /** Canonical good id for a label/object, or null. @param {any} v @returns {string|null} */
 function goodId(v) {
-  if (typeof v === 'string' && v.startsWith(OWN_GOOD_ID_PREFIX)) return v; // a good's own id (N-7) is already its key
-  const good = normalizeGood(v);
-  return good ? good.id : null;
+  return keyedGoodId(v); // ENGINE STEP 7 (a2) (ii), N-12: one reading at the door; a good's own id is never re-read by its label
 }
 
 // The confirmed trade carriers that count as a "trade tie" — the same set the

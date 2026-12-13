@@ -9,6 +9,12 @@ import { catalogueGoodsOfEntry, catalogueGoodsIntersect, catalogueEntryOfId } fr
 import { goodIdsOf, goodLabelOf } from '../../src/domain/worldPulse/routeNetworkFlowsMaterial.js';
 import { normalizeGood } from '../../src/domain/region/goodsCatalog.js';
 import { deriveTradeLinks } from '../../src/domain/region/tradeLinks.js';
+import { ownGoodOf, keyedGoodId } from '../../src/domain/supply/listEntryGoods.js';
+import { commodityTradeSalience } from '../../src/domain/worldPulse/tradeSalience.js';
+import { supplyCompleteness } from '../../src/domain/worldPulse/supplyCompleteness.js';
+import { readFileSync } from 'node:fs';
+import { goodClassOf } from '../../src/domain/worldPulse/beliefScarcity.js';
+import { arteryGoodId } from '../../src/domain/worldPulse/routeNetworkConsumersInterdiction.js';
 
 const ids = (/** @type {string} */ e) => catalogueGoodsOfEntry(e).map((g) => g.id);
 const neighbour = (/** @type {string[]} */ exports, /** @type {string[]} */ imports = []) => ({
@@ -60,5 +66,41 @@ describe('the world pulse follows the keyed reading (routeNetworkFlowsMaterial)'
   });
   test('a good\'s own id reads back as its printed name', () => {
     expect(goodLabelOf('supply.herbs')).toBe('Herbs');
+  });
+});
+
+describe('(a2) (ii): one reading at the door of a value that carries a good\'s own id (N-12)', () => {
+  const hides = { id: 'supply.raw_hides', label: 'Raw hides' };
+  test('a string or an object carrying a good\'s own id is its good by its key; its label is never matched', () => {
+    expect(normalizeGood(hides)?.id).toBe('textiles');
+    expect(keyedGoodId(hides)).toBe('supply.raw_hides');
+    expect(keyedGoodId('supply.raw_hides')).toBe('supply.raw_hides');
+    expect(ownGoodOf(hides)).toEqual(expect.objectContaining({ id: 'supply.raw_hides', label: 'Raw hides', sourceLabel: 'Raw hides' }));
+    expect(ids(/** @type {never} */ (hides))).toEqual(['supply.raw_hides']);
+    expect(keyedGoodId('Salt')).toBe(normalizeGood('Salt')?.id);
+  });
+  test('tradeSalience: a channel carrying a good\'s own id carries that good (suppliersInto)', () => {
+    const settlement = { economicState: { primaryExports: [hides] } };
+    const snapshot = { channels: [{ from: 's', to: 'b', type: 'trade_dependency', status: 'confirmed', strength: 0.8, goods: [hides] }], settlements: [], byId: new Map([['s', { id: 's', settlement }], ['b', { id: 'b', settlement: { economicState: { primaryImports: [hides] } } }]]) };
+    expect(commodityTradeSalience(snapshot, {}, 'b', 's', 'supply.raw_hides')).not.toBeNull();
+  });
+  test('supplyCompleteness: a good\'s own id is never its label\'s loose match (a seller of Textiles supplies no raw hides)', () => {
+    const snapshot = { settlements: [], byId: new Map([['s', { id: 's', settlement: { economicState: { primaryExports: ['Textiles'] } } }]]) };
+    expect(supplyCompleteness(snapshot, 's', 'supply.raw_hides')).toBe(0);
+    expect(supplyCompleteness(snapshot, 's', hides)).toBe(0);
+    expect(supplyCompleteness(snapshot, 's', 'Textiles')).toBeGreaterThan(0);
+  });
+  test('a handed-on own id: the artery names it as itself, the belief classes it by its good\'s bucket (the walk, N-12)', () => {
+    expect(arteryGoodId('supply.candles')).toBe('supply.candles');
+    expect(goodClassOf('supply.herbs')).toBe('raw_material');
+    expect(arteryGoodId('Salt')).toBe(normalizeGood('Salt')?.id);
+  });
+  test('the three readers\' goodId is the door\'s, and none re-reads a value by the canonicaliser itself', () => {
+    for (const f of ['tradeSalience', 'tradeWar', 'supplyCompleteness']) {
+      const src = readFileSync(new URL(`../../src/domain/worldPulse/${f}.js`, import.meta.url), 'utf8');
+      const body = src.slice(src.indexOf('function goodId('), src.indexOf('}', src.indexOf('function goodId(')));
+      expect(body).toContain('return keyedGoodId(');
+      expect(body).not.toContain('normalizeGood');
+    }
   });
 });

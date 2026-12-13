@@ -21,7 +21,8 @@
  * iteration — every scan is a reduce/filter over an array, order-independent.
  */
 
-import { normalizeGood } from '../region/goodsCatalog.js';
+// ENGINE STEP 7 unit 2 (a2) (ii), N-12: a value carrying a good's own id is read at the door
+import { keyedGoodId } from '../supply/listEntryGoods.js';
 import { deriveAllSupplyChainStates } from '../supplyChainState.js';
 
 // ── Per-snapshot memo (perf, determinism-preserving) ────────────────────────
@@ -79,8 +80,7 @@ function clamp01(value) {
  * @param {any} value
  */
 function goodId(value) {
-  const good = normalizeGood(value);
-  return good ? good.id : null;
+  return keyedGoodId(value); // ENGINE STEP 7 (a2) (ii), N-12: one reading at the door; a good's own id is never re-read by its label
 }
 
 /**
