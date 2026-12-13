@@ -61,7 +61,8 @@ for (const k of cultures) {
     const c = H[h.name];
     if (!c) { missing.push(`${k}: house "${h.name}"`); continue; }
     if (!P.RULES[c.rule]) throw new Error(`${k}: "${h.name}" has an unknown rule ${c.rule}`);
-    const cell = c.rule === 'NEW' ? 'PROPOSED' : c.rule === 'RULED' ? 'RULED' : 'TODAY';
+    // the first reader's convention: a verdict that prints as today (a RULED cell "as today" included) is a TODAY cell
+    const cell = c.rule === 'NEW' ? 'PROPOSED' : c.rule === 'RULED' && c.to && c.to !== todayLabel ? 'RULED' : 'TODAY';
     if (c.rule === 'NEW' && !c.to) throw new Error(`${k}: NEW "${h.name}" names no word`);
     const to = c.to || todayLabel;
     const shown = c.to ? seam.institutionHouseLabel(c.to) : todayShown;
@@ -96,8 +97,8 @@ for (const k of cultures) {
         ? { rule: own.rule, why: `follows its house (${own.rule})` }
         : { rule: 'SAME', why: renamed.length ? `its house prints ${renamed.map((n) => `"${seam.institutionHouseLabel(P.HOUSES[k][n].to)}"`).join(', ')}; the title reads true beside it` : "follows its house; the title is plain English for that world's keeper" };
     }
-    const cell = c.rule === 'NEW' ? 'PROPOSED' : c.rule === 'RULED' ? 'RULED' : 'TODAY';
     const proposed = `${c.title || shownTitle} | ${(c.honorifics || [honor]).join(', ')}`;
+    const cell = c.rule === 'NEW' ? 'PROPOSED' : c.rule === 'RULED' && proposed !== today ? 'RULED' : 'TODAY';
     rows.push(['face', k, shelf, face, names.join('; '), today, today, cell, proposed, proposed, c.rule, expand(c.why)]);
     tally[`${k}|face|${c.rule}`] = (tally[`${k}|face|${c.rule}`] || 0) + 1;
   }

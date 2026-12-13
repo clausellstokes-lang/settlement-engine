@@ -14,7 +14,8 @@ again from the repository root after `npm ci`. "Banked" means the census plan's 
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Arabic-inspired | 18: Government 6, Infrastructure 9, Economy 1, Entertainment 2 | 29 (2: the market squares) | 166 | 27 | 9 | 29 | 4 | 5 | exit 0 | 53 of 207 | 33 of 60 |
 | Mesoamerican-inspired | 25: Government 3, Infrastructure 9, Economy 5, Crafts 2, Religious 3, Criminal 1, Entertainment 2 | 29 (0; the rookery has no counterpart; the doge's face judged wrong) | 140 | 7 | 48 | 29 | 4 | 8 | exit 0 | 93 of 326 (the canoe yard NOT PRINTABLE YET) | 33 of 55 |
-| Steppe-inspired | not yet read | | | | | | | | | | |
+| Steppe-inspired | 18: Government 7, Infrastructure 7, Economy 1, Religious 1, Entertainment 2 | 29 (0) | 182 | 12 | 8 | 29 | 4 | 5 | exit 0 | 67 of 213 | 62 of 82 |
+| all three | 61 NEW houses, 18 NEW faces; one NOT PRINTABLE YET | 87 (2 judged wrong, one face judged wrong) | 488 | 46 | 65 | 87 | 12 | 18 | exit 0 over 1,401 rows | 213 of 746 | 128 of 197 |
 
 The verdicts are the start file's seven. NEW: a proposed name. RULED: a cell the record already rules (N-11 point 5,
 N-12 point 4); it stands, and is judged beside it. SAME: that world's own name for it is the plain word. NOWORD: that
@@ -378,13 +379,136 @@ Stories in Red and Black (2000). MAP: the popol nah (the Maya "mat house" or cou
 Barbara Fash, where the districts' representatives may have met); the calmecac (the priests' school, its books, songs and
 count of years, which Sahagun called a monastery, a friar's analogy).
 
+## THE STEPPE-INSPIRED
+
+Read in the age its profile evokes: "Herds and caravans, part settled and part on the move, held together by clans",
+where "clan leaders, assemblies, military followings, trade brokers, and appointed governors negotiate authority". The
+lord's card prints "Khan" and the monarch's "Great Khan" (N-12 point 5 (e)); the khan's camp-court's own word, the ordu,
+is not printed, since its English child "horde" reads as a mob (bar (c)). The steppe has the herds, the horse, the
+caravan and the relay post as its own, so most of its houses stay SAME, and strongly.
+
+### THE NEW CELLS, shelf by shelf, old beside new
+
+| shelf | house (prints today) | new | why, in one line | source, graded | its face | lines (of read) |
+|---|---|---|---|---|---|---|
+| Government | Lord's reeve ("Lord's overseer") | Khan's overseer | the khan set an overseer over each subject place (darughachi, basqaq: the one who presses the seal); "overseer" is their English | Allsen 1987; Halperin 1985, RECALLED | the reeve prints "the overseer"; reads true | 0 of 5 |
+| Government | Lord's steward | Khan's steward | the khan's steward gathered the dues of his household's lands and herds | Allsen 1987, RECALLED | the steward (RULED) | 7 of 14: rents to dues, the manor's and the noble's to the khan's, "bound village" to "subject village" |
+| Government | Lord's appointee | Khan's appointee | a town was held for the khan by his appointed overseer or governor | Allsen 1987, RECALLED | NEW: "the khan's appointee" (Lord's Agent kept) | 3 of 10 |
+| Government | Noble governor | Great Khan's governor | the great cities were governed for the great khan by his governors, never as a noble's fief | Allsen 1987; Morgan 1986, RECALLED | the governor | 10 of 14 |
+| Government | Town council | Clan council | the town's council was its clans' heads sitting together (profile: "Clan leaders, assemblies") | Golden 1992, RECALLED | NEW: "the first of the clans" | 5 of 14 |
+| Government | Democratic assembly | Great assembly | the clans' great assembly (quriltai) chose the khan and decided war and law; not democratic, as only the clans' heads and the nobles sat | Morgan 1986, RECALLED | NEW: "the speaker of the great assembly" | 11 of 16: the citizens and the voters to the clans' heads, "Citizen registration" to "Clan rolls" |
+| Government | Royal seat | Great Khan's court | the great khan's seat was his court and camp | Morgan 1986, RECALLED | the monarch (Great Khan, RULED) | 7 of 14: the crown to the great khan, "a viceroy" to "a governor" |
+| Infrastructure | Town hall | Overseer's hall | the town's business (census, dues, the post) sat with the khan's overseer | Allsen 1987, RECALLED | none | 1 of 12 |
+| Infrastructure | City hall | Governor's hall | a city's business sat in the hall of the khan's governor | Allsen 1987, RECALLED | none | 3 of 16 |
+| Infrastructure | Palace/government complex | Palace | the khans built palaces in their capitals; "government complex" is a modern phrase | Rubruck 1255, RECALLED | none | 0 of 11 |
+| Infrastructure | Courthouse | Judge's court | the khans kept judges (jarghuchi) in courts of their own | Morgan 1986, RECALLED | NEW: "the judge" | 3 of 13 |
+| Infrastructure | Multiple courthouses | Judges' courts | as the rung below | as above | NEW: "the chief judge" | 3 of 5 |
+| Infrastructure | Multiple court buildings | High courts | a great judge sat over the khans' judges | Morgan 1986, RECALLED | NEW: "the chief judge" | 4 of 11 |
+| Infrastructure | Advanced water infrastructure | Great waterworks | canals, wells and cisterns of the great river cities; "infrastructure" is a word of 1927 | OED 1927, RECALLED | none | 4 of 11: aqueducts to canals |
+| Economy | International trade center | Foreign merchants' hall | foreign merchants kept halls of their own in the khans' trade cities | Allsen 1987; Bentham 1789, RECALLED | the exchange master | 1 of 5 |
+| Religious | Wayside shrine | Wayside cairn | the steppe's wayside shrine was a cairn of stones at a pass or a crossroads, each traveller adding a stone | Heissig 1980, RECALLED | none | 5 of 18: the parish's edge to the settlement's, the shrine to the cairn |
+| Entertainment | Brothel (red light district) | Brothel quarter | "red light district" is a phrase of the 1890s | MAP: red light | the madam | 0 of 12 |
+| Entertainment | Red light district | Pleasure quarter | as above | MAP: red light | the district madam | 0 of 12 |
+
+No row is NOT PRINTABLE YET: 67 of the 213 lines of the 18 carry a word the new name leaves, each with its twin, and every
+line was read by hand. The "Great Khan's" names lean on the monarch's ruled honorific; the "Khan's" names on the lord's.
+
+### THE RULED CELLS, JUDGED
+
+29 houses, every one JUDGED RIGHT: the house of worship's rungs (as today: many adopted faiths), the great and grand
+sanctuaries ("major sanctuaries", profile), the burial rungs and the burial mounds, the Druid Circle, the mare's-milk
+house, the relay inn (strongly: the khans' relay stations changed horses on every road), the market squares (as today:
+the herders' market was an open ground at the town's edge; "bazaar" is the oasis towns' word, not the herders'), the
+daily and district markets, the aqueduct, the mercenary hall, the hall and the college of music, the wrestling school,
+the great arena, the vintner without a counterpart (wine was drunk at the khans' courts but not made; "Wine merchant",
+N-12 point 5 (d)'s candidate, would change the house's work), the labour house, the message loft.
+
+### THE CELLS THAT STAY, BY VERDICT
+
+NOWORD, 12: the merchant guilds, three (ortogh, the merchants' partnerships with the khans' houses, not a guild); the post
+relay station (yam, the khans' relay post: and English hears a root); the craft guilds, three, and every guild of a craft
+(the khans' artisans worked in workshops under overseers). NOCOUNTER, 8: the peat cutter and the maltster (kept); the
+foundling home (a child without kin was taken into the clan); the mayor and council and the two guild governments; the
+theatres, two (the epic singers sang in the tent and the camp). SAME, 182, among them the herds, the horses, the stables,
+the caravanserai, the pack animals, the furriers, the bowyers (the composite bow), the boots, the tallow-chandler, the
+monastic house (the adopted faiths kept monasteries in the khans' towns, their monks written of at the khans' own court:
+N-12 point 4 (f) answered; Rubruck 1255) and the printing house (the Uyghur scribes printed from blocks and wooden type).
+The fuller stays: the steppe's own felt-making is its like, but a felt-maker's lines would change the house's work. GAME,
+29; STAPLE, 4.
+
+### THE FACES
+
+185: RULED 23 (all judged right), SAME 127, GAME 23, NOCOUNTER 5, STAPLE 2, NEW 5: the lord's appointee ("the khan's
+appointee"), the first councillor ("the first of the clans"), the speaker of the assembly ("the speaker of the great
+assembly"), the magistrate ("the judge"), the chief magistrate ("the chief judge"). FOR THE CULTURES' LANE: the
+honorifics First of the Clans, Judge, Chief Judge.
+
+### COUNTS BY SHELF AND VERDICT (houses)
+
+| shelf | NEW | RULED | SAME | NOWORD | NOCOUNTER | GAME | STAPLE |
+|---|---|---|---|---|---|---|---|
+| Economy (80) | 1 | 7 | 66 | 5 | 1 | 0 | 0 |
+| Crafts (55) | 0 | 1 | 42 | 7 | 1 | 0 | 4 |
+| Religious (24) | 1 | 13 | 8 | 0 | 1 | 1 | 0 |
+| Government (20) | 7 | 0 | 10 | 0 | 3 | 0 | 0 |
+| Infrastructure (22) | 7 | 2 | 13 | 0 | 0 | 0 | 0 |
+| Defense (19) | 0 | 1 | 18 | 0 | 0 | 0 | 0 |
+| Criminal (22) | 0 | 1 | 17 | 0 | 0 | 4 | 0 |
+| Entertainment (16) | 2 | 4 | 8 | 0 | 2 | 0 | 0 |
+| Magic, Adventuring, Exotic (24) | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
+| all 282 | 18 | 29 | 182 | 12 | 8 | 29 | 4 |
+
+### THE COLLISIONS' RUN, OVER THE WHOLE TABLE
+
+The first reader's `cn-collisions.mjs` over all 1,401 rows, exit 0 in every culture: Arabic-inspired 38 changed cells,
+Mesoamerican-inspired 44, Steppe-inspired 34; no clash in a tier block, no name equal to a key, a label, a services key or
+a service's name, no face clash. A CORRECTION OF MY OWN, said aloud: the table tool first wrote a ruled cell "as today"
+with the cell RULED, where the first reader's convention writes TODAY; the collision tool then compared the
+Steppe-inspired house of worship's rungs with their own siblings' shared label and stopped (exit 1). The tool now writes
+TODAY for any verdict that prints as today; in the two cultures already pushed, 45 rows' cell column moved from RULED to
+TODAY, and no verdict, name or reason moved.
+
+### THE WEIGHT
+
+`tools/hn3-scan.mjs` over the banked 720 (82 Steppe-inspired births: T14 H11 V10 W13 C16 M18). A new name stands in 62 of
+the 82; a new face sits in 41.
+
+| new name | towns | new name | towns | new name | towns |
+|---|---|---|---|---|---|
+| Wayside cairn | T6 H3 V1 | Overseer's hall | W13 | Great waterworks | M18 |
+| Khan's overseer | T2 | Governor's hall | C16 M18 | Palace | M18 |
+| Khan's steward | H2 V1 | Judge's court | W4 | High courts | M18 |
+| Khan's appointee | W3 | Judges' courts | C16 | Foreign merchants' hall | M16 |
+| Clan council | W2 | Great Khan's governor | C4 M1 | Brothel quarter | C2 M11 |
+| Great assembly | C2 M1 | Great Khan's court | C1 M3 | Pleasure quarter | C12 M7 |
+
+Faces: the chief magistrate 34 towns, the magistrate 4, the lord's appointee 3. Towns whose stored lines carry a twinned
+word: the governor's hall 24 and 13, the waterworks 18, the high courts 18, the judges' courts 16, the overseer's hall 5,
+the wayside cairn 5, the Great Khan's governor 5 and 5, the judge's court 4, the Great Khan's court 4 and 4, the rest 1 to
+3. The two cultures read before stand as they were (33 of 60, 33 of 55).
+
+### THE CHAIR'S RULINGS MET, JUDGED
+
+- **N-18 point 4 (c): RIGHT, applied**; here it lands on the offices and the halls, because the steppe's economy is
+  already its own in plain words.
+- **N-11 point 5, N-12 point 4: all 29 cells RIGHT.**
+- **N-12 point 4 (f), the head monk: ANSWERED** (the adopted faiths' monasteries).
+- **N-12 point 5 (e), Khan for the lord and Great Khan for the monarch: RIGHT**, and the new names lean on both.
+
+### THE SOURCES FOR THIS CULTURE
+
+RECALLED: Thomas T. Allsen, Mongol Imperialism (1987); David Morgan, The Mongols (1986); Charles J. Halperin, Russia and
+the Golden Horde (1985); Peter B. Golden, An Introduction to the History of the Turkic Peoples (1992); Walther Heissig,
+The Religions of Mongolia (1980); William of Rubruck's account of his mission to the great khan (1253 to 1255; Jackson
+and Morgan's translation). MAP: "red-light district" (1894).
+
 ## APPENDIX: THE TOOLS AND HOW THEY RAN
 
 From the repository root, after `npm ci`, scratch outside the repository (each exited 0):
 1. The first reader's tools once at the base: `cn-inventory.mjs` (282 names, 180 families), `cn-table.mjs all` (6,071
    rows, sha256 equal to its pushed `TABLE.tsv`), `cn-collisions.mjs` (exit 0), `cn-lines.mjs`, `cn-scan.mjs r2`.
-2. `node docs/chair/2026-12-13/nineteenth/house-names-measure-3/tools/hn3-table.mjs <TABLE-2.tsv> arabic mesoamerican`:
-   934 rows (467 a culture); the tool refuses a house or a face without a verdict.
+2. `node docs/chair/2026-12-13/nineteenth/house-names-measure-3/tools/hn3-table.mjs <TABLE-2.tsv> arabic mesoamerican steppe`:
+   1,401 rows (467 a culture); the tool refuses a house or a face without a verdict.
 3. `node docs/chair/2026-12-13/nineteenth/culture-names-measure/tools/cn-collisions.mjs <TABLE-2.tsv>`: exit 0.
 4. `node .../house-names-measure-3/tools/hn3-lines.mjs <TABLE-2.tsv> --all <s>/lines-all.txt`: the lines above; every
    line of the renamed houses written out and read by hand.

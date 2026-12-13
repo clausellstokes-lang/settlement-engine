@@ -138,4 +138,50 @@ pigeon came with Europe), so the house has no counterpart there under either nam
 
 ## Steppe-inspired
 
-Not yet read.
+**The changes, old beside new.**
+
+| shelf | today | would print |
+|---|---|---|
+| Government | Lord's overseer (the thorp under a distant lord) | Khan's overseer |
+| Government | Lord's steward | Khan's steward |
+| Government | Lord's appointee | Khan's appointee |
+| Government | Noble governor | Great Khan's governor |
+| Government | Town council | Clan council |
+| Government | Democratic assembly | Great assembly |
+| Government | Royal seat | Great Khan's court |
+| Halls and courts | Town hall | Overseer's hall |
+| Halls and courts | City hall | Governor's hall |
+| Halls and courts | Palace/government complex | Palace |
+| Halls and courts | Courthouse | Judge's court |
+| Halls and courts | Multiple courthouses | Judges' courts |
+| Halls and courts | Multiple court buildings | High courts |
+| Water | Advanced water infrastructure | Great waterworks |
+| Trade | International trade center | Foreign merchants' hall |
+| Religion | Wayside shrine | Wayside cairn |
+| Entertainment | Brothel (red light district) | Brothel quarter |
+| Entertainment | Red light district | Pleasure quarter |
+
+With them: the magistrate becomes **the judge**, the chief magistrate **the chief judge**, the first councillor **the
+first of the clans**, the lord's appointee **the khan's appointee**.
+
+**Why, where it might surprise.**
+- **"Khan's" and "Great Khan's".** The lord's card in these towns already says "Khan", and the monarch's will say "Great
+  Khan" (already ruled). The houses would say the same as the people.
+- **The khan's overseer.** The khans put an overseer over every town they held; the word for him means exactly that. So
+  the lord's overseer becomes the khan's, and the town hall becomes the overseer's hall.
+- **The clan council and the great assembly.** Steppe peoples were ruled through their clans; their great assembly of
+  the clans' heads chose the khan and decided war. It was not democratic, so the word goes.
+- **The wayside cairn.** On the steppe a roadside shrine was a heap of stones at a pass or crossroads, and every
+  traveller added one.
+
+**Weighed and left as they are, and why.**
+- **Most of the steppe's houses already fit**: the herds, the horses, the stables, the caravanserai, the furriers, the
+  bowmakers, the bootmakers, the relay inns. They stay.
+- **"Horde"**, the khan's own word for his camp, is left out: in English it reads as a mob.
+- **The markets stay "market squares"**: the herders traded on open ground at the town's edge; "bazaar" belongs to the
+  oasis towns.
+- **The fuller stays**: felt-making is the steppe's own craft, but renaming the house would change what it does.
+- **The guilds and the relay post** keep their names: their own words (ortogh, yam) need explaining, and "yam" reads as
+  a vegetable.
+- **The monasteries stay**: the faiths the steppe adopted kept monasteries in its towns.
+- **Theatres and a foundling home**: none in that world; the names stay.

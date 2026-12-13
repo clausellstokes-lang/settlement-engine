@@ -60,6 +60,12 @@ export const SOURCES = Object.freeze({
   'boone2000': 'RECALLED: Elizabeth Hill Boone, Stories in Red and Black: Pictorial Histories of the Aztecs and Mixtecs (2000)',
   'map:popolnah': "MAP: a search on the popol nah: the Maya 'mat house' or council house (Copan, Structure 22A, Barbara Fash; Fash and others 1992), where the representatives of the residential districts may have met",
   'map:calmecac': "MAP: a search on the calmecac: the priests' school of noble and some common youths, books, songs and the count of the years; Sahagun himself called it a monastery, a friar's analogy",
+  'allsen1987': 'RECALLED: Thomas T. Allsen, Mongol Imperialism (1987)',
+  'morgan1986': 'RECALLED: David Morgan, The Mongols (1986)',
+  'halperin1985': 'RECALLED: Charles J. Halperin, Russia and the Golden Horde (1985)',
+  'golden1992': 'RECALLED: Peter B. Golden, An Introduction to the History of the Turkic Peoples (1992)',
+  'heissig1980': 'RECALLED: Walther Heissig, The Religions of Mongolia (1980)',
+  'rubruck1255': 'RECALLED: William of Rubruck, his account of the mission to the Great Khan, Jackson and Morgan trans. (1255)',
 });
 
 /** @typedef {{ rule: string, to?: string, why: string }} Cell */
@@ -424,8 +430,175 @@ const MESOAMERICAN = {
   'Charlatan fortune tellers': S('the readers of the book of days; plain'),
 };
 
+/* ---------------------------------------------------------------------------------------------------------------- */
+/* THE STEPPE-INSPIRED. "Herds and caravans, part settled and part on the move, held together by clans"; clan leaders, */
+/* assemblies, military followings, trade brokers and appointed governors (profile). Read in the age of the steppe's   */
+/* khanates; the lord prints Khan and the monarch Great Khan (N-12 point 5 (e)). "Horde", the khan's camp in its own   */
+/* tongue, is not printed: in English it reads as a mob.                                                               */
+/* ---------------------------------------------------------------------------------------------------------------- */
+const ST_TRADE = 'that world had the work and called it by its plain name';
+const ST_HERD = "the herds are the steppe's own (profile: 'Herds and caravans'); plain";
+const ST_COURT = "the khans kept judges (jarghuchi) who heard cases in their own courts; 'magistrate' is Rome's word [morgan1986]";
+
+const STEPPE = {
+  // ECONOMY (80)
+  'Subsistence farming': S("the settled hinge's fields (profile: 'traded grain'); plain"), 'Farmland': S('as the farming'),
+  'Common grazing land': S("the common pasture is the steppe's own (profile); plain"), 'Communal root cellar': S('a shared store; plain'),
+  'Fishing community': S('the river towns fished (profile: river town); plain'), "Fisher's landing": S(ST_TRADE), 'Fishmonger': S(ST_TRADE), 'Fish market': S(ST_TRADE),
+  'Shepherd collective': S(ST_HERD), 'Shepherd': S(ST_HERD), 'Dairy farmer': S("dairy (profile: foodways), mare's milk above all; plain"),
+  'Beekeeper': S(ST_TRADE), 'Wildfowler': S(ST_TRADE), "Woodcutter's camp": S(ST_TRADE), 'Charcoal burner': S(ST_TRADE),
+  'Peat cutter': X('no peat is cut in that world (CULTURE NAMES MEASURE 1, kept)'),
+  'Mine (open cast)': S(ST_TRADE), 'Mine': S(ST_TRADE), 'Stone quarry': S(ST_TRADE), 'Salt works': S('the salt lakes; plain'),
+  "Hunter's lodge": S('the great ring-hunt and the hunt with eagle and falcon; plain'), "Furrier's district": S('furs were the steppe\'s wealth and tribute; plain'),
+  'Periodic market': S("seasonal markets (profile); plain"), 'Weekly market': S('plain'),
+  'Daily markets': R(null, 'RULED as today (N-11 point 5); JUDGED RIGHT'), 'District markets (5-10)': R(null, 'RULED as today; JUDGED RIGHT'),
+  'Market square': R(null, "RULED as today (N-11 point 5); JUDGED RIGHT: the herders' market was an open ground at the town's edge, which 'market square' names fairly; 'bazaar' is the oasis towns' word, not the herders'"),
+  'Multiple market squares': R(null, 'RULED as today; JUDGED RIGHT, as the rung below'),
+  'Annual fair': S("the season's great gathering and horse fair (profile: 'regional gatherings'); plain"), 'Major annual fairs': S('as the fair'),
+  'International trade center': N("Foreign merchants' hall", "foreign merchants kept their own halls in the khans' trade cities (the Italians at the Black Sea ports under the khans); 'international' is a word of 1780 [allsen1987; bentham1789]"),
+  'Merchant guilds (3-8)': W("ortogh, the merchants' partnerships with the khans' houses, not a guild; needs a gloss [allsen1987]"), 'Merchant guilds (15-40)': W('as the rung below'), 'Merchant guilds (50-100+)': W('as the rung below'),
+  'Money changers': S('silver by weight changed hands at the caravan towns; plain'), 'Banking houses': S("the merchant partners lent the khans' silver; plain"), 'Banking district': S('as the banking houses'),
+  'Pawnbroker': S('plain'), 'Wayside inn': S(ST_TRADE), "Travelers' inn": S(ST_TRADE), 'Inn (multiple)': S(ST_TRADE), 'Inns and taverns (district)': S('plain'),
+  'Alehouse': R("Mare's-milk house", 'RULED (N-11 point 5 (b), N-12 point 4 (e)); JUDGED RIGHT: fermented mare\'s milk (profile)'), 'Ale house': R("Mare's-milk house", 'RULED as the Alehouse; JUDGED RIGHT'),
+  'Taverns (5-20)': S('a drinking house of milk-wine, mead and wine is a tavern in English'),
+  'Coaching inn': R('Relay inn', "RULED (N-11 point 5); JUDGED RIGHT, and strongly: the khans' relay stations changed horses on every road"),
+  'Caravanserai': S("that world's own word, which English already has (profile: caravans)"), 'Waystation': S('a halting place on the road; plain'),
+  "Caravaneer's post": S("caravans (profile); plain"), "Caravan masters' exchange": S("caravan brokerage (profile: exchange); plain"),
+  "Carriers' hiring hall": S('carters and camel men; plain'), "Carriers' guild": W("the carters' bands under their own heads; 'guild' says as much"),
+  'Pack animal trader': S('camels and horses (profile: exchange); plain'), 'Stable yard': S(ST_HERD), 'Stable master': S(ST_HERD), 'Stable district': S('the horse market (profile: horses); plain'),
+  'Beast trainers': S('trainers of eagles, falcons and horses; plain'),
+  'Post relay station': W("yam, the khans' relay post; needs a gloss, and English hears a root [morgan1986]"),
+  'River ferry': S(ST_TRADE), 'River boatyard': S(ST_TRADE), 'Shipyard': S('the river towns and the sea ports; plain'), 'Barge and river transport company': S('river boats on the great rivers; plain'),
+  'Docks/port facilities': S(ST_TRADE), "Harbour master's office": S(ST_TRADE), 'Toll bridge': S(ST_TRADE), 'Customs house': S("the khans' trade tax (tamgha) was taken at the customs; plain"),
+  'Town granary': S("traded grain stored (profile: 'traded grain'); plain"), 'City granaries': S('as the town granary'), 'State granary complex': S('as the town granary'),
+  'Merchant warehouses': S("storehouses (profile: 'storehouses'); plain"), 'Warehouse district': S('as the warehouses'),
+  'Public bathhouse': S("the khans' cities had their bathhouses; plain"), 'Slave market': S('captives were sold at the steppe\'s ports and towns; plain'), 'Slave market district': S('as the slave market'),
+  'Auction house': S('plain'), 'Assay office': S("silver ingots were weighed and tested; plain"), 'Mint': S('the khans struck coin in their cities; plain'), 'Mint (official)': S('as the mint'),
+  'Listening post': S("road news from the relay stations; plain"), "Chroniclers' exchange": S("the khans' chroniclers; plain"),
+  // CRAFTS (55)
+  'Access to external mill': c('STAPLE', null, RULES.STAPLE), 'Mill': c('STAPLE', null, RULES.STAPLE), 'Mills (2-5)': c('STAPLE', null, RULES.STAPLE),
+  'Maltster': X('no malt in that world (CULTURE NAMES MEASURE 1, kept)'),
+  'Resident smith (part-time)': S('smiths were honoured among the steppe peoples; plain'), 'Blacksmith': S('as the smith'), 'Blacksmiths (3-10)': S('as the smith'),
+  'Specialized metalworkers': S('gold, silver and bronze work; plain'), 'Jeweller': S(ST_TRADE), 'Luxury goods quarter': S('silks and gold brocades; plain'),
+  'Carpenter (part-time)': S('cart- and frame-makers; plain'), 'Carpenter': S('as the carpenter'), 'Carpenters (5-15)': S('as the carpenter'), 'Thatcher': S('reed roofs in the river towns; plain'),
+  'Cooper': S('a cooper is a cooper; mare\'s milk was kept in leather bags, and where the house stands is the roster\'s question'),
+  'Apothecary': S(ST_TRADE), 'Apothecary (established)': S(ST_TRADE), 'Apothecary district': S(ST_TRADE),
+  'Bowyer & fletcher': S("the composite bow was the steppe's own weapon; plain"), 'Bowyers & fletchers (guild)': W("the bowyers' band under its head; 'guild' says as much"),
+  'Sawmill': S(ST_TRADE), 'Sawmill (commercial)': S(ST_TRADE),
+  'Brewer': S('a millet beer (boza) was brewed among the Turkic peoples; plain'), 'Brewery': S('as the brewer'),
+  'Vintner': R(null, "RULED, no counterpart (N-12 point 4 (d)); JUDGED RIGHT: wine was drunk at the khans' courts but not made on the steppe; 'Wine merchant' would change the house's work"),
+  'Tannery': S("leather (profile: exchange); plain"), 'Tanners': S('as the tannery'), 'Tanner (established)': S('as the tannery'),
+  'Fuller': S("the settled hinge fulled its woven cloth; the steppe's own felt-making is the like, but a felt-maker's lines would change the house's work"),
+  'Dyer': S(ST_TRADE), 'Weavers/Textile workers': S(ST_TRADE), 'Potter': S(ST_TRADE), 'Brickmaker': S(ST_TRADE),
+  'Cobbler': S("the riders' boots; plain"), "Cobbler's guild": W("the bootmakers' band; 'guild' says as much"), 'Tailor': S('robes were cut and sewn; plain'), "Tailor's guild": W("the tailors' band; 'guild' says as much"),
+  'Butchers (3-8)': S("meat (profile: 'Mutton, horse and goat'); plain"), 'Bakers (5-15)': c('STAPLE', null, RULES.STAPLE),
+  'Smelter': S(ST_TRADE), 'Chandler': S('tallow from the flocks; plain'), 'Glassblower': S("glass was blown in the khans' cities; plain"), 'Glassmakers': S('as the glassblower'),
+  'Ropemaker': S('rope of hair and hide; plain'), 'Midwife': S(ST_TRADE), 'Woodcarver': S(ST_TRADE), 'Village scribe': S(ST_TRADE),
+  'Printing house': S('the Uyghur scribes printed from carved blocks and wooden type; plain'),
+  "Cartographer's workshop": S(ST_TRADE), "Cartographer's guild": W("the map-makers' band; 'guild' says as much"),
+  'Craft guilds (5-15)': W("the khans' artisans worked in workshops under overseers; no guild, and the word for those workshops needs a gloss [allsen1987]"), 'Craft guilds (30-80)': W('as the rung below'), 'Craft guilds (100-150+)': W('as the rung below'),
+  'Alchemist shop': S("alchemists of the east and the west came to the khans' courts; plain"), 'Alchemist quarter': S('as the shop'),
+  // RELIGIOUS (24)
+  'Wayside shrine': N('Wayside cairn', "the steppe's wayside shrine was a cairn of stones at a pass or a crossroads, each traveller adding a stone (the ovoo) [heissig1980]"),
+  'Access to parish church': R(null, "RULED as today ('Access to a house of worship', N-11 point 5); JUDGED RIGHT: many adopted faiths (profile)"), 'Parish church': R(null, 'RULED as today; JUDGED RIGHT'),
+  'Parish churches (2-5)': R(null, 'RULED as today; JUDGED RIGHT'), 'Parish churches (10-30)': R(null, 'RULED as today; JUDGED RIGHT'), 'Parish churches (50-100+)': R(null, 'RULED as today; JUDGED RIGHT'),
+  'Burial ground': R(null, 'RULED as today; JUDGED RIGHT'), 'Graveyard': R('Burial mounds', 'RULED (N-11 point 5); JUDGED RIGHT: the steppe raised mounds over its dead'),
+  'Parish burial grounds': R('Burial mounds', 'RULED; JUDGED RIGHT'), 'Burial grounds and charnel house': R('Great burial grounds', 'RULED; JUDGED RIGHT'), 'Cemetery network': R(null, 'RULED as today; JUDGED RIGHT'),
+  'Priest (resident)': S("a priest of the game's own gods; the face prints Shaman (N-12 point 5 (e))"),
+  'Monastery or friary': S("the adopted faiths kept monasteries in the khans' towns, and their monks are written of at the khans' own court; the seam's 'Monastic house' and the head monk read true (N-12 point 4 (f) answered) [rubruck1255]"),
+  'Multiple monasteries': S('as the monastic house'), 'Major monasteries (5-10)': S('as the monastic house'),
+  'Cathedral (10,000+ only)': R('Great sanctuary', "RULED (N-11 point 5): 'major sanctuaries' (profile); JUDGED RIGHT"), 'Great cathedral': R('Grand sanctuary', 'RULED; JUDGED RIGHT'),
+  'Small hospital': S("the settled cities under the khans kept hospitals; plain"), 'Major hospital': S('as the small hospital'), 'Hospital network': S('as the small hospital'),
+  'Almshouse': S('plain'), 'Foundling home': X('no foundling home: a child without kin was taken into the clan'),
+  'Druid Circle': R('Grove Circle', 'RULED (N-6 point 3); JUDGED RIGHT'), 'Elder Grove Council': G("the grove-keepers' council is the game's own order"),
+  // GOVERNMENT (20)
+  'Informal elder consensus': S('the elders decided by talk; plain'), 'Head-of-household consensus': S('plain'),
+  "Lord's reeve": N("Khan's overseer", "the khan set an overseer (darughachi, basqaq: both mean the one who presses the seal) over each subject place; 'overseer' is their English and the lord's card prints Khan [allsen1987; halperin1985]"),
+  'Household elder': S('plain'),
+  "Lord's steward": N("Khan's steward", "the khan's steward gathered the dues of his household's lands and herds; the lord's card prints Khan [allsen1987]"),
+  "Lord's appointee": N("Khan's appointee", "a town was held for the khan by his appointed overseer or governor; the lord's word is this world's [allsen1987]"),
+  'Noble governor': N("Great Khan's governor", "the great cities were governed for the great khan by his appointed governors, never as a noble's fief; the monarch's 'Great Khan' is ruled (N-12 point 5 (e)) [allsen1987; morgan1986]"),
+  'Village headman': S("the clan's or village's head (beg); plain"), 'Village reeve': S("the seam's 'Village overseer' reads plainly"),
+  'Town council': N('Clan council', "the town's council was its clans' heads sitting together (profile: 'Clan leaders, assemblies') [golden1992]"),
+  'City administration': S("the khans' clerks and officers; plain"), 'Village elder': S('plain'),
+  'Mayor and council': X('no mayor: a steppe town was held by the khan\'s overseer and its clans\' heads'),
+  'Guild governance': X('no guild ruled a town of that world'), 'Guild consortium': X('no guild ruled a city of that world'),
+  'Merchant oligarchy': S("trade brokers share authority there (profile: civicPattern); plain"),
+  'City-state government': S('the oasis cities ruled themselves under a steppe overlord; plain'),
+  'Democratic assembly': N('Great assembly', "the clans' great assembly (quriltai) chose the khan and decided war and law; not democratic, as only the clans' heads and the nobles sat (profile: 'assemblies') [morgan1986]"),
+  'Royal seat': N("Great Khan's court", "the great khan's own seat was his court and camp (ordu, whence English 'horde', which reads as a mob and is not printed); the monarch's 'Great Khan' is ruled [morgan1986]"),
+  'Town crier': S('heralds cried the khan\'s orders; plain'),
+  // INFRASTRUCTURE (22)
+  'Dwellings (1-8)': S('halls and felt tents (profile); plain'), 'Dwellings (5-25)': S('as the rung below'), 'Dwellings (15-100)': S('as the rung below'),
+  'Housing (75-650 households)': S('as the dwellings'), 'Housing (500-4000 households)': S('as the dwellings'), 'Housing (3500+ households)': S('as the dwellings'),
+  'Water source': S(ST_TRADE), 'Multiple water sources': S('wells and streams; plain'),
+  'Aqueduct or water system': R(null, 'RULED as today (N-11 point 5); JUDGED RIGHT'),
+  'Advanced water infrastructure': N('Great waterworks', "canals, wells and cisterns of the great river cities; 'infrastructure' is a word of 1927 [oed1927]"),
+  'Town hall': N("Overseer's hall", "the town's business (census, dues, the post) sat with the khan's overseer [allsen1987]; no commune kept a hall"),
+  'City hall': N("Governor's hall", "a city's business sat in the hall of the khan's governor [allsen1987]"),
+  'Palace/government complex': N('Palace', "the khans built palaces in their capitals; 'government complex' is a modern phrase [rubruck1255]"),
+  'Courthouse': N("Judge's court", ST_COURT), 'Multiple courthouses': N("Judges' courts", 'as the rung below'),
+  'Multiple court buildings': N('High courts', "a great judge sat over the khans' judges [morgan1986]"),
+  'Small prison/stocks': S("the wooden collar served as the stocks; plain"), 'Large prison': S('plain'), 'Massive prison': S('plain'),
+  'Workhouse': R('Labour house', 'RULED (N-12 point 4 (d)); JUDGED RIGHT'),
+  'Sewage system': S('plain'), 'Great library': S("the khans' archives and the adopted faiths' libraries; plain"),
+  // DEFENSE (19)
+  'Palisade': S('plain'), 'Palisade or earthworks': S("earthworks (profile); plain"), 'Town walls': S('plain'), 'City walls and gates': S('plain'), 'Massive walls and fortifications': S('plain'),
+  'Gates (if walled)': S('plain'), 'Household levy': S('plain'), 'Citizen militia': S("'mobile musters' (profile); plain"),
+  'Town watch': S("'Mounted patrols' (profile); plain"), 'Professional city watch': S('plain'), 'Village watch': S('plain'),
+  'Barracks': S('plain'), 'Garrison': S("'A small permanent guard' (profile); plain"), 'Multiple garrisons': S('plain'), 'Citadel': S("'A fortified trade station' (profile); plain"),
+  'Free company hall': R('Mercenary hall', 'RULED (N-11 point 5); JUDGED RIGHT'),
+  'Mercenary quarter': S('plain'), "Veteran's lodge": S('plain'), "Warden's Lodge": S('a warden of the wild; plain'),
+  // MAGIC, ADVENTURING, EXOTIC: the game's own
+  'Traveling hedge wizard': G("the like is the travelling shaman; the game's word reads plainer, and the priest's face already prints Shaman"), 'Hedge wizard': G('as the travelling one'),
+  "Wizard's tower": G('no like'), "Mages' guild": G('no like'), "Mages' district": G('no like'), 'Academy of magic': G('no like'), "Enchanter's shop": G('no like'),
+  'Scroll scribe': G("'scroll scribe' reads plainly"), 'Teleportation circle': G('no like'), 'Healer (divine, 1st level)': G("the game's own; its face's honorific is ruled"), 'Planar embassy': G('no like'),
+  "Adventurers' charter hall": G('no like'), "Multiple adventurers' guilds": G('no like'), 'Hireling hall': G('no like'), 'Hired blades': G('no like'),
+  'Dungeon delving supply district': G('no like'), "Sage's quarter": G("'sage' reads plainly"),
+  'Planar traders': G('no like'), 'Dragon resident': G('no like'), 'Golem workforce': G('no like'), 'Undead labor': G('no like'),
+  'Dream parlors (high magic)': G('no like'), 'Airship docking (high magic)': G('no like'), 'Message network (high magic)': G('no like (the relay post is the like)'),
+  // CRIMINAL (22)
+  'Local fence': S('plain'), 'Fence (word of mouth)': S('plain'), 'Outlaw shelter': S('plain'), 'Bandit affiliate': S('raiders of the road; plain'),
+  'Smuggling waypoint': S('plain'), 'Smuggling operation': S('plain'), 'Smuggling network': S('plain'), 'Street gang': S('plain'), 'Multiple criminal factions': S('plain'),
+  "Thieves' guild chapter": G("the game's own guild of thieves"), "Thieves' guild (powerful)": G('as the chapter'),
+  'Front businesses': S('plain'), 'Underground network': S('plain'), 'Underground city': G("the game's own"),
+  'Rookery': R('Message loft', 'RULED (N-12 point 4 (d)); JUDGED RIGHT as words'),
+  'Whisper market': S('plain'), 'Black market': S('plain'), 'Black market bazaar': S("'bazaar' is the word of that world's oasis towns, which English has"),
+  'Contract killer': S('plain'), "Assassins' guild": G("the game's own guild"), 'Kidnapping ring': S('plain'), 'Human trafficking network': S('plain'),
+  // ENTERTAINMENT (16)
+  'Village musician': S('the fiddle and the epic singer; plain'), 'Traveling performers': S('plain'),
+  'Theaters': X('no playhouse among the steppe peoples; the epic singers sang in the tent and the camp; the name stays'), 'Multiple theaters': X('as the theaters'),
+  'Opera house': R('Hall of music', "RULED (N-12 point 4 (d)); JUDGED RIGHT: the singers of the khan's court"),
+  'Bardic college': R('College of music', 'RULED (N-12 point 4 (d)); JUDGED RIGHT'),
+  'Gambling den': S('knucklebones and bets on horse races; plain'), 'Gambling halls': S('as the den'), 'Gambling district': S('as the den'),
+  'Brothel': S('plain'),
+  'Brothel (red light district)': N('Brothel quarter', "'red light district' is a phrase of the 1890s [map:redlight]"),
+  'Red light district': N('Pleasure quarter', "'red light district' is a phrase of the 1890s; the larger quarter with its music and shows [map:redlight]"),
+  'Fighting pits': S('wrestling and fighting for bets; plain'),
+  'Gladiatorial school': R('Wrestling school', 'RULED (N-11 point 5); JUDGED RIGHT: wrestling at the gatherings'),
+  'Colosseum/arena': R('Great arena', 'RULED (N-11 point 5); JUDGED RIGHT'),
+  'Charlatan fortune tellers': S('readers of the burnt shoulder-blade; plain'),
+};
+
 /** The words a NEW name leaves or denies in the house's lines, with the phrase that stands in their place. */
 export const LINE_TWINS = Object.freeze({
+  steppe: {
+    "Lord's reeve": [[/\breeve\b/i, 'overseer']],
+    "Lord's steward": [[/\bcollects rents\b/i, 'collects the dues'], [/\bthe rents\b/i, 'the dues'], [/\btakes in rent\b/i, 'takes in the dues'], [/\brental rolls\b/i, 'rolls of dues'], [/\bmanor authority\b/i, "the khan's authority"], [/\bthe manor's\b/i, "the khan's"], [/\bnoble authority\b/i, "the khan's authority"], [/\bthe noble's will\b/i, "the khan's will"], [/\bbound village\b/i, 'subject village'], [/\bbound to it\b/i, 'subject to it']],
+    "Lord's appointee": [[/\bnoble authority\b/i, "the khan's authority"], [/\bnoble warrant\b/i, "warrant from the khan"]],
+    'Noble governor': [[/\broyal or ducal appointee\b/i, "the great khan's appointee"], [/\bking or duke\b/i, 'the great khan'], [/\bnoble'?s? fief\b/i, "the great khan's charge"], [/\bthe crown or great noble house\b/i, 'the great khan or a great house'], [/\bNoble administration\b/, "Governor's administration"], [/\bNoble patronage\b/, "The governor's patronage"], [/\bnoble court circles\b/i, "the governor's audience"]],
+    'Town council': [[/\bA council of prominent citizens\b/, "A council of the clans' heads"], [/\bA loose council of leading citizens\b/, "A loose council of the clans' heads"], [/\bThe town's notables gather\b/, "The clans' heads gather"], [/\bMarket charter\b/, 'Market stalls'], [/\bthe charter, rolls, and civic archive\b/i, "the rolls and the town's records"]],
+    'Democratic assembly': [[/\bA citizen assembly\b/, 'The assembly of the clans'], [/\beligible voters\b/i, "the clans' heads"], [/\bEligible citizens\b/, "The clans' heads"], [/\bcitizen grievances\b/i, "the clans' grievances"], [/\bcitizens can speak\b/i, "the clans' heads can speak"], [/\bCitizen registration\b/, 'Clan rolls'], [/\bRegister as a citizen entitled to vote and hold property\b/, 'Enter the roll of the clans that sit'], [/\ban assembly of citizens\b/i, "an assembly of the clans' heads"], [/\bthose entitled to vote\b/i, 'those entitled to sit'], [/\bA citizens' assembly\b/, "The clans' assembly"]],
+    'Town hall': [[/\bbefore a magistrate\b/i, 'before a judge']],
+    'City hall': [[/\blower magistrates\b/i, 'lower judges'], [/\bImpressive civic building\b/i, "The hall of the khan's governor"]],
+    'Courthouse': [[/\bBorough court\b/i, "The judge's court"], [/\bThe borough's court\b/, "The judge's court"]],
+    'Multiple courthouses': [[/\becclesiastical\b/i, 'religious'], [/\bfor the church\b/i, 'for the faiths']],
+    'Multiple court buildings': [[/\becclesiastical\b/i, 'religious'], [/\blower magistrate courts\b/i, "lower judges' courts"]],
+    'Advanced water infrastructure': [[/\baqueducts\b/i, 'canals'], [/\bstandpipes\b/i, 'cisterns']],
+    'International trade center': [[/\binternational\b/i, 'foreign']],
+    'Wayside shrine': [[/\bat the parish edge\b/i, "at the settlement's edge"], [/\bleft at the shrine\b/i, 'left at the cairn'], [/\bthe edge of the parish\b/i, "the settlement's edge"], [/\bwhere the parish ends\b/i, 'where the settlement ends'], [/\bA small shrine by the road\b/, 'A small cairn by the road'], [/\bwayside shrine\b/i, 'wayside cairn']],
+    'Royal seat': [[/\bThe crown's own seat of government\b/, "The great khan's own court and seat"], [/\bin the crown's name\b/i, "in the great khan's name"], [/\broyal administration\b/i, "the great khan's administration"], [/\bthe crown\b/i, 'the great khan'], [/\bthrough a royal governor\b/i, 'through his governor'], [/\ba viceroy\b/i, 'a governor']],
+  },
   mesoamerican: {
     "Lord's steward": [[/\bcollects rents\b/i, 'collects tribute'], [/\bthe rents\b/i, 'the tribute'], [/\btakes in rent\b/i, 'takes in tribute'], [/\brental rolls\b/i, 'tribute rolls'], [/\bmanor authority\b/i, "the lord's authority"], [/\bthe manor's\b/i, "the lord's"], [/\bbound village\b/i, 'village bound in tribute']],
     'Town council': [[/\bA council of prominent citizens\b/, 'A council of the ward heads'], [/\bA loose council of leading citizens\b/, 'A loose council of the ward heads'], [/\bThe town's notables gather\b/, 'The ward heads gather'], [/\bMarket charter\b/, 'Market stalls'], [/\bthe charter, rolls, and civic archive\b/i, "the painted rolls and the town's records"]],
@@ -472,6 +645,30 @@ export const LINE_TWINS = Object.freeze({
 const f = (rule, title, honorifics, why) => Object.freeze({ rule, title: title ?? undefined, honorifics: honorifics ?? undefined, why });
 const RULED_FACE = (why) => f('RULED', null, null, why);
 export const FACES = Object.freeze({
+  steppe: {
+    'the lanista': f('RULED', 'the wrestling master', ['Wrestling Master'], 'RULED (N-11 point 5 (a)), with its house; JUDGED RIGHT'),
+    'the impresario': f('RULED', 'the master of the hall', ['Master of the Hall'], 'RULED, with its house; JUDGED RIGHT'),
+    'the alewife': f('RULED', "the mare's-milk seller", ["Mare's-Milk Seller"], 'RULED (N-11 point 5 (b)), with its house; JUDGED RIGHT'),
+    'the coaching-inn keeper': f('RULED', 'the relay-inn keeper', null, 'RULED, with its house; JUDGED RIGHT'),
+    'the doge': f('RULED', 'the first citizen', ['First Citizen'], 'RULED (N-11 point 5 (a)); JUDGED RIGHT for an oasis city'),
+    'the castellan': f('RULED', 'the keeper of the citadel', ['Keeper of the Citadel'], 'RULED; JUDGED RIGHT'),
+    'the horse-coper': f('RULED', 'the horse-dealer', ['Horse-Dealer'], 'RULED; JUDGED RIGHT'),
+    'the hospitaller': f('RULED', null, ['Keeper of the Sick'], 'RULED; JUDGED RIGHT'), 'the musician': f('RULED', null, ['Musician', 'Singer'], 'RULED; JUDGED RIGHT'),
+    'the healer': f('RULED', null, ['Healer'], 'RULED; JUDGED RIGHT'), 'the hedge wizard': f('RULED', null, ['Hedge Wizard'], 'RULED; JUDGED RIGHT'),
+    'the steward': f('RULED', null, ['Steward'], "RULED; JUDGED RIGHT; its house becomes the Khan's steward"), 'the mayor': f('RULED', null, ['Mayor'], 'RULED; its house has no counterpart there'),
+    'the workhouse master': f('RULED', 'the labour-house master', ['Labour-House Master'], 'RULED (N-12 point 4 (d)), with its house'),
+    'the rookery boss': f('RULED', 'the loft boss', ['Boss'], 'RULED (N-12 point 4 (d)), with its house'),
+    'the abbot': RULED_FACE("RULED (U1): the head monk; reads true beside the adopted faiths' monasteries (N-12 point 4 (f) answered)"), 'the senior abbot': RULED_FACE('RULED (U1), as the abbot'),
+    'the archdruid': RULED_FACE('RULED (U1): the grove keeper'), 'the grove elder': RULED_FACE('RULED (U1): Elder'),
+    'the bishop': RULED_FACE('RULED (CULTURE-TRUE 127): the chief priest'), 'the dean': RULED_FACE('RULED (CULTURE-TRUE 127): the senior priest'),
+    'the priest': RULED_FACE('RULED (N-12 point 5 (e)): Shaman stands'), 'the monarch': RULED_FACE("RULED (N-12 point 5 (e)): Great Khan and Great Khatun; the new 'Great Khan's' names lean on it"),
+    'the miller': f('STAPLE', null, null, "the mill's face by culture is the South Asian builder's (E-150 (b) U6)"),
+    "the lord's appointee": f('NEW', "the khan's appointee", ["Lord's Agent"], "with its house, the Khan's appointee; the ruled honorific Lord's Agent reads true"),
+    'the first councillor': f('NEW', 'the first of the clans', ['First of the Clans'], "with its house, the Clan council (honorific FOR THE CULTURES' LANE)"),
+    'the speaker of the assembly': f('NEW', 'the speaker of the great assembly', ['Speaker'], 'with its house, the Great assembly'),
+    'the magistrate': f('NEW', 'the judge', ['Judge'], "with its house, the Judge's court (honorific FOR THE CULTURES' LANE)"),
+    'the chief magistrate': f('NEW', 'the chief judge', ['Chief Judge'], "with its houses (honorific FOR THE CULTURES' LANE)"),
+  },
   mesoamerican: {
     'the lanista': f('RULED', 'the master of youths', ['Master of Youths'], "RULED (N-11 point 5 (a)), with its house, the Warriors' school; JUDGED RIGHT"),
     'the arena master': f('RULED', 'the ballcourt master', ['Ballcourt Master'], 'RULED, with its house, the Great ballcourt; JUDGED RIGHT'),
@@ -536,4 +733,4 @@ export const FACES = Object.freeze({
 });
 
 /** Per culture, the house cells. */
-export const HOUSES = Object.freeze({ arabic: Object.freeze(ARABIC), mesoamerican: Object.freeze(MESOAMERICAN) });
+export const HOUSES = Object.freeze({ arabic: Object.freeze(ARABIC), mesoamerican: Object.freeze(MESOAMERICAN), steppe: Object.freeze(STEPPE) });
