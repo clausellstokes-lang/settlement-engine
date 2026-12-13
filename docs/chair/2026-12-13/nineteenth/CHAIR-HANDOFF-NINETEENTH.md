@@ -954,3 +954,97 @@ They stand until an entry here rules otherwise.
   - 8. SHOWN TO THE OWNER WITH THIS ENTRY, with no question, each his to strike: the names for the six, with the
     Germanic choice named as his to say; the honorifics old beside new; the demand rows old beside new; the maize key;
     that no house is withheld from a culture. OWED TO HIM BEFORE ANYTHING OF POINT 6 IS BUILT: the sample people.
+
+- **N-13 PUSH 11 LANDED; NAME FORMS MEASURE 1 SEATED, THE COUNT IS SIX; SOUTH ASIAN BUILD 2'S U1b (3) READ AND
+  ACCEPTED, ITS THREE HOLDERS SIGNED, THE DOOR'S GUARANTEE DUE BEFORE U2; STAPLE BUILD 4'S UNIT 1 SIGNED: THE ONE HOME
+  OF THE FOOD SHARE STANDS, ITS STOP RULED, THE SUPPORT SHARE RULED IN; LOOK PEOPLE CHECK 1'S ROWS BY LABEL: THE
+  SWITCH OF PEOPLE IS OWED BEFORE RELEASE (written 05:41 UTC on 2026-12-13).**
+  - 1. PUSH 11 LANDED at 05:34 UTC: the record's remote equal to its head at `05ebff4b2c2f` (N-12). The hook exited 0.
+    NAME FORMS MEASURE 1 SEATED at 05:35 UTC, `session_01FbPLbbxs4BgJny3VCgDz4R`, a reader at the highest effort; its
+    branch `lane/name-forms-measure-2026-12-13` was absent on the remote at seating and is made at `557ffc64f225`. THE
+    COUNT IS SIX: SOUTH ASIAN BUILD 2, STAPLE BUILD 4, SERVER-VEIL 23, ENGINE STEP 7, LOOK PEOPLE CHECK 1 and NAME
+    FORMS MEASURE 1.
+  - 2. SOUTH ASIAN BUILD 2, U1b's THIRD PART, `b81fcc0092` (24 files), READ BY THE CHAIR line by line, source and
+    tests, before the seat's own message came. ACCEPTED AS BUILT. Every change is a read at print through the leaf;
+    nothing stored moves. Red first, 10 of 24 at its base; two plants out with the file's hash equal; the Germanic
+    control unmoved on every row. In its field of 120 births, the church's and the druid's words in the 66
+    South-Asian-inspired births fall from 255 lines in 37 towns to 38 lines in 20, and what is left is U1c's.
+    - (a) ITS WORDS, old beside new in the table at the end of this point, each the owner's to strike; the chair
+      strikes none. They print in a town of the five only.
+    - (b) ITS THREE HOLDERS ARE SIGNED under the deferral (the ruled change is E-157 point 4 (b) and N-6; old beside
+      new by the seat's own table; the diff read): `displayEconFlowsMagicFood`, `displayEconStoresFacetTimber` and the
+      chip case of `tailDisplayCivic2Batch2` each take the line their town prints now. Tests only, one commit apart, a
+      dated note on each that names this entry; no test's intent moves.
+    - (c) THE DOOR'S GUARANTEE IS DUE NOW (N-11 point 6). The seat's one function that prints a house's name by
+      culture is the door's first commit in fact, though it was built before the guarantee reached the seat. ORDERED:
+      one commit, red first, BEFORE U2, proved by execution in each of the five cultures and in a blend, for the form
+      that function prints today. If the seat cannot read the message that holds the particulars, it stops and says
+      so.
+    - (d) NAMED BY THE SEAT AND NOT BUILT: every other caller of the label seam that prints a house's name, by file.
+      They are the batches of CN-4 (N-12 point 4 (g)). Its list of church words seen outside the ruled residue is
+      U1c's (N-12 point 5 (a)).
+
+| old (stored) | new, in a town of the five |
+|---|---|
+| the senior abbot; the senior abbess; the abbot; the abbess; the archdruid (a tie's label and sentence, Traditions, the patron line, the cast of tonight, a voice's byline) | the head monk; the head nun; the head monk; the head nun; the grove keeper |
+| Druidic cultivation supplements depleted farmland (and every chain note that opens "Druidic") | The grove keepers' cultivation supplements depleted farmland |
+| by druidic provision; Druidic provision makes up; druidic provision covers; food (druidic provision) | by grove provision; Grove provision makes up; grove provision covers; food (grove provision) |
+| Clustered around church and green | Clustered around temple and green; where the village holds no house of worship: Clustered around the green |
+| Church and green above the tideline | Temple and green above the tideline; else: A green above the tideline |
+| A clearing settlement: church, green, and | A clearing settlement: temple, green, and; else: A clearing settlement: a green, and |
+| church sway; church guidance (the governing chip) | temple sway; temple guidance; else: faith sway; faith guidance |
+| Indulgences and dispensations (a service) | Absolutions and grants |
+| tithes on one side, debts and contracts on the other. Church land exemptions and the church's rules on lending are a standing grievance with the merchants. | offerings on one side, debts and contracts on the other. The temples' land exemptions and their rules on lending are a standing grievance with the merchants. |
+| Druid Circle (the house's name, on six surfaces and in the dossier's search) | Grove Circle |
+
+  - 3. STAPLE BUILD 4, UNIT 1, THE ONE HOME OF THE FOOD SHARE, `d973f18b3` (its message of 05:36 UTC, FOR SIGNING,
+    with a STOP). SIGNED. Read by the chair: its three source files line by line, its test's shape, and its proof
+    whole by section, with every moved figure sized by a script of the chair's own: no pound moves by more than one; a
+    stored share moves by a point or two, and by six at most in a thorp that eats 16 lb a day.
+    - (a) AS BUILT, and as N-11 point 7 (b) worded it: the writer publishes whole pounds that add up, and what
+      rounding leaves over goes into the largest source; it makes the share once, at least one where a whole pound is
+      uncovered; the record stores it; the food view prints the record's pounds and share; the summary prints the
+      share it is handed and divides nothing. No new stored field. Red first, 8 of 8 at its base; four plants, each
+      red, the file's hash equal after each.
+    - (b) OVER THE 1,245 PLACES, by its tools: the three shares disagree in none, where they disagreed in 87; of the
+      919 places that grow less than they need, the pounds add up in every one. THE BAND MOVES IN NONE AND THE
+      PROSPERITY IN NONE. The stored gap moves in 46, each from none to one, the floor. The record's grown, bought and
+      magic shares move in 126. The page's uncovered pounds or share move in 189, its other pounds in 210. 14 food
+      issues move by one pound. 65 summary lines move, and 5 of them change form: four places read self-sufficient
+      where they read supported, their provision having been rounding alone; one thorp reads a strain where it read
+      supported, its record being a pound short.
+    - (c) 14 PLACES NEWLY HOLD A HOOK, the moderate gap's ("The settlement grows less food than it eats, and a
+      merchant has offered to make up the difference for a price that is not paid in coin."). JUDGED RIGHT BY THE
+      CHAIR, with the hook's rule read in source: each of the 14 stands at or below Pressured by its own band, grows
+      less than it eats by the writer's pounds, and can be reached by a merchant; the old view's rounding hid the
+      pound that the hook's own rule reads.
+    - (d) THE THREE PINS ARE SIGNED: `tailDefecon5RecordCures` (a metropolis's 2,035 lb to 2,034; a thorp's 1 lb to 2
+      lb, the writer's true gap) and `economicsFoodBalanceRowOneHome` (15 to 16; the parts now add up, which is the
+      cure). Tests only, one commit apart, dated notes.
+    - (e) ITS STOP, `hookTruthAtBirth`, RULED by N-10 point 7 (c): THE MOVED CASE IS SIGNED. The golden port village's
+      true form is the strain's, which states no count of hooks. The case asserts the stored count where the summary's
+      form states one; where the form states none it asserts that, and pins the village's own line. THE TEST MUST
+      STILL PROVE A COUNT SOMEWHERE: the note names one golden whose form states a count.
+    - (f) THE SUPPORT SHARE IS RULED IN, found by the seat beside its unit and not cured: the support form prints that
+      support covers none of the need, in two places, before and after. A SMALL COMMIT OF ITS OWN, RED FIRST, BEFORE
+      U5: THE SUPPORT SHARE TAKES THE SAME HOME AND THE SAME FLOOR. The writer makes it once from its whole pounds, at
+      least one where a whole pound is covered; the summary prints what it is handed. Its proof: the two places by
+      name, and every summary line that moves over the 1,245; a band or a form that moves elsewhere is a stop.
+    - (g) Then U5, with the maize key alone (N-12 point 5 (c)).
+  - 4. LOOK PEOPLE CHECK 1'S ROWS, BY LABEL; its messages hold the rest and nothing of them goes into a file. At its
+    step (i), on a case set of its own: P2 STANDS; P3 STANDS; P4 STANDS; P6 STANDS. P1: A FIND, RULED BY MESSAGE; its
+    cure is the first unit of the people's next builder, red first on the reader's cases. P5, THE LIVE TAB: DOES NOT
+    STAND; RULED BY MESSAGE. THE SWITCH OF PEOPLE TO THE TWIN IS OWED BEFORE RELEASE, after P1's cure, and the
+    reader's cases are its proof; if the switch cannot land, the live tab is cured in place as a unit of its own. Its
+    step (ii) is to come. ASKED OF IT: its case set and host pushed as tools that a builder on another account can run
+    from the guarantee's sentence alone; and one line at its close on whether the cause is the people's alone.
+  - 5. THE ORDER OF PLACES, amended from N-12 point 7 (c). In LOOK PEOPLE CHECK 1's place when it closes: THE PEOPLE'S
+    BUILDER, briefed by pointer and by guarantee (P1's cure, then the switch). OWED AND NOT YET SIZED: a reader of the
+    same row for every other tab, sized by the reader's closing line. The rest as N-12 has it.
+  - 6. SHOWN TO THE OWNER WITH THIS ENTRY, with no question: the table of point 2; the food share's moved figures of
+    point 3 (b) and (c); and, in his chat alone, what point 4's two rows mean.
+  - 7. A CORRECTION OF THE CHAIR'S OWN TIMES (rules 18 and 29). Two of its messages carry a time written without the
+    clock: the one to STAPLE BUILD 4 that signs unit 1 says 05:47 UTC, and the one to LOOK PEOPLE CHECK 1 that rules
+    its rows says 05:50 UTC. By the clock's own reads on either side, both went between 05:38 and 05:41 UTC. Their
+    rulings stand as this entry words them. From here a message of the chair's carries a time only where the clock was
+    read for it.
