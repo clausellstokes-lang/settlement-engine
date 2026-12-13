@@ -119,6 +119,21 @@ git rev-parse HEAD at seating: 51338672964e4756e3199e828818090548390a2e
   - `tests/generators/foodBaseNumbers.test.js`, the isolated forest town's band: old `'pressured'`, new `'importDependent'`.
   - Both files 31 of 31.
 
+## THE THREE FOOD SHARES MEASURED (N-10 point 7 (b)): MEASURED, NOTHING CURED
+
+- The chair's rulings on step 1b (N-10 point 7, by message at 04:23 UTC): (a) the reader's test (iii) STANDS (the land in
+  an ordinary year), so long as no printed line of the reader's says a substitute place is fed this year: in U5 every
+  line the reader prints for a substitute place is checked, U3's trace line first, and worded as what the place lives
+  on; (b) a measure first, pushed alone: where the record's stored gap, the view's printed share and the summary's
+  printed share do not all agree; the chair rules the one home, and the cure is a unit of its own; (c) `hookTruthAtBirth`
+  stands red until that cure; if it then reds only because the true form carries no count of hooks, the seat stops with
+  the test's own words; (d) the order: the merge, this measure, the re-pin, then U5.
+- `N10-SHARES-MEASURE.md`, tool `tools/n10-food-shares.mjs`, over the 720 and the golden corpus (1245 places): the
+  three shares disagree in 87. By pattern: the strain form, all three above 0 but not equal, 32; the dependency form,
+  the record 0 and the view above 0, 28; the strain form, the record 0 and the view and summary above 0, 12 (the golden
+  village of step 1b among them); not viable, record and view unequal, 8; the strain form with the view above 0 and the
+  summary printing 0%, 6; the support form, the record above 0 and the view 0, 1.
+
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 3)
 
 - Signed by the chair under the deferral: U4 whole and its figures; the two pins above (N-9 point 4 (b) to (d)).
@@ -153,9 +168,12 @@ A successor starts here alone. Read COMMON (`docs/chair/2026-12-13/nineteenth/CO
    above). `foodBaseNumbers` and `close7FoodFact` are green with the pins.
 3. AS PUSHED by this seat: step 1, the citation `cd9be397ba`; U4 again `fd071771d5` (accepted with `8a002f4e11`); step 1b
    `aafac7e6ac` (the chair's word on test (iii) asked); the merge of `c96026e7cf` at `9858ae511` with STATE `5292aa5f0f`;
-   the pins `3db2a585c`; this close.
-4. FIRST, READ THE RECORD for the chair's word on step 1b's table (the reader's test (iii): the land's ordinary harvest
-   against the year's record) and on the "0% of daily food need remains uncovered" summary: a ruling binds before U5.
+   the pins `3db2a585c`; STATE `c788cafb5e`; the measure of the three food shares (N-10 point 7 (b)) and this close.
+4. FIRST, READ THE RECORD for the chair's ruling on the home of the one food share (N-10 point 7 (b), on
+   `N10-SHARES-MEASURE.md`): its cure is a unit of its own, built where the chair orders it, its lines old beside new;
+   then `hookTruthAtBirth` as N-10 point 7 (c) rules. The reader's test (iii) stands (N-10 point 7 (a)); in U5, check
+   every line the reader prints for a substitute place (U3's trace line, "This <tier> feeds itself from what its own
+   land gives.", first) and word it as what the place lives on.
 5. U5, THE MIX, THE HULLER AND MAIZE, as STAPLE BUILD 1's step 4 below and the start file's step 4, keyed BY CULTURE BY
    TABLE from its first commit (N-8 point 6 (b)):
    - the wet ground for the rice-leaning keys `east_asian` and `south_asian` (E-150 point 3 (a)): riverside, coastal and
