@@ -32,7 +32,8 @@ is judged only as plausible or not.
 | greek | 8, and GR-K added (N-29 point 4 (c), CHECK 2) | 3 | 2, and GR-K | 3 (THE BLEND OF TWO AGES; THE PAIRING; THE MARK OF A GENERATION) | 0 |
 | east_asian (CHECK 2) | 14 | 2 | 9 | 1 (E-CL THE CLOISTERED, the Chinese block) | 2 (EC2-W; EJ2-W, women's forms) |
 | south_asian (CHECK 2) | 10 | 1 | 7 | 2 (THE PAIRING, "-devi"; THE PLACE WORDS, "-ganj") | 0 |
-| mesoamerican, arabic, steppe | NOT YET READ; see STATE | | | | |
+| mesoamerican (CHECK 2) | 9 | 2 | 7 | 0 (MZ1's number word named for the chair) | 0 |
+| arabic, steppe | NOT YET READ; see STATE | | | | |
 
 ## GERMANIC-INSPIRED (`germanic`), CLOSED (08:28 UTC, its commit)
 
@@ -832,3 +833,71 @@ this seat's S4 and S5 as run):
 - D18: Sanskrit names in -pura -patna -ghat -ganj map ...
 - S4: Chola inscription architect "Kunjara Mallan Raja Raja Perunthachan" craftsman title in name taccan carpenter kollan smith
 - S5: medieval Indian inscriptions artisans named by their craft, e.g. "the goldsmith", "the oilman", in temple donation records 10th 11th century
+
+## MESOAMERICAN-INSPIRED (`mesoamerican`), READ BY NAME FORMS CHECK 2, CLOSED (11:25 UTC)
+
+THE FORMS AS RULED: NAME FORMS MEASURE 3's table (its REPORT, MESOAMERICAN, at `81a063a3f9c5`), accepted by N-19 point 8
+with its (c) three blocks by the town's seed (Nahua and Maya two fifths each, Zapotec one fifth), (e) a day name in
+plain English, a number word and one of the twenty day signs, and "-tzin" for a lord of the Nahua block, and (f) a
+god's bare name leaving a person's label. Nine rows. 30 searches: helper E 16 (Nahua), helper F 12 (Maya, Zapotec),
+this seat 2 (S6, S7). No row does not stand; one printed word is named for the chair (MZ1).
+
+| row | the form as ruled | verdict | the claim's readings | the denial's readings | beside it |
+|---|---|---|---|---|---|
+| MN1 ONE NAME (Nahua) | one personal name, no family name ("Tochtli"); 70% of men, 30% of women below the noble; a woman's rarer names | STANDS THIN | the census of about 1540 near Cuernavaca: one name each, 427 men's names against 57 women's, Tochtli seventh among the men (17 of 1,300), the commonest Yaotl, Matlalihuitl, Nochhuetl, Coatl (Schwaller on a Nahuatl list, 1999; McCaa's slides; an encyclopaedia, MAP: one census, one origin) | nothing found against it; "not inherited but earned" only on popular sites (MAP, weak) | RECALLED: James Lockhart, "The Nahuas After the Conquest" (1992), one Nahuatl name the norm. (3) men's names of animals and things borne out (Coatl, Tototl, Quauhtli). Queries E1, E2, E15. |
+| MN2 DAY NAME (Nahua) | a number and a day sign in English ("Ten House"); 30% of men below the noble | STANDS THIN | "formal name was the day of birth, such as 5 Cuetzpalin" (a world history site; a television history site, MAP); "many men's names seem to be calendar names" in the Morelos census (a Nahuatl studies blog after Lockhart, MAP) | the census's commonest names hold few day signs, and those as the bare sign (Tochtli 17, Cipac), not a number and a sign (the same census, MAP); "only gods and nobles" not found either | (3) THE 30% READS HIGH for ordinary men. (4) the bare sign was borne as a name; the number with it is shown on the popular sites alone. Women: none, as the table has it. Queries E3, E4, E15. |
+| MN3 BIRTH ORDER (Nahua) | a woman's birth-order name ("Tiacapan", "Teicuh", "Tlaco", "Xoco"); 70% of women below the noble | STANDS | "nearly all the female names refer to birth order", five names covering almost all the census's women (Schwaller; McCaa, MAP); Agata Tiacapan of Huejotzingo, 1560, and Molina's "xocoyotl", "also a personal name for a woman" (the Wired Humanities glyph and dictionary projects, MAP, a second origin) | none found; "Maria Tlaco" shows the names kept after baptism | (3) a rural census: noble women's names not shown, and the table gives the form below the noble. Queries E5, E6. |
+| MN4 LORD (Nahua) | one name + the reverential "-tzin" ("Tochtzin"); the lord-house and its kin, 25% of the high, never a labourer | STANDS THIN | "-tzin" "for rulers and other influential people was in use in the central Nahuatl-speaking area when the Spanish arrived" (Karttunen on a Nahuatl list, 2000, MAP); rulers' names in "-tzin" (Itzcoatzin, Moteuhcçomatzin, MAP) | its first sense "an affectionate diminutive: 'dear little'" (the same post); "reverential ... also sometimes diminutive, or implying pity or tenderness" (the Wired Humanities dictionary, MAP); a woman used it of herself in a testament (MAP) | (6) NOT A LORD'S MARK ALONE IN THE AGE: its use for lords alone is the measure's own named departure, accepted by N-19 point 8 (e) ("may bear"). Queries E7, E8, E16. |
+| MM1 FATHER'S LINEAGE (Maya) | given + the father's lineage ("Xoc May"); kin share it, lineages exogamous; a woman the same; "Ah" and "Ix" not printed | STANDS | the father's name passed to the children as the lineage's (Landa in Gates's translation, MAP); "ch'ibal" the patrilineal lineage in the Motul and Cordemex dictionaries (Peniche Moreno in "Desacatos", MAP); one given name and a native surname for both sexes in a census of Cozumel, 1570 (MAP) | Landa's line that the father's name passed "to his sons, but not to his daughters" (Gates, MAP), against "Ix" before a lineage name to mark a woman, "Ix Canul" (an INAH article, MAP) | (4) "Ah" and "Ix" were "in common use during the colonial times" (a Yucatec grammar on the FAMSI site, MAP): leaving them out is the measure's named departure. Exogamy rests on Edmonson alone (MAP) and Tozzer's Landa (RECALLED): thin. Queries F1, F4, F8, F10. |
+| MM2 BOTH LINEAGES (Maya) | given + the mother's lineage + the father's ("Dzuna Kin Chi"); once married, and every noble | STANDS THIN | children took both names, "the father's as the proper name, the mother's as the given one", "Na Chan Chel" (Landa in Gates's translation; the INAH article after Roys, 1940, MAP); the ruler Nachi Cocom, his mother a Chi and his father a Cocom (MAP) | WHEN is mixed: "upon marriage" (a Yucatan magazine, MAP); once grown or married (Benitez, 2000, on Mesoweb, MAP); Landa gives the names to the children | (4) the mother's name was borne with "Na" before it, "poorly understood" (the FAMSI grammar, MAP): leaving it out is the measure's named departure. The order, the mother's then the father's, matches Landa's example. Nobles bearing it by right: not found. Queries F2, F9. |
+| MZ1 DAY NAME (Zapotec) | a number and a day sign in English ("Six Deer"); anyone, lord or labourer, man or woman | STANDS THIN | "Zapotec individuals were preferentially named for the day of their birth in this calendar" (Justeson and Lowry, "Latin American Antiquity", 2025, MAP; S7); the colonial northern Zapotec calendars, 103 given up to the Inquisition (the same line of work: Justeson and Tavarez, 2007; Kaufman; Oudijk, MAP; S6) | "THESE DIVINATORY CALENDAR NAMES SHOW THAT, UNLIKE DAY NAMES IN OTHER MESOAMERICAN LANGUAGES, ZAPOTEC DAY NAMES CONTAINED NO TRECENA NUMERAL": a non-numeric classifier stood before the day sign, the two one spoken word; the hieroglyphs wrote the numeral (the same paper, MAP; S7) | (4) NAMED FOR THE CHAIR: "Six Deer" is the scholars' rendering of the date; the spoken name bore no number word. The reading is one scholarly line; that Valley Zapotec names held the number (Cordova, 1578; Joyce Marcus and Kent Flannery, "Zapotec Civilization", 1996) is RECALLED, not read. (3) commoners and women not shown apart; lords bore a further name (Cosijoeza, MAP, weak). Queries F3, F6, F7, F12, S6, S7. |
+| THE MARK OF A GENERATION | Nahua: "the Younger" (huehue, xocoyotl) on a noble or high man about one in ten, elsewhere one in forty; Maya and Zapotec: none | STANDS THIN | "Xocoyotzin" roughly "the younger", parting Moteuczoma II from Huehue Moteuczoma (an encyclopaedia; a history site; the glyph project, MAP, not fully apart); "Xocoyotl" a common name in 1540s Morelos, and in a document of 1587 for a grandson of Don Pedro Motecuhzoma (MAP) | "not clear how often, if at all" the name was used in his lifetime (MAP); naming after a forebear as a custom not shown; no mark in the Maya and Zapotec readings (F1 to F12, silent) | (4) "xocoyotl" is the youngest child's word, better read so than as a forebear's namesake: "the Younger" for a namesake is the game's reading of one ruler's pair. The shares are unread. Queries E9, E10. |
+| THE PAIRING | Nahua: "-tzin" alone; Maya and Zapotec: nothing in a name, the title marks rank | STANDS THIN | rank in titles, tlatoani, teuctli, pilli, the teuctli "not technically hereditary" (an encyclopaedia; a world history site, MAP); the Maya noble one whose descent is known on both sides, rank in titles (RECALLED: Matthew Restall, "The Maya World", 1997) | lordly names in "-teuctli" borne by rulers (Teuctocaitl, MAP); whether a commoner's name differed from a noble's: NOT FOUND (E12, F5) | (6) plausible and simplified: the rulers' own names were distinctive. Queries E11, E12, F5. |
+
+(5) THE NAMES BESIDE THE FORMS (queries E13 to E15, F8, F11). NAHUA: "Cipactli" is the first day sign and the earth
+crocodile's, and a boy's name in Sahagun's list ("Cipac" in the census); "Ollin" too is in Sahagun's list; "Tochtli" and
+"Ozomatli" are borne (the census; a document of 1590). NOT FOUND as names of the age: "Quetzalxochitl" (only on modern
+baby-name sites; the goddess is Xochiquetzal), "Quetzalli", "Yaocihuatl", "Iztli" (the word is "itztli", obsidian). The
+census's women's names were 57, mostly of birth order, so the samples' rarer women's names lack its support. MAYA:
+"Imix" and "Cauac" are day signs, not found as given names; "Kin" (sun, day) and "Pixan" (soul) are words; "Zipna",
+"Dzuna" and "Zam" not found; of the lineage names, Cocom, Xiu, Pech, Canul, Couoh, Chan, Chel and Chi were found
+(MAP), and May, Chuc and Uc are in Roys's list (RECALLED: Ralph L. Roys, "The Personal Names of the Maya of Yucatan",
+1940).
+
+THE CHAIR'S RULINGS, READ (COMMON point 13). N-19 point 8 (e): the Nahua lord's "-tzin" stands as a departure the
+measure named; ITS "a number word" for the Zapotec day name is the scholars' rendering by this reading (MZ1), named
+for the chair, not overturned. N-19 point 8 (c), the three blocks: each is that world's own.
+
+THE QUERIES (helper E's E1 to E16 and helper F's F1 to F12 as each log gives them, several shortened by the helper;
+this seat's S6 and S7 as run):
+
+- E1: Nahua personal names Aztec commoners single name no surname Tochtli Ozomatli Cipactli
+- E2: Aztec commoners did not have surnames names given by day of birth or nicknames, colonial Nahuatl naming not inherited family name
+- E3: Nahua commoners named by calendar birth day such as Ce Cipactli Macuilli Xochitl ordinary people not rulers
+- E4: Aztec day name only gods and nobles, calendar names rarely used as personal names by commoners, nahual name
+- E5: Cuernavaca 1540 census Nahua women names Tiacapan Teicuh Tlaco Xoco birth order
+- E6: Nahua women names Spanish-era Christian names replaced, Tiacapan Xoco ordinal names only for sisters not personal names, Molina
+- E7: Nahuatl -tzin honorific suffix reverential used for nobles and also for common people, Lockhart
+- E8: Nahuatl -tzin diminutive affectionate not restricted to nobility, commoners names ending in tzin census
+- E9: Huehue Moteuczoma Moteuczoma Xocoyotzin elder younger name meaning, were Nahua named after grandfather forebear
+- E10: Nahuatl xocoyotl (shortened in the log)
+- E11: Aztec rank titles tlatoani teuctli pilli tecuhtli not part of personal name, nobility distinguished by title and dress
+- E12: Aztec commoner macehualli names same as nobles, names do not show social class, pilli name ending
+- E13: Cipactli Quetzalxochitl Yaocihuatl Iztli Nahuatl personal names god or person historical attestation
+- E14: Cipactli day sign deity first day earth monster, Ozomatli day sign patron god Xochipilli, Quetzalli Iztli obsidian name
+- E15: Nahuatl name frequency census 1540 men's names Tochtli Ollin Ozomatli Cipactli animal names common
+- E16: Karttunen Lockhart tzin used for commoners in Nahuatl testaments, tzin honorific not limited to nobility sixteenth century
+- F1: Yucatec Maya patronymic ch'ibal surname father's lineage Postclassic Landa
+- F2: Landa Maya names father and mother naal (shortened in the log)
+- F3: Zapotec calendar day name Pitao personal name birth day commoners Postclassic colonial Valley of Oaxaca
+- F4: Maya women did not bear father's surname; Ix prefix; ...
+- F5: Maya nobles almehenob names versus commoners; ...
+- F6: Zapotec day names Deer Rabbit Dog Quiaquij ...
+- F7: Zapotec nobles personal names Cosijoeza ...
+- F8: Mayan surnames Imix Cauac Chan Pixan ...
+- F9: Yucatec Maya naal kaba mother's name given at birth or marriage ...
+- F10: Yucatec Maya lineage exogamy patronymic groups ...
+- F11: Maya name Imix Cauac personal name Yucatan colonial testaments names Pixan Zipna Dzuna Xoc surname
+- F12: Zapotec commoners and women names calendar birth day colonial Oaxaca ...
+- S6: Zapotec colonial personal calendar names prefix numeral coefficient day sign Justeson Tavárez 2007 northern Zapotec names
+- S7: Zapotec day names had no trecena numeral, Justeson Lowry Latin American Antiquity 2025 Zapotec naming by day of birth
