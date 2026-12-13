@@ -5456,3 +5456,170 @@ TABLE C (point 4 (a)): the Mesoamerican-inspired rows as built, old beside new (
 | the faces: the barge master; the cobbler; the horse-coper; the reeve | the canoe master; the sandal-maker; the pack-animal trader; the tribute collector |
 | the faces: the impresario; the magistrate; the rookery boss; the workhouse master | the master of the hall; the judge; the loft boss; the labour-house master |
 | in the lines: "collects rents"; "stocks and pillory"; "with heated water"; "shoes and boots"; "river barges" | "collects tribute"; "shaming in the plaza"; "with steam from heated stones"; "sandals"; "river canoes" |
+
+- **N-42 THREE BUILDERS SEATED; THE ENGINE'S BUILD ACCEPTED; A NORSE-INSPIRED TOWN'S HEAD RULED; THE TWINS' HEADER
+  RULE READ; FAMILY E'S ONE TABLE RULED, A CROSS-TABLE FIRST (written 14:14 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS.
+    - (a) N-41 reached the remote at 13:53 UTC (`fbbb84ceef63`).
+    - (b) SEATED, each a builder by pointer, its start file's sha256 checked against the record and its lane's tip
+      read by name: SOUTH ASIAN BUILD 6 (`session_01FbPLbdE1AVMkoyYxCT7Z4t`, 13:57 UTC, at `a9de5b2fd6ec`); NAMES
+      BUILD 5 (`session_01FbPLbdH1jPPLRAdUujTeCj`, 13:57 UTC, at `3095084983d2`); STAPLE BUILD 9
+      (`session_01FbPLbg5UY27xDUDj5pm5rP`, 13:59 UTC, at `49baf6563517`).
+    - (c) CLOSED: STAPLE BUILD 8, the lane at `49baf6563517` by its close's commits of documents (13:49 UTC); its last
+      built commit is K9's `56be3a78f37a`. It began no signed kind; its STATE holds the rulings of N-41 point 3 and a
+      RESUME PLAN (a) to (f). One thing it measured at the close: all 12 grain chains that stand by a sawmill alone
+      are in maize places.
+    - (d) BASES, each asking nothing: NAMES ROWS BUILD 4 (the lane at `49edaa3e8dc1` letter for letter; the three
+      gates; the ten named files 390 of 390; the field of 120 births equal to its predecessor's close; 72 births of
+      the six of its own, 0 lines moved in every one; 20 inherited reds in 10 files, case for case).
+    - (e) THE COUNT: point 2.
+  - 2. THE COUNT OF SEATS (N-41 point 10 kept, and applied once). A reading was taken at the staple's close. By the
+    chair's projection it shows room for the staple's builder ON ONE CONDITION, which this entry makes a rule: THE
+    THREE READERS NOW RUNNING (LISTS CHECK 1, WORDS CHECK 1, HOUSE NAMES CHECK 3) CLOSE BY THEIR OWN LINES AND NONE OF
+    THEIR PLACES IS FILLED WITHOUT A NEW READING THAT SHOWS ROOM. So ten run for a short while, seven builders and
+    three readers, and the count falls as the readers close. LISTS CHECK 2 stays briefed and waits; the builder was
+    seated before the reader. At 18:00 UTC six run at most, chosen by about 17:00 UTC.
+  - 3. THE ENGINE: BUILD B FINAL IS PUSHED AND ACCEPTED (ENGINE STEP 12, `3d62facdab` the build with its proofs, then
+    `b123cac2f8af` the label-join inventory).
+    - (a) THE CHAIR'S OWN CHECK: the signed patch of N-39 point 2, as ENGINE STEP 11 left it in the lane's folder, was
+      applied to the base `f20f89d98f5a` in a scratch tree and compared with the pushed build: FIVE FILES OF FIVE
+      EQUAL, byte for byte (`entryMakingHouses.js`, `processorMatch.js`, `supplyKernel.js`, `computeActiveChains.js`,
+      `listEntryGoodsKeyed.test.js`).
+    - (b) THE INVENTORY moved as N-40 point 2 (c) signed it, with a dated note: `computeActiveChains.js` 10 to 9,
+      `processorMatch.js` 0 to 1, the total unchanged, no new label-join logic.
+    - (c) THE SEAT'S FIGURES, by its own run: red first 7 of 38 at the base's source, green 38; three plants red one
+      each and taken out with sha256 equal; 104 moves, equal line for line to the signed table; the field proof 0
+      towns; its 26 files 1,132 passed and 9 failed, the nine as at its base (N-41 point 9); the hook's three gates.
+      The class measure is next.
+    - (d) FOR THE JOIN, said again: `computeActiveChains.js` is now changed on the engine's lane (the processor join
+      moved out) and will be changed on the staple's (K3 with K4, by STAPLE BUILD 8's reading of its lines); the
+      joining is the chair's to order, and neither lane merges the other before that.
+  - 4. THE VEIL (labels and words only). SERVER-VEIL CHECK 5's close is READ `21c7cc37ecfe`, which replaces
+    `a3be61faa1f5` by one word: F2's owed arm carries OPEN. After its close it sent two more messages BY MESSAGE ONLY
+    (the smallest case for each open row; the figures for F8's pin); the chair relayed both to SERVER-VEIL 25 by
+    message at about 13:51 UTC, in no file. Nothing of them is in any file.
+  - 5. THE NAMES' ROWS: A STOP ON TWO LINES, RULED (NAMES ROWS BUILD 4, 13:52 UTC). The Steppe-inspired church rungs'
+    two twins of N-36 point 2 (c) stand under a house whose ruled name is the label the leaf already prints, so the
+    door's table holds no cell for it, and unit 3's test (a twin's header is a house the door's table renames in that
+    culture, N-39 point 7) reds 4 cases.
+    - (a) RULED, of its three roads the first: THE HEADER RULE NOW READS: A TWIN'S HEADER IS A HOUSE WHOSE RULED CELL
+      IS BUILT IN THAT CULTURE, WHETHER THE DOOR'S TABLE PRINTS IT OR TODAY'S LABEL ALREADY DOES. The rule exists so
+      that no twin fires for a house the culture's rows have not ruled; a house whose ruled name the leaf already
+      prints is ruled and built, and so is a house whose stored name is ruled to stand: its lines may still need that
+      culture's words. N-39 point 7 is amended by name.
+    - (b) REFUSED: a cell in the door's table that prints today's label. The table stays whole, a cell only where the
+      printed name moves.
+    - (c) SIGNED IN ADVANCE WITHIN THESE BOUNDS AND NO OTHER: one dated note in `houseNameTwinsOwnHouse.test.js`, its
+      other properties untouched, `houseNameCellsWhole.test.js` untouched; the test asks the file the cells are ruled
+      in and keeps no list of names of its own; RED FIRST by plants (a twin under a house whose cell is waiting, under
+      a house that world never had, and under a house with no ruled cell must each still red); the test's cases
+      counted old beside new in the push message; the field: in the Steppe-inspired towns only the two lines move, and
+      a culture not touched moves no line.
+  - 6. THE HOUSES' READER (HOUSE NAMES CHECK 3; unit 2 at `d98297040687`, unit 3 at `470ffd029685`).
+    - (a) UNIT 2, THE CHAIR'S OWN 11 CELLS (14 names): 4 stand, 8 stand thin, 2 faces not found and left as plain
+      phrases ("the hall master", "the song master"); NONE FAILS.
+    - (b) UNIT 3, THE SECOND SEARCH: 41 rows asked again by claim and by denial, 68 searches. Four verdicts move: the
+      Germanic-inspired "Common flock" up to stands; the Greek-inspired face "the first citizen" and the
+      Germanic-inspired "Palace and chancery" down to thin; the Celtic-inspired "Mercenary hall" stays thin, its age
+      note withdrawn. ONE DOES NOT STAND: (c).
+    - (c) THE NORSE-INSPIRED "the lawspeaker" AS A TOWN'S HEAD DOES NOT STAND, AND IS RULED. The reader's ground: a
+      lawspeaker presided at a law province's thing and recited its law; the one town of the age whose rule is read
+      had the king's man at its head, whom one translator renders "the place's chieftain", with the region's thing
+      meeting there. RULED, amending N-23 point 2 (a) by name: "Mayor and council" prints "Chieftain and assembly",
+      its face "the chieftain" (N-23 had "Lawspeaker and assembly", "the lawspeaker"). The house's lines keep "the
+      assembly" and "chosen at the assembly" as tabled; "the lawspeaker" in them becomes "the chieftain". Why not "the
+      king's man": the house is the place's own leadership, the Norse-inspired table already has the appointed houses
+      ("Jarl's appointee", "King's jarl"), and the culture's own profile line in the code reads "Household leaders and
+      law speakers bargain in assembly beneath a chieftain or royal representative".
+    - (d) THE LAWSPEAKER KEEPS THE PLACE THE READING GIVES HIM: "Freemen's assembly" (the stored "Democratic
+      assembly", a city's and a metropolis's house) keeps its name, and its face "the speaker of the assembly" becomes
+      "the lawspeaker". This is THE CHAIR'S READING OF THE READER'S ROWS, not a search; it and (c)'s word went to the
+      reader as two claims, for its line's allowance. The register's council and assembly rows, which print
+      "Lawspeaker" today, are family C's and are ruled with them: ONE SEAT, ONE WORD.
+    - (e) "THE FIRST TSARS", since the reader's note asks: the Slavic-inspired age ends with the tsars of the
+      sixteenth century; the first Romanov is outside it. "Waterworks" is a plain word and is held to no one machine.
+      One claim of the chair's, from memory and unsearched (wooden water pipes in Novgorod inside the age), went to
+      the reader as a claim.
+    - (f) NAMED BY THE READER, NOT FINDINGS, kept for the builders: the head of the imperial gladiator schools was a
+      procurator; a college of that world's own for the Latin-inspired grove; the assemblies' horse-fight grounds
+      beside "Great arena"; the polis's stadium beside the same; the healing temple's head was its priest; the
+      hospitaller as the usual English for one Celtic-inspired face.
+  - 7. FAMILY E, THE ESTATE AND THE LAW: THE ONE TABLE IS RULED (WORDS CHECK 1, `6802e12de638`; its REPORT's tables
+    and its FOR-THE-BUILDER read whole by the chair). 110 cells in eleven cultures by 166 searches: 9 stand, 11 stand
+    thin, 70 do not stand, 20 have no counterpart, none is unfound. Table A gives the words. Every word is the owner's
+    to strike.
+    - (a) THE RULE THAT GOVERNS THE TABLE: ONE OFFICE, ONE WORD IN EACH CULTURE, ACROSS THREE TABLES: the houses'
+      names with their faces (the names' lanes), the register's titles (`cultureOfficeTitles.js`, family C), and this
+      family's words. The chair's own check of one key shows why: the reader's "the garrison commander" for the
+      citadel's keeper, good on its own search in five cultures, IS ALREADY THE STORED FACE OF THE BARRACKS, THE
+      GARRISON AND THE GARRISONS, so it would name two houses' people in one town. Its "the khan's overseer" for the
+      governor is already the Steppe-inspired name of another house. So:
+    - (b) WHERE A KEY'S OFFICE IS A HOUSE'S, THE HOUSE'S RULED NAME AND FACE GIVE THE WORD (E1 the Citadel; E2's
+      steward line, the Lord's steward; E3 and E9, the Noble governor; E5 with E6, the Village reeve), UNLESS THIS
+      FAMILY'S SEARCHED ROW FINDS THAT WORD DOES NOT STAND: then the searched row wins, the house's cell moves with
+      it, and the pair is one row.
+    - (c) E5 AND E6 ARE ONE OFFICE: the line "A reeve elected from the peasantry ..." is the description of the
+      government "Elected Reeve", whose house is the Village reeve and whose seat's title is "Reeve"
+      (`rulingStructure.js`, `officeTitles.js`; read by the chair). The reader read E5 as the lord's own man in
+      several worlds; the game's office is the village's elected head, so E5 takes E6's word in every culture.
+    - (d) NO COUNTERPART, as N-41 point 8 (b) rules it: the plain word that names the game's own office prints, and a
+      nation's own title prints nowhere but in its own culture. So "Burgomaster" and "Lord Burgomaster" print in the
+      Germanic-inspired alone, and "DOGE" PRINTS IN NO CULTURE OF THE ELEVEN. ONE PRINTED TITLE AT EVERY SIZE where
+      the plain word is new: the government's own name carries the size.
+    - (e) HELD FOR THE OWNER, as before: the Germanic- and Slavic-inspired E2, E4 and E5, AND E6 WITH E5 (one office).
+      The reader's words for him, should he move them: the Germanic-inspired "the village mayor" (thin) and the
+      Slavic-inspired "the elected elder".
+    - (f) THE REEVE'S PLAIN WORD IS ALREADY "OVERSEER": the label seam prints "Lord's overseer" and "Village overseer"
+      for the two reeve houses today, and the honorific "Overseer", by an earlier program's note that "Reeve" is one
+      nation's office (`institutionDisplayName.js`, `faceHonorifics.js`; read by the chair). The reader, who judged
+      the stored word, was not asked of that one. So where it finds no counterpart of the ELECTED office, the
+      government follows its house: "Elected Overseer". Its "the headman", found for the reeve's work in four
+      cultures, IS NOT TAKEN: the Village headman is another house with a government of its own. Where it finds the
+      elected office itself, that word prints and the house moves with it: the Latin-inspired "Village Magistrate";
+      and the Greek-inspired the same, THE CHAIR'S RENDERING of the reader's deme's head, chosen yearly. The
+      Celtic-inspired: the reader finds "reeve" the usual English of that world's own word; the chair keeps
+      "overseer", which prints there today, since the plain word serves.
+    - (g) E3 IS A HOUSE'S LINE (the city's line of the Noble governor): it is built by the door's twins under that
+      house, its first clause taking the house's ruled face in that culture, its second clause naming no fief outside
+      the Germanic- and Slavic-inspired, where the stored line stands thin. The second clauses, each a plain statement
+      of what the reader found: the South-Asian-inspired "the city is held as a vassal's holding"; the
+      East-Asian-inspired "the city answers to the court"; the Arabic-inspired "the city's revenues are his by grant";
+      the Mesoamerican-inspired "the city pays tribute as a subject town"; the Steppe-inspired "the city is a prince's
+      share"; the Latin-inspired "the city answers to him"; the Greek-inspired line whole, as the reader amended it,
+      "A governor or a tyrant set over it by a king rules; the city pays tribute and obeys."; the Norse- and
+      Celtic-inspired "holds the city for him" after the house's face.
+    - (h) NOTHING OF U3 IS BUILT BEFORE A CROSS-TABLE IS SIGNED. U3's first step on the cultures' lane is A MEASURE BY
+      TOOL AND NO BUILD: every cell of table A beside (i) the names' table's name and face for the same office in that
+      culture, (ii) the register's title for it, (iii) every other house, face, title or honorific that culture prints
+      with the same word; each site with the road it already has (a house's face or line: the door, on the names' rows
+      lane; a seat's title: the register; a stored sentence or a government's name: U3's table at print). A DIFFERENCE
+      OR A COLLISION IS A ROW FOR THE CHAIR. It waits for family C's rows, which WORDS CHECK 1 reads now.
+    - (i) NAMED FOR FAMILY C, NOT RULED HERE: the other governments that print "Senate"; the Norse-inspired council's
+      and assembly's government names beside "Chieftain and assembly"; the governments' names of the houses the names'
+      table renames ("Sultan's governor", "Khan's governor", "Prefecture", "King's jarl").
+    - (j) ONE WORD OF THE CHAIR'S OWN, FROM MEMORY AND UNSEARCHED, sent to the reader as a claim: the Latin-inspired
+      "First Senator" in the Doge's seat.
+  - 8. THE OWNER IS SHOWN, in the chat and in plain words: the three seatings and why the count is held; the engine's
+    build accepted; the Norse-inspired town head's word old beside new; the family's table; the veil's rows by their
+    words. Nothing is asked.
+  - 9. OWED BY THE CHAIR, beside the list of N-41 point 12: the cross-table's signing (point 7 (h)); family C's table
+    when WORDS CHECK 1 has read it; the joining of the engine's lane and the staple's in `computeActiveChains.js`;
+    LISTS CHECK 2's seating, by a reading; the plan for 18:00 UTC.
+
+TABLE A (point 7): family E as ruled. "stands" is the stored word; "held" is held for the owner; a word in quotation
+marks prints. E1's keeper follows its house's printed word. E3 is in point 7 (g). E9: outside the Germanic- and
+Norse-inspired the metropolis takes the name the city's governorship prints in that culture, since that world had no
+duke.
+
+| key and stored word | the Germanic-inspired | the Slavic-inspired | the Celtic-inspired | the Norse-inspired | the Latin-inspired | the Greek-inspired | the five (South-Asian, East-Asian, Arabic, Mesoamerican, Steppe) |
+|---|---|---|---|---|---|---|---|
+| E1 the castellan (the Citadel's face) | stands | "the keeper of" its house's word | "the keeper of the hillfort" (N-24) | "the keeper of the stronghold" (N-23) | "the keeper of" its house's word | "the keeper of" its house's word | "the keeper of the citadel"; "the garrison commander" REFUSED, another house's face |
+| E2 the manor (the faction, the role, the steward's line) | held | held | "the lord's holding" (thin) | "the great farm" | "the estate" | "the estate" | "the estate"; the Steppe-inspired "the lord's pastures" |
+| E4 "escaped serfs" (a founding line) | held | held | stands | "runaway thralls" | "runaway bondsmen" | "runaway bondsmen" (thin) | "runaway bondsmen" |
+| E5 with E6, the elected reeve (the government, its line, its seat; its house prints "Village overseer" today) | held | held | "Elected Overseer", seat "Overseer" | "Elected Overseer", seat "Overseer" | "Village Magistrate", seat "Magistrate", its house with it | "Village Magistrate", seat "Magistrate", its house with it (the chair's rendering) | "Elected Overseer", seat "Overseer" |
+| E7 "aldermen" in the city council's line | stands (thin) | "boyars" | "councillors" | "councillors" | "councillors" | "councillors" | "councillors"; the South-Asian- and Mesoamerican-inspired "elders" |
+| E7 the seats "Alderman", "Lord Alderman" (a guild government's head) | stand | "Elder of the Guilds" | "Elder of the Guilds" | "Elder of the Guilds" | "Elder of the Guilds" | "Elder of the Guilds" | "Elder of the Guilds" |
+| E8 the seats "Burgomaster", "Lord Burgomaster" (a merchants' council's head) | stand | "Merchants' Elder" | "First Merchant" | "First Merchant" | "First Merchant" | "First Merchant" | "First Merchant" |
+| E9 "Ducal Governorship" and its line's "A duke or duchess" | stands (thin) | the city's name for it; "A governor" | the city's name for it; "The king's appointee" | "Jarl's Rule"; "A jarl", "by the king's appointment" | the city's name for it; "A governor" | the city's name for it; "A governor" | the city's name for it; "A governor", or the house's ruled face |
+| E10 "Grand Merchant Senate" and its line's "A senate" | "Grand Merchant Council"; "A council" | "Grand Merchant Council"; "A council" | "Grand Merchant Council"; "A council" | "Grand Merchant Council"; "A council" | stands: the word is that world's own | "Grand Merchant Council"; "A council" | "Grand Merchant Council"; "A council" |
+| E10 the seat "Doge" | "Lord Burgomaster" | "Posadnik" | "First Merchant" | "First Merchant" | "First Senator" (the chair's, unsearched) | "First Merchant" | "First Merchant" |
