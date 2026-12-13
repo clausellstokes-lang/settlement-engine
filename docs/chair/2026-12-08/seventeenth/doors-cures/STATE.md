@@ -905,7 +905,7 @@ doors closed), NO. Paths as DOORS 25 and the reader gave them.
 | 7 | Every saved town's page, the five-step band | step 4 "In the Realm", its tip "Living in the Realm." | R; YES | PLAIN | `en.js:1428,1435` via `LifecycleSpine.jsx:113-114` | TO BUILD, unit 2 (e), only if its two measures allow |
 | 8 | Any dossier's Institutions tab, the ? help | "Each house: what it is, who it backs, what it offers. The badge says who put it here: you, the living world, or a dependency." | R; YES | PLAIN | `sectionHelp.js:30` via `InstitutionsTab.jsx:407` | TO BUILD, unit 2 (b) |
 | 9 | A saved town's "Regional Causality"; the Library folder's summary | "{source} · {goods} · {n}% · matures in {n} tick(s) (advance the realm to apply)"; the spoken name "Delayed: matures in {n} tick(s); advance the realm to apply" | R; YES (measure (a)) | PLAIN | `RegionalImpactInbox.jsx:155,166`, `RegionalGraphSummary.jsx:227` | TO BUILD, unit 2 (f); and one sentence to the chair: that a delayed impact is shown at all while nothing can mature it is what the page does, not its words |
-| 10 | Any dossier's Rumors tab, with no rumor ledger | "What {name} has heard from the rest of the realm, true or not, as the news reaches it." (owner view adds " Beside each telling, what the DM knows to be true."), under the pill "Available at launch" | R; YES (measure (a)) | PLAIN | `RumorsTab.jsx:189` | TO BUILD, unit 1 |
+| 10 | Any dossier's Rumors tab, with no rumor ledger | "What {name} has heard from the rest of the realm, true or not, as the news reaches it." (owner view adds " Beside each telling, what the DM knows to be true."), under the pill "Available at launch" | R; YES (measure (a)) | PLAIN | `RumorsTab.jsx:189` | BUILT, unit 1 (see its section) |
 | 11 | The Compendium's Living World page, its title and description for a search | "The systems that wake once a campaign advances: the causal substrate, pressures, the world pulse, the war layer, and the living pantheon. Opt-in, off by default." | R; YES | SEARCH | `seoCompendium.js:131` | LEFT: it says what its reference page holds |
 | 12 | The Gallery's hubs "Settlements at War" and "The Most Alive Worlds", the blurbs | "Public settlements published from campaigns whose realms are at war: sieges underway, trade wars flipped." / "Settlements from the most deeply simulated campaigns: ranked by lived world-time and pulse history, not clicks." | R; YES | PLAIN | `galleryHubs.js:57,64` | LEFT: published, stored data |
 | 13 | The Library's filters, at five or more saves | chips "At war" (tip "Show settlements under siege or besieging a neighbour.") and "Has deity" (tip "Show settlements with a patron deity.") | R; CC; YES (measure (a)) | PLAIN | `LibraryToolbar.jsx:232-233` | TO BUILD, unit 2 (c): "At war" withheld while R is closed; "Has deity" withheld while R and CC are closed (measure (b) found no open road) |
@@ -930,7 +930,7 @@ doors closed), NO. Paths as DOORS 25 and the reader gave them.
 | U1 | About, What this Is (also where /about, /how-to and /compare/* land) | "Once a campaign advances, 16 live causal variables sit under every settlement (...) Above them ride 9 pressures (...) Advance time and they shift together: a war drains economic capacity, which lowers the settlement's strength, which feeds the drive back toward peace. That loop is why the war layer ends its own wars." | R; YES | PLAIN | `AboutManifesto.jsx:247-253` | TO BUILD, unit 2 (g) |
 | U2 | the same page, the comparisons | "What it does not do is move time forward or tell you why the place is the way it is. Draw the world there, then let SettlementForge simulate ..."; "... and it does not run time forward." | R; YES | PLAIN (borderline) | `CompareSection.jsx:63,71` | LEFT: it says what another tool does not do and promises nothing in its own words |
 | U3 | the Gallery, its filters | the filter "Has patron deity" (its label and spoken name) | R, CC; YES | PLAIN | `GallerySidebar.jsx:99` | TO BUILD, unit 2 (c) (measure (b) found no open road) |
-| U4 | any dossier's War tab, with no war read-model | "From here you raise {name}'s troops, send them out, call them home, and read what they report back.", under the pill "Available at launch" | R; YES (measure (a)) | PLAIN | `WarTab.jsx:118-128` | TO BUILD, unit 1 |
+| U4 | any dossier's War tab, with no war read-model | "From here you raise {name}'s troops, send them out, call them home, and read what they report back.", under the pill "Available at launch" | R; YES (measure (a)) | PLAIN | `WarTab.jsx:118-128` | BUILT, unit 1 (see its section) |
 | U5 | the Guide | "Custom items appear in the Settlement Editor catalog and sync to your account.": after the mark that ends the My Custom Content sentence | CC; YES | PLAIN | `HowToUse.jsx:499` | TO BUILD, unit 2 (d) |
 | U6 | the Library's campaign strip, beside 20a and 20b | tip "Dominant faith: {name} ({tier})" over "{name} · {tier}"; tip "Wizard News recency" over "News this week" / "News {n} week(s) ago"; tip "Festivals whose window opens later this season (from the world's traditions)." over the almanac line | R; OLDER | PLAIN | `RealmStrip.jsx:167-169,174-179,185-186` | NOT BUILT, NAMED (as 20a) |
 | U7 | the landing, "THE REALM" section | "THE REALM" / "CARTOGRAPHER" [mark] / "Make it canon. Then let the world happen to it." [mark] / ... / the demo "ADVANCE TIME · WEEK 12", "REALM CLOCK", "Advance time", "Beside it, the region: what the neighbours did while Cnocby was busy." | R, CC; YES | ALREADY MARKED (and SELLING) | `src/copy/landing.js:171-226` | ALREADY MARKED, listed only |
@@ -955,3 +955,84 @@ Beside the table, measure (c)'s chip: the Library's "Has neighbours" (tip "Show 
 
 OF NOTE, FOUND BY THE MEASURE, NOT RULED HERE: row 14's card, as rendered, also wears "Available at launch" beside its
 button; it is the card's own launch idiom, not a sentence of the table.
+
+## UNIT 1: BUILT (the teasers carry one mark; row 10 and U4)
+
+THE GUARANTEE: WHILE THE REALM IS CLOSED, THE RUMORS TEASER AND THE WAR TEASER EACH SAY "UNDER DEVELOPMENT" ONCE, BY
+THE MARK, AND NEITHER SAYS "AVAILABLE AT LAUNCH". The mark ends the teaser's paragraph in the mark's own inline form,
+after its last sentence (on the owner's view of Rumors, after the sentence on what the DM knows); the pill is not
+drawn; the paragraph's top margin is 0 while the Realm is closed, so it sits where the card's padding puts it. The
+card, its ground, its border and its paragraph are otherwise as before. With the Realm opened by the helper: today's
+teaser, the pill and all, no mark.
+
+THE CURE: `src/components/new/tabs/RumorsTab.jsx` and `src/components/new/tabs/WarTab.jsx` each ask the registry
+(`doorClosed(DOOR.REALM)`), draw the pill only when the Realm is open, set the paragraph's margin to 0 when it is
+closed, and end the paragraph with `<UnderDevelopmentMark doors={DOOR.REALM} />` (which renders nothing when the door
+is open). In RumorsTab the theme import was folded onto one line so that the two new import lines move no line above
+the teaser (the prose numerics baseline records `RumorsTab.jsx:69`; it stays at 69). TABLE ROWS:
+`tests/helpers/doorSites/works.js`, two rows, cure `marked`.
+
+THE ARM: `tests/components/doorsCuresTeasers.test.jsx` (new), ten rows: five faces closed (Rumors owner, player,
+public dossier; War owner, player) and the same five opened. Closed: the paragraph's text is exactly the teaser's
+words then "Under development"; one mark, the paragraph's last element, inline; "Under development" once in the card;
+"Available at launch" absent (anchored on the teaser's own sentence); the paragraph is the card's first child, margin
+top 0px. Opened: the card's text is exactly "Available at launch" then the words; no mark; margin "8px 0px 0px".
+RED FIRST (CONFIRMED): at the arm's commit 5d82c12a0, before the cure, 5 failed (the closed rows), 5 passed (the
+opened rows). AT THE TIP: 10 of 10.
+
+THE PLANTS (CONFIRMED), numbered on from DOORS 25's PLANT 15, each put into the working tree, the arm run by name,
+taken out, the file equal by sha256 to the cure as planted against (RumorsTab d40641e2a9441453 before the import
+fold, WarTab cf4a70e606ee479f):
+
+| plant | what | result |
+|---|---|---|
+| PLANT 16 | the pill drawn while the Realm is closed (Rumors) | RED 3 of 10, the three closed Rumors rows |
+| PLANT 17 | the mark set before the DM sentence (Rumors) | RED 1 of 10, the owner view, closed |
+| PLANT 18 | the mark as its own block line (War) | RED 2 of 10, the two closed War rows |
+| PLANT 19 | the gap kept for the pill (War, margin 8px while closed) | RED 2 of 10, the two closed War rows |
+| PLANT 20 | a second mark (War) | RED 2 of 10, the two closed War rows |
+| PLANT 21 | the pill never drawn, even opened (Rumors) | RED 3 of 10, the three opened Rumors rows |
+
+At the tip, after the import fold: RumorsTab 611ea3610a1a478e, WarTab cf4a70e606ee479f.
+
+TESTS RE-AIMED, FOR THE OWNER'S SIGNING (COMMON point 8; the chair was told before the build). The ruling replaces
+what these lines pinned; nothing is skipped, and every negative keeps an anchor that is present:
+
+| `tests/components/dossierDepthTabs.test.jsx` | old | new |
+|---|---|---|
+| War teaser, its words | `toContain('Available at launch')` | `toContain('Under development')` (the opened state's pill is held by the new arm) |
+| War teaser, two negatives ("War is a campaign story", "No war.") | anchor 'Available at launch' | anchor 'From here you raise Lonetop' |
+| the martial crisis rows, two negatives (summary, peace words) | anchor 'Available at launch' | anchor 'From here you raise' |
+| Rumors teaser, its words | `toContain('Available at launch')` | `toContain('Under development')` |
+| Rumors, the U3 negative | anchor 'Available at launch' | anchor 'What Stillwater has heard' |
+| the two test titles | "...: the pill and one paragraph..." | "...: one paragraph..., the mark ending it while the Realm is closed..." |
+
+FOR THE OWNER, the visible change, old beside new (while the Realm is closed; opened, the old returns):
+
+| where a person meets it | old | new |
+|---|---|---|
+| any dossier's Rumors tab with no rumor ledger | the pill "Available at launch" above "What {name} has heard from the rest of the realm, true or not, as the news reaches it." (owner view adds " Beside each telling, what the DM knows to be true.") | no pill; the same sentence(s), then the mark "Under development" in the line |
+| any dossier's War tab with no war picture | the pill "Available at launch" above "From here you raise {name}'s troops, send them out, call them home, and read what they report back." | no pill; the same sentence, then the mark "Under development" in the line |
+
+NOT RULED AND NOT TOUCHED: the tab strip's tone (`src/components/dossier/useLaunchTones.js`). While the Realm is
+closed it still paints the War, Rumors & News and Faith tabs in the launch hue whenever their teaser shows (it asks no
+door; its predicates are the teasers' own). For the lane that redraws the dossier's frame.
+
+THE RUNS ON THE TIP, by name (`sh scripts/gate-tail.sh`), 29 files: the arm; `doorSites.walker`;
+`underDevelopmentDoors`; `presumedThings.walker`; `negativeAssertionAnchor.walker`; `doorsCuresCensusRows`;
+`doorMounts.walker`; `presumptionClasses.walker`; and every test that reads either file, by search
+(`grep -rlE "RumorsTab|WarTab" tests`): `dossierDepthTabs`, `dossierLabelCase`, `silentFamilyRenders`,
+`tabSentencesOnce`, `tierViewerRender`, `treatyDossierTab`, `launchTeasers`, `treatySuccessionDossier`,
+`launchPillHostWrap.walker`, `nameListColumns.walker`, `noClampOnDossierText.walker`, `premiumGateSingleSource`,
+`proseNumerics`, `significanceMigration.census`, `statePrintParity`, `soakProseRepetition`,
+`houseChosenClausesOnPlayersPage`, `playerFilesAtRest`, `economicsTabFlow`, `summaryTabPhase2`, `warFaithDeskFlow`.
+372 passed, 2 failed of 374. THE TWO REDS ARE THE BASE'S (run at 886f4ae20 in a scratch worktree, the same two red):
+`proseNumerics` (the baseline's recorded lines stale across many files) and `playerFilesAtRest` (f), the census
+(`src/domain/briefs/composers.js` unlisted). Neither diff names a file of this unit. Nothing re-recorded. eslint on
+the five changed files: clean. `npm run typecheck:ratchet`: OK, 167 of ceiling 167. The register door
+`node scripts/presumed-things-door.mjs --check`: fresh 0, stale 0, banked 4636.
+
+FOR THE JOINER: `RumorsTab.jsx` and `WarTab.jsx` (the dossier's new look draws these tabs again on other branches and
+must print the same teaser); `tests/components/dossierDepthTabs.test.jsx`; `tests/helpers/doorSites/works.js`.
+
+DEBT OWED THE DAY THE REALM OPENS: none new; the opened arm asserts today's teaser.

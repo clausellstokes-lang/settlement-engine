@@ -25,13 +25,13 @@ import { useStore } from '../../../store/index.js';
 import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
 import useIsMobile from '../../../hooks/useIsMobile.js';
 import AvailableAtLaunchPill from '../../primitives/AvailableAtLaunchPill.jsx';
+import UnderDevelopmentMark from '../../UnderDevelopmentMark.jsx';
+import { DOOR, doorClosed } from '../../../lib/underDevelopment.js';
 import {
   settlementRumors,
   activatedDeityNamesFrom,
 } from '../../../domain/display/settlementRumors.js';
-import {
-  BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, INK, MUTED, SECOND, sans,
-} from '../../theme.js';
+import { BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, INK, MUTED, SECOND, sans } from '../../theme.js';
 
 const CONFIDENCE_LABEL = {
   certain: 'Known here firsthand',
@@ -178,16 +178,21 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
   // THE LAUNCH TEASER (owner addendum X-7b, 2026-10-30): the tab is always in the strip, and
   // with no rumor ledger it shows the launch idiom and one short paragraph. The DM-truth
   // sentence keeps the audience gate: never on the player view or a public dossier.
+  // THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (a)): while the Realm
+  // is closed the pill is not drawn and the mark ends the paragraph, after its last sentence;
+  // the paragraph then keeps no gap for the pill. Opened, the teaser is as before.
   if (!view) {
     const name = settlement?.name || 'this settlement';
     const dmView = !playerView && !publicDossier;
+    const realmClosed = doorClosed(DOOR.REALM);
     return (
       <div data-testid="rumors-tab" style={{ padding: '12px 14px', fontFamily: sans }}>
         <div data-testid="rumors-teaser" style={{ background: CARD, border: `1px solid ${BORDER}`, padding: '14px 16px' }}>
-          <AvailableAtLaunchPill />
-          <p style={{ margin: '8px 0 0', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.sm, mobile), lineHeight: 1.6 }}>
+          {!realmClosed && <AvailableAtLaunchPill />}
+          <p style={{ margin: realmClosed ? 0 : '8px 0 0', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.sm, mobile), lineHeight: 1.6 }}>
             {`What ${name} has heard from the rest of the realm, true or not, as the news reaches it.`}
             {dmView && <span data-testid="rumors-teaser-dm">{' Beside each telling, what the DM knows to be true.'}</span>}
+            <UnderDevelopmentMark doors={DOOR.REALM} />
           </p>
         </div>
       </div>
