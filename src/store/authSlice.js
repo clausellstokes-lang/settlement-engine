@@ -501,6 +501,9 @@ export const createAuthSlice = (set, get) => ({
           // A fresh sign-in clears any prior eviction banner (§7.3): re-auth returns
           // the user to their (persisted) work with a clean slate.
           state.sessionEvicted = false;
+          // A SIGN-IN MADE ELSEWHERE CLOSES THE SIGN-IN POP-UP (SIGNIN 18, G7): another tab's sign-in reaches this one
+          // here, so the opening is forgotten with its form, and a later sign-out brings back nothing nobody asked for.
+          state.authModalOpen = false; state.authModalForm = null;
         });
         activateOutboxOwner(user?.id);
 

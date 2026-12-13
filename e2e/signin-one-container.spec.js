@@ -1055,7 +1055,7 @@ test.describe('SIGNIN 18 unit 1: the pop-up shows only when asked, reads its add
     await expect.poll(() => pathOf(page), { timeout: 10000 }).toBe('/founders');
   });
 
-  test('Forward under a showing pop-up: the header\'s pop-up open, Forward to a sign-in address returns where it names', async ({ page }) => {
+  test('Forward under a showing pop-up: the Guide\'s pop-up open, Forward to a sign-in address shows sign in and returns where it names', async ({ page }) => {
     await wireSession(page);
     await page.goto(GUIDE);
     await moveInSite(page, '/signin?next=%2Ffounders');
@@ -1063,8 +1063,9 @@ test.describe('SIGNIN 18 unit 1: the pop-up shows only when asked, reads its add
     await page.goBack();
     await expect.poll(() => pathOf(page)).toBe(GUIDE);
     await expect(page.getByRole('dialog')).toHaveCount(0);
-    await headerSignIn(page).click();
-    await expect(page.getByRole('dialog').locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
+    const road = page.locator('main').getByRole('button', { name: 'Create a free account', exact: true });
+    await road.scrollIntoViewIfNeeded(); await road.click();
+    await expect(page.getByRole('dialog').locator('#auth-modal-title')).toHaveText(CREATE.heading);
     await page.goForward();
     const d = await popUpAt(page, SIGN_IN);
     await signInFrom(d);

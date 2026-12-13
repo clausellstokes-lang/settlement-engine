@@ -2783,3 +2783,55 @@ the short pages' rule's scope; the arms owed when purchases open (SIGNIN 16's).
 SITE-PAGE SIGNIN 17 BUILT: unit 1 (the Account page's reset mail is asked for a new password: arm `021a4eeb1`, cure
 `fe05145a3`) and unit 2 (the short pages' lines stand in the middle: arm `d0f673375`, cure `5fcd1f18d`, pictures
 `3cf2f0d6d`). The close's commit is the one that carries this line.
+
+## SIGNIN 18
+
+`git rev-parse HEAD` at seating: **`0cc33a9a90f4712d056e393943d758713f75b584`** (the expected tip, equal to the remote's,
+read by name; the checkout deepened). Seat: SIGNIN 18, a builder seat of the nineteenth chair (the start file
+`docs/chair/2026-12-13/nineteenth/prompts/START-SIGNIN-18.txt` on `lane/chair-2026-11-08` at `9d5dd7617c`, its sha256
+matched), this lane's one writer. Briefed by the reader's account `READ.md` at `21b09b67ea5b` and the chair's N-51 point
+5, N-58 point 2, N-59 point 1, N-60 point 6; its units narrowed by the release bar (N-77 points 1 and 2): units 1, 2 and 4
+as worded; unit 3, the fault beside G9 cured red first with its one arm, no separate arm for G9; unit 5 named, not
+built; unit 6 only on the chair's word. Setup run by this seat: `npm ci`; the browser arms through a scratch config of
+its own (the configured server on :5174 alone, the container's browser, traces off; never committed).
+AT SEATING (20:23 UTC): the three push gates green (the type ratchet OK, 167 of ceiling 167; the strict-domain gate;
+lint); the lane's browser arms 94 passed; the unit files `signinSheet`, `signinRoadsInPlace`, `authModalAskedForm`,
+`signinPromisesAccount` and `tests/lib/routes.test.js`: 65 passed.
+
+### UNIT 1, G7: THE POP-UP SHOWS ONLY WHEN ASKED; IT READS ITS ADDRESS AT EACH SHOWING; A SIGN-IN ELSEWHERE CLOSES IT
+
+THE GUARANTEE (N-51 point 5 (b), with N-59 point 1 (a)): the pop-up shows only when a person asks for it or a page's own
+guard asks for it; at each showing it reads its form and its return from the address, and an address that changes
+under a showing pop-up counts as a showing; a sign-in made elsewhere closes it.
+THE ARM: `e2e/signin-one-container.spec.js`, the describe `SIGNIN 18 unit 1` (appended; nothing above it changed). Two
+tabs are two pages of one browser context (one storage, the sign-in client's own tab sync), the service answered from
+fixed data for both (`wireTabs`). An in-site move is made as the site makes it (a history entry and the router's
+wake-up), never a reload.
+THE CHANGE: `src/store/authSlice.js`, in the sign-in listener's SIGNED_IN and TOKEN_REFRESHED write (where another tab's
+sign-in reaches this one), two comment lines and one line: the open flag and the form asked for are forgotten.
+`src/components/AuthModal.jsx`: the default export is now a wrapper of five lines (with a comment of three) that draws
+the pop-up keyed by the address's path and query, so a changed address draws it afresh and it reads its form and its
+`next` again; the body is the former function, renamed `AuthModalShowing`, unchanged. Nothing stored, no storage key,
+no request, no word.
+| case (describe `SIGNIN 18 unit 1`) | base `0cc33a9a9` | cure | plant `forgets` (the store line out) | plant `unkeyed` (the key out) |
+|---|---|---|---|---|
+| two tabs, the header's button: a sign-in in the other tab closes the pop-up; a sign-out there brings nothing back | RED (the pop-up unasked) | green | RED | green |
+| two tabs, the Guide's button: the same | RED (the pop-up unasked) | green | RED | green |
+| two tabs, the header's button: signed out here at the Account page, the sign-in address shows sign in; a sign-in lands on /account | green | green | green | green |
+| two tabs, the Guide's button: the same | RED ("Create your account") | green | green | green |
+| the guard's move under a showing pop-up (the Guide's pop-up, a guarded page asked for): sign in, the return /account | RED ("Create your account") | green | green | RED |
+| Back under a showing pop-up to a sign-in address: sign in, the return its `next` | RED ("Create your account") | green | green | RED |
+| Forward under a showing pop-up to a sign-in address: the same | RED ("Create your account") | green | green | RED |
+The arm's commit `ea389eae3` held the Forward case opened by the header's button; under `unkeyed` it stayed green (its
+form check could not tell, and its landing races the member's go-on effect), so in the cure's commit it opens by the
+Guide's button. The arm as committed with the cure was run against the base's own source in a scratch worktree: the
+column "base" above is that run (6 red, 1 green). Each plant restored: `src/store/authSlice.js` sha256 `b5314533...b5df78a6`,
+`src/components/AuthModal.jsx` sha256 `76d44b05...6d496062`, each equal before and after.
+GATES BY NAME at the cure: the lane's browser arms whole: **101 passed** (94 and these 7); every unit file that names
+`AuthModal`, `authSlice` or `authModalOpen`, with `tests/lib/routes.test.js` (58 files): 648 passed, 2 skipped, 1 failed,
+the base's own: `tests/docs/docCounts.test.js` ("ARCHITECTURE.md states the real migration count"), red the same in a
+scratch worktree of the base; `npx eslint` of the three files: clean.
+FOR THE OWNER (unit 1), old beside new: OLD, with the site open in two tabs, a pop-up opened in one came back by itself
+after a sign-in and a sign-out in the other, and after a "free account" button it came back as "Create your account",
+even at the sign-in address, and a sign-in from it landed on Create; NEW, a sign-in in either tab closes it for good, and
+the sign-in address always shows sign in and returns the person to the page they were sent from. No word changed.

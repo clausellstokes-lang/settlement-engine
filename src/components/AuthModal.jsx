@@ -53,7 +53,15 @@ const HEADING = Object.freeze({
 // SITE-PAGE SIGNIN 15, P7 G14 (the chair's ruling E-24 point 4): a button may ask the store's opener for a form (the
 // Guide's "Create a free account" asks for create account); the pop-up reads it from the store, beside the open flag.
 // An address's own form comes first; with nothing asked it opens in sign in, as before.
-export default function AuthModal({ onClose: close, initialMode: asked, onAuthed: authed, notice = null, address = null }) {
+// SIGNIN 18 (G7, with the reader's precision): an address that changes under a showing pop-up (a page's guard, Back,
+// Forward) counts as a showing, so the pop-up is drawn afresh for each address and reads its form and its return again.
+// The shell renders this on every move of the address (its router hears each one), so reading the address here is live.
+export default function AuthModal(props) {
+  const at = typeof window === 'undefined' ? '' : window.location.pathname + window.location.search;
+  return <AuthModalShowing key={at} {...props} />;
+}
+
+function AuthModalShowing({ onClose: close, initialMode: asked, onAuthed: authed, notice = null, address = null }) {
   const addressMode = (address && SIGNIN_ADDRESS_MODE[address]) || null;
   const askedForm = useStore(s => s.authModalForm);
   const initialMode = addressMode || asked || askedForm || 'signin';
