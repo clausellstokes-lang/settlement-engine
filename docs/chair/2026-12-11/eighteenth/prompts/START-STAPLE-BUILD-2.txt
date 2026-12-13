@@ -1,0 +1,103 @@
+STAPLE BUILD 2: the start file (a builder seat of the eighteenth chair, seated BY POINTER: the staple builder's second
+sitting, successor of STAPLE BUILD 1 on its lane: U4 the kinds term reading the route, then the engine step's goods
+merged in one way, then U5 the mix with the huller, maize and the ruled wet ground, then U6 the words; written 01:05
+UTC on 2026-12-13)
+
+You are STAPLE BUILD 2, a builder seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of STAPLE BUILD 1 on `lane/staple-build-2026-12-12`. The
+expected tip is in your seating message; read it by name before anything else. You are the lane's one writer. Read
+`docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you.
+
+YOUR CHECKOUT MAY STAND ON AN OLDER COMMIT OF THE LANE, or on another lane.
+- If your checkout is shallow, deepen it first.
+- If your HEAD is a strict ancestor of the expected tip, with nothing ahead and a clean worktree: fetch the lane by
+  its explicit refspec, fast-forward with --ff-only to the expected tip, and check HEAD letter for letter. Say in your
+  first message that you did.
+- If it stands on another branch, fetch the lane by its explicit refspec and check it out, clean, at the expected tip.
+Anything else that differs from the expected tip is a STOP. Push only by the explicit refspec, `git push origin
+HEAD:refs/heads/lane/staple-build-2026-12-12`: never forced, never with --no-verify, and only from the repository's
+own checkout, where the hook runs. No other lane is yours.
+
+YOUR PREDECESSOR'S START FILE BINDS YOU WHOLE, with your seat's name in its place: `prompts/START-STAPLE-BUILD-1.txt`
+on the record, save its STEP 1 and its line, which are below. Its U1, U2 and U3 are BUILT and ACCEPTED (E-148 point 3,
+E-150 point 4, E-151 point 2 and E-153 point 2): do not build them again. It closed `STAPLE BUILD 1 BUILT d59d468d6a`.
+
+READ, WHOLE, IN THIS ORDER:
+- COMMON;
+- on your lane, `docs/chair/2026-12-11/eighteenth/staple-build/STATE.md` whole, ITS RESUME PLAN FIRST OF ALL, and U3's
+  proof file beside it;
+- on your lane, the staple reader's `docs/chair/2026-12-11/eighteenth/staple-measure/REPORT.md`, its (3), (3b) and
+  (4);
+- on `lane/south-asian-measure-2026-12-12`, by `git show`, the South Asian reader's
+  `docs/chair/2026-12-11/eighteenth/south-asian-measure/REPORT.md`, its (4) whole, with its word table;
+- on the chair's record: E-142 to E-144, E-150 points 3 (a) and 4, E-151 point 2, E-153, and every entry newer than
+  this file that names your seat or the staple.
+
+THE RULINGS SINCE YOUR PREDECESSOR'S START FILE. They bind you word for word:
+- U4 READS THE ROUTE (the chair, 00:26 UTC on 2026-12-13; E-150 point 4). A place on a route buys the animal and plant
+  kinds it lacks. "On a route" means its trade route is anything but isolated, read from the facts the food writer
+  reads at its call, never from the stage lists. A place with no route draws on its own land alone.
+  - THE FACT, RULED (E-153 point 3): "on a route" is `tradeRouteSemantics.js ::
+    hasTradeRouteConnection(config.tradeRouteAccess)`, as your predecessor proposed. Road, river, port, crossroads and
+    mountain pass are routes; isolated and none are not. Do not ask again; name it in STATE.
+  - U4's proof: the table by tier under the route read, beside the import lists' read and the writer's own facts;
+    every town, city and metropolis still short, by name, with its reason; the visible line, old beside new.
+  - Reading the account's lists in place of the route read, once the engine step writes them whole, is named in your
+    RESUME PLAN, not built.
+- WET GROUND FOR THE RICE-LEANING CULTURES (E-150 point 3 (a)). For the East-Asian-inspired and South-Asian-inspired
+  cultures, ground is wet for the mix on riverside, coastal and plains terrain: paddy fed by the monsoon, by tanks or
+  by canals, which the engine holds no fact for, so terrain carries it.
+  - Hills, forest, mountains and desert stay dry, and there the staple is bread grain.
+  - Every other culture keeps the strict reading. No prose and no face moves the mix.
+  - U5's proof gives the rice-leaning births over the 720 by terrain and by tier, old beside new.
+- A BLEND reads bread grain until U5 hands in its two keys. U5's test holds one blend each way.
+- THE WALKER'S new unlit staple keys: each is lit by its reader in U4 to U6, or named at your close.
+- THE WORDS: your U6 keys the staple (rice, bread grain, maize), and the South Asian reader's word table is yours to
+  read for it. The culture's own words for bread grain (a flatbread in a South Asian town) and the mill's face by
+  culture are SOUTH ASIAN BUILD 1's. They come after your U6, never on your lane.
+
+THE ORDER. Each step is its own commit, red first with a plant where it changes the product, pushed alone with its
+field proof over the 720:
+1. THE HOLDER U3 MOVED (E-153 point 3). `tests/components/bar3ServicesRows.test.jsx` KEEP_FIELD pins the row
+   `['r2r-thorp-45', 'access_to_external_mill', SIEGE]`. That thorp is freed by the ruled change and keeps no stand-in
+   now, so the pin is red. Move it to the first thorp, in the census's own order over the banked 720, that still keeps
+   the stand-in and that row under siege, and change nothing else. A commit of its own, pushed alone, old beside new
+   in STATE under FOR THE OWNER'S SIGNING and in your message. The chair signs it on its diff. Go on to U4 without
+   waiting.
+2. U4, THE KINDS TERM, as your predecessor's start file and the route ruling above have it.
+3. THE ENGINE STEP'S GOODS, MERGED IN ONE WAY. The engine lane's tip with its goods units in is
+   `c96026e7cf8e8e2a3c8f7e365c932f699c60a1bc` (ENGINE STEP 5's close, the goods' buckets), named here and in your
+   seating message; merge that commit and no later one. Merge it into your lane, engine into yours, by an ordinary
+   merge, never the other way. A merge that brings nothing is said so in a line; a conflict is a STOP with its files
+   named.
+4. U5, THE MIX, THE HULLER AND MAIZE, as your predecessor's start file has it, with the wet ground above. Every good
+   you add takes its row in the goods' buckets table (`src/data/goodBuckets.js`), as that table's closed test demands:
+   its bucket and its catalogue id, or none. Name each added row in STATE for the join; the engine lane's tables are
+   not otherwise edited.
+5. U6, THE WORDS, as your predecessor's start file has it. When it lands, say its sha in its own line, for the South
+   Asian builder's merge.
+
+BESIDE YOU, none of it yours: SOUTH ASIAN BUILD 1 on its own lane, whose U6 follows yours; the engine step's lane; the
+look's lane; the veil's lane.
+
+STEP 1, THE BASE, is your first message:
+- the tip, read by name;
+- the three push gates against your base's own figures;
+- the tests that hold the files your steps touch, found by search and named, each with its figure;
+- the two walkers by name, with the walker's arm counts beside your predecessor's close;
+- every red at your base, by name;
+- one line saying you hold your seating message.
+
+YOUR LINE: 350,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+comes first. Do not multiply your estimate: your predecessor's 345,000 stood at 397,078 on the harness. Before each
+step, add its estimate to your figure; if the step would cross the line, close first with a RESUME PLAN. A message of
+yours that asks the chair's word (a STOP or a signing) ENDS YOUR TURN once sent: a message of the chair reaches you
+only when a turn of yours ends. After a push whose message asks nothing, go on in the same turn.
+
+YOUR MESSAGES, each at most 300 words and one table: your first, as STEP 1; each step's sha with its field proof in a
+line; a STOP at once; your close, `STAPLE BUILD 2 BUILT <sha>` (which steps are pushed) or `STAPLE BUILD 2 STOP
+<where>`. End each message with one line, `context, by my estimate: <figure>`. STATE gets a new first section, "#
+STAPLE BUILD 2", whose first line is `git rev-parse HEAD` at seating; it ends with a RESUME PLAN from which a
+successor starts alone. Every time you write comes from `date -u`.

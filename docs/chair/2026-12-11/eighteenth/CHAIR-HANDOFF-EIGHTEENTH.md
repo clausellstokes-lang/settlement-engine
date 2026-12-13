@@ -10748,3 +10748,59 @@ The pick-up file beside this one is kept current; this file is the record of rul
       and not run.
   - 6. THE COUNT IS FOUR: SERVER-VEIL 22, STAPLE BUILD 1, SOUTH ASIAN BUILD 1 and LOOK LEDGER 13. The queue is as
     E-151 point 7 has it.
+- **E-153 STAPLE BUILD 1 CLOSED BUILT; ITS RESUME PLAN'S QUESTION RULED; STAPLE BUILD 2 BRIEFED; LOOK LEDGER 13'S
+  SIGNING LIST ACCEPTED; PUSH 149 LANDED (written 01:05 UTC on 2026-12-13).**
+  - 1. PUSH 149 LANDED at 00:55:52 UTC: the record's remote equal to its head at
+    `bf6caffbe045530d5cdd63a85fe2f259d3050dbd` (E-152). The hook exited 0.
+  - 2. STAPLE BUILD 1 CLOSED `STAPLE BUILD 1 BUILT d59d468d6a` (queued 01:04:02 UTC), at its line, with U1, U2 and U3
+    pushed. It was read idle with nothing unpushed, its count by the harness 397,078. Its RESUME PLAN starts at U4 and
+    carries the rulings of 00:26 UTC whole.
+    - U3 CURED AS RULED (E-151 point 2):
+      - THE CAUSE of the layout line: the layout's text function carried a row's declaration and never read it. The
+        riverside village's row is now read against the roster after the withdrawal, and falls to its twin where no
+        mill stands.
+      - The secret pair declares the mill. Where it is refused, the house's next admitted secret prints, with no new
+        text.
+      - The walker 44 of 44, as at the base; the other walker green.
+    - THE LINES FOR THE OWNER'S VETO, shown to him with no question:
+      - a riverside village with no mill: "Village green beside the mill, the river road running through the centre"
+        becomes "Village green on the riverbank, the river road running through the centre";
+      - the trace on the rail, new: "This <tier> feeds itself from what its own land gives."
+    - ITS FIELD PROOF after the cure: the same 106 births, none at a town or above. The cure adds only the layout, in
+      6 villages, and the rosters are as accepted.
+    - Its named tests: 154 files, 2,409 of 2,431. The reds are the base's eight files, the tuning walker's three and
+      the fork census's two, all read red at the base. One holder is named red and not pinned again: the services
+      rows' test pins a stand-in row on a thorp that the ruled change frees.
+    - The hook refused U3's first push on two new type errors, and they were cured in one commit; the push gates stand
+      at 167, 1113 and 0.
+    - NAMED, NOT BUILT: the layout's other declared rows are printed with their declarations unread, as the mill row
+      was. Only the row U3 made false is cured. This joins the backlog as one unit of its own.
+  - 3. RULED for its successor, so that nothing waits on a question:
+    - (a) "ON A ROUTE" is the engine's own test of a town's trade route access, as the seat proposed: road, river,
+      port, crossroads and a mountain pass are routes; isolated and none are not. "Anything but isolated" was the
+      chair's shorthand; a town with no route access buys nothing either.
+    - (b) THE HOLDER MOVES WITH THE RULED CHANGE: its pinned row goes to the first thorp, in the census's own order
+      over the banked 720, that still keeps the stand-in and that row under siege. Nothing else changes. It is a
+      commit of its own, and the chair signs it on its diff, old beside new.
+  - 4. STAPLE BUILD 2 BRIEFED, `prompts/START-STAPLE-BUILD-2.txt`, its line 350,000 by its own estimate or 600,000 by
+    the harness's count, to take the place STAPLE BUILD 1 freed as the owner's word goes first. Its order:
+    - the holder moved;
+    - U4, the kinds term reading the route;
+    - the engine step's goods merged in one way, at `c96026e7cf` and no later commit;
+    - U5, the mix with the huller, maize, a blend's two keys and the ruled wet ground, each added good taking its row
+      in the goods' buckets;
+    - U6, the staple's words.
+    - Its U6's sha goes to the chair in a line of its own, for the South Asian builder's merge.
+  - 5. LOOK LEDGER 13, UNIT 1 PUSHED `1801262db9` (queued 01:02:35 UTC; it asks nothing). ACCEPTED, the diff read by
+    the chair.
+    - The signing list takes W3b's four signed figures (E-145 point 2): the two owner's rows 168 to 169, and the two
+      unstamped rows 143 to 144, opened 0 to 0 in each. Each new hash was read from the words hold's own code.
+    - Only those four rows move, with the list's head naming the signing and its table of causes gaining W3b's row.
+    - The tool reads EQUAL at 277. Neither stored record was taken again. L's pictures are next.
+  - 6. THE COUNT IS THREE until STAPLE BUILD 2 sits: SERVER-VEIL 22, SOUTH ASIAN BUILD 1 and LOOK LEDGER 13.
+  - 7. THE QUEUE, after it:
+    - LOOK HOUSES 10;
+    - ENGINE STEP 6;
+    - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
+    - a reader of the people's twin, before any switch of People;
+    - the site's backlog, which now holds the layout's declared rows read against the roster.
