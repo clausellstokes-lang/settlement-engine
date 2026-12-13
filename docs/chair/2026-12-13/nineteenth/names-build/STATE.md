@@ -402,11 +402,33 @@ monasteries (5-10)'. Nothing is added to a vocabulary or a register for it. WHAT
 a monastery in the registered words (`registeredWords.js`), a religious house whose truth is the church's or the priest's
 atom, so that the monastery's stored name names a thing whose atoms answer its priests.
 
+## A CORRECTION OF THE AMENDMENT'S NOTES (`03927da1a`)
+
+The record holds the signing as N-30 point 3 (the chair's message had named N-29): the dated notes of the three test files
+and this STATE name N-30 point 3; N-29 point 3 (c) stays named for the twins' test. Comments only.
+
+## UNIT 2, BATCH `src/domain/traditions` (`3d5b8f279`; 10:52 to 11:06 UTC)
+
+`traditionDescription.js :: houseInProse(inst, record)` names a house through the door (`institutionHouseLabelShownIn`),
+handed the record the description is composed for: the house that keeps the rite (`houseFor`) and the house that owns
+it (`ownerFor`), for the owner and the reader alike. Test `tests/domain/traditions/houseNamesTraditionsBatch.test.js` (the
+planted table; six cultures by two audiences by the two sites): red at the base's files 12 of 24, green 24 of 24; a plant
+(the owner's house not handed the record) reds 6, taken out, sha256 equal. The scan 25 to 24. The 50 test files that
+import the changed file or its importers, with the scan and the census: 3 red of 737, each red before the batch too
+(`dossierDeviceCeilings`, `dossierWordsHold`, both on NAMES BUILD 2's base list; `voicePlan` > "a line marked, at the LINE,
+with a card word its house does not hold is refused there", red at the seating base `266092d35a` as well). THE FIELD,
+base `eff5c5af3e` against the batch: 317,618 printed lines, 0 move.
+
+VISIBLE WORDS: in a town of the five or a blend, a tradition's description names its keeping or owning house by the
+door's cell where the table holds one (today only "Druid Circle" to "Grove Circle"); the six and no culture as before.
+
 ## RESUME PLAN (NAMES BUILD 3, at the walkers' amendment built, 10:48 UTC; a successor starts here alone)
 
 1. As NAMES BUILD 2's RESUME PLAN point 1, with `prompts/START-NAMES-BUILD-3.txt`. Read the chair's entries newer than
    N-28 that name this seat or this lane (N-30 point 3 signs the walkers' amendment; N-29 point 3 (c) rules the twins' test).
 2. The walkers' amendment is BUILT. The joining of the rows' lane is the rows' seat's merge of this lane, one way, at the
    chair's word; nothing of it is this seat's until the chair says.
-3. NAMES BUILD 2's RESUME PLAN points 2 and 3 (unit 2's batches left, the scan from 25 to nothing pending), then its point
-   4 (unit 4 and the cremation rungs said rung by rung in one message first).
+3. NAMES BUILD 2's RESUME PLAN points 2 and 3 (unit 2's batches left, the scan from 24 to nothing pending;
+   `src/domain/traditions` is done), then its point 4 (unit 4 and the cremation rungs said rung by rung in one message
+   first). The field's plan is rebuilt as STEP 1 says; `walkers-unit/` holds no field tool: the compare is a multiset of
+   each view's lines, base beside tip, by culture and view.
