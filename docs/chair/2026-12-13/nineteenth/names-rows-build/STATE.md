@@ -714,8 +714,27 @@ and the measure's lower courts' twin. The walker is not widened. Red first 4 of 
 equal. THE FIELD, the Steppe unit against `889021934`, 192 births: 43 lines in 4 Mesoamerican-inspired towns, 0
 elsewhere both ways; every one a court's name, the face, or a line that names them.
 
-(d) NEXT: the binding's amendment in the walker's shared file, within N-41 point 4 (d)'s four bounds; then the
-monastery family's rows and "Major monasteries (5-10)" (its wait by name ends).
+(d) THE BINDING'S AMENDMENT, `6595f44ab`: `houseNameBinding.shared.mjs :: thingsStandingWith` asks the facts' home
+(`factsOf`, every registered thing's own reader of absence) whether a town holding the house alone has the thing, where a
+town holding nothing has it not; the walker's `boundTo` adds those things (one import, one return line). No list of
+names. A name's own cell (the first file) is judged as today. Red first by three planted cases in the walker's test (a
+temple line under the monastery answered, the same under the Opera house refused, a name's own cell refused); a plant
+letting the first file answer reds the third. THE WALKER'S HITS OUTSIDE THE NAMES' THREE FILES: 5429 before, 5429 after,
+the same digest of every (file, thing, text). Both walkers 64 of 64; factLayers.walker's base red unchanged in kind.
+
+THE MONASTERY FAMILY, `87c864172`: Monastery or friary (Monastic house) -> Priests' school; Multiple monasteries ->
+Priests' schools; the abbot -> the head priest; the measure's twins (N-38's "The priests' schools" prints). Red first at
+the previous data 4; without the amendment the walker red on the twins; the ten files 451 of 451; plants (a twin out 1
+red; the role word out 1 red), sha256 equal. THE FIELD, the courts' commit against this one, 192 births: 18 lines in 2
+Mesoamerican-inspired towns, 0 elsewhere both ways (the amendment moves no line).
+
+A STOP SENT (about 14:30 UTC): "Major monasteries (5-10)" -> "Major priests' schools" WAITS with its face the senior
+abbot: the walker refuses the row's own cell (clergy; a cell of three words is read), and bound (3) keeps a name's own
+cell as today, while N-41 point 4 (d) says this row's wait ends. Three roads put to the chair.
+
+FOR THE CHAIR, NAMED, NOT BUILT: a woman heading the monastery prints her stored title "the abbess" through the church's
+plain title, "the head nun", now beside "Priests' school" (one line in the field: "<name>, the head nun (Priests'
+school)"), with the honorific "Head Nun". No role word of the ruled table covers "the abbess"; a word for it is not mine.
 
 ## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES ROWS BUILD 4)
 
