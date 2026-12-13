@@ -7,7 +7,7 @@ eff5c5af3e024522475a0e520ac5d57cc2eb8263
   read absent by name first. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-BUILD-1.txt` on the record
   at `612f25bc5e`, its sha256 `30f737de...80535e20` matched; COMMON-NINETEENTH read whole; N-6 point 3, N-8 points 2 to
   5, N-10 point 2, N-11 points 5 and 6, N-12 point 4, N-13 point 2, N-16 point 4, N-17 points 7 to 9 and N-18 read.
-- **Written:** 07:55 UTC on 2026-12-13 (STEP 1; unit 2, four commits).
+- **Written:** 08:11 UTC on 2026-12-13 (STEP 1; unit 2 in part; THE CLOSE, at my line by my own estimate).
 
 ## STEP 1, THE BASE (07:32 to 07:39 UTC)
 
@@ -27,12 +27,12 @@ the label seam for a house's name; tests of my own. NOT MINE: the door and the l
 (`churchWordCultures.js`), `faceHonorifics.js`, `namingData.js`, the services' files, `demandProfile.js`, the catalogue,
 the look's `organic/proving/` twins.
 
-## UNIT 2, THE CALLERS (CN-4, its first half; built 07:40 to 07:55 UTC)
+## UNIT 2, THE CALLERS (CN-4, its first half; built 07:40 to 08:08 UTC; NOT FINISHED)
 
 THE SCAN (`tests/domain/display/houseNameCallers.scan.test.js`): every file under `src/` that imports the label seam
 (`institutionDisplayName.js`) or the seam read through the door (`institutionDisplayNameShown.js`) reads the door, or is
-NAMED with why, or is PENDING; the pending figure is exact and only shrinks (39 at its commit, 33 now). The scan is by
-file: a file with one site moved and another not stays pending. The figure stands at 33 at `d00aa43fd3`.
+NAMED with why, or is PENDING; the pending figure is exact and only shrinks (39 at its commit, 32 now). The scan is by
+file: a file with one site moved and another not stays pending. The figure stands at 32 at `ca90fcb944`.
 
 THE SEAM READ THROUGH THE DOOR (`src/domain/display/institutionDisplayNameShown.js`, new, this lane's):
 `institutionHouseLabelShownIn(house, record)` is the door; `institutionDisplayNameShownIn(house, record)` prints the door's
@@ -55,6 +55,7 @@ BATCHES BUILT, each a commit, red first at the base's files, a plant, the plant 
 | the scan and the helper (`bf9c7825` then amended, `3a4dcb78fd`) | none | the helper's arms absent at base; 7 of 7 | the helper without the door reds 1; a pending row dropped reds 2 |
 | `src/components/primitives` (`3a6566ca87`) | `InstitutionLink` label and title (handed its `settlement`); `EntityLink` to a house, handed a new optional `record` prop (none handed: as before) | 6 of 11 / 11 of 11 | settlement not handed reds 3 |
 | `src/components/new` (a) (`2d02e1809a`) | the service row's printed name (`serviceComponents.jsx`); the DM panel's handler's, agent's and front's houses (`WhoRunsThisTownPanel.jsx`) | 6 of 10 / 10 of 10 | the fronts' house not handed reds 3 |
+| `src/components/new` (b) (`ca90fcb944`) | the Summary tab's institutions roster, printed AND ORDERED A TO Z by the name as printed (N-8 point 4 (b)), and a quarter's landmarks (`SummaryTab.jsx`), handed the tab's settlement | 3 of 5 / 5 of 5 | the order by the stored name reds 3 |
 | `src/pdf/sections` (a) (`03edd07f14`) | the print's crisis cast and levers (`CrisisSections.jsx`); the DM block's move was TAKEN BACK in `d00aa43fd3` (below) | 6 of 10 / 10 of 10 (the crisis page's half: 3 of 5 / 5 of 5) | a cast row not handed reds 3 |
 
 Tests by name at each batch: the batch's own; the scan; `institutionLabelSeam.census`; and every test file that imports a
@@ -64,11 +65,14 @@ carries `dm` only on the DM layer), and 1 was mine: `whoRunsThisTownDm` > "Power
 source-shape pin of the DM block's mount. THE DM BLOCK WAS TAKEN BACK (`d00aa43fd3`): `WhoRunsThisTown.jsx` and
 `PowerStructure.jsx` are as at the base, and the site is pending again; the pin goes FOR THE OWNER'S SIGNING. Both
 walkers, the guarantee's, the seam's, the leaf's, the six surfaces' and the scan's tests by name: 11 files, 172 of 172.
+Batch (b): its 18 importer files with the scan and the census, 1 red of 151, `printedTradeListsRoute` on the look's
+`EconomicsLedger.jsx:354`, red at the base too (the cultures' lane lists it). At the close: both walkers, the guarantee's,
+the seam's, the scan's, the census and this unit's four tests by name, 10 files, 146 of 146.
 
 THE FIELD, 120 births by the cultures' lane's `sab-render.mjs` (the plan of its RESUME PLAN point 6: 42 `sa1r-<size>-<terrain>`,
 24 `sa1s-<crisis>-<size>`, 48 `sab-<culture>-<size>-<plains|coastal>`, 6 `sab-germanic-<size>`), base `eff5c5af3e` against
-`03edd07f14`: 317,618 printed lines, 0 move, in 0 towns (the take-back after it returns two files to the base, so the
-figure holds at the head). The door's one row reaches none of the moved sites in this field;
+`03edd07f14`: 317,618 printed lines, 0 move, in 0 towns; and again against `ca90fcb944`: 0 move, in 0 towns. The
+census walk opens no collapsed roster, so the Summary roster's move is proved by its test and not by the field. The door's one row reaches none of the moved sites in this field;
 "Grove Circle" prints in 3 towns, 16 lines, at base and tip alike.
 
 FOUND BEYOND THE SCAN, NAMED AND NOT BUILT: `src/components/new/tabs/MagicTab.jsx:176` prints the magic supplier's stored
@@ -83,13 +87,14 @@ a record with no culture print as before):
 
 | site | old | new |
 |---|---|---|
-| an institution link's label and its title "View ... profile"; a door to a house handed the record; the service row's name; the DM panel's handler, agent and front houses; the print's crisis cast and levers | Druid Circle | Grove Circle |
+| an institution link's label and its title "View ... profile"; a door to a house handed the record; the service row's name; the DM panel's handler, agent and front houses; the print's crisis cast and levers; the Summary roster's pill and a quarter's landmark | Druid Circle | Grove Circle |
+| the Summary roster's order within a category | by the stored name ("Druid Circle" before "Ferry shrine") | by the printed name ("Ferry shrine" before "Grove Circle") |
 
 ## FOR THE JOIN
 
 Changed print sites (the look's lanes print twins of some): `src/components/primitives/InstitutionLink.jsx`,
 `src/components/primitives/EntityLink.jsx` (a new optional prop, `record`), `src/components/new/serviceComponents.jsx`,
-`src/components/new/tabs/WhoRunsThisTownPanel.jsx`, `src/pdf/sections/CrisisSections.jsx`. New: `src/domain/display/institutionDisplayNameShown.js`.
+`src/components/new/tabs/WhoRunsThisTownPanel.jsx`, `src/components/new/SummaryTab.jsx`, `src/pdf/sections/CrisisSections.jsx`. New: `src/domain/display/institutionDisplayNameShown.js`.
 The look's twins that print a house's name through the seam (CULTURE NAMES MEASURE 1's report (4) (d)):
 `InstitutionsRoll.jsx`, `PowerRegister.jsx`, `institutionsView.js`, `powerView.js`, `servicesView.js`, and on this base
 `organic/proving/EconomicsLedger.jsx` and `ResourcesLedger.jsx`: they take the door at the join.
@@ -104,18 +109,52 @@ None yet.
 |---|---|---|---|
 | `tests/pdf/whoRunsThisTownDm.test.jsx` > "SettlementPDF asks for the DM layer and Power Structure mounts the section" (a source-shape pin) | `<WhoRunsThisTown dm={vm?.dm} />` | `<WhoRunsThisTown dm={vm?.dm} settlement={settlement} />` | the print's DM block is handed the print's record so its three houses read the door; NOT BUILT until signed (the move is in `03edd07f14`, taken back in `d00aa43fd3`) |
 
-## RESUME PLAN
+## THE CHAIR'S ENTRIES READ SINCE SEATING
 
-1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, the start file, this STATE, and on the
-   record every chair entry newer than N-18 that names this seat or the cultures' lane.
-2. Unit 2 goes on: the scan's PENDING list, batch by batch (one directory a batch, each a commit): red first with a test
-   of the site's own that prints "Druid Circle" in a town of the five before and "Grove Circle" after, the six and no
-   culture as before; a plant; the plant out with the sha256 equal; the scan's row out and its figure lowered. A site that
-   printed `institutionDisplayName` reads `institutionDisplayNameShownIn`; one that printed `institutionHouseLabel`
-   reads `institutionHouseLabelShownIn`; each handed the record its page hands it and nothing else. A list ordered A to Z
-   by a house's name orders by the printed name (`SummaryTab.jsx:403`); a search matches it.
-3. THE FIELD: the plan of 120 births (above), base worktree OUTSIDE the repository at `eff5c5af3e` with `node_modules`
-   linked; `node docs/chair/2026-12-11/eighteenth/south-asian-build/tools/sab-render.mjs <plan.json> <out> 4` from the base
-   worktree and from the tip (about three minutes each); then compare every printed line base beside tip.
-4. Then unit 3 (the table whole by test), unit 4 (the stored sentences), unit 5 (the rows for the five, shelf by shelf),
-   with `tests/security/doorFormsWithheld.test.js` green at every push.
+N-19 (on the record at `0d2bfc9ad1`, read at 08:06 UTC): point 1 records my base; point 2 accepts the names' seam and
+gives me its three data files; point 6 (a): the Celtic-inspired temple's twins come keyed by culture through the names'
+seam (a row of mine once ruled); point 16: each house reader's table, ruled as its culture closes, reaches me as data.
+Nothing in it rules unit 2.
+
+## RESUME PLAN (written at the close, 08:11 UTC)
+
+PUSHED at the close: STEP 1; unit 2's scan and helper, the primitives, `src/components/new` (a) and (b), the print's
+crisis page, and the DM block taken back. The remote equals the head. Nothing is unpushed. A successor starts here alone:
+
+1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, the start file
+   (`prompts/START-NAMES-BUILD-1.txt` on the record), this STATE, N-19, and every chair entry newer than N-19 that names
+   this seat, the names' lane or the cultures' lane. If the chair has signed the DM block's pin (FOR THE OWNER'S
+   SIGNING), build it first: `03edd07f14`'s two files' change, in a commit of its own with a dated note on the pin.
+2. UNIT 2 GOES ON, the scan's PENDING list (32 files, by name in `tests/domain/display/houseNameCallers.scan.test.js`),
+   one directory a batch, each a commit: read each file whole; a test of the batch's own that prints "Druid Circle" in a
+   town of the five before and "Grove Circle" after, the six and no culture as before (the four tests of this unit are the
+   pattern: `houseNamesPrimitives`, `houseNamesNewBatchA`, `houseNamesSummaryRoster`, `houseNamesPrintBatchA`); red at
+   the base's files (copied in, run, copied back, sha256 shown equal); a plant; the scan's row out and its figure lowered.
+   A site that printed `institutionDisplayName` reads `institutionDisplayNameShownIn`; one that printed
+   `institutionHouseLabel` reads `institutionHouseLabelShownIn`; each handed the record its page hands it and nothing
+   else (N-16 point 4 (a)); a moved file keeps ONE import line that names `institutionDisplayName` (the seam's census).
+   A source-shape pin a move would change is NOT re-pinned: take the move back and list the pin FOR THE OWNER'S SIGNING.
+   THE BATCHES LEFT: `src/components/new` (c): `tabs/InstitutionsTab.jsx` (its service row's fallback, line 361),
+   `tabs/DefenseTab.jsx`, `tabs/EconomicsTab.jsx` (the "Via" line), `tabs/ResourcesTab.jsx` ("Needs"),
+   `tabs/ViabilityTab.jsx` (its `houseLabelsInText` sentences: unit 4's), and the callers that should hand `EntityLink`
+   its new `record` (`npcComponents.jsx:460`, `tabs/CrisisTab.jsx:170`); `src/components/interior/InteriorView.jsx`;
+   `src/domain/display` (`chainHouses.js`, `defenseDisplay.js`, `dossierViewModel.js`, `impairedListShown.js`,
+   `institutionProfile.js`, `institutionSentenceNoun.js`, `validationOnPage.js`); `src/domain/dossier` (`dossierSearch.js`:
+   its service names; `entityLinks.js`); `src/domain/summary`, `src/domain/crisis`, `src/domain/traditions`;
+   `src/foundry/journalPages.js`; `src/pdf/lib`, `src/pdf/primitives/EntityRef.jsx`, and the print's sections left
+   (`DefenseSecurity`, `EconomicsTrade`, `HistoryFounding`, `Institutions` (lines 59, 291, 380), `NotableNPCs` (line
+   210), `Services`, `SupplyChainFlow`, `ViabilityAssessment`, `WhoRunsThisTown` (signed pin first)). And the site found
+   beyond the scan, `tabs/MagicTab.jsx:176` (the door's cell where held, else the stored name).
+3. THE FIELD after each push: the plan of 120 births (the cultures' lane's RESUME PLAN point 6; rebuilt as above: 42
+   `sa1r-<size>-<terrain>` over the seven terrains of `worldFactOptions.js :: TERRAINS`, 24 `sa1s-<crisis>-<size>`, 48
+   `sab-<culture>-<size>-<plains|coastal>`, 6 `sab-germanic-<size>` on plains); a base worktree OUTSIDE the repository at
+   `eff5c5af3e` with `node_modules` linked; `node docs/chair/2026-12-11/eighteenth/south-asian-build/tools/sab-render.mjs
+   <plan.json> <out> 4` from the base worktree and from the repository (about three minutes each, one at a time); then
+   compare every printed line base beside tip, by culture and view (a compare of a dozen lines, kept in scratch).
+4. Then unit 3 (CN-2 and CN-3: the table whole by test, every catalogue house beside every culture and the blend a ruled
+   cell, "as printed today" a cell by a named rule; the collision test widened to the houses that can stand in one town),
+   written so a ruled cell is a line of data (N-18 point 4 (f)'s cell kinds); unit 4 (CN-5, the stored sentences, through
+   the door's twin of `houseLabelsInText`, counted by path against the culture names report's (4) (b)); unit 5 (the rows
+   for the five, CN-7 then CN-8 then CN-9, each with its lines; the South Asian cremation rungs said rung by rung in one
+   message first). `tests/security/doorFormsWithheld.test.js` green at every push, and a test of the guarantee for every
+   row added.
