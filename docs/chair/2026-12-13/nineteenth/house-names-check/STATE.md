@@ -1,6 +1,6 @@
 5a64473b5e6fbe69c0a03ffd211becb57db754b1
 
-# HOUSE NAMES CHECK 2: STATE (written 12:19 UTC on 2026-12-13, at the Greek-inspired push)
+# HOUSE NAMES CHECK 2: STATE (written 12:30 UTC on 2026-12-13, at the Norse-inspired push)
 
 A reader seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the successor of HOUSE NAMES
 CHECK 1 by pointer. Branch `lane/house-names-check-2026-12-13`, read by name at seating at
@@ -39,7 +39,8 @@ changes no source and no test and rules no name: it finds, the chair rules, the 
 | culture | names read | STANDS | THIN | DOES NOT STAND | NOT FOUND | searches | pushed |
 |---|---|---|---|---|---|---|---|
 | latin | 52 | 20 | 30 | 0 | 2 | 54 (turn 1) | `32113fab2759` |
-| greek | 43 | 21 | 19 | 3 | 0 | 45 (turn 1) | with this STATE |
+| greek | 43 | 21 | 19 | 3 | 0 | 45 (turn 1) | `1ab9c3b724b8` |
+| norse | 61 | 21 | 33 | 3 | 4 | 51 (turn 1) | with this STATE |
 
 - THE BASE MESSAGE sent to the chair at 11:56 UTC (it asked nothing).
 - THE LATIN-INSPIRED: no row does not stand. Two NOT FOUND faces left as the five's plain words ("the keeper of the
@@ -51,19 +52,25 @@ changes no source and no test and rules no name: it finds, the chair rules, the 
   message: "Relay inn" with its face (the relay was Persia's; the polis kept no post; the reading gives the polis's
   inn), and "Hippodrome" for the arena (a race course in the polis; armed bouts came with Rome; the measure's ground
   was Constantinople's, which N-29 point 4 took out). Both are in FOR-THE-BUILDER.md, awaiting the chair's ruling.
-- THIS TURN'S SEARCHES: 99 of 200 (54 and 45).
+- THE NORSE-INSPIRED, asked of the Viking age (not ruled; read from the profile and the table): THREE ROWS DO NOT
+  STAND, SENT TO THE CHAIR at about 12:27 UTC in one message: "Ringwork" (a Norman earthwork castle's term),
+  "the master of arms" (N-28 point 5 (d)'s title), and "Workhouse", printing as today here and in the Celtic- and
+  Germanic-inspired (England's of the seventeenth century). NOT FOUND, left as plain names: "Trading hall",
+  "Assembly hall", "Brothels", "Brothel quarter". Named, not a finding: "Coaching inn" prints as today in the
+  Norse- and Celtic-inspired, its coach a later age's by N-11 point 5 (a); not searched.
+- THIS TURN'S SEARCHES: 150 of 200 (54, 45 and 51). The turn ends after this push, by a message to itself.
 
 ## NOT DONE
 
-- THE FOUR STILL TO READ, in the start file's order: norse, celtic, then germanic, slavic.
-- FINDINGS AWAITING THE CHAIR'S RULING: the two Greek-inspired rows above.
+- THE THREE STILL TO READ, in the start file's order: celtic, then germanic, slavic.
+- FINDINGS AWAITING THE CHAIR'S RULING: the two Greek-inspired and the three Norse-inspired rows above.
 
 ## RESUME PLAN (a successor starts here alone)
 
 1. Read COMMON-NINETEENTH.md whole, `prompts/START-HOUSE-NAMES-CHECK-2.txt` and `-1.txt` on the record, and this
    STATE. Fetch the record (`git fetch --depth 1 origin lane/chair-2026-11-08`) and read the chair's entries after
    N-34 that name this seat or the houses' names; a ruling there comes first.
-2. THE ORDER: greek, norse, celtic, then germanic, slavic, less what DONE lists. THE AMENDMENTS: greek N-23 point 3,
+2. THE ORDER: celtic, then germanic, slavic, less what DONE lists. THE AMENDMENTS: greek N-23 point 3,
    with "Hippodrome" for the Colosseum/arena by N-25 point 6 (its lines ruled); norse N-23 point 2 (two cells wait on
    their lines and print as today); celtic N-24 point 4 ("Wine merchant" waits on its lines); the six's one ladder of
    the brothels N-24 point 4 (c); germanic N-22 point 2 and N-24 point 4 (b), (c); slavic N-25 point 5; "Sewers" N-25
