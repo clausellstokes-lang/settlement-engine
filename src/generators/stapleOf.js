@@ -253,6 +253,45 @@ export function stapleOf(input) {
 }
 
 /**
+ * THE ROWS KEPT BY THE BREAD SHARE (U5's third cut; STAPLE BUILD 1's start file, U5: "the mill row and the Bakers' chance
+ * scale with the bread-grain share"; under the nineteenth chair's rule of 08:43 UTC on 2026-12-13, N-21 point 4: A HOUSE
+ * THE STAPLE WITHHOLDS TAKES ITS DRAWS AS BEFORE AND IS WITHDRAWN AFTER EVERY DRAW). The Bakers are drawn at their
+ * authored chance and then kept at the bread share, so the chance a place holds them is the authored chance times the
+ * share, and no draw of the main stream moves. The mill rows are withdrawn where the share is nothing.
+ */
+export const BREAD_SHARE_ROWS = Object.freeze(['Bakers (5-15)']);
+
+/**
+ * Is bread grain the place's first grain: its share at least every other grain's (a tie at the top keeps it, N-21
+ * point 4 (e)). @param {StapleMix} mix @returns {boolean}
+ */
+export function breadIsFirst(mix) {
+  return mix.bread_grain >= mix.rice && mix.bread_grain >= mix.maize;
+}
+
+/**
+ * Does a drawn row stand by the bread share? A row of `BREAD_SHARE_ROWS` stands where bread grain is the first grain
+ * (the authored chance whole, N-19 point 4 (e)), else where `roll` (a draw on a stream of the row's own, in [0, 1)) falls
+ * below the bread share; every other row stands. @param {string} name @param {StapleMix} mix @param {number} roll
+ * @returns {boolean}
+ */
+export function keptByBreadShare(name, mix, roll) {
+  return !BREAD_SHARE_ROWS.includes(name) || breadIsFirst(mix) || roll < mix.bread_grain;
+}
+
+/**
+ * WHAT A PLACE THAT IS WITHHELD A MILL LIVES ON, in the roster step's line (N-10 point 7 (a): the line says what the place
+ * lives on, and never that it is fed this year; accepted at N-19 point 4 (f)): a substitute source, or maize, which it
+ * grinds at home.
+ */
+export const LIVES_ON_WORDS = Object.freeze({
+  fish: 'the fish of its own waters',
+  livestock: 'its own herds',
+  game: 'the game of its own land',
+  maize: 'maize, which it grinds at home',
+});
+
+/**
  * THE STORED STAPLE, READ (unit U2): the staple the food writer stored at `foodRecord.staple`, or, for an old town with
  * none stored, `STAPLE_OF_AN_OLD_TOWN`: bread grain, farmed, exactly as today. Nothing stored is moved to read it.
  * @param {{ staple?: unknown } | null | undefined} foodRecord

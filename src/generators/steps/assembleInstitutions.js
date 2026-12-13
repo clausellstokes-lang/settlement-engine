@@ -372,7 +372,7 @@ export function settlementDensity(ctx) {
 
 registerStep('assembleInstitutions', {
   deps: ['buildGenerationContext', 'resolveResources', 'resolveStress', 'resolveNeighbour'],
-  reads: ['categoryToggles', 'effectiveConfig', 'generationContext', 'goodsToggles', 'institutionToggles', 'nearbyResources', 'neighbourProfile', 'population', 'threat', 'tier', 'tradeRoute'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
+  reads: ['categoryToggles', 'culturalIdentity', 'effectiveConfig', 'generationContext', 'goodsToggles', 'institutionToggles', 'nearbyResources', 'neighbourProfile', 'population', 'threat', 'tier', 'tradeRoute'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
   provides: ['institutions', 'catalogForTier', 'generationRepairs'], scratch: ['_stapleWithheld'], // STAPLE BUILD 6: the rows the staple withholds, as the draw gave them (the chair's ruling of 08:43 UTC on 2026-12-13); transient, never stored
   phase: 'institutions',
 }, (ctx, rng) => {
@@ -1011,18 +1011,18 @@ registerStep('assembleInstitutions', {
   // within that source's ceiling, needs no mill (foodLand.js :: stapleOfLand, the food writer's own question). The row
   // was placed in catalogue order as every required row is and is withdrawn here, after every draw of this step, so
   // no draw moves; a required row draws nothing.
-  const staple = stapleOfLand(tier, institutions, effectiveConfig, tradeRoute); const stapleWithheld = []; ctx._stapleWithheld = stapleWithheld; // STAPLE BUILD 6: a withdrawn row is kept here as the draw gave it; the cascade, the food writer and the standing read it (A HOUSE THE STAPLE WITHHOLDS TAKES ITS DRAWS AS BEFORE)
-  if (staple.need === 'substitute') {
+  const staple = stapleOfLand(tier, institutions, effectiveConfig, tradeRoute, 0, undefined, ctx.culturalIdentity?.sourceKeys); const stapleWithheld = []; ctx._stapleWithheld = stapleWithheld; // STAPLE BUILD 6: a withdrawn row is kept here as the draw gave it; the cascade, the food writer and the standing read it (A HOUSE THE STAPLE WITHHOLDS TAKES ITS DRAWS AS BEFORE)
+  if (staple.need === 'substitute' || !breadIsFirst(staple.mix)) { // U5's third cut (STAPLE BUILD 6, under N-21 point 4): and a place whose bread grain is not the first grain; the blend's keys read
     for (let i = institutions.length - 1; i >= 0; i -= 1) {
       const inst = institutions[i];
-      if (inst.source !== 'required' || worksStapleOf(inst.name) !== 'bread_grain') continue;
-      institutions.splice(i, 1); stapleWithheld.unshift(inst); // STAPLE BUILD 6: in roster order
+      const mill = inst.source === 'required' && worksStapleOf(inst.name) === 'bread_grain' && (staple.need === 'substitute' || staple.mix.bread_grain === 0); if (!mill && (worksStapleOf(inst.name) === 'bread_grain' || !stapleWithholdsRow(ctx._seed, staple.mix, inst.name))) continue; // U5's third cut: a mill row where the staple holds no bread grain, and the Bakers unless kept by the bread share
+      institutions.splice(i, 1); stapleWithheld.unshift(inst); if (!mill) continue; // STAPLE BUILD 6: in roster order; the Bakers are withdrawn with no line
       recordTrace(ctx, {
         targetType: 'institution',
         targetId:   instId(inst.name),
         step:       'assembleInstitutions',
         result:     'withheld',
-        causes: [{ source: 'staple.substitute', effect: 'withheld', reason: `This ${tier} feeds itself from what its own land gives.` }],
+        causes: [staple.need === 'substitute' ? { source: 'staple.substitute', effect: 'withheld', reason: `This ${tier} lives on ${LIVES_ON_WORDS[staple.substitute || 'game']}.` } : { source: 'staple.bread_share', effect: 'withheld', reason: `This ${tier} lives on ${LIVES_ON_WORDS.maize}.` }], // U5's third cut, N-10 point 7 (a): what the place lives on (accepted, N-19 point 4 (f))
       });
     }
   }
@@ -1046,7 +1046,7 @@ registerStep('assembleInstitutions', {
 import { speakTierNoun } from '../../domain/display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
 import { stapleOfLand } from '../foodLand.js'; // STAPLE BUILD 1 U3: at the end of the file with the others (imports hoist), so no cited line moves
-import { worksStapleOf } from '../../data/institutionalCatalog.js';
+import { worksStapleOf } from '../../data/institutionalCatalog.js'; import { BREAD_SHARE_ROWS, LIVES_ON_WORDS, breadIsFirst, keptByBreadShare } from '../stapleOf.js'; import { createPRNG } from '../../kernel/prng.js'; // U5's third cut (STAPLE BUILD 6): on the last import line, so no cited line moves
 
 /**
  * THE CRISES A DESCRIPTION DRAWN HERE MAY READ (W2-FIX-DATA-3, REVIEW-W2-FIX-DATA F1). The draw above
@@ -1067,4 +1067,18 @@ export function settledStressTypes(effectiveConfig, config) {
     ...((config.stressorEdits?.added || []).map((/** @type {any} */ e) => e?.type).filter(Boolean)),
   ]);
   return (effectiveConfig.stressTypes || []).filter((/** @type {string} */ type) => forced.has(type));
+}
+
+/**
+ * DOES THE STAPLE WITHHOLD THIS DRAWN ROW (U5's third cut, STAPLE BUILD 6, under N-21 point 4)? A mill row where the
+ * staple holds no bread grain; the Bakers where bread grain is not the first grain, unless kept at the bread share by a
+ * draw on a stream of their own, keyed by the town's seed and the house and never the main stream. The roster step asks
+ * it after every draw and the cascade after its own draw (steps/cascadePass.js), so both ask one stream.
+ * @param {unknown} seed the town's seed (`ctx._seed`) @param {import('../stapleOf.js').StapleMix} mix @param {string} name
+ * @returns {boolean}
+ */
+export function stapleWithholdsRow(seed, mix, name) {
+  if (worksStapleOf(name) === 'bread_grain') return mix.bread_grain === 0;
+  if (!BREAD_SHARE_ROWS.includes(name)) return false;
+  return !keptByBreadShare(name, mix, createPRNG(`${String(seed)}::staple.keep::${name}`).random());
 }

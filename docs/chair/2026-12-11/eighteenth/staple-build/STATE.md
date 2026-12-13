@@ -79,8 +79,29 @@ git rev-parse HEAD at seating: f30228c5e30443daaa6b00cc604be76c381753c4
   holds it as a row of its own; the food writer reads it as it read the mill, and that town's withdrawn mill row is no
   longer handed in `_stapleWithheld`. Not built here.
 
+## U5'S THIRD CUT UNDER THE RULE: BUILT, FOR SIGNING (`U5-CUT3-RULE-PROOF.md`)
+
+- THE CUT: the mill rows withdrawn where the staple holds no bread grain; the Bakers drawn at their authored chance and,
+  where bread grain is not the first grain (a tie keeps it), kept at the bread share by a draw on a stream of their own
+  (`<town's seed>::staple.keep::<house>`, never the main stream); both withdrawn after every draw (the roster step, and
+  the cascade after its own draw) and kept as drawn in `_stapleWithheld`. The Bakers' withdrawal prints no line; the
+  withheld mill's line says what the place lives on.
+- RED FIRST: `tests/generators/stapleMillBakersByBread.test.js` red 9 of 16 at `f355de2bf`, its RULE arm red 5 of 5 on
+  STAPLE BUILD 5's cut as built; green 16 of 16; five plants red; the cascade's `onStapleWithheld` dropped reds no case.
+- THE PROOF over the 1,245 beside the tree that withdraws nothing: withdrawn in 324; another row 0; food record 0; standing
+  0; printed label 0.
+- MOVED beside `f355de2bf`: mill rows leave 75 births; the Bakers 78 (maize 38, rice-first 40); 49 golden rows by name.
+- POINT 6: 4 cascade rows lean on a withdrawn row alone (Butchers on the Bakers 3, a Sawmill on the Mill 1). Not built.
+- HOLDERS NAMED RED (the chair's): `foodExports` (its non-vacuity guard: `soak1k-247`'s grain chain read its stand-in
+  mill); `presumedThings.walker` ARM 2 (13 lines; one substantive: the viability's suggested fix "Add Mill ..." for a
+  town whose staple withholds its mill). `labelJoins` reddened by the cut as first built and cured inside it.
+- FINDINGS NAMED, NOT BUILT (optional follow-ups): the viability's mill suggestion where the staple withholds the mill;
+  the grain chain's outputs for a place whose stand-in is withheld.
+
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 6)
 
+- Asked of the chair, not signed: the third cut under the rule (its moved rows, its 49 golden rows by name, its line, its
+  holders `foodExports` and `presumedThings.walker`), as `U5-CUT3-RULE-PROOF.md` tables them.
 - Asked of the chair, not signed: U3 under the rule's moves (the stores in 83, the standing in 63, the printed label in
   55, as `U3-RULE-PROOF.md` tables them) and its holder `fortuneLawFortune` red 3 of 12. No golden taken again; no
   holder pinned again; no stored key added.
@@ -91,8 +112,10 @@ A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-6.txt` on the
 STAPLE BUILD 5's RESUME PLAN below (its points 1, 4 and 5 stand). FIRST read the record for the chair's ruling on this
 stop (entries after N-19 that name the staple).
 1. SET UP as STAPLE BUILD 5's point 1; the reds at `f30228c5e3` as THE BASE above.
-2. DONE AND PUSHED: the base; the measure `N19-CUT3-MEASURE.md` with its tool; U3 under the rule (`U3-RULE-PROOF.md`).
-3. THE THIRD CUT UNDER THE RULE (the chair's points 1, 2, 5 and 6 above): apply `U5-CUT3-MILL-BAKERS.patch`'s parts on
+2. DONE AND PUSHED: the base; the measure `N19-CUT3-MEASURE.md` with its tool; U3 under the rule (`U3-RULE-PROOF.md`);
+   the third cut under the rule (`U5-CUT3-RULE-PROOF.md`), sent FOR SIGNING. FIRST read the chair's word on it. A holder
+   is pinned again only after the chair signs, in a commit of its own with a dated note.
+3. (DONE, kept for the record) THE THIRD CUT UNDER THE RULE (the chair's points 1, 2, 5 and 6 above): apply `U5-CUT3-MILL-BAKERS.patch`'s parts on
    the U3 commit, but the Bakers are DRAWN AT THE AUTHORED CHANCE and withdrawn after every draw unless kept (kept where
    bread grain is the first grain, a tie keeping it, else by a draw on a stream of their own keyed by the town's seed
    and the house, below the bread share); a withdrawn mill or Bakers joins `_stapleWithheld` (the roster step's, and the

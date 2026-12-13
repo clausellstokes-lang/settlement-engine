@@ -8,9 +8,9 @@
  */
 
 import { registerStep } from '../pipeline.js';
-import { applyCascadeInstitutions } from '../cascadeGenerator.js';
+import { applyCascadeInstitutions } from '../cascadeGenerator.js'; import { stapleOfLand } from '../foodLand.js'; // U5's third cut (STAPLE BUILD 6), on the same line
 import { applySubsumption } from './subsumptionPass.js';
-import { collapseUpgradeChains, settlementDensity, settledStressTypes, shipFreeDesc } from './assembleInstitutions.js';
+import { collapseUpgradeChains, settlementDensity, settledStressTypes, shipFreeDesc, stapleWithholdsRow } from './assembleInstitutions.js';
 import { drawInstitutionDesc } from './institutionDescDraw.js';
 import { birthFactsOf } from '../../domain/facts/factsOf.js';
 import { recordTrace } from '../../domain/trace.js';
@@ -25,9 +25,9 @@ function instId(name) {
 
 registerStep('cascadePass', {
   deps: ['subsumptionPass', 'buildGenerationContext'],
-  reads: ['categoryToggles', 'effectiveConfig', 'generationContext', 'goodsToggles', 'institutionToggles', 'institutions', 'nearbyResources', 'neighbourProfile', 'population', 'terrainType', 'tier', 'tradeRoute'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
+  reads: ['categoryToggles', 'culturalIdentity', 'effectiveConfig', 'generationContext', 'goodsToggles', 'institutionToggles', 'institutions', 'nearbyResources', 'neighbourProfile', 'population', 'terrainType', 'tier', 'tradeRoute'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
   provides: [],
-  mutates: ['institutions'], // re-rolls/adds catalog entries on the roster in place (A+ P1.7)
+  mutates: ['institutions'], scratch: ['_stapleWithheld'], // re-rolls/adds catalog entries on the roster in place (A+ P1.7); U5's third cut: a row the staple withholds after the cascade's draw joins the rows kept as drawn
   phase: 'institutions',
 }, (ctx, rng) => {
   // terrainType comes from resolveConfig — the cascade re-rolls catalog
@@ -52,7 +52,7 @@ registerStep('cascadePass', {
     // THE ONE DENSITY FACTOR (RUNG1B-F6): the settlement's own, read as assembleInstitutions reads it.
     density: settlementDensity(ctx),
     // B1(i) (RULING-R24, R24b): the native nearby resources the draw reads, so the cascade asks the land as the draw does.
-    nearbyResources: nativeSemanticResourceKeys(ctx.effectiveConfig || {}, ctx.nearbyResources),
+    nearbyResources: nativeSemanticResourceKeys(ctx.effectiveConfig || {}, ctx.nearbyResources), stapleWithholds: (name) => stapleWithholdsRow(ctx._seed, stapleOfLand(tier, institutions, ctx.effectiveConfig || {}, tradeRoute, 0, undefined, ctx.culturalIdentity?.sourceKeys).mix, name), onStapleWithheld: (row) => { (ctx._stapleWithheld ||= []).push(row); }, // U5's third cut (STAPLE BUILD 6, N-21 point 4): the staple asked as the roster step asks it
   });
   if (cascadeAdditions.length > 0) {
     // A-11 (chair ruling, round 3, 3b): an added row takes its ship-free text inland.
