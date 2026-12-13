@@ -49,6 +49,8 @@ THE CURE (the commit after `bd50a491`): one predicate in `houseInputAtHand.js`, 
 | EVERY PUSH on the cure's tree | the 26 files 1,136 passed, 9 failed, both md5 equal; the report door equal (judged 12,858, DARK 1,419, reviewable 393); the 50 holder files 973 passed, the 8 equal (`865d670a...`); the price files, `labelJoins`, boundary, `tradeLinks`, both arms and `bar7EconTab` whole, 122 of 122 |
 | `engineCoreLazyEdge`, `factHomesLazy`, `layerBoundaries` | 4 failed, 10 passed; the bodies' md5 `c8094948...`, equal to the tip's: no lazy edge |
 
+THE CHAIR'S MESSAGES OF 21:47 AND 21:56 UTC reached this seat at 23:19 UTC, after the close was pushed. Held against the cure: points 1, 2 (the mechanics: one predicate keyed on the house of medicine and the herbs, touching the herbs comparison alone; `importsBring` untouched since none of its keys is herbs), 4 to 7 met. POINT 3 BUILT AFTER THE CLOSE, a comment line alone: under BR21's comment, the dated line that the keyed reading leaves this key to its ruled words (N-93). THE 21:56 MESSAGE'S "put it back in a commit of its own": the holder was put back inside the cure commit `d5364669b`, not in one of its own; its text equals the tip's (sha256 `9aef7143...`), so no further commit can carry it.
+
 NAMED, NOT BUILT (the bar): the birth path's exception (`bringsGood`, `holds`) has no arm of its own; the 720 reads it unmoved.
 
 ## FOR THE OWNER'S SIGNING (COMMON point 8; not signed here)

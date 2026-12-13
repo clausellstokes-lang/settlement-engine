@@ -112,6 +112,7 @@ const ONE_GOOD_BOUGHT = Object.freeze({ hides: Object.freeze(['livestock']), liv
  * exhausted)": that word brings the medicinal herbs (a chain key -> the words). RULING BR21 (the sixth chair, 2026-11-17):
  * RITUAL HERBS ARE NOT AN APOTHECARY'S OR AN ALCHEMIST'S STOCK: "Ritual wood and herbs (ancient grove damaged)" feeds no house
  * of medicine, so the word is the brief's own, not "herbs" alone. @type {Readonly<Record<string, ReadonlyArray<string>>>}
+ * (2026-12-13, N-93 point 1: the keyed reading leaves this key to its ruled words, for a house of medicine: `herbsOfMedicine`.)
  */
 const KEY_IMPORT_WORDS = Object.freeze({ herbs: Object.freeze(['herbs and forage']) });
 /**
