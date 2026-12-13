@@ -6,6 +6,9 @@ at `b869145bbf4d`. The forms are read AS THE CHAIR RULED THEM: the six by N-18 p
 South-Asian- and the Mesoamerican-inspired by N-19 point 8, the Arabic- and the Steppe-inspired by the entry that rules
 them. Times are from `date -u`.
 
+NAME FORMS CHECK 2, the successor seat (base `bb486d803801`, the lane as its predecessor closed it), continues this
+report from 11:00 UTC on 2026-12-13, by the same method and grades; each of its sections says so in its heading.
+
 HOW TO READ IT. Every reading is a search's summary (MAP) or a work recalled (RECALLED, by author, title and year): the
 web's pages do not open from this container. Each form was asked its claim and its denial by at least two searches,
 worded apart from the first reader's; sources are counted by their origin, so pages that repeat one page or one work
@@ -26,7 +29,7 @@ is judged only as plausible or not.
 | norse | 9 | 6 | 1 | 2 (N0's BEARER; THE GENITIVE RULE) | 0 |
 | celtic | 9 | 3 | 3 | 2 (C2's WOMAN'S FORM; C4 TRADE KINDRED) | 1 (C0 ONE NAME ALONE) |
 | slavic | 9 | 2 | 3 | 4 (SL3 TRADE'S SON; SL4 NOBLE; SL6 SOUTH BLOCK; THE PAIRING) | 0 |
-| greek | 8 | 3 | 2 | 3 (THE BLEND OF TWO AGES; THE PAIRING; THE MARK OF A GENERATION) | 0 |
+| greek | 8, and GR-K added (N-29 point 4 (c), CHECK 2) | 3 | 2, and GR-K | 3 (THE BLEND OF TWO AGES; THE PAIRING; THE MARK OF A GENERATION) | 0 |
 | east_asian, south_asian, mesoamerican, arabic, steppe | NOT READ by this seat (its line); see STATE | | | | |
 
 ## GERMANIC-INSPIRED (`germanic`), CLOSED (08:28 UTC, its commit)
@@ -647,3 +650,49 @@ THE QUERIES (helper A's are A1 to A22, helper B's B1 to B20, each as run):
 - B19: Synadenos family Byzantine aristocratic house Theodora Synadene Bebaia Elpis convent
 - B20: medieval Greek surnames formed from the father's name in the genitive "tou" Byzantine documents identify someone as son of
 - B21: Stephen the Younger Byzantine saint Greek "Stephanos ho neos" epithet neos meaning younger to distinguish namesake
+
+### GR-K, THE KINDRED'S NAME (N-29 point 4 (c)), READ BY NAME FORMS CHECK 2 (11:04 UTC)
+
+THE FORM AS PROPOSED, by the chair from memory, unsearched, and not built until an entry says the check has read it: a
+great kindred's name after the father's, in the English form of the histories ("of the Alcmaeonids", "of the
+Bacchiads"), made from a founder's given name and never a real kindred's, for the houses of the noble standing alone.
+One row. 14 searches, run by this seat itself (K1 to K14), no helper. Sent to the chair at 11:04 UTC.
+
+| row | the form as proposed | verdict | the claim's readings | the denial's readings | beside it |
+|---|---|---|---|---|---|
+| GR-K THE KINDRED'S NAME | given + "son of" + the father + "of the" + a founder's kindred; the noble houses alone | STANDS THIN | the age's own writers named a man by his kindred: Pindar specifies the victor's clan in eight of the eleven Aeginetan odes (Pavlou, 2012, citing Figueira's "Aegina" and Roussel's "Tribu et cité", MAP; a course page tables the Blepsiadai and the Bassidai, MAP); Herodotus names the Alcmaeonids and the Bacchiads, the Bacchiads a ruling clan named from a king Bacchis, marrying among themselves, the yearly prytanis chosen from them, 747 to 657 (an encyclopaedia; Smith's dictionary of 1890 citing Herodotus 5.92 and Diodorus; a sourcebook's translation, MAP); ONE OSTRAKON of the 480s reads "Kallixenos son of Aristonymos, of the Alkmeonidai" (Consogno, Acme, 2005, MAP), the one reading of the kindred's name AFTER THE FATHER'S | a citizen's official name was the given name, the father's in the genitive and the deme, abroad the city (the Lexicon of Greek Personal Names; Meiggs and Lewis and Henry as it quotes them, MAP), and the other sherds of the same man give "Kallixenos Aristonymou Xypetaion", the deme (a Hesperia article, MAP): the kindred's name was said of a man by others, never borne in his own record; the Attic kindred was hereditary with members of every means (Lambert, "The Attic Genos", Classical Quarterly 1999, on Roussel and Bourriot, 1976, MAP), and Thucydides 6.54.2 calls Aristogeiton of the Gephyraioi a middling citizen (the same article, MAP); Athens's nobility was the Eupatridai, "the well-born", a class word and no family's name (an encyclopaedia; a history site, MAP) | (3) descent, not rank: the "-idai" names the descendants of a founder, mostly of myth (Eumolpidai from Eumolpus: a course handout; Parker on archaic priesthood, MAP). (4) one English plural serves both sexes; a priestess was drawn from a kindred (RECALLED: Robert Parker, "Athenian Religion: A History", 1996, the Eteoboutadai and Athena Polias). (5) the founders of the age's kindreds were heroes of myth or kings of legend (Eumolpus, Bacchis; the Blepsiadai as descendants of Aeacus, MAP): a founder drawn from today's lists, mostly the later empire's names (N-29 point 4 (h)), prints a later age's name as a polis kindred's. Queries K1 to K14. |
+
+THE CHAIR'S THREE QUESTIONS (its seating message, point 10), ANSWERED FROM THE ROW.
+
+1. NAMED SO IN THE AGE'S OWN USAGE OR ONLY BY LATER WRITERS: in the age's own usage, by its poet, its historian and
+   one voter's sherd, all of them others speaking of the man; never in a free person's own record, which gave the
+   father's name and the deme or the city. The shape after the father's name rests on the one sherd.
+2. NOBILITY OR DESCENT: descent. A kindred held men of every means; the kindreds the histories name were the great,
+   and in Corinth a ruling clan. So "the noble houses alone" is the game's narrowing, which holds one way: a noble
+   house may bear one, and in the age bearing one proved no rank.
+3. THE PLAINER FORM, if it is struck: the father's form, which the noble already bear, the office marking rank, as N-29
+   point 4 (c) rules that no form implies nobility in this culture.
+
+THE CHAIR'S RULING, READ (COMMON point 13): N-29 point 4 (c)'s first sentence, that the office and no form implies
+nobility here, is borne out by these readings (the Eupatridai a class word; a kindred's name descent alone).
+
+THE QUERIES (this seat's own, as run):
+
+- K1: Herodotus calls Cleisthenes "an Alcmaeonid" family name Alcmaeonidae ancient Greek usage of clan names
+- K2: Pindar odes name the Aeginetan victor's patra clan Bassidai Meidylidai Psalychiadai
+- K3: Athenian citizen official name formula name patronymic demotic, genos name not part of a person's name
+- K4: Bourriot Recherches sur la nature du genos 1976 gene were not aristocratic clans
+- K5: ostrakon "Alkmeonides" Kallixenos Megakles ostraka name written with Alcmaeonid label
+- K6: Eleusinian inscriptions priest "ex Eumolpidon" "ek Kerykon" genos membership stated after name and demotic
+- K7: Bacchiadae Corinth ruling clan descended from Bacchis married only among themselves Herodotus oligarchy
+- K8: Pindar Olympian 8 Blepsiadai Nemean 6 Bassidai Aeginetan clans patrai named after ancestor
+- K9: were the Alkmeonidai a genos or only a family (oikos); Alcmaeonids label applied by enemies, curse of Kylon
+- K10: Aristotle Politics oligarchy of one clan Penthilidae Mytilene Basilidae Erythrae ruling family names
+- K11: Eupatridai "well-born" Athenian aristocratic order, nobility shown by birth class not by a family name, archaic Athens
+- K12: ancient Greek -idai -adai suffix "descendants of" eponymous ancestor kinship group names Eumolpidai Philaidai Peisistratidai
+- K13: Pindar Pythian 8 Aristomenes son of Xenarkes Meidylidai clan; Isthmian 6 Phylakidas son of Lampon Psalychiadai
+- K14: Attic gene members ordinary citizens of modest means, genos membership did not make one noble, Lambert "The Attic Genos" Classical Quarterly 1999
+
+NOT FOUND by these queries, and not leaned on: the Greek wording of Herodotus for a single Alcmaeonid; the clans of
+Pythian 8 and Isthmian 6 by name; the Eleusinian formula "of the Eumolpidai" after a priest's name; Aristotle's
+Penthilidai and Basilidai (K10 returned nothing on them).
