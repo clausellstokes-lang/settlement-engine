@@ -75,6 +75,26 @@ git rev-parse HEAD at seating: 51338672964e4756e3199e828818090548390a2e
 - OPTIONAL FOLLOW-UP (named, not built): a town that buys nothing and grows its need still reads its staple's NEED
   "bought" (the need reads a named grain or mill alone); nothing reads the difference between farmed and bought above a
   village today.
+- Pushed `fd071771d5`; sent to the chair for acceptance with U4's first commit, at 04:06 UTC.
+
+## STEP 1b, THE MILL'S WITHDRAWAL MEASURED (N-5 point 5, amended by N-6 point 6): MEASURED, NOTHING CURED
+
+- Found on the record at 04:07 UTC, after U4 again was pushed, so it follows U4 again directly, before the merge (N-6
+  point 6). A measure only, pushed alone: `STEP1B-MEASURE.md`, tools `step1b-mill-measure.mjs` and
+  `step1b-substitute-gaps.mjs`.
+- Over the 107 (the 106 births U3 moved, by mill row lost or substitute need, and the golden village), U2 beside U3 as
+  closed: the food record moved in NONE (production, covered share, gap, band equal). The viability summary's form moved
+  in 13, by `viabilitySummary.js :: buildViabilitySummary`'s order of forms: the Mill's one published dependency ("Imports
+  grain") had put the dependency form first; with it gone the summary falls to the provisioning form the unchanged food
+  figures always carried.
+- THE RULING'S CASE (b): nothing is cured. `hookTruthAtBirth` (the golden village's case) stands red as written, its cause
+  this; not edited, not skipped, not pinned again.
+- THE TABLE FOR THE CHAIR'S WORD on the reader's test (iii): 33 of the 107 substitute-fed places leave a share uncovered:
+  19 by a famine or a siege, 14 by 1 to 3 lb (a few per cent) under a lesser stress or a lean year (one with no stress).
+  The reader's test reads the land's ordinary harvest (101 to 126%); the year's record adds the fortune and the stresses.
+- FOUND BESIDE IT, named, not cured: "0% of daily food need remains uncovered" prints in `r2r-village-5` and
+  `r2r-village-51` (the summary re-derives and rounds the per cent; the view's floor is not its); the golden village's
+  record gap 0% beside its summary's 1%.
 
 ---
 
