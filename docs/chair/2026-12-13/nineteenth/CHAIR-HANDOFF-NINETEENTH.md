@@ -7812,3 +7812,23 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     can begin on them while the rest is counted; a successor carries the count on if a line comes first: NOTHING IS
     DROPPED TO FIT A LINE. `prompts/START-PLAIN-MEASURE-1.txt` IS REPLACED WHOLE (no seat had read the file of 21:19
     UTC).
+
+- **N-92 TABS BUILD 4 CLOSED, ITS FOUR UNITS BUILT; CURES CHECK 1 SEATED IN ITS PLACE (written 21:28 UTC on
+  2026-12-13).**
+  - 1. TABS BUILD 4 CLOSED `BUILT 24ade437cb5b` at 21:19 UTC, idle with nothing unpushed: unit 8 (V11 FIND 1)
+    `60bf71a88c24`, unit 9 (THE V7 FIND, widened by N-77 point 5) `6234a6cff163`, unit 10 (V11 FIND 2) `47e72a01d945`,
+    each its arm alone first and red; unit 11 (V9's comments and the sentence) `ffe24bd8e`, no assertion moved; the
+    arms of units 1 to 10 in one run, 63 of 63; on the maker's own page nothing moves; NOTHING FOR SIGNING. One note
+    of its own: in the close commit unit 9's arm gained one line that loads a module before its cases, no case and no
+    assertion moved, red again under the unit's first plant: its reader is told. Left not read, as TABS CHECK 3 left
+    them: a phone's width; the gallery's page and the shared world as mounts of their own; a shared chronicle with
+    entries; states beyond the arms'.
+  - 2. CURES CHECK 1 SEATED at 21:28 UTC, `session_01FbPLbeTZGTNBxvq2yM3yY7`, in TABS BUILD 4's place, its new branch
+    `lane/cures-check-2026-12-13` cut at `24ade437cb5b8ae2c0528929d21be0539f32df2a`: THE TABS' ROWS FIRST (W8 to W11),
+    then ROW G on the sign-in's lane at `f86a2b73278d`; THE VEIL'S ROWS, S5 and S6, on the chair's message when
+    SERVER-VEIL 27 closes (N-84 point 2). Its particulars went by message alone. SIX RUN: STAPLE BUILD 11, SERVER-VEIL
+    27, FIFTH JOIN 3, JOIN CURES 2, ENGINE STEP 16, CURES CHECK 1.
+  - 3. JOIN CURES 2's BASE, 21:20 UTC: its lane made at the join's tip, the three gates equal to the joiner's, and
+    every walker of its units red at the base by name, as its start file and its seating message word them (the
+    park-debt arm 109 against 106; the lighting census's pin held for the one signing). Unit 1 next.
+  - 4. THE NEXT PLACE THAT FREES, other than a lane's own successor's, goes to PLAIN MEASURE 1 (N-90 point 4, N-91).
