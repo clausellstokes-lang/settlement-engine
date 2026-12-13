@@ -25,6 +25,7 @@ import { factsOf } from '../facts/factsOf.js';
 import { seatVacantOf, seatCircumstancesOf } from '../seat/seatCircumstances.js';
 import { siegeMotionOf } from '../facts/siegeMotion.js';
 import { stressTypesOf } from '../people/stressPowerFaces.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { meatLineShown } from './meatLineElsewhere.js'; // U2, the butcher's meats by culture (SOUTH ASIAN BUILD 4)
 
 /**
  * @typedef {{ name: string, desc: string, institution: string, category: string,
@@ -293,7 +294,8 @@ export function servicesShownOf(record, { audience = 'player', stored } = {}) {
 
 /**
  * SOUTH ASIAN BUILD 1, U1 (E-150): every row a page prints, its name and its description, in the town's culture's words
- * (`churchLinesElsewhere.js :: churchLineShown`): the six and a record with no culture as stored. A row whose words do not
+ * (`churchLinesElsewhere.js :: churchLineShown`; the butcher's meats, U2, `meatLineElsewhere.js :: meatLineShown`): the six
+ * and a record with no culture as stored. A row whose words do not
  * move is handed on as it is; a map with no moved row is handed on whole. The record is never written.
  * @param {unknown} services the category map (or the bare list) a page prints @param {unknown} record @returns {unknown}
  */
@@ -305,7 +307,7 @@ function cultureWordsOfServices(services, record) {
     const out = list.map((row) => {
       if (!row || typeof row !== 'object') return row;
       const r = /** @type {{ name?: unknown, desc?: unknown }} */ (row);
-      const name = churchLineShown(r.name, /** @type {never} */ (record)); const desc = churchLineShown(r.desc, /** @type {never} */ (record));
+      const name = churchLineShown(r.name, /** @type {never} */ (record)); const desc = churchLineShown(meatLineShown(r.desc, /** @type {never} */ (record)), /** @type {never} */ (record));
       if (name === r.name && desc === r.desc) return row;
       moved = true;
       return { ...row, name, desc };

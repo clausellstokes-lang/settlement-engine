@@ -1,3 +1,80 @@
+# SOUTH ASIAN BUILD 4: STATE
+
+- **`git rev-parse HEAD` at seating:** `8661f5c6fcd4a2b77e830f0686548568c9b9d24a` (SOUTH ASIAN BUILD 3's last push, read by
+  name and checked letter for letter at 09:19 UTC on 2026-12-13).
+- **Seat:** SOUTH ASIAN BUILD 4, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), THE
+  CULTURES' BUILDER, by pointer. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-4.txt` on the
+  record at `aaa9b66b777a`, its sha256 `9e5120e5...51de12` matched; COMMON-NINETEENTH; START-SOUTH-ASIAN-BUILD-3; N-20 (5,
+  6, 13), N-22 (2, 7, 8), N-23 (5, 6, 8), N-24; read since: N-25 (the record at `5d2209f8fc49`), whose point 1 (b) sets the
+  East-Asian-inspired meat line as built here.
+- **Written:** 10:02 UTC on 2026-12-13 (STEP 1; U2).
+
+## STEP 1, THE BASE (09:19 to 09:26 UTC; sent to the chair, asking nothing)
+
+| gate or test, by name through `sh scripts/gate-tail.sh` | figure at the base |
+|---|---|
+| `npm ci` | exit 0 |
+| `npm run typecheck:ratchet` | exit 0; 167, ceiling 167 |
+| `npm run typecheck:domain:strict` | exit 0; 1113, ceiling 1113 |
+| `npm run lint` | exit 0; 0 errors, 40 warnings |
+| both walkers, the leaf's, the seam's, the guarantee's, the gate's (`gateTwoPredicates`), the three cells' pin, `personRenameHeldForms` | 8 files, 126 of 127; the one red "C dp-hamlet-8", the base's as SOUTH ASIAN BUILD 3 names it |
+
+## U2, THE FIVE MEAT LINES (N-8 point 7 (b), N-12 point 5 (a), N-24 point 3 (d), N-25 point 1 (b); built 09:27 to 10:02 UTC)
+
+`src/domain/display/meatLineElsewhere.js` (new; from `u2-draft/`, the East-Asian-inspired line the ruled one):
+`MEAT_LINES_BY_CULTURE`, one declared set per culture of the five, each the culture's line (which excludes the hunger
+family, as the stored line does) and its twin, the stored hunger line, written out literally so that the walkers read the
+declaration; `meatLineShown(desc, record)` matches the butcher's stored line whole and draws the town's set through
+`resolveDeclared`. The services leaf (`townOffers.js :: cultureWordsOfServices`) reads it beside `churchLineShown`, the
+meat first. The six, a blend (`mixed`), a record with no culture and the hunger twin print as stored. The draft's gate on
+the church's predicate is not used: the table is keyed by culture alone. CHECKED BEFORE PRINTING against the readers'
+tables: ASIAN MEASURE 1 (EA-2: "Pork, fowl and fish." reads true; F-1: the Steppe- and the Arabic-inspired lines read true;
+its food table: the South-Asian-inspired "goat, mutton, fowl") and CULTURES MEASURE 2 (the Mesoamerican-inspired line
+JUDGED RIGHT). No word of this seat's own.
+
+PROOF. `tests/domain/display/meatLineElsewhere.test.js` (new): red at the base, 6 of 15; green 15 of 15. A first cure built
+the sets through a helper and the presumption-classes walker read four lines as undeclared plenty (its declaration is read
+from the source); the sets are written out. The plant (the services leaf not reading the meat line) reds 6 of 15; taken
+out, `townOffers.js` sha256 `9e036d9d...ef7af195` before and after. Both walkers green. THE FIELD, 120 births by
+`sab-render.mjs`, base `8661f5c6fc` against the cure: of 317,618 printed lines, 80 move, in 40 towns, every one the
+butcher's line (`tools/sab4-moves-by-culture.mjs`: 0 others); `sab-words.mjs meat` in the five: 40 towns and 80 lines at the
+base, 5 towns and 10 lines at the cure (the East-Asian-inspired "Pork", as ruled); the Germanic-inspired 3 towns as before.
+THE HOLDERS: 83 files by name (every test that imports the services leaf, the Services and Institutions tabs or their PDF
+sections, or holds the stored line; the walkers and the named set), 1,200 of 1,207; the 7 red cases, in 6 files, are red at
+the base too, case for case (`dossierDeviceCeilings`, `bar2ServicesRows` SV1, `crisisStoppedRows` S5 and S8,
+`publicProseEquality` soak1k-5, `pdfCureChainVenture` AR-14b, `dossierWordsHold`): no holder moves. Gates: 167, 1113, lint
+0 errors and 40 warnings.
+
+VISIBLE WORDS CHANGED, old beside new, each the owner's to strike (Services tab and the print's Institutions section):
+
+| culture | old (stored, as printed at the base) | new | towns of 120 (lines) |
+|---|---|---|---|
+| south_asian | Beef, pork, mutton. Slaughtered and dressed on premises or nearby. | Goat, mutton, fowl. Slaughtered and dressed on premises or nearby. | 21 (42) |
+| arabic | the same | Mutton, goat, fowl. Slaughtered and dressed on premises or nearby. | 5 (10) |
+| east_asian | the same | Pork, fowl and fish. Dressed on premises or nearby. | 5 (10) |
+| mesoamerican | the same | Turkey, game and fish. Dressed on premises or nearby. | 4 (8) |
+| steppe | the same | Mutton, horse and goat. Slaughtered and dressed on premises or nearby. | 5 (10) |
+
+FOR THE OWNER'S SIGNING: nothing stored moves, no golden, pin or figure; the five lines above are his to veto.
+
+## RESUME PLAN (SOUTH ASIAN BUILD 4, written 10:02 UTC)
+
+A successor starts here alone:
+1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, START-SOUTH-ASIAN-BUILD-4 and -3 (their
+   order binds a successor with its own name in place), this STATE whole, and on the record every entry after N-25 that
+   names this seat or lane.
+2. DONE: U2 (above). NEXT, the start file's point 3: THE MEASURE of SOUTH ASIAN BUILD 3's RESUME PLAN item 2, measure
+   first: the old words in `tests/fixtures/legacy-saves/people-car-v1-2026-11-07.json` and in
+   `tests/store/personRenameAiCopyBar.test.js`, each named by file, key and index alone, never written; replaced only where
+   nothing but that cell's own line moves.
+3. Then U1c widened (SOUTH ASIAN BUILD 3's item 4); the Steppe-inspired unit, A MEASURE FIRST, its table in a message that
+   ends the turn (N-20 point 5 (f)); then the honorific cells, the alias (N-19 point 6 (c)), the demand rows, U3 to U7.
+   NOT ORDERED: the druid list's narrowing and the four cultures' leaving of the church's words; the church's own names for
+   the Germanic- and the Slavic-inspired (held for the owner, N-22 point 2 (b), N-25 point 5 (c)); the given names' cells
+   (N-23 point 5, N-25 point 4 (f): only on a sourced sort).
+4. THE PROOF RENDER and THE HOLDERS as SOUTH ASIAN BUILD 3's items 6 to 8; `tools/sab4-moves-by-culture.mjs <base> <tip>`
+   tables the moved lines by culture and counts any that are not the unit's own.
+
 # SOUTH ASIAN BUILD 3: STATE
 
 - **`git rev-parse HEAD` at seating:** `911bc459f6dc20cf0f9a75a54dc52d10322fdcd4` (SOUTH ASIAN BUILD 2's close, read by
