@@ -3514,3 +3514,180 @@ They stand until an entry here rules otherwise.
     engine's landing, its four reds that wait for his rebank, the five producers and the fingerprint with its one
     named thing of his; the old words.
   - 9. OWED: as N-29 point 11, less what this entry does.
+
+- **N-31 THE TWO GATE TABLES READ, AND THE FOUR CULTURES' LEAVING OF THE CHURCH'S WORDS ORDERED; THREE SEATS CLOSED,
+  TWO SEATED, TWO SUCCESSORS BRIEFED; THE FINGERPRINT'S TWO COMMITS AND THE WALKERS' AMENDMENT ACCEPTED; THE FIVE'S
+  HOUSE NAMES CLOSED BY THE CHECK (written 11:03 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS. Push 29 put N-30 and ENGINE STEP 11's start file on the remote at 10:49 UTC
+    (`ed8f2ad4e5f0`).
+    - (a) CLOSED SINCE N-30, three. SOUTH ASIAN BUILD 4: `SOUTH ASIAN BUILD 4 BUILT d2843adde515` (10:51 UTC), at its
+      line, with U2, the old words outside the data and U1c (a) pushed and U1c (b) not begun (point 3). HOUSE NAMES
+      CHECK 1: `HOUSE NAMES CHECK 1 READ 5a64473b5e6f` (10:56 UTC), at its line, the five closed whole and the six not
+      reached (point 5). ENGINE STEP 10: `ENGINE STEP 10 BUILT 7ff92ca83495` (10:58 UTC), at its line, (a3) built with
+      its shape (point 4), the five producers' table first in its RESUME PLAN.
+    - (b) SEATED, two. AT 10:57 UTC: NAME FORMS CHECK 2, session `session_01FbPLbfFk92kRJ2CSKr6UDz`, on
+      `lane/name-forms-check-2026-12-13` at `bb486d803801`, its start file as N-29 put it on the record (sha256
+      `a92f3a48f1a41b602de3bf420f17b4269b23453b90c77ba5aeb102a730be5ff9`). Its seating message carries N-29 point 1
+      (e) as a point of its own: THE GREEK-INSPIRED KINDRED'S NAME IS READ FIRST, since the builder waits on that row.
+      WHY NOW (N-28 point 1 (c)): a reader's place freed, and the readings since N-30 show room for eight seats and
+      not for a ninth. AT 11:02 UTC: ENGINE STEP 11, session `session_01FbPLbbnRWCr2hXyC9rg5Gd`, on
+      `lane/engine-step-2026-12-12` at `7ff92ca83495`, its start file as N-30 put it on the record (sha256
+      `30cbb66a374b2835385cc9b874247b5c87a28ea3cfc629ad4e95ba244e9a66de`), at its predecessor's close.
+    - (c) BRIEFED BY THIS ENTRY. SOUTH ASIAN BUILD 5 (`prompts/START-SOUTH-ASIAN-BUILD-5.txt`), the cultures' builder,
+      seated when this entry is on the remote, by pointer, as N-28 point 1 (c) rules a builder's successor; point 2 is
+      its order. HOUSE NAMES CHECK 2 (`prompts/START-HOUSE-NAMES-CHECK-2.txt`), the six cultures' houses' names, NOT
+      SEATED: it waits for a reading that shows room, or for 18:00 UTC.
+    - (d) EIGHT RUN once the cultures' builder is seated: the builders STAPLE BUILD 7, SERVER-VEIL 24, NAMES BUILD 3,
+      ENGINE STEP 11, NAME FORMS BUILD 3, NAMES ROWS BUILD 2 and SOUTH ASIAN BUILD 5; the reader NAME FORMS CHECK 2.
+  - 2. THE TWO GATE TABLES READ WHOLE BY THE CHAIR, AND THE PRINT CHANGES OF N-19 POINT 6 (d) ORDERED. Read, every
+    row: `GATE-WRITERS.md` of CULTURES MEASURE 3 (the Norse- and the Celtic-inspired, 251 rendered births, by family,
+    writer, kind and verdict) and `GATE-TABLE.md` of CULTURES MEASURE 4 (the Latin-, the Greek- and the
+    Slavic-inspired, 392 births, by family, writer and reader), each on its reader's lane.
+    - (a) WHAT THEY SHOW. In each culture that N-12 point 4 (c) rules out of the church's words, most church lines
+      already have a twin in the leaf and print it the moment the culture's key leaves the held list: the
+      Latin-inspired 1,110 lines in 122 towns, the Greek-inspired 1,461 in 130, the Norse-inspired about 1,219 in 118
+      of 124 (the measures' counts; the builder's own field is the proof). The words are the ones the five print
+      today. TABLE A at the end of this entry shows a town's lines old beside new.
+    - (b) WHAT NO READER OF THE GATE REACHES (the Latin-inspired 471 lines in 93 towns, the Greek-inspired 695 in 99)
+      is of four kinds: "clergy" alone, which stands in every culture (N-19 point 6 (b)); writers on surfaces that do
+      not read the leaf, which are U1c (b); houses' names, which are the names' lanes'; and the family of heresy and
+      its trials, which no ruling names ((h) below).
+    - (c) ORDERED FIRST: THE ALIAS (N-19 point 6 (c)), a unit of its own, so that the gate reads a Latin-inspired
+      record under its legacy key as Latin-inspired.
+    - (d) ORDERED: THE DRUID'S LIST IS NARROWED, as N-19 point 6 (a) ruled it. The druid's words are held for the
+      Celtic-inspired and for a record that names no culture. The Germanic-, the Latin-, the Norse-, the Slavic- and
+      the Greek-inspired print the leaf's grove words, as the five do. One commit; its field tables the lines moved by
+      culture, old beside new.
+    - (e) ORDERED: THE FOUR LEAVE THE CHURCH'S WORDS, one culture a commit: the Norse-inspired, the Latin-inspired,
+      the Greek-inspired; THE CELTIC-INSPIRED LAST, with words of its own where the leaf says temple ("sacred
+      enclosure" for the house, "sanctuary" in a short phrase, "great sanctuary"; N-12 point 4 (a), CULTURES MEASURE
+      3's M3-3), tabled phrase by phrase by the builder and ruled by the chair before they are built. With each
+      culture go the twins of its own that its measure names (M4-2) and its honorific cells (M4-4, the abbot's and the
+      abbess's of M4-12). The Germanic- and the Slavic-inspired and a record that names no culture print as stored,
+      and each commit proves it.
+    - (f) EVERY HOLDER THE LEAVING MOVES is named red, old beside new, for the chair's signing before it is pinned
+      again; the dossier's prose manifest's rows of the Latin-inspired births are among them (N-19 point 6 (c)). After
+      each culture the builder names every line that still holds a church word, by writer and by the four kinds of
+      (b).
+    - (g) THE HEAD MONK AND THE HEAD NUN stand in all four: they read true in the Norse- and the Celtic-inspired (N-22
+      point 7), and the measure keys the same two honorifics for the Latin- and the Greek-inspired. Where the names'
+      table gives the monastery another name in a culture, its face's honorific follows that row (N-20 point 11 (g))
+      and is named by the builder, not built.
+    - (h) NAMED, NOT ORDERED: THE FAMILY OF HERESY ("The Heresy Trials" and the history lines of an accusation of
+      heresy). It prints as stored in every culture, the five among them, and reads true only where a faith holds a
+      doctrine. PROPOSED BY THE CHAIR FROM MEMORY, NOT SEARCHED AND NOT BUILT: "impiety" in its place where a
+      culture's faith kept no doctrine (a trial for impiety is the polis's own). A reader's row, owed. Also not
+      ordered: M4-12's cell for the commander's honorific, which waits with the readers' units as rows.
+    - (i) WHY THIS ORDER, AND WHAT WAS REJECTED. The leaving comes before U1c (b) and the Steppe-inspired cells
+      because it is the largest part of the owner's word of 2026-12-13 that is still unbuilt (the counterparts at all
+      levels, for every culture): four cultures' towns print the parish priest, the tithe and the cathedral against a
+      profile that names temples, sanctuaries and groves. REJECTED: all four in one commit (a moved holder could not
+      be laid to one cause); the Celtic-inspired with the leaf's temple words until its own are written (its house
+      prints "Sacred enclosure", and a page would say temple beside it).
+  - 3. THE CULTURES' LANE: U1c (a) ACCEPTED (`d2843adde515`, the diff read by the chair).
+    - (a) WHAT IT IS: fifteen phrases join the leaf, each a writer the first measure marked as named by no ruling, on
+      a surface that already reads the leaf; each with a twin that presumes nothing. By the seat: its new test red 5
+      of 7 at the base and green 7 of 7; the plant red 5 and taken out, the leaf's sha256 equal; over the 120 births
+      28 of 317,618 printed lines move, in 16 towns, every one in the five, none still holding a church word; nothing
+      stored moves. TABLE B at the end of this entry holds the fifteen, old beside new, each the owner's to strike.
+    - (b) "Confession, of a kind." (`npcData.js`, a tie's colour line about a second set of records) STANDS IN EVERY
+      CULTURE: it is an admission, as the arson hook's confession is (E-157 point 4 (c)), and no rite.
+    - (c) NAMED BY THE SEAT AND THE NAMES' LANES': "the druid circle" in a goal and "Druid Circle" on the Magic tab
+      are a house's name printed past the door, sites for NAMES BUILD 3's unit 2.
+    - (d) "the master of arms" prints from no file of the cultures' lane (the seat's answer to the chair's question of
+      10:14 UTC, which reached it after its close): the arms school's face is the names' rows lane's row.
+  - 4. THE ENGINE: (a3) BUILT AS SIGNED, both commits read by the chair and ACCEPTED. `6e60f240eac4`: the research
+    fingerprint reads its trade lists through the goods' door, the change the chair read as a draft (N-30 point 2); by
+    the seat red first 1 of 30 and green 30 of 30, the plant red 1 and taken out; 678 of the 720 fingerprints move,
+    inside `economy` alone; no holder moves. `57e6c9131e39`: the shape 2 to 3, the constant and its pin together and
+    alone. The seat closed after it (`7ff92ca83495`, its STATE alone). By its close: no holder moves; of its 26 named
+    files the reds are the walker's four (N-29 point 7 (b)) and five of `observedShapeReaders` that its STATE has
+    carried from the lane's base since ENGINE STEP 7, each set equal by its titles; nothing under `supabase` is
+    touched. ENGINE STEP 11 follows by pointer, the five producers' table first, nothing built before the chair signs
+    it.
+  - 5. THE HOUSES' NAMES OF THE FIVE, CLOSED BY THE CHECK (HOUSE NAMES CHECK 1, READ `5a64473b5e6f`; 291 searches in
+    two turns, through helpers). TABLE C at the end of this entry holds its counts.
+    - (a) THE STEPPE-INSPIRED: 49 names read, 10 stand, 34 stand thin, none does not stand, 5 not found: "Overseer's
+      hall", "Governor's hall", "Brothel quarter", "Pleasure quarter" and the face "the speaker of the great
+      assembly". LEFT AS PLAIN NAMES, as the Arabic-inspired two were (N-29 point 6): each names its house in plain
+      words and claims no title of that world.
+    - (b) THE CHAIR'S OWN WORDS, READ BY THE CHECK AT THE CHAIR'S ASKING. "the lord of the city" STANDS; "Town head
+      and notables" and "the town head" STAND. "the pack-animal trader" STANDS THIN and has no counterpart in kind:
+      that world kept no beast of burden. "Porters' hall" STANDS THIN: porters were that world's carriers, taken on by
+      merchants, and no hall of hire is read. "the porters' master" is NOT FOUND as a title.
+    - (c) RULED ON (b): THE MESOAMERICAN-INSPIRED "Pack animal trader" TAKES "Porters' hall", ITS FACE "the porters'
+      master", a plain word and no title. WHY: it is a counterpart in kind where today's name is none, which is what
+      the owner asked of every house (N-18 point 4). IT WAITS ON ITS LINES, as N-20 point 11 (d)'s two names do: the
+      house's lines speak of beasts, and the row prints as today until a reader tables the phrases that make it true.
+      Until then the face prints "the pack-animal trader" (N-30 point 5 (b)).
+    - (d) THE SIX: not one cell read. HOUSE NAMES CHECK 2 is briefed for them: the four that leave the church's words
+      first, since their rows are built next.
+  - 6. THE NAMES' LANE: THE WALKERS' AMENDMENT BUILT AS SIGNED, `7610aae04625`, read by the chair beside the draft it
+    signed: the same change line for line, with three comments added. ACCEPTED. By the seat: red first 2; green 18 of
+    18 and 45 of 45; two plants red and taken out; the registers untouched. One pointer in its comments names N-29 for
+    the signing, which N-30 point 3 records: the seat sets it right in its next commit. NAMES ROWS BUILD 2 is told to
+    merge the names' lane one way at that commit, as its seating message's last point says. "Major priests' schools"
+    waits by name. A red of the fact layers' walker stands at that lane's base, line for line the same, and is the
+    base's.
+    - (a) NAMES ROWS BUILD 2's BASE (10:58 UTC) equals its predecessor's figures. ITS READING OF N-29 POINT 3 (c) IS
+      ACCEPTED: a service's name held in an index table (`crisisDependence.js`, `serviceCategoryTables.js`,
+      `holderTable.js`) is a line of every house that holds that service. So the two South-Asian-inspired twins NAMES
+      BUILD 3 named touch their own house's lines alone, and the seat's test says so, with a plant that reds it. What
+      it finds red in the East-Asian-inspired twins (a twin of "the lord" that reaches three other houses' lines;
+      "noble authority" both ways between two houses; two twins that read no line) is its unit 3's to cure in the
+      data, as that point rules.
+  - 7. THE OWNER IS SHOWN, in the chat with this entry: the order of point 2 with TABLE A; TABLE B; the five's counts
+    and the porters' row. Nothing is asked.
+  - 8. OWED BY THE CHAIR: the seating of SOUTH ASIAN BUILD 5; STAPLE BUILD 7's unit 3 (`52a8e842b7dc`, pushed 10:59
+    UTC) read and its tabled tie ruled; HOUSE NAMES CHECK 2 when a reading shows room; the lists' reader; a reader for
+    the names that wait on their lines (N-20 point 11 (d), N-22 point 4, point 5 (c) here) and for the family of
+    heresy; the order for the six's rows; the readers' units as rows; the plain column; a second tabs' reader and a
+    fifth veil reader; the five base reds of `observedShapeReaders` on the engine's lane read before its join; the
+    joining of the names' two lanes; the plan for 18:00 UTC.
+
+TABLE A (point 2): a town of the four cultures, old beside new. The new words are the leaf's, which the five print
+today.
+
+| the line as stored, printed today | printed after the culture leaves the church's words |
+|---|---|
+| Cathedral repairs here depend on stone brought in. | Temple repairs here depend on stone brought in. |
+| Every parish served. Religious observance accessible to all. | Every quarter served. Religious observance accessible to all. |
+| Funeral rites, said by the parish priest, who comes or is sent for. | Funeral rites, said by an officiant, who comes or is sent for. |
+| Temple Tithes | Temple Offerings |
+| Performs sacraments, collects tithes. Often only literate person. | Performs the rites, collects offerings. Often only literate person. |
+| (one) is godparent to (another)'s eldest child. | (one) stood witness at the naming of (another)'s eldest child. |
+| Formal church forgiveness, delivered by clergy with flexible interpretations of canon. | Formal absolution, sold with flexible readings of the sacred law. |
+| Indulgences and dispensations | Absolutions and grants |
+| the senior abbess | the head nun |
+| church sway | temple sway |
+| THE DRUID'S, in five cultures: the archdruid; Druidic consultation; by druidic provision | the grove keeper; Counsel on the land; by grove provision |
+
+TABLE B (point 3): U1c (a)'s fifteen lines, in the five. The twin prints where the town lacks what the line names.
+
+| old | new | twin |
+|---|---|---|
+| The great cathedral's spire is the tallest thing for miles. | The great temple's tower is the tallest thing for miles. | A tower is the tallest thing for miles. |
+| A cathedral dominates the skyline. | A great temple dominates the skyline. | A single great building dominates the skyline. |
+| Church authority is the formal source of governing legitimacy here; clergy hold both spiritual and temporal jurisdiction. | Temple authority is the formal source of governing legitimacy here; priests hold both spiritual and temporal jurisdiction. | The faith's authority is the formal source of governing legitimacy here; its leaders hold both spiritual and temporal jurisdiction. |
+| Church institutions are well-embedded in civic life; | Temple institutions are well-embedded in civic life; | The faith's institutions are well-embedded in civic life; |
+| Clergy and church institutions exercise meaningful civic influence | Priests and temples exercise meaningful civic influence | The faith exercises meaningful civic influence |
+| before the church court | before the temple court | before the faith's court |
+| its records and sacraments | its records and rites | |
+| The tithe in (the town) is split two ways | The offerings in (the town) are split two ways | |
+| Has no say over the church or its clergy; | Has no say over the temples or their priests; | Has no say over the faith or its leaders; |
+| The church's roof and the poor box | The temple's roof and the poor box | Repairs and the poor box |
+| Tithe and dues | Offerings and dues | |
+| Collects the dues owed and the tithe | Collects the dues owed and the offerings | |
+| church hill above the flood line | temple hill above the flood line | the high ground above the flood line |
+| central well and its church | central well and its temple | central well |
+| below the church | below the temple | below the ridge |
+
+TABLE C (point 5): the five by the check.
+
+| culture | names read | stand | stand thin | do not stand | not found |
+|---|---|---|---|---|---|
+| South-Asian-inspired | 55 | 20 | 32 | 3 | 0 |
+| East-Asian-inspired | 57 | 15 | 38 | 4 | 0 |
+| Arabic-inspired | 54 | 18 | 32 | 2 | 2 |
+| Mesoamerican-inspired | 63 | 23 | 35 | 3 | 2 |
+| Steppe-inspired | 49 | 10 | 34 | 0 | 5 |
