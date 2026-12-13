@@ -57,8 +57,10 @@ it writes this folder alone.
   2 NOT FOUND (39 Nikephoros, 87 Zournaras); 83 searches by five helpers. Two leavings are HELLENISTIC (62, 65), the
   chair's to keep by a wider reading. Seven names that stand and seventeen swaps are one famous man's name alone
   (POINT 4). The section and its query log are in `REPORT.md`; the 70 cells in `FOR-THE-BUILDER.md`.
-- 13:15 UTC: the record read at `e52401b7b`: N-39 point 5 puts the chair's message of 12:55 UTC on the record as this
+- 13:14 UTC: the record read at `e52401b7b`: N-39 point 5 puts the chair's message of 12:55 UTC on the record as this
   STATE gives it; nothing newer names this seat.
+- A FAULT OF THIS SEAT'S, SAID PLAINLY: the line above first went out at `8ba2bd576541` labelled 13:15 UTC, written
+  before the clock was read; the clock read 13:14 UTC. Set right here.
 - NEXT: (1) the two place-word swaps owed (11 and 14, each beginning with a consonant), sent by message; (2) the
   Greek-inspired women's list (`greek.femaleNames`, 82). This seat's recall sort of both, unsearched and no finding,
   was made in its scratch and is not on the branch: a successor sorts afresh.
