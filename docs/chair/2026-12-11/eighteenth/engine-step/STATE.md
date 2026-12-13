@@ -1,3 +1,35 @@
+# ENGINE STEP 13
+
+`git rev-parse HEAD` at seating: `9c6f505d8c12c103afa21957cc3cfe909989fa00`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; no fast-forward needed).
+
+A builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the engine step's thirteenth sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-13.txt` on the record (its sha256 `39916076...e058f0` equal to the seating message's; its first paragraph ends "written 14:51 UTC on 2026-12-13)"), read with `COMMON-NINETEENTH.md`, `prompts/START-ENGINE-STEP-12.txt`, N-43 point 5 and N-44 whole, the record at `0c3e7daa9c5d`. ENGINE STEP 12's and 11's sections read whole; the older sections by heading and by search (THE 25 FILES BY PATH, ENGINE STEP 7's section; the maker's roads set, ENGINE STEP 1's). The seating message is held. Every time below is from `date -u`, on 2026-12-13.
+
+## THE BASE (sent to the chair at 15:05 UTC; it asked nothing)
+
+| Item | Read |
+|---|---|
+| Lane by name | `9c6f505d8c12`, clean; `npm ci` exit 0 |
+| The 26 files, by name, one run | 1,132 passed, 9 failed: writerReach 4, observedShapeReaders 5, no other |
+| Failure titles by md5 (THE FORM) | writerReach `b0c6d910b5f3c591708668fe2a9e8ff5`; observedShapeReaders `926ae756b1955b015bf3a44609ffb922`: both equal |
+| writerReach by the report door | exit 0; judged 12,858, LIT 710, LIT-NAME 10,729, DARK 1,419 (reviewable 393), pending surface none: equal |
+| The arm, `labelJoins`, the boundary ratchet | 45 of 45 (the arm 38) |
+| Ratchet; strict; lint | 167 (167); 1113 (1113); 0 errors (40 warnings) |
+
+## UNIT 2: THE TIE, WIDENED (N-43 point 5 (d); N-44 point 3): A MEASURE, NO SOURCE CHANGED
+
+`tools/u10-class-tie.mjs` (`data/u10-class-tie.md`, `data/u10-class-tie.json`), widened from ENGINE STEP 12's `u9-class-tie.mjs` as its RESUME PLAN words it. The writer executed whole (`computeActiveChains`, `deriveExportsFromChains`, the service exports) at the tiers town, city, metropolis and the routes road, port, river, crossroads; WITH and WITHOUT read at the same tier, route and land. THE LAND: none, each ground that gives the entry or starts a chain that outputs it (the chain's resource, its substitutes, `RESOURCE_TO_CHAINS`), two such together. THE COMPANIONS: none, one, two, of the houses a gate word lets in for the entry and the houses the chains' processors name (`processorPatternIdSet`). A TRANSIT WRITE TIES NOTHING (the kernel skips a transit entry): a first run of this seat's tool stripped the mark and so tied "Fine metalwork and jewelry" and "Fine textiles" on transit writes; set right before anything was pushed. The pairs file: `u9-class-pairs.mjs` at this tree, 406 pairs, equal to ENGINE STEP 12's.
+
+| Item | Read |
+|---|---|
+| Pairs entering as ruled, the signed five's included | 206 |
+| THE MADE LIST'S WORDS, NO EXPORT ENTRY, OUT (N-44 point 3 (b)) | 8 pairs over 5 words: "flour" (Mill, Mills (2-5)), "glass" (Glassblower, Glassmakers), "pottery" (Potter), "processed textiles" (Fuller, Weavers/Textile workers), and A FIFTH WORD BY THE SAME RULE, "salt" (Salt works; `LAND_GOOD_HOUSES`, the fishing grounds' salt) |
+| Searched | 198: TIED ALONE 138; WITH COMPANIONS 28; NOT TIED 32 (16.2%, under the STOP of one in five) |
+| The signed five's pairs | all tie alone |
+| The moves table without the made list's words (`tools/u10-class-measure.mjs`, `data/u10-class-measure.md`) | 614, EQUAL TO THE RULED TABLE LINE FOR LINE: no producer hangs on a made list's word |
+| The build's table (the made list's words and the 32 out) | 614 moves, by entry equal to `data/u9-class-ruled.md`; THE 32 MOVE NO PRODUCER IN THE 720. Every move in the line form of `u8-rate-moves.mjs`: `data/u10-build-moves-expected.md` |
+
+THE 32 NOT TIED, NOT ENTERED, NAMED FOR THE CHAIR, by what the writer wanted (the table in `data/u10-class-tie.md`): (1) THE WRITER NEVER WRITES THE ENTRY: "Tanned leather" (Tanner (established), Tanners, Tannery): no ground gives it, no chain outputs it, no service writes it (a chain output gate's row alone). (2) THE ENTRY IS WRITTEN ONLY BEYOND THE WRITER'S REACH: the chain's export step reads a chain's first two outputs, so "Belts and straps" (output 5 of the leather goods chain), "Leather armour" (output 3), "Master-crafted weapons" (output 3 of both arms chains, 4 of the luxury chain) are never written: the Cobbler, the Cobbler's guild, the Blacksmiths (3-10), the Specialized metalworkers; "Building materials" by the Stone quarry: the land's good and the chain's output are both gated on `mason`, and NO CATALOGUE HOUSE OPENS `mason` (by the writer's own matcher, over the 282 houses); "Hospitality for travellers" (ten inns, taverns, the Caravanserai, the Waystation): the pilgrimage chain is not exportable and no ground gives it; "Toll income" (City walls and gates, Customs house, Gates (if walled), Toll bridge): written on no roster tried but as transit. (3) THE HOUSE OPENS NO GATE THE OTHERS LEAVE SHUT: "Basic metalwork" and "Weapons and armour" by the Resident smith (part-time) and the Specialized metalworkers (the gate is `blacksmith`); "Fine metalwork and jewelry" by the Jeweller; "Maritime services (cargo, pilotage)" by the Docks/port facilities; "Waterborne freight services (cargo, pilotage)" by the Barge and river transport company and the River ferry.
+
 # ENGINE STEP 12
 
 `git rev-parse HEAD` at seating: `f20f89d98f5af8d4ed44f612cf3451dfed28767a`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; deepened, no fast-forward needed).
