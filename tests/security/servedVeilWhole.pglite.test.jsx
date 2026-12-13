@@ -895,3 +895,96 @@ describe('F1: a field the maker hid on a card is not served, whatever road the m
     }
   }, 600_000);
 });
+
+/** F1: the row's town, one power hidden or two, each card's field its own words. */
+const F1W = { npc: ['personality', 'india thirtythree', 'juliet thirtyfour'], institution: ['description', 'kilo thirtyfive', 'lima thirtysix'],
+  faction: ['description', 'mike thirtyseven', 'november thirtyeight'], event: ['description', 'oscar thirtynine', 'papa forty'],
+  tension: ['description', 'quebec fortyone', 'romeo fortytwo'], conflict: ['stakes', 'sierra fortythree', 'tango fortyfour'],
+  relationship: ['description', 'uniform fortyfive', 'victor fortysix'] };
+const F1MASK = 'An Unseen Interest';
+/** Each kind's card named for `p`, its field holding `w`. */
+const F1CARD = {
+  npc: (p, w) => ({ name: `${p} Runner`, role: 'courier', personality: `Words ${w} here` }),
+  institution: (p, w) => ({ name: `${p} Counting House`, category: 'economic', description: `Words ${w} here` }),
+  faction: (p, w) => ({ faction: `${p} Splinter`, category: 'guild', power: 5, desc: 'Splinters.', description: `Words ${w} here` }),
+  event: (p, w) => ({ name: `The ${p} Fire`, type: 'disaster', yearsAgo: 3, description: `Words ${w} here` }),
+  tension: (p, w) => ({ name: `${p} Dispute`, type: 'labor', description: `Words ${w} here` }),
+  conflict: (p, w) => ({ parties: ['Net Wardens', `${p} Splinter`], issue: `${p} tolls`, intensity: 'low', stakes: `Words ${w} here` }),
+  relationship: (p, w) => ({ from: `${p} Runner`, to: 'Vel Orrin', type: 'rival', description: `Words ${w} here` }),
+};
+/** `two`: two powers hidden, a card of each; else one power hidden and a card whose own name is the mask's. */
+const F1ROWTOWN = (hidden, two = true) => {
+  const b = two ? 'Salt Ring' : F1MASK;
+  const at = (k, p, i) => F1CARD[k](p, F1W[k][i]);
+  return {
+    name: 'Gullhaven', tier: 'town', thesis: 'Gullhaven mends nets.',
+    powerStructure: { factions: [
+      { faction: 'Net Wardens', category: 'civic', power: 50, isGoverning: true, desc: 'The wardens meet at dawn.', goals: ['order'] },
+      { faction: POWER, category: 'guild', power: 20, desc: 'Keeps counsel.', goals: ['reach'], ...(hidden ? { hidden: true } : {}) },
+      ...(two ? [{ faction: 'Salt Ring', category: 'guild', power: 15, desc: 'Keeps its own.', goals: ['salt'], ...(hidden ? { hidden: true } : {}) }] : []),
+      at('faction', POWER, 1), at('faction', b, 2)] },
+    npcs: [{ id: 'npc_9', name: 'Vel Orrin', role: 'Harbourmaster', personality: 'Personality words golf thirtytwo' }, at('npc', POWER, 1), at('npc', b, 2)],
+    institutions: [at('institution', POWER, 1), at('institution', b, 2)],
+    history: { historicalEvents: [at('event', POWER, 1), at('event', b, 2)], currentTensions: [at('tension', POWER, 1), at('tension', b, 2)] },
+    conflicts: [at('conflict', POWER, 1), at('conflict', b, 2)],
+    relationships: [at('relationship', POWER, 1), at('relationship', b, 2)],
+  };
+};
+/** The page's id of each kind's two cards, as the maker's screen keyed them while the powers were public. */
+const F1IDS = (two) => {
+  const pay = galleryPayloadFor(F1ROWTOWN(false, two), { shareDm: false });
+  const lists = { npc: pay.npcs, institution: pay.institutions, faction: pay.powerStructure.factions, event: pay.history.historicalEvents,
+    tension: pay.history.currentTensions, conflict: pay.conflicts, relationship: pay.relationships };
+  return Object.fromEntries(Object.entries(lists).map(([k, l]) => [k, l.slice(-2).map((c) => CARD_KINDS[k].idOf(c))]));
+};
+/** The rows, each kind: [label, two powers hidden?, the maker's overrides]. A is the first card, B the second. */
+const F1ROWS = (k) => {
+  const [f] = F1W[k];
+  const two = F1IDS(true)[k];
+  const one = F1IDS(false)[k];
+  const rows = [
+    ['a card hide, the other card\'s taken back', true, writeShareVeil({}, [{ address: `card:${k}:${two[0]}`, hidden: true }, { address: `card:${k}:${two[1]}`, hidden: false }])],
+    ['a field hide, the other card\'s taken back', true, writeShareVeil({}, [{ address: `field:${k}:${two[0]}:${f}`, hidden: true }, { address: `field:${k}:${two[1]}:${f}`, hidden: false }])],
+    ['a field hide, beside a card of the drawn name', false, writeShareVeil({}, [{ address: `field:${k}:${one[0]}:${f}`, hidden: true }])],
+    ['a card hide, beside a card of the drawn name', false, writeShareVeil({}, [{ address: `card:${k}:${one[0]}`, hidden: true }])],
+    ['a class switch, the other card excepted', true, writeShareVeil({}, [{ address: `class:${k}:${f}`, hidden: true }, { address: `field:${k}:${two[1]}:${f}`, hidden: false }])],
+    ['a class switch, the card of the drawn name excepted', false, writeShareVeil({}, [{ address: `class:${k}:${f}`, hidden: true }, { address: `field:${k}:${one[1]}:${f}`, hidden: false }])],
+  ];
+  if (k === 'npc') {
+    rows.push(['an entry that reveals nothing, beside another card\'s entry', true, writeShareVeil({ [two[0]]: { revealDm: false }, [two[1]]: { allowImport: true } }, [])]);
+    rows.push(['an entry that reveals nothing, beside a card of the drawn name', false, writeShareVeil({ [one[0]]: { revealDm: false } }, [])]);
+  }
+  return rows;
+};
+
+describe('F1, the row whole: a field the maker hid on a card is not served, whatever road the maker took to hide it', () => {
+  it('F1, every kind: no road serves the hidden words, nor either page; the control withholds them and serves the words not hidden', async () => {
+    for (const k of Object.keys(F1W)) {
+      const [, a, b] = F1W[k];
+      for (const [label, two, ov] of F1ROWS(k)) {
+        const roads = await f1Serve(F1ROWTOWN(true, two), ov);
+        expect(roads.map(([l, v]) => [l, v === undefined]), `${k}, ${label}: every road served`).toEqual(roads.map(([l]) => [l, false]));
+        expect(roads.map(([l, v]) => [l, said(v, [a])]).filter(([, w]) => w.length), `${k}, ${label}: the hidden words`).toEqual([]);
+        const c = await f1Serve(F1ROWTOWN(false, two), ov);
+        expect(c.map(([l, v]) => [l, said(v, [a, b])]), `${k}, ${label}: the control`).toEqual(c.map(([l]) => [l, [b]]));
+      }
+    }
+  }, 600_000);
+
+  it('F1, every kind: the twin answers as the chain', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    for (const k of Object.keys(F1W)) {
+      for (const [label, two, ov] of F1ROWS(k)) {
+        for (const rec of [F1ROWTOWN(true, two), F1ROWTOWN(false, two)]) {
+          const pub = await sql('select public._gallery_sanitize_public_json($1::jsonb) as r', [JSON.stringify(rec)]);
+          for (const [mode, o, snap] of [['live', ov, null], ['a frozen copy', writeShareVeil(Object.fromEntries(Object.entries(ov).filter(([key]) => key !== '$veil')), ov.$veil.deltas, { mode: 'snapshot', at: AT, snapshot: galleryPayloadFor(F1ROWTOWN(false, two), { shareDm: false }) }), pub]]) {
+            const drawn = await sql('select public._gallery_veil_drawn($1::jsonb, $2::jsonb, $3::jsonb, $4::jsonb) as r', [JSON.stringify(o), JSON.stringify(rec), JSON.stringify(pub), JSON.stringify(snap)]);
+            expect(drawn, `${k}, ${label}, ${mode}: the hides`).toEqual(veilDrawnOf(clone(o), rec, pub, snap));
+            expect(await sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(pub), JSON.stringify(rec), JSON.stringify(drawn)]), `${k}, ${label}, ${mode}: the served copy`)
+              .toEqual(veilFieldsOf(pub, rec, veilDrawnOf(clone(o), rec, pub, snap)));
+          }
+        }
+      }
+    }
+  }, 600_000);
+});

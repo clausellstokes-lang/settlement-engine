@@ -2749,7 +2749,22 @@ GATES at the cure: the lane's 35 gate files, 582 of 582 (580 and F1's 2); D2's a
 FOR THE OWNER'S TABLE (the proofs take it whole): `_gallery_veil_one_rule`, `_gallery_veil_drawn` changed (each its body alone);
 `_gallery_veil_one_rule_at` new.
 
-## RESUME PLAN (written 2026-12-13 14:24 UTC)
-1. F1, THE ROW WHOLE: the four rows the chair's message names, on every kind, red first; no single-card case moves. Next.
+## F1, THE ROW WHOLE: HOLDS (its own commit, arms alone; written 2026-12-13 14:33 UTC; CONFIRMED)
+THE GUARANTEE: as F1's first case above. NO CHANGE OF THE PRODUCT: the first case's cure (0a69ad40d) holds the row whole; this
+commit adds its arms.
+THE ROW, by label and word: F1 holds, on every kind (persons, houses, powers, events, tensions, conflicts, ties), on the rows the
+chair's message names and one more that the form's last clause needs.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`, the block 'F1, the row whole: ...', new), each run by name:
+- 'F1, every kind: ...': each row on each kind, every road (the gallery read, the link, the map's member, the import and the map's
+  import as a premium reader) and both pages; each beside its control. RED FIRST at 612bbe1def (43 of its 44 sub-cases served,
+  counted soft in a scratch copy; the one other held there too); green at 0a69ad40d and here.
+- 'F1, every kind: the twin answers as the chain': live and a frozen copy; green at both trees (the sides agreed at the base).
+PLANTS, each run on F1's arms by name, red, the file restored: F1 MOVE (2 red); F1 OWN (2); F1 ENTRY (2); F1 ROW CLIENT (the twin:
+1). Restored: 217 and `unseenCaptureIds.js` at the first case's sha256 above, each equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its end). No existing case, title or assertion changed.
+GATES: the arm file whole, 44 of 44; eslint on it exit 0. No product file changed since the first case's gates.
+
+## RESUME PLAN (written 2026-12-13 14:33 UTC)
+1. F1: DONE (the first case 0a69ad40d; the row whole, the commit after it).
 2. F2's arm (one case, no change of the product). 3. F8's row (the fourth reader fenced; red first by its own pin).
 4. D8, last. 5. THE PROOFS for this seat's cures, as SERVER-VEIL 24's sections say, and the owner's table brought up to date.
