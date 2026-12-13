@@ -44,16 +44,30 @@ THE FOUR THAT STAND (E-128 point 2 (b): raised at the release's last close; a re
 
 `tools/u7-lent-writers.mjs`, `data/u7-lent-writers.md`: the 720, every export entry of the seven goods (676), its writer by execution (the town's own `deriveExportsFromChains` rebuilt from its record, then with the chains, the resources or each one house taken away; the service exports by their houses); 0 entries not reproduced. "Sacred wood" and "Ritual components": THE LAND ALONE (the ancient grove, no house asked, 286 towns each), so by the chair's rule the floor rate stands and nothing is built. "Alchemical reagents" (the Alchemist quarter 19, shop 6), "Planar trade access" (the planar embassy and traders, 24), "Rare texts" (the Sage's quarter 11, one of several 1), "Precious metals" (the Smelter 15, the Mine (open cast) 6, one of several 9) and "Raw gemstones" (the Mine 12, open cast 1): A HOUSE WRITES THE ENTRY, so that house is the producer and its pairs are the chair's to rule. Named for the chair: no catalogue row makes `rare_texts` or `precious_metals` (no ground gives the latter: the deposit gives `precious_ore`); `alchemist_shop`'s row names no reagents. "(taxed by occupation)" is the stress `occupied`, no writer of its own.
 
-## RESUME PLAN (ENGINE STEP 10, AFTER UNIT 3; written 10:22 UTC; a successor starts here alone)
+## (a3) THE FINGERPRINT: THE MEASURE FIRST (N-7 point 4 (1) (a3)); NOTHING OF THE PRODUCT COMMITTED; FOR THE CHAIR'S SIGNING
 
-PUSHED BY THIS SEAT: the base and the register's table (`0e8994ca3`); the register (`4570305b2`); the two figures (`ae3742fcf`); unit 3 with this STATE. Nothing unpushed.
+THE DRAFT (`data/u7-a3-draft.patch.txt`, inert, at `78045cdb4`): `lib/structuralFingerprint.js :: tradeGoodIdList` reads each entry through the door (`catalogueGoodsOfEntry`), every good it names copied once by id; the custom fold counted as today. THE MEASURE (`tools/u7-a3-fingerprint.mjs`, `data/u7-a3-fingerprint.md`): the 720, each town's research fingerprint by the tip and by the draft.
 
-Read COMMON-NINETEENTH, `prompts/START-ENGINE-STEP-10.txt`, this section and ENGINE STEP 9's whole. `npm ci`. Worktrees outside the repository with `node_modules` linked. FETCH THE RECORD FIRST (N-28 and anything newer naming ENGINE STEP 10).
+| Item | Read |
+|---|---|
+| Towns whose fingerprint moves | 678 of 720 (export ids 640, import ids 586); every move inside `economy`; 0 towns with any other field moved; 678 content hashes move |
+| Custom counts | exports 1,933 to 18; imports 1,434 to 571 (goods counted for want of an id are now copied by their table id) |
+| Ids | 15 leave (1,146 occurrences: `medical_services` 305, `fuel` 175, `arcane_reagents` 127, ...); 69 join (5,490: `supply.incense` 410, `supply.candles` 336, `supply.sacred_wood` 334, ...); 0 joining ids outside the goods' table or the catalogue |
+| What reads it | `researchCapture.js` alone (the research snapshot and its hash chain, under research consent); the reduced fingerprint, the regional and pulse fingerprints read no trade list. Nothing in the product reads it back |
+| Holders | the 14 test files naming the fingerprint or its reader: the tip's 3 reds (institutionTable 1, negativeAssertionAnchor 2), the same on the draft; NO HOLDER MOVES. No golden or stored figure holds a fingerprint. `tests/build/*` not run (no build) |
+
+NAMED FOR THE CHAIR: whether `FINGERPRINT_SHAPE` is bumped (the keys stay, the vocabulary moves); the server-side clamp of the trade ids is not in this tree; ENGINE STEP 6's census overstated the fingerprint's reach (the research fingerprint alone).
+
+## RESUME PLAN (ENGINE STEP 10, AT (a3)'S MEASURE; written 10:32 UTC; a successor starts here alone)
+
+PUSHED BY THIS SEAT: `0e8994ca3` (the base, the register's table); `4570305b2` (the register); `ae3742fcf` (the two figures); `78045cdb4` (unit 3); (a3)'s measure with this STATE. Nothing unpushed.
+
+Read COMMON-NINETEENTH, `prompts/START-ENGINE-STEP-10.txt`, this section and ENGINE STEP 9's whole. `npm ci`. Worktrees outside the repository with `node_modules` linked. FETCH THE RECORD FIRST: the chair's word on (a3) (an N entry newer than N-28 naming ENGINE STEP 10).
 
 NEXT, IN ORDER:
-1. (a3) THE FINGERPRINT, ALONE, A MEASURE FIRST (N-7 point 4 (1) (a3)): `structuralFingerprint :: tradeGoodIdList` read through the door; how many of the 720 move; every pin or golden that holds a fingerprint, named and not taken again; what reads a fingerprint and what a changed one does there. Its own message for signing.
-2. (a4), (a5), then (b) and (c), each on the chair's word.
-3. FOR THE CHAIR TO PLACE: the lent chains' pairs where a house writes the entry (unit 3's table); the channel's identity; the two optional follow-ups.
+1. ON THE CHAIR'S WORD, (a3) BUILT: `git apply data/u7-a3-draft.patch.txt`, the JSDoc of `tradeGoodIdList` reworded; red first through `extractSettlementFingerprint` (an entry the door keys and the loose match reads otherwise, e.g. "Sacred wood" is `supply.sacred_wood`, not `fuel`; "Incense and votive candles" copied, not counted) beside the fixture's own (`salt`, the two custom entries counted); a plant (the reader back on `normalizeGood`), restored with its sha256 shown equal; the 14 files (the tip's 3 reds, no more); the 26 files; the three gates; as the chair rules the shape.
+2. (a4) THE PRINTED PRICE LIST, (a5) THE CATEGORY BRIDGE, then (b) and (c), each on the chair's word.
+3. FOR THE CHAIR TO PLACE: the lent chains' pairs where a house writes the entry (unit 3); the channel's identity; the two optional follow-ups.
 
 EVERY PUSH (from `ae3742fcf`): the 26 files (1,123 passed, 9 failed: writerReach 4, observedShapeReaders 5), the failure titles' md5 (writerReach `b0c6d910b5f3c591708668fe2a9e8ff5`, observedShapeReaders `926ae756...`), writerReach by the report door (0 lines, exit 0; judged 12,858, LIT-NAME 10,729, DARK 1,419, reviewable 393), ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red (N-20 point 8); no equal head is pushed.
 
