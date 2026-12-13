@@ -14,6 +14,14 @@ SIGNED IN PART: W3'S 56 CELLS (the owner's word W3, `46e6a99cad`, LOOK LEDGER 10
 tool's rows old beside new (`w3-signing-rows.txt` beside this file, at `46e6a99cad`) and the diff, read by the chair. Taken into this
 list by LOOK LEDGER 11 in a commit of its own; the two stored records are not taken again (E-115 point 3 (l)).
 
+SIGNED IN PART: W3b'S 4 CELLS (the siege list in the record's frame with the owner's word, `c660967dd2`, LOOK LEDGER 12), by
+the chair under the owner's deferral at 23:15 UTC on 2026-12-12 (E-145 point 2; E-49 point 1 (c)): four of W3's nine new cells
+(`look-words-metropolis-0` viability.owner, viability.players stamped at rest, viability.players unstamped at rest,
+viability.gallery unmarked), each W3's signed figure less one word (the siege line's frame falls from eight words to seven),
+opened 0 to 0 in each. Taken into this list by LOOK LEDGER 13 in a commit of its own: each of the four rows reads the new figure
+in place, its sha column the record's sha -> the sha after W3b, read from the words hold's own code; no other row moves, and the
+two stored records are not taken again (E-115 point 3 (l)).
+
 HOW EACH CAUSE WAS NAMED (CONFIRMED, 2026-12-11): both records' own test code, copied into scratch outside the repository,
 run on the lane's tip a4d91908b3 and on the merged tree, dumping every counted element (the counter) and every cell's printed
 text (the words hold); the tip's dump equals the stored words record on all 1,386 cells; each moved cell's changed
@@ -34,6 +42,7 @@ it by ancestry. UNNAMED: none.
 | a closed feature, the Realm's door (fc2cd77b8; merge b8c272c0b) | 2 | 18 |
 | the owner's word (W2, e7bfded5b6; LOOK LEDGER 7) | 0 | 124 (58 changed, 66 new) |
 | the owner's word (W3, 46e6a99cad; LOOK LEDGER 10) | 0 | 56 (47 changed, 9 new) |
+| the siege list in the record's frame (W3b, c660967dd2; LOOK LEDGER 12) | 0 | 4 (of W3's 9 new, read again; no new cell) |
 | ALL (a cell with two causes counts under each) | 10 | 267 cells, 21 groups |
 
 ## THE DEVICE COUNTER, 10 LINES (old -> new in the line itself: boxes, stripes, stripe colours, pills, bars, sizes)
@@ -548,14 +557,17 @@ THE 47 CELLS THAT TOOK W3'S FIGURE IN PLACE (each row above now reads the line a
 
 ### THE OWNER'S WORD W3 (9 cells)
 
+The four viability rows read W3b's signed figure (the head names the signing): the siege line prints "N institutions with
+supply disrupted by siege: ..." where W3 printed "The siege has disrupted supply to N institutions: ...", one word fewer.
+
 | Line (the test's own) | sha old -> new |
 |---|---|
 | `look-words-thorp-0 economics.owner words 254 -> 255 opened 1 -> 1` | d29ebc3fad0fa26e -> a4527f7d4e83d32d |
 | `look-words-metropolis-0 services.owner words 6377 -> 6414 opened 133 -> 133` | 3537c8e6e5dee1dc -> 40f14f7308ab19ce |
-| `look-words-metropolis-0 viability.owner words 168 -> 170 opened 0 -> 0` | 48f91aa06d86ab5e -> 24819ef8eb71fa1f |
+| `look-words-metropolis-0 viability.owner words 168 -> 169 opened 0 -> 0` | 48f91aa06d86ab5e -> c78299d09eb4f45c |
 | `look-words-metropolis-0 services.players stamped at rest words 6271 -> 6308 opened 131 -> 131` | ecc69670935c38b0 -> 770e7e50009fb0be |
-| `look-words-metropolis-0 viability.players stamped at rest words 168 -> 170 opened 0 -> 0` | 48f91aa06d86ab5e -> 24819ef8eb71fa1f |
+| `look-words-metropolis-0 viability.players stamped at rest words 168 -> 169 opened 0 -> 0` | 48f91aa06d86ab5e -> c78299d09eb4f45c |
 | `look-words-metropolis-0 services.players unstamped at rest words 6271 -> 6308 opened 131 -> 131` | ecc69670935c38b0 -> 770e7e50009fb0be |
-| `look-words-metropolis-0 viability.players unstamped at rest words 143 -> 145 opened 0 -> 0` | bd1a74e87cf3d4e0 -> c2c4f81da3c27c86 |
+| `look-words-metropolis-0 viability.players unstamped at rest words 143 -> 144 opened 0 -> 0` | bd1a74e87cf3d4e0 -> f670eb43b9f3cbdf |
 | `look-words-metropolis-0 services.gallery, unmarked words 6377 -> 6414 opened 133 -> 133` | 3537c8e6e5dee1dc -> 40f14f7308ab19ce |
-| `look-words-metropolis-0 viability.gallery, unmarked words 143 -> 145 opened 0 -> 0` | bd1a74e87cf3d4e0 -> c2c4f81da3c27c86 |
+| `look-words-metropolis-0 viability.gallery, unmarked words 143 -> 144 opened 0 -> 0` | bd1a74e87cf3d4e0 -> f670eb43b9f3cbdf |

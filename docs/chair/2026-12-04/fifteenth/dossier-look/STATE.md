@@ -1,3 +1,37 @@
+# LOOK LEDGER 13 (the eighteenth chair; `git rev-parse HEAD` at seating: c660967dd2dacb3b631260c720418cf50c71e940; seated 2026-12-13, the first clock read 00:38 UTC; this section written from 00:58 UTC)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-13.txt` on the record (its first paragraph ends "written
+23:30 UTC on 2026-12-12)", checked; the record at ef6dda1517); the seating message of 00:36 UTC held; COMMON-EIGHTEENTH read
+whole; LOOK LEDGER 12 below read whole; by search LOOK LEDGER 11's signing method and W3's take; START-LOOK-LEDGER-9's UNIT L'S
+PICTURES; START-LOOK-LEDGER-8's NOT YOURS and STATE; E-49 point 1 (c), E-115 point 3 (l), E-139 point 2, E-143 point 2, E-144
+point 5, E-145 point 2 and the entries after it naming the look. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 00:38 to 00:52 UTC)
+HEAD equal to the expected tip letter for letter on seating (no fetch needed); the worktree clean. `npm ci` exit 0. By name: the
+kit and look set (`organicOneForm`, `organicDevices`, `sectionFoldKit`, `negativeAssertionAnchor.walker`, `organicSamples`,
+`lookOrder`, `ledgerLinkForm`, `verbHintPlace`) 93, the arms `supplyDisruptedWord` 7, `hamperInstitutionWord` 4, `verbLineTarget`
+5, `alsoEarnedOrder` 4, `presumedThings.walker` 44: 157 of 157; the two ledger guards 32 of 32 (482 s). `signing-red-set.mjs`:
+"RED 277 rows; LIST 277 rows." NOT EQUAL by exactly W3b's four rows (E-145 point 2) and nothing else. THE REDS AT THE BASE by
+name: as LOOK LEDGER 9's and LOOK LEDGER 8's STEP 1, plus the edge bundles' 7 freshness and reproducibility guards; named, not
+run here. No more.
+
+## UNIT 1, THE SIGNING LIST TAKES W3b'S FOUR SIGNED FIGURES (CONFIRMED, the commit is this section's own)
+`SIGNING-LIST-AFTER-THE-JOIN.md`: the four rows of W3's nine-cell part read W3b's figure in place, by LOOK LEDGER 11's method:
+| Row (look-words-metropolis-0) | The list (W3) | The list now (W3b, signed 23:15 UTC, E-145 point 2) |
+|---|---|---|
+| viability.owner | words 168 -> 170; 48f91aa06d86ab5e -> 24819ef8eb71fa1f | words 168 -> 169; 48f91aa06d86ab5e -> c78299d09eb4f45c |
+| viability.players stamped at rest | words 168 -> 170; 48f91aa06d86ab5e -> 24819ef8eb71fa1f | words 168 -> 169; 48f91aa06d86ab5e -> c78299d09eb4f45c |
+| viability.players unstamped at rest | words 143 -> 145; bd1a74e87cf3d4e0 -> c2c4f81da3c27c86 | words 143 -> 144; bd1a74e87cf3d4e0 -> f670eb43b9f3cbdf |
+| viability.gallery, unmarked | words 143 -> 145; bd1a74e87cf3d4e0 -> c2c4f81da3c27c86 | words 143 -> 144; bd1a74e87cf3d4e0 -> f670eb43b9f3cbdf |
+Opened 0 -> 0 in each. The new shas and figures were read from the words hold's own code run in a scratch worktree at the tip (its
+copy of `dossierWordsHold.test.jsx` writes its `now` to a scratch file; nothing stored taken again); each old sha checked equal to
+the stored record. The head gains a paragraph naming the signing; the causes table a row for W3b (4 cells, of W3's 9, no new
+cell; ALL stays 267); the nine-cell part one note. No other row moves; the two stored records are not taken again (E-115 point 3
+(l)). THE TOOL AFTER, run live (it runs the two tests itself): "RED 277 rows; LIST 277 rows." EQUAL.
+
+## RESUME PLAN (LOOK LEDGER 13, current at this push)
+1. Step 1 as above.
+2. L'S PICTURES, pushed alone (START-LOOK-LEDGER-13 UNIT 2): NOT STARTED at this push.
+
 # LOOK LEDGER 12 (the eighteenth chair; `git rev-parse HEAD` at seating: 6fe6aee2a521647e7ec31573254be327b1bb4b3d; seated 2026-12-12, the first clock read 21:53 UTC; this section written from 22:16 UTC; CLOSED `LOOK LEDGER 12 BUILT`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-12.txt` on the record (its first paragraph ends "written
 21:46 UTC on 2026-12-12)", checked; the record at d3e20989be); COMMON-EIGHTEENTH read whole; LOOK LEDGER 11 below read whole; by
