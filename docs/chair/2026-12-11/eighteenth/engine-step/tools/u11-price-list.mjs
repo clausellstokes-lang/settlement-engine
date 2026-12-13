@@ -16,6 +16,7 @@ const MN = await at(newTree, 'src/domain/display/marketPrices.js');
 const PO = await at(oldTree, 'src/domain/display/priceListNames.js');
 const PN = await at(newTree, 'src/domain/display/priceListNames.js');
 const { tradeListsAsPrinted } = await at(oldTree, 'src/domain/display/tradeListDisplay.js');
+const { tradeListsAsPrinted: tradeListsAsPrintedNew } = await at(newTree, 'src/domain/display/tradeListDisplay.js');
 const { catalogueGoodsOfEntry } = await at(newTree, 'src/domain/supply/listEntryGoods.js');
 const { SUPPLY_GOODS } = await at(newTree, 'src/data/supplyGoods.js');
 const { generateSettlementPipeline } = await at(oldTree, 'src/generators/generateSettlementPipeline.js');
@@ -30,7 +31,7 @@ const rowsOfEntry = (P, e) => {
 };
 const show = (rs) => rs.length ? rs.map((r) => `${r.label} \`${r.id}\``).join(' + ') : '(no row)';
 const bump = (m, k, n = 1) => m.set(k, (m.get(k) || 0) + n);
-const tally = { towns: 0, townsMoved: 0, rowsOld: 0, rowsNew: 0, entries: 0, entriesMoved: 0, untraded: 0, quoteFieldsMoved: 0, highlightMoved: 0 };
+const tally = { towns: 0, townsMoved: 0, rowsOld: 0, rowsNew: 0, entries: 0, entriesMoved: 0, untraded: 0, quoteFieldsMoved: 0, highlightMoved: 0, printedListsMoved: 0 };
 const moves = new Map(); const townsOf = new Map(); const untraded = new Map();
 
 for (const row of censusPlan('r2')) {
@@ -39,6 +40,8 @@ for (const row of censusPlan('r2')) {
   tally.towns += 1;
   const eco = s.economicState || {};
   const lists = tradeListsAsPrinted({ ...s, economicState: eco }, {});
+  // N-57 point 4: THE ENTRY AS PRINTED DOES NOT MOVE (the page's lists read by each tree)
+  if (JSON.stringify(lists) !== JSON.stringify(tradeListsAsPrintedNew({ ...s, economicState: eco }, {}))) tally.printedListsMoved += 1;
   const args = { economicState: eco, worldState: null, settlementId: row.seed, flowDrift: null, exportsShown: lists.exports, importsShown: lists.imports };
   const a = MO.deriveMarketPrices(args); const b = MN.deriveMarketPrices(args);
   tally.rowsOld += a.exports.length + a.imports.length; tally.rowsNew += b.exports.length + b.imports.length;
@@ -74,6 +77,7 @@ L.push('| Item | Read |');
 L.push('|---|---|');
 L.push(`| Towns whose price list moves at all | ${tally.townsMoved} |`);
 L.push(`| Towns whose highlight moves | ${tally.highlightMoved} |`);
+L.push(`| Towns whose printed trade lists move (\`tradeListsAsPrinted\`, each tree's; N-57 point 4: must be 0) | ${tally.printedListsMoved} |`);
 L.push(`| Printed rows, old; new (after the page's dedupe by id) | ${tally.rowsOld}; ${tally.rowsNew} |`);
 L.push(`| Entries read; entries whose rows move | ${tally.entries}; ${tally.entriesMoved} |`);
 L.push(`| Distinct moves (side, entry, old, new) | ${moves.size} |`);
