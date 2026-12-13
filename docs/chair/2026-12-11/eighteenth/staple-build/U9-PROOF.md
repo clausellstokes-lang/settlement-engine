@@ -42,3 +42,38 @@ Written 14:47 UTC on 2026-12-13.
   by side, and prints no hanging word. The look sample (`src/components/organic/samples/look/LookEconomics.jsx`) reads a
   saved page's printed runs into its From, Via and Outputs columns and prints what the runs hold. The service cards'
   "Via:" lines (both hosts) name the houses a service matched, never none. No other host of a chain's card prints "Via".
+
+## K3 PROPOSAL 1: A PLACE THAT LIVES ON A GRAIN IT WORKS AT HOME KEEPS THE GRAIN'S CHAIN, WORKED AT HOME (N-41 point 3 (b))
+
+Written 15:35 UTC on 2026-12-13.
+
+- THE CURE (two files, four lines, each changed in place): `computeActiveChains` takes the rows the staple withheld as a
+  last argument, `grainWithheld` (its signature, line 174), and at the gate where a chain with no matched house returns
+  (line 302) a `grain` chain whose patterns a withheld row matches stands with none. The economy hands the rows only
+  where the stored staple is not a substitute (`economy/economicState.js`: the import of `storedStapleOf` on line 29,
+  and the call's last argument on its magic line, 702). Nothing else of the chain is touched: its toll reads the live
+  roster, so a withheld external mill takes no toll note, and the chain is exportable as authored; its outputs are as
+  drawn; K7 already stores its empty list. No new field, no stored shape: the signed one, an empty houses list.
+- RED FIRST at `f3d46d56e`: 4 red (`r2r-hamlet-40`'s chain, the gate on a made roster, its card, and `foodExports`
+  line 74, `heldSurplus` 0); green 24 of 24 in the three files. `foodExports` RETURNS GREEN BY THE CURE, never by a
+  pin (N-41 point 3 (b)).
+- PLANTS, each red, each file restored with sha256 equal: the economy hands no rows (3 red; `economicState.js`
+  084e9616a558437e before and after; the `need` read through a type cast, `/** @type {{ need?: string }} */`, so the type ratchet holds); the gate as before (4 red; `computeActiveChains.js` 1cc4f241bcb95bc0).
+- THE CARD AS PRINTED (N-41 point 3 (b)'s condition), `r2r-hamlet-40`, the Economics tab with Economic Flows open: old,
+  no Grain & Bread card; new "Grain & Bread · Food security · ✓ Running · From: Grain fields · Outputs: Grain surplus,
+  Agricultural surplus, Bulk food exports". The ledger: "Grain & Bread · Running · From: Grain fields · Outputs: Grain
+  surplus, Agricultural surplus, Bulk food exports". No empty row, no label left hanging.
+- THE PROOF over the 1,245 beside `f3d46d56e` (`tools/u7-whole-record.mjs`, `tools/u7-page-reads.mjs`): the whole record
+  moves in 5 births, the food record in 0, the roster in 0. BY CAUSE: (1) the grain chain stands, houses none, in all 5
+  (`r2r-hamlet-14`, `r2r-hamlet-40`, `r2s-infiltrated-metropolis-1`, `r2s-insurgency-town-1`, and the golden
+  `city|mesoamerican|mountain|road|civilized|golden-master-v3`), with its line in the trace ("stable") and the
+  coherence receipt's count of trace entries one more; (2) in `r2s-infiltrated-metropolis-1` the chains that draw on the
+  grain (brewing, food processing) read stable as drawn, not strained, and "Grain and malt" leaves its imports, which
+  equal the drawn tree's again; (3) in the same birth eight faces' goals move (short or long; four of them to the drawn
+  tree's own goals). Every moved birth lives on maize; no place that lives on a substitute gains the chain. THE GOLDEN
+  ROW IS AMONG THE THIRD CUT'S 49: K3 adds no golden row.
+- THE TESTS: the 127 named files with the 98 that name either host, one run: the reds equal by name to `f3d46d56e`'s
+  less two turned green by the cure, `foodExports` and `economicsChainStateUnderCrisis`'s famine case
+  (`rw3-thorp-famine-1`, its grain card reads Impaired again). No red is new.
+- FOR THE JOIN (N-35 (j)): this lane changes `src/generators/computeActiveChains.js` at lines 174 (the signature) and 302
+  (the gate), each in place, and no other line. The engine's lane moved the processor join out of that file.

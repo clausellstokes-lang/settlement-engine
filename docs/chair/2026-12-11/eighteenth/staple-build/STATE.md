@@ -42,6 +42,23 @@ git rev-parse HEAD at seating: 49baf6563517557086f74071bb7d5280e4c97bb8
 - THE HOSTS' TESTS (the 97 files of `tests` that name either host, by name): 1462 passed, 28 failed at the base; with the
   cure and the new file 1467 passed, 28 failed, the reds equal by name. THE NAMED TESTS (127 files): 1730 passed, 32
   failed, 33 skipped, the reds equal by name to THE BASE.
+- Pushed `f3d46d56e` (the hook's three gates exit 0); sent to the chair.
+
+## UNIT 5, K3 PROPOSAL 1: THE GRAIN'S CHAIN STANDS, WORKED AT HOME (N-41 point 3 (b)): BUILT (`U9-PROOF.md`)
+
+- THE CURE: `computeActiveChains.js` lines 174 (the signature takes `grainWithheld`) and 302 (a `grain` chain whose
+  houses are all withheld stands with none), in place; `economy/economicState.js` lines 29 (the import) and 702 (the
+  rows handed where the stored staple is not a substitute), in place.
+- RED FIRST at `f3d46d56e`: 4 red (`r2r-hamlet-40`, a made roster, its card, `foodExports`); green 24 of 24; two plants
+  red (3, 4), each file restored with sha256 equal. `foodExports` GREEN BY THE CURE.
+- THE CARD, `r2r-hamlet-40`: old none; new "Grain & Bread · Food security · ✓ Running · From: Grain fields · Outputs:
+  Grain surplus, Agricultural surplus, Bulk food exports". No empty row, no hanging label: the condition met.
+- THE PROOF over the 1,245: 5 births (all maize), by three causes (the chain; the grain's downstream chains and one
+  import as drawn; eight faces' goals in one birth); the food record 0, the roster 0. 1 golden birth, among the 49.
+- THE TESTS (the 127 named with the 98 host files, 224 in one run): 2808 passed, 51 failed, 33 skipped; the reds equal
+  by name to the union of the two runs at `f3d46d56e` (53) LESS TWO TURNED GREEN BY THE CURE: `foodExports` (line 74)
+  and `economicsChainStateUnderCrisis`'s famine case (`rw3-thorp-famine-1`: its grain card reads Impaired again, the
+  chain standing). No red is new.
 
 ---
 

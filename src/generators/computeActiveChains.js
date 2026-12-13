@@ -171,7 +171,7 @@ const _INCOME_TO_CHAINS = {
   'Guild Fees':           ['manufacturing.weapons_armor', 'manufacturing.textiles', 'manufacturing.leather'],
 };
 
-export function computeActiveChains(institutions = [], resources = [], tier = 'village', tradeRoute = 'road', tradeDependencies = [], depletedResources = [], magicPriority = 50) {
+export function computeActiveChains(institutions = [], resources = [], tier = 'village', tradeRoute = 'road', tradeDependencies = [], depletedResources = [], magicPriority = 50, grainWithheld = []) { // STAPLE BUILD 9, K3 (N-41 point 3 (b)): `grainWithheld`, the rows the staple withheld in a place that lives on a grain it works at home
   const insts = institutions.filter(Boolean);
   /** @type {Readonly<Record<string, unknown>> | null} */
   let facts = null;
@@ -299,7 +299,7 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
           && !(druidsIdle && druidicFaithRole(nativeSemanticName(institution), false))
         ))
       );
-      if (matchedInsts.length === 0) return;
+      if (matchedInsts.length === 0 && !(chain.id === 'grain' && processingPatterns.some((pattern) => (grainWithheld || []).some((row) => institutionMatchesProcessor(row, pattern))))) return; // STAPLE BUILD 9, K3: THE GRAIN'S CHAIN STANDS, WORKED AT HOME, where every house it names is withheld (houses none)
 
       // Entrepôt boost: crossroads/port settlements can run entrepôt chains
       // even without local resource, as long as they have the logistics institutions.

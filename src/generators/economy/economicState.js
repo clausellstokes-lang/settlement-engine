@@ -26,7 +26,7 @@ import { minorRoutesReach } from '../../domain/facts/tradeReach.js'; // BAR6-REC
 export const POOR_ROAD_SUPPLY_LINE = 'Poor road: supplies come in irregularly by minor routes.'; // under the Services row's 70-character clip
 import { hasLocalAgriculturalSupply } from './localSupplyEvidence.js';
 import { generateFoodSecurity } from '../foodGenerator.js'; import { defenseFactsOf } from '../../domain/defense/defenseFacts.js'; import { arcaneGuildHouseStands } from '../../domain/facts/magic.js'; import { criminalIncomeDesc, criminalIncomeFlags, criminalIncomeLabel } from '../../domain/criminalIncome.js'; // F1: one line, the file sits at its line cap (THE CLOSE: the cure's label rule rides this line in namesSmugglingHouse's place)
-import { goodsHeldByFoodRecord } from './foodBalance.js'; import { housesNotWithheld } from '../stapleOf.js'; import { worksStapleOf } from '../../data/institutionalCatalog.js'; // STAPLE BUILD 8, K7
+import { goodsHeldByFoodRecord } from './foodBalance.js'; import { housesNotWithheld, storedStapleOf } from '../stapleOf.js'; import { worksStapleOf } from '../../data/institutionalCatalog.js'; // STAPLE BUILD 8, K7
 import { liveMaterialFor } from './localMaterials.js'; import { hasMarketInstitution } from '../../domain/facts/market.js';
 import { GRAIN_OWN_FIELDS_LINE, GRAIN_SURPLUS_LINE, LOCAL_COAL_LINE, LOCAL_COAL_SOLD_LINE, FORGE_HOUSE_WORDS, ALCHEMY_TRADE_LINE, ALCHEMIST_SUPPLEMENTS_LINE, GRAIN_BOUGHT_LINE, WOOL_LOCAL_LINE, WOOL_BOUGHT_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, FISH_EXPORT_LINE, QUARRY_LINE, MASONS_LINE, TIMBER_LINE, TIMBER_BOUGHT_LINE, trueIncomeDesc, houseOfWorkLine, keepRowsThePageBearsOut, shareIncomeRows, OWN_HARVEST_LINE, PILGRIM_HOUSE_WORDS } from './incomeLineSiblings.js'; import { offersFoodSurplus } from '../../domain/foodSurplus.js';
 
@@ -699,7 +699,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     depletedResources,
     // Effective magic dial: a dead-magic world is 0 regardless of the slider
     // (mirrors magicLedger) — gates druid/divine/arcane/alchemy substitution.
-    config.magicExists === false ? 0 : (config.priorityMagic ?? 50),
+    config.magicExists === false ? 0 : (config.priorityMagic ?? 50), /** @type {{ need?: string }} */ (storedStapleOf(_foodRecord)).need === 'substitute' ? [] : (stapleWithheld || []), // STAPLE BUILD 9, K3 (N-41 point 3 (b)): a place that lives on a grain it works at home hands in the rows its staple withheld
   ).map(chain => (stapleWithheld?.length ? { ...chain, processingInstitutions: housesNotWithheld(chain.processingInstitutions, stapleWithheld, institutions, worksStapleOf) } : chain)).map(chain => { // STAPLE BUILD 8, K7 (N-33 point 2 (g)): NO STORED LIST OF A CHAIN'S HOUSES NAMES A WITHHELD HOUSE
     const outputs = goodsHeldByFoodRecord(chain.outputs || [], _foodRecord)
       .filter(generationWorldLaw.allowsGeneratedContent);

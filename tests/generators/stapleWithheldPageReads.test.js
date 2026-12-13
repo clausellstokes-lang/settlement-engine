@@ -21,6 +21,10 @@
  * SOURCES LESS THE WITHHELD ROWS'. One birth of the 1,245, `r2s-wartime-city-3`: its record's sources are the fish and
  * the mill (the withheld mill's own source), and it printed "The table is fish from the local waters, with flour from
  * the mill beside it." Red on `5ce31a4fb`.
+ *
+ * K3 (N-41 point 3 (b), STAPLE BUILD 9): A PLACE THAT LIVES ON A GRAIN IT WORKS AT HOME KEEPS THE GRAIN'S CHAIN, WORKED
+ * AT HOME, where every house the chain names is withheld: houses none, no toll note, exportable as authored, the outputs
+ * as drawn. `r2r-hamlet-40` (maize, its external mill withheld) lost the chain. Red on `f3d46d56e`.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -31,6 +35,7 @@ import { deriveFoodBalanceAnalysis } from '../../src/generators/economy/foodBala
 import { checkStructuralValidity } from '../../src/generators/structuralValidator.js';
 import * as stapleOf from '../../src/generators/stapleOf.js';
 import { worksStapleOf } from '../../src/data/institutionalCatalog.js';
+import { computeActiveChains } from '../../src/generators/computeActiveChains.js';
 import { foodwaysLineOf, sourcesNamedIn } from '../../src/domain/foodways.js';
 
 const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
@@ -119,4 +124,26 @@ describe('K9: the foodways sentence is composed from the sources less the withhe
     expect(sourcesNamedIn(foodwaysLineOf(s))).toEqual(['fish']);
     expect(sourcesNamedIn(s.culturalIdentity?.foodways || '')).not.toContain('mill');
   }, 60_000);
+});
+
+describe('K3: a place that lives on a grain it works at home keeps the grain\'s chain, worked at home', () => {
+  it('r2r-hamlet-40 (maize, its external mill withheld): the chain stands with no house and no toll note', () => {
+    const s = birth('r2r-hamlet-40');
+    expect(withheldIds(s)).toContain('institution.access_to_external_mill');
+    expect(s.economicState.foodSecurity.foodRecord.staple.need).not.toBe('substitute');
+    const grain = s.economicState.activeChains.find((c) => c.chainId === 'grain');
+    expect(grain).toBeDefined();
+    expect(grain.processingInstitutions).toEqual([]);
+    expect(grain.externalMillNote).toBeNull();
+    expect(grain.exportable).toBe(true);
+    expect(grain.outputs).toEqual(['Baked goods', 'Grain surplus', 'Agricultural surplus', 'Bulk food exports']);
+    expect(s.economicState.primaryExports).toContain('Grain surplus');
+  }, 60_000);
+  it('the gate: a grain chain whose houses are all withheld stands only where the rows are handed in (a made roster)', () => {
+    const grainOf = (withheld) => computeActiveChains([{ name: 'Subsistence farming' }], ['grain_fields'], 'hamlet', 'road', [], [], 50, withheld)
+      .find((c) => c.chainId === 'grain');
+    expect(grainOf([])).toBeUndefined();
+    expect(grainOf([{ name: 'Access to external mill' }])?.processingInstitutions).toEqual([]);
+    expect(grainOf([{ name: 'Bakers (5-15)' }])).toBeUndefined();
+  });
 });
