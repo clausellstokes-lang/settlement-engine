@@ -7725,3 +7725,22 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     stands at 744 against 743; no count and no ceiling pins arm 1's rows, and nothing else in the register moved. The
     walker reds on the twin's line without the row and stands as at the base with it. The three gates green. K10 and
     K11 next, read and said.
+
+- **N-89 SIGNIN 18 CLOSED, ITS FOUR UNITS BUILT; ENGINE STEP 16 SEATED IN ITS PLACE (written 21:14 UTC on
+  2026-12-13).**
+  - 1. SIGNIN 18 CLOSED `BUILT f86a2b73278d` at 21:08 UTC, idle with nothing unpushed: units 1 to 4, each its arm
+    alone first and red, then its cure: unit 1 (two tabs) `3ce64739d3`; unit 2 (an arm alone) `04c95bf07a`; unit 3
+    (the fault beside G9) `27a6b8e560`; unit 4 (one press, one request, on two forms) `4897e615b0`. The lane's 107
+    browser arms green; every plant red and out; the three gates green at every push; no word, nothing stored, no
+    request added, no earlier test aimed again: NOTHING FOR SIGNING. THE CHAIR READ THE SITTING'S PRODUCT DIFF WHOLE:
+    five files, 23 lines. Unit 5 is named in one line of its STATE and not built (N-79). Unit 6, the meeting with the
+    join, waits for an entry that names a tip.
+    - (a) NAMED FOR THE OWNER, NOT BUILT (his word on hardening): two places of unit 4's shape that the reader's find
+      did not name, in its STATE under FOR THE OWNER.
+    - (b) THE LANE IS AT REST until CURES CHECK 1 has read row G (N-87 point 4).
+  - 2. ENGINE STEP 16 SEATED at 21:13 UTC, `session_01FbPLbcxhASpGDC3yxbouzi`, in SIGNIN 18's place (N-87 point 1
+    (c)), its lane read by name at `5981d8dc8eaed396634476d3900cd96333984f06`. SIX RUN: STAPLE BUILD 11, TABS BUILD 4,
+    SERVER-VEIL 27, FIFTH JOIN 3, JOIN CURES 2, ENGINE STEP 16.
+  - 3. TABS BUILD 4's unit 10 PUSHED `47e72a01d945` at 21:10 UTC by its word: its arm alone first, red 3 of 7 at the
+    base, 7 of 7 with the cure, two plants red. One red of the named run was on no earlier list and is the base's own
+    by its own run there. Unit 11 next, then its close, and CURES CHECK 1 in its place.
