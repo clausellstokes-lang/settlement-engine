@@ -48,7 +48,9 @@ import { useStore } from '../../src/store/index.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
-import { entityIdFor } from '../../src/domain/dossier/entityLinks.js';
+import { entityAnchor, entityIdFor } from '../../src/domain/dossier/entityLinks.js';
+import { TEMPERS, quoteFor, temperOf, voicePlanOf } from '../../src/domain/voices/voicePlan.js';
+import { personCardId } from '../../src/domain/voices/cardIds.js';
 import { LOOK_LINK_STYLE } from '../../src/design/organic/lookLink.js';
 import { headIn } from '../../src/design/organic/deviceChoices.js';
 import { orderByGroup, orderByName } from '../../src/design/organic/lookOrder.js';
@@ -871,5 +873,43 @@ describe('(j) A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: a car
     expect(owner.handed.text, 'the control: the name the page\'s maker hands').toContain(`Held in ${PLACE_HANDED}.`);
     expect(owner.handed.text).toContain(`On the road to ${PLACE_HANDED}, on trade business.`);
     expect(Object.entries(now).filter(([, r]) => r.players && r.bare.text.includes('Held in')).length, 'NON-VACUITY: a reader\'s page prints a held person').toBeGreaterThan(0);
+  });
+});
+
+// ── (k) A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: A CARD'S QUOTE ──────────────────────────────────
+/**
+ * (k) A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE (E-83 point 9 (c)), on a card's quote: the page is handed a
+ * record that is not the one the voices' provider holds (another key, other tempers); each card's quote is the one the
+ * page's own record draws.
+ */
+describe('(k) A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: a card\'s quote', () => {
+  const now = {};
+  beforeAll(async () => {
+    await ready();
+    const T = born('city', 'look-city');
+    const P = structuredClone(T);
+    P.id = 'look-people-page';
+    P._seed = 'look-people-page';
+    for (const npc of P.npcs) npc.presentation = { ...(npc.presentation || {}), disposition: TEMPERS[(TEMPERS.indexOf(temperOf(npc)) + 1) % TEMPERS.length] };
+    const props = { playerView: false, publicDossier: false };
+    shim();
+    useStore.setState({ settlement: structuredClone(T), editMode: false, campaigns: [], savedSettlements: [] });
+    let view;
+    await act(async () => {
+      view = render(<VoicesAudience value={{ audience: 'owner', settlement: T, customTraditions: [] }}>
+        <AsTheApp settlement={P} viewer={props}>{page(PeopleRoll, P, props, hostOf(props).host)}</AsTheApp>
+      </VoicesAudience>);
+    });
+    const printed = Object.fromEntries([...view.container.querySelectorAll(`section.lk-entry${CARD}`)]
+      .map((card) => [card.id, card.querySelector('[data-testid="card-voice"]')?.getAttribute('data-voice-line') || null]));
+    unmount();
+    const lineOf = (rec) => { const plan = voicePlanOf(rec, { audience: 'owner', customTraditions: [] }); return Object.fromEntries(rec.npcs.map((n) => [entityAnchor('npc', n), quoteFor(plan, 'person', personCardId(n))?.lineId || null])); };
+    Object.assign(now, { printed, page: lineOf(P), provider: lineOf(T) });
+  }, 600000);
+  test('each card\'s quote is the one the page\'s own record draws', () => {
+    const quoted = Object.values(now.page).filter(Boolean).length;
+    expect(quoted, 'NON-VACUITY: the page\'s record draws quotes').toBeGreaterThan(0);
+    expect(Object.keys(now.page).filter((k) => now.page[k] !== now.provider[k]).length, 'NON-VACUITY: the two records draw other quotes').toBeGreaterThan(0);
+    expect(now.printed).toEqual(now.page);
   });
 });

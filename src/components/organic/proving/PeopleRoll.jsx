@@ -142,7 +142,8 @@ function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onToggle
         {pin}
       </p>
       {c.hasSubline && c.houseMark && <p className="lk-people-mark lk-i">{c.houseMark}</p>}
-      <CardVoice kind="person" id={personCardId(npc)} byline={false} />
+      {/* A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: the voice part is handed the page's own record */}
+      <CardVoice settlement={settlement} kind="person" id={personCardId(npc)} byline={false} />
     </>
   );
   return (

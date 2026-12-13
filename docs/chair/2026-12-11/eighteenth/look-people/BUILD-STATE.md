@@ -47,6 +47,28 @@ part of a card. No tab is switched; no live file is changed.
   unclassified economy reader), and no row naming the twin. The design tests (`organicOneForm`, `organicPeopleRollSheet`,
   `organicPeopleTowns`, `organicSamples`, `organicPeopleRollColon`) 25 of 25: the drift guard green, so no minted page moved.
 
+## UNIT 1 (a) PUSHED, `82c62c454f`, the remote equal to the head (07:05 UTC); the hook's three gates exit 0
+
+## UNIT 1 (b), A CARD'S QUOTE
+- THE ARM, `(k)` in the guard, "A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: a card's quote": the page is handed a
+  record that is not the one the voices' provider holds (another key, other tempers); each card's printed quote is the one the
+  page's own record draws. Non-vacuity: the page's record draws quotes, and the two records draw other quotes.
+- RED AT THE BASE: the arm alone, in a scratch worktree at `a8b0f91c45` (07:06 UTC): 1 of 1 failing, six cards' quotes off.
+- THE CURE, in `PeopleRoll.jsx` alone: the voice part is handed the page's own record, by the prop it already takes, on every
+  face. The voice part's file is not touched.
+- GREEN AT THE CURE (07:06 to 07:07 UTC): arms (j) and (k), 2 of 2; THE GUARD WHOLE, 16 of 16 (07:10 to 07:17 UTC, 452 s).
+- GATES BY NAME at the cure (07:07 to 07:10 UTC): eslint on the two files clean; the same walkers as (a), the same 6 failing
+  tests in the same 4 files with the same first lines and no row naming the twin; the design tests 25 of 25, the drift guard
+  green, so no minted page moved.
+- THE PLANTS, each in the twin's file, run alone against the arm, then taken out, `PeopleRoll.jsx` 08d844f12945dc84 read equal
+  after both (07:07 UTC):
+| Plant (named by what it breaks) | Result |
+|---|---|
+| k1 the voice part handed no record | RED |
+| k2 the voice part handed the app's store's town | RED |
+- No visible line moves with (b) on the owner's faces beyond which quote a card prints; a reader's page prints no quote, as
+  before. The minted pages print no quote (the sample tool renders without the voices module).
+
 ## WORDS A PERSON READS, old beside new (the owner's to veto)
 | Where | Old | New |
 |---|---|---|
