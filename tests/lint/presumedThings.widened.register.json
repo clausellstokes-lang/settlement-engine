@@ -1017,8 +1017,8 @@
    [
     "famine",
     "word",
-    "Each bar shows how ready the settlement is for that threat, as judged at the first survey; Disasters & Famine is re-judg",
-    "bb49c513afbb2c39"
+    "; Disasters & Famine is re-judged as your campaign goes on",
+    "f0249adf0ea978bb"
    ]
   ],
   "src/components/new/tabs/EconomicsTab.jsx": [
