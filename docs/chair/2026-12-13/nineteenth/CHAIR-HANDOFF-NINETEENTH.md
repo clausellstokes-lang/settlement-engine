@@ -3046,3 +3046,157 @@ They stand until an entry here rules otherwise.
   - 8. A TIME LABEL CORRECTED (rules 18 and 29): the chair's message to NAME FORMS CHECK 1 headed 09:55 UTC was sent
     at 09:54 UTC.
   - 9. OWED: as N-26 point 11; and a successor's start file for the name forms' check, whose line is near.
+
+- **N-28 THE ENGINE'S REGISTER SIGNED TO LAND; THE SLAVIC-INSPIRED NAME FORMS AMENDED; N-27 CORRECTED ON THE
+  CELTIC-INSPIRED PARTICLE; FOUR CELLS OF THE FIVE'S HOUSE NAMES AMENDED; THE FIVE MEAT LINES SIGNED; THE NAMES'
+  BUILDER SEATED; NO READER'S PLACE IS FILLED UNTIL THE METER SHOWS ROOM (written 10:16 UTC on 2026-12-13).**
+  - 1. THE SEATS.
+    - (a) SEATED at 10:05 UTC, once N-27 was on the remote at `037c1f395efa`: NAMES BUILD 3,
+      `session_01FbPLbeZJ43ZZhepWsuLeXE`, on `lane/names-build-2026-12-13` at `266092d35ac3`, by pointer (N-27 point
+      6: the walkers' unit first, a measure and a proposal).
+    - (b) NINE RUN when this is written: the builders STAPLE BUILD 7, SERVER-VEIL 24, NAMES BUILD 3, NAME FORMS BUILD
+      2, NAMES ROWS BUILD 1, SOUTH ASIAN BUILD 4 and ENGINE STEP 10; the readers NAME FORMS CHECK 1 and HOUSE NAMES
+      CHECK 1.
+    - (c) THE COUNT, RULED ON A READING OF THE METER AT 10:10 UTC: the last half hour's rate, with nine running and
+      two seats newly started, is above what the week's reset allows. NO READER'S PLACE THAT FREES IS FILLED UNTIL A
+      READING SHOWS ROOM, OR UNTIL 18:00 UTC. NAME FORMS CHECK 2 is briefed by this entry
+      (`prompts/START-NAME-FORMS-CHECK-2.txt`) and waits; the lists' reader and a second check of the houses' names
+      wait with it. A BUILDER'S SUCCESSOR IS SEATED AT ITS PREDECESSOR'S CLOSE: what the owner ordered this day is the
+      builders' work. If two readings in a row show the rate too high with eight running, the next builder's close is
+      not followed until a reading shows room. The tenth seat is not used.
+  - 2. THE ENGINE'S REGISTER, SIGNED TO LAND (ENGINE STEP 10, `0e8994ca3650`, documents alone above `f81b803443ca`;
+    given to the seat by message at 10:01 UTC, of which this is the record).
+    - (a) WHAT THE CHAIR CHECKED, BY CONTENT. The seat's patch, applied to `scripts/.writer-reach-baseline.json` as it
+      stands at `f81b803443ca`: every top key but one is equal; the one, `darkUnregistered`, goes from 1,366 rows to
+      1,379; 72 rows leave and 85 enter, and both sets equal the seat's table name for name; the 1,294 rows kept are
+      equal and in their order; no row is twice there; the list is sorted before and after.
+    - (b) THE KINDS, as its table has them. LEAVING: 51 of the pairing and 12 of the course ((a2), N-24 point 2 (b));
+      8 of the redraw (E-128 point 2 (b)); 1 lit by name (E-146 point 4). ENTERING: the redraw's 10 and (a2)'s 75, of
+      which 61 are the pairing's and 14 the course's. Three of the redraw's rows enter nothing.
+    - (c) SIGNED TO LAND AS THE PATCH HAS IT: the register alone in one commit, with its dated note.
+    - (d) THE TWO STORED FIGURES MOVE, SIGNED, IN A COMMIT OF THEIR OWN straight after, old beside new:
+      `population.dark` 1406 to 1419; `reviewableDarkCount` 395 to 393. WHY: they are the stored copy of the
+      population the signed rows make (1,379 banked and 40 registered are 1,419), and N-24 point 2 (b) signed the live
+      figures. A third stored figure that differs is a STOP.
+    - (e) THEN the walker's reds by name, old beside new, each with what it waits for (E-128 point 2 (b): the
+      release's last close; a rebank under a charter is the owner's); then the seat's unit 3.
+    - (f) NAMED BY THE SEAT, NOT BUILT, accepted: banking a per-good identity as one kind would need the corpus to
+      class the ledger's town-keyed maps as dynamic, which moves the shared digest of shapes.
+  - 3. THE SLAVIC-INSPIRED NAME FORMS AMENDED (NAME FORMS CHECK 1, `a90ae17ef6ae`: its nine rows read whole by the
+    chair; 2 STAND, 3 STAND THIN, 4 DO NOT STAND). N-18 point 5 (a) stands as amended here; each amendment is the
+    owner's to strike.
+    - (a) THE AGE: THE FORMS FOLLOW MUSCOVY'S AGE, the late fifteenth and the sixteenth century. Found: the full
+      patronymic was a mark of standing only from about 1480; the princely houses' names were fixed in the late
+      fifteenth and the sixteenth century; in the Kievan age the great bore a father's name and no house's. One age is
+      chosen so that the culture's forms stand together, and it is the one the reading finds each of them in.
+    - (b) THE TRADE (SL3). Found: the trade's "-ov" names the FATHER'S trade ("Kuznetsov", of the smith), and no
+      commoner inherited a trade's name in the age. RULED, as N-27 point 3 (c) rules the Celtic-inspired: THE CARD'S
+      OWN TRADE IS A BYNAME IN PLAIN ENGLISH ("Ivan the Smith"); THE TRADE'S "-ov" IS THE CRAFTSMAN'S CHILD'S
+      ("Kuznetsov", a daughter "Kuznetsova"), borne where the form reads a parent's trade and never the card's own.
+      The row's share stands; within it a card whose face has a trade prints its own. The age's own bare word after
+      the name was not found by search and is not printed.
+    - (c) THE NOBLE (SL4). Found: "-sky" was the princely houses' name, from their lands; the great untitled houses
+      bore a founder's name or nickname in "-ov" or "-in", and so did some princely branches. RULED: A NOBLE HOUSE'S
+      NAME IS OF ONE OF TWO KINDS, one per noble power by its seed: the princely kind, "-sky" from the culture's place
+      halves, as tabled; or the other kind, a founder's nickname in "-ov" or "-in", drawn from the culture's nickname
+      names and never a real house's (as "Romanov" leaves). One in two each: the game's own share, since no reading
+      gives one. A NOBLE HOUSE'S NAME IS BORNE IN ITS TOWN BY THE HOUSE ALONE: no other card of the town draws it by
+      chance, as N-18 point 5 (b) has it for the Celtic-inspired.
+    - (d) A WOMAN OF A HOUSE. Found: "-skaya" for a princess stands only in modern renderings; the age names her by
+      her father, or as a named man's wife or daughter. RULED: A WOMAN OF A HOUSE PRINTS THE HOUSE'S NAME IN ITS
+      FEMININE ("-skaya", "-ova", "-ina"). A NAMED DEPARTURE: the name agrees with its bearer in the language itself,
+      the histories print her so, and a card of a house should show its house. The owner's to strike for the age's own
+      form.
+    - (e) THE PAIRING. RULED: "-ov" AND "-in" SAY NOTHING OF RANK; a noble may bear one and a commoner does. WHAT
+      IMPLIES NOBILITY IN THIS CULTURE is the "-sky" name and the full patronymic ("-ovich", "-ovna"), one way only:
+      each is borne by the noble standing and a quarter of the high alone, as tabled, and a noble need not bear
+      either.
+    - (f) THE RULER (SL5) STANDS for the age of (a). THE ENDINGS ARE A RULE WITH A TABLE BESIDE IT, as N-25 point 4
+      (d) has it for the Norse-inspired: the builder prints, for every man's given name of the East block, its short
+      form ("-ov", "-ev", "-in") and its full form ("-ovich", "-evich", "-ich") with the woman's of each, in one table
+      as its proof, and the check reads it name by name. The chair's pointers, from memory and unsearched, for the
+      check to confirm or strike: a name in "-a" or "-ya" takes "-in" and "-ich" (Nikita: "Nikitin", "Nikitich"; Ilya:
+      "Ilyin", "Ilyich"); a name in "-y" or "-i" takes "-ev" and "-evich" (Vasily: "Vasilyev", "Vasilyevich"). The
+      check found the age's princely form contracted and the woman's full form later: both stand thin.
+    - (g) THE SOUTH BLOCK (SL6). Found: "-ić" made a father's name, new in each generation; it was kept only by some
+      great lineages (thin); ordinary people fixed family names in the nineteenth century; a woman was named by her
+      given name with her father's or her husband's; the same "-ić" for a woman is the modern standard; an old woman's
+      form now reads as mocking. RULED: IN THE SOUTH BLOCK "-ić" IS THE FATHER'S NAME, NEW EACH GENERATION: a man
+      prints his given name and his father's in "-ić" (the parent's where the record holds one; else one of the
+      list's, each a father's name already made), and it passes to no grandchild. A GREAT HOUSE KEEPS ITS FOUNDER'S
+      "-ić" NAME (thin), one per noble power, and a woman of it bears it as her brothers do, the departure of (d). A
+      WOMAN OF NO HOUSE PRINTS "daughter of" WITH HER FATHER'S GIVEN NAME, in the plain words the Greek-inspired forms
+      already print. THE OLD WOMAN'S FORM NEVER PRINTS, anywhere.
+    - (h) ONE NAME ALONE (SL0, thin). Found: Muscovy's village tax records of the sixteenth century give nearly every
+      villager a given name and a father's; in the South block a given name alone was usual. RULED: IN THE EAST BLOCK
+      THE ROW IS ONE IN TEN at every tier where N-18 point 3 (c) gives more; the South block keeps N-18's shares. The
+      reading is of a tax record; the share is the game's.
+    - (i) THE NICKNAME'S SON (SL2, thin, its share read as high): the row's weight is 15 where the table gives 30, and
+      the father's name (SL1) takes the rest.
+    - (j) THE MARK OF A GENERATION (thin) stands as tabled, on about one man in fifty. What the reading changes is its
+      sense alone: the age parted two BROTHERS of one name by it and did not name a son for his living father.
+    - (k) STANDING AS READ: the father's name (SL1). The woman's bare form is thin (the age wrote her as a man's
+      daughter); it stands as the game's short form.
+    - (l) THE BLOCK TAG on every given name, as the measure's DATA line authors it, is built with these rows: the
+      check found the samples put a South block's given name before an East block's "-ov" in one town. A given name of
+      neither block draws in the East block, as today, until the lists' reader sorts the list (N-26 point 6 (d)).
+    - (m) NAMED, NOT BUILT, each an optional follow-up for the owner to ask for: the low standings' pet form of the
+      given name, which the age's records show; a draw that never gives a son his living father's given name; a third
+      block for the Polish and Czech names the list holds.
+    - (n) FOR THE LISTS' READER: the given names the check found modern (Gordana, Biljana, Galina, Zhanna; Slavica and
+      Tijana undated), not found (Dragana, Ljubica, Olia), Polish or Czech (Wojciech, Kamil, Klara), or in another
+      people's spelling ("Gavril"); a nickname name it read as a later age's clergy name ("Lebedev"). Of the age, and
+      standing: Uglješa, Olivera.
+  - 4. N-27 POINT 3 (f) AND (h) WERE WRONG AND ARE CORRECTED (rule 18). N-27 said the Celtic-inspired woman's particle
+    beside her FATHER'S given name was asked of the check and not yet ruled, called "ingen" the chair's unsearched
+    reading, and held that culture's rows for it. IN TRUTH N-18 point 5 (f) had ruled it, on a search of the chair's
+    own: "ingen" with her father's name, "ferch" for the Welsh-named. The check read that ruling in its
+    Celtic-inspired section: STANDS THIN, one origin. NOTHING IS ASKED; (h) FALLS: the Celtic-inspired rows wait for
+    nothing, and their rule is N-18 point 5 as N-27 point 3 (a) to (e) and (g) amend it. The chair's messages of 09:54
+    and 09:55 UTC, which carried the error to the check and to the builder, were corrected by message at 10:12 and
+    10:13 UTC. The check's one note beside the ruling stands as a named limit: the anglicized given names beside
+    "ingen" mix two registers.
+  - 5. FOUR CELLS OF THE FIVE'S HOUSE NAMES AMENDED (HOUSE NAMES CHECK 1, a searching reader, by message; told to
+    NAMES ROWS BUILD 1 at 10:12 UTC).
+    - (a) THE SOUTH-ASIAN-INSPIRED "Democratic assembly" (city, metropolis): the cell "Great assembly" DOES NOT STAND
+      and is struck. Found: the great assembly of that reading was a Brahmin village's body; a trade town's was a
+      merchants' body; no assembly of a city's citizens is found. THE CELL IS NOCOUNTER: the stored name prints as
+      today, as the same table's "City-state government" already does. The Steppe-inspired "Great assembly" is not
+      touched.
+    - (b) "Black market" and "Black market bazaar" STAND. Found: the phrase is of 1931, and the check reads it as N-25
+      point 7 (e)'s kind. RULED OTHERWISE, and why: N-25 point 7 took out names that name a later age's institution or
+      figure of speech and that a reader of a medieval town catches at sight; this one names a market every age had,
+      in the game's own plain word. The East-Asian-inspired "Black market quarter" and the Mesoamerican-inspired
+      "Great black market" stand as tabled; that world's own word for such a market, declined by its first reader,
+      stays declined: in a game where the dead may walk it would be read as a market of ghosts. THE OWNER'S TO MOVE;
+      the chair's pointer if he does: "Thieves' market".
+    - (c) THE EAST-ASIAN-INSPIRED FACE of "Office of foreign trade": "the trade commissioner" DOES NOT STAND (a modern
+      office's title). THE FACE IS "the trade superintendent", the check's reading of that office's head.
+    - (d) THE FACE "the master of arms" (the East-Asian-inspired "Martial school" and the Arabic-inspired "School of
+      arms"; N-11 point 5 (a)): found to be a European fencing guild's title of the sixteenth century. THE FACE IS
+      "the school's master" in both. Whichever lane prints it today takes it: the rows' builder and the cultures'
+      builder were each asked to say.
+  - 6. THE FIVE MEAT LINES, READ AND SIGNED (SOUTH ASIAN BUILD 4, `4d3eb0ab570a`; the chair read the leaf, its one
+    call in the services' printing and its test whole).
+    - (a) WHAT PRINTS, old beside new, each line the owner's to strike. Stored, and printed by the six, a blend and a
+      record of no culture: "Beef, pork, mutton. Slaughtered and dressed on premises or nearby." The
+      South-Asian-inspired: "Goat, mutton, fowl. Slaughtered and dressed on premises or nearby." The Arabic-inspired:
+      "Mutton, goat, fowl. Slaughtered and dressed on premises or nearby." The East-Asian-inspired: "Pork, fowl and
+      fish. Dressed on premises or nearby." The Mesoamerican-inspired: "Turkey, game and fish. Dressed on premises or
+      nearby." The Steppe-inspired: "Mutton, horse and goat. Slaughtered and dressed on premises or nearby."
+    - (b) HOW: at print, where the service prints; each culture's line a declared set whose twin is the stored hunger
+      line, so that a town in hunger prints the hunger line as before. Nothing stored moves; an old town is read, not
+      rewritten.
+    - (c) THE FIGURE, SIGNED: 80 of 317,618 printed lines move, in 40 of 120 towns, every one the butcher's line (the
+      South-Asian-inspired 21 towns, the Arabic- 5, the East-Asian- 5, the Mesoamerican- 4, the Steppe-inspired 5).
+      Red first 6 of 15, green 15 of 15; the plant red 6. The holders, 83 files: the 7 red cases are red at the base
+      too, case for case. No golden, pin or ceiling moves.
+    - (d) NEXT for that seat: the measure of the old words in one fixture and one test.
+  - 7. NAMES BUILD 2'S LAST MESSAGE, read: its STATE lists every proof to run again at the joining. Nothing is asked.
+  - 8. TWO TIME LABELS CORRECTED (rules 18 and 29): the chair's messages to NAME FORMS BUILD 2 and to SOUTH ASIAN
+    BUILD 4 headed 10:14 UTC were sent at 10:13 UTC.
+  - 9. THE OWNER IS SHOWN, in the chat, with no question: the engine's two stored figures old beside new; the five
+    meat lines old beside new; the Slavic-inspired rulings and their two named departures; the correction of point 4;
+    the four cells of point 5.
+  - 10. OWED: as N-26 point 11, less what this entry does; the check's close and its Greek-inspired rows; the engine's
+    two commits and its walker's reds; the staple's and the names' builders' first messages.
