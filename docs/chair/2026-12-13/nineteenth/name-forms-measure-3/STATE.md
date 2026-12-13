@@ -10,7 +10,7 @@ and no test. Start file sha256 matched (`ad233e5c...c4893178`).
 - Question (1), what this seat relies on, run again: CLOSED (REPORT (1)); the births' reading equal byte for byte to
   NAME FORMS MEASURE 1's.
 - EAST ASIAN: CLOSED WHOLE (REPORT, SAMPLES).
-- SOUTH ASIAN: next, by this seat.
+- SOUTH ASIAN: CLOSED WHOLE (REPORT, SAMPLES); its 82 second names read entry by entry (a check by script: each once).
 - MESOAMERICAN: its research given to one helper of this seat's own (the start file allows one culture); the helper's
   report is a claim until its sources are checked by this seat.
 - Questions (4) and (5) for the three: after the cultures.
@@ -33,7 +33,5 @@ Nothing signed. Named: the forms change new births' stored names (NAME FORMS MEA
 
 ## RESUME PLAN
 
-1. South Asian: research (the counter-claims twice), the section in REPORT, its FORMS row in `nf-samples.mjs`, its
-   samples, push.
-2. Mesoamerican: check the helper's sources by this seat's own searches; then the same.
-3. Questions (4) and (5) for the three; the one table filled; the close message `NAME FORMS MEASURE 3 READ <sha>`.
+1. Mesoamerican: check the helper's sources by this seat's own searches; then the same.
+2. Questions (4) and (5) for the three; the one table filled; the close message `NAME FORMS MEASURE 3 READ <sha>`.

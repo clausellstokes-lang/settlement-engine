@@ -298,6 +298,40 @@ const FORMS = {
     f.blockOf = blockOf;
     return f;
   })(),
+  south_asian: (() => {
+    const d = NAMING_DATA.south_asian;
+    // Words of a living faith or a god's bare name are not a person's label (N-8 point 4 (e)): kept out of these sample pools.
+    const SACRED = /^(Ganesh|Krishna|Shiv|Shiva|Vishnu|Murugan|Om|Omkara|Ram|Hari|Balarama|Lakshmana|Laxman|Parshuram|Chitragupta|Jagannath|Ishwar|Mahesh|Durga|Lakshmi|Parvati|Saraswati|Radha|Sita|Ganga|Yamuna|Gayatri|Annapurna|Devaki|Kaikeyyi|Mandodari)$/;
+    const FATHERS = d.maleNames.filter((n) => !SACRED.test(n));
+    const HUSBANDS = FATHERS;
+    const PRE = d.settlementPrefixes.filter((x) => !/^(Vishnu|Shiva|Brahma|Indra|Radha|Uma|Veda|Dharma|Soma|Deva|Kashi|Ganga|Shri)$/.test(x));
+    const SUF = d.settlementSuffixes.filter((x) => x !== 'grad');
+    const place = (k, town) => { for (let i = 0; i < 9; i++) { const pr = pickOf(PRE, `${k}p${i}`); const s = `${pr}${pickOf(SUF.filter((x) => !pr.toLowerCase().endsWith(x[0])), `${k}s${i}`)}`; if (s !== town) return s; } return 'Navapura'; };
+    const TRADE = /smith|weaver|potter|baker|tanner|dyer|carpenter|mason|miller|brewer|fishmonger|butcher|jeweller|merchant|trader|vintner|cooper|chandler|ropemaker|tailor|cobbler|glassmaker|bowyer|apothecary|scribe|innkeeper|tavern keeper|perfumer|oil|garland|spice|cloth|silk|shipwright|boatwright|carver|ferryman|toll|barber|herbalist|healer|midwife/i;
+    const tradeOf = (t) => String(t).replace(/^the\s+/, '').replace(/^(master|senior|chief|head)\s+/, '');
+    const CLOISTER = W('Vimalabhadra,Shantiprabha,Jnanaraksita,Ratnamati,Dharmabhadra,Shilaprabha,Gunaraksita,Sumati');
+    const CLOISTERED = /abbot|abbess|monk|\bnun\b|prior/i;
+    return (p, b, st, k) => {
+      const given = givenOf(p.n); const woman = p.g === 'female';
+      const kin = woman ? 'daughter' : 'son';
+      if (CLOISTERED.test(String(p.title))) return { form: 'the cloistered: one religious name, the family left', name: pickOf(CLOISTER, k + 'cl') };
+      const seat = (key) => place(key, b.town);
+      if (st === 'noble') {
+        const s = seat(b.seed + '::' + (p.ik === 'power' ? p.ikey : k));
+        if (woman) return { form: 'noble: given name in "-devi", of the house\'s seat (one seat a noble power, shared by its kin)', name: `${/devi$/i.test(given) ? given : `${given}devi`} of ${s}` };
+        return { form: "noble: given name, of the house's seat (one seat a noble power, shared by its kin)", name: `${given} of ${s}` };
+      }
+      if (st === 'high' && roll(k + 'hi') < 0.25) return { form: 'a noble house\'s younger child, of its seat (the "mostly" share)', name: `${woman ? `${given}devi` : given} of ${seat(k)}` };
+      const table = st === 'country' ? { father: 40, from: 10, one: 50 } : st === 'servant' ? { father: 70, from: 30 } : st === 'high' ? { father: 65, from: 35 } : { father: 50, trade: 25, from: 25 };
+      let form = weighted(table, k + 'form');
+      if (form === 'trade' && !TRADE.test(String(p.title))) form = 'father';
+      if (form === 'one') return { form: 'one name alone', name: given };
+      if (form === 'from') return { form: 'given name, from a village (where the family came from)', name: `${given} from ${place(k + 'v', b.town)}` };
+      if (form === 'trade') return { form: 'given name and the trade, in plain English, as the donors\' inscriptions name them', name: `${given} the ${tradeOf(p.title)}` };
+      if (woman && st !== 'country' && roll(k + 'wife') < 0.4) return { form: "given name, wife of her husband", name: `${given} wife of ${pickOf(HUSBANDS, k + 'h')}` };
+      return { form: `given name, ${kin} of the father`, name: `${given} ${kin} of ${pickOf(FATHERS, k + 'f')}` };
+    };
+  })(),
 };
 
 const make = FORMS[CULTURE];

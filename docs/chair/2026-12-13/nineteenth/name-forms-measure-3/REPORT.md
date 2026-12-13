@@ -13,7 +13,7 @@ figure names the tool that took it; the tools are in `tools/` beside this file. 
 |---|---|---|
 | (1) WHAT THIS SEAT RAN AGAIN | NAME FORMS MEASURE 1's births remade and read by its own tools: the output equal to its own, byte for byte. Whole names drawn twice in one town, for the three: none below a town; East Asian 8 towns of 97 births, South Asian 7 of 104, Mesoamerican 9 of 85, all at a town or above. East Asian people whose two names share no language block: 1,930 of 3,248 (59.4%). | See (1). |
 | (2) and (3): EAST ASIAN | THIN. Three worlds in one key, each of the medieval frame: Song China, Heian Japan, Goryeo Korea. All three put the family name first. Song: a surname for everyone, number-names among the countryfolk, a woman's own surname kept, nothing in a name marking rank. Heian: the court's clan with "no", a ruler with no clan name, warriors' house names and birth-order calling names, one name for most commoners. Goryeo: a surname spreading downward, one name for many commoners and all bondsmen, the great known by their clan's seat. Today's Japanese surnames are of the 1870s. | A RULE FOR EACH BLOCK and a town of one block by its seed (Chinese half, Japanese and Korean a quarter each): ten forms, family name first, in the language's own shape; one religious name for monks and nuns; no mark of a generation in any block (a child never bears a parent's name). |
-| (2) and (3): SOUTH ASIAN | (in hand) | (in hand) |
+| (2) and (3): SOUTH ASIAN | THIN. No family name in the age: inscriptions name a person by a given name with the father, the village, the lineage and a title (the Chola five slots), donors by their trade; family names from places came later (after about 1150), and today's list is later family names, offices of later ages, community and faith words (82 read entry by entry). The Gupta is an older world; its heir differs little. Nobility lay in titles and in a lineage known by its seat; a ruler's wife in "-devi". | ONE RULE: six forms in plain English: "son of" or "daughter of" the father (most), "from" a village, "the" trade, one name for many countryfolk, "of" the seat for the great (ladies in "-devi"), one religious name for the cloistered. No caste's name and no faith's word as a label; no mark of a generation; the early medieval heir proposed. |
 | (2) and (3): MESOAMERICAN | (in hand) | (in hand) |
 | (4) | (in hand) | (in hand) |
 | (5) | (in hand) | (in hand) |
@@ -248,3 +248,165 @@ Incheon, Haeju); religious names (about 8 a block); the block by seed. The given
 town halves go on as ruled.
 
 THE SAMPLES: `SAMPLES.md`, EAST ASIAN, by `nf-samples.mjs --culture=east_asian`.
+
+### SOUTH-ASIAN-INSPIRED (`south_asian`), CLOSED WHOLE. THE FOOTING: THIN
+
+THE FOOTING, said first: the forms rest on two scholarly works met through the search (Tej Ram Sharma on the Gupta
+inscriptions; the concordance of Chola names) and on the copper-plate and donative inscriptions as summaries give them;
+the glosses of today's second names are recalled. No share of forms by standing was found. Where a form would need a
+gloss, the plain English form is proposed.
+
+THE RULE, IN PLAIN WORDS. A South-Asian-inspired person bears a given name, and no family name. To tell people apart a
+second part is added in plain English: most often the father's name ("Madhava son of Govinda", "Kamala daughter of
+Keshava"), else where the family came from ("Madhava from Navapur"), or among craftsmen and traders the trade ("Jai the
+bowyer"). A married woman may be named as her husband's wife ("Lopamudra wife of Umesh"). Many country people go by one
+name alone. The great are known by their house's seat ("Vikram of Suryapat"), and a lady of a great house bears a name in
+"-devi" ("Ananyadevi of Suryagram"). Monks, nuns and ascetics leave the family and bear one religious name. No caste's
+name and no word of a living faith is a person's label.
+
+THE REASONS. Inscriptions of the Gupta age and after name a person by a given name; a family name hung on birth into a
+family or group, and the dynasty's own "Gupta" was the ending of each king's personal name, no clan's (S-S1). Grants and
+donor lists name a man by his father, grandfather, village and lineage (S-S2, S-S9), and donors by their trade (S-S10).
+The Chola inscriptions give a full name five slots: village, lineage, father's name, given name, title (S-S4). Places of
+origin as family names came into use only gradually, after about 1150 in the Kalachuri grants (S-S2), and in Bengal a
+village's name with "upadhyaya" (teacher) grew into a lineage's name (S-S7). A ruler's wife's name ended in "-devi"
+(S-S8). WHERE THE GAME DEPARTS, AND WHY: the second part prints in plain English ("son of", "from", "the"), since a table
+knows no Sanskrit or Tamil particle; the Tamil order, the father's name first, is printed as "son of", so that no table
+and no reader of the product takes the father's name for the given name; the lineage's seat prints with "of" for the
+great alone and a commoner's village with "from", since a table would read every "of" as a lineage; the countryfolk's
+one name stands (a thorp to a village holds few cards and no two shared a whole name there, REPORT (1)).
+
+THE AGE. The list names three periods in one key: the Gupta (about 320 to 550), the Chola (about 850 to 1279) and the
+Rajput clans (about 700 to 1200 and after), of more than one region. The profile, "Temple tanks and bazaars, with a
+quarter for each trade and guilds to run them", evokes the early medieval temple towns and their guilds, the Chola south
+above all. THE GUPTA IS OLDER THAN THE MEDIEVAL: its own convention, one given name with an ending the law books tie to
+birth but that inscriptions did not strictly follow, and no family name (S-S1, S-S3); its medieval heir keeps that frame
+and adds the village, the father, the lineage and the title in fuller records (S-S4, S-S9). The two differ little in
+kind, and THIS SEAT PROPOSES THE EARLY MEDIEVAL HEIR (about 700 to 1250); the chair rules. THE LIST'S AGE, ONE LINE: the
+second names are today's family names, a large part of them offices and titles of the Persianate and Maratha centuries
+or community names fixed in the colonial records (S-S5), and the given names are mostly of the twentieth century (the
+first South Asian measure's (3)); the medieval form was a given name, often a compound (Vishnugupta, Harisvamini), with
+the father's name, the village and a title.
+
+ONE RULE OR BLOCKS: ONE RULE. Today's lists are not split by region, and the three periods share the frame. The Tamil
+shape (the father's name before the given name) is the one regional difference that would print, and it prints as
+"son of".
+
+THE SOURCES.
+- S-S1 (map): Tej Ram Sharma, "Personal and Geographical Names in the Gupta Inscriptions" (1978), through the search
+  (scans in Cologne's Sanskrit library and a reprint of its chapters): a surname often hangs on birth into a family or
+  group; the dynasty's name comes from the ending "-gupta" of each king's personal name, no clan's or caste's; the law
+  books' endings were not strictly followed (the astronomer Brahmagupta a Brahmin; a Brahmin named Dasavarman).
+- S-S2 (map): the Kalachuri-Chedi inscriptions as an online edition summarizes them, through the search: in the earlier
+  period no family names from places of origin; the only distinctions were of the Veda, its school and the lineage
+  (gotra); later, modern family names gradually came into use.
+- S-S3 (map): the "Manusmriti" 2.31 to 2.32 with Medhatithi's commentary (Ganganatha Jha's translation, 1920), through
+  the search: a name should suit the person's birth (auspicious, protective, prosperous, serving); later law books give
+  the endings: Paraskara's "-sharma", "-varma", "-gupta"; Vyasa's "-dasa"; Yama's "-sharma" or "-deva", "-raja", "-gupta"
+  or "-datta". Sharma's study (S-S1) finds them not strictly kept.
+- S-S4 (map): Noboru Karashima, Y. Subbarayalu and Toru Matsui, "A Concordance of the Names in the Cola Inscriptions"
+  (1978), through two hobbyists' pages on medieval Tamil names and K. A. Nilakanta Sastri's "Studies in Cola History and
+  Administration" (1932) as the search summarizes it: about 9,500 names, most Tamil or Tamilized Sanskrit; a full name in
+  five slots (village, lineage, father's name, given name, title); men sometimes folded the father's name into their own,
+  women rarely; a title as suffix ("-udaiyar", a landholder, mostly men); some bore a second name holding a title; the
+  title "Muvendavelan" tied to a district headman's office.
+- S-S5 (map): an opinion essay in Swarajya and an article in Scroll, through the search: before British rule texts name
+  people by given names with honorifics or epithets (the essay); Vedic texts name people by father, mother, lineage and
+  place (Scroll); colonial officials entered caste, lineage or occupation in the surname column; the scholarly debate
+  (Bernard Cohn and Nicholas Dirks against Dipankar Gupta) on how far the census made caste as it is.
+- S-S6 (map): encyclopaedia pages on the Rajput clans (Chahamana, Paramara, Guhila, Chaulukya), through the search:
+  clans branching in the ninth century; a dynasty traced to an eponymous ancestor (the Sevadi inscription of 1119);
+  "Rajput" anachronistic before the sixteenth century; lines known by their seats.
+- S-S7 (map): Banglapedia on Kulinism and encyclopaedia pages on Bengali Brahmins, through the search: a village's name
+  with "upadhyaya" became a lineage group's name and later a family name (Mukhopadhyaya from Mukhati); the tradition
+  that Ballal Sena (twelfth century) founded Kulinism is unconfirmed by the Sena inscriptions.
+- S-S8 (map): Sharma's chapter on women's names (S-S1) and D. C. Sircar, "Indian Epigraphical Glossary" (1966), through
+  the search: "-devi" the ending of the names of rulers' wives; other women named alone or by kin (Harisvamini, wife of
+  the lay follower Sanasiddha; Padmavati, mother of the ascetic Sankara); a Chola queen by several names (Sembiyan
+  Madevi).
+- S-S9 (map): the copper-plate grants as the "Epigraphia Indica" volumes and a study of the grants (archived in HAL)
+  give them, through the search: the donee by lineage, Vedic school and genealogy (father, grandfather, sometimes four
+  generations) and residence; some plates list donees in columns of name, father's name, country of origin, lineage.
+- S-S10 (map): Sahapedia's "Donative Epigraphy in Ancient South Asia" and the encyclopaedia page on the shreni (guild),
+  through the search: donors recorded by name, occupation, family or residence (a perfumer at Karle; a salt merchant).
+- S-S11 (map): encyclopaedia pages on the Dashanami order and James Lochtefeld, "The Illustrated Encyclopedia of
+  Hinduism" (2002), through the search: an ascetic at initiation takes a new name and one of ten order names (Giri,
+  Puri, Bharati and the rest) as a surname; the order's founding in the eighth century is traditional and doubted.
+- RECALLED: Patrick Hanks (ed.), "Dictionary of American Family Names" (2003), for the glosses of today's second names
+  below; D. C. Sircar, "Studies in the Society and Administration of Ancient and Medieval India" (1967); A. L. Basham,
+  "The Wonder That Was India" (1954), on names and titles; the Tamil custom of naming a grandson for his grandfather.
+- THE COUNTER-CLAIMS, each searched twice in other words: "a family name, a caste's or a place's, was a medieval second
+  name" (two searches, S-S2 and S-S5, then two more on the lineages, S-S6 and S-S7: family names came into use later and
+  among some groups, places of origin after about 1150, Bengal's village-and-teacher names, the Rajput lines by seat);
+  "the varna endings marked everyone's name" (two searches: prescribed, S-S3, and not strictly followed, S-S1).
+- SEARCHED AND NOT FOUND: whether a Rajput clan's name was borne by all its members as a label; a source on the names of
+  the unfree; a source on Buddhist monks' names of the age (one search); a share of forms by standing.
+
+(2) THE CONVENTIONS. THE GREAT: a given name, often with a royal ending (recalled: "-deva", "-raja"), titles (raja,
+rana, thakkura, samanta: recalled, Basham), the lineage and its seat (S-S6); a ruler's wife in "-devi" (S-S8). THE
+TOWNSFOLK: a given name with the father's name, the village and, in records, the lineage (S-S4, S-S9); craftsmen and
+traders by their trade (S-S10). THE COUNTRYFOLK: a given name; the village and the father in a record. THE UNFREE: not
+found. THE CLOISTERED: a new name at initiation (S-S11). BY SEX: a woman by her given name, often as a man's wife,
+mother or daughter (S-S8); rarely with a father's name folded in (S-S4). TWO OF ONE NAME: told apart by the father,
+the village, the lineage (S-S4, S-S9); a grandson might bear his grandfather's name (recalled), so the father's name, not
+a "Younger", is the mark. A SECOND GIVEN NAME: none; a second name carrying a title (S-S4).
+
+TODAY'S SECOND NAMES, ENTRY BY ENTRY, BY KIND (82 entries; glosses RECALLED from Hanks, "Dictionary of American Family
+Names", 2003, save where a source above is named; no people judged). What each word is:
+
+| kind | entries |
+|---|---|
+| a word of learning or of a priestly office, now a community's family name (21) | Acharya, Upadhyay ("teacher"); Banerjee, Chatterjee, Mukherjee, Mukhopadhyay (a village's name with "upadhyaya", S-S7); Dixit ("initiated"); Dubey, Trivedi (of two, of three Vedas); Shastri ("learned in the law books"); Pandey, Pandya ("learned"); Joshi ("astrologer"); Bhat, Bhatt ("learned man", one name twice); Jha, Mishra (honorifics of learned men); Sharma (the law books' ending "-sharman", S-S3); Iyer ("respected man"); Iyengar (a community); Goswami (a religious title) |
+| an office or title of rule, land or trade, now a family name (26) | Bakshi (paymaster), Chaudhary and Choudhry (headman or landholder, one name twice), Desai (district head), Deshpande (district accountant), Kulkarni (village accountant), Patil and Patel (village headman), Thakur (lord), Chakravarti (emperor), Mahajan (merchant, moneylender), Seth (merchant), Shah ("king"; merchant), Sahu (merchant), Parekh (assayer), Sarkar (agent of government), Mehta (accountant), Nayak and Naidu (leader), Rao and Roy (lord), Reddy (village chief), Hazra (a commander), Pillai (a title), Varma and Verma (the law books' "-varman", S-S3, one name twice) |
+| a community's name with no other first sense (17) | Ahuja, Bajaj, Kapoor and Kapur (one name twice), Khanna, Sahni, Khatri, Yadav, Nair, Gupta (also the law books' ending, S-S3), Shrivastava, Dutta, Ghosh, Basu and Bose (one name twice), Sinha ("lion"), Panda |
+| a faith's word or a faith community's name (4) | Jain (a faith), Kaur (a woman's name of one faith, on the men too today), Singh (a name of two communities, "lion"), Giri (an ascetic order's name, S-S11) |
+| a given name, not a family name (12) | Kumar, Anand, Rajan, Prasad, Lal, Das ("servant", also the ending "-dasa", S-S3), Narayanan, Srinivasan, Subramanian (in the Tamil way, a father's given name carried as a second name), Balan, Devdas, Oommen |
+| one famous family, or another world's word (2) | Tagore (one famous family); Wali (an Arabic and Persian word, "guardian") |
+
+(3) THE TABLE OF FORMS. In plain English for every part but the given name and the lady's "-devi" (a table knows
+"devi" without a gloss; it knows no "putra").
+
+| form | parts, in order | reads | a woman's form |
+|---|---|---|---|
+| SA1 FATHER | given + "son of" + the father's given name ("Madhava son of Govinda") | the parent: a name of the men's list | "daughter of" ("Kamala daughter of Keshava"); or "wife of" her husband ("Lopamudra wife of Umesh") |
+| SA2 TRADE | given + "the" + the trade ("Jai the bowyer") | the card's own trade, among the crafts and trade | the same |
+| SA3 FROM A VILLAGE | given + "from" + a village ("Madhava from Navapur") | where the family came from: a place made of the culture's town halves, never the town's own name, no god's or holy city's half | the same |
+| SA4 ONE NAME | given alone ("Anita") | the countryfolk | the same |
+| SA5 NOBLE | given + "of" + the house's seat ("Vikram of Suryapat") | the house: one seat a noble power, shared by its kin | given in "-devi" + "of" + the seat ("Ananyadevi of Suryagram") |
+| SA6 THE CLOISTERED | one religious name ("Shantiprabha") | an abbot, abbess, monk, nun or ascetic | the same |
+
+| standing (South Asian) | SA1 | SA2 | SA3 | SA4 | SA5 |
+|---|---|---|---|---|---|
+| noble | | | | | all |
+| the lord's servants | 70 | | 30 | | |
+| high clergy and commanders | 50 | | 25 | | 25 (a noble house's younger child) |
+| middling | 50 | 25 (crafts and trade only; else SA1) | 25 | | |
+| countryfolk and labourers | 40 | | 10 | 50 | never |
+
+A woman takes "daughter of" for "son of"; among the middling and the high, "wife of" at two fifths of SA1's share (S-S8).
+Monks, nuns and ascetics of every standing take SA6. BY THE TOWN'S SIZE: the standing reads the tier, as in NAME FORMS
+MEASURE 1's tables.
+
+TWO OF ONE NAME, THE MARK OF A GENERATION: NONE IN THIS WORLD as a separate mark. The father's name in SA1 is the period's
+own way of telling two of one name apart (S-S4, S-S9); a grandson named for a grandfather was known (recalled) and a son
+for a living father is not found. So no "Younger", "Elder" or number prints. A parent and a child of one whole name in
+one town: never.
+
+THE NOBLE PAIRING. In that world rank lay in titles (raja, rana, thakkura, samanta: recalled) and in the ruling lineage
+known by its seat (S-S6); a ruler's wife bore "-devi" (S-S8). So the name that implies nobility here is SA5, the seat
+and the lady's "-devi": borne at the noble houses and by their kin; a quarter of the high (a noble house's younger child
+in command or temple office: the owner's "mostly"); never a labourer. A commoner's village prints with "from", never
+"of". The titles print as the honorifics print them, before the name.
+
+THE DATA. SERVE AS THEY ARE: the men's given names as given names and as SA1's fathers; the women's given names. NO
+SECOND NAME OF TODAY'S LIST SERVES as a person's label: they are later family names, offices of later ages, community
+names and faith words (above). LEAVE: the 82 as a pool of second names. CHANGE POOL: the given names among them (Kumar,
+Anand, Rajan, Prasad, Lal, Narayanan, Srinivasan, Subramanian, Balan, Devdas, Oommen) to the men's given names where they
+are not there already. AUTHOR: the trade words in plain English from the faces' titles (about 40, as `nf-samples.mjs`
+reads them); the seats and villages by rule from the town halves, the gods' and holy cities' halves left out (Vishnu,
+Shiva, Brahma, Indra, Radha, Uma, Kashi, Ganga and the like); the "-devi" rule; religious names (about 10). STAND AS
+RULED, apart from the forms: the modern slur among the titles leaves in SOUTH ASIAN BUILD 3's second commit (N-17 point
+9 (a)); the given names' cures (N-12 point 5 (h)), among which a god's bare name (Ganesh, Krishna, Durga and the like)
+and the sacred syllable "Om" (and "Omkara") as a man's name.
+
+THE SAMPLES: `SAMPLES.md`, SOUTH ASIAN, by `nf-samples.mjs --culture=south_asian`.

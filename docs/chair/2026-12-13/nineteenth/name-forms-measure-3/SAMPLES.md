@@ -64,3 +64,48 @@ the town its block's own name, which no list yet holds for the Japanese and Kore
 | metropolis Shanling (Japanese block) | Great cathedral | the chief priestess | high | Daiyu Choi | Takahashi Nagame | an old clan name of the registers, given name (no particle) ("-me") |
 | metropolis Shanling (Japanese block) | Parish churches (50-100+) | the senior priest | middling | Wu He | Ōkura Satoshi | an old clan name of the registers, given name (no particle); a given name of the block |
 
+## SOUTH-ASIAN-INSPIRED
+
+THE FOOTING: THIN (two scholarly works and the inscriptions met through search summaries; glosses recalled).
+
+THE RULE. A person here has a given name and no family name. To tell people apart, a second part is added in plain
+English: usually the father's name (Madhava son of Govinda), or where the family came from (Hema from Padmatala), or
+for craftsmen and traders the trade (Jai the bowyer); a married woman may be named as her husband's wife. Many country
+people have one name alone. Great houses are known by their seat (Vikram of Suryapat), and their ladies' names end in
+"-devi" (Ananyadevi of Suryagram). Monks, nuns and ascetics leave the family for one religious name, and no caste's name
+or word of a living faith is used as a person's label. This is how inscriptions named people from about 700 to 1250
+(the samples follow that age; the older Gupta form differs little: one given name, no family name).
+
+WHAT A NAME TELLS YOU HERE: the father, the home village or the trade; "of" a seat, or "-devi", means a great house.
+
+Given names are today's: where one is a god's bare name (Ganesh, below), it is a given name's defect ruled apart (N-12
+point 5 (h)). The thorp's second card has no house and no title in the cast as born; it is shown as it is. No title of
+today in these samples carries the modern slur (checked; the word is not written here).
+
+| birth | house | trade (title) | standing | today | new | the form |
+|---|---|---|---|---|---|---|
+| thorp Shribagh | Shepherd collective | the head shepherd | country | Anita Bakshi | Anita | one name alone |
+| thorp Shribagh | - | undefined | middling | Manish Bakshi | Manish son of Abhimanyu | given name, son of the father |
+| village Suryanand | Parish church | the priestess | middling | Sharda Kapur | Sharda daughter of Prakash | given name, daughter of the father |
+| village Suryanand | Citizen militia | the militia captain | middling | Pankaj Chatterjee | Pankaj from Suryamala | given name, from a village (where the family came from) |
+| village Suryanand | River ferry | the ferryman | country | Nikhil Banerjee | Nikhil son of Ramesh | given name, son of the father |
+| village Suryanand | Mill | the miller | country | Ganesh Jha | Ganesh | one name alone |
+| town Kamalavalli | Barge and river transport company | the barge master | middling | Akash Mukhopadhyay | Akash son of Nikhil | given name, son of the father |
+| town Kamalavalli | Craft guilds (5-15) | the senior craft-guild master | middling | Hemavati Mehta | Hemavati daughter of Karan | given name, daughter of the father |
+| town Kamalavalli | Town watch | the watch captain | middling | Lopamudra Prasad | Lopamudra wife of Umesh | given name, wife of her husband |
+| town Kamalavalli | Citadel | the castellan | high | Pavithra Nair | Pavithradevi of Suryapat | a noble house's younger child, of its seat (the "mostly" share) |
+| town Kamalavalli | Hunter's lodge | the master of the hunt | middling | Hemant Gupta | Hemant son of Tukaram | given name, son of the father |
+| town Kamalavalli | Inn (multiple) | the innkeeper | middling | Rajani Patel | Rajani from Rajiganj | given name, from a village (where the family came from) |
+| town Kamalavalli | Tailor's guild | the tailor | middling | Kapildev Acharya | Kapildev son of Dharmaraj | given name, son of the father |
+| town Kamalavalli | Bowyers & fletchers (guild) | the bowyer | middling | Jai Nayak | Jai the bowyer | given name and the trade, in plain English, as the donors' inscriptions name them |
+| town Kamalavalli | Town granary | the granary keeper | middling | Rohini Khanna | Rohini daughter of Siddharth | given name, daughter of the father |
+| metropolis Kamalapur | Noble governor | the governor | noble | Jambavati Devdas | Jambavatidevi of Aryapura | noble: given name in "-devi", of the house's seat (one seat a noble power, shared by its kin) |
+| metropolis Kamalapur | The Old Houses | the lady | noble | Ananya Dixit | Ananyadevi of Suryagram | noble: given name in "-devi", of the house's seat (one seat a noble power, shared by its kin) |
+| metropolis Kamalapur | Multiple garrisons | the garrison commander | high | Govind Kapur | Govind son of Gautam | given name, son of the father |
+| metropolis Kamalapur | Academy of magic | the chancellor | high | Girija Bose | Girijadevi of Jayathal | a noble house's younger child, of its seat (the "mostly" share) |
+| metropolis Kamalapur | Citadel | the castellan | high | Hema Trivedi | Hema from Padmatala | given name, from a village (where the family came from) |
+| metropolis Kamalapur | Great cathedral | the chief priestess | high | Anusaya Bhatt | Anusaya wife of Gopal | given name, wife of her husband |
+| metropolis Kamalapur | Major monasteries (5-10) | the senior abbess | high | Rohini Thakur | Shantiprabha | the cloistered: one religious name, the family left |
+| metropolis Kamalapur | International trade center | the exchange master | middling | Hemant Bajaj | Hemant from Amarghat | given name, from a village (where the family came from) |
+| metropolis Kamalapur | Mages' district | the guild archmage | middling | Abhimanyu Mehta | Abhimanyu from Navapur | given name, from a village (where the family came from) |
+
