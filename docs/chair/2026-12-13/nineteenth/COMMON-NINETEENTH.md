@@ -81,3 +81,11 @@ STATE and its other files stay at the paths they have.
    with it. While a run of yours goes on in the background, do not end your turn: wait in the foreground, each wait
    under ten minutes, reading the run's log between waits. After a restart, run once more what is left and say so in
    one line.
+15. **THE APP DOES NOT SPEAK OF ITSELF** (the owner's word of 2026-12-13, N-90). On a working surface the app's own
+   words are a label, an action, a state, an error with its remedy, or a promise (a price, a consent, what a share
+   shows). Instruction has two homes, the Guide and the pills, and a pill is one generic line that never speaks of the
+   page. You write no sentence about a part of the screen (a badge, a tab, a button, a list, what is above or below),
+   no forecast of a wait, none of the machinery's own names (the simulator, the engine, the pipeline, the server), no
+   congratulation for an ordinary act, no reassurance, and no selling outside the landing page and the pricing page.
+   The town's own voice is not the app's and is not bound by this point. If your unit must print a sentence that is
+   none of the five kinds, bring it to the chair old beside new before you build it.

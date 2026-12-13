@@ -7744,3 +7744,48 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 3. TABS BUILD 4's unit 10 PUSHED `47e72a01d945` at 21:10 UTC by its word: its arm alone first, red 3 of 7 at the
     base, 7 of 7 with the cure, two plants red. One red of the named run was on no earlier list and is the base's own
     by its own run there. Unit 11 next, then its close, and CURES CHECK 1 in its place.
+
+- **N-90 THE OWNER'S WORD: THE APP DOES NOT SPEAK OF ITSELF; THE PLAIN SURFACE, MEASURED FIRST (written 21:20 UTC on
+  2026-12-13).**
+  - 1. THE OWNER'S WORDS, read at 21:15 UTC: "I need you to remove, rewrite, and prevent all machinery like language";
+    "instructional areas should be only where instructions are"; "Instructions should be curt, simple, single,
+    appropriately placed"; of a line that forecasts a wait before a settlement is made: "why do they need to know
+    that. Its not useful"; and, as the measure of it, the most spare of well-made products: said once at the beginning
+    where it is needed, and after that only where it is needed. A STANDING WORD. RULED, his to strike:
+    - (a) THE APP DOES NOT SPEAK OF ITSELF. On a working surface the app's own words are of FIVE KINDS and no other: a
+      LABEL, an ACTION, a STATE (what is so now: a word and the motion of the thing itself), an ERROR WITH ITS REMEDY
+      in one short sentence, a PROMISE (a price, a consent, what a share shows, the Terms).
+    - (b) INSTRUCTION HAS TWO HOMES: the Guide, and the pills as his word of 2026-11-02 has them (one generic line,
+      two sentences at most, never of the page, the fewest that serve). Selling has two: the landing page and the
+      pricing page.
+    - (c) WHAT GOES, WHEREVER IT STANDS OUTSIDE ITS HOME: a sentence about a part of the screen (a badge, a tab, a
+      button, a rail, a list, what is above or below, "this page"); a forecast of a wait; the machinery's own names
+      (the simulator, the engine, the pipeline, the server); a congratulation for an ordinary act; a reassurance; the
+      app's "we"; selling; an instruction; ornament.
+    - (d) WHAT STAYS, plainly said: the state while a thing runs, never its forecast; a sentence where a person must
+      act, or must wait before acting; a promise; the screen readers' labels. THE TOWN'S OWN VOICE IS NOT THE APP'S:
+      what a settlement's page says of the settlement is the product and is not this rule's matter.
+    - (e) ON A DOSSIER'S PAGE the app's own words are the names of its tabs and sections, and the pills; nothing else
+      of the app's stands in a town's content.
+    - (f) ONE WORD FOR ONE THING: where the surface names one thing by several words, one is chosen, by the measure's
+      count.
+  - 2. THE ORDER OF THE WORK: MEASURED FIRST. PLAIN MEASURE 1 IS BRIEFED (`prompts/START-PLAIN-MEASURE-1.txt`): every
+    sentence a person can see, counted and classed by kind; a proposal for each sentence of the machinery (gone; a
+    label in its place; shorter; moved to the Guide); one word for one thing; and the guard designed and measured.
+    THEN ONE BUILD by that table as the chair rules it, the owner shown old beside new in one list. THEN THE GUARD,
+    red first: the pills' test widened to every word for a part of the screen, and a walker with a shrink-only
+    register over every text a person can see.
+  - 3. THE TWO SENTENCES HE NAMED GO FIRST, old beside new: (a) the pill of the houses' section, "Each house: what it
+    is, who it backs, what it offers. The badge says who put it here: you or a dependency." becomes "Each house: what
+    it is, who it backs, what it offers." in both of its forms, and the sentence N-80 point 1 showed him is withdrawn
+    with it; (b) under the button that makes a settlement, "Roughly 10 to 20 seconds. Watch the pipeline as it runs."
+    becomes nothing: what shows while a settlement is made is the state itself. The surface also states two different
+    waits in two places: one more ground to state none.
+  - 4. ITS PLACE: THE FOURTH PART (first screens and false promises: a sentence that promises what is not so is one of
+    these). PLAIN MEASURE 1 takes the first place that frees after TABS BUILD 4's and after a lane's own successor,
+    before ENGINE-CURE 19, DOORS 28 and PEOPLE VOICES 1.
+  - 5. PREVENTED AT ITS SOURCE FROM NOW: COMMON GAINS POINT 15, which binds every seat that writes a word a person
+    sees, AND EVERY SEAT THAT RUNS: STAPLE BUILD 11, TABS BUILD 4, SERVER-VEIL 27, FIFTH JOIN 3, JOIN CURES 2, ENGINE
+    STEP 16. THE PEOPLE'S VOICES are the town's voice and stand as ruled; their builder is bound by point 1 (e).
+  - 6. THE CHAIR'S FIRST COUNT, rough, on the joined tree: the main copy file holds 1,119 strings, 347 of them of nine
+    words or more; five more copy files and the screens' own text are not yet counted.
