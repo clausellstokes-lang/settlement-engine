@@ -1,6 +1,6 @@
 bb486d803801053e7a8c16b1dd9278bda062e093
 
-# NAME FORMS CHECK 2: STATE (written 11:15 UTC on 2026-12-13)
+# NAME FORMS CHECK 2: STATE (written 11:19 UTC on 2026-12-13)
 
 A reader seat of the nineteenth chair (COMMON point 13), the successor of NAME FORMS CHECK 1 by pointer. It changes no
 source and no test, and proposes no new form. Branch `lane/name-forms-check-2026-12-13`, read by name at seating at
@@ -30,9 +30,11 @@ the record at `ed8f2ad4e5f0`, its sha256 matched. Times are from `date -u`. The 
 |---|---|---|---|---|---|
 | the base | | | 0 | | 11:00 UTC |
 | GR-K, the kindred's name (N-29 point 4 (c), the seating message's point 10) | 1 | STANDS THIN | 14, by the seat itself | `24c8f8e26759` | 11:04 UTC |
-| east_asian | 14 | 2 STAND, 9 THIN, 1 DOES NOT STAND (E-CL, the Chinese block), 2 NOT FOUND (two women's forms) | 35 (helper A 22, helper B 10, the seat 3) | this commit | the row that does not stand at 11:14 UTC |
+| east_asian | 14 | 2 STAND, 9 THIN, 1 DOES NOT STAND (E-CL, the Chinese block), 2 NOT FOUND (two women's forms) | 35 (helper A 22, helper B 10, the seat 3) | `3fc0d6d8825a` | the row that does not stand at 11:14 UTC |
+| south_asian | 10 | 1 STANDS, 7 THIN, 2 DO NOT STAND (THE PAIRING's "-devi"; the place word "-ganj") | 34 (helper C 14, helper D 18, the seat 2) | this commit | the rows that do not stand at 11:14 UTC |
 
-Searches this turn: 83 of 200 at 11:15 UTC (GR-K 14; the East-Asian-inspired 35; the South-Asian-inspired so far 34: helper C 14, helper D 18, the seat 2).
+Searches this turn: 113 of 200 at 11:19 UTC (GR-K 14; the East-Asian-inspired 35; the South-Asian-inspired 34;
+the Mesoamerican-inspired 30, helper E 16, helper F 12, the seat 2).
 
 ## DONE BY THE PREDECESSOR (six cultures closed; the one table is in REPORT.md)
 
@@ -59,10 +61,10 @@ Bard and Gizur thin.
    (f)), whose endings the chair gave from memory. NOT YET ON THE LANE at 11:05 UTC: the lane stands at
    `85f0a72e2345`, NAME FORMS BUILD 2's close, and NAME FORMS BUILD 3 has pushed nothing. Come back at each culture's
    close.
-2. THE FIVE (the start file's point 5): `east_asian` CLOSED; `south_asian` searched (its two rows that do not stand
-   sent at 11:14 UTC), its section to write from the helpers' logs in the scratch, which a successor will not have: if
-   it is not on the lane, search it again; then `mesoamerican` (ruled in N-19 point 8), then `arabic` and `steppe`
-   (ruled in N-20 points 2 to 6). Their reports and samples:
+2. THE FIVE (the start file's point 5): `east_asian` and `south_asian` CLOSED; `mesoamerican` (ruled in N-19 point 8)
+   given to two helpers at 11:16 UTC, its section not yet written (if it is not on the lane, search it again: the
+   helpers' logs are in this seat's scratch, which a successor will not have); then `arabic` and `steppe` (ruled in
+   N-20 points 2 to 6). Their reports and samples:
    `name-forms-measure-3/REPORT.md` on `lane/name-forms-measure-3-2026-12-13` and `name-forms-measure-2/REPORT.md` on
    `lane/name-forms-measure-2-2026-12-13`, by `git show` alone. The reports say their own footing is thin: this pass is
    the second reading they did not have.

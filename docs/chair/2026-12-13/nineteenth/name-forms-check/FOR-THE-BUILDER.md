@@ -57,3 +57,10 @@ message when found. The readings and their grades are in `REPORT.md`, under the 
 | label (NAME FORMS MEASURE 3) | as ruled | what the reading gives in its place |
 |---|---|---|
 | E-CL THE CLOISTERED, the Chinese block | one religious name, the family name left ("Huiguang") | The Chinese monk or nun took the surname "Shi", from the Buddha's title, before the religious name: Dao'an's rule, general after 385; Song monks are written so (Shi Zhiyuan, 976 to 1022; Shi Yuanjing, 1011 to 1091). "Shi" is one living faith's own word: the chair rules between it and the one name as a named departure. The Korean and Japanese blocks' one religious name stands thin. |
+
+## SOUTH-ASIAN-INSPIRED (NAME FORMS CHECK 2; sent 11:14 UTC)
+
+| label (NAME FORMS MEASURE 3) | as ruled | what the reading gives in its place |
+|---|---|---|
+| THE NOBLE PAIRING, the lady's "-devi" | the seat with "of" and the lady's "-devi" imply nobility | "-devi" was a common ending of women's names at every standing (on courtesans' names, Sircar; among the Later Gangas; in the Gupta inscriptions), borne also by rulers' wives: it implies no rank. Rank showed in the title: "Mahadevi" or "Pirattiyar" for a queen in the Chola south; raja, thakkura, samanta for a man. "of" and "from" do not part rank in the sources (a Chola name's village slot reads "of"). SA5's lady in "-devi" stands thin as a form. |
+| THE PLACE WORDS, "-ganj" | villages and seats made from the town halves, "-ganj" among them ("Rajiganj") | "ganj" is a Persian word (from the Old Persian for "treasure"), glossed in place names as a named founder's market; no "-ganj" place was found before 1200. The age's own: "-pura", "-grama", "-pattana" ("-palli", "-ur" in the south). A cell of the town halves, the cultures' lane's. |

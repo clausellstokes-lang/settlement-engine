@@ -31,7 +31,8 @@ is judged only as plausible or not.
 | slavic | 9 | 2 | 3 | 4 (SL3 TRADE'S SON; SL4 NOBLE; SL6 SOUTH BLOCK; THE PAIRING) | 0 |
 | greek | 8, and GR-K added (N-29 point 4 (c), CHECK 2) | 3 | 2, and GR-K | 3 (THE BLEND OF TWO AGES; THE PAIRING; THE MARK OF A GENERATION) | 0 |
 | east_asian (CHECK 2) | 14 | 2 | 9 | 1 (E-CL THE CLOISTERED, the Chinese block) | 2 (EC2-W; EJ2-W, women's forms) |
-| south_asian, mesoamerican, arabic, steppe | NOT YET READ; see STATE | | | | |
+| south_asian (CHECK 2) | 10 | 1 | 7 | 2 (THE PAIRING, "-devi"; THE PLACE WORDS, "-ganj") | 0 |
+| mesoamerican, arabic, steppe | NOT YET READ; see STATE | | | | |
 
 ## GERMANIC-INSPIRED (`germanic`), CLOSED (08:28 UTC, its commit)
 
@@ -770,3 +771,64 @@ this seat's S1 to S3 as run):
 - S1: Heian period ordinary people's names in land sale deeds uji names Hata Kamo Fujiwara cultivators tato myoshu eleventh century commoner names
 - S2: Heian commoners did not use the uji clan name; ordinary Heian townspeople known by a single name or nickname, uji system decline
 - S3: Song dynasty Buddhist monks written with surname Shi 釋 before dharma name, e.g. Shi Huihong, Dao'an rule all monks take Shi
+
+## SOUTH-ASIAN-INSPIRED (`south_asian`), READ BY NAME FORMS CHECK 2, CLOSED (11:19 UTC)
+
+THE FORMS AS RULED: NAME FORMS MEASURE 3's table (its REPORT, SOUTH-ASIAN, at `81a063a3f9c5`), accepted by N-19 point 8
+with its (a) one rule of the early medieval age, about 700 to 1250, and (b) today's 82 second names leaving a person's
+label; "wife of" only where the husband is a card of the town (N-19 point 8 (g)). Ten rows. 34 searches: helper C 14,
+helper D 18, this seat 2 (S4, S5). The two rows that do not stand were sent to the chair at 11:14 UTC.
+
+| row | the form as ruled | verdict | the claim's readings | the denial's readings | beside it |
+|---|---|---|---|---|---|
+| SA1 FATHER | given + "son of" + the father ("Madhava son of Govinda"); a woman "daughter of"; 70% of the lord's servants, 50% of the high and the middling, 40% of the countryfolk | STANDS THIN | the father's name a standard slot of a Chola name: village, lineage, father's name, given name, title (Karashima, Subbarayalu and Matsui, "A Concordance of the Names in the Cola Inscriptions", 1978, through a hobbyist's site, MAP); "some men used their father's name as an element of their own name" (Georges, "Medieval Tamil Names", after Orr, 2000, MAP) | the same page: the practice "rather rare", and among women rarer, "much more common in modern Tamilnadu"; a hero stone of 957 names "Pebba Gauda of Bharangi" with no father (Sahapedia, MAP) | (3) THE SHARES READ HIGH against "rather rare"; the inscriptions lean to donors and the well-off. (4) "daughter of" is weak by the same page. Grants name a donee by father and grandfather, mostly Brahmins and officials (RECALLED by the helper; the measure's S-S9). Queries C1, C3, C6 to C8. |
+| SA1-W WIFE OF | a married woman of the middling or the high as "wife of" her husband, at two fifths of SA1's share there | STANDS THIN | a queen as "wife of king Gandaraditya and mother of Uttamachola", Sembiyan Mahadevi (a review of Orr, 2000; other pages, MAP); the measure's Gupta lay woman, "wife of the lay follower Sanasiddha" (S-S8) | women appear "most often as donors" under their own names and titles (Leslie Orr, "Donors, Devotees and Daughters of God", 2000, through the review, MAP) | (3) the share reads high for the middling: the readings show the form among the great. Query C2. |
+| SA2 TRADE | given + "the" + the card's own trade in plain English ("Jai the bowyer"); 25% of the middling of crafts and trade | STANDS THIN | at Thanjavur the temple's inscription names "Rajaraja Perunthachan" and "Nittavinodhap Perumthachan", the craft's title "great carpenter" after the name (a forum's thread, MAP); an engraver's name carried a suffix marking a hereditary artisan's line (a Modern Asian Studies article on literate artisans, MAP) | craftsmen in Chola temple records as temple servants, no craft word found as part of a name; the five slots of a Chola name hold no trade (wisdomlib's "Middle Chola Temples"; the Concordance through a society's page, MAP); occupation hardening into caste as Chola power declined (an essay in ThePrint, MAP) | (4) in the age the craft word was a title or a hereditary artisan's mark; the game prints the card's own trade in plain English, which names no caste. Queries D1, D2, D6, D17, S4, S5. |
+| SA3 FROM A VILLAGE | given + "from" + a village ("Madhava from Navapur"); 30% of the lord's servants, 25% of the high and the middling, 10% of the countryfolk | STANDS | the village the first slot of a Chola name (the Concordance, MAP); "Pebba Gauda of Bharangi", a hero stone of 957 (Sahapedia, MAP); Brahmins "living in the village of Charmaka" in a grant (MAP) | no date found for place names becoming hereditary (C14 silent; a commercial page alone says the British brought surnames) | (4) the age's village slot reads "of"; the table's "from" for a village and "of" for a seat is the game's device (THE PAIRING below). Queries C5, C6, C8, C14. |
+| SA4 ONE NAME | a given name alone ("Anita"); 50% of the countryfolk | STANDS THIN | single names among headmen, scribes, artisans and traders in a Sanskrit name index of the inscriptions (MAP); hero stones with a single name and a village or a title (Sahapedia, MAP) | no share of single names found; the inscriptions name few peasants at all | (3) the readings show one name alone at standings above the countryfolk too; the countryfolk's half is unread. Queries C4, C6. |
+| SA5 NOBLE | given + "of" + the house's seat ("Vikram of Suryapat"); a lady her given name in "-devi" + "of" + the seat; all the noble, 25% of the high | STANDS THIN | Kalachuri kings styled "lord of Mahishmati"; the Chahamanas "of Shakambhari" and "of Ajmer" after their capitals (an encyclopaedia; a regional history site, MAP, one origin in effect); a ruler's wife's name in "-devi" (the measure's S-S8; Sembiyan Mahadevi, MAP) | clans named from a legendary ancestor, not a seat (Chahamana, Paramara: an encyclopaedia, MAP); rank in titles, the thakkura "more modest" than the raja, samanta and mahasamanta the early medieval order (an encyclopaedia; Banglapedia, MAP) | (3) the 25% of the high is unread. "-devi" on a noble lady is of the age; that it marks her rank is not (THE PAIRING). Queries D3, D10, D12, D13. |
+| SA6 THE CLOISTERED | one religious name ("Shantiprabha") | STANDS THIN | a renunciate "receives a new monastic name" (an encyclopaedia; a Shaiva publisher's site, MAP, modern); Atisa, born Candragarbha, ordained Dipamkara Srijnana (a Buddhist news site and others of one tradition, MAP, one origin); Jain ascetics take a new name (a Jain site, MAP) | nothing found against it; most readings are of modern practice | RECALLED, not counted: Santaraksita, Santideva; the Shaiva "-siva" names (Aghorasiva, 12th century, MAP through D7). Queries D7, D8, D15, D16. |
+| GEN THE MARK OF A GENERATION | none as a separate mark; the father's name tells two apart | STANDS THIN | no "the Younger" and no number found in the age's names; the Chola name's slots hold none (the Concordance, Georges, MAP) | nothing found against it | by silence. A grandson named for his grandfather: RECALLED, not searched. Queries C1, C7. |
+| THE PAIRING | the seat with "of" and the lady's "-devi" imply nobility; a commoner's village prints with "from" | DOES NOT STAND | rank lay in titles (raja, thakkura, samanta: an encyclopaedia; Banglapedia, MAP); kings styled by their seats (D3, MAP) | "-devi" ON ORDINARY WOMEN: Sircar notes inscriptions of courtesans with names in "-devi" and doubts it shows a queen (D. C. Sircar in "Epigraphia Indica" 33, through a Jain site, MAP); "-abbe, -avve, -devi" the endings of women's names among the Later Gangas (the same site, MAP); lay women of the Gupta age bore it (the Cologne index of Gupta names, MAP); a Chola record gives ordinary people a village slot read with "of" (the Concordance, MAP) | IN ITS PLACE THE READING GIVES: "-devi" a common ending of women's names at every standing, borne also by rulers' wives; rank shown by the title ("Mahadevi" or "Pirattiyar" for a queen in the Chola south; raja, thakkura, samanta for a man); "of" and "from" do not part rank in the sources. Queries D3, D4, D11 to D13. |
+| THE PLACE WORDS (SA3's villages, SA5's seats) | made from the culture's town halves, among them "-ganj" ("Rajiganj"), "-ghat", "-pur", "-pura", "-patna", "-tala", "-grama" | DOES NOT STAND ("-ganj") | "-pura" Sanskrit and of the Gupta names; "-grama" of the Gupta index; "pattinam" the Tamil port town (the Cologne index; encyclopaedia lists, MAP) | "ganj" a Persian word, from the Old Persian for "treasure" (Encyclopaedia Iranica, MAP); gazetteers gloss "-ganj" names as a named founder's market (Schlagintweit, 1863, MAP); no "-ganj" place found before 1200 (D5, D9, D18) | IN ITS PLACE THE READING GIVES: the age's own place words "-pura", "-grama", "-pattana" ("-palli", "-ur" in the south). "-tala" and "-ghat": NOT FOUND either way. The cell is the town halves', the cultures' lane's. Queries D5, D9, D14, D18. |
+
+(5) THE NAMES BESIDE THE FORMS (queries C9 to C13). MODERN as given names: Anita, Manish, Pankaj, Nikhil, Akash, Hemant,
+Ananya (Sanskrit words, given names from the later nineteenth century: a names site, MAP); Kapildev (RECALLED: a
+twentieth-century cricketer's name). A GOD'S, AN EPIC'S OR A LEGEND'S: Abhimanyu (an epic's hero), Lopamudra (a sage's
+wife of the Rig Veda, 1.179: MAP), Jambavati (Krishna's wife in legend), Dharmaraj (Yudhishthira's epithet), Siddharth
+(the Buddha's own name); Govinda, Madhava and Keshava are Vishnu's names and also common personal names of the age
+(Govinda III, a Rashtrakuta king: MAP), "Govind" the modern northern spelling. A LATER AGE'S: Tukaram (a Marathi saint,
+died 1650: MAP). (2) THE PEOPLE: the age is the Chola south above all, where most names in the inscriptions are Tamil or
+Tamilized Sanskrit (the Concordance, MAP); the samples' names and the "-devi" lady are northern and Sanskrit.
+
+THE CHAIR'S RULINGS, READ (COMMON point 13). N-19 point 8 (a): the frame of the rule (no family name; the father, the
+village, the trade, the seat) is borne out thinly; ITS LAST CLAUSE, "their ladies the ending '-devi'", stands as a
+form and DOES NOT STAND as a mark of rank (THE PAIRING). N-19 point 8 (b), the 82 second names leaving: nothing read
+contradicts it.
+
+THE QUERIES (helper C's C1 to C14 and helper D's D1 to D18 as each log gives them, several shortened by the helper;
+this seat's S4 and S5 as run):
+
+- C1: Chola inscriptions ordinary persons named by father's name ...
+- C2: medieval Indian inscriptions donors women wife of ...
+- C3 to C14, as the log gives them: hereditary surnames; single names peasants; Cola "resident of" and the Concordance; hero stones; Georges, Medieval Tamil Names; Rajput grants; Tukaram; modern names; Chola women's names; Govinda, Madhava, Keshava; Lopamudra; "-kar" toponymic surnames
+- D1: Chola inscriptions craftsmen goldsmith carpenter weaver merchant donors temple gifts named by occupation
+- D2: medieval South Indian personal names occupation as surname later caste names not in Chola era inscriptions
+- D3: Rajput Chandela Paramara Kalachuri rulers titled lord of city ...
+- D4: ordinary women names ending devi commoner ...
+- D5: ganj Persian word market Indian place names origin Sultanate Mughal period
+- D6: Manigramam Ayyavole Nanadesi merchant guild ...
+- D7: Shaiva Siddhanta ascetic initiation diksha new name ...
+- D8: Jain monks Buddhist monks medieval India changed name at ordination ...
+- D9: ganj place names India older than Muslim rule, Sanskrit ganja ...
+- D10: Rajput clans named after capital or territory ...
+- D11: Chola inscription personal names identified by village 'of' ...
+- D12: Chola queens and women names Pirattiyar Nangai Devi ...
+- D13: Rajput titles rana rawat thakur samanta ...
+- D14: early medieval inscriptions village names ending -grama -pattana -pura ...
+- D15: Buddhist monk ordination name ... Atisa
+- D16: Jain muni diksha new name medieval acharya
+- D17: Chola period artisans Kammalar goldsmith carpenter named ... sthapati
+- D18: Sanskrit names in -pura -patna -ghat -ganj map ...
+- S4: Chola inscription architect "Kunjara Mallan Raja Raja Perunthachan" craftsman title in name taccan carpenter kollan smith
+- S5: medieval Indian inscriptions artisans named by their craft, e.g. "the goldsmith", "the oilman", in temple donation records 10th 11th century
