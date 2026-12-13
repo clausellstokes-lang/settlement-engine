@@ -220,24 +220,52 @@ describe('(a2) (i): the world pulse\'s other readers and the regional state read
   test('a good is one producer however many entries name it: "Alchemical reagents" after the grove\'s "Ritual components" (the same good) still holds the Alchemist quarter\'s chain (ENGINE STEP 11)', async () => {
     expect(await rateOf(madeTown(['Ritual components', 'Alchemical reagents'], [house('Alchemist quarter', 'alchemist_quarter')], ['ancient_grove', 'foraging_areas']))).toEqual([['arcane_reagents', await perChain(1)]]);
   });
-  test('THE MAKERS\' TABLE IS TIED TO THE WRITER: every pair\'s house alone, with the entry\'s ground at hand where the land gives it, makes the export writer write the entry (ENGINE STEP 11)', async () => {
-    const { ENTRY_MAKING_HOUSES } = await import('../../src/data/entryMakingHouses.js');
+  test('a pair the class ruling enters, by id: "Barrels and containers" of the Cooper holds its chain (N-43 point 5; ENGINE STEP 13)', async () => {
+    expect(await rateOf(madeTown(['Barrels and containers'], [house('Cooper', 'cooper')], ['managed_forest']))).toEqual([['supply.barrels', await perChain(1)]]);
+  });
+  test('a pair the class ruling enters, by its exact catalogue name: "Boots and shoes" of an unstamped native Cobbler holds its chain; a custom house of that name never (N-43 point 5; ENGINE STEP 13)', async () => {
+    expect(await rateOf(madeTown(['Boots and shoes'], [{ name: 'Cobbler' }], ['grazing_land']))).toEqual([['leather', await perChain(1)]]);
+    expect(await rateOf(madeTown(['Boots and shoes'], [{ name: 'Cobbler', isCustom: true }], ['grazing_land']))).toEqual([['leather', await perChain(0)]]);
+  });
+  test('THE MAKERS\' TABLE IS TIED TO THE WRITER (N-43 point 5 (d)): for every pair, a roster on which the export writer writes the entry WITH the house and not WITHOUT it, the land at hand, the entry\'s other gates opened by the companions the table names beside the pair; the house alone where it names none, and companions only where the house alone does not tie (ENGINE STEP 13)', async () => {
+    const { ENTRY_MAKING_HOUSES, ENTRY_MAKING_COMPANIONS } = await import('../../src/data/entryMakingHouses.js');
     const { RESOURCE_DATA } = await import('../../src/data/goods/identity.js');
+    const { SUPPLY_CHAIN_NEEDS, RESOURCE_TO_CHAINS } = await import('../../src/data/goods/chains.js');
+    const { resourceKeyForLabel } = await import('../../src/domain/resourceSemantics.js');
     const { catalogIdForName } = await import('../../src/data/institutionalCatalog.js');
     const { ALL_CATALOG_NAMES } = await import('../../src/domain/institutions/institutionCategory.js');
     const CAC = await import('../../src/generators/computeActiveChains.js');
     const nameOf = (/** @type {string} */ id) => ALL_CATALOG_NAMES.find((n) => catalogIdForName(n) === id);
-    const unwritten = [];
+    // The land: each ground that gives the entry or starts a chain whose outputs name it, alone or two together.
+    const landOf = (/** @type {string} */ entry) => {
+      const g = new Set(Object.keys(RESOURCE_DATA).filter((rk) => (RESOURCE_DATA[rk]?.tradeGoods || []).includes(entry)));
+      for (const [needKey, need] of Object.entries(SUPPLY_CHAIN_NEEDS)) for (const c of /** @type {any[]} */ (need.chains)) {
+        if (![...(c.outputs || []), ...Object.values(c.outputsByResource || {}).flat()].includes(entry)) continue;
+        for (const r of [c.resource, ...(c.resourceSubstitutes || [])]) { const k = resourceKeyForLabel(r); if (k) g.add(k); }
+        for (const [rk, addrs] of Object.entries(RESOURCE_TO_CHAINS)) if (/** @type {string[]} */ (addrs).includes(`${needKey}.${c.id}`)) g.add(rk);
+      }
+      const one = [...g];
+      return [[], ...one.map((x) => [x]), ...one.flatMap((x, i) => one.slice(i + 1).map((y) => [x, y]))];
+    };
+    const SETTINGS = ['town', 'city', 'metropolis'].flatMap((t) => ['road', 'port', 'river', 'crossroads'].map((r) => [t, r]));
+    // What the writer writes on a roster: its exports and its service exports; a transit entry is not the entry.
+    const written = (/** @type {string[]} */ roster, /** @type {string[]} */ land, /** @type {string} */ tier, /** @type {string} */ route) => {
+      const insts = roster.map((id) => ({ name: nameOf(id), catalogId: id }));
+      const chains = CAC.computeActiveChains(insts, land, tier, route);
+      return new Set([...CAC.deriveExportsFromChains(chains, land, tier, route, [], {}, [], insts), ...CAC.deriveServiceExports(CAC.deriveInstitutionalServices(insts))].filter((e) => !e.includes(' (transit)')));
+    };
+    const ties = (/** @type {string} */ entry, /** @type {string} */ id, /** @type {readonly string[]} */ companions) => landOf(entry).some((land) => SETTINGS.some(([tier, route]) => (
+      written([id, ...companions], land, tier, route).has(entry) && !written([...companions], land, tier, route).has(entry))));
+    const untied = [];
     for (const [entry, ids] of Object.entries(ENTRY_MAKING_HOUSES)) {
-      const grounds = Object.keys(RESOURCE_DATA).filter((rk) => (RESOURCE_DATA[rk]?.tradeGoods || []).includes(entry));
       for (const id of ids) {
-        const h = { name: nameOf(id), catalogId: id };
-        const writes = grounds.some((rk) => CAC.deriveExportsFromChains([], [rk], 'town', 'road', [], {}, [], [h]).includes(entry))
-          || CAC.deriveServiceExports(CAC.deriveInstitutionalServices([h])).includes(entry);
-        if (!h.name || !writes) unwritten.push(`${entry}: ${id}`);
+        const companions = /** @type {Record<string, Record<string, readonly string[]>>} */ (ENTRY_MAKING_COMPANIONS)[entry]?.[id] || [];
+        if (![id, ...companions].every(nameOf) || !ties(entry, id, companions)) untied.push(`${entry}: ${id}`);
+        else if (companions.length && ties(entry, id, [])) untied.push(`${entry}: ${id} ties alone, so it names no companion`);
       }
     }
-    expect(unwritten).toEqual([]);
+    for (const [entry, byId] of Object.entries(ENTRY_MAKING_COMPANIONS)) for (const id of Object.keys(byId)) if (!(/** @type {Record<string, readonly string[]>} */ (ENTRY_MAKING_HOUSES))[entry]?.includes(id)) untied.push(`${entry}: ${id} has companions and no row`);
+    expect(untied).toEqual([]);
   });
   test('the research fingerprint reads its trade lists through the door: "Sacred wood" is copied as its own good, not fuel; "Incense and votive candles" is copied, not counted; a custom entry is still counted (N-7 point 4 (1) (a3))', async () => {
     const { extractSettlementFingerprint } = await import('../../src/lib/structuralFingerprint.js');
