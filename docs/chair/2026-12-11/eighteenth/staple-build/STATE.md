@@ -58,6 +58,20 @@ git rev-parse HEAD at seating: baa8eed3a59528afcb1b4908535268f629577391
   "Mill Sites" (10), a district's name (1), and the river mills' chain standing by its sawmill with its record's stored
   source (1), each ruled before; the Resources tab 0; every face a tie names stands. For the goldens' signing by cause.
 
+## THE GOLDENS ONCE, FOR THE CHAIR'S SIGNING (`U11-GOLDENS.md`, 22:09 UTC): NOTHING RE-RECORDED
+
+- Each source commit of this lane since `f355de2bf` (before the cut) hashed the golden 525 as `generatorGoldenMaster`
+  hashes them (`tools/u11-golden-hash.mjs`), each beside the tree before it. The committed manifest differs from every
+  tree in all 525 rows, `f355de2bf` included: the base's, not this table's.
+- BY UNIT: the third cut 152; unit 3's trace line 31; K1 4; K2 12; K7 7; K3 1; K4 8; K5 7; K6 24; K8 45; the forced row,
+  the toggle's row, the tie, K9 and the "Via" line 0. 197 distinct rows, 291 moves; every row by key with its hash
+  old beside new in `U11-GOLDENS.md`.
+- THE CUT'S FIGURE CORRECTED BY CAUSE: the record's 49 counted the births whose roster moves. 103 more move in the trace
+  alone, their roster unmoved: the staple's withheld line, already present before the cut, now names what the place lives
+  on ("This hamlet feeds itself from what its own land gives." to "This hamlet lives on its own herds.", or "... on the
+  fish of its own waters."). Shown by a path diff of the 152 (the 49 carry every move of the rows; the 103 the trace's
+  staple line alone).
+
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 11)
 
 - K8's twin, as STAPLE BUILD 10 lists it, built: old "The bakers would turn on the miller at once, and the people who
@@ -66,19 +80,26 @@ git rev-parse HEAD at seating: baa8eed3a59528afcb1b4908535268f629577391
 - K8's register row (arm 1, 743 to 744), for the chair's signing at its reading of the pushed diff.
 - No golden taken again; no other holder pinned again; no stored key added.
 
-## RESUME PLAN (STAPLE BUILD 11, written at K10 and K11's reading, 21:40 UTC)
+## THE CLOSE (22:09 UTC)
+
+- At my line, by my own estimate (about 300,000; the engine's merge or the huller would cross 350,000): the base; K8 built
+  and signed (N-88); K10 and K11 read and said; the goldens' table sent for signing. STAPLE BUILD 11 BUILT `7b844aae3`
+  (K8) and this close's commit; nothing unpushed once it is on the remote.
+
+## RESUME PLAN (STAPLE BUILD 11, written at its close, 22:09 UTC)
 
 A successor starts here alone: COMMON, its own start file, this section, STAPLE BUILD 10's RESUME PLAN below (its points
-2 to 5 stand), and the record's entries newer than N-88 that name the staple.
-0. DONE AND PUSHED: the base; K8 built and signed (N-88); K10 and K11 read and said (K10's rail tabled). The 203 files are
-   the union of THE NAMED 127 and THE 98 HOST FILES (`grep -rlE "foodGenerator|stapleOf|foodBalance|foodKindsTerm|foodLand|
-   stapleOfLand|foodRowShown|viabilitySummary" tests` kept to `*.test.js(x)`, with the files named in STAPLE BUILD 7's
-   RESUME PLAN point 3 and `stapleWithheldPageReads`, `chainCardNoHouse`; and every test file naming `EconomicsTab` or
-   `EconomicsLedger`); at `7b844aae3` their reds the base's 51 by file.
-1. NEXT, THE GOLDENS ONCE for the chair's signing, one table old beside new (the third cut's 49, K2's 12, K4 8 golden
-   births, K5 7, K6 24, K8 45, K11's moves by cause), in one message that ends the turn; `generatorGoldenMaster` is red
-   at the base, so read its row diff, never re-record it. None is taken again before the chair signs it.
-2. The engine's lane only at the chair's word; then the huller, a measure first.
+4 and 5 stand), and the record's entries newer than N-88 that name the staple (the goldens' signing first).
+0. DONE AND PUSHED: as THE CLOSE lists. The 203 files are the union of THE NAMED 127 and THE 98 HOST FILES (`grep -rlE
+   "foodGenerator|stapleOf|foodBalance|foodKindsTerm|foodLand|stapleOfLand|foodRowShown|viabilitySummary" tests` kept to
+   `*.test.js(x)`, with the files named in STAPLE BUILD 7's RESUME PLAN point 3 and `stapleWithheldPageReads`,
+   `chainCardNoHouse`; and every test file naming `EconomicsTab` or `EconomicsLedger`); at `7b844aae3` 2822 passed, 51
+   failed, 33 skipped, the reds the base's 51 by file. One run takes 23 to 40 minutes.
+1. NEXT, THE GOLDENS AS THE CHAIR SIGNS THEM (`U11-GOLDENS.md`): only on its word, and only as it words it. The manifest
+   is red in all 525 rows before the cut, so a re-record is the chair's and the owner's to order, never this lane's alone.
+2. THEN the engine's lane, only at the chair's word (one merge, into this lane; at `computeActiveChains.js` keep both
+   sides: this lane's lines 174, 302 and 371); then the huller, a measure first.
+3. SCRATCH TOOLS on the lane: `tools/u11-k8-scan.mjs`, `tools/u11-k10-k11-read.mjs`, `tools/u11-golden-hash.mjs`.
 
 ---
 
