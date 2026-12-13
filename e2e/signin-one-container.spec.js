@@ -1142,3 +1142,79 @@ test.describe('SIGNIN 18 unit 3: a refused next lands where a refused link lands
     }
   });
 });
+
+// ── SIGNIN 18 UNIT 4 (N-59 point 1 (b)): WHILE A SIGN-IN WAITS, A SECOND PRESS SENDS NOTHING. On each of the pop-up's forms
+// that sends (sign in; create account; forgot password's email step and its question step), with the service's answer
+// held, Enter pressed three times sends one request; the answer released, the form goes on as before.
+async function wireHeld(page) {
+  const ctl = { sent: [], hold: false, waiting: [] };
+  ctl.release = () => { ctl.hold = false; ctl.waiting.splice(0).forEach((f) => f()); };
+  await page.route('https://mock.supabase.co/**', async (r) => {
+    const req = r.request(); const u = new URL(req.url());
+    if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' } });
+    const body = req.postData() || '';
+    if (req.method() === 'POST') ctl.sent.push({ path: u.pathname, action: (body.match(/"action":"(\w+)"/) || [])[1] || null });
+    if (ctl.hold && req.method() === 'POST') await new Promise((f) => ctl.waiting.push(f));
+    if (u.pathname === '/auth/v1/token') return r.fulfill(json({ error: 'invalid_grant', error_description: 'Invalid login credentials' }, 400));
+    if (u.pathname === '/auth/v1/signup') return r.fulfill(json({ id: USER_ID, email: EMAIL, identities: [{ id: 'i' }], user_metadata: {} }));
+    if (u.pathname === '/functions/v1/auth-recovery') {
+      if (/"action":"lookup"/.test(body)) return r.fulfill(json({ exists: true, slot: 1, questionId: 'first_street' }));
+      return r.fulfill(json({ ok: false }));
+    }
+    if (u.pathname.startsWith('/rest/v1/')) return r.fulfill(json([]));
+    return r.fulfill(json({}));
+  });
+  return ctl;
+}
+async function threeEnters(page, field) {
+  await field.focus();
+  for (let i = 0; i < 3; i += 1) { await page.keyboard.press('Enter'); await page.waitForTimeout(80); }
+  await page.waitForTimeout(500);
+}
+const sentTo = (ctl, path, action = null) => ctl.sent.filter((s) => s.path === path && (!action || s.action === action)).length;
+
+test.describe('SIGNIN 18 unit 4: while a request waits, a second press sends nothing', () => {
+  test('sign in: Enter three times, one sign-in sent', async ({ page }) => {
+    const ctl = await wireHeld(page);
+    await page.goto('/signin');
+    const d = page.getByRole('dialog');
+    await d.locator('input[type=email]').fill(EMAIL);
+    await d.locator('input[type=password]').fill('not-a-password');
+    ctl.hold = true;
+    await threeEnters(page, d.locator('input[type=password]'));
+    expect(sentTo(ctl, '/auth/v1/token'), 'one sign-in sent').toBe(1);
+    ctl.release();
+    await expect(d.getByRole('alert').first(), 'the answer said as before').toBeVisible();
+  });
+
+  test('create account: Enter three times, one sign-up sent', async ({ page }) => {
+    const ctl = await wireHeld(page);
+    await page.goto('/register');
+    const d = page.getByRole('dialog');
+    await d.locator('input[type=email]').fill(EMAIL);
+    await d.locator('input[type=password]').nth(0).fill('not-a-password');
+    await d.locator('input[type=password]').nth(1).fill('not-a-password');
+    ctl.hold = true;
+    await threeEnters(page, d.locator('input[type=password]').nth(1));
+    expect(sentTo(ctl, '/auth/v1/signup'), 'one sign-up sent').toBe(1);
+    ctl.release();
+  });
+
+  test('forgot password, both steps: Enter three times on each, one request each', async ({ page }) => {
+    const ctl = await wireHeld(page);
+    await page.goto('/reset-password');
+    const d = page.getByRole('dialog');
+    await d.locator('input[type=email]').fill(EMAIL);
+    ctl.hold = true;
+    await threeEnters(page, d.locator('input[type=email]'));
+    expect(sentTo(ctl, '/functions/v1/auth-recovery', 'lookup'), 'one look-up sent').toBe(1);
+    ctl.release();
+    const answer = d.locator('input[type=text]');
+    await expect(answer, 'the question step').toBeVisible();
+    await answer.fill('an answer');
+    ctl.hold = true;
+    await threeEnters(page, answer);
+    expect(sentTo(ctl, '/functions/v1/auth-recovery', 'verify'), 'one answer sent').toBe(1);
+    ctl.release();
+  });
+});
