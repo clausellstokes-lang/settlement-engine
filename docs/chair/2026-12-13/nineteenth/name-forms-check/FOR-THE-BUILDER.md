@@ -51,3 +51,9 @@ message when found. The readings and their grades are in `REPORT.md`, under the 
 | THE BLEND (N-18 point 5 (c)) | the polis's forms for the many beside Byzantium's great houses for the great | One age: the polis whole, or Byzantium whole. By late antiquity the patronymic had largely gone; the Byzantine many bore a baptismal name and a byname; by the thirteenth century most people of Macedonia and Epirus bore family names. |
 | THE NOBLE PAIRING | a great house's name implies nobility; the many bear none | In the eleventh and twelfth centuries a family name marked the great; dependants also bore great names (Komnenos, Synadenos), humble families took Doukas, and rank showed in court titles. Attaleiates and Choniates are individuals' birthplace bynames, not houses. |
 | THE MARK OF A GENERATION | "the Younger" on about one in twenty of those not named by the father | The polis told generations apart by naming the first son after his paternal grandfather, with the patronymic; "ho neos" was a saint's epithet; for aristocrats not found. |
+
+## EAST-ASIAN-INSPIRED (NAME FORMS CHECK 2; sent 11:14 UTC)
+
+| label (NAME FORMS MEASURE 3) | as ruled | what the reading gives in its place |
+|---|---|---|
+| E-CL THE CLOISTERED, the Chinese block | one religious name, the family name left ("Huiguang") | The Chinese monk or nun took the surname "Shi", from the Buddha's title, before the religious name: Dao'an's rule, general after 385; Song monks are written so (Shi Zhiyuan, 976 to 1022; Shi Yuanjing, 1011 to 1091). "Shi" is one living faith's own word: the chair rules between it and the one name as a named departure. The Korean and Japanese blocks' one religious name stands thin. |

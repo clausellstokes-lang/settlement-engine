@@ -30,7 +30,8 @@ is judged only as plausible or not.
 | celtic | 9 | 3 | 3 | 2 (C2's WOMAN'S FORM; C4 TRADE KINDRED) | 1 (C0 ONE NAME ALONE) |
 | slavic | 9 | 2 | 3 | 4 (SL3 TRADE'S SON; SL4 NOBLE; SL6 SOUTH BLOCK; THE PAIRING) | 0 |
 | greek | 8, and GR-K added (N-29 point 4 (c), CHECK 2) | 3 | 2, and GR-K | 3 (THE BLEND OF TWO AGES; THE PAIRING; THE MARK OF A GENERATION) | 0 |
-| east_asian, south_asian, mesoamerican, arabic, steppe | NOT READ by this seat (its line); see STATE | | | | |
+| east_asian (CHECK 2) | 14 | 2 | 9 | 1 (E-CL THE CLOISTERED, the Chinese block) | 2 (EC2-W; EJ2-W, women's forms) |
+| south_asian, mesoamerican, arabic, steppe | NOT YET READ; see STATE | | | | |
 
 ## GERMANIC-INSPIRED (`germanic`), CLOSED (08:28 UTC, its commit)
 
@@ -696,3 +697,76 @@ THE QUERIES (this seat's own, as run):
 NOT FOUND by these queries, and not leaned on: the Greek wording of Herodotus for a single Alcmaeonid; the clans of
 Pythian 8 and Isthmian 6 by name; the Eleusinian formula "of the Eumolpidai" after a priest's name; Aristotle's
 Penthilidai and Basilidai (K10 returned nothing on them).
+
+## EAST-ASIAN-INSPIRED (`east_asian`), READ BY NAME FORMS CHECK 2, CLOSED (11:15 UTC)
+
+THE FORMS AS RULED: NAME FORMS MEASURE 3's table (its REPORT, EAST-ASIAN, at `81a063a3f9c5`), accepted by N-19 point 8
+with its (c) three blocks by the town's seed (Song China half, Heian Japan and Goryeo Korea a quarter each), (d) the
+family name first and no mark of a generation, (h) the one-name guard and (i) the later mention. Fourteen rows (two
+women's forms read apart, where their verdict differs from the man's). 35 searches: helper A 22 (China, Korea), helper
+B 10 (Japan), this seat 3 (S1 to S3). The row that does not stand was sent to the chair at 11:14 UTC.
+
+| row | the form as ruled | verdict | the claim's readings | the denial's readings | beside it |
+|---|---|---|---|---|---|
+| EC1 SURNAME (Chinese) | surname + given name, anyone; a woman her own surname with her own given name | STANDS THIN | surnames spread to the lower classes from the Qin; the "Hundred Family Surnames" a Song primer (an encyclopaedia and a page that repeats it, MAP, one origin) | nothing found against it; how Song women were named, silent (A4, A15); late Tang epitaphs moving to women's full names (Yao Ping's study through a magazine, MAP) | (4) her own given name is the game's named departure: Song epitaphs often name a woman by her natal surname and "shi" alone (RECALLED: Patricia Buckley Ebrey, "The Inner Quarters", 1993). Queries A4, A15. |
+| EC2 NUMBER-NAME (Chinese), the man's | surname + Dalang to Balang ("Zhou Sanlang"); 15% of the middling, 50% of the countryfolk | STANDS THIN | "Er Shi Jiu Lang" in a Southern Song clan's genealogy (a genealogy study and an encyclopaedia, MAP, one origin); the measure's E-S1 and E-S2 | birth-order address common "from officialdom to the people" since the Tang (two Chinese-language pages, MAP); numbers as a person's recorded name shown in the Yuan (the Ming founder's father Zhu Wusi and grandfather Zhu Chuyi: an encyclopaedia, MAP) | (3) the habit crossed every class, so the countryfolk's share is the game's; no share found. Hong Mai's "Yijian zhi" names commoners so (RECALLED by the helper, not counted). Queries A1, A2, A17, A19. |
+| EC2-W NUMBER-NAME (Chinese), the woman's | surname + Daniang to Wuniang ("Zhou Erniang") | NOT FOUND (for the Song) | silent for the Song (A3, A18) | Ming examples only ("Wuniang" in "Jin Ping Mei", MAP) | RECALLED: "Water Margin" (14th century, set in the Song), Sun Erniang and Hu Sanniang: a later age's fiction. Queries A3, A18. |
+| EJ0 THE SOVEREIGN (Japanese) | given name alone; the ruling house bears no clan name | STANDS | the imperial house bears no surname, and a prince who left it took a clan name, Minamoto (encyclopaedias, a broadcaster's site, a royalty site, MAP, three origins) | nothing found against it | (5) the sample's "Ichiro" is a birth-order calling name; the Heian sovereigns' personal names were of another kind (Atsuhito for Daigo, Michiyasu for Montoku, Sadami for Uda, Masara for Ninmyo: B1, MAP). No sovereign of the Heian was a woman (B7), which moves no draw (N-26 point 6 (b)). Queries B1, B7. |
+| EJ1 COURT (Japanese) | clan + "no" + given name; a woman's given name in "-ko" | STANDS (the man's; the woman's "-ko" thin) | "Surname no Given name" in the Heian and early Kamakura (a names site that translates Japanese scholarship; the premodern Japanese studies list; an encyclopaedia, MAP) | women's names rarely listed in genealogies, ladies called by a kinsman's office (Sei Shonagon, Murasaki Shikibu; an encyclopaedia, the same list, a library's page, MAP); "-ko" before the Meiji the imperial family's (an encyclopaedia, MAP) | (4) a "-ko" name came with court rank (RECALLED: Tsunoda Bun'ei, "Nihon no josei-mei", 1980 to 1988), a name of record more than of address. (5) THE MEASURE'S EXAMPLE "Taira no Masako" IS A FAMOUS WOMAN'S OWN NAME: Hojo Masako (1157 to 1225), named Masako with her court rank in 1218 (B8, MAP), of a warrior house of the Kamakura. Queries B2, B4 to B6, B8. |
+| EJ2 WARRIOR (Japanese), the man's | house name + Taro to Juro ("Sasaki Saburo"); all the lord's servants, 75% of the commanders | STANDS THIN | warriors bore a family name from their land "from the late ancient era onward" (a translated Japanese encyclopaedia; a news site, MAP); birth-order names "already common in the Heian period" among warriors (the same encyclopaedia; the Japan Times, 2009, MAP) | no date found for the house names (B3 silent) | (1) the late Heian at the earliest. (3) every lord's servant with a house name runs ahead of the age (the helper's judgement; no reading either way). Queries B3, B9. |
+| EJ2-W WARRIOR (Japanese), the woman's | house name + a given name in "-me" ("Kato Masame") | NOT FOUND | silent (B5, B8) | women of the warrior houses mostly unrecorded, or called by a word of respect, "Gozen", or by kin (RECALLED: Tomoe Gozen, Shizuka Gozen) | Queries B5, B8. |
+| EJ3 OLD CLAN (Japanese) | an old register clan + given name, no particle ("Hata Tomomaro"); 80% of the middling | STANDS THIN | in late Heian deeds a woman with no personal name signed "Hata-no-uji-no-nyo", "Kamo-no-uji-no-nyo" (a names site, MAP; S1 and B5, one origin): the old clans' names lived on in commoners' documents | "by 757 all citizens were officially registered with an uji-kabane", the system then fading (the names site; an encyclopaedia; a translated Japanese encyclopaedia, MAP); the clan chiefs' authority declining in the Heian (an encyclopaedia, MAP); a commoner's place with "no" rarely written (a hobbyist site, MAP) | (4) THE AGE WROTE "no" IN EVERY CLAN NAME, A COMMONER'S TOO (B4): its absence is the measure's own named departure, so that "no" reads as the court's alone. (5) men's names in "-maro" are of the Nara and the early Heian; the Hata's branches took the name Koremune in the Heian (both RECALLED by the helper). (3) the 80% is unsupported. Queries B4, B5, S1, S2. |
+| EJ4 ONE NAME (Japanese) | a calling name alone ("Jiro"); 80% of the countryfolk; a woman one name in "-me" | STANDS THIN | merchants used birth-order names as their own names, lacking a personal name (a translated Japanese encyclopaedia, MAP); "-me" persisted into the Heian, "-nyo" from the Kamakura (the names site after Tsunoda, MAP) | no reading of a Heian villager's name (silent) | Queries B5, B9, B10. |
+| EK1 SURNAME (Korean) | surname + given name; a woman her own surname for life | STANDS THIN | Kim Busik (1075 to 1151) of the Gyeongju Kim (an encyclopaedia; a world history site, MAP); "by the late 10th century, even most commoners had acquired at least a clan name" (a news feature, MAP) | the registers that survive are the Joseon's, one Goryeo register of 1390; the surname "the exclusive property of the yangban" in the Joseon (an encyclopaedia; a blog, MAP) | a woman keeping her surname: read for Korean women at large, not tied to the Goryeo (an encyclopaedia; a university course page; a newspaper, MAP). Queries A5, A6, A10, A11. |
+| EK2 ONE NAME (Korean) | given name alone ("Mangi"); the unfree, 10% of the middling, 50% of the countryfolk | STANDS THIN | "the lowest class, including slaves, butchers and shamans, remained without surnames" (a news feature; an encyclopaedia on the bondsmen, MAP) | most commoners had at least a clan name by the late tenth century (the same feature), against most Goryeo commoners without surnames in the records (RECALLED: John B. Duncan, "The Origins of the Choson Dynasty", 2000); Joseon figures alone (A16) | (3) the unfree bore it. The countryfolk's half is MIXED. Queries A5, A16. |
+| E-CL THE CLOISTERED (all three) | one religious name, the family name left ("Huiguang", "Ninkai", "Hyejin") | DOES NOT STAND (the Chinese block); STANDS THIN (the Korean and Japanese) | Korean monks by a religious name: Uicheon, born Wang Hu; Jinul (an encyclopaedia; a world history site, MAP) | THE CHINESE MONK TOOK A SURNAME, "Shi", from the Buddha's title: Dao'an's rule, general after 385 (encyclopaedia pages; the Foguang dictionary; the Encyclopedia of Buddhism, MAP; S3, the same family of pages); Song monks are written so: Shi Zhiyuan, 976 to 1022, in a library authority file; Shi Yuanjing, 1011 to 1091, in a university library (MAP) | IN ITS PLACE THE READING GIVES, for the Chinese block: "Shi" + the religious name ("Shi Huiguang"). (4) "Shi" is one living faith's own word, so the chair rules between it and the one name as a named departure. Queries A7, A8, A20, S3. |
+| GEN THE MARK OF A GENERATION | none, in all three blocks: a child never bears a parent's given name | STANDS THIN | the avoidance of ancestors' names reached back seven generations (an encyclopaedia; a Leiden dissertation, MAP: the measure's E-S5 again) | generation characters shared among kin (A9, not tied to the Song) and a syllable shared in Korean given names (A21): a mark among siblings and cousins, not a child bearing a parent's name | Korea's taboo: silent. Queries A9, A10, A21. |
+| THE PAIRING | Chinese: no form; Japanese: the court clan with "no" and the sovereign's one name; Korean: nothing printed | STANDS THIN | the great families "had ended long ago" by 960, the elite "defined through education and examination" (a Cambridge journal; Tackett's dissertation, MAP, partly one work); the clan seat marking a great Korean lineage (encyclopaedia pages, MAP) | "no" stood in commoners' clan names too in the age (B4) | (6) the pairing holds while the table keeps "no" off the commoner, as it does. Queries A12, A22, B4. |
+
+(5) THE NAMES BESIDE THE FORMS (queries A13, A14, A21, and the helpers' own reading). CHINESE: "Daiyu" is the
+heroine of an eighteenth-century novel (RECALLED: Cao Xueqin, "Dream of the Red Chamber"); "Guiying" is Mu Guiying of
+the Yang family's legends, set in the Northern Song and composed in the Ming and the Qing (MAP); "Huilan", "Wenhao",
+"Shaohua", "Pengfei" read as modern (NOT FOUND either way). JAPANESE: "Satoshi", "Haruto", "Sakura", "Haruki" are
+modern given names; "Yoko", "Umeko", "Tomoko", "Isako", "Fumiko" are "-ko" names of commoners, of the Meiji and after
+(B6, MAP); "Genji" is the Minamoto clan's name and a novel's hero, no given name; "Ichiro" printed for a sovereign (EJ0).
+Of the surnames, "Yamada", "Matsumoto" and "Kobayashi" are read as the Edo's and the Meiji's commoners' (RECALLED,
+thin). KOREAN: native-word names such as "Narae" are common only since the late 1970s (a family-education site, MAP);
+"Sohee" and "Minjung" read as modern; "Busik" is of the age (A11).
+
+THE CHAIR'S RULINGS, READ (COMMON point 13). N-19 point 8 (c), the three blocks: each block is that world's own, and
+the table says so. N-19 point 8 (d): the family name first stands; no mark of a generation stands thin; that the
+Korean block's one-syllable given names stay was not settled by this reading (the measure's own examples are recalled;
+the helper read "Hyun", "Jae", "Soo" as halves of modern names, not searched apart). THE BUILDER'S GUARD of N-23
+point 4 (b) (no whole name a famous person bore) would meet "Taira no Masako" here: named, not ruled.
+
+THE QUERIES (helper A's A1 to A22 and helper B's B1 to B10 as each log gives them, several shortened by the helper;
+this seat's S1 to S3 as run):
+
+- A1: Song dynasty ordinary people names Dalang Erlang Sanlang birth order numbered names in records
+- A2: paihang birth-order address Song dynasty literati not a real name; numbered names Yuan Zhu Chongba Zhu Wusi
+- A3: Song dynasty women named Daniang Erniang Sanniang -niang
+- A4: Song dynasty commoners did all have surnames; women recorded as shi nee surname without given name
+- A5: Goryeo commoners lacked surnames; surnames granted widely only late Goryeo and Joseon
+- A6: Goryeo peasants and slaves had surnames census registers ...
+- A7: Chinese monks adopt surname Shi after Dao'an ...
+- A8: Goryeo Buddhist monk names Uicheon Jinul Hyesim ...
+- A9: Chinese naming taboo child must not use parent ... generation name poem
+- A10: Goryeo women kept own surname after marriage; Goryeo naming same given name as parent taboo
+- A11: Kim Busik 1075-1151 ...
+- A12: Goryeo bon-gwan clan seat origin ...
+- A13: Sohee Narae Minjung Hyun Jae Soo Korean given names modern ...
+- A14: Daiyu Guiying Mu Guiying fictional character ...
+- A15: given names of Song dynasty women epitaphs ...
+- A16: Goryeo person names only given name no surname hojeok ... (Korean terms)
+- A17: a query in Chinese on the Song's birth-order names (Dalang, Erlang)
+- A18: a query in Chinese on the Song women's Daniang and the like
+- A19: Zhu Yuanzhang father Zhu Wusi grandfather Zhu Chuyi ...
+- A20: Song dynasty Buddhist monks names ... Shi prefix
+- A21: Goryeo names given name meanings ... Sino-Korean ...
+- A22: Song dynasty great aristocratic clans disappeared ...
+- B1: Heian emperors personal names imina, "hito", no surname, ruling house
+- B2: Heian court women names ending ko Masako ...
+- B3 to B10, as the log gives them: myoji arise; Nara registers; Heian peasants single name, "-me", "-nyo"; "-ko" history; imperial no surname; Hojo Masako; haikomei; surnames
+- S1: Heian period ordinary people's names in land sale deeds uji names Hata Kamo Fujiwara cultivators tato myoshu eleventh century commoner names
+- S2: Heian commoners did not use the uji clan name; ordinary Heian townspeople known by a single name or nickname, uji system decline
+- S3: Song dynasty Buddhist monks written with surname Shi 釋 before dharma name, e.g. Shi Huihong, Dao'an rule all monks take Shi
