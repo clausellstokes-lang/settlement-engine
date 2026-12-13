@@ -825,7 +825,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // CROSS-SETTLEMENT FOCUS (INSPECTOR-ADDRESS-WEB, owner 2026-07-22): land a Realm
   // Inspector link on the right tab + card once this dossier mounts. Extracted to
   // a hook (keeps this file under its line ceiling); see useCrossSettlementFocus.
-  useCrossSettlementFocus({ focusedEntity, index: entityNav.index, allTabs, saveId, activeTab, setActiveTab });
+  useCrossSettlementFocus({ focusedEntity: playerView || publicDossier ? null : focusedEntity, index: entityNav.index, allTabs, saveId, activeTab, setActiveTab }); // N-55: a reader's page opens on its own choice and the reader's
 
   // Deferred null check (see comment near the top of this component).
   // All hooks are now committed; safe to early-exit.
