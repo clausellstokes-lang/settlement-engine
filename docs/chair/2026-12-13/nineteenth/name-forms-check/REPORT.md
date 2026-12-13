@@ -23,8 +23,9 @@ is judged only as plausible or not.
 |---|---|---|---|---|---|
 | germanic | 12 | 9 | 1 | 2 (G7 SOVEREIGN; THE "-in" RULE) | 0 |
 | latin | 11 | 6 | 0 | 5 (THE SHARES OF L1 AND L2; L3 "Flavius"; L4 TRADE; L6 NOBLE; THE PAIRING) | 0 |
+| norse (IN PROGRESS: 6 of 9 rows read) | 6 | 3 | 1 | 2 (N0's BEARER; THE GENITIVE RULE) | 0 |
 
-## GERMANIC-INSPIRED (`germanic`), CLOSED (08:40 UTC)
+## GERMANIC-INSPIRED (`germanic`), CLOSED (08:28 UTC, its commit)
 
 THE FORMS AS RULED: NAME FORMS MEASURE 1's table (its REPORT, GERMANIC), accepted by N-18 point 5 (a), with the one
 name alone of N-18 point 3 (c), the share of the high of point 5 (d) and the mark of a generation of point 5 (e). THE
@@ -166,7 +167,7 @@ THE QUERIES (helper A's are A1 to A44, helper B's B1 to B41, each as run):
 - S4: Nürnberg 1497 women's names suffix -in surnames percentage fifteenth century German women bynames
 - S5: Aloys Schulte Der Adel und die deutsche Kirche im Mittelalter bishops cathedral chapters noble birth proportion
 
-## LATIN-INSPIRED (`latin`), CLOSED (09:05 UTC)
+## LATIN-INSPIRED (`latin`), CLOSED (08:52 UTC, its commit)
 
 THE FORMS AS RULED: NAME FORMS MEASURE 1's table (its REPORT, LATIN), accepted by N-18 point 5 (a), FOLLOWING ROME by
 point 5 (c), with the emperor's family name borne by anyone by point 5 (b), and the one name alone of N-18 point 3 (c).
@@ -279,3 +280,75 @@ THE QUERIES (helper A's are A1 to A27, helper B's B1 to B39, each as run):
 - B39: daughters' cognomen from father's masculine -a cognomen Agrippa to Agrippina, Messalla to Messalina feminine forms Roman women
 - S6: late Roman Egypt papyri "Flavius" marks imperial service soldiers officials while "Aurelius" ordinary citizens status designation
 - S7: decline of the praenomen in Roman imperial inscriptions second third century cognomen became the individual name statistics
+
+## NORSE-INSPIRED (`norse`), IN PROGRESS (09:12 UTC)
+
+THE FORMS AS RULED: NAME FORMS MEASURE 1's table (its REPORT, NORSE), accepted by N-18 point 5 (a), with the one name
+alone of N-18 point 3 (c); no form implies nobility, the title does (point 5 (d)); "the Young" (point 5 (e)). THE AGE
+read: the Viking Age and the saga age after it. Nine rows: N0 to N5, the genitive rule (N1's and N3's ending), the mark
+of a generation, the pairing. 41 searches by the helpers (A1 to A25, B1 to B16) and one of this seat's own (S8). THE
+HARNESS REFUSED EVERY SEARCH AFTER THE 200TH OF THIS SEAT'S TURN ("limit: 200 WebSearch calls per turn, shared by
+every agent in it"): N5, the mark of a generation, the pairing and the given names wait for the next turn's searches.
+
+| row | the form as ruled | verdict | the claim's readings | the denial's readings | beside it |
+|---|---|---|---|---|---|
+| N0 ONE NAME ALONE | the given name alone; countryfolk and labourers only, never the noble | DOES NOT STAND (its bearer) | runestone texts name each person and state the kin in words (an encyclopaedia's page on runestones, MAP; this seat's own search, S8); the Jelling stones name king, father and mother by one name each, "Gorm ... Thyra" (the news of a study in Antiquity, 2023, MAP, one origin); about a quarter of the 400-odd settlers of Landnámabók stand by the given name alone (an Icelandic journals archive, MAP) | the father's name was "the most common form of byname" (Lindorm Eriksson, a heraldic society's article; a name guide after G. Fleck, MAP): this weighs against a large bare-name share, not against the form; of thralls the summaries are silent | IN ITS PLACE THE READING GIVES: one name alone at every standing, kings and settler landholders among its bearers, rank shown by the title; the shares: NOT FOUND. Queries A1 to A3, A5 to A8, A10, S8. |
+| N1 FATHER | given + the father's name in the genitive + "son"; a woman "-dottir", kept in marriage; 78% of countryfolk, 72% of the middling and high, 50% of the noble | STANDS ("-dottir" and "kept in marriage" THIN) | "probably" the commonest byname (Lindorm Eriksson, MAP); "Even after a woman married, she would still be known as the daughter of her father" (a Cambridge chapter, "Kinship in Old Norse Myth and Legend", MAP); it changed each generation (a genealogy site; the encyclopaedia, MAP); three settlers in four with a father's name (the Icelandic archive, MAP) | married women recorded as wives: runestones' "kona" with a possessive (a university museum's page, MAP); Swedish charters of 1286 to 1310, "uxor" and the husband's name (Lindorm Eriksson, MAP); neither shows a woman taking her husband's name | (4) "-dottir" is fair as normalised Old Norse; later East Norse records write "-dotter" (MAP; RECALLED: runic "tutiR" on Sö 101, Brate and Wessén, "Södermanlands runinskrifter", 1924 to 1936). Runestones give the father as a phrase ("daughter of OrmR"); the one-word byname is the sagas' and the charters' form. Queries A3 to A5, A7, A9, A11 to A14, A24. |
+| THE GENITIVE RULE | N1's and N3's ending: a weak "-i" takes "-a", "-ir" takes "-is", a consonant's "-r" falls, else "-s" | DOES NOT STAND (in part) | "-i" to "-a" (Snorrason) is confirmed (the name guide after Fleck; a names site, MAP) | Hákon and the "-mundr" names take "-ar", "Hákonarson", "Ögmundarson" (the name guide; a Bergen university page; a church hierarchy register, MAP); every mother's name found takes the feminine "-ar": "Astridarson", "Gunnhildar synir", "Vilgerdarson", "Godrunarson" (MAP) | IN ITS PLACE THE READING GIVES: "-ar" for Hakon and the "-mundr" names ("Hakonardottir", "Ogmundarson") and for the strong women's names as mothers ("Sigridarson"); "-u" for weak "-a" women's names ("Thoruson"; RECALLED: E. V. Gordon, "An Introduction to Old Norse", 1957). The samples print "Hakonsdottir" and "Ogmundsdottir", and the rule as tabled makes "Sigridsson". Queries A15 to A17, A19, A21, A22. |
+| N2 BYNAME | given + a byname of look or character in plain English ("Ketil Flatnose"); 50% of the noble, 12 to 13% of the rest; women the same | STANDS | Ketill flatnefr (the encyclopaedia, MAP); Paul Peterson's 517 nicknames of Landnámabók, "richer than any other medieval Germanic society" (a medievalists' news site; the Names journal, MAP); runic "the Wise", "the bold" (Lindorm Eriksson, MAP); a woman's, Auðr djúpúðga (a university thesis, MAP) | no skew to rank found: "neither rare on runestones nor reserved for elites", royal bynames "mostly in later sources" (the summaries of a heraldic society's article and the National Museum of Denmark's page, MAP); compilers shaped some, "the compiler may have imagined that motivation" (Peterson; Whaley, MAP) | (4) The mockery is the age's own: kings were "Sigurðr Sow, Eysteinn Fart" (MAP); "the Lame" thin (Cleasby and Vigfusson, MAP); no reading gives a woman a byname of the body. (3) Nothing supports the noble's 50% against the rest's 12 to 13%. Queries B1 to B9. |
+| N3 MOTHER | given + the mother's name + "son" or "dottir"; 2 to 3% | STANDS (the "unknown father" reason THIN) | Sweyn Estridsen bore his mother's name for her royal descent (the Danish encyclopaedia; the encyclopaedia; the Viking Ship Museum, MAP); "Gunnhildar synir" in the sagas (Orlovskaia, Vox medii aevi, 2020, MAP); Flóki Vilgerðarson (MAP) | "rare, but found": "34 men in Old Norse Iceland known by their mother's name" (a heraldic society's article, MAP); the unknown father rests on one unidentified source | (3) 2 to 3%: NOT FOUND, probably high. (4) Its ending: see THE GENITIVE RULE. Queries A18 to A23. |
+| N4 TRADE OR ORIGIN | given + "the Smith", "the Skald", "the Easterner", "of the Fjords"; women the same | STANDS THIN | runestones' "Tóki smiðr" (DR 58, DR 91), "Oddr skald", "Grímr skald" (Lindorm Eriksson's table, MAP, one origin); women skalds, Steinunn and Jórunn (the encyclopaedia; Straubhaar, 2011, MAP) | bynames "normally not inherited" (MAP); Eyrbyggja's "the Easterner" given "to emphasize his 'non-western' attitude" (MAP); a stone's "Sunder-Swede, South-Dane, Northman", but "unclear how individuals themselves used these terms" (MAP); "of the Fjords": NOT FOUND | (4) Women skalds were few and marked "skáldkona" (MAP): "the Poetess" is nearer the age than "the Skald", at a far lower share. Queries B10 to B16. |
+| N5 THE RULER | given + a ruler's byname, no number | NOT YET READ | (searches refused at the turn's limit) | | RECALLED, not counted: Snorri Sturluson, "Heimskringla" (about 1230); the Jelling stones' "Gormr konungr"; Swedish numbers begin with Erik XIV through Johannes Magnus (1554). |
+| THE MARK OF A GENERATION | "the Young" on about one man in fifty whose father has his name; "the Old" | NOT YET READ | | | RECALLED, not counted: Hákon ungi (died 1257), Hákonar saga (1260s). |
+| THE NOBLE PAIRING | no form implies nobility; the title does | NOT YET READ | | | |
+
+(5) THE NAMES BESIDE THE FORMS, so far: "Idun" and "Sif" are not found as women's names of the age (the National
+Museum of Denmark's list; a Bergen names base, MAP). RECALLED, to be searched: Walpurga and Oswald are not Norse;
+Göndul is a valkyrie's name; Yrsa, Drifa and Domald are legendary; "Dreng" is a common word, the runestones' praise
+word; "Jörunnaek" is a garble; "Geirþrúðr" breaks the table's plain spelling; Magnus is borne only from 1024; "Knud"'s
+form in the age is Knut.
+
+THE QUERIES SO FAR (helper A's are A1 to A25, helper B's B1 to B16, each as run):
+
+- A1: runestone inscriptions name each person by a single given name, kinship given in words "after his father"
+- A2: Viking Age Scandinavians had only one name, byname or patronymic added only to distinguish, not part of the name
+- A3: Old Norse sagas patronymic most common type of byname -son -dóttir
+- A4: medieval Scandinavian patronymic was a description not a fixed surname, changed every generation, not hereditary
+- A5: Lindorm Eriksson bynames Viking Age runic inscriptions how many persons have a byname proportion
+- A6: Swedish runestones patronymic bynames rare, most people named with given name only (Mueller-Vollmer dissertation)
+- A7: Landnámabók people identified by given name plus father's name almost always, single name unusual in Icelandic sources
+- A8: Old Norse thralls slaves names in sagas given only a single name without father's name
+- A9: saga-age Icelandic women kept their own patronymic after marriage, did not take husband's name, Guðrún Ósvífursdóttir
+- A10: runestones women named as "his wife" or "her husband" rather than by father's name, women on runic inscriptions
+- A11: Old Swedish Old Danish word for daughter dottir dotter runic "dottiR" East Norse form
+- A12: medieval Swedish Danish women's patronymic -dotter -dottir in diplomas before 1350 examples
+- A13: Old Norse women's names: a woman did not take her husband's name at marriage, remained known as her father's daughter
+- A14: Swedish feminine names ca. 1300 Diplomatarium Suecanum women identified as wife of husband ("uxor") instead of patronymic
+- A15: Old Norse patronymic formation genitive of father's name weak masculine -i becomes -a, Snorri Snorrason, Gísli Gíslason
+- A16: Old Norse names with genitive in -ar: Hákon Hákonarson, Sigurðr Sigurðarson, Ögmundr Ögmundarson, not -s
+- A17: Hákon Hákonarson king of Norway and Jón Ögmundarson bishop of Hólar patronymic spelling
+- A18: Svend Estridsen Sveinn Ástríðarson named after his mother Estrid, sister of Cnut, because of her royal rank
+- A19: matronymic bynames in Old Norse sources were rare; examples Gunnhildarsynir, Sveinn Álfífuson, Hrafna-Flóki Vilgerðarson
+- A20: medieval Iceland metronymic named after mother when father unknown, illegitimate, or mother of higher status, how frequent
+- A21: matronyms in Old Norse historical narrative 2020 article Gunnhildar synir queen mother author
+- A22: Landnámabók Flóki Vilgerðarson son named after mother Vilgerðr, and Sveinn Alfífuson son of Cnut and Ælfgifu
+- A23: how common were metronymic bynames compared with patronymics in medieval Scandinavia, share or count, Eilífr Goðrúnarson
+- A24: Viking Age runic inscription person identified by mother's name, son of a woman, metronymic on runestone
+- A25: were goddess names Iðunn and Sif used as personal names for women in the Viking Age or saga age, or only modern revival
+- B1: Old Norse nicknames describing appearance or temperament in sagas and Landnámabók, Ketill flatnefr
+- B2: were Viking Age nicknames recorded mostly for kings and chieftains rather than ordinary farmers, bynames in runestones rare
+- B3: female bynames in Old Norse sources: Auðr djúpúðga, Hallgerðr langbrók, women's nicknames sagas
+- B4: Old Norse women seldom had nicknames compared with men, proportion of female bynames Lind
+- B5: Old Norse byname used alongside the patronymic or replacing it, e.g. Eiríkr inn rauði Þorvaldsson naming pattern
+- B6: insulting or crude Old Norse nicknames of the period, halti lame, flatnefr, beinlausi, fretr, derogatory bynames scholarship
+- B7: Viking nicknames invented by later saga writers or modern romanticism, not genuine contemporary usage
+- B8: "halti" Old Norse byname "the Lame" saga or Landnámabók man called halti
+- B9: Lindorm bynames of the Viking Age runic inscriptions physical and mental characteristics list
+- B10: occupational bynames on Viking Age runestones: smiðr smith, skáld, víkingr, Lindorm occupations
+- B11: were trade names like "the Smith" hereditary surnames only after the Viking Age in Scandinavia, occupational bynames late medieval
+- B12: Old Norse bynames of ethnic or regional origin: inn austrœni, inn írski, inn sænski, inn danski, Haraldr grenski
+- B13: runic inscriptions byname naming a person's homeland or people, e.g. "the Gotlander", "the Dane", "the Englishman", place of origin bynames Viking Age
+- B14: Firðir Fjordane old Norwegian district, settlers "ór Fjǫrðum" Landnámabók, byname from Fjord district
+- B15: women skalds Old Norse poets Jórunn skáldmær, Steinunn Refsdóttir, Þórhildr skáldkona
+- B16: skaldic poetry almost entirely male, very few female skalds, was skáld a title women did not hold
+- S8: Viking Age runestone inscriptions most people named with a single name only without patronymic proportion of bynames Lena Peterson

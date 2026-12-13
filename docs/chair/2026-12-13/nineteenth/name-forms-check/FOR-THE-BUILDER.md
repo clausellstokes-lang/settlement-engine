@@ -20,3 +20,10 @@ message when found. The readings and their grades are in `REPORT.md`, under the 
 | L4 TRADE | nomen + a trade cognomen for the card's own trade | The person's own trade as a word of its own after the name ("Aurelius Felix, shoemaker"); trade cognomina (Faber, Figulus) were inherited, with no tie to the bearer's trade. |
 | L6 NOBLE | praenomen + a great gens's nomen + a random cognomen; one gens per noble house | A noble house is its gens's nomen AND its own hereditary cognomen, shared by its members (the Cornelii Lentuli); under the Empire more names and the title "vir clarissimus". A great gens's name alone was borne by freedmen in thousands and marked no one great. |
 | THE NOBLE PAIRING | three names of a great gens imply nobility; the emperor's nomen does not | Falls with L3 and L6. Besides: with Licinius and Cornelius in the pools, the kept cognomina rebuild famous men (Licinius Calvus, Licinius Macer, Cornelius Balbus, Cornelius Gallus, Cornelius Merula). |
+
+## NORSE-INSPIRED (sent 09:10 UTC; the culture is still in progress)
+
+| label (NAME FORMS MEASURE 1) | as ruled | what the reading gives in its place |
+|---|---|---|
+| THE ONE NAME ALONE (N-18 point 3 (c)), its bearer | countryfolk and labourers only; never the noble, the lord's servants, the high or the town's masters | One name alone at every standing: the Jelling stones name king, father and mother by one name each, about a quarter of Landnámabók's settlers stand by the given name alone, and rank shows in the title. No share was found. |
+| N1 FATHER and N3 MOTHER, the genitive rule | weak "-i" to "-a", "-ir" to "-is", a consonant's "-r" falls, else "-s" | "-ar" for Hakon and the "-mundr" names ("Hakonardottir", "Ogmundarson"); the feminine "-ar" for a strong woman's name as a mother's ("Sigridarson", "Astridarson"); "-u" for a weak "-a" woman's name ("Thoruson"). |
