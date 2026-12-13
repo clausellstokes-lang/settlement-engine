@@ -2991,3 +2991,46 @@ RESUME PLAN, for the seventh reader and the lane's next builder, who have none o
    this seat's THE BASE names them.
 4. The migration stays off the owner's checklist until a seventh reader has read this seat's cures; it is applied by the owner's
    hands alone.
+
+# SERVER-VEIL 27 (seat of the nineteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating 580e05f1c7bc9b1b60af7d026581a20e1f5ac7a9, CONFIRMED by `git rev-parse HEAD`, equal to the branch's remote tip read by name, no fast-forward needed; opened 2026-12-13, its first measure at 20:17 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee in the seventh reader's place (SERVER-VEIL CHECK 7,
+closed). This seat's rows, in the chair's order (N-78 point 2): H5b; H8's two stale holders; H3 only if H5b's cure touches the
+function its arm guards; then the proofs and the owner's table. Every particular goes to the chair by message only (COMMON
+point 7). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## THE BASE (written 2026-12-13 20:36 UTC; CONFIRMED)
+At 580e05f1c, by name: the lane's 35 gate files (SERVER-VEIL 26's RESUME PLAN item 3), 592 of 592 green. Known reds carried by
+name, not run again: the observed-shape check on the RATCHET block's identities; `foundryWorldModule` (1 of 12);
+`pdfCureIncomeMixServed` (2 of 5); H8's two holders (below). No new red.
+
+## H5b, THE FIRST KIND: CURED AT THE MINT (its own commit; written 2026-12-13 20:36 UTC; CONFIRMED)
+THE GUARANTEE (the chair's, N-78 point 2 (a)): NO FIELD OF A SERVED RECORD CARRIES A FORM OF A NAME THE PAGE WITHHOLDS, AND A
+PERSON'S OWN ID IS SUCH A FIELD.
+THE ROW: the seventh reader's H5b, a find made by a road of the product; its case made again here on every road it names with its
+two controls, and the class measured by writer, the table sent to the chair by message only.
+BUILT: `src/domain/entities/npcs.js :: createNpc`, the one writer of a person a maker adds: the id it mints spells no word of the
+name (its hash alone, from the same seed as before). Its local slug helper and that helper's import leave with their one use. No
+line of the chain moves; no client twin moves; no stored shape beyond the id's own form; nothing a person reads changes; every
+reference written with the id takes the id as minted. THE ROW, by label and word: H5b holds for a person's own id.
+THE ROW'S CLASS HOLDS THREE KINDS (measured; the table sent to the chair by message only). RULED (N-84 point 1): the first kind
+cured where it is made (this section); the other two on the served side by one rule, chain and twin alike (the next section).
+FOR THE OWNER: a town made before this cure keeps its people's ids as they were minted; a replay of its log mints the people
+it added anew, and a later line of that log that names one by the old id then finds no one (CONFIRMED by a probe). Nothing has
+shipped: such a town is the owner's own.
+NAMED, NOT BUILT (N-84 point 1 (e), two lines; each sent to the chair by message only):
+- a further property of the mint, beyond the bar;
+- an older writer of person ids that no maker types and today's births do not run.
+THE ARM (`tests/security/servedVeilWhole.pglite.test.jsx`, the block 'H5b: ...', new), run by name:
+- 'H5b, the class: ...': each writer of a person on the maker's screen, through the product's own event door, a made town and the
+  product's own town, a power hidden after; the gallery read, the link, the map's member and the import; the controls (a plain
+  name with the power hidden; the power public). RED FIRST at 580e05f1c (16 of 16 roads by case); green here.
+PLANT, run on the arm by name: H5b MINT (the name put back in the id): 16 red. Restored: `npcs.js` sha256
+d1181eb49b7a888152fe9126b08aae2f860029ff70b00397b79895c6a188fab9, equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its end). No existing case, title or assertion changed.
+GATES at the cure: the lane's 35 gate files, 593 of 593 (592 and H5b's 1); every test file that names a person's writer or
+`npcs.js` outside the lane's list, 57 files, 855 of 855; `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the
+changed files exit 0. The gate list is now 35 files, the arm file among them.
+
+## H3 (N-78 point 2 (b), N-84 point 1 (c))
+The first kind's cure moves no line of the chain. The second cure moves the chain's file, so H3's arm is widened with it.

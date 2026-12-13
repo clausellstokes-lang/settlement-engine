@@ -1151,3 +1151,60 @@ describe('G2: the chain\'s key of a card is the page\'s (F2\'s arm, the seventh 
     expect(n, 'the cases').toBe(36);
   }, 600_000);
 });
+
+/** H5b: a made town and the product's own town, each person added by a writer of the maker's screen, a power hidden after. */
+const H5BTOWN = () => ({
+  name: 'Saltford', tier: 'town',
+  powerStructure: { factions: [{ faction: 'Town Council', category: 'civic', power: 60, isGoverning: true }, { faction: 'Ashen Lattice', category: 'criminal', power: 20 }] },
+  institutions: [{ name: 'Salt Exchange', category: 'economic' }],
+  npcs: [{ id: 'npc_1', name: 'Mara Quell', role: 'Reeve' }],
+});
+const h5bProductTown = async () => {
+  const { DEFAULT_CONFIG } = await import('../../src/store/configSlice.js');
+  const { birthConfig, loadGenerationLawPayloads } = await import('../../src/domain/density/densityCreateBoundary.js');
+  const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
+  await loadGenerationLawPayloads();
+  return clone(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'hamlet', priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), null, { seed: 'rc16-1', customContent: {} }));
+};
+/** The town after the maker's lines (the product's event door), with the named powers hidden or not. */
+const h5bMade = async (base, lines, hide) => {
+  const { applyEvent } = await import('../../src/domain/events/applyEvent.js');
+  let live = clone(base);
+  lines.forEach(([type, targetId, payload], i) => {
+    const r = applyEvent({ settlement: live, systemState: null, event: { id: `${type}-${i}`, type, targetId, payload: payload || {}, cause: 'world_event' }, now: '2026-01-01T00:00:00.000Z' });
+    expect(r.veto, `${type} ${targetId}`).toBeNull();
+    live = clone(r.nextSettlement);
+  });
+  const factions = live.powerStructure.factions.map((f) => (hide.includes(f.faction) ? { ...f, hidden: true } : f));
+  return { ...live, powerStructure: { ...live.powerStructure, factions } };
+};
+const h5bForms = (name) => [...new Set([name.toLowerCase(), snake(name), slugifyEntity(name), stablePart(name)])];
+
+describe('H5b: no field of a served record carries a form of a name the page withholds; a person\'s own id is such a field', () => {
+  it('H5b, the class: each writer of a person on the maker\'s screen, a power hidden after: no road serves a form of its name; the controls as they stand', async () => {
+    const { DENSITY_LAW_CONFIG_KEY, REGISTER_VII_DENSITY_LAW_VERSION } = await import('../../src/domain/density/densityLaw.js');
+    const law = { ...H5BTOWN(), config: { [DENSITY_LAW_CONFIG_KEY]: REGISTER_VII_DENSITY_LAW_VERSION } };
+    const cases = [
+      ['a made town', H5BTOWN(), 'Ashen Lattice', [['ADD_NPC', 'npc.Ashen Lattice Envoy', { role: 'envoy' }], ['ADD_NPC', 'npc.Tob Lark', { role: 'miller' }]]],
+      ['the product\'s town', await h5bProductTown(), 'Elder Council', [['ADD_NPC', 'npc.Elder Council Envoy', { role: 'envoy' }], ['ADD_NPC', 'npc.Tob Lark', { role: 'miller' }]]],
+      ['a made town, the role\'s writer', H5BTOWN(), 'Ashen Lattice', [['ASSIGN_NPC_TO_ROLE', 'npc.Ashen Lattice Agent', { role: 'agent' }]]],
+      ['a made town under the law, the founder', law, 'Cinder Vow', [['ADD_FACTION', 'faction.Cinder Vow', {}]]],
+    ];
+    const found = [];
+    const controls = [];
+    for (const [label, base, power, lines] of cases) {
+      const rec = await h5bMade(base, lines, [power]);
+      expect(rec.npcs.filter((n) => !base.npcs.some((b) => b.id === n.id)).length, `${label}: the people added`).toBeGreaterThan(0);
+      const s = await serve(rec, {});
+      expect(allRoads(s).map(([l, v]) => [l, v === undefined]), `${label}: every road served`).toEqual(allRoads(s).map(([l]) => [l, false]));
+      for (const [l, v] of allRoads(s)) if (said(v, h5bForms(power)).length) found.push(`${label}: ${l}`);
+      // the control: the power public serves its name, as it may
+      const pub = await serve(await h5bMade(base, lines, []), {});
+      for (const [l, v] of allRoads(pub)) if (!said(v, [power.toLowerCase()]).length) controls.push(`${label}: ${l}`);
+    }
+    expect(found, 'a form of the hidden name, by case and road').toEqual([]);
+    expect(controls, 'the control, the power public: a road that does not serve the name').toEqual([]);
+    const plain = await serve(await h5bMade(H5BTOWN(), [['ADD_NPC', 'npc.Tob Lark', { role: 'miller' }]], ['Ashen Lattice']), {});
+    expect(allRoads(plain).map(([l, v]) => [l, said(v, h5bForms('Ashen Lattice'))]).filter(([, w]) => w.length), 'the control, a plain name').toEqual([]);
+  }, 600_000);
+});
