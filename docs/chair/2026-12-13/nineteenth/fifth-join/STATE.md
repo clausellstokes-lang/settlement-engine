@@ -31,13 +31,145 @@ errors and 40 warnings, each exit 0 and equal to FIFTH JOIN 2's. Sent to the cha
 | `tests/lint/sovereigntyLightingContract.walker.test.js` | the census 4,248 against 3,996 | AS CLASSED: the lighting census, held for the one signing (N-66 point 2 (b), N-73 point 4 (b)) |
 | the same walker | THE PARK-DEBT ARM, 109 against the ceiling 106 | NAMED BY NO TABLE: JOIN CURES 1's unit 3 left it at 106 on its base `c1c205e7c6`; the three more came on the join with merges 3, 4, 6 and 7, whose runs did not hold this walker. Which lane, a glance does not tell |
 
-## RESUME PLAN (FIFTH JOIN 3; a successor starts here alone)
+## THE ONE SET OF RUNS (on `739d33936a`, the joined tree after merge 8; 20:39 UTC to 23:47 UTC)
 
-1. As FIFTH JOIN 1's plan, step 1. Then read this section, and the record's entries newer than N-80 that name the join.
-2. MADE: merge 8 (above), pushed with this STATE. JOIN CURES 2 is cut at the tip that holds it.
-3. NEXT: THE ONE SET OF RUNS on the joined tree, as FIFTH JOIN 2's RESUME PLAN point 3 lists the directories, with
-   `tests/architecture/`; the reds in one table by file, each classed by the tables above and JOIN CURES 1's unit 7 (its
-   STATE); a red no table names gets one line. Then each lane an entry of the chair names by sha.
+Each directory whole, one run at a time, each to its own log through `scripts/gate-tail.sh`. Classed by the tables of
+FIFTH JOIN 1 and 2 and JOIN CURES 1's unit 7 (its STATE), by N-66, N-73, N-74, N-78, N-80 and N-85: a red already classed
+is named by its class and NOT MEASURED AGAIN; a red no table names has one line (N-77; this seat's start file), its lane
+said where a glance tells (which merge changed the file), and no more. No test file of any line below marked "a glance"
+was changed by any merge of the join unless the line says so.
+
+| run | files | red files (tests) |
+|---|---|---|
+| `tests/lint` (20:39 to 20:58) | 240 | 28 (59) |
+| `tests/security` (20:58 to 21:21) | 211 | 3 (3) |
+| `tests/architecture` (21:21) | 25 | 1 (1) |
+| `npm run build` (21:21) | | exit 0 |
+| `VERIFY_DIST=1` on `tests/build` (21:21 to 21:26) | 75 | 7 (16) |
+| `tests/config`, `tests/helpers`, `tests/joins` | 10, 4, 38 | 0 |
+| `tests/copy` | 23 | 2 (3) |
+| `tests/design` | 44 | 5 (6) |
+| `tests/foundry` | 10 | 2 (2) |
+| `tests/pdf` | 97 | 2 (2) |
+| `tests/ui` (21:34 to 22:00) | 227 | 3 (3) |
+| `tests/lib` | 193 | 1 (1) |
+| `tests/components` (22:01 to 22:19) | 547 | 12 (17) |
+| `tests/generators` (22:19 to 23:00) | 476 | 28 (43) |
+| `tests/domain` (23:00 to 23:47) | 1,459 | 17 (22) |
+| `tests/fixtures` | 0 test files | not run |
+
+### The reds by file, classed
+
+AS CLASSED, NOT MEASURED AGAIN:
+- HELD FOR THE ONE SIGNING (N-66 point 2 (b), N-78 point 3 (b)): `domainAnyCastBaseline` 4; `institutionTable.walker` 1,
+  `proseFamilyContract.walker` 3, `newsHeadlineContract.walker`, `newsVoiceContract.walker` (the engine step's rows);
+  `proseCorpusBytes` 2; `proseNumerics` 3; `writerReach.walker` 9 and `observedShapeReaders.walker` 5 (signed sets);
+  `sovereigntyLightingContract.walker`'s census (4,248 against 3,996); `deepCraftKillList` 2; `dossierWordsHold`,
+  `dossierDeviceCeilings` (the look's list); `safetyReaderBytes` (N-78 point 4); `landingFixtureFreshness` 2.
+- THE BASE'S OWN (FIFTH JOIN 1's table): `proseWiringCensus.walker` 9, `proseComposed.walker` 1,
+  `styleShorthandLonghand.walker` 1, `siteCoherenceRatchet` 1, `ledgerCitationIntegrity` (a branch this container does
+  not hold), `tuningRegister.walker` 3 (two the base's, one the look's: JOIN CURES 2), `foundryWorldModule` 1; in
+  `tests/build` the base's six (`engineBundleReplay` 3, `engineServiceCore` 1, `engineServiceStoreParity` 4,
+  `generationWorkerLazy` 1, `tableClerkLazy` 1, `vendorPdfLazy` 4: the three first-paint budgets and the engine chunk).
+- FOR JOIN CURES 2 (N-78 point 3 (a), N-80 point 1 (b), N-85 point 1): `negativeAssertionAnchor.walker` (29),
+  `mutationCoverageManifest` (11), `poolDominance.walker`, `ruinFilterRoster.walker` 2, `samenessCensus.walker`,
+  `sourceCitationIntegrity.walker`, `noLegacyFactionReaders.walker` arm 2 (`batch.js`, f2's), `presumedThings.walker` 2
+  (the doors'), the park-debt arm (109 against 106).
+- MERGE ROWS OF FIFTH JOIN 2: `factLayers.walker` (`ConfigurationPanel.jsx` held; `PowerRegister.jsx` the houses');
+  `economyReadModelCoverage.walker` (the samples' registry, the houses' and the people's); `houseDescReadCensus`
+  (20 against 19, the houses'); `organicHousesTowns` CONDITION 7 and `organicPeopleTowns` (the meetings').
+
+NAMED BY NO TABLE, ONE LINE EACH:
+- `tests/lint/entropyRootCensus.walker.test.js`: the `rngSeed` census 74 lines in 32 files against 73 in 31: THE DOORS'
+  (merge 6; DOORS 27 S1's `src/lib/exportSeedStrip.js`, the one file of `src` the join adds the word to).
+- `tests/lint/moduleScopeCwdRatchet.test.js`: `tests/build` carries 30 module-scope working-directory roots against 29
+  banked: JOIN CURES 1's (merge 8; its new `tests/build/supplyTablesLazy.test.js`, line 28).
+- `tests/lint/noLegacyFactionReaders.walker.test.js` arm 1: three legacy faction reads in
+  `src/components/organic/proving/PowerRegister.jsx`: THE HOUSES' (merge 3 added the file).
+- `tests/security/playerFilesAtRest.test.js` (f): the census of feeds names one file it does not account for. Neither
+  that file nor the test changed since the fourth join; a glance does not tell. (Particulars, if any are owed, by message.)
+- `tests/security/tieTextNamesNoWithheldTitle.test.jsx`: its NOT VACUOUS floor, 9 against 10 (a liveness count over
+  births, not a find). The test unchanged since the fourth join; births move with the trunk's engine step.
+- `tests/architecture/printedTradeListsRoute.test.js`: one raw read of the trade lists on a printing surface,
+  `src/components/organic/proving/EconomicsLedger.jsx:372`: THE LOOK'S (the file changed by merges 1 and 2 alone).
+- `tests/copy/sectionHelp.test.js`: five help keys each worn by two headers (institutions, services, supplyChains,
+  rulers, npcs): THE LOOK'S TWINS beside the live tabs (`EconomicsLedger` by merge 1; `InstitutionsRoll`,
+  `PowerRegister`, `ServicesBill` by merge 3, the houses'; `PeopleRoll` by merge 4, the people's).
+- `tests/copy/voiceMechanics.test.js` (2): JSX debt in two files with no baseline row, 6 against 0:
+  `LookSectionList.jsx` 5 (the look's, merge 1), `LookRailMount.jsx` 1 (the frame's, merge 7).
+- `tests/design/organicVoice.test.jsx`: the frame's sample `look-frame-rail-under-city` prints one voice its list does
+  not expect: the frame's page (merge 7); a glance does not tell whether the voice is the people's (merge 4).
+- `tests/foundry/journalChainStateIsTheCards.test.js`: r2r-hamlet-0's grain chain reads "supply disrupted" where the
+  case asks "impaired": f2's word (merge 2; E-130 point 3), the kind JOIN CURES 1's unit 5 re-aimed in a sibling file.
+- `tests/ui/verbLineTarget.test.js` (4): `look-rail.css` sets a verb's height outside the kit's sheet: THE MEETING'S, the
+  frame's sheet (merge 7) with f2's rule (merge 2).
+- `tests/lib/instantWorld/mundaneRealmAcceptance.test.js`: the recorded twin census drifts by one in four figures:
+  births; the test unchanged since the fourth join. Held; nothing recorded again.
+- `tests/pdf/pdfCureChainVenture.test.jsx`: seed `pdfcure-city-16` no longer births its abandoned salt works: births.
+- `tests/pdf/whoRunsThisTownDm.test.jsx` and `tests/components/whoRunsThisTownPanel.test.jsx` (2): the DM layer's
+  panel reads false where its premise asks true: a glance does not tell.
+- `tests/components/doorSites.walker.test.js`: `DefenseTab.jsx` and `DefenseSecurity.jsx` ask the door and stand in no
+  table: THE DOORS' (merge 6 changed both).
+- `tests/components/institutionProvenanceBadges.test.jsx`: the pill still asked for "you, the living world, or a
+  dependency": THE DOORS' sentence (merge 6, `src/copy/sectionHelp.js`), the test not re-aimed. N-90 point 3 (a)
+  rewords that pill again.
+- `tests/components/publicProseEquality.test.jsx`: soak1k-5, one tie line on the owner's player view not on the shared
+  page: a glance does not tell.
+- `tests/components/dossierPhoneFloorAllViews.test.jsx` (2) and `phoneChromeFloor.census.test.js` (2, its liveness
+  floor 1,942 against 2,000 and a surface off its registry): a glance does not tell.
+- BIRTHS MOVED, frozen seeds and golden rows, the kind "For the joiner" row 31 names (the trunk's engine step moves
+  what every town is born with), held, not measured: in `tests/components` `bar2ServicesRows`, `crisisStoppedRows`
+  (2), `displayEconStoresFacetTimber`, `pdfCureIncomeMixServed` (2), `magicMeasuresApart`, `tailDisplayCivicBatch2`;
+  in `tests/generators` all 28 files (43 tests): golden rows moved 41 of 41 (`pipelinePinnedMode` 3,
+  `pipelinePinnedChoosers` 2, `powerEconomyFreshness`, `rosterFinalUnderHeldRoster`, `nameHeldThroughAssembly`),
+  `generationForkCensus` 2, `hookThemeDraws` (2,132 against 2,144), `x46NpcBand` (60 worlds), liveness anchors gone
+  from seed towns (`bar2People2Trade` 2, `bar3People2Rows`, `bar3PeopleTies` 2, `bar2PeoplePowers` 3,
+  `titleLinesClaimTheTrade`, `powersReadTheRosterP31`), and seed cases (`blocLineSharedPower`,
+  `conflictRelationsTwin`, `fenceWordOfMouthTavern`, `seatKeeperContender`, `tailDefeconCatalogueCommodities`,
+  `tailDefeconExportSide`, `tailDefeconMadeListWhole`, `tailTies2Batch1` 2, `tailTies4Batch2`,
+  `goalSentencesOnceInTown` 7, `holderTitleForms`, `institutionBudgetPromise`, `bar4ScenePresumption`, `bar8People`).
+- `tests/domain/guidanceRegistry.walker.test.js`: the census of native `title=` 503 against 486: THE LOOK'S TWINS AND
+  THEIR LANES at a glance (lines with `title=` added in `src` by merge 1, 30; merge 3, 6; merge 4, 5; merge 7, 9; the
+  Create page's and the doors' each about even).
+- `tests/domain/titleKeyDoor127.test.js`: one read of printed words outside the door,
+  `src/components/organic/proving/peopleView.js`: THE PEOPLE'S (merge 4 changed the file).
+- `tests/domain/display/dossierViewModel.test.js`: a line asked to read "impaired" reads otherwise: f2's word (merge 2),
+  as `journalChainStateIsTheCards` above.
+- `tests/domain/editWorldFactResources.test.js` (2), `mergeLadderHeldKeys.test.js` (4), `worldFactRederive.test.js`:
+  the world-fact edits' figures "measured at this landing" moved: a glance does not tell.
+- BIRTHS MOVED in `tests/domain`, as the line above (held, not measured): `bar3Defecon2Lines`, `birthKindsLaw`,
+  `crisisRenameCascade` (its anti-vacuity count 0), `display/tensionCause`, `faultsBirth` (6 of 6 river towns),
+  `intentAtlasSoakDistiller`, `threatRowsTrueUnderBand`, `tonightOwnGoal`, `townCartographyCalibration` (2),
+  `voices/voicePlan`.
+- `tests/domain/supplyLineWord.test.js`: AS CLASSED (FIFTH JOIN 1's merge 2: the meeting of f2 with the engine step).
+
+### FIRST PAINT, by `tests/build/vendorPdfLazy.test.js`'s own three functions (a scratch tool outside the repository)
+
+| tree | raw | gzip | Brotli |
+|---|---|---|---|
+| the base `cdd43784ba` (FIFTH JOIN 1's figure; the three budgets 1,175,492 / 373,999 / 313,994 already passed) | 1,222,187 | 390,994 | 327,660 |
+| merge 5's tree `64be8dc12a` (FIFTH JOIN 1's figure) | 1,428,774 | 449,142 | 372,281 |
+| THE JOINED TREE `739d33936a`, 8 chunks | 1,222,581 | 391,135 | 327,745 |
+| MOVED, base to joined | +394 | +141 | +85 |
+
+The supply tables are out of first paint (JOIN CURES 1's unit 1); raw equals that unit's own figure. Nothing recorded
+again; the budgets stay red as at the base, for the one signing.
+
+## RESUME PLAN (FIFTH JOIN 3; CLOSED after the runs, 2026-12-13; a successor starts here alone)
+
+1. As FIFTH JOIN 1's plan, step 1. Then read this section, and the record's entries newer than N-93 that name the join.
+2. MADE: merge 8 (JOIN CURES 1's lane), pushed `739d33936a` at 20:39 UTC; JOIN CURES 2 is cut there (N-85, N-87).
+3. MADE: THE ONE SET OF RUNS, every directory FIFTH JOIN 2's plan lists and `tests/architecture/`, the table above.
+   Nothing recorded again; nothing cured.
+4. NEXT, NAMED TO THE JOINER BY SHA (read on the record at `707119f5e4` at 23:50 UTC): MERGE 9,
+   `lane/tabs-build-2026-12-13` at `24ade437cb5b8ae2c0528929d21be0539f32df2a`, and MERGE 10,
+   `lane/join-cures-2-2026-12-13` at `02eb03e6b021d1d83eaec3ca7cc689f7c544ae7a`, in the order the joiner finds cheaper
+   (N-96 point 4; A TAB'S SWITCH STAYS HELD); MERGE 11, `lane/site-page-signin-2026-12-08` at
+   `f86a2b73278d20967688b24e978bd7fc634403d6` (N-97 point 3: a conflict in a file of the product is a stop, said with
+   the file's name). Each read by name first. After each merge, its own test files by name and the push; a red of the
+   table above is named by its line and not measured again. Then each lane a later entry names by sha.
+5. The scratch first-paint tool is lost with this container: it copies the three functions named above and sums size,
+   gzip 9 and Brotli 11 over the entry's static closure.
 
 # FIFTH JOIN 2: STATE (kept current at every push; FIFTH JOIN 1's sections below are left as they were)
 
