@@ -1,3 +1,70 @@
+# SOUTH ASIAN BUILD 6: STATE
+
+- **`git rev-parse HEAD` at seating:** `a9de5b2fd6ec22a56ee4c5f9fa92819ea2abe587` (SOUTH ASIAN BUILD 5's close, read by
+  name and checked letter for letter at 13:55 UTC on 2026-12-13).
+- **Seat:** SOUTH ASIAN BUILD 6, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), THE
+  CULTURES' BUILDER, by pointer. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-6.txt` on the
+  record at `fbbb84ceef63`, its sha256 `a88cf278...8236b8c` matched; COMMON-NINETEENTH; START-SOUTH-ASIAN-BUILD-5; N-34
+  points 5 and 6, N-36 point 3, N-38 point 8, N-39 points 3, 4 and 5, N-40 points 3 and 4, N-41 points 6 and 7.
+- **Written:** 14:53 UTC on 2026-12-13 (STEP 1; the 18 pinned).
+
+## STEP 1, THE BASE (13:55 to 14:51 UTC; sent to the chair, asking nothing)
+
+| gate or test, by name through `sh scripts/gate-tail.sh` | figure at the base `a9de5b2fd6ec` |
+|---|---|
+| `npm ci` | exit 0 |
+| `npm run typecheck:ratchet` | exit 0; 167, ceiling 167 |
+| `npm run typecheck:domain:strict` | exit 0; 1113, ceiling 1113 |
+| `npm run lint` | exit 0; 0 errors, 40 warnings |
+| the named set: both walkers (`presumedThings`, `presumptionClasses`), the leaf's, `churchLinesU1c`, the seam's, the guarantee's (`doorFormsWithheld`), `gateTwoPredicates`, the meat lines', the three cells' pin (`namingTwoCells`), `personRenameHeldForms` | 10 files, 139 of 149; the 10 red are "C dp-hamlet-8" (the base's) and 9 of the 18 signed holder cases |
+| THE HOLDERS, 137 files by this seat's rule (every test that imports the gate, the leaf, the honorifics, the chain need, the description's twins, the print record or the culture's resolver; every test holding a druid word; every test naming the Norse-inspired beside a church word; the named set) | 2,448 of 2,532 (13 skipped or todo); 71 red cases in 35 files |
+| the 35 red files run again at `2a9700690` (the base of the druid unit), in a worktree outside the repository | 53 of the 71 red there too, case for case; THE OTHER 18 ARE EXACTLY THE 18 SIGNED HOLDER CASES (green at `2a9700690`, red at the base) |
+
+THE BASE'S REDS, 53 by name (kept in this seat's scratch as `reds-2a97.txt`; by file): `observedShapeReaders.walker` 5,
+`proseWiringCensus.walker` 9, `ruinFilterRoster.walker` 2, `proseComposed.walker` 1, `proseFamilyContract.walker` 3,
+`samenessCensus.walker` 1, `mergeLadderHeldKeys` 4, `editCorpusRatchet` 3, `dossierProseManifest` 3, `pipelinePinnedMode` 3,
+`pipelinePinnedChoosers` 2, `generationForkCensus` 2, `voiceMechanics` 2, and one each in `faceHonorificsHolder`,
+`storedTitleHonorific127`, `worldFactRederive`, `bar3People2Rows`, `bar8People`, `hookThemeDraws`, `powerEconomyFreshness`,
+`mundaneRealmAcceptance`, `espionageDormancyFence`, `generatorGoldenMaster`, `playerFilesAtRest`, `personRenameHeldForms`
+("C dp-hamlet-8") and `displayEconStoresFacetTimber` (its KEEP row `r2s-under_siege-metropolis-3`, red at `2a9700690` too,
+which the predecessor's druid table did not list). THE PREDECESSOR COUNTED 40 + 12 = 52 over its 131 files; this seat's
+rule reaches 137 files and 53: the one more is in a file this seat's rule adds; its list was not kept, so which is not said.
+
+## THE 18 SIGNED HOLDER CASES PINNED AGAIN (N-39 point 3 (c), N-41 point 6 (b); built 14:38 to 14:52 UTC)
+
+ONE COMMIT, tests alone, nothing else in it but this note. Each case pinned to the line the tip prints, as SOUTH ASIAN
+BUILD 5's STATE tables it old beside new (below, under its druid and Norse-inspired sections). Where a case's title said
+a thing the tip no longer holds ("the six print as stored", "the church's list stands at the six", "the two predicates
+agree"), the title says what the tip holds; the cultures that left a list are named in a list of their own in the test
+(`DRUID_LEFT`, `CHURCH_LEFT`), so that the next leaving moves its culture alone.
+
+THE DATED NOTE, 2026-12-13, case by case, the signing each rests on:
+
+| file > case (title at the base) | rests on |
+|---|---|
+| `faceHonorifics.test.js` > "every (culture, title) reads exactly its pinned forms" | both: the 10 druid cells (N-39 point 3 (c)) and the Norse-inspired abbot's 2 (N-41 point 6 (b)) |
+| `displayEconFlowsMagicFood.test.jsx` > KEEP row (`r2r-metropolis-37`) | N-39 point 3 (c) |
+| `displayEconStoresFacetTimber.test.jsx` > NOT row and TWIN row (`r2r-city-57`), 2 cases | N-39 point 3 (c) |
+| `foodMagicChannelPrint.test.js` > "a gap CLOSED by magic ..." and its CONTROL, 2 cases | N-39 point 3 (c) |
+| `churchLinesElsewhere.test.js` > "germanic", "latin", "slavic", "greek: every line prints as stored", 4 cases | N-39 point 3 (c) |
+| `churchLinesElsewhere.test.js` > "norse: every line prints as stored" | both: the druid's six lines (N-39) and the church's (N-41); it now reads "prints as a town of the five prints it" |
+| `churchLinesElsewhere.test.js` > "the services leaf: ... a Germanic town as stored" | N-39 point 3 (c) |
+| `gateTwoPredicates.test.js` > "today the two predicates agree ..." | both: the druid's list (N-39) and the church's list without the Norse-inspired (N-41) |
+| `houseNamesSeam.test.js` > (b) | N-39 point 3 (c) |
+| `chainNeedCultureWord.test.js` > CL-2 "the six European ones ... as stored" | N-41 point 6 (b) |
+| `churchLinesU1c.test.js` > "the six and a record with no culture print the stored line" | N-41 point 6 (b) |
+| `druidListNarrowed.test.js` > "the church's list stands at the six" and "the five cultures the list leaves ... keep the church's", 2 cases | N-41 point 6 (b) |
+
+ONE LINE BESIDE THEM, NAMED FOR THE CHAIR: `faceHonorifics.test.js` > "names only canonical cultures ..." counts the pinned
+table's cells, 67; with the 12 cells pinned it counts 79. It is the same signed table's size (the ten cells and the two),
+not a holder of its own; it was green before and after. If the chair reads it otherwise, it is the one line to take back.
+
+PROOF. The 18 red at the base and green at `2a9700690` (above); green after, the 10 files 70 of 71 (the one red the base's
+Timber KEEP row). PLANT: the gate with the Norse-inspired put back on the church's list and the Germanic-inspired on the
+druid's: 9 cases red over the 7 domain files; taken out, `churchWordCultures.js` sha256 `c8eea1b1...6f1f54ee` before and
+after. No source file changes. THE BASE'S 53 REDS: the 25 red files this commit does not touch are not edited, and the 10
+it touches hold the one base red, so the 53 stand equal (run again after the push: below).
+
 # SOUTH ASIAN BUILD 5: STATE
 
 - **`git rev-parse HEAD` at seating:** `d2843adde51583764ca064aa1f5a0ab309322319` (SOUTH ASIAN BUILD 4's close, read by

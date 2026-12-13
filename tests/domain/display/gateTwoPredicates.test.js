@@ -26,10 +26,17 @@ describe('THE GATE\'S TWO PREDICATES (N-19 point 6)', () => {
     expect(DRUID_TITLES).toEqual(['the archdruid']);
   });
 
-  test('today the two predicates agree on every culture and on a record with no culture: no printed line moves', () => {
-    expect(DRUID_WORD_CULTURES).toEqual(CHURCH_WORD_CULTURES);
-    for (const c of EVERY) expect(druidWordsHeld(town(c)), c).toBe(churchWordsHeld(town(c)));
+  // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6) to what the tip holds: the druid's list narrowed to the Celtic-inspired
+  // (signed, N-39 point 3 (c)); the church's list without the Norse-inspired (signed, N-41 point 6 (b)).
+  test('the two predicates: the druid\'s list holds the Celtic-inspired alone, the church\'s list the cultures that keep its words; both hold a record with no culture', () => {
+    expect(DRUID_WORD_CULTURES).toEqual(['celtic']);
+    expect(CHURCH_WORD_CULTURES).toEqual(['germanic', 'latin', 'celtic', 'slavic', 'greek']);
+    for (const c of [...EVERY, 'norse']) {
+      expect(druidWordsHeld(town(c)), c).toBe(c === 'celtic');
+      expect(churchWordsHeld(town(c)), c).toBe(CHURCH_WORD_CULTURES.includes(c));
+    }
     expect(druidWordsHeld({})).toBe(true);
+    expect(churchWordsHeld({})).toBe(true);
     expect(druidWordsHeld(town('mixed'))).toBe(false);
   });
 

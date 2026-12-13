@@ -13,6 +13,8 @@ import { churchLineShown } from '../../../src/domain/display/churchLinesElsewher
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 const SIX = ['germanic', 'latin', 'celtic', 'norse', 'slavic', 'greek'];
 const town = (culture) => ({ config: { culture } });
+/** The cultures of the six that left the church's list (N-31 point 2 (e)). */
+const CHURCH_LEFT = ['norse'];
 /** The family the measure counted (sa-leaks.mjs's church list). */
 const CHURCH_WORD = /\b(church(es)?|parish(es|ioners?)?|cathedrals?|abbots?|abbess(es)?|bishops?|tithes?|clergy|confess(ion|ed)|godparents?|pulpit|chaplains?|indulgences?|sacrament(s|al)?|druid(s|ic)?|archdruid)\b/i;
 
@@ -46,10 +48,16 @@ describe('U1c (a): the writers no ruling named print the plain words in a town o
       expect(shown).not.toMatch(CHURCH_WORD);
     }
   });
-  test('the six and a record with no culture print the stored line', () => {
-    for (const [stored] of ROWS) {
-      for (const culture of SIX) expect(churchLineShown(stored, town(culture))).toBe(stored);
+  // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6) to the line the tip prints: the Norse-inspired left the church's list
+  // (signed, N-41 point 6 (b)) and prints the line a town of the five prints; the rest of the six as stored.
+  test('the cultures of the six that keep the church\'s words, and a record with no culture, print the stored line; the Norse-inspired prints the five\'s', () => {
+    for (const [stored, lines] of ROWS) {
+      for (const culture of SIX.filter((c) => !CHURCH_LEFT.includes(c))) expect(churchLineShown(stored, town(culture))).toBe(stored);
       expect(churchLineShown(stored, {})).toBe(stored);
+      for (const culture of CHURCH_LEFT) {
+        expect(churchLineShown(stored, town(culture))).toBe(churchLineShown(stored, town('south_asian')));
+        expect(lines).toContain(churchLineShown(stored, town(culture)));
+      }
     }
   });
 });

@@ -36,11 +36,13 @@ async function born(culture, seed) {
 const needLines = (town) => (town.economicState?.activeChains || []).map((/** @type {any} */ c) => chainNeedLine(c, town)).filter(Boolean);
 
 describe('CL-2: the chain-need label follows the town\'s culture', () => {
-  it('the label is read at print: the five cultures outside Europe print the temple; the six European ones, and no culture, as stored', () => {
-    for (const culture of ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe']) {
+  // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6) to the line the tip prints: the Norse-inspired left the church's list
+  // (signed, N-41 point 6 (b)) and prints the temple, as the five do.
+  it('the label is read at print: the five cultures outside Europe, and the European ones that left the church\'s words, print the temple; the rest, and no culture, as stored', () => {
+    for (const culture of ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'norse']) {
       expect(chainServiceShown('cathedral repairs', { config: { culture } }), culture).toBe('temple repairs');
     }
-    for (const culture of ['germanic', 'latin', 'celtic', 'norse', 'slavic', 'greek']) {
+    for (const culture of ['germanic', 'latin', 'celtic', 'slavic', 'greek']) {
       expect(chainServiceShown('cathedral repairs', { config: { culture } }), culture).toBe('cathedral repairs');
     }
     expect(chainServiceShown('cathedral repairs', {}), 'a record that names no culture').toBe('cathedral repairs');

@@ -87,6 +87,20 @@ const STORED = Object.freeze([
   'Close-built stone houses below the church, a single defended gate', // spatialGenerator.js:361
 ]);
 
+/** The cultures of the six that left the druid's list alone (N-19 point 6 (a), N-31 point 2 (d)), and the culture that left
+ * the church's list too (N-31 point 2 (e)). */
+const DRUID_LEFT = ['germanic', 'latin', 'slavic', 'greek'];
+const CHURCH_LEFT = ['norse'];
+/** The druid's six lines of STORED as a culture the druid's list left prints them. */
+const GROVE_WORDS = Object.freeze({
+  'Druidic consultation': 'Counsel on the land',
+  "A council of senior druids who govern their circle's relationship with the settlement around it.": "A council of senior grove keepers who govern their circle's relationship with the settlement around it.",
+  'Druids gathered in a circle and rooted to the country around them.': 'Grove keepers gathered in a circle and rooted to the country around them.',
+  "Naresh Dutta still keeps Dharmaraj Acharya's hours and the archdruid's ledger format.": "Naresh Dutta still keeps Dharmaraj Acharya's hours and the grove keeper's ledger format.",
+  'Druidic cultivation supplements depleted farmland': 'The grove keepers\' cultivation supplements depleted farmland',
+  druidic: 'grove',
+});
+
 describe('U1: every traced line prints its plain word in a town of the five, and as stored in the six', () => {
   test('each line holds a church or druid word as stored (the measure is not vacuous)', () => {
     expect(STORED.filter((l) => !CHURCH_WORD.test(l))).toEqual([]);
@@ -94,8 +108,17 @@ describe('U1: every traced line prints its plain word in a town of the five, and
   test.each(FIVE)('%s: no line prints a church or druid word', (culture) => {
     expect(STORED.map((l) => churchLineShown(l, town(culture))).filter((l) => CHURCH_WORD.test(l))).toEqual([]);
   });
-  test.each(SIX)('%s: every line prints as stored', (culture) => {
-    expect(STORED.map((l) => churchLineShown(l, town(culture)))).toEqual([...STORED]);
+  // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6), each to the line the tip prints: the cultures the druid's list left print
+  // its six lines in the grove words (signed, N-39 point 3 (c)); the Norse-inspired, which left both lists, prints every line
+  // as a town of the five prints it (signed, N-39 point 3 (c) and N-41 point 6 (b)); the Celtic-inspired prints as stored.
+  test('celtic: every line prints as stored', () => {
+    expect(STORED.map((l) => churchLineShown(l, town('celtic')))).toEqual([...STORED]);
+  });
+  test.each(DRUID_LEFT)('%s: every line prints as stored, save the druid\'s, which print the grove words', (culture) => {
+    expect(STORED.map((l) => churchLineShown(l, town(culture)))).toEqual(STORED.map((l) => GROVE_WORDS[l] ?? l));
+  });
+  test.each(CHURCH_LEFT)('%s: every line prints as a town of the five prints it', (culture) => {
+    expect(STORED.map((l) => churchLineShown(l, town(culture)))).toEqual(STORED.map((l) => churchLineShown(l, town('south_asian'))));
   });
   test('a record that names no culture prints as stored; a template keeps its names', () => {
     expect(STORED.map((l) => churchLineShown(l, {}))).toEqual([...STORED]);
@@ -118,13 +141,15 @@ describe('U1: the print leaves', () => {
     availableServices: { religious: [{ name: 'Full religious coverage', desc: INSTITUTION_SERVICES['Parish churches (10-30)']['Full religious coverage'].desc, institution: 'Parish churches (10-30)' }],
       other: [{ name: 'Druidic consultation', desc: 'Advise city authorities on ecological matters.', institution: 'Elder Grove Council' }] },
   }, { audience: 'owner' });
-  test('the services leaf: a South Asian town prints the plain words; a Germanic town as stored', () => {
+  // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6) to the line the tip prints: the Germanic-inspired left the druid's list
+  // (signed, N-39 point 3 (c)), so its service prints the grove words; its church's words stand.
+  test('the services leaf: a South Asian town prints the plain words; a Germanic town keeps the church\'s words, the druid\'s in the grove words', () => {
     const sa = /** @type {Record<string, Array<{ name: string, desc: string }>>} */ (services('south_asian'));
     expect(sa.religious[0].desc).toBe('Every quarter served. Religious observance accessible to all.');
     expect(sa.other[0].name).toBe('Counsel on the land');
     const de = /** @type {Record<string, Array<{ name: string, desc: string }>>} */ (services('germanic'));
     expect(de.religious[0].desc).toBe('Every parish served. Religious observance accessible to all.');
-    expect(de.other[0].name).toBe('Druidic consultation');
+    expect(de.other[0].name).toBe('Counsel on the land');
   });
   test('the print\'s bare "Church" tag: not printed in a town of the five, printed in the six', () => {
     expect(churchTagsShown(['religious', 'church'], town('south_asian'))).toEqual(['religious']);

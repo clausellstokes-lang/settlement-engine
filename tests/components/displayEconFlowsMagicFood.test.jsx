@@ -73,7 +73,7 @@ const TWIN = /** @type {const} */ ([
 ]);
 /** [seed, tab, the true sibling that must still print] (green before and after) */
 const KEEP = /** @type {const} */ ([
-  ['r2r-metropolis-37', 'economics', 'Druidic cultivation supplements depleted farmland'],
+  ['r2r-metropolis-37', 'economics', 'The grove keepers\' cultivation supplements depleted farmland'], // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6) to the line the tip prints: the town's culture left the druid's list (signed, N-39 point 3 (c))
   ['r2r-thorp-0', 'magic', 'Reliance on magic: None'],
   ['r2r-village-25', 'magic', 'Reliance on magic: None'], // BAR2-LABELS LB1 (2026-11-15): re-keyed, as above
 ]);

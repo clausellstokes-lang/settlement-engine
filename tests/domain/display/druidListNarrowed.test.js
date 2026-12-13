@@ -18,6 +18,8 @@ import { honorificOfTitle } from '../../../src/data/faceHonorifics.js';
 
 const town = (culture) => ({ config: { culture } });
 const LEFT = ['germanic', 'latin', 'norse', 'slavic', 'greek'];
+/** Of those, the cultures that left the church's list too (N-31 point 2 (e)). */
+const CHURCH_LEFT = ['norse'];
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 const DRUID_LINES = [
   ['Druidic consultation', 'Counsel on the land'],
@@ -29,21 +31,26 @@ const DRUID_LINES = [
 ];
 
 describe('THE DRUID\'S LIST NARROWED (N-19 point 6 (a), N-31 point 2 (d))', () => {
-  test('the list holds the Celtic-inspired alone; the church\'s list stands at the six', () => {
+  // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6) to what the tip holds: the Norse-inspired left the church's list (signed,
+  // N-41 point 6 (b)).
+  test('the list holds the Celtic-inspired alone; the church\'s list holds the cultures that keep its words', () => {
     expect(DRUID_WORD_CULTURES).toEqual(['celtic']);
-    expect(CHURCH_WORD_CULTURES).toEqual(['germanic', 'latin', 'celtic', 'norse', 'slavic', 'greek']);
+    expect(CHURCH_WORD_CULTURES).toEqual(['germanic', 'latin', 'celtic', 'slavic', 'greek']);
     expect(druidWordsHeld(town('celtic'))).toBe(true);
     expect(druidWordsHeld({})).toBe(true);
     for (const c of [...LEFT, ...FIVE, 'mixed']) expect(druidWordsHeld(town(c)), c).toBe(false);
   });
 
-  test('the five cultures the list leaves print the leaf\'s grove words in a line and a title, and keep the church\'s', () => {
+  // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6) to what the tip prints: the Norse-inspired left the church's list (signed,
+  // N-41 point 6 (b)) and prints the leaf's words for the church's too.
+  test('the five cultures the list leaves print the leaf\'s grove words in a line and a title; those still on the church\'s list keep the church\'s', () => {
     for (const c of LEFT) {
       for (const [stored, shown] of DRUID_LINES) expect(churchLineShown(stored, town(c)), `${c}: ${stored}`).toBe(shown);
       expect(titleShownIn('the archdruid', town(c)), c).toBe('the grove keeper');
-      expect(churchWordsHeld(town(c)), c).toBe(true);
-      expect(churchLineShown('Tithes are collected.', town(c)), c).toBe('Tithes are collected.');
-      expect(titleShownIn('the abbot', town(c), 'male'), c).toBe('the abbot');
+      const kept = !CHURCH_LEFT.includes(c);
+      expect(churchWordsHeld(town(c)), c).toBe(kept);
+      expect(churchLineShown('Tithes are collected.', town(c)), c).toBe(kept ? 'Tithes are collected.' : 'Offerings are received.');
+      expect(titleShownIn('the abbot', town(c), 'male'), c).toBe(kept ? 'the abbot' : 'the head monk');
     }
   });
 

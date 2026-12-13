@@ -49,7 +49,10 @@ describe('THE NAMES\' SEAM (N-17 point 8 (b))', () => {
     expect(churchLineShown(stored, town('mixed'))).toBe('Gifts reach the keepers of the Plain Hall each spring.');
     // a culture with no key: the church's own phrases alone, as today
     expect(churchLineShown(stored, town('arabic'))).toBe('Gifts reach the grove keepers of the Planted Hall each spring.');
-    expect(churchLineShown(stored, town('latin'))).toBe(stored);
+    // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6) to the line the tip prints: the Latin-inspired left the druid's list
+    // (signed, N-39 point 3 (c)), so the planted druid's word prints the grove word; the Celtic-inspired keeps it.
+    expect(churchLineShown(stored, town('latin'))).toBe('Gifts reach the grove keepers of the Planted Hall each spring.');
+    expect(churchLineShown(stored, town('celtic'))).toBe(stored);
     expect(churchLineShown(stored, {})).toBe(stored);
   });
 

@@ -178,10 +178,13 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
   ]);
   /** culture → title → [masculine form, feminine form] */
   const PINS = {
-    germanic: { 'the mayor': ['Burgomaster', 'Burgomaster'] },
+    // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6), each to what the tip prints: the archdruid and the grove elder in the five
+    // cultures the druid's list left (signed, N-39 point 3 (c)); the Norse-inspired abbot's cells (signed, N-41 point 6 (b))
+    germanic: { 'the mayor': ['Burgomaster', 'Burgomaster'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'], },
     latin: {
       'the lord': ['Dominus', 'Domina'], 'the high priest': ['Pontifex', 'Pontifex'], 'the watch captain': ['Tribune', 'Tribune'],
       'the watch commander': ['Prefect', 'Prefect'], 'the garrison commander': ['Prefect', 'Prefect'],
+      'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'],
     },
     celtic: {
       'the headman': ['Chieftain', 'Chieftain'], 'the priest': ['Druid', 'Druid'], 'the elder priest': ['Druid', 'Druid'],
@@ -197,11 +200,13 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
     norse: {
       'the lord': ['Jarl', 'Jarl'], 'the headman': ['Jarl', 'Jarl'], 'the priest': ['Godi', 'Gydja'],
       'the elder priest': ['Godi', 'Gydja'], 'the high priest': ['Godi', 'Gydja'],
+      'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'],
     },
     slavic: {
       'the eldest': ['Starosta', 'Starosta'], 'the village elder': ['Starosta', 'Starosta'], 'the headman': ['Starosta', 'Starosta'],
       'the lord': ['Boyar', 'Boyarina'], 'the war-leader': ['Voivode', 'Voivode'], 'the commander': ['Voivode', 'Voivode'],
       'the garrison commander': ['Voivode', 'Voivode'], 'the governor': ['Voivode', 'Voivode'],
+      'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'],
     },
     mesoamerican: { 'the lord': ['Tlatoani', 'Tlatoani'], 'the monarch': ['Huey Tlatoani', 'Huey Tlatoani'], 'the priest': ['Tlamacazqui', 'Tlamacazqui'],
       'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'], },
@@ -215,7 +220,7 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
       'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'],
     },
     east_asian: { 'the lord': ['Daimyo', 'Daimyo'], 'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'], },
-    greek: { 'the mayor': ['Archon', 'Archon'], 'the commander': ['Strategos', 'Strategos'], 'the high priest': ['Hierophant', 'Hierophant'] },
+    greek: { 'the mayor': ['Archon', 'Archon'], 'the commander': ['Strategos', 'Strategos'], 'the high priest': ['Hierophant', 'Hierophant'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'], },
   };
   const seeds = Array.from({ length: 24 }, (_, i) => `seed-${i}`);
 
@@ -229,7 +234,7 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
       }
     }
     expect(Object.keys(FACE_HONORIFICS_BY_CULTURE).sort()).toEqual([...CULTURES].sort());
-    expect(Object.values(PINS).reduce((n, t) => n + Object.keys(t).length, 0)).toBe(67); // SOUTH ASIAN BUILD 1, U1: 47 + 4 faith titles in each of the five
+    expect(Object.values(PINS).reduce((n, t) => n + Object.keys(t).length, 0)).toBe(79); // SOUTH ASIAN BUILD 1, U1: 47 + 4 faith titles in each of the five; SOUTH ASIAN BUILD 6, 2026-12-13: + the 12 cells pinned again above
   });
 
   it('every (culture, title) reads exactly its pinned forms by gender, through the resolver and the card door', () => {

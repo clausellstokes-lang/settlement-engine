@@ -126,7 +126,7 @@ describe('THE PRINT — the channel is named whether or not a gap survives it', 
     const text = printed(asViewModel(record), record);
     expect(text, 'the section did not render its food block at all').toContain('FOOD SECURITY');
     expect(text, 'the print credits a channel the reader is never told about')
-      .toContain('druidic provision covers 60');
+      .toContain('grove provision covers 60'); // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6) to the line the tip prints: the town's culture left the druid's list (signed, N-39 point 3 (c)) (Bergdorf, Germanic-inspired)
   });
 
   it('CONTROL: a town with a real deficit prints exactly what it printed before', () => {
@@ -139,7 +139,7 @@ describe('THE PRINT — the channel is named whether or not a gap survives it', 
     const text = printed(fb, record);
     expect(text).toContain('DEFICIT');
     expect(text).toContain('% of need');
-    expect(text).toContain('druidic provision covers');
+    expect(text).toContain('grove provision covers'); // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6) to the line the tip prints: the town's culture left the druid's list (signed, N-39 point 3 (c))
   });
 
   it('CONTROL: with no caster credited, nothing is invented', () => {
