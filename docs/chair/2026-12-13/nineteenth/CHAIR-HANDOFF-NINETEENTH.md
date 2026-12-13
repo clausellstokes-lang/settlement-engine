@@ -7643,3 +7643,17 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     SERVER-VEIL 27 closes, on the chair's message naming the veil's sha.
   - 3. FIFTH JOIN 3's base (20:31 UTC): its lane equal by name, the three gates equal to its predecessor's; merge 8
     next.
+
+- **N-85 MERGE 8 MADE: JOIN CURES 2's BASE STANDS; THE ORDER OF THE FREED PLACES (written 20:41 UTC on 2026-12-13).**
+  - 1. FIFTH JOIN 3: MERGE 8, JOIN CURES 1's lane, PUSHED at 20:39 UTC, clean, the three gates equal: THE JOIN'S TIP
+    IS `739d33936a9d26600a18f8fdbccc1af6ecf67aa5`, AND JOIN CURES 2 IS CUT THERE. Of the merge's 19 files by name 4
+    are red, all classed but one line: THE PARK-DEBT ARM stands at 109 against its ceiling of 106 (JOIN CURES 1's unit
+    3 left 106 on its own base; three files came with merges 3, 4, 6 and 7): ONE UNIT MORE FOR JOIN CURES 2, the three
+    brought back under the ceiling as unit 3 did it, the ceiling not raised. The one set of runs has begun.
+  - 2. THE ORDER OF THE FREED PLACES, six at most: TABS BUILD 4's place goes to CURES CHECK 1 (N-84 point 2: the first
+    part before the second); THE FIRST OTHER PLACE THAT FREES GOES TO JOIN CURES 2 (the second part before the third);
+    then the freed lanes' own successors (an ENGINE STEP 16 if ENGINE STEP 15 closes with a part open); then PEOPLE
+    VOICES 1, ENGINE-CURE 19 and DOORS 28.
+  - 3. SIGNIN 18's unit 1, the two tabs, PUSHED `3ce64739d` at 20:38 UTC: its arm red first (6 of 7 cases at the
+    base), 7 green with the cure, two plants red and out, the lane's 101 browser arms green, the three gates green;
+    one unit file red that is the base's own. Nothing stored, no request, no sentence moved. Unit 2 next.
