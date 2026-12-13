@@ -10717,3 +10717,34 @@ The pick-up file beside this one is kept current; this file is the record of rul
     - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
     - a reader of the people's twin, before any switch of People;
     - the site's backlog.
+- **E-152 SERVER-VEIL 22'S C8 ACCEPTED BY LABEL AND ITS HASH RUN STARTED; THE BASES OF SOUTH ASIAN BUILD 1 AND LOOK
+  LEDGER 13 HELD; A CORRECTION OF THE CHAIR'S OWN; PUSH 148 LANDED (written 00:52 UTC on 2026-12-13).**
+  - 1. PUSH 148 LANDED at 00:40:27 UTC: the record's remote equal to its head at
+    `9ff8e5510421047ac49a91ef2dce8e8be071bbe3` (E-151). The hook exited 0.
+  - 2. SERVER-VEIL 22, by label only (queued 00:45:52 UTC):
+    - "C8: CURED" at `9110b73702` (pushed 00:44 UTC), red first, its plants restored, the hook at exit 0. Its STATE
+      section was read by the chair: guarantee form, and no open row in more than its label and one word. One case of
+      its arm file was made again on another hide because the cure made the old hide resolve. Its assertions are
+      unchanged, and both behaviours are still held, each by its own case. ACCEPTED, subject to the next veil reader.
+    - THE HASH RUN, from `ab0e8ee077` to `9110b73702` on both chains, started at 00:46 UTC: 116 jobs, its end expected
+      near 02:20 UTC. The seat ended its turn while it runs. The proofs and the owner's table follow it.
+  - 3. SOUTH ASIAN BUILD 1'S BASE HELD (queued 00:47:00 UTC), ACCEPTED by message at 00:47 UTC:
+    - the tip `b76ae5b5f4` letter for letter, its branch made there;
+    - the push gates at 167, 1113 and 0 errors; the two walkers 61 of 61;
+    - 31 test files that hold the files its units touch: 300 passed, 2 skipped, 1 failed. The one red is the base's:
+      the honorific holder's case for every row, on one banked city's foundling-mother face. No unit of the seat's
+      moves it.
+    - Its proof render over 120 births is running, one heavy run at a time: the 66 fresh South Asian births, 12 of
+      each of the other four cultures that are not European, and 6 Germanic as the control. U1 is next.
+  - 4. A CORRECTION OF THE CHAIR'S OWN (rule 18). `prompts/START-SOUTH-ASIAN-BUILD-1.txt` names the second walker
+    `tests/lint/presumptionClasses.test.js`. Its file is `tests/lint/presumptionClasses.walker.test.js`. The seat
+    found it and runs the right file; it was told at 00:47 UTC that the slip was the chair's.
+  - 5. LOOK LEDGER 13'S BASE HELD (queued 00:52:23 UTC; it asks nothing):
+    - the tip `c660967dd2` letter for letter;
+    - the kit's and the look's tests with their arms and the walker, 157 of 157; the two ledgers' proofs, 32 of 32;
+    - the signing tool NOT EQUAL by exactly W3b's four signed rows (E-145 point 2) and nothing else, which its unit 1
+      cures;
+    - its reds at the base those of LOOK LEDGER 9's and 8's first messages, with the edge bundles' seven guards, named
+      and not run.
+  - 6. THE COUNT IS FOUR: SERVER-VEIL 22, STAPLE BUILD 1, SOUTH ASIAN BUILD 1 and LOOK LEDGER 13. The queue is as
+    E-151 point 7 has it.
