@@ -122,6 +122,18 @@ export function markGivenBack({ userId, saveId, townId, revision = null }) {
 }
 
 /**
+ * Hold the given-back save's review basis again, at the stored row's revision (ENGINE-CURE 17): called
+ * by the read at the return off the Library right after it has put the stored row on screen through the
+ * Library's own open, whose identity reset drops the basis. The Library's list then answers the same
+ * revision for that row; off the Library no list is loaded, so the basis stands in for it. The give-back's
+ * mark (for the Library's list hook) is not touched.
+ * @param {{ userId:string, saveId:string, townId:string, revision?:string|null }} at
+ */
+export function holdReviewBasisAt({ userId, saveId, townId, revision = null }) {
+  reviewBasis = { userId: String(userId), saveId: String(saveId), townId: String(townId), revision: revision == null ? null : String(revision) };
+}
+
+/**
  * The given-back save's review basis (unit 2), only for that save with that town on screen.
  * @param {{ saveId?:unknown, townId?:unknown }} now
  * @returns {{ revision:string|null } | null}

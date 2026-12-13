@@ -2333,3 +2333,144 @@ TESTS WHOSE TEXT THIS SEAT EDITED: none that existed before it; three test files
 2. The owner's question of unit 1 stays open; unit A's rows are his to read. Nothing is built on it until his word.
 3. Named, not built: the Realm page mounts no refusal notice, so when the Realm door opens the re-derive's recorded
    sentence shows only where a notice is mounted (that door's debt).
+
+## ENGINE-CURE 17: seat started (2026-12-13 15:43 UTC)
+HEAD at seating: b8b69232d11f0a8dee733c837c4125dd91f5fe67 (the remote tip, read by name; equal to the seating
+message's). Read: COMMON-NINETEENTH whole, the start file (sha256 matched), this file's sections the start file names,
+`src/store/evictedSaveMemory.js`, `src/store/settlementPendingEditActions.js` and `src/store/authSlice.js` whole, the
+Library's reopen (`src/components/SettlementsPanel.jsx`, `src/hooks/useOwnerScopedSaves.js`) and the open it uses
+(`SettlementDetail.jsx` into `settlementSlice.hydrateFromSave`). THE UNIT: the owner's YES (E-48 point 8 (b), the
+sixth): one read of the save's row at the return off the Library.
+
+## ENGINE-CURE 17: THE MEASURE (nothing built)
+| Question | Found |
+|---|---|
+| Where the return happens, on each page | One place for every page: the auth listener's SIGNED_IN branch (`authSlice.js`), its give-back (`giveBackEvictedSave`): the edits staged while signed out move to the save, the save's id is put back, and the give-back's mark and review basis are held (`evictedSaveMemory.markGivenBack`). What it holds of the save: its id, the town's id, and the save's review revision as it stood at the eviction. Not the stored row: nothing off the Library reads it again |
+| Pages off the Library where a commit can be sent | Two: the DM Screen (the Table Ledger's "Apply them") and the generate page (the bar's "Commit"). No third: the commit's two callers (`PendingChangesBar`, `TableLedgerPanel`) are mounted on those two pages and in the Library's own detail; the gallery's world view is a public read with no commit |
+| What the Library does and where it reads the row | Its list hook, at the sign-in's owner boundary, keeps the given-back id (unless a write of the save waits in the outbox, ENGINE-CURE 14 unit 1), loads the account's list (`saves.list`), and reopens the save through its own open: `SettlementDetail` calls `hydrateFromSave(stored row)`, so the town on screen IS the stored row. The commit's existing review then compares each entry's stamp, which includes the town's content, with the town on screen: an entry over a row another device changed is refused, said, and kept; after "Review again" it is re-stamped on the stored town, so the other device's change is KEPT |
+| The read to add, and its cost | At the give-back, on a page that is not the Library: ONE `saves.list()` (the save service has no single-row read; the Library loads exactly this list at the same moment), once per return, never at a commit and never without a return. When it answers: if the page still holds that save and that town, the account is the same, the row is listed and active, and no write of it waits, the stored row is put on screen by the Library's own open (`hydrateFromSave`); the commit's existing review does the rest, in the page's existing words. Nothing is written by the read; nothing stored is added |
+| What a failed read does, chosen | Today there is no read, so the commit REPLACES the other device's change unsaid. Chosen form: while the read is owed for that town, a commit first waits for it (and makes it again once if it failed); if it still cannot be made, the commit applies nothing and writes nothing, the entries stay staged, and each page says its existing refusal ("Those entries could not be applied. They remain here for review." on the DM Screen; "Nothing was applied. The changes remain here for review." on the generate page). No new word |
+| The tool on the tip b8b69232d (the remake road, one case per process) | od, the DM Screen: both entries applied, the other device's change REPLACED, nothing said. nc, the DM Screen: applied once, nothing said. od, the generate page: REPLACED, nothing said. nc, the generate page: see the cure's rows |
+The measure was sent to the chair at 15:47 UTC (asks nothing). One fact found while building, not in the message: the
+Library's open (`hydrateFromSave`) passes the identity chokepoint, which drops the give-back's review basis; on the
+Library the list then answers the row's revision; off the Library no list is loaded. So the cure opens the stored row
+ONLY when its revision is not the one the eviction recorded, and then holds the review basis at the row's revision,
+as the Library's list would (below).
+
+## ENGINE-CURE 17: THE UNIT, THE READ AT THE RETURN OFF THE LIBRARY. BUILT.
+THE GUARANTEE (the start file's, in the lane's first reader's words): AFTER THE RETURN, ON EVERY PAGE WHERE A COMMIT CAN
+BE SENT, A COMMIT NEVER WRITES THE TOWN ON SCREEN OVER A CHANGE ANOTHER DEVICE STORED WHILE THIS PAGE WAS SIGNED OUT
+WITHOUT THE PERSON BEING TOLD FIRST. Bounded by ENGINE-CURE 14 unit 2's: A COMMIT IS REFUSED AS CHANGED ONLY WHEN THE
+STORED ROW TRULY CHANGED.
+THE BUILD (no new word; nothing stored; `src/lib/auth.js` and `supabase/` untouched):
+- `src/store/evictedSaveReturnRead.js` (new): `readSaveAtReturn(get, back)`, called by the give-back
+  (`authSlice.giveBackEvictedSave`, one line after `markGivenBack`). On the Library (the route's view is `settlements`)
+  it owes nothing: the Library makes its own read and reopen. Elsewhere it owes ONE read, `saves.list()`, made at once.
+  When it answers: if the page still holds that save and that town for that account, no write of the save waits in the
+  outbox, the row is listed and active, and the row's revision (its `timestamp`, else its `campaignState.editedAt`, as
+  the Library's list entry is read) is not the review basis the eviction recorded, the row is put on screen by the
+  Library's own open (`hydrateAiFromSave`, then `hydrateFromSave`, as `SettlementDetail` does) and the review basis is
+  held at the row's revision (`evictedSaveMemory.holdReviewBasisAt`, new; the give-back's mark untouched). Otherwise
+  the page is left as it is. The owed read is spent when it answers; a page that no longer holds that save, town or
+  account owes nothing.
+- `src/store/settlementPendingEditActions.js` `commitPendingEditsAction`: before it reads the commit's scope it awaits
+  `returnReadSettledFor(get)`: with no read owed, true at once and no read; with the read in flight, it waits; with the
+  read failed, it makes it once more. Still unread: nothing applied, nothing written, the entries stay, and the result
+  is `failed` (reason `save_unread`), which each caller says in its existing sentence.
+WHAT A PERSON MEETS (the arms' rows): another device changed the save while this page was signed out, the return on the
+DM Screen or the generate page: the town on screen becomes the stored town (the other device's change shows), the commit
+is refused and said ("Those entries could not be applied. They remain here for review." / "Nothing was applied. The
+changes remain here for review."), nothing is written; the generate page's bar "Review again", then "Commit": both
+entries are applied on the stored town, the other device's change KEPT, one row written, as this account. Nothing
+changed: the entries apply once, nothing said (as at the base).
+ARMS, `tests/ui/evictedSaveReturnRead.test.jsx` (new; the review-basis harness, `saves.list` counted and able to fail),
+red at b8b69232d (the base, in a scratch worktree, the file as committed at its second commit) and green at the cure:
+| Arm | b8b69232d | cure |
+|---|---|---|
+| "ANOTHER DEVICE CHANGED THE SAVE WHILE THIS PAGE WAS SIGNED OUT, THE RETURN ON THE DM SCREEN: ... refused and said ...; after "Review again" the change is KEPT ..." | red (REPLACED, nothing said) | green |
+| the same, THE GENERATE PAGE | red (REPLACED, nothing said) | green |
+| "the control, NOTHING CHANGED ELSEWHERE, the return on the DM Screen: the entries are applied once and nothing is said" | green | green |
+| the same, the generate page | green | green |
+| "THE READ WRITES NOTHING, and it is ONE read at the return: ..." (changed and unchanged) | red (no read: 0) | green |
+| "NO READ IS MADE WITH NO RETURN: ..." | green | green |
+| "AN ACCOUNT OTHER THAN THE ONE THAT LEFT IS GIVEN NOTHING: ... no save id, no read is made for it, and no write names the first account's save" | green | green |
+| "THE READ THAT FAILS: the read at the return and the one made again at the commit both fail; ... nothing applied, nothing written, the page says its own refusal, the entries remain" | red (REPLACED) | green |
+| "the read that fails at the return only: the commit makes it again, and the change is refused and said ..." | red (REPLACED) | green |
+THE ARMS' FILE, EDITED ONCE AFTER ITS FIRST COMMIT (79f79f91f), by this seat, before any push: the helper `staged`
+counted only entries whose status is `staged`; an entry refused as changed is kept with another status, so the helper
+read 0 for entries that remain. Before: `.filter((e) => !e?.reverted && !e?.committed && e?.status === 'staged')`;
+after: `.filter((e) => !e?.reverted && !e?.committed && e?.status !== 'applied')`. Re-run on the base after the edit:
+the same five red, the same four green.
+PLANTS (`tools/plants-ec17.mjs`, each restored; the planted files' sha256 equal before and after: `authSlice.js`
+9753180665022e5a7205a9a3a5555df00a573a76a52f344a356bd23e4edef520, `evictedSaveReturnRead.js`
+f9806091868a99c454611959f4da50ce5478e8415bd4a6de582b94ee0db2ee2c):
+| Plant | Fault | Reds |
+|---|---|---|
+| E-85 | the read taken out (the give-back makes none: the base) | both od arms, the read's count, both failed-read arms (5) |
+| E-86 | the refusal made blind (every answered read counts as unread) | both od arms, both controls, no read with no return (5) |
+| E-87 | the read made at a commit with no return before it | no read with no return; the other account's arm (2) |
+| E-88 | the read answers but the stored row is never put on screen | both od arms; the read that fails at the return only (3) |
+GATES AT THE CURE (`sh scripts/gate-tail.sh`, by name): 93 files, by search over `tests/` for every file that reads the
+auth listener or the eviction (`authSlice`, `evictSession`, `SIGNED_OUT`, `TOKEN_REFRESHED`, `evictedSave`,
+`sessionEvicted`, `onAuthChange`: 49 with this seat's arm file and `evictedSaveRenewalOrder`), every file that reaches
+the commit (`commitPendingEdits`, `PendingChangesBar`, `TableLedgerPanel`, `settlementPendingEditActions`) and every
+file that walks a route's import closure (`routeClosure`): 90 passed, 1 skipped, 2 red; 1017 tests passed, 13 skipped.
+The two reds stand at the base b8b69232d in a clean worktree, equal after: `tests/docs/docCounts.test.js` "ARCHITECTURE.md
+states the real migration count", and `tests/components/phoneChromeFloor.census.test.js` "each surface matches its
+registry row..." (its row diff equal at both, line for line). eslint on the four source files, the arm file and the
+plants tool: clean. `npm run typecheck:ratchet`: 167, ceiling 167.
+
+## ENGINE-CURE 17: THE WORDS. Not guaranteed (a person's words), old beside new
+No sentence a visitor reads was changed or added by this seat.
+- LEAVES the list, line 5: "Off the Library, a commit made after signing back in is not checked against a change
+  another device stored to that town meanwhile: it replaces that change and nothing is said. On the Library it is
+  refused, said, and the change kept." Now on the DM Screen and the generate page as on the Library: the page reads the
+  save once when you sign back in; where another device changed it, the town shown becomes the stored one, your
+  commit is refused and said, and after "Review again" your entries are applied on it and the change is kept.
+- JOINS the list (read from the code; the Library's own bound, which this unit takes the same): "15. If a commit you
+  made before the sign-out was still on its way to the save when you were signed out, a change another device stored
+  meanwhile is replaced at your next commit, without a word, on every page. (The same before this unit, on the
+  Library too.)"
+- JOINS the list (read from the code, not executed): "16. If, when you were signed out, the town on screen was a save
+  this page had not yet seen in the Library's list, signing back in on another page may show the stored town and ask
+  you to review your entries again, though no other device changed it."
+- JOINS the list (the read's own bound, executed by the failed-read arms): "17. If the save cannot be read when you sign
+  back in, and again when you commit, the commit applies nothing and says so; your entries stay, and the next commit
+  tries the read again."
+- JOINS the list (read from the code): "18. A change another device stores after you have signed back in is not
+  checked (it is line 13's case)."
+Lines 1 to 4, 6, 8 and 10 to 14 stand as ENGINE-CURE 15 and 16 wrote them; line 13 stays; lines 3 and 14 stand
+(this unit did not touch the order of events or the notice).
+
+## ENGINE-CURE 17: FOR THE OWNER (what a person meets on each page after signing back in), old beside new
+| Where | Old (b8b69232d) | New |
+|---|---|---|
+| The DM Screen, another device changed the town while you were signed out | your entries are saved over it; the other device's change is gone; nothing is said | the town shown becomes the one stored; "Those entries could not be applied. They remain here for review."; after "Review again" and "Commit" (the generate page's bar) your entries are saved and the other device's change stays |
+| The generate page, the same | the same: replaced, nothing said | the same as the DM Screen, the page's own sentence: "Nothing was applied. The changes remain here for review." |
+| Either page, nothing changed elsewhere | your entries are saved once; nothing said | the same |
+| Either page, the save cannot be read at the sign-in nor at the commit | (no read: replaced, nothing said) | nothing is saved; the page's own sentence above; your entries stay |
+| The Library | refused, said, the change kept | the same (this unit makes no read there) |
+The cost: one read of your saves list at the moment you sign back in after being signed out from another device, on a
+page that is not the Library. Nothing else reads, and nothing is read at an ordinary commit.
+
+## ENGINE-CURE 17: THE MEASURE'S TOOL AGAIN, ON THE CURE (`tools/b3StaleCommit.measure.mjs`, the remake road, unedited)
+| Row | b8b69232d (the tip before this unit) | the cure |
+|---|---|---|
+| od, the DM Screen | both entries applied; the other device's change REPLACED; nothing said | refused and said ("Those entries could not be applied. They remain here for review."); nothing written; the change KEPT. The DM Screen offers no "Review again" of its own (the tool looks for it on the page it commits from); the arms take the person to the generate page's bar, where it is offered |
+| nc, the DM Screen | applied once; nothing said | the same |
+| od, the generate page | REPLACED; nothing said | refused and said ("Nothing was applied. The changes remain here for review."); "Review again", then "Commit": both entries applied on the stored town, the change KEPT, nothing said after |
+| nc, the generate page | applied once; nothing said | the same |
+(The tool's own `leftStaged` counts only entries whose status is `staged`, so it reads 0 for entries refused and kept;
+the arms count those.)
+
+## ENGINE-CURE 17: FOR THE READER SEAT (every row this seat touched)
+| Row | Guarantee | Arms | Plants, with their reds |
+|---|---|---|---|
+| the read at the return off the Library | after the return, on every page where a commit can be sent, a commit never writes over a change another device stored while the page was signed out without the person being told first; refused as changed only when the stored row truly changed (by its revision) | `tests/ui/evictedSaveReturnRead.test.jsx`, nine arms (five red at b8b69232d) | E-85, E-86, E-87, E-88 |
+TESTS WHOSE TEXT THIS SEAT EDITED: none that existed before it; one file ADDED (its one edit after its first commit is
+named above). Source changed: `src/store/authSlice.js` (one import, one call), `src/store/settlementPendingEditActions.js`
+(the commit waits for an owed read), `src/store/evictedSaveMemory.js` (`holdReviewBasisAt`, new);
+`src/store/evictedSaveReturnRead.js` (new). No golden moved; nothing under `supabase/`; `src/lib/auth.js` untouched; no
+stored key or shape added. OPTIONAL FOLLOW-UPS, named and not built: a single-row read in the save service (the read
+loads the whole list, as the Library does); a "Review again" on the DM Screen's own Ledger (the generate page's bar
+holds it today, as before this unit); line 16 of the not-guaranteed list, executed.

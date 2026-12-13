@@ -44,6 +44,7 @@ import { activateOutboxOwner } from './outbox.js';
 import { normalizeSavedSettlementsOwnerId } from './savedSettlementsHydration.js';
 import { rememberEvictedSave, forgetEvictedSave, takeEvictedSaveFor, markGivenBack, holdsEvictedSave } from './evictedSaveMemory.js';
 import { pendingEditRevisionOf, reownEvictedDraftEdits } from './settlementPendingEditActions.js';
+import { readSaveAtReturn } from './evictedSaveReturnRead.js';
 
 // Source of truth for tier ceilings is src/config/pricing.js — TIERS.{key}.maxSize.
 // This map mirrors those ceilings so the auth-gating layer never drifts:
@@ -204,6 +205,9 @@ function giveBackEvictedSave(set, get, back) {
   // Unit 1 (ENGINE-CURE 10): the Library's list hook, mounted across the sign-in, reads this once at
   // its owner boundary and keeps the id instead of emptying it (evictedSaveMemory.takeGivenBackFor).
   markGivenBack({ userId: back.userId, saveId: back.saveId, townId: back.townId, revision: back.revision });
+  // ENGINE-CURE 17: off the Library, ONE read of the save's stored row at this return; where it
+  // answers, the stored row is put on screen by the Library's own open (evictedSaveReturnRead.js).
+  readSaveAtReturn(get, { userId: back.userId, saveId: back.saveId, townId: back.townId });
 }
 
 function alignSavedSettlementsOwner(get, nextOwnerId, { invalidate = false } = {}) {

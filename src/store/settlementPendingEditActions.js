@@ -9,6 +9,7 @@
 
 import { revertEdit } from '../domain/pendingEdits.js';
 import { evictedSaveHeldFor, givenBackReviewBasisFor } from './evictedSaveMemory.js';
+import { returnReadSettledFor } from './evictedSaveReturnRead.js';
 
 /** @typedef {() => any} StoreGet */
 /** @typedef {(recipe:(state:any) => void) => void} StoreSet */
@@ -138,6 +139,22 @@ export async function commitPendingEditsAction(set, get, selection) {
   } = await loadPendingEditModule();
   if (currentOwnerKey(get()) !== invokedOwner) {
     return ownerChangedResult({ applied: [], failed: [], receipts: [] });
+  }
+  // B3-2 (ENGINE-CURE 17): while the return's read of the save is owed for the town on screen, the
+  // commit waits for it (making it once more if it failed), so the review below compares against
+  // the stored row it put on screen. Still unread: nothing applied, nothing written; the edits stay
+  // staged and each caller says its own existing sentence for `failed`. No owed read: no read here.
+  if (!(await returnReadSettledFor(get))) {
+    const unread = pendingEditCommandScope(get(), selection);
+    const ids = unread?.intentIds || [];
+    return {
+      ok: false,
+      status: ids.length ? 'failed' : 'empty',
+      reason: 'save_unread',
+      applied: [],
+      failed: ids.map((intentId) => ({ intentId, reason: 'save_unread' })),
+      receipts: [],
+    };
   }
   const scope = pendingEditCommandScope(get(), selection);
   // An empty submit has no command identity and remains a transaction no-op.
