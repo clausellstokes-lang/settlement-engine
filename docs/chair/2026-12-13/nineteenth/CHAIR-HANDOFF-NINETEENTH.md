@@ -7687,3 +7687,33 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 3. By their builders' word, not yet read: SIGNIN 18's unit 2 `04c95bf07` (an arm alone, no product file); TABS
     BUILD 4's unit 9 `6234a6cff163` (its arm red first 3 of 7, three plants red); its unit 10 next, then its close,
     and CURES CHECK 1 in its place.
+
+- **N-87 THE READERS KEYED, (b) BY THE READING (ii): SIGNED; ENGINE STEP 15 CLOSED; JOIN CURES 2 SEATED; THE SIGN-IN'S
+  FAULT BESIDE G9 CURED (written 21:04 UTC on 2026-12-13).**
+  - 1. ENGINE STEP 15 CLOSED `BUILT 5981d8dc8eae` at 20:58 UTC, at its line, idle with nothing unpushed: (a5) held by
+    a note and an arm (its comment now cites N-76 point 4); (b) by the reading (ii) HELD AS A PATCH on the lane,
+    nothing of the product committed; (c) to a successor.
+    - (a) (b) BY THE READING (ii) IS SIGNED. The ruled change: N-78 point 5. The figure, by the seat's own tool, old
+      beside new: OF THE 720 NO ROW MOVES in any of the four readers; the 37 files that name the readers stand at 620
+      passed and 9 failed at the tip, 619 and 10 with the build: ONE HOLDER. The diff: the patch read whole by the
+      chair (three product files: `houseInputAtHand.js`, `listEntryGoods.js` with two exports,
+      `resourceGenerator.js`): a key that meets counts, else the words as before; a ground's shortage word is held
+      only where the imports hold every good it names.
+    - (b) THE ONE HOLDER, SIGNED: `bar7EconTab` C39519. Its case leaves an alchemist's shop unfed by striking
+      "Medicinal herbs" from a town's imports; the town also imports "Ritual wood and herbs (ancient grove damaged)",
+      which the goods' table reads as herbs. OLD: the shop is marked short. NEW: no mark. RULED: THE GOODS' TABLE IS
+      THE ONE READING OF WHAT AN ENTRY BRINGS: a page that lists herbs among a town's imports and marks its herb shop
+      short reads as a contradiction at the table. The case strikes that entry too, in a commit of its own with a
+      dated note, and proves what it proved. FOR THE OWNER, his to strike. The fall-back (iii) is not needed.
+    - (c) ENGINE STEP 16 IS BRIEFED (`prompts/START-ENGINE-STEP-16.txt`, by pointer): (b) as signed, proved again;
+      then (c) by the same reading, SIGNED IN ADVANCE WITHIN ONE BOUND (no row of the 720 and no holder moves), else
+      one message for signing. It takes the first place that frees other than TABS BUILD 4's.
+  - 2. JOIN CURES 2 SEATED at 21:03 UTC, `session_01FbPLbg2vW16cB7L8MZMNU4`, in ENGINE STEP 15's place (N-85 point 2),
+    its new lane cut at `739d33936a9d26600a18f8fdbccc1af6ecf67aa5`, the join's tip read by name at 21:02 UTC. SIX RUN:
+    STAPLE BUILD 11, TABS BUILD 4, SERVER-VEIL 27, SIGNIN 18, FIFTH JOIN 3, JOIN CURES 2.
+  - 3. SIGNIN 18's unit 3, THE FAULT BESIDE G9: CURED, PUSHED `27a6b8e560` at 20:58 UTC (its arm alone first,
+    `c81a0e2313`, red; green with the cure; the plant red and out): one condition in the app's own check, READ BY THE
+    CHAIR: it narrows what the check lets through and widens nothing. G9's own holder is named in its STATE, green
+    throughout. Unit 4 next.
+  - 4. CURES CHECK 1 GAINS ONE ROW, G: THE SIGN-IN'S CURES (units 1, 3 and 4 of SIGNIN 18), each read once within its
+    own lines, its particulars BY MESSAGE ALONE: ONE READER FOR THE THREE LANES' SECURITY CURES, as the bar has it.
