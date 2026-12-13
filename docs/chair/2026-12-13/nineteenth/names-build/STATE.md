@@ -580,6 +580,35 @@ Typechecks 167 and 1113. THE FIELD, base `eff5c5af3e` against the batch: the one
 VISIBLE WORDS: the Defense tab's Medical Readiness note, in a town of the five or a blend, names the healer's house by the
 door's cell where the table holds one; the six and no culture as before.
 
+## UNIT 2, BATCH `src/domain/display` (d): THE GAP LINES AND THE DESK'S FULL ROW (13:08 to 13:28 UTC)
+
+`validationOnPage.js`: `houseWords(inst, record)` (the Resources tab's gap lines "No <good> reaches the <house>.", "The <house>
+is worked out ...", and the failed venture's line through `ventureLine(v, inst, record)`), `proseHouseName(inst, record)`
+(the Economy desk's full row, `exploitationForDesk`) and the missing houses of a half-way line ("... no <house> finishes
+it.") name a house through the door (`institutionDisplayNameShownIn`), each handed the record `resourceGapLines` or
+`exploitationForDesk` is handed. Every edit on its own line (679 lines before and after). The page's mark reads only the
+good of "No <good> reaches ..." (`crisisStoppedRow.js :: housesShortOfInput`), never the house. Test
+`tests/domain/display/houseNamesDisplayBatchD.test.js` (the planted table; the failed venture and the export planted by
+module mocks): red at the pushed head's file 9 of 18 (each red the door's assertion, every arm printing its line), green 18
+of 18, with the scan and the census 57 of 57; a plant (the missing house not handed the record) reds 3, taken out, sha256
+equal (`e29d3298...77638bd91`). The scan 18 to 17. The 74 test files that name the page's validation reader, its gap and
+desk readers or the mark's reader: 9 red cases, the same 9 at the pushed head `0a775eb54e` (`factHomesLazy` (a) and (b),
+their bodies equal line for line; `crisisStoppedRows` 2; `birthKindsLaw`; `faultsBirth` FR21 (3); `bar4ScenePresumption`
+MU1; `ruinFilterRoster.walker` 2). Typechecks 167 and 1113. THE FIELD, base `eff5c5af3e` against the batch: batch (b)'s one
+ruled line and no other.
+
+VISIBLE WORDS: the Resources tab's gap lines and the Economy desk's full row, in a town of the five or a blend, name a house
+by the door's cell where the table holds one; the six and no culture as before.
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES BUILD 4)
+
+On the record at `68aaa6265`, read at 13:28 UTC: N-34 point 1 (e) (a red case said to be this lane's to cure) CORRECTED by
+N-35 point 2: a base red, cured where its cause was made; this seat does nothing about it. N-35 point 3 (b): the daily life
+site is the right reading, handed the record in a batch of its own. THE PROFILE'S PIN IS SIGNED (the chair's message of
+12:39 UTC, on the record as point 5 of a later entry): the heading built in a commit of its own, red first on the old pin,
+the field's moved lines counted by culture, nothing outside the five's towns and the blends moving. Batches (a), (b) and
+(c) accepted. "the druid circle" in a goal stays this seat's unit 4 (N-31 point 3 (c), read again).
+
 ## FOR THE OWNER'S SIGNING (NAMES BUILD 4)
 
 | holder | old | new | why |
