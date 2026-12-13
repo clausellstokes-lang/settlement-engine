@@ -59,12 +59,14 @@ const DM_INK = swatch['#4A1A4A'];
 const DM_LINE = Object.freeze({ borderLeft: `3px solid ${DM_INK}`, paddingLeft: 6, marginTop: 2, fontStyle: 'normal' });
 
 /**
- * @param {{ settlement?: any, kind: string, id: string | null | undefined, dm?: boolean, inset?: number | string }} props
+ * @param {{ settlement?: any, kind: string, id: string | null | undefined, dm?: boolean, inset?: number | string, byline?: boolean }} props
  *   `settlement`: the record (else the provider's: the dossier gives its record once); `dm`: whether this surface may
  *   show the DM's mark (the owner's screen: yes), without it the liar's card is silent; `inset`: the card's own left
- *   indent, so the line aligns with the card's text (placement only; the style is this component's)
+ *   indent, so the line aligns with the card's text (placement only; the style is this component's); `byline`: whether
+ *   the byline line is printed, true where it is not handed (E-83 ruling 1: false only where the speaker is the card's
+ *   own person, so the name is not said twice); everything else prints the same either way
  */
-export default function CardVoice({ settlement: own = null, kind, id, dm = true, inset = 0 }) {
+export default function CardVoice({ settlement: own = null, kind, id, dm = true, inset = 0, byline = true }) {
   const { audience, customTraditions, settlement: given = null } = useContext(VoicesAudienceContext);
   const settlement = own || given;
   const owner = audience === 'owner' && !!settlement && !!id;
@@ -80,7 +82,7 @@ export default function CardVoice({ settlement: own = null, kind, id, dm = true,
       <span style={{ fontStyle: 'italic' }}>{`“${quote.text}”`}</span>
       {/* R3-8 (the chair's ruling at 2d243dac6): the attribution is a BYLINE on its own line, `Name, role`, no dash; the
           print twin says the same words (`pdf/primitives/CardVoice.jsx`) */}
-      <div data-testid="card-voice-by" style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>{role ? `${name}, ${role}` : name}</div>
+      {byline && <div data-testid="card-voice-by" style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>{role ? `${name}, ${role}` : name}</div>}
       {quote.liar && (
         <div data-testid="card-voice-dm" data-layer="dm" style={{ ...DM_LINE, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>
           <span style={{ fontWeight: 800, color: DM_INK, letterSpacing: '0.04em' }}>DM</span>{` In truth, ${quote.liar.inTruth}.`}

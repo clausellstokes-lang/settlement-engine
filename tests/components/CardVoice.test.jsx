@@ -142,3 +142,94 @@ describe('R3-5 (b): the slot plans with the DM\'s rites the dossier hands it', (
     expect(shownWithout, 'without: the screen\'s plan without it').toEqual(expected(planWithout));
   }, 120_000);
 });
+
+/**
+ * THE BYLINE PROP (the eighteenth chair's E-83 ruling 1, LOOK PEOPLE 1): `byline`, true where it is not handed. With it
+ * false the slot prints no byline line and everything else exactly as before. EVERY CALLER OF TODAY PRINTS AS BEFORE: the
+ * default's markup, with a role and without one, and the liar's, equals the base's to the byte (`BaseVoice` is the base's
+ * render body, verbatim, over the same quote).
+ */
+describe('E-83 ruling 1: the byline prop', () => {
+  /** The base's render body (CardVoice.jsx before the prop), verbatim, over a quote already chosen. @param {{ quote: any, inset?: number }} p */
+  async function baseMarkup(quote, inset = 0) {
+    const { FS, MUTED, swatch } = await import('../../src/components/theme.js');
+    const { chromeFontSize, proseFontSize } = await import('../../src/design/proseScale.js');
+    const DM_INK = swatch['#4A1A4A'];
+    const DM_LINE = Object.freeze({ borderLeft: `3px solid ${DM_INK}`, paddingLeft: 6, marginTop: 2, fontStyle: 'normal' });
+    const mobile = false;
+    const { name, role } = quote.speaker;
+    const { container, unmount } = render(<div data-testid="host">
+      <div data-testid="card-voice" data-voice-line={quote.lineId} data-voice-kind={quote.kind}
+        style={{ marginTop: 4, paddingLeft: inset, fontSize: proseFontSize(FS.xs, mobile), color: swatch.inkMag3, lineHeight: 1.4 }}>
+        <span style={{ fontStyle: 'italic' }}>{`“${quote.text}”`}</span>
+        <div data-testid="card-voice-by" style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>{role ? `${name}, ${role}` : name}</div>
+        {quote.liar && (
+          <div data-testid="card-voice-dm" data-layer="dm" style={{ ...DM_LINE, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>
+            <span style={{ fontWeight: 800, color: DM_INK, letterSpacing: '0.04em' }}>DM</span>{` In truth, ${quote.liar.inTruth}.`}
+          </div>
+        )}
+      </div>
+    </div>);
+    const html = container.querySelector('[data-testid="host"]').innerHTML;
+    unmount();
+    return html;
+  }
+  /** The slot's markup as mounted on the owner's page. @param {any} q @param {Record<string, unknown>} [extra] */
+  async function shownMarkup(q, extra = {}) {
+    const { container, unmount } = mount(<div data-testid="host"><CardVoice settlement={town} kind={q.kind} id={q.id} {...extra} /></div>);
+    await screen.findByTestId('card-voice');
+    const html = container.querySelector('[data-testid="host"]').innerHTML;
+    unmount();
+    return html;
+  }
+  const BYLINE = /<div data-testid="card-voice-by"[^>]*>[^<]*<\/div>/;
+  /** The quotes the arms read: one with a role, one with none (a role taken off a copy where the town signs every quote), the liar. */
+  function quotes() {
+    const all = [...voices.voicePlanOf(town, { audience: 'owner' }).quotes.values()];
+    const withRole = all.find((x) => !x.liar && x.speaker.role);
+    const liar = all.find((x) => x.liar);
+    return { withRole, liar, all };
+  }
+  it('the default prints as the base does, to the byte: a quote with a role, the liar\'s, and an inset', async () => {
+    const { withRole, liar } = quotes();
+    expect(withRole && liar, 'the city holds a signed quote and a liar').toBeTruthy();
+    expect(await shownMarkup(withRole)).toBe(await baseMarkup(withRole));
+    expect(await shownMarkup(liar)).toBe(await baseMarkup(liar));
+    expect(await shownMarkup(withRole, { inset: 12 })).toBe(await baseMarkup(withRole, 12));
+    expect(await shownMarkup(withRole, { byline: true })).toBe(await baseMarkup(withRole));
+  });
+  it('the default signs a speaker with no role by name alone, as the base does', async () => {
+    const { withRole } = quotes();
+    const roleless = { ...withRole, speaker: { ...withRole.speaker, role: '' } };
+    // the slot reads the town's plan, made once a town and audience (voicePlan.js :: MEMO): its one quote set roleless for
+    // this case, and set back after it
+    const plan = voices.voicePlanOf(town, { audience: 'owner' });
+    const key = `${withRole.kind}:${withRole.id}`;
+    plan.quotes.set(key, roleless);
+    try {
+      expect(await shownMarkup(withRole)).toBe(await baseMarkup(roleless));
+      expect(await shownMarkup(withRole), 'signed by name alone').toContain(`>${withRole.speaker.name}</div>`);
+      expect(await shownMarkup(withRole, { byline: false })).toBe((await baseMarkup(roleless)).replace(BYLINE, ''));
+    } finally { plan.quotes.set(key, withRole); }
+  });
+  it('with byline={false} no byline is printed and nothing else moves: the quote, the liar\'s mark and note', async () => {
+    const { withRole, liar } = quotes();
+    for (const q of [withRole, liar]) {
+      const html = await shownMarkup(q, { byline: false });
+      expect(html, `${q.kind}:${q.id}`).not.toContain('card-voice-by');
+      expect(html, `${q.kind}:${q.id}`).toBe((await baseMarkup(q)).replace(BYLINE, ''));
+    }
+  });
+  it('with byline={false} the slot still speaks to no one but the owner, and the liar stays silent where the mark may not go', async () => {
+    const { withRole, liar } = quotes();
+    for (const value of [null, { audience: 'reader' }, { audience: 'player' }]) {
+      const { container, unmount } = mount(<div data-testid="host"><CardVoice settlement={town} kind={withRole.kind} id={withRole.id} byline={false} /></div>, value);
+      await loadVoices();
+      expect(container.querySelector('[data-testid="card-voice"]'), JSON.stringify(value)).toBeNull();
+      unmount();
+    }
+    const { container } = mount(<div data-testid="host"><CardVoice settlement={town} kind={liar.kind} id={liar.id} dm={false} byline={false} /></div>);
+    await loadVoices();
+    expect(container.querySelector('[data-testid="card-voice"]')).toBeNull();
+  });
+});
