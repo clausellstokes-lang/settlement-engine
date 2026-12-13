@@ -206,12 +206,22 @@ files, the same 11 red at the base worktree (`printedTradeListsRoute`, `bar2Serv
 317,618 printed lines, 0 move. NOT DONE in the batch: `npcComponents.jsx:460` (the NPC card's door to a house: its visible
 word already reads the door; handing `EntityLink` the record would move only its "Go to" label), named for a later batch.
 
+## UNIT 2, BATCH `src/domain/summary` (`5486651f4`)
+
+`settlementQuickGuide.js :: governmentSeatName` (the seat the culture scope line names, "the <seat>") and
+`tonightSheet.js :: defenceFact` (tonight's sheet's defences) name each house through the door, handed the record the guide
+and the sheet are handed; the seat's matchers read the stored name. Test `tests/domain/summary/houseNamesSummaryBatch.test.js`
+(the planted table): red at the base's files 6 of 12, green 12 of 12; a plant (the seat not handed the record) reds 3,
+taken out, sha256 equal. The scan 28 to 26. The 61 importer test files: 12 red cases in 4 files (`printedTradeListsRoute`,
+`displayEconStoresFacetTimber`, `tonightOwnGoal`, `writerReach.walker`), the same 12 red at the base. Typechecks 167 and
+1113. THE FIELD, base `eff5c5af3e` against `5486651f4`: 317,618 printed lines, 0 move.
+
 ## VISIBLE WORDS CHANGED (NAMES BUILD 2; old beside new)
 
 | site | old | new |
 |---|---|---|
 | the print's DM block: a handler's, an agent's and a front's house, in a town of the five or a blend | Druid Circle | Grove Circle |
-| batch (c): the service doors, force cards, criminal operations, "Via" lines, "Needs", the crisis cast and levers | the seam's name (or the stored name) | the door's cell, where the table holds one (today only "Druid Circle" to "Grove Circle") |
+| batch (c): the service doors, force cards, criminal operations, "Via" lines, "Needs", the crisis cast and levers; the summary batch: the quick guide's seat ("the <seat>") and tonight's defences | the seam's name (or the stored name) | the door's cell, where the table holds one (today only "Druid Circle" to "Grove Circle") |
 
 ## FOR THE OWNER'S SIGNING (NAMES BUILD 2)
 
@@ -221,15 +231,19 @@ The DM block's pin is SIGNED and built (`056db572f`). None waiting.
 
 Changed print sites: `src/pdf/sections/WhoRunsThisTown.jsx`, `src/pdf/sections/PowerStructure.jsx`,
 `src/components/new/tabs/InstitutionsTab.jsx`, `DefenseTab.jsx`, `EconomicsTab.jsx`, `ResourcesTab.jsx`, `CrisisTab.jsx`
-(`CrisisSection` takes a new optional prop, `settlement`); `src/domain/display/institutionDisplayNameShown.js` gains
+(`CrisisSection` takes a new optional prop, `settlement`), `src/domain/summary/settlementQuickGuide.js`, `tonightSheet.js`; `src/domain/display/institutionDisplayNameShown.js` gains
 `institutionStoredNameShownIn`.
 
-## RESUME PLAN (NAMES BUILD 2, written at 09:28 UTC; replaced at each push)
+## RESUME PLAN (NAMES BUILD 2, written at 09:42 UTC; replaced at each push)
 
 1. Unit 2 goes on from NAMES BUILD 1's RESUME PLAN point 2: the DM block and batch `src/components/new` (c) are done (the
-   scan 28). Next: `src/domain/summary` (`settlementQuickGuide.js :: governmentSeatName`, `tonightSheet.js :: defenceFact`;
-   its test written, `tests/domain/summary/houseNamesSummaryBatch.test.js`), then `src/domain/crisis`,
+   scan 28), and `src/domain/summary` (the scan 26). Next: `src/domain/crisis` (`crisisHooks.js :: houseInProse`, handed
+   the hooks' record through `holderWords`, `pluralHouseHolder` and `leverSentence`; its test written,
+   `tests/domain/crisis/houseNamesCrisisBatch.test.js`),
    `src/domain/traditions`, `src/domain/dossier`, `src/domain/display` (with `MagicTab.jsx:176`'s supplier, whose name
    is composed in `dossierViewModel.js :: deriveMagicSupplyView`), `src/foundry`, `src/pdf/lib`, `src/pdf/primitives`,
    `src/pdf/sections`, `InteriorView.jsx`, `npcComponents.jsx:460`; `ViabilityTab.jsx` is unit 4's (stored sentences).
    A batch's test plants the door's table by a module mock (the pattern of `houseNamesNewBatchC.test.jsx`).
+2. N-23 point 6: this seat keeps the callers (the start file's steps 2, 3 and 6); steps 4 and 5 (the table whole by test,
+   the five cultures' rows) are NAMES ROWS BUILD 1's, on `lane/names-rows-2026-12-13`. The joining of that lane into this
+   one is a unit of the names' builder, by the chair's word (point 6 (d)).
