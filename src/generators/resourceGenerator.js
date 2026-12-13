@@ -26,7 +26,7 @@ import { BIRTH_PICKS, FAMILY_NOUN, rowGoodOf, rowNamesGround, boughtAtBirth, gro
 import { liveInstitutions } from '../domain/institutions/institutionRoster.js';
 import { HOUSE_TRADE_INPUT, SPENT_GROUND_YIELD } from '../data/crisisDependence.js';
 import { subsumeTradeGoods } from '../domain/region/goodsCatalog.js';
-import { catalogIdForName, worksStapleOf } from '../data/institutionalCatalog.js'; import { housesNotWithheld } from './stapleOf.js'; // STAPLE BUILD 8, K7
+import { catalogIdForName, worksStapleOf } from '../data/institutionalCatalog.js'; import { housesNotWithheld, storedStapleOf } from './stapleOf.js'; // STAPLE BUILD 8, K7; STAPLE BUILD 10, K5
 
 // ─── THE TOWN'S OWN ANSWER OVER THE TERRAIN'S TABLE (COHERENCE-AGREE, 2026-11-11) ──────────────
 // The terrain table (`TERRAIN_DATA`) says what a kind of ground usually lacks and yields. The town's
@@ -296,7 +296,7 @@ const localInstitutionSupplies = (requirement, institutions) => localProducerSup
 const buildViabilityReport = (
   terrainType,
   institutions,
-  availableResources = [],
+  availableResources = [], grainHeld = [], // STAPLE BUILD 10, K5 (N-41 point 3 (d)): the rows the staple withheld in a place that lives on a grain it works at home
 ) => {
   const terrain = TERRAIN_DATA[terrainType];
   if (!terrain) return { critical: [], recommended: [], reasons: {} };
@@ -320,7 +320,7 @@ const buildViabilityReport = (
   // Institution → resource mismatches: processing inst exists but terrain lacks the input
   Object.entries(RESOURCE_CHAINS).forEach(([, chain]) => {
     const hasProcessingInst = chain.processingInstitutions.some(name =>
-      institutions.some(i => i.name === name));
+      institutions.some(i => i.name === name)); const heldOnly = !hasProcessingInst && chain.processingInstitutions.some((name) => grainHeld.some((/** @type {any} */ i) => i.name === name)); // STAPLE BUILD 10, K5: THE NEED STANDS where the house that read it is withheld, its reason the terrain's own line
     const terrainHasResource = (
       terrainAllowsResource(terrain.allowedResources, chain.rawResource)
       || localInstitutionSupplies(chain.rawResource, institutions)
@@ -332,10 +332,10 @@ const buildViabilityReport = (
       ))
     );
 
-    if (hasProcessingInst && !terrainHasResource) {
+    if ((hasProcessingInst || (heldOnly && !report.critical.includes(chain.rawResource))) && !terrainHasResource) { // STAPLE BUILD 10, K5: a need the terrain's own line already holds is not listed twice
       report.critical.push(chain.rawResource);
-      report.reasons[chain.rawResource] =
-        `Required by ${chain.processingInstitutions[0]} but not available in ${terrain.name} terrain`;
+      report.reasons[chain.rawResource] = heldOnly ? `${terrain.name} terrain cannot produce this locally` // STAPLE BUILD 10, K5
+        : `Required by ${chain.processingInstitutions[0]} but not available in ${terrain.name} terrain`;
     }
   });
 
@@ -894,7 +894,7 @@ export const generateResourceAnalysis = (
   const imports        = buildViabilityReport(
     terrainType,
     nativeInstitutions,
-    [...(nearbyResources || []), ...proven],
+    [...(nearbyResources || []), ...proven], /** @type {{ need?: string }} */ (storedStapleOf(economicState?.foodSecurity?.foodRecord)).need === 'substitute' ? [] : stapleWithheld, // STAPLE BUILD 10, K5: handed as K3's rows are
   );
   // BIRTH-1 (R2): a house that buys and works its material has it brought in, before the gaps are written (above)
   const importsBeforeBirth = economicState && Array.isArray(economicState.primaryImports) ? [...economicState.primaryImports] : [];

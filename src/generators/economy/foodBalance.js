@@ -753,7 +753,7 @@ export function appendProvisioningAtScaleDeps(
  * @param {any} population @param {any} terrain @param {any} institutions @param {any} config @param {any} foodBalance
  * @param {object | (() => object) | null} [facts]
  */
-export const deriveSupplyRiskAnalysis = (population, terrain, institutions, config, foodBalance, facts = null) => {
+export const deriveSupplyRiskAnalysis = (population, terrain, institutions, config, foodBalance, facts = null, grainHeld = []) => { // STAPLE BUILD 10, K5: `grainHeld`, the rows the staple withheld in a place that lives on a grain it works at home
   const issues = [];
   const warnings = [];
   const hooks = [];
@@ -812,7 +812,7 @@ export const deriveSupplyRiskAnalysis = (population, terrain, institutions, conf
     const pick = Math.round(Number(population) || 0) + (institutions?.length || 0); // COHERENCE-AGREE: the event a place draws, by its size, no roll
     mustImport.forEach((resource) => {
       if (liveMaterialFor(resource, availableNativeResourceKeys(config || {}))) return; // COHERENCE-AGREE: a live material is no import and no hook
-      if (hasImportProcessor(institutions, resource, config)) {
+      if (hasImportProcessor([...institutions, ...grainHeld], resource, config)) { // STAPLE BUILD 10, K5 (N-41 point 3 (d)): the dependency stands where the withheld mill read it
         if (!hasExternalSupply) return;
         warnings.push({
           severity: SEVERITY.DEPENDENCY,

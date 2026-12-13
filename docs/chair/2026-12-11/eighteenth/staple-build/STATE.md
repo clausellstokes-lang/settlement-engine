@@ -31,6 +31,19 @@ git rev-parse HEAD at seating: e4ae3ee05d493140392e0a976ca45cb41b45e2eb
   no more on the grain and food processing cards (tab and ledger); the grain card there prints no Outputs line.
 - THE TESTS (the 203 files): 2812 passed, 51 failed, 33 skipped; the reds equal by name to THE BASE's 51, the 4 new
   cases green. The golden test is among the 51 (red at the base); the rows K4 moves in it are for the goldens' table.
+- Pushed `5e71be46a` (the hook's three gates exit 0); sent to the chair.
+
+## K5: THE GRAIN'S NEED AND THE VIABILITY'S DEPENDENCY STAND WHERE THE PLACE WORKS ITS GRAIN AT HOME (N-41 point 3 (d)): BUILT (`U10-PROOF.md`)
+
+- THE CURE, each line in place, the rows handed as K3's are: `resourceGenerator.js` 29, 299, 323, 335, 337, 338, 897
+  (the need stands, its reason the terrain's own line, no second "grain" listed); `foodBalance.js` 756 and 815 (the
+  dependency's processor read over the roster and those rows); `viability.js` 27 and 498 (the rows handed).
+- RED FIRST at `5e71be46a`: 2 of 3 (the fish control green); green 22 of 22; two plants red (1, 2), sha256 equal.
+- THE PROOF over the 1,245: 14 births, all maize, 7 golden; food record 0, roster 0. The need returns in 4 (the table's
+  4); the dependency returns in 11: "Imports grain" in the table's 4 and, BY CAUSE, "Imports Bulk grain and flour" in 7
+  more (the same writer and line; the terrain's import list names the grain so; the table's scan read one title); the
+  headline in 9. No fish place moves.
+- THE TESTS (the 203 files): 2815 passed, 51 failed, 33 skipped; the reds equal by name to THE BASE's 51.
 
 ---
 

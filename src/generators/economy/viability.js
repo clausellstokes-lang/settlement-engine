@@ -24,7 +24,7 @@ import {
 import { isTradeRouteDisconnected } from '../../domain/tradeRouteSemantics.js';
 import { minorRoutesReach } from '../../domain/facts/tradeReach.js'; // BAR6-RECORD (c): isolated with a minor route is a poor road
 import { waterOf } from '../../domain/facts/water.js'; import { factsOf } from '../../domain/facts/factsOf.js'; // CENSUS-1f: one line
-import { hasMarketInstitution } from '../../domain/facts/market.js';
+import { hasMarketInstitution } from '../../domain/facts/market.js'; import { storedStapleOf } from '../stapleOf.js'; // STAPLE BUILD 10, K5
 import { defenseTraditionNamesOf } from '../../domain/institutions/defenseInstitutionBuckets.js'; import { craftsAbsentFrom, namesBankOrMoneyHouse } from '../../domain/facts/institutions.js'; import { namesAlchemistHouse } from '../../domain/facts/magic.js'; // TAIL-CLOSE-SRC-4: one line
 
 const SUPPLY_CHAIN_GROUPS = /** @type {Array<{ chains: Array<any> }>} */ (Object.values(SUPPLY_CHAIN_NEEDS));
@@ -495,7 +495,7 @@ export const generateEconomicViability = (settlement, terrainType = null, nearby
   suggestions.push(...(waterAnalysis.suggestions || []));
 
   // Food balance plot hooks
-  const stabilityAnalysis = deriveSupplyRiskAnalysis(population, terrain, insts, cfg, foodAnalysis.foodBalance, () => factsOf({ institutions: insts, config: cfg, tier, economicState, stressors: birthStressorsOf(cfg) })); // CENSUS-1f: the outlook hooks resolve (the fields at hand only, R-Z)
+  const stabilityAnalysis = deriveSupplyRiskAnalysis(population, terrain, insts, cfg, foodAnalysis.foodBalance, () => factsOf({ institutions: insts, config: cfg, tier, economicState, stressors: birthStressorsOf(cfg) }), /** @type {{ need?: string }} */ (storedStapleOf(economicState?.foodSecurity?.foodRecord)).need === 'substitute' ? [] : (stapleWithheld || [])); // STAPLE BUILD 10, K5: handed as K3's rows are // CENSUS-1f: the outlook hooks resolve (the fields at hand only, R-Z)
   issues.push(...stabilityAnalysis.issues);
   warnings.push(...stabilityAnalysis.warnings);
   plotHooks.push(...stabilityAnalysis.plotHooks);

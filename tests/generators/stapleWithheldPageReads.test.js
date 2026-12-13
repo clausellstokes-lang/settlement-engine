@@ -31,6 +31,11 @@
  * as K3's gate is). "Baked goods" left the grain and food processing chains in 20 births whose Bakers are withheld; the
  * river mills' chain of `r2s-wartime-city-3` stands by its sawmill and its grain mill's "Flour and meal" leaves (N-41
  * point 3 (c), the same guard). Red on `e4ae3ee05`.
+ *
+ * K5 (N-41 point 3 (d), STAPLE BUILD 10): IN A PLACE THAT LIVES ON A GRAIN IT WORKS AT HOME, THE GRAIN'S NEED AND THE
+ * VIABILITY'S DEPENDENCY STAND where the withheld mill read them (the rows handed as K3's are): the need's reason is the
+ * terrain's own line, and the dependency stands as written. In a place that lives on a substitute both stay gone (the
+ * cut's own). `r2s-succession_void-town-1` and `r2r-town-41` lost them. Red on `5e71be46a`.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -178,4 +183,28 @@ describe('K4: an output whose working house is a withheld row leaves a chain\'s 
     expect(outputsOf(butchers, [{ name: 'Bakers (5-15)' }])).toEqual(['Preserved foods']);
     expect(outputsOf([...butchers, { name: 'Bakers (5-15)' }], [{ name: 'Bakers (5-15)' }])).toEqual(['Baked goods', 'Preserved foods']);
   });
+});
+
+describe('K5: the grain\'s need and the viability\'s dependency stand in a place that works its grain at home', () => {
+  const depTitles = (s) => (s.economicViability?.dependencies || []).map((d) => d.title);
+  it('r2s-succession_void-town-1 (maize, its mill withheld): the need stands with the terrain\'s own line; the dependency stands', () => {
+    const s = birth('r2s-succession_void-town-1');
+    expect(withheldIds(s)).toContain('institution.mills_2_5');
+    expect(s.resourceAnalysis.imports.critical).toContain('grain');
+    expect(s.resourceAnalysis.imports.reasons.grain).toBe('Mountain terrain cannot produce this locally');
+    expect(depTitles(s)).toContain('Imports Bulk grain and flour');
+  }, 60_000);
+  it('r2r-town-41 (maize, its mill withheld): "Imports grain" stands as written', () => {
+    const s = birth('r2r-town-41');
+    expect(withheldIds(s)).toContain('institution.mills_2_5');
+    const dep = (s.economicViability?.dependencies || []).find((d) => d.title === 'Imports grain');
+    expect(dep?.description).toBe('Settlement must import grain to support local industries.');
+  }, 60_000);
+  it('r2r-village-2 (it lives on fish, its mill withheld): neither comes back', () => {
+    const s = birth('r2r-village-2');
+    expect(s.economicState.foodSecurity.foodRecord.staple.need).toBe('substitute');
+    expect(withheldIds(s).some((id) => id.includes('mill'))).toBe(true);
+    expect(depTitles(s).filter((t) => /grain/i.test(t))).toEqual([]);
+    expect(String(s.resourceAnalysis.imports.reasons.grain || '')).not.toMatch(/Required by/);
+  }, 60_000);
 });
