@@ -1463,3 +1463,208 @@ They stand until an entry here rules otherwise.
     five others run.
   - 16. SHOWN TO THE OWNER WITH THIS ENTRY, with no question: point 4's word; point 8, the names built today by a
     builder of their own; point 9, by slot; the six's sample people of point 5 (d); and what N-16 point 11 lists.
+
+- **N-18 THE OWNER'S TWO NEWEST WORDS: SOME PEOPLE BEAR ONE NAME ALONE, AND EVERY HOUSE OF THE CATALOGUE IS READ AGAIN
+  FOR ITS COUNTERPART IN EVERY CULTURE; N-8 POINT 4 (e) AND (h) AMENDED; THE SIX'S NAME FORMS RULED AND THEIR BUILDER
+  BRIEFED; SIX SEATED; A THIRD SLUR; TABS BUILD 1'S STOP RULED; THE VEIL'S FOURTH READER'S ROWS BY LABEL; THE COUNT
+  FOLLOWS THE METER; FIVE START FILES (written 07:25 UTC on 2026-12-13).**
+  - 1. PUSH 16 LANDED at 06:48 UTC: the record's remote equal to its head at `a1335fbb0a25` (N-17). The hook exited 0.
+    SIX SEATED between 06:50 and 06:51 UTC, each at a base read by name first and each by the preface alone (N-17
+    point 3). NAME FORMS MEASURE 2, `session_01FbPLbbWHtHzssRgH51XM4V`, and NAME FORMS MEASURE 3,
+    `session_01FbPLbegTf6AbyGdCaKU9Xb`: readers at the highest effort, each on a branch of its own made at
+    `b869145bbf4d`. CULTURES MEASURE 3, `session_01FbPLbd67tgVnnndSyNfn6n`, and CULTURES MEASURE 4,
+    `session_01FbPLbfZgA7W8ei3c33fCBg`: readers at the highest effort, each on a branch of its own made at
+    `557ffc64f225`. STAPLE BUILD 5, `session_01FbPLbcoAvJ3ZNrkaNqRGw4`, a builder on the staple's lane at
+    `2b61153e9f78`. SOUTH ASIAN BUILD 3, `session_01FbPLbcUV2BuAwGR54Tnh8i`, a builder on the cultures' lane at
+    `911bc459f6dc`. EACH OF THE SIX SAID IN ITS FIRST MESSAGE THAT ITS START FILE'S SUM MATCHED. Eleven seats ran from
+    06:51 UTC.
+  - 2. THE OWNER'S TWO NEWEST WORDS, in this chair's chat on 2026-12-13 at about 07:05 UTC, exactly. The first: "But
+    do they all have surnames or do sometimes they just have only a first name?" The second: "Also my church to temple
+    was just one type of example. Look at all 180+ institutions to see and use the appropriate counterparts for each
+    culture where appropriate and relevant". Both were answered in the chat first and in full (rule 41), before this
+    entry was written.
+  - 3. THE FIRST WORD: SOME BEAR ONE NAME ALONE.
+    - (a) WHAT HE HAD BEEN SHOWN. At 06:52 UTC the chair showed him the six European-inspired cultures' rules, reasons
+      and sample people (N-17 point 5 (d)). Every sample bore a second part. HE READ IT RIGHTLY: NAME FORMS MEASURE
+      1's tables hold no form of the given name alone, and the chair had not seen that they lack it.
+    - (b) WHAT THOSE WORLDS DID, graded. In each of the six an ordinary person went by one name day to day; a second
+      part was added to tell two of one name apart, or in a written record; and that part was mostly not a family's
+      name and was not passed on. THE FOOTING: the chair's own knowledge, and the summaries of two searches of the web
+      (an introduction to medieval bynames; Iris Shagrir on by-naming in the medieval age; Rosa and Volker Kohlheim on
+      the rise of bynames in southern Germany; an encyclopaedia's page on East Slavic names; the National Museum of
+      Denmark's page on names of the Viking age). It is clear for bynames at large and for the Rus' commoner. IT IS
+      WEAKER FOR THE NORSE-INSPIRED, whose sources call the father's name the usual addition and not an occasional
+      one. No page was opened.
+    - (c) RULED, under the deferral, the owner's to strike: ONE MORE FORM IN EACH OF THE SIX, THE GIVEN NAME ALONE.
+      WHO: the countryfolk and labourers; never the noble standing, the lord's servants, the high, nor a master,
+      merchant, official or cleric of a town and above. HOW MANY, of that row: half in a thorp or a hamlet; a third in
+      a village; in a town one in five, and in a city or a metropolis one in ten, of the faces of the land and of the
+      low crafts that stand there (which faces those are comes in the builder's first measure, for the chair's word).
+      The row's other weights scale down beside it. THE CONDITION: one name alone only where no card of the town drawn
+      before it bears that given name; a card that draws a given name already borne takes a form with a second part,
+      as that world gave a byname to tell two apart. The shares are the chair's proposal and no source's figure.
+    - (d) THE FIVE: NAME FORMS MEASURE 2 and 3 are told by message to say, for each of their cultures, who bore one
+      name alone and how commonly.
+  - 4. THE SECOND WORD: EVERY HOUSE OF THE CATALOGUE, READ AGAIN FOR ITS COUNTERPART IN EVERY CULTURE.
+    - (a) WHAT HAD BEEN DONE, by the chair's own count over CULTURE NAMES MEASURE 1's `TABLE.tsv` (a script of its
+      own, kept in its scratch). The reader read all 282 names (180 families) beside all eleven cultures. 29 houses
+      change in at least one culture: on the Religious shelf 13 of 24; Economy 7 of 80; Entertainment 4 of 16;
+      Infrastructure 2 of 22; Crafts 1 of 55; Defense 1 of 19; Criminal 1 of 22; Government none of 20 (two names of
+      the reeve's already print a plain word by the seam, and 40 cells of the lord's and the town's houses stand
+      parked as offices); Magic, Adventuring and Exotic none of 24.
+    - (b) THE CHAIR'S OWN FAULT, said plainly (rule 18). N-8 point 4 (g) said that every shelf is read against every
+      culture. Its (e) asked for "plain words that read true in that world". The reader took (e) as the bar and kept a
+      house's plain English name wherever that world had the function; and the chair ruled its table (N-11 point 5,
+      N-12 point 4) without counting it by shelf. The owner's "one type of example" names exactly that.
+    - (c) RULED: N-8 POINT 4 (e) IS AMENDED. THE COUNTERPART COMES FIRST. Where that world had its own house, office
+      or place for a house's function, and a word for it that a table knows without a gloss (plain English, or a word
+      English already has from that world), the house prints that word. The plain name stays only where it IS that
+      world's name, where that world had no such house, or where no word serves without a gloss; and every such cell
+      says which. WHAT STANDS OF (e): never a living faith's own term for its house of worship, its office or its
+      rite; no caricature. WHAT STANDS OF (f): a renaming and never a new house; nothing stored moves; A NAME IS BUILT
+      WITH ITS LINES (N-11 point 5 (e)).
+    - (d) THE SIX GET THE SAME PASS: N-8 POINT 4 (h) AND N-12 POINT 4 (b) ARE AMENDED. For the Germanic-inspired
+      culture the counterpart of the neutral names IS the church's and the manor's own words: "Church", "Cathedral",
+      "Lord's reeve" and their like are due there as proposals, shown to the owner old beside new. WHY THIS IS NOT
+      PUTTING THEM BACK UNASKED: his word of 2026-09-18 took the church's words off a roster that printed one name in
+      every setting; his word of today asks each culture's own name.
+    - (e) WHO READS. HOUSE NAMES MEASURE 2 (the East-Asian- and the South-Asian-inspired) and HOUSE NAMES MEASURE 3
+      (the Arabic-, the Mesoamerican- and the Steppe-inspired): two new readers at the highest effort, each on a
+      branch of its own made at CULTURE NAMES MEASURE 1's close `7c979411d8ce`. CULTURES MEASURE 3 and 4 take the same
+      pass for their three cultures each, AFTER the gate's measure and the slur pass and BEFORE the rest of their
+      order; they are told by message, and this entry binds where a message does not reach a turn: the pass is worded
+      in `prompts/START-HOUSE-NAMES-MEASURE-2.txt`, in its paragraphs YOUR QUESTION, WHERE TO LOOK HARDEST and WHAT
+      YOU LEAVE, with their own cultures read for its.
+    - (f) WHAT A CELL MAY SAY: NEW (a proposed name), RULED (a cell the record already rules), SAME (that world's own
+      name is the plain word), NOWORD (its own name needs a gloss and plain English says no more than today's),
+      NOCOUNTER (that world had no such house), GAME (a house of the game's own and of no world), STAPLE (the staple
+      lane's rows). "As printed today" is a verdict with its reason and never a gap.
+    - (g) WHAT EACH LEAVES: a table in the first reader's columns; a report, culture by culture and shelf by shelf,
+      every new name old beside new with its reason and its graded source, its face's title and its lines; and a sheet
+      for the owner for each culture, in plain words. One culture is closed and pushed before the next is begun.
+    - (h) THE 29 HOUSES ALREADY RULED STAND, and NAMES BUILD 1 builds them now. The new rows join its table as data
+      when the chair has ruled them and the owner has seen them.
+  - 5. THE SIX'S NAME FORMS, RULED. N-17 point 5 (b) left them; the chair has now read NAME FORMS MEASURE 1's report
+    whole for the six.
+    - (a) ACCEPTED, culture by culture, as the report tables them: each culture's forms, its weights by standing and
+      tier, its woman's forms, its noble pairing and its DATA line; with the one name of point 3 added and (f) below.
+    - (b) THE TWO EXCEPTIONS IT PROPOSED. The Celtic-inspired lord's poorer kin bear his kindred's name, by descent
+      and never by chance, about one in ten, only where the town holds a noble power: ACCEPTED. The Latin-inspired
+      emperor's family name is borne by anyone and is no noble's name: ACCEPTED.
+    - (c) THE LATIN-INSPIRED FOLLOW ROME, as N-15 point 4 (d) reasons. THE GREEK-INSPIRED: the polis for the many (one
+      name, told apart as a father's son or daughter, by a city, by a trade), the medieval Greek empire's great houses
+      for the great. ACCEPTED as proposed.
+    - (d) THE SHARE OF THE HIGH. A quarter of the high (the bishop, the abbot, the castellan, the commander) bear a
+      noble form, as a great family's younger children, where each culture's table says so (the Germanic-inspired: in
+      a city or a metropolis, and a quarter of the lord's servants as knightly servants). ACCEPTED: it is the owner's
+      "mostly". The Norse-inspired have no form that implies nobility: the title does.
+    - (e) THE MARK OF A GENERATION as each table has it ("the Younger", "the Young", "the Elder" in plain English). A
+      NUMBER for a sovereign alone, and only where the culture's own table gives one (the Germanic-inspired).
+    - (f) AMENDED: THE CELTIC-INSPIRED WOMAN'S FORM IS "ingen" WITH HER FATHER'S NAME ("Clothra ingen Murdoch"), and
+      "ferch" for the Welsh-named. The report proposes "ní" and says it searched for "ingen" and did not find it. The
+      chair's own search did: Kathleen M. O'Brien's "Index of Names in Irish Annals" tables the women's bynames of the
+      medieval annals in that form, and the guides beside it give "ní" as a later form, of anglicized records, that
+      goes with a kindred's name and not with a father's. Graded: a search's summary; no page was opened. "Daughter
+      of" stays the owner's to choose in its place. The game does not decline a father's name.
+    - (g) THE NAME IS ITS OWN RECORD: THE REPORT'S NF-2 IS NOT GRANTED. It asked that a name's parts be stored beside
+      it on the card. RULED INSTEAD: a card's `name` stays the one stored string; nothing new is stored on a card; ONE
+      PURE READER of a name's parts reads any name from its string alone, by the closed set of particles and marks
+      that the table of forms itself declares, and a name of today's shape reads exactly as today. WHY: (1) every
+      reader of a name that the report's census lists holds a string and not a card, so old towns, names typed by hand
+      and renamed people read by ONE rule and not two; (2) a field stored on a card is served wherever the card is
+      served, and nothing new is owed to any veil if nothing new is stored; (3) no stored part can go stale after a
+      rename. ITS PROOF: THE NAME READS BACK, for every form of every culture and both sexes. WHAT IT COSTS: a name
+      typed by hand that holds a particle reads by the particle's rule; the family name first, for the
+      East-Asian-inspired, is one more column of the table and its later mention may fall to the given name. If a
+      ruled form cannot be read back from its string, stored parts come back to the chair then.
+    - (h) THE REPORT'S NF-4 IS NARROWED. No two people of a town share a whole name AT THE DRAW. The writer that
+      qualifies a duplicate, and its epithet for a veiled card, STAY AS THEY ARE, the last net and old towns' reader;
+      they are not retired and not changed.
+    - (i) THE POSSESSIVE. A name that ends "son of X" or "daughter of X" takes its given name's possessive
+      ("Maroula's"); every other form takes the possessive of the whole as written ("Konrad von Falkenburg's", "Hans
+      Schmidt the Younger's").
+    - (j) WHAT IS OWED. Every source of the six is a search's summary or recalled. The pass the reader left undone
+      (N-17 point 5 (c): each counter-claim asked twice for every form) IS OWED BEFORE THE SIX ARE SIGNED AS BUILT; a
+      helper of the chair's own takes it by the web's search, and what it overturns is ruled before that culture's
+      rows are signed.
+    - (k) THE OWNER WAS SHOWN the six's rules, reasons and sample people in the chat at 06:52 UTC, with the sample
+      sheet. N-15 point 4 (f)'s condition is met for the six. THE BUILD IS ORDERED: NAME FORMS BUILD 1, on a lane of
+      its own, `lane/name-forms-build-2026-12-13`, cut from the cultures' lane at `911bc459f6dc`: the reader of a
+      name's parts first, then the table and its maker with the Germanic-inspired rows, then the other five, one
+      culture a commit, each culture's moved goldens named for the chair's signing. It never writes the naming lists'
+      file or the honorifics', which stay the cultures' builder's.
+  - 6. A THIRD SLUR (CULTURES MEASURE 3's pass, its message of about 06:55 UTC): the Celtic-inspired men's list,
+    `namingData.js`, `celtic.maleNames`, index 51, holds a modern slur by its older spelling. RULED at 07:12 UTC, by
+    message to SOUTH ASIAN BUILD 3: replaced IN PLACE by "Tuathal" (a men's name of early medieval Ireland; from the
+    chair's own knowledge, unsourced this session; CULTURES MEASURE 3 says in passing whether it stands), in the
+    slurs' commit of N-17 point 9, which now pins three cells. THE OLD WORD IS WRITTEN NOWHERE. By the reader's word
+    the Norse- and the Germanic-inspired lists and the three titles' tables hold none.
+  - 7. TABS BUILD 1, by label.
+    - (a) Its base held (06:38 UTC): the three push gates exit 0; of the tests that hold the live card and the People
+      tab, two reds at its base, both the merge point's figures, neither its own.
+    - (b) UNIT 1's measure came by message. THE CONFINEMENT IS ACCEPTED: unit 1's cure is confined to a reader's page,
+      and on the maker's own page no line moves by it.
+    - (c) UNIT 1 PUSHED, `1190759d18ed` (07:06 UTC), the remote equal to its head. By its word: its arm red at the
+      base and whole at the tip; seven plants, each red and each taken out with the sum equal; base beside tip over
+      144 renders, a visitor with an empty store moved on no surface, and the maker's page with its own town in the
+      store moved nowhere. It carries both halves of N-17 point 4's rule in the one commit. NOT YET READ BY THE CHAIR:
+      its visible lines are signed when its diff is read.
+    - (d) ITS STOP AT UNIT 2 (P9), RULED at 07:12 UTC. Three existing arms of tests assert, of a reader's page, what
+      the page's guarantee (N-17 point 4) forbids. SIGNED: those three arms take the guarantee's assertion on a
+      reader's page; their halves on the maker's own page are not touched. The arms are named, old beside new, in the
+      builder's STATE under FOR THE OWNER'S SIGNING. WHY IT IS NO PIN TAKEN AGAIN TO GET GREEN: an arm that asserts
+      what a ruled guarantee forbids is the old rule's pin, and the rule moved by the chair's signed word, one cause.
+      WHAT THE OWNER LOSES is named to him in the chat: one line that he saw on his own view of a players' page is not
+      printed there, and to show it there it would have to travel in the served record. NOT BUILT.
+    - (e) A FIND OF THE BUILDER'S OWN ON ANOTHER TAB, by message: RULED BUILT as its unit 3. TWO PARTS OF THE TABS'
+      READER (its rows T24 and T28): RULED BUILT as its units 4 and 5. Each is a commit of its own, red first, the
+      maker's own page the control.
+    - (f) NOT BUILT, named to the owner in the chat as follow-ups of his choosing, none with weight under the
+      guarantee: the search's person card on a shared page, which is not handed the page's record; the focus part of
+      T25; and one more that the reader calls no find.
+  - 8. TABS CHECK 1 (its messages of 06:38, 06:57 and 06:59 UTC): its base held; its census is taken, by the code's
+    own mounting and by execution; its method is 165 walks of its own over three towns, controls among them. ITS ROWS
+    SO FAR, BY LABEL: T24 DOES NOT STAND; T28 DOES NOT STAND; T25, one part cured by TABS BUILD 1's unit 1 by the
+    builder's word and re-read at that tip by this reader, the other without weight. The town and the metropolis are
+    running.
+  - 9. SERVER-VEIL CHECK 4's ROWS, BY LABEL AND WORD (its message of about 07:01 UTC; its STATE is pushed): D1 SV
+    STANDS. D2 DOES NOT STAND. D3 SV STANDS. D4 SV STANDS. D5 DOES NOT STAND. D6 TRUE AS WORDED; what it leaves open
+    is the chair's to rule and is NOT RULED BY THIS ENTRY. D7 DOES NOT STAND, of D5's cause. D8 DOES NOT STAND, of
+    D5's cause. D9 SV STANDS. D10 (a) SV STANDS; (b) running. D11 SV STANDS. D12 SV STANDS. D13 going on. RULED: D2,
+    and D5 with D7 and D8 as one cause, ARE BUILT by the veil's next builder, SERVER-VEIL 24, red first on their
+    class; the identity outside the ratchet's block (N-17 point 13) goes to that builder too, classed first, as E-69
+    point 2 (e) of the eighteenth chair's file has it. SERVER-VEIL 24 is briefed with this entry, by pointer and by
+    guarantee, and is seated at its reader's close. THE LANE'S MIGRATION STAYS OFF THE OWNER'S CHECKLIST until a fifth
+    reader has read those cures.
+  - 10. THE OTHER SEATS' FIRST MESSAGES. ENGINE STEP 8 (06:39 UTC): its base equal to ENGINE STEP 7's close on every
+    row. LOOK PEOPLE 5 (06:44 UTC): its base held with no red; its unit 1 (a) pushed, `82c62c454f1f` (07:05 UTC),
+    which holds the word of N-17 point 4: NOT YET READ BY THE CHAIR. STAPLE BUILD 5 (07:03 UTC): its base held, 27
+    reds in the named files, all inherited, by name; U5's second cut comes for signing. SOUTH ASIAN BUILD 3 (06:56
+    UTC): its base held (167; 1113; lint 0 errors; 75 of 75 on both walkers and the guarantee's test); the names' seam
+    is next. SOUTH ASIAN BUILD 2's closing messages came (06:37 and 06:41 UTC): as N-17 point 7 has it, nothing new.
+  - 11. THE SEATING CRAFT, ONE MORE LINE, learned from four seatings: a message typed after a seating reaches the seat
+    only when its turn ends. A seat that is owed such a message ends its turn after its first message, and its start
+    file says so; a seat that is owed none goes on.
+  - 12. A TIME LABEL OF THE CHAIR'S OWN CORRECTED (rules 18 and 29). Two messages of the chair's, to TABS BUILD 1 and
+    to SERVER-VEIL CHECK 4, bear the label 07:05 UTC. It was written without reading the clock; they went at about
+    07:00 UTC. What they say stands. Both seats are told.
+  - 13. FIVE START FILES are on the record with this entry: `START-HOUSE-NAMES-MEASURE-2.txt`,
+    `START-HOUSE-NAMES-MEASURE-3.txt`, `START-NAMES-BUILD-1.txt`, `START-NAME-FORMS-BUILD-1.txt` and
+    `START-SERVER-VEIL-24.txt`.
+  - 14. THE COUNT FOLLOWS THE METER: N-16 POINT 2 IS AMENDED ALOUD. The owner's word was to open as many seats as just
+    meet the week's reset at 18:00 UTC; "twelve" was the chair's own estimate, and it was too hopeful, which the chair
+    told him in the chat. THE RULE NOW: the chair reads the account's weekly meter about hourly and seats by that
+    reading and not by a fixed number. It may pass twelve for a time, fourteen at most, while readers whose answers
+    gate builders are seated early; and A SEAT THAT CLOSES GETS NO SUCCESSOR whenever the reading says the week's
+    limit would be met before 18:00 UTC. No seat is cut off. AT 18:00 UTC THE COUNT IS SIX AGAIN, and a later chair
+    holds six.
+  - 15. THE SEATS at 07:25 UTC. RUNNING, eleven: SERVER-VEIL CHECK 4, ENGINE STEP 8, LOOK PEOPLE 5, TABS BUILD 1, TABS
+    CHECK 1, NAME FORMS MEASURE 2 and 3, CULTURES MEASURE 3 and 4, STAPLE BUILD 5, SOUTH ASIAN BUILD 3. SEATED WHEN
+    THIS ENTRY IS ON THE REMOTE: HOUSE NAMES MEASURE 2 and 3. THEN, in this order as places and the meter allow: NAMES
+    BUILD 1, when SOUTH ASIAN BUILD 3's first commit is on its lane and read by the chair; NAME FORMS BUILD 1;
+    SERVER-VEIL 24, at its reader's close; the reader of the DM's first page without the AI layer (E-157 point 6 with
+    E-158 point 5).
+  - 16. SHOWN TO THE OWNER WITH THIS ENTRY, with no question: point 3 (c), the one name and its shares; point 4, the
+    count by shelf and the second pass; point 4 (d), that the Germanic-inspired culture's own words come back as
+    proposals; point 5 (f), (g) and (i); point 6, by slot; point 7 (d)'s loss and (f)'s follow-ups; point 9 in plain
+    words; point 14 and the meter's reading, in the chat alone.
