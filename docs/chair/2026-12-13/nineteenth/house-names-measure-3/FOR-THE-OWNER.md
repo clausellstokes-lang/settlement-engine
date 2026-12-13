@@ -70,7 +70,71 @@ South-Asian-inspired towns already will. The chair decides.
 
 ## Mesoamerican-inspired
 
-Not yet read.
+**The changes, old beside new.**
+
+| shelf | today | would print |
+|---|---|---|
+| Government | Lord's overseer (the hamlet under a distant lord) | Tribute collector |
+| Government | Lord's steward | Tribute steward |
+| Government | Town council | Ward heads' council |
+| Halls and courts | Town hall | Council house |
+| Halls and courts | City hall | Great council house |
+| Halls and courts | Palace/government complex | Palace |
+| Halls and courts | Courthouse | Judge's court |
+| Halls and courts | Multiple courthouses | Judges' courts |
+| Halls and courts | Multiple court buildings | High courts |
+| Halls and courts | Small prison/stocks | Small prison |
+| Water and learning | Advanced water infrastructure | Great waterworks |
+| Water and learning | Great library | House of books |
+| Trade | International trade center | Merchants' house |
+| Trade | State granary complex | Tribute granaries |
+| Trade | Barge and river transport company | Canoe transport company |
+| Trade | Public bathhouse | Sweat bath |
+| Crafts | Cobbler | Sandal-maker |
+| Crafts | Cobbler's guild | Sandal-makers' guild |
+| Religion | Monastic house; Multiple monasteries; Major monasteries | Priests' school; Priests' schools; Major priests' schools |
+| Underworld | Black market bazaar | Great black market |
+| Entertainment | Brothel (red light district) | Brothel quarter |
+| Entertainment | Red light district | Pleasure quarter |
+
+With them: the magistrate becomes **the judge**, the chief magistrate **the chief judge**, the abbot **the head priest**,
+the cobbler **the sandal-maker**, the barge master **the canoe master**, the lord's overseer **the tribute collector**.
+
+**Why, where it might surprise.**
+- **Tribute, not rent.** The culture's own description is built on "tribute coming in" and "tribute officers": a lord's
+  people owed him goods and labour, not rent. So his steward is a tribute steward, and the state's granaries are the
+  tribute granaries.
+- **The council house.** The Maya called it the "mat house": the building where the town's districts sent their people
+  to meet. It takes the town hall's place, and the town council becomes the ward heads' council.
+- **No monks.** That world had no monks, but its priests ran schools where the young lived under strict rule, learned
+  the songs, the painted books and the calendar, and served the temple. The Spanish friar who wrote it down called it a
+  monastery. So the monastery becomes the priests' school, and its head the head priest.
+- **Sandals, canoes, sweat baths.** People there wore sandals, never shoes or boots; the lakes and rivers carried canoes,
+  not barges; and their bathhouse was the sweat bath, heated by hot stones.
+- **"Bazaar"** is a Persian word, another world's in this one.
+
+**One that cannot print yet.** The shipyard's counterpart is a **canoe yard** (that world built great dugout canoes,
+some for the sea, but never a ship with a keel). The house's own lines talk of keels, masts, sails, iron and dry docks,
+and no change of a phrase makes them true. It is tabled but not printable.
+
+**Two rulings I would question.** The city-state's head was ruled to print "the first citizen"; there he was a ruling
+lord, and "the ruler" reads truer. And the rookery was ruled "Message loft"; that world kept no message birds at all (the
+pigeon came with Europe), so the house has no counterpart there under either name.
+
+**Weighed and left as they are, and why.**
+- **No herds, horses, iron or coin** in that world: the shepherds, the dairy, the stables, the caravanserai, the smiths,
+  the money changers, the banks and the mint keep their names. The game keeps these houses everywhere (the chair's
+  ruling); whether they should stand in these towns is a separate question.
+- **No candles, no ale, no wool, no tailoring:** the chandler, the brewer, the fuller and the tailor keep their names for
+  the same reason. That world lit pine torches, drank the agave's wine, wove cotton, and wove clothes to shape.
+- **No hospital, almshouse, theatre or mayor** that I could show: the names stay.
+- **The merchant guilds stay "guilds"**: that world's far-travelling merchants formed exactly such a body, with their own
+  heads and courts.
+- **The city-state stays**: it is that world's own way of ruling, and "city-state" is the English word for it.
+- **The weekly market stays**: one of that world's peoples held markets every fifth day, but not all of them, so the
+  game's week stays.
+- **Its own words** (calpulli, pochteca, tianguis, calmecac, temazcal) are left out: each belongs to one of the peoples
+  this culture blends and would need explaining.
 
 ## Steppe-inspired
 

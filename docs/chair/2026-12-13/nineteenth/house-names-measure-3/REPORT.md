@@ -13,7 +13,7 @@ again from the repository root after `npm ci`. "Banked" means the census plan's 
 | culture | NEW houses, by shelf | RULED (judged wrong) | SAME | NOWORD | NOCOUNTER | GAME | STAPLE | NEW faces | collisions (first reader's tool) | lines with the old word, all twinned | a new name stands in (banked towns of the culture) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Arabic-inspired | 18: Government 6, Infrastructure 9, Economy 1, Entertainment 2 | 29 (2: the market squares) | 166 | 27 | 9 | 29 | 4 | 5 | exit 0 | 53 of 207 | 33 of 60 |
-| Mesoamerican-inspired | not yet read | | | | | | | | | | |
+| Mesoamerican-inspired | 25: Government 3, Infrastructure 9, Economy 5, Crafts 2, Religious 3, Criminal 1, Entertainment 2 | 29 (0; the rookery has no counterpart; the doge's face judged wrong) | 140 | 7 | 48 | 29 | 4 | 8 | exit 0 | 93 of 326 (the canoe yard NOT PRINTABLE YET) | 33 of 55 |
 | Steppe-inspired | not yet read | | | | | | | | | | |
 
 The verdicts are the start file's seven. NEW: a proposed name. RULED: a cell the record already rules (N-11 point 5,
@@ -226,13 +226,165 @@ at Alexandria in 1165); barrels in that world.
 
 SEARCHED AND NOT FOUND: stocks and pillory as that world's own medieval punishment; wooden barrels and coopers there.
 
+## THE MESOAMERICAN-INSPIRED
+
+Read in the age its profile evokes: "A ritual plaza at the centre, tribute coming in, and waterworks and gardens around
+it", where "ward leaders, tribute officers, priestly institutions, military societies, and dynastic households divide
+authority". The key blends several peoples (its offices one tradition's, its people named in another's, N-12 point 5
+(e)), so the bar's (d) governs: a word true of them all, never one tradition's own term (calpulli, pochteca, tianguis,
+calmecac, telpochcalli); the lord prints "Lord" and the monarch "King" by that ruling. No herd, no horse, no iron, no
+coin, no wheel in use: the houses that need them keep their names (N-12 point 5 (d)).
+
+### THE NEW CELLS, shelf by shelf, old beside new
+
+| shelf | house (prints today) | new | why, in one line | source, graded | its face | lines (of read) |
+|---|---|---|---|---|---|---|
+| Government | Lord's reeve ("Lord's overseer") | Tribute collector | the lord's man set over a hamlet gathered its tribute (profile: "tribute officers"); his own word (calpixqui) is one tradition's | Berdan 1982, RECALLED | NEW: "the tribute collector" | 0 of 5 |
+| Government | Lord's steward | Tribute steward | the lord's steward gathered tribute and service, not rent; CULTURES MEASURE 2's own plain word | Berdan 1982; Lockhart 1992, RECALLED | the steward (RULED); reads true | 7 of 14: rents to tribute, "rental rolls" to "tribute rolls", the manor's to the lord's, "bound village" |
+| Government | Town council | Ward heads' council | the town's council was its ward heads meeting in a council house (profile: "Ward leaders") | MAP: popol nah; Lockhart 1992, RECALLED | the first councillor; reads true | 5 of 14: the councils of prominent and leading citizens, "the town's notables", "Market charter", "the charter, rolls" |
+| Infrastructure | Town hall | Council house | the town's business was done in the council house where the wards' representatives met (the Maya "mat house") | MAP: popol nah | none | 1 of 12: "before a magistrate" |
+| Infrastructure | City hall | Great council house | as the rung below, at the city's scale | MAP: popol nah | none | 3 of 16 |
+| Infrastructure | Palace/government complex | Palace | the ruler's palace held the councils, the courts, the tribute stores and the officials; "government complex" is a modern phrase | Sahagun 1577, RECALLED | none | 0 of 11 |
+| Infrastructure | Courthouse | Judge's court | judges sat in the lord's palace in courts of their own; "magistrate" is Rome's word | Berdan 1982; Sahagun 1577, RECALLED | NEW: "the judge" | 3 of 13 |
+| Infrastructure | Multiple courthouses | Judges' courts | as the rung below | as above | NEW: "the chief judge" | 3 of 5: "ecclesiastical" to "temple", "for the church" to "for the temples" |
+| Infrastructure | Multiple court buildings | High courts | the great city's high court sat above the judges' courts in the palace | Sahagun 1577, RECALLED | NEW: "the chief judge" | 4 of 11 |
+| Infrastructure | Small prison/stocks | Small prison | prisoners were held in wooden cages; stocks and pillory are not that world's | Sahagun 1577, RECALLED | the gaoler | 2 of 11: the stocks to "Shaming in the plaza" |
+| Infrastructure | Advanced water infrastructure | Great waterworks | the profile's own word ("waterworks and gardens around it"): aqueducts, dikes, canals, reservoirs | Smith 1996; OED 1927, RECALLED | none | 1 of 11: "standpipes" to "reservoirs" (its aqueducts are true there) |
+| Infrastructure | Great library | House of books | the painted books, histories, maps and the count of days were kept in a house of books | Boone 2000, RECALLED | the librarian | 0 of 13 |
+| Economy | International trade center | Merchants' house | the far-travelling merchants kept a house with their own heads and judges, where trade from afar was met, judged and exchanged | Hassig 1985; Bentham 1789, RECALLED | the exchange master | 1 of 5 |
+| Economy | Shipyard | Canoe yard, NOT PRINTABLE YET | that world built dugout canoes, some for the open sea, never a keeled ship | Sharer 2006, RECALLED | NEW: "the master canoe-maker", not printable with its house | 12 of 26, and they stop it: "Build ocean-going vessels from keel up", "mast replacement", sail loft, ironworks, dry docks |
+| Economy | Barge and river transport company | Canoe transport company | canoes carried the lake and river traffic (profile: "canoe traffic") | Hassig 1985, RECALLED | NEW: "the canoe master" | 10 of 26: "barges" to "canoes" |
+| Economy | State granary complex | Tribute granaries | the state's grain was the tribute maize, stored and given out in dearth (profile: "tribute coming in") | Berdan 1982, RECALLED | the master of granaries | 0 of 9 |
+| Economy | Public bathhouse | Sweat bath | that world's bathhouse was the sweat bath, steam raised from heated stones, public ones among them | Houston 1996; Sahagun 1577, RECALLED | the bath-keeper | 11 of 23: heated water to "steam from heated stones", hot baths to steam baths |
+| Crafts | Cobbler | Sandal-maker | that world went in sandals of hide and fibre, never shoe or boot (a craft tied to one world's product) | Sahagun 1577; Berdan 1982, RECALLED | NEW: "the sandal-maker" | 6 of 10: "shoes and boots", "Boot repair", "Custom boots" to sandals |
+| Crafts | Cobbler's guild | Sandal-makers' guild | as the sandal-maker; "guild" kept as the craft wards' plain English | as above | NEW: "the sandal-maker" | 9 of 15 |
+| Religious | Monastery or friary ("Monastic house") | Priests' school | no monks; the priests' school (the young under strict rule, the songs, the painted books, the count of the years, the temple's service) is the like, and the friar who wrote it down called it a monastery | MAP: calmecac; Sahagun 1577, RECALLED | NEW: "the head priest" | 1 of 15 |
+| Religious | Multiple monasteries | Priests' schools | several temples kept their own | as above | NEW: "the head priest" | 6 of 11: orders to temples, monastic to priests' |
+| Religious | Major monasteries (5-10) | Major priests' schools | as the rung below, at the great city's scale | as above | NEW: "the head priest" | 7 of 13: relics to "sacred bundles", scriptoria to painting rooms |
+| Criminal | Black market bazaar | Great black market | "bazaar" is another world's word (Persian) in this one | none needed | the black marketeer | 1 of 13: "underground bazaar" |
+| Entertainment | Brothel (red light district) | Brothel quarter | "red light district" is a phrase of the 1890s | MAP: red light | the madam ("the keeper of the house") | 0 of 12 |
+| Entertainment | Red light district | Pleasure quarter | as above | MAP: red light | the district madam | 0 of 12 |
+
+Every line of the 25 was read by hand (`tools/hn3-lines.mjs --all`). 93 of their 326 lines carry a word the new name
+leaves; each takes a twin of a phrase, save the Canoe yard's, which no phrase can make true: that row is tabled NOT
+PRINTABLE YET. One line outside the houses' own: the Underground city's service row is named "Black market bazaar"
+and keeps that name unless its own row is twinned. Lines that read false before any renaming (a hospital beside the
+priests' school, freight insurance on the canoes) are not this pass's.
+
+### THE RULED CELLS, JUDGED
+
+29 houses, every one JUDGED RIGHT: the temples ("Temple", and "Great temple" for the great precinct's temple), the
+burial rungs, the Druid Circle, the drink and its maker ("Agave-wine house", "Agave-wine maker"), the coaching inn (as
+today: no coach, no horse), the market plazas, the daily and district markets, the aqueduct (as today: aqueducts fed the
+island city), the mercenary hall (hired warriors served lords there), the hall of dance, the house of song, the warriors'
+school, the great ballcourt, the labour house (labour was owed as tribute). ONE NOTE: the **Rookery**'s ruled "Message
+loft" is right as words, but that world flew no message birds (the rock dove came with another world) and its swift word
+went by relay runners, so the house has no counterpart there under either name: the roster's question, not the
+table's. ONE FACE JUDGED WRONG: **the doge**'s ruled "the first citizen" (N-11 point 5 (a)). The city-state's head there
+was its ruling lord, not a first among citizens; "the ruler", CULTURES MEASURE 2's own plain word, reads truer.
+
+### THE CELLS THAT STAY, BY VERDICT
+
+NOCOUNTER, 48: the herds and the horse (common grazing, the shepherds, the dairy, the pack-animal trader, the stables,
+the caravanserai: nine); iron (the three smiths); coin (the money changers, the two banks, the mint's two rungs, the assay
+office: six); the auction house (none known to this reader); the peat cutter, the maltster, the cooper, the sawmills, the
+glassmakers, the printing house (the first reader's, kept); the brewer and the brewery (no ale of malted grain); the
+fuller (no wool); the tailor and the tailor's guild (garments woven to shape, not cut and sewn); the chandler (no candles:
+pine torches and oil lamps); the alchemist's two rungs (the Old World's art); the hospitals (three), the almshouse and the
+foundling home; the mayor and council, the guilds that rule, the merchant oligarchy and the democratic assembly; the
+theatres (two) and the fighting pits. Where these stand is the roster's question (N-12 point 5 (d)).
+
+NOWORD, 7: the craft guilds (three) and every guild of a craft that is not renamed (a craft kept its own ward with its
+own head and patron; one tradition's word); the village reeve (the ward's labour-and-tribute overseer, tequitlato).
+
+SAME, 140, each with its line in the table. Among them: the merchant guilds (the far-travelling merchants' hereditary
+body with its own heads and courts, which English calls a guild; Hassig 1985), the city-state (that world's own form, and
+"city-state" is its English; Lockhart 1992), the carriers (porters carried every load), the beekeeper (the stingless
+bee), the dyer (cochineal), the post relay station (runners), the fortune tellers (the readers of the book of days), the
+weekly market (the Nahua towns marketed every fifth day, one people's count in a key of several, so the game's week
+stays). GAME, 29; STAPLE, 4.
+
+### THE FACES
+
+185 faces: RULED 23 (one judged wrong, above), SAME 98, GAME 23, NOCOUNTER 31, STAPLE 2, NEW 8: the reeve ("the tribute
+collector"), the magistrate ("the judge"), the chief magistrate ("the chief judge"), the abbot and the senior abbot ("the
+head priest": U1's "head monk" reads as another world's in one that kept no monks, and this answers N-12 point 4 (f) for
+this culture; the two never stand in one town), the cobbler ("the sandal-maker"), the barge master ("the canoe master"),
+the master shipwright ("the master canoe-maker", not printable with its house). FOR THE CULTURES' LANE: the honorifics
+Tribute Collector, Judge, Chief Judge, Head Priest, Sandal-Maker, Canoe Master (and Master Canoe-Maker if the canoe yard
+is ever printable).
+
+### COUNTS BY SHELF AND VERDICT (houses)
+
+| shelf | NEW | RULED | SAME | NOWORD | NOCOUNTER | GAME | STAPLE |
+|---|---|---|---|---|---|---|---|
+| Economy (80) | 5 | 7 | 50 | 1 | 17 | 0 | 0 |
+| Crafts (55) | 2 | 1 | 25 | 5 | 18 | 0 | 4 |
+| Religious (24) | 3 | 13 | 2 | 0 | 5 | 1 | 0 |
+| Government (20) | 3 | 0 | 11 | 1 | 5 | 0 | 0 |
+| Infrastructure (22) | 9 | 2 | 11 | 0 | 0 | 0 | 0 |
+| Defense (19) | 0 | 1 | 18 | 0 | 0 | 0 | 0 |
+| Criminal (22) | 1 | 1 | 16 | 0 | 0 | 4 | 0 |
+| Entertainment (16) | 2 | 4 | 7 | 0 | 3 | 0 | 0 |
+| Magic, Adventuring, Exotic (24) | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
+| all 282 | 25 | 29 | 140 | 7 | 48 | 29 | 4 |
+
+### THE COLLISIONS' RUN
+
+The first reader's `cn-collisions.mjs` over the whole `TABLE-2.tsv` (both cultures), exit 0: no clash in one tier block,
+no name equal to a key, a label, a services key or a service's name, no face clash. A-to-Z: 35 changed houses move
+letter. The Arabic-inspired rows are byte-equal to their pushed form (sha256 of those rows equal).
+
+### THE WEIGHT
+
+`tools/hn3-scan.mjs` over the banked 720 (55 Mesoamerican-inspired births: T13 H8 V8 W5 C13 M8). A new name stands in 33
+of the 55; a new face sits in 24.
+
+| new name | towns | new name | towns | new name | towns |
+|---|---|---|---|---|---|
+| Tribute collector | T1 | Judge's court | W1 | Sweat bath | W1 C8 M5 |
+| Tribute steward | H4 V1 | Judges' courts | C13 | Sandal-maker | V1 |
+| Ward heads' council | W1 | High courts | M8 | Sandal-makers' guild | W1 C7 M6 |
+| Council house | W5 | Small prison | W2 | Priests' schools | C9 |
+| Great council house | C13 M8 | Great waterworks | M8 | Major priests' schools | M3 |
+| Palace | M8 | House of books | M8 | Great black market | M3 |
+| Merchants' house | M5 | Tribute granaries | M8 | Brothel quarter | C4 M4 |
+| Canoe yard (not printable) | C5 | Canoe transport company | C2 M2 | Pleasure quarter | C8 M4 |
+
+Faces on the banked cards: the chief magistrate 21 towns, the cobbler 15, the senior abbot 12, the master shipwright 5,
+the barge master 4, the magistrate 1, the reeve 1. Towns whose stored lines carry a twinned word: the sweat bath 14 and
+14, the sandal-makers' guild 14, the judges' courts 13, the great council house 12 and 6, the priests' schools 9 and 9,
+the high courts 8, the tribute steward 5 and 1, the canoe yard 5 and 5, the canoe company 4 and 2, the major priests'
+schools 3 and 3. Stored sentences: the cast's goals that name the lord's steward's office, 26 strings in 16 towns (read at
+print by CN-5, nothing stored moves).
+
+### THE CHAIR'S RULINGS MET, JUDGED
+
+- **N-18 point 4 (c): RIGHT, applied.** It reaches further here than in the Arabic-inspired: the boats, the bath, the
+  sandals, the granaries and the priests' school are this world's own, and none of them is a loanword.
+- **N-11 point 5, N-12 point 4: all 29 cells RIGHT**; the rookery's house has no counterpart (above).
+- **N-12 point 4 (f), the head monk: ANSWERED** for this culture by the priests' school and its head priest.
+- **N-12 point 5 (d), the engine one for every culture: RIGHT, and it binds the 48 NOCOUNTER cells**: their names stay,
+  and their standing is the roster's question.
+- **N-11 point 5 (a), the doge's "first citizen": WRONG for this culture** (above).
+
+### THE SOURCES FOR THIS CULTURE
+
+RECALLED: Frances F. Berdan, The Aztecs of Central Mexico: An Imperial Society (1982); Michael E. Smith, The Aztecs
+(1996); Ross Hassig, Trade, Tribute, and Transportation (1985); James Lockhart, The Nahuas After the Conquest (1992);
+Bernardino de Sahagun, the Florentine Codex (about 1577; Anderson and Dibble's translation); Robert J. Sharer with Loa P.
+Traxler, The Ancient Maya (2006); Stephen D. Houston, "Symbolic Sweatbaths of the Maya" (1996); Elizabeth Hill Boone,
+Stories in Red and Black (2000). MAP: the popol nah (the Maya "mat house" or council house at Copan, Structure 22A, after
+Barbara Fash, where the districts' representatives may have met); the calmecac (the priests' school, its books, songs and
+count of years, which Sahagun called a monastery, a friar's analogy).
+
 ## APPENDIX: THE TOOLS AND HOW THEY RAN
 
 From the repository root, after `npm ci`, scratch outside the repository (each exited 0):
 1. The first reader's tools once at the base: `cn-inventory.mjs` (282 names, 180 families), `cn-table.mjs all` (6,071
    rows, sha256 equal to its pushed `TABLE.tsv`), `cn-collisions.mjs` (exit 0), `cn-lines.mjs`, `cn-scan.mjs r2`.
-2. `node docs/chair/2026-12-13/nineteenth/house-names-measure-3/tools/hn3-table.mjs <TABLE-2.tsv> arabic`: 467 rows; the
-   tool refuses a house or a face without a verdict.
+2. `node docs/chair/2026-12-13/nineteenth/house-names-measure-3/tools/hn3-table.mjs <TABLE-2.tsv> arabic mesoamerican`:
+   934 rows (467 a culture); the tool refuses a house or a face without a verdict.
 3. `node docs/chair/2026-12-13/nineteenth/culture-names-measure/tools/cn-collisions.mjs <TABLE-2.tsv>`: exit 0.
 4. `node .../house-names-measure-3/tools/hn3-lines.mjs <TABLE-2.tsv> --all <s>/lines-all.txt`: the lines above; every
    line of the renamed houses written out and read by hand.
