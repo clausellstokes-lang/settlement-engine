@@ -33,6 +33,9 @@ import {
   SEASONAL_ROUTE_FOOD_IMPORT_RATE,
 } from '../domain/tradeRouteSemantics.js';
 import { NO_FOOD_CHAINS_LINE, OWN_PLOTS_LINE, foodLandOf } from './foodLand.js';
+import { stapleOf } from './stapleOf.js';
+import { availableNativeResourceKeys } from '../domain/resourceSemantics.js';
+import { nativeSemanticNames } from '../domain/content/customContentSemanticAuthority.js';
 
 // ── THE BASE NUMBERS (FOOD-2, chair ruling 2, 2026-11-03; fix shape E) ──────────────
 // Per capita and per tier, so the arithmetic holds under any headcount scale. Every place
@@ -105,6 +108,7 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
     hasMarket, hasDruid, hasDivine, hasArcane,
     foodSources, preservedSources, worksOwnLand,
     effectiveAgri, customFoodImpact, customProducerCapacityBonus, customConsumerNeedBonus,
+    terrainAgri, grownShareOfNeed,
   } = foodLandOf(tier, institutions, config, route);
 
   // ── Magical transport check (used in chains AND importCoverageRate) ────────
@@ -401,6 +405,19 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
       cultureLines: cultureFoodwaysOf(config.cultureProfileKey, { tier, population, institutions, config }), // UPKEEP-9: a declared row is kept only where it holds
       identity: `${tier}|${population}|${terrain}|${route}|${config.cultureProfileKey || ''}`,
       market: hasMarket, // COHERENCE-AGREE-3 (F6): the market home (facts/market.js), read by foodLandOf
+    }),
+    // THE STAPLE (STAPLE BUILD 1, unit U2): the one reader's output, from this writer's own land read. No import list
+    // is handed to it: the lists this writer could see are the stage lists the chains (which read this record)
+    // replace, so bought kinds here are a town's hinterland share alone.
+    staple: stapleOf({
+      tier,
+      foodSources,
+      grownShareOfNeed,
+      land: { terrain, agricultureCapacity: terrainAgri, available: availableNativeResourceKeys(config) },
+      culture: { key: config.cultureProfileKey },
+      routeConnected: hasTradeRouteConnection(route),
+      normalImportPct: importPct,
+      roster: nativeSemanticNames(institutions || []),
     }),
   });
 

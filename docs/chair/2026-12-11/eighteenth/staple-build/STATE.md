@@ -70,6 +70,47 @@ git rev-parse HEAD at seating: 22285397c24276c93aea7a6df943d48b81dc6bb8
 
 - THE PROOF BY FIELD: `U1-PROOF.md` beside this file. 720 of 720 births compared: NOTHING MOVED, every field at the top two levels equal in every birth.
 
+### U2, THE RECORD: BUILT
+
+- The food writer (`src/generators/foodGenerator.js`) hands the reader its own land read (the sources, the land's grown
+  share, the terrain's capacity, the available resources, the culture key, the route, its import share, the roster's
+  native names) and `deriveFoodRecord` (`src/generators/economy/foodBalance.js`) stores the output at
+  `foodRecord.staple`; the typedef names it. A direct caller that hands no staple writes no key.
+- An old town has no `staple`: `storedStapleOf` (`src/generators/stapleOf.js`) reads it as `STAPLE_OF_AN_OLD_TOWN`,
+  bread grain, farmed. Nothing stored moves for it; there is no migration.
+- NO IMPORT LIST IS HANDED TO THE READER AT THE WRITER. The lists the writer could see at its call
+  (`economicState.js`, the first call before the chains) are stage lists that the chain override replaces, and the
+  chains read this very record; the engine step retires those writers besides. So the stored kinds' bought part is a
+  town's flowing hinterland share alone. Where U4's bought kinds come from is put to the chair before U4.
+- A BLEND'S TWO KEYS do not reach the food writer (the config carries the culture key `mixed` alone, and the blend's
+  keys live on the cultural identity, not the config); a blend reads no leaning, bread 1, until U5 hands its keys in.
+  No blend is in the 720.
+- Red first: `tests/generators/stapleRecord.test.js` red 6 of 6 at U1's tip; green 6 of 6.
+- Plants, each red, each file restored with sha256 equal: the record's staple spread dropped (5 red); the stored
+  reader's old-town default dropped (1 red); the writer's culture dropped (1 red); the writer's grown share zeroed (1 red).
+- THE PROOF BY FIELD (`U2-PROOF.md`): 720 of 720 births compared; `economicState` and `economicState.foodSecurity`
+  moved in 720 of 720, no other field. THE STAPLE ALONE (`tools/u2-staple-only.mjs`): with `foodRecord.staple` struck,
+  `economicState` equals the base in 720 of 720. The stored staple over the 720 (its need and mix equal the reader's at
+  U1; its short differs where the import list counted):
+
+| tier | births | need farmed | need bought | need substitute (fish / livestock / game) | some rice | mostly rice | some maize | bread 0 | short 0 / 1 / 2 / 3 | lean |
+|---|---|---|---|---|---|---|---|---|---|---|
+| thorp | 120 | 78 | 0 | 42 (26 / 13 / 3) | 18 | 2 | 13 | 2 | 114 / 6 / 0 / 0 | 8 |
+| hamlet | 120 | 76 | 0 | 44 (32 / 12 / 0) | 20 | 3 | 8 | 3 | 111 / 0 / 9 / 0 | 0 |
+| village | 120 | 100 | 0 | 20 (20 / 0 / 0) | 23 | 3 | 8 | 0 | 58 / 48 / 10 / 4 | 0 |
+| town | 120 | 31 | 89 | 0 (0 / 0 / 0) | 25 | 2 | 5 | 0 | 50 / 51 / 16 / 3 | 0 |
+| city | 120 | 43 | 77 | 0 (0 / 0 / 0) | 20 | 4 | 13 | 2 | 62 / 47 / 10 / 1 | 0 |
+| metropolis | 120 | 24 | 96 | 0 (0 / 0 / 0) | 21 | 4 | 8 | 1 | 53 / 48 / 17 / 2 | 0 |
+
+- THE NAMED TESTS (148 of the base, the two new staple tests, the tuning walker and the layer boundaries; 152 files):
+  2397 of 2416 passed; the 19 reds are exactly the base's 16 and the tuning walker's 3 base reds, by name.
+- HOLDERS NAMED RED (both already red at base; no register or golden taken again):
+  - `tests/lint/writerReach.walker.test.js`: 8 new unlit identities, the staple's keys no surface reads yet
+    (`animal`, `plants`, `starch` on kinds; `bread_grain`, `rice`, `maize` on mix; `expected`, `substitute` on staple);
+    the unlit count 14 to 22; the written count 1741 to 1744 (register 1746); the reach count 1412 to 1420 (register
+    1406). They light as U4 and U6 give them readers; the rest are for the register's refresh at the release's close.
+  - `tests/property/generatorGoldenMaster.test.js`: every birth's food record carries the staple.
+
 ## FOR THE OWNER'S SIGNING
 
 Nothing yet.
@@ -77,6 +118,10 @@ Nothing yet.
 ## FOR THE CHAIR'S RULING
 
 - The mix of a maize-leaning birth on wet ground (maize .8, rice .2, bread 0; 8 births), named at STEP 1.
+- BEFORE U4: where the bought kinds come from at the food writer, which runs before the lists it could read are final
+  (U2 above). Measured over the base's dump, short of the expected kinds (0 / 1 / 2 / 3), the import list as the report
+  read it beside the writer's own facts: villages 61/45/11/3 beside 58/48/10/4; towns 73/38/7/2 beside 50/51/16/3; cities
+  86/26/7/1 beside 62/47/10/1; metropolises 87/26/6/1 beside 53/48/17/2 (thorps and hamlets equal).
 
 ## OPTIONAL FOLLOW-UPS (named, not built)
 
@@ -84,6 +129,6 @@ None yet.
 
 ## RESUME PLAN
 
-U1 is pushed. Next: U2, the record. A successor starts at the branch's tip, reads this file, the start file and COMMON,
+U1 and U2 are pushed. Next: U3, the mill on need. A successor starts at the branch's tip, reads this file, the start file and COMMON,
 makes a base worktree outside the repository with `node_modules` linked, births its base once with
 `engine-step/tools/field-digest.mjs`, and proves each unit with `tools/field-proof-cached.mjs`.

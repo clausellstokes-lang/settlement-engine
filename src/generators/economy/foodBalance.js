@@ -74,6 +74,9 @@ const hookChannelOf = (label) => {
  * @property {'grain'|'livestock'|'fish'|'mill'|'game'|null} failedSource the source a famine failed
  * @property {number} famineCutPct      how much of the harvest the famine took, %
  * @property {string} foodwaysLine      the foodways sentence composed from the place's own sources
+ * @property {import('../stapleOf.js').Staple=} staple the staple, as the one reader gives it (stapleOf.js; STAPLE BUILD 1
+ *                                      unit U2); absent on a town stored before it, read as bread grain, farmed
+ *                                      (stapleOf.js :: storedStapleOf)
  * @property {boolean=} storesHeld      an ACTIVE famine beside a granary still holding six months or
  *                                      more (as the stores line rounds them): the stores are kept back,
  *                                      not given out (the famine's own story: "The wealthy are hoarding.";
@@ -92,7 +95,7 @@ export const FAMINE_HELD_STORE_MONTHS = 6;
  * @param {{ dailyNeed: number, dailyProduction: number, importCoverage?: number, normalImportPct?: number, magicOffset?: number,
  *   deficitPct: number, surplusPct: number, stressFamine: boolean, storageMonths: number, hasGranary: boolean,
  *   foodSources?: Array<'grain'|'livestock'|'fish'|'mill'|'game'>, failedSource?: 'grain'|'livestock'|'fish'|'mill'|'game'|null,
- *   famineCutPct?: number, foodwaysLine?: string }} input
+ *   famineCutPct?: number, foodwaysLine?: string, staple?: import('../stapleOf.js').Staple }} input
  * @returns {FoodRecord}
  */
 export function deriveFoodRecord(input) {
@@ -115,6 +118,9 @@ export function deriveFoodRecord(input) {
     failedSource: input.failedSource ?? null,
     famineCutPct: input.famineCutPct ?? 0,
     foodwaysLine: input.foodwaysLine || '',
+    // THE STAPLE (STAPLE BUILD 1, unit U2): the reader's output, where the writer hands it; a direct caller without it
+    // writes no key, so no record of theirs moves.
+    ...(input.staple ? { staple: input.staple } : {}),
     // Carried by a famine's record only (absent = no famine, nothing held), so no other record moves.
     // ONE ROUNDING (rung 2D, the chair's ruling): the flag reads the whole months the stores line
     // prints (`tonightSheet.js :: foodStoresWords`, Math.round), so 5.5 months prints "six" AND is held.

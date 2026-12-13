@@ -223,3 +223,13 @@ export function stapleOf(input) {
     lean,
   };
 }
+
+/**
+ * THE STORED STAPLE, READ (unit U2): the staple the food writer stored at `foodRecord.staple`, or, for an old town with
+ * none stored, `STAPLE_OF_AN_OLD_TOWN`: bread grain, farmed, exactly as today. Nothing stored is moved to read it.
+ * @param {{ staple?: unknown } | null | undefined} foodRecord
+ */
+export function storedStapleOf(foodRecord) {
+  const staple = foodRecord && typeof foodRecord === 'object' ? foodRecord.staple : null;
+  return staple && typeof staple === 'object' ? staple : STAPLE_OF_AN_OLD_TOWN;
+}
