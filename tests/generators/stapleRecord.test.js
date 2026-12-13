@@ -37,7 +37,9 @@ describe('the food writer stores the reader\'s output', () => {
   });
   it('the mix follows the culture and the wet ground', () => {
     expect(thorp({ terrainType: 'riverside', cultureProfileKey: 'east_asian' }).foodRecord.staple.mix).toEqual({ bread_grain: 0.2, rice: 0.8, maize: 0 });
-    expect(thorp({ cultureProfileKey: 'mesoamerican' }).foodRecord.staple.mix).toEqual({ bread_grain: 0.2, rice: 0, maize: 0.8 });
+    // PINNED AGAIN 2026-12-13 (STAPLE BUILD 4, U5's first cut; N-12 point 5 (c), signed by the nineteenth chair, N-16):
+    // the maize key reads maize alone on any ground. Old: bread .2, maize .8; new: maize 1.
+    expect(thorp({ cultureProfileKey: 'mesoamerican' }).foodRecord.staple.mix).toEqual({ bread_grain: 0, rice: 0, maize: 1 });
   });
   it('the kinds and the expectation ride with it', () => {
     expect(thorp().foodRecord.staple).toMatchObject({ kinds: { starch: true, animal: true, plants: true, bought: [] }, expected: 1, short: 0, lean: false });

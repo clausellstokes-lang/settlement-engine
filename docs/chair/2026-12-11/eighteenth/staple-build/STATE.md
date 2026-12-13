@@ -133,6 +133,23 @@ git rev-parse HEAD at seating: 6befb08410e69a6e6efdd6c3952ed287c592324c
   97, 38 towns, cities and metropolises read their need "bought", and every one of them holds a mill; none reads
   bought for want of a mill.
 
+## N-14 AND U5'S FIRST CUT SIGNED (N-16, the chair's message of 06:19 UTC); THE HOLDER PINNED AGAIN: BUILT
+
+- Signed: `8a82c1ccd` (a share of nothing is no support; the 0 of 84 count ruled, nothing to cure, the named line
+  closes) and `3c2cfd91e` (the maize key: the stored mix of new births holding the key, old bread .2 or rice .2 with
+  maize .8, new maize 1; the blend's plain average, old bread .6 maize .4, new .5 and .5).
+- Pinned again, tests only, a dated note naming N-12 point 5 (c) and N-16: `stapleRecord.test.js` "the mix follows the
+  culture and the wet ground", the Mesoamerican thorp's stored mix old bread .2 maize .8, new maize 1. With the reader's
+  test, 26 of 26.
+- `worldFactRederive` A7 stays red, inherited (its misses 7, as at the base).
+- The first reading for the need's measure rules nothing yet (N-16 point 5): the measure comes with its own table.
+
+## THE CLOSE (06:20 UTC)
+
+- STAPLE BUILD 4 closes at its line before U5's second cut: by this seat's estimate the second cut (the wet ground and
+  the blend's keys, with its proof by key, terrain and tier) would carry it past 350,000. Every step before it is
+  pushed; nothing is uncommitted.
+
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 4)
 
 - Unit 1's stored figures that move (the chair's to sign under the deferral, shown to the owner): the stored gap 0 to 1
@@ -146,11 +163,14 @@ A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-4.txt` on the
 STAPLE BUILD 3's RESUME PLAN below (its points 1, 2 and 5 to 8 stand). On the record read N-12 point 5 (c), N-13 and
 N-14 (the chair's amendment of N-13 point 3 (f): a share of nothing is no support), and every newer entry naming the
 staple.
-1. DONE AND PUSHED: unit 1 `d973f18b3` (signed, N-13); its three holders pinned `ac3456b28`; N-14 `8a82c1ccd`; U5's first
-   cut, the maize key (this commit), sent FOR SIGNING with its holder `stapleRecord.test.js`.
-2. READ THE RECORD for the chair's signing of the maize cut; pin `stapleRecord.test.js` again only as signed, tests
-   only, a dated note, old beside new.
-3. THEN U5's remaining cuts, each its own commit, red first, proved over the 720 and the golden corpus:
+1. DONE AND PUSHED, ALL SIGNED: unit 1 `d973f18b3` (N-13); its three holders pinned `ac3456b28`; N-14 `8a82c1ccd`
+   (N-16); U5's first cut, the maize key, `3c2cfd91e` (N-16); its holder `stapleRecord.test.js` pinned again (the
+   close's commit). Set up as STAPLE BUILD 3's point 1 says; the named tests are its point 2's list with
+   `tests/generators/foodShareOneHome.test.js`; their reds at this close: the 28 of the base less `hookTruthAtBirth`
+   (settled, N-13), so 27 by name: `writerReach.walker` 9, `proseWiringCensus.walker` 9, `tuningRegister.walker` 3,
+   `voiceMechanics` 2, `generatorGoldenMaster` 1, `vendorPdfLazy` 1, `worldFactRederive` A7 1, `bar3Defecon2Lines` 1.
+2. FIRST, READ THE RECORD for every entry newer than N-16 that names the staple or this lane.
+3. THEN U5's remaining cuts (said to the chair at 05:55 UTC), each its own commit, red first, proved over the 720 and the golden corpus:
    (2) the wet ground for `east_asian` and `south_asian` (riverside, coastal, plains wet; hills, forest, mountains,
    desert dry; every other key the strict `isWetGround`) and the blend's two keys threaded (`culturalIdentity.sourceKeys`
    through `stapleOfLand`'s three callers: `foodGenerator.js`, `economy/tradeGoods.js`, `steps/assembleInstitutions.js`);
