@@ -37,11 +37,13 @@ changes no source and no test and rules no name: it finds, the chair rules, the 
 
 - SOUTH_ASIAN, CLOSED (written 10:09 UTC): 55 names read; STANDS 20, STANDS THIN 32, DOES NOT STAND 3, NOT FOUND 0;
   235 houses and 171 faces that print as today not read. THE PLAIN COLUMN (N-25 point 7), read with it: 6 names,
-  STANDS 2, STANDS THIN 4.
+  STANDS 2, STANDS THIN 4. PUSHED at `a70b244be294` (landed 10:14 UTC; the hook's three gates exited 0).
 - SENT TO THE CHAIR: the base held (09:38 UTC); "Great assembly" does not stand (about 09:59 UTC); "black market", a
   phrase of 1931, in the South-Asian "Black market" and "Black market bazaar" and the East-Asian "Black market
   quarter" (about 10:00 UTC); two East-Asian faces, "the trade commissioner" and "the master of arms" (about 10:09
   UTC).
+- EAST_ASIAN, CLOSED (written 10:14 UTC): 57 names read; STANDS 15, STANDS THIN 38, DOES NOT STAND 4, NOT FOUND 0;
+  237 houses and 168 faces that print as today not read.
 - THE SEARCHES OF THE FIRST TURN: 144, all through helpers, under the harness's limit of 200 a turn: the
   South-Asian-inspired 66 and the East-Asian-inspired 64, with 18 follow-ups shared between them.
 - THE ORDER, SAID PLAINLY: the East-Asian-inspired searches ran in the same turn as the South-Asian-inspired, before
@@ -50,22 +52,18 @@ changes no source and no test and rules no name: it finds, the chair rules, the 
 
 ## NOT DONE
 
-- east_asian: its 64 searches and 18 follow-ups are run and their readings are in this seat's context; its rows are
-  to be written into REPORT.md and FOR-THE-BUILDER.md and pushed.
 - arabic, mesoamerican, steppe (tables on this branch's base, in `house-names-measure-3/`), then the six (germanic,
   latin, norse, celtic, slavic, greek) as the line reaches.
 
 ## RESUME PLAN
 
-1. Fetch the record (`git fetch --depth 1 origin lane/chair-2026-11-08`) and read the chair's entries after N-26
+1. Fetch the record (`git fetch --depth 1 origin lane/chair-2026-11-08`) and read the chair's entries after N-27
    that name this seat or the houses' names. A ruling there is built before anything below.
-2. If the East-Asian rows are not in REPORT.md: run the East-Asian pass again from the table at `45b2f2966cd2` by
-   METHOD, the queries worded afresh (the readings of the first turn were not written down).
-3. The Arabic-inspired: list its NEW and RULED cells that print anew (`TABLE-2.tsv` of `house-names-measure-3/` on
+2. The Arabic-inspired: list its NEW and RULED cells that print anew (`TABLE-2.tsv` of `house-names-measure-3/` on
    this branch, culture `arabic`), with N-20 point 11 (b) and N-25 point 7 applied; ask each family twice through
    helpers, at most about 70 searches; write its rows; push. Then the Mesoamerican- and the Steppe-inspired the same
    way, the Steppe-inspired with N-20 points 5 and 11 (j).
-4. Plan by the limit: at most 200 searches a turn, helpers counted. Before the limit, push what is closed and end
+3. Plan by the limit: at most 200 searches a turn, helpers counted. Before the limit, push what is closed and end
    the turn with a message to this session a minute or two ahead (`send_later`).
-5. Read in every later culture: "the first citizen" (its house NOCOUNTER where no city ruled itself), "the master of
+4. Read in every later culture: "the first citizen" (its house NOCOUNTER where no city ruled itself), "the master of
    arms" where a table prints it, and "Black market" where a table keeps it.
