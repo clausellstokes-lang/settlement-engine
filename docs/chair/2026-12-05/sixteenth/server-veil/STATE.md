@@ -2464,3 +2464,72 @@ RESUME PLAN (for a successor on another account; by label and word; particulars 
 6. Then a fourth reader reads every cure of SERVER-VEIL 21 and 22.
 A SUCCESSOR NEED NOT READ AGAIN: the base reds (THE BASE above); the cures, arms and plants (above); STATE before "# SERVER-VEIL
 13" (by search only).
+
+# SERVER-VEIL 23 (seat of the nineteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating 9db4da33eabef78da2ee9049e6d17a436c801f87, CONFIRMED by `git rev-parse HEAD`, equal to the branch's remote tip read by name, no fast-forward needed; opened 2026-12-13, its first measure at 03:19 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee; this seat builds no cure; every particular goes to the
+chair by message only (COMMON point 7). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## THE BASE (written 2026-12-13 03:28 UTC; CONFIRMED)
+At 9db4da33ea, by name: the lane's 25 gate files, the six load-order files, `galleryMapMemberCount` and `ledgerLeakSql`, 33 files,
+555 of 555 green (SERVER-VEIL 22's 540, `ledgerLeakSql` 8, and its 7 new arms); `servedVeilWhole` 34 of 34, SERVER-VEIL 21's arms
+and SERVER-VEIL 22's (part B 3, C16 2, C8 2) green by name; `typecheck:domain:strict` exit 0 (1113, the ceiling). Known reds
+carried by name, not run again: `foundryWorldModule` (1 of 12), `pdfCureIncomeMixServed` (2 of 5), the observed-shape check on
+the RATCHET block's identities. No new red.
+
+## THE PROOFS: THE HASH RUN AND ITS COMPARE (written 2026-12-13 05:21 UTC; CONFIRMED)
+THE HASH RUN, from its start (ab0e8ee077, SERVER-VEIL 21's seating tip, against 9110b7370, the lane's last commit that changes a
+function; 9db4da33e adds STATE alone): both chains, the lane's 240 and the reader's 570 records made fresh here by
+`measure/gen-records.mjs`; the trees as worktrees in this seat's scratch with node_modules linked; `S=<scratch> sh
+measure/jobs.sh base tip`, 03:30 to 04:36 UTC, 116 of 116 jobs exit 0, no restart; then `S=<scratch> python3 measure/compare.py
+base tip`. Keys: lane 2,522, reader 5,878, on each chain, none missing.
+THE COMPARE, each chain alike: of the eleven roads `compare.py` reads, six show 0 differences; on the other five, differences,
+every one on a record that holds a row of part B's default set (lane 88 of 240 records, reader 187 of 570; no other record
+differs, and every such record differs).
+THE STOP RULE AS N-1 POINT 5 RULES IT: of those records, 68 (lane) and 139 (reader) carry no hide and no earlier name. Every
+difference was accounted field by field (a scratch dump of each differing record's whole answers in five trees: ab0e8ee077,
+7bb0afed3, 4fa4c08d9, 300c5dc83, 9110b7370; the scratch not pushed): every one is made by part B's commit alone (SERVER-VEIL 21's
+cures, C16 and C8 move none of these answers), each what part B's guarantee withholds; nothing added, no value changed. The
+account went to the chair by message, by label and count; the chair rules on it.
+
+## FOR THE OWNER'S SIGNING: THE TABLE, CHECKED WHOLE (written 2026-12-13 05:25 UTC; CONFIRMED)
+`node measure/catalog.mjs <out> hosted|nodefaults` in five trees (ab0e8ee077, 7bb0afed3, 4fa4c08d9, 300c5dc83, 9110b7370); md5 of
+each body; 13 failures on each chain in every tree. Every body is alike on both chains; base to tip, 9 lines differ on each chain,
+these and no other:
+SERVER-VEIL 21's rows (7bb0afed3; e36d21045 changes no function):
+  get_gallery_dossier(text)                           9cb6143a6763ed1762ae355735384fec  ->  9572c8eb84829b18f8daf7584b6230e1
+  _party_link_served(settlements)                     4eb390c69b39178fbefc51508482d746  ->  317e4d82f9590302a63e8fd36e5fdf35
+  import_gallery_dossier(text)                        4d432a04e5eea5366309cdf8c1f4eb93  ->  c270bc5e70addc710dfd565c0e498230
+  get_gallery_map(text)                               e555b9084679dcd3336115665735d647  ->  fbdac320e7d655197f61df7785d69bc5
+  NEW _gallery_veil_kinds()                           e4c1b52b69a1887dea4f0948a47213fa
+  NEW _gallery_veil_fields(jsonb,jsonb,jsonb,boolean) 182e4d97083b6d86cffafec75432aaeb
+  GONE _gallery_veil_event_fields(jsonb,jsonb,jsonb,jsonb)  25d276932df022cf02e869f6510124e2
+  Each new helper's grant: its owner alone, with the hosted defaults service_role too (as every helper of the lane); invoker's
+  rights; search path `public, pg_temp`. Each changed reader: its body alone moves (grant, rights and search path equal).
+SERVER-VEIL 22's rows (each a body alone; grant, rights and search path equal; no helper new or gone):
+  _gallery_veil_fields(jsonb,jsonb,jsonb,boolean)     182e4d97083b6d86cffafec75432aaeb  ->  16293bc77754fba5f0b37d99bbd02584  (part B, 4fa4c08d9)
+                                                      16293bc77754fba5f0b37d99bbd02584  ->  88dfae05268d5d6ce8e4a79a5263b932  (C16, 300c5dc83)
+  _gallery_js_number_text(numeric)                    d37d9b006697717d2107c9159366e679  ->  f7977b14f8a5cb2ef376c30b7b60f5ea  (C8, 9110b7370)
+  _gallery_event_legacy_id(jsonb,boolean)             ec80235c6380e7828df23128c028489e  ->  0d33a1d5844ec2fe4866180e30db6f75  (C8, 9110b7370)
+CHECKED WHOLE: the step-by-step compare of the five catalogues names exactly these rows, as SERVER-VEIL 22's RESUME PLAN item 5
+lists them; nothing else moves on either chain.
+BOTH CHAINS: the field account was taken on the hosted chain in all five trees and on the chain without the hosted defaults in
+the base and the tip; the two accounts are equal, line for line.
+
+## WHERE THIS SEAT STANDS (written 2026-12-13 05:38 UTC)
+| label | word |
+| --- | --- |
+| THE HASH RUN | WHOLE (116 of 116 jobs, each clean), COMPARED; its differences part B's alone, accounted; the account with the chair, AWAITING ITS RULING |
+| THE MADE RECORDS OF EVERY CURE (item 3) | NOT YET TAKEN |
+| THE COST ARM (item 4) | green at the base (in the 555), the file not edited since a8ed2e4f5, its pins unmoved; its figures beside the pin NOT YET READ |
+| THE OWNER'S TABLE (item 5) | UP TO DATE, CHECKED WHOLE |
+RESUME PLAN (for this seat after the chair's ruling, or a successor alone; by label and word; particulars travel by message
+from the chair):
+1. Fetch the record; read the chair's ruling on the compare's account (N-1 point 5). It binds before any lower unit.
+2. THE MADE RECORDS of every cure of SERVER-VEIL 21 and 22, each beside its control, in both trees (ab0e8ee077 and 9110b7370):
+   a scratch copy of `servedVeilWhole.pglite.test.jsx`, git-excluded and deleted after, its assertions soft, each made record's
+   six roads (the gallery read, the link, the map's member, both pages, the import) written whole; then the roads compared by
+   case.
+3. THE COST ARM's figures beside its pin, at 9110b7370.
+4. The close: `SERVER-VEIL 23 BUILT <sha>`, saying whether the proofs are whole and the table checked. Then a fourth reader.
+A successor whose scratch is lost takes the hash run again only if the chair rules so: its figures are above.
