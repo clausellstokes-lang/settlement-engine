@@ -111,7 +111,7 @@ git rev-parse HEAD at seating: 22285397c24276c93aea7a6df943d48b81dc6bb8
     1406). They light as U4 and U6 give them readers; the rest are for the register's refresh at the release's close.
   - `tests/property/generatorGoldenMaster.test.js`: every birth's food record carries the staple.
 
-### U3, THE MILL ON NEED: BUILT, NOT PUSHED (a STOP at 00:31 UTC on 2026-12-13)
+### U3, THE MILL ON NEED: BUILT
 
 - `src/data/institutionalCatalog.js`: a registry-only mark `worksStaple` (beside `livesOn`), `'bread_grain'` on the mill
   family (the stand-in, the Mill, Mills (2-5)), read through `worksStapleOf`. Every edit is on an existing line or at
@@ -120,24 +120,39 @@ git rev-parse HEAD at seating: 22285397c24276c93aea7a6df943d48b81dc6bb8
   change of output) and so does the roster step.
 - `src/generators/steps/assembleInstitutions.js`: after every draw of the step, a required row that works the bread
   grain is withdrawn where the staple need reads substitute, with a trace (below the fork census's cited line; the
-  imports at the file's end).
+  imports at the file's end). No draw moves.
 - `src/generators/economy/tradeGoods.js`: the "Grain" necessity reads the need (a substitute is not asked for grain).
 - Red first: `tests/generators/stapleMillOnNeed.test.js` red 6 of 8 at U2's tip; green 8 of 8.
-- THE PROOF BY FIELD (`U3-PROOF.md`): 106 births moved beyond the staple (42 thorps, 44 hamlets, 20 villages), none
-  at a town or above. THE ROSTERS (`U3-ROSTERS.md`, `tools/u3-rosters.mjs`): each of the 106 loses its mill row
-  (42 + 44 stand-ins, 20 village Mills). In 2 villages the cascade pass adds a Mill back. In 4 villages the cascade's
-  rows shift: a Blacksmith or a Carpenter comes; a Midwife or a Sawmill goes.
-- THE NEW VISIBLE LINE, old beside new (the trace's reason, read on the rail): old, none; new, "This <tier> feeds
-  itself from what its own land gives."
-- THE STOP: `tests/lint/presumedThings.walker.test.js`, green at base, is red on U3:
-  - ARM 2 prints three lines that name a mill in a village where U3 withdrew it: the layout "Village green beside the
-    mill, the river road running through the centre" (`spatialGenerator.js:343`, which already declares
-    `institution: mill`), and the NPC secret pair "Has been taking timber from the river's driftwood that belongs to the
-    mill upstream" / "The miller has started counting logs and asking where they went" (`titleSecretsPresentations.js`,
-    which declares only `river`).
-  - ARM 1 named my first trace reason, which named the mill. The reworded reason above names no thing.
-  - The cure is a declaration and its twin, which is new words. The chair rules.
-- NOT RUN YET at U3: the 148 named tests; the push gates (the hook runs them).
+- THE STOP AT 00:31 UTC, RULED BY THE CHAIR AT 00:34 UTC: cure in U3. The presumed-things walker, green at base, was red
+  on three printed lines naming a mill in villages where U3 withdrew it.
+  - THE CAUSE, the layout line (`src/generators/spatialGenerator.js`, the riverside village row): `textOf` carries a
+    row's declaration and never reads it ("no record at this site to filter against"), so `institution: mill` was never
+    asked. CURED AT THE CAUSE: the row's declaration is read against the roster the function is handed, the roster
+    after the withdrawal (`facts/institutions.js :: hasInstitution`); where no mill stands, its twin.
+  - The secret pair (`src/data/people/titleSecretsPresentations.js`) now declares `institution: mill` beside `river`:
+    the miller who counts the logs is this village's miller. Where it is refused, the house's next admitted secret
+    prints (no new text).
+  - The walker: 44 of 44, as at base (44 of 44).
+- THE CASCADE'S MILL: in 2 villages the cascade pass adds a Mill back. STANDS AS BUILT by the chair's ruling: nothing
+  is forced away, and a house that needs the mill brings it.
+- THE PROOF BY FIELD (`U3-PROOF.md`), ACCEPTED by the chair as measured, taken again after the cure: 106
+  births moved beyond the staple (42 thorps, 44 hamlets, 20 villages), none at a town or above, 70 fields; the cure adds
+  only `spatialLayout` (and `.layout`) in 6 villages to the 68 fields measured before it.
+- THE ROSTERS (`U3-ROSTERS.md`, `tools/u3-rosters.mjs`): each of the 106 loses its mill row (42 + 44
+  stand-ins, 20 village Mills); in 2 villages the cascade adds a Mill back; in 4 villages the cascade's rows shift (a
+  Blacksmith or a Carpenter comes; a Midwife or a Sawmill goes).
+- NEW AND CHANGED VISIBLE LINES, old beside new, for the owner's veto:
+  - the trace's reason on the rail: old, none; new, "This <tier> feeds itself from what its own land gives."
+    (accepted by the chair for the owner's veto);
+  - the riverside village's layout where no mill stands: old, "Village green beside the mill, the river road running
+    through the centre"; new, "Village green on the riverbank, the river road running through the centre".
+- THE NAMED TESTS (the 152 of U2, with `stapleMillOnNeed` and `generationForkCensus`; 154 files): 2409 of 2431
+  passed. The 22 reds by name: the base's eight files (16 tests), the tuning walker's three base reds, the fork census's
+  two base reds (A1, A4, read red at the base tree), and ONE HOLDER U3 MOVES, NAMED RED (not re-pinned):
+  `tests/components/bar3ServicesRows.test.jsx` KEEP_FIELD, its pinned row `['r2r-thorp-45', 'access_to_external_mill',
+  SIEGE]` (line 262): r2r-thorp-45 is a freed thorp and keeps no stand-in now ("r2r-thorp-45: no
+  access_to_external_mill on the roster"). For the pins' refresh at the release's close.
+- The walkers by name: presumedThings 44 of 44 and presumptionClasses green, as at base.
 
 ## FOR THE OWNER'S SIGNING
 
@@ -145,22 +160,68 @@ Nothing yet.
 
 ## FOR THE CHAIR'S RULING
 
-- The mix of a maize-leaning birth on wet ground (maize .8, rice .2, bread 0; 8 births), named at STEP 1.
-- BEFORE U4: where the bought kinds come from at the food writer, which runs before the lists it could read are final
+- RULED (the chair, 23:34 UTC): the mix of a maize-leaning birth on wet ground (maize .8, rice .2, bread 0; 8 births) is
+  the ruled rule read right.
+- RULED (the chair, 00:26 UTC, point (a)): U4 reads the route read (RESUME PLAN step 2). The question was: BEFORE U4: where the bought kinds come from at the food writer, which runs before the lists it could read are final
   (U2 above). Measured over the base's dump, short of the expected kinds (0 / 1 / 2 / 3), the import list as the report
   read it beside the writer's own facts: villages 61/45/11/3 beside 58/48/10/4; towns 73/38/7/2 beside 50/51/16/3; cities
   86/26/7/1 beside 62/47/10/1; metropolises 87/26/6/1 beside 53/48/17/2 (thorps and hamlets equal).
 
 ## OPTIONAL FOLLOW-UPS (named, not built)
 
-None yet.
+- The layout site's other declared rows are printed through `textOf` with their declarations unread, as the mill row
+  was (U3). Only the mill row is cured here, the one U3 made false.
 
 ## RESUME PLAN
 
-U1 and U2 are pushed. U3 is committed locally and NOT pushed, held at the STOP above. On the chair's word: cure the
-three lines as ruled (or name them red, if so ruled), run `presumedThings.walker` and the 148 named tests by name, push
-U3 with this file. Then U4, after the chair's ruling on the bought kinds (FOR THE CHAIR'S RULING). Then the STOP before
-U5: ask the chair for the engine lane's tip (the record names `c96026e7cf`, E-147 point 7) and merge it one way only
-when named. A successor starts at the branch's tip, reads this file, the start file and COMMON,
-makes a base worktree outside the repository with `node_modules` linked, births its base once with
-`engine-step/tools/field-digest.mjs`, and proves each unit with `tools/field-proof-cached.mjs`.
+STAPLE BUILD 1 closes at its line after U3. U1, U2 and U3 are pushed. A successor starts at U4, alone, from here:
+
+1. SET UP. Stand on this branch's tip, read COMMON, the start file (`prompts/START-STAPLE-BUILD-1.txt` at `2ee99e77cb`),
+   this file whole, and the record's entries newer than E-147 that name the staple. `npm ci`. Make a base worktree
+   outside the repository at THIS BRANCH'S TIP with `node_modules` linked, birth it once with
+   `engine-step/tools/field-digest.mjs <tree> <base.jsonl>` (about two minutes), and prove each unit with
+   `tools/field-proof-cached.mjs <base.jsonl> . <out.md> <new.jsonl>`. Push only from the repository's own checkout, by
+   the explicit refspec. Before each push confirm by name that the base's eight red files are still the only reds of
+   the named tests (the chair, 23:34 UTC), plus the tuning walker's three base reds.
+2. U4, THE KINDS TERM, RULED (the chair, 00:26 UTC on 2026-12-13, point (a), whole):
+   - "U4 READS YOUR ROUTE READ. A place on a route buys the animal and plant kinds it lacks. 'On a route' means its
+     trade route is anything but isolated, read from the facts the writer reads at its call and never from the stage
+     lists. A place with no route draws on its own land alone. This is E-143 point 5 (C) as ruled: bought food counts
+     where a route exists, and a town draws its variety mostly through its imports. The writer's facts alone would read
+     a city as buying nothing, and that is not so."
+   - "Name in STATE exactly which fact you read as a route." (Proposed: the food writer's `route`, the config's
+     `tradeRouteAccess`, read by `tradeRouteSemantics.js :: hasTradeRouteConnection`, which counts road, river, port,
+     crossroads and mountain pass and not isolated or none; the chair's words say "anything but isolated", so ask the
+     chair whether `none` is a route before building, or read `!== 'isolated'` as written.)
+   - THE TERM (start file): a shortfall lowers food security by the starting figure of 5 points of gap per missing
+     kind, and prints one plain line. A thorp with its one kind meets its expectation: marked lean in words, not
+     short. It never blocks a birth. The bought staple stays as built (a town's flowing hinterland share).
+   - "U4's proof: your table by tier under the route read, beside the two reads you sent [the import list and the
+     writer's facts, in FOR THE CHAIR'S RULING below]; every town, city and metropolis still short, by name, with its
+     reason; the visible line, old beside new." Run `presumedThings.walker` by name before the push.
+   - "When the account writes the lists whole (the engine step's unit 3b), reading them in place of the route read goes
+     in your RESUME PLAN. It is named there, not built." NAMED HERE.
+3. THE STOP BEFORE U5. After U4 is pushed, ask the chair for the engine lane's tip with its goods units (the record names
+   `c96026e7cf`, E-147 point 7). Merge it one way only, engine into this branch, when the chair names it; a conflict is
+   a STOP.
+4. U5, THE MIX, THE HULLER AND MAIZE, as the start file words it, with these rulings:
+   - (b) of 00:26 UTC: "a blend reads bread grain until U5 hands its two keys in. U5's test holds one blend each way."
+     (The blend's keys live on `culturalIdentity.sourceKeys`, not the config; they must be threaded to the food writer
+     and the roster step.)
+   - (c) of 00:26 UTC, whole: "For a rice-leaning culture (East-Asian-inspired, South-Asian-inspired), ground is wet for
+     the mix on riverside, coastal and plains terrain. This is paddy fed by the monsoon, tanks or canals; the engine
+     holds no fact for those, so terrain carries it. Hills, forest, mountains and desert stay dry. There the staple is
+     bread grain, which for the South-Asian-inspired culture is wheat or millet. Every other culture keeps the strict
+     reading. No prose and no face moves the mix. U5's proof gives the rice-leaning births over the 720 by terrain and
+     by tier, old beside new. Today 14 of 140 South Asian births read rice." (Source: the South Asian reader's REPORT
+     (4), `lane/south-asian-measure-2026-12-12` at `b76ae5b5f4`.) This changes `stapleOf.js :: isWetGround` for the
+     rice-leaning keys only; U1's test holds the strict read and moves with it, named.
+   - The chair at 23:34 UTC: "Show those 8 births [Mesoamerican-inspired on wet ground: maize .8, rice .2, bread 0, no
+     mill] in U5's table, by name, with their old and new mill and food security."
+5. U6, THE WORDS, ruled (d) of 00:26 UTC, whole: "Your U6 keys the staple words (rice, bread grain, maize). The reader's
+   word table in REPORT (4) is yours to read for it. The culture's own words for bread grain (a flatbread in a South
+   Asian town) and the mill's face by culture belong to the South Asian builder. They come after your U6 and never on
+   your lane." Then the start file's U6: one staple word reader and the famine words first; then the hard shortage
+   sites and the display sites, batched by directory, each batch old beside new.
+6. THE UNLIT STAPLE KEYS (the writer-reach walker, 8 new at U2): each is lit by its reader in U4 to U6, or named at the
+   close (the chair, 00:26 UTC).

@@ -2314,7 +2314,8 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
     'Keeps the night roster short and draws pay for names that never walk it': Object.freeze({ needs: Object.freeze(['paid watch']) }),
     'Buys fish from boats that fished where they are forbidden to, and never asks where the catch came from': Object.freeze({ needs: Object.freeze(['navigable']) }),
     "Has been buying stolen ship's stores at night and selling them in the shop the next morning": Object.freeze({ needs: Object.freeze(['coast']) }),
-    "Has been taking timber from the river's driftwood that belongs to the mill upstream": Object.freeze({ needs: Object.freeze(['river']) }),
+    // STAPLE BUILD 1 U3 (the chair's ruling of 00:34 UTC, 2026-12-13): the miller who counts the logs is this village's miller, so the pair needs the mill
+    "Has been taking timber from the river's driftwood that belongs to the mill upstream": Object.freeze({ needs: Object.freeze(['river', 'institution: mill']) }),
     // LAST-DECLARE (item 2, 2026-11-18; vetoable by the owner): the sawyer's green planks warp in "the buildings made from them",
     // so the secret presumes building at work (`trade at work: building`, tradeAtWork.js); bar0-village-calm-rand-36 printed it
     // beside "nothing new goes up". Where nothing is built the sawyer's next admitted secret prints (no new text).

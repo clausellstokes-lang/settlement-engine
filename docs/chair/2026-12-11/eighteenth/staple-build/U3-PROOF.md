@@ -1,8 +1,8 @@
 # THE PROOF BY FIELD (E-115 point 3 (l))
 
-Old births: `base.jsonl` (the base, by the engine step's field-digest.mjs); new tree `3994bbaa72bea3ede1b723fb78a9dad991c49193` (with the unit's changes uncommitted). Tool: `staple-build/tools/field-proof-cached.mjs` (new births 99 s).
+Old births: `base.jsonl` (the base, by the engine step's field-digest.mjs); new tree `7c69673d7886b869fb5f31b4016a6fad02e637c4` (with the unit's changes uncommitted). Tool: `staple-build/tools/field-proof-cached.mjs` (new births 100 s).
 
-Births compared: 720 old, 720 new, 0 unmatched. TOWNS IN WHICH ANY FIELD MOVED: 720. FIELDS THAT MOVED: 68.
+Births compared: 720 old, 720 new, 0 unmatched. TOWNS IN WHICH ANY FIELD MOVED: 720. FIELDS THAT MOVED: 70.
 
 | Field (top two levels) | thorp | hamlet | village | town | city | metropolis | All |
 |---|---|---|---|---|---|---|---|
@@ -52,6 +52,8 @@ Births compared: 720 old, 720 new, 0 unmatched. TOWNS IN WHICH ANY FIELD MOVED: 
 | `resourceAnalysis.gaps` | 5 | 1 | 1 | 0 | 0 | 0 | 7 |
 | `activeConditions` | 5 | 0 | 1 | 0 | 0 | 0 | 6 |
 | `prominentRelationship.npc1` | 0 | 0 | 6 | 0 | 0 | 0 | 6 |
+| `spatialLayout` | 0 | 0 | 6 | 0 | 0 | 0 | 6 |
+| `spatialLayout.layout` | 0 | 0 | 6 | 0 | 0 | 0 | 6 |
 | `conflicts` | 0 | 1 | 4 | 0 | 0 | 0 | 5 |
 | `powerStructure.conflicts` | 0 | 1 | 4 | 0 | 0 | 0 | 5 |
 | `pressureSentence` | 0 | 0 | 5 | 0 | 0 | 0 | 5 |
