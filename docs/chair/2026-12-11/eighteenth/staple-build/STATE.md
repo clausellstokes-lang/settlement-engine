@@ -72,7 +72,7 @@ git rev-parse HEAD at seating: 2b61153e9f784885134cdd4fbec359fefca8a897
 
 ## U5, THIRD CUT: THE MILL AND THE BAKERS BY THE BREAD SHARE: BUILT, HELD AS A PATCH; A STOP (a band moves)
 
-- Built on `1758198fd` on the chair's word of 07:28 UTC (N-19); the STOP sent at 07:4x UTC.
+- Built on `1758198fd` on the chair's word of 07:28 UTC (N-19); the STOP sent after the push of `0dc130fa5`.
 - THE CUT (`U5-MILL-BAKERS-PROOF.md`, every figure and line there): a maize-whole place keeps no required row that works
   bread grain (withdrawn by the roster step after every draw; withheld by the cascade after its draw, its place under
   the cap taken); the Bakers' chance, in the draw and in the cascade, is the authored chance times the bread share
@@ -91,6 +91,20 @@ git rev-parse HEAD at seating: 2b61153e9f784885134cdd4fbec359fefca8a897
 - THE VISIBLE LINE, the owner's to veto: old "This <tier> feeds itself from what its own land gives."; new "This <tier>
   lives on the fish of its own waters." / "its own herds." / "the game of its own land." / for maize, "This <tier>
   lives on maize, which it grinds at home."
+
+## THE CLOSE (07:55 UTC)
+
+- The chair's message of 07:55 UTC: the amendment `1758198fd` SIGNED; the STOP RULED (on the record as N-19 point 4);
+  this seat closes at its line, nothing more of the product. STAPLE BUILD 6 builds the third cut from the patch.
+- A CORRECTION OF THIS SEAT'S OWN COUNT (the chair's point (2)): the 71 Bakers lost are 38 maize-whole births, 31
+  rice-key births at bread .2 (`east_asian` 13, `south_asian` 18) and 2 bread-leaning births at bread .8 on strictly
+  wet ground (one `slavic`, one `greek`, whose Bakers' chance fell to eight parts in ten). The STOP message called all
+  33 "rice at bread .2"; 31 are.
+- THE RULING IN SHORT (the record's N-19 point 4 binds where it differs): (1) the food record does not move for want of
+  a house the staple withholds: no band, no need's kind, no food figure moves by this cut; a measure first, then the
+  food writer reads the place's grinding as the draw gave it, by an argument and no new stored field; (2) the Bakers
+  follow the bread share only where bread grain is not the place's first grain; (3) the withheld-mill line's wording is
+  accepted, the owner's to veto; (4) the golden rows the cut moves are signed by the chair on the count.
 
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 5)
 
