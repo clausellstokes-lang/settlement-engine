@@ -43,27 +43,36 @@ changes no source and no test and rules no name: it finds, the chair rules, the 
   quarter" (about 10:00 UTC); two East-Asian faces, "the trade commissioner" and "the master of arms" (about 10:09
   UTC).
 - EAST_ASIAN, CLOSED (written 10:14 UTC): 57 names read; STANDS 15, STANDS THIN 38, DOES NOT STAND 4, NOT FOUND 0;
-  237 houses and 168 faces that print as today not read.
+  237 houses and 168 faces that print as today not read. PUSHED at `f90a9af0d4f6` (landed 10:18 UTC; the hook's three
+  gates exited 0).
 - THE SEARCHES OF THE FIRST TURN: 144, all through helpers, under the harness's limit of 200 a turn: the
   South-Asian-inspired 66 and the East-Asian-inspired 64, with 18 follow-ups shared between them.
 - THE ORDER, SAID PLAINLY: the East-Asian-inspired searches ran in the same turn as the South-Asian-inspired, before
   the South-Asian push, so that the turn's time served both. The South-Asian rows are pushed first, in a commit of
   their own; the East-Asian rows follow in a commit of their own.
+- RULED BY THE CHAIR, N-28 point 5 (written 10:16 UTC): the first four findings, each recorded in FOR-THE-BUILDER.md;
+  this seat's judgement of them is in REPORT.md.
+- ARABIC, CLOSED (written 10:29 UTC, the second turn): 54 names read; STANDS 18, STANDS THIN 32, DOES NOT STAND 2,
+  NOT FOUND 2; 240 houses and 168 faces that print as today not read. 53 searches, through helpers of a lighter model
+  (N-28 point 1 (c)). SENT TO THE CHAIR at about 10:29 UTC: "Mayor and notables" and the face "the first citizen" do
+  not stand; "Emir's overseer" and "Emir's steward" not found.
 
 ## NOT DONE
 
-- arabic, mesoamerican, steppe (tables on this branch's base, in `house-names-measure-3/`), then the six (germanic,
+- mesoamerican and steppe (tables on this branch's base, in `house-names-measure-3/`), then the six (germanic,
   latin, norse, celtic, slavic, greek) as the line reaches.
 
 ## RESUME PLAN
 
-1. Fetch the record (`git fetch --depth 1 origin lane/chair-2026-11-08`) and read the chair's entries after N-27
+1. Fetch the record (`git fetch --depth 1 origin lane/chair-2026-11-08`) and read the chair's entries after N-28
    that name this seat or the houses' names. A ruling there is built before anything below.
-2. The Arabic-inspired: list its NEW and RULED cells that print anew (`TABLE-2.tsv` of `house-names-measure-3/` on
-   this branch, culture `arabic`), with N-20 point 11 (b) and N-25 point 7 applied; ask each family twice through
-   helpers, at most about 70 searches; write its rows; push. Then the Mesoamerican- and the Steppe-inspired the same
-   way, the Steppe-inspired with N-20 points 5 and 11 (j).
-3. Plan by the limit: at most 200 searches a turn, helpers counted. Before the limit, push what is closed and end
-   the turn with a message to this session a minute or two ahead (`send_later`).
-4. Read in every later culture: "the first citizen" (its house NOCOUNTER where no city ruled itself), "the master of
-   arms" where a table prints it, and "Black market" where a table keeps it.
+2. The Mesoamerican-inspired: list its NEW and RULED cells that print anew (`TABLE-2.tsv` of `house-names-measure-3/`
+   on this branch, culture `mesoamerican`), with N-20 point 11 (a), (c) and (d), N-25 point 7 and N-28 point 5
+   applied; ask each family twice through helpers, at most about 60 searches; write its rows; push. Then the
+   Steppe-inspired the same way, with N-20 points 5 and 11 (j).
+3. Plan by the limit: at most 200 searches a turn, helpers counted (the second turn has used 53 by 10:29 UTC).
+   Before the limit, push what is closed and end the turn with a message to this session a minute or two ahead
+   (`send_later`).
+4. Read in every later culture: "the first citizen" (its house's cell decides: NOCOUNTER, or SAME as in the
+   Arabic-inspired), the face of the arms school (N-28 point 5 (d)), and the drink, relay, labour-house, music and
+   message-loft names that recur in all five.

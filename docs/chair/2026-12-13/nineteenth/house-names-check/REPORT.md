@@ -10,6 +10,7 @@ changes no file of the product and rules no name: it finds, the chair rules, the
 |---|---|---|---|---|---|---|
 | south_asian | 55 | 20 | 32 | 3 | 0 | 235 houses and 171 faces that print as today |
 | east_asian | 57 | 15 | 38 | 4 | 0 | 237 houses and 168 faces that print as today |
+| arabic | 54 | 18 | 32 | 2 | 2 | 240 houses and 168 faces that print as today |
 | the plain column (N-25 point 7) | 6 | 2 | 4 | 0 | 0 | none of its six |
 
 ## HOW A ROW READS
@@ -618,6 +619,256 @@ on the plain column's reading.
   musicians.
 - "Grove Circle" (RULED for "Druid Circle"): STANDS THIN, on the South-Asian reading (family 27): Japan's shrines in
   their groves; Korea's thinly; "circle" Britain's image.
+
+## THE ARABIC-INSPIRED (`arabic`)
+
+THE TABLE READ: `TABLE-2.tsv` of `house-names-measure-3/` on this branch's base (`fdc6cbcc8bd5`), with the chair's
+amendments (N-11 point 5, N-12 points 4 and 5, N-20 point 11 (a) and (b), N-25 point 7 (e), N-28 point 5 (d)). THE
+PROFILE: `arabic`: courtyard houses, waterworks (its scope's own word), endowed institutions and caravan trade; judges,
+endowments, leading households and merchant notables share administration; covered lanes, citadels, ward watches.
+The lord's card prints "Emir"; the office table's sovereign is a Sheikh, an Emir or a Sultan by size. The first
+reader ran searches of its own for this culture (its MAP list): this reader's queries are worded against them.
+
+WHAT WAS READ, 54 names: 18 NEW houses and 5 NEW faces; 22 RULED house cells that print anew, under 19 names (the two
+market squares as N-20 point 11 (b) rules them); 11 RULED faces that print anew (with "the school's master" of N-28
+point 5 (d)); the sewers of N-25 point 7 (e). NOT READ: 240 houses and 168 faces that print as today (the city-state's
+cell and the mayor's face read beside their neighbours); "Black market" and "Black market bazaar" are ruled by N-28
+point 5 (b) and not read again. THE SEARCHES: 53, through helpers of a lighter model.
+
+### THE ROWS, FAMILY BY FAMILY
+
+**1. Covered markets.** "Covered market" ("Market square", W), "Covered markets" ("Multiple market squares", CM):
+STANDS, each.
+- Q+ "medieval Islamic city souk covered streets qaysariyya market layout": markets "essentially linear, narrow
+  streets bordered by small shops"; Aleppo's covered, shop-lined streets; Ibn Jubayr's covered lanes (1184). MAP;
+  origins H. Kennedy (as cited), an Aleppo study in Internet Archaeology, Ibn Jubayr.
+- Q- "medieval Arab city open market square rahba maydan trading": markets ranged from galleried courtyards to
+  covered or open streets of stalls; one open square amid souks, its medieval date unsourced. MAP; origins a
+  University of Granada module, travel guides.
+- (3) Covered lanes were the core; courtyards and some open squares stood beside them.
+
+**2. Foreign merchants' hall.** ("International trade center", M; its face "the exchange master" kept): STANDS THIN.
+- Q+ "funduq medieval Alexandria foreign merchants Venetians Genoese lodging warehouse": the funduq, a commercial inn
+  for lodging, storage, trade and taxation, each nation its own (Benjamin of Tudela, 1165); built round courtyards
+  "rather than halls" (Felix Fabri, 1483). MAP; origins J. Christie (Mamluk Studies Review, 2004), O. R. Constable,
+  Housing the Stranger.
+- Q- "funduq English translation inn hostel warehouse fondaco meaning": the standard gloss is "inn", "merchant inn"
+  more exact; the fondaco's name from it. MAP; origins Wikipedia, Constable.
+- (4) The house stands; the readings' English is "inn", and the building was a courtyard, not a hall.
+
+**3. Date wine.** "Date-wine house" ("Alehouse", H; "Ale house", V) and its face "the date-wine seller": STANDS THIN,
+each.
+- Q+ "nabidh date wine medieval Islamic drink taverns sold": nabidh, dates or raisins steeped, mostly not strong; the
+  Geniza's nabbadhin read as wine retailers. MAP; origins Wikipedia, an Islamic Law and Society article,
+  D. Freidenreich.
+- Q- "medieval Baghdad taverns wine Christian monasteries tavern keepers grape wine": the taverns read were the
+  monasteries' and other non-Muslims' houses of grape wine. MAP; origins the Oxford Companion to Wine, a chapter on
+  Abu Nuwas, al-Shabushti's Book of Monasteries as cited.
+- (3) The drink stands; the drinking houses read sold grape wine. The culture's own lines name date wine (N-12 point
+  4 (e)), and the name agrees with them.
+
+**4. Relay inn.** ("Coaching inn", WCM) and its face "the relay-inn keeper": STANDS THIN, each.
+- Q+ "barid postal relay stations medieval Islamic horses changed couriers": about 930 stations, fresh mounts (mules,
+  horses, camels) and lodging for couriers. MAP; origins Wikipedia, Encyclopaedia Iranica, A. Silverstein as
+  reviewed, Aramco World.
+- Q- "barid post stations used by state couriers only travellers lodged khan": the stations "served couriers rather
+  than the public". MAP; origin Wikipedia only.
+- (3) As in the other two cultures: the relays were the state's.
+
+**5. Water.** "Water channels and cisterns" ("Aqueduct or water system", C): STANDS THIN. "Great waterworks"
+("Advanced water infrastructure", M): STANDS.
+- Q+ "medieval Islamic city water supply qanat cisterns waterwheels public fountains sabil": qanats, reservoirs,
+  cisterns, canals, aqueducts, fountains and mills; Cairo's cisterns and waterwheels; public fountains on
+  endowments. MAP; origins an Archaeopress volume, a Haifa study of Cairo, Aramco World.
+- Q- "medieval Cairo aqueduct Mamluk aqueduct Islamic aqueducts": the Citadel's aqueduct, Ayyubid and rebuilt by the
+  Mamluks (1311, 1480, 1506); waterwheel-fed aqueducts on the Orontes. MAP; origins Wikipedia, Egyptian journals.
+- (1), (4) That world built aqueducts, so the stored word read true there as well; the new name is true but not the
+  whole. "Waterworks" is the profile's own word.
+
+**6. Great burial grounds.** ("Burial grounds and charnel house", C): STANDS.
+- Q+ "Qarafa cemetery medieval Cairo great cemetery City of the Dead": the Qarafa, Cairo's great necropolis from the
+  seventh century. MAP; origins Wikipedia, Ahram Online, El Kadi and Bonnamy as cited.
+- Q- "charnel house ossuary bones medieval Islamic burial practice": no Islamic charnel house read; the first are
+  German, of the twelfth century. MAP; origins Wikipedia, White Rose papers.
+
+**7. Grove Circle.** ("Druid Circle", V): STANDS THIN.
+- Q "sacred groves trees pre-Islamic Arabia Middle East holy trees": sacred trees well attested in the region;
+  Arabian groves thinly. MAP; origins two ethnobiology papers (PMC), Wikipedia. "Circle" on the South-Asian reading
+  (family 27).
+
+**8. The emir's men.** "Emir's overseer" ("Lord's reeve", T): NOT FOUND. "Emir's steward" ("Lord's steward", HV): NOT
+FOUND. "Emir's appointee" ("Lord's appointee", W) and its face label "the emir's appointee": STANDS THIN, each.
+- Q+ "iqta revenue grant emir villages agent steward collected rents Mamluk Seljuk": the iqta a claim on revenue, "not
+  ownership of every field"; its holder "tax collector and army paymaster"; NO steward or agent over the grant
+  read. MAP; origins Wikipedia, a Cambridge piece, history pages.
+- Q- "emir meaning commander prince governor title not landowner iqta holders absentee": "emir", from "command":
+  commander, governor, ruler of a small state. MAP; origins Wikipedia, EBSCO, Encyclopaedia Iranica.
+- (3) The emir as the lord stands by the lord's card (N-12 point 5 (e)). The overseer and the steward of a grant are
+  searched and not found; the first reader's C. Cahen (1953), RECALLED, stands alone for them.
+
+**9. The sultan's men.** "Sultan's governor" ("Noble governor", CM) and the monarch's face "Sultan": STANDS, each.
+- Q+ "wali naib governor appointed by sultan Mamluk province city": a wali of Qus named by the sultan (1281); the
+  viceroy's title. MAP; origins S. Tsugitaka (Mamluk Studies Review), Wikipedia.
+- Q- "sultan title earliest use Ghaznavid Seljuk eleventh century caliph": "sultan" a ruler's title from the late
+  tenth century (Mahmud of Ghazni), the Seljuks' from 1055. MAP; origins Wikipedia, an article in the SOAS
+  repository, a UNESCO volume.
+- (1) A title of the eleventh century and after, as the office table already prints it.
+
+**10. The notables.** "Town notables" ("Town council", W): STANDS. Its face "the head of the notables": STANDS THIN.
+- Q+ "ayan notables medieval Islamic towns ulama merchants spoke for town Lapidus": the ulama, merchants and local
+  notables as the towns' elites (I. Lapidus); the word "ayan" is chiefly the Ottoman age's. MAP; origins Lapidus as
+  cited, Wikipedia, Medieval Worlds (2021).
+- Q- "shaykh al-balad rais town headman medieval title notables head": the town's head was the ra'is or the shaykh
+  al-balad, "town headman", often named by the ruler; no "head of the notables". MAP; origins Wikipedia, a Kyoto
+  University paper after Havemann, Mamluk Studies Review.
+- (4) The printed English stands; the gloss "ayan" is of a later age. The face's title is not read; the readings
+  give "town headman".
+
+**11. Mayor and notables.** ("Mayor and council", WCM; its face "the mayor" kept): DOES NOT STAND, SENT TO THE CHAIR
+at about 10:29 UTC.
+- Q+ "rais head of city Damascus Aleppo ahdath militia eleventh century": from the late tenth to the mid-twelfth
+  century Syrian cities were led by an urban head, "the highest civil office" in Damascus. MAP; origins a Cambridge
+  IJMES article (the vizier and the ra'is), an article on Aleppo.
+- Q- "rais translated mayor medieval Syria headman city chief": "headman", "chief", "urban leader"; "mayor" is "an
+  imprecise fit"; no reading uses it. MAP; origins Wikipedia, J. Riley-Smith, the Wisconsin History of the Crusades.
+- (4) WHAT THE READING GIVES IN ITS PLACE: "head of the city" or "headman", for the house and its face. The first
+  reader's own MAP said the sources do not use "mayor".
+
+**12. The governor's seat.** "Governor's palace" ("City hall", CM): STANDS. "Governor's hall" ("Town hall", W): STANDS
+THIN.
+- Q+ "dar al-imara governor palace early Islamic city beside mosque Kufa": the dar al-imara beside the great mosque,
+  a residence and an administrative centre. MAP; origins Wikipedia, Archnet, O. Grabar as cited.
+- Q- "dar al-imara translation house of government seat of governor English": "palace of the governor" the standard
+  English; nothing on a town's own hall. MAP; origins Archnet, Wikipedia.
+- (3) A town's "hall" of the governor is not tested.
+- "Palace" ("Palace/government complex", M; NEW here, the plain column's word too): STANDS THIN, not searched for
+  this culture: the plain word; the first reader's ruler's palace with its bureaux (A. Hourani, A History of the
+  Arab Peoples, 1991, RECALLED).
+
+**13. The citadel's keeper.** "the keeper of the citadel" (for "the castellan"): STANDS THIN.
+- Q+ "Mamluk citadel commander naib al-qala title Aleppo Damascus" and Q- "citadel governor title medieval Syria Egypt
+  castle commander Arabic": Cairo's citadel "had its own Wally" for its fortifications; no title confirmed. MAP; one
+  origin (a core.ac.uk paper).
+
+**14. The judges.** "Judge's court" ("Courthouse", W), "Judges' courts" ("Multiple courthouses", C), "Chief judges'
+courts" ("Multiple court buildings", M): STANDS THIN, each. The faces "the judge" (for "the magistrate") and "the
+chief judge" (for "the chief magistrate"): STANDS, each.
+- Q+ "qadi court medieval Islamic where judge sat mosque home majlis hearings": the judge sat in the great mosque, at
+  home, later in a college; for most of that history "no court building"; the sitting is the "court session". MAP;
+  origins M. Tillier, Wikipedia.
+- Q- "four chief judges Mamluk Cairo 1265 Baybars qadi al-qudat": four chief judges, one for each school, from 1265,
+  at Damascus from 1266. MAP; origins Wikipedia, S. Jackson as cited, Escovitz and Rapoport as cited.
+- (3) "Court" holds as the judge's sitting; a house of its own is not read.
+
+**15. Small prison.** ("Small prison/stocks", W): STANDS.
+- Q+ "medieval Islamic prison habs Cairo prisons police": the governor's prison, a police house turned prison at
+  Fustat. MAP; origins M. Tillier, C. Petry, Y. Lev.
+- Q- "stocks pillory medieval Middle East punishment tashhir parading": shaming by parading (tashhir); no stocks or
+  pillory read for the region. MAP; origins Turkish journals, C. Lange (Cambridge).
+
+**16. House of knowledge.** ("Great library", M): STANDS.
+- Q+ "Dar al-Ilm Cairo 1005 Fatimid library house of knowledge": the Dar al-Ilm of al-Hakim, 1004 or 1005, "House of
+  Knowledge" in English. MAP; origins the Institute of Ismaili Studies, Aramco World, Wikipedia.
+- Q- "House of Wisdom Baghdad Bayt al-Hikma library English name": "House of Wisdom" is the far better known name, but
+  of Baghdad's one house. MAP; origins Wikipedia, a Routledge entry.
+- (4) A reader may expect "wisdom"; as a name for every great library the better-known one would read as Baghdad's.
+
+**17. The quarter.** "Pleasure quarter" ("Red light district", CM), "Brothel quarter" ("Brothel (red light
+district)", CM): STANDS THIN, each.
+- Q+ "medieval Cairo prostitution tax quarter Mamluk brothels": Mamluk Cairo tolerated and taxed the trade; brothels
+  and taverns clustered round two lakes; no designated brothel district. MAP; origins G. Leiser, Wikipedia, a
+  Bern paper.
+- Q- "pleasure quarter English phrase medieval Islamic city entertainment district": no English term for that world;
+  a lakeside place for "pleasure seekers", later Mamluk. MAP; origins encyclopedia.com, Medievalists.net.
+- (2), (5) The phrase is the East-Asian reading's Edo Japan (East-Asian family 19). "Brothel quarter" names the house
+  here and the quarter in the plain column (N-25 point 7 (a)).
+
+**18. The keeper of the sick.** "Keeper of the Sick" (the hospitaller): STANDS THIN.
+- Q+ "bimaristan medieval hospital staff director physicians Nuri Mansuri" and Q- "small hospital medieval Islamic
+  town clinic physicians bimaristan head title": a hospital run by an administrator, its chief a physician; no title
+  read. MAP; origins the US National Library of Medicine, Wikipedia, A. Ragab (Cambridge).
+
+**19. The horse-dealer.** "the horse-dealer": STANDS.
+- Q+ "medieval Arab horse trade dealers horse market" and Q- "medieval Islamic animal market dealers horses camels
+  brokers": the horse trade of Khorasan, Oman and Yemen; the animal markets of the early cities; Ibn Tawq's equid
+  markets. MAP; origins a Silk Road offprint, Arabian Humanities, Belleten.
+
+**20. Prayer halls.** "Access to a prayer hall" (TH), "Prayer hall" (V), "Prayer halls" (W, C, M), "Great prayer
+hall" (C), "Grand prayer hall" (M): STANDS THIN, each.
+- Q+ "prayer hall mosque architecture term haram English": "prayer hall" the architects' English for the sanctuary
+  hall within the house. MAP; origins Wikipedia, Archnet, EBSCO.
+- Q- "mosque word English origin masjid translation house of prayer": the whole house's English is the faith's own
+  word. MAP; origins Merriam-Webster, the Institute of Ismaili Studies, the Pluralism Project.
+- (3), (4) The readings use the words for a part of the house; as the house's own name they read plainly, and the
+  whole's own word stays out by the rule (N-8 point 4 (e)).
+
+**21. Music.** "Hall of music" ("Opera house", M) and its face "the master of the hall": STANDS THIN, NOCOUNTER in
+kind. The face "Musician, Singer": STANDS.
+- Q+ "medieval Islamic court music performance majlis singers qiyan patronage Abbasid": music at court and in elite
+  gatherings (the majlis); trained singers under patronage; audience halls in Samarra's palaces. MAP; origins a
+  Cambridge journal article, an Emory thesis, Wikipedia.
+- Q- "music hall concert venue medieval Baghdad public performance": no music hall; courts, private gatherings,
+  salons. MAP; origins a Central European University thesis, Springer.
+
+**22. College of music.** ("Bardic college", CM): STANDS THIN.
+- Q+ "Ziryab Cordoba music school conservatory": Ziryab's school at Cordoba after 822, its "first conservatory" claim
+  contested. MAP; origins Wikipedia, Casa Arabe, the Real Academia de la Historia.
+- Q- "medieval Arab music teaching master pupil singing girls training": elsewhere master to pupil. MAP; origins a
+  Cambridge article, Encyclopaedia Iranica.
+
+**23. School of arms.** ("Gladiatorial school", WCM): STANDS. Its face "the school's master" (N-28 point 5 (d)):
+STANDS THIN.
+- Q+ "furusiyya training medieval Mamluk military schools tibaq horsemanship arms": the royal mamluks trained in the
+  Citadel's barracks, a military school, each group under a master (mu'allim). MAP; origins Wikipedia, H. Rabie as
+  quoted on a blog, Turkish and Egyptian journal papers.
+- Q- "furusiyya masters teachers ustadh title arms instructor": the master's word read only on the same blog. MAP.
+
+**24. Great arena.** ("Colosseum/arena", M): STANDS THIN.
+- Q+ "maydan hippodrome Mamluk Cairo polo parades horse racing" and Q- "medieval Islamic public spectacle arena animal
+  fights games": polo and equestrian games on the riding ground; no staged spectacle. MAP; origins a Wisconsin
+  lecture, a University of Arizona chapter.
+
+**25. Message loft.** ("Rookery", WCM) and its face "the loft boss": STANDS, each.
+- Q+ "pigeon post Fatimid Mamluk carrier pigeons Baghdad": the Fatimids' pigeon post, perfected by the Mamluks, Cairo
+  to Baghdad in two days. MAP; origins Aramco World, Wikipedia, a Turkish journal.
+- Q- "pigeon post state monopoly private pigeon keeping medieval Cairo": the state's towers; private pigeon-keeping as
+  a pastime. MAP; origins al-Qalqashandi as cited, Wikipedia.
+
+**26. Mercenary hall.** ("Free company hall", W): STANDS THIN.
+- Q+ "mercenaries medieval Islamic armies hired troops Turkmen Kurdish Bedouin paid" and Q- "mamluk slave soldiers not
+  mercenaries iqta armies": twelfth-century Syrian rulers hired Turkmen by the thousand; mamluks and grant-holders the
+  core. MAP; origins Medievalists.net, World History Encyclopedia, Wikipedia. No hall read.
+
+**27. Labour house.** ("Workhouse", WCM) and its face "the labour-house master": STANDS THIN, NOCOUNTER in kind.
+- Q+ "medieval Islamic poor relief waqf destitute housing" and Q- "medieval Islamic workhouse poor set to work": relief
+  by endowment; no house of compulsory labour. MAP; origins A. Sabra as catalogued, a Springer chapter.
+
+**28. The sewers (N-25 point 7 (e)).** "Sewers" ("Sewage system", CM): STANDS, on the plain column's reading.
+
+**29. The faces that follow the five's rulings.**
+- "the first citizen" (for "the doge"; the house is SAME here, "self-ruling cities under their own lords"): DOES NOT
+  STAND, SENT TO THE CHAIR at about 10:29 UTC. (5) Rome's princeps in English (South-Asian family 23) beside a house
+  whose cities were ruled by their lords or led by a town head (family 10's readings: "autonomous government under
+  town heads"). WHAT THE READING GIVES IN ITS PLACE: the town head's "head of the city", or the lord's own word.
+- "the keeper of the citadel" (family 13), "the relay-inn keeper" (family 4), "the date-wine seller" (family 3),
+  "Keeper of the Sick" (family 18), "the horse-dealer" (family 19), "Musician, Singer" (family 21), "the loft boss"
+  (family 25), "the labour-house master" (family 27) and "the master of the hall" (family 21) as their families say.
+
+## THE CHAIR'S RULINGS MET, JUDGED (COMMON point 13)
+
+N-28 POINT 5 (written 10:16 UTC), which rules this seat's first four findings:
+- (a) "Great assembly" struck, the cell NOCOUNTER: RIGHT, on the reading.
+- (b) "Black market" and its rungs STAND: THE REASON GIVEN DOES NOT SEPARATE THE CASES, though the outcome may be
+  the owner's taste. The ruling keeps the phrase because it "names a market every age had, in the game's own plain
+  word", and says N-25 point 7 took out "a later age's institution or figure of speech" that a reader catches at
+  sight. "Red light district", which N-25 point 7 (a) took out, also names a thing every age had (a quarter of
+  brothels) in a later age's figure of speech (1894), and "black market" is a figure of speech of 1931. What
+  separates them is only how readily a reader of a medieval town catches the date. The pointer "Thieves' market"
+  answers it if the owner moves.
+- (c) "the trade superintendent": RIGHT, the reading's own word.
+- (d) "the school's master", in place of "the master of arms" in two tables: RIGHT in kind. It is a plain phrase that
+  no reading tests; it is read with the Arabic-inspired "School of arms".
+- N-28 point 1 (c), the meter: from this seat's second turn its search helpers run on a lighter model.
 
 ## THE PLAIN COLUMN (N-25 point 7), READ WITH THE FIRST CULTURE
 
