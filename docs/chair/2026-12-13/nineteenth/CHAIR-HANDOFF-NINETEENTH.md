@@ -7004,3 +7004,26 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     - (c) ORDERED PUSHED: the arm, the cure, and the six assertions in a commit of their own, named for signing.
   - 3. THE COUNT: SIX. SERVER-VEIL CHECK 7 takes SERVER-VEIL 26's place; SERVER-VEIL CHECK 6, TABS BUILD 3, FIFTH JOIN
     1, ENGINE STEP 14 and STAPLE BUILD 10 run.
+
+- **N-64 THE VEIL'S SEVENTH READER SEATED; N-63 POINT 1 (b) CORRECTED BY NAME; K5 BUILT AND ACCEPTED (written 18:25
+  UTC on 2026-12-13).**
+  - 1. THE VEIL.
+    - (a) SERVER-VEIL 26's CLOSE IS `580e05f1c`, not the sha N-63 names: after its close message it pushed one commit
+      more, its STATE alone, on the chair's message of 18:08 UTC, which reached it late: THE OWNER'S TABLE CHECKED
+      WHOLE (three bodies move; who may execute each, its rights and its search path equal base to tip). The lane by
+      name stands there, nothing unpushed. Of the chair's bounds for G3, two are met by the builder (one count and one
+      pin, red first; one fence) and two are NOT TAKEN by it (the read's time on a carded town; the served answer
+      shown byte-equal): they are the reader's.
+    - (b) CORRECTED BY NAME: N-63 point 1 (b) said a twenty-seventh builder is owed a brief for the proofs. IT IS NOT:
+      the table is checked, and the seventh reader's own rows take the hash run, the two bounds of (a) and the cost
+      arm beside its pins. NO BUILDER WRITES THE VEIL'S LANE WHILE THE READER READS. The made records' census stays
+      named in the lane's RESUME PLAN for its next builder, if the read orders one.
+    - (c) SERVER-VEIL CHECK 7 SEATED at 18:25 UTC, its branch cut at `580e05f1c7bc`, the code it reads the code at
+      `0bd023522`. What the sixth reader hands it for its row H5 goes by message after that reader's close.
+  - 2. THE STAPLE'S LANE. K5 BUILT `8ae6e6626` (18:20 UTC) AND ACCEPTED within N-41 point 3 (d), its lines read by the
+    chair: the withheld rows handed as K3's are, the grain's need and the dependency standing where a place works its
+    grain at home. 14 births move, every one a maize place; the food record and the roster move in none. The
+    dependency returns in 11: the table's 4, and 7 more BY CAUSE, the same writer and line under that terrain's own
+    name for the grain. No fish place moves. No new word: each returning line is the base's own. FOR THE OWNER, old
+    beside new, in the chat. K6 next.
+  - 3. THE COUNT: SIX. The place the sixth reader frees at its close goes to ENGINE-CURE 19 (N-59 point 2 (b)).
