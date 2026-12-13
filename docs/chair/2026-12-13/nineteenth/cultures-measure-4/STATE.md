@@ -77,3 +77,81 @@ origin/lane/chair-2026-11-08:<path>`). Scratch stands outside the repository (`<
    proposal as M4-11 and on. Push; one line to the chair.
 4. THE SLAVIC-INSPIRED, the same (School of arms, Great arena, Grove Circle; the gate's (e) is taken). Pictures:
    `r2r-metropolis-37` and `r2r-village-11`. Then the close: `CULTURES MEASURE 4 READ <sha>`, the summary table.
+
+# CULTURES MEASURE 6
+
+`git rev-parse HEAD` at seating: `d7e966e3c561980d417ddf05090b84d5fdb88f25` (read again at 08:07:47 UTC beside the one check).
+
+- **Seat:** CULTURES MEASURE 6, a reader seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB),
+  seated by pointer as this lane's successor and its one writer. It changes no source and no test; it writes only under
+  this folder. It tables no house's name (its start file's point 1).
+- **Read by name at seating:** this lane at `d7e966e3c561980d417ddf05090b84d5fdb88f25`, equal letter for letter to the
+  seating message, the worktree clean; the record `lane/chair-2026-11-08` at `0d2bfc9ad1e6a30a9f52987d115fd9820c967ba4`;
+  the start file's sha256 `491ff058...829b6e`, matched.
+- **Read first:** COMMON-NINETEENTH whole; the start file whole; N-18 and N-19 whole; `START-CULTURES-MEASURE-4.txt`
+  whole; this STATE and the report whole.
+- **THE BASE'S RED, THE JOIN BASE'S BY THE CHAIR'S RULING** (its message, labelled 08:19 UTC, reached this seat at
+  08:16:49 UTC by this machine's clock; the chair records it in N-20). The tail: `sh scripts/gate-tail.sh npm run
+  validate:packets` at this base, 08:07:47 UTC, exit 1, "[implementation-packets] DOM-3.requiredSymbols[3].symbol is
+  missing from src/copy/pricingPage.js: capNote: 'A chair is given, never sold.',". The table sent at 08:10 UTC:
+
+  | tree | capNote in pricingPage.js | DOM-3 (LANDED) row | gate |
+  |---|---|---|---|
+  | this base, and every commit of its history back to the clone's root `838b4e1ff` | 'The chairs are not for sale.' | requires 'A chair is given, never sold.' | red |
+  | the record `0d2bfc9ad1e6` | 'A chair is given, never sold.' | the same | green (the chair's 07:39 run) |
+  | master `813e14228b42` (two files read, the gate not run) | 'A chair is given, never sold.' | the same | |
+
+  The lane hook runs the three lane gates only when every ref line it reads is a lane's; a push of an equal head hands
+  it no ref line, so it runs the whole check, whose third gate this is. No seat repairs it (a joiner's unit); this seat
+  never pushes an equal head.
+- **Written:** from 08:32:15 UTC (the clock read before the Greek section) to push 3.
+- **Pushes:** 3, the Greek-inspired read whole, with `tools/cm6-extra.mjs`.
+- **Messages:** 08:10 UTC, the STOP at the base (it carried the seating lines); the chair's GO ON, received 08:16:49 UTC;
+  after push 3, one line, the Greek-inspired pushed.
+
+## PROGRESS (CULTURES MEASURE 6)
+
+| step | state |
+|---|---|
+| the one check at the base (`validate:packets`) | RED, the join base's (ruled); named above |
+| `npm ci` | exit 0, 08:17:20 UTC |
+| the births remade (the plan's item 1) | DONE 08:24:56 UTC, 392 of 392, every exit 0 (scratch `<s>/render-tip`); the Latin rows equal to the report's |
+| the house names' pass (the plan's item 2) | STRUCK by the start file: HOUSE NAMES MEASURE 5's (N-19 point 11) |
+| the Greek-inspired, read whole | DONE; pushed in push 3 |
+| the Slavic-inspired, read whole | NEXT |
+| (8) the proposal | M4-11 to M4-17 joined with the Greek |
+
+## WHAT THIS SEAT CHANGED OF ITS PREDECESSOR'S FILES
+
+The report's head table: its placeholder rows "GREEK (1) to (8) not yet read" and "SLAVIC (1) to (8) not yet read" give
+way to each culture's rows as it closes (the Slavic's still stands). Nothing else of the predecessor's sections is
+changed; a line of it judged wrong is answered in this seat's section by name.
+
+## FOR THE OWNER'S SIGNING (CULTURES MEASURE 6)
+
+Nothing: a reader signs nothing and moves no figure.
+
+## FINDINGS SENT BY MESSAGE ONLY (CULTURES MEASURE 6)
+
+None.
+
+## OPTIONAL FOLLOW-UPS, NOT DONE (CULTURES MEASURE 6)
+
+- The gate's Greek figures (push 1) are cited and not taken again at this seat.
+- The age sets of `cm6-extra.mjs` are this seat's reading, unsourced; a reader with the web could grade them.
+
+## RESUME PLAN (CULTURES MEASURE 6)
+
+For a successor that starts alone from this file. From the repository root on this branch: `npm ci`; read
+COMMON-NINETEENTH, the start file `prompts/START-CULTURES-MEASURE-6.txt` (and `START-CULTURES-MEASURE-4.txt`, which it
+binds by pointer), and the record's N-19 and every entry after it that names this seat. Scratch stands outside the
+repository (`<s>`). Then:
+1. Remake the births: the report appendix's steps 1 to 3 (about seven minutes; the render in the background with its exit
+   code in its log, foreground waits under ten minutes).
+2. THE SLAVIC-INSPIRED, whole, in the form of the Greek section: `cm4-culture.mjs --culture=slavic`, `am-leaks.mjs
+   --culture=slavic --cluster --families=estate,title,name,bread,meat,dairy,wine --lines=8`, `cm6-extra.mjs
+   --culture=slavic` (its houses' rows are there; its names, town parts and age sets are to be filled), the parity and
+   keyword rows, the office table (`cultureOfficeTitles.js:176`), the honorifics (`faceHonorifics.js:313`), the demand
+   rows; the renamed families first (School of arms, Great arena, Grove Circle; the gate's (e) is taken); THE AGE.
+   Pictures by the measure. Its rows join the proposal as M4-18 and on. Push; one line to the chair.
+3. The close: `CULTURES MEASURE 6 READ <sha>`, the summary table.

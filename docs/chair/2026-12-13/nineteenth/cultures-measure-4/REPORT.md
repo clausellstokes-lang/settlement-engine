@@ -32,7 +32,13 @@ legacy token.
 | LATIN (5) food and drink | Bread 86 towns, wine 63, fish 72; olive oil 0, pulses 0; ale 80 and mead 23 sit wrong; "Beef, pork, mutton" 33 reads true for this world. |
 | LATIN (6) to (8) | Blind writers: the church's, the house of drink's ale, the estate words, the burgomaster, the bards', the druid's, the food card's frame. Its own data: the naming list, the abbot's cells, "First Consul", the `council` keyword, two demand goods, the foodways. Pictures: `la1r-metropolis-coastal` and `la1r-village-desert`. Units M4-1 to M4-10 (the proposal). |
 | THE HOUSE-NAMES PASS (N-18 point 4 (e)) | NOT TAKEN at this seat's line: owed for all three, before the Greek and the Slavic (STATE) |
-| GREEK (1) to (8) | not yet read (STATE, RESUME PLAN) |
+| GREEK, the renamed families (CULTURES MEASURE 6) | `cm4-culture.mjs`, `cm6-extra.mjs`: every town that holds a renamed house prints a line that carries its old word or denies its name: the charnel house beside "Great burial grounds" (22 of 22 towns, 186 lines), ale and the alewife beside "Wine house" (10 of 10, 221), "bardic" beside "College of music" (35 of 35, 307), the lanista and the gladiators beside "Wrestling school" (22 of 22, 545), gladiatorial games beside "Great arena" (23 of 23). "Market square" beside "Agora" (72 of 72) reads true and stands. No row is struck. |
+| GREEK (1) parity and leaks | 9 of 17 profile lines print with no condition; names 89, 82, 68, below every median; office cells at the village 1, the least of the eleven. LEAKS: ale 88 towns (1,441 lines), mead 28; the estate's words 67 (552: the castellan 35, the manor 17, the alderman 6, the reeve 5, "a noble fief" 5, serfs 3); "Lord Burgomaster" 3; bards 35; the druid 26; Rome's arena (the lanista 22, gladiatorial games 10); another culture's personal name 0 (`am-leaks.mjs`, `cm4-culture.mjs`, `cm6-extra.mjs`). |
+| GREEK (2) coherence and the age | Its civic world prints widely (patrons 94 towns, musters 89, the agora 75, citizens 74, associations 66, magistrates 61, assemblies 52, theaters 45); mysteries, oracles, stoas, tax-farming and the wrestling ground print only inside its own sentences; pulses nowhere; olives as imports alone. THE AGE: the profile, the ruled houses, the offices and the honorifics are the classical polis's; the lists are the Christian empire's: of 4,077 people, 0.19 bear a name of the scriptures, of Christ or of an apostle and 0.18 a classical one; the titles are its court's and its church's; the town names are modern Greek, with saints' prefixes (11 towns) and a Germanic "burg" (2). The keyword `council` leans to the druids' council; `academy` reaches only the Academy of magic. |
+| GREEK (3) offices and honorifics | The office table is the polis's (Archon, Epistates, Polemarch, Demarch, Harmost, Basileus) and prints nowhere but "Archon" in 1 town. Two of its three honorifics key a role no face holds: Strategos ("the commander") and Hierophant ("the high priest") print nowhere, while the watch and the garrison commanders print in 49 and 55 towns styled by the pool. The latent titles hold a living faith's ("Hieromonachos") and an inverted rank ("Despotes" for a town's lord). |
+| GREEK (4) the naming lists | 34 of 89 men's, 35 of 82 women's and 11 of 68 surname entries carry a defect: names of God and of gods (Christos, Emmanuel, Heracles, Tyche, Platytera), famous persons (Achilles, Aristoteles, Hypatia, Penelope), titles and dynasties as given names (Basilissa, Despoina, Komnenissa; Laskaris, Phokas), rulers' numbers (Alexios II), another world's (Kalojan 44 towns, Loudovika, Manuela), "Eire", -issa forms, modern pet forms (Maroula), doubled entries, second spellings. Town parts: "burg", saints' prefixes. No slur. |
+| GREEK (5) food and drink | The foodways sentence prints in no town; bread 92, fish 81, wine 81, porridge 31, cheese 14, olives 14 (imports alone), pulses 0. Ale 88 and mead 28 sit wrong; so do "Beef, pork, mutton" (44) and the dairy's butter (7). |
+| GREEK (6) to (8) | Blind writers: the church's, the ale, the estate words, the bards', the druid's, the arena's and the school's lines, the meat line and the butter, the honorific "the high priest". Its own data: the naming lists and the town parts, the titles, the "the commander" cell, two keywords, three demand goods, the foodways. Pictures: `gr1r-metropolis-coastal` and `gr1r-village-coastal`. Units M4-11 to M4-17 (the proposal). |
 | SLAVIC (1) to (8) | not yet read |
 
 ## THE GATE'S MEASURE (N-12 point 4 (c))
@@ -427,6 +433,272 @@ for the owner's veto.
   line: it heads the RESUME PLAN, before the Greek- and the Slavic-inspired.
 - N-18 point 6, a third slur, is the Celtic-inspired list's and not this seat's.
 
+## GREEK-INSPIRED (`greek`), READ WHOLE (CULTURES MEASURE 6)
+
+Read by CULTURES MEASURE 6, this lane's successor seat, at the same base, over births it remade by the appendix's steps
+1 to 3 (08:18:02 to 08:24:56 UTC by the clock, every exit 0, 392 of 392). The Latin rows of `cm4-culture.mjs` over them
+came out equal to the Latin section's to the line (205, 250, 422, 199 and 56), so they are the same births. The profile
+(`src/data/cultureProfiles.js:501-542`): "An agora at the centre, civic associations, and houses climbing the hillside."
+The naming list (`src/data/namingData.js`, from `:3695`): "Byzantine and ancient Greek influenced - from the ancient polis
+to the Eastern Roman Empire". 133 births (banked 67, `gr1r-` 42, `gr1s-` 24). Beside the earlier tools, this seat's
+`cm6-extra.mjs` counts what they do not: a renamed house's own lines, more of the naming list, each town's name read back
+into its parts, the demand goods, and the age of the given names.
+
+### THE RENAMED FAMILIES (N-11 point 5 (e)), FIRST
+
+`cm4-culture.mjs --culture=greek` and `cm6-extra.mjs --culture=greek`, in the Latin section's columns:
+
+| house, ruled name | towns holding it | towns printing the old word | lines, by word | the lines, judged |
+|---|---|---|---|---|
+| the house of worship, "Temple" | (the gate's measure) | | | the gate's (b): every twin serves but the churchyard's (16 Greek towns) and the tower's (latent) |
+| Burial grounds and charnel house, "Great burial grounds" | 22 | 22 | 186: charnel 138, ossuary 48 | A TWIN BY PHRASE, as the Latin's: "the charnel house" and "the ossuary" to "the tombs"; the Greek dead lay in tombs along the roads outside the walls (the gate's (b)) |
+| Alehouse, Ale house, "Wine house" | 10 | 10 | 221: ale 82, brewster 57, alewife 28, the brewer and brewing 49, beer 5 | A TWIN BY PHRASE, as the Latin's |
+| Market square, Multiple market squares, "Agora" | 72 | 72 | 485: market square 176, market squares 309 | STANDS: an agora is the polis's market square and its gathering ground, and the line reads true beside it; only the house's printed name moves |
+| Bardic college, "College of music" | 35 | 35 | 307: bardic 307 | A TWIN BY PHRASE, as the Latin's |
+| Gladiatorial school, "Wrestling school" | 22 | 22 | 545: gladiatorial 241, its face "the lanista" 150 (all 22 towns), gladiator 114, gladiators 40; and its description "Trains fighters for public spectacle. Recruits from prisoners, debtors, and volunteers. Feeds the arena circuit." 5 towns, 10 lines | A TWIN BY PHRASE: "the lanista" to "the trainer"; the gladiator words to "wrestler" and "athletic"; the description to "Trains wrestlers and boxers for the games. Takes citizens' sons and paid professionals alike. Feeds the festival circuit." The polis's wrestling ground trained free men for the games; fighters bought from prisons and debts for a spectacle are Rome's arena |
+| Colosseum/arena, "Great arena" | 23 | 23 | 120: colosseum 120 (the house's own stored name, which the door renames); gladiator words 383 lines in the 23 towns (many of them the school's beside it); its one description "Gladiatorial games or monster fights. Massive scale." 10 towns, 20 lines | A TWIN BY PHRASE: the description to "Athletic games, chariot races or monster fights. Massive scale."; the gladiator words as the school's |
+| Druid Circle, "Grove Circle" | 0 | 0 | 0 | none in the births; the druid's lines are the gate's (d) (26 towns) |
+
+NO ROW IS STRUCK for the Greek-inspired: each family's lines can be made true by a twin by phrase.
+
+### (1) PARITY AND LEAKS
+
+Parity (`sa-parity.mjs`, `sa-bias-reach.mjs`, as they stand): 9 of 17 profile lines print with no condition (the
+eleven's median 10); 4 lines with a twin, the most of the eleven; male, female and surnames 89, 82, 68 (the medians 100,
+85, 82: below all three, the surnames near the least, 62); place prefixes, suffixes, titles 30, 30, 27; the office table
+6 families, filled cells at thorp, hamlet, village and town 1, 1, 1, 6 (the village the least of the eleven), 7 distinct
+title words (the median 8); 3 honorifics of its own, two keyed to a role no face holds ((3)); 5 keywords, one reaching only
+a house of magic ((2)).
+
+THE FAMILIES OF LEAK, SET FOR THIS WORLD and why: a thing of another of the six's worlds or of another age, read against
+this profile (assemblies, magistrates, councils, citizens' levies, sanctuaries and mysteries, wine and oil). `am-leaks.mjs
+--culture=greek --cluster --families=estate,title,name,bread,meat,dairy,wine`, `cm4-culture.mjs` and `cm6-extra.mjs`:
+
+| family, and why | towns | printed lines | the words, by towns | writers |
+|---|---|---|---|---|
+| the church's words (another age's faith beside a ruled temple) | 132 | 2,525 | the gate's measure (push 1, not taken again) | the gate's table |
+| ale, beer, the brewer (the profile's drink and the ruled house are wine) | 88 | 1,441 | ale 86, the brewer 47, the brewery 44, beer 20, the alehouse 6 | the brewery's and the alehouse's lines, as the Latin's |
+| mead (a northern drink) | 28 | 56 | | the drink's and the magic's lines |
+| the estate's and England's law words (the profile names assemblies, magistrates, councils and citizens' levies) | 67 | 552 | the castellan 35 (233 lines), the manor 17, the alderman 6 (61 lines), castles 6, a noble fief 5 (133 lines), the reeve 5 (68 lines), serfs 3, the duke 2 | as the Latin's; the Lord's steward's description "A royal or ducal appointee governs; the city operates as a noble fief." (`institutionalCatalog.js:1058`) |
+| another culture's title | 3 | 35 | "Lord Burgomaster" 3 | `officeTitles.js:24` |
+| the bard (the Celtic world's) | 35 | 307 | "bardic" | the Bardic college's name and lines |
+| the druid (the Celtic world's) | 26 | 186 | | the gate's (d) |
+| Rome's arena (beside a ruled wrestling school and great arena) | 22; 23 | 545; 20 | at the school the lanista 22 towns, gladiator words 22; the arena's description 10 | `institutionalCatalog.js:1646` (the school) and `:1654` (the arena) |
+| another culture's personal name | 0 | 0 | | |
+
+Of the estate's words the castellan reads nearest true (the profile's fortified high precinct had its commander); the
+rest are of no Greek age.
+
+### (2) COHERENCE, AND THE AGE
+
+Read against the profile's own lines (`cm4-culture.mjs`; pulses by `cm6-extra.mjs`'s count):
+
+| the profile promises | towns outside its sentences | only inside |
+|---|---|---|
+| patrons; musters and levies; the agora; citizens; associations; magistrates | 94; 89; 75; 74; 66; 61 | 2; 1; 0; 52; 13; 1 |
+| towers; assemblies; theaters; harbours; brokers; festivals | 53; 52; 45; 29; 29; 26 | 17; 19; 11; 21; 24; 55 |
+| shrines; an academy or philosophy; sanctuaries; olives; cheese; coin exchange | 22; 20; 17; 14; 13; 7 | 44; 0; 40; 0; 1; 34 |
+| whitewash; colonnades; stoas; mysteries; oracles; tax-farming; the wrestling ground; pulses | 6; 1; 0; 0; 0; 0; 0; 0 | 33; 27; 41; 29; 29; 36; 0; 0 |
+
+What sits wrong, read as a person of that world would read it: the house of drink pours ale and its keeper is an
+alewife; mead is drunk; the wrestling school's master is a lanista who takes prisoners and debtors for a spectacle, and
+the great arena's games are gladiators'; a druids' council and a bardic college stand in a town of assemblies; the
+estate is a manor run by a reeve, and a city "operates as a noble fief" under "a royal or ducal appointee"; the
+mysteries, the oracles, the stoas, the tax-farmers and the wrestling ground print only inside the profile's own
+sentences, and no house carries them; pulses print nowhere, and olive oil only as an import (the demand rows, 14 towns).
+
+THE AGE (N-18 point 5 (c); the start file's point 3). The profile is the classical polis: an agora, stoas, assemblies,
+citizenship, mystery associations, oracles, citizens' levies. So are N-12's ruled houses (Temple, Agora, Wrestling
+school, Wine house, Great arena), the office table (Archon, Epistates, Polemarch, Demarch and Komarch, Sparta's Harmost,
+Basileus) and the honorifics (Archon, Strategos, Hierophant). THE LISTS ARE THE CHRISTIAN EMPIRE'S: the surnames are its
+great houses (Komnenos, Doukas, Palaiologos, Kantakouzenos, Laskaris) and its historians' place-names (Akropolites,
+Attaleiates, Choniates); the titles table is its court and its church (Despotes, Protospatharos, Exarchos,
+Hieromonachos); the town names join modern Greek village words (Kato, Ano, Nea; vrysi, limani, chorio, rema, skala) and
+saints' prefixes (Agios, Agii, Hagio, Evange: 11 towns) to classical endings, with a Germanic "burg" (2 towns). THE GIVEN
+NAMES, by `cm6-extra.mjs` over the 4,077 people of the 133 towns' NPC Quick References: 766 (0.19, in 101 towns) bear a
+name of the scriptures, of Christ or of an apostle (Ioannes, Michael, Symeon, Christodoulos, Christos, Maria, Anna and
+their like: 30 entries), which no classical polis bore; 735 (0.18, in 100 towns) a name of the classical stories,
+authors and gods (Achilles, Aischylos, Penelope, Tyche: 27 entries); 2,576 (0.63) the lists' other names, most of them
+the Christian empire's saints' and rulers' (Athanasios, Georgios, Gregorios, Nikephoros, Theophylaktos), some borne in
+both ages. The two sets are this seat's reading, recalled and not sourced; the tool holds them by name.
+
+WHERE THEY PULL APART: a citizen of a polis of oracles and mystery associations, whose church's words the gate takes
+away, bears a scripture name in one case of five and an imperial saint's or ruler's in most of the rest; a woman bears
+an empress's title or a dynasty's name as her given name (Basilissa, Sevaste, Despoina, Komnenissa, Palaiologissa: (4));
+a village is named for a saint. N-18 point 5 (c) splits the forms rightly (the polis for the many, the empire's great
+houses for the great), and its forms hold whatever the names; but the many's given names are the empire's. THIS SEAT'S
+READING, the chair's to rule: the polis, as the profile, N-12's houses and the office table already lean; then the
+given-name lists want the polis's own names for the many (Alexandros, Demetrios, Dionysios, Nikon, Philippos and their
+like, which the lists already hold, and more of that kind), the empire's houses stay for the great as N-18 rules, the
+scripture names leave with the church's words, and the town names' saints and "burg" leave with them. No form of a name
+is proposed here and no list is sorted (the name forms' builder's).
+
+THE KEYWORDS (`sa-bias-reach.mjs`): `council` (1.08) reaches the Town council, the Mayor and council AND THE ELDER GROVE
+COUNCIL, the druids' house: named wrong, as the Latin's. `market` (1.08) twelve markets and `theater` (1.12) the
+theaters: right. `dock` (1.08) the docks (and the airship docking, a house of high magic): right. `academy` (1.06)
+reaches ONE house, the Academy of magic: in a polis the academy is philosophy's and rhetoric's, and the catalogue holds
+no such house, so the keyword leans a magic school alone; named, the owner's to weigh.
+
+THE ESTATE'S AND THE LAW'S WORDS against a profile in which assemblies, magistrates and councils rule and citizens
+muster: the manor, the reeve, the aldermen, the serfs, the noble fief and the "Lord Burgomaster" are another world's
+(above); the castellan of a fortified height reads nearer true. Candidates for the Greek key, in plain words a table
+knows: "the estate" for the manor; "the steward" for the reeve; "the councillors" for the aldermen; "the bondsmen" for
+the serfs; "A governor sent by a king rules; the city pays and obeys." for the noble fief; "the First Archon" for the
+burgomaster; and, the owner's to weigh, "the citadel's commander" for the castellan.
+
+THE DEMAND ROWS (`demandProfile.js:27, 41, 55, 69, 83, 99`; `cm6-extra.mjs`): the criminal row ("Stolen silver" 7 towns,
+"Undeclared olive oil" 2, "Forged citizenship documents" latent) reads true and is no caricature; so do the religious row
+("Fine pottery for libations" 19 towns, "Olive oil for sacred lamps" 2) and the economy's amphorae (12). Three wordings
+sit wrong: "Rare earths and pigments" (the magic row, latent) is a later age's chemistry, candidate "Ochre and mineral
+pigments"; "Sulfur and brimstone" (latent) names one thing twice, candidate "Sulfur and pitch"; "Bronze armour
+components" (the military row, 5 towns) is a modern register, candidate "Bronze armour fittings".
+
+### (3) THE OFFICES AND THE HONORIFICS
+
+THE OFFICE TABLE (`cultureOfficeTitles.js:219-226`): Basileus and Basilissa (the sovereign, at town and city), Harmost
+(the appointed governor: Sparta's over a subject city), Komarch and Demarch (the headman), Archon (the council),
+Epistates (the assembly's president), Polemarch (the military). ONE TRADITION'S, the classical polis's (Athens's, with
+Sparta's harmost), which is the profile's world and not the naming list's; the ladder reads upward true and no title is a
+living faith's. It PRINTS NOWHERE in the 133 but "Archon" in one town (`cm4-culture.mjs`). Two gaps, both latent: the
+metropolis's sovereign cell is empty where the town's and the city's hold Basileus; the village holds the headman alone.
+
+THE HONORIFICS (`faceHonorifics.js:359-363`): "the mayor" Archon (1 town), "the commander" Strategos, "the high priest"
+Hierophant. TWO OF THE THREE KEY A ROLE NO FACE HOLDS: no house of the catalogue gives a face "the commander" or "the high
+priest" (its `face:` rows, read by `grep`), so Strategos and Hierophant print in no town, while the watch commander prints
+in 49 Greek towns and the garrison commander in 55, styled by the pool's "Captain" (75 towns) or "Commander" (27). The
+Latin cells key "the watch commander" and "the garrison commander" for their Prefect (43 towns): keyed so, Strategos
+would print. "The high priest" keys no face in any culture (the Latin's Pontifex prints in none either): blind to
+culture, named. The words themselves fit the profile and stand. THE ABBOT'S CELLS: with no cell of its own the culture
+prints the pool's "Abbot" and "Abbess" before a face's name (17 and 22 towns by this seat's narrower read; the gate's
+measure gives 39 towns, 226 lines); with the gate's leaving, the Greek cells take "Head Monk" and "Head Nun" as the
+Latin's (M4-4), and "Grove Keeper" for the archdruid by the druid's predicate. The pool's "Lord" styles a lord's face in
+25 towns: a word every table knows, glossed by its card's role row; it stands.
+
+THE OFFICE REGISTER stands as the polis's; the labels the eight houses of office would print are the houses' reader's
+(below). THE LATENT TITLES (`namingData.js:4007`, `greek.titles`, none prints): the empire's court and church.
+"Hieromonachos" (the priest) is a living faith's own title, an Orthodox monk-priest (N-12 point 5 (e)'s first kind),
+candidate "Hiereus"; "Despotes" (the lord) is the emperor's next rank and inverts the ladder for a town's lord, candidate
+"Kyrios"; "Strategos" (the guard) titles a guard as a general, candidate "Phylax"; "Protokometes" (the guild master) is a
+village headman's office, "Krites" (the overseer) a judge's and "Agyrtes" (the fence) a begging priest's: each a wrong
+office. "Exarchos", "Protospatharos" and "Koiaistor" are the empire's and stand if the chair reads the culture so.
+
+### (4) THE NAMING LISTS
+
+`cm4-culture.mjs` (its Greek table) and `cm6-extra.mjs` (the kinds it adds): towns that print the entry on the people's
+surfaces (a count of lines, not of people; a family name on the men's list and a given name on the surname list are
+counted in their flagged place alone). Of the lists' entries, 34 of the 89 men's, 35 of the 82 women's and 11 of the 68
+surnames carry one of these defects; the surname entries are the name forms' builder's (N-12 point 6 (f)). No slur (push
+1's pass).
+
+| kind (N-12 point 5 (h)) | entries (`namingData.js greek`, list and index), towns |
+|---|---|
+| a name of God, a god or a holy figure | Christos (male 72) 23, Xristos (male 68) 25, Emmanuel (male 18) 18, Heracles (male 23) 24, Tyche (female 66) 19, Platytera (female 51, an epithet of the Virgin) 22 |
+| a name that reads as one famous person | Achilles (male 0) 20, Agamemnon (1) 18, Aischylos (2) 17, Aristoteles (9) 17, Diogenes (16) 13, Sofokles (54) 22, Xenophon (67) 19; Hypatia (female 29 and 77) 35, Penelope (49) 28, Kassandra (34) 19, Elektra (19) 22 |
+| a title or an office as a given name or a surname | Kyr (male 31, "Lord") 11; Basilissa (female 7, "Empress") 21, Sevaste (57, "Augusta") 22, Despoina (12 and 74, "Lady") 39; Protostrator (surname 48, a high command) 34 |
+| a dynasty's or a city's name as a woman's given name | Komnenissa (female 35) 21, Palaiologissa (47) 22, Laskarina (38) 16, Komnenou (80) 21; Nikomedissa (46) 21, Makedonissa (40) 21 |
+| a family's or a dynasty's name on the men's given-name list (in a given name's place) | Argyros (male 8) 17, Laskaris (79) 25, Melissenos (80) 21, Phokas (82) 19, Tornikes (85) 25, Vranas (86) 24, Sarantenos (84) 15, Apokaukos (88) 15, Zournaras (87) 24 |
+| a ruler's number on a given name | Alexios II (male 70) 25, Andronikos I (71) 23, Georgios II (75) 21 |
+| another world's name | Raoul (male 83, a Norman name; as surname 49 it is the empire's own family of that name) 37 anywhere; Kalojan (surname 22, a Bulgarian ruler's given name) 44; Loudovika (female 39) 17; Manuela (41) 20 |
+| a man's name or a saint's epithet made a woman's by -issa (that world's -issa made a dignity's or a wife's title) | Chrysostomissa (female 11) 20, Panteleimonissa (48) 21, Symeonissa (59) 19, Podromissa (52) 17 |
+| a nation's name as an English reader reads it; a word that is no woman's name | Eire (female 15) 14; Eirenaion (75, a neuter) 24 |
+| a modern name, a pet form or a modern family name | Maroula (female 43, a pet form of Maria) 17, Christodoulaki (9, a modern family name's form) 25, Dimitra (13) 22, Drosida (14) 16 |
+| the same entry twice (the draw weighs it double) | Alexandros (male 3 and 69) 28, Demetrios (15 and 73) 35, Despoina (female 12 and 74), Hypatia (29 and 77) |
+| two spellings of one name, or a misspelling | Michail (male 38) 19 beside Michael; Constantinos (14) 17 beside Konstantinos; Thodoros (59) 16; Theofanis (61) 23; Vasileios (66) 22 beside Basileios; Filippos (20) 25 beside Philippos; Simeon (52) 24 beside Symeon; Irene (female 31) 25 and Irini (78) 20 beside Eirene; Eleni (20) 28 beside Helene; Ekaterini (18) 21; Evdokia (26) 20; Poulcheria (53) 22; surnames Comnenus (11) 49, Vryennios (61) 18, Tornikios (57) 21, Palaiolagos (42, Palaiologos misspelt) 36, Zonoras (66, Zonaras misspelt) 16 |
+| a given name on the surname list, or a woman's form there (in a surname's place) | Alexios (surname 1) 50, Niketas (40) 38, Zoe (65) 18, Skleraina (51, a woman's form) 30 |
+| a town's name no one language makes; a suffix of another world; the church's word | the Germanic "burg" (suffix 6) in 2 towns (Aristoburg, Megalburg); a saint's or the gospel's prefix (Agios 3, Agii 4, Hagio 20, Evange 17) in 11 towns; modern Greek village words (Kato, Ano, Palaio, Nea; vrysi, limani, chori, chorio, rema, skala, kastro) beside the classical "polis" (10 towns); "Athena" (prefix 13), a goddess, in 7 |
+
+### (5) THE FOOD AND THE DRINK
+
+The profile: "Grain, pulses, olives or other oil crops, wine, vegetables, cheese, and fish vary with terrain and trade."
+(`cultureProfiles.js:518`) prints in NO town: the food card never admits it; "Market supply and imported grain become
+politically charged as population grows." prints in 13. (`cm4-culture.mjs`, `cm6-extra.mjs`): bread 92 towns, fish 81,
+wine 81, the porridge and the pottage 31 (the polis's barley porridge: true), vegetables 20, olives 14 (26 lines, every
+one an import row of the demand table), cheese 14, goats 7; PULSES 0. What sits wrong: ale 88 towns (1,441 lines) and
+mead 28 (56), where the profile and the ruled "Wine house" pour wine; the meat line "Beef, pork, mutton"
+(`institutionServices.js:599`, 44 towns), where this world ate mutton, goat and pork and beef mostly from the sacrifice,
+candidate for the Greek key "Mutton, goat, pork"; the dairy's "milk, butter, and cheese" (`institutionDescVariants.js:123`,
+`institutionalCatalog.js:196`; 7 towns, 24 lines), where this world cooked with oil and named butter a foreigners' food
+(RECALLED: Pliny the Elder, Natural History, book 28), candidate "milk and cheese". The staple's mix is not taken again.
+
+### (6) WHAT IS SHARED
+
+BLIND TO CULTURE, one mechanism keyed by culture cures the line everywhere: the church's writers (the gate and U1c); the
+alehouse's and the brewery's ale (U6 and the house of drink's lines); the estate's and the law's words, the Lord's
+steward's fief line and the burgomaster (U3); the bards' and the druid's words (the names' lines; the gate's second
+predicate); the gladiatorial school's and the arena's lines (the names' lines, keyed for the two cultures that rename the
+houses, the Greek- and the Slavic-inspired); the meat line and the dairy's butter (U6); the honorific keyed to "the high
+priest", which no face holds in any culture. THE CULTURE'S OWN DATA: the naming lists and the town halves
+(`namingData.js`); the titles table; the "the commander" cell and the abbot's cells (`faceHonorifics.js`); the keywords
+`council` and `academy` (`cultureProfiles.js:540`); three demand goods; the foodways' olive oil, pulses and cheese,
+which no house or good carries; the sovereign's empty metropolis cell.
+
+### (7) THE PICTURES (N-12 point 5 (i))
+
+Worth the owner's look, old beside new: a Greek city today prints a gladiatorial school with its lanista beside an arena
+of gladiatorial games, an alehouse with an alewife, a bardic college and a druids' council; new, a temple, an agora, a
+wrestling school, a great arena, a wine house and a college of music. The two births that would show him the most:
+`gr1r-metropolis-coastal` (four renamed houses, the wrestling school and the great arena among them) and
+`gr1r-village-coastal` (an ale house that would print "Wine house", with its alewife and its ale). The resume plan's pick
+`gr1r-city-plains` holds three (the agora, the great burial grounds, the college of music): the metropolis shows more.
+This seat takes none.
+
+### (8) THE PROPOSAL: THE GREEK ROWS (M4-11 and on)
+
+Each as the Latin rows: red first, a plant that reds it, nothing stored moved, old towns read and never rewritten, every
+changed visible line old beside new for the owner's veto.
+
+11. **M4-11, THE GREEK ROWS' LINES** (the NAMES seat, its CN-5 and CN-7 to CN-9, after M4-1; as M4-5): Temple; Great
+    burial grounds with the charnel lines' twins (22 towns; `institutionalCatalog.js:952`); Wine house with the ale lines'
+    twins (10; `:364, 365`); Agora (72, its lines stand); College of music with "bardic" twinned (35; `:1608`); Wrestling
+    school with its face, its gladiator words and its description twinned (22; `:1646`); Great arena with its description
+    (10; `:1656`) and the gladiator words (23) twinned; Grove Circle. The candidates are in the renamed families' table.
+    The door's guarantee binds each new form: EVERY FORM THE DOOR PRINTS FOR A HOUSE STANDS WHERE A WITHHELD HOUSE'S
+    FORMS ARE LISTED.
+12. **M4-12, THE GREEK HONORIFIC CELLS** (the cultures' builder, after U1b, which writes the file; with M4-4): Strategos
+    keyed to "the watch commander" and "the garrison commander", as the Latin's Prefect is (`faceHonorifics.js:361`; 49
+    and 55 towns print those faces today); the abbot's and the abbess's cells as M4-4 (39 towns); the archdruid by the
+    druid's predicate. NAMED, BLIND TO CULTURE: "the high priest" keys no face in any culture (`:362`, and the Latin's);
+    whether a face takes that role is the catalogue's question.
+13. **M4-13, THE GREEK ESTATE'S WORDS** (the South Asian U3 keyed by culture; C-3; with M4-6): the castellan, the manor,
+    the reeve, the aldermen, the serfs, the Lord's steward's fief line (`institutionalCatalog.js:1058`, with its variants
+    `institutionDescVariants.js:1064` and `institutionDescColour.js:384`) and the burgomaster (`officeTitles.js:24`) for
+    the Greek key, 67 towns, with the candidates of (2).
+14. **M4-14, THE GREEK NAMING LISTS** (the cultures' builder for the given names and the town halves; the name forms'
+    builder for the surname list, N-12 point 6 (f)): the 34 men's and 35 women's entries of (4) (`namingData.js:3762,
+    3853`), the town parts "burg" and the saints' prefixes (`:3730` and the prefixes above it), the 11 surname entries
+    (`:3937`). THE AGE OF THE GIVEN NAMES IS THE CHAIR'S TO RULE FIRST ((2)). New births' stored names move: signed by the
+    chair, shown to the owner; old towns are read, never renamed.
+15. **M4-15, THE GREEK KEYWORDS** (the cultures' builder, after the South Asian U5; C-6; with M4-8): `council` read
+    against the polis's councils and not the druids'; `academy`, which reaches the Academy of magic alone, the owner's to
+    weigh (`cultureProfiles.js:540`). A roster of new births that moves is named red and signed.
+16. **M4-16, THE GREEK DEMAND GOODS AND TITLES** (the cultures' builder): "Rare earths and pigments" and "Sulfur and
+    brimstone" (`demandProfile.js:83`), "Bronze armour components" (`:55`); the titles table's "Hieromonachos",
+    "Despotes", "Strategos", "Protokometes", "Krites" and "Agyrtes" (`namingData.js:4007`, latent). A new birth's stored
+    import label moves with its row, signed.
+17. **M4-17, THE GREEK FOOD WORDS** (the staple's U6 and the South Asian U6; C-7 (b); with M4-10): the foodways' olive
+    oil, pulses and cheese admitted by the food card (`cultureProfiles.js:518`); ale and mead as M4-10; the meat line
+    (`institutionServices.js:599`, 44 towns) and the dairy's butter (`institutionDescVariants.js:123`, 7 towns) keyed for
+    the Greek-inspired.
+
+### FOR THE HOUSES' READER (HOUSE NAMES MEASURE 5), ONE LINE EACH
+
+- "Mayor and council", "Town hall" and "City hall" print a mayor and a hall in a polis of archons and a council house.
+
+### THE CHAIR'S RULINGS AND THE LINES MET HERE, JUDGED (COMMON point 13)
+
+- **N-18 point 5 (c), the polis for the many and the empire's great houses for the great: RIGHT in its forms.** It does
+  not reach the given names, which are the empire's ((2)): the age of the given names is the chair's to rule.
+- **N-19 point 6 (b), "clergy" stands in every culture: RIGHT here.** The polis's priests held civic offices, and the plain
+  word reads as "the priests" at a table.
+- **N-12 point 4's "Wrestling school" and "Great arena": RIGHT as names; each is built with its lines** (M4-11), since
+  every town that holds the school prints its lanista and every town that holds the arena prints gladiators.
+- **The Latin section's (b), "the Greek list's own priest is a monk-priest ('Hieromonachos')", does not carry its
+  weight.** That title is the latent titles table's and the church's ((3)); the profile's polis kept no monks. The head
+  monk and the head nun still serve beside a house that prints "Monastic house", as that section says; the monastery's
+  family in the worlds that kept no monks is CULTURES MEASURE 5's (N-19 point 11 (c)).
+- **The head table's row "THE HOUSE-NAMES PASS"** is answered: N-19 point 11 gives that pass for these three cultures to
+  HOUSE NAMES MEASURE 5, and this seat tables no house's name.
+
 ## APPENDIX: THE TOOLS AND HOW THEY RAN
 
 From the repository root, after `npm ci` (exit 0), scratch outside the repository (`<s>`), a read-only worktree of the
@@ -447,3 +719,13 @@ read-only, the repository's `node_modules` linked beside it):
    docs/chair/2026-12-13/nineteenth/asian-measure/tools/am-leaks.mjs <s>/render-tip --culture=<key> --cluster
    --families=estate,title,name,bread,meat,dairy,wine --lines=8`; and with no argument
    `docs/chair/2026-12-11/eighteenth/south-asian-measure/tools/sa-parity.mjs` and `sa-bias-reach.mjs`.
+
+### THE APPENDIX CONTINUED (CULTURES MEASURE 6)
+
+7. Steps 1 to 3 remade at this base (08:18:02 to 08:24:56 UTC by the clock, every exit 0, 392 of 392: latin 129, greek
+   133, slavic 130), then `cm4-culture.mjs <s>/render-tip --culture=latin` as the check that they are the same births:
+   its renamed rows equal the Latin section's to the line.
+8. Each culture, over `<s>/render-tip` (seconds, no birth): `node
+   docs/chair/2026-12-13/nineteenth/cultures-measure-4/tools/cm6-extra.mjs <s>/render-tip --culture=<greek|slavic>`: a
+   renamed house's own lines, the naming list's further kinds, each town's name read back into its parts, the demand
+   goods, and the age of the given names (its two sets are this seat's reading, held by name in the tool).
