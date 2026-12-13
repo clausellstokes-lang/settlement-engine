@@ -99,7 +99,8 @@ function House({ entry, ctx, kind, runAddress }) {
   const mayEditBacks = !fabric && canAuthor && editMode && index >= 0 && powers.length > 0;
   const title = card.isCustom ? 'Your custom content' : card.badge.title;
   // THE CONTACT ROW (E-5 point 6): its label as the live card prints it today, "Connection:" in the row's own words, not
-  // a capitals label (whether it keeps its colon is the owner's open question); so it closes the entry's body.
+  // a capitals label; it keeps its one colon, as the owner ruled (E-124 point 4 (b) names "Connection", his own word of
+  // 2026-11-09, among the labels that end in one colon); so it closes the entry's body.
   const contact = face && face.name ? (
     <p className="lk-houses-contact" data-testid="institution-face"><span data-testid="institution-face-label">Connection:</span>{' '}
       <EntityLink id={entityIdFor('npc', face, String(face.name))} type="npc" fallback={card.connection.name} verbatim style={LOOK_LINK_STYLE} />{card.connection.tail}</p>

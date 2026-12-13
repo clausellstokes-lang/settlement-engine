@@ -1,3 +1,80 @@
+# LOOK HOUSES 11 (the nineteenth chair; `git rev-parse HEAD` at seating: 3b0f8e3f601911ebeb7cd0eac2a8fe27a053b45f, read equal to `lane/dossier-look-houses-2026-12-11` by name at seating, before 03:19 UTC on 2026-12-13 (the first time read); the record at f4d603f3fa, then e38b8ef756; the look's lane at 9d2ea580ea)
+
+THE START FILE (`docs/chair/2026-12-13/nineteenth/prompts/START-LOOK-HOUSES-11.txt`, written 03:11 UTC) binds by pointer
+`prompts/START-LOOK-HOUSES-10.txt` of the eighteenth chair, save its STEP 1 and units 1 and 2: UNIT 3 from LOOK HOUSES 10's
+patch, then UNIT 4 (the houses' twelve pages minted again, pushed alone, for the chair's signing), then UNIT 5 (the pictures).
+Line: 300,000 by my estimate or 600,000 by the harness's count.
+
+## STEP 1, THE BASE (CONFIRMED, 03:19 to 03:51 UTC)
+The checkout deepened; `npm ci` exit 0 (03:19 UTC). THE SIGNING TOOL, run by me on three trees (03:19 to 03:26 UTC):
+| tree | the tool's red set | against this lane's list (202 rows) | against the look's list at `9d2ea580ea` (277 rows) |
+|---|---|---|---|
+| `ff035b0a22` (before unit 1's picks; a scratch worktree) | 202 | EQUAL | |
+| `7b6d6a2505` (unit 1; a scratch worktree) | 277 | NOT EQUAL (140 new, 65 gone) | |
+| `3b0f8e3f60` (the tip) | 277, row for row as at `7b6d6a2505` | NOT EQUAL | EQUAL, 277 of 277 |
+The new rows are the words hold's rows of the look's W2 and W3 words, which the picks bring. RULED (N-4, 03:28 UTC): NEITHER LIST
+IS CHANGED on this lane; my check at every unit is the tool's red set against the look's list at `9d2ea580ea`, EQUAL at 277.
+THE 202 OF LOOK HOUSES 10'S AND EARLIER SECTIONS IS TRUE BEFORE THE PICKS ONLY.
+THE HOUSES' THREE GUARDS by name (03:26 to 03:47 UTC): `servicesBillProves` 21 of 21; `institutionsRollProves` 15 of 24 red;
+`powerRegisterProves` 13 of 20 red; all 7,658 fault lines on the character ":" alone, as LOOK HOUSES 10 placed them.
+BY NAME (03:47 to 03:51 UTC): `organicOneForm`, `organicDevices`, `verbLineTarget`, `supplyDisruptedWord`, `hamperInstitutionWord`,
+`bar7CardsMarkOnce`, `presumedThings.walker`, `supplyLineWord` green. THE BASE'S REDS, as named and no other:
+`houseDescReadCensus` (1, its pinned total), `proseNumerics` (3, its ratchet lines), `supplyLineWordSurfaces` (2 of 10, the
+look's, left for the join).
+
+## UNIT 3, THE HOUSES' LABELS TAKE THE OWNER'S COLON (CONFIRMED, the commit is this section's own)
+LOOK HOUSES 10's `u3-draft/unit3.patch` applied clean by `git apply` at `3b0f8e3f60`; the four sha256 equal to `MEASURE.md`'s:
+institutionsRollProves 6d950ba2757ac2ff234907d0ec78e6ffb6a23844c237549a79c590f4762d2a85; powerRegisterProves
+b15affba230f7d48920cc79382434ad9f8c9a2d1d322ae509f45b91c32b9a4c1; housesLabelColon
+fefe25488c1ddb81243f2748304f06dd6abe6fb5db2b6dc6607a837ea65ba38d; InstitutionsRoll
+c46bda7dab6623a7536633d73f801e67b0002fb812cd12c0398251d15bec11b4. Each guard read whole.
+WHAT IT IS, as E-156 point 3 rules it:
+- `tests/ui/institutionsRollProves.test.jsx` and `tests/ui/powerRegisterProves.test.jsx`: PINS MOVED WITH THE RULED CHANGE. Before:
+  no line for the colon, and on a players' page no character more than the live tab. Now: ONE PENDING line each, `OWNERS_COLON`,
+  raising the live ":" count by the colons the twin prints after its kit labels (`.lk-entry__label`, `.lk-fields__label`), counted
+  from those elements (`labelColonsOf`), never typed as a number; the players' rule compares against the live count raised by
+  those colons alone (`withColonsOwed`). Each head comment (a) says so.
+- `tests/ui/housesLabelColon.test.jsx`, this lane's arm (new): on the twelve houses pages every kit label a value follows ends in
+  exactly one colon, the kit's `labelWords`; the contact row prints "Connection:" as the live card does; no twin types a colon
+  into a label by hand.
+- `src/components/organic/proving/InstitutionsRoll.jsx`: the contact row's comment says what the owner ruled (E-124 point 4 (b)
+  names "Connection"; read on the record). A comment only.
+- `u3-draft/` deleted.
+RED FIRST: at the base the two guards red on ":" alone (above). GREEN with the unit (03:52 to 04:02 UTC, by name):
+`housesLabelColon`, `institutionsRollProves`, `powerRegisterProves` 47 of 47.
+PLANTS, each file restored and its sha256 shown equal to the unit's:
+| plant | run | red |
+|---|---|---|
+| G1: Institutions' `OWNERS_COLON.apply` made empty | `-t "each fixture town, each state"` | 1 test, 20 faults, every one ":" |
+| G2: Power's `OWNERS_COLON.apply` made empty | `-t "ten thorp births, the owner"` | 1 test, 60 faults, every one ":" |
+| A1: `label: 'Backs:'` typed by hand in `InstitutionsRoll.jsx` | `housesLabelColon` | the source arm alone (1 of 3) |
+THE ARM ON THE BASE `ff035b0a22` (a scratch worktree; the kit there has no `labelWords`, so the helper's body copied as a local
+stand-in, the copy deleted after): 1 of 3 red, the colon arm ("Backs", "Services" with none); the reads arm and the source arm
+green there.
+eslint on the four files: exit 0. `presumedThings.walker` by name: 44 of 44 (04:03 to 04:05 UTC). THE SIGNING CHECK (04:05 to
+04:07 UTC): the red set against the look's list, EQUAL at 277.
+WORDS A VISITOR WILL READ: none changed by this unit (the colon itself came with unit 1's picks through the kit).
+
+## FOR THE OWNER (LOOK HOUSES 11)
+- Nothing yet: no houses page is minted again.
+
+## FOR THE OWNER'S SIGNING (LOOK HOUSES 11)
+- The two guards' moved pins of unit 3 (above), as E-156 point 3 rules them: pins moved with the ruled change.
+
+## FOR THE JOINER (LOOK HOUSES 11)
+- The houses' signing list is stale at 202 since unit 1; the look's list at `9d2ea580ea` holds at this lane's tip (EQUAL at 277);
+  the joiner takes the look's list and adds what this lane's units moved, as signed (N-4 point 3).
+- `supplyLineWordSurfaces` is red here on the Economics twin, which this lane keeps as it held it; green on the look's lane.
+
+## RESUME PLAN (LOOK HOUSES 11; a successor can start here alone)
+1. Fetch this branch by name and stand at its tip; `npm ci`; the signing check as N-4 rules it (the tool's red set against the
+   look's list at `9d2ea580ea`, EQUAL at 277; feed the tool a raw vitest log of its two tests with a scratch copy of the look's
+   list beside a copy of the tool). Read this section and the chair's entries newer than this commit that name the houses.
+2. DONE: units 1, 2 (accepted, N-1 point 4) and 3 (this commit, not yet read by the chair).
+3. NEXT: UNIT 4, the houses' twelve pages minted again, pushed alone, FOR THE CHAIR'S SIGNING: the message gives the count of
+   colons by page and says whether every page's body is otherwise equal to its old body; that message ends the turn.
+4. THEN UNIT 5, the pictures, as the start file orders, pushed alone for the chair to look at and send.
+
 # LOOK HOUSES 10 (the eighteenth chair; `git rev-parse HEAD` at seating: ff035b0a2260454dbfb07842972ca29dfd6d9f77, read equal to `lane/dossier-look-houses-2026-12-11` by name at 01:15 UTC on 2026-12-13; the record at de2560305; the look's lane at 9d2ea580ea)
 
 THE START FILE (written 23:30 UTC on 2026-12-12) and THE SEATING MESSAGE (01:12 UTC): unit 1, eleven picks from the look's

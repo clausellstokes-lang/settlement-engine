@@ -15,7 +15,8 @@
  * every page, both sides, at first paint and with every fold open:
  * (a) THE WORDS: the multiset of the characters other than white space, in text and in the five reader attributes, EQUAL
  *     to the live tab's less the PENDING list (the measure's row 5, and one line for each figure E-66 point 4 leaves
- *     unprinted); on every page that is not the owner's the register prints no character more than the live tab.
+ *     unprinted); on every page that is not the owner's the register prints no character more than the live tab but the
+ *     owner's colons its PENDING line names (E-124 point 4, ruled for this guard at 02:02 UTC on 2026-12-13).
  * (b) THE ORDER: every figure in the page's order, less the figures E-66 leaves unprinted (each a NAMED line); the seat's
  *     powers, the roster, the web's kinds, each kind's ties, the ladder's powers and each power's rungs, the houses behind
  *     each power and the owner's panel's lists, as the live page holds them SET IN THE OWNER'S ORDER (inRuledOrder, below;
@@ -158,7 +159,17 @@ const dropAll = (live, chs) => { for (const ch of chs) live.delete(ch); };
  * Map) and the live page's unprinted parts (`u`, read off the live page) and moves the LIVE count to what the register
  * owes; nothing else may differ.
  */
+// THE OWNER'S COLON (his word of 2026-12-12, E-124 point 4; ruled for this guard at 02:02 UTC on 2026-12-13 on E-129 point
+// 3's precedent, the look's two ledger guards): MOVED WITH THE RULED CHANGE, before no line, now this one; counted from the
+// register's own label elements (`labelColonsOf`), never typed as a number. Its third argument is the register's page read.
+const OWNERS_COLON = {
+  what: 'the owner\'s colon: every label the register prints through the kit\'s field list or entry line ("Stability:", "Public legitimacy:", "The seat:" and the rest) ends in one colon, where the live tab sets the label with none',
+  why: 'a capitals label that its value follows on the same line ends in one colon, so a copied card, a print and a reader of the screen part the label from its value (E-124 point 4 (b))',
+  waits: 'nothing: the owner\'s own word; the live tab keeps its labels until the switch',
+  apply: (live, u, twin) => { if (twin?.labelColons > 0) live.set(':', (live.get(':') || 0) + twin.labelColons); },
+};
 const PENDING = [
+  OWNERS_COLON,
   { what: 'the fold glyphs "▲" and "▼" on every section\'s head, a power card and a roster row',
     why: 'a fold\'s marker is drawn by a sheet, never printed (the fold device, F2, as the Economics and Services guards name it); the kit\'s marker is K5 (E-67 point 3)',
     waits: 'the chair, who rules the look in the owner\'s place (E-49 point 1); the live tab keeps its glyphs until the switch',
@@ -265,6 +276,11 @@ function differ(live, twin) {
 }
 /** A character the register prints more often than the live tab (a players' page may print nothing the live page does not). */
 const more = (live, twin) => [...twin.entries()].filter(([ch, n]) => n > (live.get(ch) || 0)).map(([ch, n]) => `${JSON.stringify(ch)}: live ${live.get(ch) || 0}, register ${n}`);
+/** The labels the register prints with the owner's colon, seen on first paint or all: the kit's field lists and entry lines. */
+const labelColonsOf = (container, visibleOnly) => [...container.querySelectorAll('.lk-entry__label, .lk-fields__label')]
+  .filter((el) => /:$/.test(el.textContent) && (!visibleOnly || seen(el, container))).length;
+/** The live count raised by the owner's colons alone: a players' page may print exactly those and no other character more. */
+const withColonsOwed = (live, twin) => { const m = new Map(live); OWNERS_COLON.apply(m, null, twin); return m; };
 
 async function mount(el, rec, voices) {
   let view;
@@ -479,7 +495,7 @@ const twinConstant = (liveFigures) => (name, value) => {
 /** One state of a mounted page, read: its words, its figures (tagged on the live side), its lists, what it carries. */
 function readPage(c, side, visibleOnly = false, rec = null) {
   if (side === 'live') return inRuledOrder(c, rec, () => readLive(c, visibleOnly));
-  return { chars: chars(c, visibleOnly), figures: figuresOf(c, visibleOnly), kinds: [], u: null, lists: twinListsOf(c), carried: null };
+  return { chars: chars(c, visibleOnly), figures: figuresOf(c, visibleOnly), kinds: [], u: null, lists: twinListsOf(c), carried: null, labelColons: labelColonsOf(c, visibleOnly) };
 }
 /** The live page read as it stands (inRuledOrder sets its members in the ruled order around this read). */
 function readLive(c, visibleOnly) {
@@ -492,8 +508,8 @@ function readLive(c, visibleOnly) {
 function wordFaults(pin, live, twin, players) {
   const faults = [];
   const want = new Map(live.chars);
-  if (players) for (const d of more(want, twin.chars)) faults.push(`${pin}: the players' register prints more: ${d}`);
-  for (const x of PENDING) x.apply(want, live.u);
+  if (players) for (const d of more(withColonsOwed(want, twin), twin.chars)) faults.push(`${pin}: the players' register prints more: ${d}`);
+  for (const x of PENDING) x.apply(want, live.u, twin);
   for (const [ch, n] of want) if (n === 0) want.delete(ch);
   for (const d of differ(want, twin.chars)) faults.push(`${pin}: ${d}`);
   faults.push(...figureOrderFaults(live.figures, twin.figures, FIGURE_LINES, { kinds: [...live.kinds] }).map((f) => `${pin}: ${f}`));

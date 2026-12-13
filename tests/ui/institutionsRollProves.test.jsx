@@ -12,7 +12,8 @@
  *
  * (a) THE WORDS, as tests/ui/economicsLedgerProves.test.jsx counts them (the multiset of the characters other than white
  *     space, in text and in the reader attributes): (a1) visible on first paint; (a2) every fold open. Both EQUAL to the
- *     live tab's less the PENDING list below, and on a players' page the roll prints no character more than the live tab.
+ *     live tab's less the PENDING list below, and on a players' page the roll prints no character more than the live tab
+ *     but the owner's colons its PENDING line names (E-124 point 4, ruled for this guard at 02:02 UTC on 2026-12-13).
  * (b) THE TWINS: tests/ui/dossierHouseTwins.test.jsx's comparison run with the roll in place of the live tab.
  * (c) THE COUNTS: the roll prints one entry per card the live tab prints, in its order, each with the live card's service
  *     doors and status word, and prints no figure: it computes nothing the record does not carry.
@@ -90,7 +91,17 @@ function repeatsOf(rec, audience) {
  * THE PENDING LIST: every way the roll's words may differ from the live tab's, by name. Each takes the two character
  * multisets (Maps) and the state's record, and moves the LIVE count to what the roll owes; nothing else may differ.
  */
+// THE OWNER'S COLON (his word of 2026-12-12, E-124 point 4; ruled for this guard at 02:02 UTC on 2026-12-13 on E-129 point
+// 3's precedent, the look's two ledger guards): MOVED WITH THE RULED CHANGE, before no line, now this one; counted from the
+// roll's own label elements (`labelColonsOf`), never typed as a number.
+const OWNERS_COLON = {
+  what: 'the owner\'s colon: every label the roll prints through the kit\'s entry line ("Backs:", "Services:") ends in one colon, where the live card prints the label with none; the contact row\'s "Connection:" carries it on both sides',
+  why: 'a capitals label that its value follows on the same line ends in one colon, so a copied card, a print and a reader of the screen part the label from its value (E-124 point 4 (b))',
+  waits: 'nothing: the owner\'s own word; the live tab keeps its labels until the switch',
+  apply: (live, rec, roll, ctx) => { if (ctx.labelColons > 0) live.set(':', (live.get(':') || 0) + ctx.labelColons); },
+};
 const PENDING = [
+  OWNERS_COLON,
   {
     what: 'UNIT 2, A RUN PRINTS ITS CATEGORY ONCE: within a roll, a house whose category is the house above\'s prints none (city owner: 73 houses, the word printed on 11, gone from 62); the live card prints it on every house',
     why: 'the sixteenth chair\'s unit 2 of SECTION LIST 3 (the look STATE, "UNIT 2, A RUN PRINTS ITS CATEGORY ONCE"), for the owner\'s veto: the run says its category once',
@@ -155,6 +166,11 @@ function differ(live, roll) {
 }
 /** A character the roll prints more often than the live tab (a players' page may print nothing the live page does not). */
 const more = (live, roll) => [...roll.entries()].filter(([ch, n]) => n > (live.get(ch) || 0)).map(([ch, n]) => `${JSON.stringify(ch)}: live ${live.get(ch) || 0}, roll ${n}`);
+/** The labels the roll prints with the owner's colon, seen on first paint or all: the kit's entry lines and field lists. */
+const labelColonsOf = (container, visibleOnly) => [...container.querySelectorAll('.lk-entry__label, .lk-fields__label')]
+  .filter((el) => /:$/.test(el.textContent) && (!visibleOnly || seen(el, container))).length;
+/** The live count raised by the owner's colons alone: a players' page may print exactly those and no other character more. */
+const withColonsOwed = (live, ctx) => { const m = new Map(live); OWNERS_COLON.apply(m, null, null, ctx); return m; };
 
 async function mount(el, rec, voices) {
   let view;
@@ -198,18 +214,20 @@ async function wordsOf(T, states, state) {
   for (const [side, El] of [['live', InstitutionsTab], ['roll', InstitutionsRoll]]) {
     const view = await mount(<El settlement={rec} {...props} />, rec, voices);
     const visible = chars(view.container, true);
+    const colonsSeen = labelColonsOf(view.container, true);
     const cards = side === 'live' ? liveCardsOf(view.container) : rollEntriesOf(view.container);
     const breaks = side === 'live' ? liveBreaksOf(view.container) : rollBreaksOf(view.container);
     const digits = (view.container.textContent.match(/\d/g) || []).length;
     await openEverything(view.container);
-    out[side] = { visible, all: chars(view.container, false), cards, digits, breaks, ...(side === 'live' ? ruledLive(view.container, { cards, breaks }) : {}) };
+    out[side] = { visible, all: chars(view.container, false), labelColons: { visible: colonsSeen, all: labelColonsOf(view.container, false) }, cards, digits, breaks, ...(side === 'live' ? ruledLive(view.container, { cards, breaks }) : {}) };
     cleanup();
   }
   const faults = [];
   for (const pin of ['visible', 'all']) {
     const live = new Map(out.live[pin]);
-    if (audience === 'player') for (const d of more(live, out.roll[pin])) faults.push(`${pin}: the players' roll prints more: ${d}`);
-    for (const p of PENDING) p.apply(live, rec, out.roll[pin], { pin, audience });
+    const ctx = { pin, audience, labelColons: out.roll.labelColons[pin] };
+    if (audience === 'player') for (const d of more(withColonsOwed(live, ctx), out.roll[pin])) faults.push(`${pin}: the players' roll prints more: ${d}`);
+    for (const p of PENDING) p.apply(live, rec, out.roll[pin], ctx);
     for (const d of differ(live, out.roll[pin])) faults.push(`${pin}: ${d}`);
   }
   // (c) the roll prints no figure the live tab does not: its digits are the live tab's
@@ -827,7 +845,7 @@ async function tablePage(p) {
     const tr = trackReads(p.record);
     const view = await mount(<El settlement={tr.record} {...p.props} />, tr.record, p.voices);
     const c = view.container;
-    const visible = chars(c, true); const firstFigures = side === 'live' ? inRuledOrder(c, () => figuresOf(c, true)) : figuresOf(c, true);
+    const visible = chars(c, true); const colonsSeen = labelColonsOf(c, true); const firstFigures = side === 'live' ? inRuledOrder(c, () => figuresOf(c, true)) : figuresOf(c, true);
     const cards = side === 'live' ? liveCardsOf(c) : rollEntriesOf(c);
     const breaks = side === 'live' ? liveBreaksOf(c) : rollBreaksOf(c);
     const digits = (c.textContent.match(/\d/g) || []).length;
@@ -837,14 +855,15 @@ async function tablePage(p) {
     if (side === 'live') carried = carriedBy(c);
     else if (p.players) { attrFaults = attributeFaults(carried, c, rollConstant); attrN = attributesOf(c).length; }
     if (side === 'roll') runText = strayRunTextOf(c);
-    out[side] = { visible, all: chars(c, false), firstFigures, allFigures: side === 'live' ? inRuledOrder(c, () => figuresOf(c, false)) : figuresOf(c, false), ...owed, digits, fields: tr.fields };
+    out[side] = { visible, all: chars(c, false), labelColons: { visible: colonsSeen, all: labelColonsOf(c, false) }, firstFigures, allFigures: side === 'live' ? inRuledOrder(c, () => figuresOf(c, false)) : figuresOf(c, false), ...owed, digits, fields: tr.fields };
     cleanup();
   }
   const faults = [];
   for (const pin of ['visible', 'all']) {
     const live = new Map(out.live[pin]);
-    if (p.players) for (const d of more(live, out.roll[pin])) faults.push(`${pin}: the players' roll prints more: ${d}`);
-    for (const x of PENDING) x.apply(live, p.record, out.roll[pin], { pin, audience });
+    const ctx = { pin, audience, labelColons: out.roll.labelColons[pin] };
+    if (p.players) for (const d of more(withColonsOwed(live, ctx), out.roll[pin])) faults.push(`${pin}: the players' roll prints more: ${d}`);
+    for (const x of PENDING) x.apply(live, p.record, out.roll[pin], ctx);
     for (const d of differ(live, out.roll[pin])) faults.push(`${pin}: ${d}`);
   }
   if (out.live.digits !== out.roll.digits) faults.push(`figures: live ${out.live.digits} digit(s), roll ${out.roll.digits}`);
