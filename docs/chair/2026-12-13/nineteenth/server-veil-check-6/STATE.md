@@ -22,10 +22,44 @@ cure's own parent (F1: 612bbe1def; F8: 90283c63a; D8: c32462e6a; F2's arm: D5's 
 | `tests/property/editCorpusRatchet.test.js` | named, not read (the release line's own) |
 No new red.
 
+## METHOD (written 17:14 UTC)
+THE CASE SET, this seat's own, made from each guarantee's sentence alone: made towns holding every card kind (persons,
+houses, powers, events, tensions, conflicts, ties), several cards of a kind in each, with ids of their own and ids
+minted from their words; one or two powers hidden, beside the same town with every power public as the control; the
+maker's hides written by the product's own writer as the maker's screen keys them (a field hide, a card hide, a class
+switch with an exception, a take-back before and after a hide, a person's entry), live and as a frozen copy, under
+Reveal DM, and carried across a rename by the product's rename writer; events without an id or a name; card keys and
+numbers of many forms. 204 served rows each beside its control, run at 612bbe1def and at the tip; 27 rename rows; 32
+rows of events without an id or a name; 2,560 key cases (every kind, every ordered pair of the keys the page's id
+reads, 32 first values); 70 twin cases (48 live, 22 as a held copy) at 612bbe1def, c32462e6a and the tip; six records
+made for the cost measure at 612bbe1def and the tip. THE ROADS: the gallery read, the link, the map's member, the
+import and the map's import as a premium signed-in reader, a share's frozen copy, both pages through the production
+door. THE ORACLE: each hidden field's own words, searched in every road's whole answer, beside the control; and the
+chain against the client twin (`_gallery_veil_drawn`, `_gallery_unseen_veil_addresses`, `_gallery_veil_fields`
+against `veilDrawnOf`, `unseenVeilAddresses`, `veilFieldsOf`), the chain's answer read as the page parses it.
+THE ARMS AND PLANTS (step (ii)): the tip's arm files, under scratch names, at each cure's own parent, run by the cures'
+case titles. 9 plants, one by each name the cures' sections give, each written by this seat from its name (no plant's
+text is in any file), applied in a scratch worktree of the tip, its arms run by name, red, taken out, the file's sha256
+read equal. For G2, 3 plants of this seat's own, written from the sentence.
+The harness, the case set, the records and the worktrees are scratch, outside the repository, never pushed.
+
 ## ROWS (the word; the particulars of any find by message only)
 | row | word |
 | --- | --- |
-| G1 to G12 | being read, in the start file's order |
+| G1 F1's cure | SV DOES NOT STAND (a find, by message; steps (i), (ii), (iii)). (i) on this seat's own cases the cure's class holds at the tip on every kind, writer, road and copy (served in 109 rows at 612bbe1def, in none at the tip); one class within the sentence does not, alike at 612bbe1def and the tip (by message). (ii) its 4 arms: the 2 of the hidden words red at 612bbe1def, the 2 twins green at both trees (as SERVER-VEIL 25 says), 4 of 4 at the tip; 6 plants, TAKE-BACK, MOVE, OWN, ENTRY, CLIENT and ROW CLIENT, red 4, 4, 2, 2, 1 and 1; restored equal (217 8e7dcc9c..., `unseenCaptureIds.js` eac3abbd...). (iii) every other kind, writer, road, a frozen copy, and a rename by the product's writer before the power is hidden: hold |
+| G2 F2's arm | SV DOES NOT STAND (a find, by message): THE ARM STAYS GREEN UNDER A PLANT OF THIS SEAT'S THAT BREAKS THE SENTENCE; nothing is served by it: the sentence holds at the tip on this seat's 2,560 key cases. (ii) the arm red at 6c74e807c, green at the tip; F2 PAGE red (the arm alone, D5's three green under it, as SERVER-VEIL 25 says), restored equal (`entityLinks.js` 82cb0a02...); this seat's own 3 plants: 2 red the arm, 1 does not |
+| G3 F8's cure | SV STANDS: on this seat's six records, as each role reads them, the link's figures fall at the tip (by 2.8 to 4 times on the larger towns) and its reads of the hidden names equal the gallery read's within one; the arm's own two records give SERVER-VEIL 25's figures. (ii) the arm red at 90283c63a, green at the tip; F8 FENCE red, restored equal (217 8e7dcc9c...). (iii) a frozen share and a larger town: hold |
+| G4 D8's cure | SV STANDS: the twin's served copy is the chain's at the tip on every one of this seat's special-number cases, live (26 apart at 612bbe1def and at c32462e6a) and as a held copy (22 apart at c32462e6a). (ii) the arm red at c32462e6a, green at the tip; D8 CLIENT red, restored equal (`unseenCaptureIds.js` eac3abbd...) |
+| G5 THE FAIL-CLOSED FORM | SV STANDS: as the last layer at the tip, F1's own clause (a take-back where cards share an id errs toward hiding) on every kind, live and frozen; a lapsed hide of an event without an id or a name fails closed, a stored key resolves, a take-back on such an event does not spare it from a class switch: live, frozen and under Reveal DM |
+| G6 THE TWO SIDES AGREE | A FIND (by message; NOTHING IS SERVED BY IT: the chain and the page withhold alike, the served copies agree), brought by F1's cure; on every other case of this seat's the three twin functions agree. The twin's pins: green at the tip (among the 35 files) |
+| G8 (a) | SV STANDS: six files changed from 612bbe1def, each named by SERVER-VEIL 25's sections; the three tests it edited read line by line: insertions alone (four new blocks at one file's end, one new case between two unchanged cases, one line in the grants' register); no existing case, title or assertion changed |
+| G7 THE EARLIER CURES STILL STAND | SV STANDS: the 35 gate files by name at the tip, 587 of 587, the arms of SERVER-VEIL 13 to 24 and of the rows the fifth reader found standing among them; the 25 further test files the lane's STATE names, by name: 20 green at the tip; the 5 red (`ledgerCitationIntegrity`, which does not load in this clone for want of a ref; `mutationCoverageManifest`, `ruinFilterRoster`, `seedLoopTotality`, `writerReach`, one case each) are red at 612bbe1def alike, the same cases; `playerFilesAtRest` red once at 612bbe1def under load, green alone in both trees |
+| G9 THE CATALOGUE AND THE OWNER'S TABLE | SV STANDS: on both chains, 612bbe1def to the tip, exactly the table's four rows move and no other, each hash equal to the lane's STATE table; a body alone moves on each changed function (grant, invoker's rights and search path `public, pg_temp` equal); the new helper runs with the invoker's rights, search path `public, pg_temp`, executable by its owner alone (with `service_role` under the hosted defaults), closed to every client role; bodies alike on both chains; 13 failures on each chain in both trees |
+| G10 THE COST ARM AND THE PINS | the arm green at the tip (5 of 5, among the 35 files); no earlier pin moved; one pin added (F8's), green; this seat's figures for it, on records made for it, went to the chair BY MESSAGE beside the builder's. Whether a pin stands is the chair's to rule |
+| G11 THE RATCHET'S ROW | TRUE AS WORDED: at the tip the check reds on exactly the RATCHET block's identities and the four STALE ROW notes; the same at 612bbe1def: the cures bring none |
+| G11 THE NAMED LIMIT | TRUE AS WORDED, NOT BUILT; whether a cure moved what it covers waits on the hash run's compare |
+| G12 FINDS OUTSIDE THE TABLE | a search of every reader that applies the veil (each reads the maker's hides through (18); 217 is the last migration), then by execution: eleven generated towns that hide a power, on every road; a share that reveals DM, the power hidden, against its control: none stands against a guarantee beyond the rows above. One observation on a made record went to the chair by message |
+| G8 (b) | being read: the hash run (started 16:57 UTC); this seat's own records, 612bbe1def against the tip: 1,428 answers, 665 the same, 763 moved and each a withholding, no control moved; the builders' made records: being taken |
 
 ## TO RESUME (a successor alone)
 `npm ci`; fetch this branch and the lane by name; `git fetch --unshallow`; read the start file
