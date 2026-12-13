@@ -6,7 +6,7 @@
   CULTURES' BUILDER, by pointer. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-5.txt` on the
   record at `73da481ba894`, its sha256 `a42c630a...db12f36` matched; COMMON-NINETEENTH; START-SOUTH-ASIAN-BUILD-4; N-31
   whole; N-12 point 4, N-19 point 6, N-20 point 5, N-22 points 2 (b), 7, 8, N-29 points 3 (f), 6 (e), 8.
-- **Written:** 11:30 UTC on 2026-12-13 (STEP 1; the two tables, pushed `7b3a96cba`, hook exit 0 at 11:34 UTC); 11:52 UTC (the alias).
+- **Written:** 11:30 UTC on 2026-12-13 (STEP 1; the two tables, pushed `7b3a96cba`, hook exit 0 at 11:34 UTC); 11:52 UTC (the alias, pushed `2a9700690`, hook exit 0 at 11:55 UTC); 12:45 UTC (the druid's list narrowed).
 
 ## STEP 1, THE BASE (11:09 to 11:18 UTC; sent to the chair, asking nothing)
 
@@ -77,18 +77,78 @@ in one and not the other (3 Latin-inspired thorps, Summary/Crisis: "Most of the 
 "X, the camp foreman"), so which towns a worker rendered before moves a line. Every field of this seat compares renders of
 one plan, in one partition. Whether the product carries such state between towns in one session is not measured here.
 
+## THE DRUID'S LIST NARROWED (N-19 point 6 (a), N-31 point 2 (d); CULTURES MEASURE 4's M4-4, its last clause; built 11:56 to 12:40 UTC)
+
+`churchWordCultures.js :: DRUID_WORD_CULTURES` holds the Celtic-inspired alone. The Germanic-, the Latin-, the Norse-, the
+Slavic- and the Greek-inspired print the leaf's grove words, as the five do; the church's list does not move. With it, the
+honorific that follows by the druid's predicate: `data/faceHonorifics.js`, the five cultures' overlays take "the
+archdruid" as "Grove Keeper" and "the grove elder" as "Elder", the five's own cells (this lane's file).
+
+PROOF. `tests/domain/display/druidListNarrowed.test.js` (new): red at `2a9700690` 2 of 4 (its honorific case follows the
+predicate and is green at the base; it reds when the list moves without the cells); green 4 of 4. PLANTS: the list widened
+to the Germanic-inspired again reds 3 of 4; the Germanic-inspired overlay's archdruid cell taken out reds 1 of 4; both taken
+out, sha256 `e9f41fe3...f8c9c1` (the gate) and `40295edb...4f2b` (the honorifics) before and after.
+
+THE FIELD, the 438 births of this seat's plan, base `d2843adde515` against the cure, one plan file: the Celtic- and the
+Steppe-inspired 0 lines move; in the five cultures the list leaves, 1,134 lines are in one render and not the other, in
+52 towns (by position 721, a services list re-sorting as "Druidic consultation" becomes "Counsel on the land"); no view's
+length moves; no moved line holds a druid word. LINES HOLDING A DRUID WORD, base against cure: Germanic-inspired 131 in 12
+towns to 6 in 1; Latin-inspired 110 in 11 to 0; Norse-inspired 60 in 10 to 0; Slavic-inspired 175 in 14 to 0;
+Greek-inspired 67 in 5 to 9 in 1; the Celtic-inspired 155 in 23, kept (CULTURES MEASURE 3 counted 159 in 23).
+
+EVERY LINE THAT STILL SAYS DRUID IN THE FIVE, by writer (15 lines, 2 towns): the house's printed name "Druid Circle"
+(Institutions, Services, Power, NPCs, the print: the door's row holds no cell for these five cultures; N-12 point 4's table
+gives them "Grove Circle", a cell for the names' lanes) and "the druid circle" in a goal (Notable NPCs, Tonight; N-31 point 3
+(c): a site of NAMES BUILD 3's unit 2). Named, not written.
+
+VISIBLE WORDS CHANGED, old beside new, in the Germanic-, the Latin-, the Norse-, the Slavic- and the Greek-inspired (the
+words the five print since U1b; each the owner's to strike), the largest families in the field:
+
+| family | old | new | towns of 330 |
+|---|---|---|---|
+| the grove elder's honorific (World/NPCs) | Grove-Warden (drawn beside Elder) | Elder | 50 |
+| the service's name (Services, Institutions, the print) | Druidic consultation | Counsel on the land | 39 |
+| the grove houses' descriptions | ... senior druids ...; ... elder druids ...; Senior druids ... | ... senior grove keepers ...; ... elder grove keepers ...; Senior grove keepers ... | 36; 10; 4 |
+| the food record's channel (Economics, the print, Overview) | druidic provision | grove provision | 21 |
+| the magic economy's chain notes (Economics, Magic) | Druidic forest management / tending / cultivation ...; Druids call fish and bless the waters | The grove keepers' forest management / tending / cultivation ...; Grove keepers call fish and bless the waters | 11; 10; 4; 5 |
+| the archdruid's title and honorific | the archdruid; Archdruid | the grove keeper; Grove Keeper | (no archdruid born in the field) |
+
+THE HOLDERS: 89 files by name (every test that imports the gate, the leaf or the honorifics, or holds a druid's word, and
+both walkers and the guarantee), 1,466 of 1,533 (13 skipped or todo); the 28 red files run again at the base worktree
+(`2a9700690`): 40 red cases red there too, case for case (the goldens' and the pipeline's, the walkers' and the corpora's,
+the prose manifest's three; U2's and SOUTH ASIAN BUILD 1's lists); 14 cases in 8 files red at the cure alone, EACH A HOLDER
+THE RULED NARROWING MOVES, named red and not edited, FOR THE CHAIR'S SIGNING:
+
+| holder | its town or row | old expected | prints now |
+|---|---|---|---|
+| `tests/data/faceHonorifics.test.js` > "every (culture, title) reads exactly its pinned forms" | the culture table's pinned titles | germanic ["the mayor"]; latin, norse, slavic, greek their titles | each of the five with "the archdruid" ("Grove Keeper") and "the grove elder" ("Elder") added: 10 (culture, title) cells more |
+| `tests/components/displayEconFlowsMagicFood.test.jsx` > KEEP row | `r2r-metropolis-37` (economics) | Druidic cultivation supplements depleted farmland | The grove keepers' cultivation supplements depleted farmland |
+| `tests/components/displayEconStoresFacetTimber.test.jsx` > NOT row, TWIN row | `r2r-city-57` (magic) | Druidic forest management speeds the regrowth of the cleared woodland | The grove keepers' forest management speeds the regrowth of the cleared woodland |
+| `tests/pdf/foodMagicChannelPrint.test.js` > "a gap CLOSED by magic ..." and its CONTROL | Bergdorf (Germanic-inspired) | druidic provision covers 60 | grove provision covers 60 |
+| `tests/domain/display/churchLinesElsewhere.test.js` > "germanic", "latin", "norse", "slavic", "greek: every line prints as stored" (5) | the leaf's stored lines | the six druid phrases as stored | the grove words in those five |
+| the same file > "the services leaf: ... a Germanic town as stored" | a Germanic-inspired town | Druidic consultation | Counsel on the land |
+| `tests/domain/display/gateTwoPredicates.test.js` > "today the two predicates agree on every culture" | the two lists | the druid's list equal to the church's six | the Celtic-inspired alone (the structure's own pin, which the ordered narrowing ends) |
+| `tests/domain/display/houseNamesSeam.test.js` > (b) | a planted names' row | Gifts reach the druids of the ... | Gifts reach the grove keepers of the ... |
+
+Gates: 167, 1113, lint 0 errors. FOR THE OWNER'S SIGNING: nothing stored moves; no golden; the visible words above are his
+to strike; the 14 holder cases are the chair's to sign before they are pinned again, in a commit of their own.
+
 ## RESUME PLAN (SOUTH ASIAN BUILD 5, kept current at each push)
 
 A successor starts here alone:
 1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, START-SOUTH-ASIAN-BUILD-5 and -4 (their order
    binds a successor with its own name in place), this STATE whole, and on the record N-31 and every entry after it that
    names this seat or lane (the rulings on the two tables above among them).
-2. DONE: STEP 1; the two tables (pushed for ruling); the alias. NEXT, in the start file's order: THE DRUID'S LIST NARROWED
-   (`churchWordCultures.js :: DRUID_WORD_CULTURES` to the Celtic-inspired alone; the archdruid's and the grove elder's
-   honorific cells, "Grove Keeper" and "Elder", in the five cultures' overlays of `faceHonorifics.js`; its test
-   `tests/domain/display/druidListNarrowed.test.js` is written, red at the base); then the four leave the church's words,
-   one culture a commit (the Norse-, the Latin-, the Greek-inspired; the Celtic-inspired last, on the ruling of table (a));
-   then the honorifics a built row needs; U1c (b); the Steppe-inspired cells on the ruling of table (b).
+2. DONE: STEP 1; the two tables, both RULED on the record (N-34 points 5 and 6); the alias; the druid's list narrowed (its
+   14 moved holder cases wait for the chair's signing: re-pin them only on its word, in a commit of their own). NEXT, in
+   the start file's order: THE FOUR LEAVE THE CHURCH'S WORDS, one culture a commit: the Norse-inspired first (the key out of
+   `CHURCH_WORD_CULTURES`; the abbot's and the senior abbot's honorific cells "Head Monk" and "Head Nun" in its overlay; the
+   test `tests/domain/display/norseLeavesChurchWords.test.js` is written, untracked until that commit); then the Latin-
+   (with M4-2's twins: the churchyard's two lines, the graveyard's line, the temple's tower; the prose manifest's rows of
+   its births named for signing), the Greek-inspired, and the Celtic-inspired last with table (a)'s words keyed by
+   culture as N-34 point 5 rules them. Then the honorifics a built row needs; U1c (b); the Steppe-inspired cells as N-34
+   point 6 (c) rules them ("Noyan" for the lord; the monarch's face "Khan", "Great Khatun"; the ladder's woman "Great
+   Khatun" from a town; the war-leader keeps "Noyan").
 3. THE PROOF RENDER: `sab5-plan.mjs` writes the plan of 438 births (scratch; its rows: `sab5-<culture>-<size>-<terrain>`
    for the six and the Steppe-inspired, `sab5s-<culture>-<crisis>-<size>` for the six). Render the base and the tip FROM ONE
    PLAN FILE (a different partition moves a crisis's voice: the finding above). A base worktree outside the repository

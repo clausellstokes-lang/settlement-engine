@@ -272,6 +272,10 @@ export const FACE_HONORIFICS_INLAND = Object.freeze({
 export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
   germanic: Object.freeze({
     "the mayor": ["Burgomaster"],
+    // SOUTH ASIAN BUILD 5 (N-31 point 2 (d)): the druid's words are held for the Celtic-inspired alone; the archdruid and the
+    // grove elder print the five's words here, by the druid's predicate (domain/display/churchWordCultures.js)
+    "the archdruid": ["Grove Keeper"],
+    "the grove elder": ["Elder"],
   }),
   latin: Object.freeze({
     "the lord": [{ male: "Dominus", female: "Domina" }],
@@ -279,6 +283,10 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
     "the watch captain": ["Tribune"],
     "the watch commander": ["Prefect"],
     "the garrison commander": ["Prefect"],
+    // SOUTH ASIAN BUILD 5 (N-31 point 2 (d)): the druid's words are held for the Celtic-inspired alone; the archdruid and the
+    // grove elder print the five's words here, by the druid's predicate (domain/display/churchWordCultures.js)
+    "the archdruid": ["Grove Keeper"],
+    "the grove elder": ["Elder"],
   }),
   celtic: Object.freeze({
     "the headman": ["Chieftain"],
@@ -309,6 +317,10 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
     "the priest": [{ male: "Godi", female: "Gydja" }],
     "the elder priest": [{ male: "Godi", female: "Gydja" }],
     "the high priest": [{ male: "Godi", female: "Gydja" }],
+    // SOUTH ASIAN BUILD 5 (N-31 point 2 (d)): the druid's words are held for the Celtic-inspired alone; the archdruid and the
+    // grove elder print the five's words here, by the druid's predicate (domain/display/churchWordCultures.js)
+    "the archdruid": ["Grove Keeper"],
+    "the grove elder": ["Elder"],
   }),
   slavic: Object.freeze({
     "the eldest": ["Starosta"],
@@ -319,6 +331,10 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
     "the commander": ["Voivode"],
     "the garrison commander": ["Voivode"],
     "the governor": ["Voivode"],
+    // SOUTH ASIAN BUILD 5 (N-31 point 2 (d)): the druid's words are held for the Celtic-inspired alone; the archdruid and the
+    // grove elder print the five's words here, by the druid's predicate (domain/display/churchWordCultures.js)
+    "the archdruid": ["Grove Keeper"],
+    "the grove elder": ["Elder"],
   }),
   mesoamerican: Object.freeze({
     "the lord": ["Tlatoani"],
@@ -360,6 +376,10 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
     "the mayor": ["Archon"],
     "the commander": ["Strategos"],
     "the high priest": ["Hierophant"],
+    // SOUTH ASIAN BUILD 5 (N-31 point 2 (d)): the druid's words are held for the Celtic-inspired alone; the archdruid and the
+    // grove elder print the five's words here, by the druid's predicate (domain/display/churchWordCultures.js)
+    "the archdruid": ["Grove Keeper"],
+    "the grove elder": ["Elder"],
   }),
 });
 
