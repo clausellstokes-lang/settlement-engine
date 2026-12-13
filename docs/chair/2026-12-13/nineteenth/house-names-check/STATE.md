@@ -1,99 +1,84 @@
-fdc6cbcc8bd5e90e12f00a19bac8dedd9ba380da
+5a64473b5e6fbe69c0a03ffd211becb57db754b1
 
-# HOUSE NAMES CHECK 1: STATE (written whole at the close, 10:45 UTC)
+# HOUSE NAMES CHECK 2: STATE (written 12:07 UTC on 2026-12-13, at the Latin-inspired push)
 
-A reader seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB). Branch
-`lane/house-names-check-2026-12-13`, made at the tip of `lane/house-names-measure-3-2026-12-13`
-(`fdc6cbcc8bd5e90e12f00a19bac8dedd9ba380da`), read by name at seating and equal letter for letter. Start file
-`docs/chair/2026-12-13/nineteenth/prompts/START-HOUSE-NAMES-CHECK-1.txt` on the record at `5d2209f8fc49`, sha256
-`5f7b7bd6b9119fe7abffa882ccd09594cfc43014ba8a326b747ab9e3eae6bea5`, equal to the seating message's. This seat
-changes no source and no test and rules no name: it finds, the chair rules, the builder builds. CLOSED AT ITS LINE
-after the five; the six are left for a successor.
+A reader seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the successor of HOUSE NAMES
+CHECK 1 by pointer. Branch `lane/house-names-check-2026-12-13`, read by name at seating at
+`5a64473b5e6fbe69c0a03ffd211becb57db754b1` (CHECK 1's close, READ `5a64473b5e6f`), equal letter for letter to the
+seating message and to this checkout's HEAD. Start file
+`docs/chair/2026-12-13/nineteenth/prompts/START-HOUSE-NAMES-CHECK-2.txt` on the record at `3b9ea2fad336`, sha256
+`96a544885b8b208c8fde594212110f8caec6bb14bad18d9571823d810bec09c4`, equal to the seating message's. Its predecessor's start file binds save where this one says otherwise. This seat
+changes no source and no test and rules no name: it finds, the chair rules, the builder builds. CHECK 1's own STATE
+(the five, its method, its searches) is whole at `5a64473b5e6f`.
 
-## METHOD
+## METHOD (CHECK 1's, kept)
 
-1. THE CELLS READ. For each culture, every cell of its table that prints a new name: the NEW cells and the RULED
-   cells whose printed name differs from today's, as the chair's entries amend them, and the faces' titles that
-   print anew with them. A cell RULED "as printed today" is read only where it stands on a new name's ladder. Of the
-   cells that print as today only those this reader doubted on sight are read, and the report counts the rest.
-2. THE TABLES READ, by `git show` alone: the East-Asian- and South-Asian-inspired from
-   `lane/house-names-measure-2-2026-12-13` at `45b2f2966cd2`; the Arabic-, Mesoamerican- and Steppe-inspired from this
-   branch's base (`house-names-measure-3/TABLE-2.tsv`).
+1. THE CELLS READ. For each culture, every cell of its table that prints a new name: the NEW cells and the RULED cells
+   whose printed name differs from today's (column 7 against column 10 of `TABLE-2.tsv`, column 11 the rule), as the
+   chair's entries amend them, and the faces' titles that print anew with them; "Sewers" where N-25 point 7 (e) puts
+   it. A cell that prints as today is read only on a new name's ladder, as a recurring name, or on doubt; the report
+   counts the rest.
+2. THE TABLES, by `git show` alone: the Latin-, Greek- and Slavic-inspired from `house-names-measure-5/TABLE-2.tsv`
+   on `lane/house-names-measure-5-2026-12-13` at `59659c914610`; the Germanic-, Norse- and Celtic-inspired from
+   `house-names-measure-4/TABLE-2.tsv` on `lane/house-names-measure-4-2026-12-13` at `189d737e49bc`.
 3. THE QUESTIONS, five for each name (the start file's): the age, the people, the thing, the words, the neighbours.
-4. THE SEARCHES. Each word family is asked at least twice, once as the claim and once as its counter-claim, by
-   queries this reader worded, run as worded by helpers of this seat that report what the results said. No page
-   opens from this container: every search reading is a MAP; a work known is RECALLED. Origins counted by origin.
-   From the second turn the helpers ran on a lighter model (N-28 point 1 (c)).
+4. THE SEARCHES. Each word family is asked at least twice, once as the claim and once as its counter-claim, by queries
+   this reader worded, run as worded by helpers of this seat (general-purpose, a lighter model, a hard cap each, no
+   files, no links, origins named). No page opens from this container: every search reading is a MAP; a work known is
+   RECALLED. Origins counted by origin. A helper's searches are counted in its transcript by the tool-use records
+   named WebSearch.
 5. THE VERDICTS. STANDS (two readings of independent origin agree); STANDS THIN (one reading, or readings of one
-   origin); DOES NOT STAND (the counter-claim holds; the reading's own word is given as a finding); NOT FOUND
-   (searched, the queries named, nothing found). "NOCOUNTER in kind" marks a plain name of a house of the game's own
-   that the readings find that world lacked, a cell that claims no counterpart.
-6. WHAT IS NEVER WRITTEN, by the chair's rule for every file of the program: of the houses of crime, two rows are
-   named nowhere beyond "two of them"; three catalogue rows of bondage go by their catalogue id alone; no old word of
-   the three replaced cells is written. None of them is read here.
+   origin); DOES NOT STAND (the counter-claim holds; the reading's own word given as a finding); NOT FOUND (searched,
+   the queries named, nothing found). "NOCOUNTER in kind": a plain name of a house that world lacked.
+6. WHAT IS NEVER WRITTEN, by the chair's rule: of the houses of crime, two rows are named nowhere beyond "two of
+   them"; three catalogue rows of bondage go by their catalogue id alone; no old word of the three replaced cells is
+   written. None of them is read here.
 
 ## DONE
 
-| culture | names read | STANDS | THIN | DOES NOT STAND | NOT FOUND | pushed |
-|---|---|---|---|---|---|---|
-| south_asian, with the plain column (6) | 55 | 20 | 32 | 3 | 0 | `a70b244be294` |
-| east_asian | 57 | 15 | 38 | 4 | 0 | `f90a9af0d4f6` |
-| arabic | 54 | 18 | 32 | 2 | 2 | `f7990a85afe8` |
-| mesoamerican | 63 | 23 | 35 | 3 | 2 | `d26acb9fde93` |
-| steppe | 49 | 10 | 34 | 0 | 5 | with this close |
+| culture | names read | STANDS | THIN | DOES NOT STAND | NOT FOUND | searches | pushed |
+|---|---|---|---|---|---|---|---|
+| latin | 52 | 20 | 30 | 0 | 2 | 54 (turn 1) | with this STATE |
 
-- Every push ran the hook's three gates, each exiting 0, the remote then equal to HEAD.
-- THE SEARCHES: 144 in the first turn (South and East Asia), 143 in the second (Arabic 53, Mesoamerican 54, Steppe
-  36), all through helpers, under the harness's 200 a turn.
-- SENT TO THE CHAIR, each at once: "Great assembly" (south_asian); "black market" as a phrase of 1931 (south_asian,
-  east_asian); "the trade commissioner" and "the master of arms" (east_asian); "Mayor and notables" and "the first
-  citizen" (arabic); "the horse-coper" and "Agave-wine house" with its seller (mesoamerican). Each culture's push
-  line with its counts.
-- RULED BY THE CHAIR, N-28 point 5 (10:16 UTC): "Great assembly" struck (NOCOUNTER); the black markets STAND (this
-  seat judges the reason, not the outcome, in REPORT.md); "the trade superintendent"; "the school's master".
-- RULED BY THE CHAIR, N-29 point 6 (read 10:46 UTC): "Town head and notables" and "the town head"; "the lord of the
-  city", which the check was asked to read and READ (STANDS, two searches more, the second turn's total 145); the
-  emir's overseer and steward left as plain names; the thin rows of the first two cultures left.
-- THE ORDER, SAID PLAINLY: the East-Asian searches ran in the first turn before the South-Asian push; each culture
-  was still pushed in a commit of its own. From the Arabic-inspired on, each culture was pushed before the next
-  began.
+- THE BASE MESSAGE sent to the chair at 11:56 UTC (it asked nothing).
+- THE LATIN-INSPIRED: no row does not stand. Two NOT FOUND faces left as the five's plain words ("the keeper of the
+  citadel", "the horse-dealer"). Named beside rows, not sent as findings: the face "the first magistrate" names one
+  first of two equal chief magistrates; its honorific still prints "Mayor" (the cultures' lane's); "Cohorts of the
+  watch" were Rome's alone; the healing temple's reason ("the hospital came later") holds only of a hospital for the
+  town's sick, the army's being of the first century.
+- THIS TURN'S SEARCHES: 54 of 200.
 
 ## NOT DONE
 
-- THE SIX: germanic, latin, norse, celtic, slavic, greek. Not one cell read.
-- FINDINGS AWAITING THE CHAIR'S RULING when this closed: none. The Arabic two are ruled (N-29 point 6), the
-  Mesoamerican two (N-30 point 5), and the chair's proposals of both entries are read (REPORT.md, the chair's
-  rulings judged): "the lord of the city" and "the town head" STAND; "Porters' hall" STANDS THIN; "the porters'
-  master" NOT FOUND. The second turn's searches: 147. The NOT FOUND rows (arabic 2,
-  mesoamerican 2, steppe 5) were named to the chair and ask nothing.
-- OPTIONAL FOLLOW-UPS, named and not done: the generic faces of the five not searched in every culture (the
-  horse-dealer, the keeper of the sick, the loft boss in the Steppe-inspired); "Palace" was not searched in the
-  South-Asian-, Arabic- and Mesoamerican-inspired (the plain word, RECALLED).
+- THE FIVE STILL TO READ, in the start file's order: greek, norse, celtic, then germanic, slavic.
+- FINDINGS AWAITING THE CHAIR'S RULING: none.
 
 ## RESUME PLAN (a successor starts here alone)
 
-1. Read COMMON-NINETEENTH.md whole and your own start file. Fetch the record (`git fetch --depth 1 origin
-   lane/chair-2026-11-08`) and read the chair's entries after N-30 that name this seat or the houses' names; a
-   ruling there comes first, and any new name it rules or proposes is read before the six.
-2. THE SIX, in the start file's order (germanic, latin, norse, celtic, slavic, greek). Their tables:
-   `docs/chair/2026-12-13/nineteenth/house-names-measure-4/TABLE-2.tsv` on `lane/house-names-measure-4-2026-12-13`
-   at `189d737e49bc` (germanic, norse, celtic) and `house-names-measure-5/TABLE-2.tsv` on
-   `lane/house-names-measure-5-2026-12-13` at `59659c914610` (latin, greek, slavic), by `git show` alone. THE
-   RULINGS: N-22 points 2 to 4 (germanic, latin; the church's and the manor's own words, held for the owner: read
-   them, rule nothing), N-23 points 2 and 3 (norse, greek), N-24 point 4 (celtic, and the six's one ladder), N-25
-   points 5 to 7 (slavic, the Hippodrome's lines, the plain column), N-28 point 5.
-3. FOR EACH CULTURE: list its NEW and RULED cells whose printed name differs from today's (column 7 against column
-   10 of TABLE-2.tsv, column 11 the rule) and their faces; group them into word families; brief three or four
-   helpers (general-purpose, a lighter model), each with fixed queries, one claim and one counter-claim per family,
-   a hard cap of about 15 searches, no files written, no URLs, origins named; judge each reading; write the
-   culture's rows into REPORT.md as the Mesoamerican- and Steppe-inspired sections do (one table, a row a family);
-   send every DOES NOT STAND at once in one line; push; send the culture's line with its counts.
-4. THE LIMIT: every search after the 200th of one turn is refused, helpers counted. Count a helper's searches in
-   its transcript by the tool-use records named WebSearch. Push what is closed and end the turn with a message to
-   yourself a minute or two ahead (`send_later`).
-5. THE RECURRING NAMES to read again in the six: "the first citizen" (its house's cell decides), the face of the
-   arms school (N-28 point 5 (d)), the relay, music, message-loft and labour-house names, "Grove Circle" where it
-   prints, and the plain column's "Brothel quarter" beside a table's own quarter.
-6. PUSHING: commit by explicit paths; compare `git ls-remote origin refs/heads/lane/house-names-check-2026-12-13`
-   with `git rev-parse HEAD`; push only by `git push origin HEAD:refs/heads/lane/house-names-check-2026-12-13`,
-   never forced, never `--no-verify`, never a pull request; read the push's end through a file. `npm ci` first.
+1. Read COMMON-NINETEENTH.md whole, `prompts/START-HOUSE-NAMES-CHECK-2.txt` and `-1.txt` on the record, and this
+   STATE. Fetch the record (`git fetch --depth 1 origin lane/chair-2026-11-08`) and read the chair's entries after
+   N-34 that name this seat or the houses' names; a ruling there comes first.
+2. THE ORDER: greek, norse, celtic, then germanic, slavic, less what DONE lists. THE AMENDMENTS: greek N-23 point 3,
+   with "Hippodrome" for the Colosseum/arena by N-25 point 6 (its lines ruled); norse N-23 point 2 (two cells wait on
+   their lines and print as today); celtic N-24 point 4 ("Wine merchant" waits on its lines); the six's one ladder of
+   the brothels N-24 point 4 (c); germanic N-22 point 2 and N-24 point 4 (b), (c); slavic N-25 point 5; "Sewers" N-25
+   point 7 (e). THE CHURCH'S AND THE MANOR'S OWN WORDS held for the owner (germanic N-22 point 2 (b); slavic N-25
+   point 5 (c); the tithe, N-23 point 8) are read and not ruled: say what a reading gives beside the row.
+3. THE AGES: greek, THE POLIS, WHOLE (N-29 point 4: the later empire's out); slavic, Rus' from its principalities to
+   the first tsars (N-29 point 5). Norse, celtic, germanic: not ruled; read each one's age from its profile
+   (`src/data/cultureProfiles.js`) and its table, say which age was asked, ask that age. A name true only of a later
+   age does not stand.
+4. FOR EACH CULTURE: list its cells (`awk -F'\t' '$2=="<key>" && $7!=$10'`); group them into word families; brief
+   three or four helpers with fixed queries (one claim and one counter-claim a family, a cap of about 15 each, one
+   rephrase allowed); judge; write the section into REPORT.md before "THE CHAIR'S RULINGS MET, JUDGED", as the Latin-
+   inspired section is written; update THE ONE TABLE; send every DOES NOT STAND to the chair at once, in one line;
+   push; send the culture's line with its counts and its turn's searches.
+5. THE LIMIT: every search after the 200th of one turn is refused, helpers counted. Count a helper's searches with
+   `grep -o '"type":"tool_use","id":"[^"]*","name":"WebSearch"' <its output file> | sort -u | wc -l`. Push what is
+   closed and end the turn with a message to yourself a minute or two ahead (`send_later`).
+6. THE RECURRING NAMES, read again in each: "the first citizen" (its house's cell decides), the face of the arms school
+   (N-28 point 5 (d)), the relay, music, message-loft and labour-house names, "Grove Circle", and the plain column's
+   "Brothel quarter" beside a table's own quarter.
+7. PUSHING: commit by explicit paths; compare `git ls-remote origin refs/heads/lane/house-names-check-2026-12-13` with
+   `git rev-parse HEAD`; push only by `git push origin HEAD:refs/heads/lane/house-names-check-2026-12-13`, never
+   forced, never `--no-verify`, never a pull request; read the push's end through a file. `npm ci` first.
