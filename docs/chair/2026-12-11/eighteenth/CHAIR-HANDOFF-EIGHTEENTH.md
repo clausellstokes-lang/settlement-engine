@@ -10804,3 +10804,37 @@ The pick-up file beside this one is kept current; this file is the record of rul
     - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
     - a reader of the people's twin, before any switch of People;
     - the site's backlog, which now holds the layout's declared rows read against the roster.
+- **E-154 LOOK LEDGER 13 CLOSED BUILT AND L'S PICTURES SENT; STAPLE BUILD 2 AND LOOK HOUSES 10 SEATED; PUSH 150 LANDED
+  (written 01:13 UTC on 2026-12-13).**
+  - 1. PUSH 150 LANDED at 01:08:50 UTC: the record's remote equal to its head at
+    `de2560305890aecb6784fd5603bde91fa84c1d65` (E-153). The hook exited 0.
+  - 2. STAPLE BUILD 2 SEATED at 01:09:11 UTC, `session_01FE9mEsuvC7CpTcoQSQfeXF`, in the place STAPLE BUILD 1 freed.
+    - Its tip is `d59d468d6a`, read by name at 01:08 UTC; its record is `de2560305`.
+    - Its seating message names the engine tip it merges at its step 3: `c96026e7cf`, read by name at 01:08 UTC with
+      no writer on that lane, and no later commit.
+  - 3. LOOK LEDGER 13 CLOSED `LOOK LEDGER 13 BUILT 9d2ea580ea` (queued 01:11:55 UTC). It was read idle with nothing
+    unpushed, its count by the harness 206,311.
+    - Both units its start file owed before the join are built: the signing list (E-153 point 5) and L's pictures,
+      `9d2ea580ea`, pushed alone.
+    - L'S PICTURES were taken in the app, on the owner's page of one metropolis (Ardwood, `f2-ledger-metropolis-0`),
+      on the rebuilt Economics tab at the Shadow economy's paragraph. They show the name "Underground network" as a
+      link, old beside new, at 1440 and 390, in three states. LOOKED AT BY THE CHAIR AND SENT TO THE OWNER at 01:12
+      UTC.
+      - At rest, old: gold, bold, a half-gold underline. New: the sentence's own colour and weight, with the look's
+        hairline underline, as the look draws every other link.
+      - Under the pointer, neither side changes anything you can see; only the cursor changes.
+      - Holding the keyboard's focus, both sides draw the same gold ring.
+      - No word changes and no figure moves. Nothing is for the owner's signing.
+  - 4. LOOK HOUSES 10 SEATED at 01:12:55 UTC, `session_01FE9mEvPgMCKL1zefMVKGmu`, in the place LOOK LEDGER 13 freed.
+    - Its tip is `ff035b0a22`, read by name at 01:12 UTC with no writer on the houses' lane; its record is
+      `de2560305`.
+    - Its seating message names the look's lane at `9d2ea580ea` for its picks: the eleven its start file lists, the
+      last W3b `c660967dd2`, and neither of the two commits after it. It also names LOOK PEOPLE 4's and LOOK LEDGER
+      13's closes and the South Asian builder's lines as not its own.
+  - 5. THE COUNT IS FOUR: SERVER-VEIL 22 (its hash run ends near 02:20 UTC), SOUTH ASIAN BUILD 1, STAPLE BUILD 2 and
+    LOOK HOUSES 10.
+  - 6. THE QUEUE, in order:
+    - ENGINE STEP 6;
+    - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
+    - a reader of the people's twin, before any switch of People;
+    - the site's backlog, with the layout's declared rows.
