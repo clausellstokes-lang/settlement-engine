@@ -748,8 +748,81 @@ house with no ruled cell (Blacksmith); sha256 equal. The cells test and the door
 house of worship"), proved by execution in a Steppe-inspired town and as stored in a Latin-inspired one. Ten files 451
 of 451. THE FIELD, 192 births: 0 lines move anywhere (neither line is drawn in these births, as the predecessor found).
 
+## N-43 POINT 3 (a), ORDERED OF THIS SEAT BY NAME (read at 14:46 UTC, record `ac94bc6e9`)
+
+`29cb0f9b1`: the Mesoamerican-inspired courts' third court is the warriors': "criminal, and military"; "for crime, and
+for the warriors"; "appellate, military"; "appellate, and military" (were "religious", the chair's word that did not
+stand). Red first: "religious" joined the two houses' old words in the ruled table, and the previous twins red the rows'
+test (6 lines). Ten files 451 of 451; the walker holds no thing for the new words (no STOP); a twin out 1 red, sha256
+equal; the Arabic- and Steppe-inspired print unchanged (by execution). THE FIELD, 192 births: 0 lines move anywhere (the
+courts' description lines are not drawn in these births).
+
 ## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES ROWS BUILD 4)
 
 The record at `68aaa6265afb` (13:35 UTC) and again before the Steppe unit: nothing newer than N-40. At 14:01 UTC at
 `fbbb84ceef63`: N-41, its point 4 (above) rules this seat's next units. At 14:36 UTC at `3cda12c12`: N-42, its
-point 5 rules my first STOP (above); its point 6 (c) and (d) rule Norse-inspired cells for the six's rows.
+point 5 rules my first STOP (above); its point 6 (c) and (d) rule Norse-inspired cells for the six's rows. At 14:46 UTC
+at `ac94bc6e9`: N-43, its point 3 (a) (above), point 3 (b) to (f), point 8 and point 9 (in the RESUME PLAN).
+
+## THE FIGURES AT THE CLOSE (NAMES ROWS BUILD 4)
+
+The ten named files 451 of 451 (both walkers green, the waiting rows waiting). The push gates at each push: exit 0
+(167, 1113, 0 errors). THE FIELD, 192 births, `49edaa3e8dc1` against the close: the Steppe-inspired 172 lines in 7
+towns, the Mesoamerican-inspired 61 in 4 (43 the courts, 18 the monasteries), 0 elsewhere, both ways. Reds at the base,
+20 in 10 files, inherited and not this lane's.
+
+## FOR THE CHAIR'S SIGNING (NAMES ROWS BUILD 4)
+
+No golden, pin or stored figure moved. Two test rules amended, each by the chair's ruling with its dated note: the walker's
+binding (N-41 point 4 (d)) and unit 3's header rule (N-42 point 5 (a)). Every visible line, old beside new, is in each
+commit's message and above: the owner's to strike.
+
+## RESUME PLAN (NAMES ROWS BUILD 4, written at the close, 14:53 UTC)
+
+PUSHED at the close: STEP 1; the Steppe-inspired rows; N-41 point 4 (e), (c), (d) (the binding's amendment and the
+monastery family's two rows); N-42 point 5 (the header rule; the Steppe-inspired rungs' twins); N-43 point 3 (a) (the
+warriors' courts). The remote equals the head. Nothing is unpushed. A successor starts here alone:
+
+1. `npm ci`. Read COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-3 and -4 and your own, this STATE, and every chair entry newer
+   than N-43 that names this seat or lane. The ten named files are BUILD 2's STEP 1 list with
+   `houseNameTwinsOwnHouse.test.js`: 451 of 451 at the close. The field: the plan of 192 births in STEP 1 above (rebuild
+   `mkplan` from it: the 120, then `nr4-<culture>-<size>-<plains|coastal>` for latin, greek, norse, celtic, germanic,
+   slavic); render with `sab-render.mjs` from the repository and from a base worktree outside it; compare both ways.
+2. TWO STOPS OPEN, read the record for their rulings first: (a) "Major monasteries (5-10)" waits with "the senior abbot"
+   (my STOP of about 14:30 UTC: bound (3) of N-41 point 4 (d) against that point's own word that its wait ends; three
+   roads put). (b) NAMED, NOT A STOP: a woman heading the monastery prints her stored "the abbess" as "the head nun"
+   beside "Priests' school"; no role word of the ruled table covers "the abbess".
+3. UNIT 6, THE TWINS PROPOSAL (N-27 point 6 (f); START-NAMES-ROWS-BUILD-4 point 3): ONE TABLE, a document in this lane's
+   folder, pushed with a message that ASKS NOTHING, then go on. For every ruled row that waits ON ITS LINES in the five:
+   the stuck line as printed and a proposed twin, old beside new, in the readers' register, no word of a later age. List
+   the stuck lines by taking each LINES row out of `WAITING` in a scratch copy (its cell into the door's table) and
+   reading `houseNameRowsFive.test.js`'s "no line ... carries the word" arm. The rows, by culture: the Alehouse pair (all
+   five); the two market squares (South-Asian-, East-Asian-, Arabic-, Mesoamerican-inspired); Coaching inn (South-Asian-,
+   East-Asian-, Arabic-, Steppe-inspired); Vintner (South-Asian-, Mesoamerican-); Burial grounds and charnel house
+   (East-Asian-, Arabic-, Mesoamerican-, Steppe-); Graveyard and Parish burial grounds (Steppe-); Cathedral (10,000+ only)
+   and Great cathedral (Arabic-, Steppe-); Bardic college, Gladiatorial school, Colosseum/arena (all five); the Shipyard and
+   "Pack animal trader" (Mesoamerican-; its face, when it prints with its lines, "the porters' master", N-43 point 8 (c));
+   and THE ARABIC-INSPIRED "Mayor and council" with its stuck line "A mayor and council, come to office by vote or
+   appointment." (the reader's "A mayor and the notables" is ruled out, N-29 point 6 (b)), its other twins
+   (HOUSE NAMES MEASURE 3's `LINE_TWINS.arabic['Mayor and council']`) and its face "the town head". A word of the chair's
+   own that no reader has searched is a candidate, not an order (N-43 point 3 (f)).
+4. THE SIX'S COLUMNS IN THE RULED TABLE (START-NAMES-ROWS-BUILD-4 point 4), one commit that prints nothing new: the six's
+   ruled cells from HOUSE NAMES CHECK 2's six sections of `REPORT.md` on `lane/house-names-check-2026-12-13`, AS THE
+   ENTRIES AMEND THEM (N-38 point 3, N-39 points 3 (e) and 4, N-40 points 3 and 4, N-42 point 6 (c) and (d), N-43 point 3
+   (b) and (c) and point 9 (a) to (d)), every cell waiting, each with the entry that ruled it; the tests and comments on
+   this lane's files that say the six print as before reworded as A CULTURE WITH NO CELL PRINTS AS TODAY, red first on a
+   planted cell: `houseNameCellsWhole.test.js` ("the six European-inspired cultures and a record that names no culture
+   print every name as today"), `houseNameRowsFive.test.js` ("the six, a record of no culture and a blend print as
+   before", and its role-word case). NOT MINE, to name for the names' builder and the chair: the door's own comment in
+   `churchLinesElsewhere.js :: houseNameShownIn` ("the six European-inspired cultures, print the label as today").
+5. THE SIX'S ROWS, ONE CULTURE A COMMIT (point 5 of my start file), Latin-, Greek-, Norse-, Celtic-, Germanic-,
+   Slavic-inspired, each as the Steppe-inspired was built, with: "Druid Circle" prints "Grove Circle" in all but the
+   Celtic-inspired (N-39 point 3 (e)); the Germanic- and Slavic-inspired keep the church's and the manor's stored words;
+   the arms school's face "the school's master" in every culture that prints the house as a school, the Latin-inspired
+   apart; the Norse-inspired "Mayor and council" prints "Chieftain and assembly", face "the chieftain" (N-42 point 6 (c),
+   standing thin, N-43 point 3 (b)), "Democratic assembly" keeps its name with the face "the lawspeaker" (N-42 point 6
+   (d)); the honorific before a face's name is not this lane's. Read the record before each culture.
+6. THE PLAIN COLUMN (N-25 point 7), as BUILD 2's RESUME PLAN item 4 words it; a no-culture cell that needs the door is a
+   STOP.
+7. OPTIONAL FOLLOW-UP, named, not built: a twin test over every string literal under `src`.
+
