@@ -48,17 +48,34 @@ HELD: nothing of the bridge is built; no link moves. FOR THE CHAIR TO RULE: whet
 | The files naming the module (`tradeLinks.test.js`, the arm `listEntryGoodsKeyed`, `neighbourRelDynamics`, `vendorPdfLazy`) with `labelJoins` and the boundary ratchet | 96 passed, 1 failed: `vendorPdfLazy` "WEAVE ST-2 ... every consumer in the tree is declared", THE TIP'S OWN (run at `c463714fd1` in a worktree: the same case red) |
 | The three gates | the push's hook |
 
+## UNIT 4 (b): THE READERS KEYED, BUILT AND MEASURED; THE KEYED READ BREAKS COHERENCE; A STOP (sent to the chair after 19:57 UTC; nothing of the product committed)
+
+THE BUILD (`data/u12-b-build.patch.txt`, on `40bc66e204`; reversed out of the checkout, the tree clean): one door in `listEntryGoods.js` (`entryMeetsName`: an entry and a name compared by the goods' table's keys where both name goods, else null; `listHoldsGoodsOf`: a list holds every good a word names); `houseInputAtHand.js` reads its imports through it first, the words as before where a side names no good (`importBrings` at the two `imported` lines of `inputAtHandCore` and in `importsBring`; `yieldImported`; `shortageImported` in place of the exact word in `spentGroundReading`); `resourceGenerator.js :: importsBroughtAtBirth` the same (`bringsGood` for `namesGood`, `holds` for the held word). `importWordsOfImportedGaps` (lines 833 to 835) is no reader of the order: named, not touched.
+
+THE MEASURE (`tools/u12-b-readers.mjs`, the tip `40bc66e204` beside the build, the 720 born once by the tip, each reader asked of both on the same record; `data/u12-b-readers.md`):
+
+| Reader | Towns that move | The moves |
+|---|---|---|
+| `housesShortOf` (`inputAtHandCore`) | 153 | GAINED short: Blacksmiths (3-10) 132, Specialized metalworkers 102, Smelter 63 (iron or iron ore); Carpenters 17, Sawmill (commercial) 15, Cooper 14, Woodcarver 13, Charcoal burner 6, Shipyard 2 (timber); Fishmonger 4 (fish); a smith 2. LOST: Merchant guilds 2, Ropemaker 2 (reeds) |
+| `housesOnSpentGround` | 5 | gained Smelter 2; lost the four reeds rows above |
+| `housesWantingTradeInput` (`importsBring`) | 139 | the same smiths, timber houses, reach `imported` to `missing` |
+| `importsBroughtAtBirth` | 0 | none |
+
+WHY, read from the rows: the goods' table keeps apart goods the word reading joined. A chain's bought names are its raw good's ("iron ore", `iron_ore`; "timber"; "fish"), and the town's import is the worked or kindred good: "Iron" is `bar_iron`, "Shipbuilding timber (...)" is `ship_timber`, "Salted fish" `salted_fish`. By words "Iron" names "iron ore" whole and fed the smiths; by key it does not, and a town that imports Iron would print its blacksmiths "Short of iron". The keyed read is exact and the chain's names are not the goods its houses buy: THE BUILD WOULD PRINT AN INCOHERENT TOWN in about one in five of the 720. HELD: nothing committed, nothing of the product pushed; (c) not started.
+
+FOR THE CHAIR TO RULE (named, not built): (i) the keyed read compares against the goods a chain's houses BUY, by key: a row per chain (ironOre: `iron_ore`, `bar_iron`; timber: `timber`, `ship_timber`, `sawn_timber`?; fish: `fish`, `salted_fish`?), set by the chair's signing in a commit of its own, then the build measured again; (ii) the keyed read applies only where it agrees or finds more (a key that meets, else the words): no move can then lose a feed, and the four reeds rows are the only moves left to read; (iii) (b) left on words, named.
+
 ## FOR THE JOIN
 
 Since ENGINE STEP 14's close the product changes by comment lines alone: `src/domain/region/tradeLinks.js` (the note), and `tests/domain/region/tradeLinks.test.js` gains one case. ENGINE STEP 14's FOR THE JOIN stands otherwise word for word. A lane that re-keys the bridge by a good's printed name reds at the merge, by design.
 
-## RESUME PLAN (ENGINE STEP 15, AFTER (a5); written 19:45 UTC; a successor starts here alone)
+## RESUME PLAN (ENGINE STEP 15, AT THE STOP ON (b); written 19:57 UTC; a successor starts here alone)
 
-PUSHED BY THIS SEAT: `c463714fd1` (the base and (a5)'s measure, the STOP), and the commit that carries this section ((a5) held by the note and the arm). Nothing unpushed.
+PUSHED BY THIS SEAT: `c463714fd1` (the base and (a5)'s measure, the STOP), `40bc66e204` ((a5) held by the note and the arm), and the commit that carries this section ((b) measured, its build held as a patch, the STOP). Nothing unpushed.
 
 Read COMMON-NINETEENTH, your start file, this section and ENGINE STEP 14's whole. `npm ci`. FETCH THE RECORD: N-76, and every entry after it naming this lane.
 
-NEXT: (b) and (c) (ENGINE STEP 5's start file item 2: (b) `housesShortOf`, `housesOnSpentGround`, `importsBring`, `importsBroughtAtBirth` read through `goodsOfListName` first, compare keys; (c) the stock test of `needListOf`, and `recordHoldsGood`, read keyed), each a commit with its field proof on today's lists over the 720, the old read beside the keyed read; both in one message for signing. FOR THE CHAIR TO PLACE, named, not built: the channel's identity; stamping a native house at its birth; unit 4's two rows (ruled by N-51 point 2: named); the pill's Glass sand.
+NEXT: (b) AS THE CHAIR RULES ITS STOP (`data/u12-b-build.patch.txt` applies at `40bc66e204`; read it whole and prove it again; measure again by `tools/u12-b-readers.mjs <tip-worktree> . <out.md>` before any commit). THEN (b) and (c) (ENGINE STEP 5's start file item 2: (b) `housesShortOf`, `housesOnSpentGround`, `importsBring`, `importsBroughtAtBirth` read through `goodsOfListName` first, compare keys; (c) the stock test of `needListOf`, and `recordHoldsGood`, read keyed), each a commit with its field proof on today's lists over the 720, the old read beside the keyed read; both in one message for signing. FOR THE CHAIR TO PLACE, named, not built: the channel's identity; stamping a native house at its birth; unit 4's two rows (ruled by N-51 point 2: named); the pill's Glass sand.
 
 EVERY PUSH: as THE BASE above: the 26 files 1,136 passed, 9 failed (writerReach 4, observedShapeReaders 5; md5 THE FORM `b0c6d910...`, `926ae756...`, the two walkers run alone with the default reporter: the log's FAIL lines holding the walker's name, `sed 's/^ *FAIL *//'`, sorted, `md5sum`); writerReach by the report door (exit 0; judged 12,858; DARK 1,419; reviewable 393); the arm 42 of 42; `labelJoins` and the boundary ratchet green and never widened; the 50 holder files 973 passed with the holders' 8 by title; the four price-list files green; ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red; no equal head is pushed.
 
