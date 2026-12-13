@@ -128,7 +128,7 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
   const sid = saveId != null ? String(saveId)
     : (settlement?.id != null ? String(settlement.id) : null);
 
-  const campaigns = useStore(s => s.campaigns);
+  const campaigns = useStore(s => (playerView || publicDossier ? null : s.campaigns)); // N-16: a reader's page reads no campaign of the store's
   const savedSettlements = useStore(s => s.savedSettlements);
   // DM truth is the owner's reveal of the owner's own world state (the includeGroundTruth
   // convention): keyed on the VIEW and the DATA, never the tier — never on the player view,

@@ -299,7 +299,7 @@ export function EconomicsTab({economicState, settlement, narrativeNote, saveId =
   // campaign's worldState from the store and project the arrivals tally through the
   // marker-gated selector. Absent flow (marker off / opt-in off / isolated / decayed) ⇒
   // null ⇒ NO live-flow section ⇒ the generation baseline below renders byte-identically.
-  const campaigns = useStore(st => st.campaigns);
+  const campaigns = useStore(st => (publicDossier || playerView ? null : st.campaigns)); // N-16: a reader's page reads no campaign of the store's
   const eco = economicState || s?.economicState;
   const storesLine = eco?.foodSecurity?.foodRecord ? foodStoresWords(eco.foodSecurity.foodRecord, s ? factsOf(s).crisis : null) : ''; // TAIL-DISPLAY-ECON-3 (X21, K7 · 18671's kin): the crisis handed in, the Tonight sheet's own call: one home
   // FOOD-4: the foodways line is the food record's, read through the one reader; never composed here.
