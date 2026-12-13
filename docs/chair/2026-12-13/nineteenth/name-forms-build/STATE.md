@@ -265,7 +265,8 @@ kind, veil). 864 births (the 720 and two fresh a tier for each of the twelve cul
    the cast, THE TOWN'S NAME YIELDS: a drawn town name equal to an origin a cast member bears takes the next its own
    maker would give, spending no draw of the main stream; the people keep their names. If that needs a draw of the main
    stream or a file outside the lane's own, it is a STOP and becomes a named limit (N-27 point 5 (c)). Measure first
-   where the town's name is drawn and what reads it.
+   where the town's name is drawn and what reads it. In 4d-ii's proof, TABLE THE COUNT OF BIRTHS WHOSE TOWN'S NAME
+   YIELDED, old beside new (the chair's message of 09:55 UTC).
 1. 4d-ii, THE GERMANIC-INSPIRED ROWS, as data: `NAME_FORM_ROWS.germanic` in `src/data/people/nameFormRows.js`, its pools
    in a file of its own beside it. The maker and its wiring are built and proved; the row takes the shape of
    `tests/generators/people/nameFormFixture.js` (forms: alone, tradeOwn, tradeInherited, father, origin, dwelling,
@@ -308,7 +309,9 @@ kind, veil). 864 births (the 720 and two fresh a tier for each of the twelve cul
      blend byte for byte (their births' digests equal).
 2. UNIT 5, the five others one a commit (Norse, Celtic, Slavic, Latin, Greek), as the measure words each and N-18, N-19
    and the newest entry amend it (N-23 point 4 rules the Latin-inspired rows anew, one Rome; N-25 point 4 amends the
-   Norse-inspired; N-27 amends the Celtic-inspired). Read the chair's newest entry for each culture first. A particle new to the reader joins
+   Norse-inspired, ruled whole with N-26 point 6; N-27 amends the Celtic-inspired, and N-28 CORRECTS N-27 point 3 (f)
+   and (h): the woman's "ingen" and "ferch" stand as N-18 point 5 (f) ruled, so the Celtic-inspired rows wait for
+   nothing; N-28 amends the Slavic-inspired: read it before that culture). Read the chair's newest entry for each culture first. A particle new to the reader joins
    `nameForms.js` as data.
 3. UNIT 6, kin (NF-5), the successor (`domain/worldPulse/successorNpc.js`, its one-word list) and the stand-in (wired in
    4b; its forms land with the rows), the blend (NF-7), each a commit.
