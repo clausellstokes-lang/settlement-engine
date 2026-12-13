@@ -188,16 +188,48 @@ THE FIELD: the plan of 120 births rebuilt (42 `sa1r-<size>-<terrain>` over `TERR
 under_siege, religious_conversion, plague_onset, 48 `sab-<culture>-<size>-<plains|coastal>`, 6 `sab-germanic-<size>`),
 base `eff5c5af3e` against `056db572f`: 317,618 printed lines, 0 move.
 
+## UNIT 2, BATCH `src/components/new` (c) (`64db7fee9`)
+
+The Institutions tab's service doors (`InstitutionsTab.jsx`), the Defense tab's force cards (`DefenseTab.jsx`), the
+Economics tab's two "Via" lines (`EconomicsTab.jsx`), the Resources tab's "Needs" (`ResourcesTab.jsx`) and the Crisis
+tab's cast and levers (`CrisisTab.jsx`: `CrisisSection` handed the tab's settlement, `EntityLink` handed it as `record`) read
+the door, each handed the settlement its tab is handed. FOUND BEYOND THE SEAM, cured in the batch and named to the chair:
+the Defense tab's criminal operations printed each house's STORED name raw; they read `institutionStoredNameShownIn` (new,
+in `institutionDisplayNameShown.js`: the door's cell where held, else the stored name exactly, so the six keep any
+bracket), which the scan counts as reading the door. THE TEST (`tests/components/houseNamesNewBatchC.test.jsx`) plants the
+door's table by a module mock (every stored name a cell "ZZ <name>"), so a site is shown red at the base whatever the
+shipped table holds: red at the base's files 15 of 30, green 30 of 30; a plant (the criminal row not handed the record)
+reds 3, taken out, sha256 equal. The scan 32 to 28. The 145 test files that import a changed file: 11 red cases in 9
+files, the same 11 red at the base worktree (`printedTradeListsRoute`, `bar2ServicesRows`, `crisisStoppedRows` 2,
+`displayEconStoresFacetTimber`, `pdfCureIncomeMixServed` 2, `publicProseEquality`, `dossierDeviceCeilings`,
+`dossierWordsHold`, `safetyReaderBytes`). Typechecks 167 and 1113. THE FIELD, base `eff5c5af3e` against `64db7fee9`:
+317,618 printed lines, 0 move. NOT DONE in the batch: `npcComponents.jsx:460` (the NPC card's door to a house: its visible
+word already reads the door; handing `EntityLink` the record would move only its "Go to" label), named for a later batch.
+
 ## VISIBLE WORDS CHANGED (NAMES BUILD 2; old beside new)
 
 | site | old | new |
 |---|---|---|
 | the print's DM block: a handler's, an agent's and a front's house, in a town of the five or a blend | Druid Circle | Grove Circle |
+| batch (c): the service doors, force cards, criminal operations, "Via" lines, "Needs", the crisis cast and levers | the seam's name (or the stored name) | the door's cell, where the table holds one (today only "Druid Circle" to "Grove Circle") |
 
 ## FOR THE OWNER'S SIGNING (NAMES BUILD 2)
 
 The DM block's pin is SIGNED and built (`056db572f`). None waiting.
 
-## RESUME PLAN (NAMES BUILD 2, written at 08:56 UTC; replaced at each push)
+## FOR THE JOIN (NAMES BUILD 2)
 
-1. Unit 2 goes on from NAMES BUILD 1's RESUME PLAN point 2, the DM block done. Next: batch `src/components/new` (c).
+Changed print sites: `src/pdf/sections/WhoRunsThisTown.jsx`, `src/pdf/sections/PowerStructure.jsx`,
+`src/components/new/tabs/InstitutionsTab.jsx`, `DefenseTab.jsx`, `EconomicsTab.jsx`, `ResourcesTab.jsx`, `CrisisTab.jsx`
+(`CrisisSection` takes a new optional prop, `settlement`); `src/domain/display/institutionDisplayNameShown.js` gains
+`institutionStoredNameShownIn`.
+
+## RESUME PLAN (NAMES BUILD 2, written at 09:28 UTC; replaced at each push)
+
+1. Unit 2 goes on from NAMES BUILD 1's RESUME PLAN point 2: the DM block and batch `src/components/new` (c) are done (the
+   scan 28). Next: `src/domain/summary` (`settlementQuickGuide.js :: governmentSeatName`, `tonightSheet.js :: defenceFact`;
+   its test written, `tests/domain/summary/houseNamesSummaryBatch.test.js`), then `src/domain/crisis`,
+   `src/domain/traditions`, `src/domain/dossier`, `src/domain/display` (with `MagicTab.jsx:176`'s supplier, whose name
+   is composed in `dossierViewModel.js :: deriveMagicSupplyView`), `src/foundry`, `src/pdf/lib`, `src/pdf/primitives`,
+   `src/pdf/sections`, `InteriorView.jsx`, `npcComponents.jsx:460`; `ViabilityTab.jsx` is unit 4's (stored sentences).
+   A batch's test plants the door's table by a module mock (the pattern of `houseNamesNewBatchC.test.jsx`).
