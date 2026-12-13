@@ -140,19 +140,27 @@ THREE EDITS AFTER THE PROOFS, NO RUNTIME CHANGE (the ratchet and strict first ra
 
 FOR THE OWNER'S SIGNING (nothing signed by this seat): the holder moved by (ii), named red and not taken again: `tests/domain/believedMarketsTr3.test.js` "the belief leaf is import-pinned to the belief family and speaks no truth token" (OLD: `beliefScarcity.js` imports exactly `region/goodsCatalog.js`, `beliefAxes.js`, `beliefAxisSubjects.js`, `beliefMap.js`; NEW: those four and `supply/listEntryGoods.js`). (i) moves no holder. The figures writerReach holds, old beside new: judged 12,835 to 12,858, LIT-NAME 10,715 to 10,729, DARK 1,410 to 1,419, 22 lines to 157 (md5 `16d32cc0...` to `279236bc...`), held by `tests/lint/writerReach.walker.test.js`.
 
-## RESUME PLAN (ENGINE STEP 9; written 09:03 UTC; a successor starts here alone)
+## (a2) SIGNED WHOLE (the chair's message of 09:10 UTC, held; on the record as N-24)
 
-PUSHED BY THIS SEAT: (i) WHOLE, the last commit of (a2), with this section (the commit that carries this line). Then (a2) WHOLE FOR SIGNING went to the chair in one message, which ends this seat's turn. THE LANE IS NOT JOINABLE UNTIL (a2) IS SIGNED. Nothing of the product is unpushed.
+(1) writerReach's move SIGNED BY IDENTITY as the pairing and course tables show it (judged 12,835 to 12,858; DARK 1,410 to 1,419; 22 to 157 lines; 61 keyed per good, 29 paired and 32 traced to their own entry with the cause; the 14 others one executed course); no new kind; the signing makes no register write. (2) The residue accepted as classed, all (A) after the cure; the door's one (B) and its cure accepted. (3) `believedMarketsTr3`'s import pin SIGNED TO BE PINNED AGAIN, in a commit of its own with a dated note. (4) The four sentences' lines are the owner's to veto; the sentence on campaigns saved before the change taken as worded. (5) THE CHAINS THE LOOSE MATCH LENT is the catalogue's unit, ruled by the chair pair by pair; not this lane's today. The two optional follow-ups stay named, not built. THE LANE IS JOINABLE AGAIN.
 
-Read COMMON-NINETEENTH, `prompts/START-ENGINE-STEP-9.txt` (and your own start file), this section whole, ENGINE STEP 8's and 7's. `npm ci`. Worktrees outside the repository with `node_modules` linked; push only from the repository's own checkout. A file list for a run is checked non-empty before the runner is called. FETCH THE RECORD FIRST: the chair's ruling on (a2)'s signing (an N entry newer than N-19 naming the engine's seat) binds before any unit below.
+## THE PIN TAKEN AGAIN (BUILT, the commit that carries this section)
+
+`tests/domain/believedMarketsTr3.test.js` "the belief leaf is import-pinned to the belief family and speaks no truth token": the leaf's imports, sorted, gain `src/domain/supply/listEntryGoods.js` beside the four, with a dated note naming the signing. Red first: red 1 at `3ec4002d73` (the 49 files' run above; the line left out is that red). Green: the file 17 of 17. The 49 named files' reds are now 7 (negativeAssertionAnchor 2, proseNumerics 3, ruinFilterRoster 2), the tip's own.
+
+## RESUME PLAN (ENGINE STEP 9, AT ITS CLOSE; written 09:10 UTC; a successor starts here alone)
+
+ENGINE STEP 9 CLOSES AT ITS LINE (about 330,000 by its own estimate). PUSHED BY THIS SEAT: (i) `3ec4002d73`; the pin with this close. Nothing unpushed. (a2) IS SIGNED; THE LANE IS JOINABLE.
+
+Read COMMON-NINETEENTH, your start file, this section whole, ENGINE STEP 8's and 7's. `npm ci`. Worktrees outside the repository with `node_modules` linked; push only from the repository's own checkout. A file list for a run is checked non-empty before the runner is called. FETCH THE RECORD FIRST (N-24 and anything newer naming the engine's seat).
 
 NEXT, IN ORDER:
-1. THE CHAIR'S WORD ON (a2). Signed: the lane is joinable again. Returned: the named row is built first, red first, as the ruling words it.
+1. THE REGISTER'S UNIT (E-147 point 4 (a)): it takes these 157 identities (the pairing and course tables, `data/u6-a2-i-pairing.md`, `data/u6-a2-i-course.md`) with the 13 of the redraw, as the chair places and rules it.
 2. (a3) THE FINGERPRINT, ALONE, A MEASURE FIRST (N-7 point 4 (1) (a3)): `structuralFingerprint :: tradeGoodIdList` read through the door; how many of the 720 move; every pin or golden that holds a fingerprint, named and not taken again; and, read from the code, what reads a fingerprint and what a changed one does there. Its own message for signing.
 3. (a4) THE PRINTED PRICE LIST and (a5) THE CATEGORY BRIDGE, each asking the chair's word (ENGINE STEP 8's start file), then (b) and (c) as ENGINE STEP 6's start file orders.
-4. AFTER (a2) IS SIGNED, FOR THE CHAIR TO PLACE: the register's unit (these 157 lines with the 13, E-147 point 4 (a)); the channel's identity (N-12, 05:27 UTC point 2); THE CHAINS THE LOOSE MATCH LENT, pair by pair (N-19 point 5 (e)); and this section's two optional follow-ups (`goodsOfListName`'s one mark in the supply account; "Precious metal veins").
+4. FOR THE CHAIR TO PLACE: the channel's identity (N-12, 05:27 UTC point 2); THE CHAINS THE LOOSE MATCH LENT (the catalogue's unit); the two optional follow-ups.
 
-EVERY PUSH: the 25 files and the arm (1,118 passed, 14 failed: writerReach 9, observedShapeReaders 5), both walkers' failure-title md5 (`88bdbb35...`, `926ae756...`), writerReach by the report door (judged 12,858, LIT-NAME 10,729, DARK 1,419, 157 lines, md5 `279236bc307a3f94b521069f3dc53437`), ratchet 167, strict 1113, lint 0 errors.
+EVERY PUSH: the 25 files and the arm (1,118 passed, 14 failed: writerReach 9, observedShapeReaders 5), both walkers' failure-title md5 (`88bdbb35...`, `926ae756...`), writerReach by the report door (judged 12,858, LIT-NAME 10,729, DARK 1,419, 157 lines, md5 `279236bc307a3f94b521069f3dc53437`), ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red (N-20 point 8); no equal head is pushed.
 
 # ENGINE STEP 8
 

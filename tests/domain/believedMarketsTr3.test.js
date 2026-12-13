@@ -494,6 +494,9 @@ describe('TR-3 — Seam Three: the two scarcities are read side by side and neve
     const LEAF = 'src/domain/worldPulse/beliefScarcity.js';
     expect(importsOf(LEAF).sort()).toEqual([
       'src/domain/region/goodsCatalog.js',
+      // 2026-12-13, ENGINE STEP 9: pinned again as the chair signed (a2) at 09:10 UTC (N-24): unit 2 (a2) (ii) reads a
+      // good's own id at the door, so the leaf imports the door beside its four; the door speaks no truth token.
+      'src/domain/supply/listEntryGoods.js',
       'src/domain/worldPulse/beliefAxes.js',
       'src/domain/worldPulse/beliefAxisSubjects.js',
       'src/domain/worldPulse/beliefMap.js',
