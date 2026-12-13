@@ -43,3 +43,11 @@ message when found. The readings and their grades are in `REPORT.md`, under the 
 | SL4 NOBLE | a house in "-sky" for all the noble; a woman "-skaya" | "-sky" for princely houses from their appanages, late in the age; "-ov" and "-in" for the untitled boyar houses (Morozov, Saltykov); in the Kievan age a patronymic and no house name. A princess by "-ovna" or as a named man's wife or daughter; "-skaya" only in modern renderings. |
 | SL6 SOUTH BLOCK | "-ić", hereditary; a woman the same | "-ić" as a patronymic changing each generation, hereditary only for some great lineages; commoners' surnames fixed in 1851; a woman by her given name with her father's or husband's name. The old "-ićka" now reads as mocking and is not printed. |
 | THE NOBLE PAIRING | "-sky" and "-ovich" imply nobility; "-ov" does not | Falls with SL4: "-ov" and "-in" were also the great boyar houses' names; "-vich" a mark of status only from the 1480s. |
+
+## GREEK-INSPIRED (sent 10:17 UTC)
+
+| label (NAME FORMS MEASURE 1) | as ruled | what the reading gives in its place |
+|---|---|---|
+| THE BLEND (N-18 point 5 (c)) | the polis's forms for the many beside Byzantium's great houses for the great | One age: the polis whole, or Byzantium whole. By late antiquity the patronymic had largely gone; the Byzantine many bore a baptismal name and a byname; by the thirteenth century most people of Macedonia and Epirus bore family names. |
+| THE NOBLE PAIRING | a great house's name implies nobility; the many bear none | In the eleventh and twelfth centuries a family name marked the great; dependants also bore great names (Komnenos, Synadenos), humble families took Doukas, and rank showed in court titles. Attaleiates and Choniates are individuals' birthplace bynames, not houses. |
+| THE MARK OF A GENERATION | "the Younger" on about one in twenty of those not named by the father | The polis told generations apart by naming the first son after his paternal grandfather, with the patronymic; "ho neos" was a saint's epithet; for aristocrats not found. |

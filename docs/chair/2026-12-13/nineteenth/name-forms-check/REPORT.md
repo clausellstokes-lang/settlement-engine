@@ -26,6 +26,8 @@ is judged only as plausible or not.
 | norse | 9 | 6 | 1 | 2 (N0's BEARER; THE GENITIVE RULE) | 0 |
 | celtic | 9 | 3 | 3 | 2 (C2's WOMAN'S FORM; C4 TRADE KINDRED) | 1 (C0 ONE NAME ALONE) |
 | slavic | 9 | 2 | 3 | 4 (SL3 TRADE'S SON; SL4 NOBLE; SL6 SOUTH BLOCK; THE PAIRING) | 0 |
+| greek | 8 | 3 | 2 | 3 (THE BLEND OF TWO AGES; THE PAIRING; THE MARK OF A GENERATION) | 0 |
+| east_asian, south_asian, mesoamerican, arabic, steppe | NOT READ by this seat (its line); see STATE | | | | |
 
 ## GERMANIC-INSPIRED (`germanic`), CLOSED (08:28 UTC, its commit)
 
@@ -572,3 +574,76 @@ THE QUERIES (helper A's are A1 to A24, helper B's B1 to B22, each as run):
 - B20: srpska ženska prezimena nekada udata žena po mužu Petrovićka devojka Petrovićeva narodni običaj oblik prezimena žene
 - B21: Nemanjić name not used by the dynasty itself in medieval sources term coined by historians "holy root" Serbian dynasty
 - B22: Ярославна отчество княгини в летописи древнерусские женщины назывались по отцу -овна -евна XII век
+
+## GREEK-INSPIRED (`greek`), CLOSED (10:17 UTC)
+
+THE FORMS AS RULED: NAME FORMS MEASURE 1's table (its REPORT, GREEK), accepted by N-18 point 5 (a), the polis for the
+many and the medieval Greek empire's great houses for the great by point 5 (c), with the one name alone of N-18 point 3
+(c). Eight rows. 42 searches by the helpers (A1 to A22, B1 to B20).
+
+| row | the form as ruled | verdict | the claim's readings | the denial's readings | beside it |
+|---|---|---|---|---|---|
+| GR0 ONE NAME ALONE | the given name alone; countryfolk and labourers | STANDS THIN | one name the Greek norm, the father's added formally (the Lexicon of Greek Personal Names, MAP); Byzantine lower classes "often" a lone baptismal name (Shukurov through a history site, MAP) | records gave the free citizen name, patronymic and deme (LGPN; Meiggs and Lewis, as quoted, MAP); Byzantine peasants "usually" a name and a sobriquet (the same reading) | (3) "Countryfolk only" rests on one origin; the shares are untested. Queries A1 to A4, A14. |
+| GR1 FATHER | given + "son of" + the father; a woman "daughter of" | STANDS (for the polis) | the father's name in the genitive; the official formula name, patronymic, deme (LGPN; Meiggs and Lewis, MAP) | Byzantine family names or bynames held by "most inhabitants" of Macedonia and Epirus by the thirteenth century (the encyclopaedia; a Serbian academy's journal, 2006; a heraldic society, MAP) | (4) A married woman was "wife of", a widow a household's head (a stele page; a prosopography, MAP): the table lacks "wife of". Queries A1, A4 to A6, A19. |
+| GR2 CITY | given + "of" + a city, a home elsewhere | STANDS | freeborn metics named their home cities on their tombstones (the encyclopaedia, MAP); a woman's "Meilesia" in more than fifty Attic inscriptions (a Mexican philology journal, MAP) | official records named a metic as "dwelling in" a deme (a Duke paper; an Italian journal, MAP) | (4) Greek used an ethnic adjective ("the Milesian"); "of X" renders it. Queries A7, A8. |
+| GR3 TRADE | given + "the Potter" for the card's own trade | STANDS THIN (for Byzantium; NOT FOUND for the polis) | commoners' craft names, Chalkeus, Raptes; a register of 1321; Chalkeus of the tenth century (a heraldic society and a page that repeats it; a Berlin academy's lexicon, MAP) | no reading of Athenians named by their trade; graves give name and origin (the encyclopaedia; a museum, MAP) | (2) A Byzantine form under the polis's ruling. Queries A9, A10. |
+| GR4 NOBLE | given + a great house ("Hypatia Synadene"); a woman the feminine | STANDS | great houses' names pervasive by the eleventh century (a heraldic society; the encyclopaedia; LGPN; Leidholm, 2019, MAP); feminine "-ina" (Palaiologina) and "-issa" (Makrembolitissa) (MAP) | Attaleiates and Choniates are individuals' birthplace bynames, the Choniates "important locally, but nothing more" (a Byzantine prosopography; Krallis, 2019; Angold's Cambridge monograph, MAP); "Choniatissa" NOT FOUND; "-poulos" is not later: Strategopoulos on a seal of 1255 (MAP) | (4) Doukaina stands as an example though Doukas leaves. (5) Hypatia is only the fifth-century philosopher. Queries B1 to B5, B15, B18, B19. |
+| THE MARK OF A GENERATION | "the Younger" on about one in twenty of those not named by the father | DOES NOT STAND | "Stephanos ho neos" (the encyclopaedia; an Orthodox wiki, MAP, one origin): a saint's epithet against an earlier namesake | the polis named the first son after his paternal grandfather; naming after a parent popular only in the late Hellenistic and Roman periods (LGPN, MAP); a son of his father's name "rare" before the late second century BC (a Bryn Mawr review, MAP); for aristocrats NOT FOUND | IN ITS PLACE THE READING GIVES: the polis told generations apart by the grandfather's name and the patronymic; "ho neos" was a saint's epithet. Queries A11 to A13, A20, B12, B16. |
+| THE NOBLE PAIRING | a great house's name implies nobility; the many bear none | DOES NOT STAND | rank showed in court titles tied to kinship with the emperor (the encyclopaedia; a Łódź journal, MAP) | dependants bore Komnenos and Synadenos (a heraldic society, MAP); Doukas "adopted de novo even by humble families" (the encyclopaedia, MAP); family names "carried by the majority of the inhabitants" of Macedonia and Epirus (the 2006 journal, MAP) | IN ITS PLACE THE READING GIVES: in the eleventh and twelfth centuries a family name marked the great (the paroikoi "only sporadically"); by the thirteenth most people bore one; rank showed in court titles. Queries A6, B6 to B8, B14, B17. |
+| THE BLEND OF TWO AGES (N-18 point 5 (c)) | the polis's forms for the many beside Byzantium's great houses for the great | DOES NOT STAND | the polis's form is name and father's name in the genitive (LGPN; the encyclopaedia; a Poznań journal, MAP) | "by late antiquity the patronymic had largely disappeared" (LGPN, MAP); the Byzantine many bore a baptismal name and a sobriquet, patronymics "extremely rare" (a history site on Shukurov; a heraldic society, MAP); no reading shows either age with the blend | IN ITS PLACE THE READING GIVES: one age: the polis whole, or Byzantium whole, its many by a given name and a byname. The samples put Byzantine Christian names (Symeon, Kyriake, Photios) in the polis's form. Queries B9, B10, B17, B20. |
+
+(5) THE NAMES BESIDE THE FORMS (queries A15 to A18, A21, A22). Mostly Byzantine Christian; of the polis only
+Aristoteles and Diogenes; Tryphon and Trifena Hellenistic. "Christos" is a modern given name with no early date, and
+Christ's own title in Greek: the Byzantines bore Christodoulos or Christophoros (the encyclopaedia; a Berlin academy's
+lexicon, MAP). Maroula is a diminutive of Maria (MAP). Laskaris and Apokaukos are family names set as fathers' given
+names (MAP). Agamemnon and Heracles: NOT FOUND as people's names (MAP; RECALLED: Robert Parker on theophoric names,
+2000, gods' own names avoided). Michail, Irini and Pavlos are modern spellings (RECALLED).
+
+THE CHAIR'S RULINGS, READ (COMMON point 13). N-18 POINT 5 (c), THE GREEK-INSPIRED BLEND: WRONG BY THIS READING; the
+table needs one age (the row above).
+
+THE QUERIES (helper A's are A1 to A22, helper B's B1 to B20, each as run):
+
+- A1: were free ancient Greeks called by a single name only in daily life, without the father's name
+- A2: Byzantine praktika peasant households recorded by baptismal name only without byname
+- A3: late Byzantine peasants surnames bynames in Athonite praktika fourteenth century
+- A4: Athenian official name formula personal name plus father's name in genitive plus demotic
+- A5: Athenian women on gravestones identified by father's name and as wife of husband
+- A6: Byzantine hereditary family names spread to ordinary people replacing patronymic eleventh twelfth century
+- A7: foreigners and metics at Athens named with ethnic of home city such as Milesios, including women Milesia gravestones
+- A8: metics in Athenian inscriptions designated "oikon en" deme of residence instead of city of origin
+- A9: Byzantine occupational bynames surnames from crafts Chalkeus Kalligraphos Kerameus Raptes
+- A10: ancient Greek craftsmen in inscriptions: was the trade added to the name, e.g. "kerameus" potter on Athenian tombstones
+- A11: Greek epithet "neoteros" or "ho neos" used to tell a younger namesake from an elder, Byzantine or ancient inscriptions
+- A12: ancient Greek papponymy: eldest son named after paternal grandfather, sons seldom given the father's own name
+- A13: Greek inscriptions Hellenistic Roman period son bearing same name as father marked "neoteros" or "dis" after the name
+- A14: classical Athens slaves listed by one name with no patronymic, unlike citizens, in building accounts and lists
+- A15: when did "Christos" become a Greek personal first name; Byzantines used Christophoros or Christodoulos instead
+- A16: Laskaris, Apokaukos, Zournaras: Greek family surnames, origin and meaning
+- A17: were Agamemnon or Herakles given as personal names to ordinary ancient Greeks, or avoided as names of heroes and gods
+- A18: Maroula diminutive of Maria modern Greek; Christodoulaki feminine form of Cretan surname Christodoulakis
+- A19: how Byzantine documents named ordinary women: as wife or widow of a man, by a feminine family name, or as daughter of
+- A20: Byzantine saint epithet "ho neos" meaning the Younger, e.g. Stephen the Younger, to tell him from an earlier namesake
+- A21: Agamemnon and Herakles attested as personal names of real people in Greek inscriptions, Lexicon of Greek Personal Names
+- A22: Ζουρνάρας επώνυμο προέλευση ζουρνάς
+
+- B1: when did hereditary family names first appear among the Byzantine aristocracy ninth tenth eleventh century
+- B2: Michael Attaleiates name derived from Attaleia birthplace, not an aristocratic family
+- B3: Niketas Choniates brother Michael name from town of Chonai origin of family, not noble lineage
+- B4: Byzantine women's surnames feminine suffix -aina -issa -ina Doukaina Skleraina Metochitissa Akropolitissa
+- B5: Greek surname suffix -poulos attested in Byzantine period Strategopoulos thirteenth century or only later
+- B6: Komnenian court hierarchy rank expressed by titles sebastos protosebastos sebastokrator kinship to emperor aristocracy status
+- B7: late Byzantine peasants paroikoi surnames in praktika of Athos monasteries fourteenth century family names of ordinary villagers
+- B8: Byzantine persons of humble status bearing aristocratic surnames Doukas Palaiologos Komnenos, family name did not prove nobility
+- B9: ancient Greek city-state citizens identified by single personal name plus father's name in genitive, no inherited surname
+- B10: how ordinary Byzantines were named given name with nickname or byname, occupational and place surnames, rather than patronymic
+- B11: Laiou "Peasant Names in Fourteenth-Century Macedonia" surnames of paroikoi hereditary family names
+- B12: Byzantine epithet "ho neos" the Younger used for aristocrats or emperors to distinguish from elder relative of same name
+- B13: Byzantine aristocratic women kept their own family name after marriage, children took mother's more prestigious surname, multiple surnames
+- B14: Byzantine family name not shared by all kin, younger sons and collateral relatives used different surnames or epithets genos
+- B15: most common women's given names Byzantine aristocracy 11th to 14th century Eirene Anna Maria Theodora, was Hypatia or Barbara used
+- B17: by the twelfth and thirteenth centuries Byzantine family names spread to lower social strata, ordinary townsmen and peasants had surnames
+- B18: Eudokia Makrembolitissa feminine of Makrembolites; Byzantine -itissa -atissa women's form of family names, Choniatissa attested
+- B19: Synadenos family Byzantine aristocratic house Theodora Synadene Bebaia Elpis convent
+- B20: medieval Greek surnames formed from the father's name in the genitive "tou" Byzantine documents identify someone as son of
+- B21: Stephen the Younger Byzantine saint Greek "Stephanos ho neos" epithet neos meaning younger to distinguish namesake
