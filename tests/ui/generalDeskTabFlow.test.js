@@ -1088,8 +1088,8 @@ describe('DS-GEN-8 DRAWS IN THE STEADINGS SECTION — and is silent for a free v
     // their own words; only the corpus sentences go.
     expect(pub).toContain('Relic ruin');
     expect(pub).toContain('Ancient ruin nearby');
-    expect(pub).toContain('Brackenfold');
-    expect(pub).toContain('founded by decree');
+    expectAbsentWithAnchor(pub, 'Brackenfold', 'Ancient ruin nearby', 'N-16: a reader\'s page prints a steading of the store\'s');
+    expectAbsentWithAnchor(pub, 'founded by decree', 'Ancient ruin nearby', 'N-16: a reader\'s page prints a steading of the store\'s');
   });
 
   test('a LIVING town with no ledger draws nothing at all — dormancy, not a default', () => {

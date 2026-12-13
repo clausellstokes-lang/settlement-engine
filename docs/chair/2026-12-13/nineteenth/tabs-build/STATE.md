@@ -211,3 +211,81 @@ PUSHES AN EQUAL HEAD) and point 15 (this seat's base held). No ruling there chan
 3. Unit 5 is pushed with its cure. A UNIT 6 EXISTS ONLY IF AN ENTRY OF THE CHAIR'S NAMES IT.
 4. NOT BUILT, by the chair's word: the predecessor's plan's item 5 and N-18 point 7 (f).
 5. A plant is restored from a byte copy taken before it, and the file's sha256 read equal (the predecessor's plan's item 6).
+
+# TABS BUILD 3
+`git rev-parse HEAD` at seating: 32c80827f37c16a66052be90aaf979107d7870de, the tip of `lane/tabs-build-2026-12-13` read by name at seating, my checkout equal to it letter for letter; the record at 35b2510cafb3.
+
+Seated by the chair's message; start file `prompts/START-TABS-BUILD-3.txt` on the record (sha256 118886d9...21dc6, equal), read whole with
+`COMMON-NINETEENTH.md` and, by its pointers, `START-TABS-BUILD-2.txt` and `START-TABS-BUILD-1.txt`. Every time here is UTC, from `date -u`,
+on 2026-12-13. Every particular of a find or a case reached this seat by message, or went to the chair by message; none is written here.
+
+## THE FINDS
+- U2 STEP (iii) FIND: CURED.
+- U10 FIND 1: OPEN.
+
+## STEP 1, THE BASE (17:30 to 17:36 UTC)
+- `npm ci` exit 0. The three push gates through gate-tail: type ratchet exit 0 (167, ceiling 167); domain strict exit 0 (1113,
+  ceiling 1113); lint exit 0 (0 errors, 40 warnings).
+- The arms of units 1 to 5, by name: `liveCardReadsItsPage` 19 of 19; `unaffiliatesOnAReadersPage` 7 of 7;
+  `relationshipsPartnerReadsThePage` 3 of 3; `simulationRailReadsThePage` 2 of 2; `sessionNoticesReadThePage` 3 of 3.
+
+## UNIT 6, THE U2 STEP (iii) FIND
+- THE GUARANTEE (N-16): ON A READER'S PAGE EVERY PART OF A DOSSIER'S PAGE DRAWS FROM THE RECORD THE PAGE IS HANDED AND NOTHING
+  ELSE. On the maker's own page a part reads as today.
+- THE ARM, `tests/security/campaignPartsReadThePage.test.jsx`: the Overview's steadings, the Economics, Rumors & News and War tabs
+  and the strip's teasers; both faces of a shared page and the players' link, every group and tab walked, the page's text and
+  attributes in the states of the app's own store it makes against an empty store; the maker's own page the control. RED AT THE
+  BASE, 3 of 4 failed, the control green (18:14 UTC); 4 of 4 at the cure.
+- THE CURE, five lines, each changed in place, no line moved: on a reader's page (`playerView || publicDossier`) the part reads no
+  campaign of the app's own store. The fifth line (the Economics tab) was named to the chair as a part alike, measured by the
+  chair's order and ruled unit 6's own.
+- THE PLANTS, five, one per line, each RED against the arm (3 of 4 each), each restored from a byte copy, the file's sha256 read
+  equal: SteadingsSection 525523469fff, RumorsTab 6887c1a47272, WarTab 94d8c05ee2a0, useLaunchTones f708883a1844,
+  EconomicsTab 2d9857c52130.
+- THE CHAIR'S RULINGS BY MESSAGE (17:51 and 18:13 UTC): the cure stands as built, the class and not the case; six existing
+  assertions that held a reader's page printing from the app's own store are brought to N-16 in one commit of their own.
+- THE NAMED RUN AT THE CURE (18:00 to 18:10 UTC), the 104 test files that name the five changed files and the arm: 1497 of 1509.
+  Eleven reds are the base's own, each run at the base by this seat: `phoneChromeFloor.census`, `proseNumerics` (181 rows each
+  side; no row names a changed line), `playerFilesAtRest`, `dossierPhoneFloorAllViews`, `pdfCureIncomeMixServed` (2),
+  `styleShorthandLonghand.walker` (1), `dossierProseManifest` (3). The twelfth was the sixth assertion, since brought; the three
+  files of the assertions and the arm, 81 of 81 at 18:14 UTC.
+
+### VISIBLE LINES THAT MOVE, old beside new (the owner's to veto)
+- On a reader's page, both faces and the players' link: old, the Overview's steadings, the Economics tab's live trade flow and
+  market quotes, the Rumors & News view, the War picture and the strip's launch hue as the app's own store held them; new, each
+  prints as an empty store prints it: the steadings section's own record lines alone, and the Rumors & News and War teasers.
+- On the maker's own page nothing moves (the control).
+
+## FOR THE JOINER (this seat)
+Five lines, each changed in place, each old `const campaigns = useStore(<s> => <s>.campaigns);`, new
+`const campaigns = useStore(<s> => (<reader> ? null : <s>.campaigns));` and a comment, where `<reader>` is the component's own
+`playerView || publicDossier`: `src/components/new/tabs/SteadingsSection.jsx` 29; `src/components/new/tabs/RumorsTab.jsx` 131;
+`src/components/new/tabs/WarTab.jsx` 585; `src/components/dossier/useLaunchTones.js` 25; `src/components/new/tabs/EconomicsTab.jsx`
+302.
+
+## FOR THE OWNER'S SIGNING (this seat): THE SIX ASSERTIONS BROUGHT TO N-16, one commit of their own
+Each now asserts the empty store's print with the app's own store still holding what it held; no case deleted or skipped; every
+other case, title and assertion of the three files byte for byte; each maker's control beside them unedited and green.
+
+| File:line | Old | New |
+|---|---|---|
+| tests/components/dossierDepthTabs.test.jsx:300 | `war-units` present on a public dossier | `war-teaser` present |
+| tests/components/dossierDepthTabs.test.jsx:308 | `war-units` present on the players' view | `war-teaser` present |
+| tests/components/dossierDepthTabs.test.jsx:382 | public text matches "The host, marching on Foehold" | public text matches the teaser's sentence |
+| tests/components/dossierDepthTabs.test.jsx:514 | the predicate given the store's campaigns agrees with the public tab | the predicate given none agrees with it |
+| tests/components/tierViewerRender.test.jsx:230, 233 | title "keep the believed picture"; `war-units` present | title "print what an empty store prints"; `war-teaser` present |
+| tests/ui/generalDeskTabFlow.test.js:1091, 1092 | the public text contains the steading's name and "founded by decree" | each absent, anchored on "Ancient ruin nearby" |
+
+OPTIONAL FOLLOW-UP, NOT BUILT: two comments beside those lines still word the old print (dossierDepthTabs 296 to 297,
+generalDeskTabFlow 1087 to 1088); the chair's bounds changed assertions and titles alone.
+
+## RESUME PLAN (TABS BUILD 3's; a successor, on any account, starts here with the guarantees alone)
+1. Fetch the record; read the chair's entries newer than N-58 that name this seat or this lane. A ruling there binds first.
+2. Check the branch's remote tip equals HEAD. Run the six arms by name, each through `sh scripts/gate-tail.sh npx vitest run`:
+   the five of TABS BUILD 2's plan (19, 7, 3, 2 and 3) and `tests/security/campaignPartsReadThePage.test.jsx` (4 of 4).
+3. Unit 6 is pushed with its cure and the six assertions (the chair signs that commit after reading its diff).
+4. UNIT 7, U10 FIND 1, if not pushed: ITS GUARANTEE (N-55): ON A READER'S PAGE THE TAB THE PAGE OPENS ON IS THE PAGE'S OWN CHOICE
+   AND THE READER'S, WHATEVER THE APP'S OWN STORE HOLDS. Red first on both faces and the players' link, the maker's own page the
+   control; a case of its own holds a reader's own click on a link inside the page landing; the cure in the fewest lines; a plant.
+   The particulars come from the chair by message, or are found from the guarantee's sentence by execution and sent before a cure.
+5. A plant is restored from a byte copy taken before it, and the file's sha256 read equal.
