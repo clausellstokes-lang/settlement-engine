@@ -1,3 +1,60 @@
+# LOOK HOUSES 10 (the eighteenth chair; `git rev-parse HEAD` at seating: ff035b0a2260454dbfb07842972ca29dfd6d9f77, read equal to `lane/dossier-look-houses-2026-12-11` by name at 01:15 UTC on 2026-12-13; the record at de2560305; the look's lane at 9d2ea580ea)
+
+THE START FILE (written 23:30 UTC on 2026-12-12) and THE SEATING MESSAGE (01:12 UTC): unit 1, eleven picks from the look's
+lane; unit 2, the houses' twins take the owner's words where the live tabs now print them; unit 3, the houses' own labels
+take the owner's colon; unit 4, the pages minted again, pushed alone; unit 5, the pictures. Line: 300,000 by my estimate or
+600,000 by the harness's count.
+
+## STEP 1, THE BASE (CONFIRMED, 01:15 to 01:35 UTC)
+`npm ci` exit 0. The signing tool (01:15 to 01:18 UTC): RED 202, LIST 202, EQUAL. By name: `organicOneForm`, `organicDevices`,
+`bar7CardsMarkOnce`, `presumedThings.walker` green. THE BASE'S REDS, as LOOK HOUSES 8 and 9 named them and no other:
+`houseDescReadCensus` (its pinned total) and `proseNumerics` (its three ratchet lines). The houses' three guards
+(`institutionsRollProves`, `servicesBillProves`, `powerRegisterProves`): 65 of 65 (01:21 to 01:35 UTC).
+
+## UNIT 1, THE PICKS (CONFIRMED, the eleven commits below; pushed with this section)
+Each by `git cherry-pick -x`, unedited, in the start file's order (01:35 to 01:37 UTC): W1 `2f7b931fa4`, `2ae3ae61a2`; W2
+`e7bfded5b6`, the reading `21d721956f`, W2's anchor `e310e5833a`; the colon `63eff76e59`; "Via" `6f45ad2b14`; W3 `46e6a99cad`;
+row 7 `201d420feb`; K7 `6a5e74ee1b`; W3b `c660967dd2`. THE CONFLICTS, only where the start file names them, each kept as this
+lane holds it: the look's STATE (`docs/chair/2026-12-04/fifteenth/dossier-look/STATE.md`) in six picks;
+`src/components/organic/proving/EconomicsLedger.jsx` in W2; `tests/ui/economicsLedgerProves.test.jsx` in the colon and "Via";
+`tests/ui/resourcesLedgerProves.test.jsx` in the colon (absent here, left absent). PROOF: those four files equal this lane's at
+`ff035b0a22` (no diff), but for `economicsLedgerProves`, whose three lines W3 brought unedited by a clean apply (the flows'
+head word, "disrupted"); the kit's sheet, the word's function, the siege list's function, the live tabs and their helper and
+`organicOneForm` equal the look's tip `c660967dd2` byte for byte; `Devices.jsx` differs from it only by unit C's comment
+(`0ff98235fa`, the look's own, not a pick).
+AFTER THE PICKS, BY NAME (01:37 UTC): `organicOneForm`, `organicDevices`, `verbLineTarget`, `supplyDisruptedWord`,
+`hamperInstitutionWord`, `bar7CardsMarkOnce`, `presumedThings.walker`, `supplyLineWord`: green. ONE RED NAMED AS THE LOOK'S, LEFT
+FOR THE JOIN: `tests/ui/supplyLineWordSurfaces.test.jsx` (W2's arm, the look's own) 2 of 10, arms (2) and (4), on the
+Economics twin's words (`EconomicsLedger.jsx`, the look's own twin, kept as this lane holds it by the start file); the same
+file on the look's lane at `c660967dd2` (a scratch worktree outside the repository) 10 of 10, exit 0.
+THE HOUSES' THREE GUARDS AFTER THE PICKS (01:41 to 01:56 UTC): 38 of 65 red.
+| Guard | Red | Cause, read from every fault line |
+|---|---|---|
+| `servicesBillProves` | 10 | the live tab prints the owner's words (a row's "Supply disrupted", "Trade dependent", "Strained"; a category head's "N disrupted"), the bill the old: UNIT 2's to cure |
+| `institutionsRollProves` | 15 | the character ":" alone: the kit's entry lines now print the owner's colon after "Backs" and "Services" (the owner's city page 74 live, 218 the roll), and on a players' page the roll prints more ":" than the live tab |
+| `powerRegisterProves` | 13 | the character ":" alone: the kit's field list prints the colon after each field label (the owner's city page 2 live, 8 the register) |
+THE STOP (sent to the chair at once): the Institutions and Power reds are on this lane's own files and are neither the look's
+nor the live tab's word, so by the start file they are a STOP, waiting on the chair's word. Nothing of units 2 to 5 is built.
+
+## FOR THE OWNER (LOOK HOUSES 10)
+- Nothing yet: no houses page is minted again.
+
+## FOR THE OWNER'S SIGNING (LOOK HOUSES 10)
+- Nothing yet.
+
+## FOR THE JOINER (LOOK HOUSES 10)
+- `supplyLineWordSurfaces` is red here on the Economics twin, which this lane keeps as it held it; green on the look's lane.
+
+## RESUME PLAN (LOOK HOUSES 10; a successor can start here alone)
+1. Fetch this branch by name and stand at its tip; `npm ci`; read this section and the chair's entries newer than 01:12 UTC on
+   2026-12-13 that name the houses.
+2. DONE: unit 1, the eleven picks.
+3. WAITING ON THE CHAIR: the Institutions and Power guards' colon red (the STOP above). The cure proposed by this seat: one
+   PENDING line each for the owner's colon, as the look's two ledger guards took one in unit CL (E-129 point 3).
+4. THEN unit 2 (the Services bill: `servicesView.js :: rowOf`'s "Impaired" and "Vulnerable" through `markWordOf`, the category
+   head's "N impaired" to "N disrupted"; the guard's `STATUS` pin moved, named); unit 3 (the arm drafted in scratch:
+   `tests/ui/housesLabelColon.test.jsx`; the head comment of `InstitutionsRoll.jsx` on the contact row); unit 4; unit 5.
+
 # LOOK HOUSES 9 (the eighteenth chair; `git rev-parse HEAD` at seating: 1c90ea6e5703e36f826fea8a97715b95f27e9604, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 10:38 UTC on 2026-12-12; the record at cec7c5b2e6)
 
 THE START FILE (written 06:23 UTC on 2026-12-12) and THE SEATING MESSAGE (newer): FIRST unit P3, Power's four pages, the
