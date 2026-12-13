@@ -96,6 +96,21 @@ git rev-parse HEAD at seating: 6befb08410e69a6e6efdd6c3952ed287c592324c
   - The three files 29 of 29.
 - NEXT, ordered by N-13 point 4, before U5: the support form's share takes the same home and the same floor.
 
+## N-14, A SHARE OF NOTHING IS NO SUPPORT (the chair's ruling on this seat's stop, 05:46 UTC): BUILT
+
+- The stop: N-13 point 3 (f) (the chair's message point 4) ordered the writer to make the support share once; no
+  stored field carries it, and a new key is the owner's (COMMON point 8). RULED ANOTHER HOME, no key: the summary
+  stays the support share's one maker and divides the pounds it is handed; where that share rounds to nothing it
+  takes the next true form, the self-sufficient one. One condition in `viabilitySummary.js` (no line moves).
+- Red first: `foodShareOneHome.test.js`, two cases (`r2r-town-21`, `r2s-wartime-village-2`), red 2 of 10 on unit 1's
+  tree, green 10 of 10; the plant (the old condition) red 2; the file restored, sha256 equal.
+- The proof (`N11-ONE-HOME-PROOF.md`, its last section): over the 1245, 2 places move, their summary line and form
+  alone, support "cover 0%" to self-sufficient. Nothing else moved.
+- NAMED AND NOT BUILT (N-14 point 3): the support form's share is the summary's own division of the record's whole
+  pounds and could differ by a point from the sum of the page's two rounded shares (bought and magic). Counted over the
+  1245: 84 places print the support form; in 0 does its share differ from bought plus magic. For the chair's ruling
+  after U5.
+
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 4)
 
 - Unit 1's stored figures that move (the chair's to sign under the deferral, shown to the owner): the stored gap 0 to 1

@@ -897,3 +897,13 @@ STAPLE BUILD 4. Old: this lane's tip `6befb08410` (a base worktree outside the r
 ### THE PROSPERITY: 0
 
 
+
+## N-14: A SHARE OF NOTHING IS NO SUPPORT (the chair's amendment of N-13 point 3 (f))
+
+The summary stays the support share's one maker (it divides the record's whole pounds it is handed); where that share
+rounds to nothing it takes the self-sufficient form. One condition in `viabilitySummary.js`; no key added. Over the
+1245, against unit 1's tree (`n11-share-moves.mjs compare`): places moved 2, the summary's line and form alone:
+- r2r-town-21: "✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover 0% of daily food
+  need." -> "✓ VIABLE: Settlement is economically self-sufficient and historically plausible."
+- r2s-wartime-village-2: the same old line -> the same new line.
+No band, no stored figure, no other line. The pounds add up in all 919 places that grow less than they need.

@@ -81,6 +81,15 @@ describe('the food share has one home, the writer\'s record', () => {
     if (/PROVISIONING SUPPORT|self-sufficient/.test(summary)) expect(rec.gapPct).toBe(0);
   });
 
+  // N-14 (the chair's amendment of N-13 point 3 (f)): A SHARE OF NOTHING IS NO SUPPORT. The summary divides the pounds
+  // it is handed for the support form, as before; where that share rounds to nothing it takes the self-sufficient form.
+  // It printed "imports, reserves, or extraordinary supply cover 0% of daily food need" in these two.
+  it.each([['r2r-town-21'], ['r2s-wartime-village-2']])('%s: no support form beside a covered share of nothing', (seed) => {
+    const s = /** @type {any} */ (bornCensus(seed));
+    expect(s.economicViability.metrics.foodBalance.rawDeficit).toBeGreaterThan(0); // anchored: the record's pounds still show a covered gap
+    expect(s.economicViability.summary).toBe('✓ VIABLE: Settlement is economically self-sufficient and historically plausible.');
+  });
+
   it('the whole pounds: what rounding leaves over goes into the largest source, never into the uncovered row', () => {
     // 17 lb of need: 13.4 grown, 1.4 bought, 1.8 short; rounded 13 + 1 + 2 = 16, and the pound left goes to the field
     expect(wholePoundsOf(16.6, 13.4, 1.4, 0, 1.8)).toEqual({ need: 17, production: 14, imported: 1, magic: 0, uncovered: 2 });

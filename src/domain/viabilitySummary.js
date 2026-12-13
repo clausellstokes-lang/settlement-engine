@@ -62,7 +62,7 @@ export const buildViabilitySummary = (isViable, issues, dependencies, plotHooks,
     return `✓ VIABLE: Settlement can survive but has ${dependencyCount} operational dependenc${dependencyCount > 1 ? 'ies' : 'y'} that require active management. ${plotHooks.length} plot hooks available.`;
   if (deficitPercent > 0)
     return `△ VIABLE WITH PROVISIONING STRAIN: ${deficitPercent}% of daily food need remains uncovered.`;
-  if (rawDeficit > 0)
+  if (rawDeficitPercent > 0) // N-14: a share of nothing is no support; the next true form speaks
     return `✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover ${rawDeficitPercent}% of daily food need.`;
   return '✓ VIABLE: Settlement is economically self-sufficient and historically plausible.';
 };
