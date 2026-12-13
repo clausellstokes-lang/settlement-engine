@@ -8048,3 +8048,40 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
       `lane/plain-build-2026-12-13` cut at the join's tip; the owner's two sentences pushed first and alone; seated in
       the place JOIN CURES 2's close freed. PLAIN MEASURE 1 goes on with its units 4 to 9; its later proposals are
       built as proposed, by point 1, and read by the chair old beside new at the build's close.
+
+- **N-97 TWO BUILDERS SEATED; ROW G STANDS AND THE SIGN-IN'S LANE IS NAMED TO THE JOINER; CURES CHECK 1 AND PLAIN
+  MEASURE 1 CLOSED AT THEIR LINES, THEIR SUCCESSORS BRIEFED (written 23:10 UTC on 2026-12-13).**
+  - 1. SEATED: PLAIN BUILD 1 at 23:03 UTC, `session_01FbPLbdhLxcAwWMq9siKwzU`, in JOIN CURES 2's place, its lane cut
+    at the join's tip `739d33936a9d26600a18f8fdbccc1af6ecf67aa5`. ENGINE-CURE 19 at 23:09 UTC,
+    `session_01FbPLbcVbFpVDYnQcKPHAFc`, in the place CURES CHECK 1's close freed, its lane read by name at
+    `00ede09b525ff1acd6708cbc48998df1507df991`: a build that stood briefed since N-58 goes before a measure while the
+    meter is the limit (N-96 point 1 (f)).
+  - 2. CURES CHECK 1: ROW G, ALL THREE STAND, NO FIND (its message of 22:54 UTC; `d7dc625a6b4c`); nothing for signing.
+    - (a) ONE NOTE BESIDE G9, NOT A FIND: WITHIN THE GUARANTEE; NAMED, NOT BUILT; told to the owner with the chair's
+      recommendation. Its particulars came by message and stand in no file.
+    - (b) CLOSED BY THE CHAIR'S WORD AT ITS LINE: READ `d7dc625a6b4c`, idle with nothing unpushed. No message is sent
+      to it: a message would wake it.
+    - (c) S5 GOES TO CURES CHECK 2, BRIEFED (`prompts/START-CURES-CHECK-2.txt`), by pointer and by guarantee: read now
+      at the veil lane's tip `18d6d907665e613431ab07f0837ef7578a4833b9`, without waiting for the builder's close,
+      since the cure's lines are pushed; a line of the cure that moves after is read again once. THERE IS NO READER
+      AFTER IT for this row.
+    - (d) S6 IS THE CHAIR'S OWN: the builder's diff named file by file against its section, and its two holders'
+      figures at their signing.
+  - 3. MERGE 11 NAMED TO THE JOINER: `lane/site-page-signin-2026-12-08` at `f86a2b73278d20967688b24e978bd7fc634403d6`.
+    Row G stands, so the lane is at rest no longer; its unit 6, the meeting with the join, is this merge. A conflict
+    in a file of the product is a stop, said with the file's name. Once it stands in the join an entry says so, and
+    PLAIN BUILD 1's unit 7 takes the join's tip by one merge, one way, before it builds the sign-in's rows.
+  - 4. PLAIN MEASURE 1 CLOSED AT ITS LINE at 22:55 UTC, `PLAIN MEASURE 1 MEASURED d73f539c30a9`. Its unit 4, the
+    rendered check, pushed `f45b7f4494eb`: 90 states read in a browser, all reached; three classes the census had
+    missed found and cured in the tool; the census now 48,462 rows, 12,208 of them on the app's own surfaces.
+    - (a) A SLIP OF THE CHAIR'S, SAID BY NAME (rule 18): its message of 23:05 UTC was sent before the queued
+      notifications were read, and reached a seat already closed, which woke. THE PRACTICE: THE NOTIFICATIONS ARE READ
+      BEFORE A SEAT IS MESSAGED.
+    - (b) WHAT IS LEFT IS SPLIT (N-96 point 1): the app's own surfaces of its unit 5 (the other pages, pricing, the
+      footer, support, the Guide, the exports, the e-mails, the server's replies, what stands outside the site, the
+      admin's pages) go to the plain surface's builder, counted and built in one sitting from the measure's table. The
+      town's content, the unsure rows, one word for one thing, the guard's design and what the rendered check did not
+      reach go to PLAIN MEASURE 2, BRIEFED (`prompts/START-PLAIN-MEASURE-2.txt`), in that order of worth; seated at
+      the next place that no lane's own successor and no briefed build claims.
+  - 5. SIX RUN once CURES CHECK 2 is seated: SERVER-VEIL 27, FIFTH JOIN 3, ENGINE STEP 16, PLAIN BUILD 1, ENGINE-CURE
+    19, CURES CHECK 2.
