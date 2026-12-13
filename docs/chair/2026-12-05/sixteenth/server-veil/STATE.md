@@ -2764,7 +2764,19 @@ PLANTS, each run on F1's arms by name, red, the file restored: F1 MOVE (2 red); 
 TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its end). No existing case, title or assertion changed.
 GATES: the arm file whole, 44 of 44; eslint on it exit 0. No product file changed since the first case's gates.
 
-## RESUME PLAN (written 2026-12-13 14:33 UTC)
+## F2: THE ARM OWED, BUILT (its own commit, an arm alone; written 2026-12-13 14:37 UTC; CONFIRMED)
+THE GUARANTEE (D5's, as ruled): the chain's key of a card is the page's. NO CHANGE OF THE PRODUCT: D5's cure (b53841aa0) holds it.
+THE ROW, by label and word: F2 holds; its arm owed is built.
+THE ARM (`tests/security/servedVeilWhole.pglite.test.jsx`, the block 'F2: ...', new), run by name:
+- 'F2, the arm owed: ...': each kind, each pair of keys its id reads in turn, over six values of the class: 78 cases, the chain's
+  card id against the page's. Green at 612bbe1def and here (the cure stood; the arm was owed).
+PLANT, run on the D5 and F2 arms by name: F2 PAGE (the page's side: the F2 arm 1 red, D5's three arms green under it, as the
+reader read them). Restored: `src/domain/dossier/entityLinks.js` sha256 82cb0a0271cc123720eb7ee049e5270b00fd7e3d76c9b1fedc421d70a584a258,
+equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its end). No existing case, title or assertion changed.
+GATES: the arm file's F2 and D5 arms by name; eslint on it exit 0. No product file changed.
+
+## RESUME PLAN (written 2026-12-13 14:37 UTC)
 1. F1: DONE (the first case 0a69ad40d; the row whole, the commit after it).
-2. F2's arm (one case, no change of the product). 3. F8's row (the fourth reader fenced; red first by its own pin).
+2. F2's arm: DONE (the commit after F1's row). 3. F8's row (the fourth reader fenced; red first by its own pin).
 4. D8, last. 5. THE PROOFS for this seat's cures, as SERVER-VEIL 24's sections say, and the owner's table brought up to date.

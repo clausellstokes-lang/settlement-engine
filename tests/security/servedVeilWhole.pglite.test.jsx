@@ -988,3 +988,21 @@ describe('F1, the row whole: a field the maker hid on a card is not served, what
     }
   }, 600_000);
 });
+
+describe('F2: the chain\'s key of a card is the page\'s (D5\'s arm owed)', () => {
+  it('F2, the arm owed: a key that reads as zero, then a word: every kind\'s card id on the chain is the page\'s', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    let n = 0;
+    for (const [kind, keys, rest] of D5CARDS) {
+      for (let i = 0; i + 1 < keys.length; i += 1) {
+        for (const zero of ['0', '-0', '0.0', '0e9', '1e-400', '-1e-400']) {
+          const base = Object.fromEntries(Object.entries(rest).filter(([k]) => !keys.includes(k)));
+          const raw = JSON.stringify(base).replace(/}$/, `${Object.keys(base).length ? ',' : ''}"${keys[i]}":${zero},"${keys[i + 1]}":"Ember"}`);
+          expect(await sql('select public._gallery_veil_card_id($1, $2::jsonb) as r', [kind, raw]), `${kind} ${raw}`).toBe(CARD_KINDS[kind].idOf(JSON.parse(raw)));
+          n += 1;
+        }
+      }
+    }
+    expect(n, 'the cases').toBe(78);
+  }, 600_000);
+});
