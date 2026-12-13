@@ -1260,3 +1260,51 @@ seat among the six (the seating message, point 10).
 
 S1: CURED. The arm 634f7810d (red at the base), the cure the commit that carries this section. A finding was sent
 to the chair by message; its particulars are in no file.
+
+## UNIT X (a), X3 AND X4: MEASURED (nothing built; the cure is owed, the resume plan's first step)
+
+THE MEASURE, by execution (a scratch test outside the tree, never committed): three towns made today (a town, a city
+and a village, by `generateSettlementPipeline`), each event applied as the composer's apply makes it (`applyEvent`, then
+`reconcileSettlementChange`, as `settlementSlice.js` does), with a liveness anchor (the fields each event moved):
+
+| event (the open composer's `authorableVerbs()`) | its own fields moved | Disasters & Famine score (`disasterReadinessScore`) | Food Security word (`foodWordShown`) |
+|---|---|---|---|
+| Apply stressor: famine, plague, drought, flood, fire, blight | stressors, conditions, config | unmoved | unmoved |
+| Remove institution, Impair institution, Add institution (the farmland; a granary) | institutions | unmoved | unmoved |
+| Deplete, Add, Remove resource | config | unmoved | unmoved |
+| Promote or demote tier (both ways) | tier, population, institutions | unmoved | unmoved |
+| Opened trade route, Add trade good (grain imported) | the neighbour list; the economy's goods | unmoved | unmoved |
+| Destroy settlement | status | unmoved | unmoved |
+| Force grain relief, Offer grain credit (a linked ally) | the stores' months (1.6 to 1.0) | unmoved | unmoved |
+
+Searched: no writer of the food record or of the stored disaster score under `src/domain/events`, in
+`settlementReconciliation.js` or in `settlementSlice.js`. The stored disaster score's one writer after generation is
+the pulse (`src/domain/worldPulse/foodStockpile.js`). So THE PULSE ALONE MOVES BOTH ROWS: by N-52 point 4 (a) the
+clause "... is re-judged as your campaign goes on" leaves while the Realm's door is closed, where the words are made,
+on the page and in the PDF alike, and today's sentence returns when it opens.
+
+WHERE THE WORDS ARE MADE: X4, `src/copy/sectionHelp.js` `SYSTEMS_HEALTH_VINTAGE` (the Systems Health pill on the page
+through `SECTION_HELP.systemsHealth`, the PDF's Overview caption at `src/pdf/sections/Overview.jsx:159`); X3, two
+literals, `src/components/new/tabs/DefenseTab.jsx:430` and `src/pdf/sections/DefenseSecurity.jsx:116`.
+
+TEST LINES THAT PIN TODAY'S WORDS OR SHAPE (to be re-aimed and named for signing with the cure):
+`g5FirstSurveyCopy.test.js:91`, `g5FirstSurveyPdfTwins.test.js:46,70,72,82`, `frozenTenseDefenseCopy.test.js:61,67`,
+`tailDisplayCivic4BatchA.test.js:65-66`, `copy/sectionHelp.test.js:66-67`, `samenessCensus.walker.test.js:322`.
+Not built in this seat: it could not be pushed whole before 17:40 UTC with these re-aimed (the seating message, point
+10).
+
+## CLOSE AND RESUME PLAN (DOORS 27)
+
+Built and pushed: S1 (CURED). Measured and pushed: X (a). No unit is half built.
+
+A SUCCESSOR STARTS HERE, alone, in this order:
+1. X (a), THE CURE: the clause leaves while the Realm is closed, by a getter that asks the registry, where the words
+   are made (the way DOORS 26's unit 2 (b) cured `SECTION_HELP.institutions` in the same file); the PDF and the page
+   alike; the arm red first at the base; the opened state by the one helper; the pinned lines above re-aimed and named.
+2. X (b), X6: read first what the Campaign State variant prints for a town made today (`src/pdf/variants.js:140-141`,
+   printed by `ExportSheet.jsx:97, 201`), then as the start file words it. X5, X12 and X19 are LEFT.
+3. Unit R: DOORS 26's RESUME PLAN above, its steps 1 to 7 in their order.
+
+Standing reds at this tip, all the base's, none cured, none added: `proseNumerics`, `playerFilesAtRest` (f),
+`sourceCitationIntegrity.walker` ARM 2, `phoneChromeFloor.census`; and `accountImportSlice` "non-premium skips
+campaigns with a notice".
