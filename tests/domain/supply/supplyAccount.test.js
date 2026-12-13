@@ -181,7 +181,7 @@ describe('the owner\'s case 6: the sample city\'s quarry, its walls and cut ston
     const a = supplyAccount(town(['city_walls_and_gates', 'stone_quarry'], { stone_quarry: 'sound' }, { tier: 'city' }),
       tables({ city_walls_and_gates: walls, stone_quarry: R([], ['cut_stone'], { wins: ['stone_quarry'] }) }, grounds));
     expect(a.houses.city_walls_and_gates.needs[0].taken.map((t) => t.good)).toEqual(['cut_stone', 'stone', 'stone']);
-    expect(a.imports.map((i) => i.good)).not.toContain('cut_stone');
+    expect(a.imports.map((i) => i.good)).not.toContain('cut_stone'); // anchored: the line above proves cut_stone is in the account, taken from the quarry house
     expect(a.grounds.stone_quarry.use).toBe('worked');
   });
 });
@@ -483,7 +483,7 @@ describe('the arms of law', () => {
     const t = tables({ access_to_external_mill: ext, mill: R([['grain']], ['flour']) }, GRAIN);
     const a = supplyAccount(town(['access_to_external_mill'], { grain_fields: 'sound' }, { tier: 'thorp' }), t);
     expect(a.goods.flour).toMatchObject({ ends: ['used'], heldBecause: 'ownUse', takers: ['households'] });
-    expect(a.exports.map((e) => e.good)).not.toContain('flour');
+    expect(a.exports.map((e) => e.good)).not.toContain('flour'); // anchored: the line above proves flour is in the account, used here
     expect(supplyAccount(town(['access_to_external_mill'], { grain_fields: 'sound' }, { tier: 'thorp', food: 'over', listed: ['flour'] }), t).goods.flour).toMatchObject({ heldBecause: 'ownUse', soldBecause: null });
     const both = supplyAccount(town(['access_to_external_mill', 'mill'], { grain_fields: 'sound' }, { tier: 'thorp', food: 'over', listed: ['flour'] }), t);
     expect(both.goods.flour).toMatchObject({ ends: ['sold', 'used'], heldBecause: null, soldBecause: 'listed', pool: 'may' });
@@ -624,7 +624,8 @@ describe('the arms of law', () => {
     expect(exportOf(tn, 'arms')).toBe(null);
     expect(importOf(tn, 'arms')).toBe(null);
     expect(tn.houses.blacksmith.makes).toEqual(['arms', 'tools']);
-    expect(tn.houses.households.needs.find((n) => n.key === 'finished').goods).not.toContain('arms');
+    expect(tn.houses.households.needs.find((n) => n.key === 'finished').goods.length, 'the households\' finished need names goods').toBeGreaterThan(0);
+    expect(tn.houses.households.needs.find((n) => n.key === 'finished').goods).not.toContain('arms'); // anchored: the line above proves the need's goods are there to be searched
     // beside a house whose trade is arms, arms are sold by the rule of a made good
     const trade = supplyAccount(town(['blacksmith', 'garrison', 'specialized_metalworkers'], {}, { tier: 'town', listed: ['arms'] }), t);
     expect(exportOf(trade, 'arms')).toEqual({ good: 'arms', makers: ['specialized_metalworkers'], because: 'listed' });
@@ -688,7 +689,7 @@ describe('the arms of law', () => {
       expect(burn(a), tier).toMatchObject({ met: 'gathered', taken: [], use: true });
       expect(a.houses.households.marks, tier).toContain('gathered');
       expect(a.goods.firewood, tier).toBe(undefined);
-      expect(a.imports.map((i) => i.good), tier).not.toContain('firewood');
+      expect(a.imports.map((i) => i.good), tier).not.toContain('firewood'); // anchored: the lines above prove the fuel need is in the account, met by gathering
     }
     expect(burn(supplyAccount(town(['charcoal_burner'], {}, { tier: 'village' }), t))).toMatchObject({ met: 'home', taken: [{ good: 'charcoal', from: { kind: 'house', key: 'charcoal_burner' } }] });
     const open = supplyAccount(town([], {}, { tier: 'town' }), t);
@@ -736,7 +737,7 @@ describe('the arms of law', () => {
     for (const food of ['fed', 'short']) {
       const a = supplyAccount(town([], { hunting_grounds: 'sound' }, { food, listed: ['game_meat'] }), t);
       expect(a.goods.game_meat, food).toMatchObject({ pool: null, ends: ['used'], heldBecause: 'barFood', soldBecause: null });
-      expect(a.may, food).not.toContain('game_meat');
+      expect(a.may, food).not.toContain('game_meat'); // anchored: the line above proves game_meat is in the account, held by the bar of food
       expect(exportOf(a, 'game_meat'), food).toBe(null);
     }
     const over = supplyAccount(town([], { hunting_grounds: 'sound' }, { food: 'over', listed: ['game_meat'] }), t);
@@ -770,7 +771,7 @@ describe('the arms of law', () => {
     expect(a.goods.arms).toMatchObject({ pool: null, heldBecause: 'toOrder', soldBecause: null });
     expect(a.goods.flour).toMatchObject({ pool: null, heldBecause: 'ownUse', soldBecause: null });
     expect(a.goods.grain).toMatchObject({ pool: null, heldBecause: 'unnamedLand', soldBecause: null });
-    for (const g of ['arms', 'flour', 'grain']) { expect(a.must).not.toContain(g); expect(a.may).not.toContain(g); expect(exportOf(a, g)).toBe(null); }
+    for (const g of ['arms', 'flour', 'grain']) { expect(a.must).not.toContain(g); expect(a.may).not.toContain(g); expect(exportOf(a, g)).toBe(null); } // anchored: the three lines above prove each of the three goods is in the account, in neither pool
   });
   it('UNIT X: WITH NO LIST GIVEN (the engine step\'s call at birth) the pools are named and no MAY good is sold; the pools are sorted', () => {
     const t = tables({ cobbler: R([['leather']], ['boots']), tailor: R([['cloth']], ['clothing']) }, { ...HUNT, grazing_land: G(['wool']) });

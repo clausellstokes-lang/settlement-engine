@@ -172,7 +172,12 @@ describe('(1) NO SURFACE PRINTS THE OLD WORD FOR A LINE\'S STATE, on any town of
       cleanup();
     }
     expect(faults).toEqual([]);
-  });
+    // THIS CASE'S OWN CLOCK (JOIN CURES 1 unit 6, 2026-12-13): it mounts the Services tab for every city and metropolis page
+    // and outran the file's 20,000 ms on a four-core container, the two cases after it then failing on its half-done
+    // render. Measured, five runs on a four-core container: 14,885; 17,212 (beside four other files); 18,699; 17,414;
+    // 13,938 ms. The slowest doubled: 37,398 ms. The two that failed after it (the search's case, and a house's mark by its
+    // needs) take under 130 ms in the same runs and keep the file's clock.
+  }, 37_398);
   test('the search draws a house\'s card and its service rows in the word of its needs', async () => {
     const city = pages.find((p) => p.at === 'look-city / owner');
     const sets = setsWithMarkedHousesWorse(city.rec, computeChainSets(city.rec));
