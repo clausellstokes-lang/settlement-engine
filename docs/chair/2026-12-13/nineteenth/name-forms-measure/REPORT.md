@@ -15,7 +15,9 @@ Times are from `date -u`.
 | (2) and (3): NORSE | Every entry a son's form; every woman bears one; five common words and five garbles. Nothing implies nobility: the title does. The chair's rule (4) fails: no numbers in the age. | The father's name with "-son" or "-dottir" by rule from the given names; bynames in plain English; the ruler by a byname; "the Young". |
 | (2) and (3): CELTIC | Irish and Scottish names of a later age; four in ten lost their O' or Mac; a quarter Anglo-Norman or Lowland; no Welsh. The owner's "a lineage's name, noble or not" is MOST RIGHT here. | "mac", "ní", "ap", "ferch"; kindred names; the trade kindreds (MacGowan, the smith's son); a great kindred for the noble AND for the lord's poorer kin, an exception for the chair to rule. |
 | (2) and (3): SLAVIC | Today's commonest Russian surnames and a South Slavic block, all in the man's form for women; a dynasty. Smithson is exactly "Kuznetsov". | "-ov"/"-ova" from the father, his nickname or trade; "-sky" for the noble; the ruler by "-ovich"; one block a town; a block tag on every given name. |
-| (2) and (3): LATIN to MESOAMERICAN | not yet closed (STATE's resume plan) | |
+| (2) and (3): LATIN | Cognomina for everyone, three in ten a famous Roman; the men's "given" list mixes praenomina, nomina and cognomina; every woman a man's form. The owner's "a lineage's name, noble or not" is RIGHT here: the freedman's patron's gens, the emperor's "Aurelius" after 212. | Praenomen and nomen for the citizen, "Aurelius"/"Flavius" for anyone, one name and "son of" for the humble, three names of a great gens for the noble; women's feminine nomen and cognomen. |
+| (2) and (3): GREEK | 86.8% of people bear a great or imperial Byzantine house's name; every woman a man's form. | "son of", "daughter of", "of <city>", a trade byname; today's houses become the noble pool alone, with their feminine forms. |
+| (2) and (3): ARABIC, STEPPE, EAST ASIAN, SOUTH ASIAN, MESOAMERICAN | NOT CLOSED at this seat's line: today's lists are read by kind in (1d); their research and tables are a successor's (STATE's resume plan) | |
 | (4) | not yet written | |
 | (5) | not yet written | |
 
@@ -533,3 +535,126 @@ and Polish (Wojciech, Uglješa, Vaclav beside Ivan) and a person's two names sho
 (h): "Jordanka", a woman's name, on the men's list; "Guido" and "Timur", another world's.
 
 THE SAMPLES: `SAMPLES.md`, SLAVIC.
+
+### LATIN-INSPIRED (`latin`), CLOSED WHOLE
+
+THE AGE: "Stone towns built round civic squares, run by patrons and lawyers"; councils, magistrates, patrons and legal
+corporations; its list says "Roman/Italian/Spanish", and N-12 point 4 has it print "Temple" and "Forum". Read as the
+Roman world of the late Republic and the Empire.
+
+THE SOURCES.
+- L-S1 (map): encyclopaedia pages on Roman naming and on the edict of 212, through the search: three names marked the
+  citizen, but the time when most citizens held exactly three was brief; by the first century most women bore no
+  praenomen; under the Republic a woman bore the feminine of her father's nomen, under the Empire a feminine nomen and a
+  feminine cognomen; sisters were told apart as "Maior" and "Minor"; after 212 every free man was a citizen and many
+  took "Aurelius" from Caracalla, so that it ceased to tell families apart; in the fourth century "Flavius" outnumbered
+  it.
+- L-S2 (map, a title only): Benet Salway, "What's in a Name? A Survey of Roman Onomastic Practice from c. 700 B.C. to
+  A.D. 700" (Journal of Roman Studies, 1994); his "Naming" in the Oxford Dictionary of Late Antiquity (2018).
+- RECALLED: a freed slave took his patron's praenomen and nomen, his old name becoming his cognomen ("Marcus Tullius
+  Tiro"); a slave bore one name, often Greek; the praenomina were few, about eighteen; Pliny the Elder and the Younger;
+  no Roman ruler bore a number; trade cognomina were rare (Figulus, Faber, Pictor).
+- SEARCHED AND NOT FOUND: a share of forms by rank.
+
+(2) THE CONVENTIONS. THE GREAT: praenomen, the gens's nomen and the branch's cognomen ("Publius Cornelius Scipio").
+THE CITIZEN: praenomen and nomen, with a cognomen more and more under the Empire; in daily use two of the three. THE
+FREED AND THE NEW CITIZEN: the patron's or the emperor's nomen (L-S1, RECALLED). THE UNFREE AND THE FOREIGN: one name,
+with the father's or the owner's beside it. BY SEX: a woman bore the feminine nomen and later a feminine cognomen; no
+praenomen; sisters "Maior", "Minor", or by number (Tertia). A FATHER AND A SON of one name: often the same three names,
+told apart as "the Elder" and "the Younger". No number on a ruler.
+
+THE OWNER'S CLAIMS, JUDGED. Middle name: HALF RIGHT: the citizen's full name had three parts, daily use two; three for
+the great alone reads true. "Jr." and numbers: WRONG; "the Younger". No last name: RIGHT for the unfree and the foreign.
+A NOBILITY LINEAGE GIVES A LAST NAME, NOBLE OR NOT: RIGHT HERE: the freedman bore his patron's gens and the new citizens
+of 212 the emperor's (L-S1). Trades: RARE. THE CHAIR'S ANSWER: its rule (3) needs a second exception: the emperor's gens
+on commoners; a great gens with its branch's cognomen marks the noble.
+
+(3) THE TABLE. The language's own shape (a table knows Roman names); "son of" and "the Younger" in plain English.
+
+| form | parts | reads | a woman's |
+|---|---|---|---|
+| L1 CITIZEN | praenomen + nomen ("Gaius Terentius") | the family | feminine nomen + feminine cognomen ("Domitia Crispa") |
+| L2 EVERYDAY TWO | nomen + cognomen ("Antonius Balbus") | the family | the same |
+| L3 THE EMPEROR'S GRANT | Aurelius or Flavius + cognomen ("Aurelius Macer") | the citizenship | "Aurelia Secunda" |
+| L4 TRADE | nomen + a trade cognomen (Faber, Figulus, Sutor) | the card's own trade | (none) |
+| L5 THE HUMBLE | one name + "son of" + the father's ("Felix son of Primus") | the parent | "daughter of" |
+| L6 NOBLE | praenomen + a great gens + cognomen ("Lucius Cornelius Vetus") | the house: one gens per noble power | feminine gens + cognomen |
+
+| standing (Latin) | L1 | L2 | L3 | L4 | L5 | L6 |
+|---|---|---|---|---|---|---|
+| noble, the ruler (no number) | | | | | | all |
+| high | 55 | 10 | 25 | 5 | 5 | +25 (a great gens's younger child) |
+| middling | 55 | 10 | 25 | 5 | 5 | |
+| countryfolk and labourers | 35 | | 30 | | 35 | |
+
+THE MARK OF A GENERATION: "the Younger" on about one in twenty-five. THE NOBLE PAIRING: implies nobility, three names
+of a great gens (L6); borne by the noble standing and a quarter of the high; the emperor's nomen (L3) is NOT noble here
+and is borne by anyone. THE DATA. The men's given list becomes PRAENOMINA ALONE: today it holds 7 among 111 (Gaius,
+Lucius, Marcus, Quintus, Titus, Decimus, Gnaeus); its nomina (Aurelius, Claudius, Antonius, Fabius ...) and cognomina
+(Rufus, Cato, Cicero, Scipio ...) move to their pools; about 12 praenomina to author. The women's list SERVES AS IT IS:
+its entries are feminine nomina (Cornelia, Julia, Aurelia), a Roman woman's own name. The second-name list: its 47
+nickname cognomina serve L2 and L6, with about 20 feminine forms to author (Rufa, Calva, Sabina); its 22 famous men
+LEAVE (Caesar, Cicero, Cato, Brutus, Nero, Scipio ...); Aurelius and Flavius move to L3; Opimius, Pacuvius and Rutilius
+to the nomina; Figulus and Salinator serve L4; Hostus and Mamercus move to the praenomina; Orestes, Zoilus and Perdix to
+L5's single names; Quirinus (a god) and Eques (a class) LEAVE. AUTHOR: about 30 nomina and 12 great gentes (most from
+the women's list made masculine), about 12 single names for L5.
+
+THE SAMPLES: `SAMPLES.md`, LATIN.
+
+### GREEK-INSPIRED (`greek`), CLOSED WHOLE
+
+THE AGE: "An agora at the centre, civic associations, and houses climbing the hillside"; assemblies, magistrates,
+councils, patrons and sanctuaries; its list says "from the ancient polis to the Eastern Roman Empire", and N-12 point 4
+has it print "Agora", "Temple" and "Wrestling school". Read as the polis, with the Eastern Empire's great houses.
+
+THE SOURCES.
+- GR-S1 (map, a reference work's own pages): the Lexicon of Greek Personal Names (Oxford), "Naming practices", "Later
+  developments" and "Modern Greek names", through the search: an ancient Greek bore one name, with the father's name in
+  the genitive ("Alexander son of Philip"), a tribe or a place of origin; the Homeric "-ides" survived only as names;
+  under Rome the patronymic and the ethnic faded; hereditary family names arose among the Byzantine elite, rare into the
+  ninth century, usual among the great by the eleventh and twelfth, at first mainly among ruling families and often taken
+  from places; into the nineteenth century most Greeks' "last names" were patronymics or nicknames; a married woman was
+  known by her husband.
+- RECALLED: the eldest son named for his father's father; "Miltiades the Elder" and "the Younger" (Herodotus); the
+  Byzantine feminine of a house's name (Komnene, Doukaina, Skleraina, Palaiologina); a slave's one name, often a
+  people's (Thratta, Syros).
+- SEARCHED AND NOT FOUND: a share of forms by rank.
+
+(2) THE CONVENTIONS. THE CITIZEN AND THE COMMON: one name and the father's (GR-S1); a foreigner by his city ("of
+Miletus"); a craftsman by his trade in records. THE GREAT: in the polis, the same, with the clan's descent; in the
+Empire, a house's name from the eleventh century (GR-S1). BY SEX: a woman by her father, then her husband (GR-S1); a
+great house's name in the feminine. A GRANDSON OF ONE NAME: the custom; "the Elder", "the Younger" in the histories. No
+number; no second given name.
+
+THE OWNER'S CLAIMS, JUDGED. Middle name: RIGHT, none. "Jr." and numbers: WRONG. No last name: RIGHT for all but the
+great (GR-S1). A nobility lineage's name, noble or not: WRONG. A trade's name: a byname only. THE CHAIR'S ANSWER held;
+THIS CULTURE'S LIST IS THE STARKEST CASE OF ITS POINT 6 (a): 86.8% of its people bear a great or an imperial house's
+name today (1d).
+
+(3) THE TABLE. Plain English for the father and the city ("son of", "of"), as a table reads "Thales of Miletus"; a
+house's name in its own shape.
+
+| form | parts | reads | a woman's |
+|---|---|---|---|
+| GR1 FATHER | given + "son of" + father ("Symeon son of Basileios") | the parent | "daughter of" |
+| GR2 CITY | given + "of" + a city ("Irini of Hagiodion") | a home elsewhere, of the culture's own town halves | the same |
+| GR3 TRADE | given + "the Potter" | the card's own trade | the same |
+| GR4 NOBLE | given + a great house ("Hypatia Synadene") | the house: one per noble power | the house's feminine (-ene, -aina, -issa, -ina) |
+
+| standing (Greek) | GR1 | GR2 | GR3 | GR4 |
+|---|---|---|---|---|
+| noble, the ruler (no number) | | | | all |
+| high | 65 | 20 | 15 | +25 (a great house's younger child) |
+| middling | 65 | 20 | 15 | |
+| countryfolk and labourers | 80 | 10 | 10 | |
+
+THE MARK OF A GENERATION: "the Younger" on about one in twenty of those not named by the father. THE NOBLE PAIRING:
+implies nobility, a great house's name (GR4); borne by the noble standing and a quarter of the high; today's list becomes
+the NOBLE POOL ALONE. THE DATA. SERVE: the list's 45 great houses as GR4 (one spelling each: Bryennios, Tornikes); the
+men's list as GR1's fathers. LEAVE: the 13 imperial dynasties (Komnenos, Doukas, Angelos, Laskaris, Palaiologos ...);
+the given names in it (Alexios, Niketas, Zoe, Zotikos, Kalojan); the office (Protostrator); the -poulos forms of a
+later age. CHANGE POOL: Skleraina (a woman's form) by the feminine rule. AUTHOR: the feminine rule; about 13 trade
+bynames; GR2's cities by rule from the culture's own halves. FOR N-12 POINT 5 (h): a family name on the men's given list
+(Laskaris).
+
+THE SAMPLES: `SAMPLES.md`, GREEK.

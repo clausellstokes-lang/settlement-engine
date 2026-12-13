@@ -188,6 +188,63 @@ const FORMS = {
       return { form: label + (younger ? '; the Younger' : ''), name: `${given} ${second}${younger ? ' the Younger' : ''}` };
     };
   })(),
+  latin: (() => {
+    const PRAENOMINA = W('Gaius,Lucius,Marcus,Quintus,Titus,Decimus,Gnaeus,Publius,Sextus,Aulus,Servius,Tiberius');
+    const GREAT = W('Cornelius,Claudius,Fabius,Valerius,Aemilius,Julius,Junius,Licinius,Sempronius,Servilius,Sulpicius,Postumius');
+    const COMMON = W('Cassius,Livius,Antonius,Domitius,Octavius,Clodius,Fulvius,Hortensius,Lucretius,Minucius,Munatius,Nonius,Pompeius,Terentius,Titius,Vibius,Trebius,Egnatius,Vergilius');
+    const IMPERIAL = W('Aurelius,Flavius');
+    const COG = W('Rufus,Calvus,Crispus,Bassus,Capito,Celer,Macer,Pansa,Paullus,Sabinus,Ursus,Vetus,Albinus,Balbus,Falco,Geminus,Varus,Barba,Merula,Severus,Gallus,Aquila');
+    const TRADE_COG = { 'the smith': 'Faber', 'the master smith': 'Faber', 'the potter': 'Figulus', 'the salt master': 'Salinator', 'the master carpenter': 'Faber', 'the cobbler': 'Sutor' };
+    const HUMBLE = W('Felix,Faustus,Primus,Secundus,Zosimus,Eros,Eutychus,Hilarus,Fortunatus,Successus,Onesimus,Philetus');
+    const HUMBLE_F = W('Felicitas,Prima,Secunda,Tertia,Fortunata,Hilara,Chreste,Irene');
+    const fem = (x) => x.replace(/us$/, 'a');
+    const COG_F = W('Rufa,Calva,Crispa,Bassa,Sabina,Ursa,Albina,Gemina,Severa,Galla,Paulla,Pansa,Barba,Merula,Aquila,Marcella,Secunda,Tertia,Prisca,Maxima');
+    return (p, b, st, k) => {
+      const woman = p.g === 'female'; const given = givenOf(p.n);
+      const prae = pickOf(PRAENOMINA, k + 'pr');
+      if (st === 'noble') {
+        const gens = pickOf(GREAT, b.seed + '::' + (p.ik === 'power' ? p.ikey : 'seat')); const cog = pickOf(COG, b.seed + '::cog::' + (p.ik === 'power' ? p.ikey : 'seat'));
+        return woman ? { form: 'noble: the great gens, feminine, and a cognomen (a woman has no praenomen)', name: `${fem(gens)} ${pickOf(COG_F, b.seed + '::cogf::' + p.id)}` } : { form: 'noble: praenomen, a great gens, the branch (three names: the noble mark)', name: `${prae} ${gens} ${cog}` };
+      }
+      const table = st === 'country' ? { humble: 35, imperial: 30, common: 35 } : { common: 55, imperial: 25, trade: 5, humble: 5, cogn: 10 };
+      if (st === 'high') table.great = 25;
+      let form = weighted(table, k + 'form');
+      if (form === 'trade' && (!TRADE_COG[p.title] || woman)) form = 'common';
+      const label = { common: 'citizen: praenomen and family name (nomen)', imperial: "citizen by the emperor's grant: the imperial nomen, borne by anyone", trade: 'citizen: family name and a trade cognomen (Faber, the smith)', humble: "one name and the father's, in plain English (the unfree and the humble)", cogn: 'citizen: family name and cognomen (the everyday two)', great: "a great gens's younger child (three names)" };
+      let name;
+      if (form === 'humble') name = woman ? `${pickOf(HUMBLE_F, k + 'h')} daughter of ${pickOf(HUMBLE, k + 'hf')}` : `${pickOf(HUMBLE, k + 'h')} son of ${pickOf(HUMBLE, k + 'hf')}`;
+      if (form === 'common') name = woman ? `${fem(pickOf(COMMON, k + 'n'))} ${pickOf(COG_F, k + 'c')}` : `${prae} ${pickOf(COMMON, k + 'n')}`;
+      if (form === 'imperial') name = woman ? `${fem(pickOf(IMPERIAL, k + 'i'))} ${pickOf(COG_F, k + 'c')}` : `${pickOf(IMPERIAL, k + 'i')} ${pickOf(COG, k + 'c')}`;
+      if (form === 'trade') name = `${woman ? fem(pickOf(COMMON, k + 'n')) : pickOf(COMMON, k + 'n')} ${TRADE_COG[p.title]}`;
+      if (form === 'cogn') name = woman ? `${fem(pickOf(COMMON, k + 'n'))} ${pickOf(COG_F, k + 'c')}` : `${pickOf(COMMON, k + 'n')} ${pickOf(COG, k + 'c')}`;
+      if (form === 'great') name = woman ? `${fem(pickOf(GREAT, k + 'g'))} ${pickOf(COG_F, k + 'c')}` : `${prae} ${pickOf(GREAT, k + 'g')} ${pickOf(COG, k + 'c')}`;
+      const younger = form !== 'humble' && roll(k + 'yg') < 0.04;
+      return { form: label[form] + (younger ? '; the Younger' : ''), name: `${name}${younger ? ' the Younger' : ''}`, given };
+    };
+  })(),
+  greek: (() => {
+    const d = NAMING_DATA.greek;
+    const FATHERS = d.maleNames.filter((n) => !/(II|III)$/.test(n));
+    const HOUSES = W('Akropolites,Argyros,Bryennios,Dalassenos,Gabalas,Glabas,Kontostephanos,Melissenos,Philanthropenos,Skleros,Tarchaneiotes,Tornikes,Raoul,Synadenos,Kamytzes,Muzalon,Nestongos,Xiphilinos,Choniates,Attaleiates,Chrysoberges,Makrembolites,Limniotes,Xerokampos');
+    const femH = (h) => (/enos$/.test(h) ? h.replace(/enos$/, 'ene') : /es$/.test(h) ? h.replace(/es$/, 'issa') : /as$/.test(h) ? h.replace(/as$/, 'aina') : /ros$/.test(h) ? h.replace(/ros$/, 'raina') : /os$/.test(h) ? h.replace(/os$/, 'ina') : h);
+    const TRADE = { 'the potter': 'the Potter', 'the smith': 'the Smith', 'the master smith': 'the Smith', 'the master carpenter': 'the Carpenter', 'the master weaver': 'the Weaver', 'the tanner': 'the Tanner', 'the master tanner': 'the Tanner', 'the cobbler': 'the Cobbler', 'the miller': 'the Miller', 'the master baker': 'the Baker', 'the master fishmonger': 'the Fishmonger', 'the vintner': 'the Vintner', 'the dyer': 'the Dyer' };
+    const city = (k) => `${pickOf(d.settlementPrefixes, k + 'cp')}${pickOf(d.settlementSuffixes, k + 'cs')}`;
+    return (p, b, st, k) => {
+      const given = givenOf(p.n); const woman = p.g === 'female';
+      const house = (key) => (woman ? femH(pickOf(HOUSES, key)) : pickOf(HOUSES, key));
+      if (st === 'noble') return { form: "noble: given + the house's name (Byzantine-style; one per noble power; a woman's feminine form)", name: `${given} ${house(b.seed + '::' + (p.ik === 'power' ? p.ikey : 'seat'))}` };
+      if (st === 'high' && roll(k + 'hi') < 0.25) return { form: "a great house's younger child", name: `${given} ${house(k)}` };
+      const table = st === 'country' ? { father: 80, trade: 10, origin: 10 } : { father: 65, origin: 20, trade: 15 };
+      let form = weighted(table, k + 'form'); if (form === 'trade' && !TRADE[p.title]) form = 'father';
+      const label = { father: "father's name in plain English (son of, daughter of)", origin: 'of a city: a foreign resident', trade: 'a trade byname (his own trade)' };
+      let name;
+      if (form === 'father') name = `${given} ${woman ? 'daughter' : 'son'} of ${pickOf(FATHERS, k + 'f')}`;
+      if (form === 'origin') name = `${given} of ${city(k)}`;
+      if (form === 'trade') name = `${given} ${TRADE[p.title]}`;
+      const younger = !woman && form !== 'father' && roll(k + 'yg') < 0.05;
+      return { form: label[form] + (younger ? '; the Younger' : ''), name: name + (younger ? ' the Younger' : '') };
+    };
+  })(),
 };
 
 const make = FORMS[CULTURE];

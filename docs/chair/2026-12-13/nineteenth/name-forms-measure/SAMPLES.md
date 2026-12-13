@@ -153,3 +153,76 @@ the block tag cures.
 | metropolis Polaburg | Great cathedral | the chief priestess | high | Anna Todorović | Anna Goncharova | an inherited trade's son's form (Kuznetsov, the smith's) |
 | metropolis Polaburg | Mayor and council | the mayor | middling | Olivera Hadžić | Olivera Vladimirova | father's name (-ov, -ev, -in; a woman's -a) |
 | metropolis Polaburg | Craft guilds (100-150+) | the senior craft-guild master | middling | Valentin Petrov | Valentin Zaytsev | a nickname's son (Volkov, 'Wolf's'; a woman's -a) |
+
+## LATIN-INSPIRED
+
+Read it so: the citizen bears a praenomen and a family name, the newly enfranchised the emperor's "Aurelius" or
+"Flavius", the humble one name and the father's; the lords alone bear three names of a great gens; a woman bears her
+family's name made feminine and a feminine cognomen.
+
+| birth | house | trade (title) | standing | today | new | the form |
+|---|---|---|---|---|---|---|
+| thorp Serrasaltus | Head-of-household consensus | the eldest householder | country | Oppia Corvinus | Fulvia Rufa | citizen: praenomen and family name (nomen) |
+| thorp Serrasaltus | Outlaw shelter | the outlaw host | middling | Lepidus Cato | Aulus Clodius | citizen: praenomen and family name (nomen) |
+| thorp Serrasaltus | Local fence | the fence | middling | Xenia Corvinus | Flavia Gemina | citizen by the emperor's grant: the imperial nomen, borne by anyone |
+| village Sanctafossae | Mill | the miller | country | Tertia Rufus | Munatia Tertia | citizen: praenomen and family name (nomen) |
+| village Sanctafossae | Parish church | the priest | middling | Calvus Cato | Aurelius Macer | citizen by the emperor's grant: the imperial nomen, borne by anyone |
+| village Sanctafossae | Carpenter | the carpenter | middling | Vita Corvinus | Flavia Marcella | citizen by the emperor's grant: the imperial nomen, borne by anyone |
+| village Sanctafossae | Fish market | the master fishmonger | middling | Decima Fronto | Domitia Crispa | citizen: praenomen and family name (nomen) |
+| village Sanctafossae | Cartographer's workshop | the cartographer | middling | Terentia Nero | Vibia Pansa | citizen: praenomen and family name (nomen) |
+| village Sanctafossae | Village musician | the musician | middling | Serranus Calvus | Antonius Balbus | citizen: family name and cognomen (the everyday two) |
+| town Fontesinum | Parish churches (2-5) | the senior priest | middling | Fabius Silanus | Gnaeus Vergilius | citizen: praenomen and family name (nomen) |
+| town Fontesinum | Merchant guilds (3-8) | the senior guild master | middling | Titus Flaccus | Flavius Calvus | citizen by the emperor's grant: the imperial nomen, borne by anyone |
+| town Fontesinum | Monastery or friary | the abbess | high | Quartica Aquila | Licinia Pansa | a great gens's younger child (three names) |
+| town Fontesinum | Blacksmiths (3-10) | the master smith | middling | Perenna Caesar | Livia Sabina | citizen: praenomen and family name (nomen) |
+| town Fontesinum | Town granary | the granary keeper | middling | Domitia Celer | Aurelia Secunda | citizen by the emperor's grant: the imperial nomen, borne by anyone |
+| town Fontesinum | Mills (2-5) | the miller | middling | Vita Piso | Minucia Pansa | citizen: praenomen and family name (nomen) |
+| town Fontesinum | Craft guilds (5-15) | the senior craft-guild master | middling | Plautilla Pansa | Munatia Marcella | citizen: praenomen and family name (nomen) |
+| town Fontesinum | Fish market | the master fishmonger | middling | Zosimus Paullus | Vibius Ursus | citizen: family name and cognomen (the everyday two) |
+| town Fontesinum | Inn (multiple) | the innkeeper | middling | Vita Capito | Fulvia Merula | citizen: praenomen and family name (nomen) |
+| city Magnaurbs | Noble Families | the lord | noble | Saturninus Caesar | Lucius Cornelius Vetus | noble: praenomen, a great gens, the branch (three names: the noble mark) |
+| city Magnaurbs | The Old Houses | the lord | noble | Rutilius Aurelius | Tiberius Valerius Gallus | noble: praenomen, a great gens, the branch (three names: the noble mark) |
+| city Magnaurbs | Garrison | the garrison commander | high | Domitia Rutilius | Clodia Prisca | citizen: praenomen and family name (nomen) |
+| city Magnaurbs | Multiple monasteries | the senior abbot | high | Quintus Severus | Aurelius Merula | citizen by the emperor's grant: the imperial nomen, borne by anyone |
+| city Magnaurbs | Citadel | the castellan | high | Geta Macer | Flavius Calvus | citizen by the emperor's grant: the imperial nomen, borne by anyone |
+| city Magnaurbs | Merchant guilds (15-40) | the senior guild master | middling | Oppia Rufus | Aurelia Prisca | citizen by the emperor's grant: the imperial nomen, borne by anyone |
+| city Magnaurbs | Craft guilds (30-80) | the senior craft-guild master | middling | Iovita Ravilla | Flavia Merula | citizen by the emperor's grant: the imperial nomen, borne by anyone |
+| city Magnaurbs | Parish churches (10-30) | the senior priest | middling | Lentulus Maximus | Aulus Lucretius | citizen: praenomen and family name (nomen) |
+| city Magnaurbs | Alchemist quarter | the alchemist | middling | Decimia Cato | Munatia Secunda | citizen: praenomen and family name (nomen) |
+
+## GREEK-INSPIRED
+
+Read it so: the common and the middling are "son of" or "daughter of" their father, or "of" their city, or their
+trade; only the city's lords bear a great house's name, a woman in its feminine.
+
+| birth | house | trade (title) | standing | today | new | the form |
+|---|---|---|---|---|---|---|
+| thorp Geraslathra | Lord's reeve | the overseer | servant | Maroula Botaneiates | Maroula daughter of Katakalon | father's name in plain English (son of, daughter of) |
+| thorp Geraslathra | Outlaw shelter | the outlaw host | middling | Christodoulaki Botaneiates | Christodoulaki daughter of Photios | father's name in plain English (son of, daughter of) |
+| village Palaiovrysi | Mine | the mine captain | country | Aikaterine Kamytzes | Aikaterine daughter of Pavlos | father's name in plain English (son of, daughter of) |
+| village Palaiovrysi | Sawmill | the sawyer | country | Thomais Exazenos | Thomais daughter of Laskaris | father's name in plain English (son of, daughter of) |
+| village Palaiovrysi | Mill | the miller | country | Symeon Doukas | Symeon son of Basileios | father's name in plain English (son of, daughter of) |
+| village Palaiovrysi | Carpenter | the carpenter | middling | Nikomedissa Drimys | Nikomedissa daughter of Markos | father's name in plain English (son of, daughter of) |
+| village Palaiovrysi | Blacksmith | the smith | country | Trifena Exazenos | Trifena daughter of Nikephoros | father's name in plain English (son of, daughter of) |
+| village Palaiovrysi | Village scribe | the scribe | middling | Zournaras Glabas | Zournaras son of Thomas | father's name in plain English (son of, daughter of) |
+| village Palaiovrysi | Apothecary | the apothecary | middling | Michail Comnenus | Michail son of Katakalon | father's name in plain English (son of, daughter of) |
+| village Palaiovrysi | Parish church | the priest | middling | Aristoteles Glabas | Aristoteles son of Emmanuel | father's name in plain English (son of, daughter of) |
+| village Palaiovrysi | Healer (divine, 1st level) | the healer | middling | Theophanes Attaleiates | Theophanes son of Heracles | father's name in plain English (son of, daughter of) |
+| town Anoopolis | Barracks | the garrison commander | high | Charis Attaleiates | Charis daughter of Sisinnios | father's name in plain English (son of, daughter of) |
+| town Anoopolis | Lord's appointee | the lord's appointee | noble | Georgios II Kamytzes | Georgios Attaleiates | noble: given + the house's name (Byzantine-style; one per noble power; a woman's feminine form) |
+| town Anoopolis | Parish churches (2-5) | the senior priest | middling | Petros Akropolites | Petros son of Theophanes | father's name in plain English (son of, daughter of) |
+| town Anoopolis | Warden's Lodge | the warden | middling | Nikolaos Dalassenos | Nikolaos son of Apokaukos | father's name in plain English (son of, daughter of) |
+| town Anoopolis | Mills (2-5) | the miller | middling | Christos Limniotes | Christos son of Elias | father's name in plain English (son of, daughter of) |
+| town Anoopolis | Small prison/stocks | the gaoler | middling | Eustathios Glabas | Eustathios son of Agamemnon | father's name in plain English (son of, daughter of) |
+| town Anoopolis | Hireling hall | the hiring master | middling | Xenodoche Melas | Xenodoche daughter of Aristoteles | father's name in plain English (son of, daughter of) |
+| town Anoopolis | Bowyers & fletchers (guild) | the bowyer | middling | Pulcheria Nikerites | Pulcheria daughter of Basileios | father's name in plain English (son of, daughter of) |
+| town Anoopolis | Town watch | the watch captain | middling | Photeine Bryennios | Photeine daughter of Constantinos | father's name in plain English (son of, daughter of) |
+| city Megalanthi | Noble governor | the governor | noble | Hypatia Niketas | Hypatia Synadene | noble: given + the house's name (Byzantine-style; one per noble power; a woman's feminine form) |
+| city Megalanthi | The Highborn Circle | the lady | noble | Barbara Kataphloron | Barbara Choniatissa | noble: given + the house's name (Byzantine-style; one per noble power; a woman's feminine form) |
+| city Megalanthi | Garrison | the garrison commander | high | Tryphon Phakrases | Tryphon son of Aristoteles | father's name in plain English (son of, daughter of) |
+| city Megalanthi | Professional city watch | the watch commander | middling | Charis Argyros | Charis daughter of Diogenes | father's name in plain English (son of, daughter of) |
+| city Megalanthi | Merchant guilds (15-40) | the senior guild master | middling | Irini Muzalon | Irini of Hagiodion | of a city: a foreign resident |
+| city Megalanthi | Craft guilds (30-80) | the senior craft-guild master | middling | Pulcheria Kurtikios | Pulcheria daughter of Manouel | father's name in plain English (son of, daughter of) |
+| city Megalanthi | Mine | the mine captain | middling | Kyriake Iasites | Kyriake daughter of Athanasios | father's name in plain English (son of, daughter of) |
+| city Megalanthi | Mercenary quarter | the company captain | middling | Prokopios Akropolites | Prokopios of Chrissonea | of a city: a foreign resident |
+| city Megalanthi | City granaries | the master of granaries | middling | Konstantina Alexios | Konstantina daughter of Leontios | father's name in plain English (son of, daughter of) |
