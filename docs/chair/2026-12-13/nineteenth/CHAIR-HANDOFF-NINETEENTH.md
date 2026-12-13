@@ -692,3 +692,265 @@ They stand until an entry here rules otherwise.
     23's close; LOOK PEOPLE CHECK 1; the cultures' builder and the third culture reader.
   - 9. SHOWN TO THE OWNER WITH THIS ENTRY, with no question: the houses' eight pictures; the table of point 5, old
     beside new, with the three loanwords named as the alternative.
+
+- **N-12 PUSH 10 LANDED; STAPLE BUILD 4 AND LOOK PEOPLE CHECK 1 SEATED; ENGINE STEP 7'S TWO STOPS RULED: (a2) IS THREE
+  COMMITS APART, THE CHANNEL'S IDENTITY IS NAMED AND NOT BUILT; THE TWO CULTURE READERS CLOSED AND ACCEPTED: THE NAMES
+  FOR THE SIX, THE MAIZE KEY, THE HONORIFICS AND THE DEMAND ROWS RULED; THE OWNER'S WORD ON A PERSON'S NAME: THE
+  NAME'S FORM BY CULTURE AND STANDING; NAME FORMS MEASURE 1 BRIEFED (written 05:31 UTC on 2026-12-13).**
+  - 1. PUSH 10 LANDED at 04:51 UTC: the record's remote equal to its head at `9a9a6196fdca` (N-11). The hook exited 0.
+    STAPLE BUILD 4 SEATED at 04:51 UTC, `session_01FbPLbfEXECj1RP6WnTdECE`, on `lane/staple-build-2026-12-12` at
+    `6befb08410e6`. ITS BASE HELD (its message of 05:05 UTC; it asks nothing): the tip read by name and equal; the
+    type ratchet 167, the strict domain 1113, lint without an error, each equal to its predecessor's; of the 109 named
+    files 100 green and 28 reds in nine files, each file's count equal to STAPLE BUILD 3's close list; no new red. Its
+    first unit is the one home of the food share (N-11 point 7).
+  - 2. ENGINE STEP 7: ITS BASE HELD (sent 04:44 UTC; it asked nothing), THEN TWO STOPS, EACH RULED BY MESSAGE AND
+    WORDED HERE WHOLE.
+    - (a) THE FIRST STOP, THE MEASURE FIRST, `292af9ebaa` (docs only: `data/u6-a2-measure.md` and its tool beside the
+      lane's STATE). Of the 720, the towns whose read moves when a reader takes the door: the kernel's producers 636,
+      the consuming links 586, the reagent exports 640, the declared imports 586, the node's exports 642 and its
+      imports 587. The gap the signing counts: with both sides read the old way, 1,446 of 4,572; since (a1), the buyer
+      keyed and the supplier read the old way, 2,751 of 5,906; after (a2), both keyed, 1,907 of 5,906, most of them
+      the table's none. FIND 1: a node's good that carries a good's own id is read back by its label, loosely, as
+      another good (raw hides as textiles, herbs as arcane reagents, fish oil as fish); 679 towns hold such a good.
+      FIND 2: four chronicle sentences of the supply web's warfare print a link's input raw, and after (a2) eight
+      goods with no catalogue id reach them.
+    - (b) RULED at 05:00 UTC. BOTH FINDS ARE INSIDE (a2), by N-7 point 4 (2) and its words "and what it hands on".
+      REFUSED: stopping at the regional state; leaving an own id in a printed sentence. (a2) IS THREE COMMITS APART,
+      each red first with its own field proof over the 720, ordered so that no commit is worse than its parent: (i)
+      the world pulse's other readers and the regional state; (ii) ONE READING AT THE DOOR OF A VALUE THAT CARRIES A
+      GOOD'S OWN ID, a string or an object: the three local helpers that take a good's id become one at the door; its
+      proof is the count of node and channel goods that carry an own id and that any reader reads as another good,
+      none after with today's count beside it, and a walk by name of every call of the canonicaliser under the
+      region's and the world pulse's files; (iii) THE FOUR SENTENCES: an own id prints as its good's printed name in
+      the sentence's case, by rule and not by the eight, through the door; catalogue ids and custom ids print as
+      today; its proof is a test over the goods' table whole and a walk of every other sentence that prints a good's
+      id or a link's input. NAMED AND NOT BUILT: those sentences print a raw id for every other good, a second cause.
+      THE CHANNEL'S ID MOVES AND IS STORED, so it was to be measured before (i) was built, and twins or a pointer at
+      no channel, more than none, were a stop. SIGNING: (a2) whole in one message, three shas, the count, the two
+      walks, the channel ids, each line that moves old beside new, every pin, golden or holder that moves named and
+      not taken again; then (a3) as N-7 words it. THE LANE IS JOINABLE AGAIN ONLY WHEN (a2) IS SIGNED.
+    - (c) THE SECOND STOP, THE CHANNEL'S ID, `3c359fe16e` (docs only; its message of 05:09 UTC; (ii) and (i) drafted
+      and held inert in a patch file). Over the 720 in 120 pools of six: 5,608 channels today and 5,293 under the
+      draft; 2,936 of today's ids are not minted again and 2,621 are new, in 105 pools; a graph stored today and
+      discovered again under the draft gains 2,124 twins in 74 pools, a channel beside one it holds for the same type,
+      from and to; no stored channel is lost. THE CAUSE IS OLDER THAN THE LANE, by the seat's reading, which the chair
+      read in its tool: a channel's id is built from its goods' ids, and discovery merges by id and prunes nothing, so
+      any change of a pair's goods leaves the old channel beside the new one.
+    - (d) RULED, by a message sent between 05:23 and 05:27 UTC. Its own label says 05:27 UTC and was written without
+      the clock: corrected here aloud (rules 18 and 29). GO ON: the stop was the chair's, set so that it ruled before
+      a stored id moved, and it is cleared. The twins of (a2) arise only where a graph stored before it is discovered
+      again after it, and nothing has shipped. THE CHANNEL'S IDENTITY IS NAMED AND NOT BUILT inside (a2): a defect of
+      the product as it stands, a second cause, a unit of its own, measured first, placed by the chair once (a2) is
+      signed. The seat writes one line of where the manual discovery is reached from and whether a tab that is live at
+      launch holds it; that line decides whether the unit is owed before release. ADDED TO THE SIGNING: the goods that
+      leave and join a channel, by good and by cause, and the 315 channels no longer minted by the same causes (the
+      examples show salt leaving a channel of grain and salt); A TRUE DEPENDENCY LOST IS A STOP, and the chair does
+      not take the table's none for a good the catalogue holds; discovery twice at the tip mints nothing and loses
+      nothing over the 120 pools; the count of lost channels, none, held at the tip; and one plain sentence for the
+      owner of what a campaign saved before the change shows when its channels are discovered again, which goes on the
+      one checklist.
+  - 3. LOOK PEOPLE CHECK 1 SEATED at 05:11 UTC, `session_01FbPLbc9kQcTmM2m4sNARcp`, a reader at the highest effort, on
+    a branch of its own, `lane/look-people-check-2026-12-13`, made at the people's lane's tip `a8b0f91c4581`. It is
+    the security reader the people's finding is owed to before any switch of People and before release; the finding's
+    line on the record stays A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE. ITS BASE HELD (05:21 UTC; it
+    asks nothing): the tip read by name and equal, its branch absent on the remote and made locally, the lane's guard
+    14 of 14. ITS METHOD (its second message; it asks nothing): a case set of its own, made from the guarantees'
+    sentences before it read any arm of the guard. Its finds come by message under a row's label and go into no file.
+  - 4. CULTURE NAMES MEASURE 1 CLOSED AT ITS LINE, `7c979411d8`, the remote equal to its head; ACCEPTED. Its table now
+    holds every house and face beside each of the eleven cultures, a record that names no culture and the blend
+    (`TABLE.tsv`, 6,071 rows); its collision tool exits without a find in every culture. N-11's ruling reached it
+    after its close and it built that ruling as a further unit. RULED, each a wording under the owner's veto, and
+    nothing of it prints until its lines agree (N-11 point 5 (e)):
+    - (a) THE SIX, RULED AS WORDS: the table at the end of this point. The Latin-, Norse- and Greek-inspired print
+      "Temple"; the Celtic-inspired its profile's own "Sacred enclosure", with "Great sanctuary" and "Grand
+      sanctuary"; the Slavic-inspired keeps today's labels, which read true beside a profile that names temples or
+      churches. The Latin and Greek house of drink is "Wine house", by N-11 point 5 (b)'s reading.
+    - (b) THE GERMANIC CELLS ARE NOT PUT BACK UNASKED. The seat proposes "Church", "Cathedral", "Lord's reeve" and
+      "Village reeve" for the Germanic-inspired alone, its profile's own words. The owner's word of 2026-09-18 took
+      them off a roster that printed them for every setting, and a table keyed by culture would not breach it. The
+      chair declines all the same: the Arabic- and South-Asian-inspired towns do not print their living faiths' own
+      words either, and one rule serves all eleven. The Germanic-inspired keeps today's labels. NAMED TO THE OWNER AS
+      HIS TO SAY: one word from him puts the four cells in.
+    - (c) THE GATE: FOUR OF THE SIX LEAVE THE CHURCH'S STORED WORDS. The gate holds the church's words for all six, so
+      a Latin-, Celtic-, Norse- or Greek-inspired town prints the parish priest, tithes and the cathedral's bell tower
+      against a profile that names temples, sanctuaries, groves and oracles. RULED: the gate holds the church's words
+      for the Germanic- and Slavic-inspired and for a record that names no culture; the other four read the leaf's
+      plain words, as the five do. NOT BUILT UNTIL MEASURED: the third culture reader reads the four's line families
+      first, as the five's were read. The legacy alias for the Latin-inspired is resolved before the gate reads it. A
+      blend is read by the gate as not held, and N-11 point 5 (f) stands.
+    - (d) THE CELLS N-11 RETURNED, RULED. The Opera house: Steppe-inspired "Hall of music", Mesoamerican-inspired
+      "Hall of dance". The Bardic college: Steppe-inspired "College of music". The Vintner: South-Asian-inspired
+      "Palm-wine maker", Mesoamerican-inspired "Agave-wine maker"; the Arabic- and East-Asian-inspired keep it; the
+      Steppe-inspired has no counterpart. The Workhouse: "Labour house" in the five; the six keep it. THE ROOKERY:
+      "Message loft" IN THE FIVE ONLY. The seat proposed it for all eleven; the six keep "Rookery", a word of their
+      own world that a table knows. THE EIGHT HOUSES OF OFFICE (Mayor and council, Lord's steward, Lord's appointee,
+      Noble governor, Town hall, City hall, Royal seat, Palace/government complex) follow each culture's office
+      register and keep today's label until that register is ruled.
+    - (e) THE DRINK'S NAMES STAND AND ARE NO LONGER PROVISIONAL: CULTURES MEASURE 2 read the three cultures' own lines
+      and confirms "Agave-wine house", "Mare's-milk house" and "Date-wine house".
+    - (f) THE LINES. A twin by phrase serves where one word leaves. THE SOUTH ASIAN CREMATION RUNGS are not a swap of
+      a phrase: each line is written whole as a twin, or the row is struck for that culture, and the row's builder
+      says which, rung by rung, before it builds. THE MONASTERY'S FAMILY is read again for the worlds that kept no
+      monks (the Mesoamerican-, Arabic- and Steppe-inspired): a head monk there is a named question, owed by the third
+      culture reader.
+    - (g) THE UNITS, CN-1 to CN-9 of its report, ARE ACCEPTED AS THE ORDER. The door, the table whole by test, the
+      collision guard and the guarantee of N-11 point 6 stay with the South Asian lane. The rows and their lines,
+      shelf by shelf, are a NAMES seat's on a lane of its own once the door stands.
+
+| the house as stored (what it prints today) | Germanic | Latin | Celtic | Norse | Slavic | Greek |
+|---|---|---|---|---|---|---|
+| Parish church and its rungs ("House of worship", "Houses of worship", "Access to a house of worship") | as today | Temple, Temples, Access to a temple | Sacred enclosure, Sacred enclosures, Access to a sacred enclosure | Temple, Temples, Access to a temple | as today | Temple, Temples, Access to a temple |
+| Cathedral, Great cathedral ("Great temple", "Grand temple") | as today | as today | Great sanctuary, Grand sanctuary | as today | as today | as today |
+| Burial grounds and charnel house | as today | Great burial grounds | Great burial grounds | Great burial grounds | as today | Great burial grounds |
+| Druid Circle | Grove Circle | Grove Circle | as today, its own | Grove Circle | Grove Circle | Grove Circle |
+| Alehouse; Ale house | as today | Wine house | as today | as today | as today | Wine house |
+| Market square; Multiple market squares | as today | Forum; Forums | as today | as today | as today | Agora; Agoras |
+| Bardic college | as today | College of music | as today, its own | as today | as today | College of music |
+| Gladiatorial school | Fencing school | as today, its own | School of arms | School of arms | School of arms | Wrestling school |
+| Colosseum/arena | Great arena | as today, its own | Great arena | Great arena | Great arena | Great arena |
+
+  - 5. CULTURES MEASURE 2 CLOSED AT ITS LINE: READ `f58009548e`, then `557ffc64f2`, the remote equal to its head;
+    ACCEPTED. It read the Mesoamerican-, Steppe- and Arabic-inspired cultures whole over 395 rendered births (121, 148
+    and 126). One item of its resume plan was not done, the count of houses by tier, and the names' reader has since
+    made it. RULED, each a wording or a figure under the owner's veto:
+    - (a) ITS C-1, C-2 AND C-3 ARE THE SOUTH ASIAN LANE'S UNITS, WIDENED. U1c takes the writers the report names for
+      all five: five more for the Mesoamerican-inspired, two for the Steppe-inspired, one for the Arabic-inspired. THE
+      MEAT LINES STAND as drafted and are judged right: the Mesoamerican-inspired "Turkey, game and fish.", the
+      Steppe-inspired "Mutton, horse and goat.", the Arabic-inspired "Mutton, goat, fowl." U3 takes three writers
+      more: the elected reeve, the council's line of aldermen, and the hill city's castle district.
+    - (b) THE FOOD WORDS, its C-7 (b), ride the staple's U6 and the South Asian U6 as the report tables them.
+    - (c) THE MAIZE KEY READS MAIZE ALONE, ON ANY GROUND (its C-7 (a)). This overrules, for this key alone, the
+      eighteenth chair's ruling of 23:34 UTC on 2026-12-12 (E-147 point 2), which gave the ground's other grain two
+      parts in ten. The chair's reason, read in the report's third part: that world's bread is maize on every ground
+      it settled; beans and squash ride as plants and are no second grain; and a huller and a bread share in such a
+      town are another world's. ORDERED OF STAPLE BUILD 4 in U5: the maize key's mix is maize whole; every
+      Mesoamerican-inspired birth's old and new mix, mill, Bakers and band shown; and its need's measure shows that no
+      maize town reads as buying its grain only for want of a mill. The rice keys keep the eight parts in ten as
+      built. THE STORED MIX OF NEW BIRTHS MOVES: the chair's to sign on the seat's figures, shown to the owner.
+    - (d) THE GAME'S ENGINE IS ONE FOR EVERY CULTURE. No house and no good is withheld for a culture's sake: herds,
+      wheels, iron, smiths and coopers stay in the Mesoamerican-inspired towns, and E-150 point 3 (c) holds. These are
+      inspired worlds and the game's own, and a town that could not shoe a horse or bind a barrel would be a second
+      game. A house with no counterpart keeps its neutral name (N-8 point 4 (f)) or takes a plain true one with its
+      lines; the Steppe-inspired Vintner as "Wine merchant" is a candidate for the names' builder to weigh against the
+      collision guard. The counts are in the names report's further unit (d): in the Mesoamerican-inspired the
+      Blacksmiths stand in 23 towns of the banked 720, the Cooper in 19, the commercial Sawmill in 16, the Glassmakers
+      in 13, the Stable district in 12, the Coaching inn in 11; in the Steppe-inspired the Vintner in 23. NAMED TO THE
+      OWNER AS HIS TO STRIKE.
+    - (e) THE HONORIFICS (its C-4). The owner's overlay of 2026-11-08 stands, save three kinds of defect. FIRST, a
+      living faith's own title leaves: "Imam" (the Arabic-inspired priest and elder priest) and "Purohit" (the
+      South-Asian-inspired priest) go, and the pool's "Priest" and "Priestess" print, by N-8 point 4 (e) and as
+      "Pastor" went before them. SECOND, a word of another language's world than the people's names leaves a blended
+      key: "Daimyo" (N-8 point 7 (c)), and the Mesoamerican-inspired "Tlatoani", "Huey Tlatoani" and "Tlamacazqui",
+      whose people are named in another tongue of that key; the pool's own words print there (Lord and Lady; King,
+      Queen and Sovereign; Priest and Priestess). THIRD, a rank that inverts the ladder is cured by raising the
+      sovereign's word and not by lowering the lord's: the Steppe-inspired lord keeps "Khan" and "Khatun", and its
+      monarch takes "Great Khan" and "Great Khatun". The seat proposed lowering the lord and plain words for the
+      governors and commanders; REFUSED: "Sheikh", "Emir", "Wali", "Qaid", "Noyan", "Darughachi", "Shaman", "Jarl" and
+      their like stand, each glossed by its card's role row. "Great Khan" is from the chair's own knowledge and
+      unsourced; NAME FORMS MEASURE 1 checks it in passing. The cells are built on the South Asian lane after U1b,
+      which writes that file.
+    - (f) THE DEMAND ROWS (its C-8), each old beside new for the owner. Mesoamerican-inspired: "Obsidian for
+      sacrifice" becomes "Obsidian mirrors and blades". Steppe-inspired: one latent line the seat names is struck as a
+      people's stock image, and "Untaxed salt and furs" stands in its place; "Carved bone idols" becomes "Carved bone
+      spirit figures"; "Felt for yurt-shrines" becomes "Felt for tent shrines". Arabic-inspired: "Rare earths and
+      pigments" becomes "Mineral pigments and dyes"; "Salted provisions and hardtack" becomes "Salted provisions and
+      dried bread". A new birth's stored import label moves with its row: named, signed by the chair on the builder's
+      count, shown to the owner.
+    - (g) THE KEYWORDS (its C-6), after the South Asian U5: the Mesoamerican-inspired `temple` is read against the
+      houses of worship and `reservoir` against the water works, and `garden` and `causeway` are named dead; the
+      Steppe-inspired `horse` is read against the stable rows, and `pasture` against the herders' rows or named dead.
+      A roster of new births that moves is named red and signed.
+    - (h) THE NAMING LISTS (its C-5, and ASIAN MEASURE 1's EA-5), RULED BY KIND OF DEFECT: a god's name or a name of
+      God; a people's, a nation's, a dynasty's, a city's or a site's name; a name that reads as one famous person; a
+      word for an office or a class; another world's word; a name on the wrong sex's list; two spellings of one name;
+      a modern name in a list of one age; a slur; a caricature made of English epithets. Each leaves its list or moves
+      to the list it belongs on. A SLUR DOES NOT WAIT: the South Asian U4 removes the modern slur among the
+      South-Asian-inspired titles, and the same commit removes a modern slur in the Arabic-inspired surname list,
+      which CULTURES MEASURE 2's report places by file, key and index; neither word is repeated anywhere. WHAT CURES A
+      GIVEN NAME OR A TOWN'S NAME GOES ON AS RULED. WHAT RE-SORTS OR FILLS A SURNAME LIST WAITS FOR POINT 6, since the
+      owner's word changes what a surname list is.
+    - (i) ITS C-9, the owner's pictures of a town of each culture old beside new, as the South Asian U7.
+  - 6. THE OWNER'S WORD ON A PERSON'S NAME, of 2026-12-13 in this chair's chat, his own words. First: "also here are
+    some changes to be made regarding naming conventions, not everyone should have a middle name, some should be JR or
+    third or IV or so and so, correct me if i'm wrong, but for the vast majority of them, they either have no last
+    name, or a have some nobility lineage which gives them a last name (whether they are noble or not) or their last
+    name is representative of their occupation or the occupation of their parents, like a smith being Charles Smith,
+    or a stable boy being Charles Smithson. That being said, i'm viewing this entirely as european centric and i'm
+    sure other culture's have their own naming conventions. But i want that variability in there. can you help with
+    that after doing the appropriate research into all of it?" Then: "and if they have a name that implies nobility,
+    that has to be paired with noble aligned institutions mostly". ANSWERED FIRST AND IN FULL in chat, before this
+    entry (rule 41).
+    - (a) THE PRODUCT TODAY, as the chair measured it (a script of its own over the name lists at the South Asian
+      lane's base `3226c343ad57`, and the maker read in source). Every person is made by one function with two
+      callers. It takes a given name by chance from the culture's list for the person's sex, and a second name by
+      chance from the first part of the culture's ONE list of surnames: about an eighth of the list in a thorp, a
+      fifth in a hamlet, a third in a village, three fifths in a town, four fifths in a city, all of it in a
+      metropolis, never fewer than three. The second name reads nothing of the person: not the trade, not the parent,
+      not the home, not the house served, not the sex. No second given name exists anywhere in the source. So a
+      Latin-inspired thorp draws its surnames from ten that are led by great houses and famous men; a Steppe-inspired
+      hamlet from seven, led by the imperial clan's; every Norse-inspired woman bears a name that ends in "son"; and a
+      Germanic-inspired thorp's twelve are all trades and offices, handed out without regard to a person's trade.
+      Names of three words: the Arabic-inspired list holds 19 surnames of two words among its 68, so about a quarter
+      of its people; twelve Mesoamerican-inspired given names are two English words; three Greek-inspired given names
+      carry a ruler's number.
+    - (b) THE CHAIR'S OWN READING, eleven searches of the web, graded, and no link goes on the record. Read this
+      session: Stephen Wilson, "The Means of Naming" (1998), its chapter on first names from 1500 to 1900; a news
+      magazine's history of the second given name (2016), which quotes William Camden's "Remains Concerning Britain"
+      (1605); a university's study of when English surnames became hereditary; the American Numismatic Society's note
+      on rulers' numbers; a collection of the bynames of the Viking Age runic inscriptions; an article on medieval
+      Arabic names; a collection of Mongolian names of the period; a newspaper's history of Japanese surnames (2009);
+      an encyclopaedia's page on Nahuatl names; a research foundation's introduction to Classic Maya names; a
+      re-enactors' guide to medieval bynames, which is a map to the others and graded as one. SOUND, by more than one
+      of these: the second given name was rare outside Italy before about 1700; bynames were of four kinds (a parent's
+      name, a place, a trade, a nickname), and place names were the largest kind in twelfth-century English records;
+      hereditary surnames were general in southern England by about 1350 and in the north a century later; a ruler's
+      number was for popes and kings from about the twelfth century; the Norse form is a given name and the father's
+      name, with nicknames; the Arabic form has a given name, a father's name, a parent's honorific, an epithet and a
+      name of origin or trade; a medieval Mongol bore one name with an epithet, and a clan's name was no surname.
+      THIN: Japan and Korea (commoners without public surnames until late, one source each); the Nahua and the Maya
+      (one popular synthesis); South Asia (nothing established). FROM THE CHAIR'S OWN KNOWLEDGE AND UNSOURCED: "the
+      Younger" and "the Elder" as the period's form, and a name of the Smithson kind as a real type.
+    - (c) THE ANSWER HE WAS GIVEN. Right: not everyone should bear a second given name, and today nobody does; many
+      ordinary people had no fixed family name; a trade's name is real, and so is the trade's son's. Corrected: he
+      left out the two largest kinds, a name from a place and a name from a parent's given name, and the nickname;
+      commoners did not as a rule carry a noble family's name, though in a clan's country anyone might bear the
+      clan's; and "Jr." and a number on ordinary people are modern.
+    - (d) THE RULE, THE NAME'S FORM BY CULTURE AND STANDING, ruled under the deferral, the owner's to strike. (1) A
+      person's name is built from the person: the culture, the trade, the parent, the home, and the house served. (2)
+      Each culture has its own forms, by table, keyed by culture from the first commit (N-8 point 6 (b)). (3) A NAME
+      THAT IMPLIES NOBILITY (a great house's name, an estate's name, a number) is borne at the noble-aligned houses,
+      the lord's, the ruler's and the knights', and by their kin. HIS "MOSTLY" IS READ SO: a small share goes
+      elsewhere, to high clergy and commanders, as the younger children of such houses; never to a labourer by chance.
+      The share's size is the reader's to propose and the chair's to rule. (4) A number goes to the heads of ruling
+      and noble houses; "the Younger" and "the Elder", or the culture's own form, to anyone else who shares a parent's
+      name. (5) Kin in one town share what kin would share, and no two people of one town share a whole name. (6) A
+      town that exists keeps its people's names: a name is stored at birth, and only a new birth takes the forms.
+    - (e) NOTHING OF IT IS BUILT until the reader's table is ruled and the owner has been shown sample people of every
+      culture, today's name beside the new one. Nothing is built for the South-Asian- and Mesoamerican-inspired until
+      their research is in.
+    - (f) THE LISTS AND THE FORMS. A surname list becomes several pools by what a name is (a great house's, a trade's,
+      a parent's, a place's, a nickname's, a clan's). So the lists' surname cures of point 5 (h) are the name forms'
+      builder's, in the order the reader gives; point 5 (h)'s slur and its given names do not wait. The
+      East-Asian-inspired order of a person's names, which N-8 point 7 (d) left unbuilt, is the reader's question (4).
+  - 7. NAME FORMS MEASURE 1 BRIEFED (`prompts/START-NAME-FORMS-MEASURE-1.txt`): a reader with the web, at the highest
+    effort, on a branch of its own cut at CULTURES MEASURE 2's close `557ffc64f225`, which holds the product's source
+    as the South Asian lane's base has it and both culture readers' reports and tools. It measures the product's
+    naming by execution, researches the eleven inspirations one at a time from reference works, gives the rule of
+    point 6 (d) its table, and makes the samples the owner sees. It takes the sixth place once this entry is on the
+    remote. THE COUNT WILL THEN BE SIX: SOUTH ASIAN BUILD 2, STAPLE BUILD 4, SERVER-VEIL 23, ENGINE STEP 7, LOOK
+    PEOPLE CHECK 1 and NAME FORMS MEASURE 1.
+    - (a) SOUTH ASIAN BUILD 2 pushed `b81fcc0092` at 05:23 UTC, its U1b's third part, 24 files; its message has not
+      come. NOT YET READ BY THE CHAIR; nothing of it is accepted by this entry.
+    - (b) THE CULTURES' BUILDER IS THE SOUTH ASIAN LANE'S NEXT SEAT, and N-8 point 10 is amended so. That lane builds
+      each mechanism keyed by culture and already writes the files the cultures' data lives in, so one writer serves
+      them: SOUTH ASIAN BUILD 3 takes its predecessor's place when it closes, with the door, the units widened by
+      point 5 (a), and each culture's ruled data (point 5 (e) to (h)); the demand rows' file joins its manifest. No
+      second builder writes those files beside it.
+    - (c) THE ORDER OF PLACES after the six: SERVER-VEIL CHECK 4 after SERVER-VEIL 23's close, in the veil's own
+      place; SOUTH ASIAN BUILD 3 in its predecessor's place; then, as places free, CULTURES MEASURE 3, the third
+      culture reader (the six European-inspired cultures whole, with point 4 (c)'s line families and point 4 (f)'s
+      monastery); a NAMES seat once the door stands; the name forms' builder once point 6's table is ruled and the
+      owner has seen the samples.
+  - 8. SHOWN TO THE OWNER WITH THIS ENTRY, with no question, each his to strike: the names for the six, with the
+    Germanic choice named as his to say; the honorifics old beside new; the demand rows old beside new; the maize key;
+    that no house is withheld from a culture. OWED TO HIM BEFORE ANYTHING OF POINT 6 IS BUILT: the sample people.
