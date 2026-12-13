@@ -6,6 +6,8 @@
  *   node docs/chair/2026-12-11/eighteenth/staple-build/tools/u6-food-record.mjs food <old.json> <new.json> [maize|all]
  *   node docs/chair/2026-12-11/eighteenth/staple-build/tools/u6-food-record.mjs bakers <old.json> <new.json>
  *   node docs/chair/2026-12-11/eighteenth/staple-build/tools/u6-food-record.mjs rows <old.json> <new.json>
+ *   node docs/chair/2026-12-11/eighteenth/staple-build/tools/u6-food-record.mjs rule <withdraws-nothing.json> <withdraws.json>
+ *   node docs/chair/2026-12-11/eighteenth/staple-build/tools/u6-food-record.mjs leaned <withdraws-nothing.json> <withdraws.json> <tree-root>
  *
  * dump: births the 720 (censusPlan('r2')) and the golden corpus (525) from the tree given and writes, for EVERY birth,
  * its tier, terrain, route, culture keys, the stored staple's mix and need, its mill rows and Bakers, the WHOLE food
@@ -15,6 +17,13 @@
  * food: every birth (maize: the maize-whole births alone, by the new dump's mix) whose food record moved, each moved leaf
  * old beside new, with the mill's terms old beside new.
  * rows: every birth whose roster moved by a row that is neither a mill row nor the Bakers, the rows left and come.
+ * rule (the chair's ruling of 08:43 UTC on 2026-12-13, its point 2): the tree that withdraws against the tree that
+ *   withdraws nothing: the roster differs by withdrawn rows alone (a mill row, the stand-in among them, or the Bakers,
+ *   none come), every leaf of the food record is equal, and the prosperity standing (and the printed label) are equal.
+ * leaned (the chair's point 6): every cascade row that stands in a town that withdrew a row, whose cascade boost came
+ *   from a withdrawn row and from no row still standing (the chain map built as cascadeGenerator.js :: _buildCascadeMap
+ *   builds it, from the tree's SUPPLY_CHAIN_NEEDS; a row's boost sources are read over the stored roster less the
+ *   cascade's own rows, as the cascade reads the roster before it adds).
  * bakers: every birth that lost or gained its Bakers, by key and by bread share, with the share's rank in the mix.
  */
 import { pathToFileURL } from 'node:url';
@@ -64,17 +73,67 @@ if (mode === 'dump') {
       mills: names.filter((n, i) => low[i].includes('mill') && !low[i].includes('sawmill')),
       bakers: names.filter((n) => n === 'Bakers (5-15)'),
       rows: (s.institutions || []).map((i) => `${i?.name}|${i?.source || ''}`),
+      standing: s.economicState?.prosperityStanding ?? null, prosperity: s.economicState?.prosperity ?? null,
       terms: { hasMill: land.hasMill, riverMills: land.hasRes('river_mills'), sources: land.foodSources, effectiveAgri: land.effectiveAgri, grownShareOfNeed: Math.round(land.grownShareOfNeed * 1e6) / 1e6 },
       food: leaves(fs),
     };
   }
   writeFileSync(b, JSON.stringify(out));
   console.log(`dumped ${Object.keys(out).length} births to ${b}`);
-} else if (mode === 'food' || mode === 'bakers' || mode === 'rows') {
+} else if (mode === 'leaned') {
+  const O = JSON.parse(readFileSync(a, 'utf8'));
+  const N = JSON.parse(readFileSync(b, 'utf8'));
+  const { SUPPLY_CHAIN_NEEDS } = await import(pathToFileURL(resolve(scope, 'src/data/goods/chains.js')).href);
+  const mk = (n) => n.toLowerCase().slice(0, 16);
+  const near = {};
+  for (const need of Object.values(SUPPLY_CHAIN_NEEDS)) for (const chain of need.chains) {
+    const procs = chain.processingInstitutions || [];
+    if (procs.length < 2) continue;
+    procs.forEach((proc, i) => { for (let d = -2; d <= 2; d += 1) if (d && procs[i + d]) (near[mk(proc)] ||= new Set()).add(mk(procs[i + d])); });
+  }
+  const L = []; let towns = 0;
+  for (const s of Object.keys(N)) {
+    const rn = N[s].rows.slice(); const left = [];
+    for (const r of O[s].rows) { const i = rn.indexOf(r); if (i >= 0) rn.splice(i, 1); else left.push(r); }
+    if (!left.length) continue;
+    towns += 1;
+    const standing = N[s].rows.filter((r) => !r.endsWith('|cascade')).map((r) => r.split('|')[0]);
+    for (const r of N[s].rows.filter((x) => x.endsWith('|cascade'))) {
+      const t = mk(r.split('|')[0]);
+      const from = (names) => names.filter((n) => near[mk(n)]?.has(t));
+      const byWithdrawn = from(left.map((x) => x.split('|')[0]));
+      if (byWithdrawn.length && !from(standing).length) L.push(`| ${s} | ${N[s].keys} | ${r.split('|')[0]} | ${byWithdrawn.join(', ')} |`);
+    }
+  }
+  console.log(`towns that withdrew a row: ${towns}; cascade rows whose boost came from a withdrawn row alone: ${L.length}`);
+  if (L.length) console.log('\n| birth | keys | the cascade row | boosted by the withdrawn |\n|---|---|---|---|\n' + L.join('\n'));
+} else if (mode === 'food' || mode === 'bakers' || mode === 'rows' || mode === 'rule') {
   const O = JSON.parse(readFileSync(a, 'utf8'));
   const N = JSON.parse(readFileSync(b, 'utf8'));
   const maizeWhole = (r) => Boolean(r?.mix && r.mix.bread_grain === 0 && r.mix.maize === 1);
-  if (mode === 'rows') {
+  if (mode === 'rule') {
+    const withdrawable = (r) => (/mill/i.test(r) && !/sawmill/i.test(r)) || /^Bakers \(5-15\)\|/.test(r);
+    const tally = { births: 0, withdrew: 0, otherRows: 0, food: 0, standing: 0, prosperity: 0 };
+    const bad = [];
+    for (const s of Object.keys(N)) {
+      tally.births += 1;
+      const o = O[s]; const n = N[s];
+      const rn = n.rows.slice(); const left = [];
+      for (const r of o.rows) { const i = rn.indexOf(r); if (i >= 0) rn.splice(i, 1); else left.push(r); }
+      const came = rn;
+      if (left.length) tally.withdrew += 1;
+      const otherLeft = left.filter((r) => !withdrawable(r));
+      const ks = [...new Set([...Object.keys(o.food), ...Object.keys(n.food)])].filter((k) => JSON.stringify(o.food[k]) !== JSON.stringify(n.food[k]));
+      const why = [];
+      if (otherLeft.length || came.length) { tally.otherRows += 1; why.push(`rows: left ${otherLeft.join(', ') || 'none'}; came ${came.join(', ') || 'none'}`); }
+      if (ks.length) { tally.food += 1; why.push(`food: ${ks.map((k) => `${k} ${JSON.stringify(o.food[k])} -> ${JSON.stringify(n.food[k])}`).join('; ')}`); }
+      if (o.standing !== n.standing) { tally.standing += 1; why.push(`standing ${o.standing} -> ${n.standing}`); }
+      if (o.prosperity !== n.prosperity) { tally.prosperity += 1; why.push(`prosperity ${o.prosperity} -> ${n.prosperity}`); }
+      if (why.length) bad.push(`| ${s} | ${n.keys} | withdrawn ${left.filter(withdrawable).join(', ') || 'none'} | ${why.join(' / ')} |`);
+    }
+    console.log(`births ${tally.births}; a row withdrawn in ${tally.withdrew}; ANOTHER ROW MOVED in ${tally.otherRows}; THE FOOD RECORD MOVED in ${tally.food}; THE STANDING MOVED in ${tally.standing}; the printed label moved in ${tally.prosperity}`);
+    if (bad.length) console.log('\n| birth | keys | withdrawn | what else moved |\n|---|---|---|---|\n' + bad.join('\n'));
+  } else if (mode === 'rows') {
     const other = (r) => !/mill|Bakers \(5-15\)/i.test(r) || /sawmill/i.test(r);
     let n = 0;
     for (const s of Object.keys(N)) {
@@ -125,6 +184,6 @@ if (mode === 'dump') {
     console.log(rows.join('\n'));
   }
 } else {
-  console.error('usage: dump <tree> <out.json> | food <old.json> <new.json> [maize|all] | bakers <old.json> <new.json>');
+  console.error('usage: dump <tree> <out.json> | food <old.json> <new.json> [maize|all] | bakers|rows|rule <old.json> <new.json> | leaned <old.json> <new.json> <tree>');
   process.exit(2);
 }

@@ -373,7 +373,7 @@ export function settlementDensity(ctx) {
 registerStep('assembleInstitutions', {
   deps: ['buildGenerationContext', 'resolveResources', 'resolveStress', 'resolveNeighbour'],
   reads: ['categoryToggles', 'effectiveConfig', 'generationContext', 'goodsToggles', 'institutionToggles', 'nearbyResources', 'neighbourProfile', 'population', 'threat', 'tier', 'tradeRoute'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
-  provides: ['institutions', 'catalogForTier', 'generationRepairs'],
+  provides: ['institutions', 'catalogForTier', 'generationRepairs'], scratch: ['_stapleWithheld'], // STAPLE BUILD 6: the rows the staple withholds, as the draw gave them (the chair's ruling of 08:43 UTC on 2026-12-13); transient, never stored
   phase: 'institutions',
 }, (ctx, rng) => {
   // THE PIN CONSULT (EM-B2a3, its clone re-homed by EM-R1). All three of this step's choosers are
@@ -1011,12 +1011,12 @@ registerStep('assembleInstitutions', {
   // within that source's ceiling, needs no mill (foodLand.js :: stapleOfLand, the food writer's own question). The row
   // was placed in catalogue order as every required row is and is withdrawn here, after every draw of this step, so
   // no draw moves; a required row draws nothing.
-  const staple = stapleOfLand(tier, institutions, effectiveConfig, tradeRoute);
+  const staple = stapleOfLand(tier, institutions, effectiveConfig, tradeRoute); const stapleWithheld = []; ctx._stapleWithheld = stapleWithheld; // STAPLE BUILD 6: a withdrawn row is kept here as the draw gave it; the cascade, the food writer and the standing read it (A HOUSE THE STAPLE WITHHOLDS TAKES ITS DRAWS AS BEFORE)
   if (staple.need === 'substitute') {
     for (let i = institutions.length - 1; i >= 0; i -= 1) {
       const inst = institutions[i];
       if (inst.source !== 'required' || worksStapleOf(inst.name) !== 'bread_grain') continue;
-      institutions.splice(i, 1);
+      institutions.splice(i, 1); stapleWithheld.unshift(inst); // STAPLE BUILD 6: in roster order
       recordTrace(ctx, {
         targetType: 'institution',
         targetId:   instId(inst.name),

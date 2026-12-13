@@ -43,7 +43,7 @@ registerStep('cascadePass', {
   } = ctx;
   const { worldLaw } = generationContext;
 
-  const cascadeAdditions = applyCascadeInstitutions(institutions, tier, {
+  const cascadeAdditions = applyCascadeInstitutions(ctx._stapleWithheld?.length ? [...institutions, ...ctx._stapleWithheld] : institutions, tier, { // STAPLE BUILD 6: the cascade reads a row the staple withheld as it was drawn, so it rolls no second chance on it and no later draw moves
     tradeRoute,
     terrainType,
     institutionToggles,

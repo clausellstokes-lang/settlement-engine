@@ -42,9 +42,48 @@ git rev-parse HEAD at seating: f30228c5e30443daaa6b00cc604be76c381753c4
   argument to the food writer: 22 births and one band move by causes that are not the withheld house's own terms. Sent
   to the chair as a STOP with the shapes; the turn ends there. Nothing of the cure is built.
 
+## THE CHAIR'S RULING OF THE STOP (its message of 08:43 UTC, to be N-21), held here
+
+1. (B): a house the staple withholds takes its draws as before and is withdrawn after every draw; the random stream does
+   not move. (A) refused. 2. THE PROOF over the 1,245, the tree that withdraws against the tree that withdraws nothing:
+   the roster differs by the withdrawn rows alone (and what they alone carried: their faces, their services); the food
+   record differs in nothing, every leaf, the stores too; the prosperity standing differs in nothing. 3. The standing
+   reads what the food writer reads. When the huller stands as a row of its own, it is read as the mill was and the
+   withdrawn row is no longer handed for that town (STATE says how the two meet). 4. (C) yes: U3's withdrawn Mill under
+   the same rule, a commit of its own BEFORE the third cut; its stores and standings return; E-151's acceptance of U3's
+   ripple is amended (the ripple returns too); every holder moved back named red, old beside new, in one table; pin
+   nothing. 5. The Bakers kept at the bread share by a draw on a stream of their own, keyed by the town's seed and the
+   house; a tie at the top keeps the chance whole; the two bread-first births keep theirs. 6. A measure with the cut:
+   what the cascade drew on a withdrawn row, by name and birth; build nothing for it. 7. ORDER: U3 under the rule; the
+   third cut under the rule with point 6; then the start file's order. If the whole would cross the line, close after
+   U3's commit.
+
+## U3 UNDER THE RULE: BUILT (`U3-RULE-PROOF.md`)
+
+- THE CURE: U3's withdrawn rows kept in `_stapleWithheld` (a transient pipeline key declared `scratch`, as
+  `_rosterChangedAfterEconomy` is: not stored, no census row, no config key); the cascade reads the roster with them as
+  drawn; `generateEconomicState` takes them as its last argument, and its two food writer calls, the base prosperity
+  and the standing read the roster as drawn.
+- RED FIRST: `tests/generators/stapleWithheldKeepsDraws.test.js` red 4 of 4 at `d68da6bf4`, green 4 of 4; four plants
+  red (2, 4, 4, 2), each file restored with sha256 equal.
+- THE PROOF over the 1,245 beside the tree that withdraws nothing: a row withdrawn in 209; another row moved in 0; the food
+  record in 0 (every leaf); the standing in 0; the printed label in 0.
+- WHAT RETURNS beside the base: the stores in 83; the standing in 63 (each one step up); the printed label in 55; the
+  ripple's 4 rosters and the 2 villages whose Mill the cascade had put back.
+- POINT 6 for U3: one cascade row leans on the withdrawn row alone, a Sawmill in `r2s-insurgency-village-1` (Latin-keyed)
+  boosted by the Mill. Not built for.
+- THE HOLDERS (125 files: 31 failed): `fortuneLawFortune` (d) NEW RED, 3 of 12 (its recompute reads the stored roster;
+  the stored labels read the roster as drawn): the chair's; not edited, not pinned. `viabilityTruePage` 6 turn green.
+  The other 30 reds equal by name to the base's.
+- HOW THE HULLER WILL MEET IT (point 3): when the fourth cut seats the huller, a town whose staple the huller grinds
+  holds it as a row of its own; the food writer reads it as it read the mill, and that town's withdrawn mill row is no
+  longer handed in `_stapleWithheld`. Not built here.
+
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 6)
 
-- Nothing signed, nothing asked to be signed. No golden taken again; no holder pinned again; no stored key added.
+- Asked of the chair, not signed: U3 under the rule's moves (the stores in 83, the standing in 63, the printed label in
+  55, as `U3-RULE-PROOF.md` tables them) and its holder `fortuneLawFortune` red 3 of 12. No golden taken again; no
+  holder pinned again; no stored key added.
 
 ## RESUME PLAN (STAPLE BUILD 6, written at its stop on the measure)
 
@@ -52,12 +91,13 @@ A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-6.txt` on the
 STAPLE BUILD 5's RESUME PLAN below (its points 1, 4 and 5 stand). FIRST read the record for the chair's ruling on this
 stop (entries after N-19 that name the staple).
 1. SET UP as STAPLE BUILD 5's point 1; the reds at `f30228c5e3` as THE BASE above.
-2. DONE AND PUSHED: the base; the measure `N19-CUT3-MEASURE.md` with its tool.
-3. THE THIRD CUT, AS THE CHAIR RULES THIS STOP. The ruled cure's prototype (scratch, rebuilt in minutes): in
-   `assembleInstitutions.js`, the rows withdrawn for a bread share of nothing collected; `generateEconomy.js ::
-   deriveEconomyState` hands them to `generateEconomicState`, which hands the roster with them to its two
-   `generateFoodSecurity` calls and to `prosperity.js :: standingBaseProsperity`'s food read. A pipeline ctx key is not
-   stored; its name and its `provides`/`reads` lines are the chair's to rule.
+2. DONE AND PUSHED: the base; the measure `N19-CUT3-MEASURE.md` with its tool; U3 under the rule (`U3-RULE-PROOF.md`).
+3. THE THIRD CUT UNDER THE RULE (the chair's points 1, 2, 5 and 6 above): apply `U5-CUT3-MILL-BAKERS.patch`'s parts on
+   the U3 commit, but the Bakers are DRAWN AT THE AUTHORED CHANCE and withdrawn after every draw unless kept (kept where
+   bread grain is the first grain, a tie keeping it, else by a draw on a stream of their own keyed by the town's seed
+   and the house, below the bread share); a withdrawn mill or Bakers joins `_stapleWithheld` (the roster step's, and the
+   cascade's own withheld draw, its place under the cap taken). Red first on the 1,245 by `rule <nothing> <cut>`; then
+   `leaned` for point 6.
 4. THEN as STAPLE BUILD 5's point 4.
 5. PROOF TOOLS: `tools/u6-food-record.mjs dump <tree> <out.json>`, then `food <old> <new> [maize|all]`, `rows`, `bakers`.
 

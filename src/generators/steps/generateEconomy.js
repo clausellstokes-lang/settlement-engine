@@ -362,7 +362,7 @@ function deriveEconomyState(ctx) {
     effectiveConfig._neighbourEconMode = neighbourProfile?.dynamics?.economyMode || 'independent';
   }
 
-  const economicState = generateEconomicState(tier, institutions, tradeRoute, goodsToggles, effectiveConfig, culturalIdentity?.sourceKeys); // STAPLE BUILD 5, U5's second cut: a blend's two keys reach the staple's mix
+  const economicState = generateEconomicState(tier, institutions, tradeRoute, goodsToggles, effectiveConfig, culturalIdentity?.sourceKeys, ctx._stapleWithheld); // STAPLE BUILD 6: and the rows the staple withheld, as the draw gave them // STAPLE BUILD 5, U5's second cut: a blend's two keys reach the staple's mix
 
   // Reviewed custom chains are evaluated later in economyReconcilePass, after
   // the FINAL institution, resource, and service rosters all exist. Confirmation
