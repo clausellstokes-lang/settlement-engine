@@ -61,8 +61,10 @@ after the five; the six are left for a successor.
 ## NOT DONE
 
 - THE SIX: germanic, latin, norse, celtic, slavic, greek. Not one cell read.
-- FINDINGS AWAITING THE CHAIR'S RULING when this closed: "the horse-coper" and "Agave-wine house" with "the
-  agave-wine seller" (mesoamerican). The Arabic two are ruled (N-29 point 6). The NOT FOUND rows (arabic 2,
+- FINDINGS AWAITING THE CHAIR'S RULING when this closed: none. The Arabic two are ruled (N-29 point 6), the
+  Mesoamerican two (N-30 point 5), and the chair's proposals of both entries are read (REPORT.md, the chair's
+  rulings judged): "the lord of the city" and "the town head" STAND; "Porters' hall" STANDS THIN; "the porters'
+  master" NOT FOUND. The second turn's searches: 147. The NOT FOUND rows (arabic 2,
   mesoamerican 2, steppe 5) were named to the chair and ask nothing.
 - OPTIONAL FOLLOW-UPS, named and not done: the generic faces of the five not searched in every culture (the
   horse-dealer, the keeper of the sick, the loft boss in the Steppe-inspired); "Palace" was not searched in the
@@ -71,9 +73,8 @@ after the five; the six are left for a successor.
 ## RESUME PLAN (a successor starts here alone)
 
 1. Read COMMON-NINETEENTH.md whole and your own start file. Fetch the record (`git fetch --depth 1 origin
-   lane/chair-2026-11-08`) and read the chair's entries after N-29 that name this seat or the houses' names; a
-   ruling there comes first. If the chair has ruled the two Mesoamerican findings above, record each ruling in
-   FOR-THE-BUILDER.md's last column, and read any new name it rules.
+   lane/chair-2026-11-08`) and read the chair's entries after N-30 that name this seat or the houses' names; a
+   ruling there comes first, and any new name it rules or proposes is read before the six.
 2. THE SIX, in the start file's order (germanic, latin, norse, celtic, slavic, greek). Their tables:
    `docs/chair/2026-12-13/nineteenth/house-names-measure-4/TABLE-2.tsv` on `lane/house-names-measure-4-2026-12-13`
    at `189d737e49bc` (germanic, norse, celtic) and `house-names-measure-5/TABLE-2.tsv` on

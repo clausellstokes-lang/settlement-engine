@@ -969,6 +969,21 @@ N-29 POINT 6 (read 10:46 UTC), which rules the Arabic-inspired findings:
   judges (MAP; Wikipedia). The plain words render the chroniclers' idiom; the formal title stays the lord's card's.
 - (d) "Emir's overseer" and "Emir's steward" left as plain names, thin: RIGHT; the NOT FOUND stands as a reading.
 
+N-30 POINTS 5 AND 6 (read 10:51 UTC), which rule the Mesoamerican-inspired findings and correct N-28 point 5 (b)'s
+reason on this seat's judgement:
+- (a) "Agave-wine house" left as a plain name, NOCOUNTER in kind: RIGHT by the rule for such names.
+- (b) The face "the pack-animal trader" in place of "the horse-coper": STANDS THIN, NOCOUNTER in kind (that world had
+  no beast of burden; the house's own plain words). THE CHAIR'S PROPOSAL FROM MEMORY, READ AT ITS ASKING: Q+ "tlameme
+  porters Aztec carriers trade cargo bearers Hassig": that world's goods went on the backs of professional porters
+  (tlamemeh), some 23 kilograms a load, taken on by merchants for their expeditions (MAP; Wikipedia, a TCU exhibit,
+  UNAM papers, a Cambridge Ancient Mesoamerica article; R. Hassig, Trade, Tribute, and Transportation, 1985, its title
+  only). Q- "tlameme hired porters merchants pochteca hiring place market head of porters": no place of hire and no
+  head of porters read; caravans were led by a merchant, markets had their judges (MAP; Wikipedia, a Nahuatl
+  dictionary). "Porters' hall": STANDS THIN (the porters and their hire stand; no hall read). "the porters' master":
+  NOT FOUND (no head's title read).
+- (c) The not-found council houses and the thin NOCOUNTER names left as plain names: RIGHT.
+- Point 6, the corrected reason of N-28 point 5 (b): read; this seat has nothing to add.
+
 ## THE PLAIN COLUMN (N-25 point 7), READ WITH THE FIRST CULTURE
 
 What a blended town and a record of no culture print. THE OLD PHRASES' AGE: "Red light district" is American of 1894
