@@ -56,7 +56,7 @@
  */
 
 import { getSpatialLedger } from '../spatial/distanceRead.js';
-import { priceListGood } from './priceListNames.js';
+import { priceListGoods } from './priceListNames.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { drawDeclared, resolveDeclared, lineText } from '../facts/drawDeclared.js';
 
@@ -131,7 +131,17 @@ function asObject(v) {
  * @returns {ResolvedGood | null}
  */
 export function resolveGood(value) {
-  return priceListGood(value);
+  return resolveGoods(value)[0] ?? null;
+}
+
+/**
+ * Every good a trade entry's price-list rows print (ENGINE STEP 14, (a4)): an entry that names goods, one row a good it
+ * names, read keyed (`priceListNames.js :: priceListGoods`); any other entry, its one row as `resolveGood` reads it.
+ * @param {unknown} value
+ * @returns {ResolvedGood[]}
+ */
+export function resolveGoods(value) {
+  return priceListGoods(value);
 }
 
 /**
@@ -327,12 +337,13 @@ export function deriveMarketPrices({ economicState, worldState = null, settlemen
     const out = [];
     const seen = new Set();
     for (const label of list) {
-      const good = resolveGood(label);
-      if (!good || seen.has(good.id)) continue;
-      seen.add(good.id);
-      // PRICE-NAMES: a row in the label's own words (OWN) reads no band: usual.
-      const band = (good.banded === false ? null : commodityBandForGood(worldState, sid, good.id)) || 'adequate';
-      out.push(deriveMarketQuote({ good, settlementId: sid, band, driftBand }));
+      for (const good of resolveGoods(label)) {
+        if (seen.has(good.id)) continue;
+        seen.add(good.id);
+        // PRICE-NAMES: a row in the label's own words (OWN) reads no band: usual.
+        const band = (good.banded === false ? null : commodityBandForGood(worldState, sid, good.id)) || 'adequate';
+        out.push(deriveMarketQuote({ good, settlementId: sid, band, driftBand }));
+      }
     }
     return out;
   };

@@ -282,4 +282,10 @@ describe('(a2) (i): the world pulse\'s other readers and the regional state read
     expect(fp?.economy.primaryImports).toEqual(['supply.incense', 'supply.candles', 'grain']);
     expect(fp?.economy.custom_import_count).toBe(0);
   });
+  test('the printed price list reads its entries through the door: a row is a good its entry names, a service by the goods\' table prints none, an entry naming no good reads as before (N-7 point 4 (1) (a4); N-57)', async () => {
+    const { deriveMarketPrices } = await import('../../src/domain/display/marketPrices.js');
+    const exportsShown = ['Wild honey', 'Incense and votive candles', 'News and information', 'Medicinal herbs (taxed by occupation)', 'Contraband goods', 'Voss family heirloom daggers'];
+    const m = deriveMarketPrices({ economicState: { primaryExports: exportsShown, primaryImports: [] }, settlementId: 't', exportsShown, importsShown: [] });
+    expect(m.exports.map((q) => [q.label, q.id])).toEqual([['Honey', 'supply.honey'], ['Incense', 'supply.incense'], ['Candles', 'supply.candles'], ['Herbs', 'supply.herbs'], ['Voss family heirloom daggers', 'custom.voss_family_heirloom_daggers']]);
+  });
 });

@@ -99,7 +99,7 @@ export function goodWordOfId(id) {
  * with one mark is. Null where the entry names no good.
  * @param {string} name @returns {readonly string[] | null}
  */
-function goodsOfEntryName(name) {
+export function goodsOfEntryName(name) {
   let s = name;
   for (;;) {
     const goods = goodsOfListName(s);
