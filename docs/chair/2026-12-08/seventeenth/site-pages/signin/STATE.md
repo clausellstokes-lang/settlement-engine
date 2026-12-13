@@ -2693,3 +2693,28 @@ own words stay at its left; a label (none prints) over its field's left edge. An
 every line of the pop-up's three forms (/signin, /register, /reset-password) stays set left.
 AT THE BASE `fe05145a3`: the 24 short-page cases RED, every failing assertion a line's middle (none a box); the two
 "nowhere else" cases green.
+The arm's commit is `d0f673375` (pushed).
+
+### UNIT 2, THE CURE, GREEN (this commit)
+
+THE CHANGE, `src/styles/signinSheet.css` alone: one rule after the closing line's, with its comment: under `.sg
+.sg-signin-sheet` (the sheet SignInSheet draws, used by the three short pages and by no form of the pop-up), the head,
+`.sg-signin-prose`, `.sg-help-line`, `.sg-notice` and `.sg-signin-foot` take `text-align: center`. No component file,
+no word, no field, no button changed. The chair's record read at `a1a22ef188` before this commit: no entry answers the
+measure, so it is built as sent.
+| arm (describe `SIGNIN 17 unit 2`) | base `d0f673375` | cure | plant `onepage` (the rule taken off New password) | plant `popup` (the rule let onto the pop-up: the prose selector without the sheet) |
+|---|---|---|---|---|
+| New password, 6 states x 2 widths | RED (12) | green | RED (12) | green |
+| Verify email, 3 x 2 | RED (6) | green | green | green |
+| Email confirmed, 3 x 2 | RED (6) | green | green | green |
+| nowhere else: the pop-up's three forms stay set left, x 2 | green | green | green | RED (2) |
+Each plant restored, `src/styles/signinSheet.css` sha256 `eaed9a08...71261db4` equal before and after.
+BOXES, OFFLINE (the scratch measure on today's tree and on this one, all 24 state-widths): the 28 fields and buttons
+EQUAL in left, top, width and height; no line's own box moved; 90 lines centred, each line's middle within a pixel of
+the column's.
+GATES BY NAME at this commit: the lane's browser arms whole: **94 passed**; every test file that names `signinSheet`,
+`SignInSheet`, the three pages, `sg-signin-sheet` or `sg-signin-foot`, every test that reads `src/styles` or a
+stylesheet, `authMobileReflow`, the census and the walker (41 files): 472 passed, 2 skipped, 2 failed, each the base's
+own: `phoneChromeFloor.census` (26 rows EQUAL line for line to the base worktree's) and `sourceCitationIntegrity.walker`
+ARM 2 (26 rows EQUAL); `npx eslint` of the spec: clean (no linter reads the stylesheet); the type ratchet: OK (167,
+ceiling 167). No census row moved.

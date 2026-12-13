@@ -78,6 +78,17 @@
 /* the closing line, as prose */
 .sg .sg-signin-foot { margin: var(--space-4) 0 0; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); }
 
+/* THE SHORT PAGES' LINES STAND IN THE MIDDLE (SITE-PAGE SIGNIN 17; the owner's answer, the chair's E-48 point 8 (b), the
+   fourth). The sheet (`.sg-signin-sheet`) is drawn by SignInSheet alone, which the three pages a mail leads to use (New
+   password, Verify email, Email confirmed) and no form of the pop-up does: on them the head (the name line, the heading,
+   the line under it), the lines of words, a notice's words and the closing line are set to the centre, at the desk and on
+   a phone. A field, its own words, a button and a notice's box keep their place. */
+.sg .sg-signin-sheet .sg-signin-head,
+.sg .sg-signin-sheet .sg-signin-prose,
+.sg .sg-signin-sheet .sg-help-line,
+.sg .sg-signin-sheet .sg-notice,
+.sg .sg-signin-sheet .sg-signin-foot { text-align: center; }
+
 /* the other ways in, stacked, the full column */
 .sg .sg-signin-ways { display: flex; flex-direction: column; gap: var(--space-2); }
 
