@@ -21,8 +21,8 @@ joiner's. Sent to the chair at 23:41 UTC.
 | unit | state | commit |
 |---|---|---|
 | 1, the pills worn twice | BUILT | `f3e4cebf51` |
-| 2, two door sites with no row | BUILT | this commit |
-| 3, the meetings' reds | NOT BEGUN | |
+| 2, two door sites with no row | BUILT | `3f9a02ef2a` |
+| 3, the meetings' reds | MEASURED: `organicPeopleTowns` A KEPT STOP, sent 23:52 UTC; the joiner's table not yet standing (read 23:48 UTC) | this commit (STATE alone) |
 | 4, what the joiner's table names beside these | NOT BEGUN | |
 
 ### UNIT 1: THE PILLS WORN TWICE
@@ -46,7 +46,7 @@ point 2 (a), COMMON point 16 (c)).
 
 ### UNIT 2: TWO DOOR SITES WITH NO ROW
 
-MEASURED (23:50 UTC), each file read whole: both ask one door, the Realm's (`doorClosed(DOOR.REALM)`), at one place, the
+MEASURED (23:47 UTC), each file read whole: both ask one door, the Realm's (`doorClosed(DOOR.REALM)`), at one place, the
 threat caption, made conditional by DOORS 27's commit `aec5896d16` (X3), which added no row. While the door is closed the
 clause "; Disasters & Famine is re-judged as your campaign goes on" is the empty string and the caption reads "Each bar
 shows how ready the settlement is for that threat, as judged at the first survey. A longer bar is safer." Nothing else in
@@ -57,6 +57,24 @@ THE CURE, signed in advance: two rows in `tests/helpers/doorSites/works.js`, cur
 neighbour row for the Institutions help ("leaves the living world out, where its words are made"):
 `src/components/new/tabs/DefenseTab.jsx` and `src/pdf/sections/DefenseSecurity.jsx`. Red at the base (1 of 4, these two
 files); green after (4 of 4). No other test reads `works.js`. No product file moves; no plant.
+
+### UNIT 3: THE MEETINGS' REDS (A KEPT STOP, COMMON point 16 kept 1 and 2)
+
+THE JOINER'S TABLE OF RUNS was not on `lane/fifth-join-2026-12-13` when this unit began (read 23:48 UTC: the lane at
+`739d33936a`, its STATE unchanged): `organicPeopleTowns` alone is measured here.
+
+`tests/design/organicPeopleTowns.test.jsx`, red 1 of 9 at the base: "city: the stored players' economicState is not what a
+players' host hands today". MEASURED (23:49 UTC) by a diagnostic put into the test in place, run once by name, and taken
+out, the file's sha256 equal after (`562e48eeeb266a8e...`): of the city's players' `economicState`, ONE field differs,
+`factionWants`: absent from the stored record (and from its owner's state), today the three labels the engine's demand
+pass chose. The stored `primaryImports` equals today's and holds none of the three, so this field alone carries them to
+the players' record. The thorp's stored states keep no `economicState`.
+
+| the two lanes that meet | the line | the cheapest cure, NOT TAKEN |
+|---|---|---|
+| the people's lane (LOOK PEOPLE 3, `823248e580`, the city frozen at 16:20 UTC on 2026-12-12, merge 4) and the trunk (supply's list P, `25d5194d79`, 19:00 UTC on 2026-12-12, merge 1 `430b203cbf`) | `src/generators/steps/economyReconcilePass.js:183` writes `economicState.factionWants`; the players' road hands `economicState` whole | the sample taken again by its own tool (`LOOK_PEOPLE_TOWNS=1`), A STORED SAMPLE: THE CHAIR'S WORD. Whether a players' record should hold the field is of what a page withholds: THE CHAIR'S, not measured further |
+
+No stored sample is taken again; no file but this STATE moves for this unit.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -77,5 +95,7 @@ files); green after (4 of 4). No other test reads `works.js`. No product file mo
 
 1. Clone whole, `npm ci`, check out `lane/join-cures-3-2026-12-13` at its remote tip. Read COMMON-NINETEENTH.md, the start
    file and the paragraphs it points to, then the chair's entries naming this seat or lane, then this file.
-2. Units in order: the table above. Unit 3 waits on the joiner's table for its further files; its first file is
-   `organicPeopleTowns`, whose stored sample's players' record is a KEPT STOP (no sample taken again).
+2. Units in order: the table above. Unit 3's `organicPeopleTowns` is a KEPT STOP sent to the chair at 23:52 UTC: read
+   the chair's ruling on the record (an N entry newer than N-99 naming this seat) before any move of the stored city.
+   Unit 3's further files and unit 4 wait on the joiner's table of runs (FIFTH JOIN 3's STATE): read it again when each
+   begins.
