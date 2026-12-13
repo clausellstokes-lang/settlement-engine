@@ -4728,3 +4728,201 @@ TABLE B (point 8): the 46 units, each with its family and its seat.
 | M4-19 | the Slavic naming lists | F | the lists' reader; the cultures' builder | on signed tables |
 | M4-20 | the Slavic keyword, office and titles | G, C, H | the cultures' builder | the keyword: a measure first; the office waits; the demand row RULED |
 | M4-21 | the Slavic food words | I | the staple's lane | one table first |
+
+- **N-39 THE NAME FORMS' SUCCESSOR SEATED AS A NINTH; THE ENGINE'S BUILD SIGNED, AN UNSTAMPED NATIVE HOUSE READ BY ITS
+  EXACT NAME; THE DRUID'S LIST NARROWED AND ITS HOLDERS SIGNED; THE CELTIC- AND THE GERMANIC-INSPIRED NAMES READ AND
+  RULED; THIRTEEN PLACE WORDS SIGNED; THE WORDS' READER BRIEFED AS A TENTH (written 13:01 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS.
+    - (a) Push 37 put N-38 and NAME FORMS BUILD 4's start file on the remote at 12:52 UTC (`639cab04956c`, the hook's
+      three gates exit 0).
+    - (b) NAME FORMS BUILD 4 SEATED at 12:52 UTC, `session_01FbPLbf3UwxyUpGCpQhqYKG`, by pointer and by guarantee, on
+      `lane/name-forms-build-2026-12-13` at `9162b09f8686`, at its predecessor's close as N-28 point 1 (c) orders.
+      NINE RUN: six builders (the staple's, the engine's, the names' two, the cultures', the name forms') and three
+      readers (the veil's fifth, the houses' second check, the lists').
+    - (c) WORDS CHECK 1 IS BRIEFED BY THIS ENTRY (`prompts/START-WORDS-CHECK-1.txt`; point 8) and is seated as a tenth
+      once it is on the remote, on a reading at 12:42 UTC that shows room for it (point 9).
+    - (d) HOUSE NAMES CHECK 2 nears its line by its own estimate. It reads the Slavic-inspired lean and closes. Its
+      place is filled only by a reader briefed on the record, and only if a reading then shows room (N-28 point 1 (c),
+      N-36 point 1 (a)).
+  - 2. THE ENGINE: BUILD B IS SIGNED, AND ONE SENTENCE OF N-38 IS AMENDED BY NAME (ENGINE STEP 11, the lane at
+    `d8ba7a110bf7`; its STATE and both tables read, its patch read whole by the chair; signed by message at 12:51
+    UTC).
+    - (a) THE BUILD AS THE SEAT MADE IT ON N-38 POINT 2: the makers' table (`src/data/entryMakingHouses.js`, the five
+      entries' houses by catalogue id); the kernel's `makingHousesOf` and `countMakingHouses`; the processor join
+      moved WHOLE AND UNCHANGED into `src/domain/institutions/processorMatch.js` and re-exported from its old home,
+      which is the one change to the writer's file and the road N-38 point 2 (i) allowed; no new edge from the domain
+      into the generators (the layering holder 4 of 4 by the seat's run). Seven cases, red first 6 of 37 at the base,
+      green 37; two plants red (a pair the writer does not write; the first entry alone), each taken out with the
+      file's sha256 equal. THE TIE TO THE WRITER is a walker over every pair of the table, as N-38 point 2 (f) orders.
+    - (b) THE FIGURE DIFFERED, AND THE SEAT HELD ITS PUSH AS ORDERED. By catalogue id alone 13 houses of the five's
+      towns are not counted, because THEY ARE BORN WITH NO CATALOGUE ID: the Smelter 7, the Planar traders 3, the
+      Planar embassy 2, the Sage's quarter 1. They are native houses, not custom ones.
+    - (c) N-38 POINT 2 (e) IS AMENDED BY NAME. Its sentence "a house with no catalogue id is not counted" said more
+      than the chair meant: it was written to keep the custom house out. THE RULE: THE CUSTOM HOUSE IS NEVER COUNTED;
+      A NATIVE HOUSE IS READ BY ITS ID, OR, WHERE ITS BIRTH LEFT IT UNSTAMPED, BY ITS EXACT CATALOGUE NAME. The
+      reason: the processor join the seat moved already reads an unstamped house that is not custom by its name (its
+      own comment names the cascade's additions), so the makers' count and the chains' count read one town the same
+      way; and the makers' reading is the stricter of the two, exact and not by letters. Red first: an unstamped
+      native house is counted and a custom house of the same name is not.
+    - (d) THE FIGURES, SIGNED. By the seat's tool over the 720, read by name as (c) rules, the table equals the
+      chair's row for row (N-38 point 2 (j)): "Alchemical reagents" 6 in all 25 (six of them listed under "Ritual
+      components", the same good and the same producer); "Planar trade access" 12 in 22 and 6 in 2; "Rare texts" 6 in
+      all 12; "Precious metals" 18 in 9, 12 in 13 and 6 in 8; "Raw gemstones" 6 in 5, 12 in 4, 18 in 1, 24 in 2 and 30
+      in 1; no producer of any other good. 104 rates move of 2,967 producers, old beside new in the seat's
+      `data/u8-rate-moves-b-byname.md`. If its measure reads exactly that after (c)'s two cases, it pushes without
+      asking: the build, the moved join and the proofs in one commit.
+    - (e) NAMED, NOT BUILT, two lines each in the class measure's report: WHICH BIRTH LEAVES A NATIVE HOUSE UNSTAMPED,
+      by path and by count over the 720 for every house (stamping at birth would move every reader by id, so it is a
+      row of its own and is named to the owner as an optional follow-up); and HOW A HOUSE AN EVENT HAS IMPAIRED OR
+      CLOSED IS READ by the chains' count and by the makers' count (if the two differ, the case comes to the chair
+      before anything is built).
+    - (f) THEN THE CLASS MEASURE, as N-38 point 2 (k) rules it. A SUCCESSOR, ENGINE STEP 12, is briefed ahead of need
+      (point 11).
+  - 3. THE DRUID'S LIST NARROWED, ACCEPTED, AND ITS HOLDERS SIGNED (SOUTH ASIAN BUILD 5, `a81a3e0bb06e`; the commit's
+    three files read whole by the chair; signed by message at 12:53 UTC).
+    - (a) AS ORDERED BY N-19 POINT 6 (a) AND N-31 POINT 2 (d): the druid's words are held for the Celtic-inspired
+      alone and for a record that names no culture. The Germanic-, the Latin-, the Norse-, the Slavic- and the
+      Greek-inspired print the leaf's grove words, as the five do; the church's list does not move; the archdruid's
+      and the grove elder's honorifics follow the druid's predicate. Red first 2 of 4, green 4 of 4, two plants red
+      and taken out with sha256 equal.
+    - (b) THE FIELD, by the seat's count over 438 births: lines holding a druid's word in those five cultures fall
+      from 543 in 52 towns to 15 in 2; the Celtic- and the Steppe-inspired move none; no view's length moves. The 15
+      that remain are a house's printed name and a goal's phrase, which are the names' lanes' (point (e)).
+    - (c) THE 14 HOLDER CASES IN 8 FILES ARE SIGNED BY THE CHAIR, each old beside new in the seat's STATE: the
+      honorifics' pinned table (ten cells more); one town's cultivation line; one town's forest line (two rows); one
+      town's provision line (two cases); the leaf's five "as stored" cases and its Germanic-inspired services case;
+      the gate's "two predicates agree", which now pins the Celtic-inspired alone for the druid's list and the six for
+      the church's; the seam's planted row. They are pinned again in ONE commit of their own; the 40 reds of the base
+      stay untouched and are counted equal after it.
+    - (d) THE VISIBLE WORDS are in table A, each the owner's to strike.
+    - (e) ROWS THAT FOLLOW. For the names' rows builder: "Druid Circle" prints "Grove Circle" in those five cultures
+      (N-12 point 4's table), with each culture's row. For NAMES BUILD 4: "the druid circle" in a goal is a site of
+      its unit (N-31 point 3 (c)). For the cultures' builder, each an honorific's cell, built with the honorifics a
+      built row needs and not before its leavings: the Latin-inspired first magistrate "Magistrate" (N-38 point 3
+      (a)); the Germanic-inspired free city's "Burgomaster" (point 4 (b)); the Celtic-inspired council's "Elder"
+      (point 4 (a)); and any honorific keyed by the arms school's old face follows "the school's master".
+  - 4. THE CELTIC- AND THE GERMANIC-INSPIRED NAMES, READ BY SEARCH AND RULED (HOUSE NAMES CHECK 2, `03fc1d9bbde4` and
+    `f9be6c9f1aa4`; ruled by message at 12:54 UTC, the same hour as each row came).
+    - (a) THE CELTIC-INSPIRED: 56 names read, 19 stand, 30 stand thin, 2 do not stand, 5 not found. The age asked was
+      early medieval Ireland and Wales, with the Iron Age's druids and sanctuaries the profile keeps; it is not ruled
+      as an age.
+      - The face "the master of arms" IS STRUCK: it prints "the school's master" (N-28 point 5 (d)), as the
+        Norse-inspired now does. ONE FACE FOR THE ARMS SCHOOL in every culture that prints the house as a school.
+      - "Workhouse" prints "Labour house", its face "the labour-house master", as N-38 point 3 (c) said it would
+        unless this section found otherwise.
+      - "Council of the kindreds" with its face "the first of the council" STAYS AS A PLAIN NAME, not found. Its
+        honorific does not stay "Mayor": it prints "Elder".
+      - THE HOSTEL'S FACE prints "the hosteller", the reading's keeper, where it prints "the innkeeper" today, for the
+        house that prints "Hostel" and no other.
+      - "Assembly hall", "Brothels" and "Brothel quarter" stay plain, not found. "Holy well" and "Hillfort" stand
+        thin, each with the reader's note beside it.
+    - (b) THE GERMANIC-INSPIRED: 33 names graded, 17 stand, 13 stand thin, 3 do not stand, none not found. The age
+      asked was the late-medieval German towns, about 1200 to 1500, read from the profile and the table; it is not
+      ruled as an age.
+      - "Merchants' exchange" IS STRUCK (N-22 point 2 (a) amended for this cell): the exchange is a house of 1558 and
+        after. "International trade center" prints "Merchants' hall", the reading's house of the age, and its face
+        prints "the hall master". It waits on its lines where a line says exchange.
+      - The face "the first burgomaster" IS STRUCK, a title of 1818 and after: it prints "the burgomaster", honorific
+        "Burgomaster". It cannot stand twice in a town, since the free city's house and the "Burgomaster and council"
+        are of one exclusive group in the catalogue.
+      - THE BARDIC COLLEGE, by N-18 point 4 (c), the counterpart first: N-24 point 4 (c)'s "College of music stands"
+        IS AMENDED BY NAME. That reader ran no search and this one did, and found this world's own house: the
+        master-singers' song school, a guild with ranks and singing contests. It prints "Master-singers' school", its
+        face "the song master" (not "the school's master", which is the arms school's). It waits on its lines: the
+        stored line's amphitheatre and dormitories are not this house's, and the rows' builder proposes the twins from
+        the reading for the chair's signing.
+      - "Workhouse" prints "Labour house" here too.
+      - The 18 held words of the church and the manor were read and not ruled. Two notes beside them are kept for the
+        owner: the village head's stored word is England's and one rendering of that world's own; the charnel house is
+        that world's own.
+    - (c) THE SIX SO FAR: five sections read (245 names), 11 rows that did not stand, each ruled the hour it came. The
+      Slavic-inspired is read lean before the reader's close. At its close it names which of the six's cells it would
+      have a second reader search again.
+  - 5. THE SOUTH-ASIAN-INSPIRED PLACE WORDS: THIRTEEN CELLS SIGNED, TWO SENT BACK (LISTS CHECK 1, `17bf5a3494c4`; its
+    FOR-THE-BUILDER.md and its section of the report read whole; signed by message at 12:55 UTC).
+    - (a) THE SORT: `src/data/namingData.js`, `south_asian.settlementSuffixes`, 30 words read against the records of
+      about 700 to 1250; 5 stand (4 on recall), 15 leave by a swap each, 10 not found; 59 searches. The leavings are a
+      later age's clipped spellings, a second later spelling of a word the list holds, three words of Persian and one
+      of the Slavs.
+    - (b) THIRTEEN SWAPS ARE SIGNED AS TABLED, in place, the list's length kept (table B). One of them rests on a
+      single reading and is signed as thin. Each is the owner's to strike.
+    - (c) TWO ARE NOT SIGNED: index 11 and index 14, whose swaps each begin with a vowel. The maker joins a town's two
+      halves as they stand (`nameMaker.js :: townNameYielding`), and 29 of the 30 first halves end in a vowel, so
+      those two would print a doubled vowel that neither that world's joining of vowels nor its glides allow. The
+      reader's readings of the two words stand; it is the join that refuses them. It finds a swap that begins with a
+      consonant for each, asked as the claim and as its denial; the chair gave two candidates from memory, unsearched.
+    - (d) "puram" beside "pura": BOTH STAND. The ruled age holds the south with the north, and two peoples' forms of
+      one word, each in the age's own records, are not a second spelling of a later age.
+    - (e) THE BUILD: the cultures' builder, one commit for the list, towns' names moving by count, when the two rows
+      of (c) are signed; if it reaches the unit before then, it builds the thirteen and the two follow.
+    - (f) NAMED FOR THE TOWN HALVES' READER: index 25 stays as not found, and it too begins with a vowel; the first
+      halves were not sorted.
+  - 6. THE STAPLE'S K1 AND K2, READ WHOLE AND ACCEPTED (STAPLE BUILD 8, `d13c0776007c` and `62d7184e11fe`; source and
+    test read by the chair; said by message at 12:56 UTC). As N-33 point 2 (b) and (c) rule them: the town's mill
+    warning with its fix, and the river's suggestion, each read the rows the staple withheld, as the draw gave them,
+    and nothing else of the roster's reading moves. By the seat's count over the 1,245 births: 9 move by the first
+    cause and 32 by the second; the food record and the roster move in none. K2's 12 golden rows wait in the goldens'
+    table with the third cut's 49 and are not taken again before the chair signs that table. Asked of its next STATE,
+    no build: which lines of the writer's file its table would touch, now that the engine's lane has moved the
+    processor join out of it, so that the joiner has it.
+  - 7. THE NAMES' ROWS: THE SAMPLE'S SWAP AND THE TWO CHURCH RUNGS, READ WHOLE AND ACCEPTED (NAMES ROWS BUILD 3,
+    `a482c7410d` and `b1af05b0b1`; the lane at `dd858bb965db`; said by message at 12:56 UTC). The scan's stale sample
+    is swapped in a commit of its own, one line, the property untouched (N-38 point 4). In the South-Asian- and the
+    East-Asian-inspired the two rungs print "Temples", where they printed "Houses of worship", and their two stuck
+    lines print their ruled twins under their own headers (N-36 point 2 (c)). THE LADDER READS ONE WORD AT EVERY RUNG
+    in both cultures. By the seat's field of 120 births: 103 lines in 22 South-Asian-inspired towns and 14 in 4
+    East-Asian-inspired, every one the house's name, and none elsewhere. The six's new rows of points 3 (e) and 4 are
+    handed to it, in N-38 point 3 (d)'s order.
+  - 8. THE WORDS' READER, BRIEFED (WORDS CHECK 1; N-38 point 8 (k)). A reader with the web's search, on a new branch
+    of its own made at the cultures' lane's tip. THE WORDS BESIDE THE HOUSES' NAMES have had no reader that searched:
+    the measures tabled their candidates from recall and from the game's own files. It reads three of N-38 point 8's
+    families for all eleven cultures, one table closed and pushed before the next: FAMILY E, the estate's and the
+    law's words (the unit U3, built for no culture yet), the five first; FAMILY C, every cell of the offices and their
+    honorifics, the cells that wait first, with today's four ruled cells as claims to search; FAMILY I, the food
+    words, one table of a word by a culture. The staple itself is not its to open. A row that does not stand comes to
+    the chair at once and is ruled the same hour. It changes no source and rules no word.
+  - 9. THE COUNT (N-36 point 1 (a), N-37 point 2). A reading at 12:42 UTC, on a running seat, shows the week's use
+    rising at the rate the earlier readings gave. At nine seats, and at ten, the reckoning to 18:00 UTC stays inside
+    the guard; at eleven it is thin. SO A TENTH IS SEATED AND NO ELEVENTH. No reader's place that frees after about
+    16:30 UTC is filled, and at 18:00 UTC six run at most.
+  - 10. THE OWNER WAS SHOWN, in the chat at 12:57 UTC, with no question: the engine's rule amended and why; every cell
+    ruled since the last full word to him, old beside new, the six's and the five's; the druid's words held to one
+    culture; the thirteen place words; the two name-form rulings; the mill warning; in plain words, what the veil's
+    fifth reader found and that it is ordered cured before that lane joins anything; the count; and the two matters
+    that wait on his word with the chair's recommendation for each (the church's words for two cultures; the veil's
+    named limit).
+  - 11. OWED BY THE CHAIR, beyond N-38 point 11: SERVER-VEIL 25's seating at the veil reader's close, its rows'
+    particulars by message alone; ENGINE STEP 12's brief; the brief of the town halves' reader (the lists' reader's
+    successor), with the join's rule of point 5 (c) in it; HOUSE NAMES CHECK 3's brief (what the second check leaves
+    unread, the names that wait on their lines, and the cells it names for a second search); the reading of ENGINE
+    STEP 11's pushed build before its lane joins.
+
+TABLE A (point 3 (d)): the druid's words outside the Celtic-inspired, old beside new, by the seat's field (towns of
+330).
+
+| family | old | new | towns |
+|---|---|---|---|
+| the grove elder's honorific | Grove-Warden, drawn beside Elder | Elder | 50 |
+| the service's name | Druidic consultation | Counsel on the land | 39 |
+| the grove houses' descriptions | senior druids; elder druids | senior grove keepers; elder grove keepers | 36, 10 and 4 by line |
+| the food record's channel | druidic provision | grove provision | 21 |
+| the magic economy's chain notes | Druidic forest management, tending, cultivation; Druids call fish and bless the waters | The grove keepers' forest management, tending, cultivation; Grove keepers call fish and bless the waters | 11, 10, 4 and 5 by line |
+| the archdruid's title and honorific | the archdruid; Archdruid | the grove keeper; Grove Keeper | none born in the field |
+
+TABLE B (point 5 (b)): `south_asian.settlementSuffixes`, the thirteen cells signed, by index counted from nothing.
+
+| index | the cell | the swap | the reader's kind |
+|---|---|---|---|
+| 0 | pur | kheta | a later second spelling of a word the list holds |
+| 3 | nagar | nagara | a later spelling |
+| 6 | ghat | ghatta | a later spelling |
+| 9 | garh | kuta | a later spelling |
+| 10 | kot | kataka | a later second spelling of a word the list holds |
+| 13 | wadi | vataka | a later form |
+| 20 | ganj | hatta | a Persian word |
+| 21 | peth | samudra | a later second spelling of a word the list holds |
+| 23 | mandal | mangalam | a later spelling |
+| 24 | peta | pattana | a later age's |
+| 26 | abad | vasaka | a Persian word; the swap signed as thin |
+| 27 | grad | parvata | a Slavic word |
+| 29 | gram | grama | a later spelling |
