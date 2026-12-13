@@ -55,3 +55,15 @@ A maker's toggle on a REQUIRED row leaves its source `required` (the roster step
 is not required). So a mill a maker forces on in a place whose staple holds no bread grain is still withdrawn: by birth,
 `Mills (2-5)` toggled on in `r2r-town-36` and in `r2r-city-16` leaves no mill standing in either. The test that would
 tell it is the toggle itself (`institutionToggleFor`), not the source. Not built: the ruling names the source.
+
+## N-30 POINT 4 (c): A REQUIRED ROW THAT A MAKER'S TOGGLE REQUIRES STANDS (ruled by message at 10:41 UTC; built 11:04 UTC)
+
+- THE CURE: the same guard reads the toggle where the source reads `required`: a required row whose toggle
+  (`institutionToggleFor`, the step's own reader, at the row's tier and category) requires it stands. A toggle that only
+  allows a row requires nothing and changes nothing. On the same line.
+- RED FIRST: `stapleForcedRowStands`, its new arm on the seat's two births: `Mills (2-5)` toggled on in `r2r-town-36` and
+  `r2r-city-16` (both maize whole) must stand bearing `required`, red 2 at `52a8e842b7`; beside them, the same row only
+  allowed stays withdrawn (a guard, green). Green 9 of 9; beside it `stapleMillBakersByBread`, `stapleWithheldTraceLine`,
+  `stapleWithheldKeepsDraws`, `labelJoins` (38 of 38 over the five files).
+- THE PLANT: the toggle not read (red 2); `assembleInstitutions.js` restored with sha256 equal (`035f8841...2c7f`).
+- THE PROOF over the 1,245, the whole stored record beside `52a8e842b7`: 0 moved (no corpus birth holds a toggle).

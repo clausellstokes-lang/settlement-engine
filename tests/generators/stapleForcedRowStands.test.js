@@ -43,6 +43,27 @@ describe('the Bakers a maker forced on by a toggle stand, whatever the place eat
   }, 60_000);
 });
 
+// N-30 point 4 (c): A REQUIRED ROW THAT A MAKER'S TOGGLE REQUIRES STANDS; a toggle that only allows a row requires nothing
+// and changes nothing. The births are the seat's two (STAPLE BUILD 7, unit 2's find): red on `52a8e842b7`.
+const M = 'Mills (2-5)';
+const toggled = (seed, tier, toggle) => generateSettlementPipeline(
+  { ...configOf(plan.get(seed), DEFAULT_CONFIG, birthConfig), _institutionToggles: { [`${tier}::Crafts::${M}`]: toggle } },
+  null,
+  { seed, customContent: {} },
+);
+const millsOf = (s) => s.institutions.filter((i) => i.name === M).map((i) => [i.name, i.source]);
+
+describe('a required mill row a maker\'s toggle requires stands where the place eats maize whole', () => {
+  it.each([['r2r-town-36', 'town'], ['r2r-city-16', 'city']])('%s', (seed, tier) => {
+    const s = toggled(seed, tier, { allow: true, require: true });
+    expect(mixOf(s)).toEqual({ bread_grain: 0, rice: 0, maize: 1 });
+    expect(millsOf(s)).toEqual([[M, 'required']]);
+  }, 60_000);
+  it.each([['r2r-town-36', 'town'], ['r2r-city-16', 'city']])('%s: a toggle that only allows the row changes nothing', (seed, tier) => {
+    expect(millsOf(toggled(seed, tier, { allow: true, require: false }))).toEqual([]);
+  }, 60_000);
+});
+
 describe("a maker's own row of the Bakers' name stands where the place eats maize whole", () => {
   it('r2r-town-36', () => {
     const s = custom('r2r-town-36');

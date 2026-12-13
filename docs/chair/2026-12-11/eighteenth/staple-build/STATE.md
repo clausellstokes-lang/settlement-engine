@@ -48,11 +48,19 @@ git rev-parse HEAD at seating: 405b1c22f88abf2e9da6ef813b975fd192be33f1
 - THE NAMED TESTS (126 files): 1713 passed, 32 failed, 33 skipped; the reds equal by name to THE BASE, `presumedThings`
   13 lines and `foodExports` 0 as before.
 
+## N-30 POINT 4 (c): A REQUIRED ROW THAT A MAKER'S TOGGLE REQUIRES STANDS: BUILT (`U7-FORCED-PROOF.md`, its last section)
+
+- N-30 point 4 (a) and (b): unit 2 accepted; its table of sources ruled, nothing further built on it.
+- THE CURE: the withdrawal's guard reads the toggle where the source reads `required`. Red 2 at `52a8e842b7` on the seat's
+  two births (`r2r-town-36`, `r2r-city-16`), green 9 of 9; the plant red 2, the file restored with sha256 equal; over the
+  1,245 the whole record moves in 0.
+
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 7)
 
 - VISIBLE WORDS, the owner's to veto (unit 3): NEW "This <tier> lives on rice, and bakes little bread." (40 births); the
   maize sentence on a withheld Bakers row (38 births). Old: no line for a withheld Bakers row.
-- Asked of the chair, not signed: unit 2's table of sources; the forced required mill; unit 3's tie (none in the corpus).
+- Asked of the chair, not signed: unit 3's tie (none in the corpus). Ruled (N-30 point 4): unit 2's table; the forced
+  required mill (built).
 - No golden taken again; no holder pinned again; no stored key added.
 
 ## RESUME PLAN (STAPLE BUILD 7, current at each push)
@@ -61,7 +69,7 @@ A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-7.txt` on the
 section, and STAPLE BUILD 6's RESUME PLAN below (its points 1 and 5 stand: set-up and tools). FIRST read the record for
 every entry newer than N-27 naming the staple: above all the chair's word on unit 2's table of sources and on the
 forced required mill.
-0. DONE AND PUSHED: the base; unit 2; unit 3.
+0. DONE AND PUSHED: the base; unit 2; unit 3; N-30 point 4 (c).
 1. (DONE) unit 3: the trace line of every withheld row (the roster step's `if (!mill) continue;` before `recordTrace`, and
    the cascade's `onStapleWithheld` in `steps/cascadePass.js`); sentences as N-26 point 2 (f) rules them (rice first:
    "This <tier> lives on rice, and bakes little bread."; maize: the maize sentence for the mill's row and the Bakers'
