@@ -646,3 +646,60 @@ A successor starts here alone:
 5. OPTIONAL FOLLOW-UP, named, not built: a twin test over every string literal under `src` (a relationship sentence
    "before a magistrate" moves by the Town hall's twin in the Arabic- and Mesoamerican-inspired, plausibly, but beyond
    the house's own lines).
+
+# NAMES ROWS BUILD 4: STATE (carried on from NAMES ROWS BUILD 3 above)
+
+- **Seat:** NAMES ROWS BUILD 4, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB),
+  the one writer of `lane/names-rows-2026-12-13` from `49edaa3e8dc1`. Start file:
+  `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-ROWS-BUILD-4.txt` on the record at `68aaa6265afb`, its sha256
+  `e9737b94...cf75` matched. COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-3 and -4, this STATE, N-38 to N-40 read whole.
+
+## STEP 1, THE BASE (13:36 to 13:50 UTC)
+
+| check | figure |
+|---|---|
+| the lane read by name | `49edaa3e8dc1` letter for letter; the checkout deepened |
+| `npm ci` | exit 0 |
+| `typecheck:ratchet`, `typecheck:domain:strict`, `lint` | exit 0: 167, 1113, 0 errors (40 warnings) |
+| the ten named files | 390 of 390 |
+| THE FIELD, 120 births, base `41a27bbe1109` against `49edaa3e8dc1` | 317,618 lines; South-Asian-inspired 1137 in 64 towns, East-Asian 278 in 12, Arabic 302 in 12, Mesoamerican 276 in 12; Steppe and Germanic 0 |
+| THE SIX'S BIRTHS, 72 of my own, the same compare | 0 moved in each of the six |
+| reds at the base, by name, all inherited | 20 in 10 files, BUILD 3's list case for case |
+
+THE FIELD'S PLAN, from now on: BUILD 2's 120 births and 72 more, `nr4-<culture>-<size>-<plains|coastal>` for the latin,
+greek, norse, celtic, germanic and slavic cultures at the six sizes (192 in all). Rendered with `sab-render.mjs` as
+BUILD 3's STEP 1 says; compared as a multiset of printed lines per view, both ways.
+
+## UNIT 5, THE STEPPE-INSPIRED (built 13:51 to 13:59 UTC)
+
+The commit after this STATE's base. BUILT: 22 rows, 109 line twins, 8 role words (the commit's message gives them old
+beside new). The reader's twins in both cases; "the great khan" brought to "the khan" in the governor's and the court's
+phrases (N-20 point 5); lengthened where unit 3's test found a reach (as the Arabic-inspired, and "the crown" to "the
+crown governs", which otherwise read the Noble governor's and a message house's lines); "appellate, ecclesiastical"
+written as two twins, so that no replacement opens a word on a group. The reader's "reeve" reads no line and is not
+written.
+
+WAITING ON THEIR LINES, each read in a Steppe-inspired town: the Alehouse pair (ale, brew), Coaching inn (coach),
+Graveyard and Parish burial grounds (church, congregation, consecrated, grave; the stale LEAF_TEST reason retired and
+its constant removed), Burial grounds and charnel house (charnel, bones), Cathedral (10,000+ only) and Great cathedral
+(bishop, cathedral, church), Bardic college (bards, amphitheatre), Gladiatorial school and Colosseum/arena (gladiator).
+FACES NOT BUILT: the alewife, the coaching-inn keeper, the lanista (their houses wait); the castellan, the doge, the
+horse-coper (no renamed house).
+
+A STOP SENT (about 13:54 UTC), NOT A GATE ON THE REST: N-36's two church-rung twins for this culture ("Centralised or
+distributed records of the houses of worship ..."; "Every quarter keeps its own house of worship, ...") red unit 3's
+test 4 cases, "not renamed in steppe": the rungs' ruled cell is today's label, so the door's table holds no Steppe cell
+for them, and the cells test reds a cell equal to today's label. The two lines print as stored until the chair rules.
+
+PROOF: red at `49edaa3e8dc1`'s src data 4 of 324; the ten files 442 of 442 (both walkers green); plants (a twin out 1
+red; a role word out 1 red; the house not withheld 268 red), sha256 equal. No test sample made stale (the scan green).
+THE FIELD, `49edaa3e8dc1` against the unit, 192 births: 172 lines in 7 Steppe-inspired towns, 0 elsewhere both ways;
+every one a renamed house's name, a face, or the house's own line. LINES THAT WOULD DENY A NEW NAME: 35: FOR THE JOIN.
+
+FOR THE CULTURES' LANE (the honorific a built face wants, the reader's `TABLE-2.tsv`, not mine to write): the chief
+judge, the first of the clans, the khan's appointee ("Lord's Agent" stands), the judge, the speaker of the great
+assembly ("Speaker" stands), the master of the hall, the loft boss, the labour-house master.
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES ROWS BUILD 4)
+
+The record at `68aaa6265afb` (13:35 UTC) and again before the Steppe unit: nothing newer than N-40.
