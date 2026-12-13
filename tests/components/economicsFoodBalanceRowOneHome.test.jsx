@@ -96,7 +96,9 @@ describe('the food balance row reads the food record and adds up as printed (ite
   test('a pound of rounding is not printed as a shortfall where the record has none (fr4-thorp-calm-1)', () => {
     const town = birthApp('fr4-thorp-calm-1'); const fs = town.economicState.foodSecurity;
     expect(fs.deficit, 'anchored: the record has no shortfall').toBe(0);
-    expect(fs.dailyProduction + fs.importCoverage + fs.magicOffset, 'anchored: its rounded parts fall a pound short').toBe(fs.dailyNeed - 1);
+    // PINNED AGAIN 2026-12-13 (STAPLE BUILD 4; signed by the nineteenth chair, N-13 point 2): the writer's whole pounds now
+    // add up (N-11 point 7 (b) (i)): old, its rounded parts fell a pound short (15 of 16); new, they make the need (16).
+    expect(fs.dailyProduction + fs.importCoverage + fs.magicOffset, 'anchored: its whole pounds make the need').toBe(fs.dailyNeed);
     const r = rowOf(town);
     expect(r.text, 'the row prints').toMatch(/^Production: [\d,]+ lbs\/day/);
     expect(r.text).not.toContain('imported'); // anchored: the line above finds the row

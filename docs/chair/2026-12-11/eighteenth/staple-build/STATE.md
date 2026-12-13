@@ -83,6 +83,19 @@ git rev-parse HEAD at seating: 6befb08410e69a6e6efdd6c3952ed287c592324c
   1%), it stores 0 viability hooks, and the test's `expect(stated).toBe(settlement.economicViability.plotHooks.length)`
   reads "expected NaN to be +0". Sent to the chair with the unit for signing; not edited.
 
+## UNIT 1 SIGNED (N-13, the chair's message of 05:47 UTC); THE PINS AND THE MOVED CASE (N-13 points 2 and 3): BUILT
+
+- Unit 1 signed as built; the 14 hooks judged right; the band and the prosperity held. One tests-only commit:
+  - `tailDefecon5RecordCures` (R3): `r2s-succession_void-metropolis-3` 2035 to 2034; `r2r-thorp-32` "1 lb/day, not 2" to
+    2 lb/day in both homes, moved to KEEP (the old figure is now the true one).
+  - `economicsFoodBalanceRowOneHome` (fr4-thorp-calm-1): the anchor "its rounded parts fall a pound short" (15 of 16)
+    now "its whole pounds make the need" (16).
+  - `hookTruthAtBirth`: the case asserts the stored count where the form states one and pins the village's line
+    ("△ VIABLE WITH PROVISIONING STRAIN: 1% of daily food need remains uncovered.") where it states none; the count is
+    proved on `village|germanic|mountain|road` ("1 plot hook available", 1 stored).
+  - The three files 29 of 29.
+- NEXT, ordered by N-13 point 4, before U5: the support form's share takes the same home and the same floor.
+
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 4)
 
 - Unit 1's stored figures that move (the chair's to sign under the deferral, shown to the owner): the stored gap 0 to 1
