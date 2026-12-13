@@ -22,6 +22,7 @@ is judged only as plausible or not.
 | culture | forms read | STANDS | STANDS THIN | DOES NOT STAND | NOT FOUND |
 |---|---|---|---|---|---|
 | germanic | 12 | 9 | 1 | 2 (G7 SOVEREIGN; THE "-in" RULE) | 0 |
+| latin | 11 | 6 | 0 | 5 (THE SHARES OF L1 AND L2; L3 "Flavius"; L4 TRADE; L6 NOBLE; THE PAIRING) | 0 |
 
 ## GERMANIC-INSPIRED (`germanic`), CLOSED (08:40 UTC)
 
@@ -164,3 +165,117 @@ THE QUERIES (helper A's are A1 to A44, helper B's B1 to B41, each as run):
 - S3: "Fridericus secundus" OR "Karolus quartus" emperor own charters regnal ordinal contemporary use medieval
 - S4: Nürnberg 1497 women's names suffix -in surnames percentage fifteenth century German women bynames
 - S5: Aloys Schulte Der Adel und die deutsche Kirche im Mittelalter bishops cathedral chapters noble birth proportion
+
+## LATIN-INSPIRED (`latin`), CLOSED (09:05 UTC)
+
+THE FORMS AS RULED: NAME FORMS MEASURE 1's table (its REPORT, LATIN), accepted by N-18 point 5 (a), FOLLOWING ROME by
+point 5 (c), with the emperor's family name borne by anyone by point 5 (b), and the one name alone of N-18 point 3 (c).
+THE AGE read: the Roman world of the late Republic and the Empire, the grant of 212 included. Eleven rows. 66 searches
+by the helpers (A1 to A27, B1 to B39) and two of this seat's own (S6, S7), listed below. One helper met a result page
+that carried an instruction to the reader; it was ignored and nothing of it is here.
+
+| row | the form as ruled | verdict | the claim's readings | the denial's readings | beside it |
+|---|---|---|---|---|---|
+| L0 ONE NAME ALONE | one name alone; countryfolk and labourers; half in a thorp or hamlet down to one in ten in a city | STANDS | slaves and foreigners bore one name (an encyclopaedia's page on Roman naming, MAP; Cheesman, Classical Quarterly 2009, MAP); in late antiquity "Most people made do with a single cognomen" (Salway, Oxford Dictionary of Late Antiquity, MAP) | before 212 a lone name marked "the slave who had only one name" (the encyclopaedia, MAP); first-century citizens "carried three names" (a chapter on Pompeii's name-tags, MAP); softening it: a lone Latin name is no proof of slavery (a Koper study, MAP) | (3) On a free countryman between about 100 BC and AD 212 a lone name reads as a slave's or a stranger's; from the third century it is ordinary. See THE CHAIR'S RULINGS. Queries A1 to A3, A7, A17 to A19, A23, A25. |
+| L1 CITIZEN | praenomen + nomen ("Gaius Terentius") | STANDS (the form, of the late Republic) | two-name men were plebeians "from a less distinguished family" (a history blog, MAP); the cognomen reached the lower classes only in the first century BC, "Gaius Marius and Marcus Antonius had no cognomina" (a reference entry, MAP; the encyclopaedia, MAP) | its share: see the row of the shares | (6) The cognomen "was originally aristocratic" (MAP): praenomen + nomen marks the Republic's plebeian, not the high. Queries A4, A5, A22, A23. |
+| L2 EVERYDAY TWO | nomen + cognomen ("Antonius Balbus") | STANDS (the form, of the Empire) | "the essential elements of the Roman name from the second century onward were the nomen and cognomen" (the encyclopaedia, MAP); in Rome of the late third century Aurelius stands "without a praenomen" (an Oxford database of the cult of saints, MAP) | spoken address used the cognomen alone or praenomen + cognomen (a reference entry; the encyclopaedia, MAP): "everyday" is read as the usual written form | Queries A6, A7, A9, A10, A16, A19. |
+| THE SHARES OF L1 AND L2 | L1 55% of the high and the middling, 35% of countryfolk; L2 10%, none of countryfolk | DOES NOT STAND | the shares fit the late Republic, when "until late in the Republic, non-aristocrats frequently had only the first two" (a teaching site, MAP) | at Lyon every inscribed name had a praenomen until AD 70, 15% lacked one in 70 to 140, "over 50 per cent" in 140 to 250, two thirds by about 300 (a book chapter, MAP, this seat's own search); "of the consuls ... between 260 and 400 only 11 per cent" bore one (Salway, MAP, this seat's own search); the cognomen "seized the role of diacritic name" (Salway, MAP); "vast numbers of new citizens" took Aurelius after 212 (the encyclopaedia, MAP); Kantola and Nuorluoto, Arctos (MAP) | IN ITS PLACE THE READING GIVES: under the Empire nomen + cognomen at every standing, the humble included after 212; praenomen + nomen the late Republic's form, a small share across the whole age. Queries A4 to A6, A9, A12, A15, A16, S7. |
+| L3 THE EMPEROR'S GRANT | "Aurelius" or "Flavius" + a cognomen, borne by anyone and no noble's name (N-18 point 5 (b)); "Aurelia", "Flavia" | DOES NOT STAND ("Flavius"; "Aurelius" stands) | after 212 "large numbers of newly enfranchised people adopted the nomen Aurelius" (the encyclopaedia; Besson, a Neuchâtel thesis, MAP); "the ubiquity of the imperial nomen Aurelius" (Salway, MAP); a papyrus petitioner "Aurelia Thaisus" (a Roman-law site, MAP) | Flavius "restricted to definite categories of Egypt's population, with the name Aurelius being available for the rest" (J. G. Keenan, ZPE 11, 1973, and 13, 1974, through two university pages, MAP, one of them this seat's own search); borne by "all Imperial officials ... and most soldiers" and "not inherited by children or wives" (the encyclopaedia, MAP); "a status designation from the middle of the fourth century" that "dominated the consular lists from the 330s" (an Oxford thesis, MAP); a Cambridge book on Roman Egypt indexes both names as status designations (MAP) | IN ITS PLACE THE READING GIVES: "Aurelius" + a cognomen for anyone after 212; "Flavius", from the fourth century, the mark of a man in imperial service, an official or a soldier, above the Aurelii and not passed to his wife or children; the earlier grants gave the emperor's praenomen with his nomen ("Titus Flavius ..."). "Flavia" for an ordinary woman: NOT FOUND (RECALLED: the women of Constantine's house bore it). (2) The system is documented mainly from Egypt's papyri. (1) Before 212 "Aurelia" reads as a consular house's (RECALLED: T. R. S. Broughton, "The Magistrates of the Roman Republic", 1951 to 1952). Queries B1 to B7, B33, S6. |
+| L4 TRADE | nomen + a trade cognomen for the card's own trade (Faber, Figulus, Sutor); no woman's form | DOES NOT STAND | Faber, Figulus, Pictor and Sutor existed as cognomina (a names site; a Roman history site, MAP); no reading shows one given for the bearer's own trade | an inherited cognomen "only signalled descent from the original holder, not a trait of the current bearer" (a university course page; a reference entry, MAP); Figulus the cognomen of a consular branch of the Marcii, passed even by adoption (the encyclopaedia; Smith's Dictionary, MAP); the trade stood apart, after the name: "Quintus Tiburtius Menolavus, a slaughterer, freedman of Quintus", CIL I² 1604 (a site of translated sources, MAP); "Aristarchus, freedman, / A nomenclator" (a university museum's collection, MAP) | IN ITS PLACE THE READING GIVES: the person's own trade as a word of its own after the name ("Aurelius Felix, shoemaker"); Faber and Figulus only as inherited cognomina with no tie to the bearer's trade. RECALLED: Sandra R. Joshel, "Work, Identity, and Legal Status at Rome" (1992). (3) Occupational epitaphs are of slaves, freedmen and the unprivileged freeborn (Joshel, MAP): the middling, not the high. Queries B8 to B13, B37. |
+| L5 THE HUMBLE | one name + "son of" + the father's ("Felix son of Primus"); "daughter of"; 35% of countryfolk | STANDS ("daughter of" THIN) | peregrine sailors bore "the single name + filiation" (a Heidelberg paper, MAP); the discharge diplomas' "peregrine name-formula" (Dušanić, MAP); peregrini were 80 to 90 per cent of the people in the first two centuries (the encyclopaedia, MAP) | after 212 the new citizens took Aurelius (MAP), but the father's name lasted beside it in Egypt ("Pakysis son of Tesenouphis", a papyrology journal, MAP); "daughter of" is inferred from the formula, no reading of its own | (2) It is the provinces' subject peoples' form, not the Roman citizen's; the table does not say so. (3) 35% of countryfolk fits the provinces before 212, not Italy after 89 BC (RECALLED: A. N. Sherwin-White, "The Roman Citizenship", 2nd ed. 1973). (4) THE UNFREE: the first reader's rule gives them a father's name; a slave bore his own name and his owner's in the genitive ("Eutyches, slave of Atilius Agricola"; Cheesman, MAP), never "son of". Queries A1, A8 to A10, A16, A17, A24. |
+| L6 NOBLE | praenomen + a great gens's nomen + a cognomen ("Lucius Cornelius Vetus"); one gens per noble house; all the noble and a quarter of the high | DOES NOT STAND | aristocrats bore all three names while "non-aristocrats frequently had only the first two" until late in the Republic (a teaching site, MAP, one origin); late, the praenomen lasted among "the most conservative elements of the old Roman aristocracy" (the encyclopaedia, MAP) | "tria nomina was synonymous with Roman citizenship" (the encyclopaedia; a reference entry, MAP); freedmen as "C. Iulius Aug. l." (Classical Quarterly, MAP); Sulla's 10,000 freedmen were Cornelii (a classics bulletin; Smith's, MAP); Valerius "about 8.8%" of a sample of municipal freedmen (a Toronto thesis, MAP); Licinii at Rome "most presumed to be freedmen" (a study of funerary inscriptions, MAP); the senator's title "vir clarissimus" (the encyclopaedia; JRS, MAP); polyonymy, a consul of 169 "with 38 names" (Pflaum, MAP) | IN ITS PLACE THE READING GIVES: a noble house is its gens's nomen AND its own hereditary cognomen, shared by its members ("what mattered most was the antiquity of the branch", a reference entry, MAP: the Cornelii Lentuli); under the Empire more names and the title "vir clarissimus". A great gens's name alone did not mark the great. The first reader's declared departure is confirmed as one. Queries B14 to B22, B38. |
+| THE WOMAN'S FORMS | no praenomen; a feminine nomen + a feminine cognomen ("Domitia Crispa"); sisters Maior and Minor or by number; "daughter of" | STANDS | "By the end of the Republic, the majority of Roman women either did not have or did not use praenomina" (the encyclopaedia; Allen and Greenough's grammar, MAP); "at the close of the Republic cognomina were used with names of women" (a reference entry, MAP); Kantola and Nuorluoto (Arctos, MAP); number names (Aemilia Tertia; Kajanto, Arctos, MAP) | women of the Republic were "identified by their nomen alone" (MAP); Mommsen held that women had praenomina, "seldom used" (MAP, weak); Maior and Minor: "by the imperial period ... not the rule" (the encyclopaedia, MAP, one origin) | (1) An L1 woman with a cognomen is the Empire's; a woman of the Republic bore her nomen alone. (4) A man's cognomen in "-a" goes onto a woman unchanged in the samples ("Licinia Pansa", "Fulvia Merula"); the age made a daughter's "-ina" ("Messalina was the daughter of Messala", MAP, thin). Under the Empire a woman went by her cognomen ("Claudia Severa signed her personal letters simply 'Severa'", a heraldic society's guide, MAP). Queries A11 to A14, A26, A27, B35, B36, B39. |
+| THE MARK OF A GENERATION | "the Younger" on about one in twenty-five, "the Elder"; no number on a ruler | STANDS | Cicero's own "Cato Maior" (a classics site; editions, MAP); sisters "maior and minor ... or prima, secunda, tertia" (the encyclopaedia; Allen and Greenough, MAP); "pater" or "filius" added to the filiation (Salomies, Arctos, MAP); "Naevius Felix iunior" (MAP) | no reading calls the epithets later (NOT FOUND); a ruler's number "a modern creation", begun "in the 1100s" (the encyclopaedia; a numismatic society's note; a Cambridge chapter, MAP) | "The Elder" and "the Younger" are the English for maior and minor, senior and iunior. Fathers and sons were often left unmarked beyond the filiation ("L. Scribonius L. f. Libo" for both, MAP). Queries B25 to B30. |
+| THE NOBLE PAIRING | three names of a great gens imply nobility; the emperor's nomen does not; famous men's names leave | DOES NOT STAND (with L3 and L6) | the Cornelii "one of the greatest patrician houses" (the encyclopaedia; Smith's, MAP): true of the houses, not of the names' bearers | as L6 for the great gentes; as L3 for "Flavius"; "Balbus took the nomen Cornelius" when made a citizen (Smith's, MAP); Valerius, Claudius and Julius "quite common" in the fourth century (Cranford, 2012, MAP) | (6) With Licinius and Cornelius in the pools the kept cognomina rebuild real men: Licinius Macer Calvus, Licinius Macer the annalist, Lucius Cornelius Balbus, Gaius Cornelius Gallus, the Cornelii Merulae (the encyclopaedia; Smith's; a university page, MAP). (4) Calvus "bald-headed" and Balbus "Lisper" were hereditary and "a source of aristocratic pride" (MAP), not mockery. Queries B18 to B24. |
+
+(5) THE NAMES BESIDE THE FORMS (the lists are the cultures' readers'). The women's names are real feminine nomina and a
+Roman woman's own name (Flavia and Aurelia lean imperial). The praenomina Aulus, Gnaeus, Lucius and Tiberius are of the
+age, among "about eighteen" (the encyclopaedia; Salway, JRS 1994, MAP; RECALLED: Olli Salomies, "Die römischen
+Vornamen", 1987). "Hostus", which the first reader moves to the praenomina, was "obsolete by the 1st century BC" (the
+encyclopaedia only, MAP, thin); "Mamercus" was an Aemilian house's (thin). "Vibius" stands in the samples both as a
+praenomen and as a nomen. "Tiberius Valerius": the Valerii "favoured Publius, Marcus, Manius, and Lucius" (thin). The
+cognomina are real Latin cognomina (RECALLED: Iiro Kajanto, "The Latin Cognomina", 1965); Pansa and Merula are a man's.
+
+THE CHAIR'S RULINGS, READ (COMMON point 13).
+- N-18 POINT 5 (b), the emperor's family name borne by anyone: RIGHT FOR "Aurelius" after 212, WRONG FOR "Flavius" from
+  the fourth century (L3).
+- N-18 POINT 5 (c), the Latin-inspired follow Rome: the ruling stands, but the table's Rome is not one age. Its 55% of
+  "Gaius Terentius" is the late Republic's and its "Aurelius" and "Flavius" are the third and fourth centuries': one
+  town of the table holds names some three centuries apart. Which Rome is the chair's to rule; the readings place
+  each form in its own centuries (rows above).
+- N-18 POINT 3 (c), the one name alone: before 212 a lone name on a free countryman reads as a slave's or a
+  stranger's; in late antiquity it is ordinary (L0).
+- N-18 POINT 5 (d), a quarter of the high as a great gens's younger child: no source gives a share; it falls with L6.
+
+RECALLED, not counted: as named in the rows; with Benet Salway, "What's in a Name?" (JRS 84, 1994).
+
+THE QUERIES (helper A's are A1 to A27, helper B's B1 to B39, each as run):
+
+- A1: Roman slaves bore only one personal name, no nomen, owner's name in genitive on inscriptions
+- A2: was a single name alone a sign of slave or foreigner status, free Roman citizen always had a gentile name
+- A3: late antiquity Romans known by a single name, tria nomina abandoned fourth century, Salway onomastic practice
+- A4: Republican plebeian families without cognomen, praenomen and nomen only, Gaius Marius Marcus Antonius
+- A5: praenomen lost importance under the Empire, cognomen became the individual's distinguishing name, praenomen omitted from inscriptions
+- A6: imperial Roman everyday usage nomen plus cognomen without praenomen most common two-name form
+- A7: Romans in daily life called by cognomen alone, not by nomen and cognomen together, imperial period
+- A8: peregrini non-citizen naming formula personal name and father's name filius, provincial inscriptions before 212
+- A9: Constitutio Antoniniana new citizens took the nomen Aurelius, peregrine patronymic naming disappeared after 212
+- A10: papyri third century Aurelius with patronymic "son of" after 212 Egypt naming continued
+- A11: Roman Republic daughters known only by feminine form of father's nomen, sisters told apart as Maior Minor or Tertia
+- A12: when did Roman women begin to bear a personal cognomen, late Republic early Empire women nomen and cognomen
+- A13: Roman women's numeral names Secunda Tertia were they birth order or ordinary cognomina in imperial inscriptions
+- A14: Roman women praenomina existed, women did have personal first names Paulla Gaia Tertia, against the idea women had no praenomen
+- A15: by the first century AD almost all Roman citizens had a cognomen, men without cognomen became rare in imperial epitaphs
+- A16: after 212 provincials became Aurelius plus their former single name as cognomen, Aurelius Felix type names common people
+- A17: Latin epitaph formula slave name followed by master's name in genitive and "ser." abbreviation, e.g. Felix Caesaris servus
+- A18: rural poor Roman countryside free peasants coloni names on inscriptions, did humble free countrymen use single names
+- A19: fourth century Christian epitaphs in Rome mostly give the deceased a single name without nomen
+- A20: Vibius as a praenomen of Oscan origin, rarely used at Rome, more often a gentile name (gens Vibia)
+- A21: Roman masculine cognomina ending in -a such as Pansa, Merula, Agrippa, Galba, Sulla, first declension masculine surnames
+- A22: Kajanto Latin Cognomina spread of cognomina among freeborn lower classes late Republic, citizens without cognomen proportion
+- A23: "duo nomina" praenomen gentilicium sine cognomine titulus aetas
+- A24: non-citizen provincial women on Latin tombstones named with single name and father's name "filia", peregrine women's nomenclature
+- A25: Pompeii graffiti people named by single names, free citizens informally called by one name, not only slaves
+- A26: is "Maior" and "Minor" for Roman sisters a modern historians' convention rather than ancient usage, Antonia Maior Agrippina Maior naming
+- A27: late Republic Roman women known by nomen alone without cognomen, Terentia Fulvia Clodia Servilia
+- B1: after AD 212 Constitutio Antoniniana newly enfranchised took the nomen Aurelius
+- B2: Flavius not an ordinary name but status designation for imperial servants soldiers officials fourth century Keenan
+- B3: Keenan "Flavius and Aurelius" status designations later Roman Egypt ZPE women Flavia
+- B4: late Roman papyri women styled Aurelia; was Flavia used for wives of Flavii status designation
+- B5: Aurelius designation lower status than Flavius Byzantine Egypt peasants villagers Aurelii
+- B6: Flavian emperors grants of citizenship new citizens Titus Flavius first century provincials nomen
+- B7: late antique women name Flavia rarely borne; Flavius dignity not passed to wives or children; empresses Aelia
+- B8: Latin cognomina from crafts and occupations Faber Figulus Sutor Pictor Kajanto Latin Cognomina
+- B9: Roman epitaphs record the deceased's job as a title after the name e.g. faber tignarius, not as part of the name; Joshel Work Identity Legal Status
+- B10: occupational cognomen inherited in Roman families did not mean the bearer practised the trade Figulus Pictor Sutor
+- B11: Latin inscriptions occupational title following personal name "faber tignarius" epitaph freedman example
+- B12: cognomen Faber or Sutor in inscriptions borne by people whose recorded occupation differs; occupational cognomina slaves freedmen frequency
+- B13: Roman inscription "sutor" OR "lanius" OR "faber" written after the freedman's name occupation epitaph translation
+- B14: three-part Roman name praenomen nomen cognomen a sign of aristocratic noble birth Republic
+- B15: tria nomina the badge of every Roman citizen including freedmen; Salway "What's in a name" JRS 1994
+- B16: imperial senators polyonymy long strings of names; title clarissimus vir marked senatorial rank later empire
+- B17: Roman aristocrat with dozens of names consul AD 169 Pompeius Senecio polyonymy elite display of ancestry
+- B18: noble gentile names Cornelius Valerius held by patrician aristocracy imperial senate descendants of old Republican nobility
+- B19: most frequent nomina in Latin inscriptions of the Empire Iulius Claudius Flavius Aurelius Valerius Cornelius commonness freedmen descendants
+- B20: Sulla freed ten thousand slaves who took the name Cornelius Cornelii Appian
+- B21: "Valerius" among the most common nomina under the Empire; Cornelius and Licinius widespread among ordinary citizens not descended from the patrician house
+- B22: Roman cognomina from physical traits Calvus bald Balbus stammering Crispus curly-haired Macer thin meaning not insulting hereditary
+- B23: Licinius Calvus orator poet friend of Catullus; Licinius Macer historian his father
+- B24: Cornelius Balbus, Cornelius Gallus prefect of Egypt, Cornelius Merula consul 87 BC famous Cornelii cognomina
+- B25: how Romans told apart father and son with identical names maior minor senior iunior Cato Maior Cicero
+- B26: Roman emperors had no regnal numbers; numbering monarchs a later medieval practice; "Theodosius II" modern convention
+- B27: "Theodosius iunior" OR "Valentinianus iunior" late Roman sources younger emperor of the same name
+- B28: Latin inscriptions "senior" and "iunior" added to names to distinguish father and son of the same name Roman epigraphy
+- B29: "the Elder" "the Younger" Pliny Seneca epithets are modern English conventions not used by the Romans themselves
+- B30: Cicero calls his dialogue "Cato Maior" in De Amicitia; ancient use of maior and minor to separate two famous men of one name Africanus minor
+- B31: how many Roman praenomina were in regular use late Republic roughly eighteen list Appius Aulus Decimus Gaius Gnaeus Kaeso Manius Numerius Servius Spurius
+- B32: praenomen Hostus archaic obsolete early Rome Hostus Hostilius rare; Mamercus praenomen used only by the Aemilii
+- B33: praenomen fell out of use third and fourth centuries AD Roman names cognomen became the personal name
+- B34: Mamercus praenomen Aemilii Lepidi Mamercus Aemilius Scaurus consul AD 21 restricted to one family
+- B35: Roman women known only by the feminine form of the family nomen Cornelia Julia Tullia sisters Maior Minor Tertia late Republic
+- B36: imperial-era Roman women usually bore a cognomen as well as nomen e.g. Vipsania Agrippina, Domitia Lucilla; women's own name was the cognomen
+- B37: Marcius Figulus consul 162 BC hereditary cognomen Figulus; Nigidius Figulus; Fabius Pictor family surname
+- B38: Roman patrician gentes each used a restricted set of praenomina; Claudii rejected Lucius; which praenomina the Cornelii and Valerii used
+- B39: daughters' cognomen from father's masculine -a cognomen Agrippa to Agrippina, Messalla to Messalina feminine forms Roman women
+- S6: late Roman Egypt papyri "Flavius" marks imperial service soldiers officials while "Aurelius" ordinary citizens status designation
+- S7: decline of the praenomen in Roman imperial inscriptions second third century cognomen became the individual name statistics

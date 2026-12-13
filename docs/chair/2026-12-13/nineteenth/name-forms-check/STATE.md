@@ -33,10 +33,27 @@ matched. Times are from `date -u`.
   low for bishops. A mockery among the samples' given names ("Xantippa") named for the cultures' reader. The record
   read again at 08:28 UTC: still `0d2bfc9ad1e6`, nothing newer than N-19.
 
+- GERMANIC PUSHED at `38fd594e9d77` (08:31 UTC), the hook's gates passed; the push line sent.
+- LATIN-INSPIRED, closed 09:05 UTC: 11 rows; 6 STAND, 0 STANDS THIN, 5 DO NOT STAND (the shares of L1 and L2; L3
+  "Flavius"; L4 TRADE; L6 NOBLE; the pairing, which falls with L3 and L6), 0 NOT FOUND. The five rows sent to the
+  chair at 08:50 UTC and written in `FOR-THE-BUILDER.md`. Beside the chair's rulings: N-18 point 5 (b) wrong for
+  "Flavius"; N-18 point 5 (c)'s Rome is not one age in the table.
+- THE RECORD read at 08:52 UTC, `25d454bdc737`: N-20 point 14 RULED the two Germanic finds (the sovereign bears the
+  given name alone under the title, a number for half the kings and no queen; "-in" at every tier for three in ten);
+  N-21 point 3 RULED the two readings beside the rulings (one name alone one in ten in a town, one in twenty in a city;
+  three in four of the bishops' faces a noble form). N-20 point 2 rules the Arabic- and the Steppe-inspired forms and
+  says this seat reads them too. Nothing there on the Latin-inspired forms.
+
 ## NOT DONE
 
-In the start file's order: latin, norse, celtic, slavic, greek; east_asian, south_asian, mesoamerican; arabic, steppe
-(these two after the chair's ruling of them is on the record).
+In the start file's order: norse, celtic, slavic, greek; east_asian, south_asian, mesoamerican; arabic, steppe (these
+two after the chair's ruling of them is on the record).
+
+HOW A CULTURE IS DONE HERE (for a successor): the helpers' rules are in this session's scratch and are lost with it;
+they say, in short: two searches at least for every form, one the claim and one the denial, in the helper's own words;
+log every query and the summary's own words; count origins; grade MAP or RECALLED; propose a verdict. Two helpers a
+culture, the forms split between them; this seat reads both returns, searches again where a row is in doubt, judges,
+sends what does not stand, writes the section, pushes.
 
 ## RESUME PLAN
 
