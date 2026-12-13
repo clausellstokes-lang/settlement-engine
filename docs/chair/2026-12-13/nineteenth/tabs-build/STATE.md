@@ -332,3 +332,58 @@ THIS SEAT CLOSED after unit 7, with the remote equal to its head. Units 6 and 7 
 4. A UNIT 8 EXISTS ONLY IF AN ENTRY OF THE CHAIR'S NAMES IT.
 5. NOT BUILT: the optional follow-up under FOR THE OWNER'S SIGNING; and TABS BUILD 2's plan's item 4.
 6. A plant is restored from a byte copy taken before it, and the file's sha256 read equal.
+
+# TABS BUILD 4
+`git rev-parse HEAD` at seating: fea0c358a41414bb3392f640bbae2940cf23829f, the tip of `lane/tabs-build-2026-12-13` read by name at seating, my checkout equal to it letter for letter; the record at 58649b936295.
+
+Seated by the chair's message; start file `prompts/START-TABS-BUILD-4.txt` on the record (sha256 6d4d731e...867dc, equal), read whole with
+`COMMON-NINETEENTH.md` and, by its pointers, `START-TABS-BUILD-3.txt`, `-2.txt` and `-1.txt`. Bound since 20:23 UTC by N-77 point 2 (a),
+(b) and (d), read on the record at 87abd6f1038c: units 8 to 11 as worded, each cure with its one arm. Every time here is UTC, from
+`date -u`, on 2026-12-13. Every particular of a find or a case reached this seat by message, or went to the chair by message; none is
+written here.
+
+## THE FINDS
+- V11 FIND 1 (unit 8): CURED.
+- THE V7 FIND (unit 9): OPEN.
+- V11 FIND 2 (unit 10): OPEN.
+- V9, the comments (unit 11): OPEN.
+
+## STEP 1, THE BASE (19:54 to 20:00 UTC)
+- `npm ci` exit 0. The three push gates through gate-tail: type ratchet exit 0 (167, ceiling 167); domain strict exit 0 (1113,
+  ceiling 1113); lint exit 0 (0 errors, 40 warnings).
+- The arms of units 1 to 7, by name, one run, 45 of 45: `liveCardReadsItsPage` 19; `unaffiliatesOnAReadersPage` 7;
+  `relationshipsPartnerReadsThePage` 3; `simulationRailReadsThePage` 2; `sessionNoticesReadThePage` 3; `campaignPartsReadThePage` 4;
+  `openingTabReadsThePage` 7.
+- My first message to the chair was labelled 20:10 UTC; it was sent at 20:00 UTC.
+
+## UNIT 8, V11 FIND 1
+- THE GUARANTEE (N-16): ON A READER'S PAGE EVERY PART OF A DOSSIER'S PAGE DRAWS FROM THE RECORD THE PAGE IS HANDED AND NOTHING
+  ELSE. On the maker's own page a part reads as today.
+- THE ARM, `tests/security/dailyLifeReadsThePage.test.jsx`: the Daily Life tab; both faces of a shared page and the players' link,
+  every group and tab walked, the page's text and attributes in the states of the app's own store it makes against an empty store;
+  the maker's own page the control. RED AT THE BASE, 3 of 4 failed, the control green (20:01 UTC); 4 of 4 at the cure.
+- THE CURE, one line of `src/components/new/tabs/DailyLifeTab.jsx`, changed in place, no line moved (73): on a reader's page
+  (`publicDossier || playerView`) the tab reads no daily-life account of the app's own store.
+- THE PLANT, RED against the arm (3 of 4): line 73 returned to its base text; the file restored from a byte copy, its sha256
+  0ee1e8572bad read equal.
+- THE NAMED RUN AT THE CURE (20:02 to 20:23 UTC), the 89 test files that name `DailyLifeTab` or `aiDailyLife`, the arm among them:
+  1448 of 1451. The three reds are the base's own as TABS BUILD 3 names them: `phoneChromeFloor.census` (1), `proseNumerics` (1; no
+  row names a changed line), `styleShorthandLonghand.walker` (1).
+
+### VISIBLE LINES THAT MOVE, old beside new (the owner's to veto)
+- On a reader's page, both faces and the players' link: old, the Daily Life tab could print a daily-life account the app's own
+  store held; new, it prints as an empty store prints it. No other line moves.
+- On the maker's own page nothing moves (the control).
+
+## FOR THE JOINER (this seat)
+- `src/components/new/tabs/DailyLifeTab.jsx` 73: old `const aiDailyLife = useStore(s => s.aiDailyLife);`, new
+  `const aiDailyLife = useStore(s => (publicDossier || playerView ? null : s.aiDailyLife));` and a comment.
+
+## RESUME PLAN (TABS BUILD 4's; a successor, on any account, starts here with the guarantees alone)
+1. Fetch the record; read the chair's entries newer than N-80 that name this seat or this lane. A ruling there binds first.
+2. Check the branch's remote tip equals HEAD. Run the arms of units 1 to 8 by name, each through `sh scripts/gate-tail.sh npx vitest
+   run`, with the figures above.
+3. Units 9, 10 and 11 as the start file and N-75 point 1 word them, unit 9 under the widening of N-77 point 5. With no message in
+   context, find each part from its guarantee's sentence by execution, send what you find to the chair by message only, and wait for
+   its ruling before you cure.
+4. A plant is restored from a byte copy taken before it, and the file's sha256 read equal.
