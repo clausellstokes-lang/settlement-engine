@@ -14,7 +14,7 @@ A builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the e
 | writerReach by the report door | judged 12,858, LIT 710, LIT-NAME 10,729, DARK 1,419 (reviewable 393); 157 lines, sorted md5 `279236bc307a3f94b521069f3dc53437`: equal |
 | Ratchet; strict; lint | 167 (167); 1113 (1113); 0 errors (40 warnings) |
 
-## THE REGISTER'S UNIT (E-147 point 4 (a); N-25 point 2 (b)): THE TABLE, MADE IN A WORKTREE, NOTHING OF THE REGISTER COMMITTED; AWAITING THE CHAIR'S WORD
+## THE REGISTER'S UNIT (E-147 point 4 (a); N-25 point 2 (b)): THE TABLE, MADE IN A WORKTREE, NOTHING OF THE REGISTER COMMITTED; SIGNED AND LANDED (below)
 
 THE TABLE AND THE DIFF: `data/u7-register-table.md` (every row by identity and signing; how the diff was made; what the walker reads after) and `data/u7-register.patch.txt` (inert; `git apply` it at `f81b803443`). Tools: `tools/u7-live-cohort.mjs` (the walker's own `measure`, `liveViewOf`, `compareDark`, `cohortOf`), `tools/u7-register-table.mjs`. The register itself, `scripts/.writer-reach-baseline.json`, is NOT changed on the lane.
 
@@ -27,21 +27,35 @@ THE TABLE AND THE DIFF: `data/u7-register-table.md` (every row by identity and s
 | The bank | 1,366 to 1,379. BY HAND: `--write` refuses while 85 are unbanked; `--rebank` rebuilds every field. Checked by content: every other field equal, no kept row changed |
 | After (the worktree) | the report door 0 lines, exit 0; the walker red 7 of 52 (md5 `68261d6560637f4ece1d034a15ef45b6`): green "every DARK identity is REGISTERED or BANKED" and "THE MUTANT REDS"; "the banked cohort is exact" still red by two stored figures, below |
 
-FOR THE OWNER'S SIGNING, NOT MOVED: `population.dark` 1406 to 1419 and `reviewableDarkCount` 395 to 393 in the same file, held by "the banked cohort is exact". NAMED, NOT BUILT: what banking an identity keyed by a good's id on a town's record as one kind would take (the table file's last paragraph).
+FOR THE OWNER'S SIGNING, NOT MOVED BY THIS TABLE (signed at 10:01 UTC and moved, below): `population.dark` 1406 to 1419 and `reviewableDarkCount` 395 to 393 in the same file, held by "the banked cohort is exact". NAMED, NOT BUILT: what banking an identity keyed by a good's id on a town's record as one kind would take (the table file's last paragraph).
 
-## RESUME PLAN (ENGINE STEP 10, AT THE REGISTER'S TABLE; written 09:54 UTC; a successor starts here alone)
+## THE REGISTER LANDED (the chair's message of 10:01 UTC, on the record as N-28; BUILT, two commits)
 
-PUSHED BY THIS SEAT: this docs commit (the table, the inert diff, the tools, this STATE). Nothing of the product or the register committed.
+The chair read the diff by content and signed it to land as the patch has it, made by hand; and signed the two stored figures to move in a commit of their own (the stored copy of the population the signed bank makes, 1,379 banked and 40 registered being 1,419; N-24 point 2 (b) signed the live figures as held).
 
-Read COMMON-NINETEENTH, `prompts/START-ENGINE-STEP-10.txt`, this section and ENGINE STEP 9's whole. `npm ci`. Worktrees outside the repository with `node_modules` linked. FETCH THE RECORD FIRST: the chair's word on the register's table (an N entry newer than N-25 naming ENGINE STEP 10).
+| Commit | What | The walker after (red of 52) |
+|---|---|---|
+| `4570305b2` | the bank alone, the patch applied (sha256 `96c9d020...`, equal to the worktree's), a dated note in the message | 7 (md5 `68261d65...`); the report door 0 lines, exit 0 |
+| `ae3742fcf` | `population.dark` 1406 to 1419, `reviewableDarkCount` 395 to 393; two lines, nothing else | 4 (md5 `b0c6d910b5f3c591708668fe2a9e8ff5`): "the banked cohort is exact", "THE SWAP MUTANT" and "THE GROWTH LAW IS EXECUTED" green (the last two read the same `population.dark`, the walker's lines 1174 and 1193; no third stored figure) |
+
+THE FOUR THAT STAND (E-128 point 2 (b): raised at the release's last close; a rebank under a charter is the owner's): "the producers ran" (the stored shape count 1746 against 1755 live); "the frozen shapesDigest EQUALS" (stored `e5a7c99d...` against `04e4f5aa...` live) and "the lit arm changes no draw" (the same digest); "the surfaceReach grammar round-trips" (`stressTypes on _config` absent from the stored surfaceReach, since ENGINE STEP 1). Each waits on a stored corpus figure, not the bank. The named-not-built line accepted as named (the chair's point 5).
+
+## UNIT 3: THE WRITERS OF THE ENTRIES THE LOOSE MATCH LENT CHAINS TO, A MEASURE (N-25 point 2 (c); sent by message; it asked nothing)
+
+`tools/u7-lent-writers.mjs`, `data/u7-lent-writers.md`: the 720, every export entry of the seven goods (676), its writer by execution (the town's own `deriveExportsFromChains` rebuilt from its record, then with the chains, the resources or each one house taken away; the service exports by their houses); 0 entries not reproduced. "Sacred wood" and "Ritual components": THE LAND ALONE (the ancient grove, no house asked, 286 towns each), so by the chair's rule the floor rate stands and nothing is built. "Alchemical reagents" (the Alchemist quarter 19, shop 6), "Planar trade access" (the planar embassy and traders, 24), "Rare texts" (the Sage's quarter 11, one of several 1), "Precious metals" (the Smelter 15, the Mine (open cast) 6, one of several 9) and "Raw gemstones" (the Mine 12, open cast 1): A HOUSE WRITES THE ENTRY, so that house is the producer and its pairs are the chair's to rule. Named for the chair: no catalogue row makes `rare_texts` or `precious_metals` (no ground gives the latter: the deposit gives `precious_ore`); `alchemist_shop`'s row names no reagents. "(taxed by occupation)" is the stress `occupied`, no writer of its own.
+
+## RESUME PLAN (ENGINE STEP 10, AFTER UNIT 3; written 10:22 UTC; a successor starts here alone)
+
+PUSHED BY THIS SEAT: the base and the register's table (`0e8994ca3`); the register (`4570305b2`); the two figures (`ae3742fcf`); unit 3 with this STATE. Nothing unpushed.
+
+Read COMMON-NINETEENTH, `prompts/START-ENGINE-STEP-10.txt`, this section and ENGINE STEP 9's whole. `npm ci`. Worktrees outside the repository with `node_modules` linked. FETCH THE RECORD FIRST (N-28 and anything newer naming ENGINE STEP 10).
 
 NEXT, IN ORDER:
-1. ON THE CHAIR'S WORD: `git apply data/u7-register.patch.txt` at the lane's tip (check it still applies and that `tools/u7-live-cohort.mjs` still gives the same 72 and 85), the walker by name (red 7 of 52, md5 `68261d65...`), the report door (0 lines), the three gates; commit the register alone and push. With the chair's word on the two stored figures, they go in the same commit or one of their own, as ruled.
-2. THE WRITERS OF THE ENTRIES THE LOOSE MATCH LENT CHAINS TO, A MEASURE (N-25 point 2 (c)): a table by message; it asks nothing.
-3. (a3) THE FINGERPRINT, ALONE, A MEASURE FIRST: its own message for signing.
-4. (a4), (a5), then (b) and (c), each on the chair's word.
+1. (a3) THE FINGERPRINT, ALONE, A MEASURE FIRST (N-7 point 4 (1) (a3)): `structuralFingerprint :: tradeGoodIdList` read through the door; how many of the 720 move; every pin or golden that holds a fingerprint, named and not taken again; what reads a fingerprint and what a changed one does there. Its own message for signing.
+2. (a4), (a5), then (b) and (c), each on the chair's word.
+3. FOR THE CHAIR TO PLACE: the lent chains' pairs where a house writes the entry (unit 3's table); the channel's identity; the two optional follow-ups.
 
-EVERY PUSH (until the register lands): the 26 files (1,118 passed, 14 failed), both md5 (`88bdbb35...`, `926ae756...`), writerReach by the report door (judged 12,858, DARK 1,419, 157 lines, md5 `279236bc...`), ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red (N-20 point 8); no equal head is pushed.
+EVERY PUSH (from `ae3742fcf`): the 26 files (1,123 passed, 9 failed: writerReach 4, observedShapeReaders 5), the failure titles' md5 (writerReach `b0c6d910b5f3c591708668fe2a9e8ff5`, observedShapeReaders `926ae756...`), writerReach by the report door (0 lines, exit 0; judged 12,858, LIT-NAME 10,729, DARK 1,419, reviewable 393), ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red (N-20 point 8); no equal head is pushed.
 
 # ENGINE STEP 9
 
