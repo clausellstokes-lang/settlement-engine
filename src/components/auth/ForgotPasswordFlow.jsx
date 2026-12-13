@@ -128,7 +128,8 @@ export default function ForgotPasswordFlow({ onBackToSignIn, sheet = false }) {
     }
   };
 
-  const onEnter = (handler) => (e) => { if (e.key === 'Enter') handler(); };
+  // While a request waits, Enter sends nothing more, as the disabled button does (SIGNIN 18).
+  const onEnter = (handler) => (e) => { if (e.key === 'Enter' && !loading) handler(); };
 
   const startOver = () => {
     setStep('email');

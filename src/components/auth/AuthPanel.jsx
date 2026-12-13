@@ -225,7 +225,8 @@ export default function AuthPanel({
   // Password is the primary inline path: sign-up creates an account, anything
   // else signs in. The email sign-in link is an explicit alternative below.
   const submit = mode === 'signup' ? handleSignUp : handleSignIn;
-  const onEnter = (e) => { if (e.key === 'Enter') submit(); };
+  // While a request waits, Enter sends nothing more, as the disabled button does (SIGNIN 18).
+  const onEnter = (e) => { if (e.key === 'Enter' && !loading) submit(); };
 
   // ── Magic-link sent ("check your inbox") ──────────────────────────────────
   // The email sign-in link's close. An actionable note instead of a flat green

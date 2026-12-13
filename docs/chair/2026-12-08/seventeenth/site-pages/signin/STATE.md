@@ -2870,3 +2870,23 @@ GATES BY NAME at the cure: every unit file that names `isSafeNextPath`, `lib/rou
 files run): 707 passed, 6 skipped, 2 failed, each the base's own (`tests/docs/architectureFreshness.test.js`, its two
 migration-count cases, red the same in a scratch worktree of the base); `npx eslint` of the two files: clean.
 The lane's browser arms whole after the cure (the final file): **104 passed** (94, unit 1's 7, unit 2's 1, unit 3's 2).
+
+### UNIT 4, ONE REQUEST (N-59 point 1 (b))
+
+THE GUARANTEE: while a sign-in waits, a second press sends nothing.
+THE ARM: `e2e/signin-one-container.spec.js`, the describe `SIGNIN 18 unit 4` (appended), three cases, the service's
+answer held (`wireHeld`) while Enter is pressed three times: sign in (one sign-in sent); create account (one sign-up
+sent); forgot password, its email step (one look-up) and its question step (one answer). The answer released, the form
+goes on as before.
+THE CHANGE: `src/components/auth/AuthPanel.jsx` and `src/components/auth/ForgotPasswordFlow.jsx`, each in its Enter
+handler: Enter sends only while no request waits (`&& !loading`), as the disabled button already does; one comment line
+each. No word, nothing stored, no request added.
+| case (describe `SIGNIN 18 unit 4`) | tip `27a6b8e56` | cure (three repeats) | plant `panel` (AuthPanel's condition out) | plant `forgot` (ForgotPasswordFlow's out) |
+|---|---|---|---|---|
+| sign in | RED (3 sent) | green x3 | RED | green |
+| create account | RED (3 sent) | green x3 | RED | green |
+| forgot password, both steps | RED (3 look-ups) | green x3 | green | RED |
+Each plant restored: `AuthPanel.jsx` sha256 `d71bddc9...`, `ForgotPasswordFlow.jsx` sha256 `0cacc780...`, equal before and after.
+GATES BY NAME at the cure: every unit file that names `AuthPanel` or `ForgotPasswordFlow` (10 files): 42 passed;
+`npx eslint` of the three files: clean.
+The lane's browser arms whole after the cure: **107 passed** (94, and this seat's 13).
