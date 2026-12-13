@@ -70,8 +70,8 @@ git rev-parse HEAD at seating: 51338672964e4756e3199e828818090548390a2e
   new arms moved. The tests naming `foodLand` or `stapleOfLand` beyond them, with U4's other holder (7 files): 92 of 93
   at the base and with the cure, the one red `close7FoodFact` (d), U4's holder, unchanged.
 - The walkers by name: presumedThings and presumptionClasses green. The type ratchet 167; eslint clean on the files.
-- U4's two holders stand red and NOT pinned again: `close7FoodFact` (d) `dp-village-31`; `foodBaseNumbers` its isolated
-  town's band.
+- U4's two holders stood red and not pinned again in this commit; the chair signed them as moved (N-9 point 4 (d)) and
+  they are pinned again below, in a commit apart.
 - OPTIONAL FOLLOW-UP (named, not built): a town that buys nothing and grows its need still reads its staple's NEED
   "bought" (the need reads a named grain or mill alone); nothing reads the difference between farmed and bought above a
   village today.
@@ -106,6 +106,77 @@ git rev-parse HEAD at seating: 51338672964e4756e3199e828818090548390a2e
   their two tests, and the engine step's STATE, data and tools.
 - Field proof over the 720 against the births of U4 again: NOTHING MOVED. The goods' tests and the staple's (6 files):
   74 of 74.
+- Pushed `5292aa5f0f` (the merge with STATE).
+
+## U4 ACCEPTED (N-9 point 4); ITS TWO HOLDERS PINNED AGAIN AS SIGNED (N-9 point 4 (d)): BUILT
+
+- U4 whole (`8a002f4e11` and `fd071771d5`) ACCEPTED AND SIGNED by the chair (N-9 point 4 (a)), which closes E-158 point 4.
+- One tests-only commit, `3db2a585c`, each pin with a dated note, old beside new:
+  - `tests/domain/close7FoodFact.test.js` (d), V `dp-village-31`: old `food: = pressured`, new `food: = importDependent`,
+    the next band below Pressured (the ladder: famine, deficit, importDependent, pressured, surplus, secure), so no stop.
+    The village is isolated and short of all three kinds (gap 10, plus 15). Its fare now reads "Most households get by,
+    but few have anything to spare at the end of the day." and holds no "nobody goes short" line.
+  - `tests/generators/foodBaseNumbers.test.js`, the isolated forest town's band: old `'pressured'`, new `'importDependent'`.
+  - Both files 31 of 31.
+
+## FOR THE OWNER'S SIGNING (STAPLE BUILD 3)
+
+- Signed by the chair under the deferral: U4 whole and its figures; the two pins above (N-9 point 4 (b) to (d)).
+- The visible lines of U4 and U4 again, the owner's to strike (N-9 point 4 (c)): "Its table lacks variety for a place of
+  its size." and "Its table is lean."; after U4 again the first leaves 11 births and joins 1 (by name above).
+- Not signed, red and standing as written: `hookTruthAtBirth`, its golden village's case, cause in `STEP1B-MEASURE.md`;
+  the chair's word on the reader's test (iii) is asked (04:17 UTC).
+
+## THE CLOSE (04:26 UTC)
+
+- STAPLE BUILD 3 closes at its line before U5: U5 (the mix, the huller, maize, the blend's keys, by culture and terrain)
+  is the largest unit left, and by this seat's own estimate it would cross the line of 350,000. Every step before it is
+  pushed. Nothing is uncommitted, so no patch is written.
+
+## RESUME PLAN (STAPLE BUILD 3, written at its close)
+
+A successor starts here alone. Read COMMON (`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the record),
+`prompts/START-STAPLE-BUILD-3.txt` there (steps 4 and 5 bind you), this section whole, STAPLE BUILD 1's RESUME PLAN below
+(its steps 4 to 6 carry the rulings for U5 and U6 whole), and on the record N-1 point 3, N-5 point 5, N-6 point 6, N-8
+(point 6 above all) and N-9 point 4, and every entry newer than this close that names the staple or this seat.
+1. SET UP: `npm ci`; a base worktree OUTSIDE the repository at this branch's tip with `node_modules` linked; birth it
+   once with `node docs/chair/2026-12-11/eighteenth/engine-step/tools/field-digest.mjs <tree> <base.jsonl>` (about 110 s)
+   and `tools/u4-kinds-720.mjs dump <tree> <k-base.json>`; prove each unit with `tools/field-proof-cached.mjs <base.jsonl>
+   . <out.md> <new.jsonl>`. Run node tools directly (`node <tool>`); a vitest file prints no console output here. Push
+   only from the repository's own checkout, by the explicit refspec.
+2. THE NAMED TESTS, this seat's list (109 files): `grep -rlE "foodGenerator|stapleOf|foodBalance|foodKindsTerm" tests`
+   kept to `*.test.js(x)`, with `tests/lint/presumedThings.walker.test.js`, `presumptionClasses.walker.test.js` and
+   `writerReach.walker.test.js`; about 8.5 minutes, in the background, its exit read through its log. Beside them the
+   files naming `foodLand` or `stapleOfLand` (7). THE REDS AT THIS CLOSE, by name, all standing: `writerReach.walker` 9,
+   `tuningRegister.walker` 3, `generatorGoldenMaster` 1, `voiceMechanics` 2, `vendorPdfLazy` 1, `worldFactRederive` A7 1,
+   `proseWiringCensus.walker` 9, `bar3Defecon2Lines` 1 (all inherited or the base's), `hookTruthAtBirth` 1 (U3's holder,
+   above). `foodBaseNumbers` and `close7FoodFact` are green with the pins.
+3. AS PUSHED by this seat: step 1, the citation `cd9be397ba`; U4 again `fd071771d5` (accepted with `8a002f4e11`); step 1b
+   `aafac7e6ac` (the chair's word on test (iii) asked); the merge of `c96026e7cf` at `9858ae511` with STATE `5292aa5f0f`;
+   the pins `3db2a585c`; this close.
+4. FIRST, READ THE RECORD for the chair's word on step 1b's table (the reader's test (iii): the land's ordinary harvest
+   against the year's record) and on the "0% of daily food need remains uncovered" summary: a ruling binds before U5.
+5. U5, THE MIX, THE HULLER AND MAIZE, as STAPLE BUILD 1's step 4 below and the start file's step 4, keyed BY CULTURE BY
+   TABLE from its first commit (N-8 point 6 (b)):
+   - the wet ground for the rice-leaning keys `east_asian` and `south_asian` (E-150 point 3 (a)): riverside, coastal and
+     plains are wet; hills, forest, mountains and desert dry; every other key keeps the strict `isWetGround`. The
+     reader's `STAPLE_LEANINGS` is already the table. The Steppe-inspired and the Arabic-inspired stay bread leaning with
+     the wet ground's lesser rice share `mixOfKey` already gives (N-1 point 3 (b), judged right at N-8 point 7 (g));
+   - the blend's two keys: `culturalIdentity.sourceKeys` threaded to the food writer and the roster step (today
+     `stapleOfLand` hands `culture: { key: config.cultureProfileKey }` alone; three callers: `foodGenerator.js`,
+     `economy/tradeGoods.js`, `steps/assembleInstitutions.js`); one blend each way in the test;
+   - the mill row and the Bakers' chance by the bread share; the rice huller required where rice is above 0 (the mill's
+     own withdrawal pattern in `assembleInstitutions.js`), its catalogue entry, supply recipe, dependency entry, and raw
+     and husked rice goods; the raw maize good; each added good its row in `src/data/goodBuckets.js` (merged in now);
+     imports and shortages name the grain that falls short;
+   - its proof: the rice-leaning births over the 720 for EACH of the two keys apart, by terrain and by tier, old beside
+     new; the 8 Mesoamerican births on wet ground by name with their old and new mill and food security.
+6. BEFORE U6 (N-9 point 4 (e)): measure whether any printed word reads the staple's NEED; a town that feeds itself reads
+   its need "bought". If a reader prints by it, cure it first in a commit of its own.
+7. U6, THE WORDS, the start file's step 5: the staple word reader keyed by staple (rice, bread grain, maize) for every
+   culture alike, the famine words first, then the shortage and display sites by directory, old beside new. Its sha goes
+   in a line of its own for SOUTH ASIAN BUILD 2.
+8. THE WALKER'S UNLIT STAPLE KEYS (`writerReach.walker`, 8 since U2): each lit by U5 or U6, or named at the close.
 
 ---
 
