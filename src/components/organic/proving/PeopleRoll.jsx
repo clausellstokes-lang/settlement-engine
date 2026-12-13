@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicPeopleRoll.css';
 import { Surface } from '../Manuscript.jsx';
-import { ClerksWord, Fold, GroupLabel, SectionHead, Verb } from '../Devices.jsx';
+import { ClerksWord, Fold, GroupLabel, SectionHead, Verb, labelWords } from '../Devices.jsx';
 import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import { useStore } from '../../../store/index.js';
 import { flag } from '../../../lib/flags.js';
@@ -40,7 +40,8 @@ import { durableIdOf, groupsOf, matchesSearch, personOf, pinKeyOf } from './peop
  * kit's verb; the search the live field in the kit's ruled slip; a group the kit's group label with its count, never a fold,
  * its address `groupAddressOf(label)`; a card one entry in the kit's small fold, shut at first paint, its lead "Name, role ·
  * house · standing" with the pin the kit's verb at its end, the house's mark and the person's own quote beneath (no byline
- * on a person's own card: E-83 ruling 1); opened, run-in lines whose labels carry no colon. Every link in the look's form
+ * on a person's own card: E-83 ruling 1); opened, run-in lines whose labels end in the owner's one colon where their value
+ * follows (his word of 2026-12-12, E-124 point 4; no word is exempt, E-129 point 4), printed by the kit's labelWords. Every link in the look's form
  * (`LOOK_LINK_STYLE`). THE AUTHOR'S TOOLS ARE MOUNTED LIVE, AS THEY ARE (E-70 point 7 (e)): the lifecycle panel, the
  * secret's editor, the unaffiliated section, the narrative note.
  */
@@ -79,9 +80,14 @@ function PeopleProse({ text, selfId = null }) {
     : <span key={i}><PeopleMentions text={seg.value} selfId={selfId} /></span>))}</>;
 }
 
-/** One labelled run-in line (the kit's entry line). */
+/**
+ * One labelled run-in line (the kit's entry line). THE OWNER'S COLON (E-124 point 4, as E-129 point 4 corrects it): a label
+ * that its value follows ends in one colon, printed by the kit's labelWords and never typed into the label's words; a label
+ * with nothing after it on its line (an ousted person's "Exposed" with no allegiance) takes none (E-124 point 4 (c)).
+ */
 function Line({ label, children, ...rest }) {
-  return <p className="lk-entry__line" {...rest}><span className="lk-entry__label">{label}</span> {children}</p>;
+  const followed = children != null && children !== false && children !== '';
+  return <p className="lk-entry__line" {...rest}><span className="lk-entry__label">{followed ? labelWords(label) : label}</span> {children}</p>;
 }
 
 /** One person (NPCInlineCard) as an entry in the kit's small fold, shut at first paint. */
@@ -157,9 +163,9 @@ function Person({ npc, settlement, town, reader, pinnedIds, onTogglePin, canAuth
           {npc.replacedNpc && <p className="lk-entry__line lk-people-sentence">Newly installed. Replaced {npc.replacedNpc} after a corruption scandal.</p>}
           {c.wLine && <Line label={c.wBadge}>{c.wLine}</Line>}
           {c.ties.map((t, i) => (t.direction === 'own' ? (
-            <p key={`tie-${i}`} className="lk-entry__line" data-tie-direction={t.direction}>
-              <span className="lk-entry__label">{t.kind || 'Tie'}</span> {t.withId ? <EntityLink id={t.withId} type="npc" fallback={t.withName} style={LOOK_LINK_STYLE} /> : t.withName}
-            </p>
+            <Line key={`tie-${i}`} label={t.kind || 'Tie'} data-tie-direction={t.direction}>
+              {t.withId ? <EntityLink id={t.withId} type="npc" fallback={t.withName} style={LOOK_LINK_STYLE} /> : t.withName}
+            </Line>
           ) : (
             <p key={`tie-${i}`} className="lk-entry__line" data-tie-direction={t.direction}>
               {t.withId ? <EntityLink id={t.withId} type="npc" fallback={t.withName} style={LOOK_LINK_STYLE} /> : t.withName}{t.kind ? ` holds a tie to them: ${t.kind}` : ' holds a tie to them'}

@@ -242,13 +242,6 @@ const textNodes = (root) => { const out = []; const w = root.ownerDocument.creat
 const PENDING = [
   { what: 'the folds\' own mark in place of the live arrows "▲" and "▼"', why: 'E-70 point 7 (g): a fold\'s mark is drawn by the sheet, never printed', waits: 'nothing: pre-ruled by the chair',
     apply: (root) => { for (const n of textNodes(root)) if (/[▲▼]/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/[▲▼]/g, ''); } },
-  { what: 'labels with no colon ("Secret", "Constraint", "Flaw vain")', why: 'E-70 point 7 (d) and (g)', waits: 'nothing: pre-ruled by the chair',
-    apply: (root) => {
-      for (const s of root.querySelectorAll(`${CARD} span`)) {
-        if (s.children.length === 0 && /^(Secret|Constraint): $/.test(s.textContent)) s.textContent = s.textContent.replace(': ', ' ');
-        else if (s.hasAttribute('title') && s.childNodes.length >= 2 && !s.getAttribute('role')) for (const n of s.childNodes) if (n.nodeType === 3 && n.nodeValue === ': ') n.nodeValue = ' ';
-      }
-    } },
   { what: 'a card says a thing once: Standing says what the lead has not said, and is dropped when nothing is left', why: 'E-70 point 7 (d) and (g); E-83 ruling 3 (more than one, A to Z by name)', waits: 'nothing: pre-ruled by the chair',
     apply: (root) => {
       for (const card of root.querySelectorAll(CARD)) {
@@ -304,6 +297,21 @@ const PENDING = [
         }
         const tail = liveTailNode(k.el);
         if (tail) tail.nodeValue = tailInRuledOrder(tail.nodeValue);
+      }
+    } },
+  // LOOK PEOPLE 4: THE OWNER'S COLON takes the place of the line "labels with no colon" (E-70 point 7 (d)), which his word
+  // reverses; applied last, after the order, which reads a tie's kind as its words.
+  { what: 'the owner\'s colon: each label of a card that its value follows ends in one colon, where the live card sets "Wants", "Standing", "Disposition", "How they deal", a tie\'s kind, the allegiance\'s badge and the whereabouts\' badge bare; a trait\'s label, "Constraint:" and "Secret:" carry it on both sides',
+    why: 'the owner\'s word of 2026-12-12, ruled by the chair (E-124 point 4 (b); E-129 point 4: no word is exempt): the roll prints it by the kit\'s labelWords; a label with nothing after it on its line takes none (E-124 point 4 (c))',
+    waits: 'nothing: the owner\'s own word; the live tab keeps its labels until the switch',
+    apply: (root) => {
+      for (const card of root.querySelectorAll(CARD)) {
+        for (const s of card.querySelectorAll('div > span:first-child')) {
+          if (s.closest('button') || s.children.length || s.hasAttribute('title')) continue;
+          const words = s.textContent;
+          if (/^(Wants|Standing|Disposition|How they deal) $/.test(words)) s.textContent = `${words.trim()}: `;
+          else if (words.trim() && !/:\s*$/.test(words) && s.nextElementSibling?.tagName === 'SPAN') s.textContent = `${words}:`;
+        }
       }
     } },
 ];
