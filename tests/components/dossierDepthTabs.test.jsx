@@ -293,8 +293,8 @@ describe('WarTab — believed units, staleness bands, and the DM-truth divergenc
       owner.unmount();
     }
 
-    // Fail-closed: the public reader keeps the believed unit picture (the player
-    // half of §805) but no truth disclosure and no belief band.
+    // Fail-closed: the public reader prints what an empty store prints (N-16): the
+    // war tab's teaser, with no truth disclosure and no belief band.
     asWarOwner();
     const second = render(<WarTab settlement={homeTown()} saveId="home" publicDossier />);
     expect(screen.getByTestId('war-teaser')).toBeTruthy(); // N-16: the reader's page prints what an empty store prints
@@ -378,7 +378,7 @@ describe('WarTab — the war half of the warFaith desk (DESK-4)', () => {
       .find((t) => privText.includes(t));
     expect(line, 'the private render drew no DS-WAR-1 sentence to test the gate with').toBeTruthy();
     expectPresentThenAbsent(privText, pubText, line, 'the public gate: DS-WAR-1 on the war tab');
-    // The DATUM is untouched by the gate — the war block's own rows still render.
+    // N-16: the public render carries no war block, so the gate above holds with no sentence to withhold; the teaser prints.
     expect(pubText).toMatch(/From here you raise Homestead's troops/); // N-16: the reader's page prints what an empty store prints
   });
 
@@ -515,7 +515,7 @@ describe('warTabHasContent — the War tab\'s presence predicate (W10 / X-7)', (
       answers.push(present);
       cleanup();
     }
-    // Both answers are exercised, so the agreement cannot hold vacuously.
+    // The store's campaigns give both answers; the public tab reads none (N-16) and agrees with the predicate given none.
     expect(answers).toEqual([false, false, true, true]);
   });
 });

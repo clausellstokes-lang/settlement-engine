@@ -1084,8 +1084,8 @@ describe('DS-GEN-8 DRAWS IN THE STEADINGS SECTION — and is silent for a free v
     // gets no desk line, sees the label and the ruin's own datum and neither clause.
     expectAbsentWithAnchor(pub, 'fates unresolved', 'Relic ruin', 'the fixed remnant sentence is back');
     expectAbsentWithAnchor(pub, 'interior is yours', 'Ancient ruin nearby', 'a fixed "interior is yours" line is back');
-    // The DATUM survives the gate: the banner, the ruin line and the steading card all keep
-    // their own words; only the corpus sentences go.
+    // The DATUM survives the gate: the banner and the ruin line keep their own words; a reader's
+    // page prints no steading of the store's (N-16); the corpus sentences go.
     expect(pub).toContain('Relic ruin');
     expect(pub).toContain('Ancient ruin nearby');
     expectAbsentWithAnchor(pub, 'Brackenfold', 'Ancient ruin nearby', 'N-16: a reader\'s page prints a steading of the store\'s');
