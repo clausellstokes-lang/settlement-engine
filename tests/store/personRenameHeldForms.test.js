@@ -52,15 +52,18 @@ const keyedTo = (rec, id) => (rec.npcs || []).flatMap((/** @type {any} */ n) => 
 describe('K12-S2: the shield knows another name by every form the generator prints it in (the reader\'s acts, through the store)', () => {
   // RE-KEYED BY IDENTITY (FAITH-CURE D-4, the fifteenth chair's floor ruling of 2026-12-05): D-4 re-dealt dp-town-2's council and
   // ties, and the brewer's possessive no longer prints there (the factor's does). The same case on the lowest dp-town that holds
-  // it: Markazmahal (dp-town-297), two Dalila al-Wahabis, the innkeeper's possessive printed, a goal keyed to the tavern keeper
+  // RE-PINNED 2026-12-13 by SOUTH ASIAN BUILD 3, as the chair's message of 08:33 UTC on 2026-12-13 signed it (point 2): the
+  // Arabic-inspired surname at namingData.js arabic.surnames index 28 was replaced in place (N-17 point 9), so the premise's two
+  // people bear the new surname. Nothing else of this case moves.
+  // it: Markazmahal (dp-town-297), two Dalila al-Warraqs, the innkeeper's possessive printed, a goal keyed to the tavern keeper
   // naming the bare base.
   it('C dp-town-297: the tavern keeper\'s bracket dropped, then renamed: the INNKEEPER\'s possessive and the innkeeper\'s keyed goals never move', async () => {
-    const BASE = 'Dalila al-Wahabi'; const DROPPED = `${BASE} (the tavern keeper)`; const OTHER = `${BASE} (the innkeeper)`;
+    const BASE = 'Dalila al-Warraq'; const DROPPED = `${BASE} (the tavern keeper)`; const OTHER = `${BASE} (the innkeeper)`;
     const bare = new RegExp(`${BASE}(?! \\()`, 'g');
     open(born.town297);
     expect(live().name).toBe('Markazmahal');
     const other = live().npcs.find((/** @type {any} */ n) => n.name === OTHER);
-    expect(other && idx(live(), DROPPED) >= 0, 'the premise: two Dalila al-Wahabis').toBeTruthy();
+    expect(other && idx(live(), DROPPED) >= 0, 'the premise: two Dalila al-Warraqs').toBeTruthy();
     expect(strings(live()).some((t) => t.includes(`${BASE} the innkeeper's`)), 'the premise: the innkeeper\'s possessive is printed').toBe(true);
     const othersGoals = keyedTo(live(), other.id);
     const dropped = live().npcs.find((/** @type {any} */ n) => n.name === DROPPED);

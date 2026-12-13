@@ -5,7 +5,7 @@
 - **Seat:** SOUTH ASIAN BUILD 3, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB),
   THE CULTURES' BUILDER of N-12 point 7 (b). Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-3.txt`
   on the record at `a1335fbb0a25`, its sha256 `1bac0cdf...e01600` matched; COMMON-NINETEENTH; N-17 points 7 to 9.
-- **Written:** 07:19 UTC on 2026-12-13 (STEP 1; the names' seam, pushed `eff5c5af3`); 08:12 UTC (the two cells, pushed `2f6a3885f`); 08:40 UTC (the third cell, pushed `e44ba1513`); 09:00 UTC (the gate's two predicates; the close).
+- **Written:** 07:19 UTC on 2026-12-13 (STEP 1; the names' seam, pushed `eff5c5af3`); 08:12 UTC (the two cells, pushed `2f6a3885f`); 08:40 UTC (the third cell, pushed `e44ba1513`); 09:00 UTC (the gate's two predicates; the close); 09:08 UTC (the holder re-pinned, after the chair's two messages reached this seat at 09:04 UTC).
 
 ## STEP 1, THE BASE (06:52 to 06:56 UTC)
 
@@ -112,6 +112,14 @@ base `e44ba1513` against the cure: 317,618 printed lines, 0 move, in 0 towns. Ga
 warnings. NOT RUN: the sweep of every test file that imports the two changed files (about forty minutes); the field and the
 named files are the proof.
 
+## THE HOLDER RE-PINNED (the chair's message of 08:33 UTC, point 2; built 09:05 to 09:08 UTC)
+
+The chair's messages of 07:12 and 08:33 UTC reached this seat only at 09:04 UTC, after its close. The first is built
+(`e44ba1513`). The second SIGNS the two cells' count, the three golden rows with it, and the holder: `tests/store/
+personRenameHeldForms.test.js` > K12-S2 > "C dp-town-297" is pinned again in a commit of its own, with a dated note naming
+that message. Its premise now writes the new surname (three places), and the old word has left the file. Run by name:
+19 of 20, the one red "C dp-hamlet-8", red at the base on the same case.
+
 ## THE CLOSE (09:00 UTC): SOUTH ASIAN BUILD 3 closed near its line
 
 Pushed: the names' seam `eff5c5af3`; the two cells `2f6a3885f`; the third cell `e44ba1513`; the gate's two predicates
@@ -124,9 +132,13 @@ A successor starts here alone:
 1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, the start file
    `START-SOUTH-ASIAN-BUILD-3.txt` (its order binds a successor with its own name in place), this STATE whole, and on the
    record N-17 (7 to 9), N-18 (6, 8, 10), N-19 (2, 6, 10) and every entry after this close that names this seat or lane.
-2. IF THE CHAIR HAS SIGNED THE CELLS' COUNT: pin `personRenameHeldForms`'s case "C dp-town-297" again in a commit of its
-   own with a dated note: its premise's two people now bear "al-Warraq" (the test's own text names the old surname; the
-   re-pin writes the new one, and the old word leaves the file). Run it by name; nothing else.
+2. DONE: the holder re-pinned (above). NEXT, the chair's message of 08:33 UTC, point 4 (a), MEASURE FIRST: the old
+   words that still stand in the legacy fixture `tests/fixtures/legacy-saves/people-car-v1-2026-11-07.json` and in
+   `tests/store/personRenameAiCopyBar.test.js`: for each file, which test reads it and what would move if the cell alone
+   were replaced by the new word. Where nothing moves but that cell's own line, replace it in one commit, counts equal
+   before and after, the file named by path and position alone; where anything else moves, table it for signing and
+   build nothing. The edge bundles are the owner's; earlier seats' files under `docs/chair/` are history (point 4 (b),
+   (c)). The third cell's count is not yet signed.
 3. THE ALIAS (N-19 point 6 (c)), a unit of its own, red first: the legacy key `mediterranean` resolves in ONE place, the
    alias table alone, inside `resolveSettlementCulture`; the 84 rows of the dossier's prose manifest that a Latin-inspired
    print change moves are signed by the chair when it is built.
