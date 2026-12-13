@@ -21,6 +21,7 @@
  */
 
 import { NORSE, NORSE_OLD } from './hn4-norse.mjs';
+import { CELTIC, CELTIC_OLD } from './hn4-celtic.mjs';
 
 export const CULTURES = Object.freeze(['germanic', 'norse', 'celtic']);
 export const STAPLE_HOUSES = Object.freeze(new Set(['Access to external mill', 'Mill', 'Mills (2-5)', 'Bakers (5-15)']));
@@ -216,13 +217,14 @@ const BASE_OLD = [
   ['Red light district', /\bred[- ]light\b/i, 'brothel quarter'],
 ];
 /** Every culture's rows; a row that names a culture is that culture's, a row that names none is the Germanic-inspired's. */
-export const OLD_WORDS = Object.freeze([...BASE_OLD, ...NORSE_OLD]);
+export const OLD_WORDS = Object.freeze([...BASE_OLD, ...NORSE_OLD, ...CELTIC_OLD]);
 /** The old-word row of a house in a culture: its own first, else the row that names no culture. */
 export const oldFor = (house, culture) => OLD_WORDS.find((e) => e[0] === house && e[3] === culture) || OLD_WORDS.find((e) => e[0] === house && !e[3]);
 
 /** @type {Readonly<Record<string, { cells: object, own: object, faces: object, sameWhy: (w: string) => string }>>} */
 export const CULTURE_DATA = Object.freeze({
   norse: NORSE,
+  celtic: CELTIC,
   germanic: { cells: GERMANIC, own: GERMANIC_OWN, faces: GERMANIC_FACES, sameWhy: (w) => `that world's own name for it is the plain word (German: ${w})`, gameWhy: 'the game\'s own house; no word of that world reads plainly better' },
 });
 

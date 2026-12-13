@@ -14,7 +14,7 @@ births (`censusPlan('r2')`).
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Germanic-inspired | whole, 282 of 282 and 185 faces | 29 (13) | 11 | 187 | 9 | 4 | 38 | 4 | 14 | exit 0 | 54 of 386 | 66 of 69 |
 | Norse-inspired | whole, 282 of 282 and 185 faces | 34 (none: the six's church words are not this world's) | 18 | 105 | 12 | 73 | 36 | 4 | 12 | exit 0 | 85 of 414 | 58 of 58 |
-| Celtic-inspired | not yet read | | | | | | | | | | | |
+| Celtic-inspired | whole, 282 of 282 and 185 faces | 31 (none) | 18 | 95 | 10 | 86 | 38 | 4 | 9 | exit 0 | 64 of 370 | 61 of 61 |
 
 ## METHOD
 
@@ -361,7 +361,116 @@ and the chains' labels in 25), each read at print by the door's twin of the seam
 
 ## THE CELTIC-INSPIRED (`celtic`)
 
-Not yet read.
+**THE WORLD READ.** The early medieval Gaelic and British world of kin and king, before towns (about 500 to 1100), with
+the druid and the poet kept, as the profile has it: "Kin districts and open assemblies, with pasture and earthworks around
+them"; round compounds among later rectangular halls; an assembly green, a defended height, a sacred enclosure; kin
+groups, learned mediators and an assembly; hospitality; pastoral wealth, seasonal fairs, metalwork, tribute and
+fosterage; wells, groves and learned keepers; ditches and banks; war bands and kin levies. Its register: Pencenedl and
+Chieftain for the head, Maer for the lord's officer, Vergobret for the council's first, Penteulu for the war captain,
+Chieftain, King and High King; its overlay: the headman Chieftain, the priests Druid. READ FIRST, by `git show` alone:
+what CULTURES MEASURE 3 holds of it (its gate measure's (d): 234 druid lines in 47 towns, the druid's words this world's
+own; its builder note: the temple's twins take "sacred enclosure", 336 lines in 68 towns) and CULTURES MEASURE 4 (only
+that the druid's and the bard's words are this world's). No culture reader has read it whole; CULTURES MEASURE 5 does so
+beside this seat. Sources are RECALLED: Fergus Kelly, A Guide to Early Irish Law (1988), for the hostel, the judges, the
+kindred, the fairs, sick-maintenance, fosterage and the bees; Nancy Edwards, The Archaeology of Early Medieval Ireland
+(1990), for the ringforts, the round houses, the souterrains and the fewness of coin; Thomas Charles-Edwards, Early
+Christian Ireland (2000), for the kings and the kindreds. No search was run.
+
+**THE COUNTS** (`hn4-table.mjs`), houses by shelf and verdict:
+
+| shelf | NEW | RULED | SAME | NOWORD | NOCOUNTER | GAME | STAPLE |
+|---|---|---|---|---|---|---|---|
+| Economy (80) | 5 | 4 | 30 | 1 | 38 | 2 | 0 |
+| Crafts (55) | 2 | 0 | 28 | 0 | 21 | 0 | 4 |
+| Religious (24) | 3 | 9 | 3 | 1 | 8 | 0 | 0 |
+| Government (20) | 3 | 0 | 5 | 5 | 7 | 0 | 0 |
+| Infrastructure (22) | 7 | 1 | 5 | 3 | 6 | 0 | 0 |
+| Defense (19) | 8 | 0 | 10 | 0 | 1 | 0 | 0 |
+| Criminal (22) | 0 | 1 | 9 | 0 | 0 | 12 | 0 |
+| Entertainment (16) | 3 | 3 | 5 | 0 | 5 | 0 | 0 |
+| Magic (11), Adventuring (6), Exotic (7) | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
+| **all 282** | **31** | **18** | **95** | **10** | **86** | **38** | **4** |
+
+Faces (185): 9 NEW, 8 named for another unit, 168 follow their houses unchanged.
+
+### EVERY NEW CELL, SHELF BY SHELF, OLD BESIDE NEW
+
+| shelf | stored (prints today) | new | why, in one line | face | lines, and the twin | towns |
+|---|---|---|---|---|---|---|
+| Economy | Shepherd collective | Summer pasture | "collective" is a twentieth-century word; herds went to the summer pastures (the booley, the hafod) | the head shepherd, unchanged | 0 of 5 | 2 (T2) |
+| Economy | International trade center | Strangers' market | the great fairs kept a market of foreign merchants (the Óenach Carmain's); N-20 point 11 (f) | the exchange master, unchanged | 1 of 5: "international merchant representatives" to "foreign merchants' representatives" | 4 (M4) |
+| Economy | Wayside inn | Wayside hostel | the house of hospitality on the road was the hostel (bruiden), whose keeper fed all comers by law; the profile's "hospitality" | the innkeeper, unchanged (shared with the district of inns, which keeps its name) | 1 of 5: "inn" to "hostel" | 1 (H1) |
+| Economy | Travelers' inn | Hostel | as the rung below | as above | 3 of 11: "inn" to "hostel" | 4 (V4) |
+| Economy | Inn (multiple) (Inns) | Hostels | as the rung below | as above | 0 of 7 | 11 (W11) |
+| Crafts | Jeweller | Goldsmith | its workers in precious metal (the cerd) made the brooches and gold collars | the goldsmith | 0 of 15 | 2 (W2) |
+| Crafts | Vintner | Wine merchant | no grape grew there; wine came by sea from Gaul | the wine merchant | 9 of 23, every description: it presses grapes. PRINTABLE ONLY WITH WHOLE-LINE TWINS, as the Norse-inspired | 15 (W1 C8 M6) |
+| Religious | Wayside shrine | Holy well | the profile's own "wells": the place of prayer with no keeper | none | 6 of 18: "roadside", "by the road" to "at the spring" | 7 (T3 H4) |
+| Religious | Graveyard | Burial mounds | the kindred raised mounds over its dead (ferta), which marked its land | none | 2 of 11: "Consecrated ground" (the church's line, which the leaf twins) to "Hallowed ground" | 16 (V16) |
+| Religious | Parish burial grounds (Burial grounds) | Kin burial grounds | each kindred kept its own burial ground, as the house's line has each congregation keep its own | none | 5 of 13: "congregation" to "kindred"; "sexton" to "keeper of the graves" | 11 (W11) |
+| Government | Village headman | Head of kindred | the register's word for a hamlet's head is Pencenedl, the head of the kindred | the head of the kindred (the overlay's "Chieftain" stays its honorific) | 0 of 12 | 3 (H3) |
+| Government | Mayor and council | Council of the kindreds | the profile's authority is the kin groups' with the assembly; the register's council word, Vergobret, is the Gauls' and would need a gloss; "Chieftain" already names two offices here (CULTURES MEASURE 5 at `7481d8f2f`, read before this push), so it is not given a third | the first of the council | 3 of 18: "mayor" to "first of the council"; "elected" to "chosen" | 3 (W1 C1 M1) |
+| Government | Democratic assembly | Open assembly | the profile's own "open assemblies"; "democratic" is the Greek world's word | the speaker of the assembly, unchanged | 6 of 16: "voters" to "free men"; "ordinances" to "laws" | 2 (C2) |
+| Infrastructure | Dwellings (1-8), (5-25), (15-100) (Dwellings) | Roundhouses | the profile's round compounds: round houses of wattle and timber | none | 0 of 7 each | 8 (T8), 8 (H8), 16 (V16) |
+| Infrastructure | Advanced water infrastructure | Town wells | that world drew its water from wells; N-20 point 11 (f) | none | 3 of 11: "aqueducts" to "wells"; "fountains" to "troughs" | 6 (M6) |
+| Infrastructure | Town hall | Assembly green | the profile's own words | a seat | 1 of 12: "administrative center" to "the assembly's place" | 11 (W11) |
+| Infrastructure | City hall | Assembly hall | a larger place's meeting hall | a seat | 2 of 16 | 18 (C12 M6) |
+| Infrastructure | Palace/government complex | Great hall | the king's great hall was the seat of rule; N-20 point 11 (f) | a seat | 3 of 11: "palace, ministries" to "the great hall and its men" | 5 (M5) |
+| Defense | Town walls | Earthen ramparts | the profile's "ditches and banks", not stone | none | 3 of 9: "Stone fortifications" to "Banks and ditches" | 9 (W9) |
+| Defense | City walls and gates | Ramparts and gates | as the rung below | none | 4 of 10 | 12 (C12) |
+| Defense | Massive walls and fortifications | Great ramparts | as the rung below | none | 3 of 8 | 6 (M6) |
+| Defense | Barracks | Warriors' hall | the retinue lodged in its lord's hall | the garrison commander's, below | 3 of 12: "garrison" to "warband" | 2 (W2) |
+| Defense | Garrison | Warband | the profile's own "war bands" | the warband leader | 0 of 13 | 12 (C12) |
+| Defense | Multiple garrisons | Warbands | as the rung below | the warband leader | 5 of 11 | 6 (M6) |
+| Defense | Citadel | Hillfort | the profile's "defended height": the fort on the height (dún) | the keeper of the hillfort | 0 of 19 | 11 (C7 M4) |
+| Defense | Free company hall | Mercenary hall | the five's ruled word | the company captain, unchanged | 0 of 13 | 1 (W1) |
+| Entertainment | Opera house | Harpers' hall | opera is Italy's, of 1600; the high art under the king's patronage was the harper's and the poet's | the chief harper | 1 of 12: "an original operatic work" to "a new lay" | 3 (M3) |
+| Entertainment | Brothel (red light district); Red light district | Brothels; Brothel quarter | no counterpart is known; the plain words of N-20 point 11 (f) | unchanged | 0 of 12 each | 7 (C6 M1); 10 (C5 M5) |
+
+**THE FACES, NEW** (9): the goldsmith; the wine merchant; the first of the council (for the mayor); the head of the kindred (for the
+headman); the first citizen (for the doge); the chief harper; the keeper of the hillfort (for the castellan, 11 towns);
+the master of arms (for the lanista, with the RULED School of arms); the warband leader (for the garrison commander, 20
+towns).
+
+### THE GOVERNMENT SHELF, THE HOUSES OF OFFICE AND THE MONASTERY'S FAMILY
+
+The eight houses of office: the Mayor and council, the Town hall, the City hall and the Palace are NEW (above); the
+Lord's steward and the Lord's appointee are NOWORD (maer, the register's word for the lord's officer; "steward" says it),
+as is the Lord's reeve; the Noble governor is NOWORD (the over-king's client king); the Royal seat is SAME (the royal
+seat, as at Tara and Cashel). The Town council is NOWORD (óenach), the courts NOWORD (the brehon, who judged in the open);
+the City administration, the guilds' and merchants' rule, the City-state government, the Village reeve, the crier and the
+prisons are NOCOUNTER (wrongs were paid by honour-price and secured by hostages). THE MONASTERY'S FAMILY (the start file's
+(f)): the profile keeps no monks; a head monk does not read true in a world of druids and poets; what it had in their
+place, its learned keepers' houses, are already the Druid Circle, the Elder Grove Council and the Bardic college. The three
+monastery houses are NOCOUNTER. The Priest (resident) is NOWORD: the overlay prints Druid as his honorific, and a plain
+word serves on the house.
+
+### THE CELLS THAT KEEP TODAY'S NAME, AND WHY
+
+- **NOWORD (10)**: the Communal root cellar (souterrain); the Priest (resident) (druid); the three lord's houses (maer);
+  the Noble governor; the Town council (óenach); the three courts (brehon).
+- **NOCOUNTER (86)**: as the Norse-inspired, and more, for a world before towns and coin: the standing markets, the
+  merchants' guilds, the money changers, banks, mint and assay office; the inns' district and the taverns; the ports,
+  the warehouses and the granaries; the bathhouse; the scribe (writing was ogham on stone and wood, "ogham carver"
+  weighed); the hospitals, the almshouse and the foundling home (the law bound the kin to keep its sick and poor, and
+  children were raised by fosterage); the monasteries; the prisons; the library (the learned kept their lore in memory).
+- **GAME (38)**: Magic, Adventuring and Exotic whole (the hedge wizard weighed: the druid is the priest's here and the
+  wise woman names one sex, so no word reads plainly better); the criminal shelf's own houses.
+- **SAME (95)**: each with that world's word in `TABLE-2.tsv` (the smith, gobae; the wright, saer; the fair, óenach;
+  the royal seat, as at Tara).
+
+### THE COLLISIONS, THE WEIGHT AND THE RULINGS MET
+
+`hn4-collisions.mjs` over `TABLE-2.tsv`: exit 0 in all three cultures; 49 changed Celtic cells (31 NEW, 18 RULED); 35
+move in an A-to-Z list; the table tool itself stopped once, on a Celtic house with no cell (the Slave market district),
+which now has its own. `hn4-scan.mjs`: 61 Celtic-inspired births (T8 H8 V16 W11 C12 M6); a NEW house stands in all 61, a
+NEW face sits in 24 (the garrison commander 20, the vintner 15, the castellan 11, the lanista 5, the impresario 3, the
+jeweller 2, the headman 1). The old word stands in a stored line in: the Vintner 15 towns, the Parish burial grounds 11
+(and its services 11), the Graveyard 10, the Town walls 9, the Wayside shrine's services 7, the Travelers' inn 4, the
+Town hall 4, and fewer. RULINGS MET: "Sacred enclosure" and its rungs, "Great sanctuary" and "Grand sanctuary", Great
+burial grounds, the Druid Circle and the Bardic college as its own, School of arms and Great arena: RIGHT. The market
+square as today: ARGUABLE (trade went on at the fair on the assembly green). "Workhouse" kept: right in effect, wrong
+in its reason here (the kindred kept its poor). "Rookery" kept: right. N-19 point 6 (a), the druid's words held for
+this culture: RIGHT, and every name above reads true beside them.
 
 ## N-20 POINT 11 (f): THE FOUR NAMES OF A LATER AGE, TABLED FOR MY CULTURES
 
@@ -372,11 +481,11 @@ district)", the Brothel's rung at a city and a metropolis, and is tabled beside 
 
 | stored | Germanic-inspired | Norse-inspired | Celtic-inspired |
 |---|---|---|---|
-| International trade center | Merchants' exchange (10 towns) | Trading hall (13) | not yet read |
-| Advanced water infrastructure | Waterworks (11) | Town wells (13) | not yet read |
-| Palace/government complex | Palace and chancery (11) | Great hall (13) | not yet read |
-| Red light district | Brothel quarter (12) | Brothel quarter (12) | not yet read |
-| Brothel (red light district) | Brothels (8) | Brothels (8) | not yet read |
+| International trade center | Merchants' exchange (10 towns) | Trading hall (13) | Strangers' market (4) |
+| Advanced water infrastructure | Waterworks (11) | Town wells (13) | Town wells (6) |
+| Palace/government complex | Palace and chancery (11) | Great hall (13) | Great hall (5) |
+| Red light district | Brothel quarter (12) | Brothel quarter (12) | Brothel quarter (10) |
+| Brothel (red light district) | Brothels (8) | Brothels (8) | Brothels (7) |
 
 The Germanic-inspired brothel houses were NOWORD at the first push (`19981a3aeb32`) and are NEW now; the Norse-inspired
 trade center, water house and brothel houses were NOCOUNTER and are NEW now, the brothels' plain word standing where that

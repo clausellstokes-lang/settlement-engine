@@ -138,4 +138,49 @@ The Wine merchant: every line says it presses grapes; its lines must be written 
 
 ## THE CELTIC-INSPIRED TOWNS
 
-Not yet read.
+Read as the early medieval Irish and Welsh world of kindreds and kings, before towns and coin, with its druids and poets,
+as the culture's own description has it: kin districts, open assemblies on a green, round compounds, a fort on a height,
+holy wells and groves, hospitality, seasonal fairs, war bands. No church words are put to you here: this world's are
+already ruled ("Sacred enclosure", "Great sanctuary"), and its druid and bard stay its own.
+
+| shelf | today | would be | why, where it might surprise |
+|---|---|---|---|
+| Economy | Wayside inn; Travelers' inn; Inns | Wayside hostel; Hostel; Hostels | this world's famous hostels, whose keepers fed every traveller by law |
+| Economy | International trade center | Strangers' market | the great fairs kept a market for foreign merchants |
+| Economy | Shepherd collective | Summer pasture | herds summered on the hill pastures |
+| Crafts | Jeweller | Goldsmith | |
+| Crafts | Vintner | Wine merchant | no grapes grew there; wine came by sea from Gaul |
+| Religious | Wayside shrine | Holy well | the culture's own wells |
+| Religious | Graveyard | Burial mounds | |
+| Religious | Burial grounds (a town's) | Kin burial grounds | each kindred kept its own |
+| Government | Village headman | Head of kindred | this culture's word for a hamlet's head |
+| Government | Mayor and council | Council of the kindreds | power lay with the kin groups and the assembly |
+| Government | Democratic assembly | Open assembly | the culture's own words |
+| Infrastructure | Dwellings (three sizes) | Roundhouses | the culture's round compounds |
+| Infrastructure | Town hall; City hall | Assembly green; Assembly hall | the culture's own assembly green |
+| Infrastructure | Advanced water infrastructure | Town wells | a modern phrase |
+| Infrastructure | Palace/government complex | Great hall | a modern phrase |
+| Defense | Town walls; City walls and gates; Massive walls and fortifications | Earthen ramparts; Ramparts and gates; Great ramparts | banks and ditches, not stone walls |
+| Defense | Barracks; Garrison; Multiple garrisons | Warriors' hall; Warband; Warbands | the culture's own war bands |
+| Defense | Citadel | Hillfort | the culture's fort on a height |
+| Defense | Free company hall | Mercenary hall | the other cultures already have it |
+| Entertainment | Opera house | Harpers' hall | the harper and the poet at the king's court |
+| Entertainment | Brothel (red light district); Red light district | Brothels; Brothel quarter | "red light district" is a phrase of the 1890s |
+
+Their people follow: the first of the council (for the mayor), the head of the kindred (for the headman), the keeper of the
+hillfort (for the castellan), the warband leader, the master of arms, the goldsmith, the wine merchant, the chief
+harper, and the first citizen in place of "the doge".
+
+**ONE THAT CANNOT PRINT YET.** The Wine merchant: every line says it presses grapes; its lines must be written anew.
+
+**WEIGHED AND LEFT AS THEY ARE**, each with its reason in a few words:
+- **Market square**: already ruled to stay; trade went on at the fair on the green, but the word does no harm.
+- **Royal seat**: kept on purpose; "the royal seat" is what Tara and Cashel are called.
+- **The priest's house**: the priest already prints as a Druid; the house keeps the plain word.
+- **The lord's officers, the courts, the town council**: their own words (maer, brehon, óenach) would need explaining.
+- **Village scribe**: they wrote in ogham, but the scribe's letters and contracts had no counterpart; "ogham carver" would
+  need explaining and would not read true.
+- **Many houses this world did not have** keep their names, as you ruled: banks and coin (value was counted in cattle),
+  guilds, standing markets, ports, warehouses, hospitals and almshouses (the kin kept its sick and poor), the foundling
+  home (children were fostered), monasteries (no monks beside its druids), prisons, the library (lore was kept in memory).
+- **The hedge wizard and the other magic, adventuring and exotic houses** are the game's own.
