@@ -611,6 +611,62 @@ the field's moved lines counted by culture, nothing outside the five's towns and
 
 ## FOR THE OWNER'S SIGNING (NAMES BUILD 4)
 
+THE PROFILE'S PIN: ITS FIRST LINE SIGNED, ITS SECOND NOT; NOTHING BUILT (13:31 UTC). With the heading through the door, the
+signed line moved as signed is green, and the SAME CASE reds on its next line, the echo (line 56), which the signing did
+not name: in the village (a culture of the five) "Druid Circle" has no bracket and no seam mapping, so the echo expects
+the stored name and the card prints "Grove Circle". Red first on the old pin: 1 of 8; with the signed line moved: still 1 of
+8, on the echo. The heading and the pin are TAKEN BACK (both files' sha256 equal to the committed blobs, `c176178f...` and
+`c72c2df0...`); the file stays PENDING. ASKED OF THE CHAIR, both lines together:
+
 | holder | old | new | why |
 |---|---|---|---|
-| `tests/domain/display/institutionProfile.test.js` > "<label>: every profile is well-formed and oneLiner is authored-or-null" | `expect(p.name).toBe(institutionHouseLabel(inst))` | `expect(p.name).toBe(institutionHouseLabelShownIn(inst, settlement))` | the institution card's heading reads the door, handed the settlement the card is handed; NOT BUILT until signed (the move taken back in batch (a)) |
+| `tests/domain/display/institutionProfile.test.js` > "<label>: every profile is well-formed and oneLiner is authored-or-null", line 53 (SIGNED, 12:39 UTC) | `expect(p.name).toBe(institutionHouseLabel(inst))` | `expect(p.name).toBe(institutionHouseLabelShownIn(inst, settlement))` | the card's heading reads the door, handed the settlement the card is handed |
+| the same case, line 56, the echo (NOT SIGNED) | `if (institutionHouseLabel(inst.name) === inst.name) expect(p.name).toBe(inst.name);` | `if (institutionHouseLabelShownIn(inst.name, settlement) === inst.name) expect(p.name).toBe(inst.name);` | the echo's property kept: a name the door prints as stored still echoes exactly; a name the door renames is held by the line above |
+
+## THE CLOSE (NAMES BUILD 4)
+
+Closed at my line by my own estimate (about 320,000 at the close), built and pushed: STEP 1; unit 2's batches
+`src/domain/display` (a), (b), (c) and (d), each with its field proof (the field: one line of 317,618 moves, the ruled
+Magic tab site, in one Steppe-inspired town). The scan stands at 17 pending (16 by import, 1 beyond: `dailyLife.js`). The
+profile's heading waits on the second line of its pin (above). The base's reds met are listed in STEP 1 and in each
+batch, each red at the head before it, case for case.
+
+## RESUME PLAN (NAMES BUILD 4, written at its close, 13:32 UTC; a successor starts here alone)
+
+1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, the start files (`prompts/START-NAMES-BUILD-3.txt`,
+   `-4.txt`, and the successor's own) on the record, this STATE whole, and every chair entry newer than the one that
+   signed the profile's pin (point 5 of the entry after N-36) that names this seat or the names' lane. FIRST, IF THE CHAIR
+   HAS SIGNED THE ECHO (FOR THE OWNER'S SIGNING, above): build the profile's heading in a commit of its own: in
+   `institutionProfile.js` the import of `institutionHouseLabelShownIn` from `./institutionDisplayNameShown.js` and `name:
+   institutionHouseLabelShownIn(inst, settlement) || name`; both pin lines moved with one dated note; red first on the old
+   pin (1 of 8), green 8 of 8, a plant (the heading handed `{}`) reds 1, taken out, sha256 equal; the scan's row out (17
+   to 16); the importers (`InstitutionCard`, `InstitutionLink` and every test that names them); the field counted by
+   culture, nothing outside the five's towns and the blends moving.
+2. UNIT 2 GOES ON, the scan's pending (`tests/domain/display/houseNameCallers.scan.test.js`), as NAMES BUILD 2's RESUME
+   PLAN point 2 has it, a test per batch that plants the door's table by a module mock and the batch's other inputs by
+   module mocks reading fields of the made record (this seat's four tests, `houseNamesDisplayBatchA` to `D`, are the
+   pattern), red at the pushed head's files (a worktree OUTSIDE the repository at the head, `node_modules` linked, the
+   test copied in, run, removed), a plant, the scan's row out. A FILE WHOSE LINES ARE CITED ELSEWHERE (its imports at the
+   foot "so no cited line moves": `dossierViewModel.js`, `defenseDisplay.js`) is edited line for line, its line count
+   equal. THE BATCHES LEFT: `src/domain/dailyLife.js :: sayDeclared` (the row beyond the seam: hand
+   `institutionSentenceNoun(label, s)` the record at its ten callers, each with `s` in scope; N-35 point 3 (b) orders it
+   a batch of its own); `src/domain/dossier` (`dossierSearch.js` 306, 319, 320, 443: a search MATCHES the printed name,
+   N-8 point 4 (b), so its list holds the door's name beside the stored one; `entityLinks.js` 278, 448: a service's
+   label, read first whether it is a house's name, else NAMED with why); `src/foundry/journalPages.js` (190, 195, 220,
+   339, 441; its `houseLabelsInText` lines 279 and 477 are unit 4's); `src/pdf/lib` (`headlines.js`,
+   `viewModelBodySlices.js`); `src/pdf/primitives/EntityRef.jsx` (it holds no record: read its callers first); the
+   print's sections (`DefenseSecurity`, `EconomicsTrade` (its two `chainHousesOf` calls hand no town), `HistoryFounding`,
+   `Institutions`, `NotableNPCs`, `Services`, `SupplyChainFlow`, `ViabilityAssessment`); `npcComponents.jsx:460` (hand
+   `EntityLink` the record: only its "Go to" label moves). `tabs/ViabilityTab.jsx` is unit 4's.
+3. THE PROOFS AT EACH BATCH: the batch's test, the scan, `institutionLabelSeam.census`, every test file that imports or
+   names a changed file, each red run again at the pushed head and compared case by case (a walker or census that lists
+   files or lines, `factLayers.walker` and `factHomesLazy` among them, compared by its body line for line); typechecks 167
+   and 1113. THE FIELD: the plan of 120 births as NAMES BUILD 3's RESUME PLAN point 3 has it (seed equal to the label;
+   `sa1s` rows carry no terrain); a base worktree OUTSIDE the repository at `eff5c5af3e`; `sab-render.mjs <plan.json>
+   <out> 4` from each (about three minutes); every view's lines compared as multisets. The figure to hold: 317,618 printed
+   lines, ONE moved (the Magic tab's supplier in `sab-steppe-village-coastal`, "Druid Circle" to "Grove Circle"), and any
+   other moved line named by its site.
+4. Then unit 4 (CN-5, the stored sentences through the door's twin of `houseLabelsInText`: `ViabilityTab.jsx`, the
+   journal's two lines, the goal's "the druid circle" (N-31 point 3 (c)); KEEP the siege list's matcher,
+   `impairedListShown.js`, finding its houses where a twin rewrites that stored line), and the South-Asian-inspired
+   cremation rungs said rung by rung in one message first (N-12 point 4 (f)). The joining only on the chair's word.
