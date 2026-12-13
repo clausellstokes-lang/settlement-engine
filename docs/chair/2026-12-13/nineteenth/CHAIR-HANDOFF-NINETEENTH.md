@@ -7093,3 +7093,21 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     WAS A FIND AS IT READ THEM, on the tree before SERVER-VEIL 26's cures: they are the seventh reader's rows. Its
     hand-over for that reader's row H5 went BY MESSAGE at 18:36 UTC. On its rows it finds none of N-56 to N-63 wrong.
   - 5. THE COUNT: four run at this entry; FIFTH JOIN 2 makes five and JOIN CURES 1 six.
+
+- **N-67 FIFTH JOIN 2 SEATED; THE JOIN'S CURES BRIEFED (written 18:43 UTC on 2026-12-13).**
+  - 1. FIFTH JOIN 2 WAS SEATED at 18:43 UTC, `session_01FbPLbeaD7rUXA6gqeRgUK6`, in the joiner's place, its lane at
+    `c1c205e7c6b5`, its order N-66 point 1 (a) to (e).
+  - 2. JOIN CURES 1 IS BRIEFED (`prompts/START-JOIN-CURES-1.txt`) and is seated once this entry is on the remote, a
+    builder on a new lane, `lane/join-cures-2026-12-13`, made at `c1c205e7c6b57739c4cdd458d84e9525752a048e`. It merges
+    nothing and records nothing again. SEVEN UNITS, each red first:
+    - (a) the first page's weight, measured first (N-66 point 3);
+    - (b) the supply account's file in the two registers that do not list it: listed where it meets what the register
+      asks, cured where it does not; A REGISTER THAT ONLY SHRINKS IS NOT WIDENED;
+    - (c) the park-debt arm, its ceiling not raised;
+    - (d) thirteen anchors in four test files, no assertion weakened;
+    - (e) the Foundry journal's case, measured first: a cure in the product, or a line re-aimed and named for signing;
+    - (f) the render test's own clock, measured, on its three cases alone;
+    - (g) the twelve files not classed: a measure and no cure.
+  - 3. SIGNED IN ADVANCE WITHIN SIX BOUNDS, the third of them: EVERY TOWN IS BORN BYTE-EQUAL. No sentence a person
+    reads moves. The joiner merges its lane only at a sha a later entry names.
+  - 4. THE COUNT: five run; JOIN CURES 1 makes six.
