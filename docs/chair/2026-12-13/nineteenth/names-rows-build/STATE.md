@@ -639,6 +639,10 @@ A successor starts here alone:
    word that a court house may name a temple court, and a priests' school its priests, or other twins.
 4. THE PLAIN COLUMN (N-25 point 7), as BUILD 2's RESUME PLAN item 4 words it; a no-culture cell that needs the door
    is a STOP.
+6. THE SIX'S ROWS, after the five (N-38 point 3 (d)'s order; START-NAMES-ROWS-BUILD-4 on the record). Two messages of the
+   chair to this seat, of 12:56 and 13:04 UTC, read only after this close, rule cells of the Celtic-, Germanic- and
+   Slavic-inspired rows and the "Druid Circle" cell for the five that left the druid's words; the chair puts them on the
+   record in the entries after N-38. Read them there: they bind the successor.
 5. OPTIONAL FOLLOW-UP, named, not built: a twin test over every string literal under `src` (a relationship sentence
    "before a magistrate" moves by the Town hall's twin in the Arabic- and Mesoamerican-inspired, plausibly, but beyond
    the house's own lines).
