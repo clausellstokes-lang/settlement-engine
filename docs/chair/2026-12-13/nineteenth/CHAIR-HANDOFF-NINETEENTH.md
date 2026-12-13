@@ -1668,3 +1668,268 @@ They stand until an entry here rules otherwise.
     count by shelf and the second pass; point 4 (d), that the Germanic-inspired culture's own words come back as
     proposals; point 5 (f), (g) and (i); point 6, by slot; point 7 (d)'s loss and (f)'s follow-ups; point 9 in plain
     words; point 14 and the meter's reading, in the chat alone.
+
+- **N-19 PUSH 17 LANDED AND FOUR SEATED; SEVEN SEATS CLOSED; THE NAMES' SEAM ACCEPTED; THE RICE CUT SIGNED, WIDER AND
+  NEVER NARROWER; THE STAPLE'S BAND AND THE ENGINE'S RESIDUE RULED; THE GATE'S STRUCTURE ACCEPTED; THREE MORE
+  CULTURES' NAME FORMS RULED; THE SIX'S HOUSES GO TO TWO READERS OF THEIR OWN; EIGHT START FILES (written 07:58 UTC on
+  2026-12-13).**
+  - 1. PUSH 17 LANDED at 07:28 UTC (`a1335fbb0a..612f25bc5e`), read by name. SEATED, each by the numbered preface
+    alone (N-17 point 3):
+    - (a) at 07:31 UTC the readers HOUSE NAMES MEASURE 2 (`session_01FbPLbfqWQiEhWJHPn6f5YX`) and HOUSE NAMES MEASURE
+      3 (`session_01FbPLbeXKjL3sd1n2UEByu1`), each to make its branch at `7c979411d8ce`; and the builder NAMES BUILD 1
+      (`session_01FbPLbbZFEetfkuoYVHSuuf`) on `lane/names-build-2026-12-13`, made at `eff5c5af3e02`.
+    - (b) at 07:39 UTC the builder NAME FORMS BUILD 1 (`session_01FbPLbfjoMFdmfQ7fe3kDuW`) on
+      `lane/name-forms-build-2026-12-13`, made at the same `eff5c5af3e02`, so that the names' builder and the forms'
+      builder stand on one base.
+    - (c) FIRST MESSAGES. Both house readers: the base held; the first reader's tools exit 0 (282 names, 180 families,
+      6,071 rows with the sha256 equal, no clash in 13 columns; its line tool reads 39 houses and 535 lines, 99 with
+      the old word, 11 twinned). They note that the line tool counts the eight houses of office as renamed and that
+      its word list was not widened. NAMES BUILD 1 (07:43 UTC): the base held, `67a34bd79e` (ratchet 167, strict 1113,
+      lint 0 errors, six files 104 of 104); its unit 2, THE CALLERS, is next: 50 importers of the label seam by scan.
+  - 2. THE NAMES' SEAM, `eff5c5af3e02` on the cultures' lane (SOUTH ASIAN BUILD 3's first commit), READ WHOLE BY THE
+    CHAIR AND ACCEPTED. The door's table moved whole into `src/data/houseNamesByCulture.js`. Two sets stand beside it,
+    both empty: the lines a renamed house needs (`src/data/houseNameLinesByCulture.js`) and a face's role word
+    (`src/data/houseRoleWordsByCulture.js`). The leaf reads them first and the church's gate after, as before. By its
+    proof: its test red 3 of 3 at the base and green; over 120 births and 317,618 printed lines none moves. FROM THIS
+    COMMIT the three data files are NAMES BUILD 1's; the leaf and the gate stay the cultures' lane's.
+  - 3. THE STAPLE: U5'S SECOND CUT SIGNED, WITH ONE AMENDMENT.
+    - (a) `7e5e7db289e1`, read whole. For a rice-leaning key the ground is wet for the mix on riverside, coastal and
+      plains (`RICE_WET_TERRAINS`); a blend's keys reach the mix as an argument, with no config key and no new stored
+      field. THE RULED CHANGE is E-150 point 3 (a) of the eighteenth chair's file, held for every rice key by N-1
+      point 3.
+    - (b) THE FIGURE, old beside new, by the seat's tool over 1,245 births: the stored mix moves in 70 and nothing
+      else moves. East-Asian-inspired 29 (coastal 16, plains 13); South-Asian-inspired 41 (coastal 18, plains 23). In
+      each, old: bread grain whole; new: rice eight parts in ten and bread grain two. Births with rice above nothing:
+      East-Asian-inspired 20 to 49 of 109; South-Asian-inspired 10 to 51 of 116. Of 84 sampled blends, 25 move. No
+      band moves. SIGNED at 07:28 UTC. The culture reader register's new row (`economy/economicState.js`) is accepted.
+      A saved town keeps the mix it was born with.
+    - (c) THE AMENDMENT: WIDER, NEVER NARROWER. The cut as built read a rice key's ground by terrain ALONE, so a rice
+      key on hills or forest with a fertile floodplain read drier than a bread key on the same ground. RULED: for a
+      rice key the ground is wet where the strict reading says so OR on the three terrains. BUILT `1758198fd715`, its
+      diff read by the chair: one line of `stapleOf.js`, and the test's case turned over with a dated note. By the
+      seat: red first 1 of 9, green 9 of 9; over the 1,245 and the 84 blends no birth moves. SIGNED.
+  - 4. THE STAPLE'S STOP AT U5'S THIRD CUT (its message of 07:45 UTC), RULED. The cut is held as a patch beside its
+    STATE (`0dc130fa50cd`, with its proof); the product stays at `1758198fd715`.
+    - (a) THE CUT AS BUILT: a place whose staple holds no bread grain (maize whole) keeps no row that works bread
+      grain (the roster step withdraws it after every draw; the cascade withholds it after its draw, its place under
+      the cap taken); the Bakers' chance is the authored chance times the bread share; the line printed where a mill
+      is withheld says what the place lives on. Red first 8 of 9, green 9 of 9, four plants.
+    - (b) WHAT MOVES, by its tool over the 1,245: the mill rows leave 75 births, every maize-whole birth that held
+      one, of 97; the Bakers leave 71; THE BAND MOVES IN ONE, `r2s-succession_void-town-1` (a mountain town, maize),
+      Secure to Pressured, its stores 5.8 to 4.3 months and its uncovered share from two hundredths to five; THE
+      NEED'S KIND MOVES IN ONE, `r2s-wartime-city-3`, farmed to bought. By field over the 720: 170 births, 88 fields.
+    - (c) RULED: THE FOOD RECORD DOES NOT MOVE FOR WANT OF A HOUSE THE STAPLE WITHHOLDS. N-12 point 5 (c) ordered that
+      no maize town read as buying its grain only for want of a mill. That sentence is read for the whole food record:
+      the need's kind, the band, the uncovered share and the stores of a birth do not move by this cut. WHY: the cut
+      withholds a house's row from a world that ground its grain at home, and the line now says so in print; the work
+      the mill stood for in the food writer's sums is still done there. A maize world that read as worse stored than a
+      bread world, for want of the very house the cut withholds, would be a second game (N-12 point 5 (d)). REJECTED:
+      letting the band fall (one culture pays for a coherence cure); giving the mill's terms to every maize-whole
+      place (the 22 births that drew no mill would gain stores by no cause of their own).
+    - (d) HOW, A MEASURE FIRST: for each of the 97 maize-whole births the food record old beside new, every figure;
+      each moved figure traced to the term of the food writer that read the row, the uncovered share's three
+      hundredths among them; and why U3's withdrawal moved no food record over its 107 places (N-10 point 7) while
+      this cut moves these. THEN THE CURE, red first on the two births by name: the food writer reads the place's
+      grinding as the draw gave it, whether the row then prints or is withheld, carried as an argument and never as a
+      new stored field or config key. If it cannot be carried so, a STOP with the shape. THE PROOF: over the 1,245 no
+      band, no need's kind and no food figure moves; the rows and the line alone move.
+    - (e) THE BAKERS FOLLOW THE BREAD SHARE ONLY WHERE BREAD GRAIN IS NOT THE PLACE'S FIRST GRAIN. Where bread grain
+      is the largest share of the mix, the authored chance stands whole. WHY: the cut is for the worlds whose bread is
+      rice or maize; a place that eats mostly bread bakes as it did. THE SEAT'S COUNT IS TO BE RECONCILED: it says 33
+      rice births lose the Bakers, and its own table lists a Slavic-keyed city (`r2s-plague_onset-city-0`) and a
+      Greek-keyed town (`r2s-mass_migration-town-1`) among the losses. The losses are counted again by key and by
+      bread share. After this ruling no birth whose first grain is bread grain loses its Bakers by the cut. A
+      rice-first place whose bread share is two parts in ten keeps the Bakers at a fifth of the authored chance, and a
+      maize-whole place keeps none: ACCEPTED, the owner's to strike.
+    - (f) THE LINE, a wording under the owner's veto, ACCEPTED. Old: "This <tier> feeds itself from what its own land
+      gives." New, by the stored substitute: "This <tier> lives on the fish of its own waters.", "This <tier> lives on
+      its own herds.", "This <tier> lives on the game of its own land."; and for a maize-whole place "This <tier>
+      lives on maize, which it grinds at home." It tells the land and not the year (N-10 point 7 (a)).
+    - (g) THE GOLDEN ROWS THE CUT MOVES (its table lists them by name) are counted by name with the cut and SIGNED BY
+      THE CHAIR ON THE COUNT. None is taken again before that.
+    - (h) STAPLE BUILD 5 closes at its line. STAPLE BUILD 6 is seated by pointer, this point first.
+  - 5. ENGINE STEP 8: ITS STOP ON writerReach RULED, ITS CLOSE, AND THE RESIDUE RULED.
+    - (a) THE STOP: unit 2 (a2) (i), seven readers switched at the door (`deriveRegionalState.js`,
+      `discoverDependencyCandidates.js`, `beliefAxisSubjects.js`, `magicSubstitutionReagents.js`,
+      `routeNetworkFlows.js`, `supplyCompleteness.js`, `supplyKernel.js`), built in a worktree and not committed. Its
+      proofs: red first 7 of 25, green 25 of 25, seven plants; the field proof 0 towns; golden 0 of 525; channels
+      5,608 to 5,293 with no true dependency lost. writerReach moved: judged 12,835 to 12,858; LIT-NAME 10,715 to
+      10,729; DARK 1,410 to 1,419; identity lines 22 to 157 (3 gone; 75 new and DARK, 57 of them a good's own id and
+      18 others; 63 members of the bank gone stale).
+    - (b) RULED at 07:33 UTC by message, held word for word in its STATE. (1) THE CLASS IS THE RULED CHANGE: a write
+      keyed per good follows the good's id (N-7), so its old key goes stale and the own id appears; no code cure is
+      owed for a key that follows its good. The net reconciles: DARK's 9 is 75 new less 63 stale and 3 gone; judged's
+      23 is that 9 and LIT-NAME's 14. The precedent is the eighteenth chair's ruling of 18:30 UTC on the redraw's 13
+      identities. (2) MEASURED FIRST, the tip beside (i): the kernel's chain reads (`countProducingChains`,
+      `resolveConsumingInstitution`). If either reads less with (i), that is (i) worse than its parent (N-16 point 6
+      (d)), and THE CHAIN READS SWITCH AT THE DOOR INSIDE (i), in the same commit, red first, a plant each. (3) THE
+      MOVE IS SIGNED BY IDENTITY, SHOWN BY EXECUTION: the pairing of each own-id line with the stale or gone line it
+      replaces on the same world, its writer and field; the 18 others by key, each with a banked member of the same
+      key and one worked example; NO NEW KIND. (4) If all holds: (i) committed and pushed, writerReach red by exactly
+      those identities, the held figures in STATE, NO REGISTER WRITE (the register's unit after (a2) is signed takes
+      these with the 13, E-147 point 4 (a)); then (a2) whole for signing in one message. (5) Anything unexplained: no
+      commit, and the names. (6) Its two side findings accepted: the commercial receipt pools print on no surface,
+      named for their mount's lane; `warCosts` and `peaceTerms` cannot carry an own id.
+    - (c) ITS CLOSE: `ENGINE STEP 8 BUILT 077fbe38eb` (07:43 UTC), nothing of (i) committed. THE MEASURE OF (b) (2):
+      NOT NONE. With the draft, 756 of 3,533 producers count fewer producing chains and 66 of 1,301 consuming links
+      lose their institution. So the chain reads are switched at the door (`supplyKernel.js :: chainReadNames`), red
+      first 2 of 27, green 27 of 27, two plants; held in its draft patch. WITH THE SWITCH: 515 producers count fewer
+      and 295 more; 4 links lose their institution and 79 find one where the tip found none; writerReach is unchanged
+      by the switch.
+    - (d) THE RESIDUE, RULED BY KIND, BY EXECUTION. For each pair in the measure's tables (the good asked for, and the
+      good the chain writes) one worked trace says which it is. (A) THE LOOSE MATCH'S LOAN: the goods' own table holds
+      the two as goods of their own, each with its id, and the tip counted the chain only because its loose match
+      folded one name into the other's id (by the seat's tables: iron and precious metals; fuel and sacred wood;
+      alchemical goods and arcane reagents; and their like). THAT IS THE RULED CHANGE (N-7, on the chain's side): the
+      chain never made that good, the count falls, and no cure is owed inside (i). (B) A TRUE WRITE MISSED: the
+      chain's written good IS the good asked for, in a wording the table does not key or the door drops. THAT IS (i)
+      WORSE THAN ITS PARENT: the door or the table is cured inside (i), red first, with a plant, and the measure runs
+      again. A pair that is neither plainly is a STOP by name.
+    - (e) WHAT (A) LEAVES IS NAMED AND NOT CURED IN (i): every producer that now holds NO chain for a good its own row
+      says it makes, by producer and good, with its count of towns and its rate old beside new, in one table of STATE
+      headed THE CHAINS THE LOOSE MATCH LENT. Whether such a producer is owed a chain of its own is the catalogue's
+      question: a unit of its own after (a2) is signed, ruled pair by pair on that table. Of the 4 links, the 79 and
+      the 295: one worked example of each kind.
+    - (f) THEN, in its RESUME PLAN's order: (b) (3)'s pairing by execution; every proof of (i) again on the switched
+      tree. A STORED FIELD OR A GOLDEN ROW THAT MOVES THERE IS A STOP WITH ITS TABLE. Then (i) whole with the switch,
+      and (a2) for signing.
+    - (g) ENGINE STEP 9 is seated by pointer, this point first.
+  - 6. THE GATE'S STRUCTURE ACCEPTED, as CULTURES MEASURE 3 (`8d9481b7ee`) and CULTURES MEASURE 4 (`efba5db6f9`)
+    measured it, each alone, and agreed. RULED at 07:34 UTC by message:
+    - (a) ONE GATE, TWO PREDICATES: the church's words and the druid's words, each phrase and title of the leaf tagged
+      with the one it belongs to. The church's words are held as N-12 point 4 (c) rules. The druid's words are held
+      for the Celtic-inspired and for a record that names no culture. A blend holds neither. The Celtic-inspired
+      temple's twins come keyed by culture through the names' seam.
+    - (b) "CLERGY" STANDS IN EVERY CULTURE: it takes no twin. CULTURES MEASURE 4 judged the ruling right and withdrew
+      its unit M4-3.
+    - (c) THE LEGACY ALIAS `mediterranean`: ONE RESOLUTION, the alias table alone, inside `resolveSettlementCulture`.
+      A unit of its own, red first. The 84 rows of the dossier's prose manifest that a Latin-inspired print change
+      moves are signed by the chair when it is built.
+    - (d) PLACEMENT: both are the cultures' lane's, since it owns the gate and the leaf. SOUTH ASIAN BUILD 3 or its
+      successor builds the two predicates as a commit of its own IN WHICH NO PRINTED LINE MOVES (the structure alone,
+      by proof over rendered births), and the alias as another. THE FOUR CULTURES' LEAVING OF THE CHURCH'S WORDS,
+      where lines do move, IS NOT ORDERED YET: the chair reads the two measures' tables whole first (owed, point 16),
+      and the owner sees those lines old beside new.
+  - 7. SEVEN SEATS CLOSED between 07:22 and 07:40 UTC.
+    - (a) TABS CHECK 1 READ, `021964566885`. ITS ROWS, BY LABEL AND WORD: T1 READ. T2 to T13, T15 to T21, T23, T26,
+      T29, T31 and T32 STAND on its cases. T22 and T27 STAND, one state of each NOT READ. T24, T25 and T28 DO NOT
+      STAND; T25 read again at the builder's `1190759d18ed`: STANDS. T14 and T30 NOT READ; a phone's width NOT READ.
+      Its case set, as a size: 215 walks. THE ONE THING IT LEFT FOR THE CHAIR under T31 is ruled BY DESIGN, NOT A
+      FIND: it stands on the maker's own view alone. ITS NOTE ON THE TESTS: the eight files it ran, 74 of 74, seed
+      nothing in the viewer's store. The builder's new arms do, for each cured part. An arm of that kind for every
+      part that stands today goes beyond the finds: NAMED TO THE OWNER AS A FOLLOW-UP OF HIS CHOOSING, NOT BUILT.
+    - (b) TABS BUILD 1 BUILT, `1658daee5f90`. Unit 1 `1190759d18ed` (its arm 19 of 19, seven plants); unit 2
+      `7e6175c23539` (red 4 of 7, then 7 of 7); unit 3 `5c41296b7b44` (red 2 of 3, then 3 of 3; the tab's own tests
+      138 of 138); unit 4 `1658daee5f90` (red 1 of 2, then 2 of 2). UNIT 5 (the reader's row T28) IS NOT BUILT: it
+      heads its RESUME PLAN. Its STATE is read whole by the chair. ITS FOUR COMMITS' DIFFS ARE NOT YET READ BY THE
+      CHAIR, AND NO CURE IS SIGNED UNTIL THEY ARE (point 16). The three signed test arms of N-18 point 7 (d) stand old
+      beside new in its STATE under FOR THE OWNER'S SIGNING. ONE VISIBLE WORDING, the owner's to veto: where a
+      person's whereabouts names a place whose name cannot be read, old: the place's raw id; new: "another settlement"
+      ("Held in another settlement.", and the like forms).
+    - (c) LOOK PEOPLE 5 BUILT, `c1910a800d4e`: its unit 1 in two commits (`82c62c454f`, `345acde662`), the guard 16 of
+      16; its unit 2 in the build file, with ONE ROW THAT HAS NO ARM, named by the seat and not built. The twin's
+      whereabouts line takes the same ruled word. NOT YET READ BY THE CHAIR (point 16).
+    - (d) NAME FORMS MEASURE 3 READ, `81a063a3f9c5` (point 8). NAME FORMS MEASURE 2 READ, `f42d32e1c9d8`: its first
+      close gave `9326fb12ebef`, and its answer on the one name alone moved the tip. Its report is not yet ruled
+      (point 16).
+    - (e) CULTURES MEASURE 3 closed at its line, tip `e3495247151d`. DONE: the gate's measure, the slur pass, the
+      Norse-inspired culture whole (its units M3-1 to M3-11). NOT DONE, in its RESUME PLAN: the houses' second pass,
+      the Celtic- and the Germanic-inspired, the monastery's family.
+    - (f) CULTURES MEASURE 4 closed at its line, tip `d7e966e3c561`. DONE: the gate's measure, the slur pass, the
+      Latin-inspired culture whole (M4-1 to M4-10). NOT DONE: the houses' second pass, the Greek- and the
+      Slavic-inspired.
+    - (g) THEIR UNITS, M3-1 to M3-11 and M4-1 to M4-10, are not yet ruled as rows for the builders (point 16).
+  - 8. THREE MORE CULTURES' NAME FORMS RULED: the East-Asian-, the South-Asian- and the Mesoamerican-inspired. NAME
+    FORMS MEASURE 3's report and samples are read whole by the chair. THE FORMS ARE ACCEPTED AS THE REPORT TABLES THEM
+    (their parts, their weights by standing and tier, their woman's forms, their noble pairing, their forms of one
+    name alone), with these rulings, each the owner's to strike. THE FOOTING IS THIN, by the report's own word: every
+    source is a search's summary or a work recalled. The owner is told so, and the counter-claim pass (point 11 (d))
+    reads these three as well.
+    - (a) THE SOUTH-ASIAN-INSPIRED AGE is the early medieval one, about 700 to 1250. ONE RULE serves the whole key: a
+      person is a given name with a father's name ("Madhava son of Govinda"; "daughter of"), a trade ("Jai the
+      bowyer"), a village, or nothing; the high add a seat ("Vikram of Suryapat"), and their ladies the ending
+      "-devi"; the cloistered bear a name in religion.
+    - (b) TODAY'S 82 SOUTH-ASIAN-INSPIRED SECOND NAMES LEAVE A PERSON'S LABEL WHOLE. That world's ordinary people bore
+      no family name of that kind in that age. The given names among the 82 move to the given pool. This replaces the
+      cure of one of them that SOUTH ASIAN BUILD's U4 made.
+    - (c) BLOCKS. The East-Asian-inspired key holds three name worlds (by the report: half the towns the first, a
+      quarter each the second and the third), and the Mesoamerican-inspired three (two fifths, two fifths, one fifth).
+      ONE BLOCK A TOWN, read from what the town already stores, its seed first. NOTHING NEW IS STORED. If nothing
+      stored can carry it, the builder comes back to the chair before it builds.
+    - (d) THE EAST-ASIAN-INSPIRED: the family name first; no mark of a generation; the one-syllable given names of its
+      third block stay. NOT STORED AND NOT BUILT: a clan's seat. A married woman's natal family name is the draw's own
+      rule and stores nothing.
+    - (e) A DAY NAME ("Six Deer", "Ten House") PRINTS IN PLAIN ENGLISH in the two Mesoamerican-inspired blocks the
+      report gives it to: a number word and one of that calendar's twenty day signs, nothing invented. That is not the
+      caricature that the cultures' reader named in its C-5. A lord of the first block may bear the ending "-tzin".
+      Titles by block are not built now.
+    - (f) A GOD'S NAME: a compound that holds one stays; the bare name leaves a person's label (N-12 point 5 (h), read
+      so).
+    - (g) "wife of" prints only where her husband is a card of the town, naming him; else "daughter of".
+    - (h) THE ONE NAME ALONE HAS A GUARD, in every culture: it is never drawn for a given name of fewer than four
+      letters, nor for one that is an ordinary English word. Such a person takes a second part.
+    - (i) THE LATER MENTION, by the reader of parts (N-18 point 5 (g)): the given name, for a form whose second part
+      is a plain English phrase; the whole name, for a day name and for one name alone; for the East-Asian-inspired
+      forms, what today's rule gives, an accepted cost.
+    - (j) THE POSSESSIVE, WIDENED: N-18 POINT 5 (i) IS AMENDED. A form whose second part is a plain English phrase of
+      relation or of place ("son of", "daughter of", "wife of", "from", "of") takes its given name's possessive
+      ("Madhava's"); every other form takes the whole's.
+    - (k) Under an honorific that names the person's trade, the father's form prints in place of the trade form, so
+      that the trade is not said twice.
+    - (l) THE FIVE'S ROWS JOIN NAME FORMS BUILD 1'S TABLE AS DATA, after the six, by the chair's later word. THE
+      READER OF PARTS' PARTICLES AND MARKS ARE DATA from its first commit.
+    - (m) NAME FORMS BUILD 1'S SEATING MESSAGE carried (h), (j) and (l) ahead of this entry, which now binds them.
+  - 9. THE ONE NAME ALONE IN THE TWO (N-18 point 3 (d)), as NAME FORMS MEASURE 2 answers it, NOT YET RULED. The
+    Arabic-inspired: in writing only the unfree went by a given name with no father's; the free were written with the
+    father's name; day to day a married person went by a name of honour after the eldest child. It proposes no form of
+    the given name alone, and that everyday name at double weight for women. The Steppe-inspired: everyone bore one
+    name and no family name, told apart by clan, father or a trait; it proposes no change to its forms. Ruled with its
+    report (point 16).
+  - 10. THE TWO REPLACEMENT NAMES OF THE SLURS STAND, by the readers' word: "al-Warraq" (NAME FORMS MEASURE 2) and
+    "Tuathal" (CULTURES MEASURE 3: an Old Irish man's name borne by kings in the annals from the sixth century to the
+    tenth, by one search's summary; its meaning is disputed, which does not touch whether it stands). The slurs'
+    commit is SOUTH ASIAN BUILD 3's next. NO OLD WORD IS WRITTEN ANYWHERE.
+  - 11. THE SIX'S HOUSES GO TO TWO READERS OF THEIR OWN: N-18 POINT 4 (e) IS AMENDED.
+    - (a) The cultures' readers' lines did not hold the houses' second pass. So HOUSE NAMES MEASURE 4 (the
+      Germanic-inspired first, then the Norse- and the Celtic-inspired) and HOUSE NAMES MEASURE 5 (the Latin-inspired
+      first, then the Greek- and the Slavic-inspired) take it, each on a new branch made at `7c979411d8ce`, at the
+      highest effort.
+    - (b) THE GERMANIC-INSPIRED COMES FIRST, since its church's and manor's own words are owed to the owner as
+      proposals (N-18 point 4 (d)). They are the one named exception to the rule against a living faith's own term,
+      made for his eye, and each is tabled beside the name it would replace.
+    - (c) THE CULTURES' READERS' SUCCESSORS, CULTURES MEASURE 5 (on CULTURES MEASURE 3's lane: the Celtic-inspired,
+      the Germanic-inspired, the monastery's family) and CULTURES MEASURE 6 (on CULTURES MEASURE 4's lane: the
+      Greek-inspired, the Slavic-inspired), read those cultures whole and TABLE NO HOUSE'S NAME.
+    - (d) THE COUNTER-CLAIM PASS OF N-18 POINT 5 (j) HAS A READER: NAME FORMS CHECK 1, with the web's search, on a new
+      branch `lane/name-forms-check-2026-12-13`: every form of every culture's table as the chair ruled it, asked its
+      counter-claim twice. A form that does not stand is sent to the chair at once.
+  - 12. A GATE THAT FAILED ONCE AND WAS NOT REPRODUCED. CULTURES MEASURE 4's hook refused a push at 07:35 UTC at
+    `validate:packets` ("DOM-3.requiredSymbols[3].symbol is missing from src/copy/pricingPage.js"), after the same
+    gate had passed in its hooks at 07:23 and 07:33 UTC. The push was of an equal head, its own slip, and nothing was
+    lost. THE CHAIR RAN THE GATE in the record's clone at 07:39 UTC through `gate-tail.sh`: 257 packets valid, exit 0;
+    master had not moved; other seats' hooks passed at 07:34 and 07:35 UTC. NOT REPRODUCED. CULTURES MEASURE 6 runs it
+    first at its base and stops if it is red.
+  - 13. A COUNT OF THE CHAIR'S OWN CORRECTED (rule 18). At about 07:38 UTC the chair told the owner that twelve seats
+    were running. Seven were: seven seats had closed between 07:22 and 07:35 UTC and their closing messages were
+    unread. The chair corrected it in the chat in the same turn, and that correction said five had closed where seven
+    had. THE PRACTICE: the messages are read before a count is said.
+  - 14. EIGHT START FILES are on the record with this entry: `START-HOUSE-NAMES-MEASURE-4.txt`,
+    `START-HOUSE-NAMES-MEASURE-5.txt`, `START-CULTURES-MEASURE-5.txt`, `START-CULTURES-MEASURE-6.txt`,
+    `START-TABS-BUILD-2.txt`, `START-NAME-FORMS-CHECK-1.txt`, `START-STAPLE-BUILD-6.txt` and
+    `START-ENGINE-STEP-9.txt`.
+  - 15. THE SEATS at 07:58 UTC. RUNNING, six: SERVER-VEIL CHECK 4, SOUTH ASIAN BUILD 3, HOUSE NAMES MEASURE 2 and 3,
+    NAMES BUILD 1, NAME FORMS BUILD 1. STAPLE BUILD 5 is closing at its line. SEATED WHEN THIS ENTRY IS ON THE REMOTE,
+    in this order: HOUSE NAMES MEASURE 4 and 5; STAPLE BUILD 6; ENGINE STEP 9; TABS BUILD 2 (its particulars by a
+    message of the tabs' reader's own); NAME FORMS CHECK 1; CULTURES MEASURE 5 and 6. SERVER-VEIL 24 at its reader's
+    close. That is fourteen, the most (N-18 point 14). THEN, as places open and the meter allows: a people's seat for
+    LOOK PEOPLE 5's row with no arm; a second reader of the tabs, for the builder's cures and the rows not read; the
+    reader of the DM's first page without the AI layer (E-157 point 6 with E-158 point 5).
+  - 16. OWED BY THE CHAIR, in this order: NAME FORMS MEASURE 2's report read and ruled, its samples shown to the
+    owner; TABS BUILD 1's four commits and LOOK PEOPLE 5's three read, and signed or returned; the two gate measures'
+    tables read whole (point 6 (d)); the units M3-1 to M3-11 and M4-1 to M4-10 ruled as rows for the builders; each
+    house reader's table ruled as its culture closes, shown to the owner old beside new, then given to NAMES BUILD 1
+    as data.
+  - 17. SHOWN TO THE OWNER, with no question. At 07:38 UTC: point 8 with the sample sheet, and three things named as
+    his to strike ((b), (e) and (g)); point 3's figures; the third slur by its slot; the row he loses on his own view
+    of a players' page (N-18 point 7 (d)); the meter's reading, in the chat alone. WITH THIS ENTRY: point 4 (the maize
+    towns' mill and Bakers, and the line); point 7 (b)'s wording; point 11; point 13.

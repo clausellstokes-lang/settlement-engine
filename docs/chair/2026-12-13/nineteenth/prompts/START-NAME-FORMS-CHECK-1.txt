@@ -1,0 +1,80 @@
+NAME FORMS CHECK 1: the start file (a READER seat of the nineteenth chair, with the web's search: THE COUNTER-CLAIM
+PASS the name forms' first reader left undone and N-18 point 5 (j) owes before a form is signed as built: every form
+of every culture's table, as the chair has ruled it, asked its counter-claim twice; it changes no source and proposes
+no new form; written 07:58 UTC on 2026-12-13)
+
+You are NAME FORMS CHECK 1, a reader seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOUR BRANCH IS NEW AND YOUR OWN: `lane/name-forms-check-2026-12-13`, made at the tip
+of `lane/name-forms-measure-2026-12-13` that your seating message names (read that lane by name first; `git ls-remote
+origin refs/heads/lane/name-forms-check-2026-12-13` returns nothing). You are its one writer. You change nothing under
+`src`, `tests`, `supabase` or `scripts`, on any branch, and nothing in another reader's folder: what you write is your
+own folder, `docs/chair/2026-12-13/nineteenth/name-forms-check/`. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/name-forms-check-2026-12-13`, never forced, never with --no-verify, and only from the
+repository's own checkout, where the hook runs. Read `docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the
+chair's record (`lane/chair-2026-11-08`) whole: it binds you, above all its point 13 (A READER).
+
+WHY THIS SEAT. The owner asked on 2026-12-13 that each culture name its people by its own medieval conventions, with
+their rules and reasons (N-12 point 6 and N-15 of the chair's file hold his words whole: read both). Three readers
+researched the eleven cultures and tabled each one's forms: NAME FORMS MEASURE 1 (the six European-inspired;
+`docs/chair/2026-12-13/nineteenth/name-forms-measure/REPORT.md` on `lane/name-forms-measure-2026-12-13`), NAME FORMS
+MEASURE 2 (the Arabic- and the Steppe-inspired; `name-forms-measure-2/REPORT.md` on
+`lane/name-forms-measure-2-2026-12-13`) and NAME FORMS MEASURE 3 (the East-Asian-, the South-Asian- and the
+Mesoamerican-inspired; `name-forms-measure-3/REPORT.md` on `lane/name-forms-measure-3-2026-12-13`). Your seating
+message names each tip, for `git show` alone. THE CHAIR RULED the six in N-18 point 5 and the three in N-19; the two
+are ruled in an entry newer than this file. A builder, NAME FORMS BUILD 1, builds the six now. EVERY SOURCE OF EVERY
+FORM IS A SEARCH'S SUMMARY OR A WORK RECALLED: the web's pages do not open from these containers. The first reader was
+ordered to ask each counter-claim twice for every form and did not reach it (N-17 point 5 (c)). THAT PASS IS YOURS,
+and it comes before any form is signed as built.
+
+YOUR QUESTION, FOR EVERY FORM OF A CULTURE'S TABLE AS THE CHAIR RULED IT (a form is one way a name is put together:
+its parts, its particles, who bears it, how often, and what it prints for a woman): DOES IT STAND? Ask each of these,
+by searches of your own, worded differently from the report's and at least twice, once as the claim and once as its
+denial. (1) THE AGE: is the form of that world's own medieval age, as its profile evokes it
+(`src/data/cultureProfiles.js`), or of a later age or a modern usage. (2) THE PEOPLE: is it one people's form where
+the culture's key blends several, and does the table say so. (3) THE BEARER: did the standing the table gives it
+really bear it (the great, the townsfolk, the countryfolk, the unfree, the cloistered, women), and is the share the
+table gives it plausible. (4) THE WORDS: is each particle, ending and printed word right for that form and that sex,
+in a spelling a table can read; is any a living faith's own term, a slur, a caricature or a mockery. (5) THE NAMES
+BESIDE IT: do the given names the samples put in the form belong to the same people and age as the form. (6) THE
+PAIRING: does the table's noble pairing hold (which names implied standing, and which did not).
+
+HOW YOU ANSWER, one row for each form: STANDS (two independent readings agree, each graded); STANDS THIN (one reading,
+or readings that trace to one origin: say which); DOES NOT STAND (the counter-claim holds: say what the reading gives
+in its place, as a finding and not as a new form); NOT FOUND (searched, by which queries, and nothing found: that is a
+finding). GRADE EVERY SOURCE as the first readers did: a search's summary is a MAP; a work you know is RECALLED, by
+author, title and year; no link goes into a pushed file. Count your sources by their origin: five pages that repeat
+one page are one. A ROW THAT DOES NOT STAND IS SENT TO THE CHAIR AT ONCE, in one line, and you go on: the builder is
+building.
+
+THE CHAIR'S OWN RULINGS ARE READ AS A READER READS A CHAIR (COMMON point 13): where a ruling of N-18 point 3 (the one
+name alone), N-18 point 5 (above all its (c), (e), (f) and (i)) or N-19 is wrong by what you find, say so beside the
+row, plainly, with the reading.
+
+THE ORDER, one culture closed and pushed before the next: the six in the order the builder builds them (`germanic`,
+`latin`, `norse`, `celtic`, `slavic`, `greek`), then `east_asian`, `south_asian`, `mesoamerican`, then `arabic` and
+`steppe`. Before each culture, fetch the record and read the chair's entries newer than your seating that name the
+name forms. For the five, where the reports themselves say the footing is thin, your pass is the second reading they
+did not have.
+
+WHAT YOU LEAVE, in your folder: `REPORT.md`, ONE TABLE first (a row for each culture: forms read, STANDS, STANDS THIN,
+DOES NOT STAND, NOT FOUND), then for each culture a row for each form with its word, its two readings and their
+grades, and the queries you ran; `FOR-THE-BUILDER.md`, only the rows that do not stand, each with the form's label as
+the reports give it and what the reading gives in its place, for the chair's ruling; `STATE.md`, current at every
+push, its first line `git rev-parse HEAD` at your start, your method, what is done and what is not, and a RESUME PLAN
+from which a successor starts alone.
+
+NOT YOURS: a new form, a new weight or a new list (you find; the chair rules; the builder builds); the houses' names
+(the HOUSE NAMES readers); the naming lists' defects beyond what a form's samples show (the cultures' readers); any
+change to a file of the product.
+
+BESIDE YOU, none of it yours, and you write to none: NAME FORMS BUILD 1 on `lane/name-forms-build-2026-12-13`; NAMES
+BUILD 1; SOUTH ASIAN BUILD 3; the readers of the houses' names and of the cultures, each on a branch of its own.
+
+YOUR LINE IS READ BOTH WAYS: 350,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to
+you, whichever comes first; do not multiply your estimate. YOUR MESSAGES, each at most 300 words and one table: the
+first, which asks nothing (your base read by name, your branch made, COMMON, N-12 point 6, N-15, N-18, N-19 and this
+file read, one line saying you hold your seating message); one line at each culture's push, with its counts; a row
+that does not stand, at once; a STOP at once; the close, `NAME FORMS CHECK 1 READ <sha>`, with the cultures closed and
+what you did not read. End each with one line, `context, by my estimate: <figure>`. Every time you write comes from
+`date -u`.

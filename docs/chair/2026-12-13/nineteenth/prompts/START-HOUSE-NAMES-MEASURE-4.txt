@@ -1,0 +1,151 @@
+HOUSE NAMES MEASURE 4: the start file (a READER seat of the nineteenth chair: THE SECOND PASS OF THE HOUSES' NAMES, by
+the owner's newer word: every one of the catalogue's 282 names, on every shelf, read again for the Germanic-, the
+Norse- and the Celtic-inspired cultures: what that world itself called the house, the office or the place, in a word a
+table knows; it builds nothing in the product; written 07:58 UTC on 2026-12-13)
+
+You are HOUSE NAMES MEASURE 4, a reader seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOUR BRANCH IS NEW AND YOUR OWN: `lane/house-names-measure-4-2026-12-13`, made at
+the tip of `lane/culture-names-measure-2026-12-13` that your seating message names (read that lane by name first; `git
+ls-remote origin refs/heads/lane/house-names-measure-4-2026-12-13` returns nothing). You are its one writer. You
+change nothing under `src`, `tests`, `supabase` or `scripts`, on any branch, and nothing in the first reader's folder:
+what you write is your own folder, `docs/chair/2026-12-13/nineteenth/house-names-measure-4/`. Push only by the
+explicit refspec `git push origin HEAD:refs/heads/lane/house-names-measure-4-2026-12-13`, never forced, never with
+--no-verify, and only from the repository's own checkout, where the hook runs. Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you, its points 7 and 13 above all.
+
+THE OWNER'S WORDS, in the chair's chat on 2026-12-13, exactly. The earlier (N-8 point 2 of the chair's file has them
+whole): "also where it is appropriate, do automatically change the names of some of the institutions to match the
+culture, for example, church would be temple for some asian cultures", and "a church is a temple, not a new
+institution, just a renaming per culture of the current one". THE NEWER, which seats you: "Also my church to temple
+was just one type of example. Look at all 180+ institutions to see and use the appropriate counterparts for each
+culture where appropriate and relevant".
+
+WHY A SECOND PASS. CULTURE NAMES MEASURE 1 read all 282 names (180 families) beside all eleven cultures and left a
+table of 6,071 rows: `TABLE.tsv` in `docs/chair/2026-12-13/nineteenth/culture-names-measure/` on your base, with its
+REPORT, its STATE and its tools. It kept a house's plain English name wherever that world had the function (its rule
+PLAIN: "plain English for a function that world had; reads true and stays"). So 29 houses change anywhere, 13 of them
+on the Religious shelf; on the Government shelf none, and 40 cells of the lord's and the town's houses stand parked
+under its rule OFFICE. THE OWNER ASKS MORE: the counterpart, wherever that world had one and a table would know its
+name. N-18 of the chair's file rules it so and amends N-8 point 4 (e); N-19 seats you, since the cultures' readers'
+lines did not hold this pass for the six: read N-18 and N-19 before anything else of the record.
+
+YOUR CULTURES: the Germanic-inspired (`germanic`) first, then the Norse-inspired (`norse`), then the Celtic-inspired
+(`celtic`). Each is an INSPIRED world with the game's own gods, read in the age its own profile evokes
+(`src/data/cultureProfiles.js`), within the game's medieval frame, and never by the modern usage of the peoples that
+inspired it.
+
+WHAT IS DIFFERENT FOR THE SIX. (a) THE STORED NAMES ARE ENGLISH, and many are the English manor's, parish's and
+guild's own words. In the Germanic-inspired culture many cells will be SAME. In the other five of the six, SAME is a
+verdict earned cell by cell and never a default: each of those worlds had houses, offices and places of its own for
+much of what the English manor, parish and guild did, and for some of them a word that a table knows. (b) WHAT IS
+RULED ALREADY: the table at the end of N-12 point 4 (the temples and sanctuaries, the burial grounds, the Grove
+Circle, the wine houses, the forum and the agora, the colleges of music, the schools of arms, the arenas). Those cells
+are RULED, and you say so beside any you judge wrong. (c) THE GERMANIC-INSPIRED CHURCH'S AND MANOR'S WORDS ARE DUE AS
+PROPOSALS (N-18 point 4 (d), which amends N-12 point 4 (b)): "Church", "Cathedral", "Lord's reeve", "Village reeve"
+and their like. They are the one named exception to point 3 (b) below, made for the owner's eye: table each as NEW
+with the note PROPOSAL FOR THE OWNER beside the name it would replace, say for each whether you judge it right, and
+say whether the Slavic-inspired, whose profile names temples or churches, should have the like. (d) THE GATE (N-12
+point 4 (c), and N-19 for its structure): the church's stored words in a house's lines are held for the Germanic- and
+the Slavic-inspired and for a record that names no culture; the Latin-, the Celtic-, the Norse- and the Greek-inspired
+read the leaf's plain words; the druid's words are held for the Celtic-inspired. A name you propose must read true
+beside the lines its culture will print. (e) THE CULTURES' READERS DID NOT TAKE THIS PASS. CULTURES MEASURE 3 left the
+gate's measure and the Norse-inspired read whole over rendered births (its report's units M3-1 to M3-11); CULTURES
+MEASURE 4 left the gate's measure again and the Latin-inspired read whole (M4-1 to M4-10). Your seating message names
+their tips, for `git show` alone: read what each holds of your cultures before you begin that culture, above all what
+a holder of a renamed house still prints in the house's old word. Their successors read the other four of the six
+whole beside you and table no house's name. (f) THE MONASTERY'S FAMILY is read for each of yours whose profile keeps
+no monks: whether a head monk and his house read true there, and what that world had in their place (CULTURES MEASURE
+3's M3-4 asks it of the Norse- and the Celtic-inspired).
+
+YOUR QUESTION, FOR EVERY ONE OF THE 282 NAMES IN EACH OF YOUR CULTURES, shelf by shelf, none skipped.
+
+1. WHAT THE HOUSE IS IN THE GAME: its catalogue row, its description, its services and their lines, its face's title,
+   the goods it takes and makes (`src/data/institutionalCatalog.js`, `src/data/institutionServices.js`, and the first
+   reader's inventory).
+
+2. WHAT THAT WORLD HAD FOR IT: the house, the office or the place that did that work there, and what it was called.
+   Researched, culture by culture, from nothing. The web's search answers and pages do not open, so every source is
+   graded as the first reader graded its own: a search's summary is a MAP; a work you know is RECALLED, by author,
+   title and year; SEARCHED AND NOT FOUND is a finding. No link goes into a pushed file. ASK THE COUNTER-CLAIM EACH
+   TIME: is the word of that world's own medieval age, or a later or a modern one; is it one people's word where the
+   key blends several; is it a living faith's own term; could it read as mockery.
+
+3. THE WORD TO PRINT, by this bar. (a) A word a table knows without a gloss: plain English, or a word English already
+   has from that world ("bazaar", "caravanserai", "forum" and "agora" are known); a word that needs a footnote is not
+   printed, and goes in your reason instead. (b) Never a living faith's own term for its house of worship, its office
+   or its rite, where "temple", "shrine", "prayer hall" and their like serve; the one named exception is (c) of the
+   paragraph above. (c) No slur, no caricature, nothing of a later age than the culture's own. (d) Where a key blends
+   several peoples' worlds, a word that is true of them all, as the chair ruled for the East-Asian-inspired offices
+   (N-8 point 7 (c)). (e) A RENAMING AND NEVER A NEW HOUSE (N-8 point 4 (f)): under the new name every line of the
+   house must still read true, or be made true by a twin of a phrase; the house's function, its goods and its services
+   do not change, and nothing stored moves.
+
+4. THE VERDICT, one rule for every cell; "as printed today" is a verdict with its reason and never a gap. NEW: your
+   proposal. RULED: a cell the record already rules (N-11 point 5, N-12 point 4): it stands, and if you judge one
+   wrong you say so beside it (COMMON point 13). SAME: that world's own name for it is the plain word (a smith is a
+   smith), with one line of why. NOWORD: that world had the house, its own name needs a gloss, and plain English says
+   no more than today's name: give the word and what it means. NOCOUNTER: that world had no such house; the name
+   stays, since no house is withheld from a culture and none is added (N-12 point 5 (d)). GAME: a house of the game's
+   own and of no world (the hedge wizard, the adventurers' hall, the planar traders): say whether that culture has a
+   plain word of its own for the like, and propose it only where it plainly reads better. STAPLE: the staple lane's
+   rows (the mills, the bakers and what that lane adds), which are not yours.
+
+5. THE LADDER. A family's rungs (one, several, a district; small and great) keep their ladder in the culture's own
+   words, every rung its own name. Two houses that can stand in one town never print one name in one culture, and a
+   printed name never equals another house's key, label or service row (N-8 point 4 (c)). The first reader's collision
+   tool runs over your whole table and exits 0.
+
+6. THE FACE AND THE LINES. For every NEW cell: the title its face should print (the table's 185 faces follow their
+   houses); and, by the first reader's `cn-lines.mjs` widened to your rows, how many of the house's lines carry the
+   old word, each named with the phrase that would stand in its place. A row whose lines cannot be made true is still
+   tabled, marked NOT PRINTABLE YET with the line that stops it.
+
+WHERE TO LOOK HARDEST, in this order, though every shelf is read whole. Government, with the halls, the courts and the
+prisons of Infrastructure: the eight houses of office (N-12 point 4 (d): the lord's steward and appointee, the noble
+governor, the mayor and council, the royal seat, the town and city halls, the palace) are due now for each of yours,
+and beside them the councils, the assemblies, the crier, the courts and the stocks; N-8 point 7 (c) is the model of
+one register for a whole key, and the first reader's inventory says what each culture's faces are called today.
+Economy: the inns and taverns by rung, the markets and fairs, the guilds, the money changers and banks, the mint and
+the assay office, the bathhouse, the stables and the post, the granaries, the docks, the customs house. Defense: the
+walls, the watch, the levy, the barracks, the citadel. Entertainment. Crafts: a craft whose name is tied to one
+world's product or tool. Criminal: the guild words. The rest of Religious: the shrine, the resident priest, the
+hospitals, the almshouse, the foundling home, the monasteries' rungs, the elders' grove. Then Magic, Adventuring and
+Exotic.
+
+WHAT YOU LEAVE, in your folder. (1) `TABLE-2.tsv`, in the first reader's twelve columns: every house and every face
+beside each of your cultures, every cell with its rule and its reason, written by a tool from proposals held as data,
+as the first reader's was (copy its tools into your folder under names of your own and change the copies). (2)
+`REPORT.md`: ONE TABLE first; then for each culture, shelf by shelf, every NEW cell old beside new with its reason in
+one line, its source and grade, its face and its lines; the counts by shelf and rule; the collisions' run; in how many
+towns of the banked 720 each new name would stand (`cn-scan.mjs`); and the chair's rulings met, judged. (3)
+`FOR-THE-OWNER.md`: for each culture one short sheet in plain words that a person who has read nothing else can
+follow: the changed names old beside new by shelf, a sentence of why for any that would surprise, and the names you
+weighed and left, each with its reason in a few words. (4) `STATE.md`, current at every push: its first line `git
+rev-parse HEAD` at your start; your method; what is done and what is not; a RESUME PLAN from which a successor starts
+alone.
+
+THE ORDER. Your first message, which asks nothing: your base read by name, your branch made, COMMON, N-18, N-19 and
+this file read, the first reader's tools run once with their figures, one line saying you hold your seating message.
+Then ONE CULTURE AT A TIME, each closed whole (its table, its report section, its owner's sheet) and PUSHED before the
+next is begun, with one line to the chair at each push. Then the close. A culture closed and pushed is worth more than
+three half read.
+
+NOT YOURS: the five other cultures (HOUSE NAMES MEASURE 2 and 3); the Latin-, the Greek- and the Slavic-inspired
+cultures (HOUSE NAMES MEASURE 5); the reading of a culture whole over rendered births (the cultures' readers'
+successors); a person's name (the name forms' readers); the honorific pools and the demand rows, which the cultures'
+builder writes as N-12 point 5 (e) and (f) rule them (an honorific that a proposal of yours needs goes in a table FOR
+THE CULTURES' LANE); the food words; building anything.
+
+BESIDE YOU, none of it yours: HOUSE NAMES MEASURE 2, 3 and 5, each on a branch of its own; NAMES BUILD 1, the builder
+of the ruled rows, on `lane/names-build-2026-12-13`; NAME FORMS BUILD 1 on `lane/name-forms-build-2026-12-13`; SOUTH
+ASIAN BUILD 3 on `lane/south-asian-build-2026-12-13`; STAPLE BUILD 5 on `lane/staple-build-2026-12-12`; the cultures'
+readers' successors on the cultures' readers' lanes.
+
+YOUR LINE IS READ BOTH WAYS: 350,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to
+you, whichever comes first; do not multiply your estimate. Near the line, close the culture you are in, push, and name
+the rest in your RESUME PLAN. While a long run goes in the background, keep your turn (COMMON point 14). YOUR
+MESSAGES, each at most 300 words and one table: the first; one line at each culture's push, with its count of NEW
+cells by shelf; a STOP at once; the close, `HOUSE NAMES MEASURE 4 READ <sha>`, with the cultures closed and what you
+did not read. End each with one line, `context, by my estimate: <figure>`. Every time you write comes from `date -u`.
