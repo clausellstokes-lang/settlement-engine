@@ -1349,3 +1349,82 @@ with a notice"; and `safetyReaderBytes` "each town's every reader surface hashes
 
 DOORS 27 BUILT, its tip the commit that carries this line; closed whole by the seating message's point 10 (N-56
 point 6 (b): not among the six). No pull request.
+
+# DOORS 28
+
+STATE: base `git rev-parse HEAD` = bda96c8b2d840c705cd473fd6713cfb075d04708 at seating (the lane's tip read by name;
+the container's checkout stood there, no local change; deepened). Start file `START-DOORS-28.txt` on
+`lane/chair-2026-11-08` at `dae9089103e7` (its sha256 89825a75...0213 matched), with the nineteenth chair's seating
+message; COMMON-NINETEENTH binds, its points 15 and 16 above all. No pull request. Time labels `date -u`: began 23:32
+UTC, 2026-12-13.
+
+## STEP 1, THE BASE
+
+`npm ci`: exit 0. The three gates run in the hook at the first push. DOORS 27's base figures are this seat's (COMMON
+point 16 (d)); its six standing reds are taken as named, not run again. RUN AT THE BASE BY THIS SEAT, because this
+seat's unit touches the files they read, and RED THERE, ON NO EARLIER LIST:
+- `tests/components/doorSites.walker.test.js`, "every file under src/ that asks the registry ... is in a table": two
+  files ask with no row, `src/components/new/tabs/DefenseTab.jsx` and `src/pdf/sections/DefenseSecurity.jsx` (DOORS
+  27's X3 cure). The chair's N-98 point 4 (a) routes this red to the builder of the join's cures: not cured here.
+- `tests/lint/presumedThings.walker.test.js`, ARM 1, two cases ("every source literal that names a thing declares it,
+  or has its row"; "no stale row"), both naming DefenseTab.jsx's famine clause and its banked row. Run in a scratch
+  worktree at bda96c8b2d84: the same two red, 50 of 52. Not cured here.
+
+## UNIT X (b), X6: MEASURED; BUILT
+
+THE MEASURE, by execution (a scratch probe run once by name and removed from the tree, never committed): the real
+generator, the record as the export hands it (`printRecordOf(normalizeSettlement(..))`, the owner's), its derived
+state, phase canon, an empty log, the variant `campaign_state`, the document walked to its text, the Realm closed.
+
+| town made today | free, no folder | premium, no folder | premium, in a folder made today |
+|---|---|---|---|
+| village, town, city (each) | Overview; Tonight; Current State; Plot Hooks & Quests; Power Structure; Defense & Security; Relationships; Timeline | the same | the same |
+
+In none of the nine: a Faith & War chapter, a Traditions chapter (an unlit town with no rites of the DM's), or a line
+naming the living world, the war front or the pantheon. (A draft town cannot pick the variant: the card is disabled
+off canon.)
+
+THE LINE, old beside new, while the Realm is closed (today's returns when it opens): "The living-world snapshot:
+state, the war front & pantheon, and the timeline." becomes "The snapshot: state and the timeline." The closed things
+are cut; "state" and "the timeline" are kept because the variant prints both for such a town (Current State,
+Timeline); no word is added, one comma goes with the cut list. THE CHOICE, SIGNED BY THE SEAT (COMMON point 16 (b)):
+the cheaper of two honest readings, the cut alone; the other reading, a line naming more of the printed headings
+(Power Structure, Defense & Security, Relationships), is not built. The variant's name, X5, X12 and X19 are LEFT.
+
+WHERE THE WORDS ARE MADE: `src/pdf/variants.js`, `PDF_VARIANTS.campaign_state.description`, now a getter on one line
+that asks `doorClosed(DOOR.REALM)`; the import at the file's end, so no cited line moves. The picker
+(`src/components/settlement/ExportSheet.jsx`) prints it in the card and as the card's tip (`title`); no other reader
+of the description exists in `src` (searched). TABLE ROW: `tests/helpers/doorSites/works.js`, cure `withheld`.
+
+THE ARM: `tests/components/doorsCuresExportPicker.test.jsx` (new), four rows: closed, the value where it is made;
+closed, a canon town's card prints and speaks the closed line and names no closed thing (anchored on the whole card);
+closed, a draft town's disabled card prints the closed line; opened by the one helper, today's line in both places.
+FOR WORDS RED FIRST IS RELEASED (COMMON point 16 (c)): the sentence and its arm move in one commit, no plant.
+
+THE RUNS, by name (`sh scripts/gate-tail.sh`): the arm; `doorSites.walker`; `underDevelopmentDoors`;
+`presumedThings.walker`; `negativeAssertionAnchor.walker`; `doorMounts.walker`; `presumptionClasses.walker`;
+`doorsCuresCensusRows`; and every test that reads `pdf/variants` or `ExportSheet` by search (`frozenExportNoLiveRites`,
+`settlementDetailPdfThreading`, `frozenExportRightsFloor`, `entitlementLadder.enforcement`,
+`economyReadModelCoverage.walker`, `faithWarGate`, `statePrintParity`, `customRitesPdfChapter`, `foundryFaithGate`,
+`exportLaunchTeaser`, `exportSheetStrandedPick`, `launchLock.dossier`, `nextActionRailNarrateGate`, `doorsWorksRows`,
+`settlementDossierHeroLiveState`, `actionsPanelRelocation`, `doorsCuresShownTraditions`, `exportDraftButton`,
+`a11yNavigationWiring`). 26 files 255 of 255, beside the three reds of the base above (the walker's list is still
+exactly its two files; the presumed things' two cases unchanged). eslint on the three changed files: clean.
+
+FOR THE OWNER, old beside new (while the Realm is closed; opened, the old returns):
+
+| where a person meets it | old | new |
+|---|---|---|
+| a saved town's Export sheet, the Campaign State / War Room card, its line and its tip | "The living-world snapshot: state, the war front & pantheon, and the timeline." | "The snapshot: state and the timeline." |
+
+COMMON POINT 15: the line is a promise (what an export holds), one of the five kinds.
+
+FOR THE JOINER: `src/pdf/variants.js`; `tests/helpers/doorSites/works.js`.
+`tests/ui/safetyReaderBytes.test.jsx` pins no export picker (its surfaces are a town's reader pages): not touched.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/helpers/doorSites/works.js` | 16 rows | 17 rows | one row for `src/pdf/variants.js`, the file this unit's cure makes ask the registry |
+| `src/pdf/variants.js` (a choice of words) | (the line) | "The snapshot: state and the timeline." | the cheaper of two honest readings: the cut alone, no heading added |
