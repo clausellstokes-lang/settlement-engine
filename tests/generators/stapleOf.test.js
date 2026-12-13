@@ -104,12 +104,14 @@ describe('the kinds', () => {
     expect(stapleOf(base({ land: { terrain: 'mountain', agricultureCapacity: 0.4, available: [] } })).kinds.starch).toBe(false);
   });
   it('marks a thorp with its one kind lean and not short', () => {
-    const s = stapleOf(base({ roster: [], land: { terrain: 'plains', agricultureCapacity: 1.5, available: [] } }));
+    // U4 (STAPLE BUILD 2): a place on a route buys the kinds it lacks, so the one-kind thorp is one with no route.
+    const s = stapleOf(base({ roster: [], land: { terrain: 'plains', agricultureCapacity: 1.5, available: [] }, routeConnected: false }));
     expect(s).toMatchObject({ expected: 1, short: 0, lean: true });
   });
   it('counts a village short of the kinds it lacks, and bought kinds only where a route reaches it', () => {
     const land = { terrain: 'mountain', agricultureCapacity: 0.4, available: [] };
-    expect(stapleOf(base({ tier: 'village', roster: [], land, imports: ['Grain', 'Dried fish'] })).short).toBe(1);
+    // U4 (STAPLE BUILD 2): on a route the plants it lacks are bought too (was 1 short, the plants).
+    expect(stapleOf(base({ tier: 'village', roster: [], land, imports: ['Grain', 'Dried fish'] })).short).toBe(0);
     expect(stapleOf(base({ tier: 'village', roster: [], land, imports: ['Grain', 'Dried fish'], routeConnected: false })).short).toBe(3);
   });
   it('counts a flowing hinterland share as bought staple from a town up', () => {

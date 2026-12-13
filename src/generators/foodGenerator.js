@@ -21,7 +21,8 @@ import { factsOf } from '../domain/facts/factsOf.js';
 import { getActiveRng } from '../kernel/rngContext.js';
 import { migrationDirectionOfConfig } from '../domain/migrationDirection.js';
 import { FOOD_IMPORT_RATES, SIEGE_PRODUCTION_KEPT } from '../data/foodImportRates.js';
-import { FOOD_SECURITY_CUTS, foodSecurityBandOf, foodSecurityFlagsOf } from '../data/bandLadders.js';
+import { FOOD_SECURITY_BANDS, FOOD_SECURITY_CUTS, foodSecurityFlagsOf } from '../data/bandLadders.js';
+import { foodKindsGapOf } from '../data/foodKindsTerm.js';
 import { deriveFoodRecord, grownShareOf, hinterlandShareOf } from './economy/foodBalance.js';
 import { deriveIsolationSupport, isolationFoodImportShareOf } from './isolationSupport.js';
 import { CULTURE_PROFILES } from '../data/cultureProfiles.js';
@@ -339,8 +340,8 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
   const magicRatio    = magicOffset / Math.max(1, dailyNeed);
   const foodRatio     = Math.min(2.0, localRatio + importedRatio + magicRatio);
 
-  // ── Food security label ───────────────────────────────────────────────────
-  const { label, color, bg } = foodSecurityBandOf(stressFamine, deficitPct, surplusPct);
+  // ── Food security label: read from the food record's band, below (STAPLE BUILD 2, unit U4: the band reads the
+  // gap and the staple's shortfall, so the label, the flags and the record are cut from one number) ──────
 
   // ── Prosperity modifier ───────────────────────────────────────────────────
   // Food security floors or caps prosperity before other modifiers apply
@@ -408,6 +409,11 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
     // share alone.
     staple: stapleOfLand(tier, institutions, config, route, importPct),
   });
+  // THE KINDS TERM (STAPLE BUILD 2, unit U4; E-143 point 5 (C)): a place short of the kinds of food its size expects
+  // has its band read 5 points of gap lower for each kind it lacks (data/foodKindsTerm.js :: foodKindsGapOf). The label
+  // and the flags read the record's band; the pounds and `deficitPct` stand.
+  const bandGapPct = deficitPct + foodKindsGapOf(foodRecord.staple);
+  const { label, color, bg } = FOOD_SECURITY_BANDS[foodRecord.band];
 
   return {
     label, color, bg,
@@ -464,7 +470,7 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
     magicNote,
 
     // Stress flags
-    ...foodSecurityFlagsOf(stressFamine, deficitPct, surplusPct),
+    ...foodSecurityFlagsOf(stressFamine, bandGapPct, surplusPct),
     hasFamine:        stressFamine,
     hasSiege:         stressSiege,
 

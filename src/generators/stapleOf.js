@@ -156,7 +156,9 @@ export function stapleMixOf(culture, wet) {
  *   - `foodSources`: the food record's sources, largest first (foodLand.js);
  *   - `grownShareOfNeed`: what the land grows of the need it feeds itself, 1 = all (foodLand.js);
  *   - `land.available`: the available native resource keys (resourceSemantics.js);
- *   - `routeConnected`: a trade route reaches the place (tradeRouteSemantics.js :: hasTradeRouteConnection);
+ *   - `routeConnected`: a trade route reaches the place (tradeRouteSemantics.js :: hasTradeRouteConnection over the
+ *     config's `tradeRouteAccess`, E-153 point 3 (a): road, river, port, crossroads and mountain pass are routes;
+ *     isolated and none are not); a place on a route buys the animal and plant kinds it lacks (U4);
  *   - `imports`: the primary import list; `normalImportPct`: the record's hinterland-and-trade share of the need;
  *   - `roster`: the roster's native names.
  * @returns {Staple}
@@ -186,6 +188,10 @@ export function stapleOf(input) {
     }
     // A town and above draws a share of its need from its hinterland: bought staple where it flows.
     if (rank >= 3 && (Number(input?.normalImportPct) || 0) > 0) bought.add('starch');
+    // U4 (E-150 point 4, E-153 point 3 (a)): a place on a route buys the animal and plant kinds it lacks. A place with
+    // no route draws on its own land alone.
+    if (!animal) bought.add('animal');
+    if (!plants) bought.add('plants');
   }
   const has = { starch: starch || bought.has('starch'), animal: animal || bought.has('animal'), plants: plants || bought.has('plants') };
   const count = Number(has.starch) + Number(has.animal) + Number(has.plants);

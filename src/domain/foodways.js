@@ -235,16 +235,37 @@ function fedLineOf(line, record, fishedOut = false) {
  * @returns {string | null}
  */
 export function foodwaysLineOf(settlement) {
-  const s = /** @type {{ economicState?: { foodSecurity?: { foodRecord?: { foodwaysLine?: unknown, foodSources?: unknown, failedSource?: unknown } | null } | null, activeChains?: unknown } | null } | null | undefined} */ (settlement);
+  const s = /** @type {{ economicState?: { foodSecurity?: { foodRecord?: { foodwaysLine?: unknown, foodSources?: unknown, failedSource?: unknown, staple?: unknown } | null } | null, activeChains?: unknown } | null } | null | undefined} */ (settlement);
   const record = s?.economicState?.foodSecurity?.foodRecord;
   const line = record?.foodwaysLine;
   if (!(typeof line === 'string' && line.trim())) return null;
   const fed = farmedOneFrame(tilledOneFrame(fedLineOf(huntersGameOf(line.trim(), s), record || {}, fishedOut(s?.economicState?.activeChains) || catchStoppedBySiege(s)), s), s);
   // BAR4-HOUSES (H1 (iv), (v)): each culture sentence that presumes the market trading or a harvest in store is read
   // against the record it prints from (`data/foodwaysPrintSiblings.js`), its twin printed where refused.
-  return resolveSiblingSentences(fed, FOODWAYS_PRINT_SIBLINGS, {
+  const printed = resolveSiblingSentences(fed, FOODWAYS_PRINT_SIBLINGS, {
     facts: () => foodwaysFactsOf(s), poolId: 'foodwaysPrintSiblings:FOODWAYS_PRINT_SIBLINGS', surface: 'economics', drawKind: 'T',
   });
+  const kinds = kindsLineOf(record?.staple);
+  return kinds ? `${printed} ${kinds}` : printed;
+}
+
+/**
+ * THE KINDS LINE (STAPLE BUILD 2, unit U4; E-143 point 5 (C); VETOABLE wording, the owner's): the one plain line a
+ * shortfall of the kinds of food prints, after the foodways line, read from the food record's stored staple
+ * (`generators/stapleOf.js`: `short`, the kinds a place of its size expects less those it has, bought ones counted where a
+ * route reaches it; `lean`, a thorp with its one kind, which meets its expectation and is not short). An old town, with
+ * no staple stored, prints nothing new. It names no food source, so no source word of the line's own is claimed.
+ */
+export const KINDS_LINES = Object.freeze({
+  short: 'Its table lacks variety for a place of its size.',
+  lean: 'Its table is lean.',
+});
+/** @param {unknown} staple the food record's `staple` @returns {string} */
+function kindsLineOf(staple) {
+  if (!staple || typeof staple !== 'object') return '';
+  const st = /** @type {{ short?: unknown, lean?: unknown }} */ (staple);
+  if (Number(st.short) > 0) return KINDS_LINES.short;
+  return st.lean === true ? KINDS_LINES.lean : '';
 }
 
 /** The nearby resources that are woodland (RULING-R, R8: the measure's own four). */

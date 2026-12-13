@@ -4,7 +4,7 @@
 
 import { SEVERITY, tierAtLeast } from '../../data/constants.js';
 import { migrationDirectionOfConfig } from '../../domain/migrationDirection.js';
-import { FOOD_SECURITY_BANDS, FOOD_SECURITY_CUTS, foodSecurityBandKeyOf } from '../../data/bandLadders.js';
+import { FOOD_SECURITY_BANDS, FOOD_SECURITY_CUTS, foodSecurityBandKeyOf } from '../../data/bandLadders.js'; import { foodKindsGapOf } from '../../data/foodKindsTerm.js'; // STAPLE BUILD 2 U4: the kinds term, one line so the module stays under its ceiling
 import { FOOD_IMPORT_RATES, SIEGE_PRODUCTION_KEPT } from '../../data/foodImportRates.js';
 import { minorRoutesReach } from '../../domain/facts/tradeReach.js'; // SEAM-ECON item 5: the minor-route rule, once
 import {
@@ -110,7 +110,7 @@ export function deriveFoodRecord(input) {
     magicPct: pctOfNeed(input.magicOffset),
     gapPct: Math.round(input.deficitPct),
     surplusPct: Math.round(input.surplusPct),
-    band: foodSecurityBandKeyOf(input.stressFamine, input.deficitPct, input.surplusPct),
+    band: foodSecurityBandKeyOf(input.stressFamine, input.deficitPct + foodKindsGapOf(input.staple), input.surplusPct), // STAPLE BUILD 2 U4, THE KINDS TERM: the band reads the gap and the staple's shortfall (data/foodKindsTerm.js); gapPct above stays the pounds' share; no staple handed, no term
     storageMonths: input.storageMonths,
     hasGranary: input.hasGranary,
     growsMoreThanEats: need > 0 && input.dailyProduction > need,

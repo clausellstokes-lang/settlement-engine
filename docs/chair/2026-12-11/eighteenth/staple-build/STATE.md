@@ -56,12 +56,90 @@ git rev-parse HEAD at seating: d59d468d6ae0761c6a54520bf3d5149797d933ed
 - Red at the base: KEEP_FIELD 1 failed ("r2r-thorp-45: no access_to_external_mill on the roster"); with the move, the
   file 8 of 8.
 
+## U4, THE KINDS TERM: BUILT
+
+- THE ROUTE READ (E-150 point 4, E-153 point 3 (a)): `src/generators/stapleOf.js`, where `routeConnected` holds (the
+  writer's `hasTradeRouteConnection(config.tradeRouteAccess)`), the place buys the animal and plant kinds it lacks. A place
+  with no route draws on its own land alone. The starch is bought as before only by a town and above whose hinterland
+  share flows; the import list is still not handed to the reader (the stage lists), so nothing else is bought.
+- THE TERM: a new data leaf `src/data/foodKindsTerm.js`: `FOOD_KINDS_TERM` (`gapPctPerKind: 5`, the starting figure,
+  in a frozen table) and `foodKindsGapOf(staple)`, 5 points of gap per missing kind, 0 for a place that meets its kinds
+  (a lean thorp included) and for an old town with no staple stored. It stands beside the band ladders and not in them:
+  their leaf spells each cut once (`tests/domain/bandLadders.test.js` A1), and 5 is also the Pressured cut.
+  - `foodBalance.js :: deriveFoodRecord`: the record's `band` reads `deficitPct + foodKindsGapOf(staple)`; `gapPct`
+    stays the pounds' share (it moved in 0 births).
+  - `foodGenerator.js`: the label reads the record's band (`FOOD_SECURITY_BANDS[foodRecord.band]`); the four flags read
+    the same number. The prosperity modifier, the viability verdicts and the famine's stores still read the pounds'
+    gap: the ruling lowers food security, and those read the pounds (named as an optional follow-up below, not built).
+  - `domain/edit/recordInvariants.js :: V-BAND-FOODSEC`: the record's own check reads the same term, by import from the
+    data leaf (the leaf imports nothing from `src/generators`).
+- THE PLAIN LINE: `domain/foodways.js :: foodwaysLineOf`, the one reader every surface hands (the Economics tab, the PDF's
+  Foodways row, the Journal's Foodways row; assembly stores it at `culturalIdentity.foodways`), adds one sentence after
+  the foodways line from the stored staple (`KINDS_LINES`). It names no food source.
+- NEW VISIBLE LINES, old beside new, for the owner's veto (WORDS-RULES):
+  - a place short of its kinds (65 births): old, none; new, "Its table lacks variety for a place of its size."
+  - a lean thorp, its one kind (2 births): old, none; new, "Its table is lean."
+  - the food band's label moves in 28 births (the table below), e.g. "Secure" to "Pressured".
+- Red first: `tests/generators/stapleKindsTerm.test.js` red at the base (7 of 11 as first written; as committed it cannot
+  resolve the new leaf); green 11 of 11.
+- Plants, each red, each file restored with sha256 equal: the route buys no animal (1 red); the figure 4 (1 red); the
+  record's band ignores the kinds (3 red); the flags read the pounds (1 red); no kinds line (2 red); the record's check
+  ignores the kinds (1 red).
+- TESTS THAT MOVE WITH THE RULED CHANGE, each named, old beside new:
+  - `tests/generators/stapleOf.test.js` (U1's): the village on a route with `['Grain', 'Dried fish']` bought is short 0,
+    was 1 (its plants are bought now); the lean thorp is one with no route (`routeConnected: false`), as on a route it
+    buys the kinds it lacks.
+  - `tests/domain/recordInvariants.test.js` A6: the flag derived from the published share adds the kinds term
+    (`deficitPct + foodKindsGapOf(staple)`), the law the flags now cut by; was `deficitPct` alone.
+- THE ROUTE READ BY TIER, beside the two reads the chair was sent (short of the expected kinds, 0 / 1 / 2 / 3; the import
+  lists as STAPLE MEASURE 1 read them; the writer's own facts, U2's stored staple; the route read, this unit):
+
+| tier | import lists | writer's facts (U2) | route read (U4) | lean, U2 / U4 |
+|---|---|---|---|---|
+| thorp | 114/6/0/0 | 114/6/0/0 | 117/3/0/0 | 8 / 2 |
+| hamlet | 111/0/9/0 | 111/0/9/0 | 114/0/6/0 | 0 / 0 |
+| village | 61/45/11/3 | 58/48/10/4 | 96/19/5/0 | 0 / 0 |
+| town | 73/38/7/2 | 50/51/16/3 | 103/10/5/2 | 0 / 0 |
+| city | 86/26/7/1 | 62/47/10/1 | 113/3/3/1 | 0 / 0 |
+| metropolis | 87/26/6/1 | 53/48/17/2 | 112/4/3/1 | 0 / 0 |
+
+- 17 of 120 towns are still short, as the chair counted. Every town, city and metropolis still short, by name, with its
+  reason, is in `U4-PROOF.md` (34 births): each lacks the starch (no grain or mill named, no field row on workable
+  ground, and no hinterland share flowing: an isolated place, a besieged one whose carts are cut, or one that feeds
+  itself without naming grain); the isolated ones lack the animal food too, and four lack plants as well.
+- Lean thorps fall from 8 to 2: on a route a one-kind thorp buys the kinds it lacks and is no longer one kind.
+- THE BANDS: 28 births move (thorp 1, hamlet 2, village 12, town 5, city 4, metropolis 4): Secure to Pressured 21,
+  Pressured to Import-Dependent 5, Secure to Import-Dependent 2; by name in `U4-PROOF.md`'s source tables
+  (`tools/u4-kinds-720.mjs compare`).
+- THE PROOF BY FIELD (`U4-PROOF.md`): 360 births moved, 30 fields. `economicState.foodSecurity` in 335 (the stored
+  staple's bought kinds and short, and where the band moved, the label and flags); `culturalIdentity.foodways` in 67 (the
+  plain line, stored at assembly); `powerStructure.publicLegitimacy` and `economyInputFingerprint` and the trace in 28
+  (the band moves the legitimacy's food term); the viability's hooks in 6 villages and its summary in 2 (the band's
+  hook grade); one metropolis (`r2r-metropolis-44`) carries the legitimacy on into its factions, conflicts, NPCs and
+  relationships; one town's factions (`r2r-town-12`); two histories' annotations.
+- THE NAMED TESTS (262 files: the 261 and the new test): 240 of 262 files after the cure below; the reds are the base's
+  20 files by name (step 1 cured the services rows) and TWO HOLDERS U4 MOVES, NAMED RED, not re-pinned:
+  - `tests/domain/close7FoodFact.test.js` (d) G6 #8 `dp-village-31`: the fixture asserts its band reads Pressured; its
+    kinds term now reads it lower (its band is no longer Pressured). For the pins' refresh at the release's close.
+  - `tests/generators/foodBaseNumbers.test.js` "an isolated place is fed from outside only as far as its support
+    receipt carries": its isolated town's band was `pressured`, now `importDependent` (the town is short of kinds with
+    no route). The gap figures it holds stand.
+  - `tests/generators/economicStructure.test.js` (the cohesion ceiling) was red on the first draft (foodBalance.js 901
+    lines); cured by writing the import and the band's note on their own lines' ends: 897, as at the base.
+- The walkers by name: presumedThings 44 of 44 and presumptionClasses green, as at the base.
+- OPTIONAL FOLLOW-UPS (named, not built): the prosperity modifier, the viability verdicts and the economy's situation
+  sentence cut the pounds' gap, not the kinds term; whether they should read the lowered band is not ruled. Reading the
+  account's lists for the bought kinds once the engine step writes them whole (E-150 point 4), in place of the route.
+
 ## FOR THE OWNER'S SIGNING
 
 - STEP 1's pin, old beside new (above), held by `tests/components/bar3ServicesRows.test.jsx` KEEP_FIELD. The chair signs
   it on its diff (E-153 point 3 (b)).
 - `tests/domain/worldFactRederive.test.js` A4's exact list of culture readers under `src/generators`: old without
   `src/generators/stapleOf.js`, new with it (U1's leaf). Not re-taken.
+- U4's two holders, not re-pinned: `tests/domain/close7FoodFact.test.js` (d) `dp-village-31`, old band Pressured, new
+  lower by its kinds term; `tests/generators/foodBaseNumbers.test.js` its isolated town's band, old `pressured`, new
+  `importDependent`.
 
 
 ## RESUME PLAN (STAPLE BUILD 2)
@@ -71,9 +149,12 @@ BUILD 1's RESUME PLAN below (its steps 2 to 6 carry the rulings for U4 to U6 who
 1. SET UP as STAPLE BUILD 1's step 1 says: `npm ci`; a base worktree outside the repository at this branch's tip with
    `node_modules` linked; birth it once with `engine-step/tools/field-digest.mjs <tree> <base.jsonl>`; prove each unit
    with `tools/field-proof-cached.mjs`. Push only from the repository's own checkout, by the explicit refspec.
-2. STEP 1 is pushed (the holder moved). Next: U4, the kinds term reading the route (STAPLE BUILD 1's step 2, and
-   `tools/u4-kinds-720.mjs` for its table: `dump <tree> <out.json>` at the base and at the unit, then `compare`).
-3. Then the engine merge at `c96026e7cf` only, U5, U6, in the start file's order.
+2. STEP 1 and U4 are pushed. Next: step 3, merge `c96026e7cf` (the engine step's goods) into this branch, one way, by an
+   ordinary merge; no later engine commit. A conflict is a STOP with its files named.
+3. Then U5 (STAPLE BUILD 1's step 4 below, with the wet ground and the blend's keys), then U6 (its step 5). Each added good
+   takes its row in `src/data/goodBuckets.js` (after the merge). The 8 unlit staple keys of the writer-reach walker are
+   still unlit after U4 (`kinds.animal/plants/starch`, `mix.*`, `expected`, `substitute`): each is lit by U5 or U6, or
+   named at the close.
 
 
 ---
