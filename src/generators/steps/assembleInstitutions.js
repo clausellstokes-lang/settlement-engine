@@ -1016,13 +1016,13 @@ registerStep('assembleInstitutions', {
     for (let i = institutions.length - 1; i >= 0; i -= 1) {
       const inst = institutions[i]; if (inst.source === 'forced' || inst.source === 'custom') continue; // STAPLE BUILD 7 (N-26 point 2 (e)): THE STAPLE WITHHOLDS ONLY A ROW THE DRAW GAVE; a row the maker forced on, or a maker's own row, stands
       const mill = inst.source === 'required' && worksStapleOf(inst.name) === 'bread_grain' && (staple.need === 'substitute' || staple.mix.bread_grain === 0); if (!mill && (worksStapleOf(inst.name) === 'bread_grain' || !stapleWithholdsRow(ctx._seed, staple.mix, inst.name))) continue; // U5's third cut: a mill row where the staple holds no bread grain, and the Bakers unless kept by the bread share
-      institutions.splice(i, 1); stapleWithheld.unshift(inst); if (!mill) continue; // STAPLE BUILD 6: in roster order; the Bakers are withdrawn with no line
+      institutions.splice(i, 1); stapleWithheld.unshift(inst); const cause = stapleWithheldCause(tier, staple) || (mill ? { source: 'staple.bread_share', effect: 'withheld', reason: `This ${tier} lives on ${LIVES_ON_WORDS.maize}.` } : null); if (!cause) continue; // STAPLE BUILD 6: in roster order. STAPLE BUILD 7 (N-25 point 3 (d), N-26 point 2 (f)): EVERY WITHHELD ROW LEAVES ITS LINE, naming the place's first grain; where the first grains tie a mill keeps the line it had and the Bakers take none (tabled)
       recordTrace(ctx, {
         targetType: 'institution',
         targetId:   instId(inst.name),
         step:       'assembleInstitutions',
         result:     'withheld',
-        causes: [staple.need === 'substitute' ? { source: 'staple.substitute', effect: 'withheld', reason: `This ${tier} lives on ${LIVES_ON_WORDS[staple.substitute || 'game']}.` } : { source: 'staple.bread_share', effect: 'withheld', reason: `This ${tier} lives on ${LIVES_ON_WORDS.maize}.` }], // U5's third cut, N-10 point 7 (a): what the place lives on (accepted, N-19 point 4 (f))
+        causes: [cause], // U5's third cut, N-10 point 7 (a): what the place lives on (accepted, N-19 point 4 (f)); the sentence from stapleOf.js :: stapleWithheldCause (STAPLE BUILD 7)
       });
     }
   }
@@ -1046,7 +1046,7 @@ registerStep('assembleInstitutions', {
 import { speakTierNoun } from '../../domain/display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
 import { stapleOfLand } from '../foodLand.js'; // STAPLE BUILD 1 U3: at the end of the file with the others (imports hoist), so no cited line moves
-import { worksStapleOf } from '../../data/institutionalCatalog.js'; import { BREAD_SHARE_ROWS, LIVES_ON_WORDS, breadIsFirst, keptByBreadShare } from '../stapleOf.js'; import { createPRNG } from '../../kernel/prng.js'; // U5's third cut (STAPLE BUILD 6): on the last import line, so no cited line moves
+import { worksStapleOf } from '../../data/institutionalCatalog.js'; import { BREAD_SHARE_ROWS, LIVES_ON_WORDS, breadIsFirst, keptByBreadShare, stapleWithheldCause } from '../stapleOf.js'; import { createPRNG } from '../../kernel/prng.js'; // U5's third cut (STAPLE BUILD 6): on the last import line, so no cited line moves
 
 /**
  * THE CRISES A DESCRIPTION DRAWN HERE MAY READ (W2-FIX-DATA-3, REVIEW-W2-FIX-DATA F1). The draw above

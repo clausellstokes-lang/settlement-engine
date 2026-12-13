@@ -289,7 +289,34 @@ export const LIVES_ON_WORDS = Object.freeze({
   livestock: 'its own herds',
   game: 'the game of its own land',
   maize: 'maize, which it grinds at home',
+  rice: 'rice, and bakes little bread',
 });
+
+/**
+ * THE PLACE'S FIRST GRAIN: the grain whose share stands above every other's, or null where two share the top.
+ * @param {StapleMix} mix @returns {StapleGrain | null}
+ */
+export function firstGrainOf(mix) {
+  const top = Math.max(...STAPLE_GRAINS.map((g) => mix[g]));
+  const first = STAPLE_GRAINS.filter((g) => mix[g] === top);
+  return first.length === 1 ? first[0] : null;
+}
+
+/**
+ * THE LINE A ROW THE STAPLE WITHHOLDS LEAVES (STAPLE BUILD 7, unit 3; N-25 point 3 (d), N-26 point 2 (f)): every withheld
+ * row, the roster step's and the cascade's, the mill's and the Bakers' alike. THE SENTENCE NAMES THE PLACE'S FIRST GRAIN:
+ * a place that lives on a substitute takes the substitute's sentence; a place whose first grain is maize the maize
+ * sentence; whose first grain is rice, the rice sentence. A place whose first grains tie takes none here (tabled to the
+ * chair). Each sentence is the owner's to veto.
+ * @param {string} tier @param {{ need: string, substitute?: string | null, mix: StapleMix }} staple
+ * @returns {{ source: string, effect: 'withheld', reason: string } | null}
+ */
+export function stapleWithheldCause(tier, staple) {
+  if (staple.need === 'substitute') return { source: 'staple.substitute', effect: 'withheld', reason: `This ${tier} lives on ${LIVES_ON_WORDS[/** @type {'fish'|'livestock'|'game'} */ (staple.substitute || 'game')]}.` };
+  const first = firstGrainOf(staple.mix);
+  if (first !== 'maize' && first !== 'rice') return null;
+  return { source: 'staple.bread_share', effect: 'withheld', reason: `This ${tier} lives on ${LIVES_ON_WORDS[first]}.` };
+}
 
 /**
  * THE STORED STAPLE, READ (unit U2): the staple the food writer stored at `foodRecord.staple`, or, for an old town with

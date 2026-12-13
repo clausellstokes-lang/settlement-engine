@@ -34,9 +34,26 @@ git rev-parse HEAD at seating: 405b1c22f88abf2e9da6ef813b975fd192be33f1
 - NAMED, NOT BUILT: a maker's toggle on a REQUIRED mill row leaves its source `required`, so the mill a maker forces on in
   a maize-whole place is still withdrawn (`r2r-town-36`, `r2r-city-16`).
 
+## UNIT 3: THE TRACE LINE OF EVERY WITHHELD ROW (N-25 point 3 (d), N-26 point 2 (f)): BUILT (`U7-TRACE-PROOF.md`)
+
+- THE CURE: `stapleOf.js :: stapleWithheldCause` (THE SENTENCE NAMES THE PLACE'S FIRST GRAIN, `firstGrainOf`); the roster
+  step records it for every row it withholds (the Bakers' too), the cascade for the row it withholds after its draw.
+  Where the first grains tie, a mill keeps the maize line it had and the Bakers take none (tabled; none over the 1,245).
+- RED FIRST: `tests/generators/stapleWithheldTraceLine.test.js` red 5 of 6 at `42d8bb4c28` (the mill's guard green),
+  green 6 of 6; three plants red (2, 3, 2), each file restored with sha256 equal. `fortuneLawFortune` 16 of 16.
+- THE PROOF over the 1,245 beside `42d8bb4c28`: the roster, the food record, the trace less the staple's lines, and the
+  record less its trace and the coherence receipt's count of trace entries move in 0. 78 births gain one line each, none
+  loses one: the Bakers' maize line 38 (roster step 35, cascade 3), THE RICE LINE 40 (39, 1), NEW WORDS, the owner's to
+  veto: "This <tier> lives on rice, and bakes little bread.". 47 of the 720, 31 golden: all 31 among the cut's 49 rows.
+- THE NAMED TESTS (126 files): 1713 passed, 32 failed, 33 skipped; the reds equal by name to THE BASE, `presumedThings`
+  13 lines and `foodExports` 0 as before.
+
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 7)
 
-- Nothing asked yet. No golden taken again; no holder pinned again; no stored key added; no visible word changed.
+- VISIBLE WORDS, the owner's to veto (unit 3): NEW "This <tier> lives on rice, and bakes little bread." (40 births); the
+  maize sentence on a withheld Bakers row (38 births). Old: no line for a withheld Bakers row.
+- Asked of the chair, not signed: unit 2's table of sources; the forced required mill; unit 3's tie (none in the corpus).
+- No golden taken again; no holder pinned again; no stored key added.
 
 ## RESUME PLAN (STAPLE BUILD 7, current at each push)
 
@@ -44,14 +61,17 @@ A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-7.txt` on the
 section, and STAPLE BUILD 6's RESUME PLAN below (its points 1 and 5 stand: set-up and tools). FIRST read the record for
 every entry newer than N-27 naming the staple: above all the chair's word on unit 2's table of sources and on the
 forced required mill.
-0. DONE AND PUSHED: the base; unit 2.
-1. NEXT, unit 3: the trace line of every withheld row (the roster step's `if (!mill) continue;` before `recordTrace`, and
+0. DONE AND PUSHED: the base; unit 2; unit 3.
+1. (DONE) unit 3: the trace line of every withheld row (the roster step's `if (!mill) continue;` before `recordTrace`, and
    the cascade's `onStapleWithheld` in `steps/cascadePass.js`); sentences as N-26 point 2 (f) rules them (rice first:
    "This <tier> lives on rice, and bakes little bread."; maize: the maize sentence for the mill's row and the Bakers'
    alike; a substitute's own; a blend whose first grains tie is tabled). Red first on `r2r-town-36` and
    `r2s-occupied-city-3`; the count of births that gain a line, old beside new; the 1,245 again; `fortuneLawFortune`
    stays whole.
-2. THEN units 4 (a measure, its message ends the turn), 5, 6 and 7 as the start file orders.
+2. NEXT, unit 4: the measure of what the page reads of a withheld house (no source changed; its message ends the turn),
+   over the births that withhold a row beside a scratch tree that withdraws nothing (the roster step's block and the
+   cascade's `stapleWithholds` switched off, never committed). Then 5, 6 and 7 as the start file orders.
+3a. THE NAMED TESTS now 126 files: THE BASE's 124 with `stapleForcedRowStands` and `stapleWithheldTraceLine`.
 3. SET UP: `npm ci`; the named tests are the 124 of THE BASE above with `stapleForcedRowStands`. A scratch tree outside
    the repository for any compare: `git worktree add --detach <dir> <sha>` and `node_modules` linked.
 4. TOOLS: `tools/u7-whole-record.mjs dump <tree> <out.json>`, then `compare <old> <new>` (whole record, food record,
