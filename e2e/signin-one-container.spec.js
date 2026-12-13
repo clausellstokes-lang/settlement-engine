@@ -1072,3 +1072,30 @@ test.describe('SIGNIN 18 unit 1: the pop-up shows only when asked, reads its add
     await expect.poll(() => pathOf(page), { timeout: 10000 }).toBe('/founders');
   });
 });
+
+// ── SIGNIN 18 UNIT 2 (G1 after G7's sequence; N-59 point 1): G1'S SENTENCE HOLDS AFTER THE LEFTOVER FLAG. With the site in
+// two tabs, after a "free account" button's pop-up in tab A, a sign-in and a sign-out in tab B: in tab A each of the
+// three addresses opens the pop-up over the landing in its own form; closed, it stands on /home; and a member at an
+// address is sent on, with no pop-up.
+test.describe('SIGNIN 18 unit 2: after the two tabs\' sequence, each address opens in its own form and a member is sent on', () => {
+  test('the three addresses, each in its form over the landing; closed, /home; signed in again elsewhere, a member at an address goes on', async ({ context }) => {
+    await wireTabs(context);
+    const a = await context.newPage(); const b = await context.newPage();
+    await openByButton(a, 'the Guide\'s');
+    await signInInOtherTab(a, b);
+    await b.goto('/account');
+    await b.getByRole('button', { name: 'Sign Out', exact: true }).click();
+    await expect(headerSignIn(a), 'tab A hears the sign-out').toBeVisible({ timeout: 10000 });
+    for (const at of ADDRESS) {
+      await moveInSite(a, at.path);
+      const d = await popUpAt(a, at);
+      await d.getByRole('button', { name: 'Close', exact: true }).click();
+      await expect(d).toHaveCount(0);
+      expect(pathOf(a), `${at.path}: closed, the landing's own address`).toBe('/home');
+    }
+    await signInInOtherTab(a, b);
+    await moveInSite(a, '/register?next=%2Faccount');
+    await expect.poll(() => pathOf(a), { timeout: 10000 }).toBe('/account');
+    await expect(a.getByRole('dialog'), 'a member meets no pop-up').toHaveCount(0);
+  });
+});

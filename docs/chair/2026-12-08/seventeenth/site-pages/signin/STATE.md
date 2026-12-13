@@ -2835,3 +2835,17 @@ FOR THE OWNER (unit 1), old beside new: OLD, with the site open in two tabs, a p
 after a sign-in and a sign-out in the other, and after a "free account" button it came back as "Create your account",
 even at the sign-in address, and a sign-in from it landed on Create; NEW, a sign-in in either tab closes it for good, and
 the sign-in address always shows sign in and returns the person to the page they were sent from. No word changed.
+
+### UNIT 2, G1 AFTER UNIT 1: AN ARM ALONE (unit 1's cure holds it; no product file)
+
+THE GUARANTEE (G1's sentence, on G7's sequence): each sign-in address opens the pop-up over the landing in its own form;
+closed, it stands on /home; a member at an address is sent on.
+THE ARM: `e2e/signin-one-container.spec.js`, the describe `SIGNIN 18 unit 2` (appended), one case: two tabs; the Guide's
+"Create a free account" in tab A, a sign-in and a sign-out in tab B; then in tab A each of /signin, /register and
+/reset-password reached in the site shows its form over the landing and, closed, stands on /home; signed in again in tab
+B, a member moved to /register?next=%2Faccount ends on /account with no pop-up.
+| case | base `0cc33a9a9` (the arm against the base's source, scratch worktree) | tip `3ce64739d` | plant `forgets` alone | plant `unkeyed` with `forgets` (unit 1's cure out whole) |
+|---|---|---|---|---|
+| the one case | RED ("Create your account" at /signin) | green | green (the key alone redraws the pop-up at each address) | RED (the same) |
+Each plant restored, the two files' sha256 equal (`b5314533...`, `76d44b05...`). No cure of its own: unit 1's cure
+leaves it green.
