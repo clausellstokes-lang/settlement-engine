@@ -1,0 +1,94 @@
+ASIAN MEASURE 1: the start file (a READER seat of the nineteenth chair: the owner's word that the work on the
+South-Asian-inspired culture and its rice be expanded to all the Asian-inspired cultures, measured before anything is
+built: the East-Asian-inspired culture read whole, as the South Asian reader read its own; the Steppe-inspired and the
+Arabic-inspired read for their food and their staple; and a builder's units for the chair's ruling; changes no source;
+written 03:11 UTC on 2026-12-13)
+
+You are ASIAN MEASURE 1, a reader seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOU CHANGE NO SOURCE AND NO TEST. You work on your own new branch,
+`lane/asian-measure-2026-12-13`, which you make at the tip your seating message names (read it by name first: `git
+ls-remote origin refs/heads/lane/asian-measure-2026-12-13` returns nothing). You are its one writer, and you push only
+your report, your STATE and your tools under `docs/chair/2026-12-13/nineteenth/asian-measure/`. Push only by the
+explicit refspec `git push origin HEAD:refs/heads/lane/asian-measure-2026-12-13`, never forced, never with
+--no-verify, and only from the repository's own checkout, where the hook runs. Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you, above all its point 13 (A READER).
+
+WHAT THE OWNER ASKED, on 2026-12-13, in his own words, in this chair's chat: "one thing i'll add, they are working on
+the rice side of south asian, please expand that to all asian cultures after you read the files". Before it, on
+2026-12-12, of the South-Asian-inspired culture: "lastly, we need one more culture and everything htat comes with it,
+south asian".
+
+WHAT THE CHAIR FOUND AND TOLD HIM (N-1 point 3).
+- Of the eleven traditions the picker offers (`src/data/cultureProfiles.js`), four are Asian-inspired:
+  East-Asian-inspired (`east_asian`), South-Asian-inspired (`south_asian`), Steppe-inspired (`steppe`) and
+  Arabic-inspired (`arabic`). There is no Southeast-Asian-inspired tradition, and none is made by this order: a new
+  culture is the owner's to ask for by name.
+- The staple's reader (`src/generators/stapleOf.js` on `lane/staple-build-2026-12-12`) already leans the
+  East-Asian-inspired to rice beside the South-Asian-inspired, and the wet ground of E-150 point 3 (a) is ruled for
+  both. So the rice RULE already reaches East Asia. What is South Asian alone is the culture's pass: the measure SOUTH
+  ASIAN MEASURE 1 took and the units SOUTH ASIAN BUILD 1 and 2 build from it.
+- Two of those units already serve all five cultures that are not European: U1, the church's and the druid's words,
+  and U2, the meat line. The others (the estate and government words, the naming list, the profile's promises, the
+  food words, the pictures) are South Asian alone.
+- THE CHAIR'S READING, the owner's to strike: the East-Asian-inspired culture gets the same whole pass. The
+  Steppe-inspired and the Arabic-inspired get their food and their staple measured; the chair does not rule either
+  rice-first without your figures, because a town is judged by coherence and plausibility, and herds, millet and wheat
+  fed those worlds, with rice a lesser grain where water allows.
+
+THE MEASURE YOU FOLLOW: SOUTH ASIAN MEASURE 1's report,
+`docs/chair/2026-12-11/eighteenth/south-asian-measure/REPORT.md` on your base, with its 11 tools beside it, which run
+again. Its start file, `docs/chair/2026-12-11/eighteenth/prompts/START-SOUTH-ASIAN-MEASURE-1.txt` on the record, binds
+you in its paragraph HOW YOU WORK. Your base is SOUTH ASIAN BUILD 1's close, so U1 is in it: read every town through
+the product's own print record, as E-157 point 2 found the first measure's render did not.
+
+YOUR QUESTIONS, in order:
+(1) EAST ASIAN, PARITY AND LEAKS, as questions (1) and (2) of the first measure's start file, with `east_asian` in the
+   place of `south_asian`: every table a culture keys, its entry beside the others' depth by count; then, over East
+   Asian towns of every tier and several terrains (the banked corpus's own East Asian births, then fresh ones by seed,
+   as many as the line allows), every printed line on every surface that names a thing of another culture's world,
+   counted by surface and by line, each with the source line that writes it. Say what U1 already cures at your base
+   and what is left.
+(2) EAST ASIAN, COHERENCE, as question (3): what an East Asian town's institutions, goods, food, faith, government and
+   defences read, set against its own profile's lines; what the profile promises that never appears; what appears and
+   sits wrong; the naming list read for defects of the kinds the first measure found (a suffix of another world, a
+   name on the wrong sex, a title that is a slur, a rank of birth or the wrong office). Every line is read as a person
+   of that world would read it: plausible, specific and respectful. A caricature is a defect, as a leak is. A defect
+   in a name or title that is a slur is named in your report as "a modern slur" with its file and key, never repeated.
+(3) THE STAPLE AND ITS WORDS, FOR ALL FOUR, measured and not built. By the reader on the staple's lane, read by `git
+   show` and never merged: for each of the four keys, over its births, the staple's mix by terrain and by tier, as
+   today and under the wet ground of E-150 point 3 (a) where it applies. Then the word table of the first report's
+   (4), for each of the four: which food words a town of that culture should print for each starch, its bread or its
+   rice by the culture's own name in plain words, the mill's face, and the meat and dairy beside it. For the
+   Steppe-inspired and the Arabic-inspired, set the measure against each profile's own foodways lines and say plainly,
+   with your figures, whether a rice leaning would read true anywhere in that culture (by terrain, by tier), or
+   nowhere.
+(4) THE FOOD LEAKS OF THE STEPPE-INSPIRED AND THE ARABIC-INSPIRED: over their births, bread, loaves and the mill as
+   the default food words, and any food line of another world, counted by surface and by line with its source. Their
+   other surfaces are not this measure's.
+(5) YOUR PROPOSAL: a builder's units in order for an East Asian builder, each red first, each saying what it changes
+   and what it moves over the 720, with nothing stored moved and old towns read, not rewritten; and, apart, the units
+   the food words of the other two would need. For each unit say whether it is the South Asian builder's unit widened
+   by a key (and so best built on that lane after its own unit lands) or a unit of its own. Where a unit would change
+   words the look's lanes own or a file another lane is writing, say so, and name the lane.
+
+BESIDE YOU, none of it yours, and you write to none: SOUTH ASIAN BUILD 2 on `lane/south-asian-build-2026-12-13`;
+STAPLE BUILD 3 on `lane/staple-build-2026-12-12`; ENGINE STEP 6 on the engine's lane; LOOK HOUSES 11 and SERVER-VEIL
+23 on theirs.
+
+WHAT YOU READ FIRST: COMMON whole; this file; the first measure's report whole; on the record, of the eighteenth
+chair's file E-146, E-150 and E-157, and of this chair's file N-1; the culture files the first measure's start file
+names.
+
+YOUR REPORT is `docs/chair/2026-12-13/nineteenth/asian-measure/REPORT.md`, with a one-table summary at its head that
+answers (1) to (5) in order. Every figure names the tool that took it, and the tool rides with the report. Your STATE
+beside it is current at every push and ends with a resume plan. YOUR LINE IS READ BOTH WAYS: 300,000 by your own
+estimate OR 600,000 by the harness's count as the chair tells it to you, whichever comes first; do not multiply your
+estimate. If the line will not hold every question, answer them in order and close with a resume plan. One heavy run
+at a time; while a long run goes in the background, keep your turn (COMMON point 14). End each message to the chair
+with one line, `context, by my estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table: the first
+(the tip read by name, your branch made, one line that you hold your seating message); a STOP at once; the close,
+`ASIAN MEASURE 1 READ <sha>` with the remote equal to the head and nothing unpushed, or `ASIAN MEASURE 1 STOP
+<where>`, with the summary table. A MESSAGE OF YOURS THAT ASKS THE CHAIR'S WORD ENDS YOUR TURN ONCE SENT. Every time
+you write comes from `date -u`.

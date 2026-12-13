@@ -5,6 +5,9 @@ by itself; the next chair rules on each step.
 
 ## THE PROGRAM IS PAUSED (E-158, 2026-12-13)
 
+TAKEN UP on 2026-12-13 by the nineteenth chair (N-1): its file is `docs/chair/2026-12-13/nineteenth/PICK-UP-HERE.md`, and a
+later chair starts there. What follows is as the eighteenth chair left it.
+
 The owner's words, just before 02:30 UTC on 2026-12-13: "pause everything and record it for another account to take
 over". Every active seat paused at a safe point and pushed its work, and nothing of this chair runs (E-158 point 3).
 For the chair that takes over, the nineteenth:

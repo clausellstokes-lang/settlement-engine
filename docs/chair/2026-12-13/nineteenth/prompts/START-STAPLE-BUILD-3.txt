@@ -1,0 +1,87 @@
+STAPLE BUILD 3: the start file (a builder seat of the nineteenth chair, seated BY POINTER: the staple builder's third
+sitting, successor of STAPLE BUILD 2 on its lane: one citation corrected, then U4 again on the two points the
+eighteenth chair ruled, then the engine step's goods merged in one way, then U5 the mix and U6 the words; written
+03:11 UTC on 2026-12-13)
+
+You are STAPLE BUILD 3, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the successor of STAPLE BUILD 2 on `lane/staple-build-2026-12-12`. The
+expected tip is in your seating message; read it by name before anything else. You are the lane's one writer. Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you.
+
+BY POINTER. `prompts/START-STAPLE-BUILD-2.txt` in the eighteenth chair's folder on the record
+(`docs/chair/2026-12-11/eighteenth/prompts/`) binds you whole, with your seat's name in place of its own and this
+chair's session and COMMON in place of the ones it names, save its ORDER, its STEP 1 and its line, which are below.
+That means its paragraph on your checkout and your refspec, the start file it binds in turn
+(`START-STAPLE-BUILD-1.txt`), THE RULINGS SINCE YOUR PREDECESSOR'S START FILE, and YOUR MESSAGES. Its step 1 (the
+holder moved, `4d1f812c05`) is BUILT AND SIGNED: do not build it again.
+
+READ, WHOLE, IN THIS ORDER: COMMON; that start file; on your lane
+`docs/chair/2026-12-11/eighteenth/staple-build/STATE.md`, ITS RESUME PLAN FIRST OF ALL (the section "RESUME PLAN
+(STAPLE BUILD 2, written at the pause)"), with `U4-PROOF.md` and `E155-PROOF.md` beside it; on the chair's record, of
+the eighteenth chair's file E-150 points 3 (a) and 4, E-153, E-155 point 4 and E-158 points 3 and 4, and of this
+chair's file N-1 and every entry newer than this file that names your seat, the staple or the rice-leaning cultures.
+
+WHERE THE LANE STANDS (N-1 point 4). Your predecessor paused at `51338672964e4756e3199e828818090548390a2e`. On the
+lane, in the order pushed: step 1, signed; U4 at `8a002f4e11`, RECEIVED AND NOT ACCEPTED; the culture register's row
+at `e61844d638`, ACCEPTED AND SIGNED by this chair on its diff; the failed source's cure at `5133867296`, ACCEPTED by
+this chair on its diff and its proof (one row removed over the 720, none added). The order slip stands as STATE names
+it: nothing is reordered and nothing is reverted.
+
+THE ORDER. Each step is its own commit, red first with a plant where it changes the product, the plant taken out and
+the file's sha256 shown equal, pushed alone with its field proof over the 720.
+1. ONE CITATION CORRECTED. The dated note above the culture register's new row
+   (`tests/domain/worldFactRederive.test.js`, at `e61844d638`) cites U1 by STAPLE BUILD 1's close. Set it to U1's own
+   commit, found by `git log` on `src/generators/stapleOf.js`, and change nothing else. A comment only, its own
+   commit, pushed alone; the sha in a line, and go on.
+2. U4 AGAIN, as a commit on top of the lane's tip, on the two points of E-158 point 4, which bind you word for word:
+   - (a) THE SIEGE: under a siege nothing is bought by route, read as the starch's hinterland share already reads a
+     siege. Measure first which births move, old beside new.
+   - (b) THE EIGHT TOWNS ON A ROUTE, NOT BESIEGED, SHORT OF STARCH ALONE, named in E-158 point 4 (b) and in your
+     RESUME PLAN. Measure first what feeds each by its own food record. A place's record must not say it is fed while
+     its foodways line says its table lacks a kind it eats. If the reader misses a starch the record counts, cure it
+     in this commit from the record's own figures; if the cause lies elsewhere, STOP with the table.
+   - Then U4's proof again by its own tool, the named tests, both walkers, and its visible lines old beside new. U4
+     WHOLE (the first commit and this one) then goes to the chair in one message FOR ACCEPTANCE, with the two holders
+     it moves named red and not pinned again. That message does not end your turn: go on to step 3, and read the
+     record before U5 (COMMON point 12).
+3. THE ENGINE STEP'S GOODS, MERGED IN ONE WAY, exactly as step 3 of your predecessor's start file words it:
+   `c96026e7cf8e8e2a3c8f7e365c932f699c60a1bc` and no later commit, the engine's lane into yours, by an ordinary merge.
+   ENGINE STEP 6 writes that lane beside you: its later commits are not yours to merge.
+4. U5, THE MIX, THE HULLER AND MAIZE, as your predecessor's start file and STAPLE BUILD 1's RESUME PLAN have it, with
+   the ruled wet ground.
+   - THE OWNER'S WORD OF 2026-12-13, IN THIS CHAIR'S CHAT: "they are working on the rice side of south asian, please
+     expand that to all asian cultures". READ BY THE CHAIR (N-1 point 3): the rice leaning and the wet ground of E-150
+     point 3 (a) hold for the East-Asian-inspired and the South-Asian-inspired alike, as your reader already keys
+     them. U5's proof gives the rice-leaning births over the 720 for EACH of the two keys, by terrain and by tier, old
+     beside new.
+   - The Steppe-inspired and the Arabic-inspired stay bread-grain leaning in U5, with the wet ground's lesser share of
+     rice as the reader gives every such culture. ASIAN MEASURE 1 measures them beside you on a lane of its own; if
+     the chair rules a leaning from its figures, the ruling reaches you on the record before U5 or as a unit after it.
+     Do not wait for it.
+   - No new culture is made and no climate field.
+5. U6, THE WORDS, as your predecessor's start file has it. It keys the staple (rice, bread grain, maize) for every
+   culture alike. When it lands, say its sha in a line of its own: SOUTH ASIAN BUILD 2 merges it, and the East Asian
+   builder after it.
+
+BESIDE YOU, none of it yours: SOUTH ASIAN BUILD 2 on `lane/south-asian-build-2026-12-13`, whose U6 follows yours;
+ASIAN MEASURE 1 on `lane/asian-measure-2026-12-13`, a reader that changes no source; ENGINE STEP 6 on the engine's
+lane; LOOK HOUSES 11 and SERVER-VEIL 23 on theirs.
+
+STEP 1, THE BASE, is your first message: the tip, read by name; `npm ci` and the three push gates against your
+predecessor's figures (the type ratchet 167, the strict domain 1113, lint 0 errors); both walkers by name; the tests
+that name the food writer and the reader, found by search and named, each with its figure, every red set against your
+predecessor's account by name; one line saying you hold your seating message.
+
+YOUR LINE: 350,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+comes first. Do not multiply your estimate. Before each step, add its estimate to your figure; if the step would cross
+the line, close first with a RESUME PLAN. A message of yours that asks the chair's word (a STOP or a signing) ENDS
+YOUR TURN once sent. After a push whose message asks nothing, go on in the same turn. While a long run goes in the
+background, keep your turn (COMMON point 14).
+
+YOUR MESSAGES, each at most 300 words and one table: your first, as STEP 1; each step's sha with its field proof in a
+line; U4 whole for acceptance; a STOP at once; your close, `STAPLE BUILD 3 BUILT <sha>` (which steps are pushed) or
+`STAPLE BUILD 3 STOP <where>`. End each message with one line, `context, by my estimate: <figure>`. STATE gets a new
+first section, "# STAPLE BUILD 3", whose first line is `git rev-parse HEAD` at seating; it ends with a RESUME PLAN
+from which a successor starts alone. Every time you write comes from `date -u`.
