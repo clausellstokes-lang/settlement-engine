@@ -52,8 +52,6 @@ const PENDING = Object.freeze([
   'src/components/new/tabs/ResourcesTab.jsx',
   'src/components/new/tabs/ViabilityTab.jsx',
   'src/components/new/tabs/WhoRunsThisTownPanel.jsx',
-  'src/components/primitives/EntityLink.jsx',
-  'src/components/primitives/InstitutionLink.jsx',
   'src/domain/crisis/crisisHooks.js',
   'src/domain/display/chainHouses.js',
   'src/domain/display/defenseDisplay.js',
@@ -84,7 +82,7 @@ const PENDING = Object.freeze([
 ]);
 
 /** THE PENDING FIGURE, exact: lowered by each batch that moves a file. */
-const PENDING_FIGURE = 39;
+const PENDING_FIGURE = 37;
 
 /** Does this file's text import the seam, or the seam through the door? @param {string} source @returns {boolean} */
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);
