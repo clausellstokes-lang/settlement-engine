@@ -33,7 +33,7 @@ named by its kind and title, or by author, title and year.
 | C | Germanic-inspired | 27 | 14 | 3 | 6 | 2 | 2 | 13 |
 | C | Slavic-inspired | 28 | 17 | 2 | 7 | 0 | 2 | 13 |
 | C | all eleven (rows graded; 98 of the 146 that do not stand print today, 48 are latent) | 340 | 117 | 36 | 146 | 9 | 32 | 184 |
-| I | the food words | not yet read | | | | | | |
+| I | the food words | NOT READ BY THIS SEAT: closed by the chair's word of 14:29 UTC; it is WORDS CHECK 2's (STATE's RESUME PLAN) | | | | | | |
 
 FAMILY E took 166 searches in one turn and FAMILY C 176 in the next, each by five helpers under hard caps, each helper for its own table alone.
 
@@ -1262,3 +1262,76 @@ S5 norse Q2: Town Council, City Council (denial): first town councils in medieva
 S6 norse Q2: Democratic assembly, Commons Assembly (claim): Viking Age thing a democratic assembly where all free men had an equal voice, the free farmers (bondi) as the commons  
 S7 norse Q2: Democratic assembly, Commons Assembly (denial): Viking thing assembly not democratic, dominated by chieftains and wealthy farmers, women and slaves excluded, myth of Viking democracy  
 S8 norse Q2: Grand Council (claim and denial in one query): Lögrétta law council of the Althing, a council of the goðar chieftains: was it a governing council or only a legislative council within the general assembly  
+
+## THE CLOSE (14:33 UTC): THE CHAIR'S N-41 RULE APPLIED TO EVERY ROW GRADED NO COUNTERPART
+
+N-41 point 8 (b), by the chair's message of 13:45 UTC, which reached this seat at 14:31 UTC: NOCOUNTER means that world
+had no such office; (2) where none is found, the plain word prints that names the game's own office; (3) the stored
+word stands only where it is itself plain; a nation's own title never prints outside its own culture. N-42 point 7 and
+its table A have since ruled family E; this table is the reading's, and table A binds where they differ.
+
+### FAMILY E, the 20 rows
+
+| culture | key | (2) or (3) | the plain word, and why |
+|---|---|---|---|
+| Greek | E8 | (2) | the first of the merchants ("Burgomaster" is a nation's own) |
+| Norse | E6 | (2) | "Elected Overseer", as N-42 point 7 (f) gives it where the elected office has no counterpart: the game's fact that it is elected, no claim of that world |
+| Norse | E8 | (2) | the first of the merchants |
+| Norse | E10 | (3) and (2) | "merchant senate" stands as plain English; its seat prints the first of the merchants |
+| South-Asian | E6 | (2) | Elected Overseer (N-42 point 7 (f)) |
+| Steppe | E6 | (2) | Elected Overseer (N-42 point 7 (f)) |
+| Steppe | E7 | (2) | the councillors: "aldermen" is one nation's own title; the chair's "the guild's elders" would say twice the line's "guild masters" |
+| Steppe | E8 | (2) | the first of the merchants |
+| Steppe | E10 | (3) and (2) | "merchant senate" stands; its seat the first of the merchants |
+| Latin | E10 | (3) | "merchant senate" stands (the Latin world's own word); its seat "Magistrate" (family C's addendum) |
+| East-Asian | E7 | (2) | the councillors (Song's guild elders rest on recall alone) |
+| East-Asian | E8 | (2) | the first of the merchants (the reading finds "the guild head" nearer) |
+| East-Asian | E10 | (3) and (2) | "merchant senate" stands; its seat the first of the merchants |
+| Arabic | E6 | (2) | Elected Overseer (N-42 point 7 (f)) |
+| Arabic | E7 | (2) | the councillors (the nearest, the notables, were no council) |
+| Arabic | E10 | (3) and (2) | "merchant senate" stands; its seat the first of the merchants |
+| Celtic | E7 | (2) | the councillors |
+| Celtic | E8 | (2) | the first of the merchants |
+| Celtic | E10 | (3) and (2) | "merchant senate" stands; its seat the first of the merchants |
+| Slavic | E10 | (3) | "merchant senate" stands; its seat "Posadnik" (N-40 point 4 (b)) |
+
+### FAMILY C, the 32 rows, by class
+
+- (3), the stored word is plain and stands: the archdruid's "Grove Keeper" and the grove elder's "Elder" outside the
+  Celtic-inspired (as ruled); the Mesoamerican-inspired abbots' "Head Monk" and "Head Nun"; the Greek-inspired
+  metropolis's base "Emperor" and "Empress".
+- (2), a plain word in the cell: the Latin-inspired arcane ladder's "Magister" (village and town) names an office the
+  age never had, and the base seat titles of the arcane governments ("First Adept", "Archmage of the Council") are
+  plain, so that cell may be emptied safely.
+- (2), the latent title lists' classes graded no counterpart (the South-Asian-, Steppe-, Mesoamerican-, Greek-,
+  Norse- and Celtic-inspired): each prints its plain role key word ("Templar", "Inquisitor", "Harbor Master" and the
+  like) if a list ever prints.
+
+## ONE WORD FOR TWO OFFICES IN ONE CULTURE, FOR THE CROSS-TABLE (N-42 point 7 (h) (iii)), by execution at the base
+
+Every word the ladder and the overlay give to more than one office in one culture (`cultureOfficeTitles.js` beside
+`faceHonorifics.js`), with the ruled cells not yet built added by hand. A word that names the town's sovereign and a
+noble house's lord is two offices in one town.
+
+| culture | the word | the offices it names |
+|---|---|---|
+| Germanic | Burgomaster | the headman (town and up), the council (town and up), the mayor's face |
+| Celtic | Chieftain | the sovereign at a town, the headman (village, town), the headman's face (the waited cell; read in family C) |
+| Norse | Jarl | the sovereign (village, town), the appointed (city and up), the headman (village and up), the lord's and the headman's faces |
+| Norse | Lawspeaker | the council and the assembly |
+| Slavic | Starosta | the headman (below a town), the elders, the eldest's, the village elder's and the headman's faces |
+| Slavic | Posadnik | the headman (town and up) and, as ruled, the free city's head |
+| Slavic | Voivode | the military, and the war-leader's, the commander's, the garrison commander's and the governor's faces |
+| Arabic | Sheikh / Sheikha | the sovereign (village, town), the elders, the eldest's, the village elder's and the headman's faces |
+| Arabic | Emir / Emira | the sovereign at a city and the lord's face |
+| Arabic | Ra'is | the headman and the council (town and up) |
+| Arabic | Wali | the appointed and the governor's and royal governor's faces (one office: no collision) |
+| East-Asian | Toshiyori | the headman, the council and the elders (town and up) |
+| East-Asian | Daimyo | the sovereign and the lord's face (ruled to leave) |
+| South-Asian | Raja / Rani; Maharaja / Maharani | the sovereign by size and the lord's and the monarch's faces |
+| South-Asian | Sarpanch | the council and the elders |
+| Steppe | Khan / Khatun | the sovereign and the lord's face (the lord ruled "Noyan") |
+| Steppe | Biy | the council and the elders |
+| Steppe | Noyan | the military and the war-leader's face, and as ruled the lord's (N-34 point 6 (c) allows one word for two where that world had one) |
+| Mesoamerican | Tlatoani; Huey Tlatoani | the sovereign and the lord's and the monarch's faces (ruled to leave) |
+| Greek | Archon | the council and the mayor's face |
