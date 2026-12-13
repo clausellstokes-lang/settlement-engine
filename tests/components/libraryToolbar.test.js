@@ -6,8 +6,14 @@
  * means a future UI rewrite can't silently drift the filter semantics.
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { applyLibraryFilters, SORT_OPTIONS } from '../../src/components/library/LibraryToolbar.jsx';
+
+// THE DOORS (DOORS 26, unit 2 (c)): "At war" and "Has deity" are withheld, and not applied, while their doors are
+// closed; these rows hold the filters' semantics as they stand with the Realm open (opened by the one helper,
+// tests/helpers/openDoors.js). The closed state is held by tests/components/doorsCuresLibraryFilters.test.jsx.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
 
 const fixtures = [
   {

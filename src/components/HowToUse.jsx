@@ -458,7 +458,11 @@ function Reference() {
       // had no inbound link anywhere outside lib/routes.js. It stays noindex, which
       // is a crawler posture, not a verdict on who it is for: it reads whatever
       // settlement is open, so there is nothing stable for an index to point at.
-      ['DM Screen', <>At-the-table view of whatever you have open: the Chronicler&rsquo;s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>],
+      // THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (b), row 1): while the Realm is closed the
+      // screen withholds the letter and the Auspice, so the row leaves both out; opened, the row is as before.
+      ['DM Screen', doorClosed(DOOR.REALM)
+        ? <>At-the-table view of whatever you have open: the dossier at a glance and the session ledger, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>
+        : <>At-the-table view of whatever you have open: the Chronicler&rsquo;s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>],
     ]},
     ...DOSSIER_TAB_SECTIONS,
     { heading: 'In the Library', rows: [
