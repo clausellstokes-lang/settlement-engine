@@ -303,7 +303,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'institution', key: `institution:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [houseNameShownIn(inst, /** @type {never} */ (source)), institutionDisplayName(inst), inst.name], // SOUTH ASIAN BUILD 2, U1b (3) (N-6): the name as printed first
-      text: [tokenWords(inst.category), inst.desc, ...services.flatMap((s) => [institutionDisplayName(s.name), s.desc])],
+      text: [tokenWords(inst.category), inst.desc, ...services.flatMap((s) => [institutionDisplayName(s.name), s.desc])], // a service's own name, no house's (NAMES BUILD 5)
       prominence: isLiveInstitution(inst) ? services.length : -1,
       raw: inst, meta: {},
     });
@@ -316,8 +316,8 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     if (!name) continue;
     push({
       type: 'service', key: `service:${category}:${i}`, tab: 'services', id: null,
-      names: [institutionDisplayName(name), name],
-      text: row ? [row.desc, institutionDisplayName(row.institution)] : [],
+      names: [institutionDisplayName(name), name], // a service's own name, no house's (NAMES BUILD 5)
+      text: row ? [row.desc, houseNameShownIn(row.institution, /** @type {never} */ (source)), institutionDisplayName(row.institution)] : [], // the host house, its name as printed first (NAMES BUILD 5, unit 2)
       prominence: 0,
       raw: svc, meta: { category, host: row ? asText(row.institution).toLowerCase() : name.toLowerCase() },
     });
@@ -440,7 +440,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       names: [resourceDisplayName(chain.rawResource), tokenWords(chain.rawResource)],
       text: [
         ...asList(chain.intermediateGoods), ...asList(chain.finalProducts),
-        ...asList(chain.processingInstitutions).map(institutionDisplayName), ...asList(chain.dependsOn),
+        ...asList(chain.processingInstitutions).flatMap((h) => [houseNameShownIn(h, /** @type {never} */ (source)), institutionDisplayName(h)]), ...asList(chain.dependsOn), // the houses as printed first (NAMES BUILD 5, unit 2)
       ],
       prominence: rankOf(VALUE_RANK, chain.exportValue),
       raw: chain, meta: { stage },

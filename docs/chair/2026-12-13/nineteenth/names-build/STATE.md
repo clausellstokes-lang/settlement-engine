@@ -727,12 +727,34 @@ no other.
 VISIBLE WORDS: a daily life line that names a house ("the <house>"), in a town of the five or a blend, names it by the
 door's cell where the table holds one; a culture with no cell prints as today.
 
+## UNIT 2, BATCH `src/domain/dossier` (14:56 to 15:09 UTC)
+
+`dossierSearch.js :: enumerateDossierObjects`: a search MATCHES the printed name (N-8 point 4 (b)), so where it lists a
+house's name it holds the door's name first, beside the display and stored names: a service row's host house (line 320)
+and a worked chain's processing houses (line 443), each through `houseNameShownIn` on the record the search is handed,
+as the institution's own entry already did (line 305). Lines 306 and 319 are a SERVICE's own name, no house's, and stay
+(a note on each line). Every edit on its own line (597 lines before and after; line 329 is cited elsewhere).
+`entityLinks.js` is NAMED, NOT MOVED (N-33 point 3 (d)): its two sites (`readCurrentName`, the services' link targets)
+label a SERVICE. A FIND, sent to the chair: two service names equal house stored names ("Weekly market", offered by the
+Market square; "Black market bazaar", offered by the Underground city); the door's table holds neither today, and the
+service of that name keeps its label when a row renames the house. Test
+`tests/domain/dossier/houseNamesDossierBatch.test.js` (the planted table; a made town with two houses, two services and
+one worked chain): red at the pushed head's file (sha256 equal to `b6df67e895`'s, run on a worktree there) 6 of 18, green
+18 of 18; a plant (the chain's houses not handed the record) reds 3, taken out, sha256 equal (`da0f4545...236c6186`). The
+scan 15 to 13 (one moved, one named). The 20 test files that name the search, its two importers or the scan and census:
+4 red cases in 3 files, the same 4 at the pushed head, the bodies equal line for line (`publicProseEquality`,
+`ruinFilterRoster.walker` 2, `safetyReaderBytes`). Typechecks 167 and 1113. THE FIELD, base `eff5c5af3e` against the
+batch: batch (b)'s one ruled line and no other (the search prints nothing).
+
+VISIBLE WORDS: none printed. The dossier's search finds a service by its host house's name as printed, and a worked chain
+by its houses' names as printed, in a town of the five or a blend; the stored names still find them.
+
 ## FOR THE JOIN (NAMES BUILD 5)
 
 - `tests/edgeFunctions/aiGroundingBundle.freshness.test.js` is red at this seat's seating head (the bundle stale, the
   base's); the daily life batch moves its live hash again (`5c069e67970a7ecf` at `d6120f565a`, `92d94bb2182b7dd1` after),
   the stored `75588c2bee4c0f74` unmoved. The bundle is the joiner's to rebuild, never a lane's (COMMON point 1).
 - Changed print sites: `src/domain/display/institutionProfile.js` (the card's heading), `src/domain/dailyLife.js`
-  (`sayDeclared` takes the record).
+  (`sayDeclared` takes the record), `src/domain/dossier/dossierSearch.js` (the search's lists).
 - Both lanes edit `tests/domain/display/houseNameCallers.scan.test.js`: this lane its `PENDING` list, `PENDING_BEYOND`
   and `PENDING_FIGURE` (lines 48 to 78 at this seat's heads).
