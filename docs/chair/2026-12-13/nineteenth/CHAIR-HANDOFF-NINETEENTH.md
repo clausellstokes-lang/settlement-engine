@@ -7124,3 +7124,17 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 4. THE PLACES THAT FREE, IN THE OWNER'S ORDER: a reader a security row waits on (TABS CHECK 3 at TABS BUILD 3's
     close; a builder for the veil if its seventh reader orders one); the joiner's, the engine's and the staple's
     successors, each in its own place; then ENGINE-CURE 19, SIGNIN 18 and DOORS 28.
+
+- **N-69 THE TABS' BUILDER CLOSED AND ITS READER SEATED (written 18:53 UTC on 2026-12-13).**
+  - 1. TABS BUILD 3 CLOSED WHOLE: `BUILT fea0c358a414` (18:49 UTC), idle, nothing unpushed. Unit 7 was pushed at 18:44
+    UTC, the arm `59914ab8b` and the cure `13f6f8009`, one line: red first, 3 of 7 at the base and 7 of 7 at the cure,
+    its plant red. U10 FIND 1: CURED BY THE BUILDER'S WORD, awaiting its reader. Its seven arms are green at the
+    close; the named run's six reds are the base's own. FOR THE OWNER: on a reader's page the page opens where an
+    empty store opens it; on the maker's own page nothing moves.
+  - 2. ITS ONE NOTE RULED: the log of unit 6's push was lost from its scratch. ACCEPTED: the remote equal to the head
+    is the push's end, and a push lands only through the hook.
+  - 3. TABS CHECK 3 WAS SEATED at 18:53 UTC, `session_01FbPLbeRVVzJ8UD8xVrqDsr`, in its builder's place: a reader by
+    pointer and by guarantee, on a new branch made at `fea0c358a41414bb3392f640bbae2940cf23829f`. For its row V9 the
+    six assertions and the one title are read against N-61 point 2, N-63 point 2 and N-65 point 1. THE TABS' LANE DOES
+    NOT JOIN UNTIL ITS READ IS CLOSED AND RULED.
+  - 4. THE COUNT: six.
