@@ -706,3 +706,33 @@ institution card; the move is held by the signed pin).
 
 VISIBLE WORDS: the institution card's heading, in a town of the five or a blend, names the house by the door's cell where
 the table holds one (today only "Druid Circle" to "Grove Circle"); a culture with no cell prints as today.
+
+## UNIT 2, THE DAILY LIFE BATCH (N-35 point 3 (b); 14:33 to 14:50 UTC)
+
+`dailyLife.js :: sayDeclared(pick, house, refs, record)` says each `{house}` of a picked line through the sentence noun
+handed the record (`institutionSentenceNoun(label, record)`, which reads the door since batch (a)); its ten callers hand
+it `s`, the record the slot is derived for (the Daily Life tab and the print's daily life page). Every edit on its own
+line (1156 lines before and after). The references' labels (`refs`) keep the stored name: they are link targets, not
+printed. Test `tests/domain/houseNamesDailyLifeBatch.test.js` (the door's table planted; every daily life pool planted as
+one line naming the town's inn, by a module mock of `filterDeclared` for the surface `dailyLife` alone; a town born once
+and read as six cultures): red at the pushed head's file (`dailyLife.js` sha256 equal to `d6120f565a`'s) 3 of 7, green 7
+of 7; a plant (the noun handed no record) reds 3, taken out, sha256 equal (`850f6772...1fb3a354`). The scan's row beyond
+the seam comes out: 16 to 15 (15 by import, 0 beyond). The 108 test files that name the daily life reader, its six
+importers or the noun, with the scan and the census: 32 red cases in 17 files, the same 32 at the pushed head by a run on
+a worktree there, the failure bodies equal line for line but one: `aiGroundingBundle.freshness` (red at the head too, the
+bundle stale) receives another live hash, because `dailyLife.js` is one of the bundle's inputs (FOR THE JOIN, below). No
+bundle is rebuilt. Typechecks 167 and 1113. THE FIELD, base `eff5c5af3e` against the batch: batch (b)'s one ruled line and
+no other.
+
+VISIBLE WORDS: a daily life line that names a house ("the <house>"), in a town of the five or a blend, names it by the
+door's cell where the table holds one; a culture with no cell prints as today.
+
+## FOR THE JOIN (NAMES BUILD 5)
+
+- `tests/edgeFunctions/aiGroundingBundle.freshness.test.js` is red at this seat's seating head (the bundle stale, the
+  base's); the daily life batch moves its live hash again (`5c069e67970a7ecf` at `d6120f565a`, `92d94bb2182b7dd1` after),
+  the stored `75588c2bee4c0f74` unmoved. The bundle is the joiner's to rebuild, never a lane's (COMMON point 1).
+- Changed print sites: `src/domain/display/institutionProfile.js` (the card's heading), `src/domain/dailyLife.js`
+  (`sayDeclared` takes the record).
+- Both lanes edit `tests/domain/display/houseNameCallers.scan.test.js`: this lane its `PENDING` list, `PENDING_BEYOND`
+  and `PENDING_FIGURE` (lines 48 to 78 at this seat's heads).

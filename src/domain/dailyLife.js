@@ -282,7 +282,7 @@ function deriveFoodCulture(s, ctx) {
 
   const house = houseFinder(s);
   const eligible = filterDeclared(FOOD_CULTURE[branch], { facts: factsFor(s), ctx: { capacities: ctx.capacities }, poolId: `dailyLife.food_culture.${branch}`, surface: 'dailyLife' }); // the mirror: `food production` reads the handed profile
-  const text = sayDeclared(pickNameable(s, eligible, 'food_culture', branch, house, ctx.stated), house, refs);
+  const text = sayDeclared(pickNameable(s, eligible, 'food_culture', branch, house, ctx.stated), house, refs, s);
   refs.push({ id: 'capacity.food_production', label: 'Food production', type: 'capacity' });
   // The slot still cites its food-security chains (references, not text: the slot keeps explaining itself).
   const foodChains = ctx.chains.filter(c => c.needKey === 'food_security');
@@ -335,7 +335,7 @@ function deriveDawnWork(s, ctx) {
 
   const house = houseFinder(s);
   const eligible = filterDeclared(DAWN_WORK[branch], { facts: factsFor(s), ctx: { capacities: ctx.capacities }, poolId: `dailyLife.dawn_work.${branch}`, surface: 'dailyLife' }); // the mirror: `food production` reads the handed profile
-  const text = sayDeclared(pickNameable(s, eligible, 'dawn_work', branch, house, ctx.stated), house, refs);
+  const text = sayDeclared(pickNameable(s, eligible, 'dawn_work', branch, house, ctx.stated), house, refs, s);
 
   return slot('dawn_work', text, 'capacity.food_production + capacity.defense + dominant faction', refs);
 }
@@ -432,14 +432,14 @@ function pickNameable(s, admitted, slotKey, branch, house, stated) {
 
 /**
  * A picked line said: each `{house}` its row's `the <noun>` (`display/institutionSentenceNoun.js`), the row cited.
- * @param {{ text: string }|undefined} pick @param {HouseFinder} house @param {SlotReference[]} refs @returns {string} '' for no line
+ * @param {{ text: string }|undefined} pick @param {HouseFinder} house @param {SlotReference[]} refs @param {DailyLifeSettlement} record the record the slot is derived for (NAMES BUILD 5, unit 2: the noun reads the door) @returns {string} '' for no line
  */
-function sayDeclared(pick, house, refs) {
+function sayDeclared(pick, house, refs, record) {
   return pick ? pick.text.replace(/\{(\w+)\}/g, (_, k) => {
     const row = /** @type {RosterRow} */ (house(k));
     const label = String(row.name || '');
     refs.push({ id: row.id || `institution.${snakeCase(label)}`, label, type: 'institution' });
-    return `the ${institutionSentenceNoun(label)}`;
+    return `the ${institutionSentenceNoun(label, /** @type {Parameters<typeof institutionSentenceNoun>[1]} */ (record))}`;
   }) : '';
 }
 
@@ -460,7 +460,7 @@ function deriveGatheringPlaces(s, ctx) {
   /** @type {SlotReference[]} */
   const refs = [];
   const eligible = filterDeclared(named ? GATHERING_NAMED : GATHERING_PLAIN, { facts, poolId: `dailyLife.gathering_places.${branch}`, surface: 'dailyLife' });
-  const text = sayDeclared(pickNameable(s, eligible, 'gathering_places', branch, house, ctx.stated), house, refs);
+  const text = sayDeclared(pickNameable(s, eligible, 'gathering_places', branch, house, ctx.stated), house, refs, s);
 
   return slot('gathering_places', text, 'the live roster, by the lines\' declared atoms (LINES-1)', refs);
 }
@@ -523,12 +523,12 @@ function deriveChildWarnings(s, ctx) {
   let text;
   if (!kinds.length) {
     const eligible = filterDeclared(CHILD_WARNINGS.none, { facts, poolId: 'dailyLife.child_warnings.none', surface: 'dailyLife' });
-    text = sayDeclared(pickNameable(s, eligible, 'child_warnings', 'none', house, ctx.stated), house, refs);
+    text = sayDeclared(pickNameable(s, eligible, 'child_warnings', 'none', house, ctx.stated), house, refs, s);
   } else {
     const parts = [];
     for (const kind of kinds) {
       const eligible = filterDeclared(CHILD_WARNINGS[kind], { facts, poolId: `dailyLife.child_warnings.${kind}`, surface: 'dailyLife' });
-      const said = sayDeclared(pickNameable(s, eligible, 'child_warnings', kind, house, ctx.stated), house, refs);
+      const said = sayDeclared(pickNameable(s, eligible, 'child_warnings', kind, house, ctx.stated), house, refs, s);
       if (!said) continue;
       const t = /** @type {ThreatProfile} */ (byKind.get(kind));
       refs.push({ id: t.id, label: t.label, type: 'threat' });
@@ -592,7 +592,7 @@ function deriveCommonerResentments(s, ctx) {
   const parts = [];
   for (const branch of branches) {
     const eligible = withGovernment(filterDeclared(COMMONER_RESENTMENTS[branch], { facts, poolId: `dailyLife.commoner_resentments.${branch}`, surface: 'dailyLife' }), s);
-    const said = sayDeclared(pickNameable(s, eligible, 'commoner_resentments', branch, house, ctx.stated), house, refs);
+    const said = sayDeclared(pickNameable(s, eligible, 'commoner_resentments', branch, house, ctx.stated), house, refs, s);
     if (!said) continue;
     const cited = GRIEVANCE_REFS[branch];
     if (cited) refs.push({ ...cited });
@@ -627,7 +627,7 @@ function deriveCommonerResentmentsDm(s, ctx) {
   if (branch && !statedAlready(OWNER_ONLY_DAILY_LIFE_SLOT, branch, ctx.stated)) {
     const house = houseFinder(s);
     const eligible = filterDeclared(COMMONER_RESENTMENTS_DM[branch], { facts: factsFor(s), poolId: `dailyLife.commoner_resentments_dm.${branch}`, surface: 'dailyLife' });
-    text = sayDeclared(pickNameable(s, eligible, OWNER_ONLY_DAILY_LIFE_SLOT, branch, house), house, refs);
+    text = sayDeclared(pickNameable(s, eligible, OWNER_ONLY_DAILY_LIFE_SLOT, branch, house), house, refs, s);
     if (text) refs.push({ id: 'var.criminal_opportunity', label: 'Criminal opportunity', type: 'system_variable' });
   }
   return slot(OWNER_ONLY_DAILY_LIFE_SLOT, text, 'criminal_opportunity (owner only)', refs);
@@ -734,7 +734,7 @@ function outsiderParts(s, ctx, stated) {
   const say = (branch, lines) => {
     /** @type {SlotReference[]} */
     const refs = [];
-    return { said: sayDeclared(pickNameable(s, lines, 'outsider_impressions', branch, house), house, refs), refs, states: statesOf('outsider_impressions', branch) };
+    return { said: sayDeclared(pickNameable(s, lines, 'outsider_impressions', branch, house), house, refs, s), refs, states: statesOf('outsider_impressions', branch) };
   };
   /** @param {string} branch */
   const yields = (branch) => statedAlready('outsider_impressions', branch, stated);
@@ -841,7 +841,7 @@ function deriveUnspokenTopics(s, ctx) {
   if (wound && branch) {
     const house = houseFinder(s);
     const eligible = filterDeclared(UNSPOKEN_TOPICS[branch], { facts: factsFor(s), poolId: `dailyLife.unspoken_topics.${branch}`, surface: 'dailyLife' });
-    text = sayDeclared(pickNameable(s, eligible, 'unspoken_topics', branch, house, ctx.stated), house, refs);
+    text = sayDeclared(pickNameable(s, eligible, 'unspoken_topics', branch, house, ctx.stated), house, refs, s);
     // the wound beat is cited where it is the tension said (a fallen crime wound is not cited: rule 6)
     if (text && at === 0) refs.push({ id: 'history.unresolvedWound', label: wound.label, type: 'history_beat' });
   }
@@ -895,7 +895,7 @@ function deriveRecentChanges(s, ctx) {
     taken.push(branch);
     const eligible = filterDeclared(RECENT_CHANGES[branch], { facts, poolId: `dailyLife.recent_changes.${branch}`, surface: 'dailyLife' })
       .map((l) => ({ ...l, text: fill(l.text) }));
-    return sayDeclared(pickNameable(s, eligible, 'recent_changes', branch, house, ctx.stated), house, refs);
+    return sayDeclared(pickNameable(s, eligible, 'recent_changes', branch, house, ctx.stated), house, refs, s);
   };
 
   const beat = ctx.history.recentDisruption;

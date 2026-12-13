@@ -70,13 +70,12 @@ const PENDING = Object.freeze([
  * goes through the door"), each with its site; it counts in the pending figure and leaves when it reads the door.
  */
 const PENDING_BEYOND = Object.freeze({
-  // NAMES BUILD 4 (batch `src/domain/display` (a)): the sentence noun reads the door when handed a record; the daily life
-  // lines that print it (`sayDeclared`, the Daily Life tab's `{house}`) hand it none yet, and import no seam.
-  'src/domain/dailyLife.js': 'sayDeclared: a daily life line\'s `{house}`, said through `institutionSentenceNoun` without the record',
+  // NAMES BUILD 5 (the daily life batch, N-35 point 3 (b)): `src/domain/dailyLife.js :: sayDeclared` hands the sentence noun
+  // the record at its ten callers and left this list; `tests/domain/houseNamesDailyLifeBatch.test.js` holds it.
 });
 
 /** THE PENDING FIGURE, exact: both lists together; lowered by each batch that moves a file. */
-const PENDING_FIGURE = 16;
+const PENDING_FIGURE = 15;
 
 /** Does this file's text import the seam, or the seam through the door? @param {string} source @returns {boolean} */
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);
