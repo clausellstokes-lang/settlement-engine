@@ -62,3 +62,17 @@ receipt's count.
 A PLACE WHOSE FIRST GRAINS TIE (two grains share the top share, bread grain below): none over the 1,245. As built, a
 mill withheld there keeps the maize line it had before this unit, and a withheld Bakers row takes no line. The sentence
 is the chair's to rule.
+
+## THE TIE, RULED (N-32 point 3, the chair's message of 11:20 UTC; built 11:24 UTC)
+
+- RULED: at a tie of the first grains, bread grain below, both rows take one sentence, "This <tier> lives on rice and
+  maize, and bakes little bread." (NEW WORDS, the owner's to veto). The mill's fall-back to the maize line at a tie goes,
+  and the roster step's skip of a withheld row with no cause goes with it.
+- THE CHAIR'S READING CHECKED, and it holds: the step withdraws only where the place lives on a substitute or bread grain
+  is not first; the Bakers only where bread grain is not first; a mill only where its share is nothing or the place lives
+  on a substitute. So a withheld row outside a substitute place has a grain above bread, and the one tie it can meet is
+  rice with maize. The cascade's `if (cause)` is left as built; by the same reading it never skips.
+- RED FIRST on made mixes (rice .5 with maize .5; bread .1 with rice and maize .45): `stapleWithheldTraceLine` red 1 at
+  `484f9284a3`, green 6 of 6 (54 of 54 over six files, `fortuneLawFortune` among them); the plant (the tie given no
+  sentence) red 1, `stapleOf.js` restored with sha256 equal (`7ea65880...0134`).
+- THE PROOF over the 1,245, the whole stored record beside `484f9284a3`: 0 moved (the corpus holds no tie).

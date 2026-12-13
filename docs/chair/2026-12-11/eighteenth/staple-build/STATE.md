@@ -68,12 +68,20 @@ git rev-parse HEAD at seating: 405b1c22f88abf2e9da6ef813b975fd192be33f1
   face's secret (7), the food record's foodways line (1, `r2s-wartime-city-3`). The Resources tab's "Needs:" and gap
   lines: 0. The cascade's line names no house.
 
+## N-32 POINT 3: UNIT 3 ACCEPTED; THE TIE RULED AND BUILT (`U7-TRACE-PROOF.md`, its last section)
+
+- Unit 3 and N-30 point 4 (c) accepted (the chair's message of 11:20 UTC). THE TIE: rice with maize at the top takes
+  "This <tier> lives on rice and maize, and bakes little bread." for both rows; the roster step skips no withheld row.
+  Red 1 at `484f9284a3` on made mixes, green; the plant red 1, file restored equal; the whole record over the 1,245
+  moves in 0.
+
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 7)
 
 - VISIBLE WORDS, the owner's to veto (unit 3): NEW "This <tier> lives on rice, and bakes little bread." (40 births); the
   maize sentence on a withheld Bakers row (38 births). Old: no line for a withheld Bakers row.
-- Asked of the chair, not signed: unit 3's tie (none in the corpus). Ruled (N-30 point 4): unit 2's table; the forced
-  required mill (built).
+- VISIBLE WORDS, the owner's to veto (N-32 point 3): NEW "This <tier> lives on rice and maize, and bakes little bread."
+  (no birth of the corpus prints it).
+- Ruled: unit 2's table; the forced required mill (built, accepted); unit 3 (accepted); the tie (built).
 - No golden taken again; no holder pinned again; no stored key added.
 
 ## RESUME PLAN (STAPLE BUILD 7, current at each push)
@@ -81,9 +89,9 @@ git rev-parse HEAD at seating: 405b1c22f88abf2e9da6ef813b975fd192be33f1
 A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-7.txt` on the record (its ORDER, units 2 to 7), this
 section, and STAPLE BUILD 6's RESUME PLAN below (its points 1 and 5 stand: set-up and tools). FIRST read the record for
 every entry newer than N-30 naming the staple: above all THE CHAIR'S WORD ON UNIT 4's TABLE, which says which kinds of
-unit 5 are cured, and the word on unit 3's tie.
+unit 5 are cured.
 0. DONE AND PUSHED: the base; unit 2 (`42d8bb4c28`); unit 3 (`52a8e842b7`); N-30 point 4 (c) (`95c73405e8`); unit 4's
-   measure (this push).
+   measure (`484f9284a3`); the tie of N-32 point 3 (this push).
 1. NEXT, unit 5: the cures, each kind on the chair's word after unit 4's table, each red first and its own commit, under
    the principle ruled at N-26 point 2 (g): A PLACE WHOSE STAPLE WITHHOLDS ITS MILL WORKS ITS STAPLE AT HOME. From the
    table, the readers to cure: (a) the grain chain and its sales (`economicState.activeChains` `grain`, the exports

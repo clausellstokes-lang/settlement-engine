@@ -290,6 +290,7 @@ export const LIVES_ON_WORDS = Object.freeze({
   game: 'the game of its own land',
   maize: 'maize, which it grinds at home',
   rice: 'rice, and bakes little bread',
+  rice_and_maize: 'rice and maize, and bakes little bread',
 });
 
 /**
@@ -306,16 +307,20 @@ export function firstGrainOf(mix) {
  * THE LINE A ROW THE STAPLE WITHHOLDS LEAVES (STAPLE BUILD 7, unit 3; N-25 point 3 (d), N-26 point 2 (f)): every withheld
  * row, the roster step's and the cascade's, the mill's and the Bakers' alike. THE SENTENCE NAMES THE PLACE'S FIRST GRAIN:
  * a place that lives on a substitute takes the substitute's sentence; a place whose first grain is maize the maize
- * sentence; whose first grain is rice, the rice sentence. A place whose first grains tie takes none here (tabled to the
- * chair). Each sentence is the owner's to veto.
+ * sentence; whose first grain is rice, the rice sentence; where rice and maize tie at the top, bread grain below, the
+ * one sentence of N-32 point 3. A place whose bread grain is first withholds no row and takes none. Each sentence is the
+ * owner's to veto.
  * @param {string} tier @param {{ need: string, substitute?: string | null, mix: StapleMix }} staple
  * @returns {{ source: string, effect: 'withheld', reason: string } | null}
  */
 export function stapleWithheldCause(tier, staple) {
   if (staple.need === 'substitute') return { source: 'staple.substitute', effect: 'withheld', reason: `This ${tier} lives on ${LIVES_ON_WORDS[/** @type {'fish'|'livestock'|'game'} */ (staple.substitute || 'game')]}.` };
   const first = firstGrainOf(staple.mix);
-  if (first !== 'maize' && first !== 'rice') return null;
-  return { source: 'staple.bread_share', effect: 'withheld', reason: `This ${tier} lives on ${LIVES_ON_WORDS[first]}.` };
+  // N-32 point 3: at a tie of the first grains with bread grain below (the one tie a withheld row can meet: rice with
+  // maize), both rows take one sentence.
+  const words = first === 'maize' || first === 'rice' ? LIVES_ON_WORDS[first] : first === null && staple.mix.rice === staple.mix.maize && staple.mix.rice > staple.mix.bread_grain ? LIVES_ON_WORDS.rice_and_maize : null;
+  if (words === null) return null;
+  return { source: 'staple.bread_share', effect: 'withheld', reason: `This ${tier} lives on ${words}.` };
 }
 
 /**
