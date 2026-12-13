@@ -364,7 +364,12 @@ const PICK_VARIANT_CALLS = 31;
 // `<seed>::rare-secrets::<family>::<person id>`), the natures, deeds and ties families for each of the probe row's ten named
 // people (30) and the outsiders' `::place` (1). Every string is the record's own seed and a person's own id: no clock, no
 // order of iteration, no view state; the town's stream of draws untouched. The register's fnv1a32External moves with it.
-const FNV_EXTERNAL_CALLS = 54;
+// RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): 54 -> 127,
+// MEASURED by A6 at 04462ec0d and attributed by each call's string: the 54 strings of the earlier kinds stand (the rare secrets 33,
+// fingerprintPowerEconomyInput 6, upkeep rolls 6, the tie prose 6, foodways 3); the +73 are the name maker's keyed hash
+// (generators/people/nameMaker.js :: keyed, 70 choices of the probe row's Germanic-inspired cards by `<value>|<id>|<label>`, and
+// seatsFor, 3 seats by `seat|<seed>|<power or id>`), N-43 (a) and its find 2. No stream draws; the register moves with it.
+const FNV_EXTERNAL_CALLS = 127;
 /** The fork law A1 pins: the mint wrapper's equivalence rests on this line and nothing else. */
 const FORK_LAW = 'fork: (label) => createPRNG(`${seed}::${label}`),';
 /** §6.4's off-corpus block: a wizard-reachable switch, the keys it moves, and 24 seeds. */

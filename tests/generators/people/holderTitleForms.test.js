@@ -59,7 +59,9 @@ const MOVE = Object.freeze([
 const KEEP = Object.freeze([
   ['r2r-village-2', 'Boris Bykov', 'male', 'the midwife', 'the midwife'], // the owner's veto: the word names the work
   ['r2r-village-5', 'Jassim al-Farabi', 'male', 'the ferryman', 'the ferryman'],
-  ['r2r-village-27', 'Radbot Klein', 'male', 'the lord', 'the lord'],
+  // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): "Radbot Klein" -> "Radbot von Rundberg". THE CAUSE: the Germanic-inspired name forms (N-43 (a)): a lord bears
+  // a house, and his seat is keyed by the birth (N-43, find 2); the card, its sex, title and role stand.
+  ['r2r-village-27', 'Radbot von Rundberg', 'male', 'the lord', 'the lord'],
   ['r2r-town-19', 'Bayarmaa Önggirad', 'female', 'the madam', 'the madam'],
   ['r2r-hamlet-11', 'Valeria Cicero', 'female', 'the alewife', 'the alewife'],
   ['r2r-city-1', "Ide O'Flaherty", 'female', 'the watch commander', 'Lord Marshal'], // an office's title is the office's

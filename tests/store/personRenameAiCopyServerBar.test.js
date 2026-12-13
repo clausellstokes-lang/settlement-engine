@@ -180,8 +180,12 @@ describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
   it('plan C: every bracketed person, four acts each', async () => { await corpus('C'); }, 1_800_000);
   it('plan V: every bracketed person, four acts each', async () => { await corpus('V'); }, 1_800_000);
   it('(1) every name-reference leaf that named the person names him as the record\'s card does, where no entity the rename leaves in place held the old name', () => {
-    expect(ROWS.people, 'the 263 (anti-vacuity: both corpora ran)').toBe(263);
-    expect(ROWS.refsAtNarration, 'the name-reference leaves that named the person at narration (anti-vacuity; the passes hand the model the first six to eight people)').toBe(63);
+    // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): 263 -> 245 bracketed people. THE CAUSE: the
+    // Germanic-inspired name forms (N-43 (a)) draw no whole name twice in a town, so fewer people need a bracket.
+    expect(ROWS.people, 'the 245 (anti-vacuity: both corpora ran)').toBe(245);
+    expect(ROWS.refsAtNarration, 'the name-reference leaves that named the person at narration (anti-vacuity; the passes hand the model the first six to eight people)').toBe(57);
+    // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; N-43 point 4 (h), within bounds, a count alone): 63 -> 57, the references to the 18
+    // fewer bracketed people above (the Germanic-inspired name forms, N-43 (a)); every reference still follows or is left as counted.
     // JOIN B (the fourteenth chair's ruling JB-6, 2026-12-02): 62 -> 63 by measurement on the joined tree. The 63rd is V dp-town-11
     // `.connectionsMap[7].from` "Christophoros Comnenus (the master baker)", new in point 127's re-dealt birth of that town; it
     // follows the rename like the other 62.
@@ -194,9 +198,9 @@ describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
     expect(ROWS.oldInAReference, 'in a name reference, after the free name, the drop, the drop then a free name').toEqual([]);
     expect(ROWS.doubled, 'a doubled bracket').toEqual([]);
   });
-  it('(4) the put-back: the copy the server built comes back byte for byte for 262 of 263; the one is V dp-city-143, where the drop made TWINS (K12-S33 (8): renamed apart by id, a reference by name alone names the twin still and stays)', () => {
+  it('(4) the put-back: the copy the server built comes back byte for byte for 244 of 245; the one is V dp-city-143, where the drop made TWINS (K12-S33 (8): renamed apart by id, a reference by name alone names the twin still and stays)', () => {
     expect(ROWS.backNot, 'not byte for byte').toEqual(['V dp-city-143 Rong Xu (the lady)']);
-    expect(ROWS.backByteForByte).toBe(262);
+    expect(ROWS.backByteForByte).toBe(244); // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): 262 -> 244, as the 263 -> 245 above
   });
   it('(2) every leaf the copy shares with the record says what the record says (the mark and the id tokens out), after each act', () => {
     expect(SHARED).toEqual({});

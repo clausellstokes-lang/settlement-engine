@@ -114,7 +114,10 @@ describe('K12-S13: THE BAR. On the bracketed people of the born corpora, after e
   // Tayichi'ud (the chief priest) 0 (one out, one in); V dp-metropolis-98 Úna MacCulloch (the miller) +1 (Credhe O'Riordan). Net +5.
   // Every keyed goal still follows in the record and in the copy, and none is left under the bare base.
   it('the rows of both corpora: 263 people; probe 21: the 163 goals keyed by id to the person follow in the copy as in the record, none left under the bare base', () => {
-    expect(ROWS.people, 'the 263 (anti-vacuity: both corpora ran)').toBe(263);
+    // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): the anti-vacuity
+    // count alone, 263 -> 245 bracketed people (the Germanic-inspired name forms, N-43 (a), draw no whole name twice in a town, so fewer
+    // people need a bracket). The goals figure below is not retaken (named for the join).
+    expect(ROWS.people, 'the 245 (anti-vacuity: both corpora ran)').toBe(245);
     expect(ROWS.keyedGoals, 'the goals keyed by id to the renamed person').toBe(163);
     expect(ROWS.keyedGoalsFollowInTheRecord, 'the record').toBe(163);
     expect(ROWS.keyedGoalsFollowInTheCopy, 'the copy, as the record').toBe(163);

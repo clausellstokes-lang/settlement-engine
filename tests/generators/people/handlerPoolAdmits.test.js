@@ -68,7 +68,10 @@ describe('D-2: a new town deals no handler who leads or sits in another independ
 
   it('the re-deals, by name: each network is handled by its own people', () => {
     expect(handlersOf(town.uax)).toEqual({ 'Zac Chel': 'Acamapichtli Tut', 'Iztli Cohuoh': 'Owl Nauat', 'Akna Tzuc': 'Ek Hau', 'Tecpatl Kakupacal': 'Owl Nauat', 'Huana Coh': 'Acamapichtli Tut', 'Atl Ox': 'Oc Ixim' });
-    expect(handlersOf(town.breit)).toEqual({ 'Liutgar Gärtner': 'Herbert Schwarz', 'Aleidis Lenz': 'Herbert Schwarz' });
+    // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): the three names of Breitenholz's re-deal
+    // ("Liutgar Gärtner", "Aleidis Lenz", "Herbert Schwarz" -> "Liutgar Leonhard", "Aleidis Berger", "Herbert Licht"). THE CAUSE: the
+    // Germanic-inspired name forms (N-43 (a)); the same two agents, handled by the same one of their own network.
+    expect(handlersOf(town.breit)).toEqual({ 'Liutgar Leonhard': 'Herbert Licht', 'Aleidis Berger': 'Herbert Licht' });
     expect(handlersOf(town.veda)['Daksha Nair']).toBe('Omkara Trivedi');
     // kept: a handler of his own Guild who also sits in the criminal Senate (the governing power is set apart)
     expect(handlersOf(town.nanda)['Rakesh Chakravarti']).toBe('Dharmaraj Devdas');
