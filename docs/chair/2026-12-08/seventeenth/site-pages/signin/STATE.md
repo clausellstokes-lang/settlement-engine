@@ -2718,3 +2718,13 @@ stylesheet, `authMobileReflow`, the census and the walker (41 files): 472 passed
 own: `phoneChromeFloor.census` (26 rows EQUAL line for line to the base worktree's) and `sourceCitationIntegrity.walker`
 ARM 2 (26 rows EQUAL); `npx eslint` of the spec: clean (no linter reads the stylesheet); the type ratchet: OK (167,
 ceiling 167). No census row moved.
+The cure's commit is `5fcd1f18d` (pushed).
+
+### UNIT 2, THE PICTURES (this commit, pushed alone)
+
+`signin17/pictures/`: six pictures, each of the three short pages in its first state as a person arriving from its mail
+meets it (New password ready; Verify email confirmed; Email confirmed confirmed), at 1440 x 900 (5808 x 1800) and at 390
+x 844 (1608 x 1688), today (`d0f673375`) on the left beside built (`5fcd1f18d`) on the right, each LOOKED AT by this seat
+before the push. In short (its README says it whole): the name line, the heading, the lines of words and the closing link
+stand in the middle built; no word, field, button or hairline moves. Tools (scratch, not committed): a picture script
+on the measure's states, and a join that sets each pair side by side.
