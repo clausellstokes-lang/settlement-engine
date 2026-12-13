@@ -4926,3 +4926,218 @@ TABLE B (point 5 (b)): `south_asian.settlementSuffixes`, the thirteen cells sign
 | 26 | abad | vasaka | a Persian word; the swap signed as thin |
 | 27 | grad | parvata | a Slavic word |
 | 29 | gram | grama | a later spelling |
+
+- **N-40 THE ENGINE'S BUILDER CLOSED AT ONE HOLDER, WHICH IS SIGNED, AND ITS SUCCESSOR BRIEFED; THE SLAVIC-INSPIRED
+  NAMES READ AND RULED, THE SIX READ WHOLE; THE HONORIFICS' CLASS NAMED AND ITS MEASURE ORDERED; THREE AGES RULED; THE
+  ARABIC-INSPIRED ROWS AND FOUR MORE COMMITS READ AND ACCEPTED; THE HOUSES' THIRD READER BRIEFED AS THE TENTH (written
+  13:19 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS.
+    - (a) Push 38 put N-39 and WORDS CHECK 1's start file on the remote at 13:05 UTC (`e52401b7b6ae`, the hook's three
+      gates exit 0).
+    - (b) WORDS CHECK 1 SEATED at 13:06 UTC, `session_01FbPLbcDQfvCeLVHunPTsrF`, a reader with the web's search, on a
+      new branch, `lane/words-check-2026-12-13`, which it made at the cultures' lane's tip `a81a3e0bb06e`. Its base
+      came at 13:12 UTC and asks nothing: step 1 pushed (`ea0e14abbf89`), the start file's sha256 equal, the stored
+      words of its three families found by its own search of the tree. It names five writers the measures' reports do
+      not name (a pool form beside the castellan's; the noble governor's fief gloss; "Lord Alderman"; "The Aldermen's
+      Board"; one role of the history's table), which are rows of its first family.
+    - (c) HOUSE NAMES CHECK 2 CLOSED at about 12:53 UTC: READ `4d11f9f1bbdc` (point 3).
+    - (d) ENGINE STEP 11 CLOSED AT ITS LINE at 13:13 UTC, `f20f89d98f5a` (point 2). ENGINE STEP 12 is briefed by this
+      entry and is seated at its predecessor's close, once this entry is on the remote (N-28 point 1 (c)).
+    - (e) HOUSE NAMES CHECK 3 is briefed by this entry (point 9) and is seated as THE TENTH once it is on the remote,
+      in the place its predecessor freed, on readings that show room (point 10).
+    - (f) TEN RUN THEN: six builders (the staple's, the engine's, the names' two, the cultures', the name forms') and
+      four readers (the veil's fifth, the lists', the words', the houses' third).
+  - 2. THE ENGINE: THE BUILDER CLOSED AT ITS LINE, STOPPED AT ONE HOLDER, WHICH IS SIGNED (ENGINE STEP 11,
+    `f20f89d98f5a`, documents only; its close came by message at 13:13 UTC; the chair read the final patch's
+    difference from the patch it had read whole).
+    - (a) BUILD B, FINAL, IS HELD AS A PATCH of five files in the lane's folder, with the exact-name read as N-39
+      point 2 signed it. By the seat's measure: 104 moves, equal line for line to its table by name; the new case (an
+      unstamped native house counted, a custom house of the same name not) red on the kernel that reads the id alone
+      and green after, 38 of 38; the rendered field moves in no town; the report door unchanged (judged 12,858; DARK
+      1,419); its 26 files 1,132 passed and 9 failed, the reds equal by name; the layering ratchet green; the push
+      gates 167, 1113 and no lint error.
+    - (b) THE PATCH'S DIFFERENCE, as the chair read it: the makers' table's header words the rule as amended; the
+      kernel reads a house's id or, for a house that is not custom, the catalogue's id for its exact name; one case
+      more; two imports, both inside the domain and the data, so the ratchet is not widened; JSDoc types on the moved
+      join for the strict domain gate and one cast on the kernel's name read, which the hook required.
+    - (c) THE HOLDER, SIGNED BY THE CHAIR: `tests/joins/labelJoins.test.js`, "no file gains a label-join site", an
+      inventory keyed by file. `src/generators/computeActiveChains.js` moves from 10 to 9, and
+      `src/domain/institutions/processorMatch.js` enters at 1. THE CAUSE is the move N-38 point 2 ordered so that the
+      layering ratchet stays as it is: the processor join moved whole and unchanged, and its one site moved with it.
+      THE TREE GAINS NO SITE: ten before, ten after. The inventory moves in a commit of its own with a dated note.
+    - (d) THE SEAT DID RIGHT TO STOP. N-39 point 2 let it push without asking if its measure read exactly as signed,
+      and the measure did; a holder is the chair's all the same (COMMON point 8).
+    - (e) ENGINE STEP 12, BRIEFED (`prompts/START-ENGINE-STEP-12.txt`): the build first, as signed (the patch applied,
+      the inventory moved, the measure read again, both commits pushed together so that the lane's head is green);
+      then the class measure as N-38 point 2 (k) rules it, with the two named readings of N-39 point 2 (e); the pairs
+      the chair signs, each a build of its own; then (a4), (a5), (b) and (c), each on the chair's word. FOR THE JOIN
+      its STATE names, at every close, the lines of `computeActiveChains.js` its lane has changed since the staple's
+      lane last merged it; its first message gives one line for each of the observed shapes' readers' five reds.
+  - 3. THE SIX'S NAMES: THE SLAVIC-INSPIRED READ AND RULED; THE READER CLOSED (HOUSE NAMES CHECK 2, `4d11f9f1bbdc`;
+    its section read whole by the chair; the two rows that did not stand ruled by message at 13:04 UTC, within the
+    quarter hour they came).
+    - (a) THE SLAVIC-INSPIRED, asked of Rus' as ruled (N-29 point 5): 27 names graded, 6 stand, 17 stand thin, 2 do
+      not stand, 2 not found; 24 searches.
+      - The free city's face "the first citizen" IS STRUCK. The reading: that world's free city chose its head in its
+        assembly, and his title is rendered "mayor" in English. IT PRINTS "the mayor". It cannot stand twice in a
+        town, since the free city's house and "Mayor and council" are of one exclusive group in the catalogue (the
+        chair's own reading of the catalogue).
+      - The arms school's face "the master of arms" IS STRUCK here too: it prints "the school's master", the one face
+        N-39 point 4 (a) gave every culture that prints the house as a school.
+      - THE REST IS ACCEPTED AS TABLED, each cell the owner's to strike: table A.
+      - "Brothels" and "Brothel quarter" are NOT FOUND as a trade in that world's age. They are left as the six's
+        plain ladder, as in the Norse- and the Celtic-inspired.
+      - READ, NOT RULED: the church's three words, held for the owner (N-25 point 5 (c)).
+    - (b) THE SIX, READ WHOLE, by the reader's one table: 272 names graded; 104 stand, 142 stand thin, 13 do not
+      stand, 13 not found; 21 held words read and not ruled. EVERY ONE OF THE 13 THAT DID NOT STAND IS RULED (N-38
+      point 3, N-39 point 4, this point), each within the hour it came. The seat's STATE says 252 in its last line;
+      its table's rows sum to 272, and the chair records the table.
+    - (c) THE READER'S CLOSE: 150 searches in its first turn and 97 in its second, of 200 a turn. NOT READ: the cells
+      that print as today, by its table 234 to 259 houses and 171 to 178 faces a culture. Named, not findings:
+      "Coaching inn" printing as today in the Norse- and the Celtic-inspired; the five's plain faces not searched in
+      every culture of the six; the thin rows' second readings. Its FOR-THE-BUILDER.md marks eight rows as awaiting a
+      ruling the chair had made: the rulings reached it after its last push, and its successor marks them (point 9).
+    - (d) ALL SIX SECTIONS ARE RULED, so the order of N-38 point 3 (d) is open whole to the rows' builder.
+  - 4. THE HONORIFICS' CLASS, NAMED, AND A MEASURE ORDERED BEFORE ANY FURTHER CELL OF IT IS BUILT (found beside the
+    reader's rows; ruled by message to SOUTH ASIAN BUILD 5 at 13:04 UTC).
+    - (a) THE CLASS: the honorific before a person's name is keyed by a house's STORED face
+      (`src/data/faceHonorifics.js`). Where a culture's ruled face differs from the stored face, the stored face's
+      honorific still prints, unless that culture's overlay holds a cell. FOUND SO FAR: "Mayor" before the
+      Latin-inspired first magistrate (N-38 point 3 (a)) and before the Celtic-inspired council's first (N-39 point 4
+      (a)); "Doge" before the Slavic-inspired free city's head; "Lanista" before the arms school's master outside the
+      Latin-inspired.
+    - (b) RULED, each the owner's to strike. THE ARMS SCHOOL'S MASTER BEARS "Master" in every culture but the
+      Latin-inspired, whose own word the stored honorific is. THE SLAVIC-INSPIRED FREE CITY'S HEAD BEARS "Posadnik" in
+      place of "Doge": it is the title that culture's own ladder of offices already prints for a town's head, and his
+      face prints the plain "the mayor".
+    - (c) THE MEASURE, a table and no build, after the builder's leavings: for every culture, every stored face whose
+      ruled face differs, the honorific that prints today and the plain word proposed. "Doge" in every other culture
+      is its first row. No further cell of the class is built before the chair rules that table.
+    - (d) WORDS CHECK 1 reads the same cells by search (its second family), so the table and the reading meet before a
+      build.
+  - 5. THREE AGES RULED, as the houses' reader asked them and as the name forms already assume.
+    - (a) THE NORSE-INSPIRED: THE VIKING AGE.
+    - (b) THE CELTIC-INSPIRED: EARLY MEDIEVAL IRELAND AND WALES, WITH THE DRUIDS AND THEIR SANCTUARIES KEPT FROM THE
+      OLDER AGE AS THE GAME'S OWN. The profile keeps both, and the druid's words are held for this culture alone (N-39
+      point 3).
+    - (c) THE GERMANIC-INSPIRED: THE LATE-MEDIEVAL GERMAN TOWNS, ABOUT 1200 TO 1500.
+    - (d) WHY NOW: two readers and the name forms' builder read by these ages while they were unruled. Every ruling
+      made on them stands as made: the exchange, the first burgomaster's title and the workhouse are each later than
+      the age they were struck from. The other eight cultures stand as ruled before. A RULED AGE IS THE QUESTION A
+      READER ASKS OF A CELL, not a history lesson: these stay inspired worlds with the game's own gods (N-8 point 4
+      (e)).
+  - 6. THE NAMES' LANE: TWO BATCHES READ WHOLE AND ACCEPTED (NAMES BUILD 4, `bba16b2c9e0e` and `0a775eb54e1f`).
+    - (a) BATCH (b): THE MAGIC TAB'S SUPPLIER names its house through the door, where the name is composed, handed the
+      record the tab is handed and nothing else; red first on a planted table. The scan falls from 22 to 20. THE
+      FIELD: 1 line of 317,618 moves, the ruled site, in one Steppe-inspired town, where "supplied by Druid Circle"
+      prints "supplied by Grove Circle".
+    - (b) BATCH (c): THE DEFENSE TAB'S HEALER'S HOUSE reads the door; red 3 of 6, green 6 of 6, a plant red, sha256
+      equal. The siege list's file is NAMED as a matcher of a stored sentence's names, with why (N-33 point 3 (d)):
+      unit 4 must keep it finding them. The scan falls from 20 to 18; the field moves no further line.
+  - 7. THE NAMES' ROWS: THE ARABIC-INSPIRED BUILT, READ AND ACCEPTED (NAMES ROWS BUILD 3, `486a0d7898`, its STATE at
+    `f9e595e43d6c`; the three data files' and the ruled table's diffs read whole by the chair).
+    - (a) 27 rows, 71 line twins, 7 role words, each cell the ruled table's. One cell of that table moved with the
+      commit, as N-29 point 6 (b) ruled it ("Town head and notables"). Ten files 326 of 326; both walkers green; red
+      at the data before, 4 of 200; three plants red, sha256 equal. THE FIELD: 302 lines in 12 Arabic-inspired towns,
+      none elsewhere.
+    - (b) THE WORDS are table B, each the owner's to strike.
+    - (c) TWELVE NAMES WAIT ON THEIR LINES by the ruled table, "Mayor and council" among them with its face "the town
+      head". They go to the twins proposal.
+    - (d) NAMED BY THE SEAT, ACCEPTED: one stored relationship sentence moves by the Town hall's twin ("before a
+      magistrate" to "before a judge"). It reads true in that town, whose magistrate prints "the judge". A twin that
+      reaches a stored sentence outside its house's lines is the class of the optional follow-up (a twin test over
+      every string under `src`), named and not built.
+    - (e) ITS SUCCESSOR, NAMES ROWS BUILD 4, IS BRIEFED (`prompts/START-NAMES-ROWS-BUILD-4.txt`) ahead of the close
+      its predecessor expects after the Mesoamerican-inspired: what is left of the five; the twins proposal, pushed as
+      a document that asks nothing; then THE SIX'S ROWS, one culture a commit, in N-38 point 3 (d)'s order. THE DOOR
+      NEEDS NO CHANGE FOR THE SIX: it reads the table's cell for whatever culture the town holds (the chair's reading
+      of `houseNameShownIn` at the lane's tip), so the six print as today only because the table holds no cell of
+      theirs. Its first commit for the six adds their columns to the ruled table, every cell waiting, and rewords what
+      says "the six print as before" as A CULTURE WITH NO CELL PRINTS AS TODAY.
+  - 8. THE STAPLE'S K7, READ WHOLE AND ACCEPTED (STAPLE BUILD 8, `5ce31a4fb4`; source, test and proof read by the
+    chair).
+    - (a) As N-33 point 2 (g) rules it: NO STORED LIST OF A CHAIN'S OR A RESOURCE'S HOUSES NAMES A WITHHELD HOUSE. One
+      function of the staple's leaf: a list keeps every house a live row of the roster bears; of the rest it drops a
+      withheld row's own name and, where a withheld row works a staple grain, every house that works the same grain.
+      It is read where the economy's chains are stored and where the resource record's chains and its three lists are
+      stored. `computeActiveChains.js` is not changed.
+    - (b) Red 4 of 4, green 12 of 12, three plants red, sha256 equal. Over the 1,245 births 19 move: the stored lists,
+      and the chain's trace line that reads them; the food record and the roster move in none. 7 GOLDEN ROWS MOVE, ALL
+      AMONG THE 49 that wait for the goldens' table.
+    - (c) FOR K3'S TABLE: 13 chains whose one listed house was a withheld mill now stand with an empty list (12 grain
+      chains read by a sawmill; one town's river mills' chain). Whether such a chain stands at all is K3's and K4's
+      question, on the chair's table.
+  - 9. THE HOUSES' THIRD READER, BRIEFED (HOUSE NAMES CHECK 3, `prompts/START-HOUSE-NAMES-CHECK-3.txt`), a reader with
+    the web's search, the successor of HOUSE NAMES CHECK 2 by pointer on its lane at `4d11f9f1bbdc`.
+    - (a) THE CHAIR'S RULINGS MARKED, AND EACH NEW CELL THE CHAIR WORDED SEARCHED AS A CLAIM (COMMON point 13). Most
+      were worded from a reader's one line or from the chair's memory, and the six's rows are not built yet: what it
+      finds reaches the rows' builder before it builds.
+    - (b) THE SECOND SEARCH its predecessor named: the rows that rest on one origin, the cells at the edge of an age,
+      and every row whose counter-claim was never asked.
+    - (c) THE CELLS OF THE SIX THAT PRINT AS TODAY, WHICH NO READER HAS SEARCHED. The owner's word of N-18 point 4
+      reads every one of the catalogue's names again for its counterpart, and in the six only the cells a measure
+      proposed to change have been asked. By word families, "Coaching inn" in the Norse- and the Celtic-inspired
+      first.
+    - (d) THE PHRASES FOR THE NAMES THAT WAIT ON THEIR LINES, with the family of heresy (N-31 point 2 (h)), if its
+      line allows.
+  - 10. THE COUNT (N-39 point 9). A reading at 13:03 UTC, on a running seat, keeps to the rate of the earlier
+    readings. TEN RUN AND NO ELEVENTH. A builder's successor is seated at its predecessor's close: ENGINE STEP 12 now,
+    NAMES ROWS BUILD 4 at its predecessor's close, the veil's builder in the veil reader's place at that reader's
+    close (N-38 point 7 (c)). No reader's place that frees after about 16:30 UTC is filled, and at 18:00 UTC six run
+    at most.
+  - 11. THE OWNER IS SHOWN, in the chat, with no question: the Slavic-inspired names and the Arabic-inspired rows, old
+    beside new; the two honorifics ruled; the three ages; the signed inventory and why its total does not move; that
+    the supplier's and the healer's houses now print their culture's name; the staple's stored lists.
+  - 12. OWED BY THE CHAIR, beyond N-39 point 11: the seatings of ENGINE STEP 12 and HOUSE NAMES CHECK 3; SERVER-VEIL
+    25's at the veil reader's close, its rows' particulars by message alone; the briefs of the names' and the
+    cultures' builders' successors ahead of their closes; the brief of the town halves' reader; K3's table when it
+    comes; the honorifics' table ruled when it comes; the plan for 18:00 UTC.
+
+TABLE A (point 3 (a)): the Slavic-inspired names accepted as tabled, old beside new, with the reader's grade.
+
+| the stored name | it prints | the reader's grade |
+|---|---|---|
+| International trade center | Merchants' court | stands |
+| Coaching inn | Relay inn, with its face | stands thin |
+| Public bathhouse | Steam bathhouse | stands |
+| Democratic assembly | People's assembly | stands thin |
+| Royal seat | Sovereign's court | stands |
+| Palace/government complex | Palace | stands |
+| Advanced water infrastructure | Waterworks | stands thin |
+| Sewage system | Sewers | stands thin |
+| Garrison; Multiple garrisons | Retinue; Retinues | stands |
+| Free company hall | Mercenary hall | stands thin |
+| Opera house | Hall of music, with its face | stands thin, no counterpart in kind |
+| Bardic college | College of music | stands thin, no counterpart in kind |
+| the two houses whose stored names hold a phrase of a later age | Brothels; Brothel quarter | not found; the six's plain ladder |
+| Gladiatorial school | School of arms; its face "the school's master", honorific "Master" | stands thin, no counterpart in kind; the face and the honorific ruled |
+| Colosseum/arena | Great arena | stands thin, no counterpart in kind |
+| Workhouse | Labour house; its face "the labour-house master" | stands thin, no counterpart in kind |
+| Rookery | Message loft; its face "the loft boss" | stands thin, no counterpart in kind |
+| Druid Circle | Grove Circle | stands thin |
+| City-state government, its face | "the mayor", honorific "Posadnik" | the face and the honorific ruled |
+
+TABLE B (point 7 (b)): the Arabic-inspired rows as built, old beside new.
+
+| the stored name | it prints |
+|---|---|
+| International trade center | Foreign merchants' hall |
+| Access to parish church; Parish church | Access to a prayer hall; Prayer hall |
+| Parish churches, its three sizes | Prayer halls |
+| Aqueduct or water system | Water channels and cisterns |
+| Advanced water infrastructure | Great waterworks |
+| Workhouse | Labour house |
+| Free company hall | Mercenary hall |
+| Rookery | Message loft |
+| Opera house | Hall of music |
+| the two houses whose stored names hold a phrase of a later age | Pleasure quarter; Brothel quarter |
+| Lord's reeve; Lord's steward; Lord's appointee | Emir's overseer; Emir's steward; Emir's appointee |
+| Noble governor | Sultan's governor |
+| Town council | Town notables |
+| Palace/government complex | Palace |
+| Town hall; City hall | Governor's hall; Governor's palace |
+| Courthouse; Multiple courthouses; Multiple court buildings | Judge's court; Judges' courts; Chief judges' courts |
+| Small prison/stocks | Small prison |
+| Great library | House of knowledge |
+| the faces: the magistrate; the chief magistrate; the first councillor | the judge; the chief judge; the head of the notables |
+| the faces: the impresario; the lord's appointee; the rookery boss; the workhouse master | the master of the hall; the emir's appointee; the loft boss; the labour-house master |
