@@ -6115,3 +6115,53 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     - (d) LISTS CHECK 2: its base; 1,871 given names and 630 halves are unread.
   - 4. FAMILY C'S TABLE (N-44 point 1 (c)) IS RULED WITH THE CULTURES' NEXT BUILDER'S BRIEF, by pointer to the
     reader's own table. No seat can build it before a place frees after 18:00 UTC, so nothing waits on it today.
+
+- **N-47 ONE CLOSE AND ONE SEATING; THE SIGN-IN'S FIRST CURE READ; THE EXPORTS' LIST (written 15:44 UTC on
+  2026-12-13).**
+  - 1. NAMES BUILD 5 CLOSED `BUILT d09f569df016` at 15:39 UTC, before its line. READ BY THE CHAIR at 15:43 UTC: the
+    session idle with nothing unpushed; the names' lane by name at that commit.
+    - (a) Its units: the card's heading with both signed pin lines (`d6120f565a40`, the scan 17 to 16); the daily life
+      batch (`b6df67e89567`, 16 to 15); the dossier's search holds a house by its printed name (`1c221ddec43d`, 15 to
+      13); the Foundry journal (`737ff554d403`, 13 to 12).
+    - (b) THE JOURNAL'S BATCH, ITS DIFF READ BY THE CHAIR AND ACCEPTED (`src/foundry/journalPages.js`, each edit on
+      its own line): the crisis page's cast and levers, a notable person's house, the institutions page's rows and the
+      defence page's forces read the door, handed the record the journal is built for. FOUND BEYOND THE SEAM AND CURED
+      IN THE BATCH: one list more of the defence page printed a house's stored name raw; it reads the door's
+      stored-name reader. Red 6 of 13 at the pushed head's file, green 13 of 13; a plant red and out; 100 importer
+      files, their 15 red cases the head's own.
+    - (c) FOR THE JOIN, named by the seat in its STATE: the AI grounding bundle's test, red at its base, takes a new
+      live hash, the daily life file being one of its inputs; nothing rebuilt (the bundles' rebuild is the owner's).
+      NAMED FOR A READER: no test reads the shipped table to say the six print as stored.
+    - (d) ITS RESUME PLAN: the scan's 12 (the print's library and its eight sections, the entity reference, one line
+      of the people's components); then unit 4 and the cremation rungs. NAMES BUILD 6 takes it up when a place frees
+      after the first four of N-45 point 1 (a).
+  - 2. ENGINE-CURE 17 SEATED at 15:43 UTC (`session_01FbPLbeibtcVSZtmCEbqiVM`) in the freed place, as N-46 point 2 (c)
+    ordered, by pointer to the eighteenth chair's start file (its sha256 in the seating message); the lane by name at
+    `b8b69232d11f`. ITS SEATING MESSAGE GAINS, as E-106 point 5 of the eighteenth chair's file ordered, UNIT 2, A
+    MEASURE AND NOTHING BUILT, after its unit's cure and only if the clock and its line allow: THE STRENGTH WORD ON
+    POWER, by class and with counts over the lane's reference towns, the pass that leaves the earlier word traced and
+    not guessed. Its cure moves the stored capture and is built by no seat until the chair orders it by name. Not
+    among the six: it closes whole by 17:45 UTC.
+  - 3. SITE-PAGE SIGNIN 17 (its word of 15:32 UTC; the lane by name at `d0f673375e61`).
+    - (a) UNIT 1 BUILT AND ACCEPTED, THE DIFF READ BY THE CHAIR: the arm `021a4eeb1c`, red at the base (the reader
+      ended on the Create page); the cure `fe05145a3d`, one import and one line of `src/AppViews.jsx`: at the reset
+      address, with the client's recovery latch set, a member goes on to New password. Nothing stored and nothing of
+      the hosted service. Two plants, each red on its own case; the lane's browser arms 68 of 68; two reds, the base's
+      own, line for line.
+    - (b) UNIT 2'S TABLE NOT VETOED. On the three short pages (New password, Verify, Confirmed) the heading, the deck,
+      the prose, the help line and "Back to sign in" stand in the middle, as E-48 point 8 (b), the fourth, of the
+      eighteenth chair's file ruled. BY THE SEAT'S JUDGEMENT, ACCEPTED: the name line over the heading stands with
+      them, and a notice's words are centred in its unmoved box; the words inside a field stay left; the buttons do
+      not move. Scoped to the one sheet the three short pages use. NAMED BY THE SEAT, for the shared controls' reader
+      and built by no one: no short page prints a field label, the two fields carrying their names inside.
+  - 4. EXPORTS CHECK 1'S BASE (`a7f5a9706e18` on its new lane, 15:38 UTC; it asks nothing).
+    - (a) THE DOORS: four, all closed, in the one registry. A SECOND GATE THAT IS NO DOOR: every export's control asks
+      whether exports are open, to staff alone before the launch and to everyone at it. THE READER READS EACH EXPORT
+      AS A PERSON MEETS IT AT THE LAUNCH: ACCEPTED.
+    - (b) THE EXPORTS: nine reached (E1 the settlement's PDF in its four variants; E2 the Library's JSON; E3 the
+      Account page's "Export my data"; E4 the campaign's PDF; E5 the World Book and the Player Book; E6 the Foundry
+      module; E7 the share card; E8 the Summary tab's copied lines; E9 the import-recovery JSON); four behind a closed
+      door (C1 to C4); two that no control reaches (N1, N2). Next: row 15, then E1.
+  - 5. THE COUNT: twelve seats and the lists' reader's two helpers, the fourteen. The meter was read at 15:35 UTC,
+    with room under the chair's first line. THE NEXT PLACES: SERVER-VEIL CHECK 6 at SERVER-VEIL 25's close; TABS CHECK
+    2 in the next place that frees.
