@@ -1175,3 +1175,162 @@ They stand until an entry here rules otherwise.
     people's builder's and the third culture reader's.
   - 7. SHOWN TO THE OWNER WITH THIS ENTRY, with no question: the ruling of point 4 in plain words, with the reading of
     the age named as the chair's own and his to strike.
+
+- **N-16 PUSH 14 LANDED; THE OWNER'S WORD ON SEATS: THE COUNT IS TWELVE UNTIL 18:00 UTC TODAY; SERVER-VEIL 23 CLOSED
+  BUILT AND SERVER-VEIL CHECK 4 SEATED; LOOK PEOPLE CHECK 1 CLOSED READ: THE PAGE'S GUARANTEE WORDED, N-13 POINTS 4
+  AND 5 AMENDED ALOUD, THE LIVE PARTS ARE CURED IN PLACE; STAPLE BUILD 4'S SUPPORT LINE AND MAIZE KEY SIGNED; ENGINE
+  STEP 7 CLOSED AT ITS LINE; THE SIX'S NAMES CLOSED BY THEIR READER, THE FIVE GO TO TWO READERS; FOUR START FILES
+  (written 06:24 UTC on 2026-12-13).**
+  - 1. PUSH 14 LANDED at 05:59 UTC: the record's remote equal to its head at `962a9f6d9bd6` (N-15). The hook exited 0.
+    THE LANES BY NAME at 06:18 UTC: the engine's `7da60d4c71f4`; the name forms' `d9285957e075`; the staple's
+    `3c2cfd91e669`; the South Asian `b81fcc0092ec`, unmoved; the people's reader's `6f06537fad5d`; the veil's
+    `0db0e4abd5b1`; the people's lane `a8b0f91c4581`; the fourth join `cdd43784ba50`. Master `813e14228b` and the
+    release line `f4d5d3e1f3` have not moved.
+  - 2. THE OWNER'S WORDS ON SEATS, in this chair's chat on 2026-12-13, exactly: "since we have 12 hours, how many
+    seats do you think we can open where you just meet the reset for today? let's make the most of it!" Answered first
+    (rule 41): TWELVE, by a sizing of the chair's own that was given to him in chat and is written in no file.
+    - (a) THE CHAIR READS HIS WORDS AS RAISING THE COUNT OF SEATS FROM SIX TO TWELVE UNTIL 18:00 UTC ON 2026-12-13,
+      and said so to him in the same answer. At that hour the count is six again unless he says otherwise. The reading
+      is his to strike.
+    - (b) HOW THE PLACES ARE USED. A builder's lane must be joined, so the builders stay near six; the places added
+      are readers, which change no source. The chair reads its sizing again about each hour and holds a successor back
+      where the sizing no longer holds.
+    - (c) A LATER CHAIR HOLDS SIX (rule 17): this point is history for it, as N-1 point 2 is.
+  - 3. SERVER-VEIL 23 CLOSED: `SERVER-VEIL 23 BUILT 0db0e4abd5`, its STATE alone in that commit, read by the chair:
+    labels and counts, and nothing of where.
+    - (a) THE CONDITION OF N-14 POINT 3 (a) IS MET, by its word: each kind of removal its account lists stands inside
+      the letter of part B's guarantee as the lane's STATE words it, a line a kind. The particulars stay in its
+      message.
+    - (b) THE MADE RECORDS of every cure: 54 compared, 324 answers, 182 the same and 142 moved, each move by a cure's
+      own commit and each a withholding. THE COST ARM: 4 of 4, no figure over its pin, the pin not moved.
+    - (c) SERVER-VEIL CHECK 4 SEATED at 06:11 UTC, `session_01FbPLbbxFLuh5eXjYWdXhSd`, a reader at the highest effort,
+      by pointer and by guarantee (N-3), on a branch of its own, `lane/server-veil-check-4-2026-12-13`, absent on the
+      remote at seating and made at `0db0e4abd5b1`. Its seating message carries its start file as the record holds it,
+      compared equal before it went.
+  - 4. LOOK PEOPLE CHECK 1 CLOSED: `LOOK PEOPLE CHECK 1 READ 6f06537fad`, its STATE alone on its branch. ITS ROWS, BY
+    LABEL: P1, the twin against the card's guarantee, DOES NOT STAND. P2, P3 and P4 STAND. P5, the live tab, DOES NOT
+    STAND. P6, P7 and P8 STAND. P9, a part of the page outside the cards: A FIND, RULED IN BY MESSAGE. NOT READ, by
+    its own account: a phone's width; the guard's long corpus run; the hosted server's own projection; and one part in
+    one state, named by message. Every particular stays in its messages and goes into no file.
+    - (a) THE PAGE'S GUARANTEE, WORDED (a what; the builder's and the reader's start files carry it): ON A READER'S
+      PAGE EVERY PART OF A DOSSIER'S PAGE DRAWS FROM THE RECORD THE PAGE IS HANDED AND NOTHING ELSE. A reader's page
+      is a page that someone other than the town's maker can open. On the maker's own page, not a shared one, a part
+      reads as today. For the People page it joins the card's two guarantees (E-83 point 9 (c); E-70 point 7 (f)) and
+      takes nothing from them.
+    - (b) THE CHAIR'S ASK WITHDRAWN ALOUD (rule 18). N-13 point 4 asked the reader to push its case set and its host
+      as tools. THAT ASK WAS WRONG: a case set that shows a find not yet cured is the how of it, on a public
+      repository, and COMMON point 7 and the reader's own start file forbid it. The reader held its ground and said
+      why. WITHDRAWN by message at 06:07 UTC. Its STATE still words the ask as held for the chair's word, and names
+      N-14 for it: this point is that word. A builder finds its cases from the guarantee's sentence, or is handed them
+      by message.
+    - (c) THE CAUSE IS NOT THE PEOPLE'S ALONE, by the reader's closing line, from a search of its own and not from a
+      run: the live card is mounted on other surfaces of the dossier that a reader's page opens, and other parts of
+      the dossier may stand as P5 and P9 do. Its size came by message; as a total, eight parts over seven tabs or
+      surfaces beyond the People page's own two.
+    - (d) N-13 POINTS 4 AND 5 ARE AMENDED ALOUD (rule 18). N-13 point 4 said that the switch of People to the twin is
+      owed before release, and that the live tab is cured in place only if the switch cannot land. THAT SENTENCE NO
+      LONGER STANDS, for two reasons the chair should have read before it wrote it. First, A TAB'S SWITCH IS HELD FOR
+      THE OWNER'S WORD and is prepared whole on a branch of its own (E-18 point 6; E-30 point 1): it was never the
+      chair's to order. Second, the switch would not cure P5: the live card is mounted beyond the People tab. IN ITS
+      PLACE: THE LIVE PARTS ARE CURED IN PLACE, on a lane of their own cut from the fourth join, which the staple's,
+      the South Asian, the engine's and the people's lanes each contain whole (read by the chair, a merge base each).
+      The twin's own find is cured on the people's lane, in the twin's files. Every other tab is read against the
+      page's guarantee by a reader, by execution, and what it finds is cured as the chair rules it. N-13 point 5's
+      line on the people's builder reads now as (e) below.
+    - (e) THREE SEATS FOR IT, each by pointer and by guarantee, the particulars to each in a message typed for it and
+      in no file. LOOK PEOPLE 5, a builder on the people's lane: the card's guarantee on every part of a card of the
+      twin, red first; no tab switched. TABS BUILD 1, a builder on a new lane, `lane/tabs-build-2026-12-13`, cut from
+      the fourth join: the live card on every surface that mounts it, measured first (the maker's own page must lose
+      nothing); then P9's part; then what the reader finds, as ruled, in the order the chair gives. TABS CHECK 1, a
+      reader on a new branch, `lane/tabs-check-2026-12-13`, cut from the same tip: every tab and surface that a
+      reader's page mounts, found by its own census and read on its own cases.
+    - (f) THIS IS NOT HARDENING (COMMON point 4). What the reader found is a page that prints the wrong thing to a
+      visitor today, by its own run. The tabs' reader measures whether the same fault stands elsewhere; nothing is
+      cured that is not found and ruled.
+    - (g) FOR THE JOINER: TABS BUILD 1 and SOUTH ASIAN BUILD 2 each change lines of the live card's file, and each
+      names its lines old beside new. The veil's lane stands on an older base than the fourth join's tip and takes
+      these cures at the join.
+    - (h) BEFORE ANY SWITCH OF PEOPLE, as the people's lane's build file lists it: the pictures in the app, and the
+      owner's word. Unit 3's three mintings were signed by the eighteenth chair (E-151 point 3). The reader that list
+      names has now read.
+  - 5. STAPLE BUILD 4: TWO COMMITS SIGNED, each read whole by the chair, by message at 06:19 UTC and here.
+    - (a) THE SUPPORT LINE, `8a82c1ccda`: SIGNED. As N-14 point 2 (c) and (d) worded it: one condition in the
+      summary's own file, so that a support share that rounds to nothing takes the self-sufficient form. Red first 2
+      of 10, green 10 of 10. Over the 1,245 places exactly two lines move, `r2r-town-21` and `r2s-wartime-village-2`,
+      each from the support form with a share of nothing to the self-sufficient form. No band, no stored figure and no
+      other line moves.
+    - (b) THE COUNT N-14 POINT 2 (e) ASKED: 84 places print the support form, and in none does its share differ from
+      the bought share and the magic share added. RULED: nothing to cure; that line closes.
+    - (c) U5'S FIRST CUT, `3c2cfd91e6`: SIGNED. THE MAIZE KEY READS MAIZE ALONE, on any ground (N-12 point 5 (c)), by
+      one early return in `stapleOf.js :: mixOfKey`; the rice keys keep their eight parts in ten. Red first 2 of 20,
+      green 20 of 20; one plant, red 2, out with the file's hash equal. Over the 720 and the golden corpus, 97 births
+      hold the key (55 and 42), none of them a blend. THE STORED MIX OF NEW BIRTHS moves in all 97: old, maize eight
+      parts in ten beside two of bread, or two of rice on wet ground; new, maize whole. The mill, the Bakers, the band
+      and the need's kind move in none. By field over the 720: the food security's record alone, in 55 births. A blend
+      of the maize key with a bread key, in the test alone: old, bread six parts and maize four; new, five and five,
+      the plain average of whole keys. No printed word reads the mix yet.
+    - (d) ITS HOLDER, SIGNED TO MOVE: `stapleRecord.test.js`, the case "the mix follows the culture and the wet
+      ground", pinned the old mix of a thorp of that key. It is pinned again at maize whole, in a commit of its own,
+      with a dated note that names N-12 point 5 (c) and this entry. `worldFactRederive` A7 is red as at the base,
+      inherited, and stays named.
+    - (e) FOR THE OWNER, old beside new: a town of the Mesoamerican-inspired culture born from now on eats maize
+      alone, where it ate two parts in ten of bread or rice beside it. A TOWN ALREADY SAVED KEEPS THE MIX IT WAS BORN
+      WITH: the mix is stored at birth. Nothing a page prints moves with this cut.
+    - (f) NEXT: the second cut (the wet ground and the blend's keys), then the mill and the Bakers by the bread share.
+      A band that moves in any cut is a STOP. Its first reading toward the need's measure (of the 97, the 38 towns and
+      larger read their need as bought, each with a mill) rules nothing yet.
+  - 6. ENGINE STEP 7 CLOSED AT ITS LINE: `ENGINE STEP 7 BUILT 7da60d4c71` (06:12 UTC), the remote equal to its head.
+    Two of (a2)'s three commits are pushed; (i) is not started, by the chair's own order not to start a commit on a
+    thin margin. THE LANE IS NOT JOINABLE UNTIL (a2) IS SIGNED, AND NOTHING OF (a2) IS SIGNED YET: it comes whole.
+    - (a) (ii), `94e035891` with its proofs `940ed4cd8`: ONE READING AT THE DOOR of a good's own id (`ownGoodOf`,
+      `keyedGoodId`); the three local `goodId`s are the door's; by its walk two more readers read at the door. Red
+      first 4 of 15; five plants. By field, no town moves; of the golden rows, 0 of 525.
+    - (b) (iii), `27f989788` with `7da60d4c7`: the four sentences print a good's own id as its good's printed name,
+      through `goodWordOfId`, by rule over the goods' table whole. Red first 1 of 18; two plants. By field, no town;
+      golden, 0 of 525.
+    - (c) HELD FOR (a2)'S SIGNING: one holder moved by (ii), named red and not taken again: `believedMarketsTr3`'s
+      import pin on `beliefScarcity.js` (old, four imports; new, those and the door).
+    - (d) NAMED BY ITS WALK AND NOT CURED: two families of sentences that can print an own id raw once (i) puts own
+      ids on channels; two sources not traced; the kernel's chain reads. RULED, and ENGINE STEP 8's start file carries
+      it: NO COMMIT OF (a2) IS WORSE THAN ITS PARENT, A PRINTED LINE INCLUDED. With (i) applied in a worktree the seat
+      measures where those sentences print. One that prints on a surface live at launch goes through the door in a
+      commit of its own, red first, before (i) is pushed. One that prints on the Realm's pages alone is named for the
+      Realm's own lane and not built: the Realm is closed and its pages are tabled.
+    - (e) ITS LINE FOR THE OWNER, by search: no component reaches the manual discovery of channels; no tab live at
+      launch holds it.
+  - 7. NAME FORMS MEASURE 1: THREE PUSHES, `f5ecf9e3144b` (its first question, measured; the Germanic-inspired),
+    `76c09c2114c4` (the Norse-, Celtic- and Slavic-inspired) and `d9285957e075` (the Latin- and Greek-inspired). THE
+    SIX ARE CLOSED BY THEIR READER. THE CHAIR HAS NOT YET READ THEM WHOLE, AND NOTHING OF THEM IS RULED.
+    - (a) ITS FIRST QUESTION, by its message: over 1,080 births, a person's name has one writer and is one stored
+      string; the second name reads nothing of the person; no field holds kin; a whole name is drawn twice in a share
+      of towns, more in cities and metropolises, and is then printed with a bracket or "the Younger" by the order of
+      birth.
+    - (b) WHERE IT JUDGES THE CHAIR, as COMMON point 13 asks, a line each by its messages: for the Germanic-inspired
+      the owner is right on trades, and the chair's "place and parent the largest kinds" was one country's; for the
+      Norse-inspired nothing in a name implies nobility and no numbers stand in that age; for the Celtic-inspired a
+      lord's poorer kin bear his kindred's name, which is an exception to the rule on nobility for that culture. Each
+      is that culture's own row under N-15, and is ruled when the chair has read the section.
+    - (c) THE FIVE GO TO TWO READERS, told to the seat at about 06:19 UTC: NAME FORMS MEASURE 2 (the Arabic- and
+      Steppe-inspired) and NAME FORMS MEASURE 3 (the East Asian-, South Asian- and Mesoamerican-inspired), each on a
+      branch of its own cut from this reader's tip. This reader closes the six with its questions (4) and (5), and
+      leaves in its STATE one paragraph for the two.
+    - (d) A CORRECTION OF THE CHAIR'S OWN TIME (rules 18 and 29): that message was headed 06:24 UTC, a time not read
+      from the clock. Corrected to the seat by a second message at 06:20 UTC, read from the clock.
+  - 8. THE PAGE FETCH IS REFUSED IN EVERY CONTAINER OF THIS PROGRAM. The chair's own helper failed on a reference site
+    outside the hosts the environment allows; a public index of books answered that its quota was spent. Search
+    answers, with titles and summaries. So a reader's sources are graded READ THIS SESSION (a summary read is said to
+    be a summary) or RECALLED, and thin footing is said so. THE CHAIR PROPOSES NO CHANGE TO THE ENVIRONMENT: its
+    network is the owner's setting, a proposal is a question put to him, and the chair puts none. He is told in chat
+    where the setting is.
+  - 9. FOUR START FILES are on the record with this entry: `START-LOOK-PEOPLE-5.txt`, `START-TABS-CHECK-1.txt`,
+    `START-TABS-BUILD-1.txt` and `START-ENGINE-STEP-8.txt`. STILL BEING WRITTEN, and on the record with the next
+    entry: the two name readers' and the two culture readers' (CULTURES MEASURE 3 and 4: the six European-inspired
+    cultures read as N-12 point 4 (c) and N-8 point 6 order).
+  - 10. THE SEATS at 06:24 UTC. RUNNING, four: SOUTH ASIAN BUILD 2, STAPLE BUILD 4, NAME FORMS MEASURE 1, SERVER-VEIL
+    CHECK 4. SEATED WHEN THIS ENTRY IS ON THE REMOTE: ENGINE STEP 8, LOOK PEOPLE 5, TABS BUILD 1 and TABS CHECK 1,
+    which makes eight. Then the four readers of point 9, which makes twelve. BRIEFS OWED AHEAD OF NEED (rule 22):
+    SOUTH ASIAN BUILD 3; STAPLE BUILD 5; the reader of the DM's first page without the AI layer (E-157 point 6 with
+    E-158 point 5).
+  - 11. SHOWN TO THE OWNER WITH THIS ENTRY, with no question: point 2 (a), his to strike; point 5 (e); the two support
+    lines of point 5 (a); in his chat alone and in plain words, what point 4's rows mean; point 6 (e) with the
+    engine's one sentence on a campaign saved before its change; and point 8.
