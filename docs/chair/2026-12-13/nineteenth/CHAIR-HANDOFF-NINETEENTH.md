@@ -274,3 +274,53 @@ They stand until an entry here rules otherwise.
   - 7. EVERY SEAT'S BASE NOW STANDS, each with the line that it holds its seating message: ASIAN MEASURE 1 (N-3), LOOK
     HOUSES 11 (N-4), SERVER-VEIL 23 and STAPLE BUILD 3 (N-5), SOUTH ASIAN BUILD 2 and ENGINE STEP 6 (this entry). THE
     COUNT IS SIX.
+- **N-7 PUSH 6 LANDED; A CORRECTION OF THE CHAIR'S OWN TIMES; ENGINE STEP 6'S STOP AT UNIT 2 (a) RULED: ALL ELEVEN
+  READERS SWITCH IN COMMITS APART, THE TABLE'S NONE IS FINAL, AND THE CATEGORY BRIDGE IS MEASURED FIRST (written 03:49
+  UTC on 2026-12-13).**
+  - 1. PUSH 6 LANDED at 03:43 UTC: the record's remote equal to its head at `e38b8ef756b0` (N-6). The hook exited 0.
+  - 2. CORRECTED ALOUD (rule 18, and the standard's rule 29). N-6 says twice that the chair's message to SOUTH ASIAN
+    BUILD 2 went "at 03:41 UTC". That time was the chair's estimate and ran ahead of the clock: the entry itself was
+    stamped 03:40 UTC, and the message went between 03:38 and 03:40 UTC. From this entry on, a message's time is read
+    from `date -u` when it is sent, or the entry says only that it went before the entry was written.
+  - 3. ENGINE STEP 6 STOPPED AT UNIT 2 (a), rightly (queued 03:47:46 UTC). Pushed before it: step 1, the one docs
+    line, `d0ae124bc`; and `8c53b8d08`, docs only, its census of the readers with a draft held inert. Both ACCEPTED as
+    docs.
+    - THE FIND, measured first: ELEVEN readers in eleven files read a trade list's entries through the canonicaliser,
+      where unit 2's measure named four. Beyond the four: the world pulse's other readers (the supply kernel at three
+      sites, the supply's completeness, the reagents of magic's substitution, the belief axis's subjects); the
+      regional state and what it hands on; THE FINGERPRINT (`structuralFingerprint :: tradeGoodIdList`), which feeds
+      the settlement's, the region's and the pulse's fingerprints; and THE PRINTED PRICE LIST (`priceListNames ::
+      priceListGood`). Three more readers read by the exact alias alone, five writers at birth are unit 3b's, and the
+      links' own category bridge reads labels.
+    - The catalogue's file is not edited, so the canonicaliser cannot read the id column itself: each reader's call
+      changes. By the principle of its predecessor's start file, a reader beyond those named is a STOP with its table.
+    - ITS FLAG ON E-147 POINT 4 (c): 32 goods have no catalogue id in the table while the loose match on their printed
+      name still gives one. So an entry "Medicinal herbs", whose good is herbs, would read as arcane reagents where it
+      reads as medical services today.
+  - 4. RULED, under the deferral, by message at 03:49 UTC and here:
+    - THE DOOR'S FORM ACCEPTED: one door of the lane's own, `src/domain/supply/listEntryGoods.js`, through which a
+      reader reads a list entry's goods.
+    - (1) ALL ELEVEN SWITCH, by the principle (E-141): a reader left on words would move at unit 3b, when the lists
+      are written whole, in place of now. IN COMMITS APART, by what each feeds, each red first with a plant and its
+      own field proof over the 720:
+      - (a1) the four named readers;
+      - (a2) the world pulse's other readers and the regional state;
+      - (a3) THE FINGERPRINT, alone: how many of the 720 move; every pin or golden that holds a fingerprint, named and
+        not taken again; and, read from the code, what reads a fingerprint and what a changed one does there;
+      - (a4) THE PRINTED PRICE LIST, alone: every printed row that moves, old beside new, for the owner. A row that
+        would print a good the town does not trade is a STOP with its table.
+    - (2) A GOOD WITH NO ID: THE TABLE'S NONE IS FINAL. Such an entry is read as its good, by the good's own key,
+      never by the label and never by a loose match on its printed name. The closed table is the one authority on a
+      catalogue id, and a reader keyed by it does not bring back an id the table refused. THIS COMPLETES E-141's
+      sentence ("read by its printed name, as a name is read today"), which E-147 point 4 (c) left open until those
+      matches were seen. With (a1)'s proof the seat gives the 32 goods in one table: each label that names the good,
+      the id today's label read gives, the id the loose match would give, and the towns that move. Where today's label
+      read made a true join that the ruling loses, the row is named as a candidate for the table's id column; the
+      table changes only on the chair's signing, in a commit of its own.
+    - (3) THE CATEGORY BRIDGE DOES NOT WAIT FOR UNIT 3b, AND IS MEASURED FIRST: for every entry that names a good, the
+      category its label reads, beside the category the good's printed name reads through the same function, beside
+      the good's bucket. If label and printed name agree for every entry, the bridge is keyed by the good's printed
+      name, as (a5), its proof showing no link moved. If any differ, STOP with the table.
+    - SIGNING: (a1) and (a2) may come in one message; (a3), (a4) and (a5) each in its own; then (b) and (c) as the
+      start file words them. Near its line the seat closes with a RESUME PLAN that names which of these stand.
+  - 5. THE COUNT IS SIX.
