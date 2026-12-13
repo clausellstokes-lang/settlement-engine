@@ -461,3 +461,10 @@ new ones above.
    (N-34 point 4: the founder's name never prints; "of the" and the kindred's name after the father's, about one card of
    a noble house in three, one kindred to a house, two houses of a town never share one while the table holds another).
 3. UNIT 6, kin, the successor and the stand-in, the blend, each a commit.
+4. THE FIVE'S ROWS, when the chair's word gives them to this lane: read N-34 point 3 first (the reader's five sections,
+   amended; the chair's message of 11:48 UTC points there): a form not found and not read against stays as tabled, and its
+   rationale's line says it is the man's form carried over or the game's own, never a finding; those lines go to the
+   chair with each culture's rows for signing. The given names the reader flagged are the lists' reader's, not this lane's.
+
+THE ORDER, said plainly: the chair's message of 11:21 UTC ordered the first half's test before the frame's cure; this seat
+had committed the frame's cure first (`f24dbc211`), on the chair's word of 11:20 UTC, before that message reached it.
