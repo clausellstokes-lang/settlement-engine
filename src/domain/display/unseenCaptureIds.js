@@ -209,6 +209,45 @@ export function unseenVeilAddresses(overrides, record, served) {
 }
 
 /**
+ * THE MAKER'S HIDES AS THE PAGE READS THEIR ADDRESSES (217 :: `_gallery_veil_drawn`'s twin, SERVER-VEIL 24, D2): each
+ * address of a hide, and each person's key, that THE ONE RULE (unseenVeilAddresses) moves to the id the page draws takes
+ * that id; nothing else moves and nothing leaves. The map is the one rule's own, read off its answer. Pinned against the
+ * chain. @param {unknown} overrides the stored overrides @param {unknown} record the record stored @param {unknown}
+ * served the record served @param {unknown} snapshot the served frozen copy, if any @returns {unknown}
+ */
+export function veilDrawnOf(overrides, record, served, snapshot) {
+  if (!isRec(overrides) || !isRec(record)) return overrides;
+  /** @type {Record<string, unknown>} */
+  const tagged = Object.fromEntries(Object.entries(overrides).filter(([k]) => k !== '$veil').map(([k, v]) => [k, isRec(v) ? { ...v, $k: k } : v]));
+  if (Object.hasOwn(overrides, '$veil')) {
+    let veil = overrides.$veil;
+    if (isRec(veil)) {
+      const { snapshot: _stored, ...rest } = veil;
+      veil = { ...rest, ...(isRec(snapshot) ? { snapshot } : {}) };
+      if (Array.isArray(rest.deltas)) veil = { ...veil, deltas: rest.deltas.map((d, i) => (isRec(d) ? { ...d, $i: i + 1 } : d)) };
+    }
+    tagged.$veil = veil;
+  }
+  const drawn = unseenVeilAddresses(tagged, record, served);
+  /** @type {Record<string, any>} */
+  let out = overrides;
+  const stored = isRec(overrides.$veil) ? overrides.$veil : null;
+  if (stored && Array.isArray(stored.deltas)) {
+    const back = isRec(drawn) && isRec(drawn.$veil) && Array.isArray(drawn.$veil.deltas) ? drawn.$veil.deltas : [];
+    out = { ...out, $veil: { ...stored, deltas: stored.deltas.map((d, i) => {
+      const n = back.find((x) => isRec(x) && x.$i === i + 1);
+      return isRec(d) && n && typeof n.address === 'string' ? { ...d, address: n.address } : d;
+    }) } };
+  }
+  /** @type {Record<string, unknown>} */
+  const moved = {};
+  for (const [k, v] of Object.entries(isRec(drawn) ? drawn : {})) {
+    if (k !== '$veil' && isRec(v) && typeof v.$k === 'string' && v.$k !== k && !Object.hasOwn(overrides, k)) moved[k] = overrides[v.$k];
+  }
+  return Object.keys(moved).length ? { ...out, ...moved } : out;
+}
+
+/**
  * A COPY HELD BEFORE THE HIDE IS SERVED AS THE TOWN IS (SERVER-VEIL 16; 217 :: `_gallery_unseen_powers`'s twin, the
  * same rule): a copy of the town a road serves (a share's frozen copy, a narrated copy) with each power whose name, by
  * the one rule (factionDisplayNameOf), is a hidden name of the town as stored read as hidden, so the served copy is cut

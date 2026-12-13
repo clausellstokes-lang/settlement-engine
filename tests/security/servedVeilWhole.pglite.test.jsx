@@ -31,7 +31,7 @@ import { slugifyEntity } from '../../src/domain/dossier/entityLinks.js';
 import { CARD_KINDS, curateModelFor, galleryPayloadFor, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { withFactionRenamed } from '../../src/components/settlements/helpers.js';
 import { foldCase, galleryMemberKey, toPublicSafe } from '../../src/domain/display/publicSafe.js';
-import { lowerGaps, unseenVeilAddresses, veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
+import { lowerGaps, unseenVeilAddresses, veilDrawnOf, veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
 import { eventIdFor } from '../../src/domain/dossier/entityLinks.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
@@ -712,5 +712,86 @@ describe('C8: the page\'s key of an event, on the chain, equal on a `__proto__` 
     const s = await serve(rec, EYES(rec, (a) => a === `field:event:${eventIdFor(galleryPayloadFor(rec, { shareDm: false }).history.historicalEvents[3])}:description`));
     expect(said([s.gallery.data, s.link.dossier, s.pages], ['heron nested']), 'the field the maker hid').toEqual([]);
     expect(said([s.gallery.data, s.link.dossier], ['comet was seen']), 'another event\'s field').toEqual(['comet was seen']);
+  }, 600_000);
+});
+
+/** D2: the class's town, each depth field its own words. */
+const D2TOWN = (hidden) => ({
+  name: 'Brinemoor', tier: 'town', thesis: 'Brinemoor lives by the tide.',
+  powerStructure: { factions: [
+    { faction: 'Harbour Board', category: 'civic', power: 50, isGoverning: true, desc: 'Board words papa sixteen here.', goals: ['order'] },
+    { faction: POWER, category: 'guild', power: 20, desc: 'Keeps counsel.', goals: ['reach'], ...(hidden ? { hidden: true } : {}) },
+    { faction: `${POWER} Splinter`, category: 'guild', power: 10, desc: 'Splinter words quebec seventeen here.', goals: ['Splinter goal words romeo eighteen'] },
+  ] },
+  npcs: [{ id: 'npc_9', name: 'Vel Orrin', role: 'Harbourmaster', personality: 'Personality words sierra nineteen' },
+    { name: `${POWER} Runner`, role: 'courier', personality: 'Personality words tango twenty', physical: 'Physical words uniform twentyone' }],
+  institutions: [{ name: 'Tide Hall', category: 'civic', description: 'A hall.' }, { name: `${POWER} Counting House`, category: 'economic', description: 'House words victor twentytwo here.' }],
+  history: {
+    historicalEvents: [{ name: `The ${POWER} Raid`, type: 'crime', yearsAgo: 4, description: 'Event words whiskey twentythree here.', lastingEffects: ['Event effect words xray twentyfour'] }],
+    currentTensions: [{ name: `${POWER} Dispute`, type: 'labor', description: 'Tension words yankee twentyfive here.' }],
+  },
+  conflicts: [{ parties: ['Harbour Board', `${POWER} Splinter`], issue: `${POWER} tolls`, intensity: 'high', stakes: 'Conflict stakes words zulu twentysix', desc: 'Conflict words alpha twentyseven here.' }],
+  relationships: [{ from: `${POWER} Runner`, to: 'Vel Orrin', type: 'rival', tension: 'Tie tension words bravo twentyeight', description: 'Tie words charlie twentynine here.' }],
+});
+const D2NAMED = { npc: ['tango twenty', 'uniform twentyone'], institution: ['victor twentytwo'], faction: ['quebec seventeen', 'romeo eighteen'],
+  event: ['whiskey twentythree', 'xray twentyfour'], tension: ['yankee twentyfive'], conflict: ['zulu twentysix', 'alpha twentyseven'],
+  relationship: ['bravo twentyeight', 'charlie twentynine'] };
+const D2ALL = Object.values(D2NAMED).flat();
+/** Each card of the class's town as the page draws it from `rec`. */
+const D2CARDS = (rec) => {
+  const pay = galleryPayloadFor(rec, { shareDm: false });
+  return { npc: pay.npcs[1], institution: pay.institutions[1], faction: pay.powerStructure.factions.find((f) => String(f.faction).endsWith('Splinter')),
+    event: pay.history.historicalEvents[0], tension: pay.history.currentTensions[0], conflict: pay.conflicts[0], relationship: pay.relationships[0] };
+};
+/** The maker's writers of the class, each written against `rec` as the maker's screen draws it. */
+const D2WRITERS = {
+  'the curate screen\'s eyes': { words: D2ALL, write: (rec, mode) => EYES(rec, () => true, mode) },
+  'a person\'s entry that reveals nothing': { words: D2NAMED.npc,
+    write: (rec, mode) => writeShareVeil({ [galleryMemberKey(D2CARDS(rec).npc)]: { revealDm: false } }, [], mode) },
+  'a card hide': { words: D2ALL,
+    write: (rec, mode) => writeShareVeil({}, Object.entries(D2CARDS(rec)).map(([k, c]) => ({ address: `card:${k}:${CARD_KINDS[k].idOf(c)}`, hidden: true })), mode) },
+};
+const d2Roads = (s) => [...allRoads(s), ['the gallery page', s.pages[0]], ['the link page', s.pages[1]]];
+
+describe('D2: a field the maker hid on a card is not served, whatever road the maker took to hide it', () => {
+  it('D2, the class: no road serves the hidden words, a frozen copy included, nor either page; the words not hidden are served', async () => {
+    const pub = D2TOWN(false);
+    for (const [writer, { words, write }] of Object.entries(D2WRITERS)) {
+      const rest = D2ALL.filter((w) => !words.includes(w));
+      const s = await serve(D2TOWN(true), write(pub));
+      expect(d2Roads(s).map(([l, v]) => [l, said(v, words)]).filter(([, w]) => w.length), `${writer}: the hidden words`).toEqual([]);
+      expect(d2Roads(s).map(([l, v]) => [l, said(v, rest).length]), `${writer}: the words not hidden`).toEqual(d2Roads(s).map(([l]) => [l, rest.length]));
+      const f = await serve(D2TOWN(true), write(pub, { mode: 'snapshot', at: AT, snapshot: galleryPayloadFor(pub, { shareDm: false }) }));
+      expect(said([f.gallery.gallery_member_overrides?.$veil?.snapshot, f.pages[0]], words), `${writer}: the frozen copy and its page`).toEqual([]);
+    }
+  }, 600_000);
+
+  it('D2, the controls: withheld on every road', async () => {
+    for (const [writer, { words, write }] of Object.entries(D2WRITERS)) {
+      for (const [label, rec, at] of [['control 1', D2TOWN(true), D2TOWN(true)], ['control 2', D2TOWN(false), D2TOWN(false)]]) {
+        const s = await serve(rec, write(at));
+        expect(d2Roads(s).map(([l, v]) => [l, said(v, words)]).filter(([, w]) => w.length), `${writer}, ${label}`).toEqual([]);
+      }
+    }
+  }, 600_000);
+
+  it('D2, the twin: the client answers as the chain, and as the page reads the overrides it is served', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    const rec = D2TOWN(true);
+    const pub = await sql('select public._gallery_sanitize_public_json($1::jsonb) as r', [JSON.stringify(rec)]);
+    for (const [writer, { write }] of Object.entries(D2WRITERS)) {
+      for (const [label, ov, snap] of [['live', write(D2TOWN(false)), null], ['a frozen copy', write(D2TOWN(false), { mode: 'snapshot', at: AT, snapshot: galleryPayloadFor(D2TOWN(false), { shareDm: false }) }), pub],
+        ['control 1', write(rec), null]]) {
+        const drawn = await sql('select public._gallery_veil_drawn($1::jsonb, $2::jsonb, $3::jsonb, $4::jsonb) as r', [JSON.stringify(ov), JSON.stringify(rec), JSON.stringify(pub), JSON.stringify(snap)]);
+        expect(drawn, `${writer}, ${label}: the addresses`).toEqual(veilDrawnOf(clone(ov), rec, pub, snap));
+        const veiled = await sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(pub), JSON.stringify(rec), JSON.stringify(drawn)]);
+        expect(veiled, `${writer}, ${label}: the served copy`).toEqual(veilFieldsOf(pub, rec, veilDrawnOf(clone(ov), rec, pub, snap)));
+        // the overrides the page is served carry the served frozen copy, not the stored one
+        const page = snap ? { ...clone(ov), $veil: { ...ov.$veil, snapshot: snap } } : clone(ov);
+        expect(veiled, `${writer}, ${label}: as the page reads the served overrides`).toEqual(veilFieldsOf(pub, rec, unseenVeilAddresses(page, rec, pub)));
+      }
+    }
+    expect(await sql('select public._gallery_veil_drawn($1::jsonb, $2::jsonb, $3::jsonb, null) as r', [JSON.stringify(D2WRITERS['a card hide'].write(D2TOWN(false))), JSON.stringify(D2TOWN(false)), JSON.stringify(pub)]), 'control 2: the hides as written')
+      .toEqual(D2WRITERS['a card hide'].write(D2TOWN(false)));
   }, 600_000);
 });

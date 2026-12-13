@@ -2554,3 +2554,56 @@ RESUME PLAN, for the next reader of the served veil, who has none of the seats' 
 3. The tools of the proofs are in `measure/` beside this file: `gen-records.mjs` (the records), `jobs.sh` and `run1.sh` (the hash
    run; S names the scratch), `compare.py`, `catalog.mjs` (the table). Each run as this seat's sections above say.
 4. The migration stays off the owner's checklist until the reader has read every cure; it is applied by the owner's hands alone.
+
+# SERVER-VEIL 24 (seat of the nineteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating 0db0e4abd5b148bb6662598508fde43eb2510524, CONFIRMED by `git rev-parse HEAD`, equal to the branch's remote tip read by name, no fast-forward needed; opened 2026-12-13, its first measure at 08:24 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee, after the fourth reader's close (its account:
+`docs/chair/2026-12-13/nineteenth/server-veil-check-4/STATE.md` on `lane/server-veil-check-4-2026-12-13`). This seat's rows,
+by label: D2; then D5 with D7 and D8, one cause; the ratchet's identity, classed first. Every particular goes to the chair by
+message only (COMMON point 7). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## THE BASE (written 2026-12-13 08:34 UTC; CONFIRMED)
+At 0db0e4abd, by name: the lane's 33 gate files (SERVER-VEIL 23's RESUME PLAN item 2), 555 of 555 green; `servedVeilWhole` 34 of
+34, the arms of SERVER-VEIL 21 and 22 green by name; `typecheck:domain:strict` exit 0 (1113, the ceiling). RED, carried by name:
+`node scripts/check-observed-shape-readers.mjs` exit 1, on the RATCHET block's identities and one identity outside it (the
+reader's, N-17 point 13). Known reds not run again: `foundryWorldModule` (1 of 12), `pdfCureIncomeMixServed` (2 of 5). No new red.
+
+## D2: CURED (its own commit; written 2026-12-13 09:16 UTC; CONFIRMED)
+THE GUARANTEE (C17's, as ruled): A FIELD THE MAKER HID ON A CARD IS NOT SERVED, WHATEVER ROAD THE MAKER TOOK TO HIDE IT; the
+chain resolves the maker's hides at the addresses the page reads them by.
+BUILT: 217 (18) `_gallery_veil_drawn(jsonb, jsonb, jsonb, jsonb)` (NEW): the maker's stored hides with each address, and each
+person's key, that THE ONE RULE moves to the id the page draws, at that id; nothing else moves and nothing leaves. Its map is
+the one rule's own, read off its answer. THE ONE RULE's body is now `_gallery_veil_one_rule(jsonb, jsonb, jsonb)` (NEW, the body
+unchanged), and `_gallery_unseen_veil_addresses` (10) calls it (signature, grant, rights and search path unchanged; its answer
+unchanged), so that the addresses served and the veil's reading of the hides read one rule and can be read apart. The four
+readers pass the veil (17) the hides so read, for the served record and for a share's frozen copy: `get_gallery_dossier`,
+`_party_link_served`, `import_gallery_dossier`, `get_gallery_map` (each member). Signatures, grants, rights and search paths
+unchanged. Both new functions immutable, invoker's rights, no table, nothing stored, closed to every client role (the grants'
+register: NOBODY). Client twin: `unseenCaptureIds.js :: veilDrawnOf` (NEW), pinned. THE ROW, by label and word: D2 holds.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`), RED FIRST at 0db0e4abd (2 red, 35 green), green here; the file 37 of 37:
+- 'D2, the class: ...': every road (the gallery read, the link, the map's member, the import as a premium reader), a share's
+  frozen copy and both pages through the production door; each writer of the class; the fields not hidden served. RED FIRST.
+- 'D2, the controls: ...': green at both trees.
+- 'D2, the twin: ...': the chain against `veilDrawnOf` and `veilFieldsOf`, and against `veilFieldsOf` over the overrides the page
+  is served (with a served frozen copy where there is one). RED FIRST (no helper).
+PLANTS, each run on D2's arms by name, red, the file restored: D2 SERVER (1 red); D2 FROZEN (1); D2 LINK (1); D2 IMPORT (1); D2
+MEMBER (1); D2 KEY (2); D2 CLIENT (the twin: 1). Restored: 217 sha256 2b2974f06fd601dc6e5dc326d8ec3a33e041ba22cdf291cacfcd01e98afcb42f,
+`unseenCaptureIds.js` 96e76087570c567dd5a7cd865466e9d79d07b465feced7b7bac973ac5ca0b7aa, each equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (one import, `veilDrawnOf`; the D2 block, new); `tests/security/functionGrantClasses.js`
+(two lines added: `"_gallery_veil_drawn(jsonb,jsonb,jsonb,jsonb)": 'NOBODY',` and `"_gallery_veil_one_rule(jsonb,jsonb,jsonb)":
+'NOBODY',`); `tests/security/galleryMapMemberCount.pglite.test.js` (its fixture: a passthrough stub of `_gallery_veil_drawn` under
+one comment line "217 (18)"). No existing case, title or assertion changed. `capturedHiddenPowerIds` (e) and `servedVeilAddresses`
+(j), which read the chain without (10) by stubbing `_gallery_unseen_veil_addresses`, were red on the first form of this cure (the
+veil then read (10) by that name); they are green, unedited, on the form above.
+GATES at the cure: the lane's 33 gate files, 558 of 558 (555 and D2's 3); the two files above with the grant files, the map's
+fixture and the arm file, 161 of 161; `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed files exit 0;
+the ratchet check's identities as at the base (D2 brings none).
+FOR THE OWNER'S TABLE (the proofs take it whole): `get_gallery_dossier`, `_party_link_served`, `import_gallery_dossier`,
+`get_gallery_map`, `_gallery_unseen_veil_addresses` changed (each its body alone); `_gallery_veil_drawn`, `_gallery_veil_one_rule` new.
+
+## RESUME PLAN (written 2026-12-13 09:16 UTC)
+1. D2: CURED (this section). 2. D5 with D7 and D8, one cause: next, red first on its class, its own commit. 3. THE RATCHET'S ROW:
+measured and sent to the chair by message; nothing is built for it until the chair signs the row or rules the read reshaped.
+4. THE PROOFS, once, from 0db0e4abd to the last commit that changes a function: the hash run (both chains, the lane's and the
+readers' records, as SERVER-VEIL 23's sections give the commands), the made records of D2's and D5's cures, the cost arm beside
+its pin, the owner's table with this seat's rows. 5. Then a fifth reader reads this seat's cures. D6 is not this seat's.

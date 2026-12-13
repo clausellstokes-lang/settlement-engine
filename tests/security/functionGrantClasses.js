@@ -133,6 +133,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_event_legacy_id(jsonb,boolean)": 'NOBODY',
   "_gallery_veil_kinds()": 'NOBODY',
   "_gallery_veil_fields(jsonb,jsonb,jsonb,boolean)": 'NOBODY',
+  "_gallery_veil_drawn(jsonb,jsonb,jsonb,jsonb)": 'NOBODY',
+  "_gallery_veil_one_rule(jsonb,jsonb,jsonb)": 'NOBODY',
   "_gallery_dm_full_json(jsonb)": 'ANYONE',
   "_gallery_map_backdrop(jsonb)": 'ANYONE',
   "_gallery_npc_key(jsonb)": 'ANYONE',

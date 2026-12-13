@@ -979,7 +979,7 @@ as $$
    where jsonb_typeof(rec) = 'object' and jsonb_typeof(c) = 'object';
 $$;
 
-create or replace function public._gallery_unseen_veil_addresses(overrides jsonb, record jsonb, served jsonb)
+create or replace function public._gallery_veil_one_rule(overrides jsonb, record jsonb, served jsonb)
 returns jsonb
 language plpgsql
 immutable
@@ -1127,7 +1127,80 @@ revoke execute on function public._gallery_js_text(jsonb, text) from public, ano
 revoke execute on function public._gallery_js_or(jsonb, text[]) from public, anon, authenticated;
 revoke execute on function public._gallery_veil_card_id(text, jsonb) from public, anon, authenticated;
 revoke execute on function public._gallery_veil_cards(jsonb) from public, anon, authenticated;
+revoke execute on function public._gallery_veil_one_rule(jsonb, jsonb, jsonb) from public, anon, authenticated;
+
+-- (10) the served addresses: THE ONE RULE above (SERVER-VEIL 24 named its body `_gallery_veil_one_rule`, unchanged, so that
+-- the veil's reading of the maker's hides (18) and the addresses served read one rule and can be read apart)
+create or replace function public._gallery_unseen_veil_addresses(overrides jsonb, record jsonb, served jsonb)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select public._gallery_veil_one_rule(overrides, record, served);
+$$;
+
 revoke execute on function public._gallery_unseen_veil_addresses(jsonb, jsonb, jsonb) from public, anon, authenticated;
+
+-- (18; SERVER-VEIL 24, D2) THE MAKER'S HIDES AS THE PAGE READS THEIR ADDRESSES: each address of a hide, and each person's
+-- key, that THE ONE RULE (10) moves to the id the page draws takes that id; nothing else moves and nothing leaves (the hides
+-- the one rule takes off the served copy stay for the veil, which resolves an event without an id or a name by its own
+-- keys). The map is the one rule's own, read off its answer, so the two never part. `snapshot` is the served frozen copy, if any.
+create or replace function public._gallery_veil_drawn(overrides jsonb, record jsonb, served jsonb, snapshot jsonb)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  veil jsonb;
+  tagged jsonb;
+  drawn jsonb;
+  out jsonb;
+begin
+  if jsonb_typeof(overrides) is distinct from 'object' or jsonb_typeof(record) is distinct from 'object' then
+    return overrides;
+  end if;
+  -- each person's entry tagged with its key, each hide with its place, the served frozen copy in the stored one's place
+  tagged := (select coalesce(jsonb_object_agg(e.key, case when jsonb_typeof(e.value) = 'object' then e.value || jsonb_build_object('$k', e.key) else e.value end), '{}'::jsonb)
+               from jsonb_each(overrides) as e where e.key <> '$veil');
+  if overrides ? '$veil' then
+    veil := overrides -> '$veil';
+    if jsonb_typeof(veil) = 'object' then
+      veil := veil - 'snapshot';
+      if jsonb_typeof(snapshot) = 'object' then
+        veil := veil || jsonb_build_object('snapshot', snapshot);
+      end if;
+      if jsonb_typeof(veil -> 'deltas') = 'array' then
+        veil := jsonb_set(veil, '{deltas}', (
+          select coalesce(jsonb_agg(case when jsonb_typeof(d) = 'object' then d || jsonb_build_object('$i', ord) else d end order by ord), '[]'::jsonb)
+            from jsonb_array_elements(veil -> 'deltas') with ordinality as t(d, ord)));
+      end if;
+    end if;
+    tagged := tagged || jsonb_build_object('$veil', veil);
+  end if;
+  drawn := public._gallery_veil_one_rule(tagged, record, served);
+  out := overrides;
+  -- each hide the one rule kept takes the address it gave; a hide it took off keeps its own
+  if jsonb_typeof(overrides #> '{$veil,deltas}') = 'array' then
+    out := jsonb_set(out, '{$veil,deltas}', (
+      select coalesce(jsonb_agg(case when jsonb_typeof(d) = 'object' and jsonb_typeof(n.address) = 'string' then jsonb_set(d, '{address}', n.address) else d end order by ord), '[]'::jsonb)
+        from jsonb_array_elements(overrides #> '{$veil,deltas}') with ordinality as t(d, ord)
+        left join lateral (select x -> 'address' as address
+                             from jsonb_array_elements(case when jsonb_typeof(drawn #> '{$veil,deltas}') = 'array' then drawn #> '{$veil,deltas}' else '[]'::jsonb end) as y(x)
+                            where jsonb_typeof(x) = 'object' and (x -> '$i') = to_jsonb(ord)
+                            limit 1) as n on true));
+  end if;
+  -- each person's entry the one rule moved to the key the page draws is read under that key too
+  select out || coalesce(jsonb_object_agg(e.key, overrides -> (e.value ->> '$k')), '{}'::jsonb) into out
+    from jsonb_each(case when jsonb_typeof(drawn) = 'object' then drawn else '{}'::jsonb end) as e
+   where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and jsonb_typeof(e.value -> '$k') = 'string'
+     and (e.value ->> '$k') <> e.key and not (overrides ? e.key);
+  return out;
+end;
+$$;
+
+revoke execute on function public._gallery_veil_drawn(jsonb, jsonb, jsonb, jsonb) from public, anon, authenticated;
 
 -- ── (6) the public sanitizer: 214's body, two lines of its root changed ──────────
 
@@ -2318,13 +2391,19 @@ as $$
     -- 217 (L, SERVER-VEIL 16): a fence, so the served record is computed once per read though two columns read it
     offset 0
   ) srv
+  -- 217 (18; SERVER-VEIL 24, D2): the maker's hides at the addresses the page reads them by, read once
+  cross join lateral (
+    select public._gallery_veil_drawn(s.gallery_member_overrides, case when s.gallery_share_dm then null else base.j end,
+             srv.data, srv.ov #> '{$veil,snapshot}') as o
+    offset 0
+  ) hides
   -- 217 (17; SERVER-VEIL 21, C17): a field the maker hid leaves the served record and a share's frozen copy, on every card
   -- kind, as the page withholds it
   cross join lateral (
-    select public._gallery_veil_fields(srv.data, base.j, s.gallery_member_overrides, false) as data,
+    select public._gallery_veil_fields(srv.data, base.j, hides.o, false) as data,
            case when jsonb_typeof(srv.ov #> '{$veil,snapshot}') = 'object'
                 -- a frozen copy is read by its own keys, never by a list's position
-                then jsonb_set(srv.ov, '{$veil,snapshot}', public._gallery_veil_fields(srv.ov #> '{$veil,snapshot}', null, s.gallery_member_overrides, true))
+                then jsonb_set(srv.ov, '{$veil,snapshot}', public._gallery_veil_fields(srv.ov #> '{$veil,snapshot}', null, hides.o, true))
                 else srv.ov end as ov
     offset 0
   ) fin
@@ -2370,7 +2449,8 @@ as $$
       s.gallery_member_overrides, false, s.gallery_importable, false
     ) as j) page
   -- 217 (16; SERVER-VEIL 20, R4): a hide of an event without an id or a name leaves the served record as absent
-  cross join lateral (select public._gallery_veil_fields(page.j, base.j, s.gallery_member_overrides, false) as j) fin; -- (17)
+  cross join lateral (select public._gallery_veil_fields(page.j, base.j,
+      public._gallery_veil_drawn(s.gallery_member_overrides, base.j, page.j, null), false) as j) fin; -- (17); (18; SERVER-VEIL 24, D2)
 $$;
 
 revoke all on function public._party_link_served(public.settlements) from public, anon, authenticated;
@@ -2395,12 +2475,10 @@ as $$
     s.id,
     s.name,
     s.tier,
-    public._gallery_veil_fields(public._gallery_apply_member_overrides(
-      case when s.gallery_share_dm then public._gallery_dm_full_json(base.j) else public._gallery_sanitize_public_json(base.j) end,
-      -- 217 (15): a revealed person's source masked (not under Reveal DM, and only where an entry carries a reveal)
-      case when base.reveals then public._gallery_dm_full_unseen(base.j) else public._gallery_dm_full_json(base.j) end,
-      s.gallery_member_overrides, s.gallery_share_dm, s.gallery_importable, true
-    ), base.j, s.gallery_member_overrides, false) as data -- 217 (17): a field the maker hid leaves, as the page withholds it
+    public._gallery_veil_fields(imp.j, base.j,
+      -- 217 (18; SERVER-VEIL 24, D2): the maker's hides at the addresses the page reads them by
+      public._gallery_veil_drawn(s.gallery_member_overrides, case when s.gallery_share_dm then null else base.j end, imp.j, null),
+      false) as data -- 217 (17): a field the maker hid leaves, as the page withholds it
   from public.settlements s
   cross join lateral (
     select case
@@ -2418,6 +2496,16 @@ as $$
                     where jsonb_typeof(e.v) = 'object' and e.v -> 'revealDm' is not null
                       and e.v -> 'revealDm' <> 'false'::jsonb)) as reveals
   ) base
+  -- the copy the import serves, read once (131's, with 217 (15))
+  cross join lateral (
+    select public._gallery_apply_member_overrides(
+      case when s.gallery_share_dm then public._gallery_dm_full_json(base.j) else public._gallery_sanitize_public_json(base.j) end,
+      -- 217 (15): a revealed person's source masked (not under Reveal DM, and only where an entry carries a reveal)
+      case when base.reveals then public._gallery_dm_full_unseen(base.j) else public._gallery_dm_full_json(base.j) end,
+      s.gallery_member_overrides, s.gallery_share_dm, s.gallery_importable, true
+    ) as j
+    offset 0
+  ) imp
   where s.public_slug = dossier_slug
     and s.is_public = true
     and s.gallery_importable = true
@@ -2453,7 +2541,9 @@ begin
       'tier',        s.tier,
       'public_slug', case when s.is_public then s.public_slug else null end,
       -- 217 (17; SERVER-VEIL 21, C17): the share's hides read and applied as the page reads them
-      'settlement',  public._gallery_veil_fields(public._gallery_sanitize_public_json(s.data), s.data, s.gallery_member_overrides, false),
+      -- (18; SERVER-VEIL 24, D2): at the addresses the page reads them by
+      'settlement',  (select public._gallery_veil_fields(p.j, s.data, public._gallery_veil_drawn(s.gallery_member_overrides, s.data, p.j, null), false)
+                        from (select public._gallery_sanitize_public_json(s.data) as j offset 0) as p),
       'chronicle',   case when not (state is not null
      and coalesce(state->>'phase', '') <> 'canon'
      and coalesce(state->>'canonizedAt', '') = ''

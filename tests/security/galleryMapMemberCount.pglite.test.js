@@ -157,6 +157,9 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
       -- 217 (17): the share's hides applied to a member (its own test: servedVeilWhole.pglite.test.jsx)
       create or replace function public._gallery_veil_fields(p jsonb, s jsonb, o jsonb, f boolean)
         returns jsonb language sql immutable as $$ select p $$;
+      -- 217 (18): the share's hides at the addresses the page reads them by (its own test: servedVeilWhole.pglite.test.jsx)
+      create or replace function public._gallery_veil_drawn(o jsonb, r jsonb, s jsonb, n jsonb)
+        returns jsonb language sql immutable as $$ select o $$;
     `);
     // publish_map (088) is SECURITY DEFINER and calls account_is_active + a slug
     // minter; stub both. account_is_active returns true (the account-gate path is
