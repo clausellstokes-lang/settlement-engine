@@ -97,6 +97,20 @@ describe.each(BUILT.length ? BUILT : ['(none built)'])('THE ROWS OF %s', (cultur
   });
 });
 
+// N-44 point 4 (c) (2026-12-13; NAMES ROWS BUILD 5): in the Mesoamerican-inspired, a woman who holds the abbot's or the
+// senior abbot's seat prints "the head priestess" beside the man's "the head priest"; the six and no culture as before.
+test('N-44 point 4 (c): the abbot\'s and the senior abbot\'s seats print the head priest, and for a woman the head priestess', () => {
+  const wrong = [];
+  for (const stored of ['the abbot', 'the senior abbot']) {
+    for (const [gender, word] of /** @type {Array<[string | undefined, string]>} */ ([[undefined, 'the head priest'], ['male', 'the head priest'], ['female', 'the head priestess']])) {
+      if (titleShownIn(stored, town('mesoamerican'), gender) !== word) wrong.push(`mesoamerican ${gender}: ${stored}`);
+      for (const other of CHURCH_WORD_CULTURES) if (titleShownIn(stored, town(other), gender) !== stored) wrong.push(`${other} ${gender}: ${stored}`);
+      if (titleShownIn(stored, {}, gender) !== stored) wrong.push(`no culture ${gender}: ${stored}`);
+    }
+  }
+  expect(wrong).toEqual([]);
+});
+
 describe("THE DOOR'S GUARANTEE RIDES WITH EVERY ROW (N-11 point 6)", () => {
   /** @type {any} */ let born;
   beforeAll(async () => {

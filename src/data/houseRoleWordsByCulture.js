@@ -45,7 +45,7 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the workhouse master': 'the labour-house master',
   }),
   mesoamerican: Object.freeze({
-    'the abbot': 'the head priest',
+    'the abbot': Object.freeze({ male: 'the head priest', female: 'the head priestess' }), // N-44 point 4 (c)
     'the barge master': 'the canoe master',
     'the chief magistrate': 'the chief judge',
     'the cobbler': 'the sandal-maker',
@@ -54,7 +54,7 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the magistrate': 'the judge',
     'the reeve': 'the tribute collector',
     'the rookery boss': 'the loft boss',
-    'the senior abbot': 'the head priest',
+    'the senior abbot': Object.freeze({ male: 'the head priest', female: 'the head priestess' }), // N-44 point 4 (c)
     'the workhouse master': 'the labour-house master',
   }),
   steppe: Object.freeze({
