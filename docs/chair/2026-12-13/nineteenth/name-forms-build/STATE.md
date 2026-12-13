@@ -315,3 +315,57 @@ kind, veil). 864 births (the 720 and two fresh a tier for each of the twelve cul
    `nameForms.js` as data.
 3. UNIT 6, kin (NF-5), the successor (`domain/worldPulse/successorNpc.js`, its one-word list) and the stand-in (wired in
    4b; its forms land with the rows), the blend (NF-7), each a commit.
+
+# NAME FORMS BUILD 3: STATE, CARRIED ON
+
+A builder seat of the nineteenth chair, seated about 10:40 UTC on 2026-12-13, the successor of NAME FORMS BUILD 2 by
+pointer and by guarantee. Its lane read by name at seating: `85f0a72e2345`, equal to HEAD letter for letter. Start file
+`prompts/START-NAME-FORMS-BUILD-3.txt` on the record at `19a2e2413ee9`, its sha256 `3cb48bfa...cfa041f53` matched. Read:
+COMMON whole, both start files, this STATE, N-27 points 3 to 5, N-28 points 3 and 4, N-29 whole (the newest entry).
+
+## STEP 1, THE BASE (11:12 UTC)
+
+- Deepened; `npm ci` exit 0. Ratchet 167 (ceiling 167), strict domain 1113, lint 0 errors (40 warnings): each exit 0.
+- THE BIRTHS TOOL, remade outside the repository as the RESUME PLAN words it: 864 births, 3,335,851 strings, every
+  birth's digest equal, a clean base worktree at `85f0a72e2345` beside the tree.
+- THE NAMED FILES, 41 by name, 553 tests: 29 whole, 12 red, 32 tests. The predecessor's ten red files case for case:
+  `generatorGoldenMaster` 1 of 3; `goalSentencesOnceInTown` 7 of 9; `dossierProseManifest` 3 of 20; `bar3People2Rows` 1
+  of 13; `bar3PeopleTies` 2 of 12; `people/holderTitleForms` 1 of 2; `personRenameAiCopyBar` 1 of 6;
+  `personRenameHeldForms` 1 of 20; `generationForkCensus` 2 of 7; `proseWiringCensus.walker` 9 of 79. Two more:
+  `generatorGoldenMasterLit` 3 of 3 (no lit manifest; it is recorded only through the owner's signed door; added to the
+  list by this seat), and `crimeLevelFrameWork` 1 of 2, below.
+- FOUND: 4d-i (`d4dec747e599`) made `tests/generators/crimeLevelFrameWork.test.js` red (whole at `3c55e77a8d21`, red at
+  the tip; 4d-i's proof did not run it). The test counts the framer's masking steps as `split(name)` calls; 4d-i's mask
+  in `npc/rosterFrame.js` matches the name with no letter or digit on either side and no longer splits, so the test
+  counts none. The guarantee holds; the test's probe is blind to it. THE CURE, a commit of its own, the test unchanged:
+  the mask splits on the name again and rejoins with '@' only where no letter or digit stands on either side.
+
+## THE ORIGIN'S CURE (N-27 point 5), MEASURED (11:12 UTC)
+
+- WHERE THE TOWN'S NAME IS DRAWN: `src/generators/steps/assembleSettlement.js:132`, by
+  `npcGenerator.js :: generateSettlementName` (two draws of the assembly step's shared stream: a prefix of the culture's
+  `settlementPrefixes`, a suffix of its `settlementSuffixes`), after the population step has born the cast and before
+  the coherence seam's mints and the crisis stand-in. A custom name short-circuits it; a held name (`chooseOrPin`, line
+  202) discards it after the draws.
+- WHAT READS IT: `settlement.name`; the stress summaries re-rendered with it at once (F8); the seam's mints
+  (`castPowers.js:341`) and the stand-in (`resolveCrisisCast.js:91`), each HANDED it, so each origin of theirs already
+  skips it (`nameMaker.js :: secondOf`, case 'origin'): the first half of the ruling is built, and no test yet holds it.
+- THE SECOND HALF (the town's name yields to an origin the cast bears) needs the cast's origins at line 132:
+  `generateSettlementName` sees the culture alone, and only its caller holds `npcs`. `assembleSettlement.js` is not in
+  this lane's files (the report's (1a) names `pickFirst` and its callers; (1b) does not name it). By N-27 point 5 (c) A
+  STOP AND A NAMED LIMIT, sent to the chair at once. The yield itself would spend no draw: the two draws stand, and the
+  next pair in the culture's own order is taken.
+- HOW OFTEN, in the Germanic-inspired lists: 30 prefixes by 30 suffixes; 14 of the origin's 14 endings are town
+  suffixes, so one origin-bearing card in 900 names the drawn town.
+
+## RESUME PLAN (NAME FORMS BUILD 3's, current: a successor starts here alone)
+
+Read COMMON, the start files, this STATE whole and every chair's entry newer than N-29 naming this lane. Scratch is
+lost: remake the base worktree and the births tool as above (`births.mjs`: every string of the record by sorted path,
+its sha256 cut to 16, and the cast by id, name, gender, title, `institution`, `category`, veiled by the id's prefix).
+0. THE ORIGIN'S CURE: its second half waits on the chair's word on the STOP above. Then (a) a test that holds the first
+   half on a handed row (the maker handed a town name never gives it as an origin), shown red by a plant; (b) the
+   second half if ruled, else its named limit in STATE.
+0b. The `crimeLevelFrameWork` cure above, a commit of its own, red at `85f0a72e2345`, a plant.
+1. Then the predecessor's RESUME PLAN from its item 1 (4d-ii, the Germanic-inspired rows), item 2 (unit 5, in the
+   start file's order: Norse, Celtic, Latin, Slavic, the Greek-inspired last as N-29 point 4 rules it) and item 3.
