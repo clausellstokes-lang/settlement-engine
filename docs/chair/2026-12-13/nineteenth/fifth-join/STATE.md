@@ -84,8 +84,27 @@ Each run through `scripts/gate-tail.sh` to its own log, one heavy run at a time.
 |---|---|---|---|
 | `npm run build` | exit 0 | exit 0 | |
 | `VERIFY_DIST=1` on `tests/build` (74 files) | 6 red: engineBundleReplay 3, engineServiceCore 1, engineServiceStoreParity 4, generationWorkerLazy 1, tableClerkLazy 1, vendorPdfLazy 4 (the three first-paint budgets and the engine chunk's size) | 7 red: the base's six, the same arms, and | `vendorPdfLazy` ONE ARM MORE, the goods roster: `src/domain/supply/supplyTownInputs.js` is a goods consumer absent from the roster in `src/domain/goods.schema.js`: THE SUPPLY ACCOUNT'S (its file; not named by any record read). `landingFixtureFreshness` 2: the landing page's fixture is a town the engine no longer generates at seed lf-033: THE TRUNK'S ENGINE STEP ("For the joiner" row 31: every frozen town taken again after it), held for the one signing |
-| `tests/lint` whole (240 files), 17:50 to 18:12 UTC | the measure's partial base holds 6 of its reds | 24 files red, 54 tests (3,411 green, 16 skipped) | being classed: each red file not in the base's partial list run alone at the base |
-| the other directories | later in this table | | |
+| `tests/lint` whole (240 files), 17:50 to 18:12 UTC | the measure's partial base holds 6 of its reds | 24 files red, 54 tests (3,411 green, 16 skipped) | by file, below |
+| the other directories (`tests/security` and the ten the merges change) | | NOT RUN: stopped at 18:16 UTC when N-60 ordered merges 3 and 4 again; the set of runs comes once, after the last merge | |
+
+`tests/lint` at the joined tree, the 24 red files (failed tests), classed:
+- THE BASE'S, the same count in the measure's partial base: `proseWiringCensus.walker` 9, `proseComposed.walker` 1.
+- THE BASE'S, run alone at the base at 18:16 UTC (that run cut by this seat at 18:25 after four files): `factLayers.walker`
+  1 (at the join its READERS list names `ConfigurationPanel.jsx`, the look's held, and `supplyTownInputs.js`, the supply
+  account's, merge 1 above), `styleShorthandLonghand.walker` 1, `siteCoherenceRatchet` 1, `ledgerCitationIntegrity`
+  (the suite does not load: it reads a local branch `review-fixes-2026-07-08` this container does not hold; the same
+  at the base).
+- THE BASE'S WITH MORE: `sovereigntyLightingContract.walker` 2 (the base 1, and the trunk's park-debt arm, merge 5
+  above); `tuningRegister.walker` 3 (the base 2); `writerReach.walker` 9 (the base 1; the engine step's STATE names red
+  9 of 52, THE WALKERS' REDS SIGNED BY THE CHAIR); `proseNumerics` 3 (the base 1, the look's 3, merge 5 above).
+- THE TRUNK'S, classed above: `negativeAssertionAnchor.walker` 2 (merge 2).
+- NAMED BY A LANE, NOT RUN AT THE BASE HERE: `observedShapeReaders.walker` 5 (the engine step's STATE: red 5, the signed
+  set).
+- NOT CLASSED (the base run cut before them; for the successor, by name at the base): `domainAnyCastBaseline` 4,
+  `institutionTable.walker` 1, `mutationCoverageManifest` 1, `noLegacyFactionReaders.walker` 1, `poolDominance.walker`
+  1, `proseCorpusBytes` 2, `proseFamilyContract.walker` 3, `ruinFilterRoster.walker` 2, `samenessCensus.walker` 1, and
+  three that fail as suites, `newsHeadlineContract.walker`, `newsVoiceContract.walker`, `sourceCitationIntegrity.walker`;
+  and the one more red `tuningRegister` arm.
 
 ## THE FIGURES MOVED
 
@@ -111,9 +130,22 @@ recorded again. The look's f2 moves first paint by +119 raw; the Create page's b
 LIGHTING CENSUS (the estate's file count, `sovereigntyLightingContract.walker`, pinned 3,996): 4,187 at the base, 4,212 at
 the trunk, 4,221 at merge 2, 4,226 joined.
 
-## FOR THE OWNER
+## FOR THE OWNER (what the joined tree holds that the fourth join did not, in a person's words)
 
-Not yet written.
+- THE ECONOMY'S NEW ENGINE STEP IS IN (the trunk): every town is born a little differently in what it trades; the
+  dossier's word for a supply line's state is the owner's one word everywhere (f2); the landing page's sample town is
+  no longer one the engine makes (held for the one signing at the release's close, with every frozen town and minted
+  page the engine step moves).
+- THE CREATE PAGE as its lane finished it (merge 5).
+- THE LOOK'S TWINS (f2) are in the tree but NO TAB IS SWITCHED: no live page imports the look's samples, ledgers or kit
+  (N-57 point 3 (c)). The supply account is in the tree and SWITCHED INTO NO PAGE OR GENERATOR; the generator reads
+  `depositWithholding.js`, which moves births. No town's trade lists are to be shown as final ("For the joiner" rows
+  44 to 47).
+- THE FIRST PAINT IS HEAVIER by about 207 kB raw (58 kB gzip): the supply tables now load with the first page (THE
+  FIGURES MOVED). For the owner's signing; nothing recorded again.
+- HELD FOR ONE SIGNING AT THE RELEASE'S CLOSE, as their seats named them: the look's list for one signing (277 rows)
+  and the 129 cells the engine step moves outside it; the engine step's moved records ("For the joiner" row 31); the
+  look's `proseNumerics` (3) and `deepCraftKillList` (2); the lighting census (4,226 against 3,996).
 
 ## A NOTE ON MERGE 1's COMMAND
 
@@ -121,18 +153,29 @@ The merge was run with `-c core.hooksPath=.husky` where the repository's own set
 holds a hook a merge commit runs (the wrappers in `.husky/_` call `.husky/pre-merge-commit` and `.husky/post-merge`,
 and neither exists), so no hook ran differently. Every later command runs with the repository's own setting.
 
-## RESUME PLAN (a successor starts here alone)
+## RESUME PLAN (a successor starts here alone; FIFTH JOIN 1 CLOSED at its line, 2026-12-13)
 
-1. Clone whole (unshallow), `npm ci`, check out this lane at its remote tip. Read COMMON-NINETEENTH.md, the start file
-   and the chair's handoff from N-51 on (the record, `lane/chair-2026-11-08`), then this STATE.
-2. N-54 point 2 orders merges 2 to 5 at named shas: 2 f2 `9d2ea580eaf6`, 3 the houses' `5ccbf2e90223`, 4 the people's
-   `c1910a800d4e`, 5 Create `2e0f5f70491c`. Merges 1, 2 and 5 are made, their reds classed above; 3 and 4 are STOPS
-   waiting for a worded resolution (THE STOPS). When the chair words it, merge each at the sha named then. Merge 3:
-   N-4 point 3, the houses' signing list is stale; take the look's list (its units moved no row: EQUAL at 277 after
-   units 3 and 4) and add what the houses' units moved, as signed. Minted pages: N-56 point 3 (b), the merged lane's
-   side, then mint again on the joined tree by the kit's tool; the drift guard green after, or a STOP.
-3. THE SET OF RUNS comes ONCE, after merge 5 or the last merge reached (N-54 point 2 (g)): `tests/lint` and
-   `tests/security` whole; every directory the merges change whole; `npm run build`, then `VERIFY_DIST=1` on
-   `tests/build`; first paint at the base and the joined tree (a scratch tool copying the test's own three functions,
-   kept outside the repository). A chain begun after merge 1 was stopped by this seat at its first step when N-54 came.
-4. No further merge until the chair names one by sha.
+1. Clone whole (unshallow), `npm ci`, check out this lane at its remote tip (`git rev-parse HEAD` must equal the remote
+   tip). Read COMMON-NINETEENTH.md, your start file, the chair's handoff from N-51 on (N-54, N-56 point 3, N-57 point 3,
+   N-59 point 3, N-60 points 1 and 5 bind the join), then this STATE.
+2. MADE AND PUSHED: merges 1 (the trunk), 2 (f2) and 5 (Create); their reds classed above. The tree's tip carries them.
+3. NEXT, N-60 point 5 (h): MERGE 3, the houses' at `5ccbf2e90223c687c5ef72092d2faa0de2a7441e`, then MERGE 4, the
+   people's at `c1910a800d4eeeb480a64a8ef4958dd2c21297b8` (read each by name first). Resolutions as N-60 point 1 (a)
+   words them: in each test-file hunk take the joined tree's side (f2's anchored lines); a hunk holding more than an
+   anchor's difference is a STOP for its file (THE STOPS lists the files and hunks this seat met); the minted pages by
+   N-56 point 3 (b), the merged lane's side, then the pages minted again on the joined tree by the kit's own tool
+   (`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js`, as the look's STATE names it) and
+   what it gives committed, the drift guard green after or a STOP; the two presumption lists by kind (c). Merge 3's
+   signing list: take the look's (277 rows); the houses' units moved no row. Then each merge's test files by name, the
+   anchors' walker with them, and the push.
+4. THEN N-60 point 5 (a)'s measure (every commit of `toggles`, `forced`, `guard-line`, `headlines`, `line-reds-ties`
+   has its patch-equal twin on the joined tree) and (g)'s merge (`dossier-look-frame` at `49691ff02d05`, minted pages
+   by N-56 point 3 (b)).
+5. THE SET OF RUNS, ONCE, after the last merge reached: `tests/lint` and `tests/security` whole, every directory the
+   merges change whole (components, config, design, domain, foundry, generators, helpers, joins, pdf, ui, and any
+   more), `npm run build` and `VERIFY_DIST=1` on `tests/build`, first paint (the figures above are the base's and the
+   merge-5 tree's). The lint classing above was cut: its unclassed files run alone at the base. A wait in the
+   foreground of under ten minutes reads only a step log; `tests/lint` alone took 22 minutes here.
+6. FIRST-PAINT tool and chains used here were scratch, outside the repository: the tool copies the three functions of
+   `tests/build/vendorPdfLazy.test.js` (`staticImportSpecifiers`, `findEntryChunk`, the BFS) and sums size, gzip 9 and
+   Brotli 11 over the closure.
