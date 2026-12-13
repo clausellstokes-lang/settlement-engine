@@ -20,9 +20,9 @@ joiner's joined-tree figures).
 | 2, the supply account's file in two registers | BUILT | `9c572e9ab2` (pushed) |
 | 3, the park-debt arm | BUILT | `8318352dbb` (pushed) |
 | 4, the anchors | BUILT | `75a5077aa3` (pushed) |
-| 5, the Foundry journal's case | BUILT: A LINE RE-AIMED, for signing | this push |
-| 6, the render test's clock | next | |
-| 7, the twelve not classed (a measure) | | |
+| 5, the Foundry journal's case | BUILT: A LINE RE-AIMED, for signing | `7768e5daa3` (pushed) |
+| 6, the render test's clock | BUILT | this push |
+| 7, the twelve not classed (a measure) | next | |
 
 ### UNIT 1: A FIRST PAGE THAT READS NO SUPPLY TABLE LOADS NONE
 
@@ -162,6 +162,26 @@ THE RE-AIM (its own commit): the famine row's two strings, `*(impaired)*` to `*(
 mark ("Scarce in the famine.") and the row stay. Red before (1 of 16), green after (16 of 16). THE PLANT: the product's word
 back to "Impaired" in `src/pdf/lib/chainStateOnPage.js`: the re-aimed case red; the file's sha256 equal after.
 
+### UNIT 6: THE RENDER TEST'S CLOCK
+
+THE MEASURE. `tests/ui/supplyLineWordSurfaces.test.jsx` at this lane's tip, at the file's own clock of 20,000 ms: GREEN 10 of
+10 on this four-core container, alone and beside four heavy files in one run (the joiner's form). NOT RED HERE: what the
+joiner and f2 saw (f2's STATE, STEP 1) is the case "a house's mark: Institutions' tag and the Services rows" outrunning
+20,000 ms, and the two after it failing on its half-done render. Five runs of each case (ms):
+
+| case | run 1 | run 2 (beside 4 files) | run 3 | run 4 | run 5 | slowest | doubled |
+|---|---|---|---|---|---|---|---|
+| a house's mark: Institutions' tag and the Services rows | 14,885 | 17,212 | 18,699 | 17,414 | 13,938 | 18,699 | 37,398 |
+| the search draws a house's card and its service rows | 96 | 121 | 108 | 120 | 99 | 121 | (the file's clock kept) |
+| a house's mark is the word of its needs | 106 | 112 | 120 | 126 | 93 | 126 | (the file's clock kept) |
+
+THE CURE: the first case's own clock, 37,398 ms, set on that case alone, with a dated note. The two after it fail only on
+its half-done render and need under 130 ms; to set their clocks to their own doubled need (242, 252 ms) would make them
+fail under load, so they keep the file's clock. No assertion moves; no other file's clock moves. GREEN 10 of 10 after.
+THE PLANT: the case's clock set to 5,000 ms: the three cases red exactly as the joiner saw (the first by its clock, then
+the search's and the house's-needs case); taken out, the file's sha256 equal. (The plant was run before a two-line
+comment fix; the file as pushed reads sha256 `08e6dd23...8eb8d`.)
+
 ## FOR THE OWNER'S SIGNING (nothing recorded by this seat)
 
 | figure | old | new | held by |
@@ -181,6 +201,7 @@ back to "Impaired" in `src/pdf/lib/chainStateOnPage.js`: the re-aimed case red; 
 | unit | files | what a merge must keep |
 |---|---|---|
 | 1 | `vite.config.js` (four rows at the end of ENGINE_SHARED_DOMAIN_EXCISIONS); `tests/build/supplyTablesLazy.test.js` (new) | the four rows; a file new to `src/domain/supply/` that a generator imports also joins the list, or supplyTablesLazy reds |
+| 6 | `tests/ui/supplyLineWordSurfaces.test.jsx` (one case's clock, 37,398 ms) | the clock and its note |
 | 5 | `tests/foundry/journalMarksCrisisRows.test.js` (one row re-aimed) | the re-aimed row; f2's later lanes' copies of this file, if any, carry the old word |
 | 4 | the four test files of the table under UNIT 4 | each marker and positive; a merge that takes a supply lane's own copy of one of these files returns its bare negatives |
 | 3 | `tests/joins/supplyRecipes.test.js` (the one `test.each` made a parameterless test through `seedFailures.js`) | no `each`/`for` back in that file; a merge that takes the supply lane's own copy of the file returns the 107th |
@@ -194,6 +215,7 @@ back to "Impaired" in `src/pdf/lib/chainStateOnPage.js`: the re-aimed case red; 
 - UNIT 2. GUARANTEE: `supplyTownInputs.js` stands in the goods roster as the tree derives it, and reads no homed fact by
   a name test of its own. ARMS: vendorPdfLazy's roster arm; factLayers.walker's READERS arm (red on the look's held
   `ConfigurationPanel.jsx` alone).
+- UNIT 6. GUARANTEE: the slow case has twice its slowest measured need. ARM: the file itself, red under a short clock.
 - UNIT 5. GUARANTEE: the journal's famine row is marked in the owner's word. ARM: the case itself, red under the old word.
 - UNIT 4. GUARANTEE: no bare negative assertion in the four files; each rests on a positive. ARM: the anchors walker.
 - UNIT 3. GUARANTEE: no more files park on `each` alone than the ceiling, 106; supplyRecipes is credited. ARM: the
@@ -204,5 +226,5 @@ back to "Impaired" in `src/pdf/lib/chainStateOnPage.js`: the re-aimed case red; 
 1. Clone whole, `npm ci`, check out `lane/join-cures-2026-12-13` at its remote tip. Read COMMON-NINETEENTH.md, the start
    file, the chair's entries N-59 point 3, N-60 point 1, N-66, N-67 and every newer entry naming this seat, then this STATE.
 2. Units BUILT are in the table above. Go on at the first unit not BUILT, in the start file's order.
-3. Unit 6: `tests/ui/supplyLineWordSurfaces.test.jsx`, its three slow cases: each run five times alone, the slowest doubled,
-   set on those cases alone with a dated note. Then unit 7, a measure by message.
+3. Unit 7: each `tests/lint` file the joiner's STATE lists NOT CLASSED (twelve) and the one more red `tuningRegister` arm,
+   run by name at `cdd43784ba` and at the tip, one table by message; no cure without an entry of the chair's.
