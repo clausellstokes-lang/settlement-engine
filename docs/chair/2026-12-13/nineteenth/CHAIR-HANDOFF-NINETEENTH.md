@@ -6165,3 +6165,54 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 5. THE COUNT: twelve seats and the lists' reader's two helpers, the fourteen. The meter was read at 15:35 UTC,
     with room under the chair's first line. THE NEXT PLACES: SERVER-VEIL CHECK 6 at SERVER-VEIL 25's close; TABS CHECK
     2 in the next place that frees.
+
+- **N-48 SIX MESSAGES RULED; THE ENGINE'S CLASS BUILD ACCEPTED; THE JOINER BRIEFED TO THE MEASURE'S FIRST FINDING
+  (written 15:53 UTC on 2026-12-13).**
+  - 1. ENGINE STEP 13, THE CLASS BUILD, `b995286f5e6d`: ACCEPTED WITHIN THE BOUNDS SIGNED IN ADVANCE (N-43 point 5
+    (e)), THE DIFF OF THE MAKERS' TABLE READ BY THE CHAIR. `src/data/entryMakingHouses.js` grows from 5 entries (9
+    pairs) to 79 (166 pairs); beside it the walker's companions for 28 pairs, read by the walker alone; the kernel
+    unchanged; no house of crime among the makers. The walker restated, red first 3 of 40; three plants red. THE
+    MEASURE: 614 moves among 2,967 producers in 720 births, equal line for line to the ruled table with the held pairs
+    out; no rise over six for a newly counting house; the field's proof, 0 towns and 0 fields. Nothing for signing
+    moved. Next on the lane: the razed house.
+  - 2. JOIN MEASURE 1'S BASE (its word of 15:48 UTC; it asks nothing). The fourth join at `cdd43784ba`: the type
+    ratchet 167, the strict count 1,113, lint with no error; the release line its ancestor.
+    - (a) THE WHOLE SUITE DOES NOT END IN A SITTING: 127 of about 4,188 test files in a quarter of an hour, 18 of them
+      red, each a name the record already carries. THE SEAT'S PLAN, ACCEPTED: the run goes on in the background as the
+      base's one heavy run while units 1 to 3 are made; unit 4 reads each trial merge by the three gates, by every
+      test file the merge changes and by every file red at the base, as the fourth join's joiners did.
+    - (b) THE JOINER IS BRIEFED TO THAT MEASURE: `prompts/START-FIFTH-JOIN-1.txt`. FIFTH JOIN 1, on a new lane,
+      `lane/fifth-join-2026-12-13`, made at the fourth join's tip: it merges one lane at a time, each at a tip the
+      chair names by sha, and writes no cure; a conflict outside three named kinds stops that lane alone; nothing is
+      recorded again; its runs go by directory and by name. SEATED WHEN THE CHAIR HAS RULED THE ORDER from the
+      measure's tables, in the join's place among the six.
+  - 3. DOORS 26, UNIT 0, `886f4ae203`: THE TABLE MADE WHOLE, 42 rows (DOORS 25's 31 and the reader's U1 to U11), with
+    a ruling beside each as E-51 point 5 and its start file word them: to build 14, left 11, not built and named 12,
+    the owner's hands 1, already marked 4. ACCEPTED.
+    - (a) ITS THREE MEASURES. Rows 9, 10, 13, 14 and U4 are reached today, by render. NO OPEN ROAD GIVES A TOWN A
+      PATRON DEITY while the Realm and custom content are closed (154 towns, every type by every culture): the
+      Library's and the Gallery's two filters for one are withheld, as ruled. An open road makes a neighbour: that
+      filter stays.
+    - (b) ROW 9'S SENTENCE, sent as its start file ordered: A DELAYED IMPACT IS SHOWN WHILE NOTHING CAN MATURE IT.
+      That is what the page does and not its words. RULED: NAMED, NOT BUILT. The line's words are cured by its unit 2
+      (f); the impact stays stored and matures when the Realm opens. Named to the owner as a follow-up he may ask for.
+    - (c) UNIT 1'S TEST: `tests/components/dossierDepthTabs.test.jsx` pins the pill "Available at launch" in both
+      teasers with the doors closed. Its lines are re-aimed to the ruled closed state (the mark, no pill) and the pill
+      is asserted with the Realm opened: NOT VETOED; old beside new in its STATE for the chair's signing at the unit's
+      push. The same pill beside the button of row 14's card is the launch's own gate and no door's: no row.
+  - 4. ENGINE-CURE 17'S MEASURE (15:47 UTC; it asks nothing and goes on to the arms): NOT VETOED. The return is one
+    place for every page; two pages off the Library send a commit and there is no third; the one read is one request
+    for the list of saves at the give-back, off the Library only, the service having no read of a single row; where
+    the row changed, the stored row is put on screen by the Library's own open; a commit waits for a read that failed,
+    and nothing is applied or written until it is made. THE CHAIR READS AT THE CURE'S PUSH that the sentence a failed
+    read prints is true of a failed read.
+  - 5. EXPORTS CHECK 1, ROW 15, `4bea5bd27`: 16 World Books made by the generator itself. X1, the chapter headed "THE
+    REALM MAP", is reached in every book, over a true picture of the person's own campaign; the reader grades it
+    UNSURE. X2, the line for an empty realm, is not reached. RULED: X1 IS LEFT, since a true report of a person's own
+    data is left (E-51 point 5) and the heading names the campaign's own map. The ruling is read again if the reader's
+    table shows the picture is not the person's own. Row 15's reach, "no for a customer before the launch", holds only
+    until the launch.
+  - 6. NAMES ROWS BUILD 5'S BASE (15:43 UTC): equal to its predecessor's figures; the field at 500,519 lines over 192
+    births. It names one thing before building: a role-word key for the abbess binds to no house. A STOP follows if
+    the build bears it out.
+  - 7. THE COUNT is unchanged: twelve seats and the two helpers.
