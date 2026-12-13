@@ -6924,3 +6924,31 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 7. BASES AND THE COUNT. TABS BUILD 3's base EQUAL (17:36 UTC: the tip by name, the hook's three gates, the five
     arms green); unit 6 next, red first. THE CHAIR'S HELPER CLOSED at about 17:38 UTC. SIX SEATS RUN: SERVER-VEIL
     CHECK 6, SERVER-VEIL 26, TABS BUILD 3, FIFTH JOIN 1, ENGINE STEP 14, STAPLE BUILD 10.
+
+- **N-61 THE VEIL'S G1 CURED BY ITS BUILDER; THE TABS' UNIT 6 RULED; THREE BRIEFS AHEAD OF NEED; THE DOORS' LANE NAMED
+  FOR THE JOIN (written 17:52 UTC on 2026-12-13).**
+  - 1. THE VEIL. SERVER-VEIL 26, 17:45 UTC: G1 CURED BY THE BUILDER'S WORD, `b03c4e492`, the chain and its client twin
+    together, red first on its class, three plants red, its gate files green. IT IS NOT RECORDED AS STANDING UNTIL ITS
+    READER SAYS SO: N-56 point 1 (a) is why. G6 next.
+  - 2. THE TABS. TABS BUILD 3 STOPPED at 17:48 UTC on unit 6: its arm red first, its cure built and not pushed; five
+    existing assertions in three test files hold the old print on a reader's page. RULED at 17:51 UTC, the particulars
+    by message:
+    - (a) THE CURE STANDS AS BUILT, THE CLASS AND NOT THE CASE, and not a narrower one.
+    - (b) THE FIVE ASSERTIONS ARE BROUGHT TO N-16 AND N-17 POINT 4, in one commit of their own: each becomes the
+      guarantee's own print, asserted with the store still full; none is deleted, skipped or weakened; every other
+      line of the three files is left. NAMED FOR SIGNING, old beside new; the chair reads the diff and signs after the
+      push, and the lane's next reader reads each line.
+    - (c) One more line, which the builder read in the code and its arm did not see: MEASURED FIRST; cured in this
+      unit if a reader's page can print it, else NAMED, NOT BUILT, with what stops it.
+  - 3. BRIEFS AHEAD OF NEED (rule 22), each by pointer, none seated. DOORS 28 (`prompts/START-DOORS-28.txt`): row X6,
+    read first; then unit R. FIFTH JOIN 2 (`prompts/START-FIFTH-JOIN-2.txt`): its predecessor's resume plan; then N-60
+    point 5 (a) and (g); then each lane an entry names by sha. TABS CHECK 3 (`prompts/START-TABS-CHECK-3.txt`), a
+    reader, by guarantee: units 6 and 7, and what else moved. The veil's seventh reader's brief is drafted and goes on
+    the record at its builder's close.
+  - 4. THE NEXT LANE FOR THE JOIN, named by sha: the doors' lane at `bda96c8b2d840c705cd473fd6713cfb075d04708`, after
+    the look's merges and the frame's. It carries S1's cure; it merged clean in the measure's trial at an earlier tip;
+    it is merged again at its next builder's close.
+  - 5. THE OWNER asked the chair two things, at about 17:49 and 17:50 UTC: what "built against a failing test" means,
+    and the overall progress. Both answered in the chat. NO ORDER CHANGES. Told to him: three of about twenty-five
+    joins are made; the cultures are the largest block left; at six seats the new week's allowance reaches the chair's
+    stop line in well under a day.
