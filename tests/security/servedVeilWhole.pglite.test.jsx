@@ -93,9 +93,11 @@ beforeAll(async () => {
 }, PGLITE_BOOT_TIMEOUT_MS);
 
 /** The town written with the maker's overrides, read on both roads as anon, and the maker's row. */
-async function serve(rec, overrides, { narrated } = {}) {
+async function serve(rec, overrides, { narrated, raw } = {}) {
   const r = await served.roads(rec, [], narrated === undefined ? {} : { narrated });
   const slug = r.gallery.public_slug;
+  // D5: a record stored as JSON text
+  if (raw !== undefined) await served.q('update public.settlements set data = $2::jsonb where public_slug = $1', [slug, raw]);
   await served.q('update public.settlements set gallery_importable = true, gallery_member_overrides = $2::jsonb where public_slug = $1', [slug, JSON.stringify(overrides)]);
   const gallery = await served.anon(async () => (await served.q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
   const link = await served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d);
@@ -793,5 +795,58 @@ describe('D2: a field the maker hid on a card is not served, whatever road the m
     }
     expect(await sql('select public._gallery_veil_drawn($1::jsonb, $2::jsonb, $3::jsonb, null) as r', [JSON.stringify(D2WRITERS['a card hide'].write(D2TOWN(false))), JSON.stringify(D2TOWN(false)), JSON.stringify(pub)]), 'control 2: the hides as written')
       .toEqual(D2WRITERS['a card hide'].write(D2TOWN(false)));
+  }, 600_000);
+});
+
+/** D5: the class, as JSON text. */
+const D5VALS = ['1e-400', '-1e-400', '1e-324', '2e-324', '2.4703282292062327e-324', '3e-324', '-3e-324', '2.5e-324', '4e-320', '1e-310', '1e400', '-1e400', '1.8e308'];
+/** Each kind and the keys its id reads, beside the words the page falls back to. */
+const D5CARDS = [['npc', ['id', 'name'], { role: 'smith' }], ['institution', ['id', 'refId', 'name', 'label'], {}], ['faction', ['name'], { category: 'civic' }],
+  ['event', ['name', 'title', 'label'], { type: 'omen', yearsAgo: 3 }], ['tension', ['name', 'title', 'type'], {}], ['conflict', ['parties', 'issue'], { intensity: 'low' }],
+  ['relationship', ['from', 'npc1Name', 'to', 'npc2Name', 'type'], { npc1Name: 'Ann Vey', npc2Name: 'Bo Hale' }]];
+/** The class's town as JSON text, each description its own words. */
+const D5RAW = () => {
+  const events = D5VALS.flatMap((v, i) => ['name', 'title', 'label'].map((k, j) => `{"${k}":${v},"type":"omen","yearsAgo":${10 + i},"description":"D5 words ${i} ${j} here."}`));
+  return `{"name":"Fenmarch","tier":"town","powerStructure":{"factions":[{"faction":"Fen Council","category":"civic","power":40}]},"history":{"historicalEvents":[${
+    events.join(',')},{"name":"The Thaw","type":"season","yearsAgo":2,"description":"D5 control words here."}]}}`;
+};
+
+describe('D5: the chain\'s key of a card is the page\'s, a hide written by the maker\'s screen resolves (with D7 and D8)', () => {
+  it('D5, the class: every kind\'s card id on the chain is the page\'s, at each key it reads, over every value of the class', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    for (const [kind, keys, rest] of D5CARDS) {
+      for (const k of keys) {
+        for (const v of D5VALS) {
+          for (const form of [v, `[${v}]`, `["Ash",${v}]`]) {
+            const raw = JSON.stringify(rest).replace(/}$/, `${Object.keys(rest).length ? ',' : ''}"${k}":${form}}`);
+            expect(await sql('select public._gallery_veil_card_id($1, $2::jsonb) as r', [kind, raw]), `${kind} ${raw}`).toBe(CARD_KINDS[kind].idOf(JSON.parse(raw)));
+          }
+        }
+      }
+    }
+  }, 600_000);
+
+  it('D5, the number: its text, its String and its truth on the chain are the page\'s, over every value of the class', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    for (const v of [...D5VALS, ...D5VALS.map((x) => `-${x}`.replace('--', '')), '0', '-0', '0.0', '0e9']) {
+      const n = JSON.parse(v);
+      expect(await sql('select public._gallery_js_number_text($1::numeric) as r', [v]), `text ${v}`).toBe(Number.isFinite(n) ? String(n) : '');
+      expect(await sql('select public._gallery_js_text($1::jsonb) as r', [v]), `String ${v}`).toBe(String(n));
+      expect(await sql('select public._gallery_js_text($1::jsonb, \'-\') as r', [`["a",${v}]`]), `join ${v}`).toBe(['a', n].join('-'));
+      const c = JSON.parse(`{"a":${v},"b":"Bee"}`);
+      expect(await sql('select public._gallery_js_or($1::jsonb, array[\'a\', \'b\']) as r', [`{"a":${v},"b":"Bee"}`]), `truth ${v}`).toEqual(c.a || c.b);
+    }
+  }, 600_000);
+
+  it('D5 with D7 and D8: a hide the maker\'s screen wrote resolves on every road and both pages; every other field is served', async () => {
+    const raw = D5RAW();
+    const rec = JSON.parse(raw);
+    const n = rec.history.historicalEvents.length - 1;
+    const words = Array.from({ length: n }, (_, x) => `d5 words ${Math.floor(x / 3)} ${x % 3} here`);
+    const s = await serve(rec, EYES(rec, (a) => a.endsWith(':description') && !a.includes('the-thaw')), { raw });
+    expect(d2Roads(s).map(([l, v]) => [l, said(v, words)]).filter(([, w]) => w.length), 'the hidden words').toEqual([]);
+    expect(d2Roads(s).map(([l, v]) => [l, said(v, ['d5 control words']).length]), 'a field not hidden').toEqual(d2Roads(s).map(([l]) => [l, 1]));
+    const c = await serve(rec, writeShareVeil({}, []), { raw });
+    expect(d2Roads(c).map(([l, v]) => [l, said(v, words).length]), 'the control: no hide').toEqual(d2Roads(c).map(([l]) => [l, n]));
   }, 600_000);
 });

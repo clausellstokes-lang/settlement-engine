@@ -352,8 +352,9 @@ begin
   d := rtrim(d, '0');
   -- (SERVER-VEIL 22, C8) a stored decimal of more digits than a double holds (16 and more): read to its nearest double first
   -- (ties to even, as JSON.parse reads it), then that double's own exact digits; the fewest that read back as it, the closest
-  -- of them (a tie to the even digit), as ECMAScript prints it. Fifteen digits or fewer read back only as themselves.
-  if char_length(d) > 15 then
+  -- of them (a tie to the even digit), as ECMAScript prints it. Fifteen digits or fewer read back only as themselves, but
+  -- (SERVER-VEIL 24, D5) where the double is subnormal: it holds fewer digits, so it is read from its own bits as well.
+  if char_length(d) > 15 or abs(x) < 2.2250738585072014e-308::float8 then
     b := float8send(abs(x));
     eb := ((get_byte(b, 0) & 127) << 4) | (get_byte(b, 1) >> 4);
     m := (get_byte(b, 1) & 15)::numeric;
@@ -810,7 +811,9 @@ begin
   -- JavaScript's String(v) of a JSON value; a list's elements joined by `sep` (Array.prototype.join: null as '')
   return case jsonb_typeof(v)
     when 'string' then v #>> '{}'
-    when 'number' then public._gallery_js_number_text((v #>> '{}')::numeric)
+    -- (SERVER-VEIL 24, D5) a number past the double range as JavaScript's String prints it
+    when 'number' then coalesce(nullif(public._gallery_js_number_text((v #>> '{}')::numeric), ''),
+                                case when (v #>> '{}')::numeric > 0 then 'Infinity' else '-Infinity' end)
     when 'boolean' then v #>> '{}'
     when 'null' then 'null'
     when 'object' then '[object Object]'
@@ -826,9 +829,11 @@ language sql
 immutable
 set search_path = public, pg_temp
 as $$
-  -- the first of the keys whose value JavaScript reads as true (c[a] || c[b] || ...); null where none is
+  -- the first of the keys whose value JavaScript reads as true (c[a] || c[b] || ...); null where none is; (SERVER-VEIL 24, D5)
+  -- a number's truth is its double's, as the page parses it (a decimal that reads as zero is false)
   select (select c -> k from unnest(keys) with ordinality as u(k, ord)
-           where (c -> k) is not null and (c -> k) not in ('null'::jsonb, 'false'::jsonb, '0'::jsonb, '""'::jsonb)
+           where (c -> k) is not null and (c -> k) not in ('null'::jsonb, 'false'::jsonb, '""'::jsonb)
+             and not (jsonb_typeof(c -> k) = 'number' and public._gallery_js_number_text((c ->> k)::numeric) = '0')
            order by ord limit 1);
 $$;
 

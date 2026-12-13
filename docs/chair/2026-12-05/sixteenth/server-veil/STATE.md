@@ -2601,9 +2601,36 @@ the ratchet check's identities as at the base (D2 brings none).
 FOR THE OWNER'S TABLE (the proofs take it whole): `get_gallery_dossier`, `_party_link_served`, `import_gallery_dossier`,
 `get_gallery_map`, `_gallery_unseen_veil_addresses` changed (each its body alone); `_gallery_veil_drawn`, `_gallery_veil_one_rule` new.
 
-## RESUME PLAN (written 2026-12-13 09:16 UTC)
-1. D2: CURED (this section). 2. D5 with D7 and D8, one cause: next, red first on its class, its own commit. 3. THE RATCHET'S ROW:
-measured and sent to the chair by message; nothing is built for it until the chair signs the row or rules the read reshaped.
+## D5, WITH D7 AND D8 (ONE CAUSE): CURED (its own commit; written 2026-12-13 09:36 UTC; CONFIRMED)
+THE GUARANTEE (C8's and R4's, as ruled): A FIELD THE MAKER HID ON A CARD IS NOT SERVED, WHATEVER ROAD THE MAKER TOOK TO HIDE IT; the
+chain's key of a card is the page's, so a live hide resolves, THE FAIL-CLOSED FORM is the last layer, and the two sides agree.
+BUILT: 217 `_gallery_js_or` reads a number's truth as the page's parse reads it; (2a) `_gallery_js_number_text` reads a double
+that holds fewer digits from its own bits, as it reads a decimal of more digits than a double holds; `_gallery_js_text` prints
+every number as JavaScript's String prints it. The functions that call them move with them, only for such a value (every card
+id of `_gallery_veil_card_id`, `_gallery_power_name`, `_gallery_event_legacy_id`, and every reader of them). Signatures, grants,
+rights and search paths unchanged; no helper new or gone. Client twin: the page's own functions (`entityLinks.js :: eventIdFor`,
+`galleryVeil.js :: CARD_KINDS[kind].idOf`), unchanged. THE ROWS, by label and word: D5 holds; D7 (THE FAIL-CLOSED FORM) holds,
+as the last layer; D8 (THE TWO SIDES AGREE) holds.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`), RED FIRST at 6c74e807c (3 red, 37 green), green here; the file 40 of 40:
+- 'D5, the class: ...': every kind's card id on the chain against the page's, at each key it reads, over the class. RED FIRST.
+- 'D5, the number: ...': the number's text, its String, a list's join and its truth, chain against page. RED FIRST.
+- 'D5 with D7 and D8: ...': a hide the maker's screen wrote resolves on every road (the gallery read, the link, the map's member,
+  the import as a premium reader) and both pages; a field not hidden served; the control with no hide. RED FIRST.
+PLANTS, each run on D5's arms by name, red, the file restored: D5 TRUTH (3 red); D5 SUBNORMAL (3); D5 STRING (3); D5 PAGE (the
+page's side: 2). Restored: 217 sha256 289511e3e9917f64a18396e6d7795dd09953f07a760f4bc939b5136d161741fd, `entityLinks.js`
+82cb0a0271cc123720eb7ee049e5270b00fd7e3d76c9b1fedc421d70a584a258, each equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED (the arm file): `serve()` takes one more option, `raw` (the record written as JSON text after
+the roads, under one comment line "D5"); the D5 block, new. No existing case, title or assertion changed.
+GATES at the cure: the lane's 33 gate files with `migrationRehearsal` and `oldRosterShapeOnPlayersPage` (the two other tests that
+call the changed functions), 35 files, 580 of 580; D2's arms green; `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on
+the arm file exit 0.
+FOR THE OWNER'S TABLE (the proofs take it whole): `_gallery_js_or`, `_gallery_js_number_text`, `_gallery_js_text` changed (each its
+body alone).
+
+## RESUME PLAN (written 2026-12-13 09:36 UTC)
+1. D2: CURED. 2. D5 with D7 and D8, one cause: CURED. 3. THE RATCHET'S ROW: measured and sent to the chair by message (the
+check, the file and key, the commit that brought it, the page's own reader's row, the frozen row old beside new, its class);
+nothing is built for it until the chair signs the row or rules the read reshaped.
 4. THE PROOFS, once, from 0db0e4abd to the last commit that changes a function: the hash run (both chains, the lane's and the
 readers' records, as SERVER-VEIL 23's sections give the commands), the made records of D2's and D5's cures, the cost arm beside
 its pin, the owner's table with this seat's rows. 5. Then a fifth reader reads this seat's cures. D6 is not this seat's.
