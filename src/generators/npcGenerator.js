@@ -16,7 +16,7 @@ import { getUpgradeOpportunities, mandatedRoleCandidate } from './economicGenera
 import { random as _rng, pick as ctxPick, getActiveRng } from '../kernel/rngContext.js';
 import { drawUnique } from './hookVariety.js';
 import { themeOfText, UNTYPED } from '../domain/hookThemes.js';
-import { disambiguateNPCDisplayNames } from './npcDisplayNames.js'; import { makeName } from './people/nameMaker.js'; // NAME FORMS BUILD 2 (unit 4): a person's name by the culture's own rule; one line, so no cited line moves
+import { disambiguateNPCDisplayNames } from './npcDisplayNames.js'; import { makeName, townNameYielding } from './people/nameMaker.js'; // NAME FORMS BUILD 2 (unit 4): a person's name by the culture's own rule; one line, so no cited line moves
 import { resolveGenerationWorldLaw } from './generationContext.js';
 import { legacyMassRange } from '../domain/density/densityLaw.js'; import { defenceRoleGate } from '../domain/defense/defenseFacts.js'; import { crimeHasThievesGuild, crimeSignalOf, withoutCriminalGuild } from '../domain/crimeSignal.js'; // R6 (and F4 unit 3): one line, so no cited line moves
 import { generateFactionLeaderSecret, noteSecretSource, withoutMarketWords } from './npc/factionLeaderSecret.js'; import { drawDeclared, lineText, resolveSibling } from '../domain/facts/drawDeclared.js'; import { birthFactsOf, factsOf } from '../domain/facts/factsOf.js'; // F5, F10, CENSUS-1c, CENSUS-4f: one line, so no cited line moves
@@ -1303,9 +1303,9 @@ export const generateNPCs = (
 // and CENSUS-1f's declared facts (the tier and the government) into createTieProseDraw.
 
 // generateSettlementName
-export const generateSettlementName = (r = 'germanic') => {
+export const generateSettlementName = (r = 'germanic', cast = null) => { // NAME FORMS BUILD 3 (N-33 point 4): handed the cast, the town's name yields to an origin a person bears, with no draw more
   const prefixData = NAMING_DATA[resolveNameCulture(r)] || NAMING_DATA.germanic; const suffixData = NAMING_DATA[r === 'mixed' ? resolveNameCulture(r) : resolveNameCulture(r)] || prefixData; // LANDING-R2: one line, so the merged file meets rung 1's banked ceiling (1287)
-  return `${prefixData.settlementPrefixes[Math.floor(_rng() * prefixData.settlementPrefixes.length)]}${suffixData.settlementSuffixes[Math.floor(_rng() * suffixData.settlementSuffixes.length)]}`;
+  const i = Math.floor(_rng() * prefixData.settlementPrefixes.length); const j = Math.floor(_rng() * suffixData.settlementSuffixes.length); return townNameYielding(prefixData.settlementPrefixes, suffixData.settlementSuffixes, i, j, String(r), cast); // today's two draws, in today's order
 };
 
 /**

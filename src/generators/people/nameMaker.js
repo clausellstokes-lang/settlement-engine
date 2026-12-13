@@ -250,3 +250,48 @@ export function townNameLedger(cards = [], seats = []) {
 export function governingSeatOf(culture, governing, rows = NAME_FORM_ROWS) {
   return governing ? seatsFor(culture, [String(governing)], rows).get(String(governing)) || null : null;
 }
+
+/**
+ * THE PLACES THE TOWN'S PEOPLE ARE SAID TO COME FROM (N-27 point 5 (b)): every second part of a cast's names read back to a
+ * place of the culture's origin pools (the woman's "-in" and the origin's "-er" or "-r" set aside), lower-case. A culture with no
+ * row bears no origin, so the set is empty and today's town name stands byte for byte.
+ * @param {string} culture @param {Iterable<{ name?: unknown } | null | undefined> | null | undefined} cast
+ * @param {Readonly<Record<string, NameFormRow>>} [rows]
+ * @returns {Set<string>}
+ */
+export function originPlacesOf(culture, cast, rows = NAME_FORM_ROWS) {
+  /** @type {Set<string>} */ const out = new Set();
+  const row = rows[culture];
+  if (!row || !cast) return out;
+  const places = new Set(row.pools.originPrefixes.flatMap((/** @type {string} */ p) => row.pools.originEndings.map((/** @type {string} */ e) => `${p}${e}`.toLowerCase())));
+  for (const card of cast) {
+    const second = readNameParts(String(card?.name || '').replace(/\s+\([^()]*\)$/, '')).second;
+    if (!second) continue;
+    const bare = second.toLowerCase().replace(/in$/, '');
+    for (const place of [bare.replace(/er$/, ''), bare.replace(/r$/, '')]) if (places.has(place)) out.add(place);
+  }
+  return out;
+}
+
+/**
+ * THE TOWN'S NAME YIELDS (N-27 point 5 (b), N-33 point 4): the name today's two draws picked, unless a person of the cast is
+ * said to come from a place of that name; then the next pair in the culture's own order (the suffix's, then the prefix's) that
+ * no person is said to come from. No draw more: the caller has spent today's two, and the people keep their names.
+ * @param {ReadonlyArray<string>} prefixes @param {ReadonlyArray<string>} suffixes
+ * @param {number} i @param {number} j the indices today's two draws picked
+ * @param {string} culture @param {Iterable<{ name?: unknown } | null | undefined> | null | undefined} cast
+ * @param {Readonly<Record<string, NameFormRow>>} [rows]
+ * @returns {string}
+ */
+export function townNameYielding(prefixes, suffixes, i, j, culture, cast, rows = NAME_FORM_ROWS) {
+  const drawn = `${prefixes[i]}${suffixes[j]}`;
+  const borne = originPlacesOf(culture, cast, rows);
+  if (!borne.has(drawn.toLowerCase())) return drawn;
+  const n = prefixes.length * suffixes.length;
+  for (let k = 1; k < n; k += 1) {
+    const at = (i * suffixes.length + j + k) % n;
+    const name = `${prefixes[Math.floor(at / suffixes.length)]}${suffixes[at % suffixes.length]}`;
+    if (!borne.has(name.toLowerCase())) return name;
+  }
+  return drawn;
+}

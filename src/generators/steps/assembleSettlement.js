@@ -129,7 +129,7 @@ registerStep('assembleSettlement', {
   // keeping the mint here, immediately before the settlement literal, preserves
   // its exact draw position — nothing between the ctx destructure and the literal
   // consumes rng, so the customName short-circuit and draw order are unchanged.
-  const settlementName = (effectiveConfig.customName?.trim()) || generateSettlementName(culture);
+  const settlementName = (effectiveConfig.customName?.trim()) || generateSettlementName(culture, npcs); // NAME FORMS BUILD 3 (N-33 point 4, the one line granted): the town's name yields to an origin the cast bears; a custom or held name never yields
 
   const settlement = {
     name: settlementName,
