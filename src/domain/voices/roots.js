@@ -192,16 +192,16 @@ const WHY_WORDS = Object.freeze({ work: 'for work', 'fresh-start': 'for a fresh 
  * @type {Readonly<Record<string, ReadonlyArray<(r: Roots) => string>>>}
  */
 export const ROOTS_WORDINGS = Object.freeze({
-  'old-family': Object.freeze([() => 'Of an old family here.', () => 'Family here for generations.', () => 'Old family in the place.']),
-  'born-here': Object.freeze([() => 'Born here.', () => 'Born and raised here.', () => 'Local born.']),
-  'came-child': Object.freeze([(r) => `Came here as a child, ${yearsAgoWords(/** @type {number} */ (r.years))}.`,
-    (r) => `Brought here young, ${yearsAgoWords(/** @type {number} */ (r.years))}.`, () => 'Grew up here; came as a child.']),
-  founding: Object.freeze([(r) => `Came with the founding, ${yearsAgoWords(/** @type {number} */ (r.years))}.`,
-    (r) => `One of the first settlers, ${yearsAgoWords(/** @type {number} */ (r.years))}.`, () => 'Here since the founding.']),
-  'came-grown': Object.freeze([
+  'old-family': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([() => 'Of an old family here.', () => 'Family here for generations.', () => 'Old family in the place.'])),
+  'born-here': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([() => 'Born here.', () => 'Born and raised here.', () => 'Local born.'])),
+  'came-child': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([(r) => `Came here as a child, ${yearsAgoWords(/** @type {number} */ (r.years))}.`,
+    (r) => `Brought here young, ${yearsAgoWords(/** @type {number} */ (r.years))}.`, () => 'Grew up here; came as a child.'])),
+  founding: Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([(r) => `Came with the founding, ${yearsAgoWords(/** @type {number} */ (r.years))}.`,
+    (r) => `One of the first settlers, ${yearsAgoWords(/** @type {number} */ (r.years))}.`, () => 'Here since the founding.'])),
+  'came-grown': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([
     (r) => `Came ${HOW_WORDS[/** @type {keyof typeof HOW_WORDS} */ (r.how)]} ${WHY_WORDS[/** @type {keyof typeof WHY_WORDS} */ (r.why)]}, ${yearsAgoWords(/** @type {number} */ (r.years))}.`,
     (r) => `Arrived ${HOW_WORDS[/** @type {keyof typeof HOW_WORDS} */ (r.how)]} ${yearsAgoWords(/** @type {number} */ (r.years))}, ${WHY_WORDS[/** @type {keyof typeof WHY_WORDS} */ (r.why)]}.`,
-  ]),
+  ])),
 });
 
 /**
