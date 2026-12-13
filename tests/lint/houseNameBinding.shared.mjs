@@ -13,9 +13,17 @@
  * that house's own shelves in the catalogue (`institutionalCatalog.js`, the tiers its stored name stands at). A line in
  * any other file, or in one of the three under no house the catalogue knows, binds to nothing and is read as today.
  *
- * Pure: reads only the source it is handed and the catalogue.
+ * N-41 point 4 (d), SIGNED IN ADVANCE WITHIN FOUR BOUNDS by the chair on 2026-12-13 (NAMES ROWS BUILD 4 builds it): A LINE
+ * BOUND TO A HOUSE IS ANSWERED FOR THE THING THE FACTS' OWN HOME SAYS STANDS WHERE THAT HOUSE STANDS (`thingsStandingWith`).
+ * The binding asks the facts' home (`factsOf`, each registered thing's own reader of absence) whether a town holding that
+ * house alone has the thing, where a town holding nothing has it not; it keeps no list of names of its own. A name's own
+ * cell (the first file) is judged as today: a name never answers for itself.
+ *
+ * Pure: reads only the source it is handed, the catalogue, and the facts' home over a town it makes.
  */
 import { INSTITUTION_TIERS, faceRows, institutionalCatalog } from '../../src/data/institutionalCatalog.js';
+import { factsOf } from '../../src/domain/facts/factsOf.js';
+import { NEW_WORDS, NEW_WORD_IDS, THINGS, THING_IDS } from '../../src/domain/facts/registeredWords.js';
 
 export const HOUSE_NAME_FILES = Object.freeze(['src/data/houseNamesByCulture.js', 'src/data/houseNameLinesByCulture.js', 'src/data/houseRoleWordsByCulture.js']);
 export const isHouseNameFile = (/** @type {string} */ rel) => HOUSE_NAME_FILES.includes(rel);
@@ -27,6 +35,30 @@ export const shelvesOf = (name) => INSTITUTION_TIERS.filter((t) => Object.values
 export function bandOfHouses(names) {
   const at = names.flatMap(shelvesOf).map((t) => INSTITUTION_TIERS.indexOf(t));
   return at.length ? { lo: Math.min(...at), hi: Math.max(...at), lowest: INSTITUTION_TIERS[Math.min(...at)] } : null;
+}
+
+/** Every registered thing with its own reader of absence: the walker's things and the new words of kind thing. */
+const THINGS_READ = Object.freeze([
+  ...THING_IDS.map((id) => /** @type {[string, any]} */ ([id, THINGS[id]])),
+  ...NEW_WORD_IDS.filter((id) => NEW_WORDS[id].kind === 'thing').map((id) => /** @type {[string, any]} */ ([id, NEW_WORDS[id]])),
+].filter(([, w]) => typeof w.absent === 'function'));
+
+/** The things the facts' home says stand in a town holding these houses alone. @param {string[]} names @returns {string[]} */
+const standingIn = (names) => {
+  const facts = factsOf({ institutions: names.map((name) => ({ name })) });
+  return THINGS_READ.filter(([, w]) => { try { return !w.absent(facts, names); } catch { return false; } }).map(([id]) => id);
+};
+
+/**
+ * N-41 point 4 (d): the things a line of the second or third file is answered for because the facts' own home says they
+ * stand where its house stands: those a town holding that house alone has, and a town holding nothing has not. A name's own
+ * cell (the first file) is judged as today, by the things its stored name names. [] for any other file.
+ * @param {string} rel @param {string[]} houses the houses the line is bound to (`housesOfLiteral`) @returns {string[]}
+ */
+export function thingsStandingWith(rel, houses) {
+  if (!isHouseNameFile(rel) || rel === HOUSE_NAME_FILES[0] || !houses.length) return [];
+  const none = new Set(standingIn([]));
+  return [...new Set(houses.flatMap((h) => standingIn([h]).filter((id) => !none.has(id))))];
 }
 
 /**
