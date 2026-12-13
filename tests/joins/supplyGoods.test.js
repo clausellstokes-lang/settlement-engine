@@ -229,7 +229,8 @@ describe('supplyGoods (f): the 25 raw inputs that met no maker each have an entr
 describe('supplyGoods (g): the printed name', () => {
   test.each(Object.entries(SUPPLY_GOODS).map(([k, g]) => [k, g.name]))('%s prints "%s"', (_k, name) => {
     expect(name).toBe(name.trim());
-    expect(name).not.toMatch(/\band\b|[()+/&,]/);
+    expect(name.length, 'the printed name').toBeGreaterThan(0);
+    expect(name).not.toMatch(/\band\b|[()+/&,]/); // anchored: the line above proves name holds a printed name to be searched
     expect(name[0]).toBe(name[0].toUpperCase());
     expect(name.slice(1)).toBe(name.slice(1).toLowerCase());
   });

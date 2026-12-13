@@ -82,7 +82,7 @@ describe('supplyRecipes: the shape of a recipe (R1 to R4, R6, R8 to R10)', () =>
       expect(fields.filter((f) => !['ruling', 'wins', 'uses', 'tradeHouse', 'deposit', 'ownUse', 'wants', 'toOrder'].includes(f)), 'R6: exactly the closed fields, no source').toEqual(['doesWorkOf', 'facts', 'makes', 'needs']);
       if ('deposit' in r) { expect(r.deposit, 'deposit: true or absent').toBe(true); expect((r.wins ?? []).length, 'deposit only with wins').toBeGreaterThan(0); }
       if ('ownUse' in r) expect(r.ownUse, 'ownUse: true or absent').toBe(true);
-      if ('toOrder' in r) { expect(r.toOrder.length, 'toOrder: one good at least').toBeGreaterThan(0); expect(Object.isFrozen(r.toOrder)).toBe(true); for (const g of r.toOrder) { expect(carried(g), `toOrder: ${g} carried`).toBe(true); expect(r.makes, `toOrder: ${g} not also its trade`).not.toContain(g); } }
+      if ('toOrder' in r) { expect(r.toOrder.length, 'toOrder: one good at least').toBeGreaterThan(0); expect(Object.isFrozen(r.toOrder)).toBe(true); for (const g of r.toOrder) { expect(carried(g), `toOrder: ${g} carried`).toBe(true); expect(r.makes, `toOrder: ${g} not also its trade`).not.toContain(g); } } // anchored: the clauses before it prove g is a carried good the recipe holds to order
       const wants = r.wants ?? [];
       expect(wants.length, 'three wants at most').toBeLessThanOrEqual(3);
       for (const w of wants) { expect(w.length).toBeGreaterThan(0); for (const g of w) expect(SUPPLY_GOODS[g], `want: ${g}`).toBeDefined(); }
@@ -155,7 +155,7 @@ describe('supplyRecipes: the rulings of G2b batch 1 (E-94 point 5)', () => {
     const PRAYER = ['cathedral_10_000_only', 'great_cathedral', 'major_monasteries_5_10', 'monastery_or_friary', 'multiple_monasteries', 'parish_church', 'parish_churches_10_30', 'parish_churches_2_5', 'parish_churches_50_100', 'priest_resident'];
     const wanting = ENTRIES.filter(([, r]) => r.wants).map(([id]) => id).sort();
     expect(wanting).toEqual([...PRAYER, ...Object.keys(K_WANTS)].sort());
-    for (const id of PRAYER) { expect(SUPPLY_RECIPES[id].wants, id).toEqual([['candles'], ['incense']]); expect((SUPPLY_RECIPES[id].uses ?? []).flat(), id).not.toContain('candles'); }
+    for (const id of PRAYER) { expect(SUPPLY_RECIPES[id].wants, id).toEqual([['candles'], ['incense']]); expect((SUPPLY_RECIPES[id].uses ?? []).flat(), id).not.toContain('candles'); } // anchored: the clause before it proves the candles stand in the recipe, as a want
   });
   test('no house of crime makes a carried good', () => {
     expect(ENTRIES.filter(([, r]) => r.makes.includes('crime') && r.makes.some(carried)).map(([id]) => id)).toEqual([]);
@@ -236,7 +236,8 @@ describe('supplyRecipes: UNIT K\'S ROWS, as the chair ruled list K (E-107 point 
     expect(SUPPLY_RECIPES.smelter.makes).toEqual(['bar_iron']); // list W (16:48 UTC): pig iron struck, "raw ore to refined metal"
     expect(SUPPLY_RECIPES.beekeeper.makes).toEqual(['beeswax']); // list G (16:48 UTC): beeswax, not candles of its category
     expect(SUPPLY_RECIPES.dyer.makes).toEqual(['finished_cloth']);
-    for (const id of ['apothecary', 'apothecary_established', 'apothecary_district']) expect(SUPPLY_RECIPES[id].makes, id).not.toContain('reagents');
+    for (const id of ['apothecary', 'apothecary_established', 'apothecary_district']) expect(SUPPLY_RECIPES[id].makes.length, id).toBeGreaterThan(0);
+    for (const id of ['apothecary', 'apothecary_established', 'apothecary_district']) expect(SUPPLY_RECIPES[id].makes, id).not.toContain('reagents'); // anchored: the line above proves each apothecary makes goods to be searched
   });
 });
 
@@ -397,7 +398,8 @@ describe('supplyRecipes: LIST G, A GROUND GIVES RAW GOODS AND CONDITIONS ONLY (E
   test('the rows as ruled: dairy and rare texts raw; beeswax the beekeeper\'s; the node gives no reagents; the precious ground gives ore; the marsh gives feathers', () => {
     expect(SUPPLY_GOODS.dairy.kind).toBe('raw');
     expect(SUPPLY_GOODS.rare_texts.kind).toBe('raw');
-    expect(SUPPLY_GROUNDS.foraging_areas.gives).not.toContain('beeswax');
+    expect(SUPPLY_GROUNDS.foraging_areas.gives.length).toBeGreaterThan(0);
+    expect(SUPPLY_GROUNDS.foraging_areas.gives).not.toContain('beeswax'); // anchored: the line above proves the foraging ground gives goods to be searched
     expect(SUPPLY_RECIPES.beekeeper.makes).toEqual(['beeswax']);
     expect(SUPPLY_GROUNDS.magical_node.gives).toEqual(['ley_line', 'arcane_energy']);
     expect(SUPPLY_GROUNDS.precious_metals.gives).toEqual(['precious_ore']);

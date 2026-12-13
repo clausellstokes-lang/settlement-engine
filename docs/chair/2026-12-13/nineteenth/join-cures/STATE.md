@@ -18,9 +18,9 @@ joiner's joined-tree figures).
 |---|---|---|
 | 1, the first page's weight | BUILT | `0dd3c2cf05` (pushed 19:01 UTC) |
 | 2, the supply account's file in two registers | BUILT | `9c572e9ab2` (pushed) |
-| 3, the park-debt arm | BUILT | this push |
-| 4, the anchors | next | |
-| 5, the Foundry journal's case | | |
+| 3, the park-debt arm | BUILT | `8318352dbb` (pushed) |
+| 4, the anchors | BUILT | this push |
+| 5, the Foundry journal's case | next | |
 | 6, the render test's clock | | |
 | 7, the twelve not classed (a measure) | | |
 
@@ -121,6 +121,24 @@ every recipe inside one test `every recipe, each by its id` through `tests/helpe
 | `tests/lint/seedLoopTotality.walker.test.js` | | green | |
 | the walker's other cases | the census arm red (held) | the census arm red (held), 4,227 | |
 
+### UNIT 4: THE THIRTEEN ANCHORS
+
+Each site takes the anchor the model `0ff98235fa` takes: a one-line `// anchored:` marker on the assertion naming the
+positive it rests on; where the test held no positive on the same subject, one positive line above it reading that
+subject. No assertion weakened, moved or removed.
+
+| file | sites | anchors | positives added |
+|---|---|---|---|
+| `tests/domain/supply/supplyAccount.test.js` | 7 (one line holds 2) | 6 markers | 1: the households' `finished` need names goods |
+| `tests/joins/supplyRecipes.test.js` | 4 | 4 markers | 2: each apothecary makes goods; the foraging ground gives goods |
+| `tests/joins/supplyGoods.test.js` | 1 | 1 marker | 1: the printed name is not empty |
+| `tests/generators/depositWithholding.test.js` | 1 | 1 marker | 1: the born town has houses |
+
+| arm | before | after | plant (the new markers stripped from 11 of the 12 lines) |
+|---|---|---|---|
+| `negativeAssertionAnchor.walker`, "no NEW un-anchored negative" and "the generation-facing quarantine is EXACT" | 2 red | GREEN | 2 red; the four files' sha256 equal after |
+| the four files | green, 469 tests with the walker | green, 469 | |
+
 ## FOR THE OWNER'S SIGNING (nothing recorded by this seat)
 
 | figure | old | new | held by |
@@ -139,6 +157,7 @@ every recipe inside one test `every recipe, each by its id` through `tests/helpe
 | unit | files | what a merge must keep |
 |---|---|---|
 | 1 | `vite.config.js` (four rows at the end of ENGINE_SHARED_DOMAIN_EXCISIONS); `tests/build/supplyTablesLazy.test.js` (new) | the four rows; a file new to `src/domain/supply/` that a generator imports also joins the list, or supplyTablesLazy reds |
+| 4 | the four test files of the table under UNIT 4 | each marker and positive; a merge that takes a supply lane's own copy of one of these files returns its bare negatives |
 | 3 | `tests/joins/supplyRecipes.test.js` (the one `test.each` made a parameterless test through `seedFailures.js`) | no `each`/`for` back in that file; a merge that takes the supply lane's own copy of the file returns the 107th |
 | 2 | `src/domain/goods.schema.js` (one roster row); `src/domain/magicReliance.js` (`chainMagicallySustained`, new); `src/domain/supply/supplyTownInputs.js` (calls it) | the row; the call (a name test of the magic family in that file reds the fact layers' READERS arm) |
 
@@ -150,6 +169,7 @@ every recipe inside one test `every recipe, each by its id` through `tests/helpe
 - UNIT 2. GUARANTEE: `supplyTownInputs.js` stands in the goods roster as the tree derives it, and reads no homed fact by
   a name test of its own. ARMS: vendorPdfLazy's roster arm; factLayers.walker's READERS arm (red on the look's held
   `ConfigurationPanel.jsx` alone).
+- UNIT 4. GUARANTEE: no bare negative assertion in the four files; each rests on a positive. ARM: the anchors walker.
 - UNIT 3. GUARANTEE: no more files park on `each` alone than the ceiling, 106; supplyRecipes is credited. ARM: the
   lighting walker's park-debt arm.
 
@@ -158,5 +178,5 @@ every recipe inside one test `every recipe, each by its id` through `tests/helpe
 1. Clone whole, `npm ci`, check out `lane/join-cures-2026-12-13` at its remote tip. Read COMMON-NINETEENTH.md, the start
    file, the chair's entries N-59 point 3, N-60 point 1, N-66, N-67 and every newer entry naming this seat, then this STATE.
 2. Units BUILT are in the table above. Go on at the first unit not BUILT, in the start file's order.
-3. Unit 4: thirteen anchors (supplyAccount 7, supplyRecipes 4, supplyGoods 1, depositWithholding 1), the model the
-   commit `0ff98235fa`; `tests/lint/negativeAssertionAnchor.walker.test.js` green after.
+3. Unit 5: the Foundry journal's case, MEASURED FIRST and the table sent by message before any cure (the start file's
+   unit 5).
