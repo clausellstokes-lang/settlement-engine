@@ -90,7 +90,7 @@ export const HOUSE_NAME_CELLS = Object.freeze({
   'Caravan masters\' exchange': Object.freeze({ east_asian: S, south_asian: S, arabic: S, mesoamerican: S, steppe: S }),
   'Carriers\' hiring hall': Object.freeze({ east_asian: S, south_asian: S, arabic: S, mesoamerican: S, steppe: S }),
   'Carriers\' guild': Object.freeze({ east_asian: S, south_asian: S, arabic: W, mesoamerican: W, steppe: W }),
-  'Pack animal trader': Object.freeze({ east_asian: S, south_asian: S, arabic: S, mesoamerican: X, steppe: S }),
+  'Pack animal trader': Object.freeze({ east_asian: S, south_asian: S, arabic: S, mesoamerican: N('Porters\' hall'), steppe: S }),
   'Stable yard': Object.freeze({ east_asian: S, south_asian: S, arabic: S, mesoamerican: X, steppe: S }),
   'Stable master': Object.freeze({ east_asian: S, south_asian: S, arabic: S, mesoamerican: X, steppe: S }),
   'Stable district': Object.freeze({ east_asian: S, south_asian: S, arabic: S, mesoamerican: X, steppe: S }),
@@ -324,11 +324,12 @@ export const HOUSE_NAME_CELLS = Object.freeze({
 
 /** The cultures whose NEW and RULED cells wait whole: unit 5 builds them one culture a commit, in the order South-Asian-,
  * East-Asian-, Arabic-, Mesoamerican-, Steppe-inspired (START-NAMES-BUILD-2 step 5 (b)). */
-export const NOT_YET_BUILT = Object.freeze(['mesoamerican', 'steppe']);
+export const NOT_YET_BUILT = Object.freeze(['steppe']);
 
 const LEAF_TEST = "the leaf's test, churchLinesElsewhere.test.js, N-8 point 4 (c): two rows never print one name in one culture (a STOP sent to the chair, 2026-12-13)";
 const CREMATION = "the South Asian cremation rungs: the names' builder's step 6 (START-NAMES-ROWS-BUILD-1 point 5)";
 const WALKER_AFTER = "presumedThings.walker, ARM 1, after the walkers' amendment (N-31 point 6): its twin \"a permanent underground market\" names the thing market, which its house's stored name does not answer for the books";
+const WALKER_THINGS = "presumedThings.walker, ARM 1: its twins (or its face) name a thing (temple, clergy) that its house's stored name does not answer for the books; it waits as the East-Asian-inspired Black market bazaar does";
 const LINES = 'its lines: a line carries the word the new name leaves, and no ruled phrase makes it true (START-NAMES-BUILD-2 step 5 (b); twins proposed to the chair)';
 
 /** A NEW or RULED cell that waits, by culture and stored name, with its reason. It prints as today.
@@ -377,11 +378,21 @@ export const WAITING = Object.freeze({
     'Colosseum/arena': LINES,
   }),
   mesoamerican: Object.freeze({
-    'Alehouse': LEAF_TEST,
-    'Ale house': LEAF_TEST,
-    'Parish churches (2-5)': LEAF_TEST,
-    'Parish churches (10-30)': LEAF_TEST,
-    'Parish churches (50-100+)': LEAF_TEST,
+    'Alehouse': LINES,
+    'Ale house': LINES,
+    'Pack animal trader': 'N-31 point 5 (c): "Porters\' hall" waits on its lines (the house\'s lines speak of beasts); its face prints "the pack-animal trader" (N-30 point 5 (b))',
+    'Market square': LINES,
+    'Multiple market squares': LINES,
+    'Vintner': LINES,
+    'Burial grounds and charnel house': LINES,
+    'Bardic college': LINES,
+    'Gladiatorial school': LINES,
+    'Colosseum/arena': LINES,
+    'Multiple courthouses': WALKER_THINGS,
+    'Multiple court buildings': WALKER_THINGS,
+    'Monastery or friary': WALKER_THINGS,
+    'Multiple monasteries': WALKER_THINGS,
+    'Major monasteries (5-10)': 'N-30 point 3 (d): its stored name names nothing the books know, so its priests are unanswered; it waits by name',
     'Shipyard': 'N-20 point 11 (d): the Canoe yard waits on its lines and prints as today',
   }),
   steppe: Object.freeze({
@@ -475,6 +486,32 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Brothel (red light district)': /\bred[- ]light\b/i,
     'Red light district': /\bred[- ]light\b/i,
   }),
+  mesoamerican: Object.freeze({
+    'International trade center': /\binternational merchant\b/i,
+    'Barge and river transport company': /\bbarges\b/i,
+    'Public bathhouse': /\b(with heated water|hot and cold baths|in the bathhouse|heated water for communal bathing|fed with heated water|heated communal baths|a public bathhouse with hot water)\b/i,
+    'Cobbler': /\b(shoes and boots|boot repair|working shoes and boots|custom boots)\b|\bShoes \(standard\)/i,
+    'Cobbler\'s guild': /\b(shoemakers|boots, shoes, and sandals|cobblers)\b/i,
+    'Access to parish church': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish church': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (2-5)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (10-30)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (50-100+)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
+    'Lord\'s steward': /\b(collects rents|the rents|takes in rent|rental rolls|manor authority|the manor's|bound village)\b/i,
+    'Town council': /\b(a council of prominent citizens|a loose council of leading citizens|the town's notables gather|market charter|the charter, rolls, and civic archive)\b/i,
+    'Advanced water infrastructure': /\bstandpipes\b/i,
+    'Town hall': /\bbefore a magistrate\b/i,
+    'City hall': /\b(lower magistrates|impressive civic building)\b/i,
+    'Courthouse': /\b(borough court|the borough's court)\b/i,
+    'Small prison/stocks': /\b(stocks and pillory|stocks to shame them)\b/i,
+    'Workhouse': /\bworkhouses?\b/i,
+    'Free company hall': /\bfree compan\w*/i,
+    'Rookery': /\brook\w*\b/i,
+    'Black market bazaar': /\bunderground bazaar\b/i,
+    'Opera house': /\bopera\b/i,
+    'Brothel (red light district)': /\bred[- ]light\b/i,
+    'Red light district': /\bred[- ]light\b/i,
+  }),
 });
 
 /** A face's role word that follows a built row, by culture and the stored title (the readers' faces as N-20 point 11
@@ -503,6 +540,16 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the impresario': 'the master of the hall',
     'the lord\'s appointee': 'the emir\'s appointee',
     'the magistrate': 'the judge',
+    'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
+  mesoamerican: Object.freeze({
+    'the barge master': 'the canoe master',
+    'the cobbler': 'the sandal-maker',
+    'the horse-coper': 'the pack-animal trader',
+    'the impresario': 'the master of the hall',
+    'the magistrate': 'the judge',
+    'the reeve': 'the tribute collector',
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
   }),

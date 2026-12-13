@@ -216,4 +216,93 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own prayer hall'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own prayer hall'),
   ]),
+  mesoamerican: Object.freeze([
+    // Lord's steward
+    twin(/\bcollects rents\b/g, 'collects tribute'),
+    twin(/\bCollects rents\b/g, 'Collects tribute'),
+    twin(/\bthe rents\b/g, 'the tribute'),
+    twin(/\bThe rents\b/g, 'The tribute'),
+    twin(/\btakes in rent\b/g, 'takes in tribute'),
+    twin(/\bTakes in rent\b/g, 'Takes in tribute'),
+    twin(/\brental rolls\b/g, 'tribute rolls'),
+    twin(/\bRental rolls\b/g, 'Tribute rolls'),
+    twin(/\bmanor authority\b/g, 'the lord\'s authority'),
+    twin(/\bManor authority\b/g, 'The lord\'s authority'),
+    twin(/\b(pressing|holds) the manor's\b/g, '$1 the lord\'s'),
+    twin(/\bbound village\b/g, 'village bound in tribute'),
+    twin(/\bBound village\b/g, 'Village bound in tribute'),
+    // Town council
+    twin(/\bA council of prominent citizens\b/g, 'A council of the ward heads'),
+    twin(/\bA loose council of leading citizens\b/g, 'A loose council of the ward heads'),
+    twin(/\bThe town's notables gather\b/g, 'The ward heads gather'),
+    twin(/\bMarket charter\b/g, 'Market stalls'),
+    twin(/\bthe charter, rolls, and civic archive\b/g, 'the painted rolls and the town\'s records'),
+    twin(/\bThe charter, rolls, and civic archive\b/g, 'The painted rolls and the town\'s records'),
+    // Town hall
+    twin(/\bbefore a magistrate\b/g, 'before a judge'),
+    twin(/\bBefore a magistrate\b/g, 'Before a judge'),
+    // City hall
+    twin(/\blower magistrates\b/g, 'lower judges'),
+    twin(/\bLower magistrates\b/g, 'Lower judges'),
+    twin(/\bimpressive civic building\b/g, 'the great council house of the city'),
+    twin(/\bImpressive civic building\b/g, 'The great council house of the city'),
+    // Courthouse
+    twin(/\ba borough court\b/g, 'the judge\'s court'),
+    twin(/\bA borough court\b/g, 'The judge\'s court'),
+    twin(/\bborough court\b/g, 'the judge\'s court'),
+    twin(/\bBorough court\b/g, 'The judge\'s court'),
+    twin(/\bthe borough's court\b/g, 'the judge\'s court'),
+    twin(/\bThe borough's court\b/g, 'The judge\'s court'),
+    // Small prison/stocks
+    twin(/\bstocks and pillory\b/g, 'shaming in the plaza'),
+    twin(/\bStocks and pillory\b/g, 'Shaming in the plaza'),
+    twin(/\bstocks to shame them\b/g, 'the plaza to shame them'),
+    twin(/\bStocks to shame them\b/g, 'The plaza to shame them'),
+    // Advanced water infrastructure
+    twin(/\bstandpipes\b/g, 'reservoirs'),
+    twin(/\bStandpipes\b/g, 'Reservoirs'),
+    // International trade center
+    twin(/\binternational merchant\b/g, 'far-travelling merchant'),
+    twin(/\bInternational merchant\b/g, 'Far-travelling merchant'),
+    // Public bathhouse
+    twin(/\bfed with heated water\b/g, 'heated by hot stones'),
+    twin(/\bFed with heated water\b/g, 'Heated by hot stones'),
+    twin(/\bwith heated water\b/g, 'with steam from heated stones'),
+    twin(/\bWith heated water\b/g, 'With steam from heated stones'),
+    twin(/\bhot and cold baths\b/g, 'steam and cold baths'),
+    twin(/\bHot and cold baths\b/g, 'Steam and cold baths'),
+    twin(/\bin the bathhouse\b/g, 'in the sweat bath'),
+    twin(/\bIn the bathhouse\b/g, 'In the sweat bath'),
+    twin(/\bHeated water for communal bathing\b/g, 'Steam from heated stones for communal bathing'),
+    twin(/\bHeated communal baths\b/g, 'Communal sweat baths'),
+    twin(/\bA public bathhouse with hot water\b/g, 'A public sweat bath'),
+    // Barge and river transport company
+    twin(/\briver barges\b/g, 'river canoes'),
+    twin(/\bRiver barges\b/g, 'River canoes'),
+    twin(/\bpassenger barges\b/g, 'passenger canoes'),
+    // Cobbler
+    twin(/\bshoes and boots\b/g, 'sandals'),
+    twin(/\bShoes and boots\b/g, 'Sandals'),
+    twin(/\bBoot repair\b/g, 'Sandal repair'),
+    twin(/\bShoes \(standard\)/g, 'Sandals (standard)'),
+    twin(/\bWorking shoes and boots\b/g, 'Working sandals'),
+    twin(/\bCustom boots\b/g, 'Custom sandals'),
+    // Cobbler's guild
+    twin(/\bshoemakers producing boots, shoes, and sandals\b/g, 'sandal-makers producing sandals of hide and fibre'),
+    twin(/\bShoemakers producing boots, shoes, and sandals\b/g, 'Sandal-makers producing sandals of hide and fibre'),
+    twin(/\bshoemakers\b/g, 'sandal-makers'),
+    twin(/\bShoemakers\b/g, 'Sandal-makers'),
+    twin(/\bboots, shoes, and sandals\b/g, 'sandals of hide and fibre'),
+    twin(/\bBoots, shoes, and sandals\b/g, 'Sandals of hide and fibre'),
+    twin(/\bOrganised cobblers\b/g, 'Organised sandal-makers'),
+    // Black market bazaar
+    twin(/\bunderground bazaar\b/g, 'underground market'),
+    twin(/\bUnderground bazaar\b/g, 'Underground market'),
+    // Parish churches (2-5)
+    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed temple records'),
+    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed temple records'),
+    // Parish churches (50-100+)
+    twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own temple'),
+    twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
+  ]),
 });

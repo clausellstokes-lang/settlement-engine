@@ -44,4 +44,14 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
   }),
+  mesoamerican: Object.freeze({
+    'the barge master': 'the canoe master',
+    'the cobbler': 'the sandal-maker',
+    'the horse-coper': 'the pack-animal trader',
+    'the impresario': 'the master of the hall',
+    'the magistrate': 'the judge',
+    'the reeve': 'the tribute collector',
+    'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
 });
