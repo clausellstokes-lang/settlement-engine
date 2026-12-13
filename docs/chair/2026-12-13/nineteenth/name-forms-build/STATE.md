@@ -114,6 +114,14 @@ beside tip, the base from a clean worktree outside the repository with `node_mod
      the crisis secrets (`qualifiedPossessives`), whose later mention now follows the reader.
    - WHAT MOVES: the generator golden master, the goal hashes, the dossier prose manifest and the pins of (1f): name each
      red by file with its count, old beside new for ten people a tier, FOR THE CHAIR'S SIGNING; take none again.
+   - THE CHAIR'S WORD OF 08:32 UTC (N-20 carries it), on NAME FORMS CHECK 1's finds, AMENDS TWO GERMANIC ROWS: G7, the
+     sovereign, bears the given name alone under the title, no "von" and no seat; a number after the given name for half
+     the kings ("Konrad III"), none for the other half, none for a queen; the ruler's kin are G6; the one-name guards do
+     not hold the sovereign; a later mention is the given name with its number. A WOMAN'S "-in" at every tier, on G1,
+     G3, G5 and G8, for three in ten of the women of such a byname, by a keyed hash; what kin share is the stem. Named
+     and not built: the woman's genitive "-s" and the Low German "-sche". The reader of unit 3 already reads both
+     ("Konrad III": given and number, printed whole; "Grete Muellerin" as given and second). A row the check names later
+     is amended by such a message and taken as a commit of its own; no culture waits for the check.
    - The Germanic-inspired authored words (about 70 trade names, the seats' and origins' rule) go to the chair in one
      table with the push, each searched for a modern derogatory sense first, and STATE says how.
 2. UNIT 5, the five others one a commit (Norse, Celtic, Slavic, Latin, Greek), as the report and N-18 point 5 word them.
