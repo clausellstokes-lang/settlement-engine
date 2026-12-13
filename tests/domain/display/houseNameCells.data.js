@@ -335,11 +335,10 @@ const LINES = 'its lines: a line carries the word the new name leaves, and no ru
  * @type {Readonly<Record<string, Readonly<Record<string, string>>>>} */
 export const WAITING = Object.freeze({
   east_asian: Object.freeze({
-    'Alehouse': LEAF_TEST,
-    'Ale house': LEAF_TEST,
-    'Parish churches (2-5)': LEAF_TEST,
-    'Parish churches (10-30)': LEAF_TEST,
-    'Parish churches (50-100+)': LEAF_TEST,
+    'Alehouse': LINES,
+    'Ale house': LINES,
+    'Parish churches (2-5)': LINES,
+    'Parish churches (50-100+)': LINES,
     'Market square': LINES,
     'Multiple market squares': LINES,
     'Coaching inn': LINES,
@@ -350,11 +349,10 @@ export const WAITING = Object.freeze({
     'Colosseum/arena': LINES,
   }),
   south_asian: Object.freeze({
-    'Alehouse': LEAF_TEST,
-    'Ale house': LEAF_TEST,
-    'Parish churches (2-5)': LEAF_TEST,
-    'Parish churches (10-30)': LEAF_TEST,
-    'Parish churches (50-100+)': LEAF_TEST,
+    'Alehouse': LINES,
+    'Ale house': LINES,
+    'Parish churches (2-5)': LINES,
+    'Parish churches (50-100+)': LINES,
     'Burial ground': CREMATION,
     'Graveyard': CREMATION,
     'Parish burial grounds': CREMATION,
@@ -417,6 +415,7 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Red light district': /\bred[- ]light\b/i,
     'Brothel (red light district)': /\bred[- ]light\b/i,
     'Advanced water infrastructure': /\baqueducts?\b/i,
+    'Parish churches (10-30)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
   }),
   east_asian: Object.freeze({
     'Weekly market': /\bweek\w*/i,
@@ -440,6 +439,7 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Red light district': /\bred[- ]light\b/i,
     'Brothel (red light district)': /\bred[- ]light\b/i,
     'Inns and taverns (district)': /\btavern\w*/i,
+    'Parish churches (10-30)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
   }),
 });
 

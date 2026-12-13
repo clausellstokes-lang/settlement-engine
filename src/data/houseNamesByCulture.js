@@ -40,6 +40,7 @@ export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
   'Brothel (red light district)': Object.freeze({ east_asian: 'Brothel (pleasure quarter)', south_asian: 'Brothel (courtesans\' quarter)' }),
   'Advanced water infrastructure': Object.freeze({ south_asian: 'Stepwells and great tanks' }),
   'Inns and taverns (district)': Object.freeze({ east_asian: 'Inns and wine houses (district)' }),
+  'Parish churches (10-30)': Object.freeze({ east_asian: 'Temples', south_asian: 'Temples' }),
   'Weekly market': Object.freeze({ east_asian: 'Five-day market' }),
   'Taverns (5-20)': Object.freeze({ east_asian: 'Wine houses' }),
   'Caravanserai': Object.freeze({ east_asian: 'Merchants\' hostel' }),
