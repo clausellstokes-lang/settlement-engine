@@ -7550,3 +7550,27 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     TAKES THE FIRST PLACE THAT FREES ONCE THAT TIP STANDS; a place that frees before then goes to the freed lane's own
     successor.
   - 5. THE COUNT: six run: FIFTH JOIN 2, ENGINE STEP 15, STAPLE BUILD 11, TABS BUILD 4, SERVER-VEIL 27, SIGNIN 18.
+
+- **N-80 FIFTH JOIN 2 CLOSED AT ITS LINE, THE FRAME MERGED; FIFTH JOIN 3 BRIEFED, SEATED ONCE THIS ENTRY STANDS
+  (written 20:20 UTC on 2026-12-13).**
+  - 1. FIFTH JOIN 2 CLOSED `MERGED add90438c7fd` at 20:10 UTC, whole, with a RESUME PLAN: merges 3 (the houses'), 4
+    (the people's), 6 (the doors') and 7 (the frame's, `773306ea15`) made, every push's gates equal; THE ONE SET OF
+    RUNS NOT REACHED. The chair's message of 20:15 UTC reached it after its close: its matter is N-78's and its
+    successor's.
+    - (a) MERGE 7, by N-74 point 3: both kit files equal the joined tree's copies by sha256; the samples' registry
+      built by structure, no line of either side lost, its drift guard green; of 38 minted pages 37 equal the joined
+      tree's. FOUR OF THE HOUSES' PAGES MOVED by a sentence the doors' lane changed for the closed Realm, FOR THE
+      OWNER, old beside new: "The badge says who put it here: you, the living world, or a dependency." becomes "The
+      badge says who put it here: you or a dependency."
+    - (b) MERGE 7's NEW RED: 23 bare negatives in three of the frame's files (8, 8 and 7), red the same at the frame's
+      tip: A DEFECT A LANE BROUGHT. JOIN CURES 2's UNIT 2 HOLDS 29: the six of N-74 point 5 and these.
+  - 2. FIFTH JOIN 3 BRIEFED (`prompts/START-FIFTH-JOIN-3.txt`, by pointer) TO BE SEATED IN THE JOINER'S OWN PLACE,
+    ONCE THIS ENTRY IS ON THE RECORD, on `lane/fifth-join-2026-12-13` at `add90438c7fdfd1a380e657727717f8903c7cdc0`:
+    merge 8, JOIN CURES 1's lane at `4b18dda21e6e8ce6e3bfe162cc8056c52ce70031`, its tip said at once (JOIN CURES 2 is
+    cut there); then the one set of runs with `tests/architecture/`; then each lane an entry names by sha. BY THE BAR
+    it cures nothing and classes; a red already classed is not measured again.
+  - 3. STAPLE BUILD 11's base read (20:06 UTC): the three gates equal; of its 203 files 54 red: its predecessor's 51,
+    equal by file, and 3 more that are K8's own cases, red first. K8 next by reading (A). SERVER-VEIL CHECK 7's last
+    word (20:05 UTC): its read stands at `72f74dec552a`, every row read, as N-78 point 2 records.
+  - 4. THE COUNT: five run: ENGINE STEP 15, STAPLE BUILD 11, TABS BUILD 4, SERVER-VEIL 27, SIGNIN 18. FIFTH JOIN 3
+    makes six once seated.

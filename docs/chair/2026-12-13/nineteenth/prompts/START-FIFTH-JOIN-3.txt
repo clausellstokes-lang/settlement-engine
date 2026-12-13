@@ -1,0 +1,43 @@
+FIFTH JOIN 3: the start file (the JOINER seat of the nineteenth chair, the successor of FIFTH JOIN 2 BY POINTER on the
+same join lane: the first cures' lane merged, then the one set of runs, then each lane the chair's entries name by
+sha; it merges and reads, and it writes no cure; written 20:18 UTC on 2026-12-13)
+
+You are FIFTH JOIN 3, the joiner seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/fifth-join-2026-12-13`, WHICH EXISTS: it stands at
+the commit your seating message names (read it by name first; if its tip is not that commit, that is a STOP). Push
+only by the explicit refspec `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`, never forced, never with
+--no-verify, never an equal head. NO PULL REQUEST, EVER. Read `docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md`
+on the chair's record (`lane/chair-2026-11-08`) whole: it binds you.
+
+BY POINTER. `prompts/START-FIFTH-JOIN-2.txt` in this chair's folder on the record binds you word for word, with your
+number read for its, in these paragraphs: BY POINTER (and so the paragraphs of `START-FIFTH-JOIN-1.txt` that it
+names); THE RULINGS THAT STAND; BESIDE YOU; and its rules for your line, your messages and your close, which is `FIFTH
+JOIN 3 MERGED <sha>`.
+
+WHAT YOU READ FIRST, AND NO MORE: COMMON whole; this file and the paragraphs it points to; your lane's
+`docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md` whole, its RESUME PLAN above all; of the chair's file on the
+record, N-66, N-73 point 4, N-74, N-77 points 1 and 2, N-78 points 3 and 4, the entry that seats you, and every entry
+newer than this file that names your seat or your lane.
+
+THE RELEASE BAR BINDS YOU (N-77 points 1 and 2, the owner's word: good enough for release, not perfection). YOU CURE
+NOTHING; YOU CLASS. A red that an earlier joiner's table or JOIN CURES 1's unit 7 already classed is named by that
+class and NOT MEASURED AGAIN. A red no table names gets one line: the file, what it says, the lane that brought it if
+a glance tells, and no more.
+
+YOUR ORDER.
+1. STEP 1, THE BASE, your first message, which asks nothing: your lane read at the commit you were given, in a full
+   clone; `npm ci`; the three push gates; the table of merges as your predecessor left it, one line a merge; one line
+   saying you hold your seating message.
+2. MERGE 8, THE FIRST CURES' LANE: `lane/join-cures-2026-12-13` at the sha your seating message names (read it by name
+   first; its STATE has a part FOR THE JOINER). After its push, SAY YOUR TIP IN ONE LINE AT ONCE: JOIN CURES 2 is cut
+   there.
+3. THE ONE SET OF RUNS on the joined tree, `tests/architecture/` in it, by the directories your predecessor's RESUME
+   PLAN lists: the reds in one table by file, each classed as the paragraph above rules. Nothing is recorded again.
+4. THEN EACH LANE AN ENTRY OF THE CHAIR NAMES BY SHA, in that entry's order. A lane no entry names by sha is not
+   merged. Until one does, after the runs you close.
+5. THE MINTED PAGES: where a merge moves a minted page, say for the owner the sentence a person reads, old beside new,
+   as your predecessor did.
+
+IF THE RUNS WOULD TAKE YOU PAST YOUR LINE, close whole after the last finished directory with the table so far and a
+RESUME PLAN that lists the directories left.
