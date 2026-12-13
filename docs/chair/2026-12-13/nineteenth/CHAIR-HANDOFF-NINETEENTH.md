@@ -1048,3 +1048,64 @@ They stand until an entry here rules otherwise.
     its rows says 05:50 UTC. By the clock's own reads on either side, both went between 05:38 and 05:41 UTC. Their
     rulings stand as this entry words them. From here a message of the chair's carries a time only where the clock was
     read for it.
+
+- **N-14 PUSH 12 LANDED; STAPLE BUILD 4'S PINS HELD; ITS STOP ON THE SUPPORT SHARE RULED AND THE CHAIR'S OWN ORDER
+  AMENDED ALOUD: NO NEW STORED KEY, A SHARE OF NOTHING IS NO SUPPORT; SERVER-VEIL 23'S COMPARE ACCEPTED BY LABEL AND
+  COUNT ON ONE CONDITION; NAME FORMS MEASURE 1'S BASE HELD (written 05:51 UTC on 2026-12-13).**
+  - 1. PUSH 12 LANDED at 05:44 UTC: the record's remote equal to its head at `8952c6c544a8` (N-13). The hook exited 0.
+    THE LANES BY NAME at 05:49 UTC: the engine's `3c359fe16ede`; the people's reader's `3dff10f9e78b`, its first push,
+    its STATE alone, read by the chair, which holds a row's label and its word and nothing of where; the veil's
+    `08bf21a7102d`; the South Asian `b81fcc0092ec`; the staple's `ac3456b2839e`; the name forms' branch not yet on the
+    remote. Master and the release line have not moved.
+  - 2. STAPLE BUILD 4 (its message of 05:44 UTC, a STOP).
+    - (a) ITS PINS, `ac3456b283`: three test files and its STATE, as N-13 point 3 (d) and (e) signed them. By its word
+      the three files read 29 of 29, and the count is proved on a Germanic mountain village on a road ("1 plot hook
+      available", 1 stored). HELD, read by the chair by its list of files.
+    - (b) ITS STOP, AND THE CHAIR'S OWN ERROR SAID ALOUD (rule 18). N-13 point 3 (f) ordered that the writer make the
+      support share once and that the summary print what it is handed. THE CHAIR ORDERED THAT HOME WITHOUT READING
+      WHETHER A STORED FIELD COULD CARRY IT. None can: the summary is handed the stored food balance alone, which
+      holds pounds and the uncovered share and no covered share; the record's bought share and its magic share are
+      each rounded on its own, and their sum is not one share made once. The seat sized the order as two new stored
+      keys, which are not a seat's to add, and stopped. IT WAS RIGHT TO STOP.
+    - (c) RULED at 05:46 UTC, by message and here: NO NEW STORED KEY. N-13 POINT 3 (f) IS AMENDED: its sentence THE
+      SUPPORT SHARE TAKES THE SAME HOME AND THE SAME FLOOR, and the sentence after it, no longer stand. IN THEIR
+      PLACE: A SHARE OF NOTHING IS NO SUPPORT. The summary is the support share's one maker today and stays so: it
+      divides the whole pounds it is handed. Where that share rounds to nothing, the summary takes its next true form,
+      the self-sufficient one, as N-11 point 7 (b) (v) rules for the strain. One condition in the summary's own file;
+      the writer, the record and the view do not move. THE REASON: the line is wrong in two places of 1,245, each by a
+      few pounds in hundreds or thousands; a stored shape added to every record for it would be out of proportion to
+      the fault.
+    - (d) ITS PROOF, a small commit of its own, red first, before U5: the two places by name, old line beside new; and
+      over the 1,245, every summary line that moves, old beside new. The chair expects the two and no other; any other
+      line, any band and any stored figure that moves is a STOP. THE SEAT DOES NOT WAIT FOR A SIGNING: it pushes with
+      one line and goes on to U5 with the maize key alone (N-12 point 5 (c)). THE CHAIR READS THE COMMIT AND SIGNS OR
+      STRIKES IT IN ITS NEXT ENTRY.
+    - (e) NAMED AND NOT BUILT, one line in the lane's STATE: the support form's share is the summary's own division of
+      the record's whole pounds, and it can differ by a point from the sum of the page's two rounded shares, the
+      bought and the magic. The seat counts the places of the 1,245 where it does; the chair rules on that count after
+      U5.
+  - 3. SERVER-VEIL 23'S COMPARE (its message of 05:41 UTC, which asks the chair's ruling under N-1 point 5; its STATE
+    push `08bf21a710`, read by the chair, holds what follows and nothing of where). BY LABEL AND COUNT: THE HASH RUN
+    WHOLE, 116 of 116 jobs, each exit 0, from 03:30 to 04:36 UTC, no restart; the keys on each chain, the lane's 2,522
+    and the reader's 5,878, none missing. Of the eleven roads its compare reads, six show no difference. The records
+    that differ: the lane's 88 of 240 and the reader's 187 of 570; of them 68 and 139 carry no hide and no earlier
+    name, the class N-1 point 5 names. The seat accounts every difference field by field as part B's own commit alone,
+    each a removal, nothing added and no value changed, the two chains equal line for line. THE OWNER'S TABLE is
+    checked whole: nine rows move on each chain, as its predecessor's resume plan lists them, and nothing else.
+    - (a) RULED at 05:48 UTC, by message: ACCEPTED BY LABEL AND COUNT, ON ONE CONDITION. Every kind of removal the
+      seat's account lists stands inside the letter of part B's guarantee as the lane's STATE words it; at its close
+      the seat says, one line a kind, which sentence of its STATE covers it. A kind that does not stand inside that
+      letter is a STOP, sent by its row's label and one word; the seat neither widens the guarantee nor puts the
+      removal back.
+    - (b) The account's particulars stay in its message and go into no file. LEFT TO THE SEAT: the made records of
+      every cure, the cost arm's figures beside its pin, then its close. SERVER-VEIL CHECK 4 is then seated in its
+      place, by pointer and by guarantee (N-3).
+  - 4. NAME FORMS MEASURE 1'S BASE HELD (its message of 05:37 UTC; it asks nothing): the tip `557ffc64f225` read by
+    name and equal, its branch made locally at it, the record read at N-12 with COMMON whole. Its first question, the
+    product's naming today by reading and by execution, is next.
+  - 5. THE SEATS at 05:50 UTC, by the harness's own list: six running, as N-13 point 1 counts them; the six closed
+    seats idle. BRIEFS OWED AHEAD OF NEED (rule 22) and not yet written: SOUTH ASIAN BUILD 3; the people's builder;
+    the third culture reader.
+  - 6. SHOWN TO THE OWNER WITH THIS ENTRY, with no question: that the support line's two places are shown to him old
+    beside new when the seat's proof lands. Nothing else of this entry is his to strike: it is a correction of the
+    chair's own order and a ruling by label.
