@@ -1,5 +1,48 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 2: STATE (kept current at every push; FIFTH JOIN 1's sections below are left as they were)
+
+`git rev-parse HEAD` at seating: c1c205e7c6b57739c4cdd458d84e9525752a048e, equal letter for letter to the lane read by name.
+Seat: FIFTH JOIN 2, the joiner seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
+Session: session_01FbPLbeaD7rUXA6gqeRgUK6. Seated 18:43 UTC (N-67 point 1).
+Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-FIFTH-JOIN-2.txt` on the record at `10985eed31`, sha256
+`63c52b7fbe6b8bd55405c55a3be6f2741c9a232fd1b8d96650efd1b7ddec6ba0`, checked at seating. THE ORDER: N-66 point 1 (a) to (e).
+
+## STEP 1, THE BASE (18:45 to 18:50 UTC)
+
+The checkout unshallowed whole; `npm ci` exit 0; the three push gates: ratchet 167 / 167, strict 1,113 / 1,113, lint 0
+errors and 40 warnings, each exit 0 and equal to FIFTH JOIN 1's. The four lanes of the order read by name at 18:46 UTC, each
+equal to its named sha. Sent to the chair at 18:50 UTC.
+
+## THE TABLE OF MERGES (FIFTH JOIN 2)
+
+| n | lane | sha merged | merge commit | conflicts | the lane's own tests | the hook's gates |
+|---|---|---|---|---|---|---|
+| 3 | the houses', `lane/dossier-look-houses-2026-12-11` | `5ccbf2e90223c687c5ef72092d2faa0de2a7441e` (read by name: equal) | `2603450f25e44c244d210867838e4b0694a2ba17` | 31 FILES. (a) by N-60 point 1 (a): four test files, 8 hunks (`lookOrder` 2, `supplyLineWord` 2, `organicInfoPill` 2, `organicVerb` 2), every hunk f2's anchored lines (an anchor assertion and its comment) against the lane's bare lines, no change of the lane's own in any; the joined tree's side taken in each hunk alone, and each file then equals the joined tree's copy. (c): the two presumption lists, the trunk's `SUPPLY_GOODS` row against an empty side; kept; `presumptionClasses.walker` green. (a) by N-56 point 3 (b): 25 minted pages, the lane's side, then minted again by the kit's own tool on the merged tree: ALL 25 EQUAL THE JOINED TREE'S OWN COPIES; the merge adds the houses' twelve pages and its block of `index.html`; the drift guard green after. The commit hook changed nothing (tree equal to the staged tree) | 25 files by name, 18:52 to 19:09 UTC: the 10 test files the merge changes, the houses' named set (LOOK HOUSES 11's STEP 1), the four resolved files, the two walkers and the manifest's test: 18 green, 7 red (304 of 316 tests green); below | at the push |
+
+### Merge 3: the seven red files, classed by runs alone at the houses' tip `5ccbf2e902` and at the base `c1c205e7c6` (scratch worktrees outside the repository, the lock file equal)
+
+| file | the failing case | class |
+|---|---|---|
+| `tests/lint/negativeAssertionAnchor.walker.test.js` | 2 arms: the trunk's 13 bare negatives in 4 files (merge 2's row) AND 4 MORE in 3 of the houses' files: `tests/ui/institutionsRollProves.test.jsx` (1), `tests/ui/servicesBandFold.test.js` (2), `tests/ui/servicesBillProves.test.jsx` (1) | THE TRUNK'S (as at merge 2) AND THE HOUSES' LANE'S: the same 4 lines red at the houses' tip; the houses' STATE names the walker red on seven files (LOOK HOUSES 10, unit 2) and cures none. The four look files it named there are anchored on the joined tree by f2 |
+| `tests/design/organicHousesTowns.test.jsx` | CONDITION 7: the city's stored players' economicState is not what the faces' projection hands today | THE MEETING'S: THE HOUSES' FROZEN TOWNS WITH THE TRUNK. Green at the houses' tip; the file is not at the base. Of the kind "For the joiner" row 31 names (every frozen town taken again after the engine step); nothing recorded again |
+| `tests/security/houseDescReadCensus.test.js` | the pinned total, 20 against 19 | THE HOUSES' LANE'S, NAMED: the same at its tip; its STATE names it among its base's reds |
+| `tests/lint/mutationCoverageManifest.test.js` | TOTALITY: 7 invariant files with no entry | THE BASE'S (merge 5's tree): the same 7 at `c1c205e7c6`; FIFTH JOIN 1's unclassed list holds it. Merge 3 adds none |
+| `tests/lint/proseNumerics.test.js` | 3 | as at merge 5 (the base 1, the look's 3, named) |
+| `tests/domain/supplyLineWord.test.js` | (8) "On a substitute" 38 to 39 | THE MEETING'S, as at merge 2 (f2 with the engine step) |
+| `tests/ui/supplyLineWordSurfaces.test.jsx` | 3, its clock | THE LOOK'S, NAMED, as at merge 2 |
+
+## RESUME PLAN (FIFTH JOIN 2; a successor starts here alone)
+
+1. As FIFTH JOIN 1's plan, step 1. Then read this section.
+2. MADE: merge 3 (the houses'), its row above.
+3. NEXT: merge 4, the people's at `c1910a800d4eeeb480a64a8ef4958dd2c21297b8`, by N-60 point 1 (a). On merge 3's tree it meets,
+   beside its three test files and its pages, `src/components/organic/samples/look/registry.jsx`,
+   `tests/design/organicSamples.test.js` and `docs/samples/organic-craft/index.html` (read by `git merge-tree`): lists each
+   side added to, the houses' block and the people's; read the hunks before resolving. Then N-60 point 5 (a)'s measure; the
+   frame's merge at `49691ff02d05e5343d1f8b2db099e039b7793902`; the doors' at `bda96c8b2d840c705cd473fd6713cfb075d04708`;
+   the lane of the join's cures only at a sha a later entry names; one set of runs.
+
 # FIFTH JOIN 1: STATE (kept current at every push)
 
 Seat: FIFTH JOIN 1, the joiner seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
