@@ -24,8 +24,7 @@ No new red.
 
 ## METHOD (written 17:14 UTC)
 THE CASE SET, this seat's own, made from each guarantee's sentence alone: made towns holding every card kind (persons,
-houses, powers, events, tensions, conflicts, ties), several cards of a kind in each, with ids of their own and ids
-minted from their words; one or two powers hidden, beside the same town with every power public as the control; the
+houses, powers, events, tensions, conflicts, ties), several cards of a kind in each; one or two powers hidden, beside the same town with every power public as the control; the
 maker's hides written by the product's own writer as the maker's screen keys them (a field hide, a card hide, a class
 switch with an exception, a take-back before and after a hide, a person's entry), live and as a frozen copy, under
 Reveal DM, and carried across a rename by the product's rename writer; events without an id or a name; card keys and
@@ -57,11 +56,65 @@ The harness, the case set, the records and the worktrees are scratch, outside th
 | G9 THE CATALOGUE AND THE OWNER'S TABLE | SV STANDS: on both chains, 612bbe1def to the tip, exactly the table's four rows move and no other, each hash equal to the lane's STATE table; a body alone moves on each changed function (grant, invoker's rights and search path `public, pg_temp` equal); the new helper runs with the invoker's rights, search path `public, pg_temp`, executable by its owner alone (with `service_role` under the hosted defaults), closed to every client role; bodies alike on both chains; 13 failures on each chain in both trees |
 | G10 THE COST ARM AND THE PINS | the arm green at the tip (5 of 5, among the 35 files); no earlier pin moved; one pin added (F8's), green; this seat's figures for it, on records made for it, went to the chair BY MESSAGE beside the builder's. Whether a pin stands is the chair's to rule |
 | G11 THE RATCHET'S ROW | TRUE AS WORDED: at the tip the check reds on exactly the RATCHET block's identities and the four STALE ROW notes; the same at 612bbe1def: the cures bring none |
-| G11 THE NAMED LIMIT | TRUE AS WORDED, NOT BUILT; whether a cure moved what it covers waits on the hash run's compare |
+| G11 THE NAMED LIMIT | TRUE AS WORDED, NOT BUILT; no cure moved what it covers: the hash run's 810 records, which carry it, are served the same at 612bbe1def and the tip on every road of both chains |
 | G12 FINDS OUTSIDE THE TABLE | a search of every reader that applies the veil (each reads the maker's hides through (18); 217 is the last migration), then by execution: eleven generated towns that hide a power, on every road; a share that reveals DM, the power hidden, against its control: none stands against a guarantee beyond the rows above. One observation on a made record went to the chair by message |
-| G8 (b) | being read: the hash run (started 16:57 UTC); this seat's own records, 612bbe1def against the tip: 1,428 answers, 665 the same, 763 moved and each a withholding, no control moved; the builders' made records (the arm file whole under a scratch name, its assertions soft, every made record's six answers written whole with the clock values, the random ids and the drawn pseudonym blanked, in both trees): 162 records aligned by content, 972 answers, 708 the same, 264 moved (44 records on each road), every move a withholding and each of F1's own towns (named by its cure, 0a69ad40d); 118 records the same on every road. The hash run: being read |
+| G8 (b) | being read: the hash run (started 16:57 UTC); this seat's own records, 612bbe1def against the tip: 1,428 answers, 665 the same, 763 moved and each a withholding, no control moved; the builders' made records (the arm file whole under a scratch name, its assertions soft, every made record's six answers written whole with the clock values, the random ids and the drawn pseudonym blanked, in both trees): 162 records aligned by content, 972 answers, 708 the same, 264 moved (44 records on each road), every move a withholding and each of F1's own towns (named by its cure, 0a69ad40d); 118 records the same on every road. THE HASH RUN: SV STANDS, no difference on any road of either chain, SERVER-VEIL 25's figures met (below). The fifth reader's made records are in no file and were not read |
 
-## TO RESUME (a successor alone)
+## THE HASH RUN, G8 (b) (written 18:27 UTC; CONFIRMED)
+THE LANE'S OWN COMMANDS, end to end: `measure/gen-records.mjs` (the lane's 240 and the reader's 570 records, made fresh
+here), `S=<scratch> sh measure/jobs.sh base tip` (612bbe1def against the tip f17c6feb0, both chains, the trees as
+worktrees in this seat's scratch with node_modules linked), 16:59 to 18:25 UTC, 116 of 116 jobs exit 0, no restart; then
+`measure/compare.py base tip`. SERVER-VEIL 25's second side was a1b9d847f; between it and the tip stands the lane's STATE
+alone (f17c6feb0 changes no other file).
+| figure, each chain alike | this seat | SERVER-VEIL 25 |
+| --- | --- | --- |
+| keys, none missing | lane 2,522, reader 5,878 | lane 2,522, reader 5,878 |
+| roads with no difference | 11 of 11, on the lane's records and the reader's | 11 of 11 |
+| records that differ | none | none |
+The figures do not differ from SERVER-VEIL 25's anywhere.
+
+## THE CHAIR'S RULINGS ON THESE ROWS (read on the record; this seat finds none of them wrong)
+N-56 point 1: G1 open on one class, for the next builder (SERVER-VEIL 26), who builds while this seat reads the tip
+f17c6feb063e. N-57 point 1: G2 and G6 relayed, the builder's order G1, G6, G2. N-60 point 3: G3 ordered cured as the
+reader's added row; G10 the pin holds; G12 asked to weigh a town with no hand in its record. N-62 point 3: that weighing
+recorded; the observation beside G1 measured first by the seventh reader. N-63 point 1: SERVER-VEIL 26 closed; its cures
+await their reader, SERVER-VEIL CHECK 7.
+
+## SERVER-VEIL CHECK 6 CLOSES (written 18:27 UTC on 2026-12-13)
+| row | word |
+| --- | --- |
+| G1 F1's cure | SV DOES NOT STAND (a find, by message) |
+| G2 F2's arm | SV DOES NOT STAND (a find, by message; nothing served) |
+| G3 F8's cure | SV DOES NOT STAND (a find, by message; a cost and not a withholding; this seat's earlier word corrected by name) |
+| G4 D8's cure | SV STANDS |
+| G5 THE FAIL-CLOSED FORM | SV STANDS |
+| G6 THE TWO SIDES AGREE | A FIND (by message; nothing served) |
+| G7 THE EARLIER CURES | SV STANDS |
+| G8 (a) NOTHING ELSE MOVED, the diff | SV STANDS |
+| G8 (b) NOTHING ELSE MOVED, the hash run and the made records | SV STANDS |
+| G9 THE CATALOGUE AND THE OWNER'S TABLE | SV STANDS |
+| G10 THE COST ARM AND THE PINS | green; one pin added and holding; the figures by message |
+| G11 THE RATCHET'S ROW; THE NAMED LIMIT | TRUE AS WORDED; TRUE AS WORDED, NOT BUILT, unmoved |
+| G12 FINDS OUTSIDE THE TABLE | none beyond the rows above; one observation and one weighing, by message |
+Every finding went to the chair by message, under its row's label, with what a builder needs. Nothing of this seat is in
+`src`, `tests`, `supabase` or `scripts`; its scratch (the harness, the case set, the records, the worktrees, the plants)
+stays outside the repository and is not pushed.
+
+## WHAT THIS SEAT DID NOT READ
+- `tests/property/editCorpusRatchet.test.js` (the release line's own).
+- 217 whole and `galleryVeil.js` whole: read were the functions each cure moved and every reader that calls them, the
+  readers that apply the veil (by search), the page's card table, its default rows and its id helpers; the client twin was
+  read whole.
+- A production build of the app: both pages were read through the page's own door in the test runner.
+- The builder's plant texts (in no file): each plant here is this seat's own, written from its name.
+- The listing beyond what the hash run reads of it; the import and the map's member in the cost measure (the gallery
+  read stands beside the link there).
+- The fifth reader's made records (in no file).
+- SERVER-VEIL 26's pushes (its cures are SERVER-VEIL CHECK 7's to read).
+
+## RESUME PLAN (a successor alone)
 `npm ci`; fetch this branch and the lane by name; `git fetch --unshallow`; read the start file
-(`docs/chair/2026-12-13/nineteenth/prompts/START-SERVER-VEIL-CHECK-6.txt` on the chair's record) and this file; the rows
-above stand as worded; every row not worded above is still to read.
+(`docs/chair/2026-12-13/nineteenth/prompts/START-SERVER-VEIL-CHECK-6.txt` on the chair's record), COMMON and this file.
+Every row above has its word; nothing of this read is left half done. A further read starts from the lane's next tip
+under its own start file. The tools of the proofs are in `measure/` beside the lane's STATE, run as this file's hash run
+section says.
