@@ -482,3 +482,68 @@ PUSHED at the close: STEP 1; unit 2 (a), (b); unit 7 (the merge at `7610aae04625
    is a STOP. The three crime names, a tabled proposal. The East-Asian-inspired "Black market bazaar" waits on the walker
    (its twin "a permanent underground market").
 5. OPTIONAL FOLLOW-UP, named, not built: a twin test over every string literal under `src`.
+
+# NAMES ROWS BUILD 3: STATE (carried on from NAMES ROWS BUILD 2 above)
+
+- **Seat:** NAMES ROWS BUILD 3, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB),
+  the one writer of `lane/names-rows-2026-12-13` from `507668c625ff`. Start file:
+  `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-ROWS-BUILD-3.txt` on the record at `c453da5b573a`, its sha256
+  `d37402ea...23fc2` matched. COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-1, -2 and -3, this STATE, N-35 and N-36 read whole.
+- **Written:** 12:44 UTC on 2026-12-13 (STEP 1; the scan's sample; unit 2, the two church rungs).
+
+## STEP 1, THE BASE (12:08 to 12:25 UTC)
+
+| check | figure |
+|---|---|
+| the lane read by name | `507668c625ff` letter for letter; the checkout deepened |
+| `npm ci` | exit 0 |
+| `typecheck:ratchet`, `typecheck:domain:strict`, `lint` | exit 0: 167, 1113, 0 errors (40 warnings) |
+| the ten named files (BUILD 2's nine with `houseNameTwinsOwnHouse.test.js`) | 256 of 256 |
+| THE FIELD, 120 births, base `41a27bbe1109` against `507668c625ff`, one compare | 317,618 lines; South-Asian-inspired 1034 moved in 64 towns, East-Asian-inspired 264 in 12, 0 elsewhere |
+| reds at the base, by name, all inherited | 20 in 10 files: `whoRunsThisTownDm` 1, `factLayers.walker` 1, `voicePlan` 1, `dossierDeviceCeilings` 1, `dossierWordsHold` 1, `crisisStoppedRows` 2, `townCartographyCalibration` 2, `bar8People` 1, `proseComposed.walker` 1, `proseWiringCensus.walker` 9 |
+
+THE FIELD'S TOOLS, rebuilt again (scratch is lost with a session): the plan as BUILD 2's STEP 1 names it (sizes
+`thorp` to `metropolis`, terrains in `TERRAIN_WEIGHTS` order; crises famine, under_siege, religious_conversion,
+plague_onset); render with `docs/chair/2026-12-11/eighteenth/south-asian-build/tools/sab-render.mjs <plan> <out> 4` from
+the repository, and from a base worktree outside it with `node_modules` linked; compare every view of every seed as a
+multiset (lines of the earlier render absent from the later).
+
+## THE SCAN'S SAMPLE (the chair's message of 12:40 UTC, N-38, on N-36 point 2 (c))
+
+STOP sent at 12:29 UTC: the ruled row made red the case "a house with no row prints exactly what the seam prints
+today, in every culture" in `tests/domain/display/houseNameCallers.scan.test.js`, whose sample 'Parish churches (2-5)'
+the row gives a row. RULED: the row's builder swaps the sample, in a commit of its own before the row, with a dated note;
+the case's property is never changed; a sample is never swapped ahead of need. `a482c7410`: 'Carpenters (5-15)' in its
+place; the test 9 of 9 before the unit and after it. "Cathedral (10,000+ only)" stays.
+
+## UNIT 2, THE TWO CHURCH RUNGS (N-36 point 2 (c))
+
+`b1af05b0b`. In the South-Asian- and East-Asian-inspired, "Parish churches (2-5)" and "Parish churches (50-100+)" print
+"Temples" (was "Houses of worship"); the two lines print their ruled twins, under their own headers:
+"Centralised or distributed congregation records for the whole settlement." to "Centralised or distributed temple
+records for the whole settlement."; "Every quarter keeps its own parish, so that faith runs through every part of the
+city." to "Every quarter keeps its own temple, so that faith runs through every part of the city." THE LADDER reads
+"Temple", "Temples", "Temples", "Temples" in both cultures. Red first 6 of 141, then 2 (the two lines); green 264 of 264;
+plants (a twin out 1 red; twins under another header 2 red), sha256 equal. THE FIELD, `507668c625ff` against
+`b1af05b0b`: South-Asian-inspired 103 lines in 22 towns, East-Asian-inspired 14 in 4, 0 elsewhere; every moved line is the
+house's name; neither twinned line is drawn in these births.
+
+## FOR THE JOIN (NAMES ROWS BUILD 3)
+
+- The names' lane counts down a figure in `houseNameCallers.scan.test.js` (its scan went 23 to 22 at `680b27e30a08`),
+  on other lines than this lane's swapped sample; the joiner reads both.
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES ROWS BUILD 3)
+
+The record at `1f8cd1c147b7` (12:37 UTC): N-37 (this seat seated). N-38 by message at 12:40 UTC (the sample; one
+amendment to the six's rows, not this lane's yet: the Greek-inspired "Coaching inn" is "Guest house" with "the
+guest-house keeper", the Norse-inspired "Town walls" is "Earthen ramparts").
+
+## RESUME PLAN (NAMES ROWS BUILD 3, written 12:44 UTC)
+
+PUSHED: STEP 1; the scan's sample; unit 2. A successor starts at BUILD 2's RESUME PLAN items 2 to 5 above, with these:
+the church rungs are built in the two cultures; each of the Arabic-, Mesoamerican- and Steppe-inspired takes its two
+rungs' twins (N-36 point 2 (c): "prayer-hall records" / "its own prayer hall" in the Arabic-inspired; "temple" in the
+Mesoamerican-inspired; "records of the houses of worship" / "its own house of worship" in the Steppe-inspired) in the
+commit its rows print in; its `WAITING` entries with reason LEAF_TEST are stale since N-26 point 3 and are read again
+there. A sample a ruled row makes stale is swapped first by its builder (N-38).
