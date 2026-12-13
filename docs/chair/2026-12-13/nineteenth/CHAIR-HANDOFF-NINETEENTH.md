@@ -7717,3 +7717,11 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     throughout. Unit 4 next.
   - 4. CURES CHECK 1 GAINS ONE ROW, G: THE SIGN-IN'S CURES (units 1, 3 and 4 of SIGNIN 18), each read once within its
     own lines, its particulars BY MESSAGE ALONE: ONE READER FOR THE THREE LANES' SECURITY CURES, as the bar has it.
+
+- **N-88 K8 SIGNED (written 21:09 UTC on 2026-12-13).**
+  - 1. STAPLE BUILD 11's K8, PUSHED `7b844aae3fbf` (its message of 21:07 UTC), IS SIGNED (N-86 point 1): the pushed
+    cure and its arm are equal to the patch the chair read (the changed lines' sha256 equal, by the chair's own
+    command); the register gains ONE ROW, directly after the old line's, the same thing and the same reason; arm 1
+    stands at 744 against 743; no count and no ceiling pins arm 1's rows, and nothing else in the register moved. The
+    walker reds on the twin's line without the row and stands as at the base with it. The three gates green. K10 and
+    K11 next, read and said.
