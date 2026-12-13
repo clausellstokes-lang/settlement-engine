@@ -6541,3 +6541,47 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     STEP 14, STAPLE BUILD 10, SIGNIN CHECK 1. DOORS 27 TAKES THE PLACE OF THE FIRST OF THE SIX TO CLOSE, and
     ENGINE-CURE 18 the place after it, EACH ONLY BY AN ENTRY OF THIS RECORD THAT SAYS SO: until that entry each closes
     whole by 17:45 UTC, as SOUTH ASIAN BUILD 6, LISTS CHECK 2, NAME FORMS BUILD 5 and TABS CHECK 2 do.
+
+- **N-54 THE FIFTH JOIN: MERGE 1 PUSHED, MERGES 2 TO 5 ORDERED; THE CREATE LANE WAITS FOR THE JOIN; THE CULTURES'
+  BUILDER CLOSED; TWO BUILDERS SEATED (written 16:52 UTC on 2026-12-13).**
+  - 1. THE FIFTH JOIN. FIFTH JOIN 1 pushed MERGE 1 at 16:48 UTC: `lane/fifth-join-2026-12-13` at `9344ec0633`, the
+    merge `430b203cbf`, the trunk by itself, no conflict, the tree equal to the trunk's; the three push gates equal to
+    the base's (167, 1,113, no lint error). Of the merge's own 35 test files 4 are red and are being classed. Its
+    runs' table follows.
+  - 2. THE NEXT MERGES, ORDERED, one lane a merge, in this order, each at the sha named here, read by name at 16:51
+    UTC:
+    - (a) MERGE 2: the look's lane, `lane/dossier-look-f2-2026-12-05`, at `9d2ea580eaf60abc466dbe3a1549a02f10fb6f16`.
+      FINISHED, no writer.
+    - (b) MERGE 3: the houses', `lane/dossier-look-houses-2026-12-11`, at `5ccbf2e90223c687c5ef72092d2faa0de2a7441e`.
+      It waits for the join; of its signing list the joiner takes the look's and adds what the houses' units moved, as
+      signed (N-4).
+    - (c) MERGE 4: the people's, `lane/dossier-look-people-2026-12-12`, at `c1910a800d4eeeb480a64a8ef4958dd2c21297b8`.
+      FINISHED AND READ.
+    - (d) MERGE 5: the Create page's, `lane/site-page-create-2026-12-08`, at
+      `2e0f5f70491c37bef54d9fb314a21a90f3acb118`. Its six rows are whole (point 3).
+    - (e) A STOP holds its own lane alone, as the start file words it, and the joiner goes on to the next: none of the
+      four rests on another. The look's own lane, `lane/dossier-look-2026-12-05`, stands at the commit the trunk holds
+      and needs no merge.
+    - (f) THE TWINS ARE MERGED; NO TAB IS SWITCHED. A frozen sample or a stored figure that the joined tree moves is
+      NAMED old beside new and taken by no one: it waits for the one signing at the close.
+    - (g) THE SET OF RUNS comes once, after merge 5 or after the last merge reached.
+    - (h) NOT ORDERED YET: the frame's lane (its state is read first); the engine's and the staple's lanes (at a
+      close); the tabs' (after its read is ruled and its cures built); the sign-in's (after its reader's close and the
+      two-tab cure); the site's pages that wait for the ground; the ground, last, once.
+  - 3. THE CREATE LANE IS FINISHED AND WAITS FOR THE JOIN. SITE-PAGE CREATE V closed `BUILT 2e0f5f7049` with the
+    lane's six rows whole and nothing for the owner's signing (the eighteenth chair's E-145 point 4). The measure's
+    unit 2 classed the lane "in flight, a successor owed" from an older line of that chair's table: that line is older
+    than E-145 and no successor is owed.
+  - 4. SOUTH ASIAN BUILD 6 CLOSED `BUILT 2a11006f6909` at 16:45 UTC, before its line; the lane by name equal.
+    - (a) Its last commit, read by the chair: the Mesoamerican-inspired abbot's and senior abbot's honorific cells
+      print "Head Priest" and "Head Priestess" where they printed "Head Monk" and "Head Nun", as N-45 point 4 ordered.
+    - (b) SIGNED, two holders more than N-53 point 4 (b): the honorifics' pinned forms with those cells (the count
+      stays 81); the title-and-honorific case of `churchLinesElsewhere`, which reads "Head Priestess" and "Head
+      Priest" there.
+    - (c) NOT BEGUN: the two ruled phrases. Its RESUME PLAN: pin the signed holders, each a commit; the Greek-inspired
+      leaving; the Celtic-inspired, last of the four; the two phrases; the signed lists; the nine honorific cells and
+      the class's measure.
+    - (d) NO SUCCESSOR BEFORE THE RESET: the cultures come seventh in the order of N-45.
+  - 5. SEATED at 16:49 UTC, each on the record at `8aaa2bea1214`: DOORS 27 (`session_01FbPLbbTnq7rXqKsb1dyG1r`), S1's
+    particulars by message alone; ENGINE-CURE 18 (`session_01FbPLbbnFaufzcuEWBb78Ji`). Eleven seats and the two
+    helpers run, thirteen.
