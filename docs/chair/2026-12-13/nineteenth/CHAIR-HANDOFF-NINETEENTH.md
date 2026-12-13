@@ -4315,3 +4315,66 @@ STEP 11's table at `769e150827`; a rate is 6 a chain, with a floor of 3.
       SESSION IS NOT MEASURED, AND THE MEASURE IS OWED.
   - 4. OWED BY THE CHAIR: NAMES ROWS BUILD 3 seated; the render's row measured; a brief for the next reader of the
     forms when the builder's tables stand on its lane; and the rest as N-34 point 8 lists it.
+
+- **N-37 THE NAMES' ROWS SUCCESSOR SEATED; THE VEIL'S FIFTH READER'S ROWS SO FAR RULED AND ITS BUILDER BRIEFED; THREE
+  BASES HELD; THE RENDER'S FINDING READ IN THE CODE (written 12:13 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS. Push 35 put N-36 on the remote at 12:08 UTC (`c453da5b573a`).
+    - (a) SEATED at 12:08 UTC, by pointer and by guarantee: NAMES ROWS BUILD 3, `session_01FbPLbd689Js5kkCp24Cwo3`, on
+      `lane/names-rows-2026-12-13` at `507668c625ff`; its start file's sha256 on the record is
+      `d37402eacc651e032aff89ba9778b4b86e177d5d08528da857cd09640b823fc2`. NINE RUN, as N-36 point 1 (c) names them.
+    - (b) NAMES ROWS BUILD 2's CLOSE: BUILT `507668c625ff`, by its message of 12:02 UTC, as N-36 point 1 (b) read it
+      from its STATE. Nothing of it waits for a signing.
+    - (c) THREE BASES HELD, each asking nothing. HOUSE NAMES CHECK 2 (11:56 UTC): its lane letter for letter; the
+      Latin-inspired first, asked of the Empire's first two centuries: 47 cells print anew, 36 houses (21 new, 15
+      ruled) and 11 faces; then the Greek-, the Norse- and the Celtic-inspired, then the Germanic- and the
+      Slavic-inspired. STAPLE BUILD 8 (12:01 UTC): the three gates at their ceilings; its 126 named files 1,717
+      passed, 32 failed and 33 skipped, the 32 its base's, by name; the staple's six proofs green; next K1, K2, K7 and
+      K9, each red first on a named birth of the measure and a commit of its own. LISTS CHECK 1 (12:06 UTC): the
+      cultures' lane letter for letter and its branch made there; by its own count 2,042 given names in the eleven
+      cultures' lists and 30 place words (table A).
+    - (d) LISTS CHECK 1's ONE READING, ACCEPTED: the South-Asian-inspired place words it sorts are the second halves
+      of a town's name, 30 of them, which hold all four words N-32 point 5 (c) names; the first halves are not its
+      unit. SEEN BY IT AT ITS BASE, its own rows to table: a name twice in one list, in the Greek- and the
+      East-Asian-inspired; a name in both of one culture's lists, in the East-Asian-, the Mesoamerican-, the Steppe-
+      and the Norse-inspired. Its line will not reach every list, as it says: it closes after a list, in the order
+      given, and a successor goes on from its RESUME PLAN.
+  - 2. THE VEIL'S FIFTH READER, ITS ROWS SO FAR, BY LABEL AND WORD. Its finds came by message alone and are ruled by
+    message; nothing of where is written here or in any file.
+    - (a) F1: OPEN. A find against D2's sentence, FOR THE NEXT BUILDER, one case of it first.
+    - (b) F2: STANDS, on the reader's own cases. ONE ARM IS OWED, for the next builder; no change of the product.
+    - (c) F3: STANDS.
+    - (d) F10: TRUE AS WORDED, unmoved; the named limit stays the named limit it is.
+    - (e) D8: OPEN, for the next builder, last in its order. NOTHING IS SERVED BY IT, by the reader's measure.
+    - (f) STILL TO READ by it: F4, F5, F7, F8 and F11, and its hash run's figures.
+    - (g) THE LANE DOES NOT JOIN, and its migration stays off the owner's checklist, until a reader after this one has
+      read the next builder's cures from their sentences alone. NOTHING OF THE LANE HAS SHIPPED.
+    - (h) ITS BUILDER IS BRIEFED BY THIS ENTRY: SERVER-VEIL 25 (`prompts/START-SERVER-VEIL-25.txt`), by pointer and by
+      guarantee. It is seated at the reader's close, in the reader's place; the particulars of its rows reach it from
+      the chair by message.
+  - 3. THE RENDER'S FINDING OF N-36 POINT 3 (d), READ IN THE CODE BY THE CHAIR AND NOT EXECUTED. A card's slot for a
+    quote prints nothing until the quotes' lines have loaded; they load once, when the first card of the owner's page
+    mounts; a card mounted before the load is drawn again when the lines arrive. So on the product's page a quote
+    appears once the lines have loaded, and nothing of one town is carried to another. A tool that prints each town
+    once prints a worker's first town before the load, and that town's cards are silent: the seat's three thorps. IT
+    IS THE HARNESS'S FIRST PAINT. The seat's rule of one plan and one partition for every field is enough. A render
+    tool that waits for the load before its first town is the seat's own to choose, in its lane's tool and never in
+    the product. THE MEASURE N-36 OWED IS CLOSED BY THIS READING, with its one limit said: it was read, not run.
+  - 4. OWED BY THE CHAIR: SERVER-VEIL 25 seated at the reader's close, its rows by message; a reader after it; LISTS
+    CHECK 1's successor at its close; a brief for the next reader of the forms when the builder's tables stand on its
+    lane; and the rest as N-34 point 8 lists it.
+
+TABLE A (point 1 (c)): the given names at LISTS CHECK 1's base, by its own count.
+
+| key | men | women |
+|---|---|---|
+| south_asian | 100 | 90 |
+| greek | 89 | 82 |
+| norse | 100 | 86 |
+| latin | 111 | 85 |
+| celtic | 94 | 80 |
+| east_asian | 110 | 84 |
+| mesoamerican | 81 | 73 |
+| arabic | 111 | 87 |
+| steppe | 90 | 68 |
+| slavic | 110 | 89 |
+| germanic | 119 | 103 |
