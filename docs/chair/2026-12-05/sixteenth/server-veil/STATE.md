@@ -2423,3 +2423,44 @@ assertions unchanged. The first case is green at 46d6c9da0c and here.
 GATES at the cure: the lane's 32 files and every test that reads a reader of the served veil, the twin or the page's projection
 (the search: 131 files, 2207 passed, 1 skipped as the file has it; red only `pdfCureIncomeMixServed` 2 of 5, known);
 `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed file exit 0. Part B's and C16's arms green.
+
+## THE PROOFS: STARTED, STOPPED AT THE OWNER'S PAUSE (written 2026-12-13 02:47 UTC)
+THE HASH RUN (ab0e8ee077, SERVER-VEIL 21's seating tip, against 9110b7370, this seat's last commit that changes a function; both
+chains, the lane's 240 and the reader's 570 records; the trees as worktrees in this seat's scratch with node_modules linked; the
+records by `measure/gen-records.mjs`, `S=<scratch> sh measure/jobs.sh base tip`, each tool called by its absolute path). Started
+00:46 UTC; the container restarted near 00:50 UTC after 3 jobs (each exit 0); restarted once at 01:56 UTC, finished jobs skipped;
+STOPPED at 02:46 UTC by the chair's word (the owner paused the program). ENDED: 68 of 116 jobs, each exit 0 (every job of the base
+tree, 58 of 58, and 10 of the tip's 58). NOT COMPARED: `compare.py` was not run. This seat's scratch (the records, the worktrees,
+the job outputs) is in its container and is not pushed: a successor takes the run from its start.
+NOT TAKEN: the made records of every cure on six roads in both trees; the accounting of each difference field by field (the chair's
+ruling of 21:42 UTC, point (c), as it amends the STOP rule for part B); the cost arm beside its pin; the owner's table.
+
+## SERVER-VEIL 22 PAUSES (written 2026-12-13 02:47 UTC)
+| label | word |
+| --- | --- |
+| C17's default rows, part B | CURED (4fa4c08d9) |
+| C17's default rows, part C | NOT BUILT, a named limit (the chair's word) |
+| C16 | CURED (300c5dc83) |
+| C8 | CURED (9110b7370) |
+| THE FAIL-CLOSED FORM | holds, as the last layer |
+| THE PROOFS | STARTED, NOT WHOLE (the hash run stopped at 68 of 116 jobs, each clean; not compared) |
+RESUME PLAN (for a successor on another account; by label and word; particulars travel by message from the chair):
+1. No cure is left to build: every row of this seat's order is pushed whole with its arms and plants.
+2. THE PROOFS, ONCE, from ab0e8ee077 to 9110b7370 (or to the lane's tip, if no later commit changes a function): `npm ci`;
+   `git fetch --unshallow`; worktrees outside the tree at ab0e8ee077 (`base`) and 9110b7370 (`tip`), each with node_modules linked;
+   the records `node --import <abs>/measure/env-register.mjs <abs>/measure/gen-records.mjs $S/rec-lane lane` and `... $S/rec-reader
+   reader`; `S=$S sh <abs>/measure/jobs.sh base tip` in the background, the session kept active by foreground waits (an idle
+   container may be reclaimed); then `S=$S python3 <abs>/measure/compare.py base tip`. Any difference on a record that carries no
+   hide and no earlier name and that no cure's branch takes is a STOP, but for part B's rows as the chair's ruling of 21:42 UTC,
+   point (c), counts them (account each such difference field by field); every other difference is named by its cure's label.
+3. The made records of every cure of SERVER-VEIL 21 and 22 on six roads in both trees, each beside its control (a scratch test,
+   git-excluded, deleted).
+4. The cost arm (`tests/security/servedReadCost.pglite.test.js`) beside its pin; THE PIN IS NOT MOVED BY A BUILDER.
+5. THE OWNER'S TABLE (`node <abs>/measure/catalog.mjs <out> hosted|nodefaults` in each tree; md5 of each body, old beside new):
+   SERVER-VEIL 21's rows (`get_gallery_dossier`, `_party_link_served`, `import_gallery_dossier`, `get_gallery_map` changed;
+   `_gallery_veil_kinds()` and `_gallery_veil_fields(jsonb, jsonb, jsonb, boolean)` new; `_gallery_veil_event_fields` gone) and
+   this seat's (`_gallery_veil_fields` changed by part B and C16; `_gallery_js_number_text` and `_gallery_event_legacy_id` changed by
+   C8; no helper new or gone; grants, rights and search paths unchanged); checked whole.
+6. Then a fourth reader reads every cure of SERVER-VEIL 21 and 22.
+A SUCCESSOR NEED NOT READ AGAIN: the base reds (THE BASE above); the cures, arms and plants (above); STATE before "# SERVER-VEIL
+13" (by search only).
