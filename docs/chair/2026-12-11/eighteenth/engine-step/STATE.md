@@ -1,3 +1,29 @@
+# ENGINE STEP 6
+
+`git rev-parse HEAD` at seating: `c96026e7cf8e8e2a3c8f7e365c932f699c60a1bc`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; no fast-forward needed).
+
+A builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the engine step's sixth sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file: the eighteenth chair's `prompts/START-ENGINE-STEP-6.txt` on the record (its first paragraph ends "written 00:20 UTC on 2026-12-13)"), read with `COMMON-NINETEENTH.md` and N-1 point 6 in its places, the record at `f4d603f3fa`. The seating message is held. Every time below is from `date -u`, on 2026-12-13.
+
+## THE BASE (sent to the chair at 03:37 UTC; it asked nothing)
+
+| Item | Read |
+|---|---|
+| Lane by name | `c96026e7cf`, clean |
+| The 19 gate files, `supplyPrintedNames`, `goodBuckets` and the four walkers (25 files, one run) | 1,089 passed, 14 failed: writerReach 9, observedShapeReaders 5, no other |
+| presumptionClasses; presumedThings | green; green |
+| writerReach by the report door | judged 12,835, LIT-NAME 10,715, DARK 1,410; its 22 red identities equal to THE LIST HELD FROM NOW (ENGINE STEP 5's section) letter for letter |
+| Failure titles by md5 (sorted `FAIL` lines) | writerReach `88bdbb35081b5be7d1cd024fd2944d1d`; observedShapeReaders `926ae756b1955b015bf3a44609ffb922`. No md5 value was recorded before; this tree's source equals ENGINE STEP 5's close `d1970ef666` (the diff is three docs files), so these are that close's titles by construction. FROM HERE, EVERY PUSH COMPARES TO THESE TWO |
+| The 54 test files that import `tradeListDisplay.js` (every `*.test.js(x)` under `tests/` naming it) and `tests/architecture/layerBoundaries.test.js` | 4 failed of 55: printedTradeListsRoute, vendorPdfLazy, tailDefeconCatalogueCommodities, safetyReaderBytes; no other |
+| Push gates | ratchet 167 (ceiling 167); strict 1113 (ceiling 1113); lint 0 errors (40 warnings) |
+
+## STEP 1: ONE DOCS LINE (BUILT, `d0ae124bc`)
+
+`data/u3a-forms.md` line 30: the carried row named by its label is set to its catalogue id, `enslaved_people`. Nothing else changed. Docs only, no red first.
+
+## RESUME PLAN (ENGINE STEP 6, written 03:39 UTC; a successor starts here alone)
+
+Read COMMON-NINETEENTH, the start file `prompts/START-ENGINE-STEP-6.txt`, this section, and ENGINE STEP 5's section whole. `npm ci`. PUSHED: step 1 and this STATE. NEXT, in the start file's order: unit 2, the readers keyed, (a) `normalizeGood` read through the id column for an entry that names a good, (b) the four house-input readers keyed, (c) `needListOf`'s stock test and `recordHoldsGood` keyed; each red first with a plant and its field proof; all three to the chair in one message for signing. Then the register unit, the measure of ids in printed lists, and unit 3b. EVERY PUSH: the 25 files of the base's first row, the md5 of both walkers' failure titles equal to the base's, writerReach's identities equal to THE LIST HELD FROM NOW, ratchet 167, strict 1113, lint 0 errors.
+
 # ENGINE STEP 5
 
 `git rev-parse HEAD` at seating: `729fde65025b6c5a6f55183e4975600010fb8458`, a strict ancestor of the expected tip `07f4e264dc7043758f8424369c29f91f11698a58` (31 behind, nothing ahead, clean; the clone shallow, deepened first): the lane fetched by its explicit refspec, fast-forwarded with --ff-only, HEAD equal to the expected tip letter for letter.
