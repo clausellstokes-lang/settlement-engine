@@ -29,13 +29,14 @@ the release stands" of the eighteenth chair's PICK-UP-HERE says.
 | seat | lane | state | where it stands |
 |---|---|---|---|
 | SOUTH ASIAN BUILD 2, `session_01FbPLbeik5o674d5bgAq3qZ` | `lane/south-asian-build-2026-12-13` | SEATED 03:17 UTC on 2026-12-13 | N-6; N-8 points 7 and 8 (the door, the meat line, U1c, every unit keyed by culture) |
-| STAPLE BUILD 3, `session_01FbPLbcKtqeQ3QgsmgsFFsJ` | `lane/staple-build-2026-12-12` | SEATED 03:17 UTC on 2026-12-13 | N-5, N-6; N-9 point 4 (U4 accepted whole; STEP 1b owed before U5) |
+| STAPLE BUILD 3, `session_01FbPLbcKtqeQ3QgsmgsFFsJ` | `lane/staple-build-2026-12-12` | SEATED 03:17 UTC on 2026-12-13 | N-5, N-6; N-9 point 4 (U4 accepted whole); N-10 point 7 (STEP 1b read; the summary's figure measured first) |
 | SERVER-VEIL 23, `session_01FbPLbcjvy4VmbFZq6w4zng` | `lane/server-veil-2026-12-06` | SEATED 03:17 UTC on 2026-12-13 | N-1 point 5; N-5 (its long run started 03:30 UTC) |
 | ASIAN MEASURE 1, `session_01FbPLbcDCGbZG9P3k1Xs33U` | `lane/asian-measure-2026-12-13` | CLOSED: READ `5dc6b60bee`, accepted | N-8 point 7 |
-| LOOK HOUSES 11, `session_01FbPLbcU7Sv68HZMxruqqhL` | `lane/dossier-look-houses-2026-12-11` | SEATED 03:17 UTC on 2026-12-13 | N-4; N-9 point 5 (unit 3 pushed; unit 4's pages are the chair's to sign) |
-| ENGINE STEP 6, `session_01FbPLbff6b6r8fbvzgPZGgb` | `lane/engine-step-2026-12-12` | SEATED 03:17 UTC on 2026-12-13 | N-7; N-9 point 3 (unit 2 (a1) signed; (a2) goes on) |
+| LOOK HOUSES 11, `session_01FbPLbcU7Sv68HZMxruqqhL` | `lane/dossier-look-houses-2026-12-11` | SEATED 03:17 UTC on 2026-12-13 | N-4; N-10 point 6 (unit 4 signed; unit 5, the pictures, goes on) |
+| ENGINE STEP 6, `session_01FbPLbff6b6r8fbvzgPZGgb` | `lane/engine-step-2026-12-12` | CLOSED AT ITS LINE at `17074b9385`; the lane is NOT JOINABLE until unit 2 (a2) lands | N-7; N-9 point 3; N-10 point 4 |
+| ENGINE STEP 7 | `lane/engine-step-2026-12-12` | BRIEFED BY POINTER, NOT SEATED: the next place that frees | N-10 point 4 |
 | CULTURE NAMES MEASURE 1, `session_01FbPLbbQwBFbcnK3C38HhuQ` | `lane/culture-names-measure-2026-12-13` | SEATED 04:11 UTC on 2026-12-13 | N-8 points 4 and 9; N-9 point 2 |
-| CULTURES MEASURE 2 | `lane/cultures-measure-2-2026-12-13`, not yet made | BRIEFED, NOT SEATED: the next place that frees | N-8 points 9 and 10 |
+| CULTURES MEASURE 2, `session_01FbPLbf2RwxYGyqQUENgpPr` | `lane/cultures-measure-2-2026-12-13` | SEATED 04:21 UTC on 2026-12-13 | N-8 points 6 and 9; N-10 point 5 |
 | SERVER-VEIL CHECK 4 | `lane/server-veil-check-4-2026-12-13`, not yet made | BRIEFED, NOT SEATED: after SERVER-VEIL 23's close | N-3; N-8 point 10 |
 | LOOK PEOPLE CHECK 1 | `lane/look-people-check-2026-12-13`, not yet made | BRIEFED, NOT SEATED | N-3; N-8 point 10 |
 

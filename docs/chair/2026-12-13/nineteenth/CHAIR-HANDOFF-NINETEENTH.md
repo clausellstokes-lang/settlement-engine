@@ -491,3 +491,62 @@ They stand until an entry here rules otherwise.
     CHAIR: a unit with no visible line and no moved pin asks no signing. The seat goes on to unit 4, whose pages are
     the chair's to sign.
   - 6. PICK-UP-HERE's table of seats is brought up to date with this push.
+
+- **N-10 PUSH 8 LANDED; A CITATION CORRECTED; ENGINE STEP 6 CLOSED AT ITS LINE AND CULTURES MEASURE 2 SEATED IN ITS
+  PLACE; LOOK HOUSES 11'S UNIT 4 SIGNED; STAPLE BUILD 3'S STEP 1b READ: THE READER'S TEST STANDS, AND THE SUMMARY'S
+  OWN FIGURE IS MEASURED FIRST (written 04:24 UTC on 2026-12-13).**
+  - 1. PUSH 8 LANDED at 04:19 UTC: the record's remote equal to its head at `8c41b5023c2b` (N-9). The hook exited 0.
+  - 2. CORRECTED ALOUD (rule 18), found by CULTURE NAMES MEASURE 1 at its seating. N-8 (points 3 (b), 4 (b) and 8
+    (a)), that seat's start file and the chair's message to SOUTH ASIAN BUILD 2 cite the thin twin for a house's name
+    as "N-6 point 4". IT IS N-6 POINT 3; point 4 there is the tie sentences. The start file is not edited after its
+    seating: this entry corrects it.
+  - 3. CULTURE NAMES MEASURE 1'S BASE (queued 04:13:34 UTC; it asks nothing): the tip read by name and equal, its
+    branch made there, clean; it holds its seating message; the record read at `0720e92ad0`. It goes on to its
+    inventory.
+  - 4. ENGINE STEP 6 CLOSED AT ITS LINE at `17074b9385` (its message of 04:19 UTC, which asks nothing). The condition
+    of N-9 point 3 (b) is met in `62d383da44`, read by the chair: the holder is aimed at "Leather armour", which still
+    joins by the bridge alone, and the arms pair is pinned by id in the arm; 292 label pairs still join by the bridge
+    alone, by the seat's count, so (a5) is no stop on that count. (a2) IS NOT STARTED. THE LANE IS NOT JOINABLE
+    BETWEEN (a1) AND (a2): its STATE says so, and its RESUME PLAN names (a2) file by file. ACCEPTED. ENGINE STEP 7 is
+    briefed by pointer (`prompts/START-ENGINE-STEP-7.txt`) and takes the next place that frees.
+  - 5. CULTURES MEASURE 2 SEATED at 04:21 UTC, `session_01FbPLbf2RwxYGyqQUENgpPr`, a reader, on
+    `lane/cultures-measure-2-2026-12-13`, to be made at `5dc6b60bee`. THE COUNT IS SIX: SOUTH ASIAN BUILD 2, STAPLE
+    BUILD 3, SERVER-VEIL 23, LOOK HOUSES 11, CULTURE NAMES MEASURE 1 and CULTURES MEASURE 2. WHY THE MEASURE BEFORE
+    THE ENGINE'S SUCCESSOR, against N-3's rule that a builder closing at its line is followed by its successor: the
+    owner's newer word, and N-8 point 10 had given the next place to this reader; the engine's lane holds nobody up
+    for one place's wait, since the staple merges its older tip `c96026e7cf`. REJECTED: seating ENGINE STEP 7 first
+    and holding the measure for a later place.
+  - 6. LOOK HOUSES 11, UNIT 4 FOR SIGNING at `29a3c65f1c` (its message of 04:19 UTC). READ BY THE CHAIR: the commit's
+    word diff over the twelve pages, every changed word counted by kind; and unit 3's `12357018bb` in source, a
+    comment alone. SIGNED by message at 04:21 UTC, old beside new, the chair's count equal to the seat's: kit labels
+    gain their one colon, 295 on the four institutions pages ("Services:" 149, "Backs:" 146) and 19 on the four power
+    pages, none on the services pages; "Vulnerable" in 56 places becomes "Trade dependent" in 50 and "Strained" in 6,
+    the words signed at N-1; the inlined sheet takes K7's one rule on all twelve; nothing else moves. THE RED IT
+    NAMES, `organicSamples` (37 stale pages, all the look's own), stands named for the joiner. Unit 5, the pictures,
+    goes on. One line for the joiner goes into its STATE: the look's twins that print a house's name take the door of
+    N-8 point 4 at the join.
+  - 7. STAPLE BUILD 3, STEP 1b PUSHED `aafac7e6ac` (its message of 04:18 UTC): a measure, no product change. READ BY
+    THE CHAIR: `STEP1B-MEASURE.md`, its account of what moved, the thirteen old beside new, the head of the 33, and
+    what it found beside. ACCEPTED AS CASE (b) of N-5 point 5. Over the 107 places (the births whose roster lost a
+    mill row or whose staple reads a substitute, and the golden village) the food record moved in NONE. The viability
+    summary's FORM moved in 13, for one cause: the summary takes its first true form in order, and the withdrawn
+    mill's one published dependency ("Imports grain") had stood ahead of a provisioning form that the unchanged
+    figures always carried. So E-151 point 2's proof is answered: no food share moved. RULED, by message at 04:23 UTC:
+    - (a) THE READER'S TEST STANDS. The need's kind is the land's in an ordinary year: a hard year gives a fishing
+      village no use for a mill. Of the 107, 33 leave a share uncovered in the year's record: 19 under famine or
+      siege, 13 under another stress by a few pounds, one in a lean year. The year's record and the summary tell the
+      year; the reader tells the land. Those are two facts, so long as no printed line of the reader's says the place
+      is fed this year: in U5 the seat checks every line the reader prints for a substitute place, U3's trace line
+      first, and words it as what the place lives on.
+    - (b) FOUND BESIDE IT, AND RULED A MEASURE FIRST: the summary prints a figure of its own. "VIABLE WITH
+      PROVISIONING STRAIN" prints beside a share of nothing in two villages, and the golden village's record reads no
+      gap while its summary reads one hundredth uncovered. THE RULE THE CURE WILL KEEP: ONE FIGURE FOR ONE FACT, FROM
+      ONE HOME; a share its home rounds to nothing is no strain. The seat pushes alone, with no product change, every
+      town of the 720 and the golden corpus where the record's stored gap, the share the food view prints and the
+      share the summary prints do not all agree, with each summary's form. The chair rules the home on that table; the
+      cure is then a unit of its own, its lines old beside new for the owner.
+    - (c) `hookTruthAtBirth` stands red as written until that cure. If it then reds only because the village's true
+      form carries no count of hooks, the seat stops with the test's own words, and the chair signs its moved case.
+    - (d) THE SEAT'S ORDER: the merge of `c96026e7cf`; the measure of (b); the two holders' re-pin of N-9 point 4 (d);
+      then U5.
+  - 8. THE HEARTBEAT of 04:19 UTC found each of its items done or in hand. The next is set for 04:59 UTC.
