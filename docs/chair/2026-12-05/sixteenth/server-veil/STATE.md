@@ -2956,6 +2956,17 @@ file changed.
 FOR THE OWNER'S TABLE (the proofs take it whole): `_party_link_served` changed (its body alone).
 FOR THE OWNER'S SIGNING: nothing; no pinned figure rises.
 
+## FOR THE OWNER'S SIGNING: THE TABLE, CHECKED WHOLE (written 2026-12-13 18:22 UTC; CONFIRMED)
+`node measure/catalog.mjs <out> hosted|nodefaults` in f17c6feb0 and 0bd023522; md5 of each body. Base to tip, 3 lines differ on each
+chain, these and no other; each base hash equals SERVER-VEIL 25's table at its tip:
+  _gallery_veil_one_rule_at(jsonb,jsonb,jsonb)        3e749d32dc9c63436b030ef5e976734b  ->  6285acd51e64494125dff20839fffa60  (G1)
+  _gallery_veil_drawn(jsonb,jsonb,jsonb,jsonb)        195614180220c257fd310c57e3f0946e  ->  f8d007e7dda813264efab7b30291cc0f  (G1, G6)
+  _party_link_served(settlements)                     241043c97ea6e888176d5d1fe2e16a26  ->  ef9c0c524780af2f76dc28253e0bba4f  (G3)
+Each: executed by its owner alone (with the hosted defaults, service_role too, as every helper of the lane); invoker's rights; search
+path `public, pg_temp`; grant, rights and search path equal base to tip; its body alone moves. No helper new or gone.
+G3's bounds not taken by this seat, for the next builder or the reader: the read's time on a carded town, old beside new; the served
+answer shown byte-equal before and after (the hash run).
+
 ## SERVER-VEIL 26 CLOSES: BUILT (written 2026-12-13 18:15 UTC)
 | label | word |
 | --- | --- |
@@ -2963,7 +2974,8 @@ FOR THE OWNER'S SIGNING: nothing; no pinned figure rises.
 | G6 | CURED (ecec1d0e4); the two sides agree; nothing served before or after |
 | G2 (F2) | THE ARM OWED BUILT (3ee2d2b37); holds; no change of the product |
 | G3 (F8) | CURED (this seat's last commit); holds; a cost and not a withholding |
-| THE PROOFS (the hash run, the owner's table, the cost arm beside its pins) | NOT TAKEN: this seat's line (the resume plan) |
+| THE OWNER'S TABLE | UP TO DATE, CHECKED WHOLE (above) |
+| THE PROOFS (the hash run, the cost arm beside its pins; G3's time on a carded town) | NOT TAKEN: this seat's line (the resume plan) |
 | THE MADE RECORDS' CENSUS (SERVER-VEIL 25's RESUME PLAN item 3) | NOT TAKEN (the resume plan) |
 | C17's default rows, part C; D6's open part | NOT THIS SEAT'S; named limits, NOT BUILT (the chair's word) |
 RESUME PLAN, for the seventh reader and the lane's next builder, who have none of this seat's messages:
