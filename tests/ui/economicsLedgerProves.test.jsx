@@ -156,18 +156,14 @@ const PENDING = [
       for (const [lo, n] of [['i', f.imported], ['b', f.byProv]]) if (n > 0) { take(lo, n); live.set(lo.toUpperCase(), (live.get(lo.toUpperCase()) || 0) + n); }
     },
   },
-  // UNIT 5, ONE FORM FOR A LABEL (the sixteenth chair's ruling of 2026-12-06), on the twin only.
+  // THE OWNER'S COLON (his word of 2026-12-12, ruled by the eighteenth chair, E-124 point 4, with the chair's correction of
+  // 18:36 UTC; it reverses unit 5 whole): the twin's "Inbound:", "Outbound:" and the service economy's "Via:" now equal the
+  // live tab's, so unit 5's two lines for them are gone.
   {
-    what: 'the service economy\'s label "Via:" -> "Via" (no colon after a capitals label), one per service the live tab prints',
-    why: 'the label\'s capitals already part it from its value; the flows\' own "Via" carries no colon, so the page printed one label two ways',
-    waits: 'the owner\'s veto on wordings (the chair\'s table of unit 5); the live tab keeps its colon until the switch',
-    apply: (live, rec, ledger, ctx) => { const n = ctx.facts.via; if (n > 0) live.set(':', live.get(':') - n); },
-  },
-  {
-    what: 'Live trade flow\'s labels "Inbound:" and "Outbound:" -> "Inbound", "Outbound" (no colon after a capitals label; campaign towns only, so none of the fixture or corpus pages prints them)',
-    why: 'the same rule as "Via" (the chair\'s ruling of 2026-12-06 on DOSSIER-LOOK 7\'s named item): the label\'s capitals part it from its value',
-    waits: 'the owner\'s veto on wordings (the chair\'s table of unit 5); the live tab keeps its colons until the switch',
-    apply: (live, rec, ledger, ctx) => { const n = ctx.facts.drift; if (n > 0) live.set(':', live.get(':') - n); },
+    what: 'the owner\'s colon: every label the twin prints through the kit (an entry\'s line, a field list) ends in one colon, "From:", "Via:", "Outputs:", "Trade:" and the rest, where the live tab sets the label above its value with none (a chain\'s "From", "Via", "Outputs"); "Inbound:", "Outbound:" and a service\'s "Via:" carry it on both sides',
+    why: 'a capitals label that its value follows on the same line ends in one colon, so a copied card, a print and a reader of the screen part the label from its value (E-124 point 4 (b))',
+    waits: 'nothing: the owner\'s own word; the live tab keeps its labels until the switch',
+    apply: (live, rec, ledger, ctx) => { const n = ctx.labelColons - ctx.facts.drift - ctx.facts.via; if (n !== 0) live.set(':', (live.get(':') || 0) + n); },
   },
   // UNIT 6, A CARD SAYS A THING ONCE, KIND 4 (the sixteenth chair's word of 2026-12-06), on the twin only.
   {
@@ -178,7 +174,7 @@ const PENDING = [
   },
   // THE OWNER'S WORD ON ORDER (2026-12-12; E-71 point 2, E-72 point 4, E-73 point 2), on the twin only.
   {
-    what: 'by group, then A to Z (the owner\'s word of 2026-12-12): the flows by kind, the kinds A to Z by label and the cards A to Z inside; the rolls (Exports, Imports, Produced locally, the criminal supply chains), the needs line, the neighbours and their goods, and the custom chains A to Z; Income sources by share, the food account, a flow\'s own lines and "Also earned" as today',
+    what: 'by group, then A to Z (the owner\'s word of 2026-12-12): the flows by kind, the kinds A to Z by label and the cards A to Z inside; the rolls (Exports, Imports, Produced locally, the criminal supply chains), the needs line, the neighbours and their goods, and the custom chains A to Z; "Also earned" A to Z too (the chair\'s ruling of 17:19 UTC on 2026-12-12, E-123 point 4 (d); the live tab keeps the table\'s order); Income sources by share, the food account and a flow\'s own lines as today',
     why: 'the owner\'s word: "organized by grouping and then alphabetically wherever possible", and the groups A to Z too; an order moves no character, so this line moves no count (the order arm holds it, with the named figure line)',
     waits: 'the owner\'s veto (he was shown the flows\' preview, E-73 point 3); the live tab keeps its order until the switch',
     apply: () => {},
@@ -328,6 +324,10 @@ function differ(live, ledger) {
   return out.sort();
 }
 
+/** The labels the twin prints with the owner's colon (E-124 point 4), seen or all: the kit's entry lines and field lists. */
+const labelColonsOf = (container, visibleOnly) => [...container.querySelectorAll('.lk-entry__label, .lk-fields__label')]
+  .filter((el) => /:$/.test(el.textContent) && (!visibleOnly || seen(el, container))).length;
+
 /** The imports the live tab draws in the terrain's ink (organicSampleTowns.test.jsx :: importMarksOf). */
 const terrainInked = (container) => [...container.querySelectorAll('span')].filter((el) => el.style?.color === 'rgb(122, 10, 10)' && el.style?.backgroundColor === 'rgb(253, 240, 240)').length;
 
@@ -349,13 +349,15 @@ async function wordsOfPage(p, arms = false) {
     const view = await mount(<El settlement={rec} narrativeNote={null} saveId={null} {...p.props} />, rec, p.voices);
     const visible = chars(view.container, true);
     const factsSeen = side === 'live' ? liveFactsOf(view.container, true) : null;
+    const colonsSeen = side === 'ledger' ? labelColonsOf(view.container, true) : null;
     const figVisible = arms ? figuresOf(view.container, true) : null;
     await openEverything(view.container);
     out[side] = { visible, all: chars(view.container, false), inked: side === 'live' ? terrainInked(view.container) : null,
       heads: side === 'live' ? liveHeadsOf(view.container) : null,
       marks: [...view.container.querySelectorAll('.lk-mark')].filter((m) => m.textContent === '*').length,
       facts: side === 'live' ? { visible: factsSeen, all: liveFactsOf(view.container, false) } : null,
-      capitalised: side === 'ledger' ? view.container.querySelectorAll('.lk-roll .lk-ledger-cap').length : null };
+      capitalised: side === 'ledger' ? view.container.querySelectorAll('.lk-roll .lk-ledger-cap').length : null,
+      labelColons: side === 'ledger' ? { visible: colonsSeen, all: labelColonsOf(view.container, false) } : null };
     if (arms) {
       Object.assign(out[side], { fields: tracked.fields, figures: { visible: figVisible, all: figuresOf(view.container, false) } });
       if (side === 'live') Object.assign(out.live, { carried: carriedBy(view.container), sections: liveSectionsOf(view.container) });
@@ -368,7 +370,7 @@ async function wordsOfPage(p, arms = false) {
   const faults = [];
   for (const pin of ['visible', 'all']) {
     const live = new Map(out.live[pin]);
-    for (const p of PENDING) p.apply(live, rec, out.ledger[pin], { pin, liveHeads: out.live.heads, contributes: out.live.facts[pin].contributes, facts: out.live.facts[pin] });
+    for (const p of PENDING) p.apply(live, rec, out.ledger[pin], { pin, liveHeads: out.live.heads, contributes: out.live.facts[pin].contributes, facts: out.live.facts[pin], labelColons: out.ledger.labelColons[pin] });
     for (const d of differ(live, out.ledger[pin])) faults.push(`${pin}: ${d}`);
   }
   // L2: one "*" per import the live tab inks as the terrain's, and one in the key where there is any.
@@ -669,10 +671,10 @@ async function arithmeticOf(rec, props, voices) {
     const entries = () => [...flows.querySelectorAll('.lk-ledger-flow')];
     const wordOf = (e) => e.querySelector('.lk-word')?.textContent || null;
     const all = entries();
-    const impaired = all.filter((e) => wordOf(e) === 'Impaired').length;
-    const active = all.filter((e) => wordOf(e) && wordOf(e) !== 'Impaired').length;
+    const impaired = all.filter((e) => wordOf(e) === 'Supply disrupted').length; // W3 (LOOK LEDGER 10)
+    const active = all.filter((e) => wordOf(e) && wordOf(e) !== 'Supply disrupted').length;
     const head = flows.querySelector('summary h2').textContent;
-    const want = active > 0 ? ` (${active} active${impaired > 0 ? ` · ${impaired} impaired` : ''})` : impaired > 0 ? ` (${impaired} impaired)` : '';
+    const want = active > 0 ? ` (${active} active${impaired > 0 ? ` · ${impaired} disrupted` : ''})` : impaired > 0 ? ` (${impaired} disrupted)` : '';
     if (head !== `Economic flows${want}`) misses.push(`flows head "${head}" over ${active} active, ${impaired} impaired`);
     for (const button of [...flows.querySelectorAll('.lk-ledger-filter')]) {
       const m = /^(.*) \((\d+)\)$/.exec(button.textContent);

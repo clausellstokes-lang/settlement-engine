@@ -1,0 +1,107 @@
+W3 (LOOK LEDGER 10): the signing tool's rows after W3, for the owner's signing (E-49 point 1 (c)); the tool's own lines, read by `node docs/chair/2026-12-04/fifteenth/dossier-look/signing-red-set.mjs` at the W3 commit.
+At the base (cb0bc50a88): RED 268 rows; LIST 268 rows; EQUAL. After W3: RED 277 rows; LIST 268 rows; NOT EQUAL.
+'+' a row red after W3 not on the list (its figure after W3); '-' a listed row whose figure is not the one now red (its figure at the base).
+Every moved figure is a word count of a tab that prints the supply state: "Supply disrupted" is two words where "Impaired" was one.
++ look-words-thorp-0 economics.owner words 254 -> 255 opened 1 -> 1
++ look-words-thorp-0 economics.players stamped at rest words 254 -> 260 opened 1 -> 1
++ look-words-thorp-0 economics.players unstamped at rest words 167 -> 173 opened 1 -> 1
++ look-words-thorp-0 economics.gallery, unmarked words 167 -> 173 opened 1 -> 1
++ look-words-town-0 economics.owner words 558 -> 562 opened 1 -> 1
++ look-words-town-0 economics.players stamped at rest words 543 -> 556 opened 1 -> 1
++ look-words-town-0 economics.players unstamped at rest words 408 -> 421 opened 1 -> 1
++ look-words-town-0 economics.gallery, unmarked words 423 -> 436 opened 1 -> 1
++ look-words-town-1 economics.owner words 474 -> 482 opened 1 -> 1
++ look-words-town-1 economics.players stamped at rest words 457 -> 470 opened 1 -> 1
++ look-words-town-1 economics.players unstamped at rest words 344 -> 357 opened 1 -> 1
++ look-words-town-1 economics.gallery, unmarked words 361 -> 374 opened 1 -> 1
++ look-words-city-0 economics.owner words 1140 -> 1157 opened 1 -> 1
++ look-words-city-0 economics.players stamped at rest words 1117 -> 1145 opened 1 -> 1
++ look-words-city-0 economics.players unstamped at rest words 944 -> 972 opened 1 -> 1
++ look-words-city-0 economics.gallery, unmarked words 967 -> 995 opened 1 -> 1
++ look-words-city-1 economics.owner words 976 -> 994 opened 1 -> 1
++ look-words-city-1 economics.players stamped at rest words 965 -> 992 opened 1 -> 1
++ look-words-city-1 economics.players unstamped at rest words 826 -> 853 opened 1 -> 1
++ look-words-city-1 economics.gallery, unmarked words 837 -> 864 opened 1 -> 1
++ look-words-city-2 economics.owner words 947 -> 954 opened 1 -> 1
++ look-words-city-2 economics.players stamped at rest words 936 -> 962 opened 1 -> 1
++ look-words-city-2 economics.players unstamped at rest words 802 -> 828 opened 1 -> 1
++ look-words-city-2 economics.gallery, unmarked words 813 -> 839 opened 1 -> 1
++ look-words-metropolis-0 institutions.owner words 2125 -> 2136 opened 1 -> 1
++ look-words-metropolis-0 services.owner words 6377 -> 6414 opened 133 -> 133
++ look-words-metropolis-0 economics.owner words 1252 -> 1271 opened 1 -> 1
++ look-words-metropolis-0 viability.owner words 168 -> 170 opened 0 -> 0
++ look-words-metropolis-0 institutions.players stamped at rest words 2055 -> 2052 opened 1 -> 1
++ look-words-metropolis-0 services.players stamped at rest words 6271 -> 6308 opened 131 -> 131
++ look-words-metropolis-0 economics.players stamped at rest words 1120 -> 1155 opened 1 -> 1
++ look-words-metropolis-0 viability.players stamped at rest words 168 -> 170 opened 0 -> 0
++ look-words-metropolis-0 institutions.players unstamped at rest words 2055 -> 2052 opened 1 -> 1
++ look-words-metropolis-0 services.players unstamped at rest words 6271 -> 6308 opened 131 -> 131
++ look-words-metropolis-0 economics.players unstamped at rest words 935 -> 961 opened 1 -> 1
++ look-words-metropolis-0 viability.players unstamped at rest words 143 -> 145 opened 0 -> 0
++ look-words-metropolis-0 institutions.gallery, unmarked words 2083 -> 2080 opened 1 -> 1
++ look-words-metropolis-0 services.gallery, unmarked words 6377 -> 6414 opened 133 -> 133
++ look-words-metropolis-0 economics.gallery, unmarked words 1044 -> 1070 opened 1 -> 1
++ look-words-metropolis-0 viability.gallery, unmarked words 143 -> 145 opened 0 -> 0
++ look-words-metropolis-1 institutions.owner words 2140 -> 2150 opened 1 -> 1
++ look-words-metropolis-1 services.owner words 8340 -> 8362 opened 178 -> 178
++ look-words-metropolis-1 economics.owner words 1219 -> 1236 opened 1 -> 1
++ look-words-metropolis-1 institutions.players stamped at rest words 1984 -> 1994 opened 1 -> 1
++ look-words-metropolis-1 services.players stamped at rest words 7856 -> 7878 opened 169 -> 169
++ look-words-metropolis-1 economics.players stamped at rest words 1201 -> 1241 opened 1 -> 1
++ look-words-metropolis-1 institutions.players unstamped at rest words 1984 -> 1994 opened 1 -> 1
++ look-words-metropolis-1 services.players unstamped at rest words 7856 -> 7878 opened 169 -> 169
++ look-words-metropolis-1 economics.players unstamped at rest words 999 -> 1039 opened 1 -> 1
++ look-words-metropolis-1 institutions.gallery, unmarked words 2082 -> 2092 opened 1 -> 1
++ look-words-metropolis-1 services.gallery, unmarked words 8340 -> 8362 opened 178 -> 178
++ look-words-metropolis-1 economics.gallery, unmarked words 1017 -> 1057 opened 1 -> 1
++ look-words-metropolis-2 economics.owner words 1108 -> 1122 opened 1 -> 1
++ look-words-metropolis-2 economics.players stamped at rest words 1070 -> 1091 opened 1 -> 1
++ look-words-metropolis-2 economics.players unstamped at rest words 885 -> 906 opened 1 -> 1
++ look-words-metropolis-2 economics.gallery, unmarked words 923 -> 944 opened 1 -> 1
+- look-words-thorp-0 economics.players stamped at rest words 254 -> 259 opened 1 -> 1
+- look-words-thorp-0 economics.players unstamped at rest words 167 -> 172 opened 1 -> 1
+- look-words-thorp-0 economics.gallery, unmarked words 167 -> 172 opened 1 -> 1
+- look-words-metropolis-0 institutions.owner words 2125 -> 2114 opened 1 -> 1
+- look-words-metropolis-0 institutions.players stamped at rest words 2055 -> 2030 opened 1 -> 1
+- look-words-metropolis-0 institutions.players unstamped at rest words 2055 -> 2030 opened 1 -> 1
+- look-words-metropolis-0 institutions.gallery, unmarked words 2083 -> 2058 opened 1 -> 1
+- look-words-town-0 economics.players stamped at rest words 543 -> 555 opened 1 -> 1
+- look-words-town-0 economics.players unstamped at rest words 408 -> 420 opened 1 -> 1
+- look-words-town-0 economics.gallery, unmarked words 423 -> 435 opened 1 -> 1
+- look-words-town-1 economics.players stamped at rest words 457 -> 464 opened 1 -> 1
+- look-words-town-1 economics.players unstamped at rest words 344 -> 351 opened 1 -> 1
+- look-words-town-1 economics.gallery, unmarked words 361 -> 368 opened 1 -> 1
+- look-words-city-0 economics.players stamped at rest words 1117 -> 1142 opened 1 -> 1
+- look-words-city-0 economics.players unstamped at rest words 944 -> 969 opened 1 -> 1
+- look-words-city-0 economics.gallery, unmarked words 967 -> 992 opened 1 -> 1
+- look-words-city-2 economics.players stamped at rest words 936 -> 959 opened 1 -> 1
+- look-words-city-2 economics.players unstamped at rest words 802 -> 825 opened 1 -> 1
+- look-words-city-2 economics.gallery, unmarked words 813 -> 836 opened 1 -> 1
+- look-words-metropolis-1 economics.players stamped at rest words 1201 -> 1240 opened 1 -> 1
+- look-words-metropolis-1 economics.players unstamped at rest words 999 -> 1038 opened 1 -> 1
+- look-words-metropolis-1 economics.gallery, unmarked words 1017 -> 1056 opened 1 -> 1
+- look-words-metropolis-0 economics.players stamped at rest words 1120 -> 1138 opened 1 -> 1
+- look-words-metropolis-0 economics.players unstamped at rest words 935 -> 944 opened 1 -> 1
+- look-words-city-1 economics.players stamped at rest words 965 -> 987 opened 1 -> 1
+- look-words-city-1 economics.players unstamped at rest words 826 -> 848 opened 1 -> 1
+- look-words-city-1 economics.gallery, unmarked words 837 -> 859 opened 1 -> 1
+- look-words-metropolis-0 economics.gallery, unmarked words 1044 -> 1053 opened 1 -> 1
+- look-words-metropolis-2 economics.players stamped at rest words 1070 -> 1089 opened 1 -> 1
+- look-words-metropolis-2 economics.players unstamped at rest words 885 -> 904 opened 1 -> 1
+- look-words-metropolis-2 economics.gallery, unmarked words 923 -> 942 opened 1 -> 1
+- look-words-city-1 economics.owner words 976 -> 989 opened 1 -> 1
+- look-words-metropolis-0 economics.owner words 1252 -> 1254 opened 1 -> 1
+- look-words-metropolis-2 economics.owner words 1108 -> 1120 opened 1 -> 1
+- look-words-town-0 economics.owner words 558 -> 561 opened 1 -> 1
+- look-words-town-1 economics.owner words 474 -> 476 opened 1 -> 1
+- look-words-city-0 economics.owner words 1140 -> 1154 opened 1 -> 1
+- look-words-city-2 economics.owner words 947 -> 951 opened 1 -> 1
+- look-words-metropolis-1 institutions.owner words 2140 -> 2149 opened 1 -> 1
+- look-words-metropolis-1 services.owner words 8340 -> 8360 opened 178 -> 178
+- look-words-metropolis-1 economics.owner words 1219 -> 1235 opened 1 -> 1
+- look-words-metropolis-1 institutions.players stamped at rest words 1984 -> 1993 opened 1 -> 1
+- look-words-metropolis-1 services.players stamped at rest words 7856 -> 7876 opened 169 -> 169
+- look-words-metropolis-1 institutions.players unstamped at rest words 1984 -> 1993 opened 1 -> 1
+- look-words-metropolis-1 services.players unstamped at rest words 7856 -> 7876 opened 169 -> 169
+- look-words-metropolis-1 institutions.gallery, unmarked words 2082 -> 2091 opened 1 -> 1
+- look-words-metropolis-1 services.gallery, unmarked words 8340 -> 8360 opened 178 -> 178

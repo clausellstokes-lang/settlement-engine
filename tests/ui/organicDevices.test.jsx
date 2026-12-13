@@ -82,6 +82,7 @@ describe('3 · the entry, 9 · the clerk’s word, 10 · the margin key, and the
     expect(out).toContain('<a class="lk-entry__name" href="#bakers">Bakers</a>');
     expect(out).toContain('<span class="lk-word">Vulnerable</span>');
     expect(out).toContain('<div class="lk-entry__desc"><p>Bread.</p></div>');
+    expect(out).toContain('<span class="lk-entry__label">Backs:</span> Council'); // the owner's colon (E-124 point 4)
     expect(text(<Entry name="Bakers" word="Vulnerable" particulars="Crafts" />)).toBe('Bakers Vulnerable Crafts');
     expect(html(<ClerksWord>High</ClerksWord>)).toBe('<span class="lk-word">High</span>');
   });
@@ -105,7 +106,7 @@ describe('3 · the entry, 9 · the clerk’s word, 10 · the margin key, and the
 describe('4 · the field list', () => {
   it('a label and its value per row, the value’s note beneath', () => {
     const out = html(<FieldList rows={[{ label: 'Trade', value: 'river', note: 'a sentence' }]} />);
-    expect(out).toBe('<dl class="lk-fields"><div class="lk-fields__row"><dt class="lk-fields__label">Trade</dt><dd class="lk-fields__value">river<span class="lk-fields__note">a sentence</span></dd></div></dl>');
+    expect(out).toBe('<dl class="lk-fields"><div class="lk-fields__row"><dt class="lk-fields__label">Trade:</dt><dd class="lk-fields__value">river<span class="lk-fields__note">a sentence</span></dd></div></dl>');
   });
 });
 
@@ -176,7 +177,7 @@ describe('14 · the rating and its measure; the situation register', () => {
     expectPresentThenAbsent(html(<Rating word="Strong" level={68} measure="rule" />), html(<Rating word="Strong" measure="rule" />), 'lk-scale', 'the rule is drawn only where a level is given');
   });
   it('the register prints label, rating and sentence per row', () => {
-    expect(text(<SituationRegister rows={[{ label: 'Safety', word: 'Dangerous', note: 'By night.' }]} />)).toBe('Safety Dangerous By night.');
+    expect(text(<SituationRegister rows={[{ label: 'Safety', word: 'Dangerous', note: 'By night.' }]} />)).toBe('Safety: Dangerous By night.'); // the owner's colon (E-124 point 4)
   });
 });
 
@@ -206,10 +207,10 @@ describe('the section fold (F2)', () => {
     // anchored: the whole text of the same render is pinned on the next line, so this cannot pass on an empty render
     expect(text(<SectionFold head="Flows">x</SectionFold>)).not.toMatch(/[▲▼▴▾]/);
     expect(text(<SectionFold head="Flows">x</SectionFold>)).toBe('Flows x');
-    // Its marker is drawn by its first adopter's sheet (src/styles/organicEconomicsLedger.css), not this kit's sheet: the
-    // look pages inline organicDevices.css whole and are held byte-identical, so the kit's sheet takes no new rule until
-    // they are re-minted on purpose.
-    expectPresentThenAbsent(readFileSync(resolve(process.cwd(), 'src/styles/organicEconomicsLedger.css'), 'utf8'), CSS, 'lk-secfold', 'the fold\'s marker is its first adopter\'s rule, not the kit\'s');
+    // Its marker is drawn by this kit's sheet (unit K5, the chair's ruling: the section fold's form is the kit's), and its
+    // first adopter's sheet (src/styles/organicEconomicsLedger.css) draws none of it any more; the anchor flips with the
+    // move (tests/ui/sectionFoldKit.test.js holds each line).
+    expectPresentThenAbsent(CSS, readFileSync(resolve(process.cwd(), 'src/styles/organicEconomicsLedger.css'), 'utf8'), 'lk-secfold', 'the fold\'s marker is the kit\'s rule, not its first adopter\'s');
   });
 });
 

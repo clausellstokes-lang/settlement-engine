@@ -144,7 +144,7 @@ function CategoryHeader({ cat, count, stats }) {
         {count} {plural(count, 'institution')}
       </Text>
       <View style={{ flex: 1 }} />
-      {stats.impaired > 0 && <Tag tone="bad">{stats.impaired} impaired</Tag>}
+      {stats.impaired > 0 && <Tag tone="bad">{stats.impaired} hampered</Tag>}
       {stats.degraded > 0 && <Tag tone="warn">{stats.degraded} reduced</Tag>}
       {stats.vulnerable > 0 && <Tag tone="warn">{stats.vulnerable} vulnerable</Tag>}
     </View>
@@ -235,7 +235,7 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
             <Text style={{ color: palette.gold, fontSize: pt['9'], marginLeft: 3 }}>*</Text>
           )}
         </View>
-        {status !== 'healthy' && <Pill tone={tone}>{cap(status)}</Pill>}
+        {status !== 'healthy' && <Pill tone={tone}>{status === 'impaired' ? 'Hampered' : cap(status)}</Pill>}{/* W3 (E-130 point 3 (d)): a house's own status is an event's mark, not its supply */}
       </View>
 
       {/* Tags */}

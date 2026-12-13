@@ -118,7 +118,7 @@ export function EconomyTab() {
         one-sentence cards that named vocabulary they never enumerated. */}
     {laddersFor('economy').map((l) => (
       <BandLadder key={l.id} concept={l.concept} blurb={l.blurb} levels={l.levels} accent={GOLD} />))}
-    <Card title="Exports & Imports" accent='#1a5a28'>Exports are a settlement's surplus production; imports are the gaps its own chains cannot cover. Each trade dependency is graded vulnerable (it leans on open trade routes, so a siege or blockade would impair it) or critical (already under stress or effectively isolated, running on stockpiles). Import capacity follows the trade route: highest for a port, then crossroads, river, and road, and lowest when isolated.</Card>
+    <Card title="Exports & Imports" accent='#1a5a28'>Exports are a settlement's surplus production; imports are the gaps its own chains cannot cover. Each trade dependency is graded vulnerable (it leans on open trade routes, so a siege or blockade would disrupt its supply) or critical (already under stress or effectively isolated, running on stockpiles). Import capacity follows the trade route: highest for a port, then crossroads, river, and road, and lowest when isolated.</Card>
   </>;
 }
 

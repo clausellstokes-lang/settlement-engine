@@ -28825,8 +28825,8 @@
   ],
   [
    "src/components/organic/proving/EconomicsLedger.jsx",
-   "revenuesOffTheLists(s)",
-   "after-base: look-twin"
+   "orderByName(revenuesOffTheLists(s), (r) => r.text)",
+   "not-a-draw"
   ],
   [
    "src/components/new/tabs/PlotHooksTab.jsx",

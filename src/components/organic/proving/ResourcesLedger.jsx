@@ -7,7 +7,10 @@ import { NarrativeNote } from '../../new/NarrativeNote';
 import { economyDeskRead } from '../../new/economyDeskRead.js';
 import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
 import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weaveBlock.js';
-import { MentionText } from '../../ProseParagraph.jsx';
+import EntityLink from '../../primitives/EntityLink.jsx';
+import { linkMentions } from '../../../domain/dossier/linkMentions.js';
+import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
+import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { resourceDisplayName } from '../../../domain/display/resourceDisplayName.js';
 import { institutionDisplayName } from '../../../domain/display/institutionDisplayName.js';
 import { resourceGapLines, housesStillNeeded } from '../../../domain/display/validationOnPage.js';
@@ -16,6 +19,7 @@ import { plainGoodName } from '../../../domain/display/tradeListDisplay.js';
 import { commoditiesShown, FAILED_MARK } from '../../../domain/display/commoditiesShown.js';
 import { upperFirst } from './economicsView.js';
 import { exploitationOf, cardStripeOf, strengthsOf, groundsOf, gapStripeOf, exportsOf, valColor } from './resourcesView.js';
+import { orderByName } from '../../../design/organic/lookOrder.js';
 
 /**
  * proving/ResourcesLedger.jsx: THE PROVING RESOURCES TAB (LOOK LEDGER 1, 2026-12-11): the live Resources tab
@@ -49,13 +53,27 @@ export const RESOURCES_HEADS = Object.freeze({
   'resources-effects': 'Terrain Effects',
 });
 
+/**
+ * ProseParagraph.jsx :: MentionText, mirrored with the look's link form (unit L; E-28 point 6 as E-69 point 4 corrects it), as
+ * the houses' twins mirror it: the live component hands its links no style, so the twin segments the words as it does (the
+ * same `linkMentions`) and draws each link in the look's form (`lookLink.js :: LOOK_LINK_STYLE`). It changes how a link is
+ * drawn, never whether a name is a link.
+ */
+function LedgerMentions({ text }) {
+  const { index, scope } = useDossierEntities();
+  if (typeof text !== 'string' || !text) return text ?? null;
+  const segments = linkMentions(text, index, scope, { selfId: null, structural: false });
+  if (segments.length === 1 && segments[0].type === 'text') return text;
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+}
+
 /** One mounted position drawn as one paragraph (EconomicsGlance :: DeskLines' props, in the kit's type). */
 function LedgerLines({ mount, rungs, settlementName, tier }) {
   const lines = (rungs || []).map((rung) => drawnAtMount(mount, rung)?.sentence).filter(Boolean);
   if (lines.length === 0) return null;
   const { paragraph } = weaveBlock(lines, { settlementName, tierNoun: tierNounFor(tier) });
   if (!paragraph) return null;
-  return <p className="lk-ledger-desk"><MentionText text={paragraph} /></p>;
+  return <p className="lk-ledger-desk"><LedgerMentions text={paragraph} /></p>;
 }
 
 /** ResourcesTab :: DrawsOn, as an entry's line (its `deps` only). */
@@ -142,7 +160,7 @@ export function ResourcesLedger({ settlement: r, narrativeNote, publicDossier = 
           {g.depleted.length > 0 && <Roll label="Depleted" items={g.depleted.map((rk) => groundItem(g, rk))} />}
           {!g.besieged && g.abundant.length > 0 && <Roll label="Abundant" items={g.abundant.map((rk) => groundItem(g, rk))} />}
           {res.availableResources?.length > 0 && (
-            <Roll label="Commodities available" items={commoditiesShown(r).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />
+            <Roll label="Commodities available" items={orderByName(commoditiesShown(r), (item) => upperFirst(item.label)).map((item) => upperFirst(item.failed ? `${item.label} (${FAILED_MARK})` : item.label))} />
           )}
         </SectionFold>
       )}
@@ -163,7 +181,7 @@ export function ResourcesLedger({ settlement: r, narrativeNote, publicDossier = 
 
       {res.featureEffects?.length > 0 && (
         <SectionFold head={RESOURCES_HEADS['resources-effects']} open={false} id="resources-effects">
-          {res.featureEffects.map((e, i) => <p key={i} className="lk-ledger-line"><strong>{e.feature}:</strong> {e.effect}</p>)}
+          {orderByName(res.featureEffects, (e) => String(e.feature ?? '')).map((e, i) => <p key={i} className="lk-ledger-line"><strong>{e.feature}:</strong> {e.effect}</p>)}
         </SectionFold>
       )}
     </Surface>

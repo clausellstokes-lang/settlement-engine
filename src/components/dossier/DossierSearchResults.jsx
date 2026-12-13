@@ -91,7 +91,7 @@ const RENDERERS = Object.freeze({
       return {
         svc, accent: Ts[o.meta.category]?.accent, isCriminal: o.meta.category === 'criminal',
         tradeDeps: ctx.sets.tradeDeps, impaired: ctx.sets.impaired, degraded: ctx.sets.degraded,
-        vulnerable: ctx.sets.vulnerable, depReasons: ctx.sets.depReasons,
+        vulnerable: ctx.sets.vulnerable, vulnerableNeeds: ctx.sets.vulnerableNeeds, depReasons: ctx.sets.depReasons, // W2: the row's mark in its needs' word
         settlement: ctx.settlement, chainDepth: ctx.chainDepth.get(host),
         audience: ctx.audience, // DESC-EYE: the page's audience, handed to the row's house popover
       };

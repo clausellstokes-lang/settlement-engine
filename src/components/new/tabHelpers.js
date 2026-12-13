@@ -1,6 +1,7 @@
 // Shared utility functions for all tab components
 
 import { crisisOf } from '../../domain/facts/crisisKind.js';
+import { LINE_WORDS, needsWord } from '../../domain/display/supplyLineWord.js';
 
 // Builds sets of impaired/degraded/vulnerable services from trade dependencies
 export function computeChainSets(settlement) {
@@ -8,6 +9,9 @@ export function computeChainSets(settlement) {
   const impaired   = new Set();
   const degraded   = new Set();
   const vulnerable = new Set();
+  // W2 (LOOK LEDGER 7; the owner's word, 2026-12-12, ruled R3 in E-87 point 6 (e)): the needs that put each item in
+  // `vulnerable`, so that its mark prints the word of those needs (`markWordOf`), never the old word.
+  const vulnerableNeeds = new Map();
   // Services whose supply gap is actively MET by magical trade infrastructure
   // (a teleportation circle / airship dock bypassing the severed road). These are
   // NOT impaired — the magic is supplying them — so they get their own set (and a
@@ -15,7 +19,7 @@ export function computeChainSets(settlement) {
   // of every impairment count.
   const magicalInfra = new Set();
   const depReasons = new Map(); // service/inst name → {resource, impact, severity}
-  if (!settlement) return { tradeDeps, impaired, degraded, vulnerable, magicalInfra, depReasons };
+  if (!settlement) return { tradeDeps, impaired, degraded, vulnerable, magicalInfra, depReasons, vulnerableNeeds };
 
   const deps = settlement.economicState?.tradeDependencies || [];
   const route = settlement.config?.tradeRouteAccess || 'road';
@@ -45,6 +49,7 @@ export function computeChainSets(settlement) {
         degraded.add(svc); degraded.add(inst);
       } else {
         vulnerable.add(svc); vulnerable.add(inst);
+        for (const k of [svc, inst]) { const list = vulnerableNeeds.get(k) || []; if (!list.includes(dep)) list.push(dep); vulnerableNeeds.set(k, list); }
       }
       if (!depReasons.has(svc)) depReasons.set(svc, reason);
       if (!depReasons.has(inst)) depReasons.set(inst, reason);
@@ -55,7 +60,19 @@ export function computeChainSets(settlement) {
   // non-magical dependency would otherwise flag it — so it drops out of those sets
   // (and their counts).
   for (const item of magicalInfra) { impaired.delete(item); degraded.delete(item); vulnerable.delete(item); }
-  return { tradeDeps, impaired, degraded, vulnerable, magicalInfra, depReasons };
+  return { tradeDeps, impaired, degraded, vulnerable, magicalInfra, depReasons, vulnerableNeeds };
+}
+
+/**
+ * W2: THE WORD OF A MARK for the state by cause (a house's tag, a service's pill): the word of the needs that put the
+ * item in `vulnerable` (`needsWord`: "Trade dependent", or "Strained" where none can be carried), the first name that
+ * holds needs before the second; "Strained", the engine's own name for the state, where the sets keep no need.
+ * @param {{ vulnerableNeeds?: Map<string, unknown[]> } | null | undefined} sets @param {...string} names
+ * @returns {string}
+ */
+export function markWordOf(sets, ...names) {
+  const needs = names.map((n) => sets?.vulnerableNeeds?.get(n)).find((l) => Array.isArray(l) && l.length > 0) || [];
+  return needsWord(needs)?.word ?? LINE_WORDS.strained;
 }
 
 // ── foodNarrative ─────────────────────────────────────────────────────────────

@@ -14,7 +14,10 @@ import { economyDeskRead } from '../../new/economyDeskRead.js';
 import { generalDeskLines } from '../../new/generalDeskRead.js';
 import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
 import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weaveBlock.js';
-import { MentionText } from '../../ProseParagraph.jsx';
+import EntityLink from '../../primitives/EntityLink.jsx';
+import { linkMentions } from '../../../domain/dossier/linkMentions.js';
+import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
+import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import EconomyFreshnessNote from '../../new/EconomyFreshnessNote.jsx';
 import MarketPricesSection from '../../new/tabs/MarketPricesSection.jsx';
 import { chainFlowFacts } from '../../new/SupplyChainsPanel';
@@ -35,7 +38,7 @@ import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js'
 import {
   economicsViewOf, flowFiltersOf, flowGroupsOf, isTerrainCritical, isNecessity, isTransit, neededNamesOf, tradeLinksByPartner, marketPricesOf,
   FLOW_STATUS_WORDS, FOOD_UNIT, upperFirst,
-} from './economicsView.js';
+} from './economicsView.js'; import { supplyLineWord } from '../../../domain/display/supplyLineWord.js'; // W2: the live tab's own call (the one function)
 
 /**
  * proving/EconomicsLedger.jsx — THE PROVING ECONOMICS TAB (F2, 2026-12-05): the live Economics tab
@@ -78,13 +81,27 @@ const SHADOW_ECONOMY_MOUNT = 'economics.shadowEconomy';
 /** The L2 mark of an import the terrain cannot produce, keyed by the page's own words. */
 const TERRAIN_MARK = '*';
 
+/**
+ * ProseParagraph.jsx :: MentionText, mirrored with the look's link form (unit L; E-28 point 6 as E-69 point 4 corrects it), as
+ * the houses' twins mirror it: the live component hands its links no style, so the twin segments the words as it does (the
+ * same `linkMentions`) and draws each link in the look's form (`lookLink.js :: LOOK_LINK_STYLE`). It changes how a link is
+ * drawn, never whether a name is a link.
+ */
+function LedgerMentions({ text }) {
+  const { index, scope } = useDossierEntities();
+  if (typeof text !== 'string' || !text) return text ?? null;
+  const segments = linkMentions(text, index, scope, { selfId: null, structural: false });
+  if (segments.length === 1 && segments[0].type === 'text') return text;
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+}
+
 /** One mounted position drawn as one paragraph (EconomicsGlance :: DeskLines, in the kit's type). */
 function LedgerLines({ mount, rungs, settlementName, tier }) {
   const lines = (rungs || []).map((rung) => drawnAtMount(mount, rung)?.sentence).filter(Boolean);
   if (lines.length === 0) return null;
   const { paragraph } = weaveBlock(lines, { settlementName, tierNoun: tierNounFor(tier) });
   if (!paragraph) return null;
-  return <p className="lk-ledger-desk"><MentionText text={paragraph} /></p>;
+  return <p className="lk-ledger-desk"><LedgerMentions text={paragraph} /></p>;
 }
 
 /** L1 · the head (EconomicsGlance's header): the rating word, its sentences beneath, the field list for "Trade" only. */
@@ -215,7 +232,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
         return (
           <Entry key={k} className="lk-ledger-flow" lines={lines}
             name={<>{chain.resourceIcon && <span>{chain.resourceIcon} </span>}{shown.label}{chain.needIcon && <span> {chain.needIcon}</span>}</>}
-            word={chain.status !== '' ? (FLOW_STATUS_WORDS[chain.status] || FLOW_STATUS_WORDS.operational) : null}>
+            word={chain.status !== '' ? supplyLineWord(chain, town, { [chain.status]: FLOW_STATUS_WORDS[chain.status] || FLOW_STATUS_WORDS.operational }).word : null}>
             {notes.length > 0 ? notes : null}
           </Entry>
         );
@@ -283,7 +300,8 @@ export function EconomicsLedger({ economicState, settlement, narrativeNote, save
   const drawnFoodLine = drawnAtMount(FOOD_SECURITY_MOUNT, deskProse.foodSecurityRung);
   const drawnFoodGlance = drawnAtMount('economics.foodTile', deskProse.foodTile);
   const ordinary = econOrdinaryTimesLine(s, eco);
-  // MIRROR ROWS (the chair's ruling, 2026-12-06): the strip below spells the live tab's own receiver, revenuesOffTheLists(s).
+  // "Also earned" stands A to Z on the twin alone (E-123 point 4 (d)); its strip is banked under its own reason, not-a-draw, as
+  // the live tab's row is (the chair's ruling of 22:37 UTC on 2026-12-12): the twin no longer spells the live receiver.
   const name = s?.name; const tier = s?.tier;
   const sh = v.shadow;
 
@@ -302,7 +320,7 @@ export function EconomicsLedger({ economicState, settlement, narrativeNote, save
               const shownDesc = incomeDescShown(s, src, ordinaryIncomeLineOf);
               return { name: <>{src.isCriminal && <><ClerksWord>Criminal</ClerksWord> </>}{incomeDisplayName(src)}</>, note: shownDesc || null, figure: String(src.percentage) };
             })}
-            closing={revenuesOffTheLists(s).length > 0 ? <>Also earned, with no share recorded: {revenuesOffTheLists(s).map((r, i) => <span key={r.text}>{i > 0 ? ' ' : ''}<strong>{r.text}</strong>, {r.desc}</span>)}</> : null} />
+            closing={revenuesOffTheLists(s).length > 0 ? <>Also earned, with no share recorded: {orderByName(revenuesOffTheLists(s), (r) => r.text).map((r, i) => <span key={r.text}>{i > 0 ? ' ' : ''}<strong>{r.text}</strong>, {r.desc}</span>)}</> : null} />
         </SectionFold>
       )}
       <LedgerLines mount="economics.commercialProfile" settlementName={name} tier={tier} rungs={[deskProse.incomeMix, deskProse.criminalLine, deskProse.incomeWeight, deskProse.criticalImport]} />

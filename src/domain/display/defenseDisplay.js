@@ -420,7 +420,7 @@ export function deriveSupportingCapabilities(settlement) {
         ? (bypass === 'teleport'
             ? 'A hostile fleet blockades the sea approaches. Only a teleportation circle still runs supply past it.'
             : bypass === 'airship'
-              ? 'A hostile fleet blockades the sea approaches. Airships run the blockade, impaired by siege countermeasures.'
+              ? 'A hostile fleet blockades the sea approaches. Airships run the blockade, hampered by siege countermeasures.'
               : 'A hostile fleet blockades the sea approaches. The port is choked, and no magical channel runs the line.')
         : f.hasNavy
           ? 'The place\'s own ships hold the sea approaches; an attack by water would have to beat them first.'
