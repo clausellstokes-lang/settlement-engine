@@ -67,43 +67,58 @@ is not reached is named below and carried by the RESUME PLAN. Part of unit 8 (d)
 section 6: of the nine pills, two red today on a word for a part of the screen (institutions: "The badge";
 systemsHealth: "read side by side").
 
+## AFTER THE CLOSE: N-96 (the chair's message of 23:05 UTC; the record at `9421196dc0a6`)
+
+- UNIT 3 RULED (N-96 point 6): `FIRST-SCREENS.md` at `250ce563de9d` stands row by row, except as
+  `prompts/START-PLAIN-BUILD-1.txt` words in its rulings (a) to (o). PLAIN BUILD 1 builds from it on
+  `lane/plain-build-2026-12-13`. FIRST-SCREENS.md IS NOT MOVED OR REWRITTEN: a correction goes in a new file beside it.
+- COMMON point 16 is new. For this seat: later proposals are built as proposed, so a row is marked CHAIR only where it
+  concerns security, the sign-in, a promise, or a control that does not work; everywhere else one line is proposed
+  and the work moves on.
+- THE ORDER OF WHAT IS LEFT (N-96, the chair's point 3) replaces the start file's order. The plan below follows it.
+- This seat stood at about 305,000 when the message came: unit 6 (about 60,000) would cross the line, so no unit was
+  begun (the chair's point 4).
+
 ## RESUME PLAN
 
-A successor starts here alone, in this order (the start file's order of worth). Estimates are for a successor's own
-figure.
+A successor starts here alone, in this order (N-96's order of worth). Estimates are for a successor's own figure.
 
-1. READ: COMMON whole; `prompts/START-PLAIN-MEASURE-1.txt`; of the hand-off, N-90, N-91, N-93 point 4, N-94 and every
-   newer entry that names PLAIN MEASURE or this lane. A ruling on unit 3's CHAIR rows (L0, the rail's (A), C30, C35,
-   C37, S5, F3) is written into `FIRST-SCREENS.md` first, old beside new. Then this file and `FIRST-SCREENS.md`,
-   `RENDERED.md`, `counts.md`.
+1. READ: COMMON whole (point 16 above all); `prompts/START-PLAIN-MEASURE-1.txt`; of the hand-off, N-90, N-91, N-93
+   point 4, N-94, N-96 and every newer entry that names PLAIN MEASURE or this lane; `prompts/START-PLAIN-BUILD-1.txt`
+   rulings (a) to (o). Then this file, `FIRST-SCREENS.md`, `RENDERED.md`, `counts.md`.
 2. CHECK THE TOOL: `CENSUS_TREE=<sha> node docs/chair/2026-12-13/nineteenth/plain-surface/census.mjs` on this lane's
    base `739d33936a9d` must give 48,462 rows, MACHINERY 1,502 and UNSURE 18,938 in all, and 12,208 on the app's own
-   surfaces. A figure that differs is a STOP to the chair.
-3. UNIT 3'S REMAINDER (about 40,000): the dossier's 459 UNSURE rows (`awk -F'\t' '$2=="DOSSIER" && $3=="UNSURE"'
-   census.tsv`), each marked APP or TOWN; the APP rows proposed in the form of `FIRST-SCREENS.md` section 6; pushed as
-   an addendum to that file.
-4. UNIT 5 (about 150,000; two seats may split it by surface): in the start file's order, the remaining pages and
-   dialogs (ACCOUNT, LIBRARY, GALLERY+SHARE, COMPENDIUM, SHELL+NAV, STATE-LAYER, ERRORS+NOTFOUND, ABOUT, FOUNDERS,
-   LEGAL listed only, DM-SCREEN and REALM-MAP last as tabled), with `FIRST-SCREENS.md` D26 (about 30 lines behind
-   closed doors); THE GUIDE (`HowToUse.jsx`, `howto/`, `guidance/`: 230 GUIDE rows) held to "curt, simple,
-   single": each section kept, shorter or gone; the pricing page, the footer, the support page; the exports (EXPORTS,
-   875 rows); THE E-MAILS (EMAILS 129, from `supabase/functions`: listed for the owner apart, his to apply); what
-   stands outside the site (OUTSIDE-SITE 71: `index.html`, `src/lib/seo*.js`); the server's replies a person reads
-   (SERVER-REPLIES 777, read for which reach a screen); the admin's pages last (ADMIN 771). The census's surface
-   column is the work list; MACHINERY and UNSURE rows first, then every row longer than its kind needs.
-5. UNIT 4'S REMAINDER (about 25,000): widen `render-check.mjs` (`PAGES`, and a pass that clicks the dossier's inner
+   surfaces. A figure that differs is a STOP to the chair. (`census.json`, which `render-check.mjs` reads, is written
+   by this command and is not committed.)
+3. FIRST, UNIT 6 (about 60,000): the machinery's words inside a town's content: a raw key or id, an underscore, a
+   bracketed cause after an entry's name, a tool's mark, a form's field, the app's voice, the machinery's names. Over
+   the repository's own test towns (the golden master `tests/fixtures/generator-golden-master.json`, 525 rows, is the
+   obvious set: name it and its count), across a settlement's page, its people's cards, its houses' rows and its
+   exports: counted by sort and by where each prints, five examples each, the writer of each sort by file, and the
+   cheapest cure's shape in one line each. The first evidence is the rendered check's dossier lines in
+   `render-unmatched.tsv` ("Connection: Blacksmith Meera Iyer", "Docks/port facilities", "Military/Guard", "member of
+   Feudal Appointee", "Governed by Household Council · Tense", a raw dash). The census's two mixed surfaces (DATA,
+   DOMAIN-DISPLAY) are split here into the app's words and the town's.
+4. THEN, OF UNIT 5, THE EXPORTS (EXPORTS, 875 rows: `src/pdf`, `src/foundry`, the export libraries) AND THE E-MAILS
+   (EMAILS, 129 rows, from `supabase/functions`: listed for the owner apart, his to apply), in the form of
+   `FIRST-SCREENS.md`, one line proposed for each.
+5. THEN UNIT 4'S REMAINDER (about 25,000): widen `render-check.mjs` (`PAGES`, and a pass that clicks the dossier's inner
    tabs), run it at a phone's width, and add the states `RENDERED.md` names as not reached.
-6. UNIT 6 (about 60,000): the machinery's words inside a town's content, over the repository's own test towns (the
-   golden master `tests/fixtures/generator-golden-master.json`, 525 rows, is the obvious set: name it and its count),
-   counted by the four sorts of the start file and by where each prints; five examples each; the writer of each
-   sort by file. The rendered check's dossier lines in `render-unmatched.tsv` are the first evidence. The census's
-   two mixed surfaces (DATA, DOMAIN-DISPLAY) are split here into the app's words and the town's.
-7. UNIT 7 (about 20,000): one word for one thing: count by the census the nouns for a settlement (settlement, town,
-   dossier, place, draft) and the verbs for making one (forge, generate, make, create, roll, simulate), with their
-   surfaces; one of each proposed with the rows it moves.
-8. UNIT 8 (about 30,000): the guard designed and measured: the holders of the surface's words today
-   (`tests/copy/sectionHelp.test.js` and its rule; any walker on the copy files, by name); the holders a removal reds
-   (`FIRST-SCREENS.md` section 9 starts the list); the walker's rule book on one page with its figure by this tool
-   on today's tree, at birth and after the proposals; the pills' test widened (two red today, above).
+6. THEN THE REST OF UNIT 5 (about 120,000; two seats may split it by surface):
+   - the remaining pages and dialogs (ACCOUNT, LIBRARY, GALLERY+SHARE, COMPENDIUM, SHELL+NAV, STATE-LAYER,
+     ERRORS+NOTFOUND, ABOUT, FOUNDERS, LEGAL listed only, DM-SCREEN and REALM-MAP last as tabled), with
+     `FIRST-SCREENS.md` D26 (about 30 lines behind closed doors);
+   - THE GUIDE (`HowToUse.jsx`, `howto/`, `guidance/`: 230 GUIDE rows), held to "curt, simple, single";
+   - the pricing page, the footer, the support page;
+   - outside the site (OUTSIDE-SITE 71) and the server's replies a person reads (SERVER-REPLIES 777);
+   - the admin's pages last (ADMIN 771).
+   Also the dossier's 459 UNSURE rows (`awk -F'\t' '$2=="DOSSIER" && $3=="UNSURE"' census.tsv`), each marked APP or
+   TOWN, the APP rows proposed in a NEW file beside FIRST-SCREENS.md. The census's surface column is the work list.
+7. THEN UNIT 7 (about 20,000): one word for one thing: the nouns for a settlement and the verbs for making one, counted
+   by the census with their surfaces; one of each proposed with the rows it moves.
+8. THEN UNIT 8 (about 30,000): the guard designed and measured: the holders of the surface's words today; the holders a
+   removal reds (`FIRST-SCREENS.md` section 9 starts the list); the walker's rule book on one page with its figure on
+   today's tree, at birth and after the proposals; the pills' test widened (two red today: institutions, systemsHealth).
 9. UNIT 9: the close the start file words, with the twenty rows a visitor meets first, old beside new.
-10. LINE: 350,000 by the seat's own estimate or 600,000 by the harness as the chair tells it.
+10. LINE: 350,000 by the seat's own estimate or 600,000 by the harness as the chair tells it. Do not begin a unit you
+    cannot finish.
