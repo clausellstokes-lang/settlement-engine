@@ -2667,3 +2667,29 @@ file): 365 passed, 12 skipped, 2 failed, each the base's own: `phoneChromeFloor.
 to the same census's on a scratch worktree of the base) and `sourceCitationIntegrity.walker` ARM 2 (its 26 rows EQUAL
 line for line to the base worktree's); `npx eslint` of the two files: clean; the type ratchet: OK (167, ceiling 167).
 No census row moved.
+The cure's commit is `fe05145a3` (pushed; sent to the chair with unit 2's measure).
+
+### UNIT 2'S MEASURE (sent to the chair before the build; built as said unless the record answers first)
+
+Twelve states measured at 1440 x 900 and at 390 x 844 (a scratch tool on the configured server, the service answered
+from fixed data): New password in six (checking; ready; ready, refused; ready, working; done; no reset session),
+Verify email in three (confirming; confirmed; expired), Email confirmed in three (confirming; confirmed; failed). TODAY
+every line of words is set left; every field and button is the full column, a button's words already centred; NO SHORT
+PAGE PRINTS A FIELD LABEL (New password's two fields carry their names inside, as placeholders).
+| line | where | built | why |
+|---|---|---|---|
+| the heading; the line under it ("Choose a new password ..."); the lines of words ("Confirming...", "This page completes a password reset ...", the help line under "Close this tab"); the closing link "Back to sign in" | every state that prints it | centred | the rule names them |
+| the name line "SettlementForge" over the heading (not named by the rule) | every state | centred | the head reads as one block; a name set left over a centred heading reads as two columns |
+| a notice's words, success or error (not named by the rule; New password's error stands above its fields, none under a field) | seven states | centred, the notice's box and hairline unchanged | on Verify and Confirmed the notice IS the line under the heading; the error stands between a centred line and the fields |
+| a field's own words (its placeholder) | the ready states | left, as today | they are the field's, whose box does not move |
+| buttons | every state | unchanged | already the full column, words centred |
+
+### UNIT 2, THE ARM ALONE, RED (this commit)
+
+THE ARM: `e2e/signin-one-container.spec.js`, the describe `SIGNIN 17 unit 2` (appended): each of the twelve states at
+1440 and at 390 (24 cases): the middle of every line of the head, of every line of words, of a notice's words and of the
+closing link equals the column's middle to within a pixel; every field and button keeps the full column; a field's
+own words stay at its left; a label (none prints) over its field's left edge. And "nowhere else" at 1440 and at 390:
+every line of the pop-up's three forms (/signin, /register, /reset-password) stays set left.
+AT THE BASE `fe05145a3`: the 24 short-page cases RED, every failing assertion a line's middle (none a box); the two
+"nowhere else" cases green.

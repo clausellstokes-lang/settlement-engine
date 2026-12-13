@@ -841,3 +841,114 @@ test.describe('SIGNIN 17 unit 1: the Account page\'s reset mail is asked for a n
     expect(sent.filter((s) => s.path === '/auth/v1/logout').map((s) => `${s.method} ${s.search}`)).toEqual(['POST ?scope=global']);
   });
 });
+
+// ── SIGNIN 17 UNIT 2 (the start file's unit 2; the owner's answer by the chair's entry E-48 point 8 (b), the fourth): ON A
+// SHORT PAGE THE LINES STAND IN THE MIDDLE. The short pages are the three a person reaches from a mail (New password,
+// Verify email, Email confirmed), each drawn by SignInSheet. In each of their states, at 1440 x 900 and at 390 x 844: the
+// middle of every line of the head (the name line, the heading, the line under it), of every line of words, of a
+// notice's words and of the closing link equals the middle of the column to within a pixel; a field and a button keep
+// the full column; a field's own words stay at its left; a label (none prints today) stands over its field's left edge.
+// Nowhere else: every line of the pop-up's forms stays set left. The service is answered from fixed data. Red at the
+// base (every line set left). Plants (source, restored by sha256): `onepage` (the rule taken off New password) and
+// `popup` (the rule let onto a form of the pop-up), each red.
+const NEW_PASSWORD_ARRIVAL = `/set-new-password#access_token=${TOKEN}&expires_at=4102444800&expires_in=3600&refresh_token=made-up&token_type=bearer&type=recovery`;
+async function wireShort(page, { member = false, holdProfile = false, holdPut = false } = {}) {
+  await page.route('https://mock.supabase.co/**', async (r) => {
+    const req = r.request(); const u = new URL(req.url());
+    if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' } });
+    if (u.pathname === '/auth/v1/user' && req.method() === 'PUT') return holdPut ? undefined : r.fulfill(json(USER));
+    if (u.pathname === '/auth/v1/user') return r.fulfill(json(USER));
+    if (u.pathname === '/auth/v1/logout') return r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } });
+    if (u.pathname.startsWith('/rest/v1/profiles')) return holdProfile ? undefined : r.fulfill(json(u.searchParams.get('select') ? [] : {}));
+    return r.fulfill(json(req.method() === 'GET' ? [] : {}));
+  });
+  if (member) await page.addInitScript((s) => { try { localStorage.setItem('sb-mock-auth-token', s); } catch { /* none */ } }, JSON.stringify(SESSION));
+}
+const shortSheet = (page) => page.locator('main#main-content .sg-signin-sheet');
+const shows = (page, text) => expect(shortSheet(page).getByText(text, { exact: false }).first()).toBeVisible({ timeout: 10000 });
+async function fillNewPassword(page) {
+  const pw = shortSheet(page).locator('input[type=password]');
+  await pw.nth(0).fill('not-a-password'); await pw.nth(1).fill('not-a-password');
+  await shortSheet(page).getByRole('button', { name: 'Set new password', exact: true }).click();
+}
+const SHORT_STATES = [
+  ['New password', 'checking', async (p) => { await wireShort(p); await p.goto('/set-new-password'); await shows(p, 'Confirming'); }],
+  ['New password', 'ready', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Choose a new password'); }],
+  ['New password', 'ready, refused', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Choose a new password');
+    await shortSheet(p).getByRole('button', { name: 'Set new password', exact: true }).click(); await expect(shortSheet(p).locator('[role=alert]')).toBeVisible(); }],
+  ['New password', 'ready, working', async (p) => { await wireShort(p, { holdPut: true }); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Choose a new password'); await fillNewPassword(p); await shows(p, 'Working'); }],
+  ['New password', 'done', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Choose a new password'); await fillNewPassword(p); await shows(p, 'Taking you to sign in'); }],
+  ['New password', 'no reset session', async (p) => { await wireShort(p); await p.goto('/set-new-password'); await shows(p, 'This page completes'); }],
+  ['Verify email', 'confirming', async (p) => { await wireShort(p, { member: true, holdProfile: true }); await p.goto('/verify-email'); await shows(p, 'Confirming your email'); }],
+  ['Verify email', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/verify-email'); await shows(p, 'Your email is confirmed'); }],
+  ['Verify email', 'expired', async (p) => { await wireShort(p); await p.goto('/verify-email'); await shows(p, 'invalid or has expired'); }],
+  ['Email confirmed', 'confirming', async (p) => { await wireShort(p, { member: true, holdProfile: true }); await p.goto('/confirm-email'); await shows(p, 'Confirming'); }],
+  ['Email confirmed', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/confirm-email'); await shows(p, 'Your email is confirmed'); }],
+  ['Email confirmed', 'failed', async (p) => { await wireShort(p); await p.goto('/confirm-email'); await shows(p, 'could not confirm'); }],
+];
+
+/** The column, and each line, field, button and label of the sheet: its box, its text-align, its lines' middles. */
+const readSheet = (page) => page.evaluate(() => {
+  const sheetEl = document.querySelector('main#main-content .sg-signin-sheet');
+  const cs = getComputedStyle(sheetEl); const sb = sheetEl.getBoundingClientRect();
+  const colL = sb.left + parseFloat(cs.paddingLeft); const colR = sb.right - parseFloat(cs.paddingRight);
+  const lines = (el) => {
+    const range = document.createRange(); const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const out = [];
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (!n.textContent.trim()) continue; range.selectNodeContents(n);
+      for (const rc of range.getClientRects()) {
+        if (rc.width < 1) continue;
+        const l = out.find((x) => Math.abs(x.top - rc.top) < 2);
+        if (l) { l.left = Math.min(l.left, rc.left); l.right = Math.max(l.right, rc.right); } else out.push({ top: rc.top, left: rc.left, right: rc.right });
+      }
+    }
+    return out;
+  };
+  const seen = (sel) => [...sheetEl.querySelectorAll(sel)].filter((e) => e.getClientRects().length);
+  const box = (e) => { const b = e.getBoundingClientRect(); return { left: b.left, width: b.width }; };
+  return {
+    colL, colR, mid: (colL + colR) / 2,
+    centred: seen('.sg-signin-name, h1, .sg-deck, .sg-signin-prose, .sg-help-line, .sg-notice, .sg-signin-foot')
+      .map((e) => ({ what: `${e.className || e.tagName}: ${e.textContent.trim().slice(0, 40)}`, align: getComputedStyle(e).textAlign, mids: lines(e).map((l) => (l.left + l.right) / 2) })),
+    fields: seen('input').map((e) => ({ ...box(e), align: getComputedStyle(e).textAlign })),
+    buttons: seen('button').filter((e) => !e.closest('.sg-signin-reveal')).map((e) => ({ what: e.textContent.trim(), ...box(e) })),
+    labels: seen('.sg-field-label').map((e) => ({ left: lines(e)[0]?.left, field: e.parentElement.querySelector('input')?.getBoundingClientRect().left })),
+  };
+});
+
+test.describe('SIGNIN 17 unit 2: on a short page the lines stand in the middle', () => {
+  for (const [W, H] of WIDTHS) {
+    for (const [pg, state, reach] of SHORT_STATES) {
+      test(`${pg}, ${state}, at ${W}`, async ({ page }) => {
+        await page.setViewportSize({ width: W, height: H });
+        await reach(page);
+        const s = await readSheet(page);
+        expect(s.centred.length, 'the page prints its head').toBeGreaterThan(1);
+        for (const c of s.centred) {
+          expect.soft(c.mids.length, `${c.what}: prints words`).toBeGreaterThan(0);
+          for (const m of c.mids) expect.soft(Math.abs(m - s.mid), `${c.what} (${c.align}): its line's middle is the column's (${m.toFixed(1)} vs ${s.mid.toFixed(1)})`).toBeLessThan(1);
+        }
+        for (const f of s.fields) {
+          expect.soft(Math.abs(f.left - s.colL) < 1 && Math.abs(f.width - (s.colR - s.colL)) < 1, `a field keeps the full column (${JSON.stringify(f)})`).toBe(true);
+          expect.soft(f.align, 'a field\'s own words stay at its left').toBe('start');
+        }
+        for (const b of s.buttons) expect.soft(Math.abs(b.left - s.colL) < 1 && Math.abs(b.width - (s.colR - s.colL)) < 1, `"${b.what}" keeps the full column (${JSON.stringify(b)})`).toBe(true);
+        for (const l of s.labels) expect.soft(Math.abs(l.left - l.field), 'a label stands over its field\'s left edge').toBeLessThan(1);
+      });
+    }
+  }
+
+  for (const [W, H] of WIDTHS) {
+    test(`nowhere else: every line of the pop-up's forms stays set left, at ${W}`, async ({ page }) => {
+      await page.setViewportSize({ width: W, height: H }); await wireShort(page);
+      for (const a of ADDRESS) {
+        await page.goto(a.path);
+        const d = await popUpAt(page, a);
+        const aligns = await d.evaluate((el) => [...el.querySelectorAll('h2, .sg-deck, .sg-signin-prose, .sg-help-line, .sg-notice, .sg-field-label, .sg-signin-check, .sg-signin-foot')]
+          .filter((e) => e.getClientRects().length).map((e) => `${e.className || e.tagName}: ${getComputedStyle(e).textAlign}`));
+        expect(aligns.length, `${a.path}: the form prints lines`).toBeGreaterThan(1);
+        for (const x of aligns) expect.soft(x, `${a.path}: set left as today`).toMatch(/: start$/);
+      }
+    });
+  }
+});
