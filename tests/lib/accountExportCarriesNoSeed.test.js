@@ -1,0 +1,120 @@
+/** @vitest-environment jsdom */
+/**
+ * accountExportCarriesNoSeed.test.js: THE ACCOUNT'S EXPORT FILE CARRIES NO SEED, BY KEY OR BY
+ * VALUE (ruling 129-S4).
+ */
+import { describe, expect, test, vi } from 'vitest';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+
+let idSeq = 0;
+vi.mock('../../src/lib/saves.js', () => ({
+  saves: {
+    save: vi.fn(() => Promise.resolve(`fresh-${++idSeq}`)),
+    delete: vi.fn(() => Promise.resolve()),
+    update: vi.fn(() => Promise.resolve()),
+    isConfigured: false,
+  },
+}));
+vi.mock('../../src/lib/analytics.js', () => ({
+  track: vi.fn(),
+  EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
+}));
+
+import { buildAccountExport } from '../../src/lib/accountData.js';
+import { buildNewCampaign } from '../../src/store/campaignImportedCreation.js';
+import { createAccountImportSlice } from '../../src/store/accountImportSlice.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { ensureWorldState } from '../../src/domain/worldPulse/worldState.js';
+
+const TOWN_SEED = 'account-export-town-seed';
+
+function account() {
+  const town = generateSettlementPipeline({ tier: 'town' }, null, { seed: TOWN_SEED, customContent: {} });
+  const save = {
+    id: 'save-1', name: town.name, tier: town.tier, seed: TOWN_SEED,
+    config: { tier: 'town', _seed: TOWN_SEED }, settlement: town,
+  };
+  const campaign = buildNewCampaign({}, 'Harrowmere', { settlementIds: ['save-1'] });
+  return { save, campaign };
+}
+
+/** Every key that names a seed, and every string that holds a seed value, in `file`. */
+function seedsIn(file, values) {
+  const found = [];
+  (function walk(v, path) {
+    if (Array.isArray(v)) { v.forEach((x, i) => walk(x, `${path}[${i}]`)); return; }
+    if (v && typeof v === 'object') {
+      for (const [k, x] of Object.entries(v)) {
+        if (/seed/i.test(k)) found.push(`key ${path}.${k}`);
+        walk(x, `${path}.${k}`);
+      }
+      return;
+    }
+    if (typeof v === 'string') for (const s of values) if (v.includes(s)) found.push(`value ${path}`);
+  })(file, 'file');
+  return found;
+}
+
+const exportOf = (savedSettlements, campaigns) => buildAccountExport({
+  auth: { user: { email: 'keeper@example.com' } }, savedSettlements, campaigns,
+});
+
+describe('the account\'s export file carries no seed, by key or by value (129-S4)', () => {
+  test('the account\'s export file carries no seed, by key or by value', () => {
+    const { save, campaign } = account();
+    // ANCHORS: the file is not an emptied one.
+    expect(campaign.worldState.rngSeed).toBe(`world-pulse:${campaign.id}`);
+    const file = exportOf([save], [campaign]);
+    expect(file.campaigns).toHaveLength(1);
+    expect(file.campaigns[0].worldState.tick).toBe(0);
+    expect(file.campaigns[0].settlementIds).toEqual(['save-1']);
+    expect(file.settlements[0].settlement.name).toBe(save.settlement.name);
+    expect(seedsIn(file, [TOWN_SEED, campaign.worldState.rngSeed])).toEqual([]);
+    expect(campaign.worldState.rngSeed).toBe(`world-pulse:${campaign.id}`);
+  });
+
+  test('the account\'s export file carries no seed, by key or by value: what it carries reads back', () => {
+    const { campaign } = account();
+    const [exported] = exportOf([], [campaign]).campaigns;
+    expect(ensureWorldState(exported.worldState, exported).rngSeed).toBe(campaign.worldState.rngSeed);
+  });
+
+  test('the account\'s export file carries no seed, by key or by value: export, import, export', async () => {
+    const { save, campaign } = account();
+    const first = exportOf([save], [campaign]);
+    const store = create(immer((set, get, api) => ({
+      auth: { user: { id: 'IMPORTER-ID' }, tier: 'premium', role: 'user' },
+      campaignSessionGeneration: 0,
+      savedSettlements: [],
+      campaigns: [],
+      customContent: { institutions: [] },
+      canSave: () => true,
+      canUseCustomContent: () => true,
+      maxSaves: () => Infinity,
+      getInstalledContentPackState: vi.fn(async () => ({ activePackVersion: null, activeManifestHash: null, entries: {} })),
+      createImportedCampaign: vi.fn(async (name, initial) => {
+        const made = buildNewCampaign(get(), name, initial);
+        set((s) => { s.campaigns.push(made); });
+        return { ok: true, status: 'applied', campaignId: made.id, persistence: { state: 'confirmed' } };
+      }),
+      ...createAccountImportSlice(set, get, api),
+    })));
+    const res = await store.getState().importAccountData(JSON.stringify(first));
+    expect(res.ok, JSON.stringify(res)).toBe(true);
+    expect(res.campaignsImported).toBe(1);
+    const imported = store.getState().campaigns[0];
+    expect(imported.worldState.rngSeed).toBe(`world-pulse:${imported.id}`);
+    const second = exportOf(store.getState().savedSettlements, store.getState().campaigns);
+    expect(seedsIn(second, [TOWN_SEED, campaign.worldState.rngSeed, imported.worldState.rngSeed])).toEqual([]);
+    expect(second.campaigns[0].worldState).toEqual(first.campaigns[0].worldState);
+    expect(second.campaigns[0].settlementIds).toHaveLength(1);
+    expect(second.settlements).toHaveLength(1);
+    const a = JSON.parse(JSON.stringify(first.settlements[0].settlement));
+    const b = JSON.parse(JSON.stringify(second.settlements[0].settlement));
+    const moved = [...new Set([...Object.keys(a), ...Object.keys(b)])]
+      .filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+    // Only the import's own writes move: its stamp, and the links it resets.
+    expect(moved).toEqual(['neighbourNetwork', 'interSettlementRelationships', 'importedFrom']);
+  });
+});
