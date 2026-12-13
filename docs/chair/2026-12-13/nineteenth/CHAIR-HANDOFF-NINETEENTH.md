@@ -7053,3 +7053,43 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
       at the base as at the build, so that the rise is the arm's wider reading. If the build makes it, a STOP. The
       re-spelling itself (an imported "Glass sand" printed "Fine glass sand") is NAMED, NOT BUILT.
     - (d) Then the field proof, the tool, the commits, the push, and (a5).
+
+- **N-66 THE FIRST JOINER CLOSED AND ITS SUCCESSOR SEATED; THE REDS THE JOIN ADDS CLASSED AND RULED; THE VEIL'S SIXTH
+  READER CLOSED (written 18:39 UTC on 2026-12-13).**
+  - 1. THE JOIN. FIFTH JOIN 1 CLOSED WHOLE at its line: `MERGED c1c205e7c6` (18:30 UTC), idle, nothing unpushed. Made:
+    merges 1 (the trunk), 2 (f2) and 5 (the Create page's). Not reached: 3 and 4, then N-60 point 5 (a) and (g). FIFTH
+    JOIN 2 IS SEATED IN ITS PLACE once this entry is on the remote, the lane at
+    `c1c205e7c6b57739c4cdd458d84e9525752a048e`. ITS ORDER:
+    - (a) merges 3 and 4 by N-60 point 1 (a), as its predecessor's RESUME PLAN words them;
+    - (b) N-60 point 5 (a), the measure, and (g), the frame's merge at `49691ff02d05e5343d1f8b2db099e039b7793902`;
+    - (c) the doors' lane at `bda96c8b2d840c705cd473fd6713cfb075d04708` (N-61 point 4);
+    - (d) the lane of the join's cures (point 3), only at a sha a later entry names;
+    - (e) one set of runs after the last merge it reaches.
+  - 2. ITS RUNS on merge 5's tree, the base beside the joined, the three gates equal. THE REDS THE JOIN ADDS, CLASSED
+    BY THE CHAIR FROM THE JOINER'S TABLES:
+    - (a) DEFECTS A LANE BROUGHT, named by no record, EACH A ROW FOR A BUILDER: the first paint (point 3);
+      `src/domain/supply/supplyTownInputs.js`, absent from the goods' roster and read outside the fact layers'
+      register; the lighting walker's park-debt arm, 107 against 106 (N-60 point 1 (c)); thirteen bare negative
+      assertions in four of the trunk's test files; one Foundry journal case red since f2; one render test red by its
+      clock alone.
+    - (b) HELD FOR THE ONE SIGNING AT THE CLOSE, nothing recorded again: the look's list (277 rows) and the 129 cells
+      outside it; the engine step's moved records, the landing page's fixture among them; `proseNumerics` (3) and
+      `deepCraftKillList` (2); the lighting census's count of files; the walkers' sets earlier chairs signed.
+    - (c) THE BASE'S OWN, red at the fourth join's tip already, are classed by file in the joiner's STATE; twelve
+      files of `tests/lint` are NOT CLASSED, its run cut by its own wait: a unit of the builder's.
+  - 3. THE FIRST PAINT IS NOT SIGNED AS IT STANDS. Raw 1,222,187 to 1,428,774; gzip 390,994 to 449,142; Brotli 327,660
+    to 372,281: the trunk's. The supply tables now load with the first page, because a module the first page loads
+    reads them. RULED: A FIRST PAGE THAT READS NO SUPPLY TABLE LOADS NONE. Measured first, the chain of imports from
+    the entry to the tables; then cured at the reader, every town born byte-equal. If the first page does read them, a
+    STOP with the measure.
+    - (a) A builder, JOIN CURES 1, on a lane of its own cut at the join's tip, is briefed next and TAKES THE PLACE THE
+      VEIL'S SIXTH READER FREES.
+    - (b) CORRECTED BY NAME: N-64 point 3 gave that place to ENGINE-CURE 19. By the owner's order the join comes
+      before the first screens: ENGINE-CURE 19 takes the next place that the first three parts of his order do not
+      claim.
+  - 4. THE VEIL. SERVER-VEIL CHECK 6 CLOSED: `READ 334531c0dc66` (18:30 UTC), idle, nothing unpushed. G4, G5, G7, G8
+    (a), G8 (b) and G9: SV STANDS, the hash run 116 of 116 jobs with no difference on either chain. G10 green, the pin
+    holds. G11 TRUE AS WORDED, the limit NOT BUILT. G12: nothing beyond the rows. G1, G2 AND G3 DID NOT STAND AND G6
+    WAS A FIND AS IT READ THEM, on the tree before SERVER-VEIL 26's cures: they are the seventh reader's rows. Its
+    hand-over for that reader's row H5 went BY MESSAGE at 18:36 UTC. On its rows it finds none of N-56 to N-63 wrong.
+  - 5. THE COUNT: four run at this entry; FIFTH JOIN 2 makes five and JOIN CURES 1 six.
