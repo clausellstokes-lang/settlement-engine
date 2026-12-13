@@ -10559,3 +10559,94 @@ The pick-up file beside this one is kept current; this file is the record of rul
     - ENGINE STEP 6;
     - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
     - the site's backlog.
+- **E-150 SOUTH ASIAN MEASURE 1 CLOSED READ; ITS QUESTIONS RULED; SOUTH ASIAN BUILD 1 BRIEFED; STAPLE BUILD 1'S U2
+  ACCEPTED AND ITS QUESTION RULED; PUSH 146 LANDED (written 00:30 UTC on 2026-12-13).**
+  - 1. PUSH 146 LANDED at 00:23:50 UTC: the record's remote equal to its head at
+    `d2732fa72c8f002bcc4b2da149ad3487484be066` (E-149). The hook exited 0.
+  - 2. SOUTH ASIAN MEASURE 1 CLOSED `SOUTH ASIAN MEASURE 1 READ b76ae5b5f4` (queued 00:15:59 UTC). It was read idle
+    with nothing unpushed, its count by the harness 322,572. Its report is
+    `docs/chair/2026-12-11/eighteenth/south-asian-measure/REPORT.md` on its lane, with 11 tools beside it. It read 140
+    South Asian dossiers on screen and in print: the banked 74 and 66 fresh births. What it found:
+    - (1) PARITY: the culture stands level by count in all 11 tables a culture keys. It is thinner in one way: only 6
+      of its 17 profile lines print with no condition. Its `temple` keyword reaches no catalogue name and is dead, as
+      are other keywords of other cultures.
+    - (2) LEAKS, over the 74:
+      - the church's words in 70 towns (619 lines);
+      - bread and the mill as the only food words in 74 of 74;
+      - "Beef, pork, mutton" at the butcher in 29;
+      - a European kingdom's estate words (castellan, Ducal Governorship, alderman, reeve, serfs) in 43;
+      - and in print, a bare "Church" tag under every house of worship in 134 of 140.
+    - (3) COHERENCE:
+      - The profile's own promises print almost nowhere outside its sentences: a tank in 3 of 140, street kitchens in
+        0, rice in 1. The catalogue holds no tank, bazaar or rice house, and the goods table keys no rice, cotton,
+        pulses or ghee.
+      - The naming list has three defects: a Slavic suffix in 5 town names; a woman's surname after a man's name in 25
+        towns; and three latent titles that print in none of the 140. One is a modern slur, one names a varna, and one
+        names a high priest where an archmage is meant.
+    - (4) THE STAPLE: under the rule as ruled, 14 of 140 births read rice and 126 read wheat or millet. Today rice
+      prints in 4 towns and flatbread in none. Its word table, each starch by surface, is for the staple builder.
+    - (5) Six units, each a reading at print where it can be.
+  - 3. RULED BY THE CHAIR under the owner's deferral (E-49 point 1), and shown to him with no question:
+    - (a) WET GROUND, its one question. For a rice-leaning culture (East-Asian-inspired, South-Asian-inspired), ground
+      is wet for the mix on riverside, coastal and plains terrain: paddy fed by the monsoon, by tanks or by canals.
+      - The engine holds no irrigation fact. Its one water house is every town's drinking water, required everywhere,
+        so it cannot carry the question; terrain carries it.
+      - Hills, forest, mountains and desert stay dry, and there the staple is bread grain: for this culture, wheat or
+        millet.
+      - Every other culture keeps the strict reading. No prose and no face moves the mix.
+      - This goes to STAPLE BUILD 1's U5, its proof by terrain and tier, old beside new.
+      - The reason: the owner's word ties rice to the Asian-inspired cultures as a leaning. A strict reading that
+        gives rice to one South Asian town in ten does not carry that leaning, and plains under the monsoon and the
+        tank grew rice across that world.
+    - (b) THE UNITS, ACCEPTED, with these rulings:
+      - U1: the abbot and the abbess print "Head Monk" and "Head Nun", in the plain register of the bishop's "Chief
+        Priest" and the dean's "High Priest". "Elder" is refused: it is already the elders' office family and a search
+        word of another role. The druid's words go through the same gate, being one religion's.
+      - U2: the meat line for all five cultures that are not European, each from its own profile's foodways line.
+      - U3: a reading at print only.
+      - U4: the slur removed outright; its figures ruled by the chair.
+      - U5 (a), (b) and (c) as proposed.
+      - U6: after the staple builder's word unit. The mill's face goes by culture, and the line that home grinding is
+        illegal is held to the six European cultures.
+    - (c) The shared catalogue's generic houses (brewery, vintner, colosseum, opera, bardic college) are ruled generic
+      fantasy under the owner's law that the catalogue is setting-agnostic, and are not changed.
+    - (d) Named for later seats, not built:
+      - the given names, mostly modern against a profile of earlier periods;
+      - the other dead keywords;
+      - cotton, pulses and ghee as goods;
+      - the druid's words in the European cultures other than the Celtic.
+  - 4. STAPLE BUILD 1, U2 PUSHED `3994bbaa72` (queued 00:17:29 UTC). ACCEPTED by message at 00:26 UTC.
+    - The food writer stores the reader's output as `foodRecord.staple`, and an old record reads bread grain, farmed.
+    - Its field proof: only the new key moved, in 720 of 720.
+    - The holders, named as they stand: the walker's 8 new unlit staple keys (14 to 22), each to be lit by its reader
+      or named at the close; and the golden master, as at the base. Nothing was taken again.
+    - ITS QUESTION, RULED: the food writer cannot read the import list, which is a stage list replaced after it runs.
+      The kinds short of the expected, by tier (none, one, two or three short), read from the report's import lists
+      beside the writer's own facts:
+
+      | tier | import lists | writer's facts |
+      |---|---|---|
+      | village | 61/45/11/3 | 58/48/10/4 |
+      | town | 73/38/7/2 | 50/51/16/3 |
+      | city | 86/26/7/1 | 62/47/10/1 |
+      | metropolis | 87/26/6/1 | 53/48/17/2 |
+
+    - RULED: U4 READS THE ROUTE. A place on a route buys the animal and plant kinds it lacks, and a place with no
+      route draws on its own land alone, as E-143 point 5 (C) rules. The writer's facts alone would read a city as
+      buying nothing. By the seat's own count this leaves 17 of 120 towns short. Reading the account's lists, once
+      they are written whole, is named for later.
+    - A blend reads bread grain until U5 hands in its two keys. The staple's words are its U6; the culture's own words
+      are the South Asian builder's.
+  - 5. SOUTH ASIAN BUILD 1 BRIEFED, `prompts/START-SOUTH-ASIAN-BUILD-1.txt`, its line 350,000 by its own estimate or
+    600,000 by the harness's count.
+    - Its branch is `lane/south-asian-build-2026-12-13`, its own, made at the reader's tip `b76ae5b5f4`.
+    - Its units, U1 to U5 as point 3 (b) rules them; then U6 once the staple builder's word unit has landed; then U7,
+      the owner's pictures of a South Asian city and town, old beside new.
+    - It takes the place SOUTH ASIAN MEASURE 1 freed, once this entry lands.
+  - 6. THE COUNT IS THREE until it sits: SERVER-VEIL 22, STAPLE BUILD 1 and LOOK PEOPLE 4.
+  - 7. THE QUEUE, after it:
+    - LOOK LEDGER 13;
+    - LOOK HOUSES 10;
+    - ENGINE STEP 6;
+    - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
+    - the site's backlog.
