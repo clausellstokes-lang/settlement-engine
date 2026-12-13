@@ -18,7 +18,7 @@ cure's own parent.
 | `typecheck:domain:strict` | exit 0 (1113, the ceiling) |
 | `tests/foundry/foundryWorldModule.test.js` | RED, 1 of 12 (known) |
 | `tests/components/pdfCureIncomeMixServed.test.jsx` | RED, 2 of 5 (known) |
-| `node scripts/check-observed-shape-readers.mjs` (on the full history) | RED on the lane's RATCHET block's identities AND one identity outside the block, brought by 7bb0afed3; the lane's last three seats carried this check as known and did not run it. Not a security particular. RULED (N-17 point 13; N-18 point 9): not a STOP; it goes to the veil's next builder, classed first |
+| `node scripts/check-observed-shape-readers.mjs` (on the full history) | RED on the lane's RATCHET block's identities AND one identity outside the block, `name on institution` in the twin `unseenCaptureIds.js`, brought by 7bb0afed3 (the check run in both trees: absent at e36d21045, present at 7bb0afed3); the lane's last three seats carried this check as known and did not run it. Not a security particular. CLASSED by this seat: INSIDE that commit's own cure (the twin's read of a person's house mirrors the page's own reader, which takes the house as its key or its name). RULED (N-17 point 13; N-18 point 9): not a STOP; it goes to the veil's next builder, classed first; the tool's lines by message |
 | `tests/property/editCorpusRatchet.test.js` | named, not read (the release line's own) |
 
 ## METHOD (written 06:59 UTC)
@@ -51,7 +51,7 @@ worktrees are scratch, outside the repository, never pushed.
 | D7 THE FAIL-CLOSED FORM | SV DOES NOT STAND (a find, by message; one cause with D5's) |
 | D8 THE TWO SIDES AGREE | SV DOES NOT STAND (a find, by message; one cause with D5's); on every other row served, equal; the twin's pins green |
 | D9 THE EARLIER CURES STILL STAND | SV STANDS: the 33 files above by name at the tip; the further files the lane's STATE names green by name, but for the known reds (`ruinFilterRoster` and `writerReach`, 1 each, red at the base alike); `playerFilesAtRest` timed out once under the hash run's load and is 9 of 9 alone at the tip |
-| D10 (a) | SV STANDS: nine files changed from ab0e8ee077, each named by a builder's STATE section |
+| D10 (a) | SV STANDS: nine files changed from ab0e8ee077, each named by a builder's STATE section; THE RATCHET'S IDENTITY (`name on institution`): see the gates' table |
 | D10 (b) | SV STANDS ("THE HASH RUN" below: SERVER-VEIL 23's figures met; every difference on a plain record a removal inside part B's letter) |
 | D11 THE CATALOGUE AND THE OWNER'S TABLE | SV STANDS: on both chains, base to tip, exactly the table's nine rows move, each hash equal to it (the intermediate ones read at 7bb0afed3, 4fa4c08d9 and 300c5dc83 too); a body alone moves; the new helpers invoker's rights, closed to every client role, search path pinned |
 | D12 THE COST ARM | SV STANDS: green at the tip by name; the file not edited since a8ed2e4f5; its pins as the table in the lane's STATE |
