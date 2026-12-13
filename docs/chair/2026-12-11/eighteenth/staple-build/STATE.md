@@ -75,6 +75,13 @@ git rev-parse HEAD at seating: 405b1c22f88abf2e9da6ef813b975fd192be33f1
   Red 1 at `484f9284a3` on made mixes, green; the plant red 1, file restored equal; the whole record over the 1,245
   moves in 0.
 
+## THE CLOSE (11:30 UTC)
+
+- The chair's message of 11:25 UTC: unit 4's measure READ WHOLE AND ACCEPTED (`484f9284a3`); unit 5 is ruled kind by kind
+  in N-33 point 2 and is STAPLE BUILD 8's unit; this seat builds the tie (done, `68238458d8`) and closes.
+- STAPLE BUILD 7 BUILT `68238458d8`: unit 2, N-30 point 4 (c), unit 3, unit 4's measure, the tie. Nothing unpushed; the
+  remote equals the head.
+
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 7)
 
 - VISIBLE WORDS, the owner's to veto (unit 3): NEW "This <tier> lives on rice, and bakes little bread." (40 births); the
@@ -84,33 +91,48 @@ git rev-parse HEAD at seating: 405b1c22f88abf2e9da6ef813b975fd192be33f1
 - Ruled: unit 2's table; the forced required mill (built, accepted); unit 3 (accepted); the tie (built).
 - No golden taken again; no holder pinned again; no stored key added.
 
-## RESUME PLAN (STAPLE BUILD 7, current at each push)
+## RESUME PLAN (STAPLE BUILD 7, written at its close, 11:30 UTC)
 
-A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-7.txt` on the record (its ORDER, units 2 to 7), this
-section, and STAPLE BUILD 6's RESUME PLAN below (its points 1 and 5 stand: set-up and tools). FIRST read the record for
-every entry newer than N-30 naming the staple: above all THE CHAIR'S WORD ON UNIT 4's TABLE, which says which kinds of
-unit 5 are cured.
+A successor starts here alone: COMMON, its own start file on the record, this section, and STAPLE BUILD 6's RESUME PLAN
+below (its points 1 and 5 stand: set-up and tools). FIRST read the record: N-33 point 2 (UNIT 5's ORDER, kind by kind;
+the record's entry binds), N-32 point 3, N-30 point 4, and every newer entry naming the staple.
 0. DONE AND PUSHED: the base; unit 2 (`42d8bb4c28`); unit 3 (`52a8e842b7`); N-30 point 4 (c) (`95c73405e8`); unit 4's
-   measure (`484f9284a3`); the tie of N-32 point 3 (this push).
-1. NEXT, unit 5: the cures, each kind on the chair's word after unit 4's table, each red first and its own commit, under
-   the principle ruled at N-26 point 2 (g): A PLACE WHOSE STAPLE WITHHOLDS ITS MILL WORKS ITS STAPLE AT HOME. From the
-   table, the readers to cure: (a) the grain chain and its sales (`economicState.activeChains` `grain`, the exports
-   "Milled flour"; `foodExports` returns green by this cure, never by a pin); the town mill check
-   (`economy/foodBalance.js`, its warning and fix); the river suggestion (`structuralSuggestions`, "mills"); the
-   critical grain import "Required by Mill"; (b) no line names a withheld house as standing: the required row's trace
-   line, the stored chains' and cards' house lists, the face's secret, the food record's foodways line; (c) what the
-   Bakers alone gave goes with them. `presumedThings.walker`'s one substantive line is cured by (a); its twelve others
-   are tabled with reasons. Each kind's red first on the births the measure names.
-2. THEN unit 6 (the goldens once, by cause and count, on the chair's word: the cut's 49 rows by name; unit 3 adds none,
-   its 31 golden births all among the 49) and unit 7 (the huller, a measure first), as the start file orders.
-3. SET UP: `npm ci`; the named tests are 126 files: the 124 of THE BASE above with `stapleForcedRowStands` and
-   `stapleWithheldTraceLine`; their reds at `95c73405e8` are THE BASE's 32 by name. A scratch tree outside the repository
-   for any compare: `git worktree add --detach <dir> <sha>` and `node_modules` linked. THE TREE THAT WITHDRAWS NOTHING: in
-   `steps/assembleInstitutions.js` the staple's block `if (staple.need === 'substitute' || !breadIsFirst(staple.mix))`
-   read `if (false && (...))`, and in `steps/cascadePass.js` `stapleWithholds: (name) => false && stapleWithholdsRow(`.
-4. TOOLS: `tools/u7-whole-record.mjs dump <tree> <out.json>`, then `compare` (whole record, food record, roster),
-   `trace` (unit 3's proof) or `sources`; `tools/u7-page-reads.mjs <withdraws> <withdraws-nothing> <seeds.json>
-   <out.json>` (unit 4; the seeds are the births with a staple line in a `u7-whole-record` dump, 324).
+   measure (`484f9284a3`, accepted); the tie of N-32 point 3 (`68238458d8`).
+1. NEXT, UNIT 5, as N-33 point 2 rules it. The chair's one-line reading of it at 11:25 UTC, held here as a guide only:
+   the principle has two halves, a place that lives on a grain it works at home (maize, rice) and a place that lives on a
+   substitute. K1 the town's mill warning (`economy/foodBalance.js`) does not come. K2 the river's suggestion
+   (`structuralSuggestions`) does not come where the withheld row answered it (the roster as drawn). K3 with K4 the
+   grain's chain stands worked at home in a maize or rice place and the surplus is sold as the grain; the river mills'
+   own chain goes with the mill: A TABLE FIRST. K5 the grain's import and the viability's dependency stand in a maize or
+   rice place with a reason that names no house, and go in a substitute place: WORDS TABLED FIRST. K6 the place's own
+   staple reads worked as it read; another resource's move stands as the truer reading: A TABLE OF THE 34 FIRST. K7 no
+   stored list names a withheld house. K8 the face's secret takes a twin, TABLED FIRST. K9 the record's sources stay as
+   drawn; the printed foodways sentence names no withheld house. K10 the trace is a log in order, not cured. K11 what the
+   rows alone carried goes with them, the factions among them, on the condition that no line left names a withheld house
+   or its people. Each kind red first on the births `U7-PAGE-READS-MEASURE.md` names, its own commit; `foodExports`
+   returns green by K3/K4, never by a pin; `presumedThings.walker`'s one substantive line by K1.
+2. THEN unit 6 (the goldens once, by cause and count, on the chair's word: the cut's 49 rows by name; unit 3 and the tie
+   add none) and unit 7 (the huller, a measure first), as the start file of STAPLE BUILD 7 orders.
+3. SET UP: `npm ci`; deepen the checkout. THE NAMED TESTS are 126 files: `grep -rlE
+   "foodGenerator|stapleOf|foodBalance|foodKindsTerm" tests` kept to `*.test.js(x)`, with the three walkers
+   (`presumedThings`, `presumptionClasses`, `writerReach`), `foodShareOneHome`, the files naming
+   `foodLand|stapleOfLand|foodRowShown|viabilitySummary`, `stapleWetGroundAndBlend`, `stapleWithheldKeepsDraws`,
+   `foodExports.test.jsx`, `stapleForcedRowStands`, `stapleWithheldTraceLine`; about 10 minutes in the background. Their
+   reds at `68238458d8` are THE BASE's 32 by name (`foodExports` 1 and `presumedThings.walker` 1 among them).
+4. THE TREE THAT WITHDRAWS NOTHING (a scratch tree, never committed): `git worktree add --detach <dir> <sha>` outside the
+   repository, `node_modules` linked; in its `src/generators/steps/assembleInstitutions.js` the staple's block
+   `if (staple.need === 'substitute' || !breadIsFirst(staple.mix)) {` read `if (false && (staple.need === 'substitute'
+   || !breadIsFirst(staple.mix))) {`, and in its `src/generators/steps/cascadePass.js` `stapleWithholds: (name) =>
+   stapleWithholdsRow(` read `stapleWithholds: (name) => false && stapleWithholdsRow(`.
+5. TOOLS (run with `node`, from the repository's root; each changes nothing under src or tests):
+   - `tools/u7-whole-record.mjs dump <tree> <out.json>` (about 3 minutes for the 1,245), then `compare <old> <new>` (the
+     whole record, the food record, the roster: the proof that a cure moves only what it rules), `trace <old> <new>`
+     (the staple's lines old beside new, the rest of the record held) or `sources <dump>` (needs a scratch tree whose
+     withdrawal pushes `{ name, source, where }` to `globalThis.__sw`).
+   - `tools/u7-page-reads.mjs <withdraws-tree> <withdraws-nothing-tree> <seeds.json> <out.json>` (about 1 minute for the
+     324): unit 4's measure, every stored field outside the roster that moves and every printed line naming a withheld
+     house. The seeds are the births with a staple line in a `u7-whole-record` dump (`Object.keys(d).filter((k) =>
+     d[k].lines.length)`, 324). Run again after each cure of unit 5: the kind cured leaves the table.
 
 ---
 
