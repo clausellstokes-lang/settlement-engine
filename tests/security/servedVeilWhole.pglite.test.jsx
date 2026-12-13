@@ -559,10 +559,11 @@ describe('C15: a frozen copy is read by its own keys, never by a list\'s positio
 });
 
 describe('THE FAIL-CLOSED FORM: a hide of an event without an id or a name that resolves by neither key', () => {
-  it('a live hide the chain cannot key as the screen does: its field leaves every such event; the resolved control withholds its own alone', async () => {
+  it('a hide that resolves by neither key (written against a value the town does not hold): its field leaves every such event; the resolved control withholds its own alone', async () => {
     const rec = R4TOWN();
-    rec.history.historicalEvents.push(JSON.parse('{"type":"omen","yearsAgo":7,"description":"A heron nested on the chapel roof.","__proto__":{"a":1}}'));
-    const s = await serve(rec, EYES(rec, (a) => a === `field:event:${eventIdFor(galleryPayloadFor(rec, { shareDm: false }).history.historicalEvents[3])}:description`));
+    const heron = { type: 'omen', yearsAgo: 7, description: 'A heron nested on the chapel roof.' };
+    rec.history.historicalEvents.push(heron);
+    const s = await serve(rec, writeShareVeil({}, [{ address: `field:event:${eventIdFor({ ...heron, yearsAgo: 70 })}:description`, hidden: true }]));
     expect(said([s.gallery.data, s.link.dossier, s.pages], ['heron nested', 'comet was seen']), 'the fields served').toEqual([]);
     const c = await serve(R4TOWN(), HIDE(R4TOWN(), [[2, 'description']]));
     expect(said([c.gallery.data, c.link.dossier], ['comet was seen', 'bought the mill']), 'the resolved control').toEqual(['bought the mill']);
@@ -672,5 +673,44 @@ describe('C16: a composed field that holds a hidden text is withheld wherever th
       if (foldCase(ch.toLowerCase()) !== foldCase(lowerGaps(ch))) bad.push(cp);
     }
     expect(bad).toEqual([]);
+  }, 600_000);
+});
+
+/** C8: the third reader's values (a `__proto__` key; numbers past a double's precision), each beside its sign and nesting. */
+const C8NUMS = ['9007199254740993', '9007199254740995', '0.30000000000000001665334536937734810635447502136230468750',
+  '1.0000000000000003330669073875469621270895004272460937', '2.4703282292062328e-324'];
+const C8RAW = ['{"__proto__":{"a":1},"b":2}', '{"__proto__":5}', '{"type":"omen","b":{"__proto__":{"a":1},"c":[{"__proto__":2}]}}',
+  ...C8NUMS.flatMap((n) => [`{"yearsAgo":${n}}`, `{"yearsAgo":-${n}}`, `{"type":"omen","marks":[${n},{"at":${n}}]}`])];
+/** More numbers past a double's precision, made by a fixed rule (a seeded draw), each printed with 17 to 25 digits. */
+const C8MORE = (() => {
+  let z = 2166136261;
+  const next = () => { z = (Math.imul(z ^ (z >>> 15), 2246822519) + 3266489917) >>> 0; return z; };
+  const out = [];
+  for (let i = 0; i < 120; i += 1) {
+    const digits = String(next()) + String(next()) + String(next());
+    const k = 17 + (next() % 9);
+    const e = (next() % 600) - 300;
+    out.push(`${digits[0] === '0' ? '1' : digits[0]}.${digits.slice(1, k)}e${e}`);
+  }
+  return out;
+})();
+
+describe('C8: the page\'s key of an event, on the chain, equal on a `__proto__` key and on numbers past a double\'s precision', () => {
+  it('the chain\'s key and number text against the page\'s, over the third reader\'s values and a seeded draw', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    for (const raw of C8RAW) {
+      expect(await sql('select public._gallery_event_legacy_id($1::jsonb) as r', [raw]), raw).toBe(eventIdFor(JSON.parse(raw)));
+    }
+    for (const n of [...C8NUMS, ...C8NUMS.map((x) => `-${x}`), ...C8MORE]) {
+      expect(await sql('select public._gallery_js_number_text($1::numeric) as r', [n]), n).toBe(String(JSON.parse(n)));
+    }
+  }, 600_000);
+
+  it('a hide the maker\'s screen wrote on an event that carries a `__proto__` key resolves: its field leaves, every other event\'s field is served', async () => {
+    const rec = R4TOWN();
+    rec.history.historicalEvents.push(JSON.parse('{"type":"omen","yearsAgo":7,"description":"A heron nested on the chapel roof.","__proto__":{"a":1}}'));
+    const s = await serve(rec, EYES(rec, (a) => a === `field:event:${eventIdFor(galleryPayloadFor(rec, { shareDm: false }).history.historicalEvents[3])}:description`));
+    expect(said([s.gallery.data, s.link.dossier, s.pages], ['heron nested']), 'the field the maker hid').toEqual([]);
+    expect(said([s.gallery.data, s.link.dossier], ['comet was seen']), 'another event\'s field').toEqual(['comet was seen']);
   }, 600_000);
 });

@@ -316,6 +316,15 @@ declare
   p integer;
   q integer;
   sign text := '';
+  b bytea;
+  eb integer;
+  e2 integer;
+  m numeric;
+  lo text;
+  hi text;
+  r text;
+  lo_ok boolean;
+  hi_ok boolean;
 begin
   if n is null then
     return '';
@@ -341,6 +350,61 @@ begin
     p := p - 1;
   end loop;
   d := rtrim(d, '0');
+  -- (SERVER-VEIL 22, C8) a stored decimal of more digits than a double holds (16 and more): read to its nearest double first
+  -- (ties to even, as JSON.parse reads it), then that double's own exact digits; the fewest that read back as it, the closest
+  -- of them (a tie to the even digit), as ECMAScript prints it. Fifteen digits or fewer read back only as themselves.
+  if char_length(d) > 15 then
+    b := float8send(abs(x));
+    eb := ((get_byte(b, 0) & 127) << 4) | (get_byte(b, 1) >> 4);
+    m := (get_byte(b, 1) & 15)::numeric;
+    for k in 2 .. 7 loop
+      m := m * 256 + get_byte(b, k);
+    end loop;
+    if eb > 0 then
+      m := m + 4503599627370496;
+    end if;
+    e2 := greatest(eb, 1) - 1075;
+    if e2 >= 0 then
+      d := trunc(m * power(2::numeric, e2))::text;
+      p := char_length(d);
+    else
+      d := trunc(m * power(5::numeric, -e2))::text;
+      p := char_length(d) + e2;
+    end if;
+    d := rtrim(d, '0');
+    for k in 1 .. char_length(d) loop
+      if k = char_length(d) then
+        c := d;
+        q := p;
+        exit;
+      end if;
+      lo := left(d, k);
+      hi := (lo::numeric + 1)::text;
+      r := substr(d, k + 1);
+      begin
+        lo_ok := (lo || 'e' || (p - k)::text)::float8 = abs(x);
+      exception when others then
+        lo_ok := false;
+      end;
+      begin
+        hi_ok := (hi || 'e' || (p - k)::text)::float8 = abs(x);
+      exception when others then
+        hi_ok := false;
+      end;
+      continue when not (lo_ok or hi_ok);
+      if lo_ok and hi_ok then
+        lo_ok := left(r, 1) < '5' or (r = '5' and right(lo, 1) in ('0', '2', '4', '6', '8'));
+      end if;
+      if lo_ok then
+        c := lo;
+        q := p;
+      else
+        c := hi;
+        q := p + char_length(hi) - k;
+      end if;
+      exit;
+    end loop;
+  else
   -- the fewest digits that still read back as the same double: the stored decimal rounded (half up) to k digits
   for k in 1 .. char_length(d) loop
     c := left(d, k);
@@ -357,6 +421,7 @@ begin
       null; -- a candidate past the double range reads back as no double: more digits
     end;
   end loop;
+  end if;
   d := rtrim(c, '0');
   p := q;
   k := char_length(d);
@@ -800,7 +865,8 @@ begin
                                                        select 2 * k.o + 1, 56320 + ((ascii(k.ch) - 65536) & 1023)
                                                          from regexp_split_to_table(e.key, '') with ordinality as k(ch, o)
                                                         where ascii(k.ch) >= 65536) as u), '{}'::integer[]))
-            from jsonb_each(v) as e), '') || '}';
+            from jsonb_each(v) as e
+           where e.key <> '__proto__'), '') || '}'; -- (SERVER-VEIL 22, C8) the clone drops that key, as the page's assignment does
       when 'array' then
         return '[' || coalesce((select string_agg(public._gallery_event_legacy_id(a.el, true), ',' order by a.ord)
                                   from jsonb_array_elements(v) with ordinality as a(el, ord)), '') || ']';

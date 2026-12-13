@@ -2394,3 +2394,32 @@ c935e9c96d2c4b9a1f1850d8f18af23ac659813907e346e19e6b05788b2d541c, each equal bef
 TESTS WHOSE TEXT THIS SEAT EDITED: the arm file's imports (`foldCase`, `lowerGaps` added); no case or title changed.
 GATES at the cure: the lane's 32 files, `ledgerLeakSql` and every test that reads the changed function or the twin (a search: 33
 files, 553 of 553); `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed files exit 0. Part B's arms green.
+
+## C8: CURED (its own commit; written 2026-12-13)
+THE GUARANTEE (R4's, as ruled): A FIELD THE MAKER HID ON A CARD IS NOT SERVED, WHATEVER ROAD THE MAKER TOOK TO HIDE IT; the
+chain's key of an event without an id or a name is the page's, so a live hide resolves and the fail-closed form is the last
+layer. BUILT: 217 (16) `_gallery_event_legacy_id` drops the key the page's clone drops; (2a) `_gallery_js_number_text` reads a
+stored decimal of more digits than a double holds to its nearest double first, then prints that double as the page prints it
+(a decimal of fifteen digits or fewer is printed as before). The functions that call (2a) and so move with it, only for such a
+number: `_gallery_js_text`, `_gallery_power_name`, `_gallery_event_legacy_id` (and every reader of them). Signatures, grants,
+rights and search paths unchanged. Client twin: the page's own function (`entityLinks.js :: eventIdFor`), unchanged. THE ROW, by
+label and word: C8 holds. THE FAIL-CLOSED FORM holds, as the last layer.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`), RED FIRST at 46d6c9da0c (2 red), green here; the file 34 of 34:
+- C8: the chain's key and number text against the page's, over the third reader's values (each with its sign and nested) and a
+  seeded draw of 120 numbers. RED FIRST.
+- C8: a hide the maker's screen wrote on such an event resolves: its field leaves, every other event's field is served. RED
+  FIRST.
+PLANTS, each run on C8's arms by name, red, the file restored: C8 PROTO (2 red); C8 NUMBER (1); C8 PAGE (the page's side: 1).
+Restored: 217 sha256 3d8627e76bc8f340df3c390268c16b05cbc693a534dc2f9ee2832ac2f693d648, `entityLinks.js`
+82cb0a0271cc123720eb7ee049e5270b00fd7e3d76c9b1fedc421d70a584a258, each equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED (the arm file): THE FAIL-CLOSED FORM's first case, whose hide resolves once C8 is cured, is
+made again on a hide that resolves by neither key. BEFORE: title 'a live hide the chain cannot key as the screen does: its field
+leaves every such event; the resolved control withholds its own alone'; its event `JSON.parse('{"type":"omen","yearsAgo":7,
+"description":"A heron nested on the chapel roof.","__proto__":{"a":1}}')` and its hide the maker's screen's own eye of that event.
+AFTER: title 'a hide that resolves by neither key (written against a value the town does not hold): its field leaves every such
+event; the resolved control withholds its own alone'; its event `{ type: 'omen', yearsAgo: 7, description: 'A heron nested on the
+chapel roof.' }` and its hide `field:event:${eventIdFor({ ...heron, yearsAgo: 70 })}:description` written by `writeShareVeil`. Its
+assertions unchanged. The first case is green at 46d6c9da0c and here.
+GATES at the cure: the lane's 32 files and every test that reads a reader of the served veil, the twin or the page's projection
+(the search: 131 files, 2207 passed, 1 skipped as the file has it; red only `pdfCureIncomeMixServed` 2 of 5, known);
+`typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed file exit 0. Part B's and C16's arms green.
