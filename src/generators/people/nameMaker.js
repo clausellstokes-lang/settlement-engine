@@ -85,10 +85,12 @@ export const withWomansEnding = (/** @type {string} */ second) => (/in$/.test(se
 
 /**
  * WHETHER THE ROW FORMS A COMPOUND of a prefix and an ending: never one of the ornamental shape of a later age (N-38 point 6 (f):
- * a prefix of `pools.notFormed` takes none of its endings).
+ * a prefix of `pools.notFormed` takes none of its endings), and never one word twice, a prefix equal to its ending (N-43, by
+ * rule and not by list: "Steinstein").
  * @param {Record<string, any>} pools @param {string} prefix @param {string} ending
  */
-const isFormed = (pools, prefix, ending) => !(pools.notFormed?.prefixes.includes(prefix) && pools.notFormed.endings.includes(ending));
+const isFormed = (pools, prefix, ending) => prefix.toLowerCase() !== ending.toLowerCase()
+  && !(pools.notFormed?.prefixes.includes(prefix) && pools.notFormed.endings.includes(ending));
 /**
  * EVERY COMPOUND THE ROW CAN FORM of a seat or of an origin's place, in the pools' order (prefix by ending), none of the shape
  * the row does not form.

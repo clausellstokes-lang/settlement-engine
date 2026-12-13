@@ -25,6 +25,8 @@ describe('the Germanic-inspired row: the ornamental shape is not formed (N-38 po
     expect(origins.length).toBeGreaterThan(300);
     expect([...seats, ...origins].filter((w) => ORNAMENTAL.test(w))).toEqual([]);
     for (const kept of ['Grünberg', 'Schwarzenfels', 'Rotburg', 'Weißenstein', 'Goldburg', 'Silberbach'].filter((w) => [...seats, ...origins].includes(w))) expect(ORNAMENTAL.test(kept)).toBe(false);
+    // A COMPOUND OF ONE WORD TWICE IS NOT FORMED (N-43, by rule and not by list): no prefix that equals its ending
+    expect([...seats, ...origins].filter((w) => /^(\p{L}+)\1$/iu.test(w))).toEqual([]);
     expect(seats).toContain('Schwarzstein');
     expect(origins).toContain('Grünthal');
   });
