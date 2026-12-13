@@ -24,10 +24,10 @@ index 000000000..f38dae58b
 +});
 diff --git a/src/domain/institutions/processorMatch.js b/src/domain/institutions/processorMatch.js
 new file mode 100644
-index 000000000..402b2aa43
+index 000000000..a84a4b37e
 --- /dev/null
 +++ b/src/domain/institutions/processorMatch.js
-@@ -0,0 +1,55 @@
+@@ -0,0 +1,58 @@
 +/**
 + * domain/institutions/processorMatch.js: THE CHAIN-PROCESSOR JOIN, moved WHOLE AND UNCHANGED from
 + * `generators/computeActiveChains.js` (ENGINE STEP 11; the chair's ruling of 12:37 UTC on 2026-12-13, to go on the record as
@@ -50,12 +50,14 @@ index 000000000..402b2aa43
 +// as-is, not silently changed. Institutions WITHOUT a catalogId (legacy saves,
 +// custom/DM content, cascade additions) keep the original fuzzy name match.
 +
++/** @param {string} lowerName @param {unknown} pattern @returns {boolean} */
 +const fuzzyProcessorMatch = (lowerName, pattern) =>
 +  lowerName.includes(String(pattern || '').toLowerCase().slice(0, 12));
 +
++/** @type {Map<string, Set<string>>} */
 +const _patternIdSets = new Map();
 +
-+/** Catalog-id set a processor pattern resolves to under the legacy fuzzy matcher. */
++/** Catalog-id set a processor pattern resolves to under the legacy fuzzy matcher. @param {unknown} pattern @returns {Set<string>} */
 +export function processorPatternIdSet(pattern) {
 +  const key = String(pattern || '');
 +  let set = _patternIdSets.get(key);
@@ -77,6 +79,7 @@ index 000000000..402b2aa43
 + * Id-first when the institution is stamped; legacy fuzzy name match otherwise.
 + * The shared join for every chain-processor site (institutionLifecycle's
 + * PROCESSOR_MATCH included) — new joins must use this, not name.includes().
++ * @param {any} inst @param {unknown} pattern @returns {boolean}
 + */
 +export function institutionMatchesProcessor(inst, pattern) {
 +  if (inst?.catalogId) return processorPatternIdSet(pattern).has(inst.catalogId);
