@@ -36,9 +36,11 @@ import { createRequire } from 'node:module';
 
 import { timeBandOf } from '../../src/domain/display/heraldCausalGrammar.js';
 import {
-  THINGS, declarationImplies, newWordsDeniedIn, newWordsNamedIn, sentencesOf, thingsNamedIn, thingsDeniedIn, presentForDenial,
+  REGISTERED_WORDS, THINGS, declarationImplies, newWordsDeniedIn, newWordsNamedIn, sentencesOf, thingsNamedIn, thingsDeniedIn, presentForDenial,
 } from '../../src/domain/facts/registeredWords.js';
 import { CRISIS_KIND_ALIASES, declarationOfMarks, declarationOfTags } from '../../src/domain/facts/factVocabulary.js';
+import { populationBandOf } from '../../src/domain/facts/populationBand.js';
+import { bandOfHouses, housesOfLiteral } from './houseNameBinding.shared.mjs';
 
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
@@ -505,11 +507,15 @@ export function scanSource(rel, src, keyed, drawn = drawnRanges([[rel, src]])) {
     const text = jsx ?? n.text;
     if (isText && text.trim().split(/\s+/).length >= 3 && !isKeyOrTwinOf(n) && !isNotPrintedSite(rel, n)) {
       /** @type {{ needs: string[], excludes: string[], crisis: string[] } | null} */ let declared = null;
+      /** @type {Set<string>} */ let bound = new Set();
       for (const sentence of sentencesOf(text)) {
         const named = [...thingsNamedIn(sentence), ...newWordsNamedIn(sentence)].map((id) => [id, 'names']);
         const denied = [...thingsDeniedIn(sentence), ...newWordsDeniedIn(sentence)].map((id) => [id, 'denies']);
         for (const [thing, side] of [...named, ...denied]) {
-          if (!declared) { declared = declarationAround(n, rel, drawn, builders); const k = keyed.get(text); if (k) addDecl(declared, k); }
+          if (!declared) { declared = declarationAround(n, rel, drawn, builders); const k = keyed.get(text); if (k) addDecl(declared, k); bound = boundTo(rel, src, n, declared); }
+          // N-27 point 6: a line of the names' three files is bound to its house: the thing its house's stored name names
+          // is answered where the line prints; never a size (met by the band its house's shelves add) nor a state
+          if (side === 'names' && bound.has(thing)) continue;
           if (declarationImplies(thing, declared, side)) continue;
           if (!hits.some((h) => h.thing === thing && h.text === text)) hits.push({ file: rel, thing, text });
         }
@@ -519,6 +525,21 @@ export function scanSource(rel, src, keyed, drawn = drawnRanges([[rel, src]])) {
   };
   visit(sf);
   return hits;
+}
+
+/**
+ * N-27 point 6: the house a line of the names' three files is bound to (`houseNameBinding.shared.mjs`). Adds the band of
+ * its shelves to the declaration (`tier: ≥ <lowest shelf>`, and its population band) with the atoms of the things its
+ * stored name names, and returns those things (a thing, never a size, a state or a count). Nothing for any other file.
+ * @param {string} rel @param {string} src @param {any} node @param {{ needs: string[] }} declared @returns {Set<string>}
+ */
+function boundTo(rel, src, node, declared) {
+  const houses = housesOfLiteral(rel, src, node.getStart());
+  const band = bandOfHouses(houses);
+  if (!band) return new Set();
+  const own = houses.flatMap((h) => [...thingsNamedIn(h), ...newWordsNamedIn(h).filter((id) => REGISTERED_WORDS[id]?.kind === 'thing')]);
+  declared.needs.push(`tier: ≥ ${band.lowest}`, `population: ≥ ${populationBandOf({ tier: band.lowest })}`, ...own.flatMap((id) => REGISTERED_WORDS[id]?.atoms || []));
+  return new Set(own);
 }
 
 /** @param {string} root the repository root @returns {string[]} the files arm 1 reads */

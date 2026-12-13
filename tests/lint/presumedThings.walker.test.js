@@ -277,6 +277,20 @@ describe('F3 — a declaration counts only on an object a door draws, and only w
     expect(hitsOf('src/data/planted.js', [blurb, 'drawDeclared([X], { facts, draw });'])).toEqual([]);
   });
 
+  // N-27 point 6, the amendment signed by the chair at 10:40 UTC on 2026-12-13 (N-29): `houseNameBinding.shared.mjs`
+  test('N-27 point 6: a line of the names\' three files is bound to its house: its own thing answers, never a size or another house', () => {
+    const N = 'src/data/houseNamesByCulture.js';
+    const cell = (/** @type {string} */ house, /** @type {string} */ text) => `export const HOUSE_NAMES_BY_CULTURE = Object.freeze({\n  '${house}': Object.freeze({ south_asian: '${text}' }),\n});\n`;
+    const things = (/** @type {string} */ rel, /** @type {string} */ src) => scanSource(rel, src).map((h) => `${h.thing} :: ${h.text}`);
+    const own = "Brothel (courtesans\\' quarter)";
+    expect(things(N, cell('Brothel (red light district)', own))).toEqual([]); // its own house
+    expect(things('src/data/plantedNames.js', cell('Brothel (red light district)', own))).toEqual(["house: brothel :: Brothel (courtesans' quarter)"]); // outside the three
+    expect(things(N, cell('Opera house', 'A hall beside the brothel'))).toEqual(['house: brothel :: A hall beside the brothel']); // another house's thing
+    expect(things(N, cell('Parish church', 'House of worship for the ward'))).toEqual([]); // its own thing's atom
+    expect(things(N, cell('Multiple water sources', 'Wells of the poor quarters'))).toEqual(['quarters :: Wells of the poor quarters']); // below the band
+    expect(things(N, cell('Advanced water infrastructure', 'Wells of the poor quarters'))).toEqual([]); // the band answers
+  });
+
   test('planted: a door\'s pool followed through a local, a parameter, a function\'s return and an import', () => {
     const lines = [
       "const P = [{ text: 'The militia drills on the green every week.', needs: ['militia'] }];",

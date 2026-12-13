@@ -32,7 +32,9 @@ describe('the DM view in the PDF, never the Foundry journal', () => {
 
   it('SettlementPDF asks for the DM layer and Power Structure mounts the section', () => {
     expect(readFileSync('src/pdf/SettlementPDF.jsx', 'utf8')).toMatch(/dmView: true/);
-    expect(readFileSync('src/pdf/sections/PowerStructure.jsx', 'utf8')).toMatch(/<WhoRunsThisTown dm=\{vm\?\.dm\} \/>/);
+    // PINNED AGAIN, SIGNED (the chair's N-20 point 10 (a), 2026-12-13; NAMES BUILD 2): the block is handed the record its
+    // chapter is handed, so the houses it prints read the door; it is still gated on the DM layer alone.
+    expect(readFileSync('src/pdf/sections/PowerStructure.jsx', 'utf8')).toMatch(/<WhoRunsThisTown dm=\{vm\?\.dm\} settlement=\{settlement\} \/>/);
   });
 
   it('the Foundry journal carries none of the DM rows', () => {

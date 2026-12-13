@@ -28,7 +28,8 @@
 import { collectPlotHooks } from '../dossier/plotHooks.js';
 import { rulingChainOf } from '../dossier/powerStrata.js';
 import { HELD_STORES_WORDS, defenseFactsOf } from '../defense/defenseFacts.js';
-import { institutionDisplayName } from '../display/institutionDisplayName.js';
+// NAMES BUILD 2, unit 2 (CN-4): the defences are named through the door, handed the sheet's record.
+import { institutionDisplayNameShownIn } from '../display/institutionDisplayNameShown.js';
 import { FOOD_SECURITY_BANDS } from '../../data/bandLadders.js';
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js'; import { heldCardLine } from '../../data/people/personMention.js'; // E8b: a crisis secret matched as drawn
 import { CRISIS_ROLE_LABEL, effectiveCastOf } from '../crisis/crisisCast.js';
@@ -726,7 +727,7 @@ function foodFact(source) {
 /** @param {TonightSource} source @returns {TonightFact} */
 function defenceFact(source) {
   const facts = defenseFactsOf(/** @type {Parameters<typeof defenseFactsOf>[0]} */ (source));
-  const names = facts.defenceNames.map((n) => institutionDisplayName(n)).filter(Boolean);
+  const names = facts.defenceNames.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (source))).filter(Boolean);
   const text = names.length ? `${names.join(', ')}.` : 'No walls and no standing force.';
   return { id: 'defence', label: TONIGHT_COPY.defence, text, sourcePath: 'defenseFactsOf' };
 }

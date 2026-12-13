@@ -4,7 +4,8 @@
  *
  * A source scan over every file under `src/` that imports the label seam (`domain/display/institutionDisplayName.js`) or
  * the seam read through the door (`domain/display/institutionDisplayNameShown.js`). Each such file is one of three:
- *   - IT READS THE DOOR: it calls `houseNameShownIn`, `institutionHouseLabelShownIn` or `institutionDisplayNameShownIn`,
+ *   - IT READS THE DOOR: it calls `houseNameShownIn`, `institutionHouseLabelShownIn`, `institutionDisplayNameShownIn` or
+ *     `institutionStoredNameShownIn` (a site that printed the stored name raw),
  *     and is in neither list below;
  *   - NAMED: it prints no house's name to a reader of a town, or is not this lane's to write, and the reason stands beside
  *     it; it never moves;
@@ -44,12 +45,7 @@ const NAMED = Object.freeze({
 /** The print sites not yet moved to the door; this list only shrinks. */
 const PENDING = Object.freeze([
   'src/components/interior/InteriorView.jsx',
-  'src/components/new/tabs/DefenseTab.jsx',
-  'src/components/new/tabs/EconomicsTab.jsx',
-  'src/components/new/tabs/InstitutionsTab.jsx',
-  'src/components/new/tabs/ResourcesTab.jsx',
   'src/components/new/tabs/ViabilityTab.jsx',
-  'src/domain/crisis/crisisHooks.js',
   'src/domain/display/chainHouses.js',
   'src/domain/display/defenseDisplay.js',
   'src/domain/display/dossierViewModel.js',
@@ -59,8 +55,6 @@ const PENDING = Object.freeze([
   'src/domain/display/validationOnPage.js',
   'src/domain/dossier/dossierSearch.js',
   'src/domain/dossier/entityLinks.js',
-  'src/domain/summary/settlementQuickGuide.js',
-  'src/domain/summary/tonightSheet.js',
   'src/domain/traditions/traditionDescription.js',
   'src/foundry/journalPages.js',
   'src/pdf/lib/headlines.js',
@@ -74,7 +68,6 @@ const PENDING = Object.freeze([
   'src/pdf/sections/Services.jsx',
   'src/pdf/sections/SupplyChainFlow.jsx',
   'src/pdf/sections/ViabilityAssessment.jsx',
-  'src/pdf/sections/WhoRunsThisTown.jsx',
 ]);
 
 /** THE PENDING FIGURE, exact: lowered by each batch that moves a file. */
@@ -88,13 +81,13 @@ const PENDING_BEYOND = Object.freeze({
 });
 
 /** THE PENDING FIGURE, exact: both lists together; lowered by each batch that moves a file. */
-const PENDING_FIGURE = 33;
+const PENDING_FIGURE = 25;
 
 /** Does this file's text import the seam, or the seam through the door? @param {string} source @returns {boolean} */
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);
 
 /** Does this file's text call the door? @param {string} source @returns {boolean} */
-export const readsTheDoor = (source) => /\b(?:houseNameShownIn|institutionHouseLabelShownIn|institutionDisplayNameShownIn)\s*\(/.test(source);
+export const readsTheDoor = (source) => /\b(?:houseNameShownIn|institutionHouseLabelShownIn|institutionDisplayNameShownIn|institutionStoredNameShownIn)\s*\(/.test(source);
 
 /** @param {string} dir @returns {string[]} every .js and .jsx file under it, relative to the root */
 function walk(dir) {
@@ -149,7 +142,7 @@ describe('unit 2: every caller of the label seam reads the door, or is named wit
 });
 
 describe('unit 2: the seam read through the door (`institutionDisplayNameShown.js`)', async () => {
-  const { institutionHouseLabelShownIn, institutionDisplayNameShownIn } = await import('../../../src/domain/display/institutionDisplayNameShown.js');
+  const { institutionHouseLabelShownIn, institutionDisplayNameShownIn, institutionStoredNameShownIn } = await import('../../../src/domain/display/institutionDisplayNameShown.js');
   const { institutionDisplayName, institutionHouseLabel } = await import('../../../src/domain/display/institutionDisplayName.js');
   const RECORDS = { south_asian: { config: { culture: 'south_asian' } }, blend: { config: { culture: 'mixed' } }, germanic: { config: { culture: 'germanic' } }, none: {} };
 
@@ -168,6 +161,16 @@ describe('unit 2: the seam read through the door (`institutionDisplayNameShown.j
         expect(institutionHouseLabelShownIn(name, record)).toBe(institutionHouseLabel(name));
         expect(institutionDisplayNameShownIn(name, record)).toBe(institutionDisplayName(name));
       }
+    }
+  });
+
+  test('a site that printed the stored name raw (NAMES BUILD 2): the door\'s cell where held, else the stored name exactly, brackets and all', () => {
+    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.south_asian)).toBe('Grove Circle');
+    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.blend)).toBe('Grove Circle');
+    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.germanic)).toBe('Druid Circle');
+    expect(institutionStoredNameShownIn('Druid Circle', RECORDS.none)).toBe('Druid Circle');
+    for (const name of ['Merchant guilds (15-40)', 'Gates (if walled)', 'Smuggling Network', 'Stormwatch Keep']) {
+      for (const record of Object.values(RECORDS)) expect(institutionStoredNameShownIn(name, record)).toBe(name);
     }
   });
 });

@@ -43,3 +43,16 @@ export function institutionDisplayNameShownIn(instOrName, record) {
   const shown = houseNameShownIn(instOrName, record);
   return shown !== institutionHouseLabel(instOrName) ? shown : institutionDisplayName(instOrName);
 }
+
+/**
+ * A house's STORED name as this town prints it, for a site that printed the stored name raw (beyond the seam): the door's
+ * culture name where the door prints one, else the stored name exactly as today (NAMES BUILD 2, unit 2; the chair's word of
+ * 08:19 UTC on 2026-12-13, N-20 point 10 (b)). So a town of the six and a record that names no culture print what they did.
+ * @param {string} storedName the house's stored name
+ * @param {Parameters<typeof houseNameShownIn>[1]} record the record the page is handed
+ * @returns {string}
+ */
+export function institutionStoredNameShownIn(storedName, record) {
+  const shown = houseNameShownIn(storedName, record);
+  return shown !== institutionHouseLabel(storedName) ? shown : storedName;
+}

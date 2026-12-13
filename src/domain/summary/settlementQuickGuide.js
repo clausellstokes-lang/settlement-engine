@@ -19,7 +19,8 @@ import { atomHolds } from '../facts/factVocabulary.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b R1: a renamed power's stored guild and estate verdicts
 import { collectPlotHooks } from '../dossier/plotHooks.js';
 import { formatCount } from '../formatNumber.js';
-import { institutionDisplayName } from '../display/institutionDisplayName.js';
+// NAMES BUILD 2, unit 2 (CN-4): the seat of government is named through the door, handed the guide's record.
+import { institutionDisplayNameShownIn } from '../display/institutionDisplayNameShown.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { waterAccessKind } from '../tradeRouteSemantics.js';
 import { resolveTerrain } from '../resolveTerrain.js';
@@ -553,7 +554,7 @@ export function governmentSeatName(settlement) {
   const roster = liveInstitutions(settlement);
   const names = new Set(roster.map((inst) => cleanText(inst?.name)).filter(Boolean));
   const seat = GOVERNMENT_SEATS.find((name) => names.has(name));
-  return seat ? institutionDisplayName(seat) : null;
+  return seat ? institutionDisplayNameShownIn(seat, /** @type {never} */ (settlement)) : null;
 }
 
 /**
