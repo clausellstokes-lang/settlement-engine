@@ -361,6 +361,142 @@ export const GREEK = Object.freeze({
   'Colosseum/arena': RULED('Great arena', `${N12}. JUDGED PARTLY WRONG under N-18 point 4 (c), which is newer: the Greek world's own great arena was the hippodrome (Constantinople's) or the stadium, words a table knows`),
 });
 
+// ---------------------------------------------------------------------------------------------------------------------
+// THE SLAVIC-INSPIRED (`slavic`): read in the early medieval Slavic world its profile evokes (timber compounds and common
+// land between river and forest; communal assemblies, household elders, a service elite, princely or appointed officers;
+// river trade in furs and wax; seasonal fairs; the bathhouse by the well; palisades and a household levy, a retinue where
+// a lord can keep one; "formal temples or churches"), with the game's own gods. THE KEY BLENDS SLAVS EAST, WEST AND SOUTH
+// (its naming list holds Orthodox and Catholic Slavs, CULTURES MEASURE 4 (e)): a word one of them alone used (the
+// kremlin, the veche, the yam) is weighed against bar (d). The church's stored words are HELD here (N-12 point 4 (c)).
+// ---------------------------------------------------------------------------------------------------------------------
+const SL = {
+  pvl: 'RECALLED: The Russian Primary Chronicle, trans. S. H. Cross and O. P. Sherbowitz-Wetzor (1953)',
+  pravda: 'RECALLED: the Russkaya Pravda, in G. Vernadsky, Medieval Russian Laws (1947)',
+  martin: 'RECALLED: Janet Martin, Medieval Russia 980 to 1584 (1995)',
+  fs: 'RECALLED: Simon Franklin and Jonathan Shepard, The Emergence of Rus 750 to 1200 (1996)',
+  birnbaum: 'RECALLED: Henrik Birnbaum, Lord Novgorod the Great (1981)',
+};
+
+export const SLAVIC = Object.freeze({
+  // ECONOMY
+  ...fam(['Subsistence farming', 'Farmland', 'Common grazing land', 'Communal root cellar'], SAME('the commune\'s fields in strips, its common pasture (the profile\'s "common land") and the household\'s storage pit were this world\'s; the plain words translate them')),
+  ...fam(['Fishing community', "Fisher's landing", 'Fishmonger', 'Fish market'], SAME('river fishers and the fish rows of the market were this world\'s, as the profile\'s "river fish"; the plain words translate them')),
+  ...fam(['Shepherd collective', 'Shepherd', 'Dairy farmer', 'Wildfowler', "Woodcutter's camp", 'Charcoal burner', "Hunter's lodge"], SAME('the herdsman, the dairy, the fowler, the woodcutter, the charcoal burner and the hunter and trapper of furs were this forest world\'s; the plain words translate them')),
+  ...fam(['Beekeeper'], NOWORD('the bortnik kept bees in hollowed forest trees (bort), for the honey and the wax this world sold abroad; the word needs a gloss, and "beekeeper" says it')),
+  ...fam(['Peat cutter'], NOCOUNTER('this forest world burned wood; peat for fuel came to it in a later age')),
+  ...fam(['Mine (open cast)', 'Mine', 'Stone quarry', 'Salt works'], SAME('bog iron, stone and the salt boiled from brine (Staraya Russa\'s; the salt mines of the West Slavs) were this world\'s; the plain words translate them')),
+  ...fam(["Furrier's district"], SAME('furs were this world\'s great trade, as the profile says; the plain word translates its furriers')),
+  ...fam(['Periodic market', 'Weekly market', 'Daily markets', 'Annual fair', 'Major annual fairs'], SAME('the market (torg) on its days and the seasonal fairs of the profile were this world\'s; the plain words translate them')),
+  ...fam(['District markets (5-10)'], NOWORD('the market\'s rows by goods (ryady) need a gloss; plain English says no more')),
+  'Market square': RULED(null, `${N12}: "Market square" as today. Judged right: the town's marketplace (torg) was an open square`),
+  'Multiple market squares': RULED(null, `${N12}: as today. Judged right`),
+  'International trade center': NEW("Merchants' court", 'foreign merchants traded and lodged in their own walled court (the "guest court" of the Slavic towns; Novgorod\'s Gotland and German courts); the phrase today is a later age\'s (N-20 point 11 (f)). ' + SL.birnbaum),
+  ...fam(['Merchant guilds (3-8)', 'Merchant guilds (15-40)', 'Merchant guilds (50-100+)'], NOWORD('the merchants\' brotherhoods (Novgorod\'s "hundred" of the wax merchants, the Ivanskoe sto) need a gloss; "guild" says it. ' + SL.birnbaum)),
+  ...fam(['Money changers', 'Banking houses', 'Banking district', 'Pawnbroker'], SAME('the money changers and the lenders on interest whom the law names were this world\'s; the plain words translate them. ' + SL.pravda)),
+  ...fam(['Wayside inn', "Travelers' inn", 'Inn (multiple)', 'Inns and taverns (district)', 'Taverns (5-20)'], SAME('the inn and the tavern (korchma) were this world\'s; the plain words translate them')),
+  'Alehouse': RULED(null, `${N12}: as today. Judged right: this world brewed beer and mead at home`),
+  'Ale house': RULED(null, `${N12}: as today. Judged right`),
+  'Coaching inn': NEW('Relay inn', 'the coach is a later age\'s; the post stations on this world\'s roads changed horses for the riders of the state (the yam); the five\'s word. ' + SL.martin),
+  ...fam(['Caravanserai'], NOCOUNTER('no desert trade here; travelling merchants lodged in the merchants\' courts')),
+  ...fam(['Waystation', "Caravaneer's post", "Caravan masters' exchange", "Carriers' hiring hall", "Carriers' guild", 'Pack animal trader', 'Stable yard', 'Stable master', 'Stable district', 'Beast trainers'], SAME('the road station, the convoys of wagons and boats, the carters, the horse dealers, the stables and the trainers (of hawks and bears) were this world\'s; the plain words translate them')),
+  ...fam(['Post relay station'], NOWORD('the yam, the post station where horses were changed, a word this world took from the Mongols; it needs a gloss. ' + SL.martin)),
+  ...fam(['River ferry', 'River boatyard', 'Shipyard', 'Barge and river transport company', 'Docks/port facilities', "Harbour master's office", 'Toll bridge'], SAME('the ferry, the boatyards, the river boats, the landing stages and the toll on a crossing were this river world\'s; the plain words translate them')),
+  ...fam(['Customs house'], NOWORD('the toll (myt) and its toll house (mytnitsa), kept by the prince\'s toll man; both need a gloss. ' + SL.pravda)),
+  ...fam(['Town granary', 'City granaries', 'State granary complex', 'Merchant warehouses', 'Warehouse district'], SAME('the granary (zhitnitsa) and the storehouse (ambar) were this world\'s, as the profile\'s keyword `granary`; the plain words translate them')),
+  'Public bathhouse': NEW('Steam bathhouse', 'the bathhouse of this world was the steam bath (banya), heated by stones and water, the profile\'s own bathhouse by the well; the chronicle\'s tale of the Novgorod bathhouses. ' + SL.pvl),
+  ...fam(['Slave market', 'Slave market district'], SAME('the sale of captives was this world\'s (Prague\'s market in the tenth century); the plain words say it')),
+  ...fam(['Auction house', 'Assay office', 'Mint', 'Mint (official)'], SAME('the public sale, the weighing of silver and the striking of coin were this world\'s; the plain words say them')),
+  ...fam(['Listening post', "Chroniclers' exchange"], GAME('the game\'s own house of road news; this world kept chronicles but no such licensed house; the plain name reads true')),
+  // CRAFTS
+  ...STAPLE_ROWS,
+  ...fam(['Maltster', 'Brewer', 'Brewery'], SAME('this world malted grain and brewed beer and mead; the plain words translate them')),
+  ...fam(['Resident smith (part-time)', 'Blacksmith', 'Blacksmiths (3-10)', 'Specialized metalworkers', 'Jeweller', 'Smelter'], SAME('the smith (kuznets), the armourer, the jeweller and the smelter of bog iron were this world\'s; the plain words translate them')),
+  ...fam(['Luxury goods quarter'], SAME('silks and spices that came up the rivers were this world\'s luxuries; the plain words say it')),
+  ...fam(['Carpenter (part-time)', 'Carpenter', 'Carpenters (5-15)', 'Thatcher', 'Cooper', 'Woodcarver', 'Sawmill', 'Sawmill (commercial)'], SAME('this is a world of timber: the carpenter (plotnik), the thatcher, the cooper, the carver and the saw were its own; the plain words translate them')),
+  ...fam(['Apothecary', 'Apothecary (established)', 'Apothecary district'], SAME('the herbalist who sold remedies was this world\'s; "apothecary" is the plain word')),
+  ...fam(['Bowyer & fletcher', 'Bowyers & fletchers (guild)'], SAME('the bowmaker and the arrowmaker were this world\'s; the plain words translate them')),
+  ...fam(['Vintner'], SAME('wine was pressed in this world\'s south and west and imported in its north; the plain word says it')),
+  ...fam(['Tannery', 'Tanners', 'Tanner (established)', 'Fuller', 'Dyer', 'Weavers/Textile workers', 'Potter', 'Brickmaker'], SAME('the tanner, the fuller, the dyer, the weaver, the potter and the brickmaker were this world\'s; the plain words translate them')),
+  ...fam(['Cobbler', "Cobbler's guild", 'Tailor', "Tailor's guild", 'Butchers (3-8)', 'Craft guilds (5-15)', 'Craft guilds (30-80)', 'Craft guilds (100-150+)'], SAME('the shoemaker, the tailor and the butcher, and the craft guilds of the West Slavs\' towns (cech), were this world\'s; the plain words translate them')),
+  ...fam(['Chandler'], SAME('wax was this world\'s great export, and the candle maker its own; the plain word says it')),
+  ...fam(['Glassblower', 'Glassmakers', 'Ropemaker', 'Midwife', 'Village scribe', "Cartographer's workshop", "Cartographer's guild"], SAME('the glassmakers (Kiev\'s), the ropemaker, the midwife, the scribe and the drawer of maps were this world\'s; the plain words translate them')),
+  ...fam(['Printing house'], NOCOUNTER('printing came to the Slavs at the end of the medieval age and after; their books were copied by hand')),
+  ...fam(['Alchemist shop', 'Alchemist quarter'], GAME('the maker of potions is the game\'s own; no plain word of this world says it better')),
+  // RELIGIOUS
+  ...fam(['Wayside shrine'], SAME('the roadside cross or shrine was this world\'s; "wayside shrine" translates it')),
+  'Access to parish church': RULED(null, `${N12}: as today. Judged right: "temples or churches", and the label reads true beside both. PROPOSAL FOR THE OWNER (the start file (c)): "Access to a church", since the gate already holds the church's words in this culture's lines`),
+  'Parish church': RULED(null, `${N12}: as today. Judged right. PROPOSAL FOR THE OWNER: "Church"`),
+  'Parish churches (2-5)': RULED(null, `${N12}: as today. Judged right. PROPOSAL FOR THE OWNER: "Churches (2-5)"`),
+  'Parish churches (10-30)': RULED(null, `${N12}: as today. Judged right. PROPOSAL FOR THE OWNER: "Churches (10-30)"`),
+  'Parish churches (50-100+)': RULED(null, `${N12}: as today. Judged right. PROPOSAL FOR THE OWNER: "Churches (50-100+)"`),
+  ...fam(['Burial ground', 'Graveyard', 'Parish burial grounds', 'Cemetery network'], SAME('the graveyard beside the church and the burial grounds beyond the town were this world\'s; the plain words say them')),
+  'Burial grounds and charnel house': RULED(null, `${N12}: as today. Judged right: the church's words are held in this culture`),
+  ...fam(['Priest (resident)'], SAME('the priest of the parish (pop) was this world\'s; the plain word translates him')),
+  ...fam(['Monastery or friary', 'Multiple monasteries', 'Major monasteries (5-10)'], SAME('this world founded monasteries (the Caves monastery of Kiev, 1051), and the church\'s words are held in it; the seam\'s "Monastic house" and the head of monks read true (the monastery\'s family, the start file (f))')),
+  'Cathedral (10,000+ only)': RULED(null, `${N12}: "Great temple" as today. Judged right: this world's own idiom calls a church a temple (khram, chram)`),
+  'Great cathedral': RULED(null, `${N12}: "Grand temple" as today. Judged right`),
+  ...fam(['Small hospital', 'Major hospital', 'Hospital network', 'Almshouse'], SAME('the church\'s houses for the sick and the poor (the monastery hospital of Kiev\'s Caves, the almshouse) were this world\'s; the plain words translate them')),
+  ...fam(['Foundling home'], NOCOUNTER('no house for foundlings until a later age; an orphan fell to the church\'s care as one of its people')),
+  'Druid Circle': RULED('Grove Circle', `${N12}: the druid is the Celtic world's. Judged right: this world's sacred groves and springs`),
+  ...fam(['Elder Grove Council'], GAME('a council of druids is the game\'s own; "Elder Grove Council" carries no one world\'s word and reads true beside this world\'s sacred groves')),
+  // GOVERNMENT
+  ...fam(['Informal elder consensus'], NOWORD('the commune\'s gathering of householders under its elder (the mir, the skhod) needs a gloss; plain English says it')),
+  ...fam(['Head-of-household consensus', 'Household elder', 'Village elder'], SAME('the head of the great household and the village\'s elder (the overlay\'s Starosta) were this world\'s; the plain words translate them')),
+  "Lord's reeve": NOWORD('the tiun, the lord\'s steward over his village whom the law names (the culture\'s office table: Tiun); the seam\'s "Lord\'s overseer" says it. ' + SL.pravda),
+  "Lord's steward": SAME('the lord\'s steward over his lands (tiun) is a steward in plain English. ' + SL.pravda),
+  "Lord's appointee": NOWORD('the namestnik, the prince\'s lieutenant who governed a town for him (the culture\'s office table: Namestnik); the word needs a gloss. ' + SL.martin),
+  'Noble governor': SAME('the prince\'s governor of a city was a governor in plain English; the overlay already styles him Voivode'),
+  ...fam(['Village headman'], NOWORD('the starosta, the village\'s acknowledged head (the overlay\'s Starosta); as a house\'s name the word needs a gloss')),
+  'Village reeve': NOWORD('the village\'s elected elder and its hundredman (sotsky) who answered for it to the lord; the seam\'s "Village overseer" says as much'),
+  ...fam(['Town council'], SAME('the council of a town\'s leading men (Novgorod\'s council of lords) is a town council in plain English. ' + SL.birnbaum)),
+  ...fam(['City administration'], SAME('the prince\'s officers and clerks in a city were this world\'s; the plain words say it')),
+  ...fam(['Mayor and council'], SAME('the posadnik, the town\'s elected head, is "mayor" in English histories of Novgorod (the culture\'s office table: Posadnik). ' + SL.birnbaum)),
+  ...fam(['Guild governance', 'Guild consortium'], NOWORD('the merchants\' brotherhoods held power in Novgorod, but their own name (sto) needs a gloss; "guild" says it')),
+  ...fam(['Merchant oligarchy'], SAME('rule by the great merchant and landed families was Novgorod\'s own; the plain word says it')),
+  ...fam(['City-state government'], SAME('a city that governed itself and its lands, Novgorod and Pskov, was this world\'s own; "city-state" says it, where "republic" is the historians\' later word for them')),
+  'Democratic assembly': NEW("People's assembly", 'the town assembly of the free men, called by its bell, chose and dismissed princes and officers (the veche of Novgorod and Kiev; "veche" needs a gloss); "democratic" is the Greek world\'s word. ' + SL.birnbaum),
+  'Royal seat': NEW("Sovereign's court", 'this world\'s ruler (prince, grand prince, tsar: the culture\'s office table) governed from his court, which Muscovy called the Sovereign\'s Court (gosudarev dvor); true at every size, where "Prince\'s court" would not be beside a tsar; "royal" is the West\'s word for a king. ' + SL.martin),
+  ...fam(['Town crier'], NOWORD('the birich, the prince\'s crier who cried his word in the market; the word needs a gloss')),
+  // INFRASTRUCTURE
+  ...fam(['Dwellings (1-8)', 'Dwellings (5-25)', 'Dwellings (15-100)', 'Housing (75-650 households)', 'Housing (500-4000 households)', 'Housing (3500+ households)', 'Water source', 'Multiple water sources', 'Aqueduct or water system', 'Sewage system'], SAME('the log houses (izba) of the timber compounds, the wells, and the timber drains of the towns (Novgorod\'s) were this world\'s; the plain words translate them')),
+  'Advanced water infrastructure': NEW('Waterworks', 'the phrase today is a later age\'s (N-20 point 11 (f)); this world\'s cities drew water by wells and timber pipes and drained it by timber channels; "waterworks" is the plain word of no later age'),
+  ...fam(['Town hall', 'City hall'], SAME('the place of a town\'s business was its court and its square; "town hall" is the plain word')),
+  'Palace/government complex': NEW('Palace', 'the prince\'s palace (terem; Old Russian palata, Rome\'s own word come by Greek) held his household and his offices; "government complex" is a later age\'s (N-20 point 11 (f)); "Kremlin" is one Slavic people\'s word and the citadel\'s'),
+  ...fam(['Courthouse', 'Multiple courthouses', 'Multiple court buildings'], SAME('the prince\'s judges sat in court; "courthouse" says it')),
+  ...fam(['Small prison/stocks', 'Large prison', 'Massive prison'], SAME('the prison (the pit, the dark house) and the stocks were this world\'s; the plain words translate them')),
+  'Workhouse': RULED(null, 'N-12 point 4 (d): the six keep "Workhouse". JUDGED WRONG FOR THIS WORLD: one country\'s poor-law house of a later age; this world had none; "Labour house" would read as true here'),
+  ...fam(['Great library'], SAME('the great book collections of princes and cathedrals (Yaroslav\'s at Kiev) were this world\'s; the plain word says it')),
+  // DEFENSE
+  ...fam(['Palisade', 'Palisade or earthworks', 'Town walls', 'City walls and gates', 'Massive walls and fortifications', 'Gates (if walled)'], SAME('the palisade, the ditch, the rampart of timber and earth and, later, the stone walls were this world\'s, as the profile says; the plain words translate them')),
+  ...fam(['Household levy', 'Citizen militia', 'Town watch', 'Village watch', 'Professional city watch'], SAME('the household levy (the profile\'s "common defense"), the town\'s own men under arms and its watch were this world\'s; the plain words translate them')),
+  ...fam(['Barracks'], SAME('the quarters of armed men were this world\'s; the plain word says it')),
+  'Garrison': NEW('Retinue', 'this world\'s standing force was the lord\'s armed retinue (druzhina, a word every Slavic tongue shares), as the profile says ("a retinue stands beside it only where a lord can keep one"). ' + SL.fs),
+  'Multiple garrisons': NEW('Retinues', 'as the rung below: several retinues across the quarters of a great city. ' + SL.fs),
+  ...fam(['Citadel'], SAME('the fortified core of a town (the gord, the detinets; "kremlin" is one people\'s later word) is a citadel in plain English, true of all the Slavs; the castellan (kasztelan) was the West Slavs\' own officer')),
+  'Free company hall': NEW('Mercenary hall', 'the free company is fourteenth-century western Europe\'s; this world\'s princes hired soldiers for pay (the Varangians); the five\'s word. ' + SL.pvl),
+  ...fam(['Mercenary quarter', "Veteran's lodge"], SAME('hired soldiers and old soldiers were this world\'s; the plain words say them')),
+  ...fam(["Warden's Lodge"], GAME('a ranger\'s lodge that watches for beasts is the game\'s own; no word of this world says it better')),
+  // MAGIC, ADVENTURING, EXOTIC
+  ...fam(['Traveling hedge wizard', 'Hedge wizard', "Wizard's tower", "Mages' guild", "Mages' district", 'Academy of magic', "Enchanter's shop", 'Scroll scribe', 'Teleportation circle', 'Healer (divine, 1st level)', 'Planar embassy'], GAME('the game\'s own magic; this world\'s sorcerers and wise women carry a revived faith\'s words and need a gloss')),
+  ...fam(["Adventurers' charter hall", "Multiple adventurers' guilds", 'Hireling hall', 'Hired blades', 'Dungeon delving supply district', "Sage's quarter"], GAME('the game\'s own adventuring; no word of this world says it better')),
+  ...fam(['Planar traders', 'Dragon resident', 'Golem workforce', 'Undead labor', 'Dream parlors (high magic)', 'Airship docking (high magic)', 'Message network (high magic)'], GAME('the game\'s own wonders; no word of this world says them better')),
+  // CRIMINAL
+  ...fam(['Local fence', 'Fence (word of mouth)', 'Outlaw shelter', 'Bandit affiliate', 'Smuggling waypoint', 'Smuggling operation', 'Smuggling network', 'Street gang', 'Multiple criminal factions', 'Front businesses', 'Underground network', 'Black market', 'Black market bazaar', 'Contract killer', 'Kidnapping ring', 'Human trafficking network'], SAME('the receivers of stolen goods, the robbers of the roads, the smugglers past the toll, the gangs, the hired killers and the takers of captives were this world\'s; the plain words say them ("bazaar" is a word this world itself used)')),
+  ...fam(["Thieves' guild chapter", "Thieves' guild (powerful)", "Assassins' guild", 'Underground city', 'Whisper market'], GAME('the game\'s own houses of crime; no word of this world says them better')),
+  'Rookery': RULED(null, 'N-12 point 4 (d): the six keep "Rookery". JUDGED WRONG FOR THIS WORLD: the word is English (a rooks\' colony, a slum\'s slang); "Message loft" reads true'),
+  // ENTERTAINMENT
+  ...fam(['Village musician'], SAME('the village player of the gusli or the pipe was this world\'s; the plain word translates him')),
+  ...fam(['Traveling performers'], NOWORD('the skomorokhi, the wandering players, singers and bear-leaders of this world; the word needs a gloss')),
+  ...fam(['Theaters', 'Multiple theaters'], NOCOUNTER('no theatre buildings until a later age; the players played in the street and the market')),
+  'Opera house': NEW('Hall of music', 'opera is a later age\'s; this world\'s high music was sung to the gusli in the prince\'s hall; the five\'s word'),
+  'Bardic college': RULED(null, `${N12}: as today. JUDGED WRONG FOR THIS WORLD: the bard is the Celtic world's, as the ruling itself says of the other cultures; this world's singers were the gusli players; "College of music" reads true`),
+  ...fam(['Gambling den', 'Gambling halls', 'Gambling district', 'Brothel', 'Fighting pits', 'Charlatan fortune tellers'], SAME('dice, the brothel, the fist fights and the street fortune tellers were this world\'s; the plain words say them')),
+  'Brothel (red light district)': NEW('Brothels', 'the brothels of a city; "red light district" is a phrase of the late nineteenth century (N-20 point 11 (f))'),
+  'Red light district': NEW('Brothel quarter', 'the quarter of brothels; the same phrase (N-20 point 11 (f))'),
+  'Gladiatorial school': RULED('School of arms', `${N12}: the gladiator is Rome's. Judged right`),
+  'Colosseum/arena': RULED('Great arena', `${N12}. Judged right: this world had no arena of its own; the plain word serves`),
+});
+
 /**
  * THE FACES, by culture: a NEW title where the face follows a renamed house or prints another world's word; ELSEWHERE
  * where another unit owns the title; FOLLOWS (the title stands beside its house's cell) for every other face. Honorific
@@ -404,6 +540,13 @@ export const FACES = Object.freeze({
     'the castellan': face('the keeper of the acropolis', 'follows its house, Acropolis; the castellan is the medieval castle\'s officer'),
     'the mayor': face('the first magistrate', 'follows its house, Magistrates and council; the first of the archons gave the year its name'),
     "the hospital's master": face('the chief physician', 'follows its house, the healing temple: the chief physician (archiatros, a Greek word)'),
+  }),
+  slavic: Object.freeze({
+    'the lanista': face('the master of arms', 'follows its ruled house, School of arms; the lanista is Rome\'s'),
+    'the coaching-inn keeper': face('the relay-inn keeper', 'follows its house, Relay inn'),
+    'the horse-coper': face('the horse-dealer', '"coper" is English dialect; the five\'s word'),
+    'the doge': face('the first citizen', 'the doge is Venice\'s; the head of a self-governing Slavic city (its posadnik) needs a gloss; the five\'s word'),
+    'the impresario': face('the master of the hall', 'follows its house, Hall of music; the five\'s word'),
   }),
 });
 
@@ -452,5 +595,21 @@ export const LINE_WORDS = Object.freeze({
     [/^Opera house$/, /\b(opera|impresario)\b/i, '"the hall of music", "the master of the hall"'],
     [/^(Red light district|Brothel \(red light district\))$/, /\bred[- ]light\b/i, '"brothel quarter", "brothels"'],
     [/^Advanced water infrastructure$/, /\binfrastructure\b/i, '"aqueducts and cisterns"'],
+  ]),
+  slavic: Object.freeze([
+    [/^Druid Circle$/, /\bdruid\w*/i, "the leaf's druid twins (N-19 point 6 (a))"],
+    [/^Gladiatorial school$/, /\b(gladiat\w*|lanista)\b/i, '"fighters", "the master of arms"'],
+    [/^Colosseum\/arena$/, /\b(gladiat\w*|colosseum)\b/i, '"armed fighters", "the great arena"'],
+    [/^International trade center$/, /\b(international trade cent\w*|trade cent\w*)\b/i, '"the merchants\' court"'],
+    [/^Coaching inn$/, /\bcoach\w*/i, '"relay" ("relay horses", "carriage departures", "the relay inn")'],
+    [/^Public bathhouse$/, /\bbathhouses?\b/i, '"the steam bathhouse" (a bathhouse it is: the line stands)'],
+    [/^Democratic assembly$/, /\bdemocra\w*/i, '"the people\'s"'],
+    [/^Royal seat$/, /\b(royal|crown)\b/i, '"the sovereign", "the sovereign\'s"'],
+    [/^Palace\/government complex$/, /\bgovernment complex\b/i, '"the palace"'],
+    [/^Advanced water infrastructure$/, /\b(infrastructure|aqueducts?)\b/i, '"waterworks", "water channels"'],
+    [/^(Garrison|Multiple garrisons)$/, /\bgarrisons?\b/i, '"retinue(s)"'],
+    [/^Free company hall$/, /\bfree compan\w*/i, '"mercenary band(s)"'],
+    [/^Opera house$/, /\b(opera|impresario)\b/i, '"the hall of music", "the master of the hall"'],
+    [/^(Red light district|Brothel \(red light district\))$/, /\bred[- ]light\b/i, '"brothel quarter", "brothels"'],
   ]),
 });

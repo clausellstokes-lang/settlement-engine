@@ -16,7 +16,7 @@ here. Every proposed word is a wording under the owner's veto.
 |---|---|---|---|---|---|---|---|---|---|---|
 | Latin-inspired | 21: Government 3, Infrastructure 5, Economy 3, Defense 2, Entertainment 3, Crafts 2, Religious 3 | 18 (12 rename, 6 keep) | 168 | 26 | 10 | 35 | 4 | 9 | exit 0 | 27 of 63 (a ruled or new name: 58 of 63) |
 | Greek-inspired | 13: Government 1, Infrastructure 2, Economy 2, Defense 2, Entertainment 3, Religious 3 | 18 (14 rename, 4 keep) | 187 | 14 | 11 | 35 | 4 | 9 | exit 0 | 34 of 67 (a ruled or new name: 67 of 67) |
-| Slavic-inspired | not yet read | | | | | | | | | |
+| Slavic-inspired | 13: Government 2, Infrastructure 2, Economy 3, Defense 3, Entertainment 3 | 18 (3 rename, 15 keep; the church's five rungs carry a PROPOSAL FOR THE OWNER) | 190 | 16 | 6 | 35 | 4 | 5 | exit 0 | 23 of 64 |
 
 ## THE LATIN-INSPIRED (`latin`)
 
@@ -142,7 +142,7 @@ tables); "Market day" (the eight-day nundinae: the seven-day week was Rome's by 
 
 ### THE COLLISIONS' RUN
 
-`hn5-collisions.mjs` over the Latin table, exit 0: 39 houses whose cell is not today's (21 NEW, 18 RULED); no two
+`hn5-collisions.mjs` over the Latin table, exit 0: 33 houses print a new name (21 NEW, 12 RULED renames; the cell column, as the first reader's, puts TODAY beside a RULED cell that keeps today's name, a correction made at push 4); no two
 houses of one tier block print one name, on the shown name or the label; no printed name equals another house's key or
 label, a services key or a service's name; no two faces of one tier print one title, and no proposed title is another
 registry face's. A-to-Z: 25 houses move letter; a search for an old word ("hospital", "mayor", "opera", "coaching",
@@ -307,8 +307,8 @@ surveyors' craft); "Gymnasium" and "Stoa" (no house of the catalogue does their 
 
 ### THE COLLISIONS' RUN
 
-`hn5-collisions.mjs` over the Latin and the Greek tables together, exit 0: Greek 31 houses whose cell is not today's
-(13 NEW, 18 RULED); no clash of shown name or label in a tier block; no printed name equals another key, label, services
+`hn5-collisions.mjs` over the Latin and the Greek tables together, exit 0: Greek 27 houses print a new name
+(13 NEW, 14 RULED renames); no clash of shown name or label in a tier block; no printed name equals another key, label, services
 key or service name; no face clash. A-to-Z: 21 move letter.
 
 ### THE WEIGHT (`hn5-scan.mjs` over the Latin and Greek table, 08:39 to 08:42 UTC; the four names of N-20 point 11 (f) by its run of 08:43 to 08:46 UTC)
@@ -362,3 +362,138 @@ inn's "coach" 19 towns (descriptions) and 14 (services), the wrestling school's 
   the record's ruled cells already share Temple, Wine house and Great arena among cultures. If the chair reads (b) as a
   rule for every word, this table names which culture keeps each shared word before it is built.
 - **N-20 point 11 (e)**: no house is taken from a culture; the NOCOUNTER cells apply it.
+
+## THE SLAVIC-INSPIRED (`slavic`)
+
+### THE READING
+
+THE AGE: THE EARLY MEDIEVAL SLAVIC WORLD its profile evokes, with the game's own gods: "Timber compounds and common land,
+between river and forest"; communal assemblies, household elders, a service elite, princely or appointed officers;
+collective land beside tribute and estate; river trade in furs and wax; seasonal fairs; the bathhouse beside the well
+(its keyword `bath`, 1.14); palisades, ditches and fortified compounds; a household levy, "a retinue only where a lord
+can keep one"; "formal temples or churches" beside ancestor customs and springs. THE KEY BLENDS SLAVS EAST, WEST AND
+SOUTH (its naming list holds Orthodox and Catholic Slavs: CULTURES MEASURE 4 (e)), so bar (d) weighs every word one of
+them alone used (the kremlin, the veche, the yam). THE CHURCH'S STORED WORDS ARE HELD HERE (N-12 point 4 (c)): the
+church rungs, the cathedral, the burial grounds, the monks, the hospitals and the almshouse read true beside the lines
+this culture prints. The culture's own register already prints Starosta, Boyar and Voivode (the owner's overlay); its
+office table Knyaz, Grand Knyaz, Tsar; Tiun, Namestnik; Starosta, Posadnik; Golova; Gost; Voivode.
+
+WHAT THE CULTURES' READERS HOLD OF THIS CULTURE (CULTURES MEASURE 4 at `d7e966e3c561`; CULTURES MEASURE 6 reads it whole
+beside this seat): its gate keeps the church's words and its profile denies none (0 lines); three writers name the Latin
+church's indulgences and dispensations (11 towns), true for part of this world; no slur. A HOLDER OF A RENAMED HOUSE that
+still prints the old word: the lanista beside the ruled School of arms (its title below).
+
+### NEW CELLS, SHELF BY SHELF (old beside new; the lines in `LINES-slavic.md`)
+
+| shelf | stored (prints today) | NEW | why | source, grade | face | lines with the old word, and the phrase in its place |
+|---|---|---|---|---|---|---|
+| Government | Royal seat | Sovereign's court | this world's ruler (prince, grand prince, tsar: the office table) governed from his court, which Muscovy called the Sovereign's Court (gosudarev dvor); "Prince's court" would not read true beside a tsar; "royal" is the West's word for a king | Janet Martin, Medieval Russia 980 to 1584 (1995): RECALLED | the monarch: the overlay's (ELSEWHERE) | 8 of 14: "the crown" to "the sovereign"; "a royal governor" to "the sovereign's governor"; "Royal audience" to "Audience with the sovereign" |
+| Government | Democratic assembly | People's assembly | the town assembly of the free men, called by its bell, chose and dismissed princes and officers (the veche of Novgorod and Kiev; "veche" needs a gloss); "democratic" is the Greek world's word | Henrik Birnbaum, Lord Novgorod the Great (1981): RECALLED | the speaker of the assembly: stands | 0 of 16 |
+| Infrastructure | Palace/government complex | Palace | the prince's palace (terem; Old Russian palata) held his household and offices; the phrase today is a later age's (N-20 point 11 (f)); "Kremlin" is one people's word, and the citadel's | RECALLED | the seat | 0 of 11 |
+| Infrastructure | Advanced water infrastructure | Waterworks | the phrase is a later age's (N-20 point 11 (f)); the cities drew water by wells and timber pipes and drained it by timber channels (Novgorod's) | RECALLED | no face | 3 of 11: "aqueducts" STAND beside the name (a twin "water channels" is the cultures' reader's to weigh) |
+| Economy | International trade center | Merchants' court | foreign merchants traded and lodged in their own walled court (the Slavic towns' "guest court"; Novgorod's Gotland and German courts); the phrase is a later age's (N-20 point 11 (f)) | Birnbaum (1981): RECALLED | the exchange master: stands | 0 of 5 |
+| Economy | Coaching inn | Relay inn | the coach is a later age's; the post stations of the roads changed horses for the state's riders (the yam); the five's word | Martin (1995): RECALLED | the coaching-inn keeper: "the relay-inn keeper" | 11 of 23: "coach" to "carriage", "the coaching route" to "the post road" |
+| Economy | Public bathhouse | Steam bathhouse | this world's bathhouse was the steam bath (banya), the profile's own bathhouse by the well; the chronicle tells of the Novgorod bathhouses | The Russian Primary Chronicle, trans. Cross and Sherbowitz-Wetzor (1953): RECALLED | the bath-keeper: stands | 3 of 23: "a public bathhouse", "in the bathhouse" STAND |
+| Defense | Garrison | Retinue | this world's standing force was the lord's armed retinue (druzhina, a word all the Slavic tongues share), as the profile says | Simon Franklin and Jonathan Shepard, The Emergence of Rus 750 to 1200 (1996): RECALLED | the garrison commander: the overlay's Voivode (ELSEWHERE) | 0 of 13 |
+| Defense | Multiple garrisons | Retinues | several retinues across the quarters of a great city | as above | as above | 5 of 11: "garrison(s)" to "retinue(s)" ("Retinues quartered across the city", "the retinues' training grounds") |
+| Defense | Free company hall | Mercenary hall | the free company is fourteenth-century western Europe's; this world's princes hired soldiers for pay (the Varangians); the five's word | the Primary Chronicle (1953): RECALLED | the company captain: stands | 0 of 13 |
+| Entertainment | Opera house | Hall of music | opera is a later age's; this world's high music was sung to the gusli in the prince's hall; the five's word | RECALLED | the impresario: "the master of the hall" | 0 of 12 |
+| Entertainment | Brothel (red light district) | Brothels | the phrase is a later age's (N-20 point 11 (f)) | RECALLED | the madam: stands | 0 of 12 |
+| Entertainment | Red light district | Brothel quarter | the same phrase (N-20 point 11 (f)) | RECALLED | the district madam: stands | 0 of 12 |
+
+NO ROW IS NOT PRINTABLE YET. FACES NEW with no house renamed: the doge "the first citizen" (Venice's word; the posadnik
+needs a gloss), the horse-coper "the horse-dealer", the lanista "the master of arms" (its ruled School of arms).
+
+### THE CHURCH'S WORDS: SHOULD THE SLAVIC-INSPIRED HAVE THE GERMANIC-INSPIRED'S LIKE? (the start file (c))
+
+YES, AS A PROPOSAL FOR THE OWNER, and no further. The gate already holds the church's words in this culture's lines (a
+village's lines speak of its church and its priest), while its roster prints the seam's "House of worship": the roster
+and the lines disagree, which is the very disagreement the first reader named (N-8 point 3 (d)). PROPOSAL FOR THE OWNER,
+beside the name it would replace: "Access to a house of worship" to "Access to a church"; "House of worship" to "Church";
+"Houses of worship" to "Churches" (the three rungs). JUDGED RIGHT TO PUT TO HIM, for the Germanic-inspired's reason
+(N-18 point 4 (d)): his word of 2026-09-18 took the church's words off a roster that printed them in every setting, and
+his word of today asks each culture's own. THE CATHEDRAL'S TWO RUNGS NEED NO SUCH WORD: "Great temple" and "Grand temple"
+are this world's own idiom, which calls a church a temple (khram, chram). The manor's word has no like here: the lord's
+man is the tiun (NOWORD), and "reeve" is England's. In TABLE-2 the five cells stay RULED as today, each with this
+proposal in its reason, since a ruled cell stands until the chair or the owner moves it.
+
+### THE RULED CELLS MET, JUDGED
+
+| stored | ruled | judged |
+|---|---|---|
+| the house of worship's five rungs | as today | RIGHT; the proposal above is the owner's to take |
+| Cathedral; Great cathedral | as today, "Great temple", "Grand temple" | RIGHT: this world's own idiom (khram) |
+| Burial grounds and charnel house | as today | RIGHT: the church's words are held here |
+| Druid Circle | Grove Circle | RIGHT |
+| Alehouse; Ale house | as today | RIGHT: this world brewed beer and mead at home |
+| Market square; Multiple market squares | as today | RIGHT: the town's marketplace (torg) was an open square |
+| Bardic college | as today | WRONG FOR THIS WORLD: the bard is the Celtic world's, as the ruling says of the others; this world's singers were the gusli players; "College of music" reads true |
+| Gladiatorial school | School of arms | RIGHT; its lines take "fighters" for "gladiators" (3 of 18) |
+| Colosseum/arena | Great arena | RIGHT: no arena of its own; its lines take "armed fighters" (5 of 11) |
+| Workhouse | as today | WRONG FOR THIS WORLD: "Labour house" |
+| Rookery | as today | WRONG FOR THIS WORLD: "Message loft" |
+
+### THE CELLS KEPT, BY SHELF AND RULE
+
+| shelf | NEW | RULED | SAME | NOWORD | NOCOUNTER | GAME | STAPLE |
+|---|---|---|---|---|---|---|---|
+| Economy (80) | 3 | 4 | 62 | 7 | 2 | 2 | 0 |
+| Crafts (55) | 0 | 0 | 48 | 0 | 1 | 2 | 4 |
+| Religious (24) | 0 | 9 | 13 | 0 | 1 | 1 | 0 |
+| Government (20) | 2 | 0 | 10 | 8 | 0 | 0 | 0 |
+| Infrastructure (22) | 2 | 1 | 19 | 0 | 0 | 0 | 0 |
+| Defense (19) | 3 | 0 | 15 | 0 | 0 | 1 | 0 |
+| Criminal (22) | 0 | 1 | 16 | 0 | 0 | 5 | 0 |
+| Entertainment (16) | 3 | 3 | 7 | 1 | 2 | 0 | 0 |
+| Magic, Adventuring, Exotic (24) | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
+
+BY RULE, in brief:
+- SAME (190): the commune's fields and common land, the furs and the wax (the chandler), the bog-iron smith, the
+  timber crafts, the malt and the beer, the inns and taverns, the market and its fairs, the granary and the storehouse,
+  the river boats and landings, the palisade and the levy, the citadel (true of all the Slavs, where "kremlin" is one
+  people's), the town council, the mayor (the posadnik is "mayor" in English histories of Novgorod), the church's
+  houses: the monastery (this world founded them; the monastery's family needs no other word here), the hospital, the
+  almshouse, the graveyard.
+- NOWORD (16): the forest beekeeper (bortnik), the market rows (ryady), the merchants' hundred (sto), the post station
+  (yam), the toll house (mytnitsa), the commune's gathering (mir, skhod), the tiun, the namestnik, the starosta, the
+  village's elected elder and hundredman, the guilds that would govern, the prince's crier (birich), the wandering
+  players (skomorokhi).
+- NOCOUNTER (6): the peat cutter; the caravanserai (no desert trade); the printing house; the foundling home; the two
+  rungs of the theatre (no theatre buildings until a later age).
+
+WEIGHED AND LEFT: "Kremlin" (one Slavic people's word, and the citadel's); "Veche", "Druzhina", "Banya", "Gostiny dvor",
+"Posadnik", "Terem", "Izba" (each needs a gloss at most tables; the plain English chosen says it); "Republic" for the
+city-state (the historians' later word for Novgorod); "Prince's court" (untrue beside a tsar); "Church" (tabled as the
+owner's proposal, above); "Bazaar" (left as it is: this world used the word).
+
+### THE WEIGHT (`hn5-scan.mjs` over the three-culture table, 08:56 to 08:58 UTC)
+
+64 Slavic-inspired births (thorp 11, hamlet 14, village 13, town 7, city 13, metropolis 6). A NEW name stands in 23 of
+them (town 4, city 13, metropolis 6); the ruled renames add none (the Grove Circle, the School of arms and the Great
+arena stand only where a new name does). The Latin- and Greek-inspired figures are unchanged by this run (27 of 63, 34
+of 67).
+
+| NEW name | towns, by tier |
+|---|---|
+| Steam bathhouse | 22 (town 3, city 13, metropolis 6) |
+| Relay inn | 14 (town 1, city 9, metropolis 4) |
+| Retinue | 13 (city 13) |
+| Brothels; Brothel quarter | 9 each (city 8, metropolis 1; city 4, metropolis 5) |
+| Waterworks; Palace; Retinues | 6 each (metropolis 6) |
+| Hall of music | 4 (metropolis 4) |
+| Merchants' court | 3 (metropolis 3) |
+| Sovereign's court | 3 (city 1, metropolis 2) |
+| People's assembly; Mercenary hall | 1 each (city; town) |
+
+THE FACES THAT CHANGE, by towns: the coaching-inn keeper 14, the horse-coper 6, the lanista 4 (the ruled house's), the
+impresario 4; the doge 0.
+
+### FOR THE CULTURES' LANE
+
+| face | today's honorific | wanted | why |
+|---|---|---|---|
+| the lanista | Lanista | Master of Arms | the ruled School of arms; the lanista is Rome's |
+| the doge | Doge | First Citizen | Venice's word |
+| the impresario | Impresario | Master of the Hall | Hall of music |
+| the horse-coper | Horse-Coper | Horse-Dealer | the five's word |
+| the musician; the lord's appointee; the steward | Minstrel; Bailiff; Seneschal in the pool | Musician; Lord's Agent; Steward | the five's |

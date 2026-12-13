@@ -121,3 +121,52 @@ was called), the alewife "the wine seller", the lanista "the wrestling master", 
 - *Workhouse* and *Rookery*: decided earlier and kept; "Labour house" and "Message loft" would read truer here too.
 - No monks in the ancient Greek city: the monastery keeps its plain name ("Monastic house"), because no house is ever
   taken away from a culture.
+
+## The Slavic-inspired towns (read as the early medieval Slavic world)
+
+These towns read as the early Slavic lands: timber towns between river and forest, common land, a prince and his
+retinue, furs and wax on the rivers. The towns already use the church's words in their descriptions, so the church, the
+monastery, the hospital and the almshouse keep their plain names. The culture blends East, West and South Slavs, so a
+word only one Slavic people used (like "Kremlin") is not printed.
+
+**Changed names, by shelf (today, then new):**
+
+| shelf | today | new |
+|---|---|---|
+| Government | Royal seat | Sovereign's court |
+| Government | Democratic assembly | People's assembly |
+| Infrastructure | Palace/government complex | Palace |
+| Infrastructure | Advanced water infrastructure | Waterworks |
+| Economy | International trade center | Merchants' court |
+| Economy | Coaching inn | Relay inn |
+| Economy | Public bathhouse | Steam bathhouse |
+| Defense | Garrison | Retinue |
+| Defense | Multiple garrisons | Retinues |
+| Defense | Free company hall | Mercenary hall |
+| Entertainment | Opera house | Hall of music |
+| Entertainment | Brothel (red light district) | Brothels |
+| Entertainment | Red light district | Brothel quarter |
+
+Already decided earlier, and kept: Druid Circle to Grove Circle; Gladiatorial school to School of arms; Colosseum to
+Great arena.
+
+**Why, where it might surprise you:**
+- *Steam bathhouse*: the Slavic bathhouse was the steam bath (the banya), and this culture's own description already
+  puts a bathhouse beside the well.
+- *Retinue*: the standing force of a Slavic town was its lord's armed retinue; the culture's own description says so.
+- *Sovereign's court*: the ruler is a prince, a grand prince or a tsar depending on the town's size, so the name speaks
+  of the sovereign; "royal" belongs to western kings.
+- *Merchants' court*: foreign merchants traded and lodged in their own walled court, as in Novgorod.
+
+**One choice that is yours alone: "Church".** Today the list of houses says "House of worship", while the same town's
+descriptions already speak of its church and its priest. If you want them to agree, these towns would print "Church",
+"Churches" and "Access to a church". This reader thinks that right to offer you, for the same reason as the
+Germanic-inspired towns: your earlier word took the church's words off the list for every setting, and your newest word
+asks for each culture's own. The cathedral needs no change: "Great temple" is already how these lands speak of a church.
+
+**Weighed and left, with the reason:**
+- *Kremlin*: only one Slavic people's word, and it means the fortress (which stays "Citadel").
+- *Veche*, *Druzhina*, *Banya*, *Posadnik*: most players would need them explained; the plain names say the same.
+- *Prince's court*: wrong in a city ruled by a tsar.
+- *Bardic college*, *Workhouse*, *Rookery*: decided earlier and kept; this reader thinks "College of music", "Labour
+  house" and "Message loft" would read truer here. One word from you changes them.

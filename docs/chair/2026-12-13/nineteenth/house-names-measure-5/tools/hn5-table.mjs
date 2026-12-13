@@ -59,7 +59,8 @@ for (const k of cultures) {
     const todayShown = seam.institutionHouseLabel(h.name);
     const to = c.to ?? todayLabel;
     const shown = c.to ? seam.institutionHouseLabel(c.to) : todayShown;
-    const col = c.rule === 'NEW' ? 'PROPOSED' : c.rule === 'RULED' ? 'RULED' : 'TODAY';
+    // the cell column says what prints: a RULED cell that keeps today's name is TODAY there, as the first reader's table has it
+    const col = c.rule === 'NEW' ? 'PROPOSED' : c.rule === 'RULED' && c.to ? 'RULED' : 'TODAY';
     rows.push(['house', k, h.shelf, h.name, h.tiers.join(''), todayLabel, todayShown, col, to, shown, c.rule, c.why]);
     const t = (tally[k] ||= {});
     t[c.rule] = (t[c.rule] || 0) + 1;
