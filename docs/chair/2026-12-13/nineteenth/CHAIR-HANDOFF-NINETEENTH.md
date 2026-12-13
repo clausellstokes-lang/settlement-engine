@@ -3864,3 +3864,139 @@ on its lane). The last row is point 3 (b)'s, not yet built.
 | roster step | a mill row | the maize sentence | 75 | 75 |
 | roster step | a mill row | a substitute's: the fish of its own waters; its own herds; the game of its own land | 109; 97; 3 | 109; 97; 3 |
 | either | either, at a tie | This <tier> lives on rice and maize, and bakes little bread. (NEW WORDS) | none | none in the corpus |
+
+- **N-33 THE VEIL'S FIFTH READER SEATED; THE STAPLE'S PAGE MEASURE READ AND ITS CURES RULED KIND BY KIND; THE NAMES'
+  BUILDER CLOSED AND ITS SUCCESSOR BRIEFED; THE ORIGIN'S ONE LINE GRANTED (written 11:28 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS.
+    - (a) Push 31 put N-32 and the fifth reader's start file on the remote at 11:23 UTC (`e517f2ee9b97`).
+    - (b) SEATED: SERVER-VEIL CHECK 5 at 11:23 UTC (`session_01FbPLbdSeAsmkkanDVavsYJ`), a reader on a new branch made
+      at `612bbe1def1a`, BY POINTER AND BY GUARANTEE, its seating message naming its start file by a sha256 equal to
+      the record's.
+    - (c) CLOSED: NAMES BUILD 3, at its line, BUILT `a2945aa8f36c` (11:17 UTC; point 3).
+    - (d) BRIEFED: NAMES BUILD 4 (`prompts/START-NAMES-BUILD-4.txt`), seated when this entry is on the remote, in its
+      predecessor's place (N-28 point 1 (c)); STAPLE BUILD 8 (`prompts/START-STAPLE-BUILD-8.txt`), seated at STAPLE
+      BUILD 7's close, which follows the tie's commit (point 2 (l)).
+    - (e) EIGHT RUN once NAMES BUILD 4 is seated: the builders STAPLE BUILD 7 (then its successor), NAMES BUILD 4,
+      NAME FORMS BUILD 3, NAMES ROWS BUILD 2, ENGINE STEP 11 and SOUTH ASIAN BUILD 5; the readers NAME FORMS CHECK 2
+      and SERVER-VEIL CHECK 5. HOUSE NAMES CHECK 2 still waits for a reading that shows room.
+    - (f) SOUTH ASIAN BUILD 5's BASE IS HELD, by its first message, nothing asked: its lane equal by name; the gates
+      at their ceilings; its ten leaf files 148 of 149, the one red the base's; the six holder files with its
+      predecessor's seven reds, case for case. Its next: the two tables, then the alias.
+    - (g) TWO TIME LABELS OF THE CHAIR'S RAN AHEAD OF THE CLOCK BY ABOUT A MINUTE, said here by rules 18 and 29: its
+      messages of 11:19 UTC to five seats were headed 11:20 and 11:21, and two of 10:54 UTC were headed 10:55. The
+      rulings stand as sent. The clock is read before a label is written.
+  - 2. THE STAPLE: UNIT 4's MEASURE READ, AND UNIT 5 RULED KIND BY KIND (STAPLE BUILD 7, `484f9284a390`;
+    `U7-PAGE-READS-MEASURE.md` read whole by the chair; no source changed). The measure: over the 324 births of the
+    1,245 whose staple withholds a row, beside a tree that withdraws nothing, every stored field outside the roster
+    that moves and every printed line that names a withheld house as standing or asks for one. TABLE A has the kinds
+    in one place.
+    - (a) THE PRINCIPLE OF N-26 POINT 2 (g) STANDS AND IS SAID IN TWO HALVES. Of the 284 withheld mill rows, 75 stand
+      in places that live on maize and 209 in places that live on a substitute. WHERE A PLACE LIVES ON A GRAIN IT
+      WORKS AT HOME (maize, rice), every reader that asks whether that grain is worked there is answered yes. WHERE A
+      PLACE LIVES ON A SUBSTITUTE (the fish of its waters, its herds, the game of its land), it does not live on
+      grain: nothing asks it for a mill, and what the mill alone gave goes with the mill. IN BOTH: no line names a
+      withheld house as standing or asks for one, and what the place grew beyond its need it still sells.
+    - (b) K1, THE TOWN'S MILL WARNING AND ITS FIX (9 towns: "No Milling Facility", "Add Mill ..."): IT DOES NOT COME
+      where the staple withholds the mill. Built at once.
+    - (c) K2, THE RIVER'S SUGGESTION (32 births: a line that names mills and suggests a "Mill"): IT DOES NOT COME
+      WHERE THE WITHHELD ROW ANSWERED IT. The suggestion reads the roster as drawn, as the food writer, the standing
+      and the fortune's recompute do (N-25 point 3 (a), N-26 point 2 (a)). WHY NOT A NEW LINE WITHOUT THE WORD: before
+      the cut the row answered that question in every such place, most of them thorps; the cut is the staple's, and it
+      gives no thorp a new errand. NAMED, NOT BUILT: whether a river place with no mill of any kind should be told of
+      docks or fishmongers.
+    - (d) K3 WITH K4, THE GRAIN'S CHAIN AND WHAT THE PLACE SELLS (the chain gone in 11 births; "Milled flour" sold and
+      "Baked goods" made gone in 12; the witness `soak1k-247` of N-26 point 2 (d)). In a place that lives on maize or
+      rice THE CHAIN STANDS, WORKED AT HOME, listing no withheld house, AND A SURPLUS IS SOLD AS THE GRAIN. No place
+      whose mill is withheld sells milled flour, and none whose Bakers are withheld makes baked goods. THE RIVER
+      MILLS' OWN CHAIN GOES WITH THE MILL in every such place: it is the mills' industry and not the working of a
+      staple. In a place that lives on a substitute the grain's chain goes with the mill, save that a surplus of grain
+      it grew is still sold. A TABLE FIRST: the chain's stored form and what each card prints of it, old beside new on
+      three births; a stored shape is the chair's to sign.
+    - (e) K5, THE GRAIN AS A CRITICAL IMPORT "Required by Mill" (23 births) AND THE MILL'S DEPENDENCY IN THE VIABILITY
+      (35 births; the summary's headline in 41). In a place that lives on maize or rice THE NEED STANDS, its reason
+      naming the households' own working of the grain and no house, and the summary's headline stands as it stood. In
+      a place that lives on a substitute the need goes with the mill and the summary reads what is left: that move is
+      the cut's own. The food balance moves in none and is not touched. THE WORDS ARE TABLED FIRST, old beside new.
+    - (f) K6, EACH RESOURCE'S STAGE (34 births: fish or livestock read fully worked beside the mill's stand-in row,
+      and partly worked without it). A TABLE OF THE 34 FIRST: the resource that moves, and whether it is the place's
+      own staple. RULED ON THE PRINCIPLE: the place's own staple reads WORKED, as it read, since a place that lives on
+      fish works its fish at home; a resource that is not its staple, which only the mill's row made read worked,
+      moves, and the move stands as the truer reading (a mill never worked fish), signed by count.
+    - (g) K7, THE STORED LISTS (a chain's houses in 13 births, a resource's in 9): NO STORED LIST OF A CHAIN'S OR A
+      RESOURCE'S HOUSES NAMES A WITHHELD HOUSE. Built at once.
+    - (h) K8, A FACE'S SECRET THAT NAMES THE WITHHELD HOUSES' PEOPLE (7 births: "The bakers would turn on the miller
+      at once ..."): the line does not print there. It takes a twin that names no withheld house, the draw unmoved,
+      the walkers' way. The twin's words are tabled first: the chair's to sign and the owner's to strike.
+    - (i) K9, THE FOOD RECORD'S FOODWAYS SENTENCE AND ITS CHAIN'S NAME (1 birth: "... with flour from the mill beside
+      it."): THE RECORD'S SOURCES STAY AS DRAWN (N-25 point 3 (a) stands: the staple reads them); THE PRINTED SENTENCE
+      NAMES NO WITHHELD HOUSE: it is composed from the sources less the withheld rows'. Built at once; the one birth
+      named.
+    - (j) K10, THE REQUIRED ROW'S OWN TRACE LINE (284 rows: "Every thorp-sized settlement has a access to external
+      mill."): NOT CURED. THE TRACE IS A LOG IN ORDER: the draw's line stands, and the staple's line after it says
+      what became of the row. One condition, read by the seat: no page prints the first without the second; a page
+      that does is tabled. NAMED, NOT BUILT, the owner's if he asks: that line's own slip of grammar.
+    - (k) K11, WHAT THE ROWS ALONE CARRIED (the withheld row's own service, in 324 births; its faces, in 134, with
+      their ties and the pressure line; THE FACTIONS AND THEIR CONFLICTS, in 66; its own gaps and warnings; the
+      receipt's counts; the plan, the scene, the history and a crisis's lines that read the roster, in 9): IT GOES
+      WITH THE ROWS. A faction is its people: where the withheld faces were a faction's, it forms without them, and
+      that is the cut's own. The move is signed BY CAUSE AND COUNT with the goldens (N-26 point 2 (i)), on one
+      condition the seat proves over the 324: NO LINE LEFT IN THEM NAMES A WITHHELD HOUSE OR ITS PEOPLE AS STANDING.
+    - (l) THE ORDER. STAPLE BUILD 7, near its line, builds the tie's commit (N-32 point 3 (b)) and closes. STAPLE
+      BUILD 8 takes unit 5: K1, K2, K7 and K9 at once, each red first and a commit of its own; ONE TABLE for K3 with
+      K4, K5, K6 and K8, nothing of them built before the chair signs it; K10's and K11's conditions read and said;
+      then the goldens once, the engine's lane merged only at the chair's word, and the fourth cut, a measure first.
+    - (m) WHY KIND BY KIND AND NOT ONE SWITCH. One reading for every reader fails both ways: the roster as drawn
+      everywhere would print a mill's flour in a town that has no mill, and the roster as it stands everywhere is the
+      tree as built, which tells a maize town to add the mill its own staple withholds. So each reader is asked what
+      its question is: the grain's working, the river's use, or a house's own gift.
+  - 3. THE NAMES' BUILDER CLOSED (NAMES BUILD 3, BUILT `a2945aa8f36c`, at its line).
+    - (a) ITS LAST BATCH ACCEPTED: `src/components/interior` (`673dc1acd5aa`, the source diff read): the interior's
+      heading and its image's text name the house through the door, by the settlement the view is handed. By the seat:
+      red 3 of 6, green 6 of 6, a plant red 3; the scan 24 to 23; 0 of 317,618 lines of the field move. The view has
+      no importer in the product today.
+    - (b) WHAT IT LEAVES, in its RESUME PLAN: the scan's 23 pending (22 by import, 1 beyond the seam); unit 4; the
+      cremation rungs. THE TWO SITES OF N-31 POINT 3 (c) ARE PLACED: "Druid Circle" on the Magic tab is the scan's row
+      beyond the seam, cured where its name is composed, in the batch `src/domain/display`; the goal's "the druid
+      circle" is a sentence written at birth and is unit 4's.
+    - (c) ITS BASE'S REDS, each red before its commits, case for case: five files, named in its STATE.
+    - (d) NAMES BUILD 4's ORDER: the base; unit 2 on, `src/domain/display` first; a matcher or a service's label that
+      is no house's name is NAMED with why, and a search matches the printed name (N-8 point 4 (b)); then unit 4 and
+      the cremation rungs; the joining only on the chair's word.
+  - 4. THE ORIGIN'S CURE, ITS SECOND HALF: THE ONE LINE GRANTED (NAME FORMS BUILD 3's STOP of 11:16 UTC, as N-27 point
+    5 (c) orders a STOP; its lane at `b95f3ba8d157`, a STATE alone).
+    - (a) MEASURED BY THE SEAT: the town's name is drawn in `steps/assembleSettlement.js`, two draws of that step's
+      stream, after the cast is born; the name's maker sees the culture alone, and only its caller holds the cast. The
+      first half is built (the mints and the stand-in are handed the name, and their origins skip it), with no test
+      yet. In the Germanic-inspired lists every origin ending is a town suffix: about one origin-bearing card in 900
+      names the drawn town.
+    - (b) RULED: THE ONE LINE IS GRANTED to NAME FORMS BUILD 3, in that file and nothing else of it: the cast is
+      handed to the name's maker. THE CHAIR READ THE FILE BY NAME ON EVERY RUNNING LANE: one blob on all seven, so no
+      lane has changed it and the change joins clean. The terms are N-27 point 5 (b)'s: the town's name yields; no
+      draw more of any stream; a custom or held name never yields, a named limit said at the line; the people keep
+      their names. Red first on a made cast, with a plant. Over its 864 births beside the base, every birth whose
+      town's name moves is named for the chair's signing, and a golden or a pin that moves is taken again only after
+      it.
+    - (c) N-27 POINT 5 (c) IS AMENDED FOR THIS ONE FILE: by it a file outside the lane's own made the second half a
+      named limit. WHY GRANTED: one call, in a file no lane has touched, closes the rule whole; left as a limit, one
+      town in some hundreds would hold a person named as come from the town they live in.
+    - (d) ITS ORDER: the first half's test, red by a plant; the frame's red cured (N-32 point 1 (g)); this; then its
+      unit 4d-ii.
+  - 5. OWED BY THE CHAIR: the seating of NAMES BUILD 4, and of STAPLE BUILD 8 at its predecessor's close; unit 5's
+    table signed; the founders' table read and named to the builder; ENGINE STEP 11's producers' table signed before
+    anything lands; SOUTH ASIAN BUILD 5's two tables ruled; the moved town names signed; and the rest as N-32 point 8
+    and N-31 point 8 list it.
+
+TABLE A (point 2): what the page reads of a withheld house, kind by kind, by the seat's measure over the 324 births.
+
+| kind | what the page read | births | ruled |
+|---|---|---|---|
+| K1 | the town's mill warning and its fix | 9 | does not come |
+| K2 | the river's suggestion of a mill | 32 | does not come where the withheld row answered it |
+| K3, K4 | the grain's chain; milled flour sold, baked goods made | 11; 12 | the chain stands, worked at home, in a maize or rice place, and the surplus is sold as the grain; a table first |
+| K5 | the grain's import "Required by Mill"; the viability's dependency | 23; 35 | stands, naming no house, in a maize or rice place; goes in a substitute place; the words tabled first |
+| K6 | fish or livestock read worked beside the mill's row | 34 | the place's own staple reads worked; another resource's move stands; a table first |
+| K7 | a stored chain's or resource's houses | 13; 9 | no list names a withheld house |
+| K8 | a face's secret naming the bakers and the miller | 7 | a twin, tabled first |
+| K9 | the foodways sentence, "flour from the mill" | 1 | composed without the withheld rows' sources |
+| K10 | the required row's own trace line | 284 rows | not cured: the trace is a log in order |
+| K11 | what the rows alone carried, the factions among them | 324; 134; 66 | goes with the rows; signed by cause and count on point 2 (k)'s condition |
