@@ -64,3 +64,9 @@ message when found. The readings and their grades are in `REPORT.md`, under the 
 |---|---|---|
 | THE NOBLE PAIRING, the lady's "-devi" | the seat with "of" and the lady's "-devi" imply nobility | "-devi" was a common ending of women's names at every standing (on courtesans' names, Sircar; among the Later Gangas; in the Gupta inscriptions), borne also by rulers' wives: it implies no rank. Rank showed in the title: "Mahadevi" or "Pirattiyar" for a queen in the Chola south; raja, thakkura, samanta for a man. "of" and "from" do not part rank in the sources (a Chola name's village slot reads "of"). SA5's lady in "-devi" stands thin as a form. |
 | THE PLACE WORDS, "-ganj" | villages and seats made from the town halves, "-ganj" among them ("Rajiganj") | "ganj" is a Persian word (from the Old Persian for "treasure"), glossed in place names as a named founder's market; no "-ganj" place was found before 1200. The age's own: "-pura", "-grama", "-pattana" ("-palli", "-ur" in the south). A cell of the town halves, the cultures' lane's. |
+
+## ARABIC-INSPIRED (NAME FORMS CHECK 2; sent 11:23 UTC)
+
+| label (NAME FORMS MEASURE 2) | as ruled | what the reading gives in its place |
+|---|---|---|
+| A10 SOVEREIGN, the woman's (N-20 point 3 (e)) | her house's form under her title; no title of reign made for her, as no source gives one | A source gives one: Shajar al-Durr (1250) bore "al-Malika 'Ismat al-Din Umm Khalil" and "Malikat al-Muslimin", and her one coin and Ibn Wasil call her "sultan". "al-Malika" (the queen) is plain; "'Ismat al-Din" holds a faith's own word. |

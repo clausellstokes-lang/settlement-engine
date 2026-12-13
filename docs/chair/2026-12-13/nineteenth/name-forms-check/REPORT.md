@@ -33,7 +33,8 @@ is judged only as plausible or not.
 | east_asian (CHECK 2) | 14 | 2 | 9 | 1 (E-CL THE CLOISTERED, the Chinese block) | 2 (EC2-W; EJ2-W, women's forms) |
 | south_asian (CHECK 2) | 10 | 1 | 7 | 2 (THE PAIRING, "-devi"; THE PLACE WORDS, "-ganj") | 0 |
 | mesoamerican (CHECK 2) | 9 | 2 | 7 | 0 (MZ1's number word named for the chair) | 0 |
-| arabic, steppe | NOT YET READ; see STATE | | | | |
+| arabic (CHECK 2) | 17 | 6 | 7 | 1 (A10-W THE WOMAN SOVEREIGN) | 3 (A2-W; A4 ORIGIN; A7-W) |
+| steppe | NOT YET READ; see STATE | | | | |
 
 ## GERMANIC-INSPIRED (`germanic`), CLOSED (08:28 UTC, its commit)
 
@@ -901,3 +902,80 @@ this seat's S6 and S7 as run):
 - F12: Zapotec commoners and women names calendar birth day colonial Oaxaca ...
 - S6: Zapotec colonial personal calendar names prefix numeral coefficient day sign Justeson Tavárez 2007 northern Zapotec names
 - S7: Zapotec day names had no trecena numeral, Justeson Lowry Latin American Antiquity 2025 Zapotec naming by day of birth
+
+## ARABIC-INSPIRED (`arabic`), READ BY NAME FORMS CHECK 2, CLOSED (11:29 UTC)
+
+THE FORMS AS RULED: NAME FORMS MEASURE 2's table (its REPORT, ARABIC, at `f42d32e1c9d8`), accepted by N-20 point 2 with
+the rulings of N-20 point 3: (b) the noble pairing and the house's servants bearing its name, six in ten; (c) no one
+name alone drawn, and the name of honour after a son at double weight for women; (d) the families', tribes' and
+houses' names an authored closed list; (e) a woman sovereign under her house's form with no title of reign; (g) the
+trade's words the culture's own; (h) a nickname in plain English, no colour word. Seventeen rows (three women's forms
+read apart, where their verdict differs from the man's). 32 searches: helper G 16, helper H 16. The row that does not
+stand was sent to the chair at 11:23 UTC.
+
+| row | the form as ruled | verdict | the claim's readings | the denial's readings | beside it |
+|---|---|---|---|---|---|
+| A1 FATHER | given + "ibn" + the father ("Yusuf ibn Ahmad"); a woman "bint", kept for life | STANDS | the nasab begins with "ibn" or "bint" (a history magazine's site, MAP); Mamluk women transmitters written "Maryam bint Ahmad ibn Muhammad" (a Leiden thesis, MAP) | nothing found against it; a woman keeping "bint" after marriage: silent; the countryfolk: silent | Queries G6, G16. |
+| A2 OWN TRADE, the man's | given + the trade's nisba ("al-Khayyat", "al-Tahhan") | STANDS | "nisba to a tribe, profession or a town is the most common form of surname" (the history magazine's site, MAP); Abu Hafs al-Haddad of Nishapur, named for smithing (a heraldic society's list, MAP); "Arabic trade names" counted as a measure of 598 occupations of "both men and women" (Maya Shatzmiller, "Labour in the Medieval Islamic World", 1994, through a review, MAP) | none found | (3) a trade's nisba was often a family's, inherited, and not the bearer's own trade (G9, MAP). Queries G1, G2, G9, G14. |
+| A2-W OWN TRADE, the woman's | her own trade's word ("al-Qabila", the midwife; "al-Katiba", the writer) | NOT FOUND | silent (G2, G5) | men called "son of the midwife" on one blog (MAP, weak) | RECALLED, not counted: Shatzmiller's women's trades. Queries G2, G5. |
+| A3 PARENT'S TRADE | given + "ibn" + the trade's nisba ("Ibn al-Haddad"); a daughter "bint al-Haddad" (the table's proposal) | STANDS THIN | "Abd al-Haqq ibn al-Baytar, son of the veterinarian"; scholars called Ibn al-Haddad (a heraldic society; the history magazine's site; the Turkish encyclopaedia of Islam, MAP) | "the name of a prominent ancestor will be preserved as a family name distinct from the actual nasab" (G9, MAP): "Ibn al-X" often a family's label, not the father's own trade | the daughter's form: NOT FOUND, as the table already says. Queries G2, G9. |
+| A4 ORIGIN | given + "al-" + a place-word + "-i" ("al-Jabali", "al-Nahri"), never a real city; a woman "-iyya" | NOT FOUND | the nisba of place in "-i", its feminine "-iyya" (an encyclopaedia; a university course page, MAP) | every example in the summaries is a city or a region; no nisba of a landscape found (G7) | RECALLED by the helper, not counted: al-Jabali, al-Sahli, al-Sharqi in the biographical dictionaries. Queries G6, G7. |
+| A5 FAMILY | given + "al-" + an ancestor's name + "-i" ("al-Rashidi"); a notable family, not noble | STANDS THIN | an ancestor's name kept as a family's label (the history magazine's site; an encyclopaedia and a Marburg handout, MAP, one family of pages); the jurists' families al-Ba'uni and al-Ghazzi of Damascus (an encyclopaedia, MAP) | how such families passed it on and their standing: silent (G8, G13) | (6) not noble: the families found are jurists' (H3). Queries G8, G13, H3. |
+| A6 TRIBE | given + a tribe's nisba ("al-Tamimi"); 5% of the middling, 15% of the countryfolk | STANDS THIN | tribal nisbas and genealogies lasting into the Mamluk age, a Mamluk register of Egypt's rural tribesmen used by al-Maqrizi (Rapoport in "Mamluk Studies Review", MAP) | tribal genealogy largely an urban elite's construction (Webb on Ibn al-Kalbi, MAP); "people adopt the tribal identification that suits their needs" (a SOAS paper, MAP) | (3) MIXED: the countryfolk's share is unsupported. (5) "al-Kalbi" is also the great genealogist's name. Queries G3, G10. |
+| A7 NICKNAME, the man's | given + a nickname in plain English ("the Lame", "the Tall") | STANDS THIN | al-A'raj, al-A'mash allowed as descriptive bynames; al-A'raj, al-Tawil, al-Darir in an Andalusian list (an Islamic site; a heraldic society, MAP) | an insulting nickname forbidden by the Qur'an at 49:11, allowed for telling apart alone (the Islamic site, MAP) | the record of nicknames is mostly of scholars and narrators. Queries G4, G15. |
+| A7-W NICKNAME, the woman's | the same ("Aisha the Lame") | NOT FOUND | silent | women hadith scholars' nicknames tied to learning, "none ... negative" (a Turkish study, MAP) | Query G15. |
+| A8 KUNYA | "Abu" or "Umm" + a son's name before the given name ("Abu Ali Yusuf", "Umm Sadiq Jamilah"); double weight for women | STANDS | the kunya after the first son, married women "simply called by their kunya" (an encyclopaedia; the history magazine's site; a Shia encyclopaedia, MAP); the kunya "usually comes before the ism" (an encyclopaedia; a Marburg handout, MAP); "Umm Isa" in Ibn Hajar (a Leiden study; "Mamluk Studies Review", MAP) | no source puts it after the name or calls it rare; a kunya "does not show marriage" (the Leiden study) | (3) the shares and the double weight for women: unread. Queries H1, H2, H14. |
+| A9 HOUSE (noble) | given + "ibn" + father + the house's nisba ("Ali ibn Hamid al-Khalidi"); a woman "bint" + father + "-iyya" | STANDS THIN | scholars' houses of Damascus carrying an ancestor's nisba, al-Ba'uni and al-Ghazzi (an encyclopaedia, MAP, one origin); the feminine "-iyya" (an encyclopaedia; a university page, MAP) | a nisba "can at times become a surname" (MAP, mixed); no emir's or vizier's house with a family nisba found | the houses found are jurists', not emirs'. RECALLED, not counted: R. Stephen Humphreys, "From Saladin to the Mongols" (1977); Carl Petry, "The Civilian Elite of Cairo" (1981), the notable "bayt". Queries H3, H4, H15. |
+| A10 SOVEREIGN, the man's | a regnal title + given ("al-Mansur Yusuf"); the ruler alone | STANDS | Abbasid caliphs known by a laqab, al-Mansur, al-Mahdi, al-Rashid (an encyclopaedia; a Shia encyclopaedia; a Latakia journal, MAP); the Mamluk "al-Mansur Qalawun" (H10, MAP) | Ayyubid and Mamluk titles not returned by H5 | Saladin's "Salah al-Din" is a laqab (H16). Queries H5, H10, H16. |
+| A10-W THE WOMAN SOVEREIGN | her house's form under her title; NO TITLE OF REIGN made for her (N-20 point 3 (e)) | DOES NOT STAND | | SHAJAR AL-DURR (1250) BORE A TITLE OF REIGN: "al-Malika 'Ismat al-Din Umm Khalil" and "Malikat al-Muslimin"; her one coin and Ibn Wasil call her "sultan" (an encyclopaedia; Aramco World; two history sites, MAP) | IN ITS PLACE THE READING GIVES: a title of reign for a woman who ruled, "al-Malika" (the queen). (4) "'Ismat al-Din" holds a faith's own word; "al-Malika" is plain. "Sitt al-Mulk": nothing found. Queries H6, H8. |
+| A11 GRANTED HONORIFIC | a court's honorific + given ("Amin al-Dawla Yusuf"); 20% of the high men; none for women | STANDS | "al-Dawla" titles granted to the Buyid brothers in 944 and 945, Amid al-Dawla in 932; "al-Din" from the Buyid line on, given to amirs and viziers by the Seljuks (Encyclopaedia Iranica; an encyclopaedia; a Turkish journal article, MAP) | by the twelfth century "al-Dawla" was "lowly": a court physician, Ibn al-Tilmidh, was Amin al-Dawla (H7, MAP) | (3) not the high's alone by the twelfth century. (4) the commoner "al-Din" kind holds a faith's own word; the table's "al-Dawla" kind avoids it. Women: none found (H8, H16 silent); RECALLED by the helper: Shajar al-Durr's "'Ismat al-Din", Ayyubid princesses' "'Ismat al-Din Khatun". Queries H7, H8, H16. |
+| A12 CLIENT | given + the house served's nisba ("Nabil al-Khalidi"); 60% of the lord's servants | STANDS | "every mamluk who belonged to a faction bore the name of his patron as part of his nisba": Baybars al-Mansuri of al-Mansur Qalawun, the Salihiyya of al-Salih Ayyub ("Mamluk Studies Review"; Van Steenbergen, "Order Out of Chaos", 2006; an encyclopaedia, MAP) | a free client taking his patron's nisba: NOT FOUND (only the wala's tie: Pipes, 1980; an encyclopaedia, MAP) | (4) a mamluk's nisba named a faction and a household, not a family; women in "-iyya": silent. Queries H9, H10. |
+| ONE NAME ALONE | none drawn: in writing only the unfree bore a given name with no father's | STANDS THIN | slaves given new names by their owners (H11, MAP) | free people written with a mother's name or none (H11, MAP); the Ottoman "bint Abdallah" given to women of unknown parentage, a supplied genealogy, later (MAP) | RECALLED by the helper, not counted: a mamluk written as a Turkic name with "ibn Abdallah"; kunya or laqab alone common for the free. No reading of a free person written by the given name alone. Queries H11 to H13. |
+| THE PAIRING | the house's nisba, the regnal title and the court's honorific imply nobility; a notable family's nisba does not | STANDS THIN | the regnal laqab for sovereigns (H5); a notable family's nisba borne by jurists, not nobles (H3) | honorifics spread to physicians and secretaries (H7); a mamluk's nisba a household's and a faction's tie, not a noble's (H10) | (6) A11 is the weakest mark of rank of the three. Queries H3, H5, H7, H10. |
+
+(5) THE NAMES BESIDE THE FORMS (queries G11, G12, which returned little; the helper's own reading, RECALLED, not
+counted). OF THE AGE: Aisha, Zayd, Marwan, Jabir, Qasim (printed "Kasim"), Salma, Husayn, Hamid, Ghalib, Hana, Uqba,
+Rafiq, Thuraya, Fariha. ANOTHER PEOPLE'S SPELLING: "Ahmed" (Ahmad), "Chakib" (Shakib, a French spelling of the
+Maghreb), "Sadeq" (Sadiq, a Persian spelling), "Jamilah" (Jamila), "Yasmeen" (Yasmin). A TITLE AS A NAME: "Nureddin",
+Nur al-Din, a laqab holding a faith's own word, not a birth name of the age (G12: "Salah al-Din" a laqab, Yusuf the
+given name, MAP). MODERN as given names: Wissam, Suhad, Oula, Yara.
+
+THE CHAIR'S RULINGS, READ (COMMON point 13). N-20 POINT 3 (e) IS WRONG BY THIS READING: it makes no title of reign
+for a woman sovereign because the sources give none, and they give one (A10-W). N-20 point 3 (c), no one name alone
+drawn: stands thin. N-20 point 3 (b), the servants' six in ten: the mamluk's patron's nisba bears it out; for a free
+client, not found.
+
+THE QUERIES (helper G's G1 to G16 and helper H's H1 to H16 as each log gives them, several shortened by the helper):
+
+- G1: medieval Arabic names nisba derived from trade occupation al-Khayyat al-Tahhan al-Haddad
+- G2: Ibn al-Haddad son of the blacksmith name; Arabic women names bint trade nisba female occupational al-Qabila al-Katiba
+- G3: Arab tribal nisba al-Tamimi al-Kalbi still used urban commoners Abbasid Mamluk era or only genealogical claim
+- G4: Arabic laqab nicknames al-A'raj al-Tawil al-Ahwal ...
+- G5: Arabic women known by occupation nisba (shortened in the log)
+- G6: medieval Muslim women names (shortened in the log)
+- G7: nisba to mountain or river or desert (shortened in the log)
+- G8: nisba taken from ancestor name family al-Rashidi ...
+- G9: Ibn al-Naqqash Ibn al-Sa'ati Ibn al-Khayyat Ibn al-Najjar ...
+- G10: tribal nisbas lost meaning in Abbasid cities; mawali ...
+- G11: Arabic given names origin Persian Turkish: Nureddin Chakib ...
+- G12: Nur al-Din Salah al-Din honorific titles laqab compounds ...
+- G13: Arabic family nisba derived from ancestor's name, notable families Banu ...
+- G14: Shatzmiller labour in the medieval Islamic world ...
+- G15: Arabic nickname laqab women ...
+- G16: peasants fellahin names medieval Egypt Syria patronymic only ...
+- H1: kunya Abu Umm teknonym commonly used in medieval Arabic names, women called Umm
+- H2: kunya only used by few, not placed before ism, order of name elements kunya ism nasab laqab nisba
+- H3: nisba family names Arabic notable families Banu al-Khalidi Ayyubid Mamluk Damascus ulama families nisba from ancestor
+- H4: Arabic family names did not exist medieval nisba not hereditary surname, women nisba feminine -iyya
+- H5: Abbasid caliph regnal title laqab al-Mansur al-Mahdi al-Rashid throne names; Ayyubid Mamluk sultan al-Malik al-Nasir Muhammad laqab
+- H6: Shajar al-Durr sultana title Malikat al-Muslimin, Sitt al-Mulk, Ayyubid princess Sitt al-Sham titles of women rulers
+- H7: laqab honorific al-Din al-Dawla history Buyid first al-Dawla titles, al-Din titles proliferation Seljuk Ayyubid, titles inflation
+- H8: women honorific laqab Sitt al-Kuttab Sitt al-Wuzara Khatun al-Din title woman Ayyubid Mamluk Dawla
+- H9: mawla client took patron's nisba al-Qurashi by wala, freedman bears patron's tribal nisba early Islam
+- H10: Mamluk names after master nisba al-Salihi al-Zahiri al-Ashrafi Qalawuni al-Mansuri patron's name
+- H11: slave names no patronymic, slaves bore only personal name without nasab, free people always named with father's name medieval Islamic
+- H12: free Muslims known by single name without father's name in medieval Arabic chronicles, mamluk single name no ibn
+- H13: Koby Yosef mamluk names prosopography naming practices Turkic names free Muslims father's name mamluks no genealogy
+- H14: Umm kunya women Mamluk Damascus biographical dictionary women known by Umm, percentage of women with kunya
+- H15: Ibn Khaldun asabiyya noble houses nisba lineage bayt Banu notable families urban patriciate Mamluk Syria Bonn al-Subki Banu Jama'a
+- H16: Ayyubid sultan laqab al-Malik al-Kamil al-Adil Salah al-Din Yusuf honorific al-Din for sultans; was al-Din granted to non-ruler officials and ulama women
