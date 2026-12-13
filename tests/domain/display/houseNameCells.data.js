@@ -328,7 +328,6 @@ export const NOT_YET_BUILT = Object.freeze([]);
 
 const CREMATION = "the South Asian cremation rungs: the names' builder's step 6 (START-NAMES-ROWS-BUILD-1 point 5)";
 const WALKER_AFTER = "presumedThings.walker, ARM 1, after the walkers' amendment (N-31 point 6): its twin \"a permanent underground market\" names the thing market, which its house's stored name does not answer for the books";
-const WALKER_THINGS = "presumedThings.walker, ARM 1: its twins (or its face) name a thing (temple, clergy) that its house's stored name does not answer for the books; it waits as the East-Asian-inspired Black market bazaar does";
 const LINES = 'its lines: a line carries the word the new name leaves, and no ruled phrase makes it true (START-NAMES-BUILD-2 step 5 (b); twins proposed to the chair)';
 
 /** A NEW or RULED cell that waits, by culture and stored name, with its reason. It prints as today.
@@ -387,10 +386,8 @@ export const WAITING = Object.freeze({
     'Bardic college': LINES,
     'Gladiatorial school': LINES,
     'Colosseum/arena': LINES,
-    'Monastery or friary': WALKER_THINGS,
-    'Multiple monasteries': WALKER_THINGS,
-    'Major monasteries (5-10)': 'N-30 point 3 (d): its stored name names nothing the books know, so its priests are unanswered; it waits by name',
     'Shipyard': 'N-20 point 11 (d): the Canoe yard waits on its lines and prints as today',
+    'Major monasteries (5-10)': 'N-41 point 4 (d) (3): its own cell "Major priests\' schools" names the clergy, and a name never answers for itself, so presumedThings.walker ARM 1 refuses it; it waits, with its face the senior abbot (a STOP sent to the chair, 2026-12-13)',
   }),
   steppe: Object.freeze({
     'Alehouse': LINES,
@@ -513,6 +510,8 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Workhouse': /\bworkhouses?\b/i,
     'Free company hall': /\bfree compan\w*/i,
     'Rookery': /\brook\w*\b/i,
+    'Monastery or friary': /\bmonastic herb gardens\b/i,
+    'Multiple monasteries': /\b(multiple religious orders|different religious orders|monastic schools|monasteries communicate|each of a different order|more than one monastery, and no two of the same order)\b/i,
     'Black market bazaar': /\bunderground bazaar\b/i,
     'Opera house': /\bopera\b/i,
     'Brothel (red light district)': /\bred[- ]light\b/i,
@@ -573,6 +572,7 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the workhouse master': 'the labour-house master',
   }),
   mesoamerican: Object.freeze({
+    'the abbot': 'the head priest',
     'the barge master': 'the canoe master',
     'the chief magistrate': 'the chief judge',
     'the cobbler': 'the sandal-maker',

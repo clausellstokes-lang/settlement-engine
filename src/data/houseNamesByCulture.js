@@ -69,4 +69,6 @@ export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
   'Black market bazaar': Object.freeze({ mesoamerican: 'Great black market' }),
   'Wayside shrine': Object.freeze({ steppe: 'Wayside cairn' }),
   'Democratic assembly': Object.freeze({ steppe: 'Great assembly' }),
+  'Monastery or friary': Object.freeze({ mesoamerican: 'Priests\' school' }),
+  'Multiple monasteries': Object.freeze({ mesoamerican: 'Priests\' schools' }),
 });

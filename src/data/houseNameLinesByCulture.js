@@ -304,6 +304,17 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bboots, shoes, and sandals\b/g, 'sandals of hide and fibre'),
     twin(/\bBoots, shoes, and sandals\b/g, 'Sandals of hide and fibre'),
     twin(/\bOrganised cobblers\b/g, 'Organised sandal-makers'),
+    // Monastery or friary
+    twin(/\bmonastic herb gardens\b/g, 'the priests\' herb gardens'),
+    twin(/\bMonastic herb gardens\b/g, 'The priests\' herb gardens'),
+    // Multiple monasteries
+    twin(/\bMultiple religious orders\b/g, 'The priesthoods of several temples'),
+    twin(/\bDifferent religious orders\b/g, 'Priesthoods of different temples'),
+    twin(/\bMonastic schools\b/g, 'The priests\' schools'),
+    twin(/\bMonasteries communicate\b/g, 'The priests\' schools communicate'),
+    twin(/\beach of a different order\b/g, 'each of a different temple'),
+    twin(/\bEach of a different order\b/g, 'Each of a different temple'),
+    twin(/\bMore than one monastery, and no two of the same order\b/g, 'More than one priests\' school, and no two of the same temple'),
     // Black market bazaar
     twin(/\bunderground bazaar\b/g, 'underground market'),
     twin(/\bUnderground bazaar\b/g, 'Underground market'),
