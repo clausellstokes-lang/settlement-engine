@@ -131,6 +131,33 @@ git rev-parse HEAD at seating: d59d468d6ae0761c6a54520bf3d5149797d933ed
   sentence cut the pounds' gap, not the kinds term; whether they should read the lowered band is not ruled. Reading the
   account's lists for the bought kinds once the engine step writes them whole (E-150 point 4), in place of the route.
 
+## E-155 POINT 4, THE TWO HOLDERS RULED (built after U4; see THE ORDER SLIP below)
+
+- THE ORDER SLIP: E-155 point 4 (c) ordered these two commits before U4's. The ruling was written at 01:52 UTC; this
+  seat fetched the record only after U4 was pushed (`8a002f4e11`, 02:28 UTC), so they land after it, each its own
+  commit, before the engine merge. Nothing in U4 touches either.
+- (a) THE CULTURE REGISTER, `e61844d638`: `tests/domain/worldFactRederive.test.js` A4 states `src/generators/stapleOf.js`
+  in the register's own form, with its dated note (U1; a culture change moves the staple's leaning, and so its mix).
+  Tests only. A4 green; the file's other red, A7, is red at `22285397c2` too (inherited).
+- (b) A FAMINE'S FAILED SOURCE STOPS ITS CHAIN'S ROW, FULL OR PARTIAL: `src/generators/resourceGenerator.js ::
+  evaluateInstitutionDeps`, the partial rows now read rule (4) as the full rows do. The test stands as written.
+  - Red at `e61844d638`: `tests/domain/r3c8ReaderLinesTrue.test.js` L05 1 failed (r2s-famine-thorp-1); with the cure 8 of
+    8; a plant of the old rule (partial rows not stopped) red 1, the file restored with sha256 equal.
+  - Measured over the 720 (`tools/e155-export-rows.mjs`): ONE row removed, none added:
+    `r2s-famine-thorp-1` (thorp; its famine failed the herds): old "livestock | meat, hides, dairy | Partial processing -
+    worked only to semi-finished goods"; new, not listed.
+  - The proof by field against U4's births: 1 birth moved, 2 fields (`resourceAnalysis`, `resourceAnalysis.exports`).
+  - The tests that name `resourceGenerator`, with L05's file (32 files): 428 tests, 8 red, every one red by the same name
+    before the cure (factHomesLazy 2, birthKindsLaw 1, tailDefeconMadeListWhole 1 also red at `d59d468d6a`;
+    crisisStoppedRows 2, faultsBirth 1, worldFactRederive A7 1 the base's). No other test moves.
+
+## THE PAUSE (the chair's message received 02:4x UTC on 2026-12-13)
+
+- The owner paused the whole program so that another account takes over. U4 at `8a002f4e11` is RECEIVED AND NOT
+  ACCEPTED: the chair's message of 02:04 UTC (queued, not reached by this seat) ruled two points on its proof, carried on
+  the record at E-158 point 4. This seat started nothing after the two commits of E-155 point 4: no engine merge, no U5.
+- Nothing else was uncommitted at the pause, so no `u4-draft/` patch is written.
+
 ## FOR THE OWNER'S SIGNING
 
 - STEP 1's pin, old beside new (above), held by `tests/components/bar3ServicesRows.test.jsx` KEEP_FIELD. The chair signs
@@ -142,20 +169,40 @@ git rev-parse HEAD at seating: d59d468d6ae0761c6a54520bf3d5149797d933ed
   `importDependent`.
 
 
-## RESUME PLAN (STAPLE BUILD 2)
+## RESUME PLAN (STAPLE BUILD 2, written at the pause)
 
-A successor starts here alone. Read COMMON, `prompts/START-STAPLE-BUILD-2.txt` at `de2560305`, this section, and STAPLE
-BUILD 1's RESUME PLAN below (its steps 2 to 6 carry the rulings for U4 to U6 whole).
+A successor starts here alone. Read COMMON, `prompts/START-STAPLE-BUILD-2.txt` at `de2560305`, this section whole, the
+chair's record from E-155 on (E-158 point 4 above all), and STAPLE BUILD 1's RESUME PLAN below (its steps 2 to 6 carry
+the rulings for U4 to U6 whole).
 1. SET UP as STAPLE BUILD 1's step 1 says: `npm ci`; a base worktree outside the repository at this branch's tip with
-   `node_modules` linked; birth it once with `engine-step/tools/field-digest.mjs <tree> <base.jsonl>`; prove each unit
-   with `tools/field-proof-cached.mjs`. Push only from the repository's own checkout, by the explicit refspec.
-2. STEP 1 and U4 are pushed. Next: step 3, merge `c96026e7cf` (the engine step's goods) into this branch, one way, by an
-   ordinary merge; no later engine commit. A conflict is a STOP with its files named.
-3. Then U5 (STAPLE BUILD 1's step 4 below, with the wet ground and the blend's keys), then U6 (its step 5). Each added good
-   takes its row in `src/data/goodBuckets.js` (after the merge). The 8 unlit staple keys of the writer-reach walker are
-   still unlit after U4 (`kinds.animal/plants/starch`, `mix.*`, `expected`, `substitute`): each is lit by U5 or U6, or
-   named at the close.
-
+   `node_modules` linked; birth it once with `engine-step/tools/field-digest.mjs <tree> <base.jsonl>` (about 100 s);
+   prove each unit with `tools/field-proof-cached.mjs`. Push only from the repository's own checkout, by the explicit
+   refspec. The named tests are the 262 files of THE BASE and U4 above (a run takes about 22 minutes; run it in the
+   background, its exit read through its log).
+2. AS THEY STAND, pushed: step 1 (`4d1f812c05`, signed, E-155 point 3); U4 (`8a002f4e11`, received, NOT accepted);
+   E-155 point 4 (a), the register's row (`e61844d638`); E-155 point 4 (b), the failed source's cure (this push).
+3. U4 AGAIN, read against the chair's two points of 02:04 UTC (E-158 point 4), as a commit on top of `8a002f4e11`:
+   - (a) UNDER A SIEGE NOTHING IS BOUGHT BY ROUTE, read as the starch's hinterland share already reads a siege (the
+     writer's `effectiveRoute` is `isolated` under a siege, and the hinterland's carts are cut): the reader's
+     `routeConnected` must not hold for a besieged place. Measure first which births move (the 10 besieged towns and
+     above in `U4-PROOF.md`'s short list, and the small places under a siege), old beside new.
+   - (b) EIGHT TOWNS ON A ROUTE, NOT BESIEGED, SHORT OF STARCH ALONE: `r2r-town-10`, `r2r-town-21`, `r2r-town-34`,
+     `r2r-town-35`, `r2r-metropolis-14`, `r2s-recently_betrayed-town-3`, `r2s-infiltrated-town-3`,
+     `r2s-religious_conversion-town-1`. MEASURE FIRST what feeds each by its own food record (sources, grown share,
+     hinterland share, roster's field houses at town tier, which `FIELD_ROWS` does not name); cure in U4 from the
+     record's own figures, or STOP to the chair with the table.
+   - Then U4's proof again (`tools/u4-kinds-720.mjs dump` at `8a002f4e11`'s parent and at the cure, `compare`), the named
+     tests, the walkers, and its visible lines old beside new.
+4. THEN step 3: merge `c96026e7cf8e8e2a3c8f7e365c932f699c60a1bc` (the engine step's goods) into this branch, one way, by
+   an ordinary merge; no later engine commit. The two sides touch no common file (checked at seating); a conflict is a
+   STOP with its files named.
+5. THEN U5 (STAPLE BUILD 1's step 4 below: the mix with the ruled wet ground for the rice-leaning keys, the blend's two
+   keys from `culturalIdentity.sourceKeys`, the mill and the Bakers by the bread share, the huller as a required row
+   withdrawn where rice is 0 (the mill's own pattern in `assembleInstitutions.js`), maize and rice goods, each added good
+   with its row in `src/data/goodBuckets.js`), then U6 (its step 5), its sha in a line of its own for the South Asian
+   builder's merge.
+6. The 8 unlit staple keys of the writer-reach walker are still unlit after U4 (`kinds.animal/plants/starch`, `mix.*`,
+   `expected`, `substitute`): each is lit by U5 or U6, or named at the close.
 
 ---
 

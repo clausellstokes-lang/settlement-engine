@@ -360,7 +360,7 @@ const buildViabilityReport = (
 //       material as `evaluateEconomicActivity` reconciles it) is marked depleted in the town's
 //       own settings (`nativeResourceConditionRecords`); otherwise the row gives its goods and
 //       its reason is empty (the page prints no reason).
-// A partial row is unchanged: its goods are intermediates, made by the lone processor it has.
+// A partial row is unchanged, save (4) below: its goods are intermediates, made by the lone processor it has.
 //
 // THE ROW NEEDS ITS HOUSES AND ITS SOURCE (R3-CODE-C-8, the reader's L05 and the #457 class carried;
 // the chair's ruling (b) of 2026-11-14). Two processors of ANY of the chain's tags made a chain
@@ -434,6 +434,7 @@ const evaluateInstitutionDeps = (exploitation, institutions = [], gaps = [], res
   });
 
   exploitation.partiallyExploited?.forEach(chain => {
+    if (stoppedChain && chain.chainKey === stoppedChain) return; // (4) widened (E-155 point 4 (b), STAPLE BUILD 2): a source a famine failed stops its chain's row, full or partial
     exports.push({
       product: chain.intermediateGoods.join(', '),
       chain:   chain.rawResource,
