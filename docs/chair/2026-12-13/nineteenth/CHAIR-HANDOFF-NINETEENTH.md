@@ -8085,3 +8085,60 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
       the next place that no lane's own successor and no briefed build claims.
   - 5. SIX RUN once CURES CHECK 2 is seated: SERVER-VEIL 27, FIFTH JOIN 3, ENGINE STEP 16, PLAIN BUILD 1, ENGINE-CURE
     19, CURES CHECK 2.
+
+- **N-98 THE VEIL'S BUILDER CLOSED, ITS PROOFS WHOLE, S6 READ; THE ENGINE STEP CLOSED AND ITS LANE ENDS; THE OWNER'S
+  TWO SENTENCES BUILT (written 23:26 UTC on 2026-12-13).**
+  - 1. **SERVER-VEIL 27 CLOSED `BUILT 2c4a21b47dae` at 23:17 UTC.** H5b's three kinds cured (N-86 point 2, N-93 point
+    3); H3's arm widened, an arm alone, the seventh reader's four plants each red alone and out, the chain's file's
+    sha256 equal after each; THE PROOFS WHOLE: both chains, 810 records made fresh, 116 of 116 jobs, 11 of 11 roads,
+    NO RECORD DIFFERS; the cost arm green, ITS PIN UNMOVED; the owner's table up to date (one body moves, one helper
+    new, granted to nobody, alike on both chains). The made records' census NOT TAKEN, beyond the bar: accepted.
+    - (a) S6, THE CHAIR'S OWN (N-97 point 2 (d)), READ: the builder's four commits touch seven files, each named in
+      its own section of its STATE and no other: the mint's one file, the chain's file and its twin, the grants' list
+      (one row), the chain's harness (one line), the arms' file (128 lines added, one import line widened, no existing
+      case, title or assertion moved) and its STATE. The three sha256 its STATE gives equal the tip's files. S6:
+      STANDS.
+    - (b) H8's TWO HOLDERS, RULED: NEITHER MOVE IS MADE ON THE VEIL'S LANE. `ruinFilterRoster`: THE JOIN'S LINE
+      ALREADY HOLDS THE MOVE (its tree counts the one reader, exempt by the ruling of 2026-12-05, and pins 120; 121
+      with JOIN CURES 2's row); at the veil's merge the joiner measures and says the count in one line.
+      `writerReach`'s frozen register: HELD FOR THE JOIN'S ONE SIGNING, re-taken there by its own door, as at the
+      fourth join.
+    - (c) S5 IS WITH CURES CHECK 2, SEATED at 23:21 UTC, `session_01FbPLbbWcV5dWSku4gSjyoy`, on its lane at
+      `d7dc625a6b4c`, reading the veil's lane at the builder's close, its particulars BY MESSAGE ALONE. THE MIGRATION
+      STAYS OFF THE OWNER'S CHECKLIST UNTIL S5 STANDS.
+  - 2. **ENGINE STEP 16 CLOSED `BUILT d5364669bb66` at 23:19 UTC**, nothing unpushed.
+    - (a) THE BR21 CURE, READ BY THE CHAIR AND ACCEPTED (N-93 point 1 (c)): one predicate (a house of medicine, by
+      catalogue id, asking for a good the goods' table reads as herbs); where it holds, the words decide as at
+      `5981d8dc8eae` in each path (b) touched; C39519 restored to the tip's text, its sha256 equal. By its word: the
+      arm's one case red first and green with the cure; the plant red and out; OF THE 720 NO ROW MOVES in the four
+      readers; the 37 files at the tip's own figures, NO HOLDER. The chair's own check: the three ids are every house
+      the engine's tables bring to that reading for herbs; the district of apothecaries reaches none of the four
+      readers with herbs and needs no row.
+    - (b) FIRST PAINT, NAMED FOR THE JOIN'S ONE SIGNING: raw 3,676,882 to 3,677,481, 599 bytes more ((b)'s 371 and the
+      cure's); the budget's cases are red at the tip and at the close alike.
+    - (c) ITS PART (c) IS NOT BUILT, RULED UNDER THE BAR (N-77 point 1 (e)), the owner's to strike. (i) THE INSTRUMENT
+      STAYS ITS OWN SIMPLE READER: `readerBattery.js :: recordHoldsGood` is not keyed; its head note stands by name,
+      since an instrument that read through the cure would measure the cure against itself (N-93 point 1 (h)). (ii)
+      THE NEED LIST'S STOCK TEST, KEYED, IS NAMED, NOT BUILT: within its own bound it moves no row of the 720, as (b)
+      moved none; what it would add is agreement on a town that holds a maker's own goods: an optional follow-up for
+      the owner. N-87 point 1 (c)'s signing in advance is WITHDRAWN.
+    - (d) THE ENGINE STEP'S LANE ENDS AT `d5364669bb66bd5907470155c60962f3281a419f`. STAPLE BUILD 12 merges it there.
+  - 3. PLAIN MEASURE 1 CLOSED AGAIN at 23:10 UTC, `02e895319483`, idle, nothing unpushed, its RESUME PLAN in the
+    chair's order (N-97 point 4). ENGINE-CURE 19's base accepted (23:10 UTC): its lane equal by name; its
+    predecessor's base figures its own (COMMON point 16 (d)).
+  - 4. **PLAIN BUILD 1: UNIT 2, THE OWNER'S TWO SENTENCES, PUSHED `c5a100957d08` at 23:16 UTC, READ BY THE CHAIR, AS
+    RULED** (N-96 point 6): the houses' pill is one line with the Realm closed or open and names no living world;
+    nothing stands under the button that makes a settlement; the landing sample's foot is "A whole settlement."; the
+    systems pill loses four words. Old beside new in its `OLD-NEW.md`. Five moves SIGNED BY THE SEAT (N-96 point 1
+    (a)), read: four tests re-aimed to the ruled sentences, one plant of the sweep re-aimed.
+    - (a) ITS BASE `cebc4c1d9d` (the lane cut at the join's tip `739d33936a9d`; the three gates). TWO REDS OF THE
+      JOIN'S OWN TREE, named in no STATE before, NOT ITS: `tests/copy/sectionHelp.test.js` (pills worn twice, by a
+      live tab and its proving twin) and `tests/components/doorSites.walker.test.js` (two files ask the registry with
+      no row). THEY GO TO THE BUILDER OF THE JOIN'S CURES, with the meetings' reds (JOIN CURES 3, briefed when the
+      joiner's table stands).
+    - (b) The minted look pages and the two frozen sample towns print the pills' old sentences: STORED PICTURES, NOT
+      TAKEN AGAIN, listed for the pictures' one taking at the join.
+  - 5. TWO PLACES FREED BY THE TWO BUILDERS' CLOSES. Once this entry stands: STAPLE BUILD 12
+    (`prompts/START-STAPLE-BUILD-12.txt`: the engine's lane merged at point 2 (d)'s tip) and DOORS 28
+    (`prompts/START-DOORS-28.txt`). SIX RUN THEN: FIFTH JOIN 3, PLAIN BUILD 1, ENGINE-CURE 19, CURES CHECK 2, STAPLE
+    BUILD 12, DOORS 28.
