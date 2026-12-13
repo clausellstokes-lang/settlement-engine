@@ -6,7 +6,7 @@
   CULTURES' BUILDER, by pointer. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-5.txt` on the
   record at `73da481ba894`, its sha256 `a42c630a...db12f36` matched; COMMON-NINETEENTH; START-SOUTH-ASIAN-BUILD-4; N-31
   whole; N-12 point 4, N-19 point 6, N-20 point 5, N-22 points 2 (b), 7, 8, N-29 points 3 (f), 6 (e), 8.
-- **Written:** 11:30 UTC on 2026-12-13 (STEP 1; the two tables, pushed `7b3a96cba`, hook exit 0 at 11:34 UTC); 11:52 UTC (the alias, pushed `2a9700690`, hook exit 0 at 11:55 UTC); 12:45 UTC (the druid's list narrowed, pushed `a81a3e0bb`, hook exit 0 at 12:46 UTC); 13:22 UTC (the Norse-inspired leaving, pushed `754519c77`, hook exit 0 at 13:25 UTC); 13:28 UTC (the close).
+- **Written:** 11:30 UTC on 2026-12-13 (STEP 1; the two tables, pushed `7b3a96cba`, hook exit 0 at 11:34 UTC); 11:52 UTC (the alias, pushed `2a9700690`, hook exit 0 at 11:55 UTC); 12:45 UTC (the druid's list narrowed, pushed `a81a3e0bb`, hook exit 0 at 12:46 UTC); 13:22 UTC (the Norse-inspired leaving, pushed `754519c77`, hook exit 0 at 13:25 UTC); 13:28 UTC (the close); 13:33 UTC (the RESUME PLAN brought up to the chair's messages that reached this seat after its close).
 
 ## STEP 1, THE BASE (11:09 to 11:18 UTC; sent to the chair, asking nothing)
 
@@ -219,29 +219,41 @@ A successor starts here alone:
 1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, START-SOUTH-ASIAN-BUILD-5 and -4 (their order
    binds a successor with its own name in place), this STATE whole, and on the record N-31 and every entry after it that
    names this seat or lane (the rulings on the two tables above among them).
-2. DONE: STEP 1; the two tables (ruled); the alias (accepted); the druid's list narrowed (accepted, holders signed); the
-   Norse-inspired leaving (pushed, not yet read on the record at this close).
-   FIRST, AS RULED (N-39 point 3 (c)): THE DRUID UNIT'S 14 HOLDER CASES IN 8 FILES PINNED AGAIN, IN ONE COMMIT OF THEIR OWN,
-   each to the line tabled under the druid unit above, with a dated note naming N-39 point 3 and the chair's message of
-   12:53 UTC; the 40 reds of the base untouched and counted equal after it. CARE: at `754519c77` some of those cases also
-   carry the Norse-inspired leaving (the leaf's "norse: every line prints as stored" now prints the church's plain words
-   too; the gate's "two predicates agree" now meets a church list of five; the seam's planted row if its culture is the
-   Norse-inspired). Pin the druid's part as signed; where a case cannot go green without the Norse-inspired part, it stays
-   red and is named for the Norse signing (ask nothing more; the chair signs the Norse table on the record). Read the
-   record first: the chair may have ruled the Norse-inspired holders by then, and then both are pinned, each in its own
-   commit, the druid's first.
-   THEN, in the start file's order: THE LATIN-INSPIRED LEAVES THE CHURCH'S WORDS (its key out of `CHURCH_WORD_CULTURES`;
-   the abbot's cells "Head Monk" and "Head Nun" in its overlay; M4-2's twins of its own, the churchyard's two lines, the
-   graveyard's line, the temple's tower, keyed for the Latin- and the Greek-inspired, read in CULTURES MEASURE 4's REPORT by
-   `git show` from `lane/cultures-measure-4-2026-12-13`; the dossier prose manifest's rows of its births named for
-   signing); then the Greek-inspired; then the Celtic-inspired last, with table (a)'s words keyed by culture as N-34 point 5
-   rules them (each line of a phrase's declared set may carry a word of its own by culture; its needs and its twin stand).
-   Then the honorifics a built row needs (N-29 point 3 (f)'s three, N-29 point 6 (e)'s one, and N-39 point 3 (e)'s: the
-   Latin-inspired first magistrate "Magistrate", the Germanic-inspired free city's "Burgomaster", the Celtic-inspired
-   council's "Elder", the arms school's face "the school's master"), not before the leavings; U1c (b) (its Norse-inspired
-   sites are listed under the leaving above); the Steppe-inspired cells as N-34 point 6 (c) rules them ("Noyan" for the
-   lord; the monarch's face "Khan" and "Great Khatun"; the ladder's woman "Great Khatun" from a town; the war-leader keeps
-   "Noyan"); U3 keyed by culture after the leavings (N-38's family E).
+2. DONE: STEP 1; the two tables (ruled); the alias (accepted); the druid's list narrowed (accepted); the Norse-inspired
+   leaving (ACCEPTED by the chair's message of 13:28 UTC, which reached this seat after its close; N-39, N-40 and the entry
+   after them bind). READ THE RECORD FIRST: the chair's messages of 11:48, 12:00, 12:05, 12:53, 13:04 and 13:28 UTC are on it.
+   FIRST: ALL 18 HOLDER CASES ARE SIGNED (the druid unit's 14, N-39 point 3 (c); the Norse-inspired leaving's 4, the message
+   of 13:28 UTC point 2). Pin all 18 again in ONE commit of their own, nothing else in it, with a dated note; the 40 base
+   reds untouched and counted equal after it. Each to the line tabled above; where a druid case also carries the
+   Norse-inspired leaving, its pin takes both (both are signed).
+   THEN THE LEAVINGS: the Latin-, the Greek-, the Celtic-inspired, one a commit, as written below. SIGNED IN ADVANCE for
+   those three (13:28 UTC point 3), this class and no other: a holder that says the six print as stored, or that counts the
+   church's list, moved for the leaving culture alone to its leaf words: name each in the push message, old beside new,
+   and pin it in a commit of its own. Any other holder is a STOP for the chair's signing. TWO ROWS RULED (13:28 UTC point
+   4), each one phrase of the leaf, red first, for every culture outside the church's list: (a) "The sexton records who
+   lies where." prints "The grounds keeper records who lies where.", the rest as stored; (b) "the church holds little
+   civic authority" takes the house's word as the crisis stake prints it ("the temple ..."), by the same mechanism; table
+   the field for both, the five's towns with them. THE HERESY FAMILY: build nothing (two readers search it).
+   THEN, as the line allows (13:28 UTC point 6): the South-Asian-inspired place words (thirteen signed, N-39 point 5);
+   `greek.maleNames`, 72 swaps signed (LISTS CHECK 1's FOR-THE-BUILDER.md on `lane/lists-check-2026-12-13`; one commit,
+   each swap at its own index so no draw moves; the holders tabled); the honorifics' class measure (N-40 point 4; the
+   message of 13:04 UTC point 3: every culture and stored face whose ruled face differs, the honorific today and the plain
+   word proposed, "Doge" first; a table, no build). The honorific cells ruled (12:53 and 13:04 UTC): the Latin-inspired
+   first magistrate "Magistrate", the Germanic-inspired free city "Burgomaster", the Celtic-inspired council's first
+   "Elder", the arms school's master "Master" in every culture but the Latin-inspired, the Slavic-inspired free city's
+   head "Posadnik"; built with the honorifics a built row needs, after the leavings; say which the honorifics file holds.
+   Then U1c (b); the Steppe-inspired cells as N-34 point 6 rules them; U3 keyed by culture.
+   THE LATIN-INSPIRED LEAVING: its key out of `CHURCH_WORD_CULTURES`; the abbot's cells "Head Monk" and "Head Nun" in its
+   overlay; M4-2's twins of its own (the churchyard's two lines, the graveyard's line, the temple's tower, keyed for the
+   Latin- and the Greek-inspired; CULTURES MEASURE 4's REPORT by `git show` from `lane/cultures-measure-4-2026-12-13`); the
+   prose manifest's rows of its births named. Then the Greek-inspired; the Celtic-inspired last, with table (a)'s words keyed
+   by culture as N-34 point 5 rules them (a line of a phrase's set may carry a word of its own by culture; needs and twins
+   stand).
+   THE RENDER FINDING, as the chair read it in the code (READ IN THE CODE, NOT EXECUTED): `CardVoice.jsx` loads the quotes
+   by one dynamic import at the first card; a harness that prints each town once prints a worker's first town before
+   they load. It is the harness's first paint; nothing is carried between towns. One plan, one partition stands. OPTIONAL,
+   in the lane's tool only: await `loadVoices()` once before the first town; if done, say so, since every render after
+   differs from every render before in those first towns.
 3. THE PROOF RENDER, by this seat's tools in `tools/` beside this file: `node <tools>/sab5-plan.mjs <scratch>/plan.json`
    (438 births: `sab5-<culture>-<size>-<terrain>` for the six and the Steppe-inspired, `sab5s-<culture>-<crisis>-<size>`
    for the six); `SAB_ROOT=<tree> node <tools>/sab5-render.mjs <plan.json> <out> 4` (about eight minutes; it renders any
