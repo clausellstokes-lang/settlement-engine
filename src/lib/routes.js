@@ -484,12 +484,14 @@ export const SIGNIN_ADDRESS_MODE = Object.freeze({ signin: 'signin', register: '
  * True if `path` is a safe internal destination for a post-auth redirect
  * (the `?next=` param). Blocks protocol-relative (//evil.com) and absolute
  * (http://…) URLs so the redirect can't be used as an open redirect.
+ * SIGNIN 18: and a link this refuses lands where a refused link lands, never on the error screen.
  */
 export function isSafeNextPath(path) {
   return (
     typeof path === 'string' &&
     path.startsWith('/') &&
     !path.startsWith('//') &&
-    !path.startsWith('/\\')
+    !path.startsWith('/\\') &&
+    ![...path].some((ch) => ch.charCodeAt(0) < 0x20 || ch.charCodeAt(0) === 0x7f)
   );
 }

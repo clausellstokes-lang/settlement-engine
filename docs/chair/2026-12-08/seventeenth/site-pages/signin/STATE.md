@@ -2849,3 +2849,24 @@ B, a member moved to /register?next=%2Faccount ends on /account with no pop-up.
 | the one case | RED ("Create your account" at /signin) | green | green (the key alone redraws the pop-up at each address) | RED (the same) |
 Each plant restored, the two files' sha256 equal (`b5314533...`, `76d44b05...`). No cure of its own: unit 1's cure
 leaves it green.
+
+### UNIT 3, THE ROW BESIDE G9 (by message alone; its particulars are in no file)
+
+THE GUARANTEE: a person is only ever sent on to a page of this site, by the app's own check, and a link the check
+refuses lands the person where a refused link lands today (/create), never on the site's error screen.
+G9'S HOLDER (no separate arm for G9, N-79 point 2): `tests/lib/routes.test.js`, green at every step of this seat.
+THE ARM: `e2e/signin-one-container.spec.js`, the describe `SIGNIN 18 unit 3` (appended), two cases over generated `next`
+values: a member arriving at a sign-in address, and a person signing in there; each ends on /create, on this site, with
+no error screen.
+THE CHANGE: `src/lib/routes.js`, `isSafeNextPath`: one condition added, and one line of its comment. Nothing else; no
+caller changed; no word, nothing stored, no request.
+| case (describe `SIGNIN 18 unit 3`) | tip `04c95bf07` | cure | plant `out` (the added condition taken out) |
+|---|---|---|---|
+| a member arriving at a sign-in address | RED | green | RED |
+| a person signing in at the sign-in address | RED | green | RED |
+The plant restored, `src/lib/routes.js` sha256 `bd601204...5afde7ff6b8b` equal before and after; the comment was then cut
+to the guarantee alone (the file's sha256 at the commit `ec5f9d06...25085b84`, the code unchanged).
+GATES BY NAME at the cure: every unit file that names `isSafeNextPath`, `lib/routes`, `signinAddress` or `useRoute` (66
+files run): 707 passed, 6 skipped, 2 failed, each the base's own (`tests/docs/architectureFreshness.test.js`, its two
+migration-count cases, red the same in a scratch worktree of the base); `npx eslint` of the two files: clean.
+The lane's browser arms whole after the cure (the final file): **104 passed** (94, unit 1's 7, unit 2's 1, unit 3's 2).
