@@ -70,7 +70,7 @@ const printable = (text) => {
 
 export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = false, playerView = false }) {
   const mobile = useIsMobile();
-  const aiDailyLife = useStore(s => s.aiDailyLife);
+  const aiDailyLife = useStore(s => (publicDossier || playerView ? null : s.aiDailyLife)); // N-16: a reader's page draws from the record it is handed
   // THE OWNER'S OWN READ (never `publicDossier`, never `playerView`): the one read that carries the owner-only line.
   const ownerRead = !publicDossier && !playerView;
   // The page's slots, derived once from the settlement THIS PAGE IS HANDED (a shared read is handed the shared

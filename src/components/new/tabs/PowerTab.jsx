@@ -6,7 +6,7 @@ import { Section } from '../Primitives';
 import { LITERARY_TITLE, literaryTitle } from '../labelLadder.js';
 import { NarrativeNote } from '../NarrativeNote';
 import { FACTION_COLORS } from '../tabConstants';
-import { useStore } from '../../../store/index.js';
+import { usePageFocusTarget } from '../../dossier/useEntityFocus.js'; // N-17 point 4: one line, so no cited line moves
 import { factionIdFromName } from '../../../lib/entities.js';
 import { hasLadder } from '../../../domain/townMap/ladderRead.js';
 import { PowerStrata } from './power/PowerStrata.jsx'; // X-50: one line, so no cited line moves
@@ -169,7 +169,7 @@ export function PowerTab({ powerStructure:r, settlement:s, narrativeNote, public
   // freshly mounted lazy tab. Keyed on focus `ts` so a repeat click re-fires.
   // Computed from `r` directly (not the destructured `pf` below) so it runs
   // BEFORE the early return and keeps hooks order stable.
-  const focusedEntity = useStore(state => state.focusedEntity);
+  const focusedEntity = usePageFocusTarget(); // N-17 point 4: on a reader's page a target the store held at opening opens no row
   const focusedRowRef = useRef(null);
   const focusFactionList = r?.factions || [];
   const focusIndex = focusedEntity?.id
