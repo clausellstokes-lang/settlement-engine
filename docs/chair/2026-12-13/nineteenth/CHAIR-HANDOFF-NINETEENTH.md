@@ -324,3 +324,110 @@ They stand until an entry here rules otherwise.
     - SIGNING: (a1) and (a2) may come in one message; (a3), (a4) and (a5) each in its own; then (b) and (c) as the
       start file words them. Near its line the seat closes with a RESUME PLAN that names which of these stand.
   - 5. THE COUNT IS SIX.
+
+- **N-8 THE OWNER'S TWO NEWER WORDS: A HOUSE PRINTS ITS CULTURE'S NAME, AT EVERY TIER, AND THE PASS IS WHOLE FOR EVERY
+  CULTURE, NOT THE FOOD ALONE; N-1'S NARROW READING CORRECTED; ASIAN MEASURE 1 READ AND ITS QUESTIONS RULED; TWO
+  MEASURES BRIEFED (written 04:08 UTC on 2026-12-13).**
+  - 1. N-7 was committed at 03:49 UTC and its push was interrupted by the owner's message. It lands with this entry,
+    unchanged.
+  - 2. THE OWNER'S WORDS, in this chair's chat on 2026-12-13, exactly. The first: "also where it is appropriate, do
+    automatically change the names of some of the institutions to match the culture, for example, church would be
+    temple for some asian cultures, what do you think? of course we have to have make corrections for each of the tier
+    versions, and for our intents and purposes, a church is a temple, not a new institution, just a renaming per
+    culture of the current one. what are your thoughts?" The second, sent with ASIAN MEASURE 1's finding on the meat
+    line beside it: "if you do this for south asian, you ahve to be comprehensive and do the counterparts at all
+    levels for the other cultures as well, not just limited to food".
+  - 3. WHAT THE CHAIR READ BEFORE IT ANSWERED, at `3226c343ad` of the South Asian lane. (a) THE PRODUCT ALREADY PRINTS
+    A HOUSE UNDER A NAME THAT IS NOT ITS STORED KEY: the label seam, `src/domain/display/institutionDisplayName.js`,
+    cut after the owner's site walk of 2026-09-18 (its header: "A DISPLAY SEAM, NOT A SCHEMA SPLIT"). The key stays
+    the identifier; a saved town is read and never rewritten. It prints ONE setting-neutral name in every culture:
+    "Parish church" prints "House of worship", "Cathedral (10,000+ only)" prints "Great temple", "Great cathedral"
+    prints "Grand temple", "Monastery or friary" prints "Monastic house", "Lord's reeve" prints "Lord's overseer". (b)
+    The seam takes the house alone and never the record, so it cannot tell one culture from another (N-6 point 4). (c)
+    The catalogue holds 282 names on 11 shelves over six tiers, by a small tool of the chair's own that reads
+    `institutionalCatalog.js` and is kept in its scratch. The Religious shelf holds 24: the church's family in seven
+    rungs from "Access to parish church" to "Great cathedral", the monasteries in three, the burial grounds in five,
+    the hospitals in three, and six more. (d) In the six European-inspired cultures the roster prints the neutral
+    names while the stored lines keep the church's words (E-150 point 3 (b)). The two were ruled apart and do not
+    agree.
+  - 4. THE CHAIR'S ANSWER, given to the owner in the chat first: yes, and it is the seam he already has, made to read
+    the town's culture. THE RULE, THE HOUSES' NAMES BY CULTURE: ONE HOUSE, ITS CULTURE'S NAME AT PRINT.
+    - (a) ONE TABLE, keyed by the house's stored name and the culture, behind ONE DOOR that takes the house and the
+      record: the culture's name where the table holds one, else the seam's label as today. A record that names no
+      culture and a blended town print the seam's label.
+    - (b) NOTHING STORED MOVES. The key, the roster, the ids, the anchors, the saves and every matcher of the engine
+      read the stored name. A list in A-to-Z order is ordered by the printed name and a search matches it (N-6 point
+      4).
+    - (c) EVERY RUNG ITS OWN ROW. A test fails where two houses that can stand in one town would print one name in one
+      culture, or where a printed name equals another house's key, label or service row.
+    - (d) THE TABLE IS WHOLE BY TEST: every house beside every culture carries a ruled cell. "As printed today" is a
+      cell and never a gap.
+    - (e) PLAIN WORDS THAT READ TRUE IN THAT WORLD. These are inspired worlds with the game's own gods: never a living
+      faith's or a nation's own term where a plain word serves ("temple", "shrine", "prayer hall"). A caricature is a
+      defect, as a leak is.
+    - (f) A RENAMING AND NEVER A NEW HOUSE: no new catalogue row and no new stored shape. A house with no counterpart
+      in a culture's world keeps the neutral name.
+    - (g) NOT THE CHURCH ALONE AND NOT "TEMPLE" EVERYWHERE: every shelf is read against every culture (the burial
+      grounds, the lord's and the law's houses, the mills, the houses of drink and of play), and each culture has its
+      own word.
+    - (h) THE SIX EUROPEAN-INSPIRED CULTURES KEEP WHAT THEY PRINT TODAY until the measure is read. The owner's word of
+      2026-09-18 took the church's words off the roster for every setting, and the chair does not put them back
+      unasked. The disagreement of point 3 (d) is named to the owner and measured.
+  - 5. E-150 POINT 3 (c), that the catalogue's generic houses stay as they are, IS NARROWED BY THE OWNER'S NEWER WORD:
+    a house stays the house it is, and may print its culture's name.
+  - 6. CORRECTED ALOUD (rule 18). N-1 point 3 read the owner's word of the Asian-inspired cultures too narrowly: the
+    Steppe-inspired and the Arabic-inspired were given their food and their staple alone, and this chair's start file
+    told ASIAN MEASURE 1 "Their other surfaces are not this measure's". The seat did as it was told. The
+    Mesoamerican-inspired culture was in no measure at all. THE READING NOW, on the owner's second word: (a) EVERY
+    CULTURE GETS THE WHOLE PASS AT EVERY LEVEL: the houses' names by tier, the offices and the titles, the naming
+    list, the estate's and the law's words, the profile's promises, the burial, the drink and the food. (b) A UNIT IS
+    BUILT ONCE FOR EVERY CULTURE, BY TABLE: a mechanism is keyed by culture from its first commit, a culture's words
+    join as data when the chair rules them, and no unit is built for one culture to be widened later.
+  - 7. ASIAN MEASURE 1 READ `5dc6b60bee` (its message of 03:48 UTC, read by the chair at 03:56 UTC; its report,
+    `docs/chair/2026-12-13/nineteenth/asian-measure/REPORT.md` on `lane/asian-measure-2026-12-13`, read whole).
+    ACCEPTED as the seat's own measure over 359 rendered births and 499 read for the staple. THE SEAT IS CLOSED AND
+    ITS PLACE IS FREE. RULED on what it asked:
+    - (a) THE UNITS. EA-1, the church's writers no ruling named, for all five cultures, is SOUTH ASIAN BUILD 2's, as
+      U1c after U1b. EA-2 and F-1 are its U2. EA-3 and F-2 ride its U3 and U6, keyed by culture as point 6 (b) says, a
+      key printing only once its words are ruled, so that the East Asian table's present words do not start to print.
+      EA-4 to EA-8 and F-3 are a cultures' builder's, cut from the South Asian lane where the files they write are at
+      rest, and seated after the measures of point 9 are read.
+    - (b) THE EAST ASIAN MEAT LINE: "Pork, fowl and fish. Dressed on premises or nearby." The draft's "Fowl, fish and
+      game." read the profile's silence on pork as a refusal. The other four draft lines stand; the Mesoamerican one
+      is judged by CULTURES MEASURE 2.
+    - (c) EA-4, THE EAST ASIAN OFFICE WORDS: plain English of an examined and appointed officialdom, one register for
+      the whole key (the governor, the prefect, the magistrate, the commandant, the ward head, the village head, and
+      their like). The builder's list goes old beside new. The table's present words, one country's and one late
+      period's, leave it, the lord's honorific with them. WHY: the key blends three languages' worlds and its profile
+      promises examined officials. REJECTED: one tradition's own terms, which would speak for one of the three and
+      read as a puzzle at most tables.
+    - (d) EA-5, THE EAST ASIAN NAMING LIST: ruled in. A person's two names come of one language's block. MEASURED
+      FIRST, before the cure is chosen: whether a town's people and the town's own name can come of ONE block chosen
+      by the town's seed, with each block's pools counted against the largest cast, so that no two people of one town
+      share both names. The builder sends that table and the chair rules. New births' stored names move: the figures
+      go old beside new and are the chair's to sign under the deferral (N-1 point 2), shown to the owner. Old towns
+      are read and never renamed. The order of a person's two names at print is not built now.
+    - (e) THE CRIMINAL DEMAND ROW "Opium and exotic narcotics" (`demandProfile.js`): a caricature of a later century,
+      ruled out. Its new words: "Smuggled salt and untaxed tea", in the register of the other cultures' rows, old
+      beside new in the builder's STATE.
+    - (f) EA-6 (a), the keyword `school` read against the scholars' houses: ruled in; the roster's move is named red
+      and the chair signs it.
+    - (g) NOTED AS JUDGED RIGHT BY THE SEAT: N-1 point 3 (b), no rice leaning for the Steppe-inspired or the
+      Arabic-inspired; E-150 point 3 (a) for East Asia as a whole.
+  - 8. TO SOUTH ASIAN BUILD 2, by message before this entry was written, and by this entry: (a) its thin twin of N-6
+    point 4 IS THE DOOR of point 4: a table keyed by the house's stored name and the culture, behind one function that
+    takes the house and the record; its one row today is "Druid Circle", which prints "Grove Circle" in the five;
+    later rows are data. If the twin is already pushed in another shape it is reshaped in a commit apart. (b) Point 7
+    (a) and (b). (c) From U3 on, each mechanism is keyed by culture and STATE names which keys print through it; for
+    U3 that is `south_asian` alone today.
+  - 9. TWO MEASURES BRIEFED, both readers, both made at ASIAN MEASURE 1's tip so that its tools ride with them.
+    CULTURE NAMES MEASURE 1 (`lane/culture-names-measure-2026-12-13`; `prompts/START-CULTURE-NAMES-MEASURE-1.txt`):
+    the houses' names and their faces' titles, every shelf and every tier, read against all eleven cultures. It takes
+    the freed place once this entry is on the remote. CULTURES MEASURE 2 (`lane/cultures-measure-2-2026-12-13`;
+    `prompts/START-CULTURES-MEASURE-2.txt`): the Mesoamerican-inspired, the Steppe-inspired and the Arabic-inspired
+    cultures read whole, one at a time. It takes the next place that frees. A third reader follows for the six
+    European-inspired cultures, read for the same kinds of defect, a naming list's slur or wrong word above all.
+  - 10. THE ORDER OF PLACES, N-3 amended: the next place that frees goes to CULTURES MEASURE 2; then SERVER-VEIL CHECK
+    4, after SERVER-VEIL 23's close; then LOOK PEOPLE CHECK 1; then the cultures' builder and the third culture reader
+    as the measures are read. WHY: the owner's newer word makes the cultures the longest work left, and a builder
+    waits on each measure. The two security readers lose no ground by waiting: each reads a lane at rest.

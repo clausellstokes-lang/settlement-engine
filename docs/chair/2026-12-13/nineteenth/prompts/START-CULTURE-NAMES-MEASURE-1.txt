@@ -1,0 +1,116 @@
+CULTURE NAMES MEASURE 1: the start file (a READER seat of the nineteenth chair: the owner's word that a house print
+its culture's name at every tier, measured before anything is built: every house of the catalogue and its face's title
+read against each of the eleven cultures, the name each should print, the collisions, the reach, and a builder's units
+for the chair's ruling; changes no source; written 04:08 UTC on 2026-12-13)
+
+You are CULTURE NAMES MEASURE 1, a reader seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOU CHANGE NO SOURCE AND NO TEST. You work on your own new branch,
+`lane/culture-names-measure-2026-12-13`, which you make at the tip your seating message names (read it by name first:
+`git ls-remote origin refs/heads/lane/culture-names-measure-2026-12-13` returns nothing). You are its one writer, and
+you push only your report, your STATE and your tools under `docs/chair/2026-12-13/nineteenth/culture-names-measure/`.
+Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/culture-names-measure-2026-12-13`, never
+forced, never with --no-verify, and only from the repository's own checkout, where the hook runs. Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you, above all its point 13 (A READER).
+
+WHAT THE OWNER ASKED, on 2026-12-13, in his own words, in this chair's chat. First: "also where it is appropriate, do
+automatically change the names of some of the institutions to match the culture, for example, church would be temple
+for some asian cultures, what do you think? of course we have to have make corrections for each of the tier versions,
+and for our intents and purposes, a church is a temple, not a new institution, just a renaming per culture of the
+current one. what are your thoughts?" Then: "if you do this for south asian, you ahve to be comprehensive and do the
+counterparts at all levels for the other cultures as well, not just limited to food".
+
+WHAT THE CHAIR FOUND AND RULED (N-8 on the record, points 3 to 6: read them whole).
+- The product already prints a house under a name that is not its stored key: the label seam,
+  `src/domain/display/institutionDisplayName.js`, cut after the owner's site walk of 2026-09-18. The key stays the
+  identifier and a saved town is read, never rewritten. It prints ONE setting-neutral name in every culture ("Parish
+  church" prints "House of worship", "Cathedral (10,000+ only)" prints "Great temple", "Great cathedral" prints "Grand
+  temple"). It takes the house alone and never the record; its header says how many sites key on the stored name and
+  which generators read the seam into stored sentences.
+- THE RULE (N-8 point 4): one house, its culture's name at print. One table keyed by the house's stored name and the
+  culture, behind one door that takes the house and the record; nothing stored moves; every rung of a ladder its own
+  row; the table whole by test, "as printed today" being a cell; plain words that read true in that world; a renaming
+  and never a new house; every shelf read, not the church alone; the six European-inspired cultures keep what they
+  print today until your measure is read.
+- The seed of the door is on SOUTH ASIAN BUILD 2's lane: the leaf `src/domain/display/churchLinesElsewhere.js` (the
+  church's and the druid's words in stored lines and titles, in the five cultures that are not European), the gate
+  `churchWordCultures.js`, and a thin twin for the house's name ruled at N-6 point 4, whose one row is "Druid Circle",
+  printing "Grove Circle".
+- The catalogue (`src/data/institutionalCatalog.js`) holds 282 names on 11 shelves over six tiers by the chair's
+  count, 24 of them on the Religious shelf. Take the count again by your own tool.
+
+HOW YOU READ A NAME. As a person of that world would read it: plausible, specific and respectful. The eleven cultures
+are INSPIRED worlds with the game's own gods, and the product's law since 2026-09-18 is that no one setting's words
+are put on every town. So the word you propose is plain English that reads true in that world, never a living faith's
+or a nation's own term where a plain word serves. A caricature is a defect, as a leak is. Judge by coherence and
+plausibility, as the owner judges a town, and not by a history book's strictness: a name that reads true and plain
+stays as it is. A defect that is a slur is named in your report as "a modern slur" with its file and key, never
+repeated.
+
+YOUR QUESTIONS, in order:
+(1) THE INVENTORY, by your own tool. Every name a reader can see for a house: the catalogue's rows by shelf and tier,
+   each beside the seam's label where it has one; the service rows that print as a house's name
+   (`institutionServices.js`); the titles of the houses' faces (`faceHonorifics.js`, the catalogue's `face` mark,
+   `poolMap.js`), such as the miller's and the castellan's. For each, say whether the printed name is a word of one
+   world, and whose, or plain.
+(2) THE TABLE, for each of the eleven cultures of `src/data/cultureProfiles.js`, the five that are not European first
+   (`south_asian`, `east_asian`, `arabic`, `steppe`, `mesoamerican`), then the six: each house whose printed name sits
+   wrong in a town of that culture, set against the profile's own lines, and the name it should print. Each rung of a
+   ladder is its own row (`familyNamesByTier`, `familyLadderPairs`, `institutionLadders.js`), with its count or its
+   condition kept where the seam keeps one. Every shelf: the houses of worship; the burial grounds (say plainly where
+   a culture's world did not bury its dead); the hospitals and the alms; the lord's and the law's houses; the mills,
+   the bakers and the houses of drink; the markets and the guilds; the schools; the houses of play (the colosseum, the
+   gladiatorial school, the opera); the watch and the garrison; the rest. For a house with no counterpart in a
+   culture's world, say so: it keeps the neutral name. "As printed today" is an answer, and every house beside every
+   culture carries one, most of them by a rule you state for a family of houses. FOR THE SIX European-inspired
+   cultures and for a record that names no culture: say whether today's neutral labels read true there or whether that
+   culture's own word would, and set your answer beside the owner's word of 2026-09-18 as the seam's header gives it,
+   and beside the stored lines, which keep the church's words in those six. The chair rules; you propose. FOR A
+   BLENDED TOWN (`mixed`): how the record resolves (`src/domain/resolveCulture.js`) and what it prints today.
+(3) COLLISIONS AND ORDER, by tool over your proposed table: per culture, no two houses that can stand in one town
+   share a printed name; no printed name equals another house's key, the seam's label of another house, or a service
+   row; and what an A-to-Z list and a search do with the printed name.
+(4) THE REACH. (a) Every site that prints a house's name: the seam's callers (SOUTH ASIAN BUILD 2's STATE names where
+   "Druid Circle" printed; read it by `git show` from its lane), each as HOLDS THE RECORD, CAN BE HANDED IT, or CANNOT
+   (a browse across cultures with no town in view prints the neutral name). (b) The generators that write a house's
+   name into a STORED sentence, by count over the banked births per culture, and how such a sentence would print the
+   culture's name with nothing stored moved (a phrase read at print through the leaf, as U1 reads the church's
+   phrases). (c) The lines that carry a house's old word beside its name: the catalogue's descriptions and
+   `institutionDescVariants.js` (`institutionDescChurchTwins.js` already holds twins for the church's), the services'
+   lines, the tags. (d) The look's twins that print a house's name (`lane/dossier-look-houses-2026-12-11`), named for
+   the joiner and never picked. (e) The PDF.
+(5) THE WEIGHT: per culture, over the banked corpus's births (the first measure's `sa-corpus-scan.mjs`; fresh births
+   by seed where a culture's are few), in how many towns each house you would rename stands, by tier, so that each
+   row's move is known before it is built.
+(6) YOUR PROPOSAL: a builder's units in order, each red first, nothing stored moved, old towns read and never
+   rewritten: the door as a table keyed by house and culture; the test that the table is whole; the collision guard; a
+   walker so that no surface that holds a record prints past the door; then the rows, shelf by shelf, each culture's
+   words as data. Say which lane each unit belongs on (the South Asian lane holds the leaf and the twin) and which
+   files another lane is writing.
+
+BESIDE YOU, none of it yours, and you write to none: SOUTH ASIAN BUILD 2 on `lane/south-asian-build-2026-12-13`;
+STAPLE BUILD 3 on `lane/staple-build-2026-12-12`; ENGINE STEP 6 on `lane/engine-step-2026-12-12`; LOOK HOUSES 11 on
+`lane/dossier-look-houses-2026-12-11`; SERVER-VEIL 23 on its own lane. A second reader, CULTURES MEASURE 2, will read
+three cultures whole (their offices, names, promises and food): those are not yours. Yours are the houses' names and
+their faces' titles, for all eleven.
+
+WHAT YOU READ FIRST: COMMON whole; this file; on the record, this chair's N-8, N-6 point 4 and N-1 point 3, and of the
+eighteenth chair's file E-150; ASIAN MEASURE 1's report on your base and SOUTH ASIAN MEASURE 1's
+(`docs/chair/2026-12-11/eighteenth/south-asian-measure/REPORT.md`), for how a measure is taken and told; the seam's
+header whole; the leaf; the culture profiles.
+
+YOUR REPORT is `docs/chair/2026-12-13/nineteenth/culture-names-measure/REPORT.md`, with a one-table summary at its
+head that answers (1) to (6) in order, and THE TABLE of (2) as a file of its own beside it that a builder could read
+as data: one row for a house and a culture, with the stored name, today's printed name, your proposed name, and your
+reason in a few words. Every figure names the tool that took it, and the tool rides with the report. Your STATE beside
+it is current at every push and ends with a resume plan. PUSH THE TABLE FOR THE FIVE BEFORE YOU START THE SIX, and say
+so in a message that asks nothing. YOUR LINE IS READ BOTH WAYS: 300,000 by your own estimate OR 600,000 by the
+harness's count as the chair tells it to you, whichever comes first; do not multiply your estimate. If the line will
+not hold every question, answer them in order and close with a resume plan. One heavy run at a time; while a long run
+goes in the background, keep your turn (COMMON point 14). End each message to the chair with one line, `context, by my
+estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table: the first (the tip read by name, your branch
+made, one line that you hold your seating message); a STOP at once; the close, `CULTURE NAMES MEASURE 1 READ <sha>`
+with the remote equal to the head and nothing unpushed, or `CULTURE NAMES MEASURE 1 STOP <where>`, with the summary
+table. A MESSAGE OF YOURS THAT ASKS THE CHAIR'S WORD ENDS YOUR TURN ONCE SENT. Every time you write comes from `date
+-u`.

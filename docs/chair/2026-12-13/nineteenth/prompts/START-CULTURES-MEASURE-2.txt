@@ -1,0 +1,92 @@
+CULTURES MEASURE 2: the start file (a READER seat of the nineteenth chair: the owner's word that the pass be whole for
+every culture at every level, and not the food alone: the Mesoamerican-inspired, the Steppe-inspired and the
+Arabic-inspired cultures read whole, one at a time, as ASIAN MEASURE 1 read the East Asian, and a builder's units for
+the chair's ruling; changes no source; written 04:08 UTC on 2026-12-13)
+
+You are CULTURES MEASURE 2, a reader seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOU CHANGE NO SOURCE AND NO TEST. You work on your own new branch,
+`lane/cultures-measure-2-2026-12-13`, which you make at the tip your seating message names (read it by name first:
+`git ls-remote origin refs/heads/lane/cultures-measure-2-2026-12-13` returns nothing). You are its one writer, and you
+push only your report, your STATE and your tools under `docs/chair/2026-12-13/nineteenth/cultures-measure-2/`. Push
+only by the explicit refspec `git push origin HEAD:refs/heads/lane/cultures-measure-2-2026-12-13`, never forced, never
+with --no-verify, and only from the repository's own checkout, where the hook runs. Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you, above all its point 13 (A READER).
+
+WHAT THE OWNER ASKED, on 2026-12-13, in his own words, in this chair's chat. Of the work on the South-Asian-inspired
+culture: "please expand that to all asian cultures after you read the files". Then, on reading the first measure's
+food figures for two cultures: "if you do this for south asian, you ahve to be comprehensive and do the counterparts
+at all levels for the other cultures as well, not just limited to food".
+
+WHAT THE CHAIR FOUND AND RULED (N-8 on the record, points 6 and 7: read them whole).
+- N-1 point 3 read his word too narrowly: the Steppe-inspired and the Arabic-inspired cultures were given their food
+  and staple alone, and the Mesoamerican-inspired culture was in no measure. THE READING NOW: every culture gets the
+  whole pass at every level.
+- ASIAN MEASURE 1 read the East-Asian-inspired culture whole, and the food and the staple of the Steppe-inspired and
+  the Arabic-inspired. Those figures stand: you do not take them again.
+- A UNIT IS BUILT ONCE FOR EVERY CULTURE, BY TABLE: a mechanism is keyed by culture from its first commit and a
+  culture's words join as data when the chair rules them. So your report says, for each defect, whether its writer is
+  blind to culture (one mechanism cures it everywhere) or is one culture's own data.
+
+THE MEASURE YOU FOLLOW: ASIAN MEASURE 1's report, `docs/chair/2026-12-13/nineteenth/asian-measure/REPORT.md` on your
+base, with its tools beside it and the first measure's, which run again; its appendix says how they ran. Questions (1)
+and (2) of its start file (`docs/chair/2026-12-13/nineteenth/prompts/START-ASIAN-MEASURE-1.txt` on the record) bind
+you with the key changed, and the paragraph HOW YOU WORK of
+`docs/chair/2026-12-11/eighteenth/prompts/START-SOUTH-ASIAN-MEASURE-1.txt`. Read every town through the product's own
+print record, as ASIAN MEASURE 1 did.
+
+HOW YOU READ A LINE. As a person of that world would read it: plausible, specific and respectful. These are INSPIRED
+worlds with the game's own gods. A caricature is a defect, as a leak is. Judge by coherence and plausibility, as the
+owner judges a town, and not by a history book's strictness. A defect that is a slur is named in your report as "a
+modern slur" with its file and key, never repeated.
+
+ONE CULTURE AT A TIME, WHOLE, in this order: `mesoamerican` (in no measure yet), then `steppe`, then `arabic`. Close
+each culture in the report and push before you start the next, with a message that asks nothing.
+
+YOUR QUESTIONS, for each culture:
+(1) PARITY AND LEAKS: every table a culture keys, its entry beside the others' depth by count; then, over its births
+   of every tier and several terrains (the banked corpus's own, then fresh ones by seed), every printed line on every
+   surface that names a thing of another culture's world, EVERY FAMILY and not the food alone: the church's words left
+   at your base; the estate's and the government's words; another culture's titles and personal names; wine; dairy;
+   counted by surface and by line, each with the source line that writes it.
+(2) COHERENCE: what a town's institutions, goods, food, faith, government and defences read, set against its own
+   profile's lines; what the profile promises that never appears; what appears and sits wrong. THE OFFICE TABLE AND
+   THE HONORIFICS (`cultureOfficeTitles.js`, `faceHonorifics.js`): whose words they are, one tradition's or several,
+   whether they fit the profile and the names, and which of them print today. THE NAMING LIST, read for defects: a
+   person's two names of two languages, a town name no language makes, a suffix of another world, a name on the wrong
+   sex, a people's or a place's name on a person, a title that is a slur, the wrong office or a modern word. THE
+   CRIMINAL DEMAND ROW (`demandProfile.js`) and any line that is a caricature.
+(3) FOR THE MESOAMERICAN-INSPIRED CULTURE ALONE, THE STAPLE AND ITS WORDS, as questions (3) and (4) of ASIAN MEASURE
+   1's start file: the maize mix by terrain and by tier, by the staple lane's own reader (read by `git show` at the
+   tip your seating message names, never merged); the word table (maize in plain words of that world, the grinding
+   stone for the mill's face, the meat and the drink beside it); the draft meat line of SOUTH ASIAN BUILD 2's U2,
+   "Turkey, game and fish.", judged; the food leaks by surface and by line.
+(4) WHAT IS SHARED: which writers are blind to culture, so that one mechanism keyed by culture cures the line in every
+   culture at once, and which are one culture's own data.
+(5) YOUR PROPOSAL: units in order for a cultures' builder, each red first, nothing stored moved, old towns read and
+   never rewritten, by N-8 point 6 (b). For each unit say which unit of SOUTH ASIAN BUILD 2 or of ASIAN MEASURE 1's
+   proposal carries its mechanism, and which files another lane is writing.
+
+NOT YOURS: the houses' names. CULTURE NAMES MEASURE 1 reads them for all eleven cultures on
+`lane/culture-names-measure-2026-12-13`. Where a house's name sits wrong, name it in one line and go on.
+
+BESIDE YOU, none of it yours, and you write to none: SOUTH ASIAN BUILD 2 on `lane/south-asian-build-2026-12-13`;
+STAPLE BUILD 3 on `lane/staple-build-2026-12-12`; CULTURE NAMES MEASURE 1; ENGINE STEP 6, LOOK HOUSES 11 and the
+veil's seat on theirs.
+
+WHAT YOU READ FIRST: COMMON whole; this file; ASIAN MEASURE 1's report whole; on the record, this chair's N-8 and N-1
+point 3, and of the eighteenth chair's file E-146, E-150 and E-157; the culture files the first measure's start file
+names.
+
+YOUR REPORT is `docs/chair/2026-12-13/nineteenth/cultures-measure-2/REPORT.md`, with a one-table summary at its head,
+one row for each culture and question. Every figure names the tool that took it, and the tool rides with the report.
+Your STATE beside it is current at every push and ends with a resume plan. YOUR LINE IS READ BOTH WAYS: 300,000 by
+your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever comes first; do not
+multiply your estimate. If the line will not hold all three cultures, close the one in hand whole and end with a
+resume plan that names the next. One heavy run at a time; while a long run goes in the background, keep your turn
+(COMMON point 14). End each message to the chair with one line, `context, by my estimate: <figure>`. YOUR MESSAGES,
+each at most 300 words and one table: the first (the tip read by name, your branch made, one line that you hold your
+seating message); a STOP at once; one line as each culture is pushed; the close, `CULTURES MEASURE 2 READ <sha>` with
+the remote equal to the head and nothing unpushed, or `CULTURES MEASURE 2 STOP <where>`, with the summary table. A
+MESSAGE OF YOURS THAT ASKS THE CHAIR'S WORD ENDS YOUR TURN ONCE SENT. Every time you write comes from `date -u`.
