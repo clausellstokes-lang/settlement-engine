@@ -6830,3 +6830,97 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 4. THE VEIL. SERVER-VEIL 26 at 17:26 UTC: THE BASE EQUAL, no new red (the lane's 35 gate files green, 587 of 587;
     the reds it carries by name are SERVER-VEIL 25's).
   - 5. THE METER, read at 17:26 UTC, is under the chair's line for 17:30 UTC.
+
+- **N-60 MERGES 3 AND 4 RESOLVED BY WORD, MERGE 5 MADE; THE DOORS' BUILDER CLOSED; THE VEIL'S COST ROW RULED; K4
+  SIGNED; THE ELEVEN OLDER LANES CLASSED; THE SIGN-IN'S BUILDER BRIEFED (written 17:42 UTC on 2026-12-13).**
+  - 1. THE JOIN. FIFTH JOIN 1 stopped merges 3 and 4 at about 17:27 UTC, each aborted, its tree clean. With f2 merged
+    the kit's two files no longer conflict: N-56 point 3 (d) does not arise. WHAT REMAINS outside the joiner's kinds
+    is test files: for the houses' `tests/design/lookOrder.test.js`, `tests/ui/organicInfoPill.test.jsx`,
+    `tests/ui/organicVerb.test.jsx` and `tests/domain/supplyLineWord.test.js`, 2 hunks each; for the people's the
+    first three. IN EVERY HUNK, by the joiner's reading, the lane's copy is the look's file as the lane picked it, and
+    f2 afterwards gave its negative assertions their anchors: the hunk is f2's anchored line against the bare one, and
+    neither lane made a change of its own there. Beside them 25 minted pages for the houses' and 14 for the people's,
+    and the two lint lists.
+    - (a) RULED, the joiner's class (a), worded here: IN EACH SUCH HUNK THE JOINED TREE'S SIDE IS TAKEN, f2's anchored
+      lines: the anchor is the later work on the same line. A HUNK THAT HOLDS MORE THAN AN ANCHOR'S DIFFERENCE IS A
+      STOP FOR ITS FILE. The minted pages by N-56 point 3 (b); the lint lists by the joiner's class (c). After each
+      merge those test files run by name, green or named, and the anchors' walker reads them.
+    - (b) MERGES 3 AND 4 ARE ORDERED AGAIN, at the shas N-54 point 2 names.
+    - (c) MERGE 5 MADE: `64be8dc12a` (the merge `57174a757e`; the Create page's at `2e0f5f70491c`; clean; the hook's
+      three gates green). Of its 18 red files none is the lane's own. ONE RED NO RECORD NAMED: the lighting walker's
+      park-debt arm, 107 against its ceiling of 106, red at the trunk `c96026e7cf`, green at the base and at f2's tip.
+      RULED: THE CEILING IS NOT RAISED; the one item over is found and cured in the join's one unit of reds (N-59
+      point 3).
+    - (d) The joiner corrected by name a time label of its own: its stop went at about 17:27 UTC, not at the 17:31 its
+      message bore.
+  - 2. THE DOORS' LANE. DOORS 27 CLOSED WHOLE: BUILT `bda96c8b2d84` (17:33 UTC), the lane by name equal, nothing
+    unpushed. S1 (B): MEASURED, NONE, and the measure kept as an arm, red under a plant. ROWS X3 AND X4 BUILT, measure
+    first: 13 open verbs over 3 towns, none moves either row, the pulse alone writes them; so both clauses leave while
+    the Realm is closed. The diffs are read by the chair (`src/copy/sectionHelp.js`,
+    `src/components/new/tabs/DefenseTab.jsx`, `src/pdf/sections/DefenseSecurity.jsx`).
+    - (a) FOR THE OWNER, old beside new, while the Realm is closed; today's sentences return when the door opens. The
+      Systems Health pill and the document's Overview caption: "As judged at the first survey · Food Security is
+      re-judged as your campaign goes on." becomes "As judged at the first survey." The Defense tab's and the
+      document's threat caption: "... as judged at the first survey; Disasters & Famine is re-judged as your campaign
+      goes on. A longer bar is safer." becomes "... as judged at the first survey. A longer bar is safer."
+    - (b) SIGNED: the re-aim of one test line, `tests/domain/tailDisplayCivic4BatchA.test.js` (V5): it read the
+      sentence's value and now reads its words where they are made, anchored; the closed state is held by the row's
+      own arm.
+    - (c) A RED OF THE BASE the builder names, on no earlier list: `safetyReaderBytes` (every reader surface hashes as
+      pinned), red at the lane's base on every surface, untouched. HELD: its pins are taken once, on the joined tree,
+      on a signing with old beside new.
+    - (d) THE LANE'S NEXT BUILDER is owed a brief by pointer: row X6, read first; then unit R in the order DOORS 26
+      left.
+  - 3. THE VEIL.
+    - (a) SERVER-VEIL 26, 17:28 UTC, G1's case made again by its own hands: THE READER'S FIND STANDS, on every kind
+      and every road, the control withholding; its class is worded by message. A TOWN AS THE PRODUCT MAKES IT, WITH NO
+      HAND IN ITS RECORD: NOT MEASURED; the reader weighs it under G12. The cure goes on within its start file's
+      bounds.
+    - (b) SERVER-VEIL CHECK 6, 17:35 UTC. G3 (F8'S CURE): THE COST ARM'S OWN SENTENCE DOES NOT STAND ON THE LINK. A
+      COST AND NOT A WITHHOLDING: NOTHING SERVED DIFFERS. The reader corrects by name its own pushed word that G3
+      stands. G10 (THE PINS): THE PIN HOLDS AT THE TIP, WITH ROOM, the reader's figures on the arm's two kinds equal
+      to the builder's; what no pin holds is named by message.
+    - (c) RULED: G3's row is F8's cure finished against F8's own sentence, and no hardening beyond it. ORDERED CURED
+      by SERVER-VEIL 26, as the row its start file keeps for the reader's addition, after G1, G6 and G2: the read's
+      time measured first, old beside new; red first by a count of the veil's own work on the link. THAT COUNT IS THE
+      ROW'S ARM AND ITS ONE PIN; NO OTHER PIN IS ADDED. A cure wider than the one fence its cause names is a STOP.
+  - 4. THE STAPLE'S LANE. K4 BUILT `5e71be46a` AND SIGNED: the diff read by the chair, one line of
+    `computeActiveChains.js`, the guard as N-50 point 2 words it; red first, two plants, the proof by cause over the
+    1,245. 21 births move, in a chain's stored outputs alone: the 20 as measured, and one by cause, where the same
+    guard serves the river mills' chain (N-50 point 2 (d)). No later output enters a card's printed four. Next in the
+    same row: K5.
+    - (a) FOR THE OWNER, old beside new, on 9 births' pages (the other 12 already hid it). In `r2r-city-42`, the Grain
+      & Bread card: "From: Fertile floodplain · Via: Mills · Outputs: Baked goods" becomes "From: Fertile floodplain ·
+      Via: Mills", with no Outputs line and no label left hanging. The Food Processing card: "Outputs: Baked goods,
+      Preserved foods" becomes "Outputs: Preserved foods".
+  - 5. THE ELEVEN LANES THE JOIN'S MEASURE LEFT TO THE CHAIR (N-57 point 3), classed from the earlier chairs' records,
+    read by the chair's helper and its pointers checked by the chair.
+    - (a) CARRIED ALREADY, by picks into the third join, from which the fourth was cut: `toggles`, `forced`,
+      `guard-line`, `headlines`, `line-reds-ties`. THEY ARE NOT MERGED AS BRANCHES: the fifteenth chair kept one of
+      their messages off the line. OWED, a measure and no merge: that every commit of the five has its patch-equal
+      twin on the joined tree, each one without a twin named with the ruling that left it.
+    - (b) `rebuild-guard`: its tool and two pins ride with the ground's lane (the seventeenth chair, T-34). ITS PART 2
+      LANDS WHOLE AT THE FINAL TREE BY THE JOINER'S HAND, from `part2-draft/` at `46dc6f470` (T-40). THAT ORDER STOOD
+      IN NO JOINER'S BRIEF; it is named here for the join's last unit.
+    - (c) `power-words`: NEVER MERGED. It holds an earlier cure of the defect the engine-cure lane's widened unit
+      cures (N-58 point 1), built for the fifteenth chair, its gates not run, held then for the owner's word.
+      ENGINE-CURE 19 READS IT FIRST, at `66388e72d0`, takes what serves and says what it took.
+    - (d) `one-name`: OWES ITS ONE MEASURE (what a card's head prints for each of 22 roles; the sixteenth chair's
+      W-71) AND A MEETING WITH THE PEOPLE'S LANE, which later gave the same part a byline of its own. Not in the order
+      until a seat of the look measures both.
+    - (e) `type-floor`: PARKED by the seventeenth chair for a signing of its sizes. THAT SIGNING IS NOW THE CHAIR'S BY
+      THE DEFERRAL; it is read at the site's pages' turn, old beside new for the owner.
+    - (f) `scrub`, the video's lane: STAYS OFF THE JOIN. The film's decision is the owner's and stays where he left
+      it.
+    - (g) `dossier-look-frame`, at `49691ff02d05`: its state read. BUILT PARTS THAT NOTHING MOUNTS (the list, the bar,
+      the rail, the ribbon's two files); one live file edited, by one word. It merges clean alone and meets f2 in the
+      minted pages. ORDERED INTO THE JOIN AFTER MERGES 3 AND 4, the minted pages by N-56 point 3 (b). THE REST OF THE
+      FRAME (the hero's mount, the overlay's condition, the index tabs, the search's slip, the foot, each switch) is
+      owed a builder at the look's turn.
+    - (h) THE JOINER'S ORDER NOW: its runs' table; merges 3 and 4; then (a)'s measure and (g)'s merge, by FIFTH JOIN 1
+      if its line allows, else by its successor on a brief by pointer.
+  - 6. THE SIGN-IN. SIGNIN 18 BRIEFED (`prompts/START-SIGNIN-18.txt`), NOT SEATED: six units, G7's cure first on two
+    tabs; signed in advance within five bounds, of which one is that no sentence a person reads is added or changed.
+  - 7. BASES AND THE COUNT. TABS BUILD 3's base EQUAL (17:36 UTC: the tip by name, the hook's three gates, the five
+    arms green); unit 6 next, red first. THE CHAIR'S HELPER CLOSED at about 17:38 UTC. SIX SEATS RUN: SERVER-VEIL
+    CHECK 6, SERVER-VEIL 26, TABS BUILD 3, FIFTH JOIN 1, ENGINE STEP 14, STAPLE BUILD 10.
