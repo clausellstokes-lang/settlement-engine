@@ -81,10 +81,19 @@ SIGNED BY THE CHAIR at 13:27 UTC (by message): the 70 as tabled, 84 spelt "Eubou
 NOT FOUND, leave on the chair's own reading, their swaps signed in advance on the condition each meets (a man of the
 polis found in an author, in neither Greek list). 72 of 89 leave; 17 stand. Twenty swaps bear POINT 4 for the guard.
 
-## `src/data/namingData.js`, `greek.femaleNames` (the women's given names; 70 of 82 leave)
+## `src/data/namingData.js`, `greek.femaleNames` (the women's given names; 72 of 82 leave, as signed)
 
-Not moved: nine NOT FOUND cells (14, 40, 44, 45, 46, 58, 68, 71, 72); three sourced spares are named in the report should
-the chair move any. A swap marked POINT 4 is one famous woman's name alone, for the guard.
+As tabled at this seat's predecessor's close: nine NOT FOUND cells (14, 40, 44, 45, 46, 58, 68, 71, 72) not moved, and
+three sourced spares named in the report should the chair move any. A swap marked POINT 4 is one famous woman's name
+alone, for the guard.
+
+SIGNED BY THE CHAIR, N-43 point 10 on the record (taken into this file by LISTS CHECK 2 at 15:24 UTC): (a) 69 of the
+70 swaps as tabled, each in place, the list's length kept; (b) INDEX 17 STANDS by the chair, since women of the age
+bore it, and its swap is not used; its two later spellings, 31 and 78, leave as tabled; (c) three NOT FOUND cells are
+MOVED BY THE CHAIR on their shape, since they end as the later court and church forms do: 40, 46 and 72 take the three
+sourced spares, Phye, Pheretime and Thargelia, read here in the order the entry gives them; the other six (14, 44, 45,
+58, 68, 71) stay; (d) for the guard, nineteen swaps and the three spares are each one famous woman's name alone. 72 of
+82 leave. The cultures' builder builds it in a commit of its own (N-43 point 10 (e)).
 
 | index | the cell | kind | the swap |
 |---|---|---|---|
@@ -104,7 +113,7 @@ the chair move any. A swap marked POINT 4 is one famous woman's name alone, for 
 | 13 | Dimitra | (4) | Mika |
 | 15 | Eire | (5) | Kallisto |
 | 16 | Eirenika | (4), thin | Nikoboule |
-| 17 | Eirene | (1) a goddess's own name | Isodike |
+| 17 | Eirene | (1) a goddess's own name; STANDS BY THE CHAIR (N-43 point 10 (b)) | none (Isodike not used) |
 | 18 | Ekaterini | (6) a second spelling of 0 | Hipparete |
 | 19 | Elektra | (2) | Deinomache |
 | 20 | Eleni | (6) a second spelling of 28 | Phainarete |
@@ -158,3 +167,6 @@ the chair move any. A swap marked POINT 4 is one famous woman's name alone, for 
 | 79 | Juliana | (5) | Timandra (POINT 4) |
 | 80 | Komnenou | (4) | Kleonike (POINT 4) |
 | 81 | Matrona | (5) | Ladike (POINT 4) |
+| 40 | Makedonissa | NOT FOUND; MOVED BY THE CHAIR (N-43 point 10 (c)) | Phye (POINT 4) |
+| 46 | Nikomedissa | NOT FOUND; MOVED BY THE CHAIR (N-43 point 10 (c)) | Pheretime (POINT 4) |
+| 72 | Akakisa | NOT FOUND; MOVED BY THE CHAIR (N-43 point 10 (c)) | Thargelia (POINT 4) |

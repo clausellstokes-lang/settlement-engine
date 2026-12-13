@@ -1,6 +1,73 @@
-2a9700690659ff2d87580118f8ee494e54bb2c45
+dc6f277866d7c8cb40980897185eb67e971352de
 
-# LISTS CHECK 1: STATE
+# LISTS CHECK 2: STATE
+
+A reader seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the successor of LISTS CHECK 1
+by pointer and this lane's one writer since 15:18 UTC on 2026-12-13. Branch `lane/lists-check-2026-12-13`, read by
+name at this seat's start at `dc6f277866d7c8cb40980897185eb67e971352de`, equal to the checkout. Start file:
+`docs/chair/2026-12-13/nineteenth/prompts/START-LISTS-CHECK-2.txt` on the chair's record at `0c3e7daa9c5d`, its sha256
+`bc20334b134c3a137cc28d7d704d03a67d65c02304f3514c5a7ae39e6c942b8c`, matched; amended by N-44 point 2 (e). This seat
+changes no source and no test; it writes this folder alone. The lists are read from `src/data/namingData.js` at this
+branch's tip by `git show` alone; that file is unchanged since `2a9700690659`, the base of every table in this folder,
+so every index here counts in one file.
+
+## METHOD (LISTS CHECK 1's, carried on; what is new)
+
+- THE HALVES: each culture's `settlementPrefixes` (the first halves) and `settlementSuffixes` (the second halves).
+  The question: is this a word or an ending that a place of that world's ruled age bore in its name, in the spelling
+  the list's other halves use? It LEAVES where it is of a later age, another people's, a living faith's or a nation's
+  own term where a plain word serves, or a second spelling of a half the list already holds; the kinds keep the
+  start file's numbers. A half that plainly stands is RECALLED and takes no search.
+- THE JOIN, read in source: the maker joins the two halves by plain concatenation
+  (`settlementLifecycleKernel.js :: drawSteadingName` and `edit/pools.js`, each `${p}${s}`). Every swap of a half is
+  read as joined: a second half's swap begins with a consonant where the list's first halves end in a vowel; a first
+  half's swap keeps the ending of the cell it replaces (a vowel for a vowel), so that no join the list makes is worse
+  than before; two joins are shown for every swap. A half that stands and begins with a vowel after first halves that
+  end in one is NAMED with its count of such joins, as N-39 point 5 (f) named index 25 of the South-Asian-inspired
+  place words; it does not move on its join alone.
+- HELPERS: at most two at one time, each on one list (N-44 point 2 (e)); their searches count in the turn's.
+
+## DONE
+
+- 15:18 UTC: the lane read by name at `dc6f277866d7`, equal to the checkout; the record fetched at `0c3e7daa9c5d`; the
+  start file's sha256 matched; `npm ci` run so that the push hook runs (exit 0).
+- 15:23 UTC: THE BASE, sent to the chair (it asks nothing): the lists to read, by key, with their counts; 1,871 given
+  names and 630 halves unread; every culture holds 30 first halves and 30 second halves.
+- 15:24 UTC: N-43 POINT 10 TAKEN into `FOR-THE-BUILDER.md`: the Greek-inspired women's list signed (69 of the 70
+  swaps; 17 stands by the chair; 40, 46 and 72 take the three spares; 72 of 82 leave). So the start file's point 2
+  holds nothing more: the swaps for the men's 39 and 87 were written in by LISTS CHECK 1.
+- 15:31 UTC: the record read at `bd6e1bb872d3` (N-45): this seat seated at 15:17 UTC; the chair reads the meter at
+  16:30, 17:00 and 17:30 UTC, and a reading over a line closes the last seats of its order at once; every seat not
+  among the six closes whole by 17:45 UTC. Nothing there rules this seat's work.
+
+## IN HAND
+
+- THE GREEK-INSPIRED HALVES (`greek.settlementPrefixes`, `greek.settlementSuffixes`), the age asked being the archaic
+  and the classical polis, before 323 BC (N-41 point 7 (b)): a recall sort made, two helpers searching.
+
+## NOT DONE
+
+- The Greek-inspired halves (in hand). Then, culture by culture, the men's list, the women's list and the two lists of
+  halves: the Norse-inspired (100, 86, 30, 30); the Latin- (111, 85) and the Celtic-inspired (94, 80); the
+  South-Asian- (100, 90; its first halves; its second halves are signed), the East-Asian- (110, 84), the
+  Mesoamerican- (81, 73), the Arabic- (111, 87) and the Steppe-inspired (90, 68); the Slavic- (110, 89) and the
+  Germanic-inspired (119, 103), each with its 30 and 30 halves. At the Germanic-inspired halves, N-43 points 4 (f) and
+  10 (f): the one English word among the second halves, and the joins of one word twice.
+
+## RESUME PLAN
+
+1. Read COMMON-NINETEENTH, the start file (and LISTS CHECK 1's, which binds save where it is amended), N-44 point 2 (e)
+   and every newer entry of the chair's file that names this seat or the lists; then this STATE. Fetch this branch by
+   name; HEAD must equal its remote tip.
+2. If the Greek-inspired halves have no section in `REPORT.md`, sort them from nothing by this STATE's METHOD.
+3. Then the Norse-inspired, whole (the age: THE VIKING AGE, N-40 point 5 (a)): the men's list, the women's list
+   ("Ljot" is in both), then its halves (its first halves hold "Orm" and "Ulf" twice). LEADS, not findings: N-25 point
+   4 (f) and N-26 point 6 (c) of the chair's file; NAME FORMS CHECK 1's Norse section on
+   `lane/name-forms-check-2026-12-13`.
+4. Each list tabled as the Greek ones are; its leaving cells in `FOR-THE-BUILDER.md`; STATE current; commit by
+   explicit paths; push by the explicit refspec; one line to the chair with the counts; then the next list.
+
+# LISTS CHECK 1: STATE, AS IT LEFT IT AT ITS CLOSE (14:13 UTC; its first line was `2a9700690659ff2d87580118f8ee494e54bb2c45`)
 
 A reader seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB). Branch
 `lane/lists-check-2026-12-13`, made at `2a9700690659ff2d87580118f8ee494e54bb2c45`, the tip of
@@ -97,7 +164,7 @@ it writes this folder alone.
   Mesoamerican- (81, 73), the Arabic- (111, 87) and the Steppe-inspired (90, 68); the Slavic- (110, 89) and the
   Germanic-inspired (119, 103).
 
-## RESUME PLAN
+## RESUME PLAN (LISTS CHECK 1's, taken up by LISTS CHECK 2: see that seat's RESUME PLAN above)
 
 1. Read COMMON-NINETEENTH, the start file, N-35 to N-40 and every newer entry of the chair's file that names this
    seat, its successor or the naming lists; read this STATE and the one table of `REPORT.md`. Fetch this branch by
