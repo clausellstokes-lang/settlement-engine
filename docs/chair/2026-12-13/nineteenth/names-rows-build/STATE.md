@@ -289,3 +289,27 @@ Nothing is unpushed. A successor starts here alone:
 3. OWED TO THE CHAIR, as one proposal in a table: twins for the ruled rows that wait on their lines (the stuck lines are
    listed by re-running the lines read: every line of the house, each through the leaf in a town of the culture, tested
    against its old word); the words are proposals and print only when ruled.
+
+4. THE CHAIR'S FOUR MESSAGES, read at 10:18 UTC after the close (they reached this session only when its turn ended; on
+   the record as N-25 point 7, N-26 point 3, N-27 point 6 and N-28), in this order for the successor:
+   (a) N-28 (message of 10:12 UTC), touching rows BUILT here: the South-Asian-inspired "Democratic assembly" cell "Great
+   assembly" is STRUCK (NOCOUNTER, prints as today): take its cell, its twins and its row out in a commit of its own, its
+   test beside it (the data file's cell becomes `X`); the East-Asian-inspired face "the exchange master" prints "the trade
+   superintendent", not "the trade commissioner" (the role word in `houseRoleWordsByCulture.js` and `ROLE_WORDS_SHOWN`).
+   NOT BUILT here: the face "the master of arms" to "the school's master" (its houses, the Gladiatorial school, wait on
+   their lines); "Black market" and "Black market bazaar" stand (nothing to build).
+   (b) N-26 point 3, as point 1 above; the waiting pairs are each one family's rungs in `INSTITUTION_FAMILIES` (the
+   Alehouse pair with the Taverns; the parish churches' rungs; the Graveyard with the Parish burial grounds), measured at
+   10:19 UTC: no pair comes to the chair as an exception. The chair asks the message to show the case still reds a
+   planted pair of two families and a planted pair on one shelf.
+   (c) N-25 point 7, THE PLAIN COLUMN, rows of this lane: in a blend and a record of no culture, "Red light district"
+   prints "Brothel quarter", "Brothel (red light district)" prints "Brothels", "International trade center" prints
+   "Foreign merchants' exchange", "Advanced water infrastructure" prints "Great waterworks", "Palace/government complex"
+   prints "Palace", "Sewage system" prints "Sewers" (and wherever a culture's table keeps the house); the East-Asian-
+   inspired water house prints "Great waterworks" and the South-Asian-inspired palace "Palace". Each cell passes the
+   door's property first. NOTE: a record of no culture prints the label today by the door (`houseNameShownIn` returns the
+   label where `resolveSettlementCulture` is null), so a no-culture cell may need the door, which is not this lane's: a
+   STOP if so. Three names of the houses of crime ("Front businesses", "Contract killer", and the third row HOUSE NAMES
+   MEASURE 5's STATE names at `59659c914610`, named by catalogue id alone) are owed as a TABLED PROPOSAL, a cell for each
+   of the five and the plain column, nothing printed until ruled.
+   (d) N-27 point 6 (f): the twins proposal of point 3 above, old beside new by culture.
