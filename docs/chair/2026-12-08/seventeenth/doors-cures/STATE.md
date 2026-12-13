@@ -896,7 +896,7 @@ doors closed), NO. Paths as DOORS 25 and the reader gave them.
 
 | # | where a person meets it | the sentence, word for word | door; reach | class | path | THE RULING |
 |---|---|---|---|---|---|---|
-| 1 | The Guide, Reference, Navigation: the DM Screen's row | "At-the-table view of whatever you have open: the Chronicler's Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. Open the DM Screen." | R; YES | PLAIN | `HowToUse.jsx:461` | TO BUILD, unit 2 (a) |
+| 1 | The Guide, Reference, Navigation: the DM Screen's row | "At-the-table view of whatever you have open: the Chronicler's Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. Open the DM Screen." | R; YES | PLAIN | `HowToUse.jsx:461` | BUILT, unit 2 (a) |
 | 2 | Account, Data and privacy, "Export my data" | "Download your saved settlements, campaigns, private custom content, received messages, and consent history as JSON. Very large service histories arrive in a second, export-only file so the account file stays safe to import." | CC; YES | PLAIN | `AccountDataPrivacySection.jsx:569` | LEFT: a true report of what the export file carries |
 | 3 | Account, the import's preview after choosing a file | "This file holds {n} settlement(s) and {n} campaign(s) and {n} custom-content definition(s)." and "Full ledger: {n} immutable revision(s), {n} archived definition(s), {n} pack(s) ({n} version(s)), and {n} environment revision(s)." | CC; OLDER (the ledger line with zeros on any current export) | PLAIN | `AccountDataPrivacySection.jsx:458-471` | LEFT: a true report of what the file holds. Of note, not words, NOT BUILT, NAMED: the preview counts what the import then refuses |
 | 4 | The Guide, the index, under "The living world" | "The premium layer: how a whole region keeps moving between sessions." | R; YES | SELLING | `HowToUse.jsx:112` | TO BUILD, unit 2 (h) |
@@ -1089,3 +1089,32 @@ search). eslint on the arm: clean.
 
 FOR THE READER SEAT: the row is the DM Screen with a settlement open, the Realm closed; the guarantee above; the arm's
 first row; plants 22 to 29, and 10, 12 to 15 again.
+
+## UNIT 2 (a): BUILT (row 1, the Guide's row for the DM Screen)
+
+THE GUARANTEE: WHILE THE REALM IS CLOSED THE REFERENCE'S DM SCREEN ROW NAMES NEITHER THE CHRONICLER'S LETTER NOR THE
+AUSPICE, AND READS THE RULED SENTENCE; ITS LINK STANDS. Opened by the helper: today's row, to the character.
+
+THE CURE: `src/components/HowToUse.jsx` (read whole), the row asks `doorClosed(DOOR.REALM)` and prints the ruled
+sentence while it is closed, today's while it is open. TABLE ROW: `tests/helpers/doorSites/guide.js`, cure `withheld`.
+
+THE ARM: `tests/components/doorsCuresGuide.test.jsx` (new; the Guide's cures will join it). RED FIRST (CONFIRMED): at
+the arm's commit, 1 failed (the closed row, receiving today's sentence), 1 passed (the opened row). AT THE TIP: 2 of 2.
+PLANT 30 (CONFIRMED): the door struck on the row (`false` for the question): RED 1 of 2, the closed row. Taken out:
+`HowToUse.jsx` equal by sha256 (bd6ad66311662459).
+
+FOR THE OWNER, old beside new (while the Realm is closed; opened, the old returns):
+
+| where | old | new |
+|---|---|---|
+| the Guide, Reference, Navigation, the DM Screen's row, every visitor | "At-the-table view of whatever you have open: the Chronicler's Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. Open the DM Screen." | "At-the-table view of whatever you have open: the dossier at a glance and the session ledger, with a player-safe face you can turn around. Open the DM Screen." |
+
+THE RUNS, by name, 21 files: the arm; every test that reads `HowToUse` by search (`howToInversion`,
+`handbookClaimsParity`, `guideGrammar`, `aboutSplit`, `handbookVoice`, `aboutCurrent`, `doorsGuideHowToUse`,
+`howToUseLivingWorld`, `tierFacts.contract`, `flagshipCoherence`, `deepCraftKillList`, `rawButtonBaseline`,
+`sourceCitationIntegrity.walker`, `guidanceRegistry.walker`); `doorSites.walker`; `underDevelopmentDoors`;
+`presumedThings.walker`; `negativeAssertionAnchor.walker`; `doorsCuresCensusRows`; `presumptionClasses.walker`. 258 of
+259. THE ONE RED IS THE BASE'S: `sourceCitationIntegrity.walker` ARM 2, 32 past-the-end citations in other documents
+(the words build's parts), the same 32 at 886f4ae20. eslint on the three changed files: clean.
+
+FOR THE JOINER: `src/components/HowToUse.jsx` (the Guide's lane); `tests/helpers/doorSites/guide.js`.
