@@ -127,8 +127,12 @@ Nothing. This seat moves no figure, golden, census, stored picture or test asser
 - A positive control for the session notices on the maker's page (the arm's own control holds it).
 
 ## THE CLOSE
-Every row closed by 16:47 UTC (`date -u`), well inside the seating message's 17:45 UTC. This commit is the STATE's last; the close
-message to the chair names its sha. Scratch worktrees and the harness stay outside the repository and are not pushed.
+Every row closed by 16:47 UTC (`date -u`), well inside the seating message's 17:45 UTC. The close message to the chair (16:50 UTC)
+named 9ce4c2b8329a. Scratch worktrees and the harness stay outside the repository and are not pushed.
+- FOR THE BUILDER: the chair's message of 16:27 UTC (it reached this seat when its turn ended, read at 16:50 UTC) asked for one
+  message for each find open at the close. Sent by message alone: U10 find 1 at 16:51:45 UTC and the U2 step (iii) find at
+  16:51:56 UTC, each with its case re-run red first on this seat's own harness before it went. This commit records that they
+  went, and nothing of them.
 
 ## RESUME PLAN (a successor, on any account, can start here with the guarantee alone)
 EVERY ROW OF THIS SEAT IS CLOSED. What is next is not this seat's:
