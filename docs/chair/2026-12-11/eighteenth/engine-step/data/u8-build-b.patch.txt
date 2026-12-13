@@ -1,0 +1,275 @@
+diff --git a/src/data/entryMakingHouses.js b/src/data/entryMakingHouses.js
+new file mode 100644
+index 000000000..36c903629
+--- /dev/null
++++ b/src/data/entryMakingHouses.js
+@@ -0,0 +1,18 @@
++/**
++ * data/entryMakingHouses.js: THE HOUSES THAT MAKE, WIN OR GIVE AN EXPORT ENTRY'S GOOD, entry by entry, by catalogue id
++ * (ENGINE STEP 11; N-29 point 7 (d) as amended by the chair's ruling of 12:37 UTC on 2026-12-13, to go on the record as
++ * N-38). An export entry holds the chain of each house of the town named here for it, each house once across every
++ * entry naming the good, unless a chain of that house already counts for it (`domain/worldPulse/supplyKernel.js ::
++ * countMakingHouses`). By catalogue id: no word is matched by its letters. THE CUSTOM HOUSE IS NEVER COUNTED; a native
++ * house is read by its id or, where its birth left it unstamped, by its exact catalogue name (the chair, 12:51 UTC). It holds the houses of the five signed entries and nothing else; it grows only by the chair's ruling,
++ * pair by pair. Every pair is tied to the export writer by execution: that house alone, with the entry's ground at
++ * hand where the land gives it, makes the writer write the entry (`tests/joins/listEntryGoodsKeyed.test.js`).
++ */
++/** @type {Readonly<Record<string, readonly string[]>>} */
++export const ENTRY_MAKING_HOUSES = Object.freeze({
++  'Alchemical reagents': Object.freeze(['alchemist_quarter', 'alchemist_shop']),
++  'Planar trade access': Object.freeze(['planar_traders', 'planar_embassy']),
++  'Rare texts': Object.freeze(['sage_s_quarter']),
++  'Precious metals': Object.freeze(['mine', 'mine_open_cast', 'smelter']),
++  'Raw gemstones': Object.freeze(['mine', 'mine_open_cast']),
++});
+diff --git a/src/domain/institutions/processorMatch.js b/src/domain/institutions/processorMatch.js
+new file mode 100644
+index 000000000..a84a4b37e
+--- /dev/null
++++ b/src/domain/institutions/processorMatch.js
+@@ -0,0 +1,58 @@
++/**
++ * domain/institutions/processorMatch.js: THE CHAIN-PROCESSOR JOIN, moved WHOLE AND UNCHANGED from
++ * `generators/computeActiveChains.js` (ENGINE STEP 11; the chair's ruling of 12:37 UTC on 2026-12-13, to go on the record as
++ * N-38), so that the world pulse's supply kernel reads it with no edge from the domain to the generators. Re-exported from
++ * its old home, so that every import keeps its path, as `institutionMatchesKeyword` is.
++ */
++import { catalogIdForName } from '../../data/institutionalCatalog.js';
++import { ALL_CATALOG_NAMES } from './institutionCategory.js';
++import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
++
++// ── Id-first processor matching (Cohesion Wave 8 — structural prevention) ────
++// chain.processingInstitutions patterns are static data written for the fuzzy
++// 12-char-prefix matcher below. Each pattern is resolved ONCE (memoized) to
++// the SET of catalog ids whose names the fuzzy matcher accepts; thereafter
++// stamped institutions (inst.catalogId, assembleInstitutions) compare by id —
++// exact and rename-proof. Because the id-set is BUILT from the fuzzy matcher,
++// the id path selects EXACTLY the institutions the fuzzy path selected for
++// generated rosters (pinned in tests/joins/institutionIdentity.test.js); the
++// known false matches ('Mill' pattern → 'Access to external mill') are frozen
++// as-is, not silently changed. Institutions WITHOUT a catalogId (legacy saves,
++// custom/DM content, cascade additions) keep the original fuzzy name match.
++
++/** @param {string} lowerName @param {unknown} pattern @returns {boolean} */
++const fuzzyProcessorMatch = (lowerName, pattern) =>
++  lowerName.includes(String(pattern || '').toLowerCase().slice(0, 12));
++
++/** @type {Map<string, Set<string>>} */
++const _patternIdSets = new Map();
++
++/** Catalog-id set a processor pattern resolves to under the legacy fuzzy matcher. @param {unknown} pattern @returns {Set<string>} */
++export function processorPatternIdSet(pattern) {
++  const key = String(pattern || '');
++  let set = _patternIdSets.get(key);
++  if (!set) {
++    set = new Set();
++    for (const name of ALL_CATALOG_NAMES) {
++      if (fuzzyProcessorMatch(name.toLowerCase(), key)) {
++        const id = catalogIdForName(name);
++        if (id) set.add(id);
++      }
++    }
++    _patternIdSets.set(key, set);
++  }
++  return set;
++}
++
++/**
++ * Does this settlement institution process this chain pattern?
++ * Id-first when the institution is stamped; legacy fuzzy name match otherwise.
++ * The shared join for every chain-processor site (institutionLifecycle's
++ * PROCESSOR_MATCH included) — new joins must use this, not name.includes().
++ * @param {any} inst @param {unknown} pattern @returns {boolean}
++ */
++export function institutionMatchesProcessor(inst, pattern) {
++  if (inst?.catalogId) return processorPatternIdSet(pattern).has(inst.catalogId);
++  if (isMaterializedCustomContent(inst)) return false;
++  return fuzzyProcessorMatch(String(inst?.name || '').toLowerCase(), pattern);
++}
+diff --git a/src/domain/worldPulse/supplyKernel.js b/src/domain/worldPulse/supplyKernel.js
+index 95eea3b62..8fcc291bc 100644
+--- a/src/domain/worldPulse/supplyKernel.js
++++ b/src/domain/worldPulse/supplyKernel.js
+@@ -29,6 +29,11 @@
+ import { canonExports, canonImports } from '../canonicalAccessors.js';
+ // ENGINE STEP 7 unit 2 (a2) (i), N-7 and N-12: a list's entry is read as its goods, keyed; a handed-on id read back at the door
+ import { catalogueGoodsOfEntry, catalogueEntryOfId } from '../supply/listEntryGoods.js';
++// ENGINE STEP 11 (N-29 point 7 (d), amended by the chair at 12:37 UTC on 2026-12-13): the makers' table, and the processor join
++import { ENTRY_MAKING_HOUSES } from '../../data/entryMakingHouses.js';
++import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
++import { catalogIdForName } from '../../data/institutionalCatalog.js';
++import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
+ import { warFrontsInto, warFrontsFrom } from './warFrontReads.js';
+ import { withImpairment, withoutEventImpairments } from '../entities/status.js';
+ import {
+@@ -371,6 +376,37 @@ export function countProducingChains(settlement, goodId) {
+   return n;
+ }
+ 
++/**
++ * THE HOUSES THAT MAKE, WIN OR GIVE A PRODUCER'S GOOD, EACH COUNTED AS ITS OWN CHAIN (ENGINE STEP 11; N-29 point 7 (d) as
++ * amended by the chair at 12:37 UTC on 2026-12-13): the houses of the town that the makers' table names for any export
++ * entry naming the good (`data/entryMakingHouses.js`, by catalogue id, or by its exact catalogue name where its birth left a
++ * native house unstamped; a custom house never: the chair, 12:51 UTC; the entry's marks of occupation and siege peeled; a
++ * transit entry is a chain's and names none), each house once, but a house a chain counting the good already names.
++ * @param {SupplySettlement} settlement @param {string} goodId @returns {SupplyInstitution[]}
++ */
++export function makingHousesOf(settlement, goodId) {
++  /** @type {Set<SupplyInstitution>} */
++  const houses = new Set();
++  for (const entry of canonExports(settlement) || []) {
++    const text = String(entry ?? '');
++    if (text.includes(' (transit)')) continue;
++    if (!catalogueGoodsOfEntry(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (entry)).some((g) => g.id === goodId)) continue;
++    const ids = ENTRY_MAKING_HOUSES[text.replace(/( \((taxed by occupation|naval route only)\))+$/, '')] || [];
++    for (const house of settlement?.institutions || []) {
++      const id = /** @type {{ catalogId?: string }} */ (house)?.catalogId || (isMaterializedCustomContent(house) ? null : catalogIdForName(String(/** @type {{ name?: string }} */ (house)?.name || '')));
++      if (id && ids.includes(id)) houses.add(house);
++    }
++  }
++  if (!houses.size) return [];
++  const counting = (settlement?.economicState?.activeChains || []).filter((chain) => countProducingChains({ economicState: { activeChains: [chain] } }, goodId) > 0);
++  return [...houses].filter((house) => !counting.some((chain) => (chain?.processingInstitutions || []).some((p) => institutionMatchesProcessor(house, p))));
++}
++
++/** The number of `makingHousesOf` (ENGINE STEP 11). @param {SupplySettlement} settlement @param {string} goodId @returns {number} */
++export function countMakingHouses(settlement, goodId) {
++  return makingHousesOf(settlement, goodId).length;
++}
++
+ /**
+  * The sparse producer sources: each (settlement, good) that EXPORTS a shippable good,
+  * with a finite production RATE derived from its activeChains + the warehouse cap. A
+@@ -392,7 +428,7 @@ export function buildProducers(snapshot, localSettlements) {
+         const pk = `${sid}:${g.id}`;
+         if (seen.has(pk)) continue;
+         seen.add(pk);
+-        const rate = productionRateFor({ producingChainCount: countProducingChains(settlement, g.id) });
++        const rate = productionRateFor({ producingChainCount: countProducingChains(settlement, g.id) + countMakingHouses(settlement, g.id) });
+         producers.push({ settlementId: sid, good: g.id, rate, cap: originStockCap(rate) });
+       }
+     }
+diff --git a/src/generators/computeActiveChains.js b/src/generators/computeActiveChains.js
+index b9e20e347..b9f425608 100644
+--- a/src/generators/computeActiveChains.js
++++ b/src/generators/computeActiveChains.js
+@@ -56,51 +56,10 @@ function chainLabelFor(chain, resourceInputKey, facts) {
+   return label;
+ }
+ 
+-// ── Id-first processor matching (Cohesion Wave 8 — structural prevention) ────
+-// chain.processingInstitutions patterns are static data written for the fuzzy
+-// 12-char-prefix matcher below. Each pattern is resolved ONCE (memoized) to
+-// the SET of catalog ids whose names the fuzzy matcher accepts; thereafter
+-// stamped institutions (inst.catalogId, assembleInstitutions) compare by id —
+-// exact and rename-proof. Because the id-set is BUILT from the fuzzy matcher,
+-// the id path selects EXACTLY the institutions the fuzzy path selected for
+-// generated rosters (pinned in tests/joins/institutionIdentity.test.js); the
+-// known false matches ('Mill' pattern → 'Access to external mill') are frozen
+-// as-is, not silently changed. Institutions WITHOUT a catalogId (legacy saves,
+-// custom/DM content, cascade additions) keep the original fuzzy name match.
+-
+-const fuzzyProcessorMatch = (lowerName, pattern) =>
+-  lowerName.includes(String(pattern || '').toLowerCase().slice(0, 12));
+-
+-const _patternIdSets = new Map();
+-
+-/** Catalog-id set a processor pattern resolves to under the legacy fuzzy matcher. */
+-export function processorPatternIdSet(pattern) {
+-  const key = String(pattern || '');
+-  let set = _patternIdSets.get(key);
+-  if (!set) {
+-    set = new Set();
+-    for (const name of ALL_CATALOG_NAMES) {
+-      if (fuzzyProcessorMatch(name.toLowerCase(), key)) {
+-        const id = catalogIdForName(name);
+-        if (id) set.add(id);
+-      }
+-    }
+-    _patternIdSets.set(key, set);
+-  }
+-  return set;
+-}
+-
+-/**
+- * Does this settlement institution process this chain pattern?
+- * Id-first when the institution is stamped; legacy fuzzy name match otherwise.
+- * The shared join for every chain-processor site (institutionLifecycle's
+- * PROCESSOR_MATCH included) — new joins must use this, not name.includes().
+- */
+-export function institutionMatchesProcessor(inst, pattern) {
+-  if (inst?.catalogId) return processorPatternIdSet(pattern).has(inst.catalogId);
+-  if (isMaterializedCustomContent(inst)) return false;
+-  return fuzzyProcessorMatch(String(inst?.name || '').toLowerCase(), pattern);
+-}
++// ── Id-first processor matching (Cohesion Wave 8): moved WHOLE AND UNCHANGED to `domain/institutions/processorMatch.js`
++// (ENGINE STEP 11, the chair's ruling of 12:37 UTC on 2026-12-13), re-exported here so that every import keeps its path.
++import { processorPatternIdSet, institutionMatchesProcessor } from '../domain/institutions/processorMatch.js';
++export { processorPatternIdSet, institutionMatchesProcessor };
+ 
+ // ── Keyword (substring) id-set and `institutionMatchesKeyword` (A+ generators.4) moved to
+ // `domain/institutions/institutionCategory.js` with the one guild reader (CENSUS-4c, the chair's
+diff --git a/tests/joins/listEntryGoodsKeyed.test.js b/tests/joins/listEntryGoodsKeyed.test.js
+index 354b4ff4e..055efafca 100644
+--- a/tests/joins/listEntryGoodsKeyed.test.js
++++ b/tests/joins/listEntryGoodsKeyed.test.js
+@@ -186,6 +186,59 @@ describe('(a2) (i): the world pulse\'s other readers and the regional state read
+     const settlement = { ...town('a', [entry]), economicState: { primaryExports: [entry], activeChains: [{ outputs: ['Contraband goods'] }] } };
+     expect(buildProducers({ settlements: [{ id: 'a', settlement: /** @type {never} */ (settlement) }] }, new Map()).map((p) => [p.good, p.rate])).toEqual([['supply.contraband', productionRateFor({ producingChainCount: 1 })]]);
+   });
++  // ENGINE STEP 11 (N-29 point 7 (d) as amended by the chair at 12:37 UTC on 2026-12-13): AN EXPORT ENTRY HOLDS THE CHAIN
++  // OF EACH HOUSE OF THE TOWN THAT MAKES, WINS OR GIVES ITS GOOD (the makers' table, by catalogue id), each house once.
++  const house = (/** @type {string} */ name, /** @type {string} */ catalogId) => ({ name, catalogId });
++  const madeTown = (/** @type {string[]} */ exports, /** @type {object[]} */ institutions, /** @type {string[]} */ nearbyResources, /** @type {object[]} */ activeChains = []) => ({
++    ...town('a', exports), tier: 'town', institutions, config: { nearbyResources }, economicState: { primaryExports: exports, activeChains },
++  });
++  const rateOf = async (/** @type {object} */ settlement) => {
++    const { buildProducers } = await import('../../src/domain/worldPulse/supplyKernel.js');
++    return buildProducers({ settlements: [{ id: 'a', settlement: /** @type {never} */ (settlement) }] }, new Map()).map((p) => [p.good, p.rate]);
++  };
++  const perChain = async (/** @type {number} */ n) => (await import('../../src/domain/spatial/commodityFlow.js')).productionRateFor({ producingChainCount: n });
++  test('a land good\'s maker: "Alchemical reagents" of the Alchemist shop holds its chain, one chain\'s rate (ENGINE STEP 11)', async () => {
++    expect(await rateOf(madeTown(['Alchemical reagents'], [house('Alchemist shop', 'alchemist_shop')], ['foraging_areas']))).toEqual([['arcane_reagents', await perChain(1)]]);
++  });
++  test('the deposit\'s winners and its maker: "Precious metals" of a Mine and a Smelter holds two chains, each house once (ENGINE STEP 11)', async () => {
++    expect(await rateOf(madeTown(['Precious metals'], [house('Mine', 'mine'), house('Smelter', 'smelter')], ['precious_metals']))).toEqual([['supply.precious_metals', await perChain(2)]]);
++  });
++  test('a service\'s givers: "Planar trade access" of the Planar traders and the Planar embassy holds two chains (ENGINE STEP 11)', async () => {
++    expect(await rateOf(madeTown(['Planar trade access'], [house('Planar traders', 'planar_traders'), house('Planar embassy', 'planar_embassy')], []))).toEqual([['supply.planar_access', await perChain(2)]]);
++  });
++  test('makers only, by id: the Message network beside the Sage\'s quarter is no house of texts (ENGINE STEP 11)', async () => {
++    expect(await rateOf(madeTown(['Rare texts'], [house("Sage's quarter", 'sage_s_quarter'), house('Message network (high magic)', 'message_network_high_magic')], ['ancient_ruins']))).toEqual([['supply.rare_texts', await perChain(1)]]);
++  });
++  test('a native house its birth left unstamped is read by its exact catalogue name; a custom house of the same name never (the chair, 12:51 UTC; ENGINE STEP 11)', async () => {
++    expect(await rateOf(madeTown(['Rare texts'], [{ name: "Sage's quarter" }], ['ancient_ruins']))).toEqual([['supply.rare_texts', await perChain(1)]]);
++    expect(await rateOf(madeTown(['Rare texts'], [{ name: "Sage's quarter", isCustom: true }], ['ancient_ruins']))).toEqual([['supply.rare_texts', await perChain(0)]]);
++  });
++  test('a house whose own chain already counts for the good is not counted again; the land alone gives no house\'s chain (ENGINE STEP 11)', async () => {
++    expect(await rateOf(madeTown(['Precious metals'], [house('Mine', 'mine')], ['precious_metals'], [{ outputs: ['Precious metals'], processingInstitutions: ['Mine'] }]))).toEqual([['supply.precious_metals', await perChain(1)]]);
++    expect(await rateOf(madeTown(['Sacred wood'], [house('Beekeeper', 'beekeeper')], ['ancient_grove']))).toEqual([['supply.sacred_wood', await perChain(0)]]);
++  });
++  test('a good is one producer however many entries name it: "Alchemical reagents" after the grove\'s "Ritual components" (the same good) still holds the Alchemist quarter\'s chain (ENGINE STEP 11)', async () => {
++    expect(await rateOf(madeTown(['Ritual components', 'Alchemical reagents'], [house('Alchemist quarter', 'alchemist_quarter')], ['ancient_grove', 'foraging_areas']))).toEqual([['arcane_reagents', await perChain(1)]]);
++  });
++  test('THE MAKERS\' TABLE IS TIED TO THE WRITER: every pair\'s house alone, with the entry\'s ground at hand where the land gives it, makes the export writer write the entry (ENGINE STEP 11)', async () => {
++    const { ENTRY_MAKING_HOUSES } = await import('../../src/data/entryMakingHouses.js');
++    const { RESOURCE_DATA } = await import('../../src/data/goods/identity.js');
++    const { catalogIdForName } = await import('../../src/data/institutionalCatalog.js');
++    const { ALL_CATALOG_NAMES } = await import('../../src/domain/institutions/institutionCategory.js');
++    const CAC = await import('../../src/generators/computeActiveChains.js');
++    const nameOf = (/** @type {string} */ id) => ALL_CATALOG_NAMES.find((n) => catalogIdForName(n) === id);
++    const unwritten = [];
++    for (const [entry, ids] of Object.entries(ENTRY_MAKING_HOUSES)) {
++      const grounds = Object.keys(RESOURCE_DATA).filter((rk) => (RESOURCE_DATA[rk]?.tradeGoods || []).includes(entry));
++      for (const id of ids) {
++        const h = { name: nameOf(id), catalogId: id };
++        const writes = grounds.some((rk) => CAC.deriveExportsFromChains([], [rk], 'town', 'road', [], {}, [], [h]).includes(entry))
++          || CAC.deriveServiceExports(CAC.deriveInstitutionalServices([h])).includes(entry);
++        if (!h.name || !writes) unwritten.push(`${entry}: ${id}`);
++      }
++    }
++    expect(unwritten).toEqual([]);
++  });
+   test('the research fingerprint reads its trade lists through the door: "Sacred wood" is copied as its own good, not fuel; "Incense and votive candles" is copied, not counted; a custom entry is still counted (N-7 point 4 (1) (a3))', async () => {
+     const { extractSettlementFingerprint } = await import('../../src/lib/structuralFingerprint.js');
+     const fp = extractSettlementFingerprint({ tier: 'town', economicState: { primaryExports: ['Sacred wood', 'Salt', 'Voss family heirloom daggers'], primaryImports: ['Incense and votive candles', 'Grain'] } });

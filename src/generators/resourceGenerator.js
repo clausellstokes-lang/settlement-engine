@@ -18,7 +18,7 @@ import { availableNativeResourceKeys, nativeResourceConditionRecords, resourceSh
 import { waterAccessKind, hasTradeRouteConnection } from '../domain/tradeRouteSemantics.js';
 import { MATERIAL_RESOURCE_KEYS, liveMaterialFor } from './economy/localMaterials.js';
 import {
-  CHAIN_INPUTS, CHAIN_RAW_INPUT, chainsOfHouse, houseHead, houseInputAtHand, houseRunsChain, impliedGroundGoods, housesOnSpentGround, housesWantingTradeInput,
+  CHAIN_INPUTS, CHAIN_RAW_INPUT, chainsOfHouse, herbsOfMedicine, houseHead, houseInputAtHand, houseRunsChain, impliedGroundGoods, housesOnSpentGround, housesWantingTradeInput,
   localProducerSupplies, terrainSynonymsFor, tradeFinisherIn, ventureHouseOf, worksTheGround, inputMissingBeforeStory,
 } from '../domain/facts/houseInputAtHand.js';
 import { ALSO_USES, BUYS_AND_WORKS, IMPLIED_GROUND, IMPORT_WORD, KEEPS_OR_YIELDS, MATERIAL_OF, RUNS_ON_BOUGHT, SOURCE_GROUNDS, isSourceHouse } from '../domain/facts/houseKinds.js';
@@ -26,6 +26,7 @@ import { BIRTH_PICKS, FAMILY_NOUN, rowGoodOf, rowNamesGround, boughtAtBirth, gro
 import { liveInstitutions } from '../domain/institutions/institutionRoster.js';
 import { HOUSE_TRADE_INPUT, SPENT_GROUND_YIELD } from '../data/crisisDependence.js';
 import { subsumeTradeGoods } from '../domain/region/goodsCatalog.js';
+import { entryMeetsName, listHoldsGoodsOf } from '../domain/supply/listEntryGoods.js';
 import { catalogIdForName, worksStapleOf } from '../data/institutionalCatalog.js'; import { housesNotWithheld, storedStapleOf } from './stapleOf.js'; // STAPLE BUILD 8, K7; STAPLE BUILD 10, K5
 
 // ─── THE TOWN'S OWN ANSWER OVER THE TERRAIN'S TABLE (COHERENCE-AGREE, 2026-11-11) ──────────────
@@ -629,6 +630,11 @@ const importWordOf = (x) => String(x ?? '').replace(/\([^)]*\)/g, ' ').replace(/
 const wordsOf = (x) => ` ${x.toLowerCase().replace(/[^a-z]+/g, ' ').replace(/\b([a-z]{3,}?)e?s\b/g, '$1').replace(/\s+/g, ' ').trim()} `;
 /** @param {unknown} imp an import @param {string} good a good's noun @returns {boolean} the import names the good whole */
 const namesGood = (imp, good) => wordsOf(importWordOf(imp)).includes(wordsOf(good));
+// ENGINE STEP 15, (b) (ENGINE STEP 5's start file item 2 (b)): the birth's own reading of its imports, READ THROUGH THE GOODS'
+// TABLE FIRST: a key that meets counts (`listEntryGoods.js`); where none meets, the words decide as before (N-78 point 5).
+// RULING BR21 STANDS (N-93 point 1 (c)): where a house of medicine asks for herbs, the words alone (`herbsOfMedicine`).
+/** @param {unknown} imp @param {string} good @param {unknown} [inst] the house it is brought for @returns {boolean} the import names the good, by key where both name goods */
+const bringsGood = (imp, good, inst) => (!herbsOfMedicine(good, inst) && entryMeetsName(imp, good) === true) || namesGood(imp, good);
 
 // ─── birthPicksOn ─────────────────────────────────────────────────────────────
 // BIRTH-3 (the chair's ruling BR8 of 2026-11-17, vetoable: THE SEED WRITES ONCE, AT THE BIRTH; EVERY VIEW READS THE RECORD).
@@ -746,10 +752,12 @@ export function importsBroughtAtBirth(record, seed) {
   /** @type {string[]} */
   const add = [];
   const held = new Set(have.map(importWordOf));
-  /** @param {unknown} word */
+  /** @param {unknown} word @param {unknown} inst the house it is brought for @returns {boolean} the list holds every good the word names, by key (the herbs of a house of medicine by the word alone), or the word as written */
+  const holds = (word, inst) => (!herbsOfMedicine(word, inst) && listHoldsGoodsOf([...have, ...add], word) === true) || held.has(importWordOf(word));
+  /** @param {unknown} word @param {unknown} inst */
   // BIRTH-3 (the chair's AMENDMENT 1 (2)): no second word of one canonical good (the trade catalog's own reading,
   // `goodsCatalog.js :: subsumeTradeGoods`: "Raw hides and animal products" is the livestock good "Livestock" names)
-  const bring = (word) => { if (typeof word === 'string' && word && !held.has(importWordOf(word))
+  const bring = (word, inst) => { if (typeof word === 'string' && word && !holds(word, inst)
     && subsumeTradeGoods([...have, ...add, word]).length > subsumeTradeGoods([...have, ...add]).length) { held.add(importWordOf(word)); add.push(word); } };
   /** @param {unknown} inst */
   const idOf = (inst) => { const i = /** @type {{ name?: unknown, catalogId?: unknown } | null} */ (inst);
@@ -770,10 +778,10 @@ export function importsBroughtAtBirth(record, seed) {
       // the good once: a ground whose yield the list already brings by name ("Grain (a little, beside its own harvest)") is
       // not bought in twice ("Bulk grain (local grain fields depleted)" beside it: the coherence receipt's doubled grain)
       const good = Object.prototype.hasOwnProperty.call(SPENT_GROUND_YIELD, String(c.resourceKey)) ? SPENT_GROUND_YIELD[String(c.resourceKey)] : '';
-      if (good && [...have, ...add].some((imp) => namesGood(imp, good))) continue;
+      if (good && [...have, ...add].some((imp) => bringsGood(imp, good, inst))) continue;
       const word = resourceShortageImport(String(c.resourceKey));
       if (!word) continue;
-      if (boughtAtBirth(base, word, true, k)) bring(word);
+      if (boughtAtBirth(base, word, true, k)) bring(word, inst);
       else refused.add(MATERIAL_OF[idOf(inst)] || String(c.resourceKey)); // not bought: no house of this material is bought for (one answer a material)
     }
   }
@@ -781,7 +789,7 @@ export function importsBroughtAtBirth(record, seed) {
   for (const inst of live) {
     if (!Object.prototype.hasOwnProperty.call(RUNS_ON_BOUGHT, idOf(inst)) || venture?.name === inst.name) continue;
     const story = sourceStoryOf(base, inst, resourceShortageImport);
-    if (story?.story === 'bought' && story.word && !held.has(importWordOf(RUNS_ON_BOUGHT[idOf(inst)]))) bring(story.word);
+    if (story?.story === 'bought' && story.word && !holds(RUNS_ON_BOUGHT[idOf(inst)], inst)) bring(story.word, inst);
   }
   // (2) a buyer none of whose inputs the one reader answers: its input's word. The record read with the words of (1).
   // BIRTH-2 (b): where a ground of its material is used up (stored or implied), the seed's pick, in that ground's own
@@ -792,20 +800,20 @@ export function importsBroughtAtBirth(record, seed) {
     if (venture?.name === inst.name) continue;
     const id = idOf(inst);
     const trade = Object.prototype.hasOwnProperty.call(HOUSE_TRADE_INPUT, id) ? HOUSE_TRADE_INPUT[id] : '';
-    if (trade === 'luxury') { if (wanting.get(inst.name)?.reach === 'missing') bring(IMPORT_WORD.luxury); continue; }
+    if (trade === 'luxury') { if (wanting.get(inst.name)?.reach === 'missing') bring(IMPORT_WORD.luxury, inst); continue; }
     const keys = (trade ? [trade] : chainsOfHouse(inst.name, RESOURCE_CHAINS).map(([k]) => k)).filter((k) => !!CHAIN_INPUTS[k]);
     if (!keys.length) continue;
     if (keys.some((k) => houseInputAtHand(rec, k, inst, RESOURCE_CHAINS[k] || { rawResource: CHAIN_RAW_INPUT[k] }) !== 'missing')) continue;
     const family = MATERIAL_OF[id] || keys[0];
     if (refused.has(family)) continue;
     const used = usedGroundOf(rec, family);
-    if (!used) { bring(IMPORT_WORD[keys[0]]); continue; }
+    if (!used) { bring(IMPORT_WORD[keys[0]], inst); continue; }
     // FAULTS-BIRTH FR21 (1): wool and hides take a ground whose shortage word names another good ("Livestock and dairy (local
     // grazing land depleted)" brings no wool): there the material's own word is the one the seed buys or refuses
     const shortage = String(resourceShortageImport(used) || '');
-    const own = (family === 'wool' || family === 'hides') && shortage && !namesGood(shortage, FAMILY_NOUN[family] || family);
+    const own = (family === 'wool' || family === 'hides') && shortage && !bringsGood(shortage, FAMILY_NOUN[family] || family);
     const word = own ? String(IMPORT_WORD[keys[0]] || shortage) : String(shortage || IMPORT_WORD[keys[0]] || '');
-    if (word && boughtAtBirth(rec, word, true, k)) bring(word);
+    if (word && boughtAtBirth(rec, word, true, k)) bring(word, inst);
   }
   return add;
 }

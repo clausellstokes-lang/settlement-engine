@@ -165,7 +165,9 @@ describe('structuralFingerprint — redaction canary', () => {
     expect(fp.npc).not.toHaveProperty('corrupt_count');
     // ALLEGIANCE-CAR4 (shape 2, the chair's row): the card's rank, the fallback-title count and the keyed goal's family
     // per vantage — counts and enums only; the shape is versioned so a research row tells old from new
-    expect(fp.fingerprint_shape).toBe(2);
+    // ENGINE STEP 10's (a3) (2026-12-13, signed by the chair's message of 10:40 UTC): shape 3, the trade lists read
+    // through the goods' door
+    expect(fp.fingerprint_shape).toBe(3);
     expect(fp.npc.membership_rank_dist).toEqual({ unranked: 1, rank2: 1 });
     expect(fp.npc.fallback_title_count).toBe(1);
     expect(fp.npc.intent_family_dist).toEqual({ short: { ALLEGIANCE: 1 }, long: { TIES: 1 } });
