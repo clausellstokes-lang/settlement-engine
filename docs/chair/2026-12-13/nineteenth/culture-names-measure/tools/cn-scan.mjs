@@ -35,8 +35,13 @@ const rows = lines.slice(1).map((l) => Object.fromEntries(l.split('\t').map((v, 
 /** culture -> Set of stored names whose cell is not TODAY; culture -> Set of faces likewise */
 const changed = new Map();
 const changedFaces = new Map();
+const nocounter = new Map();
+for (const r of rows) if (r.rule === 'NOCOUNTER') { if (!nocounter.has(r.culture)) nocounter.set(r.culture, new Set()); nocounter.get(r.culture).add(r.stored); }
+const { OLD_WORDS } = await import('./cn-proposals.mjs');
+const oldOf = (n) => (OLD_WORDS.find(([re]) => re.test(n)) || [null, null])[1];
+const oldLines = {}; // culture|house|kind -> Set of towns
 for (const r of rows) {
-  if (r.cell === 'TODAY') continue;
+  if (r.cell === 'TODAY' || r.cell === 'OFFICE') continue;
   const m = r.kind === 'house' ? changed : changedFaces;
   if (!m.has(r.culture)) m.set(r.culture, new Set());
   m.get(r.culture).add(r.stored);
@@ -56,7 +61,16 @@ for (const row of plan) {
   const mine = changed.get(culture) || new Set();
   const stands = names.filter((n) => mine.has(n));
   const faces = (Array.isArray(s.npcs) ? s.npcs : []).map((c) => c?.institution?.title).filter((t) => typeof t === 'string' && (changedFaces.get(culture) || new Set()).has(t));
-  births.push({ seed: row.seed, culture, sourceKeys: s.culturalIdentity?.sourceKeys || null, tier: s.tier, stands, faces });
+  const nc = names.filter((n) => (nocounter.get(culture) || new Set()).has(n));
+  for (const inst of Array.isArray(s.institutions) ? s.institutions : []) {
+    const re = mine.has(inst?.name) ? oldOf(inst.name) : null;
+    if (re && typeof inst.desc === 'string' && re.test(inst.desc)) (oldLines[`${culture}|${inst.name}|description`] ||= new Set()).add(row.seed);
+  }
+  for (const list of Object.values(s.availableServices || {})) for (const sv of Array.isArray(list) ? list : []) {
+    const re = mine.has(sv?.institution) ? oldOf(sv.institution) : null;
+    if (re && (re.test(String(sv.name || '')) || re.test(String(sv.desc || '')))) (oldLines[`${culture}|${sv.institution}|service`] ||= new Set()).add(row.seed);
+  }
+  births.push({ seed: row.seed, culture, sourceKeys: s.culturalIdentity?.sourceKeys || null, tier: s.tier, stands, faces, nc });
   if (!mine.size) continue;
   // the forms a stored string may carry for each changed house of this culture (any house of the catalogue, standing or not)
   const forms = [];
@@ -106,6 +120,9 @@ const stored = Object.entries(pathCount).map(([k, c]) => { const [culture, kind,
   .sort((a, b) => a.culture.localeCompare(b.culture) || b.towns - a.towns);
 const touched = {};
 for (const b of births) { const t = (touched[b.culture] = touched[b.culture] || { births: 0, houses: 0, faces: 0, either: 0 }); t.births += 1; if (b.stands.length) t.houses += 1; if (b.faces.length) t.faces += 1; if (b.stands.length || b.faces.length) t.either += 1; }
-writeFileSync(out, JSON.stringify({ plan: planArg, births: births.length, touched, perBirth: births.map((b) => ({ seed: b.seed, culture: b.culture, tier: b.tier, stands: b.stands, faces: b.faces })), perCulture, weight, faceWeight, stored, mixed: births.filter((b) => b.culture === 'mixed').map((b) => ({ seed: b.seed, tier: b.tier, sourceKeys: b.sourceKeys })) }, null, 1));
+const ncWeight = {};
+for (const b of births) for (const n of new Set(b.nc)) { const w = ((ncWeight[b.culture] ||= {})[n] ||= {}); w[b.tier] = (w[b.tier] || 0) + 1; }
+const oldLineTowns = Object.fromEntries(Object.entries(oldLines).map(([k, v]) => [k, v.size]));
+writeFileSync(out, JSON.stringify({ plan: planArg, births: births.length, touched, ncWeight, oldLineTowns, perBirth: births.map((b) => ({ seed: b.seed, culture: b.culture, tier: b.tier, stands: b.stands, faces: b.faces })), perCulture, weight, faceWeight, stored, mixed: births.filter((b) => b.culture === 'mixed').map((b) => ({ seed: b.seed, tier: b.tier, sourceKeys: b.sourceKeys })) }, null, 1));
 console.log(`cn-scan: touched ${JSON.stringify(touched)}`);
 console.log(`cn-scan: ${births.length} births ${JSON.stringify(Object.fromEntries(Object.entries(perCulture).map(([k, v]) => [k, v.births])))}; ${stored.length} stored paths -> ${out}`);

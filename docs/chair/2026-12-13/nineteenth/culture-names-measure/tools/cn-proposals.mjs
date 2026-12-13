@@ -37,12 +37,12 @@ const p = (to, why) => Object.freeze({ to, why });
 const TEMPLE = 'a house of a god is a temple in this world (profile: sacredLife)';
 const PRAYER = 'daily observance at a hall of prayer (profile: sacredLife); "temple" reads another world here, the faith\'s own word is not used';
 const TEMPLES = (n) => ({ south_asian: p(`Temples ${n}`, TEMPLE), east_asian: p(`Temples ${n}`, TEMPLE), arabic: p(`Prayer halls ${n}`, PRAYER), mesoamerican: p(`Temples ${n}`, 'neighborhood temples (profile: sacredLife)') });
-const DRINK = {
-  south_asian: p('Toddy shop', 'palm toddy, not barley ale, is the village drink'),
-  east_asian: p('Wine shop', 'rice wine, not barley ale, is sold by the cup'),
-  arabic: p('Date-wine house', 'a home-fermented drink of dates (profile: foodways, dates); ale is another world\'s'),
-  steppe: p('Koumiss house', 'fermented mare\'s milk (profile: foodways, fermented drinks)'),
-  mesoamerican: p('Pulque house', 'fermented agave sap is that world\'s drink'),
+const DRINK = { // the chair's words, N-11 point 5 (b): a word a table knows without a gloss
+  south_asian: p('Palm-wine house', 'palm wine, not barley ale, is the village drink (N-11 (b))'),
+  east_asian: p('Wine house', 'rice wine by the cup; "Wine shop" read as a seller of bottles (N-11 (b))'),
+  arabic: p('Date-wine house', 'a home-fermented drink of dates (profile: foodways, dates); kept at N-11 (b)'),
+  steppe: p("Mare's-milk house", 'the culture\'s lines say "fermented mare\'s milk" (N-11 (b))'),
+  mesoamerican: p('Agave-wine house', 'PROVISIONAL on CULTURES MEASURE 2\'s word for that world\'s drink (N-11 (b))'),
 };
 const RELAY = p('Relay inn', 'horses changed on the road; the coach is another world\'s');
 const MERC = p('Mercenary hall', '"free company" is a 14th-century European word');
@@ -80,9 +80,12 @@ export const HOUSES = Object.freeze({
   // THE DEFENSE SHELF
   'Free company hall': Object.fromEntries(FIVE.map((k) => [k, MERC])),
   // THE ENTERTAINMENT SHELF
-  'Opera house': { south_asian: p('Hall of music and dance', 'music-drama and dance under elite patronage; opera is Europe\'s'), arabic: p('Hall of music', 'court music under elite patronage; opera is Europe\'s') },
-  'Bardic college': { south_asian: p('College of music', '"bardic" is Celtic; the house is formal musical education'), east_asian: p('College of music', 'as South Asian'), arabic: p('College of music', 'as South Asian'), mesoamerican: p('House of song', 'that world taught song and dance in its own houses of song') },
+  'Opera house': { south_asian: p('Hall of music and dance', 'music-drama and dance under elite patronage; opera is Europe\'s'), arabic: p('Hall of music', 'court music under elite patronage; opera is Europe\'s'), steppe: p('Hall of music', 'the singers of the khan\'s court; opera is Europe\'s (N-11 (c))'), mesoamerican: p('Hall of dance', 'dance under the palace\'s patronage; "House of song" is the college\'s (N-11 (c))') },
+  'Bardic college': { south_asian: p('College of music', '"bardic" is Celtic; the house is formal musical education'), east_asian: p('College of music', 'as South Asian'), arabic: p('College of music', 'as South Asian'), mesoamerican: p('House of song', 'that world taught song and dance in its own houses of song'), steppe: p('College of music', '"bard" is the Celtic word; the house is formal musical education (N-11 (c))') },
   'Gladiatorial school': { south_asian: p('Wrestling school', 'wrestlers trained for public bouts; the gladiator is Rome\'s'), east_asian: p('Martial school', 'fighters trained for public display; the gladiator is Rome\'s'), arabic: p('School of arms', 'horsemanship and arms; the gladiator is Rome\'s'), steppe: p('Wrestling school', 'wrestling at the gatherings; the gladiator is Rome\'s'), mesoamerican: p("Warriors' school", 'the young trained as warriors; the gladiator is Rome\'s') },
+  'Vintner': { south_asian: p('Palm-wine maker', 'the wine of this world is the palm\'s, not the grape\'s (N-11 (c))'), mesoamerican: p('Agave-wine maker', 'the wine of this world is the agave\'s; PROVISIONAL with the house of drink (N-11 (c))') },
+  'Workhouse': Object.fromEntries(FIVE.map((k) => [k, p('Labour house', '"workhouse" is one country\'s poor-law word; the poor work for their keep (N-11 (c))')])),
+  'Rookery': Object.fromEntries([...FIVE, ...SIX].map((k) => [k, p('Message loft', 'the catalogue\'s house is a loft of message birds; "rookery" is also one country\'s slang (N-11 (c))')])),
   'Colosseum/arena': { south_asian: p('Great arena', 'the colosseum is Rome\'s; "Arena" is a service row'), east_asian: p('Great arena', 'as South Asian'), arabic: p('Great arena', 'as South Asian'), steppe: p('Great arena', 'as South Asian'), mesoamerican: p('Great ballcourt', 'the ballcourt was that world\'s great arena') },
 });
 
@@ -111,9 +114,12 @@ const every = (cell) => Object.fromEntries(FIVE.map((k) => [k, cell]));
 export const FACES = Object.freeze({
   'the lanista': { south_asian: f('the wrestling master', ['Wrestling Master'], 'with its house, the Wrestling school'), east_asian: f('the master of arms', ['Master of Arms'], 'with its house, the Martial school'), arabic: f('the master of arms', ['Master of Arms'], 'with its house, the School of arms'), steppe: f('the wrestling master', ['Wrestling Master'], 'with its house'), mesoamerican: f('the master of youths', ['Master of Youths'], "with its house, the Warriors' school") },
   'the arena master': { mesoamerican: f('the ballcourt master', ['Ballcourt Master'], 'with its house, the Great ballcourt') },
-  'the impresario': { south_asian: f('the master of the hall', ['Master of the Hall'], 'with its house'), arabic: f('the master of the hall', ['Master of the Hall'], 'with its house') },
+  'the impresario': { south_asian: f('the master of the hall', ['Master of the Hall'], 'with its house'), arabic: f('the master of the hall', ['Master of the Hall'], 'with its house'), steppe: f('the master of the hall', ['Master of the Hall'], 'with its house'), mesoamerican: f('the master of the hall', ['Master of the Hall'], 'with its house') },
   'the college master': { mesoamerican: f('the master of song', ['Master of Song'], 'with its house, the House of song') },
-  'the alewife': { south_asian: f('the toddy seller', ['Toddy Seller'], 'with its house'), east_asian: f('the wine seller', ['Wine Seller'], 'with its house'), arabic: f('the date-wine seller', ['Date-Wine Seller'], 'with its house'), steppe: f('the koumiss maker', ['Koumiss Maker'], 'with its house'), mesoamerican: f('the pulque seller', ['Pulque Seller'], 'with its house') },
+  'the alewife': { south_asian: f('the palm-wine seller', ['Palm-Wine Seller'], 'with its house (N-11 (b))'), east_asian: f('the wine seller', ['Wine Seller'], 'with its house'), arabic: f('the date-wine seller', ['Date-Wine Seller'], 'with its house'), steppe: f("the mare's-milk seller", ["Mare's-Milk Seller"], 'with its house (N-11 (b))'), mesoamerican: f('the agave-wine seller', ['Agave-Wine Seller'], 'with its house, PROVISIONAL (N-11 (b))') },
+  'the vintner': { south_asian: f('the palm-wine maker', ['Palm-Wine Maker'], 'with its house'), mesoamerican: f('the agave-wine maker', ['Agave-Wine Maker'], 'with its house, PROVISIONAL') },
+  'the workhouse master': every(f('the labour-house master', ['Labour-House Master'], 'with its house')),
+  'the rookery boss': every(f('the loft boss', ['Boss'], 'with its house')),
   'the coaching-inn keeper': { south_asian: f('the relay-inn keeper', null, 'with its house'), east_asian: f('the relay-inn keeper', null, 'with its house'), arabic: f('the relay-inn keeper', null, 'with its house'), steppe: f('the relay-inn keeper', null, 'with its house') },
   'the doge': every(f('the first citizen', ['First Citizen'], '"doge" is one city\'s word (Venice)')),
   'the castellan': { south_asian: f('the keeper of the citadel', ['Keeper of the Citadel'], "the castle's word is Europe's (SOUTH ASIAN BUILD's U3 mechanism)"), east_asian: f('the commandant', ['Commandant'], "EA-4's register (N-8 point 7 (c))"), arabic: f('the keeper of the citadel', ['Keeper of the Citadel'], "the castle's word is Europe's"), steppe: f('the keeper of the citadel', ['Keeper of the Citadel'], "the castle's word is Europe's"), mesoamerican: f('the keeper of the citadel', ['Keeper of the Citadel'], "the castle's word is Europe's") },
@@ -157,7 +163,7 @@ const NORSE_T = 'formal sanctuaries (profile: sacredLife); the overlay\'s Godi';
 const GREEK_T = 'sanctuaries and patron cults (profile: sacredLife); the overlay\'s Hierophant';
 const CELT = '"sacred enclosures ... formal sanctuaries" (profile: sacredLife)';
 const SIX_WORSHIP = (n) => ({ germanic: p(`Churches ${n}`, OWN_CHURCH), latin: p(`Temples ${n}`, ROMAN), celtic: p(`Sacred enclosures ${n}`, CELT), norse: p(`Temples ${n}`, NORSE_T), greek: p(`Temples ${n}`, GREEK_T) });
-const WINE = p('Wine shop', 'wine, not ale, is this world\'s drink (profile: foodways)');
+const WINE = p('Wine house', 'wine, not ale, is this world\'s drink (profile: foodways); the chair\'s word for a house of drink (N-11 (b))');
 const ARENA6 = p('Great arena', 'the colosseum is Rome\'s word; "Arena" is a service row');
 const ARMS6 = p('School of arms', 'the gladiator is Rome\'s');
 export const SIX_HOUSES = Object.freeze({
@@ -184,8 +190,34 @@ const OWN_FACE = 'with its house: the profile\'s own word; the owner\'s call wit
 export const SIX_FACES = Object.freeze({
   'the lanista': { germanic: f('the fencing master', ['Fencing Master'], 'with its house, the Fencing school'), celtic: f('the master of arms', ['Master of Arms'], 'with its house'), norse: f('the master of arms', ['Master of Arms'], 'with its house'), slavic: f('the master of arms', ['Master of Arms'], 'with its house'), greek: f('the wrestling master', ['Wrestling Master'], 'with its house') },
   'the alewife': { latin: f('the wine seller', ['Wine Seller'], 'with its house'), greek: f('the wine seller', ['Wine Seller'], 'with its house') },
+  'the rookery boss': Object.fromEntries(SIX.map((k) => [k, f('the loft boss', ['Boss'], 'with its house')])),
   'the doge': { germanic: f('the first citizen', ['First Citizen'], '"doge" is one city\'s word (Venice)'), celtic: f('the first citizen', ['First Citizen'], 'as Germanic'), norse: f('the first citizen', ['First Citizen'], 'as Germanic'), slavic: f('the first citizen', ['First Citizen'], 'as Germanic'), greek: f('the first citizen', ['First Citizen'], 'as Germanic') },
   'the reeve': { germanic: f('the reeve', ['Reeve'], OWN_FACE) },
   'the dean': { germanic: f('the dean', ['Dean'], OWN_FACE) },
   'the bishop': { germanic: f('the bishop', ['Bishop'], OWN_FACE) },
 });
+
+/** N-11 point 5 (c): the houses whose name carries an office's or an estate's word take a cell OFFICE in the five, which
+ * follows that culture's office register; the six keep today's. */
+export const OFFICE_HOUSES = Object.freeze(['Mayor and council', "Lord's steward", "Lord's appointee", 'Noble governor', 'Town hall', 'City hall', 'Royal seat', 'Palace/government complex']);
+export const OFFICE_REGISTER = Object.freeze({ east_asian: 'EA-4 (N-8 point 7 (c))', south_asian: "SOUTH ASIAN BUILD 2's U3", arabic: "CULTURES MEASURE 2's", steppe: "CULTURES MEASURE 2's", mesoamerican: "CULTURES MEASURE 2's" });
+/** N-11 point 5 (f), the blend's default: the seam's label, save the Druid Circle. */
+export const BLEND_CELLS = Object.freeze({ 'Druid Circle': Object.freeze({ to: 'Grove Circle', why: 'the blend\'s default (N-11 (f)): agrees with its keeper\'s title', ruled: true }) });
+/** The word a renaming leaves or a new name denies, by family (N-11 point 5 (e)), for the scan's count of towns. */
+export const OLD_WORDS = Object.freeze([
+  [/^(Access to parish church|Parish church|Parish churches|Cathedral|Great cathedral)/, /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i],
+  [/^(Burial ground|Graveyard|Parish burial grounds|Burial grounds and charnel house|Cemetery network)$/, /\b(charnel|bones?|buri\w*|grave\w*|consecrated|coffin|tomb\w*|clergyman|congregation)\b/i],
+  [/^Druid Circle$/, /\bdruid\w*/i],
+  [/^(Alehouse|Ale house)$/, /\b(ale|alehouses?|brew\w*|barley|malt)\b/i],
+  [/^Vintner$/, /\b(grapes?|vines?|vineyards?|must)\b/i],
+  [/^Coaching inn$/, /\bcoach\w*/i],
+  [/^(Market square|Multiple market squares|Daily markets|District markets)/, /\bsquares?\b/i],
+  [/^Aqueduct or water system$/, /\baqueducts?\b/i],
+  [/^Free company hall$/, /\bfree compan\w*/i],
+  [/^Opera house$/, /\bopera\b/i],
+  [/^Bardic college$/, /\b(bard\w*|amphitheat\w*)\b/i],
+  [/^Gladiatorial school$/, /\b(gladiat\w*|arena)\b/i],
+  [/^Colosseum\/arena$/, /\b(gladiat\w*|colosseum)\b/i],
+  [/^Workhouse$/, /\bworkhouses?\b/i],
+  [/^Rookery$/, /\brook\w*\b/i],
+]);

@@ -19,7 +19,9 @@
   this seat beyond them.
 - **Written:** 04:29 UTC (begun, the five); 04:47 UTC (whole: the six, (3) to (6), the report).
 - **Pushes:** 1 `8c517991f` at 04:33 UTC (the inventory, the table for the five, the collision check; the hook exited 0;
-  the branch made on the remote). 2: this file, the report, the whole table and the reach, lines and scan tools.
+  the branch made on the remote). 2 `0cf4dbd8ed` at 04:50 UTC (the report, the whole table, the reach, lines and scan
+  tools; the hook exited 0); the close sent after it. 3: the further unit of N-11 point 5 (this file, the report's last
+  section, the table written again, `cn-blend.mjs`, the scan's counts of (d) and (e)).
 - **Messages:** 04:13 UTC by the chair's record (seated; the citation); after push 1 (the five pushed, asking nothing; the veil's particulars; the
   blend's note for SOUTH ASIAN BUILD 2's twin).
 - **A correction of my own, said aloud:** push 1's commit was first written with the chair's session in its trailer; it
@@ -46,6 +48,7 @@
 | (3) over all | DONE 04:47 UTC, exit 0 |
 | (4), (5) | DONE 04:43 UTC (the scan's second run, exit 0) |
 | (6) and the report | DONE 04:47 UTC |
+| THE FURTHER UNIT (N-11 point 5, read after the close) | (b), (c), (d), (f), (h) DONE 04:56 UTC; (e) the towns counted and judged by family; its line-by-line authoring LEFT (below) |
 
 ## THE ANSWERS, IN ONE LINE EACH (the report holds the figures and their tools)
 
@@ -81,10 +84,17 @@ carries.
 
 ## RESUME PLAN
 
-Nothing is left of the six questions. A successor that must re-take a figure starts alone from this file. From the
-repository root on this branch: `npm ci`; read COMMON-NINETEENTH and the start file on the record (`git fetch origin
-lane/chair-2026-11-08`, then `git show FETCH_HEAD:<path>`), then the record's entries newer than N-10 that name this
-seat. Scratch stands outside the repository. Then the steps of the report's APPENDIX, in order: `cn-inventory.mjs`,
-`cn-table.mjs ... TABLE.tsv all`, `cn-collisions.mjs`, `cn-reach.mjs --lines`, `cn-lines.mjs`, and `cn-scan.mjs` over
-`censusPlan('r2')` (about 90 seconds, its exit code appended to its log). A ruling that changes a word changes
-`cn-proposals.mjs` first; the table and the checks are then written again from it.
+The six questions are answered; of N-11 point 5 the units (b), (c), (d), (f) and (h) are answered in the report's last
+section. LEFT, for a successor that starts alone from this file: (e) line by line. From the repository root on this
+branch: `npm ci`; read COMMON-NINETEENTH, the start file and N-11 on the record (`git fetch origin lane/chair-2026-11-08`,
+then `git show FETCH_HEAD:<path>`), then the record's entries newer than N-11 that name this seat. Scratch stands outside
+the repository. Then:
+1. `node docs/chair/2026-12-13/nineteenth/culture-names-measure/tools/cn-table.mjs docs/chair/2026-12-13/nineteenth/culture-names-measure/TABLE.tsv all`
+   and `cn-collisions.mjs` over it (exit 0 expected);
+2. `cn-scan.mjs <TABLE.tsv> <s>/scan720b.json r2` (about 90 seconds): its `oldLineTowns` gives, per culture and renamed
+   house, the towns whose stored description or services carry the old word; `cn-lines.mjs <TABLE.tsv>` gives each line;
+3. for every line so counted, per renamed family and culture: the twin by phrase that makes it true, or WITHHELD there,
+   or the row STRUCK for that culture where no line can be made true; the South Asian cremation rungs first (their lines
+   speak of graves in every rung); the provisional Mesoamerican drink waits on CULTURES MEASURE 2;
+4. the blend: `cn-blend.mjs <TABLE.tsv> <scan of a plan of culture mixed>` once the chair rules whether a blend prints a
+   name its sources agree on.

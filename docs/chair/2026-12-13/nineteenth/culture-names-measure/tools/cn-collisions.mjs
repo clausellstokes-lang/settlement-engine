@@ -65,7 +65,7 @@ for (const k of cultures) {
     }
   }
   // (b) changed cells against every other house's key and label, the services' keys and names
-  const changed = hs.filter((r) => r.cell !== 'TODAY');
+  const changed = hs.filter((r) => r.cell !== 'TODAY' && r.cell !== 'OFFICE');
   const eq = [];
   for (const r of changed) for (const name of [r.proposed_label, r.proposed_shown]) {
     const n = lc(name);

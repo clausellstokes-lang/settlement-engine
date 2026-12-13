@@ -59,12 +59,13 @@ for (const k of cultures) {
   for (const h of houses) {
     const todayLabel = seam.institutionDisplayName(h.name);
     const todayShown = seam.institutionHouseLabel(h.name);
-    const c = (P.HOUSES[h.name] || {})[k] || (P.SIX_HOUSES?.[h.name] || {})[k];
-    const cell = c ? (c.ruled ? 'RULED' : 'PROPOSED') : 'TODAY';
+    const c = (P.HOUSES[h.name] || {})[k] || (P.SIX_HOUSES?.[h.name] || {})[k] || (k === 'mixed' ? P.BLEND_CELLS?.[h.name] : null);
+    const office = !c && Boolean(P.OFFICE_REGISTER?.[k]) && P.OFFICE_HOUSES.includes(h.name);
+    const cell = c ? (c.ruled ? 'RULED' : 'PROPOSED') : office ? 'OFFICE' : 'TODAY';
     const to = c ? c.to : todayLabel;
     const shown = c ? seam.institutionHouseLabel(c.to) : todayShown;
-    const rule = c ? (c.ruled ? 'RULED' : 'NEW') : ruleOf(h, k);
-    rows.push(['house', k, h.shelf, h.name, h.tiers.join(''), todayLabel, todayShown, cell, to, shown, rule, c ? c.why : P.RULES[rule]]);
+    const rule = c ? (c.ruled ? 'RULED' : 'NEW') : office ? 'OFFICE' : ruleOf(h, k);
+    rows.push(['house', k, h.shelf, h.name, h.tiers.join(''), todayLabel, todayShown, cell, to, shown, rule, c ? c.why : office ? `the office word follows ${P.OFFICE_REGISTER[k]} office register (N-11 (c)); today's label until it is ruled` : P.RULES[rule]]);
     tally[`${k}|${cell}`] = (tally[`${k}|${cell}`] || 0) + 1;
   }
 }

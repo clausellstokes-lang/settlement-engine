@@ -371,3 +371,46 @@ From the repository root, after `npm ci`, scratch outside the repository, in thi
 7. The blend's reading, run once by hand: `churchWordsHeld`, `titleShownIn` and `churchLineShown` over a record of
    culture `mixed` (keys germanic and latin), one of no culture, one Germanic, one `mediterranean`.
 8. `git grep` over the look's tip `5ccbf2e902` for its twins (4) (d).
+
+## THE FURTHER UNIT: THE CHAIR'S RULING ON THE FIVE (N-11 point 5), WHAT FOLLOWED
+
+The ruling reached this seat after its close and binds it as a further unit (COMMON point 12). `TABLE.tsv` is written
+again from `cn-proposals.mjs`; `cn-collisions.mjs` over it exits 0 in every culture.
+
+- **(b) THE HOUSE OF DRINK, the chair's words:** Palm-wine house, Wine house, Date-wine house, Mare's-milk house,
+  Agave-wine house (PROVISIONAL); their sellers as faces. The Latin and Greek "Wine shop" of this report takes "Wine
+  house" by the same reading.
+- **(c) JUDGED AGAIN.** Opera house: Steppe "Hall of music", Mesoamerican "Hall of dance" ("House of song" is the
+  college's). Bardic college: Steppe "College of music". Vintner: South Asian "Palm-wine maker", Mesoamerican "Agave-wine
+  maker" (PROVISIONAL with the drink); Steppe has no wine (NO COUNTERPART); Arabic and East Asian keep it (grape wine was
+  known there). Workhouse: "Labour house" in the five; the six keep it (the workhouse stood across that world). Rookery:
+  "Message loft" in all eleven: the catalogue's house is a loft of message birds, so the slang is not the catalogue's
+  sense, but the word carries it and the plain name serves. OFFICE: Mayor and council, Lord's steward, Lord's appointee,
+  Noble governor, Town hall, City hall, Royal seat, Palace/government complex take a cell OFFICE in the five, following
+  EA-4, SOUTH ASIAN BUILD 2's U3, or CULTURES MEASURE 2's register; today's label until ruled.
+- **(d) NO COUNTERPART, towns by tier** (`cn-scan.mjs`, the banked 720): Mesoamerican Cooper W1 C10 M8, Blacksmiths W2
+  C13 M8, Sawmill (commercial) C10 M6, Glassmakers C6 M7, Stable district C6 M6, Coaching inn C5 M6, Printing house W1
+  C4, Blacksmith V3, Shepherd collective T3, Dairy farmer H2 V1, Stable master V2, and one town each for the part-time
+  smith, the Caravanserai, the Pack animal trader, the Glassblower and the Sawmill; Steppe Vintner W1 C7 M15, Peat cutter
+  H2, Maltster H1; Arabic Maltster H1, Peat cutter H2; South Asian Peat cutter H1, Maltster V1; East Asian Peat cutter H1
+  V4.
+- **(e) A NAME IS BUILT WITH ITS LINES: the count of towns** (`cn-scan.mjs :: oldLineTowns`, per culture and renamed
+  house: towns whose stored description, or whose services' names and lines, carry the word the renaming leaves or the new
+  name denies). The most, by culture: South Asian Multiple market squares 23 and 23, Burial ground's services 22, Vintner's
+  description 21 (grapes), Coaching inn 19 and 15, Parish burial grounds 16 and 16, Bardic college 16, Graveyard 10 and 13;
+  East Asian Multiple market squares 26, Coaching inn 20, Bardic college 19, Gladiatorial school 12 and 15, Colosseum 14;
+  Arabic Coaching inn 12 and 7, Gladiatorial school 4 and 8, Bardic college 7; Steppe Bardic college 23, Coaching inn 22
+  and 10, Colosseum 17, Burial grounds and charnel house 16, Great cathedral 15, Gladiatorial school 11 and 14, Parish
+  burial grounds 13; Mesoamerican Multiple market squares 21, Vintner 18, Bardic college 15, the charnel rung 13. The
+  six's in `scan720b` likewise. JUDGED BY FAMILY: a twin by phrase serves where one word leaves (ale, coach, square,
+  bard, gladiator, opera, charnel, workhouse, rook, druid); the Vintner's grapes and the drink's barley take the culture's
+  own fruit in a phrase. THE SOUTH ASIAN CREMATION RUNGS are not a phrase swap: their lines speak of graves, burial and
+  consecrated ground in every rung, so each line is written whole as a twin, or the row is struck for that culture. The
+  line-by-line authoring and its proof are left to a successor (STATE's RESUME PLAN).
+- **(f) THE BLEND** (`cn-blend.mjs` over 66 fresh blends, plan `cn1-mixed-<size>-<i>`): 36 of the 55 source pairs drawn;
+  every pair of the eleven shares at least one renamed name (the Message loft alone makes it so), and the pairs that
+  share the house of worship's word are the temple cultures' (Latin, Norse, Greek, East Asian, South Asian,
+  Mesoamerican). The default of N-11 (f) is in the table: a blend prints the seam's label, the Druid Circle "Grove
+  Circle" (RULED).
+- **(h) A ROW OWED:** the rice huller the staple's U5 adds to the catalogue joins the table when it lands, its cells TODAY
+  until ruled (CN-2's walker reds until it has them).

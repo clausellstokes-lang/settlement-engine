@@ -41,8 +41,8 @@ house	south_asian	Economy	Wayside inn	H	Wayside inn	Wayside inn	TODAY	Wayside in
 house	south_asian	Economy	Travelers' inn	V	Travelers' inn	Travelers' inn	TODAY	Travelers' inn	Travelers' inn	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Economy	Inn (multiple)	W	Inn (multiple)	Inns	TODAY	Inn (multiple)	Inns	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Economy	Inns and taverns (district)	CM	Inns and taverns (district)	Inns and taverns (district)	TODAY	Inns and taverns (district)	Inns and taverns (district)	PLAIN	plain English for a function that world had; reads true and stays
-house	south_asian	Economy	Alehouse	H	Alehouse	Alehouse	PROPOSED	Toddy shop	Toddy shop	NEW	palm toddy, not barley ale, is the village drink
-house	south_asian	Economy	Ale house	V	Ale house	Ale house	PROPOSED	Toddy shop	Toddy shop	NEW	palm toddy, not barley ale, is the village drink
+house	south_asian	Economy	Alehouse	H	Alehouse	Alehouse	PROPOSED	Palm-wine house	Palm-wine house	NEW	palm wine, not barley ale, is the village drink (N-11 (b))
+house	south_asian	Economy	Ale house	V	Ale house	Ale house	PROPOSED	Palm-wine house	Palm-wine house	NEW	palm wine, not barley ale, is the village drink (N-11 (b))
 house	south_asian	Economy	Taverns (5-20)	W	Taverns (5-20)	Taverns	TODAY	Taverns (5-20)	Taverns	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Economy	Coaching inn	WCM	Coaching inn	Coaching inn	PROPOSED	Relay inn	Relay inn	NEW	horses changed on the road; the coach is another world's
 house	south_asian	Economy	Caravanserai	HVWCM	Caravanserai	Caravanserai	TODAY	Caravanserai	Caravanserai	PLAIN	plain English for a function that world had; reads true and stays
@@ -103,7 +103,7 @@ house	south_asian	Crafts	Sawmill	V	Sawmill	Sawmill	TODAY	Sawmill	Sawmill	PLAIN	p
 house	south_asian	Crafts	Sawmill (commercial)	WCM	Sawmill (commercial)	Sawmill	TODAY	Sawmill (commercial)	Sawmill	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Crafts	Brewer	V	Brewer	Brewer	TODAY	Brewer	Brewer	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Crafts	Brewery	WCM	Brewery	Brewery	TODAY	Brewery	Brewery	PLAIN	plain English for a function that world had; reads true and stays
-house	south_asian	Crafts	Vintner	WCM	Vintner	Vintner	TODAY	Vintner	Vintner	PLAIN	plain English for a function that world had; reads true and stays
+house	south_asian	Crafts	Vintner	WCM	Vintner	Vintner	PROPOSED	Palm-wine maker	Palm-wine maker	NEW	the wine of this world is the palm's, not the grape's (N-11 (c))
 house	south_asian	Crafts	Tannery	V	Tannery	Tannery	TODAY	Tannery	Tannery	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Crafts	Tanners	WCM	Tanners	Tanners	TODAY	Tanners	Tanners	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Crafts	Tanner (established)	WCM	Tanner (established)	Tanner (established)	TODAY	Tanner (established)	Tanner (established)	PLAIN	plain English for a function that world had; reads true and stays
@@ -162,21 +162,21 @@ house	south_asian	Government	Informal elder consensus	THV	Informal elder consens
 house	south_asian	Government	Head-of-household consensus	T	Head-of-household consensus	Head-of-household consensus	TODAY	Head-of-household consensus	Head-of-household consensus	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Government	Lord's reeve	T	Lord's overseer	Lord's overseer	TODAY	Lord's overseer	Lord's overseer	SEAM	the seam's neutral label (2026-09-18) already reads true in this world
 house	south_asian	Government	Household elder	T	Household elder	Household elder	TODAY	Household elder	Household elder	PLAIN	plain English for a function that world had; reads true and stays
-house	south_asian	Government	Lord's steward	HV	Lord's steward	Lord's steward	TODAY	Lord's steward	Lord's steward	PLAIN	plain English for a function that world had; reads true and stays
-house	south_asian	Government	Lord's appointee	W	Lord's appointee	Lord's appointee	TODAY	Lord's appointee	Lord's appointee	PLAIN	plain English for a function that world had; reads true and stays
-house	south_asian	Government	Noble governor	CM	Noble governor	Noble governor	TODAY	Noble governor	Noble governor	PLAIN	plain English for a function that world had; reads true and stays
+house	south_asian	Government	Lord's steward	HV	Lord's steward	Lord's steward	OFFICE	Lord's steward	Lord's steward	OFFICE	the office word follows SOUTH ASIAN BUILD 2's U3 office register (N-11 (c)); today's label until it is ruled
+house	south_asian	Government	Lord's appointee	W	Lord's appointee	Lord's appointee	OFFICE	Lord's appointee	Lord's appointee	OFFICE	the office word follows SOUTH ASIAN BUILD 2's U3 office register (N-11 (c)); today's label until it is ruled
+house	south_asian	Government	Noble governor	CM	Noble governor	Noble governor	OFFICE	Noble governor	Noble governor	OFFICE	the office word follows SOUTH ASIAN BUILD 2's U3 office register (N-11 (c)); today's label until it is ruled
 house	south_asian	Government	Village headman	HV	Village headman	Village headman	TODAY	Village headman	Village headman	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Government	Village reeve	V	Village overseer	Village overseer	TODAY	Village overseer	Village overseer	SEAM	the seam's neutral label (2026-09-18) already reads true in this world
 house	south_asian	Government	Town council	W	Town council	Town council	TODAY	Town council	Town council	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Government	City administration	CM	City administration	City administration	TODAY	City administration	City administration	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Government	Village elder	V	Village elder	Village elder	TODAY	Village elder	Village elder	PLAIN	plain English for a function that world had; reads true and stays
-house	south_asian	Government	Mayor and council	WCM	Mayor and council	Mayor and council	TODAY	Mayor and council	Mayor and council	PLAIN	plain English for a function that world had; reads true and stays
+house	south_asian	Government	Mayor and council	WCM	Mayor and council	Mayor and council	OFFICE	Mayor and council	Mayor and council	OFFICE	the office word follows SOUTH ASIAN BUILD 2's U3 office register (N-11 (c)); today's label until it is ruled
 house	south_asian	Government	Guild governance	W	Guild governance	Guild governance	TODAY	Guild governance	Guild governance	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Government	Guild consortium	CM	Guild consortium	Guild consortium	TODAY	Guild consortium	Guild consortium	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Government	Merchant oligarchy	WCM	Merchant oligarchy	Merchant oligarchy	TODAY	Merchant oligarchy	Merchant oligarchy	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Government	City-state government	CM	City-state government	City-state government	TODAY	City-state government	City-state government	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Government	Democratic assembly	CM	Democratic assembly	Democratic assembly	TODAY	Democratic assembly	Democratic assembly	PLAIN	plain English for a function that world had; reads true and stays
-house	south_asian	Government	Royal seat	CM	Royal seat	Royal seat	TODAY	Royal seat	Royal seat	PLAIN	plain English for a function that world had; reads true and stays
+house	south_asian	Government	Royal seat	CM	Royal seat	Royal seat	OFFICE	Royal seat	Royal seat	OFFICE	the office word follows SOUTH ASIAN BUILD 2's U3 office register (N-11 (c)); today's label until it is ruled
 house	south_asian	Government	Town crier	WCM	Town crier	Town crier	TODAY	Town crier	Town crier	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Infrastructure	Dwellings (1-8)	T	Dwellings (1-8)	Dwellings	TODAY	Dwellings (1-8)	Dwellings	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Infrastructure	Dwellings (5-25)	H	Dwellings (5-25)	Dwellings	TODAY	Dwellings (5-25)	Dwellings	PLAIN	plain English for a function that world had; reads true and stays
@@ -188,16 +188,16 @@ house	south_asian	Infrastructure	Water source	TH	Water source	Water source	TODAY
 house	south_asian	Infrastructure	Multiple water sources	VW	Multiple water sources	Multiple water sources	TODAY	Multiple water sources	Multiple water sources	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Infrastructure	Aqueduct or water system	C	Aqueduct or water system	Aqueduct or water system	PROPOSED	Tanks and water channels	Tanks and water channels	NEW	"tanks", "water channels" (profile: builtForm, architecturalDetails)
 house	south_asian	Infrastructure	Advanced water infrastructure	M	Advanced water infrastructure	Advanced water infrastructure	TODAY	Advanced water infrastructure	Advanced water infrastructure	PLAIN	plain English for a function that world had; reads true and stays
-house	south_asian	Infrastructure	Town hall	W	Town hall	Town hall	TODAY	Town hall	Town hall	PLAIN	plain English for a function that world had; reads true and stays
-house	south_asian	Infrastructure	City hall	CM	City hall	City hall	TODAY	City hall	City hall	PLAIN	plain English for a function that world had; reads true and stays
-house	south_asian	Infrastructure	Palace/government complex	M	Palace/government complex	Palace/government complex	TODAY	Palace/government complex	Palace/government complex	PLAIN	plain English for a function that world had; reads true and stays
+house	south_asian	Infrastructure	Town hall	W	Town hall	Town hall	OFFICE	Town hall	Town hall	OFFICE	the office word follows SOUTH ASIAN BUILD 2's U3 office register (N-11 (c)); today's label until it is ruled
+house	south_asian	Infrastructure	City hall	CM	City hall	City hall	OFFICE	City hall	City hall	OFFICE	the office word follows SOUTH ASIAN BUILD 2's U3 office register (N-11 (c)); today's label until it is ruled
+house	south_asian	Infrastructure	Palace/government complex	M	Palace/government complex	Palace/government complex	OFFICE	Palace/government complex	Palace/government complex	OFFICE	the office word follows SOUTH ASIAN BUILD 2's U3 office register (N-11 (c)); today's label until it is ruled
 house	south_asian	Infrastructure	Courthouse	W	Courthouse	Courthouse	TODAY	Courthouse	Courthouse	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Infrastructure	Multiple courthouses	C	Multiple courthouses	Multiple courthouses	TODAY	Multiple courthouses	Multiple courthouses	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Infrastructure	Multiple court buildings	M	Multiple court buildings	Multiple court buildings	TODAY	Multiple court buildings	Multiple court buildings	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Infrastructure	Small prison/stocks	W	Small prison/stocks	Small prison/stocks	TODAY	Small prison/stocks	Small prison/stocks	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Infrastructure	Large prison	C	Large prison	Large prison	TODAY	Large prison	Large prison	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Infrastructure	Massive prison	M	Massive prison	Massive prison	TODAY	Massive prison	Massive prison	PLAIN	plain English for a function that world had; reads true and stays
-house	south_asian	Infrastructure	Workhouse	WCM	Workhouse	Workhouse	TODAY	Workhouse	Workhouse	PLAIN	plain English for a function that world had; reads true and stays
+house	south_asian	Infrastructure	Workhouse	WCM	Workhouse	Workhouse	PROPOSED	Labour house	Labour house	NEW	"workhouse" is one country's poor-law word; the poor work for their keep (N-11 (c))
 house	south_asian	Infrastructure	Sewage system	CM	Sewage system	Sewage system	TODAY	Sewage system	Sewage system	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Infrastructure	Great library	M	Great library	Great library	TODAY	Great library	Great library	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Defense	Palisade	T	Palisade	Palisade	TODAY	Palisade	Palisade	PLAIN	plain English for a function that world had; reads true and stays
@@ -250,7 +250,7 @@ house	south_asian	Criminal	Thieves' guild (powerful)	M	Thieves' guild (powerful)
 house	south_asian	Criminal	Front businesses	WCM	Front businesses	Front businesses	TODAY	Front businesses	Front businesses	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Criminal	Underground network	VWCM	Underground network	Underground network	TODAY	Underground network	Underground network	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Criminal	Underground city	M	Underground city	Underground city	TODAY	Underground city	Underground city	GAME	the game's own house (magic, the exotic, adventuring, the guilds of thieves and killers); no world's word
-house	south_asian	Criminal	Rookery	WCM	Rookery	Rookery	TODAY	Rookery	Rookery	PLAIN	plain English for a function that world had; reads true and stays
+house	south_asian	Criminal	Rookery	WCM	Rookery	Rookery	PROPOSED	Message loft	Message loft	NEW	the catalogue's house is a loft of message birds; "rookery" is also one country's slang (N-11 (c))
 house	south_asian	Criminal	Whisper market	CM	Whisper market	Whisper market	TODAY	Whisper market	Whisper market	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Criminal	Black market	C	Black market	Black market	TODAY	Black market	Black market	PLAIN	plain English for a function that world had; reads true and stays
 house	south_asian	Criminal	Black market bazaar	M	Black market bazaar	Black market bazaar	TODAY	Black market bazaar	Black market bazaar	PLAIN	plain English for a function that world had; reads true and stays
@@ -323,8 +323,8 @@ house	east_asian	Economy	Wayside inn	H	Wayside inn	Wayside inn	TODAY	Wayside inn
 house	east_asian	Economy	Travelers' inn	V	Travelers' inn	Travelers' inn	TODAY	Travelers' inn	Travelers' inn	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Economy	Inn (multiple)	W	Inn (multiple)	Inns	TODAY	Inn (multiple)	Inns	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Economy	Inns and taverns (district)	CM	Inns and taverns (district)	Inns and taverns (district)	TODAY	Inns and taverns (district)	Inns and taverns (district)	PLAIN	plain English for a function that world had; reads true and stays
-house	east_asian	Economy	Alehouse	H	Alehouse	Alehouse	PROPOSED	Wine shop	Wine shop	NEW	rice wine, not barley ale, is sold by the cup
-house	east_asian	Economy	Ale house	V	Ale house	Ale house	PROPOSED	Wine shop	Wine shop	NEW	rice wine, not barley ale, is sold by the cup
+house	east_asian	Economy	Alehouse	H	Alehouse	Alehouse	PROPOSED	Wine house	Wine house	NEW	rice wine by the cup; "Wine shop" read as a seller of bottles (N-11 (b))
+house	east_asian	Economy	Ale house	V	Ale house	Ale house	PROPOSED	Wine house	Wine house	NEW	rice wine by the cup; "Wine shop" read as a seller of bottles (N-11 (b))
 house	east_asian	Economy	Taverns (5-20)	W	Taverns (5-20)	Taverns	TODAY	Taverns (5-20)	Taverns	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Economy	Coaching inn	WCM	Coaching inn	Coaching inn	PROPOSED	Relay inn	Relay inn	NEW	horses changed on the road; the coach is another world's
 house	east_asian	Economy	Caravanserai	HVWCM	Caravanserai	Caravanserai	TODAY	Caravanserai	Caravanserai	PLAIN	plain English for a function that world had; reads true and stays
@@ -444,21 +444,21 @@ house	east_asian	Government	Informal elder consensus	THV	Informal elder consensu
 house	east_asian	Government	Head-of-household consensus	T	Head-of-household consensus	Head-of-household consensus	TODAY	Head-of-household consensus	Head-of-household consensus	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Government	Lord's reeve	T	Lord's overseer	Lord's overseer	TODAY	Lord's overseer	Lord's overseer	SEAM	the seam's neutral label (2026-09-18) already reads true in this world
 house	east_asian	Government	Household elder	T	Household elder	Household elder	TODAY	Household elder	Household elder	PLAIN	plain English for a function that world had; reads true and stays
-house	east_asian	Government	Lord's steward	HV	Lord's steward	Lord's steward	TODAY	Lord's steward	Lord's steward	PLAIN	plain English for a function that world had; reads true and stays
-house	east_asian	Government	Lord's appointee	W	Lord's appointee	Lord's appointee	TODAY	Lord's appointee	Lord's appointee	PLAIN	plain English for a function that world had; reads true and stays
-house	east_asian	Government	Noble governor	CM	Noble governor	Noble governor	TODAY	Noble governor	Noble governor	PLAIN	plain English for a function that world had; reads true and stays
+house	east_asian	Government	Lord's steward	HV	Lord's steward	Lord's steward	OFFICE	Lord's steward	Lord's steward	OFFICE	the office word follows EA-4 (N-8 point 7 (c)) office register (N-11 (c)); today's label until it is ruled
+house	east_asian	Government	Lord's appointee	W	Lord's appointee	Lord's appointee	OFFICE	Lord's appointee	Lord's appointee	OFFICE	the office word follows EA-4 (N-8 point 7 (c)) office register (N-11 (c)); today's label until it is ruled
+house	east_asian	Government	Noble governor	CM	Noble governor	Noble governor	OFFICE	Noble governor	Noble governor	OFFICE	the office word follows EA-4 (N-8 point 7 (c)) office register (N-11 (c)); today's label until it is ruled
 house	east_asian	Government	Village headman	HV	Village headman	Village headman	TODAY	Village headman	Village headman	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Government	Village reeve	V	Village overseer	Village overseer	TODAY	Village overseer	Village overseer	SEAM	the seam's neutral label (2026-09-18) already reads true in this world
 house	east_asian	Government	Town council	W	Town council	Town council	TODAY	Town council	Town council	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Government	City administration	CM	City administration	City administration	TODAY	City administration	City administration	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Government	Village elder	V	Village elder	Village elder	TODAY	Village elder	Village elder	PLAIN	plain English for a function that world had; reads true and stays
-house	east_asian	Government	Mayor and council	WCM	Mayor and council	Mayor and council	TODAY	Mayor and council	Mayor and council	PLAIN	plain English for a function that world had; reads true and stays
+house	east_asian	Government	Mayor and council	WCM	Mayor and council	Mayor and council	OFFICE	Mayor and council	Mayor and council	OFFICE	the office word follows EA-4 (N-8 point 7 (c)) office register (N-11 (c)); today's label until it is ruled
 house	east_asian	Government	Guild governance	W	Guild governance	Guild governance	TODAY	Guild governance	Guild governance	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Government	Guild consortium	CM	Guild consortium	Guild consortium	TODAY	Guild consortium	Guild consortium	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Government	Merchant oligarchy	WCM	Merchant oligarchy	Merchant oligarchy	TODAY	Merchant oligarchy	Merchant oligarchy	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Government	City-state government	CM	City-state government	City-state government	TODAY	City-state government	City-state government	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Government	Democratic assembly	CM	Democratic assembly	Democratic assembly	TODAY	Democratic assembly	Democratic assembly	PLAIN	plain English for a function that world had; reads true and stays
-house	east_asian	Government	Royal seat	CM	Royal seat	Royal seat	TODAY	Royal seat	Royal seat	PLAIN	plain English for a function that world had; reads true and stays
+house	east_asian	Government	Royal seat	CM	Royal seat	Royal seat	OFFICE	Royal seat	Royal seat	OFFICE	the office word follows EA-4 (N-8 point 7 (c)) office register (N-11 (c)); today's label until it is ruled
 house	east_asian	Government	Town crier	WCM	Town crier	Town crier	TODAY	Town crier	Town crier	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Infrastructure	Dwellings (1-8)	T	Dwellings (1-8)	Dwellings	TODAY	Dwellings (1-8)	Dwellings	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Infrastructure	Dwellings (5-25)	H	Dwellings (5-25)	Dwellings	TODAY	Dwellings (5-25)	Dwellings	PLAIN	plain English for a function that world had; reads true and stays
@@ -470,16 +470,16 @@ house	east_asian	Infrastructure	Water source	TH	Water source	Water source	TODAY	
 house	east_asian	Infrastructure	Multiple water sources	VW	Multiple water sources	Multiple water sources	TODAY	Multiple water sources	Multiple water sources	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Infrastructure	Aqueduct or water system	C	Aqueduct or water system	Aqueduct or water system	TODAY	Aqueduct or water system	Aqueduct or water system	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Infrastructure	Advanced water infrastructure	M	Advanced water infrastructure	Advanced water infrastructure	TODAY	Advanced water infrastructure	Advanced water infrastructure	PLAIN	plain English for a function that world had; reads true and stays
-house	east_asian	Infrastructure	Town hall	W	Town hall	Town hall	TODAY	Town hall	Town hall	PLAIN	plain English for a function that world had; reads true and stays
-house	east_asian	Infrastructure	City hall	CM	City hall	City hall	TODAY	City hall	City hall	PLAIN	plain English for a function that world had; reads true and stays
-house	east_asian	Infrastructure	Palace/government complex	M	Palace/government complex	Palace/government complex	TODAY	Palace/government complex	Palace/government complex	PLAIN	plain English for a function that world had; reads true and stays
+house	east_asian	Infrastructure	Town hall	W	Town hall	Town hall	OFFICE	Town hall	Town hall	OFFICE	the office word follows EA-4 (N-8 point 7 (c)) office register (N-11 (c)); today's label until it is ruled
+house	east_asian	Infrastructure	City hall	CM	City hall	City hall	OFFICE	City hall	City hall	OFFICE	the office word follows EA-4 (N-8 point 7 (c)) office register (N-11 (c)); today's label until it is ruled
+house	east_asian	Infrastructure	Palace/government complex	M	Palace/government complex	Palace/government complex	OFFICE	Palace/government complex	Palace/government complex	OFFICE	the office word follows EA-4 (N-8 point 7 (c)) office register (N-11 (c)); today's label until it is ruled
 house	east_asian	Infrastructure	Courthouse	W	Courthouse	Courthouse	TODAY	Courthouse	Courthouse	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Infrastructure	Multiple courthouses	C	Multiple courthouses	Multiple courthouses	TODAY	Multiple courthouses	Multiple courthouses	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Infrastructure	Multiple court buildings	M	Multiple court buildings	Multiple court buildings	TODAY	Multiple court buildings	Multiple court buildings	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Infrastructure	Small prison/stocks	W	Small prison/stocks	Small prison/stocks	TODAY	Small prison/stocks	Small prison/stocks	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Infrastructure	Large prison	C	Large prison	Large prison	TODAY	Large prison	Large prison	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Infrastructure	Massive prison	M	Massive prison	Massive prison	TODAY	Massive prison	Massive prison	PLAIN	plain English for a function that world had; reads true and stays
-house	east_asian	Infrastructure	Workhouse	WCM	Workhouse	Workhouse	TODAY	Workhouse	Workhouse	PLAIN	plain English for a function that world had; reads true and stays
+house	east_asian	Infrastructure	Workhouse	WCM	Workhouse	Workhouse	PROPOSED	Labour house	Labour house	NEW	"workhouse" is one country's poor-law word; the poor work for their keep (N-11 (c))
 house	east_asian	Infrastructure	Sewage system	CM	Sewage system	Sewage system	TODAY	Sewage system	Sewage system	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Infrastructure	Great library	M	Great library	Great library	TODAY	Great library	Great library	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Defense	Palisade	T	Palisade	Palisade	TODAY	Palisade	Palisade	PLAIN	plain English for a function that world had; reads true and stays
@@ -532,7 +532,7 @@ house	east_asian	Criminal	Thieves' guild (powerful)	M	Thieves' guild (powerful)	
 house	east_asian	Criminal	Front businesses	WCM	Front businesses	Front businesses	TODAY	Front businesses	Front businesses	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Criminal	Underground network	VWCM	Underground network	Underground network	TODAY	Underground network	Underground network	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Criminal	Underground city	M	Underground city	Underground city	TODAY	Underground city	Underground city	GAME	the game's own house (magic, the exotic, adventuring, the guilds of thieves and killers); no world's word
-house	east_asian	Criminal	Rookery	WCM	Rookery	Rookery	TODAY	Rookery	Rookery	PLAIN	plain English for a function that world had; reads true and stays
+house	east_asian	Criminal	Rookery	WCM	Rookery	Rookery	PROPOSED	Message loft	Message loft	NEW	the catalogue's house is a loft of message birds; "rookery" is also one country's slang (N-11 (c))
 house	east_asian	Criminal	Whisper market	CM	Whisper market	Whisper market	TODAY	Whisper market	Whisper market	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Criminal	Black market	C	Black market	Black market	TODAY	Black market	Black market	PLAIN	plain English for a function that world had; reads true and stays
 house	east_asian	Criminal	Black market bazaar	M	Black market bazaar	Black market bazaar	TODAY	Black market bazaar	Black market bazaar	PLAIN	plain English for a function that world had; reads true and stays
@@ -605,8 +605,8 @@ house	arabic	Economy	Wayside inn	H	Wayside inn	Wayside inn	TODAY	Wayside inn	Way
 house	arabic	Economy	Travelers' inn	V	Travelers' inn	Travelers' inn	TODAY	Travelers' inn	Travelers' inn	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Economy	Inn (multiple)	W	Inn (multiple)	Inns	TODAY	Inn (multiple)	Inns	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Economy	Inns and taverns (district)	CM	Inns and taverns (district)	Inns and taverns (district)	TODAY	Inns and taverns (district)	Inns and taverns (district)	PLAIN	plain English for a function that world had; reads true and stays
-house	arabic	Economy	Alehouse	H	Alehouse	Alehouse	PROPOSED	Date-wine house	Date-wine house	NEW	a home-fermented drink of dates (profile: foodways, dates); ale is another world's
-house	arabic	Economy	Ale house	V	Ale house	Ale house	PROPOSED	Date-wine house	Date-wine house	NEW	a home-fermented drink of dates (profile: foodways, dates); ale is another world's
+house	arabic	Economy	Alehouse	H	Alehouse	Alehouse	PROPOSED	Date-wine house	Date-wine house	NEW	a home-fermented drink of dates (profile: foodways, dates); kept at N-11 (b)
+house	arabic	Economy	Ale house	V	Ale house	Ale house	PROPOSED	Date-wine house	Date-wine house	NEW	a home-fermented drink of dates (profile: foodways, dates); kept at N-11 (b)
 house	arabic	Economy	Taverns (5-20)	W	Taverns (5-20)	Taverns	TODAY	Taverns (5-20)	Taverns	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Economy	Coaching inn	WCM	Coaching inn	Coaching inn	PROPOSED	Relay inn	Relay inn	NEW	horses changed on the road; the coach is another world's
 house	arabic	Economy	Caravanserai	HVWCM	Caravanserai	Caravanserai	TODAY	Caravanserai	Caravanserai	PLAIN	plain English for a function that world had; reads true and stays
@@ -726,21 +726,21 @@ house	arabic	Government	Informal elder consensus	THV	Informal elder consensus	In
 house	arabic	Government	Head-of-household consensus	T	Head-of-household consensus	Head-of-household consensus	TODAY	Head-of-household consensus	Head-of-household consensus	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Government	Lord's reeve	T	Lord's overseer	Lord's overseer	TODAY	Lord's overseer	Lord's overseer	SEAM	the seam's neutral label (2026-09-18) already reads true in this world
 house	arabic	Government	Household elder	T	Household elder	Household elder	TODAY	Household elder	Household elder	PLAIN	plain English for a function that world had; reads true and stays
-house	arabic	Government	Lord's steward	HV	Lord's steward	Lord's steward	TODAY	Lord's steward	Lord's steward	PLAIN	plain English for a function that world had; reads true and stays
-house	arabic	Government	Lord's appointee	W	Lord's appointee	Lord's appointee	TODAY	Lord's appointee	Lord's appointee	PLAIN	plain English for a function that world had; reads true and stays
-house	arabic	Government	Noble governor	CM	Noble governor	Noble governor	TODAY	Noble governor	Noble governor	PLAIN	plain English for a function that world had; reads true and stays
+house	arabic	Government	Lord's steward	HV	Lord's steward	Lord's steward	OFFICE	Lord's steward	Lord's steward	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
+house	arabic	Government	Lord's appointee	W	Lord's appointee	Lord's appointee	OFFICE	Lord's appointee	Lord's appointee	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
+house	arabic	Government	Noble governor	CM	Noble governor	Noble governor	OFFICE	Noble governor	Noble governor	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
 house	arabic	Government	Village headman	HV	Village headman	Village headman	TODAY	Village headman	Village headman	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Government	Village reeve	V	Village overseer	Village overseer	TODAY	Village overseer	Village overseer	SEAM	the seam's neutral label (2026-09-18) already reads true in this world
 house	arabic	Government	Town council	W	Town council	Town council	TODAY	Town council	Town council	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Government	City administration	CM	City administration	City administration	TODAY	City administration	City administration	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Government	Village elder	V	Village elder	Village elder	TODAY	Village elder	Village elder	PLAIN	plain English for a function that world had; reads true and stays
-house	arabic	Government	Mayor and council	WCM	Mayor and council	Mayor and council	TODAY	Mayor and council	Mayor and council	PLAIN	plain English for a function that world had; reads true and stays
+house	arabic	Government	Mayor and council	WCM	Mayor and council	Mayor and council	OFFICE	Mayor and council	Mayor and council	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
 house	arabic	Government	Guild governance	W	Guild governance	Guild governance	TODAY	Guild governance	Guild governance	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Government	Guild consortium	CM	Guild consortium	Guild consortium	TODAY	Guild consortium	Guild consortium	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Government	Merchant oligarchy	WCM	Merchant oligarchy	Merchant oligarchy	TODAY	Merchant oligarchy	Merchant oligarchy	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Government	City-state government	CM	City-state government	City-state government	TODAY	City-state government	City-state government	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Government	Democratic assembly	CM	Democratic assembly	Democratic assembly	TODAY	Democratic assembly	Democratic assembly	PLAIN	plain English for a function that world had; reads true and stays
-house	arabic	Government	Royal seat	CM	Royal seat	Royal seat	TODAY	Royal seat	Royal seat	PLAIN	plain English for a function that world had; reads true and stays
+house	arabic	Government	Royal seat	CM	Royal seat	Royal seat	OFFICE	Royal seat	Royal seat	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
 house	arabic	Government	Town crier	WCM	Town crier	Town crier	TODAY	Town crier	Town crier	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Infrastructure	Dwellings (1-8)	T	Dwellings (1-8)	Dwellings	TODAY	Dwellings (1-8)	Dwellings	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Infrastructure	Dwellings (5-25)	H	Dwellings (5-25)	Dwellings	TODAY	Dwellings (5-25)	Dwellings	PLAIN	plain English for a function that world had; reads true and stays
@@ -752,16 +752,16 @@ house	arabic	Infrastructure	Water source	TH	Water source	Water source	TODAY	Wate
 house	arabic	Infrastructure	Multiple water sources	VW	Multiple water sources	Multiple water sources	TODAY	Multiple water sources	Multiple water sources	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Infrastructure	Aqueduct or water system	C	Aqueduct or water system	Aqueduct or water system	PROPOSED	Water channels and cisterns	Water channels and cisterns	NEW	"managed water points", "waterworks" (profile: builtForm, scope)
 house	arabic	Infrastructure	Advanced water infrastructure	M	Advanced water infrastructure	Advanced water infrastructure	TODAY	Advanced water infrastructure	Advanced water infrastructure	PLAIN	plain English for a function that world had; reads true and stays
-house	arabic	Infrastructure	Town hall	W	Town hall	Town hall	TODAY	Town hall	Town hall	PLAIN	plain English for a function that world had; reads true and stays
-house	arabic	Infrastructure	City hall	CM	City hall	City hall	TODAY	City hall	City hall	PLAIN	plain English for a function that world had; reads true and stays
-house	arabic	Infrastructure	Palace/government complex	M	Palace/government complex	Palace/government complex	TODAY	Palace/government complex	Palace/government complex	PLAIN	plain English for a function that world had; reads true and stays
+house	arabic	Infrastructure	Town hall	W	Town hall	Town hall	OFFICE	Town hall	Town hall	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
+house	arabic	Infrastructure	City hall	CM	City hall	City hall	OFFICE	City hall	City hall	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
+house	arabic	Infrastructure	Palace/government complex	M	Palace/government complex	Palace/government complex	OFFICE	Palace/government complex	Palace/government complex	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
 house	arabic	Infrastructure	Courthouse	W	Courthouse	Courthouse	TODAY	Courthouse	Courthouse	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Infrastructure	Multiple courthouses	C	Multiple courthouses	Multiple courthouses	TODAY	Multiple courthouses	Multiple courthouses	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Infrastructure	Multiple court buildings	M	Multiple court buildings	Multiple court buildings	TODAY	Multiple court buildings	Multiple court buildings	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Infrastructure	Small prison/stocks	W	Small prison/stocks	Small prison/stocks	TODAY	Small prison/stocks	Small prison/stocks	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Infrastructure	Large prison	C	Large prison	Large prison	TODAY	Large prison	Large prison	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Infrastructure	Massive prison	M	Massive prison	Massive prison	TODAY	Massive prison	Massive prison	PLAIN	plain English for a function that world had; reads true and stays
-house	arabic	Infrastructure	Workhouse	WCM	Workhouse	Workhouse	TODAY	Workhouse	Workhouse	PLAIN	plain English for a function that world had; reads true and stays
+house	arabic	Infrastructure	Workhouse	WCM	Workhouse	Workhouse	PROPOSED	Labour house	Labour house	NEW	"workhouse" is one country's poor-law word; the poor work for their keep (N-11 (c))
 house	arabic	Infrastructure	Sewage system	CM	Sewage system	Sewage system	TODAY	Sewage system	Sewage system	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Infrastructure	Great library	M	Great library	Great library	TODAY	Great library	Great library	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Defense	Palisade	T	Palisade	Palisade	TODAY	Palisade	Palisade	PLAIN	plain English for a function that world had; reads true and stays
@@ -814,7 +814,7 @@ house	arabic	Criminal	Thieves' guild (powerful)	M	Thieves' guild (powerful)	Thie
 house	arabic	Criminal	Front businesses	WCM	Front businesses	Front businesses	TODAY	Front businesses	Front businesses	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Criminal	Underground network	VWCM	Underground network	Underground network	TODAY	Underground network	Underground network	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Criminal	Underground city	M	Underground city	Underground city	TODAY	Underground city	Underground city	GAME	the game's own house (magic, the exotic, adventuring, the guilds of thieves and killers); no world's word
-house	arabic	Criminal	Rookery	WCM	Rookery	Rookery	TODAY	Rookery	Rookery	PLAIN	plain English for a function that world had; reads true and stays
+house	arabic	Criminal	Rookery	WCM	Rookery	Rookery	PROPOSED	Message loft	Message loft	NEW	the catalogue's house is a loft of message birds; "rookery" is also one country's slang (N-11 (c))
 house	arabic	Criminal	Whisper market	CM	Whisper market	Whisper market	TODAY	Whisper market	Whisper market	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Criminal	Black market	C	Black market	Black market	TODAY	Black market	Black market	PLAIN	plain English for a function that world had; reads true and stays
 house	arabic	Criminal	Black market bazaar	M	Black market bazaar	Black market bazaar	TODAY	Black market bazaar	Black market bazaar	PLAIN	plain English for a function that world had; reads true and stays
@@ -887,8 +887,8 @@ house	steppe	Economy	Wayside inn	H	Wayside inn	Wayside inn	TODAY	Wayside inn	Way
 house	steppe	Economy	Travelers' inn	V	Travelers' inn	Travelers' inn	TODAY	Travelers' inn	Travelers' inn	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Economy	Inn (multiple)	W	Inn (multiple)	Inns	TODAY	Inn (multiple)	Inns	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Economy	Inns and taverns (district)	CM	Inns and taverns (district)	Inns and taverns (district)	TODAY	Inns and taverns (district)	Inns and taverns (district)	PLAIN	plain English for a function that world had; reads true and stays
-house	steppe	Economy	Alehouse	H	Alehouse	Alehouse	PROPOSED	Koumiss house	Koumiss house	NEW	fermented mare's milk (profile: foodways, fermented drinks)
-house	steppe	Economy	Ale house	V	Ale house	Ale house	PROPOSED	Koumiss house	Koumiss house	NEW	fermented mare's milk (profile: foodways, fermented drinks)
+house	steppe	Economy	Alehouse	H	Alehouse	Alehouse	PROPOSED	Mare's-milk house	Mare's-milk house	NEW	the culture's lines say "fermented mare's milk" (N-11 (b))
+house	steppe	Economy	Ale house	V	Ale house	Ale house	PROPOSED	Mare's-milk house	Mare's-milk house	NEW	the culture's lines say "fermented mare's milk" (N-11 (b))
 house	steppe	Economy	Taverns (5-20)	W	Taverns (5-20)	Taverns	TODAY	Taverns (5-20)	Taverns	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Economy	Coaching inn	WCM	Coaching inn	Coaching inn	PROPOSED	Relay inn	Relay inn	NEW	horses changed on the road; the coach is another world's
 house	steppe	Economy	Caravanserai	HVWCM	Caravanserai	Caravanserai	TODAY	Caravanserai	Caravanserai	PLAIN	plain English for a function that world had; reads true and stays
@@ -1008,21 +1008,21 @@ house	steppe	Government	Informal elder consensus	THV	Informal elder consensus	In
 house	steppe	Government	Head-of-household consensus	T	Head-of-household consensus	Head-of-household consensus	TODAY	Head-of-household consensus	Head-of-household consensus	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Government	Lord's reeve	T	Lord's overseer	Lord's overseer	TODAY	Lord's overseer	Lord's overseer	SEAM	the seam's neutral label (2026-09-18) already reads true in this world
 house	steppe	Government	Household elder	T	Household elder	Household elder	TODAY	Household elder	Household elder	PLAIN	plain English for a function that world had; reads true and stays
-house	steppe	Government	Lord's steward	HV	Lord's steward	Lord's steward	TODAY	Lord's steward	Lord's steward	PLAIN	plain English for a function that world had; reads true and stays
-house	steppe	Government	Lord's appointee	W	Lord's appointee	Lord's appointee	TODAY	Lord's appointee	Lord's appointee	PLAIN	plain English for a function that world had; reads true and stays
-house	steppe	Government	Noble governor	CM	Noble governor	Noble governor	TODAY	Noble governor	Noble governor	PLAIN	plain English for a function that world had; reads true and stays
+house	steppe	Government	Lord's steward	HV	Lord's steward	Lord's steward	OFFICE	Lord's steward	Lord's steward	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
+house	steppe	Government	Lord's appointee	W	Lord's appointee	Lord's appointee	OFFICE	Lord's appointee	Lord's appointee	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
+house	steppe	Government	Noble governor	CM	Noble governor	Noble governor	OFFICE	Noble governor	Noble governor	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
 house	steppe	Government	Village headman	HV	Village headman	Village headman	TODAY	Village headman	Village headman	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Government	Village reeve	V	Village overseer	Village overseer	TODAY	Village overseer	Village overseer	SEAM	the seam's neutral label (2026-09-18) already reads true in this world
 house	steppe	Government	Town council	W	Town council	Town council	TODAY	Town council	Town council	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Government	City administration	CM	City administration	City administration	TODAY	City administration	City administration	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Government	Village elder	V	Village elder	Village elder	TODAY	Village elder	Village elder	PLAIN	plain English for a function that world had; reads true and stays
-house	steppe	Government	Mayor and council	WCM	Mayor and council	Mayor and council	TODAY	Mayor and council	Mayor and council	PLAIN	plain English for a function that world had; reads true and stays
+house	steppe	Government	Mayor and council	WCM	Mayor and council	Mayor and council	OFFICE	Mayor and council	Mayor and council	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
 house	steppe	Government	Guild governance	W	Guild governance	Guild governance	TODAY	Guild governance	Guild governance	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Government	Guild consortium	CM	Guild consortium	Guild consortium	TODAY	Guild consortium	Guild consortium	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Government	Merchant oligarchy	WCM	Merchant oligarchy	Merchant oligarchy	TODAY	Merchant oligarchy	Merchant oligarchy	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Government	City-state government	CM	City-state government	City-state government	TODAY	City-state government	City-state government	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Government	Democratic assembly	CM	Democratic assembly	Democratic assembly	TODAY	Democratic assembly	Democratic assembly	PLAIN	plain English for a function that world had; reads true and stays
-house	steppe	Government	Royal seat	CM	Royal seat	Royal seat	TODAY	Royal seat	Royal seat	PLAIN	plain English for a function that world had; reads true and stays
+house	steppe	Government	Royal seat	CM	Royal seat	Royal seat	OFFICE	Royal seat	Royal seat	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
 house	steppe	Government	Town crier	WCM	Town crier	Town crier	TODAY	Town crier	Town crier	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Infrastructure	Dwellings (1-8)	T	Dwellings (1-8)	Dwellings	TODAY	Dwellings (1-8)	Dwellings	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Infrastructure	Dwellings (5-25)	H	Dwellings (5-25)	Dwellings	TODAY	Dwellings (5-25)	Dwellings	PLAIN	plain English for a function that world had; reads true and stays
@@ -1034,16 +1034,16 @@ house	steppe	Infrastructure	Water source	TH	Water source	Water source	TODAY	Wate
 house	steppe	Infrastructure	Multiple water sources	VW	Multiple water sources	Multiple water sources	TODAY	Multiple water sources	Multiple water sources	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Infrastructure	Aqueduct or water system	C	Aqueduct or water system	Aqueduct or water system	TODAY	Aqueduct or water system	Aqueduct or water system	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Infrastructure	Advanced water infrastructure	M	Advanced water infrastructure	Advanced water infrastructure	TODAY	Advanced water infrastructure	Advanced water infrastructure	PLAIN	plain English for a function that world had; reads true and stays
-house	steppe	Infrastructure	Town hall	W	Town hall	Town hall	TODAY	Town hall	Town hall	PLAIN	plain English for a function that world had; reads true and stays
-house	steppe	Infrastructure	City hall	CM	City hall	City hall	TODAY	City hall	City hall	PLAIN	plain English for a function that world had; reads true and stays
-house	steppe	Infrastructure	Palace/government complex	M	Palace/government complex	Palace/government complex	TODAY	Palace/government complex	Palace/government complex	PLAIN	plain English for a function that world had; reads true and stays
+house	steppe	Infrastructure	Town hall	W	Town hall	Town hall	OFFICE	Town hall	Town hall	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
+house	steppe	Infrastructure	City hall	CM	City hall	City hall	OFFICE	City hall	City hall	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
+house	steppe	Infrastructure	Palace/government complex	M	Palace/government complex	Palace/government complex	OFFICE	Palace/government complex	Palace/government complex	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
 house	steppe	Infrastructure	Courthouse	W	Courthouse	Courthouse	TODAY	Courthouse	Courthouse	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Infrastructure	Multiple courthouses	C	Multiple courthouses	Multiple courthouses	TODAY	Multiple courthouses	Multiple courthouses	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Infrastructure	Multiple court buildings	M	Multiple court buildings	Multiple court buildings	TODAY	Multiple court buildings	Multiple court buildings	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Infrastructure	Small prison/stocks	W	Small prison/stocks	Small prison/stocks	TODAY	Small prison/stocks	Small prison/stocks	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Infrastructure	Large prison	C	Large prison	Large prison	TODAY	Large prison	Large prison	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Infrastructure	Massive prison	M	Massive prison	Massive prison	TODAY	Massive prison	Massive prison	PLAIN	plain English for a function that world had; reads true and stays
-house	steppe	Infrastructure	Workhouse	WCM	Workhouse	Workhouse	TODAY	Workhouse	Workhouse	PLAIN	plain English for a function that world had; reads true and stays
+house	steppe	Infrastructure	Workhouse	WCM	Workhouse	Workhouse	PROPOSED	Labour house	Labour house	NEW	"workhouse" is one country's poor-law word; the poor work for their keep (N-11 (c))
 house	steppe	Infrastructure	Sewage system	CM	Sewage system	Sewage system	TODAY	Sewage system	Sewage system	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Infrastructure	Great library	M	Great library	Great library	TODAY	Great library	Great library	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Defense	Palisade	T	Palisade	Palisade	TODAY	Palisade	Palisade	PLAIN	plain English for a function that world had; reads true and stays
@@ -1096,7 +1096,7 @@ house	steppe	Criminal	Thieves' guild (powerful)	M	Thieves' guild (powerful)	Thie
 house	steppe	Criminal	Front businesses	WCM	Front businesses	Front businesses	TODAY	Front businesses	Front businesses	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Criminal	Underground network	VWCM	Underground network	Underground network	TODAY	Underground network	Underground network	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Criminal	Underground city	M	Underground city	Underground city	TODAY	Underground city	Underground city	GAME	the game's own house (magic, the exotic, adventuring, the guilds of thieves and killers); no world's word
-house	steppe	Criminal	Rookery	WCM	Rookery	Rookery	TODAY	Rookery	Rookery	PLAIN	plain English for a function that world had; reads true and stays
+house	steppe	Criminal	Rookery	WCM	Rookery	Rookery	PROPOSED	Message loft	Message loft	NEW	the catalogue's house is a loft of message birds; "rookery" is also one country's slang (N-11 (c))
 house	steppe	Criminal	Whisper market	CM	Whisper market	Whisper market	TODAY	Whisper market	Whisper market	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Criminal	Black market	C	Black market	Black market	TODAY	Black market	Black market	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Criminal	Black market bazaar	M	Black market bazaar	Black market bazaar	TODAY	Black market bazaar	Black market bazaar	PLAIN	plain English for a function that world had; reads true and stays
@@ -1108,8 +1108,8 @@ house	steppe	Entertainment	Village musician	V	Village musician	Village musician	
 house	steppe	Entertainment	Traveling performers	W	Traveling performers	Traveling performers	TODAY	Traveling performers	Traveling performers	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Entertainment	Theaters	WC	Theaters	Theaters	TODAY	Theaters	Theaters	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Entertainment	Multiple theaters	M	Multiple theaters	Multiple theaters	TODAY	Multiple theaters	Multiple theaters	PLAIN	plain English for a function that world had; reads true and stays
-house	steppe	Entertainment	Opera house	M	Opera house	Opera house	TODAY	Opera house	Opera house	PLAIN	plain English for a function that world had; reads true and stays
-house	steppe	Entertainment	Bardic college	CM	Bardic college	Bardic college	TODAY	Bardic college	Bardic college	PLAIN	plain English for a function that world had; reads true and stays
+house	steppe	Entertainment	Opera house	M	Opera house	Opera house	PROPOSED	Hall of music	Hall of music	NEW	the singers of the khan's court; opera is Europe's (N-11 (c))
+house	steppe	Entertainment	Bardic college	CM	Bardic college	Bardic college	PROPOSED	College of music	College of music	NEW	"bard" is the Celtic word; the house is formal musical education (N-11 (c))
 house	steppe	Entertainment	Gambling den	W	Gambling den	Gambling den	TODAY	Gambling den	Gambling den	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Entertainment	Gambling halls	C	Gambling halls	Gambling halls	TODAY	Gambling halls	Gambling halls	PLAIN	plain English for a function that world had; reads true and stays
 house	steppe	Entertainment	Gambling district	M	Gambling district	Gambling district	TODAY	Gambling district	Gambling district	PLAIN	plain English for a function that world had; reads true and stays
@@ -1169,8 +1169,8 @@ house	mesoamerican	Economy	Wayside inn	H	Wayside inn	Wayside inn	TODAY	Wayside i
 house	mesoamerican	Economy	Travelers' inn	V	Travelers' inn	Travelers' inn	TODAY	Travelers' inn	Travelers' inn	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Economy	Inn (multiple)	W	Inn (multiple)	Inns	TODAY	Inn (multiple)	Inns	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Economy	Inns and taverns (district)	CM	Inns and taverns (district)	Inns and taverns (district)	TODAY	Inns and taverns (district)	Inns and taverns (district)	PLAIN	plain English for a function that world had; reads true and stays
-house	mesoamerican	Economy	Alehouse	H	Alehouse	Alehouse	PROPOSED	Pulque house	Pulque house	NEW	fermented agave sap is that world's drink
-house	mesoamerican	Economy	Ale house	V	Ale house	Ale house	PROPOSED	Pulque house	Pulque house	NEW	fermented agave sap is that world's drink
+house	mesoamerican	Economy	Alehouse	H	Alehouse	Alehouse	PROPOSED	Agave-wine house	Agave-wine house	NEW	PROVISIONAL on CULTURES MEASURE 2's word for that world's drink (N-11 (b))
+house	mesoamerican	Economy	Ale house	V	Ale house	Ale house	PROPOSED	Agave-wine house	Agave-wine house	NEW	PROVISIONAL on CULTURES MEASURE 2's word for that world's drink (N-11 (b))
 house	mesoamerican	Economy	Taverns (5-20)	W	Taverns (5-20)	Taverns	TODAY	Taverns (5-20)	Taverns	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Economy	Coaching inn	WCM	Coaching inn	Coaching inn	TODAY	Coaching inn	Coaching inn	NOCOUNTER	no counterpart in that world; keeps the neutral name (the house standing there is a roster question, named, not a name)
 house	mesoamerican	Economy	Caravanserai	HVWCM	Caravanserai	Caravanserai	TODAY	Caravanserai	Caravanserai	NOCOUNTER	no counterpart in that world; keeps the neutral name (the house standing there is a roster question, named, not a name)
@@ -1231,7 +1231,7 @@ house	mesoamerican	Crafts	Sawmill	V	Sawmill	Sawmill	TODAY	Sawmill	Sawmill	NOCOUN
 house	mesoamerican	Crafts	Sawmill (commercial)	WCM	Sawmill (commercial)	Sawmill	TODAY	Sawmill (commercial)	Sawmill	NOCOUNTER	no counterpart in that world; keeps the neutral name (the house standing there is a roster question, named, not a name)
 house	mesoamerican	Crafts	Brewer	V	Brewer	Brewer	TODAY	Brewer	Brewer	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Crafts	Brewery	WCM	Brewery	Brewery	TODAY	Brewery	Brewery	PLAIN	plain English for a function that world had; reads true and stays
-house	mesoamerican	Crafts	Vintner	WCM	Vintner	Vintner	TODAY	Vintner	Vintner	NOCOUNTER	no counterpart in that world; keeps the neutral name (the house standing there is a roster question, named, not a name)
+house	mesoamerican	Crafts	Vintner	WCM	Vintner	Vintner	PROPOSED	Agave-wine maker	Agave-wine maker	NEW	the wine of this world is the agave's; PROVISIONAL with the house of drink (N-11 (c))
 house	mesoamerican	Crafts	Tannery	V	Tannery	Tannery	TODAY	Tannery	Tannery	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Crafts	Tanners	WCM	Tanners	Tanners	TODAY	Tanners	Tanners	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Crafts	Tanner (established)	WCM	Tanner (established)	Tanner (established)	TODAY	Tanner (established)	Tanner (established)	PLAIN	plain English for a function that world had; reads true and stays
@@ -1290,21 +1290,21 @@ house	mesoamerican	Government	Informal elder consensus	THV	Informal elder consen
 house	mesoamerican	Government	Head-of-household consensus	T	Head-of-household consensus	Head-of-household consensus	TODAY	Head-of-household consensus	Head-of-household consensus	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Government	Lord's reeve	T	Lord's overseer	Lord's overseer	TODAY	Lord's overseer	Lord's overseer	SEAM	the seam's neutral label (2026-09-18) already reads true in this world
 house	mesoamerican	Government	Household elder	T	Household elder	Household elder	TODAY	Household elder	Household elder	PLAIN	plain English for a function that world had; reads true and stays
-house	mesoamerican	Government	Lord's steward	HV	Lord's steward	Lord's steward	TODAY	Lord's steward	Lord's steward	PLAIN	plain English for a function that world had; reads true and stays
-house	mesoamerican	Government	Lord's appointee	W	Lord's appointee	Lord's appointee	TODAY	Lord's appointee	Lord's appointee	PLAIN	plain English for a function that world had; reads true and stays
-house	mesoamerican	Government	Noble governor	CM	Noble governor	Noble governor	TODAY	Noble governor	Noble governor	PLAIN	plain English for a function that world had; reads true and stays
+house	mesoamerican	Government	Lord's steward	HV	Lord's steward	Lord's steward	OFFICE	Lord's steward	Lord's steward	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
+house	mesoamerican	Government	Lord's appointee	W	Lord's appointee	Lord's appointee	OFFICE	Lord's appointee	Lord's appointee	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
+house	mesoamerican	Government	Noble governor	CM	Noble governor	Noble governor	OFFICE	Noble governor	Noble governor	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
 house	mesoamerican	Government	Village headman	HV	Village headman	Village headman	TODAY	Village headman	Village headman	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Government	Village reeve	V	Village overseer	Village overseer	TODAY	Village overseer	Village overseer	SEAM	the seam's neutral label (2026-09-18) already reads true in this world
 house	mesoamerican	Government	Town council	W	Town council	Town council	TODAY	Town council	Town council	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Government	City administration	CM	City administration	City administration	TODAY	City administration	City administration	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Government	Village elder	V	Village elder	Village elder	TODAY	Village elder	Village elder	PLAIN	plain English for a function that world had; reads true and stays
-house	mesoamerican	Government	Mayor and council	WCM	Mayor and council	Mayor and council	TODAY	Mayor and council	Mayor and council	PLAIN	plain English for a function that world had; reads true and stays
+house	mesoamerican	Government	Mayor and council	WCM	Mayor and council	Mayor and council	OFFICE	Mayor and council	Mayor and council	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
 house	mesoamerican	Government	Guild governance	W	Guild governance	Guild governance	TODAY	Guild governance	Guild governance	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Government	Guild consortium	CM	Guild consortium	Guild consortium	TODAY	Guild consortium	Guild consortium	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Government	Merchant oligarchy	WCM	Merchant oligarchy	Merchant oligarchy	TODAY	Merchant oligarchy	Merchant oligarchy	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Government	City-state government	CM	City-state government	City-state government	TODAY	City-state government	City-state government	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Government	Democratic assembly	CM	Democratic assembly	Democratic assembly	TODAY	Democratic assembly	Democratic assembly	PLAIN	plain English for a function that world had; reads true and stays
-house	mesoamerican	Government	Royal seat	CM	Royal seat	Royal seat	TODAY	Royal seat	Royal seat	PLAIN	plain English for a function that world had; reads true and stays
+house	mesoamerican	Government	Royal seat	CM	Royal seat	Royal seat	OFFICE	Royal seat	Royal seat	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
 house	mesoamerican	Government	Town crier	WCM	Town crier	Town crier	TODAY	Town crier	Town crier	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Infrastructure	Dwellings (1-8)	T	Dwellings (1-8)	Dwellings	TODAY	Dwellings (1-8)	Dwellings	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Infrastructure	Dwellings (5-25)	H	Dwellings (5-25)	Dwellings	TODAY	Dwellings (5-25)	Dwellings	PLAIN	plain English for a function that world had; reads true and stays
@@ -1316,16 +1316,16 @@ house	mesoamerican	Infrastructure	Water source	TH	Water source	Water source	TODA
 house	mesoamerican	Infrastructure	Multiple water sources	VW	Multiple water sources	Multiple water sources	TODAY	Multiple water sources	Multiple water sources	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Infrastructure	Aqueduct or water system	C	Aqueduct or water system	Aqueduct or water system	TODAY	Aqueduct or water system	Aqueduct or water system	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Infrastructure	Advanced water infrastructure	M	Advanced water infrastructure	Advanced water infrastructure	TODAY	Advanced water infrastructure	Advanced water infrastructure	PLAIN	plain English for a function that world had; reads true and stays
-house	mesoamerican	Infrastructure	Town hall	W	Town hall	Town hall	TODAY	Town hall	Town hall	PLAIN	plain English for a function that world had; reads true and stays
-house	mesoamerican	Infrastructure	City hall	CM	City hall	City hall	TODAY	City hall	City hall	PLAIN	plain English for a function that world had; reads true and stays
-house	mesoamerican	Infrastructure	Palace/government complex	M	Palace/government complex	Palace/government complex	TODAY	Palace/government complex	Palace/government complex	PLAIN	plain English for a function that world had; reads true and stays
+house	mesoamerican	Infrastructure	Town hall	W	Town hall	Town hall	OFFICE	Town hall	Town hall	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
+house	mesoamerican	Infrastructure	City hall	CM	City hall	City hall	OFFICE	City hall	City hall	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
+house	mesoamerican	Infrastructure	Palace/government complex	M	Palace/government complex	Palace/government complex	OFFICE	Palace/government complex	Palace/government complex	OFFICE	the office word follows CULTURES MEASURE 2's office register (N-11 (c)); today's label until it is ruled
 house	mesoamerican	Infrastructure	Courthouse	W	Courthouse	Courthouse	TODAY	Courthouse	Courthouse	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Infrastructure	Multiple courthouses	C	Multiple courthouses	Multiple courthouses	TODAY	Multiple courthouses	Multiple courthouses	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Infrastructure	Multiple court buildings	M	Multiple court buildings	Multiple court buildings	TODAY	Multiple court buildings	Multiple court buildings	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Infrastructure	Small prison/stocks	W	Small prison/stocks	Small prison/stocks	TODAY	Small prison/stocks	Small prison/stocks	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Infrastructure	Large prison	C	Large prison	Large prison	TODAY	Large prison	Large prison	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Infrastructure	Massive prison	M	Massive prison	Massive prison	TODAY	Massive prison	Massive prison	PLAIN	plain English for a function that world had; reads true and stays
-house	mesoamerican	Infrastructure	Workhouse	WCM	Workhouse	Workhouse	TODAY	Workhouse	Workhouse	PLAIN	plain English for a function that world had; reads true and stays
+house	mesoamerican	Infrastructure	Workhouse	WCM	Workhouse	Workhouse	PROPOSED	Labour house	Labour house	NEW	"workhouse" is one country's poor-law word; the poor work for their keep (N-11 (c))
 house	mesoamerican	Infrastructure	Sewage system	CM	Sewage system	Sewage system	TODAY	Sewage system	Sewage system	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Infrastructure	Great library	M	Great library	Great library	TODAY	Great library	Great library	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Defense	Palisade	T	Palisade	Palisade	TODAY	Palisade	Palisade	PLAIN	plain English for a function that world had; reads true and stays
@@ -1378,7 +1378,7 @@ house	mesoamerican	Criminal	Thieves' guild (powerful)	M	Thieves' guild (powerful
 house	mesoamerican	Criminal	Front businesses	WCM	Front businesses	Front businesses	TODAY	Front businesses	Front businesses	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Criminal	Underground network	VWCM	Underground network	Underground network	TODAY	Underground network	Underground network	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Criminal	Underground city	M	Underground city	Underground city	TODAY	Underground city	Underground city	GAME	the game's own house (magic, the exotic, adventuring, the guilds of thieves and killers); no world's word
-house	mesoamerican	Criminal	Rookery	WCM	Rookery	Rookery	TODAY	Rookery	Rookery	PLAIN	plain English for a function that world had; reads true and stays
+house	mesoamerican	Criminal	Rookery	WCM	Rookery	Rookery	PROPOSED	Message loft	Message loft	NEW	the catalogue's house is a loft of message birds; "rookery" is also one country's slang (N-11 (c))
 house	mesoamerican	Criminal	Whisper market	CM	Whisper market	Whisper market	TODAY	Whisper market	Whisper market	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Criminal	Black market	C	Black market	Black market	TODAY	Black market	Black market	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Criminal	Black market bazaar	M	Black market bazaar	Black market bazaar	TODAY	Black market bazaar	Black market bazaar	PLAIN	plain English for a function that world had; reads true and stays
@@ -1390,7 +1390,7 @@ house	mesoamerican	Entertainment	Village musician	V	Village musician	Village mus
 house	mesoamerican	Entertainment	Traveling performers	W	Traveling performers	Traveling performers	TODAY	Traveling performers	Traveling performers	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Entertainment	Theaters	WC	Theaters	Theaters	TODAY	Theaters	Theaters	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Entertainment	Multiple theaters	M	Multiple theaters	Multiple theaters	TODAY	Multiple theaters	Multiple theaters	PLAIN	plain English for a function that world had; reads true and stays
-house	mesoamerican	Entertainment	Opera house	M	Opera house	Opera house	TODAY	Opera house	Opera house	PLAIN	plain English for a function that world had; reads true and stays
+house	mesoamerican	Entertainment	Opera house	M	Opera house	Opera house	PROPOSED	Hall of dance	Hall of dance	NEW	dance under the palace's patronage; "House of song" is the college's (N-11 (c))
 house	mesoamerican	Entertainment	Bardic college	CM	Bardic college	Bardic college	PROPOSED	House of song	House of song	NEW	that world taught song and dance in its own houses of song
 house	mesoamerican	Entertainment	Gambling den	W	Gambling den	Gambling den	TODAY	Gambling den	Gambling den	PLAIN	plain English for a function that world had; reads true and stays
 house	mesoamerican	Entertainment	Gambling halls	C	Gambling halls	Gambling halls	TODAY	Gambling halls	Gambling halls	PLAIN	plain English for a function that world had; reads true and stays
@@ -1660,7 +1660,7 @@ house	germanic	Criminal	Thieves' guild (powerful)	M	Thieves' guild (powerful)	Th
 house	germanic	Criminal	Front businesses	WCM	Front businesses	Front businesses	TODAY	Front businesses	Front businesses	PLAIN	plain English for a function that world had; reads true and stays
 house	germanic	Criminal	Underground network	VWCM	Underground network	Underground network	TODAY	Underground network	Underground network	PLAIN	plain English for a function that world had; reads true and stays
 house	germanic	Criminal	Underground city	M	Underground city	Underground city	TODAY	Underground city	Underground city	GAME	the game's own house (magic, the exotic, adventuring, the guilds of thieves and killers); no world's word
-house	germanic	Criminal	Rookery	WCM	Rookery	Rookery	TODAY	Rookery	Rookery	PLAIN	plain English for a function that world had; reads true and stays
+house	germanic	Criminal	Rookery	WCM	Rookery	Rookery	PROPOSED	Message loft	Message loft	NEW	the catalogue's house is a loft of message birds; "rookery" is also one country's slang (N-11 (c))
 house	germanic	Criminal	Whisper market	CM	Whisper market	Whisper market	TODAY	Whisper market	Whisper market	PLAIN	plain English for a function that world had; reads true and stays
 house	germanic	Criminal	Black market	C	Black market	Black market	TODAY	Black market	Black market	PLAIN	plain English for a function that world had; reads true and stays
 house	germanic	Criminal	Black market bazaar	M	Black market bazaar	Black market bazaar	TODAY	Black market bazaar	Black market bazaar	PLAIN	plain English for a function that world had; reads true and stays
@@ -1733,8 +1733,8 @@ house	latin	Economy	Wayside inn	H	Wayside inn	Wayside inn	TODAY	Wayside inn	Ways
 house	latin	Economy	Travelers' inn	V	Travelers' inn	Travelers' inn	TODAY	Travelers' inn	Travelers' inn	PLAIN	plain English for a function that world had; reads true and stays
 house	latin	Economy	Inn (multiple)	W	Inn (multiple)	Inns	TODAY	Inn (multiple)	Inns	PLAIN	plain English for a function that world had; reads true and stays
 house	latin	Economy	Inns and taverns (district)	CM	Inns and taverns (district)	Inns and taverns (district)	TODAY	Inns and taverns (district)	Inns and taverns (district)	PLAIN	plain English for a function that world had; reads true and stays
-house	latin	Economy	Alehouse	H	Alehouse	Alehouse	PROPOSED	Wine shop	Wine shop	NEW	wine, not ale, is this world's drink (profile: foodways)
-house	latin	Economy	Ale house	V	Ale house	Ale house	PROPOSED	Wine shop	Wine shop	NEW	wine, not ale, is this world's drink (profile: foodways)
+house	latin	Economy	Alehouse	H	Alehouse	Alehouse	PROPOSED	Wine house	Wine house	NEW	wine, not ale, is this world's drink (profile: foodways); the chair's word for a house of drink (N-11 (b))
+house	latin	Economy	Ale house	V	Ale house	Ale house	PROPOSED	Wine house	Wine house	NEW	wine, not ale, is this world's drink (profile: foodways); the chair's word for a house of drink (N-11 (b))
 house	latin	Economy	Taverns (5-20)	W	Taverns (5-20)	Taverns	TODAY	Taverns (5-20)	Taverns	PLAIN	plain English for a function that world had; reads true and stays
 house	latin	Economy	Coaching inn	WCM	Coaching inn	Coaching inn	TODAY	Coaching inn	Coaching inn	PLAIN	plain English for a function that world had; reads true and stays
 house	latin	Economy	Caravanserai	HVWCM	Caravanserai	Caravanserai	TODAY	Caravanserai	Caravanserai	PLAIN	plain English for a function that world had; reads true and stays
@@ -1942,7 +1942,7 @@ house	latin	Criminal	Thieves' guild (powerful)	M	Thieves' guild (powerful)	Thiev
 house	latin	Criminal	Front businesses	WCM	Front businesses	Front businesses	TODAY	Front businesses	Front businesses	PLAIN	plain English for a function that world had; reads true and stays
 house	latin	Criminal	Underground network	VWCM	Underground network	Underground network	TODAY	Underground network	Underground network	PLAIN	plain English for a function that world had; reads true and stays
 house	latin	Criminal	Underground city	M	Underground city	Underground city	TODAY	Underground city	Underground city	GAME	the game's own house (magic, the exotic, adventuring, the guilds of thieves and killers); no world's word
-house	latin	Criminal	Rookery	WCM	Rookery	Rookery	TODAY	Rookery	Rookery	PLAIN	plain English for a function that world had; reads true and stays
+house	latin	Criminal	Rookery	WCM	Rookery	Rookery	PROPOSED	Message loft	Message loft	NEW	the catalogue's house is a loft of message birds; "rookery" is also one country's slang (N-11 (c))
 house	latin	Criminal	Whisper market	CM	Whisper market	Whisper market	TODAY	Whisper market	Whisper market	PLAIN	plain English for a function that world had; reads true and stays
 house	latin	Criminal	Black market	C	Black market	Black market	TODAY	Black market	Black market	PLAIN	plain English for a function that world had; reads true and stays
 house	latin	Criminal	Black market bazaar	M	Black market bazaar	Black market bazaar	TODAY	Black market bazaar	Black market bazaar	PLAIN	plain English for a function that world had; reads true and stays
@@ -2224,7 +2224,7 @@ house	celtic	Criminal	Thieves' guild (powerful)	M	Thieves' guild (powerful)	Thie
 house	celtic	Criminal	Front businesses	WCM	Front businesses	Front businesses	TODAY	Front businesses	Front businesses	PLAIN	plain English for a function that world had; reads true and stays
 house	celtic	Criminal	Underground network	VWCM	Underground network	Underground network	TODAY	Underground network	Underground network	PLAIN	plain English for a function that world had; reads true and stays
 house	celtic	Criminal	Underground city	M	Underground city	Underground city	TODAY	Underground city	Underground city	GAME	the game's own house (magic, the exotic, adventuring, the guilds of thieves and killers); no world's word
-house	celtic	Criminal	Rookery	WCM	Rookery	Rookery	TODAY	Rookery	Rookery	PLAIN	plain English for a function that world had; reads true and stays
+house	celtic	Criminal	Rookery	WCM	Rookery	Rookery	PROPOSED	Message loft	Message loft	NEW	the catalogue's house is a loft of message birds; "rookery" is also one country's slang (N-11 (c))
 house	celtic	Criminal	Whisper market	CM	Whisper market	Whisper market	TODAY	Whisper market	Whisper market	PLAIN	plain English for a function that world had; reads true and stays
 house	celtic	Criminal	Black market	C	Black market	Black market	TODAY	Black market	Black market	PLAIN	plain English for a function that world had; reads true and stays
 house	celtic	Criminal	Black market bazaar	M	Black market bazaar	Black market bazaar	TODAY	Black market bazaar	Black market bazaar	PLAIN	plain English for a function that world had; reads true and stays
@@ -2506,7 +2506,7 @@ house	norse	Criminal	Thieves' guild (powerful)	M	Thieves' guild (powerful)	Thiev
 house	norse	Criminal	Front businesses	WCM	Front businesses	Front businesses	TODAY	Front businesses	Front businesses	PLAIN	plain English for a function that world had; reads true and stays
 house	norse	Criminal	Underground network	VWCM	Underground network	Underground network	TODAY	Underground network	Underground network	PLAIN	plain English for a function that world had; reads true and stays
 house	norse	Criminal	Underground city	M	Underground city	Underground city	TODAY	Underground city	Underground city	GAME	the game's own house (magic, the exotic, adventuring, the guilds of thieves and killers); no world's word
-house	norse	Criminal	Rookery	WCM	Rookery	Rookery	TODAY	Rookery	Rookery	PLAIN	plain English for a function that world had; reads true and stays
+house	norse	Criminal	Rookery	WCM	Rookery	Rookery	PROPOSED	Message loft	Message loft	NEW	the catalogue's house is a loft of message birds; "rookery" is also one country's slang (N-11 (c))
 house	norse	Criminal	Whisper market	CM	Whisper market	Whisper market	TODAY	Whisper market	Whisper market	PLAIN	plain English for a function that world had; reads true and stays
 house	norse	Criminal	Black market	C	Black market	Black market	TODAY	Black market	Black market	PLAIN	plain English for a function that world had; reads true and stays
 house	norse	Criminal	Black market bazaar	M	Black market bazaar	Black market bazaar	TODAY	Black market bazaar	Black market bazaar	PLAIN	plain English for a function that world had; reads true and stays
@@ -2788,7 +2788,7 @@ house	slavic	Criminal	Thieves' guild (powerful)	M	Thieves' guild (powerful)	Thie
 house	slavic	Criminal	Front businesses	WCM	Front businesses	Front businesses	TODAY	Front businesses	Front businesses	PLAIN	plain English for a function that world had; reads true and stays
 house	slavic	Criminal	Underground network	VWCM	Underground network	Underground network	TODAY	Underground network	Underground network	PLAIN	plain English for a function that world had; reads true and stays
 house	slavic	Criminal	Underground city	M	Underground city	Underground city	TODAY	Underground city	Underground city	GAME	the game's own house (magic, the exotic, adventuring, the guilds of thieves and killers); no world's word
-house	slavic	Criminal	Rookery	WCM	Rookery	Rookery	TODAY	Rookery	Rookery	PLAIN	plain English for a function that world had; reads true and stays
+house	slavic	Criminal	Rookery	WCM	Rookery	Rookery	PROPOSED	Message loft	Message loft	NEW	the catalogue's house is a loft of message birds; "rookery" is also one country's slang (N-11 (c))
 house	slavic	Criminal	Whisper market	CM	Whisper market	Whisper market	TODAY	Whisper market	Whisper market	PLAIN	plain English for a function that world had; reads true and stays
 house	slavic	Criminal	Black market	C	Black market	Black market	TODAY	Black market	Black market	PLAIN	plain English for a function that world had; reads true and stays
 house	slavic	Criminal	Black market bazaar	M	Black market bazaar	Black market bazaar	TODAY	Black market bazaar	Black market bazaar	PLAIN	plain English for a function that world had; reads true and stays
@@ -2861,8 +2861,8 @@ house	greek	Economy	Wayside inn	H	Wayside inn	Wayside inn	TODAY	Wayside inn	Ways
 house	greek	Economy	Travelers' inn	V	Travelers' inn	Travelers' inn	TODAY	Travelers' inn	Travelers' inn	PLAIN	plain English for a function that world had; reads true and stays
 house	greek	Economy	Inn (multiple)	W	Inn (multiple)	Inns	TODAY	Inn (multiple)	Inns	PLAIN	plain English for a function that world had; reads true and stays
 house	greek	Economy	Inns and taverns (district)	CM	Inns and taverns (district)	Inns and taverns (district)	TODAY	Inns and taverns (district)	Inns and taverns (district)	PLAIN	plain English for a function that world had; reads true and stays
-house	greek	Economy	Alehouse	H	Alehouse	Alehouse	PROPOSED	Wine shop	Wine shop	NEW	wine, not ale, is this world's drink (profile: foodways)
-house	greek	Economy	Ale house	V	Ale house	Ale house	PROPOSED	Wine shop	Wine shop	NEW	wine, not ale, is this world's drink (profile: foodways)
+house	greek	Economy	Alehouse	H	Alehouse	Alehouse	PROPOSED	Wine house	Wine house	NEW	wine, not ale, is this world's drink (profile: foodways); the chair's word for a house of drink (N-11 (b))
+house	greek	Economy	Ale house	V	Ale house	Ale house	PROPOSED	Wine house	Wine house	NEW	wine, not ale, is this world's drink (profile: foodways); the chair's word for a house of drink (N-11 (b))
 house	greek	Economy	Taverns (5-20)	W	Taverns (5-20)	Taverns	TODAY	Taverns (5-20)	Taverns	PLAIN	plain English for a function that world had; reads true and stays
 house	greek	Economy	Coaching inn	WCM	Coaching inn	Coaching inn	TODAY	Coaching inn	Coaching inn	PLAIN	plain English for a function that world had; reads true and stays
 house	greek	Economy	Caravanserai	HVWCM	Caravanserai	Caravanserai	TODAY	Caravanserai	Caravanserai	PLAIN	plain English for a function that world had; reads true and stays
@@ -3070,7 +3070,7 @@ house	greek	Criminal	Thieves' guild (powerful)	M	Thieves' guild (powerful)	Thiev
 house	greek	Criminal	Front businesses	WCM	Front businesses	Front businesses	TODAY	Front businesses	Front businesses	PLAIN	plain English for a function that world had; reads true and stays
 house	greek	Criminal	Underground network	VWCM	Underground network	Underground network	TODAY	Underground network	Underground network	PLAIN	plain English for a function that world had; reads true and stays
 house	greek	Criminal	Underground city	M	Underground city	Underground city	TODAY	Underground city	Underground city	GAME	the game's own house (magic, the exotic, adventuring, the guilds of thieves and killers); no world's word
-house	greek	Criminal	Rookery	WCM	Rookery	Rookery	TODAY	Rookery	Rookery	PLAIN	plain English for a function that world had; reads true and stays
+house	greek	Criminal	Rookery	WCM	Rookery	Rookery	PROPOSED	Message loft	Message loft	NEW	the catalogue's house is a loft of message birds; "rookery" is also one country's slang (N-11 (c))
 house	greek	Criminal	Whisper market	CM	Whisper market	Whisper market	TODAY	Whisper market	Whisper market	PLAIN	plain English for a function that world had; reads true and stays
 house	greek	Criminal	Black market	C	Black market	Black market	TODAY	Black market	Black market	PLAIN	plain English for a function that world had; reads true and stays
 house	greek	Criminal	Black market bazaar	M	Black market bazaar	Black market bazaar	TODAY	Black market bazaar	Black market bazaar	PLAIN	plain English for a function that world had; reads true and stays
@@ -3540,7 +3540,7 @@ house	mixed	Religious	Major hospital	C	Major hospital	Major hospital	TODAY	Major
 house	mixed	Religious	Hospital network	M	Hospital network	Hospital network	TODAY	Hospital network	Hospital network	BLEND	a blended town prints the seam's label (N-8 point 4 (a)); see the report on the leaf's gate, which reads a blend as one of the five
 house	mixed	Religious	Almshouse	WCM	Almshouse	Almshouse	TODAY	Almshouse	Almshouse	BLEND	a blended town prints the seam's label (N-8 point 4 (a)); see the report on the leaf's gate, which reads a blend as one of the five
 house	mixed	Religious	Foundling home	WCM	Foundling home	Foundling home	TODAY	Foundling home	Foundling home	BLEND	a blended town prints the seam's label (N-8 point 4 (a)); see the report on the leaf's gate, which reads a blend as one of the five
-house	mixed	Religious	Druid Circle	V	Druid Circle	Druid Circle	TODAY	Druid Circle	Druid Circle	BLEND	a blended town prints the seam's label (N-8 point 4 (a)); see the report on the leaf's gate, which reads a blend as one of the five
+house	mixed	Religious	Druid Circle	V	Druid Circle	Druid Circle	RULED	Grove Circle	Grove Circle	RULED	the blend's default (N-11 (f)): agrees with its keeper's title
 house	mixed	Religious	Elder Grove Council	WCM	Elder Grove Council	Elder Grove Council	TODAY	Elder Grove Council	Elder Grove Council	BLEND	a blended town prints the seam's label (N-8 point 4 (a)); see the report on the leaf's gate, which reads a blend as one of the five
 house	mixed	Government	Informal elder consensus	THV	Informal elder consensus	Informal elder consensus	TODAY	Informal elder consensus	Informal elder consensus	BLEND	a blended town prints the seam's label (N-8 point 4 (a)); see the report on the leaf's gate, which reads a blend as one of the five
 house	mixed	Government	Head-of-household consensus	T	Head-of-household consensus	Head-of-household consensus	TODAY	Head-of-household consensus	Head-of-household consensus	BLEND	a blended town prints the seam's label (N-8 point 4 (a)); see the report on the leaf's gate, which reads a blend as one of the five
@@ -3667,7 +3667,7 @@ house	mixed	Exotic	Airship docking (high magic)	M	Airship docking (high magic)	A
 house	mixed	Exotic	Message network (high magic)	M	Message network (high magic)	Message network	TODAY	Message network (high magic)	Message network	BLEND	a blended town prints the seam's label (N-8 point 4 (a)); see the report on the leaf's gate, which reads a blend as one of the five
 face	south_asian	Religious	the abbot	Monastery or friary	the head monk | Head Monk	the head monk | Head Monk	TODAY	the head monk | Head Monk	the head monk | Head Monk	ELSEWHERE	U1's overlay and door (Head Monk, Head Nun), ruled
 face	south_asian	Crafts	the alchemist	Alchemist shop; Alchemist quarter	the alchemist | Alchemist	the alchemist | Alchemist	TODAY	the alchemist | Alchemist	the alchemist | Alchemist	PLAIN	plain English for a function that world had; reads true and stays
-face	south_asian	Economy	the alewife	Alehouse; Ale house	the brewster | Brewster	the brewster | Brewster	PROPOSED	the toddy seller | Toddy Seller	the toddy seller | Toddy Seller	NEW	with its house
+face	south_asian	Economy	the alewife	Alehouse; Ale house	the brewster | Brewster	the brewster | Brewster	PROPOSED	the palm-wine seller | Palm-Wine Seller	the palm-wine seller | Palm-Wine Seller	NEW	with its house (N-11 (b))
 face	south_asian	Religious	the almoner	Almshouse	the almoner | Almoner	the almoner | Almoner	TODAY	the almoner | Almoner	the almoner | Almoner	PLAIN	plain English for a function that world had; reads true and stays
 face	south_asian	Crafts	the apothecary	Apothecary; Apothecary (established); Apothecary district	the apothecary | Apothecary	the apothecary | Apothecary	TODAY	the apothecary | Apothecary	the apothecary | Apothecary	PLAIN	plain English for a function that world had; reads true and stays
 face	south_asian	Religious	the archdruid	Druid Circle	the grove keeper | Grove Keeper	the grove keeper | Grove Keeper	TODAY	the grove keeper | Grove Keeper	the grove keeper | Grove Keeper	ELSEWHERE	U1's overlay and door (Grove Keeper), ruled
@@ -3805,7 +3805,7 @@ face	south_asian	Infrastructure	the prison warden	Large prison; Massive prison	t
 face	south_asian	Economy	the quarry master	Stone quarry	the quarry master | Quarrymaster	the quarry master | Quarrymaster	TODAY	the quarry master | Quarrymaster	the quarry master | Quarrymaster	PLAIN	plain English for a function that world had; reads true and stays
 face	south_asian	Government	the reeve	Lord's reeve; Village reeve	the overseer | Overseer	the overseer | Overseer	TODAY	the overseer | Overseer	the overseer | Overseer	PLAIN	plain English for a function that world had; reads true and stays
 face	south_asian	Criminal	the ringleader	Kidnapping ring	the ringleader | Ringleader	the ringleader | Ringleader	TODAY	the ringleader | Ringleader	the ringleader | Ringleader	PLAIN	plain English for a function that world had; reads true and stays
-face	south_asian	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	TODAY	the rookery boss | Boss	the rookery boss | Boss	PLAIN	plain English for a function that world had; reads true and stays
+face	south_asian	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	PROPOSED	the loft boss | Boss	the loft boss | Boss	NEW	with its house
 face	south_asian	Crafts	the ropemaker	Ropemaker	the ropemaker | Ropemaker	the ropemaker | Ropemaker	TODAY	the ropemaker | Ropemaker	the ropemaker | Ropemaker	PLAIN	plain English for a function that world had; reads true and stays
 face	south_asian	Adventuring	the sage	Sage's quarter	the sage | Sage	the sage | Sage	TODAY	the sage | Sage	the sage | Sage	PLAIN	plain English for a function that world had; reads true and stays
 face	south_asian	Economy	the salt master	Salt works	the salt master | Saltmaster	the salt master | Saltmaster	TODAY	the salt master | Saltmaster	the salt master | Saltmaster	PLAIN	plain English for a function that world had; reads true and stays
@@ -3836,7 +3836,7 @@ face	south_asian	Criminal	the trafficker	Human trafficking network	the trafficke
 face	south_asian	Entertainment	the troupe leader	Traveling performers	the troupe leader | Troupe Leader	the troupe leader | Troupe Leader	TODAY	the troupe leader | Troupe Leader	the troupe leader | Troupe Leader	PLAIN	plain English for a function that world had; reads true and stays
 face	south_asian	Criminal	the undercity boss	Underground city	the undercity boss | Boss	the undercity boss | Boss	TODAY	the undercity boss | Boss	the undercity boss | Boss	PLAIN	plain English for a function that world had; reads true and stays
 face	south_asian	Government	the village elder	Village elder	the village elder | Elder	the village elder | Elder	TODAY	the village elder | Elder	the village elder | Elder	PLAIN	plain English for a function that world had; reads true and stays
-face	south_asian	Crafts	the vintner	Vintner	the vintner | Vintner	the vintner | Vintner	TODAY	the vintner | Vintner	the vintner | Vintner	PLAIN	plain English for a function that world had; reads true and stays
+face	south_asian	Crafts	the vintner	Vintner	the vintner | Vintner	the vintner | Vintner	PROPOSED	the palm-wine maker | Palm-Wine Maker	the palm-wine maker | Palm-Wine Maker	NEW	with its house
 face	south_asian	Defense	the warden	Warden's Lodge	the warden | Warden	the warden | Warden	TODAY	the warden | Warden	the warden | Warden	PLAIN	plain English for a function that world had; reads true and stays
 face	south_asian	Economy	the warehouse factor	Merchant warehouses; Warehouse district	the warehouse factor | Factor	the warehouse factor | Factor	TODAY	the warehouse factor | Factor	the warehouse factor | Factor	PLAIN	plain English for a function that world had; reads true and stays
 face	south_asian	Defense	the watch captain	Town watch	the watch captain | Captain	the watch captain | Captain	TODAY	the watch captain | Captain	the watch captain | Captain	PLAIN	plain English for a function that world had; reads true and stays
@@ -3849,7 +3849,7 @@ face	south_asian	Criminal	the whisper broker	Whisper market	the whisper broker |
 face	south_asian	Economy	the wildfowler	Wildfowler	the wildfowler | Fowler	the wildfowler | Fowler	TODAY	the wildfowler | Fowler	the wildfowler | Fowler	PLAIN	plain English for a function that world had; reads true and stays
 face	south_asian	Magic	the wizard	Wizard's tower	the wizard | Wizard	the wizard | Wizard	TODAY	the wizard | Wizard	the wizard | Wizard	PLAIN	plain English for a function that world had; reads true and stays
 face	south_asian	Crafts	the woodcarver	Woodcarver	the woodcarver | Woodcarver	the woodcarver | Woodcarver	TODAY	the woodcarver | Woodcarver	the woodcarver | Woodcarver	PLAIN	plain English for a function that world had; reads true and stays
-face	south_asian	Infrastructure	the workhouse master	Workhouse	the workhouse master | Workhouse Master	the workhouse master | Workhouse Master	TODAY	the workhouse master | Workhouse Master	the workhouse master | Workhouse Master	PLAIN	plain English for a function that world had; reads true and stays
+face	south_asian	Infrastructure	the workhouse master	Workhouse	the workhouse master | Workhouse Master	the workhouse master | Workhouse Master	PROPOSED	the labour-house master | Labour-House Master	the labour-house master | Labour-House Master	NEW	with its house
 face	east_asian	Religious	the abbot	Monastery or friary	the head monk | Head Monk	the head monk | Head Monk	TODAY	the head monk | Head Monk	the head monk | Head Monk	ELSEWHERE	U1's overlay and door (Head Monk, Head Nun), ruled
 face	east_asian	Crafts	the alchemist	Alchemist shop; Alchemist quarter	the alchemist | Alchemist	the alchemist | Alchemist	TODAY	the alchemist | Alchemist	the alchemist | Alchemist	PLAIN	plain English for a function that world had; reads true and stays
 face	east_asian	Economy	the alewife	Alehouse; Ale house	the brewster | Brewster	the brewster | Brewster	PROPOSED	the wine seller | Wine Seller	the wine seller | Wine Seller	NEW	with its house
@@ -3990,7 +3990,7 @@ face	east_asian	Infrastructure	the prison warden	Large prison; Massive prison	th
 face	east_asian	Economy	the quarry master	Stone quarry	the quarry master | Quarrymaster	the quarry master | Quarrymaster	TODAY	the quarry master | Quarrymaster	the quarry master | Quarrymaster	PLAIN	plain English for a function that world had; reads true and stays
 face	east_asian	Government	the reeve	Lord's reeve; Village reeve	the overseer | Overseer	the overseer | Overseer	TODAY	the overseer | Overseer	the overseer | Overseer	PLAIN	plain English for a function that world had; reads true and stays
 face	east_asian	Criminal	the ringleader	Kidnapping ring	the ringleader | Ringleader	the ringleader | Ringleader	TODAY	the ringleader | Ringleader	the ringleader | Ringleader	PLAIN	plain English for a function that world had; reads true and stays
-face	east_asian	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	TODAY	the rookery boss | Boss	the rookery boss | Boss	PLAIN	plain English for a function that world had; reads true and stays
+face	east_asian	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	PROPOSED	the loft boss | Boss	the loft boss | Boss	NEW	with its house
 face	east_asian	Crafts	the ropemaker	Ropemaker	the ropemaker | Ropemaker	the ropemaker | Ropemaker	TODAY	the ropemaker | Ropemaker	the ropemaker | Ropemaker	PLAIN	plain English for a function that world had; reads true and stays
 face	east_asian	Adventuring	the sage	Sage's quarter	the sage | Sage	the sage | Sage	TODAY	the sage | Sage	the sage | Sage	PLAIN	plain English for a function that world had; reads true and stays
 face	east_asian	Economy	the salt master	Salt works	the salt master | Saltmaster	the salt master | Saltmaster	TODAY	the salt master | Saltmaster	the salt master | Saltmaster	PLAIN	plain English for a function that world had; reads true and stays
@@ -4034,7 +4034,7 @@ face	east_asian	Criminal	the whisper broker	Whisper market	the whisper broker | 
 face	east_asian	Economy	the wildfowler	Wildfowler	the wildfowler | Fowler	the wildfowler | Fowler	TODAY	the wildfowler | Fowler	the wildfowler | Fowler	PLAIN	plain English for a function that world had; reads true and stays
 face	east_asian	Magic	the wizard	Wizard's tower	the wizard | Wizard	the wizard | Wizard	TODAY	the wizard | Wizard	the wizard | Wizard	PLAIN	plain English for a function that world had; reads true and stays
 face	east_asian	Crafts	the woodcarver	Woodcarver	the woodcarver | Woodcarver	the woodcarver | Woodcarver	TODAY	the woodcarver | Woodcarver	the woodcarver | Woodcarver	PLAIN	plain English for a function that world had; reads true and stays
-face	east_asian	Infrastructure	the workhouse master	Workhouse	the workhouse master | Workhouse Master	the workhouse master | Workhouse Master	TODAY	the workhouse master | Workhouse Master	the workhouse master | Workhouse Master	PLAIN	plain English for a function that world had; reads true and stays
+face	east_asian	Infrastructure	the workhouse master	Workhouse	the workhouse master | Workhouse Master	the workhouse master | Workhouse Master	PROPOSED	the labour-house master | Labour-House Master	the labour-house master | Labour-House Master	NEW	with its house
 face	arabic	Religious	the abbot	Monastery or friary	the head monk | Head Monk	the head monk | Head Monk	TODAY	the head monk | Head Monk	the head monk | Head Monk	ELSEWHERE	U1's overlay and door (Head Monk, Head Nun), ruled
 face	arabic	Crafts	the alchemist	Alchemist shop; Alchemist quarter	the alchemist | Alchemist	the alchemist | Alchemist	TODAY	the alchemist | Alchemist	the alchemist | Alchemist	PLAIN	plain English for a function that world had; reads true and stays
 face	arabic	Economy	the alewife	Alehouse; Ale house	the brewster | Brewster	the brewster | Brewster	PROPOSED	the date-wine seller | Date-Wine Seller	the date-wine seller | Date-Wine Seller	NEW	with its house
@@ -4175,7 +4175,7 @@ face	arabic	Infrastructure	the prison warden	Large prison; Massive prison	the pr
 face	arabic	Economy	the quarry master	Stone quarry	the quarry master | Quarrymaster	the quarry master | Quarrymaster	TODAY	the quarry master | Quarrymaster	the quarry master | Quarrymaster	PLAIN	plain English for a function that world had; reads true and stays
 face	arabic	Government	the reeve	Lord's reeve; Village reeve	the overseer | Overseer	the overseer | Overseer	TODAY	the overseer | Overseer	the overseer | Overseer	PLAIN	plain English for a function that world had; reads true and stays
 face	arabic	Criminal	the ringleader	Kidnapping ring	the ringleader | Ringleader	the ringleader | Ringleader	TODAY	the ringleader | Ringleader	the ringleader | Ringleader	PLAIN	plain English for a function that world had; reads true and stays
-face	arabic	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	TODAY	the rookery boss | Boss	the rookery boss | Boss	PLAIN	plain English for a function that world had; reads true and stays
+face	arabic	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	PROPOSED	the loft boss | Boss	the loft boss | Boss	NEW	with its house
 face	arabic	Crafts	the ropemaker	Ropemaker	the ropemaker | Ropemaker	the ropemaker | Ropemaker	TODAY	the ropemaker | Ropemaker	the ropemaker | Ropemaker	PLAIN	plain English for a function that world had; reads true and stays
 face	arabic	Adventuring	the sage	Sage's quarter	the sage | Sage	the sage | Sage	TODAY	the sage | Sage	the sage | Sage	PLAIN	plain English for a function that world had; reads true and stays
 face	arabic	Economy	the salt master	Salt works	the salt master | Saltmaster	the salt master | Saltmaster	TODAY	the salt master | Saltmaster	the salt master | Saltmaster	PLAIN	plain English for a function that world had; reads true and stays
@@ -4219,10 +4219,10 @@ face	arabic	Criminal	the whisper broker	Whisper market	the whisper broker | Brok
 face	arabic	Economy	the wildfowler	Wildfowler	the wildfowler | Fowler	the wildfowler | Fowler	TODAY	the wildfowler | Fowler	the wildfowler | Fowler	PLAIN	plain English for a function that world had; reads true and stays
 face	arabic	Magic	the wizard	Wizard's tower	the wizard | Wizard	the wizard | Wizard	TODAY	the wizard | Wizard	the wizard | Wizard	PLAIN	plain English for a function that world had; reads true and stays
 face	arabic	Crafts	the woodcarver	Woodcarver	the woodcarver | Woodcarver	the woodcarver | Woodcarver	TODAY	the woodcarver | Woodcarver	the woodcarver | Woodcarver	PLAIN	plain English for a function that world had; reads true and stays
-face	arabic	Infrastructure	the workhouse master	Workhouse	the workhouse master | Workhouse Master	the workhouse master | Workhouse Master	TODAY	the workhouse master | Workhouse Master	the workhouse master | Workhouse Master	PLAIN	plain English for a function that world had; reads true and stays
+face	arabic	Infrastructure	the workhouse master	Workhouse	the workhouse master | Workhouse Master	the workhouse master | Workhouse Master	PROPOSED	the labour-house master | Labour-House Master	the labour-house master | Labour-House Master	NEW	with its house
 face	steppe	Religious	the abbot	Monastery or friary	the head monk | Head Monk	the head monk | Head Monk	TODAY	the head monk | Head Monk	the head monk | Head Monk	ELSEWHERE	U1's overlay and door (Head Monk, Head Nun), ruled
 face	steppe	Crafts	the alchemist	Alchemist shop; Alchemist quarter	the alchemist | Alchemist	the alchemist | Alchemist	TODAY	the alchemist | Alchemist	the alchemist | Alchemist	PLAIN	plain English for a function that world had; reads true and stays
-face	steppe	Economy	the alewife	Alehouse; Ale house	the brewster | Brewster	the brewster | Brewster	PROPOSED	the koumiss maker | Koumiss Maker	the koumiss maker | Koumiss Maker	NEW	with its house
+face	steppe	Economy	the alewife	Alehouse; Ale house	the brewster | Brewster	the brewster | Brewster	PROPOSED	the mare's-milk seller | Mare's-Milk Seller	the mare's-milk seller | Mare's-Milk Seller	NEW	with its house (N-11 (b))
 face	steppe	Religious	the almoner	Almshouse	the almoner | Almoner	the almoner | Almoner	TODAY	the almoner | Almoner	the almoner | Almoner	PLAIN	plain English for a function that world had; reads true and stays
 face	steppe	Crafts	the apothecary	Apothecary; Apothecary (established); Apothecary district	the apothecary | Apothecary	the apothecary | Apothecary	TODAY	the apothecary | Apothecary	the apothecary | Apothecary	PLAIN	plain English for a function that world had; reads true and stays
 face	steppe	Religious	the archdruid	Druid Circle	the grove keeper | Grove Keeper	the grove keeper | Grove Keeper	TODAY	the grove keeper | Grove Keeper	the grove keeper | Grove Keeper	ELSEWHERE	U1's overlay and door (Grove Keeper), ruled
@@ -4309,7 +4309,7 @@ face	steppe	Religious	the hospital's master	Major hospital; Hospital network	the
 face	steppe	Religious	the hospitaller	Small hospital	the keeper of the sick | Infirmarian	the keeper of the sick | Infirmarian	PROPOSED	the keeper of the sick | Keeper of the Sick	the keeper of the sick | Keeper of the Sick	NEW	"Infirmarian" is a monastery's office; the pool's own plain form
 face	steppe	Entertainment	the house boss	Gambling den; Gambling halls; Gambling district	the house boss | Boss	the house boss | Boss	TODAY	the house boss | Boss	the house boss | Boss	PLAIN	plain English for a function that world had; reads true and stays
 face	steppe	Government	the household elder	Household elder	the household elder | Elder	the household elder | Elder	TODAY	the household elder | Elder	the household elder | Elder	PLAIN	plain English for a function that world had; reads true and stays
-face	steppe	Entertainment	the impresario	Opera house	the impresario | Impresario	the impresario | Impresario	TODAY	the impresario | Impresario	the impresario | Impresario	PLAIN	plain English for a function that world had; reads true and stays
+face	steppe	Entertainment	the impresario	Opera house	the impresario | Impresario	the impresario | Impresario	PROPOSED	the master of the hall | Master of the Hall	the master of the hall | Master of the Hall	NEW	with its house
 face	steppe	Economy	the innkeeper	Wayside inn; Travelers' inn; Inn (multiple); Inns and taverns (district)	the innkeeper | Innkeeper	the innkeeper | Innkeeper	TODAY	the innkeeper | Innkeeper	the innkeeper | Innkeeper	PLAIN	plain English for a function that world had; reads true and stays
 face	steppe	Crafts	the jeweller	Jeweller	the jeweller | Jeweller	the jeweller | Jeweller	TODAY	the jeweller | Jeweller	the jeweller | Jeweller	PLAIN	plain English for a function that world had; reads true and stays
 face	steppe	Criminal	the killer	Contract killer	the killer | Killer	the killer | Killer	TODAY	the killer | Killer	the killer | Killer	PLAIN	plain English for a function that world had; reads true and stays
@@ -4360,7 +4360,7 @@ face	steppe	Infrastructure	the prison warden	Large prison; Massive prison	the pr
 face	steppe	Economy	the quarry master	Stone quarry	the quarry master | Quarrymaster	the quarry master | Quarrymaster	TODAY	the quarry master | Quarrymaster	the quarry master | Quarrymaster	PLAIN	plain English for a function that world had; reads true and stays
 face	steppe	Government	the reeve	Lord's reeve; Village reeve	the overseer | Overseer	the overseer | Overseer	TODAY	the overseer | Overseer	the overseer | Overseer	PLAIN	plain English for a function that world had; reads true and stays
 face	steppe	Criminal	the ringleader	Kidnapping ring	the ringleader | Ringleader	the ringleader | Ringleader	TODAY	the ringleader | Ringleader	the ringleader | Ringleader	PLAIN	plain English for a function that world had; reads true and stays
-face	steppe	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	TODAY	the rookery boss | Boss	the rookery boss | Boss	PLAIN	plain English for a function that world had; reads true and stays
+face	steppe	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	PROPOSED	the loft boss | Boss	the loft boss | Boss	NEW	with its house
 face	steppe	Crafts	the ropemaker	Ropemaker	the ropemaker | Ropemaker	the ropemaker | Ropemaker	TODAY	the ropemaker | Ropemaker	the ropemaker | Ropemaker	PLAIN	plain English for a function that world had; reads true and stays
 face	steppe	Adventuring	the sage	Sage's quarter	the sage | Sage	the sage | Sage	TODAY	the sage | Sage	the sage | Sage	PLAIN	plain English for a function that world had; reads true and stays
 face	steppe	Economy	the salt master	Salt works	the salt master | Saltmaster	the salt master | Saltmaster	TODAY	the salt master | Saltmaster	the salt master | Saltmaster	PLAIN	plain English for a function that world had; reads true and stays
@@ -4404,10 +4404,10 @@ face	steppe	Criminal	the whisper broker	Whisper market	the whisper broker | Brok
 face	steppe	Economy	the wildfowler	Wildfowler	the wildfowler | Fowler	the wildfowler | Fowler	TODAY	the wildfowler | Fowler	the wildfowler | Fowler	PLAIN	plain English for a function that world had; reads true and stays
 face	steppe	Magic	the wizard	Wizard's tower	the wizard | Wizard	the wizard | Wizard	TODAY	the wizard | Wizard	the wizard | Wizard	PLAIN	plain English for a function that world had; reads true and stays
 face	steppe	Crafts	the woodcarver	Woodcarver	the woodcarver | Woodcarver	the woodcarver | Woodcarver	TODAY	the woodcarver | Woodcarver	the woodcarver | Woodcarver	PLAIN	plain English for a function that world had; reads true and stays
-face	steppe	Infrastructure	the workhouse master	Workhouse	the workhouse master | Workhouse Master	the workhouse master | Workhouse Master	TODAY	the workhouse master | Workhouse Master	the workhouse master | Workhouse Master	PLAIN	plain English for a function that world had; reads true and stays
+face	steppe	Infrastructure	the workhouse master	Workhouse	the workhouse master | Workhouse Master	the workhouse master | Workhouse Master	PROPOSED	the labour-house master | Labour-House Master	the labour-house master | Labour-House Master	NEW	with its house
 face	mesoamerican	Religious	the abbot	Monastery or friary	the head monk | Head Monk	the head monk | Head Monk	TODAY	the head monk | Head Monk	the head monk | Head Monk	ELSEWHERE	U1's overlay and door (Head Monk, Head Nun), ruled
 face	mesoamerican	Crafts	the alchemist	Alchemist shop; Alchemist quarter	the alchemist | Alchemist	the alchemist | Alchemist	TODAY	the alchemist | Alchemist	the alchemist | Alchemist	PLAIN	plain English for a function that world had; reads true and stays
-face	mesoamerican	Economy	the alewife	Alehouse; Ale house	the brewster | Brewster	the brewster | Brewster	PROPOSED	the pulque seller | Pulque Seller	the pulque seller | Pulque Seller	NEW	with its house
+face	mesoamerican	Economy	the alewife	Alehouse; Ale house	the brewster | Brewster	the brewster | Brewster	PROPOSED	the agave-wine seller | Agave-Wine Seller	the agave-wine seller | Agave-Wine Seller	NEW	with its house, PROVISIONAL (N-11 (b))
 face	mesoamerican	Religious	the almoner	Almshouse	the almoner | Almoner	the almoner | Almoner	TODAY	the almoner | Almoner	the almoner | Almoner	PLAIN	plain English for a function that world had; reads true and stays
 face	mesoamerican	Crafts	the apothecary	Apothecary; Apothecary (established); Apothecary district	the apothecary | Apothecary	the apothecary | Apothecary	TODAY	the apothecary | Apothecary	the apothecary | Apothecary	PLAIN	plain English for a function that world had; reads true and stays
 face	mesoamerican	Religious	the archdruid	Druid Circle	the grove keeper | Grove Keeper	the grove keeper | Grove Keeper	TODAY	the grove keeper | Grove Keeper	the grove keeper | Grove Keeper	ELSEWHERE	U1's overlay and door (Grove Keeper), ruled
@@ -4494,7 +4494,7 @@ face	mesoamerican	Religious	the hospital's master	Major hospital; Hospital netwo
 face	mesoamerican	Religious	the hospitaller	Small hospital	the keeper of the sick | Infirmarian	the keeper of the sick | Infirmarian	PROPOSED	the keeper of the sick | Keeper of the Sick	the keeper of the sick | Keeper of the Sick	NEW	"Infirmarian" is a monastery's office; the pool's own plain form
 face	mesoamerican	Entertainment	the house boss	Gambling den; Gambling halls; Gambling district	the house boss | Boss	the house boss | Boss	TODAY	the house boss | Boss	the house boss | Boss	PLAIN	plain English for a function that world had; reads true and stays
 face	mesoamerican	Government	the household elder	Household elder	the household elder | Elder	the household elder | Elder	TODAY	the household elder | Elder	the household elder | Elder	PLAIN	plain English for a function that world had; reads true and stays
-face	mesoamerican	Entertainment	the impresario	Opera house	the impresario | Impresario	the impresario | Impresario	TODAY	the impresario | Impresario	the impresario | Impresario	PLAIN	plain English for a function that world had; reads true and stays
+face	mesoamerican	Entertainment	the impresario	Opera house	the impresario | Impresario	the impresario | Impresario	PROPOSED	the master of the hall | Master of the Hall	the master of the hall | Master of the Hall	NEW	with its house
 face	mesoamerican	Economy	the innkeeper	Wayside inn; Travelers' inn; Inn (multiple); Inns and taverns (district)	the innkeeper | Innkeeper	the innkeeper | Innkeeper	TODAY	the innkeeper | Innkeeper	the innkeeper | Innkeeper	PLAIN	plain English for a function that world had; reads true and stays
 face	mesoamerican	Crafts	the jeweller	Jeweller	the jeweller | Jeweller	the jeweller | Jeweller	TODAY	the jeweller | Jeweller	the jeweller | Jeweller	PLAIN	plain English for a function that world had; reads true and stays
 face	mesoamerican	Criminal	the killer	Contract killer	the killer | Killer	the killer | Killer	TODAY	the killer | Killer	the killer | Killer	PLAIN	plain English for a function that world had; reads true and stays
@@ -4545,7 +4545,7 @@ face	mesoamerican	Infrastructure	the prison warden	Large prison; Massive prison	
 face	mesoamerican	Economy	the quarry master	Stone quarry	the quarry master | Quarrymaster	the quarry master | Quarrymaster	TODAY	the quarry master | Quarrymaster	the quarry master | Quarrymaster	PLAIN	plain English for a function that world had; reads true and stays
 face	mesoamerican	Government	the reeve	Lord's reeve; Village reeve	the overseer | Overseer	the overseer | Overseer	TODAY	the overseer | Overseer	the overseer | Overseer	PLAIN	plain English for a function that world had; reads true and stays
 face	mesoamerican	Criminal	the ringleader	Kidnapping ring	the ringleader | Ringleader	the ringleader | Ringleader	TODAY	the ringleader | Ringleader	the ringleader | Ringleader	PLAIN	plain English for a function that world had; reads true and stays
-face	mesoamerican	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	TODAY	the rookery boss | Boss	the rookery boss | Boss	PLAIN	plain English for a function that world had; reads true and stays
+face	mesoamerican	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	PROPOSED	the loft boss | Boss	the loft boss | Boss	NEW	with its house
 face	mesoamerican	Crafts	the ropemaker	Ropemaker	the ropemaker | Ropemaker	the ropemaker | Ropemaker	TODAY	the ropemaker | Ropemaker	the ropemaker | Ropemaker	PLAIN	plain English for a function that world had; reads true and stays
 face	mesoamerican	Adventuring	the sage	Sage's quarter	the sage | Sage	the sage | Sage	TODAY	the sage | Sage	the sage | Sage	PLAIN	plain English for a function that world had; reads true and stays
 face	mesoamerican	Economy	the salt master	Salt works	the salt master | Saltmaster	the salt master | Saltmaster	TODAY	the salt master | Saltmaster	the salt master | Saltmaster	PLAIN	plain English for a function that world had; reads true and stays
@@ -4576,7 +4576,7 @@ face	mesoamerican	Criminal	the trafficker	Human trafficking network	the traffick
 face	mesoamerican	Entertainment	the troupe leader	Traveling performers	the troupe leader | Troupe Leader	the troupe leader | Troupe Leader	TODAY	the troupe leader | Troupe Leader	the troupe leader | Troupe Leader	PLAIN	plain English for a function that world had; reads true and stays
 face	mesoamerican	Criminal	the undercity boss	Underground city	the undercity boss | Boss	the undercity boss | Boss	TODAY	the undercity boss | Boss	the undercity boss | Boss	PLAIN	plain English for a function that world had; reads true and stays
 face	mesoamerican	Government	the village elder	Village elder	the village elder | Elder	the village elder | Elder	TODAY	the village elder | Elder	the village elder | Elder	PLAIN	plain English for a function that world had; reads true and stays
-face	mesoamerican	Crafts	the vintner	Vintner	the vintner | Vintner	the vintner | Vintner	TODAY	the vintner | Vintner	the vintner | Vintner	PLAIN	plain English for a function that world had; reads true and stays
+face	mesoamerican	Crafts	the vintner	Vintner	the vintner | Vintner	the vintner | Vintner	PROPOSED	the agave-wine maker | Agave-Wine Maker	the agave-wine maker | Agave-Wine Maker	NEW	with its house, PROVISIONAL
 face	mesoamerican	Defense	the warden	Warden's Lodge	the warden | Warden	the warden | Warden	TODAY	the warden | Warden	the warden | Warden	PLAIN	plain English for a function that world had; reads true and stays
 face	mesoamerican	Economy	the warehouse factor	Merchant warehouses; Warehouse district	the warehouse factor | Factor	the warehouse factor | Factor	TODAY	the warehouse factor | Factor	the warehouse factor | Factor	PLAIN	plain English for a function that world had; reads true and stays
 face	mesoamerican	Defense	the watch captain	Town watch	the watch captain | Captain	the watch captain | Captain	TODAY	the watch captain | Captain	the watch captain | Captain	PLAIN	plain English for a function that world had; reads true and stays
@@ -4589,7 +4589,7 @@ face	mesoamerican	Criminal	the whisper broker	Whisper market	the whisper broker 
 face	mesoamerican	Economy	the wildfowler	Wildfowler	the wildfowler | Fowler	the wildfowler | Fowler	TODAY	the wildfowler | Fowler	the wildfowler | Fowler	PLAIN	plain English for a function that world had; reads true and stays
 face	mesoamerican	Magic	the wizard	Wizard's tower	the wizard | Wizard	the wizard | Wizard	TODAY	the wizard | Wizard	the wizard | Wizard	PLAIN	plain English for a function that world had; reads true and stays
 face	mesoamerican	Crafts	the woodcarver	Woodcarver	the woodcarver | Woodcarver	the woodcarver | Woodcarver	TODAY	the woodcarver | Woodcarver	the woodcarver | Woodcarver	PLAIN	plain English for a function that world had; reads true and stays
-face	mesoamerican	Infrastructure	the workhouse master	Workhouse	the workhouse master | Workhouse Master	the workhouse master | Workhouse Master	TODAY	the workhouse master | Workhouse Master	the workhouse master | Workhouse Master	PLAIN	plain English for a function that world had; reads true and stays
+face	mesoamerican	Infrastructure	the workhouse master	Workhouse	the workhouse master | Workhouse Master	the workhouse master | Workhouse Master	PROPOSED	the labour-house master | Labour-House Master	the labour-house master | Labour-House Master	NEW	with its house
 face	germanic	Religious	the abbot	Monastery or friary	the abbot | Abbot	the abbot | Abbot	TODAY	the abbot | Abbot	the abbot | Abbot	ELSEWHERE	U1's overlay and door (Head Monk, Head Nun), ruled
 face	germanic	Crafts	the alchemist	Alchemist shop; Alchemist quarter	the alchemist | Alchemist	the alchemist | Alchemist	TODAY	the alchemist | Alchemist	the alchemist | Alchemist	PLAIN	plain English for a function that world had; reads true and stays
 face	germanic	Economy	the alewife	Alehouse; Ale house	the brewster | Brewster	the brewster | Brewster	TODAY	the brewster | Brewster	the brewster | Brewster	PLAIN	plain English for a function that world had; reads true and stays
@@ -4730,7 +4730,7 @@ face	germanic	Infrastructure	the prison warden	Large prison; Massive prison	the 
 face	germanic	Economy	the quarry master	Stone quarry	the quarry master | Quarrymaster	the quarry master | Quarrymaster	TODAY	the quarry master | Quarrymaster	the quarry master | Quarrymaster	PLAIN	plain English for a function that world had; reads true and stays
 face	germanic	Government	the reeve	Lord's reeve; Village reeve	the overseer | Overseer	the overseer | Overseer	PROPOSED	the reeve | Reeve	the reeve | Reeve	NEW	with its house: the profile's own word; the owner's call with the church's words
 face	germanic	Criminal	the ringleader	Kidnapping ring	the ringleader | Ringleader	the ringleader | Ringleader	TODAY	the ringleader | Ringleader	the ringleader | Ringleader	PLAIN	plain English for a function that world had; reads true and stays
-face	germanic	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	TODAY	the rookery boss | Boss	the rookery boss | Boss	PLAIN	plain English for a function that world had; reads true and stays
+face	germanic	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	PROPOSED	the loft boss | Boss	the loft boss | Boss	NEW	with its house
 face	germanic	Crafts	the ropemaker	Ropemaker	the ropemaker | Ropemaker	the ropemaker | Ropemaker	TODAY	the ropemaker | Ropemaker	the ropemaker | Ropemaker	PLAIN	plain English for a function that world had; reads true and stays
 face	germanic	Adventuring	the sage	Sage's quarter	the sage | Sage	the sage | Sage	TODAY	the sage | Sage	the sage | Sage	PLAIN	plain English for a function that world had; reads true and stays
 face	germanic	Economy	the salt master	Salt works	the salt master | Saltmaster	the salt master | Saltmaster	TODAY	the salt master | Saltmaster	the salt master | Saltmaster	PLAIN	plain English for a function that world had; reads true and stays
@@ -4915,7 +4915,7 @@ face	latin	Infrastructure	the prison warden	Large prison; Massive prison	the pri
 face	latin	Economy	the quarry master	Stone quarry	the quarry master | Quarrymaster	the quarry master | Quarrymaster	TODAY	the quarry master | Quarrymaster	the quarry master | Quarrymaster	PLAIN	plain English for a function that world had; reads true and stays
 face	latin	Government	the reeve	Lord's reeve; Village reeve	the overseer | Overseer	the overseer | Overseer	TODAY	the overseer | Overseer	the overseer | Overseer	PLAIN	plain English for a function that world had; reads true and stays
 face	latin	Criminal	the ringleader	Kidnapping ring	the ringleader | Ringleader	the ringleader | Ringleader	TODAY	the ringleader | Ringleader	the ringleader | Ringleader	PLAIN	plain English for a function that world had; reads true and stays
-face	latin	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	TODAY	the rookery boss | Boss	the rookery boss | Boss	PLAIN	plain English for a function that world had; reads true and stays
+face	latin	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	PROPOSED	the loft boss | Boss	the loft boss | Boss	NEW	with its house
 face	latin	Crafts	the ropemaker	Ropemaker	the ropemaker | Ropemaker	the ropemaker | Ropemaker	TODAY	the ropemaker | Ropemaker	the ropemaker | Ropemaker	PLAIN	plain English for a function that world had; reads true and stays
 face	latin	Adventuring	the sage	Sage's quarter	the sage | Sage	the sage | Sage	TODAY	the sage | Sage	the sage | Sage	PLAIN	plain English for a function that world had; reads true and stays
 face	latin	Economy	the salt master	Salt works	the salt master | Saltmaster	the salt master | Saltmaster	TODAY	the salt master | Saltmaster	the salt master | Saltmaster	PLAIN	plain English for a function that world had; reads true and stays
@@ -5100,7 +5100,7 @@ face	celtic	Infrastructure	the prison warden	Large prison; Massive prison	the pr
 face	celtic	Economy	the quarry master	Stone quarry	the quarry master | Quarrymaster	the quarry master | Quarrymaster	TODAY	the quarry master | Quarrymaster	the quarry master | Quarrymaster	PLAIN	plain English for a function that world had; reads true and stays
 face	celtic	Government	the reeve	Lord's reeve; Village reeve	the overseer | Overseer	the overseer | Overseer	TODAY	the overseer | Overseer	the overseer | Overseer	PLAIN	plain English for a function that world had; reads true and stays
 face	celtic	Criminal	the ringleader	Kidnapping ring	the ringleader | Ringleader	the ringleader | Ringleader	TODAY	the ringleader | Ringleader	the ringleader | Ringleader	PLAIN	plain English for a function that world had; reads true and stays
-face	celtic	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	TODAY	the rookery boss | Boss	the rookery boss | Boss	PLAIN	plain English for a function that world had; reads true and stays
+face	celtic	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	PROPOSED	the loft boss | Boss	the loft boss | Boss	NEW	with its house
 face	celtic	Crafts	the ropemaker	Ropemaker	the ropemaker | Ropemaker	the ropemaker | Ropemaker	TODAY	the ropemaker | Ropemaker	the ropemaker | Ropemaker	PLAIN	plain English for a function that world had; reads true and stays
 face	celtic	Adventuring	the sage	Sage's quarter	the sage | Sage	the sage | Sage	TODAY	the sage | Sage	the sage | Sage	PLAIN	plain English for a function that world had; reads true and stays
 face	celtic	Economy	the salt master	Salt works	the salt master | Saltmaster	the salt master | Saltmaster	TODAY	the salt master | Saltmaster	the salt master | Saltmaster	PLAIN	plain English for a function that world had; reads true and stays
@@ -5285,7 +5285,7 @@ face	norse	Infrastructure	the prison warden	Large prison; Massive prison	the pri
 face	norse	Economy	the quarry master	Stone quarry	the quarry master | Quarrymaster	the quarry master | Quarrymaster	TODAY	the quarry master | Quarrymaster	the quarry master | Quarrymaster	PLAIN	plain English for a function that world had; reads true and stays
 face	norse	Government	the reeve	Lord's reeve; Village reeve	the overseer | Overseer	the overseer | Overseer	TODAY	the overseer | Overseer	the overseer | Overseer	PLAIN	plain English for a function that world had; reads true and stays
 face	norse	Criminal	the ringleader	Kidnapping ring	the ringleader | Ringleader	the ringleader | Ringleader	TODAY	the ringleader | Ringleader	the ringleader | Ringleader	PLAIN	plain English for a function that world had; reads true and stays
-face	norse	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	TODAY	the rookery boss | Boss	the rookery boss | Boss	PLAIN	plain English for a function that world had; reads true and stays
+face	norse	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	PROPOSED	the loft boss | Boss	the loft boss | Boss	NEW	with its house
 face	norse	Crafts	the ropemaker	Ropemaker	the ropemaker | Ropemaker	the ropemaker | Ropemaker	TODAY	the ropemaker | Ropemaker	the ropemaker | Ropemaker	PLAIN	plain English for a function that world had; reads true and stays
 face	norse	Adventuring	the sage	Sage's quarter	the sage | Sage	the sage | Sage	TODAY	the sage | Sage	the sage | Sage	PLAIN	plain English for a function that world had; reads true and stays
 face	norse	Economy	the salt master	Salt works	the salt master | Saltmaster	the salt master | Saltmaster	TODAY	the salt master | Saltmaster	the salt master | Saltmaster	PLAIN	plain English for a function that world had; reads true and stays
@@ -5470,7 +5470,7 @@ face	slavic	Infrastructure	the prison warden	Large prison; Massive prison	the pr
 face	slavic	Economy	the quarry master	Stone quarry	the quarry master | Quarrymaster	the quarry master | Quarrymaster	TODAY	the quarry master | Quarrymaster	the quarry master | Quarrymaster	PLAIN	plain English for a function that world had; reads true and stays
 face	slavic	Government	the reeve	Lord's reeve; Village reeve	the overseer | Overseer	the overseer | Overseer	TODAY	the overseer | Overseer	the overseer | Overseer	PLAIN	plain English for a function that world had; reads true and stays
 face	slavic	Criminal	the ringleader	Kidnapping ring	the ringleader | Ringleader	the ringleader | Ringleader	TODAY	the ringleader | Ringleader	the ringleader | Ringleader	PLAIN	plain English for a function that world had; reads true and stays
-face	slavic	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	TODAY	the rookery boss | Boss	the rookery boss | Boss	PLAIN	plain English for a function that world had; reads true and stays
+face	slavic	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	PROPOSED	the loft boss | Boss	the loft boss | Boss	NEW	with its house
 face	slavic	Crafts	the ropemaker	Ropemaker	the ropemaker | Ropemaker	the ropemaker | Ropemaker	TODAY	the ropemaker | Ropemaker	the ropemaker | Ropemaker	PLAIN	plain English for a function that world had; reads true and stays
 face	slavic	Adventuring	the sage	Sage's quarter	the sage | Sage	the sage | Sage	TODAY	the sage | Sage	the sage | Sage	PLAIN	plain English for a function that world had; reads true and stays
 face	slavic	Economy	the salt master	Salt works	the salt master | Saltmaster	the salt master | Saltmaster	TODAY	the salt master | Saltmaster	the salt master | Saltmaster	PLAIN	plain English for a function that world had; reads true and stays
@@ -5655,7 +5655,7 @@ face	greek	Infrastructure	the prison warden	Large prison; Massive prison	the pri
 face	greek	Economy	the quarry master	Stone quarry	the quarry master | Quarrymaster	the quarry master | Quarrymaster	TODAY	the quarry master | Quarrymaster	the quarry master | Quarrymaster	PLAIN	plain English for a function that world had; reads true and stays
 face	greek	Government	the reeve	Lord's reeve; Village reeve	the overseer | Overseer	the overseer | Overseer	TODAY	the overseer | Overseer	the overseer | Overseer	PLAIN	plain English for a function that world had; reads true and stays
 face	greek	Criminal	the ringleader	Kidnapping ring	the ringleader | Ringleader	the ringleader | Ringleader	TODAY	the ringleader | Ringleader	the ringleader | Ringleader	PLAIN	plain English for a function that world had; reads true and stays
-face	greek	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	TODAY	the rookery boss | Boss	the rookery boss | Boss	PLAIN	plain English for a function that world had; reads true and stays
+face	greek	Criminal	the rookery boss	Rookery	the rookery boss | Boss	the rookery boss | Boss	PROPOSED	the loft boss | Boss	the loft boss | Boss	NEW	with its house
 face	greek	Crafts	the ropemaker	Ropemaker	the ropemaker | Ropemaker	the ropemaker | Ropemaker	TODAY	the ropemaker | Ropemaker	the ropemaker | Ropemaker	PLAIN	plain English for a function that world had; reads true and stays
 face	greek	Adventuring	the sage	Sage's quarter	the sage | Sage	the sage | Sage	TODAY	the sage | Sage	the sage | Sage	PLAIN	plain English for a function that world had; reads true and stays
 face	greek	Economy	the salt master	Salt works	the salt master | Saltmaster	the salt master | Saltmaster	TODAY	the salt master | Saltmaster	the salt master | Saltmaster	PLAIN	plain English for a function that world had; reads true and stays
