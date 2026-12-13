@@ -44,6 +44,20 @@ git rev-parse HEAD at seating: baa8eed3a59528afcb1b4908535268f629577391
 - NAMED, NOT BUILT (option (2)): the walker does not read the title lines' twins as a declared table: after the release,
   with the class it belongs to. Option (3) not taken: the twin's sentence stands as shown to the owner.
 
+- SIGNED by the chair (N-88). THE 203 FILES at `7b844aae3`: 2822 passed, 51 failed, 33 skipped; the reds the base's 51
+  by file.
+
+## K10 AND K11, READ AND SAID, NOT BUILT (N-33 point 2 (j), (k)), at `7b844aae3` (`U11-PROOF.md`)
+
+- K10: THE CONDITION FAILS ON ONE PAGE, TABLED, NOT CURED. The stored trace is a log in order (358 pairs, one step, the
+  draw's line first). The pipeline rail prints each opened step's first 8 lines only (`PipelineRail.jsx`,
+  `stepTraces.slice(0, 8)`): in 201 births (88 golden) it prints the required row's draw line ("Every <tier>-sized
+  settlement has a access to external mill." 144, "... a mill." 43, "... a mills (2-5)." 14) and not the staple's
+  line after it. No other page prints these lines. The line's slip of grammar: named, not built.
+- K11: THE CONDITION HOLDS over the 324. What names a withheld house's words is the K10 trace line (284), the land's
+  "Mill Sites" (10), a district's name (1), and the river mills' chain standing by its sawmill with its record's stored
+  source (1), each ruled before; the Resources tab 0; every face a tie names stands. For the goldens' signing by cause.
+
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 11)
 
 - K8's twin, as STAPLE BUILD 10 lists it, built: old "The bakers would turn on the miller at once, and the people who
@@ -52,20 +66,19 @@ git rev-parse HEAD at seating: baa8eed3a59528afcb1b4908535268f629577391
 - K8's register row (arm 1, 743 to 744), for the chair's signing at its reading of the pushed diff.
 - No golden taken again; no other holder pinned again; no stored key added.
 
-## RESUME PLAN (STAPLE BUILD 11, written at K8's build, 21:03 UTC)
+## RESUME PLAN (STAPLE BUILD 11, written at K10 and K11's reading, 21:40 UTC)
 
 A successor starts here alone: COMMON, its own start file, this section, STAPLE BUILD 10's RESUME PLAN below (its points
-2 to 5 stand), and the record's entries newer than N-74 that name the staple (N-86 first).
-0. DONE AND PUSHED: the base; K8 built as ruled (the cure, its four cases, the register's one row). The 203 files are the
-   union of THE NAMED 127 and THE 98 HOST FILES (`grep -rlE "foodGenerator|stapleOf|foodBalance|foodKindsTerm|foodLand|
+2 to 5 stand), and the record's entries newer than N-88 that name the staple.
+0. DONE AND PUSHED: the base; K8 built and signed (N-88); K10 and K11 read and said (K10's rail tabled). The 203 files are
+   the union of THE NAMED 127 and THE 98 HOST FILES (`grep -rlE "foodGenerator|stapleOf|foodBalance|foodKindsTerm|foodLand|
    stapleOfLand|foodRowShown|viabilitySummary" tests` kept to `*.test.js(x)`, with the files named in STAPLE BUILD 7's
    RESUME PLAN point 3 and `stapleWithheldPageReads`, `chainCardNoHouse`; and every test file naming `EconomicsTab` or
-   `EconomicsLedger`); their reds the base's 51 by file.
-1. NEXT, K10 and K11 read and said over the 324 (N-33 point 2 (j), (k)): not built; a page or a line that fails either
-   is tabled.
-2. THEN THE GOLDENS ONCE for the chair's signing, one table old beside new (the third cut's 49, K2's 12, K4 8 golden
-   births, K5 7, K6 24, K8 45), by cause; `generatorGoldenMaster` is red at the base, so read its row diff, never
-   re-record it. The engine's lane only at the chair's word; then the huller, a measure first.
+   `EconomicsLedger`); at `7b844aae3` their reds the base's 51 by file.
+1. NEXT, THE GOLDENS ONCE for the chair's signing, one table old beside new (the third cut's 49, K2's 12, K4 8 golden
+   births, K5 7, K6 24, K8 45, K11's moves by cause), in one message that ends the turn; `generatorGoldenMaster` is red
+   at the base, so read its row diff, never re-record it. None is taken again before the chair signs it.
+2. The engine's lane only at the chair's word; then the huller, a measure first.
 
 ---
 

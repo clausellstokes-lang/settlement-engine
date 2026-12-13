@@ -75,3 +75,39 @@ twins' declarations (a test's change, not this seat's); (3) a twin sentence that
   base's own red); WITH it 1 failed of 44 (ARM 2 alone, as at the base). With `stapleWithheldPageReads`: 72 of 73 green.
 - THE 203 FILES: the cure's run (2821 passed, 52 failed: the 51 and ARM 1) with ARM 1 answered by the row; the register
   is read by the walker's own files alone, so the reds are THE BASE's 51 by file.
+
+## THE 203 FILES AT K8's PUSH (`7b844aae3`, 21:32 UTC)
+
+2822 passed, 51 failed, 33 skipped; the reds equal by file to THE BASE's 51. K8 SIGNED by the chair (N-88).
+
+## K10 AND K11, READ AND SAID, NOT BUILT (N-33 point 2 (j), (k)), at `7b844aae3`
+
+Tool: `tools/u11-k10-k11-read.mjs <tree> <out.json>`. The births: the 324 of the 1,245 whose staple withholds a row (362
+staple lines among them).
+
+K10, THE REQUIRED ROW'S OWN TRACE LINE. THE CONDITION: no page prints the draw's line without the staple's line after it.
+- The trace as stored is a log in order: in 358 of the 362 staple lines an earlier line of the same row stands (the 4
+  others have none); in all 358 both lines are in one step (`assembleInstitutions`) and the draw's line comes first.
+- THE PAGE THAT PRINTS THE TRACE is the pipeline rail (`PipelineRail.jsx`, in the simulation drawer): each step, opened,
+  prints ITS FIRST 8 LINES ONLY (`stepTraces.slice(0, 8)`). Of the 358 pairs: both among the 8, 47; neither, 110; THE
+  DRAW'S LINE AMONG THE 8 AND THE STAPLE'S LINE PAST THEM, 201, one in each of 201 births (thorp 47, hamlet 97, village
+  43, town 11, city 3; 88 golden). In each the draw's line is the required row's: "Every <tier>-sized settlement has a
+  access to external mill." 144, "... has a mill." 43, "... has a mills (2-5)." 14. E.g. `r2r-thorp-8`: the draw's line
+  is the step's 3rd line, the staple's line its 11th.
+- THE CONDITION FAILS ON THAT PAGE: TABLED, NOT CURED. No other page prints these lines: the per-house explanations
+  (`domain/explanation.js`) read a house's own lines, and a withheld row has no card. NAMED, NOT BUILT, the owner's if he
+  asks: the line's own slip of grammar ("has a access", "has a mills (2-5)").
+
+K11, WHAT THE ROWS ALONE CARRIED. THE CONDITION: no line left in the 324 names a withheld house or its people as
+standing. Every stored string outside the roster and the staple's own trace lines that holds the words of a withheld
+house or its people (mill, miller, baker, bakery, bakehouse; not a sawmill's, a fulling mill's, a paper mill's or a
+windmill's own), with the Resources tab's two readers as the tab calls them:
+- 284 births: the trace's draw line of the required row (K10's own line, above; a log, ruled by N-33 point 2 (j)).
+- 10 births: the land's resource "Mill Sites" (a resource, no house).
+- 1 birth (`r2r-city-33`): a district's name in history, "the mill and lumber district" (a district, no house).
+- 1 birth (`r2s-wartime-city-3`): the river mills' chain, "River Mill Industry" on "Mill Sites", standing by its sawmill
+  (N-41 point 3 (c)); its food record's stored source `mill`, the record as drawn (N-33 point 2 (i), K9).
+- The Resources tab: an unexploited card's "Needs:" naming a withheld house, 0; a gap line, 0.
+- The faces: every face a tie names (`relationships[].from`, `.to`) stands in all 324; no line names a withheld face.
+THE CONDITION HOLDS: no line left names a withheld house or its people as standing. The move is for the goldens'
+signing by cause and count (N-26 point 2 (i)).
