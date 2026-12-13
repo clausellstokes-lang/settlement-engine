@@ -1261,7 +1261,7 @@ seat among the six (the seating message, point 10).
 S1: CURED. The arm 634f7810d (red at the base), the cure the commit that carries this section. A finding was sent
 to the chair by message; its particulars are in no file.
 
-## UNIT X (a), X3 AND X4: MEASURED (nothing built; the cure is owed, the resume plan's first step)
+## UNIT X (a), X3 AND X4: MEASURED; X4 BUILT (X3's cure is owed, the resume plan's first step)
 
 THE MEASURE, by execution (a scratch test outside the tree, never committed): three towns made today (a town, a city
 and a village, by `generateSettlementPipeline`), each event applied as the composer's apply makes it (`applyEvent`, then
@@ -1290,17 +1290,40 @@ literals, `src/components/new/tabs/DefenseTab.jsx:430` and `src/pdf/sections/Def
 TEST LINES THAT PIN TODAY'S WORDS OR SHAPE (to be re-aimed and named for signing with the cure):
 `g5FirstSurveyCopy.test.js:91`, `g5FirstSurveyPdfTwins.test.js:46,70,72,82`, `frozenTenseDefenseCopy.test.js:61,67`,
 `tailDisplayCivic4BatchA.test.js:65-66`, `copy/sectionHelp.test.js:66-67`, `samenessCensus.walker.test.js:322`.
-Not built in this seat: it could not be pushed whole before 17:40 UTC with these re-aimed (the seating message, point
-10).
+X3 not built in this seat: its two literals need a page arm and a PDF arm, which could not be pushed whole before
+17:40 UTC (the seating message, point 10).
+
+X4 BUILT: the arm `tests/copy/doorsCuresSystemsHealthVintage.test.js` (ca4eb3ce5, red at the base on the closed case;
+the opened case, by the one helper, green on both), the cure the commit after it: `SYSTEMS_HEALTH_VINTAGE` in
+`src/copy/sectionHelp.js` asks the registry, and the pill (`SECTION_HELP.systemsHealth`) and the PDF's Overview caption
+both read it. The closed sentence is today's with the clause cut, made from today's one literal, so the copy still
+spells "first survey" once (`g5FirstSurveyCopy.test.js:108`). Plant (the closed branch made today's): red; the file's
+sha256 equal after (0a5fdf38). Green by name: the arm, `g5FirstSurveyPdfTwins`, `g5FirstSurveyCopy`,
+`copy/sectionHelp`, `samenessCensus.walker`, `layerBoundaries`, `economyReadModelCoverage.walker`,
+`tailDisplayCivic4BatchA`, `doorsCuresSectionHelp`. No snapshot holds the sentence (searched).
+
+FOR THE OWNER, old beside new, while the Realm is closed (today's returns when it opens): the Overview's Systems Health
+? pill, "Safety, viability and defense, read side by side. As judged at the first survey · Food Security is re-judged
+as your campaign goes on." becomes "Safety, viability and defense, read side by side. As judged at the first survey.";
+the document's Overview caption, "As judged at the first survey · Food Security is re-judged as your campaign goes
+on." becomes "As judged at the first survey."
+
+FOR THE OWNER'S SIGNING (DOORS 27): one test line re-aimed, nothing re-recorded, no figure moved.
+
+| test | old | new |
+|---|---|---|
+| `tests/domain/tailDisplayCivic4BatchA.test.js` V5 | `expect(SYSTEMS_HEALTH_VINTAGE).toBe('As judged at the first survey · Food Security is re-judged as your campaign goes on.')` | the same words read in `src/copy/sectionHelp.js`, anchored, with "re-judged as the campaign advances" absent; the value's closed state held by the arm, its opened state by the one helper |
 
 ## CLOSE AND RESUME PLAN (DOORS 27)
 
-Built and pushed: S1 (CURED). Measured and pushed: X (a). No unit is half built.
+Built and pushed: S1 (CURED); X (a)'s measure; X4 (the arm and the cure). No unit is half built.
 
 A SUCCESSOR STARTS HERE, alone, in this order:
-1. X (a), THE CURE: the clause leaves while the Realm is closed, by a getter that asks the registry, where the words
-   are made (the way DOORS 26's unit 2 (b) cured `SECTION_HELP.institutions` in the same file); the PDF and the page
-   alike; the arm red first at the base; the opened state by the one helper; the pinned lines above re-aimed and named.
+1. X (a), X3'S CURE: the clause "Disasters & Famine is re-judged as your campaign goes on" leaves while the Realm is
+   closed, in both places the words are made (`DefenseTab.jsx:430`, `DefenseSecurity.jsx:116`; `src/pdf` may read
+   `src/lib`), the page and the PDF alike; an arm that renders each, red first at the base; the opened state by the
+   one helper; `frozenTenseDefenseCopy.test.js:61,67` and `tailDisplayCivic4BatchA.test.js:65` read the sources'
+   words, so keep today's sentence spelled in each source or re-aim and name them.
 2. X (b), X6: read first what the Campaign State variant prints for a town made today (`src/pdf/variants.js:140-141`,
    printed by `ExportSheet.jsx:97, 201`), then as the start file words it. X5, X12 and X19 are LEFT.
 3. Unit R: DOORS 26's RESUME PLAN above, its steps 1 to 7 in their order.

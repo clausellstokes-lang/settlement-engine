@@ -21,8 +21,14 @@ import { DOOR, doorClosed } from '../lib/underDevelopment.js';
  * vintage law, X-8: the first survey is named once per page). The document's Overview
  * chapter prints the same words as its caption, so the two stay the byte-for-byte twins
  * tests/components/g5FirstSurveyPdfTwins.test.js pins.
+ *
+ * THE DOORS (lib/underDevelopment.js; the nineteenth chair's ruling N-52 point 4 (a), row X4): no
+ * event the table applies moves the Food Security word, the pulse alone does, so while the Realm
+ * is closed the sentence promises no re-judging. Both faces read this one constant, so the door's
+ * opening brings today's sentence back to the pill and the document with no other change.
  */
-export const SYSTEMS_HEALTH_VINTAGE = 'As judged at the first survey · Food Security is re-judged as your campaign goes on.';
+const VINTAGE_OPEN = 'As judged at the first survey · Food Security is re-judged as your campaign goes on.';
+export const SYSTEMS_HEALTH_VINTAGE = doorClosed(DOOR.REALM) ? `${VINTAGE_OPEN.split(' · ')[0]}.` : VINTAGE_OPEN;
 
 /** @type {Readonly<Record<string, string>>} */
 export const SECTION_HELP = Object.freeze({
