@@ -481,7 +481,7 @@ reproduces, and the names' seam moves no printed line of these cultures, as its 
 | GERMANIC (4) the naming lists | No slur. Over 3,872 people: modern names 319, second spellings 204, ornamental surnames 183, words as surnames 87, another world's 54, Norse 49, a Greek byword 21, a goddess 18, a nation's name 15. No town named as a notorious site in these births. |
 | GERMANIC (5) food and drink | True: ale and the Brewery, dairy, smoked and salted meat, pottage, wine and the vintner (the Rhine's), the lord's mill law. Never: the foodways lines (2 and 1 towns). |
 | GERMANIC (6), (7), (8) | Shared as for the others. PICTURES: `r2r-metropolis-12` (metropolis) and `ge1r-city-desert` (city). Units M3-19 to M3-24. |
-| THE MONASTERY IN THE THREE WORLDS THAT KEPT NO MONKS | Not yet read. |
+| THE MONASTERY IN THE THREE WORLDS THAT KEPT NO MONKS | RULED SINCE MY SEATING by N-20 point 11 (a), HOUSE NAMES MEASURE 3's table accepted: the Mesoamerican-inspired "Priests' school" with "the head priest"; the Arabic- and Steppe-inspired keep "Monastic house" and the head monk. JUDGED RIGHT on the web's reading, graded. Rungs over the banked births: 12 of 55, 16 of 60, 27 of 82 towns, all towns and up. Lines beyond the catalogue named (M3-25). M3-4 ANSWERED: the head monk reads true in the Norse and the Celtic too. |
 
 ## CELTIC-INSPIRED (`celtic`), READ WHOLE
 
@@ -933,3 +933,82 @@ castellan and the manor beside the Elder Grove Council and the Bardic college). 
 24. **M3-24, THE ESTATE'S WORDS, GERMANIC.** U3 keyed by culture: the elected reeve "the elected Schultheiss" (6 towns, 229
     lines) and the merchant senate "the merchants' council" (4 towns), with M3-14's writer. The cultures' builder (U3; C-3).
     THE PICTURES of (7) join M3-11.
+
+## THE MONASTERY IN THE WORLDS THAT KEPT NO MONKS (N-12 point 4 (f); the start file's paragraph LAST)
+
+**RULED SINCE MY SEATING.** N-20 point 11 (a) (the record at `887a769c25ab`) accepts HOUSE NAMES MEASURE 3's table as tabled
+(read at `fdc6cbcc8bd5`, `TABLE-2.tsv`), and with it the monastery's family in the three worlds: the Mesoamerican-inspired
+prints "Priests' school", "Priests' schools" and "Major priests' schools (5-10)", its abbot "the head priest"; the Arabic-
+and the Steppe-inspired keep "Monastic house" and its rungs, and the head monk and the head nun read true there (the houses
+of another faith, or of the faiths the khans' towns adopted). So this seat tables no name for them; it reads the question,
+counts, and judges the ruling (COMMON point 13).
+
+**WHAT EACH WORLD HAD, GRADED.** READ THIS SESSION, each a search's summary, the counter-claim searched with it:
+- Mesoamerican-inspired: no monks. In a monastery's place, the temple school administered by priests (the calmecac), where
+  the young lived under strict rule, were trained for the priesthood, the calendar and the painted books, and served the
+  temple; girls pledged by vow served among the temple women until marriage. The friar Sahagún himself called it a
+  "monastery"; the counter-claim, that his account carries his own Catholic schooling, touches his words and not the school.
+- Arabic-inspired: the tradition "no monasticism in Islam"; the Sufi lodge (khanqah, zawiya) is rendered "convent",
+  "hospice", "lodge" or "hostel", none exactly (Encyclopaedia Iranica's entry, by a summary), and its people did not leave
+  worldly life. Monasteries of another faith stood in that world (RECALLED, not read this session: the Christian houses of
+  Syria, Iraq and Egypt, which al-Shabushti's tenth-century "Book of Monasteries" describes Muslims visiting).
+- Steppe-inspired: shamans were the nearest clergy, and nomads kept few fixed places of worship; the counter-claim holds:
+  the thirteenth-century capital at Karakorum had houses of worship of many faiths, Buddhist monasteries among them, with
+  their taxes remitted.
+JUDGED: THE RULING IS RIGHT in all three. "Priests' school" is that world's own counterpart, and "the head priest" reads
+true; the Arabic- and Steppe-inspired monastic houses read true as another faith's, in the towns and cities that hold them.
+The Sufi lodge would be a new house, which no ruling adds (N-12 point 5 (d); N-20 point 11 (e)).
+
+**THE RUNGS, BY TIER, over the banked 720's rows** (`cm3-monastery.mjs`, every birth born to its scanned culture):
+
+| culture | births | towns that hold a rung | Monastery or friary | Multiple monasteries | Major monasteries |
+|---|---|---|---|---|---|
+| mesoamerican | 55 | 12 | 0 | 9 (city) | 3 (metropolis) |
+| arabic | 60 | 16 | 4 (town) | 6 (city) | 6 (metropolis) |
+| steppe | 82 | 27 | 2 (town) | 11 (city) | 14 (metropolis) |
+
+No thorp, hamlet or village holds one.
+
+**THE FAMILY'S STORED LINES THAT SPEAK OF MONKS** (the same tool: every stored string of the record, by template):
+- The quarter's description "Houses of worship, cloisters, quiet streets with priests and pilgrims"
+  (`spatialGenerator.js:113`), stored in every town of the three (52 of 55, 60 of 60, 82 of 82); whether it prints is not
+  read here.
+- The faces "the senior abbot" and "the senior abbess" (`institutionalCatalog.js:967, 968`): 12 and 9 Mesoamerican towns,
+  12 and 7 Arabic, 25 and 9 Steppe.
+- The service "Monastic schools provide literacy and basic education across districts." (`institutionServices.js:1174`): 6,
+  3 and 9 towns; the descriptions of the great monastic houses (7 and 4 Steppe towns); "More than one monastery, and no two
+  of the same order." (`institutionDescVariants.js:1052`); the novice's hook (`npcData.js:1229`, 4 Arabic towns).
+- Beyond these, the gate's monastery writers of `GATE-WRITERS.md` (the infirmary, "schooled at a monastery", the state
+  prose's monks) are blind to culture and stand in these towns as in the Norse and the Celtic.
+HOUSE NAMES MEASURE 3's tool makes every catalogue line true by a declared phrase (N-20 point 11 (a)). The quarter's
+"cloisters" and the gate's monastery writers are not catalogue lines of the house: in the Mesoamerican-inspired they would
+still say "cloisters" and "monks" beside a priests' school (M3-25).
+
+**M3-4 ANSWERED, A PROPOSAL FOR THE CHAIR.** My predecessor asked the head monk's question of the Norse- and the
+Celtic-inspired (its M3-4) and proposed "the head of the house", saying one answer could serve all five. On the ruled
+answer for the Arabic- and Steppe-inspired, ONE ANSWER SERVES FOUR OF THE FIVE: the head monk and the head nun read true
+in the Norse-inspired as another faith's (the Christian houses the Viking Age knew in the towns it took and traded in) and
+in the Celtic-inspired as its medieval heir's own (the Gaelic world of the annals, whose names the list holds, was a
+monastic world). So the leaf's twins SERVE there, and the 194 Norse lines in 33 towns and the 179 Celtic lines in 30 that
+the gate's measure marks "OWN (monastery)" need no twin of their own; the monastery's other lines read true beside them.
+The Mesoamerican-inspired alone takes its priests' school. The Norse and Celtic claims are RECALLED, not searched this
+session.
+
+## (8) THE PROPOSAL, CONTINUED: THE MONASTERY (M3-25)
+
+25. **M3-25, THE MONASTERY'S LINES BEYOND THE CATALOGUE, MESOAMERICAN-INSPIRED.** Beside the ruled "Priests' school": the
+    quarter's "cloisters" (`spatialGenerator.js:113`; stored in 52 of the 55 banked towns) to "temple courts", keyed by
+    culture; the service "Monastic schools" (`institutionServices.js:1174`) to "Priests' schools", where HOUSE NAMES MEASURE
+    3's phrases do not already reach it; the gate's monastery writers (the infirmary, "schooled at a monastery", the state
+    prose's monks) twinned in the priests' school's words, or withheld where no phrase makes them true. The cultures'
+    builder with the NAMES seat; the door's guarantee binds every form. In the Arabic- and Steppe-inspired these lines read
+    true as stored. M3-4 is answered above: no unit.
+
+## APPENDIX (CULTURES MEASURE 5): THE TOOLS AND HOW THEY RAN
+
+From the repository root, scratch outside the repository (`<s>`). Steps 1 to 7 of the appendix above, with the leaf read
+from a read-only worktree of the cultures' lane at `eff5c5af3e02` (`<s>/sa-tip`), and `cm3-gate-read.mjs` for norse, celtic
+and germanic. Then `sh tools/cm3-celtic-counts.sh <s>` and `sh tools/cm3-germanic-counts.sh <s>` (every count of the two
+sections; about a minute each), with `cn-lines.mjs` run in a read-only worktree of `7c979411d8` on its own committed
+`TABLE.tsv`; and `node tools/cm3-monastery.mjs <s>/r2-scan.json` (about thirty seconds). `cm3-naming.mjs` run again for
+the Norse-inspired, as a control on its edited matcher: 3,758 people and every row equal to the Norse table above.

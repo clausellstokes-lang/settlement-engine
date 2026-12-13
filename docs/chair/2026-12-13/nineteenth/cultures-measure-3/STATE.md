@@ -121,10 +121,13 @@ report whole: its Norse section is the form for the next two.
 - **Read first:** COMMON-NINETEENTH whole; both start files whole; N-18 and N-19 whole; N-12 points 4 and 5; N-15 point 4
   (d); my predecessor's STATE and REPORT whole. NOT READ WHOLE: N-8, N-11, N-13, N-16, N-17, E-150, E-157; CULTURES MEASURE
   2's report; CULTURE NAMES MEASURE 1's STATE; NAME FORMS MEASURE 1's report.
-- **Messages:** 08:08 UTC, the first (asks nothing); 08:38 UTC, the Celtic push (asks nothing).
-- **Pushes:** 1 `1c6cc327da3a` at 08:38 UTC (the Celtic-inspired read whole; the hook exited 0). 2: the Germanic-inspired
-  read whole (this commit).
-- **The record read again** at 08:34 UTC and before push 2: still `0d2bfc9ad1e6`, no entry after N-19.
+- **Messages:** 08:08 UTC, the first (asks nothing); 08:38 UTC, the Celtic push; 08:48 UTC, the Germanic push (each asks
+  nothing); the close, after push 3.
+- **Pushes:** 1 `1c6cc327da3a` at 08:38 UTC (the Celtic-inspired read whole; the hook exited 0). 2 `7481d8f2f122` at 08:48 UTC (the
+  Germanic-inspired read whole; the hook exited 0). 3: the monastery and the close (this commit).
+- **The record read again** at 08:34 UTC (still `0d2bfc9ad1e6`); before push 2, at `887a769c25ab`: N-20 names this seat
+  at its seating alone; its point 11 (a) accepts HOUSE NAMES MEASURE 3's table, which rules the monastery's names in the
+  three worlds (read and judged in the report); its point 14 (a) is a person's name form, not this seat's office words.
 
 ## PROGRESS (CULTURES MEASURE 5)
 
@@ -133,7 +136,8 @@ report whole: its Norse section is the form for the next two.
 | the render again (386 births) and the gate's tools at `eff5c5af3e02` | DONE 08:16 to 08:20 UTC: every worker exit 0; 386 towns equal to their render; every Norse and Celtic figure of the gate's tables equal to my predecessor's |
 | CELTIC (1) to (8), with its renamed families | DONE, push 1: the report's part CULTURES MEASURE 5; units M3-12 to M3-18 |
 | GERMANIC (1) to (8), with its renamed families | DONE, push 2: units M3-19 to M3-24; its naming table checked |
-| the monastery in the Mesoamerican-, Arabic- and Steppe-inspired | NOT BEGUN |
+| the monastery in the Mesoamerican-, Arabic- and Steppe-inspired | DONE, push 3: ruled by N-20 point 11 (a) since my seating and judged right; rungs and lines counted; M3-25; M3-4 answered |
+| CLOSED | after push 3: `CULTURES MEASURE 5 READ <sha>` |
 
 ## FOR THE OWNER'S SIGNING (CULTURES MEASURE 5)
 
@@ -154,16 +158,13 @@ None.
 
 ## RESUME PLAN (CULTURES MEASURE 5)
 
-For a successor that starts alone from this file. From the repository root on this branch: `npm ci`; read COMMON-NINETEENTH,
-the start files and the record's entries newer than N-19 that name this seat (`git fetch origin lane/chair-2026-11-08`, then
-`git show FETCH_HEAD:<path>`). Scratch stands outside the repository (`<s>`). Read the report's part CULTURES MEASURE 5:
-its Celtic section is the form for the next.
-1. THE RENDER AGAIN, if the scratch is lost: the report's appendix, steps 1 to 7 (about twelve minutes), with the leaf read
-   from a read-only worktree of the cultures' lane's newest tip (`<s>/sa-tip`); `cm3-gate-read.mjs` for norse, celtic and
-   germanic.
-2. GERMANIC: DONE at push 2 (`tools/cm3-germanic-counts.sh` reruns every figure of its section).
-3. THE MONASTERY IN THE MESOAMERICAN-, ARABIC- AND STEPPE-INSPIRED (the start file's paragraph LAST): the banked 720's
-   rows of those cultures from `<s>/r2-scan.json`; a small tool that births them and counts the monastery's three rungs
-   by tier; the family's stored lines that speak of monks (the gate's monastery writers in `GATE-WRITERS.md`); the web,
-   graded, for what each world had in a monastery's place; a plain proposal per culture, or the neutral name kept.
-4. The close: `CULTURES MEASURE 5 READ <sha>` with the remote equal to the head, or `STOP <where>`, with the summary table.
+For a successor that starts alone from this file. THIS SEAT'S ORDER IS DONE: the Celtic- and the Germanic-inspired read
+whole (pushes 1 and 2), the monastery's family read and its ruling judged (push 3). Nothing of the order is left. What a
+further unit may take, only by the chair's word:
+1. The optional follow-ups above.
+2. Whether the quarter's "cloisters" line (`spatialGenerator.js:113`) prints in the Mesoamerican-inspired towns: a render
+   of that culture's banked rows (`sab-render.mjs` with a plan of them) and `cm3-count.mjs` over it.
+3. The Norse and Celtic claims of M3-4's answer (that the head monk reads true there) were recalled, not searched: a search
+   of the web, graded, before the chair rules it.
+To run anything again: `npm ci`; the report's two appendices (steps 1 to 7, then the two culture scripts and
+`cm3-monastery.mjs`), scratch outside the repository.
