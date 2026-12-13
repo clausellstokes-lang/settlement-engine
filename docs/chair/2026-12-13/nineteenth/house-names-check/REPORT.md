@@ -20,7 +20,7 @@ Latin-inspired on, the sections are HOUSE NAMES CHECK 2's, by the same method an
 | norse (CHECK 2) | 61 | 21 | 33 | 3 | 4 | 234 houses and 172 faces that print as today |
 | celtic (CHECK 2) | 56 | 19 | 30 | 2 | 5 | 236 houses and 175 faces that print as today |
 | germanic (CHECK 2) | 33, and 18 held words read and not ruled | 17 | 13 | 3 | 0 | 245 houses and 171 faces that print as today |
-| the last of the six (slavic) | not yet read | | | | | CHECK 2 reads it next, or its successor (STATE.md) |
+| slavic (CHECK 2) | 27, and 3 held words read and not ruled | 6 | 17 | 2 | 2 | 259 houses and 178 faces that print as today |
 | the plain column (N-25 point 7) | 6 | 2 | 4 | 0 | 0 | none of its six |
 
 ## HOW A ROW READS
@@ -1159,6 +1159,37 @@ Each row gives the names and verdicts, then Q+ and Q- with what they returned (a
 | 20. "Grove Circle" (Druid Circle, V; RULED): STANDS THIN, not searched (the leaf's grove words, N-31 point 2 (d)). "Sewers" (Sewage system, CM; N-25 point 7 (e)): STANDS, on the plain column's reading. "Workhouse" (WCM), printing as today: DOES NOT STAND, the row SENT TO THE CHAIR at about 12:27 UTC: Germany's first Zucht- und Arbeitshaus is Bremen's of 1609 (Kassel; Cambridge; Bremen), after the age asked | | | |
 | 21. READ, NOT RULED (N-22 point 2 (b)), the church's and the manor's own words held for the owner: "Access to a parish church", "Parish church", "Parish churches" (three rungs), "Churchyard", "Churchyards", "Parish priest", "Abbey", "Cathedral", "Great cathedral", "Lord's reeve", "Village reeve"; the faces "the bishop", "the dean", "the reeve", "the granary reeve", "the peat-reeve" | "medieval German parish church Pfarrkirche Kirchhof churchyard charnel house Beinhaus": little on the words; the charnel houses (Beinhaus) at Bad Doberan (about 1270) and Oppenheim (Heidelberg; White Rose; Atlas Obscura). And "Schultheiss village headman medieval Germany English translation reeve": the village's or town's head was the Schultheiß, rendered "reeve", "sheriff" or "village mayor" (Wikipedia; the Historisches Lexikon der Schweiz; German History in Documents and Images) | | WHAT A READING GIVES: the church's words are that world's own and a living faith's (N-8 point 4 (e)), the owner's to take; "reeve" is England's word and one rendering of the Schultheiß |
 
+## THE SLAVIC-INSPIRED (`slavic`), BY HOUSE NAMES CHECK 2
+
+THE TABLE READ: `TABLE-2.tsv` of `house-names-measure-5/` at `59659c914610`, by `git show` alone, with the chair's
+amendments (N-12 point 4 (a), N-24 point 4 (c), N-25 points 5 and 7 (e)). THE WORLD ASKED: RUS' FROM ITS PRINCIPALITIES
+TO THE FIRST TSARS, as ruled (N-29 point 5). THE SEARCHES: 24 in this seat's second turn (its running count 97),
+through two helpers of a lighter model, each counted in its transcript.
+
+WHAT WAS READ, 27 names graded: 13 NEW houses and 5 NEW faces; 3 RULED cells that print anew and the 3 of N-25 point
+5 (b) with their two faces; "Sewers" (N-25 point 7 (e)). READ, NOT RULED: the church's own words held for the owner
+(N-25 point 5 (c)). NOT READ: 259 houses and 178 faces that print as today.
+
+| family: names (cell) and verdicts | Q+ (the claim) | Q- (the counter-claim) | the questions that fail or run thin |
+|---|---|---|---|
+| 1. "Merchants' court" (International trade center, M): STANDS | "Novgorod German merchants Peterhof court Gotland court Hanseatic kontor": the Gotland yard and the German Peterhof, walled courts with their own church and code, the kontor closed in 1494 (Wikipedia; a Springer chapter; Slavic Review) | "gostiny dvor merchants court Russia date sixteenth century": thin; Moscow's merchants' complex of 1590 (weak origins) | none |
+| 2. "Relay inn" (Coaching inn, WCM) and its face: STANDS THIN, each | "yam postal stations Muscovy Mongol yamskaya gonba relay horses": the yam, the Mongol relay kept by Muscovy, Ivan III's will on its horses (Wikipedia; a CERGE-EI paper; Open Book Publishers) | "Kievan Rus inns travellers lodging podvorye": guest houses and inns before the Mongols; pilgrims lodged by the church (the St Petersburg encyclopedia) | (3) the state's stations, as in the Steppe-inspired |
+| 3. "Steam bathhouse" (Public bathhouse, WCM): STANDS | "banya steam bath Primary Chronicle Rus Novgorod": the bathhouses of the Primary Chronicle; wooden baths excavated at Novgorod (encyclopedia.com; Oxford University Press; Wikipedia) | "public bathhouse medieval Russia town bathhouses commercial": stone baths at Kiev and Pereyaslavl by the late eleventh century, private or public (encyclopedia.com; the New York Review of Books) | (3) a town's public bath is thin |
+| 4. "People's assembly" (Democratic assembly, CM): STANDS THIN | "veche Novgorod town assembly bell free men": the veche, called by its bell, choosing the posadnik (Wikipedia; encyclopedia.com) | "veche who attended elite boyars debated assembly": Yanin's reading, the boyars' assembly, "a sham democracy" (Wikipedia; the Encyclopedia of Ukraine) | (3) who sat in it is debated |
+| 5. "Sovereign's court" (Royal seat, CM): STANDS | "Rus prince court dvor grand prince court Muscovy gosudarev dvor": the sovereign's court (gosudarev dvor), the ruler's servitors from the late twelfth to the seventeenth century (encyclopedia.com; St Petersburg University papers via Springer) | (one query) | none |
+| 6. "Palace" (Palace/government complex, M): STANDS | "Kremlin palace terem Palace of Facets 1491 Rus prince palace": the Palace of Facets of 1487 to 1491 in Ivan III's palace (Wikipedia; the Kremlin museums) | (one query) | none |
+| 7. "Waterworks" (Advanced water infrastructure, M): STANDS THIN. "Sewers" (Sewage system, CM): STANDS THIN | "Moscow Kremlin waterworks water supply Novgorod wooden pipes drainage": a Kremlin drain of 1367; the water-lifting works of 1633 (mos.ru; the Moscow Times) | (one query) | (1) the waterworks fall at the age's very end |
+| 8. "Retinue" (Garrison, C), "Retinues" (Multiple garrisons, M): STANDS, each | "druzhina retinue Kievan Rus prince's armed retinue": the prince's armed retinue, his household's core (the Encyclopedia of Ukraine; Wikipedia) | "druzhina garrison towns standing force streltsy": the towns' garrisons were the streltsy of about 1550 (Wikipedia; encyclopedia.com) | (1) the late age's garrison was the streltsy |
+| 9. "Mercenary hall" (Free company hall, W): STANDS THIN | "Varangian mercenaries hired Kievan Rus princes Polovtsian hired": Varangians hired by Rus' princes in the ninth to eleventh centuries (the Encyclopedia of Ukraine; HSE papers) | (one query) | (3) no hall |
+| 10. "Hall of music" (Opera house, M) and its face; "College of music" (Bardic college, CM; N-25 point 5 (b)): STANDS THIN, NOCOUNTER in kind, each | "skomorokhi minstrels gusli Rus court music hall": the skomorokhi, minstrels with the gusli; no hall (R. Zguta, Slavic Review; Wikipedia) | "skomorokhi training guild Rus minstrels banned 1648": no guild or school read; banned in 1648 (Zguta; RBTH) | (3) |
+| 11. "Brothels", "Brothel quarter" (CM): NOT FOUND, each | "medieval Russia prostitution brothels Muscovy Novgorod": none as a trade before Peter the Great; seventeenth-century Muscovy judged it as adultery (RBTH; a UCL paper) | | left as the six's plain ladder |
+| 12. "School of arms" (Gladiatorial school, WCM; RULED): STANDS THIN, NOCOUNTER in kind. Its face "the master of arms" (honorific "Lanista"): DOES NOT STAND, SENT TO THE CHAIR at about 12:51 UTC | "Kievan Rus military training young warriors druzhina boys": nothing on a school; a junior retinue of "youths" (Wikipedia) | the title: N-28 point 5 (d)'s reading | (1). WHAT THE READING GIVES IN ITS PLACE: "the school's master"; the honorific "Lanista" is Rome's (the cultures' lane's) |
+| 13. "Great arena" (Colosseum/arena, M; RULED): STANDS THIN, NOCOUNTER in kind | "Rus games fist fights kulachnye boi spectacles medieval": fist fights as a holiday spectacle from the thirteenth century (Wikipedia; Folklore, Tartu) | (one query) | (3) no arena |
+| 14. "Labour house" (Workhouse, WCM; N-25 point 5 (b)) and "the labour-house master"; "Message loft" (Rookery, WCM) and "the loft boss": STANDS THIN, NOCOUNTER in kind, each | "Muscovy poor relief almshouses bogadelnya church charity": alms and poorhouses by the churches; no house of work (Ulianova; an HSE paper; mos.ru). And "pigeons messages medieval Russia carrier pigeons Rus": nothing in Rus' (Wikipedia; the Smithsonian) | | (3) |
+| 15. "Grove Circle" (Druid Circle, V; RULED): STANDS THIN | "Slavic sacred groves pagan Rus kapishche sanctuary Peryn circle": Peryn's pagan shrine by Novgorod, about 980 (Wikipedia; Arkeonews); no grove read | | (3) "circle" read only in a modern reconstruction |
+| 16. The faces that follow the five's words: "the first citizen" (City-state government; honorific "Doge"): DOES NOT STAND, SENT TO THE CHAIR at about 12:51 UTC (Q "Novgorod posadnik elected veche mayor title": the posadnik, elected by the veche, "usually translated mayor"; Wikipedia, encyclopedia.com, Springer; WHAT THE READING GIVES IN ITS PLACE: the posadnik, in English "mayor"). "the horse-dealer": STANDS THIN, not searched for this culture | | | |
+| 17. READ, NOT RULED (N-25 point 5 (c)): "Church", "Churches", "Access to a church", held for the owner | "Kievan Rus parish churches number towns Novgorod churches": Novgorod's churches of wood and stone from the early twelfth century (Wikipedia; the Slavonic and East European Review) | | WHAT A READING GIVES: the church's words are that world's own and a living faith's, the owner's to take |
+
 ## THE CHAIR'S RULINGS MET, JUDGED (COMMON point 13)
 
 N-28 POINT 5 (written 10:16 UTC), which rules this seat's first four findings:
@@ -1229,6 +1260,8 @@ BY HOUSE NAMES CHECK 2, the rulings its cultures meet:
   1558), and the face "the first burgomaster" WRONG (a title of 1818 and after); sent at about 12:44 UTC. "College
   of music" stands thin, the reading giving this world's own master-singers' song school (named under N-18 point 4
   (c)).
+- N-25 POINT 5 (a), the Slavic-inspired: right on the readings save the two faces that follow the five's words
+  ("the first citizen", "the master of arms"), sent at about 12:51 UTC.
 
 ## THE PLAIN COLUMN (N-25 point 7), READ WITH THE FIRST CULTURE
 

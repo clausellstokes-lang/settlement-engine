@@ -1,6 +1,6 @@
 5a64473b5e6fbe69c0a03ffd211becb57db754b1
 
-# HOUSE NAMES CHECK 2: STATE (written 12:47 UTC on 2026-12-13, at the Germanic-inspired push)
+# HOUSE NAMES CHECK 2: STATE (written whole at the close, 12:53 UTC on 2026-12-13)
 
 A reader seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the successor of HOUSE NAMES
 CHECK 1 by pointer. Branch `lane/house-names-check-2026-12-13`, read by name at seating at
@@ -42,7 +42,8 @@ changes no source and no test and rules no name: it finds, the chair rules, the 
 | greek | 43 | 21 | 19 | 3 | 0 | 45 (turn 1) | `1ab9c3b724b8` |
 | norse | 61 | 21 | 33 | 3 | 4 | 51 (turn 1) | `99bba506a26d` |
 | celtic | 56 | 19 | 30 | 2 | 5 | 42 (turn 2) | `03fc1d9bbde4` |
-| germanic | 33, and 18 held words read and not ruled | 17 | 13 | 3 | 0 | 31 (turn 2) | with this STATE |
+| germanic | 33, and 18 held words read and not ruled | 17 | 13 | 3 | 0 | 31 (turn 2) | `f9be6c9f1aa4` |
+| slavic | 27, and 3 held words read and not ruled | 6 | 17 | 2 | 2 | 24 (turn 2) | with this close |
 
 - THE BASE MESSAGE sent to the chair at 11:56 UTC (it asked nothing).
 - THE LATIN-INSPIRED: no row does not stand. Two NOT FOUND faces left as the five's plain words ("the keeper of the
@@ -74,40 +75,36 @@ changes no source and no test and rules no name: it finds, the chair rules, the 
   the row of 12:27 UTC (Bremen's of 1609). Named for the chair under N-18 point 4 (c), not a finding: the
   master-singers' song school as the Bardic college's counterpart. The church's and the manor's held words read and
   not ruled.
-- THE SECOND TURN'S SEARCHES: 73 of 200 so far (42 and 31).
+- THE SLAVIC-INSPIRED, asked of Rus' as ruled: TWO FACES DO NOT STAND, SENT TO THE CHAIR at about 12:51 UTC: "the
+  first citizen" (the head was the posadnik, "usually translated mayor") and "the master of arms"; beside them the
+  honorifics "Doge" and "Lanista" (the cultures' lane's). NOT FOUND: "Brothels", "Brothel quarter".
+- THE SECOND TURN'S SEARCHES: 97 of 200 (42, 31 and 24). ALL SIX READ AND PUSHED: 252 names graded, 21 held words read.
 
 ## NOT DONE
 
-- THE LAST STILL TO READ: slavic.
-- FINDINGS AWAITING THE CHAIR'S RULING: the three Norse-inspired rows, the Celtic-inspired face and the two
-  Germanic-inspired rows.
+- FINDINGS AWAITING THE CHAIR'S RULING at the close: the three Norse-inspired rows ("Ringwork", "the master of
+  arms", "Workhouse" with the Celtic and Germanic), the Celtic-inspired "the master of arms", the two
+  Germanic-inspired rows ("Merchants' exchange", "the first burgomaster") and the two Slavic-inspired faces. Each is
+  in FOR-THE-BUILDER.md, "awaiting".
+- NAMED, NOT FINDINGS: "Coaching inn" printing as today in the Norse- and Celtic-inspired (its coach a later age's by
+  N-11 point 5 (a), not searched); the Germanic-inspired master-singers' song school as the Bardic college's
+  counterpart (N-18 point 4 (c)); the honorifics "Mayor" (Celtic), "Doge" and "Lanista" (Slavic), the cultures'
+  lane's.
+- OPTIONAL FOLLOW-UPS, named and not done: the five's generic faces not searched in every culture ("the
+  horse-dealer" in the Slavic-inspired); the thin rows' second readings.
 
 ## RESUME PLAN (a successor starts here alone)
 
 1. Read COMMON-NINETEENTH.md whole, `prompts/START-HOUSE-NAMES-CHECK-2.txt` and `-1.txt` on the record, and this
-   STATE. Fetch the record (`git fetch --depth 1 origin lane/chair-2026-11-08`) and read the chair's entries after
-   N-34 that name this seat or the houses' names; a ruling there comes first.
-2. THE ORDER: slavic, less what DONE lists. THE AMENDMENTS: greek N-23 point 3,
-   with "Hippodrome" for the Colosseum/arena by N-25 point 6 (its lines ruled); norse N-23 point 2 (two cells wait on
-   their lines and print as today); celtic N-24 point 4 ("Wine merchant" waits on its lines); the six's one ladder of
-   the brothels N-24 point 4 (c); germanic N-22 point 2 and N-24 point 4 (b), (c); slavic N-25 point 5; "Sewers" N-25
-   point 7 (e). THE CHURCH'S AND THE MANOR'S OWN WORDS held for the owner (germanic N-22 point 2 (b); slavic N-25
-   point 5 (c); the tithe, N-23 point 8) are read and not ruled: say what a reading gives beside the row.
-3. THE AGES: greek, THE POLIS, WHOLE (N-29 point 4: the later empire's out); slavic, Rus' from its principalities to
-   the first tsars (N-29 point 5). Norse, celtic, germanic: not ruled; read each one's age from its profile
-   (`src/data/cultureProfiles.js`) and its table, say which age was asked, ask that age. A name true only of a later
-   age does not stand.
-4. FOR EACH CULTURE: list its cells (`awk -F'\t' '$2=="<key>" && $7!=$10'`); group them into word families; brief
-   three or four helpers with fixed queries (one claim and one counter-claim a family, a cap of about 15 each, one
-   rephrase allowed); judge; write the section into REPORT.md before "THE CHAIR'S RULINGS MET, JUDGED", as the Latin-
-   inspired section is written; update THE ONE TABLE; send every DOES NOT STAND to the chair at once, in one line;
-   push; send the culture's line with its counts and its turn's searches.
-5. THE LIMIT: every search after the 200th of one turn is refused, helpers counted. Count a helper's searches with
-   `grep -o '"type":"tool_use","id":"[^"]*","name":"WebSearch"' <its output file> | sort -u | wc -l`. Push what is
-   closed and end the turn with a message to yourself a minute or two ahead (`send_later`).
-6. THE RECURRING NAMES, read again in each: "the first citizen" (its house's cell decides), the face of the arms school
-   (N-28 point 5 (d)), the relay, music, message-loft and labour-house names, "Grove Circle", and the plain column's
-   "Brothel quarter" beside a table's own quarter.
-7. PUSHING: commit by explicit paths; compare `git ls-remote origin refs/heads/lane/house-names-check-2026-12-13` with
-   `git rev-parse HEAD`; push only by `git push origin HEAD:refs/heads/lane/house-names-check-2026-12-13`, never
+   STATE. Fetch the record (`git fetch origin lane/chair-2026-11-08`) and read the chair's entries after N-37 that name
+   this seat or the houses' names.
+2. THE SIX ARE READ. What remains is the chair's: for each ruling found, write it into FOR-THE-BUILDER.md's last
+   column and judge it in REPORT.md's "THE CHAIR'S RULINGS MET, JUDGED" (COMMON point 13). A new name the chair
+   proposes from memory is read as the rows here are: a claim and a counter-claim, each graded, then sent in one line.
+3. THE METHOD, if more is read: the tables by `git show` alone (measure 4 at `189d737e49bc`, measure 5 at
+   `59659c914610`); helpers of a lighter model with fixed queries and a hard cap, no pages opened, origins named;
+   count a helper's searches with `grep -o '"type":"tool_use","id":"[^"]*","name":"WebSearch"' <its output
+   file> | sort -u | wc -l`; at most 200 searches a turn, helpers counted; end a turn by `send_later` when near.
+4. PUSHING: commit by explicit paths; compare `git ls-remote origin refs/heads/lane/house-names-check-2026-12-13`
+   with `git rev-parse HEAD`; push only by `git push origin HEAD:refs/heads/lane/house-names-check-2026-12-13`, never
    forced, never `--no-verify`, never a pull request; read the push's end through a file. `npm ci` first.
