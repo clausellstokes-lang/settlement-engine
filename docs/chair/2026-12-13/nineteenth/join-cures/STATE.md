@@ -23,14 +23,15 @@ errors and 40 warnings, each exit 0 and equal to the joiner's. Each unit's walke
 
 | unit | state | commit |
 |---|---|---|
-| 1, the manifest's rows | BUILT | `6650e7286` (pushed) |
-| 2, the bare negatives (29) | BUILT | `1500c8a9b` (pushed) |
-| 2b, the park-debt arm (109 against 106) | BUILT | `927060efd` (pushed) |
-| 3, the registers' rows | BUILT but `tuningRegister`: A STOP (below) | this push |
-| 4, one reader | BUILT: A LINE PIN RE-AIMED, no product line | this push |
-| 5, two citations | BUILT | this push |
-| 6, the ruin filter (measured first) | | |
-| 7, the meetings' reds (a measure) | | |
+| 1, the manifest's rows | BUILT | `6650e7286` |
+| 2, the bare negatives (29) | BUILT | `1500c8a9b` |
+| 2b, the park-debt arm (109 against 106) | BUILT | `927060efd` |
+| 3, the registers' rows | BUILT, signed (N-96); `tuningRegister` HELD FOR THE JOIN'S ONE SIGNING (N-96 (a)) | `a58a2e991` |
+| 4, one reader | BUILT: a line pin re-aimed, signed | `1ec18ddb2` |
+| 4b, the other arm of the same walker (N-96 (b)) | BUILT: one OTHER_SHAPES row, signed in advance | `829b2568d` |
+| 5, two citations | BUILT | `d720a25ef` |
+| 6, the ruin filter (measured first) | BUILT: THE EXEMPT ROW, NOT THE FILTER (N-96 (c)) | the unit 6 commit (FOR THE JOINER, below) |
+| 7, the meetings' reds (a measure) | NOT REACHED: the chair closed this seat before the joiner's table (N-96); a successor's | |
 
 ### UNIT 1: THE MANIFEST'S ROWS
 
@@ -120,6 +121,84 @@ retires its twin.
 | `docs/chair/2026-12-08/seventeenth/words-build/STATE-A.md:245` | `CharacterPresetCard.jsx:234` | `CharacterPresetCard.jsx:191` (line 234 at that tip), where `<PrioritySliders` is mounted now |
 
 `sourceCitationIntegrity.walker`: red 1 at the base, GREEN 18 of 18 after.
+
+### UNIT 6: THE RUIN FILTER, MEASURED FIRST (sent 22:36 UTC; ruled N-96 (c) at 22:43 UTC)
+
+THE MEASURE. `src/domain/supply/supplyTownInputs.js` runs at no product site: its one importer,
+`src/generators/economy/supplyAtSeam.js`, is imported by no file under `src/` (tests and a lane's tool alone). Its designed
+site is a birth's seam, where no house is ruined (no generator step stamps `ruined` or `remnant`; the world pulse, a calamity
+and an edit do). But its status read, `entities/status.js :: effectiveStatus`, returns active for `ruined` and `remnant`, and
+it does not read `_worldPulseInactive`: on a lived town a ruined house would read as working. RULED: THE EXEMPT ROW, NOT THE
+FILTER (the release bar: nothing is built for a road no product site takes). The row in `RUIN_AGNOSTIC_EXEMPT`, its reason
+in the row: birth seam only; on a lived town the ruin filter is owed before it is wired. The roster's pin 120 to 121, SIGNED
+with it.
+
+| arm | base | after |
+|---|---|---|
+| `ruinFilterRoster.walker` (COMPLIANT or EXEMPT; the scan reads code, its pin) | red, 2 | GREEN, 12 of 12 |
+
+## FOR THE ONE SIGNING AT THE JOIN'S CLOSE (N-96 (a): no refreeze now; made once, at the close, on the chair's word)
+
+`tests/lint/tuningRegister.walker.test.js`, red 3 at this lane's base and at its tip, unchanged by this seat:
+
+| row | old (the committed inventory) | new (the tree at this lane's tip) | cause |
+|---|---|---|---|
+| `src/domain/summary/tonightSheet.js#WANT_MAX_WORDS` dependents | 15 more: `TableView.jsx`, `TonightSheet.jsx`, `new/tabs/DailyLifeTab.jsx`, `new/tabs/EconomicsTab.jsx`, `new/tabs/OverviewTab.jsx`, `session/SessionMode.jsx`, `coherence/crisisFactFindings.js`, `coherence/readerBattery.js`, `crisis/crisisPage.js`, `display/foodWordShown.js`, `display/tensionDescriptionShown.js`, `summary/settlementQuickGuide.js`, `foundry/journalPages.js`, `pdf/SettlementPDF.jsx`, `pdf/sections/TonightAtTheTable.jsx` | those 15 gone | the look's (readers moved; not traced to one commit) |
+| `src/domain/people/allegiance.js#ALLEGIANCE_TUNING` dependents | as committed | + `src/components/organic/proving/peopleView.js` | the people's lane |
+| `src/domain/people/patronage.js#RULING_PATRONAGE_TUNING` dependents | as committed | + `src/components/organic/proving/PowerRegister.jsx` | the houses' lane |
+| P2, the base's own | `src/domain/display/printedFigures.js` 0, `src/domain/display/publicProse.js` 0; the ceiling 541 | 1 and 1; 543 | THE BASE'S OWN (JOIN CURES 1's unit 7) |
+
+## FOR THE OWNER'S SIGNING (every figure of a roster or a register that moved; each SIGNED by the chair, N-96)
+
+| figure | old | new | held by |
+|---|---|---|---|
+| fact layers' readers (one row, `PowerRegister.jsx`, another sense of the word) | 465 | 466 (first total 483) | `factLayers.walker` READERS |
+| pool dominance's rows (the stale row out) | `ledger:NPC_STRUCTURE.religious__economic_stress__subordinate` banked | gone | `poolDominance.walker` |
+| presumed things' widened row for the Defense caption (re-aimed) | hash `bb49c513afbb2c39` | `f0249adf0ea978bb` | `presumedThings.walker` ARM 1 |
+| the economy census's FROZEN_DEFERRED | | + the look's sample registry (routing only) | `economyReadModelCoverage.walker` |
+| the retired-field site list's batch row | line 151 | line 152 | `noLegacyFactionReaders.walker`, per-site arm |
+| the core's OTHER_SHAPES | | + `PowerRegister.jsx` | `noLegacyFactionReaders.walker`, arm 1 |
+| the ruin roster's pin | 120 | 121 (+ the exempt row) | `ruinFilterRoster.walker` |
+| the mutation manifest | 1,351 invariants | 1,362 (eleven rationale rows; uncovered 186 unmoved) | `mutationCoverageManifest` |
+
+No test line re-aimed but the walkers' own rows above; no golden, snapshot or census re-recorded; no sentence a person reads
+moved; no product file changed by this lane.
+
+## FOR THE JOINER (JOIN CURES 2)
+
+The lane's tip is the commit that carries this STATE (said in the close). What a merge must keep:
+
+| unit | files | what a merge must keep |
+|---|---|---|
+| 1 | `scripts/mutation-coverage-manifest.json` | the eleven rows |
+| 2 | the eight test files of UNIT 2's table | each marker and positive; a lane's own copy of one of these files returns its bare negatives |
+| 2b | `tests/ui/dossierBarLive.test.jsx`, `dossierRailLive.test.jsx`, `sectionListLive.test.jsx` | no `test.each` back in them; a frame lane's own copy returns the debt (109) |
+| 3 | `tests/lint/factLayers.register.json`; `tests/lint/economyReadModelCoverage.walker.test.js`; `scripts/census/pool-dominance.register.json`; `tests/lint/samenessCensus.walker.test.js`; `tests/lint/presumedThings.widened.register.json` | each row; a later `--tighten` or `--bank-new` keeps the stale row out |
+| 4, 4b | `tests/lint/legacyFactionReaders/retired-field-sites.json`; `tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs` | line 152; the OTHER_SHAPES row |
+| 5 | two documents of the seventeenth chair's (UNIT 5's table) | the two citations |
+| 6 | `tests/lint/ruinFilterRoster.walker.test.js` | the exempt row and the pin 121 |
+
+## RESUME PLAN (JOIN CURES 2 CLOSED WHOLE on the chair's word, N-96; a successor starts here alone)
+
+1. Clone whole, `npm ci`, check out `lane/join-cures-2-2026-12-13` at its remote tip and check `git rev-parse HEAD`
+   against it. Read COMMON-NINETEENTH.md, the start file `prompts/START-JOIN-CURES-2.txt` (and the paragraphs of
+   `START-JOIN-CURES-1.txt` it points to), the chair's entries N-77 points 1 and 2, N-85, N-96 and every newer entry
+   naming this lane or unit 7, then this section.
+2. BUILT AND SIGNED: units 1 to 6 (the table above). Nothing of them is owed.
+3. OWED, TO A SUCCESSOR: UNIT 7, THE MEETINGS' REDS, A MEASURE AND NO CURE WITHOUT A RULING, once the joiner's one set of
+   runs gives its table (FIFTH JOIN 3's STATE on `lane/fifth-join-2026-12-13`): `tests/design/organicPeopleTowns.test.jsx`
+   (red 1 of 9 at this lane's base: the city's stored players' economicState is not what a players' host hands today) and
+   every file that table classes A MEETING'S RED; for each, the two lanes that meet, the line, and the cheapest cure, in
+   one message.
+4. HELD FOR THE ONE SIGNING AT THE JOIN'S CLOSE, NOT TO BE BUILT BY A SEAT: `tuningRegister` (the table above), made once
+   by its refreeze ritual on the chair's word, every cause attributed.
+5. NOT THIS LANE'S, STILL RED BY NAME AT ITS TIP: `factLayers` READERS on the look's held `ConfigurationPanel.jsx`; the
+   lighting census's pin (4,248 against 3,996); `domainAnyCastBaseline`, the engine step's rows, the base's own reds
+   (N-78 point 3 (b)).
+6. HOW THE MEASURES WERE MADE (scratch, outside the repository, nothing pushed): the park-debt files by widening the
+   lighting walker's message to every file in scratch worktrees at `4b18dda21e` and at this lane's base; the tuning
+   dependents by `scripts/lib/tuning-inventory.mjs :: measureTree` against the committed inventory; the ruin measure by
+   reading every importer of `supplyTownInputs.js` and `supplyAtSeam.js` under `src/` and every writer of a ruin status.
 
 # JOIN CURES 1: STATE (kept current at every push)
 
