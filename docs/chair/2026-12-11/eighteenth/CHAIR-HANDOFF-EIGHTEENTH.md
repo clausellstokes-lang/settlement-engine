@@ -11018,3 +11018,119 @@ The pick-up file beside this one is kept current; this file is the record of rul
     - a reader of the people's twin, before any switch of People;
     - after the current round: a reader of the DM's first page without the AI layer;
     - the site's backlog, which gains the names that collide within a town and the "Available at launch" tabs.
+- **E-158 THE OWNER PAUSED EVERYTHING SO THAT ANOTHER ACCOUNT TAKES OVER; EVERY ACTIVE SEAT PAUSED AT A SAFE POINT;
+  THE HANDOVER TO THE NINETEENTH CHAIR (written 02:51 UTC on 2026-12-13).**
+  - 1. THE OWNER'S WORDS, just before 02:30 UTC on 2026-12-13: "pause everything and record it for another account to
+    take over".
+  - 2. WHAT THE CHAIR DID, at once:
+    - at about 02:30 UTC, told each of the three active seats to pause at its next safe point: commit nothing the
+      chair had not accepted; write any unfinished work as a patch beside its STATE; bring STATE up to date with a
+      RESUME PLAN; push by its refspec; close with `<SEAT> PAUSED <sha>`;
+    - disabled its own scheduled check-in, which was due at 02:30 UTC;
+    - A CORRECTION, by the chair against itself: those pause messages went at the priority that waits behind a running
+      turn, against the record's rule (E-108 point (f), after E-57 and E-90: a ruling that cannot wait goes by the
+      priority that interrupts). None reached a running turn: at 02:36 UTC LOOK HOUSES 10 fetched the record, found no
+      ruling newer than E-156, and went on to unit 3. At 02:41 UTC the chair sent the pause again to all three seats
+      by the priority that interrupts. Its 02:04 points to STAPLE BUILD 2 (point 4 below) had the same fault and were
+      on no entry until this one;
+    - seated no one. SOUTH ASIAN BUILD 2 is briefed (E-157 point 5) and NOT seated.
+    - PUSH 154 LANDED at 02:31 UTC: the record's remote equal to its head at
+      `25c55a3c23a88b3a56d28b49952b67f38a4cb6e7` (E-157).
+  - 3. THE SEATS' CLOSES:
+    - The chair read each tip by name at 02:50 UTC, and each session idle with nothing unpushed.
+    - `LOOK HOUSES 10 PAUSED 3b0f8e3f601911ebeb7cd0eac2a8fe27a053b45f`, its message at 02:48 UTC. Pushed:
+      - unit 1, the eleven picks, at `7b6d6a2505` (accepted, E-156 point 3);
+      - unit 2, the Services twin's words, at `4d5f3a9b75`, PUSHED AND NOT YET READ BY THE CHAIR. Its measure, over
+        the two fixture towns and the 60 births: a row's "Vulnerable" becomes "Trade dependent" (623) or "Strained"
+        (44); "Impaired" becomes "Supply disrupted" (4); a head's "N impaired" becomes "N disrupted" (2 heads). The
+        Services pin of the row's status moved, named in its commit and in STATE. servicesBillProves 21 of 21, red
+        first by three plants. The walker green;
+      - the pause commit: STATE with its RESUME PLAN, and unit 3's work in hand as
+        `docs/chair/2026-12-11/eighteenth/look-houses/u3-draft/unit3.patch`, with `MEASURE.md` beside it. Unit 3 is
+        NOT committed. The patch holds the colon's one line in each of the two guards, counted from the labels, and
+        the arm `housesLabelColon`; with it applied, the three files pass 47 of 47 by name. Owed before its commit:
+        the plants, the arm's red on the base, eslint and the walker. Units 4 and 5 are not started.
+    - `STAPLE BUILD 2 PAUSED 51338672964e4756e3199e828818090548390a2e`, its message at 02:49 UTC. After U4 it pushed
+      the two commits of E-155 point 4, built to the ruling and NOT YET READ BY THE CHAIR:
+      - `e61844d638`, the culture register's row, tests only: A4 green; A7 red as at the reader's tip. Its dated note
+        cites U1 by STAPLE BUILD 1's close, and the successor corrects the citation;
+      - `5133867296`, a famine's failed source stops its chain's partial row as it stops a full one: L05 red first and
+        green with the cure, a plant of the old rule red. Over the 720, one row removed and none added
+        (`r2s-famine-thorp-1`, the herds' "Partial processing" row), one birth moved. Of the tests that name the
+        writer, 8 are red, each red by the same name before the cure.
+      - Its STATE names the order slip: the two commits land after U4, because the seat fetched the record only after
+        U4 was pushed. No merge and no U5 were started. Nothing else was uncommitted, so no patch was written. Its
+        RESUME PLAN: U4 again on the chair's two points of 02:04 UTC (point 4); then the merge of `c96026e7cf`; then
+        U5 and U6.
+    - `SERVER-VEIL 22 PAUSED 9db4da33eabef78da2ee9049e6d17a436c801f87`, its message at 02:50 UTC, by label only. Its
+      cures stand, accepted subject to the next veil reader: part B `4fa4c08d92`, C16 `300c5dc832` and C8
+      `9110b73702`. Part C is NOT BUILT, a named limit. THE PROOFS ARE NOT WHOLE: its hash run stopped at 02:46 UTC
+      with 68 of 116 jobs ended, each clean, none compared. Its STATE's RESUME PLAN gives a successor the run from its
+      start, then what follows it, by label.
+  - 4. STAPLE BUILD 2'S U4 WAS PUSHED BEFORE THE PAUSE REACHED IT, at `8a002f4e11` (queued 02:28:19 UTC), and the
+    chair has NOT ACCEPTED it.
+    - What it builds: on a route (the writer's `hasTradeRouteConnection`, as ruled), a place buys the animal and plant
+      kinds it lacks; with no route, it eats from its own land alone. The record's band, its label and its flags read
+      the gap plus 5 points for each missing kind, in a new data leaf `src/data/foodKindsTerm.js`. The pounds stand,
+      and the record's own check reads the same term. Over the 720, 360 births moved in 30 fields, the band in 28, the
+      pounds' share in none. Red first, six plants, gates 167, 1113 and 0, both walkers green.
+    - Its new visible lines, after the foodways line on the Economics tab, the print and the Journal: "Its table lacks
+      variety for a place of its size." (65 births); "Its table is lean." (2 thorps); the band's label moves in 28
+      births, 21 of them from Secure to Pressured.
+    - Two holders it moves are named red and not pinned again: one village no longer Pressured, and one isolated town
+      moving from Pressured to import-dependent.
+    - WHY IT IS NOT ACCEPTED: the chair's message of 01:51 UTC (E-155 point 4) ordered the culture register's row and
+      the failed source's cure committed before U4. A second message, at 02:04 UTC, read U4's proof before its commit
+      and ruled two points, which no entry before this one records:
+      - (a) THE SIEGE: under a siege nothing is bought by route, read as the starch's hinterland share already reads a
+        siege. U4 still buys a besieged place's animal and plant kinds from its configured route.
+      - (b) EIGHT TOWNS ON A ROUTE, NOT BESIEGED, SHORT OF STARCH ALONE, most of them Secure: `r2r-town-10`,
+        `r2r-town-21`, `r2r-town-34`, `r2r-town-35`, `r2r-metropolis-14`, `r2s-recently_betrayed-town-3`,
+        `r2s-infiltrated-town-3` and `r2s-religious_conversion-town-1`. Measure first what feeds each by its own food
+        record. A place's record must not say it is fed while its foodways line says its table lacks a kind it eats.
+        If the reader misses the starch the record counts, cure it in U4 from the record's own figures; if the cause
+        lies elsewhere, STOP. The seat's account says each "lacks the starch: isolated, besieged, or feeding itself
+        with no grain named". That names the cause; it does not cure it.
+    - THE SUCCESSOR, first: the nineteenth chair reads the two commits of E-155 point 4 that were pushed after U4
+      (point 3); then U4 is read against (a) and (b), and cured in a commit of its own if needed; then the merge of
+      the engine's tip `c96026e7cf` (its start file's step 3); then U5 and U6.
+  - 5. FOUND BY THE CHAIR AFTER E-157, reading a small place as it promised the owner: the sample thorp of the look's
+    lane (Kalidvor, 8 people, a port) carries an insurgency, three sides in its tensions, and, word for word, the
+    city's pressure sentence ("The revolt has not started because it has, in every way that matters, already
+    happened."). On the fourth join, one of the fifteen crisis types is held to towns and above, and the insurgency is
+    not, so a random thorp can draw a crisis worded for a city. Each crisis type prints one fixed pressure sentence in
+    every town that draws it. Both join the backlog for the reader of the DM's first page: a crisis that reads to the
+    place's size, and a pressure sentence that does not repeat word for word between towns.
+  - 6. EVERY LANE AT THE PAUSE (each tip to be read by name before it is relied on):
+    - THE STAPLE: `lane/staple-build-2026-12-12` at `51338672964e4756e3199e828818090548390a2e`, STAPLE BUILD 2's pause
+      (point 3). Its successor STAPLE BUILD 3, by pointer to `prompts/START-STAPLE-BUILD-2.txt`, E-155 point 4 and
+      point 4 above.
+    - THE HOUSES: `lane/dossier-look-houses-2026-12-11` at `3b0f8e3f601911ebeb7cd0eac2a8fe27a053b45f`, LOOK HOUSES
+      10's pause. Its successor LOOK HOUSES 11, by pointer to `prompts/START-LOOK-HOUSES-10.txt` and E-156 point 3:
+      the chair reads unit 2 as pushed; then unit 3 from its patch, with one line for the owner's colon in each of two
+      guards; then units 4 and 5.
+    - THE VEIL: `lane/server-veil-2026-12-06` at `9db4da33eabef78da2ee9049e6d17a436c801f87`, SERVER-VEIL 22's pause.
+      Its successor SERVER-VEIL 23, BY POINTER AND BY GUARANTEE, takes what its predecessor's STATE and RESUME PLAN
+      name, by label only, then the proofs once, the hash run, for both seats' cures. Then a fourth veil reader, once
+      a veil seat closes BUILT.
+    - THE SOUTH ASIAN CULTURE: `lane/south-asian-build-2026-12-13` at `201d400cd79e080af77614145f8fe5c169a2be60`.
+      SOUTH ASIAN BUILD 2 is briefed and not seated: `prompts/START-SOUTH-ASIAN-BUILD-2.txt`.
+    - THE ENGINE STEP: `lane/engine-step-2026-12-12` at `c96026e7cf8e8e2a3c8f7e365c932f699c60a1bc`, with no writer.
+      ENGINE STEP 6 is briefed and not seated: `prompts/START-ENGINE-STEP-6.txt`.
+    - THE LOOK: `lane/dossier-look-f2-2026-12-05` at `9d2ea580eaf60abc466dbe3a1549a02f10fb6f16`, with no writer. It
+      owes nothing before the join.
+    - THE PEOPLE: `lane/dossier-look-people-2026-12-12` at `a8b0f91c4581bceb29f9693f7902e012b77df6d6` (LOOK PEOPLE 4's
+      close), with no writer. A reader of the people's twin is owed before any switch of People.
+    - THE RELEASE LINE: as the "Where the release stands" section of PICK-UP-HERE says. Nothing has shipped.
+  - 7. THE NINETEENTH CHAIR'S FIRST SEATS, at most four active, the owner's words first: SOUTH ASIAN BUILD 2; STAPLE
+    BUILD 3; SERVER-VEIL 23; LOOK HOUSES 11. Then, as places free: ENGINE STEP 6; the fourth veil reader; the people's
+    twin's reader; after the current round, the reader of the DM's first page without the AI layer (E-157 point 6);
+    the site's backlog. Before STAPLE BUILD 3 or LOOK HOUSES 11 sits, the nineteenth chair reads what its predecessor
+    pushed that this chair did not read (point 3).
+  - 8. OWED TO THE OWNER, shown with no question: the houses' unit 2 words, on the twin only, old beside new as point
+    3 gives them, once the chair reads unit 2; the houses' pictures (LOOK HOUSES unit 5); the South Asian pictures
+    (U7) and U4's names; the staple's U4 lines (point 4) and U5's; his city's import list after the engine's unit 3b;
+    the veil's table for the owner; at the end, ONE merge checklist of what stays in his hands.
+  - 9. THE GRANTS DO NOT PASS. The owner's grants and his deferral of all judgement (E-49 point 1) were given in this
+    chair's chat. By rule 17, the nineteenth chair has them confirmed in its own chat before it pushes, seats or
+    signs. Its first steps are under "THE PROGRAM IS PAUSED" at the head of PICK-UP-HERE.md beside this file.
