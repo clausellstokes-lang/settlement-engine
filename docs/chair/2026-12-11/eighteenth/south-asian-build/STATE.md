@@ -6,7 +6,7 @@
   Start file: the eighteenth chair's `prompts/START-SOUTH-ASIAN-BUILD-2.txt`, by pointer to the first; COMMON-NINETEENTH.
 - **Record read:** `lane/chair-2026-11-08` at `f4d603f3fa392e6128e6e8f07cb9fdd66e039634`: COMMON-NINETEENTH, both start
   files, E-150, E-157, E-158, N-1 (points 3 and 6).
-- **Written:** 03:34 UTC on 2026-12-13.
+- **Written:** 03:34 UTC on 2026-12-13; 03:47 UTC (U1b (2)).
 
 ## STEP 1, THE BASE (03:16 to 03:24 UTC)
 
@@ -27,6 +27,23 @@ the six as written. `templeTithesWhereRowStands127`: the Arabic-inspired town's 
 `npcComponents.jsx:173` re-keyed by hand, its snippet `{rel.tension}` to `{churchLineShown(rel.tension, settlement)}`;
 nothing regenerated. After: the two holders green; the register's three base cases red as the base's.
 
+## THE CHAIR'S WORD, 03:40 UTC (N-6)
+
+Base accepted; U1b (1) read and accepted. THE STOP RULED (a), built thin: one function in the leaf, the house or its name
+and the record, read at the six surfaces; every other printing caller of the seam named in STATE, not built. THE TIE
+SENTENCES RULED IN, in the same commit as the role word on the tie labels.
+
+## U1b (2), THE CONFESSION TIE (built 03:41 to 03:46 UTC)
+
+`churchLinesElsewhere.js`: " hears <name>'s confession each week" prints " hears <name>'s troubles each week" in a town
+of the five. PROOF: `churchLinesElsewhere.test.js` > "U1b (2), the confession tie" red at the base (received "Asha Rao
+takes Vikram Iyer's offerings each week ..."), 1 of 18; green at the cure, 18 of 18. The plant ("troubles" to
+"worries") reds it, 1 of 18; taken out, sha256 `21384ddc...923d3921` before and after. Both walkers green.
+
+| old (stored) | U1 printed | new, in a town of the five |
+|---|---|---|
+| X hears Y's confession each week ... | X takes Y's offerings each week ... | X hears Y's troubles each week ... |
+
 ## U1b (3), A STOP: "Druid Circle" AT THE LABEL SEAM
 
 The seam (`institutionDisplayName.js :: institutionDisplayName`, `institutionHouseLabel`) takes the house or its name
@@ -36,8 +53,7 @@ Institutions, Print/Notable NPCs; 3 towns of the five. Sent to the chair as a ST
 
 ## RESUME PLAN (SOUTH ASIAN BUILD 2)
 
-1. U1b (2), the confession tie: `churchLinesElsewhere.js` line of " hears ...'s confession each week" prints " hears
-   $1's troubles each week"; a test case red at the base.
+1. U1b (2) is pushed.
 2. U1b (3) the residue, each through the leaf, in a town of the five, as found at these print sites:
    - role word: `traditionDescription.js :: presiderOf` (title), `patronage.js :: faceOf` (the patron line),
      `tonightSheet.js` (`roleOf`), `npcComponents.jsx :: NPCRelCard2` (`roleShown`, the tie label), each through

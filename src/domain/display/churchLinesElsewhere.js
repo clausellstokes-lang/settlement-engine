@@ -66,7 +66,7 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   phrase(/\bThey denounce the guild from the pulpit;/g, 'They denounce the guild in the temples;', ['church'], 'They denounce the guild openly;'),
   // the ties between two people and the faith's plot hook (data/npcData.js)
   phrase(/ is godparent to (.+?)'s eldest child\./g, ' stood witness at the naming of $1\'s eldest child.'),
-  phrase(/ hears (.+?)'s confession each week\b/g, ' takes $1\'s offerings each week'),
+  phrase(/ hears (.+?)'s confession each week\b/g, ' hears $1\'s troubles each week'), // U1b (2), E-157 point 4 (a): the one who hears keeps the other's secrets
   phrase(/\bA parishioner confessed something to them\b/g, 'A worshipper confided something to them'),
   // the powers' relationship (generators/factionDynamics.js)
   phrase(/\bMerchants pay for churches, (.+?) and indulgences\b/g, 'Merchants pay for temples, $1 and festivals', ['church'], 'Merchants pay for $1 and festivals'),

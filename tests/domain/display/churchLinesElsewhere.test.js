@@ -69,6 +69,11 @@ describe('U1: every traced line prints its plain word in a town of the five, and
     expect(STORED.map((l) => churchLineShown(l, {}))).toEqual([...STORED]);
     expect(churchLineShown(STORED[13], town('south_asian'))).toBe("Asha Rao stood witness at the naming of Vikram Iyer's eldest child. The tie was made before their careers set them against each other.");
   });
+  test('U1b (2), the confession tie (E-157 point 4 (a)): the one who hears keeps the other\'s secrets', () => {
+    for (const culture of FIVE) {
+      expect(churchLineShown(STORED[14], town(culture))).toBe("Asha Rao hears Vikram Iyer's troubles each week and keeps Vikram Iyer's accounts each month. Neither duty is written down.");
+    }
+  });
   test('every phrase of the table is used by a traced line (no phrase stands for nothing)', () => {
     const unused = CHURCH_PHRASES_ELSEWHERE.filter(({ re }) => !STORED.some((l) => { re.lastIndex = 0; return re.test(l); }));
     expect(unused.map(({ re }) => String(re))).toEqual([]);
