@@ -23,7 +23,7 @@ is judged only as plausible or not.
 |---|---|---|---|---|---|
 | germanic | 12 | 9 | 1 | 2 (G7 SOVEREIGN; THE "-in" RULE) | 0 |
 | latin | 11 | 6 | 0 | 5 (THE SHARES OF L1 AND L2; L3 "Flavius"; L4 TRADE; L6 NOBLE; THE PAIRING) | 0 |
-| norse (IN PROGRESS: 6 of 9 rows read) | 6 | 3 | 1 | 2 (N0's BEARER; THE GENITIVE RULE) | 0 |
+| norse | 9 | 6 | 1 | 2 (N0's BEARER; THE GENITIVE RULE) | 0 |
 
 ## GERMANIC-INSPIRED (`germanic`), CLOSED (08:28 UTC, its commit)
 
@@ -281,14 +281,15 @@ THE QUERIES (helper A's are A1 to A27, helper B's B1 to B39, each as run):
 - S6: late Roman Egypt papyri "Flavius" marks imperial service soldiers officials while "Aurelius" ordinary citizens status designation
 - S7: decline of the praenomen in Roman imperial inscriptions second third century cognomen became the individual name statistics
 
-## NORSE-INSPIRED (`norse`), IN PROGRESS (09:12 UTC)
+## NORSE-INSPIRED (`norse`), CLOSED (09:29 UTC)
 
 THE FORMS AS RULED: NAME FORMS MEASURE 1's table (its REPORT, NORSE), accepted by N-18 point 5 (a), with the one name
 alone of N-18 point 3 (c); no form implies nobility, the title does (point 5 (d)); "the Young" (point 5 (e)). THE AGE
 read: the Viking Age and the saga age after it. Nine rows: N0 to N5, the genitive rule (N1's and N3's ending), the mark
-of a generation, the pairing. 41 searches by the helpers (A1 to A25, B1 to B16) and one of this seat's own (S8). THE
-HARNESS REFUSED EVERY SEARCH AFTER THE 200TH OF THIS SEAT'S TURN ("limit: 200 WebSearch calls per turn, shared by
-every agent in it"): N5, the mark of a generation, the pairing and the given names wait for the next turn's searches.
+of a generation, the pairing. 61 searches by the helpers (A1 to A25, B1 to B16, and C1 to C20 in this seat's second turn) and one of this
+seat's own (S8). THE HARNESS REFUSED EVERY SEARCH AFTER THE 200TH OF THIS SEAT'S FIRST TURN ("limit: 200 WebSearch
+calls per turn, shared by every agent in it"): N5, the mark of a generation, the pairing and the given names were
+searched in the second turn.
 
 | row | the form as ruled | verdict | the claim's readings | the denial's readings | beside it |
 |---|---|---|---|---|---|
@@ -298,17 +299,23 @@ every agent in it"): N5, the mark of a generation, the pairing and the given nam
 | N2 BYNAME | given + a byname of look or character in plain English ("Ketil Flatnose"); 50% of the noble, 12 to 13% of the rest; women the same | STANDS | Ketill flatnefr (the encyclopaedia, MAP); Paul Peterson's 517 nicknames of Landnámabók, "richer than any other medieval Germanic society" (a medievalists' news site; the Names journal, MAP); runic "the Wise", "the bold" (Lindorm Eriksson, MAP); a woman's, Auðr djúpúðga (a university thesis, MAP) | no skew to rank found: "neither rare on runestones nor reserved for elites", royal bynames "mostly in later sources" (the summaries of a heraldic society's article and the National Museum of Denmark's page, MAP); compilers shaped some, "the compiler may have imagined that motivation" (Peterson; Whaley, MAP) | (4) The mockery is the age's own: kings were "Sigurðr Sow, Eysteinn Fart" (MAP); "the Lame" thin (Cleasby and Vigfusson, MAP); no reading gives a woman a byname of the body. (3) Nothing supports the noble's 50% against the rest's 12 to 13%. Queries B1 to B9. |
 | N3 MOTHER | given + the mother's name + "son" or "dottir"; 2 to 3% | STANDS (the "unknown father" reason THIN) | Sweyn Estridsen bore his mother's name for her royal descent (the Danish encyclopaedia; the encyclopaedia; the Viking Ship Museum, MAP); "Gunnhildar synir" in the sagas (Orlovskaia, Vox medii aevi, 2020, MAP); Flóki Vilgerðarson (MAP) | "rare, but found": "34 men in Old Norse Iceland known by their mother's name" (a heraldic society's article, MAP); the unknown father rests on one unidentified source | (3) 2 to 3%: NOT FOUND, probably high. (4) Its ending: see THE GENITIVE RULE. Queries A18 to A23. |
 | N4 TRADE OR ORIGIN | given + "the Smith", "the Skald", "the Easterner", "of the Fjords"; women the same | STANDS THIN | runestones' "Tóki smiðr" (DR 58, DR 91), "Oddr skald", "Grímr skald" (Lindorm Eriksson's table, MAP, one origin); women skalds, Steinunn and Jórunn (the encyclopaedia; Straubhaar, 2011, MAP) | bynames "normally not inherited" (MAP); Eyrbyggja's "the Easterner" given "to emphasize his 'non-western' attitude" (MAP); a stone's "Sunder-Swede, South-Dane, Northman", but "unclear how individuals themselves used these terms" (MAP); "of the Fjords": NOT FOUND | (4) Women skalds were few and marked "skáldkona" (MAP): "the Poetess" is nearer the age than "the Skald", at a far lower share. Queries B10 to B16. |
-| N5 THE RULER | given + a ruler's byname, no number | NOT YET READ | (searches refused at the turn's limit) | | RECALLED, not counted: Snorri Sturluson, "Heimskringla" (about 1230); the Jelling stones' "Gormr konungr"; Swedish numbers begin with Erik XIV through Johannes Magnus (1554). |
-| THE MARK OF A GENERATION | "the Young" on about one man in fifty whose father has his name; "the Old" | NOT YET READ | | | RECALLED, not counted: Hákon ungi (died 1257), Hákonar saga (1260s). |
-| THE NOBLE PAIRING | no form implies nobility; the title does | NOT YET READ | | | |
+| N5 THE RULER | given + a ruler's byname, no number; a woman ruler the same | STANDS | the numbers came later: Johannes Magnus (1554) and Erik XIV's count from it (an encyclopaedia, MAP); a ruler's number "a modern creation", the first ordinal coin 1562 (a numismatic society's note, MAP); praise poems in Magnús góði's lifetime (MAP, thin) | "Fairhair" is not in the older sources (a Norwegian science news site; the encyclopaedia, MAP): the ruler's byname is the saga age's own (1100 to 1300) more than the early Viking Age's, whose stones give name and title ("Gormr konungr", RECALLED); "the Mighty" (inn ríki) was a jarl's and a chieftain's byname too (the encyclopaedia; Gripla, an Icelandic journal, MAP) | (3) No woman ruled in her own right in the age; the first was Margaret I, from 1387 (MAP): the age gives a regent or a queen mother, and queens' bynames are of the age (Gunnhildr "Mother of Kings", RECALLED). (6) "the Mighty" marks no ruler alone. RECALLED: Snorri Sturluson, "Heimskringla" (about 1230). Queries C1 to C6. |
+| THE MARK OF A GENERATION | "the Young" on about one man in fifty whose father has his name; "the Old" | STANDS | "Hákon gamli" and "Hákon ungi" (the encyclopaedia; a Norwegian local history wiki; the Norwegian encyclopaedia's page "den gamle", MAP) | children were named after DEAD kin from the ninth and tenth centuries, so a living father's namesake was unusual (MAP); "the Old" also marks long life or an elder namesake (MAP) | (3) The mark stays rare; one in fifty is the game's figure, and no source gives one. Gustav Storm's study (1893): NOT FOUND by search. Queries C5, C7, C8. |
+| THE NOBLE PAIRING | no form implies nobility; the title does | STANDS | the title after the name, "Hákon jarl" (a heraldic society's guide, MAP, thin); no name reserved to the great, one stock shared (the National Museum of Denmark; an Aberdeen university page, MAP) | "Ynglingr" and "Skjöldungr" name groups and are poets' words for a ruler, not personal names (the encyclopaedia, MAP, one origin); a few given names cluster in a royal house (Harald, Svend, Knud in Denmark; a hint only, MAP) | Queries C9, C10, C19. |
 
-(5) THE NAMES BESIDE THE FORMS, so far: "Idun" and "Sif" are not found as women's names of the age (the National
-Museum of Denmark's list; a Bergen names base, MAP). RECALLED, to be searched: Walpurga and Oswald are not Norse;
-Göndul is a valkyrie's name; Yrsa, Drifa and Domald are legendary; "Dreng" is a common word, the runestones' praise
-word; "Jörunnaek" is a garble; "Geirþrúðr" breaks the table's plain spelling; Magnus is borne only from 1024; "Knud"'s
-form in the age is Knut.
+(5) THE NAMES BESIDE THE FORMS (the lists are the cultures' readers'; queries A25, C11 to C18, C20). NOT FOUND AS A
+REAL PERSON'S NAME OF THE AGE, the readings giving a goddess, a valkyrie or a legend: Freyja ("freyja" was also a word,
+"lady"), Frigg, Sif, Iðunn, Lofn, Göndul (the encyclopaedia; a names site on modern use; the National Museum of
+Denmark's list of Viking-age names, MAP); Yrsa and Drífa (legendary); Domald (a legendary Yngling king only, MAP);
+Jormundr. By N-19 point 8 (f) a bare god's name already leaves a person's label. NOT A NAME: "Jarl" (a title; the
+compound Jarlabanki is a real eleventh-century name, MAP); "Dreng" (the runestones' common noun, "a valiant young man",
+MAP). NOT NORSE: Walpurga (a West Germanic saint; the Scandinavian form is Valborg, MAP); Oswald (Old English; the
+Norse is Ásvaldr, plainly Asvald, MAP). OF THE AGE ONLY FROM ABOUT 1024: Magnus (Magnús góði, named after
+Charlemagne, MAP). NOT THE AGE'S FORM: "Knud", recorded from 1496; the age wrote Knútr, plainly Knut (the
+encyclopaedia; a dictionary of medieval names, MAP). Seen in the samples: "Jörunnaek" is a garble, and "Geirþrúðr"
+breaks the table's plain spelling.
 
-THE QUERIES SO FAR (helper A's are A1 to A25, helper B's B1 to B16, each as run):
+THE QUERIES (helper A's are A1 to A25, helper B's B1 to B16, the second turn's helper C1 to C20, each as run):
 
 - A1: runestone inscriptions name each person by a single given name, kinship given in words "after his father"
 - A2: Viking Age Scandinavians had only one name, byname or patronymic added only to distinguish, not part of the name
@@ -352,3 +359,23 @@ THE QUERIES SO FAR (helper A's are A1 to A25, helper B's B1 to B16, each as run)
 - B15: women skalds Old Norse poets Jórunn skáldmær, Steinunn Refsdóttir, Þórhildr skáldkona
 - B16: skaldic poetry almost entirely male, very few female skalds, was skáld a title women did not hold
 - S8: Viking Age runestone inscriptions most people named with a single name only without patronymic proportion of bynames Lena Peterson
+- C1: "Johannes Magnus invented Swedish regnal numbers Eric XIV numbering of legendary kings"
+- C2: "earliest Scandinavian king who used an ordinal regnal number in his own lifetime charters coins medieval Denmark Norway"
+- C3: "Viking Age kings bynames attested in contemporary skaldic verse or runestones during their own lifetime"
+- C4: "Norse kings' nicknames first recorded in 12th and 13th century sagas, later inventions not used in their lifetime, Harald Fairhair Bluetooth"
+- C5: "Old Norse byname "inn ríki" borne by jarls and chieftains, Hákon jarl inn ríki, Guðmundr inn ríki Icelandic chieftain"
+- C6: "did any woman rule a Scandinavian kingdom in her own right before Margaret I, Viking Age queens only regents Gunnhild Ælfgifu"
+- C7: "Hákon Hákonarson called Hákon gamli "the Old" to distinguish him from his son Hákon ungi "the Young" co-king"
+- C8: "Old Norse naming custom children named after dead relatives, not after a living father, Gustav Storm 1893 opkaldelse"
+- C9: "Viking Age kings and farmers had the same personal names, rank shown only by a title such as jarl or konungr after the name"
+- C10: "Old Norse royal names reserved to dynasties, Ynglingr or Skjöldungr used as personal name, names marking noble birth in medieval Scandinavia"
+- C11: "women named Freyja, Sif, Iðunn or Lofn in Landnámabók or runic inscriptions, goddess names used as real personal names in the Viking Age"
+- C12: "goddess and valkyrie names Freyja Frigg Sif Göndul not given to women in medieval Iceland, modern revival names; Yrsa and Drífa only legendary figures"
+- C13: ""Jarl" as a man's personal name on Swedish runestones, "Drengr" as a personal name, Jörmundr name attested in runic or medieval records"
+- C14: "drengr on runestones a word for a valiant young man not a personal name; Dómaldi only a legendary sacrificed king of Ynglinga saga"
+- C15: "Magnús góði born 1024 first Scandinavian named Magnus, after Charlemagne; Old Norse Knútr and the later Danish spelling Knud"
+- C16: "Valborg (Walpurga) and Oswald as names in medieval Scandinavia: late saints' names not native Norse; Old Norse Ásvaldr"
+- C17: "Danish name Knud developed from Old Norse Knútr; when did the spelling with d replace Knut; runestone "Knúts gjald" England"
+- C18: "Jarlabanki and Jarl as personal names in Viking Age Sweden; Dreng (Drengr) as a man's name in Old Danish or Domesday Book"
+- C19: "were certain personal names reserved for royal or chieftain families in Viking Age and medieval Scandinavia, royal name stock Haraldr Óláfr Magnús"
+- C20: "Icelandic women's names Freyja, Sif, Iðunn, Lofn, Yrsa, Drífa first given in the 19th or 20th century, not found in medieval Iceland"

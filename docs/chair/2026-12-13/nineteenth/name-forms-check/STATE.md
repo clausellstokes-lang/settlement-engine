@@ -47,9 +47,11 @@ matched. Times are from `date -u`.
   says this seat reads them too. Nothing there on the Latin-inspired forms.
 
 - LATIN PUSHED at `fffcdf6cfb3d` (08:55 UTC), the hook's gates passed; the push line sent.
-- NORSE-INSPIRED, IN PROGRESS (09:12 UTC): 6 of 9 rows read; 3 STAND, 1 STANDS THIN, 2 DO NOT STAND (N0's bearer; the
-  genitive rule), sent to the chair at 09:10 UTC and written in `FOR-THE-BUILDER.md`. NOT YET READ: N5 THE RULER, the
-  mark of a generation, the pairing, and the given names beside the forms (the RECALLED leads are in REPORT).
+- NORSE-INSPIRED, CLOSED 09:29 UTC in this seat's second turn (begun 09:17 UTC by its own check-in, the search count
+  begun again): 9 rows; 6 STAND, 1 STANDS THIN, 2 DO NOT STAND (N0's bearer; the genitive rule, both sent at 09:10
+  UTC), 0 NOT FOUND. Of the samples' given names, the goddesses', the valkyrie's and the legends' are found as no real
+  person's of the age; Walpurga and Oswald are not Norse; "Jarl" and "Dreng" are no names; "Knud" is not the age's
+  form. The record read at 09:17 UTC, `aaa9b66b777a`: N-24 names neither this seat nor the forms.
 - THE RECORD read at 09:11 UTC, `3d6693f6de90`: N-23 point 4 AMENDED the Latin-inspired forms on this seat's reading
   (one Rome, the Empire's first two centuries; nine in ten nomen + cognomen; the emperor's grant and the trade form
   leave; a noble house is its family name and its own branch name). Nothing newer on the Norse-inspired.
@@ -59,7 +61,7 @@ matched. Times are from `date -u`.
 
 ## NOT DONE
 
-In the start file's order: norse (its last three rows and the given names), celtic, slavic, greek; east_asian, south_asian, mesoamerican; arabic, steppe (these
+In the start file's order: celtic, slavic, greek; east_asian, south_asian, mesoamerican; arabic, steppe (these
 two after the chair's ruling of them is on the record).
 
 HOW A CULTURE IS DONE HERE (for a successor): the helpers' rules are in this session's scratch and are lost with it;
@@ -74,12 +76,7 @@ sends what does not stand, writes the section, pushes.
    `FOR-THE-BUILDER.md` whole.
 2. Fetch the record (`git fetch --depth 1 origin lane/chair-2026-11-08`) and read the chair's entries after N-19 that
    name the name forms or this seat.
-3. FIRST, if the Norse-inspired section still says IN PROGRESS: search N5 THE RULER (did kings of the age bear numbers
-   in their lifetime; rulers known by bynames), the mark of a generation ("inn ungi", "inn gamli"; how common), the
-   pairing (did any part of a name mark high birth), and the given names (Jarl as a name; Freyja, Frigg, Sif, Idun,
-   Lofn; Göndul; Walpurga, Oswald; Yrsa, Drifa, Domald; Dreng; Magnus; Knud), each claim and denial; close the section,
-   correct its row of the one table, push.
-4. Take the next culture in NOT DONE: read its section of the measure report and its samples, write out its forms as
+3. Take the next culture in NOT DONE: read its section of the measure report and its samples, write out its forms as
    ruled, search each form's claim and denial, judge, add its section and its row of the one table to `REPORT.md`,
    send any row that does not stand to the chair at once, push, send one line with the counts. Mind the limit of 200
    searches a turn: about 70 a culture fits two cultures and a part in one turn.
