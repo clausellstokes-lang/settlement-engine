@@ -306,6 +306,7 @@ activeTab, setActiveTab });`, new `useCrossSettlementFocus({ focusedEntity: play
 index: entityNav.index, allTabs, saveId, activeTab, setActiveTab });` and a comment.
 
 ## FOR THE OWNER'S SIGNING (this seat): THE SIX ASSERTIONS BROUGHT TO N-16, one commit of their own
+SIGNED BY THE CHAIR after reading the diff line by line (N-65 point 1 (a), 18:30 UTC).
 Each now asserts the empty store's print with the app's own store still holding what it held; no case deleted or skipped; every
 other case, title and assertion of the three files byte for byte; each maker's control beside them unedited and green.
 
@@ -323,10 +324,10 @@ generalDeskTabFlow 1087 to 1088); the chair's bounds changed assertions and titl
 
 ## RESUME PLAN (TABS BUILD 3's; a successor, on any account, starts here with the guarantees alone)
 THIS SEAT CLOSED after unit 7, with the remote equal to its head. Units 6 and 7 are pushed.
-1. Fetch the record; read the chair's entries newer than N-63 that name this seat or this lane. A ruling there binds first.
+1. Fetch the record; read the chair's entries newer than N-66 that name this seat or this lane. A ruling there binds first.
 2. Check the branch's remote tip equals HEAD. Run the seven arms by name, each through `sh scripts/gate-tail.sh npx vitest run`,
    with the figures above.
-3. The commit of the six assertions (1ec1b76e0) waits on the chair's signing and the lane's next reader. THE LANE DOES NOT JOIN
+3. The commit of the six assertions (1ec1b76e0) is SIGNED by the chair (N-65 point 1 (a)); it waits on the lane's next reader. THE LANE DOES NOT JOIN
    BEFORE THAT READ IS CLOSED AND RULED (N-55 point 1 (d)).
 4. A UNIT 8 EXISTS ONLY IF AN ENTRY OF THE CHAIR'S NAMES IT.
 5. NOT BUILT: the optional follow-up under FOR THE OWNER'S SIGNING; and TABS BUILD 2's plan's item 4.
