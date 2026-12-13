@@ -2538,3 +2538,8 @@ diff and its sentences before it is accepted). No entry asks this seat for more.
    orders it by name; it moves the stored capture (296 of the 525 reference births through the create boundary).
    Re-run the tool (`BIRTH=1` and without) before and after any build of it: the table above is its red.
 4. Named, not built: a single-row read in the save service; a "Review again" on the DM Screen's own Ledger.
+### The chair's message of 16:27 UTC (read after the close's push, recorded here)
+THE CURE IS READ AND ACCEPTED (`eabf5668c`, with its arms `79f79f91f` and `3936921a1`); N-48's condition holds (each
+page's sentence for a failed read is true of it). RULED: the DM Screen's want of its own "Review again" is the base's
+own gap, now reached by one more road; NOT BUILT; it is a row for the lane's one reader, who grades it. So item 1
+above is done, and item 4's second half is that reader's row.
