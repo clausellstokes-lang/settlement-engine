@@ -86,6 +86,18 @@ describe('servedReadCost — the served veil masks the rows a read serves (217, 
     }
   });
 
+  it('F8: the link computes its served record once a read: a record that hides nothing, and one that hides a power', async () => {
+    for (const role of ROLES) {
+      const plain = await read(role, 'select public.get_unlisted_dossier($1) as d', ['plain-0-link']);
+      const hiding = await read(role, 'select public.get_unlisted_dossier($1) as d', ['hiding-0-link']);
+      expect(hiding.rows[0].d.dossier.config.terrainType).toBe(MASKED);
+      expect({ role, mask: plain.mask }).toEqual({ role, mask: 0 });
+      expect(plain.names, `${role}: the plain record's names`).toBeLessThanOrEqual(4);
+      expect(hiding.mask, `${role}: the hiding record's mask`).toBeLessThanOrEqual(16);
+      expect(hiding.names, `${role}: the hiding record's names`).toBeLessThanOrEqual(4);
+    }
+  });
+
   it('a read of a record that hides a power masks that record alone, however many public records hide one', async () => {
     const first = {};
     for (const role of ROLES) {

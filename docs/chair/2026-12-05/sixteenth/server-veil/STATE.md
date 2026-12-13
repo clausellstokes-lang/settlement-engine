@@ -2776,7 +2776,23 @@ equal before and after.
 TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its end). No existing case, title or assertion changed.
 GATES: the arm file's F2 and D5 arms by name; eslint on it exit 0. No product file changed.
 
-## RESUME PLAN (written 2026-12-13 14:37 UTC)
+## F8: CURED, A COST AND NOT A WITHHOLDING (its own commit; written 2026-12-13 14:50 UTC; CONFIRMED)
+THE GUARANTEE (the cost arm's own): THE SERVED VEIL'S WORK IS THE ROWS A READ SERVES; the link computes its served record once a
+read, as the other three readers of the maker's hides do.
+BUILT: 217 `_party_link_served`: the one fence the other three readers have (`offset 0`), on the lateral that serves the dossier.
+Signature, grant, rights and search path unchanged; no helper new or gone; no answer moves (the proofs).
+THE ROW, by label and word: F8 holds.
+THE ARM (`tests/security/servedReadCost.pglite.test.js`, one case, new): 'F8: the link computes its served record once a read: ...':
+the link's figures on the arm's own two records, as each role reads them, pinned at the chair's figures (N-38 point 7 (a); no
+further pin). RED FIRST at 612bbe1def; green here. Its figures went to the chair by message.
+PLANT, run on the cost arm by name: F8 FENCE (1 red). Restored: 217 sha256 8e7dcc9c0c851def0f20d46b78d522950478dda77448fdb93529fe0bf3453563, equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED: `servedReadCost` (the case above, new; no other line changed; not edited since a8ed2e4f5 before
+it). No existing case, title or assertion changed.
+GATES at the cure: the lane's 35 gate files, 586 of 586; eslint on the arm file exit 0; no client file changed.
+FOR THE OWNER'S TABLE (the proofs take it whole): `_party_link_served` changed (its body alone).
+FOR THE OWNER'S SIGNING: nothing; no pinned figure rises (the new pin's figures fall).
+
+## RESUME PLAN (written 2026-12-13 14:50 UTC)
 1. F1: DONE (the first case 0a69ad40d; the row whole, the commit after it).
-2. F2's arm: DONE (the commit after F1's row). 3. F8's row (the fourth reader fenced; red first by its own pin).
+2. F2's arm: DONE (the commit after F1's row). 3. F8's row: DONE (the commit after F2).
 4. D8, last. 5. THE PROOFS for this seat's cures, as SERVER-VEIL 24's sections say, and the owner's table brought up to date.

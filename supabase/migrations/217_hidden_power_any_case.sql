@@ -2515,7 +2515,7 @@ as $$
   cross join lateral (select public._gallery_apply_member_overrides(
       pub.j, pub.j,
       s.gallery_member_overrides, false, s.gallery_importable, false
-    ) as j) page
+    ) as j offset 0) page -- (SERVER-VEIL 25, F8) a fence: the served record computed once a read, though read twice below
   -- 217 (16; SERVER-VEIL 20, R4): a hide of an event without an id or a name leaves the served record as absent
   cross join lateral (select public._gallery_veil_fields(page.j, base.j,
       public._gallery_veil_drawn(s.gallery_member_overrides, base.j, page.j, null), false) as j) fin; -- (17); (18; SERVER-VEIL 24, D2)
