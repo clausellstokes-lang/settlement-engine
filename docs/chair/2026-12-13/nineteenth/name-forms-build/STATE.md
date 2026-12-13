@@ -703,3 +703,70 @@ base worktree and the births tool (STEP 1 above; `--extra` for the 360). The nam
    figure old beside new and, if the rows moved it, by how many and why.
 3. UNIT 5, the other cultures of the six, one a commit (as the earlier RESUME PLAN above words them), only a culture the
    seat can close whole; then unit 6; then the five's rows when given.
+
+# NAME FORMS BUILD 5: STATE, CARRIED ON
+
+A builder seat of the nineteenth chair, seated about 15:28 UTC on 2026-12-13, session `session_01FbPLbdnbixa5Ehci2v6mHC`,
+the successor of NAME FORMS BUILD 4 by pointer and by guarantee. Its lane read by name at seating: `7ff0ab3ef664`, equal to
+HEAD letter for letter. Start file `prompts/START-NAME-FORMS-BUILD-5.txt` on the record at `bd6e1bb872d3`, its sha256
+`866f6109...630f` matched. Read: COMMON whole, the start files 5 and 4, this STATE, N-43 point 4, N-44, N-45 (the newest).
+
+## STEP 1, THE BASE (16:01 UTC, by message, asking nothing)
+
+- Deepened; `npm ci` exit 0. Ratchet 167 (ceiling 167), strict domain 1113, lint 0 errors (40 warnings): each exit 0.
+- THE BIRTHS TOOL remade outside the repository (`births.mjs`, as NAME FORMS BUILD 3's RESUME PLAN words it, with each
+  birth's governing power): 1,224 births with `--extra` (the 864 and the 360), 441 Germanic-inspired, 4,624,380 strings;
+  the output files byte-identical, a clean base worktree at `7ff0ab3ef664` beside the tree.
+- THE NAMED FILES, STEP 1's 45 of NAME FORMS BUILD 4: 564 tests, 28 whole, 17 red, the 4d-ii tip's table case for case:
+  `generatorGoldenMaster` 1 of 3; `generatorGoldenMasterLit` 3 of 3; `dossierProseManifest` 3 of 20;
+  `goalSentencesOnceInTown` 7 of 9; `generationForkCensus` 3 of 7; `proseWiringCensus.walker` 9 of 79; `bar3People2Rows`
+  1 of 13; `bar3PeopleTies` 3 of 12; `bar2Places2Rows` 1 of 5; `people/holderTitleForms` 2 of 2; `handlerPoolAdmits` 1
+  of 3; `personRenameReachesSentences` 2 of 37; `personRenameAiCopy` 1 of 4; `personRenameAiCopyHomes` 15 of 27;
+  `personRenameAiCopyServerBar` 2 of 8; `personRenameAiCopyBar` 1 of 6; `personRenameHeldForms` 1 of 20.
+
+## FIND 2, THE SEAT KEYED BY THE BIRTH AS WELL (N-43 point 4 (e))
+
+- `nameMaker.js`: `seatsFor(culture, powers, rows, heldSeats, birth)` keys a seat by the record's seed and the power where a
+  birth is handed (FNV-1a with its high bits mixed, `mixed`, the hash `keyed` already used), and by the power alone where
+  none is (the handed rows' tests, as before); `governingSeatOf(culture, governing, rows, birth)`; a card's own seat (the
+  house form not of a noble power) passes `input.birth`; `NameInput.birth`. The key is `settlement._seed`, never a printed
+  name, so no rename moves it.
+- THE THREE SEAMS hand the same seed, each hunk keeping its line count: `representatives.js` (`veil.seed`, which is
+  `settlement._seed`, to `governingSeatOf` and to each birth's naming); `castPowers.js` (`landMemberships`' own `seed`, the
+  record's, to `governingSeatOf`, to the noble mints' `seatsFor` and to each mint's naming); `resolveCrisisCast.js` (its
+  `seed` to the stand-in's naming; an empty seed reads as none). No seam was without the seed: no STOP.
+- NEW `tests/generators/people/nameSeatsByBirth.test.js`, 6 tests: on the pure maker (one governing power bears more than
+  20 seats over 40 births and the same seat for the same birth; a card's own seat keyed by the birth; four powers of one
+  birth, four seats) and on 20 Germanic-inspired births through the product (every town's noble cards of its governing
+  power bear the seat its birth keys, and the towns of one power more than one; a card's own seat and a noble mint's, the
+  same id in three towns or more, not one seat in every town; a seat borne by two cards is the governing power's alone; two
+  births of one seed, the same names). RED FIRST 4 of 6 at `7ff0ab3ef664` (run in the clean base worktree); 6 of 6 here.
+  PLANTS, each red and taken out with the file's sha256 equal: the birth not read in `seatsFor` (4 red; `nameMaker.js`
+  fbe99138449ce020 before and after); the cast's seam not handing the seed to the governing seat (1 red;
+  `representatives.js` 7b04460e09d97561); the noble mints' seats not handed it (1 red; `castPowers.js` 195459a26e711e02); a
+  card's own seat not handed it (2 red; `nameMaker.js`). ONE PLANT STAYED GREEN, said plainly: the coherence seam's
+  `governingSeatOf` without the seed. There the governing seat only joins the seats the mints pass over, and the ledger
+  already reads the true one from the seat card's printed name, so no birth can show it.
+
+### THE PROOFS BY EXECUTION (the 1,224 births, base beside tip)
+
+| proof | old | new |
+|---|---|---|
+| Germanic-inspired births moved | | 127 of 441 |
+| every other culture's and the blend's births | | 783 of 783 equal byte for byte |
+| distinct governing seats borne, births of a noble governing power (31 with a seat card) | 2 (one a power: Ducal Governorship, Noble Governorship) | 27 (17 and 13) |
+| a seat borne by two cards that is not the governing power's (two powers of one town sharing a seat) | 0 | 0 |
+| two births of one seed (the tip's 1,224 run twice) | | 0 differ |
+| distinct seats over the Germanic-inspired births | 25 | 115 |
+| the great cathedral's face, the citadel's, the noble houses' mint: distinct seats | 1, 1, 1 | 37, 18, 22 |
+| a veiled card bearing "von"; a whole name twice in a Germanic-inspired town | 0; 0 | 0; 0 |
+| town names moved | | 0 |
+
+The 36 births of a noble governing power with no seat card are the 24 of Feudal Stewardship (whose seat cards are its
+servants since find 1) and the 12 of Royal Authority (the sovereign bears no seat), at the base as at the tip.
+
+- THE NAMED FILES, the 45 and the new one: 570 tests, 29 whole, 17 red, every red the same test as at the base. One
+  figure moves inside a red: `generationForkCensus` A1's control digest (`f0a97ced8889...` at the base, `fa4c6295c60c...`
+  here, the pinned `71ea4d5f2884...`). Gates: ratchet 167, strict domain 1113, lint 0 errors (by the push's hook).
+- THE TOWN'S NAME OF ONE WORD TWICE (named by NAME FORMS BUILD 4, the cultures' lane's): find 2's proofs still show the
+  two, Bergberg (`nfx-germanic-hamlet-39`) and Waldwalde (`nfx-germanic-village-49`), at the base and at the tip.
