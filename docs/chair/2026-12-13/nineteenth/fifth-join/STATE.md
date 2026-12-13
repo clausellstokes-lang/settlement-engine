@@ -48,6 +48,22 @@ equal to its named sha. Sent to the chair at 18:50 UTC.
 
 MERGE 4 PUSHED: `26014b0f46` at 19:32 UTC; the hook's gates 167 / 167, 1,113 / 1,113, lint 0 errors and 40 warnings.
 
+A FAULT OF THIS SEAT, CORRECTED BY NAME: merge 4's row of `mutationCoverageManifest` above says "the same 7 files"; that
+was written without reading the list. Read at merge 4's tip `ed22fcc32a` (19:47 UTC), TOTALITY names 10: the base's 7 and
+THREE OF THE PEOPLE'S, `tests/design/organicPeopleRollColon.test.jsx`, `organicPeopleRollSheet.test.js` and
+`organicPeopleTowns.test.jsx`, with no manifest entry: A DEFECT THE PEOPLE'S LANE BROUGHT. Sent to the chair.
+
+| 6 | the doors', `lane/doors-cures-2026-12-08` (DOORS 27, BUILT) | `bda96c8b2d840c705cd473fd6713cfb075d04708` (read by name at 19:42 UTC: equal) | `cad1709c52f80d6347d8a6af98a74842879f4a22` | NONE; the lock file unchanged; the commit hook changed nothing. The number 6 is the join's sixth merge (the frame's, stopped, keeps none) | 23 files by name, 19:43 to 19:46 UTC: the 16 test files the merge changes, every `doorsCures*` test, `presumedThings.walker`, `styleLaw.walker`, the anchors' walker, `safetyReaderBytes` and the manifest's test: 19 green, 4 red (210 of 216 tests green); below | at the push |
+
+### Merge 6: the four red files, classed by runs alone at the doors' tip `bda96c8b2d` and at merge 4's tip `ed22fcc32a`
+
+| file | the failing case | class |
+|---|---|---|
+| `tests/lint/presumedThings.walker.test.js` | ARM 1, 2 arms: the Defense tab's literal "; Disasters & Famine is re-judged as your campaign goes on" (`src/components/new/tabs/DefenseTab.jsx`, the thing famine) declares nothing and has no row; its register row (hash `bb49c513afbb2c39`) is stale | THE DOORS' LANE'S: red the same at its tip, green at merge 4's tip. Unit X3 moved the line. Not named in the doors' STATE as read. Sent to the chair |
+| `tests/lint/mutationCoverageManifest.test.js` | TOTALITY: 11 files | merge 4's 10 (above) AND `tests/copy/doorsCuresSystemsHealthVintage.test.js`, THE DOORS' LANE'S: red at its tip (which also names `doorsCuresCensusRows`, which holds an entry on the joined tree) |
+| `tests/ui/safetyReaderBytes.test.jsx` | every reader surface hashes as pinned: 3,300 unequal | THE BASE'S, NAMED AND HELD (N-60 point 2 (c)): 3,239 at merge 4's tip, 3,300 at the doors' tip and at the join. Its pins are taken once, on a signing; nothing recorded again |
+| `tests/lint/negativeAssertionAnchor.walker.test.js` | the rows of merges 2 to 4 | as classed; the doors add none |
+
 ## THE STOPS (FIFTH JOIN 2)
 
 THE FRAME'S MERGE (N-60 point 5 (g)), `lane/dossier-look-frame-2026-12-11` at `49691ff02d05e5343d1f8b2db099e039b7793902`
@@ -62,6 +78,14 @@ THE FRAME'S MERGE (N-60 point 5 (g)), `lane/dossier-look-frame-2026-12-11` at `4
 | `tests/ui/organicInfoPill.test.jsx`, `tests/ui/organicVerb.test.jsx` | 2 each | f2's anchored lines against the frame's bare lines, as merges 3 and 4 | (a) by N-60 point 1 (a)'s wording, as read for this lane |
 
 THE DOORS' MERGE (N-66 point 1 (c)) rests on no other: `git merge-tree` reads it CLEAN onto `26014b0f46`.
+
+RULED (the chair's message of 19:40 UTC, N-74 point 3): THE JOINED TREE'S SIDE, WHOLE, IN BOTH KIT FILES. THE BYTE-EQUALITIES,
+by git's blob and by sha256:
+
+| file | the frame's at `49691ff02d` | f2's own earlier file | the joined tree's at `cad1709c52` |
+|---|---|---|---|
+| `src/components/organic/Devices.jsx` | blob `37a0121dec85`, sha256 `e35433245d6c935b...` | at `eaf77050ee` (unit K2; the same blob stands at `ad3a1d1c02`): blob `37a0121dec85`, sha256 `e35433245d6c935b...`: EQUAL | blob `366cc3072ff2`, sha256 `491dc872961f9ec1...` |
+| `src/styles/organicDevices.css` | blob `61261b261e64`, sha256 `41a300f2ea69af43...` | at `ad3a1d1c02` (unit K4): blob `61261b261e64`, sha256 `41a300f2ea69af43...`: EQUAL | blob `bd4461730cb2`, sha256 `2b10d337c8731840...` |
 
 ## N-60 POINT 5 (a): THE MEASURE, NO MERGE (on the joined tree `d088e61b96`, 19:20 UTC)
 
@@ -89,6 +113,18 @@ The 21 without a twin:
   `pr75/` drafts; two of the three files stand on the chair's record), `10d3005c36`, `1e17fafe2e`, `267bc806dc`,
   `0c4e8a76c0`, `b331924291`, `86eea5407d`, `25c595fed2` (the headlines' measures M1, M2 and CL, for the chair; each "docs
   only, nothing built"). THE RULING THAT LEFT THEM IS NOT FOUND in what this seat read: the chair's to name.
+
+RULED (N-74 point 4): the 12 with twins and the 7 carried by edited picks: CARRIED. Forced `da4c177a34`, `7cf961492e`,
+`6a46ae3fce`: LEFT BY THE OWNER'S VETO. THE TEN DOCS-ONLY COMMITS OF `lane/headlines-2026-12-04`: LEFT, BY N-74 POINT 4 (no
+product or test line in them; they stay on their lane, which is never deleted), listed here by sha for the closing read:
+`29c23f64e0`, `c61fe54e96`, `688bdfe652` (the drafts for pull request 75, `docs/chair/2026-12-04/fifteenth/pr75/`);
+`10d3005c36`, `1e17fafe2e` (M2, the magic shop); `267bc806dc`, `25c595fed2` (M1, culture leaks); `0c4e8a76c0`,
+`b331924291`, `86eea5407d` (CL), all under `docs/chair/2026-12-04/fifteenth/headlines/`.
+THE NOTE OF THE ONE WITHOUT A NOTE, written by order (N-74 point 4): `lane/headlines-2026-12-04` commit
+`c4e4d777d6468b5182b620d7949c1f0feb87fe27` ("SHAPE-3: the economics head rounds the food ratio itself; no read of
+foodBalance.coveragePct"), one file, `src/pdf/lib/headlines.js`: CARRIED. No pick note on the joined tree names it; its whole change stands on the joined tree
+(`git diff c4e4d777d6^ c4e4d777d6` applies in reverse to the joined tree's index, `git apply --check -R`, read at 19:20
+UTC on `d088e61b96`).
 
 ## RESUME PLAN (FIFTH JOIN 2; a successor starts here alone)
 
