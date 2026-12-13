@@ -107,7 +107,10 @@ read stands at 152. THE ROW'S LINE RE-AIMED, 151 to 152, its class and reason as
 (the start file's "a line of the product moves" is not so: the read is the row's, named LEGACY). The per-site arm GREEN.
 The walker's other arm is red on three reads in the houses' `organic/proving/PowerRegister.jsx` (:331, :364, :379, each
 `powerStructure.factions`, the shape `PowerTab.jsx` is exempt for in the core's OTHER_SHAPES): in none of my lists, sent
-to the chair in one line, not built.
+to the chair in one line, not built. RULED BY THE CHAIR (22:43 UTC, N-96 (b)), A ROW SIGNED IN ADVANCE: in the core's
+OTHER_SHAPES, keyed by file as `PowerTab.jsx`'s is, `PowerRegister.jsx`: "r = powerStructure (the proving twin of
+PowerTab.jsx)". The walker red at `d720a25ef`, GREEN 4 of 4 after. One of the two rows leaves when the tab's switch
+retires its twin.
 
 ### UNIT 5: TWO CITATIONS
 
