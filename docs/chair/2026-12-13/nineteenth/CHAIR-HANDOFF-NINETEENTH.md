@@ -7214,3 +7214,81 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 6. THE BUILD WAITS FOR A PLACE: the cultures come after the first six parts of the owner's order. He is shown the
     rows old beside new, with no question, and may strike any.
   - 7. CORRECTED BY NAME: the chair's message to STAPLE BUILD 10 labelled 19:05 UTC went at 19:04 UTC.
+
+- **N-73 THE OWNER'S WORDS ON TITLES, HOUSES AND THE EAST-ASIAN-INSPIRED CULTURE; K8 RULED; THE SEATS' MESSAGES RULED
+  (written 19:33 UTC on 2026-12-13).**
+  - 1. THE OWNER'S WORDS, 19:19 TO 19:31 UTC, each answered first and in full, the work carried on after each (N-71
+    point 1).
+    - (a) "I defer to you", on the table of N-72 shown to him at 19:11 UTC. THE CHAIR'S CHOICES STAND. What N-72 point
+      2 (h) held for him the chair now decides: AN OFFICE OF A FAITH PRINTS THE PLAIN WORD ALONE, in every culture
+      (the Latin-inspired high priest: "High Priest", "High Priestess"; the Norse-inspired priest's own word is not
+      printed); the Slavic-inspired church's and manor's words stay as today.
+    - (b) HIS IDEA: THE CULTURE'S OWN TITLE BESIDE THE PLAIN WORD. N-72 POINT 2 (a) IS REPLACED. RULED, in the chair's
+      form, his to strike: (i) on a person's card, in a list and in a table: THE PLAIN WORD FIRST, THE CULTURE'S OWN
+      TITLE AFTER IT IN BRACKETS; (ii) with a name, anywhere, and where the town's people speak (a quote, a rumour):
+      THE CULTURE'S OWN TITLE; (iii) where the page itself explains and names no one: THE PLAIN WORD; (iv) WHERE NO
+      OWN TITLE IS SEARCHED AND RIGHT FOR ITS OFFICE AND ITS AGE, THE PLAIN WORD ALONE, EVERYWHERE; (v) the pairing
+      keeps no wrong word (the Norse-inspired headman's stored word is a great lord's: it leaves that cell); (vi) N-8
+      point 4 (e), N-41 point 8 (b) and N-43 point 3 (f) stand; (vii) WHAT IS WITHHELD IS WITHHELD IN BOTH WORDS: the
+      guarantee for a new form rides with every pair.
+    - (c) HIS WORD: THE SAME FOR THE HOUSES. RULED: on a house's own card or row THE PLAIN NAME FIRST, THE CULTURE'S
+      OWN WORD AFTER IT IN BRACKETS; in the writing and in speech the own word; a house of a faith and a house of
+      crime keep the plain name alone; the bracket stands where a house is introduced, not at every mention. It
+      follows the one door, whose guarantee rides with every new form, and it needs a reading of its own for each
+      culture: the houses' research so far found counterparts in plain words, not the cultures' own.
+    - (d) HIS WORDS ON THE EAST-ASIAN-INSPIRED CULTURE, in order: no culture of one nation alone; consolidate; then:
+      make it two. CORRECTED BY NAME: the chair told him at 19:21 UTC that this culture's names are of one nation's
+      form. Read whole on the joined tree `c1c205e7c6`, its three name lists blend three peoples' names, and its
+      stored titles are of one of the three. RULED, HIS TO STRIKE: (i) TWO CULTURES: the mainland one (Chinese-,
+      Korean- and Vietnamese-inspired) keeps today's id and label; the new one (Japanese- and Filipino-inspired) is
+      "Island-Asian-inspired"; his own label for the first is the Steppe-inspired culture's ground and is not used;
+      the labels are his to change; (ii) ONE TOWN, ONE PEOPLE: a town draws its names and its titles from one people
+      of its culture; (iii) MEASURED FIRST: what the split touches (the joined tree names the culture in 13 files of
+      `src` and 33 test files, before the cultures' lanes); (iv) LAST IN THE CULTURES' WORK, and not before the
+      staple's lane is joined, whose tables are keyed by today's one id; (v) until then the eight stored titles of the
+      one nation give way to the plain words, as N-72 rules.
+    - (e) THE ORDER FOR (b) AND (c): a census first of every place that prints an office's word, an honorific or a
+      house's name (cards, lists, the writing, quotes, exports, the passages written by the hosted side); the words'
+      second reader carries the own titles and the houses' own words, each graded; the build waits for the census, the
+      reading and a place. THE CULTURES STAY THE SEVENTH PART OF HIS ORDER.
+  - 2. THE VEIL'S SEVENTH READER (19:06 UTC), a row's label and its word: H6 STANDS; H7 STANDS; H8 STANDS (of eleven
+    further named files two are red, each red alike before the cures: one line each is asked in its close); H9 (a)
+    STANDS; H10 STANDS; H11 green, the one added pin meets the reader's own figure; H12 TRUE AS WORDED, THE NAMED
+    LIMIT UNMOVED; H5's first half: NONE; H13: nothing beyond the rows so far. The sixth reader's hand-over for H5 was
+    sent again by message at 19:27 UTC: the sending of 18:36 UTC had not reached it.
+  - 3. THE TABS' THIRD READER. Its method ACCEPTED as tabled. THREE FINDS, RULED BY MESSAGE, each a row for the tabs'
+    next builder: V11 FIND 1 (against N-16's words); V7 FIND (against N-17 point 4's words); V11 FIND 2 (RULED IN, the
+    same class). V9: the diff READ, the sixteen signed lines as N-65 point 1 words them; ONE FIND OF FORM: the signed
+    commit carries lines of the lane's STATE beside the sixteen: NOTED, NOT CURED, no commit is written again; three
+    comments that still word the old print: a row for the builder, no assertion moved. THAT BUILDER (TABS BUILD 4) IS
+    SEATED ONCE, AT THE READER'S CLOSE, with every row the read leaves, its particulars by message. THE TABS' LANE
+    DOES NOT JOIN UNTIL THOSE CURES ARE READ AGAIN.
+  - 4. THE JOIN.
+    - (a) JOIN CURES 1, units 1 to 5 PUSHED, EACH READ BY THE CHAIR AND ACCEPTED. Unit 1 `0dd3c2cf05`: twelve lines of
+      the build's own list, placement only, the arm red first. THE FIRST PAGE, OLD BESIDE NEW: raw 1,428,774 to
+      1,222,581; gzip 449,142 to 391,139; Brotli 372,281 to 327,909; the `data` chunk 370,711 to 165,465; four arms of
+      `tests/architecture/` that were red at the base are green by it. Unit 2 `9c572e9ab2`: the roster's row; the name
+      test moved into the magic home; the register not widened. Unit 3 `8318352dbb`: the park-debt arm green at 106,
+      the rows' assertions unmoved. Unit 4 `75a5077aa3`: thirteen anchors, every negative kept, no assertion weakened.
+      Unit 5 `7768e5daa3`: the famine row's two strings re-aimed to the owner's word of E-130 point 3: SIGNED.
+    - (b) TWO FIGURES SIGNED AS THE CURES' COST, their ceilings HELD FOR THE ONE SIGNING AT THE CLOSE: the engine's
+      chunk 939,511 to 940,101 (ceiling 909,928, red at the base); the lighting census 4,226 to 4,227 (pin 3,996, red
+      at the base).
+    - (c) FIFTH JOIN 2: MERGE 3 PUSHED `f9508bc1d9` (the houses' at `5ccbf2e902`; the 25 pages minted again equal; the
+      gates equal). TWO REDS NEW TO THE TABLE, CLASSED: the anchors' walker's 4 bare negatives in three of the houses'
+      files: A DEFECT A LANE BROUGHT, for the join's next cures; `organicHousesTowns` CONDITION 7: A MEETING'S RED,
+      NOT CLASSED UNTIL THE JOIN'S NEXT CURES MEASURE WHICH SIDE IS STALE. ITS SET OF RUNS COVERS
+      `tests/architecture/`: the first joiner's did not.
+  - 5. THE STAPLE. STAPLE BUILD 10 CLOSED `BUILT f52e5a62c` (K4 `5e71be46a`, K5 `8ae6e6626`, K6 `f52e5a62c`; its close
+    `2d8b8144c`; the lane by name at `baa8eed3a595`; idle, nothing unpushed). K8's STOP RULED: READING (A). THE TWIN
+    PRINTS WHEREVER THE ROSTER HOLDS NO HOUSE OF THE BAKERS' TRADE, as N-41 point 3 (f) words it: 92 births, one field
+    each (7 where the staple withheld the Bakers; 85 that never drew them: village 64, town 16, city 3, metropolis 2;
+    45 of the 85 golden). The table's 7 was one cause's count, not the rule. WHY: the stored line names the bakers
+    where the town holds none, whatever the cause; reading (B) would hand the settle step the withheld rows to keep
+    that line in 85 towns: REFUSED. BOUND: the twin prints in no town where a house of the bakers' trade of any tier
+    stands, shown by count. The golden births join the goldens' one signing. The owner is shown the line old beside
+    new. STAPLE BUILD 11 IS SEATED NEXT, in its predecessor's place, bound by this point.
+  - 6. THE ENGINE. ENGINE STEP 15's base is equal (19:31 UTC): the lane by name, the three gates, its predecessor's
+    every figure. (a5) is measured first; a STOP with its table is expected.
+  - 7. THE HEARTBEAT OF 19:30 UTC. Six seats at most: SERVER-VEIL CHECK 7, TABS CHECK 3, FIFTH JOIN 2, JOIN CURES 1,
+    ENGINE STEP 15, and STAPLE BUILD 11 when seated. The next at 20:15 UTC.
