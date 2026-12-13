@@ -110,8 +110,15 @@ describe.each(BUILT.length ? BUILT : ['(none built)'])('THE ROWS OF %s', (cultur
 
 // N-44 point 4 (c) (2026-12-13; NAMES ROWS BUILD 5): in the Mesoamerican-inspired, a woman who holds the abbot's or the
 // senior abbot's seat prints "the head priestess" beside the man's "the head priest"; a culture with no role word for it and no culture as before.
-test('N-44 point 4 (c): the abbot\'s and the senior abbot\'s seats print the head priest, and for a woman the head priestess', () => {
+test('N-44 point 4 (c): the abbot\'s and the senior abbot\'s seats print the head priest, and for a woman, and for the abbess and the senior abbess, the head priestess', () => {
   const wrong = [];
+  for (const stored of ['the abbess', 'the senior abbess']) { // N-49 point 3: the keys a woman's card carries
+    for (const gender of [undefined, 'female']) {
+      if (titleShownIn(stored, town('mesoamerican'), gender) !== 'the head priestess') wrong.push(`mesoamerican ${gender}: ${stored}`);
+      for (const other of noRoleWordIn(stored)) if (titleShownIn(stored, town(other), gender) !== stored) wrong.push(`${other} ${gender}: ${stored}`);
+      if (titleShownIn(stored, {}, gender) !== stored) wrong.push(`no culture ${gender}: ${stored}`);
+    }
+  }
   for (const stored of ['the abbot', 'the senior abbot']) {
     for (const [gender, word] of /** @type {Array<[string | undefined, string]>} */ ([[undefined, 'the head priest'], ['male', 'the head priest'], ['female', 'the head priestess']])) {
       if (titleShownIn(stored, town('mesoamerican'), gender) !== word) wrong.push(`mesoamerican ${gender}: ${stored}`);
