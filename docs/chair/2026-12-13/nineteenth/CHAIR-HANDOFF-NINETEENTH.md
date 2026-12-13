@@ -93,3 +93,28 @@ They stand until an entry here rules otherwise.
     - the site's backlog.
   - 8. OWED TO THE OWNER, shown with no question: as E-158 point 8 lists it, and with it ASIAN MEASURE 1's summary and
     the chair's rulings from it.
+- **N-2 PUSH 1 LANDED; THE SIX SEATS SEATED; THE COUNT IS SIX (written 03:17 UTC on 2026-12-13).**
+  - 1. PUSH 1 LANDED at 03:14 UTC: the record's remote equal to its head at `f4d603f3fa392e6128e6e8f07cb9fdd66e039634`
+    (N-1). The hook exited 0.
+  - 2. READ BEFORE SEATING, at 03:15 UTC, by name on the remote: every lane of N-1 point 6 at its expected tip, and
+    `lane/asian-measure-2026-12-13` absent. This account's list of sessions shows none newer than 2026-11-30 but the
+    chair's own, so no lane has a second writer here; the eighteenth chair's seats were read idle with nothing
+    unpushed at its pause (E-158 point 3) and cannot be reached.
+  - 3. SEATED, each from its expected tip, its outcome branch its lane:
+
+| seat | session | seated (UTC) |
+|---|---|---|
+| SOUTH ASIAN BUILD 2 | `session_01FbPLbeik5o674d5bgAq3qZ` | 03:17:16 |
+| STAPLE BUILD 3 | `session_01FbPLbcKtqeQ3QgsmgsFFsJ` | 03:17:19 |
+| SERVER-VEIL 23 | `session_01FbPLbcjvy4VmbFZq6w4zng` | 03:17:21 |
+| ASIAN MEASURE 1 | `session_01FbPLbcDCGbZG9P3k1Xs33U` | 03:17:23 |
+| LOOK HOUSES 11 | `session_01FbPLbcU7Sv68HZMxruqqhL` | 03:17:26 |
+| ENGINE STEP 6 | `session_01FbPLbff6b6r8fbvzgPZGgb` | 03:17:28 |
+
+  - 4. THE FORM OF A SEATING MESSAGE, CHANGED BY THIS CHAIR. Each message names its nine points in order (the expected
+    tip read by name; the branch rules; COMMON at the record's sha; the start file and the end of its first paragraph;
+    what is newer; who works beside; the line; the turn rule; the one line that it holds the message). IT DOES NOT
+    CARRY THE START FILE WHOLE: the seat reads it from the record at the named sha. Every start file is on the record
+    before its seat sits, and the first paragraph's end lets the seat check that it reads the right one. SERVER-VEIL
+    23's message carries no particular of any find.
+  - 5. THE COUNT IS SIX, the owner's cap (N-1 point 2). THE QUEUE stands as N-1 point 7 orders it.

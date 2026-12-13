@@ -28,12 +28,12 @@ the release stands" of the eighteenth chair's PICK-UP-HERE says.
 
 | seat | lane | state | where it stands |
 |---|---|---|---|
-| SOUTH ASIAN BUILD 2 | `lane/south-asian-build-2026-12-13` | BRIEFED | N-1 point 6 |
-| STAPLE BUILD 3 | `lane/staple-build-2026-12-12` | BRIEFED | N-1 point 6 |
-| SERVER-VEIL 23 | `lane/server-veil-2026-12-06` | BRIEFED | N-1 points 5 and 6 |
-| ASIAN MEASURE 1 | `lane/asian-measure-2026-12-13` | BRIEFED | N-1 points 3 and 6 |
-| LOOK HOUSES 11 | `lane/dossier-look-houses-2026-12-11` | BRIEFED | N-1 point 6 |
-| ENGINE STEP 6 | `lane/engine-step-2026-12-12` | BRIEFED | N-1 point 6 |
+| SOUTH ASIAN BUILD 2, `session_01FbPLbeik5o674d5bgAq3qZ` | `lane/south-asian-build-2026-12-13` | SEATED 03:17 UTC on 2026-12-13 | N-1 point 6, N-2 |
+| STAPLE BUILD 3, `session_01FbPLbcKtqeQ3QgsmgsFFsJ` | `lane/staple-build-2026-12-12` | SEATED 03:17 UTC on 2026-12-13 | N-1 point 6, N-2 |
+| SERVER-VEIL 23, `session_01FbPLbcjvy4VmbFZq6w4zng` | `lane/server-veil-2026-12-06` | SEATED 03:17 UTC on 2026-12-13 | N-1 points 5 and 6, N-2 |
+| ASIAN MEASURE 1, `session_01FbPLbcDCGbZG9P3k1Xs33U` | `lane/asian-measure-2026-12-13` | SEATED 03:17 UTC on 2026-12-13 | N-1 points 3 and 6, N-2 |
+| LOOK HOUSES 11, `session_01FbPLbcU7Sv68HZMxruqqhL` | `lane/dossier-look-houses-2026-12-11` | SEATED 03:17 UTC on 2026-12-13 | N-1 point 6, N-2 |
+| ENGINE STEP 6, `session_01FbPLbff6b6r8fbvzgPZGgb` | `lane/engine-step-2026-12-12` | SEATED 03:17 UTC on 2026-12-13 | N-1 point 6, N-2 |
 
 ## The queue
 
