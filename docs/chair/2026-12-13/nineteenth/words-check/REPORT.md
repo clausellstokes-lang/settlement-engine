@@ -26,13 +26,13 @@ named by its kind and title, or by author, title and year.
 | C | Arabic-inspired | 48 | 20 | 4 | 18 | 4 | 2 | 19 |
 | C | Mesoamerican-inspired | 28 | 3 | 0 | 21 | 0 | 4 | 12 |
 | C | Steppe-inspired | 20 | 7 | 3 | 7 | 0 | 3 | 16 |
-| C | Latin-inspired | 32 | 12 | 5 | 13 | 0 | 2 | 22 |
+| C | Latin-inspired (with the addendum) | 33 | 12 | 5 | 14 | 0 | 2 | 25 |
 | C | Greek-inspired | 30 | 9 | 5 | 9 | 1 | 6 | 18 |
-| C | Norse-inspired | 33 | 9 | 8 | 11 | 0 | 5 | 16 |
+| C | Norse-inspired (with the addendum) | 38 | 9 | 9 | 15 | 0 | 5 | 21 |
 | C | Celtic-inspired | 22 | 10 | 1 | 10 | 0 | 1 | 14 |
 | C | Germanic-inspired | 27 | 14 | 3 | 6 | 2 | 2 | 13 |
 | C | Slavic-inspired | 28 | 17 | 2 | 7 | 0 | 2 | 13 |
-| C | all eleven (rows graded; 93 of the 141 that do not stand print today, 48 are latent) | 334 | 117 | 35 | 141 | 9 | 32 | 176 |
+| C | all eleven (rows graded; 98 of the 146 that do not stand print today, 48 are latent) | 340 | 117 | 36 | 146 | 9 | 32 | 184 |
 | I | the food words | not yet read | | | | | | |
 
 FAMILY E took 166 searches in one turn and FAMILY C 176 in the next, each by five helpers under hard caps, each helper for its own table alone.
@@ -1209,3 +1209,56 @@ P2 celtic B:military Penteulu: Wikipedia, "Titles of the Welsh Court" (penteulu 
 P3 slavic D:the free city's head, B:headman, B:appointed: Wikipedia, "Posadnik" (prince's appointee first; Novgorod elected from the early 12th century; Pskov 1308 to 1510; "often translated as mayor")  
 P4 slavic B:council Golova: Russian Wikisource, Sytin's Military Encyclopedia, "Голова" (every office-sense 17th century; no town head before 1600)  
 
+
+### FAMILY C ADDENDUM: THE ITEMS N-42 POINT 7 (i) AND (j) NAMED (read after the record's 3cda12c129ba; 8 searches more)
+
+WITHOUT A SEARCH, the reader's reading: (1) THE GOVERNMENTS THAT PRINT "SENATE" ("Arcane Senate", "Shadow Senate" and "Senate", "Grand Merchant Senate"): "senate" is plain English, so by N-41 point 8 (b) it stands as the game's own word in every culture; it is the Latin-inspired world's own, and thin for the Greek-inspired (family E's Massalia). (2) THE GOVERNMENTS OF RENAMED HOUSES ("Sultan's governor", "Khan's governor", "Prefecture", "King's jarl"): by N-42 point 7 (a), one office, one word, each government's printed name follows its house's ruled name: a cross-table row for the measure of N-42 point 7 (h).
+
+
+Searches: 8 of the cap of 8 (Latin 3, Norse 5), standard mode. Pages read with a fetch tool: 1 (P1) of the 2 allowed. Source grades: MAP is a search's summary; PAGE READ is a page read whole; RECALLED is a work known. "The seat's earlier S<n>" cites this seat's earlier searches (the Latin and Norse tables already filed), not this file's. No row here rests on recall alone.
+
+### Latin-inspired: age asked: the Roman Empire's first two centuries, before 212; searches: 3
+
+| cell | the stored word | verdict | GLOSS | the claim's reading | the denial's reading | the word the reading gives | sources and grade |
+|---|---|---|---|---|---|---|---|
+| Q1 (the Grand Merchant Senate's head's seat) | Doge (ruled: prints in no culture); the chair's unsearched proposal: First Senator | DOES NOT STAND (First Senator: given to the wrong office) | First Senator plain; own terms: Princeps Senatus yes, Duumvir yes, Consul no | Some towns' councils called themselves a senate (S1), and the ten first men (decemprimi) were the first ten names on a council's roll (S3). Rome's princeps senatus spoke first (P1). | None found in a town (S1). Augustus made himself princeps senatus in 28 BC; emperors merged its prerogatives into theirs (S2, P1). Its holder spoke first; a magistrate presided. | Magistrate, graded STANDS: a town's council, whether called senate or ordo, was presided over by its duoviri, its chief magistrates (the seat's earlier latin S8, S11). Own term Duumvir; at Rome itself, Consul | S1 MAP (a study of Gaul's towns; a chapter on Spain's towns; an inscription review); S2 MAP (journal articles on Res Gestae 7.2 and Dio 53.1.3; encyclopedia pages Princeps, Princeps senatus); P1 PAGE READ (encyclopedia page Princeps senatus); S3 MAP (the Realencyclopädie entry Decemprimi); the seat's earlier latin S8, S11 MAP; RECALLED (Res Gestae 7.2; Cicero, Pro Roscio Amerino 25, the decem primi of Ameria, 80 BC); origins 7 in this file |
+
+COUNTS: read 1; stands 0; thin 0; does not stand 1; not found 0; no counterpart 0; searches 3 (and 1 page read)
+
+- The chair's question answered: in the age no town's or city's council had a head styled first senator. Its like was a group, the ten first men, the top ten of the council's roll (S3; RECALLED, Cicero's decem primi of Ameria in a nearby age), not a seat. The council called a senate in some towns is found (S1: Gaul, about a dozen Spanish communities, Baxo); no "princeps senatus" of a town is found.
+- "First Senator" would mislead twice. Rome's first senator was, in the age, the emperor himself: Augustus took the title in 28 BC and held it until his death, after which it was absorbed into the emperor's offices and powers (P1). And it echoes Princeps, the emperor's own style and already the ladder's town sovereign (the seat's earlier latin S18). Even in the Republic the princeps senatus did not head the body: he spoke first on motions the presiding magistrate put (P1).
+- S2 found nothing on Pertinax (193) or on later emperors by name; P1 names only third-century claimants, from a source it calls unreliable.
+- Magistrate doubles the ruled first magistrate's honorific. That is true to the age: a council called a senate had the same presiding duoviri as any ordo. If a distinct word is wanted, Consul (GLOSS: no) is right only at Rome itself (the seat's earlier ruling on First Consul).
+- RECALLED, unsearched: the lex Claudia (218 BC, Livy 21.63) barred Rome's senators from owning large sea-going ships, so a senate of merchant houses is foreign to Rome's own Senate. Doge stays struck.
+
+### Norse-inspired: age asked: the Viking age, about 793 to 1066; searches: 5
+
+| cell | the stored word | verdict | GLOSS | the claim's reading | the denial's reading | the word the reading gives | sources and grade |
+|---|---|---|---|---|---|---|---|
+| Q2: Town Council | Town Council | DOES NOT STAND (a later age's) | plain; own term thing: yes | No Viking-age town council found. Birka seems to have had its own assembly site (S4); its head was the king's prefect, Herigar (the seat's earlier norse S16). | The town councils found are the later Middle Ages': late medieval Stockholm's council, mainly of local merchants, under the Swedish town law (S5); Stockholm itself rose in the mid-13th century. | Town Assembly (own term: the town's thing) | S4 MAP (Kalmring's book on Viking-age towns; a ship museum's page on early Danish towns; a study guide); S5 MAP (a study of late medieval Stockholm; a volume on the Hanseatic world and Scandinavia; a 2013 paper on German influence in Swedish towns); the seat's earlier norse S16 MAP; origins 6 |
+| Q2: City Council | City Council | DOES NOT STAND (a later age's) | plain; own term thing: yes | As Town Council: no Viking-age town council found; Birka seems to have had its own assembly site and the king a representative on site (S4). | As Town Council: the councils found are the later Middle Ages' (S5). The age had no city; the size word is the game's. | City Assembly (own term: thing) | S4 MAP, S5 MAP (as Town Council); origins 6 |
+| Q2: Grand Council | Grand Council | STANDS THIN (one origin: a land's council, not a town's) | plain; own terms Lögrétta yes, Althing yes | The age had a council of chieftains: Iceland's Law Council (Lögrétta), within the General Assembly (Althing, founded 930: RECALLED); it reviewed and made law (S8). | It made law and judged, with no king and no executive (S8): a land's body, not a town's. No "grand" council found; a town's body was an assembly (S4). | Grand Council (thin); the age's own: Law Council (Lögrétta). In the assembly form the houses' table reads: General Assembly (Althing) | S8 MAP (the Þingvellir park's page Law Council; an encyclopedia's Medieval Icelandic Government; encyclopedia pages Althing, Lögrétta); the seat's earlier norse S21 MAP (the lawspeaker chaired the Lögrétta); origins 4 |
+| Q2: Democratic assembly | Democratic assembly | DOES NOT STAND (another world's word, a later age's framing) | plain; own term thing: yes | Things were the public assemblies of a land's, province's or hundred's free men, as court and legislature; one source calls the thing a democratic system (S6). | Not democratic in the modern sense: chieftains held power; only free men of full age took part (Gulathing law); thralls excluded, women's part debated (S6, S7). The word is Greek. | Assembly (own term: thing) | S6 MAP (encyclopedia pages Thing (assembly), Bóndi, Norse law; a study guide; popular history pages); S7 MAP (a Norse mythology site; Aarhus University's Danish history module; a study, Women at the Thing); origins 7 |
+| Q2: Commons Assembly | Commons Assembly | DOES NOT STAND (another world's word) | plain; own terms thing yes, bóndi yes | The thing's commoners were the bóndi, the free farmers (S6): the age had an assembly of free commoners, the same thing as the row above. | "Commons" is England's word, its House of Commons a later age's (RECALLED, general); in Iceland a bóndi's vote was swayed by his chieftain (S6). | Free Men's Assembly (own term: the thing of the bóndi) | S6 MAP, S7 MAP; RECALLED (general: the English Commons, 14th century); origins 7 |
+
+COUNTS: read 5; stands 0; thin 1; does not stand 4; not found 0; no counterpart 0; searches 5
+
+- The own term "thing" needs a GLOSS (yes) across this whole family of rows: the plain word "assembly" prints, as the houses' table already prints "Chieftain and assembly" in this culture.
+- The age had one popular assembly, the thing of the free men: "Democratic assembly" and "Commons Assembly" were the same body then, and differ only by the game's need. "Assembly" and "Free Men's Assembly" keep them apart.
+- No first date for a Scandinavian town council was found (S5): the denial rests on the councils found being later medieval. RECALLED, unconfirmed: Bergen's councillors under Magnus Lagabøte's town law, 1276.
+- RECALLED (Rimbert, Vita Anskarii 26 and 27, about 870): at Birka public business lay more in the people's unanimous will than in the king's power, and the king put Ansgar's mission to the people's assembly.
+
+## THE SEARCHES
+
+P1 latin Q1: the encyclopedia page Princeps senatus, read whole
+
+The addendum's searches:
+
+S1 latin Q1 (claim): Roman municipal council called "senatus" instead of ordo decurionum, town "princeps senatus" local senate inscription  
+S2 latin Q1 (denial): "princeps senatus" held by Augustus and later emperors Res Gestae Pertinax title emperor first senator  
+S3 latin Q1 (claim, its like): "decemprimi" ten first men leading decurions of a Roman town council early empire inscriptions  
+S4 norse Q2: Town Council, City Council, Grand Council (claim): Viking Age towns Birka Hedeby Kaupang governed by a town council or by a thing assembly of the townspeople with the king's representative  
+S5 norse Q2: Town Council, City Council (denial): first town councils in medieval Scandinavian towns rådmenn byråd 13th century town law Bergen 1276 Visby Stockholm council origin German influence  
+S6 norse Q2: Democratic assembly, Commons Assembly (claim): Viking Age thing a democratic assembly where all free men had an equal voice, the free farmers (bondi) as the commons  
+S7 norse Q2: Democratic assembly, Commons Assembly (denial): Viking thing assembly not democratic, dominated by chieftains and wealthy farmers, women and slaves excluded, myth of Viking democracy  
+S8 norse Q2: Grand Council (claim and denial in one query): Lögrétta law council of the Althing, a council of the goðar chieftains: was it a governing council or only a legislative council within the general assembly  

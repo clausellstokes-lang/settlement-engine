@@ -75,7 +75,11 @@ scratch only; the report keeps each helper's table and every query it ran.
 - READ AT THE RECORD'S `3cda12c129ba` BEFORE THIS PUSH: N-41 point 8 (NOCOUNTER prints the plain word naming the
   game's own office; a nation's own title never prints outside its culture) and N-42 point 7 (family E's table ruled;
   a cross-table first; its (i) names four items for family C and its (j) sends the claim "First Senator" for the
-  Latin-inspired seat of the Doge). THOSE ARE FAMILY C'S ADDENDUM, read next in this turn's remaining searches.
+  Latin-inspired seat of the Doge). THOSE ARE FAMILY C'S ADDENDUM, DONE at 14:30 UTC in this turn (8 searches more,
+  184 in the turn): "First Senator" does not stand ("Magistrate"); four Norse government names do not stand ("Town
+  Assembly", "City Assembly", "Assembly", "Free Men's Assembly"), "Grand Council" thin; "senate" stands as plain
+  English; the renamed houses' governments follow their houses (a cross-table row). In REPORT's family C section and
+  FOR-THE-BUILDER's addendum table; the one table updated.
 - FAMILY I: not begun.
 
 ## RESUME PLAN (a successor starts here alone)

@@ -253,3 +253,13 @@ print true words.
 | Slavic | C class: the church's and the manor's own words, held (Patriarch for priest, Boyar for mayor, Knyaz and Knyaginya for lord and lady) (LATENT) | as listed | held for the owner | RECALLED: not a builder's row |
 | Slavic | C class: modern, another world's or misspelt (Sledovatel, Nachalnik_Porta, Upravlyayushchiy, Kontrabandist, Arkhimag, Kapitan, Barygha, Paladin, Gildsmaster) (LATENT) | as listed | the plain key words | RECALLED: not a builder's row |
 | Slavic | C class: given to the wrong role (Pisatel for clerk, Voevoda for council) (LATENT) | as listed | the plain key words (Clerk, Councillor) | RECALLED: not a builder's row |
+
+## FAMILY C ADDENDUM: THE ROWS THAT DO NOT STAND (N-42 point 7 (i) and (j))
+
+| culture | cell | the stored word | the reading's word | grade |
+|---|---|---|---|---|
+| Latin | Q1 (the Grand Merchant Senate's head's seat) | Doge (ruled: prints in no culture); the chair's unsearched proposal: First Senator | Magistrate, graded STANDS: a town's council, whether called senate or ordo, was presided over by its duoviri, its chief magistrates (the seat's earlier latin S8, S11). Own term Duumvir; at Rome itself, Consul | S1 MAP (a study of Gaul's towns |
+| Norse | Q2: Town Council | Town Council | Town Assembly (own term: the town's thing) | S4 MAP (Kalmring's book on Viking-age towns |
+| Norse | Q2: City Council | City Council | City Assembly (own term: thing) | S4 MAP, S5 MAP (as Town Council) |
+| Norse | Q2: Democratic assembly | Democratic assembly | Assembly (own term: thing) | S6 MAP (encyclopedia pages Thing (assembly), Bónd |
+| Norse | Q2: Commons Assembly | Commons Assembly | Free Men's Assembly (own term: the thing of the bóndi) | S6 MAP, S7 MAP |
