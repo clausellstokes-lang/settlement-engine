@@ -8142,3 +8142,40 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     (`prompts/START-STAPLE-BUILD-12.txt`: the engine's lane merged at point 2 (d)'s tip) and DOORS 28
     (`prompts/START-DOORS-28.txt`). SIX RUN THEN: FIFTH JOIN 3, PLAIN BUILD 1, ENGINE-CURE 19, CURES CHECK 2, STAPLE
     BUILD 12, DOORS 28.
+
+- **N-99 STAPLE BUILD 12 AND DOORS 28 SEATED; TWO TIPS OF N-98 CORRECTED BY NAME; THE RAIL BUILT; JOIN CURES 3 BRIEFED
+  (written 23:33 UTC on 2026-12-13).**
+  - 1. SEATED at 23:30 UTC: STAPLE BUILD 12, `session_01FbPLbd8di625Hyy7nq4jZr`, on its lane at `3bfea9798ec8`; DOORS
+    28, `session_01FbPLbccwGMur51rfQTadsz`, on its lane at `bda96c8b2d84` (X6, the picker's line, first and pushed
+    alone, since it is a promise on a screen; then unit R under the bar). SIX RUN: FIFTH JOIN 3, PLAIN BUILD 1,
+    ENGINE-CURE 19, CURES CHECK 2, STAPLE BUILD 12, DOORS 28.
+  - 2. **TWO TIPS OF N-98 CORRECTED BY NAME (rule 18).** Each lane gained commits after its close message; the chair
+    read them.
+    - (a) THE ENGINE STEP'S LANE ENDS AT `2c9697ada1164460d97c4fde59dbe3ef8b565243`, not at the tip N-98 point 2 (d)
+      names: one commit more, a dated comment line under BR21's note and two lines of STATE. It is the seat's answer
+      to two messages of the chair's that reached it only after its close; the second was labelled 21:56 UTC by the
+      chair's slip and was written about two minutes before. STAPLE BUILD 12 merges the lane THERE, as its seating
+      message says.
+    - (b) THE VEIL'S LANE STANDS AT `213be6d7a010d5553e3296c0724161426447127d`, not at the tip N-98 point 1 names: two
+      commits more, STATE alone (the part FOR THE READER; one time label). No line of code differs, by the reader's
+      word and by the chair's. CURES CHECK 2 reads there; its base accepted (23:25 UTC): both tips by name, the
+      chain's file and its twin equal by sha256 to the builder's STATE.
+    - (c) THE VEIL'S BUILDER'S ANSWERS AFTER THE FACT, accepted: the chair's message of 20:36 UTC reached it only
+      after its close, and it built from N-84 on the record. ONE THING IT NAMES AND DID NOT BUILD, RULED: WHAT A TOWN
+      MADE BEFORE THE FIRST CURE STILL HOLDS IS NAMED, NOT BUILT. Nothing has shipped, so such a town is the owner's
+      own. Told to the owner at 23:31 UTC, his to reverse.
+  - 3. **PLAIN BUILD 1, UNIT 3, THE RAIL, PUSHED `a6895376e95c` at 23:27 UTC, READ BY THE CHAIR, AS RULED** (N-96
+    point 6, candidate (A)): a step prints its name, its one summary line and, opened, its description; NO LINE OF A
+    STEP'S STORED TRACE. Its one guard is red at the base's rail and with the base's rail put back. Ruling (l) read on
+    the staple's lane, since the staple is not in the joined tree: on three births the houses' step's summary is a
+    count and names no house: no stop. One reading taken by COMMON point 16 (b): the step's description stays. K10's
+    tabled part (N-93 point 4 (b)) IS CURED BY THIS UNIT once the lane joins.
+  - 4. JOIN CURES 3 BRIEFED (`prompts/START-JOIN-CURES-3.txt`), by pointer, NOT SEATED: a new lane at the join's tip.
+    Unit 1, the pills worn twice: A TAB AND ITS PROVING TWIN ARE ONE WEARER, ruled in advance. Unit 2, the two door
+    sites with no row: a row each, true to the code; a word of a closed thing printed while its door is closed is a
+    stop. Unit 3, the meetings' reds, measured first; the stored sample's players' record is a kept stop. Unit 4, what
+    the joiner's table names beside these. IT TAKES THE FIRST PLACE THAT FREES AND IS NO LANE'S OWN SUCCESSOR'S; after
+    it PEOPLE VOICES 1, then PLAIN MEASURE 2.
+  - 5. FOR THE OWNER, TOLD at 23:31 UTC, each his to reverse: his two sentences built; the veil's proof whole; beside
+    the sign-in's guarantee, one optional tightening the chair recommends, NOT BUILT (N-97 point 2 (a)); the engine
+    step's part (c) not built (N-98 point 2 (c)).

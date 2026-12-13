@@ -1,0 +1,76 @@
+JOIN CURES 3: the start file (a BUILDER seat of the nineteenth chair, seated BY POINTER, on a new lane cut at the
+fifth join's tip: the reds of the joined tree's own making that two builders have named, each by the cheapest honest
+move, and the meetings' reds, measured first; it merges nothing and records nothing again; written 23:32 UTC on
+2026-12-13)
+
+You are JOIN CURES 3, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/join-cures-3-2026-12-13`, WHICH DOES NOT EXIST YET:
+you make it at the commit your seating message names, the fifth join's tip as it stands then. The join's lane moves
+beside you; you do not follow it and you merge nothing. Deepen a shallow checkout first. Push only by the explicit
+refspec `git push origin HEAD:refs/heads/lane/join-cures-3-2026-12-13`, never forced, never with --no-verify, never an
+equal head. NO PULL REQUEST, EVER. Read `docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you, point 16 above all (what of the process is released, and what is kept a
+stop).
+
+BY POINTER. `prompts/START-JOIN-CURES-2.txt` in this chair's folder on the record binds you, with your number and your
+lane read for its, in its paragraph BY POINTER (and through it the paragraphs of `prompts/START-JOIN-CURES-1.txt` it
+names: SIGNED IN ADVANCE WITHIN BOUNDS, as the release bar narrows it; WHAT IS NOT YOURS; YOUR LINE IS READ BOTH WAYS,
+with its rules for your messages), your close being `JOIN CURES 3 BUILT <sha>`. YOUR STATE IS A NEW FILE,
+`docs/chair/2026-12-13/nineteenth/join-cures-3/STATE.md`, so that it meets no other lane's section at the merge.
+
+WHAT YOU READ FIRST, AND NO MORE: COMMON whole; this file and the paragraphs it points to; the joiner's STATE on
+`lane/fifth-join-2026-12-13` at its tip (its tables of red files, newest first); on `lane/join-cures-2-2026-12-13`,
+read by name and never merged, `docs/chair/2026-12-13/nineteenth/join-cures/STATE.md`, the section "# JOIN CURES 2":
+its table of units and its RESUME PLAN; of the chair's file on the record, N-77 points 1 and 2 (THE RELEASE BAR), N-96
+points 1 and 3, N-98 point 4, the entry that seats you, and every entry newer than this file that names your seat or
+your lane; for each unit, the test it names and the files that test names, each whole.
+
+STEP 1, THE BASE, your first message, which asks nothing and does not end your turn: your base read by name; `npm ci`;
+the three push gates run in the hook at your first push; each test of your units run by name, red or green, in one
+table; one line saying you hold your seating message. You run no suite whole.
+
+YOUR UNITS, IN THIS ORDER, each a commit of its own, EACH BY THE CHEAPEST HONEST MOVE: the row or the line the test
+asks for, true to the code as it stands, and nothing shaped again to please a guard.
+
+UNIT 1, THE PILLS WORN TWICE (`tests/copy/sectionHelp.test.js`, red at the join's tip by the plain surface's builder's
+word: pills worn by a live tab and by its proving twin). MEASURED FIRST: every pill the test names as worn twice, with
+its two wearers. RULED IN ADVANCE: A TAB AND ITS PROVING TWIN ARE ONE WEARER: the twin is the same face in the look
+whose switch is held for the owner's word, so the test's rule counts the pair as one and no pill is taken from either
+face. The cure is in the test's own rule, in one place, with a note that cites this file. If a pill is worn by two
+faces that are NOT a tab and its twin, that pill is a STOP with the table.
+
+UNIT 2, TWO DOOR SITES WITH NO ROW (`tests/components/doorSites.walker.test.js`, red at the join's tip:
+`DefenseTab.jsx` and `pdf/sections/DefenseSecurity.jsx` ask the registry with no row). MEASURED FIRST, by reading each
+file whole: which door each asks, and what the file prints while that door is closed. Where the file prints nothing of
+the closed thing: A ROW EACH in the door sites' tables, classed and worded as its neighbours are, true to the code,
+SIGNED IN ADVANCE. WHERE A FILE PRINTS A WORD OF A CLOSED THING WHILE ITS DOOR IS CLOSED, THAT IS A STOP: it is of
+what a page promises, and the chair rules it.
+
+UNIT 3, THE MEETINGS' REDS, as JOIN CURES 2's RESUME PLAN item 3 words them:
+`tests/design/organicPeopleTowns.test.jsx` (red 1 of 9 at that lane's base: a stored sample town's players' record is
+not what a players' host hands today), and every file the joiner's table classes A MEETING'S RED when you begin this
+unit. FOR EACH: the two lanes that meet, the line, and the cheapest cure. A red of a test's form alone you cure by the
+cheapest honest move and name (COMMON point 16 (b)). A RED THAT TOUCHES WHAT A PAGE WITHHOLDS, A SERVED OR A STORED
+RECORD, OR A STORED PICTURE IS A KEPT STOP (COMMON point 16, kept 1 and 2): one message with the table, which ends
+your turn; the players' record of the sample town is of this kind, and NO STORED SAMPLE IS TAKEN AGAIN before the
+chair's word.
+
+UNIT 4, WHAT THE JOINER'S TABLE NAMES BESIDE THESE, as it stands when you begin this unit: every red it classes as the
+joined tree's own making that no entry holds for the join's one signing and no lane owns. A row or a line each, within
+the bounds of unit 2; anything of a kept stop is one message.
+
+HELD FOR THE JOIN'S ONE SIGNING AND NOT YOURS, whatever a test says: the golden manifest; `tuningRegister`;
+`domainAnyCastBaseline`; the engine step's rows; the base's own reds; `safetyReaderBytes`; the first-paint budget and
+the engine chunk's ceiling; the lighting census's pin; `writerReach`'s frozen register; `ruinFilterRoster`'s pin at
+the veil's merge; the minted look pages and the frozen sample towns that print a pill's old sentence (the plain
+surface's, for the pictures' one taking). NOT YOURS EITHER: any file under `supabase`; the veil's lanes; a sentence of
+a first screen (the plain surface's builder).
+
+THE RELEASE BAR BINDS YOU (N-77 points 1 and 2): a guard for what was cured and for nothing supposed; a plant only
+where a line of the product moves; what goes beyond the bar is named in one line and not built.
+
+YOUR LINE: 350,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+comes first. Your messages, each at most 300 words and one table: the first (step 1); a STOP at once; one line at each
+push; the close, with the table of units, the moves you signed yourself (COMMON point 16 (a)) and a RESUME PLAN. Each
+ends with the line "context, by my estimate: N". Every time you write comes from `date -u`.
