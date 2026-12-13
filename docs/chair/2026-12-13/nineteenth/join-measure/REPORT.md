@@ -333,3 +333,115 @@ The pairs the chair named (files by name in `data/overlaps-files.txt`):
 `src/config/pageBackgrounds.js` is changed by the sign-in lane and by every rebuilt page of the site that it meets: the
 one file of the site's family that every join there will meet. `src/App.jsx` is changed by the sign-in's and the
 ground's lanes (FJ 1: it stands at its ceiling of 600 lines on the sign-in lane).
+
+## Unit 4: the trial merges (tools `tools/conflicts.mjs`, `tools/trial-merge.sh`, `tools/trial-run.sh`; tables `data/trial-alone-conflicts.tsv`, `data/trial-onto-fifth-join.tsv`, `data/trial-meetings.txt`, `data/trials-with-tests.txt`)
+
+CUT DOWN BY THE CHAIR'S ORDER of 16:53 UTC (by message; N-54): after merge 1 of the fifth join (the trunk, on
+`lane/fifth-join-2026-12-13` at `9344ec0633`), the batch of trials with tests was stopped after the trial then
+running; unit 4 is THE MERGE ALONE, no test run, onto `9344ec0633`. Every merge is `git merge-tree --write-tree` (no
+worktree, no ref) or, for a stack, `tools/trial-merge.sh` in a scratch worktree outside the repository whose commits
+pass the repository's hook. PUSHED NOWHERE. No conflict is resolved.
+
+### (a) Alone onto the fourth join `cdd43784ba` (16:15 UTC tips), before the order changed
+
+26 of the 28 named product lanes CLEAN. CONFLICT: `lane/site-page-signin-2026-12-08` (4 files, 7 hunks) and
+`lane/figures-2026-12-05` (4 files, 9 hunks), the same files as in (b).
+
+Three finished trials with the gates and the named tests (each lane's changed test files, by name), in
+`data/trials-with-tests.txt`. The base's run of the same files was not made (the batch was stopped by the order), so
+a red here is NOT YET NAMED AS ADDED OR HELD:
+
+| trial | merge | ratchet | strict | lint | named test files | red files |
+|---|---|---|---|---|---|---|
+| the look's lane f2 `9d2ea580ea` onto `cdd43784ba` | CLEAN | 167/167, exit 0 | 1,113/1,113, exit 0 | 0 errors, exit 0 | 42 | 5 (7 tests): `dossierDeviceCeilings`, `journalMarksCrisisRows`, `factLayers.walker`, `dossierWordsHold`, `supplyLineWordSurfaces` (3) |
+| the people's `c1910a800d` onto `cdd43784ba` | CLEAN | 167/167, exit 0 | 1,113/1,113, exit 0 | 0 errors, exit 0 | 35 | 7 (27 tests): `dossierDeviceCeilings`, `economyReadModelCoverage.walker`, `factLayers.walker`, `houseDescReadCensus`, `dossierWordsHold`, `economicsLedgerProves` (7), `institutionsRollProves` (15) |
+| THE TRUNK `c96026e7cf` onto `cdd43784ba` (a fast-forward) | CLEAN | 167/167, exit 0 | 1,113/1,113, exit 0 | 0 errors, exit 0 | 35 | 4 (4 tests): `dossierDeviceCeilings`, `organicSamples`, `factLayers.walker`, `dossierWordsHold` |
+
+### (b) Alone onto the fifth join `9344ec0633` (17:00 UTC tips; the merge alone, as ordered)
+
+| lane | tip | result |
+|---|---|---|
+| THE FOUR ORDERED (merges 2 to 5), read too since they meet the trunk | | |
+| `lane/dossier-look-f2-2026-12-05` | `9d2ea580ea` | CONFLICT 2 files, 2 hunks: `tests/lint/presumptionClasses.shared.mjs`, `tests/lint/presumptionClasses.walker.test.js` |
+| `lane/dossier-look-houses-2026-12-11` | `5ccbf2e902` | CONFLICT 41 files, 42 hunks: 37 minted pages `docs/samples/organic-craft/look-*.html` (1 each), `src/components/organic/Devices.jsx` (2), `src/styles/organicDevices.css` (1), the two lint files of f2 (1 each) |
+| `lane/dossier-look-people-2026-12-12` | `c1910a800d` | CONFLICT 39 files, 65 hunks: the 37 minted pages (1 or 2 each), `Devices.jsx` (2), `organicDevices.css` (1) |
+| `lane/site-page-create-2026-12-08` | `2e0f5f7049` | CLEAN |
+| THE OTHERS OF THE LIST (not the four, not the six on the trunk) | | |
+| `lane/server-veil-2026-12-06` | `f17c6feb06` | CLEAN |
+| `lane/site-page-signin-2026-12-08` | `0cc33a9a90` | CONFLICT 4 files, 7 hunks: `src/App.jsx` (2), `src/components/howto/LivingWorldTab.jsx` (2), `src/config/pageBackgrounds.js` (2), `tests/design/siteGrammarSheet.test.js` (1) |
+| `lane/tabs-build-2026-12-13` | `32c80827f3` | CLEAN |
+| `lane/dossier-look-frame-2026-12-11` | `49691ff02d` | CLEAN |
+| `lane/engine-cure-2026-12-06` | `2b0205b17a` | CLEAN |
+| `lane/doors-cures-2026-12-08` | `fbda6d47a5` | CLEAN |
+| `lane/site-ground-2026-12-08` | `6f8c55ce58` | CLEAN |
+| `lane/site-page-gallery-2026-12-08`, `-create-first-`, `-landing-`, `-pricing-` | `ebcc1c7f68`, `f6b938f884`, `ce99304408`, `8e7e6dc1f4` | CLEAN, each |
+| `lane/shared-controls-2026-12-08` | `73caa37fc9` | CLEAN |
+| `lane/figures-2026-12-05` | `c547dc94a8` | CONFLICT 4 files, 9 hunks: `src/components/new/tabs/PowerTab.jsx` (1), `src/components/new/tabs/power/PowerStrata.jsx` (5), `src/domain/display/publicSafe.js` (2), `tests/components/silentFamilyRenders.test.jsx` (1) |
+| `lane/site-ground-shapes-2026-12-09`, `lane/site-page-compendium-2026-12-08`, `lane/site-page-guide-2026-12-08`, `lane/paper-cost-2026-12-09`, `lane/site-defects-e-2026-12-08` | (in the data file) | CLEAN, each |
+| the twelve no record names: `site-paper-tone`, `type-floor`, `rebuild-guard`, `share`, `forced`, `headlines`, `line-reds-ties` | (in the data file) | CLEAN, each |
+| `lane/one-name-2026-12-06` | `e510c3b680` | CONFLICT 1 file, 2 hunks: `scripts/mutation-sweep.sh` |
+| `lane/scrub-2026-12-05` | `ecfdcb8932` | CONFLICT 1 file, 1 hunk: `src/components/generate/PipelineReveal.jsx` |
+| `lane/power-words-2026-12-05` | `66388e72d0` | CONFLICT 2 files, 2 hunks: `src/domain/display/printedFigures.js`, `src/domain/factions/powerBands.js` |
+| `lane/toggles-2026-12-05` | `aa9edfc7a8` | CONFLICT 1 file, 3 hunks: `scripts/mutation-sweep.sh` |
+| `lane/guard-line-2026-12-05` | `b248d276ac` | CONFLICT 2 files, 3 hunks: `docs/chair/2026-12-04/fifteenth/page-cure/STATE.md` (1), `scripts/mutation-coverage-manifest.json` (2) |
+
+### (c) The three meetings onto `9344ec0633`, the merge alone (`data/trial-meetings.txt`)
+
+| meeting | result |
+|---|---|
+| the engine's `18c2557a95` then the staple's `e4ae3ee05d` | BOTH CLEAN (the textual merge of `computeActiveChains.js` and the three other differing files is clean; what the records rule of their joining, H19:5494 and 5784, is not a textual question) |
+| the Create page's `2e0f5f7049` then the sign-in's `0cc33a9a90` | the Create page CLEAN; the sign-in then CONFLICTS in the same 4 files and 7 hunks as alone |
+| f2 `9d2ea580ea` then the frame's `49691ff02d` | f2 CONFLICTS first (its 2 files), so the stack stops; the two tips merged directly with each other conflict in the minted pages `docs/samples/organic-craft/look-*.html` and more (in the data file) |
+
+THE CAUSE of (b)'s three conflicts of the look, from units 1 and 3: the trunk holds the look's own lane at
+`38a5a6a413` with the kit's files and the minted sample pages as the supply and engine seats carried them; the
+look's lanes changed the same files after that commit. Alone onto the fourth join all three were clean.
+
+THE STACK the start file asks for (the clean, finished lanes one upon another) is not made: of the lanes the records
+call finished, the Create page alone is clean onto the fifth join; f2, the houses' and the people's conflict there.
+
+## Unit 5: the order proposed (for the chair, which rules it)
+
+From what this seat holds at 17:05 UTC. Two facts the chair gave by message (16:53 UTC), which the records' search
+could not give: THE CREATE LANE IS FINISHED (its six rows whole, the eighteenth chair's E-145 point 4; N-54 point 3);
+the look's own lane stands at the commit the trunk holds. Merge 1, the trunk, is made (`9344ec0633`).
+
+| lane | proposed | why, by pointer |
+|---|---|---|
+| THE TRUNK `c96026e7cf` | JOINED (merge 1) | N-50 point 9 (c); N-51 point 3 (a) |
+| `lane/site-page-create-2026-12-08` | JOIN NOW | finished (N-54 point 3); CLEAN onto `9344ec0633`; its STATE's lines FJ 3 and 7 |
+| `lane/dossier-look-f2-2026-12-05` | JOIN AFTER A NAMED CURE: its 2 conflicted lint files against the trunk's copy (`presumptionClasses.shared.mjs`, `.walker.test.js`); the joiner's to resolve where its brief's three kinds allow, else a builder's | finished (H18:11120); unit 4 (b) |
+| `lane/dossier-look-houses-2026-12-11` | JOIN AFTER A NAMED CURE: the kit's two files and 37 minted pages against the trunk's copies; MEASURE AGAIN after f2 lands (f2 brings the look's own lane's later commits, which may close part of it) | waiting for the join (P19:94); unit 4 (b) |
+| `lane/dossier-look-people-2026-12-12` | as the houses', after them; THE SWITCH OF PEOPLE WAITS FOR THE OWNER'S WORD, ITS TWIN DOES NOT | read and signed (P19:103); H19:1253 |
+| `lane/engine-step-2026-12-12`, `lane/staple-build-2026-12-12` | WAIT FOR THEIR SEATS (ENGINE STEP 14, STAPLE BUILD 10); then the engine's, then the staple's, on the chair's word: they meet CLEAN onto `9344ec0633`, and the sawmill's site is a cure for that join | H19:5494, 5784, 5794; N-51 |
+| `lane/south-asian-build-2026-12-13`, `lane/names-rows-2026-12-13` | WAIT FOR THEIR SEATS; travel together (the honorifics and the role words) | H19:6047 (N-45 point 4) |
+| `lane/names-build-2026-12-13` | WAITS FOR ITS SEAT; the names' rows merged into it by the names' builder, every proof run again | H19:2516, 3279 |
+| `lane/name-forms-build-2026-12-13` | WAITS FOR ITS SEAT | P19:150; H19:3245 |
+| `lane/server-veil-2026-12-06` | WAITS FOR ITS READER (SERVER-VEIL CHECK 6); CLEAN onto `9344ec0633` | N-46 point 2 (a); FJ 21 (labels) |
+| `lane/site-page-signin-2026-12-08` | WAITS FOR ITS READER (SIGNIN CHECK 1), THEN A NAMED CURE: 4 files, 7 hunks (`src/App.jsx`, `LivingWorldTab.jsx`, `pageBackgrounds.js`, `siteGrammarSheet.test.js`), alone and after the Create page alike; a builder's | N-49 points 1 and 2; FJ 1, 5, 6, 15 |
+| `lane/tabs-build-2026-12-13` | WAITS FOR ITS READER (TABS CHECK 2); CLEAN | N-46 point 2 (b) |
+| `lane/dossier-look-frame-2026-12-11` | WAITS FOR THE CHAIR'S WORD ON ITS STATE (not said in the four files); CLEAN alone; it meets f2 in the minted pages | unit 2; unit 4 (c) |
+| `lane/engine-cure-2026-12-06` | WAITS FOR ITS SEAT (ENGINE-CURE 17), then its reader; CLEAN | N-47 point 2; FJ 15 |
+| `lane/doors-cures-2026-12-08` | WAITS FOR ITS SEAT (DOORS 26); CLEAN | N-48 point 3; FJ 17 |
+| `lane/shared-controls-2026-12-08` | WAITS FOR ITS READER; CLEAN | P18:1381 |
+| `lane/figures-2026-12-05` | WAITS FOR ITS SEAT (FIGURES 16 not seated), THEN A NAMED CURE: 4 files, 9 hunks, one of them `src/domain/display/publicSafe.js`; a builder's | P18:1373; unit 4 (b) |
+| `lane/site-ground-shapes-2026-12-09`, `lane/site-page-compendium-2026-12-08`, `lane/site-page-guide-2026-12-08`, `lane/paper-cost-2026-12-09`, `lane/site-defects-e-2026-12-08` | WAIT FOR THEIR SEATS (successors owed); CLEAN each | P18:1374 to 1382 |
+| `lane/site-ground-2026-12-08` | LAST, ONCE; CLEAN | N-45 point 2 |
+| `lane/site-page-gallery-2026-12-08`, `-create-first-`, `-landing-`, `-pricing-` | WAIT FOR THE GROUND (by the record), then with it; CLEAN each | P18:1383 |
+| `lane/site-paper-tone-2026-12-09` | NOT FOR THIS RELEASE: its last commit says "WITHDRAWN BY THE OWNER ... not joined" | unit 2 |
+| `lane/share-2026-12-06` | NOT FOR THIS RELEASE unless the owner says: its last commit says "STOP by the owner's order ... not accepted" | unit 2 |
+| the other ten no record names (`type-floor`, `rebuild-guard`, `one-name`, `scrub`, `power-words`, `toggles`, `forced`, `guard-line`, `headlines`, `line-reds-ties`) | THE CHAIR'S TO CLASS: named by no record; five conflict onto `9344ec0633` (`one-name`, `scrub`, `power-words`, `toggles`, `guard-line`), five merge clean | units 2 and 4 (b) |
+
+THE ORDER OF THE JOIN NOW LANES AND WHY: (1) the Create page now, clean, nothing carried; (2) f2, once its two lint
+files are resolved, since the houses' and the people's hold the look's own lane and f2's newer commits of it; (3)
+the houses', measured again on the tree after f2; (4) the people's, after the houses' (they meet the same 37 pages
+and two kit files, and the people's has more hunks). The fewest conflicts carried forward: each look lane met on a
+tree that already holds the one before it.
+
+THE SIZE: about 25 joins in all (the trunk made; the Create page; three of the look; the frame; the tabs'; the veil's;
+the sign-in's; the engine cure's; the doors'; the shared controls'; the figures'; five site lanes whose seats are
+owed; the engine's and the staple's; the cultures' with the names' rows'; the names'; the name forms'; the ground with
+its four pages last), not counting the ten no record names. A BUILDER'S SITTING OF ITS OWN is expected for: the
+look's three conflicts against the trunk's copy (the kit and the minted pages); the sign-in's four files; the
+figures' four files (one in `publicSafe.js`); the engine's and the staple's joining (clean as text, a ruled cure at
+the join); the names' two lanes (the names' builder's unit by H19:2516); and the ground, last.

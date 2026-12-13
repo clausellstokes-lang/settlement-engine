@@ -31,6 +31,11 @@ UNIT 3 (THE OVERLAPS): pushed; the heaviest surface is the look's lanes (f2, the
 trunk (20 to 32 differing product files a pair); the engine's x the staple's differ in 4 product files, among them
 `computeActiveChains.js`; `src/config/pageBackgrounds.js` meets the sign-in lane in every rebuilt page of the site.
 
+UNITS 4 AND 5: pushed, unit 4 cut down by the chair's order (REPORT.md). THE SEAT CLOSES with this push, by the
+chair's order. NOT REACHED, for a successor if the chair orders it: the base's run of the trials' named test files
+(so that the reds in `data/trials-with-tests.txt` are named added or held); the trials with tests of the other
+lanes; the stack; the 140 older product heads (N-50 point 9 (e)).
+
 ## Units
 
 | unit | state | pushed at |
@@ -38,9 +43,9 @@ trunk (20 to 32 differing product files a pair); the engine's x the staple's dif
 | step 1, the base | measured | with unit 1 |
 | 1, the inventory | PUSHED | (this push) |
 | 2, the records | PUSHED (REPORT.md, "Unit 2") | `ade64726bd` |
-| 3, the overlaps | PUSHED (REPORT.md, "Unit 3") | (this push) |
-| 4, the trial merges | not begun | |
-| 5, the order proposed | not begun | |
+| 3, the overlaps | PUSHED (REPORT.md, "Unit 3") | `a791a60c98` |
+| 4, the trial merges | PUSHED, CUT DOWN by the chair's order of 16:53 UTC (N-54): the merge alone onto `9344ec0633` | (this push) |
+| 5, the order proposed | PUSHED | (this push) |
 
 ## RESUME PLAN (a successor starts here alone)
 
@@ -50,4 +55,5 @@ trunk (20 to 32 differing product files a pair); the engine's x the staple's dif
 2. Run `node docs/chair/2026-12-13/nineteenth/join-measure/tools/inventory.mjs` (it fetches every head by one
    explicit refspec into `refs/jm/heads/*` and writes `data/inventory.tsv` and `data/inventory.json`); compare its
    counts with REPORT.md's unit 1. Tips move: every row says the tip it was read at.
-3. Go on at the first unit of the table above that is not pushed, as the start file orders it.
+3. Every unit is pushed. Take what the chair orders next; the tools run from a fresh clone as their first lines say
+   (`tools/conflicts.mjs --start <the fifth join's tip>` for a fresh read of the merges alone).

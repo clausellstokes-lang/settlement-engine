@@ -1,0 +1,31 @@
+lane	tip	onto	result	conflicted_files	hunks	files
+lane/server-veil-2026-12-06	f17c6feb063eb877f3c59e08ceab9cc8c8ca67d2	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/site-page-signin-2026-12-08	0cc33a9a90f4712d056e393943d758713f75b584	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CONFLICT	4	7	src/App.jsx(2) src/components/howto/LivingWorldTab.jsx(2) src/config/pageBackgrounds.js(2) tests/design/siteGrammarSheet.test.js(1)
+lane/tabs-build-2026-12-13	32c80827f37c16a66052be90aaf979107d7870de	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/dossier-look-frame-2026-12-11	49691ff02d05e5343d1f8b2db099e039b7793902	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/engine-cure-2026-12-06	2b0205b17a35e2b9ed73845c617828b8c358967b	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/doors-cures-2026-12-08	fbda6d47a58679d9a4186f2840f4819b6d734b44	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/site-ground-2026-12-08	6f8c55ce58ffacd76a1b4137afc01a96b61ab80f	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/site-page-gallery-2026-12-08	ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/site-page-create-first-2026-12-08	f6b938f88433df9e9145f0ab27c1687429a257ae	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/site-page-landing-2026-12-08	ce993044080e18d80223d9755f848b0827757a46	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/site-page-pricing-2026-12-08	8e7e6dc1f44beeb37b2ba7dcc6dcc09530e1b74a	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/shared-controls-2026-12-08	73caa37fc98a548f04af197aaf244e768851714c	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/figures-2026-12-05	c547dc94a8132711927dce99dc19ce2a62776b91	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CONFLICT	4	9	src/components/new/tabs/PowerTab.jsx(1) src/components/new/tabs/power/PowerStrata.jsx(5) src/domain/display/publicSafe.js(2) tests/components/silentFamilyRenders.test.jsx(1)
+lane/site-ground-shapes-2026-12-09	ddef5776d37c2926a75150a417fd3322a1dcd3a9	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/site-page-compendium-2026-12-08	ba595b3e2bc79347187837036fdeda6d38198ce1	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/site-page-guide-2026-12-08	6992d475b0dca5854d75ea2b499f5a8d6ea55291	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/paper-cost-2026-12-09	1293fb17c7f7c4bc4fb70eb570b2fc79a13bc170	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/site-defects-e-2026-12-08	202d9709b93196038b7755db4b0c3f3f30bce8a3	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/site-paper-tone-2026-12-09	3c3a9cf22b745c73e2dcb4af3c0e72d57ee6feb7	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/type-floor-2026-12-08	a955a87ccf1cb7ab626c99e9ad1350df767cc9ea	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/rebuild-guard-2026-12-08	46dc6f4701221274a6e63ab10a1707223505c2db	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/share-2026-12-06	52cb3a959d8b2924c5f922a989a4cbb415ba977c	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/one-name-2026-12-06	e510c3b680ff5f36072fa8b7a7d75721fc372c8e	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CONFLICT	1	2	scripts/mutation-sweep.sh(2)
+lane/scrub-2026-12-05	ecfdcb8932a38b87cf529777cf2bf4cad62b4091	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CONFLICT	1	1	src/components/generate/PipelineReveal.jsx(1)
+lane/power-words-2026-12-05	66388e72d0733c0dbc297fe0739ad9bcd584aa2a	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CONFLICT	2	2	src/domain/display/printedFigures.js(1) src/domain/factions/powerBands.js(1)
+lane/toggles-2026-12-05	aa9edfc7a81f67db8f39896ad48d51cdad1d1cea	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CONFLICT	1	3	scripts/mutation-sweep.sh(3)
+lane/forced-2026-12-05	5cf3a7e8cd285e92794ac73fb5c3550947db44d0	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/guard-line-2026-12-05	b248d276acd15fdf9bd851d6d08ab918f7746221	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CONFLICT	2	3	docs/chair/2026-12-04/fifteenth/page-cure/STATE.md(1) scripts/mutation-coverage-manifest.json(2)
+lane/headlines-2026-12-04	25c595fed28dd573cc38664472e465264f7d6bf0	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	
+lane/line-reds-ties-2026-12-05	1b662c508351c658edfd2022cc86536bee1e3c71	9344ec0633762a7ff32fd99fc3bee9e1e00b15bc	CLEAN	0	0	

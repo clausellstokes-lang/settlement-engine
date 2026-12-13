@@ -1,0 +1,29 @@
+lane	tip	onto	result	conflicted_files	hunks	files
+lane/engine-step-2026-12-12	18c2557a95c5a89ceb62adc0354e11b8a5736825	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/staple-build-2026-12-12	e4ae3ee05d493140392e0a976ca45cb41b45e2eb	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/south-asian-build-2026-12-13	a250660b73dec9287abf01a7f5a2b6e3bc4415cc	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/names-build-2026-12-13	d09f569df016c1255dfb75d3329c969c99cd8779	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/names-rows-2026-12-13	f4f87408b347cd031a661058e927e5ead311f39c	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/name-forms-build-2026-12-13	7ff0ab3ef664d5262a8675835807f7ad1c39ff9c	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/server-veil-2026-12-06	a1b9d847f61de226fd63fd668585667efdb62779	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/site-page-signin-2026-12-08	0cc33a9a90f4712d056e393943d758713f75b584	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CONFLICT	4	7	src/App.jsx(2) src/components/howto/LivingWorldTab.jsx(2) src/config/pageBackgrounds.js(2) tests/design/siteGrammarSheet.test.js(1)
+lane/tabs-build-2026-12-13	32c80827f37c16a66052be90aaf979107d7870de	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/dossier-look-people-2026-12-12	c1910a800d4eeeb480a64a8ef4958dd2c21297b8	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/dossier-look-houses-2026-12-11	5ccbf2e90223c687c5ef72092d2faa0de2a7441e	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/dossier-look-f2-2026-12-05	9d2ea580eaf60abc466dbe3a1549a02f10fb6f16	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/dossier-look-frame-2026-12-11	49691ff02d05e5343d1f8b2db099e039b7793902	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/site-page-create-2026-12-08	2e0f5f70491c37bef54d9fb314a21a90f3acb118	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/engine-cure-2026-12-06	eabf5668c62a7be97052268fcfbac168e7c027b6	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/doors-cures-2026-12-08	d90372f285b75a688fdf38a675390e644a06c012	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/site-ground-2026-12-08	6f8c55ce58ffacd76a1b4137afc01a96b61ab80f	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/site-page-gallery-2026-12-08	ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/site-page-create-first-2026-12-08	f6b938f88433df9e9145f0ab27c1687429a257ae	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/site-page-landing-2026-12-08	ce993044080e18d80223d9755f848b0827757a46	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/site-page-pricing-2026-12-08	8e7e6dc1f44beeb37b2ba7dcc6dcc09530e1b74a	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/shared-controls-2026-12-08	73caa37fc98a548f04af197aaf244e768851714c	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/figures-2026-12-05	c547dc94a8132711927dce99dc19ce2a62776b91	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CONFLICT	4	9	src/components/new/tabs/PowerTab.jsx(1) src/components/new/tabs/power/PowerStrata.jsx(5) src/domain/display/publicSafe.js(2) tests/components/silentFamilyRenders.test.jsx(1)
+lane/site-ground-shapes-2026-12-09	ddef5776d37c2926a75150a417fd3322a1dcd3a9	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/site-page-compendium-2026-12-08	ba595b3e2bc79347187837036fdeda6d38198ce1	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/site-page-guide-2026-12-08	6992d475b0dca5854d75ea2b499f5a8d6ea55291	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/paper-cost-2026-12-09	1293fb17c7f7c4bc4fb70eb570b2fc79a13bc170	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	
+lane/site-defects-e-2026-12-08	202d9709b93196038b7755db4b0c3f3f30bce8a3	cdd43784ba505aab9a3b9dbe4c02002aa6e83abd	CLEAN	0	0	

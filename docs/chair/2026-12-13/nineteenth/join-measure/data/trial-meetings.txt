@@ -1,0 +1,20 @@
+== meeting: engine-step-2026-12-12 then staple-build-2026-12-12 onto 9344ec0633 (17:00:08)
+exit=0
+STEP lane/engine-step-2026-12-12 18c2557a95c5a89ceb62adc0354e11b8a5736825: CLEAN -> 92aef6d68f8eec1b77a30cd991c0f89fbc195099
+STEP lane/staple-build-2026-12-12 e4ae3ee05d493140392e0a976ca45cb41b45e2eb: CLEAN -> 684294b77f42808cb378eac8dd39bab4da46477a
+hook-changed files: 0
+== meeting: site-page-create-2026-12-08 then site-page-signin-2026-12-08 onto 9344ec0633 (17:00:11)
+exit=1
+STEP lane/site-page-create-2026-12-08 2e0f5f70491c37bef54d9fb314a21a90f3acb118: CLEAN -> fba373fe715c744ea196e892fb4c9c0756ecc56d
+STEP lane/site-page-signin-2026-12-08 0cc33a9a90f4712d056e393943d758713f75b584: CONFLICT in 4 file(s)
+  CONFLICT UU src/App.jsx hunks=2
+  CONFLICT UU src/components/howto/LivingWorldTab.jsx hunks=2
+  CONFLICT UU src/config/pageBackgrounds.js hunks=2
+  CONFLICT UU tests/design/siteGrammarSheet.test.js hunks=1
+hook-changed files: 0
+== meeting: dossier-look-f2-2026-12-05 then dossier-look-frame-2026-12-11 onto 9344ec0633 (17:00:15)
+exit=1
+STEP lane/dossier-look-f2-2026-12-05 9d2ea580eaf60abc466dbe3a1549a02f10fb6f16: CONFLICT in 2 file(s)
+  CONFLICT UU tests/lint/presumptionClasses.shared.mjs hunks=1
+  CONFLICT UU tests/lint/presumptionClasses.walker.test.js hunks=1
+hook-changed files: 0

@@ -1,0 +1,40 @@
+== dossier-look-f2-2026-12-05 (alone onto the fourth join cdd43784ba)
+STEP lane/dossier-look-f2-2026-12-05 9d2ea580eaf60abc466dbe3a1549a02f10fb6f16: CLEAN -> e6e9a7c8c97e97794ba5ffd576a17501d80b38f0
+typecheck:ratchet exit=0 [typecheck-ratchet] OK — no type regressions (167 error(s), ceiling 167).
+typecheck:domain:strict exit=0 [domain-strict] ✓ no strict-type regressions (1113 errors, ceiling 1113).
+lint exit=0   0 errors and 1 warning potentially fixable with the `--fix` option.
+tests exit=1
+named test files: 42
+totals {"files":192,"tests":446,"passed":439,"failed":7,"failedFiles":5}
+RED tests/design/dossierDeviceCeilings.test.jsx 1
+RED tests/foundry/journalMarksCrisisRows.test.js 1
+RED tests/lint/factLayers.walker.test.js 1
+RED tests/ui/dossierWordsHold.test.jsx 1
+RED tests/ui/supplyLineWordSurfaces.test.jsx 3
+== dossier-look-people-2026-12-12 (alone onto the fourth join cdd43784ba)
+STEP lane/dossier-look-people-2026-12-12 c1910a800d4eeeb480a64a8ef4958dd2c21297b8: CLEAN -> be24943f78a2426308a31132fc9be1221171b6e1
+typecheck:ratchet exit=0 [typecheck-ratchet] OK — no type regressions (167 error(s), ceiling 167).
+typecheck:domain:strict exit=0 [domain-strict] ✓ no strict-type regressions (1113 errors, ceiling 1113).
+lint exit=0   0 errors and 1 warning potentially fixable with the `--fix` option.
+tests exit=1
+named test files: 35
+totals {"files":181,"tests":389,"passed":362,"failed":27,"failedFiles":7}
+RED tests/design/dossierDeviceCeilings.test.jsx 1
+RED tests/lint/economyReadModelCoverage.walker.test.js 1
+RED tests/lint/factLayers.walker.test.js 1
+RED tests/security/houseDescReadCensus.test.js 1
+RED tests/ui/dossierWordsHold.test.jsx 1
+RED tests/ui/economicsLedgerProves.test.jsx 7
+RED tests/ui/institutionsRollProves.test.jsx 15
+== 00-trunk (alone onto the fourth join, the trunk c96026e7cf)
+STEP trunk-c96026e7cf c96026e7cf8e8e2a3c8f7e365c932f699c60a1bc: CLEAN -> 01b655b10c305cc29c8e3b78377935099882f31c
+typecheck:ratchet exit=0 [typecheck-ratchet] OK — no type regressions (167 error(s), ceiling 167).
+typecheck:domain:strict exit=0 [domain-strict] ✓ no strict-type regressions (1113 errors, ceiling 1113).
+lint exit=0   0 errors and 1 warning potentially fixable with the `--fix` option.
+tests exit=1
+named test files: 35
+totals {"files":186,"tests":1110,"passed":1106,"failed":4,"failedFiles":4}
+RED tests/design/dossierDeviceCeilings.test.jsx 1
+RED tests/design/organicSamples.test.js 1
+RED tests/lint/factLayers.walker.test.js 1
+RED tests/ui/dossierWordsHold.test.jsx 1
