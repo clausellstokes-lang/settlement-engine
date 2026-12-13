@@ -762,7 +762,9 @@ courts' description lines are not drawn in these births).
 The record at `68aaa6265afb` (13:35 UTC) and again before the Steppe unit: nothing newer than N-40. At 14:01 UTC at
 `fbbb84ceef63`: N-41, its point 4 (above) rules this seat's next units. At 14:36 UTC at `3cda12c12`: N-42, its
 point 5 rules my first STOP (above); its point 6 (c) and (d) rule Norse-inspired cells for the six's rows. At 14:46 UTC
-at `ac94bc6e9`: N-43, its point 3 (a) (above), point 3 (b) to (f), point 8 and point 9 (in the RESUME PLAN).
+at `ac94bc6e9`: N-43, its point 3 (a) (above), point 3 (b) to (f), point 8 and point 9 (in the RESUME PLAN). At 14:55
+UTC at `0c3e7daa9`: N-44, its point 4 accepts the binding's amendment and the monastery rows and rules the two open items
+(the RESUME PLAN's item 2).
 
 ## THE FIGURES AT THE CLOSE (NAMES ROWS BUILD 4)
 
@@ -788,10 +790,26 @@ warriors' courts). The remote equals the head. Nothing is unpushed. A successor 
    `houseNameTwinsOwnHouse.test.js`: 451 of 451 at the close. The field: the plan of 192 births in STEP 1 above (rebuild
    `mkplan` from it: the 120, then `nr4-<culture>-<size>-<plains|coastal>` for latin, greek, norse, celtic, germanic,
    slavic); render with `sab-render.mjs` from the repository and from a base worktree outside it; compare both ways.
-2. TWO STOPS OPEN, read the record for their rulings first: (a) "Major monasteries (5-10)" waits with "the senior abbot"
-   (my STOP of about 14:30 UTC: bound (3) of N-41 point 4 (d) against that point's own word that its wait ends; three
-   roads put). (b) NAMED, NOT A STOP: a woman heading the monastery prints her stored "the abbess" as "the head nun"
-   beside "Priests' school"; no role word of the ruled table covers "the abbess".
+2. N-44 POINT 4, READ AT THE CLOSE (14:55 UTC, record `0c3e7daa9`), RULES BOTH OPEN ITEMS; BUILD THEM FIRST, IN ITS (d)
+   ORDER (the courts' amendment of N-43 point 3 (a) is pushed, `29cb0f9b1`):
+   (a) N-44 POINT 4 (b): A NAME'S OWN CELL IS ANSWERED FOR THE THING THE FACTS' OWN HOME SAYS STANDS WHERE ITS STORED
+   HOUSE STANDS, AND BY NOTHING ELSE. In `houseNameBinding.shared.mjs :: thingsStandingWith`, the first file's clause
+   (`rel === HOUSE_NAME_FILES[0]` returns []) gives way to the same question about the cell's own row's stored house, never
+   by the cell's text. Bounds: test-side only (the binding's shared file and the walker's test); red first: the third
+   planted case in `presumedThings.walker.test.js` (N-41 point 4 (d)) becomes two, a cell naming a temple under
+   "Monastery or friary" answered and the same cell under the Opera house refused, and a plant that lets a cell answer
+   by its own text still reds; the walkers' hits outside the names' three files equal before and after (`scanTree` with
+   `keepAdmitted`: 5429 at this close, digest `e310859953ddb71a` of the sorted file|thing|text), and inside the three
+   tabled before and after. Anything beyond is a STOP with the draft. THEN "Major monasteries (5-10)" builds in the
+   Mesoamerican-inspired as "Major priests' schools", its WAITING entry out, its cell, the measure's seven twins (both
+   cases; `LINE_TWINS.mesoamerican['Major monasteries (5-10)']`), its old words, and "the senior abbot" -> "the head
+   priest" in both role-word files.
+   (b) N-44 POINT 4 (c), the Mesoamerican-inspired alone: "the abbess" and "the senior abbess" print "the head
+   priestess" (role words, beside the abbot's "the head priest"); the honorific cells print "Head Priest" and "Head
+   Priestess" where they print "Head Monk" and "Head Nun" today (read where those cells live before writing: the
+   honorifics are the cultures' builder's file unless the ruling's word makes them this lane's; if not, a STOP with the
+   draft). Count that no other culture's cell moves. If the role words' leaf cannot carry a woman's form by its data and
+   one reader of it, that is a STOP with the draft. The field line to watch: "<name>, the head nun (Priests' school)".
 3. UNIT 6, THE TWINS PROPOSAL (N-27 point 6 (f); START-NAMES-ROWS-BUILD-4 point 3): ONE TABLE, a document in this lane's
    folder, pushed with a message that ASKS NOTHING, then go on. For every ruled row that waits ON ITS LINES in the five:
    the stuck line as printed and a proposed twin, old beside new, in the readers' register, no word of a later age. List
