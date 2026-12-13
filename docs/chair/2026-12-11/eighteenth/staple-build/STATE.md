@@ -98,27 +98,85 @@ git rev-parse HEAD at seating: 36259b3661a657ab26b1bccc259ce89345b03d94
   engine's lane moves the processor join (from line 59; `institutionMatchesProcessor` at 99) to a domain leaf; the lines
   above lie outside that join, in the chains' own loop.
 
-## RESUME PLAN (STAPLE BUILD 8, kept current at each push)
+## THE CHAIR'S RULING OF THE TABLE (its message of 13:45 UTC, to be N-41 on the record), held here
 
-A successor starts here alone: COMMON, its start file on the record, this section, and STAPLE BUILD 7's RESUME PLAN below
-(its points 3 to 5: set-up, the tree that withdraws nothing, the tools). FIRST read the record for the chair's word on
-the table (`U8-TABLE-K3-K8.md`) and every newer entry naming the staple.
-0. DONE AND PUSHED: the base; K1 (`d13c07760`); K2 (`62d7184e1`); K7 (`5ce31a4fb`); K9 (`56be3a78f`); the table (this
-   commit). The named tests are 127 files: STAPLE BUILD 7's 126 and `tests/generators/stapleWithheldPageReads.test.js`;
-   their reds at `56be3a78f` are THE BASE's 32 by name (`presumedThings.walker` 12 lines, `foodExports` 1), 1730 passed.
-1. NEXT, ON THE CHAIR'S SIGNATURE: each signed kind of the table built red first, a commit of its own with a plant,
-   proved over the 1,245 by cause as K1 to K9 were (`U8-UNIT5-PROOF.md`; `tools/u7-whole-record.mjs dump` then
-   `compare`, the moved births by `tools/u7-page-reads.mjs <cure-tree> <previous-tree> <moved.json> <out.json>`). The
-   order the table suggests: K3 with K4 (its red: `foodExports` and the three births of the table), K5, K6, K8. A change
-   to `computeActiveChains.js` is kept small and its lines named here (N-35 (j)).
-2. THEN K10 and K11 read and said, not built (the start file's point 4): no page prints a required row's line without the
-   staple's line after it; over the 324, no line left in the faces, the ties, the factions, the conflicts, the plan, the
-   scene, the history or a crisis's lines names a withheld house or its people as standing (`tools/u7-page-reads.mjs`'s
-   printed table is the first reading).
-3. THEN the goldens once (N-26 point 2 (i)): the 49 by name, with what unit 5 adds: K1 none, K2 12 (every culture's
-   riverside thorp), K7 none, K9 none, and what the table's kinds add; taken again only on the chair's word.
+- K9 ACCEPTED. THE TABLE RULED: (1) proposal 1 SIGNED AS TABLED (a maize place, its mill withheld: the grain chain stands,
+  worked at home, houses none, no toll note, the surplus sold as the grain; the stored shape signed: an empty houses
+  list, no new field), ON ONE CONDITION shown at the build: the chain's card AS PRINTED, old beside new, for
+  `r2r-hamlet-40`; a card with no house prints no empty row and no label left hanging, or it is a STOP with the text.
+  (2) Rice keeps its mill: as tabled. (3) K4 SIGNED: "Baked goods" leaves a chain's outputs in the 20 births whose Bakers
+  are withheld, by the door that drops an output tied to an absent house (`outputsRequiringProcessor`). (4) AMENDED (and
+  N-33 point 2 (d)'s "in every such place" with it): `river_milling` is authored with the two mill rows and the Sawmill;
+  THE RIVER MILLS' CHAIN GOES WHERE THE WITHHELD MILL WAS ITS ONLY STANDING HOUSE; WHERE A SAWMILL STANDS THE CHAIN STANDS
+  BY IT, its list and card naming the sawmill, and the grain mill's own goods leave it ("Flour and meal", the milled
+  flour) by the same door. `r2s-wartime-city-3` keeps its river mills' chain by its sawmill and loses the flour: red
+  first on that birth, its card old beside new in the push message; if the stored list as drawn never names the sawmill
+  in such a town, say so with a control birth (a sawmill, no mill, nothing withheld) and build the list to equal the
+  control's. (5) Proposals 5 and 6 as tabled: `foodExports` green by proposal 1, red to green, never a pin. (6) K5: THE
+  ALTERNATIVE SIGNED, NOT THE NEW SENTENCE: the need stands in all 23 and its reason is the terrain's own line ("<Terrain>
+  terrain cannot produce this locally"); N-33 point 2 (e) amended; the dependency and the headline as tabled (the 4
+  maize stand as written, the 24 fish gone, the 2 maize headlines return). (7) K6 SIGNED AS TABLED AND BY COUNT: own
+  staple reads worked in 29; the 13 move. (8) K8's TWIN SIGNED, text only, the draw unmoved, the walkers' way: "The
+  households who buy the flour would turn on the miller at once, and none of them would forgive it" (the owner's to
+  strike). (9) NAMED TO THE ENGINE'S LANE, not built here: the grain chain standing "by a sawmill alone" is a join by
+  label. ASKED: how many of the 12 are maize places: ALL 12 (by `tools/u8-table-scan.mjs` and K7's scan at `9452f109a`).
+  (10) Each signed kind red first, a commit with a plant, proved over the 1,245 by cause; then the goldens ONCE, every
+  row named by file with its count, old beside new, for the chair's signing; the engine's lane only at the chair's word.
+
+## THE CLOSE (13:45 UTC)
+
+- At its line, by the chair's word (N-41 point 10): no signed kind begun, since any one would cross it.
+- STAPLE BUILD 8 BUILT `6dd93503c`: the base; K1 `d13c07760` and K2 `62d7184e1` (accepted, the chair's 12:56 UTC); K7
+  `5ce31a4fb`; K9 `56be3a78f` (accepted, N-41); the table `9452f109a` (ruled, N-41); the join's lines `6dd93503c`; this
+  close. Nothing unpushed; the remote equals the head.
+
+## FOR THE OWNER'S SIGNING (STAPLE BUILD 8)
+
+- VISIBLE WORDS, the owner's to strike: K9's sentence in `r2s-wartime-city-3` (old "The table is fish from the local
+  waters, with flour from the mill beside it."; new "What it puts on the table itself is fish from the local waters.");
+  K8's twin, signed by the chair, not built ("The households who buy the flour would turn on the miller at once, and none
+  of them would forgive it").
+- Lines that no longer print (K1 "No Milling Facility" and "Add Mill ..." in 9 towns; K2 the river's suggestion in 32).
+- No golden taken again; no holder pinned again; no stored key added. Golden rows unit 5 adds beyond the 49 so far: K2's 12.
+
+## RESUME PLAN (STAPLE BUILD 8, written at its close, 13:45 UTC)
+
+A successor starts here alone: COMMON, its own start file on the record, this section, THE CHAIR'S RULING OF THE TABLE
+above (N-41 on the record binds where it differs), and STAPLE BUILD 7's RESUME PLAN below (its points 3 to 5: set-up,
+the tree that withdraws nothing, the tools). FIRST read the record for N-41 and every newer entry naming the staple.
+0. DONE AND PUSHED: as THE CLOSE lists. The named tests are 127 files: STAPLE BUILD 7's 126 and
+   `tests/generators/stapleWithheldPageReads.test.js` (K1, K2, K7, K9; 13 cases); their reds at `56be3a78f` are THE
+   BASE's 32 by name (`presumedThings.walker` 12 lines, `foodExports` 1), 1730 passed, about 12 minutes in the background.
+1. NEXT, EACH SIGNED KIND NOT BUILT, in this order, each red first on its births, a commit of its own with a plant, proved
+   over the 1,245 by cause (`tools/u7-whole-record.mjs dump` and `compare` beside the previous commit's dump; the moved
+   births by `tools/u7-page-reads.mjs <cure-tree> <previous-tree> <moved.json> <out.json>`), its section added to
+   `U8-UNIT5-PROOF.md`:
+   (a) K3 proposal 1 (N-41 (1)): the grain chain stands in a maize place whose mill is withheld, houses none, no toll
+       note (`computeActiveChains.js`: the signature at 174 takes the withheld rows; the gate at 302; the toll at 341 to
+       360; name every changed line here, N-35 (j), since the engine's lane holds the file too). Red: `foodExports`
+       (its witness `soak1k-247`) and `r2r-hamlet-40`. THE CARD AS PRINTED old beside new for `r2r-hamlet-40`
+       (`SupplyChainsPanel.jsx`, its houses row from `chainHouses.js :: chainHousesOf`): an empty row or a hanging label
+       is a STOP with the text.
+   (b) K4 (N-41 (3)): "Baked goods" leaves the outputs where the Bakers are withheld (20 births, among them `r2r-city-42`,
+       `r2s-indebted-city-0`), by `outputsRequiringProcessor`'s door (line 369).
+   (c) The river mills' chain as amended (N-41 (4)): goes where the withheld mill was its only standing house; stands by
+       a sawmill, losing "Flour and meal" and the milled flour; red on `r2s-wartime-city-3`, its card old beside new; a
+       control birth if the list as drawn never names the sawmill.
+   (d) K5 (N-41 (6)): the import's need stands in all 23 with the terrain's own line as its reason (4 return, maize);
+       the "Imports grain" dependency stands as written in the 4 maize births (the 2 headlines return); fish as now. The
+       reason is written in `resourceGenerator.js :: buildViabilityReport` ("Required by ..."), the dependency in the
+       viability's resource import reading.
+   (e) K6 (N-41 (7)): the count of a chain's supporters (`resourceGenerator.js :: evaluateInstitutions`) reads the roster
+       as drawn for the resource that is the place's own substitute staple; 29 return to worked, 13 move.
+   (f) K8 (N-41 (8)): the miller's stakes take the twin where the roster holds no Bakers, text only, the draw unmoved,
+       declared the walkers' way (`data/people/titleSecretsPresentations.js`, THE DISQUALIFIERS' block); 7 births.
+2. THEN K10 and K11 read and said, not built (the start file's point 4).
+3. THEN the goldens ONCE (N-26 point 2 (i), N-41 (10)): every row named by file with its count, old beside new, the 49
+   and what unit 5 adds (K1 none, K2 12, K7 none, K9 none, and the signed kinds'), FOR THE CHAIR'S SIGNING; none taken
+   again before it signs.
 4. The engine's lane only at the chair's word; then the huller, a measure first.
-5. GOLDEN ROWS UNIT 5 ADDS SO FAR, beyond the 49: K2's 12 (`thorp|<key>|riverside|river|civilized|golden-master-v3`).
+5. THE TOOLS this seat added: `tools/u8-table-scan.mjs` (K5, K6, K8's data per birth) and `tools/u8-peek.mjs` (one
+   birth, any reading); the test file's `namingWithheld` reads K7's lists.
 
 ---
 
