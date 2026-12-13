@@ -37,15 +37,35 @@ it writes this folder alone.
   CULTURES MEASURE 6 reads the profile ("the classical polis") and as NAME FORMS CHECK 1 read "Tryphon" (Hellenistic,
   against it). A name whose first bearer found is Hellenistic is tabled apart, so that the chair may keep it by
   reading "the polis, whole" wider.
-- IN FLIGHT at 12:13 UTC: the South-Asian-inspired place words (`south_asian.settlementSuffixes`), two helpers
-  searching (one the claims and denials, one the age's own spellings and the swaps).
+- 12:42 UTC: the record read at `1f8cd1c14`: N-37 point 1 (d) accepts this seat's one reading (the second halves are
+  the unit; the first halves are not) and names its own rows to table: a name twice in one list (the Greek- and the
+  East-Asian-inspired) and a name in both of one culture's lists (the East-Asian-, the Mesoamerican-, the Steppe- and
+  the Norse-inspired). Each is tabled in its list's section.
+- 12:43 UTC: THE SOUTH-ASIAN-INSPIRED PLACE WORDS CLOSED (`south_asian.settlementSuffixes`): 30 read, 5 STAND (4 on
+  recall), 15 LEAVE, 10 NOT FOUND; 59 searches by three helpers. The section is in `REPORT.md`; the 15 cells with
+  their swaps are in `FOR-THE-BUILDER.md`.
+- NEXT: the Greek-inspired men's list, then its women's. This seat's recall sort of both, unsearched and no finding,
+  was made in its scratch and is not on the branch: a successor sorts afresh.
 
 ## NOT DONE
 
-- Every list. The order: the South-Asian-inspired place words; then the given names, the Greek- and the
-  Norse-inspired; the Latin- and the Celtic-inspired; the South-Asian-, the East-Asian-, the Mesoamerican-, the
-  Arabic- and the Steppe-inspired; the Slavic- and the Germanic-inspired; each the men's list, then the women's.
+- Every list of given names, in the start file's order: the Greek- and the Norse-inspired; the Latin- and the
+  Celtic-inspired; the South-Asian-, the East-Asian-, the Mesoamerican-, the Arabic- and the Steppe-inspired; the
+  Slavic- and the Germanic-inspired; each the men's list, then the women's.
 
 ## RESUME PLAN
 
-Not yet written: the seat is at its first unit.
+1. Read COMMON-NINETEENTH, the start file, N-35 to N-37 and every newer entry of the chair's file that names this
+   seat or the naming lists. Fetch this branch by name; HEAD must equal its remote tip.
+2. The next list is the one after the last closed in the one table of `REPORT.md`. Read it from the base by `git show
+   2a9700690659:src/data/namingData.js`, the men's list first.
+3. Sort it on recall first; search only what does not plainly stand: each leaving asked as the claim and, in other
+   words, as its denial, by helpers that search for that list alone; then a sourced swap for each that leaves, of
+   that sex, in the list's spelling, held by neither of the culture's lists. Batch names of one kind in one query.
+4. Table it in `REPORT.md` as the place words are tabled, its cells in `FOR-THE-BUILDER.md`; STATE current; commit by
+   explicit paths; push by the explicit refspec; one line to the chair with the counts. Then the next list.
+5. Under 200 searches a turn, helpers counted: close the list in hand, push, and end the turn with a message to
+   self by the scheduling tool.
+6. LEADS FOR THE GREEK-INSPIRED: CULTURES MEASURE 6's naming-lists table (`lane/cultures-measure-4-2026-12-13`,
+   `docs/chair/2026-12-13/nineteenth/cultures-measure-4/REPORT.md`, its GREEK (4)); NAME FORMS CHECK 1's Greek (5)
+   (`lane/name-forms-check-2026-12-13`, its `REPORT.md`); N-29 point 4 (h). The age asked is stated above.
