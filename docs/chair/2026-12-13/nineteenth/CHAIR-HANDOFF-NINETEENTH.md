@@ -7383,3 +7383,79 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     UTC; to JOIN CURES 1 and to FIFTH JOIN 2, labelled 19:28 UTC, sent at 19:27 UTC; to FIFTH JOIN 2, labelled 19:40
     UTC, sent at 19:38 UTC; to ENGINE STEP 15, labelled 19:45 UTC, sent at 19:44 UTC. So N-73 point 2's "19:27 UTC"
     reads 19:25 UTC. From here the clock is read in the command that precedes each message.
+
+- **N-77 THE OWNER'S WORDS: GOOD ENOUGH FOR RELEASE, NOT PERFECTION; QUOTES THAT SPEAK OF OTHER PEOPLE. THE TABS'
+  THIRD READER CLOSED, ITS BUILDER SEATED (written 20:01 UTC on 2026-12-13).**
+  - 1. THE OWNER'S WORD, read at 19:57 UTC: "for everything including what you are working on now, don't harden into
+    perfection, find the appropriate good enough benchmark for release." RULED, HIS TO STRIKE: THE RELEASE BAR. A
+    thing is built or cured before release only where it serves one of four:
+    - (a) NOTHING WITHHELD REACHES A READER BY A ROAD OF THE PRODUCT.
+    - (b) NOTHING ON A FIRST SCREEN OR IN AN EXPORT IS FALSE OR BROKEN.
+    - (c) A TOWN READS COHERENT AND PLAUSIBLE AT THE TABLE.
+    - (d) THE JOINED TREE PASSES ITS GATES AND THE OWNER'S CHECKLIST IS DONE.
+    - (e) WHAT GOES BEYOND THE FOUR IS NAMED IN ONE LINE AND NOT BUILT. The scope he ordered stays whole (N-45): the
+      bar says how far each piece is carried, not which pieces are made.
+  - 2. WHAT THE BAR CHANGES, BY SEAT AND LANE. Each seat reads its own line before its next unit.
+    - (a) EVERY SEAT: build the ruled unit and stop. A guard is written for what was cured and for nothing supposed.
+      What only a hand in a file can make is a named limit. A defect of a test's form is cured by the cheapest honest
+      move, and only where it reddens the join. A thing seen beyond the bar is one line of STATE, and the seat goes
+      on.
+    - (b) A CURE IS READ AGAIN ONCE, WITHIN ITS OWN LINES: no whole read follows a cure. Where a builder's work after
+      a reader moved no line of the product, the chair's own reading of the diff is that read.
+    - (c) THE VEIL (SERVER-VEIL CHECK 7; SERVER-VEIL 27 on `lane/server-veil-2026-12-06`): the seventh reader ends the
+      one row it has running and closes, opening none. SERVER-VEIL 27 is seated for its row (1), and for a row under
+      its row (2) only where a road of the product makes it. THERE IS NO EIGHTH READER: with no line of the product
+      moved the chair reads the diff and the migration goes to the owner's checklist; with a line of the product
+      moved, one reader within those lines.
+    - (d) THE TABS (TABS BUILD 4 on `lane/tabs-build-2026-12-13`): units 8 to 11 as worded, each cure with its one
+      arm. Their one reader reads the three cures and nothing else. What TABS CHECK 3 left NOT READ stays not read,
+      named.
+    - (e) THE JOIN (FIFTH JOIN 2 on `lane/fifth-join-2026-12-13`; JOIN CURES 1 on `lane/join-cures-2026-12-13`): as
+      ruled. Each red classed is cured by the cheapest honest move or brought to the one signing at the close; nothing
+      is shaped again to please a ratchet.
+    - (f) THE ECONOMY (ENGINE STEP 15 on `lane/engine-step-2026-12-12`; STAPLE BUILD 11 on
+      `lane/staple-build-2026-12-12`): the ruled units and no further: (b) and (c) for signing; K8; K10 and K11 read
+      and said. A new step or row is opened only where a town prints a false thing.
+    - (g) THE CULTURES: one research and one reader a list; the plain word where the research is thin (N-73 point 1
+      (b) (iv)). The count of peoples and the census of print sites (N-76 point 3, (1) and (2)) are ONE measure. The
+      "names enough" of N-76 point 1 (d) is a number that measure proposes and the chair rules.
+    - (h) THE CLOSING READ: the first screens, the exports and a sample of towns by culture and tier, once.
+  - 3. THE OWNER'S WORD ON QUOTES, read at 19:57 UTC: some people's quotes should speak of other people: of one who
+    owes them; of the heads of the power they stand in; of the members of the power they head, or one of them; of the
+    one they are tied to, by the tie's kind; or of themselves, by position, manner and want. MEASURED BY THE CHAIR,
+    read-only, on the joined tree `c1c205e7c6`: 54 pools and 334 lines, each in four versions by its speaker's stored
+    disposition; NO LINE NAMES ANOTHER PERSON (the slots are a crisis's noun, a good and the seat); a person's own
+    card speaks from ONE pool of five lines; the plan is empty for every audience but the maker's own (the voices'
+    ruling 12, which stands); three quotes a tab at most, one a person a page; every card already holds one outgoing
+    tie with its kind (eighteen kinds, an old debt among them), its standing in each of its powers and its want.
+    RULED, HIS TO STRIKE: THE PEOPLE'S VOICES.
+    - (a) FROM A STORED FACT, NEVER MADE UP: a tie, a standing or a want of the record, asked through the one door as
+      every line's needs are.
+    - (b) ONLY WHAT IS SAID ALOUD TO A STRANGER: no secret is a subject. Leverage is hinted by its holder alone and
+      names nothing. The liar's line stands as today and gains nothing.
+    - (c) FIVE GROUNDS: the creditor of the debtor and the debtor of the creditor, only where the record says who owes
+      whom; a member of its power's head; a head of its members, or of one named of its inner circle; a tie by its
+      kind; a person of themselves, by standing and by the family of their want. The want's stored sentence is not
+      pasted into speech.
+    - (d) FOUR VERSIONS BY DISPOSITION, as every line today.
+    - (e) THE OTHER IS NAMED THROUGH THE ONE NAME DOOR, as the town would say it. Where the cultures' titles land,
+      speech takes the culture's own title (N-73 point 1 (b) (ii)) with no change here.
+    - (f) THE CAPS STAND: three a tab, one a person a page. ONE SIDE OF A TIE SPEAKS OF IT ON A PAGE.
+    - (g) NO READER'S PAGE GAINS A QUOTE: the voices' ruling 12 stands, and its arm stays green.
+    - (h) MEASURED FIRST, in the builder's own first unit: how many cards of the test towns stand on each ground.
+      Lines are written for the grounds that occur. About seventy lines; one builder; one reader, for tone and for
+      truth to the record.
+    - (i) PLACED AT THE HEAD OF THE SEVENTH PART, before the count of peoples. NOT BRIEFED YET.
+  - 4. TABS CHECK 3 CLOSED `READ bc5013bcb28c` at 19:50 UTC. V6 at (i), (ii) and (iii) STANDS; V7 at (i) and (ii)
+    STANDS; V7 at (iii) DOES NOT STAND; V8 STANDS; V9 DOES NOT STAND (a find of form: NOTED, NOT CURED); V10 STANDS,
+    45 of 45; V11 DOES NOT STAND (finds 1 and 2). NOT READ, NAMED: a phone's width; the gallery's page and the shared
+    campaign world as mounts of their own; a shared chronicle with entries; store states beyond its thirteen. Its
+    session verified idle with nothing unpushed, its lane's tip equal by name.
+  - 5. TABS BUILD 4 SEATED at 19:52 UTC in that reader's place, `session_01FbPLbeFF7KP4sRgHRtK9yf`, on
+    `lane/tabs-build-2026-12-13` at `fea0c358a414`, by pointer and by guarantee; the reader's message for the builder
+    typed after point 10 and written to no file. THE WIDENING ITS SEATING MESSAGE NAMES: UNIT 9 STANDS UNDER TWO
+    SENTENCES, N-17 point 4's and N-75 point 1's: what stands open when a reader's page opens, a card and a row of a
+    tab's roster alike, is the page's own choice and after that the reader's. (The reader's point on the chair's
+    wording, by COMMON point 13: accepted.)
+  - 6. THE COUNT: six run: SERVER-VEIL CHECK 7, FIFTH JOIN 2, JOIN CURES 1, ENGINE STEP 15, STAPLE BUILD 11, TABS
+    BUILD 4.
