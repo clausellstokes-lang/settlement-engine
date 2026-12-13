@@ -35,7 +35,10 @@ the stored parts of a new birth stay NAME FORMS MEASURE 1's NF-2, the owner's to
 
 ## RESUME PLAN
 
-1. CLOSED: both cultures, (1) for them, (4) and (5). Nothing of this seat's brief is left undone.
+1. CLOSED: both cultures, (1) for them, (4) and (5). Nothing of this seat's brief is left undone. THE CHAIR'S MESSAGE OF
+   07:35 UTC (the owner's question, N-18 point 3 (d), the record at `612f25bc5ebe`): answered in REPORT under each culture,
+   "ONE NAME ALONE": none for the Arabic-inspired cast (one name marked the unfree), the kunya its everyday short name;
+   the Steppe-inspired all one name, two of one name told apart by clan, father or trait.
 2. FOR THE CHAIR'S RULING, named and not ruled here: the two exceptions to the noble pairing (the Arabic house's clients;
    the Steppe lord's poorer clansmen); the Steppe townsfolk's Arabic-manner convention, named and not proposed; "Great
    Khan" or "Khagan"; the honorific after the name for the Steppe-inspired; the parent's trade in plain English or in

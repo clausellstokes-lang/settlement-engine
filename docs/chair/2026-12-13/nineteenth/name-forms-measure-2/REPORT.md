@@ -255,6 +255,20 @@ al-Ashraf, al-Kamil, al-Salih); about 8 granted honorifics; the rules for "bint"
 N-12 point 5 (h)'s and go on as ruled; one finding for that cure: "Abdullah" is built on the name of God, and in a world
 with the game's own gods its "servant of" form has no god of this world to name.
 
+ONE NAME ALONE (the owner's question of about 07:05 UTC, N-18 point 3 (d)). IN WRITING, one name alone marked the unfree:
+a servant or slave (ghulam) is named "always a personal name without any indication of genealogy, which is the normal
+naming practice of slaves in medieval Arabic letters" (A-S23 (map): Geoffrey Khan's edition of Arabic documents from
+medieval Nubia, Open Book Publishers); the free were written with the father's name ("Hasan ibn Faraj", "Sumayya bint
+Khubbat"), and an early receipt's Arabic scribe added fathers' names where its Greek half had none (A-S18). DAY TO DAY,
+a free person was called by the given name among kin, and married people, women above all, "as a general rule" by the
+kunya, "Abu" or "Umm" and the eldest son's name, a familiar and respectful address (A-S24 (map): re-enactors' guides to
+period Arabic names, a heraldry society's and a medieval-history site's). So a second part was always WRITTEN for the
+free, and was SAID as the kunya or a byname more often than the given name stood alone. PROPOSED: no form of the given
+name alone for any standing or tier of the cast, a ruled cell, since the cast makes no unfree person; the everyday short
+name is A8's kunya, which the forms carry, and this seat proposes its weight doubled for women (10 of the middling, 20 of
+the countryfolk). Were the product ever to make a household's unfree servant, the form is one name of good omen (A-S13:
+"Jawhar", "Maymun"); not proposed for building.
+
 THE SAMPLES: `SAMPLES.md`, ARABIC, by `nf-samples.mjs --culture=arabic`.
 
 ### STEPPE-INSPIRED (`steppe`), CLOSED WHOLE
@@ -413,6 +427,13 @@ about 12 traits in plain English; about 12 office words in plain English, by the
 the culture's own town halves once CULTURES MEASURE 2's C-5 has cured them (a person's name or another world's word out);
 the father's name by rule from the men's list once its twentieth-century names are cured; 6 consort clans of the pool for
 noble wives. The given names are N-12 point 5 (h)'s and go on as ruled.
+
+ONE NAME ALONE AND TWO OF ONE NAME (N-18 point 3 (d)). Everyone bore one name alone, and no surname (S-S2); T1 carries it
+for three in ten of the countryfolk. Two of one name in one camp or town were told apart by a tag said with the name: the
+clan in the genitive ("Seče Domoq of the Jalayir", S-S1), the father ("son of", S-S1), or a trait after the name ("Duua the
+Blind", S-S7); two rivals of one name by "great" and "little" before it (the helper's map: Ulugh and Küchük Muhammad). No
+son named for his living father was found (the helper, twice). So the product's T2 to T4 are that world's own way of
+telling two apart, and NAME FORMS MEASURE 1's NF-4 re-pick keeps a whole name unique where the one name stands alone.
 
 THE SAMPLES: `SAMPLES.md`, STEPPE, by `nf-samples.mjs --culture=steppe`.
 
