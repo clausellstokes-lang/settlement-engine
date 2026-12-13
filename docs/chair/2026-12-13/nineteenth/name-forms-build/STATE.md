@@ -164,9 +164,43 @@ COMMON whole, both start files, this STATE, N-18, N-19 point 8, N-20 points 2 to
   with sequential power names, which hash apart by construction and stayed green, so the test now names real powers).
   A cast for the ratchet after (sha256 now `1655163a14581001`). Nothing of the product calls it: no birth moves.
 
+### 4b AND 4c AS ONE COMMIT, THE DRAW'S WIRING AND THE TOWN'S RULE (both no-ops while the rows are empty: one proof serves both)
+
+- `npcGenerator.js`: `drawName` (at the file's end) spends today's draws in today's order and number and returns them apart:
+  the given name, the second name, the second draw's value, the culture ('mixed' for a blend, which has no row);
+  `pickFirst` is today's whole name from them. `generateSingleNPC` makes the name after the age is drawn
+  (`makeName`, handed the face's title, the age and `options.naming`). Every hunk keeps its line count: no cited line moves.
+- `representatives.js`: the governing power's seat (`governingSeatOf`, keyed by its name alone) and the town's names as
+  drawn (`townNameLedger`); each birth hands the maker its id, house, veil, the noble power (the seat's card, or a
+  NOBLE_HOUSES face, where the governing power is one of NOBLE_GOVERNING_POWERS) and its seat.
+- `castPowers.js` (in one line, so no cited line moves): the seam's mints read the ledger over the cast so far, and each
+  noble mint (a claimant's or a lordless noble body's) its own seat past the governing power's and any the town bears,
+  in the mints' order (N-20 point 6 (b)). `resolveCrisisCast.js`: the stand-in drawn by `drawName`, made by the maker and
+  held to the town's names (the cast and the stand-ins before it).
+- `nameMaker.js`: `seatsFor` takes the seats held; a house's form not of a noble power keys its own seat by the card's id,
+  past the seats held; `townNameLedger`, `governingSeatOf`.
+- FOUND, NAMED, NOT BUILT: THE TOWN'S NAME IS DRAWN AFTER THE CAST (`generatePopulation` reads no name), so the origin
+  form's "never the town's own name" holds only where a caller has the name (the seam's mints, the stand-in). The miss
+  is about one in 420 origin names (30 prefixes by 14 endings); for the chair.
+- PROOF, BYTE FOR BYTE: 864 births (the banked 720 and two fresh of each tier for each of the twelve culture keys, the
+  blend among them), base (`4955149674ab`, a clean worktree outside the repository) beside the tree: 3,335,851 strings
+  by path, EVERY BIRTH'S DIGEST EQUAL. No golden, pin or hash moves by this commit.
+- NEW `tests/generators/people/nameMakerWiring.test.js` (with `nameFormFixture.js`, the handed row): the product's draw
+  with the row handed for one culture by a module mock, over 36 Germanic-set births and three census metropolises of
+  three noble powers or more: the forms print; no whole name twice in a town; each noble power its own seat; a culture
+  with no row as today. RED at 4a's head (`cd84eed1a5f5`), 3 of 4; 4 of 4 here. PLANTS, each red and taken out with the
+  file's sum equal: the cast's ledger unfed (1 red; `representatives.js` fb220f9fad0a529e); the naming not handed (2 red;
+  `npcGenerator.js` b859cb5671d478c4, before the line cap's compression); every noble mint handed the governing seat (1
+  red; `castPowers.js` 42acd45b9c59b07c). A fourth plant, every mint keyed to one name, stayed green: the maker's own
+  fallback then keys each seat by its card's id, so no seat is shared; it is not a fault.
+- A RED OUTSIDE THE NAMED FILES, the seating base's own: `tests/lint/proseWiringCensus.walker.test.js` 9 of 79, the same
+  nine tests at `4955149674ab`, at `cd84eed1a5f5` and on the tree. Named for the joiner.
+
 ## RESUME PLAN (NAME FORMS BUILD 2's, current)
 
-4a is pushed. Next: 4b, the draw's wiring (`npcGenerator.js`: the two draws spent as today, the maker called after the
-card's age is drawn, handed the face's title, house, id, veil, the town's names and the noble seat; its callers in
-`representatives.js`, `castPowers.js`, `resolveCrisisCast.js`); proven byte for byte over births with the rows empty.
-Then 4c, 4d, unit 5, unit 6, as the start file orders.
+4a and 4b with 4c are pushed. Next: 4d, THE GERMANIC-INSPIRED ROWS as data (`nameFormRows.js` gains `germanic`, its pools
+in a file of its own: the trade names by face, the inherited trades, nicknames, dwellings, the men's list as fathers, the
+seat and origin halves, the offices; N-20 point 14 (a) and (b), N-21 point 3 (a) and (b); Goldstein and Rosenfeld in no
+pool), the guarantee proved red first wherever a form breaks a reader (N-20 point 9 (b)), the moved goldens named FOR THE
+CHAIR'S SIGNING, the authored words in one table. Then unit 5, unit 6, as the start file orders. The births tool and the
+base worktree are in this seat's scratch: remake them (every string of every birth by path, a digest per birth).

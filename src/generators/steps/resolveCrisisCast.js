@@ -40,7 +40,7 @@
  */
 import { chooseOrPin, registerStep } from '../pipeline.js';
 import { STRESS_SEVERITY_WEIGHT } from '../stressGenerator.js';
-import { pickFirst } from '../npcGenerator.js';
+import { drawName } from '../npcGenerator.js'; import { makeName, townNameLedger } from '../people/nameMaker.js';
 import { deriveCrisisCast, castHash, STAND_IN_ROLE, STAND_IN_ROLE_FALLBACK } from '../../domain/crisis/crisisCast.js';
 import { structuralStandingOf } from '../../domain/people/membership.js';
 import { buildGenerationCoherenceReceipt } from '../generationCoherence.js';
@@ -85,9 +85,11 @@ registerStep('resolveCrisisCast', {
   const casts = deriveCrisisCast(/** @type {never} */ (settlement), /** @type {never} */ (ranked), seed, {
     mintTemporary: held ? undefined : (kind, crisisId) => {
       const gender = castHash(seed, crisisId, 'temporary-gender') < 1 / 2 ? 'female' : 'male';
-      const name = pickFirst(String(config.culture || 'germanic'), gender, true, String(settlement.tier || 'town'));
-      if (!name) return null;
       const id = `npc_temp_${kind}`;
+      // NAME FORMS BUILD 2 (unit 4): today's two draws, the name made by the culture's own rule and held to the town's (nameMaker.js)
+      const tier = String(settlement.tier || 'town'); const drawn = drawName(String(config.culture || 'germanic'), gender, tier); const town = townNameLedger([...npcs, ...minted]);
+      const name = makeName({ ...drawn, gender, tier, id, townName: typeof settlement.name === 'string' ? settlement.name : null, takenNames: town.takenNames, takenGivens: town.takenGivens, heldSeats: town.heldSeats }).name;
+      if (!name) return null;
       const memberships = /** @type {never[]} */ ([]);
       minted.push({
         id, name, gender, role: STAND_IN_ROLE[crisisId] || STAND_IN_ROLE_FALLBACK, category: 'civic',

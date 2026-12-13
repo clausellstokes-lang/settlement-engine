@@ -331,14 +331,14 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
       _prosperity: economicState?.prosperity || null,
     };
     /** @type {Map<string, string>} minted card id → the person hook's pool */
-    const mintHookPools = new Map();
+    const mintHookPools = new Map(); /* NAME FORMS BUILD 2 (unit 4), one line so no cited line moves: the town's names so far, and each noble mint's own seat past the governing power's and any the town bears, in the mints' order (N-20 point 6 (b)) */ const govSeat = governingSeatOf(culture, governing); const townNames = townNameLedger([...cards, ...lateMints], govSeat ? [govSeat] : []); const nobleMint = (/** @type {any} */ f) => stressPowerRowOf(settlement, f)?.claimant === true || lordless.includes(f); const mintSeats = seatsFor(culture, unfaced.filter(nobleMint).map((f) => nameOf(f)), undefined, townNames.heldSeats);
     unfaced.forEach((f) => {
       const name = nameOf(f);
       const id = mintIdOf(f);
       existingIds.add(id);
       const row = stressPowerRowOf(settlement, f)?.claimant === true || lordless.includes(f) ? CLAIMANT_FACE
         : isCriminalPower(f) && otherMintRowFor(name).fallback ? HOUSELESS_CRIMINAL_FACE : otherMintRowFor(name);
-      const draw = () => mintPowerFace(row, mintCtx, { hook: false });
+      const naming = { id, houseKey: null, veiled: isVeiledPower(f), noblePower: nobleMint(f) ? name : null, seat: nobleMint(f) ? mintSeats.get(name) ?? null : null, townName: settlement?.name ?? null, takenNames: townNames.takenNames, takenGivens: townNames.takenGivens, heldSeats: townNames.heldSeats }; const draw = () => mintPowerFace(row, mintCtx, { hook: false, naming }); // NAME FORMS BUILD 2: the maker's reading
       const card = mintStream ? onStream(mintStream.fork(powerSlug(name)), draw) : draw();
       // COHERENCE-POWERS-7 (leftover 1): a late face's secret names no thieves' guild the town lacks (the rule
       // mergeNPCLists runs on the roster's cards; crimeSignal.js :: withTownsOwnUnderworld), after the draw
@@ -365,7 +365,7 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
           card.name = `${base} ${epithet}`;
         } else card.name = `${base} (${card.title})`; // TAIL-TITLES K-C: the title it bears
       }
-      lateMints.push(card);
+      lateMints.push(card); townNames.add(card.name);
       // the hook's pool from the mint's EFFECTIVE category (no title-table row is `magic`, so no swap here)
       mintHookPools.set(id, hookPoolFor(row.title, null, { category: row.category }).pool);
       join(card, name, 1, null, true, cards.length + lateMints.length - 1);
@@ -754,3 +754,4 @@ function memberOrJoin(houseKey, power, pool, remaining, all) {
 }
 import { claimedKindsOf } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE D-4: D-1's one reading of the claim; at the end, so no cited line moves
 import { seatTheClaimedKind } from './councilOfTheKind.js'; // FAITH-CURE D-4: the pass, counted by its reader (U-ARM)
+import { governingSeatOf, seatsFor, townNameLedger } from './nameMaker.js'; // NAME FORMS BUILD 2 (unit 4): the town's names and the noble mints' seats; at the end, so no cited line moves

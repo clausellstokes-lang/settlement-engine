@@ -23,7 +23,7 @@ import {
 /**
  * @typedef {{ culture: string, gender: string, given: string, second: string, value: number, id: string, title?: string | null,
  *   houseKey?: string | null, noblePower?: string | null, seat?: string | null, veiled?: boolean, tier?: string, townName?: string | null,
- *   age?: string | null, takenNames?: ReadonlySet<string>, takenGivens?: ReadonlySet<string> }} NameInput
+ *   age?: string | null, takenNames?: ReadonlySet<string>, takenGivens?: ReadonlySet<string>, heldSeats?: ReadonlySet<string> }} NameInput
  */
 
 /** A keyed hash in [0, 1) of the second draw's value, the card's id and a label: the maker's only source of choice. */
@@ -80,16 +80,16 @@ export const withWomansEnding = (/** @type {string} */ second) => (/in$/.test(se
  * THE SEATS OF A TOWN'S NOBLE POWERS, one each and never one shared (N-20 point 6 (b)), in the order handed: each power's seat is
  * its own keyed pick of the culture's seat words; a seat an earlier power holds is passed over.
  * @param {string} culture @param {ReadonlyArray<string>} powers the noble powers' names, in the town's order
- * @param {Readonly<Record<string, NameFormRow>>} [rows]
+ * @param {Readonly<Record<string, NameFormRow>>} [rows] @param {ReadonlySet<string>} [heldSeats] seats the town already bears
  * @returns {Map<string, string>}
  */
-export function seatsFor(culture, powers, rows = NAME_FORM_ROWS) {
+export function seatsFor(culture, powers, rows = NAME_FORM_ROWS, heldSeats = new Set()) {
   const row = rows[culture];
   /** @type {Map<string, string>} */ const out = new Map();
   if (!row) return out;
   const { seatPrefixes, seatEndings } = row.pools;
   const all = seatPrefixes.flatMap((/** @type {string} */ p) => seatEndings.map((/** @type {string} */ e) => `${p}${e}`));
-  const held = new Set();
+  const held = new Set(heldSeats);
   for (const power of powers) {
     if (out.has(power)) continue;
     const start = fnv1a32(`seat|${power}`) % all.length;
@@ -174,7 +174,10 @@ export function makeName(input, rows = NAME_FORM_ROWS) {
     && (!m.old || /sixties|seventies/.test(String(input.age || ''))) && at(`mark:${m.mark}`) < m.share);
   const whole = (/** @type {string} */ second) => `${input.given} ${second}${mark ? ` ${mark.mark}` : ''}`;
   if (kind === 'house') {
-    const seat = input.seat || seatsFor(input.culture, [String(input.noblePower || input.houseKey || input.id)], rows).get(String(input.noblePower || input.houseKey || input.id));
+    // a noble power's card bears its power's seat (handed); any other bearer (a knightly servant, a great house's younger
+    // child) a seat of its own, keyed by its id, that no power of the town and no earlier card bears
+    const seatKey = String(input.id);
+    const seat = input.seat || seatsFor(input.culture, [seatKey], rows, input.heldSeats).get(seatKey);
     return { name: whole(`${row.pools.houseParticle} ${seat}`), form };
   }
   // NO WHOLE NAME TWICE AT THE DRAW: a second pick within the form's own pool, keyed by the card's id
@@ -204,4 +207,39 @@ export function townNamesOf(cards) {
     if (given) takenGivens.add(given);
   }
   return { takenNames, takenGivens };
+}
+
+/**
+ * THE TOWN'S NAMES AS THEY ARE DRAWN, one card at a time (the cast, the seam's mints, the stand-in): the whole names, the given
+ * names and the seats borne, for the maker's rule; `add` takes each card's name as it is made.
+ * @param {Iterable<{ name?: unknown } | null | undefined>} [cards] the cards drawn before
+ * @param {Iterable<string>} [seats] the seats the town's noble powers hold
+ */
+export function townNameLedger(cards = [], seats = []) {
+  const { takenNames, takenGivens } = townNamesOf(cards);
+  const heldSeats = new Set(seats);
+  const ledger = {
+    takenNames, takenGivens, heldSeats,
+    /** @param {unknown} name */
+    add(name) {
+      const text = String(name || '').trim();
+      if (!text) return;
+      takenNames.add(text.replace(/\s+\([^()]*\)$/, '').toLowerCase());
+      const parts = readNameParts(text);
+      if (parts.given) takenGivens.add(parts.given);
+      if (parts.reads === 'house' && parts.second) heldSeats.add(parts.second);
+    },
+  };
+  for (const card of cards) { const parts = readNameParts(String(card?.name || '')); if (parts.reads === 'house' && parts.second) heldSeats.add(parts.second); }
+  return ledger;
+}
+
+/**
+ * THE GOVERNING POWER'S SEAT, the same at every seam: keyed by its name alone, before any other card draws one.
+ * @param {string} culture @param {string | null | undefined} governing
+ * @param {Readonly<Record<string, NameFormRow>>} [rows]
+ * @returns {string | null}
+ */
+export function governingSeatOf(culture, governing, rows = NAME_FORM_ROWS) {
+  return governing ? seatsFor(culture, [String(governing)], rows).get(String(governing)) || null : null;
 }

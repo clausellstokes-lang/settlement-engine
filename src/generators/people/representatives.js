@@ -46,6 +46,7 @@ import {
 import { backingRowFor } from '../../data/institutionBacking.js';
 import { governingFactionOf, nameOf } from '../../domain/rulingPower.js';
 import { drawPersonHook, generateSingleNPC } from '../npcGenerator.js';
+import { governingSeatOf, townNameLedger } from './nameMaker.js'; import { NOBLE_GOVERNING_POWERS, NOBLE_HOUSES } from '../../data/people/nameFormRows.js'; // NAME FORMS BUILD 2 (unit 4)
 import { NPC_FACTION_LOYALTY, NPC_HOOK_SIBLINGS } from '../../data/npcData.js';
 import { lineText, resolveDeclared, resolveSibling } from '../../domain/facts/drawDeclared.js';
 import { birthFactsOf, factsOf } from '../../domain/facts/factsOf.js';
@@ -94,7 +95,7 @@ export const YIELDS_TO = Object.freeze({ 'Priest (resident)': 'Access to parish 
  * @param {{ tier: string, culture: string, config: Record<string, any>, economicState: Record<string, any> | null | undefined,
  *   powerStructure: { factions?: Array<{ faction?: string }>, government?: unknown } | null | undefined, institutions: RosterRow[],
  *   hookRegistry: Record<string, Set<string>>, worldLaw: any }} ctx
- * @param {{ hook?: boolean }} [options] `{ hook: false }`: the seam draws the card's one hook itself
+ * @param {{ hook?: boolean, naming?: Record<string, unknown> }} [options] `{ hook: false }`: the seam draws the card's one hook itself; `naming`, what the name's maker reads (NAME FORMS BUILD 2)
  *   (lane 3's `drawCardHooks`; MERGE-234, one writer per fact)
  */
 export function mintPowerFace(row, ctx, options = {}) {
@@ -502,11 +503,17 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
   const magicFunctions = typeof worldLaw?.magicFunctions === 'function' ? worldLaw.magicFunctions() : true;
   /** @type {Map<string, string>} card id → the person hook's pool (poolMap.js :: hookPoolFor) */
   const hookPools = new Map();
-  const birth = (id, pool, title, institution, hookPool) => {
+  // NAME FORMS BUILD 2 (unit 4): the town's names as drawn, and the governing power's seat, for the maker's rule (nameMaker.js)
+  const govSeat = governingSeatOf(String(culture), governingName); const townNames = townNameLedger([], govSeat ? [govSeat] : []);
+  const birth = (id, pool, title, institution, hookPool, seatCard = false) => {
     const category = pool.category === 'magic' && !magicFunctions ? 'other' : pool.category;
+    const noble = !!governingName && (seatCard || NOBLE_HOUSES.includes(institution.key)) && NOBLE_GOVERNING_POWERS.includes(governingName);
+    const naming = { id, houseKey: institution.kind === 'house' ? institution.key : null, veiled: !!institution.veiled, noblePower: noble ? governingName : null, seat: noble ? govSeat : null,
+      takenNames: townNames.takenNames, takenGivens: townNames.takenGivens, heldSeats: townNames.heldSeats };
     const card = onStream(faces.fork(id), () => generateSingleNPC(
-      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, { hook: false, title, heldDealing: heldTitleRows }, // ITEM 15 (ALLEGIANCE-CAR4): the face's title keys its secret and presentation (poolMap.js :: titleLinesFor)
+      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, { hook: false, title, heldDealing: heldTitleRows, naming }, // ITEM 15 (ALLEGIANCE-CAR4): the face's title keys its secret and presentation (poolMap.js :: titleLinesFor)
     ));
+    townNames.add(card.name);
     // MERGE-234 (the chair's ruling of 10:4x UTC): a magic-swapped face draws its hook from the pool its
     // EFFECTIVE category maps to after the swap (`other` has its own loyalty list, so no further fallback)
     hookPools.set(id, category !== pool.category ? hookPoolFor(title, null, { category }).pool : hookPool);
@@ -540,14 +547,14 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
       if (!isSeat) return;
       const { title } = seatMintTitleFor(governingName || '');
       birth(cardIdFor(key, taken, isHideableHouse(house) ? veil : null), seatPoolFor(tier), title, { kind: 'house', key, family: family?.key ?? null, title, veiled: isHideableHouse(house) },
-        hookPoolFor(title, null, { seat: true }).pool);
+        hookPoolFor(title, null, { seat: true }).pool, true);
       return;
     }
     const pool = isSeat ? seatPoolFor(tier) : poolFor(face, family?.shelf ?? null);
     // FIX-PUBLIC-VEIL (the chair's ruling, shape (a)): the veil bit stamped at birth from the ONE predicate
     // (domain/people/cardVeil.js): a hideable house's face is never named on a public card.
     birth(cardIdFor(key, taken, isHideableHouse(house) ? veil : null), pool, face, { kind: 'house', key, family: family?.key ?? null, title: face, veiled: isHideableHouse(house) },
-      hookPoolFor(face, family?.shelf ?? null, { seat: isSeat }).pool);
+      hookPoolFor(face, family?.shelf ?? null, { seat: isSeat }).pool, isSeat);
   });
 
   // R-P2: no seat house and no hall — the seat's face is minted from the governing power; but where the
@@ -556,7 +563,7 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
     const { title } = seatMintTitleFor(governingName);
     taken.add(SEAT_CARD_ID);
     birth(SEAT_CARD_ID, seatPoolFor(tier), title, { kind: 'power', key: governingName, family: null, title, veiled: isVeiledPower(governing) },
-      hookPoolFor(title, null, { seat: true }).pool);
+      hookPoolFor(title, null, { seat: true }).pool, true);
   }
 
   // R-P4: the `other` powers' faces are minted at the coherence seam (castPowers.js), where the

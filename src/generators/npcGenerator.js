@@ -16,7 +16,7 @@ import { getUpgradeOpportunities, mandatedRoleCandidate } from './economicGenera
 import { random as _rng, pick as ctxPick, getActiveRng } from '../kernel/rngContext.js';
 import { drawUnique } from './hookVariety.js';
 import { themeOfText, UNTYPED } from '../domain/hookThemes.js';
-import { disambiguateNPCDisplayNames } from './npcDisplayNames.js';
+import { disambiguateNPCDisplayNames } from './npcDisplayNames.js'; import { makeName } from './people/nameMaker.js'; // NAME FORMS BUILD 2 (unit 4): a person's name by the culture's own rule; one line, so no cited line moves
 import { resolveGenerationWorldLaw } from './generationContext.js';
 import { legacyMassRange } from '../domain/density/densityLaw.js'; import { defenceRoleGate } from '../domain/defense/defenseFacts.js'; import { crimeHasThievesGuild, crimeSignalOf, withoutCriminalGuild } from '../domain/crimeSignal.js'; // R6 (and F4 unit 3): one line, so no cited line moves
 import { generateFactionLeaderSecret, noteSecretSource, withoutMarketWords } from './npc/factionLeaderSecret.js'; import { drawDeclared, lineText, resolveSibling } from '../domain/facts/drawDeclared.js'; import { birthFactsOf, factsOf } from '../domain/facts/factsOf.js'; // F5, F10, CENSUS-1c, CENSUS-4f: one line, so no cited line moves
@@ -90,7 +90,7 @@ export const generateSingleNPC = ( // exported for people/representatives.js (th
   generationContext = null, options = {}, // options.hook === false: the birth seam draws the card's one hook itself; options.title: the face's title (item 15)
 ) => {
   const gender = _rng() > 0.5 ? 'male' : 'female';
-  const fullName = pickFirst(culture, gender, true, tier);
+  const nameDraw = drawName(culture, gender, tier); // NAME FORMS BUILD 2 (unit 4): today's two draws, spent exactly; the name is made below, once the age is drawn
   const worldLaw = resolveGenerationWorldLaw(generationContext, config);
   const culturalTitle = pickCulturalTitle(culture, namingTier || culture);
   const title = resolveGeneratedNpcTitle({
@@ -100,7 +100,7 @@ export const generateSingleNPC = ( // exported for people/representatives.js (th
     worldLaw,
   });
   const religion = generateReligionType(hookRegistry);
-  const appearance = generateNPCAppearance(category, birthFactsOf({ institutions, config, tier, powerStructure: { government: config._government } }, worldLaw)); // CENSUS-1i unit 6: the goal draw's facts (R-V), handed to the wants
+  const appearance = generateNPCAppearance(category, birthFactsOf({ institutions, config, tier, powerStructure: { government: config._government } }, worldLaw)); /* CENSUS-1i unit 6: the goal draw's facts (R-V), handed to the wants */ const fullName = makeName({ ...nameDraw, gender, tier, title: options.title ?? null, age: appearance.age, ...(options.naming || {}) }).name; // NAME FORMS BUILD 2: the culture's own rule (data/people/nameFormRows.js), a keyed hash and no draw; a culture with no row, today's name; one line, so no cited line moves
   // ALLEGIANCE-CAR4 (the design §2, A9): the goal is no longer drawn at birth — the families bind ranks, ties, the
   // allegiance and rivals that do not exist here; people/goals.js :: dealGoals deals every card's goal at the seam's end.
   // institutions drives generateFactionLeader's secret-type weighting (criminal/
@@ -227,19 +227,19 @@ const resolveNameCulture = culture => {
 // Exported for one more caller: the crisis cast step's temporary person
 // (src/generators/steps/resolveCrisisCast.js), named the way every roster NPC is.
 export const pickFirst = (culture = 'germanic', gender = 'male', withSurname = true, tier = 'town') => {
-  const firstCulture = resolveNameCulture(culture);
-  const surnameCulture = culture === 'mixed' ? resolveNameCulture(culture) : firstCulture;
-  const data = NAMING_DATA[firstCulture] || NAMING_DATA.germanic;
-  const surnameData = NAMING_DATA[surnameCulture] || data;
+  if (withSurname) { const d = drawName(culture, gender, tier); return `${d.given} ${d.second}`; }
+  const data = NAMING_DATA[resolveNameCulture(culture)] || NAMING_DATA.germanic; if (culture === 'mixed') resolveNameCulture(culture); // the second name's culture, drawn as before
   const namePool = gender === 'female' ? data.femaleNames : data.maleNames;
-  const firstName = namePool[Math.floor(_rng() * namePool.length)];
-  if (!withSurname) return firstName;
-  const ratio = { thorp: 0.12, hamlet: 0.2, village: 0.35, town: 0.6, city: 0.8, metropolis: 1 }[tier] || 0.6;
-  const surnameCount = Math.max(3, Math.round(surnameData.surnames.length * ratio));
-  const surnames = surnameData.surnames.slice(0, surnameCount);
-  return `${firstName} ${surnames[Math.floor(_rng() * surnames.length)]}`;
+  return namePool[Math.floor(_rng() * namePool.length)];
 };
 
+/**
+ * (NAME FORMS BUILD 2: `pickFirst` is today's whole name from those two draws; a given name alone draws as before.)
+ * THE NAME'S TWO DRAWS are `drawName`'s, at the file's end (NAME FORMS BUILD 2, unit 4; N-20 point 9 (c)), so that no cited
+ * line moves: today's draws in today's order and number (a blend's cultures, the given name, the second name), returned apart
+ * for the maker (`people/nameMaker.js`): the given name, the second name the second draw picks, that draw's value (the maker's
+ * keyed hash reads it) and the culture whose row the maker reads ('mixed' for a blend, which has none).
+ */
 /** The CULTURAL TITLE for a role, off `NAMING_DATA[culture].titles`.
  *
  * ⚠ THIS WAS CALLED `pickLast`, the symmetric partner of `pickFirst` — and `pickFirst` really
@@ -1315,3 +1315,11 @@ export const generateSettlementName = (r = 'germanic') => {
  * `data/defenceTwinLines.js` (F10 unit 4), every twin to the byte.
  */
 export const NPC_GOAL_SIBLINGS = Object.freeze({ 'Identify the person inside the walls who is communicating with the besiegers': Object.freeze([ Object.freeze({ text: 'Identify the person inside the walls who is communicating with the besiegers', needs: Object.freeze(['walls']) }), Object.freeze({ text: 'Identify the person inside the settlement who is communicating with the besiegers', twinOf: 'Identify the person inside the walls who is communicating with the besiegers', excludes: Object.freeze(['walls']) }), ]), 'Keep unit cohesion as conscription pulls away experienced soldiers and replaces them with frightened substitutes': Object.freeze([ Object.freeze({ text: 'Keep unit cohesion as conscription pulls away experienced soldiers and replaces them with frightened substitutes', needs: Object.freeze(['soldiers']) }), Object.freeze({ text: 'Keep the defenders together as the call-up pulls away experienced hands and replaces them with frightened substitutes', twinOf: 'Keep unit cohesion as conscription pulls away experienced soldiers and replaces them with frightened substitutes', excludes: Object.freeze(['soldiers']) }), ]), 'Each experienced soldier sent to the field army is replaced by a frightened substitute who does not yet know the work.': Object.freeze([ Object.freeze({ text: 'Each experienced soldier sent to the field army is replaced by a frightened substitute who does not yet know the work.', needs: Object.freeze(['soldiers']) }), Object.freeze({ text: 'Each experienced hand called up into the field army is replaced by a frightened substitute who does not yet know the work.', twinOf: 'Each experienced soldier sent to the field army is replaced by a frightened substitute who does not yet know the work.', excludes: Object.freeze(['soldiers']) }), ]), });
+
+export const drawName = (culture = 'germanic', gender = 'male', tier = 'town') => {
+  const firstCulture = resolveNameCulture(culture); const surnameCulture = culture === 'mixed' ? resolveNameCulture(culture) : firstCulture;
+  const data = NAMING_DATA[firstCulture] || NAMING_DATA.germanic; const surnameData = NAMING_DATA[surnameCulture] || data;
+  const namePool = gender === 'female' ? data.femaleNames : data.maleNames; const given = namePool[Math.floor(_rng() * namePool.length)];
+  const ratio = { thorp: 0.12, hamlet: 0.2, village: 0.35, town: 0.6, city: 0.8, metropolis: 1 }[tier] || 0.6; const surnames = surnameData.surnames.slice(0, Math.max(3, Math.round(surnameData.surnames.length * ratio)));
+  const value = _rng(); return { given, second: surnames[Math.floor(value * surnames.length)], value, culture: culture === 'mixed' ? 'mixed' : firstCulture };
+};
