@@ -103,6 +103,91 @@ const FORMS = {
       return { form: form.split(',').map((x, i) => (i ? x : label[x] || x)).join(',') + (younger ? '; the Younger' : ''), name: `${given} ${second}${younger ? ' the Younger' : ''}` };
     };
   })(),
+  norse: (() => {
+    const d = NAMING_DATA.norse;
+    const FATHERS = d.maleNames.filter((n) => !/^(Jarl|Mimir|Jormundr|Palnatoke|Záleif|Ulfric|Heidrek|Nori)$/.test(n));
+    const MOTHERS = d.femaleNames.filter((n) => !/^(Freya|Frigg|Lofn|Sif|Edda|Nanna)$/.test(n));
+    // the genitive, simplified: a weak -i takes -a (Snorri, Snorrason); -ir takes -is (Thorir, Thorisson); a consonant's
+    // nominative -r falls (Refr, Refsson); a double n is one (Ulfhedinn, Ulfhedinsson); else -s (Bjorn, Bjornsson)
+    const stem = (n) => (/i$/.test(n) ? n.replace(/i$/, 'a') : /ir$/.test(n) ? n.replace(/ir$/, 'is') : /a$/.test(n) ? n : /s$/.test(n) ? n : /[^aeiouyáéíóúö]r$/.test(n) ? `${n.slice(0, -1)}s` : /nn$/.test(n) ? `${n.slice(0, -1)}s` : `${n}s`);
+    const son = (n) => `${stem(n)}son`;
+    const dottir = (n) => `${stem(n)}dottir`;
+    const NICK = W('the Red,the Black,the White,the Tall,the Short,the Stout,the Quiet,the Strong,the Wise,the Fair,Flatnose,Crow-beard,the Lame,the Ready,Broad-shoulders,the Peaceful,the Unruly,Wry-neck,the Swift,the Grey');
+    const TRADE = W('the Smith,the Skald,the Shipwright,the Trader,the Steersman');
+    const ORIGIN = W('the Easterner,the Islander,the Westman,of the Fjords,the Dane,the Gotlander');
+    const RULE_NICK = W('the Mighty,the Good,the Generous,the Peacemaker,the Stern,the Great');
+    return (p, b, st, k) => {
+      const given = givenOf(p.n); const woman = p.g === 'female';
+      const patro = () => (woman ? dottir(pickOf(FATHERS, k + 'f')) : son(pickOf(FATHERS, k + 'f')));
+      if (st === 'noble' && (SOVEREIGN.has(p.ikey) || /monarch/.test(p.title))) return { form: "the ruler: given and a ruler's byname, no number", name: `${given} ${pickOf(RULE_NICK, k + 'r')}` };
+      const table = st === 'noble' ? { patro: 50, nick: 50 } : st === 'country' ? { patro: 78, nick: 12, trade: 5, matro: 2, origin: 3 } : { patro: 72, nick: 13, trade: 5, matro: 3, origin: 7 };
+      const form = weighted(table, k + 'form'); let name;
+      if (form === 'patro') name = `${given} ${patro()}`;
+      if (form === 'nick') name = `${given} ${pickOf(NICK, k + 'k')}`;
+      if (form === 'trade') name = `${given} ${pickOf(TRADE, k + 't')}`;
+      if (form === 'matro') name = `${given} ${woman ? dottir(pickOf(MOTHERS, k + 'm')) : son(pickOf(MOTHERS, k + 'm'))}`;
+      if (form === 'origin') name = `${given} ${pickOf(ORIGIN, k + 'o')}`;
+      const young = form === 'patro' && st !== 'country' && roll(k + 'yg') < 0.02;
+      const label = { patro: "father's name (son, dottir)", nick: 'byname in plain English', trade: 'a trade byname', matro: "mother's name", origin: 'origin byname' };
+      return { form: label[form] + (young ? '; the Young' : ''), name: name + (young ? ' the Young' : '') };
+    };
+  })(),
+  celtic: (() => {
+    const d = NAMING_DATA.celtic;
+    const GAELIC_FATHERS = d.maleNames.filter((n) => !/^(Gareth|Gawain|Hugh|Ian|Ivor|Liam|Yves|Wulfric|Vortigen|Proinsias|Seosamh|Emmet|Patrick|Padraig|Uilliam|Uilleam|Hamish|Ultan|Nuada)$/.test(n));
+    const WELSH_FATHERS = W('Owain,Rhys,Dafydd,Gruffudd,Hywel,Madog,Llywelyn,Cadwgan,Iorwerth,Maredudd');
+    const KINDRED = W("O'Dwyer,O'Gorman,O'Halloran,O'Leary,O'Mahony,O'Meara,O'Riordan,MacBride,MacCulloch,MacEwan,MacGillivray,MacMillan,MacQuarrie,MacRae,MacSween,MacTavish,O'Kelly,O'Quinn,O'Byrne,O'Reilly,O'Daly,O'Farrell,O'Hennessy,O'Lynch");
+    const GREAT = W("O'Brien,MacCarthy,O'Connor,O'Neill,O'Donnell,MacDonald,O'Sullivan,O'Flaherty,MacNamara,MacLean,MacKenzie,MacLachlan");
+    const TRADE = { 'the smith': 'MacGowan', 'the master smith': 'MacGowan', 'the master carpenter': 'MacIntyre', 'the carpenter': 'MacIntyre', 'the priest': 'MacTaggart', 'the senior priest': 'MacTaggart', 'the senior abbot': 'MacNab', 'the abbot': 'MacNab', 'the college master': 'MacWard', 'the musician': 'MacWard' };
+    const HEREDITARY_TRADE = W('MacGowan,MacIntyre,MacWard,MacTaggart,MacPherson,MacNab,MacClery');
+    const EPI = W('the Red,the Dark,the Fair,the Tall,the Little,the Grey,the Big,the Swift,the Generous,the Quiet,the Stammerer,the Bald');
+    const houseOf = (b) => { const n = b.factions.filter((f) => f.cat === 'noble' || LORDLY_GOV.has(f.f)).map((f) => f.f)[0]; return n ? pickOf(GREAT, b.seed + '::' + n) : null; };
+    return (p, b, st, k) => {
+      const given = givenOf(p.n); const woman = p.g === 'female';
+      const father = () => { if (/^(Gareth|Owen|Ivor|Gawain|Rhiannon|Bronwyn|Gwen|Cerys|Dafydd|Rhys|Owain)$/.test(given)) return `${woman ? 'ferch' : 'ap'} ${pickOf(WELSH_FATHERS, k + 'wf')}`; return `${woman ? 'ní' : 'mac'} ${pickOf(GAELIC_FATHERS, k + 'f')}`; };
+      if (st === 'noble') return { form: "noble: given + the great kindred's name (one per noble power, shared by its kin)", name: `${given} ${pickOf(GREAT, b.seed + '::' + (p.ik === 'power' ? p.ikey : 'seat'))}` };
+      const lordHouse = houseOf(b);
+      const table = st === 'country' ? { father: 45, kindred: 20, lordkin: lordHouse ? 10 : 0, epi: 15, trade: 10 } : { father: 35, kindred: 35, lordkin: lordHouse ? 8 : 0, epi: 12, trade: 10 };
+      if (st === 'high') table.great = 25;
+      let form = weighted(table, k + 'form'); let second;
+      if (form === 'trade' && TRADE[p.title]) { second = TRADE[p.title]; form = 'owntrade'; } else if (form === 'trade') second = pickOf(HEREDITARY_TRADE, k + 't');
+      if (form === 'father') second = father();
+      if (form === 'kindred') second = pickOf(KINDRED, k + 'kin');
+      if (form === 'lordkin') second = lordHouse;
+      if (form === 'great') second = pickOf(GREAT, k + 'g');
+      if (form === 'epi') second = pickOf(EPI, k + 'e');
+      const younger = !woman && form !== 'epi' && roll(k + 'yg') < 0.04;
+      const label = { father: "father's name (mac, ní; Welsh ap, ferch)", kindred: "a kindred's name (O', Mac)", lordkin: "the town's lord's kindred (his poorer kin)", great: "a great kindred's younger child", epi: 'epithet in plain English', trade: 'a trade kindred (son of the smith)', owntrade: 'a trade kindred, his own trade' };
+      return { form: label[form] + (younger ? '; the Younger' : ''), name: `${given} ${second}${younger ? ' the Younger' : ''}` };
+    };
+  })(),
+  slavic: (() => {
+    const d = NAMING_DATA.slavic;
+    const FATHERS = W('Ivan,Pavel,Boris,Gleb,Oleg,Bogdan,Maxim,Stepan,Fedor,Gavril,Zakhar,Vladimir,Vsevolod,Danilo,Egor,Konstantin,Mikhail,Andrei,Sergei,Grigori,Nikolai,Vasili,Yuri,Timofei,Ilya,Lev,Yaroslav,Rostislav');
+    const ov = (f) => (/a$/.test(f) ? `${f.slice(0, -1)}in`.replace('Ilyin', 'Ilyin') : /[iy]$/.test(f) ? `${f.replace(/i$/, 'y')}ev`.replace('Dimitryev', 'Dmitriev') : /o$/.test(f) ? `${f.slice(0, -1)}ov` : f === 'Pavel' ? 'Pavlov' : f === 'Lev' ? 'Lvov' : `${f}ov`);
+    const ovich = (f, woman) => { const st = /[iy]$/.test(f) ? `${f.replace(/i$/, 'y')}ev` : f === 'Pavel' ? 'Pavlov' : /o$/.test(f) ? `${f.slice(0, -1)}ov` : `${f}ov`; return woman ? `${st}na` : `${st}ich`; };
+    const fem = (s) => (/(ov|ev|in)$/.test(s) ? `${s}a` : s);
+    const NICK = W('Volkov,Sokolov,Lebedev,Kozlov,Morozov,Bykov,Golubev,Komarov,Krylov,Medvedev,Smirnov,Solovyov,Vorobev,Zaytsev,Zhukov,Novikov,Tretyakov,Gusev');
+    const TRADE = { 'the miller': 'Melnikov', 'the smith': 'Kuznetsov', 'the master smith': 'Kuznetsov', 'the master carpenter': 'Plotnikov', 'the carpenter': 'Plotnikov', 'the potter': 'Goncharov', 'the master tanner': 'Kozhevnikov', 'the tanner': 'Kozhevnikov', 'the cooper': 'Bondarev', 'the master fishmonger': 'Rybakov', 'the fishmonger': 'Rybakov', 'the master weaver': 'Tkachev', 'the priest': 'Popov', 'the senior priest': 'Popov', 'the cobbler': 'Sapozhnikov', 'the brewer': 'Pivovarov', 'the master baker': 'Kalashnikov' };
+    const HEREDITARY_TRADE = W('Kuznetsov,Kovalyov,Popov,Melnikov,Plotnikov,Goncharov,Rybakov,Bondarev');
+    const SOUTH = W('Babić,Filipović,Ilić,Jovanović,Lazić,Marković,Nikolić,Petrović,Simić,Todorović,Vasić,Vuković,Antonović,Đurić,Janković,Kostić,Lukić,Matić,Kovačević');
+    const house = (k) => `${pickOf(W('Belo,Zlato,Cherno,Dobro,Krasno,Miro,Sveto,Lipo,Milo,Tiho,Zeleno,Kamen'), k + 'p')}${pickOf(W('gor,pol,dvor,mir,grad,zer,rech'), k + 's')}sky`;
+    return (p, b, st, k) => {
+      const given = givenOf(p.n); const woman = p.g === 'female'; const south = roll(b.seed + 'south') < 0.25;
+      const g = (s) => (woman ? (/sky$/.test(s) ? s.replace(/sky$/, 'skaya') : fem(s)) : s);
+      if (st === 'noble' && (SOVEREIGN.has(p.ikey) || /monarch/.test(p.title))) return { form: "the ruler: given + his father's full name (-ovich), no number", name: `${given} ${ovich(pickOf(FATHERS.filter((f) => !/a$/.test(f)), k + 'rf'), woman)}` };
+      if (st === 'noble') return { form: 'noble: given + the house in -sky (an estate\'s name; one per noble power)', name: `${given} ${g(house(b.seed + '::' + (p.ik === 'power' ? p.ikey : 'seat')))}` };
+      if (st === 'high' && roll(k + 'hi') < 0.25) return { form: "a noble house's younger child (-sky)", name: `${given} ${g(house(k))}` };
+      const table = st === 'country' ? { father: 55, nick: 30, trade: 15 } : { father: 50, nick: 30, trade: 20 };
+      const form = weighted(table, k + 'form'); let second; let label;
+      if (south && form !== 'trade') { second = pickOf(SOUTH, k + 'so'); label = "father's name, South Slavic block (-ić, the same for a woman)"; return { form: label, name: `${given} ${second}` }; }
+      if (form === 'father') { second = g(ov(pickOf(FATHERS, k + 'f'))); label = "father's name (-ov, -ev, -in; a woman's -a)"; }
+      if (form === 'nick') { second = g(pickOf(NICK, k + 'n')); label = "a nickname's son (Volkov, 'Wolf's'; a woman's -a)"; }
+      if (form === 'trade') { const own = TRADE[p.title]; second = g(own || pickOf(HEREDITARY_TRADE, k + 't')); label = own ? "his own trade's son's form (the miller's: Melnikov)" : "an inherited trade's son's form (Kuznetsov, the smith's)"; }
+      const younger = !woman && roll(k + 'yg') < 0.02;
+      return { form: label + (younger ? '; the Younger' : ''), name: `${given} ${second}${younger ? ' the Younger' : ''}` };
+    };
+  })(),
 };
 
 const make = FORMS[CULTURE];

@@ -9,7 +9,7 @@ and equal letter for letter at seating. It changes no source and no test.
 - Question (1), THE PRODUCT TODAY: closed. Measured over 1,080 births (`tools/nf-cast.mjs`, `tools/nf-read.mjs`, its
   outputs in `data/`); the readers' census (1b) and the goldens (1f) from a helper's read-only census, its key lines
   read by this seat.
-- Questions (2) and (3): GERMANIC closed whole (REPORT, SAMPLES). Next: NORSE.
+- Questions (2) and (3): GERMANIC, NORSE, CELTIC, SLAVIC closed whole (REPORT, SAMPLES). Next: LATIN.
 - Questions (4) and (5): not begun.
 
 ## FACTS A SUCCESSOR NEEDS

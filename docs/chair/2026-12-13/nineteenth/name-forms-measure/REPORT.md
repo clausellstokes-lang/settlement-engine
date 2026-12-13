@@ -12,7 +12,10 @@ Times are from `date -u`.
 |---|---|---|
 | (1) THE PRODUCT TODAY | One writer of a person's name at birth (`pickFirst`), one stored string "Given Second". The second name reads nothing of the person. No kin field: the only kin is a tie of kind 'family' whose prose names the relation after both names exist. A whole name drawn twice in one town is printed with a bracket qualifier or, on a veiled card, "the Elder"/"the Younger" by birth order. See (1). | The forms keyed by culture; the kin lines read the names; the epithet of a stranger leaves. See (5). |
 | (2) and (3): GERMANIC | Its list is today's commonest German surnames in their modern order, trades 45% of people, handed out without regard to trade; four rank words and four ornamental names of a later age. The owner's picture is RIGHT here on trades and the son's name ("Schmitz"), WRONG on a lord's name for commoners; the chair's "place and parent the largest kinds" is England's, not this culture's. | Eight forms: own or inherited trade, father's name, origin in "-er", dwelling, nickname, "von" + seat for the noble, a number for the sovereign alone, the office's name for the lord's servant; "-in" for women in the small tiers; "the Younger" in plain English. About 70 trade names to author; seats and origins by rule from the culture's own town halves. |
-| (2) and (3): NORSE to MESOAMERICAN | not yet closed (STATE's resume plan) | |
+| (2) and (3): NORSE | Every entry a son's form; every woman bears one; five common words and five garbles. Nothing implies nobility: the title does. The chair's rule (4) fails: no numbers in the age. | The father's name with "-son" or "-dottir" by rule from the given names; bynames in plain English; the ruler by a byname; "the Young". |
+| (2) and (3): CELTIC | Irish and Scottish names of a later age; four in ten lost their O' or Mac; a quarter Anglo-Norman or Lowland; no Welsh. The owner's "a lineage's name, noble or not" is MOST RIGHT here. | "mac", "ní", "ap", "ferch"; kindred names; the trade kindreds (MacGowan, the smith's son); a great kindred for the noble AND for the lord's poorer kin, an exception for the chair to rule. |
+| (2) and (3): SLAVIC | Today's commonest Russian surnames and a South Slavic block, all in the man's form for women; a dynasty. Smithson is exactly "Kuznetsov". | "-ov"/"-ova" from the father, his nickname or trade; "-sky" for the noble; the ruler by "-ovich"; one block a town; a block tag on every given name. |
+| (2) and (3): LATIN to MESOAMERICAN | not yet closed (STATE's resume plan) | |
 | (4) | not yet written | |
 | (5) | not yet written | |
 
@@ -324,3 +327,209 @@ toll-keeper "Zöllner", the bath-keeper "Bader"); G3's "-er" and G6's seat by ru
 stand (N-12 point 5 (h) goes on for them).
 
 THE SAMPLES: `SAMPLES.md`, GERMANIC, by `nf-samples.mjs --culture=germanic`.
+
+### NORSE-INSPIRED (`norse`), CLOSED WHOLE
+
+THE AGE: "Great halls and the sea, open assemblies", household leaders and law speakers beneath a chieftain or royal
+representative; its list says "Viking/Scandinavian". Read as the Viking Age and the saga age after it.
+
+THE SOURCES.
+- N-S1 (map, a re-enactors' guide): "The Bynames of the Viking Age Runic Inscriptions" (a heraldic society's
+  collection): the commonest byname was probably the father's name; bynames of look, character, trade and origin
+  beside it.
+- N-S2 (map): a university press's scholarly excerpt through the search: the father's name in the possessive with the
+  word for "son" or "daughter", now and then the mother's; Tristan Mueller-Vollmer, a dissertation on the personal names
+  of the Swedish Viking Age runestones (University of Wisconsin, 2021; 1,824 inscriptions), title and scope only.
+- N-S3 (map): Paul Peterson on Old Norse nicknames (the American Name Society's journal): their number and variety
+  richer than any other medieval Germanic society's; Diana Whaley's survey of Icelandic personal bynames (Arkiv för
+  nordisk filologi) counts "ungi", the young, among them.
+- N-S4 (map): Haakon the Young, so called against his father "Haakon the Old"; the father's saga is "Hákonar saga
+  gamla", by Sturla Þórðarson in the 1260s.
+- RECALLED: E. H. Lind, "Norsk-isländska personbinamn från medeltiden" (1920 to 1921); Lena Peterson, "Nordiskt
+  runnamnslexikon" (2007); Sweyn Estridsen (Sveinn Ástríðarson), king of the Danes 1047 to 1074, named for his mother;
+  a woman kept her own father's name in marriage (Icelandic practice); no king of the age bore a number in his lifetime,
+  the numbers being later historians'.
+- SEARCHED AND NOT FOUND: a share of bynames against fathers' names by rank.
+
+(2) THE CONVENTIONS. Every rank alike: a given name, and, to tell a person apart, the father's name in the possessive
+with "son" or "daughter" (N-S1, N-S2); a byname of look, character, trade or origin beside it or in its place, borne
+most by the great (N-S3; a king is known by his byname). No family name and no house name worn as a person's name. The
+mother's name now and then (N-S2; RECALLED Sweyn Estridsen). A father and a son of one name are told apart already by
+the son's father's name; "the Old" and "the Young" where needed (N-S4). No second given name.
+
+THE OWNER'S CLAIMS, JUDGED. Middle name: RIGHT, none. "Jr." and numbers: WRONG here, "the Young" (N-S4), no numbers in
+the age (RECALLED). No last name: RIGHT, none hereditary, though a father's name was near universal (N-S1). A nobility
+lineage's name: WRONG here. The trade's name: RARE here, a byname among others (N-S1). Smithson: WRONG here, the son's
+name is made of the father's given name, not his trade. THE CHAIR'S ANSWER: its Norse line ("a given name and the
+father's name, with nicknames") holds (N-S1 to N-S3). ITS RULE (4) FAILS HERE: no number for the head of a ruling house;
+the ruler's mark is a byname. THIS SEAT'S OWN MEASURE (1d) OVER-READ "a king's son" as implying nobility: Haraldsson and
+Olafsson are any Harald's and Olaf's sons; nothing in a Norse name implies nobility, the title does ("Jarl", which
+stands, N-12 point 5 (e)).
+
+(3) THE TABLE. The language's own shape for the father's name ("Eiriksson", "Thorvaldsdottir"; a table knows "-son"
+and the Icelandic "-dottir" without a gloss), spelt plain (no ð or þ); the byname in plain English ("the Red",
+"Flatnose"), as a table knows "Erik the Red".
+
+| form | parts | reads | a woman's |
+|---|---|---|---|
+| N1 FATHER | given + father's given name, genitive + "son" | the parent, drawn from the men's list | + "dottir" ("Gudrun Thorvaldsdottir"); kept in marriage |
+| N2 BYNAME | given + a byname in plain English ("Ketil Flatnose", "Ulf the Quiet") | the person | the same |
+| N3 MOTHER | given + mother's name + "son"/"dottir" | the parent | the same |
+| N4 TRADE OR ORIGIN | given + "the Smith", "the Skald", "the Easterner", "of the Fjords" | the trade or a home elsewhere | the same |
+| N5 THE RULER | given + a ruler's byname ("the Mighty", "the Good"), no number | the seat | the same |
+
+| standing (Norse) | N1 | N2 | N3 | N4 |
+|---|---|---|---|---|
+| noble | 50 | 50 | | |
+| the ruler | | N5 | | |
+| middling and high | 72 | 13 | 3 | 12 |
+| countryfolk and labourers | 78 | 12 | 2 | 8 |
+
+BY THE TOWN'S SIZE: one table; a thorp's people are told apart by their fathers. THE MARK OF A GENERATION: "the Young"
+on about one man in fifty of the middling and noble whose father's name is his own; no number anywhere. THE NOBLE
+PAIRING: no form implies nobility; the title does; nothing to hold. THE DATA. SERVE: the men's list as N1's fathers and
+the women's as N3's mothers, by a genitive rule (a weak -i takes -a, Snorrason; -ir takes -is; a consonant's -r falls,
+Refsson; else -s); today's 67 sons' names become needless as a list (the rule makes them, and the daughters'). LEAVE:
+five common words (Knarrarsson, Drengsson, Ulfheðnarson, Raudsson, Vargsson) and five garbles (Magnrsson, Hrollasson,
+Lifolfsson, Nidudsson, Halfdarson). AUTHOR: about 40 bynames in plain English (no famous king's: not "Bloodaxe",
+"Fairhair", "Forkbeard", "Ironside"); about 10 trade and origin bynames; about 6 rulers' bynames. FOR N-12 POINT 5 (h),
+seen in the samples: given names of goddesses (Freya, Frigg, Sif, Idun, Lofn), a title (Jarl), another world's (Walpurga,
+Oswald) and a garble (Jörunnaek).
+
+THE SAMPLES: `SAMPLES.md`, NORSE.
+
+### CELTIC-INSPIRED (`celtic`), CLOSED WHOLE
+
+THE AGE: "Kin districts and open assemblies", kin groups, oath relationships, learned mediators and an assembly
+dividing authority, sacred enclosures and groves; its list says "Irish/Welsh/Scottish". Read as Gaelic Ireland and
+Scotland and native Wales before the Normans, with the hereditary kindred names of the eleventh and twelfth centuries.
+
+THE SOURCES.
+- C-S1 (map): the Irish state's genealogy site, an "Irish Roots" newspaper column, a Maynooth University paper and a
+  Cambridge department's teaching handout, through the search: Ireland among the first in Europe to keep hereditary
+  surnames, some from the early 900s, the noble kindreds in the late tenth and early eleventh centuries, general in the
+  eleventh and twelfth; "O'" from "ua", grandson, later descendant; "Mac", son. A genealogy wiki's guide: a woman's forms
+  "Ní" and "Nic", from "iníon Uí" and "iníon Mhic".
+- C-S2 (map): encyclopaedia pages on Welsh surnames: a baptismal name joined by "ap" or "ab" (son of) or "ferch"
+  (daughter of) to the father's; in 1292 48 per cent of Welsh names patronymic, over 70 in some parishes; other names
+  from nicknames ("Dafydd Goch", David the Red), rarely from trades; fixed among the gentry under Henry VIII, the
+  countryside keeping patronymics into the early nineteenth century.
+- RECALLED: Edward MacLysaght, "The Surnames of Ireland" (1957; 6th ed. 1985); George F. Black, "The Surnames of
+  Scotland" (1946), with the Highland tenants who took their chief's surname, a later practice; T. J. Morgan and Prys
+  Morgan, "Welsh Surnames" (1985), with "Fychan" (Vaughan), the younger; the Gaelic trade kindreds: Mac Gabhann
+  (MacGowan), the smith's son; Mac an tSaoir (MacIntyre), the craftsman's; Mac an Bhaird (Ward), the bard's; Mac an
+  tSagairt (MacTaggart), the priest's; Mac an Phearsúin (MacPherson), the parson's; Irish "Óg", the young.
+- SEARCHED AND NOT FOUND: the early form "ingen" (daughter of) in a source of this session; any share by rank.
+
+(2) THE CONVENTIONS. THE GREAT: the given name and the kindred's name of descent from a famous ancestor ("Ua Briain",
+O'Brien), borne by the whole kindred; the chief of the name styled by it alone (RECALLED). THE FREE AND THE COMMON: the
+father's name with "mac" (Irish, Scottish) or "ap" (Welsh), and, as the kindred names spread, the kindred's name
+(C-S1, C-S2); a nickname of colour or build (C-S2); the hereditary learned and craft families named for their craft
+(RECALLED). BY SEX: a woman is "her father's daughter" ("ní", "ferch"), and keeps it in marriage. A PARENT AND A CHILD
+OF ONE NAME: "Óg" and Welsh "Fychan", the younger (RECALLED). No second given name; no number.
+
+THE OWNER'S CLAIMS, JUDGED. Middle name: RIGHT, none. "Jr." and numbers: WRONG; "the Younger" ("Óg", "Fychan").
+No last name: HALF RIGHT, the father's name was the rule and the kindred's name spread from the eleventh century. A
+NOBILITY LINEAGE GIVES A LAST NAME, NOBLE OR NOT: MOST RIGHT HERE of any culture: a kindred's name was borne by all its
+kin, the poor branches with the rich, and later the Highland tenants took the chief's (RECALLED Black). The trade's name:
+RIGHT AS A KINDRED, and Smithson RIGHT: "MacGowan" is the smith's son. THE CHAIR'S ANSWER: "in a clan's country anyone
+might bear the clan's" holds for kin and, later, tenants; its rule (3) needs this culture's exception below.
+
+(3) THE TABLE. The language's own shape for "mac", "ní", "ap", "ferch" and the kindreds' "O'" and "Mac" (a table knows
+"Mac" and "O'" without a gloss; "ní" and "ferch" read with the father's name beside them, the owner's to strike for
+"daughter of"); epithets in plain English.
+
+| form | parts | reads | a woman's |
+|---|---|---|---|
+| C1 FATHER | given + "mac" + father ("Eochaidh mac Rory"); a Welsh-named person "ap" ("Owen ap Dafydd") | the parent | "ní" ("Clothra ní Murdoch"), "ferch" |
+| C2 KINDRED | given + a descent kindred's name ("Sorcha O'Reilly", "Clíodhna MacQuarrie") | the kin group | the same |
+| C3 THE LORD'S KIN | given + the town's noble kindred | the house, by descent | the same |
+| C4 TRADE KINDRED | given + the craft's kindred (MacGowan, MacIntyre, MacWard, MacTaggart) | the card's own trade where its face has one; else an inherited craft | the same |
+| C5 EPITHET | given + "the Red", "the Dark", "the Little" | the person | the same |
+| C6 NOBLE | given + a great kindred (O'Brien, MacCarthy, O'Neill, MacDonald) | the house: one per noble power, its kin sharing it | the same |
+
+| standing (Celtic) | C1 | C2 | C3 | C4 | C5 | C6 |
+|---|---|---|---|---|---|---|
+| noble | | | | | | all |
+| high | 35 | 35 | 8 | 10 | 12 | +25 (a great kindred's younger child) |
+| middling | 35 | 35 | 8 | 10 | 12 | |
+| countryfolk and labourers | 45 | 20 | 10 | 10 | 15 | |
+
+C3 only where the town holds a noble power. THE MARK OF A GENERATION: "the Younger" (plain English for "Óg") on about
+one man in twenty-five. No number. THE NOBLE PAIRING: implies nobility, a great kindred's name (C6), borne by the noble
+standing, by a quarter of the high, AND BY THE LORD'S OWN POORER KIN in his town (C3, about one in ten of the rest):
+THIS CULTURE'S EXCEPTION to "never a labourer", by descent and never by chance, the chair's to rule. THE DATA. SERVE:
+the 20 descent names with their prefix (C2) and the 15 great kindreds (C6, less the three that are a later world's);
+the men's list as C1's fathers. CHANGE POOL: eight of the 28 names that dropped their prefix take it back for C2
+(O'Kelly, O'Quinn, O'Byrne, O'Reilly, O'Daly, O'Farrell, O'Hennessy, O'Lynch); the rest LEAVE (an English spelling of
+a later age). LEAVE: the 25 Anglo-Norman and Lowland names (Fitzgerald, Burke, Gordon, Drummond ...), another world.
+AUTHOR: about 7 trade kindreds; about 12 epithets; a short Welsh block, about 20 fathers' and children's names
+(today's list holds a handful). FOR N-12 POINT 5 (h), seen in the samples: given names of gods (Nuada, Tailtiu,
+Tlachtga) and modern names (Saoirse, Liam).
+
+THE SAMPLES: `SAMPLES.md`, CELTIC.
+
+### SLAVIC-INSPIRED (`slavic`), CLOSED WHOLE
+
+THE AGE: "Timber compounds and common land, between river and forest": communal assemblies, household elders,
+service elites, princely or appointed officers, tribute and estate obligations; its list says "Eastern
+European/Russian". Read as the Rus' principalities and Muscovy, with the South Slavic lands as a second block.
+
+THE SOURCES.
+- SL-S1 (map): an encyclopaedia's "Eastern Slavic naming customs" through the search: a given name; a patronymic from
+  about the tenth century; family names made from the patronymic in the late fifteenth or early sixteenth; name and
+  patronymic for the noble, the wealthy and the respected; "-ov", "-ev", "-in" are possessive endings.
+- SL-S2 (map): M. M. Bentsianov's study of fourteenth- to sixteenth-century Russian documents ("Voprosy onomastiki",
+  2023), through the search: the lesser descendants of boyar and princely families took the shortened patronymics in
+  "-in" and "-ov" in their private acts; genealogy pages: the peasants took family names only after serfdom ended in the
+  later nineteenth century.
+- RECALLED: Boris Unbegaun, "Russian Surnames" (1972); the full patronymic "-ovich" as a mark of rank in Muscovy, the
+  shortened "-ov" ("Ivan Petrov", Peter's son) for lesser men; princely family names in "-sky" from their lands
+  (Shuisky, Obolensky) from the fifteenth century; "Bolshoy" and "Menshoy", the elder and the younger, for two sons of
+  one name; South Slavic "-ić", a son's form become hereditary.
+- SEARCHED AND NOT FOUND: Unbegaun's text; any share by rank.
+
+(2) THE CONVENTIONS. THE GREAT: a given name with the full patronymic ("Yaroslav Vladimirovich"); the princely and
+boyar families with a family name in "-sky" from their land, from the fifteenth century (RECALLED). THE MIDDLING AND
+THE COMMON: a given name and the shortened patronymic in "-ov", which hardened into a family name, early in the towns
+and late in the villages (SL-S1, SL-S2); the father's nickname or trade could stand for his name (Volkov, "Wolf's";
+Kuznetsov, "the smith's"). BY SEX: a woman's "-ova", "-eva", "-ina" and "-ovna"; a wife known by her husband's.
+A PARENT AND A CHILD: told apart by the patronymic; "the Elder" and "the Younger" for brothers of one name. No number in
+life; no second given name.
+
+THE OWNER'S CLAIMS, JUDGED. Middle name: RIGHT for most; the great's patronymic is a second element, not a second
+given name. "Jr." and numbers: WRONG. No last name: RIGHT for the commons of the age (SL-S2). A nobility lineage's name:
+WRONG; the "-sky" was the house's own. THE TRADE: RIGHT, and SMITHSON RIGHT EXACTLY: "Kuznetsov" is the smith's son.
+THE CHAIR'S ANSWER held where it spoke; its rule (4) fails here as for the Norse: the ruler is known by his father.
+
+(3) THE TABLE. The language's own shape ("-ov", "-ova", "-ovich", "-sky"), known to a table without a gloss.
+
+| form | parts | reads | a woman's |
+|---|---|---|---|
+| SL1 FATHER | given + father's name in "-ov", "-ev", "-in" ("Mikhail Stepanov") | the parent | "-ova", "-eva", "-ina" ("Olia Fedorova") |
+| SL2 NICKNAME'S SON | given + a nickname's "-ov" ("Volkov", "Sokolov") | the father's byname | the same in "-a" |
+| SL3 TRADE'S SON | given + the trade's "-ov" ("Melnikov", the miller's) | the card's own trade where its face has one; else an inherited trade | the same in "-a" |
+| SL4 NOBLE | given + the house in "-sky" ("Zlatogorsky") | the house: one per noble power, from the culture's place halves | "-skaya" |
+| SL5 THE RULER | given + the full patronymic ("Yaroslav Vladimirovich") | his father | "-ovna" |
+| SL6 SOUTH BLOCK | given + an "-ić" name ("Petrović") | the father, hereditary | the same |
+
+| standing (Slavic) | SL1 | SL2 | SL3 | SL4 | SL5 |
+|---|---|---|---|---|---|
+| noble | | | | all | the ruler |
+| high | 50 | 30 | 20 | +25 (a noble house's younger child) | |
+| middling | 50 | 30 | 20 | | |
+| countryfolk and labourers | 55 | 30 | 15 | | |
+
+BY THE TOWN: one block a town, by its seed: East Slavic three in four, the South Slavic block (SL6 in place of SL1 and
+SL2) one in four. THE MARK OF A GENERATION: "the Younger" on about one man in fifty. THE NOBLE PAIRING: implies
+nobility, "-sky" and the full "-ovich" (SL4, SL5); borne by the noble standing and a quarter of the high; Romanov, a
+dynasty, leaves. THE DATA. SERVE: the list's 31 fathers' names and 22 nicknames as SL1 and SL2 (each with its "-a"
+form by rule), its 5 trade names as SL3, its 30 "-ić" names as SL6 (less Hadžić, a faith's word, and Horvat, a people's).
+CHANGE POOL: Zhukova (a woman's form) folds into Zhukov's rule. LEAVE: Romanov (a dynasty); Vinogradov (a clergy school
+name of a later age); Kovalyov or Kovalev (one spelling). AUTHOR: the "-a" rule; about 15 trade sons' names (Melnikov,
+Plotnikov, Goncharov, Kozhevnikov, Bondarev, Rybakov, Tkachev); "-sky" by rule from the culture's place halves; the
+"-ovich" rule; A BLOCK TAG ON EVERY GIVEN NAME (East, South, West), since the given list mixes Russian, Serbian, Czech
+and Polish (Wojciech, Uglješa, Vaclav beside Ivan) and a person's two names should come of one block. FOR N-12 POINT 5
+(h): "Jordanka", a woman's name, on the men's list; "Guido" and "Timur", another world's.
+
+THE SAMPLES: `SAMPLES.md`, SLAVIC.
