@@ -6401,3 +6401,69 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     - (b) The chair's four messages of this hour that bear the label 16:17 UTC (to JOIN MEASURE 1, DOORS 26, NAMES
       ROWS BUILD 5 and LISTS CHECK 2) were sent at 16:15 to 16:16 UTC by the clock. Rule 29: the label is read from
       the clock when the message is written.
+
+- **N-52 THE ENGINE'S BUILDER AND THE JOINER SEATED; THE NAMES' ROWS' BUILDER CLOSED; THE SAVE'S CURE ACCEPTED; THE
+  EXPORTS' SIX ROWS RULED; THE TABS' READER'S TWO FINDS RULED (written 16:29 UTC on 2026-12-13).**
+  - 1. SEATED at 16:26 UTC, each on the record at `c2c18ce72401`: ENGINE STEP 14 (`session_01FbPLbdQZfWDRq72Dxk3jdd`),
+    within the fourteen; FIFTH JOIN 1 (`session_01FbPLbeFCsC3K9axAyFRJck`), on a reading of 16:18 UTC under the
+    chair's first line. Both AMONG THE SIX.
+  - 2. NAMES ROWS BUILD 5 CLOSED `BUILT 5e7a81739e10` at 16:26 UTC, at its line. READ BY THE CHAIR at 16:27 UTC: the
+    session idle with nothing unpushed; the lane by name at that commit.
+    - (a) THE BINDING OF N-49 POINT 3 (`82160ecc2f`), THE DIFF READ: one import and one line, test-side, as signed;
+      the walker's hits outside the names' three files 5429, their digest equal. THE ABBESS'S TWO KEYS (`1f52499086`):
+      in Mesoamerican-inspired towns "the abbess" and "the senior abbess" print "the head priestess", where they
+      printed "the head nun". The field of the abbess's unit: 14 lines in 3 towns.
+    - (b) UNIT 4, THE SIX'S COLUMNS (`cff1b7bb1c`), ACCEPTED: test-side data alone, every cell waiting, nothing
+      printed anew; the field over 192 births shows no line of the six moved. Each cell names the entry that ruled it;
+      the Germanic-inspired 13 held words wait as HELD.
+    - (c) NAMED BY THE SEAT: the door's comment still says the six print as today, a row for the names' builder. FOR
+      THE JOIN: the Mesoamerican-inspired role words travel with the cultures' honorific cells.
+    - (d) ITS RESUME PLAN starts the six's rows with the Latin-inspired. NO SUCCESSOR BEFORE THE RESET: the cultures'
+      rows come after the first four of the owner's order.
+  - 3. ENGINE-CURE 17, THE CURE ACCEPTED (`eabf5668c6`, arms `79f79f91fb` and `3936921a1e`), THE DIFF OF ITS FOUR
+    FILES UNDER `src/store` READ WHOLE BY THE CHAIR.
+    - (a) OLD BESIDE NEW, for the owner. Old: a page signed out by another device, then signed back in on the DM
+      Screen or the generate page, saved its entries over a change the other device had made, and said nothing. New:
+      at the return the page reads the stored save once; where it changed, the stored town is shown, the entries are
+      refused and said in the page's own sentence, and after "Review again" they are applied with the other device's
+      change kept.
+    - (b) N-48'S CONDITION HOLDS: where the read fails, nothing is applied or written and the entries stay; each
+      page's sentence ("Those entries could not be applied. They remain here for review." and "Nothing was applied.
+      The changes remain here for review.") is true of that. No new word; nothing stored; nothing under `supabase`.
+    - (c) NAMED, NOT BUILT: the DM Screen says the entries remain for review and offers no "Review again" of its own.
+      It is the base's own gap, reached now by one more road: a row for the lane's one reader.
+  - 4. THE EXPORTS' SIX ROWS, RULED (EXPORTS CHECK 1's `FOR-THE-BUILDER.md` at `d181eadc9`, read by the chair).
+    - (a) X3 and X4, "re-judged as your campaign goes on": A MEASURE FIRST. If an event a person can apply at the
+      table today moves the row, the sentence is true and LEFT. If the pulse alone moves it, the clause leaves while
+      the Realm's door is closed, where the words are made, on the page and in the PDF alike.
+    - (b) X5, the contents' note: LEFT; it labels the town's own state.
+    - (c) X6, the picker's line for the Campaign State variant: IT IS OF THIS READING. The closed things leave the
+      line while the Realm's door is closed, and the line then says what the variant prints for a town made today,
+      read first by the builder; today's line returns when the door opens. The variant's name is LEFT, and so is X19,
+      a name in a file.
+    - (d) X12, the line on linking settlements: it follows the doors' measure of whether a person can link today; if a
+      person can, it is a true instruction and LEFT.
+    - (e) S1 is cured with these rows, ordered by its letter. THE BUILDER is the doors' lane's next, briefed at DOORS
+      26's close.
+  - 5. TABS CHECK 2, TWO FINDS BY MESSAGE (16:18 and 16:19 UTC), RULED BY MESSAGE at 16:27 UTC. U10 FIND 1: OPEN. U2
+    STEP (iii) FIND: OPEN. By the page's guarantee (N-16) A CURE OF EACH IS OWED BEFORE THE TABS' LANE JOINS, built by
+    that lane's next builder, each ordered by its letter and red first on the reader's case. Nothing of where is in
+    any file.
+  - 6. LISTS CHECK 2, THE NORSE-INSPIRED MEN'S LIST (`5615fbc468`): SIGNED BY POINTER to the reader's own table, read
+    whole by the chair. 100 read, 61 stand, 8 not found and not moved; 31 marked to leave.
+    - (a) INDEX 46 STANDS and its swap is not built: its first bearer found reigned from about 1079, and by the
+      chair's reckoning such a man was born within the age. 30 swaps are built, with the cultures' next brief.
+    - (b) The swaps the reader marks as borne by one man alone, and the nine standing names it marks, join the guard's
+      list.
+    - (c) N-25 POINT 4 (f) IS CORRECTED BY NAME, on the reader's search: "Idun" is a woman's name of the age. In the
+      women's list its cell stands; of its two spellings one is kept.
+  - 7. JOIN MEASURE 1, UNIT 3, THE OVERLAPS (`a791a60c98`). Of 780 pairs of the 40 product lanes, 245 share a file.
+    Named pairs, by files outside `docs` that both change and that differ: the engine's and the staple's 4; the
+    cultures' and the names' rows' 21; the names' and the names' rows' 11; the name forms' and the cultures' 9. The
+    look's lane f2 and the houses' differ from each of the six in 20 to 32 files, since the trunk holds the look's own
+    lane at an older commit. Merged alone onto the fourth join, 26 of the 28 named lanes merge clean; the sign-in's
+    and the figures' conflict. The order's next part waits for the measure's last unit and the joiner's word on the
+    trunk.
+  - 8. THE COUNT: twelve seats and the two helpers, fourteen. N-51 named FIFTH JOIN 1 the fifteenth; NAMES ROWS BUILD
+    5 had closed before the joiner was seated, so the count did not pass fourteen. No seat is added before the reset
+    but the veil's reader in its builder's place.
