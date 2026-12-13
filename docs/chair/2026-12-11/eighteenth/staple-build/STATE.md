@@ -59,6 +59,65 @@ git rev-parse HEAD at seating: 49baf6563517557086f74071bb7d5280e4c97bb8
   by name to the union of the two runs at `f3d46d56e` (53) LESS TWO TURNED GREEN BY THE CURE: `foodExports` (line 74)
   and `economicsChainStateUnderCrisis`'s famine case (`rw3-thorp-famine-1`: its grain card reads Impaired again, the
   chain standing). No red is new.
+- Pushed `8459ead26` (the hook's three gates exit 0). ITS FIRST PUSH WAS REFUSED by the type ratchet (`economicState.js` +1:
+  `storedStapleOf` returns `object`, so `.need` did not type); cured by a type cast on the same line, no behaviour moved,
+  the tests green and the plant red again (sha256 `084e9616a558437e`), and the commit, never pushed, amended.
+
+## THE CLOSE (15:54 UTC)
+
+- At my line, by my own estimate (about 260,000; the next unit would cross 350,000 with its close): K4 not begun.
+- STAPLE BUILD 9 BUILT `8459ead26`: the base; N-43's card with no house (`f3d46d56e`); K3 proposal 1 (`8459ead26`);
+  this close. Nothing unpushed once this close's commit is on the remote.
+
+## FOR THE OWNER'S SIGNING (STAPLE BUILD 9)
+
+- LAYOUT, no word changed (N-43): the "Via" label no longer prints over nothing on the Economics tab and in the ledger
+  (24 cards in 12 births).
+- K3's card, a card that comes back (`r2r-hamlet-40` and 4 more): "Grain & Bread · Food security · ✓ Running · From:
+  Grain fields · Outputs: Grain surplus, Agricultural surplus, Bulk food exports".
+- No golden taken again; no holder pinned again; no stored key added. Golden rows unit 5 adds beyond the 49 so far: K2's
+  12 (K3 none; the card with no house is no generated record).
+
+## FOR THE JOIN
+
+- `src/generators/computeActiveChains.js`: this lane changes lines 174 (the signature, `grainWithheld` last) and 302
+  (the grain chain's gate), each in place, and no other line. K4 (next) will change the outputs' filter (line 369 at
+  `8459ead26`) and nothing else there.
+- The chain card's "Via" line (N-43): changed in `src/components/new/tabs/EconomicsTab.jsx` (lines 200 and 203) and
+  `src/components/organic/proving/EconomicsLedger.jsx` (line 204). Named, not built, none hanging a label: the
+  Compendium's `SupplyChainsPanel.jsx :: ChainRow` (houses as nodes, no label) and the look sample `LookEconomics.jsx`
+  (it reads a saved page's runs).
+
+## RESUME PLAN (STAPLE BUILD 9, written at its close, 15:54 UTC)
+
+A successor starts here alone: COMMON, its own start file on the record, this section, STAPLE BUILD 8's section below
+(THE CHAIR'S RULING OF THE TABLE, its RESUME PLAN point 1 (b) to (f)), and STAPLE BUILD 7's RESUME PLAN points 3 to 5
+(set-up, the tree that withdraws nothing, the tools). FIRST read the record for N-41 point 3, N-43 point 6 and every
+newer entry naming the staple.
+0. DONE AND PUSHED: as THE CLOSE lists. THE NAMED TESTS are 127 files (STAPLE BUILD 8's list; `grep` recipe in STAPLE
+   BUILD 7's RESUME PLAN point 3 with `stapleWithheldPageReads`); THE HOST FILES are the 98 files of `tests` that name
+   `EconomicsTab` or `EconomicsLedger` (`chainCardNoHouse` among them). Run the 224 of both lists in one background run
+   (about 15 minutes). Their reds at `8459ead26` are 51 by name: the base's 32 named and 28 host reds, less the 7 in both,
+   less `foodExports` and `economicsChainStateUnderCrisis`'s famine case, now green.
+1. NEXT, EACH SIGNED KIND NOT BUILT, in this order, each red first, a commit with a plant, proved over the 1,245 by cause
+   (`tools/u7-whole-record.mjs dump` of the previous commit's tree and the cure's, `compare`; the moved births by
+   `tools/u7-page-reads.mjs <cure-tree> <previous-tree> <moved.json> <out.json>`), its section in `U9-PROOF.md`:
+   (a) K4 (N-41 point 3 (b)): "Baked goods" leaves a chain's outputs where the Bakers are withheld (20 births; among them
+       `r2r-city-42`, `r2s-indebted-city-0`), BY THE DOOR THAT DROPS AN OUTPUT TIED TO AN ABSENT HOUSE (the outputs'
+       filter, `computeActiveChains.js` line 369). NONE OF THE THREE CHAINS DECLARES `outputsRequiringProcessor`, and
+       the Bakers are no processor of the grain chain: the seat's reading is a guard beside that filter, handed the
+       withheld rows (as K3's are), that drops an output whose working house (`GOOD_WORKING_HOUSES`, same file) a
+       withheld row is and no live house is. Read that against N-41's words before building; if the chair's "door"
+       means the data field, it is a STOP with both readings.
+   (b) The river mills' chain (N-41 point 3 (c), N-43 point 6 (c)): `r2s-wartime-city-3`'s stored list already names
+       the Sawmill and its card is unchanged; "Flour and meal" leaves the stored outputs only, by (a)'s guard (its
+       working house the grain mill). If (a) cures it, say so in (a)'s proof and build nothing more.
+   (c) K5, (d) K6, (e) K8: as STAPLE BUILD 8's RESUME PLAN point 1 (d) to (f) and N-41 point 3 (d) to (f).
+2. THEN K10 and K11 read and said, not built; THEN the goldens ONCE, every row named by file with its count, old beside
+   new, for the chair's signing (the 49, K2's 12, and what the signed kinds add); the engine's lane only at the chair's
+   word; then the huller, a measure first.
+3. TOOLS AND SCRATCH: the scratch trees under the scratchpad are lost with this session. A field render of the two
+   hosts (old beside new in one process) was a scratch test importing both versions; rebuild it if a host changes.
 
 ---
 
