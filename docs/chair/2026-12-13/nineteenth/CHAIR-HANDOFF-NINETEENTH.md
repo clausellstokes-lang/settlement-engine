@@ -118,3 +118,32 @@ They stand until an entry here rules otherwise.
     before its seat sits, and the first paragraph's end lets the seat check that it reads the right one. SERVER-VEIL
     23's message carries no particular of any find.
   - 5. THE COUNT IS SIX, the owner's cap (N-1 point 2). THE QUEUE stands as N-1 point 7 orders it.
+- **N-3 PUSH 2 LANDED; ASIAN MEASURE 1'S BASE HELD; TWO READERS BRIEFED AHEAD OF THEIR PLACES (written 03:24 UTC on
+  2026-12-13).**
+  - 1. PUSH 2 LANDED at 03:20 UTC: the record's remote equal to its head at `fce1ab9801bd65735261fd1da9d8659b76632b34`
+    (N-2). The hook exited 0.
+  - 2. ASIAN MEASURE 1'S FIRST MESSAGE (queued 03:19:18 UTC; it asks nothing): it holds its seating message; the South
+    Asian lane, the record and the staple's lane read by name, each equal to its seating message; its branch absent on
+    the remote and made at `201d400cd7`, clean, the history deepened. Next it reads the first measure's report whole
+    and runs its tools again on its base.
+  - 3. TWO READERS BRIEFED AHEAD, so that neither waits on a start file when its place frees (the standard's rule 22:
+    briefs are kept ahead of need). Neither is seated.
+    - SERVER-VEIL CHECK 4, the fourth veil reader: `prompts/START-SERVER-VEIL-CHECK-4.txt`, by pointer to the third
+      reader's start file and BY GUARANTEE ALONE. It reads every cure of SERVER-VEIL 21 and 22 against the guarantee
+      the lane's STATE words for it, on its own cases first; the builders' arms stand in for the third reader's cases,
+      which went by message and did not pass between accounts. It sits in the place SERVER-VEIL 23 frees, once that
+      seat closes BUILT with the proofs whole.
+    - LOOK PEOPLE CHECK 1, the security reader of the people's twin: `prompts/START-LOOK-PEOPLE-CHECK-1.txt`, BY
+      GUARANTEE ALONE. Its guarantees are the record's four public sentences (E-70 point 7 (f) and E-83 point 9 (c));
+      it reads the twin and the live People tab against them by execution, on its own cases. This chair holds no
+      particular of the earlier finding and gives none. It sits in the next place that frees after the owner's words
+      are served.
+  - 4. THE ORDER OF PLACES AS THEY FREE, which amends N-1 point 7:
+    - ASIAN MEASURE 1's place goes to the East Asian builder, once the measure's units are ruled, as SOUTH ASIAN BUILD
+      1 took its own measure's place: the owner's word goes first;
+    - SERVER-VEIL 23's place goes to SERVER-VEIL CHECK 4;
+    - the first other place goes to LOOK PEOPLE CHECK 1;
+    - a builder that closes at its line with units left is followed by its successor on its own lane, ahead of the
+      readers of the queue's tail;
+    - then the reader of the DM's first page without the AI layer, and the site's backlog.
+  - 5. THE COUNT IS SIX.
