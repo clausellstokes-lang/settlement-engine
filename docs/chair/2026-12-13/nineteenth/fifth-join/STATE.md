@@ -152,7 +152,14 @@ UTC on `d088e61b96`).
    `tests/build/vendorPdfLazy.test.js`'s functions (FIFTH JOIN 1's figures are the base's and merge 5's). One heavy run
    at a time, each to its own log, the turn kept by foreground waits under ten minutes; `tests/lint` alone took 22
    minutes. Read the reds by file against FIFTH JOIN 1's table and the merge rows above.
-4. NOT BEFORE A LATER ENTRY NAMES IT BY SHA: `lane/join-cures-2026-12-13` (N-66 point 1 (d), N-74 point 5).
+4. NAMED BY N-78 point 4 (the chair's message of 20:15 UTC; the record at `9d5dd7617cc9`), NOT REACHED BY THIS SEAT, which
+   stood at its line: (b) FIRST, `lane/join-cures-2026-12-13` at `4b18dda21e6e8ce6e3bfe162cc8056c52ce70031` (JOIN CURES 1,
+   BUILT 20:02 UTC; read it by name first; its STATE's part FOR THE JOINER binds the merge); after it, say the tip in one
+   line: JOIN CURES 2 is cut there. (c) THEN the one set of runs of point 3, the reds as ONE TABLE BY FILE, each classed;
+   by N-77's release bar nothing is cured, only classed; a red JOIN CURES 1's unit 7 classed (13 files in its STATE) is
+   named by that class and not measured again; held for the one signing, not a cure: `domainAnyCastBaseline` (four new
+   files, 89 holes), the engine step's held rows, the base's own reds. Read N-77 points 1 and 2 first. Merge 6 is READ by
+   N-78; its reds go to JOIN CURES 2; `safetyReaderBytes` is named for the one signing.
 5. The chair's rulings of this seat: N-73 (merge 3 held; its two reds classed; `tests/architecture/` in the runs); N-74
    (merge 4 held, its reds classed; the kit's two files ruled; the measure ruled). The reds this seat added to the
    table and sent: merge 6's two of the doors', the people's three manifest rows, merge 7's 23 anchors of the frame.
