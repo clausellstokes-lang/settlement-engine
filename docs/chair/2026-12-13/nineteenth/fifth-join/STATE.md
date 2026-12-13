@@ -32,16 +32,54 @@ equal to its named sha. Sent to the chair at 18:50 UTC.
 | `tests/domain/supplyLineWord.test.js` | (8) "On a substitute" 38 to 39 | THE MEETING'S, as at merge 2 (f2 with the engine step) |
 | `tests/ui/supplyLineWordSurfaces.test.jsx` | 3, its clock | THE LOOK'S, NAMED, as at merge 2 |
 
+| 4 | the people's, `lane/dossier-look-people-2026-12-12` | `c1910a800d4eeeb480a64a8ef4958dd2c21297b8` (read by name at 19:16 UTC: equal) | `d088e61b96734f7ffdc051abf0f5b7b75df47901` | 20 FILES. (a) by N-60 point 1 (a): `tests/design/lookOrder.test.js`, 2 hunks, the same anchor hunks as merge 3, the joined tree's side taken; the file then equals the joined tree's copy (`organicInfoPill`, `organicVerb` and `supplyLineWord` no longer conflict: merge 3 settled them). (c): `src/components/organic/samples/look/registry.jsx` and `tests/design/organicSamples.test.js`, the houses' Power block against the people's roll block, each side only adding rows: both kept, the houses' first; each side's closing function and imports stand; the drift guard reads the list green. (a) by N-56 point 3 (b): 17 minted pages, the lane's side, then minted again: 16 EQUAL THE JOINED TREE'S OWN COPIES and `index.html` adds the people's four lines alone; the merge adds the people's four pages; the drift guard green. The commit hook changed nothing | 27 files by name, 19:17 to 19:26 UTC: the 7 test files the merge changes, the people's named set (LOOK PEOPLE's gates: the voices' seven, the walkers that name the twin, the design tests), `lookOrder`, the two walkers and the manifest's test: 20 green, 7 red (285 of 295 tests green); below | at the push |
+
+### Merge 4: the seven red files, classed by runs alone at the people's tip `c1910a800d`, at merge 3's tip `f9508bc1d9`, at the houses' tip and at the base `c1c205e7c6`
+
+| file | the failing case | class |
+|---|---|---|
+| `tests/lint/negativeAssertionAnchor.walker.test.js` | merge 3's rows AND 2 MORE in the people's files: `tests/components/CardVoice.test.jsx` (1, line 219), `tests/design/organicPeopleRollColon.test.jsx` (1, line 72) | THE PEOPLE'S LANE'S: the same 2 lines red at its tip. Not named in the people's STATE as read |
+| `tests/lint/factLayers.walker.test.js` | READERS 110 against 107: `ConfigurationPanel.jsx` and `supplyTownInputs.js` (merge 1's row) AND `src/components/organic/proving/PowerRegister.jsx` | `PowerRegister.jsx`: THE HOUSES' LANE'S, brought by merge 3 (which did not run this walker): red at the houses' tip and at merge 3's tip, absent at the base and the people's tip. The houses' STATE names `factLayers` red at its base and does not name this file in what I read |
+| `tests/lint/economyReadModelCoverage.walker.test.js` | one unclassified reader: `src/components/organic/samples/look/registry.jsx` | THE HOUSES' AND THE PEOPLE'S LANES': red at each tip and at merge 3's tip, green at the base. The people's STATE names it among its base's reds ("one unclassified reader: the samples' registry") |
+| `tests/design/organicPeopleTowns.test.jsx` | the city's stored players' economicState is not what a players' host hands today | THE MEETING'S: THE PEOPLE'S FROZEN TOWNS WITH THE TRUNK, as merge 3's `organicHousesTowns` CONDITION 7: green at the people's tip; the file absent at merge 3's tip. Nothing recorded again |
+| `tests/security/houseDescReadCensus.test.js` | 20 against 19 | as at merge 3 (both look lanes name it) |
+| `tests/lint/mutationCoverageManifest.test.js` | the same 7 files | THE BASE'S, as at merge 3 |
+| `tests/lint/proseNumerics.test.js` | 3 | as at merge 3 |
+
+## N-60 POINT 5 (a): THE MEASURE, NO MERGE (on the joined tree `d088e61b96`, 19:20 UTC)
+
+Each lane read by name; `git cherry` against the joined tree (merge commits not counted: the headlines' lane holds 7). Every
+commit without a patch-equal twin was then read for a pick note naming it on the joined tree, and its diff tried in reverse
+against the joined tree's index (`git apply --check -R`: it applies when its change stands whole).
+
+| lane (tip) | commits not on the joined tree | patch-equal twin | without one |
+|---|---|---|---|
+| `lane/toggles-2026-12-05` (`aa9edfc7a8`) | 10 | 10 | 0 |
+| `lane/line-reds-ties-2026-12-05` (`1b662c5083`) | 2 | 2 | 0 |
+| `lane/guard-line-2026-12-05` (`b248d276ac`) | 2 | 1 | 1 |
+| `lane/forced-2026-12-05` (`5cf3a7e8cd`) | 17 | 13 | 4 |
+| `lane/headlines-2026-12-04` (`25c595fed2`) | 33 (7 merges) | 10 | 16 |
+
+The 21 without a twin:
+- CARRIED BY AN EDITED PICK whose note names the sha: guard-line `064657d3a6` (`826fa9e513`; `96d2a2c5a3` says "064657d3a6
+  reworded"); forced `b0f503f0d6` (`81d2a69b29`, amended by `c50b7f1b03`, the chair's ruling of 2026-12-05); headlines
+  `ce5b75317f` (`2cbeabaf31`), `b3806ca812` (`e69911c71a`), `43e1859e22` (`ced9aaf684`), `f7292bac00` (`c4cf53e669`),
+  `050fd4250b` (`f581637076`). Of these, `ce5b75317f`, `b3806ca812` and `43e1859e22` also stand whole by the reverse check.
+- LEFT BY THE OWNER'S VETO: forced `da4c177a34`, `7cf961492e` and their revert `6a46ae3fce` (on the dossier, nothing; net
+  nothing); `0988b7dcc9` on the joined tree carries the configuration's form, its message naming the veto (2026-12-05).
+- PRESENT WITHOUT A NOTE: headlines `c4e4d777d6` (SHAPE-3, `headlines.js`): its change stands whole by the reverse check.
+- DOCS ONLY, THEIR FILES NOT ON THE JOINED TREE: headlines `29c23f64e0`, `c61fe54e96`, `688bdfe652` (the fifteenth chair's
+  `pr75/` drafts; two of the three files stand on the chair's record), `10d3005c36`, `1e17fafe2e`, `267bc806dc`,
+  `0c4e8a76c0`, `b331924291`, `86eea5407d`, `25c595fed2` (the headlines' measures M1, M2 and CL, for the chair; each "docs
+  only, nothing built"). THE RULING THAT LEFT THEM IS NOT FOUND in what this seat read: the chair's to name.
+
 ## RESUME PLAN (FIFTH JOIN 2; a successor starts here alone)
 
 1. As FIFTH JOIN 1's plan, step 1. Then read this section.
-2. MADE: merge 3 (the houses'), its row above.
-3. NEXT: merge 4, the people's at `c1910a800d4eeeb480a64a8ef4958dd2c21297b8`, by N-60 point 1 (a). On merge 3's tree it meets,
-   beside its three test files and its pages, `src/components/organic/samples/look/registry.jsx`,
-   `tests/design/organicSamples.test.js` and `docs/samples/organic-craft/index.html` (read by `git merge-tree`): lists each
-   side added to, the houses' block and the people's; read the hunks before resolving. Then N-60 point 5 (a)'s measure; the
-   frame's merge at `49691ff02d05e5343d1f8b2db099e039b7793902`; the doors' at `bda96c8b2d840c705cd473fd6713cfb075d04708`;
-   the lane of the join's cures only at a sha a later entry names; one set of runs.
+2. MADE: merges 3 (the houses') and 4 (the people's), their rows above; N-60 point 5 (a)'s measure, above.
+3. NEXT: the frame's merge at `49691ff02d05e5343d1f8b2db099e039b7793902` (N-60 point 5 (g)), its minted pages by N-56 point 3
+   (b); the doors' at `bda96c8b2d840c705cd473fd6713cfb075d04708`; the lane of the join's cures only at a sha a later entry
+   names; one set of runs.
 
 # FIFTH JOIN 1: STATE (kept current at every push)
 
