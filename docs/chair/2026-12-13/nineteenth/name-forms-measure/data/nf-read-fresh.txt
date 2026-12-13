@@ -1,0 +1,151 @@
+births 360 (set fresh)
+
+## words in a stored name, by culture
+| culture | people | 1 | 2 | 3 | 4+ |
+| germanic | 956 | 0 | 956 | 0 | 0 |
+| norse | 907 | 0 | 907 | 0 | 0 |
+| celtic | 922 | 0 | 918 | 4 | 0 |
+| slavic | 902 | 0 | 902 | 0 | 0 |
+| latin | 807 | 0 | 807 | 0 | 0 |
+| greek | 887 | 0 | 870 | 17 | 0 |
+| arabic | 895 | 0 | 659 | 236 | 0 |
+| steppe | 869 | 0 | 862 | 7 | 0 |
+| east_asian | 969 | 0 | 969 | 0 | 0 |
+| south_asian | 891 | 0 | 891 | 0 | 0 |
+| mesoamerican | 851 | 0 | 786 | 65 | 0 |
+| mixed | 851 | 0 | 820 | 31 | 0 |
+
+## by tier: cast, whole names shared, last words shared, kin, noble-aligned seats
+| tier | births | cards (mean) | towns where two drew one whole name (before the qualifier) | people so drawn; of them printed with a qualifier | people sharing a last word | family ties (mean) | ties whose ends share a last word | cards at noble-aligned seats (mean; towns with any) |
+| thorp | 60 | 1.4 | 0 (0%) | 0; 0 | 14 of 87 (16.1%) | 0.03 | 1 of 2 | 0.20; 9 (15%) |
+| hamlet | 60 | 3.0 | 0 (0%) | 0; 0 | 33 of 180 (18.3%) | 0.17 | 0 of 10 | 0.45; 8 (13.3%) |
+| village | 60 | 8.8 | 0 (0%) | 0; 0 | 135 of 526 (25.7%) | 0.42 | 1 of 25 | 0.60; 7 (11.7%) |
+| town | 60 | 25.1 | 3 (5%) | 6; 6 | 606 of 1504 (40.3%) | 0.80 | 1 of 48 | 1.27; 11 (18.3%) |
+| city | 60 | 57.8 | 15 (25%) | 36; 36 | 2041 of 3468 (58.9%) | 2.20 | 2 of 132 | 6.18; 24 (40%) |
+| metropolis | 60 | 82.4 | 9 (15%) | 24; 24 | 2958 of 4942 (59.9%) | 3.38 | 1 of 203 | 11.45; 35 (58.3%) |
+
+## the family ties by the relation their prose names
+| family, the relation unnamed | 259 |
+| cousins | 58 |
+| godparent | 54 |
+| by marriage | 49 |
+
+## noble-aligned seats by mark
+| house | 55 |
+| power face | 73 |
+| member | 1081 |
+
+## per culture: the second name by kind (people), and the names that imply nobility
+
+### germanic: 30 births, 956 people; list 96 second names; a thorp draws 12
+| trade or office | 432 (45.2%) | 36 entries |
+| a nickname | 194 (20.3%) | 27 entries |
+| a father's given name | 133 (13.9%) | 13 entries |
+| a rank word (count, prince, emperor, knight) | 41 (4.3%) | 4 entries |
+| ornamental, of a later age | 46 (4.8%) | 4 entries |
+| a place or dwelling | 84 (8.8%) | 8 entries |
+| a bare word, not a name as written | 26 (2.7%) | 4 entries |
+| a name that implies nobility (by NOBLE_KINDS) | 41 (4.3%) | of them at a noble-aligned seat: 5 |
+thorp's draw: Müller [trade or office], Schmidt [trade or office], Bauer [trade or office], Wagner [trade or office], Fischer [trade or office], Weber [trade or office], Meyer [trade or office], Schneider [trade or office], Richter [trade or office], Koch [trade or office], Becker [trade or office], Schulz [trade or office]
+
+### norse: 30 births, 907 people; list 67 second names; a thorp draws 8
+| a king's or a saga's famous man's son | 186 (20.5%) | 12 entries |
+| a later spelling or a later name (Anders, Sven, Magnus) | 74 (8.2%) | 4 entries |
+| garbled | 62 (6.8%) | 5 entries |
+| a common word, not a name (ship, warrior, wolf-coats, red) | 51 (5.6%) | 5 entries |
+| a name that implies nobility (by NOBLE_KINDS) | 186 (20.5%) | of them at a noble-aligned seat: 15 |
+| women bearing a man's form (son, ibn, Mac, O', -ov/-ev/-in) | 446 of 446 |  |
+thorp's draw: Eriksson [a later spelling], Thorsson [?], Bjornsson [?], Ragnarsson [a king's or], Sigmundsson [?], Haraldsson [a king's or], Gunnarsson [?], Olafsson [a king's or]
+
+### celtic: 30 births, 922 people; list 88 second names; a thorp draws 11
+| a great Gaelic house (kings and lords) | 163 (17.7%) | 15 entries |
+| a Gaelic descent name with its O' or Mac dropped (the modern English form) | 348 (37.7%) | 28 entries |
+| an Anglo-Norman or Lowland house or name | 207 (22.5%) | 25 entries |
+| a Gaelic descent name with its O' or Mac | 204 (22.1%) | 20 entries |
+| a name that implies nobility (by NOBLE_KINDS) | 163 (17.7%) | of them at a noble-aligned seat: 47 |
+| women bearing a man's form (son, ibn, Mac, O', -ov/-ev/-in) | 177 of 445 |  |
+thorp's draw: O'Brien [a great Gaelic], MacCarthy [a great Gaelic], Fitzgerald [an Anglo-Norman or], Burke [an Anglo-Norman or], Walsh [an Anglo-Norman or], O'Connor [a great Gaelic], MacDonald [a great Gaelic], Murphy [a Gaelic descent], Kelly [a Gaelic descent], Sullivan [a Gaelic descent], Ryan [a Gaelic descent]
+
+### slavic: 30 births, 902 people; list 91 second names; a thorp draws 11
+| an East Slavic father's-name surname (-ov, -ev, -in) | 389 (43.1%) | 31 entries |
+| an East Slavic nickname surname | 241 (26.7%) | 22 entries |
+| a trade or office in a father's form (smith's son, priest's son) | 53 (5.9%) | 5 entries |
+| a dynasty | 14 (1.6%) | 1 entries |
+| a South Slavic -ić surname (another block) | 191 (21.2%) | 30 entries |
+| a clergy school name of a later age | 9 (1%) | 1 entries |
+| a woman's form in the common list | 5 (0.6%) | 1 entries |
+| a name that implies nobility (by NOBLE_KINDS) | 14 (1.6%) | of them at a noble-aligned seat: 1 |
+| women bearing a man's form (son, ibn, Mac, O', -ov/-ev/-in) | 359 of 464 |  |
+thorp's draw: Ivanov [an East Slavic], Petrov [an East Slavic], Sidorov [an East Slavic], Volkov [an East Slavic], Sokolov [an East Slavic], Popov [a trade or], Lebedev [an East Slavic], Kozlov [an East Slavic], Novikov [an East Slavic], Morozov [an East Slavic], Pavlov [an East Slavic]
+
+### latin: 30 births, 807 people; list 84 second names; a thorp draws 10
+| a nickname cognomen | 461 (57.1%) | 47 entries |
+| a famous Roman (reads as one man) | 220 (27.3%) | 22 entries |
+| an imperial or great gens name | 61 (7.6%) | 6 entries |
+| a given name, not a family name (praenomen; Greek names) | 37 (4.6%) | 5 entries |
+| a trade | 13 (1.6%) | 2 entries |
+| a god's name | 11 (1.4%) | 1 entries |
+| a class word | 4 (0.5%) | 1 entries |
+| a name that implies nobility (by NOBLE_KINDS) | 281 (34.8%) | of them at a noble-aligned seat: 27 |
+thorp's draw: Corvinus [a famous Roman], Maximus [a nickname cognomen], Severus [a nickname cognomen], Varro [a famous Roman], Cato [a famous Roman], Brutus [a famous Roman], Caesar [a famous Roman], Cicero [a famous Roman], Aurelius [an imperial or], Aquila [a nickname cognomen]
+
+### greek: 30 births, 887 people; list 68 second names; a thorp draws 8
+| a great Byzantine house | 577 (65.1%) | 45 entries |
+| an imperial dynasty | 175 (19.7%) | 13 entries |
+| a given name, not a family name | 70 (7.9%) | 5 entries |
+| a nickname | 19 (2.1%) | 1 entries |
+| an office | 17 (1.9%) | 1 entries |
+| a father's-name form of a later age (-poulos) | 18 (2%) | 2 entries |
+| a woman's form in the common list | 11 (1.2%) | 1 entries |
+| a name that implies nobility (by NOBLE_KINDS) | 752 (84.8%) | of them at a noble-aligned seat: 108 |
+thorp's draw: Akropolites [a great Byzantine], Alexios [a given name,], Angelos [an imperial dynasty], Argyros [a great Byzantine], Attaleiates [a great Byzantine], Botaneiates [an imperial dynasty], Bryennios [a great Byzantine], Chomatenos [a great Byzantine]
+
+### arabic: 30 births, 895 people; list 68 second names; a thorp draws 8
+| a name of God, bare | 88 (9.8%) | 5 entries |
+| a fragment of an honorific ('of the faith', 'of the state') | 23 (2.6%) | 2 entries |
+| a father's name (ibn) | 90 (10.1%) | 7 entries |
+| a tribe or a descent (nisba) | 123 (13.7%) | 10 entries |
+| a place of origin (nisba) | 233 (26%) | 18 entries |
+| a famous scholar or traveller (reads as one man) | 272 (30.4%) | 21 entries |
+| a ruler's regnal epithet | 46 (5.1%) | 3 entries |
+| a dynasty | 4 (0.4%) | 1 entries |
+| unread by this table (list index; the entry is not repeated here) | 16 | 28 |
+| a name that implies nobility (by NOBLE_KINDS) | 4 (0.4%) | of them at a noble-aligned seat: 1 |
+| women bearing a man's form (son, ibn, Mac, O', -ov/-ev/-in) | 113 of 453 |  |
+thorp's draw: al-Din [a fragment of], al-Rahman [a name of], al-Malik [a name of], ibn Ahmed [a father's name], ibn Rashid [a father's name], al-Hassan [a tribe or], al-Qadir [a name of], al-Aziz [a name of]
+
+### steppe: 30 births, 869 people; list 62 second names; a thorp draws 7
+| a clan or lineage | 434 (49.9%) | 25 entries |
+| the imperial clan | 17 (2%) | 1 entries |
+| a people or confederation | 242 (27.8%) | 21 entries |
+| a city or a land | 102 (11.7%) | 6 entries |
+| a dynasty or a khanate | 91 (10.5%) | 10 entries |
+| a name that implies nobility (by NOBLE_KINDS) | 108 (12.4%) | of them at a noble-aligned seat: 15 |
+thorp's draw: Borjigin [a clan or; the imperial clan], Kiyad [a clan or], Jadaran [a clan or], Taichiud [a clan or], Tayichi'ud [a clan or], Kereit [a people or], Naiman [a people or]
+
+### east_asian: 30 births, 969 people; list 84 second names; a thorp draws 10
+| Chinese | 548 (56.6%) | 43 entries |
+| Japanese (the commonest of today, mostly of the 1870s) | 242 (25%) | 19 entries |
+| Korean | 179 (18.5%) | 20 entries |
+| a name that implies nobility (by NOBLE_KINDS) | 0 (0%) | of them at a noble-aligned seat: 0 |
+thorp's draw: Chen [Chinese], Wang [Chinese], Zhang [Chinese], Liu [Chinese], Li [Chinese], Yang [Chinese], Huang [Chinese], Zhao [Chinese], Wu [Chinese], Zhou [Chinese]
+
+### south_asian: 30 births, 891 people; list 82 second names; a thorp draws 10
+| an office or a title | 143 (16%) | 11 entries |
+| a caste, community or varna name | 646 (72.5%) | 59 entries |
+| a living faith's own word or community | 36 (4%) | 3 entries |
+| a given name, not a family name | 59 (6.6%) | 8 entries |
+| one famous family | 7 (0.8%) | 1 entries |
+| a name that implies nobility (by NOBLE_KINDS) | 143 (16%) | of them at a noble-aligned seat: 14 |
+thorp's draw: Acharya [a caste, community], Ahuja [a caste, community], Bajaj [a caste, community], Bakshi [an office or], Balan [a caste, community], Banerjee [a caste, community], Basu [a caste, community], Bhat [a caste, community], Bhatt [a caste, community], Chatterjee [a caste, community]
+
+### mesoamerican: 30 births, 851 people; list 67 second names; a thorp draws 8
+| a Maya lineage name (a patronym) | 697 (81.9%) | 52 entries |
+| an office or a class word | 62 (7.3%) | 5 entries |
+| a place's or a people's name | 58 (6.8%) | 6 entries |
+| a god's name | 18 (2.1%) | 2 entries |
+| another world's word (Spanish) | 16 (1.9%) | 2 entries |
+| a name that implies nobility (by NOBLE_KINDS) | 62 (7.3%) | of them at a noble-aligned seat: 2 |
+thorp's draw: Ahau [an office or], Balam [a Maya lineage], Batab [an office or], Caan [a Maya lineage], Chan [a Maya lineage], Chel [a Maya lineage], Chi [a Maya lineage], Chuc [a Maya lineage]
+
+## blended ('mixed') towns: 30 births, 851 people; given name and second name of no common culture: 749 (88%)
