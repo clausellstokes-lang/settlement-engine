@@ -489,7 +489,7 @@ PUSHED at the close: STEP 1; unit 2 (a), (b); unit 7 (the merge at `7610aae04625
   the one writer of `lane/names-rows-2026-12-13` from `507668c625ff`. Start file:
   `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-ROWS-BUILD-3.txt` on the record at `c453da5b573a`, its sha256
   `d37402ea...23fc2` matched. COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-1, -2 and -3, this STATE, N-35 and N-36 read whole.
-- **Written:** 12:44 UTC on 2026-12-13 (STEP 1; the scan's sample; unit 2, the two church rungs).
+- **Written:** 13:00 UTC on 2026-12-13 (STEP 1; the scan's sample; unit 2, the two church rungs; unit 5, the Arabic-inspired).
 
 ## STEP 1, THE BASE (12:08 to 12:25 UTC)
 
@@ -528,6 +528,37 @@ plants (a twin out 1 red; twins under another header 2 red), sha256 equal. THE F
 `b1af05b0b`: South-Asian-inspired 103 lines in 22 towns, East-Asian-inspired 14 in 4, 0 elsewhere; every moved line is the
 house's name; neither twinned line is drawn in these births.
 
+## UNIT 5, THE ARABIC-INSPIRED (built 12:54 to 13:00 UTC)
+
+`486a0d789`. BUILT: 27 rows, 71 line twins, 7 role words (the commit's message gives the stored names and the role words
+old beside new). The reader's twins (HOUSE NAMES MEASURE 3's `LINE_TWINS`, flag `i`) written in both cases of their first
+letter, and lengthened to their own house's fragment where unit 3's test found a reach: "noble authority" (the steward's
+"enforces / speaks for", the appointee's "supersedes / overrides"), "the manor's" ("pressing / holds the manor's"),
+"aqueducts" ("Multiple / Several aqueducts", "Aqueducts, cisterns"), "international" ("international merchant
+representatives"), "ecclesiastical" (each court house's own list), "for the church" ("for crime, and for the church");
+"market charter" in its stored case alone. The reader's "reeve" reads no line of its house and is struck. A phrase that
+opens on a group has no case pair and is written in its stored case alone. The church rungs' twins as N-36 point 2 (c).
+
+WAITING ON THEIR LINES: Market square, Multiple market squares, Coaching inn, Burial grounds and charnel house, Cathedral
+(10,000+ only), Great cathedral, Bardic college, Gladiatorial school, Colosseum/arena (as the predecessors measured);
+MAYOR AND COUNCIL, new: its line "A mayor and council, come to office by vote or appointment." The reader's twin "A mayor
+and the notables" is not written, since N-29 point 6 (b) rules that none calls him a mayor; the row, its five other twins
+and its face "the town head" wait for the twins proposal. The Alehouse pair waits on its lines (the stale LEAF_TEST reason
+replaced). FACES NOT BUILT, following no renamed house: the castellan, the doge ("the lord of the city", N-29 point 6
+(c), held as the South-Asian-inspired doge is), the horse-coper. The face "the school's master" waits with its house.
+
+PROOF: red at `b1af05b0b`'s src data 4 of 200; the ten files 326 of 326 (both walkers green: none of the rows a
+predecessor thought a walker might refuse was refused); plants (a twin out 1 red; a role word out 1 red; the house not
+withheld 164 red), sha256 equal. THE FIELD, `b1af05b0b` against `486a0d789`: 302 lines in 12 Arabic-inspired towns, 0
+elsewhere. ONE LINE BEYOND A HOUSE'S OWN: a stored relationship sentence, "... willing to name <a person> before a
+magistrate", prints "before a judge" (the Town hall's twin), the optional follow-up's class. LINES THAT WOULD DENY A NEW
+NAME: 150, on the sites that do not yet follow the seam (the parish rungs 42, Parish church 24, Access to parish church
+18, Workhouse 11, City hall 8, the rest 47): FOR THE JOIN.
+
+FOR THE CULTURES' LANE (the honorific a built face wants, the reader's, not mine to write): the chief magistrate, the
+magistrate, the first councillor, the lord's appointee, the impresario, the rookery boss, the workhouse master, as the
+reader's `TABLE-2.tsv` gives them; the town head's (N-29 point 6 (e)) when its row prints.
+
 ## FOR THE JOIN (NAMES ROWS BUILD 3)
 
 - The names' lane counts down a figure in `houseNameCallers.scan.test.js` (its scan went 23 to 22 at `680b27e30a08`),
@@ -541,9 +572,9 @@ guest-house keeper", the Norse-inspired "Town walls" is "Earthen ramparts").
 
 ## RESUME PLAN (NAMES ROWS BUILD 3, written 12:44 UTC)
 
-PUSHED: STEP 1; the scan's sample; unit 2. A successor starts at BUILD 2's RESUME PLAN items 2 to 5 above, with these:
-the church rungs are built in the two cultures; each of the Arabic-, Mesoamerican- and Steppe-inspired takes its two
-rungs' twins (N-36 point 2 (c): "prayer-hall records" / "its own prayer hall" in the Arabic-inspired; "temple" in the
+PUSHED: STEP 1; the scan's sample; unit 2; unit 5's Arabic-inspired. A successor starts at BUILD 2's RESUME PLAN items 2
+to 5 above (the Mesoamerican- and Steppe-inspired next), with these: the church rungs are built in the three cultures
+built; each of the Mesoamerican- and Steppe-inspired takes its two rungs' twins (N-36 point 2 (c): "temple" in the
 Mesoamerican-inspired; "records of the houses of worship" / "its own house of worship" in the Steppe-inspired) in the
 commit its rows print in; its `WAITING` entries with reason LEAF_TEST are stale since N-26 point 3 and are read again
 there. A sample a ruled row makes stale is swapped first by its builder (N-38).
