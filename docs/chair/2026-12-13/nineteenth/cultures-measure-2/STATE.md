@@ -17,7 +17,7 @@
   start file (its HOW YOU WORK binds this seat).
 - **This base and ASIAN MEASURE 1's base `201d400cd7` differ in docs alone** (`git diff --name-only`, nothing outside
   `docs/`), so a birth here is the birth there.
-- **Written:** 04:30 UTC on 2026-12-13 (begun).
+- **Written:** 04:30 UTC on 2026-12-13 (begun); 04:41 UTC (the Mesoamerican-inspired culture closed).
 
 ## THE MEASURE'S SHAPE
 
@@ -34,7 +34,9 @@
 | scan of the banked 720 | done 04:25 UTC (mesoamerican 55, steppe 82, arabic 60), exit 0 |
 | render of the 395 at this base | done 04:31 UTC, 395 of 395, worker exits 0,0,0,0 |
 | parity and keyword reach (`sa-parity.mjs`, `sa-bias-reach.mjs`) | run 04:31 UTC, exit 0 |
-| mesoamerican (1) to (5) | open |
+| push 1 `5080cc4992` (STATE begun, tools) | landed 04:34 UTC, hook exit 0 (ratchet 167, strict 1113, lint 0 errors); the remote equal to the head |
+| mesoamerican readers | run 04:32 to 04:37 UTC, every exit 0: `am-leaks.mjs` (all and `--prefix=r2`), `am-church-left.mjs`, `cm-leaks-extra.mjs`, `cm-promises.mjs`, `cm-food-words.mjs`, `cm-naming.mjs` (121 births), `cm-staple.mjs` (121 births) |
+| mesoamerican (1) to (5) | CLOSED in `REPORT.md` (its rows of the one table, its section, the proposal's C-1 to C-9), 04:41 UTC |
 | steppe | open |
 | arabic | open |
 

@@ -22,6 +22,9 @@ const OWN = {
   arabic: ['Flatbreads, grains, pulses, dates', 'Water access and preservation skill'],
   south_asian: ['Rice, wheat or millet, pulses', 'Irrigation, tanks, street kitchens'],
 }[CULTURE] || [];
+/** The Mesoamerican-inspired list's given names that are food words in English ("Maize Ox", "Yellow Corn Tun"): a person, not the food. */
+const NAMES = CULTURE === 'mesoamerican' ? /(Yellow Corn|Maize|Jade|Flint|Reed|Snake|Rain|Owl|Flower|Water Lily)(?= [A-Z])/g : null;
+const unnamed = (l) => (NAMES ? l.replace(NAMES, '<name>') : l);
 const phrase = {}; let withLine = 0; const own = OWN.map(() => 0); let breadAndOwn = 0; const noLine = [];
 for (const t of towns) {
   const econ = Object.entries(t.views).filter(([v]) => v.startsWith('Systems/Economics')).flatMap(([, ls]) => ls);
@@ -52,6 +55,6 @@ const WORDS = {
 console.log('\n| food word | towns printing it anywhere | printed lines | on the Economics tab | elsewhere (top surfaces) |'); console.log('|---|---|---|---|---|');
 for (const [w, re] of Object.entries(WORDS)) {
   let tw = 0; let n = 0; let econ = 0; const surf = {};
-  for (const t of towns) { let hit = false; for (const [v, ls] of Object.entries(t.views)) for (const l of ls) if (re.test(l)) { hit = true; n += 1; if (v.startsWith('Systems/Economics')) econ += 1; else surf[v] = (surf[v] || 0) + 1; } if (hit) tw += 1; }
+  for (const t of towns) { let hit = false; for (const [v, ls] of Object.entries(t.views)) for (const l of ls.map(unnamed)) if (re.test(l)) { hit = true; n += 1; if (v.startsWith('Systems/Economics')) econ += 1; else surf[v] = (surf[v] || 0) + 1; } if (hit) tw += 1; }
   console.log(`| ${w} | ${tw} | ${n} | ${econ} | ${Object.entries(surf).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s, k]) => `${s} ${k}`).join('; ')} |`);
 }

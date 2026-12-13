@@ -17,7 +17,9 @@ const [dir, ...flags] = process.argv.slice(2);
 const CULTURE = (flags.find((f) => f.startsWith('--culture=')) || '--culture=mesoamerican').split('=')[1];
 const TABLES = {
   mesoamerican: {
-    sentences: [/Residential compounds and gardens radiate/, /Causeways, terraces, canals or reservoirs connect/, /Ward leaders, tribute officers, priestly/, /Markets and neighborhood organizations operate/, /Professional merchants, tribute redistribution/, /Porters, canoe traffic where possible/, /Maize, beans, squash, chile/, /Maize and other grain, grown intensively/, /Calendar rites, neighborhood temples/, /Ritual specialists track agricultural/, /Terraces, causeways, controlled approaches/, /Ward levies reinforce trained warrior/, /Ward membership, craft specialization/, /Civic labor and festival obligations/, /raised ceremonial precinct overlooks/, /plastered house platforms face one another/, /terraces, plastered platforms, and residential compounds/, /causeways and managed water divide/, /a raised path and a water channel run between/, /built around a civic-ritual plaza/, /A ritual plaza at the centre, tribute coming in/],
+    sentences: [/Residential compounds and gardens radiate/, /Causeways, terraces, canals or reservoirs connect/, /Ward leaders, tribute officers, priestly/, /Markets and neighborhood organizations operate/, /Professional merchants, tribute redistribution/, /Porters, canoe traffic where possible/, /Maize, beans, squash, chile/, /Maize and other grain, grown intensively/, /Calendar rites, neighborhood temples/, /Ritual specialists track agricultural/, /Terraces, causeways, controlled approaches/, /Ward levies reinforce trained warrior/, /Ward membership, craft specialization/, /Civic labor and festival obligations/, /raised ceremonial precinct overlooks/, /plastered house platforms face one another/, /terraces, plastered platforms, and residential compounds/, /causeways and managed water divide/, /a raised path and a water channel run between/, /built around a civic-ritual plaza/, /built on tribute and the ritual calendar/, /A ritual plaza at the centre, tribute coming in/],
+    // the list's given names that are food or goods words in English ("Maize Ox", "Yellow Corn Tun", "Jade Chi"): a person, not the promise.
+    names: /(Yellow Corn|Maize|Jade|Flint|Reed|Snake|Rain|Owl|Flower|Water Lily|Quetzal|Quetzalli)(?= [A-Z])/g,
     promises: {
       'ritual precinct / raised platform': /\b(ritual precinct|ceremonial precinct|civic-ritual precinct|raised (civic|ceremonial|stone)? ?platforms?|plastered platforms?|stepped platforms?|temple platforms?)\b/i,
       'plaza': /\bplazas?\b/i, 'causeway': /\bcauseways?\b/i, 'terrace': /\bterrac(e|es|ed|ing)\b/i, 'canal': /\bcanals?\b/i, 'reservoir / cistern': /\b(reservoirs?|cisterns?)\b/i,
@@ -44,7 +46,10 @@ const TABLES = {
 };
 const T = TABLES[CULTURE]; if (!T) { console.error(`cm-promises: no table for ${CULTURE}`); process.exit(2); }
 const towns = readdirSync(join(dir, 'rows')).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(dir, 'rows', f), 'utf8'))).filter((t) => t.culture === CULTURE);
-const fromProfile = (l) => T.sentences.some((re) => re.test(l));
+// The profile's sentences are matched without regard to case: a scene prints a line of the profile capitalised.
+const SENTENCES = T.sentences.map((re) => new RegExp(re.source, 'i'));
+const fromProfile = (l) => SENTENCES.some((re) => re.test(l));
+const unnamed = (l) => (T.names ? l.replace(T.names, '<name>') : l);
 console.log(`## cm-promises over ${towns.length} ${CULTURE} dossiers\n`);
 console.log("| promise | towns printing it outside the profile's own sentences | printed lines (outside) | towns printing it only in the profile's own sentences | top surfaces (outside) | one line (outside) |");
 console.log('|---|---|---|---|---|---|');
@@ -52,7 +57,7 @@ for (const [p, re] of Object.entries(T.promises)) {
   let tw = 0; let only = 0; let n = 0; const surf = {}; let one = '';
   for (const t of towns) {
     let out = false; let inProf = false;
-    for (const [v, ls] of Object.entries(t.views)) for (const l of ls) if (re.test(l)) { if (fromProfile(l)) inProf = true; else { out = true; n += 1; surf[v] = (surf[v] || 0) + 1; if (!one) { const i = Math.max(0, l.search(re) - 50); one = `${l.slice(i, i + 120)} (${t.seed})`; } } }
+    for (const [v, ls0] of Object.entries(t.views)) for (const l of ls0.map(unnamed)) if (re.test(l)) { if (fromProfile(l)) inProf = true; else { out = true; n += 1; surf[v] = (surf[v] || 0) + 1; if (!one) { const i = Math.max(0, l.search(re) - 50); one = `${l.slice(i, i + 120)} (${t.seed})`; } } }
     if (out) tw += 1; else if (inProf) only += 1;
   }
   console.log(`| ${p} | ${tw} | ${n} | ${only} | ${Object.entries(surf).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([s, k]) => `${s} ${k}`).join('; ')} | ${one.replace(/\|/g, '/')} |`);
