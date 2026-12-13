@@ -56,6 +56,66 @@ git rev-parse HEAD at seating: e4ae3ee05d493140392e0a976ca45cb41b45e2eb
 - NAMED, NOT CURED: the drawn count that returns reads the withheld "Access to external mill" (food tag) as a worker of
   the herds (`r2r-thorp-37`); for the chair.
 - THE TESTS (the 203 files): 2818 passed, 51 failed, 33 skipped; the reds equal by name to THE BASE's 51.
+- Pushed `f52e5a62c` (the hook's three gates exit 0); sent to the chair. K5 ACCEPTED by the chair (N-64 point 2).
+
+## K8: THE MILLER'S TWIN (N-41 point 3 (f)): A STOP FOR THIS KIND ALONE (19:03 UTC); NOTHING COMMITTED (`U10-PROOF.md`)
+
+- The draft (`U10-K8-DRAFT.patch`): a secret's twin keyed by the miller's flour secret, `needs: ['institution:
+  bakery']`, settled in `poolMap.js :: settleTitleLines` as the presentation twin is; the draw unmoved.
+- MEASURED over the 1,245: 92 births move (one field, a face's stakes; food record 0, roster 0): the table's 7, whose
+  Bakers are withheld, and 85 that never drew Bakers (45 golden). The roster's atom cannot tell the two apart.
+- THE STOP, two readings for the chair: (A) the twin wherever the roster holds no Bakers, 92 births (the line names
+  bakers in every one; wider than the 7 signed and than the staple's finding); (B) the 7 alone, which needs the settling
+  step handed the staple's withheld rows (a new reading of the card's settle step; no entry signs it). Sent with the close.
+
+## THE CLOSE (19:05 UTC)
+
+- At my line, by my own estimate (about 300,000; the goldens' table with a close would cross 350,000): K4, K5 and K6
+  built and pushed; K8 a STOP; K10, K11 and the goldens not begun.
+- STAPLE BUILD 10 BUILT `f52e5a62c` and this close: the base; K4 `5e71be46a` (signed, N-60 point 4); K5 `8ae6e6626`
+  (accepted, N-64 point 2); K6 `f52e5a62c`; K8's measure and STOP. Nothing unpushed once this close's commit is on the
+  remote.
+
+## FOR THE OWNER'S SIGNING (STAPLE BUILD 10)
+
+- K4, a word leaves a list (9 births' Economics tab and ledger): "Baked goods" from the Grain & Bread card (whose
+  Outputs line then prints no more) and from the Food Processing card, where the Bakers are withheld.
+- K5, lines that return as the base wrote them (14 maize births): the grain's need with the terrain's own line, the
+  dependency "Imports grain" or "Imports Bulk grain and flour", and the headline that counts it.
+- K6, lines that go as drawn (29 births' Resources page): the own staple's "Partial processing" export, its gap and the
+  "Weak economic focus" note.
+- K8's twin, signed by the chair, not built: "The households who buy the flour would turn on the miller at once, and none
+  of them would forgive it" (the owner's to strike).
+- No golden taken again; no holder pinned again; no stored key added.
+
+## FOR THE JOIN
+
+- `src/generators/computeActiveChains.js`: this lane changes lines 174 and 302 (K3) and 371 (K4, the outputs' filter),
+  each in place, and no other line. In the merge keep the engine's lines and these three.
+- This seat also changed, in place: `resourceGenerator.js` 29, 248, 255, 299, 323, 335, 337, 338, 887, 897;
+  `economy/foodBalance.js` 756, 815; `economy/viability.js` 27, 498 (at `f52e5a62c`).
+
+## RESUME PLAN (STAPLE BUILD 10, written at its close, 19:05 UTC)
+
+A successor starts here alone: COMMON, its own start file on the record, this section, STAPLE BUILD 9's RESUME PLAN
+(set-up, the tree that withdraws nothing, the tools: STAPLE BUILD 7's points 3 to 5), and the record's entries newer
+than N-64 that name the staple (the chair's ruling of K8's STOP first).
+0. DONE AND PUSHED: as THE CLOSE lists. THE NAMED 127 AND THE 98 HOST FILES are 203 distinct files; at `f52e5a62c`:
+   2818 passed, 51 failed, 33 skipped, the 51 reds by file in `U10-PROOF.md`, equal by name at every push. ONE RUN OF
+   THE 203 TAKES 27 TO 40 MINUTES in a cloud container: plan each unit with it.
+1. NEXT, K8 AS THE CHAIR RULES IT: reading (A) applies `U10-K8-DRAFT.patch` as it stands (red first on `r2r-city-42`'s
+   miller and a made card; a plant on the twin's declaration; 92 births by cause); reading (B) needs the withheld rows
+   handed to the settle step, built only if the chair signs that reading.
+2. THEN K10 and K11 read and said over the 324, not built (N-33 point 2 (j), (k)).
+3. THEN THE GOLDENS ONCE, for the chair's signing: the third cut's 49 rows, K2's 12, and what this seat added (K3's one
+   among the 49; K4 8 golden births, K5 7, K6 24, K8 per its ruling), each named by file with its count, old beside
+   new, by cause; `generatorGoldenMaster` is red at the base, so read its row diff, never re-record it.
+4. The engine's lane only at the chair's word (one merge, into this lane; keep both sides at `computeActiveChains.js`);
+   then the huller, a measure first.
+5. SCRATCH TOOLS (lost with this session, cheap to rebuild): a per-birth scan of the 1,245 (staple need, withheld rows,
+   stored chains, exports, the record's sha256), a path diff of the whole record between two trees, and a field render
+   of the Economics tab and ledger rendering both trees' births with one tree's components (a scratch test file inside a
+   scratch tree's `tests/scratch/`, run with that tree's vitest; never committed).
 
 ---
 

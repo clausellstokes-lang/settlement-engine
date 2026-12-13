@@ -125,3 +125,20 @@ chains underdeveloped. Production capacity exists but is not being realised."; n
 A FINDING NAMED, NOT CURED: in that birth the second supporter of the herds as drawn is the withheld row itself, "Access
 to external mill", which carries the food tag that the livestock chain's processing tags name. The drawn reading that
 K6 restores is the base's own join by tag; it is named for the chair and not built on.
+
+## K8: THE MILLER'S TWIN (N-41 point 3 (f)): MEASURED, A STOP FOR THIS KIND ALONE; NOTHING COMMITTED
+
+THE DRAFT (`U10-K8-DRAFT.patch`, against `f52e5a62c`, never committed): `TITLE_LINE_TWINS` gains a `secret` table keyed
+by the miller's flour secret, `needs: ['institution: bakery']`, the twin's stakes as signed; `people/poolMap.js ::
+settleTitleLines` prints the twin's stakes where its declaration refuses the row's own, the slot and the draw unmoved
+(the presentation twin's way).
+
+THE MEASURE over the 1,245 (K6's tree beside the draft): 92 births move, each by one field, a face's
+`secret.stakes`, old "The bakers would turn on the miller at once, and the people who ate the bread would not forgive
+it", new "The households who buy the flour would turn on the miller at once, and none of them would forgive it"; food
+record 0, roster 0. BY CAUSE: the table's 7 (Bakers withheld: `r2r-city-9`, `r2r-city-32`, `r2r-city-42`,
+`r2r-metropolis-40`, `r2r-metropolis-45`, `r2r-metropolis-57`, `r2s-mass_migration-metropolis-0`) and 85 that never drew
+Bakers (village 64, town 16, city 3, metropolis 2; 45 golden). The atom the walkers read (`institution: bakery`) asks the
+roster, which cannot tell a withheld row from one never drawn; STAPLE BUILD 8's table counted the withheld 7 alone.
+THE STOP: the sentence is signed "where the roster holds no Bakers (7 births)". Built as worded it prints in 92; built
+to the 7 it needs the settling step to read the staple's withheld rows, a reading no entry signs.
