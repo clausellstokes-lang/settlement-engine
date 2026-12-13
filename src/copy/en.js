@@ -150,13 +150,9 @@ export const en = Object.freeze({
   // ── Generate wizard ───────────────────────────────────────────────────────
   generate: {
     title:    'New settlement',
-    subtitle: 'Pick a size and a region. The rest is up to the simulator.',
     button:   'Generate',
     // Pre-generate config-screen header (canonical PageHeader idiom).
     introTitle:    'Forge a settlement',
-    // Mode-specific guidance, chunked to one idea per sentence (voice rule 6).
-    introSubtitleBasic:    'Pick a character and set the foundations, then generate. The simulator fills in everything else. To shape institutions, services, and trade yourself, switch to Advanced.',
-    introSubtitleAdvanced: 'Pick a character and the foundations. Open Fine-tune and the deep constraints to control institutions, services, and trade. Generate when ready.',
     sizes: {
       thorp:   'Thorpe',
       hamlet:  'Hamlet',
@@ -166,11 +162,11 @@ export const en = Object.freeze({
       metropolis: 'Metropolis',
     },
     sizeHint: {
-      thorp:   'A few households at a crossroads. Barely a dot on the map.',
-      hamlet:  'A handful of families. One inn, if you’re lucky.',
+      thorp:   'A few households at a crossroads.',
+      hamlet:  'A handful of families.',
       village: 'A market square, a temple, a militia of farmers.',
       town:    'A real economy. Guilds. A jail.',
-      city:    'Politics. Districts. Things that go wrong at scale.',
+      city:    'Politics. Districts.',
       metropolis: 'The seat of something larger than itself.',
     },
     // THE GAUGE — the commissioning desk's scale-rule size strip (Deep Craft
@@ -188,8 +184,8 @@ export const en = Object.freeze({
     // Mode selector (migrated from copy/strings.js `generate.*`). One verb per
     // action class: Forge (first generation) / Reforge (regenerate). "Draft" is
     // the artifact noun (draft → canon lifecycle is preserved).
-    quickMode:    { title: 'Basic Generate',    cta: 'Forge a Draft',  subtitle: 'Minimal config. Set the foundations and go.' },
-    advancedMode: { title: 'Advanced Generate', cta: 'Forge a Draft',  subtitle: 'Full configuration, step by step' },
+    quickMode:    { title: 'Basic Generate',    cta: 'Forge a Draft' },
+    advancedMode: { title: 'Advanced Generate', cta: 'Forge a Draft' },
     regenerate:   { cta: 'Reforge Draft',       confirm: 'Reforge the settlement? All unsaved placements will be lost.' },
   },
 
@@ -830,38 +826,7 @@ export const en = Object.freeze({
   // ── Onboarding Coach + Checklist (UI Redesign §18.6 / §18.7) ─────────────
   onboarding: {
     coach: {
-      welcomeTitle: 'Welcome to SettlementForge.',
-      welcomeBody:  'You’ve made a settlement. Now it’s yours to use. Three small steps and you’ll know your way around.',
-      step1Title:   'Read the dossier.',
-      step1Body:    'Every tab is a different angle on the same place. Start with Overview. Drift through Economics, Power, and Daily Life.',
-      step2Title:   'Watch how it was simulated.',
-      step2Body:    'The rail on the right shows the steps the engine took. Tap any to see what it decided.',
-      step3Title:   'Save it.',
-      step3Body:    'Sign in and your work survives the tab close. Your first three saves are free.',
       dismiss:      'I’ve got it from here',
-    },
-    firstRun: {
-      stepCounter:  'Step {current} of {total}',
-      step0Title:   "Let's build your first settlement",
-      step0Body:    'Pick a size below (Thorp is small, Metropolis is huge), then click Generate. You can always regenerate or tweak the sliders.',
-      step1Title:   'Ready to forge your world',
-      step1Body:    'Hit the Generate button below. Every click rolls a fresh settlement shaped by your choices. Economy, powers, NPCs, crises.',
-      step2Title:   'Here it is. Explore the tabs',
-      step2Body:    'Each tab reveals a different layer: Summary hooks, Daily Life, Economics, Power, NPCs, History, and more. Click around.',
-      step3Title:   "You're all set",
-      step3Body:    'Save this to your library, keep its PDF for $2.99, or start a new settlement. The top tabs hold the Compendium, the World Map, and deeper guides.',
-      finish:       'Finish tour',
-      dismiss:      'Dismiss onboarding',
-    },
-    checklist: {
-      title:           'Get the most from SettlementForge',
-      subtitle:        'Five small things. Knock them out as you explore.',
-      itemGenerate:    'Generate your first settlement',
-      itemRead:        'Read three different tabs',
-      itemRail:        'Tap a step in the simulation rail',
-      itemSave:        'Save the dossier',
-      itemNeighbour:   'Link a second settlement (Neighbour System)',
-      completeBadge:   'Complete',
     },
   },
 
@@ -1148,7 +1113,7 @@ export const en = Object.freeze({
     saveFailed:   'Couldn’t save. Your work is still on screen. Try once more.',
     loadFailed:   'Couldn’t load that dossier. Refresh and try again.',
     networkOff:   'You’re offline. Reconnect and we’ll retry.',
-    generateFail: 'The simulator hit a snag. We’re looking at it. Try again in a moment.',
+    generateFail: 'That settlement could not be made. Try again.',
     aiUnavailable: 'Narrative refinement is unavailable for the moment. The world itself is untouched. Your settlement still generates and exports.',
     // Vision V-H (R-23): user-facing failure copy routed off component literals
     // into the register, so failures speak in one voice and the i18n door stays open.
@@ -1334,7 +1299,7 @@ export const en = Object.freeze({
     // THE NOUN FOLLOWS THE TIER (ODQ §934.22 item 3). This key had NO consumer and said
     // something different from the live button beside it, which is how a village came to be
     // asked to save a 'town'. One string now, filled from the settlement's own tier.
-    signupButton:  'Save this {tierNoun}. Free account →',
+    signupButton:  'Save with a free account',
     afterAuthHint: 'We’ll save your dossier as soon as you’re in.',
     successTpl:    'Saved as {settlementName}. Find it in Settlements.',
     limitReached:  'You’ve hit the {limit}-save cap on the free tier.',
@@ -1572,19 +1537,14 @@ export const en = Object.freeze({
   // Marketing-facing translations of the actual pipeline step names.
   // Theatrical by design — the user sees engine work, not function names.
   pipelineSteps: {
-    resolveConfig:          'resolving constraints…',
-    resolveResources:       'sourcing resources…',
+    resolveResources:       'reading the land…',
     resolveStress:          'reading the pressure…',
     resolveNeighbour:       'binding neighbours…',
-    assembleInstitutions:   'sourcing institutions…',
-    subsumptionPass:        'collapsing duplicates…',
-    cascadePass:            'cascading tensions…',
-    isolationPass:          'walking outliers…',
+    assembleInstitutions:   'seating the houses…',
     generateEconomy:        'building the market…',
     generatePower:          'naming the powers…',
-    neighbourFactions:      'mirroring the neighbours…',
     factionCorrelationPass: 'finding alliances…',
-    generatePopulation:     'casting NPCs…',
+    generatePopulation:     'casting the people…',
     generateNarratives:     'knotting hooks…',
     assembleSettlement:     'assembling the dossier…',
   },

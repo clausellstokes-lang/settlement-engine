@@ -279,6 +279,21 @@ function PowerUser() {
           High Criminal with low Military enables shadow governance. Think of sliders as describing what the
           settlement <em>cares about</em>.
         </p>
+        <p>
+          An archetype sets the five sliders for you. Random rolls them fresh for each settlement; Custom leaves them to you.
+        </p>
+        <p>
+          Heartland is quiet. Frontier sees raids and patrols. Embattled means active war or monster pressure.
+        </p>
+        <p>
+          With Random on, the nearby resources are picked to suit the route and terrain, and some may begin depleted.
+          Turn Random off to set each one yourself.
+        </p>
+        <p>
+          An isolated town or larger is supported first by local food, its hinterland, reserves, seasonal access and
+          patronage. A gap that remains is kept and shown as part of the design; where magic exists, it may fill the gap
+          as a last resort.
+        </p>
         <ol className="guide-steps">
         <Step n={1}>In Advanced mode's <strong>Institutions</strong> step, force or exclude specific institutions. A temple-city forces a Cathedral regardless of size. A hermit kingdom excludes all trade infrastructure.</Step>
         <Step n={2}>Apply <strong>Stress Conditions</strong> (Famine, Plague, Siege, Political Fracture, etc.) to shift the entire output. Stresses are not cosmetic. They modify institution probabilities, NPC goals, power tensions, and safety profiles.</Step>

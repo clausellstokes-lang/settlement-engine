@@ -21,13 +21,13 @@ describe('the crossroads position on a road (one datum, three readers)', () => {
     const updateConfig = vi.fn();
     render(<NearbyResourcesPanel config={{ tradeRouteAccess: 'road', nearbyResourcesRandom: false, nearbyResources: [] }} updateConfig={updateConfig} />);
     const button = crossroadsButton();
-    expect(button?.getAttribute('title')).toBe(`${WARNING}. Click to force include anyway`);
+    expect(button?.getAttribute('title')).toBe(WARNING);
     fireEvent.click(/** @type {HTMLElement} */ (button));
     expect(updateConfig).toHaveBeenCalledWith({ nearbyResources: ['crossroads_position'] });
   });
   it('as it is dimmed on a port today, in the same words', () => {
     render(<NearbyResourcesPanel config={{ tradeRouteAccess: 'port', nearbyResourcesRandom: false, nearbyResources: [] }} updateConfig={vi.fn()} />);
-    expect(crossroadsButton()?.getAttribute('title')).toBe(`${WARNING}. Click to force include anyway`);
+    expect(crossroadsButton()?.getAttribute('title')).toBe(WARNING);
   });
   it('on a crossroads it is offered plainly', () => {
     render(<NearbyResourcesPanel config={{ tradeRouteAccess: 'crossroads', nearbyResourcesRandom: false, nearbyResources: [] }} updateConfig={vi.fn()} />);

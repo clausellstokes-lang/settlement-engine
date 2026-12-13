@@ -18,3 +18,63 @@ Every sentence this lane changes, in the order a visitor meets it. Each line is 
 |---|---|---|
 | under a step's name and summary | each decision of the step, up to eight: what was decided and its result, "Because of ..." with its reason, "What this shaped: ..." | (nothing: the step's name, its summary and its description stand) |
 | after the eighth decision | + N more decisions in this step | (nothing) |
+
+## The page that makes a settlement
+
+| where | old | new |
+|---|---|---|
+| under the page's head, Basic | Pick a character and set the foundations, then generate. The simulator fills in everything else. To shape institutions, services, and trade yourself, switch to Advanced. | (nothing) |
+| under the page's head, Advanced | Pick a character and the foundations. Open Fine-tune and the deep constraints to control institutions, services, and trade. Generate when ready. | (nothing) |
+| the mode cards, Basic, under its line | Pick a character and set the foundations: size, culture, terrain. The simulator rolls priorities, institutions, services, and trade for you. The fastest way to a usable settlement; refine it afterward. | (nothing: "Character + foundations. The rest is rolled." stands) |
+| the mode cards, Advanced, under its line | Everything in Basic, plus the Fine-tune sliders and hard constraints on institutions, services, and trade. Full control over the probability space, for when you have a specific settlement in mind. | (nothing: "Every dial: institutions, services, trade." stands) |
+| the signed-in landing, over the modes | For full control, pick a mode below. | (nothing) |
+| the landing's head, beside the modes | Pick a mode. | (nothing) |
+| Character | Pick a settlement archetype to shape it in one tap | Archetype |
+| Character, under it | Pick an archetype to shape the five priorities, choose Random to roll them for each settlement, or set Custom and tune the sliders yourself. / Pick an archetype to shape the settlement. The simulator rolls the finer priorities for you. | (nothing) |
+| the Random and Custom chips, on hover | Roll all five priorities fresh for each settlement / Tune the sliders yourself from the current values | (nothing) |
+| the sliders, while Random rolls | Random rolls these five priorities fresh for each settlement. Drag a slider or pick an archetype to set them yourself. | (nothing) |
+| Founding Worlds, under its head | Fork one of these curated settlements into your own draft, all deterministic from their seed. | (nothing) |
+| Settlement name, inside the field | Leave blank for a random name | Random name |
+| Settlement Stress, Random | Settlement conditions decide whether an eligible stress emerges. A settlement may have none; occasionally a second accompanies the primary. | (nothing) |
+| Settlement Stress, chosen | {n} of {m} stress types selected. Each selected stress is applied to the settlement. | {n} of {m} selected |
+| Nearby resources, Random | A random compatible subset is selected each time you forge. | (nothing) |
+| a resource, on hover, Random | In random pool. Eligible for this settlement. The pick is made when it is forged, based on route and terrain. | In the random pool |
+| a resource, on hover, not compatible | Not compatible with current access. Click to force include anyway | Not compatible (or the resource's own reason) |
+| a resource, on hover, by state | Not included. Click to add (Allow state). / Included; availability is resolved for this settlement size. Click to guarantee Abundant. / Forced abundant. Full export potential. Click to force Depleted. / Forced depleted. Local use only, import dependency at town+. Click to remove. | Not included / Included / Abundant / Depleted |
+| the resources' key, Random | Compatible resources are selected automatically. Some may begin depleted, with that pressure rising as settlement size grows. Toggle Random OFF to control them individually. | (nothing; said once in the Guide) |
+| the resources' key, by hand | Click each resource to cycle: | (nothing; the four states stand) |
+| an isolated town or larger | Isolation support premise: The generator will test local food, hinterland production, reserves, seasonal access, and patronage first. Without magic, any remaining support gap is preserved and labeled as an intentional tension. (or: Functional high magic is available only as a last-resort substitution for a remaining gap.) | (nothing; said once in the Guide) |
+| Culture, under it | Sets names and a local design grammar for built form, civic life, foodways, exchange, worship, and defense, with modest institution likelihoods. | (nothing) |
+| Content, under it | Grounded is the default. Grim explicitly permits generated slavery, trafficking, and torture themes. | Grim permits themes of slavery, trafficking and torture. |
+| Content, Custom boundaries, over the themes | Allow the generator to introduce | Themes allowed |
+| Threat, under it | Heartland is quiet. Frontier sees raids and patrols. Embattled means active war or monster pressure. | (nothing; said in the Guide) |
+| Magic, in a realm without magic | This realm was built without magic, so that is the starting answer here. Change it if this one place is the exception. | (nothing) |
+| Magic, no magic and isolated | This explicit isolated premise will be preserved. If local food, reserves, seasonal access, and patronage are insufficient, the dossier will label the support gap as by design. | (nothing) |
+| the institutions' fold | Force or exclude specific institutions as hard constraints. | (nothing) |
+| the services' fold | Guarantee or forbid a service. Force one in, and the simulator adds whatever institution it takes to provide it. | A forced service brings the house that provides it. |
+| the trade fold | Control which goods leave and which arrive. This feeds supply chains and trade between settlements. | Goods that leave and goods that arrive. |
+| a phone, Advanced | Hard constraints are best set on desktop / Forcing or forbidding specific institutions, services, and trade goods needs the full constraint console, which has room to work on a larger screen. On your phone you can pick a character, set the foundations, and generate a draft. The simulator rolls these constraints from working defaults until you refine them on desktop. | Open on a wider screen to force or forbid. |
+| the services, none left | Larger settlements sustain more trades. Raise the size, or widen the filters above, and the services return to the roster. | Raise the size to see more services. |
+| Clear all, nothing set | nothing forced or forbidden yet | Nothing forced or forbidden |
+| an archetype | The guild IS the government | The guild is the government |
+| Your settings, nothing steered | Fully procedural / The simulator decides everything. Steer it with the controls above. | Fully procedural |
+| Your settings, a foundation alone | Forging from your chosen foundations below. | (nothing) |
+| while a settlement is made | resolving constraints... / collapsing duplicates... / cascading tensions... / walking outliers... / mirroring the neighbours... | (not shown) |
+| the same | sourcing resources... / sourcing institutions... / casting NPCs... | reading the land... / seating the houses... / casting the people... |
+| a failed forge | The simulator hit a snag. We're looking at it. Try again in a moment. | That settlement could not be made. Try again. |
+| after a forge, the toolbar, on hover | Forge a new draft from the same configuration. The current draft is discarded. / Start a fresh draft from the Create landing. Your current draft is cleared. | The current draft is discarded. / The current draft is cleared. |
+| Export a draft, on hover | Export this draft as a PDF without saving it | PDF without saving |
+| Save, a visitor | Save this {settlement}. Free account → | Save with a free account |
+| Save, a visitor, on hover | We'll save your dossier as soon as you're in. | Saves once you sign in. |
+| after a forge, the new-settlement card | Or start a new settlement / Pick a mode to forge another. | Start a new settlement |
+| leaving a draft | This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again. | This draft is not saved and will be lost. |
+| the size lines (no reader found: printed nowhere today) | A few households at a crossroads. Barely a dot on the map. / A handful of families. One inn, if you're lucky. / Politics. Districts. Things that go wrong at scale. | A few households at a crossroads. / A handful of families. / Politics. Districts. |
+
+## The Guide (Power user), added
+
+| where | new |
+|---|---|
+| Sliders, stresses and institutions | An archetype sets the five sliders for you. Random rolls them fresh for each settlement; Custom leaves them to you. |
+| the same | Heartland is quiet. Frontier sees raids and patrols. Embattled means active war or monster pressure. |
+| the same | With Random on, the nearby resources are picked to suit the route and terrain, and some may begin depleted. Turn Random off to set each one yourself. |
+| the same | An isolated town or larger is supported first by local food, its hinterland, reserves, seasonal access and patronage. A gap that remains is kept and shown as part of the design; where magic exists, it may fill the gap as a last resort. |

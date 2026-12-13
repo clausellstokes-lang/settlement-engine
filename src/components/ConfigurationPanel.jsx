@@ -12,7 +12,6 @@ import { ANON_SIZES, SIZE_LABEL, SIZE_LADDER } from '../config/tierFacts.js';
 import HelpPopover from './compendium/HelpPopover.jsx';
 import Button from './primitives/Button.jsx';
 import Disclosure from './primitives/Disclosure.jsx';
-import { ClerkNote } from './generate/ClerkNote.jsx';
 import { useRealmMagicDefault } from './generate/useRealmMagicDefault.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 import { crChipStyle } from './generate/crChip.js';
@@ -105,11 +104,7 @@ export function StressPanel({config,updateConfig}){
     <div className="cr-fine-head">
       <div>
         <p className="sg-label">Settlement Stress</p>
-        <p className="sg-help-line">
-          {isRandom
-            ? 'Settlement conditions decide whether an eligible stress emerges. A settlement may have none; occasionally a second accompanies the primary.'
-            : `${selected.length} of ${allKeys.length} stress types selected. Each selected stress is applied to the settlement.`}
-        </p>
+        {!isRandom && <p className="sg-help-line">{`${selected.length} of ${allKeys.length} selected`}</p>}
       </div>
       <div className="cr-fine-tools">
         <Button aria-pressed={isRandom} onClick={toggleRandom} style={crChipStyle(isRandom)}>Random</Button>
@@ -190,7 +185,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
     <div className="cr-fine-head">
       <div>
         <p className="sg-label">Nearby Resources<span className="cr-aside">constrained by {route} access</span></p>
-        <p className="sg-help-line">{isRandom?'A random compatible subset is selected each time you forge.':`${selected.filter(k=>compatible.some(r=>r.key===k)).length} of ${compatible.length} compatible resources selected.`}</p>
+        {!isRandom && <p className="sg-help-line">{`${selected.filter(k=>compatible.some(r=>r.key===k)).length} of ${compatible.length} compatible resources selected.`}</p>}
       </div>
       <div className="cr-fine-tools">
         <Button aria-pressed={isRandom} onClick={toggleRandom} style={crChipStyle(isRandom)}>Random</Button>
@@ -207,7 +202,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
           {resources.map(r=>{
             // Incompatible with current route/terrain — still clickable but visually dimmed
             if(!r.offered && !selected.includes(r.key) && !isRandom) {
-              const incompatTip = (r.incompatibleReason||'Not compatible with current access') + '. Click to force include anyway';
+              const incompatTip = r.incompatibleReason||'Not compatible';
               return(
                 <Button key={r.key}
                   onClick={()=>cycleResourceState(r.key)}
@@ -221,7 +216,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
               // RANDOM MODE: all in pool — clearly shown as included/active
               return(
                 <Button key={r.key} disabled
-                  title={`In random pool. Eligible for this settlement. The pick is made when it is forged, based on route and terrain.`}
+                  title="In the random pool"
                   style={resChipStyle('random')}>
                   {r.name||r.key.replace(/_/g,' ')}
                 </Button>);
@@ -231,12 +226,12 @@ export function NearbyResourcesPanel({config,updateConfig}){
             const st  = getResourceState(r.key);
             const isOff = st === 'off';
             const tip = isOff
-              ? 'Not included. Click to add (Allow state).'
+              ? 'Not included'
               : st==='allow'
-              ? 'Included; availability is resolved for this settlement size. Click to guarantee Abundant.'
+              ? 'Included'
               : st==='abundant'
-              ? 'Forced abundant. Full export potential. Click to force Depleted.'
-              : 'Forced depleted. Local use only, import dependency at town+. Click to remove.';
+              ? 'Abundant'
+              : 'Depleted';
             return(
               <Button key={r.key} onClick={()=>cycleResourceState(r.key)} title={tip} style={resChipStyle(st)}>
                 {!isOff&&st!=='allow'&&<span className="cr-state">{STATE_LABELS[st].split(' ')[0]}</span>}
@@ -246,20 +241,14 @@ export function NearbyResourcesPanel({config,updateConfig}){
         </div>
       </div>)}
       {/* Legend: each state's word drawn as its chip is (a dashed or a solid line under it, its weight) */}
-      <div className="cr-key">
-        {isRandom
-          ? <span className="sg-help-line">
-              Compatible resources are selected automatically. Some may begin depleted, with that pressure rising as settlement size grows. Toggle Random OFF to control them individually.
-            </span>
-          : <>
-              <span>Click each resource to cycle:</span>
-              <span className="cr-key-off">Off</span>
-              <span className="cr-key-on">Allow (availability resolved)</span>
-              <span className="cr-key-on">Abundant</span>
-              <span className="cr-key-on">Depleted</span>
-            </>
-        }
-      </div>
+      {!isRandom && (
+        <div className="cr-key">
+          <span className="cr-key-off">Off</span>
+          <span className="cr-key-on">Allow (availability resolved)</span>
+          <span className="cr-key-on">Abundant</span>
+          <span className="cr-key-on">Depleted</span>
+        </div>
+      )}
     </div>
   </div>;
 }
@@ -291,18 +280,14 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
   const anonTown = useStore(s => (typeof s.canCustomizePreGeneration === 'function'
     ? s.canCustomizePreGeneration() !== true : false));
   const customCount = useStore(s => (typeof s.getCustomContentCount === 'function' ? s.getCustomContentCount() : 0));
-  // ── Isolation + magic constraint flags ──────────────────────────────────
-  const magic       = config.priorityMagic || 0;
-  const noMagic     = config.magicExists === false || magic === 0;
   // MG-2: a settlement generated INTO a mundane realm starts from that realm's
-  // premise. Pre-selection only — the control below stays sovereign, and the
-  // line beneath it says why the answer moved.
-  const realmIsMundane = useRealmMagicDefault();
+  // premise. Pre-selection only — the control below stays sovereign.
+  useRealmMagicDefault();
 
   const fields=<>
       <div className={sheet?'sg-field cr-wide':undefined} style={sheet?undefined:{marginBottom:12}}>
         <Lbl>Settlement Name (optional)</Lbl>
-        <input type="text" aria-label="Settlement Name (optional)" maxLength={25} placeholder="Leave blank for a random name" value={config.customName||''} onChange={e=>updateConfig({customName:e.target.value.slice(0,25)})} style={sheet?undefined:{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box',background:config.customName?'#fffbf5':CARD}}/>
+        <input type="text" aria-label="Settlement Name (optional)" maxLength={25} placeholder="Random name" value={config.customName||''} onChange={e=>updateConfig({customName:e.target.value.slice(0,25)})} style={sheet?undefined:{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box',background:config.customName?'#fffbf5':CARD}}/>
         {config.customName&&(sheet
           ?<p className="sg-help-line">{25-(config.customName||'').length} characters remaining</p>
           :<div style={{fontSize:FS.xs,color:MUTED,marginTop:3,textAlign:'right'}}>{25-(config.customName||'').length} characters remaining</div>)}
@@ -366,18 +351,6 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
             <option value="mountain_pass">Mountain Pass</option>
           </Sel>
         </div>
-        {/* ── Isolation + Town+ warning — a rubric-headed clerk's note
-            (Deep Craft cluster 1; the blue tinted wash retired). */}
-        {!anonTown && ['town','city','metropolis'].includes(config.settType) &&
-          config.tradeRouteAccess === 'isolated' && (
-          <Wide sheet={sheet}><ClerkNote rubric="Isolation support premise" style={{ fontSize: FS.xs }}>
-            The generator will test local food, hinterland production, reserves, seasonal access, and patronage first.
-            {noMagic
-              ? ' Without magic, any remaining support gap is preserved and labeled as an intentional tension.'
-              : ' Functional high magic is available only as a last-resort substitution for a remaining gap.'}
-          </ClerkNote></Wide>
-        )}
-
         <div className={F}><Lbl topic="terrain">Terrain</Lbl>
           <Sel ariaLabel="Terrain" value={config.terrainOverride||'auto'} onChange={e=>updateConfig({terrainOverride:e.target.value})}>
             <option value="auto">Auto (from route)</option>
@@ -401,9 +374,6 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
               <option key={option.key} value={option.key}>{option.label}</option>
             ))}
           </Sel>
-          <p className={sheet?'sg-help-line':undefined} style={sheet?undefined:{fontSize:FS.xxs,color:MUTED,margin:'4px 0 0',lineHeight:1.35}}>
-            Sets names and a local design grammar for built form, civic life, foodways, exchange, worship, and defense, with modest institution likelihoods.
-          </p>
         </div>
         <div className={sheet?`sg-field${config.contentProfile==='custom'?' cr-wide':''}`:undefined} style={sheet?undefined:{gridColumn:config.contentProfile==='custom'?'span 2':'auto'}}>
           <Lbl>Generated themes</Lbl>
@@ -426,7 +396,7 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
             <option value="custom">Custom boundaries</option>
           </Sel>
           <p className={sheet?'sg-help-line':undefined} style={sheet?undefined:{fontSize:FS.xxs,color:MUTED,margin:'4px 0 0',lineHeight:1.35}}>
-            Grounded is the default. Grim explicitly permits generated slavery, trafficking, and torture themes.
+            Grim permits themes of slavery, trafficking and torture.
           </p>
           {config.contentProfile==='custom'&&(
             <fieldset
@@ -441,7 +411,7 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
               }}
             >
               <legend style={{padding:'0 4px',fontSize:FS.xxs,fontWeight:700,color:SECOND}}>
-                Allow the generator to introduce
+                Themes allowed
               </legend>
               {CONTENT_BOUNDARY_OPTIONS.map(([key,label])=>{
                 const boundaries=config.contentBoundaries||DEFAULT_CONTENT_BOUNDARIES;
@@ -492,7 +462,6 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
             <option value="frontier">Active Frontier</option>
             <option value="plagued">Embattled Region</option>
           </Sel>
-          <p className={sheet?'sg-help-line':undefined} style={sheet?undefined:{fontSize:FS.xs,color:BODY,margin:'6px 0 0',lineHeight:1.4}}>Heartland is quiet. Frontier sees raids and patrols. Embattled means active war or monster pressure.</p>
         </div>
         <div className={F}>
           <Lbl topic="magic-level">Magic in the World?</Lbl>
@@ -508,20 +477,6 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
             {/* On the sheet no ring is printed (the sample's ruling (2)); today's path keeps it. */}
             <option value="no">{sheet?'No. Historical mode':'○ No. Historical mode'}</option>
           </Sel>
-          {realmIsMundane && (
-            <div data-testid="realm-mundane-note" className={sheet?'sg-help-line':undefined} style={sheet?undefined:{fontSize:FS.xs,color:MUTED,marginTop:4,lineHeight:1.4}}>
-              This realm was built without magic, so that is the starting answer
-              here. Change it if this one place is the exception.
-            </div>
-          )}
-          {!anonTown && noMagic && config.tradeRouteAccess === 'isolated'
-            && ['town','city','metropolis'].includes(config.settType) && (
-            <div className={sheet?'sg-help-line':undefined} style={sheet?{color:swatch['#C05010']}:{fontSize:FS.xs,color:swatch['#C05010'],marginTop:4,lineHeight:1.4}}>
-              This explicit isolated premise will be preserved. If local food,
-              reserves, seasonal access, and patronage are insufficient, the
-              dossier will label the support gap as by design.
-            </div>
-          )}
         </div>
       </Cells>
       {/* ── Fine-tune ───────────────────────────────────────────────────────

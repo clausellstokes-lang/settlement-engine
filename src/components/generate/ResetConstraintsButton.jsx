@@ -33,7 +33,7 @@ export default function ResetConstraintsButton() {
     // a desk): the count in the help line's voice, Clear all as the page's square chip (crChip.js), no size under 14 px.
     <span className="cr-clear">
       <span className="sg-help-line">
-        {setCount === 0 ? 'nothing forced or forbidden yet' : `${setCount} set across the three`}
+        {setCount === 0 ? 'Nothing forced or forbidden' : `${setCount} set across the three`}
       </span>
       {/* No native title= tooltip (shrink-only census, guidanceRegistry
           walker): the count line beside the button already says what is set,

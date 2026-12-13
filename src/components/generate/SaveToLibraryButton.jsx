@@ -126,7 +126,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
           onClick={handleSignupSave}
           disabled={saving}
           busy={saving}
-          title="We'll save your dossier as soon as you're in."
+          title="Saves once you sign in."
         >
           {/* THE NOUN FOLLOWS THE TIER (ODQ §934.22 item 3): this door asked a village of
             * 633 to save a 'town'. `tierNounFor` refuses a tier this build does not know,

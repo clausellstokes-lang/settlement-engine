@@ -195,7 +195,7 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
       render(<LayeredConfigurationPanel mode="advanced" />);
       // The "best on desktop" gate stands in for the constraint console.
       expect(screen.getByTestId('deep-constraints-mobile-gate')).toBeTruthy();
-      expect(screen.getByText(/best set on desktop/i)).toBeTruthy();
+      expect(screen.getByText('Open on a wider screen to force or forbid.')).toBeTruthy();
       // The raw constraint editors and their disclosure headers are gone.
       expect(screen.queryByText('Institutions')).toBeNull();
       expect(screen.queryByText('Available Services')).toBeNull();

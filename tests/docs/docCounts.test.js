@@ -244,7 +244,6 @@ describe('product copy: the pipeline rail states no step count (dom-4)', () => {
   });
 
   it('the rail promise survives (the absence arm is not vacuous)', () => {
-    expect(enJs).toMatch(/The rail on the right shows the steps the engine took\./);
     expect(enJs).toMatch(/The rail shows the steps the engine took\./);
   });
 });

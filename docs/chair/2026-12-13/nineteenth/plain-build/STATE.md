@@ -64,6 +64,55 @@ file `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-BUILD-1.txt` on the c
 - NOTED, NOT BUILT: `src/domain/display/tracePresentation.js` has no reader in `src/` now (its own test holds it); it
   is not taken out (nothing beyond the finding).
 
+## UNIT 4: THE PAGE THAT MAKES A SETTLEMENT AND THE FIRST RUN (C1 to C42, F1 to F8), BUILT IN PART
+
+BUILT, each old beside new in `OLD-NEW.md`: C1 (no reader: the key out), C2, C3 (the deck under the head out: the
+Guide's Quick start says Basic and Advanced already, nothing added), C4, C5 (the long lines out; the short one
+stands), C6, C7, C8, C9, C10, C11 (the close-out draws no focal line for a foundation alone: no empty element left),
+C12, C13, C14, C15, C16, C17, C18, C19, C20 by ruling (e), C22 (the gate's title alone; its message `null`), C23,
+C24, C25 (a resource's own incompatibility reason, where it has one, stays: the state with its reason), C26, C27,
+C28 by ruling (f) ("Themes allowed"), C29 by ruling (g), C30 (five machinery states out, three reworded: the step
+list skips a step with no word, as before), C31, C32, C33, C34, C37 by ruling (h) (NO READER FOUND: printed nowhere
+today; shortened as ruled, its removal a later dead-copy row), C38, C39, C40, C41 (the two subtitles: no reader,
+out; the rest of `generate.quickMode` and `generate.advancedMode` has no reader either: named, not taken out), F1
+(19 keys: no reader found, a key built from pieces included). THE GUIDE (ruling (n)): four short paragraphs in the
+Power user section (the Guide has no section named "Making a settlement" or "Fine-tune"; Power user is the one that
+speaks of the Advanced controls): archetype, Random and Custom (C14, C18); the threat levels (C29); the resources
+under Random (C26); isolation and magic (C28).
+
+NOT BUILT, BY ROW, WITH WHY:
+- F3, F4, F5, F6, F7 AND C35: F3 as proposed removes the post-forge coach CARD whole, and C35 its what-next list:
+  that is a mounted component with its own buttons (`App.jsx` mounts it lazily), a guidance host with five
+  registered whispers (`domain/display/guidanceRegistry.js`, held by its walker), a door site
+  (`generate/nextSteps.js`) and a chunk the build tests count. The start file binds "words only ... no control is
+  moved"; this is behaviour. FOR THE CHAIR: rule whether the card goes (and by which seat), or whether only its words
+  move. F4 to F7 are its whispers' bodies and go with that ruling.
+- F2: "Close" would make the coach's second control of that name (its corner X is already "Close"); held with F3.
+- C42 (the first half): the canonize hint is NOT behind the Realm's door (`settlement/NextActionRail.jsx`, the draft
+  rung), so the proposal's condition for GONE does not hold; it states what the act does. Stays; for the chair.
+- F8: the dossier's surveyor notes print nowhere today (`SurveyorNote` is mounted once, for the library); the notes'
+  registry holds their keys. Nothing to build.
+- C21, C36: STAYS as proposed.
+
+UNIT 2'S MISSED HOLDER, MOVED HERE: `scripts/lib/style-law-scan.mjs` allowed "the simulator" under
+`sampleDossier.footer`, which unit 2 cured; the allowance went dead at unit 2 and leaves in this commit with the
+five this unit's keys left. Unit 2's run did not name the style law: a slip of mine, said here.
+
+RUNS BY NAME (23:31 to 23:44 UTC): the 21 files of the unit's holders, then 36 files that render the changed
+components: every file green but these, EACH RED THE SAME AT THE BASE (run there in a scratch worktree):
+`doorSites.walker` (the two files of step 1), `negativeAssertionAnchor.walker` (the same eight files, line for
+line), `presumedThings.walker` (the Defense tab's literal and its stale row), `guidanceRegistry.walker`'s title=
+census (503 at the base, 502 here, baseline 486; not lowered: a base red), `deepCraftKillList` (78 and 60, as at
+the base), `phoneChromeFloor.census` (both arms red at the base; see the census below), `docCounts`'s migration
+count (215 against 217).
+
+ONE STOP, SENT: `tests/lint/sourceCitationIntegrity.walker.test.js` ARM 2 reds with FOUR NEW past-EOF citations, all
+in OTHER SEATS' RECORD FILES that cite lines of files this unit shortened:
+`docs/chair/2026-12-08/seventeenth/site-pages/create/STATE.md:783` (ConfigurationPanel.jsx:510, the file now 506
+lines), `.../site-pages/create-advanced/STATE.md:45` (WizardCloseout.jsx:241-252, now 228),
+`.../words-build/STATE-A.md:245` (CharacterPresetCard.jsx:234, now 196; ConfigurationPanel.jsx:523). The walker's
+cure is to re-address each citation to its symbol; the files are not this seat's (COMMON point 16, kept (7)).
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -73,11 +122,25 @@ file `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-BUILD-1.txt` on the c
 | `tests/components/createFormFrame.test.jsx` | the line under the button is a `cr-after` paragraph | nothing stands under the button | 0.3 |
 | `tests/helpers/doorSites/works.js` | the `sectionHelp.js` row's words: the Institutions help leaves the living world out | the Systems Health vintage promises no re-judging while the Realm is closed (the file still asks the registry for that alone) | 0.1, 0.2 |
 | `scripts/mutation-sweep.sh` | plant 114 substitutes "read side by side" | substitutes "viability and defense" | the systems pill |
+| unit 4: `tests/components/createFormFrame.test.jsx` | the deck under the head, the two Character lines, "In random pool", the four chip titles, the hints' first words, "nothing forced or forbidden yet", "Forging from your chosen foundations below." | no deck; `['Archetype']`; "In the random pool"; the four state words; the two hints whole; "Nothing forced or forbidden"; no focal line for a foundation alone | C2, C3, C11, C16, C20, C24, C25, C40 |
+| unit 4: `tests/components/createHeadersOnPlates.test.jsx` | "Pick a settlement archetype to shape it in one tap" (2), the Founding Worlds lead, "nothing forced or forbidden yet" | "Archetype"; the heading alone (its test's name says so); "Nothing forced or forbidden" | C16, C19, C40 |
+| unit 4: `tests/components/createBasicCensus.expected.json`, `createAdvancedCensus.expected.json` | the name field's placeholder "Leave blank for a random name", 6 entries | "Random name" | C27 |
+| unit 4: `crossroadsRequiredAccess`, `generateWizardFocus`, `layeredConfigurationPanel`, `sectionSearch`, `toggleGridBulkControls`, `saveToLibraryMintV2`, `createModeAsksBeforeDiscard`, `wizardEmptyState.proofPair` (tests) and `e2e/create-search-held.spec.js` | each pinned an old sentence | each the new one (the proof pair's card: the mode picker's "Basic" in place of the heading that left) | C25, C31, C22, C40, C34, C8, C9, C6 |
+| unit 4: `tests/components/pipelineRevealSteps.test.jsx` | its four steps began with `resolveConfig` | `resolveResources` to `assembleInstitutions` (four steps that still have a word) | C30 |
+| unit 4: `tests/docs/docCounts.test.js` | two anchors for the rail promise, one of them dead copy F1 took out | the one that stands | F1 |
+| unit 4: `tests/lint/styleLaw.walker.test.js` | the planted allow-listed key `generate.subtitle` | `surveyorDoor.proposed`, still allowed | C1 |
+| unit 4: `scripts/lib/style-law-scan.mjs` | six allowances of "the simulator" | out: their keys are gone or cured | C1, C2, F1, C31, 0.4 |
+| unit 4: `tests/lint/presumedThings.widened.register.json` | four stale rows of cured lines (by the register's own door, `--shrink`; the Defense tab's stale row, not this seat's, put back) | out | C9, C8, C12, C24 |
 | `tests/components/generatorPresentationTranslation.test.jsx` | the rail's opened step renders the translated trace, "Because of ..." and "What this shaped: ..." | the trace's translators themselves carry no machine vocabulary (the rail prints no trace) | the rail, (A); the holder the proposal named |
 
 ## FOR THE OWNER'S SIGNING
 
-None of figures. STORED PICTURES NOT TAKEN AGAIN (for the pictures' one taking): the minted look pages under
+A CENSUS FIGURE THAT MOVES DOWN (not signed; its test red at the base already): `phoneChromeFloor.census`, the
+floored sizes by route: `/create` 625 at the base, 621 here (registry 624); `/settlements` 870, 866 (869); `/gallery`
+670, 666 (669). The cause: the help lines unit 4 took out carried sub-floor sizes. Its liveness floor reads 1,942 at
+the base and 1,933 here (floor 2,000).
+
+STORED PICTURES NOT TAKEN AGAIN (for the pictures' one taking): the minted look pages under
 `docs/samples/organic-craft/` that print the houses' or the systems pill (the houses' institutions pages, the f1 and
 f3 overview and institutions pages, the frame's rail pages, and the rest the kit's drift guard names), and the two
 frozen sample towns `src/components/organic/samples/towns/{city,thorp}.town.json`, which print the pills' old
@@ -89,9 +152,39 @@ sentences. Moved by 0.1, 0.2 and the systems pill.
 |---|---|---|
 | 1 | the base | `cebc4c1d9d` |
 | 2 | the owner's two sentences, the waits, the systems pill | `c5a100957d` |
-| 3 | the rail, candidate (A), its one test | THIS COMMIT |
-| 4 | Create and the first run (C1 to C42, F1 to F8) | |
+| 3 | the rail, candidate (A), its one test | `a6895376e9` |
+| 4 | Create and the first run (C1 to C42, F1 to F8) | THIS COMMIT, in part (above) |
 | 5 | the landing page (L2 to L19) | |
 | 6 | a dossier's page (D1 to D25) | |
 | 7 | the sign-in (S1 to S27): NOT BEGUN until an entry says the sign-in's lane stands in the join | |
 | 8 | the close | |
+
+## CLOSED AT MY LINE (COMMON point 11): RESUME PLAN
+
+The seat closes with this commit, by its own estimate near 350,000. A successor starts from this file alone, at this
+lane's tip, after COMMON, the start file and the proposal (`FIRST-SCREENS.md` at `250ce563de9d` on
+`lane/plain-surface-2026-12-13`).
+
+1. FIRST: the chair's ruling on THE STOP (the four citations in other seats' records) and on F3/C35 and C42 (above):
+   fetch the record and read the entries newer than N-97 that name this seat or lane.
+2. UNIT 5, THE LANDING PAGE: rows L2 to L19 as proposed, with rulings (b) (L9: the sentence GOES, nothing in its
+   place), (c) (L1, L17 NOT touched), (d) (L19: both labels "Make a settlement"), (k) (L0 as proposed). L6's
+   `replay.subtitle` and L10, L11 carry style-law allowances in `scripts/lib/style-law-scan.mjs`: an allowance whose
+   key no longer holds its phrase leaves in the same commit (the walker's "dead allowances" arm). Search `tests/` and
+   `e2e/` for each old sentence first; this seat's unit 4 found its holders by a fixed-string search of the old
+   lines (`grep -rlF -f <list> tests e2e scripts`), and the style law and the citation walker by running them.
+3. UNIT 6, A DOSSIER'S PAGE: rows D1 to D25, with ruling (b) (D2: the second line GOES, nothing in its place), (m)
+   (the promises D8, D11 read against the code: a credit's price), D26 not yours. D1 and D2 are the rail's heading
+   and subline (`pipeline.title`, `pipeline.subtitle`, and `SimulationDrawer.jsx`).
+4. UNIT 7, THE SIGN-IN: NOT BEGUN until an entry says the sign-in's lane stands in the join (N-97 point 3: MERGE 11);
+   then the join's tip by one merge, one way, before the rows (rulings (i), (j), (m) for S3 and S17).
+5. RUN AFTER EACH UNIT, besides its holders: `styleLaw.walker`, `presumedThings.walker`,
+   `sourceCitationIntegrity.walker` (a shortened file can push an old record's citation past its end),
+   `phoneChromeFloor.census` (compare its rows with the base's figures in this file), `localeParity`.
+6. THE CLOSE: `OLD-NEW.md` whole; the list SIGNED BY THE SEAT; the pictures not taken again (above, and any later);
+   what was not built, by row.
+
+THE BASE REDS THIS LANE CARRIES, unchanged by it: the step 1 two; `negativeAssertionAnchor.walker` (eight files);
+`presumedThings.walker` (the Defense tab); `observedShapeReaders.walker` (five); `guidanceRegistry.walker`'s title=
+census (503 at the base); `deepCraftKillList` (two); `phoneChromeFloor.census` (two); `docCounts`'s migration count;
+`mutationCoverageManifest` (the joiner's).

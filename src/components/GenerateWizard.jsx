@@ -417,9 +417,6 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
             @enforced-by tests/components/createHeadersOnPlates.test.jsx */}
         <header className="sg-head">
           <h1>{t('generate.introTitle')}</h1>
-          <p className="sg-deck">{wizardMode === 'advanced'
-            ? t('generate.introSubtitleAdvanced')
-            : t('generate.introSubtitleBasic')}</p>
         </header>
 
         {/* THE LEAF (C1r-c1 — the FORGE commissioning-desk composition, docs/
@@ -642,10 +639,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           }}>
             <div style={{ textAlign: 'center', marginBottom: SP.md }}>
               <div style={{ fontFamily: serif_, fontSize: FS.xl, fontWeight: 700, color: INK, marginBottom: SP.xs }}>
-                Or start a new settlement
-              </div>
-              <div style={{ fontFamily: sans, fontSize: FS.sm, color: MUTED }}>
-                Pick a mode to forge another.
+                Start a new settlement
               </div>
             </div>
             <ModeSelector
@@ -663,7 +657,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           open={!!pendingExit}
           tone="warning"
           title="Leave this draft?"
-          body="This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again."
+          body="This draft is not saved and will be lost."
           confirmLabel={pendingExit === 'back' ? 'Discard and go back' : 'Discard and start new'}
           onConfirm={() => doExit(pendingExit)}
           onCancel={() => setPendingExit(null)}

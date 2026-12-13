@@ -87,7 +87,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         expect(h1s.length).toBe(1);
         expect(h1s[0].parentElement.classList.contains('sg-head')).toBe(true);
         expect(h1s[0].textContent).toBe('Forge a settlement');
-        expect(h1s[0].parentElement.querySelector('.sg-deck')).not.toBeNull();
+        expect(h1s[0].parentElement.querySelector('.sg-deck'), 'no deck under the head (C2, C3)').toBeNull();
         expect(container.querySelector('[data-testid="create-intro-plate"]'), 'the plate under the head is gone').toBeNull();
         // the one gold action, and no line under it (N-90 point 3 (b): no forecast of the wait)
         const forge = [...sheet.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Forge a draft');
@@ -237,9 +237,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       expect(section.matches('.sg-sheet section.cr-section')).toBe(true);
       expect(partsOf(container)[0], 'the panel\'s first part').toBe(section);
       const lines = [...section.querySelectorAll(':scope > p.sg-help-line')].map((p) => p.textContent);
-      expect(lines[0]).toBe('Pick a settlement archetype to shape it in one tap');
-      expect(lines[1]).toMatch(/^Pick an archetype to shape the five priorities, choose Random/);
-      expect(lines.length).toBe(2);
+      expect(lines).toEqual(['Archetype']);
       drawsNothing(section, 'Character');
       let up = section.parentElement; const sheet = container.querySelector('.sg-sheet');
       while (up && up !== sheet) { expect(up.style.background || up.style.backgroundColor, 'no fill under Character').toBe(''); up = up.parentElement; }
@@ -298,7 +296,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       drawsNothing(section, 'Foundations, Fine-tune at Random', discOwn);
       // by hand: the resources' and the stresses' own Random off; every state a chip can take is drawn
       const st = useStore.getState();
-      const offered = [...section.querySelectorAll('button[title^="In random pool"]')].map((b) => b.textContent);
+      const offered = [...section.querySelectorAll('button[title="In the random pool"]')].map((b) => b.textContent);
       expect(offered.length, 'the random pool is drawn').toBeGreaterThan(3);
       const randoms = [...section.querySelectorAll('button[aria-pressed="true"]')].filter((b) => b.textContent === 'Random');
       expect(randoms.length, 'the resources\' Random and the stresses\'').toBe(2);
@@ -309,13 +307,13 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         useStore.getState().updateConfig({ nearbyResources: keys.slice(0, 3), nearbyResourcesState: { [keys[1]]: 'abundant', [keys[2]]: 'depleted' } });
       });
       drawsNothing(section, 'Foundations, Fine-tune by hand', discOwn);
-      const chips = [...section.querySelectorAll('button[title]')].filter((b) => /^(Not included|Included|Forced)/.test(b.title));
+      const chips = [...section.querySelectorAll('button[title]')].filter((b) => /^(Not included|Included|Abundant|Depleted)$/.test(b.title));
       const face = (re) => chips.find((b) => re.test(b.title));
-      const off = face(/^Not included/); const allow = face(/^Included/);
+      const off = face(/^Not included$/); const allow = face(/^Included$/);
       expect([off.style.borderStyle, off.style.fontWeight], 'off: a dashed edge, light').toEqual(['dashed', '400']);
       expect([allow.style.borderStyle, allow.style.fontWeight], 'allow: a solid edge, heavy').toEqual(['solid', '700']);
-      expect(face(/^Forced abundant/).textContent.startsWith('Abundant'), 'abundant: its word').toBe(true);
-      expect(face(/^Forced depleted/).textContent.startsWith('Depleted'), 'depleted: its word').toBe(true);
+      expect(face(/^Abundant$/).textContent.startsWith('Abundant'), 'abundant: its word').toBe(true);
+      expect(face(/^Depleted$/).textContent.startsWith('Depleted'), 'depleted: its word').toBe(true);
       for (const b of chips) expect(b.hasAttribute('aria-pressed'), `"${b.textContent}" gains no pressed state`).toBe(false);
       // the chosen stress: dark and heavier, no tick (ruling (2)), told by the aria-pressed it already carries
       const stresses = [...section.querySelectorAll('button[aria-pressed]')].filter((b) => !/^(Random)$/.test(b.textContent));
@@ -342,7 +340,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       expect(partsOf(container)[2], 'the panel\'s third part').toBe(section);
       expect([...section.querySelectorAll('p.sg-help-line')][0]?.textContent).toBe('force or forbid specifics');
       const clear = [...section.querySelectorAll('button')].find((b) => b.textContent === 'Clear all');
-      expect([clear?.disabled, clear?.parentElement.textContent]).toEqual([true, 'nothing forced or forbidden yetClear all']);
+      expect([clear?.disabled, clear?.parentElement.textContent]).toEqual([true, 'Nothing forced or forbiddenClear all']);
       const folds = [...section.querySelectorAll('section')];
       expect(folds.map((f) => f.className)).toEqual(['sheet-fold', 'sheet-fold', 'sheet-fold']);
       const heads = folds.map((f) => f.querySelector(':scope > button'));
@@ -351,7 +349,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       ]);
       for (const b of heads) fireEvent.click(b);
       const hints = folds.map((f) => f.querySelector(':scope > .sheet-fold-body > p.sg-help-line')?.textContent);
-      expect(hints.map((t) => (t || '').split(' ')[0])).toEqual(['Force', 'Guarantee', 'Control']);
+      expect(hints).toEqual([undefined, 'A forced service brings the house that provides it.', 'Goods that leave and goods that arrive.']);
       // (e) is rebuilt a panel a commit (SITE-PAGE CREATE I): a panel not yet rebuilt is left out here; Trade's is in
       const pending = folds.filter((f) => !PANELS_REBUILT.includes(f.querySelector(':scope > button .sheet-fold-title')?.textContent));
       const panelInside = (el) => pending.some((f) => f.contains(el.closest('.sheet-fold-body > :not(.sg-help-line)'))) || !!el.closest('button[aria-label^="Help: "]');
@@ -580,7 +578,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
           useStore.setState({ institutionToggles: {} });
           useStore.getState().updateConfig({ priorityEconomy: 50, targetCampaignId: null, culture: 'germanic' });
         });
-        expect(closeout().querySelector('.cr-closeout-inline')?.textContent.trim()).toBe('Forging from your chosen foundations below.');
+        expect(closeout().querySelector('.cr-closeout-focal'), 'a foundation alone draws no focal line').toBeNull();
         drawsNothing(closeout(), 'the close-out, by a foundation');
       });
     }
