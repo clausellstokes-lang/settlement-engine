@@ -1,5 +1,44 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 3: STATE (kept current at every push; FIFTH JOIN 2's and FIFTH JOIN 1's sections below are left as they were)
+
+`git rev-parse HEAD` at seating: f216e802634565000a07028771467abeb296656c, equal letter for letter to the lane read by name.
+Seat: FIFTH JOIN 3, the joiner seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
+Session: session_01FbPLbdjKXvQmDLWLGpykbF. Seated at 20:20 UTC or after (N-80 point 2).
+Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-FIFTH-JOIN-3.txt` on the record at `87abd6f103`, sha256
+`60d37905e74f7179e778ee95561f9c323b4c06f77ce8e382530bd2d03cda6508`, checked at seating. THE ORDER: merge 8 (JOIN CURES 1's
+lane), then the one set of runs with `tests/architecture/`, then each lane an entry names by sha. BY THE BAR (N-77 points 1
+and 2) this seat cures nothing and classes; a red already classed is named by its class and not measured again.
+
+## STEP 1, THE BASE (20:24 to 20:31 UTC)
+
+The checkout unshallowed whole; `npm ci` exit 0; the three push gates: ratchet 167 / 167, strict 1,113 / 1,113, lint 0
+errors and 40 warnings, each exit 0 and equal to FIFTH JOIN 2's. Sent to the chair at 20:31 UTC.
+
+## THE TABLE OF MERGES (FIFTH JOIN 3)
+
+| n | lane | sha merged | merge commit | conflicts | the lane's own tests | the hook's gates |
+|---|---|---|---|---|---|---|
+| 8 | JOIN CURES 1's, `lane/join-cures-2026-12-13` (BUILT 20:02 UTC, N-78 point 3) | `4b18dda21e6e8ce6e3bfe162cc8056c52ce70031` (read by name at 20:31 UTC: equal) | `2c7db3c30fd17ff3188a27d3f8b5f19f2b2e3fd2` | NONE; the tree equals git's own merge of the two parents (`git merge-tree`); the lock file unchanged. Its FOR THE JOINER rows all stand on the merged tree: no side of a later lane overwrote them | 19 files by name, 20:32 to 20:35 UTC: the 7 test files the merge changes, the units' named neighbours (`supplyTownInputs`, `supplyLaws`, `supplyAtSeam`, `magicRelianceSource`, `bar5MagicReliance`, `magicAbsentReliance`), `tests/architecture/` `factHomesLazy` and `engineCoreLazyEdge`, the four walkers its units bear on: 15 green, 4 red (632 of 639 tests green, 2 skipped); below | at the push |
+
+### Merge 8: the four red files, classed by the tables (nothing measured again)
+
+| file | the failing case | class |
+|---|---|---|
+| `tests/lint/negativeAssertionAnchor.walker.test.js` | 29 bare negatives in 8 files: the houses' 4, the people's 2, the frame's 23 | AS CLASSED: JOIN CURES 2's UNIT 2 (N-80 point 1 (b)). The trunk's 13 are GONE: JOIN CURES 1's unit 4 |
+| `tests/lint/factLayers.walker.test.js` | READERS: `ConfigurationPanel.jsx` and `PowerRegister.jsx` | AS CLASSED: the look's held row; the houses' (merge 4's row). `supplyTownInputs.js` is GONE: JOIN CURES 1's unit 2 |
+| `tests/lint/mutationCoverageManifest.test.js` | TOTALITY: 11 files | AS CLASSED (merge 6's 11; N-78 point 3 (a), JOIN CURES 2) |
+| `tests/lint/sovereigntyLightingContract.walker.test.js` | the census 4,248 against 3,996 | AS CLASSED: the lighting census, held for the one signing (N-66 point 2 (b), N-73 point 4 (b)) |
+| the same walker | THE PARK-DEBT ARM, 109 against the ceiling 106 | NAMED BY NO TABLE: JOIN CURES 1's unit 3 left it at 106 on its base `c1c205e7c6`; the three more came on the join with merges 3, 4, 6 and 7, whose runs did not hold this walker. Which lane, a glance does not tell |
+
+## RESUME PLAN (FIFTH JOIN 3; a successor starts here alone)
+
+1. As FIFTH JOIN 1's plan, step 1. Then read this section, and the record's entries newer than N-80 that name the join.
+2. MADE: merge 8 (above), pushed with this STATE. JOIN CURES 2 is cut at the tip that holds it.
+3. NEXT: THE ONE SET OF RUNS on the joined tree, as FIFTH JOIN 2's RESUME PLAN point 3 lists the directories, with
+   `tests/architecture/`; the reds in one table by file, each classed by the tables above and JOIN CURES 1's unit 7 (its
+   STATE); a red no table names gets one line. Then each lane an entry of the chair names by sha.
+
 # FIFTH JOIN 2: STATE (kept current at every push; FIFTH JOIN 1's sections below are left as they were)
 
 `git rev-parse HEAD` at seating: c1c205e7c6b57739c4cdd458d84e9525752a048e, equal letter for letter to the lane read by name.
