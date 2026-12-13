@@ -118,7 +118,7 @@ gives me its three data files; point 6 (a): the Celtic-inspired temple's twins c
 seam (a row of mine once ruled); point 16: each house reader's table, ruled as its culture closes, reaches me as data.
 Nothing in it rules unit 2.
 
-## RESUME PLAN (written at the close, 08:11 UTC)
+## NAMES BUILD 1'S RESUME PLAN (written at its close, 08:11 UTC; NAMES BUILD 2 starts from it)
 
 PUSHED at the close: STEP 1; unit 2's scan and helper, the primitives, `src/components/new` (a) and (b), the print's
 crisis page, and the DM block taken back. The remote equals the head. Nothing is unpushed. A successor starts here alone:
@@ -162,3 +162,42 @@ crisis page, and the DM block taken back. The remote equals the head. Nothing is
    for the five, CN-7 then CN-8 then CN-9, each with its lines; the South Asian cremation rungs said rung by rung in one
    message first). `tests/security/doorFormsWithheld.test.js` green at every push, and a test of the guarantee for every
    row added.
+
+# NAMES BUILD 2: STATE (carried on from NAMES BUILD 1's, above)
+
+- **Seat:** NAMES BUILD 2, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the one
+  writer of `lane/names-build-2026-12-13`, seated at `41a27bbe110918134230bf3a9c00c7c726544dbd` (read by name, equal to the
+  checkout). Start file `prompts/START-NAMES-BUILD-2.txt` on the record at `887a769c25`, its sha256 `493ba797...5dd0ed`
+  matched; COMMON-NINETEENTH, START-NAMES-BUILD-1, this STATE, N-17 points 7 to 9, N-18, N-19 and N-20 read.
+
+## STEP 1, THE BASE (08:42 to 08:48 UTC)
+
+`npm ci` exit 0; `typecheck:ratchet` 167, ceiling 167; `typecheck:domain:strict` 1113, ceiling 1113; `lint` 0 errors, 40
+warnings; both walkers, the leaf's, the guarantee's, the seam's, the scan's (33 pending), the six surfaces', the seam's
+census and unit 2's four tests by name: 12 files, 173 of 173.
+
+## THE SIGNED PIN (N-20 point 10 (a); `056db572f`)
+
+The print's DM block reads the door, handed the record its chapter (`PowerStructure.jsx`) is handed; the pin in
+`tests/pdf/whoRunsThisTownDm.test.jsx` moved as signed, with a dated note, and nothing else of that file. Red at the base's
+files 3 of 10, green 10 of 10; a plant (the front's house not handed the record) reds 3, taken out, sha256 equal
+(`e6b4c71f...838b`). The scan 33 to 32. Every test file that imports a changed file (15 files, 247 cases): 12 red, every one
+red at the base too, case for case: `proseNumerics` 3 (known) and `proseWiringCensus.walker` 9 (run on a base worktree at
+`41a27bbe11`, the same nine cases); `whoRunsThisTownDm` > "the view model carries `dm` only on the DM layer" is the base's.
+THE FIELD: the plan of 120 births rebuilt (42 `sa1r-<size>-<terrain>` over `TERRAINS`, 24 `sa1s-<crisis>-<size>` over famine,
+under_siege, religious_conversion, plague_onset, 48 `sab-<culture>-<size>-<plains|coastal>`, 6 `sab-germanic-<size>`),
+base `eff5c5af3e` against `056db572f`: 317,618 printed lines, 0 move.
+
+## VISIBLE WORDS CHANGED (NAMES BUILD 2; old beside new)
+
+| site | old | new |
+|---|---|---|
+| the print's DM block: a handler's, an agent's and a front's house, in a town of the five or a blend | Druid Circle | Grove Circle |
+
+## FOR THE OWNER'S SIGNING (NAMES BUILD 2)
+
+The DM block's pin is SIGNED and built (`056db572f`). None waiting.
+
+## RESUME PLAN (NAMES BUILD 2, written at 08:56 UTC; replaced at each push)
+
+1. Unit 2 goes on from NAMES BUILD 1's RESUME PLAN point 2, the DM block done. Next: batch `src/components/new` (c).
