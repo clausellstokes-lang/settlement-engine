@@ -50,7 +50,10 @@ OWN CHOICE, AND AFTER THAT THE READER'S, WHATEVER THE APP'S OWN STORE HOLDS. On 
 | W9 step (ii): the arm `cardFocusReadsThePage` as it stands at the tip | STANDS (red 3 of 7 at the cure's parent, the three click cases and the control green; 7 of 7 at the tip) |
 | W10 step (ii): the arm `openingPanelsReadThePage` | STANDS (red 3 of 7 at the cure's parent, the three press cases and the control green; 7 of 7 at the tip) |
 | W11: the diff of units 8 to 11, file by file | STANDS (below) |
-| G: the sign-in's cures, units 1, 3 and 4 of SIGNIN 18 | NOT YET READ (next) |
+| G(1) step (i): SIGNIN 18 unit 1 on my own cases | STANDS (a pop-up opened by hand opens in its form; with two tabs a sign-in in one closes the other's pop-up and a later sign-out brings nothing back; a guarded page, Back and Forward under a showing pop-up draw it with the address's own form, and a sign-in returns where the address says) |
+| G(3) step (i): SIGNIN 18 unit 3 on my own values | STANDS (every value the check lets through lands on this site; every value it refuses lands where a refused link lands; none on the error screen, none off the site; three of my values red at the cure's parent) |
+| G(4) step (i): SIGNIN 18 unit 4 on my own cases | STANDS (one request for repeated presses while one waits, on sign in, create account and both steps of the forgotten password; once it has ended, a press sends again) |
+| G(1), G(3), G(4) step (ii): the arms, describes `SIGNIN 18 unit 1`, `3` and `4` of the tip's spec | STANDS (red at each cure's parent: 6 of 7, 2 of 2, 3 of 3; 12 of 12 at the tip) |
 | S5, S6: the veil's row H5b and its builder's diff | WAIT for the chair's message (N-84 point 2) |
 
 ## STEP (i), AS RUN
@@ -92,6 +95,17 @@ OWN CHOICE, AND AFTER THAT THE READER'S, WHATEVER THE APP'S OWN STORE HOLDS. On 
 - `docs/chair/2026-12-13/nineteenth/tabs-build/STATE.md`: the builder's account.
 - Twelve files in all; none outside a unit; no package file moved.
 
+## ROW G, AS RUN (22:33 to 22:50 UTC)
+- `lane/site-page-signin-2026-12-08` at `f86a2b73278d`, read by name in a scratch worktree of its own; each tree served
+  alone on :5174 in the configured mode its arms use, the service answered from fixed data, no account; the container's
+  browser through a scratch config, traces off, never committed.
+- Step (i): 7 cases of my own at the tip, two of them run again after a fault of my own case set (one read in a context
+  already signed in, one pressed on a field emptied by the refusal); my 22 values of the next parameter for a person
+  arriving signed in, and 6 for a person signing in, read at the tip and at the cure's parent with the arm's own mark of
+  the error screen.
+- Step (ii): the tip's spec (sha256 db31639c1b8f... equal to the tip's) copied into a scratch worktree of each cure's
+  parent (`ea389eae3`, `c81a0e231`, `980e5c621`), each tree served alone, each describe run by name.
+
 ## FOR THE OWNER'S SIGNING
 Nothing. This seat signs nothing and moved nothing.
 
@@ -102,8 +116,6 @@ entries; states of the store beyond this seat's twelve.
 ## RESUME PLAN (a successor, on any account, can start here with the guarantees alone)
 1. Fetch the record; read the chair's entries newer than N-94 that name this seat or this lane. A ruling there binds
    first.
-2. Rows W8 to W11 are closed and said to the chair. Row G is next: `lane/site-page-signin-2026-12-08` at `f86a2b73278d`,
-   read by name in a worktree of its own; each of units 1, 3 and 4 from its guarantee's sentence on cases of the
-   successor's own, in a browser, then the builder's arm red at the cure's parent and green at the tip.
-3. S5 and S6 begin only on the chair's message naming the veil's tip. If it has not come when row G is closed, say so
-   in one line and end the turn.
+2. Rows W8 to W11 and row G are closed and said to the chair.
+3. S5 and S6 begin only on the chair's message naming the veil's tip: each in the two steps of the start file, on local
+   chains, by the paragraphs of `START-SERVER-VEIL-CHECK-7.txt` it points to.
