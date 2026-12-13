@@ -17,9 +17,9 @@ joiner's joined-tree figures).
 | unit | state | commit |
 |---|---|---|
 | 1, the first page's weight | BUILT | `0dd3c2cf05` (pushed 19:01 UTC) |
-| 2, the supply account's file in two registers | BUILT | this push |
-| 3, the park-debt arm | next | |
-| 4, the anchors | | |
+| 2, the supply account's file in two registers | BUILT | `9c572e9ab2` (pushed) |
+| 3, the park-debt arm | BUILT | this push |
+| 4, the anchors | next | |
 | 5, the Foundry journal's case | | |
 | 6, the render test's clock | | |
 | 7, the twelve not classed (a measure) | | |
@@ -104,11 +104,29 @@ By name, green after: `tests/domain/supply/` supplyTownInputs, supplyAccount, su
 (123 / 123); `tests/components/magicRelianceSource`, `tests/domain/bar5MagicReliance`, `tests/domain/magicAbsentReliance`
 (24 / 24). The build after unit 2 equals unit 1's chunk for chunk: every edge and every size, first paint unmoved.
 
+### UNIT 3: THE PARK-DEBT ARM, ITS CEILING NOT RAISED
+
+THE FILE, by the walker's own list (its arm run in scratch worktrees with its ceiling set to 0 so it names every file;
+nothing of that pushed): 106 files at the fourth join `cdd43784ba`, 107 at this lane's base; the one more is
+`tests/joins/supplyRecipes.test.js` (the supply chains' lane), parked on `TEST_CONTEXT_PARAM:test.each()` alone: its
+`test.each(ENTRIES)('%s', (id, r) => ...)`. WHAT THE CONTRACT ASKS of a file not parked (the arm's own words): a plain
+parameterless test looping over the rows in its body. THE CURE: the same body, unchanged but for indentation, runs for
+every recipe inside one test `every recipe, each by its id` through `tests/helpers/seedFailures.js`
+(`collectSeedFailures`, then `expectNoSeedFailures`: every row run, the failures reported by row). No assertion moved.
+
+| arm | base | cure | plant (the base's file restored) |
+|---|---|---|---|
+| sovereigntyLightingContract.walker, THE EACH-FAMILY PARK DEBT | red, 107 against 106 | GREEN | red, 107; the file's sha256 `9fd44ff3...5572e` equal after |
+| `tests/joins/supplyRecipes.test.js` | green, 322 tests | green, 41 tests (the 282 rows now inside one) | |
+| `tests/lint/seedLoopTotality.walker.test.js` | | green | |
+| the walker's other cases | the census arm red (held) | the census arm red (held), 4,227 | |
+
 ## FOR THE OWNER'S SIGNING (nothing recorded by this seat)
 
 | figure | old | new | held by |
 |---|---|---|---|
 | the engine chunk's size (unit 1: the four supply readers now ride in it) | 939,511 | 940,101 | `tests/build/vendorPdfLazy.test.js`, "the engine chunk still exists (lazy) and remains large", ceiling 909,928, red at the base already |
+| the lighting census's count of files (unit 1's new test file) | 4,226 | 4,227 | `tests/lint/sovereigntyLightingContract.walker.test.js`, the census arm, pinned 3,996, red at the base already |
 
 ## FOR THE OWNER (in a person's words)
 
@@ -121,6 +139,7 @@ By name, green after: `tests/domain/supply/` supplyTownInputs, supplyAccount, su
 | unit | files | what a merge must keep |
 |---|---|---|
 | 1 | `vite.config.js` (four rows at the end of ENGINE_SHARED_DOMAIN_EXCISIONS); `tests/build/supplyTablesLazy.test.js` (new) | the four rows; a file new to `src/domain/supply/` that a generator imports also joins the list, or supplyTablesLazy reds |
+| 3 | `tests/joins/supplyRecipes.test.js` (the one `test.each` made a parameterless test through `seedFailures.js`) | no `each`/`for` back in that file; a merge that takes the supply lane's own copy of the file returns the 107th |
 | 2 | `src/domain/goods.schema.js` (one roster row); `src/domain/magicReliance.js` (`chainMagicallySustained`, new); `src/domain/supply/supplyTownInputs.js` (calls it) | the row; the call (a name test of the magic family in that file reds the fact layers' READERS arm) |
 
 ## FOR THE READER
@@ -131,11 +150,13 @@ By name, green after: `tests/domain/supply/` supplyTownInputs, supplyAccount, su
 - UNIT 2. GUARANTEE: `supplyTownInputs.js` stands in the goods roster as the tree derives it, and reads no homed fact by
   a name test of its own. ARMS: vendorPdfLazy's roster arm; factLayers.walker's READERS arm (red on the look's held
   `ConfigurationPanel.jsx` alone).
+- UNIT 3. GUARANTEE: no more files park on `each` alone than the ceiling, 106; supplyRecipes is credited. ARM: the
+  lighting walker's park-debt arm.
 
 ## RESUME PLAN (a successor starts here alone)
 
 1. Clone whole, `npm ci`, check out `lane/join-cures-2026-12-13` at its remote tip. Read COMMON-NINETEENTH.md, the start
    file, the chair's entries N-59 point 3, N-60 point 1, N-66, N-67 and every newer entry naming this seat, then this STATE.
 2. Units BUILT are in the table above. Go on at the first unit not BUILT, in the start file's order.
-3. Unit 3: find the 107th file by the lighting walker's own list at the base `cdd43784ba` and at the tip; bring it to
-   what the contract asks of a file not parked; THE CEILING IS NOT RAISED.
+3. Unit 4: thirteen anchors (supplyAccount 7, supplyRecipes 4, supplyGoods 1, depositWithholding 1), the model the
+   commit `0ff98235fa`; `tests/lint/negativeAssertionAnchor.walker.test.js` green after.

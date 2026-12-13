@@ -33,6 +33,7 @@ import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
 import { SUPPLY_CHAIN_NEEDS, RESOURCE_CHAINS } from '../../src/data/goods/chains.js';
 import { resourceKeyForLabel } from '../../src/domain/resourceSemantics.js';
 import { HOUSEHOLD_NEEDS } from '../../src/domain/supply/supplyAccount.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 const CATALOGUE = new Set();
@@ -73,36 +74,41 @@ describe('supplyRecipes: one entry a house of the catalogue, or the owed list', 
 });
 
 describe('supplyRecipes: the shape of a recipe (R1 to R4, R6, R8 to R10)', () => {
-  test.each(ENTRIES)('%s', (id, r) => {
-    const fields = Object.keys(r).sort();
-    expect(fields.filter((f) => !['ruling', 'wins', 'uses', 'tradeHouse', 'deposit', 'ownUse', 'wants', 'toOrder'].includes(f)), 'R6: exactly the closed fields, no source').toEqual(['doesWorkOf', 'facts', 'makes', 'needs']);
-    if ('deposit' in r) { expect(r.deposit, 'deposit: true or absent').toBe(true); expect((r.wins ?? []).length, 'deposit only with wins').toBeGreaterThan(0); }
-    if ('ownUse' in r) expect(r.ownUse, 'ownUse: true or absent').toBe(true);
-    if ('toOrder' in r) { expect(r.toOrder.length, 'toOrder: one good at least').toBeGreaterThan(0); expect(Object.isFrozen(r.toOrder)).toBe(true); for (const g of r.toOrder) { expect(carried(g), `toOrder: ${g} carried`).toBe(true); expect(r.makes, `toOrder: ${g} not also its trade`).not.toContain(g); } }
-    const wants = r.wants ?? [];
-    expect(wants.length, 'three wants at most').toBeLessThanOrEqual(3);
-    for (const w of wants) { expect(w.length).toBeGreaterThan(0); for (const g of w) expect(SUPPLY_GOODS[g], `want: ${g}`).toBeDefined(); }
-    if ('wants' in r) expect(Object.isFrozen(r.wants) && r.wants.every(Object.isFrozen)).toBe(true);
-    expect(Object.isFrozen(r) && Object.isFrozen(r.needs) && Object.isFrozen(r.makes) && Object.isFrozen(r.doesWorkOf)).toBe(true);
-    const wins = r.wins ?? [], uses = r.uses ?? [];
-    expect(r.needs.length + (wins.length ? 1 : 0), 'R1: three needs at most, winning a ground counting as one').toBeLessThanOrEqual(3);
-    expect(uses.length, 'three uses at most').toBeLessThanOrEqual(3);
-    for (const u of uses) { expect(u.length).toBeGreaterThan(0); for (const g of u) expect(SUPPLY_GOODS[g], `use: ${g}`).toBeDefined(); }
-    if ('wins' in r) { expect(wins.length).toBeGreaterThan(0); expect(Object.isFrozen(r.wins)).toBe(true); for (const w of wins) expect(SUPPLY_GROUNDS[w], `wins: ${w}`).toBeDefined(); }
-    if ('uses' in r) expect(Object.isFrozen(r.uses) && r.uses.every(Object.isFrozen)).toBe(true);
-    if ('tradeHouse' in r) expect(r.tradeHouse).toBe(true);
-    for (const need of r.needs) {
-      expect(need.length, 'R2: a need names at least one good').toBeGreaterThan(0);
-      expect(new Set(need).size, 'R2: no good twice in a need').toBe(need.length);
-      for (const g of need) expect(SUPPLY_GOODS[g], `R9: ${g}`).toBeDefined();
-    }
-    for (const g of r.makes) expect(SUPPLY_GOODS[g], `R9: ${g}`).toBeDefined();
-    for (const w of r.doesWorkOf) { expect(CATALOGUE.has(w), `R4: ${w}`).toBe(true); expect(w).not.toBe(id); }
-    expect(['tables', 'ruled'], 'R10').toContain(r.facts);
-    if (r.facts === 'ruled' || (r.needs.length === 0 && wins.length === 0) || (r.makes.length === 0 && wins.length === 0)) {
-      expect(typeof r.ruling === 'string' && r.ruling.trim().length > 0, 'R8, R10: its ruling sentence').toBe(true);
-    }
-    if (r.facts === 'tables') { expect(PROOFS[id], 'R10: a `tables` recipe stands in the table of proofs').toBeTypeOf('function'); PROOFS[id](); }
+  // JOIN CURES 1 unit 3 (2026-12-13; N-60 point 1 (c), the lighting contract's each-family park debt, its ceiling not raised):
+  // the rows run in one parameterless test, every recipe through collectSeedFailures, so the file is credited. No assertion moved.
+  test('every recipe, each by its id', () => {
+    const failures = collectSeedFailures(ENTRIES, ([id, r]) => {
+      const fields = Object.keys(r).sort();
+      expect(fields.filter((f) => !['ruling', 'wins', 'uses', 'tradeHouse', 'deposit', 'ownUse', 'wants', 'toOrder'].includes(f)), 'R6: exactly the closed fields, no source').toEqual(['doesWorkOf', 'facts', 'makes', 'needs']);
+      if ('deposit' in r) { expect(r.deposit, 'deposit: true or absent').toBe(true); expect((r.wins ?? []).length, 'deposit only with wins').toBeGreaterThan(0); }
+      if ('ownUse' in r) expect(r.ownUse, 'ownUse: true or absent').toBe(true);
+      if ('toOrder' in r) { expect(r.toOrder.length, 'toOrder: one good at least').toBeGreaterThan(0); expect(Object.isFrozen(r.toOrder)).toBe(true); for (const g of r.toOrder) { expect(carried(g), `toOrder: ${g} carried`).toBe(true); expect(r.makes, `toOrder: ${g} not also its trade`).not.toContain(g); } }
+      const wants = r.wants ?? [];
+      expect(wants.length, 'three wants at most').toBeLessThanOrEqual(3);
+      for (const w of wants) { expect(w.length).toBeGreaterThan(0); for (const g of w) expect(SUPPLY_GOODS[g], `want: ${g}`).toBeDefined(); }
+      if ('wants' in r) expect(Object.isFrozen(r.wants) && r.wants.every(Object.isFrozen)).toBe(true);
+      expect(Object.isFrozen(r) && Object.isFrozen(r.needs) && Object.isFrozen(r.makes) && Object.isFrozen(r.doesWorkOf)).toBe(true);
+      const wins = r.wins ?? [], uses = r.uses ?? [];
+      expect(r.needs.length + (wins.length ? 1 : 0), 'R1: three needs at most, winning a ground counting as one').toBeLessThanOrEqual(3);
+      expect(uses.length, 'three uses at most').toBeLessThanOrEqual(3);
+      for (const u of uses) { expect(u.length).toBeGreaterThan(0); for (const g of u) expect(SUPPLY_GOODS[g], `use: ${g}`).toBeDefined(); }
+      if ('wins' in r) { expect(wins.length).toBeGreaterThan(0); expect(Object.isFrozen(r.wins)).toBe(true); for (const w of wins) expect(SUPPLY_GROUNDS[w], `wins: ${w}`).toBeDefined(); }
+      if ('uses' in r) expect(Object.isFrozen(r.uses) && r.uses.every(Object.isFrozen)).toBe(true);
+      if ('tradeHouse' in r) expect(r.tradeHouse).toBe(true);
+      for (const need of r.needs) {
+        expect(need.length, 'R2: a need names at least one good').toBeGreaterThan(0);
+        expect(new Set(need).size, 'R2: no good twice in a need').toBe(need.length);
+        for (const g of need) expect(SUPPLY_GOODS[g], `R9: ${g}`).toBeDefined();
+      }
+      for (const g of r.makes) expect(SUPPLY_GOODS[g], `R9: ${g}`).toBeDefined();
+      for (const w of r.doesWorkOf) { expect(CATALOGUE.has(w), `R4: ${w}`).toBe(true); expect(w).not.toBe(id); }
+      expect(['tables', 'ruled'], 'R10').toContain(r.facts);
+      if (r.facts === 'ruled' || (r.needs.length === 0 && wins.length === 0) || (r.makes.length === 0 && wins.length === 0)) {
+        expect(typeof r.ruling === 'string' && r.ruling.trim().length > 0, 'R8, R10: its ruling sentence').toBe(true);
+      }
+      if (r.facts === 'tables') { expect(PROOFS[id], 'R10: a `tables` recipe stands in the table of proofs').toBeTypeOf('function'); PROOFS[id](); }
+    });
+    expectNoSeedFailures(failures, 'the shape of every recipe (R1 to R4, R6, R8 to R10)');
   });
 });
 
