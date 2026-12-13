@@ -15,9 +15,13 @@
   2, N-15, N-16 points 7 and 8, N-17; E-150 and E-157; CULTURES MEASURE 2's report whole; CULTURE NAMES MEASURE 1's STATE
   whole; the gate, the leaf at the tip whole, the label seam, the description and chain readers of the gate; the three
   profiles.
-- **Written:** 07:25 UTC (the gate's measure and the slur pass).
-- **Pushes:** 1, the gate's measure and the slur pass (this file, `REPORT.md`, `GATE-TABLE.md`, `tools/`).
-- **Messages:** 06:52 UTC, seated (asks nothing). After push 1: one line, the gate's measure and the slur pass pushed.
+- **Written:** between 07:17 and 07:23 UTC (the gate's measure and the slur pass; the clock read at 07:17:16 before it and
+  at 07:23:55 at the push's end); between 07:26:44 and 07:29:02 UTC by the clock (the Latin-inspired). CORRECTED ALOUD: push 1's STATE labelled its writing
+  "07:25 UTC", a time not read from the clock; the clock bounds it as above.
+- **Pushes:** 1 `efba5db6f9` at 07:23:55 UTC, the gate's measure and the slur pass (the hook exited 0; the branch made on
+  the remote). 2, the Latin-inspired read whole, with `tools/cm4-culture.mjs`, and N-18 read; the seat closes after it, at its line.
+- **Messages:** 06:52 UTC, seated (asks nothing). After push 1, the gate's measure and the slur pass pushed, with its
+  figures (asks nothing). After push 2: one line, the Latin-inspired pushed.
 
 ## PROGRESS
 
@@ -25,8 +29,9 @@
 |---|---|
 | the render, 392 births | DONE 07:03:56 UTC, 392 of 392, every worker exit 0 (scratch: `<s>/render-tip`) |
 | the slur pass | DONE 06:56 UTC: none found in any of the three |
-| the gate's measure (a) to (f) | DONE 07:25 UTC; pushed in push 1 |
-| the Latin-inspired, read whole | NEXT |
+| the gate's measure (a) to (f) | DONE; pushed in push 1 `efba5db6f9` |
+| the Latin-inspired, read whole | DONE by 07:29:02 UTC; pushed in push 2 |
+| the house-names pass (N-18 point 4 (e)) | NOT TAKEN: NEXT, for the successor |
 | the Greek-inspired, read whole | after it |
 | the Slavic-inspired, read whole | last |
 | (8) the proposal, M4-1 and on | joined as each culture closes |
@@ -49,15 +54,26 @@ None.
 
 ## RESUME PLAN
 
-For a successor that starts alone from this file. From the repository root on this branch: `npm ci`; read
-COMMON-NINETEENTH, the start file and the record's entries newer than N-17 that name this seat (`git fetch origin
-+refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`, then `git show
+THIS SEAT CLOSED AT ITS LINE after push 2 (the gate's measure, the slur pass, the Latin-inspired read whole). For a
+successor that starts alone from this file. From the repository root on this branch: `npm ci`; read COMMON-NINETEENTH,
+the start file `prompts/START-CULTURES-MEASURE-4.txt`, and the record's N-18 and every entry after it that names this
+seat (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`, then `git show
 origin/lane/chair-2026-11-08:<path>`). Scratch stands outside the repository (`<s>`). Then:
-1. Remake the births if the scratch is lost: steps 1 to 3 of the report's appendix (about ten minutes, the render in the
-   background with its exit code in its log).
-2. THE LATIN-INSPIRED, whole, questions (1) to (8) of the start file, in its order: the renamed families first (the
-   houses of worship and the great burial grounds, Grove Circle, the wine house, the forum, the college of music; the
-   gladiatorial school and the colosseum stay its own), then parity and leaks, coherence and the age, the offices and
-   honorifics, the naming lists, the food and drink, what is shared, the pictures, the proposal's rows. Close it in the
-   report, push, one line to the chair.
-3. The Greek-inspired, the same; then the Slavic-inspired; then the close message `CULTURES MEASURE 4 READ <sha>`.
+1. Remake the births: steps 1 to 3 of the report's appendix (about ten minutes, the render in the background with its
+   exit code in its log, foreground waits under ten minutes).
+2. FIRST, THE HOUSE-NAMES PASS (N-18 point 4 (e), which binds this seat): every house of the catalogue read again for its
+   counterpart in the Latin-, the Greek- and the Slavic-inspired, as `prompts/START-HOUSE-NAMES-MEASURE-2.txt` words it
+   in its paragraphs YOUR QUESTION, WHERE TO LOOK HARDEST and WHAT YOU LEAVE, under N-18 point 4 (c) and (f) (a cell says
+   NEW, RULED, SAME, NOWORD, NOCOUNTER, GAME or STAPLE, with its reason); one culture closed and pushed before the next.
+   For the Latin-inspired, N-18 point 5 (c) reads it as Rome; this report's Latin section holds its renamed families and
+   lines already.
+3. THE GREEK-INSPIRED, whole, in the form of the report's Latin section: `cm4-culture.mjs --culture=greek`, `am-leaks.mjs
+   --culture=greek --cluster --families=estate,title,name,bread,meat,dairy,wine --lines=8`, the parity and keyword rows
+   (`sa-parity.mjs`, `sa-bias-reach.mjs`), the office table (`cultureOfficeTitles.js:219-226`), the honorifics
+   (`faceHonorifics.js:359-363`), the demand rows (`demandProfile.js`: "Rare earths and pigments" is latent in its births),
+   the naming list's flagged entries (the tool's table); the renamed families first; THE AGE above all (a classical
+   polis's profile and ruled houses beside a Byzantine naming list, which N-18 point 5 (c) splits: the polis for the many,
+   the empire's great houses for the great). Pictures: `gr1r-city-plains` and `gr1r-village-coastal`. Its rows join the
+   proposal as M4-11 and on. Push; one line to the chair.
+4. THE SLAVIC-INSPIRED, the same (School of arms, Great arena, Grove Circle; the gate's (e) is taken). Pictures:
+   `r2r-metropolis-37` and `r2r-village-11`. Then the close: `CULTURES MEASURE 4 READ <sha>`, the summary table.
