@@ -41,7 +41,7 @@ the release stands" of the eighteenth chair's PICK-UP-HERE says.
 | CULTURES MEASURE 2, `session_01FbPLbf2RwxYGyqQUENgpPr` | `lane/cultures-measure-2-2026-12-13` | CLOSED AT ITS LINE: READ `557ffc64f2`, accepted | N-8 points 6 and 9; N-10 point 5; N-12 point 5 |
 | SERVER-VEIL CHECK 4 | `lane/server-veil-check-4-2026-12-13`, not yet made | BRIEFED, NOT SEATED: after SERVER-VEIL 23's close | N-3; N-8 point 10 |
 | LOOK PEOPLE CHECK 1, `session_01FbPLbc9kQcTmM2m4sNARcp` | `lane/look-people-check-2026-12-13`, made at the people's lane's tip `a8b0f91c45` | SEATED 05:11 UTC on 2026-12-13; at `3dff10f9e7` (its STATE at step (i)); its rows by label in N-13 point 4 | N-3; N-8 point 10; N-12 point 3; N-13 points 4 and 5 (THE SWITCH OF PEOPLE IS OWED BEFORE RELEASE) |
-| NAME FORMS MEASURE 1, `session_01FbPLbbxs4BgJny3VCgDz4R` | `lane/name-forms-measure-2026-12-13`, made at `557ffc64f2` | SEATED 05:35 UTC on 2026-12-13; its base held 05:37 UTC; its branch not yet on the remote | N-12 points 6 and 7; N-13 point 1; N-14 point 4 |
+| NAME FORMS MEASURE 1, `session_01FbPLbbxs4BgJny3VCgDz4R` | `lane/name-forms-measure-2026-12-13`, made at `557ffc64f2` | SEATED 05:35 UTC on 2026-12-13; its base held 05:37 UTC; its branch not yet on the remote | N-12 points 6 and 7; N-13 point 1; N-14 point 4; N-15 (the owner's newer word: each culture its own rule with its reasons; its questions (2) and (3) read anew) |
 | THE PEOPLE'S BUILDER | `lane/dossier-look-people-2026-12-12` | NOT BRIEFED: LOOK PEOPLE CHECK 1's place, when it closes | N-13 points 4 and 5 |
 
 ## The queue
@@ -54,7 +54,9 @@ prints yet. A message to a running seat may not join its turn: THE RECORD IS THE
 of 2026-12-13 on a person's name: THE NAME'S FORM BY CULTURE AND STANDING (N-12 point 6), of which nothing is built
 until he has seen sample people of every culture. The South Asian lane is the cultures' lane (N-12 point 7 (b)). N-13
 point 4: THE SWITCH OF PEOPLE TO THE TWIN IS OWED BEFORE RELEASE. N-14 point 2: no stored key is added for the support
-line; A SHARE OF NOTHING IS NO SUPPORT.
+line; A SHARE OF NOTHING IS NO SUPPORT. N-15 holds the owner's newer word of 2026-12-13 on a person's name and amends
+N-12 point 6 (d): EACH CULTURE ITS OWN RULE, WITH ITS REASONS, of its own age; the English outline is the
+Germanic-inspired culture's row alone.
 
 ## What stays the owner's alone
 

@@ -1109,3 +1109,69 @@ They stand until an entry here rules otherwise.
   - 6. SHOWN TO THE OWNER WITH THIS ENTRY, with no question: that the support line's two places are shown to him old
     beside new when the seat's proof lands. Nothing else of this entry is his to strike: it is a correction of the
     chair's own order and a ruling by label.
+
+- **N-15 PUSH 13 LANDED; THE OWNER'S NEWER WORD ON A PERSON'S NAME: EACH CULTURE ITS OWN RULE AND ITS OWN REASONS, OF
+  ITS OWN AGE; THE ENGLISH OUTLINE IS ONE CULTURE'S ROW AND NOT THE FRAME; N-12 POINT 6 (d) AMENDED; NAME FORMS
+  MEASURE 1 TOLD (written 05:56 UTC on 2026-12-13).**
+  - 1. PUSH 13 LANDED at 05:54 UTC: the record's remote equal to its head at `32093959115f` (N-14). The hook exited 0.
+  - 2. THE OWNER'S WORDS, in this chair's chat on 2026-12-13, exactly: "and what i meant is that make the appropraite
+    rules and rationals for each culture when it comes to naming and naming conventions of those medieval times. i
+    only outlined what i knew of english ones, not to make that the central rule for all of them". They came while the
+    chair was writing a brief, and were answered first (rule 41).
+  - 3. WHAT THE CHAIR READ AGAINST THEM, and where it was at fault.
+    - (a) N-12 point 6 (d), the rule. Its (2) says each culture has its own forms, by table. BUT ITS (3) AND (4) ARE
+      WORDED IN THE ENGLISH FRAME: (3) gives as what implies nobility "a great house's name, an estate's name, a
+      number"; (4) gives every culture a number for the heads of its houses and "the Younger" and "the Elder" for the
+      rest. The chair's answer to the owner corrected his English history and then set out six points of which two
+      were English. HE READ IT RIGHTLY.
+    - (b) The reader's start file. It researches one culture at a time for the age its profile evokes, which is as he
+      asks. But its question (2) hands all eleven one list of kinds of form; its question (3) asks the mark of a
+      generation in the English terms first; its order puts the Germanic-inspired first as "the owner's own picture";
+      and it nowhere asks for each culture's rule with its reasons written out.
+    - (c) The lists as they are, by the chair's own read of the first seven surnames of each at the reader's base:
+      THEY ARE NOT OF ONE AGE. The Latin-inspired's are a Roman's third names. The Greek-inspired's are great families
+      of the medieval Greek empire. The Slavic-, the Celtic- and the South-Asian-inspired's are modern family names.
+      The Norse-inspired's are all a son's form. The Steppe-inspired's are clans' and peoples' names. A read of seven
+      a list is a pointer for the reader and no measure.
+  - 4. RULED, under the deferral, the owner's to strike: THE NAME'S FORM: EACH CULTURE ITS OWN RULE, WITH ITS REASONS.
+    N-12 POINT 6 (d) IS AMENDED SO.
+    - (a) WHAT HOLDS IN EVERY CULTURE, being the product's and the owner's and no one culture's. (i) A name is built
+      from what the product knows of the person (kin, trade, standing, home, the house served), as far as that
+      culture's own convention reads each. (ii) HIS WORD ON NOBILITY: a name that implies nobility BY THAT CULTURE'S
+      OWN CONVENTION is borne mostly at the noble-aligned houses and by their kin; the small share elsewhere goes to
+      those whom that world itself would give it. (iii) HIS WORD ON VARIABILITY: within a culture the forms are spread
+      as that world spread them, never one form for all. (iv) No two people of one town share a whole name, and kin
+      share what kin share in that culture. (v) A name is stored at birth: a town that exists keeps its people's
+      names.
+    - (b) WHAT IS EACH CULTURE'S OWN, ruled culture by culture and never borrowed from another: whether a person bears
+      one name or more; what a further part is and what it reads (a father's or a mother's name, a clan, a lineage, a
+      house, a trade, a place, a nickname, a word of respect); the order of the parts and their particles; a woman's
+      form; what marks high birth or rank; how two people of one name are told apart; what the unfree and the
+      cloistered are called. A CULTURE THAT HAD NO SUCH PART HAS NONE: "none in this world" is a ruled cell, and no
+      form is given to a culture because another has it.
+    - (c) THE ENGLISH OUTLINE IS ONE ROW. The trade's name, the parent's trade with a son's ending, the number, "the
+      Younger" and "the Elder" are the Germanic-inspired culture's, and stand there only as far as its own sources
+      bear them. N-12 point 6 (d) (3) now reads as (a) (ii) above. Its (4) no longer stands as a general rule.
+    - (d) THE AGE. His "those medieval times" is read so: each culture's rule is drawn from the age its own profile
+      and names evoke, within the game's medieval frame, and never from the modern convention of the peoples that
+      inspired it. Where a profile evokes an older world than the medieval, the reader says so and gives that world's
+      own convention and its medieval heir's; the chair rules which the forms follow, and the owner sees it said in
+      that culture's samples. THE CHAIR'S REASON: a town judged by coherence is named in the age it is built in. The
+      Latin-inspired culture's ruled houses are a forum, a gladiators' school and an arena (N-12 point 4), and its
+      people's names should be of that world.
+    - (e) EACH CULTURE'S RULE CARRIES ITS REASONS: what that world did, in which age, by which work; and where the
+      game departs from it and why (a table of players must tell forty people apart; a word a table knows without a
+      gloss). The reasons go to the owner in plain words with the samples.
+    - (f) N-12 point 6 (e) stands: NOTHING IS BUILT until the reader's table is ruled culture by culture and the owner
+      has seen each culture's rule, its reasons and its sample people.
+  - 5. NAME FORMS MEASURE 1 TOLD, by message at 05:55 UTC and by this entry, which binds where the message does not
+    reach its turn. Its questions (2) and (3) are read anew: each culture researched from nothing, in that world's own
+    categories, the Germanic-inspired not the model for the ten after it; the list of kinds a list to search with and
+    never columns to fill; the owner's English claims and the chair's corrections of them judged for the
+    Germanic-inspired alone; each culture's section opening with its rule in plain words and its reasons; each
+    culture's samples opening with its rule and its reasons in five or six plain sentences and one line on what a name
+    tells a reader there. Its branch was not yet on the remote at 05:55 UTC: no culture was begun before this word.
+  - 6. THE BRIEF OF SOUTH ASIAN BUILD 3, which the owner's word interrupted, is still owed (rule 22), with the
+    people's builder's and the third culture reader's.
+  - 7. SHOWN TO THE OWNER WITH THIS ENTRY, with no question: the ruling of point 4 in plain words, with the reading of
+    the age named as the chair's own and his to strike.
