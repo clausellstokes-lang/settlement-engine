@@ -414,6 +414,35 @@ Nothing: no stored string moves over the 864 births.
 
 - The culture's town prefixes hold "Gold": the seat rule (prefix with -stein) would form "Goldstein", which leaves every
   pool by N-21 point 3 (d). The rows must exclude it by name ("Rosen" is no prefix, so "Rosenfeld" cannot form).
+- THE AUTHORED WORDS SEARCHED (done by 12:22 UTC), each for a modern derogatory sense, by a helper of this seat with the web's
+  search (34 searches, standard mode; N-25 point 9's limit of 200 a turn): the 40 trade names of NAME FORMS BUILD 2's
+  draft and the two offices (Meyer, Schulz). NO SLUR FOUND. NONE FOUND for 38: Müller, Schmidt, Becker, Metzger,
+  Zimmermann, Gerber, Weber, Brauer, Ziegler, Böttcher, Färber, Walker, Töpfer, Seiler, Säger, Glaser, Winzer, Decker,
+  Mälzer, Bogner, Schreiber, Schäfer, Zeidler, Vogler, Köhler, Fährmann, Fischer, Kürschner, Wirth, Zöllner, Münzer,
+  Jäger, Fuhrmann, Schiffer, Steinbrecher, Salzer, Meyer, Schulz (Vogler and Schiffer stand near a vulgar verb; no
+  source gives the noun that sense). FOUR FOR THE CHAIR TO RULE:
+
+| word | what was found | where |
+|---|---|---|
+| Schuster | a second sense "botcher, bungler", marked colloquial and dismissive | duden.de |
+| Schneider | no modern slur; an old mockery of tailors as weak, alive in idiom and in a card game's term | sanders.bbaw.de, wissen.de |
+| Schnitzer | in everyday German also "a blunder" | duden.de |
+| Bader | a scattered regional sense "quack" in one dialect dictionary; not in Duden | publikationen.badw.de |
+
+- THE SEATS' AND ORIGINS' RULE (prefix and ending): the sources name prefix-and-ending names of a precious metal, a
+  gem or a flower with "-stein", "-berg", "-thal" or "-feld" as a shape once imposed by decree. Of the culture's town
+  prefixes "Gold" and "Silber" make that shape with the seat endings "-stein" and "-berg" and the origin endings
+  "-berg" and "-thal" and "-feld" (Goldstein, Silberstein, Goldberg, Silberberg, Goldthal, Silberfeld and their kind).
+  THE SEAT'S PROPOSAL, for the chair: "Gold" and "Silber" take none of those endings in a seat or an origin. The colour
+  prefixes (Grün, Weiß, Schwarz, Rot) form the same shape at lower risk; named, not proposed.
+
+## THE CLOSE (NAME FORMS BUILD 3)
+
+CLOSED BEFORE 4d-ii, by its own estimate of about 225,000 against its line of 350,000: 4d-ii whole (the rows, the moved
+goldens named old beside new for ten people a tier, the proofs over the 864 births) would cross it. Pushed: STEP 1, the
+frame's cure, the origin's cure in two commits, and STATE. The record read at `1f8cd1c147b7` before the close (N-37 the
+newest): N-34 point 4 MEETS N-32 point 4's condition, the Greek-inspired founders' table accepted at NAME FORMS CHECK
+2's `0fba2221f8d3` (row GR-K2); N-34 point 3 (b) corrects two rulings of the five's name forms, not this lane's yet.
 
 ## RESUME PLAN (NAME FORMS BUILD 3's, current: a successor starts here alone)
 
@@ -425,8 +454,10 @@ births tool (`births.mjs`: the banked 720 and `nf-<culture>-<size>-<i>`, two a t
 new ones above.
 1. 4d-ii, THE GERMANIC-INSPIRED ROWS, as NAME FORMS BUILD 2's RESUME PLAN item 1 words them (the weights, the one name
    alone, the sovereign, the woman's ending, the marks, the pools, the trade names by face), with "Goldstein" kept out of
-   the seats (above). The authored words' search: see the section below when it is filled; the table goes to the chair
-   with the push. In its proof, the count of births whose town's name yielded, old (0) beside new.
+   the seats (above) and the chair's word on the four words and the two prefixes above. The authored words are searched
+   (above); a word added or changed is searched first; the table goes to the chair with the push. In its proof, the count of births whose town's name yielded, old (0) beside new.
 2. UNIT 5, the other cultures of the six, one a commit: Norse, Celtic, Latin, Slavic, then the Greek-inspired LAST as N-29
-   point 4 rules it, its kindred's name only when an entry names the founders' table's commit (N-32 point 4).
+   point 4 rules it; its kindred's name is built from NAME FORMS CHECK 2's founders' table at `0fba2221f8d3`, row GR-K2
+   (N-34 point 4: the founder's name never prints; "of the" and the kindred's name after the father's, about one card of
+   a noble house in three, one kindred to a house, two houses of a town never share one while the table holds another).
 3. UNIT 6, kin, the successor and the stand-in, the blend, each a commit.
