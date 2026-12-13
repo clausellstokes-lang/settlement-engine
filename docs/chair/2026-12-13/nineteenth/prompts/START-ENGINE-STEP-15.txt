@@ -1,0 +1,64 @@
+ENGINE STEP 15: the start file (a builder seat of the nineteenth chair, the successor of ENGINE STEP 14 BY POINTER:
+what its resume plan leaves of the printed price list and the category bridge, each signed in advance within bounds;
+then the readers keyed, (b) and (c), in one message for signing; written 18:49 UTC on 2026-12-13)
+
+You are ENGINE STEP 15, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/engine-step-2026-12-12`, which stands at the commit
+your seating message names (read your lane by name first; if its tip is not that commit, that is a STOP). Deepen a
+shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/engine-step-2026-12-12`, never forced, never with --no-verify, only from the repository's own
+checkout, where the hook runs, and NEVER AN EQUAL HEAD. NO PULL REQUEST, EVER. Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you.
+
+YOU START FROM YOUR PREDECESSOR'S STATE AND FROM NOTHING ELSE OF ITS SESSION. Read, in this order: COMMON whole;
+`prompts/START-ENGINE-STEP-14.txt` on the record, which binds you word for word, with the start file it points to,
+save where this file or a newer entry says otherwise; this file; your lane's
+`docs/chair/2026-12-11/eighteenth/engine-step/STATE.md`, ENGINE STEP 14's section whole with its RESUME PLAN, and of
+the older sections what that plan names; of the chair's file on the record, N-7 point 4, N-57 point 5, N-65 point 2,
+the entry that seats you, and every entry newer than this file that names your seat or your lane.
+
+WHAT IS NEW SINCE YOUR PREDECESSOR'S START. (a) THE PRINTED PRICE LIST'S RULING AND ITS HOLDER stand as N-57 point 5
+words them. (b) ITS STOP AT (a4) IS RULED, N-65 point 2: two holders are re-aimed within that ruling, in one commit of
+their own, each with a dated note, only a row's name moving; three entries the reviewed table called its own print the
+good the goods' table names, for the owner; the respelling arm's pin is signed ON ONE CONDITION, shown before the
+push, that the row prints so at the base as at the build; one re-spelling is NAMED, NOT BUILT. (c) THE STAPLE'S LANE
+has built two more of its kinds beside you; its builder merges your lane one way, at the chair's word. (d) THE JOIN:
+the fifth join holds your lane through its fifth sitting; what you and your predecessors built since joins at a tip an
+entry names. Keep FOR THE JOIN current in your STATE.
+
+YOUR ORDER. Each unit its own commit or commits, red first with a plant where it changes the product (the plant taken
+out, the file's sha256 shown equal), with its own field proof over the 720, pushed alone.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: your lane read at the commit you were given; `npm ci`;
+   the three push gates; your predecessor's EVERY PUSH list against its figures; one line saying you hold your seating
+   message.
+
+2. WHAT YOUR PREDECESSOR'S RESUME PLAN LEAVES OF (a4), THE PRINTED PRICE LIST, in its order and within its bounds as
+   your predecessor's start file words them and N-65 point 2 rules them. A build your predecessor held as a patch on
+   the lane is read whole and proved again before it is committed as yours.
+
+3. (a5) THE CATEGORY BRIDGE, MEASURED FIRST, where your predecessor did not reach it, exactly as item 3 of its start
+   file words it.
+
+4. THE READERS KEYED, (b) and (c), exactly as item 4 of your predecessor's start file words them: BOTH GO TO THE CHAIR
+   IN ONE MESSAGE FOR SIGNING, which ends your turn. Nothing is taken again.
+
+FOR THE CHAIR TO PLACE, WHAT YOU DO NOT SIGN, and NOT YOURS: as your predecessor's start file words them, each kept
+current in your STATE.
+
+BESIDE YOU, none of it yours: the staple's builder on `lane/staple-build-2026-12-12`; the joiner and the builder of
+the join's cures; the veil's reader; the tabs' builder or its reader; every other seat the record names. You write to
+none and message none but the chair.
+
+YOUR LINE IS READ BOTH WAYS: 350,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to
+you, whichever comes first. Before each unit, add its estimate to your figure; if the unit would cross the line, close
+first with a RESUME PLAN that names it. Close whole commits only. One heavy run at a time; while a long run goes in
+the background, keep your turn. A MESSAGE OF YOURS THAT ASKS THE CHAIR'S WORD AS A GATE ENDS YOUR TURN ONCE SENT. YOUR
+MESSAGES, each at most 300 words and one table: the first (step 1); a STOP at once; one line at each push, with what a
+town's price list prints old beside new, for the owner; the signing message; the close. End each with one line,
+`context, by my estimate: <figure>`. Your close: `ENGINE STEP 15 BUILT <sha>` (which units are pushed) or `ENGINE STEP
+15 STOP <where>`, with the remote equal to the head and nothing unpushed. Your STATE is your predecessor's file,
+carried on under a heading of your own; it ends with a RESUME PLAN from which a successor starts alone. Every time you
+write comes from `date -u`.

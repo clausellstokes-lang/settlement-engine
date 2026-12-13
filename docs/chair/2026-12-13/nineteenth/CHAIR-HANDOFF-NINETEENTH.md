@@ -7111,3 +7111,16 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 3. SIGNED IN ADVANCE WITHIN SIX BOUNDS, the third of them: EVERY TOWN IS BORN BYTE-EQUAL. No sentence a person
     reads moves. The joiner merges its lane only at a sha a later entry names.
   - 4. THE COUNT: five run; JOIN CURES 1 makes six.
+
+- **N-68 THE JOIN'S CURES SEATED; TWO SUCCESSORS BRIEFED AHEAD OF NEED (written 18:49 UTC on 2026-12-13).**
+  - 1. JOIN CURES 1 WAS SEATED at 18:47 UTC, `session_01FbPLbdWT8RuokF5twNzDwP`, in the place the veil's sixth reader
+    freed. SIX RUN: SERVER-VEIL CHECK 7, TABS BUILD 3, FIFTH JOIN 2, JOIN CURES 1, ENGINE STEP 14, STAPLE BUILD 10.
+  - 2. SERVER-VEIL CHECK 7's first message (18:40 UTC): seated, its start file's sha256 matched; the veil's lane read
+    at `580e05f1c7bc`, the code equal to `0bd023522` file by file; the lane's 35 gate files green; no new red. No find
+    yet.
+  - 3. BRIEFED AHEAD OF NEED, each by pointer to its predecessor's start file and STATE, each seated in its
+    predecessor's own place at that close: ENGINE STEP 15 (`prompts/START-ENGINE-STEP-15.txt`); STAPLE BUILD 11
+    (`prompts/START-STAPLE-BUILD-11.txt`).
+  - 4. THE PLACES THAT FREE, IN THE OWNER'S ORDER: a reader a security row waits on (TABS CHECK 3 at TABS BUILD 3's
+    close; a builder for the veil if its seventh reader orders one); the joiner's, the engine's and the staple's
+    successors, each in its own place; then ENGINE-CURE 19, SIGNIN 18 and DOORS 28.
