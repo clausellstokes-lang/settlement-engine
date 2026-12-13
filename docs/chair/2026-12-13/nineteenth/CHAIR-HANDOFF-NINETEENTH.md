@@ -6338,3 +6338,66 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     - (b) N-46 point 1's sentence now reads: NO PLACE MORE UNTIL TWO SEATS CLOSE.
     - (c) THE SIX AT 18:00 UTC are unchanged: the veil's reader, the join's seat, the engine's builder, the staple's
       builder, the sign-in's reader, the exports' reader.
+
+- **N-51 THE ENGINE'S BUILDER CLOSED AND ITS SUCCESSOR BRIEFED; THE FIFTH JOIN'S FIRST MERGE ORDERED; THE EXPORTS'
+  READER CLOSED; THE SIGN-IN'S FIRST FIND RULED (written 16:22 UTC on 2026-12-13).**
+  - 1. STAPLE BUILD 10 SEATED at 16:19 UTC (`session_01FbPLbfywQUbgDrNVJk6b9Z`), by pointer, on the record at
+    `f3d32c7844af`, AMONG THE SIX.
+  - 2. ENGINE STEP 13 CLOSED `BUILT 18c2557a95c5` at 16:09 UTC, before its line (the engine's lane read by name at
+    that commit at 16:18 UTC).
+    - (a) UNIT 4, THE RAZED HOUSE, ACCEPTED, THE DIFF READ BY THE CHAIR: one import and one line of
+      `src/domain/worldPulse/supplyKernel.js`; the makers' count passes over a house the strike has razed. Red first
+      on a made town's razed Smelter; the producer reads 6 to 3; over the 720 births no producer moves, since no house
+      is razed at a birth.
+    - (b) ITS ROW (a), RULED: AN ENTRY WHOSE ONE MAKER IS RAZED, AND THAT NO CHAIN WRITES, STAYS ON THE EXPORTS AT THE
+      FLOOR RATE. NAMED, NOT BUILT. It is a row of the living world, whose door is closed at the launch. It is read
+      again, a measure first, when the living world's rows are ordered.
+    - (c) ITS ROW (b), RULED: THE STANDING IS THE CHAINS' OWN, the razed house alone. A house closed but standing
+      counts in both counts as today. N-43 POINT 5 (f) IS CORRECTED BY NAME: its words "a house the living world has
+      closed" said more than the chains' count does; they read "a house the strike has razed".
+    - (d) The 32 pairs that do not tie stay out, as N-43 point 5 (d) rules. The Maltster as the Fuller's companion is
+      LEFT: honest by execution, and the predicate is the writer's.
+    - (e) ENGINE STEP 14 BRIEFED (`prompts/START-ENGINE-STEP-14.txt`), by pointer, seated when this entry is on the
+      remote, AMONG THE SIX. THE PRINTED PRICE LIST AND THE CATEGORY BRIDGE ARE EACH SIGNED IN ADVANCE WITHIN BOUNDS
+      (N-7 point 4 as amended here; N-45 point 3). The price list: no printed row names a good the town does not
+      trade; every moved row in one table, old beside new, for the owner; nothing else moves in any of the 720; the
+      gates and holders equal. The bridge: measured first; built only if label and printed name agree for every entry,
+      its proof showing no link moved. Then the readers keyed, (b) and (c), in one message for signing.
+  - 3. THE FIFTH JOIN, THE FIRST PART OF ITS ORDER.
+    - (a) MERGE 1: THE TRUNK, `c96026e7cf8e8e2a3c8f7e365c932f699c60a1bc`, by itself. The fourth join's tip is its
+      ancestor, read by the chair at 16:21 UTC (226 commits ahead, none behind), so the merge brings no conflict.
+    - (b) THE NEXT MERGES ARE ORDERED BY A LATER ENTRY, from the measure's tables. Expected, not yet ordered: the
+      look's lanes the records call finished or waiting for the join, then the engine's lane at a close.
+    - (c) FIFTH JOIN 1 IS SEATED when this entry is on the remote, on `prompts/START-FIFTH-JOIN-1.txt`, in the place
+      the exports' reader's close freed, AMONG THE SIX. After merge 1 and its runs it reports and goes on only with a
+      merge the chair has named by sha.
+    - (d) JOIN MEASURE 1, UNIT 2 (`ade64726bd`): the records name 28 product lanes. Finished 2 (the look's lane f2;
+      the people's, read and signed); waiting for the join 1 (the houses'); last 1 (the ground); waiting for the
+      ground 4; built and unread 3 (the sign-in's, the tabs', the shared controls'); in flight 16; not said 1 (the
+      frame's). Twelve December lanes are named by none of the four files, two of them stopped or withdrawn by the
+      owner's own word.
+  - 4. EXPORTS CHECK 1 CLOSED `READ d181eadc9` at 16:17 UTC. Every export the code has is read: 21 rows, 15 LEFT and 6
+    UNSURE; 15 reached today, 5 only with older data, 1 not reached. No export prints the mark, "Available at launch",
+    a share or the Gallery. Its six UNSURE rows, each on a condition, are ruled with their builder's brief. S1: OPEN.
+  - 5. SIGNIN CHECK 1'S FIRST FIND (16:13 UTC): ITS ROW G7 DOES NOT HOLD, and in the same sequence G1 fails; of G9 the
+    reader names its first sentence, by label alone. What a person meets, with the site open in two tabs: after a
+    sign-in made in the other tab and a sign-out, the pop-up shows unasked, it can read "Create your account" at the
+    sign-in address, and a sign-in from it lands on Create and not on the page the person came from. The unasked
+    pop-up is old in kind; the wrong form and the wrong landing are new with the lane.
+    - (a) RULED: A CURE IS THE SIGN-IN LANE'S NEXT UNIT, built by the lane's next builder from the reader's whole
+      table, after the reader's close. No builder writes the lane while its reader reads.
+    - (b) THE CURE'S GUARANTEE, for that builder's brief: THE POP-UP SHOWS ONLY WHEN A PERSON ASKS FOR IT OR A PAGE'S
+      OWN GUARD ASKS FOR IT; AT EACH SHOWING IT READS ITS FORM AND ITS RETURN FROM THE ADDRESS; A SIGN-IN MADE
+      ELSEWHERE CLOSES IT. Red first, on two tabs.
+  - 6. ENGINE-CURE 17: THE CURE PUSHED (`eabf5668c`), nine arms, five red at the base. The chair reads its diff and
+    its sentences before it is accepted; the seat goes on to its unit 2, a measure.
+  - 7. TABS CHECK 2'S METHOD (16:12 UTC) NOT VETOED: its own cases first, 162 walks, from the guarantee's sentence
+    alone; only the size is written in its STATE.
+  - 8. TWO CORRECTIONS BY NAME (rule 18).
+    - (a) N-50 point 10 (a) named STAPLE BUILD 10 a fifteenth. ENGINE STEP 13 had closed at 16:09 UTC and EXPORTS
+      CHECK 1 closed at 16:17 UTC, both read after N-50 was written: STAPLE BUILD 10 was seated within the fourteen,
+      and so is ENGINE STEP 14. THE FIFTEENTH IS FIFTH JOIN 1, on a reading taken at its seating. N-50 point 10 (b)
+      stands.
+    - (b) The chair's four messages of this hour that bear the label 16:17 UTC (to JOIN MEASURE 1, DOORS 26, NAMES
+      ROWS BUILD 5 and LISTS CHECK 2) were sent at 16:15 to 16:16 UTC by the clock. Rule 29: the label is read from
+      the clock when the message is written.
