@@ -11,8 +11,10 @@ Start file `START-NAME-FORMS-MEASURE-2.txt` on the record at `a1335fbb0a25`, its
   the read identical to NAME FORMS MEASURE 1's stored one; the shared whole names by culture and tier by `tools/nf2-mine.mjs`.
 - ARABIC-INSPIRED: CLOSED WHOLE in REPORT and SAMPLES (twelve forms; "al-Warraq" stands; the noble pairing with the
   client's exception named for the chair).
-- STEPPE-INSPIRED: NOT YET WRITTEN. Its research was given to a helper of this seat's own (COMMON point 13 allows one
-  culture); the helper's report is a claim until this seat has checked its sources itself.
+- ARABIC-INSPIRED PUSHED at `a8556696fd95` (07:15 UTC; one line to the chair).
+- STEPPE-INSPIRED: CLOSED WHOLE in REPORT and SAMPLES (eight forms; "Great Khatun" right, "Great Khan" half right). Its
+  research was given to a helper of this seat's own (the start file allows one culture); every claim a form rests on was
+  searched again by this seat (S-S1 to S-S7), and the rest is marked "the helper's map".
 - (4) and (5): NOT YET WRITTEN.
 
 ## FACTS A SUCCESSOR NEEDS
@@ -31,9 +33,7 @@ the stored parts of a new birth stay NAME FORMS MEASURE 1's NF-2, the owner's to
 
 ## RESUME PLAN
 
-1. Steppe-inspired: check the helper's sources by this seat's own searches (the age; one rule or two; the clan as a name
-   part; the epithet; women; what implied high birth; two of one name; "Great Khan" and "Great Khatun"), then write its
-   section in REPORT in the Arabic section's order, add its row of FORMS to `tools/nf-samples.mjs`, print its samples
-   into SAMPLES.md, push, one line to the chair.
-2. Then (4) and (5) for the two cultures as rows the whole report can take; the one table filled; the close message,
-   `NAME FORMS MEASURE 2 READ <sha>`.
+1. Both cultures are closed whole. NEXT: (4) and (5) for the two cultures as rows the whole report can take (the lists'
+   defects by kind; the monarch's title, done in the Steppe section; a title before a name, where the Steppe title
+   follows the name in its own world; the lists' age and the footing, one line each; what NF-1 to NF-7 must carry for
+   these forms); the one table's (4) and (5) rows filled; push; the close message, `NAME FORMS MEASURE 2 READ <sha>`.

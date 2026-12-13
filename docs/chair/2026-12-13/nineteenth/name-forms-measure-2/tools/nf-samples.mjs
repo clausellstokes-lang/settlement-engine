@@ -319,6 +319,53 @@ const FORMS = {
       return { form: label[form] + (sameAsFather ? '; named for his father' : ''), name: `${given} ${second}` };
     };
   })(),
+  steppe: (() => {
+    // NAME FORMS MEASURE 2's row (REPORT, STEPPE-INSPIRED): ONE personal name, today's, and at most one tag after it,
+    // in plain English: the clan ("of the Jalayir", the Secret History's genitive), the father, an epithet, the town, an
+    // office. A woman keeps her birth clan. Titles are the honorifics' and not the name's. Sample pools only.
+    const FATHERS = W('Berke,Bochak,Burilgi,Chilaun,Dorbei,Elchidei,Kadan,Kuchug,Maghan,Menggü,Naya,Onggur,Qutula,Senggum,Sorqan,Temür,Timetei,Toquchar,Torghil,Tümer,Toghrul,Bayan,Toghan,Qarabek,Altan');
+    const CLANS = W("Kiyad,Jadaran,Taichiud,Kereit,Naiman,Merkit,Ongut,Qonggirad,Barlas,Jalayir,Suldus,Mangghud,Noyakin,Besud,Budaad,Arulad,Geniges,Olqunu'ud,Qatagin,Salji'ud,Dörbete,Ba'arin,Tanghud,Yorqin,Jirgin,Arlat,Kipchak,Oirat,Uighur,Tatar");
+    const GREAT = W("Kiyad,Taichiud,Jalayir,Barlas,Suldus,Mangghud,Arulad,Ba'arin,Jadaran,Qatagin");
+    const CONSORT = W("Qonggirad,Olqunu'ud,Kereit,Naiman,Merkit,Ongut");
+    const EPI_M = W('the Wise,the Marksman,the Hero,the Black,the White,the Blind');
+    const EPI_F = W('the Fair,the Wise,the Black,the White');
+    const OFFICE = { 'the overseer': 'the Steward', 'the steward': 'the Steward', 'the scroll scribe': 'the Scribe', 'the scribe': 'the Scribe', 'the chief magistrate': 'the Judge',
+      'the magistrate': 'the Judge', 'the postmaster': 'the Post-Keeper', 'the customs collector': 'the Tax-Gatherer', 'the toll-keeper': 'the Tax-Gatherer', 'the crier': 'the Herald',
+      'the stable master': 'the Horse-Master', 'the master of the hunt': 'the Huntsman' };
+    const TOWN_PRE = W('Altai,Bayan,Buyan,Erden,Tumen,Ulaan,Yeke,Qara,Onon,Sarai,Ulan'); // the culture's own halves, less a person's name or another world's word
+    const TOWN_SUF = W('balik,bulag,gol,köl,kum,nuur,tash,davan,tala,obo,ordu');
+    const town = (k) => `${pickOf(TOWN_PRE, k + 'tp')}${pickOf(TOWN_SUF, k + 'ts')}`;
+    const clanOfPower = (b, key) => pickOf(GREAT, `${b.seed}::clan::${key}`);
+    const lordClan = (b) => { const n = b.factions.filter((f) => f.cat === 'noble' || LORDLY_GOV.has(f.f)).map((f) => f.f)[0]; return n ? clanOfPower(b, n) : null; };
+    return (p, b, st, k) => {
+      const given = base(p.n).split(/\s+/).slice(0, -1).join(' '); const woman = p.g === 'female'; // today's second name is one word: a two-word given name (Abu Said) stays whole
+      if (st === 'noble' && (SOVEREIGN.has(p.ikey) || /monarch/.test(p.title))) return { form: 'the sovereign: one name, of the Golden Kin (the ruling lineage)', name: `${given} of the Golden Kin` };
+      if (st === 'noble') {
+        const house = clanOfPower(b, p.ik === 'power' ? p.ikey : 'seat');
+        if (woman && roll(k + 'wife') < 0.5) return { form: 'noble: a wife, of her own birth clan (a consort clan; she keeps it)', name: `${given} of the ${pickOf(CONSORT.filter((c) => c !== house), k + 'cs')}` };
+        return { form: "noble: one name, of the house's great clan (one per noble power, its kin share it)", name: `${given} of the ${house}` };
+      }
+      if (st === 'servant' && roll(k + 'sv') < 0.6) return { form: "the lord's servant: his office, in plain English", name: `${given} ${OFFICE[p.title] || 'the Steward'}` };
+      if (st === 'high' && roll(k + 'hi') < 0.25) return { form: 'a great clan\'s younger kin (the "mostly" share)', name: `${given} of the ${pickOf(GREAT, k + 'g')}` };
+      const lc = lordClan(b);
+      const table = st === 'country' || st === 'servant'
+        ? { one: 30, clan: 35, lordclan: lc ? 10 : 0, father: 20, epi: 15 }
+        : { clan: 30, lordclan: lc ? 8 : 0, father: 20, epi: 20, town: 20, office: 10 };
+      let form = weighted(table, k + 'form');
+      if (form === 'office' && !OFFICE[p.title]) form = 'clan';
+      const label = { one: 'one name alone', clan: 'his or her clan: "of the X"', lordclan: "the town's lord's clan (a poorer clansman)", father: 'son of, daughter of, in plain English',
+        epi: 'an epithet, in plain English', town: 'of a town (the culture\'s own place-words)', office: 'an office, in plain English' };
+      let name;
+      if (form === 'one') name = given;
+      if (form === 'clan') name = `${given} of the ${pickOf(CLANS, k + 'c')}`;
+      if (form === 'lordclan') name = `${given} of the ${lc}`;
+      if (form === 'father') name = `${given} ${woman ? 'daughter' : 'son'} of ${pickOf(FATHERS, k + 'f')}`;
+      if (form === 'epi') name = `${given} ${pickOf(woman ? EPI_F : EPI_M, k + 'e')}`;
+      if (form === 'town') name = `${given} of ${town(k)}`;
+      if (form === 'office') name = `${given} ${OFFICE[p.title]}`;
+      return { form: label[form], name };
+    };
+  })(),
 };
 
 const make = FORMS[CULTURE];

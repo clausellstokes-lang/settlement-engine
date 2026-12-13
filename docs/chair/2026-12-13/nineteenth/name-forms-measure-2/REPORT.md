@@ -13,7 +13,7 @@ this file and the appendix says how they ran. Times are from `date -u`.
 |---|---|---|
 | (1) RUN AGAIN FOR THESE TWO | NAME FORMS MEASURE 1's births remade and read by its own tools: every figure equal to its (1d) and (1e) (the read's output identical, line for line). Arabic-inspired: 24.6% of people bear three words, all of them "ibn X"; 293 of 1,192 women bear "ibn", a son's word; a whole name twice in 1 town of 20, 2 cities of 12, 5 metropolises of 12. Steppe-inspired: a whole name twice in 1 town of 18, 7 cities of 21, 10 metropolises of 23. | See (1). |
 | (2) and (3): ARABIC | Its second names are of its medieval frame in kind (fathers' names, origins, tribes) but most read as one famous scholar or a real city (58%), 9.8% are a name of God worn bare, and none reads the person. In this world a person bore a given name and was known further by the father's name ("ibn", "bint"), a parent's name ("Abu", "Umm"), a byname (a nickname or a granted honorific) and a nisba (origin, trade, tribe, family, patron); NO hereditary surname for most, and NOTHING IN A NAME'S SHAPE implied nobility: which house's nisba it was did, with the regnal and the granted honorifics. A great house's clients bore its nisba. | Twelve forms: the father's name, the own trade ("al-Khayyat"), the parent's trade ("Ibn al-Haddad", the Smithson of this world), origin from the culture's own place-words, a family's, a tribe's, a nickname in plain English, the kunya; the noble's house nisba, the client's, the sovereign's regnal laqab, the court's granted honorific. "-iyya", "bint" and "Umm" for women. "al-Warraq" STANDS for the age. |
-| (2) and (3): STEPPE | NEXT (the order: `arabic`, then `steppe`). | NEXT |
+| (2) and (3): STEPPE | Its second names are clans (48.6% of people) and peoples, cities and dynasties of six centuries, worn as bare surnames; 58 of its given names are of the twentieth century. In this world (the Mongol khanates, 13th and 14th c.) a person bore ONE name and no surname, placed where needed by the clan in the genitive ("of the Jalayir"), the father or a trait; titles after the name; nothing in a name implied nobility: the title did, and "khan" was the golden kin's alone after 1206. A wife kept her birth clan. | Eight forms, every tag in plain English: one name alone, "of the" clan, "son of", a trait, "of" a town, an office; the noble's great clan, shared by its commoners (an exception to rule); "of the Golden Kin" for the ruler. "Great Khatun" RIGHT ("yeke qadun", 1240); "Great Khan" HALF RIGHT (the title was qa'an, khagan, from 1229). |
 | (4) | AFTER THE TWO CULTURES | |
 | (5) | AFTER THE TWO CULTURES | |
 
@@ -257,9 +257,164 @@ with the game's own gods its "servant of" form has no god of this world to name.
 
 THE SAMPLES: `SAMPLES.md`, ARABIC, by `nf-samples.mjs --culture=arabic`.
 
-### STEPPE-INSPIRED (`steppe`)
+### STEPPE-INSPIRED (`steppe`), CLOSED WHOLE
 
-NEXT, in the start file's order.
+THE FOOTING: MAPS AND RECALLED WORKS. SOUND on the one name, the clan's and the father's forms, women's titles and the
+monarch's titles (S-S1 to S-S7, each searched by this seat); THIN on the townsfolk, the unfree, an office byname and
+namesakes. The research was given to a helper of this seat's own (the start file allows one culture); every claim a form
+rests on was searched again by this seat, and the helper's other claims are marked "the helper's map". To check before
+anything is built: Igor de Rachewiltz, "The Secret History of the Mongols" (2004), its index of names; Volker Rybatzki,
+"Die Personennamen und Titel der mittelmongolischen Dokumente" (2006); Peter B. Golden, "An Introduction to the History of
+the Turkic Peoples" (1992).
+
+THE RULE, IN PLAIN WORDS. A Steppe-inspired person bears ONE name, and no family name. Where a second word is needed, it
+says where the person belongs: the clan ("Badai of the Jalayir"), the father ("Temür son of Bayan"), a trait ("Qutula
+the Wise"), the town for a townsman ("of Qarabalik"), or the office of a lord's servant ("Onggur the Steward"); many
+herders bear their one name alone. A woman keeps her own birth clan all her life, in her husband's household too. The
+great are known by their titles (Khan, Khatun, Noyan, Beki) and their clan, and the ruler's line is the Golden Kin.
+
+ITS REASONS. The Mongol world of the thirteenth and fourteenth centuries named people so: one personal name kept for
+life and no surname; the clan before the name in the genitive ("Seče Domoq of the Jalayir"), or the father ("son of"),
+and a trait after it ("Duua the Blind") (S-S1, S-S2, S-S7); titles after the name (Börte Üjin, Sorghaghtani Beki,
+Töregene Khatun) (S-S6); and after 1206 "khan" was the Chinggisids' alone (S-S5). Turkic naming was alike in substance (the
+helper's map: Jochi is "Tushi" in Turkic; Tolui was "Yeke Noyan" in Mongol and "Ulugh Noyan" in Turkic, great lord). WHERE
+THE GAME DEPARTS: every tag prints in plain English ("of the", "son of", "the Wise"), since the genitive and "kö'ün" would
+need a gloss; one tag at most; a townsman is placed by his town, from the culture's own place-words. The oasis towns of
+the age named their Muslim townsfolk in the Arabic manner (the helper's map: Mahmud Yalavach; "al-Samarqandi"): a second
+convention, NAMED AND NOT PROPOSED, since it would read as another culture's forms and the list's given names are Mongol
+and Turkic; the chair rules.
+
+THE AGE its profile evokes: "Herds and caravans, part settled and part on the move, held together by clans", with
+fortified trade stations, clan leaders, assemblies, military followings and appointed governors (`cultureProfiles.js`);
+its list: "the great nomadic confederations of the silk road era". Read as the Mongol Empire and its successor khanates,
+the thirteenth and fourteenth centuries. ONE RULE for the Mongol and the Turkic peoples of the key, whose naming did not
+differ in substance, in two halves by where a person lives (the herds or the town). THE LIST IS OF MANY AGES: its 23 men's
+and 35 women's twentieth-century names (CULTURES MEASURE 2) are of a later world, and Tibetan Buddhist names reached the
+Mongols at large only after 1578 (S-S2); its peoples Kazakh, Uzbek, Nogai, Karakalpak and Kalmyk are names of after 1400
+(the helper's map; RECALLED, Golden 1992); its dynasties run from the Seljuks of the eleventh century to the Mughals of
+1526.
+
+THE SOURCES (each searched by this seat).
+- S-S1 (map): Ursula George, "Middle Mongol Grammar for SCA Names" (a heraldry society's naming article, after de
+  Rachewiltz's edition): the commonest form at the head of the Secret History is the clan or tribe in the genitive before
+  the name, "Jalayir-un Seče Domoq", Seče Domoq of the Jalayir; the father's name in the genitive with "kö'ün" (son) or
+  "öki(n)" (daughter) before the given name.
+- S-S2 (map): an encyclopaedia's pages on Mongolian names (citing Krueger, 1962, and Serruys, 1958): one personal name for
+  life; no surname; clan names never joined to the personal name; names of good omen (altan, gold; köke, blue); Sanskrit
+  and Tibetan Buddhist names at the court from the mid-thirteenth century, gone after 1368, and general only after 1578
+  (Altan Khan and the Dalai title), most Mongols bearing them by 1700; Temüjin from temür, iron, "smith".
+- S-S3 (map): Igor de Rachewiltz, "Qan, Qa'an and the Seal of Güyüg" (as East Asian History holds it): the title qa'an
+  (khagan) first taken by Ögedei at his election in 1229, and he was then "the qa'an"; Chinggis bore only "qan" in his
+  life (de Rachewiltz 2004); Güyük's seal names a "dalai-yin qa'an", ruler of the oceans.
+- S-S4 (map): de Rachewiltz, "Sino-Mongolica Remota" (East Asian History 42), after F. W. Cleaves, "The Sino-Mongolian
+  Inscription of 1240" (Harvard Journal of Asiatic Studies 23, 1960-61): an edict of 10 April 1240 issued by "the Yeke
+  Qadun", the greater or senior empress, the most senior of the emperor's wives; Töregene or Boraqchin, disputed.
+- S-S5 (map): a Cambridge chapter, "Eurasia after the fall": the Chinggisid principle held in the Jochid lands, Mongolia
+  and the eastern Chaghadaid realm, with kingmakers ruling through puppet khans; encyclopaedia pages: Timur styled
+  "Gurkani", son-in-law, being no Chinggisid; the Oirat Esen Taishi proclaimed himself khan in 1453, the first who was not
+  of the line, and soon fell.
+- S-S6 (map): encyclopaedia pages and Jessica Bonner, "Mongol Women's Names" (Academy of Saint Gabriel, 2001): Börte Üjin
+  or Börte Khatun; Sorghaghtani Beki ("beki" a title), a Kereit princess; Töregene Khatun, regent; "khatun" perhaps Old
+  Turkic or Sogdian (Bruno De Nicola); Anne F. Broadbridge, "Women and the Making of the Mongol Empire" (2018), and Paul D.
+  Buell, "Some Royal Mongol Ladies" (2010), titles only.
+- S-S7 (map): Marta as tu Mika-Mysliwy, "Mongolian Naming Practices" (a heraldry society's article, after Sechin Jagchid
+  and Paul Hyer, "Mongolia's Culture and Society", 1979): animal names a main kind; "mergen", skilful, a byname
+  (Qoričar Mergen); "ba'atur", hero, a newer title; a trait after the name ("Duua Sokhur", Duua the Blind); Baras-aghur,
+  "On the Documentation and Construction of Period Mongolian Names" (Academy of Saint Gabriel): animal, colour, number,
+  weapon and metal names, of either sex; Volker Rybatzki, "From animal to name" (Studia Orientalia), on Middle Mongol names.
+- THE HELPER'S MAPS (claims this seat did not search again): the women's endings "-lun", "-lün" (Temülün); a wife tagged by
+  her husband in lists alone ("Doquz Khatun, wife of Hülegü"), Börte always "of the Qonggirad"; the rival khans Ulugh
+  ("great") and Küchük ("little") Muhammad of the 1420s to 1450s; a people's word as a personal name ("Uriyangqadai", of
+  the Uriankhai); "tegin", "beki", "mirza" (from amirzada), "taishi" as titles; the herdsmen Badai and Kishiliq made
+  "darqan" (the helper's RECALLED de Rachewiltz); the first dates of the peoples' names.
+- RECALLED: de Rachewiltz, "The Secret History of the Mongols" (2004); Golden 1992; Beatrice Forbes Manz, "The Rise and
+  Rule of Tamerlane" (1989); Christopher P. Atwood, "Encyclopedia of Mongolia and the Mongol Empire" (2004).
+- SEARCHED AND NOT FOUND: an office or a trade worn as a byname after a name (searched by this seat: only the "-čin" of
+  Temüjin, "smith"; the household's offices as bynames are RECALLED only); a son named for his living father (the helper,
+  twice); "yeke qa'an" in a document (the helper); "name then clan" ("Chupan Suldus") in the medieval sources themselves,
+  which the helper found only in modern scholarship; a naming form of the unfree.
+
+(2) THE CONVENTIONS. THE GREAT: the golden kin (altan urugh) bore one name and a title after it (qan, qatun, beki); "khan"
+was theirs alone after 1206, and others ruled by another style (Timur "Güregen", son-in-law) or broke the rule (Esen,
+1453) (S-S5); commanders bore "noyan" (Mongol) or "beg" (Turkic) after the name. THE TOWNSFOLK of the oasis towns: the
+Arabic manner (above, not proposed). THE COUNTRYFOLK: one name, placed by clan, father or master. THE UNFREE: bound and
+hereditary servants (bo'ol) of a lineage; no form of their own found (the helper's map; its summaries disagree). THE
+CLOISTERED: shamans by titles ("Teb Tenggeri"); Buddhist names at the court (S-S2); Christians' Syriac names (the helper's
+map). BY SEX: partly distinct women's names; women's titles after the name (khatun, beki, üjin); a wife kept her birth
+clan (S-S6; the helper's map). ONE NAME ALONE: everyone, with a tag where needed. A NAME TAKEN LATER: Temüjin became
+Chinggis in 1206 (S-S3's context). WHAT IMPLIED HIGH BIRTH: NOTHING IN THE NAME: the title did, and which clan a person
+was of (S-S5, S-S6). TWO OF ONE NAME: told apart by clan, father or trait; rival khans of one name by "great" and "little"
+(the helper's map); no son named for his living father found.
+
+THE COUNTER-CLAIMS, each searched twice (this seat once, the helper twice, in different words): "a person had one name and
+no surname" (S-S2; against it only a newspaper's report of historians reading the clan entries as early surnames); "a
+clan is a tag and not a surname" (S-S1; name-then-clan is modern scholars' usage); "a wife kept her birth clan" (S-S6; no
+case of a wife taking her husband's clan); "khan was the golden kin's alone" (S-S5: a norm, broken once in 1453);
+"Tibetan names are late" (S-S2: at the court alone before 1578); "the supreme title was qa'an" (S-S3).
+
+THE CHAIR'S READING, JUDGED (COMMON point 13). N-12 point 6 (b), "a medieval Mongol bore one name with an epithet, and a
+clan's name was no surname": RIGHT (S-S1, S-S2, S-S7), with one addition: the commonest tags were the clan in the genitive
+and the father, more than the epithet. N-15 point 3 (c), "clans' and peoples' names": RIGHT, and read by kind below. N-12
+point 5 (e) refused CULTURES MEASURE 2's lowering of the lord's "Khan": the cure it chose (raising the sovereign) keeps the
+ladder, but this seat's finding bears the measure out in substance: after 1206 a "Khan" was of the ruling line alone
+(S-S5), so a lord of a holding styled "Khan" reads as one of the golden kin; named for the chair, not ruled here.
+
+THE MONARCH'S TITLE, THE CHECK OF N-12 POINT 5 (e). "GREAT KHATUN": RIGHT: the senior empress was the "yeke qadun" (S-S4,
+1240). "GREAT KHAN": HALF RIGHT: the supreme ruler's own title was qa'an, khagan, from Ögedei's election in 1229 (S-S3);
+"Great Khan" is how western writers rendered it (the helper's map: Polo's "Grand Khan"), and no "yeke qa'an" was found in a
+document. It stands as the plain English a table knows; "Khagan", already in the culture's office table, is the period's
+own word, the chair's to choose.
+
+THE LIST BY KIND (62): 30 clans and lineages (three spellings of the Qonggirad, two of the Taichiud); 18 peoples, of whom
+Kazakh, Uzbek, Nogai, Karakalpak, Kalmyk, Kumyk, Karachay, Balkar and the Zunghar (twice) are names of after 1400 and
+"Cumans" is an English plural of the Kipchak, also listed as Kipchak and Qipchaq; 6 cities and lands; 8 dynasties,
+khanates or titles. A clan is a tag, "of the Jalayir", and never a bare second name; a people of the age serves the same
+way ("of the Tatar"), as the Secret History tags "Yeke Čiledü of the Merkit".
+
+(3) THE TABLE OF FORMS. The language's own shape: the given name and the clan's name print as they are; every tag prints
+in plain English ("of the", "son of", "daughter of", "the Wise", "the Steward"), because the Mongol and Turkic forms need a
+gloss (N-11's reading of N-8 point 4 (e)).
+
+| form | parts, in order | reads | a woman's form |
+|---|---|---|---|
+| T1 ONE NAME | the name alone ("Badai") | nothing: the herder's own name | the same |
+| T2 CLAN | name + "of the" + clan ("Badai of the Jalayir") | kin: the clan, drawn; or the town's lord's clan, his poorer clansmen | her BIRTH clan, kept for life |
+| T3 FATHER | name + "son of" + father ("Temür son of Bayan") | the parent, from the men's list | "daughter of" |
+| T4 EPITHET | name + a trait in plain English ("the Wise", "the Marksman", "the Black", "the Blind") | the person | the same; "the Fair" (the qo'a of Alan Qo'a) |
+| T5 TOWN | name + "of" + a town ("of Qarabalik") | a townsman's home, from the culture's own town halves | the same |
+| T6 OFFICE | name + the office in plain English ("the Steward", "the Scribe", "the Judge") | the lord's servant's or an official's own office (RECALLED, thin) | the same |
+| T7 GREAT CLAN | name + "of the" + the house's great clan ("Enkhbold of the Qatagin") | the noble house: one clan per noble power, its kin share it | a daughter the same; a wife HER OWN consort clan ("of the Qonggirad") |
+| T8 GOLDEN KIN | name + "of the Golden Kin" | the ruler of a Royal seat or Palace alone | the same |
+
+| standing (Steppe) | T1 | T2 | T2, the lord's clan | T3 | T4 | T5 | T6 | T7 | T8 |
+|---|---|---|---|---|---|---|---|---|---|
+| noble | | | | | | | | all (a woman: half her house's, half a consort clan) | the ruler |
+| the lord's servants | the rest as countryfolk | | | | | | 60 | | |
+| high | the rest as middling | | | | | | | 25 (a great clan's younger kin) | |
+| middling | | 30 | 8 (where the town has a noble power) | 20 | 20 | 20 | 10 (own office alone) | | |
+| countryfolk and labourers | 30 | 35 | 10 (likewise) | 20 | 15 | | | never | never |
+
+BY THE TOWN'S SIZE: the middling row in every tier; the countryfolk row for the faces of the land in a thorp, hamlet or
+village. THE MARK OF A GENERATION: NONE IN THIS WORLD: no son named for his living father was found (the helper, twice),
+and a whole name is kept unique by NAME FORMS MEASURE 1's NF-4, not by a mark; were one ever needed, the period's own was
+"great" and "little" before the name ("Ulugh", "Küchük"), in plain English "Big" and "Little".
+
+THE NOBLE PAIRING (Steppe): NOTHING IN A NAME IMPLIES NOBILITY IN THIS WORLD, a ruled cell: the title does (Khan, Khatun,
+Beki, Noyan, Beg, printed as the honorifics), and which clan. So the noble's great clan (T7) is borne by its commoners too,
+as that world bore it: the lord's poorer clansmen, 10 in 100 of the countryfolk and 8 of the middling where the town has a
+noble power, an exception for the chair to rule as NAME FORMS MEASURE 1's Celtic kin is; "of the Golden Kin" for the ruler
+alone, never elsewhere; a quarter of the high as a great clan's younger kin; never a labourer by chance.
+
+THE DATA. SERVE AS THEY ARE: 26 clans (one spelling each: Taichiud, Qonggirad) and 6 peoples of the age (Kipchak, Oirat,
+Uighur, Tatar, Kyrgyz, Bashkir) as the T2 and T7 pool: 32. CHANGE POOL: Borjigin, the imperial clan, becomes the ruler's
+"Golden Kin" in plain English: 1. LEAVE: Tayichi'ud, Ongirad and Önggirad (spellings), Qipchaq and Cumans (the Kipchak
+again), the 8 later peoples, the Zunghar twice, the 6 cities and lands, the 8 dynasties, khanates and titles: 29. AUTHOR:
+about 12 traits in plain English; about 12 office words in plain English, by the face's title; the town's tag by rule from
+the culture's own town halves once CULTURES MEASURE 2's C-5 has cured them (a person's name or another world's word out);
+the father's name by rule from the men's list once its twentieth-century names are cured; 6 consort clans of the pool for
+noble wives. The given names are N-12 point 5 (h)'s and go on as ruled.
+
+THE SAMPLES: `SAMPLES.md`, STEPPE, by `nf-samples.mjs --culture=steppe`.
 
 ## APPENDIX: THE TOOLS AND HOW THEY RAN
 
@@ -271,4 +426,5 @@ NEXT, in the start file's order.
   titles; it prints no person's name. `nf2-mine.mjs <s>/cast.jsonl --culture=arabic` and `--culture=steppe`.
 - `tools/nf-samples.mjs`: NAME FORMS MEASURE 1's, copied, with this seat's rows of FORMS added and a guard that no sample
   prints the list's slur (a person whose name of today carries it is passed over and the count is said under the table).
-  `nf-samples.mjs <s>/cast.jsonl --culture=arabic` prints the table in `SAMPLES.md`.
+  `nf-samples.mjs <s>/cast.jsonl --culture=arabic` and `--culture=steppe` print the tables in `SAMPLES.md` (the Steppe
+  row keeps a two-word given name of today, "Abu Said", whole).
