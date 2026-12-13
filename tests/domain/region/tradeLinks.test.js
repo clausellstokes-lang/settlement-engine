@@ -70,6 +70,18 @@ describe('deriveTradeLinks', () => {
     expect(links.some((l) => l.direction === 'export' && l.viaCategory)).toBe(true);
   });
 
+  it('THE BRIDGE READS THE LABEL, never the good\'s printed name, where the two read apart (N-76, 2026-12-13)', () => {
+    // ENGINE STEP 15, (a5): the chair's ruling of 19:45 UTC on 2026-12-13 (N-76 point 1): the category bridge stays on the
+    // label; the category is the demand a list's line words, not the good's. Two entries whose label and good's printed
+    // name read apart (`data/u12-a5-category.md` on the engine's lane): "Weapon enchantment" reads military by its label,
+    // its good Magic none; "Timber (local managed woodland cleared)" reads none by its label, its good Timber maritime.
+    const nb = (/** @type {string[]} */ ex, /** @type {string[]} */ im) => ({ name: 'Stonehaven', relationshipType: 'neutral', primaryExports: ex, primaryImports: im });
+    expect(deriveTradeLinks(['Weapon enchantment'], [], nb([], ['Quality weapons and armour']))).toEqual([
+      { good: 'Weapon enchantment', goodId: 'category.military', direction: 'export', partner: 'Stonehaven', viaNeighbour: true, viaCategory: true },
+    ]);
+    expect(deriveTradeLinks([], ['Timber (local managed woodland cleared)'], nb(['Rope, oakum, and rigging supplies'], []))).toEqual([]);
+  });
+
   it('does not double-count a good matched both canonically and by category', () => {
     // 'Iron' matches canonically; ensure only one export link for it.
     const links = deriveTradeLinks(['Iron'], [], {

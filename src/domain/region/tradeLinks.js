@@ -65,6 +65,10 @@ export function deriveTradeLinks(exportsList, importsList, neighbourProfile, opt
   for (const m of catalogueGoodsIntersect(exportsList || [], np.primaryImports || [])) push(m.sourceLabel, m.id, 'export', false);
 
   // 2) category bridge — one link per category per direction.
+  // IT READS THE LABEL, BY RULING (ENGINE STEP 15, (a5); the chair's ruling of 19:45 UTC on 2026-12-13, N-76): the
+  // category is the demand a list's line words, not a fact of the good, so it is never re-keyed by the good's printed
+  // name. Measured over the 720, the two read apart for 27 entries, some by a short name's spelling alone ("Timber"
+  // held by a maritime label). Held by tests/domain/region/tradeLinks.test.js ("THE BRIDGE READS THE LABEL").
   const ourCat = (/** @type {string} */ label) => (opts.satisfiesOf && opts.satisfiesOf(label)) || finishedGoodsCategoryOf(label);
   const neighExportCats = new Set((np.primaryExports || []).map(finishedGoodsCategoryOf).filter(Boolean));
   const neighImportCats = new Set((np.primaryImports || []).map(finishedGoodsCategoryOf).filter(Boolean));

@@ -34,17 +34,31 @@ THE DIFFERENCES ARE OF THREE KINDS (every row in the data file): (1) THE LABEL'S
 
 HELD: nothing of the bridge is built; no link moves. FOR THE CHAIR TO RULE: whether the bridge is keyed, and by what. The printed name read through the label function is not one reading of the category: it moves categories both ways (kind (2) is the function's reverse match on a short name, not a category of the good). Named, not built, for the chair's choice: (i) the bridge stays on the label, the category being a demand category of a list's line and not of a good; (ii) keyed by the printed names as ordered, the 27 entries' categories moving as tabled; (iii) a category column on the goods' table, set row by row by the chair's signing (a table change, in a commit of its own).
 
+## THE CHAIR'S RULING OF 19:45 UTC ON THE STOP, HELD (by message; on the record as N-76, which rules if it differs)
+
+1. RULED (i): THE CATEGORY BRIDGE STAYS ON THE LABEL; nothing of the product moves. 2. (ii) REFUSED. 3. (iii), a category column on the goods' table: NAMED, NOT BUILT, the owner's optional follow-up. 4. One dated note where the bridge reads the label, and one arm that holds it, red first by a plant that re-keys it; one commit, pushed without asking. 5. Then (b) and (c) in one message for signing.
+
+## (a5) HELD BY A NOTE AND AN ARM (point 4; BUILT, the commit that carries this section)
+
+| Step | Read |
+|---|---|
+| The arm (`tests/domain/region/tradeLinks.test.js`, "THE BRIDGE READS THE LABEL"): "Weapon enchantment" (label military, its good Magic none) exported to a neighbour importing "Quality weapons and armour" gives exactly one bridged link, `category.military`; "Timber (local managed woodland cleared)" (label none, its good Timber maritime) imported from a neighbour exporting "Rope, oakum, and rigging supplies" gives none | green on the tip, 11 of 11 (a pin of today's reading) |
+| PLANT: both sides' categories re-keyed by the first good's printed name (`goodsOfEntryName`, `SUPPLY_GOODS`) | red 1 of 11, the arm alone; taken out, `tradeLinks.js` sha256 `54b15080...af3f73` equal to the tip's |
+| The note (`src/domain/region/tradeLinks.js`, four comment lines above `ourCat`, naming N-76) | the file's sha256 `ef844a21...3ad067`; no code line changed |
+| The files naming the module (`tradeLinks.test.js`, the arm `listEntryGoodsKeyed`, `neighbourRelDynamics`, `vendorPdfLazy`) with `labelJoins` and the boundary ratchet | 96 passed, 1 failed: `vendorPdfLazy` "WEAVE ST-2 ... every consumer in the tree is declared", THE TIP'S OWN (run at `c463714fd1` in a worktree: the same case red) |
+| The three gates | the push's hook |
+
 ## FOR THE JOIN
 
-Nothing of the product changed since ENGINE STEP 14's close: its FOR THE JOIN stands word for word. This seat adds a tool and its table under `docs/chair/` only.
+Since ENGINE STEP 14's close the product changes by comment lines alone: `src/domain/region/tradeLinks.js` (the note), and `tests/domain/region/tradeLinks.test.js` gains one case. ENGINE STEP 14's FOR THE JOIN stands otherwise word for word. A lane that re-keys the bridge by a good's printed name reds at the merge, by design.
 
-## RESUME PLAN (ENGINE STEP 15, AT THE STOP ON (a5); written 19:38 UTC; a successor starts here alone)
+## RESUME PLAN (ENGINE STEP 15, AFTER (a5); written 19:45 UTC; a successor starts here alone)
 
-PUSHED BY THIS SEAT: the base and (a5)'s measure with this STATE (the commit that carries this section). Nothing unpushed.
+PUSHED BY THIS SEAT: `c463714fd1` (the base and (a5)'s measure, the STOP), and the commit that carries this section ((a5) held by the note and the arm). Nothing unpushed.
 
-Read COMMON-NINETEENTH, your start file, this section and ENGINE STEP 14's whole. `npm ci`. FETCH THE RECORD: the chair's ruling on (a5)'s STOP (an entry after N-72 naming the engine's lane), and every entry after it naming this lane.
+Read COMMON-NINETEENTH, your start file, this section and ENGINE STEP 14's whole. `npm ci`. FETCH THE RECORD: N-76, and every entry after it naming this lane.
 
-NEXT: (a5) AS THE CHAIR RULES IT: if keyed, red first with a plant, its proof that no link of the 720 moves (none can: no neighbour at birth) and a case with a neighbour for every kind of the table that the ruling moves. THEN (b) and (c) (ENGINE STEP 5's start file item 2: (b) `housesShortOf`, `housesOnSpentGround`, `importsBring`, `importsBroughtAtBirth` read through `goodsOfListName` first, compare keys; (c) the stock test of `needListOf`, and `recordHoldsGood`, read keyed), each a commit with its field proof on today's lists over the 720, the old read beside the keyed read; both in one message for signing. FOR THE CHAIR TO PLACE, named, not built: the channel's identity; stamping a native house at its birth; unit 4's two rows (ruled by N-51 point 2: named); the pill's Glass sand.
+NEXT: (b) and (c) (ENGINE STEP 5's start file item 2: (b) `housesShortOf`, `housesOnSpentGround`, `importsBring`, `importsBroughtAtBirth` read through `goodsOfListName` first, compare keys; (c) the stock test of `needListOf`, and `recordHoldsGood`, read keyed), each a commit with its field proof on today's lists over the 720, the old read beside the keyed read; both in one message for signing. FOR THE CHAIR TO PLACE, named, not built: the channel's identity; stamping a native house at its birth; unit 4's two rows (ruled by N-51 point 2: named); the pill's Glass sand.
 
 EVERY PUSH: as THE BASE above: the 26 files 1,136 passed, 9 failed (writerReach 4, observedShapeReaders 5; md5 THE FORM `b0c6d910...`, `926ae756...`, the two walkers run alone with the default reporter: the log's FAIL lines holding the walker's name, `sed 's/^ *FAIL *//'`, sorted, `md5sum`); writerReach by the report door (exit 0; judged 12,858; DARK 1,419; reviewable 393); the arm 42 of 42; `labelJoins` and the boundary ratchet green and never widened; the 50 holder files 973 passed with the holders' 8 by title; the four price-list files green; ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red; no equal head is pushed.
 
