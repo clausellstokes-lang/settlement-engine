@@ -156,25 +156,32 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
 });
 
 describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by hand', () => {
-  test.each(KINDS)('%s: word for word, hint for hint, in order, the disabled and the launch states as live; every one drawn', async (what, o) => {
-    const P = await loadPart();
-    expect(P, 'the part is built').toBeTruthy();
-    const k = kind(o);
-    const live = await liveRows(k, handlersOf(k));
-    setStore(k);
-    const { container } = await mount(partOf(P, k, handlersOf(k)));
-    const mine = railVerbs(container);
-    expect(mine.map(({ words, says, disabled }) => ({ words, says, disabled })), what).toEqual(live.rows);
-    // the main one is the live function's first primary rung, drawn the heaviest; no other is
-    const items = LIVE_RAIL.computeItems({ phase: k.phase, eventCount: k.events, narrated: k.narrated, simulated: k.simulated, settlement: TOWN,
-      save: k.save, handlers: handlersOf(k), canEdit: k.canEdit, galleryPublished: k.galleryPublished, purchasesAreOpen: k.purchases, exportIsPurchase: !k.exportRight && !k.entitled && !k.staff });
-    const first = items.findIndex((it) => it.primary);
-    expect(mine.map((m) => m.main), what).toEqual(items.map((_, i) => i === first));
-    // nothing folds (E-81 point 4 (iv)): no "Show n more" and no "Show fewer"
-    // anchored: the line above proves the container holds the rail's rows, one main
-    expect(container.textContent).not.toMatch(/Show \d+ more|Show fewer/);
-    if (what.startsWith('a premium owner\'s draft')) expect([live.folded, mine.length], 'the live panel folds its sixth; the rail draws it').toEqual([true, 6]);
-  }, 120000);
+  test('every kind built by hand: word for word, hint for hint, in order, the disabled and the launch states as live; every one drawn', async () => {
+    const failures = [];
+    // seed-loop: collected (each row's failure is caught and the whole list asserted once below; the park-debt arm, JOIN CURES 2)
+    for (const [what, o] of KINDS) {
+      try {
+        const P = await loadPart();
+        expect(P, 'the part is built').toBeTruthy();
+        const k = kind(o);
+        const live = await liveRows(k, handlersOf(k));
+        setStore(k);
+        const { container } = await mount(partOf(P, k, handlersOf(k)));
+        const mine = railVerbs(container);
+        expect(mine.map(({ words, says, disabled }) => ({ words, says, disabled })), what).toEqual(live.rows);
+        // the main one is the live function's first primary rung, drawn the heaviest; no other is
+        const items = LIVE_RAIL.computeItems({ phase: k.phase, eventCount: k.events, narrated: k.narrated, simulated: k.simulated, settlement: TOWN,
+          save: k.save, handlers: handlersOf(k), canEdit: k.canEdit, galleryPublished: k.galleryPublished, purchasesAreOpen: k.purchases, exportIsPurchase: !k.exportRight && !k.entitled && !k.staff });
+        const first = items.findIndex((it) => it.primary);
+        expect(mine.map((m) => m.main), what).toEqual(items.map((_, i) => i === first));
+        // nothing folds (E-81 point 4 (iv)): no "Show n more" and no "Show fewer"
+        // anchored: the line above proves the container holds the rail's rows, one main
+        expect(container.textContent).not.toMatch(/Show \d+ more|Show fewer/);
+        if (what.startsWith('a premium owner\'s draft')) expect([live.folded, mine.length], 'the live panel folds its sixth; the rail draws it').toEqual([true, 6]);
+      } catch (e) { failures.push(`${what}: ${e?.message ?? e}`); } finally { cleanup(); vi.unstubAllEnvs(); }
+    }
+    expect(failures).toEqual([]);
+  }, 120000 * KINDS.length);
   // CORRECTED BY LOOK FRAME 7 when the part first stood (named in the lane's STATE, old beside new): the arm held that every
   // verb calls one handler; the live panel's Export, where it is the launch teaser (purchases closed, not staff), calls none and
   // opens the teaser's dialog. The arm now holds each press of the part equal to the same press of the live panel, row for row.

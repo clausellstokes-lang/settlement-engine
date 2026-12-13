@@ -564,26 +564,40 @@ async function listTableFaults(T, states = null) {
 describe('THE SECTION LIST, LIVE: R2, THE PLAYERS\' ARM ON THE PATTERN\'S MODULE (every state of the table)', () => {
   beforeAll(async () => { shim(); await loadGenerationLawPayloads(); await loadVoices(); }, 600000);
 
-  test.each(FIXTURE_TOWNS.map((t) => t.settType))('the %s: every state of the table, the list is the page\'s heads and nothing the page withholds', async (town) => {
-    const t = FIXTURE_TOWNS.find((x) => x.settType === town);
-    const { faults, seen, withheld } = await listTableFaults(savedBirth(t.settType, t.seed));
-    expect(faults).toEqual([]);
-    expect(seen).toEqual(FACE_STATES.map((s) => s.name)); // every state of the table was run
-    if (town === 'city') expect(withheld, 'the city\'s players\' faces withhold the shadow economy').toBeGreaterThan(0);
-  }, 900000);
-
-  test.each(CORPUS_SIZES)(`ten %s births of the corpus: every state of the table on ${LONG_RUN ? 'all ten (THE LONG RUN)' : `the first ${EVERY_STATE_PER_SIZE}, the owner's and the players' page on the rest`}`, async (size) => {
-    expect(TWO_STATES.every((n) => FACE_STATES.some((s) => s.name === n)), 'the two states are the table\'s').toBe(true);
-    const all = []; let whole = 0;
-    for (let i = 0; i < CORPUS_PER_SIZE; i++) {
-      const seed = `f2-ledger-${size}-${i}`;
-      const states = LONG_RUN || i < EVERY_STATE_PER_SIZE ? null : TWO_STATES;
-      const { faults, seen } = await listTableFaults(savedBirth(size, seed), states);
-      expect(seen, seed).toEqual(states ? [...states] : FACE_STATES.map((s) => s.name));
-      if (!states) whole++;
-      all.push(...faults.map((f) => `${seed}: ${f}`));
+  test('each fixture town, the city and the thorp: every state of the table, the list is the page\'s heads and nothing the page withholds', async () => {
+    const failures = [];
+    // seed-loop: collected (each row's failure is caught and the whole list asserted once below; the park-debt arm, JOIN CURES 2)
+    for (const town of FIXTURE_TOWNS.map((t) => t.settType)) {
+      try {
+        const t = FIXTURE_TOWNS.find((x) => x.settType === town);
+        const { faults, seen, withheld } = await listTableFaults(savedBirth(t.settType, t.seed));
+        expect(faults).toEqual([]);
+        expect(seen).toEqual(FACE_STATES.map((s) => s.name)); // every state of the table was run
+        if (town === 'city') expect(withheld, 'the city\'s players\' faces withhold the shadow economy').toBeGreaterThan(0);
+      } catch (e) { failures.push(`${town}: ${e?.message ?? e}`); } finally { cleanup(); window.location.hash = ''; }
     }
-    expect(whole, 'births run through every state').toBe(LONG_RUN ? CORPUS_PER_SIZE : EVERY_STATE_PER_SIZE);
-    expect(all).toEqual([]);
-  }, 900000);
+    expect(failures).toEqual([]);
+  }, 900000 * FIXTURE_TOWNS.length);
+
+  test(`ten births of each size of the corpus: every state of the table on ${LONG_RUN ? 'all ten (THE LONG RUN)' : `the first ${EVERY_STATE_PER_SIZE}, the owner's and the players' page on the rest`}`, async () => {
+    const failures = [];
+    // seed-loop: collected (each row's failure is caught and the whole list asserted once below; the park-debt arm, JOIN CURES 2)
+    for (const size of CORPUS_SIZES) {
+      try {
+        expect(TWO_STATES.every((n) => FACE_STATES.some((s) => s.name === n)), 'the two states are the table\'s').toBe(true);
+        const all = []; let whole = 0;
+        for (let i = 0; i < CORPUS_PER_SIZE; i++) {
+          const seed = `f2-ledger-${size}-${i}`;
+          const states = LONG_RUN || i < EVERY_STATE_PER_SIZE ? null : TWO_STATES;
+          const { faults, seen } = await listTableFaults(savedBirth(size, seed), states);
+          expect(seen, seed).toEqual(states ? [...states] : FACE_STATES.map((s) => s.name));
+          if (!states) whole++;
+          all.push(...faults.map((f) => `${seed}: ${f}`));
+        }
+        expect(whole, 'births run through every state').toBe(LONG_RUN ? CORPUS_PER_SIZE : EVERY_STATE_PER_SIZE);
+        expect(all).toEqual([]);
+      } catch (e) { failures.push(`${size}: ${e?.message ?? e}`); } finally { cleanup(); window.location.hash = ''; }
+    }
+    expect(failures).toEqual([]);
+  }, 900000 * CORPUS_SIZES.length);
 });

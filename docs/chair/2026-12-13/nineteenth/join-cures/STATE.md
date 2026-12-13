@@ -24,8 +24,8 @@ errors and 40 warnings, each exit 0 and equal to the joiner's. Each unit's walke
 | unit | state | commit |
 |---|---|---|
 | 1, the manifest's rows | BUILT | `6650e7286` (pushed) |
-| 2, the bare negatives (29) | BUILT | this push |
-| 2b, the park-debt arm (109 against 106) | | |
+| 2, the bare negatives (29) | BUILT | `1500c8a9b` (pushed) |
+| 2b, the park-debt arm (109 against 106) | BUILT | this push |
 | 3, the registers' rows | | |
 | 4, one reader | | |
 | 5, two citations | | |
@@ -66,6 +66,24 @@ same subject, one positive line reading that subject. No assertion weakened, mov
 |---|---|---|
 | `negativeAssertionAnchor.walker` | red, 29 sites in 8 files | GREEN, 9 of 9 |
 | the eight files, each by name | green | green, 150 of 150 (CardVoice 10, organicPeopleRollColon 3, institutionsRollProves 24, servicesBandFold 9, servicesBillProves 21, dossierBarLive 25, dossierRailLive 32, sectionListLive 26) |
+
+### UNIT 2b: THE PARK-DEBT ARM, ITS CEILING NOT RAISED (N-85 point 1)
+
+THE THREE FILES, by the walker's own list (its message widened to every file in a scratch worktree, nothing of that
+pushed): 109 at this lane's base, the arm green (106 or fewer) at JOIN CURES 1's tip `4b18dda21e`; the three more are the
+frame's, each new at merge 7 and parked on `test.each` alone: `tests/ui/dossierBarLive.test.jsx` (2 sites),
+`tests/ui/dossierRailLive.test.jsx` (1), `tests/ui/sectionListLive.test.jsx` (2). THE CURE, as JOIN CURES 1's unit 3 did
+it (the contract's words: a plain parameterless test looping over the rows in its body): each `test.each` is one test
+whose body loops its rows, each row's body unchanged but for indent, inside a try that collects the row's failure (the
+bodies are async, so `seedFailures.js`, synchronous only, cannot carry them; the loop carries the `// seed-loop:
+collected` marker its walker reads); the failures asserted once, the file's `afterEach` work run after each row, and the
+test's clock its row's clock times the rows. No assertion moved. Three titles lose their `%s` and name the rows.
+
+| arm | base | after |
+|---|---|---|
+| lighting walker, THE EACH-FAMILY PARK DEBT | red, 109 against 106 | GREEN (the census arm red, 4,248, held) |
+| `dossierBarLive` / `dossierRailLive` / `sectionListLive` | green 25 / 32 / 26 | green 19 / 22 / 20 (every row run inside one test each) |
+| `seedLoopTotality.walker`, `negativeAssertionAnchor.walker` | | green 9 / 9 |
 
 # JOIN CURES 1: STATE (kept current at every push)
 
