@@ -790,7 +790,12 @@ cell where the table holds one; a culture with no cell prints as today.
 ## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES BUILD 5)
 
 On the record at `0c3e7daa9c5d`: N-42 (rules nothing for this seat); N-43 point 1 (d) (this seat's base recorded); N-44
-point 1 (e) (the heading, `d6120f565a40`, ACCEPTED). None rules a unit of this seat's.
+point 1 (e) (the heading, `d6120f565a40`, ACCEPTED). On the record at `bd6e1bb872d3`, read at the close: N-45 point 5
+(A SERVICE'S LABEL IS NO HOUSE'S NAME: the two services print as stored and pass through no door of the houses' names,
+ACCEPTED; the services' labels are a list no reader has read for the cultures, NAMED, NOT BUILT); N-45 point 3 (b) (a
+successor takes this RESUME PLAN as its order; one message a unit; one line a commit, which asks nothing; a STOP only
+where the plan or the brief names one); N-45 point 1 (a) (the houses' names through one door are sixth in the owner's
+order). None rules a unit of this seat's.
 
 ## THE CLOSE (NAMES BUILD 5)
 
