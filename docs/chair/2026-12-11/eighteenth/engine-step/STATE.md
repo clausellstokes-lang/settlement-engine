@@ -1,3 +1,38 @@
+# ENGINE STEP 11
+
+`git rev-parse HEAD` at seating: `7ff92ca8349574562deeeab93bdad4708d0f51a7`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; deepened, no fast-forward needed).
+
+A builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the engine step's eleventh sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-11.txt` on the record (its sha256 `30cbb66a...9a66de` equal to the seating message's; its first paragraph ends "written 10:45 UTC on 2026-12-13)"), read with `COMMON-NINETEENTH.md`, `prompts/START-ENGINE-STEP-10.txt`, N-29 point 7, N-30 points 1 and 2, N-25 point 2, the record at `ed8f2ad4e5` and, before the base message, at `73da481ba8` (N-31 point 4 accepts (a3)). The seating message is held. Every time below is from `date -u`, on 2026-12-13.
+
+## THE BASE (sent to the chair at 11:12 UTC; it asked nothing)
+
+| Item | Read |
+|---|---|
+| Lane by name | `7ff92ca834`, clean; `npm ci` exit 0 |
+| The 26 files, by name, one run | 1,124 passed, 9 failed: writerReach 4, observedShapeReaders 5, no other |
+| Failure titles by md5 (THE FORM) | writerReach `b0c6d910b5f3c591708668fe2a9e8ff5`; observedShapeReaders `926ae756b1955b015bf3a44609ffb922`: both equal |
+| writerReach by the report door | 0 lines, exit 0; judged 12,858, LIT 710, LIT-NAME 10,729, DARK 1,419 (reviewable 393): equal |
+| Ratchet; strict; lint | 167 (167); 1113 (1113); 0 errors (40 warnings) |
+
+## UNIT 2: THE FIVE PRODUCERS, A TABLE FIRST, FOR THE CHAIR'S SIGNING (N-29 point 7 (d) to (f)); NOTHING BUILT
+
+`tools/u8-five-producers.mjs`, `data/u8-five-producers.md`: the 720, the 104 producers of the five entries (an export entry, per keyed good), each with the houses that ALONE make the writer write it (by execution), each such house's own chains in the chain table and whether they stand in the town, the kernel's count at the tip and at `292af9ebaa` (before keying), and the count by the rule. The table, the proposal and the rates are in that file's first section.
+
+| Item | Read |
+|---|---|
+| Why no chain reaches | none of the five is written by a chain: the export writer writes each on a house's standing through its own gate tables (`computeActiveChains.js`); the houses' own chains stand where the entry is written in few towns (`alchemy` 0 of 25; `smelting` 10 of 24; the mines' 18 of 28) and name other goods (`planar` 24 of 24, `scholarship` 12 of 12) |
+| THE ONE OF SEVERAL ("Rare texts"), named | the Message network (high magic), r2s-wartime-metropolis-3: the writer's gate `sage` matches inside "Message"; it never writes the entry alone in the 720 |
+| THE NINE OF SEVERAL ("Precious metals"), named | Mine + Smelter, each alone: r2r-metropolis-2, -9, -40; r2s-famine-city-2; r2s-indebted-city-0; r2s-infiltrated-metropolis-1; r2s-monster_pressure-metropolis-2; r2s-insurgency-metropolis-0, -1 |
+| THE DATUM PROPOSED (A) | no new row: the kernel reads the writer's own gate and counts one chain per house of the town that the gate names for the entry (unless a chain of that house already counts: none). One exported read in `computeActiveChains.js`, one new reader (`supplyKernel.js`). Not a catalogue row. (C), a row of the chain table, is rejected by the measure |
+| Rates by (A) | reagents 3 to 6 (25); planar 3 to 12 (22), to 6 (2); rare texts 3 to 6 (11), to 12 (1); precious metals to 18 (9), 12 (13), 6 (8); gems 6 to 30. 18 lines above before-keying (4, 0, 2, 1, 11), of which 7 (gems) already stand above today by the luxury chains |
+| Named, not built | the recipes' five silences (`supplyRecipes.js`, the supply account's); the writer's `sage` slip; "Raw gemstones" keyed `luxury_goods` counting the merchants' and luxury quarter's chains |
+
+## RESUME PLAN (ENGINE STEP 11, WHILE THE TABLE AWAITS THE CHAIR; written 11:17 UTC; a successor starts here alone)
+
+The table is sent; NOTHING IS BUILT BEFORE THE CHAIR SIGNS IT. Fetch the record and read the chair's entries newer than N-31 that name the engine. THE BUILD, ON THE WORD: red first with a plant in `tests/joins/listEntryGoodsKeyed.test.js` (a producer of each of the five counts its writing houses); the read exported from `computeActiveChains.js`, counted in `supplyKernel.js`; then the 26 files, writerReach by the report door (a pulse course may move it: name every line for signing), the field proof (no birth moves) and the rates over the 720 again by the tool, equal to the signed table. Then (a4), (a5), (b), (c), each on the chair's word. The old tree for the tool: `git worktree add --detach <outside> 292af9ebaa`, `node_modules` linked.
+
+EVERY PUSH: the 26 files (1,124 passed, 9 failed: writerReach 4, observedShapeReaders 5), the md5s (`b0c6d910...`, `926ae756...`), writerReach by the report door (0 lines; judged 12,858; DARK 1,419; reviewable 393), ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red; no equal head is pushed.
+
 # ENGINE STEP 10
 
 `git rev-parse HEAD` at seating: `f81b803443ca275f6706867fb99f96b7acd97c8a`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; deepened, no fast-forward needed).
