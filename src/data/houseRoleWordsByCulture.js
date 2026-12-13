@@ -46,6 +46,7 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
   }),
   mesoamerican: Object.freeze({
     'the barge master': 'the canoe master',
+    'the chief magistrate': 'the chief judge',
     'the cobbler': 'the sandal-maker',
     'the horse-coper': 'the pack-animal trader',
     'the impresario': 'the master of the hall',
