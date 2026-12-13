@@ -55,6 +55,19 @@ git rev-parse HEAD at seating: 405b1c22f88abf2e9da6ef813b975fd192be33f1
   two births (`r2r-town-36`, `r2r-city-16`), green 9 of 9; the plant red 2, the file restored with sha256 equal; over the
   1,245 the whole record moves in 0.
 
+## UNIT 4: WHAT THE PAGE READS OF A WITHHELD HOUSE: MEASURED (`U7-PAGE-READS-MEASURE.md`), sent; the turn ends there
+
+- No source changed. Over the 324 births that withhold a row, beside a scratch tree that withdraws nothing, by
+  `tools/u7-page-reads.mjs`: (a) every stored field outside the roster that moves, by family and count with three births;
+  (b) every printed line naming a withheld house as standing or asking for one, by kind and count with one birth.
+- IN SHORT: what the rows alone carried (services 324, faces 134, factions 66); the chains (32; `grain` and
+  `river_milling` gone in 11), what is sold and made ("Milled flour", "Baked goods", 12), dependencies (76), critical
+  grain imports (23); the resources' stages (34); the viability (warnings 74, "No Milling Facility" comes in 9 towns; the
+  summary 41 by the mill's dependency gone, `foodBalance` unmoved); a river suggestion asks for a Mill (32). Printed
+  lines naming a withheld house as standing: the required row's trace line (284 rows), stored chains' houses (13, 9), a
+  face's secret (7), the food record's foodways line (1, `r2s-wartime-city-3`). The Resources tab's "Needs:" and gap
+  lines: 0. The cascade's line names no house.
+
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 7)
 
 - VISIBLE WORDS, the owner's to veto (unit 3): NEW "This <tier> lives on rice, and bakes little bread." (40 births); the
@@ -67,24 +80,29 @@ git rev-parse HEAD at seating: 405b1c22f88abf2e9da6ef813b975fd192be33f1
 
 A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-7.txt` on the record (its ORDER, units 2 to 7), this
 section, and STAPLE BUILD 6's RESUME PLAN below (its points 1 and 5 stand: set-up and tools). FIRST read the record for
-every entry newer than N-27 naming the staple: above all the chair's word on unit 2's table of sources and on the
-forced required mill.
-0. DONE AND PUSHED: the base; unit 2; unit 3; N-30 point 4 (c).
-1. (DONE) unit 3: the trace line of every withheld row (the roster step's `if (!mill) continue;` before `recordTrace`, and
-   the cascade's `onStapleWithheld` in `steps/cascadePass.js`); sentences as N-26 point 2 (f) rules them (rice first:
-   "This <tier> lives on rice, and bakes little bread."; maize: the maize sentence for the mill's row and the Bakers'
-   alike; a substitute's own; a blend whose first grains tie is tabled). Red first on `r2r-town-36` and
-   `r2s-occupied-city-3`; the count of births that gain a line, old beside new; the 1,245 again; `fortuneLawFortune`
-   stays whole.
-2. NEXT, unit 4: the measure of what the page reads of a withheld house (no source changed; its message ends the turn),
-   over the births that withhold a row beside a scratch tree that withdraws nothing (the roster step's block and the
-   cascade's `stapleWithholds` switched off, never committed). Then 5, 6 and 7 as the start file orders.
-3a. THE NAMED TESTS now 126 files: THE BASE's 124 with `stapleForcedRowStands` and `stapleWithheldTraceLine`.
-3. SET UP: `npm ci`; the named tests are the 124 of THE BASE above with `stapleForcedRowStands`. A scratch tree outside
-   the repository for any compare: `git worktree add --detach <dir> <sha>` and `node_modules` linked.
-4. TOOLS: `tools/u7-whole-record.mjs dump <tree> <out.json>`, then `compare <old> <new>` (whole record, food record,
-   roster) or `sources <dump>` (needs a scratch tree whose withdrawal pushes `{name, source, where}` to
-   `globalThis.__sw`, never committed).
+every entry newer than N-30 naming the staple: above all THE CHAIR'S WORD ON UNIT 4's TABLE, which says which kinds of
+unit 5 are cured, and the word on unit 3's tie.
+0. DONE AND PUSHED: the base; unit 2 (`42d8bb4c28`); unit 3 (`52a8e842b7`); N-30 point 4 (c) (`95c73405e8`); unit 4's
+   measure (this push).
+1. NEXT, unit 5: the cures, each kind on the chair's word after unit 4's table, each red first and its own commit, under
+   the principle ruled at N-26 point 2 (g): A PLACE WHOSE STAPLE WITHHOLDS ITS MILL WORKS ITS STAPLE AT HOME. From the
+   table, the readers to cure: (a) the grain chain and its sales (`economicState.activeChains` `grain`, the exports
+   "Milled flour"; `foodExports` returns green by this cure, never by a pin); the town mill check
+   (`economy/foodBalance.js`, its warning and fix); the river suggestion (`structuralSuggestions`, "mills"); the
+   critical grain import "Required by Mill"; (b) no line names a withheld house as standing: the required row's trace
+   line, the stored chains' and cards' house lists, the face's secret, the food record's foodways line; (c) what the
+   Bakers alone gave goes with them. `presumedThings.walker`'s one substantive line is cured by (a); its twelve others
+   are tabled with reasons. Each kind's red first on the births the measure names.
+2. THEN unit 6 (the goldens once, by cause and count, on the chair's word: the cut's 49 rows by name; unit 3 adds none,
+   its 31 golden births all among the 49) and unit 7 (the huller, a measure first), as the start file orders.
+3. SET UP: `npm ci`; the named tests are 126 files: the 124 of THE BASE above with `stapleForcedRowStands` and
+   `stapleWithheldTraceLine`; their reds at `95c73405e8` are THE BASE's 32 by name. A scratch tree outside the repository
+   for any compare: `git worktree add --detach <dir> <sha>` and `node_modules` linked. THE TREE THAT WITHDRAWS NOTHING: in
+   `steps/assembleInstitutions.js` the staple's block `if (staple.need === 'substitute' || !breadIsFirst(staple.mix))`
+   read `if (false && (...))`, and in `steps/cascadePass.js` `stapleWithholds: (name) => false && stapleWithholdsRow(`.
+4. TOOLS: `tools/u7-whole-record.mjs dump <tree> <out.json>`, then `compare` (whole record, food record, roster),
+   `trace` (unit 3's proof) or `sources`; `tools/u7-page-reads.mjs <withdraws> <withdraws-nothing> <seeds.json>
+   <out.json>` (unit 4; the seeds are the births with a staple line in a `u7-whole-record` dump, 324).
 
 ---
 
