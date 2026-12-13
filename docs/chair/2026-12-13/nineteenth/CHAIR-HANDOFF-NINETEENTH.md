@@ -2321,3 +2321,92 @@ They stand until an entry here rules otherwise.
     or partly wrong). The six's worlds: the Celtic-inspired (CULTURES MEASURE 5, `1c6cc327da3a`, units M3-12 to M3-18)
     and the Greek-inspired (CULTURES MEASURE 6, `9ce496b20`, units M4-11 to M4-17). Each is ruled from its own table
     and sheet, and the owner is shown each culture's sheet.
+
+- **N-22 NAME FORMS BUILD 2 SEATED; THE GERMANIC- AND THE LATIN-INSPIRED HOUSE NAMES RULED, THE CHURCH'S AND THE
+  MANOR'S WORDS HELD FOR THE OWNER; THE THIRD CELL SIGNED; THE TABS' ORDER DONE (written 08:59 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS. Push 20 put N-21 and NAME FORMS BUILD 2's start file on the remote at 08:49 UTC
+    (`25d454bdc737`). NAME FORMS BUILD 2 was seated at 08:50 UTC (`session_01FbPLbbKqLfrxRcd34jgVFL`), a builder on
+    `lane/name-forms-build-2026-12-13` at `4955149674ab`, by pointer. TWELVE RUN: seven builders (the cultures', the
+    names', the name forms', the staple's, the engine's, the tabs', the veil's) and five readers. THE TAPER: no new
+    reader is seated until a builder's lane rests; a builder that closes at its line is followed on its lane. SINCE
+    THEN, by 08:55 UTC: TABS BUILD 2 closed BUILT (point 8); CULTURES MEASURE 5 closed READ `fefe4e0fef61` and
+    CULTURES MEASURE 6 closed READ `62116daa7b77`. NINE RUN: six builders and three readers (the two houses' readers
+    and the name forms' check).
+  - 2. THE GERMANIC-INSPIRED HOUSES (HOUSE NAMES MEASURE 4, `19981a3aeb32`; its sheet for the owner read whole, its
+    report's judgements read).
+    - (a) ACCEPTED AS TABLED, each the owner's to strike, fourteen names with their faces: "Common flock", "Merchants'
+      exchange", "Relay inn", "Merchants' inn" for the caravanserai, "Goldsmith", "Burgomaster and council", "Lord's
+      bailiff", "Council of guilds", "Free city council", "Conduits and fountains", "Waterworks", "Palace and
+      chancery", "Castle" for the citadel, "Hall of music". Collisions exit 0 by the reader's run.
+    - (b) THE CHURCH'S AND THE MANOR'S OWN WORDS, THIRTEEN NAMES AND FIVE FACES, ARE HELD FOR THE OWNER'S WORD AND
+      PRINT AS TODAY: "Parish church" and its rungs, "Churchyard", "Parish priest", "Abbey", "Cathedral" and "Great
+      cathedral", "Lord's reeve" and "Village reeve", with the dean and the bishop. His word of 2026-09-18 took the
+      church's words off the roster, and a chair does not decide again what he decided. THE CHAIR'S RECOMMENDATION,
+      said to him in the chat at 08:50 UTC with no question: IN, for this culture alone. The reasons: his word of
+      today asks each culture's own name; a table keyed by culture cannot print them in another setting, which is what
+      his earlier word cured; and the reader finds this culture's lines already print the parish, so the names would
+      agree with the lines. One word from him puts them in; until then the rule against a faith's own term is one rule
+      for all eleven.
+    - (c) TWO EARLIER CELLS FOLLOW THE READER (N-12 point 4 (a), AMENDED for this culture): the Bardic college prints
+      "College of music", as the Latin- and the Greek-inspired print it, since the bard is another world's word; and
+      the two houses whose names hold a phrase of the 1890s print "Brothel quarter" and "Pleasure quarter", as three
+      of the five print them.
+    - (d) A HOUSE'S LINES OUT OF PLACE, found by the reader: every description of the caravanserai speaks of the
+      desert and of camels, and one Germanic-inspired town in 69 holds one. The new name comes with its lines' twins
+      ("overland trade", "horses and mules"); the row is not printed without them.
+  - 3. THE LATIN-INSPIRED HOUSES (HOUSE NAMES MEASURE 5, `ec6dfadd1aea`; its sheet read whole, its judgements read).
+    - (a) ACCEPTED AS TABLED, each the owner's to strike, nineteen names and nine faces: "Magistrates and council",
+      "Republic", "People's assembly", "Council hall" and "Great council hall", "Palace", "Aqueduct" and "Aqueducts",
+      "Emporium", "Relay inn", "Public baths", "Cohorts of the watch", "Mercenary hall", "Hall of music", "Surveyor's
+      workshop" and "Surveyors' guild", "Healing temple", "Great healing temple" and "Healing temples". No row waits
+      on its lines, by the reader's read.
+    - (b) THREE EARLIER CELLS FOLLOW THE READER (N-12 point 4 (a) and (d), AMENDED for this culture): "Amphitheatre",
+      since the stored word is one building's later byname; "Labour house" and "Message loft", as the five print them.
+    - (c) WEIGHED AND LEFT, by the reader, and accepted: the words a table would need explained, or that read as
+      something else today.
+  - 4. THE SLAVIC-INSPIRED CHURCH'S WORDS follow point 2 (b): they go in only if the owner takes the Germanic-inspired
+    ones, and then by that culture's reader's judgement.
+  - 5. THE OWNER WAS SHOWN both sheets and the hold of point 2 (b) in the chat at 08:50 UTC, with the Steppe-inspired
+    sheet as amended (N-20 point 11 (j)), the amendments of N-20 point 14 and N-21 point 3, the staple's ruling of
+    N-21 point 4, the signed cells, the veil's named limit in plain words with the chair's recommendation, the gate
+    red at the join base, and the one change he will see on his own players' view (N-20 point 7 (b)). Nothing was
+    asked.
+  - 6. THE SIX'S ROWS ARE DATA FOR THE NAMES' BUILDER AFTER THE FIVE, from the two readers' lanes at the shas above
+    with points 2 and 3, and never before the chair has ordered the six (N-17 point 8 (c) stands until then).
+  - 7. THE THIRD CELL, SIGNED (the cultures' lane, `e44ba15130af`, a commit of its own). One line of
+    `src/data/namingData.js`, in place: `celtic.maleNames` index 51 is "Tuathal", the list stays 94 long, its
+    neighbours stand. Read by the chair with the removed line masked; by the chair's own search no file under `src` or
+    `tests` at that tip holds the old word, and no added line does. Its pin stands beside the two, red first 1 of 3,
+    green 3 of 3, the plant red and taken out, the sha256 equal. THE COUNT, SIGNED, one cause: 14 stored names move,
+    all in the golden corpus's Celtic-inspired rows (city 7, metropolis 7); 7 stored goals name them; 640 of 645
+    records read back byte for byte, and in 5 golden Celtic-inspired cities 36 ties draw their prose again; no holder
+    moves, so nothing is pinned again. The old word still stands in the committed edge bundle, which is the owner's to
+    rebuild (said to him at 08:50 UTC), and in earlier seats' files, which are history.
+  - 8. TABS BUILD 2 CLOSED: BUILT `32c80827f37c`. UNIT 5 IS CURED AND ACCEPTED.
+    - (a) THE GUARANTEE, as its commit words it: on a reader's page the dossier's session notices and its regeneration
+      overlay draw from the record the page is handed and nothing else (N-16 point 4 (a)). On the maker's own page
+      nothing moves.
+    - (b) ITS PROOF, by the seat's own runs: the arm `tests/security/sessionNoticesReadThePage.test.jsx`, both faces
+      of a shared page with the maker's own page as the control, RED FIRST 2 of 3 at its base with the control green,
+      3 of 3 at the cure; two plants red, each restored from a byte copy, the sha256 equal; the lane's five arms green
+      (19, 7, 3, 2 and 3); the named run 1194 of 1205, its reds the base's seven by name and figure.
+    - (c) THE DIFF, READ BY THE CHAIR: three lines of one file, each changed in place, the two gates of one predicate.
+      NOTHING FOR SIGNING: no figure, golden, census, stored picture or assertion moves.
+    - (d) ONE VISIBLE CHANGE, THE OWNER'S TO VETO: on a reader's page, both faces, those two parts print what an empty
+      store prints, which is nothing.
+    - (e) THE TABS' ORDER IS DONE: units 1 to 5 are built and accepted (N-20 point 7 (a); this point). What the
+      chair's word left unbuilt stays so (its STATE's RESUME PLAN, item 4). A unit 6 exists only if an entry names it.
+      A SECOND READER OF THE LANE IS OWED BEFORE ITS JOIN, and is seated when the meter allows a reader.
+  - 9. READ BY MESSAGE, NOT YET RULED.
+    - (a) THE NORSE-INSPIRED HOUSES (HOUSE NAMES MEASURE 4, `c3add49d2851`): 34 new names, 12 faces, 73 names with no
+      counterpart in that world; two rows wait on whole-line twins. With the four later-age names tabled (N-20 point
+      11 (f)) the Germanic-inspired count is 29.
+    - (b) THE GREEK-INSPIRED HOUSES (HOUSE NAMES MEASURE 5, `d4e7b2257916`): 13 new names, 9 faces; three earlier
+      cells judged wrong or partly wrong. With the same four the Latin-inspired count is 21.
+    - (c) THE LATIN-INSPIRED NAME FORMS: by the counter-claim reader five rows of N-18 point 5 do not stand (the share
+      of the two-name forms, the emperor's family name, a trade as a third name, the mark of a noble house, and the
+      pairing that rests on the last two). The name forms' builder builds no Latin-inspired row before they are ruled.
+    - (d) THE WORLDS: CULTURES MEASURE 5's Germanic-inspired units M3-19 to M3-24 and its M3-25 (the monastery in
+      three worlds, which it judges rightly ruled by N-20 point 11 (a)), with its proposal that answers M3-4; CULTURES
+      MEASURE 6's Slavic-inspired units M4-18 to M4-21, with its question for the chair: the age of the given names in
+      the Greek- and the Slavic-inspired, to be ruled before M4-14 and M4-19.
