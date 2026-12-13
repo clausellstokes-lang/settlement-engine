@@ -56,6 +56,20 @@ account number (`ReferralRedeemBlocks.jsx`) carry no sentence.
 
 ## THE ORDER (the start file's): row 15; then E1, E2 (with E3), E4, E5, then E6 to E9.
 
+## STEP 2: ROW 15 (written 15:47 UTC): READ BY BOTH WAYS
+
+The tool (`tools/exportText.tool.jsx`, run by `tools/vitest.tools.config.mjs`; `tools/searchClosed.mjs`; the towns in
+`tools/TOWNS.md`) made 16 World Books (4 campaigns x 2 faces x 2 faith states) and 8 campaign PDFs, by the exports'
+own entry points. Rows X1 and X2 in `REPORT.md`: "THE REALM MAP" REACHED TODAY in every book, UNSURE (it names the
+closed page's name over a true picture of the person's own campaign); "No settlements are bound into a realm yet." NOT
+REACHED. Row 15's "NO for a customer before launch" holds only until launch (said in `REPORT.md`). The 8 campaign PDFs
+and 16 books are already made for E4 and E5; they are written up in their turn.
+
+FOUND BY READING, FOR LATER STEPS: neighbour links are made by the Library's "Link a Neighbouring Settlement" card,
+which asks no door (`SettlementDetail.jsx:691-701`); whether anything open makes a neighbour is DOORS 26's measure (c),
+seated 15:31 UTC (N-46). `worldState.canonizedAt`, which opens every "State of the Realm" chapter, is written only by
+the Realm (`campaignSpatialCanonize.js:183`, `campaignWorldPulseDeferred.js:326`).
+
 ## RESUME PLAN
 
 A successor starts here alone: read COMMON, the start file, E-51 point 5 and this file; `npm ci`; then take the first
@@ -64,9 +78,9 @@ execution (the tool under `tools/`, on the towns `tools/TOWNS.md` names).
 
 | step | status |
 |---|---|
-| 1 the base | DONE (this commit) |
-| 2 row 15 | NEXT |
-| 3 E1 the settlement's PDF | owed |
+| 1 the base | DONE (`a7f5a9706`) |
+| 2 row 15 | DONE (this commit): X1, X2 |
+| 3 E1 the settlement's PDF | NEXT: add a `settlement` arm to the tool that calls `generateSettlementPDF` itself (Node has no `Worker`, so it takes its own main-thread fallback; stub `document`, catch the Blob at `URL.createObjectURL`), for the three towns in both phases and the four variants, with the saved page's options (`SettlementDetail.jsx:414-440`), and an older town; read `src/pdf` by the source for the realm's and custom content's words (`src/pdf/lib/liveWorld.js` first) |
 | 4 E2 and E3 the JSON | owed |
 | 5 E4 the campaign's PDF | owed |
 | 6 E5 the World Book | owed |

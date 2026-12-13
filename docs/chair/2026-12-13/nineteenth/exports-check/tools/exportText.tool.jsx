@@ -1,0 +1,271 @@
+/**
+ * @vitest-environment node
+ *
+ * EXPORTS CHECK 1: the reader's tool. It is NOT a test and asserts nothing about the product: it makes each export
+ * through the export's own entry point, for towns a person can make today and for towns carrying data that only an
+ * open door could have made, writes every file to EXPORTS_OUT, and takes each file's text out with `pdftotext`
+ * (poppler) so that `searchClosed.mjs` can search it. It changes no source.
+ *
+ * Run from the repository's root (`npm ci` first; `pdftotext` on the PATH):
+ *   EXPORTS_OUT=/some/dir EXPORTS_ONLY=worldbook,campaign \
+ *     npx vitest run --config docs/chair/2026-12-13/nineteenth/exports-check/tools/vitest.tools.config.mjs
+ * EXPORTS_ONLY takes any of: worldbook, campaign, settlement, json, foundry, card, summary (default: all).
+ * The towns and campaigns it makes are listed in TOWNS.md beside this file.
+ */
+import { describe, test, vi } from 'vitest';
+import { mkdirSync, writeFileSync, readdirSync, renameSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { join, dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import os from 'node:os';
+import React from 'react';
+import { Font } from '@react-pdf/renderer';
+
+// Analytics and research capture are sinks the exporters call after the file is made; they are silenced so no
+// request leaves the container. Nothing an export prints passes through them.
+vi.mock('../../../../../../src/lib/analytics.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, track: () => {} };
+});
+vi.mock('../../../../../../src/lib/researchCapture.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, captureFingerprint: () => {} };
+});
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = resolve(HERE, '../../../../../..');
+const OUT = resolve(process.env.EXPORTS_OUT || join(os.tmpdir(), 'exports-check-out'));
+const ONLY = new Set((process.env.EXPORTS_ONLY || 'worldbook,campaign,settlement,json,foundry,card,summary').split(','));
+const FONT_DIR = join(ROOT, 'public/fonts');
+
+// The dossier's faces, from disk, before src/pdf/theme.js registers its URLs (the same shim as
+// tests/pdf/fullDocByteRender.test.js: the first-registered source wins and Node cannot fetch `/fonts/...`).
+Font.register({
+  family: 'Lora',
+  fonts: [
+    { src: join(FONT_DIR, 'Lora-Regular.ttf'), fontWeight: 400 },
+    { src: join(FONT_DIR, 'Lora-Bold.ttf'), fontWeight: 700 },
+    { src: join(FONT_DIR, 'Lora-Italic.ttf'), fontWeight: 400, fontStyle: 'italic' },
+    { src: join(FONT_DIR, 'Lora-BoldItalic.ttf'), fontWeight: 700, fontStyle: 'italic' },
+  ],
+});
+Font.register({
+  family: 'Nunito',
+  fonts: [
+    { src: join(FONT_DIR, 'Nunito-Regular.ttf'), fontWeight: 400 },
+    { src: join(FONT_DIR, 'Nunito-Bold.ttf'), fontWeight: 700 },
+    { src: join(FONT_DIR, 'Nunito-ExtraBold.ttf'), fontWeight: 800 },
+    { src: join(FONT_DIR, 'Nunito-Italic.ttf'), fontWeight: 400, fontStyle: 'italic' },
+  ],
+});
+
+/** The embedded book face, read from disk (the seam tests/helpers/bookFaceLoader.js documents). */
+const loadFace = async (face) => {
+  const { readFileSync } = await import('node:fs');
+  return new Uint8Array(readFileSync(join(FONT_DIR, face.file)));
+};
+
+function pdfText(pdfPath) {
+  const txt = pdfPath.replace(/\.pdf$/, '.txt');
+  execFileSync('pdftotext', ['-enc', 'UTF-8', pdfPath, txt]);
+  return txt;
+}
+
+// -- THE TOWNS (TOWNS.md) ------------------------------------------------------------------------------------------
+// TODAY: made by the generation pipeline from a configuration the Create page offers, with no custom content (the
+// door is closed), normalized as every save is. Each is saved, canonized and put in a campaign made today.
+const TODAY = [
+  { key: 'village', config: { settType: 'village', culture: 'germanic', terrain: 'grassland', tradeRouteAccess: 'road' } },
+  { key: 'metropolis', config: { settType: 'metropolis', culture: 'mediterranean', terrain: 'coastal', tradeRouteAccess: 'port' } },
+  { key: 'thorp', config: { settType: 'thorp', culture: 'norse', terrain: 'tundra', tradeRouteAccess: 'none' } },
+];
+
+async function makeTodayTowns() {
+  const { generateSettlementPipeline } = await import('../../../../../../src/generators/generateSettlementPipeline.js');
+  const { normalizeSettlement } = await import('../../../../../../src/domain/normalizeSettlement.js');
+  return TODAY.map(({ key, config }) => {
+    const settlement = normalizeSettlement(
+      generateSettlementPipeline(config, null, { seed: `xc1-${key}`, customContent: {} }),
+    );
+    return { id: `xc1-${key}`, name: settlement.name, tier: settlement.tier, phase: 'canon', settlement };
+  });
+}
+
+/** A campaign as the Library makes one today (store/campaignImportedCreation.js :: buildNewCampaign). */
+async function makeTodayCampaign(saves, name) {
+  const { buildNewCampaign } = await import('../../../../../../src/store/campaignImportedCreation.js');
+  return buildNewCampaign({ auth: { tier: 'premium' }, customContent: {} }, name, { settlementIds: saves.map((s) => s.id) });
+}
+
+/** The same campaign after the folder's Import (open today) took a chronicle of table events, as
+ *  campaignSlice.js :: importTableEvents writes them: one record of each band. */
+async function withImportedChronicle(campaign, saves) {
+  const { buildTableEvent, tableEventToNewsEntry } = await import('../../../../../../src/domain/tableEvents.js');
+  const { ensureWizardNewsFeed, appendWizardNewsEntries } = await import('../../../../../../src/domain/region/index.js');
+  const now = '2026-12-13T00:00:00.000Z';
+  const ids = saves.map((s) => s.id);
+  const records = [
+    buildTableEvent({ kind: 'incident', band: 'minor', tick: 2, targets: { settlementIds: [ids[0]] }, flavor: 'The party set the mill on fire.' }),
+    buildTableEvent({ kind: 'structure-harm', band: 'moderate', tick: 5, targets: { settlementIds: [ids[1]] }, flavor: '' }),
+    buildTableEvent({ kind: 'supply-loss', band: 'major', tick: 9, targets: { settlementIds: [ids[2]] }, flavor: 'Raiders burned the grain barges.' }),
+  ];
+  const feed = ensureWizardNewsFeed(campaign.wizardNews, { now });
+  return { ...campaign, wizardNews: appendWizardNewsEntries(feed, records.map(tableEventToNewsEntry), { now }) };
+}
+
+/** Two saves linked as the Library's "Link a Neighbouring Settlement" card links them: a copy, line for line, of
+ *  SettlementsPanel.jsx :: handleLink (520-575), which asks no door. */
+async function linkNeighbours(saves, aId, bId, relType) {
+  const { relationshipDefinition, relationshipLinkMetadata } = await import('../../../../../../src/domain/relationships/canonicalRelationship.js');
+  const { buildInterSettlementNPCs } = await import('../../../../../../src/domain/relationships/neighbourBackLink.js');
+  const { generateCrossSettlementConflictsDeterministic } = await import('../../../../../../src/generators/crossSettlementConflicts.js');
+  const { withSettlementChanges } = await import('../../../../../../src/components/settlements/helpers.js');
+  const detail = saves.find((s) => s.id === aId);
+  const linkedSave = saves.find((s) => s.id === bId);
+  const definition = relationshipDefinition(relType || 'neutral', detail.id, linkedSave.id);
+  const resolvedRelType = definition.relationshipType;
+  const linkId = `link_${detail.id}_${linkedSave.id}`;
+  const currentNeighbourEntry = {
+    id: linkedSave.id, linkId, name: linkedSave.name, neighbourName: linkedSave.name,
+    neighbourTier: linkedSave.tier, tier: linkedSave.tier,
+    ...relationshipLinkMetadata(definition, definition.sourceRole),
+    description: `Manually linked as ${definition.sourceRole.replace(/_/g, ' ')}.`, bidirectional: true,
+  };
+  const partnerNeighbourEntry = {
+    id: detail.id, linkId, name: detail.settlement.name, neighbourName: detail.settlement.name,
+    neighbourTier: detail.settlement.tier || detail.tier, tier: detail.tier,
+    ...relationshipLinkMetadata(definition, definition.targetRole),
+    description: `${detail.settlement.name} is linked as ${definition.targetRole.replace(/_/g, ' ')}.`, bidirectional: true,
+  };
+  const { forA: currentNpcs, forB: partnerNpcs } = buildInterSettlementNPCs(detail.settlement, linkedSave.settlement, resolvedRelType, linkId);
+  const { forA: currentConflicts, forB: partnerConflicts } = generateCrossSettlementConflictsDeterministic(detail.settlement, linkedSave.settlement, resolvedRelType, linkId);
+  return saves.map((save) => {
+    if (save.id === detail.id) {
+      return withSettlementChanges(save, {
+        neighbourNetwork: [...(detail.settlement.neighbourNetwork || []), currentNeighbourEntry],
+        interSettlementRelationships: [...(detail.settlement.interSettlementRelationships || []), ...currentNpcs, ...currentConflicts],
+      });
+    }
+    if (save.id === linkedSave.id) {
+      const existingNetwork = save.settlement?.neighbourNetwork || [];
+      const existingRelationships = save.settlement?.interSettlementRelationships || [];
+      return withSettlementChanges(save, {
+        neighbourNetwork: [partnerNeighbourEntry, ...existingNetwork.filter((n) => String(n.id) !== String(detail.id))],
+        interSettlementRelationships: [...existingRelationships.filter((r) => r.linkId !== linkId), ...partnerNpcs, ...partnerConflicts],
+      });
+    }
+    return save;
+  });
+}
+
+/** OLDER DATA, built BY HAND in the shapes the readers read (it is NOT made by running the Realm): what only the
+ *  Realm's canonize and advances write. worldState.canonizedAt (written only by campaignSpatialCanonize.js:183 and
+ *  campaignWorldPulseDeferred.js:326, both the Realm's), a siege (warStatus.js :: liveSieges reads deployments), war
+ *  weariness and a pantheon seat (the fixture of tests/pdf/campaignPdfLivingWorld.test.js), and two advance headlines. */
+function withOlderRealm(campaign, saves) {
+  const [a, b, c] = saves.map((s) => s.id);
+  return {
+    ...campaign,
+    wizardNews: {
+      ...(campaign.wizardNews || {}),
+      currentTick: 8,
+      entries: [
+        ...((campaign.wizardNews && campaign.wizardNews.entries) || []),
+        { id: 'xc1-news-1', tick: 7, scope: 'realm', significance: 'major', severity: 3, kind: 'applied', source: 'world',
+          headline: `${saves[1].name} marches on ${saves[2].name}`, summary: `The host of ${saves[1].name} has invested ${saves[2].name}.`,
+          settlementIds: [b, c], tags: ['war'] },
+        { id: 'xc1-news-2', tick: 6, scope: 'realm', significance: 'major', severity: 2, kind: 'applied', source: 'world',
+          headline: `Grain prices rise in ${saves[0].name}`, summary: 'The harvest failed along the river.', settlementIds: [a], tags: ['trade'] },
+      ],
+    },
+    worldState: {
+      ...(campaign.worldState || {}),
+      canonizedAt: '2026-01-01T00:00:00.000Z',
+      tick: 8,
+      deployments: { [b]: { targetId: c } },
+      warExhaustion: { [b]: 0.82 },
+      pantheon: { 'deity:war': { seats: 3, tier: 'major', wins: 2, losses: 0 } },
+    },
+  };
+}
+
+/** Every export the owner's own World Book and campaign PDF are handed: the print record of each save
+ *  (CampaignFolder.jsx:7-16). */
+async function printSaves(saves) {
+  const { printRecordOf } = await import('../../../../../../src/domain/display/printRecord.js');
+  return saves.map((v) => ({ ...v, settlement: printRecordOf(v.settlement, { audience: 'owner' }) }));
+}
+
+/** jsPDF's Node build saves into the working directory: run the painter there, then move the file into OUT. */
+async function inOut(dir, run) {
+  mkdirSync(dir, { recursive: true });
+  const before = new Set(readdirSync(dir));
+  const cwd = process.cwd();
+  process.chdir(dir);
+  try { await run(); } finally { process.chdir(cwd); }
+  return readdirSync(dir).filter((f) => !before.has(f) && f.endsWith('.pdf')).map((f) => join(dir, f));
+}
+
+const RUNS = [];
+function record(exportName, subject, file) {
+  RUNS.push({ exportName, subject, file, text: file.endsWith('.pdf') ? pdfText(file) : file });
+}
+
+describe('EXPORTS CHECK 1: make every export and take its text out', () => {
+  test('the exports', async () => {
+    rmSync(OUT, { recursive: true, force: true });
+    mkdirSync(OUT, { recursive: true });
+    const towns = await makeTodayTowns();
+    const campaign = await makeTodayCampaign(towns, 'The Exports Check');
+    const imported = await withImportedChronicle(campaign, towns);
+    let linkedTowns = await linkNeighbours(towns, towns[0].id, towns[1].id, 'trade_partner');
+    linkedTowns = await linkNeighbours(linkedTowns, towns[1].id, towns[2].id, 'rival');
+    const older = withOlderRealm(imported, linkedTowns);
+    const printedToday = await printSaves(towns);
+    const printedLinked = await printSaves(linkedTowns);
+    // [key, campaign, the saves it is handed]
+    const campaigns = [
+      ['today', campaign, printedToday],
+      ['today-imported', imported, printedToday],
+      ['today-linked', imported, printedLinked],
+      ['older', older, printedLinked],
+    ];
+
+    if (ONLY.has('worldbook')) {
+      const { generateWorldBook } = await import('../../../../../../src/utils/generateWorldBook.js');
+      for (const [ckey, c, printed] of campaigns) {
+        for (const mode of ['dm', 'player']) {
+          for (const faithUnlocked of [false, true]) {
+            const dir = join(OUT, 'worldbook', `${ckey}-${mode}-${faithUnlocked ? 'faith' : 'nofaith'}`);
+            const files = await inOut(dir, () => generateWorldBook(c, printed, { mode, faithUnlocked, now: '12/13/2026', loadFace }));
+            for (const f of files) record('E5 World Book', `${ckey} ${mode} faith=${faithUnlocked}`, f);
+          }
+        }
+      }
+    }
+
+    if (ONLY.has('campaign')) {
+      const { generateCampaignPDF } = await import('../../../../../../src/utils/generateCampaignPDF.js');
+      for (const [ckey, c, printed] of campaigns) {
+        for (const faithUnlocked of [false, true]) {
+          const dir = join(OUT, 'campaign', `${ckey}-${faithUnlocked ? 'faith' : 'nofaith'}`);
+          const files = await inOut(dir, () => generateCampaignPDF(c, printed, { faithUnlocked, now: '12/13/2026', loadFace }));
+          for (const f of files) record('E4 campaign PDF', `${ckey} faith=${faithUnlocked}`, f);
+        }
+      }
+    }
+
+    writeFileSync(join(OUT, 'RUNS.json'), JSON.stringify(RUNS, null, 1));
+    writeFileSync(join(OUT, 'TOWNS.json'), JSON.stringify({
+      towns: towns.map((t) => ({ id: t.id, name: t.name, tier: t.tier, population: t.settlement.population })),
+      campaigns: campaigns.map(([k, c, p]) => ({
+        key: k, name: c.name, members: c.settlementIds, news: (c.wizardNews?.entries || []).length,
+        links: p.reduce((n, s) => n + ((s.settlement && s.settlement.neighbourNetwork) || []).length, 0),
+        realmCanonized: !!(c.worldState && c.worldState.canonizedAt),
+      })),
+    }, null, 1));
+    // eslint-disable-next-line no-console
+    console.log(`EXPORTS CHECK 1: ${RUNS.length} files in ${OUT}`);
+    void renameSync;
+  });
+});
