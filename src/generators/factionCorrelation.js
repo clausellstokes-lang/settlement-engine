@@ -14,7 +14,7 @@ import {
 } from '../domain/content/customContentSemanticAuthority.js';
 import { isCategoryEnabled } from './categoryToggleReader.js';
 import { institutionToggleFor } from './institutionToggleReader.js';
-import { landWithholdsHouse } from '../domain/landWithholding.js';
+import { landWithholdsHouse } from '../domain/landWithholding.js'; import { depositWithholdsHouse } from '../domain/supply/depositWithholding.js'; // ENGINE STEP 1 unit 2: the deposits (E-115 point 3 (g)), on the same line
 
 // Faction category → catalog category keys
 const FACTION_TO_CATALOG = {
@@ -224,7 +224,7 @@ export function applyFactionInstitutionBoosts(
 
         if (chance(Math.min(boostedChance, 0.85))) {
           taken++;
-          if (landWithholdsHouse(land, name)) {
+          if (landWithholdsHouse(land, name) || depositWithholdsHouse(land, name)) { // ENGINE STEP 1 unit 2: a deposit house with no ground of its own named is withheld after its draw
             existingNames.add(name.toLowerCase());
             existingExact.add(name);
             if (def.exclusiveGroup) takenGroups.add(def.exclusiveGroup);

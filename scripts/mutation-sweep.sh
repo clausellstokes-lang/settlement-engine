@@ -160,6 +160,12 @@ MUTATED_FILES=(
   src/data/institutionDescVariants.js
   src/generators/servicesGenerator.js
   src/generators/npcGenerator.js
+  src/components/organic/samples/towns/thorp.ledger.json
+  src/components/organic/samples/look/LookSectionList.jsx
+  src/components/organic/samples/look/look-people.css
+  src/components/organic/samples/look/LookPeople.jsx
+  src/components/organic/samples/look/LookInstitutions.jsx
+  src/components/organic/proving/EconomicsLedger.jsx
   src/generators/economy/economicState.js
   src/components/new/publicProseCompose.js
   src/domain/display/printedFigures.js
@@ -1873,6 +1879,99 @@ check_caught "faults-watch/the holding cells hold pending trial only where a cou
 perl -0pi -e 's/fillAgreement\(effect\.stakes, \{ power: govFaction \}\)/fillAgreement(effect.stakes, { faction: govFaction })/' src/generators/npcGenerator.js
 check_caught "names/a crisis stake's verb takes its power's number" src/generators/npcGenerator.js "npx vitest run tests/data/powerNumberAgreement.test.js --no-file-parallelism" "NAMES-4: the secrets as generateCrimeLevel deals them (its own \`{has}\`), in both numbers, differ only by number, the right way round"
 
+# 143. THE F2 SAMPLE PAGES' FROZEN TOWNS NAME THEIR SEED (F2 SHOWN B2, the sixteenth chair's ruling of 2026-12-06). The thorp's
+#      frozen record (the one the F2 sample pages render the proving ledger from) is re-labelled with another seed, so a record
+#      no longer says which birth it froze; tests/design/organicLedgerTowns.test.jsx must red on the thorp's own test.
+#      Measured in this checkout (DOSSIER-LOOK 4, 2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, title_matches=1;
+#      restored byte-identically => 4 passed.
+perl -0pi -e 's/"seed":"look-thorp"/"seed":"look-thorp-planted"/' src/components/organic/samples/towns/thorp.ledger.json
+check_caught "look-f2/a frozen sample town names the birth it froze" src/components/organic/samples/towns/thorp.ledger.json "npx vitest run tests/design/organicLedgerTowns.test.jsx --no-file-parallelism" "the thorp record exists, names its town and states, stays under its size bound, and still prints a page"
+
+# 144. THE SECTION LIST IS READ FROM WHAT THE PAGE PRINTS (F3, law R2, DOSSIER-LOOK 5, 2026-12-06; re-aimed at the second
+#      cut's code by DOSSIER-LOOK 6, the same day). The F3 sample's list is given an entry for the Shadow economy wherever an
+#      Economics page does not print that section (the players' page withholds it), so a withheld section gets an entry with
+#      no address; tests/design/organicSectionList.test.jsx must red on R2.
+#      Measured in this checkout (DOSSIER-LOOK 6, 2026-12-06): clean => 12 passed; planted => 4 red (R1, R2, R3, R9), 8 passed,
+#      the R2 title once; restored byte-identically (sha256) => 12 passed.
+perl -0pi -e "s/const heads = entriesOf\\(columnHtml, names\\);/const heads = [...entriesOf(columnHtml, names), ...(tab !== 'economics' || columnHtml.includes('id=\"economics-shadow\"') ? [] : [{ id: 'economics-shadow', words: 'Shadow economy' }])];/" src/components/organic/samples/look/LookSectionList.jsx
+check_caught "look-f3/the section list is read from what the page prints" src/components/organic/samples/look/LookSectionList.jsx "npx vitest run tests/design/organicSectionList.test.jsx --no-file-parallelism" "R2 · built from what the page prints: a withheld section has no entry and no id; every entry lands on an id printed once"
+
+# 145. THE VOICE IS ONE DEVICE (ORDER 3, the chair, 2026-12-06). People's quote is indented again by a rule of its own tab's
+#      sheet that does not name the voice (the card's line, then the voice); tests/design/organicVoice.test.jsx must red on
+#      the arm that lets no rule but the voice's own sheet reach a quote. Measured in this checkout (DOSSIER-LOOK 5,
+#      2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, the title once; restored byte-identically => 4 passed.
+perl -0pi -e 's/\z/.lk-people-line + div { margin-left: 1.5rem; }\n/' src/components/organic/samples/look/look-people.css
+check_caught "look-voice/a card's quote is placed by its one sheet alone" src/components/organic/samples/look/look-people.css "npx vitest run tests/design/organicVoice.test.jsx --no-file-parallelism" "no rule but the voice's own sheet reaches a quote, its byline or its DM note (whatever its specificity)"
+
+# 146. A BYLINE NEVER REPEATS ITS OWN CARD'S PERSON (UNIT 2, the voice's one amendment, the sixteenth chair, 2026-12-06).
+#      People's card stops telling the voice whose card it is, so each person's own quote prints a byline that repeats the
+#      name the card's head prints one line above it; tests/design/organicVoice.test.jsx must red on the byline arm.
+#      Measured in this checkout (DOSSIER-LOOK 6, 2026-12-06): clean => 5 passed; planted => 1 red, 4 passed, the title once;
+#      restored byte-identically (sha256) => 5 passed.
+perl -0pi -e 's/ by=\{p\.voice\.by\} own=\{p\.name\} \/>/ by={p.voice.by} \/>/' src/components/organic/samples/look/LookPeople.jsx
+check_caught "look-voice/a byline never repeats its own card's person" src/components/organic/samples/look/LookPeople.jsx "npx vitest run tests/design/organicVoice.test.jsx --no-file-parallelism" "a byline never names its own card's person; a quote spoken by anyone else keeps its byline"
+
+# 147. ONE FORM FOR A LABEL (UNIT 5, the sixteenth chair's ruling, 2026-12-06). Institutions' "Connection" gets its colon
+#      back (the owner's word keeps; only its colon went), so a capitals label on six look pages ends in a colon again;
+#      tests/design/organicOneForm.test.jsx must red on the walk. Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06):
+#      clean => 1 passed; planted => 1 red (195 "Connection" labels end in a colon, the six Institutions pages), the
+#      title once; restored byte-identically (sha256) => 1 passed.
+perl -0pi -e 's/\.replace\(\/\\s\*:\\s\*\$\/, \x27\x27\) : null;/ : null;/' src/components/organic/samples/look/LookInstitutions.jsx
+check_caught "look-one-form/no colon after a capitals label on a look page" src/components/organic/samples/look/LookInstitutions.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "every look page, every capitals label: none ends in a colon, none is followed by a colon run"
+
+# 148. A CARD SAYS A THING ONCE, KIND 2 (UNIT 6, the sixteenth chair's word, 2026-12-06). People's Standing row stops
+#      dropping the standing its card's head prints, so six cards say "first of …" twice; tests/design/organicOneForm.test.jsx
+#      must red on KIND 2.
+#      Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, the title
+#      once; restored byte-identically (sha256) => 4 passed.
+perl -0pi -e 's/it\.label === \x27Standing\x27 && standing && /it.label === \x27Standing\x27 && false && /' src/components/organic/samples/look/LookPeople.jsx
+check_caught "look-once/the standing row keeps only what the head does not print" src/components/organic/samples/look/LookPeople.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "KIND 2 · the head keeps its standing; the Standing row keeps only what the head does not print"
+
+# 149. A CARD SAYS A THING ONCE, KIND 3. The Disposition row is dropped whatever it says, so a person whose Disposition
+#      differs from their Temperament loses a fact; tests/design/organicOneForm.test.jsx must red on KIND 3 (the arm on a
+#      person built in the test: no card on the sample pages differs).
+#      Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, the title
+#      once; restored byte-identically (sha256) => 4 passed.
+perl -0pi -e 's/text\(it\)\.toLowerCase\(\) === text\(temper\)\.toLowerCase\(\)/true/' src/components/organic/samples/look/LookPeople.jsx
+check_caught "look-once/two traits print once only where they carry one word" src/components/organic/samples/look/LookPeople.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "KIND 3 · Temperament and Disposition with the same word print one row, \"Temperament\"; where they differ, both print"
+
+# 150. A CARD SAYS A THING ONCE, KIND 4 (the twin). A flow card's Contributes line names its own card again ("Contributes
+#      to Spellcasting Services, 3% of income" under the head "Spellcasting Services"); tests/design/organicOneForm.test.jsx
+#      must red on KIND 4.
+#      Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, the title
+#      once; restored byte-identically (sha256) => 4 passed.
+perl -0pi -e 's/incomeDisplayName\(incomeEntry\) === shown\.label \? null :/false ? null :/' src/components/organic/proving/EconomicsLedger.jsx
+check_caught "look-once/a flow line never names its own card" src/components/organic/proving/EconomicsLedger.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "KIND 4 · a flow line does not name its own card; a line naming another card's income keeps the name"
+
+# 151. ONE FORM FOR A LABEL, THE TWIN'S CAMPAIGN FIELD LIST (the chair's ruling of 2026-12-06 on DOSSIER-LOOK 7's named
+#      item). Live trade flow's "Inbound" gets its colon back; it prints on no look page, so tests/design/organicOneForm.test.jsx
+#      must red on its source arm. Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 5 passed; planted =>
+#      1 red, 4 passed, the title once; restored byte-identically (sha256) => 5 passed.
+perl -0pi -e "s/\{ label: 'Inbound', value:/{ label: 'Inbound:', value:/" src/components/organic/proving/EconomicsLedger.jsx
+check_caught "look-one-form/the twin spells no label with a colon" src/components/organic/proving/EconomicsLedger.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "the twin spells no label with a colon, its campaign-only field list included (it prints on no look page)"
+
+# 152. THE LIST ON INSTITUTIONS TAKES ITS CATEGORY RUNS AND THE FABRIC'S LABEL (UNIT 7, the sixteenth chair's ruling (a) on
+#      DOSSIER-LOOK 7's LOOK STOP 7, 2026-12-06). The fabric's first house loses its run's address, so the city's list
+#      drops "The fabric of the place" and a fabric house falls under "Religious"; tests/design/organicSectionList.test.jsx
+#      must red on R12. Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 13 passed; planted => 4 red (R1,
+#      R9, R11, R12), 9 passed, the R12 title once; restored byte-identically (sha256) => 13 passed.
+perl -0pi -e 's/return houses\.map\(\(h, i\) => \(label != null \? \(i === 0 \?/return houses.map((h, i) => (label != null ? (false ?/' src/components/organic/samples/look/LookInstitutions.jsx
+check_caught "look-f3/the list on Institutions takes its runs and the fabric's label" src/components/organic/samples/look/LookInstitutions.jsx "npx vitest run tests/design/organicSectionList.test.jsx --no-file-parallelism" "R12 · Institutions lists its category runs in page order, then the fabric's own label; nothing new in the body; four categories and twelve houses"
+
+# 153. THE MARK AT THE FOOT OF THE PAGE (SECTION LIST 3, unit 1, the sixteenth chair's ruling on LOOK STOP 4, 2026-12-06).
+#      The line stops coming down within the last screen of scroll (it stays at the band's foot + 96 to the page's end), so a
+#      section near the foot is never marked and the page's end does not mark the last entry; the one definition the page's
+#      script carries (MARK_SOURCE) is what is planted; tests/design/organicSectionList.test.jsx must red on R13.
+#      Measured in this checkout (DOSSIER-LOOK 8, 2026-12-06): see the manifest entry meta:look-f3-mark-foot.
+perl -0pi -e 's/  if \(t > 0\) line \+= /  if (false) line += /' src/components/organic/samples/look/LookSectionList.jsx
+check_caught "look-f3/the line comes down to the heads at the foot of the page" src/components/organic/samples/look/LookSectionList.jsx "npx vitest run tests/design/organicSectionList.test.jsx --no-file-parallelism" "R13 · the mark at the foot of the page: one pure function the page's script carries verbatim; laws (i) to (v) over made layouts"
+
+# 154. A RUN PRINTS ITS CATEGORY ONCE (SECTION LIST 3, unit 2, the sixteenth chair's, for the owner's veto, 2026-12-06).
+#      The F3 Institutions roll stops asking for it, so every house of a run prints its category again (the fabric's roll
+#      still once); tests/design/organicSectionList.test.jsx must red on R14.
+#      Measured in this checkout (DOSSIER-LOOK 8, 2026-12-06): see the manifest entry meta:look-f3-run-category-once.
+perl -0pi -e 's/const rollRepeats = once \? repeatsOf/const rollRepeats = false ? repeatsOf/' src/components/organic/samples/look/LookInstitutions.jsx
+check_caught "look-f3/a run prints its category once" src/components/organic/samples/look/LookInstitutions.jsx "npx vitest run tests/design/organicSectionList.test.jsx --no-file-parallelism" "R14 · a run prints its category once: the first house of a run prints it, the houses after it none; nothing else moves"
 # 143. A GOOD THE GOODS PANEL EXCLUDES IS NOT SOLD ABROAD (TOGGLES (b), the fifteenth chair's ruling of 2026-12-05; B2 the join
 #      debt). The economy no longer strikes the excluded good after the service exports and the finished-goods bonus join the
 #      export lists; tests/generators/goodsExcludeHolds.test.js must red.

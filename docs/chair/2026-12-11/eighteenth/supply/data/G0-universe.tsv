@@ -1,0 +1,283 @@
+catalogue id	name	shelf	tiers	family	fabric	line	takes (tables keyed by the house)	makes (tables keyed by the house)	same work
+academy_of_magic	Academy of magic	Magic	metropolis	135:Academy of magic		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.alchemical	service:Higher education; service:Arcane & spellcasting services	
+access_to_external_mill	Access to external mill	Crafts	thorp,hamlet	53:Mills (2-5)	fabric	named by a line	TRADE_DEPENDENCY_NEEDS; RESOURCE_CHAINS.grain		
+access_to_parish_church	Access to parish church	Religious	thorp,hamlet	90:Access to parish church	fabric	by pattern: Parish church	FINISHED_DEMAND.religious		
+advanced_water_infrastructure	Advanced water infrastructure	Infrastructure	metropolis	116:Water source					
+adventurers_charter_hall	Adventurers' charter hall	Adventuring	hamlet,village,town	141:Adventurers' charter hall		named by a line	FINISHED_DEMAND.military		
+airship_docking_high_magic	Airship docking (high magic)	Exotic	metropolis	178:Airship docking (high magic)				gate:Salted fish; gate:Smoked seafood; gate:River fish; gate:Freshwater catch	
+alchemist_quarter	Alchemist quarter	Crafts	city,metropolis	88:Alchemist quarter		by pattern: Alchemist	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.alchemical	gate:Alchemical reagents; gate:foraging_areas.Alchemical reagents; gate:magical_node.Arcane reagents; service:Alchemical products & services	
+alchemist_shop	Alchemist shop	Crafts	town	88:Alchemist quarter		by pattern: Alchemist	TRADE_DEPENDENCY_NEEDS; RESOURCE_CHAINS.herbs; RESOURCE_CHAINS.mineralHot; HOUSE_NEED_INPUT; MATERIAL_OF; FINISHED_DEMAND.alchemical	gate:Alchemical reagents; gate:foraging_areas.Alchemical reagents; gate:magical_node.Arcane reagents; service:Alchemical products & services	FINISHING_TRADES
+ale_house	Ale house	Economy	village	26:Ale house		named by a line	TRADE_DEPENDENCY_NEEDS	gate:Pilgrim hospitality; gate:Hospitality for travellers	
+alehouse	Alehouse	Economy	hamlet	26:Alehouse		named by a line	TRADE_DEPENDENCY_NEEDS	gate:Pilgrim hospitality; gate:Hospitality for travellers	
+almshouse	Almshouse	Religious	town,city,metropolis	96:Almshouse		named by a line			
+annual_fair	Annual fair	Economy	town	20:Major annual fairs		named by a line			
+apothecary	Apothecary	Crafts	village	62:Apothecary district		named by a line	RESOURCE_CHAINS.herbs; RESOURCE_CHAINS.mineralHot; MATERIAL_OF	FINISHED_SUPPLY.religious; FINISHED_SUPPLY.alchemical	FINISHING_TRADES
+apothecary_established	Apothecary (established)	Crafts	town	62:Apothecary district		named by a line	HOUSE_NEED_INPUT	FINISHED_SUPPLY.religious; FINISHED_SUPPLY.alchemical	
+apothecary_district	Apothecary district	Crafts	city,metropolis	62:Apothecary district		by pattern: Apothecary		FINISHED_SUPPLY.religious; FINISHED_SUPPLY.alchemical	
+aqueduct_or_water_system	Aqueduct or water system	Infrastructure	city	116:Water source					
+assassins_guild	Assassins' guild	Criminal	metropolis	159:Assassins' guild					
+assay_office	Assay office	Economy	town,city,metropolis	49:Assay office					
+auction_house	Auction house	Economy	town,city,metropolis	48:Auction house			FINISHED_DEMAND.luxury		
+bakers_5_15	Bakers (5-15)	Crafts	town,city,metropolis	77:Bakers (5-15)		named by a line	TRADE_DEPENDENCY_NEEDS; RESOURCE_CHAINS.grain; HOUSE_TRADE_INPUT; MATERIAL_OF	gate:Baked goods	
+bandit_affiliate	Bandit affiliate	Criminal	hamlet,village	148:Bandit affiliate					
+banking_district	Banking district	Economy	metropolis	23:Banking district		named by a line	TRADE_DEPENDENCY_NEEDS	service:Financial services	
+banking_houses	Banking houses	Economy	city	23:Banking houses		named by a line	TRADE_DEPENDENCY_NEEDS	service:Financial services	
+bardic_college	Bardic college	Entertainment	city,metropolis	165:Bardic college		named by a line	FINISHED_DEMAND.luxury	service:Entertainment & cultural tourism	
+barge_and_river_transport_company	Barge and river transport company	Economy	town,city,metropolis	38:Barge and river transport company		named by a line	FINISHED_DEMAND.maritime	gate:Salted fish; gate:River fish; gate:Freshwater catch	
+barracks	Barracks	Defense	town	128:Barracks		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.military		
+beast_trainers	Beast trainers	Economy	town,city,metropolis	33:Beast trainers		named by a line			
+beekeeper	Beekeeper	Economy	village	8:Beekeeper		named by a line		FINISHED_SUPPLY.religious	
+black_market	Black market	Criminal	city	157:Black market		named by a line			
+black_market_bazaar	Black market bazaar	Criminal	metropolis	157:Black market bazaar		by pattern: Black market			
+blacksmith	Blacksmith	Crafts	village	55:Blacksmiths (3-10)		named by a line	HOUSE_TRADE_INPUT; MATERIAL_OF	FINISHED_SUPPLY.military; gate:Quality tools and weapons; gate:Basic metalwork; gate:Weapons and armour; gate:Iron ore; gate:iron_deposits.Basic metalwork; gate:iron_deposits.Weapons and armour	
+blacksmiths_3_10	Blacksmiths (3-10)	Crafts	town,city,metropolis	55:Blacksmiths (3-10)		named by a line	TRADE_DEPENDENCY_NEEDS; HOUSE_TRADE_INPUT; MATERIAL_OF	FINISHED_SUPPLY.military; gate:Advanced weapons and armor; gate:Master-crafted weapons; gate:Quality tools and weapons; gate:Basic metalwork; gate:Weapons and armour; gate:Iron ore; gate:iron_deposits.Basic metalwork; gate:iron_deposits.Weapons and armour	
+bowyer_fletcher	Bowyer & fletcher	Crafts	village	63:Bowyers & fletchers (guild)		named by a line		gate:Bows and crossbows; gate:Arrows (sheaf)	
+bowyers_fletchers_guild	Bowyers & fletchers (guild)	Crafts	town,city,metropolis	63:Bowyers & fletchers (guild)		named by a line		gate:Bows and crossbows; gate:Arrows (sheaf)	
+brewer	Brewer	Crafts	village	65:Brewery		named by a line	HOUSE_TRADE_INPUT; MATERIAL_OF		
+brewery	Brewery	Crafts	town,city,metropolis	65:Brewery		named by a line	INDUSTRY_WATER_NEEDS; HOUSE_TRADE_INPUT; MATERIAL_OF		
+brickmaker	Brickmaker	Crafts	village,town,city,metropolis	73:Brickmaker		named by a line	RESOURCE_CHAINS.clay; MATERIAL_OF	gate:Fired brick; gate:Roof tiles; gate:river_clay.Fired brick; gate:river_clay.Roof tiles	FINISHING_TRADES
+brothel	Brothel	Entertainment	town	167:Brothel (red light district)					
+brothel_red_light_district	Brothel (red light district)	Entertainment	city,metropolis	167:Brothel (red light district)					
+burial_ground	Burial ground	Religious	thorp,hamlet	91:Burial ground					
+burial_grounds_and_charnel_house	Burial grounds and charnel house	Religious	city	91:Burial ground					
+butchers_3_8	Butchers (3-8)	Crafts	town,city,metropolis	76:Butchers (3-8)		named by a line	TRADE_DEPENDENCY_NEEDS; HOUSE_NEED_INPUT		
+caravan_masters_exchange	Caravan masters' exchange	Economy	city,metropolis	29:Caravan masters' exchange		named by a line	TRADE_DEPENDENCY_NEEDS		
+caravaneer_s_post	Caravaneer's post	Economy	town	29:Caravan masters' exchange		named by a line			
+caravanserai	Caravanserai	Economy	hamlet,village,town,city,metropolis	28:Caravanserai		named by a line	RESOURCE_CHAINS.camelCaravan	gate:Pilgrim hospitality; gate:Hospitality for travellers	
+carpenter	Carpenter	Crafts	village	59:Carpenters (5-15)		named by a line	HOUSE_TRADE_INPUT; MATERIAL_OF	gate:Hardwood beams; gate:managed_forest.Hardwood beams	
+carpenter_part_time	Carpenter (part-time)	Crafts	hamlet	59:Carpenters (5-15)		named by a line	TRADE_DEPENDENCY_NEEDS; HOUSE_TRADE_INPUT; MATERIAL_OF	gate:Hardwood beams; gate:managed_forest.Hardwood beams	
+carpenters_5_15	Carpenters (5-15)	Crafts	town,city,metropolis	59:Carpenters (5-15)		named by a line	TRADE_DEPENDENCY_NEEDS; HOUSE_TRADE_INPUT; MATERIAL_OF	gate:Hardwood beams; gate:managed_forest.Hardwood beams	
+carriers_guild	Carriers' guild	Economy	town	30:Carriers' guild		named by a line			
+carriers_hiring_hall	Carriers' hiring hall	Economy	village	30:Carriers' hiring hall		named by a line			
+cartographer_s_guild	Cartographer's guild	Crafts	city,metropolis	86:Cartographer's workshop		named by a line			
+cartographer_s_workshop	Cartographer's workshop	Crafts	village,town	86:Cartographer's workshop		by pattern: Cartographer's guild			
+cathedral_10_000_only	Cathedral (10,000+ only)	Religious	city	94:Cathedral (10,000+ only)		by pattern: Cathedral	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.religious	service:Religious services	
+cemetery_network	Cemetery network	Religious	metropolis	91:Burial ground					
+chandler	Chandler	Crafts	town,city,metropolis	79:Chandler		named by a line		FINISHED_SUPPLY.religious	
+charcoal_burner	Charcoal burner	Economy	hamlet,village,town,city,metropolis	11:Charcoal burner		named by a line	RESOURCE_CHAINS.mountainTimber; MATERIAL_OF; RUNS_ON_BOUGHT	gate:managed_forest.Charcoal; gate:mountain_timber.Charcoal	
+charlatan_fortune_tellers	Charlatan fortune tellers	Entertainment	town,city,metropolis	172:Charlatan fortune tellers					
+chroniclers_exchange	Chroniclers' exchange	Economy	city,metropolis	52:Chroniclers' exchange				gate:Books and manuscripts	
+citadel	Citadel	Defense	town,city,metropolis	129:Citadel		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.military		
+citizen_militia	Citizen militia	Defense	hamlet,village	126:Citizen militia			TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.military		
+city_administration	City administration	Government	city,metropolis	106:City administration					
+city_granaries	City granaries	Economy	city	43:City granaries			TRADE_DEPENDENCY_NEEDS		
+city_hall	City hall	Infrastructure	city,metropolis	117:City hall		named by a line			
+city_walls_and_gates	City walls and gates	Defense	city	124:Palisade or earthworks		named by a line	TRADE_DEPENDENCY_NEEDS	gate:Toll revenue; gate:Toll income	
+city_state_government	City-state government	Government	city,metropolis	111:City-state government					
+coaching_inn	Coaching inn	Economy	town,city,metropolis	27:Coaching inn		named by a line		gate:Pilgrim hospitality; gate:Hospitality for travellers	
+cobbler	Cobbler	Crafts	village	74:Cobbler's guild			HOUSE_TRADE_INPUT; MATERIAL_OF	gate:Boots and shoes; gate:Leather goods; gate:Saddles and harness; gate:Leather armour; gate:Belts and straps	
+cobbler_s_guild	Cobbler's guild	Crafts	town,city,metropolis	74:Cobbler's guild		named by a line	HOUSE_TRADE_INPUT; MATERIAL_OF	gate:Boots and shoes; gate:Leather goods; gate:Saddles and harness; gate:Leather armour; gate:Belts and straps	
+colosseum_arena	Colosseum/arena	Entertainment	metropolis	171:Colosseum/arena		by pattern: Arena		service:Entertainment & cultural tourism	
+common_grazing_land	Common grazing land	Economy	hamlet,village	1:Common grazing land		named by a line	TRADE_DEPENDENCY_NEEDS		
+communal_root_cellar	Communal root cellar	Economy	thorp	2:Communal root cellar					
+contract_killer	Contract killer	Criminal	city,metropolis	158:Contract killer					
+cooper	Cooper	Crafts	village,town,city,metropolis	61:Cooper		named by a line	HOUSE_TRADE_INPUT; MATERIAL_OF	gate:Barrels and containers	
+courthouse	Courthouse	Infrastructure	town	119:Courthouse		named by a line		service:Legal services	
+craft_guilds_100_150	Craft guilds (100-150+)	Crafts	metropolis	87:Craft guilds (100-150+)		by pattern: Craft guilds (5-15)	TRADE_DEPENDENCY_NEEDS		
+craft_guilds_30_80	Craft guilds (30-80)	Crafts	city	87:Craft guilds (30-80)		by pattern: Craft guilds (5-15)			
+craft_guilds_5_15	Craft guilds (5-15)	Crafts	town	87:Craft guilds (5-15)		named by a line			
+customs_house	Customs house	Economy	town,city,metropolis	42:Customs house		named by a line		gate:Toll revenue; gate:Toll income	
+daily_markets	Daily markets	Economy	city	18:Weekly market			TRADE_DEPENDENCY_NEEDS		
+dairy_farmer	Dairy farmer	Economy	hamlet,village	7:Dairy farmer		named by a line	RESOURCE_CHAINS.livestock; MATERIAL_OF; RUNS_ON_BOUGHT	gate:Dairy products; gate:grazing_land.Dairy products	
+democratic_assembly	Democratic assembly	Government	city,metropolis	112:Democratic assembly					
+district_markets_5_10	District markets (5-10)	Economy	metropolis	18:Weekly market			TRADE_DEPENDENCY_NEEDS		
+docks_port_facilities	Docks/port facilities	Economy	town,city,metropolis	39:Docks/port facilities		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.maritime	gate:Salted fish; gate:Smoked seafood; gate:River fish; gate:Freshwater catch; service:Waterborne freight services	
+dragon_resident	Dragon resident	Exotic	metropolis	174:Dragon resident					
+dream_parlors_high_magic	Dream parlors (high magic)	Exotic	metropolis	177:Dream parlors (high magic)					
+druid_circle	Druid Circle	Religious	village	98:Druid Circle					
+dungeon_delving_supply_district	Dungeon delving supply district	Adventuring	city,metropolis	144:Dungeon delving supply district				FINISHED_SUPPLY.military	
+dwellings_1_8	Dwellings (1-8)	Infrastructure	thorp	115:Dwellings (1-8)	fabric				
+dwellings_15_100	Dwellings (15-100)	Infrastructure	village	115:Dwellings (15-100)	fabric				
+dwellings_5_25	Dwellings (5-25)	Infrastructure	hamlet	115:Dwellings (5-25)	fabric				
+dyer	Dyer	Crafts	village,town,city,metropolis	70:Dyer		named by a line		FINISHED_SUPPLY.luxury; gate:Dyed cloth	
+elder_grove_council	Elder Grove Council	Religious	town,city,metropolis	99:Elder Grove Council		named by a line			
+enchanter_s_shop	Enchanter's shop	Magic	city,metropolis	136:Enchanter's shop		named by a line	FINISHED_DEMAND.alchemical		
+farmland	Farmland	Economy	village	0:Subsistence farming		named by a line			
+fence_word_of_mouth	Fence (word of mouth)	Criminal	hamlet,village,town	146:Fence (word of mouth)		named by a line			
+fighting_pits	Fighting pits	Entertainment	town,city,metropolis	169:Fighting pits					
+fish_market	Fish market	Economy	village,town,city,metropolis	5:Fish market		named by a line	MATERIAL_OF	gate:Salted fish; gate:Smoked seafood; gate:River fish; gate:Freshwater catch	
+fisher_s_landing	Fisher's landing	Economy	hamlet,village	3:Fisher's landing		named by a line	MATERIAL_OF	gate:Salted fish; gate:Smoked seafood; gate:River fish; gate:Freshwater catch	
+fishing_community	Fishing community	Economy	thorp	3:Fisher's landing			MATERIAL_OF	gate:Salted fish; gate:Smoked seafood; gate:River fish; gate:Freshwater catch	
+fishmonger	Fishmonger	Economy	village	4:Fishmonger		named by a line	RESOURCE_CHAINS.fish; MATERIAL_OF	gate:Salted fish; gate:Smoked seafood; gate:River fish; gate:Freshwater catch	
+foundling_home	Foundling home	Religious	town,city,metropolis	97:Foundling home		named by a line			
+free_company_hall	Free company hall	Defense	town	130:Mercenary quarter		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.military		
+front_businesses	Front businesses	Criminal	town,city,metropolis	152:Front businesses		named by a line			
+fuller	Fuller	Crafts	village,town,city,metropolis	69:Fuller		named by a line	HOUSE_TRADE_INPUT; MATERIAL_OF	gate:processed textiles; gate:Processed textiles; gate:Fine wool cloth; gate:Fulled cloth; gate:river_mills.Fulled cloth	
+furrier_s_district	Furrier's district	Economy	city,metropolis	17:Furrier's district		named by a line		gate:Game meat; gate:Furs and pelts	
+gambling_den	Gambling den	Entertainment	town	166:Gambling den		named by a line			
+gambling_district	Gambling district	Entertainment	metropolis	166:Gambling district		named by a line			
+gambling_halls	Gambling halls	Entertainment	city	166:Gambling halls		named by a line			
+garrison	Garrison	Defense	city	128:Garrison		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.military		
+gates_if_walled	Gates (if walled)	Defense	town	125:Gates (if walled)				gate:Toll revenue; gate:Toll income	
+gladiatorial_school	Gladiatorial school	Entertainment	town,city,metropolis	170:Gladiatorial school					
+glassblower	Glassblower	Crafts	town	80:Glassmakers		named by a line	RESOURCE_CHAINS.sand; RESOURCE_CHAINS.desertGlass; MATERIAL_OF	gate:Glass blanks; gate:Glassware; gate:Raw sand; gate:glass; gate:Window glass	FINISHING_TRADES
+glassmakers	Glassmakers	Crafts	city,metropolis	80:Glassmakers		named by a line	HOUSE_TRADE_INPUT; MATERIAL_OF	gate:Glass blanks; gate:Glassware; gate:Raw sand; gate:glass; gate:Window glass	
+golem_workforce	Golem workforce	Exotic	city,metropolis	175:Golem workforce					
+graveyard	Graveyard	Religious	village	91:Burial ground					
+great_cathedral	Great cathedral	Religious	metropolis	94:Great cathedral		by pattern: Cathedral	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.religious	service:Religious services	
+great_library	Great library	Infrastructure	metropolis	123:Great library		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.alchemical	gate:Books and manuscripts; service:Research & scholarly services	
+guild_consortium	Guild consortium	Government	city,metropolis	109:Guild consortium					
+guild_governance	Guild governance	Government	town	109:Guild consortium					
+harbour_master_s_office	Harbour master's office	Economy	town,city,metropolis	40:Harbour master's office		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.maritime	gate:Salted fish; gate:Smoked seafood; gate:River fish; gate:Freshwater catch	
+head_of_household_consensus	Head-of-household consensus	Government	thorp	101:Head-of-household consensus					
+healer_divine_1st_level	Healer (divine, 1st level)	Magic	village	139:Healer (divine, 1st level)			TRADE_DEPENDENCY_NEEDS		
+hedge_wizard	Hedge wizard	Magic	village	133:Wizard's tower		named by a line		gate:Books and manuscripts; gate:magical_node.Magical services	
+hired_blades	Hired blades	Adventuring	town,city,metropolis	143:Hired blades					
+hireling_hall	Hireling hall	Adventuring	town,city,metropolis	142:Hireling hall					
+hospital_network	Hospital network	Religious	metropolis	95:Hospital network		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.religious	service:Medical & surgical services	
+household_elder	Household elder	Government	thorp	103:Household elder					
+household_levy	Household levy	Defense	thorp	126:Citizen militia					
+housing_3500_households	Housing (3500+ households)	Infrastructure	metropolis	115:Housing (3500+ households)	fabric				
+housing_500_4000_households	Housing (500-4000 households)	Infrastructure	city	115:Housing (500-4000 households)	fabric				
+housing_75_650_households	Housing (75-650 households)	Infrastructure	town	115:Housing (75-650 households)	fabric				
+human_trafficking_network	Human trafficking network	Criminal	city,metropolis	161:Human trafficking network					
+hunter_s_lodge	Hunter's lodge	Economy	hamlet,village,town	16:Hunter's lodge		named by a line		gate:Game meat; gate:Furs and pelts; gate:Hunting trophies	
+informal_elder_consensus	Informal elder consensus	Government	thorp,hamlet,village	100:Informal elder consensus					
+inn_multiple	Inn (multiple)	Economy	town	25:Inns and taverns (district)				gate:Pilgrim hospitality; gate:Hospitality for travellers	
+inns_and_taverns_district	Inns and taverns (district)	Economy	city,metropolis	25:Inns and taverns (district)		named by a line	TRADE_DEPENDENCY_NEEDS	gate:Pilgrim hospitality; gate:Hospitality for travellers	
+international_trade_center	International trade center	Economy	metropolis	21:International trade center		named by a line	TRADE_DEPENDENCY_NEEDS		
+jeweller	Jeweller	Crafts	town	57:Jeweller		named by a line		gate:Precious metals; gate:Fine metalwork and jewelry; gate:Jewellery; gate:Cut gemstones; gate:precious_metals.Jewellery; gate:gemstone_deposits.Cut gemstones; gate:gemstone_deposits.Luxury goods	
+kidnapping_ring	Kidnapping ring	Criminal	city,metropolis	160:Kidnapping ring					
+large_prison	Large prison	Infrastructure	city	120:Large prison					
+listening_post	Listening post	Economy	town,city,metropolis	51:Listening post					
+local_fence	Local fence	Criminal	thorp	146:Fence (word of mouth)		named by a line			
+lord_s_appointee	Lord's appointee	Government	town	104:Lord's steward					
+lord_s_reeve	Lord's reeve	Government	thorp	102:Lord's reeve					
+lord_s_steward	Lord's steward	Government	hamlet,village	104:Lord's steward					
+luxury_goods_quarter	Luxury goods quarter	Crafts	city,metropolis	58:Luxury goods quarter		named by a line	TRADE_DEPENDENCY_NEEDS; HOUSE_TRADE_INPUT; MATERIAL_OF; FINISHED_DEMAND.luxury	FINISHED_SUPPLY.luxury; gate:Fine metalwork and jewelry	
+mages_district	Mages' district	Magic	metropolis	134:Mages' guild		named by a line	TRADE_DEPENDENCY_NEEDS		
+mages_guild	Mages' guild	Magic	town,city	134:Mages' guild		named by a line	TRADE_DEPENDENCY_NEEDS	service:Arcane & spellcasting services	
+major_annual_fairs	Major annual fairs	Economy	city,metropolis	20:Major annual fairs		by pattern: Annual fair			
+major_hospital	Major hospital	Religious	city	95:Major hospital		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.religious	service:Medical & surgical services	
+major_monasteries_5_10	Major monasteries (5-10)	Religious	metropolis	93:Major monasteries (5-10)		by pattern: Major monasteries	FINISHED_DEMAND.religious	gate:Books and manuscripts; service:Religious services	
+maltster	Maltster	Crafts	hamlet,village	54:Maltster		named by a line	HOUSE_TRADE_INPUT; MATERIAL_OF	gate:Milled flour; gate:river_mills.Milled flour; gate:river_mills.Processed grain; gate:grain_fields.Milled flour	
+market_square	Market square	Economy	town	19:Multiple market squares		named by a line	TRADE_DEPENDENCY_NEEDS		
+massive_prison	Massive prison	Infrastructure	metropolis	120:Massive prison					
+massive_walls_and_fortifications	Massive walls and fortifications	Defense	metropolis	124:Palisade or earthworks			TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.military		
+mayor_and_council	Mayor and council	Government	town,city,metropolis	108:Mayor and council					
+mercenary_quarter	Mercenary quarter	Defense	city,metropolis	130:Mercenary quarter		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.military	service:Armed escort & mercenary hire	
+merchant_guilds_15_40	Merchant guilds (15-40)	Economy	city	22:Merchant guilds (15-40)		named by a line			
+merchant_guilds_3_8	Merchant guilds (3-8)	Economy	town	22:Merchant guilds (3-8)		named by a line			
+merchant_guilds_50_100	Merchant guilds (50-100+)	Economy	metropolis	22:Merchant guilds (50-100+)		by pattern: Merchant guilds (3-8) | Merchant guilds (15-40)			
+merchant_oligarchy	Merchant oligarchy	Government	town,city,metropolis	110:Merchant oligarchy					
+merchant_warehouses	Merchant warehouses	Economy	town	44:Warehouse district					
+message_network_high_magic	Message network (high magic)	Exotic	metropolis	179:Message network (high magic)		by pattern: Message Network		gate:ancient_ruins.Rare texts; service:Research & scholarly services	
+midwife	Midwife	Crafts	village,town,city,metropolis	82:Midwife		named by a line			
+mill	Mill	Crafts	village	53:Mills (2-5)		named by a line	TRADE_DEPENDENCY_NEEDS; RESOURCE_CHAINS.grain; HOUSE_TRADE_INPUT; MATERIAL_OF	gate:flour; gate:Flour and meal; gate:Milled flour; gate:river_mills.Milled flour; gate:river_mills.Processed grain; gate:grain_fields.Milled flour	
+mills_2_5	Mills (2-5)	Crafts	town,city,metropolis	53:Mills (2-5)		named by a line	TRADE_DEPENDENCY_NEEDS; HOUSE_TRADE_INPUT; MATERIAL_OF	gate:flour; gate:Flour and meal; gate:Milled flour; gate:river_mills.Milled flour; gate:river_mills.Processed grain; gate:grain_fields.Milled flour	
+mine	Mine	Economy	village,town,city,metropolis	13:Mine		named by a line	MATERIAL_OF	gate:Precious metals; gate:Raw gemstones; gate:Iron ore	
+mine_open_cast	Mine (open cast)	Economy	hamlet	13:Mine		named by a line	MATERIAL_OF	gate:Precious metals; gate:Raw gemstones; gate:Iron ore	
+mint	Mint	Economy	town	50:Mint (official)				gate:Coin minting; gate:precious_metals.Coin minting	
+mint_official	Mint (official)	Economy	city,metropolis	50:Mint (official)				gate:Coin minting; gate:precious_metals.Coin minting	
+monastery_or_friary	Monastery or friary	Religious	town	93:Monastery or friary		by pattern: Monastery	FINISHED_DEMAND.religious	gate:Books and manuscripts; service:Religious services	
+money_changers	Money changers	Economy	town	23:Money changers		named by a line	TRADE_DEPENDENCY_NEEDS	service:Financial services	
+multiple_adventurers_guilds	Multiple adventurers' guilds	Adventuring	city,metropolis	141:Adventurers' charter hall		named by a line	FINISHED_DEMAND.military		
+multiple_court_buildings	Multiple court buildings	Infrastructure	metropolis	119:Multiple court buildings		named by a line		service:Legal services	
+multiple_courthouses	Multiple courthouses	Infrastructure	city	119:Multiple courthouses		by pattern: Courthouse | Multiple court buildings		service:Legal services	
+multiple_criminal_factions	Multiple criminal factions	Criminal	city,metropolis	150:Multiple criminal factions					
+multiple_garrisons	Multiple garrisons	Defense	metropolis	128:Multiple garrisons		by pattern: Garrison	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.military		
+multiple_market_squares	Multiple market squares	Economy	city,metropolis	19:Multiple market squares		by pattern: Market square	TRADE_DEPENDENCY_NEEDS		
+multiple_monasteries	Multiple monasteries	Religious	city	93:Multiple monasteries		named by a line		gate:Books and manuscripts	
+multiple_theaters	Multiple theaters	Entertainment	metropolis	163:Theaters		by pattern: Theater	FINISHED_DEMAND.luxury	service:Entertainment & cultural tourism	
+multiple_water_sources	Multiple water sources	Infrastructure	village,town	116:Water source	fabric				
+noble_governor	Noble governor	Government	city,metropolis	104:Lord's steward					
+opera_house	Opera house	Entertainment	metropolis	164:Opera house			FINISHED_DEMAND.luxury	service:Entertainment & cultural tourism	
+outlaw_shelter	Outlaw shelter	Criminal	thorp	147:Outlaw shelter		named by a line			
+pack_animal_trader	Pack animal trader	Economy	hamlet,village	31:Pack animal trader		named by a line			
+palace_government_complex	Palace/government complex	Infrastructure	metropolis	118:Palace/government complex					
+palisade	Palisade	Defense	thorp	124:Palisade or earthworks		named by a line			
+palisade_or_earthworks	Palisade or earthworks	Defense	hamlet,village	124:Palisade or earthworks		by pattern: Palisade	FINISHED_DEMAND.military		
+parish_burial_grounds	Parish burial grounds	Religious	town	91:Burial ground					
+parish_church	Parish church	Religious	village	90:Access to parish church		named by a line	FINISHED_DEMAND.religious		
+parish_churches_10_30	Parish churches (10-30)	Religious	city	90:Access to parish church		by pattern: Parish church	FINISHED_DEMAND.religious		
+parish_churches_2_5	Parish churches (2-5)	Religious	town	90:Access to parish church		by pattern: Parish church	FINISHED_DEMAND.religious		
+parish_churches_50_100	Parish churches (50-100+)	Religious	metropolis	90:Access to parish church		by pattern: Parish church	FINISHED_DEMAND.religious		
+pawnbroker	Pawnbroker	Economy	hamlet,village,town,city,metropolis	24:Pawnbroker					
+peat_cutter	Peat cutter	Economy	hamlet,village	12:Peat cutter		named by a line	MATERIAL_OF		
+periodic_market	Periodic market	Economy	hamlet	18:Weekly market			TRADE_DEPENDENCY_NEEDS		
+planar_embassy	Planar embassy	Magic	metropolis	140:Planar embassy		named by a line	TRADE_DEPENDENCY_NEEDS	service:Extraplanar goods & services	
+planar_traders	Planar traders	Exotic	metropolis	173:Planar traders		named by a line		service:Extraplanar goods & services	
+post_relay_station	Post relay station	Economy	town,city,metropolis	34:Post relay station		named by a line			
+potter	Potter	Crafts	village,town,city,metropolis	72:Potter		named by a line	RESOURCE_CHAINS.clay; MATERIAL_OF	gate:pottery; gate:Pottery and ceramics; gate:river_clay.Pottery and ceramics	FINISHING_TRADES
+priest_resident	Priest (resident)	Religious	village	92:Priest (resident)					
+printing_house	Printing house	Crafts	town,city,metropolis	85:Printing house		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.alchemical	gate:Books and manuscripts	
+professional_city_watch	Professional city watch	Defense	city,metropolis	126:Citizen militia		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.military		
+public_bathhouse	Public bathhouse	Economy	town,city,metropolis	45:Public bathhouse		named by a line		gate:Pilgrim hospitality; gate:Hospitality for travellers	
+red_light_district	Red light district	Entertainment	city,metropolis	168:Red light district					
+resident_smith_part_time	Resident smith (part-time)	Crafts	hamlet	55:Blacksmiths (3-10)		named by a line	TRADE_DEPENDENCY_NEEDS; HOUSE_TRADE_INPUT; MATERIAL_OF	FINISHED_SUPPLY.military; gate:Quality tools and weapons	
+river_boatyard	River boatyard	Economy	village,town,city,metropolis	36:River boatyard		named by a line	FINISHED_DEMAND.maritime	gate:River craft; gate:Ship construction; gate:River barges	
+river_ferry	River ferry	Economy	village,town,city,metropolis	35:River ferry		named by a line	FINISHED_DEMAND.maritime	gate:River fish; gate:Freshwater catch	
+rookery	Rookery	Criminal	town,city,metropolis	155:Rookery					
+ropemaker	Ropemaker	Crafts	town,city,metropolis	81:Ropemaker		named by a line		FINISHED_SUPPLY.maritime	
+royal_seat	Royal seat	Government	city,metropolis	113:Royal seat					
+sage_s_quarter	Sage's quarter	Adventuring	city,metropolis	145:Sage's quarter		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.alchemical	gate:Books and manuscripts; gate:ancient_ruins.Rare texts; service:Research & scholarly services	
+salt_works	Salt works	Economy	hamlet,village,town,city,metropolis	15:Salt works		named by a line	RESOURCE_CHAINS.desertSalt; MATERIAL_OF; RUNS_ON_BOUGHT	gate:Sea salt; gate:Salt for preservation	
+sawmill	Sawmill	Crafts	village	64:Sawmill (commercial)		named by a line	RESOURCE_CHAINS.timber; RESOURCE_CHAINS.mountainTimber; HOUSE_TRADE_INPUT; MATERIAL_OF	gate:Milled flour; gate:Milled timber; gate:Milled lumber; gate:shipbuilding_timber.Milled lumber; gate:river_mills.Milled flour; gate:river_mills.Processed grain; gate:managed_forest.Milled timber; gate:mountain_timber.Pine planks; gate:grain_fields.Milled flour	FINISHING_TRADES
+sawmill_commercial	Sawmill (commercial)	Crafts	town,city,metropolis	64:Sawmill (commercial)		by pattern: Mill | Sawmill	HOUSE_TRADE_INPUT; MATERIAL_OF	gate:Milled timber; gate:Milled lumber; gate:shipbuilding_timber.Milled lumber; gate:managed_forest.Milled timber; gate:mountain_timber.Pine planks	
+scroll_scribe	Scroll scribe	Magic	town,city,metropolis	137:Scroll scribe		named by a line	FINISHED_DEMAND.alchemical	gate:Books and manuscripts	
+sewage_system	Sewage system	Infrastructure	city,metropolis	122:Sewage system					
+shepherd	Shepherd	Economy	hamlet,village	6:Shepherd		named by a line	MATERIAL_OF		
+shepherd_collective	Shepherd collective	Economy	thorp	6:Shepherd		by pattern: Shepherd			
+shipyard	Shipyard	Economy	town,city,metropolis	37:Shipyard		named by a line	TRADE_DEPENDENCY_NEEDS; HOUSE_TRADE_INPUT; MATERIAL_OF; FINISHED_DEMAND.maritime	gate:River craft; gate:Ship construction; gate:Ocean-going vessels; gate:River barges; service:Port & maritime services	
+slave_market	Slave market	Economy	town,city,metropolis	46:Slave market		named by a line			
+slave_market_district	Slave market district	Economy	city,metropolis	47:Slave market district		by pattern: Slave market	FINISHED_DEMAND.luxury		
+small_hospital	Small hospital	Religious	town	95:Small hospital		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.religious	service:Medical & surgical services	
+small_prison_stocks	Small prison/stocks	Infrastructure	town	120:Small prison/stocks					
+smelter	Smelter	Crafts	town,city,metropolis	78:Smelter		named by a line	RESOURCE_CHAINS.ironOre; RESOURCE_CHAINS.copperOre; RESOURCE_CHAINS.preciousMetals; HOUSE_TRADE_INPUT; MATERIAL_OF	FINISHED_SUPPLY.military; gate:Precious metals; gate:Iron ore	FINISHING_TRADES
+smuggling_network	Smuggling network	Criminal	city,metropolis	149:Smuggling waypoint		named by a line			
+smuggling_operation	Smuggling operation	Criminal	town	149:Smuggling waypoint		named by a line			
+smuggling_waypoint	Smuggling waypoint	Criminal	hamlet,village	149:Smuggling waypoint		named by a line			
+specialized_metalworkers	Specialized metalworkers	Crafts	city,metropolis	56:Specialized metalworkers		named by a line	TRADE_DEPENDENCY_NEEDS; HOUSE_TRADE_INPUT; MATERIAL_OF	FINISHED_SUPPLY.military; gate:Precious metals; gate:Advanced weapons and armor; gate:Master-crafted weapons; gate:Quality tools and weapons; gate:Fine metalwork and jewelry	
+stable_district	Stable district	Economy	town,city,metropolis	32:Stable district		named by a line			
+stable_master	Stable master	Economy	village	32:Stable district		named by a line			
+stable_yard	Stable yard	Economy	hamlet	32:Stable district		named by a line			
+state_granary_complex	State granary complex	Economy	metropolis	43:State granary complex			TRADE_DEPENDENCY_NEEDS		
+stone_quarry	Stone quarry	Economy	hamlet,village,town,city,metropolis	14:Stone quarry		named by a line	RESOURCE_CHAINS.stone; MATERIAL_OF	gate:Quarried stone	
+street_gang	Street gang	Criminal	town	150:Multiple criminal factions		named by a line			
+subsistence_farming	Subsistence farming	Economy	thorp,hamlet	0:Subsistence farming		named by a line	TRADE_DEPENDENCY_NEEDS		
+tailor	Tailor	Crafts	village	75:Tailor's guild		named by a line		FINISHED_SUPPLY.luxury; gate:Finished clothing; gate:Fine textiles	
+tailor_s_guild	Tailor's guild	Crafts	town,city,metropolis	75:Tailor's guild		named by a line		FINISHED_SUPPLY.luxury; gate:Finished clothing; gate:Fine textiles	
+tanner_established	Tanner (established)	Crafts	town,city,metropolis	68:Tanner (established)		named by a line	HOUSE_TRADE_INPUT; MATERIAL_OF	gate:Camel leather	
+tanners	Tanners	Crafts	town,city,metropolis	67:Tanners		named by a line	HOUSE_TRADE_INPUT; MATERIAL_OF	gate:Camel leather	
+tannery	Tannery	Crafts	village	67:Tanners		named by a line	INDUSTRY_WATER_NEEDS; RESOURCE_CHAINS.livestock; RESOURCE_CHAINS.hides; HOUSE_TRADE_INPUT; MATERIAL_OF	gate:Camel leather; gate:Leather goods; gate:Leather armour; gate:Boots and shoes; gate:Saddles and harness; gate:Tanned leather; gate:grazing_land.Leather goods	
+taverns_5_20	Taverns (5-20)	Economy	town	26:Taverns (5-20)		named by a line	TRADE_DEPENDENCY_NEEDS	gate:Pilgrim hospitality; gate:Hospitality for travellers	
+teleportation_circle	Teleportation circle	Magic	town,city,metropolis	138:Teleportation circle			TRADE_DEPENDENCY_NEEDS		
+thatcher	Thatcher	Crafts	village	60:Thatcher		named by a line			
+theaters	Theaters	Entertainment	town,city	163:Theaters		by pattern: Theater	FINISHED_DEMAND.luxury		
+thieves_guild_powerful	Thieves' guild (powerful)	Criminal	metropolis	151:Thieves' guild (powerful)		named by a line			
+thieves_guild_chapter	Thieves' guild chapter	Criminal	city	151:Thieves' guild chapter		by pattern: Thieves' guild (powerful)			
+toll_bridge	Toll bridge	Economy	village,town,city,metropolis	41:Toll bridge		named by a line		gate:Toll revenue; gate:Toll income	
+town_council	Town council	Government	town	106:City administration					
+town_crier	Town crier	Government	town,city,metropolis	114:Town crier					
+town_granary	Town granary	Economy	town	43:Town granary		named by a line	TRADE_DEPENDENCY_NEEDS		
+town_hall	Town hall	Infrastructure	town	117:City hall		named by a line			
+town_walls	Town walls	Defense	town	124:Palisade or earthworks		named by a line	TRADE_DEPENDENCY_NEEDS		
+town_watch	Town watch	Defense	town	126:Citizen militia		named by a line	TRADE_DEPENDENCY_NEEDS; FINISHED_DEMAND.military		
+travelers_inn	Travelers' inn	Economy	village	25:Inns and taverns (district)		named by a line		gate:Pilgrim hospitality; gate:Hospitality for travellers	
+traveling_hedge_wizard	Traveling hedge wizard	Magic	hamlet	133:Wizard's tower		by pattern: Hedge wizard		gate:Books and manuscripts; gate:magical_node.Magical services	
+traveling_performers	Traveling performers	Entertainment	town	162:Traveling performers		named by a line			
+undead_labor	Undead labor	Exotic	city,metropolis	176:Undead labor					
+underground_city	Underground city	Criminal	metropolis	154:Underground city					
+underground_network	Underground network	Criminal	village,town,city,metropolis	153:Underground network					
+veteran_s_lodge	Veteran's lodge	Defense	village,town,city,metropolis	131:Veteran's lodge		named by a line	FINISHED_DEMAND.military		
+village_elder	Village elder	Government	village	107:Village elder					
+village_headman	Village headman	Government	hamlet,village	105:Village headman					
+village_musician	Village musician	Entertainment	village	162:Village musician					
+village_reeve	Village reeve	Government	village	106:City administration					
+village_scribe	Village scribe	Crafts	village	84:Village scribe				gate:Books and manuscripts	
+village_watch	Village watch	Defense	village	127:Village watch					
+vintner	Vintner	Crafts	town,city,metropolis	66:Vintner		named by a line	RESOURCE_CHAINS.grapes; MATERIAL_OF		
+warden_s_lodge	Warden's Lodge	Defense	town	132:Warden's Lodge		named by a line	FINISHED_DEMAND.military	gate:Game meat; gate:Furs and pelts; gate:Hunting trophies	
+warehouse_district	Warehouse district	Economy	city,metropolis	44:Warehouse district					
+water_source	Water source	Infrastructure	thorp,hamlet	116:Water source	fabric				
+wayside_inn	Wayside inn	Economy	hamlet	25:Inns and taverns (district)		named by a line		gate:Pilgrim hospitality; gate:Hospitality for travellers	
+wayside_shrine	Wayside shrine	Religious	thorp,hamlet,village	89:Wayside shrine		named by a line			
+waystation	Waystation	Economy	village	29:Caravan masters' exchange		named by a line		gate:Pilgrim hospitality; gate:Hospitality for travellers	
+weavers_textile_workers	Weavers/Textile workers	Crafts	town,city,metropolis	71:Weavers/Textile workers		named by a line	TRADE_DEPENDENCY_NEEDS; HOUSE_TRADE_INPUT; MATERIAL_OF	FINISHED_SUPPLY.luxury; gate:processed textiles; gate:Processed textiles; gate:Fine wool cloth; gate:Fine textiles	
+weekly_market	Weekly market	Economy	village,town	18:Weekly market		named by a line	TRADE_DEPENDENCY_NEEDS		
+whisper_market	Whisper market	Criminal	city,metropolis	156:Whisper market					
+wildfowler	Wildfowler	Economy	village	9:Wildfowler		named by a line		gate:Game meat; gate:Furs and pelts; gate:Hunting trophies	
+wizard_s_tower	Wizard's tower	Magic	town,city,metropolis	133:Wizard's tower		named by a line	TRADE_DEPENDENCY_NEEDS	gate:Books and manuscripts; gate:magical_node.Magical services	
+woodcarver	Woodcarver	Crafts	village,town,city,metropolis	83:Woodcarver			HOUSE_TRADE_INPUT; MATERIAL_OF		
+woodcutter_s_camp	Woodcutter's camp	Economy	thorp,hamlet,village	10:Woodcutter's camp			MATERIAL_OF		
+workhouse	Workhouse	Infrastructure	town,city,metropolis	121:Workhouse		named by a line			

@@ -1,0 +1,399 @@
+import React, { useMemo, useState } from 'react';
+import Button from '../../primitives/Button.jsx';
+import '../../../styles/organicDevices.css';
+import '../../../styles/organicEconomicsLedger.css';
+import { Surface } from '../Manuscript.jsx';
+import { SectionFold, FieldList, Account, Roll, MarkKey, ClerksWord, Entry, GroupLabel, Fold, CommaLine } from '../Devices.jsx';
+import { DEVICE_CHOICES, TRANSIT_KEYS } from '../../../design/organic/deviceChoices.js'; import { orderByName } from '../../../design/organic/lookOrder.js';
+import { SECTION_HELP } from '../../../copy/sectionHelp.js';
+import { tokenCase } from '../../new/labelLadder.js';
+import { useStore } from '../../../store/index.js';
+import { displayLabel, humanizeToken } from '../../../domain/display/humanizeEngineTokens.js';
+import { economicsDeskArgs, flowDriftOf } from '../../new/deskHostArgs.js';
+import { economyDeskRead } from '../../new/economyDeskRead.js';
+import { generalDeskLines } from '../../new/generalDeskRead.js';
+import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
+import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weaveBlock.js';
+import { MentionText } from '../../ProseParagraph.jsx';
+import EconomyFreshnessNote from '../../new/EconomyFreshnessNote.jsx';
+import MarketPricesSection from '../../new/tabs/MarketPricesSection.jsx';
+import { chainFlowFacts } from '../../new/SupplyChainsPanel';
+import { tradeLabelOwnership } from '../../../domain/content/customTradeLabelOwnership.js';
+import { tradePillWord } from '../../../domain/display/tradePillWord.js';
+import { revenuesOffTheLists, importsEmptyLineShown } from '../../../domain/display/tradeListDisplay.js';
+import { institutionDisplayName, institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js';
+import { NORMALLY_YIELDS, chainYieldRefused } from '../../../domain/chainYield.js';
+import { chainPrintName } from '../../../domain/display/chainPrintName.js';
+import { chainNeedLine } from '../../../domain/display/chainNeedShown.js';
+import { serviceStateShown } from '../../../domain/display/chainStateShown.js';
+import { prosperityInCrisisLine } from '../../../domain/display/prosperityInCrisis.js';
+import { outputInWords } from '../../../domain/display/outputInWords.js';
+import { complexityLabelShown } from '../../../domain/display/labelBands.js';
+import { econOrdinaryTimesLine, incomeDescShown, serviceCardShown, EXPORT_STOPPED_TAG, incomeShareOfChain, chainOutputsOnCard, exportsEmptyLineShown } from '../../../domain/display/economicsCrisisMarks.js';
+import { ordinaryIncomeLineOf } from '../../../generators/economy/incomeLineSiblings.js';
+import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js'; import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js'; // FIGURES, mirrored: a players' page's words beside its shares, from the live tab's one place (on this line, so no cited line moves)
+import {
+  economicsViewOf, flowFiltersOf, flowGroupsOf, isTerrainCritical, isNecessity, isTransit, neededNamesOf, tradeLinksByPartner, marketPricesOf,
+  FLOW_STATUS_WORDS, FOOD_UNIT, upperFirst,
+} from './economicsView.js';
+
+/**
+ * proving/EconomicsLedger.jsx — THE PROVING ECONOMICS TAB (F2, 2026-12-05): the live Economics tab
+ * (src/components/new/tabs/EconomicsTab.jsx, with EconomicsGlance.jsx) set in the organic kit's devices, built BESIDE it
+ * and UNROUTED. The switch is one later line in the lazy-tab table, on the owner's word; until then nothing but the look
+ * samples' registry imports this file (the mount walker's PROVING TWIN arm). It takes the live tab's props, reads what the
+ * live tab reads through the same helpers (the live tab's inline derivations mirrored, unchanged, in economicsView.js) and
+ * prints its words (tests/ui/economicsLedgerProves.test.jsx). It spells each of its twin's mount ids once.
+ *
+ * The chair's look: L1, the head flush left (the rating word at the head size, its sentences beneath, the field list for
+ * the labelled field only); L2, the imports the terrain cannot produce carry "*", keyed by the page's own words
+ * "Terrain cannot produce" (the live tab's own test, mirrored: isTerrainCritical / shownCriticals). The owner's open
+ * choices are LEDGER_CHOICES (PENDING: today's forms). Every fold of the live tab is a fold here (SectionFold, Fold), open
+ * as the live section opens on first paint; the "?" pill and every verb (the flows' filter words) are kept.
+ */
+
+/** The live twin this ledger proves against (the mount walker's PROVING TWIN arm reads it). */
+export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/EconomicsTab.jsx', 'src/components/new/tabs/EconomicsGlance.jsx']);
+
+/**
+ * The choices as this page takes them, from the one place (DEVICE_CHOICES, the chair's choices of 2026-12-05, vetoable by
+ * the owner): the account's total ('none': NO HUNDRED, the owner's "remove the 100% in economics"; the live tab prints none
+ * either) and the transit key ('dagger': "† re-exported transit goods" for "Blue = re-exported transit goods"). The heads
+ * are in sentence case and an entry's kind is a word in the margin by the devices' own defaults (headCase, accent).
+ */
+export const LEDGER_CHOICES = Object.freeze({ total: DEVICE_CHOICES.total, transitKey: DEVICE_CHOICES.transitKey });
+
+/**
+ * The flows' filter words are real buttons (the house's Button), set as plain words: every inline mark of the primitive's
+ * box (its border, rounding, ground, size, weight, colour, padding) is unset here so the ledger's sheet draws them as words
+ * with a drawn underline (.lk-ledger-filter). A box round a word is a pill (the device counter).
+ */
+const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeight: undefined, fontSize: undefined, // the ghost's shadow is none
+  fontWeight: undefined, fontFamily: undefined, color: undefined, transition: undefined }); // and its rounding draws nothing without a border
+
+/** The two positions the page draws twice (a rung and its lenses), spelled once each, as the live tab spells them. */
+const FOOD_SECURITY_MOUNT = 'economics.foodSecurity';
+const SHADOW_ECONOMY_MOUNT = 'economics.shadowEconomy';
+
+/** The L2 mark of an import the terrain cannot produce, keyed by the page's own words. */
+const TERRAIN_MARK = '*';
+
+/** One mounted position drawn as one paragraph (EconomicsGlance :: DeskLines, in the kit's type). */
+function LedgerLines({ mount, rungs, settlementName, tier }) {
+  const lines = (rungs || []).map((rung) => drawnAtMount(mount, rung)?.sentence).filter(Boolean);
+  if (lines.length === 0) return null;
+  const { paragraph } = weaveBlock(lines, { settlementName, tierNoun: tierNounFor(tier) });
+  if (!paragraph) return null;
+  return <p className="lk-ledger-desk"><MentionText text={paragraph} /></p>;
+}
+
+/** L1 · the head (EconomicsGlance's header): the rating word, its sentences beneath, the field list for "Trade" only. */
+function LedgerHead({ eco, settlement, tradeLabel, headerRung, economyRung }) {
+  const inCrisis = prosperityInCrisisLine(settlement);
+  const outputLine = outputInWords({ ...(settlement || {}), economicState: eco });
+  const header = drawnAtMount('economics.prosperityHeader', headerRung);
+  const economyGlance = drawnAtMount('economics.economyTile', economyRung);
+  return (
+    <section className="lk-ledger-head">
+      <p className="lk-ledger-rating">{eco.prosperity}</p>
+      {inCrisis && <p className="lk-ledger-sub lk-i">{inCrisis}</p>}
+      <p className="lk-ledger-sub">{eco.economicComplexity}</p>
+      {outputLine && <p className="lk-ledger-sub">{outputLine}</p>}
+      <FieldList rows={[{ label: 'Trade', value: <span className="lk-ledger-cap">{tradeLabel}</span> }]} />
+      {economyGlance?.sentence && <p className="lk-ledger-line lk-i">{economyGlance.sentence}</p>}
+      {header?.sentence && <p className="lk-ledger-under lk-i">{header.sentence}</p>}
+    </section>
+  );
+}
+
+/** A trade pill's name with what the live pill carries beside the word (the custom endpoint's "✦"), and its title. */
+function tradeItem(eco, list, raw, word, extra = {}) {
+  const ownership = tradeLabelOwnership(eco, list, raw);
+  const title = ownership.members.length ? `incl. ${ownership.members.join(', ')}` : ownership.mixed ? 'Also an exact custom endpoint' : undefined;
+  const tail = ownership.customOnly
+    ? <>{ownership.members.length ? <span> · incl. {ownership.members.length}</span> : null}<span>✦</span></>
+    : ownership.mixed ? <span>{ownership.members.length ? ` · incl. ${ownership.members.length} ✦` : ' · also custom ✦'}</span> : null;
+  return { name: <span className={extra.className} title={title}>{word}{tail}</span>, mark: extra.mark || null };
+}
+
+/** The Trade Profile's body (exports, imports, the needs line, the posture, neighbours, local production). */
+function LedgerTrade({ v, s, eco, posture }) {
+  const transit = TRANSIT_KEYS[LEDGER_CHOICES.transitKey];
+  const exports = v.shownExports.map((e) => tradeItem(eco, 'exports', e, tradePillWord(e, 'exports'),
+    isTransit(e) ? { className: transit.mark ? undefined : 'lk-ledger-transit', mark: transit.mark } : {}));
+  const imports = v.tradeStopped ? [] : v.shownImports.map((imp) => tradeItem(eco, 'imports', imp, tradePillWord(imp, 'imports'), {
+    className: isNecessity(imp, eco) && !isTerrainCritical(imp, v.terrainCriticals) ? 'lk-ledger-necessity' : undefined,
+    mark: isTerrainCritical(imp, v.terrainCriticals) ? TERRAIN_MARK : null,
+  }));
+  const necessity = eco.necessityImports?.length > 0;
+  const links = eco.tradeLinks?.length > 0 ? tradeLinksByPartner(eco.tradeLinks) : [];
+  return (
+    <>
+      <div className="lk-ledger-lists">
+        <div>
+          {v.shownExports.length > 0 ? <Roll label="Exports" items={exports} /> : (
+            <>
+              <p className="lk-roll__label">Exports</p>
+              <p className="lk-ledger-line lk-i">{exportsEmptyLineShown(s)}</p>
+            </>
+          )}
+          {v.exportMarks.has('transit') && (transit.mark ? <MarkKey marks={[[transit.mark, transit.words]]} /> : <p className="lk-key">{transit.words}</p>)}
+        </div>
+        <div>
+          {v.shownImports.length > 0 && !v.tradeStopped ? <Roll label="Imports" items={imports} /> : (
+            <>
+              {!v.tradeStopped && <p className="lk-roll__label">Imports</p>}
+              {!v.tradeStopped && <p className="lk-ledger-line lk-i">{importsEmptyLineShown(v.fb)}</p>}
+            </>
+          )}
+          {v.shownImports.length > 0 && !v.tradeStopped && (necessity || v.shownCriticals.length > 0) && (
+            <p className="lk-key">
+              {v.shownCriticals.length > 0 && <span className="lk-key__item"><span className="lk-mark lk-mark--key">{TERRAIN_MARK}</span> Terrain cannot produce</span>}
+              {v.shownCriticals.length > 0 && necessity && <span> · </span>}
+              {necessity && <span className="lk-ledger-necessity">Settlement necessity</span>}
+            </p>
+          )}
+          {v.unmetNeeds.length > 0 && <p className="lk-ledger-line">Needed, and not brought in: {neededNamesOf(v.unmetNeeds).join(', ')}.</p>}
+        </div>
+      </div>
+      {posture}
+      {links.length > 0 && (
+        <div className="lk-ledger-part">
+          <p className="lk-roll__label">Trade with neighbours</p>
+          {links.map(([partner, g]) => (
+            <p key={partner} className="lk-ledger-line">
+              <strong>{partner}</strong>
+              {g.imports.length > 0 && <span> <span>←</span> {g.imports.join(', ')}</span>}
+              {g.exports.length > 0 && <span> <span>→</span> {g.exports.join(', ')}</span>}
+            </p>
+          ))}
+          <p className="lk-key">← imported from · → exported to</p>
+        </div>
+      )}
+      {v.shownLocal.length > 0 && (
+        <div className="lk-ledger-part">
+          <Roll label="Produced locally" items={v.shownLocal.map((p) => <span key={p}>{upperFirst(p.replace(/_/g, ' '))}</span>)} />
+        </div>
+      )}
+    </>
+  );
+}
+
+/** Economic Flows (EconomicsTab :: EconomicFlowsSection): the filter words, each card an entry, the service economy. */
+function LedgerFlows({ eco, town, offerAudience }) {
+  const [flowFilter, setFlowFilter] = useState('all');
+  const services = eco.institutionalServices || [];
+  const instNames = (town?.institutions || []).map((i) => i?.name || '');
+  const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter }); const fg = flowGroupsOf(f.filtered, flowFilter === 'all' || flowFilter === 'services' ? services : [], (c) => chainPrintName(c, town).label, (c) => tokenCase(c.needLabel));
+  return (
+    <SectionFold head={`${LEDGER_HEADS['economics-flows']}${f.flowCount.words}`} open={f.impairedCount > 0} pill={SECTION_HELP.supplyChains} id="economics-flows">
+      <p className="lk-ledger-filters">
+        {f.filters.map((x) => (
+          <Button key={x.key} type="button" variant="ghost" className="lk-ledger-filter" style={AS_WORDS} aria-pressed={flowFilter === x.key} onClick={() => setFlowFilter(x.key)}>{x.label}</Button>
+        ))}
+      </p>
+      {fg.groups.map((g) => <React.Fragment key={g.label}>{g.label && <GroupLabel count={g.members.length}>{g.label}</GroupLabel>}{g.members.map((m, k) => (m.svc ? <LedgerService key={k} svc={m.svc} town={town} impairedHouses={f.impairedHouses} /> : (() => { const { chain, at: i } = m;
+        const incomeEntry = incomeShareOfChain(chain, f.safeIncome);
+        const shown = chainPrintName(chain, town);
+        const facts = chainFlowFacts(chain, instNames, shown, town);
+        const outs = chainOutputsOnCard(chain, town, { audience: offerAudience });
+        const needFirst = !fg.ordered.slice(0, i).some((prev) => chainNeedLine(prev, town));
+        const needLine = chainNeedLine(chain, town, needFirst);
+        const lines = [
+          ...((facts.resource || facts.importedUpstream.length > 0) ? [{ label: 'From', value: [facts.resource && `${facts.resource}${facts.resourceDepleted ? ' (depleted)' : ''}`, ...facts.importedUpstream.map((imp) => `Import: ${imp}`)].filter(Boolean).join(' · ') }] : []),
+          { label: 'Via', value: facts.institutions.map((inst) => `${institutionDisplayName(inst.name)}${inst.present ? '' : ' (missing)'}`).join(' · ') },
+          ...(outs.length > 0 ? [{ label: chainYieldRefused(chain) ? NORMALLY_YIELDS : 'Outputs', value: <CommaLine items={outs.slice(0, 3)} /> }] : []),
+        ];
+        const notes = [
+          facts.upstreamNote && <p key="u" className="lk-i">{facts.upstreamNote}</p>,
+          f.crisisMarks.chain.get(chain) && <p key="c" className="lk-i">{f.crisisMarks.chain.get(chain)}</p>,
+          needLine && <p key="n">{needLine}</p>,
+          chain.entrepot && chain.entrepotNote && !chain.dependency && <p key="e" className="lk-i">{chain.entrepotNote}</p>,
+          chain.magicNote && <p key="m"><em>{chain.magicNote}</em></p>,
+          incomeEntry && !f.crisisMarks.incomeStopped(incomeEntry) && <p key="i">Contributes {incomeDisplayName(incomeEntry) === shown.label ? null : <>to <strong>{incomeDisplayName(incomeEntry)}</strong>, </>}{incomeEntry.percentage}%{incomeTailAfterSign(offerAudience)}</p>, // UNIT 6 kind 4: a card's line never names the card itself; FIGURES: the tail by audience (incomeTailAfterSign)
+        ].filter(Boolean);
+        return (
+          <Entry key={k} className="lk-ledger-flow" lines={lines}
+            name={<>{chain.resourceIcon && <span>{chain.resourceIcon} </span>}{shown.label}{chain.needIcon && <span> {chain.needIcon}</span>}</>}
+            word={chain.status !== '' ? (FLOW_STATUS_WORDS[chain.status] || FLOW_STATUS_WORDS.operational) : null}>
+            {notes.length > 0 ? notes : null}
+          </Entry>
+        );
+      })()))}</React.Fragment>)}
+    </SectionFold>
+  );
+}
+
+/**
+ * A service of the service economy, a card under its group's label (E-72 point 4 (c)): the label says "Service", so the
+ * card does not; its "Export", or the tag that its export has stopped, runs in after the clerk's word as the entry's
+ * particular, in today's words.
+ */
+function LedgerService({ svc, town, impairedHouses }) {
+  const card = serviceCardShown(town, svc, serviceStateShown(svc.institutions, impairedHouses));
+  return (
+    <Entry className="lk-ledger-flow" name={svc.label}
+      particulars={svc.exportable ? <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span> : null}
+      word={card.state === 'impaired' ? FLOW_STATUS_WORDS.impaired : FLOW_STATUS_WORDS.operational}
+      lines={[{ label: 'Via', value: svc.institutions.map(institutionHouseLabel).join(' · ') }]}>
+      {svc.output}
+    </Entry>
+  );
+}
+
+/** The campaign-only blocks that close the page (EconomicsTab: LiveTradeFlowSection, EconomicsCampaignTiles). */
+function LedgerCampaign({ flowDrift, tradeFlowRung, granary, treasury, seasonRung }) {
+  const season = drawnAtMount('economics.seasonTile', seasonRung);
+  const tiles = [
+    ...(granary.available ? [{ label: 'Season', value: granary.seasonTitle, note: granary.detail, line: season?.sentence }] : []),
+    ...(treasury.available ? [{ label: 'Treasury', value: treasury.band }] : []),
+  ];
+  return (
+    <>
+      {flowDrift && (
+        <SectionFold head={LEDGER_HEADS['economics-live-trade']} id="economics-live-trade">
+          <p className="lk-ledger-line"><strong>{flowDrift.label}</strong> <span className="lk-secondary">measured now</span></p>
+          <p className="lk-ledger-line">{drawnAtMount('economics.tradeFlow', tradeFlowRung)?.sentence || flowDrift.headline}</p>
+          <FieldList rows={[{ label: 'Inbound', value: <span className="lk-ledger-cap">{flowDrift.inbound}</span> }, { label: 'Outbound', value: <span className="lk-ledger-cap">{flowDrift.outbound}</span> }]} />
+          <p className="lk-ledger-line lk-i">Live movement on the trade roads: a drift on top of the settlement&apos;s founding trade profile, not a replacement for it.</p>
+        </SectionFold>
+      )}
+      {tiles.length > 0 && (
+        <FieldList rows={tiles.map((t) => ({ label: t.label, value: t.value, note: (t.note || t.line) ? <>{t.note}{t.line && <span className="lk-i"> {t.line}</span>}</> : null }))} />
+      )}
+    </>
+  );
+}
+
+/**
+ * The page. The live tab's props, and the live tab's reads in its order.
+ * @param {{ economicState?: any, settlement: any, narrativeNote?: string|null, saveId?: unknown, publicDossier?: boolean, playerView?: boolean }} props
+ */
+export function EconomicsLedger({ economicState, settlement, narrativeNote, saveId = null, publicDossier = false, playerView = false }) {
+  const s = settlement; const offerAudience = publicDossier || playerView ? 'player' : 'owner';
+  const campaigns = useStore((st) => st.campaigns);
+  const eco = economicState || s?.economicState;
+  const flowDrift = useMemo(() => flowDriftOf({ settlement: s, economicState: eco, campaigns, saveId }), [saveId, s, campaigns, eco]);
+  const marketPrices = useMemo(() => marketPricesOf({ s, eco, campaigns, saveId, flowDrift, offerAudience }), [saveId, s, campaigns, eco, flowDrift, offerAudience]);
+  const craftReasonLine = useMemo(() => generalDeskLines(s, { publicDossier, playerView, publicSite: 'general:economics', tier: s?.tier }).economics.craftReasonLine, [s, publicDossier, playerView]);
+  const v = useMemo(() => economicsViewOf({ settlement: s, economicState: eco, offerAudience }), [s, eco, offerAudience]);
+  if (!v) return <Surface as="article" className="lk-page lk-ledger-page"><p className="lk-ledger-line lk-i">No economic data available.</p></Surface>;
+
+  const deskProse = economyDeskRead(s, { publicDossier, playerView, publicSite: 'economy:economics', tier: s?.tier, ...economicsDeskArgs(s, { economicState: eco, flowDrift }) });
+  const drawnFoodLine = drawnAtMount(FOOD_SECURITY_MOUNT, deskProse.foodSecurityRung);
+  const drawnFoodGlance = drawnAtMount('economics.foodTile', deskProse.foodTile);
+  const ordinary = econOrdinaryTimesLine(s, eco);
+  // MIRROR ROWS (the chair's ruling, 2026-12-06): the strip below spells the live tab's own receiver, revenuesOffTheLists(s).
+  const name = s?.name; const tier = s?.tier;
+  const sh = v.shadow;
+
+  return (
+    <Surface as="article" className="lk-page lk-ledger-page">
+      {narrativeNote && <Fold summary="Narrative Layer" open>{narrativeNote}</Fold>}
+
+      <LedgerHead eco={{ ...eco, economicComplexity: complexityLabelShown(eco) }} settlement={s} tradeLabel={v.tradeLabel}
+        headerRung={deskProse.prosperityHeader} economyRung={deskProse.prosperityRung} />
+      {ordinary && <p className="lk-ledger-line lk-i">{ordinary}</p>}
+
+      {eco.incomeSources?.length > 0 && (
+        <SectionFold head={offerAudience === 'player' ? PRINTED_FIGURE_WORDS.incomeTitle : LEDGER_HEADS['economics-income']} id="economics-income">
+          <Account unit="%" totalForm={LEDGER_CHOICES.total}
+            rows={eco.incomeSources.map((src) => {
+              const shownDesc = incomeDescShown(s, src, ordinaryIncomeLineOf);
+              return { name: <>{src.isCriminal && <><ClerksWord>Criminal</ClerksWord> </>}{incomeDisplayName(src)}</>, note: shownDesc || null, figure: String(src.percentage) };
+            })}
+            closing={revenuesOffTheLists(s).length > 0 ? <>Also earned, with no share recorded: {revenuesOffTheLists(s).map((r, i) => <span key={r.text}>{i > 0 ? ' ' : ''}<strong>{r.text}</strong>, {r.desc}</span>)}</> : null} />
+        </SectionFold>
+      )}
+      <LedgerLines mount="economics.commercialProfile" settlementName={name} tier={tier} rungs={[deskProse.incomeMix, deskProse.criminalLine, deskProse.incomeWeight, deskProse.criticalImport]} />
+
+      {(v.shownExports.length > 0 || v.shownImports.length > 0 || v.unmetNeeds.length > 0 || v.shownLocal.length > 0) && (
+        <SectionFold head={LEDGER_HEADS['economics-trade']} id="economics-trade">
+          <LedgerTrade v={v} s={s} eco={eco}
+            posture={<LedgerLines mount="economics.exportPosture" settlementName={name} tier={tier} rungs={[deskProse.exportPosture]} />} />
+        </SectionFold>
+      )}
+
+      {marketPrices?.present && <MarketPricesSection prices={marketPrices} />}
+
+      {v.food && (
+        <SectionFold head={LEDGER_HEADS['economics-food']} id="economics-food">
+          <Account unit={FOOD_UNIT} rows={v.food.rows.map((r) => ({ name: r.need ? <span className="lk-ledger-need">{r.name}</span> : r.name, figure: r.figure }))} />
+          <p className="lk-ledger-line">{v.food.sentence}</p>
+          {drawnFoodGlance?.sentence && <p className="lk-ledger-line lk-i">{drawnFoodGlance.sentence}</p>}
+          {v.storesLine && <p id="dossier-stores-economy-food-stores" className="lk-ledger-line">{v.storesLine}</p>}
+          {v.foodwaysLine && <p className="lk-ledger-line">{v.foodwaysLine}</p>}
+        </SectionFold>
+      )}
+      {drawnFoodLine?.sentence && <p className="lk-ledger-desk">{drawnFoodLine.sentence}</p>}
+      <LedgerLines mount={FOOD_SECURITY_MOUNT} settlementName={name} tier={tier} rungs={[deskProse.famineSource, deskProse.foodMeans, deskProse.foodSources]} />
+
+      {eco.activeChains?.length > 0 && <LedgerFlows eco={eco} town={s} offerAudience={offerAudience} />}
+      <LedgerLines mount="economics.upstreamSupply" settlementName={name} tier={tier} rungs={[deskProse.upstreamWeak]} />
+      {craftReasonLine && <p className="lk-ledger-desk">{craftReasonLine}</p>}
+
+      {sh && (
+        <>
+          <SectionFold head={`${LEDGER_HEADS['economics-shadow']}: ${sh.bmc}% of trade unrecorded`} open={sh.bmc >= 15} id="economics-shadow">
+            {/* A LEVEL STATED ONCE (roadmap 6.4, the chair's choice): the share off the books is the head's; the live block's
+                second statement of it ("N%" over "Off-book") is not printed again here. */}
+            {sh.dragDesc && <p className="lk-ledger-line lk-i">{sh.dragDesc}</p>}
+            {sh.crimChains.length > 0 && (
+              <Roll label="Criminal supply chains" items={orderByName(sh.crimChains.map((c) => `${tokenCase(humanizeToken(c.chainId))} · ${displayLabel('supplyChainStatus', c.status)}`), String)} />
+            )}
+          </SectionFold>
+          <p className="lk-ledger-desk">{drawnAtMount(SHADOW_ECONOMY_MOUNT, deskProse.shadowEconomy)?.sentence || sh.scaleNote}</p>
+          <LedgerLines mount={SHADOW_ECONOMY_MOUNT} settlementName={name} tier={tier} rungs={[deskProse.arcaneMarket, deskProse.theocraticEconomy, deskProse.hiddenHouse]} />
+        </>
+      )}
+
+      {v.custom.views.length > 0 && (
+        <SectionFold head={`${LEDGER_HEADS['economics-custom-chains']} (${v.custom.active} active · ${v.custom.views.length - v.custom.active} unavailable)`} open={false} id="economics-custom-chains">
+          {/* A to Z by the printed name (the owner's word of 2026-12-12; E-76 point 3 (a)): a state orders nothing, it stays the clerk's word. */}
+          {orderByName(v.custom.views, (x) => x.chain.label).map(({ chain: c, presentation }, i) => {
+            const nodes = [c.resource, ...(c.processingInstitutions || []), ...((c.outputs || []).slice(0, 3))].filter(Boolean);
+            const reasons = presentation.reasons.slice(0, 3);
+            return (
+              <Entry key={c.chainId || i} name={<>{c.label} <span>✦</span></>} word={presentation.label}>
+                {nodes.length > 0 && <p>{nodes.map((n, j) => <React.Fragment key={j}>{j > 0 && <span> → </span>}<span className="lk-ledger-cap">{n}</span></React.Fragment>)}</p>}
+                <p>{reasons.length ? reasons.join(' ') : presentation.summary}{presentation.reasons.length > reasons.length ? ` +${presentation.reasons.length - reasons.length} more.` : ''}</p>
+              </Entry>
+            );
+          })}
+        </SectionFold>
+      )}
+
+      <LedgerCampaign flowDrift={flowDrift} tradeFlowRung={deskProse.tradeFlow} granary={v.granary} treasury={v.treasury} seasonRung={deskProse.granaryTile} />
+      <EconomyFreshnessNote settlement={s} variant="tallies" />
+    </Surface>
+  );
+}
+
+export default React.memo(EconomicsLedger);
+
+/**
+ * THE HEADS' NAMES (F3, the section list's second cut; the sixteenth chair's ruling of 2026-12-06: "an entry is the head's
+ * name without its figure"). Each section head's own name, keyed by its address: the head prints it (in the device's case,
+ * the section's figure after it where it has one) and the look's section list prints it alone. Declared last, so no line
+ * above it moved (the proseNumerics rows stay on line 213).
+ */
+export const LEDGER_HEADS = Object.freeze({
+  'economics-income': 'Income Sources',
+  'economics-trade': 'Trade Profile',
+  'economics-food': 'Food Security',
+  'economics-flows': 'Economic Flows',
+  'economics-shadow': 'Shadow Economy',
+  'economics-custom-chains': 'Custom Supply Chains',
+  'economics-live-trade': 'Live Trade Flow',
+});
+
+/**
+ * FIGURES, MIRRORED (LOOK MERGE 2): a flow card's income line after its "N%", by audience, as the live tab prints it
+ * (EconomicsTab.jsx :: EconomicFlowsSection): a players' page reads `PRINTED_FIGURE_WORDS.chainIncomeTail` from the live
+ * tab's one place, the owner's page keeps "% of income". The sign stays on the line that prints the figure, so the
+ * prose-numerics rows of that line stand as recorded. Declared last, so no line above it moved.
+ * @param {'player'|'owner'} offerAudience
+ */
+function incomeTailAfterSign(offerAudience) {
+  return offerAudience === 'player' ? PRINTED_FIGURE_WORDS.chainIncomeTail.replace(/^%/, '') : ' of income';
+}

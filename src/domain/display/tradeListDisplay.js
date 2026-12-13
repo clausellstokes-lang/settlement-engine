@@ -13,14 +13,17 @@
  *   3. a good on BOTH lists is an export (the export wins: the record produces it), so it leaves
  *      the imports;
  *   4. every item is filtered by its declaration through `filterDeclared` against the record's
- *      `factsOf` (the luxury class declares `tier: ≥ village`).
+ *      `factsOf` (the luxury class declares `tier: ≥ village`); an item that names a good is a luxury by the
+ *      goods' buckets (`luxuryRowOf`), an item that names none by its label.
  * Order is kept. Pure: no randomness, no clock, no write.
  *
  * @enforced-by tests/domain/display/tradeListDisplay.test.js
  */
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
-import { LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js';
+import { LUXURY_BAND, LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js';
+import { goodBucketOf } from '../../data/goodBuckets.js';
+import { goodsOfListName } from '../supply/supplyLaws.js';
 import { REVENUE_HOMES } from '../../data/revenueHomes.js';
 
 /** The stored trade marks → their kind. */
@@ -50,6 +53,20 @@ export function tradeMarkOf(raw) {
 }
 
 const LUXURY_BY_LABEL = new Map(LUXURY_CLASS.map((row) => [fold(row.text), row]));
+
+/**
+ * THE LUXURY BAND, KEYED BY GOOD (ENGINE STEP 5, unit 3; the chair's rulings of 21:18 UTC (E-139 point 3 (d)) and 22:06 UTC
+ * on 2026-12-12): an entry that names a good (the laws' `goodsOfListName`) carries the band where one of its goods is a
+ * luxury by the goods' buckets (`data/goodBuckets.js`); an entry that names no good, a stored town's old label, keeps
+ * today's label match (`LUXURY_CLASS`), so both forms are read.
+ * @param {string} label the item's label, its trade mark struck
+ * @returns {{ needs?: ReadonlyArray<string> } | null}
+ */
+function luxuryRowOf(label) {
+  const goods = goodsOfListName(label);
+  if (goods) return goods.some((g) => goodBucketOf(g) === 'luxury') ? { needs: LUXURY_BAND } : null;
+  return LUXURY_BY_LABEL.get(fold(label)) ?? null;
+}
 const NOT_A_GOOD_SET = new Set(NOT_A_GOOD.map(fold));
 
 /**
@@ -73,7 +90,7 @@ export function displayTradeList(list, settlement, options = {}) {
   });
   // The declared rows: a luxury item carries its band; every other item is a bare line.
   const declared = kept.map((raw) => {
-    const row = LUXURY_BY_LABEL.get(fold(tradeMarkOf(raw).label));
+    const row = luxuryRowOf(tradeMarkOf(raw).label);
     return row ? { text: raw, needs: row.needs } : raw;
   });
   return filterDeclared(declared, {

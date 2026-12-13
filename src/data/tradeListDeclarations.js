@@ -25,7 +25,8 @@
 
 /** @typedef {{ text: string, needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string> }} DeclaredLine */
 
-const LUXURY_BAND = Object.freeze(['tier: ≥ village']);
+/** The luxury band, also carried by an entry the goods' buckets mark a luxury (`tradeListDisplay.js :: luxuryRowOf`). */
+export const LUXURY_BAND = Object.freeze(['tier: ≥ village']);
 
 /** @type {ReadonlyArray<string>} */
 const LUXURY_LABELS = Object.freeze([

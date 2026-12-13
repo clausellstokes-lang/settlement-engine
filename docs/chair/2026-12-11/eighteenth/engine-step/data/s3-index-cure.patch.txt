@@ -1,0 +1,24 @@
+diff --git a/src/data/supplyGoods.js b/src/data/supplyGoods.js
+index 2e09996a8e..a58cf9bf44 100644
+--- a/src/data/supplyGoods.js
++++ b/src/data/supplyGoods.js
+@@ -561,14 +561,16 @@ const fold = (name) => String(name).trim().toLowerCase();
+ // and here the first written stands, so one bad edit cannot take down a page that reads the table.
+ /** @type {Map<string, readonly string[]>} */
+ const BY_NAME = new Map();
++// ENGINE STEP 3 (the chair, 20:05 UTC on 2026-12-12): a good's own printed name is indexed beside its names, so the one
++// name a written list carries resolves to that good; a printed name that would meet another good's is refused by the test.
+ for (const [key, entry] of Object.entries(SUPPLY_GOODS)) {
+-  for (const n of entry.names) if (!BY_NAME.has(fold(n))) BY_NAME.set(fold(n), Object.freeze([key]));
++  for (const n of [entry.name, ...entry.names]) if (!BY_NAME.has(fold(n))) BY_NAME.set(fold(n), Object.freeze([key]));
+ }
+ for (const [n, keys] of Object.entries(SUPPLY_COMPOUND_NAMES)) if (!BY_NAME.has(fold(n))) BY_NAME.set(fold(n), keys);
+ 
+ /**
+- * The goods a name of today's supply tables means, by key; null where it means none. Letter for letter, case and outer
+- * spaces aside.
++ * The goods a name of today's supply tables means, by key (a good's own printed name among them); null where it means
++ * none. Letter for letter, case and outer spaces aside.
+  * @param {string} name @returns {readonly string[] | null}
+  */
+ export function supplyGoodsOfName(name) {

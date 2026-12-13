@@ -36,6 +36,7 @@
  *      (components/new/EconomyFreshnessNote.jsx, the ONE rendering home) fed
  *      by economyFreshnessNote() below:
  *        - tabs/EconomicsTab.jsx   — the 'tallies' sentence
+ *        - organic/proving/EconomicsLedger.jsx — the same, in the Economics tab's proving twin (unrouted until the switch)
  *        - tabs/ServicesTab.jsx    — the 'catalog' sentence
  *        - tabs/InstitutionsTab.jsx — the 'catalog' sentence, over the same rows house by house (T1-14)
  *        - new/SummaryTab.jsx      — 'tallies', anchored under the SITUATION

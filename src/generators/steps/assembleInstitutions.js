@@ -23,7 +23,7 @@ import { pickVariant } from '../../kernel/proseHash.js';
 import { TERRAIN_DATA } from '../../data/geographyData.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { getBaseChance } from '../structuralValidator.js';
-import { getTerrainType } from '../terrainHelpers.js'; import { landWithholdsHouse } from '../../domain/landWithholding.js'; // B1(i) R24b: one line, so no cited line moves
+import { getTerrainType } from '../terrainHelpers.js'; import { landWithholdsHouse } from '../../domain/landWithholding.js'; import { depositWithholdsHouse } from '../../domain/supply/depositWithholding.js'; // B1(i) R24b: one line, so no cited line moves; ENGINE STEP 1 unit 2: the deposits (E-115 point 3 (g)), on the same line
 import { recordTrace } from '../../domain/trace.js';
 import { customDeps } from '../../lib/dependencyEngine.js';
 import { passesTierGate } from '../../domain/customContentSchema.js';
@@ -448,7 +448,7 @@ registerStep('assembleInstitutions', {
    * Can this non-required catalog row roll here, and at what chance? (`rowRoll`, at this row's density.)
    * @returns {{ baseChance: number, resourceMult: number, p: number, drawn: boolean } | null}
    */
-  const rollFor = (category, name, inst) => rowRoll(rowEnv, category, name, inst, institutions, densityFor(name)); const withheld = (name) => landWithholdsHouse({ terrainType: rowEnv.terrainType, tradeRoute: /** @type {string | null} */ (rowEnv.tradeRoute), nearbyResources: rowEnv.nativeNearbyResources }, name); // B1(i) R24b: THE LAND WITHHOLDS A HOUSE AFTER ITS DRAW: the roll is made exactly as before (the same draw, the same chance); a house this land withholds here (domain/landWithholding.js) is then not taken, so no other draw shifts (one line, so no cited line moves)
+  const rollFor = (category, name, inst) => rowRoll(rowEnv, category, name, inst, institutions, densityFor(name)); const withheldLand = { terrainType: rowEnv.terrainType, tradeRoute: /** @type {string | null} */ (rowEnv.tradeRoute), nearbyResources: rowEnv.nativeNearbyResources }; const withheld = (name) => landWithholdsHouse(withheldLand, name) || depositWithholdsHouse(withheldLand, name); // B1(i) R24b: THE LAND WITHHOLDS A HOUSE AFTER ITS DRAW: the roll is made exactly as before (the same draw, the same chance); a house this land withholds here (domain/landWithholding.js) is then not taken, so no other draw shifts (one line, so no cited line moves). ENGINE STEP 1 unit 2 (E-115 point 3 (g)): a house that wins a deposit none of whose grounds the native roster names, in any state, nor a stand-in, is withheld the same way on every terrain (domain/supply/depositWithholding.js)
 
   // THE WEIGHTED EXCLUSIVE GROUP (2026-09-30). A group used to go to whichever member the
   // catalog happened to list first: the first roll that succeeded took it and every later
