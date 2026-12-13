@@ -8179,3 +8179,52 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 5. FOR THE OWNER, TOLD at 23:31 UTC, each his to reverse: his two sentences built; the veil's proof whole; beside
     the sign-in's guarantee, one optional tightening the chair recommends, NOT BUILT (N-97 point 2 (a)); the engine
     step's part (c) not built (N-98 point 2 (c)).
+
+- **N-100 THE COUNT OF SEATS IS TEN; THE SIGN-IN'S CHECK NARROWED, ORDERED; S5 DOES NOT STAND: ONE FIND (written 23:58
+  UTC on 2026-12-13).**
+  - 1. **THE OWNER'S WORD of 23:36 UTC on 2026-12-13: THE COUNT OF SEATS IS TEN AND NO MORE.** The six of N-1 point 2
+    and of every later entry is overtaken. A reader's helpers stay part of the count. THE METER, NOT THE COUNT, IS THE
+    LIMIT: the chair's two lines stand (N-45 point 3). Where COMMON or a start file says six, read ten.
+  - 2. **THE OWNER'S WORD of 23:35 UTC on 2026-12-13 ("do it", of the tightening N-97 point 2 (a) named and did not
+    build): THE APP'S OWN CHECK IS NARROWED BY ONE CONDITION**, so that the guarantee, A PERSON IS ONLY EVER SENT ON
+    TO A PAGE OF THIS SITE, rests on the check itself. SIGNIN 19 BRIEFED (`prompts/START-SIGNIN-19.txt`), by pointer
+    and by guarantee, the particulars by message alone: measured first, red first, it narrows and widens nothing. THE
+    CHAIR READS THE CURE AT ITS PUSH AND NO READER SEAT FOLLOWS IT. Its second unit: the joined tree merged into the
+    sign-in's lane, the four files of the join's measure resolved by the lane's own builder (the lane's unit 6).
+    - (a) MERGE 11 WAITS FOR SIGNIN 19'S CLOSE, at the tip the chair then names: N-97 point 3 amended. THE CHAIR'S
+      SLIP, SAID BY NAME: it named the sign-in's lane to the joiner without reading that lane's own plan for meeting
+      the join. THE PRACTICE FROM HERE: before a lane is named to the joiner, its STATE's plan for the join is read.
+  - 3. **S5, READ BY CURES CHECK 2, CLOSED `READ bb3d652674bf` at 23:49 UTC on 2026-12-13: DOES NOT STAND: ONE FIND**,
+    said to the chair by message at 23:44 UTC. Its steps (i) to (iii) STAND: the three kinds on cases of its own, red
+    first shown, the four plants, the owner's table, the cost row, the hash. Of the chair's three questions: one NAMED
+    (over-withholding, no leak), one STANDS, one is the find's own row.
+    - (a) RULED BY MESSAGE: CURED BEFORE RELEASE (the bar's first kind): THE RULE OF N-84 MADE EXACT, nothing beyond
+      the find. The reader's word on the ruling: its own words would have closed every row; the rule as built read
+      otherwise. SERVER-VEIL 28 BRIEFED (`prompts/START-SERVER-VEIL-28.txt`), by pointer and by guarantee.
+    - (b) THE CURE IS READ ONCE, WITHIN ITS OWN LINES: by the same reader, woken for that alone, if its line allows;
+      else by the chair. THE VEIL'S MIGRATION STAYS OFF THE OWNER'S CHECKLIST; THE VEIL'S LANES ARE NOT NAMED TO THE
+      JOINER.
+    - (c) NAMED, NOT BUILT: a person's id minted before the first cure is not reached by the rule (the chair's word of
+      20:36 UTC to the builder, that the rule would reach it, corrected by name; N-99 point 2 (c) stands).
+  - 4. SEATED at 23:38 UTC on 2026-12-13, the seventh and eighth places: JOIN CURES 3,
+    `session_01FbPLbbU2ihLG39ZxgZVbVH`, and PEOPLE VOICES 1, `session_01FbPLbesKmEaFMgwRL7C7BV`, each on a new lane
+    cut at the fifth join's tip `739d33936a9d`.
+    - (a) JOIN CURES 3: unit 1 PUSHED `f3e4cebf51`: all five doubles were a tab and its proving twin, so no stop;
+      twelve of twelve. Unit 2 in its hook.
+    - (b) PEOPLE VOICES 1: the tabs' lane merged first and alone (`9d1c9ad04a88`, no conflict). UNIT 1 MEASURED
+      (`e2bdda29d463`): THE ROOTS ARE HELD BY WAY (A): one keyed function over facts fixed at birth, a family draws
+      once, NO BIRTH MOVES, NOTHING STORED; way (B) is not needed. THE MIX'S TABLE AND SIX CARDS SENT TO THE OWNER at
+      23:57 UTC on 2026-12-13; the tuning SIGNED by the chair, his to strike. ONE BOUND ADDED BY THE CHAIR (N-96 point
+      2 (c)): "AS A CHILD" IS SAID ONLY OF ONE WHO CAME AT TWELVE OR UNDER BY THE STORED AGE. The printed dossier's
+      line: NAMED, NOT BUILT (N-96 point 2 (f)). Its one red at the base (`voicePlan`, one case) is classed by cause
+      in one line: of the births that moved, it is held for the join's one signing; of the voices' own rule, it is the
+      seat's.
+  - 5. CLOSED AT ITS LINE: PLAIN BUILD 1, `BUILT 84757e85e4` (23:48 UTC on 2026-12-13): unit 4 in part, units 5 to 7
+    left; its stops are ruled with its successor's brief in the next entry. DOORS 28: X6 PUSHED `ce53ca99e5f9`, read
+    by the chair: with the Realm closed the picker's line names no closed thing and gains nothing.
+  - 6. FIFTH JOIN 3: THE ONE SET OF RUNS, DONE (STATE at `32881c5643`); merges 9 and 10 next, 11 waits (point 2 (a)).
+    Its table of the reds NAMED BY NO TABLE is JOIN CURES 3's unit 4; the births that moved stay held for the join's
+    one signing.
+  - 7. THE PLACES once this entry stands: SIGNIN 19 the seventh, SERVER-VEIL 28 the eighth, PLAIN MEASURE 2 the ninth
+    (briefed, N-97 point 4); the tenth is PLAIN BUILD 1's successor. Six run beside them: the joiner; the engine
+    cure's, the staple's and the doors' builders; the join's cures'; the voices'.

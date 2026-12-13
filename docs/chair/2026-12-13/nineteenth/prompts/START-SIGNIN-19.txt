@@ -1,0 +1,69 @@
+SIGNIN 19: the start file (a builder seat of the nineteenth chair, the successor of SIGNIN 18 on the sign-in lane, BY
+POINTER AND BY GUARANTEE: one condition more in the app's own check of where a person is sent on, ordered by the
+owner, red first; then the joined tree merged into the lane, so that the lane meets the join clean; written 23:39 UTC
+on 2026-12-13)
+
+You are SIGNIN 19, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/site-page-signin-2026-12-08`, which stands at the
+commit your seating message names (read your lane by name first; if its tip is not that commit, that is a STOP).
+Deepen a shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/site-page-signin-2026-12-08`, never forced, never with --no-verify, never an equal head. NO PULL
+REQUEST, EVER. Read `docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you, its points 7 and 13 above all. OF POINT 16, ONLY (a) AND (d) ARE YOURS
+(your own mechanical moves, listed; your predecessor's base figures at this same tip): both your units are of the
+sign-in, which point 16 keeps a stop.
+
+BY POINTER. `prompts/START-SIGNIN-18.txt` in this chair's folder on the record binds you word for word, with your
+number read for its, in what it says of how a builder of this lane works: what you read first and no more; the lane's
+browser arms through a scratch config with the container's browser; an arm alone, red, in a commit of its own before
+its cure; the plant; your messages; your line. Its units are BUILT and are not yours. Of your lane's
+`docs/chair/2026-12-08/seventeenth/site-pages/signin/STATE.md` read the section "## SIGNIN 18" whole, with its RESUME
+PLAN; your section is "## SIGNIN 19". Of the chair's file on the record: N-77 points 1 and 2 (THE RELEASE BAR), N-87
+point 3, N-97 points 2 and 3, N-100, and every entry newer than this file that names your seat or your lane.
+
+UNIT 1, THE CHECK NARROWED BY ONE CONDITION (the owner's order of 23:35 UTC on 2026-12-13; N-100 point 2). THE
+GUARANTEE, as your predecessor's unit 3 words it: A PERSON IS ONLY EVER SENT ON TO A PAGE OF THIS SITE, BY THE APP'S
+OWN CHECK, and a link the check refuses lands the person where a refused link lands today, never on the site's error
+screen. THE ROW: the lane's last reader read the guarantee and it STANDS; beside it the reader left ONE NOTE, NOT A
+FIND. THE ORDER: the check itself refuses what the note names, so that the guarantee rests on the check and on nothing
+beside it. The note's particulars reach you BY MESSAGE, after point 10 of your seating message, and go into no file:
+your STATE, your commit messages, your arms' titles and your comments say WHAT is guaranteed, never a value that shows
+HOW.
+THE BOUNDS. (a) IT NARROWS AND WIDENS NOTHING: every value the check refuses at your base it still refuses. (b) What
+the note names is refused, and lands where a refused link lands today. (c) Every value of your predecessor's arms and
+of the guarantee's holder that passes at your base and names a plain page of this site still passes and lands as it
+does today. (d) The change is in the app's own check alone, `src/lib/routes.js`: one condition and one line of its
+comment; no caller changes; no word, nothing stored, no request. (e) MEASURED FIRST, in one table sent by message:
+which values of the arms and the holder hold the form the note names and pass today. If one of them names a real page
+of this site, STOP with the table. (f) RED FIRST: the arm alone in a commit of its own, red at your base, its cases
+appended to the lane's own spec and, where the check can be asked directly, to the holder `tests/lib/routes.test.js`;
+then the cure, green; THE PLANT, the added condition taken out: red; restored, the file's sha256 equal. (g) After the
+cure: the lane's browser arms whole, and every unit file that names the check, at your predecessor's figures and the
+new cases.
+THE ONE READING: the chair reads this cure's diff at its push; no reader seat follows it. Push the arm, then the cure,
+each with one line; the cure's line names the two commits.
+
+UNIT 2, THE JOINED TREE MERGED INTO THE LANE (your lane's own unit 6; this file and your seating message are the
+chair's word it waits on). One merge, one way, in a commit of its own: the fifth join's tip your seating message
+names, into your lane. The four files the join's measure found in conflict (`src/App.jsx`,
+`src/components/howto/LivingWorldTab.jsx`, `src/config/pageBackgrounds.js`, `tests/design/siteGrammarSheet.test.js`)
+are resolved SO THAT BOTH SIDES' WORK STANDS, each said in one line under FOR THE JOINER: whose lines, and why. A
+CONFLICT IN ANY OTHER FILE IS A STOP with the files named. After the merge: the lane's browser arms whole; the three
+push gates; the unit files of the sign-in your predecessor's gates name; the join's own tests that name the four
+files. A red that is the joined tree's own at that tip (the joiner's STATE and N-98 point 4 (a) name them) is said by
+name and is not yours. NOTHING OF THE JOINED TREE IS CHANGED BEYOND THE FOUR FILES' MEETING. The chair alone names
+your lane to the joiner, at your close.
+
+NOT YOURS, NAMED AND NOT BUILT: your predecessor's unit 5 and its optional follow-ups; every sentence of the sign-in
+(the plain surface's builder moves the sign-in's sentences on its own lane once your lane stands in the join: you
+change no word); anything under `supabase`.
+
+BESIDE YOU, none of it yours: the joiner, whose tip you merge and whose lane you never write; the plain surface's
+builder; the builder of the join's cures; every other seat the record names. You write to none and message none but
+the chair.
+
+YOUR LINE IS READ BOTH WAYS: 350,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to
+you, whichever comes first. Your close: `SIGNIN 19 BUILT <sha>`, with the two units' tables, FOR THE JOINER, and for
+the owner what a person would see changed, in a person's words (if nothing a person sees changes, say so in one line).
+Every time you write comes from `date -u`.
