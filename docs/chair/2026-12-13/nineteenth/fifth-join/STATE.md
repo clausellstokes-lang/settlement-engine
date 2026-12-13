@@ -84,7 +84,8 @@ Each run through `scripts/gate-tail.sh` to its own log, one heavy run at a time.
 |---|---|---|---|
 | `npm run build` | exit 0 | exit 0 | |
 | `VERIFY_DIST=1` on `tests/build` (74 files) | 6 red: engineBundleReplay 3, engineServiceCore 1, engineServiceStoreParity 4, generationWorkerLazy 1, tableClerkLazy 1, vendorPdfLazy 4 (the three first-paint budgets and the engine chunk's size) | 7 red: the base's six, the same arms, and | `vendorPdfLazy` ONE ARM MORE, the goods roster: `src/domain/supply/supplyTownInputs.js` is a goods consumer absent from the roster in `src/domain/goods.schema.js`: THE SUPPLY ACCOUNT'S (its file; not named by any record read). `landingFixtureFreshness` 2: the landing page's fixture is a town the engine no longer generates at seed lf-033: THE TRUNK'S ENGINE STEP ("For the joiner" row 31: every frozen town taken again after it), held for the one signing |
-| the directories | later in this table | | |
+| `tests/lint` whole (240 files), 17:50 to 18:12 UTC | the measure's partial base holds 6 of its reds | 24 files red, 54 tests (3,411 green, 16 skipped) | being classed: each red file not in the base's partial list run alone at the base |
+| the other directories | later in this table | | |
 
 ## THE FIGURES MOVED
 
