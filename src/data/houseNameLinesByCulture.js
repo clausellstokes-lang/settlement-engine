@@ -19,6 +19,86 @@ const twin = (re, text) => Object.freeze({ re, lines: Object.freeze([Object.free
 
 /** @type {Readonly<Record<string, ReadonlyArray<import('../domain/display/churchLinesElsewhere.js').PhraseTwin>>>} */
 export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
+  east_asian: Object.freeze([
+    // Weekly market
+    twin(/\ba weekly sale of local goods\b/g, 'a sale of local goods every fifth day'),
+    twin(/\bA weekly sale of local goods\b/g, 'A sale of local goods every fifth day'),
+    twin(/\bthe heartbeat of the week\b/g, 'the heartbeat of the five-day round'),
+    twin(/\bThe heartbeat of the week\b/g, 'The heartbeat of the five-day round'),
+    twin(/\beconomic heartbeat of the week\b/g, 'economic heartbeat of the five-day round'),
+    twin(/\bEconomic heartbeat of the week\b/g, 'Economic heartbeat of the five-day round'),
+    // International trade center
+    twin(/\binternational merchant representatives\b/g, 'foreign merchants\' representatives'),
+    twin(/\bInternational merchant representatives\b/g, 'Foreign merchants\' representatives'),
+    // Taverns (5-20)
+    twin(/\bmost taverns\b/g, 'most wine houses'),
+    twin(/\bMost taverns\b/g, 'Most wine houses'),
+    // Lord's reeve
+    twin(/\bdistant lord\b/g, 'distant proprietor'),
+    twin(/\bDistant lord\b/g, 'Distant proprietor'),
+    twin(/\ba lord who never visits\b/g, 'a proprietor who never visits'),
+    twin(/\bA lord who never visits\b/g, 'A proprietor who never visits'),
+    // Lord's steward
+    twin(/\ba lord's (agent|steward)\b/g, 'a proprietor\'s $1'),
+    twin(/\bA lord's (agent|steward)\b/g, 'A proprietor\'s $1'),
+    twin(/\bthe lord's\b/g, 'the proprietor\'s'),
+    twin(/\bThe lord's\b/g, 'The proprietor\'s'),
+    twin(/\bthe lord\b/g, 'the proprietor'),
+    twin(/\bThe lord\b/g, 'The proprietor'),
+    twin(/\bthe noble's will\b/g, 'the proprietor\'s will'),
+    twin(/\bThe noble's will\b/g, 'The proprietor\'s will'),
+    twin(/\bnoble authority\b/g, 'the proprietor\'s authority'),
+    twin(/\bNoble authority\b/g, 'The proprietor\'s authority'),
+    // Lord's appointee
+    twin(/\ba lord's appointed official\b/g, 'an official the court appointed'),
+    twin(/\bA lord's appointed official\b/g, 'An official the court appointed'),
+    twin(/\bnoble authority\b/g, 'the court\'s authority'),
+    twin(/\bNoble authority\b/g, 'The court\'s authority'),
+    twin(/\bwhose noble warrant\b/g, 'whose warrant from the court'),
+    twin(/\bWhose noble warrant\b/g, 'Whose warrant from the court'),
+    twin(/\brents and taxes owed to the lord\b/g, 'taxes and dues owed to the court'),
+    twin(/\bRents and taxes owed to the lord\b/g, 'Taxes and dues owed to the court'),
+    twin(/\bthe lord's\b/g, 'the court\'s'),
+    twin(/\bThe lord's\b/g, 'The court\'s'),
+    // Noble governor
+    twin(/\ba governor appointed by king or duke\b/g, 'a prefect appointed by the court'),
+    twin(/\bA governor appointed by king or duke\b/g, 'A prefect appointed by the court'),
+    twin(/\ba royal or ducal appointee\b/g, 'a prefect sent by the court'),
+    twin(/\bA royal or ducal appointee\b/g, 'A prefect sent by the court'),
+    twin(/\bthe city (operates|runs) as a noble fief\b/g, 'the city $1 as a prefecture of the realm'),
+    twin(/\bThe city (operates|runs) as a noble fief\b/g, 'The city $1 as a prefecture of the realm'),
+    twin(/\bthe city being worked as a noble's fief\b/g, 'the city being worked as a prefecture of the realm'),
+    twin(/\bThe city being worked as a noble's fief\b/g, 'The city being worked as a prefecture of the realm'),
+    twin(/^noble administration$/g, 'prefectural administration'),
+    twin(/^Noble administration$/g, 'Prefectural administration'),
+    twin(/\bthe crown or great noble house\b/g, 'the court'),
+    twin(/\bThe crown or great noble house\b/g, 'The court'),
+    twin(/\bnoble court circles\b/g, 'the circles of the court\'s officials'),
+    twin(/\bNoble court circles\b/g, 'The circles of the court\'s officials'),
+    twin(/^noble patronage\b/g, 'the prefect\'s patronage'),
+    twin(/^Noble patronage\b/g, 'The prefect\'s patronage'),
+    // Town council
+    twin(/\ba council of prominent citizens\b/g, 'a council of the town\'s elders'),
+    twin(/\bA council of prominent citizens\b/g, 'A council of the town\'s elders'),
+    twin(/\ba loose council of leading citizens\b/g, 'a loose council of the town\'s leading elders'),
+    twin(/\bA loose council of leading citizens\b/g, 'A loose council of the town\'s leading elders'),
+    // Mayor and council
+    twin(/\ba mayor and council\b/g, 'the ward heads in council'),
+    twin(/\bA mayor and council\b/g, 'The ward heads in council'),
+    // Royal seat
+    twin(/^royal audience$/g, 'audience at court'),
+    twin(/^Royal audience$/g, 'Audience at court'),
+    twin(/\ba royal governor\b/g, 'a governor of the court'),
+    twin(/\bA royal governor\b/g, 'A governor of the court'),
+    twin(/\broyal administration\b/g, 'the court\'s administration'),
+    twin(/\bRoyal administration\b/g, 'The court\'s administration'),
+    // Palace/government complex
+    twin(/^royal audiences$/g, 'audiences at court'),
+    twin(/^Royal audiences$/g, 'Audiences at court'),
+    // Citizen militia
+    twin(/\barmed citizen response\b/g, 'armed villagers\' response'),
+    twin(/\bArmed citizen response\b/g, 'Armed villagers\' response'),
+  ]),
   south_asian: Object.freeze([
     // International trade center
     twin(/\binternational merchant representatives\b/g, 'foreign merchants\' representatives'),

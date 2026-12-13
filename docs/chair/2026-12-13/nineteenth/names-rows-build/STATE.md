@@ -7,7 +7,7 @@
   `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-ROWS-BUILD-1.txt` on the record at `3d6693f6de90`, its sha256
   `fd5f676b...2c57` matched. COMMON-NINETEENTH, START-NAMES-BUILD-1 and -2, the names' STATE at the base, and N-17 to
   N-23 read whole where the start file names them.
-- **Written:** 09:56 UTC on 2026-12-13 (STEP 1; unit 3; unit 5, the South-Asian-inspired).
+- **Written:** 10:14 UTC on 2026-12-13 (STEP 1; unit 3; unit 5, the South-Asian- and East-Asian-inspired).
 
 ## THE FILES THAT ARE MINE (the start file)
 
@@ -143,28 +143,149 @@ FOR THE CULTURES' LANE (the honorific a built row's face wants, the reader's, ol
 | the workhouse master | Workhouse Master | Labour-House Master |
 
 
+### THE EAST-ASIAN-INSPIRED (built 10:01 to 10:13 UTC)
+
+BUILT: 23 rows, 9 role words, 72 line twins (the reader's phrases, each for both cases of its first letter, since its own
+tool read them so). WAITING: the leaf's test (Alehouse, Ale house, the three Parish churches); ON THEIR LINES: Market
+square, Multiple market squares, Coaching inn, Burial grounds and charnel house ("charnel", "bones": CULTURE NAMES MEASURE
+1's old words for that row), Bardic college, Gladiatorial school, Colosseum/arena; BY A WALKER (the STOP of 09:57 UTC
+covers them): Black market bazaar (its twin "a permanent underground market" and its name "Black market quarter" name
+things undeclared), Inns and taverns (district) ("Inns and wine houses (district)", the same), Brothel (red light district)
+("Brothel (pleasure quarter)"). FACES THAT WAIT: the alewife, the coaching-inn keeper, the lanista with their houses; the
+castellan, the doge, the horse-coper follow no renamed house. The aqueduct (N-20 point 11 (d)) is RULED as printed today
+and needs no row.
+
+FOR THE CHAIR, A TWIN'S REACH: the reader wrote its phrases for one house each; the seam's lines file is keyed by culture
+alone, so a phrase reads every line a town of the culture prints. Over the catalogue's lines every South-Asian- and
+East-Asian-inspired twin touches its own house alone, save "the lord" and "the lord's" (the Lord's steward's), which also
+read the Lord's appointee's, the Weekly market's and the Village reeve's lines ("the lord" to "the proprietor"). In the field
+no line outside the renamed houses moved by them.
+
+PROOF (10:05 to 10:09 UTC): the named nine files 235 of 235 (both walkers green with the three rows waiting). RED AT THE
+DATA OF `d82e50ee9f`: 4 red of 123. PLANTS: one twin out ("A governor appointed by king or duke"): 1 red; one role word out
+("the governor"): 1 red; the house not withheld: 90 red. Each plant out, the four files' sha256 equal.
+
+THE FIELD (10:09 to 10:12 UTC), the same plan, base `41a27bbe1109` against this commit: 0 lines move outside South-Asian-
+and East-Asian-inspired towns; the South-Asian-inspired as at `d82e50ee9f`; in 12 East-Asian-inspired towns 233 lines move
+(Systems/Institutions 38, Systems/Services 45, Systems/Power 29, Print/Institutions 42, Print/Notable NPCs 18, World/NPCs 22,
+World/Relationships 17, the rest 22). LINES THAT WOULD DENY A NEW NAME: 72, on the sites that do not yet follow the seam and
+in faction labels ("first of Noble Governorship"): FOR THE JOIN.
+
+| stored house | old (printed today) | new |
+|---|---|---|
+| Annual fair | Annual fair | Temple fair |
+| Major annual fairs | Major annual fairs | Temple fairs |
+| International trade center | International trade center | Office of foreign trade |
+| Access to parish church | Access to a house of worship | Access to a temple |
+| Parish church | House of worship | Temple |
+| Mayor and council | Mayor and council | Council of ward heads |
+| Workhouse | Workhouse | Labour house |
+| Citizen militia | Citizen militia | Village militia |
+| Free company hall | Free company hall | Mercenary hall |
+| Rookery | Rookery | Message loft |
+| Red light district | Red light district | Pleasure quarter |
+| Weekly market | Weekly market | Five-day market |
+| Taverns (5-20) | Taverns | Wine houses |
+| Caravanserai | Caravanserai | Merchants' hostel |
+| City granaries | City granaries | Charity granaries |
+| State granary complex | State granary complex | Ever-normal granaries |
+| Lord's reeve | Lord's overseer | Estate overseer |
+| Lord's steward | Lord's steward | Estate steward |
+| Lord's appointee | Lord's appointee | County office |
+| Noble governor | Noble governor | Prefecture |
+| Town council | Town council | Council of elders |
+| Royal seat | Royal seat | Palace city |
+| Palace/government complex | Palace/government complex | Imperial city |
+
+Role words (the card's title): "the caravanserai keeper" to "the hostel keeper"; "the exchange master" to "the trade commissioner"; "the first councillor" to "the senior elder"; "the governor" to "the prefect"; "the lord's appointee" to "the county magistrate"; "the mayor" to "the chief ward head"; "the rookery boss" to "the loft boss"; "the tavern keeper" to "the wine-house keeper"; "the workhouse master" to "the labour-house master".
+
+Lines (a stored fragment, as printed in a town of the culture): "a weekly sale of local goods" to "a sale of local goods every fifth day"; "A weekly sale of local goods" to "A sale of local goods every fifth day"; "the heartbeat of the week" to "the heartbeat of the five-day round"; "The heartbeat of the week" to "The heartbeat of the five-day round"; "economic heartbeat of the week" to "economic heartbeat of the five-day round"; "Economic heartbeat of the week" to "Economic heartbeat of the five-day round"; "international merchant representatives" to "foreign merchants' representatives"; "International merchant representatives" to "Foreign merchants' representatives"; "most taverns" to "most wine houses"; "Most taverns" to "Most wine houses"; "distant lord" to "distant proprietor"; "Distant lord" to "Distant proprietor"; "a lord who never visits" to "a proprietor who never visits"; "A lord who never visits" to "A proprietor who never visits"; "a lord's (agent|steward)" to "a proprietor's $1"; "A lord's (agent|steward)" to "A proprietor's $1"; "the lord's" to "the proprietor's"; "The lord's" to "The proprietor's"; "the lord" to "the proprietor"; "The lord" to "The proprietor"; "the noble's will" to "the proprietor's will"; "The noble's will" to "The proprietor's will"; "noble authority" to "the proprietor's authority"; "Noble authority" to "The proprietor's authority"; "a lord's appointed official" to "an official the court appointed"; "A lord's appointed official" to "An official the court appointed"; "noble authority" to "the court's authority"; "Noble authority" to "The court's authority"; "whose noble warrant" to "whose warrant from the court"; "Whose noble warrant" to "Whose warrant from the court"; "rents and taxes owed to the lord" to "taxes and dues owed to the court"; "Rents and taxes owed to the lord" to "Taxes and dues owed to the court"; "the lord's" to "the court's"; "The lord's" to "The court's"; "a governor appointed by king or duke" to "a prefect appointed by the court"; "A governor appointed by king or duke" to "A prefect appointed by the court"; "a royal or ducal appointee" to "a prefect sent by the court"; "A royal or ducal appointee" to "A prefect sent by the court"; "the city (operates|runs) as a noble fief" to "the city $1 as a prefecture of the realm"; "The city (operates|runs) as a noble fief" to "The city $1 as a prefecture of the realm"; "the city being worked as a noble's fief" to "the city being worked as a prefecture of the realm"; "The city being worked as a noble's fief" to "The city being worked as a prefecture of the realm"; "noble administration" to "prefectural administration"; "Noble administration" to "Prefectural administration"; "the crown or great noble house" to "the court"; "The crown or great noble house" to "The court"; "noble court circles" to "the circles of the court's officials"; "Noble court circles" to "The circles of the court's officials"; "noble patronage" to "the prefect's patronage"; "Noble patronage" to "The prefect's patronage"; "a council of prominent citizens" to "a council of the town's elders"; "A council of prominent citizens" to "A council of the town's elders"; "a loose council of leading citizens" to "a loose council of the town's leading elders"; "A loose council of leading citizens" to "A loose council of the town's leading elders"; "a mayor and council" to "the ward heads in council"; "A mayor and council" to "The ward heads in council"; "royal audience" to "audience at court"; "Royal audience" to "Audience at court"; "a royal governor" to "a governor of the court"; "A royal governor" to "A governor of the court"; "royal administration" to "the court's administration"; "Royal administration" to "The court's administration"; "royal audiences" to "audiences at court"; "Royal audiences" to "Audiences at court"; "armed citizen response" to "armed villagers' response"; "Armed citizen response" to "Armed villagers' response".
+
+FOR THE CULTURES' LANE (the honorific a built row's face wants, the reader's, old beside new; not mine to write):
+
+| face | honorific today | the reader's |
+|---|---|---|
+| the caravanserai keeper | Caravanserai Keeper | Hostel Keeper |
+| the exchange master | Exchange Master | Trade Commissioner |
+| the first councillor | First Councillor | Elder |
+| the governor | Governor | Prefect |
+| the lord's appointee | Bailiff | County Magistrate |
+| the mayor | Mayor | Ward Head |
+| the tavern keeper | Taverner | Wine-House Keeper |
+| the workhouse master | Workhouse Master | Labour-House Master |
+
+
 ## VISIBLE WORDS CHANGED (old beside new), culture by culture
 
 The tables under each culture above; all of it the owner's to strike.
 
 ## FOR THE JOIN
 
-- Every proof of unit 5 to run again when the callers are whole: the cultures' red-first tests and the guarantee's test of
-  this lane; the field over the 120 births. At this base 33 sites do not yet follow the seam: there a new name does not
-  print.
+- Every proof of unit 5 runs again when the callers are whole: `houseNameCellsWhole.test.js`, `houseNameRowsFive.test.js`,
+  both walkers, the leaf's, the guarantee's, the seam's, the six surfaces', the scan; and THE FIELD over the 120 births,
+  where the lines that would deny a new name (265 South-Asian-inspired, 72 East-Asian-inspired at this lane's tip) must
+  fall to the stored sentences and the honorifics alone.
+- At this base 33 sites do not yet follow the seam: there a new name does not print (Economics' and the print's service
+  lists, the Defense lists, the Crisis rows, among them).
+- The join merges a data file the callers' lane does not touch: `houseNameCells.data.js` keeps one line per catalogue
+  name; a house the staple lane adds joins it as a line, or CN-2's test reds, by design.
 
 ## FOR THE CULTURES' LANE
 
-None yet.
+The honorific tables under each culture above (the reader's, old beside new). Not written by me.
 
 ## FOR THE CHAIR'S SIGNING
 
-None yet.
+No golden, pin or stored figure moved red on this lane in the tests I ran: the 72 test files that name a culture of the
+five, run at the South-Asian commit, red only where the base is red, case for case. The joiner's whole-directory run is
+the count. TO BE RULED: (1) the leaf's test N-8 point 4 (c) against rows that print one name at two tiers (STOP of about
+09:21 UTC); (2) the two walkers against a house's own name of three words or more that names a thing, and one twin line
+(STOP of 09:57 UTC); (3) the reach of a culture's twin beyond its house (the East-Asian "the lord").
 
 ## THE CHAIR'S ENTRIES READ SINCE SEATING
 
-None newer than N-23 (the record at `3d6693f6de90`, read at 09:12 UTC).
+The record read at 09:12 UTC, and at 10:13 UTC at `037c1f395efa` (N-24 to N-27). N-26 point 3 (the collision STOP):
+the leaf's case N-8 point 4 (c) is NARROWED BY THIS LANE, in a commit of its own with a dated note: two rows print one
+name in one culture only where they are rungs of one family (`INSTITUTION_FAMILIES`) and no tier's shelf holds both; its
+first half stands whole; then the waiting pairs print, each with the guarantee; the cremation rungs still wait. N-27
+point 6 (the walkers' STOP): the walkers' reading of the three files is NAMES BUILD 3's unit; this lane holds every row
+they refuse as WAITING and goes on; (f) the twins for the ruled rows that wait on their lines are owed as one proposal.
+Neither is built: each would cross my line (below).
 
-## RESUME PLAN (09:23 UTC)
+## RESUME PLAN (written at the close, 10:14 UTC)
 
-PUSHED: STEP 1, unit 3, unit 5's South-Asian-inspired rows. Next: the East-Asian-inspired.
+PUSHED at the close: STEP 1; unit 3; unit 5's South-Asian- and East-Asian-inspired rows. The remote equals the head.
+Nothing is unpushed. A successor starts here alone:
+
+1. `npm ci`. Read COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-1 (it binds you with START-NAMES-BUILD-1 and -2), this STATE,
+   and every chair entry newer than N-23 that names this seat or the names' lanes (N-26 point 3 and N-27 point 6 above,
+   and any newer). FIRST, N-26 POINT 3: in `tests/domain/display/churchLinesElsewhere.test.js`, the case "N-8 point 4 (c)",
+   the clause "two rows never print one name in one culture" narrowed to rungs of one catalogue family that no tier's
+   shelf holds both, a commit of its own with a dated note naming N-26 point 3, red first with a plant (a pair of two
+   families, or a pair one tier holds, still reds). THEN the waiting pairs leave `WAITING` (the reason `LEAF_TEST`) in the
+   cultures built, their cells into the door's table, with their faces (the alewife) and their lines read; the Alehouse
+   pair's lines carry "ale" and "brew" (CULTURE NAMES MEASURE 1's old words): a pair whose lines stick waits ON ITS LINES.
+2. THE NEXT CULTURES, one a commit, in this order: the Arabic-, the Mesoamerican-, the Steppe-inspired. For each:
+   (a) take the culture out of `NOT_YET_BUILT`; (b) add to `src/data/houseNamesByCulture.js` its NEW and RULED cells as the
+   data file declares them (`HOUSE_NAME_CELLS`, which already holds N-20 point 11 (b) and (j)), save those waiting; (c) add
+   to `src/data/houseNameLinesByCulture.js` HOUSE NAMES MEASURE 3's `LINE_TWINS[culture]` for the built rows (its
+   `tools/hn3-proposals.mjs` on `lane/house-names-measure-3-2026-12-13` at `fdc6cbcc8bd5`), each phrase written twice,
+   for each case of its first letter, with the replacement's first letter in the same case, and the flag `g`; (d) add to
+   `src/data/houseRoleWordsByCulture.js` each NEW or RULED face of the reader's `TABLE-2.tsv` whose title changes and
+   whose houses include a built row of the culture and none that waits (Steppe: "the great khan" to "the khan"); (e) in
+   the data file, `LINE_OLD_WORDS[culture]` (the union of the reader's phrases for a NEW row; CULTURE NAMES MEASURE 1's
+   `OLD_WORDS` for a RULED row) and `ROLE_WORDS_SHOWN[culture]`. Rows that wait, by this lane's measure at `d82e50ee9f`:
+   ON THEIR LINES, Arabic: Market square, Multiple market squares, Coaching inn, Burial grounds and charnel house, Cathedral
+   (10,000+ only), Great cathedral, Bardic college, Gladiatorial school, Colosseum/arena; Mesoamerican: Market square,
+   Multiple market squares, Vintner, Burial grounds and charnel house, Bardic college, Gladiatorial school,
+   Colosseum/arena, and the Shipyard (N-20 point 11 (d)); Steppe: Coaching inn, Burial grounds and charnel house, Cathedral
+   (10,000+ only), Great cathedral, Bardic college, Gladiatorial school, Colosseum/arena. BY A WALKER: run both walkers;
+   a name or twin they refuse waits with the reason `WALKER` (likely: a name of three words or more that names a thing,
+   such as "Great black market", "Water channels and cisterns", "Chief judges' courts").
+   (f) Proof: the named nine files green; red at the previous commit's data; plants (a twin out, a role word out, the
+   house not withheld) red, sha256 equal; THE FIELD: the plan of 120 births (above), `sab-render.mjs` from a base worktree
+   outside the repository at `41a27bbe1109` with `node_modules` linked, and from the repository, compared as a multiset of
+   printed lines per view; and the lines that would deny a new name, counted.
+3. OWED TO THE CHAIR, as one proposal in a table: twins for the ruled rows that wait on their lines (the stuck lines are
+   listed by re-running the lines read: every line of the house, each through the leaf in a town of the culture, tested
+   against its old word); the words are proposals and print only when ruled.

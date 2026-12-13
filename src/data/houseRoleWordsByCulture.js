@@ -18,6 +18,17 @@
  * @type {Readonly<Record<string, Readonly<Record<string, TitleCell | Readonly<{ male: TitleCell, female: TitleCell }>>>>>}
  */
 export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
+  east_asian: Object.freeze({
+    'the caravanserai keeper': 'the hostel keeper',
+    'the exchange master': 'the trade commissioner',
+    'the first councillor': 'the senior elder',
+    'the governor': 'the prefect',
+    'the lord\'s appointee': 'the county magistrate',
+    'the mayor': 'the chief ward head',
+    'the rookery boss': 'the loft boss',
+    'the tavern keeper': 'the wine-house keeper',
+    'the workhouse master': 'the labour-house master',
+  }),
   south_asian: Object.freeze({
     'the impresario': 'the master of the hall',
     'the mayor': 'the head of the five',
