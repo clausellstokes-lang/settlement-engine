@@ -10478,3 +10478,59 @@ The pick-up file beside this one is kept current; this file is the record of rul
     - the site's backlog.
     - When STAPLE BUILD 1 stops before U5, the chair names `c96026e7cf` (unit 3, the goods' buckets) as the engine tip
       it merges one way.
+- **E-148 STAPLE BUILD 1'S READER ACCEPTED; LOOK PEOPLE 4'S FIRST TWO UNITS ACCEPTED; SERVER-VEIL 22'S TWO CURES
+  ACCEPTED BY LABEL; THE SOUTH ASIAN READER'S BASE HELD; PUSH 144 LANDED (written 00:16 UTC on 2026-12-13).**
+  - 1. PUSH 144 LANDED at 23:53:54 UTC on 2026-12-12: the record's remote equal to its head at
+    `6d9c39fdcc0c225e15b8cc6f56a6c19f088a678a` (E-147). The hook exited 0.
+  - 2. SOUTH ASIAN MEASURE 1'S BASE HELD (queued 23:51 UTC on 2026-12-12): the engine lane's tip `c96026e7cf` letter
+    for letter, its own branch made there and held local until its report. It is on question (1), parity. Asks
+    nothing.
+  - 3. STAPLE BUILD 1, U1 PUSHED `c139d6af47` (queued 23:52:42 UTC on 2026-12-12). ACCEPTED; no reply sent, as it
+    asked nothing.
+    - `src/generators/stapleOf.js` is a pure leaf. It holds the staple's grains, the ruled ceilings (game to a thorp;
+      herds to a hamlet; fish to a rich village where the town has fishing grounds or river fish, else to a hamlet),
+      the three leanings (East-Asian-inspired and South-Asian-inspired to rice, Mesoamerican-inspired to maize), and
+      the two ruled figures (80 and 60).
+    - Its test is 20 of 20, red first, with 5 plants. Its field proof over the 720 births moves nothing, since nothing
+      reads the leaf yet.
+    - READ BY THE CHAIR: the mix is the ruled rule read right, case by case:
+
+      | Culture | Wet ground | Dry ground |
+      |---|---|---|
+      | no leaning | bread grain .8, rice .2 | bread grain 1 |
+      | rice-leaning | rice .8, bread grain .2 | bread grain 1 |
+      | maize-leaning | maize .8, rice .2 | maize .8, bread grain .2 |
+
+    - Its reader's figures over the 720 are carried to U5's table: 106 small places take a substitute staple (42
+      thorps, 44 hamlets, 20 villages; by source fish 78, herds 25, game 3); 127 births carry rice, 18 of them mostly;
+      55 births carry maize.
+  - 4. SERVER-VEIL 22, by label only:
+    - "C17's default rows, part B: CURED" at `4fa4c08d92` (pushed 23:57 UTC on 2026-12-12);
+    - "C16: CURED" at `300c5dc832` (pushed 00:13 UTC on 2026-12-13).
+    - Each was red first, with its plants restored and the hook at exit 0. Each STATE section was read by the chair:
+      guarantee form, and no open row in more than its label and one word. Both are ACCEPTED, subject to the next veil
+      reader. Neither asked anything. It goes on to C8, then the proofs.
+  - 5. LOOK PEOPLE 4, UNITS 1 AND 2 PUSHED in one push, tip `9ffe67023c` (queued 00:04 UTC on 2026-12-13):
+    - UNIT 1, the kit's three picks, `5960e78434`, `514560c8d9` and `48b3379f54`. Only the three foreseen conflicts
+      arose, each kept as the lane holds it.
+    - UNIT 2, red first at `cafe42319e`: 505 of the roll's labels printed bare where a value follows (a city 346, a
+      thorp 7, a players' city 148, a players' thorp 4). The cure, at `0606c63d44`, gives a label the kit's helper
+      only where a value follows it, and prints the tie line through the same line component. READ BY THE CHAIR and
+      ACCEPTED.
+    - The twin's guard's PENDING line moved with the ruled change, named old beside new, its plants red 6.
+    - NAMED FOR THE JOIN, not cured here, since both files are the look's:
+      - the look's one-form walker passes over a page that lacks the look's main mark, so it does not walk the roll's
+        pages or the houses' twin pages;
+      - the look's older copy of the economics ledger's proof reads red 7 on this lane, and green on the look's lane
+        since the "Via" pick.
+    - ITS SLIP, NAMED: an amend without the hook was tried, refused by its own permission check, and made again with
+      the hook. No such commit exists, and none was pushed.
+    - Unit 3, the pages minted again and pushed alone for the chair's signing, is next.
+  - 6. THE COUNT IS FOUR: SERVER-VEIL 22, STAPLE BUILD 1, LOOK PEOPLE 4 and SOUTH ASIAN MEASURE 1.
+  - 7. THE QUEUE, unchanged:
+    - LOOK LEDGER 13;
+    - LOOK HOUSES 10;
+    - ENGINE STEP 6 (start file owed);
+    - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
+    - the site's backlog;
+    - the South Asian builder, from the measure's units.
