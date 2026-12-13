@@ -341,7 +341,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // Use store-based AI (credit-gated via edge function) when Supabase is configured,
   // fall back to the local template narrative engine for local dev
   const aiLoading = isConfigured ? storeAiLoading : localAiLoading;
-  const aiRegenerating = isConfigured ? storeAiRegenerating : false;
+  const aiRegenerating = isConfigured && !playerView && !(readOnly && !saveId) ? storeAiRegenerating : false; // N-16 point 4 (a): a reader's page draws no session of the store's
   const aiError = isConfigured ? storeAiError : localAiError;
   const displayProgress = isConfigured ? storeAiProgress : aiProgress;
 
@@ -963,7 +963,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               delta — grouped as ONE spacing-grouped column. Self-gates to nothing
               when no notice is present so it never paints an empty band above the
               hero content. (B1.) */}
-          <DossierSessionNotices
+          {!publicDossier && !playerView && <DossierSessionNotices /* N-16 point 4 (a): a reader's page draws no session of the store's */
             showNarrative={showNarrative}
             aiError={aiError}
             aiErrorIsCredits={aiErrorIsCredits}
@@ -973,7 +973,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             onDismissViolations={clearAiViolations}
             regenDelta={storeLastRegenerationDelta}
             onDismissRegenDelta={clearLastRegenerationDelta}
-          />
+          />}
           {/* Regenerate overlay — floats progress above the dimmed existing content */}
           {aiRegenerating && (
             <div

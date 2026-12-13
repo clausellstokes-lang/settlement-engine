@@ -149,3 +149,65 @@ THIS SEAT CLOSED AT ITS LINE after unit 4, with the remote equal to its head. Un
    names to the owner).
 6. A PLANT WHOSE TEXT OCCURS TWICE IN ITS FILE cannot be reversed by replacing text: restore the file from a byte copy taken before
    the plant, then read its sha256 equal. This seat met that twice, and restored each file by its whole line, its sha256 equal.
+
+# TABS BUILD 2
+`git rev-parse HEAD` at seating: 1658daee5f90a31faa042ab8f0f29ab39768aba3, the tip of `lane/tabs-build-2026-12-13` read by name at seating, my checkout equal to it letter for letter; the record at 0d2bfc9ad1e6.
+
+Seated by the chair's message; start file `prompts/START-TABS-BUILD-2.txt` on the record (sha256 517dc94c...ff86, equal), read whole with
+`COMMON-NINETEENTH.md` and, by its pointer, `START-TABS-BUILD-1.txt`. Every time here is UTC, from `date -u`, on 2026-12-13. Every
+particular of a find or a case reached this seat by message, or went to the chair by message; none is written here.
+
+## STEP 1, THE BASE (08:06 to 08:20 UTC)
+- `npm ci` exit 0. The three push gates through gate-tail: type ratchet exit 0 (167, ceiling 167); domain strict exit 0 (1113,
+  ceiling 1113); lint exit 0 (0 errors).
+- The four arms of the plan's item 2, by name: `liveCardReadsItsPage` 19 of 19; `unaffiliatesOnAReadersPage` 7 of 7;
+  `relationshipsPartnerReadsThePage` 3 of 3; `simulationRailReadsThePage` 2 of 2.
+- RED AT THE BASE, by name (the predecessor's two named reds and the 72 test files that name `OutputContainer.jsx`, 1160 of 1171):
+  `phoneChromeFloor.census.test.js` 8 of 9 and `proseNumerics.test.js` 28 of 29, the predecessor's two, unchanged;
+  `dossierPhoneFloorAllViews.test.jsx` 0 of 2, `safetyReaderBytes.test.jsx` 1 of 2, `playerFilesAtRest.test.js` 8 of 9,
+  `docCounts.test.js` 18 of 19 and `pendingEditProseLazy.test.js` 0 of 4, outside the predecessor's 38 files. Each is a pinned
+  figure or baseline of the merge point; none is this seat's to sign, and none is touched.
+- The message headed FOR THE BUILDER reached this seat at the end of its first turn, from the tabs' reader's session as the
+  record names it. It was checked by this seat's own execution before the cure.
+
+## UNIT 5, THE DOSSIER'S SESSION NOTICES AND ITS REGENERATION OVERLAY (the reader's row T28; the plan's item 3)
+- THE GUARANTEE: on a reader's page they draw nothing from the record a page is not handed; on the maker's own page they read as
+  today (N-16 point 4 (a)).
+- THE ARM, `tests/security/sessionNoticesReadThePage.test.jsx`: both faces of a shared page, every group and tab walked, the page's
+  text and attributes in three states of the app's own store against an empty store; the maker's own page the control. RED AT THE
+  BASE, 2 of 3 (the control green there), 08:24 UTC; 3 of 3 at the cure, 08:23 UTC.
+- THE CURE, three lines of `src/components/OutputContainer.jsx`, each changed in place, no line moved (344, 966, 976).
+- THE PLANTS, each RED against the arm (2 of 3 each), each restored from a byte copy taken before it, the file's sha256
+  bd4de768fb32884a read equal: line 344 returned to its base text; the gate taken off line 966.
+- THE NAMED RUN AT THE CURE (08:25 to 08:33 UTC): the base's set and the five arms, 1194 of 1205; the reds are the base's seven,
+  by name and figure. The four of them that read pages or lines (`proseNumerics`, `phoneChromeFloor.census`,
+  `safetyReaderBytes`, `dossierPhoneFloorAllViews`) run on the base file and on the cure: 42 cases, every status and message
+  equal. The one prose-numerics row this file holds (line 989) is unchanged at the cure.
+
+### VISIBLE LINES THAT MOVE, old beside new (the owner's to veto)
+- On a reader's page, both faces: old, the dossier's session notices and its regeneration overlay as the app's own store held
+  them; new, they print as a visitor's page with an empty store printed them: nothing. What stops printing is the guarantee's.
+- On the maker's own page nothing moves (the control, and the owner's two mountings read their gate unchanged).
+
+## FOR THE JOINER (this seat)
+`src/components/OutputContainer.jsx`, three lines, each changed in place:
+- 344: old `const aiRegenerating = isConfigured ? storeAiRegenerating : false;`, new `const aiRegenerating = isConfigured &&
+  !playerView && !(readOnly && !saveId) ? storeAiRegenerating : false;` and a comment.
+- 966: old `<DossierSessionNotices`, new `{!publicDossier && !playerView && <DossierSessionNotices` and a comment.
+- 976: old `/>`, new `/>}`.
+
+## FOR THE OWNER'S SIGNING (this seat)
+Nothing. No figure, golden, census, stored picture or test assertion is moved by this seat.
+
+## THE RECORD BEFORE THE PUSH (08:41 UTC)
+The record at 887a769c25ab, N-20 read where it names this seat or this lane: point 1 (a) (the particulars by the reader's own
+message, to no file), point 7 (a) (units 1 to 4 SIGNED), point 8 (d) (the join base's red gate is the joiner's unit; NO SEAT
+PUSHES AN EQUAL HEAD) and point 15 (this seat's base held). No ruling there changes unit 5.
+
+## RESUME PLAN (TABS BUILD 2's; a successor, on any account, starts here with the guarantees alone)
+1. Fetch the record; read the chair's entries newer than N-19 that name this seat or this lane. A ruling there binds first.
+2. Check the branch's remote tip equals HEAD. Run the five arms by name, each through `sh scripts/gate-tail.sh npx vitest run`:
+   the four of the predecessor's plan's item 2 (19, 7, 3 and 2) and `tests/security/sessionNoticesReadThePage.test.jsx` (3 of 3).
+3. Unit 5 is pushed with its cure. A UNIT 6 EXISTS ONLY IF AN ENTRY OF THE CHAIR'S NAMES IT.
+4. NOT BUILT, by the chair's word: the predecessor's plan's item 5 and N-18 point 7 (f).
+5. A plant is restored from a byte copy taken before it, and the file's sha256 read equal (the predecessor's plan's item 6).
