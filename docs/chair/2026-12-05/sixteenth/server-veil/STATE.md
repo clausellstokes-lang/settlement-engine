@@ -3131,3 +3131,13 @@ RESUME PLAN, for the reader (CURES CHECK 1, rows S5 and S6) and the lane's next 
    blocks of the arm file since); the known reds as this seat's THE BASE names them.
 4. The migration stays off the owner's checklist until the reader has read this seat's cures; it is applied by the owner's hands
    alone.
+
+## FOR THE READER (the chair's word at 20:36 UTC; written 2026-12-13 23:19 UTC)
+Each cure within its own lines, by its arm and its parent commit (`tests/security/servedVeilWhole.pglite.test.jsx`):
+| cure | commit | parent | arm (block, by title) |
+| --- | --- | --- | --- |
+| H5b, the first kind (a person's own id) | 309c8eb95 | 580e05f1c | 'H5b: ...' / 'H5b, the class: ...' |
+| H5b, the house and the power | beec851fa | 309c8eb95 | 'H5b, the house and the power: ...' (the class; the twin) |
+| H3, the arm widened (no product line) | 18d6d9076 | beec851fa | 'H3: ...' / 'H3, the arm widened: ...' |
+ONE LINE, as the chair asked: the served-side rule reads a house's and a power's minted ids only; a person's id minted before the
+first kind's cure is not covered by it and stays as minted (a town made before the cure is the owner's own; nothing has shipped).
