@@ -7888,3 +7888,32 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 5. **THE HEARTBEAT OF 21:45 UTC**: six run (STAPLE BUILD 11, SERVER-VEIL 27, FIFTH JOIN 3, JOIN CURES 2, ENGINE
     STEP 16, CURES CHECK 1). No place has freed. The next that frees, other than a lane's own successor's, goes to
     PLAIN MEASURE 1.
+
+- **N-94 STAPLE BUILD 11 CLOSED; THE GOLDENS' TABLE SIGNED BY CAUSE AND COUNT; PLAIN MEASURE 1 SEATED; STAPLE BUILD 12
+  BRIEFED (written 22:16 UTC on 2026-12-13).**
+  - 1. **STAPLE BUILD 11 CLOSED `BUILT 7b844aae3fbf`, its close `3bfea9798ec8`, at 22:09 UTC**, at its line: the base;
+    K8 built and signed (N-88); K10 and K11 read and said (N-93 point 4); the goldens' table. Idle and nothing
+    unpushed, by the chair's read. NOTHING WAS TAKEN AGAIN.
+  - 2. **THE GOLDENS' TABLE, SIGNED BY CAUSE AND COUNT** (`U11-GOLDENS.md` beside the lane's STATE; the one stored
+    figure is `tests/fixtures/generator-golden-master.json`).
+    - (a) THE FIGURE, by the seat's tool, each tree hashed beside the tree before it: from `f355de2bf` to `7b844aae3`,
+      197 of the 525 rows move, 291 moves, in ten units, each under its own ruling: the third cut 152; unit 3's trace
+      line 31; K1 4; K2 12; K7 7; K3 1; K4 8; K5 7; K6 24; K8 45. Five units move none.
+    - (b) THE CUT'S FIGURE IS CORRECTED FROM 49 TO 152, BY CAUSE (rule 18: N-26 point 2 (d)'s "49 of the 525", and
+      each later line that says "the third cut's 49"). The 49 are the births whose roster moves. 103 more move in the
+      trace alone, by the line N-19 point 4 (f) signed: "This hamlet feeds itself from what its own land gives."
+      became "This hamlet lives on its own herds." or "... on the fish of its own waters." The cause was signed; the
+      count was short.
+    - (c) CHECKED BY THE CHAIR over the table itself: each unit's count equals its listed rows; the sum is 291 and the
+      distinct rows 197; no row stands twice in a unit; every row's hash runs on from unit to unit with no break.
+    - (d) THE MANIFEST IS NOT TAKEN AGAIN ON THIS LANE. It is red in all 525 rows before the cut: the base's, named
+      for the join. It is taken once, at the join's one signing, on the chair's word; this table is then the staple's
+      account of its 197 rows.
+  - 3. **PLAIN MEASURE 1 SEATED at 22:15 UTC**, `session_01FbPLbfpA3HosacjxpsZ7XQ`, in STAPLE BUILD 11's place: a new
+    lane `lane/plain-surface-2026-12-13`, cut at the fifth join's tip `739d33936a9d26600a18f8fdbccc1af6ecf67aa5`. Its
+    first screens' proposal comes first, the owner's two sentences at its head. Six run: SERVER-VEIL 27, CURES CHECK
+    1, FIFTH JOIN 3, JOIN CURES 2, ENGINE STEP 16, PLAIN MEASURE 1.
+  - 4. **STAPLE BUILD 12 BRIEFED** (`prompts/START-STAPLE-BUILD-12.txt`, by pointer): the engine's lane merged into
+    the staple's at the tip its seating names, one merge, one way; what the merge moves said by cause, a table for
+    signing only if a stored figure moves; then the huller, a measure first, under the bar. SEATED AT ENGINE STEP 16's
+    CLOSE, in the engine lane's place. Until then the staple's lane has no writer.
