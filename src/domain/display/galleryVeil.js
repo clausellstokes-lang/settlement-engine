@@ -1342,7 +1342,7 @@ function withVeilMarksOf(from, to) {
   return to;
 }
 import { withholdStringsNamingHiddenHouses } from './veilWithheld.js'; // VEIL-CURE: at the end, so no cited line moves
-import { institutionHouseLabel } from './institutionDisplayName.js'; // VEIL-CURE, likewise
+import { institutionHouseLabel } from './institutionDisplayName.js'; import { houseNameFormsOf } from './churchLinesElsewhere.js'; // VEIL-CURE, likewise; THE DOOR'S GUARANTEE
 
 /**
  * VEIL-CURE: every form the product prints for a house: its stored name, its label (the display seam), and the label the
@@ -1352,5 +1352,5 @@ import { institutionHouseLabel } from './institutionDisplayName.js'; // VEIL-CUR
  * @param {Rec} h @returns {string[]}
  */
 function houseFormsOf(h) {
-  return [str(h.name), institutionHouseLabel(h), printedAsTarget(str(h.id) || str(h.name))].filter(Boolean);
+  return [str(h.name), institutionHouseLabel(h), printedAsTarget(str(h.id) || str(h.name)), ...houseNameFormsOf(h)].filter(Boolean);
 }

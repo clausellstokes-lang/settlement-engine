@@ -6,7 +6,7 @@
   Start file: the eighteenth chair's `prompts/START-SOUTH-ASIAN-BUILD-2.txt`, by pointer to the first; COMMON-NINETEENTH.
 - **Record read:** `lane/chair-2026-11-08` at `f4d603f3fa392e6128e6e8f07cb9fdd66e039634`: COMMON-NINETEENTH, both start
   files, E-150, E-157, E-158, N-1 (points 3 and 6).
-- **Written:** 03:34 UTC on 2026-12-13; 03:47 UTC (U1b (2)); 05:24 UTC (U1b (3)).
+- **Written:** 03:34 UTC on 2026-12-13; 03:47 UTC (U1b (2)); 05:24 UTC (U1b (3)); 06:20 UTC (the door's guarantee).
 
 ## STEP 1, THE BASE (03:16 to 03:24 UTC)
 
@@ -151,9 +151,27 @@ ways"; the service "Tithe and dues"; the constraints "Has no say over the church
 roof"; the history line "a cathedral raised"; a goal's "the druid circle" in lower case; "The church is demanding veto
 power" where the governance line prints outside the leaf (Summary/Overview, Print/Tonight, 2 towns).
 
+## THE CHAIR'S WORD OF N-8 AND N-11 (two messages read at 05:27 UTC)
+
+The thin twin of N-6 point 3 is THE DOOR of N-8 point 4: a table keyed by the house's stored name and the culture, with a
+plain column for a blend (N-11 point 2). It was pushed in another shape (`b81fcc009`: one phrase through the gate); it is
+reshaped in a commit apart, after the guarantee below. U1c follows U1b; U2's East Asian line is "Pork, fowl and fish.
+Dressed on premises or nearby."; from U3 each mechanism is keyed by culture.
+
+## THE DOOR'S GUARANTEE (N-11 point 6; built 05:27 to 06:20 UTC)
+
+THE DOOR'S GUARANTEE: every form the door prints for a house stands where a withheld house's forms are listed; red first.
+Its test: `tests/security/doorFormsWithheld.test.js`, by execution in each of the five cultures and in a blend. Red first
+(the plant): 12 of 14; green: 14 of 14; the plant taken out, both files' sha256 equal. Every form the gates already print
+for a house was checked by execution (282 catalogue names, every culture and the blend): the door's alone. The 105 test
+files that hold the changed files: 10 red cases, every one red at the base too. Both walkers green; the gates at the
+base's figures.
+
 ## RESUME PLAN (SOUTH ASIAN BUILD 2)
 
-1. U1b is pushed whole: (1) `ed92f2f6f`, (2) `3226c343a`, (3) the commit after it.
+1. U1b is pushed whole: (1) `ed92f2f6f`, (2) `3226c343a`, (3) `b81fcc009`. The door's guarantee is the commit after it.
+   NEXT: the door reshaped as its table (N-8 point 4, N-11 point 2) in a commit apart; then U1c (ASIAN MEASURE 1's
+   "What U1 leaves", NOT NAMED and U1 SURFACE rows, all five cultures).
 2. U2, THE MEAT LINE, from `u2-draft/`: the five cultures' lines as a declared set through `resolveDeclared` (the
    walkers red on animal words otherwise), read in `townOffers.js :: servicesShownOf` beside `churchLineShown`.
 3. Then U3, U4 (its names to the chair, which ends the turn), U5, U6 (after STAPLE BUILD 3's U6; N-1 point 5), U7.

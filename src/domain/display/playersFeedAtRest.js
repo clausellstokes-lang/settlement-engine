@@ -21,7 +21,7 @@
 import { hiddenPowerNamesOf, maskText } from './publicSafe.js';
 import { veilChronicle } from './galleryVeil.js';
 import { namesAnyOf } from './veilWithheld.js';
-import { institutionDisplayName, institutionHouseLabel } from './institutionDisplayName.js';
+import { institutionDisplayName, institutionHouseLabel } from './institutionDisplayName.js'; import { houseNameFormsOf } from './churchLinesElsewhere.js'; // THE DOOR'S GUARANTEE
 import { playersRecordAtRest } from './playersRecordAtRest.js';
 import { realmFactionPulseIdOfName } from '../dossier/realmEntityWeb.js';
 
@@ -63,7 +63,7 @@ export function playersFeedAtRest(entries, members) {
     const atRest = playersRecordAtRest(own);
     const shown = new Set(housesOf(atRest).map((h) => h.name));
     const forms = housesOf(own).filter((h) => !shown.has(h.name))
-      .flatMap((h) => [institutionDisplayName(h), institutionHouseLabel(h)].filter((form) => form !== h.name));
+      .flatMap((h) => [institutionDisplayName(h), institutionHouseLabel(h), ...houseNameFormsOf(h)].filter((form) => form !== h.name));
     const namesForm = namesAnyOf(forms);
     drops.push((line) => veilChronicle(atRest, [{ narrativeSummary: line }]).length === 0 || namesForm(line));
   }

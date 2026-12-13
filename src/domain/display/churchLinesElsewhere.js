@@ -20,7 +20,7 @@
  *
  * @enforced-by tests/domain/display/churchLinesElsewhere.test.js
  */
-import { churchWordsHeld } from './churchWordCultures.js';
+import { churchWordsHeld, CHURCH_WORD_CULTURES } from './churchWordCultures.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { INCOME_DISPLAY_NAMES } from './incomeDisplayName.js';
@@ -169,6 +169,20 @@ export function houseNameShownIn(instOrName, record) {
   const label = institutionHouseLabel(instOrName);
   if (!label || churchWordsHeld(record)) return label;
   return phrasesShownIn(HOUSE_NAMES_ELSEWHERE, label, record);
+}
+
+/** Every culture key a town can carry: the six, the five, and the blend. */
+const EVERY_CULTURE = Object.freeze([...CHURCH_WORD_CULTURES, 'arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'mixed']);
+
+/**
+ * THE DOOR'S GUARANTEE: every form the door prints for a house stands where a withheld house's forms are listed; red first
+ * (tests/security/doorFormsWithheld.test.js). Every form `houseNameShownIn` can print for this house, in any culture.
+ * @param {unknown} instOrName the house, or its raw name @returns {string[]}
+ */
+export function houseNameFormsOf(instOrName) {
+  const label = institutionHouseLabel(instOrName);
+  if (!label) return [];
+  return [...new Set([label, ...EVERY_CULTURE.map((culture) => houseNameShownIn(instOrName, { config: { culture } }))])];
 }
 
 /**
