@@ -245,7 +245,8 @@ Nothing yet: units 4a to 4d-i move no stored string over the 864 births.
 CLOSED AT ITS LINE after 4d-i, by its own estimate of about 290,000 against 350,000: 4d-ii whole (the rows, the moved
 goldens named old beside new for ten people a tier, the authored words searched one by one) would cross it. The record
 read at `5d2209f8fc49` (N-25 the newest; its point 10 accepts the cut of unit 4; no entry newer than seating rules a row
-of this lane's beyond N-21).
+of this lane's beyond N-21). Read again at `037c1f395efa` before the close: N-26 point 7 accepts 4b with 4c as one
+commit; N-27 point 5 rules this seat's find, a commit of its own before the rows (RESUME PLAN point 0).
 
 ## RESUME PLAN (NAME FORMS BUILD 2's, current: a successor starts here alone)
 
@@ -258,6 +259,13 @@ culture set in the config), each through `generateSettlementPipeline(cfg, null, 
 a birth: every string of the record by sorted path, their digest, and the cast (id, name, gender, title, house key,
 kind, veil). 864 births (the 720 and two fresh a tier for each of the twelve culture keys) take about two minutes.
 
+0. FIRST, N-27 POINT 5 (b) (on the record at `037c1f395efa`, the chair's ruling on this seat's find of 4b): a commit of its
+   own BEFORE THE ROWS LAND, red first on a handed row. Where the maker is handed the town's name, the origin's choice
+   skips it with no draw more (built: `nameMaker.js :: secondOf`, case 'origin'). Where the town's name is drawn after
+   the cast, THE TOWN'S NAME YIELDS: a drawn town name equal to an origin a cast member bears takes the next its own
+   maker would give, spending no draw of the main stream; the people keep their names. If that needs a draw of the main
+   stream or a file outside the lane's own, it is a STOP and becomes a named limit (N-27 point 5 (c)). Measure first
+   where the town's name is drawn and what reads it.
 1. 4d-ii, THE GERMANIC-INSPIRED ROWS, as data: `NAME_FORM_ROWS.germanic` in `src/data/people/nameFormRows.js`, its pools
    in a file of its own beside it. The maker and its wiring are built and proved; the row takes the shape of
    `tests/generators/people/nameFormFixture.js` (forms: alone, tradeOwn, tradeInherited, father, origin, dwelling,
@@ -300,7 +308,7 @@ kind, veil). 864 births (the 720 and two fresh a tier for each of the twelve cul
      blend byte for byte (their births' digests equal).
 2. UNIT 5, the five others one a commit (Norse, Celtic, Slavic, Latin, Greek), as the measure words each and N-18, N-19
    and the newest entry amend it (N-23 point 4 rules the Latin-inspired rows anew, one Rome; N-25 point 4 amends the
-   Norse-inspired). Read the chair's newest entry for each culture first. A particle new to the reader joins
+   Norse-inspired; N-27 amends the Celtic-inspired). Read the chair's newest entry for each culture first. A particle new to the reader joins
    `nameForms.js` as data.
 3. UNIT 6, kin (NF-5), the successor (`domain/worldPulse/successorNpc.js`, its one-word list) and the stand-in (wired in
    4b; its forms land with the rows), the blend (NF-7), each a commit.
