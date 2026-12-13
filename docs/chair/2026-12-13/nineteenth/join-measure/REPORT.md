@@ -192,3 +192,86 @@ that name it (unit 2).
 | `lane/reader-128-2026-12-01` | `c584bf0d46` | 2026-12-01T19:01 | 2060 | 2199 | 0 / 2 / 0 / 0 / 0 / 2197 / 0 | `lane/chair-2026-11-08`, `lane/ci-read-124-2026-11-29`, `lane/range-lines-2026-11-28`, and 8 more |
 | `lane/seed-measure-2026-12-01` | `d034aeb57a` | 2026-12-01T18:14 | 2072 | 2179 | 0 / 2 / 0 / 0 / 0 / 2177 / 0 | `lane/chair-2026-11-08`, `lane/ci-read-124-2026-11-29`, `lane/range-lines-2026-11-28`, and 8 more |
 | `lane/reader-127-2026-11-30` | `5883a96691` | 2026-12-01T17:31 | 2037 | 2240 | 0 / 2 / 0 / 0 / 0 / 2238 / 0 | `lane/chair-2026-11-08`, `lane/ci-read-124-2026-11-29`, `lane/range-lines-2026-11-28`, and 8 more |
+
+## Unit 2: what the records say of each lane of the list (tool `tools/records.mjs`; pointers `data/records.tsv`)
+
+The four files searched, at the record `bd6e1bb872` (seating) and read again at `438b20126f` (16:10, entries N-46
+to N-49): P19 and H19, the nineteenth chair's `PICK-UP-HERE.md` and `CHAIR-HANDOFF-NINETEENTH.md`; P18 and H18, the
+eighteenth chair's. A pointer is `file:line` (lines of H19 at or below 6086 are at `bd6e1bb872`; N-46 to N-49 are
+cited by entry and point). FJ n is item n of P18's "For the joiner" (items 1 to 57, P18:1396 to 1738). A lane's own
+STATE is cited as `<its STATE path>:<line>` at the tip in its unit 1 row. Of the 739, the records name 53; 686 are
+named by none (`data/records.tsv`, total 0), all of them but 12 with no product commit of their own or dated before
+December. The classes are the record's words, cited; this seat judges none. OF THE VEIL'S LANES only the label and
+the word are given.
+
+### The lanes that hold product commits of their own, named by the records
+
+| lane | class, by the record | where | lines that bind its join |
+|---|---|---|---|
+| `lane/engine-step-2026-12-12` | IN FLIGHT: ENGINE STEP 13 writes it | P19:140; N-48 point 1 | H19:5494 (`computeActiveChains.js` changed here and on the staple's; neither merges the other before the chair orders the joining); H19:5784 (the grain's chain carried by a sawmill is for the join of the two); H19:5945 (its STATE names, for the join, seven live violations of the shrink-only inventory, five reds, the sawmill's site); `docs/chair/2026-12-11/eighteenth/engine-step/STATE.md`:71, 103, 107; FJ 29, 31, 32, 46, 47, 52, 56 |
+| `lane/staple-build-2026-12-12` | IN FLIGHT: STAPLE BUILD 9 | P19:145; N-46 point 3 (b) | H19:5494; H19:5784; H19:5794 (the no-"Via" line in the tab's twin where the tabs' lane holds one); P19:114 (its third cut is not joinable until its goldens are taken once after units 2 to 5); FJ 31 |
+| `lane/south-asian-build-2026-12-13` (the cultures' lane) | IN FLIGHT: SOUTH ASIAN BUILD 6 | P19:143 | H19:6047 (N-45 point 4: `src/data/faceHonorifics.js` is written here alone; the honorific cells and the names' rows' role words travel together at the join); H19:649 (the door's guarantee holds at every join, red first, the served veil's lists included; a security reader of the door is owed); H19:1250 (it and the tabs' lane change lines of the live card's file); `docs/chair/2026-12-11/eighteenth/south-asian-build/STATE.md`:1057 |
+| `lane/names-build-2026-12-13` | IN FLIGHT: NAMES BUILD 5 | P19:144; N-46 point 3 (c) | H19:2516 (the joining of the names' two lanes is the names' builder's unit, every proof run again); H19:3279 (at that join no view prints a house's old name beside its new one); H19:4536; `docs/chair/2026-12-13/nineteenth/names-build/STATE.md`:95, 239, 752 |
+| `lane/names-rows-2026-12-13` | IN FLIGHT: NAMES ROWS BUILD 5, seated 15:28 | P19:151; N-46 point 1; N-49 point 3 | H19:2516; H19:6047; `docs/chair/2026-12-13/nineteenth/names-rows-build/STATE.md`:222, 590 |
+| `lane/name-forms-build-2026-12-13` | IN FLIGHT: NAME FORMS BUILD 5, seated 15:28 | P19:150; N-46 point 1 | H19:3245 (`src/data/npcData.js` touched, one import); `docs/chair/2026-12-13/nineteenth/name-forms-build/STATE.md`:76, 197, 232 |
+| `lane/server-veil-2026-12-06` | IN FLIGHT (label): SERVER-VEIL 25; its reader SERVER-VEIL CHECK 6 briefed | P19:136; N-46 point 2 (a) | FJ 21, 29, 35, 45 (labels); H19:1250 (it takes the live card's cures at the join) |
+| `lane/site-page-signin-2026-12-08` | BUILT, UNREAD: SIGNIN 17 closed `BUILT 0cc33a9a90f4`; SIGNIN CHECK 1 seated 15:57 | N-49 points 1 and 2 | N-49 point 1 (c) (one import and four lines of `src/AppViews.jsx`, a rule of `signinSheet.css`, two blocks of its browser spec); FJ 1, 3, 4, 5, 6, 8, 13, 15; `docs/chair/2026-12-08/seventeenth/site-pages/signin/STATE.md`:1247, 1941, 2043 |
+| `lane/tabs-build-2026-12-13` | BUILT, UNREAD: TABS BUILD 2 `BUILT 32c80827f37c`; TABS CHECK 2 briefed; THE LANE DOES NOT JOIN UNTIL THAT READ IS CLOSED AND RULED | P19:121; N-46 point 2 (b) | H19:1250; H19:5794; `docs/chair/2026-12-13/nineteenth/tabs-build/STATE.md`:95, 192 |
+| `lane/dossier-look-people-2026-12-12` | FINISHED AND READ: LOOK PEOPLE 5 `BUILT c1910a800d4e`, READ AND SIGNED; LOOK PEOPLE CHECK 1 READ; the switch of People is the owner's, its twin is not | P19:103, 101; H19:1253 | H19:1253 (before any switch of People: the pictures in the app and more, as its build file lists); FJ 10, 18, 22, 24, 25, 26, 28; `docs/chair/2026-12-11/eighteenth/look-houses/STATE.md`:233, 468, 677 (as on its tip) |
+| `lane/dossier-look-houses-2026-12-11` | WAITING FOR THE JOIN: LOOK HOUSES 11 `BUILT 5ccbf2e902`, "the lane waits for the join" | P19:94; H19:570 | H19:172 (the houses' signing list stale at 202; the joiner takes the look's list); H19:525 (the look's twins that print a house's name take the door at the join); FJ 4, 11, 19, 25; `docs/chair/2026-12-11/eighteenth/look-houses/STATE.md`:91, 99, 111 |
+| `lane/dossier-look-f2-2026-12-05` (the look's lane) | FINISHED: "with no writer. It owes nothing before the join"; read by LOOK CHECK 1 at an earlier tip | H18:11120; P18:73, 1380 | FJ 3, 4, 10, 18, 20, 23, 24, 29; `docs/chair/2026-12-04/fifteenth/dossier-look/STATE.md`:1050 |
+| `lane/dossier-look-frame-2026-12-11` | NAMED, STATE NOT SAID IN THESE FOUR FILES since the eighteenth chair's seats (LOOK FRAME 1 to 5); last commit 2026-12-12 10:24 | P18:82, 91, 377, 391 | FJ 27, 43; `docs/chair/2026-12-11/eighteenth/look-frame/STATE.md`:346, 401, 409 |
+| `lane/site-page-create-2026-12-08` | IN FLIGHT: (e) and (h) left, a successor's start file owed | P18:1368 | FJ 3, 7; `docs/chair/2026-12-08/seventeenth/site-pages/create/STATE.md`:677, 1399, 2385 |
+| `lane/engine-cure-2026-12-06` | IN FLIGHT: ENGINE-CURE 17 seated 15:43; then one reader | N-47 point 2; P18:1372 | FJ 15 (`tests/ui/evictedSaveRenewalOrder.test.jsx` run by name at its meeting with the sign-in lane); `docs/chair/2026-12-05/sixteenth/engine-cure/STATE.md`:309, 1170, 1733 |
+| `lane/doors-cures-2026-12-08` | IN FLIGHT: DOORS 26 seated 15:31 | N-46 point 1; N-48 point 3 | FJ 17 (the twins print what the live tab prints in both states of a door) |
+| `lane/site-ground-2026-12-08` | LAST: the ground joins LAST, ONCE (it holds `lane/site-ground-guards-2026-12-09`) | P18:1370; H19 N-45 point 2 | `docs/chair/2026-12-08/seventeenth/site-ground/STATE.md`:2007, 2131 |
+| `lane/site-page-gallery-2026-12-08` | WAITING for the ground's join (BUILT, "the joiner's") | P18:1383 | `.../site-pages/gallery/STATE.md`:351 |
+| `lane/site-page-create-first-2026-12-08`, `lane/site-page-landing-2026-12-08`, `lane/site-page-pricing-2026-12-08` | WAITING for the ground's join; what they owe before it is not read by the eighteenth chair | P18:1383 | `.../create-first/STATE.md`:514; `.../landing/STATE.md`:797, 917, 939 |
+| `lane/shared-controls-2026-12-08` | BUILT, UNREAD: a reader owed, then its second picture set to the owner; not seated | P18:1381 | |
+| `lane/figures-2026-12-05` | IN FLIGHT, successor owed: FIGURES 16 not seated | P18:1373 | `docs/chair/2026-12-04/fifteenth/figures/STATE.md`:161 |
+| `lane/site-ground-shapes-2026-12-09` | IN FLIGHT, successor owed: GROUND SHAPES 2 not seated; not merged until its STATE says BUILT | P18:1374 | |
+| `lane/site-page-compendium-2026-12-08` | IN FLIGHT, successor owed: COMPENDIUM 11 not seated | P18:1376 | `.../compendium/STATE.md`:269, 323 |
+| `lane/site-page-guide-2026-12-08` | IN FLIGHT, successor owed: GUIDE 8 not seated | P18:1377 | |
+| `lane/paper-cost-2026-12-09` | IN FLIGHT, successor owed: unit 4, not seated; its change one is the ground's seat's to take | P18:1378 | |
+| `lane/site-defects-e-2026-12-08` | IN FLIGHT, successor owed: SITE-DEFECTS J briefed, not seated | P18:1382 | FJ 16, 19 |
+
+### The readers' lanes the records name (own product 0: their product commits are another lane's)
+
+Each is a reader's or a measure's lane, cut from the lane named beside it, and adds documents alone; joining it
+would join its carrier's product. By the record each is CLOSED and READ (P19 rows cited), unless said:
+`lane/cultures-measure-3-2026-12-13` and `-4` (P19:107, 124); `lane/house-names-measure-2-2026-12-13` (P19:109),
+`-4` and `-5` (P19:113); `lane/house-names-check-2026-12-13` (P19:120, 133, 141); `lane/name-forms-measure-2-2026-12-13`
+and `-3` (P19:106); `lane/name-forms-check-2026-12-13` (P19:122, 123); `lane/lists-check-2026-12-13` (P19:134; LISTS
+CHECK 2 writes it today, P19:146); `lane/words-check-2026-12-13` (P19:138); `lane/look-people-check-2026-12-13`
+(P19:101); `lane/server-veil-check-2026-12-09`, `-2-2026-12-12`, `-3-2026-12-12`, `-4-2026-12-13`, `-5-2026-12-13`
+(labels: READ, P19:100, 112; P18:111, 154, 1379); `lane/dossier-look-check-2026-12-11`, `lane/dossier-look-face-check-2026-12-11`,
+`lane/dossier-look-houses-pictures-2026-12-11`, `lane/dossier-look-ledger-pictures-2026-12-11` (P18:73, 79, 81, 93);
+`lane/site-page-create-check-2026-12-11`, `lane/site-page-create-check-2-2026-12-12` (P18:84, 138);
+`lane/supply-check-2026-12-12` (P18:158); and `lane/chair-2026-11-08`, the record itself. Their carriers are in
+`data/list-that-matters.tsv`, column `product_carried_by`.
+
+### Product lanes of December that no record names (the table of its own, for the chair)
+
+Each holds product commits of its own and is named by none of the four files (an earlier chair's folder may name it;
+not searched, as the start file bounds the search). Its last commit's subject, cut at 150 characters (a long dash in a subject is written here as parentheses):
+
+| lane | last commit | own product files | its last commit's subject |
+|---|---|---|---|
+| `lane/site-paper-tone-2026-12-09` | 2026-12-09 | 6 | PAPER TONE 1 STOP: WITHDRAWN BY THE OWNER (STATE whole; the lane kept as the record of what he saw, not joined) |
+| `lane/type-floor-2026-12-08` | 2026-12-08 | 11 | TYPE-FLOOR 2 BUILT 9b2cf7d552: the chair's rulings on the sample recorded (for the census's next seat; the family; what would break) (STATE) |
+| `lane/rebuild-guard-2026-12-08` | 2026-12-08 | 1 | rebuild-guard 3: part 2 run, green, red under a plant, timed at 223.9 s (over the line): parked for the chair's cut |
+| `lane/share-2026-12-06` | 2026-12-06 | 2 | SHARE 4 STOP by the owner's order: the id check's cure and its tests, unfinished, not accepted; STATE |
+| `lane/one-name-2026-12-06` | 2026-12-06 | 10 | docs(one name): STATE: units 1-3 measured, unit 2 built and proven, the whole directories against the join (none mine stands) |
+| `lane/scrub-2026-12-05` | 2026-12-06 | 12 | scrub: STATE (the visitor table up to the tip 8fabcf34; the chair's ruling, the hand-over stands) |
+| `lane/power-words-2026-12-05` | 2026-12-05 | 17 | power words: the one function's share read typed as the number its guard proved |
+| `lane/toggles-2026-12-05` | 2026-12-05 | 7 | TOGGLES B2: the join debt of (b): its mutation-sweep plant, and economicState.js under its ceiling |
+| `lane/forced-2026-12-05` | 2026-12-05 | 13 | FORCED-A DESC-DRAW: institutionDescDraw's admit-all arm re-keyed by its premise for the thorp burial ground (stale anchor) |
+| `lane/guard-line-2026-12-05` | 2026-12-05 | 8 | guard-line: the limit's wording says the guarantee |
+| `lane/headlines-2026-12-04` | 2026-12-05 | 15 | M1: the claim of record restated after unit CL (the floor and the tail), one word list on both sides |
+| `lane/line-reds-ties-2026-12-05` | 2026-12-05 | 2 | test(line reds, BAR3): TAIL-TIES-2 (T6) reads the first tie's WRITTEN order (PDF-CURE AR-24 may write the first tie elder first) |
+
+Also named by no record and of December, with no product commit of its own: `lane/feed-cure-2026-12-06` and
+`lane/feed-cure-d-2026-12-08` (each holds the other's 13 `src` files; last subject: "STATE, units 7a to 7d are the
+figures lane's (T-40); this lane's list done; close"), and the readers' lanes of the sixteenth and seventeenth chairs'
+seats in unit 1's second December table. The 140 product lanes of July to November with commits of their own are
+named by none of the four files; they are whole in `data/list-that-matters.tsv`.
