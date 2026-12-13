@@ -550,3 +550,145 @@ They stand until an entry here rules otherwise.
     - (d) THE SEAT'S ORDER: the merge of `c96026e7cf`; the measure of (b); the two holders' re-pin of N-9 point 4 (d);
       then U5.
   - 8. THE HEARTBEAT of 04:19 UTC found each of its items done or in hand. The next is set for 04:59 UTC.
+- **N-11 PUSH 9 LANDED; LOOK HOUSES 11 BUILT, ITS PICTURES LOOKED AT AND SENT; ENGINE STEP 7 SEATED IN ITS PLACE; THE
+  HOUSES' NAMES FOR THE FIVE RULED AS WORDS, AND A NAME IS BUILT WITH ITS LINES; THE DOOR'S GUARANTEE; THE BLEND;
+  STAPLE BUILD 3 BUILT AND CLOSED, THE ONE HOME OF THE FOOD SHARE RULED; STAPLE BUILD 4 BRIEFED (written 04:47 UTC on
+  2026-12-13).**
+  - 1. PUSH 9 LANDED at 04:27 UTC: the record's remote equal to its head at `1d91bae553a8` (N-10). The hook exited 0.
+  - 2. CULTURES MEASURE 2'S BASE (its message of 04:22 UTC; it asks nothing): the tip read by name and equal, its
+    branch made at `5dc6b60bee`, clean; it holds its seating message. It reads the Mesoamerican-inspired culture
+    first.
+  - 3. LOOK HOUSES 11 BUILT `5ccbf2e902` (its message of 04:29 UTC): units 3, 4 and 5 pushed, the remote equal to the
+    head, the hook exit 0, nothing unpushed by the harness's own flag, the session idle. UNIT 5, THE PICTURES: eight
+    files in `pictures/unit5/` beside its STATE, old beside new at 1440 and at 390, with a README in a person's words.
+    LOOKED AT BY THE CHAIR, each of the eight: a house's mark reads "Trade dependent" where it read "Vulnerable", and
+    "Backs:" and "Services:" take their colon while "Connection:" is as it was; a Services row's status word moves the
+    same way; the six labels of "Who runs this place?" each take one colon and nothing else moves; the line that holds
+    "Holds power" no longer stands taller than its neighbours. Each shows what its README says. SENT TO THE OWNER by
+    04:31 UTC. One named limit: the city has no category with a disrupted service, so no picture shows a head's count
+    word. ACCEPTED, AND THE SEAT IS CLOSED: nothing is owed by its start file. It estimated 285,000 where the harness
+    counted 325,000. THE LANE now waits for the join, with its STATE's lines FOR THE JOINER. SEEN BY THE CHAIR IN THE
+    PICTURES, old and new alike and not this unit's, carried to the look's next seat as two measures with nothing
+    ordered: (i) at phone width the second line of a row of "The powers" starts in from the row's left edge; (ii)
+    beside the label "Criminal capture:" the page prints a mark that says the label's first word again.
+  - 4. ENGINE STEP 7 SEATED at 04:32 UTC, `session_01FbPLbcvLXQPYFTJHxdLSwx`, a builder, on
+    `lane/engine-step-2026-12-12` at `17074b9385316d60883b8039c17516a35bf628b0`, read by name at seating, in the place
+    LOOK HOUSES 11 freed (N-3 point 4: a builder's successor goes ahead of the queue's readers).
+  - 5. CULTURE NAMES MEASURE 1, THE TABLE FOR THE FIVE at `8c517991f` (its message of 04:34 UTC, which asks nothing):
+    `TABLE.tsv`, 282 houses and 185 faces beside each of the five cultures that are not European, every cell with its
+    rule and its reason. By its tools: the chair's count of the catalogue holds; over the five, no two houses of one
+    tier print one name, and no proposed name equals another key, the seam's label, a services key or a service's
+    name. READ BY THE CHAIR: all 282 houses by shelf with each cell's rule, the 85 changed cells and the 67 changed
+    faces. RULED AS WORDS, by message before 04:43 UTC. NOTHING OF IT PRINTS YET (point (e)). The table stands under
+    point (g), old beside new.
+    - (a) ACCEPTED AS THE SEAT WORDED THEM: every cell of the table below save the house of drink, and the faces that
+      follow their houses (the wrestling master, the master of arms, the master of youths; the relay-inn keeper; the
+      master of the hall; the master of song; the ballcourt master). By their own word: the doge prints "the first
+      citizen", the castellan "the keeper of the citadel" (East Asian "the commandant", N-8 point 7 (c)), the
+      horse-coper "the horse-dealer". Seven honorifics lose one country's word and keep the plain one beside it (the
+      healer, the hedge wizard, the lord's appointee, the steward, the musician, the mayor, the keeper of the sick).
+    - (b) CHANGED BY THE CHAIR, THE HOUSE OF DRINK. N-8 point 4 (e) is read so: a word a table of players knows
+      without a gloss, and the lines' own word where the lines have one. The seat proposed "Toddy shop", "Wine shop",
+      "Koumiss house" and "Pulque house"; the chair rules "Palm-wine house", "Wine house" (a wine shop reads as a
+      seller of bottles), "Mare's-milk house" (that culture's lines say "fermented mare's milk") and "Agave-wine
+      house", the last PROVISIONAL on CULTURES MEASURE 2's word for that world's drink. "Date-wine house" stands.
+      Their faces: the palm-wine seller, the wine seller, the date-wine seller, the mare's-milk seller, the agave-wine
+      seller. REJECTED: the three loanwords, each truer to one place and a puzzle at most tables. They are shown to
+      the owner as the alternative, and one word of his puts them back.
+    - (c) RETURNED TO THE SEAT, to judge again with the six (a plain word, or why none serves): the Opera house in the
+      Steppe-inspired and the Mesoamerican-inspired; the Bardic college in the Steppe-inspired; the Vintner where the
+      wine is not the grape's (the first South Asian measure named it as sitting wrong in 40 towns); the Workhouse,
+      one country's poor-law word; the Rookery, one country's slang. And the houses of the Government and
+      Infrastructure shelves that carry an office's or an estate's word (the mayor's, the lord's, the noble
+      governor's, the halls, the royal seat, the palace) each take a cell OFFICE that follows its culture's office
+      register: East Asian by N-8 point 7 (c), South Asian by SOUTH ASIAN BUILD 2's U3, the other three by CULTURES
+      MEASURE 2's tables.
+    - (d) THE CELLS WITH NO COUNTERPART keep the neutral name (N-8 point 4 (f)). Whether such a house should stand in
+      that culture's towns at all (a stable, a smith or a coaching inn in the Mesoamerican-inspired; the peat cutter
+      in all five) is THE ROSTER'S QUESTION AND NOT THE TABLE'S. The two measures count the towns that hold each, per
+      tier, and the chair rules on the counts.
+    - (e) A NAME IS BUILT WITH ITS LINES. No name of the table prints in a culture until what prints beside it agrees:
+      the house's description, its services and their descriptions, its face's role, and the stored sentences that
+      name it. The seat's reach gives, per renamed family and culture, each line that carries the old word or says
+      what the new name denies (a grave at a cremation ground, grapes at a wine house, ale at a palm-wine house), with
+      its count of towns, and whether a twin by phrase serves or the line is withheld there. Where a family's lines
+      cannot be made true, its row is struck for that culture.
+    - (f) THE BLEND, ruled as a default, and N-8 POINT 4 (a) IS AMENDED SO: a blended town prints the house's PLAIN
+      name, which is the seam's label, save where the seam's label is itself one culture's word. Today that is the
+      Druid Circle alone, which prints "Grove Circle" in a blend, so that it agrees with its keeper's title, which the
+      gate already prints plain there. A record that names no culture prints the seam's label as today. The door's
+      table carries a plain column, and the church words' gate is not the door's gate (the seat's note). MEASURED WITH
+      THE SIX: the blended births by source pair, and the renamed houses whose two sources give one name; the chair
+      then rules whether a blend prints a name its sources agree on.
+    - (g) A HOUSE TO COME: the staple's U5 adds a rice huller to the catalogue. It joins the table as a row when it
+      lands.
+
+| the house as stored (what it prints today) | South Asian | East Asian | Arabic | Steppe | Mesoamerican |
+|---|---|---|---|---|---|
+| Parish church and its rungs ("House of worship", "Houses of worship", "Access to a house of worship") | Temple, Temples, Access to a temple | the same | Prayer hall, Prayer halls, Access to a prayer hall | as today | Temple, Temples, Access to a temple |
+| Cathedral, Great cathedral ("Great temple", "Grand temple") | as today | as today | Great prayer hall, Grand prayer hall | Great sanctuary, Grand sanctuary | as today |
+| Burial ground; Graveyard; Parish burial grounds ("Burial grounds") | Cremation ground; Cremation ground; Cremation grounds | as today | as today | as today; Burial mounds; Burial mounds | as today |
+| Burial grounds and charnel house | Great cremation grounds | Great burial grounds | Great burial grounds | Great burial grounds | Great burial grounds |
+| Cemetery network | Cremation and burial grounds | as today | as today | as today | as today |
+| Druid Circle (N-6 point 3) | Grove Circle | Grove Circle | Grove Circle | Grove Circle | Grove Circle |
+| Alehouse; Ale house | Palm-wine house | Wine house | Date-wine house | Mare's-milk house | Agave-wine house, provisional |
+| Coaching inn | Relay inn | Relay inn | Relay inn | Relay inn | as today, no counterpart |
+| Market square; Multiple market squares | Bazaar; Bazaars | Market ward; Market wards | as today | as today | Market plaza; Market plazas |
+| Daily markets; District markets | Daily bazaars; District bazaars | as today | as today | as today | as today |
+| Aqueduct or water system | Tanks and water channels | as today | Water channels and cisterns | as today | as today |
+| Free company hall | Mercenary hall | Mercenary hall | Mercenary hall | Mercenary hall | Mercenary hall |
+| Opera house | Hall of music and dance | as today | Hall of music | RETURNED | RETURNED |
+| Bardic college | College of music | College of music | College of music | RETURNED | House of song |
+| Gladiatorial school | Wrestling school | Martial school | School of arms | Wrestling school | Warriors' school |
+| Colosseum/arena | Great arena | Great arena | Great arena | Great arena | Great ballcourt |
+
+  - 6. THE DOOR'S GUARANTEE (a finding of CULTURE NAMES MEASURE 1, BY MESSAGE ONLY; this entry words the guarantee and
+    nothing of where). EVERY FORM THE DOOR PRINTS FOR A HOUSE STANDS WHERE A WITHHELD HOUSE'S FORMS ARE LISTED.
+    ORDERED OF THE DOOR'S BUILDER, SOUTH ASIAN BUILD 2, by this entry and by message: in the door's first commit, red
+    first, proved by execution in each of the five cultures and in a blend; and checked the same for every form its
+    gates already print for a house. FOR THE JOINER: the guarantee holds at every join, for every list of a withheld
+    house's forms on the lanes the door meets, the served veil's included, red first at the join. OWED: a security
+    reader reads the door against this guarantee by execution, on its own cases, before the lane that holds the door
+    is joined. No culture's name prints on any lane the chair has read, so nothing is exposed today.
+  - 7. STAPLE BUILD 3 BUILT `6befb08410` AND CLOSED AT ITS LINE before U5 (its message queued 04:41 UTC; every hook
+    exit 0; nothing uncommitted). As pushed since N-10: the engine's `c96026e7cf` merged at `9858ae511` by an ordinary
+    merge, no common file, nothing moved over the 720, the goods' and the staple's tests 74 of 74 (`5292aa5f0f`); U4's
+    two holders pinned again as signed, tests only (`3db2a585c0`), each a dated note, old beside new: `dp-village-31`
+    and the isolated forest town both read the next band below Pressured, so no stop; THE MEASURE of N-10 point 7 (b),
+    `N10-SHARES-MEASURE.md`. ACCEPTED. The pins went before the measure where N-10 point 7 (d) put them after; nothing
+    rests on it.
+    - (a) THE MEASURE, READ BY THE CHAIR with the three makers in source. Over 1,245 places (the 720 and the golden
+      corpus) the record's stored gap, the share the food view prints and the share the summary prints disagree in 87:
+      32 where all three are above nothing and unequal (a thorp's record says 13 and its page says 6); 28 in the
+      dependency form and 12 in the strain form where the record says nothing and the page says one; 8 not viable,
+      record and page unequal; 6 where the page says one and the summary prints a strain of nothing; one in the
+      support form. The golden port village is among the 12 in every culture: its record says it is fed, and its page
+      says three pounds of 428 are uncovered. THE CAUSE, as the seat names it and the source shows: THREE MAKERS. The
+      writer rounds its own gap. The view makes the gap again, as what is left of the need after its own rounded rows,
+      with a floor of one. The summary divides the view's pounds again, with no floor. So three pounds that nobody is
+      short of are the leavings of rounding the rows down.
+    - (b) RULED, THE ONE HOME: THE WRITER'S RECORD. (i) The writer publishes whole pounds that add up: the need, each
+      source, and the pounds uncovered, which are its true gap rounded; what rounding leaves over goes into the
+      largest source and never into the uncovered row. (ii) The share is made once, by the writer, from those pounds,
+      with the floor the view keeps today: where a whole pound is uncovered the share is at least one. The record
+      stores it. THE BAND'S READING DOES NOT MOVE: it reads the writer's gap as it does today, with the kinds term.
+      (iii) The view prints the record's pounds and share and makes none of its own; the summary prints the share it
+      is handed and divides nothing. (iv) A record saved before the writer published its split is read by today's
+      fallback and never rewritten. (v) A share of nothing is no strain: the summary then takes its next true form.
+    - (c) THE CURE IS A UNIT OF ITS OWN, STAPLE BUILD 4's first. Red first on the golden port village and on one place
+      of each of the six kinds. Its proof: the predecessor's tool over the 1,245 reads no disagreement; and every
+      stored figure and printed line that moves, old beside new, by name: the stored gap, the band, the page's pounds
+      and share, its issues, the summary's form. A BAND THAT MOVES IS A STOP. No golden is taken again before the
+      chair signs its rows. The stored figures that move are the chair's to sign under the deferral and are shown to
+      the owner. `hookTruthAtBirth` is then read again as N-10 point 7 (c) rules.
+    - (d) NAMED BY THE SEAT, AND A FACT FOR EVERY CHAIR: this chair's three messages reached it only at its close;
+      each was already built from the record. A MESSAGE TO A RUNNING SEAT MAY NOT JOIN ITS TURN. THE RECORD IS THE
+      CHANNEL THAT BINDS (COMMON point 12): an order that cannot wait goes on the record at once, and a security row
+      goes there by its guarantee.
+  - 8. STAPLE BUILD 4 BRIEFED BY POINTER (`prompts/START-STAPLE-BUILD-4.txt`): the cure of point 7, then U5, the
+    need's measure, U6. It takes the staple's own place once this entry is on the remote. THE COUNT WILL THEN BE SIX:
+    SOUTH ASIAN BUILD 2, STAPLE BUILD 4, SERVER-VEIL 23, ENGINE STEP 7, CULTURE NAMES MEASURE 1 and CULTURES MEASURE
+    2. THE ORDER OF PLACES after that is N-8 point 10's from its second item: SERVER-VEIL CHECK 4 after SERVER-VEIL
+    23's close; LOOK PEOPLE CHECK 1; the cultures' builder and the third culture reader.
+  - 9. SHOWN TO THE OWNER WITH THIS ENTRY, with no question: the houses' eight pictures; the table of point 5, old
+    beside new, with the three loanwords named as the alternative.
