@@ -1,0 +1,77 @@
+# The houses' names, culture by culture: what would change, and why
+
+You asked that every one of the catalogue's institutions take its counterpart in each culture "where appropriate and
+relevant". This sheet is one page per culture, in plain words. Each name below is a proposal: nothing prints until the
+chair rules it, you have seen it, and the lines printed beside it agree. A house stays the same house: only the name a
+town of that culture prints changes. Names the chair already ruled are not repeated here, save two I think are wrong.
+
+## Arabic-inspired
+
+**The changes, old beside new.**
+
+| shelf | today | would print |
+|---|---|---|
+| Government | Lord's overseer (the village under a distant lord) | Emir's overseer |
+| Government | Lord's steward | Emir's steward |
+| Government | Lord's appointee | Emir's appointee |
+| Government | Noble governor | Sultan's governor |
+| Government | Town council | Town notables |
+| Government | Mayor and council | Mayor and notables |
+| Halls and courts | Town hall | Governor's hall |
+| Halls and courts | City hall | Governor's palace |
+| Halls and courts | Palace/government complex | Palace |
+| Halls and courts | Courthouse | Judge's court |
+| Halls and courts | Multiple courthouses | Judges' courts |
+| Halls and courts | Multiple court buildings | Chief judges' courts |
+| Halls and courts | Small prison/stocks | Small prison |
+| Water and learning | Advanced water infrastructure | Great waterworks |
+| Water and learning | Great library | House of knowledge |
+| Trade | International trade center | Foreign merchants' hall |
+| Entertainment | Brothel (red light district) | Brothel quarter |
+| Entertainment | Red light district | Pleasure quarter |
+
+And three people's titles with them: the magistrate becomes **the judge**, the chief magistrate **the chief judge**, the
+first councillor **the head of the notables**.
+
+**Why, where it might surprise.**
+- **"Emir's" and "Sultan's".** The lord's own card in these towns already says "Emir", and the culture's table of
+  offices already makes a great city's ruler a "Sultan". The houses would say the same as the people.
+- **No town council, no town hall.** Those towns had no elected council and no hall of their own: the leading families
+  (the "notables") spoke for the town, and its business was done in the governor's house. So the council becomes the
+  town's notables and the hall becomes the governor's.
+- **Judges, not magistrates.** Justice there was the judge's (the qadi), and the culture's own description already says
+  "judges". "Magistrate" is a Roman word.
+- **"House of knowledge"** is what that world called its great libraries, where scholars were paid to read and teach
+  (Cairo had one from about 1005).
+- **The stocks go.** No source I found shows stocks or a pillory there; offenders were shamed by being paraded through
+  the streets instead. The house keeps its cells.
+- **"Red light district"** is an American phrase of the 1890s, and "international" and "infrastructure" are words of
+  1780 and 1927. They read out of place in any medieval town (every culture prints them today; I propose for my three).
+
+**Two of the chair's earlier rulings I think are wrong under your newer word.** "Market square" and "Multiple market
+squares" were kept as they are. That world's markets ran along covered streets, not round a square (the culture's own
+description says "market streets" and "covered lanes"). I would print **"Bazaar"** and **"Bazaars"**, as the
+South-Asian-inspired towns already will. The chair decides.
+
+**Weighed and left as they are, and why.**
+- **The bathhouse:** its own name is "hammam", which some players know and most would need explained. Yours to choose.
+- **The hospitals:** their own name, "bimaristan", needs explaining; "hospital" says the same.
+- **The inns:** "khan" is the word, but players would read it as a Mongol ruler.
+- **The guilds:** crafts there had an overseer and a street of their own, not a chartered guild, but no better word
+  serves; "guild" stays.
+- **The post relay station:** "barid" needs explaining.
+- **The monasteries:** they stay. Monks of another faith kept monasteries in that world, and its own houses of devotion
+  carry a living religion's words, which we do not print.
+- **The church, the cathedral, the burial grounds, the house of drink, the arenas:** already ruled (prayer halls,
+  date-wine house, great arena, and so on), and right.
+- **Theatres, a printing press, a foundling home, a democratic assembly, guilds that rule a town:** that world had none
+  of these. The name stays; whether such a house should stand in those towns at all is a separate question.
+- **Magic, adventuring and the exotic:** the game's own houses; nothing in that world reads better.
+
+## Mesoamerican-inspired
+
+Not yet read.
+
+## Steppe-inspired
+
+Not yet read.
