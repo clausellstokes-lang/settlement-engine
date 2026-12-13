@@ -69,6 +69,22 @@ const STORED = Object.freeze([
   'church guidance',
   'Indulgences and dispensations', // servicesGenerator.js
   "The Merchant Guilds and the Religious Authorities want the same households' money: tithes on one side, debts and contracts on the other. Church land exemptions and the church's rules on lending are a standing grievance with the merchants.", // factionDynamics.js
+  // SOUTH ASIAN BUILD 4, U1c (a): the writers no ruling named (their own test: churchLinesU1c.test.js)
+  "The great cathedral's spire is the tallest thing for miles.", // structuralValidator.js:285
+  'A cathedral dominates the skyline. Larger than anything else in the settlement, which may say something about what matters here.',
+  'Church authority is the formal source of governing legitimacy here; clergy hold both spiritual and temporal jurisdiction.', // rulingStructure.js:589
+  'Church institutions are well-embedded in civic life; their opinion on appointments, taxation, and law is sought and usually influential.',
+  'Clergy and church institutions exercise meaningful civic influence through moral authority, land ownership, and popular trust.',
+  'The priest has summoned someone before the church court. The village is divided on whether they deserved it.', // governanceNarrative.js:447
+  'The breakaway side in the religious schism. Claims doctrinal legitimacy and holds parallel services. Legal standing of its records and sacraments is disputed by the established institution.', // stressFactions.js:397
+  'The tithe in Purihalli is split two ways, and trade between the faithful of each grows harder.', // crisisSummaryVantage.js:366
+  'Has no say over the church or its clergy; whatever the seat wants from the faith, it must ask for.', // npcStructureVariants.js:145
+  "The church's roof and the poor box both want coin, and there is not enough for both.", // npcStructureVariants.js:238
+  'Tithe and dues', // institutionServices.js:47
+  'Collects the dues owed and the tithe',
+  'Great river city: bridge quarter, merchant districts, church hill above the flood line', // spatialGenerator.js:282
+  'Compact settlement around a central well and its church', // spatialGenerator.js:358
+  'Close-built stone houses below the church, a single defended gate', // spatialGenerator.js:361
 ]);
 
 describe('U1: every traced line prints its plain word in a town of the five, and as stored in the six', () => {

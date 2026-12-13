@@ -6,8 +6,9 @@
   CULTURES' BUILDER, by pointer. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-4.txt` on the
   record at `aaa9b66b777a`, its sha256 `9e5120e5...51de12` matched; COMMON-NINETEENTH; START-SOUTH-ASIAN-BUILD-3; N-20 (5,
   6, 13), N-22 (2, 7, 8), N-23 (5, 6, 8), N-24; read since: N-25 (the record at `5d2209f8fc49`), whose point 1 (b) sets the
-  East-Asian-inspired meat line as built here.
-- **Written:** 10:02 UTC on 2026-12-13 (STEP 1; U2, pushed `4d3eb0ab5`, hook exit 0 at 10:06 UTC); 10:08 UTC (the old words).
+  East-Asian-inspired meat line as built here; at the close, the record at `19a2e2413`, N-28 point 6 and N-29 point 8 (this seat's two units signed).
+- **Written:** 10:02 UTC on 2026-12-13 (STEP 1; U2, pushed `4d3eb0ab5`, hook exit 0 at 10:06 UTC); 10:08 UTC (the old words,
+  pushed `807eb9da0`, hook exit 0 at 10:12 UTC); 10:48 UTC (U1c (a); the close).
 
 ## STEP 1, THE BASE (09:19 to 09:26 UTC; sent to the chair, asking nothing)
 
@@ -76,20 +77,88 @@ negative control, a figure changed, reads unequal); sha256 after: the fixture `7
 BUILD 3's list); its code does not change. NOT WRITTEN, as ruled: the edge bundles (the owner's) and earlier seats' files
 under `docs/chair/` (history).
 
-## RESUME PLAN (SOUTH ASIAN BUILD 4, written 10:08 UTC)
+## U1c (a), THE CHURCH'S WRITERS NO RULING NAMED, ON SURFACES THAT READ THROUGH THE LEAF (N-8 point 7 (a), N-12 point 5 (a); built 10:13 to 10:47 UTC)
+
+Fifteen phrases join `churchLinesElsewhere.js :: CHURCH_PHRASES_ELSEWHERE`, each tagged the church's (the default) and read
+through the gate's predicate: the writers of ASIAN MEASURE 1's "What U1 leaves" marked NOT NAMED, and SOUTH ASIAN BUILD 2's
+OPTIONAL FOLLOW-UPS, where the surface that prints them already reads through the leaf. CHECKED AGAINST THE READERS' TABLES
+FIRST: the table names the writers and no words; every new word is the leaf's accepted register (the temple, the offerings,
+the priests, the faith; the twin a line that presumes nothing), and each layout twin is the generator's own ("the high
+ground", "the ridge", the bare "central well"). NO PHRASE ADDED FOR, and named for U1c (b): see the RESUME PLAN.
+
+PROOF. `tests/domain/display/churchLinesU1c.test.js` (new): red at `807eb9da0`, 5 of 7; green 7 of 7. The leaf's own test
+takes the fifteen stored lines at the end of its `STORED` list (its "no phrase stands for nothing" case; the pinned indices
+stand). The plant (one new phrase's pattern broken) reds 5 of 7; taken out, the leaf's sha256 `9085f311...931c9688` before
+and after. Green by name: the new test, the leaf's, the seam's, the guarantee's, the gate's, the meat lines' and both
+walkers, 8 files, 126 of 126. THE FIELD, 120 births, base `807eb9da0` against the cure: of 317,618 printed lines, 28 move,
+in 16 towns, every one in the five, no moved span holding a church word (`tools/sab4-moves-list.mjs`). THE HOLDERS: 95
+files by name (every test that imports the leaf or holds one of the fifteen lines, the users of the culture grid, the six
+surfaces', and U2's 83), 1,342 of 1,349; the 7 red cases are U2's seven, red at the base case for case: no holder moves.
+Gates: 167, 1113, lint 0 errors and 40 warnings.
+
+VISIBLE WORDS CHANGED, old beside new (the culture's line, else the twin where the town lacks what it names), each the
+owner's to strike:
+
+| writer | old | new (the culture's line) | twin |
+|---|---|---|---|
+| structuralValidator.js:285 | The great cathedral's spire is the tallest thing for miles. | The great temple's tower is the tallest thing for miles. | A tower is the tallest thing for miles. |
+| structuralValidator.js:286 | A cathedral dominates the skyline. | A great temple dominates the skyline. | A single great building dominates the skyline. |
+| rulingStructure.js:589 | Church authority is the formal source of governing legitimacy here; clergy hold both spiritual and temporal jurisdiction. | Temple authority ...; priests hold both ... | The faith's authority ...; its leaders hold both ... |
+| rulingStructure.js:599 | Church institutions are well-embedded in civic life; | Temple institutions are well-embedded in civic life; | The faith's institutions are well-embedded in civic life; |
+| rulingStructure.js:603, claimStanding.js:164 | Clergy and church institutions exercise meaningful civic influence | Priests and temples exercise meaningful civic influence | The faith exercises meaningful civic influence |
+| governanceNarrative.js:447 | before the church court | before the temple court | before the faith's court |
+| stressFactions.js:397 | its records and sacraments | its records and rites | |
+| crisisSummaryVantage.js:366 | The tithe in X is split two ways | The offerings in X are split two ways | |
+| npcStructureVariants.js:145 | Has no say over the church or its clergy; | Has no say over the temples or their priests; | Has no say over the faith or its leaders; |
+| npcStructureVariants.js:238 | The church's roof and the poor box | The temple's roof and the poor box | Repairs and the poor box |
+| institutionServices.js:47 (name) | Tithe and dues | Offerings and dues | |
+| institutionServices.js:47 (line) | Collects the dues owed and the tithe | Collects the dues owed and the offerings | |
+| spatialGenerator.js:282 | church hill above the flood line | temple hill above the flood line | the high ground above the flood line |
+| spatialGenerator.js:358 | central well and its church | central well and its temple | central well |
+| spatialGenerator.js:361 | below the church | below the temple | below the ridge |
+
+In the 120 births, moved: the arrival scene (Overview) in 7 towns; the power descriptions, the church court and the
+schism's sacraments (Power and the print) in 4 South-Asian-inspired towns; the layout lines in 3; the service and its line
+in 1 Steppe-inspired hamlet. FOR THE OWNER'S SIGNING: nothing stored moves, no golden, pin or figure.
+
+## THE CLOSE (10:48 UTC): SOUTH ASIAN BUILD 4 closes near its line, with U1c (b) unbuilt
+
+Pushed: U2 `4d3eb0ab5` (signed, N-28 point 6); the old words `807eb9da0` (signed, N-29 point 8); U1c (a) with this STATE
+(the commit after them). U1c (b) would cross this seat's line and is not begun. FOR THE CHAIR: U1c (a)'s fifteen lines
+(above), old beside new; nothing stored moves.
+
+## RESUME PLAN (SOUTH ASIAN BUILD 4, written at its close, 10:48 UTC)
 
 A successor starts here alone:
 1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, START-SOUTH-ASIAN-BUILD-4 and -3 (their
-   order binds a successor with its own name in place), this STATE whole, and on the record every entry after N-25 that
-   names this seat or lane.
-2. DONE: U2; the old words outside the data (above). NEXT, the start file's point 4:
-3. U1c widened (SOUTH ASIAN BUILD 3's item 4); the Steppe-inspired unit, A MEASURE FIRST, its table in a message that
-   ends the turn (N-20 point 5 (f)); then the honorific cells, the alias (N-19 point 6 (c)), the demand rows, U3 to U7.
-   NOT ORDERED: the druid list's narrowing and the four cultures' leaving of the church's words; the church's own names for
-   the Germanic- and the Slavic-inspired (held for the owner, N-22 point 2 (b), N-25 point 5 (c)); the given names' cells
-   (N-23 point 5, N-25 point 4 (f): only on a sourced sort).
-4. THE PROOF RENDER and THE HOLDERS as SOUTH ASIAN BUILD 3's items 6 to 8; `tools/sab4-moves-by-culture.mjs <base> <tip>`
-   tables the moved lines by culture and counts any that are not the unit's own.
+   order binds a successor with its own name in place), this STATE whole, and on the record N-28 point 6 and N-29 point 8 (this
+   seat's units signed) and every entry after it that names this seat or lane.
+2. DONE: U2; the old words outside the data; U1c (a). NEXT, U1c (b), THE SURFACES THAT DO NOT YET READ THE LEAF, a unit
+   of its own, each surface read whole and wired to `churchLineShown` on the field that prints the line, red first. What
+   the 120 births still print in the five (`sab-words.mjs church` at this close): the governance conflict "The church is
+   demanding veto power ..." and "... before the church court ..." on Summary/Overview and Print/Tonight (both phrases are
+   in the leaf; the surface does not read it there; `pdf/sections/TonightAtTheTable.jsx` and the Overview's governance
+   line); the conversion summary "The tithe in X is split two ways" on Print/Overview (`crisisSummaryVantage.js:366`, in
+   the leaf now); a holder's two constraints on World/NPCs (`npcStructureVariants.js:145, 238`, in the leaf now; the
+   card's constraint field in `npcComponents.jsx` does not read it); the history event "... or a cathedral raised ..."
+   on World/History and the print (`historyData.js:1917`, `historyGenerator.js:812`; no phrase yet, no surface reads the
+   leaf); the state prose on the cathedral inside the Overview's market lines (`dossierStateProse/general.generated.js`,
+   ASIAN MEASURE 1's four lines; read at print, never regenerated); the conflict issue "Tithes owed on trade"
+   (`conflictIssues.js:179`, not seen in the 120). NOT THIS LANE'S, named: "the druid circle" in a goal and "Druid
+   Circle" on the Magic tab are a house's name, the door's callers (the names' lanes); "Confession, of a kind." in a
+   tie is no ruled writer (the arson hook's confession STAYS, E-157 point 4 (c)): name it to the chair.
+3. Then the Steppe-inspired unit, A MEASURE FIRST (N-20 point 5 (f)): what prints for the monarch, the sovereign by tier,
+   the lord and the war-leader, and which word prints where one card is both a face and an office's holder, in one
+   table in a message that ends the turn; then the cells as the chair rules them ("Noyan", "Khatun").
+4. Then, as the line allows: the honorific cells (`faceHonorifics.js`; with them, named on the record since: N-29 point 3 (f)'s
+   three honorifics a built house row needs, "Master of the Hall", "Head of the Five", "Labour-House Master", and the
+   honorific of the town head's card that N-29 point 6 (e) names); the alias (N-19 point 6 (c)); the demand rows; U3 to
+   U7. NOT ORDERED: the druid list's narrowing and the four cultures' leaving of the church's words; the church's own
+   names for the Germanic- and the Slavic-inspired (held for the owner); the given names' cells (only on a sourced sort).
+   Named on the record for this lane and the lists' reader: a nickname of the Germanic-inspired pool (N-29 point 2 (d)).
+5. THE PROOF RENDER and THE HOLDERS as SOUTH ASIAN BUILD 3's items 6 to 8; `tools/sab4-moves-by-culture.mjs` and
+   `tools/sab4-moves-list.mjs <base> <tip>` table the moved lines old beside new. A holders' run of about 95 files takes
+   about fifteen minutes in the background; the 7 red cases at `807eb9da0` are named under U2.
 
 # SOUTH ASIAN BUILD 3: STATE
 

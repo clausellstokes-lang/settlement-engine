@@ -124,6 +124,30 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   phrase(/^Indulgences and dispensations$/g, 'Absolutions and grants'),
   // the merchants' grievance (generators/factionDynamics.js), in the offerings' and the temple's words:
   phrase(/\btithes on one side, debts and contracts on the other\. Church land exemptions and the church's rules on lending are a standing grievance with the merchants\./g, 'offerings on one side, debts and contracts on the other. The temples\' land exemptions and their rules on lending are a standing grievance with the merchants.', ['church'], 'offerings on one side, debts and contracts on the other. The faith\'s land exemptions and its rules on lending are a standing grievance with the merchants.'),
+  // SOUTH ASIAN BUILD 4, U1c (a) (N-8 point 7 (a), N-12 point 5 (a); ASIAN MEASURE 1's "What U1 leaves", NOT NAMED): the
+  // writers no ruling named, on surfaces that already read through this leaf. The arrival scene's two siblings of U1's lines
+  // (generators/structuralValidator.js):
+  phrase(/\bThe great cathedral's spire is the tallest thing for miles\./g, 'The great temple\'s tower is the tallest thing for miles.', ['church'], 'A tower is the tallest thing for miles.'),
+  phrase(/\bA cathedral dominates the skyline\./g, 'A great temple dominates the skyline.', ['church'], 'A single great building dominates the skyline.'),
+  // the religious power's descriptions (generators/power/rulingStructure.js; generators/power/claimStanding.js):
+  phrase(/\bChurch authority is the formal source of governing legitimacy here; clergy hold both spiritual and temporal jurisdiction\./g, 'Temple authority is the formal source of governing legitimacy here; priests hold both spiritual and temporal jurisdiction.', ['church', 'priest'], 'The faith\'s authority is the formal source of governing legitimacy here; its leaders hold both spiritual and temporal jurisdiction.'),
+  phrase(/\bChurch institutions are well-embedded in civic life;/g, 'Temple institutions are well-embedded in civic life;', ['church'], 'The faith\'s institutions are well-embedded in civic life;'),
+  phrase(/\bClergy and church institutions exercise meaningful civic influence\b/g, 'Priests and temples exercise meaningful civic influence', ['church', 'priest'], 'The faith exercises meaningful civic influence'),
+  // the governance conflict (generators/power/governanceNarrative.js) and the schism's breakaway power (generators/power/stressFactions.js):
+  phrase(/\bbefore the church court\b/g, 'before the temple court', ['church'], 'before the faith\'s court'),
+  phrase(/\bits records and sacraments\b/g, 'its records and rites'),
+  // the conversion summary (domain/crisis/crisisSummaryVantage.js), in the offerings' word as U1's "The tithe is split":
+  phrase(/\bThe tithe in (.+?) is split two ways\b/g, 'The offerings in $1 are split two ways'),
+  // a holder's constraints (data/npcStructureVariants.js):
+  phrase(/\bHas no say over the church or its clergy;/g, 'Has no say over the temples or their priests;', ['church', 'priest'], 'Has no say over the faith or its leaders;'),
+  phrase(/\bThe church's roof and the poor box\b/g, 'The temple\'s roof and the poor box', ['church'], 'Repairs and the poor box'),
+  // the service and its line (data/institutionServices.js), in the offerings' word:
+  phrase(/^Tithe and dues$/g, 'Offerings and dues'),
+  phrase(/\bCollects the dues owed and the tithe\b/g, 'Collects the dues owed and the offerings'),
+  // the city and the village layout lines (generators/spatialGenerator.js), in the temple's word; each twin the generator's own:
+  phrase(/\bchurch hill above the flood line\b/g, 'temple hill above the flood line', ['church'], 'the high ground above the flood line'),
+  phrase(/\bcentral well and its church\b/g, 'central well and its temple', ['church'], 'central well'),
+  phrase(/\bbelow the church\b/g, 'below the temple', ['church'], 'below the ridge'),
 ]);
 
 /** The church's set's pool. */
