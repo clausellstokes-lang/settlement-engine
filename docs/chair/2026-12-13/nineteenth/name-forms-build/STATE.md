@@ -77,6 +77,12 @@ Nothing: unit 3 moves no stored string over the banked 720.
 
 Nothing yet.
 
+## THE CLOSE
+
+CLOSED AT ITS LINE at 08:33 UTC, after unit 3 (`0c4c26a63c5f`), by its own estimate of about 245,000 against its
+line of 350,000: unit 4 whole would cross it. Nothing unpushed. The record read at `0d2bfc9ad1e6` (N-19 the newest; N-20,
+the chair's word of 08:19 UTC, not yet on it).
+
 ## RESUME PLAN
 
 Units 1 to 3 are pushed. Read COMMON, the start file, N-18, N-19 point 8 and N-20 (the chair's word of 08:19 UTC above)
