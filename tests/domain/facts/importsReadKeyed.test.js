@@ -5,7 +5,7 @@
  * shortage word of several goods is held only where the imports hold every good it names: one good of it is not the word.
  */
 import { describe, it, expect } from 'vitest';
-import { housesOnSpentGround } from '../../../src/domain/facts/houseInputAtHand.js';
+import { houseInputAtHand, housesOnSpentGround } from '../../../src/domain/facts/houseInputAtHand.js';
 import { entryMeetsName, listHoldsGoodsOf } from '../../../src/domain/supply/listEntryGoods.js';
 
 /** A town whose one marsh is spent and whose ropemaker works it, with these imports. @param {string[]} imports */
@@ -29,5 +29,19 @@ describe('the imports read keyed: a key that meets counts, else the words (N-78 
     expect([...housesOnSpentGround(marshTown(['Medicinal herbs']))]).toEqual([['Ropemaker', 'reeds']]);
     expect([...housesOnSpentGround(marshTown(['Reeds, peat, and marsh herbs (local wetlands exhausted)']))]).toEqual([]);
     expect([...housesOnSpentGround(marshTown(['Dried reeds']))]).toEqual([]);
+  });
+
+  // RULING BR21 STANDS (the chair's correction of 21:50 UTC on 2026-12-13, N-93 point 1 (b) to (d)): where a house of medicine
+  // asks for herbs, the words decide as at the lane's tip `5981d8dc8eae`, never the goods' table (which reads the grove's entry
+  // as herbs)
+  it('the ritual entry alone brings no herbs to a house of medicine; "Herbs and forage" does', () => {
+    /** @param {string[]} imports */
+    const town = (imports) => ({ config: {}, economicState: { primaryImports: imports }, institutions: [{ name: 'Alchemist shop' }, { name: 'Apothecary' }] });
+    const reach = (/** @type {string[]} */ imports, /** @type {string} */ house) => houseInputAtHand(town(imports), 'herbs', { name: house }, { rawResource: 'medicinal herbs' });
+    for (const house of ['Alchemist shop', 'Apothecary']) {
+      expect(reach(['Ritual wood and herbs (ancient grove damaged)'], house), house).toBe('missing');
+      expect(reach(['Herbs and forage (local gathering areas exhausted)'], house), house).toBe('imported');
+      expect(reach(['Medicinal herbs'], house), house).toBe('imported');
+    }
   });
 });

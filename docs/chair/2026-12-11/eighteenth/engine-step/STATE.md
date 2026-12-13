@@ -16,7 +16,7 @@ A builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the e
 | The 50 holder test files | 973 passed, 8 failed: the holders' 8 by title (md5 of the sorted titles `865d670a...`) |
 | The four price-list files, `labelJoins`, the boundary ratchet, `tradeLinks`, the arm `listEntryGoodsKeyed` | 8 files, 105 of 105 |
 
-A NOTE SENT WITH THE BASE (not a STOP): `houseInputAtHand.js` (above `KEY_IMPORT_WORDS`) carries the sixth chair's RULING BR21 in a comment, "RITUAL HERBS ARE NOT AN APOTHECARY'S OR AN ALCHEMIST'S STOCK". N-87 point 1 (b) rules the contrary for C39519 (the goods' table reads "Ritual wood and herbs (ancient grove damaged)" as herbs). The signed patch leaves that comment as it stands; it is not touched unless the chair rules it.
+A NOTE SENT WITH THE BASE (not a STOP): `houseInputAtHand.js` (above `KEY_IMPORT_WORDS`) carries the sixth chair's RULING BR21 in a comment, "RITUAL HERBS ARE NOT AN APOTHECARY'S OR AN ALCHEMIST'S STOCK". N-87 point 1 (b) rules the contrary for C39519 (the goods' table reads "Ritual wood and herbs (ancient grove damaged)" as herbs). The signed patch leaves that comment as it stands; it is not touched unless the chair rules it. RULED AT 21:50 UTC, N-93 point 1: BR21 STANDS (below, (b) CORRECTED BY N-93).
 
 ## (b) BY THE READING (ii), AS SIGNED (N-87 point 1): BUILT
 
@@ -29,31 +29,61 @@ THE PATCH (`data/u12-b-ii-build.patch.txt`) applied at the lane's tip clean and 
 | PLANT: the shortage word held by a shared good (`imports.some((imp) => entryMeetsName(imp, word) === true)` for `listHoldsGoodsOf`) | red 1 of 2, the reeds case alone; taken out, `houseInputAtHand.js` sha256 `2adb4a98...` equal |
 | THE MEASURE AGAIN (`tools/u12-b-readers.mjs`, the tip beside the build, the 720; `data/u16-b-ii-readers.md`) | `housesShortOf` 0 towns, `housesOnSpentGround` 0, `housesWantingTradeInput` 0, `importsBroughtAtBirth` 0: NO ROW OF THE 720 MOVES, equal to ENGINE STEP 15's table |
 | The 37 test files naming the five readers, tip beside build (the holder as it stood) | tip 620 passed, 9 failed; build 619 passed, 10 failed; THE ONE MOVE `bar7EconTab` C39519, the tip's 9 the build's by title: equal to ENGINE STEP 15's table |
-| THE HOLDER, its own commit with a dated note (N-87 point 1 (b)): the case strikes "Ritual wood and herbs (...)" too | C39519 1 of 1 at the tip and 1 of 1 with the build |
+| THE HOLDER, its own commit with a dated note (N-87 point 1 (b)), pushed `c185cff9e`: the case strikes "Ritual wood and herbs (...)" too | C39519 1 of 1 at the tip and 1 of 1 with the build. WITHDRAWN BY N-93 point 1 (d): restored in the next commit (below) |
 | `engineCoreLazyEdge`, `factHomesLazy`, `layerBoundaries`, tip beside build | 4 failed, 10 passed on each; the failures' bodies equal by md5 (`c8094948...`): THE BUILD ADDS NO LAZY EDGE |
 | EVERY PUSH on the build's tree | the 26 files 1,136 passed, 9 failed, both md5 equal; the report door equal (judged 12,858, DARK 1,419, reviewable 393); the 50 holder files 973 passed, the 8 by title equal (`865d670a...`); the price files, `labelJoins`, boundary, `tradeLinks`, both arms and `bar7EconTab` whole, 121 of 121 |
 | The three gates | the push's hook |
+
+## (b) CORRECTED BY N-93 (the chair's correction of 21:50 UTC, found on the record at 22:34 UTC after `bd50a491` was pushed; the chair's message of 21:47 UTC had not reached this seat): BUILT
+
+N-93 point 1: BR21 STANDS; (b) by the reading (ii) stays signed EXCEPT FOR THE HERBS OF A HOUSE OF MEDICINE, where the words decide as at `5981d8dc8eae` in every path the build touches; the holder is not touched; the arm gains one case, red first; measured again, the 37 files at the tip's own figures, no holder.
+
+THE CURE (the commit after `bd50a491`): one predicate in `houseInputAtHand.js`, `herbsOfMedicine(name, house)`: the house's catalogue id is `apothecary`, `apothecary_established` or `alchemist_shop` (BR21's "an apothecary's or an alchemist's stock") and the goods' table reads the name as naming herbs. Where it holds, the keyed test is skipped and the words decide as at the tip: `importBrings` (both `imported` lines of `inputAtHandCore`), `yieldImported` and `shortageImported` (the spent-ground reading, the house handed in), and in `resourceGenerator.js :: importsBroughtAtBirth` `bringsGood` and `holds` (the house each word is brought for handed in). `importsBring` is not touched: its keys are `HOUSE_TRADE_INPUT`'s, none of them herbs. The houses of the foraging grounds that are no house of medicine (the beekeeper, the forage) stay keyed. `tests/components/bar7EconTab.test.jsx` restored to the tip's text (sha256 `9aef7143...` equal to `5981d8dc8eae`'s).
+
+| Proof | Read |
+|---|---|
+| THE ARM'S ONE CASE (`importsReadKeyed`: for the Alchemist shop and the Apothecary, "Ritual wood and herbs (ancient grove damaged)" alone reads `missing`; "Herbs and forage (local gathering areas exhausted)" and "Medicinal herbs" read `imported`) | red first at `bd50a491` (1 of 3, the case alone); the cure 3 of 3 |
+| PLANT: the exception struck from `importBrings` | red 1 of 3, the case alone; taken out, `houseInputAtHand.js` sha256 `f1bad4cf...07ce7be` equal |
+| THE 720 AGAIN (`tools/u12-b-readers.mjs`, `5981d8dc8eae` beside the cure; `data/u16-b-ii-br21-readers.md`) | the four readers 0, 0, 0, 0: NO ROW MOVES |
+| THE 37 FILES, the cure (the tip's own figures 620 passed, 9 failed) | 620 passed, 9 failed: the tip's 9 by title, NO HOLDER |
+| EVERY PUSH on the cure's tree | the 26 files 1,136 passed, 9 failed, both md5 equal; the report door equal (judged 12,858, DARK 1,419, reviewable 393); the 50 holder files 973 passed, the 8 equal (`865d670a...`); the price files, `labelJoins`, boundary, `tradeLinks`, both arms and `bar7EconTab` whole, 122 of 122 |
+| `engineCoreLazyEdge`, `factHomesLazy`, `layerBoundaries` | 4 failed, 10 passed; the bodies' md5 `c8094948...`, equal to the tip's: no lazy edge |
+
+NAMED, NOT BUILT (the bar): the birth path's exception (`bringsGood`, `holds`) has no arm of its own; the 720 reads it unmoved.
 
 ## FOR THE OWNER'S SIGNING (COMMON point 8; not signed here)
 
 THE FIRST-PAINT CLOSURE RISES WITH (b): `resourceGenerator.js` (a generator, so its domain imports ride eager `engine-core`) now imports `listEntryGoods.js`. Measured by `tests/build/vendorPdfLazy.test.js` (Tier 9.7, `VERIFY_DIST=1`) on a fresh build of each tree:
 
-| Figure | The tip `5981d8dc8eae` | The build | Budget |
-|---|---|---|---|
-| First-paint static closure, raw bytes | 3,676,882 | 3,677,253 (+371) | 1,175,492 |
-| gzip | 1,050,321 | 1,050,413 (+92) | 373,999 |
-| Brotli | 853,131 | 853,226 (+95) | 313,994 |
-| `engine-core` chunk | 344,965 | 345,289 (+324) | |
+| Figure | The tip `5981d8dc8eae` | `bd50a4911` | The close (the BR21 cure) | Budget |
+|---|---|---|---|---|
+| First-paint static closure, raw bytes | 3,676,882 | 3,677,253 (+371) | 3,677,481 (+599) | 1,175,492 |
+| gzip | 1,050,321 | 1,050,413 (+92) | 1,050,542 (+221) | 373,999 |
+| Brotli | 853,131 | 853,226 (+95) | 853,482 (+351) | 313,994 |
+| `engine-core` chunk | 344,965 | 345,289 (+324) | not read | |
 
 The three budget cases are red at the tip and at the build alike (the lane's own, the same 4 failures by title, md5 `42ba6d1f...`); the lane's push gates do not read them. The rise is the build's, named for the owner.
 
-## FOR THE JOIN (current at (b)'s push)
+## FOR THE JOIN (current at the close)
 
-Since ENGINE STEP 15's close the product changes in three files: `src/domain/facts/houseInputAtHand.js` (`importBrings`, `shortageImported`; the imports read keyed first, the words after), `src/domain/supply/listEntryGoods.js` (two exports, `entryMeetsName`, `listHoldsGoodsOf`), `src/generators/resourceGenerator.js :: importsBroughtAtBirth` (`bringsGood`, `holds`). Tests: `tests/domain/facts/importsReadKeyed.test.js` added; `tests/components/bar7EconTab.test.jsx` C39519 strikes one more import. ENGINE STEP 15's FOR THE JOIN stands otherwise word for word. A lane that reads the ritual grove's herbs as no herbs, or holds a ground's shortage word by one shared good, reds at the merge, by design.
+Since ENGINE STEP 15's close the product changes in three files: `src/domain/facts/houseInputAtHand.js` (`importBrings`, `shortageImported`, `herbsOfMedicine`: the imports read keyed first, the words after, the herbs of a house of medicine by the words alone), `src/domain/supply/listEntryGoods.js` (two exports, `entryMeetsName`, `listHoldsGoodsOf`), `src/generators/resourceGenerator.js :: importsBroughtAtBirth` (`bringsGood`, `holds`, each with the house it brings for). Tests: `tests/domain/facts/importsReadKeyed.test.js` added (3 cases). `tests/components/bar7EconTab.test.jsx` stands as at `5981d8dc8eae` (moved in `c185cff9e`, restored in the cure). ENGINE STEP 15's FOR THE JOIN stands otherwise word for word. A lane that reads the grove's ritual herbs as a medicine house's herbs, or holds a ground's shortage word by one shared good, reds at the merge, by design. The first-paint rise above is the join's to see beside its budget.
 
-## NEXT (at (b)'s push)
+## FOR THE CHAIR TO PLACE, NAMED, NOT BUILT (carried from ENGINE STEP 15)
 
-(c), as ENGINE STEP 15's RESUME PLAN item (2) words it, measured first over the 720, within the bound signed in advance (no row of the 720 and no holder moves).
+The channel's identity; stamping a native house at its birth; unit 4's two rows (N-51 point 2: named); the pill's Glass sand; THE READING (i) (FOR THE OWNER, ENGINE STEP 15's section); a category column on the goods' table (N-76 point 4 (iii)). NOTED: `resourceGenerator.js :: importWordsOfImportedGaps` reads its imports by words; no reader of (b) or (c).
+
+## RESUME PLAN (ENGINE STEP 16, AT ITS CLOSE; written 23:14 UTC; a successor starts here alone)
+
+ENGINE STEP 16 CLOSES BEFORE (c): about 265,000 by its own estimate, and (c), with its measure, its two files read whole and its proofs, would cross 350,000. PUSHED BY THIS SEAT: `c185cff9e` (the C39519 holder moved by N-87 (b), WITHDRAWN by N-93), `bd50a4911` ((b) by the reading (ii) as signed), and the close (the BR21 cure of N-93 point 1, the holder restored, STATE). Nothing unpushed.
+
+Read COMMON-NINETEENTH, your start file, this section and ENGINE STEP 15's whole. `npm ci`. FETCH THE RECORD: N-93 and every entry after it naming this lane (the chair's reading of the BR21 cure above above all).
+
+NEXT: (c), as ENGINE STEP 5's start file item 2 words it ("the stock test of `needListOf`, and `recordHoldsGood`, read keyed"), BY THE READING (ii) (a key that meets counts, else the words), AND BY N-93 point 1 (e): THE HERBS OF A HOUSE OF MEDICINE BY THE WORDS ALONE there too (`houseInputAtHand.js :: herbsOfMedicine`). MEASURED FIRST over the 720, the old read beside the keyed read, every moved row by reader and by house; signed in advance within one bound (no row of the 720 and no holder moves), else held as a patch and one message for signing. WHAT THIS SEAT READ, for the successor (read the two files whole again; nothing of (c) was built):
+- `src/domain/facts/needNotBroughtIn.js :: stockHad` (the stock test, line 174) reads the imports by words (`WORKED_INPUT`, `wholeTokens`, `GOOD_HAD_COPY.livestock.bought`). The module is an EAGER leaf (its header: no import of a lazily pinned module; FIX-123 once stopped the shell booting). `listEntryGoods.js` now rides eager `engine-core` (a generator imports it since `bd50a4911`): run `tests/architecture/engineCoreLazyEdge.test.js` and `factHomesLazy.test.js` tip beside build (their 4 reds are the lane's own; the bodies' md5 at this close `c8094948...`). `tests/generators/faultsNeed.test.js` holds `GOOD_HAD_COPY` to `inputAtHandCore` word by word and the leaf's list equal to the page's: it is among the 37 files.
+- `src/domain/coherence/readerBattery.js :: recordHoldsGood` (module-private, line 96; read lines 1 to 170 by this seat) is an INSTRUMENT, and its head note says: "Deliberately its own simple reader (a word in common), not the cure's table: an instrument that imported the cure would measure the cure against itself." BRING THAT SENTENCE TO THE CHAIR WITH THE MEASURE: keying it is the chair's to rule against that note (N-93 point 1 (h): a standing note by name). `tools/u4-readers.mjs` holds a copy of it and the pattern for asking it of every commodity; a measure may compile each tree's own function text rather than a copy.
+- THE PROOFS, as at (b): the arm red first, the plant, the 720, the 37 files at 620 passed and 9 failed with no holder (`r5`: `grep -rlE 'houseInputAtHand|housesShortOf|housesOnSpentGround|housesWantingTradeInput|importsBroughtAtBirth' tests`, 45 named, 37 run), and the files naming `needNotBroughtIn` and `readerBattery`, tip beside build.
+
+EVERY PUSH: the 26 files 1,136 passed, 9 failed (writerReach 4, observedShapeReaders 5; THE FORM md5 `b0c6d910...`, `926ae756...`); writerReach by the report door (exit 0; judged 12,858; DARK 1,419; reviewable 393); the 50 holder files 973 passed with the holders' 8 by title (md5 `865d670a...`); the price files, `labelJoins`, the boundary ratchet, `tradeLinks`, the two arms and `bar7EconTab` whole green (122 of 122); ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red; no equal head is pushed. The 26 files by path: ENGINE STEP 7's section (THE 25 FILES BY PATH) and the arm `tests/joins/listEntryGoodsKeyed.test.js`; the 50: `grep -rlE 'supplyKernel|computeActiveChains|entryMakingHouses' tests`.
 
 # ENGINE STEP 15
 

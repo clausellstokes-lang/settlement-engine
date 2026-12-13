@@ -120,16 +120,13 @@ describe('BAR7-ECON item 2 (8g): the service economy\'s card reads the leaf\'s w
   // medicinal herbs"); no town of 744 isolated births (36 shapes of size and crisis, both trees) bears a service card through a house the leaf
   // lifts to impaired. The record is C39519's own born town with the shop's two gaps written as the base's birth wrote them
   // ("lacks access to medicinal herbs", "… hot_springs_mineral") and the herbs off its imports: the town as on no road.
-  // RE-AIMED (ENGINE STEP 16, 2026-12-13; the chair's signing N-87 point 1 (b), the owner's to strike): THE GOODS' TABLE IS THE
-  // ONE READING OF WHAT AN ENTRY BRINGS (the imports read keyed, N-78 point 5): the town's "Ritual wood and herbs (ancient grove
-  // damaged)" brings herbs by the table, so the case strikes that entry too and the shop is left unfed, as it proved before
   /** @param {any} born @returns {any} */
   const unfed = (born) => {
     const s = JSON.parse(JSON.stringify(born));
     const gaps = (s.resourceAnalysis?.gaps || []).filter((/** @type {any} */ g) => g?.institution !== 'Alchemist shop');
     for (const chain of ['medicinal herbs', 'hot_springs_mineral']) gaps.push({ chain, institution: 'Alchemist shop', kind: 'missing', impact: `Alchemist shop exists but lacks access to ${chain}`, severity: 'high' });
     s.resourceAnalysis = { ...s.resourceAnalysis, gaps };
-    s.economicState.primaryImports = (s.economicState.primaryImports || []).filter((/** @type {any} */ x) => !/^medicinal herbs$/i.test(String(x)) && !/^ritual wood and herbs\b/i.test(String(x)));
+    s.economicState.primaryImports = (s.economicState.primaryImports || []).filter((/** @type {any} */ x) => !/^medicinal herbs$/i.test(String(x)));
     return s;
   };
   test('C39519: "Alchemical Trade" through an alchemist shop the page marks short prints no "Operational"', () => {
