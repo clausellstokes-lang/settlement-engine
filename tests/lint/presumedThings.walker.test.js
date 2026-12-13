@@ -308,6 +308,18 @@ describe('F3 — a declaration counts only on an object a door draws, and only w
     expect(things(N, cell('Opera house', 'Temple of the herb gardens'))).toEqual(['temple :: Temple of the herb gardens']); // a name never answers for itself
   });
 
+  // N-49 point 3, signed (2026-12-13; NAMES ROWS BUILD 5): a role-word key binds to the houses whose face it is OR whose
+  // face's holder form it is (`src/data/holderTitleForms.js`); a key that is neither is still refused.
+  test('N-49 point 3: a role-word key that is a face\'s holder form binds to that face\'s houses; a key that is neither is refused', () => {
+    const R = 'src/data/houseRoleWordsByCulture.js';
+    const roleWord = (/** @type {string} */ key) => `export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({\n  mesoamerican: Object.freeze({\n    '${key}': 'the head priestess',\n  }),\n});\n`;
+    const things = (/** @type {string} */ src) => scanSource(R, src).map((h) => `${h.thing} :: ${h.text}`);
+    expect(things(roleWord('the abbess'))).toEqual([]); // the abbot's holder form: the monastery
+    expect(things(roleWord('the senior abbess'))).toEqual([]); // the senior abbot's holder form: the monastery's higher rungs
+    expect(things(roleWord('the abbot'))).toEqual([]); // the face itself, as before
+    expect(things(roleWord('the opera boss'))).toEqual(['clergy :: the head priestess']); // neither: refused
+  });
+
   test('planted: a door\'s pool followed through a local, a parameter, a function\'s return and an import', () => {
     const lines = [
       "const P = [{ text: 'The militia drills on the green every week.', needs: ['militia'] }];",

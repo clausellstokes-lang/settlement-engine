@@ -8,7 +8,8 @@
  * The names' seam prints three kinds of line, each only where a house stands:
  *   `src/data/houseNamesByCulture.js`      a name's cell, keyed by the house's STORED name (the table's top-level key);
  *   `src/data/houseNameLinesByCulture.js`  a twin line, under the group header that names its house (`// <stored name>`);
- *   `src/data/houseRoleWordsByCulture.js`  a face's role word, keyed by the stored title: the houses whose face it is.
+ *   `src/data/houseRoleWordsByCulture.js`  a face's role word, keyed by the stored title: the houses whose face it is, or
+ *                                          whose face's holder form it is (N-49 point 3: "the abbess" is the abbot's).
  * Such a line is a BOUND line of that house: exempt as a bound line is, NEVER FOR SIZE; a size word in it meets the BAND of
  * that house's own shelves in the catalogue (`institutionalCatalog.js`, the tiers its stored name stands at). A line in
  * any other file, or in one of the three under no house the catalogue knows, binds to nothing and is read as today.
@@ -28,6 +29,7 @@
 import { INSTITUTION_TIERS, faceRows, institutionalCatalog } from '../../src/data/institutionalCatalog.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { NEW_WORDS, NEW_WORD_IDS, THINGS, THING_IDS } from '../../src/domain/facts/registeredWords.js';
+import { HOLDER_TITLE_FORMS } from '../../src/data/holderTitleForms.js';
 
 export const HOUSE_NAME_FILES = Object.freeze(['src/data/houseNamesByCulture.js', 'src/data/houseNameLinesByCulture.js', 'src/data/houseRoleWordsByCulture.js']);
 export const isHouseNameFile = (/** @type {string} */ rel) => HOUSE_NAME_FILES.includes(rel);
@@ -102,7 +104,8 @@ export function housesOfLiteral(rel, src, at) {
     const m = L.match(/^\s*(['"])(the (?:\\.|(?!\1).)+)\1\s*:/i);
     if (m) {
       const title = unq(m[2]).toLowerCase();
-      return [...new Set(faceRows().filter((r) => typeof r.face === 'string' && r.face.toLowerCase() === title).map((r) => r.name))];
+      const isFace = (/** @type {string} */ f) => f === title || Object.values(HOLDER_TITLE_FORMS[f] || {}).some((form) => String(form).toLowerCase() === title); // a holder's form binds as its face
+      return [...new Set(faceRows().filter((r) => typeof r.face === 'string' && isFace(r.face.toLowerCase())).map((r) => r.name))];
     }
     if (/^\s*[a-z_]+\s*:\s*Object\.freeze\(\{/.test(L) || /^(export\s+)?const\s/.test(L)) return [];
   }
