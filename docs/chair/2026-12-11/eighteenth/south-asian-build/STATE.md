@@ -6,7 +6,7 @@
   CULTURES' BUILDER, by pointer. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-5.txt` on the
   record at `73da481ba894`, its sha256 `a42c630a...db12f36` matched; COMMON-NINETEENTH; START-SOUTH-ASIAN-BUILD-4; N-31
   whole; N-12 point 4, N-19 point 6, N-20 point 5, N-22 points 2 (b), 7, 8, N-29 points 3 (f), 6 (e), 8.
-- **Written:** 11:30 UTC on 2026-12-13 (STEP 1; the two tables).
+- **Written:** 11:30 UTC on 2026-12-13 (STEP 1; the two tables, pushed `7b3a96cba`, hook exit 0 at 11:34 UTC); 11:52 UTC (the alias).
 
 ## STEP 1, THE BASE (11:09 to 11:18 UTC; sent to the chair, asking nothing)
 
@@ -31,6 +31,72 @@
 THE PROOF RENDER OF THIS SEAT: the plan `sab5-plan.mjs` (438 births: the six cultures, each six sizes by seven terrains and
 four crises by six sizes, and 42 Steppe-inspired births), rendered at `d2843adde515` by the lane's `sab-render.mjs` (438 of
 438, 11:19 to 11:27 UTC).
+
+## THE ALIAS (N-19 point 6 (c), N-31 point 2 (c); CULTURES MEASURE 4's M4-1, its first half; built 11:20 to 11:50 UTC)
+
+`src/domain/resolveCulture.js :: resolveSettlementCulture`: the legacy token reads as the culture it names, by the alias
+table alone (`LEGACY_CULTURE_ALIASES`, `mediterranean` to `latin`), after the config and the identity are read. A record
+with no culture stays none, the sentinel stays none, an unknown token stands. `data/cultureProfiles.js` is not edited: the
+birth's resolver keeps its own table, and the test holds the two in agreement (one table for both is an optional
+follow-up, named). Nothing else moves in it.
+
+PROOF. `tests/domain/resolveCultureAlias.test.js` (new): red at the base 3 of 4 (the token read raw; the gate, the leaf,
+the title and the door read it as not held); green 4 of 4. The plant (the table not applied) reds 3 of 4; taken out, sha256
+`7272b009...e61b253` before and after. THE FIELD, the 66 Latin-inspired births of this seat's plan, rendered from the base
+worktree and from the cure with the same plan: 0 of 166,422 printed lines move (no birth carries the token: the birth maps
+it). A RECORD CARRYING THE TOKEN, stood in for by the same 66 births with both culture fields set to the token after the
+birth: at the base it printed the five's plain words; at the cure it prints what a Latin-inspired birth prints, line for
+line, on every reader through `resolveSettlementCulture`; the only lines that differ from the Latin birth are the raw
+readers of `.culture` that CULTURES MEASURE 4 lists (the culture's name on World/Daily Life, "Mediterranean" for "Latin",
+66 towns; the identity sentence on Print/Identity & Daily Life and Summary/Overview, which the raw reader omits; the
+tradition corpus's own row for the token, "The Laurel Feast" for "The Elder Feast"): 152 distinct lines, every one of
+those kinds. Those readers are named, not routed (M4's fourteen print-side raw readers).
+
+VISIBLE WORDS CHANGED, for a record carrying the token only (none born today), old beside new (the five's words to the
+Latin-inspired birth's, which the church's list still holds), the largest families in 66 stand-in towns:
+
+| family | old (the token at the base) | new (the token at the cure) | towns |
+|---|---|---|---|
+| the print's house tag | (none) | Church | 64 |
+| the honorifics | Commander of the Watch; Captain; Commander; Lord | Prefect; Tribune; Dominus (the Latin-inspired overlay) | 24; 13; 11; 8 |
+| the income row | Temple Offerings; Offerings, gifts, and fees for funeral and other rites. | Temple Tithes; Tithes, offerings, and fees for burial and sacramental services collected by resident clergy. | 22 |
+| the parish service | Every quarter served. | Every parish served. | 11 |
+| the titles | the head nun; the head monk | the senior abbess; the senior abbot | 11; 8 |
+| the druid's words | grove keepers; Counsel on the land | druids; Druidic consultation | 9; 8 |
+| the crisis stake | the temple gains while the seat struggles | the church gains while the seat struggles | 7 |
+
+THE HOLDERS: 51 files by name (every test that holds the token or imports `resolveCulture.js`, the leaf's, the gate's, the
+seam's, the guarantee's, both walkers and the prose manifest), 818 of 821; the 3 red cases are `dossierProseManifest`'s
+three, red at the base worktree case for case: no holder moves. Gates: 167, 1113, lint 0 errors.
+
+FOR THE OWNER'S SIGNING: nothing stored moves; no birth's line moves; no golden, pin or figure. The dossier prose
+manifest's 84 rows keyed by the token are births and do not move in this unit (they move with the Latin-inspired leaving).
+
+A FINDING ON THE RENDER (named, not chased): one plan rendered in two partitions prints a crisis's voice and its byline
+in one and not the other (3 Latin-inspired thorps, Summary/Crisis: "Most of the new faces are strangers to everyone.",
+"X, the camp foreman"), so which towns a worker rendered before moves a line. Every field of this seat compares renders of
+one plan, in one partition. Whether the product carries such state between towns in one session is not measured here.
+
+## RESUME PLAN (SOUTH ASIAN BUILD 5, kept current at each push)
+
+A successor starts here alone:
+1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, START-SOUTH-ASIAN-BUILD-5 and -4 (their order
+   binds a successor with its own name in place), this STATE whole, and on the record N-31 and every entry after it that
+   names this seat or lane (the rulings on the two tables above among them).
+2. DONE: STEP 1; the two tables (pushed for ruling); the alias. NEXT, in the start file's order: THE DRUID'S LIST NARROWED
+   (`churchWordCultures.js :: DRUID_WORD_CULTURES` to the Celtic-inspired alone; the archdruid's and the grove elder's
+   honorific cells, "Grove Keeper" and "Elder", in the five cultures' overlays of `faceHonorifics.js`; its test
+   `tests/domain/display/druidListNarrowed.test.js` is written, red at the base); then the four leave the church's words,
+   one culture a commit (the Norse-, the Latin-, the Greek-inspired; the Celtic-inspired last, on the ruling of table (a));
+   then the honorifics a built row needs; U1c (b); the Steppe-inspired cells on the ruling of table (b).
+3. THE PROOF RENDER: `sab5-plan.mjs` writes the plan of 438 births (scratch; its rows: `sab5-<culture>-<size>-<terrain>`
+   for the six and the Steppe-inspired, `sab5s-<culture>-<crisis>-<size>` for the six). Render the base and the tip FROM ONE
+   PLAN FILE (a different partition moves a crisis's voice: the finding above). A base worktree outside the repository
+   with `node_modules` linked. Compare by position and by set per view (a view that gains a line shifts every line after
+   it).
+4. THE HOLDERS: every test file that imports a changed file or holds its words, by name, `--reporter=json`; each red file
+   run again at the base worktree, case for case. Known reds at `d2843adde515`: U2's seven (above, under SOUTH ASIAN BUILD 4)
+   and `dossierProseManifest`'s three.
 
 # SOUTH ASIAN BUILD 4: STATE
 

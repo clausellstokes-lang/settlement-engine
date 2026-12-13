@@ -53,16 +53,28 @@ export function resolveCulture(config) {
 }
 
 /**
+ * THE LEGACY ALIASES (SOUTH ASIAN BUILD 5; the chair's N-19 point 6 (c), N-31 point 2 (c); CULTURES MEASURE 4's M4-1): a
+ * token an older record may still carry, and the culture it names. A birth already maps it (`resolveConfig.js` through
+ * `data/cultureProfiles.js :: resolveCultureProfileKey`, the same pair); this is the page's one resolution of it. The
+ * alias table alone: never that resolver's whole rule, which reads no culture as Germanic and an unknown token as the
+ * blend. @enforced-by tests/domain/resolveCultureAlias.test.js
+ */
+/** @type {Readonly<Record<string, string>>} */
+const LEGACY_CULTURE_ALIASES = Object.freeze({ mediterranean: 'latin' });
+
+/**
  * Resolve the culture of a SETTLEMENT (not a save row — pass `save.settlement`).
  * Tries the resolved config first, then the materialized cultural identity's key,
  * which assembleSettlement stamps on the root for exactly this kind of reader and
- * which survives a config-stripped save.
+ * which survives a config-stripped save. A legacy token reads as the culture it names
+ * (`LEGACY_CULTURE_ALIASES`); every other value stands as it is.
  * @param {{ config?: object, culturalIdentity?: { key?: string } }|null|undefined} settlement
  * @returns {string|null}
  */
 export function resolveSettlementCulture(settlement) {
   const s = settlement || {};
-  return resolveCulture(s.config)
+  const culture = resolveCulture(s.config)
     || cultureOrNull(s.culturalIdentity?.key)
     || null;
+  return culture != null && Object.hasOwn(LEGACY_CULTURE_ALIASES, culture) ? LEGACY_CULTURE_ALIASES[culture] : culture;
 }
