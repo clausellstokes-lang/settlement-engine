@@ -4,9 +4,14 @@
  * every line a town of the culture prints; the ruling is that each twin of a house changes that house's lines and no other's.
  *
  * A TWIN'S HOUSE is the group header above it in the twins' file (`// <stored name>`), the same header the walkers read
- * (NAMES BUILD 3's amendment). This test proves the header true: every twin stands under a header, the header is a house the
- * door's table renames in that culture, and each twin (or its pair in the other case of its first letter) reads a line of
- * that house.
+ * (NAMES BUILD 3's amendment). This test proves the header true: every twin stands under a header, the header is a house
+ * whose ruled cell is built in that culture, and each twin (or its pair in the other case of its first letter) reads a line
+ * of that house.
+ *
+ * THE HEADER RULE AMENDED, 2026-12-13, by the chair's N-42 point 5 (a) (N-39 point 7 amended by name; NAMES ROWS BUILD 4):
+ * a twin's header is a house whose ruled cell is BUILT in that culture, whether the door's table prints it or today's label
+ * already does. The test asks the ruled table (`houseNameCells.data.js`: a NEW or RULED cell, its culture built, the
+ * house not waiting) and keeps no list of names of its own. Was: a house the door's table renames in that culture.
  *
  * THE LINES READ: every house's catalogue descriptions at each tier, their variants and late siblings, its services' names
  * and lines; and the services' index tables (`serviceCategoryTables.js :: SERVICE_CATEGORY_MAP`,
@@ -15,7 +20,7 @@
  * (the chair's N-31 point 6 (a)).
  *
  * REDS WHEN, in a culture the twins' file keys: a twin stands under no header, or the parse of the file does not hold every
- * twin the module exports; a header names no house the door's table renames in that culture; a twin and its case pair read
+ * twin the module exports; a header names no house whose ruled cell is built in that culture; a twin and its case pair read
  * no line of their header's house; a twin reads a line that another house holds, or that no house holds, whether its
  * phrase matches the stored line or fires on it as the leaf reads the twins in order.
  */
@@ -25,7 +30,7 @@ import { INSTITUTION_FAMILIES, INSTITUTION_TIERS, familyNamesByTier, institution
 import { INSTITUTION_DESC_VARIANTS, DESC_LATE_SIBLINGS } from '../../../src/data/institutionDescVariants.js';
 import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
 import { HOUSE_NAME_LINES_BY_CULTURE } from '../../../src/data/houseNameLinesByCulture.js';
-import { HOUSE_NAMES_BY_CULTURE } from '../../../src/data/houseNamesByCulture.js';
+import { HOUSE_NAME_CELLS, NOT_YET_BUILT, WAITING } from './houseNameCells.data.js';
 import { SERVICE_CATEGORY_MAP } from '../../../src/generators/services/serviceCategoryTables.js';
 import { SERVICE_DEPENDENCE, SERVICE_DEPENDENCE_BY_DESC } from '../../../src/data/crisisDependence.js';
 import { HOLDER_RECORDS } from '../../../src/domain/prose/holderTable.js';
@@ -124,6 +129,13 @@ const casePairOf = (re) => {
 
 const CULTURES = Object.keys(HOUSE_NAME_LINES_BY_CULTURE);
 
+/** N-42 point 5 (a): a house whose ruled cell is built in the culture: NEW or RULED in the ruled table, the culture built, the
+ * house not waiting. @param {string} house @param {string} culture */
+const ruledBuiltIn = (house, culture) => {
+  const cell = Object.hasOwn(HOUSE_NAME_CELLS, house) ? HOUSE_NAME_CELLS[house][culture] : undefined;
+  return !!cell && (cell.kind === 'NEW' || cell.kind === 'RULED') && !NOT_YET_BUILT.includes(culture) && !Object.hasOwn(WAITING[culture] || {}, house);
+};
+
 describe('A TWIN TOUCHES ITS OWN HOUSE\'S LINES ALONE (N-29 point 3 (c))', () => {
   test('the measure is not vacuous: the catalogue and the services hold lines, and the twins\' file keys cultures', () => {
     expect(HOLDERS.size).toBeGreaterThan(1000);
@@ -146,12 +158,12 @@ describe('A TWIN TOUCHES ITS OWN HOUSE\'S LINES ALONE (N-29 point 3 (c))', () =>
     expect(HEADERS[culture].map((h, i) => (h ? null : i)).filter((i) => i != null)).toEqual([]);
   });
 
-  test.each(CULTURES)('%s: the header is true: a house the door\'s table renames in the culture, whose lines the twin reads', (culture) => {
+  test.each(CULTURES)('%s: the header is true: a house whose ruled cell is built in the culture, whose lines the twin reads', (culture) => {
     const twins = HOUSE_NAME_LINES_BY_CULTURE[culture];
     const wrong = [];
     twins.forEach((t, i) => {
       const house = /** @type {string} */ (HEADERS[culture][i]);
-      if (!Object.hasOwn(HOUSE_NAMES_BY_CULTURE, house) || !Object.hasOwn(HOUSE_NAMES_BY_CULTURE[house], culture)) { wrong.push(`${house}: not renamed in ${culture}`); return; }
+      if (!ruledBuiltIn(house, culture)) { wrong.push(`${house}: no ruled cell built in ${culture}`); return; }
       const pair = casePairOf(t.re);
       const own = linesOf(house);
       const reads = own.some((l) => readersOf(twins, l).has(i));
