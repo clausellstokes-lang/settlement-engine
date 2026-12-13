@@ -1,0 +1,48 @@
+/** @vitest-environment jsdom */
+/**
+ * houseNamesNewBatchA.test.jsx - NAMES BUILD 1, unit 2 (CN-4), batch `src/components/new` (a): THE SERVICE ROW'S NAME AND
+ * THE DM'S "WHO REALLY RUNS THIS TOWN" PANEL READ THE DOOR, handed the settlement their page hands them (the chair's N-8
+ * point 4 (a) and (b); N-16 point 4 (a)).
+ *
+ * REDS WHEN: in a town of the five (or a blend) the service row's name, or a house the panel prints (a handler's, an
+ * agent's, a front's), prints "Druid Circle" where the door's one row prints "Grove Circle"; or a town of the six, or a
+ * record that names no culture, prints anything but "Druid Circle" there. The panel's view is planted by a module mock
+ * (its rows are never a real town's): the site under test is the print, not the receipt.
+ */
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { cleanup, render } from '@testing-library/react';
+
+vi.mock('../../src/domain/people/patronage.js', () => ({
+  dmPowerViewOf: () => ({
+    tierNoun: 'town', ruler: null, rulingThree: [], hall: { label: 'The hall', line: 'A line.' }, boosts: [],
+    answers: [{ guild: 'The Guild', boss: null, handlers: [{ id: 'npc.h', name: 'Hal', house: 'Druid Circle', agents: [{ id: 'npc.a', name: 'Ada', house: 'Druid Circle', brings: 'news' }] }] }],
+    fronts: [{ id: 'npc.f', name: 'Fen', house: 'Druid Circle', guild: 'The Guild' }],
+  }),
+}));
+
+window.matchMedia = window.matchMedia || ((q) => ({ media: q, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+
+const { ServiceItem } = await import('../../src/components/new/serviceComponents.jsx');
+const { default: WhoRunsThisTownPanel } = await import('../../src/components/new/tabs/WhoRunsThisTownPanel.jsx');
+
+afterEach(cleanup);
+
+/** @param {string | null} culture */
+const townOf = (culture) => ({ ...(culture ? { config: { culture } } : {}), institutions: [{ name: 'Druid Circle', category: 'Religious' }] });
+const CASES = /** @type {const} */ ([['south_asian', 'Grove Circle', 'Druid Circle'], ['east_asian', 'Grove Circle', 'Druid Circle'], ['mixed', 'Grove Circle', 'Druid Circle'], ['germanic', 'Druid Circle', 'Grove Circle'], [null, 'Druid Circle', 'Grove Circle']]);
+/** @param {string} text @param {string} word */
+const count = (text, word) => text.split(word).length - 1;
+
+describe('unit 2, src/components/new (a): a house\'s name through the door', () => {
+  test.each(CASES)('the service row\'s name, in a town of culture %s, prints "%s" and never "%s"', (culture, word, not) => {
+    const { container } = render(<ServiceItem svc={{ name: 'Druid Circle', desc: '' }} settlement={townOf(culture)} />);
+    expect(container.textContent).toContain(word);
+    expect(container.textContent).not.toContain(not);
+  });
+
+  test.each(CASES)('the DM panel\'s three houses, in a town of culture %s, print "%s" and never "%s"', (culture, word, not) => {
+    const { container } = render(<WhoRunsThisTownPanel settlement={townOf(culture)} />);
+    expect(count(container.textContent || '', word)).toBe(3);
+    expect(container.textContent).not.toContain(not);
+  });
+});

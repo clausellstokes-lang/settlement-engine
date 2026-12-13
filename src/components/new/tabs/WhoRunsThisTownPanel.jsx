@@ -18,8 +18,9 @@ import { chromeFontSize } from '../../../design/proseScale.js';
 import useIsMobile from '../../../hooks/useIsMobile.js';
 import { LITERARY_TITLE } from '../labelLadder.js';
 import { FLUSH } from '../../../design/flush.js';
-// ROUND THREE, ruling (a): a person's house is printed by its label, the one display leaf.
-import { institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js';
+// ROUND THREE, ruling (a): a person's house is printed by its label, the one display leaf; NAMES BUILD 1, unit 2 (CN-4):
+// through the door, handed the settlement this panel is handed.
+import { institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import { entityIdFor } from '../../../domain/dossier/entityLinks.js';
 import { dmPowerViewOf } from '../../../domain/people/patronage.js';
@@ -78,10 +79,10 @@ export default function WhoRunsThisTownPanel({ settlement }) {
             <div style={row}><strong>{g.guild}</strong>{g.boss && <>{' · led by '}<Face face={g.boss} />{titleAfter(g.boss)}</>}</div>
             {g.handlers.map((h) => (
               <div key={h.id} style={{ marginLeft: 12 }}>
-                <div style={row}>{'handled by '}<Face face={h} />{titleAfter(h)}{h.house ? ` (${institutionHouseLabel(h.house)})` : ''}</div>
+                <div style={row}>{'handled by '}<Face face={h} />{titleAfter(h)}{h.house ? ` (${institutionHouseLabelShownIn(h.house, settlement)})` : ''}</div>
                 {h.agents.map((a) => (
                   <div key={a.id} style={{ ...row, marginLeft: 12 }}>
-                    <Face face={a} />{titleAfter(a)}{a.house ? ` (${institutionHouseLabel(a.house)})` : ''}
+                    <Face face={a} />{titleAfter(a)}{a.house ? ` (${institutionHouseLabelShownIn(a.house, settlement)})` : ''}
                     <span style={{ color: MUTED }}>{` · brings ${a.brings}${a.tie ? ` · ${a.tie}` : ''}`}</span>
                   </div>
                 ))}
@@ -95,7 +96,7 @@ export default function WhoRunsThisTownPanel({ settlement }) {
         <div style={headStyle}>The fronts</div>
         {view.fronts.map((f) => (
           <div key={f.id} style={row}>
-            <strong>{institutionHouseLabel(f.house)}</strong>{' · '}<Face face={f} />{` · fronts for ${f.guild}`}{f.handler ? ` · handled by ${f.handler}` : ''}
+            <strong>{institutionHouseLabelShownIn(f.house, settlement)}</strong>{' · '}<Face face={f} />{` · fronts for ${f.guild}`}{f.handler ? ` · handled by ${f.handler}` : ''}
           </div>
         ))}
       </>}

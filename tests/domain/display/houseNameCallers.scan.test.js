@@ -36,6 +36,7 @@ const NAMED = Object.freeze({
   'src/domain/display/galleryVeil.js': 'lists a house\'s printed forms for a veil (reads `houseNameFormsOf`); prints nothing',
   'src/domain/display/playersFeedAtRest.js': 'lists a house\'s printed forms for a veil (reads `houseNameFormsOf`); prints nothing',
   'src/domain/coherence/pageCensusFindings.js': 'a census finding that tests a display name for a count range; prints no house\'s name',
+  'src/components/new/SupplyChainsPanel.jsx': 'its `ChainRow` is the Compendium\'s chain renderer alone (no town in view); the dossier\'s chain facts print through `chainHouses.js`',
   'src/components/organic/proving/EconomicsLedger.jsx': 'the look\'s twin, the look\'s lanes\' to write (FOR THE JOIN)',
   'src/components/organic/proving/ResourcesLedger.jsx': 'the look\'s twin, the look\'s lanes\' to write (FOR THE JOIN)',
 });
@@ -44,14 +45,11 @@ const NAMED = Object.freeze({
 const PENDING = Object.freeze([
   'src/components/interior/InteriorView.jsx',
   'src/components/new/SummaryTab.jsx',
-  'src/components/new/SupplyChainsPanel.jsx',
-  'src/components/new/serviceComponents.jsx',
   'src/components/new/tabs/DefenseTab.jsx',
   'src/components/new/tabs/EconomicsTab.jsx',
   'src/components/new/tabs/InstitutionsTab.jsx',
   'src/components/new/tabs/ResourcesTab.jsx',
   'src/components/new/tabs/ViabilityTab.jsx',
-  'src/components/new/tabs/WhoRunsThisTownPanel.jsx',
   'src/domain/crisis/crisisHooks.js',
   'src/domain/display/chainHouses.js',
   'src/domain/display/defenseDisplay.js',
@@ -82,7 +80,7 @@ const PENDING = Object.freeze([
 ]);
 
 /** THE PENDING FIGURE, exact: lowered by each batch that moves a file. */
-const PENDING_FIGURE = 37;
+const PENDING_FIGURE = 34;
 
 /** Does this file's text import the seam, or the seam through the door? @param {string} source @returns {boolean} */
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);
