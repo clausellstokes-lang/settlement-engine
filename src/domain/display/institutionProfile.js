@@ -27,7 +27,7 @@ import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
 import { LOCALE_SERVICE_OVERRIDES } from '../../data/servicesData.js';
 import { GOODS_MODIFIERS_BY_TIER } from '../../data/goods/chains.js';
 import { houseDescriptionLine } from './houseDescriptionLine.js';
-import { institutionHouseLabel } from './institutionDisplayName.js';
+import { institutionHouseLabelShownIn } from './institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 5, unit 2)
 // The backing relation lives in a leaf module so the generator's reader (castPowers via
 // powerSupport) does not drag this display module into the engine-shared, first-paint graph.
 import { institutionBackingFactionName } from './institutionBackingFaction.js';
@@ -276,7 +276,7 @@ export function deriveInstitutionProfile(institution, settlement = {}, options =
   // 'Institution' fallback for an institution with no name at all.
   return {
     // ROUND THREE, ruling (a): the profile's heading is the house's label (the one display leaf).
-    name: institutionHouseLabel(inst) || name,
+    name: institutionHouseLabelShownIn(inst, settlement) || name,
     oneLiner: houseDescriptionLine(inst, settlement, { audience: options.audience, line: 'identity' }),
     contributions,
   };

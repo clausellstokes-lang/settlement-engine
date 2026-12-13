@@ -670,3 +670,39 @@ batch, each red at the head before it, case for case.
    journal's two lines, the goal's "the druid circle" (N-31 point 3 (c)); KEEP the siege list's matcher,
    `impairedListShown.js`, finding its houses where a twin rewrites that stored line), and the South-Asian-inspired
    cremation rungs said rung by rung in one message first (N-12 point 4 (f)). The joining only on the chair's word.
+
+# NAMES BUILD 5: STATE (carried on from NAMES BUILD 4's, above)
+
+- **Seat:** NAMES BUILD 5, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the one
+  writer of `lane/names-build-2026-12-13`, seated at `3095084983d2cf363af682b059ac6772015e2797` (read by name, equal to the
+  checkout; deepened). Start file `prompts/START-NAMES-BUILD-5.txt` on the record at `fbbb84ceef63`, its sha256
+  `63f9fbb5...07a0` matched; COMMON-NINETEENTH, START-NAMES-BUILD-4, this STATE, N-38 point 5, N-39 point 3 (e), N-40
+  points 6 and 7 (e) and N-41 read. N-41 is the newest entry on the record at seating.
+
+## STEP 1, THE BASE (13:58 to 14:13 UTC; my message to the chair said "14:04 to 14:20", a label written without the clock)
+
+`npm ci` exit 0; `typecheck:ratchet` 167, ceiling 167; `typecheck:domain:strict` 1113, ceiling 1113; `lint` 0 errors, 40
+warnings. The 22 proof files by name (both walkers, `doorFormsWithheld`, `houseNamesSeam`, `churchLinesElsewhere`,
+`groveCircleSixSurfaces`, the scan at 17, `institutionLabelSeam.census`, `whoRunsThisTownDm`, the thirteen batch tests):
+328 of 329, the one red the base's (`whoRunsThisTownDm` > "the view model carries `dm` only on the DM layer"). The base's
+other named reds, one case each, red as this STATE names them: `factLayers.walker` READERS, `voicePlan`,
+`dossierDeviceCeilings`, `dossierWordsHold`, `close7SickCare` (e), `dailyLifeOffice` (e), `newsHeadlineContract.walker`,
+`pdfCureChainVenture`. THE FIELD (the plan of 120 births rebuilt as NAMES BUILD 3's RESUME PLAN point 3 has it), base
+`eff5c5af3e` against `3095084983`: 317,618 printed lines, ONE moved, batch (b)'s ruled line, and no other.
+
+## THE HEADING THROUGH THE DOOR, BOTH PIN LINES SIGNED (N-38 point 5, N-41 point 5 (b); 14:13 to 14:30 UTC)
+
+`institutionProfile.js :: deriveInstitutionProfile` names the card's heading through the door
+(`institutionHouseLabelShownIn(inst, settlement)`), handed the settlement the card is handed; the file's one seam import
+now reads the seam through the door (its line count equal, 283). The pin in `tests/domain/display/institutionProfile.test.js`
+moved as signed, both lines (53 and the echo), with one dated note, and its import with them; nothing else of that file.
+RED FIRST on the old pin: 1 of 8 (village); GREEN 8 of 8; a plant (the heading handed `{}`) reds 1 (village), taken out,
+sha256 equal (`433b003e...3088945c`). The scan 17 to 16. THE 26 test files that name the profile, `InstitutionCard` or
+`InstitutionLink`, with the scan: 10 red cases in 6 files, the same 10 at the seating head `3095084983` by a run on a
+worktree there, the failure bodies equal line for line (`dossierPhoneFloorAllViews` 2, `phoneChromeFloor.census`,
+`voiceMechanics` 2, `deepCraftKillList` 2, `ruinFilterRoster.walker` 2, `generatorGoldenMaster`). Typechecks 167 and 1113.
+THE FIELD, base `eff5c5af3e` against the heading: batch (b)'s one ruled line and no other (the census walk opens no
+institution card; the move is held by the signed pin).
+
+VISIBLE WORDS: the institution card's heading, in a town of the five or a blend, names the house by the door's cell where
+the table holds one (today only "Druid Circle" to "Grove Circle"); a culture with no cell prints as today.
