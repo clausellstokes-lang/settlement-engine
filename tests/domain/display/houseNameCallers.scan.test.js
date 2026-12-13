@@ -56,8 +56,6 @@ const PENDING = Object.freeze([
   'src/domain/display/validationOnPage.js',
   'src/domain/dossier/dossierSearch.js',
   'src/domain/dossier/entityLinks.js',
-  'src/domain/summary/settlementQuickGuide.js',
-  'src/domain/summary/tonightSheet.js',
   'src/domain/traditions/traditionDescription.js',
   'src/foundry/journalPages.js',
   'src/pdf/lib/headlines.js',
@@ -84,7 +82,7 @@ const PENDING_BEYOND = Object.freeze({
 });
 
 /** THE PENDING FIGURE, exact: both lists together; lowered by each batch that moves a file. */
-const PENDING_FIGURE = 28;
+const PENDING_FIGURE = 26;
 
 /** Does this file's text import the seam, or the seam through the door? @param {string} source @returns {boolean} */
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);
