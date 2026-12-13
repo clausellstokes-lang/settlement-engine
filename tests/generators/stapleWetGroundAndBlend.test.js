@@ -32,9 +32,13 @@ describe('the rice keys read their ground by terrain', () => {
       for (const terrain of ['hills', 'forest', 'mountain', 'desert']) expect(mixOn(key, terrain), terrain).toEqual(BREAD);
     });
   }
-  it('a floodplain or a marsh does not make the hills or the forest wet for a rice key', () => {
-    expect(mixOn('south_asian', 'hills', ['fertile_floodplain'])).toEqual(BREAD);
-    expect(mixOn('east_asian', 'forest', ['marshlands', 'fertile_floodplain'])).toEqual(BREAD);
+  // TURNED OVER 2026-12-13 (the nineteenth chair's amendment of U5's second cut, its message of 07:28 UTC, N-19: WIDER, NEVER
+  // NARROWER): a rice key's ground is wet where the strict reading says so OR on the three terrains. Old: a rice key on hills
+  // or forest with a fertile floodplain read bread whole, drier than a bread key on the same ground; new: rice .8.
+  it('a floodplain makes the hills or the forest wet for a rice key, as the strict reading does; a marsh off the coast does not', () => {
+    expect(mixOn('south_asian', 'hills', ['fertile_floodplain'])).toEqual(RICE);
+    expect(mixOn('east_asian', 'forest', ['fertile_floodplain'])).toEqual(RICE);
+    expect(mixOn('east_asian', 'forest', ['marshlands'])).toEqual(BREAD);
   });
   it('every other key keeps the strict reading', () => {
     expect(mixOn('germanic', 'plains')).toEqual(BREAD);

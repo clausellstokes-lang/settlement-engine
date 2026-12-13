@@ -56,6 +56,20 @@ git rev-parse HEAD at seating: 2b61153e9f784885134cdd4fbec359fefca8a897
   The file then reads 6 of 7, A7 red as at the base (its misses 7).
 - Pushed with this STATE; sent to the chair FOR SIGNING (the message ends the turn).
 
+## U5'S SECOND CUT SIGNED; THE CHAIR'S AMENDMENT, WIDER NEVER NARROWER (the chair's message of 07:28 UTC, N-19): BUILT
+
+- SIGNED (07:28 UTC): the stored mix of new births as the proof tables it (a rice key on coastal or plains ground, old
+  bread 1, new bread .2 rice .8, 70 of the 1245; a blend, old its own key alone, new its two keys averaged, 25 of the
+  84); the register's row for `economicState.js` in `worldFactRederive` A4 accepted.
+- THE AMENDMENT: as built, a rice key handed a terrain read the terrain alone, so on hills or forest with a fertile
+  floodplain it read bread whole where a bread key on the same ground reads rice .2. RULED: for a rice key the ground is
+  wet where the strict reading says so OR on the three terrains. One line in `stapleOf.js :: mixOfKey` and its comments.
+- RED FIRST: the test's arm turned over with a dated note (a rice key on hills or on forest with a fertile floodplain
+  reads rice .8; forest with marshlands alone stays dry): red 1 of 9 at `7e5e7db28`, green 9 of 9; the reader's three
+  test files 35 of 35. The plant (the terrain alone again) red 1, `stapleOf.js` restored, sha256 equal (42cc3250...).
+- ITS PROOF, the dump beside the second cut's tip: over the 1245, 0 births move; of the 84 blends, 0. It held as the
+  chair expected: no rice key in the corpus stands on strictly wet ground off the three terrains.
+
 ## RESUME PLAN (STAPLE BUILD 5, written at U5's second cut)
 
 A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-5.txt` on the record (its ORDER), this section, and
@@ -67,7 +81,7 @@ that names the staple or this lane.
    beside them `proseNumerics` 3 and `viabilityTruePage` 6, inherited.
 2. THE PROOF TOOLS: `tools/u5-staple-births.mjs dump <tree> <out.json>` (every birth of the 1245: mix, need, mills,
    Bakers, hullers, band; about 2 min 20 s) then `moved`, `rice` or `blends`; `tools/u5-blend-sample.mjs` for blends.
-3. NEXT, if the chair signs the second cut: the third cut (the mill rows and the Bakers by the bread share; the roster
+3. NEXT (the second cut and its amendment signed or built): the third cut (the mill rows and the Bakers by the bread share; the roster
    step takes the blend's keys there, through `assembleInstitutions.js`'s `stapleOfLand` call), then the fourth (the
    huller with its goods), the need's measure, U6, the walker's keys, as the start file orders.
 

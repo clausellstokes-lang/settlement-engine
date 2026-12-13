@@ -51,7 +51,9 @@ export const STAPLE_LEANINGS = Object.freeze({ east_asian: 'rice', south_asian: 
  * THE RICE KEYS' WET GROUND (STAPLE BUILD 5, U5's second cut; the eighteenth chair's ruling (c) of 00:26 UTC on
  * 2026-12-13, E-150 point 3 (a), held for every rice key by N-1 point 3): for a rice-leaning key the ground is wet for the
  * mix on these terrains, paddy fed by the monsoon, tanks or canals, for which the engine holds no fact, so terrain carries
- * it. Hills, forest, mountain and desert stay dry. Every other key keeps the strict reading, `isWetGround`.
+ * it. WIDER, NEVER NARROWER (the nineteenth chair's amendment, N-19): the ground the strict reading calls wet stays wet for
+ * a rice key on any terrain; hills, forest, mountain and desert are otherwise dry. Every other key keeps the strict
+ * reading, `isWetGround`.
  */
 export const RICE_WET_TERRAINS = Object.freeze(['riverside', 'coastal', 'plains']);
 
@@ -114,13 +116,13 @@ export function isWetGround(terrain, available) {
  * One culture key's mix on this ground. The leaning grain takes its starting share where it can grow (rice only on wet
  * ground; maize and bread grain on any); the rest goes to the ground's other grain (rice on wet ground, unless rice is
  * the leaning; else bread grain). A rice-leaning key on dry ground, and every other key on dry ground, reads bread 1.
- * A rice key reads its ground by terrain where the terrain is handed (`RICE_WET_TERRAINS`); every other key, and a rice
- * key with no terrain handed, reads `wet`, the strict reading.
+ * A rice key handed a terrain reads its ground wet where the strict reading does or on `RICE_WET_TERRAINS`; every other
+ * key, and a rice key with no terrain handed, reads `wet`, the strict reading.
  * @param {unknown} key @param {boolean} wet @param {string=} terrain @returns {StapleMix}
  */
 function mixOfKey(key, wet, terrain) {
   const lean = STAPLE_LEANINGS[/** @type {keyof typeof STAPLE_LEANINGS} */ (String(key))] || 'bread_grain';
-  const onWet = lean === 'rice' && terrain !== undefined ? RICE_WET_TERRAINS.includes(terrain) : wet;
+  const onWet = wet || (lean === 'rice' && terrain !== undefined && RICE_WET_TERRAINS.includes(terrain));
   /** @type {StapleMix} */
   const mix = { bread_grain: 0, rice: 0, maize: 0 };
   // THE MAIZE KEY READS MAIZE ALONE, ON ANY GROUND (STAPLE BUILD 4, U5; N-12 point 5 (c), overruling E-147 point 2 for
