@@ -844,7 +844,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
   // only draw is a label-keyed fork, so this second call draws the same crop fortune and moves no
   // stream; every storage field (the months, the note, the resilience) follows the kept months.
   const _keptFoodSec = generateFoodSecurity(
-    tier, drawnRoster, { ...config, tradeRouteAccess: tradeRoute }, boughtShare('stores', keepOf(prosperityStanding)), cultureKeys, // STAPLE BUILD 6: the roster as drawn; R3: laid by at the standing label's share
+    tier, drawnRoster, { ...config, tradeRouteAccess: tradeRoute }, boughtShare('stores', keepOf(prosperityStanding)), cultureKeys, stapleWithheld, // STAPLE BUILD 8, K9: the rows the staple withheld, for the foodways sentence; STAPLE BUILD 6: the roster as drawn; R3: laid by at the standing label's share
   );
   return {
       tier: tier,

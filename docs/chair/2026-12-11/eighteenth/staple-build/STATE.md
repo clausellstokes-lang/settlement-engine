@@ -63,14 +63,27 @@ git rev-parse HEAD at seating: 36259b3661a657ab26b1bccc259ce89345b03d94
 - FOR K3'S TABLE: 13 chains whose one listed house was a withheld mill now stand with an empty list.
 - THE NAMED TESTS (127 files): 1729 passed, 32 failed, 33 skipped; the reds equal by name to THE BASE.
 
+## UNIT 5, K9: THE FOODWAYS SENTENCE IS COMPOSED FROM THE SOURCES LESS THE WITHHELD ROWS' (N-33 point 2 (i)): BUILT (`U8-UNIT5-PROOF.md`)
+
+- THE CURE: the stored food-writer call is handed `stapleWithheld`; `generateFoodSecurity` composes the foodways sentence
+  from the record's sources less those the withheld rows alone gave (`foodLandOf` on the roster as it stands). The
+  record's sources stay as drawn. Three lines in two files, in place (`foodGenerator.js`, `economy/economicState.js`).
+- RED FIRST: the K9 case red at `5ce31a4fb`, green 13 of 13; two plants red (1, 1), each file restored with sha256 equal.
+- THE PROOF over the 1,245 beside K7: 1 birth moves, `r2s-wartime-city-3`, its foodways sentence alone (in the food
+  record and in the identity); not golden.
+- VISIBLE LINE, the owner's to strike: old "The table is fish from the local waters, with flour from the mill beside
+  it."; new "What it puts on the table itself is fish from the local waters." (the composer's own words).
+- NAMED, NOT BUILT (0 births): the famine's reader of the stored sentence (`foodways.js :: fedLineOf`) reads it back over
+  the sources as drawn, so a famine in a place whose withheld mill gave the `mill` source would print its no-source line.
+- THE NAMED TESTS (127 files): 1730 passed, 32 failed, 33 skipped; the reds equal by name to THE BASE.
+
 ## RESUME PLAN (STAPLE BUILD 8, kept current at each push)
 
 A successor starts here alone: COMMON, its start file on the record, this section, and STAPLE BUILD 7's RESUME PLAN below
 (its points 3 to 5: set-up, the tree that withdraws nothing, the tools). The named tests are 127 files: STAPLE BUILD 7's
 126 and `stapleWithheldPageReads`.
-0. DONE AND PUSHED: the base; K1 (`d13c07760`); K2 (`62d7184e1`); K7.
-1. NEXT, N-33 point 2 (l): K9 at once, each red first, a commit of its own with a plant, the proof by cause
-   added to `U8-UNIT5-PROOF.md`; then ONE TABLE for K3 with K4, K5, K6 and K8 (a document; its message ends the turn);
+0. DONE AND PUSHED: the base; K1 (`d13c07760`); K2 (`62d7184e1`); K7 (`5ce31a4fb`); K9.
+1. NEXT, N-33 point 2 (l): ONE TABLE for K3 with K4, K5, K6 and K8 (a document; its message ends the turn);
    K10's and K11's conditions read and said; the goldens once; the engine's lane only at the chair's word; the huller.
 
 ---

@@ -101,7 +101,7 @@ export function wholePoundsOf(need, production, imported, magic, uncovered) {
 // foodGenerator <-> isolationSupport import cycle (46459cb16). Re-exported so every caller keeps its import.
 export { foodLandOf } from './foodLand.js';
 
-export function generateFoodSecurity(tier, institutions, config, storesShare = 1, cultureKeys = undefined) { // STAPLE BUILD 5, U5's second cut: `cultureKeys`, a blend's two culture keys (`culturalIdentity.sourceKeys`), read by the staple's mix alone
+export function generateFoodSecurity(tier, institutions, config, storesShare = 1, cultureKeys = undefined, stapleWithheld = undefined) { // STAPLE BUILD 8, K9: `stapleWithheld`, the rows the staple withheld (in `institutions`, the roster as drawn), read by the foodways sentence alone; // STAPLE BUILD 5, U5's second cut: `cultureKeys`, a blend's two culture keys (`culturalIdentity.sourceKeys`), read by the staple's mix alone
   // Native catalog names remain a compatibility vocabulary for old saves.
   // Current custom names are presentation-only and must not impersonate a
   // granary, mill, market, magical transit node, or religious food anchor.
@@ -423,7 +423,7 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
     failedSource,
     famineCutPct: stressFamine ? Math.round((1 - famineKeeps) * 100) : 0,
     foodwaysLine: composeFoodwaysLine({
-      sources: sourcesAFamineLeaves(foodSources, failedSource), // UPKEEP-16 (n): the table does not rest on the source the famine failed
+      sources: sourcesAFamineLeaves(stapleWithheld?.length ? ((live) => foodSources.filter((source) => live.includes(source)))(foodLandOf(tier, institutions.filter((row) => !stapleWithheld.includes(row)), config, route).foodSources) : foodSources, failedSource), // STAPLE BUILD 8, K9 (N-33 point 2 (i)): THE PRINTED SENTENCE NAMES NO WITHHELD HOUSE, composed from the sources less the withheld rows' (the record's sources stay as drawn); UPKEEP-16 (n): the table does not rest on the source the famine failed
       cultureLines: cultureFoodwaysOf(config.cultureProfileKey, { tier, population, institutions, config }), // UPKEEP-9: a declared row is kept only where it holds
       identity: `${tier}|${population}|${terrain}|${route}|${config.cultureProfileKey || ''}`,
       market: hasMarket, // COHERENCE-AGREE-3 (F6): the market home (facts/market.js), read by foodLandOf

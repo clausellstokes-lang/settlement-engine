@@ -108,3 +108,30 @@ Written 12:53 UTC on 2026-12-13.
 - FOR K3'S TABLE (not built here): a chain whose one listed house was a withheld mill (12 grain chains read by a
   sawmill, and the river mills' chain of `r2s-wartime-city-3`) now stands with an empty list. Whether it stands at all
   is K3's and K4's question, on the chair's table.
+
+## K9: THE FOODWAYS SENTENCE IS COMPOSED FROM THE SOURCES LESS THE WITHHELD ROWS' (N-33 point 2 (i))
+
+Written 13:14 UTC on 2026-12-13.
+
+- THE CURE (two files, three lines, each changed in place): the food writer whose record is stored is handed the rows
+  the staple withheld (`economy/economicState.js`, the `_keptFoodSec` call); `foodGenerator.js :: generateFoodSecurity`
+  takes them as a last argument, `stapleWithheld`, and composes the foodways sentence from the record's sources less
+  those the withheld rows alone gave (the sources the land's reader, `foodLandOf`, a draw-free read, finds on the roster
+  as it stands). THE RECORD'S SOURCES STAY AS DRAWN (N-25 point 3 (a)): every figure, the stores, the band and the
+  staple read them as before. The first food-writer call (read for prosperity and the surplus) is not handed them.
+- RED FIRST at `5ce31a4fb`: 1 red (`r2s-wartime-city-3`: the record's sources `fish`, `mill` held, the sentence, the
+  reader's line and the identity's line name the fish alone); the twelve before it green. Green 13 of 13.
+- PLANTS, each red, each file restored with sha256 equal: the stored call hands no rows (1 red; `economicState.js`
+  eabac2a4147609f1); the writer composes from every source (1 red; `foodGenerator.js` 13aa2e44b22fe924).
+- THE PROOF over the 1,245 beside K7 (`5ce31a4fb`): the whole record moves in 1 birth, `r2s-wartime-city-3`, by one
+  cause, its foodways sentence, stored in the food record (`foodRecord.foodwaysLine`) and in the identity
+  (`culturalIdentity.foodways`); no other leaf of the food record moves, the roster 0, the trace 0. Not a golden birth.
+- THE VISIBLE LINE, old beside new, the owner's to strike (no new words: the composer's own one-source frame and fish
+  phrase): old "The table is fish from the local waters, with flour from the mill beside it."; new "What it puts on the
+  table itself is fish from the local waters."
+- ITS CHAIN'S NAME: the food record names no chain. The "River Mill Industry" of the same birth is the economy's river
+  mills' chain, read by its sawmill (its list emptied by K7); whether it stands is K3 with K4's, on the table.
+- NAMED, NOT BUILT (found by reading the reader; 0 births of the 1,245): the famine's reader of the stored sentence
+  (`domain/foodways.js :: fedLineOf`) reads it back over the record's sources as drawn. Where a famine fails a source in
+  a place whose withheld mill gave the `mill` source, the sentence, composed without it, does not read back, and the
+  reader prints its no-source line. No birth of the corpus holds a famine with a withheld mill's source.

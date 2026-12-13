@@ -16,6 +16,11 @@
  * "Access to external mill" or "Bakers (5-15)" in 9, each where the staple withheld that house; the chain's line in the
  * trace named it too. A house a live row bears by name stays listed, and a sawmill or a fulling mill is no grain mill.
  * Red on `62d7184e1`.
+ *
+ * K9 (N-33 point 2 (i)): THE FOOD RECORD'S SOURCES STAY AS DRAWN, AND THE PRINTED FOODWAYS SENTENCE IS COMPOSED FROM THE
+ * SOURCES LESS THE WITHHELD ROWS'. One birth of the 1,245, `r2s-wartime-city-3`: its record's sources are the fish and
+ * the mill (the withheld mill's own source), and it printed "The table is fish from the local waters, with flour from
+ * the mill beside it." Red on `5ce31a4fb`.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -26,6 +31,7 @@ import { deriveFoodBalanceAnalysis } from '../../src/generators/economy/foodBala
 import { checkStructuralValidity } from '../../src/generators/structuralValidator.js';
 import * as stapleOf from '../../src/generators/stapleOf.js';
 import { worksStapleOf } from '../../src/data/institutionalCatalog.js';
+import { foodwaysLineOf, sourcesNamedIn } from '../../src/domain/foodways.js';
 
 const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
 const birth = (seed) => generateSettlementPipeline(configOf(plan.get(seed), DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
@@ -101,4 +107,16 @@ describe('K7: no stored list of a chain\'s or a resource\'s houses names a withh
     expect(stapleOf.housesNotWithheld?.(['Mill', 'Bakers (5-15)'], [{ name: 'Bakers (5-15)' }], [], worksStapleOf)).toEqual(['Mill']);
     expect(stapleOf.housesNotWithheld?.(['Mill'], [], [], worksStapleOf)).toEqual(['Mill']);
   });
+});
+
+describe('K9: the foodways sentence is composed from the sources less the withheld rows\'', () => {
+  it('r2s-wartime-city-3: the sources as drawn, the sentence and the identity\'s line of the fish alone', () => {
+    const s = birth('r2s-wartime-city-3');
+    expect(withheldIds(s)).toContain('institution.mills_2_5');
+    const record = s.economicState.foodSecurity.foodRecord;
+    expect(record.foodSources).toEqual(['fish', 'mill']);
+    expect(sourcesNamedIn(record.foodwaysLine)).toEqual(['fish']);
+    expect(sourcesNamedIn(foodwaysLineOf(s))).toEqual(['fish']);
+    expect(sourcesNamedIn(s.culturalIdentity?.foodways || '')).not.toContain('mill');
+  }, 60_000);
 });
