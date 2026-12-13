@@ -2617,3 +2617,27 @@ yes; whether row 3 should stand.
 SITE-PAGE SIGNIN 16 BUILT: unit 1 (E-32 point 3, both commits: the four buttons that promise an account open create
 account), unit 2 (E-32 point 5: the walker's recorded output left the tree, its red set back at the base's 26 rows) and
 unit 3 (two pictures, today beside built). The close's commit is the one that carries this line.
+
+## SITE-PAGE SIGNIN 17
+
+`git rev-parse HEAD` at seating: **`c08b185b53ab3e261a2720b868ca8d1bb0526f74`** (the expected tip, equal to the remote's,
+read by name). Seat: SITE-PAGE SIGNIN 17, a builder seat of the nineteenth chair (seated by the chair's message of
+2026-12-13; the start file `docs/chair/2026-12-11/eighteenth/prompts/START-SITE-PAGE-SIGNIN-17.txt` on
+`lane/chair-2026-11-08`, the record read at `0c3e7daa9c`), this lane's one writer. Two units: unit 1, the Account page's
+reset mail lands on New password (E-48 point 8 (b), the first); unit 2, the short pages' lines stand in the middle (the
+fourth). No entry of the nineteenth chair's file names this seat at seating. Setup run by this seat: `npm ci`; the
+browser arms through a scratch config of its own (the configured server on :5174 alone, the container's browser at
+`/opt/pw-browsers/chromium`, traces off; never committed).
+
+### UNIT 1, THE ARM ALONE, RED (this commit)
+
+THE ARM: `e2e/signin-one-container.spec.js`, the describe `SIGNIN 17 unit 1` (appended; nothing above it changed). The
+arrival is shaped as the service's mail lands: /reset-password carrying the reset link's own session with the
+service's recovery mark; the service answered from fixed data (`wireRecovery`, beside the lane's `wire` and
+`wireSession`).
+| case | base `c08b185b5` |
+|---|---|
+| at 1440 x 900: the arrival goes on to /set-new-password, "Set a new password", two fields, no pop-up; it stays; nothing stored names the recovery | RED (received `/create`) |
+| at 390 x 844: the same | RED (received `/create`) |
+| control: a member at /reset-password with no reset link's session goes on to /create, as today | green |
+| once the new password is set, the arrival ends as the forgot flow's does: the success line, then /signin with the pop-up in sign in and its line "Your password is set. Sign in with your new password.", no session left, one sign-out `POST ?scope=global` | RED (received `/create`) |

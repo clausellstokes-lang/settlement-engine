@@ -760,3 +760,84 @@ test.describe('SIGNIN 16 E-32 point 3: a button whose words promise a new accoun
     await inForm(page, SIGN_IN);
   });
 });
+
+// ── SIGNIN 17 UNIT 1 (the start file's unit 1; the owner's answer by the chair's entry E-48 point 8 (b), the first): A
+// PERSON WHO ARRIVES FROM THE ACCOUNT PAGE'S RESET MAIL IS ASKED FOR A NEW PASSWORD. That mail is asked to land at
+// /reset-password (`src/lib/auth.js` `resetPassword`, untouched); it arrives there carrying the reset link's own session,
+// the service's recovery mark with it, as the service's mail lands. Built, the reader goes on to /set-new-password: "Set a
+// new password", its two fields. Held beside it: a member at /reset-password with no reset link's session goes on to
+// /create as today; and once the new password is set, an arrival by this road ends as the forgot flow's does (the
+// success line, then the sign-in pop-up with its line, the reset session ended everywhere). The service is answered from
+// fixed data; no account, nothing leaves the machine. Red at the base (the reader ends on /create, signed in, never
+// asked). Plants (source, restored by sha256): `out` (the hand-on taken out) reds the first; `unasked` (the hand-on made
+// without asking whether a reset session is under way) reds the control.
+const ACCOUNT_RESET_ARRIVAL = `/reset-password#access_token=${TOKEN}&expires_at=4102444800&expires_in=3600&refresh_token=made-up&token_type=bearer&type=recovery`;
+
+/** The service from fixed data for the reset link's arrival: the link's user, a password set, a sign-out. Returns the log. */
+async function wireRecovery(page) {
+  const sent = [];
+  await page.route('https://mock.supabase.co/**', async (r) => {
+    const req = r.request(); const u = new URL(req.url());
+    if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' } });
+    sent.push({ method: req.method(), path: u.pathname, search: u.search, body: req.postData() });
+    if (u.pathname === '/auth/v1/user') return r.fulfill(json(USER));
+    if (u.pathname === '/auth/v1/logout') return r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } });
+    if (u.pathname.startsWith('/rest/v1/profiles')) return r.fulfill(json(u.searchParams.get('select') ? [] : {}));
+    return r.fulfill(json(req.method() === 'GET' ? [] : {}));
+  });
+  return sent;
+}
+
+async function askedForNewPassword(page) {
+  await expect.poll(() => pathOf(page), { timeout: 10000 }).toBe('/set-new-password');
+  const main = page.locator('main#main-content');
+  await expect(main.getByRole('heading', { name: 'Set a new password', exact: true })).toBeVisible({ timeout: 8000 });
+  await expect(main.locator('input[type=password]'), 'its two fields').toHaveCount(2);
+  await expect(main.getByRole('button', { name: 'Set new password', exact: true })).toBeVisible();
+  await expect(page.getByRole('dialog'), 'no pop-up over it').toHaveCount(0);
+  return main;
+}
+
+test.describe('SIGNIN 17 unit 1: the Account page\'s reset mail is asked for a new password', () => {
+  for (const [W, H] of WIDTHS) {
+    test(`at ${W}: an arrival at /reset-password from the reset mail goes on to New password, its two fields`, async ({ page }) => {
+      await page.setViewportSize({ width: W, height: H }); await wireRecovery(page);
+      await page.goto(ACCOUNT_RESET_ARRIVAL);
+      await askedForNewPassword(page);
+      await page.waitForTimeout(1500);
+      expect(pathOf(page), 'and stays there (the form still asks)').toBe('/set-new-password');
+      await expect(page.locator('main#main-content input[type=password]')).toHaveCount(2);
+      const stored = await page.evaluate(() => [localStorage, sessionStorage].flatMap((s) => Object.keys(s)).join('\n'));
+      expect(stored, 'nothing is stored of the hand-on').not.toMatch(/recover/i);
+    });
+  }
+
+  test('control: a member at /reset-password with no reset link\'s session goes on to /create, as today', async ({ page }) => {
+    await wireSession(page, true);
+    await page.goto('/reset-password');
+    await expect.poll(() => pathOf(page), { timeout: 10000 }).toBe('/create');
+    await page.waitForTimeout(800);
+    expect(pathOf(page), 'and stays there').toBe('/create');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  });
+
+  test('once the new password is set, an arrival by this road ends as the forgot flow\'s does', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const sent = await wireRecovery(page);
+    await page.goto(ACCOUNT_RESET_ARRIVAL);
+    const main = await askedForNewPassword(page);
+    await main.locator('input[type=password]').nth(0).fill('not-a-password');
+    await main.locator('input[type=password]').nth(1).fill('not-a-password');
+    await main.getByRole('button', { name: 'Set new password', exact: true }).click();
+    await expect(main.locator('[role=status]', { hasText: 'Your password is set. Taking you to sign in' })).toBeVisible({ timeout: 3000 });
+    await expect.poll(() => pathOf(page), { timeout: 5000 }).toBe('/signin');
+    const d = page.getByRole('dialog');
+    await expect(d.locator('[role=status]', { hasText: 'Your password is set. Sign in with your new password.' })).toBeVisible();
+    await expect(d.locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
+    await SIGN_IN.form(d);
+    expect(await page.evaluate(() => Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k))), 'no session of the reset link is left').toBe(false);
+    const put = sent.filter((s) => s.method === 'PUT' && s.path === '/auth/v1/user');
+    expect(put.map((s) => JSON.parse(s.body).password)).toEqual(['not-a-password']);
+    expect(sent.filter((s) => s.path === '/auth/v1/logout').map((s) => `${s.method} ${s.search}`)).toEqual(['POST ?scope=global']);
+  });
+});
