@@ -1,6 +1,6 @@
 bb486d803801053e7a8c16b1dd9278bda062e093
 
-# NAME FORMS CHECK 2: STATE (written 11:29 UTC on 2026-12-13)
+# NAME FORMS CHECK 2: STATE (written 11:33 UTC on 2026-12-13)
 
 A reader seat of the nineteenth chair (COMMON point 13), the successor of NAME FORMS CHECK 1 by pointer. It changes no
 source and no test, and proposes no new form. Branch `lane/name-forms-check-2026-12-13`, read by name at seating at
@@ -33,11 +33,11 @@ the record at `ed8f2ad4e5f0`, its sha256 matched. Times are from `date -u`. The 
 | east_asian | 14 | 2 STAND, 9 THIN, 1 DOES NOT STAND (E-CL, the Chinese block), 2 NOT FOUND (two women's forms) | 35 (helper A 22, helper B 10, the seat 3) | `3fc0d6d8825a` | the row that does not stand at 11:14 UTC |
 | south_asian | 10 | 1 STANDS, 7 THIN, 2 DO NOT STAND (THE PAIRING's "-devi"; the place word "-ganj") | 34 (helper C 14, helper D 18, the seat 2) | `e13e531d98f4` | the rows that do not stand at 11:14 UTC |
 | mesoamerican | 9 | 2 STAND, 7 THIN; none does not stand; MZ1's printed number word named for the chair | 30 (helper E 16, helper F 12, the seat 2) | `d0a12369ca4c` | 11:25 UTC |
-| arabic | 17 | 6 STAND, 7 THIN, 1 DOES NOT STAND (A10-W, the woman sovereign's title), 3 NOT FOUND (A2-W, A4, A7-W) | 32 (helper G 16, helper H 16) | this commit | the row that does not stand at 11:23 UTC |
+| arabic | 17 | 6 STAND, 7 THIN, 1 DOES NOT STAND (A10-W, the woman sovereign's title), 3 NOT FOUND (A2-W, A4, A7-W) | 32 (helper G 16, helper H 16) | `fa4587d0de0e` | the row that does not stand at 11:23 UTC |
+| GR-K2, twenty founders for the kindred's name (N-32 point 4 (d), read on the record at `e517f2ee9`) | 20 | tabled, each with its reading | 5, by the seat itself | this commit | its commit, in one line |
 
-Searches this turn: 171 of 200 at 11:29 UTC (GR-K 14; the East-Asian-inspired 35; the South-Asian-inspired 34; the
-Mesoamerican-inspired 30; the Arabic-inspired 32, run while the Mesoamerican-inspired section waited on its push; the
-Steppe-inspired 26, helper I 14, helper J 12).
+Searches this turn: 176 of 200 at 11:33 UTC (GR-K 14; the East-Asian-inspired 35; the South-Asian-inspired 34; the
+Mesoamerican-inspired 30; the Arabic-inspired 32; the Steppe-inspired 26, its section drafted and closed next; GR-K2 5).
 
 ## DONE BY THE PREDECESSOR (six cultures closed; the one table is in REPORT.md)
 

@@ -979,3 +979,66 @@ THE QUERIES (helper G's G1 to G16 and helper H's H1 to H16 as each log gives the
 - H14: Umm kunya women Mamluk Damascus biographical dictionary women known by Umm, percentage of women with kunya
 - H15: Ibn Khaldun asabiyya noble houses nisba lineage bayt Banu notable families urban patriciate Mamluk Syria Bonn al-Subki Banu Jama'a
 - H16: Ayyubid sultan laqab al-Malik al-Kamil al-Adil Salah al-Din Yusuf honorific al-Din for sultans; was al-Din granted to non-ruler officials and ulama women
+
+### GR-K2, TWENTY FOUNDERS FOR THE KINDRED'S NAME (N-32 point 4 (d)), TABLED BY NAME FORMS CHECK 2 (11:33 UTC)
+
+THE ASK (N-32 point 4 (d)): twenty founders, each a name a person of the polis's age is recorded bearing, none a god's,
+none the founder's of a real kindred, dynasty or people; beside each, its kindred's name in the histories' English
+form, itself no real kindred's, dynasty's or people's name; and the reading for each. The founder's name never prints;
+the card prints "of the" and the kindred's name after the father's (N-32 point 4 (b)). 5 searches, this seat's own
+(S8 to S12). A NAMED LIMIT: Parker's list of the Attic kindreds (his Appendix 2: 47 certain or probable, 33 uncertain
+or spurious, MAP) was not read whole; each kindred's name below was checked against the kindreds the searches returned
+and against the kindreds, ruling clans and dynasties RECALLED below, and matches none.
+
+THE ENGLISH FORM: the Greek plural in "-idai" or "-adai" after the founder's name, in the Latin spelling the histories
+print ("c" for "k", "-us" for "-os"): Alkmaion, the Alcmaeonids; Bakchis, the Bacchiads; Herakles, the Heraclids. A
+name in "-as" takes "-iads" (Nikias, the Niciads); one in "-on" keeps its stem (Phormion, the Phormionids; Antiphon,
+gen. Antiphontos, the Antiphontids); one in "-kles" drops its "e" as the Heraclids do (Lysikles, the Lysiclids).
+
+| # | founder (Greek; Latin) | the kindred, as printed | the founder's reading: a person of the age who bore the name | grade |
+|---|---|---|---|---|
+| 1 | Sostratos; Sostratus | of the Sostratids | Sostratos of Aegina, son of Laodamas, the merchant of Herodotus 4.152; an anchor at Gravisca read as his dedication | MAP (an encyclopaedia; an encyclopaedia's article) |
+| 2 | Nikostratos; Nicostratus | of the Nicostratids | Nikostratos son of Diitrephes, general between 427 and 418 (MacDowell, "Nikostratos", Classical Quarterly, on Thucydides) | MAP |
+| 3 | Phormion; Phormio | of the Phormionids | Phormion son of Asopios, the Athenian admiral of 440 and 429 to 428 (Thucydides) | MAP (an encyclopaedia; Livius) |
+| 4 | Hipponikos; Hipponicus | of the Hipponicids | Hipponikos son of Kallias, of Athens (a study of the generals of 424 and 423; Davies, "Athenian Propertied Families") | MAP |
+| 5 | Thrasyboulos; Thrasybulus | of the Thrasybulids | Thrasyboulos son of Lykos, of Steiria, the democrats' general against the Thirty (about 440 to 388) | MAP (an encyclopaedia; a Cambridge chapter) |
+| 6 | Lysikles; Lysicles | of the Lysiclids | Lysikles, Athenian general of 428 (Thucydides 3.19) | RECALLED |
+| 7 | Archestratos; Archestratus | of the Archestratids | Archestratos son of Lykomedes, Athenian general at Potidaea (Thucydides 1.57) | RECALLED (an encyclopaedia's page returned, its text not shown) |
+| 8 | Xenokles; Xenocles | of the Xenoclids | Xenokles, the tragedian who won over Euripides in 415 (Aelian, "Varia Historia" 2.8) | RECALLED |
+| 9 | Mnesikles; Mnesicles | of the Mnesiclids | Mnesikles, architect of the Propylaia (Plutarch, "Pericles" 13) | RECALLED |
+| 10 | Antiphon; Antiphon | of the Antiphontids | Antiphon of Rhamnous, the first of the Attic orators, put to death in 411 | MAP (an encyclopaedia; a university page) |
+| 11 | Damon; Damon | of the Damonids | Damon of Oa, the musician and Perikles' teacher (Plato, "Republic" 400b; Plutarch, "Pericles" 4) | RECALLED |
+| 12 | Philon; Philo | of the Philonids | Philon of Eleusis, architect of the arsenal at the Piraeus (Vitruvius, book 7, preface) | RECALLED |
+| 13 | Euktemon; Euctemon | of the Euctemonids | Euktemon, the astronomer beside Meton (Diodorus 12.36); an archon Euktemon of 299 and 298 (a list of archons) | RECALLED; MAP for the archon |
+| 14 | Lykon; Lycon | of the Lyconids | Lykon, father of Autolykos (Persons of Ancient Athens 9271 in a prosopography, MAP); Lykon, one of Socrates' accusers (Plato, "Apology") | MAP; RECALLED |
+| 15 | Kleon; Cleon | of the Cleonids | Kleon son of Kleainetos, leader of the people after Perikles (a prosopography table, MAP; Thucydides) | MAP |
+| 16 | Nikias; Nicias | of the Niciads | Nikias son of Nikeratos, who died in Sicily in 413 (the same table, MAP; Thucydides) | MAP |
+| 17 | Pasion; Pasion | of the Pasionids | Pasion, the banker of Athens, freed and made a citizen (Demosthenes 36) | RECALLED |
+| 18 | Charinos; Charinus | of the Charinids | Charinos, mover of the decree against Megara (Plutarch, "Pericles" 30); Charinos son of Mnasixenos in an inscription of the second century (MAP) | RECALLED; MAP for the later man |
+| 19 | Aristokles; Aristocles | of the Aristoclids | Aristokles, the sculptor who signed the stele of Aristion, about 510 (an encyclopaedia's page on the sculptors of the name, MAP) | MAP |
+| 20 | Lampon; Lampon | of the Lamponids | Lampon, the seer and sacred exegete of Athens (Persons of Ancient Athens 8996 in a prosopography, MAP; Thucydides 5.19 among the oath-takers of 421) | MAP; RECALLED |
+
+CHECKED AGAINST, so that no kindred's name above is a real one: the Attic kindreds the searches returned (Kerykes,
+Eumolpidai, Philleidai, Salaminioi, Thaulonidai, Hesychidai, Praxiergidai, Semachidai, Bouzygai, Amynandridai,
+Eteoboutadai, Boutadai: MAP, S8); and RECALLED: the Alcmaeonids, the Philaids, the Peisistratids, the Lykomidai, the
+Gephyraioi, the Phytalidai, the Krokonidai, the Koironidai, the Euneidai, the Medontids and the Kodrids of Athens; the
+Bacchiads of Corinth, the Cypselids, the Orthagorids of Sicyon, the Penthilids of Mytilene, the Basilids of Erythrae
+and Ephesus, the Neleids of Miletus; the Agiads and the Eurypontids of Sparta; the Battiads of Cyrene; the Deinomenids of
+Syracuse and the Emmenids of Akragas; the Aleuads and the Scopads of Thessaly; the Iamids, the Klytiads and the
+Branchids; Pindar's Aeginetan clans (the Bassids, the Blepsiads, the Meidylids, the Psalychiads, the Euxenids, the
+Theandrids); the Argeads and the Temenids of Macedon, the Aeacids of Epirus; and the Hellenistic houses (Ptolemies,
+Lagids, Seleucids, Antigonids, Attalids, the Euthydemids and the Diodotids of Bactria, the Spartocids of the Bosporus,
+the Hekatomnids of Caria). The Attic demes in "-idai" (Philaidai, Skambonidai, Boutadai, Semachidai and the like) were
+read for the same cause: none matches.
+
+NOT TAKEN, each for a cause the ask names: Kimon (a Philaid), Lykos (the Lykomidai), Kallias (a kindred of his name
+not ruled out by the searches), Theron and Hieron (the Emmenids and the Deinomenids), Euxenos and Theandros (Pindar's
+clans), Euthydemos and Diodotos (Bactrian dynasties), Archeanax (the Bosporus's first house), Glaukos (a god of the sea).
+
+THE QUERIES (this seat's own, as run):
+
+- S8: list of Athenian gene names Parker Athenian Religion appendix Kerykes Eumolpidai Lykomidai Phytalidai Salaminioi Euneidai Hesychidai Thaulonidai Krokonidai
+- S9: Athenian generals Thucydides Phormion son of Asopios, Nikostratos son of Diitrephes, Lysikles, Archestratos, Hipponikos son of Kallias
+- S10: Sostratos of Aegina merchant Herodotus; Mnesikles architect of the Propylaia; Euktemon astronomer; Damon of Oa musician teacher of Pericles
+- S11: Pasion banker of Athens; Charinos Megarian decree; Lykon accuser of Socrates; Aristokles sculptor stele of Aristion; Lampon seer Athens
+- S12: Thrasybulus of Steiria Athenian democrat; Xenocles tragedian; Antiphon of Rhamnous orator; Philon architect arsenal Piraeus; Nikias son of Nikeratos; Kleon son of Kleainetos
