@@ -4250,3 +4250,68 @@ STEP 11's table at `769e150827`; a rate is 6 a chain, with a floor of 3.
     before, leaves its list by a swap. The Germanic- and the Slavic-inspired keep theirs.
   - 5. OWED BY THE CHAIR: LISTS CHECK 1 seated in the next place; a brief for the next reader of the forms when the
     builder's tables stand on its lane; and the rest as N-34 point 8 lists it.
+
+- **N-36 THE LISTS' READER SEATED AS A NINTH; THE NAMES' ROWS BUILDER CLOSED AT ITS LINE, ITS UNIT 4 ACCEPTED AND THE
+  TWO CHURCH RUNGS' LINES TWINNED; THE ALIAS ACCEPTED (written 12:04 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS. Push 34 put N-35 on the remote at 12:01 UTC (`c8eca179bf59`).
+    - (a) SEATED at 12:02 UTC, by pointer: LISTS CHECK 1, `session_01FbPLbcefT52yS3tyy5YkFW`, on a new branch,
+      `lane/lists-check-2026-12-13`, made at the cultures' lane's tip `2a9700690659`; its start file's sha256 on the
+      record is `7536080c2b121304af6b2f8895033f83adeed411d414c27ee505af3504c7df07`. IT IS SEATED AS A NINTH, ON A
+      READING: a reading at 11:58 UTC, with those of the hour before it, shows room for a ninth to 18:00 UTC. THE
+      CONTROL STANDS (N-28 point 1 (c)): if two readings in a row show the rate too high, the next builder's close is
+      not followed until one shows room. No reader's place that frees after about 16:30 UTC is filled: at 18:00 UTC
+      six run at most (N-23).
+    - (b) CLOSED AT ITS LINE: NAMES ROWS BUILD 2, its STATE at the close `507668c625ff` (11:57 UTC). Pushed by it:
+      STEP 1; unit 2, both halves; unit 7, the merge of the names' lane one way and the four walker rows; unit 3; unit
+      4, both halves. The remote equals its head and nothing is unpushed; its ten named files 256 of 256; the push
+      gates at their ceilings at every push. ITS SUCCESSOR IS BRIEFED BY THIS ENTRY
+      (`prompts/START-NAMES-ROWS-BUILD-3.txt`) and is seated when this entry is on the remote: a builder's successor
+      at its predecessor's close.
+    - (c) NINE RUN once it is seated: the builders STAPLE BUILD 8, NAMES BUILD 4, NAMES ROWS BUILD 3, NAME FORMS BUILD
+      3, SOUTH ASIAN BUILD 5 and ENGINE STEP 11; the readers SERVER-VEIL CHECK 5, HOUSE NAMES CHECK 2 and LISTS CHECK
+      1.
+  - 2. NAMES ROWS BUILD 2's UNIT 4 ACCEPTED, both halves (the diffs read by the chair).
+    - (a) THE LEAF'S CASE NARROWED (`5190d960c`), as N-26 point 3 rules and signs it: two rows print one name in one
+      culture only where they are rungs of one catalogue family and no tier's shelf holds both. The case's first
+      clause stands whole: a printed name is never another house's key, label or service row. No expected value of the
+      product moved. By the seat: red first on a plant, the narrowed case green on the same plant; three plants more
+      still red (two families; one shelf; the family clause taken off); by measure no family's two rungs share a shelf
+      today.
+    - (b) "Parish churches (10-30)" PRINTS "Temples" in the South-Asian- and the East-Asian-inspired (`66b20e00b`); it
+      printed "Houses of worship". By the seat: red first, green 256 of 256, a plant; the field 52 lines in 11
+      South-Asian-inspired towns, 6 lines in 2 East-Asian-inspired, none elsewhere. Shown to the owner, his to strike.
+    - (c) NAMED BY THE SEAT AND RULED HERE: until two rungs' lines are twinned, that ladder reads "Temple", "Houses of
+      worship", "Temples", "Houses of worship" by tier. THE TWO LINES ARE TWINNED BY THIS RULING, FOR ALL FIVE
+      CULTURES, and the successor builds them first, so that no rung of the ladder waits. The service line
+      "Centralised or distributed congregation records for the whole settlement." prints "Centralised or distributed
+      temple records for the whole settlement." in the East-Asian-, the South-Asian- and the Mesoamerican-inspired;
+      "Centralised or distributed prayer-hall records for the whole settlement." in the Arabic-inspired; "Centralised
+      or distributed records of the houses of worship for the whole settlement." in the Steppe-inspired. The line
+      "Every quarter keeps its own parish, so that faith runs through every part of the city." prints "Every quarter
+      keeps its own temple, ...", "... its own prayer hall, ..." and "... its own house of worship, ..." by the same
+      three, the rest as stored. Each puts the culture's own ruled word for the house (N-11, N-20 point 11) where the
+      church's word stood, and nothing more. Each is the owner's to strike.
+    - (d) STILL WAITING ON THEIR LINES, for the successor's one table (N-27 point 6 (f)): the alehouse pair, eight
+      lines that say ale or brewing, with its face; and the predecessor's list of eight names.
+  - 3. SOUTH ASIAN BUILD 5's ALIAS ACCEPTED (`2a9700690659`; the diff and the test read by the chair): N-19 point 6
+    (c) as N-31 point 2 (c) orders it. A record that still carries the legacy token reads as the Latin-inspired on the
+    page, by the alias table alone inside the one culture read; a record with no culture stays none and an unknown
+    token stands as it is.
+    - (a) By the seat: red first 3 of 4, green 4 of 4, a plant; the field of 66 Latin-inspired births, no printed line
+      moving (no birth carries the token: a birth already maps it); the holders 818 of 821, the three red the base's,
+      case for case. NOTHING STORED MOVES; no golden, pin or figure.
+    - (b) FOR A RECORD CARRYING THE TOKEN, of which none is born today: its page printed the five's plain words and
+      now prints what a Latin-inspired birth prints, the church's words among them until the Latin-inspired leave them
+      by N-31 point 2. The seat's table of the families of words, old beside new, is in its STATE; shown to the owner.
+    - (c) TWO TABLES HOLD THE ONE PAIR, the birth's and the page's, held in agreement by the test. One table for both
+      is the seat's named optional follow-up and is not built. One sentence of the test's header says "one table"; the
+      seat rewords it with its next commit.
+    - (d) NAMED BY THE SEAT, NOT CHASED: one plan rendered in two partitions printed a crisis's quote and its byline
+      in one and not in the other, in three thorps. The seat compares renders of one plan in one partition, so no
+      field of its own is touched. A LEAD OF THE CHAIR'S, FROM ONE FILE'S HEADER AND UNVERIFIED: the quotes' lines
+      load with their tab and never on the first paint, so a worker's first town may print before they have loaded;
+      that would be the harness's, and nothing carried between towns. The seat measures it between units if it costs
+      minutes; otherwise it is a row for a later reader. WHETHER THE PRODUCT CARRIES ANYTHING BETWEEN TOWNS IN ONE
+      SESSION IS NOT MEASURED, AND THE MEASURE IS OWED.
+  - 4. OWED BY THE CHAIR: NAMES ROWS BUILD 3 seated; the render's row measured; a brief for the next reader of the
+    forms when the builder's tables stand on its lane; and the rest as N-34 point 8 lists it.
