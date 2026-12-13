@@ -331,14 +331,14 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
       _prosperity: economicState?.prosperity || null,
     };
     /** @type {Map<string, string>} minted card id → the person hook's pool */
-    const mintHookPools = new Map(); /* NAME FORMS BUILD 2 (unit 4), one line so no cited line moves: the town's names so far, and each noble mint's own seat past the governing power's and any the town bears, in the mints' order (N-20 point 6 (b)) */ const govSeat = governingSeatOf(culture, governing); const townNames = townNameLedger([...cards, ...lateMints], govSeat ? [govSeat] : []); const nobleMint = (/** @type {any} */ f) => stressPowerRowOf(settlement, f)?.claimant === true || lordless.includes(f); const mintSeats = seatsFor(culture, unfaced.filter(nobleMint).map((f) => nameOf(f)), undefined, townNames.heldSeats);
+    const mintHookPools = new Map(); /* NAME FORMS BUILD 2 (unit 4), one line so no cited line moves: the town's names so far, and each noble mint's own seat past the governing power's and any the town bears, in the mints' order (N-20 point 6 (b)) */ const govSeat = governingSeatOf(culture, governing, undefined, seed); /* N-43, find 2: every seam of one birth keys its seats by the record's seed */ const townNames = townNameLedger([...cards, ...lateMints], govSeat ? [govSeat] : []); const nobleMint = (/** @type {any} */ f) => stressPowerRowOf(settlement, f)?.claimant === true || lordless.includes(f); const mintSeats = seatsFor(culture, unfaced.filter(nobleMint).map((f) => nameOf(f)), undefined, townNames.heldSeats, seed);
     unfaced.forEach((f) => {
       const name = nameOf(f);
       const id = mintIdOf(f);
       existingIds.add(id);
       const row = stressPowerRowOf(settlement, f)?.claimant === true || lordless.includes(f) ? CLAIMANT_FACE
         : isCriminalPower(f) && otherMintRowFor(name).fallback ? HOUSELESS_CRIMINAL_FACE : otherMintRowFor(name);
-      const naming = { id, houseKey: null, veiled: isVeiledPower(f), noblePower: nobleMint(f) ? name : null, seat: nobleMint(f) ? mintSeats.get(name) ?? null : null, townName: settlement?.name ?? null, takenNames: townNames.takenNames, takenGivens: townNames.takenGivens, heldSeats: townNames.heldSeats }; const draw = () => mintPowerFace(row, mintCtx, { hook: false, naming }); // NAME FORMS BUILD 2: the maker's reading
+      const naming = { id, houseKey: null, veiled: isVeiledPower(f), noblePower: nobleMint(f) ? name : null, seat: nobleMint(f) ? mintSeats.get(name) ?? null : null, townName: settlement?.name ?? null, takenNames: townNames.takenNames, takenGivens: townNames.takenGivens, heldSeats: townNames.heldSeats, birth: seed }; const draw = () => mintPowerFace(row, mintCtx, { hook: false, naming }); // NAME FORMS BUILD 2: the maker's reading
       const card = mintStream ? onStream(mintStream.fork(powerSlug(name)), draw) : draw();
       // COHERENCE-POWERS-7 (leftover 1): a late face's secret names no thieves' guild the town lacks (the rule
       // mergeNPCLists runs on the roster's cards; crimeSignal.js :: withTownsOwnUnderworld), after the draw

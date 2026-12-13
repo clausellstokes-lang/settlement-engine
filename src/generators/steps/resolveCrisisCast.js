@@ -88,7 +88,7 @@ registerStep('resolveCrisisCast', {
       const id = `npc_temp_${kind}`;
       // NAME FORMS BUILD 2 (unit 4): today's two draws, the name made by the culture's own rule and held to the town's (nameMaker.js)
       const tier = String(settlement.tier || 'town'); const drawn = drawName(String(config.culture || 'germanic'), gender, tier); const town = townNameLedger([...npcs, ...minted]);
-      const name = makeName({ ...drawn, gender, tier, id, townName: typeof settlement.name === 'string' ? settlement.name : null, takenNames: town.takenNames, takenGivens: town.takenGivens, heldSeats: town.heldSeats }).name;
+      const name = makeName({ ...drawn, gender, tier, id, townName: typeof settlement.name === 'string' ? settlement.name : null, takenNames: town.takenNames, takenGivens: town.takenGivens, heldSeats: town.heldSeats, birth: seed }).name; // N-43, find 2: a seat keyed by the birth as well
       if (!name) return null;
       const memberships = /** @type {never[]} */ ([]);
       minted.push({

@@ -23,7 +23,8 @@ import {
 /**
  * @typedef {{ culture: string, gender: string, given: string, second: string, value: number, id: string, title?: string | null,
  *   houseKey?: string | null, noblePower?: string | null, seat?: string | null, veiled?: boolean, tier?: string, townName?: string | null,
- *   age?: string | null, takenNames?: ReadonlySet<string>, takenGivens?: ReadonlySet<string>, heldSeats?: ReadonlySet<string> }} NameInput
+ *   age?: string | null, takenNames?: ReadonlySet<string>, takenGivens?: ReadonlySet<string>, heldSeats?: ReadonlySet<string>,
+ *   birth?: unknown }} NameInput the birth: the record's seed (`settlement._seed`), which keys a seat (N-43, find 2)
  */
 
 /**
@@ -33,10 +34,16 @@ import {
  * today's name).
  */
 function keyed(/** @type {number} */ value, /** @type {string} */ id, /** @type {string} */ label) {
-  let h = fnv1a32(`${value}|${id}|${label}`);
-  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
-  return (h >>> 0) / 4294967296;
+  return mixed(`${value}|${id}|${label}`) / 4294967296;
 }
+/** FNV-1a of a text, its high bits mixed (murmur3's 32-bit finalizer), unsigned. @param {string} text */
+function mixed(text) {
+  let h = fnv1a32(text);
+  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
+  return h >>> 0;
+}
+/** THE BIRTH A SEAT IS KEYED BY (N-43, find 2): the record's seed as text, or null where none is handed. @param {unknown} birth */
+const birthKey = (birth) => (birth == null || birth === '' ? null : String(birth));
 /** @template T @param {ReadonlyArray<T>} list @param {number} at @returns {T} */
 const pickAt = (list, at) => list[Math.floor(at * list.length) % list.length];
 
@@ -106,12 +113,16 @@ export function formedCompounds(pools, which) {
 
 /**
  * THE SEATS OF A TOWN'S NOBLE POWERS, one each and never one shared (N-20 point 6 (b)), in the order handed: each power's seat is
- * its own keyed pick of the culture's seat words; a seat an earlier power holds is passed over.
+ * its own keyed pick of the culture's seat words; a seat an earlier power holds is passed over. THE SEAT IS KEYED BY THE BIRTH AS
+ * WELL (N-43, find 2): where a birth is handed, the pick is keyed by the record's seed and the power, a value no rename moves, so
+ * one power bears another seat in another town and every seam of one birth reads the same seat for it; where none is handed
+ * (a handed row's test), by the power alone, as before.
  * @param {string} culture @param {ReadonlyArray<string>} powers the noble powers' names, in the town's order
  * @param {Readonly<Record<string, NameFormRow>>} [rows] @param {ReadonlySet<string>} [heldSeats] seats the town already bears
+ * @param {unknown} [birth] the record's seed
  * @returns {Map<string, string>}
  */
-export function seatsFor(culture, powers, rows = NAME_FORM_ROWS, heldSeats = new Set()) {
+export function seatsFor(culture, powers, rows = NAME_FORM_ROWS, heldSeats = new Set(), birth = null) {
   const row = rows[culture];
   /** @type {Map<string, string>} */ const out = new Map();
   if (!row) return out;
@@ -119,7 +130,8 @@ export function seatsFor(culture, powers, rows = NAME_FORM_ROWS, heldSeats = new
   const held = new Set(heldSeats);
   for (const power of powers) {
     if (out.has(power)) continue;
-    const start = fnv1a32(`seat|${power}`) % all.length;
+    const salt = birthKey(birth);
+    const start = (salt === null ? fnv1a32(`seat|${power}`) : mixed(`seat|${salt}|${power}`)) % all.length;
     let seat = all[start];
     for (let k = 1; held.has(seat) && k < all.length; k += 1) seat = all[(start + k) % all.length];
     held.add(seat);
@@ -206,7 +218,7 @@ export function makeName(input, rows = NAME_FORM_ROWS) {
     // child) a seat of its own, keyed by its id, that no power of the town and no earlier card bears
     // (N-43, find 1: a servant's house form bears a seat of his own even where his lord's is handed)
     const seatKey = String(input.id);
-    const seat = (standing !== 'servant' && input.seat) || seatsFor(input.culture, [seatKey], rows, input.heldSeats).get(seatKey);
+    const seat = (standing !== 'servant' && input.seat) || seatsFor(input.culture, [seatKey], rows, input.heldSeats, input.birth).get(seatKey);
     return { name: whole(`${row.pools.houseParticle} ${seat}`), form };
   }
   // NO WHOLE NAME TWICE AT THE DRAW: a second pick within the form's own pool, keyed by the card's id
@@ -265,13 +277,14 @@ export function townNameLedger(cards = [], seats = []) {
 }
 
 /**
- * THE GOVERNING POWER'S SEAT, the same at every seam: keyed by its name alone, before any other card draws one.
+ * THE GOVERNING POWER'S SEAT, the same at every seam of one birth: keyed by its name and the birth (the record's seed, N-43,
+ * find 2), before any other card draws one.
  * @param {string} culture @param {string | null | undefined} governing
- * @param {Readonly<Record<string, NameFormRow>>} [rows]
+ * @param {Readonly<Record<string, NameFormRow>>} [rows] @param {unknown} [birth] the record's seed
  * @returns {string | null}
  */
-export function governingSeatOf(culture, governing, rows = NAME_FORM_ROWS) {
-  return governing ? seatsFor(culture, [String(governing)], rows).get(String(governing)) || null : null;
+export function governingSeatOf(culture, governing, rows = NAME_FORM_ROWS, birth = null) {
+  return governing ? seatsFor(culture, [String(governing)], rows, new Set(), birth).get(String(governing)) || null : null;
 }
 
 /**

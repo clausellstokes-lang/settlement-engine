@@ -504,12 +504,12 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
   /** @type {Map<string, string>} card id → the person hook's pool (poolMap.js :: hookPoolFor) */
   const hookPools = new Map();
   // NAME FORMS BUILD 2 (unit 4): the town's names as drawn, and the governing power's seat, for the maker's rule (nameMaker.js)
-  const govSeat = governingSeatOf(String(culture), governingName); const townNames = townNameLedger([], govSeat ? [govSeat] : []);
+  const govSeat = governingSeatOf(String(culture), governingName, undefined, veil.seed); /* N-43, find 2: the seat keyed by the birth as well */ const townNames = townNameLedger([], govSeat ? [govSeat] : []);
   const birth = (id, pool, title, institution, hookPool, seatCard = false) => {
     const category = pool.category === 'magic' && !magicFunctions ? 'other' : pool.category;
     const noble = !!governingName && (seatCard || NOBLE_HOUSES.includes(institution.key)) && NOBLE_GOVERNING_POWERS.includes(governingName);
     const naming = { id, houseKey: institution.kind === 'house' ? institution.key : null, veiled: !!institution.veiled, noblePower: noble ? governingName : null, seat: noble ? govSeat : null,
-      takenNames: townNames.takenNames, takenGivens: townNames.takenGivens, heldSeats: townNames.heldSeats };
+      takenNames: townNames.takenNames, takenGivens: townNames.takenGivens, heldSeats: townNames.heldSeats, birth: veil.seed };
     const card = onStream(faces.fork(id), () => generateSingleNPC(
       pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, { hook: false, title, heldDealing: heldTitleRows, naming }, // ITEM 15 (ALLEGIANCE-CAR4): the face's title keys its secret and presentation (poolMap.js :: titleLinesFor)
     ));
