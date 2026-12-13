@@ -1101,3 +1101,34 @@ describe('G1: a field the maker hid on a card is not served, whatever road the m
     }
   }, 600_000);
 });
+
+/** G6: each kind's two cards, one power hidden; a delta at each card's id, its `hidden` each value of the class. */
+const G6HIDDEN = [['absent', {}], ['null', { hidden: null }], ['text', { hidden: 'false' }], ['false', { hidden: false }], ['true', { hidden: true }]];
+/** The maker's overrides: the class switch as the screen writes it, then the delta as stored, its `hidden` as it is. */
+const g6Write = ([sw, d], mode) => { const w = writeShareVeil({}, [sw], mode); return { ...w, $veil: { ...w.$veil, deltas: [...w.$veil.deltas, d] } }; };
+
+describe('G6: the two sides agree', () => {
+  it('G6, the twin: the client\'s hides and served copy are the chain\'s, whatever a delta\'s `hidden` holds', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    for (const k of Object.keys(F1W)) {
+      const [f] = F1W[k];
+      const ids = F1IDS(false)[k];
+      for (const rec of [F1ROWTOWN(true, false), F1ROWTOWN(false, false)]) {
+        const pub = await sql('select public._gallery_sanitize_public_json($1::jsonb) as r', [JSON.stringify(rec)]);
+        for (const [which, id] of [['own', ids[1]], ['not own', ids[0]]]) {
+          for (const [label, h] of G6HIDDEN) {
+            const deltas = [{ address: `class:${k}:${f}`, hidden: true }, { address: `field:${k}:${id}:${f}`, ...h }];
+            for (const [mode, o, snap] of [['live', g6Write(deltas), null],
+              ['a frozen copy', g6Write(deltas, { mode: 'snapshot', at: AT, snapshot: galleryPayloadFor(F1ROWTOWN(false, false), { shareDm: false }) }), pub]]) {
+              const row = `${k}, ${which}, ${label}, ${rec.powerStructure.factions[1].hidden ? 'hidden' : 'public'}, ${mode}`;
+              const drawn = await sql('select public._gallery_veil_drawn($1::jsonb, $2::jsonb, $3::jsonb, $4::jsonb) as r', [JSON.stringify(o), JSON.stringify(rec), JSON.stringify(pub), JSON.stringify(snap)]);
+              expect(drawn, `${row}: the hides`).toEqual(veilDrawnOf(clone(o), rec, pub, snap));
+              expect(await sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(pub), JSON.stringify(rec), JSON.stringify(drawn)]), `${row}: the served copy`)
+                .toEqual(veilFieldsOf(pub, rec, veilDrawnOf(clone(o), rec, pub, snap)));
+            }
+          }
+        }
+      }
+    }
+  }, 600_000);
+});

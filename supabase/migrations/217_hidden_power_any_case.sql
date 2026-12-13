@@ -1247,7 +1247,7 @@ begin
     if jsonb_typeof(out #> '{$veil,deltas}') = 'array' then
       out := jsonb_set(out, '{$veil,deltas}', (
         select coalesce(jsonb_agg(e.d order by s.ord, e.n)
-                          filter (where not (v.own and (s.d -> 'hidden') = 'false'::jsonb)), '[]'::jsonb)
+                          filter (where (v.own and (s.d -> 'hidden') = 'false'::jsonb) is not true), '[]'::jsonb)
           from jsonb_array_elements(overrides #> '{$veil,deltas}') with ordinality as s(d, ord)
           join jsonb_array_elements(out #> '{$veil,deltas}') with ordinality as o(d, ord) on o.ord = s.ord
          cross join lateral (select case when jsonb_typeof(s.d) = 'object' and jsonb_typeof(s.d -> 'address') = 'string'

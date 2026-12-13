@@ -2902,13 +2902,30 @@ GATES at the cure: the lane's 35 gate files, 589 of 589 (587 and G1's 2; the arm
 base.
 FOR THE OWNER'S TABLE (the proofs take it whole): `_gallery_veil_one_rule_at`, `_gallery_veil_drawn` changed (each its body alone).
 
-## G6, G2: OPEN (the chair's order, after G1)
+## G6: CURED, THE TWO SIDES AGREE (its own commit; written 2026-12-13 17:55 UTC; CONFIRMED)
+THE GUARANTEE (the lane's own): THE TWO SIDES AGREE; the client twin answers as the chain. NOTHING IS SERVED BY THE ROW (the reader's
+word, and here: with the cure's line taken out, the chain's served copy is the twin's on every row of the arm).
+THE ROW: the sixth reader's G6, brought by F1's cure; the class, as the chair's order words it: a delta whose `hidden` is absent, null,
+text, false or true, at an id the page draws as its own and at one it does not.
+BUILT: 217 `_gallery_veil_drawn`: one line, the side F1's cure moved: a delta's take-back is read as the twin reads it, so a delta
+whose `hidden` is no boolean is kept on both sides alike. Signature, grant, rights and search path unchanged. No client file changed.
+THE ROW, by label and word: G6 holds.
+THE ARM (`tests/security/servedVeilWhole.pglite.test.jsx`, the block 'G6: the two sides agree', new), run by name:
+- 'G6, the twin: ...': each kind, each value of the class, own and not own, the power hidden and public, live and a frozen copy: the
+  chain's hides and served copy against the twin's. RED FIRST at b03c4e492 (G1's cure); green here.
+PLANT, run on the arm by name: G6 FILTER (1 red). Restored: 217 sha256 294ebb3a4d7f03d3ac544e0b8f7ea3394b72aeba74f018edd2e7e840a725c499,
+equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its end). No existing case, title or assertion changed.
+GATES at the cure: the lane's 35 gate files, 590 of 590 (589 and G6's 1); eslint on the arm file exit 0; no client file changed.
+FOR THE OWNER'S TABLE (the proofs take it whole): `_gallery_veil_drawn` changed again (its body alone).
+
+## G2: OPEN (the chair's order, after G6)
 
 RESUME PLAN (for a successor who has none of this seat's messages):
-1. G1 is cured (its section above). Next by the chair's order: G6 (THE TWO SIDES AGREE), then G2 (an arm owed, no change of the
-   product), each red first on its class and its own commit; then the proofs for this seat's cures (the hash run from f17c6feb0 to
+1. G1 and G6 are cured (their sections above). Next by the chair's order: G2 (an arm owed, no change of the product), red first
+   under a plant, its own commit; then the proofs for this seat's cures (the hash run from f17c6feb0 to
    the tip, the owner's table checked whole, the cost arm beside its pins) and the first open step of SERVER-VEIL 25's RESUME PLAN
    (the made records' census).
-2. The gate files of the lane, by name: the 35 of SERVER-VEIL 24's RESUME PLAN item 2 (589 of 589 at G1's cure).
+2. The gate files of the lane, by name: the 35 of SERVER-VEIL 24's RESUME PLAN item 2 (590 of 590 at G6's cure).
 3. The migration stays off the owner's checklist until a seventh reader has read this seat's cures; it is applied by the owner's
    hands alone.
