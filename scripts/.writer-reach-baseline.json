@@ -85,7 +85,7 @@
   "judged": 12771,
   "lit": 710,
   "litName": 10655,
-  "dark": 1406,
+  "dark": 1419,
   "thinKeys": 16714,
   "thinShapes": 1199,
   "knownShapes": 547
@@ -103,7 +103,7 @@
  },
  "registerDigest": "66919206e4d932964430d33786b44f7d6de17566cc52e83fc5ee83647e2cfbf5",
  "pendingSurfaceCeiling": 0,
- "reviewableDarkCount": 395,
+ "reviewableDarkCount": 393,
  "darkUnregistered": [
   {
    "identity": "Bulk grain and flour on reasons",
