@@ -5623,3 +5623,296 @@ duke.
 | E9 "Ducal Governorship" and its line's "A duke or duchess" | stands (thin) | the city's name for it; "A governor" | the city's name for it; "The king's appointee" | "Jarl's Rule"; "A jarl", "by the king's appointment" | the city's name for it; "A governor" | the city's name for it; "A governor" | the city's name for it; "A governor", or the house's ruled face |
 | E10 "Grand Merchant Senate" and its line's "A senate" | "Grand Merchant Council"; "A council" | "Grand Merchant Council"; "A council" | "Grand Merchant Council"; "A council" | "Grand Merchant Council"; "A council" | stands: the word is that world's own | "Grand Merchant Council"; "A council" | "Grand Merchant Council"; "A council" |
 | E10 the seat "Doge" | "Lord Burgomaster" | "Posadnik" | "First Merchant" | "First Merchant" | "First Senator" (the chair's, unsearched) | "First Merchant" | "First Merchant" |
+
+- **N-43 THREE OF THE CHAIR'S OWN WORDS CORRECTED BY NAME; THE GERMANIC-INSPIRED NAME FORMS ACCEPTED, FOUR FINDS
+  RULED, THE HOLDERS SIGNED WITHIN BOUNDS; THE ENGINE'S CLASS TABLE RULED; THE STAPLE'S STOP RULED; FOUR STORED HOUSE
+  NAMES RULED; THE GREEK-INSPIRED WOMEN'S LIST SIGNED; NO PLACE IS FILLED (written 14:42 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS.
+    - (a) Push 41 landed at 14:17 UTC: the record at `3cda12c129ba` (N-42).
+    - (b) CLOSED, two readers. HOUSE NAMES CHECK 3: `HOUSE NAMES CHECK 3 READ af4304f5e728` (14:05 UTC), then
+      `d5541dcc8976` (14:13 UTC) with its readings of the chair's claims, at about 305,000 by its own estimate. Its
+      unit 4 is read: 1,346 cells that print as today counted, nine families asked, four that do not stand (point 9).
+      Unit 5 is not begun and is a later reader's. LISTS CHECK 1: `LISTS CHECK 1 READ dc6f277866d7` (14:16 UTC), at
+      about 342,000. It read three lists (the South-Asian-inspired place words, the Greek-inspired men's and women's
+      given names); the given names of the other ten cultures are not read, and its RESUME PLAN starts LISTS CHECK 2
+      at the Norse-inspired men's list.
+    - (c) ORDERED TO CLOSE: WORDS CHECK 1, after family C's addendum (by message at 14:30 UTC). Family C is pushed at
+      `7e3fd973c9b6`: 334 rows graded, 117 stand, 35 thin, 141 do not stand (93 that print and 48 latent), 9 not
+      found, 32 with no counterpart; 176 searches in that turn. Family I, the food words, is NOT begun: the seat
+      stands near 268,000 and the family whole would cross its line. It is WORDS CHECK 2's. FAMILY C'S ONE TABLE IS
+      NOT YET RULED: the chair reads it whole first, with family E's table and the houses' names beside it (N-42 point
+      7 (h)).
+    - (d) THE BASES, each equal to its predecessor's close by the seat's own run. SERVER-VEIL 25: its 35 gate files
+      580 of 580, the known reds as named. STAPLE BUILD 9: 1,730 passed, 32 failed and 33 skipped in 127 files, the
+      reds equal by name. NAMES BUILD 5: the gates 167 and 1113 and no lint error; its 22 proof files 328 of 329, the
+      one red the base's; the scan's pending 17; the field 317,618 lines with 1 moved, the same line.
+    - (e) RUNNING: seven builders (ENGINE STEP 12, NAMES ROWS BUILD 4, SERVER-VEIL 25, NAME FORMS BUILD 4, SOUTH ASIAN
+      BUILD 6, NAMES BUILD 5, STAPLE BUILD 9) and one reader that is closing.
+  - 2. THE COUNT: NO PLACE IS FILLED. The reading taken at 14:24 UTC shows no room under the guard for the hours to
+    18:00 UTC, and it and the two readings before it show the meter rising faster than N-42's projection had it. So:
+    (a) neither reader's place is filled, and LISTS CHECK 2 and WORDS CHECK 2 wait for a reading taken after 18:00
+    UTC; (b) a builder that reaches its line closes whole and ITS PLACE TOO WAITS ON A READING, as N-41 point 10 has
+    it; (c) A READER'S HELPERS ARE PART OF THE COUNT: a reader seated after this entry is told its cap of helpers in
+    its start file; (d) the six for 18:00 UTC are chosen by about 17:00 UTC, as before.
+  - 3. THREE OF THE CHAIR'S OWN WORDS DID NOT HOLD WHEN SEARCHED, AND ONE SENTENCE OF ITS RECORD WAS WRONG (rule 18;
+    each by name).
+    - (a) N-41 POINT 4 (c): "religious" FOR THE MESOAMERICAN-INSPIRED COURTS DOES NOT STAND. The word was the chair's,
+      from memory. HOUSE NAMES CHECK 3's search reads no court of priests beyond popular pages; the courts it reads
+      are the high court, the commoners' court and the court of the noble warriors, with market judges. THE TRUER
+      THIRD COURT IS THE WARRIORS'. RULED, in that culture's block alone: "criminal, and ecclesiastical" prints
+      "criminal, and military"; "for crime, and for the church" prints "for crime, and for the warriors"; "appellate,
+      ecclesiastical" prints "appellate, military"; "appellate, and ecclesiastical" prints "appellate, and military".
+      The lower courts' twin and "the chief judge" stay. Ordered of NAMES ROWS BUILD 4 by message at 14:33 UTC, a
+      commit of its own, red first. If the walker holds a thing for the new words that a town may lack, the seat stops
+      with the draft. The Arabic- and Steppe-inspired rows do not move.
+    - (b) N-42 POINT 6 (c): REASON (iii) IS WITHDRAWN. The chair wrote that one translator renders the head of the one
+      town of that age whose rule is read as "the place's chieftain". By the reader's second reading the translator's
+      word is the place's commander or captain; no source read calls a town's head a chieftain, and English writers
+      give the king's representative. Reason (i) is weaker than written too: the catalogue's own line for the house
+      says "Elected or appointed town leadership". "CHIEFTAIN AND ASSEMBLY" AND "the chieftain" STAND THIN, on the
+      profile's own line alone (reason (ii)), and because "the king's man" would read as one of the appointed houses,
+      which have names of their own. THE OWNER IS SHOWN THE ALTERNATIVE, "King's man and assembly" with its face "the
+      king's man", which the reading supports better and which is his to choose.
+    - (c) N-42 POINT 6 (d) STANDS THIN: a lawspeaker at a thing held in a chief place is read, thinly.
+    - (d) N-42 POINT 6 (e): THE CHAIR'S CLAIM FROM MEMORY IS NOT FOUND. Wooden pipes are read in that city, but as
+      drains, which are the Sewers house's. No water supply by pipes is read inside the age. "Waterworks" stands thin
+      as a plain word.
+    - (e) N-42 POINT 7 (j) SAID "First Senator" WAS "sent to the reader as a claim". The chair sent no such message.
+      The reader took the word up from the record itself, and a helper of its own is searching it; the result comes
+      with family C's addendum.
+    - (f) WHAT THE CHAIR TAKES FROM IT. Three words written from memory within two hours, and none stood as written.
+      FROM THIS ENTRY A WORD OF THE CHAIR'S OWN THAT NO READER HAS SEARCHED IS NOT ORDERED BUILT. It is recorded as a
+      candidate and goes to a reader first, unless it is a plain word that names the game's own house and claims
+      nothing of the age (N-41 point 8 (b)).
+  - 4. THE NAME FORMS: THE GERMANIC-INSPIRED ROWS ACCEPTED; FOUR FINDS RULED; THE HOLDERS SIGNED WITHIN BOUNDS (NAME
+    FORMS BUILD 4, `0dfb85d6c8` at `f6d376907b78`; the diff of the pools, the row and the maker read whole by the
+    chair; ruled by message at 14:22 UTC, of which this is the record).
+    - (a) ACCEPTED. By the seat: 81 of 81 Germanic-inspired births of the 864 move, and the 783 others and the blend
+      stay byte for byte. With 360 fresh births: no card's origin reads back to its own town (0 of 12,917 cards); the
+      town's name yielded in 2 of 441 births where it yielded in none; no card bears a name of the ornamental shape;
+      no whole name stands twice in a town; no queen is numbered. The row's test was red 4 of 6 before the maker's
+      change, with three plants red and out. No word was added beyond the 42 searched. One nickname of the list stays
+      out of the pool, named for the lists' reader by file and key alone.
+    - (b) THE SHARES AS BORN, by standing, of the 441. The middling of a city and a metropolis: about 33 in 100 an
+      inherited trade, 17 the father's name, 15 a nickname, 12 an origin, 11 a dwelling, 8 their own trade, 2 a house,
+      1 one name alone. About half of a thorp's and a hamlet's people bear one name alone, and 19 in 100 of a
+      village's. Every noble bears a house; every sovereign the given name alone or numbered. TABLE A shows people of
+      each size, old beside new.
+    - (c) A VEILED CARD. The seat found two holds of the guarantee red first in the maker and cured both before any
+      birth bore them. The record words only the guarantee: A VEILED CARD BEARS NO HOUSE'S, SOVEREIGN'S, OWN TRADE'S
+      OR OFFICE'S WORD (0 such cards over the 441). The particulars came by message and stay there.
+    - (d) FIND 1, RULED AS THE SEAT PROPOSES: THE SERVANT'S ROW WINS OVER THE SEAT'S CARD. In every birth read the
+      reeve's and the steward's houses are the town's governing house, so 24 of 24 such servants bore "von" and their
+      lord's seat, and the office's own names never printed. RULED: a card whose house is a servant's reads the
+      servant's row whether or not that house governs. NAME FORMS MEASURE 1 (1c)'s wiring is amended by name: the
+      seat's card of a noble governing power is of the noble standing UNLESS its house is a servant's. A servant's
+      house form bears a seat of the servant's own and never the lord's. "the overseer" takes the office's name as
+      "the reeve" does. WHY: the steward and the village headman of that age were countrymen or serving knights, two
+      of the commonest names of those lands come from those offices, and the owner's word pairs a name that implies
+      nobility with noble houses.
+    - (e) FIND 2, RULED AS THE SEAT PROPOSES: THE SEAT IS KEYED BY THE BIRTH AS WELL. Keyed by the power's name alone,
+      every Germanic-inspired town of one governing power bore one and the same seat, and every cathedral's face of a
+      house's form one and the same house. RULED: the governing power's seat and a card's own seat take the birth into
+      their key; the key is a value no rename moves; every seam of one birth reads the same seat for the same power,
+      and a seam that cannot be handed it is a STOP; within a town no two powers share a seat (N-20 point 6 (b)).
+    - (f) FIND 3, RULED BY RULE AND NOT BY LIST: A COMPOUND OF ONE WORD TWICE IS NOT FORMED ("Steinstein",
+      "Bergberg"). Where a prefix equals its ending, letter case aside, the row forms no seat and no origin of it. A
+      list would go stale when the cultures' builder's prefixes move. NAMED, NOT THAT LANE'S: by the chair's reading
+      of the two lists, today's rule of a town's own name can form "Bergberg" in 1 of its 900 pairs, with "Waldwalde"
+      its near twin. The seat counts the births that bear either; the town's rule is the cultures' lane's, and the
+      chair rules it there when the count is in.
+    - (g) FIND 4, THE SEAT'S READING STANDS: A TOWN'S NAME OF "Gold" OR "Silber" STANDS. Mining towns of that age bore
+      such names. N-21 point 3 (d) and N-38 point 6 (f) rule a person's name, and no card bears one. Nothing is built.
+    - (h) THE HOLDERS, SIGNED IN ADVANCE WITHIN BOUNDS AND PINNED ONCE, after the three cures, in one commit with a
+      dated note. TO PIN AGAIN: `bar2Places2Rows` (a pinned name); `bar3PeopleTies` (a pinned sentence);
+      `people/holderTitleForms` (a pinned name); `handlerPoolAdmits` (re-deals pinned by name; its guarantee case
+      stays green); `personRenameReachesSentences`, `personRenameAiCopy` and `personRenameAiCopyHomes` (one fixture
+      person's premise); `personRenameAiCopyServerBar` (its count of bracketed people, 263 to 245 at the rows' tip,
+      with its put-back figure: where no whole name stands twice at the draw, fewer people need a bracket);
+      `personRenameAiCopyBar`'s anti-vacuity count alone; `generationForkCensus` (A6's count of keyed hash calls on
+      its probe row, 54 to 127 at the rows' tip, with A1's control digest and the register's figure). NOT RETAKEN BY
+      THE SEAT, each red at the base by another cause and named for the join with its figures:
+      `generatorGoldenMaster`, `dossierProseManifest`, `goalSentencesOnceInTown`'s reference, and
+      `personRenameAiCopyBar`'s goals figure. THE BOUNDS: only a name, a sentence, a count or a digest moves, never an
+      assertion's sense or a guarantee case; each pin old beside new in STATE with its cause; a premise that can no
+      longer be kept in its town is a row for the chair, never a case dropped or weakened; a file outside the list
+      that goes red is a STOP.
+    - (i) THE ORDER: find 3, find 1, find 2, the pins, STATE. The seat stood near 245,000. Unit 5, the other cultures
+      of the six, is NAME FORMS BUILD 5's unless the cures leave room to close one culture whole.
+  - 5. THE ENGINE: THE CLASS TABLE RULED PAIR BY PAIR (ENGINE STEP 12, `7aeb805f2f0f`, `data/u9-class-measure.md`; all
+    406 pairs read by the chair in the seat's table, with its moves table; ruled by message at 14:28 UTC, of which
+    this is the record).
+    - (a) THE MEASURE: 406 pairs of a gate's word and a catalogue house over 131 gates, by the writer's own matchers.
+      17 are read inside a longer word, 103 at a word's start, 283 as a whole word, 3 by the mill's own predicate. The
+      seat's judgement: maker 124, winner 25, giver 71; access 34, sale 35; other 117. If every pair judged maker,
+      winner or giver entered, 617 of 2,967 producers would move (TABLE B).
+    - (b) THE PRINCIPLE, AS THE SEAT JUDGED IT AND NOW SAID: A PAIR ENTERS THE MAKERS' TABLE WHERE THE HOUSE MAKES,
+      WINS OR GIVES THE THING THE ENTRY ITSELF NAMES. A house upstream of the entry's maker is not its maker (the mine
+      under metalwork, the tanner under boots, the carpenter under milled lumber): one chain is counted once. A house
+      of access, of sale, or reached only by its letters does not enter.
+    - (c) SIGNED: EVERY PAIR THE SEAT JUDGED MAKER, WINNER OR GIVER ENTERS, EXCEPT THESE, by the chair's judgement on
+      each house's own catalogue words. "Airship freight services": the Barge and river transport company, the
+      Docks/port facilities and the River ferry do not enter; the Airship docking alone gives air freight. "Books and
+      manuscripts": the Chroniclers' exchange (a house of news), the Great library (a repository, which keeps its
+      scholarly row) and the Wizard's tower do not enter. "Hospitality for travellers" and "Pilgrim hospitality": the
+      Public bathhouse does not enter. "Military contract services": the Hireling hall (torchbearers and porters) does
+      not enter. "Milled timber" and "Hardwood beams": the Woodcutter's camp does not enter, the one house the seat
+      had judged by the good and not by the entry. The entry of medical services, which keys no good and is not
+      exported, holds no row. Every pair judged access, sale or other stays out, as judged.
+    - (d) THE TIE, RESTATED (N-38 point 2 (f) amended by name). The writer writes an entry only when all its gates are
+      open, so a true maker such as the Cooper does not open its entry alone. FOR EVERY PAIR, BY EXECUTION OF THE
+      WRITER, THERE IS A ROSTER ON WHICH THE WRITER WRITES THE ENTRY WITH THAT HOUSE AND DOES NOT WRITE IT WITHOUT
+      THAT HOUSE, the ground at hand where the land gives it and the entry's other gates opened by other houses, which
+      the table may name beside the pair as the walker's companions. The stronger tie, the house alone, stays for
+      every pair that holds it today. A pair that neither ties is not entered and is named. The writer's file is not
+      changed.
+    - (e) SIGNED IN ADVANCE WITHIN BOUNDS. The seat recomputes its moves table with the pairs as ruled, old beside
+      new, builds, and pushes without asking if all of these hold: the build's measure over the 720 equals the
+      recomputed table producer for producer; every moved producer is of the entries TABLE B names, with "Milled
+      timber" moving none and the air freight at 3 to 6; no producer rises by more than six for each entered house
+      that newly counts for it; no town and no field moves; the push gates, the boundary test and the label-join
+      inventory do not move; the walker is green on every pair and red on its plant. If one fails, it holds the push
+      and sends the rows.
+    - (f) A RAZED HOUSE MAKES NOTHING. The makers' count reads no standing, while the chains' count drops a chain when
+      all its processors are razed. RULED: the makers' count reads the same standing, and a house the living world has
+      closed counts as no maker. A commit of its own after the class build, red first. If the entry itself should then
+      leave the town's exports, that is a row for the chair.
+    - (g) NAMED, NOT BUILT ON THAT LANE. The unstamped native houses, 1,596 houses in 445 of the 720 births (cascade
+      1,338, coherence repair 125, faction boost 95, the air dock's override 26, isolation's forced 12), stay as N-39
+      point 2 (e) left them, the owner's optional follow-up. THE GRAIN'S CHAIN CARRIED BY A SAWMILL (N-41 point 9
+      (b)): the site is the processors' pattern, where `Mill` resolves to both sawmills; none of the engine's 720
+      births shows it and 12 of the staple's do. IT IS FOR THE JOIN OF THE TWO LANES: the staple's K3 and K7 rule what
+      the grain's chain does where no grain mill stands, and a cure on the engine's lane alone would move those births
+      under the staple's feet.
+  - 6. THE STAPLE: THE STOP AT K3 RULED (STAPLE BUILD 9, nothing committed, the lane at `49baf6563517`; by message at
+    14:23 UTC).
+    - (a) THE STOP WAS RIGHT. N-41 point 3 (b)'s condition failed: with K3 the grain's card prints its "Via" label
+      over nothing, on the Economics tab and in the ledger. The same label already hangs at the base in the 12 births
+      whose list K7 emptied. The PDF's flow hangs nothing.
+    - (b) RULED: A CHAIN'S CARD THAT NAMES NO HOUSE PRINTS NO "Via" LINE, in those two hosts. No word changes. A
+      commit of its own before K3, red first on one birth of each kind; a card that names a house prints as today,
+      shown by count over the 1,245; nothing else of either host is touched. FOR THE JOIN: the same line in the tab's
+      twin where the tabs' lane holds one, and any other host of a chain's card.
+    - (c) Then K3 builds as signed. The river mills' card of `r2s-wartime-city-3` stands unchanged, by the seat's
+      measure: its stored list names the Sawmill at the base, and "Flour and meal" leaves the stored outputs only
+      (N-41 point 3 (c)).
+  - 7. THE VEIL, BY LABEL AND WORD (SERVER-VEIL 25). Its base is equal. F1's FIRST CASE: CURED, pushed `0a69ad40da`,
+    red first, two plants red and out, its gate files 582 of 582. The form is the lane's fail-closed one; the seat
+    showed it to the chair by message with the alternative it refused, and THE CHAIR DID NOT VETO IT. The row whole,
+    every kind, is next. Nothing of how is recorded.
+  - 8. THE NAMES' ROWS (NAMES ROWS BUILD 4, the lane at `f886ffa50f4d`).
+    - (a) THE STEPPE-INSPIRED ROWS ACCEPTED (`02df14510b`): 22 rows, 109 twins and 8 role words, all read by the
+      chair; 11 rows wait on their lines; its ten files 442 of 442; the field 172 lines in 7 Steppe-inspired towns and
+      none elsewhere. The two twins held by its STOP are ruled in N-42 point 5.
+    - (b) ACCEPTED AS BUILT: `5e5e85879` (N-41 point 4 (e), the Arabic-inspired courts' twin written as two, the print
+      unchanged) and `889021934` (the Mesoamerican-inspired courts with the word that then stood; ten files 446 of
+      446; the field 43 lines in 4 towns). The word moves by point 3 (a).
+    - (c) "Porters' hall" (N-31 point 5 (c)), WHEN IT PRINTS WITH ITS LINES, HAS THE FACE "the porters' master",
+      honorific pool "Master Porter" and "Porters' Master", after the stored "the carriers' master". N-30 point 5 (b)
+      is amended by name: "the pack-animal trader" is the interim face only while today's label prints. WORDS CHECK 1
+      found that it names what that world never kept, a pack beast. The earlier reading found no title of the age for
+      the office, so the word is the plain one for the game's own house.
+  - 9. FOUR STORED NAMES THAT DO NOT STAND, RULED (HOUSE NAMES CHECK 3's unit 4, its FOR-THE-BUILDER at
+    `d5541dcc8976`). Each new word is a plain one or the reader's own counterpart. Each was counted by the chair
+    against the catalogue's names, the ruled cells and the lines' file, and stands in none. Each is the owner's to
+    strike, and each joins its culture's column when the six's columns are ordered.
+    - (a) "Coaching inn" and "the coaching-inn keeper" (the coach is of the 1550s). THE NORSE-INSPIRED: no inn of any
+      kind is read, and travellers lodged at farms. It prints "Guest house", its face "the guest-house keeper",
+      honorific "Host", as the Greek-inspired cell does (N-38 point 3 (b)). THE CELTIC-INSPIRED: the reading gives the
+      hostel where roads met. It prints "Crossroads hostel", its face "the crossroads-hostel keeper", honorific
+      "Hosteller", beside that culture's "Wayside hostel", "Hostel" and "Hostels". Each waits on its lines: a line of
+      coaches or of a relay of horses takes a twin or is withheld.
+    - (b) "Printing house" and "the printer" in THE LATIN- AND GREEK-INSPIRED (the press is of the 1450s; those worlds
+      copied by hand, and the reading gives the bookseller's copying shop). It prints "Copying house", its face "the
+      bookseller", honorific "Bookseller". Its line "Books and broadsheets." prints "Books, copied by hand for sale."
+    - (c) The face "the postmaster" (a title of 1512) in THE LATIN-, GREEK-, NORSE-, CELTIC- AND SLAVIC-INSPIRED. It
+      prints "the relay keeper", honorific "Keeper". The house's name stands.
+    - (d) "Almshouse" and "the almoner" in THE LATIN-, GREEK-, NORSE- AND CELTIC-INSPIRED (the church's words, which
+      N-31 has leave those four; no house for the poor is read in those ages). It prints "Poor house", its face "the
+      poor-house keeper", honorific "Keeper", in the family of "Labour house". It waits on its lines where a line says
+      alms; the church's word in its line leaves with that culture's leaving.
+    - (e) NAMED BY THE READER AS NO FINDINGS, and they stand as plain words of today: "Barracks", a word of the late
+      seventeenth century; "cartographer", a word of the 1840s; the Slavic-inspired caravanserai's guest court.
+    - (f) A CANDIDATE, NOT RULED (point 3 (f)): the Mesoamerican-inspired cell of "Coaching inn" is a ruled cell that
+      prints today's label, in a world with neither coach nor horse. The chair's candidate is "Guest house". It goes
+      to the next houses' reader.
+  - 10. THE GREEK-INSPIRED WOMEN'S LIST SIGNED (LISTS CHECK 1, its FOR-THE-BUILDER at `dc6f277866d7`: 82 read, 3
+    stand, 70 leave, 9 not found, 98 searches; each swap is a woman found by a search).
+    - (a) SIGNED: 69 OF THE 70 SWAPS AS TABLED (TABLE C). Each leaves in place, the list's length kept.
+    - (b) INDEX 17 STANDS, by the chair. The reader files it as a goddess's own name and notes that the lexicon of
+      Greek personal names counts women who bore it from the fourth century BC, inside the age. A name that women of
+      the age bore is not struck for being a goddess's too. Its two later spellings, indexes 31 and 78, leave as
+      tabled. Its swap is not used.
+    - (c) THREE OF THE NINE NOT FOUND ARE MOVED BY THE CHAIR, ON THEIR SHAPE. Indexes 40, 46 and 72 end as the later
+      court and church forms do, whose six siblings in this same list leave on searched grounds. They take the
+      reader's three sourced spares: Phye, Pheretime, Thargelia. The other six (14, 44, 45, 58, 68, 71) stay, by the
+      start file's rule.
+    - (d) FOR THE GUARD: nineteen of the swaps and the three spares are each one famous woman's name alone; they go to
+      the name forms' builder with the guard's rows already owed.
+    - (e) BUILT BY THE CULTURES' BUILDER from that file with (b) and (c), a commit of its own, as the men's list is
+      (N-41 point 7 (a)).
+    - (f) ALSO FROM ITS CLOSE. Index 25 of the South-Asian-inspired place words stays NOT FOUND, and it begins with a
+      vowel after first halves that end in one (N-39 point 5 (f)); the first halves were not sorted. FOR LISTS CHECK
+      2, named by the chair from its own reading of the Germanic-inspired lists: the place words hold one English
+      word, "gate"; and the town's rule of point 4 (f).
+  - 11. THE OWNER IS SHOWN, in the chat, with no question: the three corrections; the Germanic-inspired names old
+    beside new (TABLE A) and the four rulings; the class table's principle, the houses kept out and what moves (TABLE
+    B); the staple's hanging label; the four house names, old beside new; the women's names (TABLE C); the count.
+    EVERY NEW WORD IS HIS TO STRIKE.
+  - 12. OWED BY THE CHAIR, beyond N-42 point 9: the reading and ruling of family C's one table, then the cross-table's
+    order; the briefs of NAME FORMS BUILD 5 and ENGINE STEP 13, ahead of need; WORDS CHECK 2's brief (family I, with
+    its cap of helpers) and LISTS CHECK 2's start file amended with the same cap; the town's rule of point 4 (f) when
+    the count is in; the Mesoamerican-inspired "Coaching inn" for the next houses' reader; the guard's rows of point
+    10 (d) handed on; the ruling on whether an entry leaves a town's exports when its one maker is razed, if the
+    seat's row asks it.
+
+TABLE A (point 4 (b)). The first people of the Germanic-inspired births by size, old beside new, as the seat tables
+them; the card's title in brackets.
+
+| size | old to new |
+|---|---|
+| thorp | Devota Koch to Devota von Steinstein (the overseer), which finds 1 and 3 move again; Moritz Fischer to Moritz (the eldest); Cunigund Wagner to Cunigund Johanns (the head shepherd); Klaus Bauer to Klaus Fuchs (the eldest); Thecla Schulz to Thecla Haas (the boat-master) |
+| hamlet | Tassilo Bauer to Tassilo von Steinstein (the steward), which finds 1 and 3 move again; Guta Müller to Guta (the boat-master); Burkhard Wagner to Burkhard Simons (the salt master); Eberhard Bauer to Eberhard Reinhards (the militia captain); Gunter Schneider to Gunter Sauer (the head shepherd) |
+| village | Hildegard Maier to Hildegard Moser (the dairy farmer); Volker Neumann to Volker (the miller); Zita Lange to Zita Waldmann (the thatcher); Ilse Schwarz to Ilse Peppos (the potter); Radbot Schmidt to Radbot Säger (the sawyer) |
+| town | Notburga Fischer to Notburga Fischbach (the senior guild master); Mathias Naumann to Mathias Gärtner (the watch captain); Aleidis Krüger to Aleidis Schenkin (the wharfinger); Berchta Meyer to Berchta (the cooper); Hadwige Schmitt to Hadwige Seilerin (the ropemaker) |
+| city | Dietmar Lange to Dietmar Waldmann (the senior priest); Mechthild Huber to Mechthild Jungin (the senior abbess); Cuno Pfeiffer to Cuno von Goldburg (the chief priest); Notburga Zimmermann to Notburga Lehmann the Younger (the chief magistrate); Theotmar Schäfer to Theotmar Ignatz (the sage) |
+| metropolis | Oda Kauf to Oda (the monarch); Franz Treue to Franz von Hartburg (the lord); Theodelinde Neu to Theodelinde von Langenfels (the lady); Salome Noll to Salome Reinhards (the chief priestess); Hans Baum to Hans Wolf (the watch commander) |
+
+TABLE B (point 5). The producers that would move were every pair judged maker, winner or giver entered, by entry, as
+the seat tables them; point 5 (c) keeps some houses out, so the seat's recomputed table will read lower in the rows
+marked.
+
+| entry | producers moved | old to new | the houses counted |
+|---|---|---|---|
+| "Scholarly services (research access, rare texts)" | 173 | 3 to 6 (70); 3 to 12 (103) | Sage's quarter; Great library |
+| "Alchemical trade (potions, reagents)" | 150 | 3 to 6 (104); 6 to 12 (46) | Alchemist quarter; Alchemist shop |
+| "Quality tools and weapons" | 81 | 3 to 6 (24); 3 to 12 (34); 6 to 12 (16); 6 to 18 (2); 12 to 18 (5) | Blacksmiths (3-10); Specialized metalworkers |
+| "Books and manuscripts" (MARKED: three houses kept out) | 45 | from 6 or 12 to as much as 36 | the monasteries; Scroll scribe; Sage's quarter; and, kept out, Chroniclers' exchange, Great library, Wizard's tower |
+| "Maritime trade access" | 43 | 3 to 6 | Docks/port facilities |
+| "Ritual components" | 29 | 3 to 6 | Alchemist quarter; Alchemist shop |
+| "Barrels and containers" | 25 | 6 to 12 | Cooper |
+| "Fine textiles" | 12 | 6 to 18 (11); 6 to 12 (1) | Weavers/Textile workers; Tailor's guild |
+| "Airship freight services (cargo, mooring)" (MARKED: 3 to 6 as ruled) | 11 | 3 to 12 | Airship docking (high magic); and, kept out, Docks/port facilities |
+| "Fish oil" | 10 | 3 to 6 | Fishing community |
+| "Fulled cloth" | 10 | 6 to 12 (4); 12 to 18 (4); 12 to 30 (2) | Fuller; Weavers/Textile workers; Tailor's guild |
+| "Charcoal" | 9 | by 6 each | Charcoal burner |
+| "Potions and elixirs" | 8 | 6 to 12 | Alchemist quarter; Alchemist shop |
+| "Rare texts" | 5 | 6 to 12 | Sage's quarter; Great library |
+| "Camel leather" | 3 | 6 to 12 (2); 3 to 6 (1) | Tanner (established) |
+| "Glass blanks" | 2 | 3 to 6 | Glassmakers |
+| "Milled timber" (MARKED: none as ruled) | 1 | 6 to 12 | Woodcutter's camp, kept out |
+
+TABLE C (point 10). The Greek-inspired women's given names that move, old beside new, by index in the list; 69 are the
+reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sourced spares.
+
+| indexes | old to new |
+|---|---|
+| 0 to 7 | Aikaterine to Agariste; Anastasia to Koisyra; Angelina to Lysistrate; Anna to Lysimache; Ariadne to Hegeso; Athanasia to Phanostrate; Barbara to Eukoline; Basilissa to Myrto |
+| 8 to 16 | Charis to Kallippe; Christodoulaki to Archestrate; Chrysoberge to Chilonis; Chrysostomissa to Bacchis; Despoina to Melitta; Dimitra to Mika; Eire to Kallisto; Eirenika to Nikoboule |
+| 18 to 25 | Ekaterini to Hipparete; Elektra to Deinomache; Eleni to Phainarete; Eudokia to Periktione; Eudoxia to Potone; Euphemia to Kleoboule; Euphrosyne to Archedike; Evanthia to Myrrhine |
+| 26 to 34 | Evdokia to Chrysis; Georgia to Theano; Helene to Archippe; Hypatia to Mnesarete; Ioanna to Ampharete; Irene to Phrasikleia; Kalliope to Mnesagora; Kassandra to Nikarete |
+| 35 to 42 | Komnenissa to Philinna; Konstantina to Habrotonon; Kyriake to Phano; Laskarina to Plangon; Loudovika to Pythias; Makedonissa to Phye; Manuela to Herpyllis; Maria to Lampito |
+| 43 to 52 | Maroula to Timaia; Nikomedissa to Pheretime; Palaiologissa to Stratonike; Panteleimonissa to Nikandre; Penelope to Gongyla; Photeine to Atthis; Platytera to Anaktoria; Podromissa to Kleis |
+| 53 to 63 | Poulcheria to Kynane; Pulcheria to Phila; Roxane to Nikesipolis; Sebastiane to Demainete; Sevaste to Myia; Symeonissa to Lastheneia; Thaleia to Pythionike; Theophano to Elpinike |
+| 64 to 73 | Thomais to Neaira; Trifena to Telesilla; Tyche to Praxilla; Vasileia to Myrtis; Xenia to Kyniska; Zoe to Hipparchia; Akakisa to Thargelia; Christofora to Axiothea |
+| 74 to 81 | Despoina to Kleoboulina; Eirenaion to Damo; Glykeria to Glykera; Hypatia to Aristokleia; Irini to Timycha; Juliana to Timandra; Komnenou to Kleonike; Matrona to Ladike |
