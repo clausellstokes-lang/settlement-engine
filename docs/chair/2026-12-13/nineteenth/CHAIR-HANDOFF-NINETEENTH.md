@@ -7584,3 +7584,26 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     its RESUME PLAN): the lane stood at `f216e8026345` when its successor was seated, and that is the successor's
     base. No merge and no line of the product is in that commit.
   - 3. THE COUNT: six run: ENGINE STEP 15, STAPLE BUILD 11, TABS BUILD 4, SERVER-VEIL 27, SIGNIN 18, FIFTH JOIN 3.
+
+- **N-82 THE OWNER'S WORD: THE TOWN'S TALK WIDENED; THE PEOPLE'S VOICES' BUILDER BRIEFED (written 20:27 UTC on
+  2026-12-13).**
+  - 1. THE OWNER'S WORD, read at 20:24 UTC: beside the ruler and the state of the economy or the settlement (N-78
+    point 1 (c)), a person may speak of the ruler's favouritism, of the standing of influence of their own group, and
+    of stressors. MEASURED BY THE CHAIR, read-only, on the joined tree: the record holds the relations between powers,
+    the seat's among them, and who backs whom; each power's rank and standing; the town's stresses by kind. RULED, HIS
+    TO STRIKE:
+    - (a) THE RULER'S FAVOUR: by the stored relation between the seat and a power, the speaker's own or the one the
+      seat leans on. WHERE THE RECORD HOLDS NO SUCH RELATION, NONE IS SAID.
+    - (b) THE STANDING OF THE SPEAKER'S OWN POWER: by its stored rank and standing, said from inside it.
+    - (c) A STRESSOR: by the town's stored stresses, first where one touches the speaker's own house or trade.
+    - (d) TEN GROUNDS IN ALL, and N-78 point 1 (d) binds them all: on a page no two people's cards speak on the same
+      ground where another can be had.
+    - (e) A PERSON'S CARD GETS LINES OF ITS OWN on what the trouble cards and the Power tab's cards already speak of:
+      what it does to the speaker and theirs, so that no thought is said twice on a page.
+    - (f) The size by the chair's estimate: 200 to 250 lines. N-78 point 1 (e)'s figure is replaced.
+  - 2. PEOPLE VOICES 1 BRIEFED AHEAD OF NEED: `prompts/START-PEOPLE-VOICES-1.txt`: a builder on a new lane,
+    `lane/people-voices-2026-12-13`, cut at the fifth join's tip. UNIT 1 IS A MEASURE AND NO BUILD (the grounds by
+    count; the facts behind each; the families and the pools proposed; the plan's change in words; what moves; the
+    reader's page); then the chair's word; then the plan's change red first and the lines ground by ground. The plan
+    is at view time: no birth should move. NOT SEATED: it stands at the head of the seventh part and takes a place
+    only when no seat of the first six parts waits for one.
