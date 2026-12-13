@@ -69,12 +69,71 @@ part of a card. No tab is switched; no live file is changed.
 - No visible line moves with (b) on the owner's faces beyond which quote a card prints; a reader's page prints no quote, as
   before. The minted pages print no quote (the sample tool renders without the voices module).
 
+## UNIT 1 (b) PUSHED, `345acde662`, the remote equal to the head (07:21 UTC); the hook's three gates exit 0. UNIT 3 IS NOT OWED:
+the drift guard stayed green at both cures, so no minted page's render changed.
+
+## UNIT 2, THE CLASS AND NOT THE CASE: EVERY PART OF A CARD BESIDE THE ARM THAT PROVES THE GUARANTEE ON IT (07:25 UTC)
+Measured, not hardened (COMMON point 4). THE TABLE below means the table: "THE PATTERN'S GUARD on the two fixture towns and the hand-built cases" and "... on the corpus" (arms (a) to (e)): on every face and state, a card reads no field of the
+app's store's town, its tracked reads of the page's record are the live card's, and on a reader's page the owner's record in
+the store moves no word. Arm (j) also holds, for every part at once, that the store's roster of saved towns moves no word in
+any state (its thorp). Arm (k) holds the quote to the page's own record against the voices' provider.
+| Part of a card, by its printed name | Arm(s) |
+|---|---|
+| the lead: the name, the title beside it, the honorific, the role and archetype, the house, the line of powers | the table |
+| "Pin" / "Pinned" | the table; "(f) THE PIN" (the owner's page alone) |
+| the house's mark (the italic line) | the table |
+| the quote | "(k) A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: a card's quote" |
+| "Inspect person" | the table (it prints a fixed word and reads no record) |
+| a trait's line ("Temperament:", "Flaw:" and their kind) | the table |
+| "Hidden allegiance:" (or its stage's word, or "Exposed") and its "answers to ..., through ..." | the table |
+| the compromise sentence; "Newly installed. Replaced ..."; the structural position | the table |
+| "Held:", "Away:", "Returning:", "Traveling:" and their line | "(j) A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: a card's places, in every state of the table"; the table |
+| a tie the person holds ("<kind>: <name>") and one held to them ("<name> holds a tie to them") | the table (arm (e): read from the page's own town, the owner's page alone) |
+| "Constraint:", "Wants:", "Standing:", "Disposition:", "How they deal:" | the table |
+| "Secret:" and, in edit mode, its editor | the table (its hand-built edit mode) |
+| the lifecycle panel (the author's tool, mounted live) | the table, on the owner's page (it reads a store action and no record) |
+| A ROW WITH NO ARM: a link inside a line (a house, a tie's name, a mention in the allegiance, the structural position, "Constraint:" or "Wants:") | its links read the dossier's entity index, which every arm builds from the page's own record; no arm hands an index apart from the page. Named, no arm built (the chair's to order) |
+
+### PLANT a7 (the audience read from one prop alone)
+TRUE TODAY, by my own run (07:22 to 07:25 UTC, the table on the fixture towns and the hand-built cases, the file's sha256 read
+equal after each): read from `playerView` alone, RED (a reader's face of the table hands `publicDossier` alone); read from
+`publicDossier` alone, NOT RED (every reader's face of the table hands `publicDossier`). LOOK PEOPLE 2's "not red" holds for
+the second reading only. Named, not hardened.
+
 ## WORDS A PERSON READS, old beside new (the owner's to veto)
 | Where | Old | New |
 |---|---|---|
 | a person's card, opened, its whereabouts line, where the page is handed no name for the place | "Held in <the place's id>. The ransom is being raised." (and "On the road home from <id>.", "Away in <id>, on <purpose>.", "On the road to <id>, on <purpose>.") | "Held in another settlement. The ransom is being raised." (and "On the road home from another settlement.", "Away in another settlement, on <purpose>.", "On the road to another settlement, on <purpose>.") |
 Nothing else is added or cut. No minted page prints a whereabouts line (the frozen towns carry none).
 
+
+## FOR THE OWNER'S SIGNING
+- Nothing: no golden, pin, census figure or stored page moved. The one visible word above is the owner's to veto (N-17 point 4).
+
+## FOR THE JOINER
+- Changed: `src/components/organic/proving/PeopleRoll.jsx` (a prop of its own, `placeNames`, read on the owner's page alone; the
+  store's roster no longer read; the voice part handed the page's own record), `src/components/organic/proving/peopleView.js`
+  (`PLACE_UNNAMED`, `placeNameOf`; `personOf` takes `placeNames` in place of the store's roster),
+  `tests/ui/peopleRollProves.test.jsx` (arms (j) and (k); one PENDING line, a card's places).
+- THE TWIN'S CARDS NOW TAKE NOTHING BUT THE HANDED RECORD, beside the names of places its maker hands on the owner's page. Its
+  host hands no `placeNames` today (the twin is unrouted); at a switch the host hands them.
+- The live card and the live formatter are not touched: TABS BUILD 1 cures the live parts in place (N-16 point 4 (d)).
+
+## RESUME PLAN (a successor, on any account, can start here alone)
+1. Fetch the record; read the chair's entries newer than N-17 that name the people's lane or this seat. A ruling binds first.
+2. UNIT 1 (a) AND (b) BUILT AND PUSHED (`82c62c454f`, `345acde662`); UNIT 2 WRITTEN (above); UNIT 3 NOT OWED (no page moved).
+   NOTHING ELSE IS BUILT ON THE TWIN UNTIL THE CHAIR ORDERS IT; the row with no arm above gets an arm only on the chair's word.
+3. THE GUARANTEE a successor reads the tip against: A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE (E-83 point 9
+   (c)); a card's ties are read from the page's own town and printed on the owner's page alone (E-70 point 7 (f)); on a
+   reader's page a card prints what a visitor's page prints today, whatever the app's own store holds; a place no name is
+   handed for reads "another settlement" and a raw id never prints (N-17 point 4).
+4. TO CHECK THE TIP: `npm ci`; the guard by name (16 of 16, about 450 s); arms (j) and (k) alone by `-t '\((j|k)\)'`; the
+   walkers of unit 1 give the base's 6 failing tests in 4 files and no more; the design tests 25 of 25.
+5. Scratch of this seat (not on the lane): a worktree at `a8b0f91c45` for the reds at the base; the plants' copies.
+
+## CLOSE
+`LOOK PEOPLE 5 BUILT` at the head of this push (step 1; unit 1 (a) and (b); unit 2), the remote equal to the head, nothing
+unpushed.
 
 `git rev-parse HEAD` at seating: 88e4dab753275dfb6fe1e66240218b897de2fbc2, a strict ancestor of the lane's tip with nothing ahead and a clean worktree; fetched by its explicit refspec and fast-forwarded --ff-only to 0bbf67c88ebb2654171f39cc574e5284ed7a7e04, read equal letter for letter at 23:21 UTC on 2026-12-12; the record at f8bc839929.
 
