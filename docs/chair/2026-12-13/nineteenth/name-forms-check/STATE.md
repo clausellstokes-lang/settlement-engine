@@ -60,10 +60,17 @@ matched. Times are from `date -u`.
   were 85 and 5, 66 and 2, 41 and 1. A turn must end for the count to begin again.
 
 - NORSE PUSHED at `f5b36fc9b178` (09:32 UTC); the push line sent.
-- CELTIC-INSPIRED, closed 09:44 UTC: 9 rows; 3 STAND, 3 STAND THIN, 2 DO NOT STAND (C2's woman's form; C4 TRADE
+- CELTIC-INSPIRED, closed 09:44 UTC, pushed at `ad37d1db7ca3` (09:48 UTC): 9 rows; 3 STAND, 3 STAND THIN, 2 DO NOT STAND (C2's woman's form; C4 TRADE
   KINDRED), sent at 09:44 UTC; 1 NOT FOUND (C0, the one name alone).
 
+- N-25 POINT 4 (d), the chair's recalled "-ar" names, READ at 09:47 UTC (S9, S10): none struck; Bard and Gizur thin.
+  The record read at 09:46 UTC, `5d2209f8fc49`: N-25 points 4 and 9 name this seat.
+
 ## NOT DONE
+
+- A PENDING UNIT (N-25 point 4 (d)): when NAME FORMS BUILD 2's table of the product's Norse names that take "-ar" is
+  on `lane/name-forms-build-2026-12-13`, read it name by name against the endings in REPORT's Norse section, and send
+  any name it gets wrong. Not drafted at 09:48 UTC.
 
 In the start file's order: slavic, greek; east_asian, south_asian, mesoamerican; arabic, steppe (these
 two after the chair's ruling of them is on the record).

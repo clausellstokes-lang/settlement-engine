@@ -316,6 +316,16 @@ Charlemagne, MAP). NOT THE AGE'S FORM: "Knud", recorded from 1496; the age wrote
 encyclopaedia; a dictionary of medieval names, MAP). Seen in the samples: "Jörunnaek" is a garble, and "Geirþrúðr"
 breaks the table's plain spelling.
 
+N-25 POINT 4 (d), THE CHAIR'S RECALLED NAMES THAT TAKE "-ar", READ (09:47 UTC, this seat's own searches S9, S10).
+NONE IS STRUCK. Sigurd ("-urðr"), Thord ("-þórðr"), Eyvind ("-vindr"), Onund ("-undr"), Audun ("-un(n)"), Halfdan
+("-dan") and the names in "-bjorn" (as "-bjarnar"): STAND, by a name guide after G. Fleck, "The Old Norse Name", whose
+list of endings that take "-ar" names each of these kinds (a heraldic society's article, MAP, one origin);
+"Sigurðarson" also by the encyclopaedia's page on Icelandic names (MAP). Bard and Gizur: STAND THIN, not in that list
+(RECALLED: the saga title "Bárðar saga Snæfellsáss"; Ísleifr Gizurarson, bishop of Skálholt). The denial (S10: a
+plain "-s" for such names in the sagas) found no exception; ordinary strong names take "-s". The same list names
+further endings that take "-ar": "-endr", "-freðr", "-gautr", "-varðr", "-viðr". THE BUILDER'S TABLE of the product's
+own names that take "-ar" is read name by name when it is on its lane; at 09:48 UTC it was not yet drafted.
+
 THE QUERIES (helper A's are A1 to A25, helper B's B1 to B16, the second turn's helper C1 to C20, each as run):
 
 - A1: runestone inscriptions name each person by a single given name, kinship given in words "after his father"
@@ -380,6 +390,9 @@ THE QUERIES (helper A's are A1 to A25, helper B's B1 to B16, the second turn's h
 - C18: "Jarlabanki and Jarl as personal names in Viking Age Sweden; Dreng (Drengr) as a man's name in Old Danish or Domesday Book"
 - C19: "were certain personal names reserved for royal or chieftain families in Viking Age and medieval Scandinavia, royal name stock Haraldr Óláfr Magnús"
 - C20: "Icelandic women's names Freyja, Sif, Iðunn, Lofn, Yrsa, Drífa first given in the 19th or 20th century, not found in medieval Iceland"
+
+- S9: Old Norse patronymic genitive -ar Sigurðarson Þórðarson Bárðarson Gizurarson Eyvindarson Önundarson Auðunarson Hálfdanarson Þorbjarnarson
+- S10: Old Norse masculine names genitive in -s not -ar exceptions Sigurds Thords Halfdans Eyvinds patronymic forms sagas
 
 ## CELTIC-INSPIRED (`celtic`), CLOSED (09:44 UTC)
 
