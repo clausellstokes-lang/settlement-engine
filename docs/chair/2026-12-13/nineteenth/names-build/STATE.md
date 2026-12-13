@@ -75,7 +75,9 @@ THE FIELD, 120 births by the cultures' lane's `sab-render.mjs` (the plan of its 
 census walk opens no collapsed roster, so the Summary roster's move is proved by its test and not by the field. The door's one row reaches none of the moved sites in this field;
 "Grove Circle" prints in 3 towns, 16 lines, at base and tip alike.
 
-FOUND BEYOND THE SCAN, NAMED AND NOT BUILT: `src/components/new/tabs/MagicTab.jsx:176` prints the magic supplier's stored
+FOUND BEYOND THE SCAN, A PENDING ROW BY THE CHAIR'S WORD OF 08:19 UTC ("Every site that prints a house's name goes
+through the door"; in the scan's `PENDING_BEYOND`, the figure 32 to 33 at the head; the chair's "34" counted from
+`9640bacd51`, before the Summary batch took one out), NOT YET BUILT: `src/components/new/tabs/MagicTab.jsx:176` prints the magic supplier's stored
 name raw ("supplied by Druid Circle", 1 line in 1 Steppe-inspired town of the field), not through the seam, so the seam's
 scan cannot see it. Moving it through the label form would strip a bracket in the six; it wants the door's cell where one
 is held and the stored name else.
@@ -125,7 +127,7 @@ crisis page, and the DM block taken back. The remote equals the head. Nothing is
    (`prompts/START-NAMES-BUILD-1.txt` on the record), this STATE, N-19, and every chair entry newer than N-19 that names
    this seat, the names' lane or the cultures' lane. If the chair has signed the DM block's pin (FOR THE OWNER'S
    SIGNING), build it first: `03edd07f14`'s two files' change, in a commit of its own with a dated note on the pin.
-2. UNIT 2 GOES ON, the scan's PENDING list (32 files, by name in `tests/domain/display/houseNameCallers.scan.test.js`),
+2. UNIT 2 GOES ON, the scan's PENDING list (33 files with `PENDING_BEYOND`, by name in `tests/domain/display/houseNameCallers.scan.test.js`),
    one directory a batch, each a commit: read each file whole; a test of the batch's own that prints "Druid Circle" in a
    town of the five before and "Grove Circle" after, the six and no culture as before (the four tests of this unit are the
    pattern: `houseNamesPrimitives`, `houseNamesNewBatchA`, `houseNamesSummaryRoster`, `houseNamesPrintBatchA`); red at
@@ -144,7 +146,9 @@ crisis page, and the DM block taken back. The remote equals the head. Nothing is
    `src/foundry/journalPages.js`; `src/pdf/lib`, `src/pdf/primitives/EntityRef.jsx`, and the print's sections left
    (`DefenseSecurity`, `EconomicsTrade`, `HistoryFounding`, `Institutions` (lines 59, 291, 380), `NotableNPCs` (line
    210), `Services`, `SupplyChainFlow`, `ViabilityAssessment`, `WhoRunsThisTown` (signed pin first)). And the site found
-   beyond the scan, `tabs/MagicTab.jsx:176` (the door's cell where held, else the stored name).
+   beyond the scan, `tabs/MagicTab.jsx:176` (the door's cell where held, else the stored name), a `PENDING_BEYOND` row; a
+   further site of that kind joins that list and is named to the chair in the next message (the chair's word, 08:19 UTC).
+   The field (0 lines moved over the 120 births) is the proof for each part of unit 2 (the same word).
 3. THE FIELD after each push: the plan of 120 births (the cultures' lane's RESUME PLAN point 6; rebuilt as above: 42
    `sa1r-<size>-<terrain>` over the seven terrains of `worldFactOptions.js :: TERRAINS`, 24 `sa1s-<crisis>-<size>`, 48
    `sab-<culture>-<size>-<plains|coastal>`, 6 `sab-germanic-<size>` on plains); a base worktree OUTSIDE the repository at

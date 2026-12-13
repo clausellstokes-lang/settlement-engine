@@ -78,7 +78,17 @@ const PENDING = Object.freeze([
 ]);
 
 /** THE PENDING FIGURE, exact: lowered by each batch that moves a file. */
-const PENDING_FIGURE = 32;
+/**
+ * PRINT SITES BEYOND THE SEAM: a file that prints a house's name WITHOUT the label seam, so the import scan cannot see it.
+ * Each joins by the chair's word (08:19 UTC on 2026-12-13, on `MagicTab.jsx:176`: "Every site that prints a house's name
+ * goes through the door"), each with its site; it counts in the pending figure and leaves when it reads the door.
+ */
+const PENDING_BEYOND = Object.freeze({
+  'src/components/new/tabs/MagicTab.jsx': 'line 176: the magic supplier\'s stored name printed raw ("supplied by ...")',
+});
+
+/** THE PENDING FIGURE, exact: both lists together; lowered by each batch that moves a file. */
+const PENDING_FIGURE = 33;
 
 /** Does this file's text import the seam, or the seam through the door? @param {string} source @returns {boolean} */
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);
@@ -118,8 +128,13 @@ describe('unit 2: every caller of the label seam reads the door, or is named wit
     expect(stale).toEqual([]);
   });
 
+  test('a row beyond the seam is live: its file stands and does not yet read the door (else its row comes out)', () => {
+    const done = Object.keys(PENDING_BEYOND).filter((f) => readsTheDoor(readFileSync(join(ROOT, f), 'utf8')));
+    expect(done).toEqual([]);
+  });
+
   test('the pending list only shrinks: its figure is exact', () => {
-    expect(PENDING.length).toBe(PENDING_FIGURE);
+    expect(PENDING.length + Object.keys(PENDING_BEYOND).length).toBe(PENDING_FIGURE);
     expect(new Set(PENDING).size).toBe(PENDING.length);
   });
 
