@@ -89,8 +89,8 @@ const STORED = Object.freeze([
 
 /** The cultures of the six that left the druid's list alone (N-19 point 6 (a), N-31 point 2 (d)), and the culture that left
  * the church's list too (N-31 point 2 (e)). */
-const DRUID_LEFT = ['germanic', 'latin', 'slavic', 'greek'];
-const CHURCH_LEFT = ['norse'];
+const DRUID_LEFT = ['germanic', 'slavic', 'greek'];
+const CHURCH_LEFT = ['norse', 'latin']; // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6), the Latin-inspired leaving, of the class signed in advance (N-41 point 6 (c))
 /** The druid's six lines of STORED as a culture the druid's list left prints them. */
 const GROVE_WORDS = Object.freeze({
   'Druidic consultation': 'Counsel on the land',
@@ -160,7 +160,8 @@ describe('U1: the print leaves', () => {
     expect(titleShownIn('the abbot', town('steppe'), 'male')).toBe('the head monk');
     expect(['the chief priestess', 'the head of the faith']).toContain(titleShownIn('the bishop', town('arabic'), 'female')); // the declared set: the town's clergy decides
     expect(titleShownIn('the archdruid', town('mesoamerican'), 'male')).toBe('the grove keeper');
-    expect(titleShownIn('the senior abbess', town('latin'), 'female')).toBe('the senior abbess');
+    expect(titleShownIn('the senior abbess', town('latin'), 'female')).toBe('the head nun'); // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6), the Latin-inspired leaving, of the class signed in advance (N-41 point 6 (c))
+    expect(titleShownIn('the senior abbess', town('germanic'), 'female')).toBe('the senior abbess');
     for (const culture of FIVE) {
       expect(honorificOfTitle('the abbot', 'female', 's', { culture })).toBe('Head Nun');
       expect(honorificOfTitle('the senior abbot', 'male', 's', { culture })).toBe('Head Monk');

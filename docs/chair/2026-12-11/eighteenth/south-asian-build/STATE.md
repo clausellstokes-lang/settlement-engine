@@ -6,7 +6,7 @@
   CULTURES' BUILDER, by pointer. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-6.txt` on the
   record at `fbbb84ceef63`, its sha256 `a88cf278...8236b8c` matched; COMMON-NINETEENTH; START-SOUTH-ASIAN-BUILD-5; N-34
   points 5 and 6, N-36 point 3, N-38 point 8, N-39 points 3, 4 and 5, N-40 points 3 and 4, N-41 points 6 and 7.
-- **Written:** 14:53 UTC on 2026-12-13 (STEP 1; the 18 pinned, pushed `a250660b7`, hook exit 0 at 14:56 UTC); 16:30 UTC (the Latin-inspired leaving).
+- **Written:** 14:53 UTC on 2026-12-13 (STEP 1; the 18 pinned, pushed `a250660b7`, hook exit 0 at 14:56 UTC); 16:30 UTC (the Latin-inspired leaving, pushed `ef8010f82`); 16:34 UTC (its nine pinned).
 
 ## STEP 1, THE BASE (13:55 to 14:51 UTC; sent to the chair, asking nothing)
 
@@ -158,6 +158,16 @@ OF NO SIGNED CLASS, FOR THE CHAIR'S SIGNING (not edited):
 | `cultureTrueGrid.owner.test.jsx` and `.players.test.jsx` > "the allowances are shrink-only ... every one naming this page is read here" | the allowances `church-land` and `parish-priest-rites` read on the grid's pages | neither prints on either page now (a shrink-only list that would bank the win: its two rows out) |
 
 Gates at the push's hook. FOR THE OWNER'S SIGNING: nothing stored moves; no golden; the families above are his to strike.
+
+PUSHED `d42c4f648` with `ef8010f82` (the push's hook refused the first push at the strict domain gate, one error in the
+leaf, the record passed as unknown; a type annotation alone, in a commit of its own; hook exit 0 at 16:33 UTC).
+
+THE NINE OF THE CLASS SIGNED IN ADVANCE, PINNED AGAIN IN A COMMIT OF THEIR OWN (2026-12-13, 16:34 UTC, N-41 point 6 (c)):
+each moved for the Latin-inspired alone to its leaf words, as tabled above (the Latin-inspired added to the test's own
+`CHURCH_LEFT`, the church's list counted at four, the Norse-inspired test's `STILL_HELD` without it; the title case's
+control is now the Germanic-inspired). The 7 files 46 of 46 green; a plant (the key back on the list) reds 8 (the ninth,
+the Norse-inspired test's "still held" case, names the Latin-inspired no more, so the plant cannot red it); taken out,
+`churchWordCultures.js` sha256 equal. The four holders of no signed class stay red, for the chair.
 
 # SOUTH ASIAN BUILD 5: STATE
 

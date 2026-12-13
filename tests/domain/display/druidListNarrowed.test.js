@@ -19,7 +19,7 @@ import { honorificOfTitle } from '../../../src/data/faceHonorifics.js';
 const town = (culture) => ({ config: { culture } });
 const LEFT = ['germanic', 'latin', 'norse', 'slavic', 'greek'];
 /** Of those, the cultures that left the church's list too (N-31 point 2 (e)). */
-const CHURCH_LEFT = ['norse'];
+const CHURCH_LEFT = ['norse', 'latin']; // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6), the Latin-inspired leaving, of the class signed in advance (N-41 point 6 (c))
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 const DRUID_LINES = [
   ['Druidic consultation', 'Counsel on the land'],
@@ -35,7 +35,7 @@ describe('THE DRUID\'S LIST NARROWED (N-19 point 6 (a), N-31 point 2 (d))', () =
   // N-41 point 6 (b)).
   test('the list holds the Celtic-inspired alone; the church\'s list holds the cultures that keep its words', () => {
     expect(DRUID_WORD_CULTURES).toEqual(['celtic']);
-    expect(CHURCH_WORD_CULTURES).toEqual(['germanic', 'latin', 'celtic', 'slavic', 'greek']);
+    expect(CHURCH_WORD_CULTURES).toEqual(['germanic', 'celtic', 'slavic', 'greek']); // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6), the Latin-inspired leaving, of the class signed in advance (N-41 point 6 (c))
     expect(druidWordsHeld(town('celtic'))).toBe(true);
     expect(druidWordsHeld({})).toBe(true);
     for (const c of [...LEFT, ...FIVE, 'mixed']) expect(druidWordsHeld(town(c)), c).toBe(false);

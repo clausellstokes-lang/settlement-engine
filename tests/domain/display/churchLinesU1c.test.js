@@ -14,7 +14,7 @@ const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 const SIX = ['germanic', 'latin', 'celtic', 'norse', 'slavic', 'greek'];
 const town = (culture) => ({ config: { culture } });
 /** The cultures of the six that left the church's list (N-31 point 2 (e)). */
-const CHURCH_LEFT = ['norse'];
+const CHURCH_LEFT = ['norse', 'latin']; // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6), the Latin-inspired leaving, of the class signed in advance (N-41 point 6 (c))
 /** The family the measure counted (sa-leaks.mjs's church list). */
 const CHURCH_WORD = /\b(church(es)?|parish(es|ioners?)?|cathedrals?|abbots?|abbess(es)?|bishops?|tithes?|clergy|confess(ion|ed)|godparents?|pulpit|chaplains?|indulgences?|sacrament(s|al)?|druid(s|ic)?|archdruid)\b/i;
 

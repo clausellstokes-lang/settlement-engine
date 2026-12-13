@@ -17,7 +17,7 @@ import { chainServiceShown } from '../../../src/domain/display/chainNeedShown.js
 import { honorificOfTitle } from '../../../src/data/faceHonorifics.js';
 
 const town = (culture) => ({ config: { culture } });
-const STILL_HELD = ['germanic', 'latin', 'celtic', 'slavic', 'greek'];
+const STILL_HELD = ['germanic', 'celtic', 'slavic', 'greek']; // PINNED AGAIN 2026-12-13 (SOUTH ASIAN BUILD 6), the Latin-inspired leaving, of the class signed in advance (N-41 point 6 (c)): the Latin-inspired left too
 const LINES = [
   ['Tithes are collected.', 'Offerings are received.'],
   ['Every parish served. Religious observance accessible to all.', 'Every quarter served. Religious observance accessible to all.'],
