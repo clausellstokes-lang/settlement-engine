@@ -2890,3 +2890,80 @@ Each plant restored: `AuthPanel.jsx` sha256 `d71bddc9...`, `ForgotPasswordFlow.j
 GATES BY NAME at the cure: every unit file that names `AuthPanel` or `ForgotPasswordFlow` (10 files): 42 passed;
 `npx eslint` of the three files: clean.
 The lane's browser arms whole after the cure: **107 passed** (94, and this seat's 13).
+
+### UNIT 5, NAMED, NOT BUILT (N-77; N-79 point 2)
+
+The four rows the reader's plants left unproven: an address shows its own form first, whatever was asked before (P2);
+a field's autocomplete (P4); the fields' order (P5); the short pages' rule nowhere else, on the forgot flow's later
+steps (P23).
+
+### UNIT 6, NOT BEGUN
+
+No entry of the chair's names a joined tree's tip (the record read at the close). The four files the join's measure
+found in conflict (`src/App.jsx`, `src/components/howto/LivingWorldTab.jsx`, `src/config/pageBackgrounds.js`,
+`tests/design/siteGrammarSheet.test.js`) were not touched by this seat.
+
+### FOR THE READER (SIGNIN 18), each unit's guarantee, its arms by name and what each holds
+
+| unit | guarantee | arms (in `e2e/signin-one-container.spec.js`) | holds |
+|---|---|---|---|
+| 1 | the pop-up shows only when asked; at each showing it reads its form and return from the address, a changed address counting as a showing; a sign-in elsewhere closes it | `SIGNIN 18 unit 1`, 7 cases | two tabs (each button): a sign-in elsewhere closes it, a sign-out there brings nothing back; a sign-out here at the Account page shows sign in and returns to /account; the guard's move, Back and Forward under a showing pop-up |
+| 2 | G1 after the two tabs' sequence | `SIGNIN 18 unit 2`, 1 case | each address in its own form over the landing, closed on /home; a member sent on |
+| 3 | a refused link lands where a refused link lands, never on the error screen | `SIGNIN 18 unit 3`, 2 cases | a member arriving and a person signing in, over generated values; G9 itself by `tests/lib/routes.test.js` |
+| 4 | while a request waits, a second press sends nothing | `SIGNIN 18 unit 4`, 3 cases | sign in, create account, forgot password's two steps |
+The reader may read: unit 1's key redraws the pop-up on any change of path or query, so typed values are not kept
+across Back or Forward over a button's pop-up (by the guarantee, a showing); unit 1's store line runs in the listener's
+signed-in write, which another tab's sign-in reaches (measured on two pages of one browser context, not on two
+windows of a desktop browser).
+
+### FOR THE JOINER (SIGNIN 18), every line of a shared file
+
+- `src/store/authSlice.js`: in the sign-in listener's SIGNED_IN and TOKEN_REFRESHED `set`, after `state.sessionEvicted =
+  false;`, two comment lines and one line.
+- `src/components/AuthModal.jsx`: before the former `export default function AuthModal(...)`, a comment of three lines
+  and a wrapper of four lines; the former function renamed `AuthModalShowing`, its body unchanged.
+- `src/lib/routes.js`: `isSafeNextPath`, one condition added and one comment line.
+- `src/components/auth/AuthPanel.jsx`, `src/components/auth/ForgotPasswordFlow.jsx`: each Enter handler, one condition
+  and one comment line.
+- `e2e/signin-one-container.spec.js` (this lane's): four describes appended.
+- Untouched: `src/App.jsx`, `src/AppViews.jsx`, `src/copy/en.js`, every stylesheet.
+
+### FOR THE OWNER (SIGNIN 18), in a person's words, old beside new: his to strike
+
+- Two tabs: OLD, if you opened the sign-in box in one tab and then signed in in another (the emailed sign-in link does
+  that), the box came back by itself when you later signed out, and after a "free account" button it came back as
+  "Create your account", even at the sign-in address, and signing in from it took you to Create; NEW, signing in in
+  either tab closes the box for good, the sign-in address always shows sign in, and signing in returns you to the page
+  you were sent from.
+- With the box open, Back or Forward onto a sign-in address: OLD, the box kept the form and destination it opened with;
+  NEW, it shows that address's form and returns you where that address says.
+- A malformed sign-in link: OLD, some could show the site's error screen; NEW, they take you to Create, as other
+  refused links do.
+- Pressing Enter several times while a sign-in, a new account or a password reset is slow: OLD, each press sent another
+  request; NEW, one is sent.
+No word changed. No figure, golden, snapshot, census row or stored picture moved; nothing waits for his signing. FOR
+THE OWNER'S SIGNING: nothing (no test line of an earlier seat was re-aimed).
+
+### OPTIONAL FOLLOW-UPS (named, not built)
+
+- New password's page (`SetNewPasswordPage.jsx`, a page and not the pop-up) has the same Enter shape as unit 4 cured.
+- Forgot password's question step: Enter still sends while the service has said "too many tries" (the button is
+  disabled then); the server refuses it.
+- Unit 5's four rows, above.
+
+### WHAT STANDS AT THIS TIP
+
+The base's own reds stand, no more: in the unit files this seat ran, `tests/docs/docCounts.test.js` and
+`tests/docs/architectureFreshness.test.js` (migration counts), each red the same in a scratch worktree of the base. The
+lane's browser arms: 107. The three push gates green at each push.
+
+### RESUME PLAN (after SIGNIN 18)
+
+Units 1 to 4 are built and pushed; unit 5 is named; unit 6 waits for an entry of the chair's that names a joined tree's
+tip. A successor reads COMMON, its start file and this section, runs the lane's two browser specs (107) through a
+scratch config on :5174 with the container's browser, and begins unit 6 only on that entry: merge the named tip into
+the lane in a commit of its own, resolve the four files so both sides' work stands, then the lane's arms and the three
+gates.
+
+SIGNIN 18 BUILT: unit 1 (arm `ea389eae3`, cure `3ce64739d`), unit 2 (arm `04c95bf07`), unit 3 (arm `c81a0e231`, cure
+`27a6b8e56`), unit 4 (arm `980e5c621`, cure `4897e615b`). The close's commit is the one that carries this line.
