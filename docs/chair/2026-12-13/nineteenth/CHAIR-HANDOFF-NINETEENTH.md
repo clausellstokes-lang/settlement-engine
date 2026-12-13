@@ -6216,3 +6216,34 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     births. It names one thing before building: a role-word key for the abbess binds to no house. A STOP follows if
     the build bears it out.
   - 7. THE COUNT is unchanged: twelve seats and the two helpers.
+
+- **N-49 THE SIGN-IN'S BUILDER CLOSED AND ITS READER SEATED; THE ABBESS'S KEYS RULED (written 15:59 UTC on
+  2026-12-13).**
+  - 1. SITE-PAGE SIGNIN 17 CLOSED `BUILT 0cc33a9a90f4` at 15:54 UTC. READ BY THE CHAIR at 15:59 UTC: the session idle
+    with nothing unpushed; the sign-in lane by name at that commit.
+    - (a) UNIT 2 BUILT AND ACCEPTED, THE DIFF READ BY THE CHAIR: the arm `d0f673375e`, red at the base in 24 of 24
+      cases of the short pages; the cure `5fcd1f18d7`, one rule of `src/styles/signinSheet.css`, under the sheet the
+      three short pages alone use. By boxes, the 28 fields and buttons keep their place in all 24 states and widths,
+      and 90 lines stand in the middle within a pixel. Two plants, each red on its own cases. Six pictures, today
+      beside built (`3cf2f0d6dc`). No word and no census row moved; the lane's browser arms 94 of 94; two reds, the
+      base's own.
+    - (b) SENT TO THE OWNER at 15:59 UTC, with no question: two of the pictures (New password, on a phone and at a
+      desk) and one line on unit 1.
+    - (c) FOR THE JOINER, in the lane's STATE: one import and four lines of `src/AppViews.jsx`; one rule of
+      `src/styles/signinSheet.css`; two blocks appended to the lane's browser spec.
+    - (d) FOR THE LANE'S READER, named by the builder: the hand-on to New password rests on an order it measured (the
+      recovery event before the store's tier, 20 of 20 repeats); its arm for "nowhere else" reads the pop-up's three
+      forms at their addresses, the forgot flow's later steps being covered by the rule's scope alone.
+  - 2. SIGNIN CHECK 1 SEATED at 15:57 UTC (`session_01FbPLbdRcfKxVv2XFTbvDop`), a reader, in the sign-in's place and
+    AMONG THE SIX, by pointer to the eighteenth chair's start file (its sha256 in the seating message): a new lane,
+    `lane/site-page-signin-check-2026-12-11`, made at the sign-in lane's tip `0cc33a9a90f4`. Its seating message adds
+    the builder's two points of 1 (d) as rows, and the fact that no short page prints a field label, to be read
+    against its row G10. G9 and every probe of what an outsider could learn of an account stay BY MESSAGE ALONE.
+  - 3. NAMES ROWS BUILD 5'S STOP OF 15:54 UTC, THE ABBESS'S KEYS: RULED, THE DRAFT IS SIGNED (sent by message at 15:58
+    UTC). The walker bound a role word to a catalogue face alone, and no face is the abbess's, so it refused N-44
+    point 4 (c)'s word under the two keys a woman's card carries. THE BINDING NOW: A ROLE-WORD KEY BINDS TO THE HOUSES
+    WHOSE FACE IT IS OR WHOSE FACE'S HOLDER FORM IT IS, read from the one table of holder forms; one import and one
+    line, test-side. ITS BOUNDS: nothing under `src` moves by it; the walker's hits outside the names' three files
+    stay as they are, with their digest; a key that is neither is still refused, kept as an arm; red first; a plant
+    that takes the clause out reds both keys. Then the two keys are built as N-44 point 4 (c) words them.
+  - 4. THE COUNT: twelve seats and the two helpers. The meter was read at 15:51 UTC, under the chair's first line.
