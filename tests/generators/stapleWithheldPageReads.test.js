@@ -25,6 +25,12 @@
  * K3 (N-41 point 3 (b), STAPLE BUILD 9): A PLACE THAT LIVES ON A GRAIN IT WORKS AT HOME KEEPS THE GRAIN'S CHAIN, WORKED
  * AT HOME, where every house the chain names is withheld: houses none, no toll note, exportable as authored, the outputs
  * as drawn. `r2r-hamlet-40` (maize, its external mill withheld) lost the chain. Red on `f3d46d56e`.
+ *
+ * K4 (N-41 point 3 (b), ruled by N-50 point 2, STAPLE BUILD 10): AN OUTPUT WHOSE WORKING HOUSE IS A WITHHELD ROW LEAVES A
+ * CHAIN'S OUTPUTS, where no standing house of the town works it (the guard beside the outputs' filter, handed the rows
+ * as K3's gate is). "Baked goods" left the grain and food processing chains in 20 births whose Bakers are withheld; the
+ * river mills' chain of `r2s-wartime-city-3` stands by its sawmill and its grain mill's "Flour and meal" leaves (N-41
+ * point 3 (c), the same guard). Red on `e4ae3ee05`.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -145,5 +151,31 @@ describe('K3: a place that lives on a grain it works at home keeps the grain\'s 
     expect(grainOf([])).toBeUndefined();
     expect(grainOf([{ name: 'Access to external mill' }])?.processingInstitutions).toEqual([]);
     expect(grainOf([{ name: 'Bakers (5-15)' }])).toBeUndefined();
+  });
+});
+
+describe('K4: an output whose working house is a withheld row leaves a chain\'s outputs', () => {
+  it.each(['r2r-city-42', 'r2s-indebted-city-0'])('%s: its Bakers withheld, no chain lists "Baked goods"', (seed) => {
+    const s = birth(seed);
+    expect(withheldIds(s)).toContain('institution.bakers_5_15');
+    const listing = s.economicState.activeChains.filter((c) => (c.outputs || []).includes('Baked goods')).map((c) => c.chainId);
+    expect(listing).toEqual([]);
+    expect(s.economicState.activeChains.find((c) => c.chainId === 'food_processing')?.outputs).toEqual(['Preserved foods']);
+  }, 60_000);
+  it('r2s-wartime-city-3: the river mills\' chain stands by its sawmill and the grain mill\'s flour leaves it', () => {
+    const s = birth('r2s-wartime-city-3');
+    expect(withheldIds(s)).toContain('institution.mills_2_5');
+    const river = s.economicState.activeChains.find((c) => c.chainId === 'river_milling');
+    expect(river?.processingInstitutions).toEqual(['Sawmill']);
+    expect(river?.outputs).toEqual(['Milled lumber', 'Fulled cloth']);
+  }, 60_000);
+  it('the guard: the good goes only where its house is withheld and no standing house works it (a made roster)', () => {
+    const outputsOf = (roster, withheld) => computeActiveChains(roster, ['grain_fields'], 'village', 'road', [], [], 50, withheld)
+      .find((c) => c.chainId === 'food_processing')?.outputs;
+    const butchers = [{ name: 'Butchers (3-8)' }];
+    expect(outputsOf(butchers, [])).toEqual(['Baked goods', 'Preserved foods']);
+    expect(outputsOf(butchers, [{ name: 'Mills (2-5)' }])).toEqual(['Baked goods', 'Preserved foods']);
+    expect(outputsOf(butchers, [{ name: 'Bakers (5-15)' }])).toEqual(['Preserved foods']);
+    expect(outputsOf([...butchers, { name: 'Bakers (5-15)' }], [{ name: 'Bakers (5-15)' }])).toEqual(['Baked goods', 'Preserved foods']);
   });
 });

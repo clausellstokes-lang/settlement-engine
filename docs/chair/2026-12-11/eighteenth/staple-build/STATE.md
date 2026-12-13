@@ -1,3 +1,39 @@
+# STAPLE BUILD 10
+
+git rev-parse HEAD at seating: e4ae3ee05d493140392e0a976ca45cb41b45e2eb
+
+## SEATING
+
+- Seat: STAPLE BUILD 10, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), successor of STAPLE
+  BUILD 9 on this lane, seated on 2026-12-13 (its start file written 16:15 UTC; N-50 points 1 to 3).
+- Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-STAPLE-BUILD-10.txt` on the record at `f3d32c7844af`, sha256
+  `4f4f3114c309d179f4d2bff45ee97acbcc70d3263f63562688b3728cb0f22fe3`, matched; with `COMMON-NINETEENTH.md`,
+  `START-STAPLE-BUILD-9.txt`, N-50, N-43 point 6, N-41 point 3, N-33 point 2.
+- The tip read by name at seating: `e4ae3ee05d49`, equal letter for letter; the checkout deepened.
+
+## THE BASE (STEP 1, 16:52 UTC)
+
+- `npm ci` exit 0. Push gates at `e4ae3ee05d49`, each exit 0: type ratchet 167 (ceiling 167), strict domain 1113 (ceiling
+  1113), lint 0 errors (40 warnings); equal to STAPLE BUILD 9's.
+- THE NAMED 127 AND THE 98 HOST FILES are 203 distinct files (22 in both lists): 2808 passed, 51 failed, 33 skipped,
+  equal to STAPLE BUILD 9's close; the 51 reds by file in `U10-PROOF.md`. The run took 27 minutes in this container.
+- Sent to the chair at 16:53 UTC; it asked nothing.
+
+## K4 BY THE GUARD, WITH THE RIVER MILLS' CHAIN (N-50 point 2; N-41 point 3 (b), (c)): BUILT (`U10-PROOF.md`)
+
+- THE CURE: `computeActiveChains.js` line 371, the outputs' filter, changed in place: an output whose working house
+  (`GOOD_WORKING_HOUSES`) is a row in `grainWithheld` goes, unless a standing house of the town works it.
+- RED FIRST at `e4ae3ee05d49`: K4's four cases in `stapleWithheldPageReads.test.js` red 4 of 4; green 19 of 19; two
+  plants red (4, 1), the file restored, sha256 `25a8b2fb1392c891` equal.
+- THE PROOF over the 1,245: 21 births move, at `economicState.activeChains[].outputs` alone: the 20 as measured ("Baked
+  goods" gone; bought 11, farmed 9; 8 golden) and `r2s-wartime-city-3` by cause (the river mills' chain stands by its
+  sawmill and loses "Flour and meal": THE GUARD CURES IT, nothing more built). The pages: 9 births print "Baked goods"
+  no more on the grain and food processing cards (tab and ledger); the grain card there prints no Outputs line.
+- THE TESTS (the 203 files): 2812 passed, 51 failed, 33 skipped; the reds equal by name to THE BASE's 51, the 4 new
+  cases green. The golden test is among the 51 (red at the base); the rows K4 moves in it are for the goldens' table.
+
+---
+
 # STAPLE BUILD 9
 
 git rev-parse HEAD at seating: 49baf6563517557086f74071bb7d5280e4c97bb8

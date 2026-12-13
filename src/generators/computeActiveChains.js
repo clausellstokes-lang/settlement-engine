@@ -368,7 +368,7 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
         || chain.outputs
       ).filter((output) => !heldOnly || Object.entries(heldOnly).every(([processor, tied]) => (
         !tied.includes(output) || matchedInsts.includes(processor)
-      ))).filter((output) => !FINE_ARMS.includes(output) || fineArmsMadeHere(insts)); // BAR6-RECORD (a): what a house can make
+      ))).filter((output) => !FINE_ARMS.includes(output) || fineArmsMadeHere(insts)).filter((output) => !(GOOD_WORKING_HOUSES[output] || []).some((kw) => (grainWithheld || []).some((row) => institutionMatchesGate(row, kw))) || goodWorkedHere(output, insts.filter((i) => !isFabricInstitution(i)))); // BAR6-RECORD (a): what a house can make; STAPLE BUILD 10, K4 (N-50 point 2): an output whose working house is a withheld row goes, where no standing house of the town works it
       const label = chainLabelFor(chain, resourceInputKey, factsOnce);
 
       activeChains.push({
