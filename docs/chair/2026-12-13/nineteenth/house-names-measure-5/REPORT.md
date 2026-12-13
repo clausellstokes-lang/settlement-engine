@@ -14,8 +14,8 @@ here. Every proposed word is a wording under the owner's veto.
 
 | culture | NEW cells, by shelf | RULED | SAME | NOWORD | NOCOUNTER | GAME | STAPLE | faces NEW | collisions | towns where a new name stands |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Latin-inspired | 19: Government 3, Infrastructure 5, Economy 3, Defense 2, Entertainment 1, Crafts 2, Religious 3 | 18 (13 rename, 5 keep) | 170 | 26 | 10 | 35 | 4 | 9 | exit 0 | 27 of 63 (a ruled or new name: 58 of 63) |
-| Greek-inspired | not yet read | | | | | | | | | |
+| Latin-inspired | 21: Government 3, Infrastructure 5, Economy 3, Defense 2, Entertainment 3, Crafts 2, Religious 3 | 18 (12 rename, 6 keep) | 168 | 26 | 10 | 35 | 4 | 9 | exit 0 | 27 of 63 (a ruled or new name: 58 of 63) |
+| Greek-inspired | 13: Government 1, Infrastructure 2, Economy 2, Defense 2, Entertainment 3, Religious 3 | 18 (14 rename, 4 keep) | 187 | 14 | 11 | 35 | 4 | 9 | exit 0 | 34 of 67 (a ruled or new name: 67 of 67) |
 | Slavic-inspired | not yet read | | | | | | | | | |
 
 ## THE LATIN-INSPIRED (`latin`)
@@ -64,6 +64,8 @@ each line it names, with its words, is in `LINES-latin.md` beside this file.
 | Defense | Professional city watch | Cohorts of the watch | Rome's paid city watch was the cohorts of the vigiles, each under a tribune, all under a prefect, as the culture's honorifics already print (Tribune, Prefect) | Cassius Dio, Roman History 55.26 (AD 6); P. K. Baillie Reynolds, The Vigiles of Imperial Rome (1926): RECALLED | the watch commander (Prefect): stands | 2 of 18: "one officer for every hundred" STANDS |
 | Defense | Free company hall | Mercenary hall | the free company is fourteenth-century Europe's; this world hired soldiers for pay (mercennarii); the five's word | RECALLED (the White Company and its like, fourteenth century) | the company captain: stands | 0 of 13 |
 | Entertainment | Opera house | Hall of music | opera is a later age's (Italy, about 1600); Rome's roofed hall for music and recitation was the odeum, a word that reads as a cinema at many tables; the five's word | RECALLED (Suetonius, Domitian 5: the odeum he built) | the impresario: "the master of the hall" | 0 of 12 |
+| Entertainment | Brothel (red light district) | Brothels | the brothels (lupanaria) of a city; "red light district" is a phrase of the late nineteenth century (N-20 point 11 (f)) | RECALLED (the phrase's own history) | the madam (prints "the keeper of the house"): stands | 0 of 12 |
+| Entertainment | Red light district | Brothel quarter | the quarter of brothels (Rome's Subura was one); the same phrase (N-20 point 11 (f)) | as above | the district madam (prints "the keeper of the houses"): stands | 0 of 12 |
 | Crafts | Cartographer's workshop | Surveyor's workshop | the land surveyors (agrimensores) were Rome's makers of maps and plans of land; "cartographer" is a nineteenth-century word | O. A. W. Dilke, The Roman Land Surveyors (1971): RECALLED | the cartographer: "the surveyor" | 0 of 16 |
 | Crafts | Cartographer's guild | Surveyors' guild | as the rung below: a recognised profession with a body of its own | as above | the cartographer: "the surveyor" | 6 of 18: "professional cartographers" to "professional surveyors" |
 | Religious | Small hospital | Healing temple | Rome's house for the sick poor was the healing god's temple, where the sick lay to be cured (the island of Aesculapius in Rome); the hospital for the poor came later, with the church | Suetonius, Claudius 25: RECALLED | the hospitaller (prints "the keeper of the sick"): stands | 0 of 11 |
@@ -103,11 +105,11 @@ medieval heir's, and this world reads as Rome; the five's word).
 | Infrastructure (22) | 5 | 1 | 10 | 6 | 0 | 0 | 0 |
 | Defense (19) | 2 | 0 | 16 | 0 | 0 | 1 | 0 |
 | Criminal (22) | 0 | 1 | 15 | 1 | 0 | 5 | 0 |
-| Entertainment (16) | 1 | 3 | 12 | 0 | 0 | 0 | 0 |
+| Entertainment (16) | 3 | 3 | 10 | 0 | 0 | 0 | 0 |
 | Magic (11), Adventuring (6), Exotic (7) | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
 
 Every cell's reason is in TABLE-2. In brief, BY RULE:
-- SAME (170): Rome had the house and the plain word translates its own: the trades (faber, fullo, figulus, sutor), the
+- SAME (168): Rome had the house and the plain word translates its own: the trades (faber, fullo, figulus, sutor), the
   inns and the tavern ("tavern" is its own taberna), the stable (stabulum), the mint (Moneta), the auction (auctio), the
   granary (granarium), the veteran (veteranus), the theatre, the walls, the levy, the barracks, the citadel (arx), the
   prisons (carcer), the elders, the head of a household (paterfamilias), the town council (ordo decurionum), the crier
@@ -140,13 +142,13 @@ tables); "Market day" (the eight-day nundinae: the seven-day week was Rome's by 
 
 ### THE COLLISIONS' RUN
 
-`hn5-collisions.mjs` over the Latin table, exit 0: 37 houses whose cell is not today's (19 NEW, 18 RULED); no two
+`hn5-collisions.mjs` over the Latin table, exit 0: 39 houses whose cell is not today's (21 NEW, 18 RULED); no two
 houses of one tier block print one name, on the shown name or the label; no printed name equals another house's key or
 label, a services key or a service's name; no two faces of one tier print one title, and no proposed title is another
-registry face's. A-to-Z: 24 houses move letter; a search for an old word ("hospital", "mayor", "opera", "coaching",
+registry face's. A-to-Z: 25 houses move letter; a search for an old word ("hospital", "mayor", "opera", "coaching",
 "cartographer", "democratic") no longer finds the house.
 
-### THE WEIGHT: IN HOW MANY TOWNS OF THE BANKED 720 EACH NEW NAME WOULD STAND (`hn5-scan.mjs`, 08:27 to 08:29 UTC)
+### THE WEIGHT: IN HOW MANY TOWNS OF THE BANKED 720 EACH NEW NAME WOULD STAND (`hn5-scan.mjs`, 08:27 to 08:29 UTC; the brothel rows by the run of 08:43 to 08:46 UTC)
 
 63 Latin-inspired births (thorp 12, hamlet 14, village 11, town 8, city 13, metropolis 5). A NEW name stands in 27 of
 them: every town, city and metropolis of the bank, and one village. With the ruled renames, 58 of 63.
@@ -158,11 +160,13 @@ them: every town, city and metropolis of the bank, and one village. With the rul
 | Public baths | 16 (town 2, city 9, metropolis 5) |
 | Aqueduct | 13 (city 13) |
 | Relay inn | 9 (town 1, city 5, metropolis 3) |
+| Brothel quarter | 10 (city 8, metropolis 2) |
 | Surveyors' guild | 9 (city 5, metropolis 4) |
 | Council hall | 8 (town 8) |
 | Great healing temple | 8 (city 8) |
 | Emporium; Aqueducts; Palace | 5 each (metropolis 5) |
 | Magistrates and council | 5 (town 2, city 3) |
+| Brothels | 7 (city 4, metropolis 3) |
 | Hall of music | 4 (metropolis 4) |
 | Healing temples | 3 (metropolis 3) |
 | Mercenary hall | 2 (town 2) |
@@ -194,3 +198,167 @@ seedless pick beside the word that would agree:
 | the lord's appointee | Bailiff | Lord's Agent | the five's |
 | the steward | Seneschal (in its pool) | Steward | the five's |
 | the hospitaller | Infirmarian | Keeper of the Sick | the five's |
+
+## THE GREEK-INSPIRED (`greek`)
+
+### THE READING
+
+THE AGE: THE POLIS that its profile evokes, in the game's medieval frame and with the game's own gods: "An agora at the
+centre, civic associations, and houses climbing the hillside"; stoas, shrines, "a fortified high precinct", a theatre,
+a harbour; assemblies, magistrates, councils, patrons, sanctuaries, civic associations; oligarchic wealth; resident
+outsiders; tax-farming offices; household rites, civic festivals, mystery associations, oracles, patron cults; citizen
+levies; its keywords council, market, theater, dock, academy. The name forms give the great the medieval Greek empire's
+houses (N-18 point 5 (c)); a HOUSE is read in the profile's age, and in the Hellenistic kingdoms where the polis had no
+house of the kind (the palace, the royal post). The culture's own register already prints: the mayor "Archon", the
+commander "Strategos", the high priest "Hierophant" (the owner's overlay); its office table Basileus, Harmost, Komarch,
+Demarch, Archon, Epistates, Polemarch.
+
+ONE REGISTER FOR THE WHOLE KEY: the polis's own houses, printed where a table knows the word (agora, acropolis, emporium,
+theatre, the healing temple), plain English elsewhere. FAR MORE CELLS ARE SAME HERE THAN IN THE LATIN-INSPIRED: English
+took its civic words from this world (democracy, oligarchy, theatre, the city-state, the town hall that translates the
+prytaneion, the harbour master that translates the limenarches), so the plain word already IS its own.
+
+WHAT THE CULTURES' READERS HOLD OF THIS CULTURE (CULTURES MEASURE 4 at `d7e966e3c561`; it closed before reading it whole,
+and CULTURES MEASURE 6 reads it whole beside this seat): the gate's measure (132 of 133 towns print a church or druid
+word, 2,525 lines; the churchyard's "about the temple" and the great temple's "tower" want twins of their own; the druid's
+words in 26 towns); nothing of the houses' names. A HOLDER OF A RENAMED HOUSE that still prints the old word: the alewife
+(Brewster) beside the ruled Wine house, the lanista beside the ruled Wrestling school; each takes a title below.
+
+### NEW CELLS, SHELF BY SHELF (old beside new; the lines in `LINES-greek.md`)
+
+| shelf | stored (prints today) | NEW | why | source, grade | face | lines with the old word, and the phrase in its place |
+|---|---|---|---|---|---|---|
+| Government | Mayor and council | Magistrates and council | the polis was governed by its yearly magistrates (archons, as the culture's honorific prints) with its council (boule); no mayor | Aristotle, The Constitution of the Athenians (c. 330 BC): RECALLED | the mayor: "the first magistrate" (the first archon named the year) | 1 of 18: "A mayor and council" to "Magistrates and a council" |
+| Infrastructure | Palace/government complex | Palace | the Hellenistic kings governed from their palaces (basileia, Alexandria's, Pergamon's); "government complex" is a later age's | Inge Nielsen, Hellenistic Palaces (1994): RECALLED | the seat | 0 of 11 |
+| Economy | International trade center | Emporium | the polis traded with the world at its emporion, the port's trading quarter (the Piraeus's, with its hall of samples) | Xenophon, Hellenica 5.1.21 (the Deigma): RECALLED | the exchange master: stands | 0 of 5 |
+| Economy | Coaching inn | Relay inn | the coach is a later age's; the Greek world knew the post road's relay of fresh horses (the Persian road's stations it described; the Hellenistic kings' post); the five's word | Herodotus, Histories 8.98: RECALLED | the coaching-inn keeper: "the relay-inn keeper" | 11 of 23: "coach" to "carriage", "the coaching route" to "the post road" |
+| Defense | Citadel | Acropolis | the citadel of a Greek city is its acropolis, the profile's own "fortified high precinct" | R. E. Wycherley, How the Greeks Built Cities (2nd ed. 1962): RECALLED | the castellan: "the keeper of the acropolis" | 0 of 19 |
+| Defense | Free company hall | Mercenary hall | the free company is fourteenth-century Europe's; the Greek world hired soldiers for pay (misthophoroi, the Ten Thousand); the five's word | Xenophon, Anabasis (c. 370 BC): RECALLED | the company captain: stands | 0 of 13 |
+| Entertainment | Opera house | Hall of music | opera is a later age's; the polis held its contests of music in a roofed hall (the odeion), a word that reads as a cinema at many tables; the five's word | Plutarch, Pericles 13: RECALLED | the impresario: "the master of the hall" | 0 of 12 |
+| Entertainment | Brothel (red light district) | Brothels | the brothels (porneia) of a city; "red light district" is a phrase of the late nineteenth century (N-20 point 11 (f)) | RECALLED | the madam: stands | 0 of 12 |
+| Entertainment | Red light district | Brothel quarter | the quarter of brothels (Corinth's, the Piraeus's); the same phrase | RECALLED | the district madam: stands | 0 of 12 |
+| Infrastructure | Advanced water infrastructure | Aqueducts and cisterns | the great Greek cities brought water by aqueduct (Pergamon's) and kept it in great cisterns (Constantinople's); the phrase is a later age's (N-20 point 11 (f)) | R. E. Wycherley (2nd ed. 1962): RECALLED | no face | 0 of 11 |
+| Religious | Small hospital | Healing temple | the polis's house for the sick was the healing god's sanctuary (the Asklepieion), where the sick slept to be cured; the hospital for the poor came later, with the church | Emma J. and Ludwig Edelstein, Asclepius (1945): RECALLED | the hospitaller (prints "the keeper of the sick"): stands | 0 of 11 |
+| Religious | Major hospital | Great healing temple | the great sanctuaries (Epidaurus, Kos, Pergamon) kept beds, physicians and the teaching of medicine | as above | the hospital's master: "the chief physician" (archiatros, a Greek word) | 0 of 13 |
+| Religious | Hospital network | Healing temples | many, in the districts of a great city | as above | the hospital's master: "the chief physician" | 3 of 13: "hospitals and infirmaries" to "healing temples and sickrooms" |
+
+NO ROW IS NOT PRINTABLE YET. FACES WITH NO HOUSE RENAMED, NEW: the horse-coper "the horse-dealer"; the doge "the first
+citizen" (a free polis's leading man, Thucydides 2.65 on Pericles: RECALLED; the doge is Venice's); the alewife "the wine
+seller" and the lanista "the wrestling master" (the trainer, paidotribes), each following its ruled house.
+
+### THE RULED CELLS MET, JUDGED
+
+| stored | ruled | judged |
+|---|---|---|
+| the house of worship's five rungs | Temple, Temples, Access to a temple | RIGHT |
+| Cathedral; Great cathedral | as today, "Great temple", "Grand temple" | RIGHT |
+| Burial grounds and charnel house | Great burial grounds | RIGHT for the polis (the lifting of bones into an ossuary is a living faith's later rite in that land); lines take "the tombs" |
+| Druid Circle | Grove Circle | RIGHT |
+| Alehouse; Ale house | Wine house | RIGHT |
+| Market square; Multiple market squares | Agora; Agoras | RIGHT, the profile's own word |
+| Bardic college | College of music | RIGHT |
+| Gladiatorial school | Wrestling school | RIGHT (the palaistra); its lines take "wrestler" for "gladiator" (3 of 13) |
+| Colosseum/arena | Great arena | PARTLY WRONG under N-18 point 4 (c), which is newer: the Greek world's own great arena was the hippodrome (Constantinople's) or the stadium, words a table knows; its lines take "armed fighters" for "gladiatorial" (5) |
+| Workhouse | as today | WRONG FOR THIS WORLD, as for the Latin-inspired: "Labour house" |
+| Rookery | as today | WRONG FOR THIS WORLD: the Greek world sent news by pigeon (Aelian, Historical Miscellany 9.2: RECALLED); "Message loft" |
+
+### THE CELLS KEPT, BY SHELF AND RULE
+
+| shelf | NEW | RULED | SAME | NOWORD | NOCOUNTER | GAME | STAPLE |
+|---|---|---|---|---|---|---|---|
+| Economy (80) | 2 | 4 | 67 | 4 | 1 | 2 | 0 |
+| Crafts (55) | 0 | 0 | 44 | 0 | 5 | 2 | 4 |
+| Religious (24) | 3 | 9 | 6 | 0 | 5 | 1 | 0 |
+| Government (20) | 1 | 0 | 13 | 6 | 0 | 0 | 0 |
+| Infrastructure (22) | 2 | 1 | 16 | 3 | 0 | 0 | 0 |
+| Defense (19) | 2 | 0 | 16 | 0 | 0 | 1 | 0 |
+| Criminal (22) | 0 | 1 | 15 | 1 | 0 | 5 | 0 |
+| Entertainment (16) | 3 | 3 | 10 | 0 | 0 | 0 | 0 |
+| Magic, Adventuring, Exotic (24) | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
+
+BY RULE, in brief (every reason in TABLE-2):
+- SAME (187): the polis had the house, and the plain word translates its own or IS its own: democracy, oligarchy, the
+  city-state (the polis), theatre (theatron), the town hall (the prytaneion's English), the harbour master
+  (limenarches), the council (boule), apothecary (apotheke), the bankers at their tables (trapezitai), the inn
+  (pandokeion), the bathhouse (balaneion), the great library (Alexandria's), the walls, the levy, the city's paid
+  archers of the watch, the trades.
+- NOWORD (14): the merchants' lodging of the east (pandokeion), the royal post, the toll house of the tax farmers
+  (telonion), the city's grain fund (sitonia), the estate's overseer (epitropos), the harmost, the komarch, the demarch,
+  the associations that would govern (koina), the law courts (dikasteria), the kidnappers (andrapodistai).
+- NOCOUNTER (11): the peat cutter; the maltster, the brewer and the brewery (beer was the Thracians'); the cooper (the
+  Greek world kept wine and oil in clay jars); the printing house; the monastery's three rungs; the almshouse (the polis
+  paid its disabled a daily obol at home: Lysias 24: RECALLED); the foundling home.
+- GAME (35) and STAPLE (4) as for the Latin-inspired.
+
+THE MONASTERY'S FAMILY (the start file (f)): THIS PROFILE KEEPS NO MONKS. The polis's religious life ran through civic
+priesthoods, sanctuaries and mystery associations (thiasoi) who did not live apart; the nearest common life, the
+Pythagoreans', kept no school for the town, no hospital and no copyists. So the three rungs keep "Monastic house"
+(NOCOUNTER). One note for the chair: "monastery" and "monk" are themselves Greek words, of the later empire that the
+great's names evoke, so the head monk reads less strange here than anywhere else of the six.
+
+WEIGHED AND LEFT: "Polis" (the city-state; "city-state" is its English); "Boule" and "Bouleuterion" (the council and
+its house: need a gloss); "Prytaneion" (its English is "town hall", the name today); "Odeion" (a cinema); "Palaistra"
+(the ruled "Wrestling school" is its English); "Hippodrome" (the arena's cell is ruled; named as the alternative);
+"Oracle-mongers" for the charlatan fortune tellers (the polis's own street sellers of oracles, but the oracle is a
+revived faith's sacred office, which the record treats as living); "Geographer" for the cartographer (it now names a
+scholar, not a seller of maps); "Surveyor" (the Latin-inspired's word: the polis's maps were its scholars', not a
+surveyors' craft); "Gymnasium" and "Stoa" (no house of the catalogue does their work); "Satrap" for the noble governor
+(Persia's word).
+
+### THE COLLISIONS' RUN
+
+`hn5-collisions.mjs` over the Latin and the Greek tables together, exit 0: Greek 31 houses whose cell is not today's
+(13 NEW, 18 RULED); no clash of shown name or label in a tier block; no printed name equals another key, label, services
+key or service name; no face clash. A-to-Z: 21 move letter.
+
+### THE WEIGHT (`hn5-scan.mjs` over the Latin and Greek table, 08:39 to 08:42 UTC; the four names of N-20 point 11 (f) by its run of 08:43 to 08:46 UTC)
+
+67 Greek-inspired births (thorp 6, hamlet 12, village 10, town 12, city 11, metropolis 16). A NEW name stands in 34 of
+them (town 9, city 9, metropolis 16); with the ruled renames, all 67. The Latin-inspired figures are unchanged by this
+run (27 of 63).
+
+| NEW name | towns, by tier |
+|---|---|
+| Relay inn | 19 (town 5, city 4, metropolis 10) |
+| Acropolis | 18 (town 3, city 5, metropolis 10) |
+| Palace | 16 (metropolis 16) |
+| Healing temples | 16 (metropolis 16) |
+| Aqueducts and cisterns | 16 (metropolis 16) |
+| Brothel quarter | 15 (city 3, metropolis 12) |
+| Emporium | 15 (metropolis 15) |
+| Hall of music | 10 (metropolis 10) |
+| Magistrates and council | 5 (town 2, city 1, metropolis 2) |
+| Healing temple; Great healing temple | 4 each (town; city) |
+| Brothels | 7 (city 3, metropolis 4) |
+| Mercenary hall | 1 (town) |
+
+THE FACES THAT CHANGE, by towns: the hospital's master 20, the coaching-inn keeper 19, the castellan 18, the lanista 11
+(the ruled house's), the impresario 10, the alewife 4 (the ruled house's), the mayor 1, the horse-coper 1; the doge 0.
+STORED SENTENCES naming a renamed house, read at print: 27 paths. THE OLD WORD IN A BORN TOWN'S OWN LINES: the coaching
+inn's "coach" 19 towns (descriptions) and 14 (services), the wrestling school's "gladiator" 11, the hospital network 16.
+
+### FOR THE CULTURES' LANE
+
+| face | today's honorific | wanted | why |
+|---|---|---|---|
+| the alewife | Brewster | Wine Seller | the ruled Wine house |
+| the lanista | Lanista | Wrestling Master | the ruled Wrestling school; the lanista is Rome's |
+| the doge | Doge | First Citizen | Venice's word |
+| the impresario | Impresario | Master of the Hall | Hall of music |
+| the castellan | Castellan | Keeper of the Acropolis | Acropolis |
+| the horse-coper | Horse-Coper | Horse-Dealer | the five's word |
+| the mayor | Archon | (stands) | the overlay's word already agrees with the magistrates |
+| the musician; the lord's appointee; the steward; the hospitaller | Minstrel; Bailiff; Seneschal in the pool; Infirmarian | Musician; Lord's Agent; Steward; Keeper of the Sick | the five's |
+
+## THE RECORD READ BEFORE PUSH 3: N-20 (written 08:36 UTC), WHAT BINDS THIS SEAT, JUDGED
+
+- **N-20 point 11 (f): the four names of a later age are tabled for the six.** Met for both cultures read so far:
+  "International trade center" Emporium; "Palace/government complex" Palace; "Advanced water infrastructure" Aqueducts
+  (Latin) and Aqueducts and cisterns (Greek); "Red light district" Brothel quarter. "Brothel (red light district)" holds
+  the same phrase and prints it whole today, so it is tabled beside them: Brothels. JUDGED RIGHT.
+- **N-20 point 11 (b), "so that two cultures do not print one word"**: read as the bazaar's own case (a word of one
+  region's world). The Latin- and the Greek-inspired share Emporium, Relay inn, Mercenary hall, Hall of music, the
+  healing temple's rungs, Palace, Magistrates and council, Brothels and Brothel quarter: words true of both worlds, as
+  the record's ruled cells already share Temple, Wine house and Great arena among cultures. If the chair reads (b) as a
+  rule for every word, this table names which culture keeps each shared word before it is built.
+- **N-20 point 11 (e)**: no house is taken from a culture; the NOCOUNTER cells apply it.

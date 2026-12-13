@@ -47,8 +47,8 @@
 
 | culture | state |
 |---|---|
-| Latin-inspired | CLOSED 08:30 UTC: TABLE-2 (467 rows, sha256 `6a778354...`), the report's section, the owner's sheet; NEW 19, RULED 18 (5 judged wrong or partly wrong beside the ruling: the Colosseum, the Workhouse, the Rookery), SAME 170, NOWORD 26, NOCOUNTER 10, GAME 35, STAPLE 4; faces NEW 9; collisions exit 0; a NEW name in 27 of 63 banked towns |
-| Greek-inspired | not begun |
+| Latin-inspired | CLOSED 08:30 UTC, pushed `ec6dfadd1aea`; at push 3 (N-20 point 11 (f)) two more NEW cells, the brothel rows: NEW 21, RULED 18 (three judged wrong or partly wrong beside the ruling: the Colosseum, the Workhouse, the Rookery), SAME 168, NOWORD 26, NOCOUNTER 10, GAME 35, STAPLE 4; faces NEW 9; collisions exit 0; a NEW name in 27 of 63 banked towns |
+| Greek-inspired | CLOSED 08:46 UTC: NEW 13, RULED 18 (three judged wrong or partly wrong: the Great arena, the Workhouse, the Rookery), SAME 187, NOWORD 14, NOCOUNTER 11, GAME 35, STAPLE 4; faces NEW 9; collisions exit 0; a NEW name in 34 of 67 banked towns. TABLE-2 now holds both (935 lines, sha256 `b3181ab2...`) |
 | Slavic-inspired | not begun |
 
 ## THE TOOLS (in `tools/` beside this file; each from the repository root)
@@ -64,6 +64,7 @@
 ## THE RECORD READ BEFORE EACH PUSH
 
 - Before push 2 (08:30 UTC): the record at `0d2bfc9ad1e6`, unmoved since seating; no entry newer than N-19.
+- Before push 3 (08:46 UTC): the record at `887a769c25ab` with N-20 (written 08:36 UTC). Its point 11 (f) binds this seat: the four names of a later age are tabled for the six; met for both cultures (the report's last section). Its point 1 records this seat's seating; its point 15 this seat's base.
 
 ## FOR THE OWNER'S SIGNING
 
