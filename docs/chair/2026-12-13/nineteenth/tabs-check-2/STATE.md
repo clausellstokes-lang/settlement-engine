@@ -45,12 +45,97 @@ HOLDS; ON THE MAKER'S OWN PAGE A CARD READS THE PAGE'S OWN RECORD; A RAW ID NEVE
 | U3 step (i): the Relationships tab's lines naming a partner elsewhere | STANDS on my cases |
 | U4 step (i): the simulation rail | STANDS on my cases |
 | U5 step (i): the session notices and the regeneration overlay | STANDS on my cases |
-| U1 to U5, step (ii) | in hand |
-| U2, step (iii) | DOES NOT STAND: a find, sent by message at 16:19 UTC |
-| U10, finds outside the table | find 1 sent by message at 16:18 UTC |
+| U1 step (ii): the builders' arm and seven plants | STANDS (below) |
+| U2 step (ii): the arm and one plant | STANDS |
+| U3 step (ii): the arm and one plant | STANDS |
+| U4 step (ii): the arm and one plant | STANDS |
+| U5 step (ii): the arm and two plants | STANDS |
+| U1 step (iii): the class and not the case | STANDS |
+| U2 step (iii): the class and not the case | DOES NOT STAND: a find, sent by message at 16:19 UTC |
+| U3 step (iii): the class and not the case | STANDS |
+| U4 step (iii): the class and not the case | STANDS |
+| U5 step (iii): the class and not the case | STANDS |
+| U6, the census again | STANDS (below) |
+| U7, the maker's own page prints as before the cures | STANDS (below) |
+| U8, nothing else moved | STANDS (below) |
+| U9, a raw id never prints | STANDS (below) |
+| U10, finds outside the table | DOES NOT STAND: find 1, sent by message at 16:18 UTC |
+
+THE CHAIR'S RULING OF BOTH FINDS (N-52 point 5, read on the record at 16:46 UTC): each OPEN; a cure of each is owed before
+the tabs' lane joins, built by that lane's next builder, red first on the reader's case.
+
+## STEP (ii), THE BUILDERS' ARMS AND PLANTS (16:33 to 16:41 UTC)
+- Each arm the lane's account names, copied into a scratch worktree of its cure's parent commit, run there by name, then run
+  at the tip, each through `sh scripts/gate-tail.sh npx vitest run`:
+  | Arm | At its cure's parent | At the tip |
+  |---|---|---|
+  | `tests/security/liveCardReadsItsPage.test.jsx` (unit 1) | exit 1, 16 of 19 red | exit 0, 19 of 19 |
+  | `tests/security/unaffiliatesOnAReadersPage.test.jsx` (unit 2) | exit 1, 4 of 7 red | exit 0, 7 of 7 |
+  | `tests/security/relationshipsPartnerReadsThePage.test.jsx` (unit 3) | exit 1, 2 of 3 red | exit 0, 3 of 3 |
+  | `tests/security/simulationRailReadsThePage.test.jsx` (unit 4) | exit 1, 1 of 2 red | exit 0, 2 of 2 |
+  | `tests/security/sessionNoticesReadThePage.test.jsx` (unit 5) | exit 1, 2 of 3 red | exit 0, 3 of 3 |
+- The twelve plants the account names, each applied in a scratch worktree of the tip, its arm run by name: every one RED (unit
+  1: 6, 7, 1, 1, 1, 1 and 1 red of 19; unit 2: 4 of 7; unit 3: 2 of 3; unit 4: 1 of 2; unit 5: 2 and 2 of 3). Each taken out
+  by restoring the file from a byte copy taken before it, its sha256 read equal (npcComponents.jsx 4e1c58188cdbf65e,
+  RelationshipsTab.jsx df38d2a9ea182882, DossierSearchResults.jsx af088b31901d47fa, UnaffiliatesSection.jsx b3262b93baa82f4d,
+  PipelineRail.jsx 0cc1c0a1edaa771c, OutputContainer.jsx bd4de768fb32884a), each equal to the account's.
+- TWO FIGURES DIFFER FROM THE ACCOUNT'S, neither a find: unit 1's plant of the tie card's town reds 7 where the account says 6,
+  and its plant of the search's tie audience reds 1 where it says 2. Each plant is red, so its arm holds its line. The account's
+  figures were read at unit 1's own tip, before units 3 to 5.
+
+## U8, NOTHING ELSE MOVED
+- The diff from `cdd43784ba` to `32c80827f37c`: 16 files. Six live files, each named by a unit and by the account's FOR THE
+  JOINER, every changed line at the line the account gives and changed in place, no line moved: `OutputContainer.jsx` 344, 966,
+  976; `PipelineRail.jsx` 253; `DossierSearchResults.jsx` 77, 120; `npcComponents.jsx` 132, 136, 252, 260, 261, 269, 469, 472;
+  `RelationshipsTab.jsx` 47, 244; `UnaffiliatesSection.jsx` 113. Five new arms, one for each unit. The lane's account.
+- Four existing tests a builder edited, read line by line against the account: `houseLabelMachinery.test.jsx` and
+  `people6InstitutionFaceLinks.test.jsx` (unit 1: the card's mount given the page's record; each assertion unchanged);
+  `heraldWanderersRegister.test.jsx` (two cases, each assertion changed as FOR THE OWNER'S SIGNING words it; titles unchanged);
+  `unaffiliateOneWord127.test.jsx` (one case: its title and its assertion changed as the account words it; its mount written
+  out in the case, the same store, element and props as the file's own helper gave it). No change the account does not name.
+
+## U6, THE CENSUS AGAIN (the count alone)
+- By the code's own mounting at the tip: 25 tabs in the dossier's groups; 21 a reader's page can mount; 4 never mounted there,
+  by the container's own gates. Equal to the first reader's census. The lane adds no mount; unit 5 takes the session notices off
+  a reader's page, and the overlay there no longer reads the store.
+- By execution: 18 tabs on the player faces and 19 on the gallery's DM face, on each size; the search and the simulation drawer
+  on every page. No tab, section or surface outside a unit or a row of the first reader's.
+
+## U7, THE MAKER'S OWN PAGE (16:41 to 16:44 UTC)
+- The maker's saved page and the maker's draft page of the thorp, the town and the metropolis, each with a world's facts,
+  walked whole at the fourth join's tip and at the lane's tip, in two states of the app's own store (the store holding the
+  page's own town; the store holding another town): 9 walks at each tip, every tab (23 on the saved page, 22 on the draft).
+- Store holding the page's own town: equal, but for one line each unit 1 names (a whereabouts line whose place has no name:
+  old, the place's raw id; new, "another settlement").
+- Store holding another town: the cards' lines that moved (a person's office, their ties, a house's door) read the page's own
+  record at the tip, where at the base they read the store's other town. That is unit 1's rule (N-17 point 4: ON THE MAKER'S
+  OWN PAGE A CARD READS THE PAGE'S OWN RECORD), named by the lane's account. No difference that no unit names.
+
+## U9, A RAW ID NEVER PRINTS
+- Over the 147 reader's walks, 200,278 printed lines and visible attributes: none of the 378 id-shaped values the records carry,
+  or the ids of the store's own states, prints, and no id-shaped token. Where a place cannot be named, the ruled word "another
+  settlement" prints, in every state.
+
+## FOR THE OWNER'S SIGNING
+Nothing. This seat moves no figure, golden, census, stored picture or test assertion.
+
+## NOT READ, by this seat
+- A phone's width.
+- The town's other faces and the metropolis as born (each read through its record with a world's facts, which holds it whole).
+- One part of the U2 step (iii) find, read by code alone and not by execution (named in the message).
+- The maker's own page with an AI session in the store (U7's two states hold none).
+- A positive control for the session notices on the maker's page (the arm's own control holds it).
+
+## THE CLOSE
+Every row closed by 16:47 UTC (`date -u`), well inside the seating message's 17:45 UTC. This commit is the STATE's last; the close
+message to the chair names its sha. Scratch worktrees and the harness stay outside the repository and are not pushed.
 
 ## RESUME PLAN (a successor, on any account, can start here with the guarantee alone)
-1. Fetch the record; read the chair's entries newer than N-49 that name this seat or the dossier's tabs. A ruling there binds
+EVERY ROW OF THIS SEAT IS CLOSED. What is next is not this seat's:
+1. Fetch the record; read the chair's entries newer than N-52 that name this seat or the dossier's tabs. A ruling there binds
    before anything else.
-2. Rebuild step (i) from the guarantee's sentence alone: the real reader's page, each store state the app's own writers can
-   make against an empty-store control, walked whole; a difference is a part drawing beyond the handed record.
+2. The tabs' lane's next builder cures the two open finds (N-52 point 5), each red first on the case sent by message.
+3. A reader of those two cures, when built, reads them as this seat read units 1 to 5: step (i) on its own cases from the
+   guarantee's sentence alone (the real reader's page, each store state the app's own writers can make, against an
+   empty-store control, walked whole), then the builder's arms and plants, then the class.
+4. This seat's NOT READ list above, where the chair asks for it.
