@@ -187,6 +187,10 @@ const CULTURE_READERS = Object.freeze([
   // terrain's strength as TERRAIN_DATA spells it, now a key of STRENGTH_SUPPORT; it reads no culture (the foodLand.js
   // precedent: reported, not filtered).
   'src/generators/resourceGenerator.js',
+  // 2026-12-13 (STAPLE BUILD 1 U1, d59d468d6a; E-155 point 4 (a)): stapleOf.js JOINED the set as a REAL reader: the staple's
+  // leaning is read by culture key (`STAPLE_LEANINGS`, `stapleMixOf`), so a culture change moves the staple's leaning and
+  // so its mix of bread grain, rice and maize.
+  'src/generators/stapleOf.js',
   'src/generators/steps/assembleSettlement.js',
   'src/generators/steps/buildGenerationContext.js',
   'src/generators/steps/economyReconcilePass.js',
