@@ -54,7 +54,8 @@ git rev-parse HEAD at seating: e4ae3ee05d493140392e0a976ca45cb41b45e2eb
 - THE PROOF over the 1,245: 29 births, the table's 29 (livestock 27, fish 2; 24 golden); food record 0, roster 0; the
   resource record's stages, exports, gaps and notes read as drawn, the 12 signed fish moves kept.
 - NAMED, NOT CURED: the drawn count that returns reads the withheld "Access to external mill" (food tag) as a worker of
-  the herds (`r2r-thorp-37`); for the chair.
+  the herds (`r2r-thorp-37`). RULED by the chair (its message of 19:05 UTC, N-71 point 3): THE BASE'S OWN, NAMED, NOT
+  BUILT; what prints is what printed before the cut, and nothing of it is struck.
 - THE TESTS (the 203 files): 2818 passed, 51 failed, 33 skipped; the reds equal by name to THE BASE's 51.
 - Pushed `f52e5a62c` (the hook's three gates exit 0); sent to the chair. K5 ACCEPTED by the chair (N-64 point 2).
 
