@@ -71,29 +71,48 @@ it writes this folder alone.
   72 of 89 leave. THE GUARD'S COUNT, as the chair asked: the table marked 18 swaps (59, 70 to 75, 77 to 86, 88), the
   chair's count, not this seat's message's 17: 17 borne by one famous man alone and 59 Hippokrates for the physician's
   name. With 39 and 87, 20. The chair's grounds for moving two NOT FOUND cells are stated as its own in the report.
-- NEXT: the Greek-inspired women's list (`greek.femaleNames`, 82), three helpers searching at 13:33 UTC; if it
-  would cross this seat's line, close before it (the chair's word: a successor is briefed for it and the town halves). This seat's recall sort of both, unsearched and no finding,
-  was made in its scratch and is not on the branch: a successor sorts afresh.
+- 14:13 UTC: THE GREEK-INSPIRED WOMEN'S LIST CLOSED (`greek.femaleNames`): 82 read, 3 STAND (33 Kallistrate; 61
+  Theodora and 62 Theodosia, thin), 70 LEAVE, 9 NOT FOUND; 98 searches by six helpers. Every swap is a woman found by a
+  search; seven the helpers knew but no search showed were not used. Nineteen swaps bear POINT 4. Three sourced spares
+  are named for the chair should it move NOT FOUND cells as it moved the men's two. The section is in `REPORT.md`, the
+  70 cells in `FOR-THE-BUILDER.md`.
+- 14:13 UTC: THE SEAT CLOSES at its line, by its own estimate (about 340,000), after the women's list, as the chair's
+  word of 13:27 UTC allows: a successor is briefed for the lists that follow and for the town halves.
+
+## CLOSE
+
+- CLOSED: the South-Asian-inspired place words (all fifteen cells signed: thirteen at 12:55 UTC, then 11 "kudi" and
+  14 "vati", thin, by N-41 point 7 (f), read on the record at `fbbb84cee` before this close); the Greek-inspired men's list (signed at 13:27 UTC: 72 leave); the Greek-inspired women's
+  list (sent for signing at this close). Searches: 67, 83 and 98.
+- NAMED FOR THE TOWN HALVES' READER, as the chair asked (N-39 point 5 (f)): index 25 "agam" of
+  `south_asian.settlementSuffixes` stays NOT FOUND, and it too begins with a vowel after first halves that end in one;
+  the first halves (`settlementPrefixes`) were not sorted.
+- FAULTS OF THIS SEAT'S, SAID PLAINLY: one time label written ahead of the clock (set right above); one guard's count
+  sent as 17 where the table marked 18 (set right above).
 
 ## NOT DONE
 
-- Every list of given names, in the start file's order: the Greek- and the Norse-inspired; the Latin- and the
-  Celtic-inspired; the South-Asian-, the East-Asian-, the Mesoamerican-, the Arabic- and the Steppe-inspired; the
-  Slavic- and the Germanic-inspired; each the men's list, then the women's.
+- Every other list of given names, in the start file's order: the Norse-inspired (men's 100, women's 86); the
+  Latin- (111, 85) and the Celtic-inspired (94, 80); the South-Asian- (100, 90), the East-Asian- (110, 84), the
+  Mesoamerican- (81, 73), the Arabic- (111, 87) and the Steppe-inspired (90, 68); the Slavic- (110, 89) and the
+  Germanic-inspired (119, 103).
 
 ## RESUME PLAN
 
-1. Read COMMON-NINETEENTH, the start file, N-35 to N-37 and every newer entry of the chair's file that names this
-   seat or the naming lists. Fetch this branch by name; HEAD must equal its remote tip.
-2. The next list is the one after the last closed in the one table of `REPORT.md`. Read it from the base by `git show
-   2a9700690659:src/data/namingData.js`, the men's list first.
-3. Sort it on recall first; search only what does not plainly stand: each leaving asked as the claim and, in other
-   words, as its denial, by helpers that search for that list alone; then a sourced swap for each that leaves, of
-   that sex, in the list's spelling, held by neither of the culture's lists. Batch names of one kind in one query.
-4. Table it in `REPORT.md` as the place words are tabled, its cells in `FOR-THE-BUILDER.md`; STATE current; commit by
-   explicit paths; push by the explicit refspec; one line to the chair with the counts. Then the next list.
-5. Under 200 searches a turn, helpers counted: close the list in hand, push, and end the turn with a message to
-   self by the scheduling tool.
-6. LEADS FOR THE GREEK-INSPIRED: CULTURES MEASURE 6's naming-lists table (`lane/cultures-measure-4-2026-12-13`,
-   `docs/chair/2026-12-13/nineteenth/cultures-measure-4/REPORT.md`, its GREEK (4)); NAME FORMS CHECK 1's Greek (5)
-   (`lane/name-forms-check-2026-12-13`, its `REPORT.md`); N-29 point 4 (h). The age asked is stated above.
+1. Read COMMON-NINETEENTH, the start file, N-35 to N-40 and every newer entry of the chair's file that names this
+   seat, its successor or the naming lists; read this STATE and the one table of `REPORT.md`. Fetch this branch by
+   name; HEAD must equal its remote tip. Read on the record whether the women's list and the two place-word rows
+   (11, 14) were signed, and take any ruling into this folder before a new list.
+2. The next list is the Norse-inspired men's list (`norse.maleNames`), then its women's (`norse.femaleNames`; "Ljot"
+   is in both lists). Read them from the base by `git show 2a9700690659:src/data/namingData.js`. The age is not ruled:
+   read it from `src/data/cultureProfiles.js` and the forms' reports, and say which age was asked. LEADS: N-25
+   point 4 (f) and N-26 point 6 (c); NAME FORMS CHECK 1's Norse section (5), on `lane/name-forms-check-2026-12-13`.
+3. THE METHOD, as here: a recall sort first; helpers search for the one list in hand alone, the claim and the
+   denial each asked; batches by kind; a sourced swap for each leaving. LEARNED HERE: (a) a helper names bearers from
+   its own knowledge unless told to mark them; such a bearer is RECALLED and is no swap until a search shows it;
+   (b) the chair moved two NOT FOUND cells of a list of a later age on its own reading (13:27 UTC): offer a sourced
+   spare beside each NOT FOUND row where the pool allows; (c) a place word's swap must begin with a consonant (the
+   maker joins the halves bare); (d) a list of about 90 names took about 100 searches in five or six helpers, half
+   the turn's 200; (e) mark POINT 4 for a swap borne by one famous person alone, and count the marks from the table.
+4. Table each list as the Greek lists are tabled; its cells in `FOR-THE-BUILDER.md`; STATE current; commit by
+   explicit paths; push by the explicit refspec; one line to the chair with the counts; then the next list.

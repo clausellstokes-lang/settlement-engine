@@ -18,9 +18,9 @@ first half that ends in one; a swap that begins with a consonant is owed for eac
 | 6 | ghat | (4) a later spelling of "ghatta" | ghatta |
 | 9 | garh | (4) a later spelling | kuta |
 | 10 | kot | (6) a later spelling of "kota" (18) | kataka |
-| 11 | halli | (6) a later spelling of "palli" (12) | kudi (sent back for "ur"; for signing) |
+| 11 | halli | (6) a later spelling of "palli" (12) | kudi (sent back for "ur"; SIGNED, N-41 point 7 (f)) |
 | 13 | wadi | (4) a later form | vataka |
-| 14 | bagh | (5) a Persian word | vati, thin (sent back for "adri"; for signing) |
+| 14 | bagh | (5) a Persian word | vati (sent back for "adri"; SIGNED AS THIN, N-41 point 7 (f)) |
 | 20 | ganj | (5) a Persian word | hatta |
 | 21 | peth | (6) a later spelling of "peta" (24) | samudra |
 | 23 | mandal | (4) a later spelling of "mandala" | mangalam |
@@ -80,3 +80,81 @@ stay and their swaps are not built. A swap marked POINT 4 is a famous man's name
 SIGNED BY THE CHAIR at 13:27 UTC (by message): the 70 as tabled, 84 spelt "Euboulos"; 39 and 87, which this seat found
 NOT FOUND, leave on the chair's own reading, their swaps signed in advance on the condition each meets (a man of the
 polis found in an author, in neither Greek list). 72 of 89 leave; 17 stand. Twenty swaps bear POINT 4 for the guard.
+
+## `src/data/namingData.js`, `greek.femaleNames` (the women's given names; 70 of 82 leave)
+
+Not moved: nine NOT FOUND cells (14, 40, 44, 45, 46, 58, 68, 71, 72); three sourced spares are named in the report should
+the chair move any. A swap marked POINT 4 is one famous woman's name alone, for the guard.
+
+| index | the cell | kind | the swap |
+|---|---|---|---|
+| 0 | Aikaterine | (7) | Agariste |
+| 1 | Anastasia | (7) | Koisyra |
+| 2 | Angelina | (4) | Lysistrate |
+| 3 | Anna | (7) | Lysimache |
+| 4 | Ariadne | (2) | Hegeso |
+| 5 | Athanasia | (7) | Phanostrate |
+| 6 | Barbara | (7) | Eukoline |
+| 7 | Basilissa | (3) a title | Myrto |
+| 8 | Charis | (1) | Kallippe |
+| 9 | Christodoulaki | (4), thin | Archestrate |
+| 10 | Chrysoberge | (4) | Chilonis |
+| 11 | Chrysostomissa | (7), thin | Bacchis |
+| 12 | Despoina | (3) a title | Melitta |
+| 13 | Dimitra | (4) | Mika |
+| 15 | Eire | (5) | Kallisto |
+| 16 | Eirenika | (4), thin | Nikoboule |
+| 17 | Eirene | (1) a goddess's own name | Isodike |
+| 18 | Ekaterini | (6) a second spelling of 0 | Hipparete |
+| 19 | Elektra | (2) | Deinomache |
+| 20 | Eleni | (6) a second spelling of 28 | Phainarete |
+| 21 | Eudokia | (4) | Periktione |
+| 22 | Eudoxia | (4) | Potone |
+| 23 | Euphemia | (7), thin | Kleoboule |
+| 24 | Euphrosyne | (4) | Archedike |
+| 25 | Evanthia | (4) | Myrrhine |
+| 26 | Evdokia | (6) a second spelling of 21 | Chrysis |
+| 27 | Georgia | (7) | Theano |
+| 28 | Helene | (2) | Archippe |
+| 29 | Hypatia | (4) | Mnesarete |
+| 30 | Ioanna | (7) | Ampharete |
+| 31 | Irene | (6) a second spelling of 17 | Phrasikleia |
+| 32 | Kalliope | (1) a Muse | Mnesagora |
+| 34 | Kassandra | (2) | Nikarete |
+| 35 | Komnenissa | (4) | Philinna |
+| 36 | Konstantina | (5) | Habrotonon |
+| 37 | Kyriake | (7) | Phano |
+| 38 | Laskarina | (4) | Plangon |
+| 39 | Loudovika | (5) | Pythias |
+| 41 | Manuela | (5) | Herpyllis |
+| 42 | Maria | (7) | Lampito |
+| 43 | Maroula | (4) | Timaia |
+| 47 | Palaiologissa | (4) | Stratonike |
+| 48 | Panteleimonissa | (7), thin | Nikandre |
+| 49 | Penelope | (2) | Gongyla |
+| 50 | Photeine | (7) | Atthis |
+| 51 | Platytera | (8) | Anaktoria |
+| 52 | Podromissa | (7), thin | Kleis |
+| 53 | Poulcheria | (6) a second spelling of 54 | Kynane |
+| 54 | Pulcheria | (5) | Phila |
+| 55 | Roxane | (5) | Nikesipolis |
+| 56 | Sebastiane | (5) | Demainete |
+| 57 | Sevaste | (3) a title | Myia (POINT 4) |
+| 59 | Symeonissa | (7), thin | Lastheneia (POINT 4) |
+| 60 | Thaleia | (1) a Muse | Pythionike (POINT 4) |
+| 63 | Theophano | (4) | Elpinike (POINT 4) |
+| 64 | Thomais | (7) | Neaira (POINT 4) |
+| 65 | Trifena | (4) | Telesilla (POINT 4) |
+| 66 | Tyche | (1) | Praxilla (POINT 4) |
+| 67 | Vasileia | (3) a common noun | Myrtis (POINT 4) |
+| 69 | Xenia | (3) a common noun, thin | Kyniska (POINT 4) |
+| 70 | Zoe | (4) | Hipparchia (POINT 4) |
+| 73 | Christofora | (7) | Axiothea (POINT 4) |
+| 74 | Despoina | (6) the same name as 12, twice | Kleoboulina (POINT 4) |
+| 75 | Eirenaion | (3) no woman's name | Damo (POINT 4) |
+| 76 | Glykeria | (7) | Glykera (POINT 4) |
+| 77 | Hypatia | (6) the same name as 29, twice | Aristokleia (POINT 4) |
+| 78 | Irini | (6) a second spelling of 17 | Timycha (POINT 4) |
+| 79 | Juliana | (5) | Timandra (POINT 4) |
+| 80 | Komnenou | (4) | Kleonike (POINT 4) |
+| 81 | Matrona | (5) | Ladike (POINT 4) |
