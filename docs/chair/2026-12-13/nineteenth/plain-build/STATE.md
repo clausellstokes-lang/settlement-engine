@@ -40,6 +40,30 @@ file `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-BUILD-1.txt` on the c
 - The sweep's plant 114 (an em dash in the systems pill) re-aimed to text that still stands; planted by hand, the
   pill law's dash arm reds; taken out, `sectionHelp.js` sha256 equal.
 
+## UNIT 3: THE RAIL, CANDIDATE (A), ITS ONE TEST (ruling (l))
+
+- THE READ BEFORE THE BUILD: the staple is not in this joined tree (its lane `lane/staple-build-2026-12-12` at
+  `3bfea9798e` is no ancestor of the base), so the 201 births exist only on its lane: read there, in a scratch
+  worktree outside the repository, by the staple tool's own plan (`censusPlan('r2')`): `r2r-thorp-0` (the draw's
+  line 4th, the staple's 10th), `r2r-hamlet-1` (5th, 12th), `r2r-village-5` (4th, 11th). The institutions step's
+  summary on each: "8 institutions placed on the first pass", "10 ...", "9 ...": a count, NO HOUSE NAMED (the summary
+  function is a count alone and is byte-equal on the two trees). NO STOP.
+- THE CURE: `src/components/PipelineRail.jsx`: a step shows its name, its one summary line and, opened, its
+  description; the trace block is gone whole (the target and result line, "Because of ...", a cause's reason, "What
+  this shaped: ...", "+ N more decisions in this step"), with the `traces` prop and the trace's imports.
+- READ AS THE CHEAPER OF TWO HONEST READINGS (N-96, COMMON point 16 (b)): the step's DESCRIPTION, shown when a step
+  is opened, STAYS: it is the step's own words from `stepMetadata.js`, not a line of the trace, and ruling (l) names
+  only the trace. Its words are a later proposal's (the rail's description strings speak of the machinery's work).
+- RED FIRST: `tests/components/pipelineRailNoTrace.test.jsx`, new, red at the base rail (the draw's line printed),
+  green after. PLANT: the base's `PipelineRail.jsx` put back: red; taken out, sha256 equal.
+- Runs by name after (23:20 UTC): the new test, `generatorPresentationTranslation`, `createWorkflowRail`,
+  `pipelineRailSpineProse`, `pdfCureRoutes3`, `simulationDrawerPresentation`, `stepPresentationEngineFence.walker`,
+  `generationWorkerLazy`, `engineChunkLazy`, `tracePresentation`: 10 green. `negativeAssertionAnchor.walker`: its
+  base red (the same eight files). `observedShapeReaders.walker`: red 5 of 47, RUN AT THE BASE TOO in a scratch
+  worktree: the same five tests, the failure detail identical line for line (the engine step names it red 5).
+- NOTED, NOT BUILT: `src/domain/display/tracePresentation.js` has no reader in `src/` now (its own test holds it); it
+  is not taken out (nothing beyond the finding).
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -49,6 +73,7 @@ file `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-BUILD-1.txt` on the c
 | `tests/components/createFormFrame.test.jsx` | the line under the button is a `cr-after` paragraph | nothing stands under the button | 0.3 |
 | `tests/helpers/doorSites/works.js` | the `sectionHelp.js` row's words: the Institutions help leaves the living world out | the Systems Health vintage promises no re-judging while the Realm is closed (the file still asks the registry for that alone) | 0.1, 0.2 |
 | `scripts/mutation-sweep.sh` | plant 114 substitutes "read side by side" | substitutes "viability and defense" | the systems pill |
+| `tests/components/generatorPresentationTranslation.test.jsx` | the rail's opened step renders the translated trace, "Because of ..." and "What this shaped: ..." | the trace's translators themselves carry no machine vocabulary (the rail prints no trace) | the rail, (A); the holder the proposal named |
 
 ## FOR THE OWNER'S SIGNING
 
@@ -63,8 +88,8 @@ sentences. Moved by 0.1, 0.2 and the systems pill.
 | # | unit | state |
 |---|---|---|
 | 1 | the base | `cebc4c1d9d` |
-| 2 | the owner's two sentences, the waits, the systems pill | THIS COMMIT |
-| 3 | the rail, candidate (A), its one test | |
+| 2 | the owner's two sentences, the waits, the systems pill | `c5a100957d` |
+| 3 | the rail, candidate (A), its one test | THIS COMMIT |
 | 4 | Create and the first run (C1 to C42, F1 to F8) | |
 | 5 | the landing page (L2 to L19) | |
 | 6 | a dossier's page (D1 to D25) | |
