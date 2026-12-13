@@ -1,0 +1,69 @@
+STAPLE BUILD 5: the start file (a builder seat of the nineteenth chair, seated BY POINTER: the staple builder's fifth
+sitting, successor of STAPLE BUILD 4 on its lane: U5's remaining cuts, the wet ground and the blend's keys, the mill
+and the Bakers by the bread share, the huller with its goods; then the need's measure, U6 the words and the walker's
+keys; written 06:45 UTC on 2026-12-13)
+
+You are STAPLE BUILD 5, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the successor of STAPLE BUILD 4 (closed BUILT at `2b61153e9f`, at its line)
+on `lane/staple-build-2026-12-12`, whose tip your seating message names; you are its one writer from now. Read the
+lane by name before anything, and deepen a shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/staple-build-2026-12-12`, never forced, never with --no-verify, and only from the repository's
+own checkout, where the hook runs. Read `docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
+
+YOU ARE SEATED BY POINTER. What binds you, in this order: (1) COMMON. (2) Your lane's STATE,
+`docs/chair/2026-12-11/eighteenth/staple-build/STATE.md`: its first section, STAPLE BUILD 4's, whole, and above all
+its RESUME PLAN, whose points 3 to 5 are your order; it names what of STAPLE BUILD 3's section still stands. (3) Your
+predecessors' start files on the record, `prompts/START-STAPLE-BUILD-4.txt` beside this file (its ORDER, steps 2 to 5,
+and its paragraph on a new house in the catalogue bind you word for word, with your seat's name in place of its own)
+and `prompts/START-STAPLE-BUILD-3.txt` (its steps 4 and 5, U5 and U6). (4) On the record, of this chair's file: N-8
+point 6, N-9 point 4, N-10 point 7, N-11 point 7, N-12 point 5 (c), N-13 point 3, N-14 point 2, N-16 point 5, N-17,
+and every entry newer than this file that names your seat or the staple.
+
+WHERE THE LANE STANDS, ALL OF IT SIGNED: the one home of the food share (`d973f18b3`) with its holders (`ac3456b28`);
+a share of nothing is no support (`8a82c1ccd`); U5's first cut, the maize key reads maize alone (`3c2cfd91e`), with
+its holder pinned again (`2b61153e9`). No golden was taken again and no stored key was added. The named tests' reds at
+that close are 27, by name, all inherited.
+
+YOUR ORDER, each cut its own commit, red first with a plant where it changes the product, the plant taken out and the
+file's sha256 shown equal, pushed alone with its field proof over the 720 and the golden corpus.
+1. U5'S SECOND CUT, THE WET GROUND AND THE BLEND'S KEYS, as the RESUME PLAN's point 3 (2) words it. ITS PROOF: the
+   rice-leaning births for EACH key apart, by terrain and by tier, old beside new; every birth of a blend whose keys
+   now reach the mix. THE STORED MIX OF NEW BIRTHS THAT MOVES IS THE CHAIR'S TO SIGN: it comes FOR SIGNING in one
+   message with its table, which ends your turn. A saved town keeps the mix it was born with.
+2. U5'S THIRD CUT, THE MILL AND THE BAKERS BY THE BREAD SHARE, as point 3 (3) words it: every Mesoamerican-inspired
+   birth's mill, Bakers and band, old beside new, and the same for every birth whose bread share is nothing. A BAND
+   THAT MOVES IS A STOP, with the table. Every line the reader prints for a place that lives on a substitute is
+   checked here, U3's trace line first (N-10 point 7 (a)): none may say the place is fed this year.
+3. U5'S FOURTH CUT, THE HULLER WITH ITS GOODS, as point 3 (4) words it. The huller is a house like any other: the
+   label seam's own test holds with it, and its stored name goes in a line of its own in your message, for the houses'
+   names by culture, whose table is built on the cultures' lane and takes your house as a row at the join.
+4. THE NEED'S MEASURE (N-9 point 4 (e)), before U6: whether any printed word reads the staple's need where a town that
+   feeds itself reads its need "bought". Your predecessor's first reading is in its STATE. If a printed word reads it,
+   cure it first in a commit of its own, its lines old beside new.
+5. U6, THE WORDS, as STAPLE BUILD 3's step 5 words it. Its sha goes in a line of its own for the cultures' lane.
+6. THE WALKER'S UNLIT STAPLE KEYS: each lit by U5 or U6, or named at your close.
+
+WHAT YOU DO NOT SIGN (COMMON point 8): a stored figure, a golden, a pin. A holder a ruled cut moves is named red, old
+beside new, and pinned again only when the chair has signed the cut, in a commit of its own with a dated note.
+
+BESIDE YOU, none of it yours: SOUTH ASIAN BUILD 2 on `lane/south-asian-build-2026-12-13`, the cultures' lane, whose U6
+follows yours; ENGINE STEP 8 on `lane/engine-step-2026-12-12`, of which you take nothing newer than `c96026e7cf`
+without the chair's word; TABS BUILD 1 on `lane/tabs-build-2026-12-13`; LOOK PEOPLE 5 on the people's lane; readers on
+branches of their own, which change no source.
+
+STEP 1, THE BASE, is your first message, which asks nothing: the tip read by name; `npm ci`; the three push gates
+against your predecessor's figures; the named tests of the RESUME PLAN's point 1, each red set against its list BY
+NAME; one line saying you hold your seating message.
+
+YOUR LINE IS READ BOTH WAYS: 350,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to
+you, whichever comes first; do not multiply your estimate. Before each cut, add its estimate to your figure; if the
+cut would cross the line, close first with a RESUME PLAN that names it. Close whole commits only. One heavy run at a
+time; while a long run goes in the background, keep your turn (COMMON point 14). A MESSAGE OF YOURS THAT ASKS THE
+CHAIR'S WORD (a STOP or a signing) ENDS YOUR TURN ONCE SENT. YOUR MESSAGES, each at most 300 words and one table: the
+first; a STOP at once; a signing asked; one line at each push; the close. End each with one line, `context, by my
+estimate: <figure>`. Your close: `STAPLE BUILD 5 BUILT <sha>` (which steps are pushed) or `STAPLE BUILD 5 STOP
+<where>`, with the remote equal to the head and nothing unpushed. STATE gets a new first section, "# STAPLE BUILD 5",
+whose first line is `git rev-parse HEAD` at seating; it ends with a RESUME PLAN from which a successor starts alone.
+Every time you write comes from `date -u`.

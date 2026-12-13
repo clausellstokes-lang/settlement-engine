@@ -1334,3 +1334,132 @@ They stand until an entry here rules otherwise.
   - 11. SHOWN TO THE OWNER WITH THIS ENTRY, with no question: point 2 (a), his to strike; point 5 (e); the two support
     lines of point 5 (a); in his chat alone and in plain words, what point 4's rows mean; point 6 (e) with the
     engine's one sentence on a campaign saved before its change; and point 8.
+
+- **N-17 PUSH 15 LANDED; FOUR SEATED; THE SEATING CRAFT CHANGED ALOUD; THREE SEATS CLOSED AT THEIR LINES; THE DOOR'S
+  GUARANTEE AND THE DOOR'S TABLE SIGNED; THE NAMES GET A BUILDER OF THEIR OWN; THE TWO SLURS RULED WHOLE; THE THIRD
+  CULTURE READER CUT IN TWO; SIX START FILES (written 06:45 UTC on 2026-12-13).**
+  - 1. PUSH 15 LANDED at 06:28 UTC: the record's remote equal to its head at `3f4320c1a56f` (N-16). The hook exited 0.
+    THE LANES BY NAME at 06:42 UTC: the engine's `7da60d4c71f4`; the people's `a8b0f91c4581`; the staple's
+    `2b61153e9f78`; the South Asian `911bc459f6dc`; the name forms' `b869145bbf4d`; the tabs' reader's `05475109b24b`,
+    its first push; the tabs' builder's lane not yet on the remote.
+  - 2. FOUR SEATED, each at a base read by name first. ENGINE STEP 8, `session_01FbPLbcLYn5CyvYuQH1EUCx`, 06:29 UTC, a
+    builder on the engine's lane at `7da60d4c71f4`. LOOK PEOPLE 5, `session_01FbPLbdEtW4c76sKncfb4wB`, 06:30 UTC, a
+    builder on the people's lane at `a8b0f91c4581`. TABS BUILD 1, `session_01FbPLbcTXjJyZmb2Qy57x1i`, 06:30 UTC, a
+    builder on a lane of its own, `lane/tabs-build-2026-12-13`, cut at the fourth join `cdd43784ba50`. TABS CHECK 1,
+    `session_01FbPLbfM38gAguVCEZ2N4vF`, 06:30 UTC, a reader at the highest effort, on a branch of its own,
+    `lane/tabs-check-2026-12-13`, at the same commit. What N-16 point 4 keeps to messages went to LOOK PEOPLE 5, TABS
+    BUILD 1 and TABS CHECK 1 in messages the chair typed, and into no file.
+  - 3. THE SEATING CRAFT IS CHANGED, AND SAID ALOUD FOR EVERY CHAIR AFTER. Until N-15 a seating message carried its
+    start file whole, repeated by hand. FROM THESE FOUR ON, A SEATING MESSAGE IS THE NUMBERED PREFACE ALONE AND NAMES
+    ITS START FILE BY ITS PATH ON THE RECORD, THE RECORD'S COMMIT AND THE FILE'S SHA256; the seat reads the file from
+    the record, and its first message says the sum matched. WHY: a file repeated by hand costs the chair its length
+    each time and can differ from the record by a letter with nobody placed to see it; and the record is the channel
+    that binds (COMMON point 12). WHAT FOLLOWS: a start file is on the remote before its seat is seated; a thing that
+    may go into no file still goes by a typed message after the seating.
+  - 4. THE PEOPLE'S FINDS OF N-16 POINT 4, WHAT THE RECORD HOLDS. P1 (its two parts), P5 and P9 are RULED BY MESSAGE
+    to their builders. THE RULE, a what: ON A READER'S PAGE A CARD PRINTS WHAT A VISITOR'S PAGE PRINTS TODAY, WHATEVER
+    THE APP'S OWN STORE HOLDS; ON THE MAKER'S OWN PAGE A CARD READS THE PAGE'S OWN RECORD. ONE VISIBLE WORD IS RULED
+    WITH IT, the owner's to strike: where a card names a place and is handed no name for it, it prints "another
+    settlement". Old: the place's stored id could print there. A RAW ID NEVER PRINTS.
+  - 5. NAME FORMS MEASURE 1 CLOSED: `NAME FORMS MEASURE 1 READ b869145bbf4d` (06:27 UTC), the remote equal to its
+    head.
+    - (a) IT LEAVES: the product's naming today, measured; the six European-inspired cultures researched, each in its
+      own terms, with sample people, today's name beside the new one; its questions (4) and (5) as seven units, NF-1
+      to NF-7, of which NF-2's stored parts are the owner's to grant; a paragraph for the two readers who take the
+      five.
+    - (b) LEFT FOR THE CHAIR'S RULING, and NOT RULED BY THIS ENTRY, since the chair has not yet read the report whole:
+      two exceptions it proposes to the rule that a name implying nobility sits with a noble's house (a
+      Celtic-inspired lord's kin; one Latin-inspired name borne by anyone); whether the Latin-inspired culture is read
+      as Rome or as its medieval heir; the share of the high in each table.
+    - (c) LEFT UNDONE, by its own word: the chair's order of 06:01 UTC that each counter-claim be asked twice for
+      every form in the six; the named works checked where the web opens. The chair names who takes them when it rules
+      the table.
+    - (d) THE OWNER IS SHOWN the six's sample people with this entry. Nothing is built (N-15 point 4 (f)).
+  - 6. STAPLE BUILD 4 CLOSED AT ITS LINE: `STAPLE BUILD 4 BUILT 2b61153e9f` (06:24 UTC), before U5's second cut. The
+    holder `stapleRecord.test.js` is pinned again as N-16 point 5 signed it, in the commit that carries its STATE; the
+    named tests' reds at the close are 27, all inherited, by name. STAPLE BUILD 5 IS BRIEFED BY POINTER to its RESUME
+    PLAN: the wet ground and the blend's keys, whose stored mix of new births comes for signing; the mill and the
+    Bakers by the bread share, where a band that moves is a stop; the huller with its goods; the need's measure; U6.
+  - 7. SOUTH ASIAN BUILD 2 CLOSED AT ITS LINE at `911bc459f6` (its STATE's close is timed 06:30 UTC; its closing
+    message had not come when this entry was written). FOUR COMMITS READ BY THE CHAIR, source and tests, line by line:
+    - (a) `54d231543f`, THE DOOR'S GUARANTEE (N-11 point 6; ordered by N-13 point 2 (c)): SIGNED. Its test is
+      `tests/security/doorFormsWithheld.test.js`, by execution in each of the five cultures and in a blend; by the
+      seat's word a plant reds 12 of 14 and the cure reads 14 of 14. The record words the guarantee and nothing of
+      where.
+    - (b) `e0863a107c`, THE DOOR AS ITS TABLE (N-8 point 4 (a); N-11 point 5 (f)): SIGNED. One table keyed by the
+      house's stored name and the culture, with the blend's plain column, behind the one door; its one row is the
+      Druid Circle, which prints "Grove Circle" in the five and in a blend, as before. NO VISIBLE LINE MOVES. N-8
+      point 4 (c) stands as a test: a printed name is never another house's key, label or service row, and two rows
+      never print one name in one culture.
+    - (c) `3104bf305c`, tests only: the three holders pinned as N-13 point 2 (b) signed them, each with a dated note.
+      ACCEPTED.
+    - (d) `911bc459f6`: its RESUME PLAN names N-12's points. Nothing else.
+    - (e) NAMED BY THE SEAT AND NOT BUILT, all of it its successor's U1c: the bishop in a tie's sentence; the city's
+      church hill line; the arrival scene's cathedral lines; and the church's lines its field still prints in the
+      five, listed in its STATE. N-8 point 4 (d), the table whole beside every culture, is not built.
+    - (f) OWED BEFORE THE JOIN, as N-11 point 6 has it: a security reader reads the door against its guarantee.
+  - 8. THE NAMES GET A BUILDER OF THEIR OWN, BESIDE THE CULTURES' BUILDER. N-12 POINT 4 (g) AND POINT 7 (b) ARE
+    AMENDED SO.
+    - (a) WHY. The owner's word of N-8 is that a house prints its culture's name, at every tier, for every culture.
+      The door now stands: its function, its table, its collision test and its guarantee. The rows are ruled as words
+      for the five (N-11 point 5) and for the six (N-12 point 4). If the rows waited behind the cultures' lane's own
+      order, none would print today. With the owner's count of twelve until 18:00 UTC, a second builder is the better
+      use of a place.
+    - (b) HOW TWO BUILDERS DO NOT WRITE ONE FILE. SOUTH ASIAN BUILD 3's first commit, which moves no printed line,
+      gives the names' seat a seam: the door's table in a data file of its own; a home of its own for the lines a
+      renamed house needs; and one for a face's role word that follows a renamed house. The chair cuts
+      `lane/names-build-2026-12-13` from that commit. From then on those three files are the names' seat's, with the
+      label seam's other callers (the batches of CN-4), the table whole by test (CN-2), the stored sentences that name
+      a house (CN-5), and then the rows with their lines, shelf by shelf (CN-7 to CN-9), for the five first. The door,
+      the leaf, the gate, and the honorifics', the naming lists', the services' and the demand rows' files stay the
+      cultures' builder's alone. A line both would have to change is a STOP.
+    - (c) THE SIX WAIT FOR THE GATE. A Latin-, Celtic-, Norse- or Greek-inspired town prints the church's stored words
+      today (N-12 point 4 (c)), and a name is built with its lines (N-11 point 5 (e)). So no row prints in the six
+      until the gate's measure is read (CULTURES MEASURE 3 and 4, point 10) and CN-6 is ruled.
+    - (d) THE GUARANTEE RIDES WITH THE ROWS: the names' lane is cut from a commit that holds the guarantee's test, and
+      no row is pushed with that test red.
+    - (e) NAMES BUILD 1 IS NOT YET BRIEFED. Its start file lands with the next entry, and it is seated when SOUTH
+      ASIAN BUILD 3's first commit is on its lane.
+  - 9. THE TWO SLURS, RULED WHOLE (N-12 point 5 (h): a slur does not wait). They leave in ONE COMMIT OF THEIR OWN,
+    SOUTH ASIAN BUILD 3's second, before U1c, and no longer inside U4.
+    - (a) The South-Asian-inspired smuggler's title becomes "Smuggler": the plain title the eighteenth chair's U4
+      ordered.
+    - (b) The modern slur in the Arabic-inspired surname list is REPLACED IN PLACE by "al-Warraq", a trade's name (the
+      stationer). N-12 point 5 (h) said "removes"; it is read so, in place, because a list one name shorter would move
+      nearly every draw of that list, and in place only that slot's bearers move. The word is from the chair's own
+      knowledge and unsourced this session; NAME FORMS MEASURE 2 says in passing whether it stands; it is provisional
+      until the name forms' builder sorts that list.
+    - (c) NEITHER OLD WORD IS WRITTEN ANYWHERE, in a commit, a test, a comment, a STATE or a message. The stored
+      titles and names of new births that move are counted by the builder, signed by the chair on the count, and shown
+      to the owner by slot. A saved town keeps what it was born with.
+  - 10. THE THIRD CULTURE READER IS CUT IN TWO; N-8 point 9 and N-12 point 7 (c) are amended so. CULTURES MEASURE 3
+    reads the Norse-, Celtic- and Germanic-inspired; CULTURES MEASURE 4 the Latin-, Greek- and Slavic-inspired. WHY
+    TWO: each culture is read whole inside one seat's line. FIRST IN EACH: the gate's measure of N-12 point 4 (c),
+    what a town of that culture prints of the church's stored words against its own profile (the Norse- and
+    Celtic-inspired in the one; the Latin- and Greek-inspired in the other, with the old key by which a saved town may
+    still name the Latin-inspired culture). CULTURES MEASURE 3 also makes a pass for slurs alone over its three
+    cultures' lists, and last reads the monastery's family in the Mesoamerican-, Arabic- and Steppe-inspired (N-12
+    point 4 (f)). Each is a reader on a branch of its own made at CULTURES MEASURE 2's close `557ffc64f225`.
+  - 11. THE FIVE'S NAMES GO TO TWO READERS, as N-16 point 7 has it: NAME FORMS MEASURE 2 reads the Arabic- and
+    Steppe-inspired, NAME FORMS MEASURE 3 the East-Asian-, South-Asian- and Mesoamerican-inspired; each with the web's
+    search, at the highest effort, on a branch of its own made at NAME FORMS MEASURE 1's close `b869145bbf4d`. Each
+    answers N-15: that culture's own rule, with its reasons, in that world's own terms.
+  - 12. HOW THE FOUR READERS' START FILES WERE MADE, said plainly. Two helpers of the chair's own, inside its session,
+    drafted them from the chair's order and the record; the chair read two whole and two by every sentence they hold
+    that their twin does not, checked their pointers against the record, and corrected the seats' names. The chair
+    answers for all four. The two builders' files are the chair's own.
+  - 13. SERVER-VEIL CHECK 4 (its first message, 06:27 UTC): its base held; by its word the gate's files read 33 of 33
+    and 555 of 555. ONE ROW RULED BY LABEL at 06:33 UTC: an identity outside the ratchet's block is NOT A STOP; it is
+    named in its report, and the chair rules at its close whether it joins the block or goes to the veil's next
+    builder. Nothing of where.
+  - 14. SIX START FILES are on the record with this entry: `START-NAME-FORMS-MEASURE-2.txt`,
+    `START-NAME-FORMS-MEASURE-3.txt`, `START-CULTURES-MEASURE-3.txt`, `START-CULTURES-MEASURE-4.txt`,
+    `START-STAPLE-BUILD-5.txt` and `START-SOUTH-ASIAN-BUILD-3.txt`.
+  - 15. THE SEATS at 06:45 UTC. RUNNING, five: SERVER-VEIL CHECK 4, ENGINE STEP 8, LOOK PEOPLE 5, TABS BUILD 1, TABS
+    CHECK 1. SEATED WHEN THIS ENTRY IS ON THE REMOTE, six: the two name readers, the two culture readers, STAPLE BUILD
+    5 and SOUTH ASIAN BUILD 3, which makes eleven. THE TWELFTH PLACE is NAMES BUILD 1's. WAITING FOR A PLACE: the
+    reader of the DM's first page without the AI layer (E-157 point 6 with E-158 point 5). AT 18:00 UTC THE COUNT IS
+    SIX AGAIN (N-16 point 2): no seat is cut off; a seat that closes after that hour gets no successor while more than
+    five others run.
+  - 16. SHOWN TO THE OWNER WITH THIS ENTRY, with no question: point 4's word; point 8, the names built today by a
+    builder of their own; point 9, by slot; the six's sample people of point 5 (d); and what N-16 point 11 lists.
