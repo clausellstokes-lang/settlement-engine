@@ -77,14 +77,40 @@ git rev-parse HEAD at seating: 36259b3661a657ab26b1bccc259ce89345b03d94
   the sources as drawn, so a famine in a place whose withheld mill gave the `mill` source would print its no-source line.
 - THE NAMED TESTS (127 files): 1730 passed, 32 failed, 33 skipped; the reds equal by name to THE BASE.
 
+## UNIT 5, THE TABLE FOR K3 WITH K4, K5, K6 AND K8 (N-33 point 2 (d) to (h)): SENT FOR SIGNING (`U8-TABLE-K3-K8.md`); NOTHING OF IT BUILT
+
+- Measured at `56be3a78f` beside the tree that withdraws nothing, over the 324, by `tools/u8-table-scan.mjs` and
+  `tools/u8-peek.mjs`. In short: K3/K4 the grain chain stands worked at home in a maize place, houses none, outputs less a
+  withheld house's own good, no toll note (one condition at `computeActiveChains.js`'s gate); "Baked goods" still listed
+  in 20 births where the Bakers are withheld; the river mills' chain left in 1 (`r2s-wartime-city-3`) goes; 0 substitute
+  places lose a grain surplus sale. K5 the import's need stands in 23 (4 return), NEW WORDS "Worked by its own households
+  but not available in <Terrain> terrain" (or the terrain's own line); the dependency "Imports grain" stands as written
+  in 4 maize births, goes in 24 fish. K6 30 births: own staple 29 read worked, 13 others move. K8 7 rice births, the
+  miller's stakes take a twin, NEW WORDS "The households who buy the flour would turn on the miller at once, and none of
+  them would forgive it".
+- The message that sent it ends the turn (the start file's point 3).
+
 ## RESUME PLAN (STAPLE BUILD 8, kept current at each push)
 
 A successor starts here alone: COMMON, its start file on the record, this section, and STAPLE BUILD 7's RESUME PLAN below
-(its points 3 to 5: set-up, the tree that withdraws nothing, the tools). The named tests are 127 files: STAPLE BUILD 7's
-126 and `stapleWithheldPageReads`.
-0. DONE AND PUSHED: the base; K1 (`d13c07760`); K2 (`62d7184e1`); K7 (`5ce31a4fb`); K9.
-1. NEXT, N-33 point 2 (l): ONE TABLE for K3 with K4, K5, K6 and K8 (a document; its message ends the turn);
-   K10's and K11's conditions read and said; the goldens once; the engine's lane only at the chair's word; the huller.
+(its points 3 to 5: set-up, the tree that withdraws nothing, the tools). FIRST read the record for the chair's word on
+the table (`U8-TABLE-K3-K8.md`) and every newer entry naming the staple.
+0. DONE AND PUSHED: the base; K1 (`d13c07760`); K2 (`62d7184e1`); K7 (`5ce31a4fb`); K9 (`56be3a78f`); the table (this
+   commit). The named tests are 127 files: STAPLE BUILD 7's 126 and `tests/generators/stapleWithheldPageReads.test.js`;
+   their reds at `56be3a78f` are THE BASE's 32 by name (`presumedThings.walker` 12 lines, `foodExports` 1), 1730 passed.
+1. NEXT, ON THE CHAIR'S SIGNATURE: each signed kind of the table built red first, a commit of its own with a plant,
+   proved over the 1,245 by cause as K1 to K9 were (`U8-UNIT5-PROOF.md`; `tools/u7-whole-record.mjs dump` then
+   `compare`, the moved births by `tools/u7-page-reads.mjs <cure-tree> <previous-tree> <moved.json> <out.json>`). The
+   order the table suggests: K3 with K4 (its red: `foodExports` and the three births of the table), K5, K6, K8. A change
+   to `computeActiveChains.js` is kept small and its lines named here (N-35 (j)).
+2. THEN K10 and K11 read and said, not built (the start file's point 4): no page prints a required row's line without the
+   staple's line after it; over the 324, no line left in the faces, the ties, the factions, the conflicts, the plan, the
+   scene, the history or a crisis's lines names a withheld house or its people as standing (`tools/u7-page-reads.mjs`'s
+   printed table is the first reading).
+3. THEN the goldens once (N-26 point 2 (i)): the 49 by name, with what unit 5 adds: K1 none, K2 12 (every culture's
+   riverside thorp), K7 none, K9 none, and what the table's kinds add; taken again only on the chair's word.
+4. The engine's lane only at the chair's word; then the huller, a measure first.
+5. GOLDEN ROWS UNIT 5 ADDS SO FAR, beyond the 49: K2's 12 (`thorp|<key>|riverside|river|civilized|golden-master-v3`).
 
 ---
 
