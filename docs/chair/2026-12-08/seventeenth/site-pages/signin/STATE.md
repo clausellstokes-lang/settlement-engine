@@ -2728,3 +2728,58 @@ x 844 (1608 x 1688), today (`d0f673375`) on the left beside built (`5fcd1f18d`) 
 before the push. In short (its README says it whole): the name line, the heading, the lines of words and the closing link
 stand in the middle built; no word, field, button or hairline moves. Tools (scratch, not committed): a picture script
 on the measure's states, and a join that sets each pair side by side.
+The pictures' commit is `3cf2f0d6d` (pushed alone; its sha sent to the chair at once).
+
+### THE CHAIR'S RECORD AT THE CLOSE
+
+Read at `4702320a4`: N-47 point 3 (written 15:44 UTC) (a) accepts unit 1, the diff read by the chair; (b) does not veto
+unit 2's table, and accepts by name the seat's judgement (the name line with the head; a notice's words centred in its
+unmoved box; a field's words left; the buttons unmoved). NAMED BY THE SEAT FOR THE SHARED CONTROLS' READER, built by no
+one: no short page prints a field label; New password's two fields carry their names inside them.
+
+### SIGNIN 16'S READER'S TABLE, BROUGHT UP TO DATE BY THIS SEAT'S ROWS
+
+PRODUCT FILES CHANGED by this seat (each row amends or joins SIGNIN 16's table "A READER'S TABLE: THE LANE WHOLE"):
+| file | what the lane did to it |
+|---|---|
+| `src/AppViews.jsx` | the three addresses render the landing; a member at one goes on to `next` or /create; the purchase page's sign-up asks for create account (SIGNIN 16); AT /reset-password WITH THE RECOVERY LATCH SET, A MEMBER GOES ON TO NEW PASSWORD (SIGNIN 17 unit 1) |
+| `src/styles/signinSheet.css` (new in the lane) | the sheet's grammar; ON THE SHEET SignInSheet DRAWS (the three short pages), THE HEAD, THE LINES OF WORDS, A NOTICE'S WORDS AND THE CLOSING LINE CENTRED (SIGNIN 17 unit 2) |
+TESTS ADDED by this seat: in `e2e/signin-one-container.spec.js` the describes `SIGNIN 17 unit 1` (4 cases) and
+`SIGNIN 17 unit 2` (26 cases), appended; nothing above them changed. No existing test's text was edited.
+TOOLS: none committed (the measure, picture and join scripts stood in scratch).
+PICTURES ADDED: `signin17/pictures/` (six, with a README).
+FOR THE READER: (a) the hand-on rests on the order measured (the client fires its recovery event on a zero-delay timer
+once the session is saved, before the store's tier, which waits on a profile read): 20 of 20 repeats; the reader may
+measure it under a slower profile answer. (b) Unit 2's "nowhere else" arm reads the pop-up's three forms at their
+addresses; its other states (the forgot flow's question and sent steps) are covered by the selector's scope, not by a case.
+
+### FOR THE OWNER (SIGNIN 17), old beside new, one sentence each: his to strike
+
+- The Account page's "Reset via email instead": OLD, the mail's link lands on Create, signed in by the link, and never
+  asks for a new password; NEW, it asks for a new password ("Set a new password", its two fields), and once it is set
+  the person goes to sign in, as the forgot-password mail's road does.
+- New password, Verify email and Email confirmed (the pages a mail leads to): OLD, the heading and the lines of words
+  under it are set left; NEW, they stand in the middle, with the name above the heading, the confirmation lines and
+  "Back to sign in"; the fields and buttons do not move.
+No word changed. No figure, golden, snapshot, census row or stored picture moved; nothing waits for his signing.
+
+### FOR THE JOINER (SIGNIN 17), every line of a shared file
+
+- `src/AppViews.jsx` (shared): one import after `SIGNIN_ADDRESS_MODE`'s (`hasActiveRecoveryFlow` from
+  `./lib/supabase.js`); in the effect "A MEMBER AT A SIGN-IN ADDRESS GOES ON", after its first line, three comment lines
+  and one line. Nothing else.
+- `src/styles/signinSheet.css` (this lane's): one rule of five selectors, with a comment of five lines, after the
+  closing line's rule.
+- `e2e/signin-one-container.spec.js` (this lane's): two describes appended.
+- Untouched: `src/lib/auth.js`, `src/lib/supabase.js`, every page component, `src/App.jsx`, `src/copy/en.js`.
+
+### WHAT STANDS AT THIS TIP
+
+The base's own reds stand, no more: `phoneChromeFloor.census` (26 rows) and the citation walker's ARM 2 (26 rows), each
+equal line for line to the seating base's. The lane's browser arms: 94. OPTIONAL FOLLOW-UPS (named, not built): a field
+label on the short pages, if the shared controls' reader rules one; a browser arm for the forgot flow's later steps under
+the short pages' rule's scope; the arms owed when purchases open (SIGNIN 16's).
+
+SITE-PAGE SIGNIN 17 BUILT: unit 1 (the Account page's reset mail is asked for a new password: arm `021a4eeb1`, cure
+`fe05145a3`) and unit 2 (the short pages' lines stand in the middle: arm `d0f673375`, cure `5fcd1f18d`, pictures
+`3cf2f0d6d`). The close's commit is the one that carries this line.
