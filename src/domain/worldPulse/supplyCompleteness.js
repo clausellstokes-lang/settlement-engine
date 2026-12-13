@@ -22,7 +22,7 @@
  */
 
 // ENGINE STEP 7 unit 2 (a2) (ii), N-12: a value carrying a good's own id is read at the door
-import { keyedGoodId } from '../supply/listEntryGoods.js';
+import { keyedGoodId, catalogueGoodsOfEntry } from '../supply/listEntryGoods.js';
 import { deriveAllSupplyChainStates } from '../supplyChainState.js';
 
 // ── Per-snapshot memo (perf, determinism-preserving) ────────────────────────
@@ -91,7 +91,7 @@ function goodId(value) {
 function listMatchesCommodity(list, commodityId) {
   if (!commodityId) return false;
   for (const entry of list || []) {
-    if (goodId(entry) === commodityId) return true;
+    if (catalogueGoodsOfEntry(entry).some((g) => g.id === commodityId)) return true; // (a2) (i): the entry's goods, keyed
   }
   return false;
 }

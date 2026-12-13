@@ -27,7 +27,8 @@
  */
 
 import { canonExports, canonImports } from '../canonicalAccessors.js';
-import { normalizeGood } from '../region/goodsCatalog.js';
+// ENGINE STEP 7 unit 2 (a2) (i), N-7 and N-12: a list's entry is read as its goods, keyed; a handed-on id read back at the door
+import { catalogueGoodsOfEntry, catalogueEntryOfId } from '../supply/listEntryGoods.js';
 import { warFrontsInto, warFrontsFrom } from './warFrontReads.js';
 import { withImpairment, withoutEventImpairments } from '../entities/status.js';
 import {
@@ -55,7 +56,7 @@ import { settlementHasUnderways, UNDERWAYS_TUNING } from './clandestineFacet.js'
 import { advanceTradeFlowTally, settlementModalityWeight } from '../spatial/tradeFlow.js';
 
 // ── Local read-shapes (0-hole discipline: no `any`) ───────────────────────────
-/** @typedef {ReturnType<typeof normalizeGood>} CatalogGood */
+/** @typedef {ReturnType<typeof import('../region/goodsCatalog.js').normalizeGood>} CatalogGood */
 /** @typedef {{ name?: string, status?: string, impairments?: import('../entities/status.js').Impairment[] }} SupplyInstitution */
 /** @typedef {{ resource?: import('../region/goodsCatalog.js').GoodInput,
  *   dependency?: { resource?: import('../region/goodsCatalog.js').GoodInput, institution?: string },
@@ -80,6 +81,16 @@ const CRITICAL_CRITICALITY = 0.5;
 // alignment; a merchant caravan uses this steady default.)
 const SUPPLY_RISK_TOLERANCE = 0.6;
 
+/**
+ * Does a chain's good (a resource or an output, as the chain wrote it) name `goodId`, read at the door as a trade list's
+ * entry is (ENGINE STEP 8, (a2) (i); the chair's ruling of 07:33 UTC): its goods keyed, never a loose match.
+ * @param {import('../region/goodsCatalog.js').GoodInput | undefined} value @param {string} goodId @returns {boolean}
+ */
+function chainReadNames(value, goodId) {
+  if (value == null) return false;
+  return catalogueGoodsOfEntry(value).some((g) => g.id === goodId);
+}
+
 /** @param {NonNullable<CatalogGood>} good @returns {boolean} */
 function isShippableInput(good) {
   return good.kind === 'good' && !NON_SHIPPED_CATEGORIES.has(String(good.category));
@@ -98,10 +109,11 @@ export function buildProducerIndex(snapshot) {
   for (const item of snapshot?.settlements || []) {
     const id = String(item.id);
     for (const label of canonExports(item.settlement) || []) {
-      const g = normalizeGood(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (label));
-      if (!g || !isShippableInput(g)) continue;
-      const list = producers.get(g.id) || (producers.set(g.id, []), producers.get(g.id));
-      if (list && !list.includes(id)) list.push(id);
+      for (const g of catalogueGoodsOfEntry(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (label))) {
+        if (!isShippableInput(g)) continue;
+        const list = producers.get(g.id) || (producers.set(g.id, []), producers.get(g.id));
+        if (list && !list.includes(id)) list.push(id);
+      }
     }
   }
   for (const list of producers.values()) list.sort();
@@ -121,9 +133,8 @@ export function resolveConsumingInstitution(settlement, goodId) {
   const chains = settlement?.economicState?.activeChains || [];
   const institutions = settlement?.institutions || [];
   for (const chain of chains) {
-    const rid = normalizeGood(chain?.resource)?.id;
-    const did = normalizeGood(chain?.dependency?.resource)?.id;
-    if (rid !== goodId && did !== goodId) continue;
+    // (a2) (i), the chair's ruling of 07:33 UTC: a chain's goods are read at the door, as the link's keyed input is
+    if (!chainReadNames(chain?.resource, goodId) && !chainReadNames(chain?.dependency?.resource, goodId)) continue;
     const processor = String((chain?.processingInstitutions || [])[0] || chain?.dependency?.institution || '');
     if (!processor) continue;
     const needle = processor.toLowerCase();
@@ -157,9 +168,8 @@ export function deriveConsumingLinks(settlement, settlementId, producers, digest
   /** @type {SupplyLink[]} */
   const links = [];
   const seen = new Set();
-  for (const label of canonImports(settlement) || []) {
-    const g = normalizeGood(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (label));
-    if (!g || !isShippableInput(g) || seen.has(g.id)) continue;
+  for (const g of canonImports(settlement)?.flatMap((label) => catalogueGoodsOfEntry(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (label))) || []) {
+    if (!isShippableInput(g) || seen.has(g.id)) continue;
     seen.add(g.id);
     const producerIds = (producers.get(g.id) || []).filter((pid) => pid !== settlementId);
     if (!producerIds.length) continue; // nobody else produces it → local/self-sufficient
@@ -353,9 +363,9 @@ export function countProducingChains(settlement, goodId) {
   for (const chain of chains) {
     let makes = false;
     for (const output of /** @type {string[]} */ (/** @type {{ outputs?: string[] }} */ (chain)?.outputs || [])) {
-      if (normalizeGood(output)?.id === goodId) { makes = true; break; }
+      if (chainReadNames(output, goodId)) { makes = true; break; }
     }
-    if (!makes && /** @type {{ exportable?: boolean }} */ (chain)?.exportable && normalizeGood(chain?.resource)?.id === goodId) makes = true;
+    if (!makes && /** @type {{ exportable?: boolean }} */ (chain)?.exportable && chainReadNames(chain?.resource, goodId)) makes = true;
     if (makes) n += 1;
   }
   return n;
@@ -377,13 +387,14 @@ export function buildProducers(snapshot, localSettlements) {
     const settlement = localSettlements.get(sid) || item.settlement;
     if (!settlement) continue;
     for (const label of canonExports(settlement) || []) {
-      const g = normalizeGood(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (label));
-      if (!g || !isShippableInput(g)) continue;
-      const pk = `${sid}:${g.id}`;
-      if (seen.has(pk)) continue;
-      seen.add(pk);
-      const rate = productionRateFor({ producingChainCount: countProducingChains(settlement, g.id) });
-      producers.push({ settlementId: sid, good: g.id, rate, cap: originStockCap(rate) });
+      for (const g of catalogueGoodsOfEntry(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (label))) {
+        if (!isShippableInput(g)) continue;
+        const pk = `${sid}:${g.id}`;
+        if (seen.has(pk)) continue;
+        seen.add(pk);
+        const rate = productionRateFor({ producingChainCount: countProducingChains(settlement, g.id) });
+        producers.push({ settlementId: sid, good: g.id, rate, cap: originStockCap(rate) });
+      }
     }
   }
   return producers;
@@ -723,7 +734,7 @@ function buildSmuggleContext({ worldState, itemById, localSettlements }) {
   const contrabandCatMemo = new Map();
   const contrabandCatOf = (/** @type {string} */ goodId) => {
     if (contrabandCatMemo.has(goodId)) return /** @type {string|null} */ (contrabandCatMemo.get(goodId));
-    const cat = String(normalizeGood(goodId)?.category || 'other');
+    const cat = String(catalogueEntryOfId(goodId)?.category || 'other');
     const c = contrabandCategoryOf(cat, goodId);
     contrabandCatMemo.set(goodId, c);
     return c;
@@ -755,7 +766,7 @@ function buildSmuggleContext({ worldState, itemById, localSettlements }) {
       category: contrabandCatOf(String(goodId)), gateVector: cultureOf(String(gateId)), originVector: cultureOf(String(originId)),
     }),
     // The resistance category: the contraband category (slaves/military/…) or the catalog category.
-    categoryOf: (goodId) => contrabandCatOf(String(goodId)) || String(normalizeGood(goodId)?.category || 'other'),
+    categoryOf: (goodId) => contrabandCatOf(String(goodId)) || String(catalogueEntryOfId(goodId)?.category || 'other'),
   };
 }
 

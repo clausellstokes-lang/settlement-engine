@@ -16,7 +16,7 @@
  */
 import { SUPPLY_GOODS } from '../../data/supplyGoods.js';
 import { GOOD_BUCKETS } from '../../data/goodBuckets.js';
-import { goodsOfListName } from './supplyLaws.js';
+import { goodsOfListName, TRAILING_MARKS } from './supplyLaws.js';
 import { normalizeGood } from '../region/goodsCatalog.js';
 
 /** @typedef {import('../region/goodsCatalog.js').GoodInput} GoodInput */
@@ -94,6 +94,23 @@ export function goodWordOfId(id) {
 }
 
 /**
+ * The goods' table's keys an entry names, its trailing marks peeled however many it carries (ENGINE STEP 9, (a2) (i);
+ * N-19 point 5 (d), a (B)): an export marked "(transit)" and then "(taxed by occupation)" is its good, as the same entry
+ * with one mark is. Null where the entry names no good.
+ * @param {string} name @returns {readonly string[] | null}
+ */
+function goodsOfEntryName(name) {
+  let s = name;
+  for (;;) {
+    const goods = goodsOfListName(s);
+    if (goods) return goods;
+    const m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(s);
+    if (!m || !TRAILING_MARKS.includes(m[2].trim().toLowerCase())) return null;
+    s = m[1];
+  }
+}
+
+/**
  * The catalogue's goods an entry of a trade list means: one per good it names, keyed, in the order the goods' table
  * resolves them, no id twice; an entry that names no good, as the catalogue reads it today.
  * @param {GoodInput} value @returns {EntryGood[]}
@@ -101,7 +118,7 @@ export function goodWordOfId(id) {
 export function catalogueGoodsOfEntry(value) {
   const own = ownGoodOf(value);
   if (own) return [own];
-  const goods = typeof value === 'string' ? goodsOfListName(value) : null;
+  const goods = typeof value === 'string' ? goodsOfEntryName(value) : null;
   if (!goods) {
     const good = normalizeGood(value);
     return good ? [good] : [];

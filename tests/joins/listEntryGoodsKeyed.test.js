@@ -126,3 +126,64 @@ describe('(a2) (iii): the four sentences of supplyWebWarfare print a good\'s own
     expect(src).not.toMatch(/\$\{[^}]*\.input\}/);
   });
 });
+
+describe('(a2) (i): the world pulse\'s other readers and the regional state read a list\'s entry as its goods, keyed (N-7, N-12)', () => {
+  const town = (/** @type {string} */ id, /** @type {string[]} */ ex, /** @type {string[]} */ im = []) => ({ id, name: id, economicState: { primaryExports: ex, primaryImports: im } });
+  test('the kernel: "Metal tools" is produced as tools, not iron (buildProducerIndex, buildProducers)', async () => {
+    const { buildProducerIndex, buildProducers } = await import('../../src/domain/worldPulse/supplyKernel.js');
+    const snapshot = { settlements: [{ id: 'a', settlement: town('a', ['Metal tools']) }] };
+    expect([...buildProducerIndex(snapshot).keys()]).toEqual(['supply.tools']);
+    expect(buildProducers(snapshot, new Map()).map((p) => p.good)).toEqual(['supply.tools']);
+  });
+  test('supplyCompleteness: a seller of "Raw hides" supplies raw hides', () => {
+    const snapshot = { settlements: [], byId: new Map([['s', { id: 's', settlement: town('s', ['Raw hides']) }]]) };
+    expect(supplyCompleteness(snapshot, 's', 'supply.raw_hides')).toBeGreaterThan(0);
+  });
+  test('the reagents: "Medicinal herbs" sold is herbs, not a medical service (reagentExportsOf)', async () => {
+    const { reagentExportsOf } = await import('../../src/domain/worldPulse/magicSubstitutionReagents.js');
+    expect([...reagentExportsOf(town('x', ['Medicinal herbs']))]).toEqual(['supply.herbs']);
+  });
+  test('the belief\'s ground truth: "Medicinal herbs" bought is a raw material, not a service (scarcityGroundTruth)', async () => {
+    const { scarcityGroundTruth } = await import('../../src/domain/worldPulse/beliefAxisSubjects.js');
+    expect(scarcityGroundTruth(town('y', [], ['Medicinal herbs']))).toEqual({ raw_material: 'pinched' });
+  });
+  test('the regional state: its exports and imports are keyed (deriveRegionalState)', async () => {
+    const { deriveRegionalState } = await import('../../src/domain/region/deriveRegionalState.js');
+    const state = deriveRegionalState(town('z', ['Metal tools'], ['Raw hides']));
+    expect([state.exports.map((g) => g.id), state.imports.map((g) => g.id)]).toEqual([['supply.tools'], ['supply.raw_hides']]);
+  });
+  test('discovery: a node good carrying its own id is matched by it, never re-read by its label (discoverDependencyCandidates)', async () => {
+    const { discoverDependencyCandidates } = await import('../../src/domain/region/discoverDependencyCandidates.js');
+    const found = discoverDependencyCandidates(town('p', ['Raw hides']), town('q', [], ['Raw hides']));
+    expect(found.map((c) => [c.type, (c.goods || []).map((g) => g.id)])).toEqual([['trade_dependency', ['supply.raw_hides']], ['export_market', ['supply.raw_hides']]]);
+  });
+  test('the routes: a shipment\'s own id is its good (goodsTraversals)', async () => {
+    const { goodsTraversals } = await import('../../src/domain/worldPulse/routeNetworkFlows.js');
+    const ids = new Set(['a', 'b']);
+    const out = goodsTraversals({ worldState: { spatialLedgers: { supplyShipments: { k: { sourceId: 'a', settlementId: 'b', input: 'supply.raw_hides', starving: true } } } }, index: /** @type {never} */ ({ memberIds: ids, importsOf: new Map(), exportsOf: new Map() }), memberIds: ids, partnersOf: new Map() });
+    expect(out.map((t) => t.good)).toEqual(['supply.raw_hides']);
+  });
+  test('the kernel\'s chain reads: a chain making "Metal tools" is a producing chain of tools, and its rate follows (countProducingChains, buildProducers; the chair\'s ruling of 07:33 UTC)', async () => {
+    const { countProducingChains, buildProducers } = await import('../../src/domain/worldPulse/supplyKernel.js');
+    const { productionRateFor } = await import('../../src/domain/spatial/commodityFlow.js');
+    const settlement = { ...town('a', ['Metal tools']), economicState: { primaryExports: ['Metal tools'], activeChains: [{ outputs: ['Metal tools'] }] } };
+    expect(countProducingChains(/** @type {never} */ (settlement), 'supply.tools')).toBe(1);
+    expect(buildProducers({ settlements: [{ id: 'a', settlement: /** @type {never} */ (settlement) }] }, new Map()).map((p) => [p.good, p.rate])).toEqual([['supply.tools', productionRateFor({ producingChainCount: 1 })]]);
+  });
+  test('the kernel\'s chain reads: a link for raw hides finds the tannery whose chain takes them (resolveConsumingInstitution)', async () => {
+    const { resolveConsumingInstitution } = await import('../../src/domain/worldPulse/supplyKernel.js');
+    const settlement = { institutions: [{ name: 'Tannery' }], economicState: { primaryImports: ['Raw hides'], activeChains: [{ resource: 'Raw hides', processingInstitutions: ['Tannery'] }] } };
+    expect(resolveConsumingInstitution(/** @type {never} */ (settlement), 'supply.raw_hides')).toBe('Tannery');
+  });
+  test('the door peels every trailing mark: an export marked "(transit) (taxed by occupation)" is its good (N-19 point 5 (d), a (B))', () => {
+    expect(ids('Contraband goods (transit) (taxed by occupation)')).toEqual(['supply.contraband']);
+    expect(ids('Iron ore (transit) (taxed by occupation)')).toEqual(['iron']);
+  });
+  test('the kernel\'s chain reads: a chain making "Contraband goods" is a producing chain of the export "Contraband goods (transit) (taxed by occupation)", and its rate follows (N-19 point 5 (d), a (B))', async () => {
+    const { buildProducers } = await import('../../src/domain/worldPulse/supplyKernel.js');
+    const { productionRateFor } = await import('../../src/domain/spatial/commodityFlow.js');
+    const entry = 'Contraband goods (transit) (taxed by occupation)';
+    const settlement = { ...town('a', [entry]), economicState: { primaryExports: [entry], activeChains: [{ outputs: ['Contraband goods'] }] } };
+    expect(buildProducers({ settlements: [{ id: 'a', settlement: /** @type {never} */ (settlement) }] }, new Map()).map((p) => [p.good, p.rate])).toEqual([['supply.contraband', productionRateFor({ producingChainCount: 1 })]]);
+  });
+});

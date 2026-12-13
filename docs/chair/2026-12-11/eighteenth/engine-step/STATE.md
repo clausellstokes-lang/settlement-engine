@@ -1,3 +1,159 @@
+# ENGINE STEP 9
+
+`git rev-parse HEAD` at seating: `077fbe38eb1cc795bde1e6732e570db6dc86a412`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; no fast-forward needed).
+
+A builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the engine step's ninth sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-9.txt` on the record (its sha256 `c92b20f8...abead0` equal to the seating message's; its first paragraph ends "written 07:58 UTC on 2026-12-13)"), read with `COMMON-NINETEENTH.md`, N-19 point 5 word for word, N-7 and N-16 point 6, the record at `0d2bfc9ad1`. The seating message is held. Every time below is from `date -u`, on 2026-12-13.
+
+## THE BASE (sent to the chair at 08:14 UTC; it asked nothing)
+
+| Item | Read |
+|---|---|
+| Lane by name | `077fbe38eb`, clean |
+| The 25 files and the arm (26 files, by name) | 1,107 passed, 14 failed: writerReach 9, observedShapeReaders 5, no other |
+| Failure titles by md5 (THE FORM, ENGINE STEP 7's THE BASE) | writerReach `88bdbb35081b5be7d1cd024fd2944d1d`; observedShapeReaders `926ae756b1955b015bf3a44609ffb922`: both equal |
+| writerReach by the report door | judged 12,835, LIT-NAME 10,715, DARK 1,410; 22 lines, md5 `16d32cc0dcb8a117dc696bb4c902d22e` equal |
+| Ratchet; strict; lint | 167 (167); 1113 (1113); 0 errors (40 warnings) |
+
+NAMED, AS N-20 POINT 8 (d) RULES (the record at `25d454bdc7`, read before this commit): `validate:packets` is red at the join base on every lane cut from it, this one among them (the packet manifest's DOM-3 row against `src/copy/pricingPage.js`). THE JOIN BASE'S, a joiner's unit; not this seat's to repair, and not run by it. No equal head is pushed.
+
+## THE RESIDUE, TRACED BY EXECUTION AND CLASSED (N-19 point 5 (d)): ONE (B), CURED INSIDE (i); EVERY OTHER PAIR (A)
+
+THE TRACE (`tools/u6-a2-i-residue.mjs`, `data/u6-a2-i-residue.md`): the 720 in 120 pools of six, the tip beside the switched tree; for every producer counting fewer chains keyed, each chain the tip counted and the keyed read does not (A LENT CHAIN), with the written good that made the tip count it (an output, or an exportable chain's resource), its loose id and its keyed ids. Run on the switched draft first (515 fewer, 295 more, 4 links lost, 79 found: equal to ENGINE STEP 8's measure), and again on the cured tree.
+
+THE (B): r2r-thorp-1 exports "Contraband goods (transit) (taxed by occupation)". The goods' table keys "Contraband goods" (`supply.contraband`), and the door reads one trailing mark ("Contraband goods (transit)" is `supply.contraband` in 4 towns), but `goodsOfListName` peels ONE mark, so with two the door handed the entry to today's loose reading, `iron`. Its Local fence chain writes "Contraband goods", keyed `supply.contraband`: the chain's written good IS the good asked for, in a wording the door drops. CURED INSIDE (i), in the door (`supply/listEntryGoods.js :: goodsOfEntryName`, used by `catalogueGoodsOfEntry`): every trailing mark of `TRAILING_MARKS` is peeled, however many. Red first 2 of 29 (`ids('Contraband goods (transit) (taxed by occupation)')` was `['iron']`; the kernel's producer was `['iron', 3]` where `['supply.contraband', 6]` is owed); green 29 of 29; THE PLANT (the door back on `goodsOfListName`): red 2; restored, sha256 `ab49a5460544` equal. THE MEASURE AGAIN (`data/u6-a2-i-chains-cured.md`, `data/u6-a2-i-residue.md`): 515 fewer (more 295), 4 links lost (79 found): unchanged in count, since r2r-thorp-1's producer still counts fewer (3 to 2, the Foraged goods chain lent by the loose match), now under the pair `iron -> supply.contraband`; it counts 2 chains (rate 12) where the draft counted 0 (rate 3). In the 720 it is the one entry with two marks.
+
+| Pair (tip id -> keyed id), the cured tree | Producers | Class | The written goods of the lent chains (keyed ids), by the trace |
+|---|---|---|---|
+| arcane_reagents -> arcane_reagents | 113 | (A) | "Magical entertainment" (`supply.entertainment`, 84 towns), "Magical identification" (`arcane_services`, 73): services of their own, never reagents |
+| fuel -> supply.sacred_wood | 106 | (A) | "Peat fuel", "Managed woodland", "Coal", "Fuel wood", "Charcoal": all `fuel`; sacred wood is a good of its own (named in N-19 point 5 (d)) |
+| iron -> iron | 65 | (A) | "Contraband goods", "Baked goods" (`provisions`), "Foraged goods", "Goods storage" (`transport_services`), "Basket goods", "Caravan trade goods", "Extraplanar goods": each its own good; the tip folded "goods" into iron. Before the cure this pair held the one (B) above |
+| alchemical_goods -> arcane_reagents | 59 | (A) | "Alchemical trade (potions, reagents)" names two goods; the Apothecary's "Potions and elixirs" is `alchemical_goods` and still counts for it; the entry's new `arcane_reagents` producer has no chain (named in N-19 point 5 (d)) |
+| arms -> arms | 45 | (A) | "Weapons training" (`education_services`), "Weapon enchantment" (`arcane_services`) |
+| iron -> supply.precious_metals | 29 | (A) | "Iron ore deposits", "Refined iron ingots", "Pig iron", "Iron ore" (`iron`), and the "goods" family: none is precious metals (named in N-19 point 5 (d)) |
+| arcane_reagents -> supply.planar_access | 24 | (A) | identification and entertainment, as above |
+| timber -> timber | 19 | (A) | "Ship construction" (`supply.building`) |
+| iron -> supply.extraplanar_goods | 14 | (A) | the iron goods, the "goods" family, "Precious metals" (`supply.precious_metals`) |
+| iron -> supply.trade_goods | 13 | (A) | "Goods storage" (`transport_services`), the iron goods, the "goods" family |
+| furs -> furs | 10 | (A) | "Tailored garments" (`textiles`) |
+| arcane_reagents -> supply.rare_texts | 10 | (A) | entertainment, identification, "Alchemical reagents" (`arcane_reagents`) |
+| iron -> supply.contraband | 5 | (A) | "Baked goods", "Foraged goods", "Iron ore deposits" |
+| textiles -> luxury_goods | 2 | (A) | "Dyed cloth", "Fine textiles", "Finished clothing" (`textiles`), lent to "Raw gemstones" |
+| textiles -> textiles | 1 | (A) | "Raw gemstones" (`luxury_goods`), lent to "Raw wool" |
+| LINKS: iron -> supply.precious_metals | 2 | (A) | "Precious metals (local gold and silver veins exhausted)" found its Specialized metalworkers through "Iron ore deposits" (`iron`) |
+| LINKS: stone -> luxury_goods | 2 | (A) | "Luxury materials" found its Post relay station through the dependency "Paper materials" of the Sage's quarter, read loose as `stone` (keyed `supply.paper_materials`) |
+
+NO PAIR IS NEITHER. NAMED, NOT BUILT (optional follow-ups, for the chair to place): (1) `supplyLaws.js :: goodsOfListName` itself peels one mark, so the supply account reads a doubled-mark entry as unresolved (law 12): older than this lane, untouched by (i). (2) A chain's resource "Precious metal veins" (the Jeweller's and the Specialized metalworkers' luxury chains) is keyed `custom.precious_metal_veins` and read as precious metals by neither tree: no move, the catalogue's question.
+
+ONE WORKED EXAMPLE OF EACH OTHER KIND (`data/u6-a2-i-residue.md`, its last three sections): A LINK LOST: r2r-metropolis-46, "Luxury materials", as the table. A LINK FOUND: r2r-city-12 imports "Herbs" (tip `arcane_reagents`, keyed `supply.herbs`); the tip found no institution; keyed, the Alchemist quarter, whose alchemy chain's dependency "Herbs + metals" reads keyed as `supply.herbs` and `iron` (the tip read it loose as `iron`). A PRODUCER COUNTING MORE: r2r-town-47 exports "Quality tools and weapons" (tip `custom.quality_tools_and_weapons`, 0 chains, rate 3; keyed `arms`, 1 chain, rate 6), the Craft guilds' bowyer chain making "Bows and crossbows".
+
+## THE CHAINS THE LOOSE MATCH LENT (N-19 point 5 (e))
+
+Every producer (a town's export entry, read keyed) that now holds NO chain for a good its own row says it makes, by the lent chain's house and written good, with its towns and its rate, tip to keyed (the cured tree; `data/u6-a2-i-residue.md`). Whether such a producer is owed a chain of its own is the catalogue's question: a unit of its own after (a2) is signed, ruled pair by pair on this table. Not cured in (i).
+
+| Keyed good | Entry | The lent chain (house: written good) | Towns | Rate, tip to keyed (producers) |
+|---|---|---|---|---|
+| arcane_reagents | "Ritual components" | Theater: "Magical entertainment" | 51 | 6 to 3 (12); 12 to 3 (39) |
+| supply.sacred_wood | "Sacred wood" | Charcoal burner: "Coal", "Peat fuel" | 40 | 12 to 3 (16); 24 to 3 (6); 6 to 3 (7); 18 to 3 (8); 30 to 3 (3) |
+| supply.sacred_wood | "Sacred wood" | Craft guilds (5-15): "Managed woodland" | 36 | 12 to 3 (9); 6 to 3 (4); 24 to 3 (8); 18 to 3 (13); 30 to 3 (2) |
+| supply.sacred_wood | "Sacred wood" | Sawmill: "Managed woodland" | 33 | 6 to 3 (2); 12 to 3 (10); 24 to 3 (7); 18 to 3 (11); 30 to 3 (3) |
+| supply.sacred_wood | "Sacred wood" | Chandler: "Peat fuel" | 30 | 6 to 3 (13); 12 to 3 (6); 30 to 3 (2); 24 to 3 (4); 18 to 3 (5) |
+| supply.planar_access | "Planar trade access" | Mages' district: "Magical identification" | 24 | 12 to 3 (24) |
+| supply.planar_access | "Planar trade access" | Theater: "Magical entertainment" | 24 | 12 to 3 (24) |
+| arcane_reagents | "Ritual components" | Wizard's tower: "Magical identification" | 22 | 6 to 3 (10); 12 to 3 (12) |
+| arcane_reagents | "Ritual components" | Mages' district: "Magical identification" | 19 | 12 to 3 (19) |
+| arcane_reagents | "Ritual components" | Mages' guild: "Magical identification" | 17 | 12 to 3 (12); 6 to 3 (5) |
+| arcane_reagents | "Alchemical reagents" | Theater: "Magical entertainment" | 15 | 6 to 3 (5); 12 to 3 (10) |
+| supply.sacred_wood | "Sacred wood" | Charcoal burner: "Coal" | 13 | 12 to 3 (7); 24 to 3 (2); 30 to 3 (2); 18 to 3 (2) |
+| arcane_reagents | "Ritual components" | Traveling performers: "Magical entertainment" | 11 | 6 to 3 (11) |
+| supply.sacred_wood | "Sacred wood" | Merchant guilds (3-8): "Peat fuel" | 8 | 6 to 3 (7); 24 to 3 (1) |
+| supply.rare_texts | "Rare texts" | Theater: "Magical entertainment" | 8 | 12 to 3 (7); 6 to 3 (1) |
+| arcane_reagents | "Alchemical reagents" | Wizard's tower: "Magical identification" | 7 | 12 to 3 (6); 6 to 3 (1) |
+| supply.precious_metals | "Precious metals" | Subsistence farming: "Foraged goods" | 6 | 6 to 3 (2); 24 to 3 (2); 12 to 3 (2) |
+| arcane_reagents | "Alchemical reagents" | Mages' guild: "Magical identification" | 6 | 12 to 3 (5); 6 to 3 (1) |
+| supply.sacred_wood | "Sacred wood" | Carpenters (5-15): "Managed woodland" | 5 | 12 to 3 (2); 24 to 3 (2); 18 to 3 (1) |
+| supply.sacred_wood | "Sacred wood" | River boatyard: "Managed woodland" | 5 | 18 to 3 (3); 24 to 3 (2) |
+| supply.sacred_wood | "Sacred wood" | Barge and river transport company: "Managed woodland" | 5 | 24 to 3 (3); 30 to 3 (2) |
+| arcane_reagents | "Ritual components" | Bardic college: "Magical entertainment" | 5 | 6 to 3 (1); 12 to 3 (4) |
+| supply.sacred_wood | "Sacred wood" | Bowyer & fletcher: "Managed woodland" | 4 | 12 to 3 (4) |
+| supply.sacred_wood | "Sacred wood" | Carpenter: "Managed woodland" | 4 | 12 to 3 (2); 6 to 3 (2) |
+| supply.sacred_wood | "Sacred wood" | Peat cutter: "Coal" | 4 | 12 to 3 (4) |
+| supply.sacred_wood | "Sacred wood" | Sawmill: "Fuel wood", "Charcoal" | 4 | 12 to 3 (1); 24 to 3 (1); 30 to 3 (1); 18 to 3 (1) |
+| supply.sacred_wood | "Sacred wood" | Peat cutter: "Peat fuel" | 3 | 6 to 3 (3) |
+| supply.precious_metals | "Precious metals" | Mill: "Baked goods" | 3 | 24 to 3 (2); 12 to 3 (1) |
+| supply.sacred_wood | "Sacred wood" | Peat cutter: "Coal", "Peat fuel" | 3 | 6 to 3 (1); 12 to 3 (2) |
+| supply.sacred_wood | "Sacred wood" | Thatcher: "Managed woodland" | 3 | 6 to 3 (2); 12 to 3 (1) |
+| supply.sacred_wood | "Sacred wood" | Ropemaker: "Peat fuel" | 3 | 18 to 3 (1); 6 to 3 (1); 12 to 3 (1) |
+| supply.rare_texts | "Rare texts" | Wizard's tower: "Magical identification" | 3 | 12 to 3 (3) |
+| supply.rare_texts | "Rare texts" | Mages' district: "Magical identification" | 3 | 12 to 3 (3) |
+| supply.precious_metals | "Precious metals" | Mine (open cast): "Iron ore deposits" | 2 | 24 to 3 (2) |
+| supply.precious_metals | "Precious metals" | Mine (open cast): "Iron ore" | 2 | 24 to 3 (2) |
+| supply.rare_texts | "Rare texts" | Bardic college: "Magical entertainment" | 2 | 12 to 3 (1); 6 to 3 (1) |
+| arcane_reagents | "Alchemical reagents (taxed by occupation)" | Mages' guild: "Magical identification" | 2 | 6 to 3 (1); 12 to 3 (1) |
+| luxury_goods | "Raw gemstones" | Tailor's guild: "Dyed cloth", "Fine textiles" | 2 | 12 to 3 (2) |
+| luxury_goods | "Raw gemstones" | Tailor: "Finished clothing", "Dyed cloth" | 2 | 12 to 3 (2) |
+| supply.sacred_wood | "Sacred wood" | Carpenter (part-time): "Managed woodland" | 1 | 6 to 3 (1) |
+| supply.sacred_wood | "Sacred wood" | Thatcher: "Peat fuel" | 1 | 6 to 3 (1) |
+| supply.sacred_wood | "Sacred wood" | Fishmonger: "Peat fuel" | 1 | 6 to 3 (1) |
+| arcane_reagents | "Alchemical reagents" | Traveling performers: "Magical entertainment" | 1 | 6 to 3 (1) |
+| supply.rare_texts | "Rare texts" | Mages' guild: "Magical identification" | 1 | 12 to 3 (1) |
+| supply.rare_texts | "Rare texts" | Alchemist: "Alchemical reagents" | 1 | 12 to 3 (1) |
+| arcane_reagents | "Alchemical reagents" | Bardic college: "Magical entertainment" | 1 | 12 to 3 (1) |
+| supply.sacred_wood | "Sacred wood (taxed by occupation)" | Craft guilds (5-15): "Managed woodland" | 1 | 18 to 3 (1) |
+| supply.sacred_wood | "Sacred wood (taxed by occupation)" | Carpenters (5-15): "Managed woodland" | 1 | 18 to 3 (1) |
+| supply.sacred_wood | "Sacred wood (taxed by occupation)" | Merchant guilds (3-8): "Peat fuel" | 1 | 18 to 3 (1) |
+| arcane_reagents | "Ritual components (taxed by occupation)" | Theater: "Magical entertainment" | 1 | 6 to 3 (1) |
+| arcane_reagents | "Alchemical reagents (taxed by occupation)" | Theater: "Magical entertainment" | 1 | 12 to 3 (1) |
+| supply.precious_metals | "Precious metals" | Peat cutter: "Basket goods" | 1 | 12 to 3 (1) |
+| supply.sacred_wood | "Sacred wood" | Charcoal burner: "Fuel wood", "Charcoal" | 1 | 12 to 3 (1) |
+| supply.precious_metals | "Precious metals" | Blacksmiths (3-10): "Iron ore deposits" | 1 | 24 to 3 (1) |
+| supply.precious_metals | "Precious metals" | Blacksmith: "Iron ore deposits" | 1 | 24 to 3 (1) |
+| supply.precious_metals | "Precious metals" | Smelter: "Refined iron ingots", "Pig iron" | 1 | 24 to 3 (1) |
+| supply.precious_metals | "Precious metals" | Charcoal burner: "Iron ore deposits" | 1 | 24 to 3 (1) |
+
+## THE MOVE OF writerReach SIGNED BY IDENTITY, SHOWN BY EXECUTION (the ruling of 07:33 UTC, point (3)): NOTHING UNEXPLAINED
+
+THE TOOL (`tools/u6-a2-i-pairing.mjs`, `data/u6-a2-i-pairing.md`; the walker itself run as it is, no copy instrumented): each tree's own `✗` lines by the report door; each tree's own observed corpus (`buildObservedCorpus`, the walker's corpus), whose executed paths name the FIELD of every identity; the corpus's sixteen towns (`osr000` to `osr015`, CONFIGS by SEEDS in the corpus's order) born again, so that every line keyed per good is traced to the town's own export or import entry, its tip id beside its keyed ids. The line by line move: `data/u6-a2-i-cured-writer-reach.md` (3 gone, 138 new).
+
+| Item | Read |
+|---|---|
+| THE FIELDS (the writers) | Every line keyed per good is a key of `worldState.spatialLedgers.commodityStocks[<town>]`, written by `spatial/commodityFlow.js :: advanceCommodityFlow` (`setStock`) for each producer's good (`supplyKernel :: buildProducers`, the export entries) and each consuming link's good (`supplyKernel :: deriveConsumingLinks`, the import entries). The others: `spatialLedgers.upswing.boom[<town>]` (`throughput`, `prosperityAccrued`), written by `worldPulse/upswingKernel.js` (the boom record, `nextBoom[id]`); `spatialLedgers.npcGrowth[<npc>].proud`, written by `worldPulse/npcGrowthKernel.js` (an active boom grows `proud`). Each field is written at the tip; each key is banked on another object (`arms on osr000`, `textiles on osr000`, `throughput on osr002`, `prosperityAccrued on osr002`, `proud on npcGrowth`). NO NEW KIND |
+| (a) THE PAIRING | 61 new DARK lines keyed per good (57 `supply.`; `arms` 3 and `textiles` 1 are catalogue ids keyed anew: "Replacement arms and basic equipment" was `custom.replacement_arms_and_basic_equipment`, "Incense, ritual oil, and vestment materials" names `textiles`). 29 are paired with the gone or stale line of the same town's same entry (the entry's tip id beside its keyed id: `custom.alum` to `supply.alum` and the like) |
+| (a) UNPAIRED NEW LINES, 32, each with its entry and cause | 29: the entry's tip key left the same record and gave no line, so at the tip it was LIT or LIT-NAME (the walker gives a line to every DARK identity, unregistered or banked, that leaves): "Incense and votive candles" 6, "Fish oil" 3 (tip `fish`), "Healing waters (bottled)" 3 (`medical_services`), "Medicinal herbs" 3, "Mineral salts" 3 (`fish`), "Scholarly services (research access, rare texts)" 3 (`financial_services`), "Ritual wood and herbs" 3, "Reeds, peat, and marsh herbs" 1, "Replacement arms and basic equipment" 3, "Incense, ritual oil, and vestment materials" 1 (`textiles`). 3: "Sacred wood" (tip `fuel`), whose tip key `fuel` is still written there by "Coal and fuel (local seams exhausted)" |
+| (a) GONE OR STALE LINES NOT USED, 42, each with its entry | 30 keyed per good: the entry now reads as a good whose identity gives no line (LIT or LIT-NAME): `custom.wild_honey` 7 to `supply.honey`; `custom.waterborne_freight_services` 4 to `transport_services`; `custom.cultural_tourism_revenue` 3 to `supply.entertainment`; `stone` 4 (imports "Luxury materials" and "Paper materials", read loose as stone) to `luxury_goods` and `supply.paper_materials`; `custom.cavalry_mounts`, `custom.draft_horses`, `custom.fine_metalwork_and_jewelry`, `custom.fine_wool_cloth` 2 each; `custom.ale`, `custom.beer`, `custom.pass_transit_trade`, `custom.toll_revenue` 1 each. 12 are THE COURSE below: `proud` 10 on osr003's NPCs, `throughput` and `prosperityAccrued` on osr002 |
+| (b) THE OTHERS, 14 (`proud` 10, `throughput` 2, `prosperityAccrued` 2) | ONE COURSE, BY EXECUTION (`tools/u6-a2-i-course.mjs`, `data/u6-a2-i-course.md`: the corpus's own pulse world, twelve intervals in each tree): with its goods keyed, osr012's inbound trade flow at interval 12 is 6.59 where the tip's is 2.94, so osr012 BOOMS (`boom`, throughput 6.59, prosperity accrued 0.42) and its ten NPCs grow `proud` (10 new lines); at the tip osr003 boomed (throughput 3.88) with ten proud NPCs (the 10 stale lines), and with (i) it is `building` (throughput 10.28). osr006 now holds a `building` record (throughput 21.61) where osr002 held one (4.60): the 2 new lines on osr006 and the stale pair on osr002; osr012's boom is the other 2 |
+| (c) NO NEW KIND | none: every line's field is written at the tip, every `supply.` key replaces a key of the same entry on the same record |
+
+## (i) WHOLE, THE PROOFS ON THE FINAL TREE (the switch, the door's cure, and three type and lint edits)
+
+THREE EDITS AFTER THE PROOFS, NO RUNTIME CHANGE (the ratchet and strict first ran red on the draft, which was never typed on (i) before): `goodsOfEntryName`'s JSDoc returns `readonly string[] | null`; `deriveConsumingLinks`' `flatMap` casts its argument rather than typing its parameter; `supplyKernel.js`'s `normalizeGood` import (its last use taken by the switch) goes, its typedef `CatalogGood` reading it through `import()`. writerReach and every gate below were run again after them.
+
+| Step | Read |
+|---|---|
+| The arm (`tests/joins/listEntryGoodsKeyed.test.js`) | 29 of 29 (ENGINE STEP 8's 27 and the door's two). Red first and plants: ENGINE STEP 8's section (the seven readers, the chain reads) and the door's above |
+| Field proof (`data/u6-a2-i-cured-field-proof.md`); golden rows (`data/u6-a2-i-cured-golden-rows.md`) | 0 towns, 0 fields; 0 of 525 moved |
+| The signing's items (`data/u6-a2-i-cured-signing.md`, old `292af9ebaa`) | channels 5,608 to 5,293 (no longer minted: trade_dependency 281, export_market 281, trade_route 232, migration_pressure 18); A TRUE DEPENDENCY LOST: 0; discovery twice: 0 minted, 0 lost; stored channels lost: 0; (ii)'s count 5,570 of 5,570 by the old reader, 0 of 5,570 by the one reading (5,569 in the draft: the cured contraband entry is one more own id) |
+| The chain reads (`data/u6-a2-i-chains-cured.md`) | 515 fewer (more 295); 4 links lost (79 found) |
+| The 25 files and the arm | 1,118 passed, 14 failed: writerReach 9, observedShapeReaders 5; both md5 equal (`88bdbb35...`, `926ae756...`) |
+| The 49 test files naming (i)'s files or the door, this tree beside the tip | the same 8 reds by title (believedMarketsTr3 1, (ii)'s holder; negativeAssertionAnchor 2, proseNumerics 3, ruinFilterRoster 2); 946 passed beside 935 (the arm's 11). NO HOLDER MOVES WITH (i) |
+| writerReach by the report door | judged 12,858, LIT 710, LIT-NAME 10,729, DARK 1,419 (reviewable 393); 157 lines, sorted md5 `279236bc307a3f94b521069f3dc53437`. THE LANE'S HELD FIGURES FROM THIS COMMIT. NO REGISTER WRITE (the register's unit after (a2) is signed takes these with the 13, E-147 point 4 (a)) |
+| Ratchet; strict; lint | 167 (167); 1113 (1113); 0 errors (40 warnings) |
+
+FOR THE OWNER'S SIGNING (nothing signed by this seat): the holder moved by (ii), named red and not taken again: `tests/domain/believedMarketsTr3.test.js` "the belief leaf is import-pinned to the belief family and speaks no truth token" (OLD: `beliefScarcity.js` imports exactly `region/goodsCatalog.js`, `beliefAxes.js`, `beliefAxisSubjects.js`, `beliefMap.js`; NEW: those four and `supply/listEntryGoods.js`). (i) moves no holder. The figures writerReach holds, old beside new: judged 12,835 to 12,858, LIT-NAME 10,715 to 10,729, DARK 1,410 to 1,419, 22 lines to 157 (md5 `16d32cc0...` to `279236bc...`), held by `tests/lint/writerReach.walker.test.js`.
+
+## RESUME PLAN (ENGINE STEP 9; written 09:03 UTC; a successor starts here alone)
+
+PUSHED BY THIS SEAT: (i) WHOLE, the last commit of (a2), with this section (the commit that carries this line). Then (a2) WHOLE FOR SIGNING went to the chair in one message, which ends this seat's turn. THE LANE IS NOT JOINABLE UNTIL (a2) IS SIGNED. Nothing of the product is unpushed.
+
+Read COMMON-NINETEENTH, `prompts/START-ENGINE-STEP-9.txt` (and your own start file), this section whole, ENGINE STEP 8's and 7's. `npm ci`. Worktrees outside the repository with `node_modules` linked; push only from the repository's own checkout. A file list for a run is checked non-empty before the runner is called. FETCH THE RECORD FIRST: the chair's ruling on (a2)'s signing (an N entry newer than N-19 naming the engine's seat) binds before any unit below.
+
+NEXT, IN ORDER:
+1. THE CHAIR'S WORD ON (a2). Signed: the lane is joinable again. Returned: the named row is built first, red first, as the ruling words it.
+2. (a3) THE FINGERPRINT, ALONE, A MEASURE FIRST (N-7 point 4 (1) (a3)): `structuralFingerprint :: tradeGoodIdList` read through the door; how many of the 720 move; every pin or golden that holds a fingerprint, named and not taken again; and, read from the code, what reads a fingerprint and what a changed one does there. Its own message for signing.
+3. (a4) THE PRINTED PRICE LIST and (a5) THE CATEGORY BRIDGE, each asking the chair's word (ENGINE STEP 8's start file), then (b) and (c) as ENGINE STEP 6's start file orders.
+4. AFTER (a2) IS SIGNED, FOR THE CHAIR TO PLACE: the register's unit (these 157 lines with the 13, E-147 point 4 (a)); the channel's identity (N-12, 05:27 UTC point 2); THE CHAINS THE LOOSE MATCH LENT, pair by pair (N-19 point 5 (e)); and this section's two optional follow-ups (`goodsOfListName`'s one mark in the supply account; "Precious metal veins").
+
+EVERY PUSH: the 25 files and the arm (1,118 passed, 14 failed: writerReach 9, observedShapeReaders 5), both walkers' failure-title md5 (`88bdbb35...`, `926ae756...`), writerReach by the report door (judged 12,858, LIT-NAME 10,729, DARK 1,419, 157 lines, md5 `279236bc307a3f94b521069f3dc53437`), ratchet 167, strict 1113, lint 0 errors.
+
 # ENGINE STEP 8
 
 `git rev-parse HEAD` at seating: `7da60d4c71f494e91b8e12020b95bb2b8866dfb8`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; deepened, no fast-forward needed).
