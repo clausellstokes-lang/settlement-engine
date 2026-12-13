@@ -37,13 +37,24 @@ git rev-parse HEAD at seating: 36259b3661a657ab26b1bccc259ce89345b03d94
   `presumedThings.walker` 12 lines (13 at the base): its one substantive line, "Add Mill ...", is gone (N-26 point 2 (d)).
   Its twelve others stand red, as tabled.
 
+## UNIT 5, K2: THE RIVER'S SUGGESTION DOES NOT COME WHERE THE WITHHELD ROW ANSWERED IT (N-33 point 2 (c)): BUILT (`U8-UNIT5-PROOF.md`)
+
+- THE CURE: the structural validation pass hands the validator `ctx._stapleWithheld`; the river's suggestion alone reads
+  the roster as drawn (`checkStructuralValidity`'s last argument; `drawnSet` and `inDrawn` beside `expandedSet` and
+  `inExp`). Six lines in two files, each changed in place (`structuralValidator.js`'s cited lines do not move).
+- RED FIRST: the test's K2 arm red 4 of 4 at `d13c07760`, green 8 of 8; two plants red (3, 4), each file restored with
+  sha256 equal.
+- THE PROOF over the 1,245 beside K1: 32 births move, by one cause, the suggestion gone; the food record 0, the roster 0.
+  12 GOLDEN ROWS, NONE AMONG THE 49: every culture's riverside river thorp, each living on its own herds (U3's mill).
+- THE NAMED TESTS (127 files): 1725 passed, 32 failed, 33 skipped; the reds equal by name to THE BASE.
+
 ## RESUME PLAN (STAPLE BUILD 8, kept current at each push)
 
 A successor starts here alone: COMMON, its start file on the record, this section, and STAPLE BUILD 7's RESUME PLAN below
 (its points 3 to 5: set-up, the tree that withdraws nothing, the tools). The named tests are 127 files: STAPLE BUILD 7's
 126 and `stapleWithheldPageReads`.
-0. DONE AND PUSHED: the base; K1.
-1. NEXT, N-33 point 2 (l): K2, K7 and K9 at once, each red first, a commit of its own with a plant, the proof by cause
+0. DONE AND PUSHED: the base; K1 (`d13c07760`); K2.
+1. NEXT, N-33 point 2 (l): K7 and K9 at once, each red first, a commit of its own with a plant, the proof by cause
    added to `U8-UNIT5-PROOF.md`; then ONE TABLE for K3 with K4, K5, K6 and K8 (a document; its message ends the turn);
    K10's and K11's conditions read and said; the goldens once; the engine's lane only at the chair's word; the huller.
 
