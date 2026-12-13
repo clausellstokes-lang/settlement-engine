@@ -244,6 +244,17 @@ Changed print sites: `src/pdf/sections/WhoRunsThisTown.jsx`, `src/pdf/sections/P
 optional record); `src/domain/display/institutionDisplayNameShown.js` gains
 `institutionStoredNameShownIn`.
 
+THE PROOFS TO RUN AGAIN AT THE JOINING (the chair's message of 09:11 UTC, point 4), once NAMES ROWS BUILD 1's rows are
+merged into this lane: `tests/security/doorFormsWithheld.test.js`; the seam's `houseNamesSeam`, the leaf's
+`churchLinesElsewhere`, `groveCircleSixSurfaces`; the scan `houseNameCallers.scan` and `institutionLabelSeam.census`;
+unit 2's batch tests (`houseNamesPrimitives`, `houseNamesNewBatchA`, `houseNamesSummaryRoster`, `houseNamesPrintBatchA`,
+`houseNamesNewBatchC`, `houseNamesSummaryBatch`, `houseNamesCrisisBatch`: the last three plant their own table and hold
+whatever the rows are); `whoRunsThisTownDm`; both walkers; every test file that imports a moved site, each red compared
+with the base's case by case; the three push gates; and THE FIELD over the 120 births, where lines now move in the five
+and the blend by the rows alone: each moved line read against the rows' table (a moved line names a ruled cell, at a
+site that reads the door), the six and a record of no culture 0 moved, and every golden a row moves counted once for
+the chair's signing (N-23 point 6 (d)). This seat added no row to the seam's three data files; they are the rows' seat's.
+
 ## FOR THE CULTURES' LANE (NAMES BUILD 2)
 
 None.
