@@ -54,6 +54,17 @@ describe("the Germanic-inspired row's own rules", () => {
     expect(numbered).toBeGreaterThan(150); expect(numbered).toBeLessThan(250);
     expect(queens.every((n) => n === 'Adelheid')).toBe(true);
   });
+  it("THE SERVANT'S ROW WINS OVER THE SEAT'S CARD (N-43, find 1): a reeve's or a steward's face, even as the noble power's seat, bears the office about three in four and else a seat of its own, never its lord's", () => {
+    for (const [title, houseKey, office] of [['the steward', "Lord's steward", 'Meyer'], ['the overseer', "Lord's reeve", 'Schulz'], ['the reeve', "Lord's reeve", 'Schulz']]) {
+      let offices = 0; let houses = 0;
+      for (let i = 0; i < 2000; i += 1) {
+        const { name, form } = make({ id: `s${i}`, title, houseKey, noblePower: 'Feudal Stewardship', seat: 'Hohenburg', tier: 'hamlet', heldSeats: new Set(['Hohenburg']) });
+        if (form === 'office') { offices += 1; expect(readNameParts(name).second).toBe(office); }
+        if (form === 'house') { houses += 1; expect(name).not.toMatch(/Hohenburg/); }
+      }
+      expect(offices / 2000).toBeGreaterThan(0.7); expect(houses / 2000).toBeGreaterThan(0.2); expect(offices + houses).toBe(2000);
+    }
+  });
   it('a woman\'s "-in" goes on about three in ten of the bynames that take it, and never on a man', () => {
     const p = ROW.pools;
     const bare = new Set([...Object.values(p.tradeOf), ...p.trades, ...p.nicknames, ...p.dwellings, ...maker.formedCompounds(p, 'origin').map((w) => (/e$/.test(w) ? `${w}r` : `${w}er`))]);

@@ -54,8 +54,10 @@ export function standingOf(input) {
   const tier = String(input.tier || 'town');
   if (!input.veiled) {
     if (SOVEREIGN_HOUSES.includes(house)) return 'sovereign';
-    if (NOBLE_HOUSES.includes(house) || input.noblePower) return 'noble';
+    // THE SERVANT'S ROW WINS OVER THE SEAT'S CARD (N-43, find 1): a servant's house reads the servant's row even as the town's
+    // governing house of a noble power (NAME FORMS MEASURE 1 (1c)'s wiring amended by name)
     if (SERVANT_HOUSES.includes(house)) return 'servant';
+    if (NOBLE_HOUSES.includes(house) || input.noblePower) return 'noble';
   }
   if (BISHOP_TITLES.includes(title)) return 'bishop';
   if (HIGH_TITLES.includes(title)) return 'high';
@@ -202,8 +204,9 @@ export function makeName(input, rows = NAME_FORM_ROWS) {
   if (kind === 'house') {
     // a noble power's card bears its power's seat (handed); any other bearer (a knightly servant, a great house's younger
     // child) a seat of its own, keyed by its id, that no power of the town and no earlier card bears
+    // (N-43, find 1: a servant's house form bears a seat of his own even where his lord's is handed)
     const seatKey = String(input.id);
-    const seat = input.seat || seatsFor(input.culture, [seatKey], rows, input.heldSeats).get(seatKey);
+    const seat = (standing !== 'servant' && input.seat) || seatsFor(input.culture, [seatKey], rows, input.heldSeats).get(seatKey);
     return { name: whole(`${row.pools.houseParticle} ${seat}`), form };
   }
   // NO WHOLE NAME TWICE AT THE DRAW: a second pick within the form's own pool, keyed by the card's id

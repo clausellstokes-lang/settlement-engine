@@ -28,8 +28,8 @@ export const GERMANIC_TRADE_OF = Object.freeze({
   'the quarry master': 'Steinbrecher', 'the salt master': 'Salzer',
 });
 
-/** G8, THE LORD'S SERVANT: the office's name by the face's title. */
-export const GERMANIC_OFFICE_OF = Object.freeze({ 'the steward': 'Meyer', 'the reeve': 'Schulz' });
+/** G8, THE LORD'S SERVANT: the office's name by the face's title (the reeve's thorp face, "the overseer", N-43). */
+export const GERMANIC_OFFICE_OF = Object.freeze({ 'the steward': 'Meyer', 'the reeve': 'Schulz', 'the overseer': 'Schulz' });
 
 /** G1, AN INHERITED TRADE: the naming list's names of a trade or an office (NAME FORMS MEASURE 1's kinds). */
 export const GERMANIC_TRADES = Object.freeze(['Müller', 'Schmidt', 'Bauer', 'Wagner', 'Fischer', 'Weber', 'Meyer', 'Schneider',

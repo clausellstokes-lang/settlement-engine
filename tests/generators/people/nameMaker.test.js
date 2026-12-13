@@ -43,7 +43,7 @@ const ROW = {
     originPrefixes: ['Stein', 'Wald', 'Berg'], originEndings: ['bach', 'heim', 'dorf'],
     dwellings: ['Gruber', 'Berger', 'Moser', 'Steiner', 'Brandt', 'Lindner'], nicknames: ['Klein', 'Lange', 'Fuchs', 'Schwarz', 'Braun', 'Vogel', 'Kern', 'Reich'],
     officeOf: { 'the steward': 'Meyer', 'the reeve': 'Schulz' },
-    houseParticle: 'von', seatPrefixes: ['Falken', 'Hohen', 'Stein'], seatEndings: ['burg', 'stein', 'eck'],
+    houseParticle: 'von', seatPrefixes: ['Falken', 'Hohen', 'Adler'] /* no prefix equal to an ending: a compound of one word twice is not formed (N-43, find 3) */, seatEndings: ['burg', 'stein', 'eck'],
   },
   guard: { shorterThan: 4, words: ['Pilgrim', 'Honor'] },
 };
