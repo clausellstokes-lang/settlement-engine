@@ -173,7 +173,7 @@ const phraseWordIn = (entry, record, poolId = CHURCH_POOL) => {
     poolId, surface: 'culture', drawKind: 'H',
   });
   const text = drawn.line == null ? null : lineText(drawn.line);
-  return typeof text === 'string' ? cultureWordOf(drawn.line, record) ?? text : entry.lines[0].text;
+  return typeof text === 'string' ? cultureWordOf(drawn.line, /** @type {never} */ (record)) ?? text : entry.lines[0].text;
 };
 
 /**
