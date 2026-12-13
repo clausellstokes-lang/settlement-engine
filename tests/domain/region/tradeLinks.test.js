@@ -60,9 +60,12 @@ describe('deriveTradeLinks', () => {
   });
 
   it('bridges by the label’s own category when no satisfiesOf is given', () => {
+    // RE-AIMED (ENGINE STEP 6 unit 2 (a1), the chair's signing of 04:14 UTC on 2026-12-13): the old pair ("Replacement arms
+    // and basic equipment") is the good arms on both sides, keyed, so it joins by id (pinned in
+    // tests/joins/listEntryGoodsKeyed.test.js); "Leather armour" is a good of its own and still joins by the bridge alone
     const links = deriveTradeLinks(['Quality weapons and armour'], [], {
       name: 'Stonehaven', relationshipType: 'neutral',
-      primaryExports: [], primaryImports: ['Replacement arms and basic equipment'],
+      primaryExports: [], primaryImports: ['Leather armour'],
     });
     expect(links.some((l) => l.direction === 'export' && l.viaCategory)).toBe(true);
   });

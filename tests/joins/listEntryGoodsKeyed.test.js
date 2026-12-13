@@ -44,6 +44,10 @@ describe('the links follow the keyed reading', () => {
     const links = deriveTradeLinks([], ['table salt'], neighbour(['Salt', 'Fish']));
     expect(links.filter((l) => !l.viaCategory).map((l) => [l.good, l.goodId])).toEqual([['table salt', 'salt']]);
   });
+  test('"Quality weapons and armour" sold where "Replacement arms and basic equipment" is bought joins by id, arms (the holder moved, signed at 04:14 UTC)', () => {
+    const links = deriveTradeLinks(['Quality weapons and armour'], [], neighbour([], ['Replacement arms and basic equipment']));
+    expect(links.map((l) => [l.direction, l.goodId, !!l.viaCategory])).toEqual([['export', 'arms', false]]);
+  });
   test('our "Metal tools" is not the neighbour\'s iron ore', () => {
     const links = deriveTradeLinks([], ['Metal tools'], neighbour(['Iron ore']));
     expect(links.filter((l) => !l.viaCategory)).toEqual([]);
