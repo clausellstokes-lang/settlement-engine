@@ -95,6 +95,17 @@ git rev-parse HEAD at seating: 51338672964e4756e3199e828818090548390a2e
 - FOUND BESIDE IT, named, not cured: "0% of daily food need remains uncovered" prints in `r2r-village-5` and
   `r2r-village-51` (the summary re-derives and rounds the per cent; the view's floor is not its); the golden village's
   record gap 0% beside its summary's 1%.
+- Pushed `aafac7e6ac`; its table sent to the chair for its word on test (iii) at 04:17 UTC (the message does not end the
+  turn, N-5 point 5 (b)).
+
+## ORDER STEP 3, THE ENGINE STEP'S GOODS MERGED: BUILT
+
+- `c96026e7cf8e8e2a3c8f7e365c932f699c60a1bc` merged into this lane by an ordinary merge, engine into the staple lane,
+  one way, at `9858ae511`; no later engine commit. The two sides touch no common file (merge base `07f4e264dc`); ten
+  files come in: `src/data/goodBuckets.js`, `src/data/tradeListDeclarations.js`, `src/domain/display/tradeListDisplay.js`,
+  their two tests, and the engine step's STATE, data and tools.
+- Field proof over the 720 against the births of U4 again: NOTHING MOVED. The goods' tests and the staple's (6 files):
+  74 of 74.
 
 ---
 
