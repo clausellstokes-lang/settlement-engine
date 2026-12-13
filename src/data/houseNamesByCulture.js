@@ -29,7 +29,6 @@ export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
   'Parish church': Object.freeze({ east_asian: 'Temple', south_asian: 'Temple' }),
   'Almshouse': Object.freeze({ south_asian: 'Feeding house' }),
   'Mayor and council': Object.freeze({ east_asian: 'Council of ward heads', south_asian: 'Council of five' }),
-  'Democratic assembly': Object.freeze({ south_asian: 'Great assembly' }),
   'Multiple water sources': Object.freeze({ south_asian: 'Wells and tanks' }),
   'Aqueduct or water system': Object.freeze({ south_asian: 'Tanks and water channels' }),
   'Workhouse': Object.freeze({ east_asian: 'Labour house', south_asian: 'Labour house' }),
