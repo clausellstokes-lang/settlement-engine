@@ -6585,3 +6585,45 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 5. SEATED at 16:49 UTC, each on the record at `8aaa2bea1214`: DOORS 27 (`session_01FbPLbbTnq7rXqKsb1dyG1r`), S1's
     particulars by message alone; ENGINE-CURE 18 (`session_01FbPLbbnFaufzcuEWBb78Ji`). Eleven seats and the two
     helpers run, thirteen.
+
+- **N-55 THE TABS' SECOND READER CLOSED AND THE LANE'S THIRD BUILDER BRIEFED; THE LISTS' READER CLOSED; THE JOIN'S
+  MEASURE CUT DOWN (written 16:59 UTC on 2026-12-13).**
+  - 1. THE TABS. TABS CHECK 2 CLOSED `READ e9d9fd54c77a` at 16:55 UTC (its rows at `9ce4c2b8329a`, then its STATE's
+    last commit); its lane by name equal.
+    - (a) ITS ROWS, by label and word: U1 to U5, step (i), on 147 walks of its own: each STANDS. Step (ii): each
+      STANDS, every arm red at its cure's parent and green at the tip, all 12 plants red. Step (iii): U1, U3, U4 and
+      U5 STAND; U2 DOES NOT STAND. U6, the census: STANDS. U7, the maker's own page: STANDS. U8, the diff: STANDS. U9,
+      the raw id: STANDS, none of 378 ids prints. U10: DOES NOT STAND.
+    - (b) THE TWO FINDS STAY AS N-52 point 5 rules them: THE U2 STEP (iii) FIND: OPEN. U10 FIND 1: OPEN. The reader's
+      two messages FOR THE BUILDER came by message at 16:51 UTC and are in no file.
+    - (c) NOT READ, as the reader names it: a phone's width; the town's other faces and the metropolis as born; one
+      part of the U2 step (iii) find, read by code alone; the maker's own page with an AI session in the store.
+    - (d) TABS BUILD 3 IS BRIEFED (`prompts/START-TABS-BUILD-3.txt`), by pointer and by guarantee, and seated when
+      this entry is on the remote: unit 6, the U2 step (iii) find, under N-16's guarantee; unit 7, U10 find 1, under a
+      guarantee worded here: ON A READER'S PAGE THE TAB THE PAGE OPENS ON IS THE PAGE'S OWN CHOICE AND THE READER'S,
+      WHATEVER THE APP'S OWN STORE HOLDS. Each red first, the arm pushed only with its cure, signed in advance within
+      the start file's bounds. A reader of the two cures follows. THE LANE DOES NOT JOIN BEFORE THAT READ IS CLOSED
+      AND RULED.
+  - 2. THE LISTS. LISTS CHECK 2 CLOSED `READ f91673f4037f` at 16:56 UTC, at its line, 184 searches in its last turn;
+    its two helpers closed with it.
+    - (a) THE NORSE-INSPIRED WOMEN'S LIST IS FOR SIGNING: 86 read, 35 stand, 33 marked to leave, 18 not found, every
+      swap a woman found by a search. THE CHAIR READS ITS TABLE BEFORE THE CULTURES' NEXT BUILDER IS BRIEFED; it is
+      not signed here.
+    - (b) RULED: index 14 stands beside index 0, two forms of one name, each in the age's own records (N-39 point 5
+      (d)). INDEX 46 OF THE MEN'S LIST STANDS AS A GUARD'S ROW: the one bearer the reader found is a king.
+    - (c) NOT READ: the Norse-inspired halves, first in its RESUME PLAN, then the other nine cultures; a new row for
+      the halves' reader, a join that spells a famous place of the old world, is in that plan.
+  - 3. THE CULTURES' LANE stands at `36073108850d`: after its close SOUTH ASIAN BUILD 6 pinned the four holders of
+    N-53 point 4 (b) (`6ccc41056`), then closed again at 16:55 UTC. The two holders of N-54 point 4 (b) are its
+    successor's first step.
+  - 4. BASES EQUAL, each by its seat's first message: ENGINE STEP 14, STAPLE BUILD 10, ENGINE-CURE 18 (the measure's
+    table to the digit) and SERVER-VEIL CHECK 6, whose own hash run has begun.
+  - 5. THE JOIN'S MEASURE IS CUT DOWN, by a message at 16:53 UTC that interrupted its turn on purpose: its batch of 28
+    trials with tests, at about twelve minutes a trial, would have run past its line and past its use, since the
+    joiner now makes merges 2 to 5 for real. ITS ORDER FROM HERE: stop the batch; unit 4 as the merge alone, no test
+    run, onto the fifth join's tip, for the lanes not ordered and not on the trunk, and three meetings; unit 5, the
+    order it proposes; then its close, by 17:40 UTC.
+  - 6. THE COUNT. SOUTH ASIAN BUILD 6, TABS CHECK 2 and LISTS CHECK 2 with its helpers have closed; with TABS BUILD 3
+    ten seats run and no helper. WHICH SEATS GO ON PAST 18:00 UTC IS SAID BY AN ENTRY OF ABOUT 17:30 UTC, from what
+    has closed by then: six at most, security's rows first. Until that entry DOORS 27, ENGINE-CURE 18, TABS BUILD 3
+    and NAME FORMS BUILD 5 each plan to close whole by 17:45 UTC.
