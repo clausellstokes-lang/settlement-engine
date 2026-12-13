@@ -19,9 +19,9 @@ joiner's joined-tree figures).
 | 1, the first page's weight | BUILT | `0dd3c2cf05` (pushed 19:01 UTC) |
 | 2, the supply account's file in two registers | BUILT | `9c572e9ab2` (pushed) |
 | 3, the park-debt arm | BUILT | `8318352dbb` (pushed) |
-| 4, the anchors | BUILT | this push |
-| 5, the Foundry journal's case | next | |
-| 6, the render test's clock | | |
+| 4, the anchors | BUILT | `75a5077aa3` (pushed) |
+| 5, the Foundry journal's case | BUILT: A LINE RE-AIMED, for signing | this push |
+| 6, the render test's clock | next | |
 | 7, the twelve not classed (a measure) | | |
 
 ### UNIT 1: A FIRST PAGE THAT READS NO SUPPLY TABLE LOADS NONE
@@ -139,11 +139,35 @@ subject. No assertion weakened, moved or removed.
 | `negativeAssertionAnchor.walker`, "no NEW un-anchored negative" and "the generation-facing quarantine is EXACT" | 2 red | GREEN | 2 red; the four files' sha256 equal after |
 | the four files | green, 469 tests with the walker | green, 469 | |
 
+### UNIT 5: THE FOUNDRY JOURNAL'S CASE (A LINE RE-AIMED, FOR SIGNING)
+
+THE MEASURE (sent to the chair by message at 19:19 UTC). The case `tests/foundry/journalMarksCrisisRows.test.js`,
+r2s-famine-town-1's Economics & Trade RED row: the bare chain line must not print, the marked one must
+(`expectAbsentWithAnchor`). What the journal prints, by a scratch probe at each tree (worktrees outside the repository):
+
+| tree | the famine town's Grain & Bread line | the case |
+|---|---|---|
+| the fourth join `cdd43784ba` | `- **Grain & Bread** *(impaired)*: Scarce in the famine.` | green |
+| the trunk `c96026e7cf` | the same | green |
+| f2's tip `9d2ea580ea` | `- **Grain & Bread** *(supply disrupted)*: Scarce in the famine.` | red |
+| this lane's base `c1c205e7c6` | as at f2 | red |
+
+What f2's `e7bfded5b6` (W2) changed in the file: the plague town's row, `*(vulnerable)*` to `*(trade dependent)*`, moved
+with W2's word (f2's STATE lists it). THE CAUSE is f2's later `46e6a99cad` (W3, the owner's word, E-130 point 3: "impaired"
+gives way to "Supply disrupted" on a chain's chip, `pdf/lib/chainStateOnPage.js` among the sites; the journal reads that
+helper). W3's list of the pins it moved does not hold this file. The product prints the ruled word: THE CASE'S
+EXPECTATION IS THE STALE SIDE.
+
+THE RE-AIM (its own commit): the famine row's two strings, `*(impaired)*` to `*(supply disrupted)*`, with a dated note; the
+mark ("Scarce in the famine.") and the row stay. Red before (1 of 16), green after (16 of 16). THE PLANT: the product's word
+back to "Impaired" in `src/pdf/lib/chainStateOnPage.js`: the re-aimed case red; the file's sha256 equal after.
+
 ## FOR THE OWNER'S SIGNING (nothing recorded by this seat)
 
 | figure | old | new | held by |
 |---|---|---|---|
 | the engine chunk's size (unit 1: the four supply readers now ride in it) | 939,511 | 940,101 | `tests/build/vendorPdfLazy.test.js`, "the engine chunk still exists (lazy) and remains large", ceiling 909,928, red at the base already |
+| A LINE RE-AIMED (unit 5): `tests/foundry/journalMarksCrisisRows.test.js`, r2s-famine-town-1's Grain & Bread row | `'- **Grain & Bread** *(impaired)*'` / `'- **Grain & Bread** *(impaired)*: Scarce in the famine.'` | `'- **Grain & Bread** *(supply disrupted)*'` / `'- **Grain & Bread** *(supply disrupted)*: Scarce in the famine.'` | the case itself (the owner's word E-130 point 3 moved what prints) |
 | the lighting census's count of files (unit 1's new test file) | 4,226 | 4,227 | `tests/lint/sovereigntyLightingContract.walker.test.js`, the census arm, pinned 3,996, red at the base already |
 
 ## FOR THE OWNER (in a person's words)
@@ -157,6 +181,7 @@ subject. No assertion weakened, moved or removed.
 | unit | files | what a merge must keep |
 |---|---|---|
 | 1 | `vite.config.js` (four rows at the end of ENGINE_SHARED_DOMAIN_EXCISIONS); `tests/build/supplyTablesLazy.test.js` (new) | the four rows; a file new to `src/domain/supply/` that a generator imports also joins the list, or supplyTablesLazy reds |
+| 5 | `tests/foundry/journalMarksCrisisRows.test.js` (one row re-aimed) | the re-aimed row; f2's later lanes' copies of this file, if any, carry the old word |
 | 4 | the four test files of the table under UNIT 4 | each marker and positive; a merge that takes a supply lane's own copy of one of these files returns its bare negatives |
 | 3 | `tests/joins/supplyRecipes.test.js` (the one `test.each` made a parameterless test through `seedFailures.js`) | no `each`/`for` back in that file; a merge that takes the supply lane's own copy of the file returns the 107th |
 | 2 | `src/domain/goods.schema.js` (one roster row); `src/domain/magicReliance.js` (`chainMagicallySustained`, new); `src/domain/supply/supplyTownInputs.js` (calls it) | the row; the call (a name test of the magic family in that file reds the fact layers' READERS arm) |
@@ -169,6 +194,7 @@ subject. No assertion weakened, moved or removed.
 - UNIT 2. GUARANTEE: `supplyTownInputs.js` stands in the goods roster as the tree derives it, and reads no homed fact by
   a name test of its own. ARMS: vendorPdfLazy's roster arm; factLayers.walker's READERS arm (red on the look's held
   `ConfigurationPanel.jsx` alone).
+- UNIT 5. GUARANTEE: the journal's famine row is marked in the owner's word. ARM: the case itself, red under the old word.
 - UNIT 4. GUARANTEE: no bare negative assertion in the four files; each rests on a positive. ARM: the anchors walker.
 - UNIT 3. GUARANTEE: no more files park on `each` alone than the ceiling, 106; supplyRecipes is credited. ARM: the
   lighting walker's park-debt arm.
@@ -178,5 +204,5 @@ subject. No assertion weakened, moved or removed.
 1. Clone whole, `npm ci`, check out `lane/join-cures-2026-12-13` at its remote tip. Read COMMON-NINETEENTH.md, the start
    file, the chair's entries N-59 point 3, N-60 point 1, N-66, N-67 and every newer entry naming this seat, then this STATE.
 2. Units BUILT are in the table above. Go on at the first unit not BUILT, in the start file's order.
-3. Unit 5: the Foundry journal's case, MEASURED FIRST and the table sent by message before any cure (the start file's
-   unit 5).
+3. Unit 6: `tests/ui/supplyLineWordSurfaces.test.jsx`, its three slow cases: each run five times alone, the slowest doubled,
+   set on those cases alone with a dated note. Then unit 7, a measure by message.
