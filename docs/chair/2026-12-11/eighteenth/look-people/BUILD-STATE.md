@@ -57,13 +57,38 @@ that differed before the picks (a look commit this lane does not carry; not touc
   people's towns, the goal walker, the row sheet, the new arm, `organicDevices` and `verbLineTarget`: the base's 18 failing
   tests, first lines equal, and one more, `organicSamples`' drift guard (until unit 3). eslint on the three files clean.
 
+## UNIT 3, THE PAGES MINTED AGAIN (00:07 to 00:23 UTC on 2026-12-13), pushed alone
+By the samples' own minting (`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js`) in a clean scratch
+worktree at 9ffe67023c: the tool moved 49 pages and only these (`index.html` unmoved; the registry untouched). THREE COMMITS:
+`acc5e82b44` the people's four roll pages; `8b8f9a5b2a` the houses' eight; `a207548c93` the look's own 37 this lane carries
+(the look's own mintings are not picked: every page that inlines the kit's sheet is minted again on the family's lane, the
+look's FOR THE FAMILIES). THE PROOF (a scratch linear scan, not on the lane): each old page with the old inlined kit sheet
+replaced by the new equals the new page with single colons inserted, every colon directly before a closing tag (`</span>` of a
+label, `</dt>` of a field list, `</th>` of the register), and nothing else; 49 of 49, the sheet inlined once in each.
+| Pages | Colons inserted | Before |
+|---|---|---|
+| look-people-roll-city, -players-city, -thorp, -players-thorp | 346, 148, 7, 4 | `</span>` (the arm's own counts) |
+| look-houses-institutions-city, -players-city, -thorp, -players-thorp | 144, 136, 8, 7 | `</span>` (Backs, Services: the kit's entry line) |
+| look-houses-services (4 pages) | 0 | the sheet alone |
+| the look's own 37 (overview, history, economics, institutions, people, notes, f1 to f3) | 1,907 in all (notes' two pages 0) | `</span>`, `</dt>`, `</th>` |
+- GATES BY NAME at `a207548c93` (00:18 to 00:23 UTC): the 25 walker files with `presumedThings`, the people's towns, the goal
+  walker, the row sheet, the new arm, `organicDevices`, `verbLineTarget`: the base's 18 failing tests and no more, first lines
+  equal; the drift guard GREEN. `signing-red-set.mjs` RED 202, LIST 202, EQUAL. No census row moved; no golden, pin or ceiling
+  taken again. `economicsLedgerProves` stays red as named under unit 1 (the look's, for the join).
+- THE README `PAGES-README.md`: its table's colon row and its K7 sentence now say what the pages show (old beside new below).
+
 ## FOR THE OWNER
 - People's sample cards now print the colon after every label its value follows, as the look's own pages do since your
   word ("Wants: ...", "Temperament: Patient", "Outstanding Debt: <name>"). The pages show it once minted (unit 3).
 - A row whose lead line holds "Pin" no longer stands taller (K7, picked); the pages show it once minted.
 
 ## FOR THE OWNER'S SIGNING
-- Nothing yet. Unit 3's pages come for the chair's signing on that commit's diff.
+- Unit 3's three mintings (`acc5e82b44`, `8b8f9a5b2a`, `a207548c93`): for the chair's signing on their diffs (E-49 point 1 (c)).
+- README lines, old beside new: "labels ending in a colon | labels without colons" now "some labels ending in a colon
+  ("Secret:", "Constraint:", a trait's), others bare ("Wants", "Standing", a tie's kind) | every label its words follow ending in
+  one colon"; "K7 is not yet on this branch, so a row whose lead line ends in the word "Pin" stands taller until K7 is picked"
+  now "A row whose lead line ends in the word "Pin" is as tall as a row without it: K7, picked on 2026-12-12, keeps the word's
+  press target without making its line taller."
 
 ## FOR THE JOINER
 - Picked from the look's lane, unedited: the colon, "Via", K7 (three commits, above).
@@ -74,8 +99,8 @@ that differed before the picks (a look commit this lane does not carry; not touc
 
 ## RESUME PLAN (a successor can start here alone)
 1. Fetch the record; read the chair's entries newer than E-147 that name the people, the look, the kit or this seat.
-2. UNITS 1 AND 2 BUILT AND PUSHED in one push (E-147 point 3).
-3. UNIT 3, THE PAGES MINTED AGAIN, pushed alone: in a clean scratch worktree at the tip, `UPDATE_ORGANIC_SAMPLES=1 npx vitest
+2. UNITS 1 AND 2 BUILT AND PUSHED in one push (E-147 point 3); UNIT 3 BUILT AND PUSHED alone.
+3. (DONE, kept for a later minting) UNIT 3, THE PAGES MINTED AGAIN, pushed alone: in a clean scratch worktree at the tip, `UPDATE_ORGANIC_SAMPLES=1 npx vitest
    run tests/design/organicSamples.test.js`; expect the people's four roll pages (kit sheet with K7's rule, the colon's
    labels) and the houses' eight `look-houses-*` (kit sheet) and the look's own pages to move. COMMIT ONLY THIS LANE'S: the
    people's four and the houses' eight, each in a commit of its own (the houses' as LOOK PEOPLE 3 did for K5 and K6, by a
@@ -86,7 +111,7 @@ that differed before the picks (a look commit this lane does not carry; not touc
 5. Scratch of this seat (not on the lane): worktrees at 0bbf67c88e and 6f45ad2b14 for the economics placement.
 
 ## CLOSE
-Not closed: units 1 and 2 pushed; units 3 and 4 next.
+Not closed: units 1, 2 and 3 pushed; unit 4 next.
 
 `git rev-parse HEAD` at seating: 88e4dab753275dfb6fe1e66240218b897de2fbc2, a strict ancestor of the lane's tip; fetched by its explicit refspec and fast-forwarded to e7886f79bc01f505d85fad31358698afa53324f8, read equal to `lane/dossier-look-people-2026-12-12` by name at 13:30 UTC on 2026-12-12; the record at 09cd8f0ca6.
 

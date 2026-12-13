@@ -47,7 +47,7 @@ Each person's line has no pin. Opened, a card shows what the live players' page 
 | equal ranks in a person's line of powers as stored | A to Z by the power's name, after an office that leads the line |
 | "↺ Reroll" | "Reroll" |
 | a pin drawn as a picture | the word "Pin", or "Pinned" when pinned |
-| labels ending in a colon | labels without colons |
+| some labels ending in a colon ("Secret:", "Constraint:", a trait's), others bare ("Wants", "Standing", a tie's kind) | every label its words follow ending in one colon ("Wants:", "Standing:", "Outstanding Debt:"), the owner's word of 2026-12-12 |
 | Standing said in the line and again below | said once |
 | Disposition beside an equal Temperament | Disposition dropped where it repeats Temperament |
 | a byline under a person's own quote | no byline |
@@ -65,5 +65,5 @@ not appear; its people stand where the players' page places them, as the live ta
 
 - The sample tool draws without the voices module, so no person's quote prints on these pages; the tab prints the live quote
   in the app.
-- The kit's change that keeps a row's lead line from growing taller when it holds a verb (K7) is not yet on this branch, so a
-  row whose lead line ends in the word "Pin" stands taller until K7 is picked.
+- A row whose lead line ends in the word "Pin" is as tall as a row without it: the kit's change K7, picked on 2026-12-12, keeps
+  the word's press target without making its line taller.
