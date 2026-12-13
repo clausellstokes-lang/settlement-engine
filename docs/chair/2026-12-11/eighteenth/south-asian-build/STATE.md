@@ -5,7 +5,7 @@
 - **Seat:** SOUTH ASIAN BUILD 3, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB),
   THE CULTURES' BUILDER of N-12 point 7 (b). Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-3.txt`
   on the record at `a1335fbb0a25`, its sha256 `1bac0cdf...e01600` matched; COMMON-NINETEENTH; N-17 points 7 to 9.
-- **Written:** 07:19 UTC on 2026-12-13 (STEP 1; the names' seam).
+- **Written:** 07:19 UTC on 2026-12-13 (STEP 1; the names' seam, pushed `eff5c5af3`); 08:12 UTC (the two cells).
 
 ## STEP 1, THE BASE (06:52 to 06:56 UTC)
 
@@ -33,6 +33,47 @@ the guarantee's, the six surfaces' (`groveCircleSixSurfaces`), `institutionLabel
 134 of 134. THE FIELD, 120 births by `sab-render.mjs` (the plan of SOUTH ASIAN BUILD 2's point 6), base `911bc459f6`
 against the cure: 317,618 printed lines, 0 move, in 0 towns. Gates: type ratchet 167, strict domain 1113, lint 0 errors
 and 40 warnings.
+
+## THE TWO CELLS (N-17 point 9; N-12 point 5 (h); built 07:20 to 08:12 UTC)
+
+`src/data/namingData.js`, two cells, each named by its file, key and index alone: `south_asian.titles.smuggler` is now
+"Smuggler"; `arabic.surnames` index 28 is now "al-Warraq", in place (the list stays 68 long; its neighbours stand).
+PROOF. `tests/data/namingTwoCells.test.js` (new) pins the two cells: red at the base, 2 of 2; green, 2 of 2; the plant
+(both cells set to other words) reds 2 of 2; taken out, sha256 `1e32e12f...0af73698` before and after. Green by name: the
+pin, both walkers, the guarantee's test, `namingDecontamination`, `namingDataCharset`: 6 files, 86 of 86.
+
+THE COUNT (a scratch census, never committed: every row of the golden corpus, 525, and the 120 births, born at the base
+`eff5c5af3` and at the cure, each person's stored record compared field by field):
+
+| corpus | culture, tier | people whose stored name moves (the surname's slot) | people whose stored goal or secret moves (it names one of them) | towns |
+|---|---|---|---|---|
+| the 120 births | arabic, town | 1 | 1 | 1 |
+| the 120 births | arabic, city | 1 | 0 | 1 |
+| the 120 births | arabic, metropolis | 3 | 3 | 2 |
+| the golden corpus | arabic, town | 7 | 9 | 7 |
+| the golden corpus | arabic, metropolis | 13 | 11 | 7 |
+| both | every other culture and tier | 0 | 0 | 0 |
+
+People whose stored TITLE moves: 0 (no South-Asian-inspired smuggler is born in either corpus). In the 18 towns, the ties,
+the stress lines and the prominent tie name the moved people. READ BACK (the new surname set to the old slot's word), 642
+of the 645 records are byte for byte the base's. In 3 golden rows (one Arabic-inspired town, two metropolises) a tie's
+prose variant is drawn from the names, so 18 ties are drawn again beyond the word (2, 8 and 8; 15 of them name no bearer);
+nothing else moves there. A saved town keeps what it was born with.
+
+THE HOLDERS (the 93 test files that import `namingData.js`, hold the golden corpora or name the slot's word, run by name;
+the 10 red files run again at the base and compared case by case). RED AT THE BASE TOO, the same cases (the base's):
+`engineBundleReplay` (3), `vendorPdfLazy`, `dmLayerGoldenIsolation`, `dossierProseManifest` (3),
+`espionageDormancyFence`, `generatorGoldenMaster`, `generatorGoldenMasterLit` (3), `heraldKnowledgeDeskGolden`,
+`personRenameAiCopyBar`, and `personRenameHeldForms`'s case "C dp-hamlet-8". A HOLDER THIS MOVES, named red and not
+edited: `tests/store/personRenameHeldForms.test.js` > K12-S2 > "C dp-town-297: the tavern keeper's bracket dropped, then
+renamed ...": its premise names two people of the slot's old surname in an Arabic-inspired town; it is pinned again only
+when the chair has signed the count, in a commit of its own with a dated note.
+
+NAMED FOR THE CHAIR, NOT WRITTEN BY THIS SEAT: the slot's old word still stands in the committed edge bundle
+(`supabase/functions/_shared/engineBundle.js`; a rebuild is the owner's), in the legacy fixture
+`tests/fixtures/legacy-saves/people-car-v1-2026-11-07.json` (a saved town keeps it), in the two person-rename tests above,
+and in measures' files under `docs/chair/`; the old title stands in the same bundle and fixture and in SOUTH ASIAN MEASURE
+1's REPORT and its `sa-naming.mjs`.
 
 # SOUTH ASIAN BUILD 2: STATE
 

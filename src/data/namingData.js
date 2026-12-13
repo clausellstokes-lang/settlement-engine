@@ -1469,7 +1469,7 @@ export const NAMING_DATA = {
       "al-Suri",
       "al-Tabari",
       "al-Tusi",
-      "al-Wahabi",
+      "al-Warraq",
       "al-Yamani",
       "al-Zahir",
       "ibn Ali",
@@ -3363,7 +3363,7 @@ export const NAMING_DATA = {
       guild_master: "Sreni Pramukha",
       tax_collector: "Karanika",
       fence: "Dalal",
-      smuggler: "Chapri",
+      smuggler: "Smuggler",
       council: "Mantri",
       alchemist: "Rasavadi",
       sorcerer: "Tantrika"
