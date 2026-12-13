@@ -12,9 +12,12 @@ births (`censusPlan('r2')`).
 
 | culture | read | NEW (of them, the owner's proposals) | RULED | SAME | NOWORD | NOCOUNTER | GAME | STAPLE | faces NEW | collisions | lines with the old word | banked towns where a NEW house stands |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Germanic-inspired | whole, 282 of 282 and 185 faces | 29 (13) | 11 | 187 | 9 | 4 | 38 | 4 | 14 | exit 0 | 54 of 386 | 66 of 69 |
-| Norse-inspired | whole, 282 of 282 and 185 faces | 34 (none: the six's church words are not this world's) | 18 | 105 | 12 | 73 | 36 | 4 | 12 | exit 0 | 85 of 414 | 58 of 58 |
-| Celtic-inspired | whole, 282 of 282 and 185 faces | 31 (none) | 18 | 95 | 10 | 86 | 38 | 4 | 9 | exit 0 | 64 of 370 | 61 of 61 |
+| Germanic-inspired | whole, 282 of 282 and 185 faces | 31 (13) | 11 | 186 | 8 | 4 | 38 | 4 | 14 | exit 0 | 54 of 425 | 66 of 69 |
+| Norse-inspired | whole, 282 of 282 and 185 faces | 36 (none: the six's church words are not this world's) | 18 | 105 | 12 | 71 | 36 | 4 | 13 | exit 0 | 92 of 446 | 58 of 58 |
+| Celtic-inspired | whole, 282 of 282 and 185 faces | 34 (none) | 18 | 95 | 10 | 83 | 38 | 4 | 10 | exit 0 | 71 of 425 | 61 of 61 |
+
+The figures above include THE FURTHER UNIT at the end of this report (seven cells); each culture's shelf tables stand as
+at that culture's push, and the further unit lists the cells it moves.
 
 ## METHOD
 
@@ -493,6 +496,30 @@ world had no counterpart, since the later age's phrase is the fault in every cul
 record that names no culture), which the chair rules when the six's tables are in, the plain words these tables share
 are offered: "Brothel quarter" and "Brothels"; and, as plain words of no one world, "Merchants' exchange", "Waterworks"
 and "Palace".
+
+## THE FURTHER UNIT: THE CHAIR'S MESSAGE OF 08:22 UTC, READ AFTER THE CLOSE
+
+The chair's message (sent 08:22 UTC, reaching this session only at 08:58 UTC, after its close) asks nothing back and is
+carried by N-20 point 11 (f), already met above. Its one further ask, to look for other names of that kind (a later age's
+phrase) in my cultures, finds seven cells that the pass had left. Each is the chair's to accept, the owner's to strike:
+
+| culture | stored | was | now | why | lines | towns |
+|---|---|---|---|---|---|---|
+| Germanic-inspired | Democratic assembly | NOWORD | NEW: Burghers' assembly | the burghers' sworn assembly (Bürgerversammlung); "burgher" is a word English has from that world, so by the bar a word serves without a gloss, and the NOWORD cell was wrong | 0 of 16 ("voters" and "ordinances" read true of it) | 1 (M1) |
+| Germanic-inspired | Docks/port facilities | SAME | NEW: Docks and wharves | "port facilities" is a later phrase; that world's harbours were quays and wharves, kept by the wharfinger | 0 of 23 | 13 (W6 M7) |
+| Norse-inspired | Guild consortium | NOCOUNTER | NEW: Council of guilds | no counterpart; the plain word, free of "consortium", as the Germanic-inspired | 6 of 16: "consortium" to "council" | 4 (C2 M2) |
+| Norse-inspired | City-state government | NOCOUNTER | NEW: Free city council | no counterpart; the plain word, free of "city-state", a coinage of the 1890s | 1 of 16: "city-state territory" to "the free city's territory" | 3 (C2 M1) |
+| Celtic-inspired | Guild consortium | NOCOUNTER | NEW: Council of guilds | as the Norse-inspired | 6 of 16 | 4 (C3 M1) |
+| Celtic-inspired | City-state government | NOCOUNTER | NEW: Free city council | as the Norse-inspired | 1 of 16 | 1 (M1) |
+| Celtic-inspired | Docks/port facilities | NOCOUNTER | NEW: Docks and wharves | no port in that age; the plain word, free of "port facilities" | 0 of 23 | 11 (W3 C5 M3) |
+
+Their faces: "the consortium speaker" takes "the speaker of the
+guilds" in the Norse- and the Celtic-inspired, as in the Germanic-inspired; the wharfinger and the first citizen stand.
+WEIGHED AND LEFT, each a later word that is plain and clear and names a house that world had or that is the game's own:
+"cartographer", "textile", "sewage", "waystation", "listening post", "black market", "front businesses". "Small
+prison/stocks" stands: the stocks and the lock-up are the Germanic-inspired world's own, and the Norse- and the
+Celtic-inspired had no prisons (NOCOUNTER). The guard exits 0 over all three cultures after the unit (1,401 rows); 217 of
+1,296 lines of the renamed houses carry the old word.
 
 ## FOR THE OWNER'S SIGNING
 

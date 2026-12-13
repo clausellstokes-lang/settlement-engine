@@ -87,7 +87,8 @@ const GERMANIC = {
   'Guild consortium': N('Council of guilds', '"consortium" is a later business word; the guilds\' masters sat as the council after the guild risings of the fourteenth century'),
   'Merchant oligarchy': W('Patriziat: the patrician families of the free cities; "patrician" would read as Rome\'s'),
   'City-state government': N('Free city council', '"city-state" is a coinage of the 1890s; that world\'s self-ruling towns were the free cities, under their council and burgomasters'),
-  'Democratic assembly': W('Bürgerversammlung: the burghers\' sworn assembly; plain English says no more'),
+  'Democratic assembly': N("Burghers' assembly", 'the burghers\' sworn assembly (Bürgerversammlung); "burgher" is a word English has from that world, so a word serves without a gloss (the chair\'s message of 08:22 UTC (N-20 carries it): a later age\'s phrase is the fault in every culture)'),
+  'Docks/port facilities': N('Docks and wharves', '"port facilities" is a later phrase; that world\'s harbours were quays and wharves, kept by the wharfinger (the chair\'s message of 08:22 UTC (N-20 carries it): a later age\'s phrase is the fault in every culture)'),
   'Royal seat': W('Pfalz: the king\'s palace-seat (the register\'s König and Kaiser); "Royal seat" is plain and true'),
   // THE INFRASTRUCTURE SHELF
   'Aqueduct or water system': N('Conduits and fountains', 'the aqueduct is Rome\'s; that world\'s towns piped water in timber and lead conduits to public fountains (Röhrbrunnen), as the house\'s own line says'),
@@ -215,6 +216,8 @@ const BASE_OLD = [
   ['Opera house', /\bopera\w*/i, 'hall of music; music'],
   ['Brothel (red light district)', /\bred[- ]light\b/i, 'brothels'],
   ['Red light district', /\bred[- ]light\b/i, 'brothel quarter'],
+  ['Democratic assembly', /\b(democra\w*)\b/i, 'the burghers\''],
+  ['Docks/port facilities', /\bfacilit\w*/i, 'wharves'],
 ];
 /** Every culture's rows; a row that names a culture is that culture's, a row that names none is the Germanic-inspired's. */
 export const OLD_WORDS = Object.freeze([...BASE_OLD, ...NORSE_OLD, ...CELTIC_OLD]);

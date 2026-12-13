@@ -52,7 +52,7 @@ const CELLS = {
   ...each(["Carriers' hiring hall", "Carriers' guild"], X('no carriers\' trade in that age')),
   'Post relay station': X('no post in that age'),
   'Barge and river transport company': X('no barge trade in that age'),
-  'Docks/port facilities': X('no port in that age before the Norse towns: boats were drawn up on the strand'),
+  'Docks/port facilities': N('Docks and wharves', 'no port in that age before the Norse towns; the plain word, free of "port facilities", a later phrase (the chair\'s message of 08:22 UTC (N-20 carries it): a later age\'s phrase is the fault in every culture)'),
   ...each(["Harbour master's office", 'Toll bridge', 'Customs house'], X('no such office in that age')),
   ...each(['Town granary', 'City granaries', 'State granary complex'], X('grain was kept by each household and paid as tribute: no common granary')),
   ...each(['Merchant warehouses', 'Warehouse district'], X('no warehouses in that age')),
@@ -105,9 +105,10 @@ const CELLS = {
   'Town council': W('óenach: the assembly of the free men of the district; "council" says as much'),
   'City administration': X('no administrative apparatus in that age'),
   'Mayor and council': N('Council of the kindreds', 'the profile\'s authority is the kin groups\' with the assembly; the register\'s council word, Vergobret, is the Gauls\' and would need a gloss, and "Chieftain" already names two offices here (CULTURES MEASURE 5, at `7481d8f2f`)'),
-  ...each(['Guild governance', 'Guild consortium'], X('no guild rule in that age')),
+  'Guild governance': X('no guild rule in that age'),
+  'Guild consortium': N('Council of guilds', 'no counterpart in that age; the plain word, free of "consortium", a later business word (the chair\'s message of 08:22 UTC (N-20 carries it): a later age\'s phrase is the fault in every culture)'),
   'Merchant oligarchy': X('no merchant rule in that age'),
-  'City-state government': X('no self-ruling city in that age'),
+  'City-state government': N('Free city council', 'no counterpart in that age; the plain word, free of "city-state", a coinage of the 1890s (the chair\'s message of 08:22 UTC (N-20 carries it): a later age\'s phrase is the fault in every culture)'),
   'Democratic assembly': N('Open assembly', 'the profile\'s own words ("open assemblies"): the assembly of the district\'s free men; "democratic" is the Greek world\'s word'),
   'Royal seat': ['SAME', null, 'that world\'s own name for it is the plain word: the royal seat, as at Tara and Cashel'],
   'Town crier': X('proclamations were made at the assembly: no crier'),
@@ -189,6 +190,7 @@ const FACES = {
   'the castellan': ['the keeper of the hillfort', ['Keeper of the Hillfort'], 'with its house, the Hillfort'],
   'the lanista': ['the master of arms', ['Master of Arms'], 'with its house, the School of arms (RULED)'],
   'the garrison commander': ['the warband leader', null, 'with its houses, the Warband and the Warbands; the honorific stays the overlay\'s'],
+  'the consortium speaker': ['the speaker of the guilds', null, 'with its house, the Council of guilds'],
 };
 
 const NEVER = /(?!)/;
@@ -222,6 +224,9 @@ export const CELTIC_OLD = [
   ['Opera house', /\bopera\w*/i, 'a new lay; harping'],
   ['Brothel (red light district)', /\bred[- ]light\b/i, 'brothels'],
   ['Red light district', /\bred[- ]light\b/i, 'brothel quarter'],
+  ['Docks/port facilities', /\bfacilit\w*/i, 'wharves'],
+  ['Guild consortium', /\bconsorti\w*/i, 'council of guilds'],
+  ['City-state government', /\b(city-state|doge)\b/i, 'free city'],
 ].map((e) => [...e, 'celtic']);
 
 export const CELTIC = {

@@ -22,9 +22,12 @@
 - **The first reader's tools, run once (08:07 UTC):** 282 names, 180 families; 6,071 rows, sha256 equal to its
   `TABLE.tsv`; collisions exit 0 in 13 columns; its line tool 39 houses, 535 lines, 99 with the old word, 11 twinned.
 - **Messages:** the first (08:07 UTC, asks nothing); the Germanic-inspired push (08:33 UTC); the Norse-inspired push
-  (08:50 UTC); the close follows the third push.
+  (08:50 UTC); the close, `HOUSE NAMES MEASURE 4 READ 2e5754d88233` (08:57 UTC); one line after the further unit's push.
+  RECEIVED: the chair's message of 08:22 UTC, read at 08:58 UTC (after the close); it asks nothing back, N-20 carries it,
+  and its ask to look for other later-age names is the further unit.
 - **Pushes:** 1 `19981a3aeb32` at 08:33 UTC (the Germanic-inspired). 2 `c3add49d2` at 08:50 UTC (the Norse-inspired, and
-  N-20 point 11 (f) for both). 3: the Celtic-inspired and the close (this file). Every hook exited 0.
+  N-20 point 11 (f) for both). 3 `2e5754d88233` at 08:57 UTC (the Celtic-inspired and the close). 4: the further unit
+  (this file). Every hook exited 0.
 
 ## METHOD
 
@@ -46,6 +49,7 @@ sheet, one section a culture.
 | Norse-inspired | DONE, PUSHED `c3add49d2`: 34 NEW, 18 RULED, 105 SAME, 12 NOWORD, 73 NOCOUNTER, 36 GAME, 4 STAPLE; 12 faces NEW; 85 of 414 lines with the old word; two rows wait on whole-line twins (the Wine merchant, the Rune carver); a NEW house in 58 of 58. |
 | Celtic-inspired | DONE 08:54 UTC, PUSHED with this file: 31 NEW, 18 RULED, 95 SAME, 10 NOWORD, 86 NOCOUNTER, 38 GAME, 4 STAPLE; 9 faces NEW; 64 of 370 lines with the old word; one row waits on whole-line twins (the Wine merchant); a NEW house in 61 of 61. |
 | The guard over all three | exit 0. |
+| THE FURTHER UNIT (the chair's message of 08:22 UTC) | DONE 09:01 UTC: seven cells NEW (Germanic: Burghers' assembly, Docks and wharves; Norse and Celtic: Council of guilds, Free city council; Celtic: Docks and wharves). Totals now: Germanic 31 NEW, 186 SAME, 8 NOWORD; Norse 36 NEW, 71 NOCOUNTER, 13 faces; Celtic 34 NEW, 83 NOCOUNTER, 10 faces. Guard exit 0; 217 of 1,296 lines carry the old word. PUSHED with this file. |
 
 ## FOR THE OWNER'S SIGNING
 

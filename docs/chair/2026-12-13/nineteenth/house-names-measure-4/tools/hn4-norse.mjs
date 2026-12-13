@@ -95,9 +95,10 @@ const CELLS = {
   'Town council': W('the town\'s own assembly (þing); "council" says as much'),
   'City administration': X('no administrative apparatus in that age'),
   'Mayor and council': N('Lawspeaker and assembly', 'the register\'s word for a council\'s first is Lawspeaker, and the profile\'s law speakers bargain in assembly; CULTURES MEASURE 3\'s word'),
-  ...each(['Guild governance', 'Guild consortium'], X('no guild rule in that age')),
+  'Guild governance': X('no guild rule in that age'),
+  'Guild consortium': N('Council of guilds', 'no counterpart in that age; the plain word, free of "consortium", a later business word (the chair\'s message of 08:22 UTC (N-20 carries it): a later age\'s phrase is the fault in every culture)'),
   'Merchant oligarchy': X('no merchant rule in that age'),
-  'City-state government': X('no self-ruling city in that age'),
+  'City-state government': N('Free city council', 'no counterpart in that age; the plain word, free of "city-state", a coinage of the 1890s (the chair\'s message of 08:22 UTC (N-20 carries it): a later age\'s phrase is the fault in every culture)'),
   'Democratic assembly': N("Freemen's assembly", 'the assembly (þing) where every free man spoke; "democratic" is the Greek world\'s word'),
   'Royal seat': N("King's hall", 'the king held court in his hall; CULTURES MEASURE 3\'s word'),
   'Town crier': X('proclamations were made at the assembly and summons went round by the message-stick: no crier'),
@@ -189,6 +190,7 @@ const FACES = {
   'the lanista': ['the master of arms', ['Master of Arms'], 'with its house, the School of arms (RULED)'],
   'the garrison commander': ['the warband leader', null, 'with its houses, the Warband and the Warbands; the honorific stays the overlay\'s'],
   'the hedge wizard': ['the seer', ['Seer'], 'with its houses, the Wandering seer and the Village seer'],
+  'the consortium speaker': ['the speaker of the guilds', null, 'with its house, the Council of guilds'],
 };
 
 /** the old word a Norse renaming leaves, and its twin: [house, oldRe, twin, culture]. */
@@ -226,6 +228,8 @@ export const NORSE_OLD = [
   ['Advanced water infrastructure', /\b(aqueducts?|fountains?|infrastructure)\b/i, 'wells; troughs'],
   ['Brothel (red light district)', /\bred[- ]light\b/i, 'brothels'],
   ['Red light district', /\bred[- ]light\b/i, 'brothel quarter'],
+  ['Guild consortium', /\bconsorti\w*/i, 'council of guilds'],
+  ['City-state government', /\b(city-state|doge)\b/i, 'free city'],
 ].map((e) => [...e, 'norse']);
 
 export const NORSE = {

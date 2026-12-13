@@ -43,6 +43,8 @@ share a name; the house's head is an abbot, so an abbey reads true.
 | Economy | Caravanserai | Merchants' inn | the caravanserai belongs to the desert world |
 | Crafts | Jeweller | Goldsmith | the medieval craft and its guild were the goldsmiths' |
 | Government | Mayor and council | Burgomaster and council | this culture's mayor is already called Burgomaster |
+| Government | Democratic assembly | Burghers' assembly | the townsmen's sworn assembly |
+| Economy | Docks/port facilities | Docks and wharves | "port facilities" is a modern phrase |
 | Government | Lord's appointee | Lord's bailiff | |
 | Government | Guild consortium | Council of guilds | "consortium" is a modern business word |
 | Government | City-state government | Free city council | "city-state" was coined in the 1890s; these were the free cities |
@@ -66,9 +68,8 @@ those few phrases changed with it ("overland trade" for "desert trade", "horses 
 - **Bardic college**: already ruled to stay. I think that ruling is wrong: the bard is the Celtic world's; "Song school"
   or "College of music" would read true here. One word from you changes it.
 - **Workhouse**: already ruled to stay; the word is right, though such houses are a century or two later than the rest.
-- **Lord's steward, Noble governor, Village headman, Royal seat, Merchant oligarchy, Democratic assembly**: this world's
-  own words (Meier, Landvogt, Schultheiss, Pfalz, the patricians) would need explaining at the table; the English ones
-  say the same.
+- **Lord's steward, Noble governor, Village headman, Royal seat, Merchant oligarchy**: this world's own words (Meier,
+  Landvogt, Schultheiss, Pfalz, the patricians) would need explaining at the table; the English ones say the same.
 - **Caravaneer's post, Caravan masters' exchange**: "caravan" is plain English for merchants travelling together.
 - **Theaters**: no permanent theatre in that age, but nothing better to call one; it keeps its name.
 - **Slave market**: no such market in that world; the house keeps its name (whether it should stand in these towns at
@@ -91,6 +92,7 @@ No church words are put to you here: this world's are already ruled ("Temple").
 | Government | Noble governor | King's jarl | a jarl ruled for the king |
 | Government | Democratic assembly | Freemen's assembly | the assembly where every free man spoke |
 | Government | Royal seat | King's hall | |
+| Government | Guild consortium; City-state government | Council of guilds; Free city council | no such house in that age, but "consortium" and "city-state" are modern words |
 | Infrastructure | Town hall | Assembly ground | they met in the open |
 | Infrastructure | City hall | Assembly hall | |
 | Infrastructure | Palace/government complex | Great hall | the culture's own "great halls" print nowhere today |
@@ -156,6 +158,8 @@ already ruled ("Sacred enclosure", "Great sanctuary"), and its druid and bard st
 | Government | Village headman | Head of kindred | this culture's word for a hamlet's head |
 | Government | Mayor and council | Council of the kindreds | power lay with the kin groups and the assembly |
 | Government | Democratic assembly | Open assembly | the culture's own words |
+| Government | Guild consortium; City-state government | Council of guilds; Free city council | no such house in that age, but "consortium" and "city-state" are modern words |
+| Economy | Docks/port facilities | Docks and wharves | the same: "port facilities" is a modern phrase |
 | Infrastructure | Dwellings (three sizes) | Roundhouses | the culture's round compounds |
 | Infrastructure | Town hall; City hall | Assembly green; Assembly hall | the culture's own assembly green |
 | Infrastructure | Advanced water infrastructure | Town wells | a modern phrase |
