@@ -7138,3 +7138,18 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     six assertions and the one title are read against N-61 point 2, N-63 point 2 and N-65 point 1. THE TABS' LANE DOES
     NOT JOIN UNTIL ITS READ IS CLOSED AND RULED.
   - 4. THE COUNT: six.
+
+- **N-70 THE VEIL'S SEVENTH READER'S FIRST FIND RULED; THE FIRST PAGE'S WEIGHT MEASURED (written 18:58 UTC on
+  2026-12-13).**
+  - 1. THE VEIL. SERVER-VEIL CHECK 7, at step (i) of its rows (18:53 and 18:55 UTC): H1 HOLDS; H2 HOLDS; H4: what is
+    served is byte-equal, its counts and its time owed; H3 DOES NOT STAND: THE ARM LACKS KINDS, NOTHING SERVED. RULED:
+    H3 is a row for the veil's next builder: the arm widened, red under the reader's plants, NO CHANGE OF THE PRODUCT.
+    THAT BUILDER IS SEATED ONCE, AT THE READER'S CLOSE, with every row the read leaves, its particulars by message.
+  - 2. THE JOIN'S CURES. JOIN CURES 1's base is equal (18:55 UTC): the three gates, the build, and the first paint's
+    four figures as the joiner read them. ITS MEASURE OF UNIT 1 (18:56 UTC): THE FIRST PAGE READS NO SUPPLY TABLE.
+    Nothing the first page loads calls a supply reader: the build's own seed of shared domain modules places four
+    readers under `src/domain/supply/` with the eager engine, and the tables follow them. THE CURE IT BUILDS, within
+    its start file's (b): the four readers are placed behind the engine's lazy boundary by the build's existing list,
+    as an earlier table's reader was; the rule for tables is untouched; placement only, every town born byte-equal.
+  - 3. FIFTH JOIN 2's base is equal (18:50 UTC), its four lanes read by name equal to their named shas. TABS CHECK 3's
+    first message (18:56 UTC): its branch made at `fea0c358a414`.
