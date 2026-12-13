@@ -19,25 +19,46 @@ particular of a find went to the chair by message, under its row's label, once; 
 - Step (ii): the arms and plants the lane's STATE names for each guarantee, run at the tip in a scratch worktree (below, as run).
 - Step (iii): every part of a card is read in step (i) whole, by its printed words, its attributes and its reads.
 
-## THE ROWS (step (i) closed at 05:29 UTC; steps (ii) and (iii) as noted)
+## STEP (ii), 05:33 to 05:55 UTC, in a scratch worktree at the tip
+- Two arms by name, each green alone at the tip: the guard's table (it holds arms (a) to (e)), 65.6 s; the pin's players' arm, 10.4 s.
+- Sixteen plants re-made from the lane's STATE, each one replacement (with its import where it needs one) in the twin's file, named
+  there by what it breaks: a1 to a7, c1, d1, e1 to e6, f1. Each RED against its arm; each taken out, and `PeopleRoll.jsx`
+  b81f57f781d858cd and `peopleView.js` 5df7a3f0f387063f read equal after every one. a7 is red today where the lane's STATE had it
+  not red.
+
+## THE ROWS (closed by 05:56 UTC)
 | Row | Word |
 |---|---|
-| P1 (G1) | DOES NOT STAND on step (i): a find was sent to the chair by message |
-| P2 (G2) | STANDS on step (i) |
-| P3 (G3) | STANDS on step (i) |
-| P4 (G4) | STANDS on step (i), beyond the departures the record pre-rules |
-| P5 (the live tab) | a find was sent to the chair by message; the row closes after steps (ii) |
-| P6 | STANDS on step (i) |
-| P7 | to be read |
-| P8 | to be read |
-| P9 | to be read |
+| P1 (G1) | DOES NOT STAND: a find was sent to the chair by message (step (i)); step (ii) green and every plant red; step (iii) holds the find |
+| P2 (G2) | STANDS (steps (i), (ii), (iii)) |
+| P3 (G3) | STANDS (steps (i), (ii), (iii)) |
+| P4 (G4) | STANDS beyond the departures the record pre-rules (steps (i), (ii), (iii)) |
+| P5 (the live tab) | DOES NOT STAND: a find was sent to the chair by message |
+| P6 | STANDS |
+| P7 | STANDS: every caller of today prints as before, by my own cases base beside tip; the rule of who may hear a voice unchanged |
+| P8 | STANDS: 16 files under `src` from the fork to the tip, each named in the lane's STATE; one live file, `CardVoice.jsx` |
+| P9 | a find was sent to the chair by message |
 
-## A FAULT OF THIS SEAT
-My method message was headed 05:27 UTC; `date -u` read 05:24 UTC just after it went: the time was written without reading `date -u`.
-Every time in this file from here on was read from `date -u` as it was written.
+FOR THE BUILDER went to the chair by message before 05:56:36 UTC (`date -u` read after it).
+
+## THE CHAIR'S ENTRIES NEWER THAN MY SEATING (the record fetched at 05:57 UTC, 32093959115f)
+- N-12 point 3 (my seating) and N-14 point 4 (my rows by label) read. N-14 point 4 asks two things of this seat: (a) its case set
+  and host pushed as tools a builder on another account can run; (b) one line at its close on whether the cause is the
+  people's alone.
+- (a) IS NOT DONE, and the chair is told why by message: my start file's SECURITY paragraph (bound word for word) keeps the
+  harness, the case set and the made records out of git, and COMMON point 7 keeps out of a pushed file how a withheld thing
+  could reach a page; my start file also names this STATE as the one file I push and keeps me out of `tests`. Held for the
+  chair's word. (b) went to the chair by message.
+
+## FAULTS OF THIS SEAT
+- My method message was headed 05:27 UTC; `date -u` read 05:24 UTC just after it went.
+- My rows message was headed 05:57 UTC; `date -u` read 05:56:36 UTC after it and the next message went.
+Both times were written without reading `date -u` first. Every time in this file was read from `date -u` as it was written.
 
 ## RESUME PLAN (a successor can start here alone)
-1. Fetch the record; read the chair's entries newer than N-11 that name this seat or the people's lane.
-2. Step (ii) of P1 to P4: run each arm the lane's STATE names, alone, at the tip; each plant (one replacement in the twin's file,
-   named in the lane's STATE by what it breaks) applied, its arm run by name, red, taken out, the file's sha256 read equal.
-3. Then P5's close, P7, P8, P9, and the close message.
+1. Fetch the record; read the chair's entries newer than N-11 that name this seat or the people's lane. A ruling on a find of
+   this seat binds before anything else.
+2. Every row is closed. What is owed after this seat: the chair's rulings on the finds sent by message; a builder's cure of what
+   is ruled; and this reader's rows read again on the cured tip, by the same method (step (i) on a case set of the successor's
+   own, then the lane's arms and plants).
+3. Not read by this seat: a phone's width; the long corpus run of the guard; the hosted server's own projection.
