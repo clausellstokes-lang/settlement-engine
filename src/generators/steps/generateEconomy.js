@@ -353,7 +353,7 @@ export function computeEconomyState(ctx) {
 function deriveEconomyState(ctx) {
   const {
     tier, institutions, tradeRoute, effectiveConfig,
-    goodsToggles, neighbourEconBias, neighbourProfile,
+    goodsToggles, neighbourEconBias, neighbourProfile, culturalIdentity,
   } = ctx;
 
   // Thread neighbour economic bias
@@ -362,7 +362,7 @@ function deriveEconomyState(ctx) {
     effectiveConfig._neighbourEconMode = neighbourProfile?.dynamics?.economyMode || 'independent';
   }
 
-  const economicState = generateEconomicState(tier, institutions, tradeRoute, goodsToggles, effectiveConfig);
+  const economicState = generateEconomicState(tier, institutions, tradeRoute, goodsToggles, effectiveConfig, culturalIdentity?.sourceKeys); // STAPLE BUILD 5, U5's second cut: a blend's two keys reach the staple's mix
 
   // Reviewed custom chains are evaluated later in economyReconcilePass, after
   // the FINAL institution, resource, and service rosters all exist. Confirmation
@@ -486,7 +486,7 @@ export function emitChainTraces(ctx, economicState, tier, step = 'economyReconci
 
 registerStep('generateEconomy', {
   deps: ['stressConfirmPass', 'resolveNeighbour'],
-  reads: ['effectiveConfig', 'goodsToggles', 'institutions', 'neighbourEconBias', 'neighbourProfile', 'tier', 'tradeRoute'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
+  reads: ['culturalIdentity', 'effectiveConfig', 'goodsToggles', 'institutions', 'neighbourEconBias', 'neighbourProfile', 'tier', 'tradeRoute'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
   provides: ['economicState'],
   mutates: ['effectiveConfig'], // threads _neighbourEconBias/_neighbourEconMode onto effectiveConfig in place when a neighbour is bound (A+ P1.7)
   phase: 'economy',

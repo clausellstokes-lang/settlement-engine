@@ -48,6 +48,14 @@ export const EXPECTED_KINDS = Object.freeze({ thorp: 1, hamlet: 2, village: 3, t
 export const STAPLE_LEANINGS = Object.freeze({ east_asian: 'rice', south_asian: 'rice', mesoamerican: 'maize' });
 
 /**
+ * THE RICE KEYS' WET GROUND (STAPLE BUILD 5, U5's second cut; the eighteenth chair's ruling (c) of 00:26 UTC on
+ * 2026-12-13, E-150 point 3 (a), held for every rice key by N-1 point 3): for a rice-leaning key the ground is wet for the
+ * mix on these terrains, paddy fed by the monsoon, tanks or canals, for which the engine holds no fact, so terrain carries
+ * it. Hills, forest, mountain and desert stay dry. Every other key keeps the strict reading, `isWetGround`.
+ */
+export const RICE_WET_TERRAINS = Object.freeze(['riverside', 'coastal', 'plains']);
+
+/**
  * THE READER'S STARTING FIGURES, in whole per cent: the leaning grain's share where it can grow (the land's other grain
  * takes the rest), and the terrain's agricultureCapacity at which ground is workable (forest's 0.6), where gardens are
  * assumed, as is an oasis.
@@ -106,18 +114,21 @@ export function isWetGround(terrain, available) {
  * One culture key's mix on this ground. The leaning grain takes its starting share where it can grow (rice only on wet
  * ground; maize and bread grain on any); the rest goes to the ground's other grain (rice on wet ground, unless rice is
  * the leaning; else bread grain). A rice-leaning key on dry ground, and every other key on dry ground, reads bread 1.
- * @param {unknown} key @param {boolean} wet @returns {StapleMix}
+ * A rice key reads its ground by terrain where the terrain is handed (`RICE_WET_TERRAINS`); every other key, and a rice
+ * key with no terrain handed, reads `wet`, the strict reading.
+ * @param {unknown} key @param {boolean} wet @param {string=} terrain @returns {StapleMix}
  */
-function mixOfKey(key, wet) {
+function mixOfKey(key, wet, terrain) {
   const lean = STAPLE_LEANINGS[/** @type {keyof typeof STAPLE_LEANINGS} */ (String(key))] || 'bread_grain';
+  const onWet = lean === 'rice' && terrain !== undefined ? RICE_WET_TERRAINS.includes(terrain) : wet;
   /** @type {StapleMix} */
   const mix = { bread_grain: 0, rice: 0, maize: 0 };
   // THE MAIZE KEY READS MAIZE ALONE, ON ANY GROUND (STAPLE BUILD 4, U5; N-12 point 5 (c), overruling E-147 point 2 for
   // this key alone): that world's bread is maize on every ground it settled, and no second grain rides beside it.
   if (lean === 'maize') { mix.maize = 1; return mix; }
-  const leanGrows = lean !== 'rice' || wet;
+  const leanGrows = lean !== 'rice' || onWet;
   if (!leanGrows) { mix.bread_grain = 1; return mix; }
-  const other = wet && lean !== 'rice' ? 'rice' : 'bread_grain';
+  const other = onWet && lean !== 'rice' ? 'rice' : 'bread_grain';
   if (other === lean) { mix[lean] = 1; return mix; }
   mix[lean] += STAPLE_FIGURES.leaningSharePct / 100;
   mix[other] += (100 - STAPLE_FIGURES.leaningSharePct) / 100;
@@ -125,16 +136,18 @@ function mixOfKey(key, wet) {
 }
 
 /**
- * The staple's mix: one key's, or a blend's average of its keys' (E-144 point 3 (b)). No culture reads bread 1.
- * @param {{ key?: unknown, sourceKeys?: unknown } | null | undefined} culture @param {boolean} wet @returns {StapleMix}
+ * The staple's mix: one key's, or a blend's average of its keys' (E-144 point 3 (b)), each key on its own ground. No
+ * culture reads bread 1.
+ * @param {{ key?: unknown, sourceKeys?: unknown } | null | undefined} culture @param {boolean} wet the strict reading
+ * @param {string=} terrain the ground's terrain, read by the rice keys (U5's second cut) @returns {StapleMix}
  */
-export function stapleMixOf(culture, wet) {
+export function stapleMixOf(culture, wet, terrain) {
   const keys = Array.isArray(culture?.sourceKeys) && culture.sourceKeys.length ? culture.sourceKeys : culture?.key ? [culture.key] : [];
   if (!keys.length) return { ...STAPLE_OF_AN_OLD_TOWN.mix };
   /** @type {StapleMix} */
   const sum = { bread_grain: 0, rice: 0, maize: 0 };
   for (const key of keys) {
-    const m = mixOfKey(key, wet);
+    const m = mixOfKey(key, wet, terrain);
     for (const g of STAPLE_GRAINS) sum[g] += m[g];
   }
   /** @type {StapleMix} */
@@ -229,7 +242,7 @@ export function stapleOf(input) {
   return {
     need,
     substitute,
-    mix: stapleMixOf(input?.culture, isWetGround(terrain, available)),
+    mix: stapleMixOf(input?.culture, isWetGround(terrain, available), terrain),
     kinds: { starch, animal, plants, bought: [...bought].sort() },
     expected,
     short,

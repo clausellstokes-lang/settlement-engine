@@ -31,7 +31,7 @@ import { liveMaterialFor } from './localMaterials.js'; import { hasMarketInstitu
 import { GRAIN_OWN_FIELDS_LINE, GRAIN_SURPLUS_LINE, LOCAL_COAL_LINE, LOCAL_COAL_SOLD_LINE, FORGE_HOUSE_WORDS, ALCHEMY_TRADE_LINE, ALCHEMIST_SUPPLEMENTS_LINE, GRAIN_BOUGHT_LINE, WOOL_LOCAL_LINE, WOOL_BOUGHT_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, FISH_EXPORT_LINE, QUARRY_LINE, MASONS_LINE, TIMBER_LINE, TIMBER_BOUGHT_LINE, trueIncomeDesc, houseOfWorkLine, keepRowsThePageBearsOut, shareIncomeRows, OWN_HARVEST_LINE, PILGRIM_HOUSE_WORDS } from './incomeLineSiblings.js'; import { offersFoodSurplus } from '../../domain/foodSurplus.js';
 
 
-export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggles = {}, config = {}) => {
+export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggles = {}, config = {}, cultureKeys = undefined) => { // STAPLE BUILD 5, U5's second cut: `cultureKeys`, a blend's two culture keys, handed to the food writer whose record is stored (`_keptFoodSec`), for the staple's mix
   // `tradeRoute` is this generator's own resolved-route argument and is the
   // authority for every route question asked below, world law included. The
   // pipeline's effective config repeats it, but a direct caller's config need
@@ -844,7 +844,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
   // only draw is a label-keyed fork, so this second call draws the same crop fortune and moves no
   // stream; every storage field (the months, the note, the resilience) follows the kept months.
   const _keptFoodSec = generateFoodSecurity(
-    tier, institutions, { ...config, tradeRouteAccess: tradeRoute }, boughtShare('stores', keepOf(prosperityStanding)), // R3: laid by at the standing label's share
+    tier, institutions, { ...config, tradeRouteAccess: tradeRoute }, boughtShare('stores', keepOf(prosperityStanding)), cultureKeys, // R3: laid by at the standing label's share
   );
   return {
       tier: tier,

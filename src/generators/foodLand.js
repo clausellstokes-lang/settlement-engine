@@ -218,15 +218,17 @@ export function foodLandOf(tier, institutions, config, landRoute) {
  * @param {number=} normalImportPct the food record's import share, where the caller holds it (a town's bought staple)
  * @param {string=} tradeRoute the route trade travels, where the caller holds it apart from the land's: the food writer
  *   hands the route a siege leaves (isolated), so a besieged place buys nothing by route (E-158 point 4 (a))
+ * @param {ReadonlyArray<string>=} sourceKeys a blend's two culture keys (`culturalIdentity.sourceKeys`), where the caller
+ *   holds them; the config stores the blend's own key alone (STAPLE BUILD 5, U5's second cut)
  */
-export function stapleOfLand(tier, institutions, config, landRoute, normalImportPct = 0, tradeRoute = undefined) {
+export function stapleOfLand(tier, institutions, config, landRoute, normalImportPct = 0, tradeRoute = undefined, sourceKeys = undefined) {
   const land = foodLandOf(tier, institutions, config, landRoute);
   return stapleOf({
     tier,
     foodSources: land.foodSources,
     grownShareOfNeed: land.grownShareOfNeed,
     land: { terrain: land.terrain, agricultureCapacity: land.terrainAgri, available: availableNativeResourceKeys(config) },
-    culture: { key: config.cultureProfileKey },
+    culture: { key: config.cultureProfileKey, sourceKeys },
     routeConnected: hasTradeRouteConnection(tradeRoute || landRoute || config.tradeRouteAccess || 'road'),
     normalImportPct,
     roster: nativeSemanticNames(institutions || []),

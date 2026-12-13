@@ -1,3 +1,78 @@
+# STAPLE BUILD 5
+
+git rev-parse HEAD at seating: 2b61153e9f784885134cdd4fbec359fefca8a897
+
+## SEATING
+
+- Seat: STAPLE BUILD 5, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), successor of STAPLE
+  BUILD 4 on this lane, seated by the chair's seating message on 2026-12-13 (its start file written 06:45 UTC).
+- Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-STAPLE-BUILD-5.txt` on the record at `a1335fbb0a`, sha256
+  `80e4f89a18998e291e9a58c453c0d38c87b156866cae383f3f6900d071c0d4a0`, matched; with `COMMON-NINETEENTH.md`.
+- The tip read by name at seating: `2b61153e9f`, equal letter for letter; the checkout deepened.
+
+## THE BASE (STEP 1, 07:02 UTC)
+
+- Push gates at `2b61153e9f`, each exit 0: type ratchet 167 (ceiling 167), strict domain 1113 (ceiling 1113), lint 0
+  errors (40 warnings); equal to STAPLE BUILD 4's.
+- THE NAMED TESTS (the RESUME PLAN's 110 files, `foodShareOneHome` among them) and the 11 beside: 121 files, 1669 passed,
+  36 failed, 33 skipped of 1738. The 27 reds of the named files by name, equal to STAPLE BUILD 4's close list:
+  `writerReach.walker` 9, `proseWiringCensus.walker` 9, `tuningRegister.walker` 3, `voiceMechanics` 2,
+  `generatorGoldenMaster` 1, `vendorPdfLazy` 1, `worldFactRederive` A7 1, `bar3Defecon2Lines` 1. Beside: `proseNumerics` 3
+  and `viabilityTruePage` 6, inherited.
+- Sent to the chair at 07:03 UTC.
+
+## U5, SECOND CUT: THE RICE KEYS' WET GROUND AND THE BLEND'S TWO KEYS: BUILT, FOR SIGNING
+
+- THE CURE:
+  - `stapleOf.js`: `RICE_WET_TERRAINS` (riverside, coastal, plains). A rice-leaning key (`east_asian`, `south_asian`)
+    reads its ground wet for the mix on those terrains and dry on hills, forest, mountain and desert; every other key,
+    and a rice key handed no terrain, keeps the strict `isWetGround`. `stapleMixOf(culture, wet, terrain)` reads each of
+    a blend's keys on its own ground; `stapleOf` hands it the terrain.
+  - THE BLEND'S KEYS, as an argument and never a config key (the config is stored, `assembleSettlement.js`): the economy
+    step reads `ctx.culturalIdentity` (its `reads` list says so) and hands `sourceKeys` to `generateEconomicState`, which
+    hands them to the food writer's stored call (`_keptFoodSec`), which hands them to `stapleOfLand`'s new last argument.
+    Every changed line in the economy files is changed in place: no cited line moves.
+  - NOT THREADED: `tradeGoods.js` and `assembleInstitutions.js` read the staple's need alone, which no key moves (the
+    roster step takes the keys in the third cut, where it first reads the mix); the economic state's first food-writer
+    call (read for prosperity and the surplus line only): a plant there redded nothing, so the line was taken back.
+  - No new stored field, no new stored shape, no new config key.
+- RED FIRST: `tests/generators/stapleWetGroundAndBlend.test.js`, red 7 of 9 at `2b61153e9f` (the two greens are guards:
+  every other key keeps the strict reading; a blend handed no keys reads bread grain), green 9 of 9.
+- PLANTS, each red, each file restored with sha256 equal: the rice keys on the strict reading (7 red,
+  `stapleOf.js` 6a984a0d...); the economy step hands no keys (1 red, `generateEconomy.js` f084d281...); the land's reader
+  drops the keys (3 red, `foodLand.js` d11f67e7...); the stored food-writer call hands no keys (1 red, `economicState.js`
+  5c4d1830...).
+- THE PROOF (`U5-WET-BLEND-PROOF.md`): over the 1245 the stored mix moves in 70 births and nothing else moves (need,
+  mill, Bakers, huller, band). By key: `east_asian` 109 births, rice above nothing old 20, new 49 (coastal 0 to 16,
+  plains 0 to 13; riverside 20 stay; desert, forest, hills, mountain 0); `south_asian` 116 births, old 10, new 51
+  (coastal 0 to 18, plains 0 to 23; riverside 10 stay; the dry four 0). No birth lost rice. The corpus holds no blend;
+  of a sample of 84 blended births, 25 move, each a blend whose rice or maize key now reaches the mix (e.g.
+  `east_asian+germanic` on riverside bread .8 rice .2 to .5 and .5; `mesoamerican+norse` bread 1 to .5 and .5); no band
+  moves. By field over the 720: 46 births, `economicState.foodSecurity` alone. No printed word reads the mix.
+- THE STORED MIX OF NEW BIRTHS THAT MOVES IS THE CHAIR'S TO SIGN; a saved town keeps the mix it was born with.
+- THE NAMED TESTS with the cut (122 files: the 121 and the new file): the base's reds by name and one more,
+  `worldFactRederive` A4, the culture reader register: `economy/economicState.js` now carries the culture keys
+  (`cultureKeys`) and joined the set as a real reader; its row is added with a dated note (as U1 added `stapleOf.js`'s).
+  The file then reads 6 of 7, A7 red as at the base (its misses 7).
+- Pushed with this STATE; sent to the chair FOR SIGNING (the message ends the turn).
+
+## RESUME PLAN (STAPLE BUILD 5, written at U5's second cut)
+
+A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-5.txt` on the record (its ORDER), this section, and
+STAPLE BUILD 4's RESUME PLAN below (its points 1, 3 (3) and (4), 4 and 5 stand). Read every record entry newer than N-17
+that names the staple or this lane.
+1. SET UP as STAPLE BUILD 3's point 1 says. The named tests: the 110 of `named` in STAPLE BUILD 4's point 1, the 11
+   beside them (`grep -rlE "foodLand|stapleOfLand|foodRowShown|viabilitySummary" tests`, less the 110) and
+   `tests/generators/stapleWetGroundAndBlend.test.js`. Their reds: the 27 by name of STAPLE BUILD 4's point 1, and
+   beside them `proseNumerics` 3 and `viabilityTruePage` 6, inherited.
+2. THE PROOF TOOLS: `tools/u5-staple-births.mjs dump <tree> <out.json>` (every birth of the 1245: mix, need, mills,
+   Bakers, hullers, band; about 2 min 20 s) then `moved`, `rice` or `blends`; `tools/u5-blend-sample.mjs` for blends.
+3. NEXT, if the chair signs the second cut: the third cut (the mill rows and the Bakers by the bread share; the roster
+   step takes the blend's keys there, through `assembleInstitutions.js`'s `stapleOfLand` call), then the fourth (the
+   huller with its goods), the need's measure, U6, the walker's keys, as the start file orders.
+
+---
+
 # STAPLE BUILD 4
 
 git rev-parse HEAD at seating: 6befb08410e69a6e6efdd6c3952ed287c592324c

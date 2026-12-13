@@ -101,7 +101,7 @@ export function wholePoundsOf(need, production, imported, magic, uncovered) {
 // foodGenerator <-> isolationSupport import cycle (46459cb16). Re-exported so every caller keeps its import.
 export { foodLandOf } from './foodLand.js';
 
-export function generateFoodSecurity(tier, institutions, config, storesShare = 1) {
+export function generateFoodSecurity(tier, institutions, config, storesShare = 1, cultureKeys = undefined) { // STAPLE BUILD 5, U5's second cut: `cultureKeys`, a blend's two culture keys (`culturalIdentity.sourceKeys`), read by the staple's mix alone
   // Native catalog names remain a compatibility vocabulary for old saves.
   // Current custom names are presentation-only and must not impersonate a
   // granary, mill, market, magical transit node, or religious food anchor.
@@ -433,7 +433,7 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
     // are the stage lists the chains (which read this record) replace, so bought kinds here are a town's hinterland
     // share alone. Trade buys by the route a siege leaves (`effectiveRoute`, isolated under a siege), as the hinterland's
     // carts read it: under a siege nothing is bought by route (E-158 point 4 (a)).
-    staple: stapleOfLand(tier, institutions, config, route, importPct, effectiveRoute),
+    staple: stapleOfLand(tier, institutions, config, route, importPct, effectiveRoute, cultureKeys),
   });
   // THE KINDS TERM (STAPLE BUILD 2, unit U4; E-143 point 5 (C)): a place short of the kinds of food its size expects
   // has its band read 5 points of gap lower for each kind it lacks (data/foodKindsTerm.js :: foodKindsGapOf). The label
