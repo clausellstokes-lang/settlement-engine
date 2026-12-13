@@ -13,7 +13,8 @@
  * relationship is hostile/suppressed, or there's no overlap — so it never
  * perturbs a settlement generated without a neighbour.
  */
-import { goodsIntersect } from './goodsCatalog.js';
+// ENGINE STEP 6 unit 2 (a), the chair's principle (E-141 point 5 (a)): an entry that names a good is read as its goods, keyed
+import { catalogueGoodsIntersect } from '../supply/listEntryGoods.js';
 import { finishedGoodsCategoryOf } from '../../data/finishedGoodsCategory.js';
 
 // Relationships under which the settlements don't openly trade goods.
@@ -60,8 +61,8 @@ export function deriveTradeLinks(exportsList, importsList, neighbourProfile, opt
   };
 
   // 1) canonical good id — same good traded both ways.
-  for (const m of goodsIntersect(importsList || [], np.primaryExports || [])) push(m.sourceLabel, m.id, 'import', false);
-  for (const m of goodsIntersect(exportsList || [], np.primaryImports || [])) push(m.sourceLabel, m.id, 'export', false);
+  for (const m of catalogueGoodsIntersect(importsList || [], np.primaryExports || [])) push(m.sourceLabel, m.id, 'import', false);
+  for (const m of catalogueGoodsIntersect(exportsList || [], np.primaryImports || [])) push(m.sourceLabel, m.id, 'export', false);
 
   // 2) category bridge — one link per category per direction.
   const ourCat = (/** @type {string} */ label) => (opts.satisfiesOf && opts.satisfiesOf(label)) || finishedGoodsCategoryOf(label);
