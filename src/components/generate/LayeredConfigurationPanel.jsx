@@ -35,14 +35,17 @@
  * @enforced-by tests/ui/anonPreGenLocked.test.jsx
  */
 
-import { useEffect } from 'react';
+import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { track, EVENTS } from '../../lib/analytics.js';
 import { useStore } from '../../store/index.js';
 import ConfigurationPanel from '../ConfigurationPanel.jsx';
-import InstitutionalGrid from '../InstitutionalGrid.jsx';
-import ServicesTogglePanel from '../ServicesTogglePanel.jsx';
-import TradeDynamicsPanel from '../TradeDynamicsPanel.jsx';
+import InstitutionalGrid, { useInstitutionsMatchCount } from '../InstitutionalGrid.jsx';
+import ServicesTogglePanel, { useServicesMatchCount } from '../ServicesTogglePanel.jsx';
+import TradeDynamicsPanel, { useGoodsMatchCount } from '../TradeDynamicsPanel.jsx';
+import { StripSearch } from '../ControlsStrip.jsx';
 import CharacterPresetCard from './CharacterPresetCard.jsx';
+import { FoldState, heldSetter } from './foldState.js';
+import { searchText } from './searchWords.js';
 import ResetConstraintsButton from './ResetConstraintsButton.jsx';
 import PlaceInRegionCard from './PlaceInRegionCard.jsx';
 import Disclosure from '../primitives/Disclosure.jsx';
@@ -50,7 +53,7 @@ import DesktopOnlyGate from '../primitives/DesktopOnlyGate.jsx';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import { REFUSAL_REASONS, refusalOf } from '../../lib/refusalReasons.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { INK, BODY, SECOND, BORDER, BORDER2, CARD_HDR, serif_, FS, SP } from '../theme.js';
+import { SP } from '../theme.js';
 
 // Deep-constraints sections — each keeps its wizard STEP ID so funnel analytics
 // (wizard_step_viewed) still fire when the section is opened.
@@ -71,21 +74,141 @@ const DEEP_SECTIONS = [
  * renders inside the disclosure, above the absorbed wizard Panel.
  * @param {{ id: string, label: string, hint: string, collapsedHint: string, Panel: React.ComponentType, first?: boolean }} props
  */
-function DeepSection({ id, label, hint, collapsedHint, Panel, first = false }) {
+function DeepSection({ id, label, hint, collapsedHint, Panel, open, onOpenChange, query, count, held, setHeld }) {
+  // SITE-PAGE CREATE Q, cure (a): the fold holds its panel's insides, so they outlive the panel when the fold shuts.
+  const memory = useMemo(() => ({ values: held || {}, set: heldSetter(setHeld, id) }), [held, setHeld, id]);
   const onFirstOpen = () => {
     try {
       track(EVENTS.WIZARD_STEP_VIEWED, { step_id: id, mode: 'layered', direction: 'expand' });
     } catch { /* analytics must never affect the panel */ }
   };
   return (
-    // One stack under the section's header band: the first joins the band flush, the
-    // rest overlap by the hairline so two borders never double into a 2px seam.
-    <div data-section-id={id} style={{ marginTop: first ? 0 : -1 }}>
-      <Disclosure title={label} hint={collapsedHint} onFirstOpen={onFirstOpen}>
-        <div style={{ marginBottom: SP.sm, fontSize: FS.xs, color: SECOND, lineHeight: 1.5 }}>{hint}</div>
-        <Panel />
+    // On the sheet (SITE-PAGE CREATE H, 2026-12-09): the Disclosure's `sheet` form, a fold under a hairline; the
+    // descriptive hint is the grammar's help line above the absorbed wizard Panel.
+    <div data-section-id={id}>
+      <Disclosure
+        title={label} hint={collapsedHint} onFirstOpen={onFirstOpen} sheet
+        open={open} onOpenChange={onOpenChange} actions={query ? matchWords(count) : null}
+      >
+        <p className="sg-help-line">{hint}</p>
+        <FoldState.Provider value={memory}><Panel query={query} /></FoldState.Provider>
       </Disclosure>
     </div>
+  );
+}
+
+// SITE-PAGE CREATE S, cure (m): how long the text stands unchanged before the region says the folds' lines.
+const REST_MS = 500;
+
+// The words a fold's line says while the section's search holds a text (the owner's ruled words, 2026-12-09).
+function matchWords(n) {
+  return n === 0 ? 'No matches' : n === 1 ? '1 match' : `${n} matches`;
+}
+
+// SITE-PAGE CREATE T, cure (e): whether a row of the folds (under a text, every row a panel draws is a match) stands in the
+// window between the held field's foot and the window's, inside the list that scrolls it, if one does.
+function matchInWindow(wrap, folds) {
+  const top = wrap.getBoundingClientRect().bottom;
+  for (const row of folds.querySelectorAll('.sheet-fold-body [role="button"]')) {
+    const r = row.getBoundingClientRect();
+    const clip = row.closest('.cr-goods-list')?.getBoundingClientRect();
+    const lo = clip ? Math.max(top, clip.top) : top;
+    const hi = clip ? Math.min(window.innerHeight, clip.bottom) : window.innerHeight;
+    if (r.height > 0 && r.bottom > lo && r.top < hi) return true;
+  }
+  return false;
+}
+
+/**
+ * THE ONE SEARCH (SITE-PAGE CREATE M, commit 2b; the owner, 2026-12-09: "there's needs to be a search engine because
+ * that's over 300 items to choose from"): one field on the section's line filters the three folds at once, each by its
+ * panel's own rule (the panel's filter, read by the panel and by its count hook). While a text stands each fold's line
+ * says how many of its rows match; a fold with matches is open, one with none shut, and a fold the person opens or
+ * shuts by hand keeps that choice while the text stands. Emptying the text returns each fold to how it stood before.
+ * The text lives only while the form is open: nothing stored, never part of a request.
+ * @enforced-by tests/components/sectionSearch.test.jsx
+ */
+function ConstraintFolds() {
+  const [typed, setTyped] = useState('');
+  // SITE-PAGE CREATE R, cures (f) and (j): the field keeps what was typed; the folds, their counts and the panels read it
+  // as the search reads it, its words joined by one space (no spaces at its ends; a text of spaces is no text).
+  const query = searchText(typed);
+  const [restOpen, setRestOpen] = useState({});
+  const [queryOpen, setQueryOpen] = useState({});
+  // Each fold's panel's insides (cure (a)), by fold id; in memory only.
+  const [held, setHeld] = useState({});
+  // SITE-PAGE CREATE Q, cure (c) (E-42 point 2): a fold is opened by the search wherever the text matches a row of it with
+  // its filter at "All" (`matched`), and its line counts what it then shows, its panel's filter with the text (`counts`).
+  const filterOf = (id) => held[id]?.filterMode ?? 'all';
+  const matched = {
+    institutions: useInstitutionsMatchCount(query),
+    services: useServicesMatchCount(query),
+    trade: useGoodsMatchCount(query),
+  };
+  const counts = {
+    institutions: useInstitutionsMatchCount(query, filterOf('institutions')),
+    services: useServicesMatchCount(query, filterOf('services')),
+    trade: useGoodsMatchCount(query, filterOf('trade')),
+  };
+  // SITE-PAGE CREATE S, cure (m) (the owner's word, E-48 point 5; E-71): A SCREEN READER IS TOLD THE COUNTS ONCE THE TYPING
+  // RESTS. One polite region no eye sees says each fold's name with its count line, in the folds' order, in the page's own
+  // words, once the searched text has stood unchanged for REST_MS; emptied when that text changes, so it is never written
+  // on a key. It is drawn only while a text stands (from the first key, before its words), so nothing of the section at
+  // rest moves. In memory only.
+  const [rested, setRested] = useState('');
+  useEffect(() => {
+    if (!query) return undefined;
+    const t = setTimeout(() => setRested(query), REST_MS);
+    return () => clearTimeout(t);
+  }, [query]);
+  const spoken = query && rested === query ? `${DEEP_SECTIONS.map((s) => `${s.label}: ${matchWords(counts[s.id])}`).join('. ')}.` : '';
+  const onQuery = (text) => {
+    setTyped(text);
+    if (searchText(text) !== query) setRested('');
+    if (!searchText(text)) setQueryOpen({});
+  };
+  // SITE-PAGE CREATE T, cure (e) (E-42 point 3 (e)): WHAT MATCHES IS IN THE WINDOW. Once the panels have drawn the settled
+  // text (the render a key's deferred value brings, which opens the groups: after the key's own frame), one read of the
+  // window: where a fold shows a match and no row that matches stands in the window, the page moves so that the head of
+  // the first fold that shows a match stands just under the held field (the folds' scroll margin, createForms.css). Never
+  // while a matching row stands in the window, never twice for one text, never in the render where the text first
+  // stands. Nothing laid out (no box for the field), nothing read. Where the person stood is not given back at the clear.
+  const settled = useDeferredValue(query, '');
+  const wrapRef = useRef(null);
+  const foldsRef = useRef(null);
+  const seen = useRef({ query: '', read: '' });
+  useLayoutEffect(() => {
+    const s = seen.current;
+    const fresh = s.query !== query;
+    s.query = query;
+    if (!query) { s.read = ''; return; }
+    if (fresh || settled !== query || s.read === query) return;
+    s.read = query;
+    const wrap = wrapRef.current; const folds = foldsRef.current;
+    const first = DEEP_SECTIONS.find((d) => counts[d.id] > 0);
+    if (!first || !wrap || !folds || wrap.getBoundingClientRect().height === 0 || matchInWindow(wrap, folds)) return;
+    folds.querySelector(`[data-section-id="${first.id}"] .sheet-fold-head`)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
+  const openOf = (id) => (query ? (queryOpen[id] ?? matched[id] > 0) : !!restOpen[id]);
+  const setOpenOf = (id) => (next) => (query
+    ? setQueryOpen((m) => ({ ...m, [id]: next }))
+    : setRestOpen((m) => ({ ...m, [id]: next })));
+  return (
+    <>
+      <div className="cr-search" ref={wrapRef}>
+        <StripSearch search={typed} setSearch={onQuery} placeholder="Search institutions, services and goods" />
+      </div>
+      <div className="cr-folds" ref={foldsRef}>
+        {DEEP_SECTIONS.map((s) => (
+          <DeepSection
+            key={s.id} {...s}
+            open={openOf(s.id)} onOpenChange={setOpenOf(s.id)} query={query} count={counts[s.id]}
+            held={held[s.id]} setHeld={setHeld}
+          />
+        ))}
+      </div>
+      {query && <p className="sr-only" aria-live="polite">{spoken}</p>}
+    </>
   );
 }
 
@@ -153,53 +276,32 @@ export default function LayeredConfigurationPanel({ mode = 'advanced', showPlace
           defaults) — keeping the phone path to the Basic authoring shape. */}
       <CharacterPresetCard advanced={advancedOnDesktop} />
 
-      {/* Foundations (always-on) + Fine-tune (collapsible). The outer bordered
-          wrapper was removed: ConfigurationPanel already renders its OWN bordered
-          card, so wrapping it produced card-in-card box-soup — do not bring it back.
-          ⛔ THE "Foundations" LABEL IS THAT CARD'S HEADER BAND, NOT A BORDERLESS GROUP
-          HEADER ON THE PAINTING (the owner, 2026-11-10: the configuration's headers "are
-          hard to read"; its subtitle read 1.0–2.3:1 over `.page-bg.is-flow`). The band is
-          the card-header surface in the card's own border (BORDER2), with NO bottom edge:
-          the card's top border is the one divider, so header and body are one outline.
-          @enforced-by tests/components/createHeadersOnPlates.test.jsx */}
-      <div data-section-id="config" style={{ marginBottom: SP.sm }}>
-        <div data-testid="foundations-band" style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, padding: `${SP.sm}px ${SP.lg}px`, background: CARD_HDR, border: `1px solid ${BORDER2}`, borderBottom: 0, flexWrap: 'wrap' }}>
-          <span style={{ fontFamily: serif_, fontSize: FS.xl, fontWeight: 700, color: INK }}>Foundations</span>
-          {/* Subtitles at the passing ink (BODY) and FS.sm, never MUTED (3.3:1 on these
-              plates, the theme's own "fails 4.5:1"). 2026-11-10. */}
-          <span style={{ fontSize: FS.sm, color: BODY }}>size, route, culture: the essentials</span>
-        </div>
-        <div>
-          {/* Fine-tune (sliders, nearby-resource cycling, stress) is Advanced-only
-              and, on mobile, a dense sub-44px / nested-scroll surface — so it
-              defers to desktop. The phone keeps the Foundations select grids,
-              which already collapse to one column. */}
-          <ConfigurationPanel showFineTune={advancedOnDesktop} />
-        </div>
-      </div>
+      {/* ON THE SHEET (SITE-PAGE CREATE D, 2026-12-08; Advanced at a desk SITE-PAGE CREATE H, 2026-12-09): Foundations
+          is a section of Create's working sheet on every path: the grammar's h2 and its line, the fields in the
+          section's grid (ConfigurationPanel's `sheet`). Fine-tune (nearby resources, stress) is Advanced at a desk's
+          alone; on a phone it defers to desktop, the phone keeping the Foundations fields in one column. The band and
+          the card it replaced are gone; the wash's paper is the plate the owner's 2026-11-10 order asks for.
+          @enforced-by tests/components/createFormFrame.test.jsx, tests/components/createHeadersOnPlates.test.jsx */}
+      <section data-section-id="config" className="cr-section" aria-labelledby="cr-foundations">
+        <h2 id="cr-foundations" data-testid="foundations-band">Foundations</h2>
+        <p className="sg-help-line">size, route, culture: the essentials</p>
+        <ConfigurationPanel showFineTune={advancedOnDesktop} sheet />
+      </section>
 
-      {/* Deep constraints (Advanced only) — collapsibles absorbing
-          Institutions / Services / Trade. Basic mode randomises these. */}
+      {/* Deep constraints (Advanced only): collapsibles absorbing Institutions / Services / Trade. Basic mode
+          randomises these. ON THE SHEET (SITE-PAGE CREATE H, 2026-12-09): a section of Create's working sheet, the
+          grammar's h2 and its line, the group-level undo (Clear all, which clears the three grids' bags at once) beside
+          the line, the three folds under it; the band and its card edge are gone.
+          @enforced-by tests/components/createFormFrame.test.jsx */}
       {advancedOnDesktop && (
-        <div style={{ marginTop: SP.md }}>
-          {/* Keyword-first header with real information scent (P1): front-load
-              WHAT this group controls at a visible tier, not a muted micro-cap
-              that reads as fine print. This is the expert accelerator — sell that
-              the depth exists, never bury it. */}
-          {/* ⛔ THE HEADER BAND OF THE THREE DISCLOSURES BELOW (2026-11-10, as Foundations
-              above): the card-header surface in the disclosures' own BORDER, no bottom
-              edge, the first disclosure joined flush beneath it. Clear all keeps its place. */}
-          <div data-testid="constraints-band" style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, padding: `${SP.sm}px ${SP.lg}px`, background: CARD_HDR, border: `1px solid ${BORDER}`, borderBottom: 0, flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: serif_, fontSize: FS.xl, fontWeight: 700, color: INK }}>
-              Institutions, services and trade
-            </span>
-            <span style={{ fontSize: FS.sm, color: BODY }}>force or forbid specifics</span>
-            {/* The group-level undo for the three grids below: each grid's own
-                Reset clears one bag, this clears all three at once. */}
+        <section className="cr-section" aria-labelledby="cr-constraints">
+          <h2 id="cr-constraints" data-testid="constraints-band">Institutions, services and trade</h2>
+          <div className="cr-line-tools">
+            <p className="sg-help-line">force or forbid specifics</p>
             <ResetConstraintsButton />
           </div>
-          {DEEP_SECTIONS.map((s, i) => <DeepSection key={s.id} {...s} first={i === 0} />)}
-        </div>
+          <ConstraintFolds />
+        </section>
       )}
 
       {/* Mobile + Advanced: the hard-constraint editors (Institutions, Services,

@@ -1,0 +1,40 @@
+{
+ "section": "248 2392.94 944 297.5",
+ "boxes": [
+  "h2 248 2392.94 944 27.5",
+  "div.cr-line-tools 248 2428.44 944 44",
+  "p.sg-help-line 248 2440.28 144.64 20.3",
+  "span.cr-clear 896.72 2428.44 295.28 44",
+  "span.sg-help-line 896.72 2440.28 194.23 20.3",
+  "button.oc-m-press.sf-btn 1102.95 2428.44 89.05 44",
+  "div.cr-search 248 2492.44 942 44",
+  "div.cr-strip-search 248 2492.44 942 44",
+  "input 248 2492.44 942 44",
+  "div.cr-folds 248 2552.44 942 138",
+  "div 248 2552.44 942 46",
+  "section.sheet-fold 248 2552.44 942 46",
+  "button.sheet-fold-head 248 2553.44 942 44",
+  "span.sheet-fold-mark 248 2568.44 14 14",
+  "span.sheet-fold-title 274 2565.94 813.23 19",
+  "span.sheet-fold-hint 1099.23 2565.94 90.77 19",
+  "div 248 2598.44 942 46",
+  "section.sheet-fold 248 2598.44 942 46",
+  "button.sheet-fold-head 248 2599.44 942 44",
+  "span.sheet-fold-mark 248 2614.44 14 14",
+  "span.sheet-fold-title 274 2611.94 781.66 19",
+  "span.sheet-fold-hint 1067.66 2611.94 122.34 19",
+  "div 248 2644.44 942 46",
+  "section.sheet-fold 248 2644.44 942 46",
+  "button.sheet-fold-head 248 2645.44 942 44",
+  "span.sheet-fold-mark 248 2660.44 14 14",
+  "span.sheet-fold-title 274 2657.94 790.41 19",
+  "span.sheet-fold-hint 1076.41 2657.94 113.59 19"
+ ],
+ "tab": [
+  "input 0 Search institutions, services and goods",
+  "button 0 ▸InstitutionsForce or forbid",
+  "button 0 ▸Available ServicesGuarantee or forbid",
+  "button 0 ▸Trade DynamicsExports & imports"
+ ],
+ "scrollY": 0
+}

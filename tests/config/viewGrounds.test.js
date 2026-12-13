@@ -60,10 +60,16 @@ function resolve(key) {
 }
 const todayFields = (r) => [r.url.match(/backgrounds\/([\w-]+)\.jpg/)[1], r.isFlow, r.clean, r.paintedBelowHeader, r.scrimProfile];
 
+// Create's two forms, listed by their pages (SITE-PAGE CREATE, the chair's ruling of 2026-12-09): they stand on the wash
+// (below), each on its mode's own painting as TODAY has it; `generate:custom` and `generate:null` stay in the table
+// of views not listed, as the base has them.
+const LISTED_FORMS = Object.freeze({ 'generate:basic': 'basic', 'generate:advanced': 'advanced' });
+
 describe('a view that is not listed keeps today\'s ground', () => {
   for (const key of Object.keys(TODAY)) {
     const view = key.split(':')[0];
     if (Object.hasOwn(VIEW_GROUNDS, view) && !key.includes(':')) continue;
+    if (Object.hasOwn(LISTED_FORMS, key)) continue;
     it(`${key} resolves exactly as on the base, with today's ground`, () => {
       const r = resolve(key);
       expect(todayFields(r)).toEqual(TODAY[key]);
@@ -95,9 +101,47 @@ describe('a listed view stands on the wash', () => {
     });
   }
 
-  it('the generation flow never takes the wash, whatever is listed', () => {
-    const r = resolveViewBackground({ view: 'generate', wizardMode: 'basic' });
-    expect(r.ground).toBe('today');
+  for (const [key, mode] of Object.entries(LISTED_FORMS)) {
+    it(`${key}: the wash \`create\`, the working width, and today's painting for that mode`, () => {
+      const r = resolve(key);
+      expect(r.ground).toBe('wash');
+      expect(r.washName).toBe('create');
+      expect(r.width).toBe('working');
+      expect(WASH_NAMES).toContain('create');
+      expect(todayFields(r)).toEqual(TODAY[key]);
+      expect(VIEW_GROUNDS.generate.pages[mode]).toEqual({ wash: 'create', width: 'working' });
+    });
+  }
+
+  // THE FLOW GUARD, held on tables of its own handed to the resolver (its teeth do not hang on the product's listing).
+  const FLOW = Object.freeze({
+    basic: { wizardMode: 'basic' },
+    advanced: { wizardMode: 'advanced' },
+    custom: { wizardMode: 'custom' },
+    'a settlement in the store': { wizardMode: 'basic', settlement: {} },
+  });
+  const WHOLE = { generate: { wash: 'create', width: 'working' } };
+  const BASIC_ONLY = { generate: { pages: { basic: { wash: 'create', width: 'working' } } } };
+
+  for (const [name, args] of Object.entries(FLOW)) {
+    it(`a whole-view entry for generate never washes a page of the flow: ${name}`, () => {
+      const r = resolveViewBackground({ view: 'generate', ...args }, WHOLE);
+      expect(r.ground).toBe('today');
+      expect(r.washName).toBeNull();
+      expect(r.width).toBeNull();
+    });
+  }
+
+  it('a pages entry washes ONLY the pages it names (basic alone named: advanced and a settlement keep today\'s ground)', () => {
+    const named = resolveViewBackground({ view: 'generate', ...FLOW.basic }, BASIC_ONLY);
+    expect(named.ground).toBe('wash');
+    expect(named.washName).toBe('create');
+    expect(named.width).toBe('working');
+    for (const other of ['advanced', 'a settlement in the store']) {
+      const r = resolveViewBackground({ view: 'generate', ...FLOW[other] }, BASIC_ONLY);
+      expect(r.ground, other).toBe('today');
+      expect(r.washName, other).toBeNull();
+    }
   });
 });
 

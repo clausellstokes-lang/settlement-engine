@@ -1,0 +1,987 @@
+{
+ "who": "free",
+ "width": 390,
+ "outside": 0,
+ "closed": {
+  "text": [
+   "Create",
+   "·",
+   "Basic",
+   "Advanced",
+   "Forge a settlement",
+   "Pick a character and the foundations. Open Fine-tune and the deep constraints to control institutions, services, and trade. Generate when ready.",
+   "Character",
+   "Pick a settlement archetype to shape it in one tap",
+   "Pick an archetype to shape the settlement. The simulator rolls the finer priorities for you.",
+   "NEUTRAL",
+   "✓ Balanced",
+   "ECONOMIC",
+   "Merchant Republic",
+   "Trade Crossroads",
+   "Mining Colony",
+   "MILITARY",
+   "Military Fortress",
+   "Frontier Outpost",
+   "Besieged Holdout",
+   "Embattled: Creature Threat",
+   "RELIGIOUS",
+   "Theocracy",
+   "Holy Sanctuary",
+   "Crusader Chapter",
+   "ARCANE",
+   "Mage City",
+   "Arcane Academy",
+   "Monster Hunters' Lodge",
+   "CRIMINAL",
+   "Lawless Frontier",
+   "Criminal Haven",
+   "CIVIC",
+   "Safe Province Capital",
+   "Foundations",
+   "size, route, culture: the essentials",
+   "SETTLEMENT NAME (OPTIONAL)",
+   "SIZE",
+   "?",
+   "Random",
+   "Thorpe (5–30)",
+   "Hamlet (20–100)",
+   "Village (75–400)",
+   "Town (300–2,500)",
+   "City (2,000–15,000)",
+   "Metropolis (15,000+)",
+   "Custom…",
+   "TRADE ROUTE",
+   "?",
+   "Random",
+   "Road",
+   "River",
+   "Port",
+   "Crossroads",
+   "Isolated",
+   "Mountain Pass",
+   "TERRAIN",
+   "?",
+   "Auto (from route)",
+   "Plains / Farmland",
+   "Forest / Woodland",
+   "Rolling Hills",
+   "River Valley",
+   "Coastal",
+   "Mountain",
+   "Desert / Arid",
+   "CULTURAL TRADITION",
+   "?",
+   "Random",
+   "Mixed",
+   "Germanic-inspired",
+   "Latin-inspired",
+   "Celtic-inspired",
+   "Arabic-inspired",
+   "Norse-inspired",
+   "Slavic-inspired",
+   "East-Asian-inspired",
+   "Mesoamerican-inspired",
+   "South-Asian-inspired",
+   "Steppe-inspired",
+   "Greek-inspired",
+   "Sets names and a local design grammar for built form, civic life, foodways, exchange, worship, and defense, with modest institution likelihoods.",
+   "GENERATED THEMES",
+   "Heroic",
+   "Grounded",
+   "Grim",
+   "Custom boundaries",
+   "Grounded is the default. Grim explicitly permits generated slavery, trafficking, and torture themes.",
+   "AGE",
+   "?",
+   "Random",
+   "Newly founded",
+   "Custom years",
+   "REGIONAL THREAT",
+   "?",
+   "Random",
+   "Safe Heartland",
+   "Active Frontier",
+   "Embattled Region",
+   "Heartland is quiet. Frontier sees raids and patrols. Embattled means active war or monster pressure.",
+   "MAGIC IN THE WORLD?",
+   "?",
+   "Yes. Magic exists",
+   "○ No. Historical mode",
+   "Hard constraints are best set on desktop",
+   "Forcing or forbidding specific institutions, services, and trade goods needs the full constraint console, which has room to work on a larger screen. On your phone you can pick a character, set the foundations, and generate a draft. The simulator rolls these constraints from working defaults until you refine them on desktop.",
+   "YOUR SETTINGS",
+   "Fully procedural",
+   "The simulator decides everything. Steer it with the controls above.",
+   "Size",
+   "Random",
+   "Tradition",
+   "Random",
+   "Themes",
+   "Grounded",
+   "Trade route",
+   "Random",
+   "Threat",
+   "Random",
+   "Magic",
+   "On",
+   "Forge a draft",
+   "Roughly 10 to 20 seconds. Watch the pipeline as it runs."
+  ],
+  "items": [
+   {
+    "k": "ctl",
+    "label": "Create, change mode",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Basic",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Advanced",
+    "kind": "button",
+    "disabled": false,
+    "pressed": true
+   },
+   {
+    "k": "head",
+    "tag": "h2",
+    "text": "Forge a settlement"
+   },
+   {
+    "k": "ctl",
+    "label": "✓ Balanced",
+    "kind": "button",
+    "disabled": false,
+    "pressed": true
+   },
+   {
+    "k": "ctl",
+    "label": "Merchant Republic",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Trade Crossroads",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Mining Colony",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Military Fortress",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Frontier Outpost",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Besieged Holdout",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Embattled: Creature Threat",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Theocracy",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Holy Sanctuary",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Crusader Chapter",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Mage City",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Arcane Academy",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Monster Hunters' Lodge",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Lawless Frontier",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Criminal Haven",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Safe Province Capital",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "head",
+    "tag": "span",
+    "text": "Foundations"
+   },
+   {
+    "k": "ctl",
+    "label": "Settlement Name (optional)",
+    "kind": "input:text",
+    "disabled": false,
+    "value": ""
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Settlement size",
+    "kind": "fold",
+    "disabled": false,
+    "open": false,
+    "near": "SIZE"
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Thorpe (5–30)",
+     "Hamlet (20–100)",
+     "Village (75–400)",
+     "Town (300–2,500)",
+     "City (2,000–15,000)",
+     "Metropolis (15,000+)",
+     "Custom…"
+    ],
+    "value": "Random",
+    "near": "SIZE"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Trade Route",
+    "kind": "fold",
+    "disabled": false,
+    "open": false,
+    "near": "TRADE ROUTE"
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Road",
+     "River",
+     "Port",
+     "Crossroads",
+     "Isolated",
+     "Mountain Pass"
+    ],
+    "value": "Random",
+    "near": "SIZE"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Terrain",
+    "kind": "fold",
+    "disabled": false,
+    "open": false,
+    "near": "TERRAIN"
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Auto (from route)",
+     "Plains / Farmland",
+     "Forest / Woodland",
+     "Rolling Hills",
+     "River Valley",
+     "Coastal",
+     "Mountain",
+     "Desert / Arid"
+    ],
+    "value": "Auto (from route)",
+    "near": "SIZE"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Culture",
+    "kind": "fold",
+    "disabled": false,
+    "open": false,
+    "near": "CULTURAL TRADITION"
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Mixed",
+     "Germanic-inspired",
+     "Latin-inspired",
+     "Celtic-inspired",
+     "Arabic-inspired",
+     "Norse-inspired",
+     "Slavic-inspired",
+     "East-Asian-inspired",
+     "Mesoamerican-inspired",
+     "South-Asian-inspired",
+     "Steppe-inspired",
+     "Greek-inspired"
+    ],
+    "value": "Random",
+    "near": "CULTURAL TRADITION"
+   },
+   {
+    "k": "ctl",
+    "label": "Generated themes",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Heroic",
+     "Grounded",
+     "Grim",
+     "Custom boundaries"
+    ],
+    "value": "Grounded"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: settlement-age",
+    "kind": "fold",
+    "disabled": false,
+    "open": false,
+    "near": "AGE"
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Newly founded",
+     "Custom years"
+    ],
+    "value": "Random",
+    "near": "CULTURAL TRADITION"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Monster Threat",
+    "kind": "fold",
+    "disabled": false,
+    "open": false,
+    "near": "REGIONAL THREAT"
+   },
+   {
+    "k": "ctl",
+    "label": "Regional Threat",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Safe Heartland",
+     "Active Frontier",
+     "Embattled Region"
+    ],
+    "value": "Random"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Magic Level",
+    "kind": "fold",
+    "disabled": false,
+    "open": false,
+    "near": "MAGIC IN THE WORLD?"
+   },
+   {
+    "k": "ctl",
+    "label": "Magic in the World",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Yes. Magic exists",
+     "○ No. Historical mode"
+    ],
+    "value": "Yes. Magic exists"
+   },
+   {
+    "k": "head",
+    "tag": "h2",
+    "text": "Hard constraints are best set on desktop"
+   },
+   {
+    "k": "ctl",
+    "label": "Forge a draft",
+    "kind": "button",
+    "disabled": false
+   }
+  ],
+  "screens": 3.16,
+  "serviceRows": null,
+  "colWidth": 366,
+  "colLeft": 12
+ },
+ "open": {
+  "text": [
+   "Create",
+   "·",
+   "Basic",
+   "Advanced",
+   "Forge a settlement",
+   "Pick a character and the foundations. Open Fine-tune and the deep constraints to control institutions, services, and trade. Generate when ready.",
+   "Character",
+   "Pick a settlement archetype to shape it in one tap",
+   "Pick an archetype to shape the settlement. The simulator rolls the finer priorities for you.",
+   "NEUTRAL",
+   "✓ Balanced",
+   "ECONOMIC",
+   "Merchant Republic",
+   "Trade Crossroads",
+   "Mining Colony",
+   "MILITARY",
+   "Military Fortress",
+   "Frontier Outpost",
+   "Besieged Holdout",
+   "Embattled: Creature Threat",
+   "RELIGIOUS",
+   "Theocracy",
+   "Holy Sanctuary",
+   "Crusader Chapter",
+   "ARCANE",
+   "Mage City",
+   "Arcane Academy",
+   "Monster Hunters' Lodge",
+   "CRIMINAL",
+   "Lawless Frontier",
+   "Criminal Haven",
+   "CIVIC",
+   "Safe Province Capital",
+   "Foundations",
+   "size, route, culture: the essentials",
+   "SETTLEMENT NAME (OPTIONAL)",
+   "SIZE",
+   "?",
+   "SETTLEMENT SIZE",
+   "THORPE THROUGH METROPOLIS. EACH SIZE SETS THE INSTITUTION COUNT, NPC COUNT, DISTRICT COUNT, AND WHAT KINDS OF STRESSORS ARE LIKELY. BIGGER ≠ BETTER; A THORP CAN CARRY ONE PERFECT HOOK BETTER THAN A METROPOLIS.",
+   "READ FULL REFERENCE →",
+   "Random",
+   "Thorpe (5–30)",
+   "Hamlet (20–100)",
+   "Village (75–400)",
+   "Town (300–2,500)",
+   "City (2,000–15,000)",
+   "Metropolis (15,000+)",
+   "Custom…",
+   "TRADE ROUTE",
+   "?",
+   "TRADE ROUTE",
+   "HOW GOODS, NEWS, AND TROUBLE MOVE THROUGH THE SETTLEMENT. CROSSROADS = HIGH DIVERSITY. RIVER = FOOD SECURITY. ISOLATED = THIN SERVICES, HIGH SECRETS.",
+   "READ FULL REFERENCE →",
+   "Random",
+   "Road",
+   "River",
+   "Port",
+   "Crossroads",
+   "Isolated",
+   "Mountain Pass",
+   "TERRAIN",
+   "?",
+   "TERRAIN",
+   "CONSTRAINS WHAT THE SETTLEMENT CAN PRODUCE, DEFEND, AND RELY ON. COASTAL TOWNS IMPORT GRAIN; MOUNTAIN HOLDS EXPORT STONE. FRONTIER TERRAINS BIAS TOWARD MILITARIZED INSTITUTIONS.",
+   "READ FULL REFERENCE →",
+   "Auto (from route)",
+   "Plains / Farmland",
+   "Forest / Woodland",
+   "Rolling Hills",
+   "River Valley",
+   "Coastal",
+   "Mountain",
+   "Desert / Arid",
+   "CULTURAL TRADITION",
+   "?",
+   "CULTURE",
+   "NAMES, NAMING PATTERNS, INSTITUTION FLAVOR, POWER ARCHETYPES. DRIVES THE PROSE OF THE PLACE MORE THAN THE MATH. A \"GERMANIC\" TOWN AND A \"SOUTH-ASIAN\" TOWN WITH IDENTICAL CONFIGS READ VERY DIFFERENTLY.",
+   "READ FULL REFERENCE →",
+   "Random",
+   "Mixed",
+   "Germanic-inspired",
+   "Latin-inspired",
+   "Celtic-inspired",
+   "Arabic-inspired",
+   "Norse-inspired",
+   "Slavic-inspired",
+   "East-Asian-inspired",
+   "Mesoamerican-inspired",
+   "South-Asian-inspired",
+   "Steppe-inspired",
+   "Greek-inspired",
+   "Sets names and a local design grammar for built form, civic life, foodways, exchange, worship, and defense, with modest institution likelihoods.",
+   "GENERATED THEMES",
+   "Heroic",
+   "Grounded",
+   "Grim",
+   "Custom boundaries",
+   "Grounded is the default. Grim explicitly permits generated slavery, trafficking, and torture themes.",
+   "AGE",
+   "?",
+   "MORE ABOUT SETTLEMENT-AGE IN THE COMPENDIUM.",
+   "OPEN COMPENDIUM →",
+   "Random",
+   "Newly founded",
+   "Custom years",
+   "REGIONAL THREAT",
+   "?",
+   "MONSTER THREAT",
+   "HEARTLAND = MONSTERS ARE RUMOR. FRONTIER = ACTIVE PATROLS. PLAGUED = THE MILITIA IS THE MOST IMPORTANT INSTITUTION AND PEOPLE LOCK THEIR DOORS AT DUSK.",
+   "READ FULL REFERENCE →",
+   "Random",
+   "Safe Heartland",
+   "Active Frontier",
+   "Embattled Region",
+   "Heartland is quiet. Frontier sees raids and patrols. Embattled means active war or monster pressure.",
+   "MAGIC IN THE WORLD?",
+   "?",
+   "MAGIC LEVEL",
+   "NONE = MAGIC IS DISABLED. LOW = RARE AND LIMITED. MEDIUM = A MODERATE, EVERYDAY PRESENCE. HIGH = BROAD AND PERVASIVE. THE LEVEL SHAPES INSTITUTION DISTRIBUTION AND NPC ARCHETYPES.",
+   "READ FULL REFERENCE →",
+   "Yes. Magic exists",
+   "○ No. Historical mode",
+   "Hard constraints are best set on desktop",
+   "Forcing or forbidding specific institutions, services, and trade goods needs the full constraint console, which has room to work on a larger screen. On your phone you can pick a character, set the foundations, and generate a draft. The simulator rolls these constraints from working defaults until you refine them on desktop.",
+   "YOUR SETTINGS",
+   "Fully procedural",
+   "The simulator decides everything. Steer it with the controls above.",
+   "Size",
+   "Random",
+   "Tradition",
+   "Random",
+   "Themes",
+   "Grounded",
+   "Trade route",
+   "Random",
+   "Threat",
+   "Random",
+   "Magic",
+   "On",
+   "Forge a draft",
+   "Roughly 10 to 20 seconds. Watch the pipeline as it runs."
+  ],
+  "items": [
+   {
+    "k": "ctl",
+    "label": "Create, change mode",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Basic",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Advanced",
+    "kind": "button",
+    "disabled": false,
+    "pressed": true
+   },
+   {
+    "k": "head",
+    "tag": "h2",
+    "text": "Forge a settlement"
+   },
+   {
+    "k": "ctl",
+    "label": "✓ Balanced",
+    "kind": "button",
+    "disabled": false,
+    "pressed": true
+   },
+   {
+    "k": "ctl",
+    "label": "Merchant Republic",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Trade Crossroads",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Mining Colony",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Military Fortress",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Frontier Outpost",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Besieged Holdout",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Embattled: Creature Threat",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Theocracy",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Holy Sanctuary",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Crusader Chapter",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Mage City",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Arcane Academy",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Monster Hunters' Lodge",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Lawless Frontier",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Criminal Haven",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Safe Province Capital",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "head",
+    "tag": "span",
+    "text": "Foundations"
+   },
+   {
+    "k": "ctl",
+    "label": "Settlement Name (optional)",
+    "kind": "input:text",
+    "disabled": false,
+    "value": ""
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Settlement size",
+    "kind": "fold",
+    "disabled": false,
+    "open": true,
+    "near": "SIZE"
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Thorpe (5–30)",
+     "Hamlet (20–100)",
+     "Village (75–400)",
+     "Town (300–2,500)",
+     "City (2,000–15,000)",
+     "Metropolis (15,000+)",
+     "Custom…"
+    ],
+    "value": "Random",
+    "near": "SIZE"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Trade Route",
+    "kind": "fold",
+    "disabled": false,
+    "open": true,
+    "near": "TRADE ROUTE"
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Road",
+     "River",
+     "Port",
+     "Crossroads",
+     "Isolated",
+     "Mountain Pass"
+    ],
+    "value": "Random",
+    "near": "SIZE"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Terrain",
+    "kind": "fold",
+    "disabled": false,
+    "open": true,
+    "near": "TERRAIN"
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Auto (from route)",
+     "Plains / Farmland",
+     "Forest / Woodland",
+     "Rolling Hills",
+     "River Valley",
+     "Coastal",
+     "Mountain",
+     "Desert / Arid"
+    ],
+    "value": "Auto (from route)",
+    "near": "SIZE"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Culture",
+    "kind": "fold",
+    "disabled": false,
+    "open": true,
+    "near": "CULTURAL TRADITION"
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Mixed",
+     "Germanic-inspired",
+     "Latin-inspired",
+     "Celtic-inspired",
+     "Arabic-inspired",
+     "Norse-inspired",
+     "Slavic-inspired",
+     "East-Asian-inspired",
+     "Mesoamerican-inspired",
+     "South-Asian-inspired",
+     "Steppe-inspired",
+     "Greek-inspired"
+    ],
+    "value": "Random",
+    "near": "CULTURAL TRADITION"
+   },
+   {
+    "k": "ctl",
+    "label": "Generated themes",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Heroic",
+     "Grounded",
+     "Grim",
+     "Custom boundaries"
+    ],
+    "value": "Grounded"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: settlement-age",
+    "kind": "fold",
+    "disabled": false,
+    "open": true,
+    "near": "AGE"
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Newly founded",
+     "Custom years"
+    ],
+    "value": "Random",
+    "near": "CULTURAL TRADITION"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Monster Threat",
+    "kind": "fold",
+    "disabled": false,
+    "open": true,
+    "near": "REGIONAL THREAT"
+   },
+   {
+    "k": "ctl",
+    "label": "Regional Threat",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Safe Heartland",
+     "Active Frontier",
+     "Embattled Region"
+    ],
+    "value": "Random"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Magic Level",
+    "kind": "fold",
+    "disabled": false,
+    "open": true,
+    "near": "MAGIC IN THE WORLD?"
+   },
+   {
+    "k": "ctl",
+    "label": "Magic in the World",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Yes. Magic exists",
+     "○ No. Historical mode"
+    ],
+    "value": "Yes. Magic exists"
+   },
+   {
+    "k": "head",
+    "tag": "h2",
+    "text": "Hard constraints are best set on desktop"
+   },
+   {
+    "k": "ctl",
+    "label": "Forge a draft",
+    "kind": "button",
+    "disabled": false
+   }
+  ],
+  "screens": 2.73,
+  "serviceRows": null,
+  "colWidth": 366,
+  "colLeft": 12
+ }
+}

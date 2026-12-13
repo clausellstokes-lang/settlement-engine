@@ -21,13 +21,16 @@ import { track, EVENTS } from '../lib/analytics.js';
 // collapsibles, each keeping its wizard step id so funnel analytics still fire.
 import LayeredConfigurationPanel from './generate/LayeredConfigurationPanel.jsx';
 import WizardCloseout from './generate/WizardCloseout.jsx';
-import { INK, MUTED, SECOND, BORDER, CARD, sans, serif_, SP, FS, PAGE_MAX, CHROME, HEADER_H } from './theme.js';
+import '../styles/siteGrammar.css';
+import '../styles/siteWash.css';
+import '../styles/wash/wash-create.css';
+import '../styles/createForms.css';
+import { INK, MUTED, BORDER, CARD, sans, serif_, SP, FS, PAGE_MAX, CHROME, HEADER_H } from './theme.js';
 import { t } from '../copy/index.js';
 import RefusalNotice from './primitives/RefusalNotice.jsx';
 import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
 import { ConfirmDialog } from './primitives/Dialog.jsx';
 import Button from './primitives/Button.jsx';
-import PageHeader from './primitives/PageHeader.jsx';
 import { ChangeModeBar } from './generate/ChangeModeBar.jsx';
 import { ModeSelector } from './generate/ModeSelector.jsx';
 import { SaveToLibraryButton } from './generate/SaveToLibraryButton.jsx';
@@ -387,9 +390,12 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // wizard it replaced was the 0168e287-merge regression.
   if (!settlement) {
     return (
-      // Cap the config stage to the shared page width — mirrors the dossier
-      // branch (PAGE_MAX, below) so the input view is framed, not full-bleed (P12).
-      <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%', display: 'flex', flexDirection: 'column', gap: SP.xl, padding: `${SP.xl}px 0` }}>
+      // ON THE GRAMMAR'S WORKING SHEET (SITE-PAGE CREATE C, 2026-12-08): the form's own column is carried by `.sg` and
+      // its `sg-sheet` (site-ground STATE, "HOW A VIEW LISTS ITS PAGES" item 7 (c)); the ground lists `basic` and
+      // `advanced` on the wash (src/config/pageBackgrounds.js VIEW_GROUNDS.generate), so the sheet stands on paper.
+      // The form's own devices are src/styles/createForms.css. LAYOUT ONLY: every control and handler below is as it was.
+      <div className="sg" data-create-form={wizardMode === 'advanced' ? 'advanced' : 'basic'}>
+      <div className="sg-sheet">
         {/* Mode switch (Basic ⇄ Advanced) + the null/Create-exit path. The live
             store has no entryPath, so this is the plain setWizardMode binding
             (setWizardMode(null) exits to the Create landing). */}
@@ -402,27 +408,19 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           clearNeighbour={clearNeighbour}
         />
 
-        {/* Instructional intro — the canonical PageHeader idiom (eyebrow + serif
-            title + italic subtitle). The only saturated-gold mass on this page is
-            the Generate button (P4 one-focal-point). as="h2": the app chrome owns
-            the page h1. Mode-specific guidance rides the subtitle.
-            ⛔ ON A PLATE, NEVER BARE ON THE PAINTING (the owner, 2026-11-10: "The section
-            headers for the configuration before generating a settlement are hard to
-            read"). The page wears `.page-bg.is-flow`, a painting under a thin veil; the
-            kicker read 1.8–3.7:1 and the lead 3.2–6.9:1 over its trees. CARD, not PARCH:
-            the kicker's GOLD_DEEP passes on CARD (4.6:1) and not on PARCH (4.3:1).
-            PageHeader's own bottom margin is the plate's bottom padding.
+        {/* The head: the grammar's h1 and deck (the page's one h1: the app chrome draws none on this view). The only
+            saturated-gold mass on this page is the Generate button (P4 one-focal-point). Mode-specific guidance
+            rides the deck.
+            ⛔ ON PAPER, NEVER BARE ON THE PAINTING (the owner, 2026-11-10: "The section headers for the configuration
+            before generating a settlement are hard to read"). The plate that carried the head is gone: the whole
+            sheet stands on the wash's paper, which the ground gives this mode's page.
             @enforced-by tests/components/createHeadersOnPlates.test.jsx */}
-        <div data-testid="create-intro-plate" style={{ background: CARD, border: `1px solid ${BORDER}`, padding: `${SP.lg}px ${SP.lg}px 0` }}>
-          <PageHeader
-            as="h2"
-            size="sm"
-            title={t('generate.introTitle')}
-            subtitle={wizardMode === 'advanced'
-              ? t('generate.introSubtitleAdvanced')
-              : t('generate.introSubtitleBasic')}
-          />
-        </div>
+        <header className="sg-head">
+          <h1>{t('generate.introTitle')}</h1>
+          <p className="sg-deck">{wizardMode === 'advanced'
+            ? t('generate.introSubtitleAdvanced')
+            : t('generate.introSubtitleBasic')}</p>
+        </header>
 
         {/* THE LEAF (C1r-c1 — the FORGE commissioning-desk composition, docs/
             DESIGN_DEEP_CRAFT_PAGES.md: "Advanced unfolds a second leaf"). The
@@ -435,7 +433,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
             behavioral pins — layeredConfigurationPanel + generateWizardFocus — hold
             unchanged. The inner flex column re-supplies the SP.xl gap the two blocks
             had as sibling flex children before the leaf wrapped them. */}
-        <div className="oc-m-unfold" style={{ display: 'flex', flexDirection: 'column', gap: SP.xl }}>
+        <div className="oc-m-unfold cr-body">
           <div>
             {/* showPlaceInRegion is a conscious decision (census A3): the
                 Place-in-Region layer is a KEEP control that master's base-of-record
@@ -479,23 +477,20 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
         {/* The single primary CTA on the pre-generate region — styled entirely by
             the Button primitive (no re-skinning gradient/shadow), so it reads as
             the one focal point (P4) with the canonical primary look. */}
-        <Button
-          variant="primary"
-          fullWidth
-          onClick={handleGenerate}
-          disabled={generating}
-          busy={generating}
-        >
-          {generating ? 'Forging…' : 'Forge a draft'}
-        </Button>
-        <p className="sf-readable-strip" style={{
-          alignSelf: 'center',
-          marginTop: SP.sm, marginBottom: 0, textAlign: 'center',
-          fontSize: FS.sm, color: SECOND, fontFamily: serif_, fontStyle: 'italic',
-          lineHeight: 1.5,
-        }}>
+        <p className="sg-actions">
+          <Button
+            variant="primary"
+            onClick={handleGenerate}
+            disabled={generating}
+            busy={generating}
+          >
+            {generating ? 'Forging…' : 'Forge a draft'}
+          </Button>
+        </p>
+        <p className="cr-after">
           {t('generate.subline')}
         </p>
+      </div>
       </div>
     );
   }

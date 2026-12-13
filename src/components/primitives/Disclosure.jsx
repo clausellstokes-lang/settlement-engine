@@ -16,12 +16,21 @@ export default function Disclosure({
   compact = false,
   onFirstOpen,
   style,
+  sheet = false,
+  open: openProp,
+  onOpenChange,
 }) {
   // a11y: the trigger names its panel (ported master fix — aria-controls pairs
   // with aria-expanded so AT users can jump to the disclosed region).
   const mobile = useIsMobile();
   const panelId = useId();
-  const [open, setOpen] = useState(defaultOpen);
+  // DRIVEN BY ITS CALLER (opt-in, SITE-PAGE CREATE K, 2026-12-09; first caller Create's one search for the constraint
+  // section): when the caller gives `open`, the fold shows that, and a click asks the caller through `onOpenChange`
+  // (onFirstOpen still fires once, on the first click that opens). When the caller gives neither, the fold keeps its
+  // own state exactly as before. @enforced-by tests/components/createFormFrame.test.jsx
+  const driven = openProp !== undefined;
+  const [ownOpen, setOpen] = useState(defaultOpen);
+  const open = driven ? !!openProp : ownOpen;
   // Fire onFirstOpen once, the first time the section is revealed. Lets a
   // call site lazily teach a deep control (analytics step, coach) without a
   // separate effect. Pre-armed when defaultOpen so it doesn't fire on mount.
@@ -33,11 +42,41 @@ export default function Disclosure({
   // does not shift horizontally between the open and closed states.
   const iconsOn = useIconsOn();
   const Icon = open ? ChevronDown : ChevronRight;
-  const toggle = () => setOpen((value) => {
+  const toggle = () => (driven ? onOpenChange?.(fireOnOpen(!open)) : setOpen((value) => {
     const next = !value;
     if (next && !fired.current && onFirstOpen) { fired.current = true; onFirstOpen(); }
     return next;
-  });
+  }));
+  function fireOnOpen(next) {
+    if (next && !fired.current && onFirstOpen) { fired.current = true; onFirstOpen(); }
+    return next;
+  }
+
+  // ON THE GRAMMAR'S SHEET (opt-in, SITE-PAGE CREATE H, 2026-12-09; first caller Create's Advanced at a desk): the
+  // same section, button, aria-expanded, aria-controls, glyph, title, count, hint and actions, drawn by CLASS alone
+  // (`sheet-fold`, `-head`, `-mark`, `-title`, `-hint`, `-actions`, `-body`) so the page's own stylesheet under `.sg`
+  // draws it (a hairline top rule, the hint at the right): no card fill, no border, no header band, no inline size.
+  // Without `sheet` the render below is today's, byte for byte. @enforced-by tests/components/createFormFrame.test.jsx
+  if (sheet) {
+    return (
+      <section className="sheet-fold" style={style}>
+        <button type="button" className="sheet-fold-head" onClick={toggle} aria-expanded={open} aria-controls={panelId}>
+          {iconsOn
+            ? <Icon size={14} />
+            : <span aria-hidden="true" className="sheet-fold-mark">{open ? '▾' : '▸'}</span>}
+          <span className="sheet-fold-title">{title}</span>
+          {count != null && <Badge tone="muted">{count}</Badge>}
+          {hint && !open && <span className="sheet-fold-hint">{hint}</span>}
+          {actions && <span className="sheet-fold-actions">{actions}</span>}
+        </button>
+        {open && (
+          <div id={panelId} className="sheet-fold-body">
+            {children}
+          </div>
+        )}
+      </section>
+    );
+  }
 
   return (
     <section
