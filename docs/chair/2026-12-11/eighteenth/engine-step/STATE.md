@@ -1,3 +1,53 @@
+# ENGINE STEP 15
+
+`git rev-parse HEAD` at seating: `54bad158112574fe36424ab4a807d6a078c2bc18`, equal to the expected tip letter for letter (the checkout stood on the lane, clean, shallow: deepened first).
+
+A builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the engine step's fifteenth sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-15.txt` on the record (its sha256 `6d6e10f0...362b28` equal to the seating message's; its first paragraph ends "written 18:49 UTC on 2026-12-13)"), read with `COMMON-NINETEENTH.md`, `prompts/START-ENGINE-STEP-14.txt`, `prompts/START-ENGINE-STEP-13.txt` (its order and FOR THE JOIN), ENGINE STEP 5's start file item 2, N-7 point 4, N-57 point 5, N-65 point 2 and N-71, the record at `936c0f8020f2` and again at `47d58e98d059` (N-72 its last entry; none newer than the seating names this lane's units). ENGINE STEP 14's section read whole. The seating message is held. By the seating message's point 5, item 2 of the order leaves nothing to build: this seat begins at (a5). Every time below is from `date -u`, on 2026-12-13.
+
+## THE BASE (sent to the chair at 19:31 UTC; it asked nothing)
+
+| Item | Read |
+|---|---|
+| Lane by name | `54bad1581125`, clean; `npm ci` exit 0 |
+| The three push gates | ratchet 167 (167); strict 1113 (1113); lint 0 errors (40 warnings) |
+| The 26 files, one run | 1,136 passed, 9 failed: writerReach 4, observedShapeReaders 5 (1,135 at ENGINE STEP 13's close and the arm's one (a4) case) |
+| Failure titles by md5 (THE FORM, the two walkers run alone with the default reporter) | writerReach `b0c6d910b5f3c591708668fe2a9e8ff5`; observedShapeReaders `926ae756b1955b015bf3a44609ffb922`: both equal |
+| writerReach by the report door | exit 0; judged 12,858, LIT 710, LIT-NAME 10,729, DARK 1,419 (reviewable 393), pending surface none: equal |
+| The arm; the boundary ratchet (`domainGeneratorsBoundary`) | 42 of 42; 4 of 4 |
+| The 50 holder test files (of the 58 naming `supplyKernel`, `computeActiveChains` or `entryMakingHouses`) | 973 passed, 8 failed: exactly the holders' 8 by title |
+| `labelJoins`, `priceListNames`, `marketPrices`, `pdfCureMagicRule`, `pdfCureRoutes3` | 48 of 48 |
+
+## UNIT 3: (a5) THE CATEGORY BRIDGE, MEASURED FIRST (N-7 point 4 (3)): LABEL AND PRINTED NAME DIFFER; A STOP (sent to the chair after 19:37 UTC; nothing of the product changed)
+
+THE BRIDGE (`src/domain/region/tradeLinks.js :: deriveTradeLinks`, read whole): after the keyed match by catalogue id, one link per category per direction where our entry's category (a custom good's declared `satisfies`, else `finishedGoodsCategoryOf(label)`) meets one of the neighbour's entries' categories (`finishedGoodsCategoryOf` of each of its labels). `finishedGoodsCategoryOf` (`src/data/finishedGoodsCategory.js`, read whole) matches the label against the five demand categories' import labels and export bonus BOTH WAYS (the label holds one, or one holds the label), then by keyword. It fires only where a town is born with an imported neighbour.
+
+THE MEASURE (`tools/u12-a5-category.mjs`, the tip, nothing changed; `data/u12-a5-category.md`): for every entry that names a good (`goodsOfEntryName`), the category its label reads beside the category each good's printed name reads through the same function, beside the good's bucket; AGREE where every good the entry names reads the label's category.
+
+| Item | Read |
+|---|---|
+| (A) every name the goods' table reads (printed names, names, compound names) | 750; DIFFER 47 (of the 58 whose label reads a category, 17) |
+| (B) the 720 births: entries on the two lists; entries that name a good | 11,297; 10,623 |
+| (B) distinct (side, entry) that name a good | 238; DIFFER 27, carried by 757 entries (of the 35 whose label reads a category, 16) |
+| (B) towns with any trade link at birth; with a bridged link | 0; 0 (the corpus is born with no neighbour: NO LINK OF THE 720 MOVES EITHER WAY) |
+
+THE DIFFERENCES ARE OF THREE KINDS (every row in the data file): (1) THE LABEL'S OWN WORDS CARRY THE CATEGORY AND THE GOOD'S NAME DOES NOT: "Fine metalwork and jewelry" luxury, Jewellery none (54 + 2); "Gemstones (local gem deposits exhausted)" luxury, Gemstones none (34); "Weapon enchantment" military, Magic none (49); the "(naval route only)" exports, maritime by the mark's word "naval", their goods none (Salted fish, Transport, Fish oil, Sea access; 7). (2) THE GOOD'S NAME READS A CATEGORY THE LABEL DOES NOT, by the function's reverse match on a short name: Timber maritime (it is held by "Cordage, tar, timber fittings, ..."; "Timber (local managed woodland cleared)" 59, "(local mountain timber cleared)" 13, "Hewn timber" 5); Cloth religious (held by "... vestment cloth (bulk)"; "Raw cloth" 3); Candles religious ("Candles and wax" 71); Potions and Reagents alchemical ("Potions and elixirs" 33, "Arcane reagents" 9, "Alchemical reagents (taxed by occupation)" 2). (3) AN ENTRY OF SEVERAL GOODS WHOSE GOODS READ APART: "Luxury textiles and exotic goods" luxury, Fine cloth luxury and Luxury goods none (161); "Rare spices and exotic dyes" none, Dyes luxury and Spices none (71 + 3); "Ritual wood and herbs (...)" religious, Herbs none (48); "Incense, ritual oil, sacred texts, and vestment cloth (bulk)" religious, Books none (42); "Alchemical reagents and scribal supplies" alchemical, Paper none (33); "Cordage, tar, timber fittings, and bulk vessel supplies" maritime, Sawn timber none (33); the two "Alchemical reagents, rare minerals, ..." alchemical, Rare materials none (8 + 4); "Arcane reagents and energy (...)" none, Reagents alchemical (13).
+
+HELD: nothing of the bridge is built; no link moves. FOR THE CHAIR TO RULE: whether the bridge is keyed, and by what. The printed name read through the label function is not one reading of the category: it moves categories both ways (kind (2) is the function's reverse match on a short name, not a category of the good). Named, not built, for the chair's choice: (i) the bridge stays on the label, the category being a demand category of a list's line and not of a good; (ii) keyed by the printed names as ordered, the 27 entries' categories moving as tabled; (iii) a category column on the goods' table, set row by row by the chair's signing (a table change, in a commit of its own).
+
+## FOR THE JOIN
+
+Nothing of the product changed since ENGINE STEP 14's close: its FOR THE JOIN stands word for word. This seat adds a tool and its table under `docs/chair/` only.
+
+## RESUME PLAN (ENGINE STEP 15, AT THE STOP ON (a5); written 19:38 UTC; a successor starts here alone)
+
+PUSHED BY THIS SEAT: the base and (a5)'s measure with this STATE (the commit that carries this section). Nothing unpushed.
+
+Read COMMON-NINETEENTH, your start file, this section and ENGINE STEP 14's whole. `npm ci`. FETCH THE RECORD: the chair's ruling on (a5)'s STOP (an entry after N-72 naming the engine's lane), and every entry after it naming this lane.
+
+NEXT: (a5) AS THE CHAIR RULES IT: if keyed, red first with a plant, its proof that no link of the 720 moves (none can: no neighbour at birth) and a case with a neighbour for every kind of the table that the ruling moves. THEN (b) and (c) (ENGINE STEP 5's start file item 2: (b) `housesShortOf`, `housesOnSpentGround`, `importsBring`, `importsBroughtAtBirth` read through `goodsOfListName` first, compare keys; (c) the stock test of `needListOf`, and `recordHoldsGood`, read keyed), each a commit with its field proof on today's lists over the 720, the old read beside the keyed read; both in one message for signing. FOR THE CHAIR TO PLACE, named, not built: the channel's identity; stamping a native house at its birth; unit 4's two rows (ruled by N-51 point 2: named); the pill's Glass sand.
+
+EVERY PUSH: as THE BASE above: the 26 files 1,136 passed, 9 failed (writerReach 4, observedShapeReaders 5; md5 THE FORM `b0c6d910...`, `926ae756...`, the two walkers run alone with the default reporter: the log's FAIL lines holding the walker's name, `sed 's/^ *FAIL *//'`, sorted, `md5sum`); writerReach by the report door (exit 0; judged 12,858; DARK 1,419; reviewable 393); the arm 42 of 42; `labelJoins` and the boundary ratchet green and never widened; the 50 holder files 973 passed with the holders' 8 by title; the four price-list files green; ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red; no equal head is pushed.
+
 # ENGINE STEP 14
 
 `git rev-parse HEAD` at seating: `18c2557a95c5a89ceb62adc0354e11b8a5736825`, equal to the expected tip letter for letter (the checkout stood on the lane, clean, shallow: deepened first).
