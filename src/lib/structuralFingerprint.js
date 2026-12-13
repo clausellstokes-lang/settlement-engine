@@ -29,8 +29,11 @@ import { TITLE_ORDER } from '../data/people/titleSecretsPresentations.js'; // AL
  * THE FINGERPRINT'S SHAPE (ALLEGIANCE-CAR4, 2026-11-09, the chair's row on the owner's question): 2 adds the card's
  * rank distribution, the fallback-title count and the keyed goal's family counts to the `npc` block, so a research row
  * tells the new card shape from the old (a row without the key is shape 1). Bumped by the cause that changes the shape.
+ * 3 (ENGINE STEP 10's (a3), 2026-12-13, signed by the chair's message of 10:40 UTC): the trade lists read through the
+ * goods' door, a good with no catalogue id by its own key (`supply.<key>`), so a research row tells the new trade
+ * vocabulary from the old.
  */
-export const FINGERPRINT_SHAPE = 2;
+export const FINGERPRINT_SHAPE = 3;
 const FALLBACK_TITLES = new Set(TITLE_ORDER);
 
 /** The card's best rank in any power, as an enum: 'rank1' | 'rank2' | 'rank3' | 'unranked'. @param {any} n */
