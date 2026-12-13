@@ -1,3 +1,64 @@
+# STAPLE BUILD 11
+
+git rev-parse HEAD at seating: baa8eed3a59528afcb1b4908535268f629577391
+
+## SEATING
+
+- Seat: STAPLE BUILD 11, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), successor of STAPLE
+  BUILD 10 on this lane, seated 19:37 UTC on 2026-12-13 (N-74 point 1), bound by N-73 point 5: K8 first, by reading (A).
+- Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-STAPLE-BUILD-11.txt` on the record at `6d0c8a2ce18b`, sha256
+  `ab476d390ada2f4238caba760033668efb3f9cfef590e3e894e8bf1bf8cefe1f`, matched; with `COMMON-NINETEENTH.md`,
+  `START-STAPLE-BUILD-10.txt`, N-33 point 2 (j) and (k), N-41 point 3, N-60 point 4, N-64 point 2, N-71 point 3, N-73
+  point 5, N-74.
+- The tip read by name at seating: `baa8eed3a595`, equal letter for letter; the checkout deepened.
+
+## THE BASE (STEP 1, 20:06 UTC)
+
+- `npm ci` exit 0. Push gates at `baa8eed3a595`, each exit 0: type ratchet 167 (ceiling 167), strict domain 1113 (ceiling
+  1113), lint 0 errors (40 warnings); equal to STAPLE BUILD 10's.
+- THE 203 FILES: 2819 passed, 54 failed, 33 skipped (23 minutes). The 54: STAPLE BUILD 10's 51 equal by file, and K8's
+  three new cases, red first (they were written before the run reached their file). `U11-PROOF.md`.
+- Sent to the chair at 20:08 UTC; it asked nothing.
+
+## K8: THE MILLER'S TWIN, READING (A) (N-41 point 3 (f), N-73 point 5): A STOP FOR THIS KIND ALONE (20:46 UTC); NOTHING OF IT IN SOURCE (`U11-PROOF.md`)
+
+- THE CURE AS TESTED (`U11-K8-CURE.patch`, not committed to source): `U10-K8-DRAFT.patch` as it stands, one line of its
+  doc comment worded to reading (A), and K8's four cases in `stapleWithheldPageReads.test.js`.
+- RED FIRST at `baa8eed3a`: 3 of 4 (the control `r2r-town-24` green); green 29 of 29; two plants red (3, 4), each file
+  restored and its sha256 shown equal.
+- THE PROOF over the 1,245: 92 births, one occurrence each of the stakes line, old to new; nothing else moves (the record
+  with the two lines folded is equal in all 1,245; food record 0, roster 0). By cause: 7 Bakers withheld, 85 never drew
+  them (village 64, town 16, city 3, metropolis 2; 45 golden). THE BOUND HOLDS by count: the trade's one row, "Bakers
+  (5-15)", stands in 379 births and the twin prints in none; the atom answers as the rows do in all 1,245.
+- THE STOP: the 203 files with the cure are 2821 passed, 52 failed: the 51 and ONE NEW RED, `presumedThings.walker` ARM
+  1, on the twin's line (it names the miller; the walker counts no declaration in `TITLE_LINE_TWINS`; the old line is a
+  banked row of its register). `institution: mill` added to the twin's needs moves 0 births and does not answer it.
+  Sent to the chair with three ways: a register row for signing; the walker reading the twins; a sentence that names
+  no miller.
+
+## FOR THE OWNER'S SIGNING (STAPLE BUILD 11)
+
+- K8's twin, as STAPLE BUILD 10 lists it, not built: old "The bakers would turn on the miller at once, and the people who
+  ate the bread would not forgive it", new "The households who buy the flour would turn on the miller at once, and none
+  of them would forgive it", in 92 births (the miller's card, its secret's stakes).
+- No golden taken again; no holder pinned again; no stored key added.
+
+## RESUME PLAN (STAPLE BUILD 11, written at K8's STOP, 20:46 UTC)
+
+A successor starts here alone: COMMON, its own start file, this section, STAPLE BUILD 10's RESUME PLAN below (its points
+2 to 5 stand), and the record's entries newer than N-74 that name the staple (the ruling of K8's STOP first).
+0. DONE AND PUSHED: the base; K8's measure, proof and STOP (docs only). The 203 files are the union of THE NAMED 127 and
+   THE 98 HOST FILES (`grep -rlE "foodGenerator|stapleOf|foodBalance|foodKindsTerm|foodLand|stapleOfLand|foodRowShown|
+   viabilitySummary" tests` kept to `*.test.js(x)`, with the files named in STAPLE BUILD 7's RESUME PLAN point 3 and
+   `stapleWithheldPageReads`, `chainCardNoHouse`; and every test file naming `EconomicsTab` or `EconomicsLedger`).
+1. NEXT, K8 AS THE CHAIR RULES ITS STOP: `git apply docs/chair/2026-12-11/eighteenth/staple-build/U11-K8-CURE.patch`,
+   then what the ruling adds; the 203 files once (their reds the base's 51 by file); the scan
+   (`tools/u11-k8-scan.mjs dump` of the base and the cure, `compare`) shows the 92 again; push alone.
+2. THEN K10 and K11 read and said over the 324 (not built); THEN THE GOLDENS ONCE for the chair's signing (K8's 45 golden
+   births among them, by cause); the engine's lane only at the chair's word; then the huller, a measure first.
+
+---
+
 # STAPLE BUILD 10
 
 git rev-parse HEAD at seating: e4ae3ee05d493140392e0a976ca45cb41b45e2eb
