@@ -70,3 +70,9 @@ message when found. The readings and their grades are in `REPORT.md`, under the 
 | label (NAME FORMS MEASURE 2) | as ruled | what the reading gives in its place |
 |---|---|---|
 | A10 SOVEREIGN, the woman's (N-20 point 3 (e)) | her house's form under her title; no title of reign made for her, as no source gives one | A source gives one: Shajar al-Durr (1250) bore "al-Malika 'Ismat al-Din Umm Khalil" and "Malikat al-Muslimin", and her one coin and Ibn Wasil call her "sultan". "al-Malika" (the queen) is plain; "'Ismat al-Din" holds a faith's own word. |
+
+## STEPPE-INSPIRED (NAME FORMS CHECK 2; sent 11:25 UTC)
+
+| label (NAME FORMS MEASURE 2) | as ruled | what the reading gives in its place |
+|---|---|---|
+| T8 GOLDEN KIN, its bearer (N-20 point 4 (c)) | "of the Golden Kin", the ruler's alone | The Altan Urugh, "the only people allowed to rule", was the whole Chinggisid family's name, and by one Cambridge article reached the in-laws and servants tied to it: the ruling lineage's name, borne by the ruler's kin with the ruler. |

@@ -1,12 +1,13 @@
 bb486d803801053e7a8c16b1dd9278bda062e093
 
-# NAME FORMS CHECK 2: STATE (written 11:33 UTC on 2026-12-13)
+# NAME FORMS CHECK 2: STATE (CLOSED, written 11:38 UTC on 2026-12-13)
 
-A reader seat of the nineteenth chair (COMMON point 13), the successor of NAME FORMS CHECK 1 by pointer. It changes no
-source and no test, and proposes no new form. Branch `lane/name-forms-check-2026-12-13`, read by name at seating at
+A reader seat of the nineteenth chair (COMMON point 13), the successor of NAME FORMS CHECK 1 by pointer. It changed no
+source and no test, and proposed no new form. Branch `lane/name-forms-check-2026-12-13`, read by name at seating at
 `bb486d803801` (the first line above), the checkout equal to it. Start file `prompts/START-NAME-FORMS-CHECK-2.txt` on
-the record at `ed8f2ad4e5f0`, its sha256 matched. Times are from `date -u`. The predecessor's own STATE, closed at
-10:18 UTC, is kept below where it still serves: its DONE table, its method and its helpers' rules.
+the record at `ed8f2ad4e5f0`, its sha256 matched. The record was read again at each unit's start, last at `77bc57e34`
+(N-33). Times are from `date -u`. CLOSED after the five, whole, in one turn: the builder's tables were not on their
+lane, and they are the successor's first unit.
 
 ## METHOD (the predecessor's, unchanged)
 
@@ -23,6 +24,8 @@ the record at `ed8f2ad4e5f0`, its sha256 matched. Times are from `date -u`. The 
 - THE HARNESS'S LIMIT (N-25 point 9): every web search after the 200th of one turn is refused, the helpers' counted
   with the seat's. Before the limit: push what is closed and end the turn with a message to itself (`send_later`, a
   few minutes ahead), and the count begins again.
+- ONE DEPARTURE FROM THE ORDER, said plainly: the Arabic- and the Steppe-inspired helpers searched while the sections
+  before them waited on their pushes' hooks; every section was closed and pushed in the start file's order.
 
 ## DONE BY THIS SEAT
 
@@ -34,10 +37,18 @@ the record at `ed8f2ad4e5f0`, its sha256 matched. Times are from `date -u`. The 
 | south_asian | 10 | 1 STANDS, 7 THIN, 2 DO NOT STAND (THE PAIRING's "-devi"; the place word "-ganj") | 34 (helper C 14, helper D 18, the seat 2) | `e13e531d98f4` | the rows that do not stand at 11:14 UTC |
 | mesoamerican | 9 | 2 STAND, 7 THIN; none does not stand; MZ1's printed number word named for the chair | 30 (helper E 16, helper F 12, the seat 2) | `d0a12369ca4c` | 11:25 UTC |
 | arabic | 17 | 6 STAND, 7 THIN, 1 DOES NOT STAND (A10-W, the woman sovereign's title), 3 NOT FOUND (A2-W, A4, A7-W) | 32 (helper G 16, helper H 16) | `fa4587d0de0e` | the row that does not stand at 11:23 UTC |
-| GR-K2, twenty founders for the kindred's name (N-32 point 4 (d), read on the record at `e517f2ee9`) | 20 | tabled, each with its reading | 5, by the seat itself | this commit | its commit, in one line |
+| GR-K2, twenty founders for the kindred's name (N-32 point 4 (d), read on the record at `e517f2ee9`) | 20 | tabled, each with its reading | 5, by the seat itself | `0fba2221f8d3` | its commit, in one line |
+| steppe | 10 | 7 THIN, 1 DOES NOT STAND (T8, the Golden Kin's bearer), 2 NOT FOUND (T2-L, T5) | 26 (helper I 14, helper J 12) | this commit | the row that does not stand at 11:25 UTC |
 
-Searches this turn: 176 of 200 at 11:33 UTC (GR-K 14; the East-Asian-inspired 35; the South-Asian-inspired 34; the
-Mesoamerican-inspired 30; the Arabic-inspired 32; the Steppe-inspired 26, its section drafted and closed next; GR-K2 5).
+THE FIVE IN ONE LINE: 60 rows; 11 STAND, 37 STAND THIN, 5 DO NOT STAND (E-CL; the South-Asian-inspired pairing's
+"-devi" and place word "-ganj"; A10-W; T8), 7 NOT FOUND. With GR-K (STANDS THIN) and GR-K2 (twenty founders tabled).
+Searches in the one turn: 176 of 200 (GR-K 14, the East-Asian-inspired 35, the South-Asian-inspired 34, the
+Mesoamerican-inspired 30, the Arabic-inspired 32, the Steppe-inspired 26, GR-K2 5).
+
+THE CHAIR'S RULINGS ON THESE FINDS, READ: N-32 point 4 (GR-K: the kindred's name built narrow and rare, its founders
+an authored table, GR-K2); N-32 point 5 (E-CL: the one name kept, a named departure; "-devi": no mark of rank, the
+pairing the seat's alone; "-ganj": out by a swap after a sourced sort of the halves). NOT YET RULED on the record at
+`77bc57e34`: A10-W (sent 11:23 UTC) and T8 (sent 11:25 UTC), and the Mesoamerican-inspired MZ1's number word, named.
 
 ## DONE BY THE PREDECESSOR (six cultures closed; the one table is in REPORT.md)
 
@@ -61,33 +72,27 @@ Bard and Gizur thin.
    "-fredr", "-gautr", "-mundr", "-undr", "-un(n)", "-urdr", "-vardr", "-vidr", "-vindr", "-thordr", and "-bjorn" as
    "-bjarnar"; Hakon too); the Celtic-inspired women's forms and the trade bynames (N-27 point 3); the Slavic-inspired
    table of every East block man's given name with its short and full forms and the woman's of each (N-28 point 3
-   (f)), whose endings the chair gave from memory. NOT YET ON THE LANE at 11:05 UTC: the lane stands at
-   `85f0a72e2345`, NAME FORMS BUILD 2's close, and NAME FORMS BUILD 3 has pushed nothing. Come back at each culture's
-   close.
-2. THE FIVE (the start file's point 5): `east_asian`, `south_asian` and `mesoamerican` CLOSED; `arabic` searched,
-   its row that does not stand (A10-W) sent at 11:23 UTC, its section drafted in this seat's scratch; `steppe` given to
-   two helpers. A section not on the lane is searched again by a successor: the helpers' logs are in this seat's
-   scratch, which a successor will not have. Their reports and samples:
-   `name-forms-measure-3/REPORT.md` on `lane/name-forms-measure-3-2026-12-13` and `name-forms-measure-2/REPORT.md` on
-   `lane/name-forms-measure-2-2026-12-13`, by `git show` alone. The reports say their own footing is thin: this pass is
-   the second reading they did not have.
-3. IN PASSING ONLY (the start file's point 4): for the South block of the Slavic-inspired, if a reading shows a
-   printable form of the age for a woman by her father's name, say it in that culture's line; no search on it alone.
+   (f)), whose endings the chair gave from memory ("-a" or "-ya": "-in", "-ich"; "-y" or "-i": "-ev", "-evich").
+   NOT ON THE LANE at 11:37 UTC: the lane stood at `b95f3ba8d`, NAME FORMS BUILD 3's step 1 alone.
+2. IN PASSING ONLY, not met: no reading of this seat's touched the Slavic-inspired South block's woman by her father.
+3. NAMED FOR A LATER READER, NOT SEARCHED HERE: Parker's whole list of the Attic kindreds (Appendix 2 of "Athenian
+   Religion", 1996) against GR-K2's twenty; the Zapotec numeral (Justeson and Lowry, 2025, against Marcus and Flannery,
+   1996, and Cordova, 1578) for MZ1; the given names each section names, for the lists' reader (N-26 point 6 (d)).
 
 ## RESUME PLAN (for a successor who starts alone)
 
-1. Read COMMON, your start file, this file, `REPORT.md` (its HOW TO READ IT and one culture's section as the model)
-   and `FOR-THE-BUILDER.md`. Fetch the record (`git fetch --depth 1 origin lane/chair-2026-11-08`) and read the
-   chair's entries after N-30 that name the name forms or this check; a ruling there binds before any lower unit.
-2. Fetch `lane/name-forms-build-2026-12-13` by name; read each table of NOT DONE item 1 that is on it, name by name.
-3. For each culture of NOT DONE item 2, in order: read its section of the measure report (its rule, its table of
-   forms and its weights; the chair's ruling of it, which amends the table) and its samples' names. Write each form
-   out as ruled, with the age, the standings and the six questions, and give the forms to two helpers (the rules
-   below; a cap of about 25 searches and a reply of about 1,200 words each). Judge each row from both returns; search
-   yourself where a row is in doubt; send what does not stand at once; write the culture's section in the shape of
-   the six; add its rows that do not stand to `FOR-THE-BUILDER.md`; push; send one line with the counts.
-4. Plan the turn's 200 searches: about 45 to 55 a culture, three cultures a turn. Before the limit, push what is
-   closed and end the turn with a message to yourself that begins the next.
+1. Read COMMON, your start file, this file, `REPORT.md` (its HOW TO READ IT and one section as the model) and
+   `FOR-THE-BUILDER.md`. Fetch the record (`git fetch --depth 1 origin lane/chair-2026-11-08`) and read the chair's
+   entries after N-32 that name the name forms or this check; a ruling there binds before any lower unit.
+2. Fetch `lane/name-forms-build-2026-12-13` by name. For each table of NOT DONE item 1 that is on it, read it name by
+   name against the age's usage: a name whose printed form the age does not bear is a row that does not stand, sent to
+   the chair at once in one line. Search only where a name is in doubt; the Norse endings' source is in REPORT's
+   Norse-inspired section, and the chair's Slavic pointers are its own, unsearched, to confirm or strike.
+3. Each table read: its section in `REPORT.md` in the form of the others, its rows that do not stand in
+   `FOR-THE-BUILDER.md`, STATE current; push; one line to the chair with the counts.
+4. The harness refuses every search after the 200th of one turn, helpers counted with the seat; a successor's turn
+   begins at none. Before the limit, push what is closed and end the turn with a message to yourself.
+5. Close with `NAME FORMS CHECK <n> READ <sha>` and a RESUME PLAN.
 
 ## THE HELPERS' RULES (as the predecessor used them, given to each helper with its forms)
 

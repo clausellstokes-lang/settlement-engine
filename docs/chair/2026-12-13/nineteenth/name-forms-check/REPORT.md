@@ -34,7 +34,7 @@ is judged only as plausible or not.
 | south_asian (CHECK 2) | 10 | 1 | 7 | 2 (THE PAIRING, "-devi"; THE PLACE WORDS, "-ganj") | 0 |
 | mesoamerican (CHECK 2) | 9 | 2 | 7 | 0 (MZ1's number word named for the chair) | 0 |
 | arabic (CHECK 2) | 17 | 6 | 7 | 1 (A10-W THE WOMAN SOVEREIGN) | 3 (A2-W; A4 ORIGIN; A7-W) |
-| steppe | NOT YET READ; see STATE | | | | |
+| steppe (CHECK 2) | 10 | 0 | 7 | 1 (T8 THE GOLDEN KIN'S BEARER) | 2 (T2-L THE LORD'S CLAN; T5 TOWN) |
 
 ## GERMANIC-INSPIRED (`germanic`), CLOSED (08:28 UTC, its commit)
 
@@ -1042,3 +1042,68 @@ THE QUERIES (this seat's own, as run):
 - S10: Sostratos of Aegina merchant Herodotus; Mnesikles architect of the Propylaia; Euktemon astronomer; Damon of Oa musician teacher of Pericles
 - S11: Pasion banker of Athens; Charinos Megarian decree; Lykon accuser of Socrates; Aristokles sculptor stele of Aristion; Lampon seer Athens
 - S12: Thrasybulus of Steiria Athenian democrat; Xenocles tragedian; Antiphon of Rhamnous orator; Philon architect arsenal Piraeus; Nikias son of Nikeratos; Kleon son of Kleainetos
+
+## STEPPE-INSPIRED (`steppe`), READ BY NAME FORMS CHECK 2, CLOSED (11:38 UTC)
+
+THE FORMS AS RULED: NAME FORMS MEASURE 2's table (its REPORT, STEPPE, at `f42d32e1c9d8`), accepted by N-20 point 2 with
+the rulings of N-20 point 4 ((a) one name and no family name, every tag in plain English; (b) one name alone, three in
+ten of the countryfolk; (c) nothing in a name implies nobility, the poorer clansmen bearing the lord's great clan,
+"of the Golden Kin" the ruler's alone; (d) a wife never bearing her husband's clan; (e) the 26 clans serving and the
+peoples' names leaving), N-20 point 5 (the lord "Noyan", a lady "Khatun", "Khan" and "Khagan" the ruler's) and N-20
+point 6 (a) (a title of that world after the given name). Ten rows. 26 searches: helper I 14, helper J 12. The row that
+does not stand was sent to the chair at 11:25 UTC.
+
+| row | the form as ruled | verdict | the claim's readings | the denial's readings | beside it |
+|---|---|---|---|---|---|
+| T1 ONE NAME | the name alone ("Badai"); 30% of the countryfolk | STANDS THIN | "only one personal name, which remains the same throughout their lives" (an encyclopaedia; a heraldic society's guides; an article of de Rachewiltz's at ANU, MAP, tracing to one rule) | people identified by their clan "frequently" (the heraldic society, MAP): nothing parts commoners from nobles | (4) Buddhist names (Dorji, Ananda) among Yuan and Ilkhan figures from the mid-thirteenth century (MAP). Queries I1, I2, I8. |
+| T2 CLAN | name + "of the" + a clan ("Badai of the Jalayir"); a woman her birth clan for life | STANDS THIN | people "frequently identified as belonging to a particular clan or tribe", the clan in the genitive (a heraldic society's guide, MAP); Borte recorded of the Olkhunut of the Qonggirad, Hoelun of the Olkhunut (an encyclopaedia, MAP) | the clan "not linked with the personal name in a family name system" (an encyclopaedia, MAP): an identifier, not a surname, which "of the" renders | (2) Rashid al-Din set the Jalayir and the Tatars apart from the Mongols; the Merkit "Mongol or possibly Mongolised Turkic" (MAP): the clans are no one people's. A wife keeping her birth clan as a name: not stated as a rule (I4); RECALLED: Anne F. Broadbridge, "Women and the Making of the Mongol Empire" (2018). Queries I2 to I4, I6. |
+| T2-L THE LORD'S CLAN | the poorer clansmen bear the town's noble house's great clan: 8% of the middling, 10% of the countryfolk | NOT FOUND | "bodies of commoners in service of a ruling lineage" (an encyclopaedia; a history magazine's site, MAP): attached to it, not named by it | ordinary families took the name Borjigin only after the clan names' ban of the 1920s, "many without historic justification" (an encyclopaedia, MAP): a modern pattern | no reading of the age either way. Queries I5, I6. |
+| T3 FATHER | name + "son of" + the father; a woman "daughter of"; 20% of the middling and the countryfolk | STANDS THIN | people "occasionally described as their father's sons or daughters" (the heraldic society's guide, MAP) | the patronymic as an everyday name "since the socialist period" (Sanders in "Acta Mongolica"; an encyclopaedia, MAP) | (3) THE 20% READS HIGH for an occasional form. Queries I2, I7, I8. |
+| T4 EPITHET | name + a trait in plain English ("the Wise", "the Marksman"); a woman "the Fair"; no colour word | STANDS THIN | "mergen means both wise and skillful marksperson", the epithet after the name, Qorchi Mergen (the heraldic society's guides; an encyclopaedia; an article on the Secret History's names, MAP) | "Sechen" as a khanate's title of the 1630s, later and a title (MAP); bynames read as titles and nicknames apart from the personal name (J2) | (4) the age's bynames were often titles (Mergen, Sechen, Bagatur). "qo'a", fair, of Alan Qo'a: RECALLED (Igor de Rachewiltz, "The Secret History of the Mongols", 2004). (5) the sample "Dokuz the Black" holds a colour word, which N-20 point 3 (h) took out after the samples were made. Queries J1, J2, J12. |
+| T5 TOWN | name + "of" + a town ("Purev of Qaratala"); 20% of the middling | NOT FOUND | silent (I9, I12) | no Mongol or Turkic person of the steppe found named by a town; the khanates named for rulers (MAP) | RECALLED by the helper, not counted: the city's nisba belonged to Persianate merchants and scholars. Queries I9, I12, I14. |
+| T6 OFFICE | name + the office in plain English ("the Steward", "the Scribe"); 60% of the lord's servants | STANDS THIN | the office after the name, "Bolad Chingsang"; the offices real, darughachi, bitikchi, cherbi, jarghuchi (an encyclopaedia; a chapter of the Cambridge History of the Mongol Empire; a Leiden dissertation, MAP) | no rule found of an office after the name; Yelu Chucai known by his own and his courtesy name (MAP) | (4) the plain English office is the game's. Queries J3, J7. |
+| T7 GREAT CLAN | name + "of the" + the house's great clan ("Enkhbold of the Qatagin"); a wife her own consort clan ("of the Qonggirad") | STANDS THIN | the consort houses of the ruling line, "Oirat, Qonggirat, and Kereit"; Qonggirad women "many Mongol empresses and princesses" (a Cambridge article on the Oirat in-laws; an encyclopaedia; Broadbridge, 2018, MAP) | "clan names were not linked with the personal name in a family name system" (an encyclopaedia; a heraldic society, MAP); the clan tracked in the genealogies (Rashid al-Din) | (6) the "of the" form is the game's rendering of a clan the sources name beside a person, as T2. The Jalayir as a consort clan: unsupported. Queries J4, J8. |
+| T8 GOLDEN KIN | name + "of the Golden Kin"; THE RULER ALONE | DOES NOT STAND (the bearer) | "Altan Urugh ... the only people allowed to rule"; "the altan urugh or Golden Kin, as the Chinggisid family became known" (an encyclopaedia and pages that repeat it; a Cambridge article; a Heidelberg journal, MAP) | THE WHOLE CHINGGISID FAMILY BORE IT, not one ruler; by the Cambridge article it reached the in-laws and servants tied to the family (MAP) | IN ITS PLACE THE READING GIVES: the ruling lineage's name, borne by the ruler's kin with the ruler. (4) "Golden Kin" is a fair rendering. Queries J5, J9. |
+| THE TITLES AND THE PAIRING | nothing in a name implies nobility; a lord "Noyan", a lady "Khatun", "Khan" and "Khagan" the ruler's; the title after the name | STANDS THIN | "noyan" the chieftains of the nomad communities, later nobles serving as senior generals, a tumen's commander; "khatun" a queen consort or a noble lady; Toregene "the Great Khatun and regent" (encyclopaedia pages; a Leiden page; the Encyclopaedia of Islam as cited, MAP) | "noyan" a commander as well as a noble, wider than a house's lord; "khatun" borne by rulers' wives and kinswomen, no commoner's use found (MAP) | (4) the title after the name, "Batu Khan", "Toghan Noyan": silent in the summaries, RECALLED from Rashid al-Din and the Secret History. "Khan" was borne by the Chinggisid rulers of every khanate (RECALLED): the ruler's alone fits one realm. Queries J6, J10. |
+
+(5) THE NAMES BESIDE THE FORMS (queries I10, I11, I13, J11). TIBETAN BUDDHIST NAMES OF LATER CENTURIES: "by 1700 the vast
+majority of Mongols had Buddhist names, usually Tibetan" (MAP): Tserenpuntsag, Lkhagvajav, Vandansuren, Yanjmaa, Purev,
+Burmaa. MODERN MONGOLIAN, of the twentieth century: Uranchimeg, Enkhjargal, Enkhbold, Ariun. A CLAN'S NAME AS A GIVEN
+NAME: "Borchigid" (the Borjigin), a woman's given name in the samples. FAMOUS PERSONS' OWN NAMES (the helpers' reading,
+RECALLED save where marked): Khubilai and Mongke (Great Khans), Hoelun (Chinggis's mother), Yesukhei (his father),
+Qutula (a khan before him), Senggum (the Kereit Ong Khan's son), Khutulun (Qaidu's daughter, MAP), Abu Said (the
+Ilkhan, 1316 to 1335), Timur (Tamerlane), Dokuz (Doquz Khatun, Hulegu's chief wife, MAP). NOT FOUND: Altan-Gua, Jayan,
+Liqian (which reads as Chinese).
+
+THE CHAIR'S RULINGS, READ (COMMON point 13). N-20 POINT 4 (c)'S LAST SENTENCE, "of the Golden Kin" the ruler's alone,
+IS WRONG BY THIS READING (T8). ITS "POORER CLANSMEN BEAR IT TOO" was not found in the age (T2-L). N-20 point 5 (c):
+"Noyan" for a house's lord stands thin, the word being also a commander's; "Khan" the ruler's alone holds for one realm.
+
+THE QUERIES (helper I's I1 to I14 and helper J's J1 to J12 as each log gives them, several shortened by the helper):
+
+- I1: Mongol commoners single personal name no surname Mongol Empire 13th century naming
+- I2: Mongol names in Yuan and Ilkhanate sources nearly always carry patronymic or clan, ordinary people not just single name
+- I3: Mongol clan oboq identity Secret History Rashid al-Din people identified by clan name Jalayir Merkit
+- I4: Mongol wife clan name after marriage keeps birth clan Borte Khongirad Hoelun Olkhonud
+- I5: Borjigin commoners descendants hold clan name Mongol people not nobles bore same clan name as royal lineage
+- I6: Mongol clan names were aristocratic only; commoners had no clan, Borjigin names restricted to the Golden Kin, Genghisid
+- I7: Mongol patronymic (shortened in the log)
+- I8: Mongol patronymics came late, medieval Mongols did not use father's name as identifier, ovog patronymic Soviet era
+- I9: Mongol-era town names identify people: Persian and Chinese sources merchants named by city, Mongol personal name of Khwarazm Bukhara
+- I10: Mongolian names Uranchimeg Enkhjargal Tserenpuntsag Lkhagvajav Vandansuren Yanjmaa Burmaa Tibetan Buddhist origin Sanskrit modern
+- I11: Borchigid Altan-Gua Khutulun Dokuz Jayan Liqian Mongol names historical women medieval
+- I12: Mongol Iran Ilkhanate or Golden Horde nisba toponymic Mongol commanders named after cities, steppe nomads not named by town
+- I13: Altan Gua Secret History Altan Khan's daughter; Dokuz Khatun Nestorian Christian Hulegu wife; Liqian Chinese name; Borqjin Qatun
+- I14: Turkic peoples Kipchak Uyghur Qarluq medieval naming single name, tribal affiliation, patronymic ibn, ordinary herders Golden Horde
+- J1: Mongol personal names epithets mergen sechen qo'a meaning (shortened in the log)
+- J2: Mongol epithets were titles or nicknames not part of personal name; later Mongol names like Sechen Khan 16th century
+- J3: cherbi bitikchi jarghuchi darughachi Mongol Empire officials titles after personal name
+- J4: Mongol clan Qonggirad Kereit Jalayir wives marriage alliance quda Borte Qonggirad consort clan
+- J5: Altan Urugh Golden Family applied to all Chinggisids descendants of Genghis Khan not one ruler alone
+- J6: noyan khatun Mongol title meaning commander lord noble lady queen; title follows name Batu Khan Toghan Noyan
+- J7: Mongol officials known by personal name only, office title not used as byname; Ilkhanid Yuan official (shortened in the log)
+- J8: Mongol noble women kept father's clan name when married? clan name not used in names (shortened in the log)
+- J9: Mongol Altan Urugh Golden Kin used only for Genghis Khan's immediate family (shortened in the log)
+- J10: Khatun title used by wives and also women of commoners in Turkic Central Asia; Noyan not nobility but commander (shortened in the log)
+- J11: Khubilai Mongke Hoelun Yesugei Qutula Senggum Khutulun Abu Said Timur who were they meaning of names
+- J12: Turkic nicknames Golden Horde Chagatai epithets
