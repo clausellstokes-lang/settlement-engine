@@ -25,7 +25,7 @@
  * to Z. A line the live tab prints on the first row that carries it (a shared impact, the impaired house's desk line) stands
  * on the first such row of this order.
  */
-import { computeChainSets } from '../../new/tabHelpers';
+import { computeChainSets, markWordOf } from '../../new/tabHelpers';
 import { J0, Ts } from '../../new/tabConstants';
 import { tokenCase } from '../../new/labelLadder.js';
 import { compareNames, orderByName } from '../../../design/organic/lookOrder.js';
@@ -136,10 +136,10 @@ export function impactPlanOf(services, catOrder, isOpen, sets, cmp) {
 // ── 5 · one row's reads (serviceComponents.jsx :: ServiceItem) ──
 /**
  * @param {any} svc the row as the live tab hands it (its description marked where a crisis stops it)
- * @param {{ impaired: Set<string>, degraded: Set<string>, vulnerable: Set<string>, depReasons: any }} sets
+ * @param {{ impaired: Set<string>, degraded: Set<string>, vulnerable: Set<string>, vulnerableNeeds?: Map<string, unknown[]>, depReasons: any }} sets
  * @param {boolean} impactShown
  */
-export function rowOf(svc, { impaired, degraded, vulnerable, depReasons }, impactShown) {
+export function rowOf(svc, { impaired, degraded, vulnerable, vulnerableNeeds, depReasons }, impactShown) {
   const name = typeof svc === 'string' ? svc : svc?.name || '';
   const desc = typeof svc === 'object' ? (svc.desc || '') : '';
   const inst = typeof svc === 'object' ? (svc.institution || '') : '';
@@ -148,7 +148,9 @@ export function rowOf(svc, { impaired, degraded, vulnerable, depReasons }, impac
   const isImp = impaired?.has(name) || impaired?.has(inst);
   const isDeg = !isImp && (degraded?.has(name) || degraded?.has(inst));
   const isVul = !isImp && !isDeg && (vulnerable?.has(name) || vulnerable?.has(inst));
-  const status = isImp ? 'Impaired' : isDeg ? 'Reduced' : isVul ? 'Vulnerable' : null;
+  // THE OWNER'S WORDS (W2, W3; LOOK HOUSES 10, unit 2): the live row's status word, through the live tab's one function for
+  // a mark's word by its needs (`markWordOf`), never the old word.
+  const status = isImp ? 'Supply disrupted' : isDeg ? 'Reduced' : isVul ? markWordOf({ vulnerableNeeds }, name, inst) : null;
   const r = serviceImpactReason(svc, { impaired, degraded, depReasons });
   const need = r ? { resource: resourceDisplayName(r.resource), sentence: r.impact && !impactShown ? truncateAtWord(r.impact, 70) : '' } : null;
   return { displayName: institutionDisplayName(name), desc, provider, isCustom, status, need };

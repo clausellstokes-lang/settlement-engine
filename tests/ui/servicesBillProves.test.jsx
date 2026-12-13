@@ -184,7 +184,10 @@ async function mount(el, rec, voices) {
 }
 
 /** The live rows and the bill's entries, row by row: their address, the status word, the category they stand under. */
-const STATUS = /(Impaired|Reduced|Vulnerable)/;
+// MOVED WITH THE RULED CHANGE (LOOK HOUSES 10, unit 2; W2 and W3, the owner's words): before, /(Impaired|Reduced|Vulnerable)/;
+// now the words the live row prints for the three states: "Supply disrupted", "Reduced", and a mark's word by its needs
+// (tabHelpers.js :: markWordOf: "Trade dependent" or "Strained").
+const STATUS = /(Supply disrupted|Reduced|Trade dependent|Strained)/;
 const liveRowsOf = (c) => [...c.querySelectorAll('[data-testid="service-row"]')].map((row) => ({
   id: row.id, cat: row.closest('[id^="svc-cat-"]')?.id ?? null, status: (STATUS.exec(row.firstElementChild?.firstElementChild?.textContent || '') || [null])[0] }));
 const billRowsOf = (c) => [...c.querySelectorAll('section.lk-entry')].map((e) => ({

@@ -36,6 +36,42 @@ THE HOUSES' THREE GUARDS AFTER THE PICKS (01:41 to 01:56 UTC): 38 of 65 red.
 THE STOP (sent to the chair at once): the Institutions and Power reds are on this lane's own files and are neither the look's
 nor the live tab's word, so by the start file they are a STOP, waiting on the chair's word. Nothing of units 2 to 5 is built.
 
+## THE CHAIR'S RULING OF THE STOP (its message of 02:02 UTC, read 02:02 UTC)
+Unit 1 ACCEPTED at `7b6d6a2505` (each pick compared with its original by patch-id outside the four named files). The two reds
+classed as the start file sorts them (Services' to unit 2; `supplyLineWordSurfaces` the look's, for the join). The Institutions
+and Power reds: THE PROPOSAL ACCEPTED, one PENDING line each for the owner's colon, counted from the twin's label elements and
+never typed as a number, each face printing exactly those extra colons; in unit 3's commit, red first, a plant per guard. ORDER:
+unit 2, then unit 3, then units 4 and 5; the two guards stay red through unit 2.
+
+## UNIT 2, THE SERVICES TWIN TAKES THE OWNER'S WORDS (CONFIRMED, the commit is this section's own)
+THE MEASURE (02:02 UTC; a scratch reader outside the repository over the two fixture towns and the sixty corpus births, the
+owner's face; each site the live tab's function or word after the picks):
+| Twin and site | Old | New | The live tab after the picks | Count over the 62 towns |
+|---|---|---|---|---|
+| Services, a row's status word (`servicesView.js :: rowOf`), on a category's rows and the search's hits | "Vulnerable" | `markWordOf` by the row's needs | "Trade dependent" or "Strained" (`serviceComponents.jsx :: ServiceItem` through `tabHelpers.js :: markWordOf`) | 623 "Trade dependent", 44 "Strained" |
+| Services, the same | "Impaired" | "Supply disrupted" | "Supply disrupted" | 4 |
+| Services, the same | "Reduced" | "Reduced" | "Reduced" | 0 |
+| Services, a category's head (`ServicesBill.jsx`, the clerk's word) | "N impaired" | "N disrupted" | "N disrupted" | 2 heads |
+| Services, a category's head | "N reduced" | "N reduced" | "N reduced" | 0 |
+| Institutions, a house's tag | through the live `houseStatus` | unchanged: the picks bring the live words | "Supply disrupted", "Trade dependent", "Strained" | (no edit) |
+| Power | prints no supply state | | | |
+THE CHANGE: `servicesView.js :: rowOf` prints the live row's words (the row's needs handed through `vulnerableNeeds`, which the
+live sets carry); `ServicesBill.jsx` hands `vulnerableNeeds` to the row and prints "N disrupted"; the guard's `STATUS` pin MOVED
+WITH THE RULED CHANGE: before `/(Impaired|Reduced|Vulnerable)/`, now `/(Supply disrupted|Reduced|Trade dependent|Strained)/`.
+RED FIRST: `servicesBillProves` 10 of 21 red after the picks (01:41 to 01:56 UTC); GREEN at the unit, 21 of 21 (02:03 to 02:18
+UTC). PLANTS, each on the guard's two-state arm over all sixty births (`-t "THE TWO STATES"`): P1 the row's "Supply disrupted"
+back to "Impaired", red (2 of 6); P2 `markWordOf` back to "Vulnerable", red (5 of 6); P3 the head's "disrupted" back to
+"impaired", red (2 of 6); both files restored, sha256 equal (`ServicesBill.jsx`
+8d38db5062bc56cdabf0cce991cbbf874ebbc3ad353005ce5597e2e7c909e562, `servicesView.js`
+cbefaf18050cc2f9c913164c3e2cbef88e1eeaefd7d735c451bdb72f8db99dc4).
+THE WALKER BY NAME (02:31 UTC): `presumedThings.walker` green. `negativeAssertionAnchor.walker`, run beside it, red on the same
+seven files with the same counts at `7b6d6a2505` and at this unit (only line numbers move in the two guards): no site of this
+unit's. STILL RED THROUGH THIS UNIT, AS RULED: `institutionsRollProves` (15) and `powerRegisterProves` (13), the colon alone;
+unit 3 cures them.
+WORDS A VISITOR WILL READ (the owner's veto), old beside new, on the Services twin only (nothing live changes): a service's
+status "Vulnerable" becomes "Trade dependent" or "Strained" by its needs; "Impaired" becomes "Supply disrupted"; a category's
+head "N impaired" becomes "N disrupted". Each is the word the live Services tab prints after the picks.
+
 ## FOR THE OWNER (LOOK HOUSES 10)
 - Nothing yet: no houses page is minted again.
 
@@ -48,12 +84,10 @@ nor the live tab's word, so by the start file they are a STOP, waiting on the ch
 ## RESUME PLAN (LOOK HOUSES 10; a successor can start here alone)
 1. Fetch this branch by name and stand at its tip; `npm ci`; read this section and the chair's entries newer than 01:12 UTC on
    2026-12-13 that name the houses.
-2. DONE: unit 1, the eleven picks.
-3. WAITING ON THE CHAIR: the Institutions and Power guards' colon red (the STOP above). The cure proposed by this seat: one
-   PENDING line each for the owner's colon, as the look's two ledger guards took one in unit CL (E-129 point 3).
-4. THEN unit 2 (the Services bill: `servicesView.js :: rowOf`'s "Impaired" and "Vulnerable" through `markWordOf`, the category
-   head's "N impaired" to "N disrupted"; the guard's `STATUS` pin moved, named); unit 3 (the arm drafted in scratch:
-   `tests/ui/housesLabelColon.test.jsx`; the head comment of `InstitutionsRoll.jsx` on the contact row); unit 4; unit 5.
+2. DONE: unit 1, the eleven picks (accepted); unit 2, the Services twin's words.
+3. NEXT, AS RULED AT 02:02 UTC: unit 3, the colon's one PENDING line in each of the Institutions and Power guards (red first,
+   a plant per guard), the arm `tests/ui/housesLabelColon.test.jsx`, the head comment of `InstitutionsRoll.jsx` on the
+   contact row; then unit 4; then unit 5.
 
 # LOOK HOUSES 9 (the eighteenth chair; `git rev-parse HEAD` at seating: 1c90ea6e5703e36f826fea8a97715b95f27e9604, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 10:38 UTC on 2026-12-12; the record at cec7c5b2e6)
 

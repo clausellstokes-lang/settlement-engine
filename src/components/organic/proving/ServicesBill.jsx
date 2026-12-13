@@ -144,7 +144,7 @@ export function ServicesBill({ services: storedServices, settlement, narrativeNo
   if (!hasServices) return <Surface as="article" className="lk-page lk-services-page"><p className="lk-services-line">Generate a settlement to see available services.</p></Surface>;
 
   const b = billOf(settlement, services);
-  const sets = { impaired: b.impaired, degraded: b.degraded, vulnerable: b.vulnerable, depReasons: b.sets.depReasons };
+  const sets = { impaired: b.impaired, degraded: b.degraded, vulnerable: b.vulnerable, vulnerableNeeds: b.sets.vulnerableNeeds, depReasons: b.sets.depReasons };
   const query = search.trim().toLowerCase();
   const results = query ? b.allServices.filter((s) => s.text.includes(query)) : null;
   const rowAudience = publicDossier ? 'reader' : 'owner';
@@ -185,7 +185,7 @@ export function ServicesBill({ services: storedServices, settlement, narrativeNo
             const meta = Ts[cat] || { label: cat };
             const cs = b.catStats[cat];
             const isCriminal = cat === 'criminal';
-            const head = <>{tokenCase(meta.label)} ({cs.total}){cs.imp > 0 ? <> <ClerksWord>{cs.imp} impaired</ClerksWord></> : cs.deg > 0 ? <> <ClerksWord>{cs.deg} reduced</ClerksWord></> : null}</>;
+            const head = <>{tokenCase(meta.label)} ({cs.total}){cs.imp > 0 ? <> <ClerksWord>{cs.imp} disrupted</ClerksWord></> : cs.deg > 0 ? <> <ClerksWord>{cs.deg} reduced</ClerksWord></> : null}</>;
             return (
               <div key={cat} data-cat={cat} className={isCriminal ? 'lk-services-cat lk-services-cat--criminal' : 'lk-services-cat'}>
                 <SectionFold head={head} id={`svc-cat-${cat}`}>
