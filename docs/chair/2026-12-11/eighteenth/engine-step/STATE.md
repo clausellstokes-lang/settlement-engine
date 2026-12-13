@@ -47,7 +47,35 @@ SENT TO THE CHAIR FOR ITS WORD, NOTHING OF THE BUILD PUSHED: (1) one producer a 
 
 THE FIGURE DIFFERS, SO THE PUSH IS HELD (`data/u8-rate-moves-b-made.md`): 13 NATIVE HOUSES ARE BORN WITH NO CATALOGUE ID in the five's towns (Smelter 7, Planar traders 3, Planar embassy 2, Sage's quarter 1), and by id alone they are not counted: planar 12 in 17, 6 in 7; precious metals one producer short; rare texts 11 of 12. Reading an unstamped house that is not custom by its EXACT catalogue name (`catalogIdForName`, the custom house still excluded) gives the chair's figures exactly (`data/u8-rate-moves-b-byname.md`; the six "Ritual components" producers are the reagents' own good, labelled by the grove's entry). Nothing outside those goods moves in either.
 
-## RESUME PLAN (ENGINE STEP 11; written 12:45 UTC; a successor starts here alone)
+## THE CHAIR'S RULING OF 12:51 UTC, HELD (by message; to go on the record after N-38)
+
+(1) THE UNSTAMPED NATIVE HOUSE IS READ BY ITS EXACT CATALOGUE NAME, SIGNED: the custom house is never counted; a native house by its id or, where its birth left it unstamped, by its exact catalogue name. The case once expecting 0 for an unstamped Sage's quarter now expects 1, signed. (2) The by-name figures SIGNED: 104 rates move as `data/u8-rate-moves-b-byname.md`; push without asking if the measure still reads that, the build, its proofs and the moved join in one commit. (3) NAMED, NOT BUILT, for the class measure's report: (a) which birth leaves a native house unstamped, by path, and the count over the 720 by house; (b) how a house an event has impaired or closed is read by the chains' count and by the makers' count (if they differ, the case to the chair before anything is built). (4) Then the class measure as ruled. (5) Close at the line.
+
+## BUILD B FINAL: MADE, MEASURED, HELD AT A HOLDER (`data/u8-build-b.patch.txt`, the final tree)
+
+The kernel's id line reads `house.catalogId || (!isMaterializedCustomContent(house) && catalogIdForName(name))`; the table's header and the kernel's note reworded to the ruling. The arm 38: the new case (an unstamped native house counted; a custom house of the same name never) red 1 on build B's id-only kernel, green 38; the earlier proofs of build B stand (red first 6 of 37 at `769e15082`; the two plants). THE MEASURE AGAIN (`tools/u8-rate-moves.mjs`): 104 moves, equal line for line to the signed table (`data/u8-rate-moves-b-byname.md`, from its fifth line).
+
+## THE PROOFS OF THE FINAL TREE, AND THE HOLDER THAT STOPS THE PUSH
+
+| Step | Read |
+|---|---|
+| Field proof (the 720) | 0 towns moved, 0 fields: no birth moves |
+| writerReach by the report door | 0 lines, exit 0; judged 12,858, LIT-NAME 10,729, DARK 1,419, reviewable 393: equal |
+| The 26 files | 1,132 passed, 9 failed: writerReach 4, observedShapeReaders 5, md5 `b0c6d910...`, `926ae756...` equal; no other red |
+| The 42 other holder files | 8 red: the base's 7, and ONE NEW: `tests/joins/labelJoins.test.js` "no file gains a label-join site": `src/domain/institutions/processorMatch.js: 1 label-join sites (frozen at 0)` (the join's one `prefixIncludes`, moved with it). The boundary ratchet green |
+| Strict; ratchet; lint (the build's files) | 1113; 167; 0 errors |
+
+FOR THE CHAIR'S SIGNING, NOT TAKEN: the inline inventory of `tests/joins/labelJoins.test.js` (line 81), old beside new: `src/generators/computeActiveChains.js` 10 to 9, and `src/domain/institutions/processorMatch.js` 0 to 1 (a row that enters): the one site moved with the join, none gained. ENGINE STEP 11 CLOSES AT ITS LINE before that word.
+
+## RESUME PLAN (ENGINE STEP 11, AT ITS CLOSE; written 13:08 UTC; a successor starts here alone)
+
+ENGINE STEP 11 CLOSES at about 350,000 by its own estimate. PUSHED BY THIS SEAT: `769e15082` (the base, the five's table); `bb985087c` (build A held); `3ce89d63e`, `d8ba7a110` (build B held); this close (build B final held, with its proofs). THE BUILD IS NOT ON THE LANE: `git apply data/u8-build-b.patch.txt` at the lane's tip gives the final tree (five files: the makers' table, the moved join, the kernel, the writer's re-export, the arm of 38).
+
+Read COMMON-NINETEENTH, your start file, ENGINE STEP 11's sections whole. `npm ci`. FETCH THE RECORD: N-38 and the entries after it (the chair's rulings of 12:33 and 12:51 UTC) and the chair's word on the label-join inventory. ON THE WORD: apply the patch; the inventory moved as signed, in a commit of its own with a dated note, or as the chair rules; the arm 38 of 38, `tests/joins/labelJoins.test.js` green; `tools/u8-rate-moves.mjs <base 769e15082 worktree> . <out>` equal to `data/u8-rate-moves-b-byname.md` from its fifth line (104 moves); then ONE commit of the build and its proofs, pushed, said by message with the tip. THEN (point 3 of the 12:51 ruling, named, not built): (a) which birth leaves a native house unstamped, by path, with the count over the 720 by house; (b) how an impaired or closed house is read by the chains' count and the makers' count (a difference goes to the chair first). THEN THE CLASS MEASURE (N-34 point 2 (g) with the column maker, winner or giver, or a house of access or sale, a judgement with a reason each; for makers, the producers that would move). Then (a4), (a5), (b), (c), each on the chair's word.
+
+EVERY PUSH: the 26 files (1,124 passed at the lane's tip, 1,132 with the build; 9 failed: writerReach 4, observedShapeReaders 5), the md5s (`b0c6d910...`, `926ae756...`), writerReach by the report door (0 lines; judged 12,858; DARK 1,419; reviewable 393), ratchet 167, strict 1113, lint 0 errors. THE HOOK READS THE WORKING TREE: a build left uncommitted in the checkout is gated at every push. `validate:packets` is the join base's red; no equal head is pushed.
+
+## RESUME PLAN (ENGINE STEP 11, superseded by the one below)
 
 The checkout carries build B UNCOMMITTED (equal to `data/u8-build-b.patch.txt`; `git apply` it at the lane's tip if lost). FETCH THE RECORD (N-38 and after) and the chair's word on the unstamped native houses. ON THE WORD: if by exact name, the kernel's id line reads `house.catalogId || (!isMaterializedCustomContent(house) && catalogIdForName(name))` with those two imports (domain to data and domain to domain only), and a case for it red first; measure by `tools/u8-rate-moves.mjs <base> . <out>`, equal to the chair's figures; then the proofs (field proof, the 26 files, the report door, the 42 holder files base beside build, ratchet, strict, lint) and ONE commit with them, pushed, said by message. THEN THE CLASS MEASURE (N-34 point 2 (g) with the ruling's extra column: maker, winner or giver, or a house of access or sale, a judgement with a reason each; for the makers, the producers that would move). Then (a4), (a5), (b), (c), each on the chair's word. Worktrees: `769e15082` (the base) and `292af9ebaa`, `node_modules` linked.
 

@@ -1,6 +1,6 @@
 diff --git a/src/data/entryMakingHouses.js b/src/data/entryMakingHouses.js
 new file mode 100644
-index 000000000..f38dae58b
+index 000000000..36c903629
 --- /dev/null
 +++ b/src/data/entryMakingHouses.js
 @@ -0,0 +1,18 @@
@@ -9,8 +9,8 @@ index 000000000..f38dae58b
 + * (ENGINE STEP 11; N-29 point 7 (d) as amended by the chair's ruling of 12:37 UTC on 2026-12-13, to go on the record as
 + * N-38). An export entry holds the chain of each house of the town named here for it, each house once across every
 + * entry naming the good, unless a chain of that house already counts for it (`domain/worldPulse/supplyKernel.js ::
-+ * countMakingHouses`). By catalogue id alone: no word is matched by its letters, and a house with no catalogue id is
-+ * never counted. It holds the houses of the five signed entries and nothing else; it grows only by the chair's ruling,
++ * countMakingHouses`). By catalogue id: no word is matched by its letters. THE CUSTOM HOUSE IS NEVER COUNTED; a native
++ * house is read by its id or, where its birth left it unstamped, by its exact catalogue name (the chair, 12:51 UTC). It holds the houses of the five signed entries and nothing else; it grows only by the chair's ruling,
 + * pair by pair. Every pair is tied to the export writer by execution: that house alone, with the entry's ground at
 + * hand where the land gives it, makes the writer write the entry (`tests/joins/listEntryGoodsKeyed.test.js`).
 + */
@@ -87,27 +87,30 @@ index 000000000..a84a4b37e
 +  return fuzzyProcessorMatch(String(inst?.name || '').toLowerCase(), pattern);
 +}
 diff --git a/src/domain/worldPulse/supplyKernel.js b/src/domain/worldPulse/supplyKernel.js
-index 95eea3b62..6519530a3 100644
+index 95eea3b62..7cdeef233 100644
 --- a/src/domain/worldPulse/supplyKernel.js
 +++ b/src/domain/worldPulse/supplyKernel.js
-@@ -29,6 +29,9 @@
+@@ -29,6 +29,11 @@
  import { canonExports, canonImports } from '../canonicalAccessors.js';
  // ENGINE STEP 7 unit 2 (a2) (i), N-7 and N-12: a list's entry is read as its goods, keyed; a handed-on id read back at the door
  import { catalogueGoodsOfEntry, catalogueEntryOfId } from '../supply/listEntryGoods.js';
 +// ENGINE STEP 11 (N-29 point 7 (d), amended by the chair at 12:37 UTC on 2026-12-13): the makers' table, and the processor join
 +import { ENTRY_MAKING_HOUSES } from '../../data/entryMakingHouses.js';
 +import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
++import { catalogIdForName } from '../../data/institutionalCatalog.js';
++import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
  import { warFrontsInto, warFrontsFrom } from './warFrontReads.js';
  import { withImpairment, withoutEventImpairments } from '../entities/status.js';
  import {
-@@ -371,6 +374,36 @@ export function countProducingChains(settlement, goodId) {
+@@ -371,6 +376,37 @@ export function countProducingChains(settlement, goodId) {
    return n;
  }
  
 +/**
 + * THE HOUSES THAT MAKE, WIN OR GIVE A PRODUCER'S GOOD, EACH COUNTED AS ITS OWN CHAIN (ENGINE STEP 11; N-29 point 7 (d) as
 + * amended by the chair at 12:37 UTC on 2026-12-13): the houses of the town that the makers' table names for any export
-+ * entry naming the good (`data/entryMakingHouses.js`, by catalogue id; the entry's marks of occupation and siege peeled; a
++ * entry naming the good (`data/entryMakingHouses.js`, by catalogue id, or by its exact catalogue name where its birth left a
++ * native house unstamped; a custom house never: the chair, 12:51 UTC; the entry's marks of occupation and siege peeled; a
 + * transit entry is a chain's and names none), each house once, but a house a chain counting the good already names.
 + * @param {SupplySettlement} settlement @param {string} goodId @returns {SupplyInstitution[]}
 + */
@@ -120,7 +123,7 @@ index 95eea3b62..6519530a3 100644
 +    if (!catalogueGoodsOfEntry(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (entry)).some((g) => g.id === goodId)) continue;
 +    const ids = ENTRY_MAKING_HOUSES[text.replace(/( \((taxed by occupation|naval route only)\))+$/, '')] || [];
 +    for (const house of settlement?.institutions || []) {
-+      const id = /** @type {{ catalogId?: string }} */ (house)?.catalogId;
++      const id = /** @type {{ catalogId?: string }} */ (house)?.catalogId || (!isMaterializedCustomContent(house) && catalogIdForName(String(house?.name || '')));
 +      if (id && ids.includes(id)) houses.add(house);
 +    }
 +  }
@@ -137,7 +140,7 @@ index 95eea3b62..6519530a3 100644
  /**
   * The sparse producer sources: each (settlement, good) that EXPORTS a shippable good,
   * with a finite production RATE derived from its activeChains + the warehouse cap. A
-@@ -392,7 +425,7 @@ export function buildProducers(snapshot, localSettlements) {
+@@ -392,7 +428,7 @@ export function buildProducers(snapshot, localSettlements) {
          const pk = `${sid}:${g.id}`;
          if (seen.has(pk)) continue;
          seen.add(pk);
@@ -207,10 +210,10 @@ index b9e20e347..b9f425608 100644
  // ── Keyword (substring) id-set and `institutionMatchesKeyword` (A+ generators.4) moved to
  // `domain/institutions/institutionCategory.js` with the one guild reader (CENSUS-4c, the chair's
 diff --git a/tests/joins/listEntryGoodsKeyed.test.js b/tests/joins/listEntryGoodsKeyed.test.js
-index 354b4ff4e..98f18bf14 100644
+index 354b4ff4e..055efafca 100644
 --- a/tests/joins/listEntryGoodsKeyed.test.js
 +++ b/tests/joins/listEntryGoodsKeyed.test.js
-@@ -186,6 +186,56 @@ describe('(a2) (i): the world pulse\'s other readers and the regional state read
+@@ -186,6 +186,59 @@ describe('(a2) (i): the world pulse\'s other readers and the regional state read
      const settlement = { ...town('a', [entry]), economicState: { primaryExports: [entry], activeChains: [{ outputs: ['Contraband goods'] }] } };
      expect(buildProducers({ settlements: [{ id: 'a', settlement: /** @type {never} */ (settlement) }] }, new Map()).map((p) => [p.good, p.rate])).toEqual([['supply.contraband', productionRateFor({ producingChainCount: 1 })]]);
    });
@@ -234,9 +237,12 @@ index 354b4ff4e..98f18bf14 100644
 +  test('a service\'s givers: "Planar trade access" of the Planar traders and the Planar embassy holds two chains (ENGINE STEP 11)', async () => {
 +    expect(await rateOf(madeTown(['Planar trade access'], [house('Planar traders', 'planar_traders'), house('Planar embassy', 'planar_embassy')], []))).toEqual([['supply.planar_access', await perChain(2)]]);
 +  });
-+  test('makers only, by id: the Message network beside the Sage\'s quarter is no house of texts; a house with no catalogue id is never counted (ENGINE STEP 11)', async () => {
++  test('makers only, by id: the Message network beside the Sage\'s quarter is no house of texts (ENGINE STEP 11)', async () => {
 +    expect(await rateOf(madeTown(['Rare texts'], [house("Sage's quarter", 'sage_s_quarter'), house('Message network (high magic)', 'message_network_high_magic')], ['ancient_ruins']))).toEqual([['supply.rare_texts', await perChain(1)]]);
-+    expect(await rateOf(madeTown(['Rare texts'], [{ name: "Sage's quarter" }], ['ancient_ruins']))).toEqual([['supply.rare_texts', await perChain(0)]]);
++  });
++  test('a native house its birth left unstamped is read by its exact catalogue name; a custom house of the same name never (the chair, 12:51 UTC; ENGINE STEP 11)', async () => {
++    expect(await rateOf(madeTown(['Rare texts'], [{ name: "Sage's quarter" }], ['ancient_ruins']))).toEqual([['supply.rare_texts', await perChain(1)]]);
++    expect(await rateOf(madeTown(['Rare texts'], [{ name: "Sage's quarter", isCustom: true }], ['ancient_ruins']))).toEqual([['supply.rare_texts', await perChain(0)]]);
 +  });
 +  test('a house whose own chain already counts for the good is not counted again; the land alone gives no house\'s chain (ENGINE STEP 11)', async () => {
 +    expect(await rateOf(madeTown(['Precious metals'], [house('Mine', 'mine')], ['precious_metals'], [{ outputs: ['Precious metals'], processingInstitutions: ['Mine'] }]))).toEqual([['supply.precious_metals', await perChain(1)]]);
