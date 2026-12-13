@@ -4194,3 +4194,59 @@ STEP 11's table at `769e150827`; a rate is 6 a chain, with a floor of 3.
 | "Raw gemstones" | Mine | `r2r-town-45` | 12 | 12 | 18 |
 | "Raw gemstones" | Mine | `r2r-city-30` | 3 | 3 | 6 |
 | "Raw gemstones" | Mine | `r2r-metropolis-12` | 3 | 3 | 6 |
+
+- **N-35 THE READER OF THE FORMS CLOSED AND THE HOUSES' SECOND CHECK SEATED IN ITS PLACE; THE LISTS' READER BRIEFED;
+  ONE SENTENCE OF N-34 CORRECTED (written 11:57 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS. Push 33 put N-34 on the remote at 11:52 UTC (`3b9ea2fad336`).
+    - (a) CLOSED: NAME FORMS CHECK 2 READ `d83a2d2664f1` (11:42 UTC), its lane at `3363b6486` after its STATE took the
+      chair's message of 11:41 UTC. The five cultures and the two Greek-inspired rows read whole in one turn, 176
+      searches of the turn's 200. NOT READ BY IT: the builder's three tables, which were not yet on the builder's
+      lane; they are first in its RESUME PLAN. NAMED BY IT FOR A LATER READER: one scholar's whole list of the Attic
+      kindreds against the twenty founders; the two sides on the Zapotec-inspired numeral; the given names each
+      section names. Two faults of its own, said plainly by it: one close time first written ahead of the clock and
+      set right before its commit; two helpers searching while earlier sections waited on their pushes, each section
+      still closed and pushed in order.
+    - (b) ITS STEPPE-INSPIRED SECTION READ WHOLE BY THE CHAIR: ten rows, none stands outright, 7 stand thin, 1 does
+      not stand (the ruling house's name, N-34 point 3 (b)), 2 not found (N-34 point 3 (c)); 26 searches. N-34's
+      rulings on its rows stand as written against the section. ONE MORE FROM IT, RULED: IN A WORLD WHERE A PERSON
+      BEARS ONE NAME ALONE, A NAME THAT ONE FAMOUS PERSON BORE WHOLE IS NEVER DRAWN ALONE; it takes a tag. This is
+      N-34 point 3 (d)'s guard read for the one-name form; whether such a name stays in its list is the lists'
+      reader's row. The father's share there reads high for an occasional form and does not move: the share is the
+      game's.
+    - (c) SEATED at 11:52 UTC, by pointer: HOUSE NAMES CHECK 2, `session_01FbPLbdmaTx5wDKsq5ESuYA`, on
+      `lane/house-names-check-2026-12-13` at `5a64473b5e6f`, in the place NAME FORMS CHECK 2 freed (N-34 point 1 (d));
+      its start file's sha256 on the record is `96a544885b8b208c8fde594212110f8caec6bb14bad18d9571823d810bec09c4`.
+      EIGHT RUN: the builders STAPLE BUILD 8, NAMES BUILD 4, NAMES ROWS BUILD 2, NAME FORMS BUILD 3, SOUTH ASIAN BUILD
+      5 and ENGINE STEP 11; the readers SERVER-VEIL CHECK 5 and HOUSE NAMES CHECK 2.
+    - (d) BRIEFED BY THIS ENTRY: LISTS CHECK 1 (`prompts/START-LISTS-CHECK-1.txt`), a reader on a branch of its own
+      made at the cultures' lane's tip: THE SOURCED SORT OF THE NAMING LISTS. The South-Asian-inspired place words
+      first, a small unit a builder waits on; then the given names, the Greek- and the Norse-inspired first. For every
+      name that leaves, a swap, sourced; a table a list for the chair's signing. It is seated in the next place: a
+      reader's that frees, or a ninth when a reading shows room.
+    - (e) BASES HELD. SERVER-VEIL CHECK 5 (11:45 UTC): its lane's gates stand as its builder left them and no red is
+      new; its first read of what else moved finds six files changed, each named by the builder's sections. NAMES
+      BUILD 4 (11:48 UTC): the three gates at their ceilings; 273 of 274 in the predecessors' proof files; the field
+      of 120 births moving in no line; five base reds by name, as its lane's STATE names them.
+  - 2. N-34 POINT 1 (e) IS CORRECTED, by rule 18. It said of the red test `whoRunsThisTownDm` that "it is the names'
+    lane's to cure, and NAMES BUILD 4 is told so". THAT WAS WRONG, AND THE SLIP WAS THE CHAIR'S: the red case is one
+    of the five base reds that the names' lane's STATE names as its base's, inherited and not made there. A BASE RED
+    IS CURED WHERE ITS CAUSE WAS MADE, never on a lane that inherited it. The chair's message of 11:49 UTC to the seat
+    said the same wrong thing and was withdrawn by a message of 11:50 UTC. The seat does nothing about it.
+  - 3. THE NAMES' TWO BUILDERS.
+    - (a) NAMES ROWS BUILD 2's unit 3 ACCEPTED (`fc338f3068`, the data diff and the test's head read by the chair): A
+      TWIN TOUCHES ITS OWN HOUSE'S LINES ALONE (N-29 point 3 (c)). The test proves each twin's header true and reads
+      every house's catalogue and service lines with the three index tables. THE EAST-ASIAN-INSPIRED CURE IS IN THE
+      DATA: each lord's house's phrase lengthened to its own fragment, two twins that read no line struck, no phrase
+      tabled. By the seat: red first, three plants red, 252 of 252; the field 18 lines in 5 East-Asian-inspired towns
+      and none elsewhere: one office now prints the reader's "court" words, and four lines of other houses or of none
+      return to "the lord". Its unit 4 is next.
+    - (b) NAMES BUILD 4's further site beyond the seam, named in its base, IS THE RIGHT READING: the Daily Life tab's
+      lines say a house through a noun that imports no seam; its first batch teaches the noun the door, and the tab's
+      file is handed the record in a batch of its own. The pulse's power-move lines stay as they are: they are written
+      as the world moves.
+  - 4. ONE READING, RULED HERE SINCE THE LISTS' READER'S BRIEF CARRIES IT: N-23 POINT 5 (a)'S RULE IS READ FOR ALL
+    FOUR CULTURES THAT LEAVE THE CHURCH'S WORDS (the Latin-, the Celtic-, the Norse- and the Greek-inspired). A name
+    that came to that people with the scriptures or with a saint's cult, and that no person of the ruled age bore
+    before, leaves its list by a swap. The Germanic- and the Slavic-inspired keep theirs.
+  - 5. OWED BY THE CHAIR: LISTS CHECK 1 seated in the next place; a brief for the next reader of the forms when the
+    builder's tables stand on its lane; and the rest as N-34 point 8 lists it.
