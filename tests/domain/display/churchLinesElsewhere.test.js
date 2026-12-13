@@ -16,7 +16,7 @@ import { honorificOfTitle } from '../../../src/data/faceHonorifics.js';
 import { STAKE_REASONS } from '../../../src/domain/crisis/crisisCast.js';
 import { STRESS_TYPE_MAP } from '../../../src/data/stressTypes.js';
 import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
-import { INSTITUTION_FAMILIES } from '../../../src/data/institutionalCatalog.js';
+import { INSTITUTION_FAMILIES, INSTITUTION_TIERS, familyNamesByTier, institutionalCatalog } from '../../../src/data/institutionalCatalog.js';
 import { institutionDisplayName, institutionHouseLabel } from '../../../src/domain/display/institutionDisplayName.js';
 
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
@@ -162,17 +162,26 @@ describe('THE DOOR (N-8 point 4, N-11 point 2): one table keyed by the stored na
     expect(houseNameShownIn({ name: 'Druid Circle', id: 'x' }, town('south_asian'))).toBe('Grove Circle');
     expect(HOUSE_NAMES_BY_CULTURE['Druid Circle']).toEqual({ plain: 'Grove Circle', arabic: 'Grove Circle', east_asian: 'Grove Circle', mesoamerican: 'Grove Circle', south_asian: 'Grove Circle', steppe: 'Grove Circle' });
   });
-  test('N-8 point 4 (c): a printed name is never another house\'s key, label or service row, and two rows never print one name in one culture', () => {
+  // NARROWED 2026-12-13 by NAMES ROWS BUILD 2, as the chair's N-26 point 3 rules and signs (a case narrowed, no expected value
+  // of the product moved): two rows print one name in one culture only where they are rungs of one catalogue family
+  // (`INSTITUTION_FAMILIES`) and no tier's shelf holds both, as the seam already prints one label for a family's rungs. The
+  // case's first half stands whole: a printed name is never another house's key, label or service row.
+  test('N-8 point 4 (c): a printed name is never another house\'s key, label or service row, and two rows print one name in one culture only as rungs of one family that no shelf holds both (N-26 point 3)', () => {
     const names = new Set(); const walk = (v) => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') { if (typeof v.name === 'string') names.add(v.name); Object.values(v).forEach(walk); } };
     walk(INSTITUTION_FAMILIES);
     const services = new Set(Object.values(INSTITUTION_SERVICES).flatMap((m) => Object.keys(m)));
+    const familiesOf = (name) => INSTITUTION_FAMILIES.filter((fm) => familyNamesByTier(fm).some((e) => e.name === name));
+    const oneShelfHolds = (a, b) => INSTITUTION_TIERS.some((tier) => Object.values(institutionalCatalog[tier] || {}).some((block) => block && block[a] && block[b]));
+    const rungsOfOneFamily = (a, b) => familiesOf(a).some((fm) => familiesOf(b).includes(fm)) && !oneShelfHolds(a, b);
     const clashes = []; const seen = new Map();
     for (const [stored, row] of Object.entries(HOUSE_NAMES_BY_CULTURE)) {
       expect(names.has(stored), `${stored} is a catalogue house`).toBe(true);
       for (const [culture, printed] of Object.entries(row)) {
         for (const other of names) if (other !== stored && [other, institutionHouseLabel(other), institutionDisplayName(other)].includes(printed)) clashes.push(`${culture}: ${stored} prints ${other}'s name`);
         if (services.has(printed)) clashes.push(`${culture}: ${stored} prints a service row`);
-        const k = `${culture}|${printed}`; if (seen.has(k)) clashes.push(`${culture}: ${stored} and ${seen.get(k)} print ${printed}`); seen.set(k, stored);
+        const k = `${culture}|${printed}`;
+        for (const other of seen.get(k) || []) if (!rungsOfOneFamily(stored, other)) clashes.push(`${culture}: ${stored} and ${other} print ${printed}`);
+        seen.set(k, [...(seen.get(k) || []), stored]);
       }
     }
     expect(clashes).toEqual([]);
