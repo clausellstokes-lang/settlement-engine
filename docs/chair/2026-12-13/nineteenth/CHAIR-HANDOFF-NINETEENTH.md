@@ -6952,3 +6952,29 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     and the overall progress. Both answered in the chat. NO ORDER CHANGES. Told to him: three of about twenty-five
     joins are made; the cultures are the largest block left; at six seats the new week's allowance reaches the chair's
     stop line in well under a day.
+
+- **N-62 THE WEEK'S METER RESET, SIX SEATS RUN; THE VEIL'S G6 CURED BY ITS BUILDER AND G12 MEASURED; THE
+  NORSE-INSPIRED WOMEN'S LIST SIGNED (written 18:01 UTC on 2026-12-13).**
+  - 1. THE METER. It reset at 18:00 UTC on 2026-12-13. Read by the chair at 18:00 UTC: under the chair's line. THE
+    COUNT IS SIX AND NO MORE (N-1 point 2): SERVER-VEIL CHECK 6, SERVER-VEIL 26, TABS BUILD 3, FIFTH JOIN 1, ENGINE
+    STEP 14, STAPLE BUILD 10, each read as running; every closed seat read idle with nothing unpushed. THE CHAIR'S
+    LINE FOR THE NEW WEEK: it stops seating successors well before the limit and has every seat closed whole before
+    the owner's own sessions could be cut off (N-45 point 7 (e)). TOLD TO THE OWNER PLAINLY in the chat: at six seats
+    the allowance lasts well under a day of running.
+  - 2. THE LISTS. LISTS CHECK 2's table of the Norse-inspired women's given names (`FOR-THE-BUILDER.md` on its lane at
+    `f91673f4037f`) is READ BY THE CHAIR AND SIGNED AS TABLED, for the cultures' next builder: 33 of 86 cells leave,
+    each to a name the reader sourced to the Viking Age. What leaves: a goddess's or a legend's name, which was no
+    given name of the age; two men's names; four second spellings; three later forms. Index 40 stands and index 71,
+    its second spelling, moves (N-52 point 6 (c)). THE EIGHTEEN CELLS for which the reader found nothing STAY, with no
+    sourced spare left, named for the lists' next reader. Six swaps and three leavings rest on one thin reading each:
+    signed as tabled, and named to the owner with the rest, old beside new, in the chat.
+  - 3. THE VEIL.
+    - (a) SERVER-VEIL 26, 17:58 UTC: G6 CURED BY THE BUILDER'S WORD, `ecec1d0e4`, one commit, red first on its class,
+      its plant red, nothing served before or after; not recorded as standing until its reader says so. G2 next, then
+      G3's cost row.
+    - (b) SERVER-VEIL CHECK 6, 17:59 UTC, G12, the question N-60 point 3 (a) left: A TOWN AS THE PRODUCT MAKES IT,
+      WITH NO HAND IN ITS RECORD, CARRIES G1'S CLASS IN NONE OF 810. NOT MEASURED BY IT: a town after a maker's edits.
+    - (c) ONE OBSERVATION BESIDE G1, seen by the reader only on a record made by hand: NOT RULED YET, MEASURED FIRST.
+      THE SEVENTH READER takes a row for it and for (b)'s gap: whether any road of the product itself makes either. If
+      only a hand in a file can, it is a named limit and is not built; if a road of the product does, it is a row for
+      the builder.
