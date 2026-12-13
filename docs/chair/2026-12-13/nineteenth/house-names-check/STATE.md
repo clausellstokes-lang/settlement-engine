@@ -1,6 +1,6 @@
 4d11f9f1bbdc5318fce7a613cde1ea5540c8495e
 
-# HOUSE NAMES CHECK 3: STATE (written whole at the close, 14:01 UTC on 2026-12-13)
+# HOUSE NAMES CHECK 3: STATE (written whole at the close, 14:01 UTC on 2026-12-13; after the close, 14:09 UTC)
 
 A reader seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the successor of HOUSE NAMES
 CHECK 2 by pointer, with the web's search. Branch `lane/house-names-check-2026-12-13`, read by name at seating at
@@ -45,7 +45,8 @@ name: it finds, the chair rules, the builder builds. CHECK 2's own STATE is whol
 | 1 | the base, sent to the chair at 13:27 UTC; it asked nothing | 0 | (no commit) |
 | 2 | the chair's rulings marked in FOR-THE-BUILDER.md (10 cells in 10 rows, none left "awaiting"); 11 cells the chair worded, 14 names, searched as claims: 4 stand, 8 stand thin, 2 faces not found and left as plain phrases, none fails | 40 | `d98297040687` |
 | 3 | the second search, 41 rows: ONE DOES NOT STAND, sent at about 13:48 UTC (the Norse-inspired "the lawspeaker" as a town's head); four verdicts move; four named | 68 | `470ffd029685` |
-| 4 | the cells that print as today, counted by label in all six (1,346 houses); 9 families asked: FOUR DO NOT STAND, sent at about 13:59 UTC in one message ("Coaching inn" Norse and Celtic; "Printing house" Latin and Greek; "the postmaster" in five; "Almshouse" with "the almoner" in four); three named | 27 | with this STATE |
+| 4 | the cells that print as today, counted by label in all six (1,346 houses); 9 families asked: FOUR DO NOT STAND, sent at about 13:59 UTC in one message ("Coaching inn" Norse and Celtic; "Printing house" Latin and Greek; "the postmaster" in five; "Almshouse" with "the almoner" in four); three named | 27 | `af4304f5e728` |
+| after the close | the chair's four claims by message (N-41 point 6 (c); its message of 14:03 UTC): the Mesoamerican courts' "religious" DOES NOT STAND as worded, the truer third court the noble warriors'; the Norse "chieftain" stands thin on the profile alone, this seat's gloss of "hövitsman" corrected; the lawspeaker at a chief place's thing stands thin; Novgorod's pipes are drains, not a water supply; sent at 14:09 UTC | 9 (a new turn) | with this STATE |
 
 - ALL IN ONE TURN: 135 searches of 200 (unit 2's helpers 11, 11, 10 and 8; unit 3's 22, 17, 18 and 11; unit 4's 9, 14
   and 4).
@@ -57,10 +58,13 @@ name: it finds, the chair rules, the builder builds. CHECK 2's own STATE is whol
 
 ## NOT DONE
 
-- FINDINGS AWAITING THE CHAIR'S RULING at the close, each in FOR-THE-BUILDER.md: the Norse-inspired lawspeaker; the
-  Norse- and Celtic-inspired "Coaching inn"; the Latin- and Greek-inspired "Printing house"; "the postmaster" in the
-  Latin-, Greek-, Norse-, Celtic- and Slavic-inspired; "Almshouse" with "the almoner" in the Latin-, Greek-, Norse- and
-  Celtic-inspired.
+- FINDINGS AWAITING THE CHAIR'S RULING, each in FOR-THE-BUILDER.md: the Norse- and Celtic-inspired "Coaching inn";
+  the Latin- and Greek-inspired "Printing house"; "the postmaster" in the Latin-, Greek-, Norse-, Celtic- and
+  Slavic-inspired; "Almshouse" with "the almoner" in the Latin-, Greek-, Norse- and Celtic-inspired; the
+  Mesoamerican-inspired courts' "religious". THE LAWSPEAKER IS RULED (the chair's message of 14:03 UTC: "Chieftain and
+  assembly", "the chieftain"; "the lawspeaker" the face of "Freemen's assembly"), marked in its row; the chair's own
+  reason (iii) for "the chieftain" rested on this seat's loose gloss, corrected at 14:09 UTC.
+- "THE FIRST TSARS", RULED by the same message: the Slavic-inspired age ends with the sixteenth century's tsars.
 - UNIT 4, NOT READ, for a successor: the faces beyond the families asked (they follow their houses, about 170 a
   culture); the Criminal shelf and the two rows of bondage, by rule; and these families seen and not asked: "Barge and
   river transport company" ("company" as a firm); the Slavic-inspired "Banking houses" and "Banking district" (SAME, on
