@@ -89,10 +89,10 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         expect(h1s[0].textContent).toBe('Forge a settlement');
         expect(h1s[0].parentElement.querySelector('.sg-deck')).not.toBeNull();
         expect(container.querySelector('[data-testid="create-intro-plate"]'), 'the plate under the head is gone').toBeNull();
-        // the one gold action and the line under it
+        // the one gold action, and no line under it (N-90 point 3 (b): no forecast of the wait)
         const forge = [...sheet.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Forge a draft');
         expect(forge.parentElement.classList.contains('sg-actions')).toBe(true);
-        expect(forge.parentElement.nextElementSibling.classList.contains('cr-after')).toBe(true);
+        expect(forge.parentElement.nextElementSibling, 'nothing stands under the button').toBeNull();
       });
     }
   }

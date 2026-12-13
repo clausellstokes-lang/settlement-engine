@@ -487,9 +487,6 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
             {generating ? 'Forging…' : 'Forge a draft'}
           </Button>
         </p>
-        <p className="cr-after">
-          {t('generate.subline')}
-        </p>
       </div>
       </div>
     );

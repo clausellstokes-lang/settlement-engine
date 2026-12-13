@@ -4,10 +4,11 @@
  * chair's ruling E-51 point 5 (b), row 8 of the lane's table).
  *
  * Guaranteed: WHILE THE REALM IS CLOSED, THE INSTITUTIONS ? HELP SAYS "Each house: what it is, who
- * it backs, what it offers. The badge says who put it here: you or a dependency." AND DOES NOT NAME
- * THE LIVING WORLD. The words are made in one place (src/copy/sectionHelp.js, SECTION_HELP), so
- * every face that reads them (the live Institutions tab, and any other face drawn from the same
- * entry) prints the same sentence. With the Realm opened by the one helper: today's sentence.
+ * it backs, what it offers." AND DOES NOT NAME THE LIVING WORLD. The words are made in one place
+ * (src/copy/sectionHelp.js, SECTION_HELP), so every face that reads them (the live Institutions tab,
+ * and any other face drawn from the same entry) prints the same sentence. With the Realm opened by
+ * the one helper: the same one line (the owner's word of 2026-12-13, N-90 point 3 (a): the
+ * sentence about the badge left, in both forms).
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
@@ -25,8 +26,7 @@ vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
 import { SECTION_HELP } from '../../src/copy/sectionHelp.js';
 import InfoPill from '../../src/components/primitives/InfoPill.jsx';
 
-const CLOSED = 'Each house: what it is, who it backs, what it offers. The badge says who put it here: you or a dependency.';
-const TODAY = 'Each house: what it is, who it backs, what it offers. The badge says who put it here: you, the living world, or a dependency.';
+const LINE = 'Each house: what it is, who it backs, what it offers.';
 
 /** Every word the pill carries, in text and in its spoken names. */
 function pillWords(container) {
@@ -47,15 +47,15 @@ describe('(b) row 8: the Institutions help', () => {
   });
 
   test('the Realm closed: the help leaves the living world out', () => {
-    expect(SECTION_HELP.institutions).toBe(CLOSED);
+    expect(SECTION_HELP.institutions).toBe(LINE);
     const { container } = render(<InfoPill text={SECTION_HELP.institutions} />);
     const words = pillWords(container).toLowerCase();
-    expect(words).toContain('you or a dependency');
-    expectAbsentWithAnchor(SECTION_HELP.institutions.toLowerCase(), 'living world', 'who it backs', 'the Institutions help');
+    expect(words).toContain(LINE.toLowerCase());
+    expectAbsentWithAnchor(words, 'living world', 'who it backs', 'the Institutions help');
   });
 
-  test('the Realm opened by the helper: today\'s sentence', () => {
+  test('the Realm opened by the helper: the same one line', () => {
     H.open = ['realm'];
-    expect(SECTION_HELP.institutions).toBe(TODAY);
+    expect(SECTION_HELP.institutions).toBe(LINE);
   });
 });

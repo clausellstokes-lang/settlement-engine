@@ -1685,7 +1685,7 @@ check_caught_planted "citations/past-EOF address planted in live code" \
 #      language", one or two sentences, "don't make it meta"). The Systems Health pill is
 #      given an em dash, which tests/copy/sectionHelp.test.js forbids on every pill (no
 #      figure, no dash, no meta word, at most two sentences); the copy test must red.
-perl -0pi -e "s/read side by side/read — side by side/" src/copy/sectionHelp.js
+perl -0pi -e "s/viability and defense/viability — and defense/" src/copy/sectionHelp.js
 check_caught "copy/section-help pill copy law" src/copy/sectionHelp.js "npx vitest run tests/copy/sectionHelp.test.js"
 
 # 115. THE STAND-IN IS NOT A MILL (FOOD-2, the food base numbers). The grain-processor read is

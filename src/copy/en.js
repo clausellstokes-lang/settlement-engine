@@ -152,7 +152,6 @@ export const en = Object.freeze({
     title:    'New settlement',
     subtitle: 'Pick a size and a region. The rest is up to the simulator.',
     button:   'Generate',
-    subline:  'Roughly 10 to 20 seconds. Watch the pipeline as it runs.',
     // Pre-generate config-screen header (canonical PageHeader idiom).
     introTitle:    'Forge a settlement',
     // Mode-specific guidance, chunked to one idea per sentence (voice rule 6).
@@ -1712,7 +1711,7 @@ export const en = Object.freeze({
         body:    '“The wall-fund ledger has gone missing. The Captain blames the merchants. The merchants blame the militia. Someone is hiding it in plain sight.”',
       },
     },
-    footer: 'A whole settlement from the simulator. Yours is forged in about eight seconds.',
+    footer: 'A whole settlement.',
   },
 
   // ── Footer ────────────────────────────────────────────────────────────────
