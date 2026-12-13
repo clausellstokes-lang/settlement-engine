@@ -10928,3 +10928,93 @@ The pick-up file beside this one is kept current; this file is the record of rul
         unit 2's commit and STATE name them so.
   - 4. THE COUNT IS FOUR: SERVER-VEIL 22, SOUTH ASIAN BUILD 1, STAPLE BUILD 2 and LOOK HOUSES 10. THE QUEUE stands as
     E-154 point 6 orders it.
+- **E-157 SOUTH ASIAN BUILD 1 CLOSED BUILT, U1 ACCEPTED AND ITS FIGURES SIGNED; ONE TIE'S WORDS AND U1'S RESIDUE
+  RULED; SOUTH ASIAN BUILD 2 BRIEFED FOR THE PLACE IT FREED; THE OWNER ASKED HOW RUNNABLE THE TOWNS ARE, AND THE CHAIR
+  ANSWERED; PUSH 153 LANDED (written 02:28 UTC on 2026-12-13).**
+  - 1. PUSH 153 LANDED at 02:05 UTC: the record's remote equal to its head at
+    `95e14cbe7a1ccaf477e64c836d0d70a67b0f8aea` (E-156). The hook exited 0.
+  - 2. SOUTH ASIAN BUILD 1 CLOSED `SOUTH ASIAN BUILD 1 BUILT 201d400cd` (queued 02:24:20 UTC), at its line. U1 is
+    pushed as `3509a600d1`, with a cast the strict domain check asked for at
+    `201d400cd79e080af77614145f8fe5c169a2be60`. The hook was green: the type ratchet 167, the strict domain 1113, lint
+    0 errors. It was read idle with nothing unpushed, its count by the harness 423,763.
+    - THE CURE: one new leaf, `src/domain/display/churchLinesElsewhere.js`, read through the existing gate
+      (`churchWordsHeld`). In a town of the five cultures that are not European, each church or druid phrase a stored
+      line carries prints its plain word, at print, as a declared set with a twin that presumes nothing. The six
+      European cultures, and a record that names no culture, print as stored. Nothing stored moves. It is read where
+      each line prints: the services, the income row, Faith, the crisis page, the powers' descriptions, the ties, the
+      hooks, the arrival scene, Defence, governance, the grove houses' descriptions and the print's record.
+    - The abbot and the abbess print "Head Monk" and "Head Nun", as honorific and as printed title. The bishop prints
+      "the chief priest" or "the chief priestess", the archdruid "the grove keeper". The print's bare "Church" tag is
+      not printed in a town of the five.
+    - ITS FIELD, by its own tool over 120 births, base beside tip: South Asian (66 births) 64 towns print a church or
+      druid word, now 37, its lines 738, now 255; the other four cultures (48) 46 towns, now 26, lines 468, now 158;
+      the Germanic control (6) 5 and 5, 97 and 97.
+    - A FINDING ON THE MEASURE'S TOOL, ACCEPTED: its render handed the print the raw record where the product hands it
+      the print's record. The seat's copy fixes that, and every figure above is through it.
+    - THE TESTS: the 376 files that import U1's files were run by name and stopped at the harness's thirty-minute
+      limit. The 24 red files it reported were compared against the base case by case: every red that remains is the
+      base's or a holder named below.
+    - U1 ACCEPTED on the chair's read of the new leaf whole and the diffs of the three test files it moved.
+  - 3. SIGNED under the owner's deferral (E-49 point 1), each a ruled change (E-150 point 3 (b)), its figure old
+    beside new in the lane's STATE by the seat's own tool, its diff read by the chair:
+    - the culture table's pinned honorifics, 47 to 67, the four faith titles (the abbot, the senior abbot, the
+      archdruid, the grove elder) added to scope and pinned in each of the five;
+    - the culture grid's allowances, 14 to 11: three allowances read no line any more and leave by the file's own law;
+    - the label census's reasoned row for the new leaf, count 3: its matchers name the stored phrases, and no
+      replacement carries the word;
+    - the two holders' expected lines in their town of the five take the culture's words, edited by the successor in
+      its own commit, its diff to the chair;
+    - the prose register's one row that fell, because its source line now reads through the leaf: RE-KEYED BY HAND to
+      the new source text and NOT regenerated, so the register's three cases red at the base stay red as the base's.
+  - 4. RULED on U1's words:
+    - (a) THE CONFESSION TIE. U1 printed one person's weekly confession to another as "takes <name>'s offerings each
+      week". That loses what the tie gives a table: the one who hears knows the other's secrets. RULED: " hears
+      <name>'s troubles each week".
+    - (b) U1'S RESIDUE, the ruled change finished by the successor before its U2, each through the same leaf or gate
+      with a twin that presumes nothing: the role word "the senior abbot" and "the senior abbess" on the tie labels,
+      Traditions, the Power tab's patron line and the tonight sheet's cast; the magic economy's druid lines; the
+      village layout lines around a church and a green; the governing chip's "church sway" and "church guidance"; the
+      service "Indulgences and dispensations", which prints "Absolutions and grants"; the merchants' grievance line;
+      the house "Druid Circle", which prints "Grove Circle" at the label seam, or a STOP with its table if the seam
+      holds no record where it names the house.
+    - (c) NOT A CHURCH WORD, AND IT STAYS: the arson hook "A confession was extracted from a scapegoat". Its
+      confession is the law's.
+    - U1's other new wordings stand, as its STATE gives them old beside new and the chair read them. Among them:
+      "Tithes are collected." reads "Offerings are received."; "Every parish served." reads "Every quarter served.";
+      "X is godparent to Y's eldest child." reads "X stood witness at the naming of Y's eldest child."; "A stone
+      cathedral anchors the high ground." reads "A stone temple anchors the high ground."; "Druidic consultation"
+      reads "Counsel on the land". THE OWNER IS SHOWN THEM, with no question.
+  - 5. SOUTH ASIAN BUILD 2 BRIEFED: `prompts/START-SOUTH-ASIAN-BUILD-2.txt`, pushed with this entry, by pointer to the
+    first start file. It sits in the place SOUTH ASIAN BUILD 1 freed, because the owner's word goes first, ahead of
+    ENGINE STEP 6. It builds U1b first (the signed figures, the confession tie, the residue), then U2 from its
+    predecessor's draft, U3, U4 with its names for the chair's signing, U5, U6 once STAPLE BUILD 2's word unit lands,
+    and U7, the owner's pictures. Its expected tip is `201d400cd7`, read by name at 02:26 UTC.
+  - 6. THE OWNER ASKED, after 02:05 UTC, in his own words: "How runnable are these settlements? Remember our job is
+    not to create campaign quests only settings that the DM can improv their campaign or find inspiration for quests
+    for the table. Be human in your response and is it at a good enough point for the masses?"
+    - THE CHAIR ANSWERED from one city read whole as a table would read it: Sanctamagnum, a Latin-culture river city
+      of 8,770 under an insurgency, from the sample pages of 2026-12-12. The towns are runnable, and in the way the
+      owner wants: the crisis page names who started it, at whom it aims, each power's stake, who holds the levers,
+      what the players see first and what follows if nobody acts, and leaves the quest to the DM. The people carry
+      trouble already in their lives, the arrival scene and the one-sentence pressure read aloud, and the festivals,
+      the daily life, the undercurrents for the DM and the guard's account give texture to improvise from.
+    - WHAT WOULD TRIP A TABLE: a city gives 63 people with a secret each, across sixteen tabs, and the page meant to
+      boil it down (the DM compass) is blank unless the AI layer has run. Names blur: 41 of the 63 share a family name
+      with someone, 13 a first name, and nine names serve as both, with no kinship shown. The Rumours and War tabs
+      print "Available at launch". Some tabs read as ledgers.
+    - GOOD ENOUGH FOR EVERYONE: the material nearly; the product not yet. Nothing has shipped, the release has work in
+      flight, and the owner's own steps are ahead (the merge checklist).
+    - THE CHAIR'S RECOMMENDATION, acted on unless the owner strikes it: let the current round land; then, before any
+      more simulation depth, the DM's first page without the AI layer, built only from what a town already holds (its
+      pressure sentence, its crisis and hook, the people most tied to the crisis, what the players see first),
+      measured first by a reader; kinship shown for shared family names, or names drawn so they do not collide within
+      a town; the "Available at launch" tabs finished or hidden. After the staple and the culture land, the
+      simulation's depth is enough for launch.
+    - The chair reads a village and a thorp the same way next, since most campaigns start small.
+  - 7. THE COUNT IS THREE until SOUTH ASIAN BUILD 2 sits: SERVER-VEIL 22, STAPLE BUILD 2 and LOOK HOUSES 10.
+  - 8. THE QUEUE, in order:
+    - ENGINE STEP 6;
+    - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
+    - a reader of the people's twin, before any switch of People;
+    - after the current round: a reader of the DM's first page without the AI layer;
+    - the site's backlog, which gains the names that collide within a town and the "Available at launch" tabs.

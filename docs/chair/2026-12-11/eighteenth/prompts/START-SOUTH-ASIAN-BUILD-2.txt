@@ -1,0 +1,84 @@
+SOUTH ASIAN BUILD 2: the start file (a builder seat of the eighteenth chair, by pointer: successor of SOUTH ASIAN
+BUILD 1 on the South Asian lane; U1 finished first, its signed figures, one tie's wording and the residue of the
+church's and the druid's words, then U2 to U7 as the first start file orders them; written 02:28 UTC on 2026-12-13)
+
+You are SOUTH ASIAN BUILD 2, a builder seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You build on the branch `lane/south-asian-build-2026-12-13`, which stands: you do
+not create it. Its expected tip is named in your seating message. Read it by name first, check your checkout against
+it letter for letter, and deepen a shallow checkout before anything else. You are its one writer; SOUTH ASIAN BUILD 1
+is closed. Push only by the explicit refspec, `git push origin HEAD:refs/heads/lane/south-asian-build-2026-12-13`:
+never forced, never with --no-verify, and only from the repository's own checkout, where the hook runs. Read
+`docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you.
+
+BY POINTER. `prompts/START-SOUTH-ASIAN-BUILD-1.txt` on the chair's record binds you whole, with your seat's name in
+place of its own, save its branch paragraph (yours is above), its STEP 1 (yours is below) and its order of units
+(yours is below). That means its WHAT THE OWNER ASKED, THE MEASURE YOU BUILD FROM, the four rules above its units,
+every unit's words, WHAT IS NOT DONE, the paragraphs it binds from the engine step's files, YOUR LINE and YOUR
+MESSAGES. Your lane's STATE (`docs/chair/2026-12-11/eighteenth/south-asian-build/STATE.md`) is your predecessor's
+account: read it whole, its RESUME PLAN above all, and keep it current at every push under your own seat's heading.
+
+READ, WHOLE, IN THIS ORDER: COMMON; the first start file; your lane's STATE; on the chair's record E-150 and E-157,
+and every entry newer than this file that names your seat or the culture.
+
+THE ORDER OF THIS SITTING (E-157). Each is its own commit, red first with a plant where it changes behaviour, the
+plant taken out and the file's sha256 shown equal, pushed alone with its proof. Every visible line it changes goes old
+beside new into STATE and under FOR THE JOIN, and both walkers run by name before its push
+(`tests/lint/presumedThings.walker.test.js` and `tests/lint/presumptionClasses.walker.test.js`).
+
+- U1b, U1 FINISHED, first:
+  - (1) THE FIGURES THE CHAIR SIGNED (E-157 point 3), tests only, one commit, its diff to the chair in your message:
+    - the two holders' expected lines take the culture's words, in their town of the five, as U1's table prints them:
+      `tests/components/kindClaimNotFlat.test.jsx` and `tests/components/templeTithesWhereRowStands127.test.jsx`;
+    - the prose register's one row that fell (`tests/lint/proseNumerics.test.js`, the row of `npcComponents.jsx` whose
+      `{rel.tension}` now reads through `churchLineShown`) is RE-KEYED BY HAND to the new source text. Nothing is
+      regenerated. Its three cases red at the base stay red as the base's.
+  - (2) THE CONFESSION TIE (E-157 point 4 (a)): in a town of the five, " hears <name>'s confession each week" prints "
+    hears <name>'s troubles each week", not "takes <name>'s offerings each week". The tie is a confidant's, and the
+    new words keep what it lets a table do: the one who hears knows the other's secrets.
+  - (3) U1'S RESIDUE, the ruled change finished (E-157 point 4 (b)), each through the leaf `churchLinesElsewhere.js`
+    or its gate, each a declared set with a twin that presumes nothing:
+    - the role word ("the senior abbot", "the senior abbess") on the tie labels, the Traditions lines, the Power tab's
+      patron line and the tonight sheet's cast, through `titleShownIn` where each surface's writer prints it;
+    - the magic economy's druid lines ("druidic provision", "Druidic cultivation"), in the grove keepers' plain
+      register;
+    - the village layout lines that cluster around a church and a green, the church's word in the temple's, with a
+      twin for a village that holds no house of worship;
+    - the governing chip ("church sway", "church guidance") in the temple's word;
+    - the service named "Indulgences and dispensations": "Absolutions and grants", in step with U1's absolution line
+      and its forged grants;
+    - the merchants' grievance line (tithes on one side, the church's land exemptions on the other), in the offerings'
+      and the temple's words;
+    - the house named "Druid Circle": "Grove Circle", at the label seam, reading the same gate. If the seam has no
+      record in hand where it names the house, that is a line with no home at print: STOP with its table.
+    - NOT A CHURCH WORD, AND IT STAYS: the arson hook "A confession was extracted from a scapegoat". Its confession is
+      the law's, forced from a scapegoat, not the church's.
+- THEN U2, THE MEAT LINE, from your predecessor's draft (`u2-draft/` beside STATE), its animal words declared so that
+  both walkers pass, as the RESUME PLAN describes; then U3; then U4, whose names go to the chair for signing (that
+  message ends your turn); then U5.
+- U6, THE FOOD WORDS, waits on the staple's word unit. It is now STAPLE BUILD 2's U6 (`lane/staple-build-2026-12-12`).
+  When it lands, the chair names its tip, and you merge it into your branch one way only, its lane into yours; a
+  conflict is a STOP. If U6 has not landed when U5 is pushed, go to U7 and close with a RESUME PLAN that starts at U6.
+- U7, THE OWNER'S PICTURES, as the first start file words them.
+
+THE PROOF RENDER AND THE TESTS, as your RESUME PLAN items 4 and 5 say: a base worktree outside the repository at
+`b76ae5b5f4` with `node_modules` linked and the lane's tools copied into it; the 120 births of the plan; the tests
+that import a unit's files found by search and run in parts of under thirty minutes each, every red compared against
+the base case by case.
+
+FOR THE JOIN: `src/components/organic/proving/EconomicsLedger.jsx` is the look's own twin. U1 changed one label line
+in it, named in STATE. Change no other file of the look's lane unless a unit's own writer prints there, and name each
+such line under FOR THE JOIN.
+
+STEP 1, THE BASE, is your first message:
+- the tip, read by name, and your checkout equal to it;
+- `npm ci`, and the three push gates against your base's own figures (the type ratchet, the strict domain check,
+  lint);
+- the two walkers by name, and the tests that hold U1b's files, found by search and named, each with its figure;
+- every red at your base, by name, against your predecessor's account;
+- one line saying you hold your seating message.
+
+YOUR LINE: 350,000 by your own estimate OR 600,000 by the harness's count, whichever comes first, as the first start
+file words it. YOUR CLOSE: `SOUTH ASIAN BUILD 2 BUILT <sha>` (which units are pushed) or `SOUTH ASIAN BUILD 2 STOP
+<where>`.
