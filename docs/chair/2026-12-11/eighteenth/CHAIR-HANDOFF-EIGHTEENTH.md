@@ -10650,3 +10650,70 @@ The pick-up file beside this one is kept current; this file is the record of rul
     - ENGINE STEP 6;
     - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
     - the site's backlog.
+- **E-151 LOOK PEOPLE 4 CLOSED BUILT, ITS PAGES SIGNED AND ITS PICTURES SENT; SOUTH ASIAN BUILD 1 AND LOOK LEDGER 13
+  SEATED; STAPLE BUILD 1'S STOP AT U3 RULED; PUSH 147 LANDED (written 00:37 UTC on 2026-12-13).**
+  - 1. PUSH 147 LANDED at 00:33:42 UTC: the record's remote equal to its head at
+    `ef6dda1517a014c7a18e9ee719f83fa331d44727` (E-150). The hook exited 0.
+  - 2. STAPLE BUILD 1 STOPPED AT U3 (queued 00:32:10 UTC). U3 is built and committed in its tree at `7c69673d7`, NOT
+    pushed; the lane's tip stays `3994bbaa72`.
+    - What U3 does: the mill rows carry a registry-only mark of the grain they work. After each draw of the roster
+      step, the required mill row is withdrawn where the staple's need reads a substitute, so no draw moves. The grain
+      necessity guard reads the same need. Its test is 8 of 8, red first.
+    - ITS FIELD PROOF, ACCEPTED as measured: 106 births moved beyond the staple (42 thorps, 44 hamlets, 20 villages),
+      none at a town or above, each losing its mill row. In 2 villages a cascade adds a mill back, and in 4 the
+      cascade shifts other rows. The ripple reaches prosperity, power, people, defence and history in some of the 106,
+      as its proof file names.
+    - THE STOP: the page census's walker, green at the base, reads red. Three lines name a mill in villages where U3
+      withdrew it: a village's layout line, and one secret's pair.
+    - RULED at 00:34 UTC: CURE IN U3, as GATES rules a red the unit causes.
+      - The secret pair declares the mill.
+      - The layout's cause is found and cured, not the line: its declaration is read against the roster after the
+        withdrawal.
+      - A refused line's slot takes a plain twin that names nothing a town may lack, old beside new for the owner.
+    - The 2 villages where the cascade adds a mill back STAND AS BUILT: nothing is forced away, and a house that needs
+      the mill brings it. The new trace line ("This <tier> feeds itself from what its own land gives.") is accepted
+      for the owner's veto.
+    - ITS LINE: by its estimate it stands at 300,000 of 350,000, its harness count 370,191. It pushes U3 and closes
+      with a RESUME PLAN that starts at U4, carrying the rulings of 00:26 UTC whole (E-150 point 4).
+  - 3. LOOK PEOPLE 4 CLOSED `LOOK PEOPLE 4 BUILT a8b0f91c45` (queued 00:31:19 UTC). It was read idle with nothing
+    unpushed, its count by the harness 266,486.
+    - UNIT 3, the pages minted again, pushed alone at `28fe91424f`, in three commits: the people's four roll pages
+      `acc5e82b44`, the houses' eight `8b8f9a5b2a`, and the look's own 37 that this lane carries `a207548c93`.
+    - SIGNED BY THE CHAIR, on the chair's own scan of the diff of all 49 pages from `9ffe67023c`:
+      - every page's body is equal to its old body beyond colons set directly before a label's closing tag;
+      - every page's inlined sheet changes by one and the same rule, K7's (a verb in a line of words does not make the
+        line taller);
+      - the colons are 505 on the people's pages (346, 148, 7, 4), 295 on the houses' (144, 136, 8, 7, and 0 on the
+        four service pages) and 1,907 on the look's 37, 2,707 in all, each equal to the seat's own table.
+      - The changes are ruled: the owner's colon and K7 (E-143 point 2). Its gates: the base's 18 reds, first lines
+        equal, the drift guard green, the signing tool EQUAL at 202. No census row, golden, pin or ceiling moved.
+    - ITS READING, ACCEPTED: the look's 37 pages are minted on this lane, as the look's own word to the families says,
+      and not picked. At the join every generated page is minted again from the joined tree, with the look's own pages
+      as the reference.
+    - UNIT 4, THE PICTURES, `08ae959221`: 16 pictures at 1440 and 390 of the sample city's maker's and players' pages,
+      old beside new, one person opened and shut. LOOKED AT BY THE CHAIR AND SENT TO THE OWNER at 00:35 UTC.
+      - A row with "Pin" no longer stands taller than its words: its first line 44 px to 26.09 at desk width, in all
+        63 rows. With every row shut, the maker's city page goes from 4,777 px to 3,649 at desk width and from 6,617
+        to 5,311 at phone width.
+      - Every label its words follow ends in the owner's colon. A tie someone else holds stays a sentence.
+      - The players' rows are the same picture, byte for byte.
+    - ITS RESUME PLAN names what stands before any switch of People: the pictures in the app, a reader the chair
+      seats, and this signing, which is now made.
+  - 4. SOUTH ASIAN BUILD 1 SEATED at 00:34:45 UTC, `session_01FE9mEuSidqdB3pnSG14qCp`, in the place SOUTH ASIAN
+    MEASURE 1 freed.
+    - Its tip is `b76ae5b5f4`, read by name at 00:33 UTC, and its new branch was absent. Its record is `ef6dda1517`.
+    - Its seating message adds that the staple builder is closing early, so U6 is likely to wait for a successor's
+      word unit.
+  - 5. LOOK LEDGER 13 SEATED at 00:36:37 UTC, `session_01FE9mEuXKSnAYEPCUamekFy`, in the place LOOK PEOPLE 4 freed.
+    - Its tip is `c660967dd2`, read by name at 00:36 UTC, with no writer on the look's lane. Its record is
+      `ef6dda1517`.
+    - Its seating message names LOOK PEOPLE 4's close and its two notes for the join as not its own.
+  - 6. THE COUNT IS FOUR: SERVER-VEIL 22, STAPLE BUILD 1, SOUTH ASIAN BUILD 1 and LOOK LEDGER 13.
+  - 7. THE QUEUE, in order:
+    - STAPLE BUILD 2, in the place STAPLE BUILD 1 frees, as the owner's word goes first (start file owed, from its
+      RESUME PLAN);
+    - LOOK HOUSES 10;
+    - ENGINE STEP 6;
+    - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
+    - a reader of the people's twin, before any switch of People;
+    - the site's backlog.
