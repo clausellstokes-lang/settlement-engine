@@ -14,7 +14,7 @@ import { collectPlotHooks, countPlotHookCategories, PLOT_HOOK_CATEGORIES } from 
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 1, unit 2 (CN-4): the seam through the door, handed this tab's settlement
 import { edged } from '../../design/edgedBox.js';
 import { governingModifierWordsOf } from '../../domain/display/governingModifierWords.js';
 
@@ -365,7 +365,7 @@ function SummaryTab({ settlement:r }) {
               <span style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:swatch['#1A4A2A'],flexShrink:0,minWidth:130}}>{q.name}</span>
               <span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:swatch.inkMag3}}>{q.location}</span>
               {/* The quarter's landmarks are raw catalogue keys (see OverviewTab's note). */}
-              {q.landmarks?.length>0&&<span style={{fontSize:chromeFontSize(FS.xxs, isMobile),color:MUTED}}>{q.landmarks.slice(0,2).map(institutionDisplayName).join(', ')}</span>}
+              {q.landmarks?.length>0&&<span style={{fontSize:chromeFontSize(FS.xxs, isMobile),color:MUTED}}>{q.landmarks.slice(0,2).map(l=>institutionDisplayNameShownIn(l, r)).join(', ')}</span>}
             </div>)}
           </div>}
           {spatial?.tradeAccess&&<p style={{fontSize:proseFontSize(FS.xs, isMobile),color:second,margin:'0 0 6px',fontStyle:'italic'}}>Access: {spatial.tradeAccess}</p>}
@@ -399,10 +399,11 @@ function SummaryTab({ settlement:r }) {
               <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:catColor(cat),marginBottom:5}}>{tokenCase(cat)} ({instByCat[cat].length})</div>
               <div style={{display:'flex',flexWrap:'wrap',gap:4}}>
                 {/* §934.13 — sorted and printed through the label seam; the anchor id below
-                    keeps the RAW institution, because it is an identity, not a word. */}
-                {[...instByCat[cat]].sort((a,b)=>institutionDisplayName(a).localeCompare(institutionDisplayName(b))).map((inst,i)=>{
+                    keeps the RAW institution, because it is an identity, not a word. NAMES BUILD 1, unit 2: through the
+                    door, so the A-to-Z order reads the name as this town prints it (N-8 point 4 (b)). */}
+                {[...instByCat[cat]].sort((a,b)=>institutionDisplayNameShownIn(a, r).localeCompare(institutionDisplayNameShownIn(b, r))).map((inst,i)=>{
                   const srcColor=inst.source==='required'?gold:inst.source==='forced'?'#1a5a28':inst.source==='auto-resolved'?'#2a3a7a':'#6b5340';
-                  return <span id={entityAnchor('institution', inst)} key={i} style={{fontSize:chromeFontSize(FS.xs, isMobile),padding:'2px 8px',background:`${srcColor}10`,border:`1px solid ${srcColor}30`,color:ink,fontWeight:500,scrollMarginTop:ANCHOR_OFFSET}}>{institutionDisplayName(inst)}</span>;
+                  return <span id={entityAnchor('institution', inst)} key={i} style={{fontSize:chromeFontSize(FS.xs, isMobile),padding:'2px 8px',background:`${srcColor}10`,border:`1px solid ${srcColor}30`,color:ink,fontWeight:500,scrollMarginTop:ANCHOR_OFFSET}}>{institutionDisplayNameShownIn(inst, r)}</span>;
                 })}
               </div>
             </div>
