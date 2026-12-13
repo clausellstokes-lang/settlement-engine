@@ -10883,3 +10883,48 @@ The pick-up file beside this one is kept current; this file is the record of rul
     - (c) ORDER: these two commits come before U4's; then U4, as its start file orders.
   - 5. THE COUNT IS FOUR: SERVER-VEIL 22, SOUTH ASIAN BUILD 1, STAPLE BUILD 2 and LOOK HOUSES 10. THE QUEUE stands as
     E-154 point 6 orders it.
+- **E-156 LOOK HOUSES 10'S PICKS ACCEPTED AND ITS STOP ON THE COLON RULED: EACH OF TWO HOUSES' GUARDS TAKES ONE LINE
+  FOR THE OWNER'S COLON; SERVER-VEIL 22'S HASH RUN STOPPED BY A RESTART AND RUN AGAIN, ITS END NOW NEAR 03:25 UTC;
+  PUSH 152 LANDED (written 02:02 UTC on 2026-12-13).**
+  - 1. PUSH 152 LANDED at 01:54 UTC: the record's remote equal to its head at
+    `89a850487e2375e0f3f065a7324a74a9dde6c87a` (E-155). The hook exited 0.
+  - 2. SERVER-VEIL 22'S HASH RUN, read at the chair's heartbeat. Its session read idle at 01:55 UTC, its worker
+    disconnected since its turn ended at 00:46 UTC. Asked at 01:56 UTC, it answered at once:
+    - its container restarted near 00:50 UTC, and the run had stopped after 3 of its 116 jobs, each exit 0;
+    - its records and both worktrees survived;
+    - it ran again at 01:56 UTC, skipping the jobs ended: 113 left, the end near 03:25 UTC.
+    - RULED at 01:57 UTC: THE SEAT DOES NOT END ITS TURN WHILE THE RUN GOES. An idle session's container may be
+      reclaimed, and the run with it. The seat waits in the foreground, each wait under ten minutes, reading the jobs
+      ended between waits. It reports when the run ends or stops; after another restart it runs the jobs left once
+      more and says so in one line.
+    - CORRECTED ALOUD (rule 18): the chair told the owner at 01:56 UTC that the run would end near 02:20 UTC. That was
+      the first run's estimate, and the first run had already stopped; the end is near 03:25 UTC.
+  - 3. LOOK HOUSES 10 PUSHED UNIT 1 AND STOPPED (queued 02:00:56 UTC), at `7b6d6a2505`: the eleven picks applied
+    unedited, in the start file's order, then STATE. The hook exited 0.
+    - CHECKED BY THE CHAIR: each of the eleven picks compared with its original on the look's lane, by patch-id,
+      outside the four files the start file names (the look's STATE, its Economics twin and two of its guards, each
+      kept as this lane holds it or left absent). All eleven are the same. UNIT 1 ACCEPTED.
+    - By name after the picks: the kit's arms, the supply-disrupted and hamper-institution words, the cards' one mark
+      and the presumed-things walker are green.
+    - One red is the look's, left for the join as the start file sorts it: the supply word's surfaces fail 2 of 10 on
+      the look's own Economics twin, which this lane keeps as it held it, and pass 10 of 10 on the look's lane at
+      `c660967dd2`.
+    - THE HOUSES' GUARDS after the picks read 38 of 65 red:
+      - the Services bill's guard, 10: the live tab now prints the owner's words and the bill the old ones, UNIT 2'S
+        TO CURE as the start file sorts it;
+      - the Institutions roll's guard, 15, and the Power register's guard, 13: the colon alone. The kit's labels now
+        end in the owner's colon on the houses' twins, and each guard counts every colon a face prints against the
+        live tab. In the owner's city the roll prints 218 colons beside the live tab's 74, and the register 8 beside
+        2.
+    - THE STOP, rightly: these two guards are this lane's own files, and the start file calls any other red on them a
+      STOP.
+    - RULED at 02:02 UTC: THE SEAT'S PROPOSAL ACCEPTED, as E-129 point 3 ruled for the look's two ledger guards.
+      - Each of the two guards takes ONE line for the owner's colon. That line raises the live tab's colon count by
+        the colons the kit prints after the twin's capitals labels, counted from those label elements and never typed
+        as a number, so a face may print exactly those colons more and no other.
+      - The lines go in unit 3's commit, red first, with a plant per guard restored equal by sha256, named before and
+        after in the commit and STATE as pins moved with the ruled change.
+      - ORDER: unit 2, then unit 3 with the two lines, then units 4 and 5. The two guards stay red through unit 2, and
+        unit 2's commit and STATE name them so.
+  - 4. THE COUNT IS FOUR: SERVER-VEIL 22, SOUTH ASIAN BUILD 1, STAPLE BUILD 2 and LOOK HOUSES 10. THE QUEUE stands as
+    E-154 point 6 orders it.
