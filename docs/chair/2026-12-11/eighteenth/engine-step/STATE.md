@@ -1,3 +1,57 @@
+# ENGINE STEP 8
+
+`git rev-parse HEAD` at seating: `7da60d4c71f494e91b8e12020b95bb2b8866dfb8`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; deepened, no fast-forward needed).
+
+A builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the engine step's eighth sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-8.txt` on the record (its sha256 `7b6acff6...6817` equal to the seating message's; its first paragraph ends "written 06:24 UTC on 2026-12-13)"), read with `COMMON-NINETEENTH.md`, N-9 point 3, N-12 and N-16, the record at `3f4320c1a5`. The seating message is held. Every time below is from `date -u`, on 2026-12-13.
+
+## THE BASE (sent to the chair at 06:39 UTC; it asked nothing)
+
+| Item | Read |
+|---|---|
+| Lane by name | `7da60d4c71`, clean |
+| The 25 files and the arm (26 files, one run) | 1,107 passed, 14 failed: writerReach 9, observedShapeReaders 5, no other |
+| Failure titles by md5 (THE FORM, ENGINE STEP 7's THE BASE) | writerReach `88bdbb35081b5be7d1cd024fd2944d1d`; observedShapeReaders `926ae756b1955b015bf3a44609ffb922`: both equal |
+| writerReach by the report door | judged 12,835, LIT-NAME 10,715, DARK 1,410; 22 identity lines (the `✗` lines, leading spaces stripped, sorted: md5 `16d32cc0dcb8a117dc696bb4c902d22e`, recorded here for the first time) |
+| Ratchet; strict; lint | 167 (167); 1113 (1113); 0 errors (40 warnings) |
+
+## UNIT 2 (a2) (i): BUILT IN A WORKTREE, NOT COMMITTED; A STOP ON writerReach (sent to the chair at the time of the message)
+
+THE DRAFT'S (i) HUNKS applied clean to the tip (`git apply --include=` the six files; `supplyCompleteness.js`'s two (i) lines by hand: the import gains `catalogueGoodsOfEntry`; `listMatchesCommodity` reads the entry's keyed goods). The whole (i) diff, with the arm's seven new cases, is held inert in `data/u6-a2-i-draft.patch.txt` (apply it at `7da60d4c71`). NOTHING OF THE PRODUCT IS COMMITTED: the checkout stands on the pushed source.
+
+| Step | Read |
+|---|---|
+| Red first (a worktree at the tip with the arm alone, 7 cases more, 25) | red 7 of 25, exactly the seven: the kernel (`buildProducerIndex`, `buildProducers`: "Metal tools" is `supply.tools`, not `iron`); `supplyCompleteness` (a seller of "Raw hides" supplies `supply.raw_hides`); `reagentExportsOf` ("Medicinal herbs" is `supply.herbs`, not `medical_services`); `scarcityGroundTruth` ("Medicinal herbs" bought is `raw_material`, not `service`); `deriveRegionalState`'s exports and imports; `discoverDependencyCandidates`' goods (`supply.raw_hides`, not `textiles`); `goodsTraversals` (a shipment's own id is its good, not `textiles`) |
+| Green | 25 of 25 |
+| PLANTS (each file back at the tip, restored, sha256 equal) | supplyKernel red 1 (`7370ce49eb6f`); supplyCompleteness red 1 (`29dcd1ef711d`); magicSubstitutionReagents red 1 (`6782955a0cbd`); beliefAxisSubjects red 1 (`afef3ef1f145`); routeNetworkFlows red 1 (`cb4765925d35`); deriveRegionalState red 2 (`8355543c2938`); discoverDependencyCandidates red 1 (`207b6a4e27e1`) |
+| Field proof (`data/u6-a2-i-field-proof.md`); golden rows (`data/u6-a2-i-golden-rows.md`) | 0 towns, 0 fields; 0 of 525 |
+| The signing's count (`tools/u6-a2.mjs` at the tip, by simulation) | equal to the plan's: THE GAP 2,751 of 5,906; after (a2) 1,907 of 5,906 |
+| THE 05:27 UTC SIGNING ITEMS (`tools/u6-a2-i-signing.mjs`, `data/u6-a2-i-signing.md`; old `292af9ebaa`, before (a2); new the tip with (i)) | channels by (type, from, to) 5,608 to 5,293; no longer minted: trade_dependency 281, export_market 281, trade_route 232, migration_pressure 18 (a route or migration channel needs a shared good or a relationship, so a false loose match taken away takes it too); (a) A TRUE DEPENDENCY LOST: 0; (b) discovery twice at (i): 0 minted, 0 lost; (c) stored channels lost: 0; (ii)'s count: own-id goods (regional state and channels) read as another id, 5,569 of 5,569 by the old reader, 0 of 5,569 by the one reading |
+| The goods that leave and join a channel | every leaving good is today's loose match (salt 456, textiles 78, timber 78, arms 56, stone 38, iron 20) or the table's none (iron 468, arcane_reagents 434, livestock 340, medical_services 340, fuel 174, ...); every joining good is keyed by its row or by its own key (supply.herbs 354, supply.sacred_wood 188, supply.candles 132, ...): `data/u6-a2-i-signing.md` |
+| The printed lines | a channel's goods print by label (propagation :875, :1009; the channel's explanation): no printed label or explanation holds `supply.` (0); one example per own-id good with its pools in `data/u6-a2-i-signing.md` ("Anorema likely depends on Katodion for Livestock and dairy." becomes "... for Game."). The Realm's, tabled |
+| The 25 files and the arm | 1,114 passed, 14 failed: writerReach 9, observedShapeReaders 5; both md5 equal |
+| The 47 test files naming (i)'s files, this tree beside the tip | the same 8 reds by title: believedMarketsTr3 1 ((ii)'s holder), negativeAssertionAnchor 2, proseNumerics 3, ruinFilterRoster 2. No holder moves with (i) |
+| writerReach by the report door | MOVED: judged 12,835 to 12,858, LIT-NAME 10,715 to 10,729, DARK 1,410 to 1,419; 22 identity lines to 157. THE STOP below |
+| Ratchet; strict; lint | not run on (i): the STOP came first |
+
+THE STOP (the ruling held in ENGINE STEP 5's section: "a move toward DARK, or a new bank member, is a STOP; no register write ahead of a move"): `data/u6-a2-i-writer-reach.md`, line by line. 3 lines gone (three `custom.` goods no longer written); 138 new: 75 DARK and unregistered (57 a good's own id written by the engine, `supply.candles` 11, `supply.sacred_wood` 9, `supply.herbs` 6, `supply.beeswax` 5, `supply.manufactured_goods` 4, ...; 18 others as the walked worlds' pulse runs another course: `proud` 10, `arms` 3, `throughput` 2, `prosperityAccrued` 2, `textiles` 1); 63 STALE bank members, each NO LONGER WRITTEN (their `custom.` or catalogue keys, now written as the keyed id). By reading, not yet by execution: the engine writes a key per good (a stock or buffer keyed by the good's id), so a good keyed anew is a new identity and its old key a stale one.
+
+THE START FILE'S (a) AND (b), MEASURED WITH (i) APPLIED:
+- (a) THE COMMERCIAL RECEIPT POOLS (`commercialReasons.js` :491, :525 through `commercialReasonsNews.js`): THEY PRINT ON NO SURFACE. By search, the ledger's one writer `advanceCommercialReasons` has no caller under `src/`, `commercialCrossingNewsEntries` none, and `makeCommercialPressureRead` (in `tradeWar.js`) reads a ledger never written; the leaf is gated off besides (`casusCommerciiEnabled`). 0 of the 120 pools can print. NAMED FOR ITS OWN LANE (its mount), NOT BUILT. Noted for that lane: `commercialReaderText` drops a value holding `_` or a digit but passes `supply.candles`, so the mount must print a good through the door. `severanceReasons` and `interdictionSeverance`: no caller under `src/`, named and not built.
+- (b) TRACED. `warCosts`'s lost good is `authoredGood`: a label from the town's own written lists (an exact match on an entry, else the first entry), never an id; (i) writes no list: CANNOT. `peaceTerms`'s clause good: a `resource_share` term's good, drafted from the loser's own `primaryExports` names (`peaceTermsAppraisal.js :: loserExports`), carried by the term sheet; printed through `humanTermGood`; (i) writes no list: CANNOT. The negotiation leg (`negotiationPictures`) was read by its fields only.
+- (c) NAMED AND NOT BUILT: `supplyKernel`'s chain reads (`resolveConsumingInstitution`, `countProducingChains` still compare a chain's `normalizeGood` id with a keyed link input, so an own-id input finds no institution and no producing chain); THE CHANNEL'S IDENTITY.
+
+AN ERROR OF THIS SEAT, NAMED: at about 06:58 UTC a gate command read its file list from a wrong path and started the test runner with no file named (the whole suite) in the (i) worktree; it was stopped at once (about nine minutes in), its output not read, and the run made again by name with a guard on the list.
+
+## RESUME PLAN (ENGINE STEP 8, AT THE STOP; written 07:16 UTC; a successor starts here alone)
+
+Read COMMON-NINETEENTH, the start file `prompts/START-ENGINE-STEP-8.txt`, this section whole and ENGINE STEP 7's. `npm ci`. Worktrees outside the repository with `node_modules` linked; push only from the repository's own checkout. FETCH THE RECORD FIRST: the chair's ruling on this STOP is an N entry newer than N-16 naming ENGINE STEP 8. THE LANE IS NOT JOINABLE.
+
+PUSHED BY THIS SEAT: this STATE with the (i) draft, its proofs and the writerReach move (docs only). Nothing unpushed.
+
+THE NEXT COMMIT IS (i), AS THE CHAIR RULES THE STOP. To rebuild it: a worktree at this tip, `git apply data/u6-a2-i-draft.patch.txt` (the arm's 7 cases included); the red, green and plants above repeat in minutes; the proofs' tools are `tools/field-proof.mjs`, `tools/golden-rows.mjs`, `tools/u6-a2-i-signing.mjs` (old `292af9ebaa`, new the (i) tree; about four minutes each) and `node scripts/check-writer-reach.mjs --report-to=<scratch>` in each tree. Then ratchet, strict and lint on the (i) tree, commit by explicit paths, push, and (a2) WHOLE FOR SIGNING IN ONE MESSAGE as ENGINE STEP 7's RESUME PLAN item 4 words it, with this section's (a), (b), (c) and the writerReach move as ruled. Then (a3), a measure first, in its own message.
+
+EVERY PUSH: the 25 files and the arm (1,107 passed, 14 failed at the base; 1,114 with (i)), both walkers' failure-title md5 (`88bdbb35...`, `926ae756...`), writerReach by the report door (judged 12,835, DARK 1,410, 22 lines, md5 `16d32cc0...`, unless the chair rules the move), ratchet 167, strict 1113, lint 0 errors.
+
 # ENGINE STEP 7
 
 `git rev-parse HEAD` at seating: `17074b9385316d60883b8039c17516a35bf628b0`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; no fast-forward needed).
