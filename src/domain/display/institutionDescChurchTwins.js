@@ -12,9 +12,11 @@
  * declaring what it needs (the church a temple's line names, the shrine, the priest, the guild and the court, and the
  * original's own siege and size atoms); then its own twin, which presumes nothing, for a town that lacks it (the chair's
  * "no synonym dodge": a twin says something else, never the same thing in other words). A town of the five cultures
- * outside the six (`churchWordCultures.js`) prints the set's answer on the final record on the OWNER's page; a READER's
+ * outside the six (`churchWordCultures.js`), and of a culture that left the church's words, prints the set's answer on the final record on the OWNER's page; a READER's
  * (shared) page prints the set's twin that presumes nothing (`twinPresumingNothing`), which reads no fact, so no veil state
- * can move it; the six print the stored line. Every text is a NEW WORDING under the owner's veto (CL-WORDINGS.md). Side-car: generation
+ * can move it; the six print the stored line. A line may carry `byCulture`, a word of a culture's own for that line, printed
+ * where it is drawn in a town of that culture (the chair's N-34 point 5 (c), one mechanism; CULTURES MEASURE 4's M4-2: the
+ * classical dead lay outside the walls, by the road). Every text is a NEW WORDING under the owner's veto (CL-WORDINGS.md). Side-car: generation
  * never imports it; nothing stored moves.
  *
  * @enforced-by tests/domain/display/institutionDescChurchTwins.test.js
@@ -22,7 +24,7 @@
 import { INSTITUTION_DESC_VARIANTS, DESC_LATE_SIBLINGS } from '../../data/institutionDescVariants.js';
 import { institutionalCatalog } from '../../data/institutionalCatalog.js';
 
-/** @type {Readonly<Record<string, ReadonlyArray<Readonly<{ text: string, twinOf?: string, needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string>, crisis?: ReadonlyArray<string> }>>>>} */
+/** @type {Readonly<Record<string, ReadonlyArray<Readonly<{ text: string, twinOf?: string, needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string>, crisis?: ReadonlyArray<string>, byCulture?: Readonly<Record<string, string>> }>>>>} */
 export const DESC_CHURCH_TWIN_SETS = Object.freeze({
   "catalog:village/Crafts/Woodcarver": Object.freeze([
     Object.freeze({ text: "Carves functional and decorative items from wood: tool handles, religious figures, furniture inlays. Produces sacred images and reliquaries for the temples.", needs: Object.freeze(["church"]) }),
@@ -159,11 +161,11 @@ export const DESC_CHURCH_TWIN_SETS = Object.freeze({
     Object.freeze({ text: "Commercial, criminal, and appellate courts, all in session at the same time.", twinOf: "Commercial, criminal, appellate, and religious courts, all in session at the same time." }),
   ]),
   "variant:village|Religious|Graveyard#0": Object.freeze([
-    Object.freeze({ text: "Hallowed ground about the temple.", needs: Object.freeze(["church"]) }),
+    Object.freeze({ text: "Hallowed ground about the temple.", needs: Object.freeze(["church"]), byCulture: Object.freeze({ latin: "Hallowed ground beyond the last houses, along the road." }) }),
     Object.freeze({ text: "Hallowed ground at the village's edge.", twinOf: "Hallowed ground about the temple." }),
   ]),
   "variant:village|Religious|Graveyard#1": Object.freeze([
-    Object.freeze({ text: "Consecrated earth ringing the temple.", needs: Object.freeze(["church"]) }),
+    Object.freeze({ text: "Consecrated earth ringing the temple.", needs: Object.freeze(["church"]), byCulture: Object.freeze({ latin: "Consecrated earth outside the settlement, beside the road." }) }),
     Object.freeze({ text: "Consecrated earth set apart for the dead.", twinOf: "Consecrated earth ringing the temple." }),
   ]),
   "catalog:village/Religious/Parish church": Object.freeze([
@@ -215,10 +217,21 @@ export function twinIdentityOf(line) {
 
 /**
  * The line of an identity's set that presumes nothing (no needs, no excludes, no crisis): what a READER's page prints, read
- * from no fact. Null for an identity the table does not hold. @param {string} id @returns {string | null}
+ * from no fact; in the culture's own word where the line carries one for the culture named (`byCulture`). Null for an
+ * identity the table does not hold. @param {string} id @param {string | null} [culture] the town's culture key
+ * @returns {string | null}
  */
-export function twinPresumingNothing(id) {
+export function twinPresumingNothing(id, culture = null) {
   const set = Object.prototype.hasOwnProperty.call(DESC_CHURCH_TWIN_SETS, id) ? DESC_CHURCH_TWIN_SETS[id] : null;
   const row = set ? set.find((r) => !r.needs && !r.excludes && !r.crisis) : undefined;
-  return row ? row.text : null;
+  return row ? cultureTextOf(row, culture) : null;
+}
+
+/**
+ * A line of a set as a town of this culture prints it: its `byCulture` word for the culture, else its text.
+ * @param {Readonly<{ text: string, byCulture?: Readonly<Record<string, string>> }>} row @param {string | null} culture
+ * @returns {string}
+ */
+export function cultureTextOf(row, culture) {
+  return culture != null && row.byCulture && Object.hasOwn(row.byCulture, culture) ? row.byCulture[culture] : row.text;
 }

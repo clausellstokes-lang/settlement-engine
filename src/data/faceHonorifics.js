@@ -287,6 +287,10 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
     // grove elder print the five's words here, by the druid's predicate (domain/display/churchWordCultures.js)
     "the archdruid": ["Grove Keeper"],
     "the grove elder": ["Elder"],
+    // SOUTH ASIAN BUILD 6 (N-31 point 2 (e), CULTURES MEASURE 4's M4-4): the Latin-inspired leaves the church's words; the
+    // abbot and the senior abbot print the head monk and the head nun, as the five do
+    "the abbot": [{ male: "Head Monk", female: "Head Nun" }],
+    "the senior abbot": [{ male: "Head Monk", female: "Head Nun" }],
   }),
   celtic: Object.freeze({
     "the headman": ["Chieftain"],

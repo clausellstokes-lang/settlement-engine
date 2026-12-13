@@ -32,26 +32,31 @@ import { speakTierNoun } from './stateProse/stateProseKernel.js';
 import { tierNounFor } from './stateProse/weaveBlock.js';
 import { traditionFloorOf } from '../traditions/traditionFloor.js';
 import { churchWordsHeld } from './churchWordCultures.js';
-import { DESC_CHURCH_TWIN_SETS, twinIdentityOf, twinPresumingNothing } from './institutionDescChurchTwins.js';
+import { DESC_CHURCH_TWIN_SETS, cultureTextOf, twinIdentityOf, twinPresumingNothing } from './institutionDescChurchTwins.js';
+import { resolveSettlementCulture } from '../resolveCulture.js';
 
 /**
  * CL-3a / CL-3b (unit CL, the chair's rulings of 2026-12-05 on the owner's word): in a town of the five cultures outside the
  * six (`churchWordCultures.js`), a stored line `institutionDescChurchTwins.js` answers (by the pools' own identity) prints
  * its declared set's answer, drawn through the door on the final record on the OWNER's page, after every rule above has
  * chosen the line. A READER's page prints the set's twin that presumes nothing, read from no fact, so no veil state
- * moves it (tests/security/institutionDescSharedPage.test.js). The six, and a record with no culture, print it as chosen.
+ * moves it (tests/security/institutionDescSharedPage.test.js). The six, and a record with no culture, print it as chosen. The
+ * line drawn prints in the town's culture's own word where it carries one (`byCulture`, N-34 point 5 (c); SOUTH ASIAN BUILD 6).
  * @param {string} line @param {object} settlement @param {'owner' | 'reader'} audience @returns {string}
  */
 const cultureWordsOf = (line, settlement, audience) => {
   if (churchWordsHeld(/** @type {never} */ (settlement))) return line;
   const id = twinIdentityOf(line);
   if (id === null) return line;
-  if (audience === 'reader') return twinPresumingNothing(id) ?? line;
+  const culture = resolveSettlementCulture(/** @type {never} */ (settlement));
+  if (audience === 'reader') return twinPresumingNothing(id, culture) ?? line;
   const shown = resolveSibling(id, DESC_CHURCH_TWIN_SETS, {
     facts: () => factsOf(/** @type {never} */ (settlement)),
     poolId: 'institutionDescChurchTwins:DESC_CHURCH_TWIN_SETS', surface: 'institutions', drawKind: 'H',
   });
-  return typeof shown === 'string' && shown !== id ? shown : line;
+  if (typeof shown !== 'string' || shown === id) return line;
+  const row = DESC_CHURCH_TWIN_SETS[id].find((r) => r.text === shown);
+  return row ? cultureTextOf(row, culture) : shown;
 };
 
 /**

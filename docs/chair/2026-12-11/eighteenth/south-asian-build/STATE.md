@@ -6,7 +6,7 @@
   CULTURES' BUILDER, by pointer. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-6.txt` on the
   record at `fbbb84ceef63`, its sha256 `a88cf278...8236b8c` matched; COMMON-NINETEENTH; START-SOUTH-ASIAN-BUILD-5; N-34
   points 5 and 6, N-36 point 3, N-38 point 8, N-39 points 3, 4 and 5, N-40 points 3 and 4, N-41 points 6 and 7.
-- **Written:** 14:53 UTC on 2026-12-13 (STEP 1; the 18 pinned).
+- **Written:** 14:53 UTC on 2026-12-13 (STEP 1; the 18 pinned, pushed `a250660b7`, hook exit 0 at 14:56 UTC); 16:30 UTC (the Latin-inspired leaving).
 
 ## STEP 1, THE BASE (13:55 to 14:51 UTC; sent to the chair, asking nothing)
 
@@ -64,6 +64,100 @@ Timber KEEP row). PLANT: the gate with the Norse-inspired put back on the church
 druid's: 9 cases red over the 7 domain files; taken out, `churchWordCultures.js` sha256 `c8eea1b1...6f1f54ee` before and
 after. No source file changes. THE BASE'S 53 REDS: the 25 red files this commit does not touch are not edited, and the 10
 it touches hold the one base red, so the 53 stand equal (run again after the push: below).
+
+## THE LATIN-INSPIRED LEAVES THE CHURCH'S WORDS (N-12 point 4 (c), N-31 point 2 (e), N-38 point 8 (a); CULTURES MEASURE 4's M4-1, M4-2, M4-4; built 15:00 to 16:27 UTC)
+
+The second of the four. `churchWordCultures.js :: CHURCH_WORD_CULTURES` no longer holds the Latin-inspired: its towns print
+the leaf's plain words, as the five and the Norse-inspired do. Its honorific cells go with it: the Latin-inspired overlay of
+`faceHonorifics.js` takes "the abbot" and "the senior abbot" as "Head Monk" and "Head Nun" (M4-4). M4-2's twins of its own,
+by THE ONE MECHANISM of N-34 point 5 (c), built here because this leaving needs it first: a line of a declared set may carry
+`byCulture`, a word of a culture's own printed where that line is drawn in a town of that culture; the set's needs and its
+twin do not change (`churchLinesElsewhere.js :: cultureWordOf`, `institutionDescChurchTwins.js :: cultureTextOf`, read by
+`institutionDescShown.js` on the owner's page and on a reader's page alike). The Latin-inspired words, the reader's (M4's
+REPORT, its gate table (b)): the temple's tower "The great temple's roof is the first thing visible"; the churchyard
+"Hallowed ground beyond the last houses, along the road." and "Consecrated earth outside the settlement, beside the road."
+The Greek-inspired cells are written with the Greek-inspired leaving.
+
+NAMED, NOT BUILT, FOR THE CHAIR: (1) THE GRAVEYARD'S OWN LINE (`institutionalCatalog.js`, the village's "Consecrated ground
+beside the house of worship, on its own plot, with a resident priest to close it. ..."; M4-2's candidate "Consecrated ground
+outside the settlement, beside the road, with a priest to close each grave."). Built first and taken out before the commit:
+the presumed-things walker refuses a literal that names the priest without a declared need and its twin, and the twin table's
+own rule holds only stored lines that carry a church word, which this line does not. A twin of its own (for a town with no
+priest) is wording no reader has given. It prints as stored in 4 of the 66 Latin-inspired towns of the field. (2) THE SPIRE'S
+SIBLING, "The great temple's tower is the tallest thing for miles." (U1c (a)'s line; 1 town): a classical temple had no
+tower here either, and M4-2 names only the bell tower's line.
+
+PROOF. `tests/domain/display/latinLeavesChurchWords.test.js` (new): red at `a250660b7` 3 of 4; green 4 of 4; its last case
+proves the Germanic-, the Celtic-, the Slavic- and the Greek-inspired and a record with no culture print as stored, and the
+five keep the five's words for the M4-2 lines. PLANTS: the key put back reds 3 of 4, `churchWordCultures.js` sha256
+`f6f51ba4...` before and after; the tower's Latin word taken out reds 1 of 4, `churchLinesElsewhere.js` sha256 `b07d10f9...`
+before and after. Both walkers green, and the twin table's own test.
+
+THE FIELD, the 438 births of the plan, `a250660b7` (a worktree outside the repository) against the cure, one plan file: every
+culture but the Latin-inspired 0 lines move; the Latin-inspired 14,098 lines by position in 64 of 66 towns (the print's tag
+"Church" leaves the Institutions chapter in 64 towns), 1,292 lines in one render and not the other by set (599 distinct); no
+moved line holds a church or druid word. CULTURES MEASURE 4 counted 1,110 lines in 122 towns over its own births. LINES
+HOLDING A CHURCH WORD, Latin-inspired, base against cure: 1,104 to 655 (by kind: the rest 663 to 24; the monastery's family
+193 to 365, since the head monk and the head nun are its words; heresy 116 to 128 and clergy alone 132 to 138, lines whose
+other church word left).
+
+THE FAMILIES MOVED, old beside new, each the owner's to strike (towns of 66; Systems and the print each):
+
+| family | old | new | towns |
+|---|---|---|---|
+| the print's house tag | Church | (not printed) | 64 |
+| the income row | Temple Tithes; Tithes, offerings, and fees for burial and sacramental services collected by resident clergy. | Temple Offerings; Offerings, gifts, and fees for funeral and other rites. | 22 |
+| the parish service | Every parish served. | Every quarter served. | 11 |
+| the abbess's and the abbot's honorific and title | Abbess; the senior abbess; Abbot; the senior abbot | Head Nun; the head nun; Head Monk; the head monk | 11; 11; 8; 7 |
+| the crisis stake | the church gains while the seat struggles | the temple gains while the seat struggles | 7 |
+| the chain need | Cathedral repairs here depend on stone brought in. | Temple repairs here depend on stone brought in. | 7 |
+| the resident priest's line | Performs sacraments, collects tithes. | Performs the rites, collects offerings. | 7 |
+| the woodcarver's line | ... reliquaries for the church. | ... reliquaries for the temples. | 6 |
+| the parish church's line | ... Mandatory tithes. | ... Mandatory temple dues. | 6 |
+| THE CHURCHYARD (M4-2) | Consecrated earth ringing the church.; Hallowed ground about the church. | Consecrated earth outside the settlement, beside the road.; Hallowed ground beyond the last houses, along the road. | 6; 1 |
+| the parish churches of a metropolis | Scores of parishes, ... | Scores of temples, ... | 6 |
+| the burial grounds' lines | ... The sexton ... | ... The keeper of the grounds ... | 5; 4 |
+| the courts' lines | ... and ecclesiastical courts; ... for the church. | ... and religious courts; ... for the faith. | 3 to 5 each |
+
+EVERY LINE THAT STILL HOLDS A CHURCH WORD IN THE LATIN-INSPIRED AFTER THE LEAVING (655 lines), by kind: CLERGY ALONE, which
+stands, 138; THE MONASTERY'S FAMILY, 365 (the head monk and the head nun, which stand; the houses' names, the names' lanes');
+THE HERESY FAMILY, no ruling, 128; THE REST, 24 lines in 16 towns: the sexton's service line (4 towns, ruled for the next
+unit, N-41 point 6 (d)); the arson hook's "A confession was extracted from a scapegoat" (stands, N-31); THE SURFACES THAT
+DO NOT READ THE LEAF (U1c (b)): the market's state prose on Summary/Overview (cathedral, bishop, monks; 11 towns); A ROW NO
+RULING NAMES: the governance conflict "The church wants approval rights over market day activities. The village reeve
+disagrees." (`governanceNarrative.js:491`, its sibling set in `powerSiblings.js`; Summary/Overview, Print/Tonight, the power
+view; 1 town).
+
+THE HOLDERS: 146 files (the 137 of STEP 1, every test naming the Latin-inspired beside a church word, every importer of the
+chain need and the description's leaves, the new test), 2,621 of 2,705 at the first cure; the red files and every importer
+of the description's leaves run again at the commit's cure, 52 files: 56 base reds (STEP 1's 53 and 3 in two walkers this
+rule adds, red at `a250660b7` too: `institutionTable.walker` 1, `sovereigntyLightingContract.walker` 2), case for case, and
+13 cases red at the cure alone, EACH A HOLDER THIS LEAVING MOVES, named red and not edited:
+
+OF THE CLASS SIGNED IN ADVANCE (N-41 point 6 (c)), moved for the Latin-inspired alone to its leaf words, pinned in the next
+commit, a commit of its own:
+
+| holder | old expected | prints now |
+|---|---|---|
+| `chainNeedCultureWord` > CL-2 | the Latin-inspired: cathedral repairs | temple repairs |
+| `churchLinesElsewhere` > "latin: every line prints as stored, save the druid's ..." | the stored lines | the lines a town of the five prints |
+| `churchLinesElsewhere` > "the printed title and the honorific ..." | the Latin-inspired senior abbess: the senior abbess | the head nun |
+| `churchLinesU1c` > "the cultures of the six that keep the church's words ... print the stored line" | the Latin-inspired: the stored lines | the five's lines |
+| `druidListNarrowed` > "the list holds the Celtic-inspired alone; the church's list ..." | the church's list of five | of four |
+| `druidListNarrowed` > "the five cultures the list leaves ... those still on the church's list keep the church's" | the Latin-inspired: Tithes are collected.; the abbot | Offerings are received.; the head monk |
+| `gateTwoPredicates` > "the two predicates ..." | the church's list of five | of four |
+| `norseLeavesChurchWords` > "the church's list holds the five that stay ..." | five | four |
+| `norseLeavesChurchWords` > "every culture the list still holds ... print as stored" | the Latin-inspired as stored | (left the list) |
+
+OF NO SIGNED CLASS, FOR THE CHAIR'S SIGNING (not edited):
+
+| holder | old expected | prints now |
+|---|---|---|
+| `faceHonorifics.test.js` > "every (culture, title) reads exactly its pinned forms" | the Latin-inspired overlay without the abbot's cells | "the abbot" and "the senior abbot": Head Monk, Head Nun (2 cells; the table's count 79 to 81) |
+| `w2FixData14Rows.test.js` > LV-CATHEDRAL | `r2s-under_siege-city-0` (Latin-inspired) keeps "Cathedral repairs here depend on stone ..." | "Temple repairs here depend on stone ..." |
+| `cultureTrueGrid.owner.test.jsx` and `.players.test.jsx` > "the allowances are shrink-only ... every one naming this page is read here" | the allowances `church-land` and `parish-priest-rites` read on the grid's pages | neither prints on either page now (a shrink-only list that would bank the win: its two rows out) |
+
+Gates at the push's hook. FOR THE OWNER'S SIGNING: nothing stored moves; no golden; the families above are his to strike.
 
 # SOUTH ASIAN BUILD 5: STATE
 

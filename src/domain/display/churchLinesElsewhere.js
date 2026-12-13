@@ -35,9 +35,12 @@ import { HOUSE_ROLE_WORDS_BY_CULTURE } from '../../data/houseRoleWordsByCulture.
 export { HOUSE_NAMES_BY_CULTURE };
 
 /**
- * @typedef {Readonly<{ text: string, needs?: ReadonlyArray<string>, twinOf?: string }>} PhraseLine a line of a phrase's
- *   declared set: the culture's line first, naming the thing and declaring what it needs; then its twin, which presumes
- *   nothing, for a town that lacks it (the declared draw's own idiom, `drawDeclared.js :: resolveDeclared`)
+ * @typedef {Readonly<{ text: string, needs?: ReadonlyArray<string>, twinOf?: string, byCulture?: Readonly<Record<string, string>> }>} PhraseLine
+ *   a line of a phrase's declared set: the culture's line first, naming the thing and declaring what it needs; then its
+ *   twin, which presumes nothing, for a town that lacks it (the declared draw's own idiom, `drawDeclared.js ::
+ *   resolveDeclared`). `byCulture`, where a line carries it, holds a word of a culture's own for that line, printed in a
+ *   town of that culture when the line is drawn (N-34 point 5 (c), one mechanism: the set's needs and its twin do not
+ *   change, so a town draws the same member as the five do)
  * @typedef {Readonly<{ re: RegExp, lines: ReadonlyArray<PhraseLine>, holds?: 'church' | 'druid' }>} PhraseTwin a phrase as its
  *   writer stores it, and its declared set outside the six; `holds` names the gate's predicate it belongs to (N-19 point 6
  *   (a): the church's words, or the druid's), the church's where none is named
@@ -88,7 +91,11 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   phrase(/\bThe tithe is split\b/g, 'The offerings are split'),
   // the arrival scene (generators/structuralValidator.js)
   phrase(/\bA stone cathedral anchors the high ground\./g, 'A stone temple anchors the high ground.', ['church'], 'The high ground is built up in stone.'),
-  phrase(/\bThe cathedral bell tower is the first thing visible\b/g, 'The great temple\'s tower is the first thing visible', ['church'], 'A tower is the first thing visible'),
+  // SOUTH ASIAN BUILD 6 (CULTURES MEASURE 4's M4-2): a classical temple had no tower; the Latin-inspired sees its roof
+  Object.freeze({ re: /\bThe cathedral bell tower is the first thing visible\b/g, holds: /** @type {const} */ ('church'), lines: Object.freeze([
+    Object.freeze({ text: 'The great temple\'s tower is the first thing visible', needs: ['church'], byCulture: Object.freeze({ latin: 'The great temple\'s roof is the first thing visible' }) }),
+    Object.freeze({ text: 'A tower is the first thing visible', twinOf: 'The great temple\'s tower is the first thing visible' }),
+  ]) }),
   // the crime and the plot hook (generators/safetyProfile.js)
   phrase(/\bThe church's moral authority provides cover for sophisticated fraud\. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity\./g, 'The temple\'s moral authority provides cover for sophisticated fraud. Fake relics, forged grants, and corrupt priests who treat their position as a commercial opportunity.', ['church', 'priest'], 'Religious authority provides cover for sophisticated fraud: fake relics, forged grants, and sellers of blessings who treat the faith as a commercial opportunity.'),
   Object.freeze({ re: /\bThe garrison chaplain and the commander are the same person, who is authorizing\b/g, holds: /** @type {const} */ ('church'), lines: Object.freeze([
@@ -166,8 +173,21 @@ const phraseWordIn = (entry, record, poolId = CHURCH_POOL) => {
     poolId, surface: 'culture', drawKind: 'H',
   });
   const text = drawn.line == null ? null : lineText(drawn.line);
-  return typeof text === 'string' ? text : entry.lines[0].text;
+  return typeof text === 'string' ? cultureWordOf(drawn.line, record) ?? text : entry.lines[0].text;
 };
+
+/**
+ * A word of the town's culture's own for a drawn line of a declared set (N-34 point 5 (c)): the line's `byCulture` cell for
+ * the culture the record names, or null where the line carries none for it.
+ * @param {unknown} line the drawn member @param {Parameters<typeof resolveSettlementCulture>[0]} record @returns {string | null}
+ */
+export function cultureWordOf(line, record) {
+  const own = line && typeof line === 'object' ? /** @type {{ byCulture?: unknown }} */ (line).byCulture : null;
+  if (!own || typeof own !== 'object') return null;
+  const culture = resolveSettlementCulture(record);
+  const word = culture != null && Object.hasOwn(own, culture) ? /** @type {Record<string, unknown>} */ (own)[culture] : null;
+  return typeof word === 'string' ? word : null;
+}
 
 /** The blend's key (`resolveCulture.js`). */
 const BLEND = 'mixed';

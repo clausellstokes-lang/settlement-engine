@@ -9,9 +9,11 @@
 import { resolveSettlementCulture } from '../resolveCulture.js';
 
 /** The cultures whose own words the church words are. THE NORSE-INSPIRED LEAVES THEM (SOUTH ASIAN BUILD 5, the chair's N-12
- * point 4 (c), N-31 point 2 (e), one culture a commit): its towns print the leaf's plain words, as the five do.
- * @enforced-by tests/domain/display/norseLeavesChurchWords.test.js */
-export const CHURCH_WORD_CULTURES = Object.freeze(['germanic', 'latin', 'celtic', 'slavic', 'greek']);
+ * point 4 (c), N-31 point 2 (e), one culture a commit), THEN THE LATIN-INSPIRED (SOUTH ASIAN BUILD 6): their towns print the
+ * leaf's plain words, as the five do, save where a line of a declared set carries a word of the culture's own (N-34 point
+ * 5 (c); CULTURES MEASURE 4's M4-2).
+ * @enforced-by tests/domain/display/norseLeavesChurchWords.test.js, tests/domain/display/latinLeavesChurchWords.test.js */
+export const CHURCH_WORD_CULTURES = Object.freeze(['germanic', 'celtic', 'slavic', 'greek']);
 
 /**
  * Does this town keep the church words as stored? True for the six, and for a record that names no culture.
