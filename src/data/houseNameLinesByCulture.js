@@ -192,7 +192,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bcriminal, and ecclesiastical\b/g, 'criminal, and religious'),
     twin(/\bfor crime, and for the church\b/g, 'for crime, and for religious law'),
     // Multiple court buildings
-    twin(/\bappellate, (and )?ecclesiastical\b/g, 'appellate, $1religious'),
+    twin(/\bappellate, ecclesiastical\b/g, 'appellate, religious'),
+    twin(/\bappellate, and ecclesiastical\b/g, 'appellate, and religious'),
     twin(/\blower magistrate courts\b/g, 'lower judges\' courts'),
     twin(/\bLower magistrate courts\b/g, 'Lower judges\' courts'),
     // Small prison/stocks
