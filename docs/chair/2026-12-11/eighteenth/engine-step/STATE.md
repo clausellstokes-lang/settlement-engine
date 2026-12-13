@@ -43,6 +43,30 @@ THE MEASURE (`tools/u6-a2-channels.mjs`, `data/u6-a2-channels.md`): the 720 in 1
 
 IF THIS SEAT IS LOST BEFORE THE RULING: the ruling on this STOP is found on the record (an N entry newer than N-12 naming ENGINE STEP 7). With it, apply the draft, split it into (ii), (iii) and (i) as N-12 orders, each red first. THE LANE IS NOT JOINABLE.
 
+## THE CHAIR'S RULING OF 05:27 UTC, HELD (into N-12; written 05:47 UTC)
+
+(1) GO ON: (a2) is built as ruled at 05:00 UTC, three commits apart, each red first, none worse than its parent. (2) THE CHANNEL'S IDENTITY (a channel's id built from its goods; discovery merges by id and prunes nothing) IS REFUSED FOR NOW AND NAMED: a unit of its own, measured first, placed by the chair once (a2) is signed. (3) ADDED TO (a2)'s SIGNING: (a) the goods that leave and join a channel, by good and by cause, and the channels no longer minted by the same kinds (a true dependency lost is a STOP); (b) discovery twice at (a2)'s tip mints nothing and loses nothing, over the 120 pools; (c) the stored channels lost, none, at the tip; (d) one plain sentence for the owner on a campaign saved before the change. (4) Do not start (iii) on a thin margin.
+
+WHERE THE MANUAL DISCOVERY IS REACHED (the line (2) asks): `store/campaignRegionalSlice.js :: rebuildCampaignRegionalGraph` (with `discover`, the one caller that derives into a campaign's STORED graph) is called from no component under `src/` (by search: its slice, the slice entry's action list, and the operation registry's label, which the surveyor's panels print and do not invoke). NO TAB LIVE AT LAUNCH HOLDS IT; the Realm page is closed (`underDevelopment.REALM`). The two other callers (`store/instantWorldBody.js`, `lib/instantWorld/composeInstantWorld.js`) derive into an empty graph.
+
+## UNIT 2 (a2) (ii): ONE READING AT THE DOOR OF A GOOD'S OWN ID (BUILT, `94e035891`)
+
+THE DOOR: `ownGoodOf` (a string `supply.<key>`, or an object whose `id` is one, is its good by its key; its label is never matched) and `keyedGoodId` (such a value is its id; any other as the catalogue reads it); `catalogueGoodsOfEntry` reads such a value first. THE ONE `goodId`: `tradeSalience`, `tradeWar` and `supplyCompleteness` (the last had no string check) return the door's. BY THE WALK (`data/u6-a2-walk.md`), two more readers can be handed an own id and read it at the door: `beliefScarcity :: goodClassOf` (a caravan's good, `commodityFlow` :922 and :828) and `routeNetworkConsumersInterdiction :: arteryGoodId` (a satellite's link input). The arm: 5 cases more (15).
+
+| Step | Read |
+|---|---|
+| Red first (the tip worktree with the door and the arm, the readers unchanged) | red 4 of 15: tradeSalience's channel, supplyCompleteness (a seller of Textiles is no supplier of raw hides), the artery and the belief class, the one goodId |
+| Green | 15 of 15 |
+| PLANTS (each restored, sha256 equal) | tradeSalience's `goodId` reading an object by its label: red 1 (`7657bfc17dd2`); supplyCompleteness's: red 2 (`a0d52e9ef70a`); tradeWar's back on the canonicaliser: red 1 (`181d8bc2bb2a`); `goodClassOf` with the prefix struck: red 1 (`42a20d36a214`); `arteryGoodId` likewise: red 1 (`bf9653b71887`) |
+| Field proof (`data/u6-a2-ii-field-proof.md`) | 0 towns, 0 fields |
+| Golden rows (`data/u6-a2-ii-golden-rows.md`) | 0 of 525 |
+| The 25 files and the arm | 1,104 passed, 14 failed: writerReach 9, observedShapeReaders 5; both md5 equal to the base's |
+| writerReach by the report door | judged 12,835, DARK 1,410; its 22 identities equal |
+| The 47 test files naming (ii)'s files, this tree beside the tip | the tip's 11 reds (domainAnyCastBaseline 4, negativeAssertionAnchor 2, proseNumerics 3, ruinFilterRoster 2) and ONE MORE, the holder below |
+| Ratchet; strict; lint on the touched files | 167; 1113; 0 errors |
+
+THE HOLDER, MOVED WITH THE RULED CHANGE, NAMED RED AND NOT TAKEN AGAIN (for the chair's signing): `tests/domain/believedMarketsTr3.test.js` "the belief leaf is import-pinned to the belief family and speaks no truth token". OLD: `beliefScarcity.js` imports exactly `region/goodsCatalog.js`, `beliefAxes.js`, `beliefAxisSubjects.js`, `beliefMap.js`. NEW: those four and `supply/listEntryGoods.js` (the door). The case stops at that first assertion, so its later assertions are not read on this tree.
+
 # ENGINE STEP 6
 
 `git rev-parse HEAD` at seating: `c96026e7cf8e8e2a3c8f7e365c932f699c60a1bc`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; no fast-forward needed).
