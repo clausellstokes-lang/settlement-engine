@@ -206,6 +206,11 @@ alone:
    only), U7.
 5. THE DOOR: rows join only by the chair's word, each with its lines (N-11 point 3); every new form stands where a
    withheld house's forms are listed by the guarantee's test, which must stay green.
+   READ N-12 WHOLE BEFORE U2 (the chair's message of 05:36 UTC): point 4 (the names for the six; (g) the door's units CN-1
+   to CN-4 are this lane's); point 5 (a) (U1c, U2 and U3 widened by the writers CULTURES MEASURE 2 names; the three meat
+   lines stand); 5 (e) (the honorific cells, in `faceHonorifics.js`); 5 (f) (the demand rows; `demandProfile.js` joins the
+   manifest); 5 (h) (U4's commit removes both slurs, neither word repeated; a surname list's re-sorting waits for the name
+   forms); point 7 (b) (this lane is the cultures' lane; SOUTH ASIAN BUILD 3 follows).
 6. THE PROOF RENDER: the plan of 120 births (SOUTH ASIAN BUILD 1's item 4: the measure's 66 `sa1r-<size>-<terrain>` and
    `sa1s-<crisis>-<size>`, `sab-<culture>-<size>-<plains|coastal>` for the four, `sab-germanic-<size>` on plains); a base
    worktree outside the repository with `node_modules` linked; `sab-render.mjs` (about three minutes) then
