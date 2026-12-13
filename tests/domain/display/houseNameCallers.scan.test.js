@@ -40,13 +40,13 @@ const NAMED = Object.freeze({
   'src/components/new/SupplyChainsPanel.jsx': 'its `ChainRow` is the Compendium\'s chain renderer alone (no town in view); the dossier\'s chain facts print through `chainHouses.js`',
   'src/components/organic/proving/EconomicsLedger.jsx': 'the look\'s twin, the look\'s lanes\' to write (FOR THE JOIN)',
   'src/components/organic/proving/ResourcesLedger.jsx': 'the look\'s twin, the look\'s lanes\' to write (FOR THE JOIN)',
+  // NAMES BUILD 4 (batch `src/domain/display` (c); N-33 point 3 (d): a matcher is NAMED with why)
+  'src/domain/display/impairedListShown.js': 'a MATCHER: finds a roster house by the name the stored siege line (`viability.js`, written at birth) carries; the names it prints are that stored sentence\'s, read at print by unit 4 (CN-5)',
 });
 
 /** The print sites not yet moved to the door; this list only shrinks. */
 const PENDING = Object.freeze([
   'src/components/new/tabs/ViabilityTab.jsx',
-  'src/domain/display/defenseDisplay.js',
-  'src/domain/display/impairedListShown.js',
   'src/domain/display/institutionProfile.js',
   'src/domain/display/validationOnPage.js',
   'src/domain/dossier/dossierSearch.js',
@@ -78,7 +78,7 @@ const PENDING_BEYOND = Object.freeze({
 });
 
 /** THE PENDING FIGURE, exact: both lists together; lowered by each batch that moves a file. */
-const PENDING_FIGURE = 20;
+const PENDING_FIGURE = 18;
 
 /** Does this file's text import the seam, or the seam through the door? @param {string} source @returns {boolean} */
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);

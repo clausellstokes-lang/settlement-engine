@@ -549,7 +549,7 @@ view model's own. Test `tests/domain/display/houseNamesDisplayBatchB.test.js` (t
 supplying houses and a house's stop planted by module mocks): red at the seating head's files 6 of 12, green 12 of 12; a
 plant (the supplier's houses not handed the record) reds 3, taken out, sha256 equal (`448dea82...70792190`). The scan 22 to
 20. THE 77 test files that import or name the view model, the Magic tab or `magicMeasuresApart`, with the scan and the
-census: 12 red cases in 10 files, the same 12 at the pushed head `680b27e30a`, and the four not met before
+census: 12 red cases in 10 files, the same 12 at the pushed head `680b27e30a`, and the five files not met before
 (`vendorPdfLazy`, `displayEconStoresFacetTimber`, `magicMeasuresApart`, `phoneChromeFloor.census`, `voiceMechanics` 2) red
 at the seating head `a2945aa8f3` too. Typechecks 167 and 1113.
 
@@ -559,6 +559,26 @@ Circle" to "... supplied by Grove Circle". No other line moves. No golden holds 
 
 VISIBLE WORDS: the Magic tab's reliance line, in a town of the five or a blend, names its supplying house by the door's
 cell where the table holds one (today only "Druid Circle" to "Grove Circle"); the six and no culture as before.
+
+## UNIT 2, BATCH `src/domain/display` (c): THE HEALER'S HOUSE; THE SIEGE LIST'S MATCHER NAMED (12:53 to 13:04 UTC)
+
+`defenseDisplay.js :: healerLabel(name, record)` names the Medical Readiness row's healer's house through the door
+(`institutionDisplayNameShownIn`, the count band struck as before), handed the record `deriveSupportingCapabilities` is
+handed (the Defense tab, the print's defence chapter). Every edit on its own line (1017 lines before and after; the file's
+lines are cited elsewhere). NAMED, NOT MOVED (N-33 point 3 (d)): `impairedListShown.js` line 42 is a MATCHER: it finds a
+roster house by the name the stored siege line (`viability.js`, written at birth) carries, and the names it prints are that
+stored sentence's, read at print by unit 4 (CN-5). UNIT 4 MUST KEEP: where the door's twin rewrites that stored line, the
+matcher still finds its houses (it matches the stored name and the display name today; a twin applied before it would
+want the door's name too). Test `tests/domain/display/houseNamesDisplayBatchC.test.js` (the planted table; the defence
+facts planted): red at the pushed head's file 3 of 6 (`defenseDisplay.js` equal at `680b27e30a` and `bba16b2c9e`), green 6
+of 6, with the scan and the census 45 of 45; a plant (the healer's house not handed the record) reds 3, taken out, sha256
+equal (`17394fb0...8f18fc759`). The scan 20 to 18. The 95 test files that name the defence display, the supporting rows or
+the siege list: 6 red cases, the same 6 at the pushed head `bba16b2c9e` (`bar3Defecon2Lines`, `threatRowsTrueUnderBand`,
+`factLayers.walker` READERS with its diff equal line for line, `ruinFilterRoster.walker` 2, `playerFilesAtRest` (f)).
+Typechecks 167 and 1113. THE FIELD, base `eff5c5af3e` against the batch: the one ruled line of batch (b) and no other.
+
+VISIBLE WORDS: the Defense tab's Medical Readiness note, in a town of the five or a blend, names the healer's house by the
+door's cell where the table holds one; the six and no culture as before.
 
 ## FOR THE OWNER'S SIGNING (NAMES BUILD 4)
 

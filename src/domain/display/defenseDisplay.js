@@ -396,7 +396,7 @@ export function deriveSupportingCapabilities(settlement) {
       note: facts.hasHospital ? 'Casualty treatment, outbreak containment, recovery capacity.'
         // W2-C-LEAVES-12, the chair's ruling (H): NO SURFACE PRINTS A CATALOGUE NAME'S BRACKET ("Major monasteries (5-10)."):
         // the healer is named by its display label, its count band struck (`healerLabel`)
-        : facts.hasHealer ? `${healerLabel(facts.healerName)}. Wounds and fevers treated one at a time; no beds to contain an outbreak.`
+        : facts.hasHealer ? `${healerLabel(facts.healerName, r)}. Wounds and fevers treated one at a time; no beds to contain an outbreak.`
           : clergyHere(r) ? 'Clerical care. Basic wound and disease management.' : sickTendedByOne(r) ? 'No healer\'s house stands here; the sick are tended by one of the place\'s own.' : 'No healer is kept here; the sick are tended by their own families.', // TAIL-DEFECON-D (#B13779)
     },
     // ⛔ THE LOGISTICS & SUPPLY ROW IS GONE FROM THE DEFENSE SURFACES (the owner's word,
@@ -813,16 +813,16 @@ function courtOnRoster(settlement) {
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 
-import { institutionDisplayName } from './institutionDisplayName.js';
+import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 4, unit 2)
 /**
  * A house as the Medical Readiness line names it (W2-C-LEAVES-12, ruling (H)): its display label (`institutionDisplayName`,
  * the label seam), a catalogue count band struck ("Major monasteries (5-10)" -> "Major monasteries"); a note that says what
  * the house is stays ("Healer (divine, 1st level)", pinned by tests/domain/defenseWordsFindings.test.js).
- * @param {string | null | undefined} name the roster name
+ * @param {string | null | undefined} name the roster name @param {unknown} record the record the row is composed for (the door, N-8 point 4 (a))
  * @returns {string}
  */
-function healerLabel(name) {
-  return String(institutionDisplayName(name) || name || '').replace(/\s*\(\d+\s*[-\u2013]\s*\d+\)/g, '').replace(/\s+/g, ' ').trim();
+function healerLabel(name, record) {
+  return String(institutionDisplayNameShownIn(name, /** @type {Parameters<typeof institutionDisplayNameShownIn>[1]} */ (record)) || name || '').replace(/\s*\(\d+\s*[-\u2013]\s*\d+\)/g, '').replace(/\s+/g, ' ').trim();
 }
 
 // ─── TAIL-DEFECON-D (D2): THE STORES' SPAN HAS ONE WRITER (at the end of the file, so no line above moves) ───
