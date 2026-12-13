@@ -12,6 +12,8 @@ changes no file of the product and rules no name: it finds, the chair rules, the
 | east_asian | 57 | 15 | 38 | 4 | 0 | 237 houses and 168 faces that print as today |
 | arabic | 54 | 18 | 32 | 2 | 2 | 240 houses and 168 faces that print as today |
 | mesoamerican | 63 | 23 | 35 | 3 | 2 | 236 houses and 163 faces that print as today |
+| steppe | 49 | 10 | 34 | 0 | 5 | 246 houses and 169 faces that print as today |
+| the six (germanic, latin, norse, celtic, slavic, greek) | not reached | | | | | every cell; left for a successor (STATE.md) |
 | the plain column (N-25 point 7) | 6 | 2 | 4 | 0 | 0 | none of its six |
 
 ## HOW A ROW READS
@@ -900,6 +902,43 @@ Each row gives the names and verdicts, then Q+ and Q- with what they returned (a
 | 27. "Sewers" (Sewage system, N-25 point 7 (e)): STANDS, on the plain column's reading. "Palace" (Palace/government complex, M; NEW): STANDS THIN, not searched (the plain word). "Great black market" (Black market bazaar, M; NEW): STANDS THIN, ruled by N-28 point 5 (b) | | | |
 | 28. Read on doubt, printing as today: the face "the horse-coper" (NOCOUNTER, following the Pack animal trader): DOES NOT STAND, SENT TO THE CHAIR at about 10:33 UTC | the South-Asian family 24's Q-: "coper" is British dialect, "especially a dishonest one" (Merriam-Webster, Collins, the Dictionary of the Scots Language) | that world kept no horse and no beast of burden (its first reader, RECALLED) | (4) one country's dialect word, which N-11 point 5 (a) took out of the five. WHAT THE READING GIVES IN ITS PLACE: the plain "horse-dealer" the other four print |
 
+## THE STEPPE-INSPIRED (`steppe`)
+
+THE TABLE READ: `TABLE-2.tsv` of `house-names-measure-3/` on this branch's base, with the chair's amendments (N-11
+point 5, N-12 points 4 and 5, N-20 points 5 and 11 (a) and (j): "Khan's governor" and "Khan's court"; N-25 point 7
+(e); N-28 point 5 (a)). THE WORLD: the Turkic and Mongol steppe, herds and caravans, clans, khans and their trade
+cities and oasis towns. THE SEARCHES: 36, through helpers of a lighter model.
+
+WHAT WAS READ, 49 names: 18 NEW houses and 5 NEW faces; 16 RULED house cells that print anew, under 14 names; 11
+RULED faces that print anew; the sewers of N-25 point 7 (e). NOT READ: 246 houses and 169 faces that print as today
+(the city-state's cell read beside its face).
+
+| family: names (cell) and verdicts | Q+ (the claim) | Q- (the counter-claim) | the questions that fail or run thin |
+|---|---|---|---|
+| 1. "Foreign merchants' hall" (International trade center, M): STANDS THIN | "Genoese Caffa Venetian Tana Golden Horde foreign merchants quarter": the khan's grant of 1332 at Tana to live, build and own; Venetian and Genoese quarters (Naples "L'Orientale" papers, E. Khvalkov) | "Sarai Golden Horde capital merchants quarters caravanserai foreign communities": a walled quarter for merchants and strangers (a traveller's account as quoted, Zilivinskaia) | (4) the readings' word is "quarter" or "house"; no hall |
+| 2. "Mare's-milk house" (Alehouse, H; Ale house, V) and its face "the mare's-milk seller": STANDS THIN, NOCOUNTER in kind | "koumiss fermented mare's milk Mongol drink Rubruck": Rubruck's "cosmos", a mild herders' drink (Rubruck as excerpted, Wikipedia) | "Mongol empire taverns drinking houses towns koumiss sold": drunk at home, at feasts and at court; no sale read (World History Encyclopedia, Medievalists.net) | (3) no house of drink read, silent rather than contrary; the lines name the drink (N-12 point 4 (e)) |
+| 3. "Relay inn" (Coaching inn, WCM) and its face "the relay-inn keeper": STANDS THIN, each | "yam relay stations Mongol empire horses changed riders": stations with spare horses, food and shelter (Wikipedia, study sites) | "yam stations paiza official travellers only merchants lodging" and (r) "Mongol yam post stations paiza tablet envoys merchants use of stations": for officials and envoys; licensed merchants at times (Encyclopaedia Iranica, a Cambridge chapter) | (3) the state's posts, not public inns |
+| 4. "Wayside cairn" (Wayside shrine, THV): STANDS THIN | "ovoo cairn Mongolia travellers add stone pass shrine": travellers circle it and add a stone (Wikipedia, an escholarship paper) | "ovoo history origin medieval shamanism age": the word is not in the Secret History; the firmest date is the sixteenth century (Wikipedia after A. Dumont, an archaeological paper) | (1) not securely medieval |
+| 5. "Burial mounds" (Graveyard, V; Parish burial grounds, W): STANDS. "Great burial grounds" (charnel house, C): STANDS THIN | "kurgan burial mounds medieval Turkic Cuman steppe": Cuman and Qipchaq mounds of the eleventh to thirteenth centuries (Chungul, Menovnoe VII); "kurgan" a Qipchaq word (specialist papers, H. Parzinger) | "Mongol burial secret unmarked graves thirteenth century elite": the Mongol elite buried hidden in the mountains (J. Bemmann as reported) | (2) true of the Turkic peoples, not of the Mongol elite |
+| 6. "Khan's overseer" (Lord's reeve, T), "Khan's appointee" (Lord's appointee, W) and its face label: STANDS THIN, each. "Khan's governor" (Noble governor, CM): STANDS. "Overseer's hall" (Town hall, W), "Governor's hall" (City hall, CM): NOT FOUND | "darughachi basqaq overseer Mongol empire towns census tribute": the darughachi (basqaq) over a province's taxes and rule (Wikipedia family, one origin) | "darughachi translation governor overseer residence office": glossed "governor"; nothing on a residence or hall (the same family); Bukhara's appointed governor (Encyclopaedia Iranica, family 13) | (3) the overseer's unit is a province or district; the halls are searched and not found |
+| 7. "Khan's steward" (Lord's steward, HV): STANDS THIN | "Mongol khan household steward cherbi ba'urchi dues herds": the ba'urchi, the ruler's steward (the Cambridge History of the Mongol Empire, Iranica) | (one query) | (3) the steward's dues of lands and herds are not read |
+| 8. "Clan council" (Town council, W): STANDS. Its face "the first of the clans": STANDS THIN | "Mongol clan council elders tribal assembly heads of clans": the clan's council under its leader (Wikipedia, a Cambridge article) | "steppe nomad political organization clan chiefs council medieval Turkic": the clan chiefs' union and arbitration (P. Golden, N. Vasyutin 2019) | (4) no title "first of the clans" read |
+| 9. "Great assembly" (Democratic assembly, CM): STANDS THIN. Its face "the speaker of the great assembly": NOT FOUND | "kurultai quriltai great assembly Mongol chose khan war law": the assembly that chose the khan and planned campaigns (Wikipedia, OpenStax) | "kurultai translation English assembly council meeting speaker": "assembly", "council"; no speaker (Wikipedia) | (4) "great" is read only in the modern parliament's name; no speaker read |
+| 10. "Khan's court" (Royal seat, CM): STANDS | "ordu Mongol khan court camp palace tent horde meaning": the ordu, the khan's camp and court (Wikipedia, World History Encyclopedia) | "Golden Horde Sarai khan palace court residence": Sarai's palace in its walled complex (Archaeology 2024, Wikipedia) | none |
+| 11. "Palace" (Palace/government complex, M): STANDS, on family 10's readings | | | |
+| 12. "Judge's court" (Courthouse, W), "Judges' courts" (C), "High courts" (M): STANDS THIN, each. The faces "the judge" and "the chief judge": STANDS, each | "jarghuchi Mongol judges Shigi Qutuqu great judge": the jarghuchi, Shigi Qutuqu the empire's high judge (Wikipedia, I. de Rachewiltz, a JRAS article) | "Mongol empire courts justice yasa judges trials": judges, and judges of the faith in the Islamic lands; no courts as houses (Wikipedia, abstracts) | (3) the judges stand; courts as houses are not read |
+| 13. "Great waterworks" (Advanced water infrastructure, M): STANDS | "Golden Horde Sarai canals water supply city": underground galleries, canals, reservoirs, pipes from the Volga, fountains (Zilivinskaya 2022, Russian journals) | the plain column's reading on the word | none |
+| 14. "Great sanctuary" (C), "Grand sanctuary" (M): STANDS THIN, each | "Mongol sacred mountain sanctuary Burkhan Khaldun worship Tengri": the holy mountain's cult, open-air (UNESCO, Wikipedia) | "steppe nomads temples sanctuaries medieval religious buildings Karakorum": built temples only in the many-faith cities (Rubruck as summarised) | (3) a built sanctuary fits the cities only |
+| 15. "Hall of music" (Opera house, M) and its face "the master of the hall": STANDS THIN, each. "College of music" (Bardic college, CM): STANDS THIN, NOCOUNTER in kind. "Musician, Singer": STANDS | "Mongol khan court musicians singers feasts Karakorum": music and dancing at Mongke's court; foreign musicians (Rubruck, Iranica) | "steppe epic singers bards training master apprentice Turkic ozan": bards taught master to pupil; no school (journal papers) | (3) no hall; no college |
+| 16. "Wrestling school" (Gladiatorial school, WCM) and its face "the wrestling master", "Great arena" (Colosseum/arena, M): STANDS THIN, each | "Mongol wrestling bokh medieval naadam games": wrestling among the three games of the Secret History; a Yuan office of wrestling (Wikipedia, an Atlantis Press paper) | "Mongol wrestlers training school khan's wrestlers": no medieval school; games in the open | (3) no school, no arena read |
+| 17. "Message loft" (Rookery, WCM) and its face "the loft boss": STANDS THIN, NOCOUNTER in kind | "Mongol empire carrier pigeons messages": pigeon claims unsourced; the yam's riders the documented post (Aramco World, Wikipedia) | (one query) | (3) |
+| 18. "Mercenary hall" (Free company hall, W): STANDS THIN | "Cumans Kipchaks mercenaries hired soldiers medieval": Qipchaqs hired by Georgia, Byzantium and the Mamluks (Wikipedia, I. Vasary) | (one query) | (3) no hall |
+| 19. "Labour house" (Workhouse, WCM) and its face: STANDS THIN, NOCOUNTER in kind | "Mongol empire poor relief artisans forced labor": relief by tax remission and charity granaries; artisans moved by force (Columbia's Asia for Educators) | (one query) | (3) |
+| 20. "Brothel quarter", "Pleasure quarter" (CM): NOT FOUND, each | "Golden Horde Sarai city quarters prostitution entertainment": nothing on such a quarter | (one query) | searched and not found |
+| 21. The faces that follow the five's rulings: "the first citizen" (the house SAME, "the oasis cities ruled themselves under a steppe overlord") STANDS THIN: Q "Central Asian oasis cities self-government Mongol era city notables" found appointed governors over local notables, little on self-rule (Iranica, UNESCO); "the keeper of the citadel" STANDS THIN: Q "Golden Horde fortress citadel commander towns" found nothing on keepers; "the horse-dealer", "Keeper of the Sick", "the loft boss", "the labour-house master": STANDS THIN, not searched for this culture | | | |
+| 22. "Grove Circle" (Druid Circle, V): STANDS THIN | "Mongol sacred trees groves shamanism worship": lone sacred trees and a worshipped pine grove, in modern accounts (Kuz'min, the Smithsonian repository) | | (2) "circle" |
+| 23. "Sewers" (Sewage system, N-25 point 7 (e)): STANDS, on the plain column's reading | | | |
+
 ## THE CHAIR'S RULINGS MET, JUDGED (COMMON point 13)
 
 N-28 POINT 5 (written 10:16 UTC), which rules this seat's first four findings:
@@ -915,6 +954,20 @@ N-28 POINT 5 (written 10:16 UTC), which rules this seat's first four findings:
 - (d) "the school's master", in place of "the master of arms" in two tables: RIGHT in kind. It is a plain phrase that
   no reading tests; it is read with the Arabic-inspired "School of arms".
 - N-28 point 1 (c), the meter: from this seat's second turn its search helpers run on a lighter model.
+
+N-29 POINT 6 (read 10:46 UTC), which rules the Arabic-inspired findings:
+- (a) The thin rows left as they stand, the composite culture's one-people words standing: RIGHT; a composite's
+  word true of one of its peoples is the composite's to print.
+- (b) "Town head and notables", its face "the town head": RIGHT, and READ: the readings of Arabic families 10 and 11
+  give the ra'is as "head of the city", a town headman, and Syria's "autonomous government under town heads" (MAP;
+  a Cambridge IJMES article, Wikipedia, a Kyoto University paper). STANDS, each.
+- (c) "the lord of the city", the face of the Arabic-inspired "City-state government": READ, as the chair asked.
+  STANDS. Q+ "sahib Halab lord of Aleppo title medieval Arabic chronicles ruler of the city": the chroniclers' "sahib"
+  of a city is rendered "Lord of" it ("Lord of Antioch" for sahib Antakiya, in a journal article on Ibn al-Adim's
+  chronicle; MAP, origin the University of Konstanz's transmed journal). Q- "medieval Syrian city-state rulers title
+  emir malik Mirdasid Aleppo Banu Ammar Tripoli": the formal titles were emir and malik, and Tripoli's rulers were
+  judges (MAP; Wikipedia). The plain words render the chroniclers' idiom; the formal title stays the lord's card's.
+- (d) "Emir's overseer" and "Emir's steward" left as plain names, thin: RIGHT; the NOT FOUND stands as a reading.
 
 ## THE PLAIN COLUMN (N-25 point 7), READ WITH THE FIRST CULTURE
 
