@@ -71,9 +71,12 @@ stay and their swaps are not built. A swap marked POINT 4 is a famous man's name
 | 42 | Pankratios | (7) | Lykon | | 81 | Niketas | (4) | Chairephon (POINT 4) |
 | 43 | Panteleimon | (7) | Meletos | | 82 | Phokas | (4) | Kynegeiros (POINT 4) |
 | 44 | Pavlos | (4) (7) | Anytos | | 83 | Raoul | (5) | Tolmides (POINT 4) |
-| 45 | Petros | (7) | Epikrates | | 84 | Sarantenos | (4) | Eubulos (POINT 4) |
+| 45 | Petros | (7) | Epikrates | | 84 | Sarantenos | (4) | Euboulos (POINT 4) |
 | 47 | Photios | (4) | Kleitophon | | 85 | Tornikes | (4) | Phaidros (POINT 4) |
-| | | | | | 86 | Vranas | (4) | Thrasymachos (POINT 4) |
+| 39 | Nikephoros | (4), the chair's reading | Thrasyboulos (POINT 4) | | 86 | Vranas | (4) | Thrasymachos (POINT 4) |
+| | | | | | 87 | Zournaras | (4), the chair's reading | Archidamos (POINT 4) |
 | | | | | | 88 | Apokaukos | (4) | Demades (POINT 4) |
 
-Not moved: 39 Nikephoros and 87 Zournaras, NOT FOUND.
+SIGNED BY THE CHAIR at 13:27 UTC (by message): the 70 as tabled, 84 spelt "Euboulos"; 39 and 87, which this seat found
+NOT FOUND, leave on the chair's own reading, their swaps signed in advance on the condition each meets (a man of the
+polis found in an author, in neither Greek list). 72 of 89 leave; 17 stand. Twenty swaps bear POINT 4 for the guard.

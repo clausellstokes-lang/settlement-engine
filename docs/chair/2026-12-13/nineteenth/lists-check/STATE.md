@@ -64,7 +64,15 @@ it writes this folder alone.
 - 13:27 UTC: THE TWO PLACE-WORD ROWS SENT BACK, ANSWERED (8 searches): 11 "kudi" (Velvikudi, the Pandya grant of
   about 769 to 770), 14 "vati", thin (Chandravati; Lakshmanavati); the other candidates "nallur" and "kshetra",
   thin. In the report's place-words section and FOR-THE-BUILDER.md; sent to the chair by message.
-- NEXT: the Greek-inspired women's list (`greek.femaleNames`, 82). This seat's recall sort of both, unsearched and no finding,
+- 13:32 UTC (read then; sent 13:27 UTC), THE CHAIR'S MESSAGE: `greek.maleNames` SIGNED: the 70 as tabled, 84 spelt
+  "Euboulos"; 62 and 65 leave (the polis read as archaic and classical); 23 leaves; 39 and 87, found NOT FOUND, LEAVE
+  ON THE CHAIR'S READING by swaps signed in advance on a condition; 1 and 24 stand thin. 13:33 UTC: the two swaps
+  written in, each a man of the polis in Thucydides and in neither list: 39 Thrasyboulos, 87 Archidamos (both POINT 4).
+  72 of 89 leave. THE GUARD'S COUNT, as the chair asked: the table marked 18 swaps (59, 70 to 75, 77 to 86, 88), the
+  chair's count, not this seat's message's 17: 17 borne by one famous man alone and 59 Hippokrates for the physician's
+  name. With 39 and 87, 20. The chair's grounds for moving two NOT FOUND cells are stated as its own in the report.
+- NEXT: the Greek-inspired women's list (`greek.femaleNames`, 82), three helpers searching at 13:33 UTC; if it
+  would cross this seat's line, close before it (the chair's word: a successor is briefed for it and the town halves). This seat's recall sort of both, unsearched and no finding,
   was made in its scratch and is not on the branch: a successor sorts afresh.
 
 ## NOT DONE

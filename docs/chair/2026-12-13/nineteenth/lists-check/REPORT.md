@@ -24,7 +24,7 @@ ruling: the chair signs each list's table before a cell moves.
 | list | names read | STANDS | LEAVES | NOT FOUND | searches |
 |---|---|---|---|---|---|
 | south_asian place words (`settlementSuffixes`) | 30 | 5 (4 on recall) | 15 | 10 | 67 (59, and 8 for the two rows sent back) |
-| greek men (`maleNames`) | 89 | 17 (12 on recall) | 70 | 2 | 83 |
+| greek men (`maleNames`) | 89 | 17 (12 on recall) | 72 (2 of them NOT FOUND, moved by the chair) | 0 (2 moved) | 83 |
 
 ## THE LISTS AT THE BASE
 
@@ -234,7 +234,7 @@ that name alone: the guard's row (N-35 point 1 (b)).
 | 36 | Markos | LEAVES | (5) a Latin name; (7) | R1; "Markos appears only as a Chian form" (LGPN's pages) | D1 | Diodotos | son of Eukrates, in the debate on Mytilene, 427 (Thucydides) |
 | 37 | Michael | LEAVES | (7) | R1; "in the LGPN but not Greek by origin" (LGPN) | D1 | Philon | an official scrutinized about 400 (Lysias 31) |
 | 38 | Michail | LEAVES | (6) a second spelling of 37 | a modern spelling (NAME FORMS CHECK 1, as N-29 point 4 (h) cites it) | D1; nothing of the spelling (GT-T8) | Nikomachos | the defendant of about 399 (Lysias 30) |
-| 39 | Nikephoros | NOT FOUND | | common in the Byzantine aristocracy, no first date (encyclopaedia) | two undated finds, at Ephesos (restored) and Cos (GA-Q6, Q11) | | |
+| 39 | Nikephoros | NOT FOUND; LEAVES ON THE CHAIR'S READING (13:27 UTC) | (4) | common in the Byzantine aristocracy, no first date (encyclopaedia) | two undated finds, at Ephesos (restored) and Cos; no bearer of the age (GA-Q6, Q11) | Thrasyboulos | son of Lykos, a leader at Samos, 411 (Thucydides); POINT 4 |
 | 41 | Nikon | STANDS | | a name site: "not widely recorded in classical sources" | "Xenon and Nikon, Thebans", leading 300 Boeotian hoplites to Sicily, 413 (Thucydides 7.19) (GA-Q8, Q13) | | |
 | 42 | Pankratios | LEAVES | (7) | from "pankrates"; Pancras of Rome, beheaded about 304 AD (a name site; encyclopaedia) | nothing (GB-Q11, Q12) | Lykon | Socrates' accuser, 399 (Plato, Apology) |
 | 43 | Panteleimon | LEAVES | (7) | the martyr of Nicomedia, about 275 to 305 AD (encyclopaedia; OrthodoxWiki) | nothing (GB-Q13) | Meletos | son of Meletos, Socrates' accuser, 399 (Plato, Apology) |
@@ -273,10 +273,10 @@ that name alone: the guard's row (N-35 point 1 (b)).
 | 81 | Niketas | LEAVES | (4) | an abbot of 906 AD and others of the 10th to 11th centuries (indexes); the martyr Nicetas the Goth (encyclopaedia) | nothing (GA-Q6, Q15) | Chairephon | of Sphettos, about 430 (Plato, Apology); POINT 4 |
 | 82 | Phokas | LEAVES | (4) | the Phokas family, 10th century; Saint Phocas of Sinope, died 102 or about 303 AD (encyclopaedia) | nothing (GA-Q15, Q16) | Kynegeiros | killed at Marathon, 490 (Herodotus); POINT 4 |
 | 83 | Raoul | LEAVES | (5) a Norman name | a Byzantine house of Norman origin, first member 1108 (encyclopaedia, after Fassoulakis, 1973: one origin) (GC-Q9) | no classical bearer | Tolmides | a general, died 447 (Thucydides); POINT 4 |
-| 84 | Sarantenos | LEAVES | (4) | R3: 1322 (the SCA article) | D3 | Eubulos | the statesman, 355 to 342 (Demosthenes); POINT 4 |
+| 84 | Sarantenos | LEAVES | (4) | R3: 1322 (the SCA article) | D3 | Euboulos | the statesman, 355 to 342 (Demosthenes); POINT 4; spelt so by the chair |
 | 85 | Tornikes | LEAVES | (4) | R3: from Armenian "t'orn", grandson, 10th century | D3 | Phaidros | son of Pythokles, 416 (Plato, Symposium); POINT 4 |
 | 86 | Vranas | LEAVES | (4) | R3: Branas, from Slavic "vran" or from Greek, first known 1047 | D3 | Thrasymachos | the sophist of Chalkedon, 420s (Plato, Republic); POINT 4 |
-| 87 | Zournaras | NOT FOUND | | nothing; the nearest, "Pournaras", a late-medieval Cretan surname (a surname site) | no classical bearer (GC-Q5, Q14; GT-T5a, T5b, T6b) | | |
+| 87 | Zournaras | NOT FOUND; LEAVES ON THE CHAIR'S READING (13:27 UTC) | (4) | nothing; the nearest, "Pournaras", a late-medieval Cretan surname (a surname site) | no classical bearer (GC-Q5, Q14; GT-T5a, T5b, T6b) | Archidamos | son of Zeuxidamos, the Spartan king of 431 (Thucydides); POINT 4 |
 | 88 | Apokaukos | LEAVES | (4) | R3: 10th century (the SCA article); a family name set as a father's name (NAME FORMS CHECK 1) | D3 | Demades | the orator, 4th century (Demosthenes); POINT 4 |
 
 STAND ON RECALL (RECALLED, not searched), 12: Aischylos (2; the tragedian, 525 to 456 BC), Alexandros (3; Alexandros
@@ -291,6 +291,15 @@ the hero), Aischylos (2), Alexandros (3), Aristoteles (9), Diogenes (16), Philip
 swaps bear POINT 4 in the table: the helper found each borne by one famous man alone. Other swaps found and not used:
 Thrasyboulos and Archidamos, each famous alone; not found: Mnesikles, Chabrias, Glaukos, Arimnestos, Myronides,
 Phormisios, Mnesitheos, Euktemon.
+
+THE CHAIR'S SIGNING (13:27 UTC, by message), RECORDED HERE: the 70 signed as tabled, 84 spelt "Euboulos"; 62 and 65
+leave (the polis read as archaic and classical); 39 and 87 LEAVE ON THE CHAIR'S READING, by the two swaps found and
+not used above, each a man of the polis in Thucydides and in neither list. JUDGED (COMMON point 13): the start file
+has a NOT FOUND cell stay; the chair moves these two on its own grounds (39: no bearer found before the age's end; 87:
+it stands in the list's block of the later empire's family names, 78 to 88, which N-29 point 4 (a) rules out). The
+grounds are the chair's and are stated so; the readings here do not make either a finding. THE GUARD'S COUNT: the
+table marks 18 swaps (59, 70 to 75, 77 to 86, 88), the chair's count: 17 borne by one famous man alone, and 59
+Hippokrates for the physician's name; with 39 and 87, 20.
 
 THE QUERIES (each helper's words as it reported them):
 - GA: Q1 ancient Greeks did not name children after Homeric heroes Achilles Agamemnon Heracles personal names classical period | Q2 Agamemnon king of Cyme daughter Hermodike married Midas | Q3 Heracles son of Alexander the Great and Barsine born 327 BC killed 309 | Q4 Leontius son of Aglaion Plato Republic corpses Piraeus | Q5 "Achilleus" personal name borne by historical men Greek inscriptions classical period LGPN | Q6 Byzantine given names Nikephoros Niketas Phokas Leontios origin meaning first used | Q7 Greek names Kallinikos Theophanes Tryphon meaning origin earliest bearer Hellenistic Roman | Q8 Thucydides Boeotians sent hoplites to Sicily Xenon and Nikon Thebans Hegesander Thespian | Q9 Theophanes Greek given name history earliest bearer Theophanes of Mytilene | Q10 "Kallinikos" OR "Callinicus" Athenian man 4th century BC inscription Attica name | Q11 "Nikephoros" personal name attested Hellenistic or classical inscriptions before Byzantine period | Q12 "Tryphon" personal name ancient Greek attested 4th century BC classical inscription earliest | Q13 Nikon Greek given name history meaning bearers Hellenistic Roman era | Q14 "Theophanes" man 5th century BC OR 4th century BC classical Greece Athens name attested | Q15 "Niketas" OR "Phokas" ancient Greek personal name attested before Byzantine era classical Hellenistic inscription | Q16 (extended) Phokas (Phocas) personal name earliest bearers before emperor Phocas, saint Phocas of Sinope, ancient Greek inscriptions
