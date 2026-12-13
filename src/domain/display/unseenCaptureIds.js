@@ -15,6 +15,7 @@
  * publicVeilPass` after its mask and at the end of `maskChronicleHiddenNames`; on served data it finds nothing.
  */
 import { stablePart } from '../worldPulse/stablePart.js';
+import { deepClone } from '../clone.js';
 import { foldCase, hiddenPowerNamesOf, longestFirst, maskText } from './publicSafe.js';
 import { CARD_KINDS } from './galleryVeil.js';
 import { keptEntityIdsOf, unwrapUnkeptRefs } from './keptEntityRefs.js';
@@ -469,7 +470,7 @@ export function veilFieldsOf(served, stored, overrides, frozen = false) {
   const servedKeys = new Set(namelessOf(served).map((e) => veilCardId('event', e)));
   const fc = [...new Set(Object.entries(byId.event || {}).filter(([k]) => /^event\.legacy-/.test(k) && !storedKeys.has(k) && !servedKeys.has(k)).flatMap(([, f]) => f))];
   /** @type {any} */
-  const out = JSON.parse(JSON.stringify(served));
+  const out = deepClone(served); // (SERVER-VEIL 25, D8) the page's own copy (galleryVeil.js :: applyVeil), so the two sides agree
   const factionsAt = (/** @type {string[]} */ p) => { const l = listAt(out, p); return Array.isArray(l) ? l : []; };
   const buckets = listAt(out, ['defenseProfile', 'institutions']);
   /** @type {[string, string[]][]} */

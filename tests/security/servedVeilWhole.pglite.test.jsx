@@ -1006,3 +1006,23 @@ describe('F2: the chain\'s key of a card is the page\'s (D5\'s arm owed)', () =>
     expect(n, 'the cases').toBe(78);
   }, 600_000);
 });
+
+describe('D8: the two sides agree', () => {
+  it('D8, the twin: the client\'s served copy is the chain\'s, each copy read as the page parses it', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    const cases = [
+      ['{"name":"Saltmere","tier":"town","npcs":[{"id":1e400,"name":"Quill","role":"scribe","personality":"Words whiskey fortyseven here"}]}',
+        'field:npc:Infinity:personality', 'whiskey fortyseven'],
+      ['{"name":"Saltmere","tier":"town","history":{"historicalEvents":[{"name":0.0,"title":1e400,"type":"omen","yearsAgo":2,"description":"Words xray fortyeight here"}]}}',
+        'field:event:event.infinity:description', 'xray fortyeight'],
+    ];
+    for (const [raw, address, words] of cases) {
+      for (const [label, ov] of [['hidden', writeShareVeil({}, [{ address, hidden: true }])], ['the control', writeShareVeil({}, [])]]) {
+        const pub = await sql('select public._gallery_sanitize_public_json($1::jsonb)::text as r', [raw]);
+        const chainOut = JSON.parse(await sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false)::text as r', [pub, raw, JSON.stringify(ov)]));
+        expect(said(chainOut, [words]), `${address}, ${label}: the chain`).toEqual(label === 'hidden' ? [] : [words]);
+        expect(veilFieldsOf(JSON.parse(pub), JSON.parse(raw), ov), `${address}, ${label}: the twin`).toEqual(chainOut);
+      }
+    }
+  }, 600_000);
+});

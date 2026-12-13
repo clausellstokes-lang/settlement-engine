@@ -2792,7 +2792,23 @@ GATES at the cure: the lane's 35 gate files, 586 of 586; eslint on the arm file 
 FOR THE OWNER'S TABLE (the proofs take it whole): `_party_link_served` changed (its body alone).
 FOR THE OWNER'S SIGNING: nothing; no pinned figure rises (the new pin's figures fall).
 
-## RESUME PLAN (written 2026-12-13 14:50 UTC)
+## D8: CURED, THE TWO SIDES AGREE (its own commit; written 2026-12-13 15:02 UTC; CONFIRMED)
+THE GUARANTEE (C17's and R4's, as ruled): THE TWO SIDES AGREE; the client twin answers as the chain, each copy read as the page
+parses it. NOTHING IS SERVED BY THE ROW (the reader's word): the twin is the pinned mirror, and no road calls it.
+BUILT: `src/domain/display/unseenCaptureIds.js :: veilFieldsOf` copies the served record by the page's own copy (`clone.js ::
+deepClone`, as `galleryVeil.js :: applyVeil` does). No chain body moves; no pin of the twin moves.
+THE ROW, by label and word: D8 holds.
+THE ARM (`tests/security/servedVeilWhole.pglite.test.jsx`, the block 'D8: the two sides agree', new), run by name:
+- 'D8, the twin: ...': the chain's served copy against the twin's, each read as the page parses it, beside a control. RED FIRST
+  at c32462e6a (the twin parted); green here.
+PLANT, run on the arm by name: D8 CLIENT (1 red). Restored: `unseenCaptureIds.js` sha256
+eac3abbda74176506da4c8c54a88d96795458261fd1f31ca924a4a3071eb78e9, equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its end). No existing case, title or assertion changed.
+GATES at the cure: the lane's 35 gate files, 587 of 587 (the twin's pins among them, unmoved); `typecheck:domain:strict` exit 0
+(1113, the ceiling); eslint on the changed files exit 0.
+FOR THE OWNER'S SIGNING: nothing (no pin moved).
+
+## RESUME PLAN (written 2026-12-13 15:02 UTC)
 1. F1: DONE (the first case 0a69ad40d; the row whole, the commit after it).
 2. F2's arm: DONE (the commit after F1's row). 3. F8's row: DONE (the commit after F2).
-4. D8, last. 5. THE PROOFS for this seat's cures, as SERVER-VEIL 24's sections say, and the owner's table brought up to date.
+4. D8: DONE (the commit after F8). 5. THE PROOFS for this seat's cures, as SERVER-VEIL 24's sections say, and the owner's table brought up to date.
