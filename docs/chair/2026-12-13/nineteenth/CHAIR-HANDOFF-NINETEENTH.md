@@ -5916,3 +5916,103 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
 | 53 to 63 | Poulcheria to Kynane; Pulcheria to Phila; Roxane to Nikesipolis; Sebastiane to Demainete; Sevaste to Myia; Symeonissa to Lastheneia; Thaleia to Pythionike; Theophano to Elpinike |
 | 64 to 73 | Thomais to Neaira; Trifena to Telesilla; Tyche to Praxilla; Vasileia to Myrtis; Xenia to Kyniska; Zoe to Hipparchia; Akakisa to Thargelia; Christofora to Axiothea |
 | 74 to 81 | Despoina to Kleoboulina; Eirenaion to Damo; Glykeria to Glykera; Hypatia to Aristokleia; Irini to Timycha; Juliana to Timandra; Komnenou to Kleonike; Matrona to Ladike |
+
+- **N-44 TWO MORE SEATS CLOSED AT THEIR LINES; THE METER'S PACE READ AGAIN AND N-43 POINT 2 AMENDED BY NAME; ENGINE
+  STEP 13 BRIEFED; A NAME'S OWN CELL IS ANSWERED BY THE FACTS' HOME; THE MESOAMERICAN-INSPIRED HEAD PRIEST'S WORDS
+  (written 14:51 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS.
+    - (a) Push 42 at 14:46 UTC: the record at `ac94bc6e9adb` (N-43), the remote equal to the chair's head.
+    - (b) N-43 POINT 1 (e) WAS OUT OF DATE WHEN IT WAS WRITTEN, corrected by name: it said seven builders ran and one
+      reader was closing. Two of them had closed by messages the chair had not yet read: WORDS CHECK 1 (`READ
+      d68686eab3b6`, 14:34 UTC, about 292,000) and ENGINE STEP 12 (`BUILT 9c6f505d8c12`, 14:40 UTC, about 310,000).
+      SIX BUILDERS RAN when that entry was written, and six run now: the staple's, the names', the names' rows', the
+      name forms', the cultures' and the veil's.
+    - (c) WORDS CHECK 1 CLOSED WHOLE. Family C's addendum stands at `19618035001c`; the table is now 340 rows: 117
+      stand, 36 are thin, 146 do not stand (98 print, 48 latent), 9 were not found, 32 have no counterpart. At its
+      close every row graded no counterpart is marked with its plain word under N-41 point 8 (b), family E's 20 by row
+      and family C's 32 by class, and the pairs where one word serves two offices are tabled by execution for the
+      cross-table. FAMILY C'S TABLE IS NOT YET RULED: it is the chair's next reading, and the addendum's rows are
+      ruled with it. They are, in short: the chair's own candidate "First Senator" for the seat of the Latin-inspired
+      Grand Merchant Senate DOES NOT STAND (the reading's word is "Magistrate"); four Norse-inspired names of
+      governments do not stand (the reading prints the two councils as assemblies); the Norse-inspired "Grand Council"
+      is thin. Family I, the food words, is not read: it is WORDS CHECK 2's.
+    - (d) ENGINE STEP 12 CLOSED AT ITS LINE WITH THE CLASS BUILD NOT STARTED, as the ruling's last sentence allowed.
+      It pushed the table as ruled (`data/u9-class-ruled.md`, with a column that says which pairs enter: 614 of 2,967
+      producers move, "Milled timber" none, the air freight 3 to 6 in its 11) and A FIRST TIE MEASURE THAT IT NAMES AS
+      TOO NARROW: of the 206 pairs as ruled, 109 tie alone, 13 tie with companions, 84 were not found, AND IT NAMES
+      NONE OF THE 84 UNTIED. Its search took a ground only from a good's land list and not the ground that starts a
+      chain, so the Cooper and the Cobbler could not tie; it drew companions only from the gate words' houses; and it
+      counted four words of the made list as export entries, which they are not. FOR THE JOIN its STATE names the
+      seven live violations of the shrink-only inventory, each by file and all of one kind; the five reds, of which no
+      commit of the lane moved a stored figure; and the sawmill's site with a cure, named and not built.
+    - (e) NAMES BUILD 5 PUSHED `d6120f565a40`, ACCEPTED: the institution card's heading reads the door, handed the
+      settlement the card is handed; both pin lines moved as signed (N-38 point 5, N-41 point 5 (b)) with one dated
+      note; the scan's pending figure 17 to 16. Its diff is read whole by the chair: four files, one line of the
+      product. Red first on the old pin, 1 of 8; a plant red and out; the field is one ruled line and no other. Next
+      for it: the daily life batch (N-35 point 3 (b)).
+  - 2. THE COUNT: N-43 POINT 2 AMENDED BY NAME.
+    - (a) THE PACE N-43 POINT 2 RESTED ON RAN HIGH. It was read from sightings in different sessions' pages, which do
+      not mark the moment the meter moved. One session's own consecutive readings give a steadier pace, lower by about
+      a quarter. By that pace the set that ran until 14:34 UTC would have ended under the guard, and four of that set
+      have closed since.
+    - (b) RULED: THE READING SHOWS ROOM FOR ONE BUILDER NOW. ENGINE STEP 13 is seated when this entry is on the
+      record, the builder before the readers (N-41 point 10).
+    - (c) LISTS CHECK 2 AND WORDS CHECK 2 NO LONGER WAIT FOR 18:00 UTC. Each waits for a reading taken half an hour or
+      more after the seating before it, and is seated if that reading, by the pace measured since, shows room under
+      the guard: LISTS CHECK 2 first, since its brief is on the record.
+    - (d) The rest of N-43 point 2 stands: a builder's place too waits on a reading; a reader's helpers are part of
+      the count; at 18:00 UTC six run at most, chosen by about 17:00 UTC.
+    - (e) FOR LISTS CHECK 2, AMENDING ITS START FILE BY NAME, and its seating message names this point: (i) AT MOST
+      TWO HELPERS RUN AT ONE TIME, each on one list's leads, and a helper's searches count in the turn's; (ii) the
+      Greek-inspired women's list is closed and signed (N-43 point 10), so that its order's point 2 holds only what
+      its predecessor's RESUME PLAN still leaves; (iii) when it reaches the Germanic-inspired halves it reads the two
+      things N-43 points 4 (f) and 10 (f) name: the one English word among the second halves, and the joins of one
+      word twice.
+  - 3. ENGINE STEP 13 BRIEFED (`prompts/START-ENGINE-STEP-13.txt`, by pointer).
+    - (a) ITS ORDER: the tie widened first, a measure that changes no source and asks nothing, unless more than one
+      pair in five still does not tie, which is a STOP, because then the search or the tie as restated is at fault and
+      not the pairs; then the class build within N-43 point 5 (e)'s bounds; then the razed house, a commit of its own.
+    - (b) RULED WITH THE BRIEF: THE MAKERS' TABLE HOLDS EXPORT ENTRIES AND NOTHING ELSE. A word of the made list that
+      is not an export entry takes no row in it (the seat's predecessor names four such words). Those pairs are tabled
+      by name with their count, and the moves table is shown equal without them. A producer that hangs on one of them
+      is a STOP with the row.
+    - (c) For the razed house the brief adds one count: over the 720 births no producer should move, since a birth
+      holds no razed house; any other figure is a STOP.
+  - 4. THE NAMES' ROWS (NAMES ROWS BUILD 4, `c7423905f990`).
+    - (a) ACCEPTED: THE BINDING'S AMENDMENT (`6595f44ab8`; its diff read whole by the chair: three test-side files,
+      within the four bounds; the walkers' hits outside the names' three files 5429 before and after, the same digest)
+      AND THE MONASTERY FAMILY'S TWO ROWS (`87c864172e`: in Mesoamerican-inspired towns "Monastery or friary" prints
+      "Priests' school" and "Multiple monasteries" prints "Priests' schools", with the abbot's role word "the head
+      priest"; the field is 18 lines in 2 towns of that culture and none elsewhere).
+    - (b) ITS STOP RULED, AND THE FAULT IS THE CHAIR'S. N-41 point 4 (d)'s bound (3) was worded wider than its reason.
+      Its third case refused every name's own cell that names a thing, whatever its house, so the walker refused
+      "Major priests' schools", the very row whose wait the same point ended. THE REASON STANDS AND IS RESTATED: A
+      NAME NEVER ANSWERS FOR ITSELF, that is, a cell's own words give it no answer. But a name's cell is bound to its
+      row's stored house as a line is, and it prints only where that house stands. RULED: A NAME'S OWN CELL IS
+      ANSWERED FOR THE THING THE FACTS' OWN HOME SAYS STANDS WHERE ITS STORED HOUSE STANDS, AND BY NOTHING ELSE.
+      Signed in advance within these bounds: (1) test-side only, the binding's shared file and the walker's test, the
+      registers untouched and no row added; (2) the cell asks the facts' home about its own row's stored house alone,
+      exactly as a bound line does, never by the cell's own text and never by another row's house; (3) red first: the
+      third planted case becomes two, the cell that names a temple under "Monastery or friary" answered and the same
+      cell under the Opera house refused, and the plant that lets a cell answer by its own text still reds; (4) the
+      walkers' hits outside the names' three files equal before and after, the same digest, and inside the three
+      tabled before and after. Anything beyond is a STOP with the draft. Then "Major monasteries (5-10)" builds as
+      "Major priests' schools" and its wait ends by name.
+    - (c) THE WOMAN'S WORD AND THE SENIOR'S, RULED for the Mesoamerican-inspired alone. The seat found a woman who
+      heads a Priests' school printing "the head nun", with the honorific "Head Nun": no role word of the ruled table
+      covered her stored title. RULED: there the abbot and the senior abbot print "the head priest"; the abbess and
+      the senior abbess print "the head priestess"; their honorific cells print "Head Priest" and "Head Priestess"
+      where they print "Head Monk" and "Head Nun" today. The woman's word is the plain feminine of a ruled word. By
+      N-43 point 3 (f) it is a plain word that names the game's own office and claims nothing of the age, so it is
+      built without a reader; it is the owner's to strike. No other culture's cell moves, and the seat counts it. If
+      the role words' leaf cannot carry a woman's form by its data and one reader of it, that is a STOP with the
+      draft.
+    - (d) ITS ORDER, by what its context allows (it reports about 260,000): the courts' amendment (N-43 point 3 (a)),
+      a commit of its own; the row of (b) with the binding's change; the words of (c); the twins' proposal as far as
+      it goes. A successor is owed a brief.
+  - 5. THE OWNER IS SHOWN, with no question, and may strike any of it: "the head priestess" and the two honorifics of
+    point 4 (c); the count's amendment of point 2; the reading's "Magistrate" where the chair's "First Senator" did
+    not stand, which is ruled with family C's table.
+  - 6. OWED BY THE CHAIR, beyond N-43 point 12: family C's table read whole and ruled with its addendum, then the
+    cross-table's order; the briefs of a successor for NAMES ROWS BUILD 4, of NAME FORMS BUILD 5 and of WORDS CHECK 2;
+    a reading before each seating.
