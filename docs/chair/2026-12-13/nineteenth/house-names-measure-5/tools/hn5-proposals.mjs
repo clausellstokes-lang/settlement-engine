@@ -174,7 +174,7 @@ export const LATIN = Object.freeze({
   'Palace/government complex': NEW('Palace', 'the word is Rome\'s own: the Palatium on the Palatine hill, where the ruler\'s house and its bureaux stood; "government complex" is a later age\'s'),
   ...fam(['Courthouse', 'Multiple courthouses', 'Multiple court buildings'], NOWORD('Rome\'s courts sat in the basilica on the forum, a word that now reads as a church; "courthouse" says it. ' + R.vitruvius)),
   ...fam(['Small prison/stocks', 'Large prison', 'Massive prison'], SAME('the prison (carcer) was Rome\'s, though its law held a prison for custody and not for punishment (' + R.digest + ' 48.19.8.9); the plain words translate it')),
-  'Workhouse': RULED(null, 'N-12 point 4 (d): the six keep "Workhouse". JUDGED WRONG FOR THIS WORLD: the workhouse is one country\'s poor-law house of a later age, and Rome had none; the five\'s "Labour house" would read as true here'),
+  'Workhouse': RULED('Labour house', 'N-22 point 3 (b): N-12 point 4 (d) amended for this culture, as this reader judged it (the workhouse is one country\'s poor-law house of a later age); the five\'s word'),
   ...fam(['Great library'], SAME('the public library (bibliotheca) was Rome\'s; the plain word translates it')),
   // DEFENSE
   ...fam(['Palisade', 'Palisade or earthworks', 'Town walls', 'City walls and gates', 'Massive walls and fortifications', 'Gates (if walled)'], SAME('the stakes and rampart (vallum), the walls (murus) and the gates (portae) were Rome\'s; the plain words translate them')),
@@ -193,7 +193,7 @@ export const LATIN = Object.freeze({
   ...fam(['Local fence', 'Fence (word of mouth)', 'Outlaw shelter', 'Bandit affiliate', 'Smuggling waypoint', 'Smuggling operation', 'Smuggling network', 'Street gang', 'Multiple criminal factions', 'Front businesses', 'Underground network', 'Black market', 'Black market bazaar', 'Contract killer', 'Human trafficking network'], SAME('the receiver of stolen goods, the bandits (latrones), the smugglers, the street gangs and the dagger-men (sicarii) were Rome\'s; the plain words say them ("bazaar" is general English here)')),
   ...fam(['Kidnapping ring'], NOWORD('the plagiarii, who seized the free and sold them as slaves, Rome\'s own crime (plagium, ' + R.digest + ' 48.15); the word now means another thing in English')),
   ...fam(["Thieves' guild chapter", "Thieves' guild (powerful)", "Assassins' guild", 'Underground city', 'Whisper market'], GAME('the game\'s own houses of crime; no word of this world says them better')),
-  'Rookery': RULED(null, 'N-12 point 4 (d): the six keep "Rookery". JUDGED WRONG FOR THIS WORLD: the word is English (a colony of rooks, and a slum\'s slang); Rome sent messages by pigeons from its dovecotes (' + R.pliny + ' 10.110); the five\'s "Message loft" would read true'),
+  'Rookery': RULED('Message loft', 'N-22 point 3 (b): amended for this culture, as this reader judged it (the word is English; Rome sent messages by pigeon, ' + R.pliny + ' 10.110); the five\'s word'),
   // ENTERTAINMENT
   ...fam(['Village musician', 'Traveling performers', 'Theaters', 'Multiple theaters'], SAME('the piper (tibicen), the mimes and acrobats, and the theatre (theatrum, its own word) were Rome\'s')),
   'Opera house': NEW('Hall of music', 'opera is a later age\'s (Italy, about 1600); Rome\'s roofed hall for music and recitation was the odeum, a word that reads as a cinema at many tables; the five\'s word (N-12 point 4 (d))'),
@@ -202,7 +202,7 @@ export const LATIN = Object.freeze({
   'Brothel (red light district)': NEW('Brothels', 'the brothels (lupanaria) of a city; "red light district" is a phrase of the late nineteenth century (N-20 point 11 (f))'),
   'Red light district': NEW('Brothel quarter', 'the quarter of brothels (Rome\'s Subura was one); "red light district" is a phrase of the late nineteenth century (N-20 point 11 (f))'),
   'Gladiatorial school': RULED(null, `${N12}: as today, its own (the ludus). Judged right`),
-  'Colosseum/arena': RULED(null, `${N12}: as today, its own. JUDGED PARTLY WRONG: "Colosseum" is one building's later byname (the Flavian amphitheatre in Rome); this world's own word for every such house is "Amphitheatre", which a table knows`),
+  'Colosseum/arena': RULED('Amphitheatre', 'N-22 point 3 (b): N-12 point 4 (a) amended for this culture, as this reader judged it: "Colosseum" is one building\'s later byname (the Flavian amphitheatre in Rome)'),
 });
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -529,6 +529,8 @@ export const FACES = Object.freeze({
     'the mayor': face('the first magistrate', 'follows its house, Magistrates and council: Rome\'s town had no mayor'),
     "the hospital's master": face('the chief physician', 'follows its house, the healing temple: the chief physician (archiatros) of the sick'),
     'the cartographer': face('the surveyor', "follows its house, Surveyor's workshop"),
+    'the workhouse master': face('the labour-house master', 'follows its ruled house, Labour house (N-22 point 3 (b)); the five\'s word'),
+    'the rookery boss': face('the loft boss', 'follows its ruled house, Message loft (N-22 point 3 (b)); the five\'s word'),
   }),
   greek: Object.freeze({
     'the alewife': face('the wine seller', 'follows its ruled house, Wine house (N-11 point 5 (a): a face follows its house)'),
@@ -576,6 +578,9 @@ export const LINE_WORDS = Object.freeze({
     [/^Opera house$/, /\b(opera|impresario)\b/i, '"the hall of music", "the master of the hall"'],
     [/^Professional city watch$/, /\b(constables?|officers?)\b/i, '"watchmen" (where the line names the watch\'s men)'],
     [/^(Red light district|Brothel \(red light district\))$/, /\bred[- ]light\b/i, '"brothel quarter", "brothels"'],
+    [/^Workhouse$/, /\bworkhouses?\b/i, '"the labour house"'],
+    [/^Rookery$/, /\brook\w*\b/i, '"the loft", "the loft boss"'],
+    [/^Colosseum\/arena$/, /\bcolosseum\b/i, '"the amphitheatre"'],
   ]),
   greek: Object.freeze([
     [/^(Access to parish church|Parish church|Parish churches|Cathedral|Great cathedral)/, /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i, "the gate's leaf (N-12 point 4 (c)): temple, priest, offerings"],

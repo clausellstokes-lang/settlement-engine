@@ -14,7 +14,7 @@ here. Every proposed word is a wording under the owner's veto.
 
 | culture | NEW cells, by shelf | RULED | SAME | NOWORD | NOCOUNTER | GAME | STAPLE | faces NEW | collisions | towns where a new name stands |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Latin-inspired | 21: Government 3, Infrastructure 5, Economy 3, Defense 2, Entertainment 3, Crafts 2, Religious 3 | 18 (12 rename, 6 keep) | 168 | 26 | 10 | 35 | 4 | 9 | exit 0 | 27 of 63 (a ruled or new name: 58 of 63) |
+| Latin-inspired | 21: Government 3, Infrastructure 5, Economy 3, Defense 2, Entertainment 3, Crafts 2, Religious 3 | 18 (15 rename, 3 keep; three by N-22 point 3 (b)) | 168 | 26 | 10 | 35 | 4 | 11 | exit 0 | 27 of 63 (a ruled or new name: 58 of 63) |
 | Greek-inspired | 13: Government 1, Infrastructure 2, Economy 2, Defense 2, Entertainment 3, Religious 3 | 18 (14 rename, 4 keep) | 187 | 14 | 11 | 35 | 4 | 9 | exit 0 | 34 of 67 (a ruled or new name: 67 of 67) |
 | Slavic-inspired | 13: Government 2, Infrastructure 2, Economy 3, Defense 3, Entertainment 3 | 18 (3 rename, 15 keep; the church's five rungs carry a PROPOSAL FOR THE OWNER) | 190 | 16 | 6 | 35 | 4 | 5 | exit 0 | 23 of 64 |
 
@@ -90,9 +90,9 @@ medieval heir's, and this world reads as Rome; the five's word).
 | Market square; Multiple market squares | Forum; Forums | RIGHT |
 | Bardic college | College of music | RIGHT |
 | Gladiatorial school | as today, its own | RIGHT (the ludus) |
-| Colosseum/arena | as today, its own | PARTLY WRONG: "Colosseum" is one building's later byname (the Flavian amphitheatre in Rome); this world's word for every such house is "Amphitheatre", which a table knows |
-| Workhouse | as today (N-12 point 4 (d): the six keep it) | WRONG FOR THIS WORLD: one country's poor-law house of a later age; Rome had none; the five's "Labour house" reads as true here |
-| Rookery | as today (N-12 point 4 (d)) | WRONG FOR THIS WORLD: the word is English (a rooks' colony, a slum's slang); Rome sent messages by pigeons from its dovecotes (Pliny the Elder, Natural History 10.110: RECALLED); the five's "Message loft" reads true |
+| Colosseum/arena | as today, its own; NOW "Amphitheatre" (N-22 point 3 (b)) | PARTLY WRONG: "Colosseum" is one building's later byname (the Flavian amphitheatre in Rome); this world's word for every such house is "Amphitheatre", which a table knows |
+| Workhouse | as today (N-12 point 4 (d)); NOW "Labour house" (N-22 point 3 (b)) | WRONG FOR THIS WORLD: one country's poor-law house of a later age; Rome had none; the five's "Labour house" reads as true here |
+| Rookery | as today (N-12 point 4 (d)); NOW "Message loft" (N-22 point 3 (b)) | WRONG FOR THIS WORLD: the word is English (a rooks' colony, a slum's slang); Rome sent messages by pigeons from its dovecotes (Pliny the Elder, Natural History 10.110: RECALLED); the five's "Message loft" reads true |
 
 ### THE CELLS KEPT, BY SHELF AND RULE (`hn5-table.mjs`)
 
@@ -142,7 +142,7 @@ tables); "Market day" (the eight-day nundinae: the seven-day week was Rome's by 
 
 ### THE COLLISIONS' RUN
 
-`hn5-collisions.mjs` over the Latin table, exit 0: 33 houses print a new name (21 NEW, 12 RULED renames; the cell column, as the first reader's, puts TODAY beside a RULED cell that keeps today's name, a correction made at push 4); no two
+`hn5-collisions.mjs` over the Latin table, exit 0: 36 houses print a new name (21 NEW, 15 RULED renames, three of them by N-22 point 3 (b); the cell column, as the first reader's, puts TODAY beside a RULED cell that keeps today's name, a correction made at push 4); no two
 houses of one tier block print one name, on the shown name or the label; no printed name equals another house's key or
 label, a services key or a service's name; no two faces of one tier print one title, and no proposed title is another
 registry face's. A-to-Z: 25 houses move letter; a search for an old word ("hospital", "mayor", "opera", "coaching",
@@ -497,3 +497,19 @@ impresario 4; the doge 0.
 | the impresario | Impresario | Master of the Hall | Hall of music |
 | the horse-coper | Horse-Coper | Horse-Dealer | the five's word |
 | the musician; the lord's appointee; the steward | Minstrel; Bailiff; Seneschal in the pool | Musician; Lord's Agent; Steward | the five's |
+
+## THE RECORD READ BEFORE THE CLOSE: N-22 (written 08:59 UTC), WHAT BINDS THIS SEAT, JUDGED
+
+- **Point 3, THE LATIN-INSPIRED HOUSES RULED.** (a) The nineteen names and nine faces accepted as tabled: the two
+  brothel rows of N-20 point 11 (f), tabled after push 2, wait on the chair's word with the Greek-inspired (its point 9
+  (b) counts the Latin at 21). (b) Three earlier cells follow this reader: "Amphitheatre", "Labour house", "Message
+  loft". BUILT INTO TABLE-2 at the close, as a ruling found on the record binds (COMMON point 12): the three cells RULED
+  with those names, and the two faces that follow them, as the five print them: the workhouse master "the labour-house
+  master", the rookery boss "the loft boss" (Latin faces NEW now 11). The collisions exit 0; no line of the three houses
+  carries its old word. THEIR WEIGHT (`hn5-scan.mjs`, the close's run): Labour house 12 towns (town 1, city 6,
+  metropolis 5), Message loft 6 (city 5, metropolis 1), Amphitheatre 5 (metropolis 5); the faces 12 and 6. The Latin
+  towns holding a renamed house stay 58 of 63. JUDGED RIGHT.
+- **Point 4, the Slavic-inspired church's words go in only if the owner takes the Germanic-inspired ones, and then by
+  that culture's reader's judgement.** This reader's judgement is given in the Slavic section: "Church", "Churches",
+  "Access to a church" for the five rungs; the cathedral's two rungs keep "Great temple" and "Grand temple". JUDGED RIGHT.
+- **Point 9 (b)**: the Greek-inspired table read by message, not yet ruled. Nothing in it binds this seat further.

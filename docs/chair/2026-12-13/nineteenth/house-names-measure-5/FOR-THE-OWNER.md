@@ -65,8 +65,8 @@ the castellan "the keeper of the citadel", as in the five cultures already decid
 - *Prefecture* for the lord's appointee and the noble governor: the watch and the garrison commanders are already
   styled "Prefect", and a second prefect would muddle the cards.
 - *Procurator* for the lord's appointee: most players would need it explained.
-- *Colosseum* and *Workhouse* and *Rookery*: these were decided earlier and stay, but this reader thinks
-  "Amphitheatre", "Labour house" and "Message loft" would read truer in a Roman town. One word from you changes them.
+- *Colosseum*, *Workhouse* and *Rookery*: decided earlier; the chair has since taken this reader's word for the Latin
+  towns (N-22): they print "Amphitheatre", "Labour house" and "Message loft".
 - No monasteries in a Roman world: Rome had priestly colleges and brotherhoods, but no monks. The monastery keeps its
   plain name ("Monastic house") because no house is ever taken away from a culture.
 
