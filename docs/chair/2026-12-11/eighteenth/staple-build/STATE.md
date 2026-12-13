@@ -124,7 +124,7 @@ git rev-parse HEAD at seating: f30228c5e30443daaa6b00cc604be76c381753c4
   label in 55); `fortuneLawFortune` amended at its recompute (`e1304ae27`), green 12 of 12. No golden taken again; no
   holder pinned again; no stored key added.
 
-## RESUME PLAN (STAPLE BUILD 6, written at its close, 09:40 UTC)
+## RESUME PLAN (STAPLE BUILD 6, written at its close, 09:31 UTC)
 
 A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-6.txt` on the record (its ORDER), this section, and
 STAPLE BUILD 5's RESUME PLAN below (its points 1, 4 and 5 stand). FIRST read the record: N-21 point 4, N-25 (the
