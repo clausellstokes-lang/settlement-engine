@@ -156,7 +156,10 @@ describe('unit 2: the seam read through the door (`institutionDisplayNameShown.j
   });
 
   test('a house with no row prints exactly what the seam prints today, in every culture: the label, or the display name with its brackets', () => {
-    for (const name of ['Merchant guilds (15-40)', 'Parish churches (2-5)', 'Inn (multiple)', 'Cathedral (10,000+ only)', 'Stormwatch Keep']) {
+    // 2026-12-13, NAMES ROWS BUILD 3, by the chair's ruling N-38 (on N-36 point 2 (c)): the sample 'Parish churches (2-5)'
+    // swapped for 'Carpenters (5-15)', since the ruled row of N-36 point 2 (c) gives that rung a row in the South-Asian-inspired.
+    // The case's property is unchanged; only its sample. A sample a ruled row makes stale is swapped by that row's builder.
+    for (const name of ['Merchant guilds (15-40)', 'Carpenters (5-15)', 'Inn (multiple)', 'Cathedral (10,000+ only)', 'Stormwatch Keep']) {
       for (const record of Object.values(RECORDS)) {
         expect(institutionHouseLabelShownIn(name, record)).toBe(institutionHouseLabel(name));
         expect(institutionDisplayNameShownIn(name, record)).toBe(institutionDisplayName(name));
