@@ -29,7 +29,10 @@ own births, and `st1s-` 24); Arabic 126 (banked 60, `ar1r-` 42, ASIAN MEASURE 1'
 | STEPPE (2) coherence | Its world prints (`cm-promises.mjs`): caravans 111 towns, leather 109, horses 102, mounted men and musters 68, felt and felt tents 49, falcons 36, the relay post 27; what the profile promises and never prints: fermented mare's milk as a drink (only as a ritual good, 6), cairns 0, the games 0, the military following 0. What sits wrong: the mill in 148, the Bakers 51, pork at the butcher (ASIAN MEASURE 1's 39). THE NAMES (`cm-naming.mjs`, 4,500 people): 1,708 (38%) bear a twentieth-century Mongolian given name ("Enkhbold", "Otgontuya") beside a medieval clan's, in 123 of 148 towns; 883 carry a whole people's or a later nation's name as a surname (Kazakh, Uzbek, Tatar, Kalmyk), 471 a city's (Bukhara), 471 a dynasty's (Seljuk, Mughal); 864 a great khan's name (Chinggis, Khubilai); 203 a name of the wrong sex (Güyük, Üljeytü, Khurelbaatar on women; Börte, Höelün on men); one name in two or three spellings (Qonggirad, Ongirad, Önggirad). No title is a slur. THE OFFICES: Mongol and Turkic, the list's own world, and they fit; "Khan" and "Khatun" print for a holding's lord in 25 towns, the sovereign's own word. THE DEMAND TABLE: "Undeclared slaves" (latent) and "Carved bone idols" (2 towns) to weigh. |
 | STEPPE (4) what is shared | The same blind writers as the Mesoamerican (the church, the estate, the bread and mill rows, the butcher); its own data: the naming list, the lord's honorific, two dead keywords, the demand rows. |
 | STEPPE (5) the units | It joins C-1 (two more church writers), C-2 (its draft line stands), C-3, C-4 (the lord's word alone), C-5 (the naming list, the largest Steppe unit), C-6, C-7 (ASIAN MEASURE 1's F-1 to F-3), C-8 (two demand goods), C-9. |
-| ARABIC (1), (2), (4), (5) | open |
+| ARABIC (1) parity and leaks | PARITY (`sa-parity.mjs`, `sa-bias-reach.mjs`): 10 of 17 profile lines print with no condition (none of its faith or defence lines); names 111, 87, 68; office table 7 families, 9 words; 13 honorifics (9 its own, the most); every bias keyword reaches a catalogue name. LEAKS over 126, banked 60 (`am-leaks.mjs`; the food figures stand from ASIAN MEASURE 1): the church after U1 64 towns (215 lines: U1b's 43, U1c's list 37, one writer more); Europe's estate words 66 (379 lines: the castellan 32, the manor 23, serfs 7); "Lord Burgomaster" 4; no other culture's personal name; a living faith's own words (mosque, minaret, the call to prayer, its holy book) 0 (`cm-leaks-extra.mjs`). |
+| ARABIC (2) coherence | Its world prints widely (`cm-promises.mjs`): courtyards and water points 126 of 126, hospitality 109, caravans 97, endowments 85, contracts 78, calligraphy, prayer rugs and incense 77, brokerage 63, spices 62, pilgrims 49, schools and libraries 43, judges 38, bathhouses 30; never outside its sentences: arcades and covered lanes, latticed windows, mounted patrols, flatbread. THE NAMES (`cm-naming.mjs`, 3,301 people): THE TOWN NAMES are the defect: 28 of its 30 suffixes are Persian (12), South Asian (13: pur, nagar, mandi, chowk) or English (fort, haven, oasis), so 120 of 126 town names join an Arabic prefix to another world's ending ("Nahrhaven", "Burjpatan", "Nahrmandi"); 250 people bear a NAME OF GOD of a living faith as a bare family name (al-Rahman, al-Jabbar), four of a thorp's eight surnames; 827 a famous scholar's name (ibn Sina, al-Ghazali); 100 a South Asian or Persian given name (Vidha, Tabassum); A MODERN SLUR: one surname, `namingData.js` `arabic.surnames` index 28, a modern sect's label reckoned a slur by those it names, 49 people in 32 towns. THE OFFICES fit; the priest's honorific "Imam" (20 towns) is a living faith's own title. |
+| ARABIC (4) what is shared | The same blind writers, with one church writer more (`conflictIssues.js:180`); its own data: the naming list (the town suffixes above all), the priest's honorific, two demand goods ("Rare earths", "hardtack"). |
+| ARABIC (5) the units | It joins C-1, C-2 (its draft line stands), C-3, C-4 (the priest's word alone), C-5 (the town suffixes, the slur and the names of God first), C-7 (F-2, F-3), C-8, C-9; C-6 has nothing for it. |
 
 ## MESOAMERICAN-INSPIRED (`mesoamerican`), READ WHOLE
 
@@ -322,6 +325,60 @@ food rows, the butcher's line), with two church writers more: `economicState.js:
 lord's honorific (`faceHonorifics.js`), the keywords `horse` and `pasture` (`cultureProfiles.js`), three demand goods
 (`demandProfile.js`).
 
+## ARABIC-INSPIRED (`arabic`), READ WHOLE
+
+The profile (`src/data/cultureProfiles.js:187-230`): "Courtyard houses, waterworks, endowed institutions and caravan
+trade." The naming list (`src/data/namingData.js:1174-1542`): "Middle Eastern/North African influenced." Its food and
+staple stand from ASIAN MEASURE 1 (bread is this world's own; the loaf-and-ale table, pork at the butcher in 32 of 102,
+the manor's mill law and the vintner are the leaks).
+
+**(1)** Parity (`sa-parity.mjs`, `sa-bias-reach.mjs`): profile lines with no condition 10 of 17 (sacred life 0 of 2,
+defence 0 of 2); male, female, surnames 111, 87, 68; office families 7, cells 2, 2, 4, 6, 7, 7, words 9; honorifics 13
+(9 its own); the keywords `caravan`, `market`, `water`, `bath`, `library` all reach names. Leaks over the 126 (banked 60)
+(`am-leaks.mjs --families=church,estate,title,name`, `am-church-left.mjs`, `cm-leaks-extra.mjs`): church 64 towns (30),
+215 lines (118): U1b's residue 43 towns, 142 lines; U1c's list 37 and 65, with one writer no list names, "The tithe
+collector has been keeping two sets of accounts" (`conflictIssues.js:180`, the sibling of EA-1's line 179); U1's
+surface 1; STAYS 3. Estate 66 (31), 379 lines (171): the castellan 32, the manor 23, serfs 7, the castle 4, the reeve 3,
+the ducal government 3. Title: "Lord Burgomaster" 4 towns (3), 39 lines. Names: none of another culture (the reader's two
+hits, "Pilgrim" and "Wali", are this culture's own words). A living faith's own words: 0 of 126.
+
+**(2)** Over the 126 (`cm-promises.mjs`, outside the profile's sentences): courtyards 126, water points and fountains
+126, hospitality 109, caravans 97, endowments 85, contracts 78, calligraphy, prayer rugs and incense 77, gates 71,
+brokerage and credit 63, spices 62, mediation 53, warehouses 52, pilgrims 49, towers and citadels 48, schools and
+libraries 43, judges 38, bathhouses 30, dates 22, pulses 19, shrines 18. Promised and printed only inside its sentences:
+arcades and covered lanes 0 (84 inside), latticed windows 0 (36), inspected weights 1 (25), mounted patrols 0 (30),
+flatbread 0. The roster: the mill 126 of 126, the Bakers 43, the brewery 43, the vintner 31, the butcher 43.
+- **The names** (`cm-naming.mjs`):
+  - THE TOWN NAMES: the prefixes are Arabic (Wadi, Qasr, Bab-al-, Ras), but of the 30 suffixes only qala and ziyarat
+    are; 12 are Persian (abad, istan, shahr, darya, deh, karez), 13 South Asian (pur, nagar, mahal, ganj, kot, mandi,
+    patan, qila, khel, chowk, mela, nala, para) and 3 English (fort, haven, oasis). So 120 of 126 town names join two
+    worlds ("Nahrhaven", "Burjpatan", "Raasmahal", "Jabalistan"), and 23 end in a word that is no place-word (istan, mela
+    "fair", chowk "square", para "neighbourhood"). The prefixes repeat in two spellings (Khan and Khān, Qaryat and
+    Qaryah, Ras and Raas); "Markaz" is a modern administrative word.
+  - A NAME OF GOD WORN BARE AS A FAMILY NAME: al-Rahman, al-Jabbar, al-Qadir, al-Aziz are names of God in a living faith,
+    borne by men only with "servant of" before them; four of the eight surnames a thorp draws: 250 people in 90 towns.
+    A respect question, named for the owner as the beef line was for South Asia.
+  - A MODERN SLUR: `namingData.js`, `arabic.surnames`, index 28 (between al-Tusi and al-Yamani), a modern sect's label
+    that those it names reckon a slur: 49 people in 32 towns. Not repeated here.
+  - A FAMOUS SCHOLAR'S OR TRAVELLER'S NAME as a family name (ibn Sina, ibn Rushd, ibn Battuta, al-Ghazali, al-Farabi):
+    827 people in 76 towns; plausibility, the owner's to weigh. Half a name worn alone (al-Din, al-Dawla): 114. A
+    dynasty's or the Prophet's tribe's name (al-Umayyad, al-Qurashi): 54.
+  - ANOTHER WORLD'S GIVEN NAMES: Vidha (Sanskrit), Tabassum, Kausar, Uzma, Akhtar, Ghulam (as South Asia uses them): 100
+    people in 51 towns; French spellings (Chakib, Hicham, Daoud) 39; one name in two or three spellings (Daud, Dawud,
+    Daoud; Samir and Sameer; Zayd and Zaid; Mariam and Maryam): 377 people. 151 people (5%) carry two languages.
+  - THE TITLES: council "Wali" is a governor; tax collector "Amildar" is South Asia's usage; archmage "Archsahir" an
+    English and Arabic coinage; smuggler "Muharrib" a modern word; "Sahir" twice. None of these prints.
+- **The offices** (`cultureOfficeTitles.js:159-167`, `faceHonorifics.js:289-305`): Sheikh, Emir, Sultan, Wali, Mukhtar,
+  Ra'is, Shahbandar, Qaid, Amir al-Juyush: one register, the list's own world: they fit. What prints: Qaid for the
+  garrison commander (43 towns), Emir and Emira for the lord (19), Wali (5), Sheikh (4), and "Imam" for the priest and
+  the elder priest (20 towns): a living faith's own title, where N-8 point 4 (e) asks a plain word and the office table's
+  own law refuses a living faith's sacred title. Candidate: "Priest", in the register of the bishop's "Chief Priest".
+- **The demand table** (`demandProfile.js`): "Rare earths and pigments" (a modern chemistry term) and "Salted provisions
+  and hardtack" (a European ship's biscuit) to weigh; the criminal row reads true.
+
+**(4)** The leaks are the blind writers already named, with `conflictIssues.js:180`; the culture's own data is the
+naming list, the priest's honorific and two demand goods.
+
 ## (5) THE PROPOSAL: UNITS IN ORDER FOR A CULTURES' BUILDER
 
 Built once for every culture, by table (N-8 point 6 (b)): each mechanism keyed by culture from its first commit, each
@@ -336,21 +393,23 @@ Arabic rows join as each culture closes.
    at print with the layout lines), `npcStructureVariants.js:238`, `npcData.js:1935, 1963`, `institutionServices.js:47`
    ("Tithe and dues"). Moves in the Mesoamerican 121: 36 towns and 60 lines, of them 6 towns and 12 lines by the five new
    writers. STEPPE: two writers more, `economicState.js:241` (and `incomeLineSiblings.js:80`) and `rulingStructure.js:585`;
-   moves 49 towns and 83 lines of the 148, the U1b residue's 56 apart.
+   moves 49 towns and 83 lines of the 148, the U1b residue's 56 apart. ARABIC: `conflictIssues.js:180` more; 37 towns.
 2. **C-2, THE MEAT LINE.** U2 on the South Asian lane. The Mesoamerican line stands as drafted. Moves 41 of 121
-   (banked 23 of 55). STEPPE: "Mutton, horse and goat." stands (ASIAN MEASURE 1's F-1, 39 of 124).
+   (banked 23 of 55). STEPPE: "Mutton, horse and goat." stands (ASIAN MEASURE 1's F-1, 39 of 124). ARABIC: "Mutton,
+   goat, fowl." stands (32 of 102).
 3. **C-3, THE ESTATE AND GOVERNMENT WORDS.** The South Asian U3, keyed by culture (N-8 point 8 (c)), with three writers
    EA-3 did not list: "Elected Reeve" (`rulingStructure.js:120, 172`), the council's aldermen line (`:336`), the hill
    city's "castle district" (`spatialGenerator.js:285`). The Mesoamerican key prints through it only once C-4's words
    are ruled. Moves the estate family's 71 towns (banked 36), less the manor's mill, which goes with C-7. STEPPE: 85
-   of 148 (banked 50), through its present office words, which fit.
+   of 148 (banked 50), through its present office words, which fit. ARABIC: 66 of 126 (banked 31), and "Lord
+   Burgomaster" 4.
 4. **C-4, THE OFFICE AND HONORIFIC TABLE.** ASIAN MEASURE 1's EA-4, for this key: one register for the whole key, as
    N-8 point 7 (c) ruled for East Asia, because the key blends three languages' worlds and its people are named in
    Maya while its offices are Nahuatl. Candidate plain words for the chair's list: the ruler, the great ruler, the
    tribute steward, the ward head, the elders, the war captain, the priest; the abbot's "Head Monk" and "Head Nun" as
    the head of the temple's house. `cultureOfficeTitles.js` and `faceHonorifics.js` (U1 changed the second: after U1b).
    STEPPE: the table stands; the lord's honorific alone moves, from the sovereign's "Khan" and "Khatun" to Beg and
-   Begim or Noyan (25 towns).
+   Begim or Noyan (25 towns). ARABIC: the table stands; the priest's "Imam" (20 towns) goes to a plain word.
 5. **C-5, THE NAMING LIST.** Its own data, ASIAN MEASURE 1's EA-5 for this key. MEASURED FIRST, as N-8 point 7 (d)
    asks for East Asia, and here already in part: a one-block draw cannot be made of today's list, because its Nahuatl
    block holds no sound surname (its four are a people's name, a class word, an epithet and a Spanish fruit name) and
@@ -366,6 +425,9 @@ Arabic rows join as each culture closes.
    held to what a surname can be (clans, and a people only as a clan of it); one spelling per name; the 7 wrong-sex
    names moved to their own list; the 3 titles and plurals out; the 4 foreign town prefixes and 6 non-place suffixes;
    the 9 latent titles given their right words. Its blocks are one language's world, so no one-block draw is needed.
+   ARABIC, FIRST OF ALL: the slur at index 28 removed outright, as U4 removes South Asia's; the four names of God out
+   of the surnames; the 28 suffixes of other worlds replaced by Arabic place-words (a town's halves then share one
+   world in 120 of 126); the 6 South Asian or Persian given names and the duplicate spellings; the four latent titles.
 6. **C-6, THE PROFILE'S KEYWORDS.** EA-6 (a) for this key: `temple` read against the houses of worship, `reservoir`
    against the water works, `garden` and `causeway` named dead (no house holds either). Moves rosters of new births,
    named red, the chair's to sign. `cultureProfiles.js`, after the South Asian U5. STEPPE: `horse` read against the
@@ -377,10 +439,11 @@ Arabic rows join as each culture closes.
    by culture, the manor's mill and the home-grinding line held to the six European cultures (E-150 point 3 (b) U6,
    widened). Moves the bread family's 121 of 121 (banked 55); measured exactly once the readers exist. STEPPE: ASIAN
    MEASURE 1's F-2 and F-3 as written (its word table's Steppe column), the profile's fermented drink where ale prints.
+   ARABIC: F-2 and F-3 as written (its Arabic column: the mill stays, the loaf, ale and the manor's mill law go).
 8. **C-8, THE DEMAND ROW.** `demandProfile.js:56`, "Obsidian for sacrifice": a candidate in the register of the
    others' goods, "Obsidian blades for offerings", old beside new for the owner. Latent today: moves nothing printed in
    the 121. STEPPE: "Undeclared slaves" (latent), "Carved bone idols" (2 towns), "Felt for yurt-shrines" (16), with the
-   candidates of its (2).
+   candidates of its (2). ARABIC: "Rare earths and pigments", "Salted provisions and hardtack".
 9. **C-9, THE OWNER'S PICTURES** of a Mesoamerican city and town, old beside new, as the South Asian U7.
 
 **WHERE THE UNITS MEET OTHER LANES.** C-1, C-2 and C-3 are SOUTH ASIAN BUILD 2's units (U1c, U2, U3). C-4, C-5, C-6

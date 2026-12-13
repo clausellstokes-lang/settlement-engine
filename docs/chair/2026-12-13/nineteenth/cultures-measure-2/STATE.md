@@ -17,7 +17,7 @@
   start file (its HOW YOU WORK binds this seat).
 - **This base and ASIAN MEASURE 1's base `201d400cd7` differ in docs alone** (`git diff --name-only`, nothing outside
   `docs/`), so a birth here is the birth there.
-- **Written:** 04:30 UTC on 2026-12-13 (begun); 04:41 UTC (the Mesoamerican-inspired culture closed); 04:50 UTC (the Steppe-inspired culture closed).
+- **Written:** 04:30 UTC on 2026-12-13 (begun); 04:41 UTC (the Mesoamerican-inspired culture closed); 04:50 UTC (the Steppe-inspired culture closed); 04:56 UTC (the Arabic-inspired culture closed; the measure READ).
 
 ## THE MEASURE'S SHAPE
 
@@ -41,7 +41,10 @@
 | the record read at `1d91bae553` (04:42 UTC) | N-10 names this seat only to record its seating (04:21 UTC); nothing rules on its work |
 | steppe readers | run 04:42 to 04:47 UTC, every exit 0: `am-leaks.mjs` (`--families=church,estate,title,dairy,name`, all and banked), `am-church-left.mjs`, `cm-leaks-extra.mjs` (faith, modern: 0), `cm-naming.mjs` (148 births), `cm-promises.mjs` |
 | steppe (1), (2), (4), (5) | CLOSED in `REPORT.md`, 04:50 UTC (its food and staple stand from ASIAN MEASURE 1) |
-| arabic | open |
+| push 3 `3abce1d404` (the Steppe close) | landed 04:50 UTC, hook exit 0; the remote equal to the head; the chair told at 04:50 UTC (a message that asks nothing) |
+| arabic readers | run 04:46 to 04:53 UTC, every exit 0: `am-leaks.mjs` (`--families=church,estate,title,name`, all and banked), `am-church-left.mjs`, `cm-leaks-extra.mjs` (faith, modern: 0), `cm-promises.mjs`, `cm-naming.mjs` (126 births; run three times as two slips of its Arabic table were cured: the surnames placed in their block, a two-word surname taken whole; the figures in the report are the third run's) |
+| arabic (1), (2), (4), (5) | CLOSED in `REPORT.md`, 04:56 UTC |
+| the three cultures | READ: the one table holds every culture and question |
 
 ## FOR THE OWNER'S SIGNING
 
@@ -49,16 +52,25 @@ Nothing: a reader signs nothing and moves no figure.
 
 ## FINDINGS SENT BY MESSAGE ONLY
 
-None.
+None. One defect is a modern slur (`namingData.js`, `arabic.surnames` index 28): the report names it by file and index
+alone, as the start file asks; it is no way to see a thing a page withholds, so it went in the report and not by message.
+
+## OPTIONAL FOLLOW-UPS, NOT DONE
+
+- The six European-inspired cultures read for the same defects (N-8 point 9 names a third reader for them).
+- The naming list's figures split banked and fresh, and the hybrids by tier for the Steppe and Arabic lists.
+- The Mesoamerican word table's candidates measured against the staple's U6 readers once they exist.
 
 ## RESUME PLAN
 
-From the repository root on this branch: `npm ci`; read COMMON-NINETEENTH and the start file on the record (`git fetch
-origin lane/chair-2026-11-08`, then `git show FETCH_HEAD:<path>`), then the record's entries newer than N-9 that name
-this seat. Scratch stands outside the repository (`<s>` below). Then:
+Nothing is left of the start file's questions for the three cultures. A successor that must re-take a figure starts
+alone from this file. From the repository root on this branch: `npm ci`; read COMMON-NINETEENTH and the start file on
+the record (`git fetch origin lane/chair-2026-11-08`, then `git show FETCH_HEAD:<path>`), then the record's entries newer
+than N-10 that name this seat. Scratch stands outside the repository (`<s>` below). Then:
 1. `node docs/chair/2026-12-11/eighteenth/south-asian-measure/tools/sa-corpus-scan.mjs <s>/r2-scan.json` (two minutes);
 2. `node docs/chair/2026-12-13/nineteenth/cultures-measure-2/tools/cm-plan.mjs <s>/r2-scan.json <s>/render-plan.json <s>/staple-plan.json`
    (395 and 121 rows);
 3. `node docs/chair/2026-12-11/eighteenth/south-asian-build/tools/sab-render.mjs <s>/render-plan.json <s>/render-tip 4`
    (about six minutes, in the background, its exit code appended to its log);
-4. the culture in hand: the readers named in REPORT.md's appendix, each over `<s>/render-tip`.
+4. the readers of REPORT.md's appendix over `<s>/render-tip`, each with `--culture=<key>`; the naming reader takes the
+   culture's rows of the render plan (filter the plan by `over.culture`, or by the scan's culture for banked rows).

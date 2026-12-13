@@ -78,7 +78,35 @@ const BLOCKS = {
     suffixNotPlace: W('caravansarai,ger,hiid,iin,khurel,üüd'),
     ownPrefixBlocks: W('Mongol and Turkic'),
   },
+  // The Arabic-inspired list. One entry, a modern sect's label that those it names reckon a slur, is held by its index
+  // alone (`#surnames:28`) and printed as its index, never by its word.
+  arabic: {
+    blocks: {
+      Arabic: W('Ahmed,Bashir,Karim,Hakim,Jalal,Khalid,Malik,Nasir,Omar,Rashid,Salim,Tariq,Yusuf,Zayd,Farid,Hassan,Ibrahim,Jamal,Mustafa,Samir,Abdullah,Adnan,Amir,Anwar,Arif,Asad,Aziz,Daud,Dawud,Faris,Ghazi,Hamid,Husayn,Idris,Imad,Isa,Jabir,Kamil,Latif,Majid,Mansur,Marwan,Musa,Nabil,Naji,Nasser,Qasim,Ra\'id,Sabir,Sadeq,Said,Sameer,Saqr,Sharif,Sulayman,Taha,Umar,Walid,Yahya,Zafar,Zaid,Ziyad,Abbas,Bilal,Harun,Hasan,Ishaq,Jibril,Kamal,Laith,Maalik,Nasr,Obaid,Rafiq,Saad,Talib,Usama,Wadih,Yaqub,Zakariya,Akram,Badr,Dhul-Nun,Fadl,Ghalib,Hilal,Irfan,Jassim,Kasim,Luqman,Mazin,Nureddin,Othman,Qudama,Riyad,Sadiq,Tamim,Uqba,Waheed,Wissam,Zayn,Zubayr,Adel,Basim,Emad,Fuad,Aisha,Fatima,Jamila,Layla,Nadia,Rashida,Samira,Zahra,Amina,Halima,Khadija,Mariam,Safiya,Yasmin,Zainab,Asma,Bahija,Dalila,Fariha,Ghalia,Hana,Iman,Jamilah,Karima,Latifa,Maryam,Nawal,Noura,Rabab,Rania,Ruqayya,Sabah,Saida,Salma,Selma,Soha,Suhad,Suha,Widad,Wijdan,Yusra,Zubaida,Arwa,Butheina,Dina,Huda,Intisar,Lujain,Maha,Noor,Reem,Shahd,Thuraya,Umayma,Wajiha,Khulood,Lina,Maisa,Nabila,Ola,Rand,Sawsan,Taghrid,Wafa,Yara,Zena,Abir,Banan,Duha,Haneen,Ibtisam,Jana,Lubna,Mais,Nada,Oula,Razan,Saba,Tamara,Waad,Yasmeen,Zara,Alaa'),
+      'South Asian or Persian': W('Akhtar,Ghulam,Tabassum,Kausar,Uzma,Vidha'),
+      'French spelling': W('Chakib,Hicham,Daoud'),
+    },
+    classes: {
+      "a South Asian or Persian given name": W('Akhtar,Ghulam,Tabassum,Kausar,Uzma,Vidha'),
+      'one name in two or three spellings': W('Daud,Dawud,Daoud,Samir,Sameer,Zayd,Zaid,Omar,Umar,Hasan,Hassan,Qasim,Kasim,Imad,Emad,Malik,Maalik,Jamila,Jamilah,Mariam,Maryam,Yasmin,Yasmeen,al-Masri,al-Misri'),
+      "a name of God of a living faith, worn bare as a family name": W('al-Rahman,al-Jabbar,al-Qadir,al-Aziz'),
+      'half a name (an element worn alone)': W('al-Din,al-Dawla'),
+      "a famous scholar's or traveller's name as a family name": W('al-Farabi,al-Ghazali,al-Kindi,al-Tabari,al-Tusi,al-Jazari,ibn Battuta,ibn Jubayr,ibn Khaldun,ibn Rushd,ibn Sina,ibn Tufayl,ibn Zuhr,ibn Arabi,ibn Hajar,ibn Hazm,ibn Qutayba,ibn Taymiyya'),
+      "a dynasty's or the Prophet's tribe's name": W('al-Umayyad,al-Qurashi'),
+      "a modern sect's label, reckoned a slur by those it names (namingData.js arabic.surnames index 28)": ['#surnames:28'],
+    },
+    wrongSex: { male: [], female: [] },
+    prefixes: { Arabic: W("Al-,Bab-al-,Dar-al-,Medina,Qasr,Khan,Karak,Ribat,Ain,Bir,Deir,Hisn,Jabal,Nahr,Qal'at,Ras,Tall,Wadi,Khirbet,Burj,Madinat,Qaryat,Markaz,Sahl,Mintar,Haditha,Khān,Qaryah,Raas,Shatt") },
+    suffixes: { Arabic: W('qala,ziyarat'), Persian: W('abad,istan,shahr,darya,zamin,deh,karez,tappa,saray,serai,bazaar,kala'), 'South Asian (Hindi, Urdu, Punjabi, Bengali, Pashto)': W('pur,nagar,mahal,ganj,kot,mandi,patan,qila,khel,chowk,mela,nala,para'), English: W('fort,haven,oasis') },
+    suffixNotPlace: W('istan,mela,chowk,para'),
+    ownPrefixBlocks: W('Arabic'),
+    // every surname is a nisba or a patronym of the same language: placed in the Arabic block whole, at load.
+    surnamesAll: 'Arabic',
+  },
 };
+// An entry held by index (`#<list>:<i>`) is resolved here, and printed by its index alone.
+const REDACT = new Map();
+for (const [k, T0] of Object.entries(BLOCKS)) for (const [c, L0] of Object.entries(T0.classes)) T0.classes[c] = L0.map((x) => { const m = /^#(\w+):(\d+)$/.exec(x); return m ? 'REDACT' : x; });
 const T = BLOCKS[CULTURE]; if (!T) { console.error(`cm-naming: no table for ${CULTURE}`); process.exit(2); }
 const blockOf = (n) => Object.entries(T.blocks).filter(([, L]) => L.includes(n)).map(([b]) => b);
 const classOf = (n) => Object.entries(T.classes).filter(([, L]) => L.includes(n)).map(([c]) => c);
@@ -86,6 +114,9 @@ const { NAMING_DATA } = await import(resolve(ROOT, 'src/data/namingData.js'));
 const { CULTURE_OFFICE_TITLES } = await import(resolve(ROOT, 'src/data/cultureOfficeTitles.js'));
 const { FACE_HONORIFICS_BY_CULTURE } = await import(resolve(ROOT, 'src/data/faceHonorifics.js'));
 const L = NAMING_DATA[CULTURE];
+for (const [c, L0] of Object.entries(T.classes)) if (L0.includes('REDACT')) { const m = /index (\d+)/.exec(c); const w = L.surnames[Number(m[1])]; REDACT.set(w, `[surnames index ${m[1]}]`); T.classes[c] = L0.map((x) => (x === 'REDACT' ? w : x)); }
+const shown = (n) => REDACT.get(n) ?? n;
+if (T.surnamesAll) T.blocks[T.surnamesAll].push(...L.surnames);
 console.log(`## cm-naming: ${CULTURE} (${L.description})\n`);
 console.log('### the list read by eye\n');
 console.log('| list | entries | by block | by defect class | unplaced |'); console.log('|---|---|---|---|---|');
@@ -94,7 +125,7 @@ for (const kind of ['maleNames', 'femaleNames', 'surnames']) {
   for (const n of xs) { const b = blockOf(n); if (!b.length) un.push(n); for (const x of b) by[x] = (by[x] || 0) + 1; for (const c of classOf(n)) (cl[c] ||= []).push(n); }
   const ws = T.wrongSex[kind === 'maleNames' ? 'male' : kind === 'femaleNames' ? 'female' : 'none'] || [];
   const wrong = xs.filter((n) => ws.includes(n));
-  console.log(`| ${kind} | ${xs.length} (${new Set(xs).size} distinct) | ${Object.entries(by).map(([b, k]) => `${b} ${k}`).join('; ')} | ${Object.entries(cl).map(([c, ns]) => `${c} ${ns.length} (${ns.join(', ')})`).join('; ')}${wrong.length ? `; ON THE WRONG SEX ${wrong.length} (${wrong.join(', ')})` : ''} | ${un.join(', ') || '-'} |`);
+  console.log(`| ${kind} | ${xs.length} (${new Set(xs).size} distinct) | ${Object.entries(by).map(([b, k]) => `${b} ${k}`).join('; ')} | ${Object.entries(cl).map(([c, ns]) => `${c} ${ns.length} (${ns.map(shown).join(', ')})`).join('; ')}${wrong.length ? `; ON THE WRONG SEX ${wrong.length} (${wrong.join(', ')})` : ''} | ${un.join(', ') || '-'} |`);
 }
 const pb = (n) => Object.entries(T.prefixes).filter(([, X]) => X.includes(n)).map(([b]) => b);
 const sb = (n) => Object.entries(T.suffixes).filter(([, X]) => X.includes(n)).map(([b]) => b);
@@ -103,9 +134,9 @@ for (const p of L.settlementPrefixes) for (const s of L.settlementSuffixes) { co
 console.log(`\n- town prefixes ${L.settlementPrefixes.length} (${Object.entries(T.prefixes).map(([b, X]) => `${b} ${L.settlementPrefixes.filter((p) => X.includes(p)).length}`).join('; ')}; unplaced: ${L.settlementPrefixes.filter((p) => !pb(p).length).join(', ') || '-'}); suffixes ${L.settlementSuffixes.length} (${new Set(L.settlementSuffixes).size} distinct; ${Object.entries(T.suffixes).map(([b, X]) => `${b} ${L.settlementSuffixes.filter((p) => X.includes(p)).length}`).join('; ')}; unplaced: ${L.settlementSuffixes.filter((p) => !sb(p).length).join(', ') || '-'})`);
 console.log(`- of the list's ${combos} prefix-and-suffix combinations, the two halves share no block in ${cross} (${(100 * cross / combos).toFixed(0)}%); a suffix that is no place-word (${T.suffixNotPlace.join(', ')}) ends ${notPlace} (${(100 * notPlace / combos).toFixed(0)}%)`);
 const dup = (X) => [...new Set(X.filter((x, i) => X.indexOf(x) !== i))];
-console.log(`- the list's repeated entries: prefixes ${JSON.stringify(dup(L.settlementPrefixes))}; suffixes ${JSON.stringify(dup(L.settlementSuffixes))}; surnames ${JSON.stringify(dup(L.surnames))}; male ${JSON.stringify(dup(L.maleNames))}; female ${JSON.stringify(dup(L.femaleNames))}; in both given lists ${JSON.stringify(L.maleNames.filter((n) => L.femaleNames.includes(n)))}; a given name that is also a surname ${JSON.stringify([...new Set([...L.maleNames, ...L.femaleNames].filter((n) => L.surnames.includes(n)))])}`);
+console.log(`- the list's repeated entries: prefixes ${JSON.stringify(dup(L.settlementPrefixes))}; suffixes ${JSON.stringify(dup(L.settlementSuffixes))}; surnames ${JSON.stringify(dup(L.surnames).map(shown))}; male ${JSON.stringify(dup(L.maleNames))}; female ${JSON.stringify(dup(L.femaleNames))}; in both given lists ${JSON.stringify(L.maleNames.filter((n) => L.femaleNames.includes(n)))}; a given name that is also a surname ${JSON.stringify([...new Set([...L.maleNames, ...L.femaleNames].filter((n) => L.surnames.includes(n)))])}`);
 const ratio = { thorp: 0.12, hamlet: 0.2, village: 0.35, town: 0.6, city: 0.8, metropolis: 1 };
-console.log(`- surnames drawn by tier (pickFirst: the list's first N): ${Object.entries(ratio).map(([t, r]) => { const n = Math.max(3, Math.round(L.surnames.length * r)); return `${t} ${n} (${L.surnames.slice(0, n).filter((x) => classOf(x).length).map((x) => x).join(', ') || 'none in a class'})`; }).join('; ')}`);
+console.log(`- surnames drawn by tier (pickFirst: the list's first N): ${Object.entries(ratio).map(([t, r]) => { const n = Math.max(3, Math.round(L.surnames.length * r)); return `${t} ${n} (${L.surnames.slice(0, n).filter((x) => classOf(x).length).map(shown).join(', ') || 'none in a class'})`; }).join('; ')}`);
 
 const { generateSettlementPipeline } = await import(resolve(ROOT, 'src/generators/generateSettlementPipeline.js'));
 const { birthConfig, loadGenerationLawPayloads } = await import(resolve(ROOT, 'src/domain/density/densityCreateBoundary.js'));
@@ -129,11 +160,13 @@ for (const row of plan) {
   for (const p of s.npcs || []) {
     const parts = String(p.name || '').split(' '); if (parts.length < 2) continue;
     // a given name may hold two words ("Jaguar Claw", "Ix Chup"): the surname is the last word.
-    const sur = parts[parts.length - 1]; const given = parts.slice(0, -1).join(' ');
+    // a surname of two words ("ibn Rashid") is taken whole where the list holds it.
+    const two = parts.length >= 3 && L.surnames.includes(parts.slice(-2).join(' '));
+    const sur = two ? parts.slice(-2).join(' ') : parts[parts.length - 1]; const given = parts.slice(0, two ? -2 : -1).join(' ');
     people += 1; byTier[s.tier].people += 1; const printed = text.includes(p.name);
     const g = blockOf(given); const f = blockOf(sur); const shared = g.some((x) => f.includes(x));
     const key = `${g.join('/') || 'unplaced'} given, ${f.join('/') || 'unplaced'} surname`; pairs[key] = (pairs[key] || 0) + 1;
-    if (!shared) { hybrid += 1; byTier[s.tier].hybrid += 1; if (printed) { printedHybrid += 1; th = true; if (ex.length < 10) ex.push(`${p.name} (${row.seed})`); } }
+    if (!shared) { hybrid += 1; byTier[s.tier].hybrid += 1; if (printed) { printedHybrid += 1; th = true; if (ex.length < 10) ex.push(`${given} ${shown(sur)} (${row.seed})`); } }
     for (const [who, n] of [['given', given], ['surname', sur]]) for (const c of classOf(n)) { const e = (cls[`${who}|${c}`] ||= { people: 0, printed: 0, names: new Set() }); e.people += 1; if (printed) { e.printed += 1; e.names.add(n); seenCls.add(`${who}|${c}`); } }
     const ws = T.wrongSex[p.gender === 'female' ? 'female' : 'male'] || [];
     if (ws.includes(given)) { const e = (cls[`given|ON THE WRONG SEX (${p.gender})`] ||= { people: 0, printed: 0, names: new Set() }); e.people += 1; if (printed) { e.printed += 1; e.names.add(given); seenCls.add(`given|ON THE WRONG SEX (${p.gender})`); if (wrongSexPrinted.length < 6) wrongSexPrinted.push(`${p.name} (${p.gender}, ${row.seed})`); } }
@@ -150,7 +183,7 @@ for (const t of TIERS) console.log(`| ${t} | ${byTier[t].towns} | ${byTier[t].pe
 console.log('\n| given name, surname, by block | people |'); console.log('|---|---|');
 for (const [k, n] of Object.entries(pairs).sort((a, b) => b[1] - a[1]).slice(0, 14)) console.log(`| ${k} | ${n} |`);
 console.log('\n| a name in a defect class | people (record) | people printed | towns printing one | the names printed |'); console.log('|---|---|---|---|---|');
-for (const [k, e] of Object.entries(cls).sort((a, b) => b[1].people - a[1].people)) console.log(`| ${k.replace('|', ': ')} | ${e.people} | ${e.printed} | ${clsTowns[k] || 0} | ${[...e.names].join(', ')} |`);
+for (const [k, e] of Object.entries(cls).sort((a, b) => b[1].people - a[1].people)) console.log(`| ${k.replace('|', ': ')} | ${e.people} | ${e.printed} | ${clsTowns[k] || 0} | ${[...e.names].map(shown).join(', ')} |`);
 const tb = (n) => { const p = L.settlementPrefixes.filter((x) => n.startsWith(x)).sort((a, b) => b.length - a.length)[0]; const sfx = p ? n.slice(p.length).toLowerCase() : ''; return { p, sfx, cross: p ? !pb(p).some((x) => sb(sfx).includes(x)) : null, notPlace: T.suffixNotPlace.includes(sfx) }; };
 const tn = tnames.map((n) => ({ n, ...tb(n) }));
 console.log(`\n- the births' own town names: ${tn.length}; two halves of no shared block ${tn.filter((x) => x.cross).length} (${tn.filter((x) => x.cross).slice(0, 12).map((x) => x.n).join(', ')}); a suffix that is no place-word ${tn.filter((x) => x.notPlace).length} (${tn.filter((x) => x.notPlace).slice(0, 8).map((x) => x.n).join(', ')}); a prefix of another world (${Object.entries(T.prefixes).filter(([b]) => !T.ownPrefixBlocks.includes(b)).map(([, X]) => X.join(', ')).join('; ')}) ${tn.filter((x) => x.p && pb(x.p).some((b) => !T.ownPrefixBlocks.includes(b))).length} (${tn.filter((x) => x.p && pb(x.p).some((b) => !T.ownPrefixBlocks.includes(b))).map((x) => x.n).join(', ')}); not parsed ${tn.filter((x) => !x.p).length}`);
