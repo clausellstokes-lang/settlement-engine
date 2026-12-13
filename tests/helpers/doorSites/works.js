@@ -33,4 +33,6 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/components/library/LibraryToolbar.jsx', doors: ['realm', 'custom-content'], cure: 'withheld', what: "the Library's chips At war (the Realm) and Has deity (the Realm and custom content), neither drawn nor applied (row 13, E-51 point 5 (d))" },
   { file: 'src/copy/sectionHelp.js', doors: ['realm'], cure: 'withheld', what: "the Institutions help leaves the living world out, where its words are made (row 8, E-51 point 5 (b))" },
   { file: 'src/components/new/tabs/WarTab.jsx', doors: ['realm'], cure: 'marked', what: "the War teaser: the mark ends its paragraph and the launch pill is not drawn (U4, E-51 point 5 (a))" },
+  { file: 'src/components/new/tabs/DefenseTab.jsx', doors: ['realm'], cure: 'withheld', what: "the threat caption leaves out its clause on re-judging as the campaign goes on, where its words are made (DOORS 27, X3)" },
+  { file: 'src/pdf/sections/DefenseSecurity.jsx', doors: ['realm'], cure: 'withheld', what: "the PDF's threat caption leaves out the same clause, where its words are made (DOORS 27, X3)" },
 ]);

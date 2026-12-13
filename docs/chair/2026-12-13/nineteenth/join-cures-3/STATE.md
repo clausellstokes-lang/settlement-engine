@@ -12,15 +12,16 @@ bar (N-77 points 1 and 2) and by COMMON point 16. This lane merges nothing and r
 
 The checkout unshallowed whole; `npm ci` exit 0. JOIN CURES 2's lane read by name at `02eb03e6b021`. Each unit's test run
 by name at the base, all red: `tests/copy/sectionHelp.test.js` (1 of 12); `tests/components/doorSites.walker.test.js` (1 of
-4, two files with no row); `tests/design/organicPeopleTowns.test.jsx` (1 of 9). The three push gates run in the hook at the
-first push. Sent to the chair at 23:41 UTC.
+4, two files with no row); `tests/design/organicPeopleTowns.test.jsx` (1 of 9). The three push gates, in the hook at the first push
+(`f3e4cebf51`): ratchet 167 / 167, strict 1,113 / 1,113, lint 0 errors and 40 warnings, each exit 0 and equal to the
+joiner's. Sent to the chair at 23:41 UTC.
 
 ## THE UNITS (JOIN CURES 3)
 
 | unit | state | commit |
 |---|---|---|
-| 1, the pills worn twice | BUILT | this commit |
-| 2, two door sites with no row | NEXT | |
+| 1, the pills worn twice | BUILT | `f3e4cebf51` |
+| 2, two door sites with no row | BUILT | this commit |
 | 3, the meetings' reds | NOT BEGUN | |
 | 4, what the joiner's table names beside these | NOT BEGUN | |
 
@@ -43,11 +44,34 @@ face must wear it exactly once, so nothing else of the rule loosens. No pill is 
 moves. Red at the base (1 of 12: five keys at 2); green after (12 of 12). No plant: no line of the product moves (N-77
 point 2 (a), COMMON point 16 (c)).
 
+### UNIT 2: TWO DOOR SITES WITH NO ROW
+
+MEASURED (23:50 UTC), each file read whole: both ask one door, the Realm's (`doorClosed(DOOR.REALM)`), at one place, the
+threat caption, made conditional by DOORS 27's commit `aec5896d16` (X3), which added no row. While the door is closed the
+clause "; Disasters & Famine is re-judged as your campaign goes on" is the empty string and the caption reads "Each bar
+shows how ready the settlement is for that threat, as judged at the first survey. A longer bar is safer." Nothing else in
+either file names the Realm, a campaign, a map or a living world. No word of a closed thing prints while its door is
+closed: no stop. The doors' lane at `bda96c8b2d` holds no row for either file.
+
+THE CURE, signed in advance: two rows in `tests/helpers/doorSites/works.js`, cure `withheld`, door `realm`, worded as their
+neighbour row for the Institutions help ("leaves the living world out, where its words are made"):
+`src/components/new/tabs/DefenseTab.jsx` and `src/pdf/sections/DefenseSecurity.jsx`. Red at the base (1 of 4, these two
+files); green after (4 of 4). No other test reads `works.js`. No product file moves; no plant.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
 |---|---|---|---|
 | `tests/copy/sectionHelp.test.js` | one header per pill, counted by occurrence | one face per pill, a proving twin read as its live tab; each file still once | the ruling in advance of unit 1 |
+| `tests/helpers/doorSites/works.js` | 16 rows | 18 rows: `DefenseTab.jsx`, `DefenseSecurity.jsx` | unit 2: two files that ask the Realm's door, signed in advance |
+| the choice of table (COMMON point 16 (b)) | | `works.js`, beside the Institutions help's row | of the four tables, the one that holds a tab's words withheld where they are made |
+
+## FOR THE JOINER
+
+| unit | file | what a merge must keep |
+|---|---|---|
+| 1 | `tests/copy/sectionHelp.test.js` | `PROVING_TWIN_OF` and the arm's rule; the plain surface's lane moves `src/copy/sectionHelp.js`, not this file |
+| 2 | `tests/helpers/doorSites/works.js` | the two rows at the table's end; the doors' lane may add rows at the same end: keep both sides' rows |
 
 ## RESUME PLAN (a successor starts here alone)
 
