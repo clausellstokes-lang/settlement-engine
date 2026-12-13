@@ -69,6 +69,7 @@ describe('the proving People roll: every label of a card that its value follows 
     expect((src.match(/lk-entry__label/g) || []).length).toBe(1);
     expect(src).toMatch(/import \{[^}]*\blabelWords\b[^}]*\} from '\.\.\/Devices\.jsx'/);
     expect(src).toMatch(/<span className="lk-entry__label">\{[^}]*labelWords\(label\)[^}]*\}<\/span>/);
+    // anchored: the three lines above prove src is PeopleRoll.jsx and holds its one label span
     expect(src).not.toMatch(/label=["'{][^>\n]*:["'}]/);
   });
 

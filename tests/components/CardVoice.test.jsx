@@ -216,6 +216,7 @@ describe('E-83 ruling 1: the byline prop', () => {
     const { withRole, liar } = quotes();
     for (const q of [withRole, liar]) {
       const html = await shownMarkup(q, { byline: false });
+      // anchored: the next line holds html equal to the whole card's markup with the byline alone cut
       expect(html, `${q.kind}:${q.id}`).not.toContain('card-voice-by');
       expect(html, `${q.kind}:${q.id}`).toBe((await baseMarkup(q)).replace(BYLINE, ''));
     }

@@ -124,6 +124,7 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
     // its rungs are the live function's, imported from the live file: no ladder of its own
     expect(code).toMatch(/import \{ computeItems \} from '\.\.\/settlement\/NextActionRail\.jsx';/);
     expect(code).toMatch(/import SectionList from '\.\/SectionList\.jsx';/);
+    // anchored: the two lines above prove code is the rail's module and imports the live rungs
     for (const words of ['Canonize', 'Apply an event', 'Session Mode', 'Edit Dossier', 'Share to Gallery', 'Polish with AI', 'Export Dossier']) expect(code, words).not.toContain(words);
   });
   test('(2) THE LIVE FUNCTION, EXPORTED (E-84 point 1: one word, its own commit; no arm holds the live file to its base, E-84 point 2): the part runs it', () => {
@@ -155,24 +156,32 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
 });
 
 describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by hand', () => {
-  test.each(KINDS)('%s: word for word, hint for hint, in order, the disabled and the launch states as live; every one drawn', async (what, o) => {
-    const P = await loadPart();
-    expect(P, 'the part is built').toBeTruthy();
-    const k = kind(o);
-    const live = await liveRows(k, handlersOf(k));
-    setStore(k);
-    const { container } = await mount(partOf(P, k, handlersOf(k)));
-    const mine = railVerbs(container);
-    expect(mine.map(({ words, says, disabled }) => ({ words, says, disabled })), what).toEqual(live.rows);
-    // the main one is the live function's first primary rung, drawn the heaviest; no other is
-    const items = LIVE_RAIL.computeItems({ phase: k.phase, eventCount: k.events, narrated: k.narrated, simulated: k.simulated, settlement: TOWN,
-      save: k.save, handlers: handlersOf(k), canEdit: k.canEdit, galleryPublished: k.galleryPublished, purchasesAreOpen: k.purchases, exportIsPurchase: !k.exportRight && !k.entitled && !k.staff });
-    const first = items.findIndex((it) => it.primary);
-    expect(mine.map((m) => m.main), what).toEqual(items.map((_, i) => i === first));
-    // nothing folds (E-81 point 4 (iv)): no "Show n more" and no "Show fewer"
-    expect(container.textContent).not.toMatch(/Show \d+ more|Show fewer/);
-    if (what.startsWith('a premium owner\'s draft')) expect([live.folded, mine.length], 'the live panel folds its sixth; the rail draws it').toEqual([true, 6]);
-  }, 120000);
+  test('every kind built by hand: word for word, hint for hint, in order, the disabled and the launch states as live; every one drawn', async () => {
+    const failures = [];
+    // seed-loop: collected (each row's failure is caught and the whole list asserted once below; the park-debt arm, JOIN CURES 2)
+    for (const [what, o] of KINDS) {
+      try {
+        const P = await loadPart();
+        expect(P, 'the part is built').toBeTruthy();
+        const k = kind(o);
+        const live = await liveRows(k, handlersOf(k));
+        setStore(k);
+        const { container } = await mount(partOf(P, k, handlersOf(k)));
+        const mine = railVerbs(container);
+        expect(mine.map(({ words, says, disabled }) => ({ words, says, disabled })), what).toEqual(live.rows);
+        // the main one is the live function's first primary rung, drawn the heaviest; no other is
+        const items = LIVE_RAIL.computeItems({ phase: k.phase, eventCount: k.events, narrated: k.narrated, simulated: k.simulated, settlement: TOWN,
+          save: k.save, handlers: handlersOf(k), canEdit: k.canEdit, galleryPublished: k.galleryPublished, purchasesAreOpen: k.purchases, exportIsPurchase: !k.exportRight && !k.entitled && !k.staff });
+        const first = items.findIndex((it) => it.primary);
+        expect(mine.map((m) => m.main), what).toEqual(items.map((_, i) => i === first));
+        // nothing folds (E-81 point 4 (iv)): no "Show n more" and no "Show fewer"
+        // anchored: the line above proves the container holds the rail's rows, one main
+        expect(container.textContent).not.toMatch(/Show \d+ more|Show fewer/);
+        if (what.startsWith('a premium owner\'s draft')) expect([live.folded, mine.length], 'the live panel folds its sixth; the rail draws it').toEqual([true, 6]);
+      } catch (e) { failures.push(`${what}: ${e?.message ?? e}`); } finally { cleanup(); vi.unstubAllEnvs(); }
+    }
+    expect(failures).toEqual([]);
+  }, 120000 * KINDS.length);
   // CORRECTED BY LOOK FRAME 7 when the part first stood (named in the lane's STATE, old beside new): the arm held that every
   // verb calls one handler; the live panel's Export, where it is the launch teaser (purchases closed, not staff), calls none and
   // opens the teaser's dialog. The arm now holds each press of the part equal to the same press of the live panel, row for row.
@@ -212,7 +221,8 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
     setStore(k);
     const { container } = await mount(partOf(P, k, handlersOf(k)));
     expect(container.querySelectorAll('.lk-dr__actions, .lk-dr-row__more').length).toBe(0);
-    expect(container.textContent).not.toMatch(/\bActions\b/);
+    expect(container.textContent.length, 'the rail is drawn').toBeGreaterThan(0);
+    expect(container.textContent).not.toMatch(/\bActions\b/); // anchored: the line above proves the subject is there to be searched
     expect(container.querySelectorAll('nav').length, 'the list').toBe(1);
     cleanup();
     const short = await mount(partOf(P, kind({ save: null, heads: 3 }), handlersOf(kind())));
@@ -231,6 +241,7 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
       expect(b, run).toBeTruthy();
       expect(b.disabled, `${run}: busy`).toBe(true);
       expect(said(document, b), run).toContain('Weaving the market, 40%');
+      // anchored: the line above proves the container holds the busy button's words
       expect(container.textContent, run).not.toMatch(/[✦✨★☆]/); // no glyph (the bar's chip was a spinning star)
       const ctl = container.querySelector('.lk-dr-row__ctl');
       expect(ctl && ctl.textContent, run).toBe('Actions');
@@ -276,8 +287,10 @@ describe('THE RAIL, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
     expect(rules.length).toBeGreaterThan(0);
     expect(rules).toMatch(/container: lkdr \/ inline-size;/);
     expect(rules).toMatch(/@container lkdr \(min-width: 60rem\)/);
+    // anchored: the two lines above prove rules holds the rail's container query
     expect(rules).not.toMatch(/@media[^{]*width|\bvw\b/);
     expect(rules).toMatch(/position: sticky; top: var\(--lk-sl-dock\);/); // the pin, moved from the list to the rail
+    // anchored: the line above proves rules holds the rail's pin
     expect(rules).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|box-shadow|border-radius: (?!0)|url\(/i);
   });
   test('MOUNTED BY NOTHING: no file of the app imports the part or its sheet; the list is imported by the rail alone', () => {
@@ -285,6 +298,7 @@ describe('THE RAIL, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
     const files = walk(resolve(ROOT, 'src')).filter((p) => /\.(jsx?|mjs|tsx?)$/.test(p));
     expect(files.filter((p) => !p.endsWith(join('organic', 'DossierRail.jsx')) && /DossierRail(\.jsx)?['"]|dossierRail\.css/.test(readFileSync(p, 'utf-8')))).toEqual([]);
     expect(SOURCE.length, 'the part is built').toBeGreaterThan(0);
+    // anchored: the line above proves SOURCE, of which code is the stripped text, is built
     expect(code).not.toMatch(/samples\/|LookRail|lk-rail/);
   });
 });
@@ -380,6 +394,7 @@ describe('THE RAIL SHUT (unit R2): the ribbon, the device\'s memory, a visitor\'
       expect(injectFile(shipped, { ...row, markers: 'absent' }, record).equals(bytes), `${shipped}: the injector's output over the record's bytes`).toBe(true);
     }
     expect([...code.matchAll(/['"`]([^'"`]*\.(?:png|jpe?g|gif|webp|svg|avif))['"`]/g)].map((m) => m[1]).sort()).toEqual(['/brand/ribbon/ribbon-body.png', '/brand/ribbon/ribbon-shadow.png']);
+    // anchored: the line above proves code names the ribbon's two images
     expect(code).not.toMatch(/\?inline|data:image/);
   });
 

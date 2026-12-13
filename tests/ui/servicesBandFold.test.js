@@ -98,8 +98,10 @@ describe('a section fold\'s head inside the band draws no rule and takes no room
     expect(at('criminal', '.lk-secfold').closest('.lk-services-cat--criminal')).toBe(band);
   });
   test('said without !important, in the bill\'s sheet', () => {
-    expect(BILL).not.toMatch(/!important/);
-    expect(KIT).not.toMatch(/lk-services-/);
+    expect(BILL).toMatch(/\.lk-services-/);
+    expect(BILL).not.toMatch(/!important/); // anchored: the line above proves the subject is there to be searched
+    expect(KIT).toMatch(/\.lk-secfold/);
+    expect(KIT).not.toMatch(/lk-services-/); // anchored: the line above proves the subject is there to be searched
   });
 });
 
