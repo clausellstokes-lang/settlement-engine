@@ -13,13 +13,13 @@ Times are from `date -u`.
 | (1) THE PRODUCT TODAY | One writer of a person's name at birth (`pickFirst`), one stored string "Given Second". The second name reads nothing of the person. No kin field: the only kin is a tie of kind 'family' whose prose names the relation after both names exist. A whole name drawn twice in one town is printed with a bracket qualifier or, on a veiled card, "the Elder"/"the Younger" by birth order. See (1). | The forms keyed by culture; the kin lines read the names; the epithet of a stranger leaves. See (5). |
 | (2) and (3): GERMANIC | Its list is today's commonest German surnames in their modern order, trades 45% of people, handed out without regard to trade; four rank words and four ornamental names of a later age. The owner's picture is RIGHT here on trades and the son's name ("Schmitz"), WRONG on a lord's name for commoners; the chair's "place and parent the largest kinds" is England's, not this culture's. | Eight forms: own or inherited trade, father's name, origin in "-er", dwelling, nickname, "von" + seat for the noble, a number for the sovereign alone, the office's name for the lord's servant; "-in" for women in the small tiers; "the Younger" in plain English. About 70 trade names to author; seats and origins by rule from the culture's own town halves. |
 | (2) and (3): NORSE | Every entry a son's form; every woman bears one; five common words and five garbles. Nothing implies nobility: the title does. The chair's rule (4) fails: no numbers in the age. | The father's name with "-son" or "-dottir" by rule from the given names; bynames in plain English; the ruler by a byname; "the Young". |
-| (2) and (3): CELTIC | Irish and Scottish names of a later age; four in ten lost their O' or Mac; a quarter Anglo-Norman or Lowland; no Welsh. The owner's "a lineage's name, noble or not" is MOST RIGHT here. | "mac", "ní", "ap", "ferch"; kindred names; the trade kindreds (MacGowan, the smith's son); a great kindred for the noble AND for the lord's poorer kin, an exception for the chair to rule. |
+| (2) and (3): CELTIC | Irish and Scottish names of a later age; four in ten lost their O' or Mac; a quarter Anglo-Norman or Lowland; no Welsh. In this world a kindred's name was borne by all its kin, rich and poor. | "mac", "ní", "ap", "ferch"; kindred names; the trade kindreds (MacGowan, the smith's son); a great kindred for the noble AND for the lord's poorer kin, an exception for the chair to rule. |
 | (2) and (3): SLAVIC | Today's commonest Russian surnames and a South Slavic block, all in the man's form for women; a dynasty. Smithson is exactly "Kuznetsov". | "-ov"/"-ova" from the father, his nickname or trade; "-sky" for the noble; the ruler by "-ovich"; one block a town; a block tag on every given name. |
-| (2) and (3): LATIN | Cognomina for everyone, three in ten a famous Roman; the men's "given" list mixes praenomina, nomina and cognomina; every woman a man's form. The owner's "a lineage's name, noble or not" is RIGHT here: the freedman's patron's gens, the emperor's "Aurelius" after 212. | Praenomen and nomen for the citizen, "Aurelius"/"Flavius" for anyone, one name and "son of" for the humble, three names of a great gens for the noble; women's feminine nomen and cognomen. |
+| (2) and (3): LATIN | Cognomina for everyone, three in ten a famous Roman; the men's "given" list mixes praenomina, nomina and cognomina; every woman a man's form. In this world the freedman bore his patron's family name and the new citizens of 212 the emperor's. | Praenomen and nomen for the citizen, "Aurelius"/"Flavius" for anyone, one name and "son of" for the humble, three names of a great gens for the noble; women's feminine nomen and cognomen. |
 | (2) and (3): GREEK | 86.8% of people bear a great or imperial Byzantine house's name; every woman a man's form. | "son of", "daughter of", "of <city>", a trade byname; today's houses become the noble pool alone, with their feminine forms. |
 | (2) and (3): ARABIC, STEPPE, EAST ASIAN, SOUTH ASIAN, MESOAMERICAN | NOT CLOSED at this seat's line: today's lists are read by kind in (1d); their research and tables are a successor's (STATE's resume plan) | |
-| (4) | not yet written | |
-| (5) | not yet written | |
+| (4) | The forms replace the surname cures; the slur, the given names and the town halves go on as ruled; the East Asian order is due with the stored parts; a title prints before the whole name, a number only after a sovereign's given name; a blended person takes one culture. | See (4). |
+| (5) | Seven units, NF-1 to NF-7, each red first; NF-2's stored parts are the owner's to grant; the goldens that move are named. | See (5). |
 
 ## (1) THE PRODUCT TODAY
 
@@ -221,6 +221,15 @@ noble power (3,478 cards, (1c)) is the lord's client and keeps his own standing.
 
 ### GERMANIC-INSPIRED (`germanic`), CLOSED WHOLE
 
+THE RULE, IN PLAIN WORDS, AND ITS REASONS. A Germanic-inspired person bears a given name and one family name, which by
+this age is usually inherited: most often a trade's (Müller, Schmidt), else a father's given name, a place of origin in
+"-er", where the house stands, or a nickname. The great bear "von" and their seat, and only a sovereign a number. A woman
+bears her family's name, in the small places often with "-in" (Müllerin). A son of one name with his father is "the
+Younger". THE REASONS: German town families fixed their bynames into family names from the thirteenth to the fifteenth
+century, the trade's being the most borne (G-S1, G-S2); "von" and the seat was the nobility's mark (G-S5); "-in" is in
+the women's records (G-S3). WHERE THE GAME DEPARTS: a commoner's "von" of origin prints as "-er", since a table would read
+it as noble; "the Younger" prints in English.
+
 THE AGE its profile evokes: "Towns of timber and stone, run by guilds and estates", a lordly court beside guild
 officers (`cultureProfiles.js`); its list says "medieval German/Austrian". Read as the German lands of the thirteenth to
 fifteenth centuries.
@@ -332,6 +341,13 @@ THE SAMPLES: `SAMPLES.md`, GERMANIC, by `nf-samples.mjs --culture=germanic`.
 
 ### NORSE-INSPIRED (`norse`), CLOSED WHOLE
 
+THE RULE, IN PLAIN WORDS, AND ITS REASONS. A Norse-inspired person bears a given name and the father's name with "-son"
+or "-dottir" (Thorvald Eiriksson, Gudrun Thorvaldsdottir); some, the great most of all, go by a byname instead (Ketil
+Flatnose). No one bears a family or house name; a ruler is known by a byname, never a number; a woman keeps her father's
+name in marriage. THE REASONS: the runic inscriptions and the sagas name people so, the father's name being the commonest
+byname (N-S1, N-S2), the bynames uncommonly rich (N-S3), and "the Young" and "the Old" telling namesakes apart (N-S4).
+WHERE THE GAME DEPARTS: plain spelling (no ð or þ) and bynames in English, as a table knows "Erik the Red".
+
 THE AGE: "Great halls and the sea, open assemblies", household leaders and law speakers beneath a chieftain or royal
 representative; its list says "Viking/Scandinavian". Read as the Viking Age and the saga age after it.
 
@@ -359,14 +375,8 @@ most by the great (N-S3; a king is known by his byname). No family name and no h
 mother's name now and then (N-S2; RECALLED Sweyn Estridsen). A father and a son of one name are told apart already by
 the son's father's name; "the Old" and "the Young" where needed (N-S4). No second given name.
 
-THE OWNER'S CLAIMS, JUDGED. Middle name: RIGHT, none. "Jr." and numbers: WRONG here, "the Young" (N-S4), no numbers in
-the age (RECALLED). No last name: RIGHT, none hereditary, though a father's name was near universal (N-S1). A nobility
-lineage's name: WRONG here. The trade's name: RARE here, a byname among others (N-S1). Smithson: WRONG here, the son's
-name is made of the father's given name, not his trade. THE CHAIR'S ANSWER: its Norse line ("a given name and the
-father's name, with nicknames") holds (N-S1 to N-S3). ITS RULE (4) FAILS HERE: no number for the head of a ruling house;
-the ruler's mark is a byname. THIS SEAT'S OWN MEASURE (1d) OVER-READ "a king's son" as implying nobility: Haraldsson and
-Olafsson are any Harald's and Olaf's sons; nothing in a Norse name implies nobility, the title does ("Jarl", which
-stands, N-12 point 5 (e)).
+(The owner's English claims and the chair's corrections are judged for the Germanic-inspired culture alone, N-15
+point 5.)
 
 (3) THE TABLE. The language's own shape for the father's name ("Eiriksson", "Thorvaldsdottir"; a table knows "-son"
 and the Icelandic "-dottir" without a gloss), spelt plain (no ð or þ); the byname in plain English ("the Red",
@@ -402,6 +412,14 @@ THE SAMPLES: `SAMPLES.md`, NORSE.
 
 ### CELTIC-INSPIRED (`celtic`), CLOSED WHOLE
 
+THE RULE, IN PLAIN WORDS, AND ITS REASONS. A Celtic-inspired person bears a given name and the father's with "mac" (a
+Welsh one "ap"), a daughter "ní" ("ferch"); many bear instead their kindred's name of descent with "O'" or "Mac", and the
+great bear a great kindred's. A kindred's name is borne by all its kin, rich and poor, so the lord's poorer kin in his
+own country bear his name; the craft kindreds are named for the craft (MacGowan, the smith's son). THE REASONS: Irish
+kindred names were hereditary from the tenth to the twelfth century, "O'" meaning a descendant and "Mac" a son (C-S1); the
+Welsh named by "ap" and "ferch" until the sixteenth century and later (C-S2). WHERE THE GAME DEPARTS: epithets print in
+English; "ní" and "ferch" in the language's shape, the owner's to strike for "daughter of".
+
 THE AGE: "Kin districts and open assemblies", kin groups, oath relationships, learned mediators and an assembly
 dividing authority, sacred enclosures and groves; its list says "Irish/Welsh/Scottish". Read as Gaelic Ireland and
 Scotland and native Wales before the Normans, with the hereditary kindred names of the eleventh and twelfth centuries.
@@ -430,12 +448,8 @@ father's name with "mac" (Irish, Scottish) or "ap" (Welsh), and, as the kindred 
 (RECALLED). BY SEX: a woman is "her father's daughter" ("ní", "ferch"), and keeps it in marriage. A PARENT AND A CHILD
 OF ONE NAME: "Óg" and Welsh "Fychan", the younger (RECALLED). No second given name; no number.
 
-THE OWNER'S CLAIMS, JUDGED. Middle name: RIGHT, none. "Jr." and numbers: WRONG; "the Younger" ("Óg", "Fychan").
-No last name: HALF RIGHT, the father's name was the rule and the kindred's name spread from the eleventh century. A
-NOBILITY LINEAGE GIVES A LAST NAME, NOBLE OR NOT: MOST RIGHT HERE of any culture: a kindred's name was borne by all its
-kin, the poor branches with the rich, and later the Highland tenants took the chief's (RECALLED Black). The trade's name:
-RIGHT AS A KINDRED, and Smithson RIGHT: "MacGowan" is the smith's son. THE CHAIR'S ANSWER: "in a clan's country anyone
-might bear the clan's" holds for kin and, later, tenants; its rule (3) needs this culture's exception below.
+(The owner's English claims and the chair's corrections are judged for the Germanic-inspired culture alone, N-15
+point 5.)
 
 (3) THE TABLE. The language's own shape for "mac", "ní", "ap", "ferch" and the kindreds' "O'" and "Mac" (a table knows
 "Mac" and "O'" without a gloss; "ní" and "ferch" read with the father's name beside them, the owner's to strike for
@@ -473,6 +487,14 @@ THE SAMPLES: `SAMPLES.md`, CELTIC.
 
 ### SLAVIC-INSPIRED (`slavic`), CLOSED WHOLE
 
+THE RULE, IN PLAIN WORDS, AND ITS REASONS. A Slavic-inspired person bears a given name and the father's in "-ov", "-ev"
+or "-in" (a woman's "-ova", "-eva", "-ina"); for some it is the father's nickname or trade that stands (Volkov, "Wolf's";
+Kuznetsov, "the smith's"). The great bear a house's name in "-sky" from their lands; the ruler is known by his father's
+full name in "-ovich". A town of the South Slavic block names its people in "-ić". THE REASONS: the patronymic from the
+tenth century, family names from it in the fifteenth and sixteenth (SL-S1), the lesser men's shortened "-ov" (SL-S2),
+the princely "-sky" from their lands (RECALLED). WHERE THE GAME DEPARTS: one block a town, so that two worlds do not meet
+in one person's name.
+
 THE AGE: "Timber compounds and common land, between river and forest": communal assemblies, household elders,
 service elites, princely or appointed officers, tribute and estate obligations; its list says "Eastern
 European/Russian". Read as the Rus' principalities and Muscovy, with the South Slavic lands as a second block.
@@ -499,10 +521,8 @@ Kuznetsov, "the smith's"). BY SEX: a woman's "-ova", "-eva", "-ina" and "-ovna";
 A PARENT AND A CHILD: told apart by the patronymic; "the Elder" and "the Younger" for brothers of one name. No number in
 life; no second given name.
 
-THE OWNER'S CLAIMS, JUDGED. Middle name: RIGHT for most; the great's patronymic is a second element, not a second
-given name. "Jr." and numbers: WRONG. No last name: RIGHT for the commons of the age (SL-S2). A nobility lineage's name:
-WRONG; the "-sky" was the house's own. THE TRADE: RIGHT, and SMITHSON RIGHT EXACTLY: "Kuznetsov" is the smith's son.
-THE CHAIR'S ANSWER held where it spoke; its rule (4) fails here as for the Norse: the ruler is known by his father.
+(The owner's English claims and the chair's corrections are judged for the Germanic-inspired culture alone, N-15
+point 5.)
 
 (3) THE TABLE. The language's own shape ("-ov", "-ova", "-ovich", "-sky"), known to a table without a gloss.
 
@@ -538,9 +558,20 @@ THE SAMPLES: `SAMPLES.md`, SLAVIC.
 
 ### LATIN-INSPIRED (`latin`), CLOSED WHOLE
 
+THE RULE, IN PLAIN WORDS, AND ITS REASONS. A Latin-inspired citizen bears a first name and the family's name (Gaius
+Terentius), or the family's name and a cognomen; a new citizen bears the emperor's family name (Aurelius, Flavius), as
+anyone might; the humble and the unfree bear one name and their father's. The great alone bear three names, of a great
+family. A woman bears her family's name made feminine and a feminine cognomen (Domitia Crispa). THE REASONS: the three
+names marked a citizen and two were used day to day; after 212 the new citizens took "Aurelius" (L-S1); a freedman bore
+his patron's family name (RECALLED). WHERE THE GAME DEPARTS: three names for the great alone, so that not everyone bears a
+"middle" name.
+
 THE AGE: "Stone towns built round civic squares, run by patrons and lawyers"; councils, magistrates, patrons and legal
 corporations; its list says "Roman/Italian/Spanish", and N-12 point 4 has it print "Temple" and "Forum". Read as the
-Roman world of the late Republic and the Empire.
+Roman world of the late Republic and the Empire, AN OLDER WORLD THAN THE MEDIEVAL (N-15 point 4 (d)). Its medieval heir,
+RECALLED: Italy's and Iberia's given name with the father's ("Giovanni di Pietro", "Rodrigo Díaz", the "-ez" a son's
+ending), a place ("da Vinci") or a trade; family names fixed among the Italian townsmen from the twelfth century. Which
+world the forms follow is the chair's to rule; the table below follows the Roman, by the houses N-12 point 4 ruled.
 
 THE SOURCES.
 - L-S1 (map): encyclopaedia pages on Roman naming and on the edict of 212, through the search: three names marked the
@@ -563,11 +594,8 @@ with the father's or the owner's beside it. BY SEX: a woman bore the feminine no
 praenomen; sisters "Maior", "Minor", or by number (Tertia). A FATHER AND A SON of one name: often the same three names,
 told apart as "the Elder" and "the Younger". No number on a ruler.
 
-THE OWNER'S CLAIMS, JUDGED. Middle name: HALF RIGHT: the citizen's full name had three parts, daily use two; three for
-the great alone reads true. "Jr." and numbers: WRONG; "the Younger". No last name: RIGHT for the unfree and the foreign.
-A NOBILITY LINEAGE GIVES A LAST NAME, NOBLE OR NOT: RIGHT HERE: the freedman bore his patron's gens and the new citizens
-of 212 the emperor's (L-S1). Trades: RARE. THE CHAIR'S ANSWER: its rule (3) needs a second exception: the emperor's gens
-on commoners; a great gens with its branch's cognomen marks the noble.
+(The owner's English claims and the chair's corrections are judged for the Germanic-inspired culture alone, N-15
+point 5.)
 
 (3) THE TABLE. The language's own shape (a table knows Roman names); "son of" and "the Younger" in plain English.
 
@@ -603,9 +631,17 @@ THE SAMPLES: `SAMPLES.md`, LATIN.
 
 ### GREEK-INSPIRED (`greek`), CLOSED WHOLE
 
+THE RULE, IN PLAIN WORDS, AND ITS REASONS. A Greek-inspired person bears one name and is told apart as the son or the
+daughter of the father (Symeon son of Basileios), or by the city he came from (Irini of Hagiodion), or by a trade. Only
+the great bear a house's name, a woman in its feminine (Hypatia Synadene). THE REASONS: the ancient Greeks bore one name
+with the father's (GR-S1); family names arose only among the Byzantine great, from about the year 1000 (GR-S1). WHERE THE
+GAME DEPARTS: "son of" and "of" print in English.
+
 THE AGE: "An agora at the centre, civic associations, and houses climbing the hillside"; assemblies, magistrates,
 councils, patrons and sanctuaries; its list says "from the ancient polis to the Eastern Roman Empire", and N-12 point 4
-has it print "Agora", "Temple" and "Wrestling school". Read as the polis, with the Eastern Empire's great houses.
+has it print "Agora", "Temple" and "Wrestling school". Read as the polis, AN OLDER WORLD THAN THE MEDIEVAL, whose medieval heir is the Eastern Empire: one
+name and the father's for the many, a house's name for the great (GR-S1). The table follows the polis for the many and
+the heir for the great; the chair's to rule.
 
 THE SOURCES.
 - GR-S1 (map, a reference work's own pages): the Lexicon of Greek Personal Names (Oxford), "Naming practices", "Later
@@ -626,10 +662,8 @@ Empire, a house's name from the eleventh century (GR-S1). BY SEX: a woman by her
 great house's name in the feminine. A GRANDSON OF ONE NAME: the custom; "the Elder", "the Younger" in the histories. No
 number; no second given name.
 
-THE OWNER'S CLAIMS, JUDGED. Middle name: RIGHT, none. "Jr." and numbers: WRONG. No last name: RIGHT for all but the
-great (GR-S1). A nobility lineage's name, noble or not: WRONG. A trade's name: a byname only. THE CHAIR'S ANSWER held;
-THIS CULTURE'S LIST IS THE STARKEST CASE OF ITS POINT 6 (a): 86.8% of its people bear a great or an imperial house's
-name today (1d).
+(The owner's English claims and the chair's corrections are judged for the Germanic-inspired culture alone, N-15
+point 5.)
 
 (3) THE TABLE. Plain English for the father and the city ("son of", "of"), as a table reads "Thales of Miletus"; a
 house's name in its own shape.
@@ -658,3 +692,80 @@ bynames; GR2's cities by rule from the culture's own halves. FOR N-12 POINT 5 (h
 (Laskaris).
 
 THE SAMPLES: `SAMPLES.md`, GREEK.
+
+## (4) HOW IT MEETS WHAT IS RULED AND WHAT IS BEING BUILT
+
+- **THE LISTS' DEFECTS** (CULTURES MEASURE 2's C-5, ASIAN MEASURE 1's EA-5, N-8 point 7 (d), N-12 points 5 (h) and 6
+  (f)). THE FORMS REPLACE the surname cures: a second-name list becomes pools by kind (6 (f)), so its wrong-sex entries
+  are cured by each culture's feminine rule (Norse "-dottir", Slavic "-a", Latin and Greek feminines, Celtic "ní"), its
+  two spellings by keeping one, its dynasties, famous men, offices and classes by leaving the pools (each culture's
+  DATA line above). THEY DO NOT TOUCH, and these STAND and go on as ruled: the slur (the South Asian U4, now, both lists);
+  the given names' cures (gods, wrong sex, another world, modern names; each culture's section names what its samples
+  showed); the town names' halves. THE ORDER for a builder: the slur; the given names and town halves (point 5 (h)); then
+  the forms' mechanism (NF-1 below) with each culture's pools as data in the order the chair rules them; the
+  South-Asian- and Mesoamerican-inspired only after their research (N-12 point 6 (e)).
+- **THE EAST-ASIAN-INSPIRED ORDER AT PRINT** (N-8 point 7 (d)): DUE WITH THE FORMS, NOT BEFORE. Every reader of (1b)
+  that takes the last word as the family part would read a family-first name backwards today; once the parts are stored
+  (NF-2) and the readers read them (NF-3), the order is one more column of the table. The culture's research is not done
+  here (STATE): RECALLED only, the family name stands first in Chinese, Korean and Japanese use.
+- **A TITLE BEFORE A NAME** (`src/data/faceHonorifics.js`, the owner's "Pastor Robert Thomas"): the honorific, then the
+  whole name as formed, then the generation's mark: "Master Smith Hans Schmidt the Younger", "Lord Konrad von
+  Falkenburg", "Elder Gudrun Thorvaldsdottir", "Priest Symeon son of Basileios". The number is the sovereign's alone and
+  follows the given name ("King Konrad III von Hohenburg"); a Norse ruler's byname likewise ("Harald the Mighty"). A
+  possessive of a name ending "son of X", "of <city>" or "the Younger" reads badly: a sentence's possessive takes the
+  later mention's word (NF-3).
+- **THE BLEND** (`resolveNameCulture`, 88% of blended people's two names of no common culture, (1a)): a blended person
+  takes ONE culture, drawn once, of the blend's own (N-11 point 6), and that culture's forms whole.
+
+## (5) THE UNITS FOR A BUILDER, IN ORDER, EACH RED FIRST
+
+- **NF-1 THE TABLE AND THE MAKER, KEYED BY CULTURE FROM THE FIRST COMMIT** (N-8 point 6 (b)): a table of forms (culture,
+  form, parts, particles, weights by standing and tier, a woman's form) and one maker that reads the person: culture,
+  sex, standing (the noble power, the lord's and ruler's houses, the high faces), the face's trade, the town's noble
+  powers, the tier. RED FIRST: over the 720 the forms' shares by culture, standing and tier against the table (none
+  today). Each culture's rows join as data when the chair rules them; six are tabled here.
+- **NF-2 THE STORED SHAPE OF A NEW BIRTH**: the printed whole stays in `name`; the parts (given, second, the form, the
+  house where one is borne, the generation's mark) are stored beside it. A NEW STORED SHAPE: THE OWNER'S TO GRANT
+  (COMMON point 8). Old towns are read and never renamed: a card without parts reads by today's rule; the stored saves of
+  (1f) print as before, by test.
+- **NF-3 EVERY READER OF (1b)**: `laterMentionWords` reads the parts (the family part, else the given name; never a
+  particle, a number or a generation's mark), with today's rule for a card without parts; the renames' re-derivations
+  (`townRename.js`, `factionRename.js`) move with it; the rename guard compares parts; the qualifier readers know the
+  generation's mark; the families guard (`powerKind.js:63`) reads no person's name; `rosterFrame.js` and
+  `traditionDescription.js` take whole words; the narrative function's linker gets a floor for one-word names.
+- **NF-4 NO TWO PEOPLE OF A TOWN SHARE A WHOLE NAME, AT THE DRAW**: a deterministic re-pick within the form's pool,
+  keyed by the card's id, so no stream moves; the bracket qualifier stays only for old towns; THE VEILED CARD'S AGE
+  EPITHET RETIRES, since "the Younger" now means a namesake parent; the crisis stand-in and the successor are checked
+  too. RED FIRST: today 170 people of the 1,080 drew a whole name twice (1e).
+- **NF-5 KIN SHARE WHAT KIN SHARE**: the family tie's lines read the names: "half-siblings raised in one house" and
+  "cousins" of one house need the shared part, "married into" and "in-laws" need two; a noble power's kin share its
+  house; the lord's poorer kin (Celtic C3). PROOF: every tie whose line names blood kin of one house shares the part.
+- **NF-6 THE SUCCESSOR AND THE STAND-IN TAKE THE FORMS**: `successorNpc.js`'s 27 one-word names of no culture retire.
+- **NF-7 THE BLEND**, as (4).
+- **THE PROOF, WHOLE**: over the 720 and fresh births, the forms' shares by culture, standing and tier against the
+  table; NO NAME THAT IMPLIES NOBILITY outside the noble standing beyond the ruled shares (the high's quarter; the Celtic
+  lord's kin and the Latin emperor's nomen by their exceptions, if ruled); sex honoured (no man's form on a woman: today
+  Norse 1,359 of 1,359, Slavic 974 of 1,239, Celtic 511 of 1,278); kin sharing what kin share; no whole name twice.
+- **WHAT MOVES, FOR THE CHAIR'S SIGNING**: the generator golden master, the goal hashes and the dossier prose manifest
+  (the tie lines are drawn on keys that hold names), and the five pins of a born name (1f). Old saves do not move.
+- **FILES ANOTHER LANE IS WRITING**: `src/data/namingData.js` and `src/data/faceHonorifics.js` are the South Asian
+  lane's (U4; the honorific cells after U1b; N-12 point 7 (b): the cultures' builder writes the cultures' data). The
+  forms' builder comes after it, or the chair joins the two.
+
+## THE CHAIR'S RULINGS MET, JUDGED (COMMON point 13)
+
+- N-12 point 6 (d) (4), A NUMBER FOR THE HEADS OF RULING AND NOBLE HOUSES: AMENDED BY N-15 point 4 (c), and this
+  seat's finding agrees: it was too wide. Of the six cultures closed here,
+  a number is period-true for none in life (Norse, Slavic, Latin, Greek: RECALLED; Germanic: a sovereign's, G-S4 and
+  the chair's own read of the numismatic note). Proposed: a number for the ruler of a Royal seat or Palace alone, where the
+  culture's table gives one (Germanic); elsewhere the culture's own mark (a byname, the father's full name).
+- N-12 point 6 (d) (3), now N-15 point 4 (a) (ii), the small share "to those whom that world itself would give it":
+  two worlds give it widely, by descent or by grant and never by chance: the Celtic lord's poorer kin; the Latin
+  emperor's family name. "A quarter of the high" in the other tables is this seat's proposal of whom each world gave it
+  (a great family's younger children in its church and its commands), the chair's to rule culture by culture.
+- N-12 point 6 (c), the answer to the owner: its "the two largest kinds, place and parent" is England's; in the
+  owner's own picture, the German, the trade's name is the most borne (Germanic section). N-15 READ AT THIS SEAT'S
+  CLOSE (its message of 05:55 UTC reached no turn of this seat): the six cultures closed here were begun before it was
+  read and are reshaped to it: each opens with its rule and reasons; the owner's English claims are judged for the
+  Germanic alone; each table's forms are that world's own, with "none in this world" where it had none.
+- N-12 point 5 (e), "GREAT KHAN" (to be checked in passing): NOT CHECKED; the Steppe-inspired culture is not closed.

@@ -9,10 +9,12 @@ pick is a hash, so a rerun prints the same names. Nothing is built under `src`.
 
 ## GERMANIC-INSPIRED
 
-Read it so: the thorp's reeve keeps her office's name; the countryfolk of the village are named for their own trade, their
-father, their dwelling or a nickname; the town's middling people carry inherited trade names, fathers' names, origins in
-"-er", dwellings and nicknames; the metropolis's lords and ladies bear "von" and the seat of their house, a lord and a
-lady of one power sharing it, and a quarter of its high clergy and commanders are a noble house's younger children.
+THE RULE. A person here has a given name and one family name, usually inherited. Most often it is a trade's name
+(Müller, Schmidt), else a father's name, a home town with "-er", where the house stands, or a nickname. Lords and ladies
+bear "von" and their seat; only a king or queen bears a number. In small places a woman's name may end in "-in"
+(Müllerin). A son who shares his father's name is "the Younger". This is how German towns named people from the 1200s to
+the 1400s. WHAT A NAME TELLS YOU HERE: a "von" means a noble house; a trade's name may be the person's own trade or a
+grandfather's.
 
 | birth | house | trade (title) | standing | today | new | the form |
 |---|---|---|---|---|---|---|
@@ -48,8 +50,11 @@ lady of one power sharing it, and a quarter of its high clergy and commanders ar
 
 ## NORSE-INSPIRED
 
-Read it so: nearly everyone is told apart by the father (a daughter by "-dottir"); a byname in plain English
-stands in its place for some, more often for the great; no one bears a family or house name.
+THE RULE. A person here has a given name and is known as the son or daughter of the father: Thorvald Eiriksson,
+Gudrun Thorvaldsdottir. Some, and the great most of all, go by a byname instead: Ketil Flatnose, Ulf the Quiet. Nobody
+has a family name, and a ruler has a byname, never a number. A woman keeps her father's name when she marries. This is
+how the runestones and the sagas name people. WHAT A NAME TELLS YOU HERE: who the father is; rank shows in the title,
+not the name.
 
 | birth | house | trade (title) | standing | today | new | the form |
 |---|---|---|---|---|---|---|
@@ -85,9 +90,11 @@ stands in its place for some, more often for the great; no one bears a family or
 
 ## CELTIC-INSPIRED
 
-Read it so: most people are told apart by the father ("mac", "ní") or by a kindred's O' or Mac name; the
-city's lords bear their great kindred's name and a few of the lord's poorer kin bear it too; the craft kindreds
-(MacGowan, the smith's son) are the owner's "Smithson".
+THE RULE. A person here is the son ("mac") or the daughter ("ní") of the father, or bears the kindred's name with "O'"
+or "Mac". Lords bear a great kindred's name, and the lord's poorer cousins in his country bear it too. The craft families
+are named for the craft: MacGowan is the smith's son. A Welsh-named person uses "ap" and "ferch". This is how Ireland and
+Wales named people before the Normans. WHAT A NAME TELLS YOU HERE: the father, or the kindred, and so whose kin a person
+is.
 
 | birth | house | trade (title) | standing | today | new | the form |
 |---|---|---|---|---|---|---|
@@ -119,9 +126,11 @@ city's lords bear their great kindred's name and a few of the lord's poorer kin 
 
 ## SLAVIC-INSPIRED
 
-Read it so: people are named for the father ("-ov", a woman's "-ova"), for a father's nickname or trade (Kuznetsov,
-the smith's); the metropolis's lords bear a house in "-sky"; the given names still mix the Slavic worlds, which
-the block tag cures.
+THE RULE. A person here bears the father's name made into "-ov", "-ev" or "-in" (a woman's "-ova", "-eva", "-ina"),
+or the father's nickname or trade made so: Volkov is "the Wolf's", Kuznetsov "the smith's". Lords and ladies bear a
+house's name in "-sky" from their lands; the ruler is known by his father's full name in "-ovich". A town of the
+southern block uses "-ić". This is how the Rus' and Muscovy named people. WHAT A NAME TELLS YOU HERE: the father, his
+nickname or his trade; "-sky" means a noble house.
 
 | birth | house | trade (title) | standing | today | new | the form |
 |---|---|---|---|---|---|---|
@@ -156,9 +165,11 @@ the block tag cures.
 
 ## LATIN-INSPIRED
 
-Read it so: the citizen bears a praenomen and a family name, the newly enfranchised the emperor's "Aurelius" or
-"Flavius", the humble one name and the father's; the lords alone bear three names of a great gens; a woman bears her
-family's name made feminine and a feminine cognomen.
+THE RULE. A citizen here bears a first name and the family's name (Gaius Terentius), or the family's name and a
+cognomen. Newly made citizens bear the emperor's family name, Aurelius or Flavius, whoever they are. The humble and the
+unfree bear one name and their father's. Only the great bear three names, of a great family. A woman bears her family's
+name made feminine and a feminine cognomen. This is how Rome named people. WHAT A NAME TELLS YOU HERE: the family; three
+names mean a great house.
 
 | birth | house | trade (title) | standing | today | new | the form |
 |---|---|---|---|---|---|---|
@@ -192,8 +203,10 @@ family's name made feminine and a feminine cognomen.
 
 ## GREEK-INSPIRED
 
-Read it so: the common and the middling are "son of" or "daughter of" their father, or "of" their city, or their
-trade; only the city's lords bear a great house's name, a woman in its feminine.
+THE RULE. A person here bears one name and is known as the son or the daughter of the father (Symeon son of
+Basileios), or by the city they came from (Irini of Hagiodion), or by a trade. Only the great bear a house's name, a woman
+in its feminine (Hypatia Synadene). This is how the Greek cities named people; family names came only to the great of the
+later Empire. WHAT A NAME TELLS YOU HERE: the father or the home; a house's name means the great.
 
 | birth | house | trade (title) | standing | today | new | the form |
 |---|---|---|---|---|---|---|
