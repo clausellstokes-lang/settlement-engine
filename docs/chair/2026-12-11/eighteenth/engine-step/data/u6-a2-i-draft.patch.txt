@@ -198,7 +198,7 @@ index 6927b6ec8..a3434c3d8 100644
    return false;
  }
 diff --git a/src/domain/worldPulse/supplyKernel.js b/src/domain/worldPulse/supplyKernel.js
-index d68076365..99e8f7c2a 100644
+index d68076365..ba21a407d 100644
 --- a/src/domain/worldPulse/supplyKernel.js
 +++ b/src/domain/worldPulse/supplyKernel.js
 @@ -28,6 +28,8 @@
@@ -210,7 +210,24 @@ index d68076365..99e8f7c2a 100644
  import { warFrontsInto, warFrontsFrom } from './warFrontReads.js';
  import { withImpairment, withoutEventImpairments } from '../entities/status.js';
  import {
-@@ -98,10 +100,11 @@ export function buildProducerIndex(snapshot) {
+@@ -80,6 +82,16 @@ const CRITICAL_CRITICALITY = 0.5;
+ // alignment; a merchant caravan uses this steady default.)
+ const SUPPLY_RISK_TOLERANCE = 0.6;
+ 
++/**
++ * Does a chain's good (a resource or an output, as the chain wrote it) name `goodId`, read at the door as a trade list's
++ * entry is (ENGINE STEP 8, (a2) (i); the chair's ruling of 07:33 UTC): its goods keyed, never a loose match.
++ * @param {import('../region/goodsCatalog.js').GoodInput | undefined} value @param {string} goodId @returns {boolean}
++ */
++function chainReadNames(value, goodId) {
++  if (value == null) return false;
++  return catalogueGoodsOfEntry(value).some((g) => g.id === goodId);
++}
++
+ /** @param {NonNullable<CatalogGood>} good @returns {boolean} */
+ function isShippableInput(good) {
+   return good.kind === 'good' && !NON_SHIPPED_CATEGORIES.has(String(good.category));
+@@ -98,10 +110,11 @@ export function buildProducerIndex(snapshot) {
    for (const item of snapshot?.settlements || []) {
      const id = String(item.id);
      for (const label of canonExports(item.settlement) || []) {
@@ -226,7 +243,19 @@ index d68076365..99e8f7c2a 100644
      }
    }
    for (const list of producers.values()) list.sort();
-@@ -157,9 +160,8 @@ export function deriveConsumingLinks(settlement, settlementId, producers, digest
+@@ -121,9 +134,8 @@ export function resolveConsumingInstitution(settlement, goodId) {
+   const chains = settlement?.economicState?.activeChains || [];
+   const institutions = settlement?.institutions || [];
+   for (const chain of chains) {
+-    const rid = normalizeGood(chain?.resource)?.id;
+-    const did = normalizeGood(chain?.dependency?.resource)?.id;
+-    if (rid !== goodId && did !== goodId) continue;
++    // (a2) (i), the chair's ruling of 07:33 UTC: a chain's goods are read at the door, as the link's keyed input is
++    if (!chainReadNames(chain?.resource, goodId) && !chainReadNames(chain?.dependency?.resource, goodId)) continue;
+     const processor = String((chain?.processingInstitutions || [])[0] || chain?.dependency?.institution || '');
+     if (!processor) continue;
+     const needle = processor.toLowerCase();
+@@ -157,9 +169,8 @@ export function deriveConsumingLinks(settlement, settlementId, producers, digest
    /** @type {SupplyLink[]} */
    const links = [];
    const seen = new Set();
@@ -238,7 +267,19 @@ index d68076365..99e8f7c2a 100644
      seen.add(g.id);
      const producerIds = (producers.get(g.id) || []).filter((pid) => pid !== settlementId);
      if (!producerIds.length) continue; // nobody else produces it → local/self-sufficient
-@@ -377,13 +379,14 @@ export function buildProducers(snapshot, localSettlements) {
+@@ -353,9 +364,9 @@ export function countProducingChains(settlement, goodId) {
+   for (const chain of chains) {
+     let makes = false;
+     for (const output of /** @type {string[]} */ (/** @type {{ outputs?: string[] }} */ (chain)?.outputs || [])) {
+-      if (normalizeGood(output)?.id === goodId) { makes = true; break; }
++      if (chainReadNames(output, goodId)) { makes = true; break; }
+     }
+-    if (!makes && /** @type {{ exportable?: boolean }} */ (chain)?.exportable && normalizeGood(chain?.resource)?.id === goodId) makes = true;
++    if (!makes && /** @type {{ exportable?: boolean }} */ (chain)?.exportable && chainReadNames(chain?.resource, goodId)) makes = true;
+     if (makes) n += 1;
+   }
+   return n;
+@@ -377,13 +388,14 @@ export function buildProducers(snapshot, localSettlements) {
      const settlement = localSettlements.get(sid) || item.settlement;
      if (!settlement) continue;
      for (const label of canonExports(settlement) || []) {
@@ -260,7 +301,7 @@ index d68076365..99e8f7c2a 100644
      }
    }
    return producers;
-@@ -723,7 +726,7 @@ function buildSmuggleContext({ worldState, itemById, localSettlements }) {
+@@ -723,7 +735,7 @@ function buildSmuggleContext({ worldState, itemById, localSettlements }) {
    const contrabandCatMemo = new Map();
    const contrabandCatOf = (/** @type {string} */ goodId) => {
      if (contrabandCatMemo.has(goodId)) return /** @type {string|null} */ (contrabandCatMemo.get(goodId));
@@ -269,7 +310,7 @@ index d68076365..99e8f7c2a 100644
      const c = contrabandCategoryOf(cat, goodId);
      contrabandCatMemo.set(goodId, c);
      return c;
-@@ -755,7 +758,7 @@ function buildSmuggleContext({ worldState, itemById, localSettlements }) {
+@@ -755,7 +767,7 @@ function buildSmuggleContext({ worldState, itemById, localSettlements }) {
        category: contrabandCatOf(String(goodId)), gateVector: cultureOf(String(gateId)), originVector: cultureOf(String(originId)),
      }),
      // The resistance category: the contraband category (slaves/military/…) or the catalog category.
@@ -279,10 +320,10 @@ index d68076365..99e8f7c2a 100644
  }
  
 diff --git a/tests/joins/listEntryGoodsKeyed.test.js b/tests/joins/listEntryGoodsKeyed.test.js
-index 31e00b96a..7c8df7c08 100644
+index 31e00b96a..439abc801 100644
 --- a/tests/joins/listEntryGoodsKeyed.test.js
 +++ b/tests/joins/listEntryGoodsKeyed.test.js
-@@ -126,3 +126,41 @@ describe('(a2) (iii): the four sentences of supplyWebWarfare print a good\'s own
+@@ -126,3 +126,53 @@ describe('(a2) (iii): the four sentences of supplyWebWarfare print a good\'s own
      expect(src).not.toMatch(/\$\{[^}]*\.input\}/);
    });
  });
@@ -322,5 +363,17 @@ index 31e00b96a..7c8df7c08 100644
 +    const ids = new Set(['a', 'b']);
 +    const out = goodsTraversals({ worldState: { spatialLedgers: { supplyShipments: { k: { sourceId: 'a', settlementId: 'b', input: 'supply.raw_hides', starving: true } } } }, index: /** @type {never} */ ({ memberIds: ids, importsOf: new Map(), exportsOf: new Map() }), memberIds: ids, partnersOf: new Map() });
 +    expect(out.map((t) => t.good)).toEqual(['supply.raw_hides']);
++  });
++  test('the kernel\'s chain reads: a chain making "Metal tools" is a producing chain of tools, and its rate follows (countProducingChains, buildProducers; the chair\'s ruling of 07:33 UTC)', async () => {
++    const { countProducingChains, buildProducers } = await import('../../src/domain/worldPulse/supplyKernel.js');
++    const { productionRateFor } = await import('../../src/domain/spatial/commodityFlow.js');
++    const settlement = { ...town('a', ['Metal tools']), economicState: { primaryExports: ['Metal tools'], activeChains: [{ outputs: ['Metal tools'] }] } };
++    expect(countProducingChains(/** @type {never} */ (settlement), 'supply.tools')).toBe(1);
++    expect(buildProducers({ settlements: [{ id: 'a', settlement: /** @type {never} */ (settlement) }] }, new Map()).map((p) => [p.good, p.rate])).toEqual([['supply.tools', productionRateFor({ producingChainCount: 1 })]]);
++  });
++  test('the kernel\'s chain reads: a link for raw hides finds the tannery whose chain takes them (resolveConsumingInstitution)', async () => {
++    const { resolveConsumingInstitution } = await import('../../src/domain/worldPulse/supplyKernel.js');
++    const settlement = { institutions: [{ name: 'Tannery' }], economicState: { primaryImports: ['Raw hides'], activeChains: [{ resource: 'Raw hides', processingInstitutions: ['Tannery'] }] } };
++    expect(resolveConsumingInstitution(/** @type {never} */ (settlement), 'supply.raw_hides')).toBe('Tannery');
 +  });
 +});
