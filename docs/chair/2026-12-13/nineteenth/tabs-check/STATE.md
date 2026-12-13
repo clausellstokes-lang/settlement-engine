@@ -45,6 +45,7 @@ row's label, once; none is written here.
 | T22 Chronicle, T27 narrative banner | STANDS on my cases; one state of each NOT READ (named by message) |
 | T24 simulation band and drawer | DOES NOT STAND: a find, sent by message |
 | T25 search and its results | DOES NOT STAND: a find, sent by message, widened by message |
+| T25 re-read at TABS BUILD 1's 1190759d18, at the chair's ask by message (07:23 to 07:25 UTC, merging nothing) | STANDS; the word sent by message at 07:25 UTC |
 | T28 session notices and regen overlay | DOES NOT STAND: a find, sent by message |
 | T30 AI confirm dialogs | NOT READ: they open on an owner's action alone |
 | T34 finds outside the table | sent by message |
