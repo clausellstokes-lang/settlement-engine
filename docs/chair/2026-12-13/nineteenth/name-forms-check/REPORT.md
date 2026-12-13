@@ -25,6 +25,7 @@ is judged only as plausible or not.
 | latin | 11 | 6 | 0 | 5 (THE SHARES OF L1 AND L2; L3 "Flavius"; L4 TRADE; L6 NOBLE; THE PAIRING) | 0 |
 | norse | 9 | 6 | 1 | 2 (N0's BEARER; THE GENITIVE RULE) | 0 |
 | celtic | 9 | 3 | 3 | 2 (C2's WOMAN'S FORM; C4 TRADE KINDRED) | 1 (C0 ONE NAME ALONE) |
+| slavic | 9 | 2 | 3 | 4 (SL3 TRADE'S SON; SL4 NOBLE; SL6 SOUTH BLOCK; THE PAIRING) | 0 |
 
 ## GERMANIC-INSPIRED (`germanic`), CLOSED (08:28 UTC, its commit)
 
@@ -492,3 +493,82 @@ THE QUERIES (helper A's are A1 to A28, helper B's B1 to B28, each as run):
 - B26: occupational surnames rare in Gaelic Ireland compared with England, most Irish surnames patronymic; hereditary craftsmen families medieval
 - B27: Clan MacQuarrie and Clan MacEwen of Otter earliest documentary record century
 - B28: descendants of Irish kings who failed to win the kingship sank in status within a few generations, collateral branches lost noble rank
+
+## SLAVIC-INSPIRED (`slavic`), CLOSED (10:04 UTC)
+
+THE FORMS AS RULED: NAME FORMS MEASURE 1's table (its REPORT, SLAVIC), accepted by N-18 point 5 (a), with the one name
+alone of N-18 point 3 (c); one block a town, East three in four, South one in four. THE AGE read: the Rus'
+principalities and Muscovy, with the South Slavic lands as a second block. Nine rows. 46 searches by the helpers (A1
+to A24, B1 to B22); in three of them a long dash between two centuries is written "to" here.
+
+| row | the form as ruled | verdict | the claim's readings | the denial's readings | beside it |
+|---|---|---|---|---|---|
+| SL0 ONE NAME ALONE | the given name alone; countryfolk and labourers | STANDS THIN | peasants in charters "likely to use a diminutive, and to not use patronymics" (Kargashina, through a heraldic society's article, MAP); in the South block a given name alone was usual (an encyclopaedia, MAP) | sixteenth-century village cadastres give 90 to 95% of villagers a given name and a patronymic, rarely a nickname (Sosnowski, a Łódź article, MAP); two thirds of Kargashina's sample bear bynames (MAP) | (3) Beside N-18 point 3 (c): the shares are high for Muscovy's records of the sixteenth century, where a lone name is a small residue, the peasant marked by a diminutive ("Ivashko"). Queries A1, A2, A22, A24. |
+| SL1 FATHER | given + the father's name in "-ov", "-ev", "-in"; a woman "-ova", "-eva", "-ina" | STANDS (the woman's bare form THIN) | "Gridia Timofeev syn Batutin", 1538 (a heraldic society's article citing Tumanova, 1989, MAP); lesser service men in "-ov"/"-ev" from the late fifteenth century (Bentsianov, MAP); Sosnowski (MAP) | a byname of the generation; peasants' surnames from the seventeenth century to after 1861 (MAP) | (4) The age wrote "Petrov syn", "Ivanova doch'"; a bare "-ova" is "rare"; a wife "Evseevskaia zhena" (Wickenden; Goldschmidt, MAP). (2) The South block's form is SL6. Queries A2 to A5, A20, A22. |
+| SL2 NICKNAME'S SON | given + a nickname's "-ov" ("Volkov", "Sokolov"); 30% | STANDS THIN | names "from any Russian word", the Byk family, names of the wolf "not rare" (a heraldic society; the encyclopaedia; a Russian history portal, MAP); names off the church calendar official in sixteenth-century Kolomna (a Moscow university thesis, MAP) | Volk, Sokol, Lebed not found in records by search; Lebedev a clergy favourite, seminary names from the late seventeenth century (MAP); nickname elements rarer (MAP) | (3) 30% is high. Queries A6, A7, A19, A22. |
+| SL3 TRADE'S SON | given + the trade's "-ov" ("Melnikov", "Kuznetsov") for the card's own trade | DOES NOT STAND | "-ov" of a trade means "of the smith", naming the FATHER's work (the encyclopaedia; a genealogy site; a newspaper's interview, MAP) | in the mid-sixteenth century such names were still bynames, patronymics or nicknames (a Moscow university thesis, MAP); "-ov"/"-ev" "abbreviated patronymics" from the late fifteenth century (Bentsianov, MAP); peasants' surnames in the late nineteenth century (MAP) | IN ITS PLACE THE READING GIVES: "-ov" of a trade names the father's trade; a man's own trade was the bare word after his name ("Ivan kuznets", an inference, NOT FOUND by search); no inherited trade surname for commoners in the age. Queries B1, B2, B7, B9, B10, B18, B19. |
+| SL4 NOBLE | given + a house in "-sky" from its lands; a woman "-skaya"; all the noble | DOES NOT STAND (as "all the noble") | appanage houses, Odoyev 1376, Vorotynsk (the encyclopaedia, MAP); "-sky" from "estates or villages owned by noble households" (MAP); fixed among the upper classes in the late fifteenth and sixteenth centuries (a heraldic society's essay, MAP) | the great untitled boyar houses bore "-ov" and "-in", Morozov, Saltykov, Golovin (Quaestio Rossica; the Velvet Book through the encyclopaedia, MAP); princely branches bore nickname names, Repnin, Golitsyn, Dolgorukov (MAP); in the Kievan age no house names, only patronymics and "-ovichi" branch labels (MAP) | IN ITS PLACE THE READING GIVES: "-sky" for princely houses from their appanages, late; "-ov" and "-in" for untitled boyar houses; in the Kievan age the great by a patronymic. "-skaya" for a princess: only modern renderings (MAP); the age gives "-ovna" or a named man's wife or daughter. (2) "-sky" is Polish-Lithuanian too. Queries B3, B4, B8, B10, B13, B14, B16. |
+| SL5 THE RULER | given + the full patronymic in "-ovich" ("Yaroslav Vladimirovich"); a woman "-ovna" | STANDS (for Muscovy after about 1480) | "-vich" granted to the Stroganovs in 1610, "otherwise reserved for royalty and high nobility" (the encyclopaedia; a Siberian university paper, MAP); the tsar's honour (Goldschmidt, MAP) | Bentsianov (Voprosy onomastiki, 2023): "-vich" widespread from the twelfth to the mid-fifteenth century, a status mark only from the 1480s (MAP) | (4) The age's princely form is the contracted "-ich" ("Svyatoslavich"); "-ovna" is later (Wickenden, MAP). Queries A8, A9, A20. |
+| SL6 SOUTH BLOCK | given + an "-ić" name, hereditary; a woman the same | DOES NOT STAND | "-ić" "originally functioning to create patronymics" (the encyclopaedia, MAP); great lineages from a founder, Branković (the encyclopaedia; popular sites, MAP, thin) | ordinary people by a given name, "sometimes with a patronymic, profession or toponymic", fixed surnames standardised in 1851 (the encyclopaedia, MAP); some lineage names are historians' labels (MAP); medieval women by a given name with the father's or husband's name or a title (an Austrian academy's project, MAP); the identical "-ić" for a woman is the modern standard (a Croatian journals portal, MAP) | IN ITS PLACE THE READING GIVES: "-ić" as a patronymic, "son of Petar", changing each generation, hereditary only for some great lineages; a woman by her given name with her father's or husband's name. (4) The old "-ićka" form now reads as mocking (MAP): not to be printed. Queries B5, B6, B11, B12, B17, B20, B21. |
+| THE MARK OF A GENERATION | "the Younger" on about one man in fifty | STANDS THIN | Andrei Bolshoi (1446) and Andrei Menshoi (1452), sons of Vasily II (the encyclopaedia, MAP) | naming a son after his living father was barred, the bar partly kept into the sixteenth century (Litvina and Uspenskij, MAP) | (4) The age's words are "Bolshoi", "Menshoi", "Molodoy", parting same-named brothers. Queries A10, A11, A21. |
+| THE NOBLE PAIRING | "-sky" and the full "-ovich" imply nobility; "-ov" does not; "Romanov" leaves | DOES NOT STAND | by the sixteenth and seventeenth centuries "-vich" "restricted ... to only the highest dignitaries" (MAP); Kievan princes' patronymics (MAP) | "-vich" a sign of respect in private sources, a status mark only from the 1480s (Bentsianov, MAP); boyar houses of "-ov" and "-in" (as SL4) | It falls with SL4; one way only, "-sky" and "-ovich" do imply high standing late in the age. "Romanov" leaving is right. Queries B4, B9. |
+
+(5) THE NAMES BESIDE THE FORMS (the lists are the cultures' readers'; queries A12 to A17, A23, B21). OF THE AGE, the
+South block's: Uglješa, Olivera (an Austrian academy's project, MAP). MODERN: Gordana (a novel of 1935), Biljana (most
+given in 1971 to 1973), Galina (in fashion after 1917), Zhanna (the French Jeanne); Slavica and Tijana undated
+(MAP). POLISH OR CZECH: Wojciech, Kamil, Klara (a dictionary of medieval names; Polish guides, MAP). NOT FOUND:
+Dragana, Ljubica, Olia. "Gavril" is the Bulgarian or Romanian form; the East wrote Gavriil or Gavrila (RECALLED). (2)
+The samples put South Slavic given names before East Slavic "-ov" names in one town: the first reader's block tag on
+every given name is not yet in the samples.
+
+THE CHAIR'S RULINGS, READ (COMMON point 13). N-18 POINT 3 (c): the one name alone stands thin for this culture, its
+shares high for Muscovy's sixteenth-century records (SL0).
+
+THE QUERIES (helper A's are A1 to A24, helper B's B1 to B22, each as run):
+
+- A1: medieval Muscovy peasants recorded in documents by a single personal name only without patronymic
+- A2: Muscovite cadastres pistsovye knigi peasants named "Ivashko" "syn" patronymic and nickname naming formula
+- A3: Old Russian "Petrov syn" patronymic changed every generation not hereditary surname
+- A4: when did Russian surnames ending -ov become hereditary nobility fifteenth sixteenth century peasants nineteenth century emancipation
+- A5: medieval Russian women named in documents as a man's daughter or wife "doch" "zhena" possessive form of father's or husband's name
+- A6: Old Russian non-calendar personal names Volk Sokol Byk Lebed borne as names fourteenth sixteenth century Tupikov dictionary origin of surnames
+- A7: Russian surnames Sokolov Lebedev given to clergy in seminaries eighteenth nineteenth century origin
+- A8: Muscovy right to be written with "-vich" patronymic honour granted by tsar Stroganov privilege lower ranks "-ov syn"
+- A9: Kievan Rus chronicles princes patronymic ending -ich "Volodimerich" "Svyatoslavich" only princes, commoners without patronymic in -vich
+- A10: Andrei Bolshoi Andrei Menshoi brothers with the same name sons of Vasily II distinguished as elder and lesser
+- A11: Rurikid princes avoided naming a son after his living father name choice Litvina Uspensky Ivan Molodoy exception
+- A12: medieval Serbian charters Dečani chrysobull peasants names patronymic form -ić or "son of" single name
+- A13: which baptismal names were used in medieval Rus' Gavriil Mikhail Isidor Varvara Darya Zoya Marina Anna Valentin Evgeny attested before 1500
+- A14: Russian female names Galina Zhanna Veronika rare before the twentieth century became popular in Soviet era; Olya modern diminutive of Olga
+- A15: medieval Serbian personal names Uglješa Olivera Ljubica Dragana fourteenth century Nemanjić era attested
+- A16: Serbian female names Gordana Biljana Slavica Tijana modern origin popular from twentieth century not medieval
+- A17: given names Wojciech Kamil Klara Polish Czech Catholic usage, not found among medieval East Slavic Orthodox or Serbian names
+- A18: srednjovekovna Srbija imenovanje ljudi lično ime i očevo ime nastanak prezimena na -ić XIV vek povelje
+- A19: древнерусские некалендарные имена Волк Сокол Бык как личные имена XV to XVI вв. фамилии Волков Соколов происхождение
+- A20: полуотчество на -ов и отчество на -вич привилегия знати "Петров сын" Московская Русь XVI to XVII вв.
+- A21: одноимённые братья в одной семье Большой и Меньшой различение в документах XV to XVI вв. Иван Большой Иван Меньшой обычай
+- A22: писцовые книги XVI века как записаны крестьяне только имя или имя с отчеством и прозвищем однокомпонентные именования
+- A23: имя Жанна в России с XX века мода; имя Галина редкое до революции популярно в 1920-1930-е годы
+- A24: Serbian patronymic surname suffix -ić -ović -ević versus Russian and Bulgarian -ov -ev; how medieval Serbs were named, Branković Lazarević
+- B1: Kuznetsov Melnikov Goncharov surname origin "son of the smith" occupational possessive -ov meaning
+- B2: when did Russian peasants get hereditary surnames serfs nicknames patronymics before 19th century emancipation
+- B3: Russian princely surnames from appanage towns Shuisky Obolensky Vorotynsky Odoevsky when family names formed
+- B4: untitled Muscovite boyar families Morozov Saltykov Sheremetev Godunov surnames derived from ancestor nickname
+- B5: medieval Serbia hereditary family names Branković Mrnjavčević Lazarević nobility surname patronymic origin
+- B6: Serbian surnames -ić became hereditary when commoners 18th 19th century patronymic not fixed
+- B7: фамилия Кузнецов происхождение сын кузнеца прозвище писцовые книги XV XVI век впервые упоминается
+- B8: Russian clergy surnames ending -sky created in seminaries 18th century from church feasts Preobrazhensky Voskresensky origin
+- B9: Muscovy right to be written with -vich patronymic honour granted high rank Stroganov lower ranks "Petrov syn" half-patronymic
+- B10: myth that Russian surnames ending -sky mean noble origin while -ov names are common, noble families with -ov names
+- B11: traditional Serbian naming of married women by husband's name suffix -ica -ka Jovanovica Petrovićka folk custom surname
+- B12: how were women named in medieval Serbian charters given name and title without family name daughter of despot sources
+- B13: Elena Glinskaya Solomonia Saburova sixteenth century Muscovite noblewomen feminine family name form how recorded in sources
+- B14: Muscovite documents women identified only as wife or daughter of a man "Ivanova zhena" no own surname 16th 17th century naming
+- B15: Kievan Rus princesses called by father's name Yaroslavna patronymic -ovna -evna in chronicles medieval women
+- B16: Kievan Rus princes had no surnames known by patronymic -ovich dynastic branches Olgovichi Monomashichi house names appear later
+- B17: nastanak prezimena u Srbiji srednji vek nasledna prezimena vlastela -ić patronim Dečanska hrisovulja imena seljaka
+- B18: именование женщин в Московской Руси XVI век по имени мужа Ивановская жена княжна отчество фамилия
+- B19: smith byname medieval Russia "Kuznets" recorded as nickname of the craftsman himself dated examples period Russian names dictionary
+- B20: srpska ženska prezimena nekada udata žena po mužu Petrovićka devojka Petrovićeva narodni običaj oblik prezimena žene
+- B21: Nemanjić name not used by the dynasty itself in medieval sources term coined by historians "holy root" Serbian dynasty
+- B22: Ярославна отчество княгини в летописи древнерусские женщины назывались по отцу -овна -евна XII век

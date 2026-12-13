@@ -34,3 +34,12 @@ message when found. The readings and their grades are in `REPORT.md`, under the 
 |---|---|---|
 | C2 KINDRED, a woman's form | "the same" as a man's ("Sorcha O'Reilly") | A woman never bore "Ua/Ó" or "Mac": the annals write "ingen Uí X", the daughter of the kindred's descendant, later "Ní" with an Ó name and "Nic" with a Mac name. A woman's "O'Reilly" is the modern anglicized usage. The age spelt the man's "Ua"; native Wales had no kindred names. |
 | C4 TRADE KINDRED | a craft kindred's name (MacGowan, MacIntyre, MacWard, MacTaggart) for the card's own trade | "Mac an Ghabhann" is the smith's son; a smith himself was "X Gobha". Hereditary craft kindreds are not shown in the age, the learned (Mac an Bhaird) apart; MacIntyre and MacTaggart are Scottish and later. |
+
+## SLAVIC-INSPIRED (sent 10:04 UTC)
+
+| label (NAME FORMS MEASURE 1) | as ruled | what the reading gives in its place |
+|---|---|---|
+| SL3 TRADE'S SON | the trade's "-ov" for the card's own trade, else inherited | "-ov" of a trade names the father's trade (the smith's son); a man's own trade was the bare word after his name ("Ivan kuznets", inferred); no inherited trade surname for commoners in the age. |
+| SL4 NOBLE | a house in "-sky" for all the noble; a woman "-skaya" | "-sky" for princely houses from their appanages, late in the age; "-ov" and "-in" for the untitled boyar houses (Morozov, Saltykov); in the Kievan age a patronymic and no house name. A princess by "-ovna" or as a named man's wife or daughter; "-skaya" only in modern renderings. |
+| SL6 SOUTH BLOCK | "-ić", hereditary; a woman the same | "-ić" as a patronymic changing each generation, hereditary only for some great lineages; commoners' surnames fixed in 1851; a woman by her given name with her father's or husband's name. The old "-ićka" now reads as mocking and is not printed. |
+| THE NOBLE PAIRING | "-sky" and "-ovich" imply nobility; "-ov" does not | Falls with SL4: "-ov" and "-in" were also the great boyar houses' names; "-vich" a mark of status only from the 1480s. |

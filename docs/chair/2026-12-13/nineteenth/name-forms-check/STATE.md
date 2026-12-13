@@ -66,13 +66,21 @@ matched. Times are from `date -u`.
 - N-25 POINT 4 (d), the chair's recalled "-ar" names, READ at 09:47 UTC (S9, S10): none struck; Bard and Gizur thin.
   The record read at 09:46 UTC, `5d2209f8fc49`: N-25 points 4 and 9 name this seat.
 
+- SLAVIC-INSPIRED, closed 10:04 UTC: 9 rows; 2 STAND, 3 STAND THIN, 4 DO NOT STAND (SL3, SL4, SL6, the pairing),
+  sent at 10:04 UTC; 0 NOT FOUND. This turn's searches: 127 of 200 by its close.
+
+- THE RECORD read at 10:08 UTC, `037c1f395efa`: N-26 point 6 closes the Norse-inspired forms (the lists' names leave
+  by a swap, never a cut, after a searching reader sorts them); N-27 point 3 amends the Celtic-inspired on this seat's
+  reading ("Ní Reilly", "NicQuarrie"; the card's own trade a plain English byname); N-27 point 9 owes a successor's
+  start file for this check, whose line is near. A message of the chair's sent 09:54 UTC has not reached this turn.
+
 ## NOT DONE
 
 - A PENDING UNIT (N-25 point 4 (d)): when NAME FORMS BUILD 2's table of the product's Norse names that take "-ar" is
   on `lane/name-forms-build-2026-12-13`, read it name by name against the endings in REPORT's Norse section, and send
   any name it gets wrong. Not drafted at 09:48 UTC.
 
-In the start file's order: slavic, greek; east_asian, south_asian, mesoamerican; arabic, steppe (these
+In the start file's order: greek; east_asian, south_asian, mesoamerican; arabic, steppe (these
 two after the chair's ruling of them is on the record).
 
 HOW A CULTURE IS DONE HERE (for a successor): the helpers' rules are in this session's scratch and are lost with it;
