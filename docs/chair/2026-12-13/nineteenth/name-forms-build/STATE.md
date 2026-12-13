@@ -616,7 +616,7 @@ No template line changes: only the generated names of the Germanic-inspired peop
 
 Nothing outside the lane's own files: `nameFormRows.js`, `nameMaker.js`, and two new files.
 
-## RESUME PLAN (NAME FORMS BUILD 4's, current: a successor starts here alone)
+## RESUME PLAN (NAME FORMS BUILD 4's first, at 4d-ii's push; SUPERSEDED by the one at this file's end)
 
 Units 1 to 3, 4a, 4b with 4c, 4d-i, the frame's cure, the origin's cure and 4d-ii are pushed; 4d-ii's moved holders wait
 for the chair's signing (above) and are pinned again only as signed, in a commit of its own with a dated note. Read
@@ -632,3 +632,74 @@ count). The named files are the 45 listed in STEP 1 above.
 3. UNIT 6, kin, the successor and the stand-in, the blend, each a commit (N-38 point 6 (h): the yield reads the origins
    the blend's people in fact bear; red first on a made blend).
 4. THE FIVE'S ROWS, when the chair's word gives them to this lane (N-34 point 3 first).
+
+## THE CHAIR'S WORD ON 4d-ii (its message of 14:22 UTC; the record takes it as N-43, and N-43 rules where they differ)
+
+- 4d-ii ACCEPTED (`0dfb85d6c8`), the two holds on a veiled card with it; the marks' reading stands.
+- FIND 1 RULED: the servant's row wins over the seat's card; a servant's house form bears a seat of his own; "the
+  overseer" takes Schulz. FIND 2 RULED: a seat is keyed by the birth as well (below). FIND 3 RULED, by rule: a compound of
+  one word twice is not formed. FIND 4: a town's name of "Gold" or "Silber" stands; nothing built.
+- THE HOLDERS: signed in advance within bounds, pinned ONCE after the three cures, in one commit with a dated note naming
+  N-43 (RESUME PLAN item 2).
+
+## FIND 3, BUILT (`3d03adb72`)
+
+- `nameMaker.js :: isFormed`: a prefix equal to its ending, letter case aside, forms no seat and no origin. The row's
+  walk asserts it: red 1 of 6 before (Steinstein; Bergberg as a seat and an origin), 6 of 6 after; the plant red,
+  `nameMaker.js` 6e8125d9d49a90dc before and after. Over the 864: 26 Germanic-inspired births move (the shorter seat list
+  re-keys the seats), no other culture; cards of one word twice 6 to 0, and 24 to 0 in the 360.
+- NAMED, ANOTHER LANE'S: today's town rule names Bergberg (nfx-germanic-hamlet-39) and Waldwalde (nfx-germanic-village-49),
+  2 of the 441 Germanic-inspired births.
+
+## FIND 1, BUILT (`d89223624`)
+
+- `nameMaker.js :: standingOf`: a house of `SERVANT_HOUSES` reads the servant's row before the noble power's test; the
+  house form's seat is the servant's own (`standing !== 'servant' && input.seat`); `GERMANIC_OFFICE_OF` adds "the
+  overseer": Schulz. Red 1 of 7 before, 7 of 7 after; two plants (the standing's order back; the lord's seat handed
+  through), each red, `nameMaker.js` 94a20c45a671af1f before and after.
+- OVER THE 441, old beside new: the unveiled lord's servants 24; office 0 to 20; house 24 to 4; a servant bearing his
+  lord's seat 24 to 0. 24 births move, no other culture.
+- FOUND BY THIS UNIT'S RUN, IN FIND 3: `tests/generators/people/nameMaker.test.js` went red at `3d03adb72` (its handed
+  row's "Stein" with "stein" left 8 seats for its 9 powers; find 3's own run named only the row's file). Cured in
+  `d89223624` by the fixture's prefix ("Stein" to "Adler"), the assertion as it was. The maker's and the reader's seven
+  files 68 of 68.
+
+## THE CLOSE (NAME FORMS BUILD 4)
+
+CLOSED AT ITS LINE at 14:45 UTC, by its own estimate of about 305,000 against 350,000, after find 1: find 2 (three seams,
+the maker, its proofs) would cross it. Pushed: STEP 1 (by message), 4d-ii (`0dfb85d6c`, STATE `f6d376907`), find 3
+(`3d03adb72`), find 1 (`d89223624`), this STATE. The record read at `3cda12c129ba` before the close (N-42 the newest;
+N-43, the chair's word above, not yet on it).
+
+## RESUME PLAN (NAME FORMS BUILD 4's, current: a successor starts here alone)
+
+Read COMMON, your start file, this STATE whole, N-43 and every newer entry naming this lane. Scratch is lost: remake the
+base worktree and the births tool (STEP 1 above; `--extra` for the 360). The named files are STEP 1's 45 (with
+`nameRowsGermanic`).
+1. FIND 2, THE SEAT KEYED BY THE BIRTH AS WELL (N-43): (a) the governing power's seat (`governingSeatOf`) and a card's
+   own seat (`makeName`'s house branch, `seatsFor(culture, [id], ...)`) both take the birth into their key; (b) the key
+   is a value no rename moves: THE RECORD'S SEED, `settlement._seed`, never a printed name; (c) every seam of one birth
+   reads the same seat for the same power. MEASURED, the seed at each seam: `representatives.js` (line 507, `govSeat`;
+   `veil.seed` is `settlement?._seed`), `castPowers.js` (line 334, inside `assignCastPowers`, whose `seed` defaults to
+   `settlement?._seed`: confirm it is in scope at that line), `resolveCrisisCast.js` (line 90, `seed` at line 78). A
+   proposed shape: `NameInput.birth`, handed by each seam; `seatsFor(..., heldSeats, birth)` keys `seat|${birth}|${power}`
+   where a birth is handed, and as today where none is (the handed-row tests). Each seam's hunk keeps its line count.
+   If a seam cannot be handed the seed, STOP and name it. (d) within a town no two powers share a seat. RED FIRST, a
+   commit of its own. PROOFS over the 441: distinct governing seats old beside new (today one per governing power's
+   name, so "von Hartstein" in every town of one power since find 3); two powers of one town sharing a seat, 0; two
+   births of one seed, the same names byte for byte; every other culture byte for byte.
+2. THE PINS, ONCE, after find 2, in one commit with a dated note naming N-43, each old beside new in STATE with its cause
+   in one line. TO PIN AGAIN: `bar2Places2Rows` (the pinned name); `bar3PeopleTies` (the pinned sentence);
+   `people/holderTitleForms` (KEEP's pinned name); `handlerPoolAdmits` (D-2's re-deals by name);
+   `personRenameReachesSentences`, `personRenameAiCopy`, `personRenameAiCopyHomes` (the fixture person's premise,
+   dp-thorp-109's "Gregor Weber"); `personRenameAiCopyServerBar` (the bracketed people's count and its put-back figure);
+   `personRenameAiCopyBar`'s anti-vacuity count ALONE; `generationForkCensus` (A6's count, A1's control digest, the
+   register's figure; the note names the callers by site, as the earlier notes do). NOT RETAKEN: `generatorGoldenMaster`,
+   `dossierProseManifest`, `goalSentencesOnceInTown`'s reference, `personRenameAiCopyBar`'s goals figure: named for the
+   join with their figures at the last tip. BOUNDS: only a name, a sentence, a count or a digest moves; no assertion's
+   sense and no guarantee case is edited; a premise that cannot be kept in its town (dp-thorp-109's "another man's
+   surname is ...") is A ROW FOR THE CHAIR with what would stand in its place, never a case dropped or weakened; a file
+   outside this list that goes red is a STOP; with the anti-vacuity pinned, give the chair `personRenameAiCopyBar`'s goals
+   figure old beside new and, if the rows moved it, by how many and why.
+3. UNIT 5, the other cultures of the six, one a commit (as the earlier RESUME PLAN above words them), only a culture the
+   seat can close whole; then unit 6; then the five's rows when given.
