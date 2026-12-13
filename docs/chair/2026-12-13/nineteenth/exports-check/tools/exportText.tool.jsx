@@ -9,7 +9,7 @@
  * Run from the repository's root (`npm ci` first; `pdftotext` on the PATH):
  *   EXPORTS_OUT=/some/dir EXPORTS_ONLY=worldbook,campaign \
  *     npx vitest run --config docs/chair/2026-12-13/nineteenth/exports-check/tools/vitest.tools.config.mjs
- * EXPORTS_ONLY takes any of: worldbook, campaign, settlement, json, foundry, card, summary (default: all).
+ * EXPORTS_ONLY takes any of: worldbook, campaign, settlement, json, foundry, card (default: all).
  * The towns and campaigns it makes are listed in TOWNS.md beside this file.
  */
 import { describe, test, vi } from 'vitest';
@@ -35,7 +35,7 @@ vi.mock('../../../../../../src/lib/researchCapture.js', async (importOriginal) =
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '../../../../../..');
 const OUT = resolve(process.env.EXPORTS_OUT || join(os.tmpdir(), 'exports-check-out'));
-const ONLY = new Set((process.env.EXPORTS_ONLY || 'worldbook,campaign,settlement,json,foundry,card,summary').split(','));
+const ONLY = new Set((process.env.EXPORTS_ONLY || 'worldbook,campaign,settlement,json,foundry,card').split(','));
 const FONT_DIR = join(ROOT, 'public/fonts');
 
 // The dossier's faces, from disk, before src/pdf/theme.js registers its URLs (the same shim as
@@ -391,6 +391,74 @@ describe('EXPORTS CHECK 1: make every export and take its text out', () => {
         record('E3 account JSON', 'linked towns + campaign today-imported', txt);
       } catch (err) {
         writeFileSync(join(OUT, 'json', 'account-error.txt'), String(err && (err.stack || err.message || err)));
+      }
+    }
+
+    if (ONLY.has('foundry')) {
+      // E6: the Foundry module, by its own entry point, handed what SettlementDetail.jsx:16-19, 414-427 hands it
+      // (the owner's print record; the saved page's options). The zip is caught where it is handed to the download
+      // link, unpacked (python3's zipfile), and every file's text is kept with its HTML tags taken out.
+      const { generateFoundryModule } = await import('../../../../../../src/foundry/generateFoundryModule.js');
+      const { printRecordOf } = await import('../../../../../../src/domain/display/printRecord.js');
+      const { deriveSystemState } = await import('../../../../../../src/domain/state/deriveSystemState.js');
+      const { readFileSync: rf, readdirSync: rd, statSync } = await import('node:fs');
+      let caught = null;
+      const realCreate = URL.createObjectURL;
+      const realRevoke = URL.revokeObjectURL;
+      globalThis.document = {
+        createElement: () => ({ click() {}, set href(_v) {}, set download(v) { if (caught) caught.name = v; } }),
+        body: { appendChild() {}, removeChild() {} },
+      };
+      URL.createObjectURL = (blob) => { caught = { blob }; return 'blob:exports-check'; };
+      URL.revokeObjectURL = () => {};
+      const seam = (c, saves, saveId) => ({
+        settlementId: saveId, worldState: c.worldState || null,
+        regionalGraph: c.regionalGraph || (c.worldState && c.worldState.regionalGraph) || null,
+        settlements: saves, nameById: Object.fromEntries(saves.map((e) => [String(e.id), e.name])),
+      });
+      const listFiles = (dir) => rd(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? listFiles(join(dir, f)) : [join(dir, f)]));
+      try {
+        const cases = [];
+        for (const t of linkedTowns) for (const variant of ['canon_dossier', 'campaign_state']) cases.push(['today-linked', imported, t, variant]);
+        for (const t of linkedTowns) cases.push(['older', older, t, 'canon_dossier']);
+        for (const [ckey, c, t, variant] of cases) {
+          caught = null;
+          await generateFoundryModule(printRecordOf(t.settlement, { audience: 'owner' }), {
+            systemState: deriveSystemState(t.settlement), eventLog: [], phase: 'canon',
+            campaign: seam(c, linkedTowns, t.id), faithUnlocked: true, variant,
+          });
+          const dir = join(OUT, 'foundry', `${ckey}-${variant}-${t.id}`);
+          mkdirSync(dir, { recursive: true });
+          const zip = join(dir, caught.name);
+          writeFileSync(zip, Buffer.from(await caught.blob.arrayBuffer()));
+          const unpacked = join(dir, 'unpacked');
+          execFileSync('python3', ['-I', '-c', 'import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])', zip, unpacked]);
+          const text = listFiles(unpacked).map((f) => `=== ${f.slice(unpacked.length + 1)}\n${rf(f, 'utf8')
+            .replace(/<[^>]+>/g, ' ').replace(/\\n/g, '\n').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"')}`).join('\n');
+          const txt = join(dir, `${caught.name}.txt`);
+          writeFileSync(txt, text);
+          record('E6 Foundry module', `${t.id} ${variant}, campaign ${ckey}`, txt);
+        }
+      } finally {
+        URL.createObjectURL = realCreate;
+        URL.revokeObjectURL = realRevoke;
+        delete globalThis.document;
+      }
+    }
+
+    if (ONLY.has('card')) {
+      // E7: the share card. Its PNG is the SVG `buildShareCardSvg` draws, rasterized in the browser
+      // (lib/shareImage.js:174-235); the words are the SVG's, so the SVG is made here by the same summary the page
+      // hands it (SettlementDetail.jsx:472, settlementToShareSummary) and its <text> runs are kept.
+      const { buildShareCardSvg, settlementToShareSummary } = await import('../../../../../../src/lib/shareImage.js');
+      for (const t of towns) {
+        const dir = join(OUT, 'card', t.id);
+        mkdirSync(dir, { recursive: true });
+        const svg = buildShareCardSvg(settlementToShareSummary(t.settlement));
+        writeFileSync(join(dir, 'card.svg'), svg);
+        const words = [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
+        writeFileSync(join(dir, 'card.txt'), words.join('\n'));
+        record('E7 share card', t.id, join(dir, 'card.txt'));
       }
     }
 

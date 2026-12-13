@@ -7,8 +7,8 @@ EXPORTS_OUT=/some/scratch/dir npx vitest run --config docs/chair/2026-12-13/nine
 node docs/chair/2026-12-13/nineteenth/exports-check/tools/searchClosed.mjs /some/scratch/dir
 ```
 
-`EXPORTS_ONLY` (comma separated) narrows the run: `worldbook`, `campaign`, `settlement`, `json`, `foundry`, `card`,
-`summary`. The run writes every export file and its text (`.txt` beside each PDF) under `EXPORTS_OUT`, with
+`EXPORTS_ONLY` (comma separated) narrows the run: `worldbook`, `campaign`, `settlement`, `json`, `foundry`,
+`card`. The run writes every export file and its text (`.txt` beside each PDF) under `EXPORTS_OUT`, with
 `RUNS.json` (which file is which) and `TOWNS.json` (the towns' names, as generated). `searchClosed.mjs` prints each
 line holding a closed thing's word; a hit is a place to read, never a finding by itself.
 
@@ -41,3 +41,8 @@ export (`SettlementDetail.jsx:414-440`) of each town canon in the `today-linked`
 faith seam open, `systemState` derived as the store derives it (`deriveSystemState`), no event log; and each town in
 the `older` campaign, Canon Dossier and Campaign State. The campaign handed to the PDF is built as
 `resolveExportSeam.js:24-56` builds it.
+
+## THE FOUNDRY MODULE (E6) AND THE SHARE CARD (E7)
+
+E6: the linked towns, canon, in Canon Dossier and Campaign State (campaign `today-linked`), and in Canon Dossier in the
+`older` campaign; 9 modules, each unpacked. E7: the share card's SVG for the 3 towns made today.

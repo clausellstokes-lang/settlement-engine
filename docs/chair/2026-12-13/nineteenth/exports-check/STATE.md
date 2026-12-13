@@ -70,7 +70,7 @@ which asks no door (`SettlementDetail.jsx:691-701`); whether anything open makes
 seated 15:31 UTC (N-46). `worldState.canonizedAt`, which opens every "State of the Realm" chapter, is written only by
 the Realm (`campaignSpatialCanonize.js:183`, `campaignWorldPulseDeferred.js:326`).
 
-## RESUME PLAN
+## THE STEPS
 
 A successor starts here alone: read COMMON, the start file, E-51 point 5 and this file; `npm ci`; then take the first
 step not marked DONE below. Every row is read twice where both are possible: by the source (file and line) and by
@@ -84,4 +84,29 @@ execution (the tool under `tools/`, on the towns `tools/TOWNS.md` names).
 | 4 E2 and E3 the JSON | DONE (`881b07c79`): X10, X11 (LEFT); THE DATA TABLE in `REPORT.md`; the `json` arm writes E2 as the Library writes it and E3 by `buildAccountExport`. A FINDING OF ANOTHER CLASS went to the chair by message before 16:02 UTC (COMMON point 7): nothing of it is in any file |
 | 5 E4 the campaign's PDF | DONE (this commit): X12 (LEFT while the link card stands open), X13 (LEFT), X14 (LEFT, older data only); the 8 PDFs of the `campaign` arm |
 | 6 E5 the World Book | DONE (this commit): X15 to X18 (LEFT; X18 older data only); X17's rows print a bare "-" (seen, not of this class); the 16 books of the `worldbook` arm. E4 and E5 close together: both were made at row 15 |
-| 7 E6 to E9 | NEXT: E6 the Foundry module (`src/foundry/generateFoundryModule.js`, from `SettlementDetail.jsx:16-19, 426-427`; a zip of journal JSON: make it and read its pages' words); E7 the share card (`src/lib/shareImage.js`: read its drawn words by the source; the canvas needs a browser); E8 the Summary tab's copied lines (`SummaryTab.jsx:165`); E9 the import-recovery file (`StructuredCampaignReconciliation.jsx:324-328`); then the close |
+| 7 E6 to E9 | DONE (this commit): X19 (UNSURE), X20, X21 (LEFT); E7 by its SVG; E8 and E9 by the source alone; C1 to C4 and N1, N2 named, not reached |
+
+## CLOSE (written 16:12 UTC on 2026-12-13)
+
+EVERY EXPORT THE CODE HAS IS READ: E1 to E7 by the source and by execution (E7 by the SVG it rasterizes), E8 and E9 by
+the source alone (each needs a browser, a click or an import session), C1 to C4 behind closed doors and N1, N2 with no
+control, named and not read for words. THE TABLE: 21 rows, X1 to X21 (`REPORT.md`): LEFT 15, UNSURE 6; reached today
+15, only with older data 5, not reached 1. FOR THE BUILDER, all on the chair's ruling: X3, X4, X5, X6, X12, X19.
+RULED ON THE WAY: X1 LEFT (N-48 point 5), recorded; the reader agrees. A FINDING OF ANOTHER CLASS went to the chair by
+message before 16:02 UTC; it is in no file.
+
+## RESUME PLAN (for a successor, alone)
+
+Nothing of the brief is owed. If the chair rules the UNSURE rows, the next unit is the chair's, not this reader's: a
+builder takes `FOR-THE-BUILDER.md`. If the chair asks for more reading, these are the places this read stopped, in the
+order of their worth:
+1. X3 and X4: measure whether an event applied at the table (the DM Screen's ledger, open) moves the Disasters & Famine
+   row or the Food Security row (`threatAssessment.js:122-129`; `mutateWorld.js:1151-1154`); that decides whether "as
+   your campaign goes on" promises only the Realm's pulse.
+2. DOORS 26's measures (b) and (c), when they land: (b) decides whether a town made today can hold an assigned god, and
+   so whether the Faith & War chapter's deity-only band and headline (X8, X21) are reached today; (c) decides X12.
+3. Custom content's words (X9) were read by the source alone: a town made from custom definitions (data only an open
+   door could have made) would let them be executed.
+4. E8 and E9 could be executed in a browser case (a scratch config, COMMON point 5).
+The tool: `tools/exportText.tool.jsx` (run by `tools/vitest.tools.config.mjs`), `tools/searchClosed.mjs`, the towns in
+`tools/TOWNS.md`. Run from the repository's root after `npm ci`, with poppler's `pdftotext`.
