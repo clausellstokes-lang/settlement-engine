@@ -10838,3 +10838,48 @@ The pick-up file beside this one is kept current; this file is the record of rul
     - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
     - a reader of the people's twin, before any switch of People;
     - the site's backlog, with the layout's declared rows.
+- **E-155 LOOK HOUSES 10'S BASE HELD; STAPLE BUILD 2'S BASE HELD, ITS MOVED HOLDER SIGNED, AND TWO HOLDERS ITS
+  PREDECESSOR'S UNITS MOVED RULED: THE STAPLE'S READER STATED IN THE CULTURE REGISTER, AND A FAMINE'S FAILED HERDS
+  LIST NO PARTIAL ROW (written 01:52 UTC on 2026-12-13).**
+  - 1. PUSH 151 LANDED at 01:16 UTC: the record's remote equal to its head at
+    `f18ac8a95b42536d2772f6a17eacee0e5deb1ae4` (E-154). The hook exited 0.
+  - 2. LOOK HOUSES 10'S BASE HELD (queued 01:35:54 UTC). ACCEPTED by message at 01:37 UTC.
+    - Its tip `ff035b0a22`, read by name, equal letter for letter; the signing tool EQUAL at 202.
+    - The base's reds are the two that LOOK HOUSES 8 and 9 named (a pinned total and three ratchet lines), and no
+      other. The houses' three guards read 65 of 65.
+    - All eleven picks stand on the look's lane at `9d2ea580ea`.
+    - Found before the picks: the Services twin prints a supply line's state in three places (the row's "Impaired" and
+      "Vulnerable", and a category head's count of impaired rows), and the Power twin prints none. These are unit 2's
+      measure, taken after the picks, old beside new beside what the live tab prints.
+  - 3. STAPLE BUILD 2'S BASE HELD AND STEP 1 PUSHED (queued 01:49:30 UTC).
+    - Its tip `d59d468d6a`, read by name. Its gates equal its predecessor's close: the type ratchet 167, the strict
+      domain 1113, lint 0 errors; both walkers green.
+    - Nine more red files are red by the same names at the reader's tip `22285397c2`, so they are inherited and not
+      this lane's.
+    - STEP 1 SIGNED at `4d1f812c05`, on the chair's read of its diff: one row of the services rows' KEEP_FIELD moves
+      from `r2r-thorp-45`, whose mill row U3 withdrew, to `r2s-under_siege-thorp-1`, the first thorp in the census's
+      order that keeps the stand-in and prints it under the siege. The assertion is unchanged. Red 1 at the base, 8 of
+      8 with the move (E-153 point 3 (b)).
+  - 4. TWO HOLDERS U1 TO U3 MOVED THAT STAPLE BUILD 1 DID NOT NAME, each green at `22285397c2`. RULED at 01:51 UTC
+    under the owner's deferral (E-49 point 1):
+    - (a) THE CULTURE REGISTER (`tests/domain/worldFactRederive.test.js`, A4) lists every file under the generators
+      that names the culture, exact both ways, so that a new reader is stated and never grows quietly. U1's
+      `src/generators/stapleOf.js` reads the culture for the staple's leaning, so it is a real new reader. RULED: ADD
+      THE ROW in the register's own form, with a dated note naming U1 and what a culture change moves (the staple's
+      leaning, and so the mix). Tests only, its own commit, signed by the chair on its diff.
+    - (b) A FAMINE THORP WHOSE HERDS FAILED NOW LISTED MEAT, HIDES AND DAIRY FOR EXPORT, a "Partial processing" row on
+      `r2s-famine-thorp-1`. The reader's line test (`tests/domain/r3c8ReaderLinesTrue.test.js`, L05) holds that failed
+      herds feed no such row, and reads red.
+      - THE CAUSE, as the chair read it at `d59d468d6a`: the export rows withhold a chain whose source a famine failed
+        only when the chain is fully worked. Before U3, this thorp's subsistence farm and its external mill counted as
+        two workers of the herds, so the row was withheld. U3 withdrew the mill row, the chain fell to partly worked,
+        and the partial row had no such rule.
+      - RULED: A RED THE LANE CAUSED, CURED IN THE CODE AND NOT IN THE TEST. A famine's failed source stops its
+        chain's row whatever the row's reason, full or partial: herds that failed feed no meat, hides or dairy. The
+        test stands as written, its red arm the red; the cure shows it green and a plant of the old rule shows it red
+        again.
+      - Measured on the 720 by the seat's own tool before it goes on: every row the widened rule removes, by town, old
+        beside new. Any other test it moves is named with its plant.
+    - (c) ORDER: these two commits come before U4's; then U4, as its start file orders.
+  - 5. THE COUNT IS FOUR: SERVER-VEIL 22, SOUTH ASIAN BUILD 1, STAPLE BUILD 2 and LOOK HOUSES 10. THE QUEUE stands as
+    E-154 point 6 orders it.
