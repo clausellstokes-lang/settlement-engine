@@ -6247,3 +6247,94 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     stay as they are, with their digest; a key that is neither is still refused, kept as an arm; red first; a plant
     that takes the clause out reds both keys. Then the two keys are built as N-44 point 4 (c) words them.
   - 4. THE COUNT: twelve seats and the two helpers. The meter was read at 15:51 UTC, under the chair's first line.
+
+- **N-50 THE STAPLE'S BUILDER CLOSED, K4 RULED AND ITS SUCCESSOR BRIEFED; THE DOORS' FIRST CURE SIGNED; THE JOIN'S
+  INVENTORY READ; A SLIP OF ORDER CORRECTED BY NAME (written 16:14 UTC on 2026-12-13).**
+  - 1. STAPLE BUILD 9 CLOSED `BUILT e4ae3ee05d49` at its line. READ BY THE CHAIR at 16:09 UTC: the session idle with
+    nothing unpushed; the staple's lane by name at that commit.
+    - (a) K3 BUILT AS SIGNED (`8459ead26a`), THE DIFF READ BY THE CHAIR. The chains' writer takes the withheld rows as
+      a last argument, and one line keeps the grain's chain where no house of its processors stands and a withheld row
+      was one of them; the economy's state hands those rows only where the stored staple is not a substitute. Lines
+      174 and 302 of `src/generators/computeActiveChains.js`, each in place, and no other line there. N-41 point 3
+      (b)'s CONDITION HELD: the card as printed names its need, its state, its source and its outputs, with no empty
+      row and no label left hanging. 5 births move, all maize places. `foodExports` is green by the cure, never by a
+      pin. The golden row it moves is among the third cut's 49 and is taken by none.
+    - (b) THE "VIA" CURE (`f3d46d56e8`), THE DIFF READ BY THE CHAIR: three lines in two files; reads as N-43 point 6
+      ruled it.
+    - (c) SAID BY THE SEAT: K3's first push was refused by the type ratchet, one error more in the economy's state. It
+      was cured by a cast on the same line, and the commit, never pushed, was amended before its push. No pushed
+      commit was rewritten.
+    - (d) K4 was not begun. The seat asked one thing first, ruled in point 2.
+  - 2. K4'S QUESTION RULED: THE GUARD, NOT THE DATA FIELD. N-41 point 3 (b) signed that "Baked goods" leaves a chain's
+    outputs where the Bakers are withheld, "by the door that already drops an output tied to an absent house". That
+    door reads a chain's own tie of an output to one of its processors. None of the three chains declares such a tie,
+    and the Bakers are no processor of the grain's chain.
+    - (a) RULED: beside the outputs' filter, handed the withheld rows as K3's gate is, a guard drops an output whose
+      working house, by that file's own table of working houses, is a withheld row, where no standing house of the
+      town works it.
+    - (b) WHY NOT THE DATA FIELD: it would name the Bakers a processor of chains they do not process, and it would
+      drop the good in every town without Bakers, withheld or not, far outside the 20 births measured.
+    - (c) ITS BOUNDS: no new data field and no stored shape; no chain's data is edited; nothing else of a chain moves;
+      the births that move are the 20 as measured, any other figure said by cause before the push, and a figure its
+      cause does not explain is a STOP; where the drop lets a later output into the printed four, that card's line is
+      shown old beside new; red first, a plant, the proof by cause over the 1,245.
+    - (d) THE RIVER MILLS' CHAIN follows by the same guard where it serves N-41 point 3 (c).
+  - 3. STAPLE BUILD 10 BRIEFED (`prompts/START-STAPLE-BUILD-10.txt`), by pointer to its predecessor's RESUME PLAN, and
+    seated when this entry is on the remote, AMONG THE SIX. THE SIGNED KINDS ARE BUILT IN ONE ROW (N-45 point 3): K4,
+    the river mills' chain, K5, K6 and K8, each its own commit, red first, pushed with a line that asks nothing; a
+    STOP holds its own kind alone. Then K10 and K11 read and said; then the goldens once, for the chair's signing. The
+    engine's lane is merged into it only at the chair's word, one way.
+  - 4. DOORS 26 UNIT 1 SIGNED (`7f9d6f2b2502`, its arm `5d82c12a03`), THE DIFF READ BY THE CHAIR: `RumorsTab.jsx` and
+    `WarTab.jsx`, two imports and four lines each; in the Rumors tab one older import's line breaks also moved, its
+    names equal.
+    - (a) OLD BESIDE NEW, for the owner: a town with no Realm showed, on its Rumors and War tabs, a pill reading
+      "Available at launch" over one paragraph. While the Realm's door is closed it now shows the paragraph alone,
+      ended by the mark "Under development". When the door opens the teaser is as before.
+    - (b) THE TEST'S RE-AIM IS SIGNED: the two teaser cases expect "Under development" in place of "Available at
+      launch", and five anchors that proved a teaser's absence by the pill's words now prove it by the teaser's own
+      sentence. A plant on each of six lines reds. The tab strip's launch hue is untouched and is named in the lane's
+      STATE for the frame's lane.
+  - 5. NAMES ROWS BUILD 5, THREE COMMITS READ BY THE CHAIR AND ACCEPTED AS SIGNED (the lane at `093d8df83610`).
+    - (a) `2000ab494d`, N-44 point 4 (b): a name's own cell is answered by its own row's stored house. Test-side; the
+      walker's hits outside the names' three files are 5429 before and after, their digest equal.
+    - (b) `67f1490e16`: in Mesoamerican-inspired towns "Major monasteries" prints "Major priests' schools", with the
+      seven twins HOUSE NAMES MEASURE 3 listed and the role word "the head priest".
+    - (c) `18b22ecaf4`, N-44 point 4 (c) in part: a woman in the abbot's seats prints "the head priestess".
+    - (d) THE FIELD: 24 lines move, in 2 Mesoamerican-inspired towns, and none elsewhere.
+    - (e) ITS TWINS PROPOSAL (`TWINS-PROPOSAL.md`, one table) is a list of candidates. By N-43 point 3 (f) it goes to
+      a reader with the cultures' next brief, and nothing of it prints until signed.
+  - 6. LISTS CHECK 2, THE GREEK-INSPIRED TOWNS' HALVES (`1aeff36674ee`): SIGNED BY POINTER to the reader's own table,
+    `lists-check/FOR-THE-BUILDER.md` at that commit, read whole by the chair. First halves: 30 read, 13 leave, 5 not
+    found and not moved. Second halves: 30 read, 17 leave, 1 not found and not moved. What leaves is a later age's
+    word or a living faith's own; each swap is a word of the polis that the reader read as joined. BUILT WITH THE
+    CULTURES' NEXT BRIEF. The six second halves that stand and begin with a vowel, and the two joins of one word
+    twice, are named there and not moved.
+  - 7. EXPORTS CHECK 1 (`881b07c797`): E1, E2 and E3 read. Rows X3 to X6 are graded UNSURE and X7 to X11 LEFT; they
+    are ruled at its table's close. No stored sentence of a town made today names a closed thing. ONE ROW OF ANOTHER
+    CLASS, by message alone: S1: OPEN. It is cured with the exports' rows, ordered by its letter.
+  - 8. NAME FORMS BUILD 5'S BASE (16:01 UTC): equal to its predecessor's, case for case. TABS CHECK 2 SEATED at 16:04
+    UTC (`session_01FbPLbeKxNm69QDuy43KqmM`), a reader, by pointer and by guarantee, on a new lane,
+    `lane/tabs-check-2-2026-12-13`, made at the tabs' lane's tip `32c80827f37c`; told to close whole by 17:45 UTC.
+  - 9. JOIN MEASURE 1, UNIT 1, THE INVENTORY (`a5d334b75f`; its REPORT read by the chair).
+    - (a) Of 1,939 heads, 765 are joined in the fourth join. 739 are outermost, unjoined and hold product; 178 of
+      those hold product commits no other outermost head holds, 38 of them of December.
+    - (b) THE TRUNK: the engine's, the staple's, the cultures', the names', the names' rows' and the name forms' lanes
+      all stand on one commit, `c96026e7cf`, 226 commits past the fourth join. It holds both supply lanes and the
+      look's own lane. Any one of the six brings all of it.
+    - (c) A FIRST RULING FOR THE ORDER, the order itself at the measure's last unit: THE TRUNK IS JOINED FIRST AND BY
+      ITSELF, before any lane that stands on it, so that each later merge brings its own lane's work alone and a red
+      is read against one cause.
+    - (d) ORDERED OF THE MEASURE, by message: the doors' lane is written today by DOORS 26, a seat of this chair; its
+      last unit says what the trunk holds that waits on a word (a tab's switch, an account not yet ruled); the trial
+      merges begin with the trunk and the six that stand on it.
+    - (e) NAMED FOR A LATER MEASURE: the 140 older heads that hold product commits of their own and that neither of
+      the two newest records names. What each would bring to the base is one cheap sweep.
+  - 10. A SLIP OF ORDER, CORRECTED BY NAME (rule 18). At 16:04 UTC the chair seated TABS CHECK 2 in the place STAPLE
+    BUILD 9's close had freed. By the owner's order of work (N-45 point 1 (a)) the staple's successor came first. N-46
+    point 1 said "NO PLACE MORE UNTIL A SEAT CLOSES", and the chair had told the owner fourteen at most.
+    - (a) RULED: STAPLE BUILD 10 IS SEATED AS A FIFTEENTH, on a reading taken at its seating that shows room under the
+      chair's lines (N-45 point 7 (b)). The owner is told in the chat, plainly, that it is fifteen for a stretch and
+      why.
+    - (b) N-46 point 1's sentence now reads: NO PLACE MORE UNTIL TWO SEATS CLOSE.
+    - (c) THE SIX AT 18:00 UTC are unchanged: the veil's reader, the join's seat, the engine's builder, the staple's
+      builder, the sign-in's reader, the exports' reader.
