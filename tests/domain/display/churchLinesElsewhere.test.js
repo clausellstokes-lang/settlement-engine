@@ -10,12 +10,14 @@
  * The lines are each writer's own, read from its module where the module exports it, else as the writer stores it.
  */
 import { describe, expect, test } from 'vitest';
-import { churchLineShown, churchTagsShown, houseNameShownIn, titleShownIn, CHURCH_PHRASES_ELSEWHERE } from '../../../src/domain/display/churchLinesElsewhere.js';
+import { churchLineShown, churchTagsShown, houseNameShownIn, titleShownIn, CHURCH_PHRASES_ELSEWHERE, HOUSE_NAMES_BY_CULTURE } from '../../../src/domain/display/churchLinesElsewhere.js';
 import { servicesShownOf } from '../../../src/domain/display/townOffers.js';
 import { honorificOfTitle } from '../../../src/data/faceHonorifics.js';
 import { STAKE_REASONS } from '../../../src/domain/crisis/crisisCast.js';
 import { STRESS_TYPE_MAP } from '../../../src/data/stressTypes.js';
 import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
+import { INSTITUTION_FAMILIES } from '../../../src/data/institutionalCatalog.js';
+import { institutionDisplayName, institutionHouseLabel } from '../../../src/domain/display/institutionDisplayName.js';
 
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 const SIX = ['germanic', 'latin', 'celtic', 'norse', 'slavic', 'greek'];
@@ -150,5 +152,29 @@ describe('U1b (3): U1\'s residue in its words (SOUTH ASIAN BUILD 2; E-157 point 
     for (const culture of SIX) expect(houseNameShownIn({ name: 'Druid Circle' }, town(culture))).toBe('Druid Circle');
     expect(houseNameShownIn('Druid Circle', {})).toBe('Druid Circle');
     expect(houseNameShownIn('Merchant guilds (15-40)', sa)).toBe('Merchant guilds'); // the seam's own label stands
+  });
+});
+
+describe('THE DOOR (N-8 point 4, N-11 point 2): one table keyed by the stored name and the culture, with the blend\'s plain column', () => {
+  test('a blend prints the plain column; a culture with no cell, the six and a record with no culture print the seam\'s label', () => {
+    expect(houseNameShownIn('Druid Circle', town('mixed'))).toBe('Grove Circle');
+    expect(houseNameShownIn('Merchant guilds (15-40)', town('mixed'))).toBe('Merchant guilds');
+    expect(houseNameShownIn({ name: 'Druid Circle', id: 'x' }, town('south_asian'))).toBe('Grove Circle');
+    expect(HOUSE_NAMES_BY_CULTURE['Druid Circle']).toEqual({ plain: 'Grove Circle', arabic: 'Grove Circle', east_asian: 'Grove Circle', mesoamerican: 'Grove Circle', south_asian: 'Grove Circle', steppe: 'Grove Circle' });
+  });
+  test('N-8 point 4 (c): a printed name is never another house\'s key, label or service row, and two rows never print one name in one culture', () => {
+    const names = new Set(); const walk = (v) => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') { if (typeof v.name === 'string') names.add(v.name); Object.values(v).forEach(walk); } };
+    walk(INSTITUTION_FAMILIES);
+    const services = new Set(Object.values(INSTITUTION_SERVICES).flatMap((m) => Object.keys(m)));
+    const clashes = []; const seen = new Map();
+    for (const [stored, row] of Object.entries(HOUSE_NAMES_BY_CULTURE)) {
+      expect(names.has(stored), `${stored} is a catalogue house`).toBe(true);
+      for (const [culture, printed] of Object.entries(row)) {
+        for (const other of names) if (other !== stored && [other, institutionHouseLabel(other), institutionDisplayName(other)].includes(printed)) clashes.push(`${culture}: ${stored} prints ${other}'s name`);
+        if (services.has(printed)) clashes.push(`${culture}: ${stored} prints a service row`);
+        const k = `${culture}|${printed}`; if (seen.has(k)) clashes.push(`${culture}: ${stored} and ${seen.get(k)} print ${printed}`); seen.set(k, stored);
+      }
+    }
+    expect(clashes).toEqual([]);
   });
 });

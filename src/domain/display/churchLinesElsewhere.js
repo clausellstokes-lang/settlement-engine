@@ -21,6 +21,7 @@
  * @enforced-by tests/domain/display/churchLinesElsewhere.test.js
  */
 import { churchWordsHeld, CHURCH_WORD_CULTURES } from './churchWordCultures.js';
+import { resolveSettlementCulture } from '../resolveCulture.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { INCOME_DISPLAY_NAMES } from './incomeDisplayName.js';
@@ -150,25 +151,39 @@ function phrasesShownIn(table, line, record) {
   return out;
 }
 
-/** @type {ReadonlyArray<PhraseTwin>} the house names that are one religion's words, as the label seam prints them */
-const HOUSE_NAMES_ELSEWHERE = Object.freeze([
-  phrase(/^Druid Circle$/g, 'Grove Circle'),
-]);
+/**
+ * THE DOOR'S TABLE (the chair's N-8 point 4 (a), N-11 point 2): a house's printed name keyed by its STORED name and the
+ * town's culture. A cell prints that name; a culture with no cell prints the seam's label as today. `plain` is the blend's
+ * column: a blended town prints the seam's label, save where that label is itself one culture's word. Later rows are data,
+ * joined only by the chair's word (N-11 point 3).
+ * @type {Readonly<Record<string, Readonly<Record<string, string>>>>}
+ */
+export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
+  'Druid Circle': Object.freeze({ plain: 'Grove Circle', arabic: 'Grove Circle', east_asian: 'Grove Circle', mesoamerican: 'Grove Circle', south_asian: 'Grove Circle', steppe: 'Grove Circle' }),
+});
+
+/** The blend's key (`resolveCulture.js`). */
+const BLEND = 'mixed';
+
+/** @param {unknown} instOrName @returns {string} the house's stored name */
+const storedNameOf = (instOrName) => (typeof instOrName === 'string' ? instOrName
+  : instOrName && typeof instOrName === 'object' && typeof (/** @type {{ name?: unknown }} */ (instOrName)).name === 'string' ? /** @type {string} */ ((/** @type {{ name?: unknown }} */ (instOrName)).name) : '');
 
 /**
- * A HOUSE'S NAME AS THIS TOWN PRINTS IT (SOUTH ASIAN BUILD 2, U1b (3); the chair's ruling N-6 on the label seam's STOP):
- * the seam's own label (`institutionDisplayName.js :: institutionHouseLabel`, which takes no record), read through the
- * same gate: in a town of the five, "Druid Circle" prints "Grove Circle"; the six, and a record that names no culture,
- * print the label as the seam gives it. Read where the name prints on six surfaces (the Institutions, Services and
- * Power tabs, the people's cards, the print's Institutions and Notable NPCs); ids, keys and anchors stay on the stored
- * name. Display only.
- * @param {unknown} instOrName the house, or its raw name @param {Parameters<typeof churchWordsHeld>[0]} record
+ * THE DOOR: A HOUSE'S NAME AS THIS TOWN PRINTS IT (SOUTH ASIAN BUILD 2; the chair's rulings N-6 point 3, N-8 point 4, N-11
+ * point 2): the table's cell for the house's stored name and the town's culture (`plain` in a blend), else the seam's own
+ * label (`institutionDisplayName.js :: institutionHouseLabel`, which takes no record). A record that names no culture, and
+ * the six European-inspired cultures, print the label as today. Ids, keys and anchors stay on the stored name. Display only.
+ * @param {unknown} instOrName the house, or its raw name @param {Parameters<typeof resolveSettlementCulture>[0]} record
  * @returns {string}
  */
 export function houseNameShownIn(instOrName, record) {
   const label = institutionHouseLabel(instOrName);
-  if (!label || churchWordsHeld(record)) return label;
-  return phrasesShownIn(HOUSE_NAMES_ELSEWHERE, label, record);
+  const culture = label ? resolveSettlementCulture(record) : null;
+  if (culture == null) return label;
+  const row = Object.hasOwn(HOUSE_NAMES_BY_CULTURE, storedNameOf(instOrName)) ? HOUSE_NAMES_BY_CULTURE[storedNameOf(instOrName)] : null;
+  const cell = row ? row[culture === BLEND ? 'plain' : culture] : undefined;
+  return typeof cell === 'string' && cell ? cell : label;
 }
 
 /** Every culture key a town can carry: the six, the five, and the blend. */
@@ -182,7 +197,8 @@ const EVERY_CULTURE = Object.freeze([...CHURCH_WORD_CULTURES, 'arabic', 'east_as
 export function houseNameFormsOf(instOrName) {
   const label = institutionHouseLabel(instOrName);
   if (!label) return [];
-  return [...new Set([label, ...EVERY_CULTURE.map((culture) => houseNameShownIn(instOrName, { config: { culture } }))])];
+  const row = Object.hasOwn(HOUSE_NAMES_BY_CULTURE, storedNameOf(instOrName)) ? HOUSE_NAMES_BY_CULTURE[storedNameOf(instOrName)] : {};
+  return [...new Set([label, ...Object.values(row), ...EVERY_CULTURE.map((culture) => houseNameShownIn(instOrName, { config: { culture } }))])];
 }
 
 /**

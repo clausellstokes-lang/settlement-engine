@@ -6,7 +6,8 @@
   Start file: the eighteenth chair's `prompts/START-SOUTH-ASIAN-BUILD-2.txt`, by pointer to the first; COMMON-NINETEENTH.
 - **Record read:** `lane/chair-2026-11-08` at `f4d603f3fa392e6128e6e8f07cb9fdd66e039634`: COMMON-NINETEENTH, both start
   files, E-150, E-157, E-158, N-1 (points 3 and 6).
-- **Written:** 03:34 UTC on 2026-12-13; 03:47 UTC (U1b (2)); 05:24 UTC (U1b (3)); 06:20 UTC (the door's guarantee).
+- **Written:** 03:34 UTC on 2026-12-13; 03:47 UTC (U1b (2)); 05:24 UTC (U1b (3)); 06:20 UTC (the door's guarantee);
+  06:30 UTC (the door's table; the close).
 
 ## STEP 1, THE BASE (03:16 to 03:24 UTC)
 
@@ -167,18 +168,47 @@ for a house was checked by execution (282 catalogue names, every culture and the
 files that hold the changed files: 10 red cases, every one red at the base too. Both walkers green; the gates at the
 base's figures.
 
-## RESUME PLAN (SOUTH ASIAN BUILD 2)
+## THE DOOR RESHAPED AS ITS TABLE (N-8 point 4 (a), N-11 point 2; built 06:21 to 06:28 UTC)
 
-1. U1b is pushed whole: (1) `ed92f2f6f`, (2) `3226c343a`, (3) `b81fcc009`. The door's guarantee is the commit after it.
-   NEXT: the door reshaped as its table (N-8 point 4, N-11 point 2) in a commit apart; then U1c (ASIAN MEASURE 1's
-   "What U1 leaves", NOT NAMED and U1 SURFACE rows, all five cultures).
-2. U2, THE MEAT LINE, from `u2-draft/`: the five cultures' lines as a declared set through `resolveDeclared` (the
-   walkers red on animal words otherwise), read in `townOffers.js :: servicesShownOf` beside `churchLineShown`.
-3. Then U3, U4 (its names to the chair, which ends the turn), U5, U6 (after STAPLE BUILD 3's U6; N-1 point 5), U7.
-4. THE PROOF RENDER: the plan of 120 births as SOUTH ASIAN BUILD 1's item 4; a base worktree outside the repository
-   at the unit's base, `node_modules` linked; `sab-render.mjs` (about three minutes) then `sab-words.mjs <dir> <family>`.
-5. THE TESTS: every test file that imports a changed file, found by search, run in three parts (about forty minutes in
-   all), each red file run again on the base worktree and compared case by case.
+`churchLinesElsewhere.js :: HOUSE_NAMES_BY_CULTURE`, one table keyed by the house's STORED name and the culture, behind
+the one door `houseNameShownIn(instOrName, record)`: the cell for the town's culture, `plain` in a blend (`mixed`), else
+the seam's label as today. A record with no culture and the six print the label. Its one row: "Druid Circle", "Grove
+Circle" in the five and in the blend. Its gate is no longer `churchWordsHeld`. No visible line moves against
+`54d231543` (the blend already printed "Grove Circle"); the forms the guarantee lists now also read the table's cells.
+PROOF: red at `54d231543` (a worktree outside the repository), 2 of 23 (the table absent); green 40 of 40 over the
+leaf's, the guarantee's and the six surfaces' tests; the plant (the plain column out) reds 2, sha256 `7d0f8086...79378`
+before and after. N-8 point 4 (c) is a test: a printed name is never another catalogue house's key, label or service
+row, and two rows never print one name in one culture. Both walkers green; the gates at the base's figures. NOT
+BUILT: N-8 point 4 (d), the table whole beside every culture, waits on CULTURE NAMES MEASURE 1's rows (N-11 point 3).
+
+## RESUME PLAN (SOUTH ASIAN BUILD 2, written at its close, 06:30 UTC)
+
+The seat closed near its line (350,000 by its own estimate). Pushed: U1b (1) `ed92f2f6f`, (2) `3226c343a`, (3)
+`b81fcc009`; the door's guarantee `54d231543`; the door reshaped, the commit carrying this STATE. A successor starts here
+alone:
+1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, both start files, this STATE, and on the
+   record N-6, N-8 (points 4, 6, 7, 8), N-10 point 2, N-11 (points 3 to 6) and every entry after this close that names
+   this seat or the lane.
+2. U1c (N-8 point 7 (a)): the church's writers that ASIAN MEASURE 1 marks NOT NAMED and U1 SURFACE in the table "What U1
+   leaves" of its report (`git fetch origin lane/asian-measure-2026-12-13`, then `git show
+   FETCH_HEAD:docs/chair/2026-12-13/nineteenth/asian-measure/REPORT.md`; never merged), each through the leaf
+   `churchLinesElsewhere.js` (`churchLineShown`, a declared set with a twin that presumes nothing), all five cultures.
+   The tip's field (120 births) still prints, in the five, the lines under OPTIONAL FOLLOW-UPS of U1b (3) above: check
+   each against that table first.
+3. U2, THE MEAT LINE, from `u2-draft/`, with N-8 point 7 (b): the East Asian line is "Pork, fowl and fish. Dressed on
+   premises or nearby."; the other four stand. Read in `townOffers.js :: servicesShownOf` beside `churchLineShown`.
+   Each line as a declared set through `resolveDeclared` (the walkers red on bare animal words), keyed by culture.
+4. Then U3 (keyed by culture from its first commit; only `south_asian` prints now; STATE names which keys print), U4
+   (its names to the chair, which ends the turn), U5, U6 (after STAPLE BUILD 3's U6 lands; merge its lane into this one
+   only), U7.
+5. THE DOOR: rows join only by the chair's word, each with its lines (N-11 point 3); every new form stands where a
+   withheld house's forms are listed by the guarantee's test, which must stay green.
+6. THE PROOF RENDER: the plan of 120 births (SOUTH ASIAN BUILD 1's item 4: the measure's 66 `sa1r-<size>-<terrain>` and
+   `sa1s-<crisis>-<size>`, `sab-<culture>-<size>-<plains|coastal>` for the four, `sab-germanic-<size>` on plains); a base
+   worktree outside the repository with `node_modules` linked; `sab-render.mjs` (about three minutes) then
+   `sab-words.mjs <dir> <family>`.
+7. THE TESTS: every test file that imports a changed file, found by search, in three parts (about forty minutes); each
+   red file run again on the base worktree, compared case by case. The base's own reds are listed under U1b (3).
 
 # SOUTH ASIAN BUILD 1: STATE (the predecessor's account, kept whole)
 
