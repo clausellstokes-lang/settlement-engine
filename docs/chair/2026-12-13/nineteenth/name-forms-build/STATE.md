@@ -810,7 +810,9 @@ base, 151 here (the rows move it by 16: 18 fewer bracketed people, so fewer goal
 
 CLOSED BEFORE 17:45 UTC (the week's meter, the seating message's point 10), by its own estimate of about 215,000 against
 its line of 350,000, after the pins: no culture of unit 5 can close whole before the meter. Pushed: STEP 1 (by message),
-find 2 (`e9dd8667e`, STATE `04462ec0d`), the pins and this STATE. The record read at `bd6e1bb872d3` (N-45 the newest).
+find 2 (`e9dd8667e`, STATE `04462ec0d`), the pins (`bfe3d8ec6`) and this STATE. The record read again before the close at
+`b79cbaaf7756` (N-54 the newest): N-53 point 5 records find 2, not yet read by the chair; N-53 point 6 holds this seat to
+close whole by 17:45 UTC; no entry rules a row of this lane.
 
 ## RESUME PLAN (NAME FORMS BUILD 5's, current: a successor starts here alone)
 
