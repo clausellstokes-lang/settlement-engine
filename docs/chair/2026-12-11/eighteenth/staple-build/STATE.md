@@ -1,3 +1,43 @@
+# STAPLE BUILD 3
+
+git rev-parse HEAD at seating: 51338672964e4756e3199e828818090548390a2e
+
+## SEATING
+
+- Seat: STAPLE BUILD 3, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), successor of STAPLE
+  BUILD 2 on this lane, seated by the chair's seating message at 03:1x UTC on 2026-12-13.
+- Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-STAPLE-BUILD-3.txt` on the chair's record at `f4d603f3fa`,
+  with `COMMON-NINETEENTH.md` beside it; by pointer, the eighteenth chair's `prompts/START-STAPLE-BUILD-2.txt` and
+  `START-STAPLE-BUILD-1.txt`, save their ORDER, STEP 1 and line.
+- The tip read by name at seating: `5133867296`, equal letter for letter; the checkout deepened (it was shallow).
+- The engine tip to merge at step 3: `c96026e7cf8e8e2a3c8f7e365c932f699c60a1bc`, and no later commit.
+
+## THE BASE (STEP 1, 03:34 UTC)
+
+- Push gates at `5133867296`: type ratchet 167 (ceiling 167), strict domain 1113 (ceiling 1113), lint 0 errors (40
+  warnings); equal to STAPLE BUILD 2's.
+- THE NAMED TESTS, 109 files: every test that names `foodGenerator`, `stapleOf`, `foodBalance` or `foodKindsTerm`, with
+  the two walkers and `writerReach.walker`. 99 green; 1471 of 1533 tests (33 skipped).
+- The walkers by name: `presumedThings.walker` and `presumptionClasses.walker` green.
+- THE REDS, by name, against STAPLE BUILD 2's account:
+  - named by it: `writerReach.walker` (9), `tuningRegister.walker` (3), `generatorGoldenMaster` (1), `voiceMechanics`
+    (2), `vendorPdfLazy` (1), `worldFactRederive` A7 (1), `foodBaseNumbers` (1, U4's holder);
+  - not named by it, red at the staple reader's tip `22285397c2` too (inherited): `proseWiringCensus.walker` (9),
+    `bar3Defecon2Lines` (1, C48585);
+  - NOT NAMED, A HOLDER U3 MOVED: `tests/generators/hookTruthAtBirth.test.js` "village|germanic|coastal|port: the
+    viability summary states the stored hook count", green at `3994bbaa7` (U2), red at `7c69673d7` (U3). The golden
+    corpus's coastal port village loses its Mill (need substitute); its summary was "VIABLE: ... 1 operational dependency
+    ... 0 plot hooks available.", now "VIABLE WITH PROVISIONING STRAIN: 1% of daily food need remains uncovered." (no
+    count, so the test's regex reads NaN). Sent to the chair at 03:34 UTC; not cured in this seat without a ruling.
+
+## ORDER STEP 1, THE CITATION
+
+- `tests/domain/worldFactRederive.test.js`, the dated note above the culture register's `stapleOf.js` row: U1 was cited
+  by STAPLE BUILD 1's close `d59d468d6a`; now by U1's own commit `c139d6af47` (`git log` on `src/generators/stapleOf.js`).
+  A comment only; A4 green.
+
+---
+
 # STAPLE BUILD 2
 
 git rev-parse HEAD at seating: d59d468d6ae0761c6a54520bf3d5149797d933ed
