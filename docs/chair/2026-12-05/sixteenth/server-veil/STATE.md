@@ -2919,11 +2919,23 @@ TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its en
 GATES at the cure: the lane's 35 gate files, 590 of 590 (589 and G6's 1); eslint on the arm file exit 0; no client file changed.
 FOR THE OWNER'S TABLE (the proofs take it whole): `_gallery_veil_drawn` changed again (its body alone).
 
-## G2: OPEN (the chair's order, after G6)
+## G2: THE ARM OWED, BUILT (its own commit, an arm alone; written 2026-12-13 18:00 UTC; CONFIRMED)
+THE GUARANTEE (D5's, as ruled; F2's arm): the chain's key of a card is the page's. NO CHANGE OF THE PRODUCT: D5's cure (b53841aa0)
+holds it.
+THE ROW: the sixth reader's G2: F2's arm did not hold its class whole, one kind of seven was not in it. NOTHING IS SERVED (the reader's
+word); the arm, once whole, is green at the tip with no plant.
+THE ROW, by label and word: G2 holds; the arm owed is built. D5's shared table is not edited.
+THE ARM (`tests/security/servedVeilWhole.pglite.test.jsx`, the block 'G2: ...', new), run by name:
+- 'G2, the arm owed: ...': the power kind's keys as the page's id reads them, each ordered pair, six values of the class: 36 cases,
+  the chain's card id against the page's. Green at ecec1d0e4 and here.
+PLANT, run on the G2, F2 and D5 arms by name: G2C (the power kind's first key read when it is a number): the G2 arm 1 red, F2's and
+D5's arms green under it, as the reader read them. Restored: 217 sha256 294ebb3a4d7f03d3ac544e0b8f7ea3394b72aeba74f018edd2e7e840a725c499,
+equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its end). No existing case, title or assertion changed.
+GATES: the arm file whole, 50 of 50; eslint on it exit 0. No product file changed.
 
 RESUME PLAN (for a successor who has none of this seat's messages):
-1. G1 and G6 are cured (their sections above). Next by the chair's order: G2 (an arm owed, no change of the product), red first
-   under a plant, its own commit; then the proofs for this seat's cures (the hash run from f17c6feb0 to
+1. G1 and G6 are cured and G2's arm is built (their sections above). Next by the start file's row (3): the proofs for this seat's cures (the hash run from f17c6feb0 to
    the tip, the owner's table checked whole, the cost arm beside its pins) and the first open step of SERVER-VEIL 25's RESUME PLAN
    (the made records' census).
 2. The gate files of the lane, by name: the 35 of SERVER-VEIL 24's RESUME PLAN item 2 (590 of 590 at G6's cure).

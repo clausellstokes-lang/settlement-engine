@@ -1132,3 +1132,22 @@ describe('G6: the two sides agree', () => {
     }
   }, 600_000);
 });
+
+describe('G2: the chain\'s key of a card is the page\'s (F2\'s arm, the seventh kind)', () => {
+  it('G2, the arm owed: a key that reads as zero, then a word: the power kind\'s card id on the chain is the page\'s, at each ordered pair of the keys it reads', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    // the power kind's keys, as the page's id reads them (galleryVeil.js :: CARD_KINDS.faction.idOf)
+    const keys = ['faction', 'name', 'id'];
+    let n = 0;
+    for (const first of keys) {
+      for (const then of keys.filter((k) => k !== first)) {
+        for (const zero of ['0', '-0', '0.0', '0e9', '1e-400', '-1e-400']) {
+          const raw = `{"category":"civic","${first}":${zero},"${then}":"Ember"}`;
+          expect(await sql('select public._gallery_veil_card_id($1, $2::jsonb) as r', ['faction', raw]), `faction ${raw}`).toBe(CARD_KINDS.faction.idOf(JSON.parse(raw)));
+          n += 1;
+        }
+      }
+    }
+    expect(n, 'the cases').toBe(36);
+  }, 600_000);
+});
