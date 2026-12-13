@@ -844,3 +844,64 @@ warriors' courts). The remote equals the head. Nothing is unpushed. A successor 
    STOP.
 7. OPTIONAL FOLLOW-UP, named, not built: a twin test over every string literal under `src`.
 
+# NAMES ROWS BUILD 5: STATE (carried on from NAMES ROWS BUILD 4 above)
+
+- **Seat:** NAMES ROWS BUILD 5, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB),
+  the one writer of `lane/names-rows-2026-12-13` from `5c7cf51cdafb`. Start file:
+  `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-ROWS-BUILD-5.txt` on the record at `bd6e1bb872d3`, its sha256
+  `cb67d0d2...85e5a` matched. COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-4 and -5, this STATE, N-44 and N-45 read whole
+  where the start file names them. Told at seating to close whole by 17:45 UTC.
+
+## STEP 1, THE BASE (15:29 to 15:43 UTC)
+
+| check | figure |
+|---|---|
+| the lane read by name | `5c7cf51cdafb` letter for letter; the checkout deepened |
+| `npm ci` | exit 0 |
+| `typecheck:ratchet`, `typecheck:domain:strict`, `lint` | exit 0: 167, 1113, 0 errors (40 warnings) |
+| the ten named files | 451 of 451 |
+| the walker's hits outside the names' three files (`scanTree`, `keepAdmitted`) | 5429, digest `e310859953ddb71a` (sha256 of the sorted `file|thing|text` lines joined by newlines, first 16); inside the three 0 |
+| THE FIELD, 192 births, base `41a27bbe1109` against `5c7cf51cdafb`, one compare | 500,519 lines; South-Asian-inspired 1137 in 64 towns, East-Asian 278 in 12, Arabic 302 in 12, Mesoamerican 332 in 12, Steppe 172 in 7; the six 0 |
+
+The Mesoamerican-inspired 332 where the predecessor's steps summed 337: one compare across the steps counts once a line
+two steps moved. Reds at the base: none in the named files; the 20 inherited reds (BUILD 3's list) not run again.
+
+## N-44 POINT 4 (b) AND (c) (15:44 to 16:00 UTC)
+
+(b) `2000ab494`: THE BINDING. `houseNameBinding.shared.mjs :: thingsStandingWith` drops the first file's clause, so a name's
+own cell is answered for the thing the facts' own home says stands where its row's stored house stands (`housesOfLiteral`
+already gives a cell its own row's stored house), and by nothing else. The walker's test's third case became two (the
+temple cell under "Monastery or friary" answered; the same under the Opera house refused). Red first 1 of 46; both walkers
+64 of 64; plant (a cell answering by its own text) 1 red, sha256 equal. The walker's hits outside the three files 5429 and
+5429, digest `e310859953ddb71a` both; inside the three 0 and 0.
+
+`67f1490e1`: "Major monasteries (5-10)" prints "Major priests' schools" in the Mesoamerican-inspired (was "Major
+monasteries"), with HOUSE NAMES MEASURE 3's seven twins in both cases, its old words, and "the senior abbot" as "the head
+priest" (was "the head monk"). Red first 4; ten files 453 of 454 (the next commit's case); plants (a twin out; the role
+word out) 1 red each, sha256 equal.
+
+(c) IN PART, `18b22ecaf`: "the abbot" and "the senior abbot" are cells by sex in the Mesoamerican-inspired: a man "the
+head priest", a woman "the head priestess" (was "the head priest"). A case of its own in `houseNameRowsFive.test.js`. Red
+first 1; ten files 454 of 454; plant 1 red, sha256 equal.
+
+A STOP SENT (about 15:56 UTC), NOT A GATE ON THE REST: the keys "the abbess" and "the senior abbess" (the holder's form a
+woman's card may carry, `src/data/holderTitleForms.js`) bind to no house in the walker (no catalogue face is "the
+abbess"), so it refuses "the head priestess" under them. The draft (one import, one line in `housesOfLiteral`'s role-words
+branch: a key binds to the houses whose face it is or whose face's holder form it is) was tried in the tree and taken out,
+sha256 equal: with it both keys bind to the monastery family and are answered, and an unbound key is still refused.
+Until ruled, a woman whose card carries "the abbess" prints "the head nun".
+
+THE FIELD, `5c7cf51cdafb` against `18b22ecaf`, 192 births: 24 lines in 2 Mesoamerican-inspired towns, 0 elsewhere both
+ways; every one the house's name, its own line ("major priests' schools", "the schools' painting rooms") or the senior
+abbot's face ("the head priest" for "the head monk"). No woman holds the seat in these births.
+
+## UNIT 6, THE TWINS PROPOSAL
+
+`TWINS-PROPOSAL.md` in this folder: ONE TABLE, the stuck lines of every row of the five that waits on its lines, and a
+proposed twin for each, old beside new. Nothing prints until ruled. Pushed with a message that asks nothing.
+
+## FOR THE JOIN (NAMES ROWS BUILD 5)
+
+- THE ROLE WORDS AND THE HONORIFIC CELLS TRAVEL TOGETHER (N-45 point 4): in the Mesoamerican-inspired the role words print
+  "the head priest" and "the head priestess" on this lane; the honorific cells "Head Priest" and "Head Priestess" are
+  the cultures' lane's. The join takes both, so that no card prints the one beside the other's old word ("Head Monk").
