@@ -87,7 +87,7 @@ index 000000000..a84a4b37e
 +  return fuzzyProcessorMatch(String(inst?.name || '').toLowerCase(), pattern);
 +}
 diff --git a/src/domain/worldPulse/supplyKernel.js b/src/domain/worldPulse/supplyKernel.js
-index 95eea3b62..7cdeef233 100644
+index 95eea3b62..8fcc291bc 100644
 --- a/src/domain/worldPulse/supplyKernel.js
 +++ b/src/domain/worldPulse/supplyKernel.js
 @@ -29,6 +29,11 @@
@@ -123,7 +123,7 @@ index 95eea3b62..7cdeef233 100644
 +    if (!catalogueGoodsOfEntry(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (entry)).some((g) => g.id === goodId)) continue;
 +    const ids = ENTRY_MAKING_HOUSES[text.replace(/( \((taxed by occupation|naval route only)\))+$/, '')] || [];
 +    for (const house of settlement?.institutions || []) {
-+      const id = /** @type {{ catalogId?: string }} */ (house)?.catalogId || (!isMaterializedCustomContent(house) && catalogIdForName(String(house?.name || '')));
++      const id = /** @type {{ catalogId?: string }} */ (house)?.catalogId || (isMaterializedCustomContent(house) ? null : catalogIdForName(String(/** @type {{ name?: string }} */ (house)?.name || '')));
 +      if (id && ids.includes(id)) houses.add(house);
 +    }
 +  }

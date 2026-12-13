@@ -63,7 +63,7 @@ The kernel's id line reads `house.catalogId || (!isMaterializedCustomContent(hou
 | writerReach by the report door | 0 lines, exit 0; judged 12,858, LIT-NAME 10,729, DARK 1,419, reviewable 393: equal |
 | The 26 files | 1,132 passed, 9 failed: writerReach 4, observedShapeReaders 5, md5 `b0c6d910...`, `926ae756...` equal; no other red |
 | The 42 other holder files | 8 red: the base's 7, and ONE NEW: `tests/joins/labelJoins.test.js` "no file gains a label-join site": `src/domain/institutions/processorMatch.js: 1 label-join sites (frozen at 0)` (the join's one `prefixIncludes`, moved with it). The boundary ratchet green |
-| Strict; ratchet; lint (the build's files) | 1113; 167; 0 errors |
+| Strict; ratchet; lint (the build's files) | 1113; 167; 0 errors, after one type cast on the kernel's name read (`house` typed for `.name`; the hook refused the first push of the close on it); the arm 38 green after it |
 
 FOR THE CHAIR'S SIGNING, NOT TAKEN: the inline inventory of `tests/joins/labelJoins.test.js` (line 81), old beside new: `src/generators/computeActiveChains.js` 10 to 9, and `src/domain/institutions/processorMatch.js` 0 to 1 (a row that enters): the one site moved with the join, none gained. ENGINE STEP 11 CLOSES AT ITS LINE before that word.
 
