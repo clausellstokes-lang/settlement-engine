@@ -6467,3 +6467,77 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 8. THE COUNT: twelve seats and the two helpers, fourteen. N-51 named FIFTH JOIN 1 the fifteenth; NAMES ROWS BUILD
     5 had closed before the joiner was seated, so the count did not pass fourteen. No seat is added before the reset
     but the veil's reader in its builder's place.
+
+- **N-53 THE VEIL'S BUILDER CLOSED AND ITS SIXTH READER SEATED; THE DOORS' BUILDER CLOSED, ITS UNITS ACCEPTED AND ITS
+  SUCCESSOR BRIEFED; THE STRENGTH WORD ON POWER: THE CURE ORDERED; THE LATIN-INSPIRED LEAVING'S HOLDERS SIGNED
+  (written 16:44 UTC on 2026-12-13).**
+  - 1. THE VEIL. SERVER-VEIL 25 CLOSED `BUILT f17c6feb063e` at 16:34 UTC: idle, nothing unpushed, the lane by name
+    equal. By label and word, as it reports: F1: CURED, the row whole HOLDS. F2: the arm BUILT. F8: CURED. D8: CURED.
+    The hash run: WHOLE. The owner's table: CHECKED WHOLE. The cost arm: GREEN. The made records' census: NOT TAKEN,
+    in its RESUME PLAN. Its pins' figures came by message, went to the reader by message, and are in no file. NOTHING
+    IS SIGNED ON THE BUILDER'S WORD. SERVER-VEIL CHECK 6 was SEATED at 16:38 UTC (`session_01FbPLbcGfsyURRhT24TuSnB`),
+    on the record at `ba4d245cabd4`, its own lane cut at the veil's tip `f17c6feb063eb877f3c59e08ceab9cc8c8ca67d2`,
+    AMONG THE SIX. The migration stays off the owner's checklist until its read is closed and ruled.
+  - 2. THE DOORS. DOORS 26 CLOSED `BUILT 4eabc2e3d512` at 16:34 UTC, at its line; the lane by name equal.
+    - (a) ACCEPTED, each diff read by the chair: unit 3, the DM Screen's arm (`d90372f28`, test-side); unit 2 (a), the
+      Guide's row for the DM Screen (`16000d6d3`); unit 2 (b), the Institutions help, cured where its words are made,
+      `src/copy/sectionHelp.js`, a getter that asks the registry (`0e3bbc5a0`); unit 2 (c)'s Library half
+      (`4eabc2e3d`): "At war" and "Has deity" are neither drawn, applied nor counted while their doors are closed.
+    - (b) SIGNED, two tests re-aimed: `libraryToolbar.test.js` opens the Realm by the one helper for its rows, the
+      closed state held by the new arm; `libraryMobile.test.jsx` names the chip "Has neighbours" where it named "Has
+      deity".
+    - (c) FOR THE OWNER, old beside new, while the Realm is closed; today's words return when it opens. The Guide's
+      row: "... the Chronicler's Letter, the dossier at a glance, the session ledger, and the auspice, with a
+      player-safe face ..." becomes "... the dossier at a glance and the session ledger, with a player-safe face ...".
+      The Institutions help: "... you, the living world, or a dependency." becomes "... you or a dependency." The
+      Library's filters "At war" and "Has deity" are not shown.
+    - (d) X12 IS RULED LEFT (N-52 point 4 (d)): DOORS 26's measure (c) found that an open road makes a neighbour.
+    - (e) DOORS 27 IS BRIEFED (`prompts/START-DOORS-27.txt`) and seated when this entry is on the remote: S1 first, by
+      its letter; the exports' ruled rows; then the lane's RESUME PLAN in its order, every ruled sentence signed in
+      advance and the re-aimed test lines named for signing in one table at its close.
+  - 3. THE STRENGTH WORD ON POWER. ENGINE-CURE 17 CLOSED `BUILT 5d594030cae5` at 16:36 UTC; the lane stands at
+    `2b0205b17a35`, a later commit of documents.
+    - (a) ITS UNIT 2, MEASURED BY EXECUTION, NOTHING BUILT (`tools/powerWord.measure.mjs`): in towns made as a person
+      makes them, 847 of 1,844 powers, in 296 of the 525 reference births, store a strength word one band or more
+      below the band of their stored share ("Significant" beside a Strong share 349; "Minor" beside a Significant
+      share 284; "Suppressed" beside a Minor share 173; 41 at a Dominant share). As the golden master runs them: none
+      of 3,066. The Power page prints the stored share and the stored word. THE CAUSE, traced: one pass, the density
+      law's conservation of seat power, moves the share after the word was written and sets no word.
+    - (b) RULED: THE CURE IS ORDERED BY NAME. THE GUARANTEE: IN EVERY TOWN, HOWEVER IT IS MADE, EVERY POWER'S STORED
+      STRENGTH WORD IS THE BAND OF ITS STORED SHARE BY THE ENGINE'S ONE BAND TABLE, THE ONE-DOMINANT RULE APPLIED
+      AFTER. Where that pass moves a share, the word is set again from the share as stored, as the two other passes do
+      after their own renormalisations. No share moves.
+    - (c) SIGNED IN ADVANCE WITHIN BOUNDS (the start file's five): red first, the arm and its cure in one push; the
+      tool again in both modes, 847 to none through the boundary; ONLY THE WORD MOVES, any other moved field named by
+      its path as a reading of the word, else a STOP; the golden master green untouched; the owner's table old beside
+      new; no golden, pin or ceiling taken again.
+    - (d) ENGINE-CURE 18 IS BRIEFED (`prompts/START-ENGINE-CURE-18.txt`) and seated when this entry is on the remote.
+      The lane's one reader follows it.
+  - 4. THE CULTURES. SOUTH ASIAN BUILD 6 pushed THE LATIN-INSPIRED LEAVING (`d42c4f648`, `ef8010f82`; the nine holders
+    of the signed class `c3cb315de`), the diff read by the chair: the culture leaves the list of the church's words;
+    one mechanism, a line of a declared set may carry a word of a culture's own (N-34 point 5 (c)).
+    - (a) THE FIELD, over 438 births: only the Latin-inspired moves, 1,292 lines in 64 of 66 towns.
+    - (b) SIGNED, the four holders outside the signed class: the honorifics' pinned forms, two cells more (79 to 81:
+      the Latin-inspired abbot's and senior abbot's cells print "Head Monk" and "Head Nun", as the cultures that left
+      before); `w2FixData14Rows` LV-CATHEDRAL, "Cathedral repairs" becomes "Temple repairs"; the grid's two
+      allowances, church-land and parish-priest-rites, are banked on the owner's page and the players', since neither
+      prints.
+    - (c) FOR THE OWNER, new words, his to strike: the arrival scene's "The great temple's roof is the first thing
+      visible" where the other cultures that left print the temple's tower; the burial ground's "Hallowed ground
+      beyond the last houses, along the road." and "Consecrated earth outside the settlement, beside the road."
+    - (d) RULED on its three rows named and not built. (1) The graveyard's own line needs a twin no reader has worded:
+      it goes to the words' second reader, NOT BUILT. (2) The tower's sibling takes the word its sibling took: "The
+      great temple's roof is the tallest thing for miles." (3) `governanceNarrative.js:491`, "The church wants
+      approval rights over market day activities.": the line joins the declared set and takes the culture's ruled word
+      for the house, as every line of the church's words does. (2) and (3) are its successor's, with the
+      Greek-inspired leaving.
+  - 5. NAME FORMS BUILD 5 pushed its cure of find 2 (`e9dd8667e`; STATE `04462ec0d`): a seat is keyed by the record's
+    seed as well as by the power. By its table over the 1,224 births: 127 of 441 Germanic-inspired births move and 783
+    others are equal byte for byte; distinct governing seats over the 31 births with a seat card go from 2 to 27; no
+    seed born twice differs. NOT YET READ BY THE CHAIR: it is read with the seat's close, where three rows outside its
+    bounds come.
+  - 6. THE COUNT. Since N-52 three seats closed and one was seated; with DOORS 27 and ENGINE-CURE 18 twelve seats and
+    the two helpers run, fourteen. AT 18:00 UTC THE SIX ARE: SERVER-VEIL CHECK 6, FIFTH JOIN 1, JOIN MEASURE 1, ENGINE
+    STEP 14, STAPLE BUILD 10, SIGNIN CHECK 1. DOORS 27 TAKES THE PLACE OF THE FIRST OF THE SIX TO CLOSE, and
+    ENGINE-CURE 18 the place after it, EACH ONLY BY AN ENTRY OF THIS RECORD THAT SAYS SO: until that entry each closes
+    whole by 17:45 UTC, as SOUTH ASIAN BUILD 6, LISTS CHECK 2, NAME FORMS BUILD 5 and TABS CHECK 2 do.

@@ -1,0 +1,63 @@
+ENGINE-CURE 18: the start file (a builder seat of the nineteenth chair, the successor of ENGINE-CURE 17 BY POINTER:
+one unit, the strength word on Power set again where the density law moves a share, signed in advance within bounds;
+written 16:43 UTC on 2026-12-13)
+
+You are ENGINE-CURE 18, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/engine-cure-2026-12-06`, which stands at the commit
+your seating message names (read your lane by name first; if its tip is not that commit, that is a STOP). Deepen a
+shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/engine-cure-2026-12-06`, never forced, never with --no-verify, never an equal head. NO PULL
+REQUEST, EVER. Read `docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
+
+YOU START FROM YOUR PREDECESSOR'S STATE AND FROM NOTHING ELSE OF ITS SESSION. Read, and no more: COMMON whole; this
+file; of your lane's `docs/chair/2026-12-05/sixteenth/engine-cure/STATE.md` (some 2,500 lines) only the sections
+"ENGINE-CURE 17: UNIT 2, THE STRENGTH WORD ON POWER", "ENGINE-CURE 17: FOR THE READER SEAT, UNIT 2" and "ENGINE-CURE
+17: CLOSE" with its resume plan; the tool `tools/powerWord.measure.mjs`; the source files that section names, each
+whole; of the chair's file on the record, the entry that holds this brief (N-53 point 3) and every entry newer than
+this file that names your seat or your lane.
+
+THE ONE UNIT, ORDERED BY NAME (N-53 point 3). THE CLASS (the eighteenth chair's E-106 point 5): A STORED WORD THAT IS
+THE BAND OF A FIGURE IS THE BAND OF THE FIGURE AS STORED. THE GUARANTEE: IN EVERY TOWN, HOWEVER IT IS MADE, EVERY
+POWER'S STORED STRENGTH WORD IS THE BAND OF ITS STORED SHARE BY THE ENGINE'S ONE BAND TABLE, THE ONE-DOMINANT RULE
+APPLIED AFTER. THE CURE, as your predecessor named it: where `conserveSeatPower` moves a share, the word is set again
+from the share as stored, by the engine's one band table, as `economyReconciliation` and `neighbourFactions` do after
+their own renormalisations. No second spelling of the bands. No share moves.
+
+SIGNED IN ADVANCE WITHIN BOUNDS: build it and push without asking if all of these hold.
+(1) RED FIRST: an arm, a test over towns made through the create boundary, that asserts the guarantee on every power
+   of every town it makes; red at your base on rows of the measure, green after. A plant (the reset taken out) red,
+   the planted file's sha256 shown equal after. THE ARM AND ITS CURE GO IN ONE PUSH: the lane is never left red.
+(2) THE TOOL AGAIN, in both modes, before and after: through the boundary DISAGREE goes from 847 to none; as the
+   golden master runs, none to none; the counts of rows (1,844 and 3,066) and every stored share equal to the digit,
+   before and after; the one-Dominant rule's count old beside new.
+(3) ONLY THE WORD MOVES. Over the 525 through the boundary, a field proof of the whole stored town: every stored field
+   that moves is the word, or is named by its path with its count and its cause as a reading of the word made after
+   the pass. A field that moves and is no reading of the word is a STOP with its table. As the golden master runs,
+   nothing moves in any town, and the golden master is green untouched.
+(4) FOR THE OWNER, one table, old beside new: the moved words by pair with their counts, and three towns of different
+   tiers, each one power's name, its share, its old word and its new word, as the Power page prints them.
+(5) The three push gates; the named tests of every file you touch; no golden, pin or ceiling taken again. A test line
+   that pinned a stale word of a town made through the boundary is re-aimed to the band of the share the same test
+   stores, and NAMED FOR SIGNING in your close, old beside new.
+If one of the five fails, hold the push and send the rows.
+
+NOTHING ELSE IS YOURS. The save's cure is accepted (N-52 point 3). NAMED, NOT BUILT, by no one until ordered: a
+"Review again" on the DM Screen's own Ledger; a single-row read in the save service. Anything under `supabase` is not
+yours. What goes beyond the unit is named, not built.
+
+THE CLOCK. The week's meter is in your seating message, point 10. If it tells you to close whole by a time, the unit
+is pushed whole by then or not at all: an arm is pushed only with its cure, and where you stopped goes into STATE with
+a RESUME PLAN that a successor can start from alone.
+
+BESIDE YOU, none of it yours: the engine's and the staple's builders on lanes of their own; DOORS 27; the cultures'
+and the name forms' builders; the readers; the join's measure and the join's seat. You write to none and message none
+but the chair.
+
+YOUR LINE IS READ BOTH WAYS: 350,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to
+you, whichever comes first. One heavy run at a time; while a long run goes in the background, keep your turn. A
+MESSAGE OF YOURS THAT ASKS THE CHAIR'S WORD AS A GATE ENDS YOUR TURN ONCE SENT. YOUR MESSAGES, each at most 300 words
+and one table: the first, which asks nothing (your lane read at the commit you were given; `npm ci`; the three push
+gates; one line saying you hold your seating message); a STOP at once; one line at the push; the close, `ENGINE-CURE
+18 BUILT <sha>`, with the owner's table. Each ends with the line "context, by my estimate: N".
