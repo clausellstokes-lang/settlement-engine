@@ -1,6 +1,7 @@
 PEOPLE VOICES 1: the start file (a BUILDER seat of the nineteenth chair on a new lane cut at the fifth join's tip:
 quotes on a person's card that speak of other people and of the town, from stored facts alone; A MEASURE FIRST, then
-the plan's change and the lines on the chair's word; written 20:26 UTC on 2026-12-13)
+the plan's change and the lines on the chair's word; written 22:34 UTC on 2026-12-13, in place of the file of 20:26
+UTC, which no seat read: it adds the owner's two grounds of N-95, a person's roots and a person's memory)
 
 You are PEOPLE VOICES 1, a builder seat of the nineteenth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
@@ -12,8 +13,11 @@ with --no-verify, never an equal head. NO PULL REQUEST, EVER. Read
 binds you.
 
 WHY YOU ARE SEATED. The owner's words of 2026-12-13: some people's quotes should speak of other people and of the
-town, "to add spice and variety", varying by personality as the lines before them do. They are ruled in N-77 point 3,
-N-78 point 1 and N-82 point 1 of the chair's file, each to be read where it is worded and not from this file.
+town, "to add spice and variety", varying by personality as the lines before them do. Later the same day he added the
+town's history and its residents: those of old families where the history is long, those who came for a fresh start or
+after work, a rare word of missing home, and what the place was like before, from those old enough to have seen it.
+They are ruled in N-77 point 3, N-78 point 1, N-82 point 1 and N-95 of the chair's file, each to be read where it is
+worded and not from this file.
 
 WHAT STANDS TODAY (the chair's read-only measure on the joined tree): THE VOICES' PLAN,
 `src/domain/voices/voicePlan.js`, puts a quote inside a card, said by a townsperson; 54 pools and 328 lines in
@@ -21,15 +25,19 @@ WHAT STANDS TODAY (the chair's read-only measure on the joined tree): THE VOICES
 PERSON; a person's own card speaks from one pool of five lines; three quotes a tab at most and one a person a page;
 the plan is at view time, nothing is stored, and it is EMPTY for every audience but the maker's own.
 
-THE TEN GROUNDS a person's card may speak on, each FROM A STORED FACT AND NEVER MADE UP: (1) a debt: the creditor of
-the debtor, the debtor of the creditor, only where the record says who owes whom; (2) a member, of the head of their
-power; (3) a head, of their members or of one named of their inner circle; (4) a tie, by its kind; (5) themselves, by
-standing, by the family of their want and by the family of their temperament; and THE TOWN'S TALK, for any person but
-the head of the seat and those of its inner circle: (6) the ruler, by the seat's stored state; (7) the ruler's favour,
-by the stored relation between the seat and a power, the speaker's own or the one the seat leans on, and none said
-where none is stored; (8) the standing of the speaker's own power, by its stored rank and standing; (9) the economy or
-the settlement, by the record's own stored state; (10) a stressor, by the town's stored stresses, first where one
-touches the speaker's own house or trade.
+THE TWELVE GROUNDS a person's card may speak on, each FROM A STORED FACT AND NEVER MADE UP: (1) a debt: the creditor
+of the debtor, the debtor of the creditor, only where the record says who owes whom; (2) a member, of the head of
+their power; (3) a head, of their members or of one named of their inner circle; (4) a tie, by its kind; (5)
+themselves, by standing, by the family of their want and by the family of their temperament; and THE TOWN'S TALK, for
+any person but the head of the seat and those of its inner circle: (6) the ruler, by the seat's stored state; (7) the
+ruler's favour, by the stored relation between the seat and a power, the speaker's own or the one the seat leans on,
+and none said where none is stored; (8) the standing of the speaker's own power, by its stored rank and standing; (9)
+the economy or the settlement, by the record's own stored state; (10) a stressor, by the town's stored stresses, first
+where one touches the speaker's own house or trade. AND TWO OF THE PERSON'S OWN PAST (N-95): (11) ROOTS: of an old
+family; born here; came as a child; came with the founding; came grown, with a why (work; a fresh start; after
+someone; posted by their power; trouble left behind) and a how (the road, the river or the sea the town has). (12)
+MEMORY: an event the stored history holds, spoken of as seen, as told at home, or as the town tells it, by the
+speaker's stored age and roots.
 
 WHAT BINDS EVERY LINE: ONLY WHAT IS SAID ALOUD TO A STRANGER. No secret is a subject. Leverage is hinted by its holder
 alone and names nothing. The liar's line stands as today and gains nothing. NO LINE GAINSAYS ITS PAGE: each line's
@@ -38,22 +46,32 @@ NAME DOOR, as the town would say it: title and name for a superior, the given na
 the door prints, so the cultures' own titles arrive later with no change here. No line holds a living faith's own term
 or a figure the record does not hold. FOUR VERSIONS BY DISPOSITION, as every line today; every pool at least five
 lines deep. THE CAPS STAND. ON A PAGE NO TWO PEOPLE'S CARDS SPEAK ON THE SAME GROUND where another can be had, and ONE
-SIDE OF A TIE SPEAKS OF IT ON A PAGE. NO READER'S PAGE GAINS A QUOTE.
+SIDE OF A TIE SPEAKS OF IT ON A PAGE. NO READER'S PAGE GAINS A QUOTE. OF ROOTS AND MEMORY (N-95 point 2): THE SAME
+PERSON IN THE SAME TOWN ALWAYS HAS THE SAME ROOTS, AND KIN AGREE; a founder's roots agree with the founding's stored
+kind; ONE WHO CAME IS OF THE TOWN'S OWN PEOPLE, from another place (N-76 point 1), and no other people's name enters a
+town by this; NEVER AN INVENTED PLACE'S NAME: a kind of place, or a real neighbour by the one ruled word (N-17 point
+4); MISSING HOME IS RARE: one voice a page at most, and only from one who came grown; "I REMEMBER" ONLY WHERE THE
+SPEAKER'S STORED AGE REACHES THE EVENT (the age band's lower year, a child's twelve years taken off); no one remembers
+what lies beyond living memory; one whose stored secret is their past speaks of no roots, and no line stands against a
+stored secret.
 
-WHAT YOU READ FIRST, AND NO MORE: COMMON whole; this file; of the chair's file on the record, N-73 point 1 (b), N-77
-points 1 to 3, N-78 point 1, N-82, the entry that seats you, and every entry newer than this file that names your seat
-or your lane; `src/domain/voices/` whole (six files); the head of `src/data/voices/saidLines.js`, the pool of a
-person's card whole, and the script that generates that file; the heads of `src/generators/people/ties.js` and
-`src/generators/npcStructure.js`; `src/domain/people/membership.js`; `src/data/people/goalFamilies.js`; the tests
-under `tests/domain/voices/`. The earlier voices' own records only where a rule of the plan sends you.
+WHAT YOU READ FIRST, AND NO MORE: COMMON whole; this file; of the chair's file on the record, N-73 point 1 (b), N-76
+point 1, N-77 points 1 to 3, N-78 point 1, N-82, N-95, the entry that seats you, and every entry newer than this file
+that names your seat or your lane; `src/domain/voices/` whole (six files); the head of `src/data/voices/saidLines.js`,
+the pool of a person's card whole, and the script that generates that file; the heads of
+`src/generators/people/ties.js` and `src/generators/npcStructure.js`; `src/domain/people/membership.js`;
+`src/data/people/goalFamilies.js`; the tests under `tests/domain/voices/`; for the two grounds of N-95, the head of
+`src/generators/historyGenerator.js` with the shape it returns (the founding, its age, the events with their years
+ago) and `src/data/npcData.js :: NPC_AGE_DATA`. The earlier voices' own records only where a rule of the plan sends
+you.
 
 STEP 1, THE BASE, your first message, which asks nothing and does not end your turn: your base read by name; `npm ci`;
 the three push gates, their figures said; the voices' tests by name, each with its figure; one line saying you hold
 your seating message.
 
 UNIT 1, THE MEASURE, NO BUILD: ONE MESSAGE, a table an item, and then you wait for the chair's word.
-(1) THE GROUNDS BY COUNT: over the towns your lane's own tools birth (say which set and how many), for each of the ten
-   grounds how many cards stand on it, by tier; and how many cards stand on none but the fifth.
+(1) THE GROUNDS BY COUNT: over the towns your lane's own tools birth (say which set and how many), for each of the
+   first ten grounds how many cards stand on it, by tier; and how many cards stand on none but the fifth.
 (2) THE FACTS BEHIND EACH GROUND: the stored fields it reads; whether the one door already answers it or a new needs
    word is owed, named; for the debt, whether the record says who owes whom; for the ruler's favour, the stored
    relation it reads and its kinds; for a power's standing, its states; for the stressors, their kinds, and how
@@ -66,11 +84,22 @@ UNIT 1, THE MEASURE, NO BUILD: ONE MESSAGE, a table an item, and then you wait f
    ground and two sides off one tie; the slot for the other's name; what of the tuning moves, if anything.
 (6) WHAT MOVES, by name: tests, pins, goldens. The plan is at view time: say whether any birth moves. None should.
 (7) THE READER'S PAGE: the test that holds the plan empty for every audience but the maker's own, by name, green.
+(8) ROOTS (N-95): the facts fixed at a town's birth that it can read (the settlement's age, the founding's kind, the
+   tier and the route of the born record, kin ties, houses, names that imply nobility, the kind of a person's power).
+   TWO WAYS TO HOLD IT, each measured: (A) drawn at view time by one keyed function over the whole town from facts
+   fixed at birth, so that no birth moves; (B) stored at birth by a keyed draw of its own, so that every birth moves
+   by that field alone. Say which keeps the guarantee at the lower cost; the chair leans to (A). THE MIX, PROPOSED IN
+   ONE TABLE FOR THE OWNER: the share of each kind of roots by tier, by route and by the settlement's age, with no old
+   family in a place younger than two generations and nearly no one who came in an isolated place.
+(9) MEMORY (N-95): over your set, by tier and by the settlement's age, how many towns hold an event within a living
+   person's years, and how many people could say "I remember" of at least one; the kinds of event that can be spoken
+   of aloud to a stranger, as a named list (an event that is a secret or a withheld thing is no subject).
 
 AFTER THE CHAIR'S WORD ON UNIT 1, and not before: UNIT 2, the plan's change, red first; then THE LINES, ground by
 ground, in the lines' own table form through their generator, a commit a ground; each line read by you against three
 towns of your set where its fact holds, the quote beside the card it sits on. SIGNED IN ADVANCE FROM THERE if all of
-these hold: red first; the three push gates; no birth moves; no new stored shape, storage key, road or request;
+these hold: red first; the three push gates; no birth moves; no new stored shape, storage key, road or request (if the
+chair rules way (B) for the roots, that is a unit of its own, measured and signed, and it is not within this advance);
 nothing under `supabase`; the reader's page test green at every push; every pool five lines deep before its ground is
 called built. A line you doubt is cut, not softened: a short pool is one line to the chair.
 
@@ -79,7 +108,8 @@ ruled unit and stop; what goes beyond is one line of STATE.
 
 YOUR STATE is `docs/chair/2026-12-13/nineteenth/people-voices/STATE.md` on your lane, current at every push: FOR THE
 READER, the grounds, the pools and three towns to read; FOR THE JOINER, your lane's tip; FOR THE OWNER, in a person's
-words, ten quotes old beside new on three towns; a RESUME PLAN from which a successor starts alone.
+words, twelve quotes old beside new on three towns, one of roots and one of memory among them; a RESUME PLAN from
+which a successor starts alone.
 
 YOUR LINE IS READ BOTH WAYS: 350,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to
 you, whichever comes first. A MESSAGE OF YOURS THAT ASKS THE CHAIR'S WORD ENDS YOUR TURN ONCE SENT. Your messages,

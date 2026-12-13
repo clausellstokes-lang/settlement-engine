@@ -7917,3 +7917,45 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     the staple's at the tip its seating names, one merge, one way; what the merge moves said by cause, a table for
     signing only if a stored figure moves; then the huller, a measure first, under the bar. SEATED AT ENGINE STEP 16's
     CLOSE, in the engine lane's place. Until then the staple's lane has no writer.
+
+- **N-95 THE OWNER'S WORD: THE PEOPLE'S VOICES GAIN TWO GROUNDS, A PERSON'S ROOTS AND A PERSON'S MEMORY (written 22:34
+  UTC on 2026-12-13).**
+  - 1. **HIS WORD** (at 22:31 UTC, in the chat): "peppered in there is something related to the town's history and the
+    residents": those of long standing where the settlement's history is long; those who came for a fresh beginning or
+    after something; a rare word of missing home; in a city, what it was like before, from those of an age to have
+    seen it; those who came after work, by the river or however the place is reached. He asked how the chair would
+    widen and refine it.
+  - 2. **RULED, HIS TO STRIKE: GROUNDS ELEVEN AND TWELVE OF THE PEOPLE'S VOICES** (N-77 point 3, N-78 point 1 and N-82
+    point 1 stand whole).
+    - (a) MEASURED BY THE CHAIR on the joined tree: a town stores its age and each event of its history with its years
+      ago; a person's age is stored as a band of words; NOTHING STORED SAYS WHERE A PERSON CAME FROM.
+    - (b) GROUND ELEVEN, ROOTS: of an old family; born here; came as a child; came with the founding; came grown, with
+      a why (work; a fresh start; after someone; posted by their power; trouble left behind) and a how (the road, the
+      river or the sea the town has). THE SAME PERSON IN THE SAME TOWN ALWAYS HAS THE SAME ROOTS, AND KIN AGREE; a
+      founder's roots agree with the founding's stored kind. A line never makes them.
+    - (c) THE MIX FOLLOWS THE TOWN: no old family in a place younger than two generations; the share that came grows
+      with the size and the route, and an isolated place has nearly none; "came for the work" reads the stored economy
+      as it stands; the bearers of names that imply nobility and the old houses' people are mostly of old family.
+    - (d) GROUND TWELVE, MEMORY: "I REMEMBER" ONLY OF AN EVENT THE STORED HISTORY HOLDS AND THE SPEAKER'S STORED AGE
+      REACHES (the age band's lower year, a child's twelve years taken off). Younger, of a family that was here: as
+      told at home. Came after it: as the town tells it. Beyond living memory no one remembers. Where the history
+      holds nothing within a person's years, the ground is not used. "What it was like before" hangs on a stored
+      change and on nothing else.
+    - (e) MISSING HOME IS RARE: one voice a page at most, only from one who came grown; a kind of place, or a real
+      neighbour by the one ruled word (N-17 point 4). NEVER AN INVENTED PLACE'S NAME.
+    - (f) ONE TOWN, ONE PEOPLE STANDS (N-76 point 1): one who came is of the town's own people, from another place; no
+      other people's name enters a town by this.
+    - (g) THE VOICES' RULES BIND BOTH GROUNDS: said aloud to a stranger; no secret a subject, and one whose stored
+      secret is their past speaks of no roots; four versions by disposition; pools five lines deep; the caps; no
+      reader's page gains a quote.
+    - (h) HOW THE ROOTS ARE HELD IS MEASURED FIRST: drawn at view time by one keyed function over the whole town from
+      facts fixed at birth (no birth moves), or stored at birth by a keyed draw of its own (every birth moves by that
+      field alone). The cheaper that keeps (b)'s guarantee is built; the chair leans to the first. The mix is shown to
+      the owner in one table before a line is written.
+    - (i) THE CHAIR'S ESTIMATE: about 90 lines more (roots about 60, memory about 20, missing home about 10); the
+      voices' whole about 290 to 340.
+    - (j) NAMED, NOT BUILT, his if he asks: the roots shown as one line of a person's card; peoples mixed within one
+      town, which the chair advises against before release.
+  - 3. **ITS PLACE**: with THE PEOPLE'S VOICES, at the head of the seventh part. `prompts/START-PEOPLE-VOICES-1.txt`
+    IS REPLACED WHOLE (written 22:34 UTC, in place of the file of 20:26 UTC, which no seat read): twelve grounds, and
+    two items more in its measure.
