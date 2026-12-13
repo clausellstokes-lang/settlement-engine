@@ -121,8 +121,10 @@ report whole: its Norse section is the form for the next two.
 - **Read first:** COMMON-NINETEENTH whole; both start files whole; N-18 and N-19 whole; N-12 points 4 and 5; N-15 point 4
   (d); my predecessor's STATE and REPORT whole. NOT READ WHOLE: N-8, N-11, N-13, N-16, N-17, E-150, E-157; CULTURES MEASURE
   2's report; CULTURE NAMES MEASURE 1's STATE; NAME FORMS MEASURE 1's report.
-- **Messages:** 08:08 UTC, the first (asks nothing).
-- **Pushes:** 1: the Celtic-inspired read whole (this commit).
+- **Messages:** 08:08 UTC, the first (asks nothing); 08:38 UTC, the Celtic push (asks nothing).
+- **Pushes:** 1 `1c6cc327da3a` at 08:38 UTC (the Celtic-inspired read whole; the hook exited 0). 2: the Germanic-inspired
+  read whole (this commit).
+- **The record read again** at 08:34 UTC and before push 2: still `0d2bfc9ad1e6`, no entry after N-19.
 
 ## PROGRESS (CULTURES MEASURE 5)
 
@@ -130,7 +132,7 @@ report whole: its Norse section is the form for the next two.
 |---|---|
 | the render again (386 births) and the gate's tools at `eff5c5af3e02` | DONE 08:16 to 08:20 UTC: every worker exit 0; 386 towns equal to their render; every Norse and Celtic figure of the gate's tables equal to my predecessor's |
 | CELTIC (1) to (8), with its renamed families | DONE, push 1: the report's part CULTURES MEASURE 5; units M3-12 to M3-18 |
-| GERMANIC (1) to (8) | NOT BEGUN (its gate's (e) is my predecessor's; its naming table in `cm3-naming.mjs` unchecked) |
+| GERMANIC (1) to (8), with its renamed families | DONE, push 2: units M3-19 to M3-24; its naming table checked |
 | the monastery in the Mesoamerican-, Arabic- and Steppe-inspired | NOT BEGUN |
 
 ## FOR THE OWNER'S SIGNING (CULTURES MEASURE 5)
@@ -159,11 +161,7 @@ its Celtic section is the form for the next.
 1. THE RENDER AGAIN, if the scratch is lost: the report's appendix, steps 1 to 7 (about twelve minutes), with the leaf read
    from a read-only worktree of the cultures' lane's newest tip (`<s>/sa-tip`); `cm3-gate-read.mjs` for norse, celtic and
    germanic.
-2. GERMANIC, WHOLE: its profile (`cultureProfiles.js:58-101`) and list (`namingData.js:5-425`). It keeps the church's words
-   (N-12 point 4 (c)); read only whether a line says what its profile denies, and count it. Its houses' own words come from
-   HOUSE NAMES MEASURE 4, not from this seat: read the lines its profile denies. Its renamed families: Grove Circle (no
-   Germanic birth held a Druid Circle) and Fencing school and Great arena. Check its naming table in `cm3-naming.mjs` entry
-   by entry first; make `tools/cm3-germanic-counts.sh` in the Celtic script's shape. Push, one line to the chair.
+2. GERMANIC: DONE at push 2 (`tools/cm3-germanic-counts.sh` reruns every figure of its section).
 3. THE MONASTERY IN THE MESOAMERICAN-, ARABIC- AND STEPPE-INSPIRED (the start file's paragraph LAST): the banked 720's
    rows of those cultures from `<s>/r2-scan.json`; a small tool that births them and counts the monastery's three rungs
    by tier; the family's stored lines that speak of monks (the gate's monastery writers in `GATE-WRITERS.md`); the web,

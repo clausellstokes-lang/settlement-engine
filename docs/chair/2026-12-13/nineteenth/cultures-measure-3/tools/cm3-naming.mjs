@@ -77,15 +77,23 @@ export const DEFECTS = {
     ...[19, 20].map((i) => ['settlementPrefixes', i, 'a second spelling of a half the list holds']),
     ...[0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].map((i) => ['settlementSuffixes', i, 'an English, a Scots or a Norse half, not the language\'s own']),
   ],
+  // THE GERMANIC TABLE, CHECKED ENTRY BY ENTRY against `namingData.js` by CULTURES MEASURE 5 before it counted: every entry
+  // of CULTURES MEASURE 3 stands; in, maleNames 8, 32 (a later age), 97 (beside 90), 109 (beside 26); femaleNames 3, 8, 16
+  // (the Norse world's), 5, 17, 19, 33, 36, 45, 48 (modern); four surnames that are words, one a nation's name, four a later
+  // age's ornamental surnames.
   germanic: [
     ['maleNames', 20, 'another world\'s name'],
-    ...[21, 37].map((i) => ['maleNames', i, 'a modern name']),
-    ...[101, 104, 80].map((i) => ['maleNames', i, 'a second spelling of a name the list holds']),
+    ...[21, 37, 8, 32].map((i) => ['maleNames', i, 'a modern name, or a later age\'s']),
+    ...[101, 104, 80, 97, 109].map((i) => ['maleNames', i, 'a second spelling of a name the list holds']),
     ...[34, 43, 56, 61, 82, 77, 86].map((i) => ['femaleNames', i, 'a second spelling of a name the list holds']),
     ...[80, 97].map((i) => ['femaleNames', i, 'another world\'s name']),
+    ...[3, 8, 16].map((i) => ['femaleNames', i, 'another of the six\'s worlds: a Norse name']),
     ['femaleNames', 96, 'reads as one famous person, and an insult word'],
     ['femaleNames', 55, 'a god\'s or a mythic being\'s name'],
-    ...[4, 11, 14, 50, 52].map((i) => ['femaleNames', i, 'a modern name']),
+    ...[4, 11, 14, 50, 52, 5, 17, 19, 33, 36, 45, 48].map((i) => ['femaleNames', i, 'a modern name']),
+    ...[85, 86, 93, 94].map((i) => ['surnames', i, 'a word, not a surname']),
+    ['surnames', 81, 'a people\'s or a nation\'s name'],
+    ...[54, 55, 56, 58].map((i) => ['surnames', i, 'a later age\'s surname (the ornamental surnames of the eighteenth and nineteenth centuries)']),
     ['settlementSuffixes', 14, 'an English half, not the language\'s own'],
   ],
 };

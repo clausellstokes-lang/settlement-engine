@@ -474,7 +474,13 @@ reproduces, and the names' seam moves no printed line of these cultures, as its 
 | CELTIC (5) food and drink | True: dairy, the meat line (42 towns), foraging, fish, ale, mead, wine as an import (65). Sits wrong: the vintner and its grapes (38 towns), the manor's mill law (19). Never: oats as food, the first foodways line. |
 | CELTIC (6), (7) | Shared as in the Norse, with the card's war band line its own data. PICTURES: `r2s-mass_migration-metropolis-3` (metropolis) and `r2r-city-59` (city). |
 | CELTIC (8) the units | M3-12 to M3-18 below; M3-3 stands as measured. |
-| GERMANIC (1) to (8) | Not yet read: the next section. |
+| GERMANIC, its renamed families | Grove Circle: no Druid Circle in 135 births; the druid's lines (24 towns) stand beside the Elder Grove Council, the leaf's twins serving. Fencing school: gladiators 25 towns (433 lines), the lanista 18 (128), twins proposed. Great arena: the raw key 18 towns, the arena's words 38. |
+| GERMANIC (1) parity and leaks | PARITY: given 119 and 103, surnames 96, halves 30 and 30; 6 office families, 1 honorific key, 4 keywords, all live. THE LINES ITS PROFILE DENIES, over 135: the druid 24 towns; Rome's arena (gladiators 25, the lanista 18, the colosseum's words 38); a temple in a parish world ("Temple Tithes" 42, "Great temple" and "Grand temple" 21); the Bardic college 25; the Norse runes 3; a merchant senate 4; the reeve 6; Norse given names 49 people. |
+| GERMANIC (2) coherence | Prints widely: guilds 102 towns, fairs 97, ale 81, the parish 59, the levy and the militia 91, smiths 64, half-timbering 19. Never: saints (0), family memorials (0); the two foodways lines in 2 and 1. THE AGE: the high and late medieval German lands, agreeing in profile and most names; modern names (319 people) and ornamental surnames (183) pull later. Keywords all true. |
+| GERMANIC (3) offices and honorifics | German words of one tradition, the profile's own. Print: "Burgomaster" 2 towns; Graf, König, Kaiser, Vogt, Schultheiss, Zunftmeister, Marschall 0 of 135. Defect: "Burgomaster" both the headman's and the council's first. |
+| GERMANIC (4) the naming lists | No slur. Over 3,872 people: modern names 319, second spellings 204, ornamental surnames 183, words as surnames 87, another world's 54, Norse 49, a Greek byword 21, a goddess 18, a nation's name 15. No town named as a notorious site in these births. |
+| GERMANIC (5) food and drink | True: ale and the Brewery, dairy, smoked and salted meat, pottage, wine and the vintner (the Rhine's), the lord's mill law. Never: the foodways lines (2 and 1 towns). |
+| GERMANIC (6), (7), (8) | Shared as for the others. PICTURES: `r2r-metropolis-12` (metropolis) and `ge1r-city-desert` (city). Units M3-19 to M3-24. |
 | THE MONASTERY IN THE THREE WORLDS THAT KEPT NO MONKS | Not yet read. |
 
 ## CELTIC-INSPIRED (`celtic`), READ WHOLE
@@ -760,3 +766,170 @@ newer tip; N-19 point 6 has accepted their structure (one gate, two predicates).
   (2), and the chair's to weigh.
 - **N-19 point 10, "Tuathal" in the ruled cell: it stands**, as my predecessor read it. The slurs' commit is not yet on the
   cultures' lane at `eff5c5af3e02`, so the cell's bearers stand in these births (23 people in 19 towns), counted by slot.
+
+## GERMANIC-INSPIRED (`germanic`), READ WHOLE
+
+The profile (`src/data/cultureProfiles.js:58-99`): "Towns of timber and stone, run by guilds and estates." The naming
+list (`src/data/namingData.js:5-425`), "medieval German/Austrian style" by its own description. Over 135 births (banked
+69, `ge1r-` 42, `ge1s-` 24). It KEEPS THE CHURCH'S WORDS (N-12 point 4 (c)): the parish, the tithe, the saints, the
+cathedral, the bishop, the monastery and the charnel house are its own world's, and my predecessor's gate measure (e) found
+no church line that its profile denies. So this section reads the lines its profile denies, and counts them; its houses'
+own words are HOUSE NAMES MEASURE 4's (N-19 point 11), not this seat's. Counts by `cm3-count.mjs` unless named; the commands
+are in `tools/cm3-germanic-counts.sh`.
+
+### THE RENAMED FAMILIES (N-12 point 4's table: Grove Circle, Fencing school, Great arena)
+
+- **Grove Circle (Druid Circle).** No Germanic birth of the 135 holds a Druid Circle. The druid's lines (24 towns; the
+  gate's 162, every druid word 181: "Druidic consultation" 57, the council's "senior druids" 22) stand beside the Elder
+  Grove Council (24 towns, 94 lines), already plain by name, and the leaf's druid twins serve there (the second predicate
+  holds the Celtic-inspired alone).
+- **Fencing school (Gladiatorial school).** The house in 18 towns (53 lines); the gladiator in 25 (433 lines: "Gladiatorial
+  combat" 71, "Gladiator training" 54); the lanista in 18 (128). The fencing school is this world's own counterpart: the
+  German fencing guilds of the late Middle Ages held public bouts for prizes (RECALLED, not read this session: Sydney Anglo,
+  "The Martial Arts of Renaissance Europe", 2000). Twins of its own, each a wording under the owner's veto: "Gladiatorial
+  combat" to "Fencing bouts", "Gladiator training" to "Fencing instruction", gladiators to "fencers", the face "the lanista"
+  to "the fencing master". Every line can be made true: the row stands.
+- **Great arena (Colosseum/arena).** The raw key prints itself in 18 towns (53 lines); the arena's words stand in 38 (353
+  lines; "professional training of fighters in arena combat styles", 36, is the gladiators' school's and takes its twin).
+  The descriptions that speak of a colosseum take the great arena's word.
+
+### (1) PARITY AND THE LINES ITS PROFILE DENIES
+
+PARITY: 17 profile lines, four with a declared need (civic 2 a lord; sacred 1 and 2 a temple; architecture 2 a town).
+Towns that print each: built form 32 and 33; civic 42 and 6; exchange 35 and 30; foodways 2 and 1; sacred 29 and 36;
+defence 33 and 32; social 32 and 33; architecture 48, 20 and 46. Both defence lines print where they stand
+(`cm3-card-fields.mjs`: the second, which needs nothing, in 32 of the 32 towns and above that store it). Names: given 119
+and 103, surnames 96, town halves 30 and 30. Office table 6 families; honorifics 1 key ("the mayor"); keywords 4, every one
+reaching its houses (`sa-bias-reach.mjs`).
+
+THE LINES ITS PROFILE DENIES (`--outside-profile`), each another world's or another age's:
+
+| family (why) | towns | printed lines | the writers |
+|---|---|---|---|
+| the druid (the Celtic world's) | 24 | 181 (the gate's 162) | the gate's (d); the leaf's druid twins serve |
+| Rome's arena: gladiators; the lanista; the colosseum's words | 25; 18; 38 | 433; 128; 353 | the renamed families above |
+| a temple in a parish world: the income row "Temple Tithes"; the cathedral rungs' "Great temple" and "Grand temple" | 42; 21 | 84; 81 | `incomeDisplayName.js:19-20` (stored "Church Tithes"); the seam's labels, the houses' reader's |
+| the Bardic college (the Celtic world's house) | 25 | 101 | the houses' reader's |
+| the reeve (an Old English office; "Elected Reeve" 24) | 6 | 229 | U3 (C-3) |
+| a merchant senate | 4 | 349 | `rulingStructure.js:195, 250, 364` (M3-14) |
+| the Norse world's runes ("Rune-worthy bone and antler") | 3 | 6 | `demandProfile.js:77` |
+| another world's personal names: Norse; Old English, Basque, Spanish; a Greek byword | 32; 38; 18 | 49; 54; 21 people | `cm3-naming.mjs` |
+| another culture's titles (Khan, Emir, Sheikh, Sultan); guns, clocks, newspapers | 0 | 0 | |
+
+What reads true, though another tool's family names it: the castellan (31 towns), the manor (28) and its mill law (27;
+the lord's mill, this world's own), serfs (6), aldermen (7), wine (73) and the vintner (34; the Rhine's vines), the charnel
+house (20; this world's bone houses), the monastery (31) and the church (129).
+
+### (2) COHERENCE
+
+WHAT THE PROFILE PROMISES, outside its own sentences: guilds 102 towns ("Merchant guilds" 58 towns), fairs 97, ale and the
+brewery 81 (the Brewery 37), the lord 70, workshops 78, the town or city hall 65, smiths 64 (the Blacksmiths' rungs 61),
+dairy 57, smoked and salted meat 78, the parish 59, pedlars 27, estate dues 52, the levy and the militia 91 ("Household
+levy" 49), earthworks and palisades 68, half-timbering 19, orchards and cider 8, pottage 16 lines. NEVER, 0 of 135: saints
+(outside the card) and family memorials. The card's two foodways lines print in 2 towns and 1, as in the other cultures.
+
+THE AGE. The profile (guilds, estates, a lordly court, parish and saints, half-timbered houses), the demand rows (plate
+armour, mail, cooperage) and most of the list (Old High German names of the ninth to the twelfth century, saints' names)
+agree on the high and late medieval German lands. They pull apart at: modern given names (319 people in 79 and 40 towns:
+Petra, Renate, Ulrike, Elke, Nora, Sabine and their like), the ornamental surnames of the eighteenth and nineteenth
+centuries (183 people in 58 towns), Rome's arena, the druid, and the neutral "temple" where the church's own word is due.
+
+THE KEYWORDS: `guild` reaches 18 catalogue names (the merchant guilds, 58 towns; true); `hall` 7 names, the town and city hall
+first (65 towns; true, this world's own council house), the hiring halls with them; `smith` the blacksmiths (61; true); `brewery` the
+Brewery (37; true). None is dead.
+
+THE ESTATE'S AND THE LAW'S WORDS: the profile's lordly court, guild officers, sworn neighbourhood representatives and
+estate dues are this world's, and the castellan, the manor, its mill law and the aldermen read true beside them. The reeve
+("Elected Reeve", 6 towns, 229 lines) is an English office's word where this world had its Schultheiss, and the merchant
+senate (4 towns) Rome's or Venice's word where it had its council.
+
+THE DEMAND ROWS (`demandProfile.js:21, 35, 49, 63, 77, 93`): government "Master-crafted plate armour", "Imported wine and
+spices", "Fine furs and pelts"; economy "Quality iron tools and fittings", "Fine cloth and dye", "Barrel-staves and
+cooperage"; military "Mail and iron fittings", "Salted beef and grain", "Horses and warhorse stock"; religious "Carved wood
+and amber" (14 towns), "Ritual drinking vessels" (4), "Imported wine for ceremony"; magic "Rune-worthy bone and antler" (3),
+"Rare herbs and roots", "Quicksilver and lead"; criminal "Stolen mail and weapons", "Undeclared furs and amber",
+"Counterfeit coinage". ONE DEFECT: the runes are the Norse world's, and a world before the parish's: "Carved bone and
+antler". The rest read true (the amber of the paternoster makers, the chalice, the mass's wine).
+
+### (3) THE OFFICES AND THE HONORIFICS
+
+`cultureOfficeTitles.js:135-142`: the sovereign "Graf" (town), "König" (city), "Kaiser" (metropolis), each with its woman's
+form; the appointed "Vogt" (thorp to town), "Landvogt" (city), "Statthalter" (metropolis); the headman "Bauermeister"
+(thorp, hamlet), "Schultheiss" (village), "Burgomaster" (town and up); the council's first "Burgomaster"; the guild's
+"Zunftmeister"; the military "Marschall" (city and up). The honorifics' overlay: the mayor "Burgomaster". German words of
+one tradition, the profile's own; none a living faith's title. PRINT TODAY: "Burgomaster" 2 towns (as a title before a name,
+"Connection: Burgomaster ..."); Graf, König, Kaiser, Vogt, Landvogt, Statthalter, Bauermeister, Schultheiss, Zunftmeister
+and Marschall before a name, 0 of 135 (the words Graf, Kaiser and Vogt print widely as surnames). DEFECT, of the third kind:
+"Burgomaster" is the headman's word from a town up and the council's first's: one word for two offices. THE PLAIN REGISTER:
+the headman "Schultheiss" from a village up (the lord's officer who presided over a town's court), the council's first
+"Burgomaster". The names list's titles (`germanic.titles`) are German words and print nowhere.
+
+### (4) THE NAMING LISTS (N-12 point 5 (h))
+
+No slur (my predecessor's pass). MY PREDECESSOR'S GERMANIC TABLE, CHECKED ENTRY BY ENTRY before it counted: every entry
+stands; entries in (male 8 Ignatz and 32 Josef, a later age; 97 Folker beside 90 Volker; 109 Theotmar beside 26 Dietmar;
+female 3 Dagmar, 8 Ingrid and 16 Sigrid, the Norse world's; 5, 17, 19, 33, 36, 45, 48, modern; four surnames that are
+words, one a nation's name, four a later age's). Over 3,872 people (`cm3-naming.mjs`):
+
+| kind | people | towns | entries (list and index) |
+|---|---|---|---|
+| a modern name, or a later age's: women; men | 261; 58 | 79; 40 | female 4, 5, 11, 14, 17, 19, 33, 36, 45, 48, 50, 52; male 8, 21, 32, 37 |
+| a second spelling of a name the list holds | 204 | 67 | male 80, 97, 101, 104, 109; female 34, 43, 56, 61, 77, 82, 86 |
+| a later age's surname (the ornamental surnames of the eighteenth and nineteenth centuries) | 183 | 58 | surnames 54, 55, 56, 58 |
+| a word, not a surname | 87 | 22 | surnames 85, 86, 93, 94 (Kauf, Licht, Treue, Voll) |
+| another world's name | 54 | 38 | male 20 (Xavier); female 80, 97 (Eadgyth, Yolanda) |
+| another of the six's worlds: a Norse name | 49 | 32 | female 3, 8, 16 (Dagmar, Ingrid, Sigrid) |
+| reads as one famous person, and an insult word | 21 | 18 | female 96 (Xantippa) |
+| a god's or a mythic being's name | 18 | 16 | female 55 (Berchta) |
+| a people's or a nation's name | 15 | 12 | surname 81 (Deutsch) |
+| an English half | 2 towns | | suffix 14 (gate) |
+
+The town names that my predecessor's pass weighed ("Hartheim", "Berghain") print in none of these 135 births; they are
+two of the 900 the halves can make.
+
+### (5) THE FOOD AND THE DRINK
+
+Against the foodways (grain, orchard produce, preserved meat, dairy and ale; rye or barley breads, pottage, smoked foods,
+livestock products): ale and the Brewery (81 towns), dairy (57), smoked and salted meat (78), pottage (16 lines), orchards
+and cider (8), the meat line (45 towns, `am-leaks.mjs`), bread (135), and wine with the vintner (73 and 34; the Rhine's) all
+read true, and the lord's mill law (27) is this world's own. NEVER: the two foodways lines on the card save in 2 towns and 1.
+THE STAPLE, one line: the profile's bread is rye or barley, which the staple's mix does not read; not taken again here.
+
+### (6) WHAT IS SHARED, AND (7) THE PICTURES
+
+Shared as for the others: the arena's and the druid's lines (one mechanism keyed by culture), the income row's display word,
+the estate's writers (U3), the food card's lines. Own data: the list, the offices, the demand rows. PICTURES
+(`cm3-pictures.mjs`): `r2r-metropolis-12` (metropolis, banked; the houses of worship, the "Grand temple", the monasteries,
+the gladiators' school, the colosseum, the vintner, the castellan and the manor beside the Elder Grove Council and the
+Bardic college) and `ge1r-city-desert` (city; the monasteries, the charnel house, the gladiators' school, the vintner, the
+castellan and the manor beside the Elder Grove Council and the Bardic college). This seat takes none.
+
+### FOR THE HOUSES' READER (HOUSE NAMES MEASURE 4), one line each
+
+- The cathedral rungs print "Great temple" and "Grand temple" in 21 Germanic towns (81 lines): the church's own words are
+  due there as proposals (N-18 point 4 (d)).
+- The Bardic college (25 towns): this world's counterpart is the master-singers' song school of its towns.
+
+## (8) THE PROPOSAL, CONTINUED: THE GERMANIC ROWS (M3-19 to M3-24)
+
+19. **M3-19, THE RENAMED FAMILIES' LINES, GERMANIC.** The fencing school's twins ("Fencing bouts", "Fencing instruction",
+    "fencers", the face "the fencing master"; 25 towns and 433 lines, the lanista 18 and 128); the raw key "Colosseum/arena"
+    printed through the seam (18 towns, 53 lines) and the colosseum's descriptions in the great arena's word. Grove Circle
+    needs no line in these births. The NAMES seat; the door's guarantee binds every form.
+20. **M3-20, THE TEMPLE'S WORD IN A PARISH WORLD.** The income row prints its stored "Church Tithes" (and "Church Tithes &
+    Rents") where the gate holds the church's words (42 Germanic towns, 84 lines; `incomeDisplayName.js:19-20`), of N-18
+    point 4 (d)'s kind: a proposal shown to the owner old beside new, not put back unasked. The cultures' builder (the
+    gate's reader; the Slavic-inspired, which the gate also holds, is CULTURES MEASURE 6's to count).
+21. **M3-21, THE DEMAND ROW, GERMANIC.** "Rune-worthy bone and antler" to "Carved bone and antler" (`demandProfile.js:77`; 3
+    towns print it). A new birth's stored import label moves with its row: named, the chair's to sign on the builder's
+    count. The cultures' builder.
+22. **M3-22, THE OFFICES, GERMANIC.** The headman from a town up "Schultheiss" in place of "Burgomaster"
+    (`cultureOfficeTitles.js:138`); the council's first keeps "Burgomaster". What moves today: at most the 2 towns that
+    print "Burgomaster" before a name. The cultures' builder.
+23. **M3-23, THE NAMING LIST, GERMANIC.** The given names of (4) in place, so that only a slot's bearers move; the suffix
+    "gate" to the language's own ("tor"); the surname entries (the words, the nation's name, the ornamental surnames) to the
+    name forms' builder, whose Germanic rows are its first (N-18 point 5 (k)). New births' stored names move: the chair's to
+    sign on the builder's count. The cultures' builder; the name forms' builder.
+24. **M3-24, THE ESTATE'S WORDS, GERMANIC.** U3 keyed by culture: the elected reeve "the elected Schultheiss" (6 towns, 229
+    lines) and the merchant senate "the merchants' council" (4 towns), with M3-14's writer. The cultures' builder (U3; C-3).
+    THE PICTURES of (7) join M3-11.
