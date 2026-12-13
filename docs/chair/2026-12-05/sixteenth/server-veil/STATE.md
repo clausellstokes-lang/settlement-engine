@@ -3132,7 +3132,7 @@ RESUME PLAN, for the reader (CURES CHECK 1, rows S5 and S6) and the lane's next 
 4. The migration stays off the owner's checklist until the reader has read this seat's cures; it is applied by the owner's hands
    alone.
 
-## FOR THE READER (the chair's word at 20:36 UTC; written 2026-12-13 23:19 UTC)
+## FOR THE READER (the chair's word at 20:36 UTC; written 2026-12-13 23:18 UTC)
 Each cure within its own lines, by its arm and its parent commit (`tests/security/servedVeilWhole.pglite.test.jsx`):
 | cure | commit | parent | arm (block, by title) |
 | --- | --- | --- | --- |
