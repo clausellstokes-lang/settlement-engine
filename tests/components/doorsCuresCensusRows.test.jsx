@@ -13,7 +13,12 @@
  *
  * WHILE THE REALM IS CLOSED, THE ARM READS EVERY WORD THE DM SCREEN PRINTS WITH A SETTLEMENT
  * OPEN, ITS STANDING PANELS AND ITS SPOKEN NAMES INCLUDED, AND NAMES NEITHER THE AUSPICES NOR
- * THE LETTER; IT SETS ASIDE ONLY THE TOWN'S OWN DATA, NEVER THE LINES THAT CARRY IT. WITH
+ * THE LETTER; IT SETS ASIDE ONLY THE TOWN'S OWN DATA, NEVER THE LINES THAT CARRY IT. IT READS
+ * WHAT THE SCREEN PRINTS AND SPEAKS THE WAY A PERSON MEETS IT (AMENDS CHECK 3, DOORS 26): A WORD
+ * SPLIT ACROSS ELEMENTS IS ONE WORD TO IT; EVERY STATE A PERSON REACHES THROUGH THE SCREEN'S
+ * CONTROLS IS WALKED, THE COMMONEST OUTCOME OF APPLYING THE LEDGER'S ENTRIES AMONG THEM; AND
+ * EVERY ATTRIBUTE A SCREEN READER SPEAKS OR A SELECT DISPLAYS IS READ. NOT READ: text a style
+ * sheet writes (the test's document computes none). WITH
  * NOTHING OPEN THE PAGE NAMES NEITHER; AND ITS EMPTY LINE NEEDS NO VARIANT: IT IS THE SAME LINE
  * WITH THE REALM CLOSED AND WITH IT OPENED. (The chair's ruling of 2026-12-08 on the fourth
  * join's words: the empty line is one line and the page's head has no subtitle; T-35's and
@@ -80,7 +85,12 @@ const TOWN_WITH_THE_WORDS = {
 };
 /** One entry of the ledger's waiting, with no words of its own (so the screen prints the kind's hint). */
 const WAITING = [{ id: 'entry-1', kind: 'table-event', ownerRef: { id: 'draft:current-draft' }, payload: { record: { kind: 'incident', flavor: '' } } }];
-const SPOKEN = ['aria-label', 'aria-description', 'aria-roledescription', 'aria-valuetext', 'title', 'alt', 'placeholder'];
+const SPOKEN = ['aria-label', 'aria-description', 'aria-roledescription', 'aria-valuetext', 'title', 'alt', 'placeholder',
+  'aria-placeholder', 'aria-keyshortcuts', 'aria-braillelabel', 'aria-brailleroledescription', 'label'];
+/** Names given by reference: the words of the element each id names are spoken, wherever it stands. */
+const BY_REFERENCE = ['aria-labelledby', 'aria-describedby', 'aria-details', 'aria-errormessage'];
+/** An input whose value is the words a person sees on it. */
+const VALUE_SHOWN = new Set(['button', 'submit', 'reset']);
 const SB3_FIRST = 'Cartographer unlocks: unlimited saves and unlimited PDF/JSON export.';
 const SB3_SECOND = 'It also unlocks neighbours and custom content.';
 const MARK = 'Under development';
@@ -100,44 +110,76 @@ function townStrings(value, out = []) {
   return out;
 }
 /**
- * What the screen shows and speaks as it stands now: every text node and every spoken name,
- * each with the town's own strings taken out by value (the line that carries one is still read).
+ * What the screen shows and speaks as it stands now, the way a person meets it: the whole page
+ * (a portal's included, read from the document's body), every text node, the page's text run
+ * together as one string (so a word split across elements is one word), every spoken name or
+ * shown label (an option's or optgroup's `label`, a button-like input's `value`, the braille
+ * and shortcut names), and the words of every element a name points to by id. The town's own
+ * strings are taken out of each by value (the line that carries one is still read).
  */
-function readNow(container, town) {
+function readNow(_container, town) {
+  const root = document.body;
   const aside = townStrings(town).map((t) => t.toLowerCase()).sort((a, b) => b.length - a.length);
-  const lessTown = (words) => aside.reduce((left, t) => left.split(t).join(' '), words.toLowerCase());
-  const read = [];
+  const lessTown = (words) => aside.reduce((left, t) => left.split(t).join(' '), String(words).toLowerCase());
+  const read = [lessTown(root.textContent)];
   const walk = (node) => {
     for (const n of node.childNodes) {
       if (n.nodeType === 3) read.push(lessTown(n.textContent));
       else if (n.nodeType === 1) {
         for (const a of SPOKEN) if (n.hasAttribute(a)) read.push(lessTown(n.getAttribute(a)));
+        if (n.tagName === 'INPUT' && VALUE_SHOWN.has(String(n.getAttribute('type')).toLowerCase())) read.push(lessTown(n.value));
+        for (const a of BY_REFERENCE) {
+          for (const id of (n.getAttribute(a) || '').split(/\s+/).filter(Boolean)) {
+            const named = document.getElementById(id);
+            if (named) read.push(lessTown(named.textContent));
+          }
+        }
         walk(n);
       }
     }
   };
-  walk(container);
+  walk(root);
   return read.join('\n');
 }
 /**
- * The screen's words through every state a person reaches with a settlement open: the DM face,
- * the ledger at each of its kinds, its record and apply notes, then the Player face.
+ * The screen's words through every state a person reaches with a settlement open: the DM face;
+ * the ledger at each of its kinds, as a draft and again as canon; a record refused; "Apply them"
+ * three times (refused, partly applied, and the commonest outcome, every entry applied, after
+ * which the waiting list is gone); the waiting list back and "Discard" pressed; then the Player
+ * face.
  */
-async function everyWordWithASettlementOpen(container, town) {
+async function everyWordWithASettlementOpen(container, town, rerender) {
   const reads = [readNow(container, town)];
+  const everyKind = () => {
+    const kinds = container.querySelector('select[aria-label="What happened"]');
+    for (const kind of [...kinds.options].map((o) => o.value)) {
+      fireEvent.change(kinds, { target: { value: kind } });
+      reads.push(readNow(container, town));
+    }
+  };
+  everyKind();
   const kinds = container.querySelector('select[aria-label="What happened"]');
-  for (const kind of [...kinds.options].map((o) => o.value)) {
-    fireEvent.change(kinds, { target: { value: kind } });
-    reads.push(readNow(container, town));
-  }
   fireEvent.change(kinds, { target: { value: 'structure-harm' } });
   fireEvent.change(container.querySelector('select[aria-label="Who or what"]'), { target: { value: town.institutions[0].id } });
   await act(async () => { fireEvent.click(screen.getByText('Record it')); });
   reads.push(readNow(container, town));
-  for (let press = 0; press < 2; press += 1) {
+  for (let press = 0; press < 3; press += 1) {
     await act(async () => { fireEvent.click(screen.getByText('Apply them')); });
     reads.push(readNow(container, town));
   }
+  // Every entry applied: the store empties the waiting list.
+  H.state = { ...H.state, pendingEditsQueue: [] };
+  rerender(<DmScreen />);
+  reads.push(readNow(container, town));
+  // The waiting list back, and discarded.
+  H.state = { ...H.state, pendingEditsQueue: WAITING };
+  rerender(<DmScreen />);
+  await act(async () => { fireEvent.click(screen.getByText('Discard')); });
+  reads.push(readNow(container, town));
+  // The same ledger on a canon settlement.
+  H.state = { ...H.state, phase: 'canon' };
+  rerender(<DmScreen />);
+  everyKind();
   fireEvent.click(screen.getByText('Player view'));
   reads.push(readNow(container, town));
   return reads.join('\n');
@@ -155,9 +197,10 @@ describe('the Realm closed: the DM Screen withholds D10, D11 and D12 and draws n
       pendingEditsQueue: WAITING, queueEdit: vi.fn(async () => false), revertPendingEdits: vi.fn(async () => ({})),
       commitPendingEdits: vi.fn()
         .mockResolvedValueOnce({ status: 'failed' })
-        .mockResolvedValueOnce({ status: 'partial', applied: ['a'], failed: ['b'] }),
+        .mockResolvedValueOnce({ status: 'partial', applied: ['a'], failed: ['b'] })
+        .mockResolvedValueOnce({ status: 'applied', applied: ['entry-1'], failed: [] }),
     };
-    const { container } = render(<DmScreen />);
+    const { container, rerender } = render(<DmScreen />);
     expect(screen.getByText('Dossier')).toBeTruthy();
     expect(ids()).toEqual(['ledger']);
     expect(screen.queryByText('Session prep')).toBeNull();
@@ -165,7 +208,7 @@ describe('the Realm closed: the DM Screen withholds D10, D11 and D12 and draws n
     expect(document.querySelector('[data-under-development-mark]')).toBeNull();
     // The page as rendered holds both words, in the town's own data; what is read holds neither.
     const page = container.textContent.toLowerCase();
-    const read = await everyWordWithASettlementOpen(container, TOWN_WITH_THE_WORDS);
+    const read = await everyWordWithASettlementOpen(container, TOWN_WITH_THE_WORDS, rerender);
     // What is read is live: the facts line's own words, the ledger's, its notes, the spoken names, the Player face.
     for (const live of ['souls', 'named folk', 'the session ledger', 'record what happened at your table', 'those entries could not be applied',
       'entries reached the world', 'that entry could not be queued', 'screen audience', 'magnitude', 'player-safe']) {

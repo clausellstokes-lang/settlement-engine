@@ -1036,3 +1036,56 @@ FOR THE JOINER: `RumorsTab.jsx` and `WarTab.jsx` (the dossier's new look draws t
 must print the same teaser); `tests/components/dossierDepthTabs.test.jsx`; `tests/helpers/doorSites/works.js`.
 
 DEBT OWED THE DAY THE REALM OPENS: none new; the opened arm asserts today's teaser.
+
+## UNIT 3: BUILT (the arm, AMENDS CHECK 3's part A)
+
+THE GUARANTEE, in the reader's words: WHILE THE REALM IS CLOSED, THE ARM READS WHAT THE DM SCREEN PRINTS AND SPEAKS THE
+WAY A PERSON MEETS IT: A WORD SPLIT ACROSS ELEMENTS IS ONE WORD TO IT; EVERY STATE A PERSON REACHES THROUGH THE
+SCREEN'S CONTROLS IS WALKED, THE COMMONEST OUTCOME OF APPLYING THE LEDGER'S ENTRIES AMONG THEM; AND EVERY ATTRIBUTE A
+SCREEN READER SPEAKS OR A SELECT DISPLAYS IS READ. Written into the arm's header beside DOORS 25's.
+
+`tests/components/doorsCuresCensusRows.test.jsx`, its first row. Tests edited: that file only; no source file changed.
+At the tip: GREEN, 8 of 8.
+
+| | before (DOORS 25) | after (DOORS 26) |
+|---|---|---|
+| where it reads | the render's container | the document's body (a portal's words included) |
+| a split word | read node by node only (the reader's A1 loss) | also the page's whole text run together, so a word split across elements or text nodes is one word |
+| the states walked | the DM face; the ledger at each kind (a draft); a record refused; "Apply them" refused, then partly applied; the Player face | the same, and "Apply them" a third time with every entry applied (the commonest outcome), then the waiting list gone; the waiting list back and "Discard" pressed; the ledger at each kind again on a canon settlement |
+| the attributes read | `aria-label`, `aria-description`, `aria-roledescription`, `aria-valuetext`, `title`, `alt`, `placeholder` | those, and `aria-placeholder`, `aria-keyshortcuts`, `aria-braillelabel`, `aria-brailleroledescription`, `label` (an option's, an optgroup's), a button, submit or reset input's `value`, and the words of every element that `aria-labelledby`, `aria-describedby`, `aria-details` or `aria-errormessage` names by id, wherever it stands |
+
+NOT READ, AND NOT CHASED: text a style sheet writes (`::before`, `::after` content), which the test's document does not
+compute. NOT A STATE A PERSON REACHES: the ledger's clerk ("Let the clerk sort your words"), not offered
+(`TABLE_CLERK_OFFERED` is false).
+
+THE PLANTS (CONFIRMED), each put into the working tree, the arm run by name, taken out, the file equal by sha256
+(`DmScreen.jsx` aaeb33d03d39d9c1, `TableLedgerPanel.jsx` d6f33c684e014256, the arm's file as planted a3805e3c2961266a).
+The reader's three kinds that stayed green, in forms of this seat's own, each run against DOORS 25's arm (the file
+from the lane's tip, put in place for one run) and against the new:
+
+| plant | kind | DOORS 25's arm | the new arm |
+|---|---|---|---|
+| PLANT 22: the note after every entry is applied names the letter | a state not walked | GREEN 8 of 8 | RED 1 of 8, the first row, by EXCLUSION |
+| PLANT 26: the note after "Discard" names the letter | a state not walked | GREEN | RED 1 of 8, by EXCLUSION |
+| PLANT 27: the ledger's line names the letter on a canon settlement only | a state not walked | GREEN | RED 1 of 8, by EXCLUSION |
+| PLANT 23: each kind's option carries a `label` naming the letter | an attribute not read | GREEN | RED 1 of 8, by EXCLUSION |
+| PLANT 28: the kind select's `aria-keyshortcuts` names the letter | an attribute not read | GREEN | RED 1 of 8, by EXCLUSION |
+| PLANT 29: a button input whose `value` names the letter | an attribute not read | GREEN | RED 1 of 8, by EXCLUSION |
+| PLANT 24: a name by reference (`aria-describedby`) to a portal's element naming the auspices | an attribute not read | GREEN | RED 1 of 8, by EXCLUSION |
+| PLANT 25: "Let" and "ter" in two spans in the facts line | a split word | GREEN | RED 1 of 8, by EXCLUSION |
+
+A first form of PLANT 28 on the faces' control (`Segmented`) stayed green at the new arm: the control does not pass
+that attribute to the page, so no person meets it; it was made again on the select itself.
+
+DOORS 25's plants again, at the new arm: PLANT 10 (a subtitle naming the letter with a settlement open) RED 1 of 8;
+PLANT 12 (the ledger's title names the letter) RED 1 of 8; PLANT 13 (a span naming the letter in the facts line) RED
+1 of 8; PLANT 14 (the faces' control's spoken name names the letter) RED 1 of 8; PLANT 15 (control: the town's own
+tier holds both words) GREEN 8 of 8, as the reader's table has them. LIVENESS as the reader ran it: the ledger no
+longer mounted, RED 2 of 8 (the first row, and the row with the Realm opened).
+
+THE RUNS, by name (`sh scripts/gate-tail.sh`): the arm; `doorSites.walker`; `underDevelopmentDoors`;
+`presumedThings.walker`; `negativeAssertionAnchor.walker`: 5 files, 92 of 92. No other test reads the arm's file (by
+search). eslint on the arm: clean.
+
+FOR THE READER SEAT: the row is the DM Screen with a settlement open, the Realm closed; the guarantee above; the arm's
+first row; plants 22 to 29, and 10, 12 to 15 again.
