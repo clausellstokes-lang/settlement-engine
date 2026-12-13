@@ -201,7 +201,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
         const needLine = chainNeedLine(chain, town, needFirst);
         const lines = [
           ...((facts.resource || facts.importedUpstream.length > 0) ? [{ label: 'From', value: [facts.resource && `${facts.resource}${facts.resourceDepleted ? ' (depleted)' : ''}`, ...facts.importedUpstream.map((imp) => `Import: ${imp}`)].filter(Boolean).join(' · ') }] : []),
-          { label: 'Via', value: facts.institutions.map((inst) => `${institutionDisplayName(inst.name)}${inst.present ? '' : ' (missing)'}`).join(' · ') },
+          ...(facts.institutions.length > 0 ? [{ label: 'Via', value: facts.institutions.map((inst) => `${institutionDisplayName(inst.name)}${inst.present ? '' : ' (missing)'}`).join(' · ') }] : []), // STAPLE BUILD 9 (N-43): a card that names no house prints no "Via" line
           ...(outs.length > 0 ? [{ label: chainYieldRefused(chain) ? NORMALLY_YIELDS : 'Outputs', value: <CommaLine items={outs.slice(0, 3)} /> }] : []),
         ];
         const notes = [

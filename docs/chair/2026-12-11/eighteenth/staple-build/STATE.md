@@ -1,3 +1,50 @@
+# STAPLE BUILD 9
+
+git rev-parse HEAD at seating: 49baf6563517557086f74071bb7d5280e4c97bb8
+
+## SEATING
+
+- Seat: STAPLE BUILD 9, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), successor of STAPLE
+  BUILD 8 on this lane, seated on 2026-12-13 (its start file written 13:49 UTC; N-41 point 3 (h)).
+- Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-STAPLE-BUILD-9.txt` on the record at `fbbb84ceef63`, sha256
+  `b776c56a459cc2650dacbd44e7214b1d230f52b34eb2836652cace2bc237f164`, matched; with `COMMON-NINETEENTH.md`,
+  `START-STAPLE-BUILD-8.txt`, N-41 point 3, N-33 point 2.
+- The tip read by name at seating: `49baf6563517`, equal letter for letter; the checkout deepened.
+
+## THE BASE (STEP 1, 14:13 UTC)
+
+- `npm ci` exit 0. Push gates at `49baf6563517`, each exit 0: type ratchet 167 (ceiling 167), strict domain 1113 (ceiling
+  1113), lint 0 errors (40 warnings); equal to STAPLE BUILD 8's.
+- THE NAMED TESTS (127 files): 1730 passed, 32 failed, 33 skipped; the reds by name equal to STAPLE BUILD 8's
+  (`presumedThings.walker` 12 lines, `foodExports` 1, line 74, `heldSurplus` 0).
+- Sent to the chair at 14:13 UTC; it asked nothing.
+
+## K3 PROPOSAL 1: A STOP (14:19 UTC), RULED (A) BY THE CHAIR AT 14:23 UTC (N-43 on the record)
+
+- K3's gate built in a scratch tree only; the card as printed on the Economics tab, `r2r-hamlet-40`: "Grain & Bread · Food
+  security · ✓ Running · From: Grain fields · Via: [nothing] · Outputs: Grain surplus, Agricultural surplus, Bulk food
+  exports". N-41 point 3 (b)'s condition forbids the hanging label: a STOP. The same label hung at the base in the 12
+  births K7 emptied.
+- RULED (A): the card that names no house prints no "Via" line, in the tab and the ledger; a commit of its own before
+  K3, red first on `r2r-metropolis-6` at the base and on `r2r-hamlet-40` in the scratch tree with K3; the count of cards
+  whose printed text moves over the 1,245; nothing else of either host touched; other hosts named for the join. Then K3
+  as signed. `r2s-wartime-city-3`'s river mills' card taken as measured (it already names the Sawmill and prints no
+  flour; "Flour and meal" leaves its stored outputs only).
+
+## THE CARD WITH NO HOUSE (N-43): BUILT (`U9-PROOF.md`)
+
+- THE CURE: three lines in two files, each changed in place (`EconomicsTab.jsx` the "Via" block's first and last lines;
+  `EconomicsLedger.jsx` the "Via" line). No word changes.
+- RED FIRST: `tests/ui/chainCardNoHouse.test.jsx` red 3 of 5 at the base, red 5 of 5 in the scratch tree with K3; green 5
+  of 5 in both; two plants red (2, 1), each file restored with sha256 equal.
+- THE FIELD over the 1,245: 12 births, 24 cards (12 tab, 12 ledger), each losing its one "Via" label and nothing else;
+  every one a grain chain with an empty list (K7's).
+- THE HOSTS' TESTS (the 97 files of `tests` that name either host, by name): 1462 passed, 28 failed at the base; with the
+  cure and the new file 1467 passed, 28 failed, the reds equal by name. THE NAMED TESTS (127 files): 1730 passed, 32
+  failed, 33 skipped, the reds equal by name to THE BASE.
+
+---
+
 # STAPLE BUILD 8
 
 git rev-parse HEAD at seating: 36259b3661a657ab26b1bccc259ce89345b03d94
