@@ -1,3 +1,48 @@
+# ENGINE STEP 10
+
+`git rev-parse HEAD` at seating: `f81b803443ca275f6706867fb99f96b7acd97c8a`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; deepened, no fast-forward needed).
+
+A builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the engine step's tenth sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-10.txt` on the record (its sha256 `e3322428...5c87` equal to the seating message's; its first paragraph ends "written 09:32 UTC on 2026-12-13)"), read with `COMMON-NINETEENTH.md`, `prompts/START-ENGINE-STEP-9.txt`, N-24 point 2, N-25 point 2, and E-147 point 4 (a) of the eighteenth chair's file, the record at `5d2209f8fc`. The seating message is held. Every time below is from `date -u`, on 2026-12-13.
+
+## THE BASE (sent to the chair at 09:48 UTC; it asked nothing)
+
+| Item | Read |
+|---|---|
+| Lane by name | `f81b803443`, clean; `npm ci` exit 0 |
+| The 25 files and the arm (26 by name, one run) | 1,118 passed, 14 failed: writerReach 9, observedShapeReaders 5, no other |
+| Failure titles by md5 (THE FORM) | writerReach `88bdbb35081b5be7d1cd024fd2944d1d`; observedShapeReaders `926ae756b1955b015bf3a44609ffb922`: both equal |
+| writerReach by the report door | judged 12,858, LIT 710, LIT-NAME 10,729, DARK 1,419 (reviewable 393); 157 lines, sorted md5 `279236bc307a3f94b521069f3dc53437`: equal |
+| Ratchet; strict; lint | 167 (167); 1113 (1113); 0 errors (40 warnings) |
+
+## THE REGISTER'S UNIT (E-147 point 4 (a); N-25 point 2 (b)): THE TABLE, MADE IN A WORKTREE, NOTHING OF THE REGISTER COMMITTED; AWAITING THE CHAIR'S WORD
+
+THE TABLE AND THE DIFF: `data/u7-register-table.md` (every row by identity and signing; how the diff was made; what the walker reads after) and `data/u7-register.patch.txt` (inert; `git apply` it at `f81b803443`). Tools: `tools/u7-live-cohort.mjs` (the walker's own `measure`, `liveViewOf`, `compareDark`, `cohortOf`), `tools/u7-register-table.mjs`. The register itself, `scripts/.writer-reach-baseline.json`, is NOT changed on the lane.
+
+| Item | Read |
+|---|---|
+| Rows that leave (stale) | 72: the redraw's 8 (E-128 point 2 (b)); `because on plan` (E-146 point 4, LIT-NAME); (a2)'s 63 (N-24 point 2 (b): 51 the pairing, 12 the course) |
+| Rows that enter (DARK, unbanked) | 85: the redraw's 10 (E-128 point 2 (b)); (a2)'s 75 (N-24 point 2 (b): 61 the pairing, 14 the course) |
+| Of the redraw's 13 | 3 no longer written (`custom.candles_and_wax`, `custom.quality_tools_and_weapons`, `custom.wild_honey` on osr004; gone with (a2)): they enter nothing |
+| A row with no signing; a row the script folds that the table does not hold | none; none |
+| The bank | 1,366 to 1,379. BY HAND: `--write` refuses while 85 are unbanked; `--rebank` rebuilds every field. Checked by content: every other field equal, no kept row changed |
+| After (the worktree) | the report door 0 lines, exit 0; the walker red 7 of 52 (md5 `68261d6560637f4ece1d034a15ef45b6`): green "every DARK identity is REGISTERED or BANKED" and "THE MUTANT REDS"; "the banked cohort is exact" still red by two stored figures, below |
+
+FOR THE OWNER'S SIGNING, NOT MOVED: `population.dark` 1406 to 1419 and `reviewableDarkCount` 395 to 393 in the same file, held by "the banked cohort is exact". NAMED, NOT BUILT: what banking an identity keyed by a good's id on a town's record as one kind would take (the table file's last paragraph).
+
+## RESUME PLAN (ENGINE STEP 10, AT THE REGISTER'S TABLE; written 09:54 UTC; a successor starts here alone)
+
+PUSHED BY THIS SEAT: this docs commit (the table, the inert diff, the tools, this STATE). Nothing of the product or the register committed.
+
+Read COMMON-NINETEENTH, `prompts/START-ENGINE-STEP-10.txt`, this section and ENGINE STEP 9's whole. `npm ci`. Worktrees outside the repository with `node_modules` linked. FETCH THE RECORD FIRST: the chair's word on the register's table (an N entry newer than N-25 naming ENGINE STEP 10).
+
+NEXT, IN ORDER:
+1. ON THE CHAIR'S WORD: `git apply data/u7-register.patch.txt` at the lane's tip (check it still applies and that `tools/u7-live-cohort.mjs` still gives the same 72 and 85), the walker by name (red 7 of 52, md5 `68261d65...`), the report door (0 lines), the three gates; commit the register alone and push. With the chair's word on the two stored figures, they go in the same commit or one of their own, as ruled.
+2. THE WRITERS OF THE ENTRIES THE LOOSE MATCH LENT CHAINS TO, A MEASURE (N-25 point 2 (c)): a table by message; it asks nothing.
+3. (a3) THE FINGERPRINT, ALONE, A MEASURE FIRST: its own message for signing.
+4. (a4), (a5), then (b) and (c), each on the chair's word.
+
+EVERY PUSH (until the register lands): the 26 files (1,118 passed, 14 failed), both md5 (`88bdbb35...`, `926ae756...`), writerReach by the report door (judged 12,858, DARK 1,419, 157 lines, md5 `279236bc...`), ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red (N-20 point 8); no equal head is pushed.
+
 # ENGINE STEP 9
 
 `git rev-parse HEAD` at seating: `077fbe38eb1cc795bde1e6732e570db6dc86a412`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; no fast-forward needed).
