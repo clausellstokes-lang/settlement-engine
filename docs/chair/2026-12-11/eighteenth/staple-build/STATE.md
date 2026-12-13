@@ -1,3 +1,65 @@
+# STAPLE BUILD 7
+
+git rev-parse HEAD at seating: 405b1c22f88abf2e9da6ef813b975fd192be33f1
+
+## SEATING
+
+- Seat: STAPLE BUILD 7, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), successor of STAPLE
+  BUILD 6 on this lane, seated on 2026-12-13 (its start file written 09:50 UTC; N-27 point 1 (a)).
+- Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-STAPLE-BUILD-7.txt` on the record at `329ada4e0bae`, sha256
+  `814b63e559be7d679c76646df8485336d25980a2d381f9f5302c799b945f4e80`, matched; with `COMMON-NINETEENTH.md`,
+  `START-STAPLE-BUILD-6.txt`, N-21 point 4, N-25 point 3 and N-26 point 2.
+- The tip read by name at seating: `405b1c22f8`, equal letter for letter; the checkout deepened.
+
+## THE BASE (STEP 1, 10:11 UTC)
+
+- `npm ci` exit 0. Push gates at `405b1c22f8`, each exit 0: type ratchet 167 (ceiling 167), strict domain 1113 (ceiling
+  1113), lint 0 errors (40 warnings); equal to STAPLE BUILD 6's.
+- THE NAMED TESTS: 124 files (STAPLE BUILD 6's list with `stapleWithheldKeepsDraws` and `foodExports.test.jsx` named),
+  1702 passed, 32 failed, 33 skipped. The reds by name: `writerReach.walker` 9, `proseWiringCensus.walker` 9,
+  `tuningRegister.walker` 3, `voiceMechanics` 2, `generatorGoldenMaster` 1, `vendorPdfLazy` 1, `worldFactRederive` A7 1,
+  `bar3Defecon2Lines` 1, `proseNumerics` 3; the third cut's holders `foodExports` 1 and `presumedThings.walker` 1 (ARM 2).
+  Green: `stapleMillBakersByBread` 16 of 16, `stapleWithheldKeepsDraws`, `fortuneLawFortune` 16 of 16, `viabilityTruePage`.
+- Sent to the chair at 10:11 UTC.
+
+## UNIT 2: A ROW THE MAKER FORCED ON IS NEVER WITHHELD (N-26 point 2 (e)): BUILT (`U7-FORCED-PROOF.md`)
+
+- THE CURE: in the roster step's withdrawal, a row whose source is `forced` or `custom` is passed over (one guard, on an
+  existing line). The cascade withholds only its own drawn rows and is not touched.
+- RED FIRST: `tests/generators/stapleForcedRowStands.test.js` red 5 of 5 at `405b1c22f8`, green 5 of 5; two plants red
+  (1, 4), the file restored with sha256 equal.
+- THE PROOF over the 1,245, the whole stored record by sha256 beside the base: 0 moved (no corpus birth forces a row).
+- THE SOURCES OF EVERY WITHDRAWN ROW over the 1,245 (for the chair's ruling): mill rows `required` 284; the Bakers
+  `generated` 74 and `cascade` 4. None bears a repair's or a nearby resource's source.
+- NAMED, NOT BUILT: a maker's toggle on a REQUIRED mill row leaves its source `required`, so the mill a maker forces on in
+  a maize-whole place is still withdrawn (`r2r-town-36`, `r2r-city-16`).
+
+## FOR THE OWNER'S SIGNING (STAPLE BUILD 7)
+
+- Nothing asked yet. No golden taken again; no holder pinned again; no stored key added; no visible word changed.
+
+## RESUME PLAN (STAPLE BUILD 7, current at each push)
+
+A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-7.txt` on the record (its ORDER, units 2 to 7), this
+section, and STAPLE BUILD 6's RESUME PLAN below (its points 1 and 5 stand: set-up and tools). FIRST read the record for
+every entry newer than N-27 naming the staple: above all the chair's word on unit 2's table of sources and on the
+forced required mill.
+0. DONE AND PUSHED: the base; unit 2.
+1. NEXT, unit 3: the trace line of every withheld row (the roster step's `if (!mill) continue;` before `recordTrace`, and
+   the cascade's `onStapleWithheld` in `steps/cascadePass.js`); sentences as N-26 point 2 (f) rules them (rice first:
+   "This <tier> lives on rice, and bakes little bread."; maize: the maize sentence for the mill's row and the Bakers'
+   alike; a substitute's own; a blend whose first grains tie is tabled). Red first on `r2r-town-36` and
+   `r2s-occupied-city-3`; the count of births that gain a line, old beside new; the 1,245 again; `fortuneLawFortune`
+   stays whole.
+2. THEN units 4 (a measure, its message ends the turn), 5, 6 and 7 as the start file orders.
+3. SET UP: `npm ci`; the named tests are the 124 of THE BASE above with `stapleForcedRowStands`. A scratch tree outside
+   the repository for any compare: `git worktree add --detach <dir> <sha>` and `node_modules` linked.
+4. TOOLS: `tools/u7-whole-record.mjs dump <tree> <out.json>`, then `compare <old> <new>` (whole record, food record,
+   roster) or `sources <dump>` (needs a scratch tree whose withdrawal pushes `{name, source, where}` to
+   `globalThis.__sw`, never committed).
+
+---
+
 # STAPLE BUILD 6
 
 git rev-parse HEAD at seating: f30228c5e30443daaa6b00cc604be76c381753c4

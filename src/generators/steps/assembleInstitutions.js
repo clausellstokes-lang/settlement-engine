@@ -1014,7 +1014,7 @@ registerStep('assembleInstitutions', {
   const staple = stapleOfLand(tier, institutions, effectiveConfig, tradeRoute, 0, undefined, ctx.culturalIdentity?.sourceKeys); const stapleWithheld = []; ctx._stapleWithheld = stapleWithheld; // STAPLE BUILD 6: a withdrawn row is kept here as the draw gave it; the cascade, the food writer and the standing read it (A HOUSE THE STAPLE WITHHOLDS TAKES ITS DRAWS AS BEFORE)
   if (staple.need === 'substitute' || !breadIsFirst(staple.mix)) { // U5's third cut (STAPLE BUILD 6, under N-21 point 4): and a place whose bread grain is not the first grain; the blend's keys read
     for (let i = institutions.length - 1; i >= 0; i -= 1) {
-      const inst = institutions[i];
+      const inst = institutions[i]; if (inst.source === 'forced' || inst.source === 'custom') continue; // STAPLE BUILD 7 (N-26 point 2 (e)): THE STAPLE WITHHOLDS ONLY A ROW THE DRAW GAVE; a row the maker forced on, or a maker's own row, stands
       const mill = inst.source === 'required' && worksStapleOf(inst.name) === 'bread_grain' && (staple.need === 'substitute' || staple.mix.bread_grain === 0); if (!mill && (worksStapleOf(inst.name) === 'bread_grain' || !stapleWithholdsRow(ctx._seed, staple.mix, inst.name))) continue; // U5's third cut: a mill row where the staple holds no bread grain, and the Bakers unless kept by the bread share
       institutions.splice(i, 1); stapleWithheld.unshift(inst); if (!mill) continue; // STAPLE BUILD 6: in roster order; the Bakers are withdrawn with no line
       recordTrace(ctx, {
