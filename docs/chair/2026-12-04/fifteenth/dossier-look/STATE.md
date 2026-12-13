@@ -1,4 +1,4 @@
-# LOOK LEDGER 13 (the eighteenth chair; `git rev-parse HEAD` at seating: c660967dd2dacb3b631260c720418cf50c71e940; seated 2026-12-13, the first clock read 00:38 UTC; this section written from 00:58 UTC)
+# LOOK LEDGER 13 (the eighteenth chair; `git rev-parse HEAD` at seating: c660967dd2dacb3b631260c720418cf50c71e940; seated 2026-12-13, the first clock read 00:38 UTC; this section written from 00:58 UTC; CLOSED `LOOK LEDGER 13 BUILT`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-13.txt` on the record (its first paragraph ends "written
 23:30 UTC on 2026-12-12)", checked; the record at ef6dda1517); the seating message of 00:36 UTC held; COMMON-EIGHTEENTH read
 whole; LOOK LEDGER 12 below read whole; by search LOOK LEDGER 11's signing method and W3's take; START-LOOK-LEDGER-9's UNIT L'S
@@ -28,9 +28,58 @@ the stored record. The head gains a paragraph naming the signing; the causes tab
 cell; ALL stays 267); the nine-cell part one note. No other row moves; the two stored records are not taken again (E-115 point 3
 (l)). THE TOOL AFTER, run live (it runs the two tests itself): "RED 277 rows; LIST 277 rows." EQUAL.
 
-## RESUME PLAN (LOOK LEDGER 13, current at this push)
-1. Step 1 as above.
-2. L'S PICTURES, pushed alone (START-LOOK-LEDGER-13 UNIT 2): NOT STARTED at this push.
+## UNIT 2, L'S PICTURES (CONFIRMED, the commit is this section's own, pushed alone)
+`docs/chair/2026-12-11/eighteenth/look-ledger/pictures/l/` (`l-link-1440.png`, `l-link-390.png`, `figures.json`, its README in a
+person's words): in the app, the link's three states (at rest, under the pointer, holding the keyboard's focus), old beside new,
+at 1440 and 390, deviceScaleFactor 2, the container's Chromium, the owner's page, the town `f2-ledger-metropolis-0` (Ardwood, a
+metropolis, made once by the pictures seat's `makeTown.mjs` on the landing button's road, sha256 621dd00d3d73dc57...; both builds
+handed the same file), Economics, the Shadow economy's desk, "Underground network". OLD: a scratch tree at `c660967dd2` with unit
+L's twin lines taken back out (`git diff 5e7e2a74a2^ 5e7e2a74a2` on the two twins, applied in reverse: it applies clean); NEW: a
+scratch tree at `c660967dd2`; in both the dossier's lazy route points Economics and Resources at the twins (the pictures seat's
+HOW step 1). Built by `proofPages.mjs build`; served and opened by the pictures seat's `ledgerApp.mjs` (its tab marker the twin's
+page on both sides); the take is its `link.mjs` with the sides renamed, the crop the desk paragraph whole, and the focus reached
+by the keyboard (Shift+Tab, then Tab; `:focus-visible` true on both sides); composed by its `compose.py`, side labels changed.
+Read by name: `HOW.md`, `ledgerApp.mjs`, `compose.py`, and `link.mjs` beside them. WHAT THE BROWSER REPORTS (`figures.json`):
+| State | Old | New |
+|---|---|---|
+| at rest | rgb(160, 118, 42), 700, half-gold underline | rgb(74, 59, 34) (the sentence's), 400, hairline underline rgb(200, 184, 154), 0.06em |
+| under the pointer | as at rest (cursor a hand) | as at rest (cursor a hand) |
+| holding the focus | the app's ring, solid 3px rgb(160, 118, 42), offset 2px | the same ring |
+Lora 18 px at 1440, 16.07 px at 390, on both sides. NO WORD CHANGES; no figure moves; nothing signed here. THE CHAIR LOOKS AT
+THEM AND SENDS THEM TO THE OWNER. Scratch `takeL.mjs` (the take) and `ledgerAppL.mjs` are not on the lane.
+
+## FOR THE OWNER (LOOK LEDGER 13)
+On the rebuilt Economics tab, a name that is a link ("Underground network" in the Shadow economy's paragraph) no longer shouts in
+gold and bold: it keeps the sentence's own colour and weight, with the look's thin underline. Under the mouse nothing changes on
+either side; with the keyboard both sides draw the same gold ring. The two pictures show it. No visible line changed in my units.
+
+## FOR THE OWNER'S SIGNING (LOOK LEDGER 13)
+Nothing. The four W3b rows signed in E-145 point 2 are taken into the signing list (unit 1); the tool reads EQUAL at 277.
+
+## FOR THE FAMILIES (LOOK LEDGER 13)
+Nothing to pick: unit 1 is the list beside this file and unit 2 is pictures.
+
+## GUARANTEES (LOOK LEDGER 13)
+No stored state, record, town, golden or picture baseline taken again; nothing under `supabase/` edited; no census figure
+re-pinned; no source or test changed; every push from this checkout with its hook, by the explicit refspec.
+
+## CLOSE (written 01:08 UTC 2026-12-13): `LOOK LEDGER 13 BUILT` (step 1; the signing list `1801262db9`, EQUAL at 277; L's pictures, the commit carrying this section)
+WHAT IS OWED ON THIS LANE BEFORE THE JOIN (START-LOOK-LEDGER-13): both units, built. Nothing asked of the chair but its look at
+L's pictures.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci`. By name: the kit and look set (`organicOneForm`, `organicDevices`, `sectionFoldKit`, `negativeAssertionAnchor.walker`,
+   `organicSamples`, `lookOrder`, `ledgerLinkForm`, `verbHintPlace`) 93; the arms `supplyDisruptedWord` 7, `hamperInstitutionWord`
+   4, `verbLineTarget` 5, `alsoEarnedOrder` 4; `presumedThings.walker` 44 (157 in all); the two ledger guards 32 (about 8 min);
+   `signing-red-set.mjs` EQUAL, RED 277 / LIST 277 (about 3 min). Reds at the base: as LOOK LEDGER 9's and 8's STEP 1, plus the
+   edge bundles' 7 guards; nothing more.
+2. Fetch the record: any ruling on L's pictures, and the join's own orders (LOOK PEOPLE 4 named two of the look's files for the
+   join, not for this lane now: the one-form walker passing over pages without the look's main mark, and the older copy of the
+   economics ledger's proof red 7 on the people's lane).
+3. Scratch used and not on the lane, described well enough to write again: the words dump (a scratch worktree whose copy of
+   `dossierWordsHold.test.jsx` writes its `now` to the file in `WORDS_DUMP`, one added line before the RECORD write); the pictures
+   (two worktrees, the route lines and the reverse of L's twin diff as above, `proofPages.mjs build` each into a folder linked as
+   `<scratch>/hp/w<old|new>`, `HP_SCRATCH`, `HP_TOWN`, `SIDES=old,new`; `takeL.mjs` as described; `compose.py` with the labels
+   "OLD: without unit L" and "NEW: the tip").
 
 # LOOK LEDGER 12 (the eighteenth chair; `git rev-parse HEAD` at seating: 6fe6aee2a521647e7ec31573254be327b1bb4b3d; seated 2026-12-12, the first clock read 21:53 UTC; this section written from 22:16 UTC; CLOSED `LOOK LEDGER 12 BUILT`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-12.txt` on the record (its first paragraph ends "written
