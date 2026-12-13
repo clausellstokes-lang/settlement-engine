@@ -235,6 +235,9 @@ names that stand are marked so in the report.
 SIGNED BY THE CHAIR, N-52 point 6 on the record, by pointer to this file at `5615fbc468`: 30 swaps built, with the
 cultures' next brief. INDEX 46 STANDS AND ITS SWAP (Einar) IS NOT BUILT: by the chair's reckoning a man who reigned from
 about 1079 was born within the age. The guard's rows marked here join the guard's list (N-52 point 6 (b)).
+ASKED BY THE CHAIR (message of 16:27 UTC): index 46's first bearer found, Inge the Elder, is the name's only bearer
+found (NB-N23: no runestone Ingi, no earlier bearer). Standing by N-52 point 6 (a), it is one famous man's whole name:
+a guard's row (POINT 4).
 
 | index | the cell | kind | the swap |
 |---|---|---|---|

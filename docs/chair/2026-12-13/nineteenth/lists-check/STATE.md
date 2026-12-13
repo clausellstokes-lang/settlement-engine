@@ -79,6 +79,11 @@ so every index here counts in one file.
   and corrects N-25 point 4 (f) by name on this seat's search ("Idun" stands, one of its two spellings kept). N-51
   point (b) sets right the label of a message of the chair's to this seat, which had not reached this seat in its turn.
   Each signing is marked in `FOR-THE-BUILDER.md`.
+- 16:52 UTC, after the close was pushed: the chair's two messages reached this seat (sent 16:15 and 16:27 UTC). The
+  first signs the Greek-inspired halves (N-50 point 6, taken) and asks ONE ROW MORE of the halves' reader (below, in
+  the RESUME PLAN). The second accepts the reading against N-25 point 4 (f) (N-52 point 6 (c), taken) and asks whether
+  index 46's first bearer is the name's only bearer found: it is (NB-N23), and standing by N-52 point 6 (a) it is
+  marked a guard's row in `FOR-THE-BUILDER.md`.
 
 ## CLOSE
 
@@ -109,7 +114,11 @@ so every index here counts in one file.
    lists; then this STATE. Fetch this branch by name; HEAD must equal its remote tip.
 2. Read on the record whether the Norse-inspired women's list is signed, and take any ruling into `FOR-THE-BUILDER.md`,
    each signed cell marked with its entry, before a new list.
-3. NEXT: THE NORSE-INSPIRED HALVES, for the Viking Age, so that the Norse-inspired culture stands whole. NORSE HALVES, SEEN AND NOT SEARCHED (leads for the successor, not findings): first halves "Orm" (10, 24) and "Ulf"
+3. NEXT: THE NORSE-INSPIRED HALVES, for the Viking Age, so that the Norse-inspired culture stands whole. ONE ROW MORE,
+   ASKED BY THE CHAIR (message of 16:15 UTC), for every culture's halves alike and built by none: whether a join of
+   two halves can spell a famous place of the old world, by count, with two examples. The Greek-inspired halves are
+   owed it too: their section names eleven joins that print a real town of the age whole and one a later town's,
+   with the swaps in place; the row's count is not yet made. NORSE HALVES, SEEN AND NOT SEARCHED (leads for the successor, not findings): first halves "Orm" (10, 24) and "Ulf"
 (12, 28) stand twice, and "Vik" (7) stands beside "Vik" with an accent (29); "Raven" is an English word beside the age's
 "Hrafn"; "Eis" looks German beside the age's "iss"; "Tyr" is a god's own name; "Hakon" and "Bjorn" are men's names.
 Second halves hold modern Scandinavian forms beside Old Norse ones ("ey" and "oy"; "havn"; "garde"; "voll"), an English
