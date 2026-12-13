@@ -2808,7 +2808,57 @@ GATES at the cure: the lane's 35 gate files, 587 of 587 (the twin's pins among t
 (1113, the ceiling); eslint on the changed files exit 0.
 FOR THE OWNER'S SIGNING: nothing (no pin moved).
 
-## RESUME PLAN (written 2026-12-13 15:02 UTC)
-1. F1: DONE (the first case 0a69ad40d; the row whole, the commit after it).
-2. F2's arm: DONE (the commit after F1's row). 3. F8's row: DONE (the commit after F2).
-4. D8: DONE (the commit after F8). 5. THE PROOFS for this seat's cures, as SERVER-VEIL 24's sections say, and the owner's table brought up to date.
+## THE PROOFS: THE HASH RUN AND ITS COMPARE (written 2026-12-13 16:30 UTC; CONFIRMED)
+From 612bbe1def (this seat's seating tip) to a1b9d847f (its tip; its last commit that changes a function of the migration is
+c32462e6a): both chains, the lane's 240 and the reader's 570 records made fresh here by `measure/gen-records.mjs`; the trees as
+worktrees in this seat's scratch with node_modules linked; `S=<scratch> sh measure/jobs.sh base tip`, 15:07 to 16:28 UTC, 116 of
+116 jobs exit 0, no restart; then `S=<scratch> python3 measure/compare.py base tip`. Keys: lane 2,522, reader 5,878, on each
+chain, none missing (SERVER-VEIL 24's figures).
+THE COMPARE, each chain alike: 11 of 11 roads with no difference, on the lane's records and the reader's; no record differs. The
+cures' own cases are their arms above.
+
+## FOR THE OWNER'S SIGNING: THE TABLE, CHECKED WHOLE (written 2026-12-13 16:30 UTC; CONFIRMED)
+`node measure/catalog.mjs <out> hosted|nodefaults` in three trees (612bbe1def, 0a69ad40d, a1b9d847f); md5 of each body; 13 failures
+on each chain in every tree. Every body is alike on both chains; base to tip, 4 lines differ on each chain, these and no other:
+F1's rows (0a69ad40d):
+  _gallery_veil_drawn(jsonb,jsonb,jsonb,jsonb)        d85cf0fb1055605666cd925b5fcc55fb  ->  195614180220c257fd310c57e3f0946e
+  _gallery_veil_one_rule(jsonb,jsonb,jsonb)           454d0da3ad10f2778170d63706eb81cb  ->  c78b6c2e07a45f793043a9105a1c23e9
+  NEW _gallery_veil_one_rule_at(jsonb,jsonb,jsonb)    3e749d32dc9c63436b030ef5e976734b  (the one rule's body, its answer beside it)
+  The new helper's grant: its owner alone, with the hosted defaults service_role too (as every helper of the lane); invoker's
+  rights; search path `public, pg_temp`. Each changed function: its body alone moves (grant, rights and search path equal).
+F8's row (c32462e6a; its body alone; grant, rights and search path equal; no helper new or gone):
+  _party_link_served(settlements)                     b71f9befb1a235574100fdb2ec470e5b  ->  241043c97ea6e888176d5d1fe2e16a26
+D8 moves no body (a1b9d847f changes the client twin alone).
+CHECKED WHOLE: the step-by-step compare of the three catalogues names exactly these rows, as this seat's sections name them;
+nothing else moves on either chain. Each base hash above equals SERVER-VEIL 24's table at its tip.
+
+## THE PROOFS: THE COST ARM BESIDE ITS PIN (written 2026-12-13 16:30 UTC; CONFIRMED)
+`tests/security/servedReadCost.pglite.test.js` at a1b9d847f, 5 of 5 green (among the 35 gate files, 587 of 587): its four earlier
+cases unedited, their pins unmoved; F8's one new pin green, its figures sent to the chair by message. THE PIN IS NOT MOVED.
+
+## THE PROOFS: THE MADE RECORDS OF EVERY CURE: NOT TAKEN (this seat's line)
+Each cure's own made records are its arms above, red first at the seating tip and green at the tip. The soft-copy census of
+every made record across the trees, as SERVER-VEIL 23 and 24 took it, is left to the resume plan.
+
+## SERVER-VEIL 25 CLOSES: BUILT (written 2026-12-13 16:30 UTC)
+| label | word |
+| --- | --- |
+| F1 (D2) | CURED (0a69ad40d, the first case; the row whole holds, its arms 6a356c285); holds on every kind |
+| F2 (D5) | THE ARM OWED BUILT (90283c63a); holds |
+| F8 | CURED (c32462e6a); holds; a cost and not a withholding |
+| D8 (F4) | CURED (a1b9d847f); the two sides agree |
+| THE HASH RUN | WHOLE AND COMPARED; no difference on either chain |
+| THE COST ARM | beside its pins; no pin moved; F8's new pin green |
+| THE OWNER'S TABLE | UP TO DATE, CHECKED WHOLE |
+| THE MADE RECORDS' CENSUS | NOT TAKEN (the resume plan) |
+| C17's default rows, part C; D6's open part | NOT THIS SEAT'S; named limits, NOT BUILT (the chair's word) |
+RESUME PLAN, for the reader after this seat, who has none of the seats' messages:
+1. Each cure is found by its label in its own section above, opening with THE GUARANTEE's sentence, then BUILT, THE ARMS (by case
+   title) and the PLANTS: F1 (0a69ad40d and 6a356c285); F2 (90283c63a); F8 (c32462e6a); D8 (a1b9d847f). Read each cure from its
+   guarantee's sentence alone; a case that sentence would need and the arms lack is a finding.
+2. The gate files of the lane, by name: the 35 of SERVER-VEIL 24's RESUME PLAN item 2 (587 of 587 at a1b9d847f); the known reds as
+   this seat's THE BASE names them.
+3. The tools of the proofs are in `measure/` beside this file, run as SERVER-VEIL 23's and 24's sections say. If the chair asks it,
+   the made records' census (a scratch copy of the arm file, its assertions soft, in 612bbe1def, 0a69ad40d and a1b9d847f) is the one
+   proof this seat did not take.
+4. The migration stays off the owner's checklist until a reader has read this seat's cures; it is applied by the owner's hands alone.
