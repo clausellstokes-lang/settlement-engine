@@ -38,7 +38,7 @@ import { stakeLines, unprintedFacts } from '../pdf/lib/crisisPrint.js';
 // TAIL-CRISIS-7 (K26): a stake row is a sentence; its power takes its name from the one leaf ("The Guard split").
 import { powerSentenceName } from '../domain/display/powerSentenceName.js';
 // ROUND THREE, ruling (a): every house this journal prints is printed by its label, the one display leaf.
-import { houseLabelsInText, institutionHouseLabel } from '../domain/display/institutionDisplayName.js';
+import { houseLabelsInText, institutionHouseLabelShownIn, institutionStoredNameShownIn } from '../domain/display/institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 5, unit 2)
 import { tradeListsAsPrinted, revenuesOffTheLists, plainGoodName } from '../domain/display/tradeListDisplay.js';
 import { resourceDisplayName } from '../domain/display/resourceDisplayName.js'; // TAIL-EXPORTS-JOURNAL batch 2 (E1): the tab's resource name
 import { foodwaysLineOf } from '../domain/foodways.js';
@@ -187,12 +187,12 @@ function crisisJournalPage(settlement) {
     '', `## ${esc(s.line)}`,
     s.summary ? esc(s.summary) : null,
     '', `### ${CRISIS_PAGE_COPY.cast}`,
-    s.cast.length ? s.cast.map(r => `- **${esc(r.roleLabel)}**: ${esc(r.kind === 'institution' ? institutionHouseLabel(r.name) : r.name)} · ${esc(r.reason)}`) : `- ${CRISIS_PAGE_COPY.nobody}`,
+    s.cast.length ? s.cast.map(r => `- **${esc(r.roleLabel)}**: ${esc(r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name)} · ${esc(r.reason)}`) : `- ${CRISIS_PAGE_COPY.nobody}`,
     s.stakes.length ? md('', `### ${CRISIS_PAGE_COPY.stakes}`,
       s.stakeLines.rows.map(k => `- **${esc(powerSentenceName(k.factionId))}** ${CRISIS_PAGE_COPY.stake[k.stake]}: ${esc(k.reason)}.`),
       s.stakeLines.untouched ? `- ${esc(s.stakeLines.untouched)}` : null) : null,
     '', `### ${CRISIS_PAGE_COPY.levers}`,
-    s.levers.length ? s.levers.map(l => `- ${esc(institutionHouseLabel(l.institution))}${l.holderName ? `, held by ${esc(l.holderName)}` : ''}`) : `- ${CRISIS_PAGE_COPY.noLevers}`,
+    s.levers.length ? s.levers.map(l => `- ${esc(institutionHouseLabelShownIn(l.institution, settlement))}${l.holderName ? `, held by ${esc(l.holderName)}` : ''}`) : `- ${CRISIS_PAGE_COPY.noLevers}`,
     s.seeFirst.length ? md('', `### ${CRISIS_PAGE_COPY.seeFirst}`, s.seeFirst.map(f => `- **${esc(f.label)}**: ${esc(f.text)}`)) : null,
     s.ifNothingIsDone ? md('', `### ${CRISIS_PAGE_COPY.ifNothing}`, esc(s.ifNothingIsDone)) : null,
   ))) || null;
@@ -212,12 +212,12 @@ function npcQuickRefPage(vm) {
   );
 }
 
-function notableNpcPage(n) {
+function notableNpcPage(n, record) {
   return md(
     kv('Role', n.title),
     kv('Race', n.race),
     kv('Member of', n.factionLabel),
-    kv('House', n.house ? institutionHouseLabel(n.house) : n.house),
+    kv('House', n.house ? institutionHouseLabelShownIn(n.house, record) : n.house),
     // LEFT-PDF L3 (the chair's ruling CM1; BRIEF-LEFT, 2026-11-17; vetoable by the owner): the house's mark, one line of its
     // own straight under the house line, as the NPC tab's card and the PDF's person card print it (the view row's
     // `houseMark`, `pdf/lib/viewModel.js`); the person's own sentences print as written.
@@ -336,7 +336,7 @@ function institutionsPage(vm, settlement = vm.raw) {
       `## ${esc(cap(humanize(cat)))}`,
       // The institution label seam (ODQ 934.13): the VTT journal is a reader surface like
       // any other, and it printed the raw catalogue key beside a PDF that did not.
-      list.map(i => `- **${esc(institutionHouseLabel(i))}**${i.status && i.status !== 'healthy' ? ` *(${esc(i.status)})*` : ''}${descOf(i) ? `: ${esc(descOf(i))}` : ''}`),
+      list.map(i => `- **${esc(institutionHouseLabelShownIn(i, settlement))}**${i.status && i.status !== 'healthy' ? ` *(${esc(i.status)})*` : ''}${descOf(i) ? `: ${esc(descOf(i))}` : ''}`),
       '',
     )),
   );
@@ -422,7 +422,7 @@ function resourcesPage(vm) {
   );
 }
 
-function defensePage(vm) {
+function defensePage(vm, settlement = vm.raw) {
   const d = vm.defense;
   // deriveArmedForces returns GROUPED arrays (the PDF DefenseSecurity chapter
   // iterates the same keys); entries carry name/desc/source.
@@ -438,9 +438,9 @@ function defensePage(vm) {
       // ⛔ NO PROVENANCE TAG (R2-CODE-B-13, the reader's M10): the force's `source` ('required', 'generated',
       // 'coherence_repair', …) is the generator's machinery, which the page never shows (the Defense tab's card
       // dropped its badge by R3-TABS ruling b1); the line prints the house and what it is. @enforced-by tests/pdf/journalForceNoProvenance.test.js
-      bullet(typeof f === 'string' ? institutionHouseLabel(f) : `${institutionHouseLabel(f.name || '')}${f.desc ? `: ${f.desc}` : ''}`)) ) : null,
+      bullet(typeof f === 'string' ? institutionHouseLabelShownIn(f, settlement) : `${institutionHouseLabelShownIn(f.name || '', settlement)}${f.desc ? `: ${f.desc}` : ''}`)) ) : null,
     (d.criminalOps || []).length ? md('', '## Criminal operations', d.criminalOps.map(o =>
-      `- **${esc(o.name)}**${o.note ? `: ${esc(o.note)}` : ''}`)) : null,
+      `- **${esc(institutionStoredNameShownIn(o.name, settlement))}**${o.note ? `: ${esc(o.note)}` : ''}`)) : null, // the house's stored name, through the door (NAMES BUILD 5)
     (d.vulnerabilities || []).length ? md('', '## Vulnerabilities',
       d.vulnerabilities.map(v => bullet(typeof v === 'string' ? v : (v?.label || v?.description || '')))) : null,
   );
@@ -595,7 +595,7 @@ export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked
   if (inc('npcQuickRef'))         push('NPC Quick Reference', npcQuickRefPage(vm));
   if (inc('notableNpcs')) {
     for (const n of notableNpcs(vm.npcs.sorted || [])) {
-      push(`NPC — ${n.name}`, notableNpcPage(n));
+      push(`NPC — ${n.name}`, notableNpcPage(n, settlement));
     }
   }
   if (inc('plotHooks'))           push('Plot Hooks', plotHooksPage(vm));
@@ -605,7 +605,7 @@ export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked
   if (inc('institutions'))        push('Institutions', institutionsPage(vm, settlement));
   if (inc('economicsTrade'))      push('Economics & Trade', economicsPage(vm, settlement));
   if (inc('resourcesProduction')) push('Resources & Production', resourcesPage(vm));
-  if (inc('defenseSecurity'))     push('Defense & Security', defensePage(vm));
+  if (inc('defenseSecurity'))     push('Defense & Security', defensePage(vm, settlement));
   if (inc('historyFounding'))     push('History & Founding', historyPage(vm));
   if (inc('viabilityAssessment')) push('Viability Assessment', viabilityPage(vm, settlement?.institutions));
   if (inc('relationships'))       push('Relationships & Neighbours', relationshipsPage(vm));

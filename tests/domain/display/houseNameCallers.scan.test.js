@@ -49,7 +49,6 @@ const NAMED = Object.freeze({
 /** The print sites not yet moved to the door; this list only shrinks. */
 const PENDING = Object.freeze([
   'src/components/new/tabs/ViabilityTab.jsx',
-  'src/foundry/journalPages.js',
   'src/pdf/lib/headlines.js',
   'src/pdf/lib/viewModelBodySlices.js',
   'src/pdf/primitives/EntityRef.jsx',
@@ -75,7 +74,7 @@ const PENDING_BEYOND = Object.freeze({
 });
 
 /** THE PENDING FIGURE, exact: both lists together; lowered by each batch that moves a file. */
-const PENDING_FIGURE = 13;
+const PENDING_FIGURE = 12;
 
 /** Does this file's text import the seam, or the seam through the door? @param {string} source @returns {boolean} */
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);
