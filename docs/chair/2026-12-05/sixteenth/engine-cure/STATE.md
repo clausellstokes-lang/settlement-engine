@@ -2474,3 +2474,67 @@ named above). Source changed: `src/store/authSlice.js` (one import, one call), `
 stored key or shape added. OPTIONAL FOLLOW-UPS, named and not built: a single-row read in the save service (the read
 loads the whole list, as the Library does); a "Review again" on the DM Screen's own Ledger (the generate page's bar
 holds it today, as before this unit); line 16 of the not-guaranteed list, executed.
+
+## ENGINE-CURE 17: UNIT 2, THE STRENGTH WORD ON POWER. MEASURED BY EXECUTION; NOTHING BUILT (its cure moves the stored capture: the chair orders it by name)
+THE CLASS (E-106 point 5): A STORED WORD THAT IS THE BAND OF A FIGURE IS THE BAND OF THE FIGURE AS STORED.
+THE TOOL (new, pushed): `tools/powerWord.measure.mjs`, over the lane's reference towns (the golden master's 525
+configurations with their seeds, `tests/helpers/goldenMasterCorpus.js`), in two modes: as the golden master runs them,
+and through the product's create boundary (`birthConfig`, the laws a newly made town is minted with; `BIRTH=1`), the
+same seeds. Per town: every stored pair of a number and a word that is its band (a scan of the whole town for `x`
+beside `xLabel` / `xBand` / `xWord`), each checked against the engine's own band; for a power, the word beside the
+band of its stored share, and what the dossier's Power page prints (`derivePowerStrata`, the page's own model). THE
+TRACE, executed: the pipeline's own `onStep` hook snapshots every power's share and word after each step, and the two
+passes of the assembly step that write the roster after the power step (`resizePoliticalRoster`, `conserveSeatPower`)
+are wrapped to record each power's share and word before and after them (the real functions, their answers unchanged).
+The one-Dominant rule (`domain/factions/powerBands.js`: "Strong" at a Dominant share where another power holds
+"Dominant") is counted apart, as that rule's word.
+| Stored pair (the class) | Mode | Rows | Agree | One-Dominant rule | DISAGREE | Towns |
+|---|---|---|---|---|---|---|
+| `powerStructure.factions[].power` / `powerLabel` | as the golden master runs | 3,066 | 2,970 | 96 | 0 | 0 of 525 |
+| the same | through `birthConfig` (a town as a person makes it) | 1,844 | 937 | 60 | 847 | 296 of 525 |
+| `activeConditions[].severity` / `severityBand` | both | 516 | 516 | | 0 | |
+THE 847, by word beside the band of the stored share: "Significant" at a Strong share 349; "Minor" at a Significant
+share 284; "Suppressed" at a Minor share 173; "Strong" at a Dominant share with no other Dominant 29; "Significant" at
+a Dominant share 12. Every one is ONE BAND OR MORE BELOW: the share rose after the word was written. By tier, in
+powers: thorp 0, hamlet 12, village 12, town 354, city 302, metropolis 167 (the corpus: 84 configurations of each tier,
+105 of towns).
+WHAT THE POWER PAGE PRINTS (the same births, `derivePowerStrata`): the roster 847 of 1,844 rows; the ruler's card 209
+of 525; the contenders' cards 335 of 827: in every one the page prints the stored share and the stored word (the
+printed share equals the stored share in every row), so the page prints what it is handed, as E-106 point 5 found.
+THE PASS THAT LEAVES THE EARLIER WORD, TRACED: for all 847, the word was last written by the step `generatePower`
+(`factionDynamics.applyLegitimacyMultipliers`, which labels the final renormalised share of its own time), and the
+share was then moved by ONE pass and no other: `steps/assembleSettlement.js` :: `conserveSeatPower`
+(`generators/density/applyDensityLaw.js`), the density law's seat-power conservation, which renormalises the roster to
+100 after the law's roster resize (`resizePoliticalRoster`: 1,844 powers through the boundary against 3,066 without;
+the trace finds none of the 847 shares moved by it) and writes `power` through `renormalizeFactionPower`, which sets no
+word. Only a town made under the density
+law (Register VII, which `birthConfig` mints) passes it, so the golden master's own rows show none.
+THE CURE, NAMED AND NOT BUILT: where `conserveSeatPower` moves a share, the word is set again from the share as
+stored, by the engine's one band table (as `economyReconciliation` and `neighbourFactions` do after their own
+renormalisations), the one-Dominant rule applied after. It moves the stored capture of every town made through the
+create boundary that has such a power: 296 of the 525 reference births. Built by no seat until the chair orders it.
+
+## ENGINE-CURE 17: FOR THE READER SEAT, UNIT 2
+| Row | Guarantee | Arms | Plants |
+|---|---|---|---|
+| unit 2, the strength word on power | (measured, nothing built; the cure is the chair's to order) | `tools/powerWord.measure.mjs` (a measure, not a test) | none |
+NAMED FOR A READER: the measure's two modes differ only by `birthConfig`; the golden master's own corpus never passes
+the density law, so no stored capture of the release holds a town of the class's 847 rows today.
+
+## ENGINE-CURE 17: CLOSE. `ENGINE-CURE 17 BUILT` (the unit; UNIT 2 measured; the commit that carries this line)
+The record read at the close (`c2c18ce72`): N-46 point 2 (c); N-47 point 2 (the seating, with unit 2); N-48 point 4
+(the measure not vetoed; the chair reads at the cure's push that the sentence a failed read prints is true of a failed
+read: it is, on both pages, since nothing is applied and the entries remain); N-51 point 6 (the chair reads the cure's
+diff and its sentences before it is accepted). No entry asks this seat for more.
+### Resume plan, for a successor starting alone
+1. The chair's reading of the cure (`eabf5668c`): its diff and its sentences. If the chair rules a change, the arms
+   are `tests/ui/evictedSaveReturnRead.test.jsx` (nine) and the plants `tools/plants-ec17.mjs` (E-85 to E-88); the
+   source is `src/store/evictedSaveReturnRead.js` with one call in `authSlice.giveBackEvictedSave`, one wait in
+   `settlementPendingEditActions.commitPendingEditsAction`, and `evictedSaveMemory.holdReviewBasisAt`.
+2. A reader reads this lane from ENGINE-CURE 16's close on: this seat's unit (the arms red at b8b69232d and green
+   after; the four plants; the not-guaranteed lines 15 to 18, line 16 read from the code and not executed) and the
+   meeting with the sign-in lane (`src/AppViews.jsx` on that lane; this lane changed none of its files).
+3. UNIT 2's cure (the word set again where `conserveSeatPower` moves a share) is built by no seat until the chair
+   orders it by name; it moves the stored capture (296 of the 525 reference births through the create boundary).
+   Re-run the tool (`BIRTH=1` and without) before and after any build of it: the table above is its red.
+4. Named, not built: a single-row read in the save service; a "Review again" on the DM Screen's own Ledger.
