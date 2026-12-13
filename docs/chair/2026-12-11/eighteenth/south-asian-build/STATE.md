@@ -1,4 +1,59 @@
-# SOUTH ASIAN BUILD 1: STATE
+# SOUTH ASIAN BUILD 2: STATE
+
+- **`git rev-parse HEAD` at seating:** `201d400cd79e080af77614145f8fe5c169a2be60` (SOUTH ASIAN BUILD 1's close, read by
+  name and checked letter for letter at 03:16 UTC on 2026-12-13).
+- **Seat:** SOUTH ASIAN BUILD 2, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
+  Start file: the eighteenth chair's `prompts/START-SOUTH-ASIAN-BUILD-2.txt`, by pointer to the first; COMMON-NINETEENTH.
+- **Record read:** `lane/chair-2026-11-08` at `f4d603f3fa392e6128e6e8f07cb9fdd66e039634`: COMMON-NINETEENTH, both start
+  files, E-150, E-157, E-158, N-1 (points 3 and 6).
+- **Written:** 03:34 UTC on 2026-12-13.
+
+## STEP 1, THE BASE (03:16 to 03:24 UTC)
+
+| gate, by name through `sh scripts/gate-tail.sh` | figure at the base |
+|---|---|
+| `npm run typecheck:ratchet` | exit 0; 167, ceiling 167 |
+| `npm run typecheck:domain:strict` | exit 0; 1113, ceiling 1113 |
+| `npm run lint` | exit 0; 0 errors, 40 warnings |
+| the two walkers by name | 2 files, 61 tests, green |
+| U1b (1)'s holders: `churchLinesElsewhere.test.js`, `kindClaimNotFlat.test.jsx`, `templeTithesWhereRowStands127.test.jsx`, `proseNumerics.test.js` | 55 tests, 7 red: kindClaimNotFlat 1, templeTithes 2, proseNumerics 4 (3 the base's of b76ae5b5f4, 1 U1's fallen row), exactly as SOUTH ASIAN BUILD 1's account names them |
+
+## U1b (1), THE FIGURES THE CHAIR SIGNED: PUSHED `ed92f2f6f` (hook exit 0, 03:32 UTC)
+
+Tests only. `kindClaimNotFlat`: the church power's description in the town of the five prints the culture's words as U1's
+table prints them there ("The faith holds substantial temporal power; offerings fund civic works and its opinion ...");
+the six as written. `templeTithesWhereRowStands127`: the Arabic-inspired town's tab prints "Temple Offerings & Rents"
+(control "Temple Offerings"); the seam's label and the journal's stand as written. The prose register's row
+`npcComponents.jsx:173` re-keyed by hand, its snippet `{rel.tension}` to `{churchLineShown(rel.tension, settlement)}`;
+nothing regenerated. After: the two holders green; the register's three base cases red as the base's.
+
+## U1b (3), A STOP: "Druid Circle" AT THE LABEL SEAM
+
+The seam (`institutionDisplayName.js :: institutionDisplayName`, `institutionHouseLabel`) takes the house or its name
+alone, never the record; 55 files call it. Where the name printed in the 120 births (base `201d400cd7`): Systems/
+Institutions, Systems/Services, Systems/Power, World/NPCs ("Druid Circle · second of Religious Authorities"), Print/
+Institutions, Print/Notable NPCs; 3 towns of the five. Sent to the chair as a STOP with its table, 03:3x UTC.
+
+## RESUME PLAN (SOUTH ASIAN BUILD 2)
+
+1. U1b (2), the confession tie: `churchLinesElsewhere.js` line of " hears ...'s confession each week" prints " hears
+   $1's troubles each week"; a test case red at the base.
+2. U1b (3) the residue, each through the leaf, in a town of the five, as found at these print sites:
+   - role word: `traditionDescription.js :: presiderOf` (title), `patronage.js :: faceOf` (the patron line),
+     `tonightSheet.js` (`roleOf`), `npcComponents.jsx :: NPCRelCard2` (`roleShown`, the tie label), each through
+     `titleShownIn`;
+   - the druid lines: `magicProvisionShown.js :: magicNoteShown` (chain notes) and the channel word "druidic" where it
+     prints (`EconomicsTab.jsx` 566 and 786, `pdf/sections/Overview.jsx` 554, `EconomicsTrade.jsx` 526,
+     `magicMeasuresApart.js` 63, the look's `organic/proving/economicsView.js` 99 and 249);
+   - the layout lines (church and green): `pdf/lib/viewModel.js` 296 and `SummaryTab.jsx` 359;
+   - the chip: `governingModifierWords.js :: governingModifierWordsOf`;
+   - "Indulgences and dispensations" and the merchants' grievance (`factionDynamics.js:771`): phrases of the table.
+   - "Druid Circle": as the chair rules the STOP.
+3. Then U2 from `u2-draft/`, U3, U4 (names to the chair), U5, U6 (after STAPLE BUILD 3's U6), U7.
+4. The proof render: plan of 120 births as SOUTH ASIAN BUILD 1's item 4; base worktree at `201d400cd7` outside the
+   repository, `node_modules` linked; `sab-render.mjs` then `sab-words.mjs <dir> church`.
+
+# SOUTH ASIAN BUILD 1: STATE (the predecessor's account, kept whole)
 
 - **`git rev-parse HEAD` at seating:** `b76ae5b5f494dc3a63efa23dfe89b5daff378fc9` (SOUTH ASIAN MEASURE 1's close on
   `lane/south-asian-measure-2026-12-12`, read by name; checked letter for letter at 00:35 UTC on 2026-12-13).
