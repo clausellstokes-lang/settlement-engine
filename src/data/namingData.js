@@ -925,7 +925,7 @@ export const NAMING_DATA = {
       "Proinsias",
       "Ronan",
       "Seosamh",
-      "Teague",
+      "Tuathal",
       "Ultan",
       "Vortigen",
       "Wulfric",

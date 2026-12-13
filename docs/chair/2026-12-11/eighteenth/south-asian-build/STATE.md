@@ -5,7 +5,7 @@
 - **Seat:** SOUTH ASIAN BUILD 3, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB),
   THE CULTURES' BUILDER of N-12 point 7 (b). Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-3.txt`
   on the record at `a1335fbb0a25`, its sha256 `1bac0cdf...e01600` matched; COMMON-NINETEENTH; N-17 points 7 to 9.
-- **Written:** 07:19 UTC on 2026-12-13 (STEP 1; the names' seam, pushed `eff5c5af3`); 08:12 UTC (the two cells).
+- **Written:** 07:19 UTC on 2026-12-13 (STEP 1; the names' seam, pushed `eff5c5af3`); 08:12 UTC (the two cells, pushed `2f6a3885f`); 08:40 UTC (the third cell, N-18 point 6).
 
 ## STEP 1, THE BASE (06:52 to 06:56 UTC)
 
@@ -74,6 +74,21 @@ NAMED FOR THE CHAIR, NOT WRITTEN BY THIS SEAT: the slot's old word still stands 
 `tests/fixtures/legacy-saves/people-car-v1-2026-11-07.json` (a saved town keeps it), in the two person-rename tests above,
 and in measures' files under `docs/chair/`; the old title stands in the same bundle and fixture and in SOUTH ASIAN MEASURE
 1's REPORT and its `sa-naming.mjs`.
+
+## THE THIRD CELL (N-18 point 6, ruled by a message of 07:12 UTC that reached this seat by the record; built 08:20 to 08:40 UTC)
+
+The slurs' commit had been pushed with two cells; the third comes in a commit of its own, its pin beside the two. In
+`src/data/namingData.js`, `celtic.maleNames` index 51 is now "Tuathal", in place (the list stays 94 long; its neighbours
+stand). PROOF. `tests/data/namingTwoCells.test.js` widened by a third case: red at `2f6a3885f`, 1 of 3; green, 3 of 3; the
+plant (the cell set to another word) reds 1 of 3; taken out, sha256 `687ed620...253aee0d` before and after.
+
+THE COUNT (the same census, base `2f6a3885f` against the cure): people whose stored name moves, all Celtic-inspired and all
+in the golden corpus: city 7, metropolis 7, in 14 towns; people whose stored goal names one of them:
+city 3, metropolis 4; the 120 births hold no Celtic-inspired town, and every other culture and tier moves 0. READ BACK,
+640 of 645 records are the base's byte for byte; in 5 golden rows (all Celtic-inspired cities) 36 ties draw their prose
+again (16, 4, 4, 7 and 5; 3 of them name a bearer); nothing else moves there. THE HOLDERS: the 93 files and the pin, run by
+name: the same 17 red cases as at `2f6a3885f`, case for case; no holder moves. The slot's old word still stands in the
+committed edge bundle and in measures' files under `docs/chair/` (named, not written by this seat).
 
 # SOUTH ASIAN BUILD 2: STATE
 
