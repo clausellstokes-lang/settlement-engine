@@ -5141,3 +5141,318 @@ TABLE B (point 7 (b)): the Arabic-inspired rows as built, old beside new.
 | Great library | House of knowledge |
 | the faces: the magistrate; the chief magistrate; the first councillor | the judge; the chief judge; the head of the notables |
 | the faces: the impresario; the lord's appointee; the rookery boss; the workhouse master | the master of the hall; the emir's appointee; the loft boss; the labour-house master |
+
+- **N-41 FOUR SEATS CLOSED AT THEIR LINES AND FOUR SEATED OR BRIEFED IN THEIR PLACES; THE VEIL'S FIFTH READER CLOSED
+  AND ITS BUILDER SEATED; THE STAPLE'S ONE TABLE RULED; THE MESOAMERICAN-INSPIRED ROWS ACCEPTED AND THE WALKER'S
+  QUESTION RULED; THE NORSE-INSPIRED LEAVES THE CHURCH'S WORDS; THE GREEK-INSPIRED MEN'S NAMES SIGNED; THE COUNT HELD
+  BY A NEW READING (written 13:49 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS.
+    - (a) Push 39 put N-40 and three start files on the remote at 13:23 UTC (`68aaa6265afb`, the hook's three gates
+      exit 0).
+    - (b) SEATED SINCE N-40, each by pointer, its start file's sha256 checked against the record: ENGINE STEP 12 at
+      13:24 UTC (`session_01FbPLbdWsgFDFCobh7g5Vps`, base `f20f89d98f5a`); HOUSE NAMES CHECK 3 at 13:24 UTC
+      (`session_01FbPLbfyYbd7v6qup1WP1hS`, base `4d11f9f1bbdc`); NAMES ROWS BUILD 4 at 13:34 UTC, at its predecessor's
+      close (`session_01FbPLbf6CRAUorr2pgY41qc`, base `49edaa3e8dc1`); SERVER-VEIL 25 at 13:40 UTC, in the fifth
+      reader's place (`session_01FbPLbd6vmhEYRsT4387Uyf`, base `612bbe1def1a`).
+    - (c) CLOSED, each at its line with a RESUME PLAN, the remote equal to its head: NAMES ROWS BUILD 3
+      (`49edaa3e8dc1`); SOUTH ASIAN BUILD 5 (`a9de5b2fd6ec`; its last commit is documents only, the RESUME PLAN
+      brought up to six messages of the chair's that reached it after its close); NAMES BUILD 4 (`3095084983d2`);
+      SERVER-VEIL CHECK 5 (READ `a3be61faa1f5`).
+    - (d) BRIEFED BY THIS ENTRY, their start files beside it: SOUTH ASIAN BUILD 6 and NAMES BUILD 5, each seated once
+      this entry is on the remote; STAPLE BUILD 9 and LISTS CHECK 2, each for its predecessor's close and for point
+      10's reading.
+    - (e) THE CHAIR'S MESSAGES REACH A SEAT ONLY WHEN ITS TURN ENDS, and three seats closed today before a ruling of
+      the hour reached them. Nothing was lost, because each read the record at its close or left the ruling to its
+      successor. It is said again for every seat: THE RECORD IS THE CHANNEL THAT BINDS (COMMON point 12).
+    - (f) A LABEL OF THE CHAIR'S RAN AHEAD (rule 18): its message to STAPLE BUILD 8 on the one table was labelled
+      13:45 UTC and was sent at 13:43 UTC.
+    - (g) TWO BASES CAME AND ASK NOTHING. NAME FORMS BUILD 4's at 13:20 UTC: its lane at `9162b09f8686`; the gates
+      equal; 864 births, every digest equal between the base and the tree; 44 named files, 33 whole and 11 red, which
+      are its predecessor's red files less the frame's cured red; its predecessor's proofs by name all whole; the
+      Germanic-inspired rows next. HOUSE NAMES CHECK 3's at 13:27 UTC: the lane equal letter for letter; the measure
+      that could refute its start file run first, and it holds (8 rows marked as awaiting rulings already made; the
+      six's rows not built; both measures' tables at the shas named).
+  - 2. THE VEIL: THE FIFTH READER CLOSED, ITS BUILDER SEATED (SERVER-VEIL CHECK 5, READ `a3be61faa1f5`; rows by label
+    and word, and nothing of where).
+    - (a) THE ROWS AT ITS CLOSE. F1 (D2): DOES NOT STAND, OPEN, WIDER THAN FIRST READ (N-37, N-38 point 7). F2 (D5,
+      D7): STANDS on the reader's cases; one arm owed. F3: STANDS. F4 (D8): DOES NOT STAND, OPEN; NOTHING IS SERVED BY
+      IT. F5: STANDS (the 35 files whole; of 11 further files, 9 whole and 2 red at the base alike). F6 (a): STANDS.
+      F6 (b): THE HASH RUN STANDS, 116 of 116 jobs, SERVER-VEIL 24's figures met, the builders' made records met; the
+      reader's own made cases add nothing beyond F1. F7: STANDS. F8: STANDS, the note TRUE AS WORDED, the link's
+      figure a row (N-38 point 7). F9: TRUE AS WORDED. F10: TRUE AS WORDED, unmoved. F11: nothing further stands
+      against a guarantee.
+    - (b) NOT READ BY IT, and said so: `editCorpusRatchet` (the release line's own); a production build (both pages
+      were read through the page's door in the runner).
+    - (c) THE BUILDER'S ROWS, in N-38 point 7's order: F1, one case first and then the row whole, every kind; F2's
+      arm; F8's row, a cost and not a withholding, red first by its own pin; D8 last. Their particulars went to
+      SERVER-VEIL 25 by message at 13:41 UTC, in the reader's own words, and are in no file. At its close it sends the
+      chair, by message and in no file, the figures of F8's pins. A READER AFTER IT IS OWED.
+  - 3. THE STAPLE: K9 ACCEPTED; THE ONE TABLE RULED ROW BY ROW (STAPLE BUILD 8, `56be3a78f37a` and `9452f109aee0`; the
+    diff and `U8-TABLE-K3-K8.md` read whole by the chair; ruled by message at 13:43 UTC).
+    - (a) K9 (`56be3a78f37a`) ACCEPTED: the foodways sentence is composed from the record's sources less those the
+      withheld rows alone gave; the record's sources stay as drawn. One birth of the 1,245 moves,
+      `r2s-wartime-city-3`, by its sentence alone. Old: "The table is fish from the local waters, with flour from the
+      mill beside it." New: "What it puts on the table itself is fish from the local waters."
+    - (b) K3 WITH K4. A MAIZE PLACE WHOSE MILL IS WITHHELD KEEPS THE GRAIN'S CHAIN, WORKED AT HOME: SIGNED AS TABLED.
+      The stored shape is signed: an empty houses list, which K7 already stores, and no new field; no toll note; the
+      surplus sold as the grain. ONE CONDITION, shown at the build: the chain's card as printed, old beside new; a
+      card with no house prints no empty row and no label left hanging, and if it would, that is a STOP. "Baked goods"
+      leaves a chain's outputs in the 20 births whose Bakers are withheld, by the door that already drops an output
+      tied to an absent house: SIGNED. `foodExports` returns green by the first, shown red to green, never by a pin.
+    - (c) THE RIVER MILLS' CHAIN: N-33 POINT 2 (d) IS AMENDED BY NAME. It said that chain goes with the mill "in every
+      such place". The chain is authored with three houses, the two mill rows and the Sawmill. RULED: IT GOES WHERE
+      THE WITHHELD MILL WAS ITS ONLY STANDING HOUSE; WHERE A SAWMILL STANDS IT STANDS BY THE SAWMILL, as in a town
+      that never had a mill, its list and its card naming the sawmill, AND THE GRAIN MILL'S OWN GOODS LEAVE IT. WHY:
+      N-33 point 2 (a) takes away what the mill alone gave, and a sawmill's industry is not the mill's gift. One birth
+      of the measure is of this kind, `r2s-wartime-city-3`.
+    - (d) K5: THE ALTERNATIVE IS SIGNED, NOT THE NEW SENTENCE, AND N-33 POINT 2 (e) IS AMENDED BY NAME. The need for
+      grain stands in all 23 births, and its reason is the terrain's own line, which names no house and which 19 of
+      them already print. No new words. The households' own working of the grain is said by the staple's own line. The
+      dependency and the summary's headline: signed as tabled (the 4 maize places' dependency stands as written; the
+      24 fish places' is gone, the cut's own; 2 maize headlines return).
+    - (e) K6: SIGNED AS TABLED AND BY COUNT. The place's own staple reads worked, as it read, in 29 rows (livestock
+      27, fish 2); the 13 rows that are not its staple move (fish beside herds 12, the oasis water 1), the truer
+      reading.
+    - (f) K8: THE TWIN IS SIGNED AS TABLED, text only, the draw unmoved, where the roster holds no Bakers (7 births).
+      Old: "The bakers would turn on the miller at once, and the people who ate the bread would not forgive it". New:
+      "The households who buy the flour would turn on the miller at once, and none of them would forgive it". THE
+      OWNER'S TO STRIKE.
+    - (g) NAMED, NOT BUILT THERE: in 12 births the grain's chain stands "by a sawmill alone", though it is not
+      authored with one. That is a join by label and the base's own; it is a row for the engine's class table (point 9
+      (b)).
+    - (h) THE ORDER: each signed kind red first, a commit of its own with a plant, proved over the 1,245 by cause;
+      then the goldens once, for the chair's signing. STAPLE BUILD 8 is near its line and closes whole; STAPLE BUILD 9
+      is briefed (`prompts/START-STAPLE-BUILD-9.txt`).
+  - 4. THE NAMES' ROWS: THE MESOAMERICAN-INSPIRED BUILT, READ AND ACCEPTED; THE WALKER'S QUESTION RULED (NAMES ROWS
+    BUILD 3, `9904ea45af16`, its STATE at `49edaa3e8dc1`; the three data files read whole by the chair, and the
+    walker's two shared files read where they bind a line to its house).
+    - (a) ACCEPTED: 28 rows, 72 twins, 8 role words; its ten files whole, 390 of 390; red at the previous data 4 of
+      261; three plants red and out, sha256 equal. THE FIELD: 276 lines in 12 Mesoamerican-inspired towns and none
+      elsewhere. TABLE C has the rows old beside new. 143 lines would still deny a new name on sites that do not yet
+      follow the seam: for the join.
+    - (b) WHAT WAITS THERE, as the seat tables it: on their lines, the two market squares, the Vintner, the burial
+      grounds, the Bardic college, the Gladiatorial school, the arena, the Alehouse pair, the Shipyard, and "Pack
+      animal trader", which takes "Porters' hall" in the data (N-31 point 5 (c)) while its face prints "the
+      pack-animal trader" (N-30 point 5 (b)); by the walker, the four rows of (c) and (d).
+    - (c) THE COURTS: THE WALKER IS NOT WIDENED. The measure's twins made the two court houses' lines name a temple
+      where the stored lines say "ecclesiastical" and "for the church", and the walker refuses them rightly: a court
+      house does not answer for a temple, and the town may have none. RULED: THE MESOAMERICAN-INSPIRED COURTS' LINES
+      PRINT "religious", AS THE ARABIC-INSPIRED ROWS ALREADY DO ("Commercial, criminal, and religious courts."), with
+      the lower courts' twin as the measure has it. The word rests on the chair's memory, unsearched: that world's law
+      kept courts of its own for priests and temple schools beside those for markets and for war. It is sent to HOUSE
+      NAMES CHECK 3 as a claim; if its reading finds a truer third court, the cell moves in a later commit.
+    - (d) THE MONASTERY'S FAMILY: THE BINDING LEARNS WHAT THE FACTS' OWN HOME ALREADY HOLDS, SIGNED IN ADVANCE WITHIN
+      FOUR BOUNDS. There the family prints as the priests' schools, and its twins and its face's word name priests and
+      a temple. The walker binds a line to its house by the house's stored name alone, and "Monastery or friary" names
+      no thing the walker knows. But the faith's own reading (`faithReading.js`) counts a monastery among the houses
+      of worship: where one stands, the town has a house of worship and its clergy. RULED: A LINE BOUND TO A HOUSE IS
+      ANSWERED FOR THE THING THE FACTS' OWN HOME SAYS STANDS WHERE THAT HOUSE STANDS. THE BOUNDS: (1) test-side only,
+      in the binding's shared file, the registers untouched and no row added; (2) the binding ASKS THE FACTS' HOME
+      whether a town holding that house alone has the thing, and keeps no list of names of its own; (3) red first by
+      three planted cases: a line that names a temple under the monastery's family is answered, the same line under
+      the Opera house is refused, and a name's own cell is judged as today (a name never answers for itself); (4) the
+      walkers' hits outside the names' three files are counted equal before and after. Anything beyond is a STOP with
+      the draft. With it the four rows build, "Major monasteries (5-10)" ends its wait by name (N-30 point 3 (d)), and
+      N-38's "The priests' schools" prints. The amendment is NAMES ROWS BUILD 4's, on its own lane; NAMES BUILD 5
+      leaves the walkers' shared files alone, so that the two lanes join clean.
+    - (e) ONE TWIN STILL OPENS A WORD ON `$1`: the Arabic-inspired courts' ("appellate, $1religious"), though the
+      STATE says none is left. It hides no thing's word, so nothing was let through. It is written as two twins, the
+      print unchanged, the field moving no line.
+    - (f) TWO THINGS THE SEAT SAID OF ITSELF, both right to say. A twin it wrote hid a word from the walker and it
+      caught it before the commit. And one command ran a push after a failed edit, with the head equal to the remote:
+      the hook refused it and nothing moved. In refusing, the hook ran the whole check, in which `validate:packets` is
+      red on a symbol of `src/copy/pricingPage.js`. That file is no lane's of this chair's; the red is NAMED FOR THE
+      JOINER and is not chased.
+  - 5. THE NAMES' LANE: BATCH (d) ACCEPTED; THE ECHO'S LINE SIGNED; THE BUILDER CLOSED (NAMES BUILD 4, `287da5b006a7`
+    read whole; closed at `3095084983d2`).
+    - (a) BATCH (d) ACCEPTED: the Resources tab's gap lines and the Economy desk's full row name a house through the
+      door (`validationOnPage.js`). Red 9 of 18, green 18 of 18, a plant red, sha256 equal. THE SCAN: 18 to 17. The
+      field moves only batch (b)'s ruled line.
+    - (b) THE HEADING'S PIN: THE SECOND LINE IS SIGNED. N-38 point 5 signed line 53 of
+      `tests/domain/display/institutionProfile.test.js`. Built, the same case then reds on line 56, the echo, which
+      that signing did not name; the seat took both files back, sha256 equal, and asked. SIGNED AS TABLED: old `if
+      (institutionHouseLabel(inst.name) === inst.name) expect(p.name).toBe(inst.name);`, new `if
+      (institutionHouseLabelShownIn(inst.name, settlement) === inst.name) expect(p.name).toBe(inst.name);`. THE
+      PROPERTY IS KEPT: a name the door prints as stored still echoes exactly, and a renamed one is held by line 53.
+      It moves in the heading's own commit, with a dated note.
+    - (c) NAMES BUILD 5 IS BRIEFED (`prompts/START-NAMES-BUILD-5.txt`): the heading first; unit 2's 17 (the daily
+      life's batch, the dossier's, the journal's, the print's); unit 4; the cremation rungs.
+  - 6. THE CULTURES' LANE: THE NORSE-INSPIRED LEAVES THE CHURCH'S WORDS, READ AND ACCEPTED (SOUTH ASIAN BUILD 5,
+    `754519c77124`; the diff read whole by the chair; ruled by message at 13:28 UTC, which the seat read after its
+    close and wrote into its RESUME PLAN).
+    - (a) ACCEPTED. The key leaves the church's list, which now holds five; the abbot's cells print "Head Monk" and
+      "Head Nun"; the leaf's list of every culture names its keys itself. Red 2 of 3, green 3 of 3, two plants red and
+      out, sha256 equal. THE FIELD over 438 births: only the Norse-inspired moves, 1,304 lines in 64 of its 66 towns.
+      TABLE B has the families old beside new.
+    - (b) THE 4 HOLDER CASES IN 3 FILES ARE SIGNED (`chainNeedCultureWord`, `churchLinesU1c`, and two of the seat's
+      own `druidListNarrowed`), each as the STATE tables it old beside new. With the druid unit's 14 (N-39 point 3
+      (c)), ALL 18 ARE PINNED AGAIN IN ONE COMMIT of their own: a case that carries both causes can be pinned only to
+      the line the tip prints, so the commit's dated note says of each case which signing it rests on. The 40 reds of
+      the base are untouched and counted equal after it.
+    - (c) SIGNED IN ADVANCE FOR THE THREE LEAVINGS THAT FOLLOW, THIS CLASS AND NO OTHER: a holder that says the six
+      print as stored, or that counts the church's list, moved for the leaving culture alone to that culture's leaf
+      words, named old beside new in the push message and pinned in a commit of its own. A holder of any other kind is
+      a STOP.
+    - (d) TWO PHRASES NO RULING NAMED, RULED, each one phrase of the leaf, red first, for every culture outside the
+      church's list: the service line "The sexton records who lies where." prints "The grounds keeper records who lies
+      where.", the rest as stored; the power's description "the church holds little civic authority" takes the house's
+      word as the leaf prints it in the crisis stake. The field is tabled old beside new for both.
+    - (e) WHAT STILL HOLDS A CHURCH WORD IN THOSE TOWNS, by the seat's sort: "clergy" alone, which stands as a plain
+      word; the monastery's family (N-12 point 4 (c)'s own); THE FAMILY OF HERESY, which stays unruled while two
+      readers search it; and the surfaces of U1c (b).
+    - (f) SOUTH ASIAN BUILD 6 IS BRIEFED (`prompts/START-SOUTH-ASIAN-BUILD-6.txt`). Its order: the 18 pinned; the
+      Latin-, the Greek-, then the Celtic-inspired leaving; the two phrases; the signed lists (point 7); nine ruled
+      honorific cells, then the honorifics' class measure (N-40 point 4); then its predecessor's order.
+  - 7. THE LISTS: THE GREEK-INSPIRED MEN'S NAMES SIGNED, 72 OF 89; TWO MORE SOUTH-ASIAN-INSPIRED PLACE WORDS SIGNED
+    (LISTS CHECK 1, `e06e813d7e66`, `5d6bc9cab7f7` and `db504c0c2f50`; its tables read whole by the chair; ruled by
+    message at 13:27 UTC).
+    - (a) `greek.maleNames`: 72 OF 89 CELLS LEAVE, EACH BY A SWAP AT ITS OWN INDEX SO THAT NO DRAW MOVES; 17 STAND.
+      Most of what leaves is the later empire's: names that came with the scriptures and the saints, family names and
+      emperors' styles standing as given names, later spellings of names the list already holds. TABLE A has every
+      cell old beside new.
+    - (b) THE POLIS IS READ AS THE ARCHAIC AND THE CLASSICAL AGES, BEFORE THE KINGS (N-29 point 4 made it one age,
+      whole). So the two cells the reader marked for the age of the kings leave by their swaps.
+    - (c) TWO CELLS MOVE ON THE CHAIR'S OWN READING, said as such in the reader's report: index 39, for which no
+      bearer before the age's end was found, and index 87, which stands in the list's block of the later empire's
+      family names. Each takes a man of the polis found in an author and in neither Greek-inspired list:
+      "Thrasyboulos" and "Archidamos", both from Thucydides by the reader's grade.
+    - (d) ONE SPELLING IS THE CHAIR'S: index 84 is "Euboulos", as the list's other names are spelt.
+    - (e) THE GUARD'S ROWS (N-35 point 1 (b)), for the name forms' builder: the 20 swaps marked (G) in table A were
+      found borne by one famous man alone, and seven names that stand are one famous man's whole name (Agamemnon,
+      Aischylos, Alexandros, Aristoteles, Diogenes, Philippos, Xenophon): none of the 27 is drawn alone. The reader's
+      message had counted 17; its own table holds 18, and the two of (c) make 20.
+    - (f) `south_asian.settlementSuffixes`: THE TWO CELLS SENT BACK ARE SIGNED, each swap beginning with a consonant,
+      as N-39 point 5 asked. Index 11 takes "kudi" (a village of that name stands in a grant of the eighth century, by
+      the reader's grade). Index 14 takes "vati", SIGNED AS THIN: two cities of the age bear it, and no record of the
+      age was found naming either. A join that prints a real town's whole name ("Chandravati") is no fault. FIFTEEN
+      CELLS OF THAT LIST ARE NOW SIGNED.
+    - (g) THE CULTURES' BUILDER builds each list in one commit, red first by a pin of its cells; every golden, pin and
+      stored figure the new names move is tabled for the chair's signing.
+    - (h) LISTS CHECK 2 IS BRIEFED (`prompts/START-LISTS-CHECK-2.txt`): what its predecessor leaves; then, new, THE
+      TOWNS' NAME HALVES of every culture, since a town's name is the title of every page; every swap of a half read
+      as joined.
+  - 8. THE WORDS: FAMILY E'S ROWS FOR SIX CULTURES RECEIVED, AND ONE RULING THEY TURN ON (WORDS CHECK 1, three
+    messages; ruled by message).
+    - (a) The reader has sent the Greek-, the Norse-, the South-Asian-, the Steppe-, the Mesoamerican- and the
+      Latin-inspired rows of the estate's and the law's words, each asked as a claim and its denial. THE FAMILY'S ONE
+      TABLE IS RULED WHEN IT IS WHOLE (N-38 point 8 (e)); nothing of it is built before.
+    - (b) RULED NOW, for every row of families C and E, as the reader itself read it: NOCOUNTER MEANS THAT WORLD HAD
+      NO SUCH OFFICE; IT DOES NOT MEAN THE STORED WORD STANDS. Where the reading finds a counterpart, it prints. Where
+      it finds none, the plain word prints that names the game's own office and claims nothing of that world. The
+      stored word stands only where it is itself plain. A NATION'S OWN TITLE NEVER PRINTS OUTSIDE ITS OWN CULTURE,
+      "Doge" and "Burgomaster" among them. Where the game's record says an office is elected and that world chose none
+      by vote, the plain word still says what the record says: it is the game's fact.
+    - (c) WHERE THE READER FOUND THE CHAIR'S PLAIN WORDS WRONG, it said so, as asked: "the elected headman" names no
+      office of the South-Asian- or the Steppe-inspired worlds, and three more name none of the Steppe-inspired. By
+      (b) they print as the game's own where no counterpart is found. Its leads for family C (titles of a later age on
+      two ladders) are read there.
+  - 9. THE ENGINE: THE BASE EQUAL; THE FIVE REDS READ (ENGINE STEP 12, its first message).
+    - (a) Every figure equals its predecessor's: the gates; its 26 named files in one run, 1,124 passed and 9 failed,
+      `writerReach` 4 and `observedShapeReaders` 5 and no other. The four are E-128 point 2 (b)'s, never taken. THE
+      FIVE, read as N-38 owed: each is a STORED FIGURE THAT WAITS ON A RE-FREEZE (the corpus's stored totals; the
+      shrink-only inventory, 7 live violations; four sample inputs drifted since the mint; two stored scan figures).
+      The seat cures none. At its close it names the seven one by one and, for each of the five, the commit that moved
+      the figure. EACH FIGURE GOES TO THE CHAIR OLD BESIDE NEW AT THE JOIN.
+    - (b) A ROW FOR ITS CLASS TABLE, from point 3 (g): which join site lets a sawmill carry the grain's chain, and
+      whether the signed build or inventory already covers it. It cures nothing for it without the chair's word.
+  - 10. THE COUNT, BY A NEW READING. A reading at 13:39 UTC on a running seat shows the rate ABOVE the earlier
+    readings': ten seats ran, and the chair's own turns are long. RULED: (a) the two builders' successors briefed here
+    are seated, which makes ten for a short while; (b) NO PLACE THAT FREES AFTER THAT IS FILLED UNTIL A READING TAKEN
+    AT THAT CLOSE SHOWS ROOM UNDER THE GUARD, a builder's place as well as a reader's: this amends N-28 point 1 (c) by
+    name, for the staple's successor first; (c) where the reading shows room for one and two wait, THE BUILDER IS
+    SEATED BEFORE THE READER, since the builders' queues of ruled work are long and a reader's finds wait on them; (d)
+    at 18:00 UTC six run at most, chosen by about 17:00 UTC.
+  - 11. THE OWNER IS SHOWN, in the chat, with no question: the Greek-inspired men's names (table A) and the two place
+    words; the Norse-inspired families (table B) and the two phrases; the Mesoamerican-inspired rows (table C) and
+    "religious" for its courts; the staple's two sentences, old beside new, and the one new sentence not taken; the
+    veil's rows by their words; the count. EVERY NEW WORD IS HIS TO STRIKE.
+  - 12. OWED BY THE CHAIR, beyond N-40 point 12: the seatings of SOUTH ASIAN BUILD 6 and NAMES BUILD 5; STAPLE BUILD
+    9's and LISTS CHECK 2's by point 10; the ruling of family E's one table when it is whole; the goldens of the
+    staple when its kinds are built; a reader after SERVER-VEIL 25; the joiner's reading of `validate:packets`; the
+    guard's 27 rows handed to the name forms' builder; a brief for NAME FORMS BUILD 5 and for the engine's next seat
+    before their lines (rule 22).
+
+TABLE A (point 7 (a)): `greek.maleNames`, the 72 cells that leave, each with its swap at the same index; (G) marks a
+swap the guard never draws alone.
+
+| index | leaves | the swap | | index | leaves | the swap |
+|---|---|---|---|---|---|---|
+| 0 | Achilles | Kallias | | 49 | Romanos | Aristodemos |
+| 4 | Alexios | Hipponikos | | 50 | Sabbas | Aristokles |
+| 5 | Anastasios | Lysimachos | | 51 | Sebastianos | Leagros |
+| 7 | Angelos | Megakles | | 52 | Simeon | Ameinias |
+| 8 | Argyros | Xanthippos | | 53 | Sisinnios | Sophanes |
+| 10 | Athanasios | Kallikrates | | 54 | Sofokles | Leokrates |
+| 11 | Basileios | Hagnon | | 55 | Sophronios | Dexileos |
+| 12 | Christodoulos | Phormion | | 57 | Stylianos | Philokles |
+| 13 | Christophoros | Demostratos | | 58 | Symeon | Lykomedes |
+| 14 | Constantinos | Pythodoros | | 59 | Thodoros | Hippokrates (G) |
+| 18 | Emmanuel | Nikostratos | | 61 | Theofanis | Kallippos |
+| 19 | Eustathios | Euthydemos | | 62 | Theophanes | Hegesippos |
+| 20 | Filippos | Kephalos | | 63 | Theophylaktos | Aristarchos |
+| 21 | Georgios | Polemarchos | | 64 | Thomas | Antimachos |
+| 22 | Gregorios | Glaukon | | 65 | Tryphon | Nikodemos |
+| 23 | Heracles | Adeimantos | | 66 | Vasileios | Eryximachos |
+| 25 | Ioannes | Ariston | | 68 | Xristos | Akoumenos |
+| 26 | Ioannikios | Apollodoros | | 69 | Alexandros | Androtion |
+| 27 | Isaakios | Pasion | | 70 | Alexios II | Lamachos (G) |
+| 28 | Kallinikos | Archestratos | | 71 | Andronikos I | Laches (G) |
+| 29 | Konstantinos | Eukrates | | 72 | Christos | Charmides (G) |
+| 30 | Kyriakos | Lysikles | | 73 | Demetrios | Timotheos (G) |
+| 31 | Kyr | Androkles | | 74 | Elias | Menon (G) |
+| 33 | Loukas | Peisandros | | 75 | Georgios II | Hermippos (G) |
+| 34 | Manasses | Thrasyllos | | 77 | Ioasaph | Agathon (G) |
+| 35 | Manouel | Kallistratos | | 78 | Katakalon | Gylippos (G) |
+| 36 | Markos | Diodotos | | 79 | Laskaris | Hermokrates (G) |
+| 37 | Michael | Philon | | 80 | Melissenos | Kriton (G) |
+| 38 | Michail | Nikomachos | | 81 | Niketas | Chairephon (G) |
+| 39 | Nikephoros | Thrasyboulos (G) | | 82 | Phokas | Kynegeiros (G) |
+| 42 | Pankratios | Lykon | | 83 | Raoul | Tolmides (G) |
+| 43 | Panteleimon | Meletos | | 84 | Sarantenos | Euboulos (G) |
+| 44 | Pavlos | Anytos | | 85 | Tornikes | Phaidros (G) |
+| 45 | Petros | Epikrates | | 86 | Vranas | Thrasymachos (G) |
+| 47 | Photios | Kleitophon | | 87 | Zournaras | Archidamos (G) |
+| 48 | Prokopios | Lysanias | | 88 | Apokaukos | Demades (G) |
+
+TABLE B (point 6 (a)): the Norse-inspired towns' families of lines, old beside new.
+
+| old | new |
+|---|---|
+| the print's house tag "Church" | not printed |
+| "Temple Tithes; Tithes, offerings, and fees for burial and sacramental services collected by resident clergy." | "Temple Offerings; Offerings, gifts, and fees for funeral and other rites." |
+| Abbot; Abbess | Head Monk; Head Nun |
+| "Every parish served." | "Every quarter served." |
+| "Cathedral repairs here depend on stone brought in." | "Temple repairs here depend on stone brought in." |
+| "the church gains while the seat struggles" | "the temple gains while the seat struggles" |
+| "The sexton's register of who lies where" | "The grounds keeper's register of who lies where" |
+| "... and for the church." | "... and for the faith." |
+| "Parishes by the score" | "Temples by the score" |
+| ruled here, not yet built: "The sexton records who lies where." | "The grounds keeper records who lies where." |
+
+TABLE C (point 4 (a)): the Mesoamerican-inspired rows as built, old beside new (old is what such a town prints today).
+
+| old | new |
+|---|---|
+| International trade center | Merchants' house |
+| Barge and river transport company | Canoe transport company |
+| State granary complex | Tribute granaries |
+| Public bathhouse | Sweat bath |
+| Cobbler; Cobbler's guild | Sandal-maker; Sandal-makers' guild |
+| Access to a house of worship; House of worship; Houses of worship | Access to a temple; Temple; Temples |
+| Lord's overseer; Lord's steward | Tribute collector; Tribute steward |
+| Town council | Ward heads' council |
+| Advanced water infrastructure | Great waterworks |
+| Town hall; City hall | Council house; Great council house |
+| Palace/government complex | Palace |
+| Courthouse | Judge's court |
+| Small prison/stocks | Small prison |
+| Workhouse | Labour house |
+| Great library | House of books |
+| Free company hall | Mercenary hall |
+| Rookery | Message loft |
+| Black market bazaar | Great black market |
+| Opera house | Hall of dance |
+| Brothel (red light district); Red light district | Brothel quarter; Pleasure quarter |
+| the faces: the barge master; the cobbler; the horse-coper; the reeve | the canoe master; the sandal-maker; the pack-animal trader; the tribute collector |
+| the faces: the impresario; the magistrate; the rookery boss; the workhouse master | the master of the hall; the judge; the loft boss; the labour-house master |
+| in the lines: "collects rents"; "stocks and pillory"; "with heated water"; "shoes and boots"; "river barges" | "collects tribute"; "shaming in the plaza"; "with steam from heated stones"; "sandals"; "river canoes" |
