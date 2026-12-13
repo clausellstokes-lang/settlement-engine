@@ -44,6 +44,15 @@ it writes this folder alone.
 - 12:43 UTC: THE SOUTH-ASIAN-INSPIRED PLACE WORDS CLOSED (`south_asian.settlementSuffixes`): 30 read, 5 STAND (4 on
   recall), 15 LEAVE, 10 NOT FOUND; 59 searches by three helpers. The section is in `REPORT.md`; the 15 cells with
   their swaps are in `FOR-THE-BUILDER.md`.
+- 12:55 UTC, THE CHAIR'S MESSAGE on `17bf5a3494c4` (for its entry after N-38): THIRTEEN place-word cells SIGNED as
+  tabled (0, 3, 6, 9, 10, 13, 20, 21, 23, 24, 26 thin, 27, 29). NOT SIGNED: 11 "ur" and 14 "adri", which begin with a
+  vowel: the maker joins the halves with nothing between (`nameMaker.js :: townNameYielding`) and 29 of the 30 first
+  halves end in a vowel. OWED BY THIS SEAT WHEN THE GREEK-INSPIRED MEN'S LIST CLOSES: a swap for each that begins with
+  a consonant, asked as the claim and its denial, sent by message (the chair's unsearched leads: "nallur" for 11,
+  "vati" for 14). NOTE (a) RULED: "puram" and "pura" both stand. FOR THE CLOSE: index 25 "agam" stays NOT FOUND and
+  also begins with a vowel after first halves that end in one; the first halves were not sorted.
+- 12:55 UTC: the record read at `639cab049`: N-38 point 8 (f) and (k) keep the given names this seat's and make
+  THE TOWN HALVES OF EVERY CULTURE a unit for the lists' next reader; nothing else there names this seat.
 - NEXT: the Greek-inspired men's list, then its women's. This seat's recall sort of both, unsearched and no finding,
   was made in its scratch and is not on the branch: a successor sorts afresh.
 
