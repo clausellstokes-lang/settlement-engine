@@ -16,9 +16,23 @@ The order: N-51 point 3 (a), MERGE 1 THE TRUNK BY ITSELF. Later merges only at a
 |---|---|---|---|---|---|---|
 | 1 | the trunk (ENGINE STEP 5's commit; holds `lane/dossier-look-2026-12-05`, `lane/supply-chains-2026-12-12`, `lane/supply-account-2026-12-12`, `lane/flows-measure-2026-12-12`, `lane/engine-step-measure-2026-12-12` and the engine step through its fifth sitting) | `c96026e7cf8e8e2a3c8f7e365c932f699c60a1bc` | `430b203cbf3f4fd69de7bb2fee016e5e59c1eca5` | none: the base is its ancestor (226 ahead, 0 behind, read after unshallowing); the merged tree equals the trunk's tree | the 35 test files the merge changes, in one run by name, 16:31 to 16:43 UTC: 31 green, 4 red (1,106 of 1,110 tests green); the reds below | pushed `9344ec0633` at 16:48 UTC: ratchet 167 / 167, strict 1,113 / 1,113, lint 0 errors and 40 warnings; each equal to the base's |
 
-| 2 | the look's lane f2, `lane/dossier-look-f2-2026-12-05` (FINISHED, no writer) | `9d2ea580eaf60abc466dbe3a1549a02f10fb6f16` (read by name at 17:05 UTC: equal) | `b44d969dda1cebeb79a7867e458cded8f6e082c4` | TWO, KIND (c), a list to which each side only added rows: `tests/lint/presumptionClasses.shared.mjs` (RECORD_FACT_POOLS) and `tests/lint/presumptionClasses.walker.test.js` (its pinned list). The look adds the `UPSTREAM_IMPORT_LABELS` row, which the trunk also holds; the trunk adds that row and the `SUPPLY_GOODS` row. Both sides' rows kept, which is the trunk's file unchanged; no counting figure moves; `presumptionClasses.walker` green. The committed tree equals git's own merge of the two parents but for the two files' markers (read by `git merge-tree`): the commit hook's `eslint --fix` changed nothing | 31 files by name (the lane's own set by LOOK LEDGER 13's STATE, and every test file the merge changes), 17:06 to 17:18 UTC: 25 green, 6 red (320 of 329 tests green); the reds below | at the push |
+| 2 | the look's lane f2, `lane/dossier-look-f2-2026-12-05` (FINISHED, no writer) | `9d2ea580eaf60abc466dbe3a1549a02f10fb6f16` (read by name at 17:05 UTC: equal) | `b44d969dda1cebeb79a7867e458cded8f6e082c4` | TWO, KIND (c), a list to which each side only added rows: `tests/lint/presumptionClasses.shared.mjs` (RECORD_FACT_POOLS) and `tests/lint/presumptionClasses.walker.test.js` (its pinned list). The look adds the `UPSTREAM_IMPORT_LABELS` row, which the trunk also holds; the trunk adds that row and the `SUPPLY_GOODS` row. Both sides' rows kept, which is the trunk's file unchanged; no counting figure moves; `presumptionClasses.walker` green. The committed tree equals git's own merge of the two parents but for the two files' markers (read by `git merge-tree`): the commit hook's `eslint --fix` changed nothing | 31 files by name (the lane's own set by LOOK LEDGER 13's STATE, and every test file the merge changes), 17:06 to 17:18 UTC: 25 green, 6 red (320 of 329 tests green); the reds below | pushed `0b46e97624` at 17:26 UTC: 167 / 167, 1,113 / 1,113, lint 0 errors; equal to the base's |
 
-Merges 1 and 2 need no `npm ci` again: the lock file does not move.
+| 3 | the houses', `lane/dossier-look-houses-2026-12-11` | `5ccbf2e90223c687c5ef72092d2faa0de2a7441e` (read by name: equal) | NONE: A STOP, see THE STOPS | | | |
+| 4 | the people's, `lane/dossier-look-people-2026-12-12` | `c1910a800d4eeeb480a64a8ef4958dd2c21297b8` (read by name: equal) | NONE: A STOP, see THE STOPS | | | |
+| 5 | the Create page's, `lane/site-page-create-2026-12-08` (FINISHED, SITE-PAGE CREATE V) | `2e0f5f70491c37bef54d9fb314a21a90f3acb118` (read by name: equal) | `57174a757e1cf96f214d4280b4e0c496d1e44c14` | none; the tree equals git's own merge of the two parents | 18 files by name, 17:28 to 17:30 UTC: the 15 test files the lane changes (the same 15 the merge changes) and its three named reds (`proseNumerics`, `foundryWorldModule`, `sovereigntyLightingContract.walker`; its 67-file gate list stands across its sections' recipe and is not rebuilt here): 14 green, 4 red; none the lane's own, below | at the push |
+
+Merges 1, 2 and 5 need no `npm ci` again: the lock file does not move. The number 5 is the chair's (N-54 point 2 (d)).
+
+### Merge 5: the four red files, each run again by name at the base, at merge 2's tree, at the trunk, at f2's tip and at the Create lane's tip (scratch worktrees)
+
+| file | the failing case | class |
+|---|---|---|
+| `tests/foundry/foundryWorldModule.test.js` | 1: "still renders the public settlement" | THE BASE'S: red the same at the base and every tree; the Create lane names it |
+| `tests/lint/sovereigntyLightingContract.walker.test.js` | the census arm: the estate's file count against 3,996 | THE BASE'S, its figure moving with each merge: 4,187 at the base and the Create tip, 4,212 at the trunk and f2's tip, 4,221 at merge 2's tree, 4,226 here. A count of files, taken again by no one |
+| the same walker | the park-debt arm: files parked on `each` alone, 107 against the ceiling 106 | THE TRUNK'S: red at the trunk and at merge 2's tree; green at the base, f2's tip and the Create tip. NOT NAMED by any record read. Sent to the chair |
+| `tests/lint/proseNumerics.test.js` | 3 arms (the base 1: the exact baseline; with the look 3: and the ceilings, and the regenerated baseline) | THE BASE'S (1) AND THE LOOK'S, NAMED (3): red 3 at the trunk and f2's tip, 1 at the base and the Create tip; the look's STATE names `proseNumerics` (3) among its base's reds ("For the joiner" row 3) |
+| `tests/design/deepCraftKillList.test.js` | 2: borderRadius 78 against 77, boxShadow 60 against 59 | THE LOOK'S, NAMED: red at the trunk and f2's tip, green at the base and the Create tip; the look's STATE names `deepCraftKillList` (2) among its base's reds |
 
 ### Merge 2: the six red files
 
@@ -46,7 +60,21 @@ red, the held set EQUAL 202 / 202, factLayers naming both files.
 
 ## THE STOPS
 
-None.
+MERGES 3 (the houses') AND 4 (the people's), each a STOP for its own lane alone by the start file's (d), both made with
+`--no-commit` on `0b46e97624` and aborted, the tree clean after; sent to the chair at about 17:27 UTC (the message's label
+said 17:31 UTC, written without reading the clock: A FAULT OF THIS SEAT, corrected here by name).
+
+| merge | conflicted files | test files in conflict (hunks) |
+|---|---|---|
+| 3, the houses' | 31: 25 minted pages under `docs/samples/organic-craft/` (N-56 point 3 (b)), the two presumption lists (kind (c)), four test files | `tests/design/lookOrder.test.js` (2), `tests/ui/organicInfoPill.test.jsx` (2), `tests/ui/organicVerb.test.jsx` (2), `tests/domain/supplyLineWord.test.js` (2) |
+| 4, the people's | 17: 14 minted pages, three test files | the first three above (2 each) |
+
+What each side did: each lane's copy is the look's file as the lane picked it (lookOrder byte-equal to f2's at
+`dadbd8ebb2`, organicInfoPill at `d2a48041e2`, organicVerb at `ad3a1d1c02`); f2 later anchored the negative assertions
+(`0ff98235fa`, LOOK LEDGER 8 unit C; `46e6a99cad` for supplyLineWord). Every hunk is f2's anchored line beside the lane's
+bare line; the houses' supplyLineWord differs from f2's tip by those two anchors alone. With f2 merged, the two kit files
+of N-56 point 3 (d) no longer conflict. Test files are none of the kinds (a) to (c): the two merges wait for a resolution
+worded by the chair.
 
 ## THE RUNS
 
@@ -71,9 +99,11 @@ and neither exists), so no hook ran differently. Every later command runs with t
 1. Clone whole (unshallow), `npm ci`, check out this lane at its remote tip. Read COMMON-NINETEENTH.md, the start file
    and the chair's handoff from N-51 on (the record, `lane/chair-2026-11-08`), then this STATE.
 2. N-54 point 2 orders merges 2 to 5 at named shas: 2 f2 `9d2ea580eaf6`, 3 the houses' `5ccbf2e90223`, 4 the people's
-   `c1910a800d4e`, 5 Create `2e0f5f70491c`. Merges 1 and 2 are made, their reds classed above. Go on at the first
-   merge of that list not in the table. Merge 3: N-4 point 3, the houses' signing list is stale; the joiner takes the
-   look's list and adds what the houses' units moved, as signed.
+   `c1910a800d4e`, 5 Create `2e0f5f70491c`. Merges 1, 2 and 5 are made, their reds classed above; 3 and 4 are STOPS
+   waiting for a worded resolution (THE STOPS). When the chair words it, merge each at the sha named then. Merge 3:
+   N-4 point 3, the houses' signing list is stale; take the look's list (its units moved no row: EQUAL at 277 after
+   units 3 and 4) and add what the houses' units moved, as signed. Minted pages: N-56 point 3 (b), the merged lane's
+   side, then mint again on the joined tree by the kit's tool; the drift guard green after, or a STOP.
 3. THE SET OF RUNS comes ONCE, after merge 5 or the last merge reached (N-54 point 2 (g)): `tests/lint` and
    `tests/security` whole; every directory the merges change whole; `npm run build`, then `VERIFY_DIST=1` on
    `tests/build`; first paint at the base and the joined tree (a scratch tool copying the test's own three functions,
