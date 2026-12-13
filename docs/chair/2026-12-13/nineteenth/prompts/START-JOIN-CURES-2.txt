@@ -1,0 +1,68 @@
+JOIN CURES 2: the start file (a BUILDER seat of the nineteenth chair, seated BY POINTER, on a new lane cut at the
+fifth join's tip once that tip holds the first cures' lane: the defects the join's later merges brought, each by the
+cheapest honest move; it merges nothing and records nothing again; written 20:16 UTC on 2026-12-13)
+
+You are JOIN CURES 2, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/join-cures-2-2026-12-13`, WHICH DOES NOT EXIST YET:
+you make it at the commit your seating message names, which is the fifth join's tip holding the frame's merge and JOIN
+CURES 1's lane. The join's lane moves beside you; you do not follow it and you merge nothing. Deepen a shallow
+checkout first. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/join-cures-2-2026-12-13`,
+never forced, never with --no-verify, never an equal head. NO PULL REQUEST, EVER. Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you.
+
+BY POINTER. `prompts/START-JOIN-CURES-1.txt` in this chair's folder on the record binds you, with your number and your
+lane read for its, in these paragraphs: SIGNED IN ADVANCE WITHIN BOUNDS (your units 1 to 5 read for its 1 to 6; your
+unit 6 once its measure is sent and answered; your unit 7 is a measure); WHAT IS NOT YOURS; YOUR STATE (the same file,
+which your base holds: your section is "# JOIN CURES 2"); YOUR LINE IS READ BOTH WAYS, with its rules for your
+messages, your close being `JOIN CURES 2 BUILT <sha>`. ITS BOUND (1) IS NARROWED BY THE RELEASE BAR (N-77 points 1 and
+2, the owner's word: good enough for release, not perfection): FOR A ROW OF A REGISTER OR A MANIFEST, THE WALKER RED
+AT YOUR BASE AND GREEN AFTER IS THE PROOF; a plant is owed only where a line of the product moves (your units 4 and
+6).
+
+WHAT YOU READ FIRST, AND NO MORE: COMMON whole; this file and the paragraphs it points to; the joiner's STATE on
+`lane/fifth-join-2026-12-13` (its tables of red files, newest first); in your base,
+`docs/chair/2026-12-13/nineteenth/join-cures/STATE.md`: FOR THE JOINER, the table of unit 7 and the RESUME PLAN; of
+the chair's file on the record, N-66 point 2, N-74 point 5, N-77 points 1 and 2, N-78 points 3 and 4, the entry that
+seats you, and every entry newer than this file that names your seat or your lane; for each unit the walker it names
+and the files that walker names, each whole.
+
+STEP 1, THE BASE, your first message, which asks nothing and does not end your turn: your base read by name; `npm ci`;
+the three push gates, their figures said; each walker of your units run by name, red or green, in one table; one line
+saying you hold your seating message.
+
+YOUR UNITS, IN THIS ORDER, each a commit of its own, EACH BY THE CHEAPEST HONEST MOVE: the row or the line the walker
+asks for, true to the code as it stands, and nothing shaped again to please a ratchet.
+UNIT 1, THE MANIFEST'S ROWS (`mutationCoverageManifest`): every test file the walker names without a row (JOIN CURES
+1's unit 7 lists seven; the joiner's STATE names three of the people's and one of the doors'), a row each, classed as
+its neighbours are.
+UNIT 2, THE BARE NEGATIVES (`negativeAssertionAnchor.walker`): the six it names (four in the houses' files, two in the
+people's), anchored as JOIN CURES 1's unit 4 anchored thirteen: every negative kept, none weakened.
+UNIT 3, THE REGISTERS' ROWS: `factLayers` (the houses' register it names); `economyReadModelCoverage` (the samples'
+registry); `poolDominance.walker` (one drawn pool with no row); `samenessCensus.walker` (fourteen fixed captions of
+the look's sample towns, counted as drawn); `tuningRegister.walker` (the look's part: the dependents of one constant);
+`presumedThings` arm 1 (the doors': one literal undeclared, its register row stale). IF A ROW CANNOT BE WRITTEN TRULY
+WITHOUT A LINE OF THE PRODUCT MOVING, that is a STOP with the line.
+UNIT 4, ONE READER (`noLegacyFactionReaders.walker`): the one reader it names in the events' batch file reads as the
+walker's rule asks. A line of the product moves: the walker is the red; every town is born byte-equal.
+UNIT 5, TWO CITATIONS (`sourceCitationIntegrity.walker`): two documents cite lines past the end of two files that the
+Create page's merge shortened: each citation re-aimed at the line it meant, or struck if the thing cited is gone.
+UNIT 6, THE RUIN FILTER (`ruinFilterRoster.walker`), MEASURED FIRST: `src/domain/supply/supplyTownInputs.js` reads the
+houses raw. Send one table: when that reader runs (at a birth alone, or on a town that has lived), and whether a
+ruined house can stand in what it reads. IF A RUINED HOUSE CAN SUPPLY, the cure is the filter, red first on a town
+with a ruined house of a supplying kind: a false line is of the bar's third kind. IF IT CANNOT, the roster's exempt
+row with its reason. Either way the roster's figure is brought for signing, old beside new.
+UNIT 7, THE MEETINGS' REDS, A MEASURE AND NO CURE WITHOUT A RULING: `organicPeopleTowns`, and every file the joiner's
+newest table classes A MEETING'S RED: for each, the two lanes that meet, the line, and the cheapest cure, in one
+message.
+
+NOT YOURS, HELD FOR THE ONE SIGNING AT THE RELEASE'S CLOSE AND NAMED THERE, NOT CURED: `domainAnyCastBaseline` (four
+new files, 89 holes); the rows the engine's step holds (`institutionTable.walker`, `proseFamilyContract.walker`, the
+two news contracts); the base's own reds (`proseCorpusBytes`, two of `tuningRegister.walker`, `safetyReaderBytes`);
+the engine chunk's ceiling and the lighting census's pin. A red in none of these lists and in none of your units is
+one line to the chair, and you go on.
+
+AT YOUR CLOSE, in STATE: FOR THE JOINER, your lane's tip and each unit's commit; FOR THE OWNER'S SIGNING, every figure
+of a roster or a register that moved, old beside new; a RESUME PLAN from which a successor starts alone. Every time
+you write comes from `date -u`.

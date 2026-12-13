@@ -7526,3 +7526,27 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     not hold (ii) and (c), it closes whole with a RESUME PLAN and its successor takes them.
   - 6. THE COUNT: SERVER-VEIL CHECK 7 and JOIN CURES 1 closed. SERVER-VEIL 27 takes the first's place and SIGNIN 18
     the second's (N-75 point 4): six run once both are seated.
+
+- **N-79 SERVER-VEIL 27 AND SIGNIN 18 SEATED; SIGNIN 18 NARROWED BY THE BAR; JOIN CURES 2 BRIEFED (written 20:16 UTC
+  on 2026-12-13).**
+  - 1. SERVER-VEIL 27 SEATED at 20:14 UTC, `session_01FbPLbfpabRroLE9pWQv7ia`, on `lane/server-veil-2026-12-06` at
+    `580e05f1c7bc`, by pointer and by guarantee, its rows as N-78 point 2 orders them; the reader's messages typed
+    after point 10 and written to no file. SERVER-VEIL CHECK 7's session verified idle with nothing unpushed.
+  - 2. SIGNIN 18 SEATED at 20:14 UTC, `session_01FbPLbf2Vuu3B67hKvmJMQ2`, on `lane/site-page-signin-2026-12-08` at
+    `0cc33a9a90f4`, in JOIN CURES 1's place (that session verified idle with nothing unpushed). NARROWED BY THE BAR
+    (N-77 points 1 and 2): units 1, 2 and 4 as its start file words them; unit 3: the fault beside G9 cured red first
+    with its one arm, and NO SEPARATE ARM FOR G9, which an older unit file already holds by the reader's own plant;
+    UNIT 5 IS NAMED, NOT BUILT; unit 6 on the chair's word. The reader's message of 17:17 UTC typed after point 10 and
+    written to no file.
+  - 3. THE CHAIR'S WORDS OF 20:15 UTC BY MESSAGE, each N-78's own: to ENGINE STEP 15 (N-78 point 5: its reading (ii);
+    a row that moves for the worse is a STOP) and to FIFTH JOIN 2 (N-78 point 4: its order; it classes and cures
+    nothing; a red that JOIN CURES 1's unit 7 classed is not measured again; if the runs would take it past its line
+    it closes after JOIN CURES 1's lane is merged and FIFTH JOIN 3 takes the runs).
+  - 4. JOIN CURES 2 BRIEFED AHEAD OF NEED: `prompts/START-JOIN-CURES-2.txt`, by pointer to its predecessor's start
+    file: a new lane, `lane/join-cures-2-2026-12-13`, cut at the joiner's tip once that tip holds the frame's merge
+    and JOIN CURES 1's lane; seven units, each by the cheapest honest move (the manifest's rows; six bare negatives;
+    the registers' rows; one reader; two citations; the ruin filter, measured first; the meetings' reds, a measure).
+    THE WALKER RED AT ITS BASE AND GREEN AFTER IS A ROW'S PROOF; a plant only where a line of the product moves. IT
+    TAKES THE FIRST PLACE THAT FREES ONCE THAT TIP STANDS; a place that frees before then goes to the freed lane's own
+    successor.
+  - 5. THE COUNT: six run: FIFTH JOIN 2, ENGINE STEP 15, STAPLE BUILD 11, TABS BUILD 4, SERVER-VEIL 27, SIGNIN 18.
