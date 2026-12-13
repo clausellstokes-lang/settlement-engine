@@ -1261,7 +1261,7 @@ seat among the six (the seating message, point 10).
 S1: CURED. The arm 634f7810d (red at the base), the cure the commit that carries this section. A finding was sent
 to the chair by message; its particulars are in no file.
 
-## UNIT X (a), X3 AND X4: MEASURED; X4 BUILT (X3's cure is owed, the resume plan's first step)
+## UNIT X (a), X3 AND X4: MEASURED; X4 BUILT; X3 BUILT
 
 THE MEASURE, by execution (a scratch test outside the tree, never committed): three towns made today (a town, a city
 and a village, by `generateSettlementPipeline`), each event applied as the composer's apply makes it (`applyEvent`, then
@@ -1290,8 +1290,25 @@ literals, `src/components/new/tabs/DefenseTab.jsx:430` and `src/pdf/sections/Def
 TEST LINES THAT PIN TODAY'S WORDS OR SHAPE (to be re-aimed and named for signing with the cure):
 `g5FirstSurveyCopy.test.js:91`, `g5FirstSurveyPdfTwins.test.js:46,70,72,82`, `frozenTenseDefenseCopy.test.js:61,67`,
 `tailDisplayCivic4BatchA.test.js:65-66`, `copy/sectionHelp.test.js:66-67`, `samenessCensus.walker.test.js:322`.
-X3 not built in this seat: its two literals need a page arm and a PDF arm, which could not be pushed whole before
-17:40 UTC (the seating message, point 10).
+X3 BUILT: the arm `tests/components/doorsCuresThreatCaption.test.jsx` (the commit before the cure, red at the base on
+the closed case; the opened case, by the one helper, green on both faces), rendering the Defense tab and walking the
+document's Defense chapter (`canon_dossier`) to its text. The cure: in each place the words are made
+(`DefenseTab.jsx:430`, `DefenseSecurity.jsx:116`) the caption asks the registry and leaves the clause out while the
+Realm is closed; each source still spells today's sentence once, so `frozenTenseDefenseCopy`, `g5FirstSurveyCopy` and
+`tailDisplayCivic4BatchA` read them unchanged (no line re-aimed). The import is at each file's end, so no cited line
+moves. Plant (the PDF's branch made today's): red; both files' sha256 equal after (5580c759, 1c3a2083). Green by
+name: the arm, `frozenTenseDefenseCopy`, `g5FirstSurveyCopy`, `g5FirstSurveyPdfTwins`, `layerBoundaries`,
+`tailDisplayCivic4BatchA`, `defenseNoWatchNoGuards`, `safetyMount`, `dossierLabelCase`, `tabSentencesOnce`,
+`economicsFoodStores`, `tableCompanion375`, `defenseUnderworldLine`, `houseLabelEverySurface`, `safetyOwnerGuard`.
+A RED OF THE BASE NOT ON DOORS 26's LIST: `tests/ui/safetyReaderBytes.test.jsx`, "each town's every reader surface
+hashes as pinned", red at the seating base (4eabc2e3d, its 3,235 surfaces every one unequal); neither cured nor
+re-pinned here. Its pinned hashes cover the Overview and Defense surfaces, so they are named FOR THE OWNER'S SIGNING
+(a pin, not this seat's).
+
+FOR THE OWNER, X3, old beside new, while the Realm is closed: the Defense tab's and the document's Threat Assessment
+caption, "Each bar shows how ready the settlement is for that threat, as judged at the first survey; Disasters & Famine
+is re-judged as your campaign goes on. A longer bar is safer." becomes "Each bar shows how ready the settlement is for
+that threat, as judged at the first survey. A longer bar is safer."
 
 X4 BUILT: the arm `tests/copy/doorsCuresSystemsHealthVintage.test.js` (ca4eb3ce5, red at the base on the closed case;
 the opened case, by the one helper, green on both), the cure the commit after it: `SYSTEMS_HEALTH_VINTAGE` in
@@ -1316,18 +1333,13 @@ FOR THE OWNER'S SIGNING (DOORS 27): one test line re-aimed, nothing re-recorded,
 
 ## CLOSE AND RESUME PLAN (DOORS 27)
 
-Built and pushed: S1 (CURED); X (a)'s measure; X4 (the arm and the cure). No unit is half built.
+Built and pushed: S1 (CURED); X (a)'s measure; X4 and X3 (each its arm and its cure). No unit is half built.
 
 A SUCCESSOR STARTS HERE, alone, in this order:
-1. X (a), X3'S CURE: the clause "Disasters & Famine is re-judged as your campaign goes on" leaves while the Realm is
-   closed, in both places the words are made (`DefenseTab.jsx:430`, `DefenseSecurity.jsx:116`; `src/pdf` may read
-   `src/lib`), the page and the PDF alike; an arm that renders each, red first at the base; the opened state by the
-   one helper; `frozenTenseDefenseCopy.test.js:61,67` and `tailDisplayCivic4BatchA.test.js:65` read the sources'
-   words, so keep today's sentence spelled in each source or re-aim and name them.
-2. X (b), X6: read first what the Campaign State variant prints for a town made today (`src/pdf/variants.js:140-141`,
+1. X (b), X6: read first what the Campaign State variant prints for a town made today (`src/pdf/variants.js:140-141`,
    printed by `ExportSheet.jsx:97, 201`), then as the start file words it. X5, X12 and X19 are LEFT.
-3. Unit R: DOORS 26's RESUME PLAN above, its steps 1 to 7 in their order.
+2. Unit R: DOORS 26's RESUME PLAN above, its steps 1 to 7 in their order.
 
 Standing reds at this tip, all the base's, none cured, none added: `proseNumerics`, `playerFilesAtRest` (f),
-`sourceCitationIntegrity.walker` ARM 2, `phoneChromeFloor.census`; and `accountImportSlice` "non-premium skips
-campaigns with a notice".
+`sourceCitationIntegrity.walker` ARM 2, `phoneChromeFloor.census`; `accountImportSlice` "non-premium skips campaigns
+with a notice"; and `safetyReaderBytes` "each town's every reader surface hashes as pinned".
