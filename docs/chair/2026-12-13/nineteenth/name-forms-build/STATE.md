@@ -196,11 +196,111 @@ COMMON whole, both start files, this STATE, N-18, N-19 point 8, N-20 points 2 to
 - A RED OUTSIDE THE NAMED FILES, the seating base's own: `tests/lint/proseWiringCensus.walker.test.js` 9 of 79, the same
   nine tests at `4955149674ab`, at `cd84eed1a5f5` and on the tree. Named for the joiner.
 
-## RESUME PLAN (NAME FORMS BUILD 2's, current)
+### 4d-i, THE GUARANTEE IN THE READERS THE FORMS REACH (N-20 point 9 (b)), RED FIRST, BEFORE ANY ROWS
 
-4a and 4b with 4c are pushed. Next: 4d, THE GERMANIC-INSPIRED ROWS as data (`nameFormRows.js` gains `germanic`, its pools
-in a file of its own: the trade names by face, the inherited trades, nicknames, dwellings, the men's list as fathers, the
-seat and origin halves, the offices; N-20 point 14 (a) and (b), N-21 point 3 (a) and (b); Goldstein and Rosenfeld in no
-pool), the guarantee proved red first wherever a form breaks a reader (N-20 point 9 (b)), the moved goldens named FOR THE
-CHAIR'S SIGNING, the authored words in one table. Then unit 5, unit 6, as the start file orders. The births tool and the
-base worktree are in this seat's scratch: remake them (every string of every birth by path, a digest per birth).
+4d is cut once more: 4d-i the readers the predecessor's RESUME PLAN names, cured red first on the forms to come; 4d-ii
+the Germanic-inspired rows (the successor's, below).
+- `npc/rosterFrame.js`: the roster's framer masked a name by plain substring, so one name alone ("Otto") was masked out
+  of another word ("Ottoman"). It now masks a name where no letter or digit stands on either side.
+- `traditions/traditionDescription.js :: holdsAName`: a particle of the table of forms ("von", "zu", "mac", "son of"),
+  read word by word from `NAME_PART_DECLARATIONS`, is no name's own word; a seat ("Falkenburg") and a given name stay
+  held, as every name word today.
+- `npcData.js` (the family tie's line, `family_complication`): "still calls X by surname" is said only of a name with a
+  second part; one name alone and a sovereign under the given name alone take the other half (below). A ledger's slot
+  token ("{A}") reads as the declared line, so the declared tie ledger stays byte for byte.
+- The tie composers (`secondMentions`) and the crisis secrets (`qualifiedPossessives`) already read the later mention
+  through the reader of parts (unit 3): no change.
+- NEW `tests/generators/people/nameFormsGuarantee.test.js`, 3 tests, each holding today's two-part shape to its old
+  result beside the new forms. RED 3 of 3 at the pushed head `3c55e77a8d21`; 3 of 3 here. PLANTS, each red and taken
+  out with the sum equal: the substring mask back (`rosterFrame.js` c6717f5652ca441b); the particle held
+  (`traditionDescription.js` 397d2021c7c62ca8); "by surname" always (`npcData.js`, a738feab8d69874b at the first plant;
+  after the slot token's line, bbd3bea5501a2cef, planted again and red).
+- TODAY'S NAMES AS TODAY: the 864 births, 3,335,851 strings, every digest equal base beside tip. The tests that read the
+  three: the framer's and the traditions' own file 70 of 70 with the maker's; of `generationForkCensus`,
+  `tieProseDeclared`, `dossierProseManifest`, both name walkers and `bar3PeopleTies`, 7 red, THE SAME SEVEN as at
+  `3c55e77a8d21` case for case (bar3PeopleTies 2, dossierProseManifest 3, generationForkCensus 2). The slot token's
+  clause was found by `tieProseDeclared` going red on the first cure, and cured.
+
+## WORDS A VISITOR WILL READ (COMMON point 9: the owner's to veto)
+
+| where | old | new |
+|---|---|---|
+| a family tie's line, said of one name alone or a sovereign's given name (no birth prints it while no culture has rows) | "X married into Y's family. Y opposed the match and still calls X by surname." | "X married into Y's family. Y opposed the match and has never once called X kin." |
+
+The old line prints as before for every name with a second part. Read against the words' rules: no sign of the list.
+
+## FOR THE JOIN (a file another lane also writes)
+
+`src/data/npcData.js`: one line changed and one added at the file's end. The changed line's last clause, old: "still
+calls ${r.name} by surname"; new: a choice, "still calls ${r.name} by surname" where `readNameParts(r.name).second` or a
+slot token, else "has never once called ${r.name} kin", with a comment. Added at the end: `import { readNameParts } from
+'./people/nameParts.js';` with a comment.
+
+## FOR THE CHAIR'S SIGNING (NAME FORMS BUILD 2)
+
+Nothing yet: units 4a to 4d-i move no stored string over the 864 births.
+
+## THE CLOSE (NAME FORMS BUILD 2)
+
+CLOSED AT ITS LINE after 4d-i, by its own estimate of about 290,000 against 350,000: 4d-ii whole (the rows, the moved
+goldens named old beside new for ten people a tier, the authored words searched one by one) would cross it. The record
+read at `5d2209f8fc49` (N-25 the newest; its point 10 accepts the cut of unit 4; no entry newer than seating rules a row
+of this lane's beyond N-21).
+
+## RESUME PLAN (NAME FORMS BUILD 2's, current: a successor starts here alone)
+
+Units 1 to 3 and 4a, 4b with 4c, and 4d-i are pushed. Read COMMON, your start file, this STATE whole, and the chair's
+entries N-18, N-19 point 8, N-20 points 2 to 6, 9 and 14, N-21, N-25 point 10 and every newer entry naming this lane.
+SCRATCH IS LOST: remake (1) a clean base worktree OUTSIDE the repository at the lane's head, `node_modules` linked;
+(2) a births tool: the banked 720 (`censusPlan('r2')` and `configOf` from `tests/components/pageCensusWalk.shared.mjs`,
+`birthConfig`, `DEFAULT_CONFIG`, after `loadGenerationLawPayloads`) and fresh births `nf-<culture>-<size>-<i>` (the
+culture set in the config), each through `generateSettlementPipeline(cfg, null, { seed, customContent: {} })`, one line
+a birth: every string of the record by sorted path, their digest, and the cast (id, name, gender, title, house key,
+kind, veil). 864 births (the 720 and two fresh a tier for each of the twelve culture keys) take about two minutes.
+
+1. 4d-ii, THE GERMANIC-INSPIRED ROWS, as data: `NAME_FORM_ROWS.germanic` in `src/data/people/nameFormRows.js`, its pools
+   in a file of its own beside it. The maker and its wiring are built and proved; the row takes the shape of
+   `tests/generators/people/nameFormFixture.js` (forms: alone, tradeOwn, tradeInherited, father, origin, dwelling,
+   nickname, house, sovereign, office; standings: sovereign, noble, servant, high, bishop, middling, country):
+   - WEIGHTS as the measure tables them: middling 15/30/15/15/10/15 (own trade, inherited trade, father, origin,
+     dwelling, nickname); countryfolk 30 own trade, 30 father, 20 dwelling, 20 nickname; noble all house; the lord's
+     servants 25 house, 75 office; the high as middling with a quarter house in a city or a metropolis only; THE BISHOP
+     three in four house (N-21 point 3 (b)).
+   - ONE NAME ALONE: thorp and hamlet a half, village a third, TOWN ONE IN TEN, CITY AND METROPOLIS ONE IN TWENTY (N-21
+     point 3 (a)); the guard: under four letters, and Pilgrim, Bard, Pall, Mist, Rind, Honor (N-20 point 9 (e)).
+   - THE SOVEREIGN (N-20 point 14 (a)): the given name alone under the title, no seat; a number for half the kings
+     (II to V), none for a queen. THE WOMAN'S "-in" at every tier on the trade's, origin's, nickname's and office's
+     byname, three in ten (N-20 point 14 (b)); kin share the stem. Not built: the genitive "-s", the Low German "-sche".
+   - THE MARK: "the Younger" one man in twenty of the middling and the noble; "the Elder" one in fifty where the age
+     reads sixties or seventies (N-21 point 3 (c)).
+   - POOLS: the inherited trades are today's list's trade or office kind (NAME FORMS MEASURE 1's `nf-read.mjs` KINDS);
+     its 27 nicknames; its 8 dwellings; the men's list as fathers ("-s" for half, never after s, x or z); offices the
+     steward "Meyer", the reeve "Schulz"; seats: the culture's `settlementPrefixes` with -burg, -stein, -berg, -eck,
+     -fels; origins: the prefixes with burg, heim, dorf, hausen, feld, hof, bach, thal, furt, brunn, berg, hain, holz,
+     grund, and "-er". Graf, Prinz, Kaiser, Ritter, Kauf, Voll, Neu, Treue leave the pools; GOLDSTEIN AND ROSENFELD
+     LEAVE EVERY POOL AND GO TO NONE (N-21 point 3 (d)); Eisenberg and Steinberg are seats by the rule.
+   - THE TRADE NAMES BY FACE (authored, a proposal; this seat's draft for the successor to search and finish): miller
+     Müller; smith and master smith Schmidt; master baker Becker; master butcher Metzger; carpenter and master carpenter
+     Zimmermann; tanner and master tanner Gerber; master weaver Weber; brewer Brauer; brickmaker Ziegler; cobbler
+     Schuster; cooper Böttcher; dyer Färber; fuller Walker; potter Töpfer; ropemaker Seiler; sawyer Säger; tailor
+     Schneider; woodcarver Schnitzer; glassmaker Glaser; vintner Winzer; thatcher Decker; maltster Mälzer; bowyer Bogner;
+     scribe Schreiber; head shepherd Schäfer; beekeeper Zeidler; wildfowler Vogler; collier Köhler; ferryman Fährmann;
+     fishmonger and master fishmonger Fischer; master furrier Kürschner; innkeeper, tavern keeper and coaching-inn keeper
+     Wirth; bath-keeper Bader; toll-keeper and customs collector Zöllner; mint master Münzer; master of the hunt Jäger;
+     carriers' master Fuhrmann; barge master Schiffer; quarry master Steinbrecher; salt master Salzer. No word for a
+     criminal's, a slaver's, a lender's or a horse-dealer's face. EVERY WORD SEARCHED for a modern derogatory sense first
+     (N-25 point 9: at most 200 searches a turn), STATE saying how; one table to the chair with the push. FOR THE
+     CULTURES' LANE, not this one: "Pfaff" in today's nickname pool carries a modern disparaging sense for a priest.
+   - RED FIRST BY THE GUARANTEE before the rows are offered: 4d-i's three readers stand; run the readers' files of step 1
+     on made names; anything else a form breaks, red first, its particulars for a served page by message alone.
+   - WHAT MOVES, NAMED, NEVER SIGNED: `generatorGoldenMaster`, the goal hashes, `dossierProseManifest` and the pins of
+     (1f), each red by file with its count, old beside new for ten people a tier, in the push message and in STATE under
+     FOR THE CHAIR'S SIGNING. Prove: the shares by standing and tier against the row; no house's form outside the ruled
+     standings; no man's form on a woman; no whole name twice in a town; the name reads back; the other cultures and the
+     blend byte for byte (their births' digests equal).
+2. UNIT 5, the five others one a commit (Norse, Celtic, Slavic, Latin, Greek), as the measure words each and N-18, N-19
+   and the newest entry amend it (N-23 point 4 rules the Latin-inspired rows anew, one Rome; N-25 point 4 amends the
+   Norse-inspired). Read the chair's newest entry for each culture first. A particle new to the reader joins
+   `nameForms.js` as data.
+3. UNIT 6, kin (NF-5), the successor (`domain/worldPulse/successorNpc.js`, its one-word list) and the stand-in (wired in
+   4b; its forms land with the rows), the blend (NF-7), each a commit.

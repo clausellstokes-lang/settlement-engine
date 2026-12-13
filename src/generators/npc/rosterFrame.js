@@ -39,7 +39,7 @@ export function rosterFramer(rosterNames) {
   /** @param {string} text @returns {string} */
   const mask = (text) => {
     let acc = text;
-    for (const nm of rosterNames) acc = acc.split(/** @type {string} */ (nm)).join('@');
+    for (const nm of rosterNames) acc = acc.replace(asName(/** @type {string} */ (nm)), '@'); // NAME FORMS BUILD 2 (N-20 point 9 (b)): a name where it stands as a name, never inside a word
     return acc.trim();
   };
   if (!rosterNames.every((nm) => typeof nm === 'string')) return (t) => mask(String(t ?? ''));
@@ -56,3 +56,6 @@ export function rosterFramer(rosterNames) {
     return frame;
   };
 }
+
+/** A name where it stands as a name: no letter or digit on either side (NAME FORMS BUILD 2: one name alone, "Otto", is never masked out of "Ottoman"). */
+const asName = (/** @type {string} */ nm) => new RegExp(`(?<![\\p{L}\\p{N}])${nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'gu');

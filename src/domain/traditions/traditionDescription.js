@@ -244,7 +244,7 @@ export function holdsAName(eventName, names) {
   /** @param {string} s @returns {string[]} */
   const wordsOf = (s) => s.toUpperCase().toLowerCase().replace(/[\u2019\u02BC]/g, "'").match(/[\p{L}']+/gu) || [];
   const held = [...new Set(names.flatMap(wordsOf).map((w) => w.replace(/^'+|'+$/g, '').replace(/'s$/, '').replace(/'/g, '')))]
-    .filter((w) => w && !HELD_NAME_STOP_WORDS.includes(w));
+    .filter((w) => w && !HELD_NAME_STOP_WORDS.includes(w) && !NAME_PARTICLE_WORDS.has(w)); // NAME FORMS BUILD 2: a particle of the table of forms is no name's own word
   const words = wordsOf(eventName).map((w) => w.replace(/'/g, ''));
   if (words.some((w) => held.some((h) => w.startsWith(h)))) return true;
   const text = eventName.toLowerCase();
@@ -635,3 +635,4 @@ function compose(recIn, settlementIn, audience, taken) {
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-40 N5): the one print door; at the end of the file, so no cited line moves
 import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the presider's title in a town of the five
+import { NAME_PART_DECLARATIONS } from '../../data/people/nameForms.js'; /** NAME FORMS BUILD 2 (N-20 point 9 (b)): the particles of the table of forms ("von", "mac", "son of"), word by word; at the end, so no cited line moves */ const NAME_PARTICLE_WORDS = new Set(Object.values(NAME_PART_DECLARATIONS).flatMap((row) => (row.particles || []).flatMap((p) => p.words.toLowerCase().split(' '))));
