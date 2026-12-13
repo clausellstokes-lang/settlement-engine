@@ -833,3 +833,125 @@ ledger line and 18's failed read reach without it); NO 3 (6, 15, N2). No STOP: n
 
 DOORS 25 BUILT: UNIT 1's measure at dea62b464, UNIT 1 at 4af42013b, UNIT 2's table in the commit that carries this
 line (pushed with the hooks). No source file changed in either unit. No pull request. Closed 03:55 UTC, 2026-12-09.
+
+# DOORS 26
+
+STATE: base `git rev-parse HEAD` = 32e27953b207cbc64fe6267f34476818f3d6e185 at seating (the lane's tip read by name; the
+container's checkout stood there, no local change). Start file `START-DOORS-26.txt` on `lane/chair-2026-11-08` (its
+sha256 26672db1...e9e3 matched), with the nineteenth chair's seating message; COMMON-NINETEENTH binds. No pull request.
+Time labels `date -u`: began 15:32 UTC, 2026-12-13. Close whole by 17:45 UTC (the seating message, point 10).
+
+## UNIT 0: THE TABLE MADE WHOLE (words and measures only; nothing built in the product)
+
+THE GUARANTEE, in the reader's words: THE TABLE LISTS EVERY SENTENCE A PERSON CAN MEET, REACHED WHILE ITS DOOR IS
+CLOSED, THAT NAMES OR PROMISES A CLOSED THING, MARKED OR NOT. It is DOORS 25's table of 31 (its words, doors, reaches,
+classes and paths as DOORS 25 wrote them, read again by AMENDS CHECK 3 as matching word for word) with the reader's
+eleven places U1 to U11 joined, and one column more, THE RULING (E-51 point 5 and the start file). "TO BUILD, unit n"
+is the ruling at this push; each becomes "BUILT, unit n, <sha>" or a named stop as the units land.
+
+### THE THREE MEASURES (taken before anything is built)
+
+HOW: one scratch probe of this seat (a test file run by name in jsdom and then removed from the tree, never committed;
+it stays in this seat's scratchpad), the registry not doubled (all four doors closed: the probe asserted the Realm
+and custom content closed), the REAL store slice (`createSettlementSlice`) over the companion stub the lane's own store
+tests use, the REAL generator, the REAL components.
+
+(a) THE REACH, BY RENDER, of rows 9, 10, 13, 14 and U4:
+
+| row | the state built | what rendered | reach |
+|---|---|---|---|
+| 9 | a campaign folder "Trade Belt" of two canon towns (a grain exporter and a grain importer); the regional graph derived from them, its four channels confirmed (the folder's own "confirm" control calls the same store action, `setRegionalChannelStatus`, which asks no door); the supplier hydrated; `applyEvent` CUT_TRADE_ROUTE (an event of the open composer's registry) | one impact queued on the importer, severity 0.56, `delayTicks` 1; the Library folder's summary (`RegionalGraphSummary`) printed "· matures in" and its button's spoken name and tip "Delayed: matures in 1 tick; advance the realm to apply". A second event (a mild famine stressor) queued none | YES, with no data from before the doors closed: the code path is the store's own and asks no door. Not run end to end in a browser; which tier the composer and the folder need was not measured |
+| 10 | a town made by the real generator, its Rumors tab rendered, owner view and player view | "Available at launch"; "What Breitenturm has heard from the rest of the realm, true or not, as the news reaches it."; owner view adds "Beside each telling, what the DM knows to be true." | YES (the tab is always in the strip, `OutputContainer.jsx:565`) |
+| U4 | the same town, its War tab | "Available at launch"; "From here you raise Breitenturm's troops, send them out, call them home, and read what they report back." | YES |
+| 13 | the Library toolbar in its full face (`minimal` false, which `SettlementsPanel.jsx:788` sets at five saves), "Filters" pressed | chips "Pending edits", "Has neighbours", "At war", "Has deity", "In crisis"; tips "Show settlements under siege or besieging a neighbour.", "Show settlements with a patron deity." | YES at five saves (so not a free account, which caps at three) |
+| 14 | `saveMomentReason(3, 3)` (the save that brings a three-cap library to three) and the moment it opens, the card rendered | "third_save"; the card prints "You're building a campaign." and "Wanderer caps at 3 saves. Cartographer unlocks unlimited saves, the neighbour network, and full export.", with "See Cartographer", "Available at launch" and "Not now" | YES for a free account's third save |
+
+No row's reach is contradicted: NO STOP. Row 9 is reached with no older data, so unit 2 (f) is built (the start file).
+
+(b) WHETHER ANY OPEN ROAD GIVES A TOWN A PATRON DEITY while the Realm and custom content are closed: NONE FOUND.
+- BY RUN: 154 towns made through the store's own `generateSettlement`, every type Create offers (thorp, hamlet, village,
+  town, city, metropolis, random) by every one of the eleven cultures, the terrains in turn, each once with a plain
+  config and once with a stored config that carries a patron (`primaryDeityRef`, `primaryDeitySnapshot` and a cult, as
+  the Place in Region card or "Apply Saved Configuration" can leave one). 0 errors; the made town's
+  `config.primaryDeitySnapshot` was empty in all 154, its `primaryDeityRef` empty in all 154, and the patron's name was
+  nowhere in any made town. The made town is what the save takes; a save itself was not driven.
+- BY SOURCE, every writer of the snapshot: the birth drops it while custom content is closed
+  (`settlementGenerateAction.js`, `customContentMayDraw`); the store's assign and impose return nothing while it is
+  closed (`settlementDeityHelpers.js`); the composer's deity field is withheld (`EventComposerDeityField.jsx`); the
+  Deity panel reads the door (`DeityAssignmentPanel.jsx`); the gallery import scrubs it (`importScrub.js`); the
+  remaining writers are the world pulse's (`latentPantheon.js`, `applyWorldPulse.js`), which only the Realm runs. An
+  account import of an export file holding a patron is data from before the doors closed.
+- SO: the Library's "Has deity" and the Gallery's "Has patron deity" are withheld (unit 2 (c)), as ruled.
+
+(c) THE LIBRARY'S "HAS NEIGHBOURS": AN OPEN ROAD MAKES A NEIGHBOUR. A saved town's page carries "Link a Neighbouring
+Settlement"; its card (`SettlementDetailLinkNeighbourCard.jsx`) withholds only "Charter a road" while the Realm is
+closed, and renders "Link as Neighbour" with the other saves to pick (RENDERED: "Link as Neighbour", "Beta",
+"village"); the link writes `neighbourNetwork` (`SettlementsPanel.jsx` `handleLink`), which the chip reads. So "Has
+neighbours" STAYS, by the start file's rule.
+
+### THE TABLE, WITH THE RULING
+
+Doors: R the Realm; CC custom content; SH shared maps and campaigns. Reach: YES, OLDER (only with data from before the
+doors closed), NO. Paths as DOORS 25 and the reader gave them.
+
+| # | where a person meets it | the sentence, word for word | door; reach | class | path | THE RULING |
+|---|---|---|---|---|---|---|
+| 1 | The Guide, Reference, Navigation: the DM Screen's row | "At-the-table view of whatever you have open: the Chronicler's Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. Open the DM Screen." | R; YES | PLAIN | `HowToUse.jsx:461` | TO BUILD, unit 2 (a) |
+| 2 | Account, Data and privacy, "Export my data" | "Download your saved settlements, campaigns, private custom content, received messages, and consent history as JSON. Very large service histories arrive in a second, export-only file so the account file stays safe to import." | CC; YES | PLAIN | `AccountDataPrivacySection.jsx:569` | LEFT: a true report of what the export file carries |
+| 3 | Account, the import's preview after choosing a file | "This file holds {n} settlement(s) and {n} campaign(s) and {n} custom-content definition(s)." and "Full ledger: {n} immutable revision(s), {n} archived definition(s), {n} pack(s) ({n} version(s)), and {n} environment revision(s)." | CC; OLDER (the ledger line with zeros on any current export) | PLAIN | `AccountDataPrivacySection.jsx:458-471` | LEFT: a true report of what the file holds. Of note, not words, NOT BUILT, NAMED: the preview counts what the import then refuses |
+| 4 | The Guide, the index, under "The living world" | "The premium layer: how a whole region keeps moving between sessions." | R; YES | SELLING | `HowToUse.jsx:112` | TO BUILD, unit 2 (h) |
+| 5 | Search results and link previews | "How to use SettlementForge, from a first town to the living world, with a reference and the common questions." / "Browse settlements and realms shared by the SettlementForge community." / "Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running." | R, SH; YES | SEARCH | `src/lib/seo.js:89,91,33` | TO BUILD, unit 2 (j) |
+| 6 | The settlement editor's register (staff only) | "On the map" / "A settlement on the map" | R; NO for any customer | PLAIN | `en.js:2012`; `DecreeRegistryPage.jsx:162` | LEFT: a page only staff reach; it names no closed thing |
+| 7 | Every saved town's page, the five-step band | step 4 "In the Realm", its tip "Living in the Realm." | R; YES | PLAIN | `en.js:1428,1435` via `LifecycleSpine.jsx:113-114` | TO BUILD, unit 2 (e), only if its two measures allow |
+| 8 | Any dossier's Institutions tab, the ? help | "Each house: what it is, who it backs, what it offers. The badge says who put it here: you, the living world, or a dependency." | R; YES | PLAIN | `sectionHelp.js:30` via `InstitutionsTab.jsx:407` | TO BUILD, unit 2 (b) |
+| 9 | A saved town's "Regional Causality"; the Library folder's summary | "{source} · {goods} · {n}% · matures in {n} tick(s) (advance the realm to apply)"; the spoken name "Delayed: matures in {n} tick(s); advance the realm to apply" | R; YES (measure (a)) | PLAIN | `RegionalImpactInbox.jsx:155,166`, `RegionalGraphSummary.jsx:227` | TO BUILD, unit 2 (f); and one sentence to the chair: that a delayed impact is shown at all while nothing can mature it is what the page does, not its words |
+| 10 | Any dossier's Rumors tab, with no rumor ledger | "What {name} has heard from the rest of the realm, true or not, as the news reaches it." (owner view adds " Beside each telling, what the DM knows to be true."), under the pill "Available at launch" | R; YES (measure (a)) | PLAIN | `RumorsTab.jsx:189` | TO BUILD, unit 1 |
+| 11 | The Compendium's Living World page, its title and description for a search | "The systems that wake once a campaign advances: the causal substrate, pressures, the world pulse, the war layer, and the living pantheon. Opt-in, off by default." | R; YES | SEARCH | `seoCompendium.js:131` | LEFT: it says what its reference page holds |
+| 12 | The Gallery's hubs "Settlements at War" and "The Most Alive Worlds", the blurbs | "Public settlements published from campaigns whose realms are at war: sieges underway, trade wars flipped." / "Settlements from the most deeply simulated campaigns: ranked by lived world-time and pulse history, not clicks." | R; YES | PLAIN | `galleryHubs.js:57,64` | LEFT: published, stored data |
+| 13 | The Library's filters, at five or more saves | chips "At war" (tip "Show settlements under siege or besieging a neighbour.") and "Has deity" (tip "Show settlements with a patron deity.") | R; CC; YES (measure (a)) | PLAIN | `LibraryToolbar.jsx:232-233` | TO BUILD, unit 2 (c): "At war" withheld while R is closed; "Has deity" withheld while R and CC are closed (measure (b) found no open road) |
+| 14 | A card after a free account's third save | "You're building a campaign." / "Wanderer caps at 3 saves. Cartographer unlocks unlimited saves, the neighbour network, and full export." | R; YES (measure (a)) | SELLING | `en.js:1503` via `PricingMomentCard.jsx` | TO BUILD, unit 2 (i) |
+| 15 | A campaign folder's World Book, a PDF | chapter "THE REALM MAP"; "No settlements are bound into a realm yet." | R; NO for a customer before launch | EXPORT | `generateWorldBook.js:399,402` | NOT BUILT, NAMED: every export is owed a reading of its own (EXPORTS CHECK 1 reads it on its own lane) |
+| 16 | The Terms, "The service" | "SettlementForge is a tool for game masters that generates tabletop-RPG settlements from a constraint-based simulation and, optionally, runs them forward as a living world. ..." | R; YES | LEGAL | `TermsPage.jsx:52-54` | THE OWNER'S HANDS: legal text is changed by no seat |
+| 17 | The public roadmap, under "Building" | "A world that runs while you are away" / "Advance time and the region keeps going. ..."; "Share a world, keep your secrets" / "Publish a world to the gallery as a player-safe view. ..." | R; SH; YES | PLAIN | `roadmapLedger.js:56-66` | LEFT: the roadmap's own "Building" says neither is here |
+| 18 | Account, "Shared maps and campaigns" | "Shared maps and campaigns"; "It cannot be shared again while sharing is under development."; "Could not load your shared maps." | SH; OLDER, or YES on a failed read | ALREADY MARKED | `copy/accountShares.js:8-35` | ALREADY MARKED, listed only |
+| 19 | Account, import, a malformed file | "This file's custom content is not in the expected shape." and five siblings | CC; YES with a malformed file | PLAIN | `accountImport.js:197,209-238` | LEFT: a true report. Of note, not words, NOT BUILT, NAMED: a malformed custom content block refuses a whole file |
+| 20a | Library, a campaign folder's strip | tip "In-world clock. One tick is one week; a year is 52 weeks." over "{season} · Year {n} · week {n} of 52"; tip "Active sieges in the realm" over "{n} siege(s)" | R; OLDER | PLAIN | `RealmStrip.jsx:152-160` | NOT BUILT, NAMED: reached only with older data; right the day the Realm opens |
+| 20b | the same strip | tip "Committed member changes whose regional effects apply on the next Advance." over "{n} settlement(s) will change on the next Advance" | R; OLDER | PLAIN | `RealmStrip.jsx:191-193` | NOT BUILT, NAMED (as 20a) |
+| 20c | A saved town's page, the phase badge | "Clock-bound", tip "On the world-map clock. Reset is at the map level (undo a World Pulse). The settlement can't be individually reset to draft." | R; OLDER | PLAIN | `PhaseBadge.jsx:121` | NOT BUILT, NAMED (as 20a) |
+| 20d | A saved town's page, the timeline | "On the world-map clock. Events resolve together at each World Pulse, and undo lives at the map level ("Undo last advance")." | R; OLDER | PLAIN | `Timeline.jsx:75` | NOT BUILT, NAMED (as 20a) |
+| 20e | A saved town's page, queued orders | "Queued for next World Pulse"; "These resolve simultaneously with every settlement when the world map advances time." | R; OLDER | PLAIN | `PendingIntentions.jsx:91,151` | NOT BUILT, NAMED (as 20a) |
+| 20f | The event composer, a clock-bound town | "Clock-bound campaign: applying this change stages it for the next World Pulse. Any preview uses the settlement as it stands now; ..." | R; OLDER | PLAIN | `eventComposer/PreviewPanel.jsx:15` | NOT BUILT, NAMED (as 20a) |
+| 20g | The Faith tab, a stored pantheon, while it loads | "Opening the realm pantheon…" | R; OLDER | PLAIN | `FaithTab.jsx:163` | NOT BUILT, NAMED (as 20a) |
+| 20h | The Institutions tab, a house the living world grew | badge "WORLD", tip "Grown by the living world. {reason}" | R; OLDER | PLAIN | `InstitutionsTab.jsx:95` | NOT BUILT, NAMED (as 20a) |
+| 20i | The Institutions tab, a house from custom content | tip "Your custom content" | CC; OLDER | PLAIN | `InstitutionsTab.jsx:291` | NOT BUILT, NAMED (as 20a) |
+| 20j | The Services tab, a custom service | the marker "custom content" | CC; OLDER | PLAIN | `ServicesTab.jsx:261` | NOT BUILT, NAMED (as 20a) |
+| N1 | The Guide, Reference, "Look it up in the Compendium" | "Living World" / "The simulation verbs, dials, and how a region moves." | R; YES | PLAIN | `HowToUse.jsx:352` | LEFT: it links an open reference section, as its section is ruled |
+| N2 | The card after canonizing a town | "You just made a town part of your campaign." / "Cartographer adds editing after generation, the living realm, and unlimited export. Everything else works the same on the free tier." | R; NO today | SELLING | `en.js:1474-1477` | TO BUILD, unit 2 (i), beside its sibling (same copy, same helper) |
+| U1 | About, What this Is (also where /about, /how-to and /compare/* land) | "Once a campaign advances, 16 live causal variables sit under every settlement (...) Above them ride 9 pressures (...) Advance time and they shift together: a war drains economic capacity, which lowers the settlement's strength, which feeds the drive back toward peace. That loop is why the war layer ends its own wars." | R; YES | PLAIN | `AboutManifesto.jsx:247-253` | TO BUILD, unit 2 (g) |
+| U2 | the same page, the comparisons | "What it does not do is move time forward or tell you why the place is the way it is. Draw the world there, then let SettlementForge simulate ..."; "... and it does not run time forward." | R; YES | PLAIN (borderline) | `CompareSection.jsx:63,71` | LEFT: it says what another tool does not do and promises nothing in its own words |
+| U3 | the Gallery, its filters | the filter "Has patron deity" (its label and spoken name) | R, CC; YES | PLAIN | `GallerySidebar.jsx:99` | TO BUILD, unit 2 (c) (measure (b) found no open road) |
+| U4 | any dossier's War tab, with no war read-model | "From here you raise {name}'s troops, send them out, call them home, and read what they report back.", under the pill "Available at launch" | R; YES (measure (a)) | PLAIN | `WarTab.jsx:118-128` | TO BUILD, unit 1 |
+| U5 | the Guide | "Custom items appear in the Settlement Editor catalog and sync to your account.": after the mark that ends the My Custom Content sentence | CC; YES | PLAIN | `HowToUse.jsx:499` | TO BUILD, unit 2 (d) |
+| U6 | the Library's campaign strip, beside 20a and 20b | tip "Dominant faith: {name} ({tier})" over "{name} · {tier}"; tip "Wizard News recency" over "News this week" / "News {n} week(s) ago"; tip "Festivals whose window opens later this season (from the world's traditions)." over the almanac line | R; OLDER | PLAIN | `RealmStrip.jsx:167-169,174-179,185-186` | NOT BUILT, NAMED (as 20a) |
+| U7 | the landing, "THE REALM" section | "THE REALM" / "CARTOGRAPHER" [mark] / "Make it canon. Then let the world happen to it." [mark] / ... / the demo "ADVANCE TIME · WEEK 12", "REALM CLOCK", "Advance time", "Beside it, the region: what the neighbours did while Cnocby was busy." | R, CC; YES | ALREADY MARKED (and SELLING) | `src/copy/landing.js:171-226` | ALREADY MARKED, listed only |
+| U8 | the landing, the Cartographer card | "Unlimited saves, unlimited exports, and gallery import. The living simulation: the Realm, wars that end themselves, and custom content." [mark] | R, CC; YES | ALREADY MARKED, SELLING | `src/copy/landing.js:288` | ALREADY MARKED, listed only |
+| U9 | Pricing, each with its mark | "Advance time and the region runs for years"; "The self-ending war layer: sieges, coalitions, conquest"; "The living pantheon: deities contest converts and rise"; "Custom content"; "Set a realm to living, ..."; "Compile homebrew content"; "Construct a realm from intent"; "The living Realm (advance time, neighbours)" | R, CC; YES | ALREADY MARKED, SELLING | `src/copy/en.js:695-697`; `src/copy/pricingPage.js:33,102,142,145` | ALREADY MARKED, listed only |
+| U10 | the Gallery's two hubs | the titles "Settlements at War", "The Most Alive Worlds" and their head lines | R; YES | PLAIN (SEARCH for the head lines) | `src/lib/galleryHubs.js:56,63` | LEFT: published data, as row 12 |
+| U11 | the Library's notes | "Every realm here began exactly where yours does now."; "... the realm rewards a keeper who lets places touch." | R; YES | PLAIN (borderline) | `src/copy/en.js:928,937` | LEFT: the word is the shelf's own voice and names no feature |
+
+Beside the table, measure (c)'s chip: the Library's "Has neighbours" (tip "Show settlements linked to a neighbour."),
+`LibraryToolbar.jsx:231`: LEFT, an open road makes a neighbour.
+
+### THE COUNTS (made again; each sums)
+
+42 entries (31 + U1 to U11; row 20 counted by its ten sites).
+- BY CLASS: PLAIN 31 (23 + U1, U2, U3, U4, U5, U6, U10, U11) + SELLING 3 (4, 14, N2) + SEARCH 2 (5, 11) + LEGAL 1 (16)
+  + EXPORT 1 (15) + ALREADY MARKED 4 (18, U7, U8, U9) = 42.
+- BY REACH: YES 26 (DOORS 25's 16 + U1, U2, U3, U4, U5, U7, U8, U9, U10, U11) + OLDER 13 (DOORS 25's 12 + U6) + NO 3
+  (6, 15, N2) = 42. Measure (a) moved no row: 9, 10, 13 and 14 stand YES, now by render.
+- BY RULING: TO BUILD 14 (1, 4, 5, 7, 8, 9, 10, 13, 14, N2, U1, U3, U4, U5) + LEFT 11 (2, 3, 6, 11, 12, 17, 19, N1,
+  U2, U10, U11) + NOT BUILT, NAMED 12 (15, 20a to 20j, U6) + THE OWNER'S HANDS 1 (16) + ALREADY MARKED 4 (18, U7, U8,
+  U9) = 42. Rows 3 and 19 also carry the two things that are not words, NOT BUILT, NAMED.
+
+OF NOTE, FOUND BY THE MEASURE, NOT RULED HERE: row 14's card, as rendered, also wears "Available at launch" beside its
+button; it is the card's own launch idiom, not a sentence of the table.
