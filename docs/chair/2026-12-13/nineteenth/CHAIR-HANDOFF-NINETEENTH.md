@@ -7323,3 +7323,21 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 7. FOR THE JOIN'S NEXT CURES (JOIN CURES 2, briefed when the joiner's runs give its table; a new lane cut at the
     joiner's tip then): 6 bare negatives (4 in the houses' files, 2 in the people's); the two registers' rows of point
     2; the two meetings' reds, measured first.
+
+- **N-75 TWO BUILDERS BRIEFED AHEAD OF NEED: TABS BUILD 4 AND SERVER-VEIL 27 (written 19:43 UTC on 2026-12-13).**
+  - 1. TABS BUILD 4, `prompts/START-TABS-BUILD-4.txt`, by pointer and by guarantee, for the close of the tabs' third
+    reader. Unit 8: V11 FIND 1, under N-16's guarantee. Unit 9: THE V7 FIND, under N-17 point 4's. Unit 10: V11 FIND
+    2, ITS GUARANTEE WORDED HERE: "ON A READER'S PAGE WHAT STANDS OPEN WHEN THE PAGE OPENS IS THE PAGE'S OWN CHOICE,
+    AND AFTER THAT THE READER'S, WHATEVER THE APP'S OWN STORE HOLDS." Unit 11, no product line and no assertion moved:
+    the comments that still word the old print, and one sentence of STATE. Each cure red first, the maker's own page
+    the control, on which nothing moves. A unit 12 exists only as a newer entry names it.
+  - 2. SERVER-VEIL 27, `prompts/START-SERVER-VEIL-27.txt`, by pointer and by guarantee, for the close of the veil's
+    seventh reader. Row (1), H3: THE ARM IS WIDENED, NOT THE PRODUCT: red under each of the reader's plants, green on
+    the lane's tip; a widened arm that is red with no plant in is a find and a STOP. Row (2): every further row the
+    reader's close leaves, as a newer entry names it. Row (3): the proofs and the owner's table.
+  - 3. EACH IS SEATED ONCE, IN ITS READER'S PLACE, AT THAT READER'S CLOSE, its particulars typed after point 10 of its
+    seating message from the reader's own messages and written to no file. Each lane joins only after its builder's
+    work is read again.
+  - 4. A PLACE THAT FREES BESIDE THOSE (JOIN CURES 1's at its close, until the joiner's runs give JOIN CURES 2 its
+    table) goes to SIGNIN 18 first, whose third unit is of a security class, then to ENGINE-CURE 19, then to DOORS 28:
+    N-68 point 4's order among the three is refined so.
