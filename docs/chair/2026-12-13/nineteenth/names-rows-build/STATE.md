@@ -905,3 +905,27 @@ proposed twin for each, old beside new. Nothing prints until ruled. Pushed with 
 - THE ROLE WORDS AND THE HONORIFIC CELLS TRAVEL TOGETHER (N-45 point 4): in the Mesoamerican-inspired the role words print
   "the head priest" and "the head priestess" on this lane; the honorific cells "Head Priest" and "Head Priestess" are
   the cultures' lane's. The join takes both, so that no card prints the one beside the other's old word ("Head Monk").
+
+## UNIT 4, THE SIX'S COLUMNS IN THE RULED TABLE (16:01 to 16:08 UTC)
+
+`cff1b7bb1`: every catalogue name has a cell in each of the six (`CELL_CULTURES`), every one waiting (`NOT_YET_BUILT` holds
+the six). SOURCES: HOUSE NAMES MEASURE 5's `TABLE-2.tsv` at `59659c914610` (Latin, Greek, Slavic) and HOUSE NAMES MEASURE
+4's at `189d737e49bc` (Norse, Celtic, Germanic), the `rule` column to the kind and `proposed_shown` to the name; matched
+name for name against HOUSE NAMES CHECK 2's six sections (`REPORT.md` on `lane/house-names-check-2026-12-13`), which
+added the check's earlier amendments ("Sewers" in all six, N-25 point 7 (e); the Slavic-inspired three of N-25 point 5
+(b); the Norse-inspired "Skalds' school", N-23 point 2 (d)); then the entries: Greek "Guest house" (N-38 point 3 (b));
+Norse "Earthen ramparts", "Labour house" (N-38 point 3 (c)), "Chieftain and assembly" (N-42 point 6 (c), thin by N-43
+point 3 (b)), "Freemen's assembly" kept (N-42 point 6 (d)); Celtic and Germanic "Labour house" (N-39 point 4 (a), (b));
+Germanic "Merchants' hall", "Master-singers' school" (N-39 point 4 (b)); "Grove Circle" in five of the six (N-39 point 3
+(e)); N-43 point 9: Norse "Guest house", Celtic "Crossroads hostel", Latin and Greek "Copying house", "Poor house" in
+four. `SIX_RULED_BY` names each cell's entry. WAITING records the six's rows that will wait on their lines and the
+Germanic-inspired church's and manor's 13 held words. NEW and RULED cells: Latin 42, Greek 34, Norse 57, Celtic 55,
+Germanic 43, Slavic 32 (of them, as today's label: the temples' ladder where it prints as today, and the held words).
+
+THE TESTS reworded as A CULTURE WITH NO CELL PRINTS AS TODAY (`houseNameCellsWhole.test.js`, `houseNameRowsFive.test.js`);
+red on a planted Latin-inspired door cell (7 red) and role word (4 red), sha256 equal. Ten files 467 of 467. Nothing
+prints anew (no src file changed). NAMED FOR THE NAMES' BUILDER: the door's comment in `churchLinesElsewhere.js ::
+houseNameShownIn` still says the six print the label as today.
+
+FACES are not in this table (the five's faces live in `ROLE_WORDS_SHOWN` with their rows); the six's faces join with each
+culture's commit, from the same tables and entries (N-38 point 3; N-39 point 4; N-40 points 3 and 4; N-43 point 9).
