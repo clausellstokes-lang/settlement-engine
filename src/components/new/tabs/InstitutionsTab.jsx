@@ -51,7 +51,7 @@ import { computeChainSets } from '../tabHelpers';
 // The rows can shift with an economy event exactly as the Services tab's do, so the page carries
 // the same freshness note (economyReadModelCoverage: COVERED; chair ruling 5, 2026-10-30).
 import EconomyFreshnessNote from '../EconomyFreshnessNote.jsx';
-import { institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js'; import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js'; // U1b (3)
+import { institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js'; import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js'; // U1b (3)
 import { houseDescriptionLine } from '../../../domain/display/houseDescriptionLine.js';
 import { institutionProvenanceOf } from '../../../domain/provenance/rosterProvenance.js';
 import { isFabricInstitution } from '../../../data/institutionalCatalog.js';
@@ -358,7 +358,7 @@ export function InstitutionCard({ inst, category, label, services, sets, backs =
             const entity = serviceEntityOf(svc);
             return (
               <span key={`${entity.id}-${j}`} data-testid="institution-service" style={{ fontSize: FS['12.5'] }}>
-                <EntityLink id={entityIdFor('service', entity)} type="service" fallback={institutionHouseLabel(svc.name)} style={{ color: swatch.inkMag, fontWeight: 600 }} />
+                <EntityLink id={entityIdFor('service', entity)} type="service" fallback={institutionHouseLabelShownIn(svc.name, /** @type {never} */ (settlement))} style={{ color: swatch.inkMag, fontWeight: 600 }} />
                 {(serviceStoppedBy?.get(svc) || (serviceShortBy?.get(svc) && !isVentureMark(serviceShortBy.get(svc)))) && <span data-testid="institution-service-stopped" style={{ color: MUTED, fontStyle: 'italic' }}> ({[serviceStoppedBy?.get(svc) ? STOPPED_WORD[serviceStoppedBy.get(svc)] : null, serviceShortBy?.get(svc) && !isVentureMark(serviceShortBy.get(svc)) ? SHORT_WORD : null].filter(Boolean).join(', ')})</span>}
               </span>
             );
