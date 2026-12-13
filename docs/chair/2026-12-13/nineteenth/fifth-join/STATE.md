@@ -98,6 +98,10 @@ The 21 without a twin:
    resolution worded by the chair (read the record's entries newer than 19:33 UTC that name the join).
 4. NEXT: the doors' at `bda96c8b2d840c705cd473fd6713cfb075d04708` (clean by `git merge-tree`); the frame's again on the
    chair's word; the lane of the join's cures only at a sha a later entry names; one set of runs after the last merge.
+5. THE CHAIR'S MESSAGE OF 19:27 UTC (N-73), read at 19:38 UTC: merge 3 held; merge 3's two new reds classed (the anchors, a
+   lane's defect for the join's next cures; `organicHousesTowns`, a meeting's red not classed yet); THE ONE SET OF RUNS
+   COVERS `tests/architecture/` AND SAYS SO IN ITS TABLE (JOIN CURES 1 found `factHomesLazy` 2 and `engineCoreLazyEdge` 2
+   red at `c1c205e7c6`); the join-cures lane is named by sha in a later entry when its seven units close.
 
 # FIFTH JOIN 1: STATE (kept current at every push)
 
