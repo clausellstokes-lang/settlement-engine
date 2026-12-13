@@ -89,6 +89,14 @@ git rev-parse HEAD at seating: 36259b3661a657ab26b1bccc259ce89345b03d94
   miller's stakes take a twin, NEW WORDS "The households who buy the flour would turn on the miller at once, and none of
   them would forgive it".
 - The message that sent it ends the turn (the start file's point 3).
+- THE CHAIR'S MESSAGE OF 12:56 UTC: K1 and K2 ACCEPTED (N-33 point 2 (b), (c)); K2's 12 golden rows wait in the goldens'
+  table. THE JOIN (N-35 (j)): this lane has changed NO line of `src/generators/computeActiveChains.js`. The table's K3
+  with K4 would touch, at `9452f109a`, these lines and no others: 302 (`if (matchedInsts.length === 0) return;`, the
+  gate: a `grain` chain whose matched houses are all withheld stands with none), 341 to 360 (`hasLocalMill`, the
+  external mill's toll and its note: no toll where the external mill is withheld), 369 (the outputs' filter: a good a
+  withheld house alone makes goes), and the function's signature at 174 (the withheld rows as a last argument). The
+  engine's lane moves the processor join (from line 59; `institutionMatchesProcessor` at 99) to a domain leaf; the lines
+  above lie outside that join, in the chains' own loop.
 
 ## RESUME PLAN (STAPLE BUILD 8, kept current at each push)
 
