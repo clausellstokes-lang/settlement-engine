@@ -929,3 +929,78 @@ houseNameShownIn` still says the six print the label as today.
 
 FACES are not in this table (the five's faces live in `ROLE_WORDS_SHOWN` with their rows); the six's faces join with each
 culture's commit, from the same tables and entries (N-38 point 3; N-39 point 4; N-40 points 3 and 4; N-43 point 9).
+
+## N-49 POINT 3, MY STOP RULED: THE ABBESS'S KEYS (read at 16:09 UTC, record `438b20126f`)
+
+`82160ecc2`: the binding's role-words branch binds a key to the houses whose face it is or whose face's holder form it is
+(`HOLDER_TITLE_FORMS`); the walker's test gains the arm (the two keys answered, the face as before, "the opera boss"
+refused). Red first 1; both walkers 65 of 65; plant (the clause out) both keys refused; sha256 equal; the hits outside
+the three files 5429 and 5429, digest `e310859953ddb71a` both; inside 0 and 0.
+
+`1f5249908`: "the abbess" and "the senior abbess" print "the head priestess" (was "the head nun") in the Mesoamerican-
+inspired. Red first 4; ten files 468 of 468; plant 2 red; sha256 equal. THE FIELD, `18b22ecaf` against `1f5249908`: 14
+lines in 3 Mesoamerican-inspired towns, 0 elsewhere both ways, each "the head nun" to "the head priestess", among them
+"<name>, the head priestess (Priests' school)". N-44 POINT 4 IS BUILT WHOLE on this lane; its honorific cells are the
+cultures' lane's (N-45 point 4).
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES ROWS BUILD 5)
+
+The record at `bd6e1bb872d3` (seating): N-44 point 4, N-45 points 3 to 6. At 15:58 UTC at `69419c7b33`: N-46 to N-48,
+nothing ruling this lane (N-48 point 6 records my base). At 16:09 UTC at `438b20126f`: N-49 point 3 (above).
+
+## THE FIGURES AT THE CLOSE (NAMES ROWS BUILD 5)
+
+The ten named files 468 of 468 (both walkers green, the waiting rows waiting). The push gates at each push: exit 0 (167,
+1113, 0 errors). The walker's hits outside the names' three files 5429, digest `e310859953ddb71a`; inside 0. THE FIELD,
+192 births, base `41a27bbe1109` against `1f5249908`: 500,519 lines; South-Asian-inspired 1137 in 64 towns, East-Asian
+278 in 12, Arabic 302 in 12, Mesoamerican 368 in 12, Steppe 172 in 7; the six 0. Reds at the base, 20 in 10 files,
+inherited and not this lane's (not run again).
+
+## FOR THE CHAIR'S SIGNING (NAMES ROWS BUILD 5)
+
+No golden, pin or stored figure moved. Test rules amended, each by the chair's ruling with its dated note: the binding
+(N-44 point 4 (b); N-49 point 3); the cells and rows tests' "the six print as today" reworded as A CULTURE WITH NO CELL
+PRINTS AS TODAY (START-NAMES-ROWS-BUILD-4 point 4), the property kept and red on a planted cell. Visible lines, old beside
+new, the owner's to strike: "Major monasteries" to "Major priests' schools" with its seven twins; "the head monk" to "the
+head priest" (the senior abbot); "the head priest" to "the head priestess" (a woman in the abbot's seats) and "the head
+nun" to "the head priestess" (the abbess, the senior abbess), all Mesoamerican-inspired.
+
+## RESUME PLAN (NAMES ROWS BUILD 5, written at the close, 16:24 UTC)
+
+PUSHED at the close: STEP 1; N-44 point 4 (b) (`2000ab494`, `67f1490e1`) and (c) whole (`18b22ecaf`, `82160ecc2`,
+`1f5249908`); the twins proposal (`TWINS-PROPOSAL.md`); unit 4, the six's columns (`cff1b7bb1`). The remote equals the
+head. Nothing is unpushed. A successor starts here alone:
+
+1. `npm ci`. Read COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-4 and -5 and your own, this STATE, and every chair entry newer
+   than N-49 that names this seat or lane (a ruling on `TWINS-PROPOSAL.md` above all: a signed twin is written under its
+   house's header, its row out of `WAITING`, in a commit of its own per culture). The ten named files: 468 of 468 at this
+   close. THE FIELD: `node mkplan.mjs > plan.json` (the 192 births: 42 `sa1r-<size>-<terrain>` south_asian over the six
+   sizes and the seven terrains of `TERRAIN_WEIGHTS`; 24 `sa1s-<crisis>-<size>` south_asian for famine, under_siege,
+   religious_conversion, plague_onset; 48 `sab-<culture>-<size>-<plains|coastal>` for arabic, east_asian, mesoamerican,
+   steppe; 6 `sab-germanic-<size>` on plains; 72 `nr4-<culture>-<size>-<plains|coastal>` for latin, greek, norse, celtic,
+   germanic, slavic; each row `{ seed, size, crisis?, over: { culture, terrainOverride } }`); render with
+   `docs/chair/2026-12-11/eighteenth/south-asian-build/tools/sab-render.mjs <plan> <out> 4` from a base worktree at
+   `41a27bbe1109` outside the repository (`node_modules` linked) and from the repository; compare every view of every seed
+   as a multiset of lines, both ways (about four minutes a render). The walker's hits: `scanTree(root, { keepAdmitted:
+   true })` of `tests/lint/presumedThings.shared.mjs`, split by the names' three files, sha256 of the sorted
+   `file|thing|text` lines joined by newlines, its first 16 hex.
+2. THE SIX'S ROWS, ONE CULTURE A COMMIT (START-NAMES-ROWS-BUILD-5 point 5), Latin-, Greek-, Norse-, Celtic-, Germanic-,
+   Slavic-inspired, each as the Steppe-inspired was built: take the culture out of `NOT_YET_BUILT`; its NEW and RULED
+   cells whose name is not today's label into `src/data/houseNamesByCulture.js` (the data file's column, `SIX_RULED_BY`
+   naming each cell's entry), save those in `WAITING`; the lines' twins from the measure's own tools
+   (`house-names-measure-5/tools/hn5-proposals.mjs` and `LINES-<culture>.md` at `59659c914610`;
+   `house-names-measure-4/LINES-2.tsv` at `189d737e49bc`), both cases of the first letter, each lengthened to its own
+   house's fragment where unit 3's test finds a reach, never a replacement that opens a word on `$1`; N-38 point 3 (b)'s
+   Greek arena twins as it words them; the faces (`houseRoleWordsByCulture.js` and `ROLE_WORDS_SHOWN`) from the same
+   tables as the entries amend them: the arms school's "the school's master" (not the Latin-inspired), the Greek "the
+   public physician" and "the guest-house keeper", the Norse "the chieftain" and "the lawspeaker" (the Freemen's
+   assembly's face), the Celtic "the hosteller" (the house that prints "Hostel" alone), the Germanic "the hall master",
+   "the song master", "the burgomaster" (the free city's), the Slavic "the mayor" (the free city's), "the relay keeper"
+   (N-43 point 9 (c)), "the bookseller", "the poor-house keeper"; `LINE_OLD_WORDS` for each built row; a row its lines
+   refuse waits ON ITS LINES, a row a walker refuses waits with its reason. The Germanic- and Slavic-inspired church's
+   and manor's words wait as held (in `WAITING` as HELD for the Germanic). "Druid Circle" prints "Grove Circle" in each
+   but the Celtic-inspired. Proof as the units above: red at the previous data, plants, the door's guarantee riding with
+   every row, the field old beside new with 0 lines moved in any other culture. The honorifics are not this lane's.
+3. THE PLAIN COLUMN (N-25 point 7), as BUILD 2's RESUME PLAN item 4 words it; a no-culture cell that needs the door is a
+   STOP.
+4. OPTIONAL FOLLOW-UP, named, not built: a twin test over every string literal under `src`.
