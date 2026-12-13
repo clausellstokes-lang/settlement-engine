@@ -2641,3 +2641,29 @@ service's recovery mark; the service answered from fixed data (`wireRecovery`, b
 | at 390 x 844: the same | RED (received `/create`) |
 | control: a member at /reset-password with no reset link's session goes on to /create, as today | green |
 | once the new password is set, the arrival ends as the forgot flow's does: the success line, then /signin with the pop-up in sign in and its line "Your password is set. Sign in with your new password.", no session left, one sign-out `POST ?scope=global` | RED (received `/create`) |
+The arm's commit is `021a4eeb1c` (pushed).
+
+### UNIT 1, THE CURE, GREEN (this commit)
+
+THE CHANGE, `src/AppViews.jsx` alone: one import (`hasActiveRecoveryFlow` from `./lib/supabase.js`, a module already in
+the eager closure through `src/lib/auth.js`), and in the effect that sends a member at a sign-in address on, before its
+last line, a comment of three lines and one line: at /reset-password with the recovery latch set, go on to
+/set-new-password (replacing the address) and stop. Nothing else of the effect moved. `src/lib/auth.js`, `src/lib/
+supabase.js` and `src/components/auth/SetNewPasswordPage.jsx` untouched; the latch stays in memory; nothing stored;
+nothing asked of the hosted sign-in service, no address added to its list. No word a visitor reads changed.
+| case (describe `SIGNIN 17 unit 1`) | base `c08b185b5` | arm `021a4eeb1` | cure | plant `out` (the line taken out) | plant `unasked` (the line without the latch's question) |
+|---|---|---|---|---|---|
+| the arrival at 1440 goes on to New password | (no arm) | RED (`/create`) | green | RED | green |
+| the arrival at 390 | (no arm) | RED (`/create`) | green | RED | green |
+| control: a member with no reset session goes on to /create | (no arm) | green | green | green | RED |
+| set, the arrival ends as the forgot flow's does | (no arm) | RED (`/create`) | green | RED | green |
+Each plant restored, `src/AppViews.jsx` sha256 `9b91b7f8...4749f2b` equal before and after. The describe ran green five
+times over (`--repeat-each 5`, 20 of 20): the client fires the recovery event on a zero-delay timer once the session is
+saved, while the store's tier waits on a profile read, so the latch is set before the effect runs (measured, not assumed).
+GATES BY NAME at this commit: the lane's browser arms whole (`e2e/signin-one-container.spec.js`,
+`e2e/signin-escape-and-new-password.spec.js`): **68 passed**; every test file that names `AppViews`,
+`hasActiveRecoveryFlow`, `SetNewPasswordPage` or `reset-password`, with `signinRoadsInPlace` (38 files run, one skipped
+file): 365 passed, 12 skipped, 2 failed, each the base's own: `phoneChromeFloor.census` (its 26 rows EQUAL line for line
+to the same census's on a scratch worktree of the base) and `sourceCitationIntegrity.walker` ARM 2 (its 26 rows EQUAL
+line for line to the base worktree's); `npx eslint` of the two files: clean; the type ratchet: OK (167, ceiling 167).
+No census row moved.

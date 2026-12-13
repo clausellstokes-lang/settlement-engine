@@ -24,6 +24,7 @@
 import { Suspense, useEffect } from 'react';
 import { navigatePath } from './hooks/useRoute.js';
 import { SIGNIN_ADDRESS_MODE } from './lib/routes.js';
+import { hasActiveRecoveryFlow } from './lib/supabase.js';
 import { IconsContext } from './components/primitives/IconsContext.js';
 import { MUTED, sans } from './components/theme.js';
 import HouseDevice from './components/brand/HouseDevice.jsx';
@@ -133,6 +134,10 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
   // them; /reset-password by the owner's word): to a safe `next`, or /create (navigatePath refuses an unsafe one).
   useEffect(() => {
     if (authLoading || authTier === 'anon' || !SIGNIN_ADDRESS_MODE[view]) return;
+    // THE ACCOUNT PAGE'S RESET MAIL IS ASKED FOR A NEW PASSWORD (SITE-PAGE SIGNIN 17; the owner's answer, the chair's
+    // E-48 point 8 (b)): that mail lands here carrying the reset link's own session, and the client's recovery latch
+    // (lib/supabase.js, in memory only) is the one signal New password trusts; with it set, the reader goes on there.
+    if (view === 'reset-password' && hasActiveRecoveryFlow()) { navigatePath('/set-new-password', { replace: true }); return; }
     navigatePath(new URLSearchParams(window.location.search).get('next') || '/create', { replace: true });
   }, [view, authTier, authLoading]);
   return (
