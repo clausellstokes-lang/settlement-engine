@@ -7574,3 +7574,13 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     word (20:05 UTC): its read stands at `72f74dec552a`, every row read, as N-78 point 2 records.
   - 4. THE COUNT: five run: ENGINE STEP 15, STAPLE BUILD 11, TABS BUILD 4, SERVER-VEIL 27, SIGNIN 18. FIFTH JOIN 3
     makes six once seated.
+
+- **N-81 FIFTH JOIN 3 SEATED; N-80's TIP CORRECTED BY NAME (written 20:24 UTC on 2026-12-13).**
+  - 1. FIFTH JOIN 3 SEATED at 20:23 UTC, `session_01FbPLbdjKXvQmDLWLGpykbF`, in the joiner's own place, by pointer, on
+    `lane/fifth-join-2026-12-13` at `f216e802634565000a07028771467abeb296656c`. FIFTH JOIN 2's session verified idle
+    with nothing unpushed.
+  - 2. CORRECTED BY NAME: N-80 point 2 names the join lane's tip as `add90438c7fd`. After its close FIFTH JOIN 2 took
+    one more turn, woken by the chair's message of 20:15 UTC, and pushed one commit of STATE alone (N-78 written into
+    its RESUME PLAN): the lane stood at `f216e8026345` when its successor was seated, and that is the successor's
+    base. No merge and no line of the product is in that commit.
+  - 3. THE COUNT: six run: ENGINE STEP 15, STAPLE BUILD 11, TABS BUILD 4, SERVER-VEIL 27, SIGNIN 18, FIFTH JOIN 3.
