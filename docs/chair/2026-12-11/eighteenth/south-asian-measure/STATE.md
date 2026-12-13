@@ -6,7 +6,8 @@
   step's lane at ENGINE STEP 5's close), read by name at 23:51 UTC on 2026-12-12; the branch was absent on the remote.
 - **Record read:** `lane/chair-2026-11-08` at `5b4b9a166c738dc170c8a66e67995cc506f20105`: COMMON-EIGHTEENTH, the start
   file, E-143 to E-146; the staple reader's REPORT at `lane/staple-measure-2026-12-12`.
-- **Written:** 00:08 UTC on 2026-12-13.
+- **Written:** 00:08 UTC on 2026-12-13; the goods by the buckets added at 00:12 UTC (the seating message's item).
+- **Pushed:** `31c2a2d5c1` (the report, STATE and tools), then this commit.
 
 ## WHERE IT STANDS
 
@@ -16,7 +17,7 @@ All five questions are answered in `REPORT.md`, with one table at its head. Ever
 |---|---|
 | (1) parity | ANSWERED: level by count; thinner in lines that print with no condition (6 of 17); the `temple` bias dead |
 | (2) leaks | ANSWERED: church 70 of 74, bread 74 of 74, beef 29, estate 43; each line traced to its code; the print adds the bare tag "Church" in 134 of 140 |
-| (3) coherence | ANSWERED: tanks 3 of 140 outside the profile, street kitchens 0, rice 1; the European houses and the naming list's defects named |
+| (3) coherence | ANSWERED: tanks 3 of 140 outside the profile, street kitchens 0, rice 1; the European houses, the naming list's defects and the goods by the buckets named |
 | (4) staple and words | ANSWERED: 14 of 140 wet (rice .8), 126 dry (wheat or millet); the word table by starch and surface for STAPLE BUILD 1; one question for the chair |
 | (5) proposal | ANSWERED: U1 to U6 |
 
@@ -57,5 +58,5 @@ Nothing is left of the five questions. A successor that must re-take a figure: f
    plague_onset;
 3. `node .../tools/sa-render.mjs <plan.json> <scratch>/render 4`;
 4. the readers, each `node .../tools/<tool> <scratch>/render` (sa-leaks with `--cluster`, and `--prefix=r2` for the
-   74), and `sa-parity.mjs`, `sa-bias-reach.mjs`, `sa-staple.mjs <plan.json>`.
+   74), `sa-goods.mjs`, and `sa-parity.mjs`, `sa-bias-reach.mjs`, `sa-staple.mjs <plan.json>`.
 Scratch stands outside the repository.

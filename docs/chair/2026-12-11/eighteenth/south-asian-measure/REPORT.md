@@ -20,7 +20,7 @@ tree to its text leaves, as the sameness census walks it. That is `sa-render.mjs
 |---|---|
 | (1) parity | By count South Asian stands level with the other ten or above the median in every table a culture keys: the profile's eight surfaces (2, 2, 2, 2, 2, 2, 2 and 3 lines), its names (100 male, 90 female, 82 surnames, 30 and 30 place parts, 27 titles), 9 office families (the most), 11 distinct office words, 4 honorific roles, 8 arrival lines, 3 tradition adjectives, 6 demand tables of 3 goods, 2 quick-guide entries (`sa-parity.mjs`). It is THINNER in one way: of its 17 profile lines, only 6 print with no condition (sacred life, defence and the architectural details have none), so a small place, or one with no temple or market, hears little of its culture. One of its five institution-bias keywords, `temple`, reaches no catalogue name: it is dead (`sa-bias-reach.mjs`). Eleven bias keywords of six cultures are dead the same way. |
 | (2) leaks | Over the 74: the church's words print in 70 towns, 619 lines; bread and the mill as the food words in 74 of 74, 2,775 lines; "Beef, pork, mutton" in 29; Europe's estate words (castellan, manor, duke and Ducal Governorship, alderman, reeve, serfs) in 43, 649 lines; one other culture's title (Archdruid) in 1; no other culture's personal name (`sa-leaks.mjs --prefix=r2`). Over all 140 the shape is the same (church 134, bread 140, estate 75). The print carries every leak the screen does and adds one of its own: the bare tag "Church" under every house of worship in 134 of 140 (`src/pdf/sections/Institutions.jsx:244`, the catalogue tag printed raw). The writers are named below, about thirty lines of code. |
-| (3) coherence | The profile's scope promises "Temple tanks and bazaars, with a quarter for each trade and guilds to run them". Outside the profile's own sentences a tank prints in 3 of 140 towns, a bazaar in 39, an occupational quarter in 15, street kitchens in 0, rice in 1, cotton in 5, elephants in 10 (all one demand line), a ghat or an arcade in 0 (`sa-promises.mjs`). Guilds (107), temples (83), pilgrims (62), spices (66) and caravans (69) do appear. The catalogue holds no tank, step-well, bazaar (save the black market's), elephant yard or rice house. What appears and sits wrong: brewery and alehouse (58 towns), vintner (40), the druid's grove council (32), colosseum and gladiators (25), opera (23); five towns named "-grad"; the Sikh woman's name Kaur on a man in 25 towns; two latent title words that print in none of the 140 but are defects (`sa-naming.mjs`). |
+| (3) coherence | The profile's scope promises "Temple tanks and bazaars, with a quarter for each trade and guilds to run them". Outside the profile's own sentences a tank prints in 3 of 140 towns, a bazaar in 39, an occupational quarter in 15, street kitchens in 0, rice in 1, cotton in 5, elephants in 10 (all one demand line), a ghat or an arcade in 0 (`sa-promises.mjs`). Guilds (107), temples (83), pilgrims (62), spices (66) and caravans (69) do appear. The catalogue holds no tank, step-well, bazaar (save the black market's), elephant yard or rice house. What appears and sits wrong: brewery and alehouse (58 towns), vintner (40), the druid's grove council (32), colosseum and gladiators (25), opera (23); five towns named "-grad"; the Sikh woman's name Kaur on a man in 25 towns; two latent title words that print in none of the 140 but are defects (`sa-naming.mjs`). The goods' table (214 goods, by the buckets) keys no rice, cotton, pulses or ghee, and grapes and must are imported in 15 of the 74 (`sa-goods.mjs`). |
 | (4) the staple and its words | Under the rule as ruled, 14 of 140 South Asian births stand on wet ground and read rice .8 (4 of the 74, 10 of the fresh 66); 126 stand on dry ground and read bread grain, which for this culture is wheat or millet (`sa-staple.mjs`). Today rice prints in 4 of 140 towns, flatbread in 0, bread in 96, flour in 139 (`sa-food-words.mjs`). The food card's grain words (`src/domain/foodways.js:29`) are culture-blind, and its one rice sentence is the profile's, kept only where grain and herds both feed the town: 3 of 140. The word table for the staple builder is below. |
 | (5) the proposal | Six units in order, each red first, each a print-time reading where it can be, so nothing stored moves and old towns read, not rewritten. U1 the church words' remaining writers (all five non-European cultures). U2 the meat line. U3 the estate and government words. U4 the naming list's three defects. U5 the profile's promises: the dead bias, then the tank and the bazaar as faces of houses a town already has. U6 the food words, which ride STAPLE BUILD 1's word unit and do not run before it. One question is the chair's: whether a South Asian town's tanks and irrigation count as wet ground. |
 
@@ -174,6 +174,17 @@ Read against the profile's own lines (`src/data/cultureProfiles.js:412-450`), ov
 | monsoon | 21 (a tradition adjective) | 0 | |
 | ghats, arcades, courtyards | 0, 0, 5 | 0 | |
 
+**The goods, read by the engine step's buckets** (`src/data/goodBuckets.js`, ENGINE STEP 5 unit 3; `sa-goods.mjs`).
+The goods' table keys 214 goods. Of a South Asian table's own goods it keys spices (luxury), dyes (luxury), gems and
+cut gems (luxury), silk cocoons (raw material) and palm sugar (food), and no rice, cotton, pulses, millet, wheat,
+ghee, sesame, indigo, pepper, sandalwood, teak, muslin, betel, coconut or jute. It keys grain, flour, bread, ale,
+beer and wine as food. So a South Asian town's trade lists can name its spices as a luxury, but its cotton and its
+rice only through the demand table's phrases ("Fine cotton and muslin", "Dried rice and provisions",
+`demandProfile.js:26, 54`), never as a good the account weighs. Over the 74, the lists that read as another world's:
+"Grapes and must" imported in 15 towns (beside a vintner in 40 of 140), "Incense, ritual oil, and vestment
+materials" in 12 (and 5 more under a longer name), wool imported in 18 and exported in 16, milled flour exported in 9. Wool was traded in the north and
+is soft; grapes, vestments and milled flour are not this table's.
+
 **What appears and sits wrong**, read as a person of that world would read it:
 - **The faith reads as Latin Christendom** wherever a writer outside the gate speaks: tithes and sacraments, the
   parish priest, godparents and weekly confession, abbots and abbesses, a stone cathedral with a bell tower over a
@@ -319,6 +330,7 @@ no climate field; no change to the staple rule, which waits on the chair's answe
 - `tools/sa-naming.mjs <outDir>`: questions (2) and (3), the naming list's defects and the European houses.
 - `tools/sa-staple.mjs <plan.json>`: question (4), the mix (about one minute).
 - `tools/sa-food-words.mjs <outDir>`: question (4), today's food words.
+- `tools/sa-goods.mjs <outDir>`: question (3), the goods by the buckets and the banked 74's trade lists.
 
 Two runs of the render (before and after the print was added) gave byte-equal dossier views in 140 of 140 files: the births are deterministic. The
 outputs follow, the long tables cut to their heads.
@@ -781,3 +793,50 @@ food sources named today (births naming each): {"livestock":23,"grain":23,"fish"
 | wheat | 3 | 6 | 3 | Print/Identity & Daily Life 3 |
 | pulses/lentils/dal | 3 | 6 | 3 | Print/Identity & Daily Life 3 |
 | grain | 140 | 3084 | 364 | Print/Institutions 678; Systems/Services 511; Print/Services 336; World/NPCs 241 |
+
+### `sa-goods.mjs`
+
+The goods' table keys 214 goods.
+
+| a South Asian table's word | goods keyed (bucket) |
+|---|---|
+| rice | none |
+| cotton | none |
+| pulse | none |
+| lentil | none |
+| millet | none |
+| wheat | none |
+| ghee | none |
+| sesame | none |
+| spice | spices (luxury) |
+| indigo | none |
+| sugar | palm_sugar (food) |
+| pepper | none |
+| sandal | none |
+| teak | none |
+| muslin | none |
+| silk | silk_cocoons (raw_material) |
+| dye | dyes (luxury) |
+| gem | gems (luxury); cut_gems (luxury) |
+| elephant | none |
+| betel | none |
+| coconut | none |
+| jute | none |
+| grain | grain (food) |
+| flour | flour (food) |
+| bread | bread (food) |
+| ale | ale (food) |
+| beer | beer (food) |
+| wine | wine (food) |
+
+### the banked 74: primary imports, the 20 most common
+
+Salt 38; Grain 29; Clay and raw materials 29; Medicinal herbs 21; Iron 20; Incense and votive candles 20; Wool 18; Timber 16; Grapes and must 15; Paper materials 15; Raw hides and animal products 13; Iron ore (local iron mines exhausted) 13; Precious metals 12; Luxury textiles and exotic goods 12; Incense, ritual oil, and vestment materials 12; Paper 11; Livestock and dairy (local grazing land depleted) 9; Sandalwood and camphor 9; Warehousing and logistics services 9; Luxury materials 8
+
+entries of another world's reading: Wool 18; Grapes and must 15; Incense, ritual oil, and vestment materials 12; Incense, ritual oil, sacred texts, and vestment cloth (bulk) 5
+
+### the banked 74: primary exports, the 20 most common
+
+Sacred wood 30; Ritual components 30; Legal services (contracts, notarial) 28; Cultural tourism revenue 18; Scholarly services (research access, rare texts) 18; Military contract services 18; Financial services (letters of credit) 17; Pilgrimage & religious tourism 17; Raw wool 16; Wild honey 15; Coal 14; Spellcasting (minor) 13; Medicinal herbs 12; Magical identification 12; Arcane services (identification, enchanting) 12; Toll revenue 11; Quality tools and weapons 11; Transit trade 10; Rare spices and exotic dyes 10; Livestock 10
+
+entries of another world's reading: Raw wool 16; Milled flour 9; Camel wool 3
