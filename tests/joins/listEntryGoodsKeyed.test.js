@@ -186,4 +186,12 @@ describe('(a2) (i): the world pulse\'s other readers and the regional state read
     const settlement = { ...town('a', [entry]), economicState: { primaryExports: [entry], activeChains: [{ outputs: ['Contraband goods'] }] } };
     expect(buildProducers({ settlements: [{ id: 'a', settlement: /** @type {never} */ (settlement) }] }, new Map()).map((p) => [p.good, p.rate])).toEqual([['supply.contraband', productionRateFor({ producingChainCount: 1 })]]);
   });
+  test('the research fingerprint reads its trade lists through the door: "Sacred wood" is copied as its own good, not fuel; "Incense and votive candles" is copied, not counted; a custom entry is still counted (N-7 point 4 (1) (a3))', async () => {
+    const { extractSettlementFingerprint } = await import('../../src/lib/structuralFingerprint.js');
+    const fp = extractSettlementFingerprint({ tier: 'town', economicState: { primaryExports: ['Sacred wood', 'Salt', 'Voss family heirloom daggers'], primaryImports: ['Incense and votive candles', 'Grain'] } });
+    expect(fp?.economy.primaryExports).toEqual(['supply.sacred_wood', 'salt']);
+    expect(fp?.economy.custom_export_count).toBe(1);
+    expect(fp?.economy.primaryImports).toEqual(['supply.incense', 'supply.candles', 'grain']);
+    expect(fp?.economy.custom_import_count).toBe(0);
+  });
 });

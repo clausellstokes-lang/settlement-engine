@@ -20,7 +20,7 @@
  */
 
 import { deriveCausalState, SYSTEM_VARIABLES } from '../domain/causalState.js';
-import { normalizeGood } from '../domain/region/goodsCatalog.js';
+import { catalogueGoodsOfEntry } from '../domain/supply/listEntryGoods.js';
 import { collectPlotHooks } from '../domain/dossier/plotHooks.js';
 import { allegianceOf } from '../domain/people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1)
 import { TITLE_ORDER } from '../data/people/titleSecretsPresentations.js'; // ALLEGIANCE-CAR4: the 147 fallback titles (item 15), counted, never copied
@@ -155,20 +155,24 @@ function npcDistributions(settlement, save, opts = {}) {
  * Trade lists → canonical catalog good/service ids ONLY. primaryExports /
  * primaryImports are NOT catalog-pure: ADD_TRADE_GOOD (event composer) and
  * custom-content trade goods write user-authored labels verbatim into
- * economicState. normalizeGood folds catalog labels/aliases to stable ids;
- * anything it can't resolve comes back as a custom.<slug> entry whose slug
- * still carries the user's text — those are COUNTED, never copied.
+ * economicState. Each entry is read through the goods' door
+ * (`catalogueGoodsOfEntry`, ENGINE STEP 10's (a3), N-7 point 4 (1)): every good it
+ * names by its catalogue id, or by its own key (`supply.<key>`, minted only for a
+ * key of the goods' table) where it has none; an entry the door can only fold to
+ * a custom.<slug> still carries the user's text — those are COUNTED, never copied.
  */
 function tradeGoodIdList(list) {
   const ids = [];
   const seen = new Set();
   let customCount = 0;
   for (const item of arr(list)) {
-    let good;
-    try { good = normalizeGood(item); } catch { good = null; }
-    if (!good) continue;
-    if (good.custom) { customCount += 1; continue; }
-    if (!seen.has(good.id)) { seen.add(good.id); ids.push(good.id); }
+    let goods;
+    try { goods = catalogueGoodsOfEntry(item); } catch { goods = []; }
+    if (!goods.length) continue;
+    if (goods.every((good) => good.custom)) { customCount += 1; continue; }
+    for (const good of goods) {
+      if (!good.custom && !seen.has(good.id)) { seen.add(good.id); ids.push(good.id); }
+    }
   }
   return { ids, customCount };
 }
