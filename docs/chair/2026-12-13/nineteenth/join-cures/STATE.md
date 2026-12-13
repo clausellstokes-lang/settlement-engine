@@ -1,3 +1,50 @@
+# JOIN CURES 2: STATE (kept current at every push; JOIN CURES 1's sections below are left as they were)
+
+Seat: JOIN CURES 2, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
+Lane: `lane/join-cures-2-2026-12-13`, made at `739d33936a9d26600a18f8fdbccc1af6ecf67aa5` (the fifth join's tip after merge
+8, JOIN CURES 1's lane; read by name at seating, letter for letter, N-85 point 1). Start file:
+`docs/chair/2026-12-13/nineteenth/prompts/START-JOIN-CURES-2.txt` on the record at `0160519bc66b`, sha256
+`4b7003fcc36a0b41ab7cd1a136d5391ae777743853f044a552e4f41b8ee12f51`, checked at seating; bound by pointer to
+`START-JOIN-CURES-1.txt` and narrowed by the release bar (N-77 points 1 and 2): for a row of a register or a manifest, the
+walker red at the base and green after is the proof; a plant only where a line of the product moves. This lane merges
+nothing and records nothing again.
+
+## STEP 1, THE BASE (21:02 to 21:20 UTC)
+
+The checkout unshallowed whole; `npm ci` exit 0; the three push gates: ratchet 167 / 167, strict 1,113 / 1,113, lint 0
+errors and 40 warnings, each exit 0 and equal to the joiner's. Each unit's walker run by name at the base, all red:
+`mutationCoverageManifest` (TOTALITY, 11 files); `negativeAssertionAnchor.walker` (1 arm, 8 files); the lighting walker
+(the park debt 109 against 106; the census 4,248, held); `factLayers.walker` (READERS, 109 against 107);
+`economyReadModelCoverage.walker` (1); `poolDominance.walker` (1); `samenessCensus.walker` (1); `tuningRegister.walker`
+(3, two the base's own); `presumedThings.walker` (2); `noLegacyFactionReaders.walker` (2); `sourceCitationIntegrity.walker`
+(1); `ruinFilterRoster.walker` (2); `organicPeopleTowns` (1 of 9). Sent to the chair at 21:20 UTC.
+
+## THE UNITS (JOIN CURES 2)
+
+| unit | state | commit |
+|---|---|---|
+| 1, the manifest's rows | BUILT | this push |
+| 2, the bare negatives (29) | next | |
+| 2b, the park-debt arm (109 against 106) | | |
+| 3, the registers' rows | | |
+| 4, one reader | | |
+| 5, two citations | | |
+| 6, the ruin filter (measured first) | | |
+| 7, the meetings' reds (a measure) | | |
+
+### UNIT 1: THE MANIFEST'S ROWS
+
+`scripts/mutation-coverage-manifest.json`, eleven rows, each `kind: "rationale"` as its neighbours are: the two
+`tests/generators/` files (`depositWithholding`, `supplyAtSeam`) by the admitted tree's shared ref, whose arm re-derives
+from disk that each imports its subject and asserts; the nine others (`createAdvancedCensus`, `createBasicCensus`,
+`doorsCuresSystemsHealthVintage`, `dossierDeviceCeilings`, `lookOrder`, `organicPeopleRollColon`,
+`organicPeopleRollSheet`, `organicPeopleTowns`, `organicSampleTowns`) each with a written reason read from the file's own
+head. None `uncovered`; `uncoveredBaseline` unmoved (186).
+
+| arm | base | after |
+|---|---|---|
+| `mutationCoverageManifest`, TOTALITY | red, 11 files | GREEN, 10 of 10 |
+
 # JOIN CURES 1: STATE (kept current at every push)
 
 Seat: JOIN CURES 1, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
