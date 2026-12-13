@@ -1,6 +1,6 @@
 4d11f9f1bbdc5318fce7a613cde1ea5540c8495e
 
-# HOUSE NAMES CHECK 3: STATE (written at unit 2's push, 13:37 UTC on 2026-12-13)
+# HOUSE NAMES CHECK 3: STATE (written at unit 3's push, 13:51 UTC on 2026-12-13)
 
 A reader seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the successor of HOUSE NAMES
 CHECK 2 by pointer, with the web's search. Branch `lane/house-names-check-2026-12-13`, read by name at seating at
@@ -17,8 +17,9 @@ rows sum to 272, as N-40 point 3 (b) records.
 
 1. THE CELLS. Unit 2: each cell the chair worded in N-38 point 3, N-39 point 4 and N-40 point 3, with the start
    file's list. Unit 3: the rows the start file names and every row of the six's sections whose Q- column reads
-   "(one query)", is empty, or repeats the claim's results (29 rows by a script over REPORT.md, lines 949 to 1192 at
-   `4d11f9f1bbdc`). Unit 4: the cells that print as today in the six, by word family.
+   "(one query)", is empty, or repeats the claim's results (43 rows by a script over REPORT.md, lines 949 to 1192 at
+   `4d11f9f1bbdc`; a first script's count of 29 missed the empty cells and is corrected). Unit 4: the cells that
+   print as today in the six, by word family.
 2. THE TABLES, by `git show` alone: the Latin-, Greek- and Slavic-inspired from `house-names-measure-5/TABLE-2.tsv` at
    `59659c914610`; the Germanic-, Norse- and Celtic-inspired from `house-names-measure-4/TABLE-2.tsv` at
    `189d737e49bc`. A face row carries its face in field 4 and "face | honorific" in fields 6 to 10.
@@ -44,7 +45,8 @@ rows sum to 272, as N-40 point 3 (b) records.
 | unit | what | searches | pushed |
 |---|---|---|---|
 | 1 | the base, sent to the chair at 13:27 UTC; it asked nothing | 0 | (no commit) |
-| 2 | the chair's rulings marked in FOR-THE-BUILDER.md (10 cells in 10 rows, none left "awaiting"); 11 cells the chair worded searched as claims, 14 names: 4 stand, 8 stand thin, 2 faces not found and left as plain phrases, none fails | 40 (turn 1) | with this STATE |
+| 2 | the chair's rulings marked in FOR-THE-BUILDER.md (10 cells in 10 rows, none left "awaiting"); 11 cells the chair worded searched as claims, 14 names: 4 stand, 8 stand thin, 2 faces not found and left as plain phrases, none fails | 40 (turn 1) | `d98297040687` |
+| 3 | the second search, 41 rows (the start file's 8 and 35 of the script's 43, two shared): ONE DOES NOT STAND, sent at about 13:48 UTC (the Norse-inspired "the lawspeaker" as a town's head); four verdicts move; four named for the chair | 68 (turn 1) | with this STATE |
 
 - THE BASE'S MEASURE, run first: FOR-THE-BUILDER.md held 8 rows "awaiting", as N-40 point 3 (c) says; the ruled
   table `src/data/houseNamesByCulture.js` on `lane/names-rows-2026-12-13` at `f9e595e43d6c` holds cells for none of
@@ -55,17 +57,29 @@ rows sum to 272, as N-40 point 3 (b) records.
   public physician" is the polis's own office, and the healing temple's own head was its priest; (c) "the hall master"
   and "the song master" are plain phrases whose titles are not found. The two exclusive groups N-39 point 4 (b) and
   N-40 point 3 (a) rely on verified by execution in the catalogue (`exclusiveGroup: 'government'` on both houses).
-- FIRST TURN'S SEARCHES SO FAR: 40 of 200 (helpers 11, 11, 10 and 8).
+- UNIT 3, in REPORT.md under "THE SECOND SEARCH (HOUSE NAMES CHECK 3, its unit 3)". THE ROW THAT DOES NOT STAND is in
+  FOR-THE-BUILDER.md, awaiting the chair. VERDICTS THAT MOVE: the Germanic-inspired "Common flock" to STANDS; the
+  Greek-inspired face "the first citizen" and the Germanic-inspired "Palace and chancery" to STANDS THIN; the
+  Celtic-inspired "Mercenary hall" keeps STANDS THIN, its age note withdrawn. NAMED FOR THE CHAIR, NOT FINDINGS: the
+  imperial schools' procurator beside the Latin-inspired "the lanista" in a metropolis that is Rome; the Arval
+  Brethren's college as the Latin-inspired grove's own fellowship (N-18 point 4 (c)); the assemblies' horse-fight
+  grounds as the Norse-inspired "Great arena"'s counterpart (N-18 point 4 (c)); the Slavic-inspired "Waterworks" of
+  1633, inside the age only if "the first tsars" reaches the first Romanov. NOT ASKED AGAIN (8 of the 43, with
+  reasons in the section): the struck faces and "Workhouse" searched in unit 2, the held words, the Latin faces not
+  found, "the horse-dealer", the Germanic "Grove Circle".
+- FIRST TURN'S SEARCHES SO FAR: 108 of 200 (unit 2's helpers 11, 11, 10 and 8; unit 3's 22, 17, 18 and 11).
 
 ## NOT DONE
 
-- UNIT 3, the second search: the Celtic-inspired "Strangers' market", "Summer pasture" and "Hostel"; the
-  Norse-inspired "Lawspeaker and assembly"; the Germanic-inspired "Fencing school", "Relay inn" and the song school's
-  date; the Slavic-inspired "Waterworks"; and the 29 rows whose counter-claim was never asked (the list is the
-  script's: REPORT.md rows at lines 975, 981, 990, 1018, 1032, 1068, 1073, 1074, 1076, 1096, 1101, 1107, 1110, 1115,
-  1119, 1140, 1143, 1144, 1145, 1149, 1152, 1153, 1158, 1179, 1180, 1181, 1183, 1186 and 1187 at `4d11f9f1bbdc`).
 - UNIT 4, the cells of the six that print as today, by word family, "Coaching inn" in the Norse- and Celtic-inspired
-  first.
+  first. PREPARED IN SCRATCH, NOT PUSHED: 275 distinct house names print as today in at least one of the six
+  (Economy 79, Crafts 55, Religious 24, Criminal 22, Government 20, Infrastructure 20, Defense 19, Entertainment 12,
+  Magic 11, Exotic 7, Adventuring 6), from the two tables by `$7==$10` on house rows. Families a ruled age may lack,
+  seen on a first read and not yet searched: "Coaching inn" (Norse, Celtic); "Printing house" (all six: printing is
+  of the 1450s on); "Post relay station" with "the postmaster" (all six); the banking houses (Norse, Celtic, Slavic);
+  "Cartographer's workshop" and its guild; "Glassblower" (Greek, Norse, Celtic); and the magic, exotic and
+  adventuring shelves, which are the game's own. Two Economy rows fall under the chair's never-written rule for
+  bondage and are not read.
 - UNIT 5, the phrases for the names that wait on their lines, with the family of heresy, if the line allows.
 
 ## RESUME PLAN (a successor starts here alone)
@@ -73,9 +87,13 @@ rows sum to 272, as N-40 point 3 (b) records.
 1. Read COMMON-NINETEENTH.md whole, `prompts/START-HOUSE-NAMES-CHECK-3.txt`, `-2.txt` and `-1.txt` on the record, and
    this STATE. Fetch the record (`git fetch origin lane/chair-2026-11-08`) and read the chair's entries after N-40
    that name this seat or the houses' names.
-2. The next unit is the first not in DONE, in the start file's order: unit 3, then 4, then 5, one unit closed and
-   pushed before the next. Unit 3's rows are listed in NOT DONE; ask each again in other words, by claim and by denial,
-   and write its section "THE SECOND SEARCH (HOUSE NAMES CHECK 3)" after the Slavic-inspired section.
+2. The next unit is the first not in DONE, in the start file's order: unit 4, then 5, one unit closed and pushed
+   before the next. Unit 4: for each of the six, in the order Latin, Greek, Norse, Celtic, then Germanic, Slavic, the
+   house and face cells whose printed name equals the stored name (field 7 equal to field 10 in the measure's table),
+   grouped into word families; a family that plainly stands takes no search and is graded RECALLED; the game's own
+   shelves are graded GAME; each doubtful family is asked by claim and counter-claim; a stored name that does not
+   stand goes to the chair at once with the reading's counterpart first (N-18 point 4 (c)). Write it as "THE CELLS
+   THAT PRINT AS TODAY (HOUSE NAMES CHECK 3, its unit 4)" after the second search's section.
 3. THE METHOD: the tables by `git show` alone (measure 4 at `189d737e49bc`, measure 5 at `59659c914610`); helpers of a
    lighter model with fixed queries and a hard cap, no pages opened, origins named; count a helper's searches with
    `grep -o '"type":"tool_use","id":"[^"]*","name":"WebSearch"' <its output file> | sort -u | wc -l`; at most 200
