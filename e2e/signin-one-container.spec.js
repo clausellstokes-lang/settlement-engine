@@ -1099,3 +1099,46 @@ test.describe('SIGNIN 18 unit 2: after the two tabs\' sequence, each address ope
     await expect(a.getByRole('dialog'), 'a member meets no pop-up').toHaveCount(0);
   });
 });
+
+// ── SIGNIN 18 UNIT 3 (the row beside G9; N-58 point 2): A PERSON IS ONLY EVER SENT ON TO A PAGE OF THIS SITE, BY THE
+// APP'S OWN CHECK, AND A LINK THE CHECK REFUSES LANDS THE PERSON WHERE A REFUSED LINK LANDS TODAY (/create), NEVER ON
+// THE SITE'S ERROR SCREEN. The `next` values are generated: every control character, set into a path of this site. G9
+// itself (the refusal of an address of another site) is held by `tests/lib/routes.test.js`, as the reader's plant P17
+// showed; this arm holds the landing.
+const CONTROL_CHARS = [...Array(32).keys(), 127].map((n) => String.fromCharCode(n));
+const errorScreen = (page) => page.locator('.root-error-boundary, [role=alert]:has-text("This page would not open.")');
+async function landsOnCreate(page, next) {
+  await expect.poll(() => new URL(page.url()).origin, `${JSON.stringify(next)}: still this site`).toBe(new URL('http://localhost:5174').origin);
+  await expect.poll(() => pathOf(page), { timeout: 8000, message: `${JSON.stringify(next)}: where a refused link lands` }).toBe('/create');
+  await expect(errorScreen(page), `${JSON.stringify(next)}: never the error screen`).toHaveCount(0);
+}
+
+test.describe('SIGNIN 18 unit 3: a refused next lands where a refused link lands, never on the error screen', () => {
+  test('a member arriving at a sign-in address', async ({ page }) => {
+    test.setTimeout(180000);
+    await wireSession(page, true);
+    await page.goto('/create');
+    await expect(headerSignIn(page), 'signed in').toHaveCount(0, { timeout: 10000 });
+    for (const c of CONTROL_CHARS) {
+      for (const next of [`/${c}/settlements`, `/settlements${c}`]) {
+        await moveInSite(page, `/signin?next=${encodeURIComponent(next)}`);
+        await landsOnCreate(page, next);
+      }
+    }
+  });
+
+  test('a person signing in at the sign-in address', async ({ page }) => {
+    test.setTimeout(240000);
+    await wireSession(page);
+    for (const c of CONTROL_CHARS) {
+      const next = `/${c}/settlements`;
+      await page.goto('/create');
+      await page.evaluate(() => { try { localStorage.removeItem('sb-mock-auth-token'); } catch { /* none */ } });
+      await page.goto(`/signin?next=${encodeURIComponent(next)}`);
+      const d = page.getByRole('dialog');
+      await expect(d).toBeVisible();
+      await signInFrom(d);
+      await landsOnCreate(page, next);
+    }
+  });
+});
