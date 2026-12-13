@@ -449,5 +449,11 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bA small shrine by the road\b/g, 'A small cairn by the road'),
     twin(/\bwayside shrine\b/g, 'wayside cairn'),
     twin(/\bWayside shrine\b/g, 'Wayside cairn'),
+    // Parish churches (2-5)
+    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed records of the houses of worship'),
+    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed records of the houses of worship'),
+    // Parish churches (50-100+)
+    twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own house of worship'),
+    twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own house of worship'),
   ]),
 });
