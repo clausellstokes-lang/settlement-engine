@@ -20,10 +20,16 @@ lanes of the economy and the cultures (engine step, staple, cultures, names, nam
 `lane/dossier-look-2026-12-05`; the look's four lanes hold that look lane too. `lane/doors-cures-2026-12-08` is
 written today by DOORS 26 (commits from 15:39 UTC), a seat not in this seat's seating list.
 
-UNIT 2 (THE RECORDS): pushed; of the 26 named lanes with product commits of their own, by the record: FINISHED 2
-(the look's lane f2; the people's, read and signed), WAITING for the join 1 (the houses'), LAST 1 (the ground), WAITING
-for the ground 4, BUILT UNREAD 3 (sign-in, tabs, shared controls), IN FLIGHT 14 (seven written today, seven with a
-successor owed), the frame's state not said in the four files 1. Twelve December product lanes are named by none.
+UNIT 2 (THE RECORDS): pushed; of the 28 product lanes the records name (26 with product commits of their own, and
+two whose product their readers' lanes also hold), by the record: FINISHED 2 (the look's lane f2; the people's, read
+and signed), WAITING for the join 1 (the houses'), LAST 1 (the ground), WAITING for the ground 4, BUILT UNREAD 3
+(sign-in, tabs, shared controls), IN FLIGHT 16 (nine written today, seven with a successor owed), the frame's state
+not said in the four files 1. Twelve December product lanes are named by none. (Corrected after `ade64726bd`, whose
+STATE said 14 and 26.)
+
+UNIT 3 (THE OVERLAPS): pushed; the heaviest surface is the look's lanes (f2, the houses') against the six of the
+trunk (20 to 32 differing product files a pair); the engine's x the staple's differ in 4 product files, among them
+`computeActiveChains.js`; `src/config/pageBackgrounds.js` meets the sign-in lane in every rebuilt page of the site.
 
 ## Units
 
@@ -31,8 +37,8 @@ successor owed), the frame's state not said in the four files 1. Twelve December
 |---|---|---|
 | step 1, the base | measured | with unit 1 |
 | 1, the inventory | PUSHED | (this push) |
-| 2, the records | PUSHED (REPORT.md, "Unit 2") | (this push) |
-| 3, the overlaps | not begun | |
+| 2, the records | PUSHED (REPORT.md, "Unit 2") | `ade64726bd` |
+| 3, the overlaps | PUSHED (REPORT.md, "Unit 3") | (this push) |
 | 4, the trial merges | not begun | |
 | 5, the order proposed | not begun | |
 

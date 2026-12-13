@@ -204,7 +204,7 @@ named by none (`data/records.tsv`, total 0), all of them but 12 with no product 
 December. The classes are the record's words, cited; this seat judges none. OF THE VEIL'S LANES only the label and
 the word are given.
 
-### The lanes that hold product commits of their own, named by the records
+### The product lanes named by the records (28 rows: the 26 with product commits of their own, and two whose product their own readers' lanes also hold, `lane/paper-cost-2026-12-09` and `lane/site-defects-e-2026-12-08`)
 
 | lane | class, by the record | where | lines that bind its join |
 |---|---|---|---|
@@ -275,3 +275,61 @@ Also named by no record and of December, with no product commit of its own: `lan
 figures lane's (T-40); this lane's list done; close"), and the readers' lanes of the sixteenth and seventeenth chairs'
 seats in unit 1's second December table. The 140 product lanes of July to November with commits of their own are
 named by none of the four files; they are whole in `data/list-that-matters.tsv`.
+
+## Unit 3: the overlaps (tool `tools/overlaps.mjs`; tables `data/overlaps.tsv`, `data/overlaps-files.txt`)
+
+The list: the 28 product lanes the records name and the 12 December product lanes they do not (40 lanes, 780 pairs),
+each at its tip fetched by explicit refspec at 16:10 (the tips are at the head of `data/overlaps-files.txt`; six had
+moved since unit 1: the engine's, the staple's, the names', the names' rows', the sign-in's and the doors'). For a
+pair: SHARED is the files both change against the fourth join (from each one's merge base with it); DIFFERING is
+those of them whose content differs between the two tips. A file both carry from common history, untouched since, is
+equal in both and cannot conflict; DIFFERING is the surface a merge of both onto the base can conflict on.
+
+THE TRUNK (from unit 1, measured again here): the engine's, the staple's, the cultures', the names', the names' rows'
+and the name forms' lanes stand on one commit, `c96026e7cf` (ENGINE STEP 5's, 226 commits past the base, 50 `src` and
+45 `tests` files), which holds both supply lanes and the look's own lane `lane/dossier-look-2026-12-05` at
+`38a5a6a413`. So SHARED is 300 to 400 files in every pair of the six, and DIFFERING is the measure. The look's four
+lanes hold the look's own lane too, at later commits than the trunk's: that is the heaviest surface below.
+
+245 pairs share a file; the heaviest by DIFFERING outside `docs`:
+
+| lane | lane | shared | shared outside docs | differing | differing outside docs |
+|---|---|---|---|---|---|
+| `lane/names-build-2026-12-13` | `lane/dossier-look-f2-2026-12-05` | 136 | 75 | 72 | 32 |
+| `lane/name-forms-build-2026-12-13` | `lane/dossier-look-f2-2026-12-05` | 134 | 73 | 70 | 30 |
+| `lane/names-rows-2026-12-13` | `lane/dossier-look-f2-2026-12-05` | 134 | 73 | 70 | 30 |
+| `lane/south-asian-build-2026-12-13` | `lane/dossier-look-f2-2026-12-05` | 134 | 73 | 70 | 30 |
+| `lane/names-build-2026-12-13` | `lane/dossier-look-houses-2026-12-11` | 129 | 72 | 66 | 27 |
+| `lane/staple-build-2026-12-12` | `lane/dossier-look-f2-2026-12-05` | 131 | 70 | 67 | 27 |
+| `lane/engine-step-2026-12-12` | `lane/dossier-look-f2-2026-12-05` | 130 | 69 | 66 | 26 |
+| `lane/name-forms-build-2026-12-13` | `lane/dossier-look-houses-2026-12-11` | 127 | 70 | 64 | 25 |
+| `lane/names-rows-2026-12-13` | `lane/dossier-look-houses-2026-12-11` | 127 | 70 | 64 | 25 |
+| `lane/south-asian-build-2026-12-13` | `lane/dossier-look-houses-2026-12-11` | 127 | 70 | 64 | 25 |
+| `lane/staple-build-2026-12-12` | `lane/dossier-look-houses-2026-12-11` | 124 | 67 | 62 | 23 |
+| `lane/dossier-look-f2-2026-12-05` | `lane/dossier-look-frame-2026-12-11` | 120 | 63 | 63 | 23 |
+| `lane/engine-step-2026-12-12` | `lane/dossier-look-houses-2026-12-11` | 123 | 66 | 61 | 22 |
+| `lane/south-asian-build-2026-12-13` | `lane/names-rows-2026-12-13` | 386 | 148 | 22 | 21 |
+| `lane/south-asian-build-2026-12-13` | `lane/names-build-2026-12-13` | 386 | 148 | 21 | 20 |
+
+The pairs the chair named (files by name in `data/overlaps-files.txt`):
+
+| pair | shared (outside docs) | differing (outside docs) | the differing files outside docs |
+|---|---|---|---|
+| the engine's x the staple's | 316 (97) | 6 (4) | `src/components/organic/proving/EconomicsLedger.jsx`, `src/generators/cascadeGenerator.js`, `src/generators/computeActiveChains.js`, `src/generators/steps/assembleInstitutions.js` |
+| the cultures' x the names' rows' | 386 (148) | 22 (21) | 21 files; `src/data/faceHonorifics.js` among them |
+| the names' x the names' rows' | 412 (169) | 12 (11) | the three names' data files (`houseNameLinesByCulture.js`, `houseNamesByCulture.js`, `houseRoleWordsByCulture.js`), `dossierSearch.js`, `traditionDescription.js`, six test files |
+| the name forms' x the cultures' | 386 (148) | 10 (9) | `src/data/faceHonorifics.js`, `churchLinesElsewhere.js`, `townOffers.js`, `traditionDescription.js`, five test files |
+| the tabs' x the look's lane f2 | 1 (1) | 1 (1) | one file |
+| the tabs' x the houses' | 1 (1) | 1 (1) | one file |
+| the tabs' x the people's; x the frame's | 0; 0 | 0; 0 | none |
+| the sign-in's x the Create page's | 2 (2) | 2 (2) | `src/config/pageBackgrounds.js`, `tests/design/siteGrammarSheet.test.js` |
+| the sign-in's x the first Create page's | 4 (4) | 4 (4) | `src/components/HomeHero.jsx`, `src/config/pageBackgrounds.js`, `src/copy/en.js`, `tests/design/siteGrammarSheet.test.js` |
+| the sign-in's x pricing; x compendium | 3 (3); 3 (3) | 3; 3 | `pageBackgrounds.js`, `tests/components/washWrapper.test.jsx`, `siteGrammarSheet.test.js` |
+| the sign-in's x the gallery's | 2 (2) | 2 (2) | `pageBackgrounds.js`, `siteGrammarSheet.test.js` |
+| the sign-in's x the ground's | 3 (3) | 3 (3) | `src/App.jsx`, `pageBackgrounds.js`, `washWrapper.test.jsx` |
+| the sign-in's x the ground's shapes | 1 (1) | 1 (1) | `pageBackgrounds.js` |
+| the sign-in's x landing, guide, shared controls, paper cost, site defects | 0 | 0 | none |
+
+`src/config/pageBackgrounds.js` is changed by the sign-in lane and by every rebuilt page of the site that it meets: the
+one file of the site's family that every join there will meet. `src/App.jsx` is changed by the sign-in's and the
+ground's lanes (FJ 1: it stands at its ceiling of 600 lines on the sign-in lane).

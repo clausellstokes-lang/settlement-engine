@@ -1,0 +1,509 @@
+base cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
+tip lane/engine-step-2026-12-12 18c2557a95c5a89ceb62adc0354e11b8a5736825
+tip lane/staple-build-2026-12-12 e4ae3ee05d493140392e0a976ca45cb41b45e2eb
+tip lane/south-asian-build-2026-12-13 a250660b73dec9287abf01a7f5a2b6e3bc4415cc
+tip lane/names-build-2026-12-13 d09f569df016c1255dfb75d3329c969c99cd8779
+tip lane/names-rows-2026-12-13 093d8df83610ef74073f4f032137c058b6fbde70
+tip lane/name-forms-build-2026-12-13 7ff0ab3ef664d5262a8675835807f7ad1c39ff9c
+tip lane/server-veil-2026-12-06 a1b9d847f61de226fd63fd668585667efdb62779
+tip lane/site-page-signin-2026-12-08 0cc33a9a90f4712d056e393943d758713f75b584
+tip lane/tabs-build-2026-12-13 32c80827f37c16a66052be90aaf979107d7870de
+tip lane/dossier-look-people-2026-12-12 c1910a800d4eeeb480a64a8ef4958dd2c21297b8
+tip lane/dossier-look-houses-2026-12-11 5ccbf2e90223c687c5ef72092d2faa0de2a7441e
+tip lane/dossier-look-f2-2026-12-05 9d2ea580eaf60abc466dbe3a1549a02f10fb6f16
+tip lane/dossier-look-frame-2026-12-11 49691ff02d05e5343d1f8b2db099e039b7793902
+tip lane/site-page-create-2026-12-08 2e0f5f70491c37bef54d9fb314a21a90f3acb118
+tip lane/engine-cure-2026-12-06 b8b69232d11f0a8dee733c837c4125dd91f5fe67
+tip lane/doors-cures-2026-12-08 7f9d6f2b250241771c7a6fff10399f2759716ae8
+tip lane/site-ground-2026-12-08 6f8c55ce58ffacd76a1b4137afc01a96b61ab80f
+tip lane/site-page-gallery-2026-12-08 ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04
+tip lane/site-page-create-first-2026-12-08 f6b938f88433df9e9145f0ab27c1687429a257ae
+tip lane/site-page-landing-2026-12-08 ce993044080e18d80223d9755f848b0827757a46
+tip lane/site-page-pricing-2026-12-08 8e7e6dc1f44beeb37b2ba7dcc6dcc09530e1b74a
+tip lane/shared-controls-2026-12-08 73caa37fc98a548f04af197aaf244e768851714c
+tip lane/figures-2026-12-05 c547dc94a8132711927dce99dc19ce2a62776b91
+tip lane/site-ground-shapes-2026-12-09 ddef5776d37c2926a75150a417fd3322a1dcd3a9
+tip lane/site-page-compendium-2026-12-08 ba595b3e2bc79347187837036fdeda6d38198ce1
+tip lane/site-page-guide-2026-12-08 6992d475b0dca5854d75ea2b499f5a8d6ea55291
+tip lane/paper-cost-2026-12-09 1293fb17c7f7c4bc4fb70eb570b2fc79a13bc170
+tip lane/site-defects-e-2026-12-08 202d9709b93196038b7755db4b0c3f3f30bce8a3
+tip lane/site-paper-tone-2026-12-09 3c3a9cf22b745c73e2dcb4af3c0e72d57ee6feb7
+tip lane/type-floor-2026-12-08 a955a87ccf1cb7ab626c99e9ad1350df767cc9ea
+tip lane/rebuild-guard-2026-12-08 46dc6f4701221274a6e63ab10a1707223505c2db
+tip lane/share-2026-12-06 52cb3a959d8b2924c5f922a989a4cbb415ba977c
+tip lane/one-name-2026-12-06 e510c3b680ff5f36072fa8b7a7d75721fc372c8e
+tip lane/scrub-2026-12-05 ecfdcb8932a38b87cf529777cf2bf4cad62b4091
+tip lane/power-words-2026-12-05 66388e72d0733c0dbc297fe0739ad9bcd584aa2a
+tip lane/toggles-2026-12-05 aa9edfc7a81f67db8f39896ad48d51cdad1d1cea
+tip lane/forced-2026-12-05 5cf3a7e8cd285e92794ac73fb5c3550947db44d0
+tip lane/guard-line-2026-12-05 b248d276acd15fdf9bd851d6d08ab918f7746221
+tip lane/headlines-2026-12-04 25c595fed28dd573cc38664472e465264f7d6bf0
+tip lane/line-reds-ties-2026-12-05 1b662c508351c658edfd2022cc86536bee1e3c71
+
+## lane/names-build-2026-12-13 x lane/dossier-look-f2-2026-12-05: against the base 136 shared (75 outside docs); differing between the two tips 72 (32 outside docs), these:
+  src/components/new/serviceComponents.jsx
+  src/components/new/tabs/EconomicsTab.jsx
+  src/components/new/tabs/InstitutionsTab.jsx
+  src/components/organic/Devices.jsx
+  src/components/organic/proving/EconomicsLedger.jsx
+  src/components/organic/proving/ResourcesLedger.jsx
+  src/components/organic/proving/economicsView.js
+  src/components/organic/proving/resourcesView.js
+  src/components/organic/samples/look/LookHistory.jsx
+  src/components/organic/samples/look/LookInstitutions.jsx
+  src/components/organic/samples/look/LookOverview.jsx
+  src/components/organic/samples/look/LookPeople.jsx
+  src/components/organic/samples/look/LookPrimitives.jsx
+  src/components/organic/samples/towns/city.town.json
+  src/components/organic/samples/towns/thorp.town.json
+  src/domain/display/defenseDisplay.js
+  src/domain/display/dossierViewModel.js
+  src/pdf/sections/Institutions.jsx
+  src/styles/organicDevices.css
+  src/styles/organicEconomicsLedger.css
+  tests/design/lookOrder.test.js
+  tests/design/organicOneForm.test.jsx
+  tests/lint/.prose-numerics-baseline.json
+  tests/lint/presumedThings.walker.test.js
+  tests/lint/presumedThings.widened.register.json
+  tests/lint/presumptionClasses.shared.mjs
+  tests/lint/presumptionClasses.walker.test.js
+  tests/ui/economicsLedgerProves.test.jsx
+  tests/ui/organicDevices.test.jsx
+  tests/ui/organicInfoPill.test.jsx
+  tests/ui/organicVerb.test.jsx
+  tests/ui/resourcesLedgerProves.test.jsx
+  (and 40 under docs)
+
+## lane/name-forms-build-2026-12-13 x lane/dossier-look-f2-2026-12-05: against the base 134 shared (73 outside docs); differing between the two tips 70 (30 outside docs), these:
+  src/components/new/serviceComponents.jsx
+  src/components/new/tabs/EconomicsTab.jsx
+  src/components/new/tabs/InstitutionsTab.jsx
+  src/components/organic/Devices.jsx
+  src/components/organic/proving/EconomicsLedger.jsx
+  src/components/organic/proving/ResourcesLedger.jsx
+  src/components/organic/proving/economicsView.js
+  src/components/organic/proving/resourcesView.js
+  src/components/organic/samples/look/LookHistory.jsx
+  src/components/organic/samples/look/LookInstitutions.jsx
+  src/components/organic/samples/look/LookOverview.jsx
+  src/components/organic/samples/look/LookPeople.jsx
+  src/components/organic/samples/look/LookPrimitives.jsx
+  src/components/organic/samples/towns/city.town.json
+  src/components/organic/samples/towns/thorp.town.json
+  src/pdf/sections/Institutions.jsx
+  src/styles/organicDevices.css
+  src/styles/organicEconomicsLedger.css
+  tests/design/lookOrder.test.js
+  tests/design/organicOneForm.test.jsx
+  tests/lint/.prose-numerics-baseline.json
+  tests/lint/presumedThings.walker.test.js
+  tests/lint/presumedThings.widened.register.json
+  tests/lint/presumptionClasses.shared.mjs
+  tests/lint/presumptionClasses.walker.test.js
+  tests/ui/economicsLedgerProves.test.jsx
+  tests/ui/organicDevices.test.jsx
+  tests/ui/organicInfoPill.test.jsx
+  tests/ui/organicVerb.test.jsx
+  tests/ui/resourcesLedgerProves.test.jsx
+  (and 40 under docs)
+
+## lane/names-rows-2026-12-13 x lane/dossier-look-f2-2026-12-05: against the base 134 shared (73 outside docs); differing between the two tips 70 (30 outside docs), these:
+  src/components/new/serviceComponents.jsx
+  src/components/new/tabs/EconomicsTab.jsx
+  src/components/new/tabs/InstitutionsTab.jsx
+  src/components/organic/Devices.jsx
+  src/components/organic/proving/EconomicsLedger.jsx
+  src/components/organic/proving/ResourcesLedger.jsx
+  src/components/organic/proving/economicsView.js
+  src/components/organic/proving/resourcesView.js
+  src/components/organic/samples/look/LookHistory.jsx
+  src/components/organic/samples/look/LookInstitutions.jsx
+  src/components/organic/samples/look/LookOverview.jsx
+  src/components/organic/samples/look/LookPeople.jsx
+  src/components/organic/samples/look/LookPrimitives.jsx
+  src/components/organic/samples/towns/city.town.json
+  src/components/organic/samples/towns/thorp.town.json
+  src/pdf/sections/Institutions.jsx
+  src/styles/organicDevices.css
+  src/styles/organicEconomicsLedger.css
+  tests/design/lookOrder.test.js
+  tests/design/organicOneForm.test.jsx
+  tests/lint/.prose-numerics-baseline.json
+  tests/lint/presumedThings.walker.test.js
+  tests/lint/presumedThings.widened.register.json
+  tests/lint/presumptionClasses.shared.mjs
+  tests/lint/presumptionClasses.walker.test.js
+  tests/ui/economicsLedgerProves.test.jsx
+  tests/ui/organicDevices.test.jsx
+  tests/ui/organicInfoPill.test.jsx
+  tests/ui/organicVerb.test.jsx
+  tests/ui/resourcesLedgerProves.test.jsx
+  (and 40 under docs)
+
+## lane/south-asian-build-2026-12-13 x lane/dossier-look-f2-2026-12-05: against the base 134 shared (73 outside docs); differing between the two tips 70 (30 outside docs), these:
+  src/components/new/serviceComponents.jsx
+  src/components/new/tabs/EconomicsTab.jsx
+  src/components/new/tabs/InstitutionsTab.jsx
+  src/components/organic/Devices.jsx
+  src/components/organic/proving/EconomicsLedger.jsx
+  src/components/organic/proving/ResourcesLedger.jsx
+  src/components/organic/proving/economicsView.js
+  src/components/organic/proving/resourcesView.js
+  src/components/organic/samples/look/LookHistory.jsx
+  src/components/organic/samples/look/LookInstitutions.jsx
+  src/components/organic/samples/look/LookOverview.jsx
+  src/components/organic/samples/look/LookPeople.jsx
+  src/components/organic/samples/look/LookPrimitives.jsx
+  src/components/organic/samples/towns/city.town.json
+  src/components/organic/samples/towns/thorp.town.json
+  src/pdf/sections/Institutions.jsx
+  src/styles/organicDevices.css
+  src/styles/organicEconomicsLedger.css
+  tests/design/lookOrder.test.js
+  tests/design/organicOneForm.test.jsx
+  tests/lint/.prose-numerics-baseline.json
+  tests/lint/presumedThings.walker.test.js
+  tests/lint/presumedThings.widened.register.json
+  tests/lint/presumptionClasses.shared.mjs
+  tests/lint/presumptionClasses.walker.test.js
+  tests/ui/economicsLedgerProves.test.jsx
+  tests/ui/organicDevices.test.jsx
+  tests/ui/organicInfoPill.test.jsx
+  tests/ui/organicVerb.test.jsx
+  tests/ui/resourcesLedgerProves.test.jsx
+  (and 40 under docs)
+
+## lane/names-build-2026-12-13 x lane/dossier-look-houses-2026-12-11: against the base 129 shared (72 outside docs); differing between the two tips 66 (27 outside docs), these:
+  scripts/mutation-coverage-manifest.json
+  src/components/new/serviceComponents.jsx
+  src/components/new/tabs/EconomicsTab.jsx
+  src/components/new/tabs/InstitutionsTab.jsx
+  src/components/organic/Devices.jsx
+  src/components/organic/proving/EconomicsLedger.jsx
+  src/components/organic/proving/economicsView.js
+  src/components/organic/samples/look/LookHistory.jsx
+  src/components/organic/samples/look/LookInstitutions.jsx
+  src/components/organic/samples/look/LookOverview.jsx
+  src/components/organic/samples/look/LookPeople.jsx
+  src/components/organic/samples/look/LookPrimitives.jsx
+  src/components/organic/samples/look/registry.jsx
+  src/domain/display/defenseDisplay.js
+  src/domain/display/dossierViewModel.js
+  src/pdf/sections/Institutions.jsx
+  src/styles/organicDevices.css
+  src/styles/organicEconomicsLedger.css
+  tests/design/organicOneForm.test.jsx
+  tests/design/organicSamples.test.js
+  tests/lint/.prose-numerics-baseline.json
+  tests/lint/houseDescReader.walker.test.js
+  tests/lint/presumedThings.walker.test.js
+  tests/lint/presumptionClasses.shared.mjs
+  tests/lint/presumptionClasses.walker.test.js
+  tests/ui/economicsLedgerProves.test.jsx
+  tests/ui/organicDevices.test.jsx
+  (and 39 under docs)
+
+## lane/staple-build-2026-12-12 x lane/dossier-look-f2-2026-12-05: against the base 131 shared (70 outside docs); differing between the two tips 67 (27 outside docs), these:
+  src/components/new/tabs/EconomicsTab.jsx
+  src/components/organic/Devices.jsx
+  src/components/organic/proving/EconomicsLedger.jsx
+  src/components/organic/proving/ResourcesLedger.jsx
+  src/components/organic/proving/economicsView.js
+  src/components/organic/proving/resourcesView.js
+  src/components/organic/samples/look/LookHistory.jsx
+  src/components/organic/samples/look/LookInstitutions.jsx
+  src/components/organic/samples/look/LookOverview.jsx
+  src/components/organic/samples/look/LookPeople.jsx
+  src/components/organic/samples/look/LookPrimitives.jsx
+  src/components/organic/samples/towns/city.town.json
+  src/components/organic/samples/towns/thorp.town.json
+  src/generators/computeActiveChains.js
+  src/styles/organicDevices.css
+  src/styles/organicEconomicsLedger.css
+  tests/design/lookOrder.test.js
+  tests/design/organicOneForm.test.jsx
+  tests/lint/presumedThings.walker.test.js
+  tests/lint/presumedThings.widened.register.json
+  tests/lint/presumptionClasses.shared.mjs
+  tests/lint/presumptionClasses.walker.test.js
+  tests/ui/economicsLedgerProves.test.jsx
+  tests/ui/organicDevices.test.jsx
+  tests/ui/organicInfoPill.test.jsx
+  tests/ui/organicVerb.test.jsx
+  tests/ui/resourcesLedgerProves.test.jsx
+  (and 40 under docs)
+
+## lane/engine-step-2026-12-12 x lane/dossier-look-f2-2026-12-05: against the base 130 shared (69 outside docs); differing between the two tips 66 (26 outside docs), these:
+  src/components/organic/Devices.jsx
+  src/components/organic/proving/EconomicsLedger.jsx
+  src/components/organic/proving/ResourcesLedger.jsx
+  src/components/organic/proving/economicsView.js
+  src/components/organic/proving/resourcesView.js
+  src/components/organic/samples/look/LookHistory.jsx
+  src/components/organic/samples/look/LookInstitutions.jsx
+  src/components/organic/samples/look/LookOverview.jsx
+  src/components/organic/samples/look/LookPeople.jsx
+  src/components/organic/samples/look/LookPrimitives.jsx
+  src/components/organic/samples/towns/city.town.json
+  src/components/organic/samples/towns/thorp.town.json
+  src/generators/computeActiveChains.js
+  src/styles/organicDevices.css
+  src/styles/organicEconomicsLedger.css
+  tests/design/lookOrder.test.js
+  tests/design/organicOneForm.test.jsx
+  tests/lint/presumedThings.walker.test.js
+  tests/lint/presumedThings.widened.register.json
+  tests/lint/presumptionClasses.shared.mjs
+  tests/lint/presumptionClasses.walker.test.js
+  tests/ui/economicsLedgerProves.test.jsx
+  tests/ui/organicDevices.test.jsx
+  tests/ui/organicInfoPill.test.jsx
+  tests/ui/organicVerb.test.jsx
+  tests/ui/resourcesLedgerProves.test.jsx
+  (and 40 under docs)
+
+## lane/name-forms-build-2026-12-13 x lane/dossier-look-houses-2026-12-11: against the base 127 shared (70 outside docs); differing between the two tips 64 (25 outside docs), these:
+  scripts/mutation-coverage-manifest.json
+  src/components/new/serviceComponents.jsx
+  src/components/new/tabs/EconomicsTab.jsx
+  src/components/new/tabs/InstitutionsTab.jsx
+  src/components/organic/Devices.jsx
+  src/components/organic/proving/EconomicsLedger.jsx
+  src/components/organic/proving/economicsView.js
+  src/components/organic/samples/look/LookHistory.jsx
+  src/components/organic/samples/look/LookInstitutions.jsx
+  src/components/organic/samples/look/LookOverview.jsx
+  src/components/organic/samples/look/LookPeople.jsx
+  src/components/organic/samples/look/LookPrimitives.jsx
+  src/components/organic/samples/look/registry.jsx
+  src/pdf/sections/Institutions.jsx
+  src/styles/organicDevices.css
+  src/styles/organicEconomicsLedger.css
+  tests/design/organicOneForm.test.jsx
+  tests/design/organicSamples.test.js
+  tests/lint/.prose-numerics-baseline.json
+  tests/lint/houseDescReader.walker.test.js
+  tests/lint/presumedThings.walker.test.js
+  tests/lint/presumptionClasses.shared.mjs
+  tests/lint/presumptionClasses.walker.test.js
+  tests/ui/economicsLedgerProves.test.jsx
+  tests/ui/organicDevices.test.jsx
+  (and 39 under docs)
+
+## lane/names-rows-2026-12-13 x lane/dossier-look-houses-2026-12-11: against the base 127 shared (70 outside docs); differing between the two tips 64 (25 outside docs), these:
+  scripts/mutation-coverage-manifest.json
+  src/components/new/serviceComponents.jsx
+  src/components/new/tabs/EconomicsTab.jsx
+  src/components/new/tabs/InstitutionsTab.jsx
+  src/components/organic/Devices.jsx
+  src/components/organic/proving/EconomicsLedger.jsx
+  src/components/organic/proving/economicsView.js
+  src/components/organic/samples/look/LookHistory.jsx
+  src/components/organic/samples/look/LookInstitutions.jsx
+  src/components/organic/samples/look/LookOverview.jsx
+  src/components/organic/samples/look/LookPeople.jsx
+  src/components/organic/samples/look/LookPrimitives.jsx
+  src/components/organic/samples/look/registry.jsx
+  src/pdf/sections/Institutions.jsx
+  src/styles/organicDevices.css
+  src/styles/organicEconomicsLedger.css
+  tests/design/organicOneForm.test.jsx
+  tests/design/organicSamples.test.js
+  tests/lint/.prose-numerics-baseline.json
+  tests/lint/houseDescReader.walker.test.js
+  tests/lint/presumedThings.walker.test.js
+  tests/lint/presumptionClasses.shared.mjs
+  tests/lint/presumptionClasses.walker.test.js
+  tests/ui/economicsLedgerProves.test.jsx
+  tests/ui/organicDevices.test.jsx
+  (and 39 under docs)
+
+## lane/south-asian-build-2026-12-13 x lane/dossier-look-houses-2026-12-11: against the base 127 shared (70 outside docs); differing between the two tips 64 (25 outside docs), these:
+  scripts/mutation-coverage-manifest.json
+  src/components/new/serviceComponents.jsx
+  src/components/new/tabs/EconomicsTab.jsx
+  src/components/new/tabs/InstitutionsTab.jsx
+  src/components/organic/Devices.jsx
+  src/components/organic/proving/EconomicsLedger.jsx
+  src/components/organic/proving/economicsView.js
+  src/components/organic/samples/look/LookHistory.jsx
+  src/components/organic/samples/look/LookInstitutions.jsx
+  src/components/organic/samples/look/LookOverview.jsx
+  src/components/organic/samples/look/LookPeople.jsx
+  src/components/organic/samples/look/LookPrimitives.jsx
+  src/components/organic/samples/look/registry.jsx
+  src/pdf/sections/Institutions.jsx
+  src/styles/organicDevices.css
+  src/styles/organicEconomicsLedger.css
+  tests/design/organicOneForm.test.jsx
+  tests/design/organicSamples.test.js
+  tests/lint/.prose-numerics-baseline.json
+  tests/lint/houseDescReader.walker.test.js
+  tests/lint/presumedThings.walker.test.js
+  tests/lint/presumptionClasses.shared.mjs
+  tests/lint/presumptionClasses.walker.test.js
+  tests/ui/economicsLedgerProves.test.jsx
+  tests/ui/organicDevices.test.jsx
+  (and 39 under docs)
+
+## lane/staple-build-2026-12-12 x lane/dossier-look-houses-2026-12-11: against the base 124 shared (67 outside docs); differing between the two tips 62 (23 outside docs), these:
+  scripts/mutation-coverage-manifest.json
+  src/components/new/tabs/EconomicsTab.jsx
+  src/components/organic/Devices.jsx
+  src/components/organic/proving/EconomicsLedger.jsx
+  src/components/organic/proving/economicsView.js
+  src/components/organic/samples/look/LookHistory.jsx
+  src/components/organic/samples/look/LookInstitutions.jsx
+  src/components/organic/samples/look/LookOverview.jsx
+  src/components/organic/samples/look/LookPeople.jsx
+  src/components/organic/samples/look/LookPrimitives.jsx
+  src/components/organic/samples/look/registry.jsx
+  src/generators/computeActiveChains.js
+  src/styles/organicDevices.css
+  src/styles/organicEconomicsLedger.css
+  tests/design/organicOneForm.test.jsx
+  tests/design/organicSamples.test.js
+  tests/lint/.prose-numerics-baseline.json
+  tests/lint/houseDescReader.walker.test.js
+  tests/lint/presumedThings.walker.test.js
+  tests/lint/presumptionClasses.shared.mjs
+  tests/lint/presumptionClasses.walker.test.js
+  tests/ui/economicsLedgerProves.test.jsx
+  tests/ui/organicDevices.test.jsx
+  (and 39 under docs)
+
+## lane/dossier-look-f2-2026-12-05 x lane/dossier-look-frame-2026-12-11: against the base 120 shared (63 outside docs); differing between the two tips 63 (23 outside docs), these:
+  src/components/organic/Devices.jsx
+  src/components/organic/proving/EconomicsLedger.jsx
+  src/components/organic/proving/ResourcesLedger.jsx
+  src/components/organic/proving/economicsView.js
+  src/components/organic/proving/resourcesView.js
+  src/components/organic/samples/look/LookHistory.jsx
+  src/components/organic/samples/look/LookInstitutions.jsx
+  src/components/organic/samples/look/LookOverview.jsx
+  src/components/organic/samples/look/LookPeople.jsx
+  src/components/organic/samples/look/LookPrimitives.jsx
+  src/components/organic/samples/look/registry.jsx
+  src/components/organic/samples/towns/city.town.json
+  src/components/organic/samples/towns/thorp.town.json
+  src/styles/organicDevices.css
+  src/styles/organicEconomicsLedger.css
+  tests/design/organicOneForm.test.jsx
+  tests/design/organicSamples.test.js
+  tests/lint/presumedThings.widened.register.json
+  tests/ui/economicsLedgerProves.test.jsx
+  tests/ui/organicDevices.test.jsx
+  tests/ui/organicInfoPill.test.jsx
+  tests/ui/organicVerb.test.jsx
+  tests/ui/resourcesLedgerProves.test.jsx
+  (and 40 under docs)
+
+## lane/engine-step-2026-12-12 x lane/staple-build-2026-12-12: against the base 316 shared (97 outside docs); differing between the two tips 6 (4 outside docs), these:
+  src/components/organic/proving/EconomicsLedger.jsx
+  src/generators/cascadeGenerator.js
+  src/generators/computeActiveChains.js
+  src/generators/steps/assembleInstitutions.js
+  (and 2 under docs)
+
+## lane/south-asian-build-2026-12-13 x lane/names-rows-2026-12-13: against the base 386 shared (148 outside docs); differing between the two tips 22 (21 outside docs), these:
+  src/components/new/SummaryTab.jsx
+  src/components/new/serviceComponents.jsx
+  src/components/new/tabs/DefenseTab.jsx
+  src/components/new/tabs/EconomicsTab.jsx
+  src/components/new/tabs/InstitutionsTab.jsx
+  src/data/faceHonorifics.js
+  src/data/houseNameLinesByCulture.js
+  src/data/houseNamesByCulture.js
+  src/data/houseRoleWordsByCulture.js
+  src/domain/display/churchLinesElsewhere.js
+  src/domain/display/townOffers.js
+  src/domain/summary/tonightSheet.js
+  tests/components/displayEconFlowsMagicFood.test.jsx
+  tests/components/displayEconStoresFacetTimber.test.jsx
+  tests/data/faceHonorifics.test.js
+  tests/domain/display/churchLinesElsewhere.test.js
+  tests/domain/display/houseNamesSeam.test.js
+  tests/lint/presumedThings.shared.mjs
+  tests/lint/presumedThings.walker.test.js
+  tests/lint/presumptionClasses.shared.mjs
+  tests/lint/presumptionClasses.walker.test.js
+  (and 1 under docs)
+
+## lane/names-build-2026-12-13 x lane/names-rows-2026-12-13: against the base 412 shared (169 outside docs); differing between the two tips 12 (11 outside docs), these:
+  src/data/houseNameLinesByCulture.js
+  src/data/houseNamesByCulture.js
+  src/data/houseRoleWordsByCulture.js
+  src/domain/dossier/dossierSearch.js
+  src/domain/traditions/traditionDescription.js
+  tests/domain/display/churchLinesElsewhere.test.js
+  tests/domain/display/houseNameCallers.scan.test.js
+  tests/lint/houseNameBinding.shared.mjs
+  tests/lint/presumedThings.shared.mjs
+  tests/lint/presumedThings.walker.test.js
+  tests/lint/presumptionClasses.walker.test.js
+  (and 1 under docs)
+
+## lane/south-asian-build-2026-12-13 x lane/name-forms-build-2026-12-13: against the base 386 shared (148 outside docs); differing between the two tips 10 (9 outside docs), these:
+  src/data/faceHonorifics.js
+  src/domain/display/churchLinesElsewhere.js
+  src/domain/display/townOffers.js
+  src/domain/traditions/traditionDescription.js
+  tests/components/displayEconFlowsMagicFood.test.jsx
+  tests/components/displayEconStoresFacetTimber.test.jsx
+  tests/data/faceHonorifics.test.js
+  tests/domain/display/churchLinesElsewhere.test.js
+  tests/domain/display/houseNamesSeam.test.js
+  (and 1 under docs)
+
+## lane/tabs-build-2026-12-13 x lane/dossier-look-f2-2026-12-05: against the base 1 shared (1 outside docs); differing between the two tips 1 (1 outside docs), these:
+  src/components/dossier/DossierSearchResults.jsx
+
+## lane/tabs-build-2026-12-13 x lane/dossier-look-houses-2026-12-11: against the base 1 shared (1 outside docs); differing between the two tips 1 (1 outside docs), these:
+  src/components/dossier/DossierSearchResults.jsx
+
+## lane/dossier-look-people-2026-12-12 x lane/tabs-build-2026-12-13: against the base 0 shared (0 outside docs); differing between the two tips 0 (0 outside docs), these:
+
+## lane/dossier-look-frame-2026-12-11 x lane/tabs-build-2026-12-13: against the base 0 shared (0 outside docs); differing between the two tips 0 (0 outside docs), these:
+
+## lane/site-page-signin-2026-12-08 x lane/site-page-create-2026-12-08: against the base 2 shared (2 outside docs); differing between the two tips 2 (2 outside docs), these:
+  src/config/pageBackgrounds.js
+  tests/design/siteGrammarSheet.test.js
+
+## lane/site-page-signin-2026-12-08 x lane/site-page-create-first-2026-12-08: against the base 4 shared (4 outside docs); differing between the two tips 4 (4 outside docs), these:
+  src/components/HomeHero.jsx
+  src/config/pageBackgrounds.js
+  src/copy/en.js
+  tests/design/siteGrammarSheet.test.js
+
+## lane/site-page-signin-2026-12-08 x lane/site-page-landing-2026-12-08: against the base 0 shared (0 outside docs); differing between the two tips 0 (0 outside docs), these:
+
+## lane/site-page-signin-2026-12-08 x lane/site-page-pricing-2026-12-08: against the base 3 shared (3 outside docs); differing between the two tips 3 (3 outside docs), these:
+  src/config/pageBackgrounds.js
+  tests/components/washWrapper.test.jsx
+  tests/design/siteGrammarSheet.test.js
+
+## lane/site-page-signin-2026-12-08 x lane/site-page-gallery-2026-12-08: against the base 2 shared (2 outside docs); differing between the two tips 2 (2 outside docs), these:
+  src/config/pageBackgrounds.js
+  tests/design/siteGrammarSheet.test.js
+
+## lane/site-page-signin-2026-12-08 x lane/site-page-compendium-2026-12-08: against the base 3 shared (3 outside docs); differing between the two tips 3 (3 outside docs), these:
+  src/config/pageBackgrounds.js
+  tests/components/washWrapper.test.jsx
+  tests/design/siteGrammarSheet.test.js
+
+## lane/site-page-signin-2026-12-08 x lane/site-page-guide-2026-12-08: against the base 0 shared (0 outside docs); differing between the two tips 0 (0 outside docs), these:
+
+## lane/site-page-signin-2026-12-08 x lane/site-ground-2026-12-08: against the base 3 shared (3 outside docs); differing between the two tips 3 (3 outside docs), these:
+  src/App.jsx
+  src/config/pageBackgrounds.js
+  tests/components/washWrapper.test.jsx
+
+## lane/site-page-signin-2026-12-08 x lane/site-ground-shapes-2026-12-09: against the base 1 shared (1 outside docs); differing between the two tips 1 (1 outside docs), these:
+  src/config/pageBackgrounds.js
+
+## lane/site-page-signin-2026-12-08 x lane/shared-controls-2026-12-08: against the base 0 shared (0 outside docs); differing between the two tips 0 (0 outside docs), these:
+
+## lane/site-page-signin-2026-12-08 x lane/paper-cost-2026-12-09: against the base 0 shared (0 outside docs); differing between the two tips 0 (0 outside docs), these:
+
+## lane/site-page-signin-2026-12-08 x lane/site-defects-e-2026-12-08: against the base 0 shared (0 outside docs); differing between the two tips 0 (0 outside docs), these:
