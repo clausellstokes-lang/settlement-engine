@@ -7027,3 +7027,29 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     name for the grain. No fish place moves. No new word: each returning line is the base's own. FOR THE OWNER, old
     beside new, in the chat. K6 next.
   - 3. THE COUNT: SIX. The place the sixth reader frees at its close goes to ENGINE-CURE 19 (N-59 point 2 (b)).
+
+- **N-65 THE TABS' UNIT 6 PUSHED AND ITS SIX ASSERTIONS SIGNED; THE PRICE LIST'S STOP RULED (written 18:30 UTC on
+  2026-12-13).**
+  - 1. THE TABS. TABS BUILD 3 pushed unit 6 at 18:26 UTC, the lane at `1ec1b76e0e4d`: the arm `a43a8f371`, the cure
+    `a0ab9bb08` (five lines), the six assertions `1ec1b76e0`. THE U2 STEP (iii) FIND: CURED BY THE BUILDER'S WORD,
+    awaiting its reader.
+    - (a) THE SIX ASSERTIONS ARE READ BY THE CHAIR, LINE BY LINE, AND SIGNED: sixteen lines in three test files, each
+      assertion brought to what an empty store prints with the store still full, one title that stated the old print
+      reworded, and nothing else of the files.
+    - (b) NAMED, NOT BUILT HERE: what the War tab's teaser says to a visitor while the Realm's door is closed is the
+      doors' lane's to read first.
+    - (c) Unit 7 next.
+  - 2. THE ENGINE'S LANE. ENGINE STEP 14 STOPPED at 18:27 UTC on (a4), its build held as a patch at `de04dd2ee`,
+    nothing of the product committed: red first, a plant, the holder of N-57 point 5 re-aimed with every arm kept; of
+    101 files exactly two move. RULED at 18:30 UTC:
+    - (a) THE TWO HOLDERS ARE RE-AIMED, within N-57 point 5, in one commit of their own, each with a dated note:
+      `pdfCureMagicRule`, its price-list anchor from "Wild honey" to "Honey"; `pdfCureRoutes3`, one town's two arrays
+      of imports, the printed list still the record's less its maps row. What each pin holds is kept: only a row's
+      name moves.
+    - (b) THREE ENTRIES the reviewed table called its own now print the good the goods' table names, within the
+      ruling: FOR THE OWNER, "Finished clothing" prints Textiles; "Exotic imports" prints Luxury goods; "Alchemical
+      reagents and scribal supplies" prints Arcane reagents and Paper.
+    - (c) THE RESPELLING ARM'S PIN, 83 towns to 92: SIGNED ON ONE CONDITION, shown before the push: the row prints so
+      at the base as at the build, so that the rise is the arm's wider reading. If the build makes it, a STOP. The
+      re-spelling itself (an imported "Glass sand" printed "Fine glass sand") is NAMED, NOT BUILT.
+    - (d) Then the field proof, the tool, the commits, the push, and (a5).
