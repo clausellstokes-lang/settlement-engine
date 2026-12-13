@@ -57,10 +57,10 @@
 | culture | state |
 |---|---|
 | Latin-inspired | CLOSED 08:30 UTC, push 2 `ec6dfadd1aea`; at push 3, N-20 point 11 (f)'s brothel rows: NEW 21, RULED 18 (15 renames: the three this seat judged wrong, Colosseum, Workhouse, Rookery, now "Amphitheatre", "Labour house", "Message loft" by N-22 point 3 (b), built at push 5), SAME 168, NOWORD 26, NOCOUNTER 10, GAME 35, STAPLE 4; faces NEW 11; a new name in 27 of 63 banked towns |
-| Greek-inspired | CLOSED 08:46 UTC, push 3 `d4e7b2257916`: NEW 13, RULED 18 (14 renames; three judged wrong or partly wrong: Great arena, Workhouse, Rookery), SAME 187, NOWORD 14, NOCOUNTER 11, GAME 35, STAPLE 4; faces NEW 9; 34 of 67 |
+| Greek-inspired | CLOSED 08:46 UTC, push 3 `d4e7b2257916`: NEW 13, RULED 18 (16 renames: Workhouse and Rookery now "Labour house" and "Message loft" by N-23 point 3 (b), built at push 6; "Hippodrome" ruled to wait on its lines, so the table keeps "Great arena"), SAME 187, NOWORD 14, NOCOUNTER 11, GAME 35, STAPLE 4; faces NEW 11; 34 of 67 |
 | Slavic-inspired | CLOSED 08:59 UTC, push 4: NEW 13, RULED 18 (3 renames; three judged wrong: Bardic college, Workhouse, Rookery; the church's five rungs carry a PROPOSAL FOR THE OWNER, "Church"), SAME 190, NOWORD 16, NOCOUNTER 6, GAME 35, STAPLE 4; faces NEW 5; 23 of 64 |
 
-TABLE-2 holds all three: 1,401 rows (1,402 lines), sha256 `13f59d2f...` at push 5; `hn5-collisions.mjs` over it exit 0.
+TABLE-2 holds all three: 1,401 rows (1,402 lines), sha256 `7c0599ba...` at push 6; `hn5-collisions.mjs` over it exit 0.
 
 A CORRECTION OF THIS SEAT'S OWN, said aloud: TABLE-2 as pushed at pushes 2 and 3 put RULED in the cell column beside a
 ruled cell that keeps today's name. The Slavic-inspired's five church rungs, so marked, made the collision tool exit 1
@@ -79,6 +79,9 @@ TODAY in the cell column wherever today's name prints; `hn5-table.mjs` does so f
   Latin-inspired table: accepted as tabled, and three earlier cells amended to this seat's judgement; built into TABLE-2
   (the three cells, their two faces). Its point 4 holds the Slavic church's words behind the Germanic decision. Its point
   9 (b) reads the Greek-inspired table by message, not yet ruled. The report's last section judges them.
+- Before push 6 (09:12 UTC): the record at `3d6693f6de90` with N-23 (written 09:06 UTC). Its point 3 RULES the
+  Greek-inspired table: accepted as tabled; "Labour house" and "Message loft" built into TABLE-2 with their faces;
+  "Hippodrome" waits on its lines, and the report proposes their twins.
 
 ## FOR THE OWNER'S SIGNING
 

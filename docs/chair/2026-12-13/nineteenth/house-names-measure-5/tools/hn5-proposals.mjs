@@ -329,7 +329,7 @@ export const GREEK = Object.freeze({
   'Palace/government complex': NEW('Palace', 'the Hellenistic kings governed from their palaces (basileia, Alexandria\'s and Pergamon\'s); "government complex" is a later age\'s. ' + G.nielsen),
   ...fam(['Courthouse', 'Multiple courthouses', 'Multiple court buildings'], NOWORD('the citizens\' law courts (dikasteria) need a gloss; "courthouse" says it. ' + G.athpol)),
   ...fam(['Small prison/stocks', 'Large prison', 'Massive prison'], SAME('the prison (desmoterion) and the stocks were the polis\'s; the plain words translate them')),
-  'Workhouse': RULED(null, 'N-12 point 4 (d): the six keep "Workhouse". JUDGED WRONG FOR THIS WORLD: one country\'s poor-law house of a later age; the polis had none; the five\'s "Labour house" would read as true here'),
+  'Workhouse': RULED('Labour house', 'N-23 point 3 (b): N-12 point 4 (d) amended for this culture, as this reader judged it; as the Latin-inspired print it'),
   ...fam(['Great library'], SAME('the great library (bibliotheke, Alexandria\'s) was the Greek world\'s own house; the plain word translates it')),
   // DEFENSE
   ...fam(['Palisade', 'Palisade or earthworks', 'Town walls', 'City walls and gates', 'Massive walls and fortifications', 'Gates (if walled)'], SAME('the stockade, the walls (teichos) and the gates were the polis\'s; the plain words translate them')),
@@ -348,7 +348,7 @@ export const GREEK = Object.freeze({
   ...fam(['Local fence', 'Fence (word of mouth)', 'Outlaw shelter', 'Bandit affiliate', 'Smuggling waypoint', 'Smuggling operation', 'Smuggling network', 'Street gang', 'Multiple criminal factions', 'Front businesses', 'Underground network', 'Black market', 'Black market bazaar', 'Contract killer', 'Human trafficking network'], SAME('the receivers of stolen goods, the bandits and pirates, the smugglers past the toll, the gangs and the hired killers were the Greek world\'s; the plain words say them ("bazaar" is general English here)')),
   ...fam(['Kidnapping ring'], NOWORD('the andrapodistai, who seized the free and sold them as slaves, judged by the Eleven (' + G.athpol + ' 52); the word needs a gloss')),
   ...fam(["Thieves' guild chapter", "Thieves' guild (powerful)", "Assassins' guild", 'Underground city', 'Whisper market'], GAME('the game\'s own houses of crime; no word of this world says them better')),
-  'Rookery': RULED(null, 'N-12 point 4 (d): the six keep "Rookery". JUDGED WRONG FOR THIS WORLD: the word is English (a rooks\' colony, a slum\'s slang); the Greek world sent news by pigeon (' + G.aelian + '); the five\'s "Message loft" reads true'),
+  'Rookery': RULED('Message loft', 'N-23 point 3 (b): amended for this culture, as this reader judged it (the Greek world sent news by pigeon, ' + G.aelian + ')'),
   // ENTERTAINMENT
   ...fam(['Village musician', 'Traveling performers'], SAME('the piper (auletes), the singers, the jugglers and the mimes were the polis\'s; the plain words translate them')),
   ...fam(['Theaters', 'Multiple theaters'], SAME('"theatre" is the Greek world\'s own word (theatron)')),
@@ -358,7 +358,7 @@ export const GREEK = Object.freeze({
   'Brothel (red light district)': NEW('Brothels', 'the brothels (porneia) of a city; "red light district" is a phrase of the late nineteenth century (N-20 point 11 (f))'),
   'Red light district': NEW('Brothel quarter', 'the quarter of brothels (Corinth\'s, the Piraeus\'s); "red light district" is a phrase of the late nineteenth century (N-20 point 11 (f))'),
   'Gladiatorial school': RULED('Wrestling school', `${N12}: the wrestling school (palaistra) of the games. Judged right`),
-  'Colosseum/arena': RULED('Great arena', `${N12}. JUDGED PARTLY WRONG under N-18 point 4 (c), which is newer: the Greek world's own great arena was the hippodrome (Constantinople's) or the stadium, words a table knows`),
+  'Colosseum/arena': RULED('Great arena', 'N-23 point 3 (b): "Hippodrome" is ruled for this culture and WAITS ON ITS LINES: until twins are written for its five lines that speak of gladiators, it prints "Great arena" as ruled (the twins this reader proposes are in the report)'),
 });
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -542,6 +542,8 @@ export const FACES = Object.freeze({
     'the castellan': face('the keeper of the acropolis', 'follows its house, Acropolis; the castellan is the medieval castle\'s officer'),
     'the mayor': face('the first magistrate', 'follows its house, Magistrates and council; the first of the archons gave the year its name'),
     "the hospital's master": face('the chief physician', 'follows its house, the healing temple: the chief physician (archiatros, a Greek word)'),
+    'the workhouse master': face('the labour-house master', 'follows its ruled house, Labour house (N-23 point 3 (b))'),
+    'the rookery boss': face('the loft boss', 'follows its ruled house, Message loft (N-23 point 3 (b))'),
   }),
   slavic: Object.freeze({
     'the lanista': face('the master of arms', 'follows its ruled house, School of arms; the lanista is Rome\'s'),
@@ -600,6 +602,8 @@ export const LINE_WORDS = Object.freeze({
     [/^Opera house$/, /\b(opera|impresario)\b/i, '"the hall of music", "the master of the hall"'],
     [/^(Red light district|Brothel \(red light district\))$/, /\bred[- ]light\b/i, '"brothel quarter", "brothels"'],
     [/^Advanced water infrastructure$/, /\binfrastructure\b/i, '"aqueducts and cisterns"'],
+    [/^Workhouse$/, /\bworkhouses?\b/i, '"the labour house"'],
+    [/^Rookery$/, /\brook\w*\b/i, '"the loft", "the loft boss"'],
   ]),
   slavic: Object.freeze([
     [/^Druid Circle$/, /\bdruid\w*/i, "the leaf's druid twins (N-19 point 6 (a))"],

@@ -116,9 +116,8 @@ was called), the alewife "the wine seller", the lanista "the wrestling master", 
 - *Oracle-mongers* for the charlatan fortune tellers: true to the Greek world, but the oracle is a sacred office of a
   faith that is practised again today, which this project treats as living.
 - *Geographer* for the cartographer: the word now means a scholar, not a seller of maps.
-- *Hippodrome* for the great arena: the arena was decided earlier; this reader thinks "Hippodrome" (the great racing
-  arena of the Greek world) would read truer. One word from you changes it.
-- *Workhouse* and *Rookery*: decided earlier and kept; "Labour house" and "Message loft" would read truer here too.
+- *Hippodrome*, *Labour house*, *Message loft*: the chair has since taken this reader's word (N-23). "Labour house"
+  and "Message loft" print; "Hippodrome" waits until its descriptions, which speak of gladiators, are reworded.
 - No monks in the ancient Greek city: the monastery keeps its plain name ("Monastic house"), because no house is ever
   taken away from a culture.
 

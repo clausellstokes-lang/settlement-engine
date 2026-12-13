@@ -15,7 +15,7 @@ here. Every proposed word is a wording under the owner's veto.
 | culture | NEW cells, by shelf | RULED | SAME | NOWORD | NOCOUNTER | GAME | STAPLE | faces NEW | collisions | towns where a new name stands |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Latin-inspired | 21: Government 3, Infrastructure 5, Economy 3, Defense 2, Entertainment 3, Crafts 2, Religious 3 | 18 (15 rename, 3 keep; three by N-22 point 3 (b)) | 168 | 26 | 10 | 35 | 4 | 11 | exit 0 | 27 of 63 (a ruled or new name: 58 of 63) |
-| Greek-inspired | 13: Government 1, Infrastructure 2, Economy 2, Defense 2, Entertainment 3, Religious 3 | 18 (14 rename, 4 keep) | 187 | 14 | 11 | 35 | 4 | 9 | exit 0 | 34 of 67 (a ruled or new name: 67 of 67) |
+| Greek-inspired | 13: Government 1, Infrastructure 2, Economy 2, Defense 2, Entertainment 3, Religious 3 | 18 (16 rename, 2 keep; two by N-23 point 3 (b), and "Hippodrome" ruled to wait on its lines) | 187 | 14 | 11 | 35 | 4 | 11 | exit 0 | 34 of 67 (a ruled or new name: 67 of 67) |
 | Slavic-inspired | 13: Government 2, Infrastructure 2, Economy 3, Defense 3, Entertainment 3 | 18 (3 rename, 15 keep; the church's five rungs carry a PROPOSAL FOR THE OWNER) | 190 | 16 | 6 | 35 | 4 | 5 | exit 0 | 23 of 64 |
 
 ## THE LATIN-INSPIRED (`latin`)
@@ -513,3 +513,17 @@ impresario 4; the doge 0.
   that culture's reader's judgement.** This reader's judgement is given in the Slavic section: "Church", "Churches",
   "Access to a church" for the five rungs; the cathedral's two rungs keep "Great temple" and "Grand temple". JUDGED RIGHT.
 - **Point 9 (b)**: the Greek-inspired table read by message, not yet ruled. Nothing in it binds this seat further.
+
+## THE RECORD READ BEFORE THE CLOSE MESSAGE: N-23 (written 09:06 UTC), WHAT BINDS THIS SEAT, JUDGED
+
+- **Point 3, THE GREEK-INSPIRED HOUSES RULED**: accepted as tabled, thirteen names and nine faces; three earlier cells
+  follow this reader. BUILT INTO TABLE-2 at push 6: "Labour house" and "Message loft" (RULED), with their faces as the
+  Latin-inspired's (the labour-house master, the loft boss; Greek faces NEW now 11); the Colosseum keeps "Great arena"
+  in the table, since "Hippodrome" WAITS ON ITS LINES. The collisions exit 0 (29 houses print a new name). JUDGED RIGHT.
+- **THE HIPPODROME'S LINES, the twins this reader proposes** (keyed by culture; the services stay what they are, armed
+  combat and beast fights, which Constantinople's hippodrome also staged): the description "Gladiatorial games or monster
+  fights. Massive scale." to "Races, armed bouts or beast fights. Massive scale."; its variants "Gladiators, or beasts set
+  to fight, on a massive scale." to "Armed fighters, or beasts set to fight, on a massive scale." and "Games of the arena,
+  gladiatorial bouts or monster fights, staged at great size." to "Games of the hippodrome, armed bouts or beast fights,
+  staged at great size."; the service "Gladiatorial combat" to "Armed combat", and its line "Scheduled gladiatorial
+  fights." to "Scheduled armed bouts." The chair rules whether these make the row printable.
