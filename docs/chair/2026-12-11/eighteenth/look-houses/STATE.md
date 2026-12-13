@@ -81,13 +81,25 @@ head "N impaired" becomes "N disrupted". Each is the word the live Services tab 
 ## FOR THE JOINER (LOOK HOUSES 10)
 - `supplyLineWordSurfaces` is red here on the Economics twin, which this lane keeps as it held it; green on the look's lane.
 
+## THE PAUSE (the chair's message, read 02:44 UTC on 2026-12-13)
+The owner paused the whole program so that another account can take over. As ordered: nothing new started; unit 3 NOT
+committed; its work in hand saved as `u3-draft/unit3.patch` beside this file, with `u3-draft/MEASURE.md` (what it does, the
+sha256 of each file, the measure held: green 47 of 47 by name with the patch; what is not yet done).
+
 ## RESUME PLAN (LOOK HOUSES 10; a successor can start here alone)
-1. Fetch this branch by name and stand at its tip; `npm ci`; read this section and the chair's entries newer than 01:12 UTC on
-   2026-12-13 that name the houses.
-2. DONE: unit 1, the eleven picks (accepted); unit 2, the Services twin's words.
-3. NEXT, AS RULED AT 02:02 UTC: unit 3, the colon's one PENDING line in each of the Institutions and Power guards (red first,
-   a plant per guard), the arm `tests/ui/housesLabelColon.test.jsx`, the head comment of `InstitutionsRoll.jsx` on the
-   contact row; then unit 4; then unit 5.
+1. Fetch this branch by name and stand at its tip; `npm ci`; the signing tool EQUAL (202, 202); read this section and the
+   chair's entries newer than 02:44 UTC on 2026-12-13 that name the houses.
+2. DONE: unit 1, the eleven picks (accepted, E-156); unit 2, the Services twin's words, PUSHED at `4d5f3a9b75`, NOT YET READ by
+   the chair.
+3. NEXT: unit 3 as ruled at 02:02 UTC (E-156): one PENDING line for the owner's colon in each of `institutionsRollProves` and
+   `powerRegisterProves`, counted from the twin's label elements, each face printing exactly those extra colons; with the arm
+   `tests/ui/housesLabelColon.test.jsx` and the contact row's comment. Apply `u3-draft/unit3.patch` (`git apply`), check the
+   four sha256 in `u3-draft/MEASURE.md`, then do what it lists as not yet done (a plant per guard, the arm's plant and its red
+   on the base, eslint, the walker), and commit it named before and after, as a pin moved with the ruled change. Delete the
+   draft directory in that commit.
+4. THEN unit 4 (the houses' twelve pages minted again, pushed alone, for the chair's signing; the Institutions and Power pages
+   gain the colon, the Services pages the owner's words and K7's sheet rule) and unit 5 (the pictures), as the start file
+   orders.
 
 # LOOK HOUSES 9 (the eighteenth chair; `git rev-parse HEAD` at seating: 1c90ea6e5703e36f826fea8a97715b95f27e9604, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 10:38 UTC on 2026-12-12; the record at cec7c5b2e6)
 
