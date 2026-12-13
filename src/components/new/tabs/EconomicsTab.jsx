@@ -1,4 +1,4 @@
-import { SECTION_HELP } from '../../../copy/sectionHelp.js';
+import { SECTION_HELP } from '../../../copy/sectionHelp.js'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { tokenCase } from '../labelLadder.js';
 import React, { useState, useMemo } from 'react';
 import { FS, swatch, MUTED, GOLD_TINT, GOLD_DEEP } from '../../theme.js';
@@ -442,7 +442,7 @@ export function EconomicsTab({economicState, settlement, narrativeNote, saveId =
               </div>
               <div style={{fontSize:proseFontSize(FS.xs, mobile),color:MUTED,lineHeight:1.45}}>
                 {isCrim&&<span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:swatch['#4A1A4A'],background:swatch['#F0E0F0'],padding:'0 4px',marginRight:4}}>Criminal</span>}
-                <strong style={{fontWeight:700,color:isCrim?'#4a1a4a':'#1c1409'}}>{incomeDisplayName(src)}</strong>{shownDesc?` ${shownDesc}`:''}
+                <strong style={{fontWeight:700,color:isCrim?'#4a1a4a':'#1c1409'}}>{churchLineShown(incomeDisplayName(src), s)}</strong>{shownDesc?` ${shownDesc}`:''}
               </div>
             </div>
             );

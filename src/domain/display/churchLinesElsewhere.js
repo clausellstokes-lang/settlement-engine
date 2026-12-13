@@ -1,0 +1,162 @@
+/**
+ * domain/display/churchLinesElsewhere.js - THE CHURCH'S AND THE DRUID'S WORDS IN A TOWN OF ANOTHER CULTURE (SOUTH ASIAN
+ * BUILD 1, unit U1; the chair's ruling E-150 point 3 (b) on the owner's word of 2026-12-12, "we need one more culture and
+ * everything that comes with it"; the measure: SOUTH ASIAN MEASURE 1's REPORT (2), its church rows).
+ *
+ * The gate (`churchWordCultures.js :: churchWordsHeld`) reached two readers. Here it reaches the rest of the writers the
+ * measure traced: a stored line (an income row, a service, a power's description, a tie between two people, a crisis
+ * stake, a plot hook, an arrival scene, a crime, a governance conflict) keeps its stored words in the six European
+ * cultures and in a record that names no culture; in a town of the five others each church or druid phrase below prints
+ * its plain word, at print, where the line prints. Nothing stored moves; an old town is read, not rewritten.
+ *
+ * The phrases are the writers' own fragments, matched where they stand inside the line, so a template's names pass
+ * through. Every replacement is a NEW WORDING under the owner's veto (STATE, old beside new).
+ *
+ * The abbot and the abbess print "Head Monk" and "Head Nun", as honorific (`faceHonorifics.js`, the culture overlay) and
+ * as the printed title (`titleShownIn` below), in the plain register of the bishop's "Chief Priest". The druid's words are
+ * one religion's, as the church's are, and go through the same gate.
+ *
+ * Pure: no randomness, no clock, no write.
+ *
+ * @enforced-by tests/domain/display/churchLinesElsewhere.test.js
+ */
+import { churchWordsHeld } from './churchWordCultures.js';
+import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
+import { factsOf } from '../facts/factsOf.js';
+import { INCOME_DISPLAY_NAMES } from './incomeDisplayName.js';
+
+/**
+ * @typedef {Readonly<{ text: string, needs?: ReadonlyArray<string>, twinOf?: string }>} PhraseLine a line of a phrase's
+ *   declared set: the culture's line first, naming the thing and declaring what it needs; then its twin, which presumes
+ *   nothing, for a town that lacks it (the declared draw's own idiom, `drawDeclared.js :: resolveDeclared`)
+ * @typedef {Readonly<{ re: RegExp, lines: ReadonlyArray<PhraseLine> }>} PhraseTwin a phrase as its writer stores it, and
+ *   its declared set outside the six
+ */
+
+/** @param {RegExp} re @param {string} text @param {ReadonlyArray<string>} [needs] @param {string} [twin] @returns {PhraseTwin} */
+const phrase = (re, text, needs, twin) => Object.freeze({ re, lines: Object.freeze(needs
+  ? [Object.freeze({ text, needs }), Object.freeze({ text: /** @type {string} */ (twin), twinOf: text })]
+  : [Object.freeze({ text })]) });
+
+/** An income row's label as the label seam prints it (`incomeDisplayName.js :: INCOME_DISPLAY_NAMES`, the one home of the
+ * label's words), matched whole. @param {string} label the label as the seam prints it @returns {RegExp} */
+const labelPhrase = (label) => new RegExp(`\\b${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g');
+
+/** @type {ReadonlyArray<PhraseTwin>} each writer's phrase, in the order a line is read */
+export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
+  // the income row (generators/economy/economicState.js, its label through domain/display/incomeDisplayName.js)
+  phrase(/\bTithes, offerings, and fees for burial and sacramental services collected by resident clergy\./g, 'Offerings, gifts, and fees for funeral and other rites, received by the resident priests.', ['priest'], 'Offerings, gifts, and fees for funeral and other rites.'),
+  phrase(/\bMandatory tithes, and rents from land the faith owns\./g, 'Fixed offerings, and rents from land the faith owns.'),
+  // the labels, longest first (a label inside another is read after it): "Temple Tithes" reads "Temple Offerings", its twin
+  // "Offerings" where no temple stands
+  ...Object.values(INCOME_DISPLAY_NAMES).sort((a, b) => b.length - a.length)
+    .map((label) => phrase(labelPhrase(label), label.replace(/\bTithes\b/, 'Offerings'), ['church'], label.replace(/\bTithes\b/, 'Offerings').replace(/^Temple /, ''))),
+  // the Faith tab (domain/dossier/faithReading.js)
+  phrase(/\bTithes are collected\./g, 'Offerings are received.'),
+  // the services (data/institutionServices.js; generators/servicesGenerator.js)
+  phrase(/\bEvery parish served\./g, 'Every quarter served.'),
+  phrase(/\bsaid by the parish priest\b/g, 'said by the priest', ['priest'], 'said by an officiant'),
+  phrase(/\bFormal church forgiveness, delivered by clergy with flexible interpretations of canon\./g, 'Formal absolution, delivered by priests with flexible readings of the sacred law.', ['priest'], 'Formal absolution, sold with flexible readings of the sacred law.'),
+  phrase(/^Druidic consultation$/g, 'Counsel on the land'),
+  // the crisis stake (domain/crisis/crisisCast.js)
+  phrase(/\bthe church gains while the seat struggles\b/g, 'the temple gains while the seat struggles', ['church'], 'the faith gains while the seat struggles'),
+  // the religious power's description (generators/power/rulingStructure.js; generators/power/factionStanding.js)
+  phrase(/\bChurch institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical\./g, 'Temple institutions hold direct temporal power; offerings, land, and courts are all the priests\'.', ['church', 'priest'], 'The faith holds direct temporal power; offerings and land are its own.'),
+  phrase(/\bChurch holds substantial temporal power; tithes fund civic works and the clergy's opinion\b/g, 'The temples hold substantial temporal power; offerings fund civic works and the priests\' opinion', ['church', 'priest'], 'The faith holds substantial temporal power; offerings fund civic works and its opinion'),
+  phrase(/\bThey denounce the guild from the pulpit;/g, 'They denounce the guild in the temples;', ['church'], 'They denounce the guild openly;'),
+  // the ties between two people and the faith's plot hook (data/npcData.js)
+  phrase(/ is godparent to (.+?)'s eldest child\./g, ' stood witness at the naming of $1\'s eldest child.'),
+  phrase(/ hears (.+?)'s confession each week\b/g, ' takes $1\'s offerings each week'),
+  phrase(/\bA parishioner confessed something to them\b/g, 'A worshipper confided something to them'),
+  // the powers' relationship (generators/factionDynamics.js)
+  phrase(/\bMerchants pay for churches, (.+?) and indulgences\b/g, 'Merchants pay for temples, $1 and festivals', ['church'], 'Merchants pay for $1 and festivals'),
+  // the religious conversion (data/stressTypes.js)
+  phrase(/\bThe tithe is split\b/g, 'The offerings are split'),
+  // the arrival scene (generators/structuralValidator.js)
+  phrase(/\bA stone cathedral anchors the high ground\./g, 'A stone temple anchors the high ground.', ['church'], 'The high ground is built up in stone.'),
+  phrase(/\bThe cathedral bell tower is the first thing visible\b/g, 'The great temple\'s tower is the first thing visible', ['church'], 'A tower is the first thing visible'),
+  // the crime and the plot hook (generators/safetyProfile.js)
+  phrase(/\bThe church's moral authority provides cover for sophisticated fraud\. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity\./g, 'The temple\'s moral authority provides cover for sophisticated fraud. Fake relics, forged grants, and corrupt priests who treat their position as a commercial opportunity.', ['church', 'priest'], 'Religious authority provides cover for sophisticated fraud: fake relics, forged grants, and sellers of blessings who treat the faith as a commercial opportunity.'),
+  Object.freeze({ re: /\bThe garrison chaplain and the commander are the same person, who is authorizing\b/g, lines: Object.freeze([
+    Object.freeze({ text: 'The garrison\'s priest also leads it, and is authorizing', needs: ['garrison', 'priest'] }),
+    Object.freeze({ text: 'The one who keeps the rites also gives the orders, and is authorizing', twinOf: 'The garrison\'s priest also leads it, and is authorizing' }),
+  ]) }),
+  phrase(/\bThe settlement's chaplain also leads its armed men\b/g, 'The settlement\'s priest also leads its armed men', ['priest'], 'One who keeps the rites also leads the armed men'),
+  // the governance conflict (generators/power/governanceNarrative.js)
+  phrase(/\bThe church is demanding veto power over council appointments\./g, 'The temple is demanding veto power over council appointments.', ['church'], 'The faith\'s leaders are demanding veto power over council appointments.'),
+  // the druid's words in the grove houses' descriptions (data/institutionalCatalog.js, data/institutionDescVariants.js)
+  phrase(/\bdruids\b/g, 'grove keepers'),
+  phrase(/\bDruids\b/g, 'Grove keepers'),
+]);
+
+/** The phrase's word in this town: its declared set drawn through the door on the record (the culture's line where the
+ * record admits it, else its twin). @param {PhraseTwin} entry @param {unknown} record @returns {string} */
+const phraseWordIn = (entry, record) => {
+  const drawn = resolveDeclared(entry.lines, {
+    facts: () => factsOf(/** @type {never} */ (record)),
+    poolId: 'churchLinesElsewhere:CHURCH_PHRASES_ELSEWHERE', surface: 'culture', drawKind: 'H',
+  });
+  const text = drawn.line == null ? null : lineText(drawn.line);
+  return typeof text === 'string' ? text : entry.lines[0].text;
+};
+
+/**
+ * A stored line as this town prints it: the six, and a record with no culture, as stored; a town of the five with each
+ * phrase above in its plain word.
+ * @template T
+ * @param {T} line the stored line (a non-string passes through)
+ * @param {Parameters<typeof churchWordsHeld>[0]} record the record the page reads
+ * @returns {T}
+ */
+export function churchLineShown(line, record) {
+  if (typeof line !== 'string' || !line || churchWordsHeld(record)) return line;
+  let out = /** @type {string} */ (line);
+  for (const entry of CHURCH_PHRASES_ELSEWHERE) {
+    entry.re.lastIndex = 0;
+    if (!entry.re.test(out)) continue;
+    entry.re.lastIndex = 0;
+    out = out.replace(entry.re, phraseWordIn(entry, record));
+  }
+  return /** @type {T} */ (/** @type {unknown} */ (out));
+}
+
+/**
+ * A house's catalogue tags as the print lays them: the bare tag "church" (the catalogue's `tags: ['religious', 'church']`)
+ * is the church's word and is not printed in a town of the five; every other tag stands.
+ * @param {ReadonlyArray<unknown>} tags @param {Parameters<typeof churchWordsHeld>[0]} record @returns {ReadonlyArray<unknown>}
+ */
+export function churchTagsShown(tags, record) {
+  if (!Array.isArray(tags) || churchWordsHeld(record)) return tags;
+  return tags.filter((t) => String(t).toLowerCase() !== 'church');
+}
+
+/** @typedef {string | ReadonlyArray<PhraseLine>} TitleCell a plain title, or a declared set drawn through the door */
+/** @type {Readonly<Record<string, TitleCell | Readonly<{ male: TitleCell, female: TitleCell }>>>} a stored title -> its plain title outside the six */
+const TITLES_ELSEWHERE = Object.freeze({
+  'the abbot': Object.freeze({ male: 'the head monk', female: 'the head nun' }),
+  'the senior abbot': Object.freeze({ male: 'the head monk', female: 'the head nun' }),
+  'the abbess': 'the head nun',
+  'the senior abbess': 'the head nun',
+  'the bishop': Object.freeze({
+    male: Object.freeze([Object.freeze({ text: 'the chief priest', needs: Object.freeze(['priest']) }), Object.freeze({ text: 'the head of the faith', twinOf: 'the chief priest' })]),
+    female: Object.freeze([Object.freeze({ text: 'the chief priestess', needs: Object.freeze(['priest']) }), Object.freeze({ text: 'the head of the faith', twinOf: 'the chief priestess' })]),
+  }),
+  'the archdruid': 'the grove keeper',
+});
+
+/**
+ * A card's printed title (the house's title as the card stores it, or the holder's form of it: "the senior abbess") in
+ * this town: the six, and a record with no culture, as given; a town of the five with the church's and the druid's
+ * titles in their plain words. Matched without regard to case; the first letter's case is kept.
+ * @param {unknown} title @param {Parameters<typeof churchWordsHeld>[0]} record @param {unknown} [gender] the holder's
+ * @returns {unknown}
+ */
+export function titleShownIn(title, record, gender) {
+  if (typeof title !== 'string' || !title || churchWordsHeld(record)) return title;
+  const cell = TITLES_ELSEWHERE[title.trim().toLowerCase()];
+  if (!cell) return title;
+  const sexed = typeof cell === 'string' || Array.isArray(cell) ? cell
+    : String(gender).toLowerCase() === 'female' ? /** @type {{ female: TitleCell }} */ (cell).female : /** @type {{ male: TitleCell }} */ (cell).male;
+  const word = typeof sexed === 'string' ? sexed : phraseWordIn({ re: /$^/, lines: /** @type {ReadonlyArray<PhraseLine>} */ (sexed) }, record);
+  return /^[A-Z]/.test(title.trim()) ? word.charAt(0).toUpperCase() + word.slice(1) : word;
+}

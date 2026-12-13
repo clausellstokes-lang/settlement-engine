@@ -17,7 +17,7 @@
  * Pure; lazy-only (its readers are the Crisis tab, the print chapter, the journal).
  */
 
-import { castReasonShown, crisisHookFor } from './crisisHooks.js';
+import { castReasonShown, crisisHookFor } from './crisisHooks.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { crisisContainer } from '../facts/crisisKind.js';
 import { CRISIS_ROLE_LABEL, STAKE_REASONS, effectiveCastOf } from './crisisCast.js';
 import { composeTonightSheet } from '../summary/tonightSheet.js';
@@ -218,7 +218,7 @@ const andList = (names) => (names.length < 2 ? names.join('') : `${names.slice(0
  * @returns {{ stake: StakeShown, reason: string }}
  */
 function stakeShown(s, govName, k) {
-  if (!(k.stake === 'split' && k.reason === STAKE_REASONS.untouched)) return { stake: k.stake, reason: k.reason };
+  if (!(k.stake === 'split' && k.reason === STAKE_REASONS.untouched)) return { stake: k.stake, reason: churchLineShown(k.reason, /** @type {never} */ (s)) }; // SOUTH ASIAN BUILD 1, U1: the culture's words
   const many = pluralPowerName(k.factionId);
   if (govName && k.factionId === govName) return { stake: 'answers', reason: many ? 'they govern here' : 'it governs here' };
   const others = quarrelsOf(s, k.factionId);
@@ -290,7 +290,7 @@ export function composeCrisisPage(settlement) {
         holderDoorId: l.holderId ? castDoorId(s, 'npc', l.holderId) : null,
       })),
       seeFirst: (entry.cast?.playersSeeFirst || []).flatMap((id) => facts.filter((f) => f.id === id).map((f) => ({ id: f.id, label: f.label, text: f.text }))),
-      ifNothingIsDone: str(entry.viabilityNote),
+      ifNothingIsDone: churchLineShown(str(entry.viabilityNote), /** @type {never} */ (s)), // SOUTH ASIAN BUILD 1, U1
     };
     return { section, rank: entry.cast?.rank || Number.MAX_SAFE_INTEGER };
   });

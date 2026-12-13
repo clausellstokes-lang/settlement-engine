@@ -296,6 +296,12 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
     "the priest": ["Imam"],
     "the elder priest": ["Imam"],
     "the garrison commander": ["Qaid"],
+    // SOUTH ASIAN BUILD 1, U1 (E-150 point 3 (b)): the church's and the druid's words are not this culture's; the abbot prints
+    // "Head Monk" or "Head Nun" (the plain register of the bishop's "Chief Priest"), the archdruid "Grove Keeper", the grove elder "Elder"
+    "the abbot": [{ male: "Head Monk", female: "Head Nun" }],
+    "the senior abbot": [{ male: "Head Monk", female: "Head Nun" }],
+    "the archdruid": ["Grove Keeper"],
+    "the grove elder": ["Elder"],
   }),
   norse: Object.freeze({
     "the lord": ["Jarl"],
@@ -318,21 +324,37 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
     "the lord": ["Tlatoani"],
     "the monarch": ["Huey Tlatoani"],
     "the priest": ["Tlamacazqui"],
+    "the abbot": [{ male: "Head Monk", female: "Head Nun" }], // SOUTH ASIAN BUILD 1, U1: as the arabic overlay's note says
+    "the senior abbot": [{ male: "Head Monk", female: "Head Nun" }],
+    "the archdruid": ["Grove Keeper"],
+    "the grove elder": ["Elder"],
   }),
   south_asian: Object.freeze({
     "the headman": ["Mukhiya"],
     "the lord": [{ male: "Raja", female: "Rani" }],
     "the monarch": [{ male: "Maharaja", female: "Maharani" }],
     "the priest": ["Purohit"],
+    "the abbot": [{ male: "Head Monk", female: "Head Nun" }], // SOUTH ASIAN BUILD 1, U1: as the arabic overlay's note says
+    "the senior abbot": [{ male: "Head Monk", female: "Head Nun" }],
+    "the archdruid": ["Grove Keeper"],
+    "the grove elder": ["Elder"],
   }),
   steppe: Object.freeze({
     "the lord": [{ male: "Khan", female: "Khatun" }],
     "the war-leader": ["Noyan"],
     "the occupying governor": ["Darughachi"],
     "the priest": ["Shaman"],
+    "the abbot": [{ male: "Head Monk", female: "Head Nun" }], // SOUTH ASIAN BUILD 1, U1: as the arabic overlay's note says
+    "the senior abbot": [{ male: "Head Monk", female: "Head Nun" }],
+    "the archdruid": ["Grove Keeper"],
+    "the grove elder": ["Elder"],
   }),
   east_asian: Object.freeze({
     "the lord": ["Daimyo"],
+    "the abbot": [{ male: "Head Monk", female: "Head Nun" }], // SOUTH ASIAN BUILD 1, U1: as the arabic overlay's note says
+    "the senior abbot": [{ male: "Head Monk", female: "Head Nun" }],
+    "the archdruid": ["Grove Keeper"],
+    "the grove elder": ["Elder"],
   }),
   greek: Object.freeze({
     "the mayor": ["Archon"],

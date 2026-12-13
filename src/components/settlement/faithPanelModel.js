@@ -16,7 +16,7 @@
  * Pure; no rng; no mutation.
  */
 
-import { describeDeityEffects } from '../../domain/display/deityEffects.js';
+import { describeDeityEffects } from '../../domain/display/deityEffects.js'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { divineMandateStatus } from '../../domain/worldPulse/religionState.js';
 // W-FAITH F7c — the deepening read-model (top-3 character, boon/bane, the
 // cumulative field in band words). Computed HERE, from the records this model
@@ -200,7 +200,7 @@ export function faithPanelModel(settlement) {
   const patronSnap = config.primaryDeitySnapshot || null;
   if (!patronSnap || typeof patronSnap !== 'object') {
     const reading = faithReadingOf(settlement);
-    return { hasEmbed: false, reading, line: faithLinesOf(reading, { tierNoun: tierNounFor(settlement?.tier) }), hint: faithHintOf(reading) };
+    return { hasEmbed: false, reading, line: faithLinesOf(reading, { tierNoun: tierNounFor(settlement?.tier) }).map((l) => churchLineShown(l, settlement)), hint: faithHintOf(reading) };
   }
 
   const cultsSnap = Array.isArray(config.cultDeitySnapshots) ? config.cultDeitySnapshots : [];

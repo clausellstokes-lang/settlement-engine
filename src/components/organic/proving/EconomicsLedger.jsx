@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import Button from '../../primitives/Button.jsx';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicEconomicsLedger.css';
@@ -300,7 +300,7 @@ export function EconomicsLedger({ economicState, settlement, narrativeNote, save
           <Account unit="%" totalForm={LEDGER_CHOICES.total}
             rows={eco.incomeSources.map((src) => {
               const shownDesc = incomeDescShown(s, src, ordinaryIncomeLineOf);
-              return { name: <>{src.isCriminal && <><ClerksWord>Criminal</ClerksWord> </>}{incomeDisplayName(src)}</>, note: shownDesc || null, figure: String(src.percentage) };
+              return { name: <>{src.isCriminal && <><ClerksWord>Criminal</ClerksWord> </>}{churchLineShown(incomeDisplayName(src), s)}</>, note: shownDesc || null, figure: String(src.percentage) };
             })}
             closing={revenuesOffTheLists(s).length > 0 ? <>Also earned, with no share recorded: {revenuesOffTheLists(s).map((r, i) => <span key={r.text}>{i > 0 ? ' ' : ''}<strong>{r.text}</strong>, {r.desc}</span>)}</> : null} />
         </SectionFold>

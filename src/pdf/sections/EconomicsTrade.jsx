@@ -11,7 +11,7 @@
  *   - Shadow economy: capture rate + operations + criminal chains + crime types
  *   - Active economic issues with descriptions, priorities, suggested fixes
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View, Text } from '@react-pdf/renderer'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
   ChapterBand, ChapterHeadline, StatStrip, ThreeCol, BulletList, HairRule, Tag,
@@ -116,7 +116,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
           {e.incomeSources.map((s, i) => (
             <View key={`inc-${i}`} style={{ marginBottom: 3 }} wrap={false}>
               <BarMeter
-                label={cap(incomeDisplayName(s) || s.name || 'Source')} /* CULTURE-TRUE 127 (C2): the label, the key stays */
+                label={cap(churchLineShown(incomeDisplayName(s), settlement) || s.name || 'Source')} /* CULTURE-TRUE 127 (C2): the label, the key stays */
                 value={s.percentage || 0}
                 sublabel={`${num(s.percentage || 0)}%`}
                 tone={s.isCriminal ? 'bad' : 'gold'}

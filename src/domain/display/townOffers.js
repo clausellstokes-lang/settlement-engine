@@ -24,7 +24,7 @@ import { filterDeclared } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { seatVacantOf, seatCircumstancesOf } from '../seat/seatCircumstances.js';
 import { siegeMotionOf } from '../facts/siegeMotion.js';
-import { stressTypesOf } from '../people/stressPowerFaces.js';
+import { stressTypesOf } from '../people/stressPowerFaces.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 
 /**
  * @typedef {{ name: string, desc: string, institution: string, category: string,
@@ -288,6 +288,41 @@ export function townOffersFamily(record, family, { audience = 'player' } = {}) {
  */
 export function servicesShownOf(record, { audience = 'player', stored } = {}) {
   const services = stored === undefined ? servicesOfRecord(record) : stored;
+  return cultureWordsOfServices(servicesWithDerived(record, services, audience), record);
+}
+
+/**
+ * SOUTH ASIAN BUILD 1, U1 (E-150): every row a page prints, its name and its description, in the town's culture's words
+ * (`churchLinesElsewhere.js :: churchLineShown`): the six and a record with no culture as stored. A row whose words do not
+ * move is handed on as it is; a map with no moved row is handed on whole. The record is never written.
+ * @param {unknown} services the category map (or the bare list) a page prints @param {unknown} record @returns {unknown}
+ */
+function cultureWordsOfServices(services, record) {
+  /** @param {unknown} list */
+  const rowsOf = (list) => {
+    if (!Array.isArray(list)) return list;
+    let moved = false;
+    const out = list.map((row) => {
+      if (!row || typeof row !== 'object') return row;
+      const r = /** @type {{ name?: unknown, desc?: unknown }} */ (row);
+      const name = churchLineShown(r.name, record); const desc = churchLineShown(r.desc, record);
+      if (name === r.name && desc === r.desc) return row;
+      moved = true;
+      return { ...row, name, desc };
+    });
+    return moved ? out : list;
+  };
+  if (Array.isArray(services)) return rowsOf(services);
+  if (!services || typeof services !== 'object') return services;
+  /** @type {Record<string, unknown>} */ const out = {};
+  let moved = false;
+  for (const [category, list] of Object.entries(services)) { out[category] = rowsOf(list); if (out[category] !== list) moved = true; }
+  return moved ? out : services;
+}
+
+/** The stored map with the derived rows added (the page's rows before their words are read). @param {unknown} record
+ * @param {unknown} services @param {'owner' | 'player' | string} audience @returns {unknown} */
+function servicesWithDerived(record, services, audience) {
   const derived = derivedOffersOf(record, storedOffersOf(services), audience === 'owner' ? 'owner' : 'player');
   if (derived.length === 0) return services;
   /** @type {Record<string, unknown[]>} */

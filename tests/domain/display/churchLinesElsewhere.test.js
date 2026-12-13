@@ -1,0 +1,110 @@
+/**
+ * churchLinesElsewhere.test.js - SOUTH ASIAN BUILD 1, U1 (the chair's ruling E-150 point 3 (b)): THE CHURCH'S AND THE
+ * DRUID'S WORDS IN A TOWN OF THE FIVE CULTURES OUTSIDE THE SIX, READ AT PRINT.
+ *
+ * REDS WHEN: a writer the measure traced (SOUTH ASIAN MEASURE 1's REPORT (2), its church rows) prints a church or druid
+ * word in a town of the five, read through its print leaf; or a line moves in a town of the six or in a record that names
+ * no culture; or the print's bare "Church" tag, a card's printed title, or the abbot's honorific prints the church's word
+ * in a town of the five.
+ *
+ * The lines are each writer's own, read from its module where the module exports it, else as the writer stores it.
+ */
+import { describe, expect, test } from 'vitest';
+import { churchLineShown, churchTagsShown, titleShownIn, CHURCH_PHRASES_ELSEWHERE } from '../../../src/domain/display/churchLinesElsewhere.js';
+import { servicesShownOf } from '../../../src/domain/display/townOffers.js';
+import { honorificOfTitle } from '../../../src/data/faceHonorifics.js';
+import { STAKE_REASONS } from '../../../src/domain/crisis/crisisCast.js';
+import { STRESS_TYPE_MAP } from '../../../src/data/stressTypes.js';
+import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
+
+const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
+const SIX = ['germanic', 'latin', 'celtic', 'norse', 'slavic', 'greek'];
+const town = (culture) => ({ config: { culture } });
+
+/** The family the measure counted (sa-leaks.mjs's church list), with the druid's words (E-150). */
+const CHURCH_WORD = /\b(church(es)?|parish(es|ioners?)?|cathedrals?|abbots?|abbess(es)?|bishops?|tithes?|confess(ion|ed)|godparents?|pulpit|chaplains?|indulgences?|sacrament(s|al)?|druid(s|ic)?|archdruid)\b/i;
+
+/** Each writer's stored line (its template's names filled as a birth fills them). */
+const STORED = Object.freeze([
+  'Tithes, offerings, and fees for burial and sacramental services collected by resident clergy.', // economicState.js:247
+  'Temple Tithes', // the label incomeDisplayName.js prints for "Church Tithes"
+  'Temple Tithes & Rents',
+  'Mandatory tithes, and rents from land the faith owns.',
+  'A grand temple keeps the faith in the city. Tithes are collected. Devotion runs deep.', // faithReading.js:487 among its kin
+  INSTITUTION_SERVICES['Parish churches (10-30)']['Full religious coverage'].desc,
+  INSTITUTION_SERVICES['Access to parish church']['Last rites'].desc,
+  'Formal church forgiveness, delivered by clergy with flexible interpretations of canon.', // servicesGenerator.js:262
+  'Druidic consultation', // the grove council's service, by name
+  `Religious Authorities gains · ${STAKE_REASONS.gainsChurch}`,
+  'Church institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical. They govern through the High Temple Council.', // rulingStructure.js
+  "Church holds substantial temporal power; tithes fund civic works and the clergy's opinion on appointments carries decisive weight. They are always at odds.",
+  'They denounce the guild from the pulpit; the guild gives openly to the poor and makes the denunciations look selective.', // factionStanding.js:362
+  "Asha Rao is godparent to Vikram Iyer's eldest child. The tie was made before their careers set them against each other.", // npcData.js:2385
+  "Asha Rao hears Vikram Iyer's confession each week and keeps Vikram Iyer's accounts each month. Neither duty is written down.", // npcData.js:1958
+  'A parishioner confessed something to them three months ago. The information is dangerous. They cannot act on it.', // npcData.js:1226
+  'The Merchant Guilds now have more money than the Religious Authorities have sway. Merchants pay for churches, charities and indulgences, and they set the terms.', // factionDynamics.js:774
+  STRESS_TYPE_MAP.religious_conversion.viabilityNote,
+  "The tithe is split, and the old house's property has no clear owner.",
+  'The road climbs. A stone cathedral anchors the high ground.', // structuralValidator.js:291 inside its scene
+  'The cathedral bell tower is the first thing visible from this direction.',
+  "The church's moral authority provides cover for sophisticated fraud. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity.", // safetyProfile.js:474
+  'The garrison chaplain and the commander are the same person, who is authorizing military action for reasons that sound theological.',
+  "The settlement's chaplain also leads its armed men, and is authorizing military action for reasons that sound theological.",
+  'The church is demanding veto power over council appointments. The council has not yet refused publicly.', // governanceNarrative.js:488
+  "A council of senior druids who govern their circle's relationship with the settlement around it.", // the grove council's description
+  'Druids gathered in a circle and rooted to the country around them.',
+]);
+
+describe('U1: every traced line prints its plain word in a town of the five, and as stored in the six', () => {
+  test('each line holds a church or druid word as stored (the measure is not vacuous)', () => {
+    expect(STORED.filter((l) => !CHURCH_WORD.test(l))).toEqual([]);
+  });
+  test.each(FIVE)('%s: no line prints a church or druid word', (culture) => {
+    expect(STORED.map((l) => churchLineShown(l, town(culture))).filter((l) => CHURCH_WORD.test(l))).toEqual([]);
+  });
+  test.each(SIX)('%s: every line prints as stored', (culture) => {
+    expect(STORED.map((l) => churchLineShown(l, town(culture)))).toEqual([...STORED]);
+  });
+  test('a record that names no culture prints as stored; a template keeps its names', () => {
+    expect(STORED.map((l) => churchLineShown(l, {}))).toEqual([...STORED]);
+    expect(churchLineShown(STORED[13], town('south_asian'))).toBe("Asha Rao stood witness at the naming of Vikram Iyer's eldest child. The tie was made before their careers set them against each other.");
+  });
+  test('every phrase of the table is used by a traced line (no phrase stands for nothing)', () => {
+    const unused = CHURCH_PHRASES_ELSEWHERE.filter(({ re }) => !STORED.some((l) => { re.lastIndex = 0; return re.test(l); }));
+    expect(unused.map(({ re }) => String(re))).toEqual([]);
+  });
+});
+
+describe('U1: the print leaves', () => {
+  const services = (culture) => servicesShownOf({
+    config: { culture },
+    availableServices: { religious: [{ name: 'Full religious coverage', desc: INSTITUTION_SERVICES['Parish churches (10-30)']['Full religious coverage'].desc, institution: 'Parish churches (10-30)' }],
+      other: [{ name: 'Druidic consultation', desc: 'Advise city authorities on ecological matters.', institution: 'Elder Grove Council' }] },
+  }, { audience: 'owner' });
+  test('the services leaf: a South Asian town prints the plain words; a Germanic town as stored', () => {
+    const sa = /** @type {Record<string, Array<{ name: string, desc: string }>>} */ (services('south_asian'));
+    expect(sa.religious[0].desc).toBe('Every quarter served. Religious observance accessible to all.');
+    expect(sa.other[0].name).toBe('Counsel on the land');
+    const de = /** @type {Record<string, Array<{ name: string, desc: string }>>} */ (services('germanic'));
+    expect(de.religious[0].desc).toBe('Every parish served. Religious observance accessible to all.');
+    expect(de.other[0].name).toBe('Druidic consultation');
+  });
+  test('the print\'s bare "Church" tag: not printed in a town of the five, printed in the six', () => {
+    expect(churchTagsShown(['religious', 'church'], town('south_asian'))).toEqual(['religious']);
+    expect(churchTagsShown(['religious', 'church'], town('germanic'))).toEqual(['religious', 'church']);
+  });
+  test('the printed title and the honorific: Head Monk and Head Nun, Chief Priest, Grove Keeper in the five', () => {
+    expect(titleShownIn('the senior abbess', town('south_asian'), 'female')).toBe('the head nun');
+    expect(titleShownIn('the abbot', town('steppe'), 'male')).toBe('the head monk');
+    expect(['the chief priestess', 'the head of the faith']).toContain(titleShownIn('the bishop', town('arabic'), 'female')); // the declared set: the town's clergy decides
+    expect(titleShownIn('the archdruid', town('mesoamerican'), 'male')).toBe('the grove keeper');
+    expect(titleShownIn('the senior abbess', town('latin'), 'female')).toBe('the senior abbess');
+    for (const culture of FIVE) {
+      expect(honorificOfTitle('the abbot', 'female', 's', { culture })).toBe('Head Nun');
+      expect(honorificOfTitle('the senior abbot', 'male', 's', { culture })).toBe('Head Monk');
+      expect(honorificOfTitle('the archdruid', 'male', 's', { culture })).toBe('Grove Keeper');
+      expect(honorificOfTitle('the grove elder', 'male', 's', { culture })).toBe('Elder');
+    }
+    expect(honorificOfTitle('the abbot', 'female', 's', { culture: 'germanic' })).toBe('Abbess');
+  });
+});

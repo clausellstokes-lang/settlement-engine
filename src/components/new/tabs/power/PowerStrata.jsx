@@ -21,7 +21,7 @@
  * rendered without a dossier entity provider (its safe no-op default).
  */
 
-import { useState } from 'react';
+import { useState } from 'react'; import { churchLineShown } from '../../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { FS, MUTED, BORDER, swatch } from '../../../theme.js';
 import { Section } from '../../Primitives.jsx';
 import { FACTION_COLORS } from '../../tabConstants.js';
@@ -498,7 +498,7 @@ function seatListTitle(powers) {
  */
 export function PowerStrata({ settlement, powerStructure, expandedFaction, setExpandedFaction, focusIndex, focusedRowRef, showCoupChip = true, shownOnTab = [], reader = false, audience = undefined }) {
   const { powers, roster } = derivePowerStrata(settlement);
-  const groups = groupRelationships(powerStructure?.factionRelationships);
+  const groups = groupRelationships((Array.isArray(powerStructure?.factionRelationships) ? powerStructure.factionRelationships : []).map((r) => (r && typeof r === 'object' ? { ...r, narrative: churchLineShown(r.narrative, settlement) } : r))); // SOUTH ASIAN BUILD 1, U1: the culture's words
   const factionSupport = deriveFactionSupport(settlement);
 
   return (

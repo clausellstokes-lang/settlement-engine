@@ -139,11 +139,8 @@ export const ALLOWANCES = Object.freeze([
   { id: 'church-land', unit: '127c', source: 'factionDynamics.js:764 -> powerStructure.factionRelationships[].narrative', pages: ['owner', 'players'], re: /Church land exemptions and the church's rules/ },
   { id: 'church-endowment', unit: '127c', source: 'institutionDescVariants.js (Almshouse) -> institutions[].desc', pages: ['owner', 'players'], re: /church endowment/i },
   { id: 'council-aldermen', unit: '127c', source: 'power/rulingStructure.js -> powerStructure.factions[].desc', pages: ['owner', 'players'], re: /A full council governs the city: aldermen/ },
-  { id: 'parish-served', unit: '127c', source: 'institutionServices.js -> availableServices', pages: ['owner', 'players'], re: /Every parish served/ },
   { id: 'parish-priest-rites', unit: '127c', source: 'institutionServices.js (Access to parish church) -> availableServices', pages: ['owner', 'players'], re: /said by the parish priest/ },
   { id: 'npc-no-say-church', unit: '127c', source: 'npcStructureVariants.js -> npcs[] constraint', pages: ['owner'], re: /no say over the church or its clergy/ },
-  { id: 'crisis-church-gains', unit: '127c', source: 'crisis/crisisCast.js -> stress.cast', pages: ['owner'], re: /the church gains while the seat struggles/ },
-  { id: 'parishioner-hook', unit: '127c', source: 'a plot-hook template -> npcs[].plotHooks[]', pages: ['owner'], re: /A parishioner confessed/ },
   // 127c's DISPLAY pool (not stored; named to the chair as an omission of TABLE-127): the Overview's town-image desk
   { id: 'overview-cathedral', unit: '127c', source: 'data/dossierStateProse/general.generated.js (the Overview desk)', pages: ['owner', 'players'], re: /given it from the cathedral|cathedral stands taller|keeps a cathedral, a bishop's church|by the cathedral bells|cathedral dominates the skyline|cathedral's spire/ },
 ]);
@@ -154,7 +151,10 @@ export const ALLOWANCES = Object.freeze([
 // Arabic (dp-city-0, dp-metropolis-0), where `institutionDescShown.js` now prints each line's twin
 // (`institutionDescChurchTwins.js`). The six European cultures keep these words by the same ruling, and no European city is in
 // the grid.
-export const ALLOWANCE_CEILING = 14;
+// SOUTH ASIAN BUILD 1, U1 (E-150): 14 -> 11. Three allowances read no line of the grid any more and leave by this file's law:
+// parish-served, crisis-church-gains and parishioner-hook, which `churchLinesElsewhere.js` now prints in the culture's plain
+// word in a town of the five (the services leaf, the crisis page, the plot hooks). The six keep these words by the same ruling.
+export const ALLOWANCE_CEILING = 11;
 
 /**
  * Judge one page's views. @param {Record<string, string[]>} views @param {string} culture @param {RegExp} frozen

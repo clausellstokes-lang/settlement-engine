@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { safetyLineSaidOnce } from '../../../domain/display/guardLineUnderTheLaw.js';
 import { FS, swatch, MUTED } from '../../theme.js';
 import { serif, Section } from '../Primitives';
@@ -417,7 +417,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               Crisis tab, which the owner's own view registers (OutputContainer.jsx :: hasCrisisTab: not a player view, not a
               shared page); there this box leaves it to that tab. A player view and a shared page carry no Crisis tab, so they
               keep it here, exactly as before. */}
-          {stressObj?.viabilityNote&&(playerView||publicDossier)&&<p style={{fontSize: proseFontSize(FS['11.5'], isMobile),color:swatch['#5A3A10'],fontStyle:'italic',margin:0,lineHeight:1.4}}>{stressObj.viabilityNote}</p>}
+          {stressObj?.viabilityNote&&(playerView||publicDossier)&&<p style={{fontSize: proseFontSize(FS['11.5'], isMobile),color:swatch['#5A3A10'],fontStyle:'italic',margin:0,lineHeight:1.4}}>{churchLineShown(stressObj.viabilityNote, r)}</p>}
           {/* DS-DEF-8: what the override means for this town, in its own voice. */}
           <ProseBlock lines={statusLines} settlementName={r.name} tier={r.tier}
             style={{fontSize:proseFontSize(FS.xs, isMobile),color:swatch['#3A2A10'],lineHeight:1.5,margin:'6px 0 0',fontStyle:'italic'}}/>
@@ -561,7 +561,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
                 // repeats a sentence the public-order paragraph above already printed (a slave
                 // revolt's "Active armed conflict between revolt participants …") keeps its name
                 // and the rest of its description; the sentence is said once, up there.
-                const desc = sentencesNotIn(ct.desc, safetyLine);
+                const desc = sentencesNotIn(churchLineShown(ct.desc, r), safetyLine); // SOUTH ASIAN BUILD 1, U1
                 return (
                 <div key={i} style={{background:swatch['#FAF8F4'],border:'1px solid #e0d0b0',padding:'7px 10px'}}>
                   <div style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:swatch.inkMag2,marginBottom:desc?2:0}}>{ct.type}</div>

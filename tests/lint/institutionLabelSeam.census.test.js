@@ -277,6 +277,12 @@ const ALLOWED_WORD_SITES = Object.freeze({
     count: 8,
     why: 'LOOKUP KEYS, never values: the identity of a stored description line (its catalogue or variant path), never printed; every reader-facing value carries no church word (tests/domain/display/institutionDescChurchTwins.test.js)',
   },
+  // SOUTH ASIAN BUILD 1, U1 (E-150): the church phrases a stored line carries, matched to print the culture's plain word in a town
+  // of the five; the claim is pinned by tests/domain/display/churchLinesElsewhere.test.js.
+  'src/domain/display/churchLinesElsewhere.js': {
+    count: 3,
+    why: 'MATCHERS, never values: the stored phrase a town of the five reads in its own word (the regex left-hand side); no replacement carries the word (tests/domain/display/churchLinesElsewhere.test.js)',
+  },
 });
 
 
