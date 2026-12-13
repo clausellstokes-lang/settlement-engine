@@ -2804,3 +2804,146 @@ They stand until an entry here rules otherwise.
     sort (N-23 point 5); a second reader of the tabs' lane before its join; a fifth veil reader after the cures; the
     readers' units as rows (M3-1 to M3-25, M4-1 to M4-21); the two gate tables read whole before the four cultures
     leave the church's words (N-19 point 6); the order for the six's rows; the joining of the names' two lanes.
+
+- **N-26 THE STAPLE'S THIRD CUT ACCEPTED, ITS FIGURE SIGNED AND ITS COMPLETION ORDERED; THE DOOR'S COLLISION CASE READ
+  BY FAMILY AND SHELF; THE VEIL'S D2 CURED; THE NORSE-INSPIRED FORMS CLOSED; TWO SEATS SEATED AND THE STAPLE'S BUILDER
+  FOLLOWED (written 09:50 UTC on 2026-12-13).**
+  - 1. THE SEATS.
+    - (a) SEATED at 09:36 UTC, on the record at `5d2209f8fc49`: ENGINE STEP 10 (`session_01FbPLbdEszkfNzUrjSnhJTo`;
+      its lane at `f81b803443ca`; its start file's sha256
+      `e33224286d89b521d128a6a70e67e4c09fd0506955df736bdbf349330e135c87`) and HOUSE NAMES CHECK 1
+      (`session_01FbPLbbuJVh1BteVSuiy2RZ`; a new branch made at `fdc6cbcc8bd5`; its start file's sha256
+      `5f7b7bd6b9119fe7abffa882ccd09594cfc43014ba8a326b747ab9e3eae6bea5`).
+    - (b) CLOSED: STAPLE BUILD 6, at its line, by its own STATE at 09:31 UTC; its lane at `405b1c22f88a`. STAPLE BUILD
+      7 follows by pointer (`prompts/START-STAPLE-BUILD-7.txt`, on the record with this entry) and is seated when this
+      entry is on the remote.
+    - (c) THE COUNT: eight run as this is written, nine with the staple's successor. The tenth waits (N-25 point 1
+      (d)): a reading of the meter at 09:40 UTC shows no room to spare.
+    - (d) BASES HELD, nothing asked: NAMES ROWS BUILD 1 (at `41a27bbe1109`; its seven files 112 of 112; the scan's 33
+      pending named, not its own) and SOUTH ASIAN BUILD 4 (at `8661f5c6fcd4`; 126 of 127, the one red its
+      predecessor's by name, `personRenameHeldForms` K12-S2 "C dp-hamlet-8").
+  - 2. THE STAPLE.
+    - (a) THE HOLDER'S AMENDMENT SIGNED AS READ (`e1304ae273`). `fortuneLawFortune` (d) reads THE ROSTER AS DRAWN at
+      its recompute alone: the stored roster with each row the town's own trace names as withheld by the staple,
+      rebuilt from the catalogue's row at the town's tier. No expected value was edited. By the seat: red 3 of 12
+      before, green 12 of 12; its plant reds 3.
+    - (b) THE THIRD CUT (`13998c4a85`) IS ACCEPTED AS BUILT AND ITS FIGURE IS SIGNED. The cut: a mill row is withdrawn
+      where the staple holds no bread grain; the Bakers are drawn at their authored chance and, where bread grain is
+      not the first grain (a tie keeps it), are kept at the bread share by a draw on a stream of their own, never the
+      main stream; both are withdrawn after every draw, the cascade's too, and kept as drawn. OLD BESIDE NEW, over the
+      1,245: the mill rows leave 75 births (every maize-whole birth that held one); the Bakers leave 78 (maize-whole
+      38; rice-first 40, the East-Asian-inspired 17 and the South-Asian-inspired 23; no bread-first birth loses them;
+      4 of the 78 from a cascade's draw). Beside the tree that withdraws nothing: a row withdrawn in 324; another row
+      moved in 0; the food record in 0; the standing in 0; the printed label in 0. Red first 9 of 16, green 16 of 16,
+      five plants red.
+    - (c) THE LINE ACCEPTED, the owner's to veto (N-19 point 4 (f)). Old: "This <tier> feeds itself from what its own
+      land gives." New, by what the place lives on: "This <tier> lives on the fish of its own waters."; "... its own
+      herds."; "... the game of its own land."; and for a maize-whole place "This <tier> lives on maize, which it
+      grinds at home."
+    - (d) NOT JOINABLE, AND ITS GOLDENS NOT TAKEN AGAIN (49 of the 525, named by row in `U5-CUT3-RULE-PROOF.md`),
+      until what follows is cured. The proof holds the food record, the standing and the label still. Two holders show
+      that the rest of the record moves: `foodExports` (its one witness, `soak1k-247`, a Mesoamerican-inspired hamlet
+      that grows a surplus, sold its grain through the grain chain, which read the mill now withheld; it now sells
+      none of it) and `presumedThings.walker` ARM 2 (13 lines, one of substance: the viability's "Add Mill
+      (water-powered or windmill) or Mills (2-5)" for a town whose staple withholds its mill). Neither is pinned; each
+      returns by a cure.
+    - (e) THE CHAIR'S FIND, BY READING THE CUT: the roster step's test of the Bakers reads no source. So a Bakers row
+      a maker forced on by a toggle, a custom row of that name, and a row a repair added are withdrawn by the bread
+      share as a drawn row is. The mill is safe: its test reads `required`. RULED: THE STAPLE WITHHOLDS ONLY A ROW THE
+      DRAW GAVE; A ROW THE MAKER FORCED ON, AND A CUSTOM ROW, STAND. Red first. Every other source a withdrawn row
+      bears is tabled by count and ruled on that table.
+    - (f) THE TRACE'S SENTENCES RULED. N-25 point 3 (d) stands: every withheld row leaves its line, the cascade's rows
+      too. The seat's question: no mill is withheld in a rice-first place, so the Bakers' row there has no sentence,
+      and the maize sentence would be false. RULED, each the owner's to veto: where the first grain is rice, "This
+      <tier> lives on rice, and bakes little bread."; where it is maize, the maize sentence, for the mill's row and
+      the Bakers' row alike; where the place lives on a substitute, the substitute's. THE SENTENCE NAMES THE PLACE'S
+      FIRST GRAIN; a blend whose first grains tie is tabled.
+    - (g) WHAT THE PAGE READS OF A WITHHELD HOUSE: A MEASURE FIRST, AND THE PRINCIPLE RULED. The chair read these
+      readers by name: the grain chain, whose houses are the mills (`supplyChainData.js`); the resource row whose
+      houses are the Mill and the Bakers (`resourceChains.js`); the mill check for towns (`economy/foodBalance.js`);
+      and the tabs that list a chain's houses and what a resource still needs. THE MEASURE: over the births that
+      withhold a row, beside the tree that withdraws nothing, every stored field outside the roster that moves, and
+      every printed line that names a withheld house as standing or asks for one, by kind and count. THE PRINCIPLE: A
+      PLACE WHOSE STAPLE WITHHOLDS ITS MILL WORKS ITS STAPLE AT HOME. So every reader that asks whether the staple's
+      grain is worked there is answered yes (the chain stands, what the place sold of its surplus it still sells, and
+      no warning and no line asks for a mill); NO LINE NAMES A WITHHELD HOUSE AS STANDING; and what the Bakers alone
+      gave goes with them. Each kind is cured on the chair's word after the table. WHY A CURE AND NOT A PIN: a hamlet
+      that grows a surplus and sells none of it, and a town told to add the mill its own staple withholds, are the
+      incoherence the owner judges towns by.
+    - (h) THE FOUR CASCADE ROWS THAT LEAN ON A WITHDRAWN ROW ALONE STAND: the Butchers on the Bakers in `r2r-town-36`,
+      `r2s-insurgency-metropolis-1` and one golden town, and the Sawmill of N-25 point 3 (e). Each took its draw as
+      before. A line that says which house drew another is in (g)'s measure.
+    - (i) THE GOLDENS ONCE, after the cures, by cause and count, on the chair's word. Then the fourth cut, the huller,
+      a measure first.
+    - (j) NAMED, NOT BUILT (the owner's, if he asks): the mill check for towns answers to any house whose name holds
+      the letters of a mill, a sawmill among them.
+  - 3. THE DOOR'S COLLISION CASE (NAMES ROWS BUILD 1's stop on some rows). Its unit 3 is pushed at `52d0bc1a4a76`: the
+    table whole by test, its cell kinds in a test fixture of its own and no fourth data file: accepted.
+    - (a) THE STOP: the leaf's case (N-8 point 4 (c)) reds every pair of rows that print one name in one culture. The
+      readers' ruled cells give such pairs: the Alehouse and the Ale house in all five; the three rungs of the parish
+      churches ("Temples" in three cultures, "Prayer halls" in the Arabic-inspired); the Steppe-inspired Graveyard and
+      Parish burial grounds ("Burial mounds"); the South-Asian-inspired Burial ground and Graveyard ("Cremation
+      ground").
+    - (b) MEASURED BEFORE RULED: the seam prints one name for a family's rungs today. By HOUSE NAMES MEASURE 2's table
+      the three rungs of the parish churches each show "Houses of worship" today, in every culture; the count stands
+      in the label alone. The case asked more of a table's row than the product gives its own labels.
+    - (c) RULED: TWO ROWS PRINT ONE NAME IN ONE CULTURE ONLY WHERE THEY ARE RUNGS OF ONE FAMILY AND NO TIER'S SHELF
+      HOLDS BOTH. The family is the catalogue's own (`INSTITUTION_FAMILIES`); a pair that is not one family's rungs
+      stays red and is tabled. The case's first half stands whole: a printed name is never another house's key, label
+      or service row. This is CN-3 as START-NAMES-BUILD-1's unit 3 worded it, now with the family named.
+    - (d) THE AMENDMENT IS THE ROWS' BUILDER'S, in its own lane, a commit of its own with a dated note, and is signed
+      here: a test's case is narrowed and no expected value of the product moves. The waiting rows print then, each
+      with the door's guarantee.
+    - (e) A NAMED LIMIT: a maker may force a second rung of one house into a town by a toggle; both rows then print
+      one name there, as "Alehouse" beside "Ale house" all but do today.
+    - (f) The South-Asian-inspired cremation rungs wait as N-12 point 4 (f) has them: their lines written whole or
+      struck.
+  - 4. THE VEIL (SERVER-VEIL 24; its rows by label and word, nothing of where).
+    - (a) D2: CURED, at `6c74e807cc7e`. The guarantee, as its public title has it: a field the maker hid on a card is
+      not served, whatever road the maker took to hide it. The diff read by the chair. By the seat: its arms red first
+      at `0db0e4abd5` and 3 of 3 green; seven plants each red, both files restored equal by sha256; the lane's 33
+      files 558 of 558; strict at its ceiling. Two new helpers, both classed NOBODY.
+    - (b) THE RATCHET'S ROW: SIGNED AS TABLED: an explained read, admitted only at the landing (E-69 point 2 (e) of
+      the earlier chair's file). Nothing is built for it.
+    - (c) D5 WITH D7 AND D8: the lane read by name at `b53841aa0964` and its diff read; its builder's message awaited;
+      not ruled here.
+  - 5. THE NAMES' BUILDER (NAMES BUILD 2, `89cb01d7040f`): batch (c) of the newer components ACCEPTED. The
+    Institutions tab's service doors, the Defense tab's force cards, the Economics tab's two "Via" lines, the
+    Resources tab's "Needs" and the Crisis tab's cast and levers read the door. A FURTHER SITE BEYOND THE SEAM, cured
+    in the batch as N-20 point 10 (b) asks: the Defense tab's rows of the criminal structure printed each house's
+    stored name raw; they now read the door's cell where one is held, else the stored name exactly. The helper's diff
+    read by the chair. By the seat: red 15 of 30 on a planted table, green 30 of 30; the scan 32 to 28; 0 of 317,618
+    lines of the field move.
+  - 6. THE NORSE-INSPIRED NAME FORMS CLOSED (NAME FORMS CHECK 1, `f5b36fc9b178`): nine rows read; 6 STAND, 1 STANDS
+    THIN, 2 DO NOT STAND (ruled, N-25 point 4).
+    - (a) THE LAST THREE ROWS STAND. The ruler's form bears no number (the age numbered no king; the numbers are a
+      later century's) and its bynames are the age's own. The mark of a generation stays rare (a child was named after
+      dead kin). The pairing stands: the title marks rank, and no name does.
+    - (b) THE CHECK'S NOTE THAT THE AGE HAD NO WOMAN RULING IN HER OWN RIGHT MOVES NO DRAW: the game's rulers are of
+      either sex in every culture, and the owner asked for the age's naming, not its succession.
+    - (c) THE LISTS. Found by the check as no person's name of the age: goddesses and a valkyrie (Freyja, Frigg, Sif,
+      Idun, Lofn, Gondul); names of legend (Yrsa, Drifa, Domald); a title (Jarl); a common noun (Dreng); two names of
+      other peoples (Walpurga, Oswald); and one later spelling (Knud, where the age wrote Knut, which the list also
+      holds). The chair's own reading of the two lists at the cultures' tip, unsearched, finds more of the same kinds:
+      gods, giants and norns, heroes of legend, a place's name, other peoples' names, one name in two spellings, a
+      goddess in the men's list. More than twenty.
+    - (d) RULED: A NAME LEAVES A LIST BY A SWAP IN ITS PLACE, NEVER BY A CUT, so that no other name's index moves and
+      only the people who drew that index change. The swap is a name a person of the age is recorded bearing, not
+      already in its list. NOTHING OF THE LISTS MOVES until a searching reader has sorted each list with its sources
+      (the lists' reader of N-23 point 5); the cells are then the cultures' builder's, one culture a commit, the count
+      of people renamed old beside new. N-25 point 4 (f)'s two names wait with them.
+    - (e) THE LISTS' READER TAKES THE NEXT READER'S PLACE THAT FREES.
+  - 7. THE NAME FORMS' BUILDER (NAME FORMS BUILD 2): unit 4a is pushed at `cd84eed1a5f5` (the rows' shape and the
+    standings' lists as data with no product row, the pure maker, its test 10 of 10; no birth moves). Units 4b and 4c
+    as one commit ACCEPTED: both change nothing while the rows are empty, and one proof over the births serves both.
+  - 8. HOUSE NAMES MEASURE 5's last message (sent 09:21 UTC, after its close): its four names of a later age are those
+    N-25 point 7 (e) ruled. Nothing more.
+  - 9. TIME LABELS CORRECTED (rules 18 and 29). (a) N-25 point 11 says its correction was said to the owner in the
+    chat. It was not yet said there when N-25 was pushed; it is said with this entry's note. (b) Two of the chair's
+    messages, headed 09:34 UTC (to NAME FORMS BUILD 2) and 09:35 UTC (to NAMES ROWS BUILD 1), were sent at about 09:33
+    UTC. From here each label is read from the clock in the command that writes it.
+  - 10. THE OWNER WAS SHOWN, in the chat, with nothing asked, with this entry: N-25's rulings old beside new (the
+    plain column, the Hippodrome's lines, the Slavic-inspired sheet, the Norse-inspired amendment), the staple's third
+    cut with its sentences and the chair's find, the rows' builder unblocked, the veil's rows by label, and the time
+    labels above.
+  - 11. OWED, NOT RULED HERE: as N-25 point 13; and the Norse-inspired lists' rows, with the lists' reader.
