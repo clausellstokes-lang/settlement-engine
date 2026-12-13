@@ -7341,3 +7341,45 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 4. A PLACE THAT FREES BESIDE THOSE (JOIN CURES 1's at its close, until the joiner's runs give JOIN CURES 2 its
     table) goes to SIGNIN 18 first, whose third unit is of a security class, then to ENGINE-CURE 19, then to DOORS 28:
     N-68 point 4's order among the three is refined so.
+
+- **N-76 THE OWNER'S WORDS: ONE TOWN, ONE PEOPLE IN EVERY CULTURE; HIS QUESTION ON AFRICAN CULTURES ANSWERED; THE
+  ENGINE'S STOP AT (a5) RULED (written 19:48 UTC on 2026-12-13).**
+  - 1. THE OWNER'S WORD OF 19:45 UTC: what N-73 point 1 (d) (ii) rules for one culture "should account for all
+    subcultures in each culture". RULED: ONE TOWN, ONE PEOPLE, IN EVERY CULTURE.
+    - (a) A CULTURE KEEPS WHAT ITS PEOPLES SHARE: its houses, its food, its plain words. The engine's and the staple's
+      work is not touched by this.
+    - (b) UNDER IT STAND ITS PEOPLES. A people is a set of names, its naming rules and its own titles.
+    - (c) A TOWN IS ONE PEOPLE, picked with the town by its seed. A chooser on the Create page is NAMED, NOT BUILT.
+    - (d) A PEOPLE IS ADMITTED ONLY WHERE THE RESEARCH CAN GIVE IT NAMES ENOUGH FOR ITS TOWNS TO DIFFER FROM ONE
+      ANOTHER. Stray names leave, as now.
+    - (e) What a reader struck from a culture as another people's or another age's is not lost: it is that people's
+      candidate.
+    - (f) FIRST A COUNT, NOT A BUILD: one measure across the eleven cultures, saying which peoples stand in each list
+      and table today, each with its count. IT GOES FIRST IN THE CULTURES' WORK, before the name and title builds
+      already ordered, so that nothing is built by culture and cut again by people.
+  - 2. HIS QUESTION OF 19:47 UTC: are African cultures needed. THE CHAIR'S ANSWER, HIS TO STRIKE: not for the product
+    to work; for the set to be whole, yes: of eleven cultures six are of one continent and none is of Africa south of
+    the Arabic-inspired one. TWO, NOT ONE: a West-African-inspired culture and an East-African-inspired one, each
+    under point 1. NAMED TO HIM: these are the only additions that also need new staples in the engine, and so the
+    piece most able to move the release; a thin one would do more harm than none. PLACED LAST OF ALL; SIZED BEFORE
+    ANYTHING IS BUILT, THE SIZE SHOWN TO HIM. NOTHING OF IT IS ORDERED BUILT.
+  - 3. THE CULTURES' WORK, STILL THE SEVENTH PART OF HIS ORDER, NOW RUNS SO: (1) the count of peoples; (2) the census
+    of every place that prints an office's word, an honorific or a house's name (N-73 point 1 (e)); (3) the words'
+    second reader: the own titles, the houses' own words, each people's names and rules; (4) the builds: names and
+    titles by people, the pairing, the houses' own words through the one door; (5) the East-Asian-inspired culture
+    made two; (6) last, sized first: the two of point 2.
+  - 4. ENGINE STEP 15's STOP AT (a5), RULED. Its measure is pushed, `c463714fd1`: read through the function that gives
+    a list's line its category, a good's printed name and its line's label read apart in 27 of 238 distinct rows (757
+    entries); no town of the 720 carries a bridged link at birth. RULED: (i) THE CATEGORY BRIDGE STAYS ON THE LABEL:
+    the category belongs to the demand a line words, not to the good. (ii) keyed by the printed name: REFUSED, it
+    would move 27 rows, some by an accident of spelling. (iii) a category column on the goods' table, signed row by
+    row: NAMED, NOT BUILT, the owner's optional follow-up. ORDERED WITH (i): one dated note where the bridge reads the
+    label and one arm that holds it, red first by a plant. Then (b) and (c), in one message for signing.
+  - 5. JOIN CURES 1, unit 6 PUSHED `b640ef6fc3`, READ BY THE CHAIR, ACCEPTED: one slow case of the render test has its
+    own clock, its slowest of five measured runs doubled, with a dated note; the two cases after it keep the file's
+    clock. Unit 7, the measure, is running.
+  - 6. CORRECTED BY NAME: six of the chair's messages of this hour bore time labels typed ahead of the clock. By the
+    transcript's own times: to SERVER-VEIL CHECK 7 and to TABS CHECK 3, labelled 19:27 UTC, sent at 19:25 and 19:26
+    UTC; to JOIN CURES 1 and to FIFTH JOIN 2, labelled 19:28 UTC, sent at 19:27 UTC; to FIFTH JOIN 2, labelled 19:40
+    UTC, sent at 19:38 UTC; to ENGINE STEP 15, labelled 19:45 UTC, sent at 19:44 UTC. So N-73 point 2's "19:27 UTC"
+    reads 19:25 UTC. From here the clock is read in the command that precedes each message.
