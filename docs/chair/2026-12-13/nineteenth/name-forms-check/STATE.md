@@ -1,6 +1,6 @@
 bb486d803801053e7a8c16b1dd9278bda062e093
 
-# NAME FORMS CHECK 2: STATE (CLOSED, written 11:38 UTC on 2026-12-13)
+# NAME FORMS CHECK 2: STATE (CLOSED, written 11:43 UTC on 2026-12-13)
 
 A reader seat of the nineteenth chair (COMMON point 13), the successor of NAME FORMS CHECK 1 by pointer. It changed no
 source and no test, and proposed no new form. Branch `lane/name-forms-check-2026-12-13`, read by name at seating at
@@ -47,8 +47,14 @@ Mesoamerican-inspired 30, the Arabic-inspired 32, the Steppe-inspired 26, GR-K2 
 
 THE CHAIR'S RULINGS ON THESE FINDS, READ: N-32 point 4 (GR-K: the kindred's name built narrow and rare, its founders
 an authored table, GR-K2); N-32 point 5 (E-CL: the one name kept, a named departure; "-devi": no mark of rank, the
-pairing the seat's alone; "-ganj": out by a swap after a sourced sort of the halves). NOT YET RULED on the record at
-`77bc57e34`: A10-W (sent 11:23 UTC) and T8 (sent 11:25 UTC), and the Mesoamerican-inspired MZ1's number word, named.
+pairing the seat's alone; "-ganj": out by a swap after a sourced sort of the halves). AND BY THE CHAIR'S MESSAGE OF
+11:41 UTC, which reached this seat after its close (the record's N-34 to follow): GR-K2 accepted as tabled; A10-W, N-20
+point 3 (e) corrected, a woman who rules bears "al-Malika" before her name; T8, "of the Golden Kin" the ruling
+house's, the ruler and the ruler's blood kin; T2-L and T5 kept as the game's, their lines claiming nothing of the age;
+the forms not found (EC2-W, EJ2-W, A2-W, A4, A7-W) kept as tabled, their lines saying so; EJ0 bears no calling name;
+"Taira no Masako" leaves the examples; MN2 rare, about one man in twenty below the noble; MZ1 the scholars'
+rendering of the date; SA1's shares unmoved; the names beside the forms the lists' reader's rows. The sections stand
+as found, not bent to these rulings.
 
 ## DONE BY THE PREDECESSOR (six cultures closed; the one table is in REPORT.md)
 
@@ -88,11 +94,16 @@ Bard and Gizur thin.
    name against the age's usage: a name whose printed form the age does not bear is a row that does not stand, sent to
    the chair at once in one line. Search only where a name is in doubt; the Norse endings' source is in REPORT's
    Norse-inspired section, and the chair's Slavic pointers are its own, unsearched, to confirm or strike.
-3. Each table read: its section in `REPORT.md` in the form of the others, its rows that do not stand in
+3. THEN THE CHAIR'S LEADS, from its own memory and UNVERIFIED (its message of 11:41 UTC), to be searched and not
+   trusted: for EC2-W, the sword dancer of a Tang poem named in that form, and the commoners of Hong Mai's collection;
+   for A2-W, a twelfth-century woman calligrapher of Baghdad known by her craft's word; for A4, a fourteenth-century
+   poet and builder named "of the coast"; for A9, a vizier's house and an emir's house each known by a family's nisba.
+   A lead a reading bears moves its row by a section of its own, the old verdict beside the new.
+4. Each table or lead read: its section in `REPORT.md` in the form of the others, its rows that do not stand in
    `FOR-THE-BUILDER.md`, STATE current; push; one line to the chair with the counts.
-4. The harness refuses every search after the 200th of one turn, helpers counted with the seat; a successor's turn
+5. The harness refuses every search after the 200th of one turn, helpers counted with the seat; a successor's turn
    begins at none. Before the limit, push what is closed and end the turn with a message to yourself.
-5. Close with `NAME FORMS CHECK <n> READ <sha>` and a RESUME PLAN.
+6. Close with `NAME FORMS CHECK <n> READ <sha>` and a RESUME PLAN.
 
 ## THE HELPERS' RULES (as the predecessor used them, given to each helper with its forms)
 
