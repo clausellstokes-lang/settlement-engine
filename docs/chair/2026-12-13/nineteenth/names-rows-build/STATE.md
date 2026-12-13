@@ -417,8 +417,68 @@ name, ..." to "... the lord's name, ..." (`factionStanding.js`).
 OPTIONAL FOLLOW-UP, named, not built: the twins of a culture still read stored sentences beyond the catalogue and the
 services (the last two lines above were such); a test over every string literal under `src` would bind them too.
 
-## RESUME PLAN (NAMES ROWS BUILD 2, written 11:40 UTC)
+## UNIT 4, THE LEAF'S CASE NARROWED, THEN THE WAITING PAIRS (N-26 point 3)
 
-PUSHED: STEP 1; unit 2 (a) and (b); unit 7 (the merge at `7610aae04625`, and the four rows that waited on a walker); unit
-3. NEXT: unit 4, unit 5 (the Arabic-, the Mesoamerican-,
-the Steppe-inspired), unit 6 (the twins proposal), each as the start file words it.
+(a) `5190d960c`: in `tests/domain/display/churchLinesElsewhere.test.js`, the case "N-8 point 4 (c)": two rows print one name in
+one culture only where they are rungs of one catalogue family and no tier's shelf holds both; the first clause stands whole;
+a dated note names the signing. Red first, the Alehouse pair planted against the case as it stood, 1 red of 23; narrowed, the
+same plant green. Plants that still red: two families (Alehouse, Fishmonger) 1 red; one shelf (Alehouse, Shepherd,
+hamlet/Economy) 1 red; the same with the family clause off in the test, 1 red. By measure no family's two rungs share a shelf
+today (0). sha256 equal.
+
+(b) `66b20e00b`: in the two cultures built, "Parish churches (10-30)" prints "Temples" (was "Houses of worship"). WAIT ON
+THEIR LINES: "Alehouse", "Ale house" (8 lines with "ale" or "brew"), "Parish churches (2-5)" ("Centralised or distributed
+congregation records for the whole settlement."), "Parish churches (50-100+)" ("Every quarter keeps its own parish, so that
+faith runs through every part of the city."); the alewife ("the palm-wine seller", "the wine seller") waits with its houses.
+NAMED FOR THE CHAIR: the ladder reads "Temple", "Houses of worship", "Temples", "Houses of worship" by tier until the two
+rungs' lines are twinned. Red first 4 of 133; green 256 of 256; plant (the (2-5) rung built) 3 red; sha256 equal. THE FIELD,
+`fc338f306` against `66b20e00b`: 52 lines in 11 South-Asian-inspired towns, 6 in 2 East-Asian-inspired, 0 elsewhere.
+
+## THE FIGURES AT THE CLOSE
+
+The nine named files with `houseNameTwinsOwnHouse.test.js`: 10 files, 256 of 256. The push gates at each push: exit 0 (167,
+1113, 0 errors). On the joined tree, red and not this lane's: `whoRunsThisTownDm` (red at `7610aae04625` itself). THE FIELD,
+base `41a27bbe1109` against the close: 0 lines moved outside South-Asian- and East-Asian-inspired towns at every step.
+
+## FOR THE CHAIR'S SIGNING (NAMES ROWS BUILD 2)
+
+Nothing of a golden, a pin or a stored figure moved in the tests run. Visible lines, old beside new, are in each unit above,
+the owner's to strike.
+
+## RESUME PLAN (NAMES ROWS BUILD 2, written at the close, 11:56 UTC)
+
+PUSHED at the close: STEP 1; unit 2 (a), (b); unit 7 (the merge at `7610aae04625` and the four walker rows); unit 3; unit 4
+(a), (b). The remote equals the head. Nothing is unpushed. A successor starts here alone:
+
+1. `npm ci`. Read COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-1 and -2 and every chair entry newer than N-33 that names this
+   seat or lane. Rebuild the field's tools (STEP 1 above names the plan; render with
+   `docs/chair/2026-12-11/eighteenth/south-asian-build/tools/sab-render.mjs <plan> <out> 4` from a base worktree outside the
+   repository at `41a27bbe1109` with `node_modules` linked, and from the repository; compare every view of every seed as a
+   multiset). The nine named files are listed in STEP 1; add `tests/domain/display/houseNameTwinsOwnHouse.test.js`.
+2. UNIT 5, THE NEXT CULTURES, one a commit: the Arabic-, the Mesoamerican-, the Steppe-inspired, as the predecessor's RESUME
+   PLAN item 2 words it, with these since: (a) THE CHECK IS CLOSED for all five (N-31 point 5): Arabic-inspired
+   "Mayor and council" prints "Town head and notables", its face "the town head"; the face of "City-state government" is "the
+   lord of the city" (N-29 point 6 (b), (c)); "Emir's overseer" and "Emir's steward" stand as plain names. Mesoamerican-
+   inspired "Agave-wine house" stands as a plain name (N-30 point 5 (a)); the face "the horse-coper" prints "the pack-animal
+   trader" (N-30 point 5 (b)); "Pack animal trader" takes "Porters' hall" and waits on its lines (N-31 point 5 (c)); "Major
+   priests' schools" waits by name (N-30 point 3 (d)). Steppe-inspired: five plain names stand (N-31 point 5 (a)). Read the
+   check's sections on `lane/house-names-check-2026-12-13` by name for any cell its REPORT marks DOES NOT STAND not yet ruled.
+   (b) THE FACE "the school's master" (N-28 point 5 (d)) for the Arabic-inspired "School of arms" prints in the commit its
+   row prints in. (c) THE TWINS: HOUSE NAMES MEASURE 3's `LINE_TWINS` carry the flag `i` and one phrase for several houses
+   ("noble authority" under both the steward and the appointee in the Arabic-inspired): unit 3's test reds any twin that reads
+   another house's line, so lengthen each to its own house's fragment as unit 3 did, or table it. (d) THE ALEHOUSE PAIR AND THE
+   TWO CHURCH RUNGS of each new culture wait on their lines as in unit 4 (b) unless their lines read clean; the
+   Steppe-inspired Graveyard and Parish burial grounds ("Burial mounds") are one family's rungs: read their lines.
+3. UNIT 6, THE TWINS PROPOSAL (N-27 point 6 (f)), one table in a message that ends the turn: for every ruled row that waits
+   on its lines in a culture built, the stuck line as printed and a proposed twin, old beside new, in the readers' register.
+   The stuck lines: run `houseNameRowsFive.test.js` with each LINES row of `WAITING` taken out of the waiting list and its
+   cell put in the door's table (a scratch copy), and read its "no line ... carries the word" arm. Known now: the Alehouse
+   pair (8 lines), the two church rungs (one line each), and the predecessor's list (Market square, Multiple market squares,
+   Coaching inn, Vintner, Burial grounds and charnel house, Bardic college, Gladiatorial school, Colosseum/arena).
+4. STILL OWED from the predecessor's plan (its item 4 (c)): THE PLAIN COLUMN (N-25 point 7): a blend prints "Brothel
+   quarter", "Brothels", "Foreign merchants' exchange", "Great waterworks", "Palace", "Sewers" for its four (and "Sewage
+   system") houses, the East-Asian-inspired water house "Great waterworks", the South-Asian-inspired palace "Palace"; a record
+   of no culture too, which the door prints by the label before it reads the table: if a no-culture cell needs the door, that
+   is a STOP. The three crime names, a tabled proposal. The East-Asian-inspired "Black market bazaar" waits on the walker
+   (its twin "a permanent underground market").
+5. OPTIONAL FOLLOW-UP, named, not built: a twin test over every string literal under `src`.
