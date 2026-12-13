@@ -1,3 +1,37 @@
+# SOUTH ASIAN BUILD 5: STATE
+
+- **`git rev-parse HEAD` at seating:** `d2843adde51583764ca064aa1f5a0ab309322319` (SOUTH ASIAN BUILD 4's close, read by
+  name and checked letter for letter at 11:09 UTC on 2026-12-13).
+- **Seat:** SOUTH ASIAN BUILD 5, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), THE
+  CULTURES' BUILDER, by pointer. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-5.txt` on the
+  record at `73da481ba894`, its sha256 `a42c630a...db12f36` matched; COMMON-NINETEENTH; START-SOUTH-ASIAN-BUILD-4; N-31
+  whole; N-12 point 4, N-19 point 6, N-20 point 5, N-22 points 2 (b), 7, 8, N-29 points 3 (f), 6 (e), 8.
+- **Written:** 11:30 UTC on 2026-12-13 (STEP 1; the two tables).
+
+## STEP 1, THE BASE (11:09 to 11:18 UTC; sent to the chair, asking nothing)
+
+| gate or test, by name through `sh scripts/gate-tail.sh` | figure at the base |
+|---|---|
+| `npm ci` | exit 0 |
+| `npm run typecheck:ratchet` | exit 0; 167, ceiling 167 |
+| `npm run typecheck:domain:strict` | exit 0; 1113, ceiling 1113 |
+| `npm run lint` | exit 0; 0 errors, 40 warnings |
+| both walkers, the leaf's, `churchLinesU1c`, the seam's, the guarantee's, `gateTwoPredicates`, the meat lines', the three cells' pin, `personRenameHeldForms` | 10 files, 148 of 149; the one red "C dp-hamlet-8", the base's |
+| the six files of U2's seven reds | 445 of 452; the seven reds of U2, case for case |
+
+## THE TWO TABLES (N-31 point 2 (e), N-20 point 5 (f); pushed for the chair's ruling, asking nothing)
+
+- (a) `CELTIC-WORDS-TABLE.md` beside this file: every phrase of the leaf whose printed line says temple (28 rows), and the
+  same gate's other readers that print it (8 rows), old beside new; three rows NOT WORDED TRULY (a tower, a spire, a
+  roof), whose twin prints. Built only when an entry rules it.
+- (b) `STEPPE-MEASURE.md` beside this file: over 42 Steppe-inspired births, the lord's "Khan" and "Khatun" print on 5
+  cards; no monarch, sovereign office or war-leader prints; the culture's office ladder prints on no page; three questions
+  for the chair. Built only when an entry rules it.
+
+THE PROOF RENDER OF THIS SEAT: the plan `sab5-plan.mjs` (438 births: the six cultures, each six sizes by seven terrains and
+four crises by six sizes, and 42 Steppe-inspired births), rendered at `d2843adde515` by the lane's `sab-render.mjs` (438 of
+438, 11:19 to 11:27 UTC).
+
 # SOUTH ASIAN BUILD 4: STATE
 
 - **`git rev-parse HEAD` at seating:** `8661f5c6fcd4a2b77e830f0686548568c9b9d24a` (SOUTH ASIAN BUILD 3's last push, read by
