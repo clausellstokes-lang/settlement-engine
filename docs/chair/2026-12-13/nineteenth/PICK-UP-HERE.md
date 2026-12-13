@@ -28,16 +28,22 @@ the release stands" of the eighteenth chair's PICK-UP-HERE says.
 
 | seat | lane | state | where it stands |
 |---|---|---|---|
-| SOUTH ASIAN BUILD 2, `session_01FbPLbeik5o674d5bgAq3qZ` | `lane/south-asian-build-2026-12-13` | SEATED 03:17 UTC on 2026-12-13 | N-1 point 6, N-2 |
-| STAPLE BUILD 3, `session_01FbPLbcKtqeQ3QgsmgsFFsJ` | `lane/staple-build-2026-12-12` | SEATED 03:17 UTC on 2026-12-13 | N-1 point 6, N-2 |
-| SERVER-VEIL 23, `session_01FbPLbcjvy4VmbFZq6w4zng` | `lane/server-veil-2026-12-06` | SEATED 03:17 UTC on 2026-12-13 | N-1 points 5 and 6, N-2 |
-| ASIAN MEASURE 1, `session_01FbPLbcDCGbZG9P3k1Xs33U` | `lane/asian-measure-2026-12-13` | SEATED 03:17 UTC on 2026-12-13 | N-1 points 3 and 6, N-2 |
-| LOOK HOUSES 11, `session_01FbPLbcU7Sv68HZMxruqqhL` | `lane/dossier-look-houses-2026-12-11` | SEATED 03:17 UTC on 2026-12-13 | N-1 point 6, N-2 |
-| ENGINE STEP 6, `session_01FbPLbff6b6r8fbvzgPZGgb` | `lane/engine-step-2026-12-12` | SEATED 03:17 UTC on 2026-12-13 | N-1 point 6, N-2 |
+| SOUTH ASIAN BUILD 2, `session_01FbPLbeik5o674d5bgAq3qZ` | `lane/south-asian-build-2026-12-13` | SEATED 03:17 UTC on 2026-12-13 | N-6; N-8 points 7 and 8 (the door, the meat line, U1c, every unit keyed by culture) |
+| STAPLE BUILD 3, `session_01FbPLbcKtqeQ3QgsmgsFFsJ` | `lane/staple-build-2026-12-12` | SEATED 03:17 UTC on 2026-12-13 | N-5, N-6; N-9 point 4 (U4 accepted whole; STEP 1b owed before U5) |
+| SERVER-VEIL 23, `session_01FbPLbcjvy4VmbFZq6w4zng` | `lane/server-veil-2026-12-06` | SEATED 03:17 UTC on 2026-12-13 | N-1 point 5; N-5 (its long run started 03:30 UTC) |
+| ASIAN MEASURE 1, `session_01FbPLbcDCGbZG9P3k1Xs33U` | `lane/asian-measure-2026-12-13` | CLOSED: READ `5dc6b60bee`, accepted | N-8 point 7 |
+| LOOK HOUSES 11, `session_01FbPLbcU7Sv68HZMxruqqhL` | `lane/dossier-look-houses-2026-12-11` | SEATED 03:17 UTC on 2026-12-13 | N-4; N-9 point 5 (unit 3 pushed; unit 4's pages are the chair's to sign) |
+| ENGINE STEP 6, `session_01FbPLbff6b6r8fbvzgPZGgb` | `lane/engine-step-2026-12-12` | SEATED 03:17 UTC on 2026-12-13 | N-7; N-9 point 3 (unit 2 (a1) signed; (a2) goes on) |
+| CULTURE NAMES MEASURE 1, `session_01FbPLbbQwBFbcnK3C38HhuQ` | `lane/culture-names-measure-2026-12-13` | SEATED 04:11 UTC on 2026-12-13 | N-8 points 4 and 9; N-9 point 2 |
+| CULTURES MEASURE 2 | `lane/cultures-measure-2-2026-12-13`, not yet made | BRIEFED, NOT SEATED: the next place that frees | N-8 points 9 and 10 |
+| SERVER-VEIL CHECK 4 | `lane/server-veil-check-4-2026-12-13`, not yet made | BRIEFED, NOT SEATED: after SERVER-VEIL 23's close | N-3; N-8 point 10 |
+| LOOK PEOPLE CHECK 1 | `lane/look-people-check-2026-12-13`, not yet made | BRIEFED, NOT SEATED | N-3; N-8 point 10 |
 
 ## The queue
 
-As N-1 point 7 orders it, until a newer entry does.
+As N-1 point 7 orders it, with the order of places of N-8 point 10, until a newer entry does. The owner's newer words
+of 2026-12-13 are in N-8: a house prints its culture's name at every tier, and the pass is whole for every culture at
+every level.
 
 ## What stays the owner's alone
 

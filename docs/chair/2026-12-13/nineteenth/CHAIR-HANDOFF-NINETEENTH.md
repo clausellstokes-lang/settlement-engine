@@ -431,3 +431,63 @@ They stand until an entry here rules otherwise.
     4, after SERVER-VEIL 23's close; then LOOK PEOPLE CHECK 1; then the cultures' builder and the third culture reader
     as the measures are read. WHY: the owner's newer word makes the cultures the longest work left, and a builder
     waits on each measure. The two security readers lose no ground by waiting: each reads a lane at rest.
+
+- **N-9 PUSH 7 LANDED; CULTURE NAMES MEASURE 1 SEATED; ENGINE STEP 6'S UNIT 2 (a1) SIGNED AND ITS FOUR CANDIDATES
+  REFUSED; STAPLE BUILD 3'S U4 ACCEPTED WHOLE AND ITS TWO HOLDERS SIGNED AS MOVED; LOOK HOUSES 11'S UNIT 3 NOTED
+  (written 04:16 UTC on 2026-12-13).**
+  - 1. PUSH 7 LANDED at 04:11 UTC: the record's remote equal to its head at `0720e92ad044` (N-7 and N-8). The hook
+    exited 0.
+  - 2. CULTURE NAMES MEASURE 1 SEATED at 04:11 UTC, `session_01FbPLbbQwBFbcnK3C38HhuQ`, a reader, on
+    `lane/culture-names-measure-2026-12-13`, to be made at `5dc6b60bee462a0592afb2dd6589decaee9dc8a9`. Its seating
+    message points to its start file on the record at `0720e92ad0` and does not carry it. THE COUNT IS SIX: SOUTH
+    ASIAN BUILD 2, STAPLE BUILD 3, SERVER-VEIL 23, LOOK HOUSES 11, ENGINE STEP 6 and this reader.
+  - 3. ENGINE STEP 6, UNIT 2 (a1), its message of 04:09 UTC: `d7e691f80e` (the door
+    `src/domain/supply/listEntryGoods.js`, the four readers, the arm) and `f03b04d06f` (the proofs and STATE). READ BY
+    THE CHAIR: the first whole; of `data/u6-a1.md` the links' examples, the table of the goods with no id, and the
+    four candidates. The chair's message went at 04:14 UTC.
+    - (a) SIGNED: the door and the four readers. Over the 720, import id sets move in 586 towns, export id sets in 640
+      and links in 310, by the seat's tool; nothing stored moves (field proof 0 towns; golden rows 0 of 525). Old
+      beside new, in the seat's examples: "Smoked seafood" no longer joins "Salt"; "Metal tools" is no longer the
+      neighbour's iron ore.
+    - (b) THE HOLDER `tradeLinks.test`, "bridges by the label's own category": SIGNED AS MOVED on one condition. Its
+      arms pair now joins by id `arms`, which the seat pins in its arm; the holder's own case is aimed again at a pair
+      that still joins by the bridge alone, so that the bridge keeps a test until (a5). If no pair joins by the bridge
+      alone, that is (a5)'s finding and a STOP.
+    - (c) THE FOUR CANDIDATES FOR THE TABLE'S ID COLUMN (`raw_hides`, `dressed_hides` and `game_meat` as livestock;
+      `fish_oil` as fish): NONE IS SIGNED, and the table stands (N-7 point 2). WHY: the catalogue's `livestock` and
+      `fish` are food of high criticality, and hides and fish oil are raw material by their own rows; keyed as
+      livestock, a tannery's hides would read as a food import where the pulse weighs a buyer's need. Game is hunted
+      and not herded. REJECTED: giving the ids to win back the joins. All four are joins of supply, the bridge's work,
+      and go to (a5) as its named cases.
+    - (d) (a2) goes on. Its proof adds one count: the keyed import ids that no supplier-side reader answers by the
+      same id. If nothing stored moves and no holder beyond the named reds moves, the seat pushes it and goes on to
+      (a3), and the chair signs it on reading; otherwise it stops. The lane is not joinable between (a1) and (a2), and
+      its STATE says so. The seat is at 262,000 of its line by its own estimate: it closes whole commits only.
+  - 4. STAPLE BUILD 3, U4 WHOLE, its message of 04:06 UTC: `8a002f4e11` (STAPLE BUILD 2's) and `fd071771d5` (E-158
+    point 4). READ BY THE CHAIR: both in source whole; the proof's table of the eight towns; STATE's account. The
+    chair's message went at 04:15 UTC.
+    - (a) ACCEPTED AND SIGNED, which closes E-158 point 4. THE SIEGE: the writer hands the reader the route trade
+      travels, isolated under a siege, so nothing is bought by route. THE STARCH THE RECORD COUNTS: a town and above
+      on workable ground whose own land grows a share of its need holds the starch. The seat's correction of E-158
+      point 4 (b) stands: `r2r-metropolis-14` is besieged and falls under the siege's point.
+    - (b) THE FIGURES, the seat's, over the 720. U4: 360 births in 30 fields, the band in 28. U4 again: 235 births'
+      stored kinds (the siege alone 5, both 6, the grown starch alone 224), the shortfall in 22, the band in 4
+      (`r2r-town-9` Import-Dependent to Pressured; `r2r-city-49`, `r2r-metropolis-9` and
+      `r2s-politically_fractured-town-2` Pressured to Secure), 9 fields.
+    - (c) THE VISIBLE LINES, the owner's to strike: U4's "Its table lacks variety for a place of its size." and "Its
+      table is lean."; after U4 again the first leaves 11 births and joins 1.
+    - (d) THE TWO HOLDERS, SIGNED AS MOVED: `foodBaseNumbers`, its isolated town's band `pressured` to
+      `importDependent`; `close7FoodFact` (d) `dp-village-31`, Pressured to the band its kinds term gives, the seat to
+      name it. Both are pinned again in one tests-only commit apart that names each old beside new. If the village's
+      new band is not the next below Pressured, the seat stops.
+    - (e) THE SEAT'S NAMED FOLLOW-UP, that a town which feeds itself still reads its staple's need as bought, IS NOT
+      OPTIONAL WHERE A PRINTED WORD READS THE NEED: measured before U6's words, and cured first in a commit of its own
+      if any reader prints by it.
+    - (f) STEP 1b of N-5 point 5 is still owed, after the merge and before U5: the lane's STATE at `fd071771d5` does
+      not show it, and the chair has said so by message.
+  - 5. LOOK HOUSES 11, UNIT 3 PUSHED at `12357018bb` (its message of 04:10 UTC, which asks nothing): LOOK HOUSES 10's
+    patch applied clean with its four sha256 equal; 47 of 47 green by name; its plants red and restored; the signing
+    check of N-4 EQUAL at 277 against the look's list; no visible line changes. NOTED AND NOT READ IN DIFF BY THE
+    CHAIR: a unit with no visible line and no moved pin asks no signing. The seat goes on to unit 4, whose pages are
+    the chair's to sign.
+  - 6. PICK-UP-HERE's table of seats is brought up to date with this push.
