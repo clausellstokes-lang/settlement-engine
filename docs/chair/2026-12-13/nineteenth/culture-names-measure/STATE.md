@@ -8,76 +8,83 @@
   HEAD:refs/heads/lane/culture-names-measure-2026-12-13`, from the repository's own checkout. No pull request.
 - **Read by name at seating (04:13 UTC):** the record `lane/chair-2026-11-08` at
   `0720e92ad0440f9889b382dfcdbdc05f58d8dbc1`; SOUTH ASIAN BUILD 2's lane at `3226c343ad57e4d98453b980cfdbf15c360ecf55`;
-  the staple's lane at `aafac7e6ac67aa9fa16f80c1ffb759509a377646` (each read by `git show`, never merged).
-- **Read first:** COMMON-NINETEENTH whole; `prompts/START-CULTURE-NAMES-MEASURE-1.txt` whole; N-1 point 3, N-6, N-8, and
-  E-150; ASIAN MEASURE 1's report (its head, its rulings judged, its appendix) and STATE; SOUTH ASIAN MEASURE 1's U3; the
-  label seam `src/domain/display/institutionDisplayName.js` whole; the leaf `churchLinesElsewhere.js` whole and its gate
-  `churchWordCultures.js`; `resolveCulture.js` whole; the eleven profiles' lines; SOUTH ASIAN BUILD 2's STATE (its stop
-  on the seam); the staple lane's STATE (its U5 and U6).
-- **Written:** 04:30 UTC on 2026-12-13 (begun, with the table for the five).
-- **Messages:** the first at 04:15 UTC (seated; one note that the thin twin stands at N-6 point 3 on the record, which the
-  start file and N-8 cite as point 4).
+  the staple's lane at `aafac7e6ac67aa9fa16f80c1ffb759509a377646`; the look's lane at
+  `5ccbf2e90223c687c5ef72092d2faa0de2a7441e` (each read by `git show` or `git grep`, never merged or picked).
+- **Read first:** COMMON-NINETEENTH whole; `prompts/START-CULTURE-NAMES-MEASURE-1.txt` whole; N-1 point 3, N-6, N-8,
+  E-150; ASIAN MEASURE 1's report and STATE; SOUTH ASIAN MEASURE 1's U3; the label seam whole; the leaf and its gate;
+  `resolveCulture.js` whole; the eleven profiles; SOUTH ASIAN BUILD 2's STATE; the staple lane's STATE (U5, U6); the
+  words rules' orders, standard and scope.
+- **The record read again** after push 1 at `1d91bae553a8`: N-9 (the seating) and N-10 (point 2 corrects the citation
+  this seat noted; point 3 reads its base; point 6 tells the look its twins take the door at the join). No ruling binds
+  this seat beyond them.
+- **Written:** 04:29 UTC (begun, the five); 04:47 UTC (whole: the six, (3) to (6), the report).
+- **Pushes:** 1 `8c517991f` at 04:33 UTC (the inventory, the table for the five, the collision check; the hook exited 0;
+  the branch made on the remote). 2: this file, the report, the whole table and the reach, lines and scan tools.
+- **Messages:** 04:13 UTC by the chair's record (seated; the citation); after push 1 (the five pushed, asking nothing; the veil's particulars; the
+  blend's note for SOUTH ASIAN BUILD 2's twin).
+- **A correction of my own, said aloud:** push 1's commit was first written with the chair's session in its trailer; it
+  was amended before any push, so the pushed commit carries this seat's own session.
 
 ## THE MEASURE'S SHAPE
 
-| question | source | tool (in `tools/` beside this file) |
+| question | tool (in `tools/` beside this file) | births |
 |---|---|---|
-| (1) the inventory | the catalogue, the seam, the services table, the honorifics, the pool map | `cn-inventory.mjs <out.json>` |
-| (2) the table | the proposals as data (`cn-proposals.mjs`) | `cn-table.mjs <out.tsv> <five or six or all>` writes `TABLE.tsv` |
-| (3) collisions and order | the table | `cn-collisions.mjs <table.tsv>` (exit 1 on a collision) |
-| (4) the reach, (5) the weight | the banked 720 births and fresh births | to come |
+| (1) the inventory | `cn-inventory.mjs <out.json>` | none |
+| (2) the table | `cn-proposals.mjs` (the words as data) and `cn-table.mjs <out.tsv> <five or six or all>` | none |
+| (3) collisions and order | `cn-collisions.mjs <table.tsv>` (exit 1 on a collision) | none |
+| (4) (a) the seam's callers | `cn-reach.mjs [--lines]`, then read by hand | none |
+| (4) (b), (5) stored sentences, weight | `cn-scan.mjs <table.tsv> <out.json> [prefix or plan.json]` | the banked 720, about 90 seconds |
+| (4) (c) the old word in lines | `cn-lines.mjs <table.tsv>` | none |
 
 ## PROGRESS
 
 | step | state |
 |---|---|
-| (1) inventory | TAKEN 04:20 UTC: 282 names on 11 shelves over 180 families (Religious 24), the chair's count held; the seam's 18 rows, all catalogue keys; 41 names whose shown label differs from the key; 299 services keys (43 not catalogue names, none printed as a house's name); 185 face titles and the seat |
-| (2) the table for the five | WRITTEN 04:29 UTC: `TABLE.tsv` holds the five, 282 houses and 185 faces each (2,335 rows); changed house cells: South Asian 24, East Asian 16, Arabic 18, Steppe 12, Mesoamerican 15 (each counting "Druid Circle", RULED at N-6 point 3) |
-| (3) over the five | RUN 04:29 UTC: 0 same-town clashes, 0 equal to another key, label, services key or service name, 0 face clashes, exit 0 |
-| (2) the six, a record with no culture, a blend | next |
-| (4), (5), (6), the report | after |
+| (1) inventory | DONE |
+| (2) the five | DONE, pushed `8c517991f` |
+| (2) the six, no culture, the blend | DONE; `TABLE.tsv` now holds all thirteen (6,071 rows) |
+| (3) over all | DONE 04:47 UTC, exit 0 |
+| (4), (5) | DONE 04:43 UTC (the scan's second run, exit 0) |
+| (6) and the report | DONE 04:47 UTC |
 
-## THE FIVE AT A GLANCE (the rows of `TABLE.tsv` whose cell is not TODAY; the report gives the reasons)
+## THE ANSWERS, IN ONE LINE EACH (the report holds the figures and their tools)
 
-| house (stored) | South Asian | East Asian | Arabic | Steppe | Mesoamerican |
-|---|---|---|---|---|---|
-| Parish church; (2-5), (10-30), (50-100+); Access to | Temple(s); Access to a temple | Temple(s); Access to a temple | Prayer hall(s); Access to a prayer hall | today's | Temple(s); Access to a temple |
-| Cathedral (10,000+ only); Great cathedral | today's (Great temple, Grand temple) | today's | Great prayer hall; Grand prayer hall | Great sanctuary; Grand sanctuary | today's |
-| the burial rungs | Cremation ground (T to V), grounds (W), Great cremation grounds (C), Cremation and burial grounds (M) | the charnel house rung: Great burial grounds | the same | Burial mounds (V, W); Great burial grounds (C) | Great burial grounds (C) |
-| Druid Circle | Grove Circle (ruled) | the same | the same | the same | the same |
-| Alehouse; Ale house | Toddy shop | Wine shop | Date-wine house | Koumiss house | Pulque house |
-| Coaching inn | Relay inn | Relay inn | Relay inn | Relay inn | today's (no counterpart) |
-| Market square; Multiple market squares; Daily markets; District markets (5-10) | Bazaar(s); Daily bazaars; District bazaars (5-10) | Market ward(s) | today's | today's | Market plaza(s) |
-| Aqueduct or water system | Tanks and water channels | today's | Water channels and cisterns | today's | today's |
-| Free company hall | Mercenary hall | the same | the same | the same | the same |
-| Opera house | Hall of music and dance | today's | Hall of music | today's | today's |
-| Bardic college | College of music | College of music | College of music | today's | House of song |
-| Gladiatorial school | Wrestling school | Martial school | School of arms | Wrestling school | Warriors' school |
-| Colosseum/arena | Great arena | Great arena | Great arena | Great arena | Great ballcourt |
-
-Faces in the five, with their houses: the lanista, the alewife, the coaching-inn keeper, the impresario, the college
-master (Mesoamerican), the arena master (Mesoamerican); and by their own word: the doge ("the first citizen"), the
-castellan (U3's mechanism; East Asian "the commandant", EA-4's register), the horse-coper; honorifics only: the
-hospitaller, the musician, the healer, the hedge wizard, the lord's appointee, the steward, the mayor.
+1. 282 names, 11 shelves, 180 families (the chair's count held); 21 keys carry one world's word, 11 of them already
+   plain at the seam, 10 printing one world's word in every culture; 6 face titles and 7 honorific pools likewise.
+2. Changed house cells: five 24, 16, 18, 12, 15; six 12, 12, 10, 9, 3, 14; none and blend 0. Only the Germanic and the
+   Slavic profiles name a church: the gate's six is wrong for the Latin, Celtic, Norse and Greek. A blend reads as one of
+   the five through the gate, against N-8 point 4 (a); no control makes one.
+3. No collision in any culture; the guard must read the services' names as well as their keys.
+4. 55 callers (5 more on the look's lane): the dossier, the print and the export hold or can be handed the record; the
+   Compendium and the generate panel cannot (the panel prints raw keys today); 20 stored paths name a renamed house in a
+   sentence; 99 of 356 lines carry the old word, 11 already twinned.
+5. A renamed house stands in nearly every town of nine cultures (Steppe 60 of 82, Slavic 7 of 64).
+6. CN-1 to CN-9, the door first on SOUTH ASIAN BUILD 2's lane.
 
 ## FOR THE OWNER'S SIGNING
 
-Nothing: a reader signs nothing and moves no figure. Every proposed word is a NEW WORDING under the owner's veto.
+Nothing: a reader signs nothing and moves no figure. Every proposed word is a new wording under the owner's veto. The
+Germanic church's, cathedral's and reeve's words are his call under his word of 2026-09-18.
 
 ## FINDINGS SENT BY MESSAGE ONLY
 
-None.
+One, with the message after push 1: on the forms a withheld house is listed by. The report states only the guarantee the door's unit
+carries.
+
+## OPTIONAL FOLLOW-UPS, NOT DONE
+
+- Fresh births of a blend (by a plan file of culture `mixed`) rendered on every surface; today no control makes one.
+- A rendered census of the six surfaces of N-6 point 3 per culture, which the twin's own proof takes.
+- Where the simulation trace's engine keys print, if anywhere.
+- The six's faces beyond the Germanic church's and the lanista, the alewife and the doge (the musician's and others'
+  honorifics read true there and were left).
 
 ## RESUME PLAN
 
-From the repository root on this branch: `npm ci`; read COMMON-NINETEENTH and the start file on the record (`git fetch
-origin lane/chair-2026-11-08`, then `git show FETCH_HEAD:<path>`), then the record's entries newer than N-8 that name this
-seat. Scratch stands outside the repository. Then:
-1. `node docs/chair/2026-12-13/nineteenth/culture-names-measure/tools/cn-inventory.mjs <scratch>/inventory.json`;
-2. the six, the record with no culture and the blend: rows in `cn-proposals.mjs` (`SIX_HOUSES`, `SIX_FACES`), then
-   `cn-table.mjs docs/chair/2026-12-13/nineteenth/culture-names-measure/TABLE.tsv all` and `cn-collisions.mjs` over it;
-3. (4) the reach: the seam's callers by file, each as HOLDS THE RECORD, CAN BE HANDED IT or CANNOT; the stored sentences
-   that name a house over the banked births per culture; the lines that carry a house's old word; the look's twins; the
-   PDF. (5) the weight: per culture and tier, in how many towns each renamed house stands (the banked 720 by
-   `censusPlan('r2')`, fresh births where a culture's are few). (6) the builder's units. Then `REPORT.md` with its one
-   table at its head, this file whole, the push, and the close message.
+Nothing is left of the six questions. A successor that must re-take a figure starts alone from this file. From the
+repository root on this branch: `npm ci`; read COMMON-NINETEENTH and the start file on the record (`git fetch origin
+lane/chair-2026-11-08`, then `git show FETCH_HEAD:<path>`), then the record's entries newer than N-10 that name this
+seat. Scratch stands outside the repository. Then the steps of the report's APPENDIX, in order: `cn-inventory.mjs`,
+`cn-table.mjs ... TABLE.tsv all`, `cn-collisions.mjs`, `cn-reach.mjs --lines`, `cn-lines.mjs`, and `cn-scan.mjs` over
+`censusPlan('r2')` (about 90 seconds, its exit code appended to its log). A ruling that changes a word changes
+`cn-proposals.mjs` first; the table and the checks are then written again from it.

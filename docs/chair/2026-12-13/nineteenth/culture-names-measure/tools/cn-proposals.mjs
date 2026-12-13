@@ -141,3 +141,51 @@ export const FACES_ELSEWHERE = Object.freeze({
   'the governor': "the owner's overlay of 2026-11-08; the office words are EA-4's and CULTURES MEASURE 2's",
   'the garrison commander': "the owner's overlay of 2026-11-08",
 });
+
+/**
+ * THE SIX, read by their own profiles (N-8 point 4 (h): they keep what they print today until this measure is read; the
+ * chair rules). Today's neutral labels read true in the Slavic-inspired ("temples or churches") and stay. The Germanic
+ * profile names parish observance and saints: its own word is the church's, and putting it back in that one culture is
+ * the owner's call under his word of 2026-09-18 (one setting's words on every town), which a per-culture table does not
+ * breach. The Latin (formal priesthoods, civic cult), Celtic (sacred enclosures, groves, learned keepers), Norse (formal
+ * sanctuaries) and Greek (sanctuaries, oracles, patron cults) profiles are not churches' worlds.
+ * @type {Readonly<Record<string, Readonly<Record<string, Cell>>>>}
+ */
+const OWN_CHURCH = 'the profile\'s own word ("Parish observance ... saints"); the owner\'s word of 2026-09-18 governs, the chair\'s to put to him';
+const ROMAN = 'formal priesthoods and civic cult (profile: sacredLife); the overlay\'s Pontifex';
+const NORSE_T = 'formal sanctuaries (profile: sacredLife); the overlay\'s Godi';
+const GREEK_T = 'sanctuaries and patron cults (profile: sacredLife); the overlay\'s Hierophant';
+const CELT = '"sacred enclosures ... formal sanctuaries" (profile: sacredLife)';
+const SIX_WORSHIP = (n) => ({ germanic: p(`Churches ${n}`, OWN_CHURCH), latin: p(`Temples ${n}`, ROMAN), celtic: p(`Sacred enclosures ${n}`, CELT), norse: p(`Temples ${n}`, NORSE_T), greek: p(`Temples ${n}`, GREEK_T) });
+const WINE = p('Wine shop', 'wine, not ale, is this world\'s drink (profile: foodways)');
+const ARENA6 = p('Great arena', 'the colosseum is Rome\'s word; "Arena" is a service row');
+const ARMS6 = p('School of arms', 'the gladiator is Rome\'s');
+export const SIX_HOUSES = Object.freeze({
+  'Access to parish church': { germanic: p('Access to a church', OWN_CHURCH), latin: p('Access to a temple', ROMAN), celtic: p('Access to a sacred enclosure', CELT), norse: p('Access to a temple', NORSE_T), greek: p('Access to a temple', GREEK_T) },
+  'Parish church': { germanic: p('Church', OWN_CHURCH), latin: p('Temple', ROMAN), celtic: p('Sacred enclosure', CELT + '; "Sanctuary" is a service of the great houses'), norse: p('Temple', NORSE_T), greek: p('Temple', GREEK_T) },
+  'Parish churches (2-5)': SIX_WORSHIP('(2-5)'),
+  'Parish churches (10-30)': SIX_WORSHIP('(10-30)'),
+  'Parish churches (50-100+)': SIX_WORSHIP('(50-100+)'),
+  'Cathedral (10,000+ only)': { germanic: p('Cathedral', OWN_CHURCH), celtic: p('Great sanctuary', CELT) },
+  'Great cathedral': { germanic: p('Great cathedral', OWN_CHURCH), celtic: p('Grand sanctuary', CELT) },
+  "Lord's reeve": { germanic: p("Lord's reeve", 'the reeve is this world\'s own office (Old English); the owner\'s call with the church\'s words') },
+  'Village reeve': { germanic: p('Village reeve', 'as the rung above') },
+  'Burial grounds and charnel house': { latin: p('Great burial grounds', 'this world burned or laid its dead outside the walls; no charnel house'), celtic: GREAT_BURIAL, norse: GREAT_BURIAL, greek: GREAT_BURIAL },
+  'Druid Circle': { germanic: p('Grove Circle', 'the druid is the Celtic world\'s; "wells, groves" (profile)'), latin: p('Grove Circle', 'the druid is the Celtic world\'s; sacred groves'), norse: p('Grove Circle', 'the druid is the Celtic world\'s'), slavic: p('Grove Circle', 'the druid is the Celtic world\'s; springs and groves'), greek: p('Grove Circle', 'the druid is the Celtic world\'s; sacred groves') },
+  'Alehouse': { latin: WINE, greek: WINE },
+  'Ale house': { latin: WINE, greek: WINE },
+  'Market square': { latin: p('Forum', '"civic squares" (profile: scope); the forum was the market'), greek: p('Agora', '"An agora at the centre" (profile: scope)') },
+  'Multiple market squares': { latin: p('Forums', 'as the rung below'), greek: p('Agoras', 'as the rung below') },
+  'Bardic college': { latin: p('College of music', '"bardic" is the Celtic world\'s'), greek: p('College of music', '"bardic" is the Celtic world\'s') },
+  'Gladiatorial school': { germanic: p('Fencing school', 'fencing guilds fought public prize-fights; the gladiator is Rome\'s'), celtic: ARMS6, norse: ARMS6, slavic: ARMS6, greek: p('Wrestling school', 'the wrestling school of the games; the gladiator is Rome\'s') },
+  'Colosseum/arena': { germanic: ARENA6, celtic: ARENA6, norse: ARENA6, slavic: ARENA6, greek: ARENA6 },
+});
+const OWN_FACE = 'with its house: the profile\'s own word; the owner\'s call with the church\'s words';
+export const SIX_FACES = Object.freeze({
+  'the lanista': { germanic: f('the fencing master', ['Fencing Master'], 'with its house, the Fencing school'), celtic: f('the master of arms', ['Master of Arms'], 'with its house'), norse: f('the master of arms', ['Master of Arms'], 'with its house'), slavic: f('the master of arms', ['Master of Arms'], 'with its house'), greek: f('the wrestling master', ['Wrestling Master'], 'with its house') },
+  'the alewife': { latin: f('the wine seller', ['Wine Seller'], 'with its house'), greek: f('the wine seller', ['Wine Seller'], 'with its house') },
+  'the doge': { germanic: f('the first citizen', ['First Citizen'], '"doge" is one city\'s word (Venice)'), celtic: f('the first citizen', ['First Citizen'], 'as Germanic'), norse: f('the first citizen', ['First Citizen'], 'as Germanic'), slavic: f('the first citizen', ['First Citizen'], 'as Germanic'), greek: f('the first citizen', ['First Citizen'], 'as Germanic') },
+  'the reeve': { germanic: f('the reeve', ['Reeve'], OWN_FACE) },
+  'the dean': { germanic: f('the dean', ['Dean'], OWN_FACE) },
+  'the bishop': { germanic: f('the bishop', ['Bishop'], OWN_FACE) },
+});
