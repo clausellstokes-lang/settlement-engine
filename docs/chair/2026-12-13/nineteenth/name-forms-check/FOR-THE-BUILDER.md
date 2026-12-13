@@ -27,3 +27,10 @@ message when found. The readings and their grades are in `REPORT.md`, under the 
 |---|---|---|
 | THE ONE NAME ALONE (N-18 point 3 (c)), its bearer | countryfolk and labourers only; never the noble, the lord's servants, the high or the town's masters | One name alone at every standing: the Jelling stones name king, father and mother by one name each, about a quarter of Landnámabók's settlers stand by the given name alone, and rank shows in the title. No share was found. |
 | N1 FATHER and N3 MOTHER, the genitive rule | weak "-i" to "-a", "-ir" to "-is", a consonant's "-r" falls, else "-s" | "-ar" for Hakon and the "-mundr" names ("Hakonardottir", "Ogmundarson"); the feminine "-ar" for a strong woman's name as a mother's ("Sigridarson", "Astridarson"); "-u" for a weak "-a" woman's name ("Thoruson"). |
+
+## CELTIC-INSPIRED (sent 09:44 UTC)
+
+| label (NAME FORMS MEASURE 1) | as ruled | what the reading gives in its place |
+|---|---|---|
+| C2 KINDRED, a woman's form | "the same" as a man's ("Sorcha O'Reilly") | A woman never bore "Ua/Ó" or "Mac": the annals write "ingen Uí X", the daughter of the kindred's descendant, later "Ní" with an Ó name and "Nic" with a Mac name. A woman's "O'Reilly" is the modern anglicized usage. The age spelt the man's "Ua"; native Wales had no kindred names. |
+| C4 TRADE KINDRED | a craft kindred's name (MacGowan, MacIntyre, MacWard, MacTaggart) for the card's own trade | "Mac an Ghabhann" is the smith's son; a smith himself was "X Gobha". Hereditary craft kindreds are not shown in the age, the learned (Mac an Bhaird) apart; MacIntyre and MacTaggart are Scottish and later. |

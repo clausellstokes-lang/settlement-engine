@@ -24,6 +24,7 @@ is judged only as plausible or not.
 | germanic | 12 | 9 | 1 | 2 (G7 SOVEREIGN; THE "-in" RULE) | 0 |
 | latin | 11 | 6 | 0 | 5 (THE SHARES OF L1 AND L2; L3 "Flavius"; L4 TRADE; L6 NOBLE; THE PAIRING) | 0 |
 | norse | 9 | 6 | 1 | 2 (N0's BEARER; THE GENITIVE RULE) | 0 |
+| celtic | 9 | 3 | 3 | 2 (C2's WOMAN'S FORM; C4 TRADE KINDRED) | 1 (C0 ONE NAME ALONE) |
 
 ## GERMANIC-INSPIRED (`germanic`), CLOSED (08:28 UTC, its commit)
 
@@ -379,3 +380,102 @@ THE QUERIES (helper A's are A1 to A25, helper B's B1 to B16, the second turn's h
 - C18: "Jarlabanki and Jarl as personal names in Viking Age Sweden; Dreng (Drengr) as a man's name in Old Danish or Domesday Book"
 - C19: "were certain personal names reserved for royal or chieftain families in Viking Age and medieval Scandinavia, royal name stock Haraldr Óláfr Magnús"
 - C20: "Icelandic women's names Freyja, Sif, Iðunn, Lofn, Yrsa, Drífa first given in the 19th or 20th century, not found in medieval Iceland"
+
+## CELTIC-INSPIRED (`celtic`), CLOSED (09:44 UTC)
+
+THE FORMS AS RULED: NAME FORMS MEASURE 1's table (its REPORT, CELTIC), accepted by N-18 point 5 (a), with the lord's
+poorer kin of point 5 (b), the woman's "ingen" with her father's name and the Welsh "ferch" of point 5 (f), and the one
+name alone of N-18 point 3 (c). THE AGE read: Gaelic Ireland and Scotland and native Wales before the Normans, the
+kindred names of the eleventh and twelfth centuries. Nine rows. 56 searches by the helpers (A1 to A28, B1 to B28).
+
+| row | the form as ruled | verdict | the claim's readings | the denial's readings | beside it |
+|---|---|---|---|---|---|
+| C0 ONE NAME ALONE | the given name alone; countryfolk and labourers | NOT FOUND | no reading shows ordinary people under one name in the age, nor one name as a mark of low standing (four searches) | the free Welsh were "identified by the name of their father" (a genealogy guide, MAP, thin); the Merioneth roll of 1292 to 1293 gives mostly given + "ap" + father (a heraldic society's study, MAP) | A finding beside N-18 point 3 (c): for this culture the readings give the father's name as the free person's norm and one name alone nowhere. Queries A1, A19, A20, A25. |
+| C1 FATHER | given + "mac" + the father ("Eochaidh mac Rory"); Welsh "ap"; a woman "ingen" + her father's name (N-18 point 5 (f)), Welsh "ferch", kept in marriage | STANDS ("ingen" and "kept in marriage" THIN) | "X son of Y" usual, kindred surnames not universal until the thirteenth century (Mac Mathúna, a Potsdam paper; a Cambridge chapter, MAP); Wales 1292, "48 per cent" patronymics (MAP); "ingen" + the father in the annals (O'Brien's index, MAP, one origin); "ferch" (a genealogy wiki; a heraldic society's study, MAP) | "Ní" is the later form, from "inghean Uí", and goes with a kindred's name (a library site; a dictionary; the encyclopaedia, MAP); the annals keep "ingen" but add "ben" + the husband, and "husband-only identification occurs" (O'Brien; a Cambridge department page, MAP) | (4) The age's Welsh wrote "map" and "merch" ("ap" and "ferch" are the later medieval forms; RECALLED: P. C. Bartrum, "Early Welsh Genealogical Tracts", 1966); the dated Welsh evidence is of the thirteenth to sixteenth centuries. Queries A3 to A8, A19, A28. |
+| C2 KINDRED | given + a descent kindred's name with "O'" or "Mac" ("Sorcha O'Reilly"); a woman "the same" | DOES NOT STAND (the woman's form; the man's form THIN) | kindred names existed in the eleventh and twelfth centuries, the aristocracy first (a Cambridge chapter; popular pages, MAP) | not universal until about the thirteenth century (a Potsdam paper, MAP); the annals write a woman "ingen Uí X", later "Ní" or "Nic", never "Ó" or "Mac" (O'Brien's index through a heraldic society's pages; a Maynooth thesis; the encyclopaedia, MAP) | IN ITS PLACE THE READING GIVES: for a woman, "ingen Uí X", later "Ní" with an Ó name and "Nic" with a Mac name; a woman's "O'Reilly" is the modern anglicized usage. (4) The age wrote "Ua"; "O'" is a later English spelling (MAP). (2) Native Wales had no kindred names: the form is Gaelic only. (3) 20% of countryfolk: no support. Queries B1 to B4, B21 to B24, B27. |
+| C3 THE LORD'S KIN | given + the town's noble kindred, the lord's poorer kin, by descent, about one in ten | STANDS THIN | minor branches of a ruling family sat among the freeholders (Nicholls through a journal; a reference site, MAP), late medieval | branches often coined new names (sub-septs, MAP); followers taking a lord's name is the Highland practice of the sixteenth and seventeenth centuries (a clan society; the encyclopaedia, MAP); of Irish clients the summaries are silent | (3) The poorer kin read as freeholders, not labourers. Queries B5 to B7, B12, B20. |
+| C4 TRADE KINDRED | given + a craft kindred's name (MacGowan, MacIntyre, MacWard, MacTaggart) for the card's own trade | DOES NOT STAND | Mac an Bhaird a bardic kindred of the eleventh and twelfth centuries (the encyclopaedia; a library site, MAP); learned kindreds' names (MAP); MacGowan's bearer of 1061 rests on one weak origin (MAP) | "Mac an Ghabhann" is the smith's SON; a smith himself was "X Gobha", "Donnchadh Gobha" (O'Brien's index; the encyclopaedia, MAP); hereditary craft kindreds not shown in the age; MacIntyre 1268 at the earliest, firm 1490 (a surname database citing Johnston, MAP); MacTaggart a personal byname about 1215 (MAP) | IN ITS PLACE THE READING GIVES: a craftsman's own trade as an epithet after the name ("X Gobha", the smith); the learned kindreds' names (Mac an Bhaird) as hereditary names with no tie to the bearer's own work; MacIntyre and MacTaggart Scottish and later. (4) "sagart" (priest) is a Christian word, not a slur. Queries B8 to B11, B25, B26. |
+| C5 EPITHET | given + "the Red", "the Dark", "the Little" in plain English | STANDS (all standings THIN) | Dub, Rúad, Mór as bynames, Dub borne by "at least 10" in the annals (O'Brien; an Ulster University paper, MAP); Welsh Goch and Bach in the roll of 1292 to 1293 (MAP) | evidence below the elite only from Wales in 1292 and Ireland's sixteenth-century fiants (a place-names database, MAP) | (4) "máel" is glossed "shaven (?), tonsured (?), bald (?)": "the Bald" is uncertain (MAP). Queries A9, A10, A21. |
+| C6 NOBLE | given + a great kindred (O'Brien, MacCarthy, O'Neill, O'Donnell, MacDonald, MacLachlan); one per noble house | STANDS | Ua Briain and Mac Carthaig in the twelfth-century annals (a Cork university corpus; the encyclopaedia citing Byrne, MAP); the bare name the head's title by the mid-eleventh century (a Cambridge chapter, MAP) | MacDonald of the thirteenth century, kindred-wide the sixteenth (MAP); MacLachlan about 1230 (MAP); Mac Lochlainn, not Ua Néill, held the north 1053 to 1166 (the encyclopaedia, MAP); Ua Domnaill tributary until about 1200 (MAP); "The O'Neill" in English only in Tudor usage (MAP) | (1) MacDonald, MacLachlan and O'Donnell are of the thirteenth century and after; the age's great kindreds include Mac Lochlainn and Ua Conchobair (MAP). Queries B13 to B18. |
+| THE MARK OF A GENERATION | "the Younger" (Óg; Welsh Fychan) on about one man in twenty-five | STANDS THIN (just after the age) | "Óg"/"Mór" as junior and senior (the encyclopaedia, MAP); "Fychan" "added to the younger one", "Rys Vychan in 1248" (a genealogy list; a surname database, MAP) | early "Óc" bearers "refer to saints"; the secular entries run "1225 and later" (O'Brien, MAP) | (4) "bychan" and "beag" also mean "little", which overlaps C5. Queries A11, A12, A22. |
+| THE NOBLE PAIRING | a great kindred's name implies nobility: the noble, a quarter of the high, the lord's poorer kin | STANDS THIN | fixed names were chiefly of the upper ranks in the age (MAP): a great name tracks high standing | "Ó" and "Mac" mark descent, not rank (MAP, thin); recognised lines that were not senior still counted noble (the encyclopaedia, MAP); commoners of a great kindred in the age: silent | Read as descent and not as rank, the poorer-kin clause fits. Queries B19, B20, B28. |
+
+(5) THE NAMES BESIDE THE FORMS (the lists are the cultures' readers'; queries A14 to A18, A23, A24, A26, A27, B21,
+B22, B27). OF THE AGE: Tighearnach (annals 1061 to 1172), Giollachríost (1136 to 1165), Deirbhile (1088 to 1180),
+Malcolm (Máel Coluim), Murdoch (Muiredach), Eochaidh, Fiachra, Rory (Ruaidrí) (MAP). EARLIER ONLY: Daigh (sixth
+century), Nuada (718 to 930). NOT SHOWN IN THE AGE: Una (from 1306), Sorcha (from 1480) (one origin). AFTER THE
+NORMANS: Siobhan, Eamon; Seamus (thin). MODERN: Saoirse (the 1920s), Aisling (the twentieth century); Quinn a surname.
+LEGEND ONLY: Tailtiu, Uathach, Clothra, Clíodhna, Tlachtga. NOT FOUND: Naoise, Lasair, Niamhan, Eanán, Irial, Amergin,
+Illann. MacQuarrie and MacEwan are Scottish names of the fourteenth and fifteenth centuries (MAP). The anglicized
+"Rory" and "Murdoch" beside "ingen" mix two registers.
+
+THE CHAIR'S RULINGS, READ (COMMON point 13).
+- N-18 POINT 5 (f), "ingen" with the father's name: STANDS THIN, one origin (O'Brien's index), with "Ní" the later
+  form that goes with a kindred's name, as the ruling says.
+- N-18 POINT 5 (b), the lord's poorer kin: THIN; the readings make them freeholders, not labourers.
+- N-18 POINT 3 (c), the one name alone: NOT FOUND for this culture (C0).
+
+RECALLED, not counted: Patrick Woulfe, "Sloinnte Gaedheal is Gall" (1923); Edward MacLysaght, "The Surnames of
+Ireland" (1957); Kenneth Nicholls,
+"Gaelic and Gaelicized Ireland in the Middle Ages" (1972); Donnchadh Ó Corráin and Fidelma Maguire, "Gaelic Personal
+Names" (1981); Francis John Byrne, "Irish Kings and High-Kings" (1973); George F. Black, "The Surnames of Scotland"
+(1946).
+
+THE QUERIES (helper A's are A1 to A28, helper B's B1 to B28, each as run):
+
+- A1: early medieval Ireland annals person recorded by a single name without patronymic, low status
+- A2: early Irish society every freeman identified by father and kindred, commoners named "mac" not by single name
+- A3: Old Irish "mac" patronymic in annals eleventh twelfth century personal naming son of father
+- A4: Welsh patronymic "map" "mab" became "ap" "ab" when, medieval Welsh naming twelfth century
+- A5: "ingen" daughter of Irish women's names annals, "Ní" later form from "inghean Uí"
+- A6: medieval Welsh women named "verch" "ferch" daughter of father, Welsh women's patronymic
+- A7: Gaelic Ireland medieval married women kept their own father's name and kindred after marriage, not husband's
+- A8: Irish annals women recorded as "ben" wife of a man rather than daughter, women named by husband medieval Ireland
+- A9: Old Irish personal epithets ruad dub becc mór máel nicknames of kings in annals colour and appearance bynames
+- A10: medieval Welsh bynames goch du llwyd bach used by ordinary tenants and bondmen, descriptive nicknames in Welsh records
+- A11: Irish byname "Óc" "Óg" young meaning junior, son of same name as father, earliest examples in Irish annals
+- A12: Welsh epithet "Fychan" "Vychan" "bychan" the younger, earliest medieval bearers, origin of surname Vaughan
+- A13: "Óg" to mark a son named after his father: a late medieval Gaelic Irish practice, rare before 1200?
+- A14: men's names in Irish annals eleventh and twelfth centuries Eochaid Fiachra Tigernach Gilla Críst Ruaidrí Muiredach Máel Coluim
+- A15: women's names attested in medieval Irish annals Derbáil Lasair Sorcha Úna Niam Sadb
+- A16: Siobhán Séamus Éamonn Irish forms of Jehanne James Edmund introduced by Anglo-Normans after 1169
+- A17: Saoirse Aisling Quinn as given names are modern twentieth century coinages, not medieval Irish names
+- A18: Nuadu Tailtiu Tlachtga Clídna Uathach Clothru Noísiu mythological figures, were these names borne by real people in early Ireland
+- A19: Merioneth lay subsidy roll 1292-3 Welsh taxpayers' names: how many recorded by given name alone, without ap or a byname
+- A20: in the Irish annals saints, abbots and kings often named by a single name, so a lone name was no sign of low rank
+- A21: Gaelic Irish nicknames rua dubh beag maol borne by ordinary people and labourers, evidence from fiants and earlier medieval records
+- A22: earliest Irish annal example of "Óc" distinguishing a son from his father of the same name, eleventh or twelfth century
+- A23: Illann Irial Daig Énán Lasair Amairgen early Irish names of real people, saints and kings in annals and genealogies
+- A24: Séamus Irish form of James came with the Normans; Declan given name a modern revival; Quinn as a first name modern
+- A25: early medieval Ireland and Wales: did ordinary people go by a single name, or was every free person identified by father's name and pedigree
+- A26: Máel Coluim Muiredach Lasair Niam Énán Irial Amairgen names of real people in Ireland and Scotland before 1200
+- A27: Clídna Tlachtga Noísiu legendary characters only, first used as given names in modern times
+- A28: medieval Welsh married women kept their own patronymic "ferch" after marriage rather than taking the husband's name, Welsh law
+- B1: medieval Gaelic Irish women bore family surname Ó or Mac like their brothers
+- B2: "ingen Uí" woman's name medieval Irish annals origin of Ní and Nic
+- B3: Irish hereditary surnames eleventh twelfth century adopted by ruling dynasties first, whole population later
+- B4: ordinary people Gaelic Ireland without fixed surnames until thirteenth or fourteenth century
+- B5: cadet branches of Irish ruling dynasty sank to ordinary freeholders but kept the dynastic surname Gaelic lordship
+- B6: Highland clan followers tenants adopted the chief's surname though not related by blood, when did this practice begin
+- B7: medieval Ireland client vassal families kept their own surnames under O'Neill lordship urríthe not chief's name
+- B8: MacGowan Mac an Ghabhann "son of the smith" surname origin hereditary smiths first recorded
+- B9: Mac an Bhaird bardic family Ward hereditary poets earliest record annals century
+- B10: MacIntyre surname Mac an tSaoir earliest record Scotland date not before
+- B11: Ferchar mac an tSagairt son of the priest earl of Ross MacTaggart surname later origin
+- B12: Gaelic Ireland ruling lineage expansion pushed down lesser branches of the same surname to tenants Nicholls
+- B13: Ua Briain and Mac Carthaig used as hereditary kindred names in the annals eleventh twelfth century Munster kings
+- B14: MacDonald surname origin Domhnall son of Ragnall grandson of Somerled thirteenth century first to bear name
+- B15: Clan MacLachlan earliest record Lachlan Mór thirteenth century first documented
+- B16: Ua Domnaill O'Donnell minor sept before 1200, first king of Tír Conaill Éicnechán 1207 rise to power
+- B17: chief of the name styled "Ó Néill" alone as title, "The O'Neill" usage origin medieval or Tudor English
+- B18: Mac Lochlainn eclipsed Ua Néill as kings of Cenél nEógain in the twelfth century, O'Neill return thirteenth century
+- B19: did a Gaelic Irish family name mark noble rank, or did commoners and tenants bear the same Ó or Mac name as their lords
+- B20: many people bearing a great Irish sept surname were humble commoners, not noble, despite descent from kings
+- B21: Aisling as a girl's given name modern twentieth century, not used as a personal name in medieval Ireland
+- B22: Sorcha and Clíodhna as women's names in medieval Irish annals, earliest bearers
+- B23: medieval Welsh had no hereditary surnames before the sixteenth century, used ap and ferch patronymics instead
+- B24: Middle Irish "Ua" older form of Ó in surnames, apostrophe in O' is an English spelling convention from later centuries
+- B25: Gaelic descriptive byname for a man who was himself a smith "gobha" or "gobhann" versus "Mac an Ghobhainn" son of the smith
+- B26: occupational surnames rare in Gaelic Ireland compared with England, most Irish surnames patronymic; hereditary craftsmen families medieval
+- B27: Clan MacQuarrie and Clan MacEwen of Otter earliest documentary record century
+- B28: descendants of Irish kings who failed to win the kingship sank in status within a few generations, collateral branches lost noble rank

@@ -59,9 +59,13 @@ matched. Times are from `date -u`.
   one turn ("limit: 200 WebSearch calls per turn, shared by every agent in it"). The searches of the three cultures
   were 85 and 5, 66 and 2, 41 and 1. A turn must end for the count to begin again.
 
+- NORSE PUSHED at `f5b36fc9b178` (09:32 UTC); the push line sent.
+- CELTIC-INSPIRED, closed 09:44 UTC: 9 rows; 3 STAND, 3 STAND THIN, 2 DO NOT STAND (C2's woman's form; C4 TRADE
+  KINDRED), sent at 09:44 UTC; 1 NOT FOUND (C0, the one name alone).
+
 ## NOT DONE
 
-In the start file's order: celtic, slavic, greek; east_asian, south_asian, mesoamerican; arabic, steppe (these
+In the start file's order: slavic, greek; east_asian, south_asian, mesoamerican; arabic, steppe (these
 two after the chair's ruling of them is on the record).
 
 HOW A CULTURE IS DONE HERE (for a successor): the helpers' rules are in this session's scratch and are lost with it;
