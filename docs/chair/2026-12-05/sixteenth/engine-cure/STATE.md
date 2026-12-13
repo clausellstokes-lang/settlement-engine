@@ -2543,3 +2543,103 @@ THE CURE IS READ AND ACCEPTED (`eabf5668c`, with its arms `79f79f91f` and `39369
 page's sentence for a failed read is true of it). RULED: the DM Screen's want of its own "Review again" is the base's
 own gap, now reached by one more road; NOT BUILT; it is a row for the lane's one reader, who grades it. So item 1
 above is done, and item 4's second half is that reader's row.
+
+## ENGINE-CURE 18: seat started (2026-12-13 16:50 UTC)
+Seated by the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB) for N-53 point 3, by name. The lane read by name at
+`2b0205b17a35e2b9ed73845c617828b8c358967b`, equal to HEAD; unshallowed; `npm ci` exit 0. The start file's sha256
+matched. The record read at `8aaa2bea1`.
+
+## ENGINE-CURE 18: THE UNIT, THE STRENGTH WORD ON POWER. BUILT IN THE TREE AND HELD, NOT PUSHED (A STOP: CONDITION (5) FAILED)
+The arm and the cure are kept whole as a document, `patches/ec18-unit-held.patch` (apply with `git apply`); the
+lane's source is unchanged. Every figure below was executed on the cure in the tree.
+THE CLASS (E-106 point 5): A STORED WORD THAT IS THE BAND OF A FIGURE IS THE BAND OF THE FIGURE AS STORED.
+THE GUARANTEE (N-53 point 3 (b)): IN EVERY TOWN, HOWEVER IT IS MADE, EVERY POWER'S STORED STRENGTH WORD
+(`powerStructure.factions[].powerLabel`) IS THE BAND OF ITS STORED SHARE (`power`) BY THE ENGINE'S ONE BAND TABLE
+(`domain/factions/powerBands.js :: powerLabelOf`), THE ONE-DOMINANT RULE (`keepOneDominant`) APPLIED AFTER.
+THE CURE (`src/generators/density/applyDensityLaw.js :: conservePower`, the one place in the file a share is
+renormalised, under `conserveSeatPower` and the dispersal's two calls): after `renormalizeFactionPower` moves the
+shares, each seat that carries a word has it set again from the share as stored by `powerLabelOf`, then
+`keepOneDominant` on the roster. No second spelling of the bands (the one table is imported); no share moves; a seat
+with no word gets none; a roster already at 100 returns before it, untouched. The pipeline's own final
+`keepOneDominant` (`generateSettlementPipeline.js`) still runs after; the call here makes the readings between the
+pass and the end (below) read the final word.
+### The arm (CONFIRMED, executed here)
+| Arm | Guarantee | Base `2b0205b17` | Cure | Plant |
+|---|---|---|---|---|
+| `tests/generators/powerWordBandOfStoredShare.test.js` :: every fifth configuration of the golden master's corpus (105 towns, all six tiers) made through the create boundary (`birthConfig`), its own seed: every power's stored word equals the one table's band of its stored share, the one-Dominant rule after | the guarantee | RED: 168 powers in 59 of the 105 towns (exit 1, run in a base worktree outside the tree) | GREEN (exit 0) | E-89 (the reset taken out, `tools/plants-ec18.mjs`): NOT RUN, the unit held before it; the reset taken out is the base, where the arm is red |
+The plant tool: `docs/chair/2026-12-05/sixteenth/engine-cure/tools/plants-ec18.mjs` (E-89), for the tree with the patch applied.
+NOT ARMED APART: the `keepOneDominant` call in the reset. Taking it out leaves the arm green, since the pipeline's final
+pass applies the rule to the stored roster; it is kept so that the two readings after the pass (below) read the word
+the town stores.
+### The tool again (`tools/powerWord.measure.mjs`, unedited), both modes, before and after (CONFIRMED)
+| Mode | Rows before | Rows after | DISAGREE before | DISAGREE after | One-Dominant rule before | after | Towns off |
+|---|---|---|---|---|---|---|---|
+| through `birthConfig` (BIRTH=1) | 1,844 | 1,844 | 847 | 0 | 60 | 60 | 296 to 0 of 525 |
+| as the golden master runs | 3,066 | 3,066 | 0 | 0 | 96 | 96 | 0 to 0; the tool's output file byte-identical before and after |
+The Power page's own model (`derivePowerStrata`) through the boundary, after: the roster 1,844 rows, 1,784 agree, 60 the
+one-Dominant rule, 0 off (847 before); the ruler's card 0 off of 525 (209 before); the contenders' cards 0 off of 827
+(335 before). Severity beside its band: 516 rows, 0 off, before and after.
+### Only the word moves: the field proof (CONFIRMED; `tools/powerWordFields.measure.mjs` and `powerWordFields.diff.mjs`)
+Every town of the 525 written whole, base and cure, compared leaf by leaf.
+- As the golden master runs: NOTHING MOVES in any of the 525 towns (which also shows the dump deterministic).
+- Through the boundary: 296 of 525 towns move, and only these paths:
+| Path | Leaves moved | Cause |
+|---|---|---|
+| `$.powerStructure.factions[].powerLabel` | 847 | the cure: the word, by pair below |
+| `$.powerStructure.factions[].desc` | 17 | a reading of the word after the pass: `power/claimStanding.js :: settleClergyToFinalRoster` gives a non-governing clergy power whose word is Significant or above the line of weight; all 17 are clergy whose word rose from Minor or Suppressed to Significant or above, share unchanged |
+| `$.institutions[].desc` | 24 | a reading of the word after the pass: the fact `rival power` (`domain/facts/rivalPower.js :: rivalPowerOf`, a non-governing power at Significant, Strong or Dominant) excludes the line "Civic power belongs solely ..." and its twin is drawn; all 24 are towns where that fact went from false to true |
+Every share, name and order of the powers equal to the digit before and after (checked row by row). No other path.
+### The words a person reads, old beside new (each is the owner's to veto)
+| Old | New | Count |
+|---|---|---|
+| "Significant" beside a Strong share | "Strong" | 349 |
+| "Minor" beside a Significant share | "Significant" | 284 |
+| "Suppressed" beside a Minor share | "Minor" | 173 |
+| "Strong" beside a Dominant share, no other Dominant | "Dominant" | 29 |
+| "Significant" beside a Dominant share | "Dominant" | 12 |
+| "Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited." | "The faith holds no office in the hall, but its moral authority is real and its word carries political weight here." | 17 |
+| "Civic power belongs solely to the wealthy merchant families, and office is bought in all but name." | "Civic power rests with the wealthy merchant families, and office is bought in all but name." | 24 |
+No new line: every new line is one the engine already writes for a power or a town of that standing.
+### FOR THE OWNER (as the Power page prints them: the stored share and the stored word)
+| Town (corpus key, through the create boundary) | Power | Share | Old word | New word |
+|---|---|---|---|---|
+| hamlet, germanic, forest, isolated (golden-master-v3) | Feudal Stewardship (the ruler) | 100 | Strong | Dominant |
+| town, germanic, plains, road (golden-master-v3) | Town Council (the ruler) | 33 | Significant | Strong |
+| metropolis, germanic, plains, road (golden-master-v3) | Grand Merchant Oligarchy (the ruler) | 27 | Significant | Strong |
+### FOR THE OWNER'S SIGNING
+No golden, pin or ceiling taken again. The golden master (`tests/property/generatorGoldenMaster.test.js`) is green
+untouched. ITS LIT TWIN (`generatorGoldenMasterLit.test.js`) has no manifest on this lane (red by name before and after,
+by design): when the owner records it, it records the cured words.
+### Named, not built (optional follow-ups)
+- `economyReconciliation.powerLabelFor` and `neighbourFactions.powerLabelFor` are second spellings of the one table
+  (same bands); not touched.
+- `rulingStructure.js :: settleClaimsToLabel` settles a description to the word of the power step's time; where this
+  cure raises the word, such a description was settled against the lower word. Not measured here.
+### THE STOP: the named tests, base beside cure (CONFIRMED, executed here)
+The named tests of the touched file and of every test that pins a born town's power word: 38 files, one run on the cure
+(7 files red), and the 7 run again on the base worktree at `2b0205b17` (3 red).
+| File :: case | Base | Cure | Reading |
+|---|---|---|---|
+| `tests/property/generatorGoldenMaster.test.js` :: byte-identical | RED (525) | RED (525) | the lane's own; the field proof shows not one byte moves as it runs |
+| `tests/generators/x46NpcBand.test.js` :: sixty dark seeds | RED (60) | RED | the lane's own |
+| `tests/lint/writerReach.walker.test.js` :: the surfaceReach grammar (`stressTypes on _config`) | RED | RED | the lane's own |
+| `tests/components/defenseUnderworldLine.test.jsx` :: the premise, a criminal power whose stored label is off its own figure (`rr2s-city-famine-rand-...`: 18, "Minor") | green | RED ("Significant") | a pin of the stale word: re-aimable to the band of the share it stores, for signing |
+| `tests/domain/facts/seatOutranked.test.js` :: control `r2s-under_siege-city-1`, the seat under a power the page rates higher | green | RED | the control's premise was the stale word: the seat's word rose, so it is no longer rated under; the control needs another town (a choice, not a re-aim) |
+| `tests/generators/powerDescClaimLabel.test.js` :: no covered claim beside a Minor or Suppressed label | green | RED (2 of 7: `p8-city-calm-1`, `p8-city-calm-2`) | NOT a pin: a description settled against the power step's word now stands beside a lower word; the conservation can LOWER a share too (a roster over 100), so the cure lowers a word under a commanding claim |
+| `tests/domain/bar5PowersStanding.test.js` :: 1c and 1d zero | green | RED (3 of 80: `r2r-city-36`, `r2r-metropolis-3`, `bar0-metropolis-calm-rand-101`) | NOT a pin: a printed claim of standing the final word now denies |
+THE FINDING: the guarantee's cure makes the word true of the share, and the descriptions and cards the power step and
+the claim settlers wrote against the earlier word are then out of step with it in some towns outside the 525 (the field
+proof over the 525 found only rises and only two readings, both after the pass). The chair rules what the unit is.
+
+## ENGINE-CURE 18: CLOSE. HELD (no code pushed; the documents and the measures pushed)
+### Resume plan, for a successor starting alone
+1. Read the chair's ruling on this STOP (the record, its entries naming ENGINE-CURE 18 or this lane).
+2. `git apply docs/chair/2026-12-05/sixteenth/engine-cure/patches/ec18-unit-held.patch` gives the arm and the cure as
+   built and measured here. Rerun, one at a time: the arm (`sh scripts/gate-tail.sh npx vitest run
+   tests/generators/powerWordBandOfStoredShare.test.js`); the tool in both modes; the field proof
+   (`tools/powerWordFields.measure.mjs`, BIRTH=1 and without, base and cure, then `powerWordFields.diff.mjs`); the plant
+   (`node docs/chair/2026-12-05/sixteenth/engine-cure/tools/plants-ec18.mjs`).
+3. The four files red at the cure only (table above) are what the ruling must settle: the two pins (re-aim or a new
+   control, for signing) and the two coherence laws (the descriptions settled against the earlier word), which a
+   wider cure would have to carry (the claim settlers read again after the conservation) if the chair orders it.
+4. The base reds (golden master, x46, writerReach) are the lane's own and are not this unit's.
