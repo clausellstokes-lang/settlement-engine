@@ -770,3 +770,71 @@ servants since find 1) and the 12 of Royal Authority (the sovereign bears no sea
   here, the pinned `71ea4d5f2884...`). Gates: ratchet 167, strict domain 1113, lint 0 errors (by the push's hook).
 - THE TOWN'S NAME OF ONE WORD TWICE (named by NAME FORMS BUILD 4, the cultures' lane's): find 2's proofs still show the
   two, Bergberg (`nfx-germanic-hamlet-39`) and Waldwalde (`nfx-germanic-village-49`), at the base and at the tip.
+
+## THE PINS, ONCE (N-43 point 4 (h), signed in advance within bounds), one commit with a dated note in each holder
+
+Each re-pin moves a name, a sentence, a count or a digest alone; no assertion's sense and no guarantee's case is edited.
+Measured at find 2's tip (`04462ec0d`); the six changed files run by name after the pins.
+
+| holder | old | new | cause |
+|---|---|---|---|
+| `bar2Places2Rows` (C3396's exploiter) | "Bertram Krüger" | "Bertram Forster" | the Germanic-inspired forms name the same card; its pick and reason stand. 1 of 5 red to whole |
+| `people/holderTitleForms` (KEEP, r2r-village-27) | "Radbot Klein" | "Radbot von Rundberg" | a lord bears a house, its seat keyed by the birth (find 2). KEEP green; MOVE stays red, the lane's first base's own |
+| `handlerPoolAdmits` (Breitenholz's re-deal) | Liutgar Gärtner, Aleidis Lenz: Herbert Schwarz | Liutgar Leonhard, Aleidis Berger: Herbert Licht | the same two agents, the same one handler of their network. 1 of 3 red to whole |
+| `personRenameAiCopyServerBar` | 263 bracketed people; put-back 262 of 263; 63 references at narration | 245; 244 of 245; 57 | no whole name twice at the draw leaves fewer to bracket, and their references with them. 2 of 8 red to whole |
+| `personRenameAiCopyBar` (the anti-vacuity count alone) | 263 | 245 | as above. Its red moves on to the goals figure, NOT RETAKEN (below) |
+| `generationForkCensus` A6 and the register's `fnv1a32External` | 54 | 127 | measured at `04462ec0d`, each call's string: the 54 earlier strings stand; the +73 are the maker's keyed hash (70 choices of the probe row's Germanic-inspired cards, 3 seats). A6 red to green |
+
+NOT RETAKEN, named for the join with their figures at this tip: `generatorGoldenMaster` 1 of 3; `dossierProseManifest` 3 of
+20; `goalSentencesOnceInTown` 7 of 9; `personRenameAiCopyBar`'s goals keyed by id, 163 pinned, 167 at the lane's first
+base, 151 here (the rows move it by 16: 18 fewer bracketed people, so fewer goals keyed to one); `generationForkCensus` A1
+(below) and A4 (the register's 8 rows, the lane's first base's own).
+
+### THREE ROWS FOR THE CHAIR (outside the bounds; nothing dropped, weakened or pinned)
+
+1. `generationForkCensus` A1, THE CONTROL DIGEST: pinned `71ea4d5f2884...`, `fa4c6295c60c...` here (`f0a97ced8889...` at
+   `7ff0ab3ef664`). A1 also asserts the golden manifest's control row equals that digest, and the golden is not retaken: a
+   digest pinned alone moves the red to "the manifest row moved". It waits for the golden master's signed re-record.
+2. `bar3PeopleTies` KEEP r2r-town-34, THE PREMISE IS GONE IN ITS TOWN: its mentor pair now prints the twin ("Wulfram
+   Zimmerer took Hildegard Werners under their wing early...") at `7ff0ab3ef664` already, so no trade line stands there. WHAT
+   COULD STAND: the lowest r2r-town printing the line, r2r-town-20 (steppe-inspired: "Maghan Urgench took Toghan Tayichi'ud
+   in as an apprentice and taught them the trade..."), found by the line's words. The test's own rule picks by its predicate,
+   not by the words, so that pick is still to be made.
+3. dp-thorp-109's PREMISE IS GONE IN ITS TOWN (`personRenameReachesSentences` 2, `personRenameAiCopy` 1,
+   `personRenameAiCopyHomes` 15): its people are now "Gregor", one name alone, and a veiled card, so no "Gregor Weber", no
+   later mention "Weber" and no other man's second part. No dp-thorp of 0 to 299 holds a man of two parts whose later mention
+   prints in a tie line beside another man of two parts. WHAT COULD STAND: another seed of the dp- family whose card
+   holds the shape, or the same birth handed a culture with no row. The chair's to choose.
+
+## THE CLOSE (NAME FORMS BUILD 5)
+
+CLOSED BEFORE 17:45 UTC (the week's meter, the seating message's point 10), by its own estimate of about 215,000 against
+its line of 350,000, after the pins: no culture of unit 5 can close whole before the meter. Pushed: STEP 1 (by message),
+find 2 (`e9dd8667e`, STATE `04462ec0d`), the pins and this STATE. The record read at `bd6e1bb872d3` (N-45 the newest).
+
+## RESUME PLAN (NAME FORMS BUILD 5's, current: a successor starts here alone)
+
+Read COMMON, your start file, this STATE whole, N-43 point 4, N-45 and every newer entry naming this lane, THE CHAIR'S WORD
+ON THE THREE ROWS ABOVE first. Scratch is lost: remake the base worktree and the births tool (STEP 1 of NAME FORMS BUILD 5;
+`--extra` for the 360; each line carries the governing power's name). THE NAMED FILES are NAME FORMS BUILD 4's 45 and
+`generators/people/nameSeatsByBirth`, 46; at this tip 13 red: `generatorGoldenMaster` 1 of 3, `generatorGoldenMasterLit`
+3 of 3, `dossierProseManifest` 3 of 20, `goalSentencesOnceInTown` 7 of 9, `generationForkCensus` 2 of 7 (A1, A4),
+`proseWiringCensus.walker` 9 of 79, `bar3People2Rows` 1 of 13, `bar3PeopleTies` 3 of 12, `people/holderTitleForms` 1 of 2
+(MOVE), `personRenameAiCopyBar` 1 of 6 (the goals, 151), `personRenameHeldForms` 1 of 20, `personRenameReachesSentences` 2
+of 37, `personRenameAiCopy` 1 of 4, `personRenameAiCopyHomes` 15 of 27; every other file whole. A full run of the 46 takes
+about 17 minutes; the two rename bars about 10 of them.
+1. THE THREE ROWS, as the chair rules them, each a commit of its own within its ruling.
+2. UNIT 5, THE OTHER CULTURES OF THE SIX, ONE A COMMIT, in this order: the Norse-inspired (N-18 point 5, N-25 point 4, N-26
+   point 6, N-27 point 4; its table of the names that take "-ar", with the whole list's endings printed, is its proof), the
+   Celtic-inspired (N-18 point 5 (f), N-27 point 3 (a) to (e) and (g), N-28 point 4), the Latin-inspired (N-23 point 4, one
+   Rome), the Slavic-inspired (N-28 point 3, N-29; its table of every East block man's given name with its short and full
+   form and the woman's of each), the Greek-inspired LAST (N-29 point 4, N-34 point 4, row GR-K2 at `0fba2221f8d3`). Each
+   culture's row in `NAME_FORM_ROWS` and its pools in a file of its own, typed through `unknown` as the Germanic-inspired
+   row is; a particle new to the reader joins `nameForms.js` as data; read the newest entry naming the culture first. Each
+   culture's moved holders are named for the chair's signing, old beside new, and pinned only as signed, in a commit of
+   their own. A seat is keyed by the birth already (find 2): a culture's row that forms a house needs nothing more for it.
+3. UNIT 6, kin, the successor and the stand-in, the blend, each a commit (N-38 point 6 (h): the yield reads the origins the
+   blend's people in fact bear; red first on a made blend).
+4. THE FIVE'S ROWS, when the chair's word gives them to this lane (N-34 point 3 first).
+NAMED, NOT THIS LANE'S: today's town rule still names Bergberg (`nfx-germanic-hamlet-39`) and Waldwalde
+(`nfx-germanic-village-49`), at find 2's base and tip alike.
