@@ -52,8 +52,10 @@ uses the texts and wins no ground; the Smelter makes `bar_iron` alone; no house 
 place as the catalogue's unit, if it wants the account to say what the writer already says.
 
 ALSO NAMED, NOT BUILT: the `sage` slip in the writer's gate (above). "Raw gemstones" reads as `luxury_goods` through the
-door, so in 11 of its 13 producers the keyed kernel counts today the merchants', luxury quarter's or caravans' luxury
-chains: other houses' chains, untouched by this ruling.
+door, so in 8 of its 13 producers the keyed kernel counts today the merchants', luxury quarter's or caravans' luxury
+chains (5 count none): other houses' chains, untouched by this ruling. SET RIGHT ALOUD (the chair's signing of 11:40
+UTC, point 5; rule 18): this sentence first said "11 of its 13", which is the count of the lines above before-keying,
+not of the producers with a chain today; the per-producer rows below give 8 and 5.
 
 THE RATES, OLD BESIDE NEW, BY ENTRY (rule (A); the per-producer rows are below):
 
