@@ -55,8 +55,21 @@ reads as today (N-16 point 4 (a)).
   and Traveling forms of it), new `Held in another settlement.` (the same forms). Words ruled by the chair.
 - On a reader's page, what stops printing is the guarantees': a card prints no ties, and reads no town but the record its page is
   handed. A visitor's page as printed with nothing in the app's own store does not move: measured on every surface and both faces.
-- On the owner's own page the card reads the page's own record, as the chair ruled. Measured base beside tip over 144 renders
+- On the owner's own page the card reads the page's own record, as the chair ruled. UNIT 1 CARRIES THE RULE "ON THE MAKER'S
+  OWN PAGE A CARD READS THE PAGE'S OWN RECORD" (N-17 point 4), accepted by the chair at 07:12 UTC as carried by 1190759d18ed with
+  no commit of its own; the whereabouts' place names stay read from the maker's own saved roster on the maker's own pages. Measured base beside tip over 144 renders
   (three towns, four surfaces, three faces, four states of the store); which lines moved, and where, went to the chair by message.
+
+## UNIT 2, THE PEOPLE PAGE'S PART OUTSIDE THE CARDS (P9)
+- THE GUARANTEE: on a reader's page the part draws nothing the record does not carry; on the maker's own page it reads as today.
+- THE ARM, `tests/security/unaffiliatesOnAReadersPage.test.jsx`: both faces of a shared page, in three states of the app's own
+  store, the maker's own page the control. RED AT THE BASE, 4 of 7 (07:05 UTC); 7 of 7 at the cure.
+- THE CURE: one condition in the section's memo (`UnaffiliatesSection.jsx` 113, no line moved): it draws nothing off the maker's
+  own page. THE PLANT, the condition taken out: RED (4 of 7), taken out, the file's sha256 b3262b93baa82f4d read equal.
+- THREE EXISTING ARMS TAKE THE GUARANTEE'S ASSERTION, by the chair's word (below, under FOR THE OWNER'S SIGNING). The section's
+  own tests at the cure: 6 files, 49 of 49 (07:13 UTC).
+- VISIBLE LINES THAT MOVE: on a reader's page the section of people without a place prints nothing (rubric and rows); on the maker's
+  own page nothing moves.
 
 ## FOR THE JOINER
 `src/components/new/npcComponents.jsx` (SOUTH ASIAN BUILD 2 also changes lines of this file). Seven lines, each changed in place:
@@ -77,19 +90,26 @@ reads as today (N-16 point 4 (a)).
 the tie card gains `reader: !!ctx.reader`.
 
 ## FOR THE OWNER'S SIGNING
-Nothing. No figure, golden, census or pin is moved by this seat.
+No figure, golden, census or stored picture is moved by this seat. THREE TEST ASSERTIONS take the page's guarantee, by the chair's
+message of 07:12 UTC (each on a reader's page; each half on the maker's own page untouched):
+- `tests/ui/unaffiliateOneWord127.test.jsx`, the players' page arm: old, the row prints with the former office's word; new, no
+  section and no row. Its title now names the guarantee.
+- `tests/ui/heraldWanderersRegister.test.jsx`, "a player dossier carries no covert line": old, one row and no covert line; new, no
+  section, no row and no covert line.
+- the same file, "the dossier twin carries the same door (one recovery, two mounts)", its second half: old, one row and no undo
+  door; new, no row and no undo door.
 
 ## SENT TO THE CHAIR, NOT BUILT
-- A part of a tab outside the cards that reads beyond the handed record on a reader's page (named by message).
-- The search's person result on a reader's page prints fewer lines than the People tab's card, today and at this tip, as the ruling
-  that nothing an empty store's visitor sees may move requires; whether it is handed the page's record is the chair's word.
+- The search's person result on a reader's page prints what a visitor's page printed with an empty store, fewer lines than the
+  People tab's card: kept as built by the chair's word; named to the owner as a follow-up of his choosing.
 
 ## RESUME PLAN (a successor, on any account, starts here with the guarantees alone)
 1. Fetch the record; read the chair's entries newer than N-16 that name this seat, the dossier's tabs or the People page. A ruling
    there binds before anything else.
 2. Check the branch's remote tip equals HEAD. Run the arm by name (`sh scripts/gate-tail.sh npx vitest run
    tests/security/liveCardReadsItsPage.test.jsx`): 19 of 19 expected.
-3. UNIT 2 (P9, the People page's part outside the cards): on a reader's page the part draws nothing the record does not carry; on
-   the owner's own page it reads as today. Red first on a reader's page with the owner's page as the control; a commit of its own.
-   The particulars come from the chair by message, or are found from the guarantee's sentence by execution and sent before a cure.
-4. UNIT 3 AND AFTER: what TABS CHECK 1 finds, as the chair rules it, in the chair's order, each a commit of its own, red first.
+3. UNITS 1 AND 2 ARE PUSHED. UNITS 3, 4 AND 5 ARE RULED BUILT by the chair's message, in that order, each a commit of its own,
+   red first, the maker's own page the control, each to the page's guarantee: UNIT 3, a part of the Relationships tab; UNIT 4, a
+   part of the dossier's simulation drawer; UNIT 5, the dossier's session notices and its regeneration overlay. The particulars
+   come from the chair by message, or are found from the guarantee's sentence by execution and sent before a cure.
+4. UNIT 6 AND AFTER: what TABS CHECK 1 finds, as the chair rules it, in the chair's order.

@@ -110,7 +110,7 @@ export default function UnaffiliatesSection({ saveId = null, settlement = null, 
   const seesSecrets = canAuthor && seesCovert;
 
   const view = useMemo(() => {
-    if (!sid || !Array.isArray(campaigns)) return null;
+    if (!seesCovert || !sid || !Array.isArray(campaigns)) return null; // N-16: on a reader's page the section draws nothing the record does not carry
     const campaign = campaigns.find(c => (c.settlementIds || []).map(String).includes(sid));
     if (!campaign || !wanderersDoorOpen(campaign)) return null;
     const rows = unaffiliateRows({ campaign, settlementId: sid, saves: savedSettlements, seesSecrets: seesCovert });
