@@ -119,3 +119,64 @@ entries; states of the store beyond this seat's twelve.
 2. Rows W8 to W11 and row G are closed and said to the chair.
 3. S5 and S6 begin only on the chair's message naming the veil's tip: each in the two steps of the start file, on local
    chains, by the paragraphs of `START-SERVER-VEIL-CHECK-7.txt` it points to.
+
+# CURES CHECK 2 (the nineteenth chair; a reader seat; the successor of CURES CHECK 1 by pointer and by guarantee)
+
+`git rev-parse HEAD` at my start: d7dc625a6b4c9e6c150d4f36fa092446025dea88, the tip of `lane/cures-check-2026-12-13` read by
+name (`date -u` read just before: 23:23 UTC on 2026-12-13), my checkout equal to it letter for letter and clean; the record by
+name at 550d7c0ee0a1. The sections above stand as written.
+
+Seated by the chair's message; start file `prompts/START-CURES-CHECK-2.txt` on the record (written 23:09 UTC), its sha256 equal
+to the one the seating message gives, read whole after `COMMON-NINETEENTH.md`, with the paragraphs it binds me to by pointer.
+ONE ROW: S5. Bound by the release bar (N-77 points 1 and 2): the cures read within their own lines, once. This seat changes
+nothing under `src`, `tests`, `supabase` or `scripts`, on any branch. Its harness, its case set and its made records are
+scratch, outside the repository, never pushed. Every particular of a find goes to the chair by message, under its row's label,
+once; none is written here. Every time here is UTC, from `date -u`, on 2026-12-13.
+
+## THE BASE (23:23 to 23:25 UTC)
+- `lane/cures-check-2026-12-13` by name: d7dc625a6b4c, equal to the seating message. The record by name: 550d7c0ee0a1.
+- `lane/server-veil-2026-12-06` by name: 213be6d7a010, two commits after the builder's close the seating message names, each
+  of its STATE alone (no line of code differs); read there, in a worktree of its own (N-99 point (b)).
+- `npm ci`: exit 0, in my tree and in the veil's worktree.
+
+## METHOD
+- LOCAL PGlite chains in this container only, booted from each tree's own migrations; the veil's tip and each cure's parent
+  commit in scratch worktrees outside my tree; each arm run by name through gate-tail.
+- Step (i), my own cases, written before any arm of the builder's was run: five cases, four on a made town and one on the
+  product's own, each record made through the product's own event door; seven roads read whole, the twin beside them; each
+  case with its controls. Step (iv): seven probes of my own, each also run at the cure's parent, and three controls. The
+  sizes alone are written here.
+
+## THE ROW
+| Row | Word |
+|---|---|
+| S5 step (i): the guarantee on my own cases | STANDS |
+| S5 step (ii): the builder's arms, red at each cure's parent, green at the tip | STANDS |
+| S5 step (iii): the proofs for the chain's file and the four plants | STANDS |
+| S5 step (iv), the chair's question 1 | ANSWERED, by message |
+| S5 step (iv), the chair's question 2 | DOES NOT STAND: a finding was sent |
+| S5 step (iv), the chair's question 3 | ANSWERED, by message |
+| S5 | DOES NOT STAND: a finding was sent (23:44 UTC) |
+
+## STEP (ii), AS RUN (23:33 to 23:35 UTC)
+- The tip's arm file (sha256 1c9d8dc2c318... equal to the tip's) copied into a scratch worktree of each parent.
+- The first kind's arm ('H5b, the class: ...') at 580e05f1c: red, 16 of 16 roads by case. The house and the power's two arms
+  at 309c8eb95: the class red, 12 by case and road; the twin red. H3's widened arm at beec851fa: green, an arm alone (its red
+  is step (iii)'s). At the tip all four green.
+
+## STEP (iii), AS RUN (23:35 to 23:39 UTC)
+- THE FOUR PLANTS, each applied alone in a scratch worktree of the tip, the four arms run by name: under each, the widened arm
+  red and the other three green; each taken out, 217's sha256 e52473f0b33b...ab5c3 read equal; with all out, four of four green.
+- THE OWNER'S TABLE: the catalog taken in 580e05f1c and at the tip, on both chains, 13 failures on each as before: base to tip
+  the two rows the builder's table names and no other, each body's hash equal to it; grant, rights and search path as it says.
+- THE COST ARM: six of six green at the tip; its file unmoved from the base, its pin unmoved.
+- THE HASH RUN: its table read in the builder's STATE, not run again; one road checked by my own hand (with the link beside it):
+  65 product records made fresh, served at 580e05f1c and at the tip: no record differs.
+
+## FOR THE OWNER'S SIGNING
+Nothing. This seat signs nothing and moved nothing.
+
+## RESUME PLAN (a successor, on any account, can start here with the guarantees alone)
+1. Fetch the record; read the chair's entries newer than N-99 that name this seat or this lane. A ruling there binds first.
+2. S5 is said to the chair: its finding by message alone, its row here by label and word. A cure of it is the veil's
+   builder's, read again once within its own lines, on the chair's message naming the tip.
