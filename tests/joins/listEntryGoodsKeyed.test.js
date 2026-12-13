@@ -227,6 +227,13 @@ describe('(a2) (i): the world pulse\'s other readers and the regional state read
     expect(await rateOf(madeTown(['Boots and shoes'], [{ name: 'Cobbler' }], ['grazing_land']))).toEqual([['leather', await perChain(1)]]);
     expect(await rateOf(madeTown(['Boots and shoes'], [{ name: 'Cobbler', isCustom: true }], ['grazing_land']))).toEqual([['leather', await perChain(0)]]);
   });
+  test('A RAZED HOUSE MAKES NOTHING (N-43 point 5 (f)): the makers\' count reads the standing the chains\' count reads; a Smelter the strike razed counts as no maker, stamped or read by its exact catalogue name; a standing Smelter counts (ENGINE STEP 13)', async () => {
+    const { ruinInstitution } = await import('../../src/domain/worldPulse/calamityKernel.js');
+    const raze = (/** @type {object} */ h) => ruinInstitution(/** @type {never} */ (h), { reason: 'Destroyed outright by the disaster.', fate: 'destroyed_by_disaster' });
+    expect(await rateOf(madeTown(['Precious metals'], [raze(house('Smelter', 'smelter'))], ['precious_metals']))).toEqual([['supply.precious_metals', await perChain(0)]]);
+    expect(await rateOf(madeTown(['Precious metals'], [raze({ name: 'Smelter' })], ['precious_metals']))).toEqual([['supply.precious_metals', await perChain(0)]]);
+    expect(await rateOf(madeTown(['Precious metals'], [house('Smelter', 'smelter')], ['precious_metals']))).toEqual([['supply.precious_metals', await perChain(1)]]);
+  });
   test('THE MAKERS\' TABLE IS TIED TO THE WRITER (N-43 point 5 (d)): for every pair, a roster on which the export writer writes the entry WITH the house and not WITHOUT it, the land at hand, the entry\'s other gates opened by the companions the table names beside the pair; the house alone where it names none, and companions only where the house alone does not tie (ENGINE STEP 13)', async () => {
     const { ENTRY_MAKING_HOUSES, ENTRY_MAKING_COMPANIONS } = await import('../../src/data/entryMakingHouses.js');
     const { RESOURCE_DATA } = await import('../../src/data/goods/identity.js');

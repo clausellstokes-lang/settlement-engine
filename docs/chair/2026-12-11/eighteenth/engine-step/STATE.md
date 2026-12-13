@@ -55,6 +55,38 @@ FOR THE CHAIR'S SIGNING: NOTHING. No golden, pin, hash or stored figure moved (t
 
 NAMED, NOT BUILT: (a) ONE COMPANION READS ODDLY, honest by execution: "Fulled cloth" ties the Fuller with the MALTSTER on the mill site, since the mill site's land gate is `mill` and the writer's mill predicate names the Maltster (ENGINE STEP 12's table, "the mill's own predicate with no letters shared"); any house that opens `mill` would serve. The predicate is the writer's and is not changed here. (b) The 32 pairs that do not tie (unit 2) are not entered.
 
+## UNIT 4: THE RAZED HOUSE (N-43 point 5 (f); N-44 point 3 (c)): BUILT, A COMMIT OF ITS OWN
+
+`src/domain/worldPulse/supplyKernel.js :: makingHousesOf`: A HOUSE THE STRIKE HAS RAZED COUNTS AS NO MAKER. It reads `isRuinedInstitution` (`institutionStatusModel.js`: status ruined, removed or destroyed; the strike's own record, `calamityKernel.js :: ruinInstitution`, writes `status: 'ruined'`), the standing the chains' count reads: the strike breaks a chain whose processors are all razed (`reconcileProductionAfterStrike`), and only the strike and the land's depletion rewrite `activeChains` in the world pulse (by search). One import (domain to domain, the same folder), one line, the doc. The arm: one case.
+
+| Step | Read |
+|---|---|
+| Red first (the class build's kernel) | red 1 of 41: a made town exporting "Precious metals" whose one Smelter the strike razed (`ruinInstitution`, fate `destroyed_by_disaster`) reads rate 6 (one making house) |
+| Green | 41 of 41: the razed Smelter, stamped and unstamped (by its exact catalogue name), reads 3 (the floor, no making house); a standing Smelter reads 6 |
+| PLANT: the razed read only for a stamped house | red 1 (the unstamped razed Smelter reads 6 again); taken out, sha256 equal: `supplyKernel.js` `a6a9630dafcfd9e3e2bcf95ea25cced0f7388fef9c1725ccd2e38713bbc5477a` |
+| WHAT THE PRODUCER READS, old beside new | the made town's "Precious metals" producer: 6 to 3 (one maker to none); the entry stays on the town's exports |
+| THE 720 (`tools/u8-rate-moves.mjs`, the class build's tip `b995286f5` beside this tree; `data/u10-razed-moves.md`) | 2,967 producers, 0 MOVE (a birth holds no razed house) |
+| The 26 files and the 58 holder files, one run (82 files, 74 run as tests) | 1,744 passed, 17 failed in 9 files: EXACTLY the holders' 8 by title (the base's) and writerReach 4, observedShapeReaders 5 (md5 `b0c6d910...`, `926ae756...`); `ruinFilterRoster`'s message equal to the class build's (the kernel's row is EXEMPT, file-granular, unmoved); `labelJoins`, the boundary ratchet green |
+| writerReach by the report door | exit 0; judged 12,858, LIT 710, LIT-NAME 10,729, DARK 1,419, reviewable 393; the lists equal to the base's letter for letter |
+
+FOR THE CHAIR, NAMED, NOT BUILT: (a) THE ENTRY STAYS ON THE EXPORTS: a town whose one maker of an entry is razed, and whose entry no chain writes (the five's land and service goods, the class's house-written entries), keeps the entry on its exports at the floor rate (3); the strike severs an export only where a broken chain's output names it. Whether such an entry should leave the town's exports is the chair's row (N-43 point 5 (f)). (b) A HOUSE CLOSED BUT STANDING (the economic close: status `remnant`, `_worldPulseEconomyClosed`) is read as standing by both counts: no world-pulse path drops its chains, so the makers' count, reading the same standing, keeps it. If "a house the living world has closed" is to take in the remnant too, both counts move together: a ruling first.
+
+## FOR THE JOIN (at the close)
+
+The staple's lane (read at `f3d46d56e8b4`) last merged this lane at `c96026e7cf8e`, its merge base. Since then this lane has changed `src/generators/computeActiveChains.js` in ONE hunk, build B's (`3d62facda`, ENGINE STEP 12): the old lines 59 to 103 (the processor join) become four lines importing `processorPatternIdSet` and `institutionMatchesProcessor` from `domain/institutions/processorMatch.js` and exporting them again. THIS SEAT CHANGED NOTHING OF `computeActiveChains.js`. This seat changed `src/data/entryMakingHouses.js`, `src/domain/worldPulse/supplyKernel.js` and `tests/joins/listEntryGoodsKeyed.test.js`; the staple's lane has changed none of them, nor anything under `tests/joins/`, since the base: they merge without conflict, by `git diff`. After the merge the staple's holders read the makers' table as built here: the walker executes the export writer, so a change of the staple's to the writer's gates or chain outputs can red a pair of the table (the walker names it). Not run on a merged tree. THE GRAIN'S CHAIN CARRIED BY A SAWMILL stays the joiner's (N-43 point 5 (g)), as ENGINE STEP 12's FOR THE JOIN names its site and cure.
+
+## RESUME PLAN (ENGINE STEP 13, AT ITS CLOSE; written 16:05 UTC; a successor starts here alone)
+
+ENGINE STEP 13 CLOSES at about 310,000 by its own estimate, before its line. PUSHED BY THIS SEAT: `39fbddf57` (unit 2, the tie widened), `b995286f5` (unit 3, the class build), and this close (unit 4, the razed house, with this STATE). Nothing unpushed.
+
+Read COMMON-NINETEENTH, your start file, ENGINE STEP 13's sections whole. `npm ci`. FETCH THE RECORD: every entry newer than N-47 naming the engine; the chair's word on unit 4's two rows (above) and on the 32 untied pairs (unit 2).
+
+NEXT, IN ORDER, each asking the chair's word (ENGINE STEP 12's RESUME PLAN point 4, which ENGINE STEP 6's start file orders): (a4) the printed price list; (a5) the category bridge; then (b) and (c). FOR THE CHAIR TO PLACE, named, not built: the channel's identity; the optional follow-ups (stamping a native house at its birth among them); unit 4's rows (a) and (b); the Maltster as the Fuller's companion (unit 3, NAMED (a)). NOT YOURS: anything under `supabase`; the hosted side's reading of the fingerprint.
+
+TOOLS: `tools/u10-class-tie.mjs <tree> <pairs.json> <out.md> <out.json>` (the pairs by `tools/u9-class-pairs.mjs <tree> <out.json>`); `tools/u10-class-measure.mjs <tree> <pairs.json> <tie.json> <out.md> <out-moves.md>`; `tools/u8-rate-moves.mjs <old-tree> <new-tree> <out.md>`; `tools/field-proof.mjs <old> <new> <out.md> <scratch>`. Worktrees outside the repository, `node_modules` linked. THE 26 FILES BY PATH: ENGINE STEP 7's section (THE 25 FILES BY PATH) and the arm.
+
+EVERY PUSH: the 26 files (1,134 passed at the class build, run; with the razed case one more, 1,135, read in the 82 files' run and not run alone; 9 failed: writerReach 4, observedShapeReaders 5; md5 `b0c6d910...`, `926ae756...`), writerReach by the report door (exit 0; judged 12,858; DARK 1,419; reviewable 393), the arm 41 of 41, `labelJoins` green, the boundary ratchet (4 files, 5 specifiers) green and never widened, the holders' 8 reds by title (worldFactRederive 1, tailDefeconCatalogueCommodities 1, tailDefeconExportSide 1, tailDefeconMadeListWhole 1, ruinFilterRoster 2, pdfCureChainVenture 1, generatorGoldenMaster 1), ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red; no equal head is pushed.
+
 # ENGINE STEP 12
 
 `git rev-parse HEAD` at seating: `f20f89d98f5af8d4ed44f612cf3451dfed28767a`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; deepened, no fast-forward needed).

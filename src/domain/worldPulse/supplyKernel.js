@@ -34,6 +34,7 @@ import { ENTRY_MAKING_HOUSES } from '../../data/entryMakingHouses.js';
 import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
+import { isRuinedInstitution } from './institutionStatusModel.js'; // ENGINE STEP 13 (N-43 point 5 (f)): a razed house makes nothing
 import { warFrontsInto, warFrontsFrom } from './warFrontReads.js';
 import { withImpairment, withoutEventImpairments } from '../entities/status.js';
 import {
@@ -382,6 +383,8 @@ export function countProducingChains(settlement, goodId) {
  * entry naming the good (`data/entryMakingHouses.js`, by catalogue id, or by its exact catalogue name where its birth left a
  * native house unstamped; a custom house never: the chair, 12:51 UTC; the entry's marks of occupation and siege peeled; a
  * transit entry is a chain's and names none), each house once, but a house a chain counting the good already names.
+ * A RAZED HOUSE MAKES NOTHING (N-43 point 5 (f); ENGINE STEP 13): a house the strike has razed (`isRuinedInstitution`, the
+ * standing the chains' count reads when the strike breaks a chain whose processors are all razed) counts as no maker.
  * @param {SupplySettlement} settlement @param {string} goodId @returns {SupplyInstitution[]}
  */
 export function makingHousesOf(settlement, goodId) {
@@ -393,6 +396,7 @@ export function makingHousesOf(settlement, goodId) {
     if (!catalogueGoodsOfEntry(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (entry)).some((g) => g.id === goodId)) continue;
     const ids = ENTRY_MAKING_HOUSES[text.replace(/( \((taxed by occupation|naval route only)\))+$/, '')] || [];
     for (const house of settlement?.institutions || []) {
+      if (isRuinedInstitution(/** @type {Parameters<typeof isRuinedInstitution>[0]} */ (house))) continue;
       const id = /** @type {{ catalogId?: string }} */ (house)?.catalogId || (isMaterializedCustomContent(house) ? null : catalogIdForName(String(/** @type {{ name?: string }} */ (house)?.name || '')));
       if (id && ids.includes(id)) houses.add(house);
     }
