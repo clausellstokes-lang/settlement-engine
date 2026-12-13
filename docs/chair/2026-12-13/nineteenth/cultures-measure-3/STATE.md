@@ -18,9 +18,16 @@
   STATE whole; the gate whole; the leaf at the South Asian tip whole; the label seam's table and functions; the three
   profiles; the Norse office table, honorifics and demand rows. NOT READ: the names reader's report (what it says of the
   six; its last section); NAME FORMS MEASURE 1's report.
-- **The record read again** at 07:15 and 07:26 UTC: still `a1335fbb0a`; no entry newer than the seating names this seat.
+- **The record read again** at 07:15 and 07:26 UTC (still `a1335fbb0a`), and at 07:31 UTC, after push 2: `612f25bc5e`, whose
+  N-18 names this seat twice. Point 4 (e): CULTURES MEASURE 3 and 4 take the house names' pass for their three cultures,
+  after the gate's measure and the slur pass and BEFORE the rest of their order. It reached this seat after its Norse
+  reading was pushed; that pass is the first item of the resume plan below. Point 6: the slur's cell replaced in place by
+  "Tuathal", the chair asking whether it stands: IT STANDS, a men's name of early medieval Ireland borne by many kings
+  in the annals, and the list holds it nowhere else (RECALLED: the Annals of the Four Masters, compiled 1632 to 1636; not
+  searched this session).
 - **Pushes:** 1 `8d9481b7ee` at 07:19 UTC (the slur pass, the gate's measure; the hook exited 0; the branch made on the
-  remote). 2: this commit (the Norse-inspired read whole; the close).
+  remote). 2 `7459cbb473` at 07:31 UTC (the Norse-inspired read whole; the hook exited 0). 3: this commit (N-18 read; the resume plan
+  with the house names' pass first; the slur's new cell judged).
 - **Messages:** 06:52 UTC (seated, the tips, asks nothing); the slur find, at once, at about 06:56 UTC (asks nothing);
   07:19 UTC the gate's measure (asks nothing), with A CORRECTION OF MY OWN TIME, said aloud: the slur message was headed
   "07:13 UTC", a time not read from the clock; the close, after push 2.
@@ -66,7 +73,11 @@ report whole: its Norse section is the form for the next two.
    render in the background with its exit code in its own log), then steps 5 to 7 for the gate's files (about ten
    minutes). The names reader's tools from a read-only worktree of `7c979411d8`: `cn-table.mjs <s>/cn-table.tsv all`,
    `cn-lines.mjs <s>/cn-table.tsv`.
-2. CELTIC, WHOLE, the next culture: its renamed families (Sacred enclosure and its rungs, Great sanctuary, Grand
+2. FIRST, BY N-18 POINT 4 (e): THE HOUSE NAMES' PASS for the Norse-, Celtic- and Germanic-inspired, as
+   `prompts/START-HOUSE-NAMES-MEASURE-2.txt` on the record words it (its paragraphs YOUR QUESTION, WHERE TO LOOK HARDEST and
+   WHAT YOU LEAVE), with the cell words of N-18 point 4 (f) and the Germanic-inspired church's and manor's own words due
+   as proposals (N-18 point 4 (d)). One culture closed and pushed before the next.
+3. CELTIC, WHOLE, the next culture: its renamed families (Sacred enclosure and its rungs, Great sanctuary, Grand
    sanctuary, Great burial grounds, School of arms, Great arena; the Druid Circle and the Bardic college its own); then
    (1) to (8) as the Norse section has them. Make `tools/cm3-celtic-counts.sh` in the shape of `cm3-norse-counts.sh`
    with the Celtic profile's promises (sacred enclosures, wells, groves, learned keepers, kin groups, fosterage,
@@ -79,14 +90,14 @@ report whole: its Norse section is the form for the next two.
    keepers) while the given names hold Christian Gaelic names ("Giollachríost", "Maolmhuire", "Padraig") and modern
    ones: say where they pull apart. The Celtic priest's title "Druid" (27 towns) and its archdruid stay its own.
    Push, with one line to the chair.
-3. GERMANIC, WHOLE, the same way; it keeps the church's words and today's labels (N-12 point 4 (b)), the Druid Circle
+4. GERMANIC, WHOLE, the same way; it keeps the church's words (N-12 point 4 (c)); its houses' own words come as proposals (N-18 point 4 (d)); the Druid Circle
    prints "Grove Circle" there, and the gladiatorial school "Fencing school". Check its naming table first.
-4. THE MONASTERY IN THE MESOAMERICAN-, ARABIC- AND STEPPE-INSPIRED (the start file's paragraph LAST): from
+5. THE MONASTERY IN THE MESOAMERICAN-, ARABIC- AND STEPPE-INSPIRED (the start file's paragraph LAST): from
    `<s>/r2-scan.json` (the banked 720's rows by culture), a small tool that births those rows through the pipeline and
    counts the monastery's three rungs ("Monastery or friary", "Multiple monasteries", "Major monasteries") by tier; the
    family's stored lines that speak of monks (the gate's monastery writers in `GATE-WRITERS.md` are the same writers
    there); the web, graded, for what each world had in a monastery's place; a plain proposal per culture, or the
    neutral name kept. The gate's measure already asks the head monk's question of the Norse- and Celtic-inspired
    (M3-4): one answer can serve all five.
-5. The close: `CULTURES MEASURE 3 READ <sha>` with the remote equal to the head, or `STOP <where>`, with the summary
+6. The close: `CULTURES MEASURE 3 READ <sha>` with the remote equal to the head, or `STOP <where>`, with the summary
    table.
