@@ -10534,3 +10534,28 @@ The pick-up file beside this one is kept current; this file is the record of rul
     - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
     - the site's backlog;
     - the South Asian builder, from the measure's units.
+- **E-149 ENGINE STEP 6 BRIEFED; THE SOUTH ASIAN BUILDER'S PLACE IN THE QUEUE CORRECTED; PUSH 145 LANDED (written
+  00:20 UTC on 2026-12-13).**
+  - 1. PUSH 145 LANDED at 00:19:38 UTC: the record's remote equal to its head at
+    `c4a855c12c0c4c5bab3be061ec3402912b63b013` (E-148). The hook exited 0.
+  - 2. ENGINE STEP 6 BRIEFED, `prompts/START-ENGINE-STEP-6.txt`, its line 350,000 by its own estimate or 600,000 by
+    the harness's count. Its order is E-147 point 4's, with the one docs line brought first:
+    - (1) the row in `data/u3a-forms.md` set to its catalogue id, docs only;
+    - (2) unit 2, the readers keyed, three commits signed in one message, with the loose-match table in (a)'s proof;
+    - (3) the register unit, once unit 2 is signed. Its diff goes to the chair, row by row, before it lands. It gets
+      ONE ATTEMPT, by script or by hand. If its own permission check refuses the write, that refusal stands for it and
+      for every seat after it, and the lane carries the signed list as a known red, as it does now;
+    - (4) a measure of ids in printed lists over the 720, a cure only on the chair's word;
+    - (5) unit 3b, the account's lists written whole.
+    - The owner's city's import list, old beside new, is owed to him after unit 3b.
+  - 3. A CORRECTION OF THE CHAIR'S OWN (rule 18): E-148 point 7 put the South Asian builder last in the queue. It is
+    the owner's word, so it is not last. When SOUTH ASIAN MEASURE 1 reports, its builder takes the place the measure
+    frees, ahead of every seat in the queue.
+  - 4. THE COUNT IS FOUR: SERVER-VEIL 22, STAPLE BUILD 1, LOOK PEOPLE 4 and SOUTH ASIAN MEASURE 1.
+  - 5. THE QUEUE, in order:
+    - the South Asian builder, in the place its measure frees when it reports;
+    - LOOK LEDGER 13;
+    - LOOK HOUSES 10;
+    - ENGINE STEP 6;
+    - a fourth veil reader, once SERVER-VEIL 22 closes BUILT;
+    - the site's backlog.
