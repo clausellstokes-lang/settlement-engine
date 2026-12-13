@@ -17,4 +17,11 @@
  * @enforced-by tests/domain/display/houseNamesSeam.test.js
  * @type {Readonly<Record<string, Readonly<Record<string, TitleCell | Readonly<{ male: TitleCell, female: TitleCell }>>>>>}
  */
-export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({});
+export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
+  south_asian: Object.freeze({
+    'the impresario': 'the master of the hall',
+    'the mayor': 'the head of the five',
+    'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
+});

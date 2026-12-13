@@ -324,22 +324,102 @@ export const HOUSE_NAME_CELLS = Object.freeze({
 
 /** The cultures whose NEW and RULED cells wait whole: unit 5 builds them one culture a commit, in the order South-Asian-,
  * East-Asian-, Arabic-, Mesoamerican-, Steppe-inspired (START-NAMES-BUILD-2 step 5 (b)). */
-export const NOT_YET_BUILT = Object.freeze(['south_asian', 'east_asian', 'arabic', 'mesoamerican', 'steppe']);
+export const NOT_YET_BUILT = Object.freeze(['east_asian', 'arabic', 'mesoamerican', 'steppe']);
 
 const LEAF_TEST = "the leaf's test, churchLinesElsewhere.test.js, N-8 point 4 (c): two rows never print one name in one culture (a STOP sent to the chair, 2026-12-13)";
 const CREMATION = "the South Asian cremation rungs: the names' builder's step 6 (START-NAMES-ROWS-BUILD-1 point 5)";
+const WALKER = "a walker of the tree refuses the row's words as the three files can tell them (presumedThings.walker: a printed name or a line names a thing it does not declare; presumptionClasses.walker: a line undeclared); a STOP sent to the chair, 2026-12-13";
+const LINES = 'its lines: a line carries the word the new name leaves, and no ruled phrase makes it true (START-NAMES-BUILD-2 step 5 (b); twins proposed to the chair)';
 
 /** A NEW or RULED cell that waits, by culture and stored name, with its reason. It prints as today.
  * @type {Readonly<Record<string, Readonly<Record<string, string>>>>} */
 export const WAITING = Object.freeze({
-  east_asian: Object.freeze({ 'Alehouse': LEAF_TEST, 'Ale house': LEAF_TEST, 'Parish churches (2-5)': LEAF_TEST, 'Parish churches (10-30)': LEAF_TEST, 'Parish churches (50-100+)': LEAF_TEST }),
-  south_asian: Object.freeze({ 'Alehouse': LEAF_TEST, 'Ale house': LEAF_TEST, 'Parish churches (2-5)': LEAF_TEST, 'Parish churches (10-30)': LEAF_TEST, 'Parish churches (50-100+)': LEAF_TEST,
-    'Burial ground': CREMATION, 'Graveyard': CREMATION, 'Parish burial grounds': CREMATION, 'Burial grounds and charnel house': CREMATION, 'Cemetery network': CREMATION }),
-  arabic: Object.freeze({ 'Alehouse': LEAF_TEST, 'Ale house': LEAF_TEST, 'Parish churches (2-5)': LEAF_TEST, 'Parish churches (10-30)': LEAF_TEST, 'Parish churches (50-100+)': LEAF_TEST }),
-  mesoamerican: Object.freeze({ 'Alehouse': LEAF_TEST, 'Ale house': LEAF_TEST, 'Parish churches (2-5)': LEAF_TEST, 'Parish churches (10-30)': LEAF_TEST, 'Parish churches (50-100+)': LEAF_TEST,
-    'Shipyard': 'N-20 point 11 (d): the Canoe yard waits on its lines and prints as today' }),
-  steppe: Object.freeze({ 'Alehouse': LEAF_TEST, 'Ale house': LEAF_TEST, 'Graveyard': LEAF_TEST, 'Parish burial grounds': LEAF_TEST }),
+  east_asian: Object.freeze({
+    'Alehouse': LEAF_TEST,
+    'Ale house': LEAF_TEST,
+    'Parish churches (2-5)': LEAF_TEST,
+    'Parish churches (10-30)': LEAF_TEST,
+    'Parish churches (50-100+)': LEAF_TEST,
+  }),
+  south_asian: Object.freeze({
+    'Alehouse': LEAF_TEST,
+    'Ale house': LEAF_TEST,
+    'Parish churches (2-5)': LEAF_TEST,
+    'Parish churches (10-30)': LEAF_TEST,
+    'Parish churches (50-100+)': LEAF_TEST,
+    'Burial ground': CREMATION,
+    'Graveyard': CREMATION,
+    'Parish burial grounds': CREMATION,
+    'Burial grounds and charnel house': CREMATION,
+    'Cemetery network': CREMATION,
+    'Market square': LINES,
+    'Multiple market squares': LINES,
+    'Coaching inn': LINES,
+    'Vintner': LINES,
+    'Advanced water infrastructure': WALKER,
+    'Bardic college': LINES,
+    'Brothel (red light district)': WALKER,
+    'Gladiatorial school': LINES,
+    'Colosseum/arena': LINES,
+  }),
+  arabic: Object.freeze({
+    'Alehouse': LEAF_TEST,
+    'Ale house': LEAF_TEST,
+    'Parish churches (2-5)': LEAF_TEST,
+    'Parish churches (10-30)': LEAF_TEST,
+    'Parish churches (50-100+)': LEAF_TEST,
+  }),
+  mesoamerican: Object.freeze({
+    'Alehouse': LEAF_TEST,
+    'Ale house': LEAF_TEST,
+    'Parish churches (2-5)': LEAF_TEST,
+    'Parish churches (10-30)': LEAF_TEST,
+    'Parish churches (50-100+)': LEAF_TEST,
+    'Shipyard': 'N-20 point 11 (d): the Canoe yard waits on its lines and prints as today',
+  }),
+  steppe: Object.freeze({
+    'Alehouse': LEAF_TEST,
+    'Ale house': LEAF_TEST,
+    'Graveyard': LEAF_TEST,
+    'Parish burial grounds': LEAF_TEST,
+  }),
 });
 
 /** The rows the door's table held before this lane, built in every culture this table declares (N-17 point 7 (b)). */
 export const BUILT_AT_SEAM = Object.freeze(['Druid Circle']);
+
+/** The word each built row's new name leaves, by culture and stored name (the readers' own, HOUSE NAMES MEASURE 2's
+ * `LINES`, CULTURE NAMES MEASURE 1's `OLD_WORDS` for a ruled row, and HOUSE NAMES MEASURE 3's twins' phrases): no line of
+ * the house, as a town of that culture prints it, carries it. @type {Readonly<Record<string, Readonly<Record<string, RegExp>>>>} */
+export const LINE_OLD_WORDS = Object.freeze({
+  south_asian: Object.freeze({
+    'Daily markets': /\bsquares?\b/i,
+    'District markets (5-10)': /\bsquares?\b/i,
+    'International trade center': /\binternational\b/i,
+    'Wayside inn': /\binns?\b/i,
+    'Travelers\' inn': /\binns?\b/i,
+    'Access to parish church': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish church': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
+    'Almshouse': /\b(almshouses?|burial|buried|graves?)\b/i,
+    'Mayor and council': /\bmayor\w*/i,
+    'Democratic assembly': /\b(democratic|democracy|citizens?)\b/i,
+    'Aqueduct or water system': /\baqueducts?\b/i,
+    'Workhouse': /\bworkhouses?\b/i,
+    'Citizen militia': /\bcitizens?\b/i,
+    'Free company hall': /\bfree compan\w*/i,
+    'Rookery': /\brook\w*\b/i,
+    'Opera house': /\bopera\b/i,
+    'Red light district': /\bred[- ]light\b/i,
+  }),
+});
+
+/** A face's role word that follows a built row, by culture and the stored title (the readers' faces as N-20 point 11
+ * accepts and amends them). @type {Readonly<Record<string, Readonly<Record<string, string>>>>} */
+export const ROLE_WORDS_SHOWN = Object.freeze({
+  south_asian: Object.freeze({
+    'the impresario': 'the master of the hall',
+    'the mayor': 'the head of the five',
+    'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
+});

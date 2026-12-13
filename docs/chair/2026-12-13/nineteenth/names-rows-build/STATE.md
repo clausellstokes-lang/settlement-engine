@@ -7,7 +7,7 @@
   `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-ROWS-BUILD-1.txt` on the record at `3d6693f6de90`, its sha256
   `fd5f676b...2c57` matched. COMMON-NINETEENTH, START-NAMES-BUILD-1 and -2, the names' STATE at the base, and N-17 to
   N-23 read whole where the start file names them.
-- **Written:** 09:23 UTC on 2026-12-13 (STEP 1; unit 3).
+- **Written:** 09:56 UTC on 2026-12-13 (STEP 1; unit 3; unit 5, the South-Asian-inspired).
 
 ## THE FILES THAT ARE MINE (the start file)
 
@@ -59,9 +59,93 @@ East-Asian-, South-Asian-, Arabic- and Mesoamerican-inspired, the three Parish c
 Steppe-inspired, the Graveyard (V) and the Parish burial grounds (W); in the South-Asian-inspired, the Burial ground and the
 Graveyard (cremation rungs, not mine anyway). They WAIT whole, named in `WAITING`, until the chair's word.
 
+## UNIT 5, THE FIVE CULTURES' ROWS AS DATA
+
+HOW A CULTURE IS BUILT: its NEW and RULED cells from the readers' tables (N-20 point 11 (a), with (b) and (j)) go into the
+door's table; each row's lines are the reader's phrases (HOUSE NAMES MEASURE 2's `LINES`, HOUSE NAMES MEASURE 3's
+`LINE_TWINS`), written into `houseNameLinesByCulture.js` as the leaf's twins, one for each case of the first letter where
+the reader read them without regard to case; a face's role word goes into `houseRoleWordsByCulture.js` only beside a renamed
+house of that culture (the file's own word: "a face's role word that follows a renamed house"), and waits where its house
+waits. THE TEST, `tests/domain/display/houseNameRowsFive.test.js`, over every culture built: a town of the culture prints
+each new name, the six, no culture and a blend as before; no line of a built house (its catalogue descriptions at each
+tier, their variants and late siblings, its services' names and lines), as the culture prints it, carries the word its new
+name leaves (`LINE_OLD_WORDS`: HOUSE NAMES MEASURE 2's `old`, CULTURE NAMES MEASURE 1's `OLD_WORDS` for a ruled row, HOUSE
+NAMES MEASURE 3's phrases for its three); each role word prints in the culture and not in the six or with no culture; THE
+DOOR'S GUARANTEE by execution for every row, in the culture and in a blend (the born village of the guarantee's own test,
+its house of that stored name withheld, a line naming it as the door prints it: absent at rest and dropped from the feed),
+with a control.
+
+A RULED ROW WAITS ON ITS LINES where CULTURE NAMES MEASURE 1's read finds a line with the old word and no ruled phrase
+makes it true (its (4) (c): "a row's lines are twinned in the row's own unit"; no twin for them is on the record). I
+write no word of my own: the twins are proposals for the chair, listed at the close.
+
+### THE SOUTH-ASIAN-INSPIRED (built 09:35 to 09:56 UTC)
+
+BUILT: 20 rows, 4 role words, 19 line twins. WAITING (named in `WAITING`): the leaf's test (Alehouse, Ale house, the three
+Parish churches); the cremation rungs (five, not mine); ON THEIR LINES: Market square, Multiple market squares (lines with
+"square"), Coaching inn ("coach"), Vintner ("grapes", "vines"), Bardic college ("bard"), Gladiatorial school ("gladiator",
+"arena"), Colosseum/arena ("gladiator", "colosseum"); BY A WALKER (a STOP sent to the chair at 09:57 UTC): Brothel (red
+light district), whose new name "Brothel (courtesans' quarter)" names a thing the door's string cell cannot declare
+(`presumedThings.walker`, ARM 1), and Advanced water infrastructure, whose twin "Stepwells, great tanks, and channels to
+every quarter" is a line undeclared (`presumptionClasses.walker`). FACES THAT WAIT: the alewife, the coaching-inn keeper,
+the lanista and the vintner with their houses; the castellan, the doge and the horse-coper follow no renamed house.
+
+PROOF (09:44 to 09:48 UTC): the two tests of this lane 72 of 72; with both walkers, the leaf's, the guarantee's, the seam's,
+the six surfaces' and the scan, 9 files, 184 of 184. RED AT THE BASE'S THREE DATA FILES (copied in, run, copied back): 4
+red of 72. PLANTS: one twin out ("A single inn"): 1 red; one role word out ("the mayor"): 1 red; the house not withheld in
+the guarantee's cases: 42 red. Each plant taken out, the four files' sha256 shown equal. THE WIDER RUN: the named tests and
+the 72 test files that name a culture of the five, 1158 cases: 17 red at the tip, of which 15 are red at the base too, case
+for case (`crisisStoppedRows` 2, `townCartographyCalibration` 2, `bar8People` 1, `proseComposed.walker` 1,
+`proseWiringCensus.walker` 9); the other 2 were the walkers' finds above, cured by the two rows waiting.
+
+THE FIELD (09:48 to 09:53 UTC), the plan of 120 births (42 `sa1r-<size>-<terrain>`, 24 `sa1s-<crisis>-<size>`, 48
+`sab-<culture>-<size>-<plains|coastal>`, 6 `sab-germanic-<size>`), base `41a27bbe1109` against this commit, compared as a
+multiset of printed lines per view: 317,618 lines read; 0 move outside South-Asian-inspired towns; in 64 of 66
+South-Asian-inspired towns lines move, by view: Systems/Institutions 180, Systems/Services 147, Systems/Power 131,
+Print/Institutions 152, Print/Notable NPCs 49, Print/NPC Quick Reference 25, Print/Tonight 8, World/NPCs 72,
+World/Relationships 48, five print pages 1 each. LINES THAT WOULD DENY A NEW NAME at the tip (a South-Asian-inspired town
+still printing a built row's old label): 265, on the sites that do not yet follow the seam (Economics' and the print's
+service lists 140, the Defense lists 17, the Crisis rows 5) and in two honorifics ("Master of the Workhouse"): FOR THE JOIN.
+
+| stored house | old (printed today) | new |
+|---|---|---|
+| Daily markets | Daily markets | Daily bazaars |
+| District markets (5-10) | District markets | District bazaars |
+| Annual fair | Annual fair | Temple fair |
+| Major annual fairs | Major annual fairs | Temple fairs |
+| International trade center | International trade center | Foreign merchants' exchange |
+| Wayside inn | Wayside inn | Wayside rest house |
+| Travelers' inn | Travelers' inn | Travelers' rest house |
+| Access to parish church | Access to a house of worship | Access to a temple |
+| Parish church | House of worship | Temple |
+| Almshouse | Almshouse | Feeding house |
+| Mayor and council | Mayor and council | Council of five |
+| Democratic assembly | Democratic assembly | Great assembly |
+| Multiple water sources | Multiple water sources | Wells and tanks |
+| Aqueduct or water system | Aqueduct or water system | Tanks and water channels |
+| Workhouse | Workhouse | Labour house |
+| Citizen militia | Citizen militia | Village militia |
+| Free company hall | Free company hall | Mercenary hall |
+| Rookery | Rookery | Message loft |
+| Opera house | Opera house | Hall of music and dance |
+| Red light district | Red light district | Courtesans' quarter |
+
+Role words (the card's title): "the impresario" to "the master of the hall"; "the mayor" to "the head of the five"; "the rookery boss" to "the loft boss"; "the workhouse master" to "the labour-house master".
+
+Lines (a stored fragment, as printed in a town of the culture): "international merchant representatives" to "foreign merchants' representatives"; "there would be no inn" to "there would be no rest house"; "A single inn" to "A single rest house"; "one inn" to "one rest house"; "A lone inn" to "A lone rest house"; "Burial of the poor" to "Last rites of the poor"; "A mayor and council" to "A council of five"; "A citizen assembly" to "An assembly of the city's householders"; "an assembly of citizens" to "an assembly of the city's householders"; "A citizens' assembly" to "A householders' assembly"; "Eligible citizens" to "Eligible householders"; "citizen grievances" to "householders' grievances"; "where citizens can speak" to "where householders can speak"; "Citizen registration" to "Registration of members"; "Register as a citizen" to "Register as a member"; "Armed citizen response" to "Armed villagers' response".
+
+FOR THE CULTURES' LANE (the honorific a built row's face wants, the reader's, old beside new; not mine to write):
+
+| face | honorific today | the reader's |
+|---|---|---|
+| the impresario | Impresario | Master of the Hall |
+| the mayor | Mayor | Head of the Five |
+| the workhouse master | Workhouse Master | Labour-House Master |
+
+
 ## VISIBLE WORDS CHANGED (old beside new), culture by culture
 
-None yet.
+The tables under each culture above; all of it the owner's to strike.
 
 ## FOR THE JOIN
 
@@ -83,4 +167,4 @@ None newer than N-23 (the record at `3d6693f6de90`, read at 09:12 UTC).
 
 ## RESUME PLAN (09:23 UTC)
 
-PUSHED: STEP 1 and unit 3. Next: unit 5, the South-Asian-inspired rows first, as START-NAMES-BUILD-2 step 5 (a) to (f).
+PUSHED: STEP 1, unit 3, unit 5's South-Asian-inspired rows. Next: the East-Asian-inspired.
