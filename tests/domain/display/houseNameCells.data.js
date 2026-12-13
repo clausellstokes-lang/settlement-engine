@@ -328,7 +328,7 @@ export const NOT_YET_BUILT = Object.freeze(['arabic', 'mesoamerican', 'steppe'])
 
 const LEAF_TEST = "the leaf's test, churchLinesElsewhere.test.js, N-8 point 4 (c): two rows never print one name in one culture (a STOP sent to the chair, 2026-12-13)";
 const CREMATION = "the South Asian cremation rungs: the names' builder's step 6 (START-NAMES-ROWS-BUILD-1 point 5)";
-const WALKER = "a walker of the tree refuses the row's words as the three files can tell them (presumedThings.walker: a printed name or a line names a thing it does not declare; presumptionClasses.walker: a line undeclared); a STOP sent to the chair, 2026-12-13";
+const WALKER_AFTER = "presumedThings.walker, ARM 1, after the walkers' amendment (N-31 point 6): its twin \"a permanent underground market\" names the thing market, which its house's stored name does not answer for the books";
 const LINES = 'its lines: a line carries the word the new name leaves, and no ruled phrase makes it true (START-NAMES-BUILD-2 step 5 (b); twins proposed to the chair)';
 
 /** A NEW or RULED cell that waits, by culture and stored name, with its reason. It prints as today.
@@ -342,12 +342,10 @@ export const WAITING = Object.freeze({
     'Parish churches (50-100+)': LEAF_TEST,
     'Market square': LINES,
     'Multiple market squares': LINES,
-    'Inns and taverns (district)': WALKER,
     'Coaching inn': LINES,
     'Burial grounds and charnel house': LINES,
-    'Black market bazaar': WALKER,
+    'Black market bazaar': WALKER_AFTER,
     'Bardic college': LINES,
-    'Brothel (red light district)': WALKER,
     'Gladiatorial school': LINES,
     'Colosseum/arena': LINES,
   }),
@@ -366,9 +364,7 @@ export const WAITING = Object.freeze({
     'Multiple market squares': LINES,
     'Coaching inn': LINES,
     'Vintner': LINES,
-    'Advanced water infrastructure': WALKER,
     'Bardic college': LINES,
-    'Brothel (red light district)': WALKER,
     'Gladiatorial school': LINES,
     'Colosseum/arena': LINES,
   }),
@@ -419,6 +415,8 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Rookery': /\brook\w*\b/i,
     'Opera house': /\bopera\b/i,
     'Red light district': /\bred[- ]light\b/i,
+    'Brothel (red light district)': /\bred[- ]light\b/i,
+    'Advanced water infrastructure': /\baqueducts?\b/i,
   }),
   east_asian: Object.freeze({
     'Weekly market': /\bweek\w*/i,
@@ -440,6 +438,8 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Free company hall': /\bfree compan\w*/i,
     'Rookery': /\brook\w*\b/i,
     'Red light district': /\bred[- ]light\b/i,
+    'Brothel (red light district)': /\bred[- ]light\b/i,
+    'Inns and taverns (district)': /\btavern\w*/i,
   }),
 });
 

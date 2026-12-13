@@ -114,5 +114,9 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bA mayor and council\b/g, 'A council of five'),
     // Citizen militia
     twin(/\bArmed citizen response\b/g, 'Armed villagers\' response'),
+    // Advanced water infrastructure
+    twin(/\bMultiple aqueducts, cisterns, and distributed fountains\b/g, 'Stepwells, great tanks, and channels to every quarter'),
+    twin(/\bAqueducts, cisterns, and fountains throughout\b/g, 'Stepwells, tanks, and channels throughout'),
+    twin(/\bSeveral aqueducts feed cisterns and fountains\b/g, 'Several great tanks feed channels and stepwells'),
   ]),
 });
