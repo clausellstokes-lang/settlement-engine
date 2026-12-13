@@ -20,7 +20,7 @@
 export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
   east_asian: Object.freeze({
     'the caravanserai keeper': 'the hostel keeper',
-    'the exchange master': 'the trade commissioner',
+    'the exchange master': 'the trade superintendent',
     'the first councillor': 'the senior elder',
     'the governor': 'the prefect',
     'the lord\'s appointee': 'the county magistrate',
