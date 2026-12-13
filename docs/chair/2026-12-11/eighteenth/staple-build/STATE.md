@@ -152,6 +152,8 @@ git rev-parse HEAD at seating: 22285397c24276c93aea7a6df943d48b81dc6bb8
   `tests/components/bar3ServicesRows.test.jsx` KEEP_FIELD, its pinned row `['r2r-thorp-45', 'access_to_external_mill',
   SIEGE]` (line 262): r2r-thorp-45 is a freed thorp and keeps no stand-in now ("r2r-thorp-45: no
   access_to_external_mill on the roster"). For the pins' refresh at the release's close.
+- THE FIRST PUSH OF U3 WAS REFUSED BY ITS HOOK: the type ratchet read 2 new errors in `institutionalCatalog.js`
+  (`deriveRow`'s return type lacked the new mark). Cured in one commit, the typedef line in place; the ratchet 167 again.
 - The walkers by name: presumedThings 44 of 44 and presumptionClasses green, as at base.
 
 ## FOR THE OWNER'S SIGNING
