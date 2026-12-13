@@ -2483,14 +2483,9 @@ function; 9db4da33e adds STATE alone): both chains, the lane's 240 and the reade
 `measure/gen-records.mjs`; the trees as worktrees in this seat's scratch with node_modules linked; `S=<scratch> sh
 measure/jobs.sh base tip`, 03:30 to 04:36 UTC, 116 of 116 jobs exit 0, no restart; then `S=<scratch> python3 measure/compare.py
 base tip`. Keys: lane 2,522, reader 5,878, on each chain, none missing.
-THE COMPARE, each chain alike: of the eleven roads `compare.py` reads, six show 0 differences; on the other five, differences,
-every one on a record that holds a row of part B's default set (lane 88 of 240 records, reader 187 of 570; no other record
-differs, and every such record differs).
-THE STOP RULE AS N-1 POINT 5 RULES IT: of those records, 68 (lane) and 139 (reader) carry no hide and no earlier name. Every
-difference was accounted field by field (a scratch dump of each differing record's whole answers in five trees: ab0e8ee077,
-7bb0afed3, 4fa4c08d9, 300c5dc83, 9110b7370; the scratch not pushed): every one is made by part B's commit alone (SERVER-VEIL 21's
-cures, C16 and C8 move none of these answers), each what part B's guarantee withholds; nothing added, no value changed. The
-account went to the chair by message, by label and count; the chair rules on it.
+THE COMPARE, each chain alike, under the stop rule of N-1 point 5: differences on lane 88 and reader 187 records; of those, the
+records that carry no hide and no earlier name, lane 68 and reader 139, each taken by part B's own commit. Accounted field by field;
+the account went to the chair by message alone, and the chair ACCEPTED it by label and count (its message of 05:48 UTC).
 
 ## FOR THE OWNER'S SIGNING: THE TABLE, CHECKED WHOLE (written 2026-12-13 05:25 UTC; CONFIRMED)
 `node measure/catalog.mjs <out> hosted|nodefaults` in five trees (ab0e8ee077, 7bb0afed3, 4fa4c08d9, 300c5dc83, 9110b7370); md5 of
@@ -2513,23 +2508,49 @@ SERVER-VEIL 22's rows (each a body alone; grant, rights and search path equal; n
   _gallery_event_legacy_id(jsonb,boolean)             ec80235c6380e7828df23128c028489e  ->  0d33a1d5844ec2fe4866180e30db6f75  (C8, 9110b7370)
 CHECKED WHOLE: the step-by-step compare of the five catalogues names exactly these rows, as SERVER-VEIL 22's RESUME PLAN item 5
 lists them; nothing else moves on either chain.
-BOTH CHAINS: the field account was taken on the hosted chain in all five trees and on the chain without the hosted defaults in
-the base and the tip; the two accounts are equal, line for line.
 
-## WHERE THIS SEAT STANDS (written 2026-12-13 05:38 UTC)
+## THE PROOFS: THE MADE RECORDS OF EVERY CURE (written 2026-12-13 05:57 UTC; CONFIRMED)
+A scratch copy of `tests/security/servedVeilWhole.pglite.test.jsx` (git-excluded, deleted after; its assertions soft; each made
+record's six roads, the gallery read, the link, the map's member, both pages and the import, written whole with the clock keys,
+the drawn pseudonym and the record's own slug zeroed), run in five trees: ab0e8ee077 (16 of 34 cases red, the arms of SERVER-VEIL
+21 and 22 that were red first), 7bb0afed3 (7 red), 4fa4c08d9 (4), 300c5dc83 (2), 9110b7370 (34 of 34 green). The container
+restarted near 05:50 UTC, before these runs; the scratch survived and nothing was run twice.
+54 made records compared in the base and the tip (4 more are made only where their case runs whole); 324 answers: 182 the same,
+142 moved, each moved by a cure's own commit (SERVER-VEIL 21's 7bb0afed3 114, part B 36, C16 32, C8 6), every move a withholding;
+nothing served at the tip that the base withheld. 16 made records are the same on all six roads; every control that hides nothing
+and carries no override is among them.
+
+## THE PROOFS: THE COST ARM BESIDE ITS PIN (written 2026-12-13 05:57 UTC; CONFIRMED)
+`tests/security/servedReadCost.pglite.test.js` at 9110b7370, 4 of 4 green; the file not edited since a8ed2e4f5; its figures read by
+a scratch copy (git-excluded, deleted), each beside its pin, as each role reads it:
+| read | figure | pin |
+| --- | --- | --- |
+| a record that hides nothing, the gallery read | mask 0, names 1 | mask 0, names at most 1 |
+| the same record, the link | mask 0 | mask 0 |
+| a record that hides a power | names 2; mask 10, equal after four more such records | names at most 3; mask equal |
+| a creator's other works, one kept | mask 9 | at most 9 |
+| the owner's own list (4 hiding rows) | mask 36, names 4 | at most 36, at most 4 |
+| the listing (8 hiding rows) | mask 72, names 8 | at most 72, at most 8 |
+No figure over its pin. THE PIN IS NOT MOVED.
+
+## SERVER-VEIL 23 CLOSES: BUILT (written 2026-12-13 05:58 UTC)
 | label | word |
 | --- | --- |
-| THE HASH RUN | WHOLE (116 of 116 jobs, each clean), COMPARED; its differences part B's alone, accounted; the account with the chair, AWAITING ITS RULING |
-| THE MADE RECORDS OF EVERY CURE (item 3) | NOT YET TAKEN |
-| THE COST ARM (item 4) | green at the base (in the 555), the file not edited since a8ed2e4f5, its pins unmoved; its figures beside the pin NOT YET READ |
-| THE OWNER'S TABLE (item 5) | UP TO DATE, CHECKED WHOLE |
-RESUME PLAN (for this seat after the chair's ruling, or a successor alone; by label and word; particulars travel by message
-from the chair):
-1. Fetch the record; read the chair's ruling on the compare's account (N-1 point 5). It binds before any lower unit.
-2. THE MADE RECORDS of every cure of SERVER-VEIL 21 and 22, each beside its control, in both trees (ab0e8ee077 and 9110b7370):
-   a scratch copy of `servedVeilWhole.pglite.test.jsx`, git-excluded and deleted after, its assertions soft, each made record's
-   six roads (the gallery read, the link, the map's member, both pages, the import) written whole; then the roads compared by
-   case.
-3. THE COST ARM's figures beside its pin, at 9110b7370.
-4. The close: `SERVER-VEIL 23 BUILT <sha>`, saying whether the proofs are whole and the table checked. Then a fourth reader.
-A successor whose scratch is lost takes the hash run again only if the chair rules so: its figures are above.
+| THE HASH RUN | WHOLE AND COMPARED; ACCEPTED by the chair by label and count (lane 68, reader 139, each taken by part B's own commit) |
+| THE MADE RECORDS OF EVERY CURE | TAKEN (above) |
+| THE COST ARM | beside its pin; no figure over it |
+| THE OWNER'S TABLE | UP TO DATE, CHECKED WHOLE |
+| THE PROOFS for SERVER-VEIL 21 and 22 | WHOLE |
+| C17's default rows, part C | NOT BUILT, a named limit (the eighteenth chair's word) |
+RESUME PLAN, for the next reader of the served veil, who has none of the seats' messages:
+1. Every cure is found by its label in its own section above, each security cure opening with THE GUARANTEE's sentence (the
+   load-order fault carries none: it is no security particular), then BUILT (the
+   function that moves and its client twin), THE ARMS (by case title, all in `tests/security/servedVeilWhole.pglite.test.jsx`
+   unless named otherwise) and the PLANTS: THE LOAD-ORDER FAULT (e36d21045); C17 with C6, C15 and THE FAIL-CLOSED FORM
+   (7bb0afed3); C17's default rows, part B (4fa4c08d9); C16 (300c5dc83); C8 (9110b7370). Read each cure from its guarantee's
+   sentence alone; a case that sentence would need and the arms lack is a finding.
+2. The gate files of the lane, by name: SERVER-VEIL 21's THE BASE (25 files and the six load-order files) with
+   `galleryMapMemberCount` and `ledgerLeakSql`; 555 of 555 at 9db4da33e, the known reds named in this seat's THE BASE.
+3. The tools of the proofs are in `measure/` beside this file: `gen-records.mjs` (the records), `jobs.sh` and `run1.sh` (the hash
+   run; S names the scratch), `compare.py`, `catalog.mjs` (the table). Each run as this seat's sections above say.
+4. The migration stays off the owner's checklist until the reader has read every cure; it is applied by the owner's hands alone.
