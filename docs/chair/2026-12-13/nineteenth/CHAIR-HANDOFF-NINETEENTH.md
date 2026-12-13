@@ -147,3 +147,30 @@ They stand until an entry here rules otherwise.
       readers of the queue's tail;
     - then the reader of the DM's first page without the AI layer, and the site's backlog.
   - 5. THE COUNT IS SIX.
+- **N-4 PUSH 3 LANDED; LOOK HOUSES 11'S SURPRISE AT ITS BASE RULED: THE HOUSES' SIGNING LIST IS STALE SINCE THE PICKS,
+  THE LOOK'S LIST HOLDS AT THE LANE'S TIP, AND NEITHER LIST IS CHANGED (written 03:28 UTC on 2026-12-13).**
+  - 1. PUSH 3 LANDED at 03:27 UTC: the record's remote equal to its head at `a78727dd6a91` (N-3). The hook exited 0.
+  - 2. LOOK HOUSES 11'S FIRST MESSAGE (queued 03:26:50 UTC; it asks nothing): it holds its seating message; its tip
+    `3b0f8e3f60` read by name, equal letter for letter; `npm ci` at exit 0.
+    - ITS SURPRISE, placed by runs on three trees: the signing tool is NOT EQUAL at 202 on the houses' lane since unit
+      1's picks. Before the picks (`ff035b0a22`) the tool's red set is 202, equal to the lane's list. At unit 1
+      (`7b6d6a2505`) and at the tip it is 277, row for row the same at both, with 140 rows new and 65 gone against the
+      lane's 202-row list. AGAINST THE LOOK'S LIST at `9d2ea580ea` THE SAME SET IS EQUAL, 277 of 277.
+    - THE CAUSE, as the seat reads it: the new rows are the words hold's rows for the look's W2 and W3 words, which
+      the eleven picks bring. The look's lane took them into its own signed list (EQUAL at 277, E-153 point 5); the
+      houses' picks took no signing list, as E-154 point 4 names them. LOOK HOUSES 10 ran the tool only before its
+      picks, so the 202 in its STATE and in E-155 point 2 was true at its base and is stale since unit 1.
+    - A CORRECTION OF THE CHAIR'S OWN (rule 18): `prompts/START-LOOK-HOUSES-11.txt` asks for "the signing tool EQUAL
+      at the figure STATE names". That figure could not hold at the seat's tip. The seat found it at its base.
+  - 3. RULED, under the deferral: ACCEPTED AS THE SEAT PROPOSES.
+    - NEITHER LIST IS CHANGED on the houses' lane. The 277 rows were signed on the look's lane, and the one list that
+      holds them is the look's. The houses' lane writes no list.
+    - THE SEAT'S CHECK AT EVERY UNIT is the tool's red set against the look's list at `9d2ea580ea`: EQUAL at 277, said
+      in one line at each push, or each row that differs named.
+    - A ROW THAT A UNIT MOVES is named old beside new under FOR THE OWNER'S SIGNING in STATE and in the unit's
+      message, for the chair's signing. The seat writes it into no list.
+    - FOR THE JOINER, one line in the lane's STATE: the houses' signing list is stale at 202 since unit 1; the look's
+      list at `9d2ea580ea` holds at this lane's tip; the joiner takes the look's list and adds what this lane's units
+      moved, as signed.
+    - The seat's own section of STATE says that the 202 of its predecessor's sections is true before the picks only.
+  - 4. THE COUNT IS SIX.
