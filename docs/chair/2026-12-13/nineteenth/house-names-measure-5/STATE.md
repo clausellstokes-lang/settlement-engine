@@ -99,6 +99,13 @@ None.
   prints).
 - The stored sentences that name a renamed house are counted by path (the scan); their lines are not read one by one.
 - The honorific rows each culture's table names are the cultures' lane's (N-12 point 5 (e)); not written here.
+- FOUND AT THE LINE AND NOT TABLED (09:17 UTC), on the chair's message of about 08:22 UTC ("look for other names of
+  that kind"): four more stored names hold a later age's phrase in every culture, as N-20 point 11 (f)'s four do:
+  "Human trafficking network", "Front businesses" and "Contract killer" (phrases of the twentieth century) and
+  "Sewage system" (the nineteenth's; "Sewers" is of no later age). Each is SAME in TABLE-2 today. A successor tables a
+  name for each in the three cultures if the chair rules them of that kind. "Small prison/stocks" and "Democratic
+  assembly" were weighed: the stocks were all three worlds' own; the assembly is NEW where "democratic" is not that
+  world's word.
 - No web search was made: every source is RECALLED. A counter-claim pass by search (as N-18 point 5 (j) orders for the
   name forms) would raise the grades.
 
