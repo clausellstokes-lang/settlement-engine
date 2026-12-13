@@ -170,3 +170,50 @@ sourced spares, Phye, Pheretime and Thargelia, read here in the order the entry 
 | 40 | Makedonissa | NOT FOUND; MOVED BY THE CHAIR (N-43 point 10 (c)) | Phye (POINT 4) |
 | 46 | Nikomedissa | NOT FOUND; MOVED BY THE CHAIR (N-43 point 10 (c)) | Pheretime (POINT 4) |
 | 72 | Akakisa | NOT FOUND; MOVED BY THE CHAIR (N-43 point 10 (c)) | Thargelia (POINT 4) |
+
+## `src/data/namingData.js`, `greek.settlementPrefixes` (the towns' first halves; 13 of 30 leave), LISTS CHECK 2
+
+Each swap keeps the ending of the cell it replaces (a vowel for a vowel, a consonant for a consonant). Not moved: five
+NOT FOUND cells (1, 10, 11, 19, 26). The readings and two joins of each swap are in `REPORT.md`, in its section.
+
+| index | the cell | kind | the swap |
+|---|---|---|---|
+| 3 | Agios | (7) (8) | Aigos |
+| 4 | Agii | (7) (8) (6) | Hippo |
+| 5 | Kato | (4) | Halo |
+| 6 | Ano | (4) | Leuko |
+| 7 | Mikro | (4), thin | Oino |
+| 14 | Chrisso | (4) | Chryso |
+| 16 | Eleft | (4) | Eleuther |
+| 17 | Evange | (7) (8) | Anthe |
+| 18 | Filop | (4), thin | Kophos |
+| 20 | Hagio | (7) (8) (6) | Helio |
+| 21 | Ioanno | (7) (8) | Thermo |
+| 27 | Nikeph | (4) the kings' | Kynos |
+| 29 | Pante | (7) (8) | Aine |
+
+## `src/data/namingData.js`, `greek.settlementSuffixes` (the towns' second halves; 17 of 30 leave), LISTS CHECK 2
+
+Every swap begins with a consonant, since 18 of the 30 first halves end in a vowel. Not moved: one NOT FOUND cell (11);
+six cells that stand and begin with a vowel are named in the report with their joins, as are the two joins of one word
+twice.
+
+| index | the cell | kind | the swap |
+|---|---|---|---|
+| 1 | polis | (6) the same half as 0, twice | teichos |
+| 6 | burg | (5) | pylai |
+| 7 | castron | (5) (4) | kolonos |
+| 8 | kastro | (4) (6) | kephalai |
+| 9 | chorion | (4), thin | pagos |
+| 12 | vrysi | (4) | krene |
+| 15 | limani | (4) | limen |
+| 16 | lathra | (3), thin | sema |
+| 17 | rema | (4), thin | potamoi |
+| 18 | chori | (4) (6) | pagai |
+| 19 | chorio | (4) (6) | nesos |
+| 20 | topia | (5) (4), thin | pedion |
+| 22 | ambelos | (4) | phyta |
+| 24 | skala | (5) (4) | polichne |
+| 25 | phoros | (4), thin | poros |
+| 26 | agio | (7) (8) (6) | nion |
+| 29 | anthi | (4) | don |

@@ -26,6 +26,8 @@ ruling: the chair signs each list's table before a cell moves.
 | south_asian place words (`settlementSuffixes`) | 30 | 5 (4 on recall) | 15 | 10 | 67 (59, and 8 for the two rows sent back) |
 | greek men (`maleNames`) | 89 | 17 (12 on recall) | 72 (2 of them NOT FOUND, moved by the chair) | 0 (2 moved) | 83 |
 | greek women (`femaleNames`) | 82 | 3 | 70 | 9 | 98 |
+| greek first halves (`settlementPrefixes`), LISTS CHECK 2 | 30 | 12 (9 on recall) | 13 | 5 | 34 |
+| greek second halves (`settlementSuffixes`), LISTS CHECK 2 | 30 | 12 (8 on recall) | 17 | 1 | 37 (34, and 3 by this seat) |
 
 ## THE LISTS AT THE BASE
 
@@ -425,3 +427,132 @@ THE QUERIES (each helper's words as it reported them):
 - WC: Q1 Koisyra ostrakon Megakles Agariste Alkmaionid wife | Q2 Lysistrate priestess Demeter Eleusis dedication epigram IG I3 953 | Q3 "Eukoline" grave stele ancient Athens | Q4 "Archestrate" ancient Greek woman grave stele OR inscription classical Athens | Q5 "Kallippe" OR "Callippe" woman grave stele OR epitaph OR inscription Attica fourth century BC | Q6 "Kleidike" OR "Klidike" OR "Cleidice" ancient Greek woman inscription OR stele OR lekythos | Q7 "Nikoboule" OR "Nicobule" ancient Greek woman | Q8 "Lysilla" ancient Greek woman name inscription OR grave OR Athens -Roman | Q9 grave stele "Mika" OR "Mikka" woman classical Attic OR Boeotian OR Thessalian inscription BC | Q10 "Thraitta" OR "Thratta" slave woman Attic Stelai Hermokopidai 414 BC OR grave stele | Q11 "Kallisto" woman (epitaph OR "grave stele" OR hetaira OR dedication) fourth OR fifth century BC -nymph | Q12 "Euthykleia" OR "Euthycleia" ancient Greek woman | Q13 "Hippodameia" OR "Hippodamia" real woman grave stele OR epitaph OR inscription Athens classical -Pelops -Pirithous | Q14 "Philoumene" OR "Philumene" grave stele OR epitaph OR inscription woman BC | Q15 "Malthake" OR "Malthace" ancient Greek woman hetaira OR inscription OR epitaph | Q16 Melitta nurse of Hippostrate grave stele epitaph Athens fourth century isoteles | Q17 Isaeus On the Estate of Philoctemon Callippe daughter of Pistoxenus Lemnos Alce Euctemon | Q18 Iamblichus Pythagorean women list Cheilonis daughter of Chilon Lacedaemonian Lastheneia Arcadian Theano | Q19 Theopompus letter to Alexander Pythionike slave of Bacchis the aulos-player Sinope Thracian Glykera Harpalos Athenaeus 13 | Q20 Nikoboule daughter of Semiades grave stele | Q21 Lycurgus orator married Callisto daughter of Habron of Bate Lives of the Ten Orators | Q22 (extended) Kleidike OR Lysilla OR Euthykleia woman's name attested inscription grave stele classical Greece fifth fourth century BC | Q23 Pythionike "thrice a slave" Bacchis flute-girl Sinope Theopompus Athenaeus | Q24 epitaph Kochryba daughter of Philleas Hippodameia daughter of Hellanippos stele anthemion rosettes
 - WR: R1 Elpinice sister of Cimon and Isodice wife of Cimon Plutarch | R2 Hipparete wife of Alcibiades, Deinomache his mother, Theano priestess who refused to curse Alcibiades 415 BC | R3 Phaenarete midwife mother of Socrates, Perictione mother of Plato, Potone sister of Plato mother of Speusippus | R4 Cleobule mother of Demosthenes, Archippe widow of Pasion married Phormion, Plangon mother of Boeotus | R5 Thucydides Archedice daughter of Hippias epitaph Lampsacus, Chrysis priestess of Hera at Argos temple burned, Stratonice sister of Perdiccas married Seuthes | R6 Myrrhine first priestess of Athena Nike epitaph, Theano daughter of Menon priestess who refused to curse Alcibiades, Chairestrate priestess of the Mother of the Gods grave epigram | R7 grave stele of Mnesarete daughter of Socrates, stele of Ampharete Kerameikos, stele of Mnesagora and Nikochares, stele of Ameinokleia | R8 Phrasikleia kore Merenda Aristion of Paros epitaph, Nikandre kore Delos Naxian dedication inscription | R9 Against Neaera Nicarete brothel Corinth, Phano daughter of Neaera married Theogenes, Plangon mother of Boeotus and Mantitheus Demosthenes | R10 Philip II of Macedon wives Philinna of Larissa, Phila of Elimeia, Nicesipolis of Pherae, Cynane daughter of Audata | R11 Plangon mother of Boeotus Demosthenes Against Boeotus, Abrotonon Thracian mother of Themistocles, Cleito mother of Euripides | R12 Pythias wife of Aristotle and Herpyllis in Aristotle's will, Axiothea of Phlius student of Plato, Hipparchia of Maroneia | R13 Lampito daughter of Leotychidas wife of Archidamus, Timaea wife of Agis II and Alcibiades, Cynisca of Sparta Olympic victor | R14 Theano priestess refused to curse Alcibiades Plutarch, Arete wife of Dion of Syracuse, Theodote courtesan in Xenophon's Memorabilia | R15 Telesilla of Argos, Praxilla of Sicyon, Myrtis of Anthedon, Cleobulina of Lindos riddles ancient Greek women poets | R16 (extended) Abrotonon Thracian mother of Themistocles in Plutarch, Cleito mother of Euripides, Arete wife of Dion of Syracuse daughter of Dionysius, Theodote hetaira visited by Socrates in Xenophon's Memorabilia | R17 (extended) grave stele of Mnesagora and Nikochares Athens National Museum, grave stele of Ameinokleia, Chairestrate grave epigram priestess | R18 ancient women philosophers Cleobulina of Lindos, Damo and Myia daughters of Pythagoras, Timycha of Sparta, Aristoclea or Themistoclea Delphic priestess teacher of Pythagoras | R19 Sappho's companions Gongyla, Atthis, Anactoria and Cleis, Alcman's Partheneion Agido and Hagesichora | R20 ancient Greek women named Eurykleia, Nikippe, Mnesistrate, Demainete inscription or grave stele | R21 Eire Irish name of Ireland meaning origin from Eriu | R22 Greek woman named Eire, Eire as a Greek female given name
 - WS: S1 Phye Peisistratus Athena, Pheretime queen of Cyrene, Ladice wife of Amasis Herodotus | S2 Timandra companion of Alcibiades, Thargelia of Miletus, Cleonice of Byzantium Pausanias Plutarch | S3 Cleonice (Kleonike) Byzantine girl killed by Pausanias, Plutarch Cimon 6 | S4 Timandra hetaera of Alcibiades, Thargelia hetaera of Miletus, Cleonice of Byzantium: when did each live, century BC
+
+## GREEK-INSPIRED FIRST HALVES (`greek.settlementPrefixes`), CLOSED BY LISTS CHECK 2 (15:55 UTC)
+
+THE AGE ASKED: the archaic and the classical polis, before 323 BC (N-41 point 7 (b)). THE QUESTION, of each first half
+of a town's name: is this a word or an element that a place of that world bore in its name, in the spelling the list's
+other halves use? COUNTS: 30 read; 12 STAND (9 on recall); 13 LEAVE; 5 NOT FOUND. 34 searches by one helper (GA); the
+second halves' searches cited where they serve (GB). Every reading is a search's summary (MAP) unless it says
+RECALLED. THE JOIN: the maker joins a first half and a second half with nothing between. Each swap keeps the ending of
+the cell it replaces, a vowel for a vowel and a consonant for a consonant, so that no join changes its kind; its two
+joins are shown with "polis" and "pyrgos", which stand.
+
+READING THAT SERVES MANY ROWS. GR1, THE CHURCH'S WORD: "Agios", "Agia", "Agioi" mean "saint, holy", in about 670
+place names (an encyclopaedia's "Agios"; a travel site) (GA-A1); no place bore it before Christianity, the only hits
+being modern Christian labels on ancient sites, Hagios Asomatos and Hagia Pelagia (two digitised studies, 1925 and
+1928) (GA-A2).
+
+| index | the half | verdict | kind | the claim's reading | the denial's reading | the swap | the swap's reading | two joins |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Mega | NOT FOUND | | the one "Mega-" place found is Megara, whose name Pausanias's Megarians took from "megara", Demeter's temples (an encyclopaedia's "Megara") (GA-A14) | nothing else | | | |
+| 3 | Agios | LEAVES | (7) (8) the church's word for a saint | GR1 (GA-A1) | GR1 (GA-A2) | Aigos | Aigospotamoi, "Goat Rivers", the battle of 405 (an encyclopaedia; an ancient-history site) (GB-B25) | Aigospolis, Aigospyrgos |
+| 4 | Agii | LEAVES | (7) (8) (6) the plural of 3 | GR1 (GA-A1) | GR1 (GA-A2) | Hippo | Hipponion, the Locrians' colony, at war with them in Thucydides 5.5 (a translation; an encyclopaedia) (GA-A28) | Hippopolis, Hippopyrgos |
+| 5 | Kato | LEAVES | (4) | the "Kato" and "Ano" pairs come mostly from the renamings after 1912; Kato Pedina's two villages stand in a chrysobull of 1361 (an encyclopaedia's "Geographical name changes in Greece" and "Kato Pedina") (GA-A10) | the age set "upper" after the name: Paiania, Ankyle and Pergase "Kathyperthen", Upper and Lower Agryle; no "Ano-" or "Kato-" form (an encyclopaedia's "Deme"; a university map of the demes) (GA-A11 and its reword) | Halo | Halonnesos, the islet of the speech of 343 BC ([Demosthenes] 7; an encyclopaedia) (GA-A31) | Halopolis, Halopyrgos |
+| 6 | Ano | LEAVES | (4) | as 5 (GA-A10) | as 5 (GA-A11) | Leuko | Leukas, the Corinthian colony of about 625 BC, its name from "leukos", white (an encyclopaedia's "Lefkada"; a history summary) (GA-A24, its reword) | Leukopolis, Leukopyrgos |
+| 7 | Mikro | LEAVES | (4), thin | "Mikro-" only in modern names: Mikrolimano, called Tourkolimano by 1821 and renamed later; Mikro Chorio, modern villages (city guides) (GA-A12) | no ancient Mikra or Smikra (GA-A12; one query asked both ways) | Oino | Oinophyta, Myronides' victory of 457 BC, Thucydides 1.108 (an encyclopaedia; a translation) (GA-A30) | Oinopolis, Oinopyrgos |
+| 8 | Makro | STANDS | | | Makrai, Ion's birthplace in Attica, in Euripides; Makris, an old name of Euboea (an encyclopaedia's "Euboea"; a Latin dictionary; a gazetteer) (GA-A13) | | | |
+| 9 | Achil | STANDS | | | Achilleion, Mytilene's fort of the 6th century against Sigeion, Herodotus 5.94 (an encyclopaedia; a translation) (GA-A15); the age wrote "Achill-", and the list cuts its stems | | | |
+| 10 | Andron | NOT FOUND | | "andron", the men's room of a house; Andron also a man's name (an encyclopaedia; name sites) (GA-A16) | no place found | | | |
+| 11 | Archo | NOT FOUND | | | the one "Arch-" place found is Archandroupolis, on a genealogy page citing Herodotus 2.98 (GA-A17) | | | |
+| 12 | Aristo | STANDS, thin | | | Aristonautai, the port of Pellene, in Pausanias 7.26, a later author (a translation; an encyclopaedia) (GA-A18) | | | |
+| 14 | Chrisso | LEAVES | (4) a later spelling | Chrisso, a modern village by Delphi named after ancient Krisa or Krissa (an encyclopaedia's "Chrisso, Phocis" and "Crissa"; a gazetteer) (GA-A19) | the age's place is Krisa (the same) | Chryso | Chrysopolis opposite Byzantium, Xenophon, Anabasis 6.6.38 (a translation; the Suda) (GA-A20) | Chrysopolis (the town itself, no fault), Chrysopyrgos |
+| 16 | Eleft | LEAVES | (4) a later spelling | the modern village Eleftherna stands beside ancient Eleutherna; ancient "Eleutherios" is modern "Lefteris" (an encyclopaedia's "Eleutherna" and "Greek name") (GA-A21) | the age wrote "Eleuther-": Eleutherai in Attica (the same) | Eleuther | the claim's: Eleutherna, Eleutherai | Eleutherpolis, Eleutherpyrgos |
+| 17 | Evange | LEAVES | (7) (8) | Evangelismos, the Annunciation, villages named after its churches; Evangelistria the same; Evangelos tied to the Gospel (encyclopaedia pages) (GA-A4) | GR1 (GA-A2) | Anthe | Anthedon, a Boeotian port (an encyclopaedia's "Anthedon (Boeotia)") (GB-B11) | Anthepolis, Anthepyrgos |
+| 18 | Filop | LEAVES | (4), thin | the hill of Philopappos at Athens, named after the monument of a prince of Commagene who died in AD 116 (an encyclopaedia) (GA-A22) | the age's "Philipp-" not reached by the search | Kophos | Kophos Limen by Torone, where Kleon's fleet put in, Thucydides 5.2 (a translation; a gazetteer's "Kophos Limen") (GB-B8) | Kophospolis, Kophospyrgos |
+| 19 | Geras | NOT FOUND | | | the near place is Geraistos, Poseidon's cape in Euboea, which is "Gerais-" (an encyclopaedia; a gazetteer) (GA-A23) | | | |
+| 20 | Hagio | LEAVES | (7) (8) (6) the same word as 3 | GR1 (GA-A1) | GR1 (GA-A2) | Helio | Heliopolis, the Greek name of Egyptian Iunu, Herodotus 2.3 (an encyclopaedia) (GA-A29) | Heliopolis (the town itself, no fault), Heliopyrgos |
+| 21 | Ioanno | LEAVES | (7) (8) | Ioannina, named after a monastery of St John and first reliably named at a church council of 879 (an encyclopaedia; a travel guide) (GA-A3) | GR1 (GA-A2); the men's list's R1 for Ioannes | Thermo | Thermopylai, "hot gates", Herodotus 7.176 and 7.201 (an encyclopaedia; lexicon entries) (GA-A26) | Thermopolis, Thermopyrgos |
+| 26 | Nektar | NOT FOUND | | the name Nektarios belongs chiefly to St Nektarios of Aegina, born 1846 (an encyclopaedia) (GA-A6) | no ancient place "Nektar" (GA-A6) | | | |
+| 27 | Nikeph | LEAVES | (4) the kings' | Nikephorion on the Euphrates, founded by Alexander (Isidore) or Seleucus I (Appian) (an encyclopaedia's "Raqqa"; a gazetteer) (GA-A8) | none in Greece before Alexander: only that city and a grove at Attalid Pergamon (a gazetteer; a gardens project) (GA-A9) | Kynos | Kynos Sema, the sea fight of 411 BC, Thucydides 8.104 (a translation; an encyclopaedia) (GB-B26); Kynoskephalai, Xenophon, Hellenica 5.4.15 (GB-R2); Kynosarges, Herodotus 5.63 (GA-A27) | Kynospolis, Kynospyrgos |
+| 29 | Pante | LEAVES | (7) (8) | places named after St Panteleimon, by renamings of 1926 and after (encyclopaedia pages) (GA-A5) | the age's one "Pant-" place is Pantikapaion, its name probably Scythian (an encyclopaedia; Smith's dictionary as quoted) (GA-A7) | Aine | Aineia, last in Herodotus' list at 7.123 (a translation; an encyclopaedia) (GB-B18) | Ainepolis, Ainepyrgos |
+
+STAND ON RECALL (9): 0 Nea (Neapolis, also in Herodotus 7.123, GB-B18); 2 Palaio (Palaepolis, Livy 8.22); 13 Athena
+(Athenai: a compound that holds a god's name stays); 15 Dion (Thucydides 4.78); 22 Kalli (Kallipolis, Herodotus 7.154);
+23 Leont (Leontinoi, Thucydides 6.3); 24 Lyko (Lykosoura, Pausanias 8.38); 25 Megal (Megalopolis, Demosthenes 16); 28
+Olymp (Olympia).
+
+## GREEK-INSPIRED SECOND HALVES (`greek.settlementSuffixes`), CLOSED BY LISTS CHECK 2 (15:55 UTC)
+
+THE AGE AND THE QUESTION as for the first halves. COUNTS: 30 read; 12 STAND (8 on recall); 17 LEAVE; 1 NOT FOUND. 37
+searches: 34 by one helper (GB), 3 by this seat (S1 to S3). THE JOIN: 18 of the 30 first halves end in a vowel, so
+every swap begins with a consonant; its two joins are shown with "Kalli" and "Leont", which stand.
+
+READING THAT SERVES MANY ROWS. GR2, THE VILLAGE WORD: modern χωριό, "village", from Byzantine χωριόν, from ancient
+χωρίον; Neo Chorio, Kalo Chorio (a crowd-sourced dictionary; a university-press excerpt on Byzantine peasants)
+(GB-B4); in Herodotus and Thucydides χωρίον is "place, spot" and "strong place", and names no town of the age (Middle
+Liddell; an Anabasis lexicon) (GB-B5).
+
+| index | the half | verdict | kind | the claim's reading | the denial's reading | the swap | the swap's reading | two joins |
+|---|---|---|---|---|---|---|---|---|
+| 1 | polis | LEAVES | (6) the same half as 0, twice | the list itself | | teichos | Neon Teichos, an Aeolian town, Herodotus 1.149 (a gazetteer) (GB-B22) | Kalliteichos, Leontteichos |
+| 3 | ikon | STANDS, thin | | | Amphilochian Argos, Thucydides 2.68 (a translation; an encyclopaedia) (GB-B16); its Greek "Argos to Amphilochikon" RECALLED | | | |
+| 6 | burg | LEAVES | (5) a Germanic word | Germanic "burgz", Old English "burg", a fortified place (an encyclopaedia's "Burg"; an Indo-European root lexicon) (GB-B1) | no Greek place with "burg"; the age's words for a fort are teichos and phrourion (GB-B1, B3) | pylai | Thermopylai, "hot gates", which the people there called Pylai, Herodotus 7.201 (Middle Liddell; a translation) (GB-R1) | Kallipylai, Leontpylai |
+| 7 | castron | LEAVES | (5) (4) | κάστρο from Byzantine κάστρον, from Latin "castrum" (a crowd-sourced dictionary) (GB-B2) | no place of the age with "kastron"; the age's fort words were teichos and phrourion (an article on the word "phrourion") (GB-B3) | kolonos | Kolonos Hippios, Sophocles' deme (an encyclopaedia's "Colonus (Attica)") (GB-R4) | Kallikolonos, Leontkolonos |
+| 8 | kastro | LEAVES | (4) (6) the modern form of 7 | as 7 (GB-B2) | as 7 (GB-B3) | kephalai | Kynoskephalai in Theban land, where Kleombrotos camped in 379 BC, Xenophon, Hellenica 5.4.15 (translations; the Greek text) (GB-R2) | Kallikephalai, Leontkephalai |
+| 9 | chorion | LEAVES | (4), thin | GR2; the first place found bearing it is Kainon Chorion, a fort of Mithridates (gazetteers) (GB-R5) | GR2: no town of the age (GB-B5) | pagos | the Areopagos, the hill the Persians held in 480, Herodotus 8.52 (a translation) (S1) | Kallipagos, Leontpagos |
+| 10 | rion | STANDS | | | Kourion, Herodotus 5.113; Dorion, Iliad 2.594 (a translation; an encyclopaedia; a myth database) (GB-B20) | | | |
+| 11 | nea | NOT FOUND | | | nothing for "-nea" as an ending or as a second word; the age's ending is "-neia" (Aineia, Herodotus 7.123) (GB-B18) | | | |
+| 12 | vrysi | LEAVES | (4) | βρύση, modern, from an earlier βρύσις; Krya Vrysi and Palaia Vrysi, modern places (crowd-sourced dictionaries; a geographic-names database) (GB-B6) | only the ancient Βρυσειαί, "maybe" from it (GB-B6) | krene | Krenides, "springs", the Thasians' foundation of 360/359 BC, Diodorus 16.3 (an encyclopaedia; a Bible encyclopaedia) (GB-B24) | Kallikrene, Leontkrene |
+| 15 | limani | LEAVES | (4) | λιμάνι, by Ottoman Turkish "liman" and Koine λιμένιον, a diminutive of λιμήν (a crowd-sourced dictionary) (GB-B7) | the age's word is "limen" (GB-B8) | limen | Kophos Limen by Torone, Thucydides 5.2 (a translation; a gazetteer) (GB-B8) | Kallilimen, Leontlimen |
+| 16 | lathra | LEAVES | (3) no place word, thin | λάθρᾳ, "secretly", from λανθάνω (a Bible lexicon; the Cambridge Greek Lexicon) (GB-B14) | no place named Lathra (GB-B14; one query asked both ways) | sema | Kynos Sema, Thucydides 8.104 (a translation; an encyclopaedia) (GB-B26) | Kallisema, Leontsema |
+| 17 | rema | LEAVES | (4), thin | many modern streams named "... Rema", and Xerorema (a geographic-names database) (GB-B9) | no ancient place; its derivation from ῥεῦμα not shown (GB-B9) | potamoi | Aigospotamoi, "Goat Rivers", 405 BC (an encyclopaedia; an ancient-history site) (GB-B25) | Kallipotamoi, Leontpotamoi |
+| 18 | chori | LEAVES | (4) (6) | GR2 (GB-B4) | GR2 (GB-B5) | pagai | Pagai, the Megarian harbour town, Thucydides 1.103 and 1.111 (an encyclopaedia) (GB-B28) | Kallipagai, Leontpagai |
+| 19 | chorio | LEAVES | (4) (6) | GR2 (GB-B4) | GR2 (GB-B5) | nesos | Prokonnesos, Aristeas' island city, Herodotus 4.13 to 15 (translations; a chapter) (GB-B23) | Kallinesos, Leontnesos |
+| 20 | topia | LEAVES | (5) (4) a later Latin word, thin | Latin "topia", landscapes, in Vitruvius about 30 BC (a classics centre's online book) (GB-B13) | no "-topia" place (GB-B13) | pedion | the Thriasian plain, Herodotus book 9 (a translation) (S1); thin, its Greek "Thriasion pedion" RECALLED | Kallipedion, Leontpedion |
+| 21 | dion | STANDS | | | the Palladion, Athens' court for homicide from the classical age (an archaeology magazine) (GB-B19) | | | |
+| 22 | ambelos | LEAVES | (4) a later spelling | the age wrote Ampelos, Torone's headland, Herodotus 7.122 (translations) (GB-B12); modern Greek reads its "mp" as "mb" (RECALLED) | the same | phyta | Oinophyta, Thucydides 1.108 (an encyclopaedia; translations) (GB-B27) | Kalliphyta, Leontphyta |
+| 24 | skala | LEAVES | (5) (4) | σκάλα "= Lat. scala", stairs, gangway, the harbour sense from Latin or Italian; the Byzantine Ekklesiastike Skala (LSJ; a sailing guide; a chapter on Byzantine harbours) (GB-B10) | none of the age found (GB-B10) | polichne | Polichne in Crete, Herodotus 7.170 and Thucydides 2.85; on Chios, Herodotus 6.26 (encyclopaedia pages) (GB-B29) | Kallipolichne, Leontpolichne |
+| 25 | phoros | LEAVES | (4) a later spelling, thin | the "-ph-" of "Bosphorus" "not justified by the ancient Greek name" (an encyclopaedia's "Bosporus"; LSJ) (GB-B15) | no place ending "-phoros" (GB-B15) | poros | Bosporos, read by the ancients as "cattle-ford" (the same) (GB-B15) | Kalliporos, Leontporos |
+| 26 | agio | LEAVES | (7) (8) (6) the same word as first half 3 | GR1 (GA-A1) | GR1 (GA-A2) | nion | Hipponion, Thucydides 5.5 (GA-A28) | Kallinion, Leontnion |
+| 27 | arion | STANDS, thin | | | Marion, a Cypriot city-kingdom destroyed in 312 BC (an encyclopaedia) (GB-B17) | | | |
+| 29 | anthi | LEAVES | (4) a later spelling | άνθη, the plural of άνθος, "commonly romanized anthi", a literary word (a crowd-sourced dictionary) (S2) | the age's places are Anthedon and Anthemous (encyclopaedia pages) (GB-B11) | don | Anthedon, a Boeotian port (GB-B11) | Kallidon, Leontdon |
+
+STAND ON RECALL (8): 0 polis; 2 tion (Byzantion, Metapontion); 4 eia (Herakleia, Thucydides 3.92); 5 opolis
+(Megalopolis, Demosthenes 16); 13 petra (Petra, Eetion's deme, Herodotus 5.92); 14 akra (Akrai, Thucydides 6.5); 23
+pyrgos (Pyrgos, Herodotus 4.148); 28 ousa (Pithekoussai).
+
+THE JOINS OF THE TWO LISTS, read with every swap in place (a script over the two lists; 900 joins).
+- No join changes its kind: every first half's swap keeps its cell's ending, every second half's swap begins with a
+  consonant. A vowel meets a vowel at the seam in 108 joins, 162 before; one letter is doubled at the seam in 60, 65
+  before; no half stands twice in its list.
+- NAMED, NOT MOVED, as N-39 point 5 (f) named index 25 of the South-Asian-inspired place words: six second halves that
+  stand begin with a vowel and follow the 18 first halves that end in one: 3 "ikon", 4 "eia", 5 "opolis", 14 "akra",
+  27 "arion", 28 "ousa" (the 108 joins, such as "Neaikon" and "Palaioopolis"). "opolis" is "polis" with the linking
+  vowel that a first stem ending in a consonant takes (RECALLED; GB-B21 found no grammar source): it joins well after
+  the 12 first halves that end in a consonant ("Megalopolis") and doubles a vowel after the 18 others.
+- ONE WORD TWICE, the kind N-43 point 4 (f) names: "Neanea" (first half 0 with second half 11) and "Diondion" (15 with
+  21), both of cells that do not move.
+- A JOIN PRINTS A REAL TOWN OF THE AGE WHOLE, no fault: Chrysopolis, Heliopolis, Thermopylai, Oinophyta, Aigospotamoi,
+  Kynossema, Kynoskephalai, Hipponion, Anthedon, Megalopolis, Neapolis. One prints a later town's name: "Eleutheropolis"
+  (the swap at first half 16 with second half 5), a Roman foundation of about AD 200 (RECALLED).
+- "pagos" (9) and "pagai" (18) are two words of the age (a rock, the springs) that look alike in print.
+
+THE QUERIES (the words of this seat's briefs; each helper's rewords as it reported them):
+- GA: A1 "Agios" "Agioi" place names meaning Saint, church dedications | A2 ancient town or sanctuary "Hagion" or
+  "Hagios" before Christianity | A3 Ioannina name origin, St John, earliest mention | A4 "Evangelistria"
+  "Evangelismos" village names; Evangelos | A5 village names from St Panteleimon | A6 Nektarios; "Agios Nektarios";
+  an ancient "Nektar" | A7 Pantikapaion founding and name; "Pant-" places | A8 Nikephorion at Raqqa, its founder | A9
+  "Nikephorion" in Greece before Alexander | A10 "Kato" and "Ano" village names, origin | A11 "Ano-" "Kato-" town names
+  of the classical period, upper and lower town (reworded: the Attic demes divided "Kathyperthen" and "Hypenerthen") |
+  A12 "Mikro-" place names; an ancient Mikra or Smikra | A13 Makris, Makron Teichos, Makra Kome | A14 "Mega-" places;
+  Megara's name | A15 Achilleion, Herodotus 5.94; the Achilleios Dromos | A16 "Andron" as a place element;
+  Archandroupolis; Andania | A17 "Arch-" places; Archandroupolis | A18 "Aristo-" places; Aristonautai | A19 Chrisso,
+  ancient Krisa | A20 Chrysopolis in Xenophon | A21 "Elefther-" and "Eleuther-": Eleutherai, Eleutherna | A22
+  Filopappou; Philippoi | A23 Geraistos; Gerasimos; Gerasa | A24 "Leuko-" places (reworded: Leukas, its founding and
+  name) | A25 Akrothoon, Akrai | A26 Thermopylai, Therme, Thermon | A27 Kynos Sema, Kynosarges, Kynouria | A28
+  Hipponion; Hippokrene | A29 Heliopolis, Herodotus 2.3 | A30 Oinophyta, Oinoussai, Oinoe | A31 Halonnesos,
+  Halikarnassos, Halai | A32 Elaious; Hiera; the Hieron
+- GB: B1 "-burg", Germanic; in a Greek place name | B2 "kastro" "kastron" from Latin "castrum" | B3 the age's words
+  for a fort | B4 "chorio" "chori", Byzantine "chorion" | B5 classical "chorion" in Thucydides; a town in "-chorion"
+  (reworded R5: Kainon Chorion) | B6 "Vrysi" and ancient "brysis" | B7 "limani" from "limenion" | B8 Kophos Limen;
+  Achaion Limen | B9 "Rema", "Xerorema" | B10 "skala" from Latin or Italian "scala" | B11 "agio" and "anthi";
+  Anthedon, Anthemous | B12 Ampelos, Herodotus 7.122 | B13 "topia" | B14 "lathra" | B15 "-phoros"; Bosporos | B16
+  "-ikon"; Argos Amphilochikon | B17 "-arion"; Marion | B18 "-nea" "-neia"; Aineia | B19 "-dion"; the Palladion | B20
+  Kourion; Dorion | B21 "-opolis" and its linking vowel | B22 Neon Teichos; Leukon Teichos | B23 Prokonnesos;
+  Halonnesos; Chersonesos | B24 Thermopylai, "pylai" (reworded R1); Krenides | B25 Aigospotamoi | B26 Kynos Sema;
+  Kynoskephalai (reworded R2) | B27 Oinophyta; Kallidromos (reworded R3) | B28 Pagai; Kolonos Hippios; Melas Kolpos
+  (reworded R4) | B29 Polichne
+- THIS SEAT: S1 Areopagus, Herodotus 8.52; the Thriasian plain | S2 modern Greek "anthi", the plural of "anthos" | S3
+  the pre-Greek ending "-ssos" (a candidate not used: it would print a tripled "s" after four first halves that end
+  in "s")

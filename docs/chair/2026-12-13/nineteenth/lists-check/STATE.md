@@ -40,14 +40,26 @@ so every index here counts in one file.
   16:30, 17:00 and 17:30 UTC, and a reading over a line closes the last seats of its order at once; every seat not
   among the six closes whole by 17:45 UTC. Nothing there rules this seat's work.
 
+- 15:55 UTC: THE GREEK-INSPIRED HALVES CLOSED, the age asked being the archaic and the classical polis, before 323 BC
+  (N-41 point 7 (b)). FIRST HALVES (`greek.settlementPrefixes`): 30 read, 12 STAND (9 on recall), 13 LEAVE, 5 NOT
+  FOUND; 34 searches by one helper. SECOND HALVES (`greek.settlementSuffixes`): 30 read, 12 STAND (8 on recall), 17
+  LEAVE, 1 NOT FOUND; 37 searches (34 by one helper, 3 by this seat). This turn's searches: 71. What leaves is the
+  church's words ("Agios" and its forms; St John, St Panteleimon, the Annunciation), modern Greek words and spellings
+  ("Kato", "Ano", "vrysi", "limani", "chorio", "rema", "Eleft"), the kings' "Nikeph", Latin and Germanic words
+  ("castron", "skala", "burg") and one half twice ("polis"). NAMED, NOT MOVED: six second halves that stand and begin
+  with a vowel after the 18 first halves that end in one; two joins of one word twice ("Neanea", "Diondion"). The
+  sections are in `REPORT.md`; the 30 cells, each with its swap read as joined, in `FOR-THE-BUILDER.md`.
+
+- 15:55 UTC: the record read at `4702320a4776` (N-46, N-47): this seat's base is taken (N-46 point (d)); its two
+  helpers are counted among the fourteen that run; nothing there rules this seat's work.
+
 ## IN HAND
 
-- THE GREEK-INSPIRED HALVES (`greek.settlementPrefixes`, `greek.settlementSuffixes`), the age asked being the archaic
-  and the classical polis, before 323 BC (N-41 point 7 (b)): a recall sort made, two helpers searching.
+- Next: THE NORSE-INSPIRED MEN'S LIST (`norse.maleNames`), the age asked being THE VIKING AGE (N-40 point 5 (a)).
 
 ## NOT DONE
 
-- The Greek-inspired halves (in hand). Then, culture by culture, the men's list, the women's list and the two lists of
+- Culture by culture, the men's list, the women's list and the two lists of
   halves: the Norse-inspired (100, 86, 30, 30); the Latin- (111, 85) and the Celtic-inspired (94, 80); the
   South-Asian- (100, 90; its first halves; its second halves are signed), the East-Asian- (110, 84), the
   Mesoamerican- (81, 73), the Arabic- (111, 87) and the Steppe-inspired (90, 68); the Slavic- (110, 89) and the
@@ -59,8 +71,8 @@ so every index here counts in one file.
 1. Read COMMON-NINETEENTH, the start file (and LISTS CHECK 1's, which binds save where it is amended), N-44 point 2 (e)
    and every newer entry of the chair's file that names this seat or the lists; then this STATE. Fetch this branch by
    name; HEAD must equal its remote tip.
-2. If the Greek-inspired halves have no section in `REPORT.md`, sort them from nothing by this STATE's METHOD.
-3. Then the Norse-inspired, whole (the age: THE VIKING AGE, N-40 point 5 (a)): the men's list, the women's list
+2. The Greek-inspired culture is read whole (its given names by LISTS CHECK 1, its halves by this seat).
+3. Next the Norse-inspired, whole (the age: THE VIKING AGE, N-40 point 5 (a)): the men's list, the women's list
    ("Ljot" is in both), then its halves (its first halves hold "Orm" and "Ulf" twice). LEADS, not findings: N-25 point
    4 (f) and N-26 point 6 (c) of the chair's file; NAME FORMS CHECK 1's Norse section on
    `lane/name-forms-check-2026-12-13`.
