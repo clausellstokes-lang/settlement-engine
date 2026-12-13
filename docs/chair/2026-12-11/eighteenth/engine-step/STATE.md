@@ -58,18 +58,32 @@ THE DRAFT (`data/u7-a3-draft.patch.txt`, inert, at `78045cdb4`): `lib/structural
 
 NAMED FOR THE CHAIR: whether `FINGERPRINT_SHAPE` is bumped (the keys stay, the vocabulary moves); the server-side clamp of the trade ids is not in this tree; ENGINE STEP 6's census overstated the fingerprint's reach (the research fingerprint alone).
 
-## RESUME PLAN (ENGINE STEP 10, AT (a3)'S MEASURE; written 10:32 UTC; a successor starts here alone)
+## (a3) BUILT (the chair's message of 10:40 UTC: build as drafted, red first with a plant; the shape 2 to 3)
 
-PUSHED BY THIS SEAT: `0e8994ca3` (the base, the register's table); `4570305b2` (the register); `ae3742fcf` (the two figures); `78045cdb4` (unit 3); (a3)'s measure with this STATE. Nothing unpushed.
+| Step | Read |
+|---|---|
+| `6e60f240e` | `tradeGoodIdList` reads each entry through the door, as drafted; its JSDoc reworded. The arm gains one case (30): the research fingerprint copies "Sacred wood" as `supply.sacred_wood` (not `fuel`), "Incense and votive candles" as `supply.incense` and `supply.candles` (not counted), and still counts a custom entry |
+| Red first; green; plant | red 1 of 30 at `47ee78702` (`fuel` where `supply.sacred_wood` is owed); green 30 of 30; THE PLANT (the reader back on `normalizeGood`) red 1, restored, sha256 `296359577d13...` equal; the committed file the same sha |
+| The 14 holder files | 137 passed, 3 failed: the tip's own (institutionTable 1, negativeAssertionAnchor 2), equal by title and by the walker's failure body (md5 equal); NO HOLDER MOVES |
+| The 26 files | 1,124 passed (the arm's one more), 9 failed: writerReach 4, observedShapeReaders 5; both md5 equal (`b0c6d910...`, `926ae756...`) |
+| writerReach by the report door | 0 lines, exit 0; judged 12,858, LIT-NAME 10,729, DARK 1,419, reviewable 393: equal |
+| `57e6c9131` | `FINGERPRINT_SHAPE` 2 to 3 with its note, and its one pin (`tests/lib/structuralFingerprint.test.js`) 2 to 3, a dated note in each; no third holder in the tree by search; the two files 39 of 39 |
+| Hooks | both pushes: ratchet 167, strict 1113, lint 0 errors; exit 0 |
 
-Read COMMON-NINETEENTH, `prompts/START-ENGINE-STEP-10.txt`, this section and ENGINE STEP 9's whole. `npm ci`. Worktrees outside the repository with `node_modules` linked. FETCH THE RECORD FIRST: the chair's word on (a3) (an N entry newer than N-28 naming ENGINE STEP 10).
+The server's clamp of the trade ids is named for the owner by the chair; nothing under `supabase` touched.
+
+## RESUME PLAN (ENGINE STEP 10, AT ITS CLOSE; written 10:55 UTC; a successor starts here alone)
+
+ENGINE STEP 10 CLOSES at about 305,000 by its own estimate: the next unit, the five producers' table, would not fit the line. PUSHED BY THIS SEAT: `0e8994ca3` (the base, the register's table); `4570305b2` (the register); `ae3742fcf` (the two figures); `78045cdb4` (unit 3); `47ee78702` ((a3)'s measure); `6e60f240e` ((a3)); `57e6c9131` (the shape); this close. Nothing unpushed.
+
+Read COMMON-NINETEENTH, your start file, this section and ENGINE STEP 9's whole. `npm ci`. Worktrees outside the repository with `node_modules` linked. FETCH THE RECORD FIRST: N-29 and anything newer naming the engine's seat.
 
 NEXT, IN ORDER:
-1. ON THE CHAIR'S WORD, (a3) BUILT: `git apply data/u7-a3-draft.patch.txt`, the JSDoc of `tradeGoodIdList` reworded; red first through `extractSettlementFingerprint` (an entry the door keys and the loose match reads otherwise, e.g. "Sacred wood" is `supply.sacred_wood`, not `fuel`; "Incense and votive candles" copied, not counted) beside the fixture's own (`salt`, the two custom entries counted); a plant (the reader back on `normalizeGood`), restored with its sha256 shown equal; the 14 files (the tip's 3 reds, no more); the 26 files; the three gates; as the chair rules the shape.
+1. N-29 POINT 7 (d) TO (g), A TABLE FIRST, FOR SIGNING, NOTHING BUILT BEFORE. (d) AN ENTRY A HOUSE WRITES HOLDS THAT HOUSE'S OWN CHAIN, once for each such house in the town, and no chain of any other house: "Alchemical reagents" (Alchemist quarter 19, Alchemist shop 6); "Planar trade access" (Planar traders and Planar embassy, 24); "Rare texts" (Sage's quarter 11, and the one town's one of several, to be NAMED); "Precious metals" (Smelter 15, Mine (open cast) 6, and the nine towns' one of several, NAMED likewise); "Raw gemstones" (Mine 12, Mine (open cast) 1). (e) THE HOUSES' TRUTHS, RULED, wherever the engine stores them: the Alchemist shop makes reagents; the Planar traders give planar access beside their goods; the Sage's quarter wins the ancient ruins (its ground gives rare texts); the mines win the precious-metal deposit (its ground gives ore) and the Smelter makes precious metals of it; a mine with no smelter whose entry reads "Precious metals" stands as written, named, not cured. (f) THE TABLE: for each pair, the house's row as it stands (`data/supplyRecipes.js`, and the engine's chain table `generators/computeActiveChains.js` / `data/supplyChainData.js`); why its chain does not reach the entry today (the kernel's `countProducingChains` reads a chain's outputs and an exportable chain's resource through the door); the smallest datum that makes it reach; every other reader of that datum, by file; over the 720 each entry's rate old beside new (`tools/u6-a2-i-residue.mjs` and `tools/u7-lent-writers.mjs` hold the births and the kernel's reads), with a line for every entry that would rise above what it held before the goods were keyed (the tip before (a2), `292af9ebaa`). (g) REJECTED: a chain for the grove's two goods by the beekeeper's row. "Sacred wood" and "Ritual components" stand at the floor.
 2. (a4) THE PRINTED PRICE LIST, (a5) THE CATEGORY BRIDGE, then (b) and (c), each on the chair's word.
-3. FOR THE CHAIR TO PLACE: the lent chains' pairs where a house writes the entry (unit 3); the channel's identity; the two optional follow-ups.
+3. FOR THE CHAIR TO PLACE: the channel's identity; the two optional follow-ups.
 
-EVERY PUSH (from `ae3742fcf`): the 26 files (1,123 passed, 9 failed: writerReach 4, observedShapeReaders 5), the failure titles' md5 (writerReach `b0c6d910b5f3c591708668fe2a9e8ff5`, observedShapeReaders `926ae756...`), writerReach by the report door (0 lines, exit 0; judged 12,858, LIT-NAME 10,729, DARK 1,419, reviewable 393), ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red (N-20 point 8); no equal head is pushed.
+EVERY PUSH (from `6e60f240e`): the 26 files (1,124 passed, 9 failed: writerReach 4, observedShapeReaders 5), the failure titles' md5 (writerReach `b0c6d910b5f3c591708668fe2a9e8ff5`, observedShapeReaders `926ae756...`), writerReach by the report door (0 lines, exit 0; judged 12,858, LIT-NAME 10,729, DARK 1,419, reviewable 393), the arm 30 of 30, ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red (N-20 point 8); no equal head is pushed.
 
 # ENGINE STEP 9
 
