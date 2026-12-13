@@ -44,6 +44,18 @@ git rev-parse HEAD at seating: e4ae3ee05d493140392e0a976ca45cb41b45e2eb
   more (the same writer and line; the terrain's import list names the grain so; the table's scan read one title); the
   headline in 9. No fish place moves.
 - THE TESTS (the 203 files): 2815 passed, 51 failed, 33 skipped; the reds equal by name to THE BASE's 51.
+- Pushed `8ae6e6626` (the hook's three gates exit 0); sent to the chair. K4 SIGNED by the chair (N-60 point 4).
+
+## K6: A PLACE THAT LIVES ON A SUBSTITUTE READS ITS OWN STAPLE WORKED AS IT READ (N-41 point 3 (e)): BUILT (`U10-PROOF.md`)
+
+- THE CURE: `resourceGenerator.js` lines 248, 255 and 887, in place: the supporters' count reads the roster as drawn
+  for the chain of the place's own substitute staple, the roster as it stands for every other.
+- RED FIRST at `8ae6e6626`: 3 of 3; green 25 of 25; two plants red (3, 1), sha256 equal.
+- THE PROOF over the 1,245: 29 births, the table's 29 (livestock 27, fish 2; 24 golden); food record 0, roster 0; the
+  resource record's stages, exports, gaps and notes read as drawn, the 12 signed fish moves kept.
+- NAMED, NOT CURED: the drawn count that returns reads the withheld "Access to external mill" (food tag) as a worker of
+  the herds (`r2r-thorp-37`); for the chair.
+- THE TESTS (the 203 files): 2818 passed, 51 failed, 33 skipped; the reds equal by name to THE BASE's 51.
 
 ---
 

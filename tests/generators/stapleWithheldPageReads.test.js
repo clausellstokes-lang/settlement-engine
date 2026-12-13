@@ -36,6 +36,11 @@
  * VIABILITY'S DEPENDENCY STAND where the withheld mill read them (the rows handed as K3's are): the need's reason is the
  * terrain's own line, and the dependency stands as written. In a place that lives on a substitute both stay gone (the
  * cut's own). `r2s-succession_void-town-1` and `r2r-town-41` lost them. Red on `5e71be46a`.
+ *
+ * K6 (N-41 point 3 (e), STAPLE BUILD 10): A PLACE THAT LIVES ON A SUBSTITUTE READS ITS OWN STAPLE WORKED AS IT READ: the
+ * count of a chain's supporters reads the roster as drawn for the chain of the place's own substitute staple, and the
+ * roster as it stands for every other (the fish beside herds keeps its move, the truer reading). 29 births (livestock 27,
+ * fish 2) read their own staple partly worked. Red on `8ae6e6626`.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -48,6 +53,7 @@ import * as stapleOf from '../../src/generators/stapleOf.js';
 import { worksStapleOf } from '../../src/data/institutionalCatalog.js';
 import { computeActiveChains } from '../../src/generators/computeActiveChains.js';
 import { foodwaysLineOf, sourcesNamedIn } from '../../src/domain/foodways.js';
+import { goldenCorpus, keyOf } from '../helpers/goldenMasterCorpus.js';
 
 const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
 const birth = (seed) => generateSettlementPipeline(configOf(plan.get(seed), DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
@@ -206,5 +212,23 @@ describe('K5: the grain\'s need and the viability\'s dependency stand in a place
     expect(withheldIds(s).some((id) => id.includes('mill'))).toBe(true);
     expect(depTitles(s).filter((t) => /grain/i.test(t))).toEqual([]);
     expect(String(s.resourceAnalysis.imports.reasons.grain || '')).not.toMatch(/Required by/);
+  }, 60_000);
+});
+
+describe('K6: a place that lives on a substitute reads its own staple worked as it read', () => {
+  const stage = (s, key) => ['fullyExploited', 'partiallyExploited', 'unexploited']
+    .find((k) => (s.resourceAnalysis.exploitation[k] || []).some((c) => c.chainKey === key));
+  it.each([['r2r-thorp-37', 'livestock'], ['r2r-thorp-24', 'fish']])('%s (it lives on %s): its own staple reads fully worked', (seed, key) => {
+    const s = birth(seed);
+    expect(s.economicState.foodSecurity.foodRecord.staple).toMatchObject({ need: 'substitute', substitute: key });
+    expect(withheldIds(s).length).toBeGreaterThan(0);
+    expect(stage(s, key)).toBe('fullyExploited');
+  }, 60_000);
+  it('a riverside thorp that lives on its herds: the herds read fully worked, the fish beside them keeps its move', () => {
+    const { _seed: grain, ...cfg } = goldenCorpus().find((g) => keyOf(g) === 'thorp|germanic|riverside|river|civilized|golden-master-v3');
+    const s = generateSettlementPipeline(cfg, null, { seed: grain, customContent: {} });
+    expect(s.economicState.foodSecurity.foodRecord.staple.substitute).toBe('livestock');
+    expect(stage(s, 'livestock')).toBe('fullyExploited');
+    expect(stage(s, 'fish')).toBe('partiallyExploited');
   }, 60_000);
 });

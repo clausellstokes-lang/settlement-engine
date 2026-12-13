@@ -245,14 +245,14 @@ export const institutionSupportsChain = (inst, chain) => (
 // ─── evaluateInstitutions ─────────────────────────────────────────────────────
 // Classify each active resource chain by how well it is institutionally supported.
 
-const evaluateInstitutions = (institutions, activeChains) => {
+const evaluateInstitutions = (institutions, activeChains, ownStaple = null) => { // STAPLE BUILD 10, K6 (N-41 point 3 (e)): `ownStaple`, the place's own substitute staple and the rows its staple withheld
   const result = { fullyExploited: [], partiallyExploited: [], unexploited: [], warnings: [] };
 
   activeChains.forEach(chain => {
     // Count the institutions that can process this chain. ≥2 processors ⇒ the
     // chain runs end-to-end (raw → final goods); exactly 1 ⇒ a lone processor
     // (raw reaches an intermediate, not final goods); 0 ⇒ untapped.
-    const supporters = institutions.filter(i => institutionSupportsChain(i, chain)).length;
+    const supporters = (ownStaple && chain.chainKey === ownStaple.key ? [...institutions, ...ownStaple.rows] : institutions).filter(i => institutionSupportsChain(i, chain)).length; // STAPLE BUILD 10, K6: the place's own staple is counted on the roster as drawn
 
     if (supporters === 0)     result.unexploited.push(chain);
     else if (supporters >= 2) result.fullyExploited.push(chain);
@@ -884,7 +884,7 @@ export const generateResourceAnalysis = (
     institution => !isMaterializedCustomContent(institution),
   );
   const activeChains   = evaluateEconomicActivity(terrainType, nearbyResources, waterAccessKind(terrainType, config.tradeRouteAccess));
-  const exploitation   = evaluateInstitutions(nativeInstitutions, activeChains); const heldChain = (/** @type {any} */ chain) => (stapleWithheld.length ? { ...chain, processingInstitutions: housesNotWithheld(chain.processingInstitutions, stapleWithheld, institutions, worksStapleOf) } : chain); // STAPLE BUILD 8, K7 (N-33 point 2 (g)): NO STORED LIST OF A RESOURCE'S HOUSES NAMES A WITHHELD HOUSE
+  const exploitation   = evaluateInstitutions(nativeInstitutions, activeChains, ((/** @type {{ need?: string, substitute?: string | null }} */ st) => (st.need === 'substitute' && st.substitute ? { key: st.substitute, rows: stapleWithheld } : null))(storedStapleOf(economicState?.foodSecurity?.foodRecord))); const heldChain = (/** @type {any} */ chain) => (stapleWithheld.length ? { ...chain, processingInstitutions: housesNotWithheld(chain.processingInstitutions, stapleWithheld, institutions, worksStapleOf) } : chain); // STAPLE BUILD 8, K7 (N-33 point 2 (g)): NO STORED LIST OF A RESOURCE'S HOUSES NAMES A WITHHELD HOUSE
   // BIRTH-2 (BR4 (b)): THE GROUND A HOUSE PROVES, THERE BY THE SEED, is no critical import: the need list ("Needed, and not
   // brought in: timber") does not stand beside the woodland the charcoal burner stands in. Read over the record in the making
   // with the generator's seed; it builds no chain and no export (the economy's hour is past: the audit's V2)

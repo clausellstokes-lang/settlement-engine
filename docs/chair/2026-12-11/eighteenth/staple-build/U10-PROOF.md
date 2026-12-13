@@ -97,3 +97,31 @@ WHAT THE PAGES PRINT, old (K4) beside new, the stored sentences as the viability
 | `r2s-succession_void-town-1` | no dependency; the need list without grain; "△ VIABLE WITH PROVISIONING STRAIN: 2% of daily food need remains uncovered." | "Imports Bulk grain and flour"; grain needed, "Mountain terrain cannot produce this locally"; "✓ VIABLE: Settlement can survive but has 1 operational dependency that require active management. 1 plot hooks available." |
 
 No new words: every returning line is the base's own, as drawn.
+
+## K6: A PLACE THAT LIVES ON A SUBSTITUTE READS ITS OWN STAPLE WORKED AS IT READ (N-41 point 3 (e))
+
+THE CURE, each line in place in `src/generators/resourceGenerator.js`: `evaluateInstitutions` takes `ownStaple` (line
+248); the count of a chain's supporters reads the roster and the withheld rows for the chain whose key is the place's
+own substitute staple, and the roster alone for every other (line 255); `generateResourceAnalysis` hands the stored
+staple's substitute and the rows where the staple is a substitute (line 887).
+
+RED FIRST at `8ae6e6626`: K6's three cases red 3 of 3 (`r2r-thorp-37` its herds, `r2r-thorp-24` its fish, and the
+golden riverside thorp's herds read partly worked); with the cure 25 of 25. TWO PLANTS: the rows not counted (red 3);
+the count widened to every chain (red 1: the riverside thorp's fish read fully worked); the file restored, sha256
+`d9dec79e4d1af7be` equal.
+
+THE PROOF OVER THE 1,245 (K5's tree beside the cure): 29 births move, exactly the table's 29 (livestock 27, fish 2; 24
+golden); the food record 0, the roster 0; no birth outside them. What moves is the resource record alone: the
+exploitation stages in 29, the resource exports in 28, the gaps in 29, the priority notes in 5. BESIDE THE TREE THAT
+WITHDRAWS NOTHING the 29 now read as drawn in their stages, exports, gaps and notes, but for the 12 signed moves that
+stay (the fish beside the herds in the riverside thorps reads partly worked, the truer reading; the oasis row is a maize
+place's and does not move).
+
+WHAT THE RESOURCES PAGE READS, old (K5) beside new, `r2r-thorp-37` (it lives on its herds): old, an export "meat, hides,
+dairy" ("Partial processing - worked only to semi-finished goods"), a gap "Butcher, Tannery, Dairy farmer" (medium:
+"Cannot produce final goods, limited to intermediate products"), the note "Weak economic focus leaves several resource
+chains underdeveloped. Production capacity exists but is not being realised."; new, none of the three, as drawn.
+
+A FINDING NAMED, NOT CURED: in that birth the second supporter of the herds as drawn is the withheld row itself, "Access
+to external mill", which carries the food tag that the livestock chain's processing tags name. The drawn reading that
+K6 restores is the base's own join by tag; it is named for the chair and not built on.
