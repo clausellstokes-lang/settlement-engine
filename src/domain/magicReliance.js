@@ -82,6 +82,17 @@ export function chainNeedsMagic(chain) {
 }
 
 /**
+ * Does magic hold this supply line up whole? The stored line status `magically_sustained`, read here, in the magic
+ * home, and not by a name test of a reader's own (JOIN CURES 1, unit 2: the supply account's adapter,
+ * `supply/supplyTownInputs.js`, read it so).
+ * @param {{ status?: unknown } | null | undefined} chain
+ * @returns {boolean}
+ */
+export function chainMagicallySustained(chain) {
+  return chain?.status === 'magically_sustained';
+}
+
+/**
  * @typedef {Object} MagicRelianceSource
  * @property {unknown} [institutions]
  * @property {unknown} [npcs]

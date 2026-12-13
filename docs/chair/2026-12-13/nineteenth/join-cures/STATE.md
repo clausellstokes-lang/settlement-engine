@@ -16,9 +16,9 @@ joiner's joined-tree figures).
 
 | unit | state | commit |
 |---|---|---|
-| 1, the first page's weight | BUILT | this push |
-| 2, the supply account's file in two registers | next | |
-| 3, the park-debt arm | | |
+| 1, the first page's weight | BUILT | `0dd3c2cf05` (pushed 19:01 UTC) |
+| 2, the supply account's file in two registers | BUILT | this push |
+| 3, the park-debt arm | next | |
 | 4, the anchors | | |
 | 5, the Foundry journal's case | | |
 | 6, the render test's clock | | |
@@ -81,6 +81,29 @@ each tree's own fresh `npm run build`:
 `data` returns to its base's size but for 9 bytes. What first paint holds over the fourth join (+394 raw) is the look's
 f2 (+119), the Create page's (+203) and the rest of the trunk; the three budgets are untouched in their file.
 
+### UNIT 2: THE SUPPLY ACCOUNT'S FILE IN TWO REGISTERS
+
+WHAT EACH REGISTER ASKS. (a) THE GOODS ROSTER (`src/domain/goods.schema.js`, THE MIGRATION ROSTER, machine-read by
+`tests/build/vendorPdfLazy.test.js`, "the goods migration roster matches the tree"): every consumer of the goods namespace
+has a row, its eager flag, halves and door re-derived from the import graph. It is a roster of the tree, not worded as
+shrink-only. `supplyTownInputs.js` is a consumer (it imports the member `resourceSemantics.js`), so IT MEETS IT: one row,
+`R | l | none | member | src/domain/supply/supplyTownInputs.js` (`l` since unit 1). (b) THE FACT LAYERS' REGISTER
+(`tests/lint/factLayers.register.json`, read by `tests/lint/factLayers.walker.test.js`): worded SHRINK-ONLY ("no arm's
+total ever rises above its first commit's"). The READERS arm saw one line of the file answer the magic family by a name
+test outside its homes: `magic.some((l) => l.status === 'magically_sustained')`. NOT WIDENED: the file is cured. The
+test moved into the magic home, `src/domain/magicReliance.js :: chainMagicallySustained` (the same comparison), and the
+file calls it. Behaviour unchanged.
+
+| arm | base | cure | plant |
+|---|---|---|---|
+| vendorPdfLazy, the goods roster | red: `supplyTownInputs.js` absent | GREEN | the row taken out: red, the same row asked; `goods.schema.js` sha256 `e09af8e0...ad492` equal after |
+| factLayers.walker READERS | red: `ConfigurationPanel.jsx` (the look's held row, not this seat's) and `supplyTownInputs.js` (magic) | red on `ConfigurationPanel.jsx` ALONE | the line restored: the arm's own `readerArm` names `supplyTownInputs.js` magic again; `supplyTownInputs.js` sha256 `18189902...77e65` equal after |
+| factLayers.walker, the other 17 cases | green | green | |
+
+By name, green after: `tests/domain/supply/` supplyTownInputs, supplyAccount, supplyLaws; `tests/generators/supplyAtSeam`
+(123 / 123); `tests/components/magicRelianceSource`, `tests/domain/bar5MagicReliance`, `tests/domain/magicAbsentReliance`
+(24 / 24). The build after unit 2 equals unit 1's chunk for chunk: every edge and every size, first paint unmoved.
+
 ## FOR THE OWNER'S SIGNING (nothing recorded by this seat)
 
 | figure | old | new | held by |
@@ -98,17 +121,21 @@ f2 (+119), the Create page's (+203) and the rest of the trunk; the three budgets
 | unit | files | what a merge must keep |
 |---|---|---|
 | 1 | `vite.config.js` (four rows at the end of ENGINE_SHARED_DOMAIN_EXCISIONS); `tests/build/supplyTablesLazy.test.js` (new) | the four rows; a file new to `src/domain/supply/` that a generator imports also joins the list, or supplyTablesLazy reds |
+| 2 | `src/domain/goods.schema.js` (one roster row); `src/domain/magicReliance.js` (`chainMagicallySustained`, new); `src/domain/supply/supplyTownInputs.js` (calls it) | the row; the call (a name test of the magic family in that file reds the fact layers' READERS arm) |
 
 ## FOR THE READER
 
 - UNIT 1. GUARANTEE: the build's eager graph holds neither supply table nor any supply reader, and the entry's static
   closure carries neither table. ARMS: `tests/build/supplyTablesLazy.test.js` (source 2 arms plus 2 anchors; dist
   absence; dist presence under VERIFY_DIST=1).
+- UNIT 2. GUARANTEE: `supplyTownInputs.js` stands in the goods roster as the tree derives it, and reads no homed fact by
+  a name test of its own. ARMS: vendorPdfLazy's roster arm; factLayers.walker's READERS arm (red on the look's held
+  `ConfigurationPanel.jsx` alone).
 
 ## RESUME PLAN (a successor starts here alone)
 
 1. Clone whole, `npm ci`, check out `lane/join-cures-2026-12-13` at its remote tip. Read COMMON-NINETEENTH.md, the start
    file, the chair's entries N-59 point 3, N-60 point 1, N-66, N-67 and every newer entry naming this seat, then this STATE.
 2. Units BUILT are in the table above. Go on at the first unit not BUILT, in the start file's order.
-3. Unit 2: the goods roster's row reads `R | l | none | member | src/domain/supply/supplyTownInputs.js` after unit 1.
-   Read both registers' rules first (`src/domain/goods.schema.js`; `tests/lint/factLayers.walker.test.js`).
+3. Unit 3: find the 107th file by the lighting walker's own list at the base `cdd43784ba` and at the tip; bring it to
+   what the contract asks of a file not parked; THE CEILING IS NOT RAISED.
