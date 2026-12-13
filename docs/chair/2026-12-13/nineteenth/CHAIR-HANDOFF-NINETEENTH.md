@@ -2247,3 +2247,77 @@ They stand until an entry here rules otherwise.
     column for the four names of point 11 (f), with the six's tables; the two gate tables read whole and the units of
     N-19 point 16 ruled as rows; a reader for the authored lists of point 6 (g); a fifth veil reader after the cures;
     the joiner's unit of point 8.
+
+- **N-21 THE NAME READER ACCEPTED, THE STAPLE'S STOP RULED: A WITHHELD HOUSE TAKES ITS DRAWS AND IS WITHDRAWN AFTER
+  (written 08:46 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS. Push 19 put N-20 and NAMES BUILD 2's start file on the remote at 08:39 UTC
+    (`887a769c25ab`). NAMES BUILD 2 was seated at 08:41 UTC (`session_01FbPLbeeKuvb9ZcPGqLeuXf`), a builder on
+    `lane/names-build-2026-12-13` at `41a27bbe1109`, by pointer. NAME FORMS BUILD 1 closed at its line at 08:33 UTC
+    (its lane at `4955149674ab`). SERVER-VEIL 24 held its base and names the one red source check that is the row of
+    N-20 point 12 (b). NAME FORMS BUILD 2's start file is on the record with this entry
+    (`prompts/START-NAME-FORMS-BUILD-2.txt`); it is seated on it.
+  - 2. NAME FORMS BUILD 1, UNITS 1 TO 3: READ AND ACCEPTED. The chair read unit 3's source lines whole
+    (`0c4c26a63c5f`).
+    - (a) THE ONE READER OF A NAME'S PARTS stands: a pure function of the stored string, by the closed set of
+      particles and marks the table of forms declares as data; a culture's row joins as data and no code changes for
+      it. A later mention reads through it, so the renames and the rename guard follow with no change of their own.
+    - (b) NOTHING STORED MOVES: every stored string of the banked 720 births, base beside tip, 2,781,362 strings,
+      identical; every given name with every second name of today's lists reads as today. Red first, 19 of 36 at the
+      base and 36 of 36; three plants, each red and taken out. NOTHING WAITS FOR SIGNING.
+    - (c) ONE GUARD CHANGED WITH IT, read: the guard that looks for the place's families in a line now sets the town's
+      people's names aside first, as it already sets aside a renamed power's, so that a mark of a generation in a
+      person's name is not read as a word of the families. Accepted.
+    - (d) What the reader does not yet read is the five's: a tag in plain English after a name, a part before the
+      given name. They join as rows by the chair's later word.
+  - 3. THE GERMANIC-INSPIRED NAME FORMS, THE CHECK'S REPORT READ (`38fd594e9d77`): of 12 rows, 9 STAND, 1 STANDS THIN,
+    2 DO NOT STAND and are ruled in N-20 point 14. Beside them, on the check's reading of the chair's own rulings:
+    - (a) THE ONE NAME ALONE IN A TOWN AND ABOVE (N-18 point 3, AMENDED for this culture). The check finds the shares
+      fit that world's thirteenth century and are many for its later towns, where the tax lists give nearly every
+      person a byname. The profile's age is not one year, and the owner's word is that some bear one name. RULED: in a
+      Germanic-inspired town, ONE IN TEN of the faces of the land and of the low crafts; in a city or a metropolis,
+      ONE IN TWENTY. A thorp's, a hamlet's and a village's shares stand. The chair's choice within the check's
+      finding, a cell of the table, the owner's to move.
+    - (b) THE BISHOP (N-18 point 5, AMENDED for this culture). A quarter of the high bearing a noble house's form is
+      low for bishops, who were mostly of noble birth, by the check's two origins. RULED: OF THE BISHOP'S AND THE
+      ARCHBISHOP'S FACES, THREE IN FOUR BEAR A NOBLE HOUSE'S FORM; the commanders, the abbots and the rest of the high
+      keep the quarter. A see of that world was held by its noble families: the pairing the owner asked for holds.
+    - (c) THE MARK OF A GENERATION stands as tabled, thin by the check's own word: plain English, "the Younger" and
+      "the Elder".
+    - (d) Two ornamental names of a later age LEAVE EVERY POOL AND ARE MOVED TO NONE: a pool by trade never holds
+      them. The check names why, and the reason is enough.
+    - (e) FOR THE GIVEN NAMES' CURE, the cultures' lane's and not built now: one woman's name in today's list reads in
+      English as a mockery of a scolding wife, and nine given names are of an earlier age. Named in the check's
+      report; they join that unit's list.
+  - 4. THE STAPLE: STAPLE BUILD 6's STOP, RULED. Its measure (`d68da6bf4d82`, a file of its own beside STATE) is read:
+    with the withdrawn mill rows handed to the food writer, 51 of the 73 births whose food record moved return whole;
+    22 do not, and one band still falls. The two causes left are not the withheld house's own terms: an absent row
+    takes a draw it did not take before, so later draws shift and other houses come and go; and the prosperity
+    standing reads a shorter roster.
+    - (a) RULED: A HOUSE THE STAPLE WITHHOLDS TAKES ITS DRAWS AS BEFORE AND IS WITHDRAWN AFTER EVERY DRAW. THE RANDOM
+      STREAM DOES NOT MOVE. The seat's other reading, which would count the shifted houses as the cut's own rows, is
+      REFUSED: a band that falls because a grove was drawn away is not the cut's cause.
+    - (b) N-19 POINT 4 (d)'s PROOF STANDS AND IS SHARPENED: over the 1,245 births, the tree that withdraws against the
+      tree that withdraws nothing, THE ROSTER DIFFERS BY THE WITHDRAWN ROWS ALONE and by what those rows alone
+      carried; THE FOOD RECORD DIFFERS IN NOTHING, the stores too; THE PROSPERITY STANDING DIFFERS IN NOTHING. Red
+      first by that compare.
+    - (c) A TOWN IS NOT POORER FOR A HOUSE ITS STAPLE DOES NOT NEED: the standing reads what the food writer reads.
+      When the huller stands as a row of its own it is read as the mill was.
+    - (d) E-151's ACCEPTANCE OF THE EARLIER WITHDRAWAL'S RIPPLE IS AMENDED. That unit's proof compared no stores: by
+      the seat's measure it moved the stores in 83 of its 207 births and a standing with them, and neither was
+      measured or signed. It comes under the same rule and the same proof, in a commit of its own before the third
+      cut; what it moved returns. Every holder that moves back is named red, old beside new, in one table for the
+      chair, and nothing is pinned again until signed.
+    - (e) THE BAKERS: kept at the bread share by a draw on a stream of their own, never the main stream. A tie of
+      bread grain with another grain at the top keeps their chance whole. Accepted as the seat reads it.
+    - (f) ONE MEASURE WITH THE CUT: what the cascade drew on a withdrawn row. A house whose draw leaned on the mill or
+      the Bakers could stand where neither does; the seat lists such houses with their births and builds nothing for
+      them. The chair rules that table.
+  - 5. TWO TIME LABELS OF THE CHAIR'S, CORRECTED (rule 29). The messages N-20 cites as sent at 08:19 UTC were sent at
+    about 08:16 UTC, by a seat's own clock on arrival: their headings were not read from the clock. From this entry
+    each heading is read from `date -u` when written.
+  - 6. READ BY MESSAGE, NOT YET RULED. The six's houses: the Germanic-inspired (HOUSE NAMES MEASURE 4, `19981a3aeb32`:
+    27 new names, 13 of them the church's and the manor's words as proposals for the owner; 14 faces) and the
+    Latin-inspired (HOUSE NAMES MEASURE 5, `ec6dfadd1aea`: 19 new names, 9 faces; three earlier rulings judged wrong
+    or partly wrong). The six's worlds: the Celtic-inspired (CULTURES MEASURE 5, `1c6cc327da3a`, units M3-12 to M3-18)
+    and the Greek-inspired (CULTURES MEASURE 6, `9ce496b20`, units M4-11 to M4-17). Each is ruled from its own table
+    and sheet, and the owner is shown each culture's sheet.

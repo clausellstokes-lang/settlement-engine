@@ -1,0 +1,91 @@
+NAME FORMS BUILD 2: the start file (a builder seat of the nineteenth chair, the successor of NAME FORMS BUILD 1 BY
+POINTER: A PERSON'S NAME BY THEIR CULTURE'S OWN RULE: the table of forms, its maker and the town's rule, the
+Germanic-inspired rows first, then the five other European-inspired one culture a commit; written 08:46 UTC on
+2026-12-13)
+
+You are NAME FORMS BUILD 2, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/name-forms-build-2026-12-13`, which stands at the
+commit your seating message names (read your lane by name first; if its tip is not that commit, that is a STOP).
+Deepen a shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/name-forms-build-2026-12-13`, never forced, never with --no-verify, only from the repository's
+own checkout, where the hook runs, and NEVER AN EQUAL HEAD (N-20 point 8 (d)). Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you.
+
+YOU START FROM YOUR PREDECESSOR'S STATE AND FROM NOTHING ELSE OF ITS SESSION. Read, in this order: COMMON whole;
+`prompts/START-NAME-FORMS-BUILD-1.txt` on the record, which binds you word for word save where this file or a newer
+entry says otherwise (whose word the build is, its three rulings A to C, what is not changed, your files and the files
+that are not yours, a word you author is a proposal, the proof whole, what moves and what you do not sign, your line
+and your messages); this file; your lane's `docs/chair/2026-12-13/nineteenth/name-forms-build/STATE.md` whole, its
+RESUME PLAN last; of the chair's file on the record: N-18, N-19 point 8, N-20 points 2 to 6, 9 and 14, N-21, and every
+entry newer than this file that names your seat or your lane; NAME FORMS MEASURE 1's report as your predecessor's
+start file names it; and NAME FORMS CHECK 1's report for each culture before you build that culture (`git fetch origin
+lane/name-forms-check-2026-12-13`, then `git show
+FETCH_HEAD:docs/chair/2026-12-13/nineteenth/name-forms-check/REPORT.md`; merge nothing): where the check and the
+measure differ, ONLY THE CHAIR'S ENTRY DECIDES; a row the chair has not amended is built as the measure tables it.
+
+UNITS 1 TO 3 ARE BUILT AND ACCEPTED (N-21): the base; the measure; THE ONE READER OF A NAME'S PARTS
+(`src/data/people/nameParts.js` with the table's declarations in `src/data/people/nameForms.js`), which moved no
+stored string over the banked births. Nothing waits for signing.
+
+YOUR ORDER, each unit its own commit or commits, red first with a plant where it changes the product, the plant taken
+out and the file's sha256 shown equal.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: your lane read at the commit you were given; `npm ci`;
+   the three push gates (167, 1113, 0 errors); the reader's test (36 of 36) and the 21 readers' test files your
+   predecessor's STATE names, each with its figure; every red at your base by name; one line saying you hold your
+   seating message.
+
+2. UNIT 4, THE TABLE, THE MAKER AND THE TOWN'S RULE, WITH THE GERMANIC-INSPIRED ROWS AS ITS FIRST DATA, as your
+   predecessor's RESUME PLAN point 1 lays it out and its start file's point 4 orders it. The rulings that bind it,
+   each on the record:
+ (a) THE RANDOM STREAM DOES NOT MOVE (N-20 point 9 (c)): today's draws are spent exactly, and every further choice is
+    a keyed hash.
+ (b) A FIRST MENTION PRINTS THE WHOLE NAME AS STORED and takes the whole's possessive; the given name's possessive is
+    a later mention's alone (N-20 point 9 (a)). WHAT HOLDS FOR A NAME OF TODAY'S SHAPE HOLDS FOR EVERY NEW FORM, in
+    every reader of a whole name and in what a served page withholds (N-20 point 9 (b)): proved red first wherever a
+    form breaks a reader, BEFORE the rows are offered; its particulars for a served page are by message alone and in
+    no file.
+ (c) THE HOUSE'S NAME IS ONE POWER'S (N-20 point 6 (b)). THE TABLE'S THREE COLUMNS from its first row (N-20 point 6
+    (c) and 4 (d)): what a spouse and kin share; which part a later mention prints; whether a part stands before the
+    given name.
+ (d) THE LAND AND THE LOW CRAFTS, and THE GUARD'S LISTS, as data (N-20 point 9 (d) and (e)).
+ (e) THE GERMANIC-INSPIRED ROWS AS AMENDED: the sovereign and the woman's "-in" (N-20 point 14 (a) to (c)); the one
+    name alone in a town and above, and the bishop's share (N-21). "Goldstein" and "Rosenfeld" leave EVERY pool and
+    are moved to none: a pool by trade never holds them.
+ (f) THE AUTHORED WORDS (about seventy trade names, the seats' and the origins' rule) go to the chair in ONE table
+    with the culture's push, each searched for a modern derogatory sense first; STATE says how. It is no gate.
+ (g) WHAT MOVES IS NAMED, NEVER SIGNED BY YOU: the generator's golden master, the goal hashes, the dossier's prose
+    manifest and the pins of a born name, each red by file with its count, old beside new for ten people of each tier,
+    in your push message and in STATE under FOR THE CHAIR'S SIGNING. You do not wait on a signing: go on.
+
+3. UNIT 5, THE FIVE OTHERS, ONE CULTURE A COMMIT, in this order: Norse-, Celtic-, Slavic-, Latin-, Greek-inspired,
+   each as the measure words it and N-18 and N-19 amend it, AND AS THE CHECK'S FINDS ARE RULED: before each culture,
+   read the chair's newest entry for it. A culture the check has not yet read is built as tabled; an amended row is a
+   commit of its own afterwards. No culture waits.
+
+4. UNIT 6, kin, the successor and the stand-in, the blend, each a commit, after the six.
+
+5. NOT YOURS, AND NOT YET: the five other cultures' rows (the East-Asian-, the South-Asian-, the Mesoamerican-, the
+   Arabic- and the Steppe-inspired) join your table as data only by the chair's later word, after the six; build
+   nothing that would stop them: the family name first, a part before the given name, a tag in plain English after it,
+   a wife who never bears her husband's name. The given names' cure (a name that reads as a mockery, a name of another
+   age) is the cultures' lane's: list what you meet in STATE under FOR THE CULTURES' LANE and write none of it.
+
+BESIDE YOU, none of it yours: SOUTH ASIAN BUILD 3, the cultures' builder, who writes `src/data/namingData.js` and
+`src/data/faceHonorifics.js`; NAMES BUILD 2 (a house's name); STAPLE BUILD 6, ENGINE STEP 9, TABS BUILD 2 and
+SERVER-VEIL 24 on lanes of their own; the readers, NAME FORMS CHECK 1 among them, on branches of their own, which
+change no source.
+
+YOUR LINE IS READ BOTH WAYS: 350,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to
+you, whichever comes first. Before each unit, add its estimate to your figure; if the unit would cross the line, close
+first with a RESUME PLAN that names it. UNIT 4 IS LARGE: cut it into commits that each close whole (the table and its
+maker with no caller; the draw's wiring; the town's rule; the Germanic-inspired rows), and say the cut in your first
+message. Close whole commits only. One heavy run at a time; while a long run goes in the background, keep your turn. A
+MESSAGE OF YOURS THAT ASKS THE CHAIR'S WORD AS A GATE ENDS YOUR TURN ONCE SENT. YOUR MESSAGES, each at most 300 words
+and one table: the first; a STOP at once; a proposal of words; one line at each push; the close. End each with one
+line, `context, by my estimate: <figure>`. Your close: `NAME FORMS BUILD 2 BUILT <sha>` (which units are pushed) or
+`NAME FORMS BUILD 2 STOP <where>`, with the remote equal to the head and nothing unpushed. Your STATE is your
+predecessor's file, carried on under a heading of your own; it ends with a RESUME PLAN from which a successor starts
+alone. Every time you write comes from `date -u`.
