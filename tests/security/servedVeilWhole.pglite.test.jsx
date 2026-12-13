@@ -1260,3 +1260,21 @@ describe('H5b, the house and the power: no field of a served record carries a fo
     expect(out.pointers.b[1], 'a string that is not the whole id stands').toBe(`${house.id} `);
   }, 600_000);
 });
+
+describe('H3: the chain\'s key of a card is the page\'s (G2\'s arm, widened)', () => {
+  it('H3, the arm widened: a key the page reads as no text, then a word, and an empty id alone: the power kind\'s card id on the chain is the page\'s, at each ordered pair of the keys it reads', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    // the power kind's keys, as the page's id reads them (galleryVeil.js :: CARD_KINDS.faction.idOf)
+    const keys = ['faction', 'name', 'id'];
+    const raws = ['{"category":"civic","id":""}'];
+    for (const first of keys) {
+      for (const then of keys.filter((k) => k !== first)) {
+        for (const none of ['""', 'true', 'false', '["A","B"]']) raws.push(`{"category":"civic","${first}":${none},"${then}":"Ember"}`);
+      }
+    }
+    for (const raw of raws) {
+      expect(await sql('select public._gallery_veil_card_id($1, $2::jsonb) as r', ['faction', raw]), `faction ${raw}`).toBe(CARD_KINDS.faction.idOf(JSON.parse(raw)));
+    }
+    expect(raws.length, 'the cases').toBe(25);
+  }, 600_000);
+});

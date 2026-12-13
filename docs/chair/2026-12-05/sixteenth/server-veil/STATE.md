@@ -3067,5 +3067,15 @@ FOR THE OWNER'S TABLE (the proofs take it whole): `_gallery_unseen_capture_ids` 
 new.
 THE PROOFS (N-84 point 1 (b)): the hash run, the cost row beside its pin and the owner's table: the sections that follow.
 
-## H3 (N-78 point 2 (b), N-84 point 1 (c))
-The first kind's cure moves no line of the chain. The second cure moves the chain's file, so H3's arm is widened with it.
+## H3: THE ARM WIDENED, BUILT (its own commit, an arm alone; N-78 point 2 (b), N-84 point 1 (c); written 2026-12-13 21:47 UTC; CONFIRMED)
+THE GUARANTEE (D5's, as ruled; G2's arm): the chain's key of a card is the page's. NO CHANGE OF THE PRODUCT in this commit: H5b's
+second cure moved the chain's file, so the arm is widened with it, as ruled.
+THE ROW: the seventh reader's H3: the G2 arm's values of its class did not hold the kinds the page reads as no text. NOTHING IS
+SERVED (the reader's word); the arm, widened, is green at the tip with no plant.
+THE ARM (`tests/security/servedVeilWhole.pglite.test.jsx`, the block 'H3: ...', new), run by name with G2's, F2's and D5's arms:
+- 'H3, the arm widened: ...': the power kind's keys as the page's id reads them, each ordered pair, four values the page reads as no
+  text, and an empty id alone: 25 cases, the chain's card id against the page's. Green at beec851fa.
+PLANTS, each made again here from the reader's four, each alone, run on the four arms by name: Z2, Z3, Z4, Z5, each 1 red (the H3
+arm), G2's, F2's and D5's arms green under each, as the reader read them. Restored: 217 sha256
+e52473f0b33b5aa252498ca8b0bb71e8e23ba72f28e7dcc09bdf8b62cf0ab5c3, equal before and after each.
+TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its end). No existing case, title or assertion changed.
