@@ -46,27 +46,36 @@ export const DEFECTS = {
     ...[24, 28, 29].map((i) => ['settlementPrefixes', i, 'a second spelling of a half the list holds']),
     ['settlementSuffixes', 15, 'an English spelling of the language\'s own half'],
   ],
-  // THE CELTIC AND GERMANIC TABLES, read by hand in this seat's slur pass and NOT YET RUN OR CHECKED AGAINST THE BIRTHS:
-  // a successor reads each entry again before it counts. The slur (celtic.maleNames 51) is in neither table.
+  // THE CELTIC TABLE, read by hand in CULTURES MEASURE 3's slur pass, then CHECKED ENTRY BY ENTRY against `namingData.js`
+  // by CULTURES MEASURE 5 before it counted (its report's Celtic section names each change): out, femaleNames 1 and 51 (a
+  // goddess's name that the women of that world also bore); in, maleNames 13 (beside 32), 5, 8, 26 and 53 (misspelt as
+  // well), femaleNames 30 (beside 10), 32 (beside 12), 13, 0, 18 and 35, the surnames of another world, and suffix 20
+  // (Scots). THE RULED CELL (maleNames 51, N-18 point 6) is counted by its slot alone: its word is printed nowhere.
   celtic: [
+    ['maleNames', 51, 'the ruled cell of N-18 point 6, by its slot alone'],
     ...[31, 77].map((i) => ['maleNames', i, 'a god\'s or a mythic being\'s name']),
     ...[25, 53].map((i) => ['maleNames', i, 'reads as one famous person']),
     ...[54, 55, 63, 84].map((i) => ['maleNames', i, 'another world\'s name']),
     ...[62, 90].map((i) => ['maleNames', i, 'a word for an office, a class or an epithet']),
     ['maleNames', 85, 'a people\'s, a nation\'s or a site\'s name'],
     ['maleNames', 58, 'on the wrong sex\'s list'],
-    ...[36, 38, 41, 65, 88].map((i) => ['maleNames', i, 'a second spelling of a name the list holds']),
-    ...[7, 9, 40, 48, 50, 74, 0, 14].map((i) => ['maleNames', i, 'a modern name, or a surname as a given name']),
-    ...[75, 76, 68].map((i) => ['maleNames', i, 'truncated, misspelt or no name']),
-    ...[1, 51, 52, 53, 60, 66, 46, 50, 69, 70, 76, 67].map((i) => ['femaleNames', i, 'a god\'s or a mythic being\'s name']),
+    ...[36, 38, 41, 65, 88, 13].map((i) => ['maleNames', i, 'a second spelling of a name the list holds']),
+    ...[7, 9, 40, 48, 50, 74, 0, 14, 5, 8, 26].map((i) => ['maleNames', i, 'a modern name, or a surname as a given name']),
+    ...[75, 76, 68, 53].map((i) => ['maleNames', i, 'truncated, misspelt or no name']),
+    ...[52, 53, 60, 66, 46, 50, 69, 70, 76, 67, 13].map((i) => ['femaleNames', i, 'a god\'s or a mythic being\'s name']),
     ...[68, 71, 8].map((i) => ['femaleNames', i, 'another world\'s name']),
     ...[58, 79, 64, 61].map((i) => ['femaleNames', i, 'a word, not a name']),
     ...[19, 55, 56, 77].map((i) => ['femaleNames', i, 'a people\'s, a nation\'s or a site\'s name']),
     ...[73, 75, 71].map((i) => ['femaleNames', i, 'on the wrong sex\'s list']),
-    ...[36, 41, 57, 74, 78, 66].map((i) => ['femaleNames', i, 'a second spelling of a name the list holds']),
-    ...[4, 9, 34, 5, 63].map((i) => ['femaleNames', i, 'a modern name']),
+    ...[36, 41, 57, 74, 78, 66, 30, 32].map((i) => ['femaleNames', i, 'a second spelling of a name the list holds']),
+    ...[4, 9, 34, 5, 63, 0, 18, 35].map((i) => ['femaleNames', i, 'a modern name']),
+    ...[2, 3, 4, 21, 31, 48, 49, 51, 52, 74, 81, 82, 84, 86, 87].map((i) => ['surnames', i, 'another world\'s surname (Norman, English or Lowland Scots)']),
+    // THE AGE (not a defect kind of N-12 point 5 (h), a count for question (2)): a Christian name, a devotional compound or a
+    // saint's, in a world the profile keeps before the church. An entry here may carry a defect kind above as well.
+    ...[67, 83, 89, 70, 13, 32, 50, 74, 48, 16].map((i) => ['maleNames', i, 'THE AGE: a Christian name (a devotional compound or a saint\'s)']),
+    ...[9, 4, 35, 63, 20, 14].map((i) => ['femaleNames', i, 'THE AGE: a Christian name (a devotional compound or a saint\'s)']),
     ...[19, 20].map((i) => ['settlementPrefixes', i, 'a second spelling of a half the list holds']),
-    ...[0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29].map((i) => ['settlementSuffixes', i, 'an English or a Norse half, not the language\'s own']),
+    ...[0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].map((i) => ['settlementSuffixes', i, 'an English, a Scots or a Norse half, not the language\'s own']),
   ],
   germanic: [
     ['maleNames', 20, 'another world\'s name'],
@@ -96,8 +105,12 @@ for (const row of seeds) {
     const words = String(npc.name || '').split(/\s+/).filter(Boolean); if (!words.length) continue; people += 1;
     for (const [list, i, kind] of table) {
       const entry = D[list]?.[i];
-      if ((list === 'maleNames' || list === 'femaleNames') && words[0] === entry) add(`${kind}|${list}[${i}] ${entry}`, row.seed);
-      if (list === 'surnames' && words.length > 1 && words[words.length - 1] === entry) add(`${kind}|${list}[${i}] ${entry}`, row.seed);
+      // CULTURES MEASURE 5: a given name of two words ("Bé Bhinn") is matched by the name's start; the ruled cell is shown
+      // by its slot alone. Neither touches a table of one-word entries, so the Norse figures are unchanged.
+      const given = words[0] === entry || (String(entry).includes(' ') && String(npc.name).startsWith(`${entry} `));
+      const shown = culture === 'celtic' && list === 'maleNames' && i === 51 ? '(its word is printed nowhere)' : entry;
+      if ((list === 'maleNames' || list === 'femaleNames') && given) add(`${kind}|${list}[${i}] ${shown}`, row.seed);
+      if (list === 'surnames' && words.length > 1 && words[words.length - 1] === entry) add(`${kind}|${list}[${i}] ${shown}`, row.seed);
     }
   }
   const name = String(town.name || '');

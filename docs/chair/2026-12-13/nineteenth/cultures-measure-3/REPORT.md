@@ -443,3 +443,320 @@ From the repository root, scratch outside the repository (`<s>`), in this order:
    count of its section (`cm3-count.mjs` three times, `cm3-naming.mjs`, `am-leaks.mjs --culture=norse --cluster`,
    `sa-bias-reach.mjs`), each to a file in `<s>`; the names reader's `cn-table.mjs` and `cn-lines.mjs` ran from a
    read-only worktree of `7c979411d8` (its STATE's resume plan, items 1 and 2).
+
+# CULTURES MEASURE 5: THE CELTIC-INSPIRED, THE GERMANIC-INSPIRED AND THE MONASTERY'S FAMILY
+
+A reader seat of the nineteenth chair, the successor of CULTURES MEASURE 3 on this lane. It changes no source and no test,
+and it tables no house's name (its start file, item 1). Base: `e3495247151df86284dbe8c5741c7f4466deeb67` (CULTURES MEASURE
+3's close, read by name at seating, equal letter for letter to this checkout); the product's source is the base's as above.
+The cultures' lane is read at `eff5c5af3e024522475a0e520ac5d57cc2eb8263` (SOUTH ASIAN BUILD 3's names' seam) and the names
+reader's closed lane at `7c979411d8ce4ba8792bd075447bbe48ecc19106`, each by a read-only worktree outside this tree, never
+merged or picked. Nothing of the sections above is changed; a line of them judged wrong is answered here, by name. Every
+figure names its tool; the Celtic section's command lines are in `tools/cm3-celtic-counts.sh`.
+
+**THE RENDER AGAIN, AND THE MEASURE THAT COULD REFUTE IT.** The appendix's steps 1 to 7 at this base: the scan's 720 births
+(norse 58, celtic 61, germanic 69), the plan's 386 rows, the render 386 of 386 with every worker exit 0 (08:16 UTC). Then
+`cm3-gate.mjs` with the leaf read at the cultures' lane's newer tip: 386 towns born again and equal to their render, 7,783
+family lines; and `cm3-gate-read.mjs` with `cm3-gate-verdicts.mjs`: EVERY NORSE AND CELTIC FIGURE OF THE GATE'S TABLES
+ABOVE IS EQUAL, CELL FOR CELL, at `eff5c5af3e02` beside `911bc459f6` (the Celtic 2,589 lines in 125 towns; reached 1,269
+in 123; the own twin 336 in 68; the head monk's 179 in 30; the druid's kept 159 in 23; U1c's 341 in 93). So the render
+reproduces, and the names' seam moves no printed line of these cultures, as its builder's proof says for its own births.
+
+## THE ONE TABLE (CULTURES MEASURE 5)
+
+| culture, question | answer, by its tool |
+|---|---|
+| CELTIC, its renamed families | Sacred enclosure: the gate's lines (the temple's twins wrong here, M3-3). Great and Grand sanctuary: the cathedral rungs (19 towns); the spire and the bells withheld. Great burial grounds: the charnel house in 23 towns (179 lines); its ossuary service WITHHELD here too. School of arms: gladiators 18 towns (332 lines), the lanista 14 (100). Great arena: the raw key in 13 towns, the arena's words 38. Druid Circle (3) and Bardic college (26) stand, its own. The names reader's table and N-12 differ in three cells, as in the Norse. |
+| CELTIC (1) parity and leaks | PARITY: given 94 and 80, surnames 88, halves 30 and 30; 5 office families, 4 honorific keys, 4 keywords (one dead). LEAKS over 127: the church 125 towns (the gate's), the monastery 31, the castellan 30, the manor 22 with its mill law 19, serfs 6, the elected reeve 3, aldermen 4, a burgomaster 4, the ducal government 2, a merchant senate 6; the vintner's grapes 38; Rome's arena (gladiators 18, the lanista 14); the charnel house 23; another world's names 149 people and 513 surnames. |
+| CELTIC (2) coherence | Prints widely: the assembly 78 towns, kin 127, groves 78, fairs 96, the Bardic college 26, hospitality 83, herds 55, metalwork 75, dairy 57, foraging 59, fish 79, feasts 106. NEVER, 0 of 127: a feasting hall, a hill fort, a holy well, a household observance, a war band or retinue, oats as food, the first foodways line. THE WAR BAND LINE is stored in 74 towns and prints in none. THE AGE: the profile's older world; the list pulls to the medieval Gaelic annals and to modern names (278 people bear a Christian name). `livestock` is a dead keyword. |
+| CELTIC (3) offices and honorifics | Welsh, Gaulish and English words beside mostly Irish names. Print: Druid 27 towns, Archdruid 3, King or Queen 4, Chieftain 1; Maer, Pencenedl, Vergobret, Penteulu and High King 0 of 127. Defects: "Vergobret" another world's and age's; "Chieftain" both the headman's and the town's sovereign's. |
+| CELTIC (4) the naming lists | No new slur; the ruled cell (N-18 point 6) is borne by 23 people in 19 towns. Over 3,443 people: Norman, English or Lowland Scots surnames 513 in 94 towns; second spellings 296; gods and mythic beings 265; modern names 359; another world's 149; peoples and sites 101; misspelt or no name 91; words 79; the wrong sex 77. Town halves: 28 of 30 suffixes English, Scots or Norse, in 120 of 127 town names. |
+| CELTIC (5) food and drink | True: dairy, the meat line (42 towns), foraging, fish, ale, mead, wine as an import (65). Sits wrong: the vintner and its grapes (38 towns), the manor's mill law (19). Never: oats as food, the first foodways line. |
+| CELTIC (6), (7) | Shared as in the Norse, with the card's war band line its own data. PICTURES: `r2s-mass_migration-metropolis-3` (metropolis) and `r2r-city-59` (city). |
+| CELTIC (8) the units | M3-12 to M3-18 below; M3-3 stands as measured. |
+| GERMANIC (1) to (8) | Not yet read: the next section. |
+| THE MONASTERY IN THE THREE WORLDS THAT KEPT NO MONKS | Not yet read. |
+
+## CELTIC-INSPIRED (`celtic`), READ WHOLE
+
+The profile (`src/data/cultureProfiles.js:144-185`): "Kin districts and open assemblies, with pasture and earthworks around
+them." The naming list (`src/data/namingData.js:809-1173`), described there as "Irish/Welsh/Scottish influenced". Over 127
+births (banked 61, `ce1r-` 42, `ce1s-` 24). Counts by `cm3-count.mjs` unless named; the commands are in
+`tools/cm3-celtic-counts.sh`.
+
+### THE RENAMED FAMILIES (N-11 point 5 (e); N-12 point 4's table)
+
+Today the door's table holds the "Druid Circle" row alone (`src/data/houseNamesByCulture.js` at the cultures' lane's tip),
+so no Celtic house prints its ruled name yet: each family is read as the lines that would print beside it. The catalogue's
+lines by `cn-lines.mjs` (the names reader's, on its committed table): lines read, with the old word, of those twinned.
+- **Sacred enclosure (the parish church and its rungs).** A rung prints in 123 towns (607 lines; "Houses of worship" 281,
+  "Access to a house of worship" 174). The catalogue's lines: 67 read, 10 with the old word, 1 twinned (tags and service
+  lines). Every other line is the gate's: the temple's twins read wrong here and take a twin of their own (336 lines in 68
+  towns, M3-3), and the head monk's (179 in 30) wait on the monastery's question.
+- **Great sanctuary and Grand sanctuary (the cathedral rungs).** 19 towns (76 lines: "Grand temple" 52, "Great temple"
+  24). The catalogue's lines: 28 read, 8 with the old word, 6 twinned. The gate's cathedral family: the own twin 17 towns
+  and 26 lines, SERVES 10 and 20, U1c 11 and 12, the monastery 11 and 11. The spire and the bells stay WITHHELD, as the
+  report above proposes ("a spire and a bell are the church's own").
+- **Great burial grounds (Burial grounds and charnel house).** 23 towns, 179 lines: the raw key "Burial grounds and charnel
+  house" 60, the service "Lifting and ossuary" 36, the descriptions. The catalogue's lines: 13 read, 5 with the old word,
+  none twinned. A bone house, where old bones are lifted to make room, is the medieval church's practice; this world buries
+  in its enclosures and mounds. The description takes the great burial grounds' words; THE OSSUARY SERVICE IS WITHHELD HERE
+  AS IN THE NORSE. I answer the Norse paragraph above by name: where it says the service row stands "for the Latin-, Greek-
+  and Celtic-inspired", for the Celtic-inspired the service is withheld; the house's renaming stands.
+- **School of arms (Gladiatorial school).** The house in 14 towns (43 lines); the gladiator in 18 (332 lines: "Gladiatorial
+  combat" 51, "Gladiatorial school" 43); the lanista in 14 (100). The catalogue's lines: 18 read, 10 with the old word. The
+  Norse twins serve here ("Combat for the crowd", "Arms training", "fighters"; the face "the master of arms"). The row stands.
+- **Great arena (Colosseum/arena).** The raw key prints itself in 13 towns (35 lines); the arena's words stand in 38 (257
+  lines, "Gambling & Arena" 34, a service row that reads true). The catalogue's lines: 11 read, 5 with the old word. The
+  service "Sporting events" ("Athletics, chariot races, and team competitions.", `institutionServices.js:877`, 12 towns)
+  reads true here: races and team games at the seasonal fair.
+- **The Druid Circle (3 towns, 10 lines) and the Bardic college (26 towns, 106 lines)**, its own by N-12's table: their
+  lines stand, and the druid's 159 lines are kept by the second predicate (N-19 point 6 (a)).
+- **WHERE THE NAMES READER'S TABLE AND N-12 DIFFER, Celtic cells**: the Rookery (proposed "Message loft"; N-12 (d) keeps
+  "Rookery" in the six), its boss's face (proposed "the loft boss"; kept), the doge's face (proposed "the first citizen";
+  N-12 rules no Celtic cell). Every other Celtic cell agrees. N-12 rules.
+
+### (1) PARITY AND LEAKS
+
+PARITY: 17 profile lines, three with a declared need (sacred 2 a temple; defence 2 a militia; social 1 a court). On the
+card, towns that print each: built form 25 and 37; civic 35 and 27; exchange 36 and 26; foodways 0 and 1; sacred 31 and 31;
+defence 24 and 0; social 25 and 33; architecture 37, 42 and 48. The card prints no raw row in a thorp, a hamlet or a
+village (`cultureOnPage.js`, its ruling (ii)): 65 of the 127 are such. Names (`namingData.js`): given 94 and 80, surnames 88,
+town halves 30 and 30. Office table 5 families; honorifics 4 keys; keywords 4, three reaching one catalogue name each
+(`sa-bias-reach.mjs`), `livestock` none. The Norse-inspired, beside it: given 100 and 86, surnames 67, 6 office families, 5
+honorific keys, 5 keywords.
+
+THE FAMILIES OF LEAK, AND WHY, as for the Norse: a thing of another of the six's worlds or of a later age. Bread (oat or
+barley bread), the mill (the early Irish world had its water mills), ale, dairy and the meat line are this world's own and
+are not counted. The druid is its own. Counted (`--outside-profile`):
+
+| family (why) | towns | printed lines | the writers |
+|---|---|---|---|
+| the church (a Christian world's) | 125 | 2,589 family lines | the gate's measure |
+| the monastery (no monks in this world) | 31 | 619 | the gate's measure |
+| the castellan (a castle's keeper, a later age) | 30 | 153 | U3's estate words |
+| the manor; its mill law, in any wording | 22; 19 | 44; 38 | U3; the law with U6 |
+| serfs; the elected reeve; aldermen; a burgomaster; the ducal government | 6; 3; 4; 4; 2 | 24; 95; 43; 45; 4 | U3 (C-3) |
+| a merchant senate (Rome's word, or Venice's) | 6 | 315 | `rulingStructure.js:195, 250, 364`; no earlier reader's report on this branch names it |
+| the vintner, vineyards and grapes (no grapes grew there) | 38 | 656 | the Vintner's house and the goods |
+| Rome's arena: gladiators; the lanista; the colosseum's words | 18; 14; 38 | 332; 100; 257 | the renamed families above |
+| the charnel house | 23 | 179 | the renamed families above |
+| another world's personal names: given; surnames | 65; 94 | 149 people; 513 people | `cm3-naming.mjs` |
+| another culture's titles (Jarl, Godi, Khan, Emir, Sheikh, Sultan) | 0 | 0 | |
+| a later age: guns, clocks, newspapers | 0 | 0 | |
+
+Wine itself (65 towns, 538 lines: "Table wine" 90, "Wine wholesale" 61) is not counted as a leak: the early Irish world
+imported wine from Gaul, and the profile's government demand row names it so ("Fine wine from southern trade"). The vine is.
+
+### (2) COHERENCE
+
+WHAT THE PROFILE PROMISES, counted outside its own sentences: the assembly 78 towns (519 lines; "built around kin districts
+and an assembly ground" 62), kin 127 (a culture line), groves 78 (the land's "Ancient Grove", a resource drawn by the
+ground, `resourceData.js:139`, 71 towns; the Elder Grove Council 18), fairs 96 ("Major annual fairs" 30 towns), poets (the
+Bardic college 26), judges ("Judge crimes", 49), hospitality 83 (a service group), herds 55, metalwork 75, dairy 57,
+foraging 59, fish 79, preserves 95, feasts 106, ale 74, mead 16, earthworks 26 ("Palisade or earthworks"), fosterage 17 (one
+hook, "the household's foster-son"), carved stones and markers 33 (57 lines; a hook of moved boundary stones the commonest). NEVER, 0 of 127 each: a feasting or kin hall, a
+hill fort or ring fort, a holy well, a household observance, a war band or a retinue (outside the card), oats as food (3
+towns print oats as a horse's fodder), learned keepers (3 towns print "learned men and their researches", a scholars'
+house). The card: the first foodways line ("Oats or barley, dairy, cattle products ...") in 0 of 127, as in the Norse; the
+second in 1.
+
+THE WAR BAND LINE ("War bands and kin levies assemble around a smaller retinue of experienced fighters", defence 2, which
+needs a militia), by `cm3-card-fields.mjs`: stored in 74 of 127 towns, printed in none. 36 of them are small places, where
+the card prints no raw row. The other 38 are towns and above, and none holds a militia: in these births every militia (12
+towns) stands in a small place. 25 of the 38 hold a garrison, 13 no force at all. So the profile's war bands can never print
+in this corpus; read as "a force keeps the arms" (the registered word of `registeredWords.js:613`, a garrison or a militia),
+the line would print in 25 towns (M3-17).
+
+THE AGE. The profile (kin districts and assemblies, sacred enclosures, groves and learned keepers, poets and judges,
+fosterage, ditches and banks, war bands), the ruled names (a sacred enclosure, great and grand sanctuaries, great burial
+grounds, a school of arms, a great arena; the Druid Circle and the Bardic college its own), the druid as priest, and the
+demand rows (torcs, chariot fittings, votive bronze, mistletoe) evoke together an older world than the medieval: Iron Age
+Britain and Ireland and the pre-Christian heroic age of the Irish sagas. The naming list pulls three ways from it: the sagas'
+and the mythological cycle's own names (Nuada, Amergin, Scáthach, Ériu); the Christian Gaelic names of the medieval annals
+(Maolmhuire, Giollachríost, Muirchertach, Toirdelbach), with saints' names (278 people in 79 towns bear a Christian name,
+a devotional compound or a saint's, `cm3-naming.mjs`'s count for THE AGE); and later and modern names with Norman, English
+and Lowland Scots surnames. The church, the monastery, the castellan, the manor, the vine and Rome's arena pull further.
+By N-15 point 4 (d) I say so: the profile evokes the older world, and its medieval heir is the Gaelic world of the annals,
+the age the chair's ruling on a person's name already follows (N-18 point 5 (f)). That heir was a Christian and a monastic
+world: so a town read as the heir keeps the profile's kin, assemblies, poets and judges, and the druid and the sacred
+enclosure read as the older world's survivals. MY READING FOR THE TOWN: the profile's older world, its houses and lines as
+ruled; the names' devotional compounds stay by N-19 point 8 (f) (a compound that holds a god's name stays). The pull is
+named for the chair; nothing here rules it.
+
+THE KEYWORDS (`sa-bias-reach.mjs`; the houses' print by `cm3-count.mjs`): `grove` leans to the Elder Grove Council (18
+towns; true, the druids' council) and not to the village's Druid Circle (3 towns), whose name holds no "grove"; `bard` to
+the Bardic college (26 towns; true); `earthwork` to "Palisade or earthworks" (26 towns print the earthworks' words; true);
+`livestock` reaches no catalogue name: DEAD.
+
+THE ESTATE'S AND THE LAW'S WORDS: the profile's kin groups, oaths, learned mediators and an assembly, under leaders whose
+standing is hospitality, judgment and alliance, against the castellan (30 towns), the manor (22) and its mill law (19), the
+founders' "escaped serfs" (6), the elected reeve (3), aldermen (4), the burgomaster (4), the ducal government (2) and a
+merchant senate in 6 metropolises: each another world's. All but the senate are U3's writers already.
+
+THE DEMAND ROWS (`src/generators/demandProfile.js:16-99`, the Celtic rows), read whole: government "Gold and silver
+torcs", "Fine wine from southern trade", "Rare dyes and pigments"; economy "Bronze fittings and tools", "Quality wool
+cloth", "Tin from western mines"; military "Chariot fittings and iron" (10 towns), "Grain and dried meat", "Quality
+horses"; religious "Bronze for votive offerings" (18 towns), "Mistletoe and sacred herbs" (2), "Fine gold wire"; magic
+"Druidic herbs and oak bark", "Silver wire for wards", "Rare mistletoe and bark"; criminal "Stolen bronze work" (2 towns),
+"Undeclared cattle", "Forged clan markers". The rows not named with a count print in 47 towns (108 lines); the southern
+wine 0. EVERY ROW READS
+TRUE: none is a people's stock image or a later age's word. The chariot is the heroic age's, the profile's older world; the
+cattle are this world's wealth; the mistletoe is the druid's own in the one ancient account of their rites (Pliny the
+Elder, "Natural History", book 16; RECALLED, not read this session), and it stands in two rows, a repetition and no defect.
+
+### (3) THE OFFICES AND THE HONORIFICS
+
+`cultureOfficeTitles.js:152-158`: the sovereign "Chieftain" (town), "King" or "Queen" (city), "High King" or "High Queen"
+(metropolis); the appointed "Maer" (thorp to town, the king's officer); the headman "Pencenedl" (thorp, hamlet: the head of
+a kindred) and "Chieftain" (village, town); the council's first "Vergobret" (town and up); the military "Penteulu" (village
+and up, the captain of the war band). The honorifics' Celtic overlay (`faceHonorifics.js:283-288`): the headman
+"Chieftain"; the priest, the elder priest and the high priest "Druid". WHOSE WORDS: Welsh (Maer, Pencenedl, Penteulu),
+Gaulish (Vergobret), English (Chieftain, King, High King) and the druid's, beside names mostly Irish with Scottish and some
+Welsh. The Welsh words sit in the list's own blended world; the Gaulish one does not. None is a living faith's title: the
+druid's are this world's own, ruled so (N-19 point 6 (a)), and a word every table of players knows.
+
+PRINT TODAY: Druid 27 towns (68 lines, "Druid Circle" 10 of them), Archdruid 3 (22), King or Queen 4 (8), Chieftain 1 (2);
+Maer, Pencenedl, Vergobret, Penteulu and High King 0 of 127. DEFECTS. Of the second kind: "Vergobret", a Gaulish
+magistrate's title of the first century BC, another language's world and another age than the people's names; its cell is
+struck and falls back to today's title, by the table's own law. Of the third kind: "Chieftain" is the headman's word at a
+village and a town and the town's sovereign's as well: one word for an office and the office above it. Cured by raising the
+sovereign's word (N-12 point 5 (e)): the town's sovereign "King" and "Queen", the king of one people, as early Ireland had
+very many (RECALLED: F. J. Byrne, "Irish Kings and High-Kings", 1973; Fergus Kelly, "A Guide to Early Irish Law", 1988).
+THE LIST'S LATENT TITLES (`namingData.js` `celtic.titles`, 0 of 127 print): the lord "Laird" (the Lowland Scots word of a
+later age), the inquisitor "Witchfinder" (seventeenth-century England), the tax collector "Taxman" (modern), and the
+archmage "Archdruid" (a wizard's rank in the druid's own word, beside the druid's archdruid: one word for two faces).
+THE OFFICE REGISTER, in words alone (the eight houses' labels are the houses' reader's, by my start file): the headman
+"Chieftain" from a village up and "Pencenedl" below it; the sovereign "King" from a town up and "High King" at the
+metropolis; the appointed "Maer"; the military "Penteulu"; the council's first as today.
+
+### (4) THE NAMING LISTS (N-12 point 5 (h))
+
+No slur beside the one ruled (N-18 point 6), whose cell is borne by 23 people in 19 towns of these births, counted by its
+slot and written nowhere. MY PREDECESSOR'S CELTIC TABLE, CHECKED ENTRY BY ENTRY before it counted (`cm3-naming.mjs`): two
+entries out (female 1 Brigid and 51 Áine, each a goddess's name that the women of that world also bore, as the annals show);
+entries in (male 13 Patrick beside 32 Pádraig, 5 Gareth, 8 Keir, 26 Hamish, 53 Vortigen as misspelt as well; female 10 and
+30 Maeve and Meadhbh, 12 and 32 Orla and Orlaith, 13 Rhiannon, 0 Aisling, 18 Cara, 35 Treasa; fifteen surnames of another
+world; suffix 20 "burn"); the two-word "Bé Bhinn" now matched. Over 3,443 people:
+
+| kind | people | towns | entries (list and index) |
+|---|---|---|---|
+| another world's surname (Norman, English, Lowland Scots) | 513 | 94 | surnames 2, 3, 4, 21, 31, 48, 49, 51, 52, 74, 81, 82, 84, 86, 87 (Fitzgerald, Burke, Walsh, Jordan, Clifford, Power, Roche, Sweetman, Thornton, Chisholm, Grant, Hay, Johnston, Livingstone, Menzies) |
+| a second spelling of a name the list holds | 296 | 81 | male 13, 36, 38, 41, 65, 88; female 30, 32, 36, 41, 57, 66, 74, 78 |
+| a god's or a mythic being's name | 265 | 77 | male 31, 77 (Nuada, Amergin); female 13, 46, 50, 52, 53, 60, 66, 67, 69, 70, 76 (Rhiannon, Tailte, Tlachtga, Banbh, Cesair, Morrigan, Tailtiu, Uathach, Clíodhna, Fuamnach, Scáthach) |
+| a modern name, or a surname as a given name: men; women | 198; 161 | 72; 67 | male 0, 5, 7, 8, 9, 14, 26, 40, 48, 50, 74; female 0, 4, 5, 9, 18, 34, 35, 63 |
+| another world's name | 149 | 65 | male 54, 55, 63, 84 (Wulfric, Yves, Hector, Háken); female 8, 68, 71 (Isolde, Vénus, Liber) |
+| a people's, a nation's or a site's name | 101 | 47 | male 85 (Laighen); female 19, 55, 56, 77 (Erin, Ériu, Fódla, Teamhair) |
+| truncated, misspelt or no name | 91 | 48 | male 53, 68, 75, 76 (Vortigen, Niamhan, Veradach, Waitling) |
+| a word, not a name | 79 | 45 | female 58, 61, 64, 79 (Inghean, Nóinín, Réalt, Cnoc) |
+| on the wrong sex's list | 77 | 47 | male 58; female 71, 73, 75 |
+| reads as one famous person | 44 | 34 | male 25, 53 (Gawain, Vortigen) |
+| a word for an office, a class or an epithet | 33 | 25 | male 62, 90 (Giolla, Ruadh) |
+| town halves | 120 and 10 towns | | suffixes 0 to 3, 5 to 8, 10 to 29: English, Scots or Norse halves (wick, ford, thorpe, by, thwaite, garth, holme, beck, gill, fell, ness ...), in 120 of 127 town names; prefixes 19 and 20 a second spelling (Cnoc beside Knock, Bail beside Bal), 10 towns |
+
+The prefixes are the language's own first elements, Irish, Scottish Gaelic and Welsh (Dun, Caer, Llan, Aber, Kil,
+Bal, Drum, Inver, Rath ...). Only "glen" (Gaelic) and "combe" (a Brittonic word taken into English) among the suffixes are
+of the profile's world. A Gaelic place name puts its generic first and its specific after ("Dun" and then "more", great),
+so the suffix list wants the specifics a Gaelic or Welsh name puts second, not English generics. I ANSWER MY
+PREDECESSOR'S STATE BY NAME: it says 27 of the 30 suffixes are English or Norse halves; the count is 28, since "burn" is
+Scots, from Old English. What a surname list is, and how a person is named, are the name forms' (N-18 point 5); not
+re-sorted here.
+
+### (5) THE FOOD AND THE DRINK
+
+Against the foodways (oats or barley, dairy, cattle products, woodland foods, fish, seasonal preserves; herds and field
+grain): dairy prints in 57 towns, the meat line "Beef, pork, mutton. Slaughtered and dressed on premises or nearby." in 42
+(true: the world's cattle, pigs and sheep), foraging 59, fish 79, preserves 95, ale 74, mead 16 (the chandler's good); bread
+82 (oat or barley bread is this world's). SITS WRONG: the vintner (31 towns) with its grapes and vineyards (38 towns, 656
+lines), where no grapes grew; the manor's mill law (19 towns). TRUE: wine as an import (65 towns). NEVER: oats as food, the
+first foodways line; barley prints only as "Malted barley" (4 towns). THE STAPLE, one line: the profile's bread is oats or
+barley, which the staple's mix does not read; not taken again here.
+
+### (6) WHAT IS SHARED
+
+BLIND TO CULTURE, one mechanism keyed by culture cures every culture: the church's writers (the gate, U1c), the estate's
+and the law's (U3, with the merchant senate's writer joined), the renamed families' lines (the names seat), the charnel
+house's service, the mill law (U6), the Vintner's goods, and the food card's first foodways line. THE CULTURE'S OWN DATA:
+the naming list, the offices and honorifics, the keywords, the demand rows, and the war band line's declared need.
+
+### (7) THE PICTURES
+
+Worth the owner's look once the church's words leave and the renamed families' lines agree (`cm3-pictures.mjs`):
+`r2s-mass_migration-metropolis-3` (metropolis; the houses of worship, the cathedral rungs, the monasteries, the gladiators'
+school, the colosseum, the vintner and the castellan beside the Elder Grove Council and the Bardic college) and
+`r2r-city-59` (city; the houses of worship, the monasteries, the charnel house, the gladiators' school, the vintner and the
+castellan beside the Elder Grove Council and the Bardic college). Both are the banked corpus's own. This seat takes none.
+
+### FOR THE HOUSES' READER (HOUSE NAMES MEASURE 4), one line each
+
+- The Vintner (31 of 127 Celtic towns): a house that presses its own grapes in a world that grew none.
+- "Major annual fairs" (30 towns): that world held its seasonal assembly-fair, which the profile names.
+
+## (8) THE PROPOSAL, CONTINUED: THE CELTIC ROWS (M3-12 to M3-18)
+
+Each red first, nothing stored moved, old towns read and never rewritten (N-8 point 6 (b)); every changed visible line old
+beside new for the owner's veto. Where a unit adds a printed form of a house's name, the door's guarantee binds it: EVERY
+FORM THE DOOR PRINTS FOR A HOUSE STANDS WHERE A WITHHELD HOUSE'S FORMS ARE LISTED. M3-1 and M3-3 stand as measured at the
+newer tip; N-19 point 6 has accepted their structure (one gate, two predicates).
+
+12. **M3-12, U1c's WRITERS, THE CELTIC ROWS, AND M3-2 NARROWED BY N-19 POINT 6 (b).** "Clergy" takes no twin. By
+    `GATE-WRITERS.md`'s rows, each split by its stored line, which the tool cuts to 120 characters (one row read whole,
+    `factionStanding.js:372`, whose "clergy" falls past the cut): of the Celtic U1c lines (341 in 93 towns) 250 say
+    "clergy" alone and STAND; 91 carry another church word and take a twin, in the Celtic word ("sanctuary", "sacred
+    enclosure", "offerings") where the Norse takes "temple". Their writers (towns and lines): the tithe's colour line
+    (`institutionDescColour.js:164`, 11 and 22), the sexton (`institutionServices.js:1453`, 7 and 14), the dues
+    (`crisisDependence.js:922`, 3 and 9; `institutionServices.js:47`, 3 and 6; `economicState.js:241`, 1 and 1), the
+    schism's sacraments (`stressFactions.js:397`, 3 and 6), the layout lines' "church hill" and "its church" (6 lines), the
+    spire and the cathedral (`structuralValidator.js:285, 286`; `historyData.js:1917`; the state prose
+    `general.generated.js:11660, 11671, 11693`), the war prose's stored "temple" (`warFaith.generated.js:6637`, 2 and 2,
+    which reads wrong in the Celtic), the church's authority (`rulingStructure.js:589, 599`; `npcStructureVariants.js:145`).
+    M3-2's Norse rows likewise: 79 of its 305 lines remain to twin (two rows of 2 lines each not read whole), 226 stand.
+    The cultures' builder, as U1c (C-1).
+13. **M3-13, THE RENAMED FAMILIES' LINES, CELTIC.** The charnel house's description twinned in the great burial grounds'
+    words and its service "Lifting and ossuary" WITHHELD (23 towns, 179 lines); the gladiators' and the lanista's lines
+    twinned as for the Norse (18 towns and 332 lines; 14 and 100), the face "the master of arms"; the raw key
+    "Colosseum/arena" printed through the seam (13 towns, 35 lines) and the colosseum's descriptions in the great arena's
+    word; the cathedral rungs' catalogue lines (8 of 28 carry the old word) twinned in the sanctuary's word, the spire and
+    the bells withheld. The NAMES seat (CN-5, CN-7 to CN-9, in NAMES BUILD 1's data files); the door's guarantee binds every
+    form.
+14. **M3-14, THE ESTATE AND THE LAW, CELTIC.** U3 keyed by culture, with the merchant senate's writer joined
+    (`rulingStructure.js:195, 250, 364`). Candidates, each a wording under the owner's veto: the castellan "the keeper of
+    the fort" (30 towns), the manor "the lord's holding" (22), the serfs "the unfree" (6), the elected reeve "the elected
+    headman" (3), the aldermen "the guild's elders" (4), the burgomaster "the first of the merchants" (4), the ducal
+    government "the king's appointee" (2), the "Grand Merchant Senate" "the merchants' assembly" (6). The cultures' builder
+    (U3; C-3).
+15. **M3-15, THE OFFICES, CELTIC.** `cultureOfficeTitles.js:156`, the council's "Vergobret", struck: it falls back to
+    today's title. `cultureOfficeTitles.js:153`, the sovereign at a town: "King" and "Queen" in place of "Chieftain". The
+    list's latent titles (`namingData.js`, `celtic.titles`): "Laird", "Witchfinder", "Taxman", and "Archdruid" for the
+    archmage, each in the plain word the other cultures' tables use. What moves today is small: "Chieftain" prints in 1
+    town of 127 and "Vergobret" in none. The cultures' builder.
+16. **M3-16, THE NAMING LIST, CELTIC.** The given names of (4) in place, so that only a slot's bearers move; the suffix
+    list's English, Scots and Norse halves replaced in place by second elements of the language's own (the chair rules the
+    words); the fifteen surnames of another world to the name forms' builder (N-12 point 5 (h): what re-sorts a surname
+    list waits on the forms). New births' stored names move: the chair's to sign on the builder's count, shown to the
+    owner. The cultures' builder (`namingData.js`); the name forms' builder for the surnames.
+17. **M3-17, THE PROFILE'S OWN LINES AND THE KEYWORDS, CELTIC.** The war band line (`cultureProfiles.js:170`) declares a
+    force (`registeredWords.js:613`: a garrison or a militia) in place of the militia alone: the card's defence row moves
+    from none to the war band line in 25 of 127 towns (stored in 74; the 36 small places print no raw row by ruling (ii)).
+    `livestock` (`cultureProfiles.js:183`) named dead, or read against the herders' rows. A new birth's roster that moves
+    by a keyword is named red, the chair's to sign. The cultures' builder.
+18. **M3-18, THE FOOD, CELTIC: M3-10 WIDENED.** The manor's mill law (19 towns, 38 lines) held to the cultures whose
+    profile names an estate; the vintner's grapes and vineyards (38 towns) where the profile names no vine, wine standing
+    as an import; the food card admitting the first foodways line (0 of 127, as in the Norse: one mechanism). The staple
+    lane's U6 and the South Asian U6. THE PICTURES of (7) join M3-11.
+
+## THE CHAIR'S RULINGS MET, JUDGED (CULTURES MEASURE 5; COMMON point 13)
+
+- **N-19 point 6 (b), "clergy" stands in every culture: RIGHT** for the Celtic-inspired. "Clergy" is plain English for a
+  body of priests of any faith; "Clergy provide basic wound care" reads true of druids and priests alike. I withdraw by
+  name my predecessor's twins "clergy" to "priests" (its gate's measure and M3-2): 250 Celtic and 226 Norse lines stand.
+- **N-19 point 6 (a), one gate with two predicates: RIGHT**, and measured again here: the second predicate keeps the
+  druid's 159 Celtic lines, and the druid's twins serve beside the Elder Grove Council in the Norse and the Germanic (176
+  and 162 lines).
+- **N-12 point 4's Celtic column: RIGHT.** "Sacred enclosure" and the sanctuaries are the profile's own words; the great
+  burial grounds, the school of arms and the great arena read true once their lines agree (M3-13), the ossuary withheld.
+- **N-19 point 8 (f), a compound that holds a god's name stays: RIGHT** as a rule; it keeps the Christian devotional
+  compounds (Maolmhuire, Giollachríost) in a world the profile keeps before the church. That is the age's pull, named in
+  (2), and the chair's to weigh.
+- **N-19 point 10, "Tuathal" in the ruled cell: it stands**, as my predecessor read it. The slurs' commit is not yet on the
+  cultures' lane at `eff5c5af3e02`, so the cell's bearers stand in these births (23 people in 19 towns), counted by slot.
