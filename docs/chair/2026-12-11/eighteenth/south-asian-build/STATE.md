@@ -6,7 +6,7 @@
   CULTURES' BUILDER, by pointer. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-5.txt` on the
   record at `73da481ba894`, its sha256 `a42c630a...db12f36` matched; COMMON-NINETEENTH; START-SOUTH-ASIAN-BUILD-4; N-31
   whole; N-12 point 4, N-19 point 6, N-20 point 5, N-22 points 2 (b), 7, 8, N-29 points 3 (f), 6 (e), 8.
-- **Written:** 11:30 UTC on 2026-12-13 (STEP 1; the two tables, pushed `7b3a96cba`, hook exit 0 at 11:34 UTC); 11:52 UTC (the alias, pushed `2a9700690`, hook exit 0 at 11:55 UTC); 12:45 UTC (the druid's list narrowed, pushed `a81a3e0bb`, hook exit 0 at 12:46 UTC); 13:24 UTC (the Norse-inspired leaving).
+- **Written:** 11:30 UTC on 2026-12-13 (STEP 1; the two tables, pushed `7b3a96cba`, hook exit 0 at 11:34 UTC); 11:52 UTC (the alias, pushed `2a9700690`, hook exit 0 at 11:55 UTC); 12:45 UTC (the druid's list narrowed, pushed `a81a3e0bb`, hook exit 0 at 12:46 UTC); 13:22 UTC (the Norse-inspired leaving, pushed `754519c77`, hook exit 0 at 13:25 UTC); 13:28 UTC (the close).
 
 ## STEP 1, THE BASE (11:09 to 11:18 UTC; sent to the chair, asking nothing)
 
@@ -204,29 +204,53 @@ CHAIR'S SIGNING:
 Gates: 167, 1113, lint 0 errors. FOR THE OWNER'S SIGNING: nothing stored moves; no golden; the families above are his to
 strike; the 4 holder cases (and the druid unit's 14) are the chair's to sign before they are pinned again.
 
-## RESUME PLAN (SOUTH ASIAN BUILD 5, kept current at each push)
+## THE CLOSE (13:28 UTC): SOUTH ASIAN BUILD 5 closes near its line
+
+Pushed: the two tables `7b3a96cba` (both ruled: N-34 points 5 and 6); the alias `2a9700690` (accepted, N-36 point 3); the
+druid's list narrowed `a81a3e0bb` (accepted and its 14 holder cases SIGNED, N-39 point 3, by the chair's message of 12:53
+UTC, which this seat read on the record at its close and did not build); the Norse-inspired leaving `754519c77`; this
+STATE (the commit after it). The next unit would cross this seat's line and is not begun. FOR THE CHAIR: the Norse-inspired
+leaving's 4 holder cases (above), old beside new; its rows no ruling names (the sexton's service line, one power's
+description), above.
+
+## RESUME PLAN (SOUTH ASIAN BUILD 5, written at its close, 13:28 UTC)
 
 A successor starts here alone:
 1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, START-SOUTH-ASIAN-BUILD-5 and -4 (their order
    binds a successor with its own name in place), this STATE whole, and on the record N-31 and every entry after it that
    names this seat or lane (the rulings on the two tables above among them).
-2. DONE: STEP 1; the two tables, both RULED on the record (N-34 points 5 and 6); the alias (accepted, N-36 point 3); the
-   druid's list narrowed; the Norse-inspired leaving. Their moved holder cases (14 and 4, tabled above) wait for the
-   chair's signing: re-pin them only on its word, in a commit of their own. NEXT, in the start file's order: THE
-   LATIN-INSPIRED LEAVES THE CHURCH'S WORDS (its key out of `CHURCH_WORD_CULTURES`; the abbot's cells "Head Monk" and "Head
-   Nun" in its overlay; M4-2's twins of its own: the churchyard's two lines, the graveyard's line, the temple's tower,
-   keyed for the Latin- and the Greek-inspired, read in CULTURES MEASURE 4's REPORT by `git show` from
-   `lane/cultures-measure-4-2026-12-13`; the dossier prose manifest's rows of its births named for signing); then the
-   Greek-inspired; then the Celtic-inspired last, with table (a)'s words keyed by culture as N-34 point 5 rules them (each
-   line of a phrase's declared set may carry a word of its own by culture; its needs and its twin stand). Then the
-   honorifics a built row needs; U1c (b) (its sites in the Norse-inspired are listed above under the leaving); the
-   Steppe-inspired cells as N-34 point 6 (c) rules them ("Noyan" for the lord; the monarch's face "Khan" and "Great
-   Khatun"; the ladder's woman "Great Khatun" from a town; the war-leader keeps "Noyan").
-3. THE PROOF RENDER: `sab5-plan.mjs` writes the plan of 438 births (scratch; its rows: `sab5-<culture>-<size>-<terrain>`
-   for the six and the Steppe-inspired, `sab5s-<culture>-<crisis>-<size>` for the six). Render the base and the tip FROM ONE
-   PLAN FILE (a different partition moves a crisis's voice: the finding above). A base worktree outside the repository
-   with `node_modules` linked. Compare by position and by set per view (a view that gains a line shifts every line after
-   it).
+2. DONE: STEP 1; the two tables (ruled); the alias (accepted); the druid's list narrowed (accepted, holders signed); the
+   Norse-inspired leaving (pushed, not yet read on the record at this close).
+   FIRST, AS RULED (N-39 point 3 (c)): THE DRUID UNIT'S 14 HOLDER CASES IN 8 FILES PINNED AGAIN, IN ONE COMMIT OF THEIR OWN,
+   each to the line tabled under the druid unit above, with a dated note naming N-39 point 3 and the chair's message of
+   12:53 UTC; the 40 reds of the base untouched and counted equal after it. CARE: at `754519c77` some of those cases also
+   carry the Norse-inspired leaving (the leaf's "norse: every line prints as stored" now prints the church's plain words
+   too; the gate's "two predicates agree" now meets a church list of five; the seam's planted row if its culture is the
+   Norse-inspired). Pin the druid's part as signed; where a case cannot go green without the Norse-inspired part, it stays
+   red and is named for the Norse signing (ask nothing more; the chair signs the Norse table on the record). Read the
+   record first: the chair may have ruled the Norse-inspired holders by then, and then both are pinned, each in its own
+   commit, the druid's first.
+   THEN, in the start file's order: THE LATIN-INSPIRED LEAVES THE CHURCH'S WORDS (its key out of `CHURCH_WORD_CULTURES`;
+   the abbot's cells "Head Monk" and "Head Nun" in its overlay; M4-2's twins of its own, the churchyard's two lines, the
+   graveyard's line, the temple's tower, keyed for the Latin- and the Greek-inspired, read in CULTURES MEASURE 4's REPORT by
+   `git show` from `lane/cultures-measure-4-2026-12-13`; the dossier prose manifest's rows of its births named for
+   signing); then the Greek-inspired; then the Celtic-inspired last, with table (a)'s words keyed by culture as N-34 point 5
+   rules them (each line of a phrase's declared set may carry a word of its own by culture; its needs and its twin stand).
+   Then the honorifics a built row needs (N-29 point 3 (f)'s three, N-29 point 6 (e)'s one, and N-39 point 3 (e)'s: the
+   Latin-inspired first magistrate "Magistrate", the Germanic-inspired free city's "Burgomaster", the Celtic-inspired
+   council's "Elder", the arms school's face "the school's master"), not before the leavings; U1c (b) (its Norse-inspired
+   sites are listed under the leaving above); the Steppe-inspired cells as N-34 point 6 (c) rules them ("Noyan" for the
+   lord; the monarch's face "Khan" and "Great Khatun"; the ladder's woman "Great Khatun" from a town; the war-leader keeps
+   "Noyan"); U3 keyed by culture after the leavings (N-38's family E).
+3. THE PROOF RENDER, by this seat's tools in `tools/` beside this file: `node <tools>/sab5-plan.mjs <scratch>/plan.json`
+   (438 births: `sab5-<culture>-<size>-<terrain>` for the six and the Steppe-inspired, `sab5s-<culture>-<crisis>-<size>`
+   for the six); `SAB_ROOT=<tree> node <tools>/sab5-render.mjs <plan.json> <out> 4` (about eight minutes; it renders any
+   tree, so a base worktree outside the repository with `node_modules` linked; `SA_TOKEN=<token>` stands in for a record
+   saved under a legacy token). Render the base and the tip FROM ONE PLAN FILE (a different partition moves a crisis's
+   voice: the finding above). Compare with `sab5-moves.mjs <base> <tip>` (by position) and `sab5-setdiff.mjs` (by set per
+   view: a view that gains a line shifts every line after it); `sab5-still.mjs <out> <church|druid> <cultures>` and
+   `sab5-kinds.mjs <out> <culture>` list and sort what still holds a church word; `sab5-steppe.mjs` and
+   `sab5-steppe-probe.mjs` are the Steppe-inspired measure's.
 4. THE HOLDERS: every test file that imports a changed file or holds its words, by name, `--reporter=json`; each red file
    run again at the base worktree, case for case. Known reds at `d2843adde515`: U2's seven (above, under SOUTH ASIAN BUILD 4)
    and `dossierProseManifest`'s three.
