@@ -7179,3 +7179,38 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     count that returns reads a withheld food row as a worker of the herds, by the base's own join by tag: THE BASE'S
     OWN, NAMED, NOT BUILT; what prints is what printed before the cut. K8 next.
   - 4. THE COUNT: six.
+
+- **N-72 FAMILY C, THE OFFICES AND THEIR HONORIFICS, READ WHOLE AND RULED (written 19:09 UTC on 2026-12-13).**
+  - 1. WHY NOW. By the owner's word of N-71 point 1 the chair looked back over his thirteen interruptions of this
+    session. Every entry and push they cut landed. ONE THING WAS PARKED at his messages of about 14:57 UTC (N-44 point
+    6, N-46 point 4): family C's table. It is now read whole by the chair, with its addendum: WORDS CHECK 1's
+    `FOR-THE-BUILDER.md` on `lane/words-check-2026-12-13` at `19618035001c`.
+  - 2. SIGNED BY POINTER TO THE READER'S OWN TABLE, for the cultures' next builder. IN EVERY CELL THAT PRINTS (the
+    table's A, B and D) THE STORED WORD GIVES WAY TO THE READING'S WORD. A word an earlier entry ruled stands as
+    ruled. Where the table leaves a choice, RULED:
+    - (a) THE PLAIN WORD PRINTS. A word "own of the age" that the table sets beside a plain one is not printed.
+    - (b) Two forms in one cell are the honorific's two draws, as tabled.
+    - (c) THE LABOUR HOUSE'S MASTER IS ONE FORM IN EVERY CULTURE: "Master", and in full "Master of the Labour House".
+    - (d) The South-Asian-inspired mayor's face: "Headman" or "Chief", the base pool; a bare "Head" before a name is
+      not printed. The Arabic-inspired first councillor: "Chief Notable".
+    - (e) The East-Asian-inspired headman of a town and above: "Ward Head". The Celtic-inspired hostel's keeper:
+      "Hosteller", "Host" its second draw.
+    - (f) The Latin-inspired sovereign of a metropolis: "Emperor" and "Empress". FOR THE OWNER: the age's own pair,
+      which the table names beside them.
+    - (g) The Latin-inspired council's head at a metropolis: "Magistrate", as in a town and a city. The table's own
+      word is right only at a capital, which the product does not know.
+    - (h) HELD FOR THE OWNER AND NOT BUILT, as today: the Latin-inspired high priest's word; the Slavic-inspired
+      church's and manor's words.
+  - 3. THE LATENT CELLS (the table's C: titles no page prints today). A LATENT CELL IS BUILT ONLY WHERE THE READER'S
+    GRADE IS A SEARCHED ONE: there it takes the plain key word as tabled. A cell graded recalled or unsearched is NOT
+    BUILT and is a row for WORDS CHECK 2 (N-43 point 3 (f)). The proof shows that nothing a page prints moves by a
+    latent cell.
+  - 4. THE ADDENDUM. The Latin-inspired Grand Merchant Senate's head: "Magistrate"; the chair's own "First Senator" is
+    withdrawn. The Norse-inspired councils: "Town Assembly", "City Assembly", "Assembly", "Free Men's Assembly". The
+    Norse-inspired "Grand Council", graded thin, stands as today.
+  - 5. THE CROSS-TABLE, ORDERED WITH THE BUILD: once the cells are set, every pair of offices in one culture that
+    print one word, by execution over towns of every tier. Where two offices of one town's dossier read as one, a STOP
+    with the pair.
+  - 6. THE BUILD WAITS FOR A PLACE: the cultures come after the first six parts of the owner's order. He is shown the
+    rows old beside new, with no question, and may strike any.
+  - 7. CORRECTED BY NAME: the chair's message to STAPLE BUILD 10 labelled 19:05 UTC went at 19:04 UTC.
