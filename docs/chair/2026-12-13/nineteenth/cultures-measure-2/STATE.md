@@ -17,7 +17,7 @@
   start file (its HOW YOU WORK binds this seat).
 - **This base and ASIAN MEASURE 1's base `201d400cd7` differ in docs alone** (`git diff --name-only`, nothing outside
   `docs/`), so a birth here is the birth there.
-- **Written:** 04:30 UTC on 2026-12-13 (begun); 04:41 UTC (the Mesoamerican-inspired culture closed).
+- **Written:** 04:30 UTC on 2026-12-13 (begun); 04:41 UTC (the Mesoamerican-inspired culture closed); 04:50 UTC (the Steppe-inspired culture closed).
 
 ## THE MEASURE'S SHAPE
 
@@ -37,7 +37,10 @@
 | push 1 `5080cc4992` (STATE begun, tools) | landed 04:34 UTC, hook exit 0 (ratchet 167, strict 1113, lint 0 errors); the remote equal to the head |
 | mesoamerican readers | run 04:32 to 04:37 UTC, every exit 0: `am-leaks.mjs` (all and `--prefix=r2`), `am-church-left.mjs`, `cm-leaks-extra.mjs`, `cm-promises.mjs`, `cm-food-words.mjs`, `cm-naming.mjs` (121 births), `cm-staple.mjs` (121 births) |
 | mesoamerican (1) to (5) | CLOSED in `REPORT.md` (its rows of the one table, its section, the proposal's C-1 to C-9), 04:41 UTC |
-| steppe | open |
+| push 2 `c3a2e002a5` (the Mesoamerican close) | landed 04:44 UTC, hook exit 0; the remote equal to the head; the chair told at 04:44 UTC (a message that asks nothing) |
+| the record read at `1d91bae553` (04:42 UTC) | N-10 names this seat only to record its seating (04:21 UTC); nothing rules on its work |
+| steppe readers | run 04:42 to 04:47 UTC, every exit 0: `am-leaks.mjs` (`--families=church,estate,title,dairy,name`, all and banked), `am-church-left.mjs`, `cm-leaks-extra.mjs` (faith, modern: 0), `cm-naming.mjs` (148 births), `cm-promises.mjs` |
+| steppe (1), (2), (4), (5) | CLOSED in `REPORT.md`, 04:50 UTC (its food and staple stand from ASIAN MEASURE 1) |
 | arabic | open |
 
 ## FOR THE OWNER'S SIGNING

@@ -25,7 +25,10 @@ own births, and `st1s-` 24); Arabic 126 (banked 60, `ar1r-` 42, ASIAN MEASURE 1'
 | MESOAMERICAN (3) the staple and its words | By the staple lane's own reader at `aafac7e6ac` (`cm-staple.mjs`): maize .8 in 121 of 121; the other .2 is bread grain in 104 (every terrain but riverside) and RICE in 17 (riverside 16, a marsh coast 1); maize alone in none. Neither grain is of that world. Today every Mesoamerican town holds a grain mill (121) and 44 hold Bakers; under the staple's U5 plan the 17 would gain a rice huller and lose the mill, and the 104 keep the mill and the Bakers on a bread share. THE READING: the maize-leaning key reads maize 1 on any ground, beans and squash riding as the plants kind; the eighteenth chair's ruling of 23:34 UTC that the 8 banked wet births read right is wrong for this key (the builder read the rule right; the rule gives every birth another world's grain). The word table and U2's draft line "Turkey, game and fish." (judged RIGHT) are below. |
 | MESOAMERICAN (4) what is shared | BLIND TO CULTURE, one mechanism cures every culture: the church's writers (U1b, U1c), the bread, mill, ale and dairy rows and the food card's frame (U6), the butcher's line (U2), the estate and government words (U3, now also "Elected Reeve", the council's aldermen line and the hill city's "castle district"). THE CULTURE'S OWN DATA: the naming list, the office table and honorifics, the bias keywords, the demand row, and the staple's leaning (the maize key's other grain is the reader's rule, one line). |
 | MESOAMERICAN (5) the units | Each carried by a unit already named (SOUTH ASIAN BUILD 2's U1c, U2, U3, U6; ASIAN MEASURE 1's EA-4 to EA-7 as the cultures' builder's), the Mesoamerican words joining as data: see (5) at the end. New: the maize key's mix (a ruling for the staple's U5), the naming list's blocks measured first (the Nahuatl block holds no surname and the Zapotec block no woman's name, so a one-block draw cannot be made of today's list), and the demand row. |
-| STEPPE (1), (2), (4), (5) | open |
+| STEPPE (1) parity and leaks | PARITY (`sa-parity.mjs`, `sa-bias-reach.mjs`): 11 of 17 profile lines print with no condition, but none of its exchange or defence lines does; the thinnest female list and surname list of the eleven (68, 62); the office table 6 families, 6 words (tied least); `horse` and `pasture` reach no catalogue name. LEAKS over 148, banked 82 (`am-leaks.mjs`; the food figures stand from ASIAN MEASURE 1): the church after U1 74 towns (285 lines: U1b's 56, U1c's list 49, two writers more no list names); Europe's estate words 85 (1,008 lines: the castellan 40, the manor 26, the reeve 10, aldermen 6, the ducal government 5, serfs 3); no other culture's title or personal name; dairy is its own. |
+| STEPPE (2) coherence | Its world prints (`cm-promises.mjs`): caravans 111 towns, leather 109, horses 102, mounted men and musters 68, felt and felt tents 49, falcons 36, the relay post 27; what the profile promises and never prints: fermented mare's milk as a drink (only as a ritual good, 6), cairns 0, the games 0, the military following 0. What sits wrong: the mill in 148, the Bakers 51, pork at the butcher (ASIAN MEASURE 1's 39). THE NAMES (`cm-naming.mjs`, 4,500 people): 1,708 (38%) bear a twentieth-century Mongolian given name ("Enkhbold", "Otgontuya") beside a medieval clan's, in 123 of 148 towns; 883 carry a whole people's or a later nation's name as a surname (Kazakh, Uzbek, Tatar, Kalmyk), 471 a city's (Bukhara), 471 a dynasty's (Seljuk, Mughal); 864 a great khan's name (Chinggis, Khubilai); 203 a name of the wrong sex (Güyük, Üljeytü, Khurelbaatar on women; Börte, Höelün on men); one name in two or three spellings (Qonggirad, Ongirad, Önggirad). No title is a slur. THE OFFICES: Mongol and Turkic, the list's own world, and they fit; "Khan" and "Khatun" print for a holding's lord in 25 towns, the sovereign's own word. THE DEMAND TABLE: "Undeclared slaves" (latent) and "Carved bone idols" (2 towns) to weigh. |
+| STEPPE (4) what is shared | The same blind writers as the Mesoamerican (the church, the estate, the bread and mill rows, the butcher); its own data: the naming list, the lord's honorific, two dead keywords, the demand rows. |
+| STEPPE (5) the units | It joins C-1 (two more church writers), C-2 (its draft line stands), C-3, C-4 (the lord's word alone), C-5 (the naming list, the largest Steppe unit), C-6, C-7 (ASIAN MEASURE 1's F-1 to F-3), C-8 (two demand goods), C-9. |
 | ARABIC (1), (2), (4), (5) | open |
 
 ## MESOAMERICAN-INSPIRED (`mesoamerican`), READ WHOLE
@@ -234,6 +237,91 @@ phrases and the sentence it admits are in (2).
 | the staple's other grain | BLIND: `stapleOf.js :: mixOfKey` gives every leaning key the ground's other grain; only the maize key reads wrong by it |
 | the herd, wheel and iron houses and goods | the shared catalogue's, blind; their printed names are the houses' table (N-8), CULTURE NAMES MEASURE 1's |
 
+## STEPPE-INSPIRED (`steppe`), READ WHOLE
+
+The profile (`src/data/cultureProfiles.js:455-495`): "Herds and caravans, part settled and part on the move, held
+together by clans." The naming list (`src/data/namingData.js:3372-3694`): "Mongol, Turkic and Central Asian influenced -
+the great nomadic confederations of the silk road era." Its food and its staple were read by ASIAN MEASURE 1 over 124
+births (its (3) and (4)); those figures stand and are not taken again here.
+
+### (1) PARITY AND LEAKS
+
+**Parity** (`sa-parity.mjs`, `sa-bias-reach.mjs`): profile lines with no condition 11 of 17, but 0 of its 2 exchange
+lines and 0 of its 2 defence lines (each needs `livestock`, the militia or the guard); male, female, surnames 90, 68
+(the least of the eleven), 62 (the least); office families 6, cells thorp to metropolis 1, 1, 3, 6, 6, 6, distinct words
+6 (tied least); 4 honorifics of its own (the lord, the war-leader, the occupying governor, the priest); no line with a
+twin; bias keywords `stable` and `caravan` reach three names each, `market` twelve, `horse` and `pasture` none.
+
+**Leaks over the 148** (`am-leaks.mjs --culture=steppe --cluster --families=church,estate,title,dairy,name`; banked 82
+with `--prefix=r2`):
+
+| family | towns, 148 (banked 82) | printed lines (banked) | the surfaces that carry most | the lines and their writers |
+|---|---|---|---|---|
+| church | 74 (44) | 285 (182) | World/Relationships 100; Summary/Overview 44; Systems/Power 27 | U1b's residue 56 towns, 184 lines (the role word 41 towns); U1c's list 49 towns, 83 lines (the state prose on the cathedral 30, the arrival siblings 9, the layout lines 6, the power descriptions 7); U1's surface (the governance conflict) 4; STAYS 5 (`am-church-left.mjs`) |
+| of the church, writers no list names | 12 (with Mesoamerica's five) | 20 | | "The church's roof and the poor box" (`npcStructureVariants.js:238`) 6; NEW: "Mandatory tithes plus rent income from church-owned land" under the income row U1 renames "Temple Offerings & Rents" (`economicState.js:241`, `incomeLineSiblings.js:80`) 2; NEW: "Clergy operate here but the church holds little civic authority" (`rulingStructure.js:585`) 2 |
+| estate | 85 (50) | 1,008 (405) | World/Relationships 168; World/NPCs 167; Systems/Power 145 | the castellan 40 towns; the manor 26 (its mill law); the reeve 10; aldermen 6; the castle 6; the ducal government 5; serfs 3: the writers of the Mesoamerican row |
+| title, name (another culture's) | 0 | 0 | | |
+| dairy (the culture's own) | 69 (37) | 403 (250) | Print/Institutions 52; Print/Services 52 | its own: not a leak |
+
+The food leaks are ASIAN MEASURE 1's (4): bread, the mill and ale in 124 of 124; the miller 85; "Daily bread" 42; ale as
+"Staple beverage where water is unsafe" 37; "Beef, pork, mutton" 39; the manor's mill 10; grape wine and the vintner 65
+towns.
+
+### (2) COHERENCE
+
+Over the 148 (`cm-promises.mjs`, outside the profile's own sentences): caravans 111 towns; leather 109; horses 102
+("Horses, dogs, falcons, trained for the saddle, the hunt and the glove."); mounted men and musters 68; felt 49 and the
+felt tents of the arrival line 34; falcons 36; the relay post 27; earthworks 13; corrals 10, encampments 11; herds 29;
+the assembly 40 (most of them a faith's "Assembly"). Promised and never printed: fermented mare's milk as the people's
+drink (it prints only as the ritual good "Ritual fermented mare milk", 6 towns), traded grain 2, cairns 0, the three
+games (archery, wrestling, the horse race) 1, the military following 0. The roster: stable or horse houses 45, caravan
+houses 30, herders 50, tanneries 64; and the mill 148 of 148, the Bakers 51, the brewery 54, the vintner 38.
+
+**What sits wrong**, read as a person of that world would read it:
+- **The settled table of northern Europe** (ASIAN MEASURE 1's figures): the miller and the Bakers, daily bread, ale where
+  water is unsafe, and pork at the butcher, in a world of mutton, horse, milk, curds and fermented mare's milk.
+- **The names** (`cm-naming.mjs`; the list by eye in the tool's table):
+  - TWO AGES IN ONE PERSON: 23 men's and 35 women's names are twentieth-century Mongolia's (Enkhbold, Sükhbaatar,
+    Gantulga, Otgontuya, Mönkhtsetseg, many with Tibetan Buddhist parts), beside surnames that are the medieval
+    confederations' clans: 1,708 of 4,500 people (38%), in 123 of 148 towns ("Enkhbold Kiyad", "Mönkhzul Borjigin").
+  - A WHOLE PEOPLE'S, A CITY'S OR A DYNASTY'S NAME AS A SURNAME: 18 peoples, most of them nations of later centuries
+    (Kazakh, Uzbek, Kyrgyz, Kalmyk, Bashkir, Karakalpak, Tatar, Cumans), 883 people in 56 towns; 6 cities (Bukhara,
+    Samarkand, Merv), 471 in 79; 8 dynasties (Seljuk, Ghaznavid, Timurid, Mughal), 471 in 62. A thorp's surnames are
+    clans and read true; the city and metropolis draw the rest.
+  - A GREAT KHAN'S OR A FAMOUS FIGURE'S NAME as an everyday name (Chinggis, Khubilai, Ögedei, Hulegu, Timur, Babur, the
+    saint Zanabazar, the twentieth century's Sükhbaatar): 864 people in 116 towns; plausibility, the owner's to weigh.
+  - A NAME ON THE WRONG SEX: Güyük and Üljeytü (khans), Khurelbaatar ("bronze hero") and Oghul ("son") on women, 145
+    people in 71 towns; Börte and Höelün (Chinggis's wife and mother) and the woman's name Uranchimeg on men, 58 in 39.
+  - ONE NAME IN TWO OR THREE SPELLINGS: Ögedei and Ügedei, Möngke and Mongke, Khubilai and Qubilai, Temür and Timur,
+    Börte and Borte, Qonggirad, Ongirad and Önggirad, Kipchak and Qipchaq, Zunghar and Dzungar: 1,034 people.
+  - A TITLE OR A PLURAL AS A NAME: Noyans ("lords"), Khatan ("queen"), 95 people; a clan's or a dynasty's name as a
+    given name (Naiman, Barlas, Jalayir, Borchigid, Orda, Yüan), 147. ANOTHER WORLD'S: Yüan and Liqian (Chinese), and
+    Organa, which reads as a film's family name (the woman was Orghana), 87 people.
+  - THE TOWN NAMES: 20 of 148 open on a twentieth-century man's name (Gantulga, Gankhuu), the Hungarian Zoltan or the
+    Russian "yurt" ("Gantulgaabad", "Zoltansaray", "Yurtdavan"); 28 end in a word that is no place-word (khurel
+    "bronze", iin a grammatical ending, ger "tent", hiid "monastery", caravansarai a building).
+  - THE LATENT TITLES (none prints but "Shaman", "Khan", "Khatun"): guild "Baskak" (a tax overseer), captain "Minghan"
+    (a unit of a thousand), magistrate "Bitikchi" (a scribe, beside clerk "Bicheachi"), banker "Baliqchi" (reads
+    "fisherman"), tax collector "Qubchuri" (the tax itself), fence "Dulat" (a tribe), smuggler "Qara Bazar" (the black
+    market itself), alchemist "Kimiya" (the art), sorcerer "Boo Mörgöl" (the faith itself). NO TITLE IS A SLUR.
+- **The offices** (`cultureOfficeTitles.js:210-217`, `faceHonorifics.js:342-351`): Khan and Khatun, Khagan, Darughachi,
+  Beg and Begim, Biy, Noyan: Mongol and Turkic, the naming list's own world, one register: they fit. What prints:
+  "Khan" and "Khatun" for a holding's lord (25 towns), the sovereign's own word, so a city can hold a Khan of a manor
+  beside its Khan; Beg or Noyan reads true for a lord of a holding. "Darughachi" for the occupying governor (4), "Shaman"
+  for the priest (21).
+- **Caricatures to weigh**: the criminal row's "Undeclared slaves" (`demandProfile.js:97`) makes trafficking in people
+  the culture's crime, a stock image of the steppe raider (latent: 0 of 148); the faith row's "Carved bone idols" (2
+  towns) uses another faith's word of judgement for the spirit figures, and "Felt for yurt-shrines" (16) a coined word.
+  Candidates in the others' register: "Untaxed salt and furs", "Carved bone spirit figures", "Felt for tent shrines".
+
+### (4) WHAT IS SHARED
+
+Every leak of (1) is a writer blind to culture already named in the Mesoamerican table (the church's, the estate's, the
+food rows, the butcher's line), with two church writers more: `economicState.js:241` (with its twin
+`incomeLineSiblings.js:80`) and `rulingStructure.js:585`. The culture's own data: the naming list (`namingData.js`), the
+lord's honorific (`faceHonorifics.js`), the keywords `horse` and `pasture` (`cultureProfiles.js`), three demand goods
+(`demandProfile.js`).
+
 ## (5) THE PROPOSAL: UNITS IN ORDER FOR A CULTURES' BUILDER
 
 Built once for every culture, by table (N-8 point 6 (b)): each mechanism keyed by culture from its first commit, each
@@ -247,18 +335,22 @@ Arabic rows join as each culture closes.
    writers more: `spatialGenerator.js:59-61` (the desert village's "around a central well and its church", stored, read
    at print with the layout lines), `npcStructureVariants.js:238`, `npcData.js:1935, 1963`, `institutionServices.js:47`
    ("Tithe and dues"). Moves in the Mesoamerican 121: 36 towns and 60 lines, of them 6 towns and 12 lines by the five new
-   writers.
+   writers. STEPPE: two writers more, `economicState.js:241` (and `incomeLineSiblings.js:80`) and `rulingStructure.js:585`;
+   moves 49 towns and 83 lines of the 148, the U1b residue's 56 apart.
 2. **C-2, THE MEAT LINE.** U2 on the South Asian lane. The Mesoamerican line stands as drafted. Moves 41 of 121
-   (banked 23 of 55).
+   (banked 23 of 55). STEPPE: "Mutton, horse and goat." stands (ASIAN MEASURE 1's F-1, 39 of 124).
 3. **C-3, THE ESTATE AND GOVERNMENT WORDS.** The South Asian U3, keyed by culture (N-8 point 8 (c)), with three writers
    EA-3 did not list: "Elected Reeve" (`rulingStructure.js:120, 172`), the council's aldermen line (`:336`), the hill
    city's "castle district" (`spatialGenerator.js:285`). The Mesoamerican key prints through it only once C-4's words
-   are ruled. Moves the estate family's 71 towns (banked 36), less the manor's mill, which goes with C-7.
+   are ruled. Moves the estate family's 71 towns (banked 36), less the manor's mill, which goes with C-7. STEPPE: 85
+   of 148 (banked 50), through its present office words, which fit.
 4. **C-4, THE OFFICE AND HONORIFIC TABLE.** ASIAN MEASURE 1's EA-4, for this key: one register for the whole key, as
    N-8 point 7 (c) ruled for East Asia, because the key blends three languages' worlds and its people are named in
    Maya while its offices are Nahuatl. Candidate plain words for the chair's list: the ruler, the great ruler, the
    tribute steward, the ward head, the elders, the war captain, the priest; the abbot's "Head Monk" and "Head Nun" as
    the head of the temple's house. `cultureOfficeTitles.js` and `faceHonorifics.js` (U1 changed the second: after U1b).
+   STEPPE: the table stands; the lord's honorific alone moves, from the sovereign's "Khan" and "Khatun" to Beg and
+   Begim or Noyan (25 towns).
 5. **C-5, THE NAMING LIST.** Its own data, ASIAN MEASURE 1's EA-5 for this key. MEASURED FIRST, as N-8 point 7 (d)
    asks for East Asia, and here already in part: a one-block draw cannot be made of today's list, because its Nahuatl
    block holds no sound surname (its four are a people's name, a class word, an epithet and a Spanish fruit name) and
@@ -269,19 +361,26 @@ Arabic rows join as each culture closes.
    people's words, the 6 of another world, the truncation, the bare numbers; the three foreign prefixes and the seven
    non-place suffixes; the town's two halves from one block; the four latent titles. New births' stored names move:
    the chair's to sign under the deferral, shown to the owner; old towns are read, never renamed. After the South Asian
-   U4 (`namingData.js`).
+   U4 (`namingData.js`). STEPPE: the 58 twentieth-century given names replaced by names of the confederations' age
+   (or, the owner's to weigh, kept as a second age the list admits); the 18 peoples', 6 cities' and 8 dynasties' names
+   held to what a surname can be (clans, and a people only as a clan of it); one spelling per name; the 7 wrong-sex
+   names moved to their own list; the 3 titles and plurals out; the 4 foreign town prefixes and 6 non-place suffixes;
+   the 9 latent titles given their right words. Its blocks are one language's world, so no one-block draw is needed.
 6. **C-6, THE PROFILE'S KEYWORDS.** EA-6 (a) for this key: `temple` read against the houses of worship, `reservoir`
    against the water works, `garden` and `causeway` named dead (no house holds either). Moves rosters of new births,
-   named red, the chair's to sign. `cultureProfiles.js`, after the South Asian U5.
+   named red, the chair's to sign. `cultureProfiles.js`, after the South Asian U5. STEPPE: `horse` read against the
+   stable rows, `pasture` against the herders' rows or named dead.
 7. **C-7, THE STAPLE AND THE FOOD WORDS.** (a) FIRST, a ruling for the staple's U5 on its own lane: the maize key reads
    maize 1 (moves the stored mix of every new Mesoamerican birth, 121 of 121 here; no huller and no bread share in a
    Mesoamerican town). (b) After STAPLE BUILD 3's U6 and the South Asian U6: the word table above, the food card
    admitting the profile's first foodways sentence where maize stands, the market's dairy line and the brewery's ale
    by culture, the manor's mill and the home-grinding line held to the six European cultures (E-150 point 3 (b) U6,
-   widened). Moves the bread family's 121 of 121 (banked 55); measured exactly once the readers exist.
+   widened). Moves the bread family's 121 of 121 (banked 55); measured exactly once the readers exist. STEPPE: ASIAN
+   MEASURE 1's F-2 and F-3 as written (its word table's Steppe column), the profile's fermented drink where ale prints.
 8. **C-8, THE DEMAND ROW.** `demandProfile.js:56`, "Obsidian for sacrifice": a candidate in the register of the
    others' goods, "Obsidian blades for offerings", old beside new for the owner. Latent today: moves nothing printed in
-   the 121.
+   the 121. STEPPE: "Undeclared slaves" (latent), "Carved bone idols" (2 towns), "Felt for yurt-shrines" (16), with the
+   candidates of its (2).
 9. **C-9, THE OWNER'S PICTURES** of a Mesoamerican city and town, old beside new, as the South Asian U7.
 
 **WHERE THE UNITS MEET OTHER LANES.** C-1, C-2 and C-3 are SOUTH ASIAN BUILD 2's units (U1c, U2, U3). C-4, C-5, C-6

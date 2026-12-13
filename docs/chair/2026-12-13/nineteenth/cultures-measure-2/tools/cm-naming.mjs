@@ -50,6 +50,33 @@ const BLOCKS = {
     prefixes: { Nahuatl: W('Teoti,Xochi,Tlal,Teno'), Maya: W('Itza,Chich,Coba,Tulum,Uxmal,Tzul,Yaxch,Chal,Kaan,Muul,Dzib,Peten,Uaym,Becan,Oxte,Kulub,Kabah,Edzna,Izam,Quirig,Copan,Tikal,Uaxac'), 'English word': W('Mayan'), Spanish: W('Palenq,Naranjo') },
     suffixes: { Nahuatl: W('titlan,chihua,calco,tlan,huacan,tepec,tzin,co,pan,coatl,xochitl,atl,oatl,huitz'), Maya: W('ucan,balam,ha,kin,ich,mal,ek,tun,che,itza,peten,coba,mul,ahau,tzal,ac') },
     suffixNotPlace: W('tzin,coatl,xochitl,balam,ahau,itza,huitz'),
+    ownPrefixBlocks: W('Nahuatl,Maya'),
+  },
+  // The Steppe-inspired list: its given names hold two AGES, the medieval confederations' and twentieth-century
+  // Mongolia's; its surnames are clans, cities, dynasties and peoples. A HYBRID here is a person of two ages: a modern
+  // given name beside a medieval clan's, a city's, a dynasty's or a people's name.
+  steppe: {
+    blocks: {
+      medieval: W("Arslankhan,Batu,Berke,Bochak,Borte,Burilgi,Chagatai,Chilaun,Chinggis,Dorbei,Elchidei,Güchlüg,Hoelun,Hulegu,Jamukha,Jelme,Jochi,Jebe,Kadan,Khubilai,Kuchug,Maghan,Menggü,Möngke,Muqali,Naiman,Naya,Ögedei,Onggur,Qubilai,Qutula,Rashid,Samarkand,Senggum,Sorqan,Sübetei,Temür,Timetei,Toquchar,Torghil,Tümer,Uchakhain,Ügedei,Wershi,Yesukhei,Yisugei,Zanabazar,Toghrul,Orda,Noyans,Mongke,Bayan,Abaqa,Arghun,Ghazan,Oljeitu,Abu Said,Timur,Shahrukh,Ulugh,Babur,Barlas,Qarabek,Toghan,Jayan,Altan,Alaqai,Börte,Checheyigen,Dokuz,Ergene,Fatima,Güyük,Höelün,Ibaka,Jalayir,Khutulun,Manduhai,Nomun,Oghul,Organa,Qutlugh,Regünjid,Sorghaghtani,Toragana,Ughul,Üljeytü,Walun,Yesüi,Yesülün,Zümür,Altan-Gua,Borchigid,Chino-Ujin,Dogshin,Erene,Günji,Khatan,Borjigin,Kiyad,Jadaran,Taichiud,Tayichi'ud,Kereit,Merkit,Ongut,Qonggirad,Suldus,Mangghud,Noyakin,Besud,Budaad,Arulad,Geniges,Ongirad,Olqunu'ud,Qatagin,Salji'ud,Dörbete,Ba'arin,Tanghud,Yorqin,Jirgin,Önggirad,Arlat,Urgench,Bukhara,Fergana,Merv,Khwarezm,Ilkhan,Kipchak,Oirat,Nogai,Kazakh,Uzbek,Kyrgyz,Uighur,Cumans,Qipchaq,Ghurid,Seljuk,Ghaznavid,Timurid,Shaybanid,Mughal,Zunghar,Dzungar,Kalmyk,Tatar,Bashkir,Kumyk,Karachay,Balkar,Karakalpak"),
+      'modern (twentieth-century Mongolia)': W('Gantulga,Nergüi,Oyun,Purev,Saikhan,Zolboo,Altankhuyag,Bayasgalan,Gantögs,Khishigbayar,Luvsandorj,Naranchuluun,Otgonbayar,Rentsendorj,Sükhbaatar,Tserenpuntsag,Uranchimeg,Vandansüren,Zagdaakhüü,Bilgüün,Erdenebayar,Enkhbold,Vachir,Mönkhtsetseg,Narantuya,Otgontuya,Purevdorj,Solongo,Unurtsetseg,Vangchug,Yanzhima,Zolzaya,Altantsetseg,Burmaa,Chimgee,Dolgorsüren,Enkhjargal,Gereltsetseg,Khongorzul,Lkhagvajav,Mönkhzul,Namsrai,Oyuntuya,Purevdulam,Selmeg,Tuyaa,Urangua,Yanjmaa,Zulzaga,Ariun,Bayarmaa,Enkhtuya,Gantuyaa,Khurelbaatar,Munkhtuya,Sarnai'),
+      Chinese: W('Yüan,Liqian'),
+    },
+    classes: {
+      "a great khan's or a famous figure's name": W('Chinggis,Khubilai,Qubilai,Ögedei,Ügedei,Möngke,Mongke,Hulegu,Timur,Babur,Shahrukh,Ghazan,Oljeitu,Abaqa,Arghun,Abu Said,Ulugh,Zanabazar,Sükhbaatar,Khutulun,Manduhai,Sorghaghtani,Börte,Höelün,Borte,Hoelun,Güyük,Üljeytü,Jamukha,Sübetei,Yesukhei,Yisugei'),
+      "a clan's, people's or dynasty's name as a given name": W('Naiman,Barlas,Jalayir,Borchigid,Yüan,Orda'),
+      "a place's name": W('Samarkand,Urgench,Bukhara,Fergana,Merv,Khwarezm'),
+      "a dynasty's name as a surname": W('Chagatai,Ilkhan,Ghurid,Seljuk,Ghaznavid,Timurid,Shaybanid,Mughal'),
+      "a whole people's or a later nation's name as a surname": W('Kipchak,Qipchaq,Oirat,Nogai,Kazakh,Uzbek,Kyrgyz,Uighur,Cumans,Zunghar,Dzungar,Kalmyk,Tatar,Bashkir,Kumyk,Karachay,Balkar,Karakalpak'),
+      'a title, a rank or a plural as a name': W('Noyans,Khatan,Oghul'),
+      "another world's word": W('Yüan,Liqian,Organa'),
+      'a modern given name': W('Gantulga,Nergüi,Oyun,Purev,Saikhan,Zolboo,Altankhuyag,Bayasgalan,Gantögs,Khishigbayar,Luvsandorj,Naranchuluun,Otgonbayar,Rentsendorj,Sükhbaatar,Tserenpuntsag,Uranchimeg,Vandansüren,Zagdaakhüü,Bilgüün,Erdenebayar,Enkhbold,Vachir,Mönkhtsetseg,Narantuya,Otgontuya,Purevdorj,Solongo,Unurtsetseg,Vangchug,Yanzhima,Zolzaya,Altantsetseg,Burmaa,Chimgee,Dolgorsüren,Enkhjargal,Gereltsetseg,Khongorzul,Lkhagvajav,Mönkhzul,Namsrai,Oyuntuya,Purevdulam,Selmeg,Tuyaa,Urangua,Yanjmaa,Zulzaga,Ariun,Bayarmaa,Enkhtuya,Gantuyaa,Khurelbaatar,Munkhtuya,Sarnai'),
+      'one name in two spellings': W('Ögedei,Ügedei,Möngke,Mongke,Khubilai,Qubilai,Temür,Timur,Yesukhei,Yisugei,Qonggirad,Ongirad,Önggirad,Taichiud,Tayichi\'ud,Kipchak,Qipchaq,Zunghar,Dzungar,Borte,Börte,Hoelun,Höelün'),
+    },
+    wrongSex: { male: W('Borte,Hoelun,Uranchimeg'), female: W('Güyük,Üljeytü,Khurelbaatar,Oghul') },
+    prefixes: { 'Mongol and Turkic': W('Khan,Temür,Altai,Bayan,Buyan,Chinggis,Darhan,Erden,Khutulun,Mönkh,Ögedei,Sübetei,Tumen,Ulaan,Yeke,Bayar,Jalal,Keshig,Nokhoi,Onon,Qara,Sarai,Tarkhan,Ulan,Vatan,Zuu'), 'modern given name': W('Gantulga,Gankhuu'), Hungarian: W('Zoltan'), 'Russian word': W('Yurt') },
+    suffixes: { 'Mongol and Turkic': W('abad,balik,baliq,bash,bulag,buurt,caravansarai,davan,gol,ger,han,hiid,iin,khurel,kotan,köl,kul,kum,khand,kher,nuur,obo,ordu,örtöö,saray,serai,shari,tala,tash,üüd') },
+    suffixNotPlace: W('caravansarai,ger,hiid,iin,khurel,üüd'),
+    ownPrefixBlocks: W('Mongol and Turkic'),
   },
 };
 const T = BLOCKS[CULTURE]; if (!T) { console.error(`cm-naming: no table for ${CULTURE}`); process.exit(2); }
@@ -126,7 +153,7 @@ console.log('\n| a name in a defect class | people (record) | people printed | t
 for (const [k, e] of Object.entries(cls).sort((a, b) => b[1].people - a[1].people)) console.log(`| ${k.replace('|', ': ')} | ${e.people} | ${e.printed} | ${clsTowns[k] || 0} | ${[...e.names].join(', ')} |`);
 const tb = (n) => { const p = L.settlementPrefixes.filter((x) => n.startsWith(x)).sort((a, b) => b.length - a.length)[0]; const sfx = p ? n.slice(p.length).toLowerCase() : ''; return { p, sfx, cross: p ? !pb(p).some((x) => sb(sfx).includes(x)) : null, notPlace: T.suffixNotPlace.includes(sfx) }; };
 const tn = tnames.map((n) => ({ n, ...tb(n) }));
-console.log(`\n- the births' own town names: ${tn.length}; two halves of no shared block ${tn.filter((x) => x.cross).length} (${tn.filter((x) => x.cross).slice(0, 12).map((x) => x.n).join(', ')}); a suffix that is no place-word ${tn.filter((x) => x.notPlace).length} (${tn.filter((x) => x.notPlace).slice(0, 8).map((x) => x.n).join(', ')}); a prefix of another world (${Object.entries(T.prefixes).filter(([b]) => b !== 'Nahuatl' && b !== 'Maya').map(([, X]) => X.join(', ')).join('; ')}) ${tn.filter((x) => x.p && pb(x.p).some((b) => b !== 'Nahuatl' && b !== 'Maya')).length} (${tn.filter((x) => x.p && pb(x.p).some((b) => b !== 'Nahuatl' && b !== 'Maya')).map((x) => x.n).join(', ')}); not parsed ${tn.filter((x) => !x.p).length}`);
+console.log(`\n- the births' own town names: ${tn.length}; two halves of no shared block ${tn.filter((x) => x.cross).length} (${tn.filter((x) => x.cross).slice(0, 12).map((x) => x.n).join(', ')}); a suffix that is no place-word ${tn.filter((x) => x.notPlace).length} (${tn.filter((x) => x.notPlace).slice(0, 8).map((x) => x.n).join(', ')}); a prefix of another world (${Object.entries(T.prefixes).filter(([b]) => !T.ownPrefixBlocks.includes(b)).map(([, X]) => X.join(', ')).join('; ')}) ${tn.filter((x) => x.p && pb(x.p).some((b) => !T.ownPrefixBlocks.includes(b))).length} (${tn.filter((x) => x.p && pb(x.p).some((b) => !T.ownPrefixBlocks.includes(b))).map((x) => x.n).join(', ')}); not parsed ${tn.filter((x) => !x.p).length}`);
 const all = [...rendered.values()].map((f) => JSON.parse(readFileSync(f, 'utf8'))).filter((t) => t.culture === CULTURE);
 const words = { ...Object.fromEntries(Object.entries(L.titles || {}).map(([k, w]) => [`title ${k}: ${w}`, w])) };
 for (const [fam, lad] of Object.entries(CULTURE_OFFICE_TITLES[CULTURE] || {})) for (const c of new Set(Object.values(lad).filter(Boolean).flatMap((x) => (typeof x === 'string' ? [x] : [x.male, x.female])))) words[`office ${fam}: ${c}`] = c;
