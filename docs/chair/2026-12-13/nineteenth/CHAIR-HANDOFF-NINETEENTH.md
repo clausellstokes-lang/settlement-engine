@@ -4000,3 +4000,197 @@ TABLE A (point 2): what the page reads of a withheld house, kind by kind, by the
 | K9 | the foodways sentence, "flour from the mill" | 1 | composed without the withheld rows' sources |
 | K10 | the required row's own trace line | 284 rows | not cured: the trace is a log in order |
 | K11 | what the rows alone carried, the factions among them | 324; 134; 66 | goes with the rows; signed by cause and count on point 2 (k)'s condition |
+
+- **N-34 THE ENGINE'S FIVE PRODUCERS SIGNED ON THE WRITER'S OWN GATE; TWO OF THE CHAIR'S NAME-FORM RULINGS CORRECTED
+  ON THE READER'S ROWS; THE GREEK FOUNDERS ACCEPTED; THE CELTIC-INSPIRED WORDS AND THE STEPPE-INSPIRED CELLS RULED;
+  TWO BUILDERS' SUCCESSORS SEATED (written 11:48 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS. Push 32 put N-33 and the two start files on the remote at 11:32 UTC (`77bc57e34eca`).
+    - (a) SEATED, each by pointer, each in its predecessor's place (N-28 point 1 (c)). NAMES BUILD 4 at 11:33 UTC,
+      `session_01FbPLbg4XESTnCses19U396`, on `lane/names-build-2026-12-13` at `a2945aa8f36c`; its start file's sha256
+      on the record is `6f79d97c55c115e0912c1942229c102939362ad4a5aa85726417dedcb6752b0e`. STAPLE BUILD 8 at 11:42
+      UTC, `session_01FbPLbfpXch9Ea6K2yDDdh3`, on `lane/staple-build-2026-12-12` at `36259b3661a6`; its start file's
+      sha256 is `4b241349eb61405624a27eab5c148b30ded15f2943f47702ff2fa73ac3eb2d62`.
+    - (b) CLOSED: STAPLE BUILD 7 BUILT `68238458d824`, its close's commit `36259b3661a6` (11:33 UTC). THE TIE OF N-32
+      POINT 3 IS ACCEPTED, its diff read by the chair: one sentence more in the words' table of
+      `src/generators/stapleOf.js`, "rice and maize, and bakes little bread"; the mill's fall-back to the maize line
+      and the step's skip gone from `assembleInstitutions.js`; the test turned from "a tie takes none" to the sentence
+      on two made mixes. By the seat: red first, the plant red, the whole record over the 1,245 moving in 0. The seat
+      checked the chair's reading of the code and found it right: a withheld row outside a substitute place has a
+      grain above bread, so the one tie it can meet is rice with maize.
+    - (c) EIGHT RUN: the builders STAPLE BUILD 8, NAMES BUILD 4, NAMES ROWS BUILD 2, NAME FORMS BUILD 3, SOUTH ASIAN
+      BUILD 5 and ENGINE STEP 11; the readers SERVER-VEIL CHECK 5 and NAME FORMS CHECK 2, which closes after its last
+      section.
+    - (d) THE READER'S PLACE THAT FREES AT THAT CLOSE: N-26 POINT 6 (e) IS AMENDED. HOUSE NAMES CHECK 2 takes it, and
+      the lists' reader takes the place after. WHY: the houses' second check gates the six's rows, which the rows'
+      builder reaches next, and a wrong name is cheapest to find before it is built; its brief stands ready on the
+      record; and the owner's latest word is the houses' counterparts. The lists' reader gates swaps that the
+      cultures' builder has other work ahead of. A reading at 11:40 UTC shows room for eight and not for a ninth; it
+      is read again at about 13:00 UTC.
+    - (e) THE NAMES' ROWS (NAMES ROWS BUILD 2, `44d1963ea`): the names' lane merged one way at `7610aae04625`, no file
+      in common; four rows that waited on a walker's print built (two East-Asian-inspired, two South-Asian-inspired
+      with three twins); by the seat red first, the field 169 lines in 31 South-Asian-inspired towns and 37 in 5
+      East-Asian-inspired, none elsewhere. STILL WAITING BY NAME: the East-Asian-inspired "Black market bazaar", whose
+      twin one arm of a walker still refuses. ONE TEST IS RED ON THE JOINED TREE, `whoRunsThisTownDm`, and red on the
+      names' lane itself at the merged commit: it is the names' lane's to cure, and NAMES BUILD 4 is told so.
+  - 2. THE ENGINE: THE FIVE PRODUCERS' TABLE SIGNED (ENGINE STEP 11, `769e150827`, documents and a tool, nothing
+    built; `data/u8-five-producers.md` read whole by the chair, every producer's row; given to the seat by message at
+    11:40 UTC, of which this is the record).
+    - (a) THE FINDING. No chain writes any of the five entries. The export writer writes each on a house's standing,
+      through its own gate tables. The houses' own chains seldom stand where the entries are written (the alchemy
+      chain in 0 of 25 towns, the smelting chain in 10 of 24, the mines' chains in 18 of 28), and where they stand
+      they name other goods (the planar chain in 24 of 24, the scholarship chain in 12 of 12).
+    - (b) (A) IS THE DATUM, SIGNED: NO NEW ROW. The kernel reads the writer's own gate. For an export entry, beside
+      the chains it counts today, it counts one chain for each house of the town that the writer's gate names for that
+      entry, unless a chain of that house already counts for it. EACH HOUSE ONCE, as N-29 point 7 (d) reads: a mine
+      and a smelter are two, the traders and the embassy are two, and the kernel holds no pairing rule. WHY: N-29
+      point 7 (e) ruled what is true of each house "wherever the engine stores it", and the seat found it already
+      stored where the entry is written. One truth, read by the writer and by the kernel, cannot part from itself.
+    - (c) THE RATES, OLD BESIDE NEW, SIGNED AS THE SEAT TABLES THEM over the 720 (104 producers): "Alchemical
+      reagents" 6 in all 25 (today 3); "Planar trade access" 12 in 22 and 6 in 2 (today 3); "Rare texts" 6 in 11 and
+      12 in 1 (today 3); "Precious metals" 18 in 9, 12 in 13 and 6 in 8 (today 6 in 22 and 3 in 8); "Raw gemstones" 6
+      in 5, 12 in 4, 18 in 1, 24 in 2 and 30 in 1 (today 3 in 5, 6 in 4, 12 in 1, 18 in 2 and 24 in 1).
+    - (d) REJECTED BY THE MEASURE: a row of the chain table. The chains do not stand where the entries are written; a
+      chain's outputs are cut to four on the record and to two on the export list; and the one chain that would reach
+      counts its two houses once.
+    - (e) THE CONDITIONS. ONE READ: the kernel asks the same exported function the writer asks, over the gates as they
+      stand, through the same matching; no second copy of a gate's words or of its matching anywhere; a test proves
+      the two cannot part, red first on a plant. THE RULE IS GENERAL IN ITS WORDS AND SIGNED ON THE FIVE: no list of
+      five entries is written into the kernel; at the build the seat counts every producer of the 720 whose rate
+      moves, and ANY PRODUCER OUTSIDE THE FIVE THAT MOVES IS TABLED BY ENTRY, old beside new, AND SENT TO THE CHAIR
+      BEFORE THE BUILD IS PUSHED. Red first on a made town for each kind of gate the read covers. No birth moves and
+      no golden is taken again; what moves in the pulse's own corpus is named for signing, as the earlier course's
+      was.
+    - (f) THE MESSAGE NETWORK, the one of several that N-29 point 7 (d) left for the seat to name
+      (`r2s-wartime-metropolis-3`): BY (A) IT COUNTS TODAY, AS THE WRITER READS IT, AND NOT BECAUSE IT IS TRUE. It is
+      no house of texts: the gate's word is read inside another word of that house's name. THE KERNEL GETS NO
+      EXCEPTION OF ITS OWN, since two truths would part. The slip is the gate's and is cured in the gate, where both
+      read it; when it is, the kernel follows with no change of its own. Its town's 12 stands meanwhile, named.
+    - (g) THE CLASS, A MEASURE OF ITS OWN AFTER (A) IS BUILT (documents and a tool, nothing built). The gates match a
+      word by its letters anywhere in a house's name, with one exception written by hand, the mill's. The seat tables
+      every word of the tables the export writer and the made list read against the catalogue's names: each pair where
+      the word is matched inside a longer word of the name, and, apart, each pair matched at a word's start whose
+      house is plainly of another trade; for each pair, the births where that pair alone writes an entry or opens a
+      gate. THE CHAIR RULES PAIR BY PAIR ON THAT TABLE. WHY NOW: the owner judges towns by coherence, and (A) makes
+      the gate a datum two readers share. Custom houses are untouched.
+    - (h) THE 18 LINES THAT STAND ABOVE WHAT EACH HELD BEFORE THE GOODS WERE KEYED. ELEVEN RISE BY (A), table A,
+      SIGNED BY CAUSE: the house on whose standing the entry is written is now counted as its maker, where before the
+      keying nothing matched the entry's letters. SEVEN, all of "Raw gemstones", stand above already today, because
+      the door reads that entry as the luxury goods and the luxury chains count for it; each rises by one chain's rate
+      more. Those seven are not this ruling's: named, in the seat's table by town.
+    - (i) NAMED, NOT BUILT. The recipes' five silences: not built, and not made a second store of the same truth; what
+      is left is a question of print, whether any page prints a want from the supply account beside the export that
+      the same house's standing writes, for the supply pages' next reading. "Raw gemstones" read as the luxury goods:
+      untouched. ONE SENTENCE OF THE SEAT'S DOCUMENT was named to it for rule 18: by its own rows the keyed kernel
+      counts a chain today in 8 of the 13 gemstone producers, not in 11.
+    - (j) THE JOIN: the staple's unit 5 may change `src/generators/computeActiveChains.js` too. The engine's change
+      there is the one exported read; both seats name their lines in their STATE; the engine's lane is merged into the
+      staple's only at the chair's word (N-33 point 2 (l)).
+  - 3. THE NAME FORMS OF THE FIVE: THE READER'S SECTIONS READ WHOLE (NAME FORMS CHECK 2: the East-Asian-inspired
+    `3fc0d6d882`, the South-Asian-inspired `e13e531d98`, the Mesoamerican-inspired `d0a12369ca`, the Arabic-inspired
+    `fa4587d0de`; the Steppe-inspired rows by its message, their section to come; the rulings given to the reader by
+    message at 11:41 UTC, of which this is the record).
+    - (a) THE COUNTS, by the reader. East-Asian-inspired: 14 rows, 2 stand, 9 stand thin, 1 does not stand, 2 not
+      found; 35 searches. South-Asian-inspired: 10 rows, 1 stands, 7 stand thin, 2 do not stand; 34 searches.
+      Mesoamerican-inspired: 9 rows, 2 stand, 7 stand thin; 30 searches. Arabic-inspired: 17 rows, 6 stand, 7 stand
+      thin, 3 not found, 1 does not stand; 32 searches. The rows that do not stand in the first two were ruled in N-32
+      point 5.
+    - (b) TWO OF THE CHAIR'S RULINGS ARE CORRECTED BY NAME (rule 18). N-20 POINT 3 (e): ITS GROUND WAS WRONG. It made
+      no title of reign for a woman who rules because no source gave one. The reader shows a woman who ruled in 1250
+      under one. A WOMAN WHO RULES BEARS "al-Malika" BEFORE HER NAME, as the man bears his title of reign. The style
+      that holds a faith's own word and the one that names a living faith's people are not used (N-8 point 4 (e)).
+      N-20 POINT 4 (c), ITS LAST SENTENCE: "of the Golden Kin" IS THE RULING HOUSE'S, NOT THE RULER'S ALONE. By the
+      reader the term named the whole ruling family. The ruler and the ruler's blood kin bear it; a wife keeps her
+      birth clan (N-20 point 4 (d)); servants do not bear it, which one article alone would give them.
+    - (c) A FORM NOT FOUND AND NOT READ AGAINST STAYS AS TABLED, AND ITS RATIONALE'S LINE SAYS IT IS THE MAN'S FORM
+      CARRIED OVER OR THE GAME'S OWN, NEVER A FINDING. So stay: the Chinese-inspired block's woman's number-name; the
+      warrior house's woman's form; the Arabic-inspired woman's own trade's word and her nickname; the Arabic-inspired
+      origin from a word of the land, the game's device so that no real city is named; the Steppe-inspired lord's
+      poorer clansmen bearing his great clan, by the owner's rule that a noble lineage may name those of it who are
+      not noble; the Steppe-inspired townsman's town, for a townsman of a town alone, as that world's townsmen were
+      named in their western neighbours' manner, and not found among the herders.
+    - (d) RULED ROW BY ROW. A SOVEREIGN OF THE JAPANESE-INSPIRED BLOCK NEVER BEARS A BIRTH-ORDER CALLING NAME: the one
+      name is drawn from the personal names. THE GUARD AGAINST A FAMOUS PERSON'S WHOLE NAME (N-23 point 4 (b)) HOLDS
+      IN EVERY CULTURE; the measure's example of a court lady is a famous woman's own name, leaves the examples, and
+      is that guard's first row for its culture. THE NAHUA-INSPIRED BLOCK'S NUMBERED DAY NAME BECOMES RARE: about one
+      man in twenty below the noble where the table had three in ten; the bare day sign is a name of the one-name
+      pool, as the age's one census has it, and that pool takes the difference; the share is the chair's. THE
+      ZAPOTEC-INSPIRED DAY NAME STANDS as the scholars' rendering of the date, and its line claims nothing of the
+      spoken words. THE SOUTH-ASIAN-INSPIRED FATHER'S SHARES DO NOT MOVE: one reading has the father's slot standard
+      and another rare. The departures the measures named stand as named: the court's particle kept off the commoner;
+      the lord's ending that the age did not keep for lords alone; the particles of the Maya-inspired block left out.
+    - (e) THE NAMES BESIDE THE FORMS, in all four sections (given names of today or of a later age, an epic's or a
+      novel's, a title borne as a name, another people's spelling), ARE ROWS FOR THE LISTS' READER: a swap in its
+      place after a sourced sort of each list (N-26 point 6 (d)), not ruled name by name here. ONE READING OF N-19
+      POINT 8 (f) for that reader: a god's own chief name, bare, leaves; an epithet the age's people bore as a
+      personal name stays. A title standing as a given name in the Steppe-inspired list, found by SOUTH ASIAN BUILD 5
+      on a card of its field, is one such row.
+    - (f) LEADS FROM THE CHAIR'S MEMORY, UNVERIFIED, for the next reader of the forms to search and not to trust: for
+      the woman's number-name, the sword dancer of a Tang poem and the commoners of one Song collection of tales; for
+      the woman's own trade's word, a woman calligrapher of twelfth-century Baghdad known by her craft's word; for the
+      origin from a word of the land, a fourteenth-century poet and builder named "of the coast"; for the noble
+      house's name, a vizier's house and an emir's house each known by a family's name.
+  - 4. THE GREEK-INSPIRED KINDRED'S NAME: THE TWENTY FOUNDERS ACCEPTED (NAME FORMS CHECK 2, `0fba2221f8d3`, row GR-K2,
+    read whole by the chair; N-32 point 4). Each founder is a name a person of the polis's age is recorded bearing;
+    none is a god's; none founded a real kindred, dynasty or people. Beside each stands its kindred's name in the
+    histories' English form ("of the Sostratids", "of the Phormionids", "of the Niciads"), each checked by the reader
+    against the real kindreds, clans and dynasties its searches returned and those it recalls. THE FOUNDER'S NAME
+    NEVER PRINTS. A NAMED LIMIT, in the reader's words: one scholar's list of the Attic kindreds was not read whole.
+    N-32 POINT 4'S CONDITION IS MET BY THIS ENTRY: the builder may build the form from that table, at that commit.
+  - 5. THE CELTIC-INSPIRED WORDS, TABLE (a), ACCEPTED AS WORDED (SOUTH ASIAN BUILD 5, `7b3a96cbae`,
+    `CELTIC-WORDS-TABLE.md`, its 36 rows read whole by the chair; N-31 point 2 (e), N-12 point 4 (a)).
+    - (a) THE WORDS: "sacred enclosure" for the house; "sanctuary" where the leaf's word is short or part of another
+      word; "great sanctuary" for the great temple; "offerings" as the leaf has it. Only the temple's word changes:
+      every other word of each line is the leaf's line as the five print it today ("Sanctuary Offerings & Rents"; "the
+      sanctuary gains while the seat struggles"; "Clustered around the sacred enclosure and green"; "A great sanctuary
+      dominates the skyline."; "before the sanctuary court").
+    - (b) THREE LINES ARE NOT WORDED AND PRINT THE LEAF'S OWN TWIN, whatever the town holds: a tower or a spire is the
+      church's own (two arrival scenes), and a sacred enclosure has no roof to mend (one holder's constraint).
+    - (c) ONE MECHANISM, built with the Norse-inspired leaving: each line of a phrase's declared set may carry a word
+      of its own keyed by culture; a phrase's needs and its twin do not change, so a town draws the same member as the
+      five do.
+    - (d) NAMED BY THE SEAT, NOT WORDED: a word of the culture's own for its priests; one line's device that is a
+      church's; the druid's words, held (N-19 point 6 (a)). Each row is the owner's to strike.
+  - 6. THE STEPPE-INSPIRED CELLS RULED ON THE MEASURE (SOUTH ASIAN BUILD 5, `7b3a96cbae`, `STEPPE-MEASURE.md`, read
+    whole by the chair; N-20 point 5 (f)).
+    - (a) THE MEASURE, over 42 births and the two tables asked directly. The face's honorific is the table that
+      prints. "Khan" prints for a noble house's lord in 2 births and "Khatun" for a lady in 3. THE CULTURE'S OFFICE
+      LADDER PRINTS ON NO PAGE TODAY. No card prints two words of rank.
+    - (b) N-20 POINT 5 (c) IS CORRECTED (rule 18): it said the office table "already prints" the sovereign's word by
+      tier. By the measure that table prints on no page.
+    - (c) THE CELLS. The lord of a noble house, a man: "Khan" to "Noyan", built now as N-20 point 5 (c) ruled it. The
+      lady: "Khatun" stands. THE MONARCH'S FACE, a man "Khan" and a woman "Great Khatun", AT EVERY SIZE: the honorific
+      reads no size today, and no new reading is built for it. "Khagan" stays the ladder's word at a metropolis and
+      prints nowhere today. The ladder's woman who rules: "Khatun" to "Great Khatun" at every size from a town, so
+      that the two tables agree; no page moves. THE WAR-LEADER AND THE MILITARY OFFICE KEEP "Noyan": in that world the
+      lord was the commander and one word named both; "one office, one word" forbids two words for one office, not one
+      word for two.
+    - (d) NAMED, NOT BUILT: a word of the war-leader's own, the valiant's title, from the chair's memory and
+      unsearched, a row for a reader. "Lord" inside three houses' names in that culture's towns (66 lines in 11 of the
+      42): the names' rows' matter.
+    - (e) Every golden that prints a lord's word is named for the chair's signing when the cells are built.
+  - 7. WHAT THE OWNER IS SHOWN, with no question, each his to strike: "al-Malika" for a woman who rules in the
+    Arabic-inspired towns; "of the Golden Kin" for the ruling house's kin and not the ruler alone; the kindreds' names
+    of point 4; the Celtic-inspired words of point 5; "Noyan" for a Steppe-inspired lord, "Khan" and "Great Khatun"
+    for its monarch; the tie's sentence as built; the eleven lines of table A.
+  - 8. OWED BY THE CHAIR: HOUSE NAMES CHECK 2 seated at NAME FORMS CHECK 2's close; the lists' reader's brief, now
+    with the rows of point 3 (e), and its seating in the place after; a brief for the next reader of the forms (the
+    builder's tables, the leads of point 3 (f), the Steppe-inspired section's rows); the engine's build signed when it
+    comes, then its table of the gates' words ruled pair by pair; the staple's one table signed; the moved town names
+    signed; and the rest as N-33 point 5, N-32 point 8 and N-31 point 8 list it.
+
+TABLE A (point 2 (h)): the eleven lines that rise by (A) above what each held before the goods were keyed, by ENGINE
+STEP 11's table at `769e150827`; a rate is 6 a chain, with a floor of 3.
+
+| entry | the house that writes it | town | before the keying | today | by (A) |
+|---|---|---|---|---|---|
+| "Alchemical reagents" | Alchemist shop | `r2r-town-38` | 3 | 3 | 6 |
+| "Alchemical reagents" | Alchemist shop | `r2r-town-49` | 3 | 3 | 6 |
+| "Alchemical reagents" | Alchemist shop | `r2r-town-57` | 3 | 3 | 6 |
+| "Alchemical reagents" | Alchemist shop | `r2s-famine-town-3` | 3 | 3 | 6 |
+| "Rare texts" | Sage's quarter | `r2r-metropolis-23` | 3 | 3 | 6 |
+| "Rare texts" | Sage's quarter | `r2s-monster_pressure-city-1` | 3 | 3 | 6 |
+| "Precious metals" | Smelter | `r2r-town-48` | 3 | 3 | 6 |
+| "Raw gemstones" | Mine (open cast) | `r2r-hamlet-32` | 3 | 3 | 6 |
+| "Raw gemstones" | Mine | `r2r-town-45` | 12 | 12 | 18 |
+| "Raw gemstones" | Mine | `r2r-city-30` | 3 | 3 | 6 |
+| "Raw gemstones" | Mine | `r2r-metropolis-12` | 3 | 3 | 6 |
