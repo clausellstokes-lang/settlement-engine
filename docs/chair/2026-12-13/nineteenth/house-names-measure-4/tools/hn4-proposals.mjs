@@ -20,6 +20,8 @@
  * the owner's veto; none prints until its lines agree (N-11 point 5 (e)). A source's grade rides in the report.
  */
 
+import { NORSE, NORSE_OLD } from './hn4-norse.mjs';
+
 export const CULTURES = Object.freeze(['germanic', 'norse', 'celtic']);
 export const STAPLE_HOUSES = Object.freeze(new Set(['Access to external mill', 'Mill', 'Mills (2-5)', 'Bakers (5-15)']));
 export const GAME_SHELVES = Object.freeze(new Set(['Magic', 'Adventuring', 'Exotic']));
@@ -100,8 +102,8 @@ const GERMANIC = {
   'Multiple theaters': X('as the rung below'),
   'Opera house': N('Hall of music', 'opera is Italy\'s, of 1600; that world\'s elite patronage of music was the court\'s musicians and the mastersingers\' contests (the Arabic- and Steppe-inspired word, N-11 and N-12)'),
   'Bardic college': R(null, 'RULED as today (N-12 point 4). JUDGED WRONG: the bard is the Celtic world\'s word; that world\'s formal teaching of song was the mastersingers\' song school (Singschule); "Song school" or the Latin\'s "College of music" would read true'),
-  'Brothel (red light district)': W('Frauenhaus: the town-licensed brothel; "red light district" is a phrase of the 1890s, weighed: "Brothel quarter" says as much'),
-  'Red light district': W('as the row above'),
+  'Brothel (red light district)': N('Brothels', 'the town-licensed brothels (Frauenhaus); "red light district" is a phrase of the 1890s, the same phrase as the four of N-20 point 11 (f)'),
+  'Red light district': N('Brothel quarter', 'the brothels\' lane (Frauengasse) (N-20 point 11 (f): one of the four names that hold a later age\'s phrase in every culture)'),
   'Gladiatorial school': R('Fencing school', 'RULED (N-12 point 4): the fencing guilds\' public prize-fights (Fechtschule). Judged right'),
   'Colosseum/arena': R('Great arena', 'RULED (N-12 point 4). Judged right; the tournament lists (Turnierplatz) weighed'),
   // THE CRIMINAL SHELF: the game's own
@@ -182,7 +184,7 @@ const GERMANIC_FACES = {
 };
 
 /** THE OLD WORD a renaming leaves in its lines, by house, and the phrase that stands in its place: [house, oldRe, twin]. */
-export const OLD_WORDS = Object.freeze([
+const BASE_OLD = [
   ['Shepherd collective', /\bcollective\b/i, 'common flock'],
   ['International trade center', /\b(international|trade cent\w*)\b/i, 'merchants\' exchange'],
   ['Coaching inn', /\bcoach\w*/i, 'relay inn; the coach\'s line twinned as the road\'s horses'],
@@ -210,10 +212,17 @@ export const OLD_WORDS = Object.freeze([
   ['Palace/government complex', /\b(government complex|ministr\w+)\b/i, 'palace and chancery; the offices of the chancery'],
   ['Citadel', /\bcitadel\w*/i, 'castle'],
   ['Opera house', /\bopera\w*/i, 'hall of music; music'],
-]);
+  ['Brothel (red light district)', /\bred[- ]light\b/i, 'brothels'],
+  ['Red light district', /\bred[- ]light\b/i, 'brothel quarter'],
+];
+/** Every culture's rows; a row that names a culture is that culture's, a row that names none is the Germanic-inspired's. */
+export const OLD_WORDS = Object.freeze([...BASE_OLD, ...NORSE_OLD]);
+/** The old-word row of a house in a culture: its own first, else the row that names no culture. */
+export const oldFor = (house, culture) => OLD_WORDS.find((e) => e[0] === house && e[3] === culture) || OLD_WORDS.find((e) => e[0] === house && !e[3]);
 
 /** @type {Readonly<Record<string, { cells: object, own: object, faces: object, sameWhy: (w: string) => string }>>} */
 export const CULTURE_DATA = Object.freeze({
+  norse: NORSE,
   germanic: { cells: GERMANIC, own: GERMANIC_OWN, faces: GERMANIC_FACES, sameWhy: (w) => `that world's own name for it is the plain word (German: ${w})`, gameWhy: 'the game\'s own house; no word of that world reads plainly better' },
 });
 

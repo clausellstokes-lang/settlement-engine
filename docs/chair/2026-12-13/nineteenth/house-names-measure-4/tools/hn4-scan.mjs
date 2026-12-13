@@ -37,8 +37,8 @@ const changed = new Map();
 const changedFaces = new Map();
 const nocounter = new Map();
 for (const r of rows) if (r.rule === 'NOCOUNTER') { if (!nocounter.has(r.culture)) nocounter.set(r.culture, new Set()); nocounter.get(r.culture).add(r.stored); }
-const { OLD_WORDS } = await import('./hn4-proposals.mjs');
-const oldOf = (n) => (OLD_WORDS.find(([h]) => h === n) || [null, null])[1];
+const { oldFor } = await import('./hn4-proposals.mjs');
+const oldOf = (n, k) => (oldFor(n, k) || [null, null])[1];
 const oldLines = {}; // culture|house|kind -> Set of towns
 for (const r of rows) {
   if (r.rule !== 'NEW') continue;
@@ -63,11 +63,11 @@ for (const row of plan) {
   const faces = (Array.isArray(s.npcs) ? s.npcs : []).map((c) => c?.institution?.title).filter((t) => typeof t === 'string' && (changedFaces.get(culture) || new Set()).has(t));
   const nc = names.filter((n) => (nocounter.get(culture) || new Set()).has(n));
   for (const inst of Array.isArray(s.institutions) ? s.institutions : []) {
-    const re = mine.has(inst?.name) ? oldOf(inst.name) : null;
+    const re = mine.has(inst?.name) ? oldOf(inst.name, culture) : null;
     if (re && typeof inst.desc === 'string' && re.test(inst.desc)) (oldLines[`${culture}|${inst.name}|description`] ||= new Set()).add(row.seed);
   }
   for (const list of Object.values(s.availableServices || {})) for (const sv of Array.isArray(list) ? list : []) {
-    const re = mine.has(sv?.institution) ? oldOf(sv.institution) : null;
+    const re = mine.has(sv?.institution) ? oldOf(sv.institution, culture) : null;
     if (re && (re.test(String(sv.name || '')) || re.test(String(sv.desc || '')))) (oldLines[`${culture}|${sv.institution}|service`] ||= new Set()).add(row.seed);
   }
   births.push({ seed: row.seed, culture, sourceKeys: s.culturalIdentity?.sourceKeys || null, tier: s.tier, stands, faces, nc });

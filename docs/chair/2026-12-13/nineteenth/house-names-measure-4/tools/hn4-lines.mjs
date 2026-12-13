@@ -12,7 +12,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { OLD_WORDS } from './hn4-proposals.mjs';
+import { oldFor } from './hn4-proposals.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../../..');
 const src = (q) => import(resolve(ROOT, 'src', q));
@@ -55,7 +55,7 @@ let total = 0; let withOld = 0;
 for (const k of [...new Set(rows.map((r) => r.culture))]) {
   out.push(`## ${k}`, '', '| house | new name | lines read | with the old word | the old words | the twin |', '|---|---|---|---|---|---|');
   for (const r of rows.filter((x) => x.kind === 'house' && x.culture === k && x.rule === 'NEW')) {
-    const ow = OLD_WORDS.find(([h]) => h === r.stored);
+    const ow = oldFor(r.stored, k);
     const ls = linesOf(r.stored);
     const hit = ow ? ls.filter((l) => ow[1].test(l.text)) : [];
     total += ls.length; withOld += hit.length;

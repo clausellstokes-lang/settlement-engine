@@ -12,8 +12,8 @@ births (`censusPlan('r2')`).
 
 | culture | read | NEW (of them, the owner's proposals) | RULED | SAME | NOWORD | NOCOUNTER | GAME | STAPLE | faces NEW | collisions | lines with the old word | banked towns where a NEW house stands |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Germanic-inspired | whole, 282 of 282 and 185 faces | 27 (13) | 11 | 187 | 11 | 4 | 38 | 4 | 14 | exit 0 | 54 of 362 | 66 of 69 |
-| Norse-inspired | not yet read | | | | | | | | | | | |
+| Germanic-inspired | whole, 282 of 282 and 185 faces | 29 (13) | 11 | 187 | 9 | 4 | 38 | 4 | 14 | exit 0 | 54 of 386 | 66 of 69 |
+| Norse-inspired | whole, 282 of 282 and 185 faces | 34 (none: the six's church words are not this world's) | 18 | 105 | 12 | 73 | 36 | 4 | 12 | exit 0 | 85 of 414 | 58 of 58 |
 | Celtic-inspired | not yet read | | | | | | | | | | | |
 
 ## METHOD
@@ -57,9 +57,9 @@ gate holds the church's stored words here (N-12 point 4 (c)), so its lines print
 | Infrastructure (22) | 3 | 1 | 18 | 0 | 0 | 0 | 0 |
 | Defense (19) | 1 | 0 | 18 | 0 | 0 | 0 | 0 |
 | Criminal (22) | 0 | 1 | 9 | 0 | 0 | 12 | 0 |
-| Entertainment (16) | 1 | 3 | 8 | 2 | 2 | 0 | 0 |
+| Entertainment (16) | 3 | 3 | 8 | 0 | 2 | 0 | 0 |
 | Magic (11), Adventuring (6), Exotic (7) | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
-| **all 282** | **27** | **11** | **187** | **11** | **4** | **38** | **4** |
+| **all 282** | **29** | **11** | **187** | **9** | **4** | **38** | **4** |
 
 Faces (185): 14 NEW, 10 named for another unit, 161 follow their houses unchanged.
 
@@ -98,6 +98,8 @@ village, W town, C city, M metropolis).
 | Infrastructure | Palace/government complex | Palace and chancery | "government complex" and "ministries" are later; that world governed from the prince's palace and its chancery (Kanzlei) | RECALLED, no work named | none (a seat) | 3 of 11: "ministries" to "the chancery's offices" | 11 (M11) |
 | Defense | Citadel | Castle | the citadel is an Italian fortress of the sixteenth century; the inner fortress of that world's towns was the town castle (Burg), kept by the castellan | RECALLED, no work named | the castellan, unchanged: it agrees | 0 of 19 | 14 (W1 C6 M7) |
 | Entertainment | Opera house | Hall of music | opera is Italy's, of 1600; that world's elite patronage of music was the court's musicians and the mastersingers' contests; the Arabic- and Steppe-inspired word | RECALLED: Peri's Euridice (1600); Hans Sachs and the Nuremberg mastersingers | the master of the hall | 1 of 12: "an original operatic work" to "an original work of music" | 7 (M7) |
+| Entertainment | Brothel (red light district) | Brothels | the town-licensed brothels (Frauenhaus); "red light district" is a phrase of the 1890s, the phrase of N-20 point 11 (f) | RECALLED: Lyndal Roper, The Holy Household (1989), for Augsburg's civic brothel | the madam, unchanged | 0 of 12 | 8 (C4 M4) |
+| Entertainment | Red light district | Brothel quarter | one of the four names of N-20 point 11 (f); the brothels' lane (Frauengasse) | as above | the district madam, unchanged | 0 of 12 | 12 (C5 M7) |
 
 **THE FACES, NEW** (14): the relay-inn keeper; the merchants' innkeeper (Host); the goldsmith; the burgomaster; the
 lord's bailiff; the speaker of the guilds; the first burgomaster (for the doge: one city's word); the master of the hall;
@@ -146,11 +148,10 @@ one named exception to the rule against a faith's own term, made for his eye (N-
 
 ### THE CELLS THAT KEEP TODAY'S NAME, AND WHY
 
-- **NOWORD (11)**: the Caravaneer's post and the Caravan masters' exchange (the lord's escort of wagon trains, Geleit;
+- **NOWORD (9)**: the Caravaneer's post and the Caravan masters' exchange (the lord's escort of wagon trains, Geleit;
   "caravan" is plain English for merchants travelling in company); the Luxury goods quarter (the mercers, Krämer); the
   Lord's steward, the Noble governor, the Village headman, the Merchant oligarchy, the Democratic assembly and the Royal
-  seat (above); the Brothel (red light district) and the Red light district (the town-licensed brothel, Frauenhaus; "red
-  light district" is a phrase of the 1890s, and "Brothel quarter" would say as much: named for the owner).
+  seat (above). (The two brothel houses were NOWORD at the first push; N-20 point 11 (f) made them NEW.)
 - **NOCOUNTER (4)**: the Slave market and its district (no market in persons in that age); the Theaters and Multiple
   theaters (no permanent playhouse; plays were staged in the square and the church).
 - **GAME (38)**: Magic, Adventuring and Exotic whole; the thieves', the assassins' and the underground houses; the
@@ -170,11 +171,11 @@ should stand there at all is the roster's question (N-11 point 5 (d)), named and
 
 ### THE COLLISIONS' RUN
 
-`hn4-collisions.mjs` over `TABLE-2.tsv`: exit 0. 38 changed cells (27 NEW, 11 RULED); no two houses of one tier block
+`hn4-collisions.mjs` over `TABLE-2.tsv`: exit 0. 40 changed cells (29 NEW, 11 RULED); no two houses of one tier block
 print one name, on the shown name or the label; no new name equals another house's key or label, a services key or a
 service's name; no two faces of one tier print one title, and no new honorific is another office's name. Barred on the
 way: "Monastery" (a services key, hence the Abbey), "the guildmaster" (another face's title, hence the speaker of the
-guilds), and the honorifics "Caravanserai Keeper", "Granary Keeper" and "Peat-Master", which kept the old word. 22
+guilds), and the honorifics "Caravanserai Keeper", "Granary Keeper" and "Peat-Master", which kept the old word. 23
 houses move in an A-to-Z list.
 
 ### THE WEIGHT
@@ -207,11 +208,182 @@ by the door's twin of the seam (the first reader's CN-5); nothing stored moves.
 
 ## THE NORSE-INSPIRED (`norse`)
 
-Not yet read.
+**THE WORLD READ.** The Viking Age, about 800 to 1050, as CULTURES MEASURE 3 read it over 124 births (its report at
+`e3495247151d`, "THE AGE"), and I take its reading: the profile's long halls and boat sheds by a landing; law speakers
+in assembly beneath a chieftain or royal representative; "Halls serve as trading places before specialized commercial
+institutions emerge"; household rites, oath sites, burial memory and formal sanctuaries; crews, ringworks, earth banks,
+beacons and a warrior following. Its register (`cultureOfficeTitles.js`): Jarl, Lawspeaker, Hersir, Stallari, King, High
+King; its overlay: the lord and the headman Jarl, the priests Godi and Gydja. READ FIRST, by `git show` alone: that
+report's renamed families, its leaks and coherence, its offices (with its names for the eight houses of office) and its
+units M3-1 to M3-11, and its gate measure's druid and builder notes. WHAT A HOLDER OF A RENAMED HOUSE STILL PRINTS IN THE
+OLD WORD, by its counts: the lanista (18 towns), the castellan (28), the charnel house's service, the gladiators' lines;
+each face is tabled below with its house. Because this world had no specialized commercial institutions, no guilds, no
+monks and no prisons, NOCOUNTER is this culture's commonest verdict after SAME: the house stands and keeps its name, and
+whether it should stand there is the roster's question (N-11 point 5 (d)), named and not answered.
+
+**THE COUNTS** (`hn4-table.mjs`), houses by shelf and verdict:
+
+| shelf | NEW | RULED | SAME | NOWORD | NOCOUNTER | GAME | STAPLE |
+|---|---|---|---|---|---|---|---|
+| Economy (80) | 3 | 4 | 41 | 3 | 27 | 2 | 0 |
+| Crafts (55) | 3 | 0 | 28 | 0 | 20 | 0 | 4 |
+| Religious (24) | 2 | 9 | 3 | 2 | 8 | 0 | 0 |
+| Government (20) | 6 | 0 | 4 | 4 | 6 | 0 | 0 |
+| Infrastructure (22) | 7 | 1 | 5 | 3 | 6 | 0 | 0 |
+| Defense (19) | 8 | 0 | 10 | 0 | 1 | 0 | 0 |
+| Criminal (22) | 0 | 1 | 9 | 0 | 0 | 12 | 0 |
+| Entertainment (16) | 3 | 3 | 5 | 0 | 5 | 0 | 0 |
+| Magic (11) | 2 | 0 | 0 | 0 | 0 | 9 | 0 |
+| Adventuring (6), Exotic (7) | 0 | 0 | 0 | 0 | 0 | 13 | 0 |
+| **all 282** | **34** | **18** | **105** | **12** | **73** | **36** | **4** |
+
+Faces (185): 12 NEW, 9 named for another unit, 164 follow their houses unchanged.
+
+### EVERY NEW CELL, SHELF BY SHELF, OLD BESIDE NEW
+
+Sources: CULTURES MEASURE 3's report (`e3495247151d`), read by `git show`, is the first source for this world; the rest is
+RECALLED, the works named where one is: Else Roesdahl, The Vikings (1987, English 1991), for the towns, the ramparts, the
+houses, the trade and the burials; Gwyn Jones, A History of the Vikings (1968), for the assemblies, the kings and jarls
+and the warband; Jesse Byock, Viking Age Iceland (2001), for the thing, the lawspeaker, the goði and the hreppr. No
+search was run.
+
+| shelf | stored (prints today) | new | why, in one line | face | lines, and the twin | towns |
+|---|---|---|---|---|---|---|
+| Economy | Shepherd collective | Summer pasture | "collective" is a twentieth-century word; flocks went to the shared summer pastures and their shielings (sel, sæter) | the head shepherd, unchanged | 0 of 5 | 3 (T3) |
+| Economy | International trade center | Trading hall | the profile's own words, "Halls serve as trading places"; one of the four names of N-20 point 11 (f) | the exchange master, unchanged | 1 of 5: "international merchant representatives" to "foreign merchants' representatives" | 13 (M13) |
+| Economy | Docks/port facilities | Landing and boat sheds | the profile's own words: ships were beached at a landing and housed in boat sheds (naust) | the landing master ("wharfinger" is a later word) | 4 of 23: "dock" to "landing"; "wharfage" to "landing dues" | 9 (W2 C1 M6) |
+| Crafts | Jeweller | Silversmith | that world's wealth was silver, worked into arm-rings and brooches | the silversmith | 0 of 15 | 0 |
+| Crafts | Vintner | Wine merchant | no grape grew there; Rhenish wine came through the trading towns (M3-10) | the wine merchant | 9 of 23, every description: "Presses and ages wine from local grapes". PRINTABLE ONLY WITH WHOLE-LINE TWINS ("Buys wine brought from the south and sells it by the cask"), or the row is struck, as N-12 point 4 (f) rules the cremation rungs | 14 (W1 C3 M10) |
+| Crafts | Village scribe | Rune carver | that world wrote in runes on wood and stone; parchment and letters came with the church | the rune carver | 8 of 9. NOT PRINTABLE YET: the line that stops it is "Copies letters, draws up simple contracts, reads documents for the illiterate", with its services "Letter writing", "Contract recording" and "Document reading": a written world's work, which runes did not do | 0 |
+| Religious | Graveyard | Burial mounds | mounds were raised over the dead (haugr), the profile's "burial memory"; no burial mound prints today (M3) | none | 2 of 11: "Consecrated ground" (the church's line, which the leaf twins) to "Hallowed ground" | 8 (V8) |
+| Religious | Parish burial grounds (Burial grounds) | Grave fields | a town's dead lay in grave fields of mounds and stone settings beyond it (Birka, Lindholm Høje) | none | 5 of 13: "congregation" to "household"; "sexton" to "keeper of the graves" | 11 (W11) |
+| Government | Lord's steward | Jarl's steward | the lord here is the jarl, as the overlay prints him; his estates were kept by stewards (ármaðr) | the steward, unchanged | 0 of 14 | 1 (H1) |
+| Government | Lord's appointee | Jarl's appointee | the lord here is the jarl | the jarl's appointee | 0 of 10 ("the lord's appointee" reads true of the jarl's) | 0 |
+| Government | Noble governor | King's jarl | the register's appointed ruler of a city is the Jarl: a king's jarl governed for him, as at Hlaðir | the governor (the overlay's) | 6 of 14: "royal or ducal appointee" to "the king's jarl"; "noble fief" to "the king's land" | 1 (M1) |
+| Government | Mayor and council | Lawspeaker and assembly | the register's word for a council's first is Lawspeaker; the profile's law speakers bargain in assembly | the lawspeaker | 9 of 18: "mayor", "council", "elected" to "lawspeaker", "assembly", "chosen at the assembly" | 3 (W1 M2) |
+| Government | Democratic assembly | Freemen's assembly | the assembly (þing) where every free man spoke; "democratic" is the Greek world's word | the speaker of the assembly, unchanged | 6 of 16: "voters" to "free men"; "ordinances" to "laws" | 0 |
+| Government | Royal seat | King's hall | the king held court in his hall | the monarch (the overlay's) | 6 of 14: "the crown" to "the king" | 3 (M3) |
+| Infrastructure | Dwellings (1-8), (5-25), (15-100) (Dwellings) | Longhouses | that world lived in longhouses, the profile's "long halls" | none | 0 of 7 each | 6 (T6), 13 (H13), 8 (V8) |
+| Infrastructure | Town hall | Assembly ground | the profile's own words: that world met in the open at its assembly ground | a seat | 1 of 12: "administrative center" to "the assembly's place" | 11 (W11) |
+| Infrastructure | City hall | Assembly hall | a larger place's meeting hall | a seat | 2 of 16: "Impressive civic building" to "The assembly's great hall" | 20 (C7 M13) |
+| Infrastructure | Advanced water infrastructure | Town wells | a great town of that age drew its water from many timber-lined wells, as at Hedeby; one of the four names of N-20 point 11 (f) | none | 3 of 11: "aqueducts" to "wells"; "fountains" to "troughs" | 13 (M13) |
+| Infrastructure | Palace/government complex | Great hall | the profile's "Great halls": the seat of rule, which no house prints today (M3) | a seat | 3 of 11: "palace, ministries" to "the great hall and its men" | 13 (M13) |
+| Defense | Town walls | Ringwork | the profile's own word: that age ringed its towns with earth banks and timber (Hedeby, the Trelleborg forts), not stone | none | 3 of 9: "Stone fortifications" to "Earth and timber banks" | 8 (W8) |
+| Defense | City walls and gates | Ramparts and gates | as the rung below | none | 4 of 10: "Masonry walls" to "Earth and timber ramparts" | 7 (C7) |
+| Defense | Massive walls and fortifications | Great ramparts | as the rung below | none | 3 of 8: "walls" to "ramparts" | 13 (M13) |
+| Defense | Barracks | Warriors' hall | a warrior following lodged in its lord's hall | the garrison commander's, below | 3 of 12: "garrison" to "warband" | 5 (W5) |
+| Defense | Garrison | Warband | the profile's "warrior following", never printed today (M3): the lord's sworn warband (lið, hirð) | the warband leader | 0 of 13 | 7 (C7) |
+| Defense | Multiple garrisons | Warbands | as the rung below | the warband leader | 5 of 11: "garrison" to "warband" | 13 (M13) |
+| Defense | Citadel | Stronghold | the citadel is the sixteenth century's and the castle a later age's; the inner fortress was the fort (borg) | the keeper of the stronghold (M3-6) | 0 of 19 | 14 (W1 C6 M7) |
+| Defense | Free company hall | Mercenary hall | "free company" is a fourteenth-century European word; the five's ruled word | the company captain, unchanged | 0 of 13 | 1 (W1) |
+| Magic | Traveling hedge wizard | Wandering seer | GAME, with a plain word that reads better: the small magic was the seer's, who went from farm to farm (the völva); "hedge wizard" is an English idiom | the seer | 0 of 10 | 0 |
+| Magic | Hedge wizard | Village seer | as the rung below | the seer | 1 of 12: "hedge" to "village" | 0 |
+| Entertainment | Opera house | Skalds' hall | opera is Italy's, of 1600; the high art under patronage was the skalds' verse in the king's hall | the chief skald | 1 of 12: "an original operatic work" to "a new poem" | 9 (M9) |
+| Entertainment | Brothel (red light district) | Brothels | no counterpart is known in that age; the plain word, free of the 1890s phrase of N-20 point 11 (f) | the madam, unchanged | 0 of 12 | 8 (C4 M4) |
+| Entertainment | Red light district | Brothel quarter | as the row above: one of the four names of N-20 point 11 (f) | the district madam, unchanged | 0 of 12 | 12 (C3 M9) |
+
+**THE FACES, NEW** (12): the silversmith; the wine merchant; the rune carver; the landing master; the lawspeaker; the
+jarl's appointee; the first citizen (for the doge, one city's word, though its house keeps its name); the chief skald;
+the keeper of the stronghold (for the castellan, 14 towns); the master of arms (for the lanista, with the RULED School of
+arms, 10 towns); the warband leader (for the garrison commander, 25 towns); the seer.
+
+### THE EIGHT HOUSES OF OFFICE, AND CULTURES MEASURE 3'S NAMES FOR THEM
+
+All eight are NEW here. CULTURES MEASURE 3's names (its (3)) are taken for five: "Lawspeaker and assembly", "Jarl's
+steward", "Jarl's appointee", "King's hall", "Assembly hall" (the City hall). THREE DIFFER, each with its reason: the
+Town hall is the "Assembly ground" (the profile's own words; that report gave both halls one name, and each rung takes
+its own); the Noble governor is the "King's jarl" (the register makes the city's appointed ruler a Jarl, so "Jarl's
+governor" would set a governor under him); the Palace/government complex is the "Great hall" (its "High King's hall"
+names a sovereign that a seat held by a council does not have, and stands beside the Royal seat's "King's hall" in a
+metropolis). The rest of the shelf: the Town council, the Village headman, the Village reeve and the Lord's reeve are
+NOWORD (the town's þing, the hersir or great farmer, the hreppr, the bryti); the City administration, the guilds' and
+the merchants' rule, the City-state government and the Town crier are NOCOUNTER; the courts are NOWORD (the court sat
+in the open at the assembly, dómr); the prisons NOCOUNTER (wrongs were paid by fines or outlawry).
+
+### THE MONASTERY'S FAMILY (the start file's (f))
+
+No monks in that world. A head monk and his house do not read true there. What it had in their place: no community of
+the kind; its religious authority was "distributed between local ritual specialists and powerful patrons" (the
+profile): the goði who kept the temple and the seeress who went among the farms, who are already the priest's honorific
+and, by this table, the seer's house. So the Monastery or friary, the Multiple monasteries and the Major monasteries
+(5-10) are NOCOUNTER: the name stays; their lines are M3-4's. They stand in the Norse-inspired towns as CULTURES
+MEASURE 3 counted (731 lines in 37 towns).
+
+### THE CELLS THAT KEEP TODAY'S NAME, AND WHY
+
+- **NOWORD (12)**: the Merchant guilds' three rungs (félag, the merchants' sworn fellowship); the Wayside shrine (hörgr);
+  the Priest (resident) (goði; the overlay prints Godi); the Lord's reeve, the Village headman, the Village reeve and the
+  Town council (above); the three courts (dómr).
+- **NOCOUNTER (73)**, by kind: the commerce of later ages (the inns and taverns, the coaching inn, the caravanserai and
+  the caravan houses, the way station, the carriers, the post, the harbour office, the toll bridge, the customs house,
+  the granaries, the money changers and banks, the pawnbroker, the auction house, the assay office, the chartered weekly
+  market, the luxury quarter); the crafts and the guilds of later ages (the craft guilds and the guild rungs of the
+  bowyers, cobblers and tailors, the apothecaries, the sawmills, brick, glass, printing, maps, the mine's shafts,
+  alchemy); the church's charities and orders (the hospitals, the almshouse, the foundling home, the monasteries); the
+  town's later works (the aqueduct, the sewers, the library, the prisons, the city administration, the guilds' and
+  merchants' and the city-state's rule, the crier, the standing watch); and the theatres, the gaming houses and the
+  brothel.
+- **GAME (36)**: Magic save the hedge wizards, Adventuring and Exotic whole; the thieves', the assassins' and the
+  underground houses; the Listening post and the Chroniclers' exchange.
+- **SAME (105)**: each with that world's own word in `TABLE-2.tsv` (the smith, smiðr; the bath house, baðstofa; the
+  levy, leiðangr; the thrall trade, as at Dublin and Hedeby; the kings' coin from about 995; and their like).
+
+### THE COLLISIONS' RUN
+
+`hn4-collisions.mjs` over `TABLE-2.tsv`: exit 0. 52 changed Norse cells (34 NEW, 18 RULED); no clash of any kind; 40
+houses move in an A-to-Z list.
+
+### THE WEIGHT
+
+`hn4-scan.mjs` over the banked 720: 58 Norse-inspired births (T6 H13 V8 W11 C7 M13). A NEW house stands in all 58; a NEW
+face sits in 26 (the garrison commander 25, the castellan 14, the vintner 14, the lanista 10, the wharfinger 9, the
+impresario 9). Five NEW houses stand in none of the 58 (the Silversmith, the Rune carver, the Jarl's appointee, the
+Freemen's assembly, the two seers). The old word stands in a stored line in: the Vintner 14 towns, the Palace, the Massive
+walls and the Multiple garrisons 13 each (and that house's services in 7), the Parish burial grounds 11 (and its
+services in 11), the Docks' services 9, the City hall 8, the Town walls 8, the City walls 7, the Graveyard 5, the
+Barracks 5, the Town hall 3, the Royal seat 3, the Mayor and council 3, the Docks 2, the Noble governor 1. A NEW house is
+named inside a stored sentence along the first reader's paths (among them the guards' effectiveness line in 25 towns
+and the chains' labels in 25), each read at print by the door's twin of the seam; nothing stored moves.
+
+### THE CHAIR'S RULINGS MET, JUDGED (COMMON point 13)
+
+- **N-12 point 4 (a), the Norse column.** "Temple" for the church's rungs, the cathedral rungs as today, Great burial
+  grounds, Grove Circle, the alehouse as today, School of arms, Great arena: RIGHT. **The market square as today:
+  ARGUABLE**: that world's market stood on the strand by the landing, and "square" is the later town's. **The Bardic
+  college as today: WRONG**: the bard is the Celtic world's; this world's poets were the skalds, taught master to
+  apprentice; "Skalds' school" would read true (and stands apart from the Opera house's "Skalds' hall" above).
+- **N-12 point 4 (c), the Norse-inspired leaves the church's words**: RIGHT, as CULTURES MEASURE 3 found; the names above
+  agree with the leaf's plain words.
+- **N-12 point 4 (d)**: "Workhouse" kept: right in effect (no house of the kind stood there, and its name would stay),
+  wrong in its reason here, for the poor were boarded among the farms (the hreppr). "Rookery" kept: right.
+- **N-19 point 6 (a)**: the druid's words held for the Celtic-inspired alone, so the Norse Elder Grove Council reads plain
+  beside the sacred grove: RIGHT.
 
 ## THE CELTIC-INSPIRED (`celtic`)
 
 Not yet read.
+
+## N-20 POINT 11 (f): THE FOUR NAMES OF A LATER AGE, TABLED FOR MY CULTURES
+
+N-20 (written 08:36 UTC, read at 08:41 UTC before the second push) rules that "Red light district", "International trade
+center", "Advanced water infrastructure" and "Palace/government complex" hold phrases of a later age in every culture,
+and that HOUSE NAMES MEASURE 4 and 5 table them for the six. A fifth key holds the same phrase, "Brothel (red light
+district)", the Brothel's rung at a city and a metropolis, and is tabled beside them. Banked towns are `hn4-scan.mjs`'s.
+
+| stored | Germanic-inspired | Norse-inspired | Celtic-inspired |
+|---|---|---|---|
+| International trade center | Merchants' exchange (10 towns) | Trading hall (13) | not yet read |
+| Advanced water infrastructure | Waterworks (11) | Town wells (13) | not yet read |
+| Palace/government complex | Palace and chancery (11) | Great hall (13) | not yet read |
+| Red light district | Brothel quarter (12) | Brothel quarter (12) | not yet read |
+| Brothel (red light district) | Brothels (8) | Brothels (8) | not yet read |
+
+The Germanic-inspired brothel houses were NOWORD at the first push (`19981a3aeb32`) and are NEW now; the Norse-inspired
+trade center, water house and brothel houses were NOCOUNTER and are NEW now, the brothels' plain word standing where that
+world had no counterpart, since the later age's phrase is the fault in every culture. FOR THE PLAIN COLUMN (a blend and a
+record that names no culture), which the chair rules when the six's tables are in, the plain words these tables share
+are offered: "Brothel quarter" and "Brothels"; and, as plain words of no one world, "Merchants' exchange", "Waterworks"
+and "Palace".
 
 ## FOR THE OWNER'S SIGNING
 
