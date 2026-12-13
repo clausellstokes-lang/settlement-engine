@@ -111,6 +111,28 @@ git rev-parse HEAD at seating: 6befb08410e69a6e6efdd6c3952ed287c592324c
   1245: 84 places print the support form; in 0 does its share differ from bought plus magic. For the chair's ruling
   after U5.
 
+## U5, FIRST CUT: THE MAIZE KEY READS MAIZE ALONE (N-12 point 5 (c)): BUILT, FOR SIGNING
+
+- THE CUT OF U5, said to the chair at 05:55 UTC: (1) the maize key; (2) the wet ground and the blend's keys; (3) the
+  mill and the Bakers by the bread share; (4) the huller with its goods. Each a commit of its own.
+- THE CURE: `stapleOf.js :: mixOfKey`: the maize-leaning key (`mesoamerican`) reads maize 1 on any ground, overruling
+  E-147 point 2 for this key alone. The rice keys keep their eight parts in ten; every other key is as it was.
+- RED FIRST: `tests/generators/stapleOf.test.js`, the maize case and the Mesoamerican-and-Norse blend, each moved with a
+  dated note naming N-12 point 5 (c) (old: dry bread .2 maize .8, wet rice .2 maize .8, the blend bread .6 maize .4;
+  new: maize 1, the blend .5 and .5): red 2 of 20 on `8a82c1ccd`, green 20 of 20; the plant (maize whole on wet
+  ground only) red 2; the file restored, sha256 equal.
+- THE PROOF (`U5-MAIZE-PROOF.md`, tool `tools/u5-maize-births.mjs`): every birth of the 720 and the golden corpus that
+  holds the key, 97 (55 of the 720, 42 golden; no blend): the mix moved in 97; the mill, the Bakers, the band and the
+  need's kind in NONE. By field over the 720: 55 births, `economicState.foodSecurity` alone (the stored mix). No
+  printed word reads the mix yet.
+- THE HOLDER THIS CUT MOVES, red as written, for the chair's signing: `tests/generators/stapleRecord.test.js` "the mix
+  follows the culture and the wet ground": the Mesoamerican thorp's stored mix, old bread .2 maize .8, new maize 1.
+- The tests naming the reader (5 files): 55 of 57; the reds the holder above and `worldFactRederive` A7 (inherited,
+  its misses 7, as at the base).
+- A FIRST READING FOR THE NEED'S MEASURE (start file step 3, N-12 point 5 (c) order 3), not the measure itself: of the
+  97, 38 towns, cities and metropolises read their need "bought", and every one of them holds a mill; none reads
+  bought for want of a mill.
+
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 4)
 
 - Unit 1's stored figures that move (the chair's to sign under the deferral, shown to the owner): the stored gap 0 to 1
@@ -118,15 +140,31 @@ git rev-parse HEAD at seating: 6befb08410e69a6e6efdd6c3952ed287c592324c
 - The three holders above, and `hookTruthAtBirth`'s case.
 - No golden taken again.
 
-## RESUME PLAN (STAPLE BUILD 4, written at unit 1's push)
+## RESUME PLAN (STAPLE BUILD 4, written at U5's first cut)
 
 A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-4.txt` on the record (its ORDER), this section, and
-STAPLE BUILD 3's RESUME PLAN below (its points 1, 2 and 5 to 8 stand).
-1. READ THE RECORD for the chair's signing of unit 1 (its figures, its visible lines, the three holders) and its word on
-   `hookTruthAtBirth`. Pin again only what the chair signs, in a tests-only commit apart, each pin with a dated note,
-   old beside new.
-2. Then U5 (the start file's step 2), the need's measure (step 3), U6 (step 4), the walker's keys (step 5).
-3. Proof tools: `tools/n11-share-moves.mjs dump <tree> <out.json>` then `compare <old> <new>` for any later unit that
+STAPLE BUILD 3's RESUME PLAN below (its points 1, 2 and 5 to 8 stand). On the record read N-12 point 5 (c), N-13 and
+N-14 (the chair's amendment of N-13 point 3 (f): a share of nothing is no support), and every newer entry naming the
+staple.
+1. DONE AND PUSHED: unit 1 `d973f18b3` (signed, N-13); its three holders pinned `ac3456b28`; N-14 `8a82c1ccd`; U5's first
+   cut, the maize key (this commit), sent FOR SIGNING with its holder `stapleRecord.test.js`.
+2. READ THE RECORD for the chair's signing of the maize cut; pin `stapleRecord.test.js` again only as signed, tests
+   only, a dated note, old beside new.
+3. THEN U5's remaining cuts, each its own commit, red first, proved over the 720 and the golden corpus:
+   (2) the wet ground for `east_asian` and `south_asian` (riverside, coastal, plains wet; hills, forest, mountains,
+   desert dry; every other key the strict `isWetGround`) and the blend's two keys threaded (`culturalIdentity.sourceKeys`
+   through `stapleOfLand`'s three callers: `foodGenerator.js`, `economy/tradeGoods.js`, `steps/assembleInstitutions.js`);
+   the rice-leaning births over the 720 for EACH key apart, by terrain and by tier, old beside new;
+   (3) the mill row and the Bakers' chance by the bread share (a maize-whole town then keeps no bread mill: show every
+   Mesoamerican-inspired birth's mill, Bakers and band, old beside new; A BAND THAT MOVES IS A STOP); in U5 check every
+   line the reader prints for a substitute place, U3's trace line first (N-10 point 7 (a));
+   (4) the rice huller where rice is above 0 (the mill's withdrawal pattern in `assembleInstitutions.js`), its catalogue
+   entry, supply recipe, dependency entry, raw and husked rice goods, the raw maize good, each good a row in
+   `src/data/goodBuckets.js`; imports and shortages name the grain that falls short. Its stored name in a line of its
+   own for the houses' names table (N-8 point 4, N-11 point 5 (g)).
+4. Then the need's measure (step 3; its first reading for the maize key is above), U6 (step 4; its sha in a line of its
+   own for SOUTH ASIAN BUILD 2), the walker's keys (step 5), `hookTruthAtBirth` is settled (N-13).
+5. Proof tools: `tools/n11-share-moves.mjs dump <tree> <out.json>` then `compare <old> <new>` for any later unit that
    can move a food figure; `tools/n10-food-shares.mjs <tree>` must keep reading 0 disagreements.
 
 ---

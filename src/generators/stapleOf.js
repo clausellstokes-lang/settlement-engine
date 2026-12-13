@@ -112,6 +112,9 @@ function mixOfKey(key, wet) {
   const lean = STAPLE_LEANINGS[/** @type {keyof typeof STAPLE_LEANINGS} */ (String(key))] || 'bread_grain';
   /** @type {StapleMix} */
   const mix = { bread_grain: 0, rice: 0, maize: 0 };
+  // THE MAIZE KEY READS MAIZE ALONE, ON ANY GROUND (STAPLE BUILD 4, U5; N-12 point 5 (c), overruling E-147 point 2 for
+  // this key alone): that world's bread is maize on every ground it settled, and no second grain rides beside it.
+  if (lean === 'maize') { mix.maize = 1; return mix; }
   const leanGrows = lean !== 'rice' || wet;
   if (!leanGrows) { mix.bread_grain = 1; return mix; }
   const other = wet && lean !== 'rice' ? 'rice' : 'bread_grain';

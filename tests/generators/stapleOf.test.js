@@ -77,13 +77,17 @@ describe('the mix: culture leans, the land decides', () => {
     expect(stapleMixOf({ key: 'south_asian' }, true)).toEqual({ bread_grain: 0.2, rice: 0.8, maize: 0 });
     expect(stapleMixOf({ key: 'latin' }, true)).toEqual({ bread_grain: 0.8, rice: 0.2, maize: 0 });
   });
-  it('grows maize on dry and wet ground alike: culture sets its share', () => {
-    expect(stapleMixOf({ key: 'mesoamerican' }, false)).toEqual({ bread_grain: 0.2, rice: 0, maize: 0.8 });
-    expect(stapleMixOf({ key: 'mesoamerican' }, true)).toEqual({ bread_grain: 0, rice: 0.2, maize: 0.8 });
+  // MOVED 2026-12-13 (STAPLE BUILD 4, U5's first cut; the nineteenth chair's N-12 point 5 (c), which overrules E-147 point 2
+  // for this key alone): THE MAIZE KEY READS MAIZE ALONE, ON ANY GROUND. Old: dry ground bread .2 and maize .8, wet ground
+  // rice .2 and maize .8; new: maize 1 on both. The rice keys keep their eight parts in ten.
+  it('reads maize whole for the maize-leaning key, on dry and wet ground alike', () => {
+    expect(stapleMixOf({ key: 'mesoamerican' }, false)).toEqual({ bread_grain: 0, rice: 0, maize: 1 });
+    expect(stapleMixOf({ key: 'mesoamerican' }, true)).toEqual({ bread_grain: 0, rice: 0, maize: 1 });
   });
   it('averages a blend over its keys, and reads bread 1 with no culture', () => {
     expect(stapleMixOf({ key: 'mixed', sourceKeys: ['east_asian', 'germanic'] }, true)).toEqual({ bread_grain: 0.5, rice: 0.5, maize: 0 });
-    expect(stapleMixOf({ key: 'mixed', sourceKeys: ['mesoamerican', 'norse'] }, false)).toEqual({ bread_grain: 0.6, rice: 0, maize: 0.4 });
+    // MOVED 2026-12-13 (N-12 point 5 (c)): old bread .6 and maize .4; new the maize key's whole maize averaged with bread 1
+    expect(stapleMixOf({ key: 'mixed', sourceKeys: ['mesoamerican', 'norse'] }, false)).toEqual({ bread_grain: 0.5, rice: 0, maize: 0.5 });
     expect(stapleMixOf(null, true)).toEqual({ bread_grain: 1, rice: 0, maize: 0 });
   });
   it('reads wet ground as a floodplain, a riverside, or a coastal lowland with marshlands', () => {
