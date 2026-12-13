@@ -382,13 +382,31 @@ lines. NAMED, NOT BUILT: a guard that binds a twin only where every literal its 
 
 WAITING ON THE CHAIR'S WORD: the amendment, signed on that table, then built in a commit of its own with a dated note.
 
-## RESUME PLAN (NAMES BUILD 3, at the walkers' proposal, 10:29 UTC; a successor starts here alone)
+## THE WALKERS' AMENDMENT, BUILT (signed as drafted by the chair at 10:40 UTC; ruled on the record as N-29; 10:40 to 10:48 UTC)
+
+The draft of `walkers-unit/AMENDMENT.diff`, built as drafted, test-side only, the registers untouched and no row added:
+`tests/lint/houseNameBinding.shared.mjs` (new), `presumedThings.shared.mjs`, `presumptionClasses.shared.mjs` and one planted
+arm in each walker, with a dated note naming the signing. WITHOUT THE GUARD (the chair's point 2): a twin's group header is
+proved true by the rows' lane's own test (N-29 point 3 (c), NAMES ROWS BUILD 2's); the two twins named here go to that seat
+by the chair. RED FIRST on this lane: the two new arms on the base's rule books, 2 red (61 skipped by name). GREEN:
+`presumptionClasses.walker` 18 of 18, `presumedThings.walker` 45 of 45. PLANTS: the size band dropped from the bound reading,
+and the house's own thing widened to every thing: 2 red; taken out, both books' sha256 equal (`98c7d0b9...`,
+`81da2254...`), and equal to the books measured on the rows' tip (0 and 0 with its two waiting rows planted). THE IMPORTERS
+of the two books by name (`bar6CultureLines`, `bar6SeamDesks`, `lastDeclare`, `presumeCorpusSeeds`, `wartimeForgesSmith`,
+`factLayers.walker`, `samenessHideable.walker`): 89 of 90; the one red, `factLayers.walker` > "READERS: every file reads
+exactly its banked LINES", is red at `9f8fe396a` too, its diff the same line for line (four files read outside its
+register: `ConfigurationPanel.jsx`, `OverviewTab.jsx`, `churchLinesElsewhere.js` among them): the base's, not this seat's.
+
+THE ONE ROW LEFT WAITS BY NAME (the chair's point 3): the Mesoamerican-inspired "Major priests' schools" on 'Major
+monasteries (5-10)'. Nothing is added to a vocabulary or a register for it. WHAT THE BOOKS WOULD HAVE TO KNOW: a word for
+a monastery in the registered words (`registeredWords.js`), a religious house whose truth is the church's or the priest's
+atom, so that the monastery's stored name names a thing whose atoms answer its priests.
+
+## RESUME PLAN (NAMES BUILD 3, at the walkers' amendment built, 10:48 UTC; a successor starts here alone)
 
 1. As NAMES BUILD 2's RESUME PLAN point 1, with `prompts/START-NAMES-BUILD-3.txt`. Read the chair's entries newer than
-   N-27 that name this seat or this lane: the walkers' amendment is signed or amended there.
-2. ON THE CHAIR'S SIGNING: build `walkers-unit/AMENDMENT.diff` (its four test files) in a commit of its own with a dated
-   note naming the entry; red first: the two new arms red on the base's rule books, then green; plants (the size band
-   dropped from the bound reading; the house's own thing widened to every thing) each red, taken out, sha256 equal; both
-   walkers by name green; the rows' tip with its two waiting rows planted read again by `walkers-measure.mjs` (0 and 0).
-3. Then NAMES BUILD 2's RESUME PLAN points 2 and 3 (unit 2's batches left, the scan from 25 to nothing pending), then its
-   point 4 (unit 4 and the cremation rungs said rung by rung in one message first).
+   N-28 that name this seat or this lane (N-29 rules the walkers' amendment and the twins' test).
+2. The walkers' amendment is BUILT. The joining of the rows' lane is the rows' seat's merge of this lane, one way, at the
+   chair's word; nothing of it is this seat's until the chair says.
+3. NAMES BUILD 2's RESUME PLAN points 2 and 3 (unit 2's batches left, the scan from 25 to nothing pending), then its point
+   4 (unit 4 and the cremation rungs said rung by rung in one message first).

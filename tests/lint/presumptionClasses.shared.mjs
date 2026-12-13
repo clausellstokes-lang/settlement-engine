@@ -31,6 +31,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { literalHash } from './presumedThings.shared.mjs';
+import { bandOfHouses, housesOfLiteral } from './houseNameBinding.shared.mjs';
 import { negates, sentencesOf } from '../../src/domain/facts/registeredWords.js';
 import { CARD_WORDS } from '../../src/domain/voices/cardWords.js';
 import { TEMPERS, VOICES_FILES, VOICES_ROOT_REL } from '../../scripts/gen-voices-lines.mjs';
@@ -250,6 +251,8 @@ export function statusFor(cls, d, at) {
   if (inVoices(at.file) && d.spoken && SPEAKER_CLASSES.has(cls)) return 'speaker';
   const answering = CLASS_DIMS[cls].filter((x) => dims.has(x));
   if (cls === 'size' && answering.length) return bandAnswers(at.text, band) ? 'declared' : 'band';
+  // N-27 point 6: a line of the names' three files is bound to its house; its size word meets that house's shelves
+  if (cls === 'size' && d.houseBand) return bandAnswers(at.text, { ...band, lo: d.houseBand.lo, hi: d.houseBand.hi }) ? 'bound' : 'band';
   if (answering.length) {
     const fams = CLASS_FAMILIES[cls];
     if (fams && answering.every((x) => x === 'crisis') && !crisisCoversFamilies(crisis, fams)) return 'one-kind';
@@ -259,7 +262,7 @@ export function statusFor(cls, d, at) {
   if (CRISIS_CLASSES.has(cls) && scoped) return 'scoped';
   if (cls === 'size' && tierKey) return 'gate';
   if (['goods', 'resource', 'iron', 'animals'].includes(cls) && keyGate) return 'keyed';
-  if (BOUND_CLASSES.has(cls) && (BOUND_FILES.test(at.file) || (inVoices(at.file) && d.cardBound))) return 'bound';
+  if (BOUND_CLASSES.has(cls) && (BOUND_FILES.test(at.file) || d.houseBand || (inVoices(at.file) && d.cardBound))) return 'bound';
   if (colour) return 'colour';
   if (CRISIS_CLASSES.has(cls) && any) return 'any';
   if (real || any || twin) return 'other';
@@ -365,7 +368,8 @@ export function scanSource(rel, src, chan = new Map()) {
     const tk = tierKeyOf(src, l.start); if (tk) atoms.push(`tier: = ${tk}`);
     const cardWords = voice ? wordsOfKey(objText, 'card') : [];
     const said = voice ? { spoken: !!ob && /\btext\s*:\s*$/.test(src.slice(Math.max(0, l.start - 16), l.start)) && TEMPER_KEY.test(src.slice(Math.max(0, ob[0] - 40), ob[0])), cardBound: cardWords.length > 0 && cardWords.every((w) => Object.hasOwn(CARD_WORDS, w)), ineligible: wordsOfKey(objText, 'ineligible').length > 0 } : {};
-    rows.push({ file: rel, pool: sub ? `${pool}.${sub}` : pool, line: src.slice(0, l.start).split('\n').length, text: t, decl: { atoms, twin, colour, keyGate, tierKey, ...said } });
+    const houseBand = bandOfHouses(housesOfLiteral(rel, src, l.start));
+    rows.push({ file: rel, pool: sub ? `${pool}.${sub}` : pool, line: src.slice(0, l.start).split('\n').length, text: t, decl: { atoms, twin, colour, keyGate, tierKey, ...said, ...(houseBand ? { houseBand } : {}) } });
   }
   return rows;
 }

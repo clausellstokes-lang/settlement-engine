@@ -165,6 +165,26 @@ describe('the five arms, planted', () => {
     // … and in a named file the exemption is a said or liar line's VERSION text alone: a `text` under no temper is no voice
     expect(planted(V, `export const NOTES = [\n  { text: '${p}' },\n];\n`)).toEqual([`plenty:none :: ${p}`]);
   });
+  // N-27 point 6, the amendment signed by the chair at 10:40 UTC on 2026-12-13 (N-29): `houseNameBinding.shared.mjs`
+  test('N-27 point 6: the names\' three files are bound to their house, never for size; a size word meets its shelves', () => {
+    const L = 'src/data/houseNameLinesByCulture.js';
+    const lines = (/** @type {string} */ house, /** @type {string} */ text) => `export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({\n  south_asian: Object.freeze([\n    // ${house}\n    twin(/\\bx\\b/g, '${text}'),\n  ]),\n});\n`;
+    const q = 'Stepwells, great tanks, and channels to every quarter';
+    expect(planted(L, lines('Advanced water infrastructure', q))).toEqual([]); // a metropolis's shelf: the band answers
+    expect(planted(L, lines('Multiple water sources', q))).toEqual([`size:band :: ${q}`]); // a village's and a town's: below it
+    expect(planted(L, lines('A house no catalogue holds', q))).toEqual([`size:none :: ${q}`]); // no house: read as today
+    expect(planted('src/data/plantedLines.js', lines('Advanced water infrastructure', q))).toEqual([`size:none :: ${q}`]); // outside the three
+    const N = 'src/data/houseNamesByCulture.js';
+    const cell = (/** @type {string} */ house, /** @type {string} */ text) => `export const HOUSE_NAMES_BY_CULTURE = Object.freeze({\n  '${house}': Object.freeze({ south_asian: '${text}' }),\n});\n`;
+    const g = 'Hall of the silk and spice sellers';
+    expect(planted(N, cell('Opera house', g))).toEqual([]); // a class word in a name's cell: bound
+    expect(planted('src/data/plantedNames.js', cell('Opera house', g))).toEqual([`goods:none :: ${g}`]); // outside the three
+    const R = 'src/data/houseRoleWordsByCulture.js';
+    const role = (/** @type {string} */ title, /** @type {string} */ text) => `export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({\n  south_asian: Object.freeze({\n    '${title}': '${text}',\n  }),\n});\n`;
+    const w = 'the keeper of every quarter';
+    expect(planted(R, role('the madam', w))).toEqual([]); // the madam's houses stand at a town and above
+    expect(planted(R, role('a title no face holds', w))).toEqual([`size:none :: ${w}`]);
+  });
   test('V-4 (G): every file under src/data/voices/ is named, and the walker reads the named files', () => {
     const listing = readdirSync(join(ROOT, VOICE_ROOT)).map((f) => `${VOICE_ROOT}${f}`);
     expect(unnamedVoicesFiles(listing), 'a file under src/data/voices/ that VOICES_FILES does not name').toEqual([]);
