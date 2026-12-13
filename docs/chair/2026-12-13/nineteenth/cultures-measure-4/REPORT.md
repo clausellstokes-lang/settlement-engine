@@ -39,7 +39,13 @@ legacy token.
 | GREEK (4) the naming lists | 34 of 89 men's, 35 of 82 women's and 11 of 68 surname entries carry a defect: names of God and of gods (Christos, Emmanuel, Heracles, Tyche, Platytera), famous persons (Achilles, Aristoteles, Hypatia, Penelope), titles and dynasties as given names (Basilissa, Despoina, Komnenissa; Laskaris, Phokas), rulers' numbers (Alexios II), another world's (Kalojan 44 towns, Loudovika, Manuela), "Eire", -issa forms, modern pet forms (Maroula), doubled entries, second spellings. Town parts: "burg", saints' prefixes. No slur. |
 | GREEK (5) food and drink | The foodways sentence prints in no town; bread 92, fish 81, wine 81, porridge 31, cheese 14, olives 14 (imports alone), pulses 0. Ale 88 and mead 28 sit wrong; so do "Beef, pork, mutton" (44) and the dairy's butter (7). |
 | GREEK (6) to (8) | Blind writers: the church's, the ale, the estate words, the bards', the druid's, the arena's and the school's lines, the meat line and the butter, the honorific "the high priest". Its own data: the naming lists and the town parts, the titles, the "the commander" cell, two keywords, three demand goods, the foodways. Pictures: `gr1r-metropolis-coastal` and `gr1r-village-coastal`. Units M4-11 to M4-17 (the proposal). |
-| SLAVIC (1) to (8) | not yet read |
+| SLAVIC, the renamed families (CULTURES MEASURE 6) | `cm4-culture.mjs`, `cm6-extra.mjs`: the lanista and the gladiators beside "School of arms" (14 of 14 towns, 332 lines), gladiatorial games beside "Great arena" (14 of 14), the druid's words beside "Grove Circle" (1 of 1, 25 lines). No row is struck. |
+| SLAVIC (1) parity and leaks | 11 of 17 profile lines print with no condition; names 110, 89, 91, above every median; the office table and the honorifics among the fullest. LEAKS: the druid 28 towns (209 lines); Rome's arena 14; the German town law's aldermen 4 and "Lord Burgomaster" 3; modern names in 79 towns; another culture's personal name 0. The manor, the reeve, the castellan, ale and wine read true here and are no leak. |
+| SLAVIC (2) coherence and the age | Its timber, compounds, wells, elders, fairs and springs print widely (130, 130, 130, 94, 92, 86 towns); the retinue only inside its own sentences; RYE, MILLET and KVASS nowhere. THE AGE: the profile, the offices and the honorifics are early Rus'; the lists are all Slavdom over a thousand years: of 3,498 people 0.18 bear an old Slavic name and 0.10 a modern name or a pet form; the surnames include Romanov, Medvedev and Zhukov; "burg", "pol", "nick" and "vich" end more town names than "grad" and "gorod". The keyword `timber` reaches no house. |
+| SLAVIC (3) offices and honorifics | The office table is early Rus' but for "Golova" and "Tsar", and prints nowhere; the honorifics fit and print (Voivode 41 towns, Boyar 16, Starosta 4). The latent titles are modern Russian, with wrong offices ("Patriarch" for a priest), an underscore and English words. |
+| SLAVIC (4) the naming lists | 18 of 110 men's, 25 of 89 women's and 6 of 91 surname entries carry a defect: modern names and pet forms (Svetlana, Zhanna, Denis; Tanya, Zina), famous moderns' surnames, a goddess (Zorya), a people (Horvat), another world's (Guido, Ezechiel, Xeno), the wrong sex's (Jordanka, Zhukova), second spellings; the suffixes hold eight endings twice, "burg" among them. No slur. |
+| SLAVIC (5) food and drink | The staple sentence prints in no town; bread 89, fish 75, dairy 72, cabbage 29, kasha 26, mushrooms 16, mead 16; rye, millet and kvass 0. Ale, beef and wine read true here. |
+| SLAVIC (6) to (8) | Blind writers: the school's and the arena's lines, the druid's, the town law's, the house of drink (no kvass), the food card's frame. Its own data: the naming lists and the town endings, the titles, "Golova", `timber`, one demand good, the foodways. Pictures: `r2r-metropolis-37` and `sl1r-village-desert`. Units M4-18 to M4-21 (the proposal). |
 
 ## THE GATE'S MEASURE (N-12 point 4 (c))
 
@@ -698,6 +704,221 @@ changed visible line old beside new for the owner's veto.
   family in the worlds that kept no monks is CULTURES MEASURE 5's (N-19 point 11 (c)).
 - **The head table's row "THE HOUSE-NAMES PASS"** is answered: N-19 point 11 gives that pass for these three cultures to
   HOUSE NAMES MEASURE 5, and this seat tables no house's name.
+
+## SLAVIC-INSPIRED (`slavic`), READ WHOLE (CULTURES MEASURE 6)
+
+The profile (`src/data/cultureProfiles.js:273-315`): "Timber compounds and common land, between river and forest." The
+naming list (`src/data/namingData.js`, from `:1899`): "Eastern European/Russian influenced". 130 births (banked 64,
+`sl1r-` 42, `sl1s-` 24), of the same render. The gate's (e) is taken (push 1): this world keeps the church's words, and
+its profile denies nothing of the church.
+
+### THE RENAMED FAMILIES (N-11 point 5 (e)), FIRST
+
+`cm4-culture.mjs --culture=slavic` and `cm6-extra.mjs --culture=slavic`:
+
+| house, ruled name | towns holding it | towns printing the old word | lines, by word | the lines, judged |
+|---|---|---|---|---|
+| Gladiatorial school, "School of arms" | 14 | 14 | 332: gladiatorial 142, its face "the lanista" 92 (all 14 towns), gladiator 72, gladiators 26; its description 3 towns, 6 lines | A TWIN BY PHRASE: "the lanista" to "the master of arms"; the gladiator words to "fighter" and "arena"; the description to "Trains fighters for the arena and for hire. Recruits from debtors, the landless, and volunteers. Feeds the arena circuit." A school of arms trains fighting men; the lanista and his gladiators are Rome's |
+| Colosseum/arena, "Great arena" | 14 | 14 | 80: colosseum 80 (the house's own stored name, which the door renames); gladiator words 229 lines in the 14 towns; its description "Gladiatorial games or monster fights." 2 towns, 4 lines | A TWIN BY PHRASE: the description to "Fist fights, champions' bouts or monster fights. Massive scale." (this world's own fist fights and champions' single combats, RECALLED); the gladiator words as the school's |
+| Druid Circle, "Grove Circle" | 1 | 1 | 25: archdruid 9, druid 8, druidic 6, druids 2 | the gate's (d): the leaf's druid twins serve, by the druid's predicate (N-19 point 6 (a)); in this world, which keeps the church's words, the druid's lines leave by that predicate alone |
+
+NO ROW IS STRUCK for the Slavic-inspired.
+
+### (1) PARITY AND LEAKS
+
+Parity (`sa-parity.mjs`, `sa-bias-reach.mjs`): 11 of 17 profile lines print with no condition (the median 10); 1 line
+with a twin; male, female and surnames 110, 89, 91 (the medians 100, 85, 82: above all three); place prefixes, suffixes,
+titles 30, 30, 27, though the suffixes hold eight endings twice ((4)); the office table 7 families, filled cells at
+thorp, hamlet, village and town 3, 3, 4, 7, and 10 distinct title words, among the fullest of the eleven; 8 honorifics
+of its own (the median 5); 5 keywords, one reaching no house ((2)).
+
+THE FAMILIES OF LEAK, SET FOR THIS WORLD and why, read against this profile (princely and appointed officers, assemblies
+and elders, tribute and estate obligations, timber, river trade, rye and cabbage, temples or churches, palisades,
+retinues). Unlike the Greek's, the estate's words and the ale are this world's own and are no leak here (below).
+
+| family, and why | towns | printed lines | the words, by towns | writers |
+|---|---|---|---|---|
+| the druid (the Celtic world's) | 28 | 209 | | the gate's (d) |
+| Rome's arena (beside a ruled school of arms and great arena) | 14 | 332; 4 | at the school the lanista 14, gladiator words 14; the arena's description 2 | `institutionalCatalog.js:1646` and `:1654` |
+| the German town law's words (a later age's, which came to Slavic towns with the town charters) | 4; 3 | 38; 29 | the alderman 4; "Lord Burgomaster" 3 | as the Latin's; `officeTitles.js:24` |
+| another age's names: the modern names and pet forms, and the surnames of a dynasty, a head of state and a marshal | 79; 26, 24, 23 | | (4) | `namingData.js` |
+| the Latin church's alone (indulgences, dispensations) | 11 | 25 | | the gate's (e): named, no defect (the names hold Catholic Slavs) |
+| another culture's personal name | 0 | 0 | | |
+
+NO LEAK HERE, read against the profile: the manor (24 towns), the reeve (5, 146 lines), the castellan (25, 139 lines),
+the serfs (3) and the duke (2): the profile's "tribute, estate, and court obligations" under "princely or appointed
+officers" are a prince's estate, its steward, its fortress commander and its bound peasants (the office table's own Tiun
+is the reeve); ale and beer (79 towns), since the Slavs brewed beer beside their mead and kvass; wine and the vintner
+(59), grown in the southern lands of this blended world and imported in the north.
+
+### (2) COHERENCE, AND THE AGE
+
+Read against the profile's own lines (`cm4-culture.mjs`):
+
+| the profile promises | towns outside its sentences | only inside |
+|---|---|---|
+| timber; compounds; wells; elders; fairs; springs | 130; 130; 130; 94; 92; 86 | 0; 0; 0; 16; 0; 27 |
+| furs; greens; bathhouses; painted fronts; assemblies; pickling and fermenting | 55; 46; 41; 36; 34; 30 | 3; 18; 0; 48; 24; 100 |
+| cabbages; wax; princes; palisades; mushrooms; tribute | 29; 24; 23; 18; 16; 14 | 0; 7; 21; 0; 0; 23 |
+| ancestors; ditches; kitchen gardens; riverbanks and river stairs; retinues; rye; millet | 5; 3; 2; 1; 0; 0; 0 | 33; 0; 30; 31; 31; 0; 0 |
+
+What sits wrong, read as a person of that world would read it: a school of arms whose master is a lanista, and an
+arena of gladiators (14 towns); a druids' council and druidic consultation (28 towns) beside the springs and the
+ancestor rites; the retinue only inside the profile's sentences; rye and millet, the profile's grains, nowhere, nor
+kvass; town names that end in a Germanic "burg" more often than in "grad" or "gorod"; people who bear the names of a
+twentieth-century city and the surnames of a dynasty, a head of state and a marshal.
+
+THE AGE. The profile is the early medieval East Slavs': timber compounds on a riverbank, communal assemblies with
+elders and princely officers, tribute, wax and furs, palisades, a lord's retinue, temples or churches beside ancestor
+rites. So are the office table (Knyaz, Tiun, Namestnik, Posadnik, Starosta, Gost, Voivode: early Rus') and the
+honorifics (Starosta, Boyar, Voivode). Two office words are a later age's: "Golova" (the city's head of the eighteenth
+and the nineteenth centuries' town charters) and "Tsar" (Muscovy's from the sixteenth century; the Bulgarian rulers'
+from the tenth, so it reads true for the southern part of this world). THE LISTS ARE ALL SLAVDOM OVER A THOUSAND YEARS:
+the East, the South and the West Slavs' given names together (Ivan, Mykola, Zoran, Wojciech, Vaclav). By `cm6-extra.mjs`
+over the 3,498 people of the 130 towns' NPC Quick References: 620 (0.18, in 96 towns) bear an old Slavic name of two
+parts or an early prince's (Yaroslav, Sviatoslav, Vsevolod, Gleb, Olga, Ludmila: 35 entries); 362 (0.10, in 79 towns) a
+modern name or a pet form (Svetlana, a name made for a poem of the early nineteenth century; Zhanna, Viktoriya, Denis,
+Vadim, Ruslan; Tanya, Zina: 20 entries); 2,516 (0.72) the lists' other names, most of them the church calendar's (Ivan,
+Mikhail, Nikolai, Fedor). The surnames are the modern hereditary surnames of two nations (the Russian -ov, -ev and -in;
+the Serbian and the Croatian -ić), among them a dynasty (Romanov), a modern head of state (Medvedev) and a marshal
+(Zhukov). The town names end in "burg" (9 towns), the empire's "pol" (8), an English "nick" (8) and a father's "vich" (6)
+more often than in "grad" and "gorod" (7). The titles table is modern Russian ((3)). The two sets are this seat's
+reading, recalled and not sourced; the tool holds them by name.
+
+WHERE THEY PULL APART: a prince's town of the river trade whose people bear the names of a twentieth-century city, and
+whose names are a German or an imperial suburb's. THIS SEAT'S READING, the chair's to rule: early Rus', as the profile,
+the office table, the honorifics and N-18 point 3 (b) ("the Rus' commoner") already read it; then the church calendar's
+names stand (the profile's "temples or churches"), the old Slavic names stand, and the modern names and pet forms, the
+three famous surnames, "Golova", "burg", "nick", "vich" and "pol" leave, and the modern titles take the old words.
+Whether the South and the West Slavs' names stay beside the East's, one Slavic-inspired world of three branches, is the
+owner's to weigh (the gate's (e) reads them as Catholic and Orthodox Slavs alike). No form of a name is proposed and no
+list is sorted.
+
+THE KEYWORDS (`sa-bias-reach.mjs`): `timber` (1.1) REACHES NO HOUSE of the 282 names: dead; the catalogue's woodworking
+houses carry no such word, and whether the keyword should read them is the owner's to weigh. `bath` (1.14) the Public
+bathhouse, `river` (1.08) the River ferry, the River boatyard and the Barge and river transport company, `granary` (1.08)
+the Town granary and the State granary complex, `communal` (1.08) the Communal root cellar: each leans to the house it
+names, right.
+
+THE ESTATE'S AND THE LAW'S WORDS against a profile of "tribute, estate, and court obligations" under "princely or
+appointed officers": the manor, the reeve, the castellan, the serfs and the duke read true (above). The aldermen (4) and
+the "Lord Burgomaster" (3) are the German town law's, which came with the town charters of a later age: named, the
+owner's to weigh beside the age.
+
+THE DEMAND ROWS (`demandProfile.js:24, 38, 52, 66, 80, 96`; `cm6-extra.mjs`): the criminal row ("Forged documents" 46
+towns, "Stolen furs and amber" 5, "Undeclared silver" latent) reads true and is no caricature; "Beeswax candles" (28),
+"Silver ornaments and coins" (14), "Amber and beeswax" (13) and "Horses from the steppe" (2) read true. One wording sits
+wrong: "Folklore herbs and mushrooms" (the magic row, 2 towns), whose "folklore" is a word of the nineteenth century;
+candidate "Wise-women's herbs and mushrooms".
+
+### (3) THE OFFICES AND THE HONORIFICS
+
+THE OFFICE TABLE (`cultureOfficeTitles.js:176-184`): Knyaz and Knyaginya (the sovereign at a town), Grand Knyaz and
+Grand Knyaginya (a city), Tsar and Tsaritsa (a metropolis); Tiun (the appointed, thorp to village) and Namestnik (town
+and above); Starosta (the headman, thorp to village) and Posadnik (town and above); Golova (the council); Starosta (the
+elders, at every size); Gost (the first of the merchants); Voivode (the military, village and above). ONE TRADITION'S,
+early Rus' (Kiev's and Novgorod's), but for "Golova" and "Tsar" ((2)); the ladder reads upward true and no title is a
+living faith's. It PRINTS NOWHERE in the 130 (`cm4-culture.mjs`). "Golova" is named, the owner's to weigh.
+
+THE HONORIFICS (`faceHonorifics.js:313-322`): Starosta for the eldest, the village elder and the headman (4 towns, 5
+lines); Boyar and Boyarina for the lord (16 and 13 towns); Voivode for the war-leader, the commander, the garrison
+commander and the governor (41 towns, 94 lines). They fit the profile and print: they stand. "The commander" keys no
+face, as the Greek's; the garrison commander carries the Voivode here. The abbot's cells: this world keeps the church's
+words, and the pool's "Abbot" and "Abbess" read true where its monasteries stand.
+
+THE OFFICE REGISTER stands as early Rus'; the eight houses' labels are the houses' reader's (below). THE LATENT TITLES
+(`namingData.js:2262`, `slavic.titles`; none prints but "Master", an English word that other writers print): modern
+Russian words for a world of princes ("Sledovatel", an investigator; "Upravlyayushchiy", a manager; "Kapitan";
+"Kontrabandist"; "Pisatel", a writer, for a clerk); wrong offices ("Patriarch" for a priest, a living faith's highest
+title and an inverted rank; "Boyar" for a mayor, a noble's rank; "Voivode" for a guard and "Voevoda", a second spelling,
+for a council, a war-leader's title each time); "Nachalnik_Porta", printed with an underscore; "Master" and
+"Gildsmaster" in English; "Paladin", another world's. Candidates when it prints: "Svyashchennik" for the priest,
+"Posadnik" for the mayor, "Strazhnik" for the guard, "Veche" for the council, "Dyak" for the clerk (RECALLED).
+
+### (4) THE NAMING LISTS
+
+`cm4-culture.mjs` (its Slavic table) and `cm6-extra.mjs` (the kinds it adds), towns as for the Greek. Of the lists'
+entries, 18 of the 110 men's, 25 of the 89 women's and 6 of the 91 surnames carry one of these defects; the surname
+entries are the name forms' builder's. No slur (push 1's pass).
+
+| kind (N-12 point 5 (h)) | entries (`namingData.js slavic`, list and index), towns |
+|---|---|
+| a modern name in a list of one age, or a pet form | Svetlana (female 5) 17, Natasha (3) 14, Zhanna (47) 16, Snežana (85) 13, Vesna (69) 13, Larisa (26) 15, Inna (21) 10, Angela (15) 15, Viktoriya (44) 18, Liliya (28) 14; Denis (male 26) 17, Artem (19) 12, Vadim (58) 18, Ruslan (50) 12; the pet forms Tanya (female 40) 19, Sonya (39) 21, Olia (35) 15, Zina (48) 23, Luba (29) 15, Lesya (27) 11 |
+| a famous person's or a dynasty's name | Medvedev (surname 39) 26, Romanov (45) 24, Zhukov (59) 23 |
+| a god's name | Zorya (female 49, the dawn's goddesses) 15 |
+| a people's name | Horvat (surname 65, "a Croat") 20 |
+| another world's name | Timur (male 56) 11, Guido (105) 15, Ezechiel (103) 12, Wenceslas (88) 16, Xeno (89) 19, Lukas (42) 12 |
+| a name on the wrong sex's list | Jordanka (male 76) 12; Zhukova (surname 58) 23 |
+| two spellings of one name | Bohdan (male 21) 16 beside Bogdan; Dmytro (27) 17 beside Dimitri; Jevgeni (37) 6 beside Evgeny; Christo (69) 15 beside Hristo; Wenceslas beside Vaclav; Vasyl (60) 10 beside Vasili; Mykola (45) 14 beside Nikolai; Josip (38) 14 beside Iosif; Darya (female 18) 20 beside Daria; Nataša (63) 12 beside Natasha; Jelena (77) 14 and Olena (34) 16 beside Yelena; Lyudmyla (30) 20 beside Ludmila; Kateryna (24) 17 beside Ekaterina; Vira (45) 14 beside Vera; Gordanka (75) 14 beside Gordana; surname Kovalyov (32) 27 beside Kovalev |
+| a town's name no one language makes; a suffix of another world | the suffix list holds eight endings twice (burg, ichi, ka, ki, ko, nick, no, tsy: 22 endings in 30 entries); the Germanic "burg" (suffixes 8 and 20) in 9 towns (Dobroburg, Celoburg, Vysokoburg, Polaburg); the English "nick" (15 and 27) in 8; a father's "vich" (7) in 6; the empire's "pol" (4) in 8; the English "Raven" (prefix 25) in 3; beside "grad" and "gorod" in 7 |
+
+### (5) THE FOOD AND THE DRINK
+
+The profile: "Rye, millet, cabbage, mushrooms, river fish, dairy, and preserved forest foods form the staple pattern."
+(`cultureProfiles.js:290`, which needs a river) prints in NO town; "Fermentation, pickling, and drying stretch the
+harvest through winter." prints in 110. (`cm4-culture.mjs`): bread 89 towns, fish 75, dairy 72 (milk 36, butter 5,
+cheese 4), cabbage 29, the porridge and the pottage 26 (this world's kasha: true), mushrooms 16, mead 16 (true), barley
+4, oats 1; RYE 0, MILLET 0, KVASS 0. Ale and beer (79), "Beef, pork, mutton" (37) and the butter read true here; wine
+and the vintner (59) read true for the southern lands and as an import in the north. What sits wrong is what never
+prints: the profile's two grains and its everyday drink. The staple's mix is not taken again: the profile's rye and
+millet print in none of the 130 towns.
+
+### (6) WHAT IS SHARED
+
+BLIND TO CULTURE, one mechanism keyed by culture cures the line everywhere: the gladiatorial school's and the arena's
+lines (the names' lines, keyed as the Greek's); the druid's words (the gate's second predicate); the German town law's
+words (U3); the house of drink's lines, which pour no kvass (U6); the food card's frame, which admits the profile's
+staple sentence in no Slavic town and no Greek town (U6); the honorific key "the commander", which no face holds. THE
+CULTURE'S OWN DATA: the naming lists and their doubled and foreign town endings (`namingData.js`); the titles table;
+"Golova" (`cultureOfficeTitles.js:180`); the keyword `timber` (`cultureProfiles.js:312`); "Folklore herbs and mushrooms"
+(`demandProfile.js:80`); the foodways' rye, millet and kvass.
+
+### (7) THE PICTURES (N-12 point 5 (i))
+
+Worth the owner's look, less than the Greek: this world keeps its church's words and its houses of worship and renames
+three houses only. The two births that would show him the most: `r2r-metropolis-37` (the school of arms and the great
+arena, beside the public bathhouse its profile leans to) and `sl1r-village-desert` (the one Druid Circle of the 130, to
+print "Grove Circle", its face styled "Archdruid"). The resume plan's `r2r-village-11` holds no renamed house. This seat
+takes none.
+
+### (8) THE PROPOSAL: THE SLAVIC ROWS (M4-18 and on)
+
+18. **M4-18, THE SLAVIC ROWS' LINES** (the NAMES seat, after M4-1; as M4-11): School of arms with its face, its gladiator
+    words and its description twinned (14 towns; `institutionalCatalog.js:1646`); Great arena with its description (2;
+    `:1656`) and the gladiator words (14) twinned; Grove Circle (1), its druid's lines by the druid's predicate. The
+    candidates are in the renamed families' table. The door's guarantee binds each new form: EVERY FORM THE DOOR PRINTS
+    FOR A HOUSE STANDS WHERE A WITHHELD HOUSE'S FORMS ARE LISTED.
+19. **M4-19, THE SLAVIC NAMING LISTS** (the cultures' builder for the given names and the town halves; the name forms'
+    builder for the surname list): the 18 men's and 25 women's entries of (4) (`namingData.js:1966, 2078`), the doubled
+    and foreign suffixes and "Raven" (`:1902, 1934`), the 6 surname entries (`:2169`). THE AGE OF THE GIVEN NAMES IS THE
+    CHAIR'S TO RULE FIRST ((2)). New births' stored names move: signed by the chair, shown to the owner; old towns are
+    read, never renamed.
+20. **M4-20, THE SLAVIC KEYWORD, OFFICE AND TITLES** (the cultures' builder): `timber`, which reaches no house
+    (`cultureProfiles.js:312`), read against the woodworking houses or retired, the owner's to weigh; "Golova"
+    (`cultureOfficeTitles.js:180`), the owner's to weigh; the titles table's wrong offices, modern words and underscore
+    (`namingData.js:2262`, latent); "Folklore herbs and mushrooms" (`demandProfile.js:80`). A roster or a stored import
+    label that moves is named red and signed.
+21. **M4-21, THE SLAVIC FOOD WORDS** (the staple's U6 and the South Asian U6; C-7 (b); with M4-10 and M4-17): the
+    foodways' rye, millet, cabbage and mushrooms admitted by the food card (`cultureProfiles.js:290`); kvass and mead in
+    the house of drink's lines for the Slavic key.
+
+### FOR THE HOUSES' READER (HOUSE NAMES MEASURE 5), ONE LINE EACH
+
+- "Mayor and council" prints a mayor in a world of the posadnik and the town's assembly.
+
+### THE CHAIR'S RULINGS AND THE LINES MET HERE, JUDGED (COMMON point 13)
+
+- **N-12 point 4's "School of arms" and "Great arena" for the Slavic-inspired: RIGHT as names; each is built with its
+  lines** (M4-18): every town that holds them prints the lanista and the gladiators.
+- **The Slavic-inspired keeps today's labels for its houses of worship (N-12 point 4): RIGHT**, beside a profile of
+  "temples or churches"; the gate's (e) found nothing it denies.
+- **N-19 point 6 (a), the druid's words held for the Celtic-inspired alone: RIGHT, and it matters most here.** This world
+  keeps the church's words, so without the second predicate its one Grove Circle would keep a face styled "Archdruid",
+  and 28 towns a council of senior druids.
+- **The Latin section's (6) counts the estate's and the law's words among the blind writers' leaks.** For the
+  Slavic-inspired the manor, the reeve, the castellan and the serfs are the profile's own "estate and court
+  obligations": a unit keyed by culture (U3, M4-6, M4-13) leaves them standing here, and only the aldermen and the
+  burgomaster are the owner's to weigh.
 
 ## APPENDIX: THE TOOLS AND HOW THEY RAN
 

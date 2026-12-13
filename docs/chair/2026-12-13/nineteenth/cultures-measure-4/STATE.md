@@ -104,10 +104,16 @@ origin/lane/chair-2026-11-08:<path>`). Scratch stands outside the repository (`<
   The lane hook runs the three lane gates only when every ref line it reads is a lane's; a push of an equal head hands
   it no ref line, so it runs the whole check, whose third gate this is. No seat repairs it (a joiner's unit); this seat
   never pushes an equal head.
-- **Written:** from 08:32:15 UTC (the clock read before the Greek section) to push 3.
-- **Pushes:** 3, the Greek-inspired read whole, with `tools/cm6-extra.mjs`.
+- **Written:** from 08:32:15 UTC (the clock read before the Greek section) to push 3; from 08:43:04 UTC (the clock read
+  before the Slavic section) to push 4.
+- **Pushes:** 3 `9ce496b20` at 08:38:09 UTC (`d7e966e3c..9ce496b20`, the hook exited 0), the Greek-inspired read whole,
+  with `tools/cm6-extra.mjs`; 4, the Slavic-inspired read whole, and the close.
 - **Messages:** 08:10 UTC, the STOP at the base (it carried the seating lines); the chair's GO ON, received 08:16:49 UTC;
-  after push 3, one line, the Greek-inspired pushed.
+  08:38 UTC, one line, the Greek-inspired pushed; after push 4, the close.
+- **The record read before push 4:** `lane/chair-2026-11-08` at `887a769c25ab`, N-20 (written 08:36 UTC). Its point 8
+  records this seat's finding and rules as this seat acted (the red is the join base's; no seat repairs it; no seat
+  pushes an equal head; which line is the newer is for the joiner to read from the history). Nothing else of it names
+  this seat or binds its cultures: point 1 (b)'s Greek- and Slavic-inspired births at .8 are the staple's count.
 
 ## PROGRESS (CULTURES MEASURE 6)
 
@@ -117,15 +123,16 @@ origin/lane/chair-2026-11-08:<path>`). Scratch stands outside the repository (`<
 | `npm ci` | exit 0, 08:17:20 UTC |
 | the births remade (the plan's item 1) | DONE 08:24:56 UTC, 392 of 392, every exit 0 (scratch `<s>/render-tip`); the Latin rows equal to the report's |
 | the house names' pass (the plan's item 2) | STRUCK by the start file: HOUSE NAMES MEASURE 5's (N-19 point 11) |
-| the Greek-inspired, read whole | DONE; pushed in push 3 |
-| the Slavic-inspired, read whole | NEXT |
-| (8) the proposal | M4-11 to M4-17 joined with the Greek |
+| the Greek-inspired, read whole | DONE; push 3 `9ce496b20` |
+| the Slavic-inspired, read whole | DONE; pushed in push 4 |
+| (8) the proposal | M4-11 to M4-17 (the Greek), M4-18 to M4-21 (the Slavic) |
+| the close | push 4 |
 
 ## WHAT THIS SEAT CHANGED OF ITS PREDECESSOR'S FILES
 
-The report's head table: its placeholder rows "GREEK (1) to (8) not yet read" and "SLAVIC (1) to (8) not yet read" give
-way to each culture's rows as it closes (the Slavic's still stands). Nothing else of the predecessor's sections is
-changed; a line of it judged wrong is answered in this seat's section by name.
+The report's head table: its placeholder rows "GREEK (1) to (8) not yet read" and "SLAVIC (1) to (8) not yet read" gave
+way to each culture's rows as it closed. Nothing else of the predecessor's sections is changed; a line of it judged
+wrong is answered in this seat's sections by name.
 
 ## FOR THE OWNER'S SIGNING (CULTURES MEASURE 6)
 
@@ -139,19 +146,17 @@ None.
 
 - The gate's Greek figures (push 1) are cited and not taken again at this seat.
 - The age sets of `cm6-extra.mjs` are this seat's reading, unsourced; a reader with the web could grade them.
+- The claims graded RECALLED in the two sections (butter and the sacrifice's beef in the Greek world; the Slavs' fist
+  fights; the poem behind "Svetlana"; the ages of "Golova" and "Tsar"; the coinage of "folklore"; the candidate titles)
+  were not searched on the web: each carries a wording candidate, not a finding.
+- The South Asian lane's newer tips were not read for what prints in these two cultures (no tip was named to this seat).
 
 ## RESUME PLAN (CULTURES MEASURE 6)
 
-For a successor that starts alone from this file. From the repository root on this branch: `npm ci`; read
-COMMON-NINETEENTH, the start file `prompts/START-CULTURES-MEASURE-6.txt` (and `START-CULTURES-MEASURE-4.txt`, which it
-binds by pointer), and the record's N-19 and every entry after it that names this seat. Scratch stands outside the
-repository (`<s>`). Then:
-1. Remake the births: the report appendix's steps 1 to 3 (about seven minutes; the render in the background with its exit
-   code in its log, foreground waits under ten minutes).
-2. THE SLAVIC-INSPIRED, whole, in the form of the Greek section: `cm4-culture.mjs --culture=slavic`, `am-leaks.mjs
-   --culture=slavic --cluster --families=estate,title,name,bread,meat,dairy,wine --lines=8`, `cm6-extra.mjs
-   --culture=slavic` (its houses' rows are there; its names, town parts and age sets are to be filled), the parity and
-   keyword rows, the office table (`cultureOfficeTitles.js:176`), the honorifics (`faceHonorifics.js:313`), the demand
-   rows; the renamed families first (School of arms, Great arena, Grove Circle; the gate's (e) is taken); THE AGE.
-   Pictures by the measure. Its rows join the proposal as M4-18 and on. Push; one line to the chair.
-3. The close: `CULTURES MEASURE 6 READ <sha>`, the summary table.
+THIS SEAT CLOSED WITH ITS ORDER DONE: the base's one check (red, the join base's, ruled), the births remade, the
+Greek-inspired and the Slavic-inspired read whole, units M4-11 to M4-21. For a successor that starts alone from this file:
+nothing of this lane's order is left. What waits is the chair's: M4-1 to M4-21 ruled as rows for the builders; the age
+of the given names in the two cultures ((2) of each section); the owner's weighings named there. A later unit, if the
+chair sends one, starts as this file's earlier plan did: `npm ci`, COMMON-NINETEENTH, the start files, the record's N-19
+and every entry after it that names this seat, the births remade by the report appendix's steps 1 to 3, then the tools
+of its steps 6 to 8.

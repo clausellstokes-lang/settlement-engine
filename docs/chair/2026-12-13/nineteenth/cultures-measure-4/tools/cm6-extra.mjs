@@ -46,7 +46,12 @@ const NAMES = {
     ['two spellings of one name, or a misspelling (beyond cm4-culture.mjs)', 'any', ['Vasileios', 'Filippos', 'Simeon', 'Eleni', 'Irene', 'Zonoras']],
     ["a given name on the surname list, or a woman's form there", 'surname', ['Zoe', 'Skleraina', 'Niketas', 'Alexios']],
   ],
-  slavic: [],
+  slavic: [
+    ['two spellings of one name (beyond cm4-culture.mjs)', 'any', ['Vasyl', 'Mykola', 'Josip', 'Lyudmyla', 'Kateryna', 'Vira']],
+    ["a god's name (the dawn's goddesses)", 'any', ['Zorya']],
+    ['a pet form (beyond cm4-culture.mjs)', 'any', ['Lesya']],
+    ["a people's name as a surname", 'surname', ['Horvat']],
+  ],
 };
 // the town name's parts this seat's reading flags: [kind, 'prefix' | 'suffix', parts]
 const TOWN = {
@@ -58,7 +63,14 @@ const TOWN = {
     ['the classical city words', 'suffix', ['polis', 'opolis']],
     ["a goddess's name", 'prefix', ['Athena']],
   ],
-  slavic: [],
+  slavic: [
+    ['a suffix of another world (Germanic), twice in the list', 'suffix', ['burg']],
+    ['an English spelling of a Slavic ending, twice in the list', 'suffix', ['nick']],
+    ["a person's ending (a father's name), not a place's", 'suffix', ['vich']],
+    ["the empire's Greek ending of the eighteenth century's new towns", 'suffix', ['pol']],
+    ['an English word', 'prefix', ['Raven']],
+    ['the old Slavic town words', 'suffix', ['grad', 'gorod']],
+  ],
 };
 const PHRASES = { greek: [], slavic: [] };
 // THE AGE OF THE GIVEN NAMES, by this seat's reading (recalled, not sourced): [set, entries]. A person is read from the
@@ -68,7 +80,10 @@ const AGE = {
     ["the scriptures', Christ's and the apostles' names (no classical polis bore them)", ['Ioannes', 'Ioannikios', 'Ioasaph', 'Michael', 'Michail', 'Simeon', 'Symeon', 'Thomas', 'Elias', 'Manasses', 'Manouel', 'Emmanuel', 'Isaakios', 'Sabbas', 'Christodoulos', 'Christophoros', 'Christos', 'Xristos', 'Petros', 'Pavlos', 'Loukas', 'Markos', 'Maria', 'Anna', 'Ioanna', 'Christodoulaki', 'Christofora', 'Symeonissa', 'Platytera', 'Barbara']],
     ["the classical stories', authors' and gods' names", ['Achilles', 'Agamemnon', 'Aischylos', 'Aristoteles', 'Diogenes', 'Heracles', 'Sofokles', 'Xenophon', 'Alexandros', 'Filippos', 'Philippos', 'Dionysios', 'Kallinikos', 'Nikon', 'Tryphon', 'Demetrios', 'Ariadne', 'Elektra', 'Kassandra', 'Penelope', 'Hypatia', 'Kalliope', 'Tyche', 'Thaleia', 'Roxane', 'Charis', 'Kallistrate']],
   ],
-  slavic: [],
+  slavic: [
+    ["the old Slavic names of two parts and the early princes' (the profile's age)", ['Borislav', 'Bogdan', 'Bohdan', 'Dragomir', 'Radoslav', 'Rostislav', 'Sviatoslav', 'Vladislav', 'Vsevolod', 'Yaroslav', 'Stanislav', 'Miroslav', 'Boleslav', 'Dobroslav', 'Bozhidar', 'Radomir', 'Kazimir', 'Lubomír', 'Vladimir', 'Dalibor', 'Ctirad', 'Gleb', 'Oleg', 'Boris', 'Wojciech', 'Vaclav', 'Wenceslas', 'Olga', 'Ludmila', 'Lyudmyla', 'Bozhena', 'Yaroslava', 'Milena', 'Radmila', 'Ljubica']],
+    ["the modern names and the pet forms (the nineteenth and the twentieth centuries' fashions)", ['Svetlana', 'Natasha', 'Zhanna', 'Snežana', 'Vesna', 'Larisa', 'Inna', 'Angela', 'Viktoriya', 'Liliya', 'Denis', 'Artem', 'Vadim', 'Ruslan', 'Tanya', 'Sonya', 'Olia', 'Zina', 'Luba', 'Lesya']],
+  ],
 };
 
 const towns = readdirSync(join(dir, 'rows')).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(dir, 'rows', f), 'utf8'))).filter((t) => t.culture === CULTURE);
