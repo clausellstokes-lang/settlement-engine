@@ -4,7 +4,7 @@ A reader seat of the nineteenth chair. It changes no source and no test. Base: `
 (CULTURES MEASURE 2's close, read by name at seating, equal letter for letter to this checkout), whose product source is
 SOUTH ASIAN BUILD 1's `201d400cd7`. The South Asian lane is read at `911bc459f6dc20cf0f9a75a54dc52d10322fdcd4` by a
 read-only worktree outside this tree, never merged or picked. Every figure names the tool that took it; the tools are in
-`tools/` beside this file, or are the earlier readers' on this branch, and every one runs again from the repository root.
+`tools/` beside this file (the Norse counts' exact command lines in `tools/cm3-norse-counts.sh`), or are the earlier readers' on this branch, and every one runs again from the repository root.
 
 **THE BIRTHS.** 386 dossiers rendered at this base by `sab-render.mjs` (every worker exit 0): Norse-inspired 124 (the
 banked corpus's own 58, found by `sa-corpus-scan.mjs`, and 66 fresh: `no1r-<size>-<terrain>`, six sizes by seven
@@ -22,10 +22,17 @@ terrains, and `no1s-<crisis>-<size>` for famine, siege, religious conversion and
 | THE GATE (c): how | Each town born again at this base and checked equal to its render; a copy in memory whose culture alone is the blend's key; the leaf, the description's twins and the service word imported from the tip's worktree; nothing written anywhere but the tool's out file. |
 | THE GATE (d): the druid | The leaf's six druid phrases and its one druid title ride the church's gate. They serve in the Norse- and Germanic-inspired (176 and 162 lines in 21 and 24 towns, every one beside the Elder Grove Council, none beside a Druid Circle) and must be kept in the Celtic-inspired. PROPOSED: one gate, two families: each phrase and title tagged by family, and a second held list for the druid's words (the Celtic-inspired and a record that names no culture). |
 | THE GATE (e): the Germanic-inspired | Its church lines come of the same writers as the other two (148 of its 156 writers met there; of the 8 others, three are its own profile's lines); no church line says what its profile denies. The one family its profile and N-12's table deny is the druid's: 162 lines in 24 towns, which the leaf's druid twins serve. |
-| NORSE (1) to (8) | NOT YET READ. |
-| CELTIC (1) to (8) | NOT YET READ. |
-| GERMANIC (1) to (8) | NOT YET READ. |
-| THE MONASTERY IN THE THREE WORLDS THAT KEPT NO MONKS | NOT YET READ. |
+| NORSE, its renamed families | Temple: its lines are the gate's (they serve, save the monastery's). Great burial grounds: the charnel house's lines (18 towns, 159 lines, the ossuary service among them) read wrong: twinned or withheld. Grove Circle: no Norse birth holds a Druid Circle; the druid's lines stand beside the Elder Grove Council and the leaf's twins serve. School of arms: the gladiators (26 towns, 452 lines) and the lanista (18, 117) want twins. Great arena: the raw key "Colosseum/arena" prints (42 towns with the arena's words). The names reader's table and N-12 differ in three Norse cells (the Rookery, its boss, the doge). |
+| NORSE (1) parity and leaks | PARITY: 10 of 17 profile lines print with no condition; names 100, 86, 67 (two halves 30 and 30, with duplicates); 6 office families; 5 honorifics; every keyword reaches a name. LEAKS over 124 (`cm3-count.mjs`, `am-leaks.mjs`, the gate's tools): the church 122 towns, the monastery 37, the estate and law (the castellan 28 towns, the manor 17 with its mill law 14, aldermen 7, the ducal government 5, the elected reeve 4, serfs 2, a burgomaster 1), wine 66 and the vintner's grapes 38, Rome's arena (gladiators 26, the lanista 18, the raw key "Colosseum/arena" 57 lines), the charnel house 18, the druid 21, another world's personal names 123 people in 48 towns. Bread, the mill, ale, dairy and "Beef, pork, mutton" are the Norse-inspired's own. |
+| NORSE (2) coherence | Prints widely: fishing and the fish houses (74 towns), salted and smoked fish (48), dairy (50), ale (84), feast days (103), the assembly (124, in a culture line), mead as a good (29). Promised and never printed outside its own sentences, 0 of 124 each: boat sheds, law speakers, chieftains, voyaging, fermenting, household rites, beacons, a war band or a retinue, burial mounds; the first foodways line 0 of 124. THE AGE: the Viking Age, by the profile, the ruled names and most of the list; the church, the monastery, the estate, wine and the arena pull away. KEYWORDS: `hall` leans to City hall and Town hall (64 towns), no great hall; `ship` and `dock` reach an airship's dock by substring. DEMAND: "Enslaved captives" (latent) is a people's stock image; "hardtack" (2 towns by the row, 3 more by a shared service) a later age's word. |
+| NORSE (3) offices and honorifics | Old Norse words, one tradition, the profile's own (Jarl, Lawspeaker, Hersir, Stallari, Godi and Gydja). Print: Jarl 32 towns, Godi or Gydja 19, King or Queen 5; Lawspeaker, Hersir, Stallari, High King 0 of 124. One defect of the third kind: "Jarl" is the headman's word from a village up, beside the lord's, the appointed governor's and the small sovereign's. The list's latent titles invert the ladder (the lord a king, the lady a queen) and one is misspelt. |
+| NORSE (4) the naming lists | No slur. Over 3,758 people (`cm3-naming.mjs`): bare names of gods and mythic beings 627 people in 89 towns (29 entries); truncated or misspelt 266; a second spelling 131; another world's (Irish, Old English, a German saint) 123; modern (Liv, Andersson) 94; one famous person (Amleth, Palnatoke, Floki, a notorious modern one) 71; the wrong sex's list 60; office or class words as given names (Jarl, Drengr) 33; a book (Edda) 30; a city (Jorvik) 17. Town halves: two duplicated, a legendary site, two gods, an English word and an English spelling. |
+| NORSE (5) food and drink | The meat line reads true; ale and mead are the world's own. Sits wrong: wine 66 towns, the vintner's grapes 38, the manor's mill law 14. The profile's barley prints in 3 towns; its first foodways line in none. |
+| NORSE (6), (7) | Shared (blind to culture): the church's writers, the estate's, the arena's, the charnel house's, the mill law. Own data: the list, the offices and honorifics, the keywords, the demand rows. PICTURES: `r2s-slave_revolt-metropolis-0` (metropolis) and `r2s-plague_onset-city-1` (city). |
+| NORSE (8) the units | M3-1 to M3-10 below. |
+| CELTIC (1) to (8) | NOT READ: this seat closed at its line after the Norse-inspired; STATE's resume plan names it. |
+| GERMANIC (1) to (8) | NOT READ: this seat closed at its line after the Norse-inspired; STATE's resume plan names it. |
+| THE MONASTERY IN THE THREE WORLDS THAT KEPT NO MONKS | NOT READ: this seat closed at its line after the Norse-inspired; STATE's resume plan names it. |
 
 ## THE SLUR PASS (N-12 point 5 (h); N-8 point 9)
 
@@ -212,6 +219,194 @@ druid's: 162 lines in 24 towns, read in (d); the leaf's druid twins serve there.
    (N-17 point 8 (b)).
 3. Every line above is read at print; nothing stored moves; an old town is read and never rewritten.
 
+## NORSE-INSPIRED (`norse`), READ WHOLE
+
+The profile (`src/data/cultureProfiles.js:230-273`): "Great halls and the sea, open assemblies, and a year planned around
+the hard season." The naming list (`src/data/namingData.js:1543-1898`). Over 124 births (banked 58, `no1r-` 42,
+`no1s-` 24). Counts by `cm3-count.mjs` unless named; its command lines are in the appendix.
+
+### THE RENAMED FAMILIES (N-11 point 5 (e); N-12 point 4's table)
+
+- **Temple (the parish church and its rungs).** Its lines are the gate's: they reach and serve, save the head monk's and
+  the head nun's and the monastery's family (the gate's measure above), and U1c's writers there.
+- **Great burial grounds (Burial grounds and charnel house).** The charnel house's words print in 18 towns (159 lines):
+  the raw key "Burial grounds and charnel house" (47 lines), the service "Lifting and ossuary" (33), the descriptions.
+  A bone house is the church's practice and reads wrong beside a Norse-inspired burial ground (the profile's "burial
+  memory"). The house's description takes a twin of its own in the great burial grounds' words; the service "Lifting
+  and ossuary" is WITHHELD there (no phrase makes it true), its row standing for the Latin-, Greek- and Celtic-inspired
+  as N-12 rules them.
+- **Grove Circle (Druid Circle).** No Norse birth of the 124 holds a Druid Circle (a village's house). The druid's 176
+  family lines stand beside the Elder Grove Council and the leaf's twins serve (the gate's (d)).
+- **School of arms (Gladiatorial school).** Its lines carry the gladiator in 26 towns (452 lines: "Gladiatorial combat"
+  75, "Gladiator training" 54) and the lanista in 18 (117). Twins of their own: "Combat for the crowd", "Arms training",
+  "fighters" for gladiators; the face "the master of arms", as the table proposes. Every line can be made true: the row
+  stands.
+- **Great arena (Colosseum/arena).** The raw key "Colosseum/arena" prints itself (57 lines) and the arena's words stand
+  in 42 towns (377 lines, "Gambling & Arena" 41 of them, a service row that reads true). The descriptions that speak
+  of a colosseum take the great arena's word.
+- **WHERE THE NAMES READER'S TABLE AND N-12 DIFFER, Norse cells** (`cn-table.mjs` at `7c979411d8`, its proposals, beside
+  N-12 point 4): the Rookery (proposed "Message loft"; N-12 (d) keeps "Rookery" in the six), its face (proposed "the
+  loft boss"; kept), the doge's face (proposed "the first citizen"; N-12 rules no Norse cell, so today's label). N-12
+  rules. Every other Norse cell agrees.
+
+### (1) PARITY AND LEAKS
+
+PARITY: 17 profile lines, 10 print with no condition (built form 1 of 2, civic 1 of 2, exchange 1 of 2, foodways 2,
+sacred 2, defence 1 of 2, social 2, architecture 0 of 3). Names (counted from `namingData.js`): given 100 and 86, surnames
+67, town halves 30 and 30 (two halves stand twice). Office table 6 families; honorifics 5 keys; keywords 5, each
+reaching a catalogue name (`sa-bias-reach.mjs`).
+
+THE FAMILIES OF LEAK, AND WHY: in one of the six a leak is a thing of another of the six's worlds or of a later age. The
+earlier tools' bread, mill, ale, dairy and meat families are the five's; here they are this world's own (its profile
+names barley, dairy and preserved meat, and ale and mead were its drinks), and are not counted as leaks. Counted:
+
+| family (why) | towns | printed lines | the writers |
+|---|---|---|---|
+| the church (a Christian world's) | 122 | 2,465 family lines | the gate's measure |
+| the monastery (no monks in this world) | 37 | 731 | the gate's measure |
+| the castellan (a castle's keeper, a later age) | 28 | 178 | U3's estate words |
+| the manor, and its mill law | 17 | 34 (the mill law 14) | U3; the law with U6 |
+| aldermen; the ducal government; the elected reeve; serfs; a burgomaster | 7; 5; 4; 2; 1 | 59; 335; 122; 8; 12 | U3 (CULTURES MEASURE 2's C-3) |
+| wine; the vintner and its grapes (the Mediterranean's) | 66; 38 | 612; 688 | the Vintner's house and the goods |
+| Rome's arena: gladiators; the lanista; the colosseum's words | 26; 18; 42 | 452; 117; 377 | the renamed families above |
+| the charnel house | 18 | 159 | the renamed families above |
+| the druid (the Celtic world's) | 21 | 195 | the gate's (d) |
+| another world's personal names (Irish, Old English, a German saint) | 48 | 123 people | `cm3-naming.mjs` |
+| a later age: guns, clocks, newspapers | 0 | 0 | |
+
+### (2) COHERENCE
+
+WHAT THE PROFILE PROMISES, counted outside its own sentences (`--outside-profile`): fishing and the fish houses 74
+towns, salted and smoked fish 48, dairy 50, ale 84, mead 29 (as a good), feast days 103, winter stores 20, earthworks 8,
+ships' crews 58 (a rival crew; a standing crew). NEVER, 0 of 124 each: boat sheds, law speakers, chieftains, voyaging,
+fermenting, household rites, beacons, a war band, a hird or a retinue, burial mounds or cairns. The culture card's own
+lines: the second foodways line prints in 124 towns, the first ("Barley, dairy, preserved fish or meat ...") in none;
+the civic and the sacred lines in 30. What sits wrong: the church, the monastery, the castellan and the manor, wine
+and grapes, the arena, the charnel house (the table of (1)).
+
+THE AGE. The profile (halls, assemblies under a chieftain, law speakers, sanctuaries and household rites, ship crews,
+ringworks and beacons), the ruled names (a temple, great burial grounds, a grove circle, a school of arms, a great
+arena) and most of the naming list (saga names) evoke together the Viking Age, about 800 to 1050. They pull apart at:
+the church, the bishop and the monastery (the Christian centuries after it); the castellan, the manor, the ducal
+government and the aldermen (later, and continental or English); wine and grapes (the Mediterranean); gladiators
+(Rome); a list of fixed son's-form surnames and two modern names. My reading for the town is the Viking Age, the same
+age N-15 point 4 (d) reads for a person's name.
+
+THE KEYWORDS (`sa-bias-reach.mjs`; the houses' print by `cm3-count.mjs`): `ship` leans to the Shipyard (true) and an
+airship's dock (a substring accident); `dock` to the docks (true) and the same airship's dock; `hall` to City hall, Town
+hall, Carriers' hiring hall and Free company hall (City or Town hall prints in 64 towns): no house of the catalogue is
+the profile's great hall, so the lean is to the wrong houses; `fish` to the four fishing houses (58 towns; true);
+`militia` to the Citizen militia (11 towns; the profile's readily mobilized crews, plausible).
+
+THE ESTATE'S AND THE LAW'S WORDS: the profile's household leaders and law speakers in assembly beneath a chieftain or
+royal representative, against the castellan, the manor's mill law ("grinding it at home is commonly against" the law),
+the ducal governorship, the aldermen, the elected reeve and the serfs: each another world's, each U3's writer.
+
+THE DEMAND ROWS (`src/generators/demandProfile.js:22-94`), old beside a candidate in the register of the rows ruled for
+the five: criminal "Enslaved captives" (latent, 0 of 124): the Viking as slaver is a people's stock image, as the
+Steppe-inspired "Undeclared slaves" was ruled (N-12 point 5 (f)): "Untaxed amber". Military "Salted fish and hardtack"
+(2 towns, 4 lines): hardtack is a later navy's word: "Salted fish and dried bread", as the Arabic-inspired row was
+ruled; the same word prints in 3 towns more by another writer, the caravan's "Basic provisions" service
+(`institutionServices.js:432`, "Grain, hay, hardtack, water."), shared by every culture. Magic "Seiðr herbs and mushrooms" (latent): the mushrooms are a modern myth of the berserker: "Seiðr herbs". The
+others read true ("Silver and hack-silver", "Mead and ritual ale ingredients", "Carved rune materials").
+
+### (3) THE OFFICES AND THE HONORIFICS
+
+`cultureOfficeTitles.js:168-175` and `faceHonorifics.js` (the Norse overlay): Old Norse words of one tradition, the
+profile's own world: Jarl, Lawspeaker, Hersir, Stallari (the king's marshal), King and High King; Godi and Gydja for
+the priests. None is a living faith's title; none is another language's. PRINT TODAY (`cm3-count.mjs`): Jarl 32 towns
+(375 lines, the given name Jarl among them), Godi or Gydja 19 (37), King or Queen 5 (10); Lawspeaker, Hersir, Stallari
+and High King 0 of 124. DEFECT, of the third kind: one word for four offices: "Jarl" is the headman's from a village up,
+beside the lord's honorific, the appointed governor's and the small sovereign's; a village's headman was a householder
+of standing and not a jarl. A PLAIN REGISTER: the headman takes no honorific (the role row prints "the headman"); "Jarl"
+stays the lord's, the appointed's and the sovereign's below the king, as N-12 point 5 (e) has it stand. THE LIST'S
+LATENT TITLES (`namingData.js` `norse.titles`, 0 of 124 print): the lord "Konungr" and the lady "Drottning" invert the
+ladder (a king and a queen for a lord and his lady); "Smyglarl" is misspelt; "Guildmeister" is half German. THE EIGHT
+HOUSES OF OFFICE under this register (each the chair's to rule; today's label until then): Mayor and council -> "Lawspeaker
+and assembly"; Town hall, City hall -> "Assembly hall"; Lord's steward -> "Jarl's steward"; Lord's appointee -> "Jarl's
+appointee"; Noble governor -> "Jarl's governor"; Royal seat -> "King's hall"; Palace/government complex -> "High King's
+hall".
+
+### (4) THE NAMING LISTS (N-12 point 5 (h))
+
+No slur (the slur pass). By entry (`cm3-naming.mjs`, whose table gives each entry's list and index), over 3,758 people:
+
+| kind | people | towns | entries (list and index) |
+|---|---|---|---|
+| a god's or a mythic being's bare name | 627 | 89 | male 12, 50, 51, 99 (Vidar, Mimir, Nori, Yngvi); female 2, 24, 26, 29, 37, 40, 44, 47, 58, 60, 64, 68, 69, 71, 75, 76, 77, 78, 80 to 85 (Freya, Frigg, Nerthus, the Norns, valkyries and giantesses) |
+| truncated or misspelt | 266 | 67 | male 57, 70, 75; female 72, 74; surnames 17, 42, 46 |
+| a second spelling of a name the list holds | 131 | 59 | male 36, 68, 95; female 62, 71, 80 |
+| another world's name | 123 | 48 | male 60, 72, 79, 82 (Irish and Old English); female 50 (a German saint); surname 55 |
+| a modern name | 94 | 51 | female 8 (Liv); surname 10 (Andersson) |
+| reads as one famous person | 71 | 44 | male 32, 42, 80 (Palnatoke, Floki, Amleth), 38 (a notorious modern person) |
+| on the wrong sex's list | 60 | 33 | male 66 (a goddess); female 36, 63 |
+| a word for an office or a class | 33 | 26 | male 26 (Jarl), 83 (Drengr) |
+| a book's name; a city's | 30; 17 | 23; 17 | female 18 (Edda); male 67 (Jorvik) |
+| town halves | 46 towns | | prefixes 24 and 28 stand twice (Orm, Ulf), 29 beside 7 (Vík, Vik); 19 a legendary site; 13 and 27 gods; 9 an English word; suffix 15 an English spelling |
+
+Every surname is a son's form, so every woman bears one (N-12 point 6 (a)): what a surname list is, and how a person is
+named, are the name forms' readers' (N-15; NAME FORMS MEASURE 1's report reads the Norse forms), and are not re-sorted
+here.
+
+### (5) THE FOOD AND THE DRINK
+
+Against the foodways (barley, dairy, preserved fish or meat, hardy greens, livestock; smoking, drying, fermenting,
+winter storage): the meat line "Beef, pork, mutton. Slaughtered and dressed on premises or nearby." (36 towns) reads
+true, the world's own herds; ale (84 towns) and mead (29) are its drinks; fish and dairy print widely. SITS WRONG:
+wine (66 towns, "Table wine", "Wine wholesale") and the vintner with its grapes (38); the manor's mill law (14). NEVER:
+the first foodways line, fermenting; barley prints in 3 towns ("Malted barley"). THE STAPLE, one line: the profile's
+bread is barley, which the staple's mix does not read; not taken again here.
+
+### (6) WHAT IS SHARED
+
+BLIND TO CULTURE, one mechanism keyed by culture cures every culture: the church's writers (the gate, U1c), the estate's
+and the law's (U3), the renamed families' lines (the names seat), the charnel house's service, the mill law (U6), the
+Vintner's goods. THE CULTURE'S OWN DATA: the naming list, the offices and honorifics, the keywords, the demand rows.
+
+### (7) THE PICTURES
+
+Worth the owner's look once the church's words leave and the renamed families' lines agree: `r2s-slave_revolt-metropolis-0`
+(metropolis; the parish churches, the great cathedral, the Elder Grove Council, the gladiators' school, the colosseum and
+the vintner in one town) and `r2s-plague_onset-city-1` (city; the parish churches, the charnel house, the monasteries,
+the cathedral, the Elder Grove Council and the gladiators' school). This seat takes none.
+
+## (8) THE PROPOSAL: UNITS IN ORDER (M3-), the Norse rows; the Celtic and Germanic rows join as each culture closes
+
+Each red first, nothing stored moved, old towns read and never rewritten (N-8 point 6 (b)); every changed visible line
+old beside new for the owner's veto. Where a unit adds a printed form of a house's name, the door's guarantee binds it:
+EVERY FORM THE DOOR PRINTS FOR A HOUSE STANDS WHERE A WITHHELD HOUSE'S FORMS ARE LISTED.
+
+1. **M3-1, THE GATE TELLS TWO FAMILIES APART, AND THE NORSE-INSPIRED LEAVES THE CHURCH'S WORDS.** The cultures' builder
+   (the South Asian lane's next seat; it writes the gate and the leaf). Each phrase and title tagged church or druid;
+   the second held list; the Norse key out of the church's list. Carried by U1c's leaf. Moves 1,219 printed lines in
+   118 of 124 Norse towns to their twins, read at print. The head monk's 194 lines wait on M3-4.
+2. **M3-2, U1c's WRITERS, the Norse rows**: the 305 lines in 78 towns of `GATE-WRITERS.md`'s U1C rows, each twinned as
+   proposed there. The cultures' builder, as U1c (and CULTURES MEASURE 2's C-1).
+3. **M3-3, THE CELTIC-INSPIRED'S TWINS**: the temple's twins keyed by culture ("sacred enclosure", "sanctuary"); the
+   druid's held list (159 lines in 23 towns kept). The cultures' builder, with M3-1 as one mechanism.
+4. **M3-4, THE MONASTERY IN THE WORLDS THAT KEPT NO MONKS**: the house's plain words or the lines withheld, as the
+   chair rules on the last duty's reading. The cultures' builder (the leaf) and the names seat (the face).
+5. **M3-5, THE RENAMED FAMILIES' LINES, Norse**: the charnel house's description twinned and its ossuary service
+   withheld; the gladiators' and the lanista's lines twinned; the raw key "Colosseum/arena" printed through the seam.
+   The NAMES seat (CN-5, CN-7 to CN-9); the door's guarantee binds every form.
+6. **M3-6, THE ESTATE AND THE LAW, Norse**: U3 keyed by culture: the castellan "the keeper of the stronghold", the manor
+   "the great farm", the ducal government "the jarl's rule", the aldermen "the guild's elders", the serfs "thralls",
+   the burgomaster "the first of the merchants". The cultures' builder (U3; C-3).
+7. **M3-7, THE OFFICES, Norse**: the headman's honorific; the list's latent titles (the lord and the lady, the misspelt
+   smuggler). The cultures' builder (`cultureOfficeTitles.js`, `faceHonorifics.js`, `namingData.js`).
+8. **M3-8, THE NAMING LIST, Norse**: the given names and the town halves of (4), in place so that only a slot's bearers
+   move; the surname entries (Andersson, Cormacsson, the truncations) to the name forms' builder (N-12 point 6 (f)). New
+   births' stored names move: the chair's to sign on the builder's count, shown to the owner.
+9. **M3-9, THE KEYWORDS AND THE DEMAND ROWS, Norse**: `hall` named dead (no great hall in the catalogue) or held to
+   whole names; the airship's dock out of `ship`'s and `dock`'s reach; the three demand rows of (2). Rosters and import
+   labels of new births move: named red, the chair's to sign. The cultures' builder (`cultureProfiles.js`,
+   `demandProfile.js`).
+10. **M3-10, THE FOOD, Norse**: the manor's mill law held to the cultures whose profile names an estate; the vintner's
+    grapes and its wine where the profile names none (the Vintner's row for this world, a wine merchant of imported
+    wine, with its lines, by the names seat); the food card admitting the first foodways line. The staple lane's U6 and
+    the South Asian U6.
+11. **M3-11, THE PICTURES** of (7), as the South Asian U7.
+
 ## THE CHAIR'S RULINGS MET, JUDGED (COMMON point 13)
 
 - **N-12 point 4 (c), the gate holds for the Germanic- and Slavic-inspired and the four leave: RIGHT for the Norse- and
@@ -239,3 +434,7 @@ From the repository root, scratch outside the repository (`<s>`), in this order:
    writers by `git grep`; a few minutes each).
 7. `cm3-gate-verdicts.mjs <s>/gate.json <s>/read-norse.json <s>/read-celtic.json [--md]`: the tables above, and with
    `--md` the rows of `GATE-WRITERS.md`.
+8. THE NORSE-INSPIRED: `sh docs/chair/2026-12-13/nineteenth/cultures-measure-3/tools/cm3-norse-counts.sh <s>` runs every
+   count of its section (`cm3-count.mjs` three times, `cm3-naming.mjs`, `am-leaks.mjs --culture=norse --cluster`,
+   `sa-bias-reach.mjs`), each to a file in `<s>`; the names reader's `cn-table.mjs` and `cn-lines.mjs` ran from a
+   read-only worktree of `7c979411d8` (its STATE's resume plan, items 1 and 2).
