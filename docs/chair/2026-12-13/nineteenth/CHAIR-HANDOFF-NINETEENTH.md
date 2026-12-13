@@ -2529,3 +2529,88 @@ They stand until an entry here rules otherwise.
   - 10. OWED, NOT RULED HERE: the readers' units as rows (M3-12 to M3-25, M4-11 to M4-21, with M3-1 to M3-11 and M4-1
     to M4-10); the two gate tables read whole before the four cultures leave the church's words (N-19 point 6); the
     plain column for the four later-age names (N-20 point 11 (f)), when the last two sheets are in.
+
+- **N-24 THE ENGINE'S (a2) SIGNED WHOLE; THE CULTURES' BUILDER CLOSED AND FOLLOWED, THE MEAT LINES FIRST; THE
+  CELTIC-INSPIRED HOUSE NAMES RULED; THE ROWS' BUILDER SEATED (written 09:13 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS. Push 22 put N-23 and the rows' builder's start file on the remote at 09:10 UTC
+    (`3d6693f6de90`). NAMES ROWS BUILD 1 was seated at 09:11 UTC (`session_01FbPLbdYgpGC4drfYsEYmkV`), a builder on a
+    new branch, `lane/names-rows-2026-12-13`, cut from the names' lane at `41a27bbe1109`. NAMES BUILD 2 pushed the
+    signed pin (`f57f0bfc09aa`; the scan 33 to 32; 0 of 317,618 printed lines move) and was told of N-23 point 6 by
+    message at 09:11 UTC. CLOSED SINCE N-23: SOUTH ASIAN BUILD 3 (point 3) and HOUSE NAMES MEASURE 4 (point 4). ENGINE
+    STEP 9 is at its line after point 2. Eight run when this is written; the count stays within N-23 point 1.
+  - 2. THE ENGINE'S (a2) IS SIGNED WHOLE (ENGINE STEP 9, the lane at `3ec4002d7396`; signed by message at 09:09 UTC;
+    the three source diffs read by the chair, with the seat's pairing and course tables).
+    - (a) THE THREE COMMITS: (ii) `94e035891`, one reading at the door of a good's own id; (iii) `27f989788`, the four
+      sentences print a good's own id as its name; (i) `3ec4002d73`, the seven readers and the kernel's chain reads
+      switched at the door, with the door's one (B) cured inside it (an entry with two trailing marks is its good, as
+      with one; red first 2 of 29, one plant). THE RESIDUE (N-19 point 5 (d)): 15 producer pairs and 2 link pairs, all
+      (A) after the cure, none neither.
+    - (b) writerReach's MOVE, SIGNED BY IDENTITY (N-19 point 5 (b) (3)), old beside new by the seat's tool: judged
+      12,835 to 12,858; DARK 1,410 to 1,419; identity lines 22 to 157. Of the 75 new and DARK: 61 keyed per good, 29
+      of them paired with the stale or gone line each replaces on the same world, writer and field, and 32 traced to
+      their town's own entry with the cause why no stale line answers them; the 14 others ONE EXECUTED COURSE (a boom
+      and its proud people move from one town to another as the trade flows move). NO NEW KIND. NO REGISTER WRITE: the
+      register's unit takes these with the 13 (E-147 point 4 (a)).
+    - (c) THE OTHER FIGURES, as the seat tables them: the unanswered imports 2,751 to 1,907 of 5,906; the channels
+      5,608 to 5,293, with no true dependency lost, none discovered twice and no stored one lost; the field 0 towns;
+      golden 0 of 525; the named run 1,118 passed and 14 failed, its reds the base's by the seat's digest; the three
+      push gates as held.
+    - (d) ONE HOLDER, SIGNED TO BE PINNED AGAIN: `believedMarketsTr3`'s import pin (old: four imports; new: those and
+      the door), in a commit of its own with a dated note naming this point.
+    - (e) VISIBLE, THE OWNER'S TO VETO: the four sentences' lines, old beside new on the lane
+      (`data/u6-a2-iii-lines.md`): a good's own id prints as its good's name. AND FOR THE OWNER, as the seat words it:
+      a campaign saved before this change keeps every channel it had; if its channels are discovered again, a second
+      channel may appear beside an old one for the same two places, and nothing is lost.
+    - (f) NEXT ON THE LANE: the pin's commit; the register's unit; then THE CHAINS THE LOOSE MATCH LENT, 57 rows in
+      its STATE, the catalogue's unit, ruled by the chair pair by pair on that table (N-19 point 5 (e)) and not built
+      before. Its two optional follow-ups are named in its STATE and not built. A successor is seated by pointer when
+      it closes.
+  - 3. THE CULTURES' LANE: SOUTH ASIAN BUILD 3 CLOSED AT ITS LINE, BUILT `44e1b61d6814`, the lane at `8661f5c6fcd4`.
+    - (a) THE GATE'S TWO PREDICATES, ACCEPTED (`44e1b61d68`, read by the chair): STRUCTURE ALONE. A second predicate
+      for the druid's words with a list of its own, which stands at the six today; every phrase of the leaf tagged the
+      church's or the druid's and read through its own predicate. Red first 3 of 3, two plants; over the 120 births 0
+      of 317,618 printed lines move. NOT ORDERED AS A PRINT CHANGE, still: the druid's list narrowed to the
+      Celtic-inspired, and the four cultures' leaving of the church's words (N-19 point 6). Named by the seat and not
+      tagged: two homes of the druid's words outside the leaf.
+    - (b) THE HOLDER PINNED AGAIN AS SIGNED, ACCEPTED (`8661f5c6fc`, read by the chair with its removed lines masked):
+      one case of `tests/store/personRenameHeldForms.test.js`, its premise in the new surname, the old word gone from
+      the file, a dated note. N-20 point 13 (d) is met.
+    - (c) WHAT REACHED IT LATE: the chair's messages of 07:12 and of about 08:28 UTC (the second headed 08:33, N-20
+      point 13 (g)) reached that seat only after its close, by its own word. The record had carried both rulings, and
+      it built from the record. COMMON point 12 held.
+    - (d) SOUTH ASIAN BUILD 4 FOLLOWS, by pointer (`prompts/START-SOUTH-ASIAN-BUILD-4.txt`). ITS ORDER, AMENDED BY THE
+      CHAIR: U2, THE FIVE MEAT LINES, FIRST. The owner asked for the counterparts at every level and sent the
+      East-Asian-inspired meat line himself (2026-12-13, N-8); the lines were drafted by the first builder of that
+      lane and have waited behind the seam, the cells and the gate. Then the measure of the old words in one fixture
+      and one test; U1c widened; the Steppe-inspired unit, a measure first (N-20 point 5 (f)); then its predecessor's
+      order.
+  - 4. THE CELTIC-INSPIRED HOUSES, AND THE READER'S LAST CELLS (HOUSE NAMES MEASURE 4 CLOSED WHOLE: READ
+    `189d737e49bc`; its three cultures read, 1,401 rows, its guard exit 0; its Celtic-inspired sheet read whole by the
+    chair).
+    - (a) ACCEPTED AS TABLED, each the owner's to strike, 34 names and nine faces: "Wayside hostel", "Hostel" and
+      "Hostels" for the three inns; "Strangers' market"; "Summer pasture"; "Goldsmith"; "Holy well" for the wayside
+      shrine; "Burial mounds" and "Kin burial grounds"; "Head of kindred"; "Council of the kindreds"; "Open assembly";
+      "Council of guilds" and "Free city council"; "Docks and wharves"; "Roundhouses" for the dwellings' three sizes;
+      "Assembly green" and "Assembly hall"; "Town wells"; "Great hall"; "Earthen ramparts", "Ramparts and gates" and
+      "Great ramparts"; "Warriors' hall", "Warband" and "Warbands"; "Hillfort"; "Mercenary hall"; "Harpers' hall";
+      "Brothels" and "Brothel quarter"; and "Wine merchant", which WAITS ON ITS LINES as in the Norse-inspired and
+      prints as today until they are written.
+    - (b) THE READER'S LAST SEVEN CELLS, ACCEPTED: the Germanic-inspired "Burghers' assembly" and "Docks and wharves";
+      the Norse- and the Celtic-inspired "Council of guilds" and "Free city council"; the Celtic-inspired "Docks and
+      wharves". With them the counts are 31, 36 and 34.
+    - (c) N-22 POINT 2 (c) IS AMENDED IN ITS SECOND HALF: in the Germanic-inspired the two houses of the 1890s phrase
+      print "Brothels" and "Brothel quarter", as the reader's last sheet tables them and as the Norse-, the Celtic-
+      and the Greek-inspired print them. THE SIX PRINT ONE LADDER (the brothel, the brothels, the brothel quarter);
+      the five keep theirs as N-20 point 11 rules it. "College of music" stands for the Germanic-inspired Bardic
+      college: it is one of the two words the reader offers.
+    - (d) NOT READ BY THAT READER, by its own word: no web search was run, so every source is recalled or the game's
+      own files; the stored sentences were counted and not read line by line. So each of its three sheets is a reading
+      for the owner to strike, and a counter-claim pass over the six's house names is named as owed, behind the lists'
+      reader.
+    - (e) ONE FINDING BESIDE THE NAMES, for the names' rows: every line of the caravanserai speaks of the desert and
+      of camels, in each culture that is not a desert's. The row is printed nowhere without its lines' twins (N-22
+      point 2 (d) widened to every such culture).
+  - 5. A TIME LABEL CORRECTED (rule 29): the chair's message to ENGINE STEP 9 headed 09:10 UTC was sent at 09:09 by
+    the clock.
+  - 6. THE OWNER WAS SHOWN the Celtic-inspired sheet, the engine's signing with its sentence for him and its four
+    lines, and the meat lines' place in the order, in the chat when this entry was pushed. Nothing was asked.
