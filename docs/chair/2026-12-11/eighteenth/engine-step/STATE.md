@@ -50,6 +50,26 @@ THE BUILD (`data/u11-a4-build.patch.txt`, src and tests, on the tip `18c2557a95c
 
 THE STOP: TWO HOLDERS BEYOND POINT 2 MOVE (point 3: no pin taken again beyond point 2's holder). (i) `tests/components/pdfCureMagicRule.test.jsx` "ONE FAMILY, through every routed reader": its price list anchor is "Wild honey"; Silbersteig's price list (pdfcure-village-8) reads, old, Wild honey, Sacred wood, Arcane reagents, Dressed stone, Herbal remedies; new, Herbs, Honey, Sacred wood, Arcane reagents, Dressed stone, Herbal remedies. The excluded "Alchemical goods" stays absent; the anchor would read "Honey". (ii) `tests/components/pdfCureRoutes3.test.jsx` "the price list quotes the imports the page prints": Aberbury (pdfcure-village-1), the record's list old Route maps and intelligence, Incense and votive candles, Gold and silver torcs, Timber, Fish; new Maps, Incense, Candles, Gold and silver torcs, Timber, Fish; the printed list old without the first, new Incense, Candles, Gold and silver torcs, Timber, Fish ("Route maps and intelligence" still absent, now as "Maps"); Umaagam unmoved (Grain, Salt, Iron). NOT RUN, held with the STOP: the field proof and the tool's bound again (to run on the chair's word, before the commit).
 
+## THE CHAIR'S RULING OF 18:30 UTC ON THE STOP, HELD (by message; the entry follows on the record)
+
+1. THE TWO HOLDERS RE-AIMED, within N-57 point 5, in ONE commit of their own after point 2's holder: `pdfCureMagicRule` "ONE FAMILY", its anchor to "Honey", "Alchemical goods" still absent; `pdfCureRoutes3`, Aberbury's two arrays as the table gives them, the printed list still the record's less its maps row; each with a dated note naming N-57 point 5; every other case, title and assertion byte for byte; only the row's name moves. 2. The three entries RULING N called OWN: within the ruling; to the owner in the table. 3. THE RESPELLING ARM'S TOWNS PIN, 83 TO 92, SIGNED ON ONE CONDITION: the row prints so at the base as at the build, the same towns; the build making it is a STOP. The re-spelling itself NAMED, NOT BUILT. 4. Then the field proof and the tool; commit the build, point 2's holder, the two; push; one line; then (a5), the line's figure said.
+
+## (a4) BUILT AND PUSHED (the commits of this push)
+
+| Step | Read |
+|---|---|
+| THE CONDITION (point 3; `data/u11-a4-respelled.md`, `tools/u11-respelled.vitest.mjs`) | the tip beside the build, the two files BYTE-EQUAL: Glass sand as Fine glass sand 9 towns, Precious metals as Precious metal veins 83, 92 in all, the same towns. The re-spelling is the pill's (`tradePillWord`, unchanged), not the build's: MET |
+| The two holders re-aimed | `pdfCureMagicRule.test.jsx` and `pdfCureRoutes3.test.jsx`: 13 of 13 |
+| THE FIELD PROOF (`data/u11-a4-field-proof.md`) | 720 births, 0 towns, 0 fields |
+| THE TOOL AGAIN (`tools/u11-price-list.mjs`, the tip beside the build) | 658 towns, 7,911 to 9,139 rows, 4,400 entries; THE BOUND 0; THE PRINTED TRADE LISTS MOVED 0 (point 4); the moves table EQUAL line for line to `data/u11-price-list.md` |
+| The 101 files (`data/u11-a4-e101.md`) | exactly the two above moved, now re-aimed; the tip's 27 reds the build's |
+| The arm; `labelJoins`; the boundary ratchet | 42 of 42; green; green (49 of 49 in one run) |
+| The three gates | the push's hook (below) |
+
+FOR THE CHAIR'S SIGNING: nothing beyond the signed: point 2's holder (the arm's pins by name; the floors kept, each class counted by either route; the towns pin 83 to 92, signed on the condition met above) and the two pins of the 18:30 ruling.
+
+NAMED, NOT BUILT: the pill's re-spelling of an imported "Glass sand" as "Fine glass sand" (the resource seam, `resourceDisplayName.js`), beside the named "Precious metal veins": the owner's question of the pill's wording.
+
 ## FOR THE OWNER'S VETO (N-57 point 5): THE PRICE LIST'S ROWS, OLD BESIDE NEW
 
 In plain words, what you will see on a town's Economics page, in the price list only (the town's own trade lists do not change: "Wild honey", "Bows and crossbows", "News and information" still print there):
@@ -62,15 +82,15 @@ Every one of the 105 distinct moves, old beside new with its count and two towns
 
 ## FOR THE JOIN
 
-This seat has committed no source. `src/generators/computeActiveChains.js` unchanged since ENGINE STEP 13's close: ENGINE STEP 13's FOR THE JOIN stands word for word. The build, when committed, changes `src/domain/display/priceListNames.js`, `src/domain/display/marketPrices.js`, one word of `src/domain/supply/listEntryGoods.js`, `tests/domain/display/priceListNames.test.js` and `tests/joins/listEntryGoodsKeyed.test.js`.
+`src/generators/computeActiveChains.js` unchanged since ENGINE STEP 13's close: ENGINE STEP 13's FOR THE JOIN stands word for word. (a4) changes `src/domain/display/priceListNames.js`, `src/domain/display/marketPrices.js`, one word of `src/domain/supply/listEntryGoods.js` (an export), and the tests `tests/joins/listEntryGoodsKeyed.test.js`, `tests/domain/display/priceListNames.test.js`, `tests/components/pdfCureMagicRule.test.jsx`, `tests/components/pdfCureRoutes3.test.jsx`. The staple's lane (read at `8ae6e6626`) changes none of them since the merge base `c96026e7cf8e`, by `git diff`. A lane that adds a price-list pin by an old row's name reds at the merge.
 
-## RESUME PLAN (ENGINE STEP 14, AT THE STOP; a successor starts here alone)
+## RESUME PLAN (ENGINE STEP 14, (a4) PUSHED; a successor starts here alone)
 
-PUSHED BY THIS SEAT: `0a9caa94d` (the base, the measure) and this commit (the build as a patch, the 101 files' comparison, STATE). Nothing of the product committed. If the checkout is lost: `git apply data/u11-a4-build.patch.txt` on the lane's tip (the patch holds src and tests).
+PUSHED BY THIS SEAT: `0a9caa94d` (the base, the measure), `de04dd2ee` (the build as a patch, the STOP), and the four commits of (a4): the build with the arm's case; point 2's holder re-aimed; the two holders re-aimed; the proofs with this STATE. Nothing unpushed.
 
-NEXT: FETCH THE RECORD for the chair's word on the STOP (N-57 and after). ON THE WORD to re-aim the two: in `pdfCureMagicRule.test.jsx` the price list anchor "Wild honey" to "Honey"; in `pdfCureRoutes3.test.jsx` Aberbury's two arrays to the new rows above; each with a dated note naming the ruling; both green. THEN: the field proof (`tools/field-proof.mjs <tip> <build> <out> <scratch>`, expect 0) and `tools/u11-price-list.mjs <tip> <build> <out>` (expect the 105 moves of `data/u11-price-list.md`, the bound 0, the printed lists moved 0); the three gates; the arm 42 of 42, `labelJoins`, the boundary ratchet; then THE COMMITS: the build with the arm's case; then the holder re-aimed (`priceListNames.test.js`) with its dated note naming N-57, in a commit of its own; then the two holders as ruled; push. THEN (a5), the category bridge, a measure first (N-7 point 4 (3)); then (b) and (c) (ENGINE STEP 5's start file item 2) in one message for signing.
+NEXT: (a5), THE CATEGORY BRIDGE, MEASURED FIRST (N-7 point 4 (3)): for every entry that names a good, the category its label reads, beside the category the good's printed name reads through the same function, beside the good's bucket; the bridge's function is in the links (`domain/region/tradeLinks.js`, the `viaCategory` bridge; read it whole first). If label and printed name agree for every entry: keyed by the good's printed name, pushed without asking, its proof showing that no link moved. If any differ: STOP with the table. THEN (b) and (c) (ENGINE STEP 5's start file item 2: (b) `housesShortOf`, `housesOnSpentGround`, `importsBring`, `importsBroughtAtBirth` through `goodsOfListName` first, compare keys; (c) the stock test of `needListOf`, and `recordHoldsGood`, keyed), each a commit with its field proof on today's lists over the 720, the old read beside the keyed read; both in one message for signing. FOR THE CHAIR TO PLACE, named, not built: the channel's identity; stamping a native house at its birth; unit 4's two rows (ruled by N-51 point 2: named); the pill's Glass sand.
 
-EVERY PUSH: as THE BASE above, the holders' 8 by title, the arm 41 of 41 (42 with (a4)), `labelJoins` and the boundary ratchet (4 files, 5 specifiers) green and never widened, ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red; no equal head is pushed.
+EVERY PUSH: as THE BASE above, the holders' 8 by title, the arm 42 of 42, `labelJoins` and the boundary ratchet (4 files, 5 specifiers) green and never widened, ratchet 167, strict 1113, lint 0 errors; `priceListNames.test.js`, `marketPrices.test.js`, `pdfCureMagicRule`, `pdfCureRoutes3` green. `validate:packets` is the join base's red; no equal head is pushed.
 
 # ENGINE STEP 13
 
