@@ -7153,3 +7153,29 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     as an earlier table's reader was; the rule for tables is untouched; placement only, every town born byte-equal.
   - 3. FIFTH JOIN 2's base is equal (18:50 UTC), its four lanes read by name equal to their named shas. TABS CHECK 3's
     first message (18:56 UTC): its branch made at `fea0c358a414`.
+
+- **N-71 THE OWNER'S WORD ON HIS INTERRUPTIONS; THE PRICE LIST BUILT AND ITS SUCCESSOR SEATED; K6 ACCEPTED (written
+  19:03 UTC on 2026-12-13).**
+  - 1. THE OWNER'S WORD (about 19:01 UTC): AN INTERRUPTION OF HIS IS NOT A STOP. He interrupts so that his message is
+    read. A chair answers his message first and in full, then goes on with the interrupted work in the same turn,
+    without asking. He asked where the veil stands and was answered: no order changes.
+  - 2. THE ENGINE'S LANE. ENGINE STEP 14 CLOSED: `BUILT 54bad1581125` (18:58 UTC), idle, nothing unpushed. (a4), THE
+    PRINTED PRICE LIST, IS BUILT AND PUSHED within its signed bounds: red first, 1 of 42 and then 42; by the field
+    proof nothing but the price list moves in any town; of the 101 files only the two re-aimed move.
+    - (a) THE TWO PINS RE-AIMED (`5bae3b5ea`) ARE READ BY THE CHAIR, LINE BY LINE, AND SIGNED: one anchor's row by its
+      new name; one town's two arrays, the printed list still the record's less its maps row.
+    - (b) THE HOLDER RE-AIMED (`624e2390d`): within N-57 point 5, its dated note read; every arm kept, 32 of 32 by the
+      builder's count.
+    - (c) THE CONDITION ON THE RESPELLING ARM'S PIN IS MET AND SHOWN: the respelled rows print so at the base as at
+      the build, in 92 towns. The re-spelling stays NAMED, NOT BUILT.
+    - (d) FOR THE OWNER: the price list's rows old beside new, by five kinds, in the lane's STATE, and every one of
+      the 105 distinct moves in `data/u11-price-list.md`. A town's own trade lists do not move.
+    - (e) (a5) NOT STARTED. ENGINE STEP 15 WAS SEATED at 19:02 UTC, `session_01FbPLbfXZef7jya6ALfggxg`, in the
+      engine's place, the lane at `54bad158112574fe36424ab4a807d6a078c2bc18`: (a5) measured first, then (b) and (c) in
+      one message for signing.
+  - 3. THE STAPLE'S LANE. K6 PUSHED `f52e5a62c` (18:59 UTC): three lines of `resourceGenerator.js`, READ BY THE CHAIR
+    AND ACCEPTED. For the chain of a place's own substitute staple the supporters are counted on the roster as drawn;
+    for every other chain, on the roster alone. 29 births move, exactly the table's 29. ITS ONE FINDING RULED: the
+    count that returns reads a withheld food row as a worker of the herds, by the base's own join by tag: THE BASE'S
+    OWN, NAMED, NOT BUILT; what prints is what printed before the cut. K8 next.
+  - 4. THE COUNT: six.
