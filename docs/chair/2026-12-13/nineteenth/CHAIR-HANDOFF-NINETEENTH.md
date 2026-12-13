@@ -6749,3 +6749,45 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     17:16 UTC: the labels were estimates and ran ahead of the clock. The words they carry stand.
   - 7. THE COUNT: eight seats run (SERVER-VEIL CHECK 6, SERVER-VEIL 26, FIFTH JOIN 1, ENGINE STEP 14, STAPLE BUILD 10,
     SIGNIN CHECK 1, DOORS 27, ENGINE-CURE 18). The six of N-56 point 4 stand.
+
+- **N-58 THE POWER WORD'S UNIT HELD AND WIDENED; THE SIGN-IN'S READER ON G9 (written 17:23 UTC on 2026-12-13).**
+  - 1. THE ENGINE-CURE LANE. ENGINE-CURE 18 STOPPED AND CLOSED: HELD `00ede09b5` (17:20 UTC), documents and measures
+    alone; its arm and cure are kept whole as a patch on the lane, the lane's source unchanged, nothing unpushed.
+    BUILT AND MEASURED IN ITS TREE: the arm red at the base (168 powers in 59 of 105 towns), green after; the tool
+    through the create boundary, DISAGREE 847 to none over 1,844 rows; as the golden master runs none to none over
+    3,066, the output byte-identical; every share equal to the digit; the field proof over the 525: the word (847
+    leaves), 17 clergy descriptions and 24 institutions' twins, each a reading of the word after the pass. ITS BOUND
+    (5) FAILED: four named tests are red at the cure alone. Two are pins of the stale word (`defenseUnderworldLine`,
+    `seatOutranked`). Two are coherence laws (`powerDescClaimLabel`, 2 towns of 7; `bar5PowersStanding`, 3 of 80): a
+    description or a printed claim settled against the power step's word stands beside the final word, which the
+    conservation can lower as well as raise.
+    - (a) RULED: THE UNIT WIDENS, AND THE TWO LAWS ARE NOT RE-AIMED. A law that catches a claim the final word denies
+      is right, and the town is wrong. THE GUARANTEE, WIDENED: IN EVERY TOWN, HOWEVER IT IS MADE, EVERY POWER'S STORED
+      STRENGTH WORD IS THE BAND OF ITS STORED SHARE, THE ONE-DOMINANT RULE APPLIED AFTER, AND EVERY STORED SENTENCE
+      THAT IS SETTLED TO A POWER'S WORD IS SETTLED TO THE WORD THE TOWN STORES. Where the conservation moves a share,
+      every settler of such a sentence reads again after it, from the word as stored, drawing nothing; no new
+      sentence.
+    - (b) SIGNED IN ADVANCE WITHIN SEVEN BOUNDS, worded in `prompts/START-ENGINE-CURE-19.txt`: red first with the two
+      laws unchanged; a second reading draws nothing and runs nowhere a share did not move; the tool both ways; the
+      field proof over the 525 and over the laws' own corpora; the two pins re-aimed and named for signing; the
+      owner's table; the gates.
+    - (c) FOR THE OWNER, old beside new, each his to strike: a word that understated its share now states it
+      ("Significant" beside a Strong share becomes "Strong", 349; "Minor" becomes "Significant", 284; "Suppressed"
+      becomes "Minor", 173; to "Dominant", 41); with the word, two sentences the engine already writes: "Clergy are
+      present but operate at the margins of civic life; their moral authority is real but their political leverage is
+      limited." becomes "The faith holds no office in the hall, but its moral authority is real and its word carries
+      political weight here." (17), and "Civic power belongs solely to the wealthy merchant families, and office is
+      bought in all but name." becomes "Civic power rests with the wealthy merchant families, and office is bought in
+      all but name." (24).
+    - (d) ENGINE-CURE 19 BRIEFED; NOT SEATED. N-56 point 4 (b)'s order of the places that free is CHANGED BY NAME:
+      after TABS BUILD 3, THE ENGINE-CURE LANE'S BUILDER COMES BEFORE THE DOORS', since its one bounded unit sets
+      right a word that is off on more than half of the towns a person makes, on the Power page.
+  - 2. THE SIGN-IN. SIGNIN CHECK 1 at 17:17 UTC, BY MESSAGE ALONE, on the rows of its class: G9: HOLDS on the reader's
+    own cases. ONE FAULT BESIDE IT, NOT THE LANE'S, older than the lane: ORDERED CURED on the sign-in's lane by its
+    next builder, red first, since a person can be shown the site's error screen where a page of the site is owed. G11
+    FOR G9: AN ARM OWED, the lane's arms do not hold the row. One row of the reader's is the owner's posture and no
+    fault: told to him in the chat with the chair's recommendation, built only on his word. The reader's last probes
+    run; its table and its close follow.
+  - 3. THE COUNT: seven seats run (SERVER-VEIL CHECK 6, SERVER-VEIL 26, FIFTH JOIN 1, ENGINE STEP 14, STAPLE BUILD 10,
+    SIGNIN CHECK 1, DOORS 27) and one helper of the chair's, which reads the records for the lanes no record of this
+    chair names and closes before 18:00 UTC. The six of N-56 point 4 stand.

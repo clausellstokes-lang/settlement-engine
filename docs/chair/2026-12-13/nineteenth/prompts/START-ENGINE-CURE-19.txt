@@ -1,0 +1,67 @@
+ENGINE-CURE 19: the start file (a builder seat of the nineteenth chair, the successor of ENGINE-CURE 18 BY POINTER:
+its held unit, the strength word on Power, WIDENED by the chair's ruling so that every stored sentence settled to a
+power's word is settled to the word the town stores; signed in advance within bounds; written 17:23 UTC on 2026-12-13)
+
+You are ENGINE-CURE 19, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/engine-cure-2026-12-06`, which stands at the commit
+your seating message names (read your lane by name first; if its tip is not that commit, that is a STOP). Deepen a
+shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/engine-cure-2026-12-06`, never forced, never with --no-verify, never an equal head. NO PULL
+REQUEST, EVER. Read `docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
+
+BY POINTER. `prompts/START-ENGINE-CURE-18.txt` in this chair's folder on the record
+(`docs/chair/2026-12-13/nineteenth/prompts/`) binds you word for word, with your number read for its, in these
+paragraphs: NOTHING ELSE IS YOURS; THE CLOCK; BESIDE YOU; YOUR LINE IS READ BOTH WAYS, with its rules for your
+messages (your close is `ENGINE-CURE 19 BUILT <sha>`). Its unit and its five bounds are replaced by this file's.
+
+YOU START FROM YOUR PREDECESSOR'S STATE AND FROM NOTHING ELSE OF ITS SESSION. Read, and no more: COMMON whole; this
+file; of your lane's `docs/chair/2026-12-05/sixteenth/engine-cure/STATE.md` only the three sections whose heads begin
+"ENGINE-CURE 18" and the section "ENGINE-CURE 17: UNIT 2, THE STRENGTH WORD ON POWER"; the held patch
+`docs/chair/2026-12-05/sixteenth/engine-cure/patches/ec18-unit-held.patch` and the tools those sections name; the
+source files they name, each whole; of the chair's file on the record, the entry that holds this brief (N-58 point 1)
+and every entry newer than this file that names your seat or your lane.
+
+WHAT YOUR PREDECESSOR FOUND (its STATE holds every figure). Its cure makes the word true of the share: through the
+create boundary the tool's DISAGREE goes from 847 to none, no share moves, and as the golden master runs nothing
+moves. It HELD the unit because four named tests are red at the cure alone. Two are pins of the stale word. Two are
+coherence laws, `tests/generators/powerDescClaimLabel.test.js` and `tests/domain/bar5PowersStanding.test.js`: a
+description or a printed claim of standing that was settled against the power step's word now stands beside the final
+word, which the conservation can lower as well as raise.
+
+THE CHAIR'S RULING (N-58 point 1): THE UNIT WIDENS, AND THE TWO LAWS ARE NOT RE-AIMED. A law that catches a claim the
+final word denies is right, and the town is wrong. THE GUARANTEE, WIDENED: IN EVERY TOWN, HOWEVER IT IS MADE, EVERY
+POWER'S STORED STRENGTH WORD IS THE BAND OF ITS STORED SHARE BY THE ENGINE'S ONE BAND TABLE, THE ONE-DOMINANT RULE
+APPLIED AFTER, AND EVERY STORED SENTENCE THAT IS SETTLED TO A POWER'S WORD IS SETTLED TO THE WORD THE TOWN STORES. THE
+CURE: your predecessor's, as held; and where the conservation moves a share, every settler that settles a stored
+sentence to a power's word reads again after it, by the settler's own rule and from the word as stored
+(`rulingStructure.js :: settleClaimsToLabel` is the one your predecessor names; the claim of standing that
+`bar5PowersStanding` reads is the other; FIND THE REST BY MEASURE, every function that reads `powerLabel` to write a
+stored sentence, by name, in a table). No new sentence: a settler writes only lines the engine already writes for a
+power of that standing.
+
+SIGNED IN ADVANCE WITHIN BOUNDS: build it and push without asking if all of these hold.
+(1) RED FIRST. The arm as held, red at your base, green after. The two laws, UNCHANGED BY YOU, red with the held patch
+   alone on the towns your predecessor names, green after the widening. A plant for the reset and a plant for each
+   settler's second reading, each red, the planted file's sha256 shown equal after. THE ARMS AND THE CURE GO IN ONE
+   PUSH: the lane is never left red.
+(2) A SECOND READING DRAWS NOTHING. No settler's second reading takes a draw from any stream, and none runs where no
+   share moved. If one must draw, or would move a town as the golden master runs, STOP with its name.
+(3) THE TOOL AGAIN, both modes, before and after: 847 to none through the boundary; none to none as the golden master
+   runs, its output byte-identical; the rows' counts and every stored share equal to the digit.
+(4) THE FIELD PROOF, leaf by leaf: over the 525 through the boundary and as the golden master runs (where nothing
+   moves), and over the corpora the two laws read (their own towns, made as those tests make them). Every path that
+   moves is the word, or a sentence settled to it, named with its count and its settler. A path that moves and is
+   neither is a STOP with its table.
+(5) THE TWO PINS, NAMED FOR SIGNING in your close, old beside new: `tests/components/defenseUnderworldLine.test.jsx`,
+   its premise re-aimed to the band of the share it stores; `tests/domain/facts/seatOutranked.test.js`, its control
+   chosen again by the test's own predicate, another town where the seat stands under a power the page rates higher.
+   If no town of its corpus holds the premise, say so and STOP for that file alone.
+(6) FOR THE OWNER, one table, old beside new: your predecessor's rows as they stand; every sentence the widening
+   moves, with its count; three towns of different tiers, one where a word falls, each one power's name, its share,
+   its old and new word, and its description before and after.
+(7) The three push gates; the named tests of every file you touch and the 38 files your predecessor ran, base beside
+   cure; no golden, pin or ceiling taken again beyond bound (5). The lane's own reds stand as they are and are named,
+   not cured.
+If one of the seven fails, hold the push and send the rows.
