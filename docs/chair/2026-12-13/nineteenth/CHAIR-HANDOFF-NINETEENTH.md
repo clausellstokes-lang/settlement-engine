@@ -7621,3 +7621,25 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     browser arms and 65 unit cases green, its units narrowed as N-79 point 2 rules. TABS BUILD 4's unit 8, PUSHED
     `60bf71a88c24` at 20:27 UTC: its arm red first at the base with the maker's control green, the cure one line in
     place, its plant red; unit 9 next.
+
+- **N-84 THE VEIL'S ROW H5b: ITS CLASS HOLDS THREE KINDS, ALL THREE CURED BEFORE RELEASE (written 20:37 UTC on
+  2026-12-13).**
+  - 1. SERVER-VEIL 27's measure of 20:33 UTC, read and accepted: its base equal (the lane's 35 gate files green, 592
+    of 592); ROW H5b's CLASS HOLDS THREE KINDS, each made by a road of the product. RULED BY THE BAR'S FIRST KIND
+    (N-77 point 1 (a)), BY MESSAGE ALONE at 20:36 UTC:
+    - (a) THE FIRST KIND IS CURED WHERE IT IS MADE, as the builder builds it, red first; the chair reads its diff at
+      the push.
+    - (b) THE OTHER TWO ARE CURED ON THE SERVED SIDE BY ONE RULE, in the chain and its client twin alike, signed
+      within bounds: measured first; red first; EVERY SERVED RECORD THE RULE DOES NOT TOUCH IS BYTE-EQUAL BEFORE AND
+      AFTER, shown by hash; on a record it touches every pointer still meets its record; the proofs, the cost row with
+      its pin and the owner's table brought up to date; no sentence a person reads moves; the migration stays a file.
+    - (c) THE CHAIN'S FILE MOVES, SO H3's ARM IS WIDENED WITH IT, as N-78 point 2 (b) rules: red under each of the
+      seventh reader's four plants, green with each out.
+    - (d) THE STOP: if it is not one rule, the two kinds become A NAMED LIMIT told to the owner, and nothing more is
+      built.
+    - (e) NAMED, NOT BUILT: two things the builder names beside the class, each one line of its STATE.
+  - 2. CURES CHECK 1's SEATING, AMENDED (N-83 point 1): IT IS SEATED AT TABS BUILD 4's CLOSE, in that builder's place.
+    It reads the tabs' rows first and says them, and THE TABS' LANE JOINS ON THOSE. The veil's rows it reads when
+    SERVER-VEIL 27 closes, on the chair's message naming the veil's sha.
+  - 3. FIFTH JOIN 3's base (20:31 UTC): its lane equal by name, the three gates equal to its predecessor's; merge 8
+    next.
