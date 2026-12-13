@@ -356,7 +356,7 @@ function SummaryTab({ settlement:r }) {
         {settingOpen&&<div style={{padding:'12px 14px',borderTop:'1px solid #c8d8b0'}}>
           {/* Layout + historical character */}
           {(spatial?.layout||hist?.historicalCharacter)&&<div style={{display:'flex',gap:16,flexWrap:'wrap',marginBottom:8}}>
-            {spatial?.layout&&<p style={{fontSize:proseFontSize(FS.xs, isMobile),fontWeight:600,color:swatch.inkMag2,margin:0,flex:'1 1 140px'}}>{spatial.layout}</p>}
+            {spatial?.layout&&<p style={{fontSize:proseFontSize(FS.xs, isMobile),fontWeight:600,color:swatch.inkMag2,margin:0,flex:'1 1 140px'}}>{churchLineShown(spatial.layout, r)}</p>}
             {hist?.historicalCharacter&&<p style={{fontSize:proseFontSize(FS.xs, isMobile),color:second,fontStyle:'italic',margin:0,flex:'1 1 120px'}}>{hist.historicalCharacter}</p>}
           </div>}
           {/* All quarters listed compactly */}

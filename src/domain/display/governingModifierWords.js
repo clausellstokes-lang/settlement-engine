@@ -33,7 +33,7 @@ import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { factsOf } from '../facts/factsOf.js';
 import { magicOf } from '../facts/magic.js';
 import { practisingInstitutions } from '../magicReliance.js';
-import { clergyHouseStands } from './clergyHouse.js';
+import { clergyHouseStands } from './clergyHouse.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // U1b (3)
 
 /** @typedef {'arcane'|'force'|'faith'|'commerce'|'crime'} ModifierFamily */
 
@@ -117,7 +117,7 @@ export function governingModifierWordsOf(settlement) {
   const key = String(/** @type {GoverningFaction | null} */ (ruler)?.modifier || '');
   const entry = Object.hasOwn(WORDS_OF_MODIFIER, key) ? WORDS_OF_MODIFIER[key] : null;
   if (!entry) return '';
-  return modifierBorneOut(settlement, entry.family, String(nameOf(ruler) || '')) ? entry.words : '';
+  return modifierBorneOut(settlement, entry.family, String(nameOf(ruler) || '')) ? churchLineShown(entry.words, settlement) : ''; // SOUTH ASIAN BUILD 2, U1b (3): the faith's chip in the temple's word in a town of the five
 }
 
 /**

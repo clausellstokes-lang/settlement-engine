@@ -21,7 +21,7 @@
  * rendered without a dossier entity provider (its safe no-op default).
  */
 
-import { useState } from 'react'; import { churchLineShown } from '../../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { useState } from 'react'; import { churchLineShown, houseNameShownIn } from '../../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { FS, MUTED, BORDER, swatch } from '../../../theme.js';
 import { Section } from '../../Primitives.jsx';
 import { FACTION_COLORS } from '../../tabConstants.js';
@@ -245,7 +245,7 @@ export function ThePowers({ settlement, powers, factionSupport, showCoupChip = t
                               flex children, so the box is identical. */}
                           {group.edges.map((edge, si) => (
                             <div key={si} style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: swatch.inkMag, lineHeight: 1.45, marginBottom: 3 }}>
-                              <InstitutionLink name={edge.name} settlement={settlement} audience={audience} />
+                              <InstitutionLink name={edge.name} settlement={settlement} audience={audience}>{houseNameShownIn(edge.name, settlement)}</InstitutionLink>
                             </div>
                           ))}
                         </NameColumns>
@@ -342,7 +342,7 @@ export function FactionRow({ settlement, r: row, i, last = false, isExp, onToggl
           onClick: onToggle, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(); } } } : {})}>
         <span style={{ width: 10, height: 10, background: c, flexShrink: 0 }} />
         {f.legitimacyCrisis && <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: swatch.danger, flexShrink: 0 }}>{'⚠'}</span>}
-        <div style={{ fontSize: FS.md, fontWeight: 600, color: swatch.inkMag, flex: 1, minWidth: 0, lineHeight: 1.2 }}><InstitutionLink name={r.name} settlement={settlement} audience={audience} /></div>
+        <div style={{ fontSize: FS.md, fontWeight: 600, color: swatch.inkMag, flex: 1, minWidth: 0, lineHeight: 1.2 }}><InstitutionLink name={r.name} settlement={settlement} audience={audience}>{houseNameShownIn(r.name, settlement)}</InstitutionLink></div>
         {r.isPower && (
           <Button variant="ghost" size="sm"
             aria-label={`${r.name} ${holds ? 'holds power' : r.powerBound ? 'could contest the seat' : 'contests the seat'}, jump to its power card`} onClick={(e) => { e.stopPropagation(); onJumpToPower(r.name); }}

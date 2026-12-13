@@ -24,6 +24,7 @@ import { churchWordsHeld } from './churchWordCultures.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { INCOME_DISPLAY_NAMES } from './incomeDisplayName.js';
+import { institutionHouseLabel } from './institutionDisplayName.js';
 
 /**
  * @typedef {Readonly<{ text: string, needs?: ReadonlyArray<string>, twinOf?: string }>} PhraseLine a line of a phrase's
@@ -87,6 +88,29 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   // the druid's words in the grove houses' descriptions (data/institutionalCatalog.js, data/institutionDescVariants.js)
   phrase(/\bdruids\b/g, 'grove keepers'),
   phrase(/\bDruids\b/g, 'Grove keepers'),
+  // SOUTH ASIAN BUILD 2, U1b (3), U1's residue (E-157 point 4 (b)). The role word in a tie's sentence (data/npcData.js,
+  // ruled in by the chair, N-6), one phrase per word, the first letter's case kept:
+  phrase(/\b([Tt])he senior abbot\b/g, '$1he head monk'),
+  phrase(/\b([Tt])he senior abbess\b/g, '$1he head nun'),
+  phrase(/\b([Tt])he abbot\b/g, '$1he head monk'),
+  phrase(/\b([Tt])he abbess\b/g, '$1he head nun'),
+  phrase(/\b([Tt])he archdruid\b/g, '$1he grove keeper'),
+  // the magic economy's druid lines (generators/chainMagicSubstitution.js; the food record's channel word, "druidic
+  // provision", one word as its printers read it), in the grove keepers' plain register:
+  phrase(/\bDruidic\b/g, 'The grove keepers\''),
+  phrase(/\bdruidic\b/g, 'grove'),
+  // the village layout lines that cluster around a church and a green (generators/spatialGenerator.js), in the temple's
+  // word; the twin where the village holds no house of worship:
+  phrase(/\bClustered around church and green\b/g, 'Clustered around temple and green', ['church'], 'Clustered around the green'),
+  phrase(/\bChurch and green above the tideline\b/g, 'Temple and green above the tideline', ['church'], 'A green above the tideline'),
+  phrase(/\bA clearing settlement: church, green, and\b/g, 'A clearing settlement: temple, green, and', ['church'], 'A clearing settlement: a green, and'),
+  // the governing chip (domain/display/governingModifierWords.js), in the temple's word:
+  phrase(/^church sway$/g, 'temple sway', ['church'], 'faith sway'),
+  phrase(/^church guidance$/g, 'temple guidance', ['church'], 'faith guidance'),
+  // the service's name (generators/servicesGenerator.js), in step with the absolution line and its forged grants:
+  phrase(/^Indulgences and dispensations$/g, 'Absolutions and grants'),
+  // the merchants' grievance (generators/factionDynamics.js), in the offerings' and the temple's words:
+  phrase(/\btithes on one side, debts and contracts on the other\. Church land exemptions and the church's rules on lending are a standing grievance with the merchants\./g, 'offerings on one side, debts and contracts on the other. The temples\' land exemptions and their rules on lending are a standing grievance with the merchants.', ['church'], 'offerings on one side, debts and contracts on the other. The faith\'s land exemptions and its rules on lending are a standing grievance with the merchants.'),
 ]);
 
 /** The phrase's word in this town: its declared set drawn through the door on the record (the culture's line where the
@@ -110,14 +134,41 @@ const phraseWordIn = (entry, record) => {
  */
 export function churchLineShown(line, record) {
   if (typeof line !== 'string' || !line || churchWordsHeld(record)) return line;
-  let out = /** @type {string} */ (line);
-  for (const entry of CHURCH_PHRASES_ELSEWHERE) {
+  return /** @type {T} */ (/** @type {unknown} */ (phrasesShownIn(CHURCH_PHRASES_ELSEWHERE, line, record)));
+}
+
+/** A line read through a table of phrases, in this town of the five. @param {ReadonlyArray<PhraseTwin>} table
+ * @param {string} line @param {unknown} record @returns {string} */
+function phrasesShownIn(table, line, record) {
+  let out = line;
+  for (const entry of table) {
     entry.re.lastIndex = 0;
     if (!entry.re.test(out)) continue;
     entry.re.lastIndex = 0;
     out = out.replace(entry.re, phraseWordIn(entry, record));
   }
-  return /** @type {T} */ (/** @type {unknown} */ (out));
+  return out;
+}
+
+/** @type {ReadonlyArray<PhraseTwin>} the house names that are one religion's words, as the label seam prints them */
+const HOUSE_NAMES_ELSEWHERE = Object.freeze([
+  phrase(/^Druid Circle$/g, 'Grove Circle'),
+]);
+
+/**
+ * A HOUSE'S NAME AS THIS TOWN PRINTS IT (SOUTH ASIAN BUILD 2, U1b (3); the chair's ruling N-6 on the label seam's STOP):
+ * the seam's own label (`institutionDisplayName.js :: institutionHouseLabel`, which takes no record), read through the
+ * same gate: in a town of the five, "Druid Circle" prints "Grove Circle"; the six, and a record that names no culture,
+ * print the label as the seam gives it. Read where the name prints on six surfaces (the Institutions, Services and
+ * Power tabs, the people's cards, the print's Institutions and Notable NPCs); ids, keys and anchors stay on the stored
+ * name. Display only.
+ * @param {unknown} instOrName the house, or its raw name @param {Parameters<typeof churchWordsHeld>[0]} record
+ * @returns {string}
+ */
+export function houseNameShownIn(instOrName, record) {
+  const label = institutionHouseLabel(instOrName);
+  if (!label || churchWordsHeld(record)) return label;
+  return phrasesShownIn(HOUSE_NAMES_ELSEWHERE, label, record);
 }
 
 /**

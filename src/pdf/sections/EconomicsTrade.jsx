@@ -243,7 +243,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
           <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
             FOOD SECURITY
           </Text>
-          <FoodBalanceBlock fb={foodBlockShown(settlement, e.foodBalance)} />
+          <FoodBalanceBlock fb={foodBlockShown(settlement, e.foodBalance)} settlement={settlement} />
         </>
       )}
 
@@ -454,7 +454,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
   );
 }
 
-function FoodBalanceBlock({ fb }) {
+function FoodBalanceBlock({ fb, settlement = null }) {
   if (!fb) return null;
   const prod = finite(fb.production, 0);
   const need = finite(fb.need, 0);
@@ -523,7 +523,7 @@ function FoodBalanceBlock({ fb }) {
                 above it; the screen names the same channel in the same words. */}
             {fb.magicOffset != null && (
               <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted }}>
-                {fb.magicChannel} provision covers {smart(fb.magicOffset)}
+                {churchLineShown(fb.magicChannel, settlement)} provision covers {smart(fb.magicOffset)}
               </Text>
             )}
           </View>

@@ -376,7 +376,7 @@ function houseFor(rows, settlement, reader) {
 
 /**
  * The person who presides: the first card whose house is this one and which carries the house's title, as the card holds it.
- * @param {string} houseName @param {Rec} settlement @param {boolean} reader @returns {{ name: string, title: string }|null}
+ * @param {string} houseName @param {Rec} settlement @param {boolean} reader @returns {{ name: string, title: string, gender: unknown }|null}
  */
 function presiderOf(houseName, settlement, reader) {
   // THE READER NAMES NO PERSON. A card's tie to its house (`institution`) is a field the DM may hide card by card
@@ -386,7 +386,7 @@ function presiderOf(houseName, settlement, reader) {
   for (const card of listOf(settlement.npcs).map(recordOf)) {
     const house = recordOf(card.institution);
     if (str(house.key) !== houseName || !str(house.title) || !str(card.name)) continue;
-    return { name: str(card.name), title: str(card.role) && str(card.role) === str(card.title) ? str(card.title) : str(officeAsHeld(card, str(house.title))) }; // 127-40 N5: the FACE's place (the line printed `house.title`): her stored role where it is her title (M-1b's older forms), else the face through the door (127's pairs only; a DM's free title, another face's form: the face)
+    return { name: str(card.name), title: str(card.role) && str(card.role) === str(card.title) ? str(card.title) : str(officeAsHeld(card, str(house.title))), gender: card.gender }; // 127-40 N5: the FACE's place (the line printed `house.title`): her stored role where it is her title (M-1b's older forms), else the face through the door (127's pairs only; a DM's free title, another face's form: the face)
   }
   return null;
 }
@@ -545,7 +545,7 @@ function compose(recIn, settlementIn, audience, taken) {
       // frame's ", {title}," clause is left out (every person frame holds it so: traditionDescriptionTable.js HOUSE_FRAMES)
       const holdsTitle = !!person && nameHoldsRole(person.name, person.title);
       s2 = drawTurn(HOUSE_FRAMES[key], seed, `${id}#house`, `house.${key}`, facts, (x) => fill(holdsTitle ? x.replace(', {title},', '') : x, {
-        house: house.prose, House: cap(house.prose), person: person ? person.name : '', title: person ? person.title : '',
+        house: house.prose, House: cap(house.prose), person: person ? person.name : '', title: person ? String(titleShownIn(person.title, settlement, person.gender)) : '', // SOUTH ASIAN BUILD 2, U1b (3): the role word in the culture's words
         power: power ? powerNameInProse(power) : '',
       }), taken, true, KEEPER_FRAMES_TOO[key]) ?? '';
       if (s2) {
@@ -634,3 +634,4 @@ function compose(recIn, settlementIn, audience, taken) {
   return { text: [s1, s2, s3].filter(Boolean).join(' '), named, parts };
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-40 N5): the one print door; at the end of the file, so no cited line moves
+import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the presider's title in a town of the five

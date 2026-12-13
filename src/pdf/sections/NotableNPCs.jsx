@@ -15,7 +15,7 @@
  * Every content text field is editable so the DM can adjust personalities,
  * and motivations per session.
  */
-import CardVoice from '../primitives/CardVoice.jsx'; import { titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import CardVoice from '../primitives/CardVoice.jsx'; import { houseNameShownIn, titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { personCardId } from '../../domain/voices/cardIds.js';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
@@ -64,7 +64,7 @@ function TextRow({ label: l, value, multiline = false, labelWidth = 90, marginBo
 }
 
 export function NotableNPCs({ settlement, narrativeMode, vm, voices = null }) {
-  const all = vm.npcs.sorted.map((n) => { const t = titleShownIn(n?.title, settlement, n?.gender); return t === n?.title ? n : { ...n, title: t }; }); // already sorted desc by power; SOUTH ASIAN BUILD 1, U1: the title in the culture's words
+  const all = vm.npcs.sorted.map((n) => { const t = titleShownIn(n?.title, settlement, n?.gender); const h = n?.house ? houseNameShownIn(n.house, settlement) : n?.house; return t === n?.title && h === (n?.house ? institutionHouseLabel(n.house) : n?.house) ? n : { ...n, title: t, house: h }; }); // already sorted desc by power; SOUTH ASIAN BUILD 1, U1: the title in the culture's words
   const index = vm.entityIndex; // Phase-D: id»card resolver (anchors + links)
   // Relative tiering: top 3 (or any with power ≥ 8) → major; next 4 → notable.
   // NPC power is a 1-10 scale (npcGenerator: high 8-10, mid 4-7, low 1-3); the

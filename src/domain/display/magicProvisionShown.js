@@ -17,7 +17,7 @@ import { MAGIC_NOTE_TRADITION } from '../facts/magicSource.js';
 import { chainNeedsMagic, deriveMagicReliance, foodMagicShare, FOOD_SUPPLY_DEPENDENT } from '../magicReliance.js';
 import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js'; // BAR2-LABELS-4: the standing (ruin-filtered) magic bucket
 import { magicSourceOf } from '../facts/magicSource.js'; // BAR3-LABELS-2 L1c: the houses that supply the magic, one home
-import { liveInstitutions } from '../institutions/institutionRoster.js'; // L1c: the live roster the supply names its houses from
+import { liveInstitutions } from '../institutions/institutionRoster.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // L1c: the live roster the supply names its houses from; U1b (3): the druid's words by culture
 
 /**
  * Whether the town holds the tradition a provision is of.
@@ -45,7 +45,7 @@ export function magicNoteShown(chain, record) {
   if (typeof note !== 'string' || !note) return note;
   if (!magicTraditionHolds(record, MAGIC_NOTE_TRADITION[note])) return '';
   if (MAGIC_FOOD_NOTES.has(note) && !(foodMagicShare(record) > 0)) return '';
-  return foodNoteAsWorded(note, chain, record);
+  return churchLineShown(foodNoteAsWorded(note, chain, record), /** @type {never} */ (record)); // SOUTH ASIAN BUILD 2, U1b (3): the druid's words in a town of the five
 }
 
 /** The step's notes OUTSIDE its food branch (its timber, healing and extraction branches): every other note it writes claims food. */

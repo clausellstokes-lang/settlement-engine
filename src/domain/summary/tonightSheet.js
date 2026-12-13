@@ -549,7 +549,7 @@ function peopleOf(source) {
   const emptySeatKeeper = seatKeeperOf(source);
   const emptySeatForm = emptySeatKeeper ? keeperFormOf(source) : '';
   /** @param {TonightNpc} npc @returns {string} */
-  const roleOf = (npc) => (emptySeatKeeper && emptySeatForm && emptySeatKeeper.id && emptySeatKeeper.id === npc.id ? emptySeatForm : clean(officeAsHeld(npc) || npc.title)); // 127-33: the one print door
+  const roleOf = (npc) => (emptySeatKeeper && emptySeatForm && emptySeatKeeper.id && emptySeatKeeper.id === npc.id ? emptySeatForm : clean(String(titleShownIn(officeAsHeld(npc) || npc.title, /** @type {never} */ (source), /** @type {{ gender?: unknown }} */ (npc).gender) ?? ''))); // 127-33: the one print door; SOUTH ASIAN BUILD 2, U1b (3): the cast's role word in a town of the five
   /** @param {{ npc: TonightNpc, index: number }} row @param {'seat'|'secret'|'cleric'|'cast'} why @param {string} line @param {string} [castLabel] @param {'want'|'secret'|'temperament'} [says] @param {{ castId: string, castKind: string }} [castOf] */
   const add = (row, why, line, castLabel, says = why === 'secret' ? 'secret' : 'want', castOf = undefined) => {
     const name = clean(row.npc.name);
@@ -753,3 +753,4 @@ function sentence(text) {
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the cast's role word; at the end, so no cited line moves

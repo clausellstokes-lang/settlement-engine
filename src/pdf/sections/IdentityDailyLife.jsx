@@ -28,7 +28,7 @@ import { factsOf } from '../../domain/facts/factsOf.js';
 import { architecturalDetailRefused, resolveCultureProfileKey } from '../../data/cultureProfiles.js';
 import { foodWordShown } from '../../domain/display/foodWordShown.js';
 import { cultureOnPage } from '../lib/cultureOnPage.js';
-import { cultureScopeLine } from '../../domain/summary/settlementQuickGuide.js';
+import { cultureScopeLine } from '../../domain/summary/settlementQuickGuide.js'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the layout line by culture
 import { deriveDailyLifeSlot, DAILY_LIFE_EMPTY_SLOT_TEXT, DAILY_LIFE_PAGE_SLOTS } from '../../domain/dailyLife.js';
 
 export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse }) {
@@ -51,7 +51,7 @@ export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse })
     { label: 'Population',    value: id.population ? formatCount(id.population) : '–' },
     id.dominantRace   ? { label: 'Dominant Race', value: humanize(id.dominantRace) } : null,
     id.terrain        ? { label: 'Terrain',       value: humanize(id.terrain) } : null,
-    id.layout         ? { label: 'Layout',        value: humanize(id.layout) } : null,
+    id.layout         ? { label: 'Layout',        value: humanize(churchLineShown(id.layout, settlement)) } : null,
     id.age != null    ? { label: 'Age',           value: `${id.age} years` } : null,
     id.governmentType ? { label: 'Government',    value: humanize(id.governmentType) } : null,
     id.tradeAccess    ? { label: 'Trade Access',  value: humanize(id.tradeAccess) } : null,

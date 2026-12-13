@@ -10,7 +10,7 @@
  * The lines are each writer's own, read from its module where the module exports it, else as the writer stores it.
  */
 import { describe, expect, test } from 'vitest';
-import { churchLineShown, churchTagsShown, titleShownIn, CHURCH_PHRASES_ELSEWHERE } from '../../../src/domain/display/churchLinesElsewhere.js';
+import { churchLineShown, churchTagsShown, houseNameShownIn, titleShownIn, CHURCH_PHRASES_ELSEWHERE } from '../../../src/domain/display/churchLinesElsewhere.js';
 import { servicesShownOf } from '../../../src/domain/display/townOffers.js';
 import { honorificOfTitle } from '../../../src/data/faceHonorifics.js';
 import { STAKE_REASONS } from '../../../src/domain/crisis/crisisCast.js';
@@ -53,6 +53,20 @@ const STORED = Object.freeze([
   'The church is demanding veto power over council appointments. The council has not yet refused publicly.', // governanceNarrative.js:488
   "A council of senior druids who govern their circle's relationship with the settlement around it.", // the grove council's description
   'Druids gathered in a circle and rooted to the country around them.',
+  // SOUTH ASIAN BUILD 2, U1b (3): U1's residue (E-157 point 4 (b); the tie sentences ruled in, N-6)
+  'Murugan Subramanian controls a vote Rajesh Bhat needs, and the senior abbot controls a supply the warehouse factor needs.', // a tie's sentence
+  'The senior abbess made Kavya Varma\'s career, and rarely says so.',
+  'The abbot owes the abbess a favour.',
+  "Naresh Dutta still keeps Dharmaraj Acharya's hours and the archdruid's ledger format.",
+  'Druidic cultivation supplements depleted farmland', // chainMagicSubstitution.js
+  'druidic', // the food record's channel word ("druidic provision")
+  'Clustered around church and green, fields radiating out in open strips', // spatialGenerator.js
+  'Church and green above the tideline, a harbour lane leading down to the water',
+  'A clearing settlement: church, green, and dwellings ringed by managed woodland',
+  'church sway', // governingModifierWords.js
+  'church guidance',
+  'Indulgences and dispensations', // servicesGenerator.js
+  "The Merchant Guilds and the Religious Authorities want the same households' money: tithes on one side, debts and contracts on the other. Church land exemptions and the church's rules on lending are a standing grievance with the merchants.", // factionDynamics.js
 ]);
 
 describe('U1: every traced line prints its plain word in a town of the five, and as stored in the six', () => {
@@ -111,5 +125,30 @@ describe('U1: the print leaves', () => {
       expect(honorificOfTitle('the grove elder', 'male', 's', { culture })).toBe('Elder');
     }
     expect(honorificOfTitle('the abbot', 'female', 's', { culture: 'germanic' })).toBe('Abbess');
+  });
+});
+
+describe('U1b (3): U1\'s residue in its words (SOUTH ASIAN BUILD 2; E-157 point 4 (b), N-6)', () => {
+  const sa = town('south_asian');
+  test('the role word in a tie\'s sentence, its case kept; the druid\'s food words; the service; the chip', () => {
+    expect(churchLineShown('Murugan Subramanian controls a vote Rajesh Bhat needs, and the senior abbot controls a supply the warehouse factor needs.', sa)).toBe('Murugan Subramanian controls a vote Rajesh Bhat needs, and the head monk controls a supply the warehouse factor needs.');
+    expect(churchLineShown('The senior abbess made Kavya Varma\'s career, and rarely says so.', sa)).toBe('The head nun made Kavya Varma\'s career, and rarely says so.');
+    expect(churchLineShown("Naresh Dutta still keeps Dharmaraj Acharya's hours and the archdruid's ledger format.", sa)).toBe("Naresh Dutta still keeps Dharmaraj Acharya's hours and the grove keeper's ledger format.");
+    expect(churchLineShown('The abbot owes the abbess a favour.', sa)).toBe('The head monk owes the head nun a favour.');
+    expect(churchLineShown('Druidic cultivation supplements depleted farmland', sa)).toBe('The grove keepers\' cultivation supplements depleted farmland');
+    expect(`by ${churchLineShown('druidic', sa)} provision`).toBe('by grove provision');
+    expect(churchLineShown('Indulgences and dispensations', sa)).toBe('Absolutions and grants');
+    expect(['temple sway', 'faith sway']).toContain(churchLineShown('church sway', sa)); // the declared set: the town's house of worship decides
+    expect(churchLineShown('druidic', town('celtic'))).toBe('druidic');
+  });
+  test('the layout lines: the temple\'s word, or the twin that presumes nothing', () => {
+    expect(['Clustered around temple and green, fields radiating out in open strips', 'Clustered around the green, fields radiating out in open strips'])
+      .toContain(churchLineShown('Clustered around church and green, fields radiating out in open strips', sa));
+  });
+  test('the house\'s name as the town prints it: "Grove Circle" in the five, the seam\'s label in the six and with no culture', () => {
+    for (const culture of FIVE) expect(houseNameShownIn('Druid Circle', town(culture))).toBe('Grove Circle');
+    for (const culture of SIX) expect(houseNameShownIn({ name: 'Druid Circle' }, town(culture))).toBe('Druid Circle');
+    expect(houseNameShownIn('Druid Circle', {})).toBe('Druid Circle');
+    expect(houseNameShownIn('Merchant guilds (15-40)', sa)).toBe('Merchant guilds'); // the seam's own label stands
   });
 });

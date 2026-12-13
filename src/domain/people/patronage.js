@@ -32,7 +32,7 @@ import { allegianceOf, criminalPowersOf, handlerNameableOf, hiddenMembershipOf, 
 import { CAPTURE_LINES, CAPTURE_RUNG_LABELS, PATRONAGE_LINES } from '../../data/people/dmPowerLines.js';
 import { keeperFormOf } from './seatKeeper.js';
 import { styledTitleOf } from '../../data/faceHonorifics.js';
-import { honorificSexOf } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-18): the sex from the stored title
+import { honorificSexOf } from '../../data/holderTitleForms.js'; import { titleShownIn } from '../display/churchLinesElsewhere.js'; // CULTURE-TRUE 127 (127-18): the sex from the stored title; SOUTH ASIAN BUILD 2, U1b (3): the patron line's role word
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {1 | 2 | 3 | 'steward'} PatronRank */
@@ -190,11 +190,11 @@ export const VIA_WORDS = Object.freeze({
   retainer: 'information and small favours',
 });
 
-/** @param {Rec} card @returns {{ id: string, name: string, title: string, house: string }} */
-const faceOf = (card) => ({
+/** @param {Rec} card @param {unknown} [settlement] the town the line prints in (U1b (3)) @returns {{ id: string, name: string, title: string, house: string }} */
+const faceOf = (card, settlement) => ({
   id: String(card.id ?? ''),
   name: String(card.name ?? ''),
-  title: String(styledTitleOf(card.title ?? card.role ?? '', honorificSexOf(card))), // COHERENCE-POWERS-8 (R2's one home): a woman lord is "the lady" here too; CULTURE-TRUE 127 (127-18): the sex from the STORED title, as cardHonorificOf reads it
+  title: String(titleShownIn(String(styledTitleOf(card.title ?? card.role ?? '', honorificSexOf(card))), /** @type {never} */ (settlement), card.gender)), // COHERENCE-POWERS-8 (R2's one home): a woman lord is "the lady" here too; CULTURE-TRUE 127 (127-18): the sex from the STORED title, as cardHonorificOf reads it
   house: String(rec(card.institution).key ?? ''),
 });
 
@@ -266,7 +266,7 @@ export function dmPowerViewOf(settlement) {
       // the rank-2 face takes the third line, every other place the second (variant 0 is the boosts block's)
       .map((pt) => ({ powerName: p.power, kind: pt.kind, share: pt.share, boost: pt.boost, line: patronLine(pt, p.power, rank === 2 ? 2 : 1) })));
     return {
-      rank, ...faceOf(card),
+      rank, ...faceOf(card, s),
       // COHERENCE-POWERS-5 (N7): the keeper of an empty seat is labelled in the seat row's caretaker form (seatKeeper.js)
       ...(rank === 'steward' && keeperFormOf(s) ? { place: keeperFormOf(s) } : {}),
       openPowers: membershipsOf(card).filter((m) => m.power !== ruler).map((m) => ({ powerName: m.power, rank: m.rank })),
@@ -285,21 +285,21 @@ export function dmPowerViewOf(settlement) {
     const guild = a.power || a.house;
     if (!groups.has(guild)) {
       const boss = a.power ? cards.find((c) => membershipsOf(c).some((m) => m.power === a.power && m.rank === 1)) : null;
-      groups.set(guild, { guild, kind: a.power ? 'power' : 'house', boss: boss ? faceOf(boss) : null, handlers: new Map() });
+      groups.set(guild, { guild, kind: a.power ? 'power' : 'house', boss: boss ? faceOf(boss, s) : null, handlers: new Map() });
     }
     const g = /** @type {{ handlers: Map<string, Rec & { agents: Rec[] }> }} */ (groups.get(guild));
     // AR-28: a crossed handler's line is withheld with the agents beneath it; the power keeps its "led by" line
     if (a.handler && byId.has(a.handler) && !shownHandlerOf(a)) continue;
     const hid = a.handler || '';
     const h = byId.get(hid);
-    if (!g.handlers.has(hid)) g.handlers.set(hid, { ...(h ? faceOf(h) : { id: hid, name: '', title: '', house: '' }), agents: [] });
-    /** @type {Rec & { agents: Rec[] }} */ (g.handlers.get(hid)).agents.push({ ...faceOf(card), via: a.via, brings: VIA_WORDS[a.via], tie: tieWords(String(card.id ?? ''), hid) });
+    if (!g.handlers.has(hid)) g.handlers.set(hid, { ...(h ? faceOf(h, s) : { id: hid, name: '', title: '', house: '' }), agents: [] });
+    /** @type {Rec & { agents: Rec[] }} */ (g.handlers.get(hid)).agents.push({ ...faceOf(card, s), via: a.via, brings: VIA_WORDS[a.via], tie: tieWords(String(card.id ?? ''), hid) });
   }
   const answers = [...groups.values()].map((g) => ({ guild: g.guild, kind: g.kind, boss: g.boss, handlers: [...g.handlers.values()] }));
 
   const fronts = agents.filter(({ a }) => a?.via === 'front').map(({ card, a }) => {
     const h = shownHandlerOf(a);
-    return { ...faceOf(card), guild: a?.power || a?.house || '', handler: h ? String(h.name ?? '') : null };
+    return { ...faceOf(card, s), guild: a?.power || a?.house || '', handler: h ? String(h.name ?? '') : null };
   });
 
   const boosts = patronage.powers.filter((p) => p.boost > 0).map((p) => {

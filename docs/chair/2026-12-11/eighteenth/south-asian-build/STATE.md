@@ -6,7 +6,7 @@
   Start file: the eighteenth chair's `prompts/START-SOUTH-ASIAN-BUILD-2.txt`, by pointer to the first; COMMON-NINETEENTH.
 - **Record read:** `lane/chair-2026-11-08` at `f4d603f3fa392e6128e6e8f07cb9fdd66e039634`: COMMON-NINETEENTH, both start
   files, E-150, E-157, E-158, N-1 (points 3 and 6).
-- **Written:** 03:34 UTC on 2026-12-13; 03:47 UTC (U1b (2)).
+- **Written:** 03:34 UTC on 2026-12-13; 03:47 UTC (U1b (2)); 05:24 UTC (U1b (3)).
 
 ## STEP 1, THE BASE (03:16 to 03:24 UTC)
 
@@ -44,30 +44,123 @@ takes Vikram Iyer's offerings each week ..."), 1 of 18; green at the cure, 18 of
 |---|---|---|
 | X hears Y's confession each week ... | X takes Y's offerings each week ... | X hears Y's troubles each week ... |
 
-## U1b (3), A STOP: "Druid Circle" AT THE LABEL SEAM
+## U1b (3), U1'S RESIDUE FINISHED, WITH THE CHAIR'S TWO RULINGS OF N-6 (built 03:47 to 05:20 UTC)
 
-The seam (`institutionDisplayName.js :: institutionDisplayName`, `institutionHouseLabel`) takes the house or its name
-alone, never the record; 55 files call it. Where the name printed in the 120 births (base `201d400cd7`): Systems/
-Institutions, Systems/Services, Systems/Power, World/NPCs ("Druid Circle · second of Religious Authorities"), Print/
-Institutions, Print/Notable NPCs; 3 towns of the five. Sent to the chair as a STOP with its table, 03:3x UTC.
+THE CURE, each read at print through the leaf `churchLinesElsewhere.js` and its gate, in a town of the five only:
+- THE ROLE WORD through `titleShownIn` where each surface's writer prints it: the tie label (`npcComponents.jsx ::
+  NPCRelCard2`, `roleShown`), Traditions (`traditionDescription.js`, the presider's title), the Power tab's patron line
+  (`patronage.js :: faceOf`), the tonight sheet's cast (`tonightSheet.js`, `roleOf`), and the voice byline under every
+  card (`voicePlan.js :: speakerOf`, the one writer of the screen's and the print's bylines: a Traditions line, and the
+  same byline on the other tabs). THE TIE SENTENCES (ruled in, N-6): phrases for "the senior abbot", "the senior
+  abbess", "the abbot", "the abbess", "the archdruid", the first letter's case kept.
+- THE DRUID LINES: the chain notes (`magicProvisionShown.js :: magicNoteShown`) and the food record's channel word where
+  it prints (`EconomicsTab.jsx`, `magicMeasuresApart.js`, `pdf/sections/Overview.jsx`, `pdf/sections/EconomicsTrade.jsx`,
+  the look's `organic/proving/economicsView.js`). The channel word stays one word ("grove"), as its printers and two
+  page tests read it.
+- THE LAYOUT LINES (church and green): `SummaryTab.jsx` and `pdf/sections/IdentityDailyLife.jsx`.
+- THE CHIP: `governingModifierWords.js :: governingModifierWordsOf`.
+- THE SERVICE "Indulgences and dispensations" and THE MERCHANTS' GRIEVANCE: phrases of the table (their leaves already
+  read it).
+- "Druid Circle" (N-6, (a) built thin): one function, `houseNameShownIn(instOrName, record)`, the seam's own label read
+  through the gate; the seam's file and its callers are not edited. Read on the six surfaces: Institutions tab
+  (`InstitutionsTab.jsx`, its label, which the tab orders by), Services (`serviceComponents.jsx`), Power
+  (`PowerStrata.jsx`, two links), the people's card (`npcComponents.jsx`), the print's Institutions and Notable NPCs; and
+  the dossier search (`dossierSearch.js`, the printed name first among the names it matches). Ids, keys and anchors
+  stay on the stored name.
+
+PROOF.
+- Red at the base (`201d400cd7`, the base worktree): `churchLinesElsewhere.test.js` and the new
+  `tests/components/groveCircleSixSurfaces.test.jsx` 10 of 24 red (the house function absent; every new line printing
+  its church or druid word; the six surfaces print "Druid Circle"). Green at the tip: 21 of 21 and 3 of 3.
+- Plants: "Grove Circle" set back to "Druid Circle" reds 2 (the leaf's house case and the six-surface arm); the tie
+  sentence's "the senior abbot" phrase set back reds 6. Taken out, sha256 `87e101b8...2ab41` before and after (the
+  channel word's one-word change came after; the plants' file differs only on that line).
+- Both walkers green, 61. Gates: type ratchet 167, strict domain 1113, lint 0 errors and 40 warnings.
+- THE FIELD, 120 births by `sab-render.mjs`, base `201d400cd7` against the tip (towns / lines, the five; the Germanic
+  control unchanged on every row):
+
+| family | base | tip |
+|---|---|---|
+| "Druid Circle" on the six surfaces | 3 / 13 | 0 / 0 (one line stands on Systems/Magic, named below) |
+| "Grove Circle" | 0 / 0 | 3 / 13 |
+| the role word on the tie labels | 38 / 85 | 0 / 0 |
+| THE TIE SENTENCES the role word moves | 14 / 38 | 0 / 0 |
+| "druidic" / "Druidic" | 17 / 118 | 0 / 0 |
+| "church sway", "church guidance" | 12 / 24 | 0 / 0 |
+| the church-and-green layout lines | 14 / 14 | 0 / 0 |
+| "Indulgences and dispensations", the grievance | 7 / 11 | 0 / 0 |
+| every church or druid word, South Asian (66) | 37 / 255 | 20 / 38 |
+
+- THE TESTS: the 282 files that import a file this step changed, found by search, run by name in three parts (04:06 to
+  04:45 UTC); their 25 red files run again on the base worktree and compared case by case. RED AT THE BASE TOO, the same
+  cases: `printedTradeListsRoute`, `bar2ServicesRows`, `crisisStoppedRows` (2), `displayEconStoresFacetTimber` (KEEP),
+  `dossierPhoneFloorAllViews` (2), `pdfCureIncomeMixServed` (2), `publicProseEquality`, `tailDisplayCivicBatch2`,
+  `whoRunsThisTownPanel` (2), `sectionHelp`, `dossierDeviceCeilings`, `tonightOwnGoal`, `voicePlan`,
+  `bar2PeoplePowers` (3), `factLayers.walker`, `samenessCensus.walker`, `whoRunsThisTownDm`, `dossierWordsHold`,
+  `safetyReaderBytes`. Red at the tip alone and cured before the push: `cardVoicePdf`, `cardVoicePdfSample` (the
+  byline's cure moved into the plan), `economicsFoodBalanceRowOneHome`, `economicsLedgerProves` (the channel word kept
+  one word). HOLDERS THIS STEP MOVES, named and not edited, below.
+
+| old (stored) | new, in a town of the five |
+|---|---|
+| the senior abbot / the senior abbess / the abbot / the abbess / the archdruid (tie labels, tie sentences, Traditions, the patron line, the tonight cast, the voice byline) | the head monk / the head nun / the head monk / the head nun / the grove keeper |
+| Druidic cultivation supplements depleted farmland (and every chain note opening "Druidic") | The grove keepers' cultivation supplements depleted farmland (and so on) |
+| + N by druidic provision; Druidic provision makes up ...; druidic provision covers N; food (druidic provision) | + N by grove provision; Grove provision makes up ...; grove provision covers N; food (grove provision) |
+| Clustered around church and green, ... | Clustered around temple and green, ... (else: Clustered around the green, ...) |
+| Church and green above the tideline, ... | Temple and green above the tideline, ... (else: A green above the tideline, ...) |
+| A clearing settlement: church, green, and ... | A clearing settlement: temple, green, and ... (else: A clearing settlement: a green, and ...) |
+| church sway / church guidance (the chip) | temple sway / temple guidance (else: faith sway / faith guidance) |
+| Indulgences and dispensations (service) | Absolutions and grants |
+| ... tithes on one side, debts and contracts on the other. Church land exemptions and the church's rules on lending are a standing grievance with the merchants. | ... offerings on one side, debts and contracts on the other. The temples' land exemptions and their rules on lending are a standing grievance with the merchants. (else: The faith's land exemptions and its rules ...) |
+| Druid Circle (the house's name, six surfaces) | Grove Circle |
+
+FOR THE OWNER'S SIGNING (U1b (3)), the holders whose seed is a town of the five and whose expected line is the stored
+word; none is a push gate's:
+
+| holder | its town | old expected | prints now |
+|---|---|---|---|
+| `tests/components/displayEconFlowsMagicFood.test.jsx` (NOT row's anchor; TWIN row) | `r2s-famine-city-2` | "Druidic cultivation supplements the depleted ground" | "The grove keepers' cultivation supplements the depleted ground" |
+| `tests/components/displayEconStoresFacetTimber.test.jsx` (NOT row's anchor; TWIN row) | `r2s-under_siege-metropolis-2` | "Druidic tending speeds the regrowth of the depleted ground" | "The grove keepers' tending speeds the regrowth of the depleted ground" |
+| `tests/domain/tailDisplayCivic2Batch2.test.js` > "a church of the town's own still bears the chip" | `r2r-village-23` | "church guidance" or "church sway" | the temple's word |
+
+FOR THE JOIN (U1b (3)): the look's `src/components/organic/proving/economicsView.js` (the food sentence's channel word
+and the "By X provision" row). The other changed files: `churchLinesElsewhere.js`, `governingModifierWords.js`,
+`magicMeasuresApart.js`, `magicProvisionShown.js`, `dossierSearch.js`, `patronage.js`, `tonightSheet.js`,
+`traditionDescription.js`, `voicePlan.js`; `SummaryTab.jsx`, `npcComponents.jsx` (its unused import line became a
+comment, so no line moved), `serviceComponents.jsx`, `EconomicsTab.jsx`, `InstitutionsTab.jsx`, `power/PowerStrata.jsx`;
+`pdf/sections/EconomicsTrade.jsx`, `IdentityDailyLife.jsx`, `Institutions.jsx`, `NotableNPCs.jsx`, `Overview.jsx`.
+
+NAMED, NOT BUILT (N-6: every other caller of the seam that prints a house's name): the Systems/Magic supply line
+("supplied by Druid Circle"); `InstitutionLink.jsx`'s own default label and its title ("View ... profile"), wherever a
+caller hands no label; `EntityLink.jsx` and the print's `EntityRef.jsx` (no record); and, by file:
+`SupplyChainsPanel.jsx`, `DefenseTab.jsx`, `ResourcesTab.jsx`, `WhoRunsThisTownPanel.jsx`, `InteriorView.jsx`,
+`CatalogTabs.jsx` and `institutionSearchEntries.js` (the compendium, no town), `chainHouses.js`, `defenseDisplay.js`,
+`dossierViewModel.js`, `galleryVeil.js`, `impairedListShown.js`, `institutionProfile.js`, `institutionSentenceNoun.js`,
+`playersFeedAtRest.js`, `validationOnPage.js`, `entityLinks.js`, `settlementQuickGuide.js`, `crisisHooks.js`, `goals.js`,
+`viability.js`, `resourceGenerator.js`, `journalPages.js` (Foundry), and the print's `headlines.js`,
+`viewModelBodySlices.js`, `CrisisSections.jsx`, `DefenseSecurity.jsx`, `Services.jsx`, `SupplyChainFlow.jsx`,
+`ViabilityAssessment.jsx`, `WhoRunsThisTown.jsx`. FOR THE JOIN: the look's `EconomicsLedger.jsx` and
+`ResourcesLedger.jsx` call the seam too.
+
+OPTIONAL FOLLOW-UPS, NOT BUILT (seen in the five at the tip, outside the ruled residue): "the bishop" in a tie's
+sentence (a declared set by sex; not seen in the 120); the city layout line "church hill above the flood line", the
+village lines "below the church" and "its church"; the arrival scene "A cathedral dominates the skyline", "The great
+cathedral's spire"; the power descriptions "Church authority is ...", "Church institutions are well-embedded ...",
+"Clergy and church institutions ..."; "the church court"; the schism's "sacraments"; "The tithe in <town> is split two
+ways"; the service "Tithe and dues"; the constraints "Has no say over the church or its clergy" and "The church's
+roof"; the history line "a cathedral raised"; a goal's "the druid circle" in lower case; "The church is demanding veto
+power" where the governance line prints outside the leaf (Summary/Overview, Print/Tonight, 2 towns).
 
 ## RESUME PLAN (SOUTH ASIAN BUILD 2)
 
-1. U1b (2) is pushed.
-2. U1b (3) the residue, each through the leaf, in a town of the five, as found at these print sites:
-   - role word: `traditionDescription.js :: presiderOf` (title), `patronage.js :: faceOf` (the patron line),
-     `tonightSheet.js` (`roleOf`), `npcComponents.jsx :: NPCRelCard2` (`roleShown`, the tie label), each through
-     `titleShownIn`;
-   - the druid lines: `magicProvisionShown.js :: magicNoteShown` (chain notes) and the channel word "druidic" where it
-     prints (`EconomicsTab.jsx` 566 and 786, `pdf/sections/Overview.jsx` 554, `EconomicsTrade.jsx` 526,
-     `magicMeasuresApart.js` 63, the look's `organic/proving/economicsView.js` 99 and 249);
-   - the layout lines (church and green): `pdf/lib/viewModel.js` 296 and `SummaryTab.jsx` 359;
-   - the chip: `governingModifierWords.js :: governingModifierWordsOf`;
-   - "Indulgences and dispensations" and the merchants' grievance (`factionDynamics.js:771`): phrases of the table.
-   - "Druid Circle": as the chair rules the STOP.
-3. Then U2 from `u2-draft/`, U3, U4 (names to the chair), U5, U6 (after STAPLE BUILD 3's U6), U7.
-4. The proof render: plan of 120 births as SOUTH ASIAN BUILD 1's item 4; base worktree at `201d400cd7` outside the
-   repository, `node_modules` linked; `sab-render.mjs` then `sab-words.mjs <dir> church`.
+1. U1b is pushed whole: (1) `ed92f2f6f`, (2) `3226c343a`, (3) the commit after it.
+2. U2, THE MEAT LINE, from `u2-draft/`: the five cultures' lines as a declared set through `resolveDeclared` (the
+   walkers red on animal words otherwise), read in `townOffers.js :: servicesShownOf` beside `churchLineShown`.
+3. Then U3, U4 (its names to the chair, which ends the turn), U5, U6 (after STAPLE BUILD 3's U6; N-1 point 5), U7.
+4. THE PROOF RENDER: the plan of 120 births as SOUTH ASIAN BUILD 1's item 4; a base worktree outside the repository
+   at the unit's base, `node_modules` linked; `sab-render.mjs` (about three minutes) then `sab-words.mjs <dir> <family>`.
+5. THE TESTS: every test file that imports a changed file, found by search, run in three parts (about forty minutes in
+   all), each red file run again on the base worktree and compared case by case.
 
 # SOUTH ASIAN BUILD 1: STATE (the predecessor's account, kept whole)
 
