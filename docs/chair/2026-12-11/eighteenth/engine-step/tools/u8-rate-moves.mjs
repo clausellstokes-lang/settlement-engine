@@ -2,7 +2,7 @@
 // RATE MOVES, over the 720 births of the corpus `r2` (born once, by the old tree), in pools of six in the plan's order (as
 // `u6-a2-i-residue.mjs`). Each tree's own `buildProducers` over the same snapshot; every (town, good) whose rate differs,
 // with the export entry that made it a producer (the first entry naming the good, as `buildProducers` reads), the houses
-// the new tree counts (`exportWritingHouses`), old rate beside new. By entry: the five signed, and every other.
+// the new tree counts (`makingHousesOf`, the makers' table of the chair's ruling of 12:37 UTC), old rate beside new. By entry: the five signed, and every other.
 // Changes nothing under src or tests. Run from the repository root: node <this file> <old-tree> <new-tree> <out.md> [limit]
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -12,7 +12,6 @@ const limit = Number(lim || Infinity);
 const at = (t, p) => import(resolve(t, p));
 const KO = await at(oldTree, 'src/domain/worldPulse/supplyKernel.js');
 const KN = await at(newTree, 'src/domain/worldPulse/supplyKernel.js');
-const { exportWritingHouses } = await at(newTree, 'src/generators/computeActiveChains.js');
 const { catalogueGoodsOfEntry } = await at(newTree, 'src/domain/supply/listEntryGoods.js');
 const { canonExports } = await at(oldTree, 'src/domain/canonicalAccessors.js');
 const { generateSettlementPipeline } = await at(oldTree, 'src/generators/generateSettlementPipeline.js');
@@ -43,9 +42,7 @@ for (let i = 0; i < births.length; i += 6) {
     if (o.rate === p.rate) continue;
     const s = births.find((b) => String(b.id) === p.settlementId).settlement;
     const entry = (canonExports(s) || []).find((e) => catalogueGoodsOfEntry(e).some((g) => g.id === p.good));
-    const cfg = s.config || {};
-    const nearby = Array.isArray(cfg.nearbyResourcesNative) ? cfg.nearbyResourcesNative : (cfg.nearbyResources || []);
-    const houses = exportWritingHouses(entry, s.institutions || [], nearby).map((h) => h.name);
+    const houses = KN.makingHousesOf(s, p.good).map((h) => h.name);
     moves.push({ sid: p.settlementId, tier: s.tier, entry, base: peel(entry), good: p.good, old: o.rate, now: p.rate, houses });
   }
 }
