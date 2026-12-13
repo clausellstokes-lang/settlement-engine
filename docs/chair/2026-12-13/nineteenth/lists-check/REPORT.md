@@ -28,6 +28,7 @@ ruling: the chair signs each list's table before a cell moves.
 | greek women (`femaleNames`) | 82 | 3 | 70 | 9 | 98 |
 | greek first halves (`settlementPrefixes`), LISTS CHECK 2 | 30 | 12 (9 on recall) | 13 | 5 | 34 |
 | greek second halves (`settlementSuffixes`), LISTS CHECK 2 | 30 | 12 (8 on recall) | 17 | 1 | 37 (34, and 3 by this seat) |
+| norse men (`maleNames`), LISTS CHECK 2 | 100 | 61 (58 on recall) | 31 | 8 | 48 (42, and 6 by this seat) |
 
 ## THE LISTS AT THE BASE
 
@@ -556,3 +557,101 @@ THE QUERIES (the words of this seat's briefs; each helper's rewords as it report
 - THIS SEAT: S1 Areopagus, Herodotus 8.52; the Thriasian plain | S2 modern Greek "anthi", the plural of "anthos" | S3
   the pre-Greek ending "-ssos" (a candidate not used: it would print a tripled "s" after four first halves that end
   in "s")
+
+## NORSE-INSPIRED MEN'S LIST (`norse.maleNames`), CLOSED BY LISTS CHECK 2 (16:16 UTC)
+
+THE AGE ASKED: THE VIKING AGE, about 793 to 1066 (N-40 point 5 (a)), by its runestones, Landnámabók, the sagas'
+historical men and the age's skalds and chronicles. A name whose first bearer found reigned after 1066 is marked AT
+THE AGE'S EDGE, so that the chair may keep it by reading the age wider. COUNTS: 100 read; 61 STAND (58 on recall); 31
+LEAVE; 8 NOT FOUND. 48 searches: two helpers on this list alone (NA: 21; NB: 21), and 6 by this seat (M1 to M6).
+Every reading is a search's summary (MAP) unless it says RECALLED. LEADS, searched and not trusted: N-25 point 4 (f),
+N-26 point 6 (c), and NAME FORMS CHECK 1's Norse section. N-37 point 1 (d)'s rows: "Ljot" (28) is in both lists; no
+name stands twice in this list, and four are second spellings of names it holds (36, 56, 68, 95). ONE NAME ALONE IS
+BORNE AT EVERY STANDING IN THIS CULTURE (N-25 point 4 (a)), so the guard's rows are marked: POINT 4 beside a name that
+stands and is one famous man's whole name, and beside a swap whose one bearer found is a famous man.
+
+| index | the name | verdict | kind | the claim's reading | the denial's reading | the swap | the swap's reading |
+|---|---|---|---|---|---|---|---|
+| 11 | Ulfric | LEAVES | (5), thin | "Wulfric", an Old English name, "wulf" and "-ric" (an encyclopaedia's "Wulfric"); "Ulfric Stormcloak" of the game Skyrim (a genealogy firm's page, which also calls the name Norse, naming no bearer) (NA-N16) | no "Ulfrikr" found (NA-N16; one query asked both ways) | Skuli | Skuli, who raised a Swedish runestone with his brother Folki (an encyclopaedia's runestone lists) (NA-N6, its reword) |
+| 12 | Vidar | LEAVES | (1) (4) | the god Vidarr alone; no man (an encyclopaedia) (NA-N1) | first a given name in Sweden in 1827 and in Norway in 1858; no bearer of the age (a Norwegian national encyclopaedia; a wiki-dictionary) (NA-N2) | Hastein | Hasteinn, "a notable Viking chieftain of the late 9th century", in the Mediterranean in 859 (an encyclopaedia) (NB-N35); POINT 4 |
+| 17 | Brynjar | NOT FOUND | | the "younger form" of Old Norse "Brynjarr", in use today (a names site; a names wiki) (NB-N21) | no dated bearer of the age; popular pages that put it on runestones cite nothing (NB-N21) | | |
+| 19 | Birger | LEAVES | (4) | its earliest dated form, "Byrgerus", is of 1251; Birger Brosa died in 1202 (a dictionary of medieval names; an encyclopaedia) (NB-N22) | no runestone Birgir (NB-N22) | Stenkil | Stenkil, king of Sweden, father of Inge the Elder (an encyclopaedia) (NB-N23); POINT 4 |
+| 26 | Jarl | LEAVES | (3) a title | a Scandinavian noble rank (an encyclopaedia's "Jarl") (NA-N12) | nothing on "Jarl" as a given name of the age (NA-N12) | Guthrum | Guthrum, king of East Anglia from 878 to about 890 (an encyclopaedia) (NB-N34); POINT 4 |
+| 32 | Palnatoke | LEAVES | (2) | "a legendary Danish hero" of Jomsvikinga saga, whose proven figures exclude him (an encyclopaedia's "Palnatoke" and "Jomsvikinga saga") (NA-N7) | his name read as "Palni's son Toki" (the same) | Toki | "Toki vikingr", for whom the Swedish stone Sm 10 was raised (an encyclopaedia's "Viking") (NB-N35) |
+| 36 | Torvald | LEAVES | (6) a second spelling of 10, thin | the list itself: Thorvald (10) and Torvald (36) | no search reached the spelling (NB-N29; M3) | Thorfinn | Thorfinn Karlsefni, who sailed to Vinland between about 1003 and 1015 (encyclopaedias) (M4); POINT 4 |
+| 38 | Varg | LEAVES | (3) a common noun | "vargr", outlaw, wolf (a wiki-dictionary; a medieval Nordic law lexicon) (NA-N11) | "unlike ulfr, which is frequently found in names, this is not the case with vargr" (the law lexicon) (NA-N11) | Kveldulf | Kveldulfr, Skalla-Grimr's father, in Egils saga (an encyclopaedia's "Skalla-Grimr") (NA-N15); POINT 4 |
+| 44 | Heidrek | LEAVES | (2) | the king of Reidgotaland in the 13th-century Hervarar saga (an encyclopaedia) (NA-N5) | no Heidrekr on a runestone or in Landnamabok (NA-N6 and its reword) | Sigtrygg | Sigtrygg Silkbeard, king of Dublin from about 989 to 1036 (an encyclopaedia) (NB-N34); POINT 4 |
+| 46 | Inge | LEAVES | (4) AT THE AGE'S EDGE, thin | the first bearer found is Inge the Elder, king of Sweden from about 1079 (an encyclopaedia) (NB-N23) | no runestone Ingi and no earlier bearer (NB-N23) | Einar | Einarr thambarskelfir, a Norwegian noble of about 980 to 1050 (an encyclopaedia) (NB-N33); POINT 4 |
+| 47 | Jormundr | LEAVES | (1) (2), thin | "Jormunr", a name of Odin (the Old Norse dictionary); "Jormunrekr", the Gothic king of legend (a myths site) (NA-N9) | no "Jormundr" found as anyone's name (NA-N9) | Arinbjorn | Arinbjorn, son of Thorir, Egill's lifelong friend (an encyclopaedia's "Egil's Saga") (NB-N37); POINT 4 |
+| 49 | Leidolf | NOT FOUND | | | nothing (NB-N26 and its reword) | | |
+| 50 | Mimir | LEAVES | (1) (2) | a mythic figure of wisdom alone (an encyclopaedia's "Mimir") (NA-N1) | no man so named (NA-N1) | Thjodolf | Thjodolfr of Hvinir, a skald of Harald Fairhair (an encyclopaedia) (M6); POINT 4 |
+| 51 | Nori | LEAVES | (2), thin | the founder Norway is named after is Norr, son of Thorri (an encyclopaedia's "Nor"; "Hversu Noregr byggdist") (NA-N10, its reword) | no "Nori" as a man's name, nor on a runestone (NA-N10, N6) | Ingolf | Ingolfr Arnarson, who settled at Reykjavik, by tradition in 874 (an encyclopaedia) (NB-N32); POINT 4 |
+| 52 | Randver | LEAVES | (2) | a figure of heroic legend (an encyclopaedia's list of figures in Germanic heroic legend) (NA-N5) | no Randver on a runestone or in Landnamabok (NA-N6) | Kalf | Kalfr Arnason, a leader against Olaf at Stiklestad in 1030 (an encyclopaedia) (NB-N33); POINT 4 |
+| 54 | Styrkar | NOT FOUND | | | nothing (NB-N26 and its reword) | | |
+| 56 | Yngvar | LEAVES | (6) a second spelling of 25 | Old Norse "Yngvarr vidforli" is the "Ingvar" of the Swedish runestones (an encyclopaedia's "Ingvar the Far-Travelled") (M3) | one man and one name (the same) | Ottar | Ottarr svarti, an 11th-century Icelandic skald, Sigvatr's nephew (an encyclopaedia) (M6); POINT 4 |
+| 57 | Zaleif | NOT FOUND | | | no result names it; in the age's spelling "z" writes the sound "ts" (an encyclopaedia's "Old Norse orthography") (NB-N20) | | |
+| 58 | Asgaut | NOT FOUND | | | nothing (NB-N26 and its reword) | | |
+| 60 | Conan | LEAVES | (5) | an Irish and an Old Breton name, borne by Breton chiefs and by Conan I of Rennes, 927 to 992 (name sites; an encyclopaedia's "Conan Meriadoc") (M1) | no Norseman named Conan; the Gaelic names the Icelanders took were Njall, Brjann, Kjartan and Kormakur (an encyclopaedia's "Ostmen") (NA-N18) | Bolli | Bolli Thorleiksson of Laxdaela saga, about 970 to 1007 (an encyclopaedia) (M5); POINT 4 |
+| 61 | Domaldr | LEAVES | (2) | Domaldi, the Yngling king sacrificed for good seasons, in Ynglinga saga and Historia Norwegiae (an encyclopaedia's "Domalde") (M2) | no historical bearer (NA-N5) | Erling | Erling Skjalgsson, whose encyclopaedia page implies his death in 1028 (NB-N33); POINT 4 |
+| 63 | Folki | STANDS | | | a Swedish runestone raised by "the brothers Skuli and Folki" for their brother Husbjorn (an encyclopaedia's runestone lists) (NA-N6, its reword) | | |
+| 66 | Idunn | LEAVES | (9) a woman's name | a woman's name in Iceland "since the pagan period (10th century)": Idunn Arnardottir and Idunn Molda-Gnupsdottir in Landnamabok (an encyclopaedia; a Norwegian national encyclopaedia) (NA-N3) | no man found (the same) | Hjalti | Hjalti Skeggjason, the chieftain outlawed for mocking Freyja (an encyclopaedia; a Njals saga translation) (NB-N36); POINT 4 |
+| 67 | Jorvik | LEAVES | (3) a place's name | Jorvik, the Norse form of Old English Eoforwic, York (an encyclopaedia; a place-name survey) (NB-N30) | as a personal name only a genealogy company's "Jorvic", with no medieval bearer (NB-N30) | Gizur | Gizurr hviti, son of Teitr and father of Bishop Isleifr (a Njals saga translation) (NB-N37); POINT 4 |
+| 68 | Knud | LEAVES | (4) (6) a later spelling of 4 | the Danish spelling, first found in Middle Danish in 1496 (a dictionary of medieval names) (NB-N29) | the age wrote Knutr (the same) | Teit | Teitr, father of Gizurr hviti (a Njals saga translation) (NB-N37) |
+| 70 | Magnr | NOT FOUND | | Magni, Thor's son (a mythology encyclopaedia) (NA-N4) | Magni was also a man's name (the Old Norse dictionary; a Domesday names database); nothing for "Magnr" (NA-N4) | | |
+| 71 | Nidud | NOT FOUND | | | nothing for Nidudr (NA-N5; M2) | | |
+| 72 | Oswald | LEAVES | (5) (7) | Oswald, king of Northumbria from 634 to about 642, venerated as a saint (an encyclopaedia) (NA-N17) | no Norse Oswald found (NA-N17) | Asvald | Asvaldr Ulfsson, father of Thorvaldr and grandfather of Erik the Red (an encyclopaedia's "Thorvald Asvaldsson") (NB-N31) |
+| 73 | Pall | LEAVES | (7) | "Pall", the Old Norse form of Latin "Paulus", come in with Christianity (a names wiki; weak on the latter) (NB-N28) | its bearer in the age, Pal Torfinnsson, was born about 1050 (a Norwegian national encyclopaedia) (NB-N28) | Isleif | Isleifr, Gizurr hviti's son, the bishop (a Njals saga translation) (NB-N37); POINT 4 |
+| 75 | Skallag | LEAVES | (3) no name: a cut of a nickname | Skalla-Grimr, "bald Grim", son of Kveldulfr, died about 946 (an encyclopaedia; a genealogy site) (NA-N15) | his given name was Grimr (the same) | Grim | the claim's: Grimr Kveldulfsson |
+| 77 | Ubbi | STANDS | | | Ubba (Old Norse Ubbi), died 878, "one of the commanders of the Great Heathen Army" (an encyclopaedia) (NB-N27); POINT 4 | | |
+| 79 | Wiglaf | LEAVES | (5) | Wiglaf, an Old English name: the king of Mercia of 827 to 839, and the man of Beowulf (an encyclopaedia; a prosopography database) (NA-N17) | no Norse bearer (NA-N17) | Hallfred | Hallfredr Ottarsson, about 965 to 1007, a skald of Olafr Tryggvason (an encyclopaedia) (NB-N38); POINT 4 |
+| 80 | Amleth | LEAVES | (2) | Old Norse Amlodi, the legend behind Hamlet (an encyclopaedia's "Amleth") (NA-N5) | no historical bearer (NA-N5) | Glum | Glumr Eyjolfsson, Viga-Glumr of Eyjafjordur (an encyclopaedia's "Viga-Glums saga") (M5); POINT 4 |
+| 81 | Birkir | LEAVES | (4), thin | from Icelandic "birki", birch; among Iceland's 25 commonest boys' names today (a names site; a baby-name site) (NB-N24) | no Old Norse Birkir (NB-N24) | Husbjorn | Husbjorn, for whom his brothers Skuli and Folki raised a runestone (NA-N6, its reword) |
+| 82 | Cormac | LEAVES | (5) an Irish spelling | the Icelanders' "Kormakur" is "from Cormac" (an encyclopaedia's "Ostmen") (NA-N18) | no Norse "Cormac" (NA-N18) | Ulfljot | Ulfljotr, who gave Iceland its first laws, about 927 to 930 (an encyclopaedia) (NB-N32); POINT 4 |
+| 83 | Drengr | LEAVES | (3) a common noun, thin | "godr drengr", "a good, brave, gallant man", on runestones; in Denmark a word for a warrior band's men (the Old Norse dictionary; a Danish-studies journal) (NA-N13) | a names wiki lists "Drengr" as a man's name, its evidence not shown (NA-N13) | Skapti | Skapti Thoroddsson, lawspeaker and skald, died 1030 (an encyclopaedia) (NB-N32); POINT 4 |
+| 85 | Frodi | LEAVES | (2) (3) | legendary Danish kings named Frodi; in Ari's name "frodi" is an epithet, "wise" (an encyclopaedia) (NA-N8) | no historical bearer of the age, none on a runestone (NA-N8, N6) | Sighvat | Sigvatr Thordarson, 995 to 1045, skald of Olaf II and of Cnut (an encyclopaedia) (NB-N38); POINT 4 |
+| 91 | Lifolf | NOT FOUND | | | nothing; the searches returned "Lif" (a names wiki; an encyclopaedia) (NB-N25 and its reword) | | |
+| 92 | Myrkjartan | LEAVES | (5) | the Irish king Muirchertach, Melkorka's father, most likely Muirchertach mac Neill, died 943 (an encyclopaedia) (NA-N19) | no Norseman of that name (NA-N19) | Arnor | Arnorr Thordarson jarlaskald, an 11th-century skald of the Orkney earls (an encyclopaedia) (NB-N38); POINT 4 |
+| 95 | Sigmundr | LEAVES | (6) a second spelling of 53, thin | the list itself: Sigmund (53) and Sigmundr (95) | | Eyvind | Eyvindr Finnsson skaldaspillir, about 915 to 990, skald of Hakon the Good (an encyclopaedia) (NB-N38); POINT 4 |
+| 97 | Ulfhedinn | STANDS | | | "a pr. name, Ulf-hedinn, Landn." (the Old Norse dictionary) (NA-N14); the cell's spelling with accents breaks the list's plain one | | |
+| 99 | Yngvi | LEAVES | (1), thin | "a name of the god Freyr" (an encyclopaedia's "Yngvi") (NA-N1) | no man so named (NA-N1; one query asked both ways) | Thorgeir | Thorgeirr, the lawspeaker who declared at the Althing of 1000 "that all Icelanders should be Christian" (an encyclopaedia; a Njals saga translation) (NB-N36); POINT 4 |
+
+The table writes Old Norse names in plain letters; the cells are named by index, and 57 and 97 stand in the source with
+their accents and the letter eth.
+
+STAND ON RECALL (58): 0 Bjorn, 1 Gunnar, 2 Harald, 3 Ivar, 4 Knut, 5 Leif, 6 Magnus (from about 1024, Magnus the
+Good, named after Charlemagne: NAME FORMS CHECK 1's lead), 7 Olaf, 8 Ragnar, 9 Sigurd, 10 Thorvald, 13 Sven, 14 Rorik,
+15 Hakon, 16 Asger, 18 Arne, 20 Dag, 21 Egil, 22 Finn, 23 Gorm, 24 Halfdan, 25 Ingvar, 27 Ketil, 28 Ljot, 29 Mord, 30
+Njal, 31 Orm, 33 Rognvald, 34 Sigvald, 35 Snorri, 37 Ulf, 39 Asmund, 40 Bard, 41 Eindride, 42 Floki, 43 Grettir, 45
+Hrafn, 48 Kolbeinn, 53 Sigmund, 55 Thorir, 59 Bodvar, 62 Eirik, 64 Gudmund, 65 Helgi, 69 Lodmund, 74 Refr, 76 Thorkel,
+78 Vagn, 84 Eyjolf, 86 Gisli, 87 Hrolf, 88 Illugi, 89 Jokull, 90 Kari, 93 Ogmund, 94 Raud, 96 Thorstein, 98 Vifil.
+
+POINT 4, ONE FAMOUS MAN'S WHOLE NAME, AMONG THE NAMES THAT STAND (this seat's reading, RECALLED, save 77): 14 Rorik, 23
+Gorm, 30 Njal, 34 Sigvald, 35 Snorri, 42 Floki, 43 Grettir, 77 Ubbi, 78 Vagn. Twenty-five swaps bear POINT 4 (12, 19,
+26, 36, 38, 44, 46, 47, 50, 51, 52, 56, 60, 61, 66, 67, 73, 79, 80, 82, 83, 85, 92, 95, 99); six do not (11 Skuli, 32
+Toki, 68 Teit, 72 Asvald, 75 Grim, 81 Husbjorn), their bearers being no famous man's. NOT FOUND ROWS: eight (17, 49,
+54, 57, 58, 70, 71, 91). SOURCED AND NOT USED, should the chair move any as it moved the Greek-inspired lists' cells on
+their shape: Hall (Sidu-Hallr, a journal of saga studies, NB-N37; POINT 4) and Kormak ("Kormakur from Cormac", an
+Icelandic name of Gaelic origin, NA-N18; thin, its bearer of the age not reached by a search); six more would be owed
+for all eight.
+
+A RULING READ AGAINST A SEARCH (COMMON point 13). N-25 point 4 (f) says "Idun" was not found as a woman's name of the
+age. NA-N3 finds Idunn borne by two women of Landnamabok and in Icelandic use "since the pagan period (10th
+century)". On that reading the women's list's index 40 "Idun" would stand and 71 is its second spelling; the women's
+list is not yet read.
+
+THE QUERIES (the words of this seat's briefs; each helper's rewords as it reported them):
+- NA: N1 Vidarr, Mimir and Yngvi as Viking Age men's names | N2 Vidar, first used as a personal name | N3 Idunn as a
+  woman's name | N4 Magni, "Magnr" | N5 Heidrekr, Randver, Nidudr, Domaldi, Amleth: legend or history | N6 runestone or
+  Landnamabok men named Heidrekr, Randver, Frodi, Folki, Nori (reworded: a runic names lexicon, Folki, Frodi,
+  Heidrekr) | N7 Palnatoki | N8 Frodi | N9 "Jormundr"; Jormunr; Jormunrekkr | N10 Nori (reworded: Norr, the first king,
+  son of Thorri) | N11 "vargr"; Varg as a name | N12 "jarl"; Jarl as a name; Jarlabanki | N13 "drengr" | N14 Ulfhedinn
+  | N15 Skalla-Grimr | N16 Ulfric; Wulfric; Skyrim; "Ulfrikr" | N17 Wiglaf; Oswald; Asvaldr | N18 Conan; Kormakr | N19
+  Myrkjartan
+- NB: N20 "Zaleif" | N21 Brynjar | N22 Birgir | N23 Ingi | N24 Birkir | N25 "Lifolf" (reworded: its meaning) | N26
+  Leidolfr, Styrkarr, Asgautr (reworded: Styrkarr the marshal; Leidolfr the settler) | N27 Ubba | N28 Pall | N29 Knud;
+  Torvald; Yngvar and Ingvar | N30 Jorvik | N31 to N38 the swaps: Asvaldr, Hoskuldr, Hrutr | Ingolfr, Ulfljotr, Skapti |
+  Einarr, Erlingr, Kalfr | Sigtryggr, Ottarr, Guthrum | Hasteinn, Bui, Toki | Thorgeirr, Thrandr, Hjalti | Gizurr,
+  Hallr, Arinbjorn, Onundr | Eyvindr, Sigvatr, Arnorr, Hallfredr
+- THIS SEAT: M1 Conan, Irish and Breton; Conan I of Rennes | M2 Domaldi; Nidudr | M3 Ingvar the Far-Travelled; Thorvald
+  and Torvald | M4 Thorfinn Karlsefni; Thorfinn the Mighty; Tryggvi | M5 Viga-Glumr; Bolli; Vesteinn; Kolskeggr | M6
+  Thjodolfr of Hvinir; Ottarr svarti; Halldor Snorrason; Erlend Thorfinnsson

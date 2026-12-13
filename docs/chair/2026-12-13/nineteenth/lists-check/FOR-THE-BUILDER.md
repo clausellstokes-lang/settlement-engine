@@ -217,3 +217,44 @@ twice.
 | 25 | phoros | (4), thin | poros |
 | 26 | agio | (7) (8) (6) | nion |
 | 29 | anthi | (4) | don |
+
+## `src/data/namingData.js`, `norse.maleNames` (the men's given names; 31 of 100 leave), LISTS CHECK 2
+
+The age asked: the Viking Age. Not moved: eight NOT FOUND cells (17, 49, 54, 57, 58, 70, 71, 91); two sourced spares are
+named in the report. Index 46 is marked AT THE AGE'S EDGE: if the chair reads the age to take in a king who reigned from
+about 1079, it stays and its swap is not built. A swap marked POINT 4 is one famous man's name alone, for the guard; nine
+names that stand are marked so in the report.
+
+| index | the cell | kind | the swap |
+|---|---|---|---|
+| 11 | Ulfric | (5), thin | Skuli |
+| 12 | Vidar | (1) (4) | Hastein (POINT 4) |
+| 19 | Birger | (4) | Stenkil (POINT 4) |
+| 26 | Jarl | (3) | Guthrum (POINT 4) |
+| 32 | Palnatoke | (2) | Toki |
+| 36 | Torvald | (6) of 10, thin | Thorfinn (POINT 4) |
+| 38 | Varg | (3) | Kveldulf (POINT 4) |
+| 44 | Heidrek | (2) | Sigtrygg (POINT 4) |
+| 46 | Inge | (4) AT THE AGE'S EDGE, thin | Einar (POINT 4) |
+| 47 | Jormundr | (1) (2), thin | Arinbjorn (POINT 4) |
+| 50 | Mimir | (1) (2) | Thjodolf (POINT 4) |
+| 51 | Nori | (2), thin | Ingolf (POINT 4) |
+| 52 | Randver | (2) | Kalf (POINT 4) |
+| 56 | Yngvar | (6) of 25 | Ottar (POINT 4) |
+| 60 | Conan | (5) | Bolli (POINT 4) |
+| 61 | Domaldr | (2) | Erling (POINT 4) |
+| 66 | Idunn | (9) a woman's name | Hjalti (POINT 4) |
+| 67 | Jorvik | (3) a place | Gizur (POINT 4) |
+| 68 | Knud | (4) (6) of 4 | Teit |
+| 72 | Oswald | (5) (7) | Asvald |
+| 73 | Pall | (7) | Isleif (POINT 4) |
+| 75 | Skallag | (3) | Grim |
+| 79 | Wiglaf | (5) | Hallfred (POINT 4) |
+| 80 | Amleth | (2) | Glum (POINT 4) |
+| 81 | Birkir | (4), thin | Husbjorn |
+| 82 | Cormac | (5) | Ulfljot (POINT 4) |
+| 83 | Drengr | (3), thin | Skapti (POINT 4) |
+| 85 | Frodi | (2) (3) | Sighvat (POINT 4) |
+| 92 | Myrkjartan | (5) | Arnor (POINT 4) |
+| 95 | Sigmundr | (6) of 53, thin | Eyvind (POINT 4) |
+| 99 | Yngvi | (1), thin | Thorgeir (POINT 4) |

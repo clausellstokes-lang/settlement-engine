@@ -53,9 +53,24 @@ so every index here counts in one file.
 - 15:55 UTC: the record read at `4702320a4776` (N-46, N-47): this seat's base is taken (N-46 point (d)); its two
   helpers are counted among the fourteen that run; nothing there rules this seat's work.
 
+- 16:16 UTC: THE NORSE-INSPIRED MEN'S LIST CLOSED (`norse.maleNames`), the age asked being THE VIKING AGE (N-40
+  point 5 (a)): 100 read, 61 STAND (58 on recall), 31 LEAVE, 8 NOT FOUND; 48 searches (two helpers on this list, 21
+  each, and 6 by this seat); this turn's searches 119. What leaves: gods and mythic beings (Vidar, Mimir, Yngvi,
+  Jormundr), legend (Heidrek, Randver, Domaldr, Amleth, Frodi, Nori, Palnatoke), titles and common nouns (Jarl,
+  Varg, Drengr), a place (Jorvik), a cut nickname (Skallag), other peoples' names (Ulfric, Wiglaf, Oswald, Conan,
+  Cormac, Myrkjartan), a church name (Pall), later names (Birger, Birkir; Inge AT THE AGE'S EDGE), four second
+  spellings and one woman's name (Idunn). Each swap is a man of the age found by a search; 25 bear POINT 4, and nine
+  names that stand are marked so. Two sourced spares for the eight NOT FOUND cells.
+- A RULING READ AGAINST A SEARCH (COMMON point 13): N-25 point 4 (f) says "Idun" was not found as a woman's name of
+  the age; a search of this seat finds Idunn borne by two women of Landnamabok. Said in the report and to the chair.
+
+- 16:17 UTC: the record read at `438b20126f44` (N-48, N-49): nothing there rules this seat's work; the meter read at
+  15:51 UTC was under the chair's first line.
+
 ## IN HAND
 
-- Next: THE NORSE-INSPIRED MEN'S LIST (`norse.maleNames`), the age asked being THE VIKING AGE (N-40 point 5 (a)).
+- Next: THE NORSE-INSPIRED WOMEN'S LIST (`norse.femaleNames`), the same age; its briefs drafted, its helpers not
+  yet started.
 
 ## NOT DONE
 
