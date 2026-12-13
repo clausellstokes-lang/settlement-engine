@@ -58,7 +58,7 @@ own 4 inside G2's arm's class.
 | H2 G6's cure | SV STANDS. (i) on this seat's 3,696 cases the two sides agree at the tip; 40 part at G6's parent, each of the class the cure names; the served copies agree at both. (ii) the arm red at b03c4e492, green at the tip; G6 FILTER 1 red; restored equal. (iii) every kind that has such an id, live and frozen, before and after a hide, the power hidden and public: hold |
 | H3 G2's arm | SV DOES NOT STAND (a find, by message): THE ARM STAYS GREEN UNDER FOUR PLANTS OF THIS SEAT'S THAT BREAK THE SENTENCE, each inside the arm's class; nothing is served by it: the sentence holds at the tip on this seat's 93,790 cases, every kind. (ii) the arm green at ecec1d0e4 and at the tip (as SERVER-VEIL 26 says); G2C red on the G2 arm alone, F2's and D5's arms green under it (as SERVER-VEIL 26 says); restored equal |
 | H4 G3's cure | SV STANDS. THE READ'S TIME on a carded town (the largest of the lane's reader-shape records that hides a power, a class switch; 3 warm reads, the median of 21, a quiet machine): the link read falls by about a sixth at the tip, as each role reads it; the gallery read the same within noise; the answers' hashes equal; the figures went to the chair by message. (i) on this seat's own records every road and both pages byte-equal at G3's parent (3ee2d2b37) and the tip (208 rows, nine roads each; clocks and the drawn pseudonym blanked); the veil's two functions on a link read: 4 calls at the parent, 2 at the tip, on all 80 link reads (40 records, each role, two carded towns among them), the same as the map's member and the gallery read (2; 3 where a frozen copy is read too); every function whose calls moved moved on the link alone and fell. (ii) the pin red at 3ee2d2b37, green at the tip; G3 FENCE 1 red; restored equal |
-| H5 A TOWN AFTER A MAKER'S EDITS BY THE PRODUCT'S OWN ROADS | HALF READ, BY MESSAGE ONLY: its first half (G1's class by the product's own roads) sent at 19:06 UTC by label and count; its second half (the thing the sixth reader observed) NOT READ: its hand-over had not reached this seat by its line |
+| H5 A TOWN AFTER A MAKER'S EDITS BY THE PRODUCT'S OWN ROADS | READ, BY MESSAGE ONLY: G1's class by the product's own roads: NONE (sent 19:06 UTC, by label and count); the thing the sixth reader observed beside it: MADE BY A ROAD OF THE PRODUCT, a find (sent 20:03 UTC by message; its particulars in no file); the sixth reader's hand-over reached this seat after its close |
 | H6 THE FAIL-CLOSED FORM | SV STANDS as the last layer at the tip on this seat's rows: a take-back of a default hide where cards share an id stays at its own address and the card the page draws under another id keeps its default, on every road and page, live and frozen, with and without Reveal DM; where only one card of that id is drawn, the take-back reaches it, as the maker meant; base and tip alike on every row |
 | H7 THE TWO SIDES AGREE | SV STANDS: the chain and the client twin answer alike at the tip on every row this seat serves (334 rows of H1, 3,696 cases of H2; the two that part at G6's parent agree at the tip); the twin's pins green at the tip (among the 35 files) |
 | H8 THE EARLIER CURES STILL STAND | SV STANDS: the 35 gate files by name at the tip, 592 of 592, the arms of SERVER-VEIL 13 to 25 and of the rows the sixth reader found standing among them; the 14 further test files the lane's STATE names from SERVER-VEIL 13 on: the 3 known reds as carried, `editCorpusRatchet` named and not read, of the other 11 by name 9 green and 2 red (`ruinFilterRoster`, `writerReach`, one case each), red at f17c6feb0 alike, the same cases |
@@ -67,7 +67,7 @@ own 4 inside G2's arm's class.
 | H10 THE CATALOGUE AND THE OWNER'S TABLE | SV STANDS: `measure/catalog.mjs` in f17c6feb0 and 0bd023522, both chains: exactly the table's three bodies move and no other, each md5 equal to the lane's table at 580e05f1c; each executed by its owner alone (with `service_role` under the hosted defaults), invoker's rights, search path `public, pg_temp`, all equal base to tip; 447 functions in each tree, none new or gone; bodies alike on both chains; 13 failures on each chain in both trees |
 | H11 THE COST ARM AND THE PINS | the arm green at the tip (6 of 6, among the 35 files); the one pin added (G3's), green; no other pin moved; this seat's own figure for it, on records made for it, went to the chair BY MESSAGE beside the builder's. Whether a pin stands is the chair's to rule |
 | H12 THE RATCHET'S ROW | TRUE AS WORDED: the check reds at the tip and at f17c6feb0 on the same identities with the same counts, and the same four STALE ROW notes: the cures bring none |
-| H12 THE NAMED LIMIT | TRUE AS WORDED, NOT BUILT; on this seat's rows no cure moved what this seat could read of it (base and tip alike); what this seat has to say of it went to the chair BY MESSAGE; the hash run's compare is read under H9 (b) |
+| H12 THE NAMED LIMIT | TRUE AS WORDED; THE LIMIT UNMOVED (the chair's word, by message); NOT BUILT |
 | H13 FINDS OUTSIDE THE TABLE | a search of the readers that apply the veil and of the roads no row holds, then by execution (a narrated share carrying the maker's hides, with its control): nothing stands against a guarantee beyond the rows; by message |
 
 ## CLOSE (written 19:57 UTC)
@@ -77,21 +77,20 @@ own 4 inside G2's arm's class.
 | H2 | SV STANDS |
 | H3 | SV DOES NOT STAND (a find, by message; nothing served; ruled a row for the veil's next builder, N-70 point 1) |
 | H4 | SV STANDS |
-| H5 | HALF READ, by message (its second half NOT READ: the hand-over did not reach this seat) |
+| H5 | READ: G1's class by the product's roads NONE; the observation MADE BY A ROAD OF THE PRODUCT (a find, by message) |
 | H6 | SV STANDS |
 | H7 | SV STANDS |
 | H8 | SV STANDS |
 | H9 (a), (b) | SV STANDS |
 | H10 | SV STANDS |
 | H11 | the arm green; the one pin added green; the figures by message |
-| H12 | the ratchet's row TRUE AS WORDED; the limit TRUE AS WORDED, NOT BUILT, unmoved on this seat's rows and on the hash run |
+| H12 | the ratchet's row TRUE AS WORDED; the limit TRUE AS WORDED; THE LIMIT UNMOVED |
 | H13 | nothing beyond the rows |
-WHAT THIS SEAT DID NOT READ: H5's second half; the readers' made records (in no file); the read's time on a second carded town (the
+WHAT THIS SEAT DID NOT READ: the first red commit of H8's two reds (each a stale holder, by message); the readers' made records (in no file); the read's time on a second carded town (the
 scratch timing run stopped after the first, a fault of the harness and not of the product). `editCorpusRatchet` named, not read.
 
 RESUME PLAN, for a successor who has none of this seat's messages:
 1. `npm ci`; fetch this branch and the lane by name (`lane/server-veil-2026-12-06`, at 580e05f1c); `git fetch --unshallow`; read the
    start file (`docs/chair/2026-12-13/nineteenth/prompts/START-SERVER-VEIL-CHECK-7.txt` on the chair's record), COMMON, and this file.
-2. Every row above stands as worded. The one row open is H5's second half: it needs the sixth reader's hand-over, which the chair
-   holds and sends by message. Read it from that message alone, by execution, each road of the product with its control.
+2. Every row above stands as worded. No row is open: H5's second half was read after the close, on a further unit by message (20:03 UTC).
 3. The tools of the proofs are the lane's own, in `measure/` beside its STATE; a successor's cases are its own, in scratch.
