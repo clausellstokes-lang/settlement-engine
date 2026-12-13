@@ -31,8 +31,8 @@ the look's `organic/proving/` twins.
 
 THE SCAN (`tests/domain/display/houseNameCallers.scan.test.js`): every file under `src/` that imports the label seam
 (`institutionDisplayName.js`) or the seam read through the door (`institutionDisplayNameShown.js`) reads the door, or is
-NAMED with why, or is PENDING; the pending figure is exact and only shrinks (39 at its commit, 32 now). The scan is by
-file: a file with one site moved and another not stays pending.
+NAMED with why, or is PENDING; the pending figure is exact and only shrinks (39 at its commit, 33 now). The scan is by
+file: a file with one site moved and another not stays pending. The figure stands at 33 at `d00aa43fd3`.
 
 THE SEAM READ THROUGH THE DOOR (`src/domain/display/institutionDisplayNameShown.js`, new, this lane's):
 `institutionHouseLabelShownIn(house, record)` is the door; `institutionDisplayNameShownIn(house, record)` prints the door's
@@ -55,14 +55,20 @@ BATCHES BUILT, each a commit, red first at the base's files, a plant, the plant 
 | the scan and the helper (`bf9c7825` then amended, `3a4dcb78fd`) | none | the helper's arms absent at base; 7 of 7 | the helper without the door reds 1; a pending row dropped reds 2 |
 | `src/components/primitives` (`3a6566ca87`) | `InstitutionLink` label and title (handed its `settlement`); `EntityLink` to a house, handed a new optional `record` prop (none handed: as before) | 6 of 11 / 11 of 11 | settlement not handed reds 3 |
 | `src/components/new` (a) (`2d02e1809a`) | the service row's printed name (`serviceComponents.jsx`); the DM panel's handler's, agent's and front's houses (`WhoRunsThisTownPanel.jsx`) | 6 of 10 / 10 of 10 | the fronts' house not handed reds 3 |
-| `src/pdf/sections` (a) (`03edd07f14`) | the print's DM block (`WhoRunsThisTown.jsx`, handed the record by `PowerStructure.jsx`); the print's crisis cast and levers (`CrisisSections.jsx`) | 6 of 10 / 10 of 10 | a cast row not handed reds 3 |
+| `src/pdf/sections` (a) (`03edd07f14`) | the print's crisis cast and levers (`CrisisSections.jsx`); the DM block's move was TAKEN BACK in `d00aa43fd3` (below) | 6 of 10 / 10 of 10 (the crisis page's half: 3 of 5 / 5 of 5) | a cast row not handed reds 3 |
 
 Tests by name at each batch: the batch's own; the scan; `institutionLabelSeam.census`; and every test file that imports a
-changed primitive (8 files, 89 of 89).
+changed file: the primitives' 8 files, 89 of 89; batch (a)'s and the print's 25 files, 6 red of 249, of which 5 are red
+at the base too, the same cases (`phoneChromeFloor.census` 1, `proseNumerics` 3, `whoRunsThisTownDm` > the view model
+carries `dm` only on the DM layer), and 1 was mine: `whoRunsThisTownDm` > "Power Structure mounts the section", a
+source-shape pin of the DM block's mount. THE DM BLOCK WAS TAKEN BACK (`d00aa43fd3`): `WhoRunsThisTown.jsx` and
+`PowerStructure.jsx` are as at the base, and the site is pending again; the pin goes FOR THE OWNER'S SIGNING. Both
+walkers, the guarantee's, the seam's, the leaf's, the six surfaces' and the scan's tests by name: 11 files, 172 of 172.
 
 THE FIELD, 120 births by the cultures' lane's `sab-render.mjs` (the plan of its RESUME PLAN point 6: 42 `sa1r-<size>-<terrain>`,
 24 `sa1s-<crisis>-<size>`, 48 `sab-<culture>-<size>-<plains|coastal>`, 6 `sab-germanic-<size>`), base `eff5c5af3e` against
-`03edd07f14`: 317,618 printed lines, 0 move, in 0 towns. The door's one row reaches none of the moved sites in this field;
+`03edd07f14`: 317,618 printed lines, 0 move, in 0 towns (the take-back after it returns two files to the base, so the
+figure holds at the head). The door's one row reaches none of the moved sites in this field;
 "Grove Circle" prints in 3 towns, 16 lines, at base and tip alike.
 
 FOUND BEYOND THE SCAN, NAMED AND NOT BUILT: `src/components/new/tabs/MagicTab.jsx:176` prints the magic supplier's stored
@@ -77,14 +83,13 @@ a record with no culture print as before):
 
 | site | old | new |
 |---|---|---|
-| an institution link's label and its title "View ... profile"; a door to a house handed the record; the service row's name; the DM panel's and the print's DM block's handler, agent and front houses; the print's crisis cast and levers | Druid Circle | Grove Circle |
+| an institution link's label and its title "View ... profile"; a door to a house handed the record; the service row's name; the DM panel's handler, agent and front houses; the print's crisis cast and levers | Druid Circle | Grove Circle |
 
 ## FOR THE JOIN
 
 Changed print sites (the look's lanes print twins of some): `src/components/primitives/InstitutionLink.jsx`,
 `src/components/primitives/EntityLink.jsx` (a new optional prop, `record`), `src/components/new/serviceComponents.jsx`,
-`src/components/new/tabs/WhoRunsThisTownPanel.jsx`, `src/pdf/sections/WhoRunsThisTown.jsx` (a new prop, `settlement`),
-`src/pdf/sections/PowerStructure.jsx`, `src/pdf/sections/CrisisSections.jsx`. New: `src/domain/display/institutionDisplayNameShown.js`.
+`src/components/new/tabs/WhoRunsThisTownPanel.jsx`, `src/pdf/sections/CrisisSections.jsx`. New: `src/domain/display/institutionDisplayNameShown.js`.
 The look's twins that print a house's name through the seam (CULTURE NAMES MEASURE 1's report (4) (d)):
 `InstitutionsRoll.jsx`, `PowerRegister.jsx`, `institutionsView.js`, `powerView.js`, `servicesView.js`, and on this base
 `organic/proving/EconomicsLedger.jsx` and `ResourcesLedger.jsx`: they take the door at the join.
@@ -95,7 +100,9 @@ None yet.
 
 ## FOR THE OWNER'S SIGNING
 
-None yet.
+| holder | old | new | why |
+|---|---|---|---|
+| `tests/pdf/whoRunsThisTownDm.test.jsx` > "SettlementPDF asks for the DM layer and Power Structure mounts the section" (a source-shape pin) | `<WhoRunsThisTown dm={vm?.dm} />` | `<WhoRunsThisTown dm={vm?.dm} settlement={settlement} />` | the print's DM block is handed the print's record so its three houses read the door; NOT BUILT until signed (the move is in `03edd07f14`, taken back in `d00aa43fd3`) |
 
 ## RESUME PLAN
 
