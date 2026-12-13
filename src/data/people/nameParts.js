@@ -1,0 +1,108 @@
+/**
+ * data/people/nameParts.js: THE ONE READER OF A NAME'S PARTS (NAME FORMS BUILD 1; the nineteenth chair's N-18 point 5 (g):
+ * "the name is its own record"; NAME FORMS MEASURE 1's NF-3). A pure function of the stored string alone: a card's `name`
+ * stays the one printed whole, nothing is stored beside it, and every reader that takes a name apart reads it here.
+ *
+ * THE RULE, by the closed set of particles and marks the table of forms declares (`nameForms.js`, NAME_PART_DECLARATIONS,
+ * every culture's rows together; a row that joins there is read here with no change of code):
+ *   1. a bracketed qualifier at the end ("(the miller)") is set aside; a name that opens "The " is a description;
+ *   2. a mark of a generation at the end ("the Younger", "the Younger II") is set aside as the mark;
+ *   3. the given name is the first word, or a declared given name of more words where the name opens with one;
+ *   4. a Roman number straight after the given name is a ruler's number;
+ *   5. a declared particle after that ("von", "mac", "son of", "of", "the") opens the second part and says what it is;
+ *      with none, the rest of the name is the second part;
+ *   6. THE LATER MENTION'S WORDS (N-19 point 8 (i)): a second part opened by a particle of a father, a place or a byname
+ *      gives the given name alone; a house's ("von") gives the house's last word, then the given name; a second part with no
+ *      particle gives its last word, then the first word, exactly as today's rule; one name alone gives none (it prints
+ *      whole). Never a particle, a number, a mark or a father's name.
+ * A name of today's shape ("Given Second") reads exactly as before.
+ * @enforced-by tests/data/people/nameParts.test.js
+ */
+import { NAME_PART_DECLARATIONS } from './nameForms.js';
+
+/** @typedef {import('./nameForms.js').NameDeclarations} NameDeclarations */
+/** @typedef {import('./nameForms.js').NameParticle} NameParticle */
+/**
+ * @typedef {{ description: boolean, given: string, number: string | null, particle: string | null,
+ *   reads: 'father' | 'place' | 'byname' | 'house' | null, second: string | null, mark: string | null, qualifier: string | null,
+ *   later: string[] }} NameParts
+ */
+
+const ROMAN = /^(?:X{0,3})(?:IX|IV|V?I{0,3})$/;
+/** @param {string} w @returns {boolean} a Roman numeral of one to thirty-nine */
+const isRoman = (w) => w !== '' && ROMAN.test(w);
+
+/**
+ * The closed sets of a table: every culture's particles (longest first), marks (longest first) and given names of more than
+ * one word.
+ * @param {Readonly<Record<string, NameDeclarations>>} table
+ */
+function closedSetsOf(table) {
+  /** @type {Map<string, NameParticle>} */ const particles = new Map();
+  /** @type {Set<string>} */ const marks = new Set();
+  /** @type {Set<string>} */ const compounds = new Set();
+  for (const row of Object.values(table)) {
+    for (const p of row.particles || []) if (!particles.has(p.words)) particles.set(p.words, p);
+    for (const m of row.marks || []) marks.add(m);
+    for (const g of row.compoundGiven || []) compounds.add(g);
+  }
+  const byLength = (/** @type {string} */ a, /** @type {string} */ b) => b.split(' ').length - a.split(' ').length || b.length - a.length;
+  return {
+    particles: [...particles.values()].sort((a, b) => byLength(a.words, b.words)),
+    marks: [...marks].sort(byLength),
+    compounds: [...compounds].sort(byLength),
+  };
+}
+
+const DEFAULT_SETS = closedSetsOf(NAME_PART_DECLARATIONS);
+
+/**
+ * THE PARTS OF A NAME, read from its string alone.
+ * @param {unknown} name the stored name
+ * @param {Readonly<Record<string, NameDeclarations>>} [table] the table's declarations (the product's by default)
+ * @returns {NameParts}
+ */
+export function readNameParts(name, table) {
+  const sets = table ? closedSetsOf(table) : DEFAULT_SETS;
+  const raw = typeof name === 'string' ? name.trim() : '';
+  const q = /^(.*?)\s+\(([^()]+)\)$/.exec(raw);
+  const bare = q ? q[1] : raw;
+  const qualifier = q ? q[2] : null;
+  /** @type {NameParts} */
+  const out = { description: false, given: '', number: null, particle: null, reads: null, second: null, mark: null, qualifier, later: [] };
+  if (/^The\s/.test(bare)) return { ...out, description: true, given: bare, later: [`the${bare.slice(3)}`] };
+  let words = bare.split(/\s+/).filter(Boolean);
+  if (!words.length) return out;
+  // 2. the mark of a generation, with a number after it (the veiled card's "the Younger II")
+  for (const m of sets.marks) {
+    const mw = m.split(' ');
+    const tailNumber = words.length > mw.length + 1 && isRoman(words[words.length - 1]) ? 1 : 0;
+    const at = words.length - mw.length - tailNumber;
+    if (at >= 1 && mw.every((w, i) => words[at + i] === w)) {
+      out.mark = words.slice(at).join(' ');
+      words = words.slice(0, at);
+      break;
+    }
+  }
+  // 3. the given name
+  const compound = sets.compounds.find((g) => { const gw = g.split(' '); return gw.length < words.length + 1 && gw.every((w, i) => words[i] === w); });
+  const givenLength = compound ? compound.split(' ').length : 1;
+  out.given = words.slice(0, givenLength).join(' ');
+  let rest = words.slice(givenLength);
+  // 4. a ruler's number
+  if (rest.length && isRoman(rest[0])) { out.number = rest[0]; rest = rest.slice(1); }
+  if (!rest.length) return out; // one name alone: printed whole at every mention, as today's one-word name
+  // 5. a declared particle opens the second part
+  const particle = sets.particles.find((p) => { const pw = p.words.split(' '); return rest.length > pw.length && pw.every((w, i) => rest[i] === w); });
+  if (particle) {
+    out.particle = particle.words;
+    out.reads = particle.reads;
+    out.second = rest.slice(particle.words.split(' ').length).join(' ');
+    out.later = particle.reads === 'house' ? [rest[rest.length - 1], out.given] : [out.given];
+    return out;
+  }
+  out.second = rest.join(' ');
+  // 6. today's rule: the last word, then the first
+  out.later = [rest[rest.length - 1], words[0]];
+  return out;
+}

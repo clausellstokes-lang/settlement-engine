@@ -175,12 +175,13 @@ const bareWords = (name) => name.replace(/\s+\([^()]+\)$/, '').split(/\s+/);
  * description ("The Veteran Soldier") prints "the Veteran Soldier"; a name of two words or more prints its SURNAME, else its
  * GIVEN NAME; a one-word name prints itself in full (no shorter word). The one spelling: `mentionOf` prints these, and a
  * person's rename (`domain/townRename.js`, K12-S2) shields another person's later mention by them.
+ * NAME FORMS BUILD 1 (N-18 point 5 (g), N-19 point 8 (i)): the words come from the one reader of a name's parts
+ * (`nameParts.js`), so a particle, a number, a mark of a generation or a father's name is never printed for the person.
  * @param {string} name @returns {string[]} the description's form, or [surname, given name], or []
  */
 export function laterMentionWords(name) {
   if (/^The\s/.test(name)) return [`the${name.slice(3)}`];
-  const words = bareWords(name);
-  return words.length > 1 ? [words[words.length - 1], words[0]] : [];
+  return readNameParts(name).later; // NAME FORMS BUILD 1 (N-18 point 5 (g)): the one reader of a name's parts; today's shape reads as before
 }
 
 /**
@@ -358,3 +359,4 @@ export function secondMentions(text, cards) {
   return qualifiedPossessives(parts.map((part, i) => (i % 2 === 1 ? part : oneSentence(part, people))).join(''), cards);
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
+import { readNameParts } from './nameParts.js'; // NAME FORMS BUILD 1: the one reader of a name's parts (N-18 point 5 (g)); at the end of the file, so no cited line moves

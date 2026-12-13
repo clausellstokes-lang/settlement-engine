@@ -26,9 +26,52 @@ whole; NAME FORMS MEASURE 1's REPORT whole (its (1b) once; the second read is du
   `editPools`, `npcOps`, `successorNpc`, `narrativeQualityCorpus`, `departedNameProseBoundary`, `crimeLevelFrameWork`,
   `tieKeyFace127`, `namingDecontamination`.
 
+## UNIT 2, THE MEASURE (by message, 08:0x UTC) AND THE CHAIR'S WORD (its message of 08:19 UTC, N-20 when pushed)
+
+- Ruled as measured: the maker spends today's draws exactly (the given name's, the second name's; the blend's as today),
+  every further choice a keyed hash of the card's own second value and its id: no other stream moves.
+- The land and the low crafts of a town and above: a Crafts or Economy face titled by a plain trade, with no master,
+  guild, senior, chief, keeper or office: miller, collier, potter, cooper, brickmaker, dyer, fuller, ropemaker,
+  sawyer, woodcarver, tanner, chandler, cobbler, ferryman. A list in the table's data, the chair's to change.
+- The guard of one name alone: under four letters (Ivo, Uto, Oda, Uta; Dag, Orm, Ulf, Liv, Asa, Sif, Unn, Eir; Ian,
+  Pol, Una, Ide; Lev, Eva; Kyr, Zoe); ordinary English words, a list in data, the chair's: Pilgrim, Bard, Pall, Mist,
+  Rind, Honor (Martin and Hector OUT).
+- THE POSSESSIVE: a first mention prints the whole name as stored and takes the whole's possessive, in every form; the
+  given name's possessive is a later mention's alone. No template is changed for it.
+- THE GUARANTEE (binds every unit): what holds today for a name of today's shape, in every reader of the census and in
+  what a served page withholds, holds for every new form; no new form prints a part of a name where today's shape
+  prints none; proven red first before a culture's rows are offered for signing.
+- A HOUSE'S NAME IS ONE POWER'S: two noble powers of a town never bear one house's name unless its ties make them kin;
+  a collision is resolved at the seam where the powers are final, by their order; proven over the banked births.
+- THREE COLUMNS from the table's first row: what a spouse and what kin share; which part a later mention prints; a part
+  that stands before the given name.
+
+## UNIT 3, THE READER OF A NAME'S PARTS (08:29 UTC)
+
+- NEW: `src/data/people/nameForms.js`, the table's declarations as data (each culture's particles with what the part
+  after them is, its marks of a generation, a ruler's number, its given names of more words; a `shared` row for the
+  veiled card's epithets of today). `src/data/people/nameParts.js :: readNameParts`, the one pure reader, from the
+  string alone; a table may be handed to it (a joining row is read with no change of code).
+- CHANGED: `personMention.js :: laterMentionWords` reads through it (one line and an import at the file's end), so the
+  renames (`townRename.js :: printedFormsOf`, `factionRename.js :: withLaterMentions`) and the rename guard
+  (`personRename.js :: personShieldsOf`, by printed forms) follow it with no change of their own.
+  `guardLineUnderTheLaw.js`: the families guard sets the town's people's names aside, as it sets aside a renamed
+  power's ("the Elder" in a name is no word of the place's families).
+- RED FIRST: `tests/data/people/nameParts.test.js`, run at the base with the two new files alone copied in: 19 of 36
+  red (every later mention of a particle form, a mark, the veiled epithet, the given's possessive at a later mention,
+  the guard). On the tree: 36 of 36. THREE PLANTS, each red and taken out with the file's sha256 equal: a father's name
+  printed (16 red; `nameParts.js` 86f482034104831f before and after); the particle "mac" taken out of the data (1 red;
+  `nameForms.js` ed4288a952f8bc6d); the guard reading names again (1 red; `guardLineUnderTheLaw.js` 33f8fe4ea73fe284).
+- TODAY'S NAMES READ AS TODAY: the parity arm reads every given name with every second name of every culture's list,
+  both sexes, with and without a bracket (over 100,000 names), against today's rule: equal. OVER THE BANKED 720 every
+  stored string of every birth, base (a clean worktree at `eff5c5af3e02`) beside this tree: 2,781,362 strings,
+  IDENTICAL. No golden, pin or hash moves by this commit; the veiled epithet's cure prints in none of the 720.
+- THE READERS' TESTS BY NAME, 21 files: 20 whole; `personRenameHeldForms` 1 of 20 red, the same test and assertion as at
+  the base. Gates: ratchet 167, strict domain 1113, lint 0 errors on the changed files.
+
 ## FOR THE CHAIR'S SIGNING
 
-Nothing yet.
+Nothing: unit 3 moves no stored string over the banked 720.
 
 ## FOR THE JOIN
 
@@ -36,7 +79,36 @@ Nothing yet.
 
 ## RESUME PLAN
 
-1. Unit 2, the measure before the maker, by message (no gate unless a STOP).
-2. Unit 3, the reader of a name's parts, red first.
-3. Unit 4, the table, the maker and the town's rule, the Germanic-inspired rows first.
-4. Unit 5, the five others one a commit; unit 6, kin, successor and stand-in, the blend.
+Units 1 to 3 are pushed. Read COMMON, the start file, N-18, N-19 point 8 and N-20 (the chair's word of 08:19 UTC above)
+first. Scratch is lost with the session: remake the births with NAME FORMS MEASURE 1's `tools/nf-cast.mjs` (copy it
+out, fix its root) and the strings diff with a tool of your own (every string of every banked birth by path, base
+beside tip, the base from a clean worktree outside the repository with `node_modules` linked).
+
+1. UNIT 4, THE TABLE, THE MAKER AND THE TOWN'S RULE, the Germanic-inspired rows first. What the measure found:
+   - THE DRAW: `npcGenerator.js :: pickFirst` (line 229) spends two draws of the ambient stream (the given name, the
+     second name; a blend draws its culture once more for each half). Its callers: `generateSingleNPC` (line 93: the
+     cast, `people/representatives.js :: generateRepresentatives`, each card on its own fork `faces.fork(id)`; the
+     coherence seam's mints, `people/castPowers.js` near line 340, each on `mintStream.fork(powerSlug(name))`) and the
+     crisis stand-in (`steps/resolveCrisisCast.js:88`, the ambient stream). Keep the count of draws; take every further
+     choice from a keyed hash of the second draw's value and the card's id. Hand the maker what it reads through
+     `options` (the face's title and house; the power for a mint; the names already drawn: the cast's `cards`, the
+     mints' `cards` and `lateMints`, the stand-in's stored cast).
+   - STANDING, from the title and the house (the report's standings; the land and low crafts list above as data).
+   - A NOBLE HOUSE'S NAME, keyed by its power's name; a collision of two powers resolved at the coherence seam, by the
+     powers' order (N-20 point 6).
+   - THE ONE NAME ALONE, its weights by tier, its guard (data above) and its condition (no earlier card of the town bears
+     that given name).
+   - NO WHOLE NAME TWICE AT THE DRAW: a second pick within the form's pool, keyed by the card's id; the stand-in and the
+     mints held to it; `npcDisplayNames.js` stays as it is.
+   - The table's three columns of N-20 point 7 from its first row.
+   - THE READERS THE FORMS WILL REACH, to prove red first by the guarantee (N-20 point 2) before the rows are offered:
+     `traditions/traditionDescription.js :: holdsAName` (a particle or a mark word is a held word: more refusals);
+     `npc/rosterFrame.js:38-44` (plain substring masking: one name alone inside words); `npcData.js:2378` ("still calls
+     X by surname": wrong on one name alone and on a father's form); the tie and goal composers (`secondMentions`) and
+     the crisis secrets (`qualifiedPossessives`), whose later mention now follows the reader.
+   - WHAT MOVES: the generator golden master, the goal hashes, the dossier prose manifest and the pins of (1f): name each
+     red by file with its count, old beside new for ten people a tier, FOR THE CHAIR'S SIGNING; take none again.
+   - The Germanic-inspired authored words (about 70 trade names, the seats' and origins' rule) go to the chair in one
+     table with the push, each searched for a modern derogatory sense first, and STATE says how.
+2. UNIT 5, the five others one a commit (Norse, Celtic, Slavic, Latin, Greek), as the report and N-18 point 5 word them.
+3. UNIT 6, kin (NF-5), the successor and the stand-in (NF-6), the blend (NF-7), each a commit.
