@@ -76,13 +76,39 @@ bare line; the houses' supplyLineWord differs from f2's tip by those two anchors
 of N-56 point 3 (d) no longer conflict. Test files are none of the kinds (a) to (c): the two merges wait for a resolution
 worded by the chair.
 
-## THE RUNS
+## THE RUNS (on `64be8dc12a`, the joined tree after merge 5; begun 17:35 UTC)
 
-Not begun (after merge 1's push and classing).
+Each run through `scripts/gate-tail.sh` to its own log, one heavy run at a time.
+
+| run | base | joined | reds the joined tree ADDS, classed |
+|---|---|---|---|
+| `npm run build` | exit 0 | exit 0 | |
+| `VERIFY_DIST=1` on `tests/build` (74 files) | 6 red: engineBundleReplay 3, engineServiceCore 1, engineServiceStoreParity 4, generationWorkerLazy 1, tableClerkLazy 1, vendorPdfLazy 4 (the three first-paint budgets and the engine chunk's size) | 7 red: the base's six, the same arms, and | `vendorPdfLazy` ONE ARM MORE, the goods roster: `src/domain/supply/supplyTownInputs.js` is a goods consumer absent from the roster in `src/domain/goods.schema.js`: THE SUPPLY ACCOUNT'S (its file; not named by any record read). `landingFixtureFreshness` 2: the landing page's fixture is a town the engine no longer generates at seed lf-033: THE TRUNK'S ENGINE STEP ("For the joiner" row 31: every frozen town taken again after it), held for the one signing |
+| the directories | later in this table | | |
 
 ## THE FIGURES MOVED
 
-Not yet read.
+FIRST PAINT, by `tests/build/vendorPdfLazy.test.js`'s own three functions (the entry chunk, its static closure, gzip 9 and
+Brotli 11), copied into a scratch tool outside the repository and run on each tree's fresh `npm run build`:
+
+| tree | raw | gzip | Brotli |
+|---|---|---|---|
+| the base `cdd43784ba` (already over the three budgets 1,175,492 / 373,999 / 313,994) | 1,222,187 | 390,994 | 327,660 |
+| f2's tip `9d2ea580ea` | 1,222,306 | 391,054 | 327,931 |
+| the trunk `c96026e7cf` | 1,428,452 | 449,080 | 372,168 |
+| merge 2's tree `0b46e97624` | 1,428,571 | 449,091 | 372,265 |
+| THE JOINED TREE `64be8dc12a` | 1,428,774 | 449,142 | 372,281 |
+| MOVED, base to joined | +206,587 | +58,148 | +44,621 |
+
+THE CAUSE, read in the built chunks: of the eight first-paint chunks only `data` grows, 165,456 to 370,711 bytes; strings
+of `src/data/supplyGoods.js` and `src/data/supplyRecipes.js` stand in it at merge 2 and not at the base. The supply
+tables, which nothing under `src` read on the supply lanes, are read on the trunk by `src/domain/supply/` (the account,
+the laws, `depositWithholding.js`, `supplyTownInputs.js`), and the build places every `src/data` module in the eager
+`data` chunk. THE TRUNK'S (the supply lanes' tables with the engine step's readers). FOR THE OWNER'S SIGNING, nothing
+recorded again. The look's f2 moves first paint by +119 raw; the Create page's by +203.
+
+LIGHTING CENSUS (the estate's file count, `sovereigntyLightingContract.walker`, pinned 3,996): 4,187 at the base, 4,212 at
+the trunk, 4,221 at merge 2, 4,226 joined.
 
 ## FOR THE OWNER
 
