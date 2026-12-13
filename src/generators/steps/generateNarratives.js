@@ -89,7 +89,7 @@ registerStep('generateNarratives', {
   // potential is useful context, but it cannot stand in for a resource that this
   // settlement never rolled or has already exhausted.
   const economicViability = generateEconomicViability(
-    { tier, population, institutions, economicState, config: { ...effectiveConfig } },
+    { tier, population, institutions, economicState, config: { ...effectiveConfig }, stapleWithheld: ctx._stapleWithheld || [] }, // STAPLE BUILD 8, K1 (N-33 point 2 (b)): the rows the staple withheld, as the draw gave them
     terrainT, availableResources
   );
   // The origin rung's variant selection is draw-free and keyed on the pipeline seed,

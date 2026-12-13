@@ -138,7 +138,7 @@ export { offersFoodSurplus, isFoodSurplusGood, goodsHeldByFoodRecord } from '../
 // the single source of truth here so the viability foodBalance can never contradict
 // the economics model on the deficit sign (generators-domain-4). Optional: a direct
 // caller without it gets the legacy local model, byte-identical.
-export const deriveFoodBalanceAnalysis = (population, terrain, institutions, config, foodSecurity = null) => {
+export const deriveFoodBalanceAnalysis = (population, terrain, institutions, config, foodSecurity = null, stapleWithheld = []) => { // STAPLE BUILD 8, K1: `stapleWithheld`, the rows the staple withheld, read by the mill check alone
   const issues = [];
   const warnings = [];
   const plotHooks = [];
@@ -560,7 +560,7 @@ export const deriveFoodBalanceAnalysis = (population, terrain, institutions, con
   }
 
   // Mill check for towns
-  const hasMill = instNames.some((n) => n.includes('mill') || n === 'miller');
+  const hasMill = [...instNames, ...nativeSemanticNames(stapleWithheld).map((name) => name.toLowerCase())].some((n) => n.includes('mill') || n === 'miller'); // STAPLE BUILD 8, K1 (N-33 point 2 (b)): THE WARNING AND ITS FIX DO NOT COME WHERE THE STAPLE WITHHOLDS THE MILL (a place that lives on maize grinds it at home; one that lives on a substitute needs no mill)
   // A tier read, not a headcount (FOOD-2: the arithmetic holds under any population scale).
   if ((config?.tier || config?.settType) === 'town' && !hasMill) {
     warnings.push({

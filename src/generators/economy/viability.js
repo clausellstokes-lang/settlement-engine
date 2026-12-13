@@ -467,7 +467,7 @@ export const generateEconomicViability = (settlement, terrainType = null, nearby
   const suggestions = [];
   const plotHooks = [];
 
-  const { population, institutions: insts, config, economicState } = settlement;
+  const { population, institutions: insts, config, economicState, stapleWithheld } = settlement; // STAPLE BUILD 8, K1: `stapleWithheld`, the rows the staple withheld (generateNarratives.js)
   const tier = settlement.tier || config?.tier || config?.settType || 'village';
   const cfg = { ...(config || {}), tier };
   const terrain = terrainType ? TERRAIN_DATA[terrainType] : null;
@@ -475,7 +475,7 @@ export const generateEconomicViability = (settlement, terrainType = null, nearby
   // Food/supply viability. Thread the canonical economicState.foodSecurity so the
   // viability foodBalance is a VIEW of the single-writer food model, not a second
   // independent derivation that can disagree on the deficit sign (generators-domain-4).
-  const foodAnalysis = deriveFoodBalanceAnalysis(population, terrain, insts, cfg, economicState?.foodSecurity || null);
+  const foodAnalysis = deriveFoodBalanceAnalysis(population, terrain, insts, cfg, economicState?.foodSecurity || null, stapleWithheld || []);
   issues.push(...foodAnalysis.issues);
   warnings.push(...foodAnalysis.warnings);
   plotHooks.push(...foodAnalysis.plotHooks);

@@ -1,3 +1,54 @@
+# STAPLE BUILD 8
+
+git rev-parse HEAD at seating: 36259b3661a657ab26b1bccc259ce89345b03d94
+
+## SEATING
+
+- Seat: STAPLE BUILD 8, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), successor of STAPLE
+  BUILD 7 on this lane, seated on 2026-12-13 (its start file written 11:28 UTC; N-33 point 2 (l)).
+- Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-STAPLE-BUILD-8.txt` on the record at `77bc57e34e`, sha256
+  `4b241349eb61405624a27eab5c148b30ded15f2943f47702ff2fa73ac3eb2d62`, matched; with `COMMON-NINETEENTH.md`,
+  `START-STAPLE-BUILD-7.txt`, N-33 point 2, N-32 point 3, N-30 point 4, N-29 point 9 (a) and N-26 point 2.
+- The tip read by name at seating: `36259b3661`, equal letter for letter; the checkout deepened.
+
+## THE BASE (STEP 1, 12:01 UTC)
+
+- `npm ci` exit 0. Push gates at `36259b3661`, each exit 0: type ratchet 167 (ceiling 167), strict domain 1113 (ceiling
+  1113), lint 0 errors (40 warnings); equal to STAPLE BUILD 7's.
+- THE NAMED TESTS (126 files, STAPLE BUILD 7's list): 1717 passed, 32 failed, 33 skipped. The reds by name, equal to
+  STAPLE BUILD 7's: `writerReach.walker` 9, `proseWiringCensus.walker` 9, `tuningRegister.walker` 3, `proseNumerics` 3,
+  `voiceMechanics` 2, `generatorGoldenMaster` 1, `vendorPdfLazy` 1, `worldFactRederive` A7 1, `bar3Defecon2Lines` 1,
+  `foodExports` 1, `presumedThings.walker` 1 (13 lines). Green: `stapleMillBakersByBread`, `stapleWithheldKeepsDraws`,
+  `stapleForcedRowStands`, `stapleWithheldTraceLine`, `fortuneLawFortune`, `viabilityTruePage`.
+- Unit 4's measure run again at the base over the 324 (`tools/u7-page-reads.mjs`): its kinds and counts as measured.
+- Sent to the chair at 12:01 UTC.
+
+## UNIT 5, K1: THE TOWN'S MILL WARNING DOES NOT COME WHERE THE STAPLE WITHHOLDS THE MILL (N-33 point 2 (b)): BUILT (`U8-UNIT5-PROOF.md`)
+
+- THE CURE: the narratives step hands the viability `ctx._stapleWithheld`; the food balance's mill check for towns reads
+  those rows beside the roster (`deriveFoodBalanceAnalysis`'s last argument, read by the mill check alone). Five lines in
+  three files, each changed in place: `steps/generateNarratives.js` (the literal handed to `generateEconomicViability`),
+  `economy/viability.js` (its destructure and its call), `economy/foodBalance.js` (the signature and `hasMill`).
+- RED FIRST: `tests/generators/stapleWithheldPageReads.test.js` red 4 of 4 at `36259b3661`, green 4 of 4; two plants red
+  (3, 4), each file restored with sha256 equal.
+- THE PROOF over the 1,245 beside the base: 9 births move (every town with no mill on its roster), by one cause, the
+  warning and its fix gone; the food record 0, the roster 0; 4 golden towns, all among the third cut's 49.
+- THE NAMED TESTS (127 files, the new one added): 1721 passed, 32 failed, 33 skipped; the reds equal by name to THE BASE.
+  `presumedThings.walker` 12 lines (13 at the base): its one substantive line, "Add Mill ...", is gone (N-26 point 2 (d)).
+  Its twelve others stand red, as tabled.
+
+## RESUME PLAN (STAPLE BUILD 8, kept current at each push)
+
+A successor starts here alone: COMMON, its start file on the record, this section, and STAPLE BUILD 7's RESUME PLAN below
+(its points 3 to 5: set-up, the tree that withdraws nothing, the tools). The named tests are 127 files: STAPLE BUILD 7's
+126 and `stapleWithheldPageReads`.
+0. DONE AND PUSHED: the base; K1.
+1. NEXT, N-33 point 2 (l): K2, K7 and K9 at once, each red first, a commit of its own with a plant, the proof by cause
+   added to `U8-UNIT5-PROOF.md`; then ONE TABLE for K3 with K4, K5, K6 and K8 (a document; its message ends the turn);
+   K10's and K11's conditions read and said; the goldens once; the engine's lane only at the chair's word; the huller.
+
+---
+
 # STAPLE BUILD 7
 
 git rev-parse HEAD at seating: 405b1c22f88abf2e9da6ef813b975fd192be33f1
