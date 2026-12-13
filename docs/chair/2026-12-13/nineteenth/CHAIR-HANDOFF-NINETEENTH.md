@@ -3406,3 +3406,111 @@ They stand until an entry here rules otherwise.
     unit 2 with the mill; the names' builder's walkers' table; the veil's proofs' figures; the engine's (a3) and the
     table of point 7 (f); the cultures' builder's widened unit and its successor's brief; the check's Arabic-,
     Mesoamerican- and Steppe-inspired rows.
+
+- **N-30 TWO BUILDERS SEATED; THE FINGERPRINT SIGNED AND ITS SHAPE BUMPED; THE WALKERS' AMENDMENT SIGNED; A REQUIRED
+  ROW THAT A MAKER'S TOGGLE REQUIRES STANDS; THE MESOAMERICAN-INSPIRED CHECK'S ROWS RULED; THE REASON OF N-28 POINT 5
+  (b) CORRECTED (written 10:45 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS. Push 28 put N-29 and the two builders' start files on the remote at 10:40 UTC
+    (`19a2e2413ee9`).
+    - (a) SEATED at 10:41 UTC, each by pointer. NAME FORMS BUILD 3, `session_01FbPLbd7M5FApCnusFNLYgS`, on
+      `lane/name-forms-build-2026-12-13` at `85f0a72e2345`; its start file's sha256 on the record is
+      `3cb48bfac68edc814463f0a15887152f137972695bb63b2896cf04ecfa041f53`. NAMES ROWS BUILD 2,
+      `session_01FbPLbcdAfhZmwQWaNnrUUH`, on `lane/names-rows-2026-12-13` at `b0c6add53e44`; its start file's sha256
+      is `e38e441b4b238bcb4700c4b62f6f19f09939ab4889302d3ce1e1d0e502f6d17b`.
+    - (b) THE ROWS' SEAT'S SEATING MESSAGE CARRIES ONE POINT MORE THAN ITS START FILE, of which this is the record:
+      the walkers' amendment (point 3) reads a twin's house by the group header above the twin in the lines' file, and
+      the test of N-29 point 3 (c) takes each twin's house from that same header and proves the header true; by the
+      names' builder's message, two South-Asian-inspired twins also rewrite text that is not their house's ("Last
+      rites of the poor", "Registration of members", each in service names of three other files), and the test's
+      red-first arm names them beside "the lord" and "the lord's"; the seat merges the names' lane one way only when
+      the chair says the amendment has landed.
+    - (c) EIGHT RUN: the builders STAPLE BUILD 7, SERVER-VEIL 24, NAMES BUILD 3, SOUTH ASIAN BUILD 4, ENGINE STEP 10,
+      NAME FORMS BUILD 3 and NAMES ROWS BUILD 2; the reader HOUSE NAMES CHECK 1. NAME FORMS CHECK 2 waits as N-29
+      point 1 (d) has it.
+    - (d) BRIEFED BY THIS ENTRY, seated at its predecessor's close: ENGINE STEP 11
+      (`prompts/START-ENGINE-STEP-11.txt`), by pointer: the five producers' table first.
+  - 2. THE ENGINE'S (a3), THE FINGERPRINT, SIGNED ON ITS MEASURE (ENGINE STEP 10, `47ee787027`, documents and an inert
+    draft; the draft and the door it calls read whole by the chair; given to the seat by message at 10:40 UTC, of
+    which this is the record).
+    - (a) WHAT IT IS: the research fingerprint's list of the goods a town trades is read through the goods' door, as
+      every other reader of a trade list reads it. Each good an entry names is copied once, by its id; an entry no
+      table knows is counted and never copied.
+    - (b) THE FIGURE, SIGNED, over the 720, the tip beside the draft: 678 fingerprints move, inside the economy's
+      block alone; the entries counted for want of an id fall, exports 1,933 to 18 and imports 1,434 to 571; 15 ids
+      leave and 69 join, none outside the goods' table or the catalogue. What it sets right, by the seat's table:
+      "Sacred wood" was read as fuel, "Paper materials" as stone, "Precious metals" as iron, "Medicinal herbs" as
+      medical services.
+    - (c) WHO READS IT: the research capture alone, under research consent. Nothing in the product reads it back. No
+      golden and no stored figure holds a fingerprint; no holder moves. By the seat, an earlier census of this lane
+      overstated the reach: the reduced, the regional and the pulse fingerprints carry no trade list.
+    - (d) NO USER'S TEXT IS COPIED: the door gives an id only for a key of the goods' table or for a catalogue id, as
+      the chair read it in `src/domain/supply/listEntryGoods.js`; the seat's tool found none outside them over the
+      720.
+    - (e) BUILT AS DRAFTED, red first with a plant, a commit of its own. THE SHAPE IS BUMPED, 2 TO 3, by the file's
+      own rule, that the cause which changes the shape bumps it: the vocabulary of the ids changes, and a research row
+      must tell the old from the new. The constant and its pin in `tests/lib/structuralFingerprint.test.js` move
+      together, SIGNED, in a commit of their own with a dated note. A third thing that holds the shape is a STOP.
+    - (f) NAMED FOR THE OWNER, NOT BUILT: a comment says the payload is clamped again on the hosted side. No clamp of
+      the trade ids is in the tree, so whether the hosted side keeps an id of a good's own key is not traced. Nothing
+      under `supabase` is touched.
+    - (g) THE SEAT CLOSES AFTER IT, as it proposed; its RESUME PLAN names N-29 point 7 (d) to (g) first.
+  - 3. THE WALKERS' AMENDMENT, SIGNED AS DRAFTED (NAMES BUILD 3, `9f8fe396a946`, documents alone; its `AMENDMENT.diff`
+    read whole by the chair; given by message at 10:40 UTC).
+    - (a) WHAT IT IS, test-side only: a shared module reads the house of a line of the names' three files, by the
+      table's key, by the group header above a twin, or by the stored title of a face; each walker then reads such a
+      line as bound to that house. A thing the house's stored name names is answered where the line prints; a size
+      word meets the band of that house's own shelves; another house's thing, a line under no house the catalogue
+      knows, and a line in any other file are read as today. The registers are untouched and take no new row.
+    - (b) THE FIGURE: on the rows' lane the two waiting rows read 1 and 1 without it, 0 and 0 with it; every row of
+      the five with the water twins reads 8 and 3 without it, 1 and 0 with it; the planted arms 18 of 18 and 45 of 45;
+      the new arms on the unamended books 2 red.
+    - (c) WITHOUT THE GUARD the seat named: a twin's reach is the rows' lane's test (N-29 point 3 (c)).
+    - (d) THE ONE ROW LEFT, the Mesoamerican-inspired "Major priests' schools", WAITS BY NAME: its stored name names
+      nothing the books know, so its priests are unanswered. Nothing is added to a vocabulary or a register for it;
+      the seat says in one line what the books would have to know.
+    - (e) BUILT in a commit of its own with a dated note; then that seat's unit 2 goes on. When it is on the names'
+      lane the chair tells the rows' seat to merge.
+  - 4. THE STAPLE (STAPLE BUILD 7, `42d8bb4c2809`; the one guard, its test and its proof read by the chair; ruled by
+    message at 10:41 UTC).
+    - (a) UNIT 2 ACCEPTED: in the roster step's withdrawal a row whose source is the maker's toggle or the maker's own
+      stands. Red first 5 of 5, green 5 of 5, two plants red and taken out. Over the 1,245 births the whole stored
+      record moves in none, so nothing is signed.
+    - (b) EVERY SOURCE A WITHDRAWN ROW BEARS, over the 1,245 (324 births, 362 rows): a mill row the tier requires,
+      284; the Bakers by a draw, 74; the Bakers by the cascade's draw, 4. None bears a repair's, a nearby resource's,
+      a toggle's or a maker's own. RULED: nothing further is built on it.
+    - (c) A REQUIRED ROW THAT A MAKER'S TOGGLE REQUIRES STANDS (N-29 point 9 (a)). The withdrawal reads the toggle
+      where the source reads required; a toggle that only allows a row requires nothing and changes nothing. Red first
+      on the seat's two births, a plant, the whole record over the 1,245 beside the base. A commit of its own. WHY: a
+      maker who turns a mill on and finds none has been overruled in silence; the maker's word outranks the staple's.
+  - 5. THE HOUSES' NAMES, THE MESOAMERICAN-INSPIRED BY THE CHECK (HOUSE NAMES CHECK 1; closed at `d26acb9fde93`: 63
+    names read, 23 stand, 35 stand thin, 3 do not stand, 2 not found; ruled by message at 10:42 UTC).
+    - (a) "Agave-wine house" and its face "the agave-wine seller": the check finds no house of drink in that world
+      before the conquest; the drink stands, the house is NOCOUNTER in kind. THE NAME STANDS AS A PLAIN NAME: the
+      house stands in the town whatever it is called, and its stored name would name a drink that world never had. It
+      joins the owner's question of N-18 point 4 on houses a world never had. "The agave-wine maker" is not contested.
+    - (b) THE FACE "the horse-coper" DOES NOT STAND there: the word is a dialect's for a horse dealer, often a
+      dishonest one, and that world had no horse. THE FACE PRINTS "the pack-animal trader", its house's own plain
+      word. PROPOSED BY THE CHAIR FROM MEMORY, NOT SEARCHED AND NOT BUILT, for the check to read: that world's
+      carriers were porters, so the house's counterpart is a hirer of porters ("Porters' hall", "the porters'
+      master"), built as a row with its lines if it stands.
+    - (c) NOT FOUND, LEFT AS PLAIN NAMES, thin: "Council house" and "Great council house". THIN, by the check, and
+      left: "Mercenary hall" and "Great burial grounds" are NOCOUNTER in kind there, and join the same question of the
+      owner's.
+    - (d) THE ARABIC-INSPIRED COUNT, by the check (`f7990a85afe8`): 54 names read, 18 stand, 32 stand thin, 2 do not
+      stand (N-29 point 6), 2 not found. Two cells of N-29 point 6 are the chair's own words and are with the check to
+      read: "the town head", "the lord of the city".
+  - 6. THE REASON OF N-28 POINT 5 (b) WAS BADLY WORDED AND IS CORRECTED (rule 18), on the check's judgement. It said
+    "Black market" stands because it names a market every age had; that fits "Red light district" too, which N-25
+    point 7 took out, so it does not tell the two apart. WHAT TELLS THEM APART: "black market" is the genre's own
+    word, in every such game's books, and a player reads it without a start; "red light district" is read as a modern
+    city's. A judgement of the ear. The outcome stands, and is THE OWNER'S TO MOVE either way.
+  - 7. THE CHAIR'S OWN SLIP IN RECORDING N-29, set right before the commit: the stamp's time was read by a pattern
+    that the wrapped title broke, and the placeholders in the scratch copies were blanked; they were set to the
+    wrapped files' own time, 10:36 UTC, and a second wrap of the scratch copies equals the committed files byte for
+    byte. The stamp is now read from the wrap's own line.
+  - 8. THE OWNER IS SHOWN, in the chat at 10:43 UTC, with no question: the two cultures' built names old beside new,
+    as a file; the seats and the meter; the Greek-inspired ruling and the chair's earlier blend, wrong by the check;
+    the three corrections of N-29 and point 6; the Arabic- and the Mesoamerican-inspired cells; the tie line; the
+    engine's landing, its four reds that wait for his rebank, the five producers and the fingerprint with its one
+    named thing of his; the old words.
+  - 9. OWED: as N-29 point 11, less what this entry does.
