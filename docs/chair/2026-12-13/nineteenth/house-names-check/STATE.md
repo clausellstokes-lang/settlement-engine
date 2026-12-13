@@ -55,22 +55,27 @@ changes no source and no test and rules no name: it finds, the chair rules, the 
 - ARABIC, CLOSED (written 10:29 UTC, the second turn): 54 names read; STANDS 18, STANDS THIN 32, DOES NOT STAND 2,
   NOT FOUND 2; 240 houses and 168 faces that print as today not read. 53 searches, through helpers of a lighter model
   (N-28 point 1 (c)). SENT TO THE CHAIR at about 10:29 UTC: "Mayor and notables" and the face "the first citizen" do
-  not stand; "Emir's overseer" and "Emir's steward" not found.
+  not stand; "Emir's overseer" and "Emir's steward" not found. PUSHED at `f7990a85afe8` (landed 10:33 UTC; the hook's
+  three gates exited 0).
+- MESOAMERICAN, CLOSED (written 10:37 UTC, the second turn): 63 names read; STANDS 23, STANDS THIN 35, DOES NOT STAND
+  3, NOT FOUND 2; 236 houses and 163 faces that print as today not read. 54 searches, through helpers of a lighter
+  model. SENT TO THE CHAIR: the face "the horse-coper" (as today) does not stand (about 10:33 UTC); "Agave-wine house"
+  and its face "the agave-wine seller" do not stand (about 10:37 UTC); "Council house" and "Great council house" not
+  found (in the close's message).
 
 ## NOT DONE
 
-- mesoamerican and steppe (tables on this branch's base, in `house-names-measure-3/`), then the six (germanic,
-  latin, norse, celtic, slavic, greek) as the line reaches.
+- steppe (its table on this branch's base, in `house-names-measure-3/`), then the six (germanic, latin, norse,
+  celtic, slavic, greek) as the line reaches.
 
 ## RESUME PLAN
 
 1. Fetch the record (`git fetch --depth 1 origin lane/chair-2026-11-08`) and read the chair's entries after N-28
    that name this seat or the houses' names. A ruling there is built before anything below.
-2. The Mesoamerican-inspired: list its NEW and RULED cells that print anew (`TABLE-2.tsv` of `house-names-measure-3/`
-   on this branch, culture `mesoamerican`), with N-20 point 11 (a), (c) and (d), N-25 point 7 and N-28 point 5
-   applied; ask each family twice through helpers, at most about 60 searches; write its rows; push. Then the
-   Steppe-inspired the same way, with N-20 points 5 and 11 (j).
-3. Plan by the limit: at most 200 searches a turn, helpers counted (the second turn has used 53 by 10:29 UTC).
+2. The Steppe-inspired: list its NEW and RULED cells that print anew (`TABLE-2.tsv` of `house-names-measure-3/` on
+   this branch, culture `steppe`), with N-20 points 5 and 11 (j) and N-25 point 7 applied; ask each family twice
+   through helpers, at most about 55 searches; write its rows; push.
+3. Plan by the limit: at most 200 searches a turn, helpers counted (the second turn has used 107 by 10:37 UTC).
    Before the limit, push what is closed and end the turn with a message to this session a minute or two ahead
    (`send_later`).
 4. Read in every later culture: "the first citizen" (its house's cell decides: NOCOUNTER, or SAME as in the
