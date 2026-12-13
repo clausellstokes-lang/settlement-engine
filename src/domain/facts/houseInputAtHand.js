@@ -38,6 +38,7 @@ import { institutionHasAnyTag } from '../../lib/entities.js';
 import { nativeSemanticNames } from '../content/customContentSemanticAuthority.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { canonStressors } from '../canonicalAccessors.js'; // EG1: the war read import-free of the lazily pinned crisisKind.js
+import { entryMeetsName, listHoldsGoodsOf } from '../supply/listEntryGoods.js';
 import { institutionMatchesKeyword } from '../institutions/institutionCategory.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { resourceShortageImport } from '../resourceSemantics.js';
@@ -153,6 +154,14 @@ const holds = (text, word) => text.includes(norm(word)) || text.includes(norm(`$
 const sing = (x) => x.replace(/([a-z]{3,}[^su\s])s(?= )/g, '$1');
 /** @param {string} a @param {string} b @returns {boolean} one names the other whole ("Iron ore (mines exhausted)" and "iron ore") */
 const wholeTokens = (a, b) => { const x = sing(norm(a)), y = sing(norm(b)); return x.trim() !== '' && y.trim() !== '' && (x.includes(y) || y.includes(x)); };
+/**
+ * Whether an import brings a good of this name (ENGINE STEP 15, (b); ENGINE STEP 5's start file item 2 (b); the chair's ruling
+ * of 20:15 UTC on 2026-12-13, N-78 point 5, the reading (ii)): READ THROUGH THE GOODS' TABLE FIRST, A KEY THAT MEETS COUNTS
+ * (`listEntryGoods.js :: entryMeetsName`); WHERE NONE MEETS, THE WORDS DECIDE AS BEFORE (a worked import meets no raw need;
+ * the name whole in the import). No feed the words gave is lost.
+ * @param {string} imp an import as written @param {string} name @returns {boolean}
+ */
+const importBrings = (imp, name) => entryMeetsName(imp, name) === true || (!WORKED_GOOD.test(imp.replace(/\([^)]*\)/g, ' ')) && wholeTokens(imp, name));
 
 /**
  * Whether the record's own need list (the terrain's critical imports, `resourceAnalysis.imports.critical`: the goods the land
@@ -263,11 +272,11 @@ function inputAtHandCore(record, chainKey, house, chain) {
   const runsOnBought = Object.prototype.hasOwnProperty.call(RUNS_ON_BOUGHT, idOfHouse(/** @type {{ name?: unknown }} */ (house)));
   const fed = sourceHouse && !runsOnBought && gapSaysMissing(record, house) ? imports.filter((imp) => !BUYER_IMPORT_WORDS.has(imp)) : imports;
   const bought = boughtNamesOf(chainKey, /** @type {string[]} */ (names), house);
-  if (fed.some((imp) => !WORKED_GOOD.test(imp.replace(/\([^)]*\)/g, ' ')) && bought.some((n) => wholeTokens(imp, n)))) return 'imported';
+  if (fed.some((imp) => bought.some((n) => importBrings(imp, n)))) return 'imported';
   // BIRTH-3 (AMENDMENT 1 (2)): ONE GOOD, BOUGHT UNDER EITHER WORD: the trade's catalog holds the hides and the beasts one good
   // ("Raw hides and animal products" is an alias of livestock, `goodsCatalog.js`), and the birth writes no second word of it
   const oneGood = Object.prototype.hasOwnProperty.call(ONE_GOOD_BOUGHT, chainKey) ? ONE_GOOD_BOUGHT[chainKey] : [];
-  if (oneGood.length && fed.some((imp) => !WORKED_GOOD.test(imp.replace(/\([^)]*\)/g, ' ')) && oneGood.some((n) => wholeTokens(imp, n)))) return 'imported';
+  if (oneGood.length && fed.some((imp) => oneGood.some((n) => importBrings(imp, n)))) return 'imported';
   const food = es.foodSecurity?.foodRecord;
   if (spec?.food && arr(food?.foodSources).some((x) => spec.food?.includes(str(x)))) return 'imported';
   if (spec?.staple && (Number(food?.normalImportPct) > 0 || Number(es.foodSecurity?.importPct) > 0)) return 'imported';
@@ -360,7 +369,7 @@ function spentGroundReading(settlement) {
     // import that brings the ground's yield by its own name ("Medicinal herbs" feeds the apothecary on spent foraging
     // grounds: the birth writes no second herb import beside it, `resourceGenerator.js :: importsBroughtAtBirth`)
     const allSpent = own.every((c) => spent.has(/** @type {string} */ (c.resourceKey)) && c.status !== 'magically_sustained'
-      && (works || (!imports.has(String(resourceShortageImport(/** @type {string} */ (c.resourceKey)) ?? ''))
+      && (works || (!shortageImported([...imports], String(resourceShortageImport(/** @type {string} */ (c.resourceKey)) ?? ''))
         && !yieldImported([...imports], /** @type {string} */ (c.resourceKey)))));
     if (!allSpent) continue;
     const key = /** @type {string} */ (own[0].resourceKey);
@@ -387,7 +396,18 @@ function spentGroundReading(settlement) {
  */
 function yieldImported(imports, key) {
   const good = Object.prototype.hasOwnProperty.call(SPENT_GROUND_YIELD, key) ? SPENT_GROUND_YIELD[key] : '';
-  return !!good && imports.some((imp) => !WORKED_GOOD.test(imp.replace(/\([^)]*\)/g, ' ')) && wholeTokens(imp.replace(/\([^)]*\)/g, ' '), good));
+  return !!good && imports.some((imp) => entryMeetsName(imp, good) === true || (!WORKED_GOOD.test(imp.replace(/\([^)]*\)/g, ' ')) && wholeTokens(imp.replace(/\([^)]*\)/g, ' '), good)));
+}
+
+/**
+ * Whether the imports hold a ground's shortage import (ENGINE STEP 15, (b); N-78 point 5): the word letter for letter, or the
+ * imports holding EVERY good the word names, by key (`listEntryGoods.js :: listHoldsGoodsOf`): one good of a word of several
+ * is not the word ("Medicinal herbs" is not "Reeds, peat, and marsh herbs").
+ * @param {ReadonlyArray<string>} imports @param {string} word
+ */
+function shortageImported(imports, word) {
+  if (!word) return false;
+  return imports.includes(word) || listHoldsGoodsOf(imports, word) === true;
 }
 
 /**
@@ -623,7 +643,7 @@ const SPENT_READ_HELD = Object.freeze(['sawmill', 'sawmill_commercial', 'smelter
 function importsBring(record, key) {
   const spec = CHAIN_INPUTS[key], raw = CHAIN_RAW_INPUT[key] ?? '';
   const names = boughtNamesOf(key, /** @type {string[]} */ ([raw, spec?.raw, spec?.noun, ...terrainSynonymsFor(raw)].filter((x) => typeof x === 'string' && x !== '')));
-  return arr(record?.economicState?.primaryImports).map(str).some((imp) => !WORKED_GOOD.test(imp.replace(/\([^)]*\)/g, ' ')) && names.some((n) => wholeTokens(imp, n)));
+  return arr(record?.economicState?.primaryImports).map(str).some((imp) => names.some((n) => importBrings(imp, n)));
 }
 
 /**

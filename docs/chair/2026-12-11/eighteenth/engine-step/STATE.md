@@ -1,3 +1,60 @@
+# ENGINE STEP 16
+
+`git rev-parse HEAD` at seating: `5981d8dc8eaed396634476d3900cd96333984f06`, equal to the expected tip letter for letter (the checkout stood on the lane, clean, shallow: deepened first).
+
+A builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the engine step's sixteenth sitting, seated at 21:13 UTC in SIGNIN 18's place (N-89) on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-16.txt` on the record (its sha256 `75764568...d92e75` equal to the seating message's; its first paragraph ends "written 21:03 UTC on 2026-12-13)"), read with `COMMON-NINETEENTH.md`, `prompts/START-ENGINE-STEP-15.txt`, ENGINE STEP 5's start file item 2, N-76 point 4, N-77 points 1 and 2 (THE RELEASE BAR), N-78 point 5, N-87 and N-89, the record at `49b861607417` and again at `2524256eb420` (none newer than the seating rules this lane's units). ENGINE STEP 15's section read whole. The seating message is held. Every time below is from `date -u`, on 2026-12-13.
+
+## THE BASE (sent to the chair at 21:40 UTC; it asked nothing)
+
+| Item | Read |
+|---|---|
+| Lane by name | `5981d8dc8eae`, clean; `npm ci` exit 0 |
+| The three push gates | ratchet 167 (167); strict 1113 (1113); lint 0 errors (40 warnings) |
+| The 26 files, one run | 1,136 passed, 9 failed: writerReach 4, observedShapeReaders 5 |
+| THE FORM md5 | writerReach `b0c6d910...`; observedShapeReaders `926ae756...`: both equal |
+| writerReach by the report door | exit 0; judged 12,858, LIT 710, LIT-NAME 10,729, DARK 1,419 (reviewable 393) |
+| The 50 holder test files | 973 passed, 8 failed: the holders' 8 by title (md5 of the sorted titles `865d670a...`) |
+| The four price-list files, `labelJoins`, the boundary ratchet, `tradeLinks`, the arm `listEntryGoodsKeyed` | 8 files, 105 of 105 |
+
+A NOTE SENT WITH THE BASE (not a STOP): `houseInputAtHand.js` (above `KEY_IMPORT_WORDS`) carries the sixth chair's RULING BR21 in a comment, "RITUAL HERBS ARE NOT AN APOTHECARY'S OR AN ALCHEMIST'S STOCK". N-87 point 1 (b) rules the contrary for C39519 (the goods' table reads "Ritual wood and herbs (ancient grove damaged)" as herbs). The signed patch leaves that comment as it stands; it is not touched unless the chair rules it.
+
+## (b) BY THE READING (ii), AS SIGNED (N-87 point 1): BUILT
+
+THE PATCH (`data/u12-b-ii-build.patch.txt`) applied at the lane's tip clean and read whole with the three files it changes; the arm (`data/u12-b-ii-arm.test.js.txt`) copied to `tests/domain/facts/importsReadKeyed.test.js`.
+
+| Proof | Read |
+|---|---|
+| sha256 against ENGINE STEP 15's table | `houseInputAtHand.js` `2adb4a98...443b4c`; `resourceGenerator.js` `ea9aa717...`; `listEntryGoods.js` `51e02601...`; the arm `3205ed75...`: ALL FOUR EQUAL |
+| THE ARM, red first | the tip 1 of 2 red (the door absent); the build 2 of 2 |
+| PLANT: the shortage word held by a shared good (`imports.some((imp) => entryMeetsName(imp, word) === true)` for `listHoldsGoodsOf`) | red 1 of 2, the reeds case alone; taken out, `houseInputAtHand.js` sha256 `2adb4a98...` equal |
+| THE MEASURE AGAIN (`tools/u12-b-readers.mjs`, the tip beside the build, the 720; `data/u16-b-ii-readers.md`) | `housesShortOf` 0 towns, `housesOnSpentGround` 0, `housesWantingTradeInput` 0, `importsBroughtAtBirth` 0: NO ROW OF THE 720 MOVES, equal to ENGINE STEP 15's table |
+| The 37 test files naming the five readers, tip beside build (the holder as it stood) | tip 620 passed, 9 failed; build 619 passed, 10 failed; THE ONE MOVE `bar7EconTab` C39519, the tip's 9 the build's by title: equal to ENGINE STEP 15's table |
+| THE HOLDER, its own commit with a dated note (N-87 point 1 (b)): the case strikes "Ritual wood and herbs (...)" too | C39519 1 of 1 at the tip and 1 of 1 with the build |
+| `engineCoreLazyEdge`, `factHomesLazy`, `layerBoundaries`, tip beside build | 4 failed, 10 passed on each; the failures' bodies equal by md5 (`c8094948...`): THE BUILD ADDS NO LAZY EDGE |
+| EVERY PUSH on the build's tree | the 26 files 1,136 passed, 9 failed, both md5 equal; the report door equal (judged 12,858, DARK 1,419, reviewable 393); the 50 holder files 973 passed, the 8 by title equal (`865d670a...`); the price files, `labelJoins`, boundary, `tradeLinks`, both arms and `bar7EconTab` whole, 121 of 121 |
+| The three gates | the push's hook |
+
+## FOR THE OWNER'S SIGNING (COMMON point 8; not signed here)
+
+THE FIRST-PAINT CLOSURE RISES WITH (b): `resourceGenerator.js` (a generator, so its domain imports ride eager `engine-core`) now imports `listEntryGoods.js`. Measured by `tests/build/vendorPdfLazy.test.js` (Tier 9.7, `VERIFY_DIST=1`) on a fresh build of each tree:
+
+| Figure | The tip `5981d8dc8eae` | The build | Budget |
+|---|---|---|---|
+| First-paint static closure, raw bytes | 3,676,882 | 3,677,253 (+371) | 1,175,492 |
+| gzip | 1,050,321 | 1,050,413 (+92) | 373,999 |
+| Brotli | 853,131 | 853,226 (+95) | 313,994 |
+| `engine-core` chunk | 344,965 | 345,289 (+324) | |
+
+The three budget cases are red at the tip and at the build alike (the lane's own, the same 4 failures by title, md5 `42ba6d1f...`); the lane's push gates do not read them. The rise is the build's, named for the owner.
+
+## FOR THE JOIN (current at (b)'s push)
+
+Since ENGINE STEP 15's close the product changes in three files: `src/domain/facts/houseInputAtHand.js` (`importBrings`, `shortageImported`; the imports read keyed first, the words after), `src/domain/supply/listEntryGoods.js` (two exports, `entryMeetsName`, `listHoldsGoodsOf`), `src/generators/resourceGenerator.js :: importsBroughtAtBirth` (`bringsGood`, `holds`). Tests: `tests/domain/facts/importsReadKeyed.test.js` added; `tests/components/bar7EconTab.test.jsx` C39519 strikes one more import. ENGINE STEP 15's FOR THE JOIN stands otherwise word for word. A lane that reads the ritual grove's herbs as no herbs, or holds a ground's shortage word by one shared good, reds at the merge, by design.
+
+## NEXT (at (b)'s push)
+
+(c), as ENGINE STEP 15's RESUME PLAN item (2) words it, measured first over the 720, within the bound signed in advance (no row of the 720 and no holder moves).
+
 # ENGINE STEP 15
 
 `git rev-parse HEAD` at seating: `54bad158112574fe36424ab4a807d6a078c2bc18`, equal to the expected tip letter for letter (the checkout stood on the lane, clean, shallow: deepened first).

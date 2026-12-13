@@ -111,6 +111,34 @@ export function goodsOfEntryName(name) {
 }
 
 /**
+ * WHETHER A LIST'S ENTRY NAMES A GOOD, BY KEY (ENGINE STEP 15, (b); ENGINE STEP 5's start file item 2 (b)): where the entry
+ * and the good's name each name goods of the goods' table, true when they share one; null where either names none, and the
+ * caller's own reading of the words stands.
+ * @param {unknown} entry a list's entry as written @param {unknown} name a good's name or a list's word
+ * @returns {boolean | null}
+ */
+export function entryMeetsName(entry, name) {
+  const a = goodsOfEntryName(String(entry ?? ''));
+  if (!a) return null;
+  const b = goodsOfEntryName(String(name ?? ''));
+  if (!b) return null;
+  return a.some((k) => b.includes(k));
+}
+
+/**
+ * WHETHER A LIST ALREADY HOLDS EVERY GOOD A WORD NAMES, BY KEY (ENGINE STEP 15, (b)): null where the word names no good, and
+ * the caller's own reading of the words stands. An entry of the list that names no good holds none.
+ * @param {ReadonlyArray<unknown>} list @param {unknown} word @returns {boolean | null}
+ */
+export function listHoldsGoodsOf(list, word) {
+  const w = goodsOfEntryName(String(word ?? ''));
+  if (!w) return null;
+  const have = new Set();
+  for (const e of list) for (const k of goodsOfEntryName(String(e ?? '')) ?? []) have.add(k);
+  return w.every((k) => have.has(k));
+}
+
+/**
  * The catalogue's goods an entry of a trade list means: one per good it names, keyed, in the order the goods' table
  * resolves them, no id twice; an entry that names no good, as the catalogue reads it today.
  * @param {GoodInput} value @returns {EntryGood[]}
