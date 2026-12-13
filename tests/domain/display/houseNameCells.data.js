@@ -209,7 +209,7 @@ export const HOUSE_NAME_CELLS = Object.freeze({
   'Town council': Object.freeze({ east_asian: N('Council of elders'), south_asian: S, arabic: N('Town notables'), mesoamerican: N('Ward heads\' council'), steppe: N('Clan council') }),
   'City administration': Object.freeze({ east_asian: S, south_asian: S, arabic: W, mesoamerican: S, steppe: S }),
   'Village elder': Object.freeze({ east_asian: S, south_asian: S, arabic: S, mesoamerican: S, steppe: S }),
-  'Mayor and council': Object.freeze({ east_asian: N('Council of ward heads'), south_asian: N('Council of five'), arabic: N('Mayor and notables'), mesoamerican: X, steppe: X }),
+  'Mayor and council': Object.freeze({ east_asian: N('Council of ward heads'), south_asian: N('Council of five'), arabic: N('Town head and notables'), mesoamerican: X, steppe: X }),
   'Guild governance': Object.freeze({ east_asian: X, south_asian: S, arabic: X, mesoamerican: X, steppe: X }),
   'Guild consortium': Object.freeze({ east_asian: X, south_asian: S, arabic: X, mesoamerican: X, steppe: X }),
   'Merchant oligarchy': Object.freeze({ east_asian: S, south_asian: S, arabic: S, mesoamerican: X, steppe: S }),
@@ -324,7 +324,7 @@ export const HOUSE_NAME_CELLS = Object.freeze({
 
 /** The cultures whose NEW and RULED cells wait whole: unit 5 builds them one culture a commit, in the order South-Asian-,
  * East-Asian-, Arabic-, Mesoamerican-, Steppe-inspired (START-NAMES-BUILD-2 step 5 (b)). */
-export const NOT_YET_BUILT = Object.freeze(['arabic', 'mesoamerican', 'steppe']);
+export const NOT_YET_BUILT = Object.freeze(['mesoamerican', 'steppe']);
 
 const LEAF_TEST = "the leaf's test, churchLinesElsewhere.test.js, N-8 point 4 (c): two rows never print one name in one culture (a STOP sent to the chair, 2026-12-13)";
 const CREMATION = "the South Asian cremation rungs: the names' builder's step 6 (START-NAMES-ROWS-BUILD-1 point 5)";
@@ -363,11 +363,18 @@ export const WAITING = Object.freeze({
     'Colosseum/arena': LINES,
   }),
   arabic: Object.freeze({
-    'Alehouse': LEAF_TEST,
-    'Ale house': LEAF_TEST,
-    'Parish churches (2-5)': LEAF_TEST,
-    'Parish churches (10-30)': LEAF_TEST,
-    'Parish churches (50-100+)': LEAF_TEST,
+    'Alehouse': LINES,
+    'Ale house': LINES,
+    'Market square': LINES,
+    'Multiple market squares': LINES,
+    'Coaching inn': LINES,
+    'Burial grounds and charnel house': LINES,
+    'Cathedral (10,000+ only)': LINES,
+    'Great cathedral': LINES,
+    'Mayor and council': LINES,
+    'Bardic college': LINES,
+    'Gladiatorial school': LINES,
+    'Colosseum/arena': LINES,
   }),
   mesoamerican: Object.freeze({
     'Alehouse': LEAF_TEST,
@@ -441,6 +448,33 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Parish churches (2-5)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
     'Parish churches (50-100+)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
   }),
+  arabic: Object.freeze({
+    'International trade center': /\binternational\b/i,
+    'Access to parish church': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish church': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (2-5)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (10-30)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (50-100+)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
+    'Lord\'s reeve': /\breeve\b/i,
+    'Lord\'s steward': /\b(manor authority|noble authority|the noble's will|the manor's|bound village|bound to it)\b/i,
+    'Lord\'s appointee': /\b(noble authority|noble warrant)\b/i,
+    'Noble governor': /\b(royal or ducal appointee|king or duke|noble'?s? fief|the crown or great noble house|noble administration|noble patronage|noble court circles)\b/i,
+    'Town council': /\b(a council of prominent citizens|a loose council of leading citizens|an elected council|council bench|market charter|the charter, rolls, and civic archive)\b/i,
+    'Aqueduct or water system': /\baqueducts?\b/i,
+    'Advanced water infrastructure': /\b(aqueducts|standpipes)\b/i,
+    'Town hall': /\bbefore a magistrate\b/i,
+    'City hall': /\b(lower magistrates|impressive civic building)\b/i,
+    'Courthouse': /\b(borough court|the borough's court)\b/i,
+    'Multiple courthouses': /\b(ecclesiastical|for the church)\b/i,
+    'Multiple court buildings': /\b(ecclesiastical|lower magistrate courts)\b/i,
+    'Small prison/stocks': /\b(stocks and pillory|stocks to shame them)\b/i,
+    'Workhouse': /\bworkhouses?\b/i,
+    'Free company hall': /\bfree compan\w*/i,
+    'Rookery': /\brook\w*\b/i,
+    'Opera house': /\bopera\b/i,
+    'Brothel (red light district)': /\bred[- ]light\b/i,
+    'Red light district': /\bred[- ]light\b/i,
+  }),
 });
 
 /** A face's role word that follows a built row, by culture and the stored title (the readers' faces as N-20 point 11
@@ -461,6 +495,15 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the mayor': 'the chief ward head',
     'the rookery boss': 'the loft boss',
     'the tavern keeper': 'the wine-house keeper',
+    'the workhouse master': 'the labour-house master',
+  }),
+  arabic: Object.freeze({
+    'the chief magistrate': 'the chief judge',
+    'the first councillor': 'the head of the notables',
+    'the impresario': 'the master of the hall',
+    'the lord\'s appointee': 'the emir\'s appointee',
+    'the magistrate': 'the judge',
+    'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
   }),
 });

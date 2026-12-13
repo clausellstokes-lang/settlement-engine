@@ -35,4 +35,13 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
   }),
+  arabic: Object.freeze({
+    'the chief magistrate': 'the chief judge',
+    'the first councillor': 'the head of the notables',
+    'the impresario': 'the master of the hall',
+    'the lord\'s appointee': 'the emir\'s appointee',
+    'the magistrate': 'the judge',
+    'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
 });

@@ -129,4 +129,91 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // Parish churches (50-100+)
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
   ]),
+  arabic: Object.freeze([
+    // Lord's steward
+    twin(/\bmanor authority\b/g, 'the emir\'s authority'),
+    twin(/\bManor authority\b/g, 'The emir\'s authority'),
+    twin(/\b(enforces|speaks for) noble authority\b/g, '$1 the emir\'s authority'),
+    twin(/\bthe noble's will\b/g, 'the emir\'s will'),
+    twin(/\bThe noble's will\b/g, 'The emir\'s will'),
+    twin(/\b(pressing|holds) the manor's\b/g, '$1 the emir\'s'),
+    twin(/\bbound village\b/g, 'village of his grant'),
+    twin(/\bBound village\b/g, 'Village of his grant'),
+    twin(/\bbound to it\b/g, 'held in his grant'),
+    twin(/\bBound to it\b/g, 'Held in his grant'),
+    // Lord's appointee
+    twin(/\bnoble authority (supersedes|overrides)\b/g, 'the emir\'s authority $1'),
+    twin(/\bNoble authority (supersedes|overrides)\b/g, 'The emir\'s authority $1'),
+    twin(/\bnoble warrant\b/g, 'warrant from the emir'),
+    twin(/\bNoble warrant\b/g, 'Warrant from the emir'),
+    // Noble governor
+    twin(/\ba royal or ducal appointee\b/g, 'the sultan\'s appointee'),
+    twin(/\bA royal or ducal appointee\b/g, 'The sultan\'s appointee'),
+    twin(/\bking or duke\b/g, 'the sultan'),
+    twin(/\bKing or duke\b/g, 'The sultan'),
+    twin(/\bas a noble'?s? fief\b/g, 'as the sultan\'s charge'),
+    twin(/\bAs a noble'?s? fief\b/g, 'As the sultan\'s charge'),
+    twin(/\bthe crown or great noble house\b/g, 'the sultan or a great emir'),
+    twin(/\bThe crown or great noble house\b/g, 'The sultan or a great emir'),
+    twin(/\bnoble administration\b/g, 'governor\'s administration'),
+    twin(/\bNoble administration\b/g, 'Governor\'s administration'),
+    twin(/\bnoble patronage\b/g, 'the governor\'s patronage'),
+    twin(/\bNoble patronage\b/g, 'The governor\'s patronage'),
+    twin(/\bnoble court circles\b/g, 'the governor\'s audience'),
+    twin(/\bNoble court circles\b/g, 'The governor\'s audience'),
+    // Town council
+    twin(/\ba council of prominent citizens\b/g, 'the town\'s notables'),
+    twin(/\bA council of prominent citizens\b/g, 'The town\'s notables'),
+    twin(/\ba loose council of leading citizens\b/g, 'the town\'s leading notables'),
+    twin(/\bA loose council of leading citizens\b/g, 'The town\'s leading notables'),
+    twin(/\ban elected council\b/g, 'an elected body'),
+    twin(/\bAn elected council\b/g, 'An elected body'),
+    twin(/\bcouncil bench\b/g, 'notables\' sitting'),
+    twin(/\bCouncil bench\b/g, 'Notables\' sitting'),
+    twin(/\bMarket charter\b/g, 'Market stalls'),
+    twin(/\bthe charter, rolls, and civic archive\b/g, 'the rolls and the town\'s records'),
+    twin(/\bThe charter, rolls, and civic archive\b/g, 'The rolls and the town\'s records'),
+    // Town hall
+    twin(/\bbefore a magistrate\b/g, 'before a judge'),
+    twin(/\bBefore a magistrate\b/g, 'Before a judge'),
+    // City hall
+    twin(/\blower magistrates\b/g, 'lower judges'),
+    twin(/\bLower magistrates\b/g, 'Lower judges'),
+    twin(/\bimpressive civic building\b/g, 'the governor\'s palace and its offices'),
+    twin(/\bImpressive civic building\b/g, 'The governor\'s palace and its offices'),
+    // Courthouse
+    twin(/\ba borough court\b/g, 'the judge\'s court'),
+    twin(/\bA borough court\b/g, 'The judge\'s court'),
+    twin(/\bborough court\b/g, 'the judge\'s court'),
+    twin(/\bBorough court\b/g, 'The judge\'s court'),
+    twin(/\bthe borough's court\b/g, 'the judge\'s court'),
+    twin(/\bThe borough's court\b/g, 'The judge\'s court'),
+    // Multiple courthouses
+    twin(/\bcriminal, and ecclesiastical\b/g, 'criminal, and religious'),
+    twin(/\bfor crime, and for the church\b/g, 'for crime, and for religious law'),
+    // Multiple court buildings
+    twin(/\bappellate, (and )?ecclesiastical\b/g, 'appellate, $1religious'),
+    twin(/\blower magistrate courts\b/g, 'lower judges\' courts'),
+    twin(/\bLower magistrate courts\b/g, 'Lower judges\' courts'),
+    // Small prison/stocks
+    twin(/\bstocks and pillory\b/g, 'parading through the streets'),
+    twin(/\bStocks and pillory\b/g, 'Parading through the streets'),
+    twin(/\bstocks to shame them\b/g, 'a parade through the streets to shame them'),
+    twin(/\bStocks to shame them\b/g, 'A parade through the streets to shame them'),
+    // Advanced water infrastructure
+    twin(/\b(Multiple|Several) aqueducts\b/g, '$1 water channels'),
+    twin(/\baqueducts, cisterns\b/g, 'water channels, cisterns'),
+    twin(/\bAqueducts, cisterns\b/g, 'Water channels, cisterns'),
+    twin(/\bstandpipes\b/g, 'fountains'),
+    twin(/\bStandpipes\b/g, 'Fountains'),
+    // International trade center
+    twin(/\binternational merchant representatives\b/g, 'foreign merchant representatives'),
+    twin(/\bInternational merchant representatives\b/g, 'Foreign merchant representatives'),
+    // Parish churches (2-5)
+    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed prayer-hall records'),
+    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed prayer-hall records'),
+    // Parish churches (50-100+)
+    twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own prayer hall'),
+    twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own prayer hall'),
+  ]),
 });
