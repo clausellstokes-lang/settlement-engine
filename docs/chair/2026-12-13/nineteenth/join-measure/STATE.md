@@ -1,0 +1,42 @@
+# JOIN MEASURE 1: STATE (kept current at every push)
+
+Seat: JOIN MEASURE 1, a measure seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
+Lane: `lane/join-measure-2026-12-13`, made at the fourth join's tip `cdd43784ba505aab9a3b9dbe4c02002aa6e83abd`.
+Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-JOIN-MEASURE-1.txt` on the record at `bd6e1bb872d3`
+(sha256 `53bd9cbbcec0f043ebdf2167e9308c41394c6f3d70f4afcc88cacc3f4530df3d`, checked at seating).
+This lane joins nothing, rules nothing and changes no source: it pushes this folder alone. Every trial merge is made
+in a scratch worktree outside the repository and pushed nowhere.
+
+## Where it stands
+
+STEP 1 (THE BASE): see REPORT.md, "Step 1". The three gates at the base: 167/167, 1,113/1,113, lint 0 errors
+(exit 0 each). The whole suite does not end in half an hour (about seven hours by its pace): stopped at 15:58:30, its
+partial read in `data/base-suite-partial.txt`; in its place, unit 4 runs one named set of test files at the base and
+at each trial (REPORT.md, step 1).
+
+UNIT 1 (THE INVENTORY): pushed with this STATE; its counts in REPORT.md, "Unit 1". Found for later units: the six
+lanes of the economy and the cultures (engine step, staple, cultures, names, names' rows, name forms) share one trunk,
+`c96026e7cf` (ENGINE STEP 5's commit, 226 commits past the base), which holds the supply lanes and the look's own lane
+`lane/dossier-look-2026-12-05`; the look's four lanes hold that look lane too. `lane/doors-cures-2026-12-08` is
+written today by DOORS 26 (commits from 15:39 UTC), a seat not in this seat's seating list.
+
+## Units
+
+| unit | state | pushed at |
+|---|---|---|
+| step 1, the base | measured | with unit 1 |
+| 1, the inventory | PUSHED | (this push) |
+| 2, the records | in work (tool `tools/records.mjs` pushed with unit 1, for its column) | |
+| 3, the overlaps | not begun | |
+| 4, the trial merges | not begun | |
+| 5, the order proposed | not begun | |
+
+## RESUME PLAN (a successor starts here alone)
+
+1. Clone the repository whole (a shallow clone is unshallowed: `git fetch --unshallow origin`), `npm ci`, and make
+   this lane's checkout at its remote tip. Read COMMON-NINETEENTH.md and the start file on the record, then this
+   STATE and REPORT.md.
+2. Run `node docs/chair/2026-12-13/nineteenth/join-measure/tools/inventory.mjs` (it fetches every head by one
+   explicit refspec into `refs/jm/heads/*` and writes `data/inventory.tsv` and `data/inventory.json`); compare its
+   counts with REPORT.md's unit 1. Tips move: every row says the tip it was read at.
+3. Go on at the first unit of the table above that is not pushed, as the start file orders it.
