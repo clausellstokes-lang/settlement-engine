@@ -538,6 +538,28 @@ VISIBLE WORDS: a chain card's houses (the Services and supply-chain pages, the c
 handed a record, in a town of the five or a blend, name a house by the door's cell where the table holds one (today only
 "Druid Circle" to "Grove Circle"); the six and no culture as before.
 
+## UNIT 2, BATCH `src/domain/display` (b): THE MAGIC TAB'S SUPPLIER (12:30 to 12:48 UTC)
+
+`dossierViewModel.js :: proseHouseName(house, record)` names a supplying house through the door
+(`institutionDisplayNameShownIn`, the bracket struck as before), handed the record `deriveMagicSupplyView` is handed: the
+houses named, and the houses named with their stop (`stoppedSupplyOf`). Every edit stands on its own line: the file's lines
+are cited elsewhere and none moves (1006 lines before and after). This cures the scan's row beyond the seam,
+`tabs/MagicTab.jsx` ("supplied by Druid Circle", N-31 point 3 (c)), where its name is composed; the row comes out with the
+view model's own. Test `tests/domain/display/houseNamesDisplayBatchB.test.js` (the planted table; the reliance, the
+supplying houses and a house's stop planted by module mocks): red at the seating head's files 6 of 12, green 12 of 12; a
+plant (the supplier's houses not handed the record) reds 3, taken out, sha256 equal (`448dea82...70792190`). The scan 22 to
+20. THE 77 test files that import or name the view model, the Magic tab or `magicMeasuresApart`, with the scan and the
+census: 12 red cases in 10 files, the same 12 at the pushed head `680b27e30a`, and the four not met before
+(`vendorPdfLazy`, `displayEconStoresFacetTimber`, `magicMeasuresApart`, `phoneChromeFloor.census`, `voiceMechanics` 2) red
+at the seating head `a2945aa8f3` too. Typechecks 167 and 1113.
+
+THE FIELD, base `eff5c5af3e` against the batch: of 317,618 printed lines, ONE MOVES, in one Steppe-inspired town, the site
+ruled: `sab-steppe-village-coastal`, Magic, "Reliance on magic: Relied upon · for food (grove provision) · supplied by Druid
+Circle" to "... supplied by Grove Circle". No other line moves. No golden holds the old line (searched by its words).
+
+VISIBLE WORDS: the Magic tab's reliance line, in a town of the five or a blend, names its supplying house by the door's
+cell where the table holds one (today only "Druid Circle" to "Grove Circle"); the six and no culture as before.
+
 ## FOR THE OWNER'S SIGNING (NAMES BUILD 4)
 
 | holder | old | new | why |
