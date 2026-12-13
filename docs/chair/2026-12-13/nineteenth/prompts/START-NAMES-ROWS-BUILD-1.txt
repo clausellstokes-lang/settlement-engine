@@ -1,0 +1,88 @@
+NAMES ROWS BUILD 1: the start file (a builder seat of the nineteenth chair; the houses' table whole by test and the
+five cultures' rows as data, on a lane of its own beside the names' builder; written 09:06 UTC on 2026-12-13)
+
+You are NAMES ROWS BUILD 1, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/names-rows-2026-12-13`, a NEW branch: your checkout
+is the names' lane, `lane/names-build-2026-12-13`, at the commit your seating message names, and your first push makes
+your branch. Deepen a shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/names-rows-2026-12-13`, never forced, never with --no-verify, only from the repository's own
+checkout, where the hook runs, and NEVER AN EQUAL HEAD (N-20 point 8 (d)). Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you.
+
+WHY A LANE OF YOUR OWN (N-23 point 6). The names' builder, NAMES BUILD 2 on `lane/names-build-2026-12-13`, is in its
+unit 2: the sites that print a house's name and do not yet follow the seam. The rows the readers tabled for the
+owner's word of 2026-12-13 (every one of the catalogue's names read for its counterpart in every culture) waited
+behind that unit. The chair cuts the work in two so that both go on today: THE CALLERS ARE THE NAMES' BUILDER'S; THE
+TABLE AND THE ROWS ARE YOURS. The two lanes are joined later on the names' lane, by the chair's word, as a unit of the
+names' builder.
+
+READ, in this order: COMMON whole; `prompts/START-NAMES-BUILD-1.txt` and `prompts/START-NAMES-BUILD-2.txt` on the
+record, which bind you word for word save where this file says otherwise (the rule, what you do not sign, the line,
+the messages); this file; at your base, `docs/chair/2026-12-13/nineteenth/names-build/STATE.md` whole (the seam as
+built, its RESUME PLAN's points 3 and 4); of the chair's file on the record, N-17 points 7 to 9, N-18 point 4, N-19
+point 11, N-20 points 10 and 11, N-22 points 2, 3 and 6, N-23, and every entry newer than this file that names your
+seat or the names' lanes.
+
+YOUR FILES, AND NO OTHER: the seam's three data files, `src/data/houseNamesByCulture.js`,
+`src/data/houseNameLinesByCulture.js` and `src/data/houseRoleWordsByCulture.js`; tests of your own, each a NEW file;
+your STATE, a NEW file at `docs/chair/2026-12-13/nineteenth/names-rows-build/STATE.md` (the names' builder's STATE is
+not yours to write). NOT YOURS: a caller, a component, a print file; the seam's functions and the door; the scan and
+its figure; the seam's and the leaf's existing tests; the catalogue; a person's name; an honorific's cell. A row that
+cannot be told as data in the three files, or that an existing test's property refuses, is a STOP, by message, with
+the test and the row named.
+
+YOUR ORDER, each unit its own commit or commits, red first with a plant where it changes what a town prints, the plant
+taken out and the file's sha256 shown equal, pushed alone with its proof.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: the names' lane read by name at the commit you were
+   given; `npm ci`; the three push gates against the names' builder's figures (167, 1113, 0 errors); both walkers; the
+   leaf's tests, the guarantee's test (`tests/security/doorFormsWithheld.test.js`) and the seam's; one line saying you
+   hold your seating message. The scan's figure (33 pending) is read and named, not yours to lower.
+
+2. UNIT 3 OF THE NAMES' ORDER, THE TABLE WHOLE BY TEST, as `prompts/START-NAMES-BUILD-2.txt` step 4 words it, in a
+   test file of your own: every one of the catalogue's names has, in each culture you build, a declared cell kind (a
+   NEW name; a name the record RULED before; the SAME in that world; NO WORD a table would know; NO COUNTERPART; the
+   GAME's own; the STAPLE's), a ruled cell is a line of data, every kind but the first two prints as today by a named
+   rule and never by a gap, and no two houses that can stand in one town print one name in one culture. Where the
+   kinds live is yours to propose in one message before you build it, if it needs a fourth data file; that message is
+   a gate.
+
+3. UNIT 5 OF THE NAMES' ORDER, THE FIVE CULTURES' ROWS AS DATA, as `prompts/START-NAMES-BUILD-2.txt` step 5 words it,
+   point for point ((a) to (f)), in its order: South-Asian-, East-Asian-, Arabic-, Mesoamerican-, Steppe-inspired, one
+   culture a commit or commits, each row with its lines and its face's role word, the readers' proofs run again on
+   your lane, and THE DOOR'S GUARANTEE WITH EVERY ROW. The words you print are the record's: a reader's cell prints
+   only as N-20 point 11 accepts or amends it; a word of your own is a proposal, in a table in a message.
+
+4. WHAT YOUR LANE CAN PROVE AND WHAT IT CANNOT. At your base 33 sites do not yet follow the seam, so on your lane a
+   new name prints through the door and on the surfaces that follow it, and a waiting site prints as today. So: your
+   red-first tests read the door and the leaf (`houseNameShownIn`, `churchLineShown`, `titleShownIn`) and the surfaces
+   that follow the seam at your base; THE FIELD is run over the plan of 120 births and tabled culture by culture,
+   lines moved and lines that would deny a new name; and you name in STATE, under FOR THE JOIN, every proof that must
+   be run again when the callers are whole. A golden, a pin or a stored figure a row moves on your lane is named red,
+   old beside new, in a table for the chair, and is not pinned again by you: the chair signs at the joining, when the
+   count is whole.
+
+5. NOT YOURS, named so that you do not build it: the six European-inspired cultures' rows (N-22 point 6: data for the
+   names' lanes after the five, and never before the chair has ordered the six); the four later-age names' plain
+   column (N-20 point 11 (f)); the stored sentences and the South Asian cremation rungs (the names' builder's step 6).
+
+WHAT YOU DO NOT SIGN (COMMON point 8): a stored figure, a golden, a pin, a ceiling. What goes beyond the unit is
+named, not built.
+
+BESIDE YOU, none of it yours: NAMES BUILD 2 on `lane/names-build-2026-12-13` (the callers); SOUTH ASIAN BUILD 3, the
+cultures' builder; NAME FORMS BUILD 2; STAPLE BUILD 6; ENGINE STEP 9; SERVER-VEIL 24; the readers. You write to none
+and message none but the chair.
+
+YOUR LINE IS READ BOTH WAYS: 350,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to
+you, whichever comes first. Before each unit, add its estimate to your figure; if the unit would cross the line, close
+first with a RESUME PLAN that names it. Close whole commits only: one culture is the smallest thing you close on. One
+heavy run at a time; while a long run goes in the background, keep your turn. A MESSAGE OF YOURS THAT ASKS THE CHAIR'S
+WORD AS A GATE ENDS YOUR TURN ONCE SENT. YOUR MESSAGES, each at most 300 words and one table: the first; a STOP at
+once; a proposal of words; one line at each push; the close. End each with one line, `context, by my estimate:
+<figure>`. Your close: `NAMES ROWS BUILD 1 BUILT <sha>` (which cultures are pushed) or `NAMES ROWS BUILD 1 STOP
+<where>`, with the remote equal to the head and nothing unpushed. Your STATE keeps every visible word old beside new,
+culture by culture, the owner's to strike; FOR THE JOIN; FOR THE CULTURES' LANE (an honorific's cell a row needs, old
+beside new); what waits for the chair's signing; and it ends with a RESUME PLAN from which a successor starts alone.
+Every time you write comes from `date -u`.

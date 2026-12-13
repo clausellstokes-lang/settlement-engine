@@ -2410,3 +2410,122 @@ They stand until an entry here rules otherwise.
       three worlds, which it judges rightly ruled by N-20 point 11 (a)), with its proposal that answers M3-4; CULTURES
       MEASURE 6's Slavic-inspired units M4-18 to M4-21, with its question for the chair: the age of the given names in
       the Greek- and the Slavic-inspired, to be ruled before M4-14 and M4-19.
+
+- **N-23 THE NORSE- AND THE GREEK-INSPIRED HOUSE NAMES RULED; THE LATIN-INSPIRED NAME FORMS AMENDED, ONE ROME; THE
+  AGES OF TWO CULTURES' GIVEN NAMES RULED; THE NAMES' WORK CUT IN TWO (written 09:06 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE COUNT. Push 21 put N-22 on the remote at 09:02 UTC (`bfb9a7f4d891`). Nine seats run. THE
+    COUNT IS HELD AT TEN UNTIL 18:00 UTC ON 2026-12-13: the chair reads the account's weekly meter at each round, and
+    a seat is seated or followed only while the reading allows it (N-16 point 2 as N-18 point 14 amends it). So the
+    tabs' second reader (N-22 point 8 (e)), the veil's fifth and the lists' reader of point 5 (c) wait for the meter,
+    or for the six seats of after 18:00 UTC.
+  - 2. THE NORSE-INSPIRED HOUSES (HOUSE NAMES MEASURE 4, `c3add49d2851`; its sheet for the owner read whole).
+    - (a) ACCEPTED AS TABLED, each the owner's to strike, 34 names with their twelve faces: "Lawspeaker and assembly",
+      "Jarl's steward", "Jarl's appointee", "King's jarl", "Freemen's assembly", "King's hall", "Assembly ground",
+      "Assembly hall", "Great hall", "Longhouses" for the dwellings' three sizes, "Ringwork", "Ramparts and gates",
+      "Great ramparts", "Warriors' hall", "Warband" and "Warbands", "Stronghold", "Mercenary hall", "Summer pasture",
+      "Trading hall", "Town wells", "Brothels" and "Brothel quarter", "Landing and boat sheds", "Silversmith", "Burial
+      mounds", "Grave fields", "Wandering seer" and "Village seer", "Skalds' hall", and the two of (c). The reader's
+      guard exits 0.
+    - (b) ONE WORD THE CHAIR DOUBTED AND LEFT: "Ringwork" reads as a later age's term of art, but it is the culture's
+      own profile's word, by the reader's quotation of it. It stands.
+    - (c) TWO WAIT ON THEIR LINES AND PRINT AS TODAY: the Vintner ("Wine merchant": every line of the house presses
+      grapes) and the Village scribe ("Rune carver": every line is of letters and contracts).
+    - (d) ONE EARLIER CELL FOLLOWS THE READER (N-12 point 4 (a), AMENDED for this culture): the Bardic college prints
+      "Skalds' school", since the bard is another world's word.
+    - (e) THE 73 NAMES WITH NO COUNTERPART PRINT AS TODAY (N-20 point 11 (e)). Whether a house that world never had
+      should stand in such a town at all is the owner's question, named to him and not built.
+  - 3. THE GREEK-INSPIRED HOUSES (HOUSE NAMES MEASURE 5, `d4e7b2257916`; its sheet read whole).
+    - (a) ACCEPTED AS TABLED, each the owner's to strike, thirteen names and nine faces: "Magistrates and council",
+      "Palace", "Emporium", "Relay inn", "Acropolis", "Mercenary hall", "Hall of music", "Brothels", "Brothel
+      quarter", "Aqueducts and cisterns", "Healing temple", "Great healing temple", "Healing temples".
+    - (b) THREE EARLIER CELLS FOLLOW THE READER (N-12 point 4, AMENDED for this culture): the Colosseum prints
+      "Hippodrome", and WAITS ON ITS LINES, since a racing ground whose lines speak of gladiators does not print:
+      until its twins are written it prints "Great arena" as ruled; "Labour house" and "Message loft", as the
+      Latin-inspired print them.
+    - (c) WEIGHED AND LEFT by the reader, and accepted: the words a table would need explained, and one that is a
+      sacred office of a faith practised today.
+  - 4. THE LATIN-INSPIRED NAME FORMS, AMENDED ON THE CHECK'S READING (NAME FORMS CHECK 1, `fffcdf6cfb3d`; its eleven
+    Latin-inspired rows read whole by the chair: six stand, five do not). N-18 point 5 (a), (b) and (d) are amended
+    for this culture so.
+    - (a) ONE ROME: THE EMPIRE'S FIRST TWO CENTURIES, before the grant of 212. The first table's Rome was three
+      centuries wide, by the check's finding. The houses ruled for this culture are of that age (the amphitheatre, the
+      public baths, the cohorts of the watch, the aqueducts, a town that elects its magistrates), and a town judged by
+      coherence is named in one age.
+    - (b) A NOBLE HOUSE IS A FAMILY NAME WITH ITS OWN BRANCH NAME, borne by every member: a man with a forename before
+      the two ("Lucius Cornelius Vetus", his son "Publius Cornelius Vetus"); a woman by the family name's feminine,
+      with the branch name's feminine where it has one ("Caecilia Metella" is the pattern). One pair to a noble house
+      in a town. NO PAIR THAT A HOUSE OR A FAMOUS MAN OF HISTORY BORE: the check names five that the first table's
+      pools rebuild, and the builder's guard list holds them with the first reader's.
+    - (c) THREE NAMES ARE A CITIZEN'S, NOT A NOBLE'S, AND NO FAMILY NAME ALONE MARKS THE GREAT (one general's ten
+      thousand freedmen bore his). So the owner's pairing rule reads here: A NOBLE HOUSE'S PAIR IMPLIES NOBILITY AND
+      SITS WITH THE NOBLE'S HOUSES; NOTHING ELSE DOES. N-18 point 5 (b)'s exception is no longer needed and LEAVES; so
+      does point 5 (d)'s quarter of the high as a great family's younger children, for which the check found no
+      source.
+    - (d) THE CITIZEN'S TWO-NAME FORMS AND THEIR SHARES. Where the first table gave a forename with a family name
+      ("Gaius Terentius") or a family name with a third name ("Antonius Balbus"), NINE IN TEN NOW BEAR THE SECOND AND
+      ONE IN TEN THE FIRST, at every standing and tier: the second is the Empire's everyday form, the first the
+      Republic's and old-fashioned by then. Of the high outside a noble house, half bear all three names. No source
+      gives a share: these are the chair's judgement and the owner's to strike.
+    - (e) THE EMPEROR'S GRANT LEAVES AS A FORM. "Aurelius" and "Flavius" and their feminines stay in the pools as
+      plain family names, and nothing marks them: by the check the first is the mass grant's name after 212 and the
+      second a rank's mark of the fourth century, both outside the age of (a).
+    - (f) A TRADE IS NO PART OF A NAME IN THIS CULTURE, AND THE TRADE FORM LEAVES. A third name was inherited and told
+      nothing of the bearer's work; the trade stood after the name as a word of its own, which a card's role line
+      already does. "Faber", "Figulus", "Sutor" and "Pictor" stay in the pool as inherited names tied to no trade.
+      This is the culture's own rule, as the owner asked for each culture's own (N-15): a smith's name is the English
+      way and not Rome's.
+    - (g) WOMEN. The form stands: the family name's feminine with a third name's feminine ("Domitia Crispa"). ONE
+      WOMAN IN FOUR BEARS THE FAMILY NAME ALONE ("Terentia"), the older way, at every standing; the share is the
+      chair's. No man's third name that ends in "-a" is given to a woman (the check found such in the samples): those
+      names leave the women's pool. A daughter's "-ina" is named and not built (thin).
+    - (h) THE HUMBLE. One name with "son of" or "daughter of" stands with its share: it is the form of those who are
+      not citizens, and the table says so. One name alone stands (N-18 point 3 (c)). THE UNFREE bear one name alone,
+      never "son of", and no owner's name is printed in a name.
+    - (i) THE MARK OF A GENERATION stands as ruled. Of the forenames, "Hostus" and "Mamercus" are not forenames in the
+      table (thin, and cheap to leave out), and "Vibius" is a family name only.
+    - (j) THESE ARE THE NAME FORMS' BUILDER'S ROWS for this culture (its unit 5). A list's cell is the cultures'
+      lane's.
+  - 5. THE AGES OF TWO CULTURES' GIVEN NAMES, RULED (CULTURES MEASURE 6's question, its report's two sections on the
+    age read whole).
+    - (a) THE GREEK-INSPIRED: THE POLIS, as the profile, the ruled houses and the office table already read. The
+      many's given names are the polis's own. The names of the scriptures leave the lists with the church's words
+      (N-12 point 4 (c)); a court title or a dynasty's name is no woman's given name. The medieval Greek empire's
+      great houses stay for the great: N-18 point 5 (c) stands.
+    - (b) THE SLAVIC-INSPIRED: EARLY RUS', as the profile, the office table and the honorifics already read. The
+      church calendar's names and the old names of two parts stand, since this culture keeps the church's words. The
+      modern names and pet forms leave, and so do a dynasty's, a head of state's and a marshal's surnames. The South
+      and the West Slavs' names stay beside the East's: one Slavic-inspired world of three branches is the product as
+      it is, and the owner's to change.
+    - (c) HOW A LIST'S CELL LEAVES: as the three cells left (N-17 point 9): in place, by file, key and index, the
+      list's length kept, replaced by a name of the ruled age that the list does not hold, the count of what moves
+      tabled for signing. ONLY ON A SOURCED SORT: the reader's two sets are recalled, by its own word, so a reader
+      with a search sorts each list before a cell moves. That reader is owed (point 1). The units are the cultures'
+      lane's (M4-14, M4-19).
+    - (d) The town names' later-age parts (a saint's prefix, "burg" and its like) are the same lane's units, measured
+      first. Not ruled here beyond their age.
+  - 6. THE NAMES' WORK IS CUT IN TWO.
+    - (a) WHY. NAMES BUILD 1 spent its line on the seam's first use and six of 39 callers; 33 wait. At that pace no
+      row the readers tabled would print today, and the owner's word of 2026-12-13 asks the rows (N-18 point 4).
+    - (b) RULED: NAMES BUILD 2 KEEPS THE CALLERS (its start file's steps 2, 3 and 6). ITS STEPS 4 AND 5, THE TABLE
+      WHOLE BY TEST AND THE FIVE CULTURES' ROWS AS DATA, PASS TO A NEW SEAT, NAMES ROWS BUILD 1, on a lane of its own,
+      `lane/names-rows-2026-12-13`, cut from the names' lane at `41a27bbe1109`
+      (`prompts/START-NAMES-ROWS-BUILD-1.txt`). Its files are the seam's three data files and tests of its own. A
+      caller is never its; the seam's functions and the scan are never its.
+    - (c) NAMES BUILD 2 reads this point before its next unit (COMMON point 12) and does not begin its step 4. If it
+      has begun, it stops there, pushes what closes whole and says so.
+    - (d) THE JOINING is a unit of the names' builder, by the chair's word: the rows' lane merged into the names'
+      lane, every proof run again, and what a row moves in a golden counted once and signed there.
+  - 7. THE MONASTERY AND THE HEAD MONK (CULTURES MEASURE 5, READ `fefe4e0fef61`). It judges N-20 point 11 (a) rightly
+    ruled for the three worlds; the two writers its M3-25 names outside the catalogue are the cultures' lane's. Its
+    proposal that answers M3-4 is ACCEPTED AS A READING, recalled and not searched by its own word: the head monk's
+    lines read true in the Norse- and the Celtic-inspired, so they need no twin of their own. Nothing is built by this
+    point.
+  - 8. ONE FIND JOINS THE HOLD OF N-22 POINT 2 (b). CULTURES MEASURE 5's M3-20: the tithe's printed name is the
+    temple's in every culture, the two that keep the church's words among them. It is the same decision of the owner's
+    (2026-09-18) and goes with it: if he takes the church's own names for the Germanic-inspired, the tithe's name
+    follows there. Not built.
+  - 9. THE OWNER WAS SHOWN the two sheets, the Latin-inspired rule and the cut of point 6 in the chat when this entry
+    was pushed. Nothing was asked.
+  - 10. OWED, NOT RULED HERE: the readers' units as rows (M3-12 to M3-25, M4-11 to M4-21, with M3-1 to M3-11 and M4-1
+    to M4-10); the two gate tables read whole before the four cultures leave the church's words (N-19 point 6); the
+    plain column for the four later-age names (N-20 point 11 (f)), when the last two sheets are in.

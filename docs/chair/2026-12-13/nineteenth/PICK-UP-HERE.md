@@ -63,8 +63,9 @@ the release stands" of the eighteenth chair's PICK-UP-HERE says.
 | TABS BUILD 2, `session_01FbPLbeqz9R8hLznHyXurkh` | `lane/tabs-build-2026-12-13` | CLOSED: BUILT `32c80827f37c`; UNIT 5 CURED AND ACCEPTED, its arm red first, three lines of one file in place, nothing for signing; one visible change is the owner's to veto; THE TABS' ORDER IS DONE, units 1 to 5; a second reader of the lane is owed before its join | N-19 points 7 and 15; N-20 points 1, 7 and 15; N-22 point 8 |
 | NAME FORMS CHECK 1, `session_01FbPLbdxCRcygZoKnRajr4i` | `lane/name-forms-check-2026-12-13`, made at `b869145bbf4d` | RUNNING, seated 08:06 UTC on 2026-12-13 (`prompts/START-NAME-FORMS-CHECK-1.txt`): the counter-claim pass, every form of every culture's table asked twice; the six first, then the five as N-20 rules the last two; a form that does not stand is sent at once; its first two finds ruled | N-19 point 11; N-20 points 2 and 14 |
 | CULTURES MEASURE 5, `session_01FbPLbdEfr6Q4dwvVRGYGRP`, and CULTURES MEASURE 6, `session_01FbPLbfBW9heSB9ocaKkxWt` | `lane/cultures-measure-3-2026-12-13` and `lane/cultures-measure-4-2026-12-13` | CLOSED: READ `fefe4e0fef61` (the Celtic- and the Germanic-inspired worlds, the monastery in three worlds; units M3-12 to M3-25) and READ `62116daa7b77` (the Greek- and the Slavic-inspired worlds; units M4-11 to M4-21); THEIR UNITS ARE NOT YET RULED; one question each for the chair (N-22 point 9) | N-19 points 6 and 15; N-20 points 1 and 8; N-22 points 1 and 9 |
-| NAMES BUILD 2, `session_01FbPLbeeKuvb9ZcPGqLeuXf` | `lane/names-build-2026-12-13`, at `41a27bbe1109` | RUNNING, seated 08:41 UTC on 2026-12-13 (`prompts/START-NAMES-BUILD-2.txt`), by pointer: the signed pin, the rest of the label seam's callers, the table whole by test, then THE FIVE CULTURES' ROWS AS DATA with their lines, one culture a commit | N-20 points 10 and 11; N-21 point 1 |
-| NAME FORMS BUILD 2, `session_01FbPLbbKqLfrxRcd34jgVFL` | `lane/name-forms-build-2026-12-13`, at `4955149674ab` | RUNNING, seated 08:50 UTC on 2026-12-13 (`prompts/START-NAME-FORMS-BUILD-2.txt`), by pointer: unit 4, the table, the maker and the town's rule with the Germanic-inspired rows as amended; then the five other European-inspired one culture a commit, each as the check's finds are ruled | N-20 points 2 to 6, 9 and 14; N-21 points 2 and 3 |
+| NAMES BUILD 2, `session_01FbPLbeeKuvb9ZcPGqLeuXf` | `lane/names-build-2026-12-13`, at `41a27bbe1109` | RUNNING, seated 08:41 UTC on 2026-12-13 (`prompts/START-NAMES-BUILD-2.txt`), by pointer: the signed pin and the rest of the label seam's callers; ITS STEPS 4 AND 5 PASSED TO NAMES ROWS BUILD 1 BY N-23 POINT 6 (it was first ordered: the table whole by test, then THE FIVE CULTURES' ROWS AS DATA with their lines, one culture a commit) | N-20 points 10 and 11; N-21 point 1; N-23 point 6 |
+| NAME FORMS BUILD 2, `session_01FbPLbbKqLfrxRcd34jgVFL` | `lane/name-forms-build-2026-12-13`, at `4955149674ab` | RUNNING, seated 08:50 UTC on 2026-12-13 (`prompts/START-NAME-FORMS-BUILD-2.txt`), by pointer: unit 4, the table, the maker and the town's rule with the Germanic-inspired rows as amended; then the five other European-inspired one culture a commit, each as the check's finds are ruled | N-20 points 2 to 6, 9 and 14; N-21 points 2 and 3; N-23 point 4 (the Latin-inspired rows) |
+| NAMES ROWS BUILD 1 | `lane/names-rows-2026-12-13`, a new branch cut from the names' lane at `41a27bbe1109` | BRIEFED (`prompts/START-NAMES-ROWS-BUILD-1.txt`); seated when N-23 is on the remote: the houses' table whole by test, then THE FIVE CULTURES' ROWS AS DATA with their lines and faces, one culture a commit (the South-Asian-, East-Asian-, Arabic-, Mesoamerican-, Steppe-inspired), the door's guarantee with every row; its files the seam's three data files and tests of its own; the joining is the names' builder's unit | N-20 point 11; N-22 point 6; N-23 point 6 |
 
 ## The queue
 
@@ -108,8 +109,12 @@ AND IS WITHDRAWN AFTER EVERY DRAW, the food record and the standing differ in no
 earlier withdrawal's ripple is amended (point 4). N-22: the Germanic- and the Latin-inspired house names are ruled,
 and THE CHURCH'S AND THE MANOR'S OWN WORDS ARE HELD FOR THE OWNER'S WORD AND PRINT AS TODAY (points 2 to 4); the third
 cell is signed (point 7); the tabs' order is done, units 1 to 5 (point 8); nine seats run and a reader is seated only
-as the weekly meter allows (point 1). OWED BY THE CHAIR, in order: what N-22 point 9 names, ruled and shown; N-20
-point 16; then what is left of N-19 point 16.
+as the weekly meter allows (point 1). N-23: the Norse- and the Greek-inspired house names are ruled (points 2 and 3);
+THE LATIN-INSPIRED NAME FORMS FOLLOW ONE ROME, the Empire's first two centuries, a noble house is a family name with
+its own branch name, and a trade is no part of a name there (point 4); the Greek-inspired given names are the polis's
+and the Slavic-inspired early Rus's, a list's cell leaving only on a sourced sort (point 5); THE NAMES' WORK IS CUT IN
+TWO, the callers and the rows, each on a lane of its own (point 6); the count of seats is held at ten until 18:00 UTC
+(point 1). OWED BY THE CHAIR, in order: what N-23 point 10 names; N-20 point 16; then what is left of N-19 point 16.
 
 ## What stays the owner's alone
 
