@@ -2707,3 +2707,49 @@ RESUME PLAN, for the fifth reader of the served veil, who has none of the seats'
 3. The tools of the proofs are in `measure/` beside this file, run as SERVER-VEIL 23's sections and this seat's say.
 4. The migration stays off the owner's checklist until the fifth reader has read this seat's cures; it is applied by the owner's
    hands alone.
+
+# SERVER-VEIL 25 (seat of the nineteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating 612bbe1def1a1e4216125df3adae522d1a6f94cb, CONFIRMED by `git rev-parse HEAD`, equal to the branch's remote tip read by name, no fast-forward needed; opened 2026-12-13, its first measure at 13:43 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee, after the fifth reader's close (its account:
+`docs/chair/2026-12-13/nineteenth/server-veil-check-5/STATE.md` on `lane/server-veil-check-5-2026-12-13`). This seat's rows, in
+the chair's order (N-38 point 7 (c)): F1 (one case first, then the row whole); F2's arm; F8's row; D8 last. Every particular
+goes to the chair by message only (COMMON point 7). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## THE BASE (written 2026-12-13 13:57 UTC; CONFIRMED)
+At 612bbe1def, by name: the lane's 35 gate files (SERVER-VEIL 24's RESUME PLAN item 2), 580 of 580 green; the arms of SERVER-VEIL
+21's, 22's and 24's cures among them (`servedVeilWhole` 40 of 40); `typecheck:domain:strict` exit 0 (1113, the ceiling). RED,
+carried by name: `node scripts/check-observed-shape-readers.mjs` exit 1, on exactly the RATCHET block's identities and its four
+STALE ROW notes (the fifth reader's F9). Known reds not run again: `foundryWorldModule` (1 of 12), `pdfCureIncomeMixServed` (2 of
+5). No new red.
+
+## F1, THE FIRST CASE: CURED (its own commit; written 2026-12-13 14:24 UTC; CONFIRMED)
+THE GUARANTEE (D2's, as the chair ruled F1 under it): A FIELD THE MAKER HID ON A CARD IS NOT SERVED, WHATEVER ROAD THE MAKER TOOK
+TO HIDE IT.
+THE FORM, the lane's fail-closed form (a hide errs toward hiding): the veil's reading of the maker's hides (18) reads each hide of
+a card at the id the page draws it under, and a take-back of a card's own address at that address alone. The addresses served
+(10) do not move.
+BUILT: 217 `_gallery_veil_one_rule_at(jsonb, jsonb, jsonb)` (NEW): THE ONE RULE's body, its answer unchanged, with the true ids of
+the cards the page draws under each id beside it. `_gallery_veil_one_rule` reads its answer alone (its body now that one line;
+signature, grant, rights and search path unchanged), so `_gallery_unseen_veil_addresses` (10) answers as before.
+`_gallery_veil_drawn` (18) reads the new helper and resolves the hides as the form says (signature, grant, rights and search path
+unchanged). The new helper immutable, invoker's rights, no table, nothing stored, closed to every client role (the grants'
+register: NOBODY). Client twin: `unseenCaptureIds.js :: veilDrawnOf`, and `unseenVeilAddresses` reading the same body.
+THE ROW, by label and word: F1's first case holds.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`, the F1 block, new), each run by name:
+- 'F1, the first case: ...': every road (the gallery read, the link, the map's member, the import and the map's import as a
+  premium reader) and both pages through the production door; the control. RED FIRST at 612bbe1def (served on all seven).
+- 'F1, the twin: the client answers as the chain': green at both trees (the two sides agreed at the base).
+PLANTS, each run on F1's arms by name, red, the file restored: F1 TAKE-BACK (2 red); F1 CLIENT (the twin: 1). Restored: 217 sha256
+e0d4501d289f307281e12d526762e41df49827785433950ac828e65f3a9960a6, `unseenCaptureIds.js`
+fdcdaecfa2d55f3e6842ea71b8411dd1a19b3c3d6a921eea68a32c9c67b691d9, each equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the F1 block, new, at its end); `tests/security/functionGrantClasses.js` (one line
+added: `"_gallery_veil_one_rule_at(jsonb,jsonb,jsonb)": 'NOBODY',`). No existing case, title or assertion changed.
+GATES at the cure: the lane's 35 gate files, 582 of 582 (580 and F1's 2); D2's arms green by name; `typecheck:domain:strict` exit 0
+(1113, the ceiling); eslint on the changed files exit 0; the ratchet check's identities as at the base.
+FOR THE OWNER'S TABLE (the proofs take it whole): `_gallery_veil_one_rule`, `_gallery_veil_drawn` changed (each its body alone);
+`_gallery_veil_one_rule_at` new.
+
+## RESUME PLAN (written 2026-12-13 14:24 UTC)
+1. F1, THE ROW WHOLE: the four rows the chair's message names, on every kind, red first; no single-card case moves. Next.
+2. F2's arm (one case, no change of the product). 3. F8's row (the fourth reader fenced; red first by its own pin).
+4. D8, last. 5. THE PROOFS for this seat's cures, as SERVER-VEIL 24's sections say, and the owner's table brought up to date.

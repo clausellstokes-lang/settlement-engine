@@ -984,7 +984,9 @@ as $$
    where jsonb_typeof(rec) = 'object' and jsonb_typeof(c) = 'object';
 $$;
 
-create or replace function public._gallery_veil_one_rule(overrides jsonb, record jsonb, served jsonb)
+-- (SERVER-VEIL 25, F1) THE ONE RULE's body: its answer, and beside it the true ids of the cards the page draws under each id
+-- (`at`), which the veil's reading of the maker's hides (18) reads; the addresses served (10) read the answer alone
+create or replace function public._gallery_veil_one_rule_at(overrides jsonb, record jsonb, served jsonb)
 returns jsonb
 language plpgsql
 immutable
@@ -1002,16 +1004,17 @@ declare
   out_deltas jsonb;
   gone_keys text[];
   taken_keys jsonb;
+  shared jsonb;
 begin
   -- (SERVER-VEIL 17) a key is an address too: overrides that hold neither hides nor a person's key are served as they are
   if jsonb_typeof(overrides) is distinct from 'object' or jsonb_typeof(record) is distinct from 'object'
      or (jsonb_typeof(overrides #> '{$veil,deltas}') is distinct from 'array'
          and not exists (select 1 from jsonb_object_keys(overrides) as k(key) where k.key <> '$veil')) then
-    return overrides;
+    return jsonb_build_object('overrides', overrides, 'at', '{}'::jsonb);
   end if;
   hidden_names := public._gallery_hidden_power_names(record);
   if coalesce(array_length(hidden_names, 1), 0) = 0 then
-    return overrides;
+    return jsonb_build_object('overrides', overrides, 'at', '{}'::jsonb);
   end if;
   -- the cards the page draws: each card's id as the page mints it from the served record (and from a served frozen copy)
   select coalesce(array_agg(distinct v.kind || ':' || v.id), '{}') into shown
@@ -1082,6 +1085,14 @@ begin
    where c.kind = 'event'
      and not coalesce(jsonb_typeof(c.card -> 'id') = 'string' and (c.card ->> 'id') <> '', false)
      and public._gallery_js_or(c.card, array['name', 'title', 'label']) is null;
+  select coalesce(jsonb_object_agg(z.kx, z.ts), '{}'::jsonb) into shared
+    from (select y.k || ':' || y.x as kx, to_jsonb(array_agg(distinct y.t)) as ts
+            from (select c.k, c.t, case when (c.k || ':' || c.t) = any(shown) then c.t
+                                         when c.s is not null and (c.k || ':' || c.s) = any(shown) then c.s end as x
+                    from jsonb_to_recordset(cards) as c(k text, t text, s text)) as y
+           where y.x is not null and not (y.k = 'event' and (('event:' || y.t) = any(legacy) or ('event:' || y.x) = any(legacy)))
+           group by y.k, y.x
+          having count(distinct y.t) > 1) as z;
   select coalesce(jsonb_agg(case when v.s is null then d
                                  when a.m[3] is null then jsonb_set(d, '{address}', to_jsonb('card:' || a.m[1] || ':' || v.s))
                                  else jsonb_set(d, '{address}', to_jsonb('field:' || a.m[1] || ':' || v.s || ':' || a.m[3])) end order by ord)
@@ -1121,8 +1132,18 @@ begin
   if cardinality(gone_keys) > 0 then
     overrides := (overrides - gone_keys) || taken_keys;
   end if;
-  return overrides;
+  return jsonb_build_object('overrides', overrides, 'at', shared);
 end;
+$$;
+
+create or replace function public._gallery_veil_one_rule(overrides jsonb, record jsonb, served jsonb)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  -- THE ONE RULE (SERVER-VEIL 24 named it; SERVER-VEIL 25 moved its body to the function above, its answer unchanged)
+  select case when overrides is null then null else public._gallery_veil_one_rule_at(overrides, record, served) -> 'overrides' end;
 $$;
 
 revoke execute on function public._gallery_stable_part(text) from public, anon, authenticated;
@@ -1132,6 +1153,7 @@ revoke execute on function public._gallery_js_text(jsonb, text) from public, ano
 revoke execute on function public._gallery_js_or(jsonb, text[]) from public, anon, authenticated;
 revoke execute on function public._gallery_veil_card_id(text, jsonb) from public, anon, authenticated;
 revoke execute on function public._gallery_veil_cards(jsonb) from public, anon, authenticated;
+revoke execute on function public._gallery_veil_one_rule_at(jsonb, jsonb, jsonb) from public, anon, authenticated;
 revoke execute on function public._gallery_veil_one_rule(jsonb, jsonb, jsonb) from public, anon, authenticated;
 
 -- (10) the served addresses: THE ONE RULE above (SERVER-VEIL 24 named its body `_gallery_veil_one_rule`, unchanged, so that
@@ -1162,6 +1184,9 @@ declare
   tagged jsonb;
   drawn jsonb;
   out jsonb;
+  core jsonb;
+  shared jsonb;
+  src jsonb;
 begin
   if jsonb_typeof(overrides) is distinct from 'object' or jsonb_typeof(record) is distinct from 'object' then
     return overrides;
@@ -1184,7 +1209,9 @@ begin
     end if;
     tagged := tagged || jsonb_build_object('$veil', veil);
   end if;
-  drawn := public._gallery_veil_one_rule(tagged, record, served);
+  core := public._gallery_veil_one_rule_at(tagged, record, served);
+  drawn := core -> 'overrides';
+  shared := core -> 'at';
   out := overrides;
   -- each hide the one rule kept takes the address it gave; a hide it took off keeps its own
   if jsonb_typeof(overrides #> '{$veil,deltas}') = 'array' then
@@ -1201,6 +1228,42 @@ begin
     from jsonb_each(case when jsonb_typeof(drawn) = 'object' then drawn else '{}'::jsonb end) as e
    where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and jsonb_typeof(e.value -> '$k') = 'string'
      and (e.value ->> '$k') <> e.key and not (overrides ? e.key);
+  -- (SERVER-VEIL 25, F1) A FIELD THE MAKER HID ON A CARD IS NOT SERVED, WHATEVER ROAD THE MAKER TOOK TO HIDE IT: a hide of a
+  -- card (an entry that reveals nothing, a card hide, a field hide) is read at the id the page draws it under; a take-back
+  -- of a card's own address is read at that address alone
+  if jsonb_typeof(shared) = 'object' and shared <> '{}'::jsonb then
+    -- each such true id, but the drawn id itself, to the id the page draws
+    select coalesce(jsonb_object_agg(q.kt, q.x), '{}'::jsonb) into src
+      from (select split_part(e.key, ':', 1) || ':' || t.v as kt, min(substr(e.key, strpos(e.key, ':') + 1) collate "C") as x
+              from jsonb_each(shared) as e
+             cross join lateral jsonb_array_elements_text(e.value) as t(v)
+             where t.v <> substr(e.key, strpos(e.key, ':') + 1)
+             group by 1) as q;
+    if jsonb_typeof(out #> '{$veil,deltas}') = 'array' then
+      out := jsonb_set(out, '{$veil,deltas}', (
+        select coalesce(jsonb_agg(case when v.x is null then o.d
+                                       when (s.d -> 'hidden') = 'true'::jsonb
+                                         then jsonb_set(s.d, '{address}', to_jsonb(case when a.m[3] is null then 'card:' || a.m[1] || ':' || v.x
+                                                                                        else 'field:' || a.m[1] || ':' || v.x || ':' || a.m[3] end))
+                                       when (s.d -> 'hidden') = 'false'::jsonb then s.d
+                                       else o.d end order by s.ord)
+                          filter (where not (v.own and (s.d -> 'hidden') = 'false'::jsonb)), '[]'::jsonb)
+          from jsonb_array_elements(overrides #> '{$veil,deltas}') with ordinality as s(d, ord)
+          join jsonb_array_elements(out #> '{$veil,deltas}') with ordinality as o(d, ord) on o.ord = s.ord
+         cross join lateral (select case when jsonb_typeof(s.d) = 'object' and jsonb_typeof(s.d -> 'address') = 'string'
+                                         then coalesce(regexp_match(s.d ->> 'address', '^card:([^:]+):(.+)$'),
+                                                       regexp_match(s.d ->> 'address', '^field:([^:]+):(.+):([^:]+)$')) end as m) as a
+         cross join lateral (select src ->> (a.m[1] || ':' || a.m[2]) as x,
+                                    coalesce((shared -> (a.m[1] || ':' || a.m[2])) ? a.m[2], false) as own) as v));
+    end if;
+    select out || coalesce(jsonb_object_agg(q.x, case when jsonb_typeof(out -> q.x) = 'object' then (out -> q.x) || '{"revealDm": false}'::jsonb
+                                                      else '{"revealDm": false}'::jsonb end), '{}'::jsonb) into out
+      from (select distinct src ->> ('npc:' || e.key) as x
+              from jsonb_each(overrides) as e
+             where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') = 'false'::jsonb
+               and src ? ('npc:' || e.key)) as q
+     where q.x <> '$veil';
+  end if;
   return out;
 end;
 $$;

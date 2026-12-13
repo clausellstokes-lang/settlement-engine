@@ -850,3 +850,48 @@ describe('D5: the chain\'s key of a card is the page\'s, a hide written by the m
     expect(d2Roads(c).map(([l, v]) => [l, said(v, words).length]), 'the control: no hide').toEqual(d2Roads(c).map(([l]) => [l, n]));
   }, 600_000);
 });
+
+/** F1: the town, two of its powers hidden, each person its own words. */
+const F1TOWN = (hidden) => ({
+  name: 'Gullhaven', tier: 'town', thesis: 'Gullhaven mends nets.',
+  powerStructure: { factions: [
+    { faction: 'Net Wardens', category: 'civic', power: 50, isGoverning: true, desc: 'The wardens meet at dawn.', goals: ['order'] },
+    { faction: POWER, category: 'guild', power: 20, desc: 'Keeps counsel.', goals: ['reach'], ...(hidden ? { hidden: true } : {}) },
+    { faction: 'Salt Ring', category: 'guild', power: 15, desc: 'Keeps its own.', goals: ['salt'], ...(hidden ? { hidden: true } : {}) },
+  ] },
+  npcs: [{ id: 'npc_9', name: 'Vel Orrin', role: 'Harbourmaster', personality: 'Personality words golf thirtytwo' },
+    { name: `${POWER} Runner`, role: 'courier', personality: 'Personality words echo thirty' },
+    { name: 'Salt Ring Runner', role: 'courier', personality: 'Personality words foxtrot thirtyone' }],
+});
+/** The town written with the maker's overrides, read on every road, the map's import (a premium reader) included. */
+const f1Serve = async (rec, ov) => {
+  const s = await serve(rec, ov);
+  await served.q('update public.saved_maps set gallery_importable = true where public_slug = $1', [`${s.slug}-map`]);
+  await chain.exec('set role authenticated'); await chain.exec(`set test.uid = '${READER}'`);
+  let map;
+  try { map = (await served.q('select public.import_gallery_map($1) as out', [`${s.slug}-map`]))[0].out; } finally { await chain.exec('reset role'); await chain.exec("set test.uid = ''"); }
+  return [...d2Roads(s), ['the map\'s import', (map?.members || []).find((m) => m.public_slug === s.slug)?.settlement]];
+};
+
+describe('F1: a field the maker hid on a card is not served, whatever road the maker took to hide it', () => {
+  it('F1, the first case: no road serves the hidden words, nor either page; the control serves the words not hidden', async () => {
+    const ov = writeShareVeil({}, [{ address: 'class:npc:personality', hidden: true }, { address: 'field:npc:npc.salt_ring_runner:personality', hidden: false }]);
+    const roads = await f1Serve(F1TOWN(true), ov);
+    expect(roads.map(([l, v]) => [l, v === undefined]), 'every road served').toEqual(roads.map(([l]) => [l, false]));
+    expect(roads.map(([l, v]) => [l, said(v, ['echo thirty'])]).filter(([, w]) => w.length), 'the hidden words').toEqual([]);
+    const c = await f1Serve(F1TOWN(false), ov);
+    expect(c.map(([l, v]) => [l, said(v, ['echo thirty', 'foxtrot thirtyone'])]), 'the control').toEqual(c.map(([l]) => [l, ['foxtrot thirtyone']]));
+  }, 600_000);
+
+  it('F1, the twin: the client answers as the chain', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    const ov = writeShareVeil({}, [{ address: 'class:npc:personality', hidden: true }, { address: 'field:npc:npc.salt_ring_runner:personality', hidden: false }]);
+    for (const rec of [F1TOWN(true), F1TOWN(false)]) {
+      const pub = await sql('select public._gallery_sanitize_public_json($1::jsonb) as r', [JSON.stringify(rec)]);
+      const drawn = await sql('select public._gallery_veil_drawn($1::jsonb, $2::jsonb, $3::jsonb, null) as r', [JSON.stringify(ov), JSON.stringify(rec), JSON.stringify(pub)]);
+      expect(drawn, 'the hides').toEqual(veilDrawnOf(clone(ov), rec, pub, null));
+      expect(await sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(pub), JSON.stringify(rec), JSON.stringify(drawn)]), 'the served copy')
+        .toEqual(veilFieldsOf(pub, rec, veilDrawnOf(clone(ov), rec, pub, null)));
+    }
+  }, 600_000);
+});

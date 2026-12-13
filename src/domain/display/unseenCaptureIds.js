@@ -120,13 +120,25 @@ const nameless = (card) => !(typeof card.id === 'string' && card.id) && !(card.n
  * record served @returns {unknown}
  */
 export function unseenVeilAddresses(overrides, record, served) {
-  if (!isRec(overrides) || !isRec(record)) return overrides;
+  return oneRuleAt(overrides, record, served).out;
+}
+
+/**
+ * THE ONE RULE's body (217 :: `_gallery_veil_one_rule_at`'s twin; SERVER-VEIL 25, F1): its answer, and beside it the true
+ * ids of the cards the page draws under each id (`at`, keyed `<kind>:<id>`), which the veil's reading of the maker's hides
+ * (veilDrawnOf) reads. @param {unknown} overrides @param {unknown} record @param {unknown}
+ * served @returns {{ out: unknown, at: Record<string, string[]> }}
+ */
+function oneRuleAt(overrides, record, served) {
+  /** @type {Record<string, string[]>} */
+  const none = {};
+  if (!isRec(overrides) || !isRec(record)) return { out: overrides, at: none };
   const veil = isRec(overrides.$veil) ? overrides.$veil : {};
   const marked = Array.isArray(veil.deltas);
   // (SERVER-VEIL 17) a key is an address too: overrides that hold neither hides nor a person's key are served as they are
-  if (!marked && !Object.keys(overrides).some((k) => k !== '$veil')) return overrides;
+  if (!marked && !Object.keys(overrides).some((k) => k !== '$veil')) return { out: overrides, at: none };
   const hidden = hiddenPowerNamesOf(record);
-  if (!hidden.length) return overrides;
+  if (!hidden.length) return { out: overrides, at: none };
   const kinds = Object.keys(CARD_KINDS);
   /** @type {Set<string>} */
   const shown = new Set();
@@ -175,6 +187,18 @@ export function unseenVeilAddresses(overrides, record, served) {
   // of a served frozen copy) leaves the served copy with its whole entry; unseenEventFields serves what it hid as absent
   const legacy = new Set([record, served, veil.snapshot].flatMap((from) => veilCardsOf(from, 'event').filter(nameless)
     .map((card) => `event:${veilCardId('event', card)}`)));
+  /** @type {Map<string, Set<string>>} */
+  const under = new Map();
+  for (const c of cards) {
+    const x = shown.has(`${c.k}:${c.t}`) ? c.t : c.s !== null && shown.has(`${c.k}:${c.s}`) ? c.s : null;
+    if (x === null || (c.k === 'event' && (legacy.has(`event:${c.t}`) || legacy.has(`event:${x}`)))) continue;
+    const kx = `${c.k}:${x}`;
+    if (!under.has(kx)) under.set(kx, new Set());
+    /** @type {Set<string>} */ (under.get(kx)).add(c.t);
+  }
+  /** @type {Record<string, string[]>} */
+  const at = {};
+  for (const [kx, ts] of under) if (ts.size > 1) at[kx] = [...ts];
   const CARD = /^card:([^:]+):([\s\S]+)$/;
   const FIELD = /^field:([^:]+):([\s\S]+):([^:]+)$/;
   let changed = false;
@@ -201,11 +225,11 @@ export function unseenVeilAddresses(overrides, record, served) {
     const to = moved.get(`npc:${k}`) ?? '';
     if (to !== '' && to !== '$veil' && !Object.hasOwn(overrides, to) && !Object.hasOwn(taken, to)) taken[to] = overrides[k];
   }
-  if (!changed && !goneKeys.length) return overrides;
+  if (!changed && !goneKeys.length) return { out: overrides, at };
   /** @type {Record<string, unknown>} */
   const out = { ...Object.fromEntries(Object.entries(overrides).filter(([k]) => !goneKeys.includes(k))), ...taken };
   if (marked && changed) out.$veil = { ...veil, deltas };
-  return out;
+  return { out, at };
 }
 
 /**
@@ -228,7 +252,7 @@ export function veilDrawnOf(overrides, record, served, snapshot) {
     }
     tagged.$veil = veil;
   }
-  const drawn = unseenVeilAddresses(tagged, record, served);
+  const { out: drawn, at: shared } = oneRuleAt(tagged, record, served);
   /** @type {Record<string, any>} */
   let out = overrides;
   const stored = isRec(overrides.$veil) ? overrides.$veil : null;
@@ -244,7 +268,48 @@ export function veilDrawnOf(overrides, record, served, snapshot) {
   for (const [k, v] of Object.entries(isRec(drawn) ? drawn : {})) {
     if (k !== '$veil' && isRec(v) && typeof v.$k === 'string' && v.$k !== k && !Object.hasOwn(overrides, k)) moved[k] = overrides[v.$k];
   }
-  return Object.keys(moved).length ? { ...out, ...moved } : out;
+  if (Object.keys(moved).length) out = { ...out, ...moved };
+  // (SERVER-VEIL 25, F1) A FIELD THE MAKER HID ON A CARD IS NOT SERVED, WHATEVER ROAD THE MAKER TOOK TO HIDE IT: a hide of a
+  // card (an entry that reveals nothing, a card hide, a field hide) is read at the id the page draws it under; a take-back
+  // of a card's own address is read at that address alone
+  if (!Object.keys(shared).length) return out;
+  /** @type {Map<string, string>} each such true id, but the drawn id itself, to the id the page draws */
+  const src = new Map();
+  for (const [kx, ts] of Object.entries(shared)) {
+    const kind = kx.slice(0, kx.indexOf(':'));
+    const x = kx.slice(kx.indexOf(':') + 1);
+    for (const t of ts) {
+      if (t === x) continue;
+      const was = src.get(`${kind}:${t}`);
+      if (was === undefined || x < was) src.set(`${kind}:${t}`, x);
+    }
+  }
+  const CARD = /^card:([^:]+):([\s\S]+)$/;
+  const FIELD = /^field:([^:]+):([\s\S]+):([^:]+)$/;
+  if (stored && Array.isArray(stored.deltas) && isRec(out.$veil) && Array.isArray(out.$veil.deltas)) {
+    const now = out.$veil.deltas;
+    /** @type {unknown[]} */
+    const deltas = [];
+    stored.deltas.forEach((d, i) => {
+      const a = isRec(d) && typeof d.address === 'string' ? (CARD.exec(d.address) || FIELD.exec(d.address)) : null;
+      const x = a ? src.get(`${a[1]}:${a[2]}`) : undefined;
+      const own = !!a && Array.isArray(shared[`${a[1]}:${a[2]}`]) && shared[`${a[1]}:${a[2]}`].includes(a[2]);
+      if (own && isRec(d) && d.hidden === false) return;
+      if (x === undefined || !isRec(d)) deltas.push(now[i]);
+      else if (d.hidden === true) deltas.push({ ...d, address: a && a[3] !== undefined ? `field:${a[1]}:${x}:${a[3]}` : `card:${a?.[1]}:${x}` });
+      else if (d.hidden === false) deltas.push(d);
+      else deltas.push(now[i]);
+    });
+    out = { ...out, $veil: { ...out.$veil, deltas } };
+  }
+  /** @type {Record<string, unknown>} */
+  const hides = {};
+  for (const [k, v] of Object.entries(overrides)) {
+    const x = src.get(`npc:${k}`);
+    if (k === '$veil' || x === undefined || x === '$veil' || !isRec(v) || v.revealDm !== false) continue;
+    hides[x] = isRec(out[x]) ? { ...out[x], revealDm: false } : { revealDm: false };
+  }
+  return Object.keys(hides).length ? { ...out, ...hides } : out;
 }
 
 /**
