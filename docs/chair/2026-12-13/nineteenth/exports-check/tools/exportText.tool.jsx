@@ -255,6 +255,72 @@ describe('EXPORTS CHECK 1: make every export and take its text out', () => {
       }
     }
 
+    if (ONLY.has('settlement')) {
+      // THE REAL ENTRY POINT. Node has no `Worker`, so generateSettlementPDF takes its own main-thread fallback
+      // (react-pdf's `pdf(...).toBlob()`); the Blob is caught where the function hands it to the download link.
+      const { generateSettlementPDF } = await import('../../../../../../src/utils/generateSettlementPDF.js');
+      const { deriveSystemState } = await import('../../../../../../src/domain/state/deriveSystemState.js');
+      let caught = null;
+      const realCreate = URL.createObjectURL;
+      const realRevoke = URL.revokeObjectURL;
+      globalThis.document = {
+        createElement: () => ({ click() {}, set href(_v) {}, set download(v) { if (caught) caught.name = v; } }),
+        body: { appendChild() {}, removeChild() {} },
+      };
+      URL.createObjectURL = (blob) => { caught = { blob }; return 'blob:exports-check'; };
+      URL.revokeObjectURL = () => {};
+      const exportOne = async (dir, settlement, opts) => {
+        caught = null;
+        await generateSettlementPDF(settlement, opts);
+        mkdirSync(dir, { recursive: true });
+        const file = join(dir, caught.name);
+        writeFileSync(file, Buffer.from(await caught.blob.arrayBuffer()));
+        return file;
+      };
+      /** The saved page's campaign, as resolveExportSeam.js:24-56 builds it for a town in a campaign. */
+      const seamFor = (c, saves, saveId) => ({
+        settlementId: saveId,
+        worldState: c.worldState || null,
+        regionalGraph: c.regionalGraph || (c.worldState && c.worldState.regionalGraph) || null,
+        settlements: saves,
+        nameById: Object.fromEntries(saves.map((e) => [String(e.id), e.name])),
+      });
+      try {
+        // (a) The Library card's export of a draft (SettlementCard.jsx:168-171): no campaign, no state.
+        for (const t of towns) {
+          const f = await exportOne(join(OUT, 'settlement', `card-draft-${t.id}`), t.settlement, { phase: 'draft', customTraditions: null });
+          record('E1 settlement PDF', `${t.id} Library card, draft`, f);
+        }
+        // (b) The saved page's export (SettlementDetail.jsx:414-440) of a canon town in a campaign made today, its
+        // towns linked by the Library's card; every variant; the faith seam open (a Cartographer).
+        for (const t of linkedTowns) {
+          for (const variant of ['canon_dossier', 'draft_brief', 'timeline_packet', 'campaign_state']) {
+            const f = await exportOne(join(OUT, 'settlement', `page-canon-${variant}-${t.id}`), t.settlement, {
+              systemState: deriveSystemState(t.settlement), eventLog: [], phase: 'canon',
+              campaign: seamFor(imported, linkedTowns, t.id), faithUnlocked: true, variant, isFounder: false,
+              customTraditions: null,
+            });
+            record('E1 settlement PDF', `${t.id} saved page, canon, ${variant}, campaign today-linked`, f);
+          }
+        }
+        // (c) OLDER DATA: the same towns in the `older` campaign (its Realm data built by hand, TOWNS.md).
+        for (const t of linkedTowns) {
+          for (const variant of ['canon_dossier', 'campaign_state']) {
+            const f = await exportOne(join(OUT, 'settlement', `older-${variant}-${t.id}`), t.settlement, {
+              systemState: deriveSystemState(t.settlement), eventLog: [], phase: 'canon',
+              campaign: seamFor(older, linkedTowns, t.id), faithUnlocked: true, variant, isFounder: false,
+              customTraditions: null,
+            });
+            record('E1 settlement PDF', `${t.id} saved page, canon, ${variant}, campaign older`, f);
+          }
+        }
+      } finally {
+        URL.createObjectURL = realCreate;
+        URL.revokeObjectURL = realRevoke;
+        delete globalThis.document;
+      }
+    }
+
     writeFileSync(join(OUT, 'RUNS.json'), JSON.stringify(RUNS, null, 1));
     writeFileSync(join(OUT, 'TOWNS.json'), JSON.stringify({
       towns: towns.map((t) => ({ id: t.id, name: t.name, tier: t.tier, population: t.settlement.population })),

@@ -79,9 +79,9 @@ execution (the tool under `tools/`, on the towns `tools/TOWNS.md` names).
 | step | status |
 |---|---|
 | 1 the base | DONE (`a7f5a9706`) |
-| 2 row 15 | DONE (this commit): X1, X2 |
-| 3 E1 the settlement's PDF | NEXT: add a `settlement` arm to the tool that calls `generateSettlementPDF` itself (Node has no `Worker`, so it takes its own main-thread fallback; stub `document`, catch the Blob at `URL.createObjectURL`), for the three towns in both phases and the four variants, with the saved page's options (`SettlementDetail.jsx:414-440`), and an older town; read `src/pdf` by the source for the realm's and custom content's words (`src/pdf/lib/liveWorld.js` first) |
-| 4 E2 and E3 the JSON | owed |
+| 2 row 15 | DONE (`4bea5bd27`): X1, X2 |
+| 3 E1 the settlement's PDF | DONE (this commit): X3 to X9; 21 dossiers made by `generateSettlementPDF` itself |
+| 4 E2 and E3 the JSON | NEXT: add a `json` arm that writes the Library's bulk file exactly as `useLibraryBulkSelect.js:98-127` does (`filesWithoutSeeds({ saves }).saves`) for the towns made today and the linked ones; read every string field for a stored sentence naming a closed thing; then the TABLE OF DATA (start file point 4): for a town made today, the count of fields of each closed thing's data the file carries, no judgement. Then E3, the account file (`accountData.js:573-622`), by the source |
 | 5 E4 the campaign's PDF | owed |
 | 6 E5 the World Book | owed |
 | 7 E6 to E9 | owed |

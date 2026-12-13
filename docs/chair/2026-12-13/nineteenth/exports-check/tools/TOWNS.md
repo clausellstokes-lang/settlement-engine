@@ -33,3 +33,11 @@ closed), then `normalizeSettlement`, as every save is. Seeds are fixed, so a fre
 | `older` | `today-linked` with the data only the Realm writes, BUILT BY HAND in the shapes the readers read: `worldState.canonizedAt` (written only by `campaignSpatialCanonize.js:183` and `campaignWorldPulseDeferred.js:326`), a siege (`deployments`, read by `warStatus.js :: liveSieges`), war weariness and a pantheon seat (the fixture of `tests/pdf/campaignPdfLivingWorld.test.js`), and two advance headlines (`source: 'world'`) | NO: ONLY WITH OLDER DATA. It is NOT made by running the Realm; it shows which words need the Realm's data |
 
 Every World Book is made in both faces (`dm`, `player`) and both faith states; every campaign PDF in both faith states.
+
+## THE SETTLEMENT'S PDF (E1), 21 DOSSIERS
+
+The Library card's draft of each town (`SettlementCard.jsx:168-171`: phase draft, no campaign); the saved page's
+export (`SettlementDetail.jsx:414-440`) of each town canon in the `today-linked` campaign, in all four variants, the
+faith seam open, `systemState` derived as the store derives it (`deriveSystemState`), no event log; and each town in
+the `older` campaign, Canon Dossier and Campaign State. The campaign handed to the PDF is built as
+`resolveExportSeam.js:24-56` builds it.
