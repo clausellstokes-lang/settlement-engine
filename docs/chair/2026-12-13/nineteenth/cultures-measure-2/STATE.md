@@ -61,6 +61,18 @@ alone, as the start file asks; it is no way to see a thing a page withholds, so 
 - The naming list's figures split banked and fresh, and the hybrids by tier for the Steppe and Arabic lists.
 - The Mesoamerican word table's candidates measured against the staple's U6 readers once they exist.
 
+## A UNIT BY MESSAGE AFTER THE CLOSE (the chair's message queued 04:43 UTC, read 04:56 UTC)
+
+Items 1 (the drink) and 3 (the honorifics) are answered in REPORT.md from what this measure already held. ITEM 2 IS
+NOT DONE: this seat reached its line (300,000 by its own estimate) at its close. A successor does it alone: read
+`docs/chair/2026-12-13/nineteenth/culture-names-measure/TABLE.tsv` at `8c517991f` on
+`lane/culture-names-measure-2026-12-13` by `git show` (never merged); take the houses it marks as having no counterpart
+in each of the three cultures (in the Mesoamerican: the stables, the shepherds and the dairy, the pack animals, the
+smiths, the cooper, the sawmills, the glassmakers, the printing house, the caravanserai, the coaching inn; the peat
+cutter everywhere); count over `<s>/render-tip` (each row's `institutions`, its `tier` and `culture`) the towns holding
+each, per tier; and say what a town loses if the house is withheld (its service rows, its goods, its faces), proposing
+nothing more. Then item 1's other renamed houses' things against this report's lines, old beside new.
+
 ## RESUME PLAN
 
 Nothing is left of the start file's questions for the three cultures. A successor that must re-take a figure starts

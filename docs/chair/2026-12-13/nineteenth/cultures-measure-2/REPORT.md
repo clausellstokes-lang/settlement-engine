@@ -460,6 +460,30 @@ MEASURE 1's. Every unit changes words the look's lanes print twins of (LOOK HOUS
 - **E-150 point 3 (c), as N-8 point 5 narrows it: it holds**, with the note that the herds, wheels and iron it keeps are
   the owner's to weigh for this one world.
 
+## THE CHAIR'S MESSAGE OF 04:43 UTC (read after the close): ITEMS 1 AND 3, FROM WHAT THIS MEASURE HOLDS
+
+ITEM 1, THE DRINK, old beside new (N-11 point (b)): Mesoamerican "Agave-wine house" stands: this measure's word for that
+world's drink is fermented agave sap (pulque), and "agave wine" is its plain name; Steppe "Mare's-milk house" agrees with
+its lines ("fermented mare's milk"); Arabic "Date-wine house" stands (no line of the Arabic births names another drink).
+The other renamed houses' things want CULTURE NAMES MEASURE 1's table read against these lines: not done (STATE).
+
+ITEM 3, THE HONORIFICS THE GATE PRINTS TODAY (`faceHonorifics.js`), judged by N-8 point 4 (e) as N-11 reads it (a word
+a table knows without a gloss) and by N-8 point 7 (c); each the owner's to veto:
+
+| culture, role | today (towns of this measure) | judged | candidate |
+|---|---|---|---|
+| Mesoamerican, the lord; the monarch | Tlatoani (21); Huey Tlatoani (3) | one tradition's terms in a key of three, a puzzle at most tables | Lord or Lady; Great Ruler |
+| Mesoamerican, the priest | Tlamacazqui (19) | one tradition's term, a puzzle | Priest |
+| Steppe, the lord | Khan, Khatun (25) | known, but the sovereign's own word on a holding's lord | Lord or Lady (this replaces C-4's "Beg or Noyan", which would be a puzzle) |
+| Steppe, the war-leader; the occupying governor | Noyan (0); Darughachi (4) | puzzles | Commander; Governor |
+| Steppe, the priest | Shaman (21) | the plain English word: stands | Shaman |
+| Arabic, the eldest, the village elder, the headman | Sheikh (4) | known without a gloss: stands | Sheikh |
+| Arabic, the lord | Emir, Emira (19) | known: stands | Emir, Emira |
+| Arabic, the governor, the royal governor; the garrison commander | Wali (5); Qaid (43) | puzzles | Governor; Commander |
+| Arabic, the priest, the elder priest | Imam (20) | a living faith's own title: out | Priest; Elder Priest |
+
+ITEM 2, THE HOUSES WITH NO COUNTERPART counted per tier: NOT DONE, at this seat's line; its resume plan names it.
+
 ## APPENDIX: THE TOOLS AND HOW THEY RAN
 
 From the repository root, scratch outside the repository (`<s>`), in this order:
