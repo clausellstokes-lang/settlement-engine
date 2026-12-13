@@ -298,7 +298,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // P142 / D-6 — Table View overlay state. The trigger lives on the Overview since the DM
   // Summary tab was removed (X-5; routed through renderTab's onOpenTableView); this reads
   // the pref reactively so the overlay mounts/unmounts on toggle.
-  const tableViewOpen = useStore(s => s.userPrefs?.tableViewOpen);
+  const [tableViewHeld, setTableViewHeld] = useState(() => !!(playerView || (readOnly && !saveId)) && !!useStore.getState().userPrefs?.tableViewOpen); const tableViewOpen = useStore(s => s.userPrefs?.tableViewOpen) && !tableViewHeld; // N-75: on a reader's page what stands open at opening is the page's own choice, then the reader's
   const setUserPref = useStore(s => s.setUserPref);
   const [activeTab, _setActiveTab] = useState('overview');
   // Analytics: how the next resolved tab came to be selected. A direct tab-strip
@@ -709,7 +709,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       case 'traditions': return <TraditionsTab settlement={s} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
       // The Table View trigger moved here when the DM Summary tab, which carried it, was
       // removed (X-5). A first dossier opens with no teaching card (site defects T, 2026-12-06).
-      case 'overview':   return <OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={publicDossier} playerView={playerView} worldState={owningWorldState} onOpenTableView={flag('tableView') ? () => useStore.getState().setUserPref?.('tableViewOpen', true) : undefined} />;
+      case 'overview':   return <OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={publicDossier} playerView={playerView} worldState={owningWorldState} onOpenTableView={flag('tableView') ? () => { setTableViewHeld(false); useStore.getState().setUserPref?.('tableViewOpen', true); } : undefined} />;
       case 'economics':  return <EconomicsTab settlement={s} narrativeNote={null} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
       case 'services':   return <ServicesTab services={s.availableServices} settlement={s} narrativeNote={null} publicDossier={publicDossier} playerView={playerView} />;
       case 'institutions': return <InstitutionsTab settlement={s} canAuthor={npcAuthoringAllowed} publicDossier={publicDossier} playerView={playerView} />;

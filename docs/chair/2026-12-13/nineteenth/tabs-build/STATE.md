@@ -120,6 +120,32 @@ reads as today (N-16 point 4 (a)).
   the app's own store named it; new, each stands as an empty store leaves it until the reader opens it. No line's words move.
 - On the maker's own page nothing moves (the control).
 
+## UNIT 10, V11 FIND 2
+- THE GUARANTEE (N-75 point 1): ON A READER'S PAGE WHAT STANDS OPEN WHEN THE PAGE OPENS IS THE PAGE'S OWN CHOICE, AND AFTER THAT THE
+  READER'S, WHATEVER THE APP'S OWN STORE HOLDS. On the maker's own page nothing moves.
+- THE ARM, `tests/security/openingPanelsReadThePage.test.jsx`: the Table View; both faces of a shared page and the players' link,
+  what stands mounted and what the page prints when it opens in a state of the app's own store against an empty store; on each face
+  a case of its own holds a reader's own press on the page's own button opening it, from an empty store and from the state; the
+  maker's own page the control. RED AT THE BASE, 3 of 7 failed (the three opening cases), the three press cases and the control
+  green (20:47 UTC, and again at 20:48 UTC with the arm's own page comparison corrected to read each render's own container); 7 of 7
+  at the cure (20:48 UTC).
+- THE CURE, two lines of `src/components/OutputContainer.jsx`, each changed in place, no line moved: 301, on a reader's page
+  (`playerView || (readOnly && !saveId)`, the file's own `publicDossier`, which is bound later) a Table View the app's own store held
+  open when the page opened is held shut; 712, the page's own button lifts that hold before it opens the view as today.
+- THE PLANTS, two, each RED against the arm (3 of 7 each), each restored from a byte copy, the file's sha256 40d39409fbde read equal:
+  both lines at their base text (the opening cases); line 712 alone without the lift (the press cases).
+- THE NAMED RUN AT THE CURE (20:49 to 21:00 UTC), the 99 test files that name `OutputContainer`, `TableView`, `tableViewOpen` or
+  `setUserPref`, the arm among them: 1497 of 1509 (4 skipped). The eight reds are the base's own: `dossierPhoneFloorAllViews` (2),
+  `docCounts` (1), `proseNumerics` (1; no row names a changed line), `styleShorthandLonghand.walker` (1), `playerFilesAtRest` (1),
+  `safetyReaderBytes` (1, the same 3235 rows at the cure's parent), and `writerReach.walker` (1), run by this seat at the seating
+  base `fea0c358a414` and red there with the same row.
+
+### VISIBLE LINES THAT MOVE, old beside new (the owner's to veto)
+- On a reader's page, both faces and the players' link: old, the Table View could stand open over the page as it opened, as the app's
+  own store held it; new, the page opens as an empty store opens it, and the reader's press on "Open Tonight" opens the view as today.
+  No line's words move.
+- On the maker's own page nothing moves (the control).
+
 ## FOR THE JOINER
 `src/components/new/npcComponents.jsx` (SOUTH ASIAN BUILD 2 also changes lines of this file). Seven lines, each changed in place:
 - 132: old `export function NPCRelCard2({rel, style={...}, settlement=null}) {`, new the same with `, reader=false` after
@@ -373,7 +399,7 @@ written here.
 ## THE FINDS
 - V11 FIND 1 (unit 8): CURED.
 - THE V7 FIND (unit 9): CURED.
-- V11 FIND 2 (unit 10): OPEN.
+- V11 FIND 2 (unit 10): CURED.
 - V9, the comments (unit 11): OPEN.
 
 ## STEP 1, THE BASE (19:54 to 20:00 UTC)
@@ -411,12 +437,16 @@ written here.
   `const focusedEntity = useStore(state => state.focusedEntity);`, new `const focusedEntity = usePageFocusTarget();` and a comment.
 - `src/components/dossier/useEntityFocus.js` (a new export, `usePageFocusTarget`, and its read), `useNavigateToEntity.js` (the held
   target, one line, and the returned field), `DossierEntityContext.jsx` 22 (the type): no line of these is keyed by a register.
+- `src/components/OutputContainer.jsx` 301: old `const tableViewOpen = useStore(s => s.userPrefs?.tableViewOpen);`, new
+  `const [tableViewHeld, setTableViewHeld] = useState(() => !!(playerView || (readOnly && !saveId)) && !!useStore.getState().userPrefs?.tableViewOpen); const tableViewOpen = useStore(s => s.userPrefs?.tableViewOpen) && !tableViewHeld;`
+  and a comment; 712: the Overview's `onOpenTableView` callback, old `() => useStore.getState().setUserPref?.('tableViewOpen', true)`,
+  new `() => { setTableViewHeld(false); useStore.getState().setUserPref?.('tableViewOpen', true); }`. Line 828 is TABS BUILD 3's.
 
 ## RESUME PLAN (TABS BUILD 4's; a successor, on any account, starts here with the guarantees alone)
 1. Fetch the record; read the chair's entries newer than N-80 that name this seat or this lane. A ruling there binds first.
-2. Check the branch's remote tip equals HEAD. Run the arms of units 1 to 9 by name, each through `sh scripts/gate-tail.sh npx vitest
+2. Check the branch's remote tip equals HEAD. Run the arms of units 1 to 10 by name, each through `sh scripts/gate-tail.sh npx vitest
    run`, with the figures above.
-3. Units 10 and 11 as the start file and N-75 point 1 word them, With no message in
+3. Unit 11 as the start file and N-75 point 1 word it. With no message in
    context, find each part from its guarantee's sentence by execution, send what you find to the chair by message only, and wait for
    its ruling before you cure.
 4. A plant is restored from a byte copy taken before it, and the file's sha256 read equal.
