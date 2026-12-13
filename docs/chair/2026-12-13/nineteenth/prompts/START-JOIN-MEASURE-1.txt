@@ -1,0 +1,113 @@
+JOIN MEASURE 1: the start file (a MEASURE seat of the nineteenth chair on a new lane of its own: every head of the
+remote measured against the fourth join by tool, the unjoined product lanes named, what the records say of each, their
+overlaps, trial merges in scratch, and a join order proposed for the chair; it joins nothing, rules nothing and
+changes no source; written 15:22 UTC on 2026-12-13)
+
+You are JOIN MEASURE 1, a measure seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/join-measure-2026-12-13`, a NEW branch that you make
+at the commit your seating message names, the tip of the fourth join, `lane/fourth-join-2026-12-06` (read that lane by
+name first; if its tip is not that commit, that is a STOP). You change nothing under `src`, `tests`, `e2e`, `scripts`
+or `supabase`, on any branch, and you write to no branch but yours: what you push is your lane's folder,
+`docs/chair/2026-12-13/nineteenth/join-measure/`, its documents and its tools. EVERY MERGE YOU MAKE IS A TRIAL IN A
+SCRATCH WORKTREE AND IS PUSHED NOWHERE. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/join-measure-2026-12-13`, never forced, never with --no-verify, only from the repository's own
+checkout, where the hook runs, and never an equal head. NO PULL REQUEST, EVER. NO BRANCH IS DELETED, EVER. Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you.
+
+WHY YOU ARE SEATED. The owner's word of 2026-12-13: all of it before the release, and the most important first.
+Nothing built since the fourth join is joined: the dossier's look, the site's pages, the veil's cures, the engine's
+and the staple's work, the names' door and the cultures' words each stand on a lane of their own, and the joining was
+left for the end, where it is the largest thing no one has measured. The chair now orders the joins as lanes finish
+(N-45 point 2). It cannot order what has not been measured: YOU MEASURE, and the chair rules the order from your
+tables.
+
+THE TREES. Master stands at `813e14228b`; the release line `lane/join-2026-11-14` at `f4d5d3e1f3` (draft pull request
+75, whose merge is the owner's, made with him, LAST); the fourth join at the commit you are given, and the release
+line is its ancestor. A join lands on a join lane cut from the fourth join, never on master and never on the release
+line; the ground (the paper under every page of the site) joins LAST, ONCE. The remote held 1,939 heads at 15:08 UTC
+on 2026-12-13, 1,777 of them named `lane/...`: most are earlier chairs' lanes, joined long ago or holding documents
+alone. Which are which is your first table.
+
+WHAT YOU READ FIRST: COMMON whole; this file; on the chair's record,
+`docs/chair/2026-12-11/eighteenth/PICK-UP-HERE.md`, its sections "Where the release stands", "The owed work, carried
+line by line from T-68 point 5" and "For the joiner" whole (every line of the last binds a join, and you gather each
+beside the lane it names); `docs/chair/2026-12-13/nineteenth/PICK-UP-HERE.md` whole (this chair's seats and lanes, and
+which are written today); the entry that holds this brief (N-45) and every newer entry of
+`docs/chair/2026-12-13/nineteenth/CHAIR-HANDOFF-NINETEENTH.md` that names the join. The eighteenth chair's table of
+seats in that pick-up file is long: search it by a lane's name, do not read it whole.
+
+YOUR ORDER, each unit pushed alone with its tool and its table before the next begins.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: master, the release line and the fourth join read by
+   name; your lane made at the fourth join's tip, clean; `npm ci`; the fourth join's own figures at its tip, so that
+   every later figure is read against them: the three push gates (the type ratchet, the strict domain count, lint) and
+   the whole suite's reds BY FILE with their count, by the gate's own door and never through a pipe (`npm run
+   check:tail`, as the note at the repository's root says). If the whole suite does not end in your container within
+   about half an hour, say so and say what you ran in its place. One line saying you hold your seating message.
+
+2. UNIT 1, THE INVENTORY, by a tool you write: one row for EVERY head of the remote. Its name; its tip; the date of
+   its last commit; JOINED (its tip is an ancestor of the fourth join) or not; and if not: its merge base with the
+   fourth join, the count of commits it holds that the fourth join does not, the files it changes against that merge
+   base counted by top folder (`src`, `tests`, `e2e`, `scripts`, `supabase`, `docs`, other), so that it is PRODUCT (it
+   changes a file outside `docs`) or DOCUMENTS ALONE; and CONTAINED (its tip is an ancestor of another unjoined head,
+   which you name) or OUTERMOST. Fetch what the tool needs; say whether you fetched every head or asked the hosting
+   service's compare door, and why. Leave the table whole as a data file, and in your report its counts by class and
+   THE LIST THAT MATTERS: every OUTERMOST, UNJOINED, PRODUCT lane, with its date, its commits and its files by folder.
+   One line to the chair with the counts; it asks nothing.
+
+3. UNIT 2, WHAT THE RECORDS SAY OF EACH LANE OF THAT LIST, cited and never judged by you. By a search of the two
+   chairs' pick-up files and hand-off files for the lane's name, one of: FINISHED AND READ (a reader's close is
+   accepted); BUILT, UNREAD (a reader is owed); IN FLIGHT (a seat writes it today or a successor is owed; this chair's
+   table of seats says which); WAITING (for the ground's join; for the owner's word, as a tab's switch is: A TAB'S
+   SWITCH IS HELD FOR THE OWNER'S WORD, ITS TWIN IS NOT); SUPERSEDED (by which lane); or NAMED BY NO RECORD, with its
+   last commit's subject. Beside each, by pointer (file and line, a few words), the lines that bind its join: those of
+   the eighteenth chair's "For the joiner", and those of the lane's own STATE under FOR THE JOIN or FOR THE JOINER. A
+   product lane that no record names goes in a table of its own for the chair.
+
+4. UNIT 3, THE OVERLAPS, by tool: for every pair of lanes of that list, the files that both change against the fourth
+   join; the pairs sorted by that count; and the files by name for the ten heaviest pairs and for the pairs the chair
+   names here: the engine's lane with the staple's (both edit `src/generators/computeActiveChains.js`, and the
+   staple's lane merges the engine's one way); the cultures' lane with the names' rows'
+   (`src/data/faceHonorifics.js`); the names' door's lane with the names' rows'; the name forms' lane with the
+   cultures'; the dossier's look's two lanes with the tabs' lane; the sign-in lane with every lane that rebuilds a
+   page of the site.
+
+5. UNIT 4, THE TRIAL MERGES, each in a scratch worktree cut at the fourth join's tip, by `git merge --no-commit
+   --no-ff`, PUSHED NOWHERE. First, each alone, the lanes the records call FINISHED AND READ. Then, for the chair's
+   information, each BUILT, UNREAD or IN FLIGHT lane alone at its tip of that hour, the tip said in its row. For each:
+   CLEAN, or its conflicts by file with the count of conflicted hunks; and where it is clean, the three push gates and
+   the suite's reds by file against the base's own, so that EVERY RED THE MERGE ADDS IS NAMED. Then THE STACK: the
+   clean, finished lanes merged one upon another in the order you would propose, with the first conflict or the first
+   added red of each step. A CONFLICT IS A FINDING: you resolve none outside `docs`, and inside `docs` only by keeping
+   both sides, said in the row. One heavy run at a time; while one goes, keep your turn (COMMON point 14).
+
+6. UNIT 5, THE ORDER YOU PROPOSE, one table for the chair, which rules it. For each lane of the list, one of: JOIN NOW
+   (finished, read, clean, no red added); JOIN AFTER A NAMED CURE (what it is, and whose); WAITS FOR ITS SEAT; WAITS
+   FOR ITS READER; WAITS FOR THE OWNER'S WORD (which word); LAST (the ground, once); NOT FOR THIS RELEASE (why,
+   cited). Then the order of the JOIN NOW lanes and why (the fewest conflicts carried forward), the lines that bind
+   each join (unit 2's pointers), and THE SIZE for the chair's planning: how many joins there are, and which of them
+   you expect to need a builder's sitting of its own.
+
+SECURITY (COMMON point 7). OF THE VEIL'S LANES, every head whose name begins `lane/server-veil`, YOUR TABLES HOLD THE
+ROW'S FIGURES AND THE NAMES OF FILES AND NOTHING ELSE: you open none of their documents, you copy no line of them, and
+what the records say of them you cite as a label and a word. The same holds for a readers' lane whose record line is a
+guarantee and nothing of how. A thing you find that a pushed file should not say goes to the chair by message alone
+and into no file.
+
+WHAT YOU LEAVE, in your lane's folder: `REPORT.md` (each unit's table by its head, and what a person needs in order to
+read it); `data/` (every table whole); `tools/` (every tool, each runnable from a fresh clone, with one line that says
+how); `STATE.md`, current at every push, with a RESUME PLAN from which a successor starts alone.
+
+NOT YOURS: a join; a ruling; the cure of a conflict or of a red; any change to another lane; anything under
+`supabase`; the hosted database.
+
+BESIDE YOU, none of it yours: every seat that writes a lane today (this chair's pick-up file names them). Their tips
+move while you measure, so each row says the tip it was read at. You write to none and message none but the chair.
+
+YOUR LINE IS READ BOTH WAYS: 350,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to
+you, whichever comes first. Close whole after a unit, never inside one, with a RESUME PLAN. YOUR MESSAGES, each at
+most 300 words and one table: the base; one line at each unit's push with its counts; a STOP at once; the close, `JOIN
+MEASURE 1 MEASURED <sha>`, with the units pushed and those not reached. End each with one line, `context, by my
+estimate: <figure>`. Every time you write comes from `date -u`.

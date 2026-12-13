@@ -6016,3 +6016,71 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 6. OWED BY THE CHAIR, beyond N-43 point 12: family C's table read whole and ruled with its addendum, then the
     cross-table's order; the briefs of a successor for NAMES ROWS BUILD 4, of NAME FORMS BUILD 5 and of WORDS CHECK 2;
     a reading before each seating.
+
+- **N-45 THE OWNER'S WORD: ALL OF IT BEFORE THE RELEASE, THE MOST IMPORTANT FIRST; THE ORDER; THE JOINS ARE ORDERED AS
+  LANES FINISH; THREE CHANGES TO THE CHAIR'S OWN WORK; TWO SEATS CLOSED, TWO SEATED, FOUR BRIEFED (written 15:22 UTC
+  on 2026-12-13).**
+  - 1. THE OWNER'S WORD, in the chat at about 15:10 UTC on 2026-12-13. He asked where everything stands before the
+    release and why it takes so long. The chair answered both and recommended that the cultures' depth ship culture by
+    culture after the release. HE REFUSED THAT: all of it is done before the release, and the chair works the most
+    important first. The recommendation is not raised again.
+    - (a) THE ORDER, the chair's, his to reorder: (1) security: the veil's cures, then their reader; (2) the join:
+      measured now, then the finished lanes joined as they finish; (3) the economy: the engine's and the staple's
+      lanes, then the joining of the two; (4) the first screens and the false promises: sign in, the Create page, a
+      reading of the exports; (5) the dossier's look, joined, each tab's switch on his word; (6) the houses' names
+      through one door; (7) the cultures: the six's rows, the titles, the church's words, the name forms, the given
+      names, the food's words; (8) the site's remaining pages; (9) the closing read, the pictures, his checklist.
+    - (b) Until 18:00 UTC the week's spare allowance is lost if unused, so seats of (6) and (7) run too. From 18:00
+      UTC the six places go to (1) to (4) first.
+  - 2. THE JOINS ARE ORDERED AS LANES FINISH AND NO LONGER LEFT FOR THE END. Unchanged: the ground joins LAST, ONCE; a
+    tab's switch is held for the owner's word; the merge of pull request 75 is his, made with him, last; a join lands
+    on a join lane cut from the fourth join. JOIN MEASURE 1 is briefed: a measure that joins nothing. The chair rules
+    the order from its tables.
+  - 3. THREE CHANGES TO THE CHAIR'S OWN WORK, each within its grants.
+    - (a) SHORT ENTRIES: an entry says what is ruled and where its proof stands, and no more.
+    - (b) BIGGER UNITS: a builder's successor takes its predecessor's RESUME PLAN as its order; one message a unit;
+      one line a commit, which asks nothing; a STOP only where the plan or the brief names one. A second reader is
+      seated only for security and for words that must be searched.
+    - (c) The joins, as point 2.
+  - 4. THE HONORIFIC CELLS ARE BUILT WHERE THE HONORIFICS' FILE IS WRITTEN (the one point NAMES ROWS BUILD 4 left open
+    on N-44 point 4 (c)): on the cultures' lane, by its builder, at the chair's order, so that one lane writes
+    `src/data/faceHonorifics.js`. The names' rows' lane builds the role words alone. The two travel together at the
+    join. ORDERED OF THE CULTURES' BUILDER, after the unit it is in, red first: for the Mesoamerican-inspired alone,
+    the cells that print "Head Monk" and "Head Nun" for the abbot, the senior abbot, the abbess and the senior abbess
+    print "Head Priest" and "Head Priestess"; no other culture's cell moves; a moved holder is named for signing.
+  - 5. A SERVICE'S LABEL IS NO HOUSE'S NAME. NAMES BUILD 5 found, at its daily life batch `b6df67e89567` (the scan 16
+    to 15), that two services bear the words of a house's stored name, and read them as no house's name. ACCEPTED:
+    they print as stored and pass through no door of the houses' names. NAMED, NOT BUILT: the services' labels are a
+    list no reader has read for the cultures.
+  - 6. CLOSES, AND WHAT CAME BY MESSAGE.
+    - (a) NAME FORMS BUILD 4: `BUILT 7ff0ab3ef664` (14:45 UTC). Pushed: the Germanic-inspired rows; find 3
+      (`3d03adb72`); find 1 (`d89223624`). NOT BUILT: find 2 and the pins, first in its RESUME PLAN. The chair reads
+      the two cures with the pins' table.
+    - (b) NAMES ROWS BUILD 4: `BUILT 5c7cf51cdafb` (about 15:01 UTC). Pushed: N-42 point 5 (`d43bb0286`); N-43 point 3
+      (a) (`29cb0f9b1`). NOT BUILT: N-44 point 4. CORRECTED BY NAME: the chair's message of 14:33 UTC expected 43
+      lines of the field to move with the courts' amendment. NONE MOVES: the 43 were the courts' names and the chief
+      judge's face, built before; the courts' own lines are drawn in none of the 192 births.
+    - (c) SOUTH ASIAN BUILD 6: its base, and the 18 signed holder cases pinned at `a250660b7`. Its one line to veto,
+      the honorifics' table grown from 67 rows to 79, the signed table's own size: NOT VETOED.
+    - (d) SERVER-VEIL 25, by message at 15:07 UTC: EVERY ROW BUILT. F1, the row whole: HOLDS, with one arm more than
+      the chair's four, NOT VETOED. F2's arm: BUILT. F8: CURED. D8: CURED. Nothing of how. Its proofs run. A reader
+      after it is owed and is briefed next.
+    - (e) ENGINE STEP 13: seated 14:55 UTC, `session_01FbPLbcjWudnkTj9TrHNR2a`; its base equals its predecessor's
+      figures.
+  - 7. THE SEATS.
+    - (a) SEATED: SITE-PAGE SIGNIN 17 at 15:16 UTC, `session_01FbPLbfb1GvcjdMF2PwA8gk`, on the eighteenth chair's
+      start file, the lane at `c08b185b53ab`. LISTS CHECK 2 at 15:17 UTC, `session_01FbPLbckn4Tx7yy4QHDPCTC`, on a
+      reading taken at its seating. Seven run.
+    - (b) N-44 POINT 2 (c)'s HALF HOUR IS AMENDED BY NAME: a seat is seated when its brief is on the record and a
+      reading taken at its seating shows room. The chair reads the meter at every heartbeat against three lines of its
+      own, at 16:30, 17:00 and 17:30 UTC; a reading over a line closes the last seats of point 1 (a)'s order at once.
+    - (c) BRIEFED WITH THIS ENTRY, each seated when it is on the record: JOIN MEASURE 1 (a new lane,
+      `lane/join-measure-2026-12-13`, at the fourth join's tip); EXPORTS CHECK 1 (a reader; a new lane,
+      `lane/exports-check-2026-12-13`, at the doors' lane's tip `32e27953b207`); NAME FORMS BUILD 5; NAMES ROWS BUILD
+      5.
+    - (d) AT 18:00 UTC THE SIX: the veil's seat, the join's, the engine's, the staple's, the sign-in's and the
+      exports' reader. Every other seat is told at its seating to close whole by 17:45 UTC and takes a successor when
+      a place frees.
+    - (e) AFTER THE RESET six seats spend a week's allowance in about a day of unbroken running. THE CHAIR STOPS
+      SEATING AT A LINE OF ITS OWN BEFORE THE LIMIT, so that the owner's own use and the chair's answers to him are
+      never stopped by it. What would shorten the calendar beyond that is the plan's allowance, which is his.
