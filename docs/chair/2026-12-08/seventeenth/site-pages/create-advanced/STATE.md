@@ -42,7 +42,7 @@ GONE (the product prints them with every fold closed at 1440; the fragment does 
 | "Size" in the "?" mark's spoken name | NOT BUILT: aria-label "Help: Settlement size" | ConfigurationPanel's HelpPopover for the size field (a ruled word: a words commit) |
 | "Thorpe"; "Random" one way | BUILT | the size select; terrain "Auto (from route)" kept by RULED-10 X3 |
 | Sliders in one ink | NOT BUILT: FIVE hues, PrioritySliders.jsx:34-38 (#A0762A, #8B1A1A, #5A2A8A, #1A5A28, #4A1A4A via `swatch`), drawn at :72 (`accentColor`) | |
-| Closing chips as a field list | NOT BUILT | WizardCloseout.jsx:241-252 (GOLD_BG chips) |
+| Closing chips as a field list | NOT BUILT | WizardCloseout.jsx (the GOLD_BG chips; gone from the file since SITE-PAGE CREATE V row 3, `993b63854`) |
 | Services search first, with a label | HALF: the search exists and stands first in its strip; NO visible label (placeholder only) | ControlsStrip.jsx:42-48; label words SAMPLE-NEW |
 | Service rows as a ruled table | NOT BUILT (rows are ghost buttons with inline counts; no column heads) | ServicesTogglePanel.jsx:190-232; heads SAMPLE-NEW |
 | One gold action on the screen | NOT BUILT when a grid is open: the chosen filter pill is `variant="gold"` | ControlsStrip.jsx:75 (shared by the three grids) |
