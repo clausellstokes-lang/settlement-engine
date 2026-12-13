@@ -1,3 +1,93 @@
+`git rev-parse HEAD` at seating: 88e4dab753275dfb6fe1e66240218b897de2fbc2, a strict ancestor of the lane's tip with nothing ahead and a clean worktree; fetched by its explicit refspec and fast-forwarded --ff-only to 0bbf67c88ebb2654171f39cc574e5284ed7a7e04, read equal letter for letter at 23:21 UTC on 2026-12-12; the record at f8bc839929.
+
+# LOOK PEOPLE 4 (the eighteenth chair; the people's own build file)
+
+Seated by the chair's message of 23:19 UTC, 2026-12-12; start file `prompts/START-LOOK-PEOPLE-4.txt` on the record (written
+23:15 UTC), read whole with `COMMON-EIGHTEENTH.md`. Every time here is UTC, from `date -u`.
+
+## THE BASE (step 1), 23:22 to 23:33 UTC on 2026-12-12, sent to the chair at 23:33 UTC; HELD, E-147 point 3
+- The 25 walker files with `organicPeopleTowns`, `goalPrintSites.walker` and `organicPeopleRollSheet`: 8 files red, 18 failing
+  tests, 431 passing: LOOK PEOPLE 2's table file for file, count for count, first lines as placed. No red off it.
+- The twin's guard `peopleRollProves` whole: 14 of 14 (362 s). `signing-red-set.mjs`: RED 202, LIST 202, EQUAL.
+
+## UNIT 1, THE PICKS (23:33 to 23:34 UTC), each by `git cherry-pick -x`, unedited
+| Picked | As | Conflicts, each resolved as the start file orders |
+|---|---|---|
+| the colon `63eff76e59` | `5960e78434` | the look's STATE (this lane's kept), `economicsLedgerProves` (this lane's kept), `resourcesLedgerProves` (absent here: left absent) |
+| "Via" `6f45ad2b14` | `514560c8d9` | the look's STATE, `economicsLedgerProves` (this lane's kept) |
+| K7 `6a5e74ee1b` | `48b3379f54` | the look's STATE (this lane's kept) |
+No other conflict. The kit's files after the picks equal the look's lane at c660967dd2 (`organicDevices.css`,
+`organicOneForm`, `organicDevices` test, `verbLineTarget`: empty diffs), but for one comment of `Devices.jsx :: SectionFold`
+that differed before the picks (a look commit this lane does not carry; not touched).
+- THE KIT'S ARMS by name after the picks: `organicOneForm`, `organicDevices`, `verbLineTarget` 34 of 34. The twin's guard 14 of 14.
+- THE RED FORESEEN AT SEATING DID NOT COME: `organicOneForm` stayed green after the colon pick, because its walk reads only
+  the pages that carry the look's main mark (`.lk-ledger-page` or `data-look-page="main"`), and the roll draws its own
+  surface without one, so the walk passes over the roll's four pages (and the houses' twin pages) without a word. NAMED FOR
+  THE JOINER, NOT CHANGED (the file is the look's): the walk could hold that it reads every page it lists. This lane's own
+  arm (unit 2) reads the roll's labels instead.
+- A RED NEW AFTER THE PICKS, THE LOOK'S, LEFT FOR THE JOIN: `tests/ui/economicsLedgerProves.test.jsx`, 7 tests (its PENDING
+  lines for unit 5's labels). Green at this lane's base (13 of 13, a scratch worktree at 0bbf67c88e) and green on the look's
+  lane at the "Via" pick (21 of 21, a scratch worktree at 6f45ad2b14); red here only because this lane keeps its own older
+  copy, as the start file orders. The look's copy replaces it at the join.
+- `organicSamples`' drift guard red from the colon pick until unit 3's minting (the pages inline the old sheet and labels).
+
+## UNIT 2, THE ROLL'S OWN LABELS TAKE THE OWNER'S COLON
+- RED FIRST, `cafe42319e`: `tests/design/organicPeopleRollColon.test.jsx` (this lane's own), 3 tests: (1) on the roll's four
+  pages rendered fresh from the registry, every label of a card ends in exactly one colon and none is followed by a colon
+  run, the ties another holds stay sentences, with non-vacuity (each page prints labels; the owner's city prints ties' kinds,
+  the others' sentences, "Wants:", "Temperament:", "Secret:"); (2) the roll prints a label in one place, through the kit's
+  `labelWords`, no colon typed into a label's words; (3) a hand-built ousted card with no allegiance holds "Exposed" bare (a
+  label alone on its line takes none, E-124 point 4 (c)). RED at the picks: (1) 505 labels bare (the city 346, the thorp 7,
+  the players' city 148, the players' thorp 4) and (2); (3) green there by construction.
+- THE CURE, `0606c63d44`: `PeopleRoll.jsx` imports `labelWords`; its one line `Line` prints the label through it where a
+  value follows and bare where none does; the tie a person holds is drawn by `Line` (the same markup as before); the head's
+  comment and the line's comment say what the owner ruled. The run-in "<name> holds a tie to them: <kind>" untouched.
+  The arm 3 of 3. PLANT (the line prints its label bare): red, 505 faults and (2); restored, sha256 b81f57f781d858cd read equal.
+- MOVED WITH THE RULED CHANGE (E-147 point 3), the twin's guard's PENDING list, old beside new:
+| Old line | New line |
+|---|---|
+| "labels with no colon ("Secret", "Constraint", "Flaw vain")", E-70 point 7 (d): the live card's "Secret: ", "Constraint: " and a trait's ": " made bare | "the owner's colon", E-124 point 4 (b), E-129 point 4, applied last (after the order, which reads a tie's kind as its words): the live card's bare "Wants", "Standing", "Disposition", "How they deal", a tie's kind and the allegiance's and whereabouts' badges where words follow take the colon; a trait's, "Constraint:" and "Secret:" carry it on both sides |
+  The guard whole 14 of 14 (23:50 to 23:56 UTC). PLANT (the new line taken out): red, 6 tests, every fault a ':' count (e.g.
+  "people-roll-thorp-0 / the owner's page / every fold open: ':': live 5, roll 8"); restored, sha256 86d265fe5f49309292bf read equal.
+- WORDS A PERSON READS, old beside new (the owner's own word; for his veto): on the roll's cards "Temperament Patient" now
+  "Temperament: Patient", and likewise every label a value follows: a trait's label, "Hidden allegiance:" (or its lifecycle
+  badge), the whereabouts' badge, a tie's kind ("Outstanding Debt: <name>", "Tie: <name>"), "Constraint:", "Wants:",
+  "Standing:", "Disposition:", "How they deal:", "Secret:". Nothing else is added or cut.
+- GATES BY NAME at `0606c63d44` (00:01 to 00:03 UTC on 2026-12-13): the 25 walker files with `presumedThings.walker`, the
+  people's towns, the goal walker, the row sheet, the new arm, `organicDevices` and `verbLineTarget`: the base's 18 failing
+  tests, first lines equal, and one more, `organicSamples`' drift guard (until unit 3). eslint on the three files clean.
+
+## FOR THE OWNER
+- People's sample cards now print the colon after every label its value follows, as the look's own pages do since your
+  word ("Wants: ...", "Temperament: Patient", "Outstanding Debt: <name>"). The pages show it once minted (unit 3).
+- A row whose lead line holds "Pin" no longer stands taller (K7, picked); the pages show it once minted.
+
+## FOR THE OWNER'S SIGNING
+- Nothing yet. Unit 3's pages come for the chair's signing on that commit's diff.
+
+## FOR THE JOINER
+- Picked from the look's lane, unedited: the colon, "Via", K7 (three commits, above).
+- Kept as this lane holds them through the picks: the look's STATE, `economicsLedgerProves` (red here, the look's copy
+  replaces it), `resourcesLedgerProves` absent.
+- New: `tests/design/organicPeopleRollColon.test.jsx`. Changed: `PeopleRoll.jsx`, `peopleRollProves.test.jsx` (one PENDING line).
+- Named, not changed: `organicOneForm`'s walk passes over pages without the look's main mark.
+
+## RESUME PLAN (a successor can start here alone)
+1. Fetch the record; read the chair's entries newer than E-147 that name the people, the look, the kit or this seat.
+2. UNITS 1 AND 2 BUILT AND PUSHED in one push (E-147 point 3).
+3. UNIT 3, THE PAGES MINTED AGAIN, pushed alone: in a clean scratch worktree at the tip, `UPDATE_ORGANIC_SAMPLES=1 npx vitest
+   run tests/design/organicSamples.test.js`; expect the people's four roll pages (kit sheet with K7's rule, the colon's
+   labels) and the houses' eight `look-houses-*` (kit sheet) and the look's own pages to move. COMMIT ONLY THIS LANE'S: the
+   people's four and the houses' eight, each in a commit of its own (the houses' as LOOK PEOPLE 3 did for K5 and K6, by a
+   scratch copy of the tool limited to those pages if the tool writes others). Proof table: each page's diff is the kit's
+   sheet and the colon's labels alone. Then the drift guard green on those pages (it stays red on the look's own pages this
+   lane does not mint? read it: if so, name it, do not mint the look's pages).
+4. UNIT 4, THE PICTURES, pushed alone, as the start file words it.
+5. Scratch of this seat (not on the lane): worktrees at 0bbf67c88e and 6f45ad2b14 for the economics placement.
+
+## CLOSE
+Not closed: units 1 and 2 pushed; units 3 and 4 next.
+
 `git rev-parse HEAD` at seating: 88e4dab753275dfb6fe1e66240218b897de2fbc2, a strict ancestor of the lane's tip; fetched by its explicit refspec and fast-forwarded to e7886f79bc01f505d85fad31358698afa53324f8, read equal to `lane/dossier-look-people-2026-12-12` by name at 13:30 UTC on 2026-12-12; the record at 09cd8f0ca6.
 
 # LOOK PEOPLE 3 (the eighteenth chair; the people's own build file)
