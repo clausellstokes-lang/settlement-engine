@@ -29,7 +29,19 @@ FIND 2: `supplyWebWarfare` takes `supplyKernel :: deriveConsumingLinks` and prin
 
 NOTHING BUILT: no source, no test changed. The checkout stands on the pushed source.
 
-IF THIS SEAT IS LOST BEFORE THE RULING: ENGINE STEP 6's RESUME PLAN (below) stands for (a2), with these two finds before it: the chair's ruling on this STOP, found on the record (N entries newer than N-10 naming ENGINE STEP 7), decides whether the channels' readers and `supplyWebWarfare` come inside (a2). THE LANE IS STILL NOT JOINABLE BETWEEN (a1) AND (a2).
+THAT STOP WAS RULED AT 05:00 UTC (below).
+
+## THE CHAIR'S RULING OF 05:00 UTC, HELD (N-12; written 05:06 UTC)
+
+BOTH FINDS ARE INSIDE (a2). (a2) is THREE COMMITS APART, each red first with its own field proof over the 720, none worse than its parent: (i) the world pulse's other readers and the regional state (N-7); (ii) ONE READING AT THE DOOR of a value, string or object, carrying a good's own id (its good by its key, its label never matched): the three local `goodId`s (`tradeSalience`, `tradeWar`, `supplyCompleteness`) become one; proof: the count of node and channel goods carrying an own id that any reader reads as another id (none after, today's beside), and a walk of every canonicaliser call under `region/` and `worldPulse/`; (iii) THE FOUR SENTENCES of `supplyWebWarfare`: an own id prints as its good's printed name, in the sentence's case, by rule, through the door; catalogue and `custom.` ids print as today; proof: a test over the goods' table whole, and a walk of every other sentence interpolating a good's id or a link's input. NAMED AND NOT BUILT, FOR THE REALM'S OWN LANE: those four sentences print a raw id for every other good (`arcane_reagents`, `custom.grapes_and_must`); a second cause, older than this lane, on the Realm's pages (tabled). THE CHANNEL'S ID: measured before (i) is built; a twin or a channel left unpointed is a STOP. The lines that move go old beside new for the owner. (a2) whole comes for signing in one message; then (a3), a measure first, in its own. THE LANE IS JOINABLE AGAIN ONLY WHEN (a2) IS SIGNED.
+
+## THE CHANNEL'S ID MEASURED: A STOP (sent to the chair at the time of the message; nothing of the product changed)
+
+DRAFTED, NOT COMMITTED: (ii) and (i) together in `data/u6-a2-draft.patch.txt` (inert; `git apply` it at `292af9ebaa`). (ii) is its hunks in `supply/listEntryGoods.js` (`ownGoodOf`, `keyedGoodId`; `catalogueGoodsOfEntry` reads an own-id value first), `tradeSalience.js`, `tradeWar.js` and the `goodId` of `supplyCompleteness.js`; (i) is the rest. No red first, no plant, no gate yet run on either: the measure only. The checkout stands on the pushed source.
+
+THE MEASURE (`tools/u6-a2-channels.mjs`, `data/u6-a2-channels.md`): the 720 in 120 pools of six in the plan's order; a graph made today (the tip's `deriveGraphWithDiscoveredCandidates`), derived again into it under the draft's reading (as the manual "discover channels" does, `store/campaignRegionalSlice.js` :117), and a fresh graph under the draft. (1) channel ids that move: 2,936 of today's not minted again, 2,621 new, in 105 pools; (2) TWINS: 2,124, in 74 pools (`...r2r_hamlet_5.r2r_hamlet_0.grain_salt` kept beside `...grain`); (3) channels of the stored graph the re-derived graph lacks: 0. (2) is more than none: the STOP the ruling names. BY READING, THE CAUSE IS OLDER THAN THIS LANE: `graph.js :: channelIdFor` keys a channel on its goods' ids, and `addRegionalChannels` merges by id and prunes nothing, so ANY change of a pair's goods (a list edited, a town regenerated, a reading changed) mints a twin beside the stored channel. The twins include catalogue goods (salt leaving a channel), not only goods with no id.
+
+IF THIS SEAT IS LOST BEFORE THE RULING: the ruling on this STOP is found on the record (an N entry newer than N-12 naming ENGINE STEP 7). With it, apply the draft, split it into (ii), (iii) and (i) as N-12 orders, each red first. THE LANE IS NOT JOINABLE.
 
 # ENGINE STEP 6
 
