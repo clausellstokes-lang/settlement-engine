@@ -23,7 +23,7 @@ ruling: the chair signs each list's table before a cell moves.
 
 | list | names read | STANDS | LEAVES | NOT FOUND | searches |
 |---|---|---|---|---|---|
-| south_asian place words (`settlementSuffixes`) | 30 | 5 (4 on recall) | 15 | 10 | 59 |
+| south_asian place words (`settlementSuffixes`) | 30 | 5 (4 on recall) | 15 | 10 | 67 (59, and 8 for the two rows sent back) |
 | greek men (`maleNames`) | 89 | 17 (12 on recall) | 70 | 2 | 83 |
 
 ## THE LISTS AT THE BASE
@@ -95,6 +95,33 @@ reads it a form of "-vataka", the swap at 13; "-kotta" (Loharakotta, Kalhana's R
 Stein, 1897), a spelling of "kota" (18); "-durga", found in 555 and after 1250 only (Mandapa-durga;
 Chitrakuta-maha-durga); "-tirtha", "-sthana", "-cheri" and "-padi", found only as a ford's, a temple's, a quarter's or
 a region's name.
+
+THE TWO ROWS SENT BACK (N-39 point 5 (c)), ANSWERED AT 13:27 UTC. The swaps at 11 ("ur") and 14 ("adri") began with a
+vowel, which the maker's join refuses. Each new swap begins with a consonant and was asked as the claim and its
+denial (queries P1 to P8, 8 searches):
+- 11 "halli" (leaves, as tabled): SWAP "kudi". CLAIM: "Velvikudi", the village of the Pandya grant of about 769 to
+  770 (encyclopaedia; Epigraphia Indica 17, which also discusses a "Mannaikkudi"); "kudi" a common place-name
+  ending and a word for a settlement (a paper on Tamil place names in the Brahmi inscriptions of Sri Lanka). DENIAL:
+  the same paper says the word later came to mean a caste and a clan, undated; nothing found against the ending in
+  the age. THE OTHER CANDIDATE, thin: "nallur" ("Vikkiramasolanallur", a village called after the king, South Indian
+  Inscriptions 12; "Cholanallur", Indian Antiquary 26; both undated in the summaries; "Nallur" alone is also a
+  whole village's name).
+- 14 "bagh" (leaves, as tabled): SWAP "vati", THIN. CLAIM: Chandravati, the Paramara capital below Abu, a capital
+  township by the 10th to 11th century by excavation (encyclopaedia, "Paramaras of Chandravati"); Lakshmanavati,
+  Lakhnauti, named for Lakshmana Sena in the 12th century (encyclopaedia; Banglapedia; an older Indian Antiquary
+  article). DENIAL: nothing says either name is later, but no record of the age was found naming either city: the
+  first names its capital also Chandrapalli, and the second is known from a chronicler of the 13th century. A JOIN
+  TO NOTE: the first half "Chandra" with "vati" prints "Chandravati", a real town of the age. THE OTHER CANDIDATE,
+  thin: "kshetra" ("Purushottama-kshetra", Puri, in a grant of Anangabhima III, about 1230, Epigraphia Indica 28,
+  its wording not shown; a sacred zone more than a town).
+- P1 to P8: "cholanallur" Chola inscription village named after king / "Nallur" Tamil place name etymology "good
+  village" nal ur toponym / Velvikudi grant Pandya village names ending "kudi" inscriptions place-name suffix / Tamil
+  toponymy "kudi" suffix meaning tenant clan habitation place names Karaikudi etymology inscriptions / "Chandravati"
+  Paramara of Abu capital inscription 11th century and "Lakshmanavati" Sena capital Gauda / Lakhnauti
+  "Lakshmanavati" origin of the name Sena inscriptions or only Muslim chroniclers Minhaj Tabaqat-i-Nasiri Gauda /
+  earliest inscription naming "Purushottama-kshetra" OR "Prabhasa-kshetra" OR "Ekamra-kshetra" 11th 12th century
+  epigraphic mention / "kshetra" means sacred zone or region not a town; Purushottama kshetra mahatmya Skanda Purana
+  date, Ekamra Purana date later medieval
 
 THE QUERIES (each helper's words as it reported them):
 - LA1: abad ganj bagh Persian suffixes Indian place names introduced Delhi Sultanate Mughal / earliest recorded place

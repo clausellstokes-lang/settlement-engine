@@ -61,8 +61,10 @@ it writes this folder alone.
   STATE gives it; nothing newer names this seat.
 - A FAULT OF THIS SEAT'S, SAID PLAINLY: the line above first went out at `8ba2bd576541` labelled 13:15 UTC, written
   before the clock was read; the clock read 13:14 UTC. Set right here.
-- NEXT: (1) the two place-word swaps owed (11 and 14, each beginning with a consonant), sent by message; (2) the
-  Greek-inspired women's list (`greek.femaleNames`, 82). This seat's recall sort of both, unsearched and no finding,
+- 13:27 UTC: THE TWO PLACE-WORD ROWS SENT BACK, ANSWERED (8 searches): 11 "kudi" (Velvikudi, the Pandya grant of
+  about 769 to 770), 14 "vati", thin (Chandravati; Lakshmanavati); the other candidates "nallur" and "kshetra",
+  thin. In the report's place-words section and FOR-THE-BUILDER.md; sent to the chair by message.
+- NEXT: the Greek-inspired women's list (`greek.femaleNames`, 82). This seat's recall sort of both, unsearched and no finding,
   was made in its scratch and is not on the branch: a successor sorts afresh.
 
 ## NOT DONE

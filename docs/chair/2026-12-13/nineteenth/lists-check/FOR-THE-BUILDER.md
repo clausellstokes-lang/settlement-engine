@@ -18,9 +18,9 @@ first half that ends in one; a swap that begins with a consonant is owed for eac
 | 6 | ghat | (4) a later spelling of "ghatta" | ghatta |
 | 9 | garh | (4) a later spelling | kuta |
 | 10 | kot | (6) a later spelling of "kota" (18) | kataka |
-| 11 | halli | (6) a later spelling of "palli" (12) | ur |
+| 11 | halli | (6) a later spelling of "palli" (12) | kudi (sent back for "ur"; for signing) |
 | 13 | wadi | (4) a later form | vataka |
-| 14 | bagh | (5) a Persian word | adri |
+| 14 | bagh | (5) a Persian word | vati, thin (sent back for "adri"; for signing) |
 | 20 | ganj | (5) a Persian word | hatta |
 | 21 | peth | (6) a later spelling of "peta" (24) | samudra |
 | 23 | mandal | (4) a later spelling of "mandala" | mangalam |
