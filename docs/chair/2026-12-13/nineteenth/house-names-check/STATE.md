@@ -1,6 +1,6 @@
 5a64473b5e6fbe69c0a03ffd211becb57db754b1
 
-# HOUSE NAMES CHECK 2: STATE (written 12:07 UTC on 2026-12-13, at the Latin-inspired push)
+# HOUSE NAMES CHECK 2: STATE (written 12:19 UTC on 2026-12-13, at the Greek-inspired push)
 
 A reader seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the successor of HOUSE NAMES
 CHECK 1 by pointer. Branch `lane/house-names-check-2026-12-13`, read by name at seating at
@@ -38,7 +38,8 @@ changes no source and no test and rules no name: it finds, the chair rules, the 
 
 | culture | names read | STANDS | THIN | DOES NOT STAND | NOT FOUND | searches | pushed |
 |---|---|---|---|---|---|---|---|
-| latin | 52 | 20 | 30 | 0 | 2 | 54 (turn 1) | with this STATE |
+| latin | 52 | 20 | 30 | 0 | 2 | 54 (turn 1) | `32113fab2759` |
+| greek | 43 | 21 | 19 | 3 | 0 | 45 (turn 1) | with this STATE |
 
 - THE BASE MESSAGE sent to the chair at 11:56 UTC (it asked nothing).
 - THE LATIN-INSPIRED: no row does not stand. Two NOT FOUND faces left as the five's plain words ("the keeper of the
@@ -46,12 +47,16 @@ changes no source and no test and rules no name: it finds, the chair rules, the 
   first of two equal chief magistrates; its honorific still prints "Mayor" (the cultures' lane's); "Cohorts of the
   watch" were Rome's alone; the healing temple's reason ("the hospital came later") holds only of a hospital for the
   town's sick, the army's being of the first century.
-- THIS TURN'S SEARCHES: 54 of 200.
+- THE GREEK-INSPIRED, asked of the polis, whole: TWO ROWS DO NOT STAND, SENT TO THE CHAIR at about 12:16 UTC in one
+  message: "Relay inn" with its face (the relay was Persia's; the polis kept no post; the reading gives the polis's
+  inn), and "Hippodrome" for the arena (a race course in the polis; armed bouts came with Rome; the measure's ground
+  was Constantinople's, which N-29 point 4 took out). Both are in FOR-THE-BUILDER.md, awaiting the chair's ruling.
+- THIS TURN'S SEARCHES: 99 of 200 (54 and 45).
 
 ## NOT DONE
 
-- THE FIVE STILL TO READ, in the start file's order: greek, norse, celtic, then germanic, slavic.
-- FINDINGS AWAITING THE CHAIR'S RULING: none.
+- THE FOUR STILL TO READ, in the start file's order: norse, celtic, then germanic, slavic.
+- FINDINGS AWAITING THE CHAIR'S RULING: the two Greek-inspired rows above.
 
 ## RESUME PLAN (a successor starts here alone)
 
