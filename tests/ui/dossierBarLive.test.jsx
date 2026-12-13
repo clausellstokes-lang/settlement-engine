@@ -345,6 +345,7 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
       "import '../../styles/organicDevices.css';",
       "import './dossierBar.css';",
     ]);
+    // anchored: the import list above, read whole, proves code is the bar's module
     expect(code).not.toMatch(/\buse[A-Z]\w*\(|useStore|store\//);
   });
   test('(2) THE AUDIENCE, by the live expressions over the same props, character for character, never by a prop of the part\'s own', async () => {
@@ -430,6 +431,7 @@ describe('THE BAR, LIVE: (5) the hand-built cases, each through every visitor\'s
     }
     // THE NAME WRAPS: the sheet lets it break anywhere and never cuts it (how it lays out at 390 is the lane's STATE's measure)
     expect(block('.lk-db__name')).toMatch(/overflow-wrap: anywhere;/);
+    // anchored: the line above proves rules holds the name's own rule
     expect(rules).not.toMatch(/text-overflow|line-clamp|white-space: nowrap/);
   }, 900000);
 });
@@ -544,6 +546,7 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
       }
     }
     // a plain rule of the part's sheet, inside the bar alone; the primitive is not edited and keeps its pencil elsewhere
+    // anchored: the next line proves rules holds the pencil's rule inside the name
     expect(rules).not.toMatch(/!important/);
     expect(block('.lk-db__name .editable-pencil'), 'the rule, inside the name').toBeTruthy();
     const primitive = read('src/components/primitives/EditableInline.jsx');
@@ -561,6 +564,7 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
     const trigger = mine.querySelector('[role="button"]');
     expect(trigger.getAttribute('aria-label')).toBe('Edit settlement name');
     // the type is the name's own: the primitive's trigger declares none of its own
+    // anchored: the line above proves trigger is the name's edit control
     expect(trigger.getAttribute('style')).not.toMatch(/(^|;\s*)(font[\w-]*|color|line-height|letter-spacing|text-transform|text-decoration[\w-]*)\s*:/);
     // the primitive's one mark, its pencil, is not drawn in the bar and takes no room (the arm above, in every state); the
     // primitive's transparent underline at rest stays, 1 px under the name (LOOK FRAME 5's STATE, unit C2 (i))
@@ -601,7 +605,9 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
     }
     // anchored: the four tones are asserted above; no other colour is written in the sheet
     expect(rules.match(/#[0-9a-f]{3,8}\b/gi)).toHaveLength(4);
+    // anchored: the line above proves rules holds the four tones of the bar's sheet
     expect(rules).not.toMatch(/rgba?\(|hsl|border-radius: (?!0)|box-shadow|::before|::after|url\(/i);
+    // anchored: the four tones asserted above prove rules is the bar's sheet
     expect(rules).not.toMatch(/lk-rail|lk-bar\b|lk-f3|lk-sl/);
   });
   test('MOUNTED BY NOTHING: no file of the app imports the part or its sheet, and the part imports no sample', () => {
@@ -612,6 +618,7 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
       .filter((p) => /DossierBar(\.jsx)?['"]|dossierBar\.css/.test(readFileSync(p, 'utf-8')));
     expect(users).toEqual([]);
     expect(SOURCE.length).toBeGreaterThan(0);
+    // anchored: the line above proves SOURCE, of which code is the stripped text, is built
     expect(code).not.toMatch(/samples\/|LookRail|lk-rail/);
   });
   test('(9) THE SAMPLE PAGES OF THE READ-ONLY BAR are minted as the app would mount the part: each page\'s bar is the part\'s markup for its town and its host\'s title', async () => {
@@ -656,6 +663,7 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
     // the draft's bar is the wizard's toolbar, not the part's
     const draft = LOOK_SAMPLES.find((x) => x.id === 'look-frame-rail-draft-city');
     expect(parse(renderToStaticMarkup(draft.render())).querySelectorAll('.lk-db').length).toBe(0);
-    expect(draft.stylesheet).not.toContain(SHEET_PATH);
+    expect(draft.stylesheet.length, 'the draft names its sheets').toBeGreaterThan(0);
+    expect(draft.stylesheet).not.toContain(SHEET_PATH); // anchored: the line above proves the subject is there to be searched
   });
 });

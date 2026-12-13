@@ -807,6 +807,7 @@ describe('THE BAND\'S SHEET: its four colours each declared once at the head of 
     expect(colours.map((x) => x.toLowerCase()).sort()).toEqual(['#1a0808', '#1a0a0a', '#4a1a1a', '#c06060']);
     const head = sheet.slice(0, sheet.indexOf('}') + 1);
     for (const c of ['#1a0a0a', '#4a1a1a', '#c06060', '#1a0808']) expect(head).toContain(c);
+    // anchored: the lines above prove sheet is the bill's sheet, its four colours read
     expect(sheet).not.toMatch(/border-radius:\s*(?!0[;\s}])/);
   });
 });

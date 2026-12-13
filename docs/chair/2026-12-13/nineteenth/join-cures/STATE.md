@@ -23,8 +23,8 @@ errors and 40 warnings, each exit 0 and equal to the joiner's. Each unit's walke
 
 | unit | state | commit |
 |---|---|---|
-| 1, the manifest's rows | BUILT | this push |
-| 2, the bare negatives (29) | next | |
+| 1, the manifest's rows | BUILT | `6650e7286` (pushed) |
+| 2, the bare negatives (29) | BUILT | this push |
 | 2b, the park-debt arm (109 against 106) | | |
 | 3, the registers' rows | | |
 | 4, one reader | | |
@@ -44,6 +44,28 @@ head. None `uncovered`; `uncoveredBaseline` unmoved (186).
 | arm | base | after |
 |---|---|---|
 | `mutationCoverageManifest`, TOTALITY | red, 11 files | GREEN, 10 of 10 |
+
+### UNIT 2: THE TWENTY-NINE BARE NEGATIVES
+
+Each site takes the anchor JOIN CURES 1's unit 4 took (the model `0ff98235fa`): a one-line `// anchored:` marker on the
+line above the assertion (or on its own line) naming the positive it rests on; where the test held no positive on the
+same subject, one positive line reading that subject. No assertion weakened, moved or removed.
+
+| file | sites | positives added |
+|---|---|---|
+| `tests/components/CardVoice.test.jsx` (the people's) | 1 | none: the next line holds the whole markup |
+| `tests/design/organicPeopleRollColon.test.jsx` (the people's) | 1 | none |
+| `tests/ui/institutionsRollProves.test.jsx` (the houses') | 1 | 1: each file read exports |
+| `tests/ui/servicesBandFold.test.js` (the houses') | 2 | 2: the bill's sheet holds its rules; the kit's holds the fold's |
+| `tests/ui/servicesBillProves.test.jsx` (the houses') | 1 | none |
+| `tests/ui/dossierBarLive.test.jsx` (the frame's) | 8 | 1: the draft names its sheets |
+| `tests/ui/dossierRailLive.test.jsx` (the frame's) | 8 | 1: the rail is drawn |
+| `tests/ui/sectionListLive.test.jsx` (the frame's) | 7 | none |
+
+| arm | base | after |
+|---|---|---|
+| `negativeAssertionAnchor.walker` | red, 29 sites in 8 files | GREEN, 9 of 9 |
+| the eight files, each by name | green | green, 150 of 150 (CardVoice 10, organicPeopleRollColon 3, institutionsRollProves 24, servicesBandFold 9, servicesBillProves 21, dossierBarLive 25, dossierRailLive 32, sectionListLive 26) |
 
 # JOIN CURES 1: STATE (kept current at every push)
 

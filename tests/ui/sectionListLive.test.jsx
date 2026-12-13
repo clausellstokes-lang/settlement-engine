@@ -275,16 +275,19 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
     expect(d).toMatch(/\.lk-sl-list \{[^}]*display: block;/);
     // THE PIN IS THE RAIL'S (LOOK FRAME 6, unit R1; the measure's (d)): the list's desk form stands in the rail's column and
     // pins nothing of its own (tests/ui/dossierRailLive.test.jsx holds the rail's pin)
+    // anchored: the lines above prove d holds the list's desk rules
     expect(d).not.toMatch(/\.lk-sl-list \{[^}]*position: sticky/);
     expect(d).toMatch(/\.lk-sl-column \{ grid-column: 2;/);
     expect(d).toMatch(/\.lk-sl-jump \{ display: none; \}/);
     // anchored: the desk rules are asserted inside the container query above; no rule anywhere asks the window's width
     expect(CSS).not.toMatch(/@media[^{]*width/);
+    // anchored: the desk rules asserted above prove CSS is the list's sheet
     expect(CSS).not.toMatch(/\bvw\b|100vw/);
     expect(CSS.match(/@container/g)).toHaveLength(1);
     // Below the desk the list is hidden and the row shown (outside any query).
     expect(block('.lk-sl-list')).toBe(' display: none; ');
     // Nothing reaches the dossier's bar, and nothing reaches the kit's page where it carries a width of its own (P3).
+    // anchored: the line above proves CSS holds the list's own rule
     expect(CSS).not.toMatch(/\.lk-bar|\.lk-page|max-width: none/);
   });
 
@@ -324,6 +327,7 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
     expect(block('.lk-sl')).toMatch(/--lk-sl-dock: var\(--lk-site-header, var\(--sf-header-h, 0px\)\);/);
     expect(CSS.match(/--lk-site-header/g)).toHaveLength(3); // the one read, and twice in the sheet's own comments
     expect(CSS.replace(/\/\*[\s\S]*?\*\//g, '').match(/--lk-site-header/g)).toHaveLength(1); // one read in the rules
+    // anchored: the lines above prove CSS reads the header property once
     expect(CSS).not.toMatch(/--lk-site-header:/); // the list never declares the header: a page's header sets it
     // Every dock (each sticky top, each landing) is the one property's: no other length stands for a header.
     const rules = CSS.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -331,6 +335,7 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
       if (m[1] === 'top' && m[2] === '50%') continue; // the select's caret, inside its field
       expect(m[2], m[0]).toMatch(/var\(--lk-sl-dock\)/);
     }
+    // anchored: the loop above proves rules holds the dock's reads
     expect(rules).not.toMatch(/--sf-header-h(?!, 0px\))/); // the product's header is read only as the fallback
     // The mark's foot is the dock's: the row's foot while it shows, else the sticky list's own top (the component).
     expect(SOURCE).toMatch(/const dock = dockEl \? parseFloat\(getComputedStyle\(dockEl\)\.top\) \|\| 0 : 0;/);
@@ -398,6 +403,7 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
     await scrollTo(1500); expect(marked()).toBe('#hand-head-3');
     await scrollTo(1540); expect(marked()).toBe('#hand-head-2');
     // NOT CARRIED, named for the chair (STATE, Step 0 row (3), R6): the sample's smooth move is a rule on the site's root.
+    // anchored: the arms above prove CSS is the list's sheet that marks the heads
     expect(CSS.replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/scroll-behavior|(^|[\n,}])\s*(html|:root|body)\b|:has\(/);
   });
 
@@ -480,6 +486,7 @@ describe('THE SECTION LIST, LIVE: R7, R8 (what it is called, and where it is not
     expect(code).not.toMatch(/samples\/|LookSectionList|look-f3|lk-f3/); // anchored: its own imports are read below
     expect([...code.matchAll(/from '([^']+)'/g)].map((m) => m[1])).toEqual(['react', './Manuscript.jsx']);
     expect(code).toContain("import './sectionList.css';");
+    // anchored: the lines above prove code is the list's module and imports its sheet
     expect(CSS.replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/lk-f3/);
   });
 });
