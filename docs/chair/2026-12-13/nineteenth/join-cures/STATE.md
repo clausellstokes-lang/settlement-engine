@@ -21,8 +21,8 @@ joiner's joined-tree figures).
 | 3, the park-debt arm | BUILT | `8318352dbb` (pushed) |
 | 4, the anchors | BUILT | `75a5077aa3` (pushed) |
 | 5, the Foundry journal's case | BUILT: A LINE RE-AIMED, for signing | `7768e5daa3` (pushed) |
-| 6, the render test's clock | BUILT | this push |
-| 7, the twelve not classed (a measure) | next | |
+| 6, the render test's clock | BUILT | `b640ef6fc3` (pushed) |
+| 7, the twelve not classed (a measure) | MEASURED, sent 19:58 UTC; no cure | this push |
 
 ### UNIT 1: A FIRST PAGE THAT READS NO SUPPLY TABLE LOADS NONE
 
@@ -182,6 +182,27 @@ THE PLANT: the case's clock set to 5,000 ms: the three cases red exactly as the 
 the search's and the house's-needs case); taken out, the file's sha256 equal. (The plant was run before a two-line
 comment fix; the file as pushed reads sha256 `08e6dd23...8eb8d`.)
 
+### UNIT 7: THE TWELVE NOT CLASSED AND THE ONE MORE `tuningRegister` ARM (A MEASURE, NO CURE)
+
+Each of the 13 files run by name in scratch worktrees at the fourth join `cdd43784ba` and at this lane's tip `b640ef6fc3`
+(19:38 to 19:57 UTC). None is the container's: the three suites the joiner saw fail load and pass at the base here.
+Sent to the chair by message at 19:58 UTC; nothing is cured without an entry of the chair's.
+
+| file | base | tip | cause | kind |
+|---|---|---|---|---|
+| `domainAnyCastBaseline` | green | 4 red | new domain files with any-holes: `supply/supplyAccount.js` 25, `supply/supplyLaws.js` 54, `supply/supplyTownInputs.js` 4 (the supply account's, through the trunk); `display/supplyLineWord.js` 6 (f2's) | A DEFECT THOSE LANES BROUGHT |
+| `institutionTable.walker` | green | 1 | its header's service rows over thirty births, 1,837 now 1,822 | HELD FOR THE ONE SIGNING (the engine step's moved births, N-66 point 2 (b)) |
+| `mutationCoverageManifest` | green | 1 | seven new test files with no manifest row: `createAdvancedCensus`, `createBasicCensus` (the Create page's); `dossierDeviceCeilings`, `lookOrder`, `organicSampleTowns` (the look's, through the trunk); `depositWithholding`, `supplyAtSeam` (through the trunk) | A DEFECT THOSE LANES BROUGHT |
+| `noLegacyFactionReaders.walker` | green | 1 | `src/domain/events/batch.js:152 linkedFactionIds`, f2's `201d420feb` | A DEFECT f2 BROUGHT |
+| `poolDominance.walker` | green | 1 | a drawn pool with no row: `ledger:NPC_STRUCTURE.religious__economic_stress__subordinate` | A DEFECT A LANE BROUGHT, the lane not traced |
+| `proseCorpusBytes` | 2 red | 2, equal | six state leaves over their committed bytes | THE BASE'S OWN |
+| `proseFamilyContract.walker` | green | 3 | Wizard News 421 to 413, scalar rows 38,417 to 37,849, two families' counts | HELD (the engine step's moved births) |
+| `newsHeadlineContract.walker`, `newsVoiceContract.walker` | green | the suite fails | "Wizard News introductions drifted: expected 421, got 413" | HELD (the engine step's moved births) |
+| `ruinFilterRoster.walker` | green | 2 | `src/domain/supply/supplyTownInputs.js` reads the raw `.institutions` roster, neither through the ruin filter nor exempt (the count 120 to 121) | A DEFECT THE SUPPLY ACCOUNT BROUGHT |
+| `samenessCensus.walker` | green | 1 | fourteen fixed captions of the look's sample towns (`components/organic/samples/towns/*.town.json`) counted as drawn | A LANE'S, THE LOOK'S (whether its STATE holds it was not read) |
+| `sourceCitationIntegrity.walker` | green | 1 | two docs cite past the end of `WizardCloseout.jsx` (238 lines) and `CharacterPresetCard.jsx` (201), both shortened at merge 5 | A DEFECT THE CREATE PAGE'S LANE BROUGHT |
+| `tuningRegister.walker` | 2 red | 3 | base: P2 two files 0 to 1 (`printedFigures.js`, `publicProse.js`), the ceiling 541 to 543; the one more: `tonightSheet.js#WANT_MAX_WORDS` dependents moved | THE BASE'S OWN, and the one more a lane's (readers of it changed with the look; not traced to one commit) |
+
 ## FOR THE OWNER'S SIGNING (nothing recorded by this seat)
 
 | figure | old | new | held by |
@@ -195,6 +216,8 @@ comment fix; the file as pushed reads sha256 `08e6dd23...8eb8d`.)
 - THE FIRST PAGE IS LIGHT AGAIN: the supply tables no longer load with it. Before: about 1,429 kB (449 kB compressed).
   Now: about 1,223 kB (391 kB compressed), within 400 bytes of where the fourth join stood. The tables now load
   with the generator, which reads them.
+- Nothing a visitor reads changed. No town is born differently. One test line now expects the owner's word "supply
+  disrupted" where it expected "impaired" (for signing, above).
 
 ## FOR THE JOINER
 
@@ -221,10 +244,16 @@ comment fix; the file as pushed reads sha256 `08e6dd23...8eb8d`.)
 - UNIT 3. GUARANTEE: no more files park on `each` alone than the ceiling, 106; supplyRecipes is credited. ARM: the
   lighting walker's park-debt arm.
 
-## RESUME PLAN (a successor starts here alone)
+## RESUME PLAN (a successor starts here alone; JOIN CURES 1 CLOSED at its line, 2026-12-13)
 
-1. Clone whole, `npm ci`, check out `lane/join-cures-2026-12-13` at its remote tip. Read COMMON-NINETEENTH.md, the start
-   file, the chair's entries N-59 point 3, N-60 point 1, N-66, N-67 and every newer entry naming this seat, then this STATE.
-2. Units BUILT are in the table above. Go on at the first unit not BUILT, in the start file's order.
-3. Unit 7: each `tests/lint` file the joiner's STATE lists NOT CLASSED (twelve) and the one more red `tuningRegister` arm,
-   run by name at `cdd43784ba` and at the tip, one table by message; no cure without an entry of the chair's.
+1. Clone whole, `npm ci`, check out `lane/join-cures-2026-12-13` at its remote tip and check `git rev-parse HEAD` against
+   it. Read COMMON-NINETEENTH.md, the start file, the chair's entries N-59 point 3, N-60 point 1, N-66, N-67 and every
+   newer entry naming this seat or lane, then this STATE.
+2. UNITS 1 TO 6 ARE BUILT AND PUSHED; UNIT 7 IS MEASURED AND SENT. Nothing is owed by the start file.
+3. WHAT WAITS ON THE CHAIR: a ruling on unit 7's DEFECT rows (who cures which, if any); the signing of the rows under FOR
+   THE OWNER'S SIGNING (the engine chunk's size, the re-aimed journal line, the census count). Build nothing of unit 7
+   without an entry of the chair's.
+4. HOW THE MEASURES WERE MADE (scratch, outside the repository, nothing pushed): the first-paint tool copies
+   `vendorPdfLazy`'s three functions and sums raw, gzip 9 and Brotli 11 over the entry's static closure; the chunk
+   graph was compared base to cure edge by edge and size by size; the lighting walker's each-only list was read by
+   setting its ceiling to 0 in scratch worktrees; the journal's lines by a probe test placed in scratch worktrees.
