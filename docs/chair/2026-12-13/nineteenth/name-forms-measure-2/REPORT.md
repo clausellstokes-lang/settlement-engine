@@ -14,8 +14,8 @@ this file and the appendix says how they ran. Times are from `date -u`.
 | (1) RUN AGAIN FOR THESE TWO | NAME FORMS MEASURE 1's births remade and read by its own tools: every figure equal to its (1d) and (1e) (the read's output identical, line for line). Arabic-inspired: 24.6% of people bear three words, all of them "ibn X"; 293 of 1,192 women bear "ibn", a son's word; a whole name twice in 1 town of 20, 2 cities of 12, 5 metropolises of 12. Steppe-inspired: a whole name twice in 1 town of 18, 7 cities of 21, 10 metropolises of 23. | See (1). |
 | (2) and (3): ARABIC | Its second names are of its medieval frame in kind (fathers' names, origins, tribes) but most read as one famous scholar or a real city (58%), 9.8% are a name of God worn bare, and none reads the person. In this world a person bore a given name and was known further by the father's name ("ibn", "bint"), a parent's name ("Abu", "Umm"), a byname (a nickname or a granted honorific) and a nisba (origin, trade, tribe, family, patron); NO hereditary surname for most, and NOTHING IN A NAME'S SHAPE implied nobility: which house's nisba it was did, with the regnal and the granted honorifics. A great house's clients bore its nisba. | Twelve forms: the father's name, the own trade ("al-Khayyat"), the parent's trade ("Ibn al-Haddad", the Smithson of this world), origin from the culture's own place-words, a family's, a tribe's, a nickname in plain English, the kunya; the noble's house nisba, the client's, the sovereign's regnal laqab, the court's granted honorific. "-iyya", "bint" and "Umm" for women. "al-Warraq" STANDS for the age. |
 | (2) and (3): STEPPE | Its second names are clans (48.6% of people) and peoples, cities and dynasties of six centuries, worn as bare surnames; 58 of its given names are of the twentieth century. In this world (the Mongol khanates, 13th and 14th c.) a person bore ONE name and no surname, placed where needed by the clan in the genitive ("of the Jalayir"), the father or a trait; titles after the name; nothing in a name implied nobility: the title did, and "khan" was the golden kin's alone after 1206. A wife kept her birth clan. | Eight forms, every tag in plain English: one name alone, "of the" clan, "son of", a trait, "of" a town, an office; the noble's great clan, shared by its commoners (an exception to rule); "of the Golden Kin" for the ruler. "Great Khatun" RIGHT ("yeke qadun", 1240); "Great Khan" HALF RIGHT (the title was qa'an, khagan, from 1229). |
-| (4) | AFTER THE TWO CULTURES | |
-| (5) | AFTER THE TWO CULTURES | |
+| (4) | The forms replace the surname cures; the slur, the given names and the town halves go on as ruled. A title before a name reads true for the Arabic-inspired and NOT for the Steppe-inspired, whose titles followed the name ("Batu Khan"). The Arabic list is of its frame in kind; the Steppe list is of many ages. | The honorific's place keyed by culture, after the name for the Steppe-inspired (a new mechanism, the chair's to rule). See (4). |
+| (5) | NF-2 must carry one name alone, a part before the given name, four parts, particles and a tag that is no surname; NF-3 must never read "ibn X" or a Steppe tag as the surname; NF-5 must never give a Steppe wife her husband's clan. | See (5). |
 
 ## (1) WHAT THIS SEAT RAN AGAIN, FOR ITS TWO CULTURES
 
@@ -415,6 +415,80 @@ the father's name by rule from the men's list once its twentieth-century names a
 noble wives. The given names are N-12 point 5 (h)'s and go on as ruled.
 
 THE SAMPLES: `SAMPLES.md`, STEPPE, by `nf-samples.mjs --culture=steppe`.
+
+## (4) HOW IT MEETS WHAT IS RULED AND WHAT IS BEING BUILT, FOR THESE TWO CULTURES
+
+- **THE LISTS' DEFECTS**, CULTURES MEASURE 2's for these two (its sections and C-5), by N-12 point 5 (h)'s kinds.
+  ARABIC. The slur: DOES NOT WAIT; replaced in place by "al-Warraq" (N-17 point 9 (b), SOUTH ASIAN BUILD 3's second
+  commit), which these forms keep as a trade word. The five names of God, the eighteen real cities and lands, the
+  twenty-one famous men, the dynasty, the two fragments and the three regnal epithets among the surnames: THE FORMS
+  REPLACE them (THE DATA). The women bearing "ibn": the forms' "bint" cures them. STAND and go on as ruled: the given
+  names of another world, the French spellings and the doubled spellings; "Abdullah", built on the name of God, named for
+  that cure; the town suffixes of other worlds (C-5), on which A4's origin waits; the latent titles.
+  STEPPE. The peoples', cities' and dynasties' names and the doubled spellings among the surnames: THE FORMS REPLACE them
+  (THE DATA). STAND and go on as ruled: the 58 twentieth-century given names (T3's fathers wait on them), the
+  great khans' names, the names on the wrong sex, the titles and plurals as names, another world's names (all given
+  names); the town names' halves (C-5), on which T5 waits; the nine latent titles.
+  THE ORDER for a builder, as NAME FORMS MEASURE 1's (4): the slur; the given names and the town halves; then NF-1 with
+  these two cultures' pools as data where the chair places them.
+- **THE STEPPE-INSPIRED MONARCH'S TITLE**: "Great Khatun" RIGHT; "Great Khan" HALF RIGHT (the Steppe section).
+- **A TITLE BEFORE A NAME** (`src/data/faceHonorifics.js`; NAME FORMS MEASURE 1's order: the title, the whole name, the
+  mark of a generation). ARABIC: READS TRUE; that world put a title first ("al-Amir", "Shaykh", "Qadi"): "Emir Ali ibn
+  Hamid al-Khalidi", "Sheikh Abu Ali Yusuf", "Qaid Yusuf al-Haddad". Where a form already carries rank: the regnal laqab
+  with a ruler's word before it is the period's own style ("Sultan al-Mansur Yusuf"); but a woman sovereign's "Sitt al-Mulk"
+  (lady of the realm) with "Queen" before it says "lady" twice: she takes no pool word, or the chair rules another. STEPPE:
+  DOES NOT READ TRUE IN ITS OWN WORLD: titles followed the name ("Batu Khan", "Töregene Khatun", "Sorghaghtani Beki",
+  "Qarachar Noyan", S-S6): today the product prints "Khan Batu". PROPOSED for the chair: the honorific's place keyed by
+  culture, after the given name for the Steppe-inspired ("Batu Khan of the Kiyad", "Ergene Khatun of the Oirat"); it needs
+  NF-2's stored parts, and is a new mechanism, not built here. No Steppe form carries rank, so nothing is said twice.
+- **THE LISTS' AGE AGAINST THE MEDIEVAL FRAME, AND THE FOOTING**, one line each, for the chair's ruling:
+  - ARABIC: the second names are OF THE FRAME in kind (ninth- to fourteenth-century nisbas and fathers' names) but are
+    famous men and real cities; the given names hold a modern and another world's share; the medieval form was ism,
+    nasab, kunya, laqab and nisba, with no hereditary surname for most. FOOTING: maps and recalled, sound on the parts,
+    thin on the countryfolk, the unfree and namesakes (Schimmel, "Islamic Names", 1989; Sublet, "Le voile du nom", 1991;
+    Bulliet, "The Patricians of Nishapur", 1972).
+  - STEPPE: the list is OF MANY AGES: medieval clans beside peoples, cities and dynasties of the eleventh to the
+    seventeenth century, and 58 given names of the twentieth; the medieval form was one name, with the clan in the
+    genitive, the father or a trait, and titles after it. FOOTING: maps and recalled, sound on the one name, the clan and
+    the titles, thin on townsfolk, servants and namesakes (de Rachewiltz, "The Secret History of the Mongols", 2004;
+    Rybatzki, "Die Personennamen und Titel der mittelmongolischen Dokumente", 2006; Golden, "An Introduction to the
+    History of the Turkic Peoples", 1992).
+- **THE BLEND**: NAME FORMS MEASURE 1's (4) holds for both: a blended person takes one culture, drawn once, and its forms
+  whole.
+
+## (5) WHAT THESE TWO CULTURES ASK OF NF-1 TO NF-7
+
+NAME FORMS MEASURE 1's (5) sets out the one mechanism and its units; they are not designed again here.
+- **NF-1, THE MAKER**, must read for these forms: the town's noble powers (A9's house nisba and T7's great clan, one per
+  power; A12's house served; T2's lord's-clan share), the face's title (A2's trade word, T6's office), an elder's title
+  (A8's weight), the sovereign's seat (A10, T8), and for a Steppe noble wife a consort clan that is not her husband's.
+- **NF-2, THE STORED SHAPE**, must carry beyond a given name and one second name: ONE NAME ALONE (T1); a part BEFORE the
+  given name (A8's kunya, A10's regnal laqab, A11's honorific), a lower-case "al-" at its head that needs its capital at a
+  sentence's head (NAME FORMS MEASURE 1's (1b): `generalStateProse.js:1685`, `powerStateProse.js:700`); more than two
+  parts (A9: given, "ibn", father, house); particles inside a part ("ibn", "bint", "al-", "of the", "son of"); a tag that is
+  no surname (T2 to T6); the house's or the clan's part that kin share; for the Steppe, the honorific's place after the
+  given name. The owner's to grant, as NF-2 is.
+- **NF-3, A LATER MENTION**: ARABIC, the given name for A1, A3, A7 and A8, the nisba where the person is known by it (A2,
+  A4, A5, A6, A9, A12, as that world's "shuhra"), the regnal laqab for A10; NEVER "ibn X" alone, which names the father
+  (today's `laterMentionWords` already prints "Ahmed" out of "ibn Ahmed", and every A1 name would do it). STEPPE, the one
+  name always; never the clan, the father or the trait.
+- **THE READERS OF (1b) THAT BREAK on these forms**: `laterMentionWords` (both, above); the capital slot on a leading
+  "al-" (A10); the possessive templates on a tag ("Badai of the Jalayir's" reads as the clan's); the whole-name keys and the
+  narrative linker on T1's one-word names; the rename guard, which refuses more on ONE and on a shared "al-Khalidi".
+- **NF-4, NO WHOLE NAME TWICE**: holds; T1's one name raises the collision rate in the Steppe-inspired small places, so the
+  re-pick must reach it. **NF-5, KIN**: ARABIC, half-siblings share the nasab only with one father, cousins a family's,
+  tribe's or house's nisba, a wife keeps her father's (two parts, as "married into" needs); STEPPE, kin share the clan, but
+  a wife NEVER bears her husband's clan (that world married out of the clan): a unit of NAME FORMS MEASURE 1 that gave a
+  spouse the house's part would not hold here. **NF-6 and NF-7** hold as written.
+- **DATA TO AUTHOR**: ARABIC, about 70 trade words, 20 inherited trades, 10 to 15 nicknames, 12 place-words by rule, 10
+  tribes, 7 regnal laqabs, 8 granted honorifics; STEPPE, about 12 traits, 12 office words, 6 consort clans; both after the
+  given names' and the town halves' cures.
+- **THE PROOF, for these two**, over the banked and fresh births: the forms' shares by standing and tier against the two
+  tables; no A9 house nisba or T7 great clan outside its noble power beyond the ruled shares (A12's servants and the high's
+  fifth; T2's lord's-clan share and the high's quarter); the regnal laqab and "of the Golden Kin" on the ruler alone; sex
+  honoured ("bint" and "daughter of" on every woman: today 293 of 1,192 Arabic-inspired women bear "ibn"); kin sharing what
+  kin share, the Steppe wife excepted; no whole name twice in a town (today, by `nf2-mine.mjs`: Arabic 8 towns of 90,
+  Steppe 18 of 112).
 
 ## APPENDIX: THE TOOLS AND HOW THEY RAN
 

@@ -15,7 +15,9 @@ Start file `START-NAME-FORMS-MEASURE-2.txt` on the record at `a1335fbb0a25`, its
 - STEPPE-INSPIRED: CLOSED WHOLE in REPORT and SAMPLES (eight forms; "Great Khatun" right, "Great Khan" half right). Its
   research was given to a helper of this seat's own (the start file allows one culture); every claim a form rests on was
   searched again by this seat (S-S1 to S-S7), and the rest is marked "the helper's map".
-- (4) and (5): NOT YET WRITTEN.
+- STEPPE-INSPIRED PUSHED at `a39a56e23924` (07:23 UTC; one line to the chair).
+- (4) and (5): WRITTEN for the two cultures, as rows the whole report can take; the one table filled. THE SEAT IS CLOSED
+  with this commit.
 
 ## FACTS A SUCCESSOR NEEDS
 
@@ -33,7 +35,8 @@ the stored parts of a new birth stay NAME FORMS MEASURE 1's NF-2, the owner's to
 
 ## RESUME PLAN
 
-1. Both cultures are closed whole. NEXT: (4) and (5) for the two cultures as rows the whole report can take (the lists'
-   defects by kind; the monarch's title, done in the Steppe section; a title before a name, where the Steppe title
-   follows the name in its own world; the lists' age and the footing, one line each; what NF-1 to NF-7 must carry for
-   these forms); the one table's (4) and (5) rows filled; push; the close message, `NAME FORMS MEASURE 2 READ <sha>`.
+1. CLOSED: both cultures, (1) for them, (4) and (5). Nothing of this seat's brief is left undone.
+2. FOR THE CHAIR'S RULING, named and not ruled here: the two exceptions to the noble pairing (the Arabic house's clients;
+   the Steppe lord's poorer clansmen); the Steppe townsfolk's Arabic-manner convention, named and not proposed; "Great
+   Khan" or "Khagan"; the honorific after the name for the Steppe-inspired; the parent's trade in plain English or in
+   Arabic. A successor with the web open checks the works named in REPORT (4) first.
