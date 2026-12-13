@@ -2947,3 +2947,102 @@ They stand until an entry here rules otherwise.
     cut with its sentences and the chair's find, the rows' builder unblocked, the veil's rows by label, and the time
     labels above.
   - 11. OWED, NOT RULED HERE: as N-25 point 13; and the Norse-inspired lists' rows, with the lists' reader.
+
+- **N-27 THE CELTIC-INSPIRED NAME FORMS AMENDED; THE VEIL'S D5 WITH D7 AND D8 CURED; AN ORIGIN IS NEVER THE TOWN'S OWN
+  NAME, AT BIRTH TOO; THE WALKERS AND THE NAMES' THREE FILES; THE STAPLE'S BUILDER SEATED AND THE NAMES' BUILDER
+  FOLLOWED (written 09:59 UTC on 2026-12-13).**
+  - 1. THE SEATS.
+    - (a) SEATED at 09:55 UTC, on the record at `329ada4e0bae`: STAPLE BUILD 7 (`session_01FbPLbboC9Lzjegw2YKdDop`;
+      its lane at `405b1c22f88a`; its start file's sha256
+      `814b63e559be7d679c76646df8485336d25980a2d381f9f5302c799b945f4e80`).
+    - (b) CLOSED at its line: NAMES BUILD 2, BUILT `debeb8ccee`, its lane at `266092d35ac3` (one STATE commit after
+      the close names the proofs to run again at the joining). Built: the signed pin; unit 2's batches of the newer
+      components (c), the summary and the crisis hooks. The scan stands at 25 pending, 24 by import and 1 beyond the
+      seam. Nothing of its work waits for a signing.
+    - (c) NAMES BUILD 3 follows by pointer (`prompts/START-NAMES-BUILD-3.txt`, on the record with this entry) and is
+      seated when this entry is on the remote. Nine run then.
+    - (d) BASES HELD, nothing asked: ENGINE STEP 10 (its figures equal its predecessor's; the register's table is next
+      and ends its turn) and HOUSE NAMES CHECK 1 (its first push comes with the South-Asian-inspired close).
+  - 2. THE VEIL (SERVER-VEIL 24; by label and word). D5, WITH D7 AND D8: CURED, at `b53841aa0964`. The diff read by
+    the chair. By the seat: its arms red first at `6c74e807cc7e` and 3 of 3 green, the arm's file 40 of 40; four
+    plants each red, both files restored equal by sha256; the lane's 35 files 580 of 580; strict at its ceiling; three
+    bodies move, all on the chain; no helper new or gone. THE PROOFS run from `0db0e4abd5` to `b53841aa0964`; their
+    figures follow.
+  - 3. THE CELTIC-INSPIRED NAME FORMS AMENDED (NAME FORMS CHECK 1, `ad37d1db7ca3`: nine rows read; 3 STAND, 3 STAND
+    THIN, 2 DO NOT STAND, 1 NOT FOUND).
+    - (a) A WOMAN OF A KINDRED BEARS THE DAUGHTER'S FORM, SPELT AS THE MAN'S IS (C2, and with it C3 and C6). Found: in
+      the age a woman never bore the kindred's "O'" or "Mac"; the annals write her as the daughter of the kindred's
+      descendant, which later contracted to "Ní" beside an "O'" name and "Nic" beside a "Mac" name. RULED: where the
+      man's is "O'Reilly" hers is "Ní Reilly"; where his is "MacQuarrie" hers is "NicQuarrie". She keeps it in
+      marriage. WHY THE LATER CONTRACTION AND NOT THE AGE'S OWN WORDS: the men's "O'" is the later spelling too, and
+      one register serves both. The owner's to strike for the annals' form.
+    - (b) A WELSH-NAMED PERSON BEARS NO GAELIC KINDRED'S NAME (found: native Wales had no kindred names). Such a
+      person takes the father's name ("ap", "ferch") or an epithet in the kindred forms' stead; a noble too, whose
+      title marks the rank.
+    - (c) THE TRADE (C4). Found: "MacGowan" is the smith's son; a smith himself bore the trade as a byname; hereditary
+      craft kindreds are not shown in the age, save the learned. RULED: THE CARD'S OWN TRADE IS A BYNAME IN PLAIN
+      ENGLISH, as the epithets print ("Donnchadh the Smith"). "MacGowan" and its kind are THE CRAFTSMAN'S CHILD'S,
+      borne where the form reads an inherited craft and never the card's own trade; a daughter's is spelt as (a)
+      rules. The learned kindreds stay hereditary ("MacWard"). "MacIntyre" and "MacTaggart" stay as the craftsman's
+      child's form, read thin by the check's dates.
+    - (d) ONE NAME ALONE (not found among the free, who were named by their father): it stands for the countryfolk and
+      labourers alone, as N-18 point 3 (c) has it by the town's size. No person of the other standings bears one name
+      alone in this culture.
+    - (e) STANDING AS READ: the father's name; the epithet; the noble's great kindred. Standing thin: the lord's
+      poorer kin (read as freeholders), the mark of a generation (attested from the thirteenth century), the pairing
+      (by descent).
+    - (f) ASKED OF THE CHECK, NOT YET RULED: the woman's particle beside her FATHER'S given name. The measure prints
+      "ní" there; by its own source "Ní" is the kindred's. The chair's unsearched reading is the age's "ingen"; the
+      check confirms or strikes.
+    - (g) NAMED FOR THE LISTS' READER (N-26 point 6 (d)'s rule: a swap in place, after a sourced sort): given names
+      the check found modern (Saoirse, Aisling) or of legend (Tailtiu, Tlachtga, Cliodhna, Uathach, Clothra); three it
+      found to be post-Norman, which stand as medieval (Siobhan, Seamus, Eamon); three great kindreds of the
+      thirteenth century and after, which stand as medieval (MacDonald, MacLachlan, O'Donnell), with two of the age to
+      add (MacLochlainn, O'Connor); and the age's own spellings ("Ua" for "O'", "map" and "merch" for "ap" and
+      "ferch"), which the game's register does not print.
+    - (h) THE CELTIC-INSPIRED ROWS ARE BUILT ONLY AFTER (f) IS RULED.
+  - 4. THE NORSE-INSPIRED ENDINGS (N-25 point 4 (d)): the chair's recalled names were read by the check at
+    `984a7dcd7c97` and none is struck (Bard and Gizur stand thin). The check's source adds the endings "-endr",
+    "-fredr", "-gautr", "-vardr" and "-vidr" to the names that take "-ar": data for the builder's table, which the
+    check reads name by name when it is on the lane.
+  - 5. AN ORIGIN IS NEVER THE TOWN'S OWN NAME, AT BIRTH TOO (NAME FORMS BUILD 2's find). Its units 4b with 4c are
+    pushed at `3c55e77a8d21` and accepted: the rows empty, 864 births and 3,335,851 strings equal, base beside tip.
+    - (a) FOUND: the town's name is drawn after the cast, so the rule held only at the seam and the stand-in; about
+      one origin in 420 could be the town's own name.
+    - (b) RULED, a commit of its own before the rows land, red first on a handed row: where the maker named the town,
+      the origin's draw skips that name, with no draw more; where the town's name is drawn after the cast, THE TOWN'S
+      NAME YIELDS: a drawn name equal to an origin a cast member bears takes the next its maker would give, spending
+      no draw of the main stream. The people keep their names, since a name already drawn may stand inside other lines
+      by then.
+    - (c) If the second half needs a draw of the main stream, or a file outside the lane's own, it is a STOP and
+      becomes a named limit.
+    - (d) NAMED, not the seat's: `proseWiringCensus.walker` 9 of 79 red at its seating base, the same nine at every
+      sha.
+  - 6. THE WALKERS AND THE NAMES' THREE FILES (NAMES ROWS BUILD 1's second stop; its South-Asian-inspired rows are
+    pushed).
+    - (a) THE STOP: two rows red the two walkers (`presumedThings.walker` ARM 1; `presumptionClasses.walker`, no new
+      undeclared line): a house's new name of three words that names a thing, and a twin line that presumes size. The
+      door's cell is a plain string and can declare nothing. The seat holds both rows waiting, and both walkers are
+      green.
+    - (b) THE CHAIR'S READING of the walkers' own arms: they already exempt by rule a line bound to its thing, never
+      for size, and they read a key's band. A cell of the names' table is keyed by its own house and prints only where
+      that house stands; a twin line likewise.
+    - (c) RULED, A MEASURE FIRST: THE WALKERS READ THE NAMES' THREE FILES AS BOUND TO THEIR HOUSE. A name's cell and a
+      twin line are bound lines of the row's own house, exempt as a bound line is and never for size; a size word in
+      either meets the band of that house's own shelves. Test-side only. The registers only shrink and take no new
+      row. Planted arms prove the reading: a twin with a size word on a house whose shelves are below the band reds; a
+      cell in a file outside the three is not exempt.
+    - (d) THE UNIT IS THE NAMES' BUILDER'S (NAMES BUILD 3), first in its order: a measure and a proposal in a message
+      that ends its turn; the chair signs the amendment on that table.
+    - (e) THE ROWS' BUILDER holds every row the walkers refuse as WAITING, by name, and goes on. Its successor merges
+      the names' lane one way at its base, on the chair's word, and prints them.
+    - (f) ITS FURTHER FIND, accepted as it proposes: ruled rows whose lines carry an old word with no ruled twin
+      (squares, a coach, vines, a bard, a gladiator, a colosseum, a charnel house, a cathedral) wait in every culture.
+      It writes no word of its own and sends the twins as one proposal at its close, for the chair's signing and the
+      owner's veto.
+  - 7. THE NAMES' BUILDER'S LAST BATCHES ACCEPTED (NAMES BUILD 2): the summary's (the quick guide's seat of government
+    and tonight's sheet's defences; `5486651f45`) and the crisis hooks' (`f65d99ae27`), each red first on a planted
+    table; 0 of 317,618 lines of the field move.
+  - 8. A TIME LABEL CORRECTED (rules 18 and 29): the chair's message to NAME FORMS CHECK 1 headed 09:55 UTC was sent
+    at 09:54 UTC.
+  - 9. OWED: as N-26 point 11; and a successor's start file for the name forms' check, whose line is near.
