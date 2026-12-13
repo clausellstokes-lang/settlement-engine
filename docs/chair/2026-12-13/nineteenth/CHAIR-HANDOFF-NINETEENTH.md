@@ -3691,3 +3691,176 @@ TABLE C (point 5): the five by the check.
 | Arabic-inspired | 54 | 18 | 32 | 2 | 2 |
 | Mesoamerican-inspired | 63 | 23 | 35 | 3 | 2 |
 | Steppe-inspired | 49 | 10 | 34 | 0 | 5 |
+
+- **N-32 THE VEIL'S BUILDER CLOSED AND ITS FIFTH READER BRIEFED; THE STAPLE'S TRACE LINES ACCEPTED AND THE TIE RULED;
+  THE GREEK-INSPIRED KINDRED'S NAME RULED TO BE BUILT, NARROW; THREE ROWS OF THE FIVE'S NAME FORMS RULED (written
+  11:19 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS.
+    - (a) Push 30 put N-31 and its two start files on the remote at 11:07 UTC (`73da481ba894`).
+    - (b) SEATED: SOUTH ASIAN BUILD 5 at 11:08 UTC (`session_01FbPLbdrPBr4YCXuaEJSLXW`), a builder on
+      `lane/south-asian-build-2026-12-13` at `d2843adde515`, by pointer, its seating message naming its start file by
+      a sha256 equal to the record's.
+    - (c) CLOSED: SERVER-VEIL 24, BUILT `612bbe1def1a` (11:03 UTC; point 2).
+    - (d) BRIEFED: SERVER-VEIL CHECK 5 (`prompts/START-SERVER-VEIL-CHECK-5.txt`), the veil's fifth reader (N-20 point
+      12 (d)), on a new branch made at the veil's lane's tip, BY POINTER AND BY GUARANTEE. It is seated when this
+      entry is on the remote, in the place the veil's builder leaves: by N-28 point 1 (c) a builder's close is
+      followed by its lane's successor, and this lane's successor is a reader. A reading of the meter at 11:04 UTC
+      shows room for eight seats and not for a ninth.
+    - (e) WHY THE VEIL'S READER BEFORE THE HOUSES' SECOND CHECK: the veil's work is a chain of one link at a time (a
+      read, a cure, a read) that ends in the owner's own migration, so an idle link is a late release; the cultures'
+      work is wide and goes on in six seats meanwhile. HOUSE NAMES CHECK 2 stays briefed and unseated: the six's
+      tables are accepted, and their rows can be built before the check and amended after it.
+    - (f) EIGHT RUN once it is seated: the builders STAPLE BUILD 7, NAMES BUILD 3, NAME FORMS BUILD 3, NAMES ROWS
+      BUILD 2, ENGINE STEP 11 and SOUTH ASIAN BUILD 5; the readers NAME FORMS CHECK 2 and SERVER-VEIL CHECK 5.
+    - (g) TWO BASES HELD, each by its seat's first message, nothing asked. ENGINE STEP 11: its lane equal by name; of
+      its 26 files nine tests red and no other, the walker's four of N-29 point 7 (b) and the five of
+      `observedShapeReaders` carried since ENGINE STEP 7, each set equal by the digest of its titles; its next is the
+      five producers' table, which changes no source and ends its turn. NAME FORMS BUILD 3: its lane equal; of its 41
+      named files the reds are its predecessor's case for case, SAVE ONE: one test of the frame is red since its
+      predecessor's commit `d4dec747e599`, whose proof did not run that file. By the seat the guarantee itself holds,
+      and it cures the red in a commit of its own, red first, with a plant, the test unchanged. A STOP of its own is
+      to follow by message and is not ruled here.
+  - 2. THE VEIL: SERVER-VEIL 24 CLOSED, BUILT `612bbe1def1a`. By label and word, nothing of where.
+    - (a) D2 CURED (`6c74e807cc7e`) and D5 WITH D7 AND D8 CURED (`b53841aa0964`), as N-26 point 4 and N-27 point 2
+      record them, each diff read by the chair. Since `b53841aa0964` the lane's STATE alone changed (the file list
+      read).
+    - (b) THE PROOFS ARE WHOLE, by the seat, ACCEPTED BY LABEL AND COUNT: the hash run, 116 of 116 jobs, both chains,
+      no difference on any of the 11 roads, on the lane's records and the reader's; the made records of every cure, 67
+      records and 469 answers, 430 the same and 39 moved (D2 35, D5 4), EVERY MOVE A WITHHOLDING, nothing served at
+      the tip that the base withheld; the cost arm 4 of 4 green, every figure equal to SERVER-VEIL 23's, no pin moved.
+    - (c) THE OWNER'S TABLE, checked whole on both chains: TEN ROWS AND NO OTHER. D2's seven: five bodies change and
+      two helpers are new, both closed to every client role. D5's three: each a body alone. Grants, rights and search
+      paths equal. Every hash is in the lane's STATE.
+    - (d) THE RATCHET'S ROW stands as N-26 point 4 (b) signed it: in the lane's RATCHET block by name, admitted only
+      at the landing, nothing built.
+    - (e) ONE COST NOTE OF THE SEAT'S, WHICH NO PIN HOLDS, is named in its STATE's last lines. The fifth reader brings
+      its own figure for it (its row F8); whether a pin should hold it is ruled then, and nothing is built for it now.
+    - (f) THE MIGRATION STAYS OFF THE OWNER'S CHECKLIST until the fifth reader has read the cures and what it finds is
+      ruled. D6's open part stays as N-20 point 12 (c) has it.
+    - (g) THE FIFTH READER'S ROWS, F1 to F11, are in its start file: each cure read from its guarantee's sentence
+      alone, on the reader's own cases first; the builder's arms and plants; the class and not the case; the
+      fail-closed form; the two sides; the earlier cures; nothing else moved, by a hash run of its own, where A MOVE
+      THAT IS NOT A WITHHOLDING IS A FIND; the owner's table; the cost arm and the note; the ratchet's row; the named
+      limit after the cures; finds outside the table. It is given none of the fourth reader's cases, by design: its
+      reading is its own.
+  - 3. THE STAPLE (STAPLE BUILD 7).
+    - (a) UNIT 3 ACCEPTED (`52a8e842b7dc`, the diff read whole by the chair): EVERY ROW THE STAPLE WITHHOLDS LEAVES
+      ITS TRACE LINE, NAMING THE FIRST GRAIN. One function gives the one sentence (`stapleOf.js ::
+      stapleWithheldCause`): a substitute's, as built; "This <tier> lives on maize, which it grinds at home."; and NEW
+      WORDS, the owner's to strike: "This <tier> lives on rice, and bakes little bread." The roster step records it
+      for the Bakers as for the mill, and the cascade for the row it withholds after its own draw. By the seat: red
+      first 5 of 6 at `42d8bb4c2809`, green 6 of 6; three plants red, each file restored equal by sha256; over the
+      1,245 births the roster, the food record and the trace less the staple's lines move in none; 78 births gain one
+      line each and none loses one (47 of the 720 and 31 golden, all 31 among the third cut's 49 golden rows: no new
+      golden row). No golden file is among the commit's seven files. TABLE A has the lines old beside new.
+    - (b) THE TIE RULED (the seat's tabled case: a place whose first grains tie, the bread grain below; none over the
+      1,245). BOTH ROWS TAKE ONE SENTENCE THERE: "This <tier> lives on rice and maize, and bakes little bread." The
+      mill's fall-back to the maize line at a tie GOES, and with it the step's skip of a withheld row that has no
+      cause. WHY: the unit's own guarantee is every withheld row's line; as built, a withheld Bakers' row at a tie
+      leaves none, and a mill's says maize of a place as much rice. THE CHAIR'S READING OF THE CODE, for the seat to
+      check and to say if it is wrong: the Bakers are withheld only where the bread grain stands below another, and a
+      mill only where the bread grain's share is nothing or the place lives on a substitute; so the one tie a withheld
+      row can meet is rice with maize, and with this sentence no withheld row is left without its line. Red first on a
+      made mix, since the corpus holds none; the whole record over the 1,245 beside the base, which moves in none. A
+      commit of its own, after unit 4's measure is sent. REJECTED: the tie given to the first grain in the list's
+      order (it would say rice of a place as much maize); as built (a guarantee with a hole in it).
+    - (c) N-30 POINT 4 (c) BUILT AS RULED AND ACCEPTED (`95c73405e8c5`, its one guard read): a required row that a
+      maker's toggle requires stands. The withdrawal reads the toggle, by the step's own reader, where the source
+      reads required; a toggle that only allows changes nothing. By the seat: red 2 at `52a8e842b7dc` on two births
+      with the mills turned on, green 9 of 9; one plant red, the file restored equal; the whole record over the 1,245
+      moves in none. Nothing is signed.
+  - 4. THE GREEK-INSPIRED KINDRED'S NAME, RULED ON THE CHECK'S READING (NAME FORMS CHECK 2, `24c8f8e26759`, its row
+    GR-K, 14 searches: STANDS THIN).
+    - (a) WHAT THE CHECK READ, its sources in its REPORT's row. FOR IT: the age's own writers named a man by his
+      kindred (the victory odes; the histories, one of whose kindreds was a ruling clan named from a king); one
+      potsherd of the 480s bears a man's name, his father's and then "of the" kindred, the one reading found with the
+      kindred's name after the father's. AGAINST IT: no citizen's own record bore it (the official form was the name,
+      the father's and the district); the name marked descent and not rank, an Attic kindred holding men of every
+      means; the founders were heroes of myth or kings of legend.
+    - (b) RULED: THE KINDRED'S NAME IS BUILT, NARROW AND RARE. A card of a house of noble standing, as the pairing
+      reads that standing in the other cultures, MAY bear after the father's name "of the" and its kindred's name, in
+      the English form of the histories, one plural for both sexes. ABOUT ONE SUCH CARD IN THREE bears it and the rest
+      bear the father's form alone: the weight is the game's and no source's; the builder tables it with the others
+      (N-29 point 4 (g)) and the chair signs it. ONE KINDRED TO A HOUSE: two cards of one house never bear two
+      kindreds, and two houses of one town do not share one while the table holds another. No card of any other house
+      bears it.
+    - (c) THE NARROWING IS THE GAME'S AND IS SAID SO where the form is built, in its rationale's line: in the age the
+      name marked descent; the kindreds the histories name were the great families; so it holds one way, a printed
+      kindred means a great house and a great house need not print one. With it the owner's word holds here as in the
+      other cultures: a name that implies a great family is borne in the noble houses.
+    - (d) THE FOUNDERS ARE AN AUTHORED TABLE, NEVER DRAWN FROM THE GIVEN NAMES' LISTS: a founder drawn from today's
+      lists would print a later empire's name as a polis's kindred (the check's point; N-29 point 4 (h)), and a rule
+      over any list could make a real kindred's name by chance. THE TABLE IS THE READER'S FIRST. NAME FORMS CHECK 2,
+      at the start of its next unit, tables TWENTY FOUNDERS (its row GR-K2): each a name a person of the polis's age
+      is recorded bearing, none a god's, none the founder's of a real kindred, dynasty or people; beside each, its
+      kindred's name in the histories' English form, which is itself no real kindred's, dynasty's or people's name;
+      and the reading for each. It pushes the table and names its commit to the chair in one line.
+    - (e) THE BUILDER BUILDS THE FORM ONLY WHEN AN ENTRY NAMES THE TABLE'S COMMIT. Until then NAME FORMS BUILD 3
+      builds the rest of the Greek-inspired forms as N-29 point 4 rules them and the kindred's form waits; if the
+      builder closes first, the form is its successor's first unit. With the form go, as for every form: the guarantee
+      in the readers the forms reach (N-29 point 2 (a)), and a first mention printing the whole name as stored.
+    - (f) N-29 POINT 4 (c)'S FIRST SENTENCE IS AMENDED: one form now implies a great house in this culture, the
+      kindred's; the office still marks rank on every card.
+    - (g) REJECTED: the form struck (the father's form with the office is true to a citizen's own record and still
+      stands on every card that bears no kindred; but the age did name its great families so, and the owner's word
+      asks each culture's own way of marking a lineage); every noble card bearing it (no record of the age bore it at
+      all); a founder by rule from the lists.
+  - 5. THREE ROWS OF THE FIVE'S NAME FORMS THAT DO NOT STAND, RULED (NAME FORMS CHECK 2's message of 11:14 UTC; each
+    culture's section follows at its push, and each ruling is read again against it).
+    - (a) THE EAST-ASIAN-INSPIRED CLOISTERED (the measure's row E-CL, in the block of the Chinese-inspired names): the
+      table prints a monk or a nun by one religious name alone; the check reads that the age wrote a monk with a
+      surname before the religious name, a surname taken from the title of one living faith's founder. RULED: THE ONE
+      NAME ALONE IS KEPT, A NAMED DEPARTURE, and its rationale's line says so. WHY: that surname is a living faith's
+      own word, and these worlds have the game's own gods (N-8 point 4 (e), as N-18 point 4 (c) keeps it; two priests'
+      titles left for the same cause in N-12 point 5 (e)). In the other two blocks one religious name stands thin by
+      the check.
+    - (b) THE SOUTH-ASIAN-INSPIRED LADY'S ENDING (the measure's row SA5, the noble's: the given name and "of" the
+      house's seat, the lady's given name ending in "-devi"): the check reads that the ending implies no rank, women
+      of every standing bearing it in the age's records; a ruler's wife bore it too, so the lady's form stands thin;
+      what marked rank was a title. RULED: THE PAIRING IS THE SEAT'S ALONE. The lady keeps the ending as tabled. THE
+      ENDING IS NO MARK OF RANK: a woman of any other standing may bear it too, about one in four, the game's weight,
+      tabled by the builder and signed by the chair. NAMED, NOT BUILT: the age's titles of rank that the check names,
+      a queen's and three of a man's, a row for the honorifics in the cultures' lane once a reader has tabled which of
+      them a table knows without a gloss (N-18 point 4 (c)).
+    - (c) THE SOUTH-ASIAN-INSPIRED PLACE WORD "-ganj": the check reads it a Persian word and found no place so named
+      before 1200; the age's own are "-pura", "-grama" and "-pattana". The cell is the town names' halves'
+      (`namingData.js`), which are the cultures' lane's and the lists' reader's. RULED: IT LEAVES BY A SWAP IN ITS
+      PLACE (N-26 point 6 (d)), AFTER A SOURCED SORT OF THAT LIST WHOLE. The list holds other endings the chair takes,
+      from memory and unsearched, for that later world's ("-abad", "-bagh") and one for another people's ("-grad"):
+      they are read together, not one at a time. Nothing of it is built by the forms' builder, whose seats read the
+      halves as they stand.
+  - 6. THE NAMES' TWO BUILDERS.
+    - (a) NAMES BUILD 3's unit 2, the batch `src/domain/traditions`, ACCEPTED (`3d5b8f2794c0`, the source diff read):
+      a house a tradition names, its keeper's and its owner's, reads the door, by the record the description is
+      composed for. By the seat: red 12 of 24 on a planted table, green 24 of 24, six plants red; the scan 25 to 24;
+      50 importer files, 3 red, each red before the batch; 0 of 317,618 lines of the field move.
+    - (b) N-31 POINT 6 IS CORRECTED, by rule 18. It said one comment of the seat's named N-29 where N-30 point 3
+      records the signing, and that the seat sets it right, as if the slip were the seat's. THE SLIP WAS THE CHAIR'S:
+      its signing message of 10:40 UTC named N-29 as the entry going onto the record, and the signing was recorded one
+      entry later. The seat set its dated notes right at `03927da1a088`, comments alone.
+    - (c) NAMES ROWS BUILD 2's unit 2 ACCEPTED (`f8f0513c35e3` and `f6ec495c5196`, the data diff read): the
+      South-Asian-inspired "Democratic assembly" prints its stored name, its cell and its 8 twins out (N-28 point 5
+      (a)); the East-Asian-inspired face of "Office of foreign trade" prints "the trade superintendent" (N-28 point 5
+      (c)). By the seat: red first, plants red, files restored equal; its nine files 233 of 233; 9 lines of the field
+      move in 2 East-Asian-inspired towns and none elsewhere. Its next is unit 3.
+  - 7. THE OWNER IS SHOWN, in the chat with this entry: TABLE A and the tie's sentence; the kindred's form; the three
+    rulings of point 5; the veil's close in plain words, and that his migration waits on the fifth reader. Nothing is
+    asked.
+  - 8. OWED BY THE CHAIR: the seating of SERVER-VEIL CHECK 5; the founders' table read and its commit named to the
+    builder; NAME FORMS BUILD 3's STOP ruled when it comes; STAPLE BUILD 7's unit 4 measure ruled; ENGINE STEP 11's
+    producers' table signed before anything lands; SOUTH ASIAN BUILD 5's two tables ruled; HOUSE NAMES CHECK 2 when a
+    reading shows room; the lists' reader, with the South-Asian-inspired place words added to its work; and the rest
+    as N-31 point 8 lists it.
+
+TABLE A (point 3): the staple's lines over the 1,245 births, old beside new, by the seat's proof (`U7-TRACE-PROOF.md`
+on its lane). The last row is point 3 (b)'s, not yet built.
+
+| step | row | sentence | old | new |
+|---|---|---|---|---|
+| roster step | Bakers | This <tier> lives on maize, which it grinds at home. | 0 | 35 |
+| roster step | Bakers | This <tier> lives on rice, and bakes little bread. (NEW WORDS) | 0 | 39 |
+| cascade | Bakers | the maize sentence | 0 | 3 |
+| cascade | Bakers | the rice sentence | 0 | 1 |
+| roster step | a mill row | the maize sentence | 75 | 75 |
+| roster step | a mill row | a substitute's: the fish of its own waters; its own herds; the game of its own land | 109; 97; 3 | 109; 97; 3 |
+| either | either, at a tie | This <tier> lives on rice and maize, and bakes little bread. (NEW WORDS) | none | none in the corpus |
