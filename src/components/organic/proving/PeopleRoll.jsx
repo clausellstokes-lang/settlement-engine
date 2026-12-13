@@ -91,13 +91,12 @@ function Line({ label, children, ...rest }) {
 }
 
 /** One person (NPCInlineCard) as an entry in the kit's small fold, shut at first paint. */
-function Person({ npc, settlement, town, reader, pinnedIds, onTogglePin, canAuthorNpc }) {
+function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onTogglePin, canAuthorNpc }) {
   const editMode = useStore((s) => s.editMode);
   const applyUserEditAction = useStore((s) => s.applyUserEditAction);
   const revertUserEditAction = useStore((s) => s.revertUserEditAction);
-  const savedSettlements = useStore((s) => s.savedSettlements);
   const focusEntity = useStore((s) => s.focusEntity);
-  const c = personOf(npc, { page: settlement, town, reader, savedSettlements, canAuthorNpc, editMode });
+  const c = personOf(npc, { page: settlement, town, reader, placeNames, canAuthorNpc, editMode });
   const selfId = entityIdFor('npc', npc);
   const [open, setOpen] = useState(false);
   // X-20 (c): a link to this person opens the card fully and scrolls it to the top.
@@ -199,16 +198,20 @@ function Person({ npc, settlement, town, reader, pinnedIds, onTogglePin, canAuth
 
 /**
  * The page. The live tab's props, and the live tab's reads in its order.
+ * `placeNames`: the names of the places the record's whereabouts cite, handed by the page's maker with the record; read on
+ * the owner's page alone (A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE).
  * @param {{ npcs: any[], onRerollNPCs?: any, settlement: any, narrativeNote?: any, pinnedIds?: Set<string>, onTogglePin?: any,
- *   canAuthorNpc?: boolean, saveId?: string|null, playerView?: boolean, publicDossier?: boolean }} props
+ *   canAuthorNpc?: boolean, saveId?: string|null, playerView?: boolean, publicDossier?: boolean,
+ *   placeNames?: Record<string, string> | null }} props
  */
 export function PeopleRoll({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedIds, onTogglePin, canAuthorNpc = false,
-  saveId = null, playerView = false, publicDossier = false }) {
+  saveId = null, playerView = false, publicDossier = false, placeNames = null }) {
   const [search, setSearch] = useState('');
   const root = useRef(null);
   const reader = publicDossier || playerView;
   // A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: on the owner's page that record; on a players' page none.
   const town = reader ? null : settlement;
+  const names = reader ? null : placeNames;
   const pinnedCount = pinnedIds instanceof Set ? pinnedIds.size : 0;
   const groups = useMemo(() => (npcs?.length ? groupsOf(npcs, settlement) : []), [npcs, settlement]);
   const unaffiliates = <UnaffiliatesSection saveId={saveId} settlement={settlement} playerView={playerView} publicDossier={publicDossier} />;
@@ -243,7 +246,7 @@ export function PeopleRoll({ npcs, onRerollNPCs, settlement, narrativeNote, pinn
               <GroupLabel count={`(${shown.length})`}><span id={groupAddressOf(label)}>{label}</span></GroupLabel>
               {shown.map((npc, index) => (
                 <Person key={durableIdOf(npc) || `legacy-presentation-${index}`} npc={npc} settlement={settlement} town={town}
-                  reader={reader} pinnedIds={pinnedIds} onTogglePin={onTogglePin} canAuthorNpc={canAuthorNpc} />
+                  reader={reader} placeNames={names} pinnedIds={pinnedIds} onTogglePin={onTogglePin} canAuthorNpc={canAuthorNpc} />
               ))}
             </div>
           );

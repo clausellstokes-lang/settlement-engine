@@ -1,3 +1,59 @@
+`git rev-parse HEAD` at seating: a8b0f91c4581bceb29f9693f7902e012b77df6d6, equal letter for letter to `lane/dossier-look-people-2026-12-12` read by name at 06:24 UTC on 2026-12-13 and again at 06:43 UTC; the record at 3f4320c1a5.
+
+# LOOK PEOPLE 5 (the nineteenth chair; the people's own build file)
+
+Seated by the chair's message of 2026-12-13; start file `docs/chair/2026-12-13/nineteenth/prompts/START-LOOK-PEOPLE-5.txt` on
+the record (written 06:24 UTC, its sha256 read equal), read whole with `COMMON-NINETEENTH.md` and N-16. The chair's message FOR
+THE BUILDER reached this seat at 06:44 UTC; nothing of it is written here. Every time here is UTC, from `date -u`.
+
+THE GUARANTEE THIS SITTING RESTORES (E-83 point 9 (c)): A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE, on every
+part of a card. No tab is switched; no live file is changed.
+
+## STEP 1, THE BASE (06:31 to 06:44 UTC), sent to the chair at 06:44 UTC; it asks nothing
+- `npm ci` exit 0. The push hook's three gates by name: `typecheck:ratchet`, `typecheck:domain:strict`, `lint` (0 errors, 40
+  warnings), each exit 0.
+- The twin's guard `peopleRollProves` whole: 14 of 14 (425 s). `organicPeopleTowns` 9 of 9; `organicSamples` (the drift guard)
+  6 of 6; `organicPeopleRollColon` 3 of 3. NO RED in these runs.
+
+## UNIT 1 (a), A CARD'S PLACES
+- THE ARM, `(j)` in the guard, "A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: a card's places, in every state of
+  the table": over every state of the table on a thorp with two people away at one place, the app's own store moves no word of
+  the roll; a place's name is the one the page's maker hands the roll with the record, on the owner's page alone; a place no
+  name is handed for reads "another settlement"; a place's id never prints. The control: the owner's page prints the name the
+  mount hands. Non-vacuity: the owner's page and a reader's page each print a held person.
+- RED AT THE BASE: the arm as committed, alone, in a scratch worktree at `a8b0f91c45` (07:01 UTC): 1 of 1 failing, 65 faults,
+  on the owner's page and on four reader's states, a place's id printing among them. (A first draft of the arm was red at
+  the base in this checkout between 06:44 and 06:50 UTC; its check on a reader's page was then made to compare like with
+  like.) The cure, the green and the plants below all fell between 06:44 and 06:50 UTC, read before and after.
+- THE CURE, in the twin's two files alone: `PeopleRoll.jsx` takes a prop of its own, `placeNames` (the names of the places the
+  record's whereabouts cite, handed by whoever mounts it), passed to a card on the owner's page alone, and reads nothing of the
+  store for it; `peopleView.js` gains `PLACE_UNNAMED` and `placeNameOf`, the twin's own resolver (the handed name, else the
+  plain word; no id keeps the line's own word). The live formatter is not touched.
+- MOVED WITH THE CURE, the guard's PENDING list, one line added before the owner's colon: a place the page is handed no name
+  for reads "another settlement" (the table's host hands none); the live card's own empty place, "the road", stays.
+- GREEN AT THE CURE: the arm and the table on the fixture towns and the hand-built cases, 3 of 3; THE GUARD WHOLE, 15 of 15
+  (06:53 to 07:01 UTC, 434 s).
+- THE PLANTS, each in the twin's file, run alone against the arm, then taken out, `PeopleRoll.jsx`
+  44750e6232e7c347 and `peopleView.js` a6980918083279ce read equal after all three:
+| Plant (named by what it breaks) | Result |
+|---|---|
+| p1 a card's place named from the app's store | RED (55 faults) |
+| p2 a place no name is handed for prints its id | RED (14 faults) |
+| p3 the names handed reach a reader's page | RED (36 faults) |
+- GATES BY NAME at the cure: eslint on the three files clean. The walkers that name the twin (`chainPrintSites`,
+  `dossierMountRegistry`, `economyReadModelCoverage`, `factLayers`, `goalPrintSites`, `houseDescReader`, `presumedThings`,
+  `houseDescReadCensus`, `proseNumerics`): 6 failing tests in 4 files, each on LOOK PEOPLE 2's table of the base's reds with its
+  count and first line (the house census 20 against 19; `proseNumerics` 185 rows against 183; `factLayers` 108 against 107; one
+  unclassified economy reader), and no row naming the twin. The design tests (`organicOneForm`, `organicPeopleRollSheet`,
+  `organicPeopleTowns`, `organicSamples`, `organicPeopleRollColon`) 25 of 25: the drift guard green, so no minted page moved.
+
+## WORDS A PERSON READS, old beside new (the owner's to veto)
+| Where | Old | New |
+|---|---|---|
+| a person's card, opened, its whereabouts line, where the page is handed no name for the place | "Held in <the place's id>. The ransom is being raised." (and "On the road home from <id>.", "Away in <id>, on <purpose>.", "On the road to <id>, on <purpose>.") | "Held in another settlement. The ransom is being raised." (and "On the road home from another settlement.", "Away in another settlement, on <purpose>.", "On the road to another settlement, on <purpose>.") |
+Nothing else is added or cut. No minted page prints a whereabouts line (the frozen towns carry none).
+
+
 `git rev-parse HEAD` at seating: 88e4dab753275dfb6fe1e66240218b897de2fbc2, a strict ancestor of the lane's tip with nothing ahead and a clean worktree; fetched by its explicit refspec and fast-forwarded --ff-only to 0bbf67c88ebb2654171f39cc574e5284ed7a7e04, read equal letter for letter at 23:21 UTC on 2026-12-12; the record at f8bc839929.
 
 # LOOK PEOPLE 4 (the eighteenth chair; the people's own build file)

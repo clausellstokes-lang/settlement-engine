@@ -18,6 +18,9 @@
  * page is handed on the owner's page and nothing on a players' page: a card's ties, its door, its power tail, its honorific
  * and its edit index are read from it, so a card's ties are read from the page's own town and printed on the owner's page
  * alone, and on a players' page a card prints no ties.
+ * A CARD'S PLACES, by the same guarantee (E-83 point 9 (c)): the name of a place a card's whereabouts cite is the one the
+ * page's maker hands with the record (`placeNames`), on the owner's page alone; a place no name is handed for reads
+ * PLACE_UNNAMED, and a place's id never prints. The card reads nothing of the app's store for it.
  *
  * EVERY ORDER BY THE LOOK'S ONE HELPER (src/design/organic/lookOrder.js; E-71 point 2 (f)): the groups A to Z by label,
  * the two catch-alls last; the cards A to Z by name; a card's own ties by kind ("Tie" last), then by the other's name; the
@@ -55,6 +58,23 @@ export function pinKeyOf(npc) {
   if (npc?.id != null) return String(npc.id);
   if (npc?.name != null) return String(npc.name);
   return null;
+}
+
+/** The plain word for a place the page is handed no name for. */
+export const PLACE_UNNAMED = 'another settlement';
+
+/**
+ * A card's place names (A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE): the name handed for a place id, else
+ * PLACE_UNNAMED; null for no id, so the whereabouts line keeps its own word for that.
+ * @param {Record<string, string> | null | undefined} placeNames  the names the page's maker hands, on the owner's page alone
+ * @returns {(id: string) => string | null}
+ */
+export function placeNameOf(placeNames) {
+  return (id) => {
+    if (!id) return null;
+    const name = placeNames && Object.prototype.hasOwnProperty.call(placeNames, id) ? placeNames[id] : null;
+    return typeof name === 'string' && name.trim() ? name : PLACE_UNNAMED;
+  };
 }
 
 /** durableNpcId. */
@@ -115,14 +135,11 @@ export function powerTailOf(card, governing, keeper) {
 /**
  * NPCInlineCard's reads, mirrored. `page` is the record the page is handed; `town` is that record on the owner's page and
  * null on a players' page (the live card's store reads, each named: the ties, the door, the power tail, the honorific, the
- * edit index). `reader` is the live card's `reader` (a players' page).
+ * edit index). `reader` is the live card's `reader` (a players' page). `placeNames` the names of the places the record's
+ * whereabouts cite, handed by the page's maker on the owner's page and null on a players' page (placeNameOf).
  */
-export function personOf(npc, { page, town, reader, savedSettlements, canAuthorNpc, editMode }) {
-  const resolvePlaceName = (() => {
-    const map = new Map((savedSettlements || []).map((s) => [String(s?.id), s?.settlement?.name || s?.name]));
-    return (id) => map.get(String(id)) || null;
-  })();
-  const wLine = whereaboutsLine(npc.whereabouts, resolvePlaceName);
+export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, editMode }) {
+  const wLine = whereaboutsLine(npc.whereabouts, placeNameOf(placeNames));
   const tieLines = town ? cardTieLines(town.relationships, npc?.id) : [];
   const wBadge = whereaboutsBadge(npc.whereabouts);
   const npcId = durableIdOf(npc);

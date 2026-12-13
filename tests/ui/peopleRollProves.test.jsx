@@ -299,6 +299,19 @@ const PENDING = [
         if (tail) tail.nodeValue = tailInRuledOrder(tail.nodeValue);
       }
     } },
+  // LOOK PEOPLE 5: A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE, on a card's places (arm (j) holds it in every
+  // state); the table's host hands the roll no place's name, so every place a whereabouts line cites reads the plain word.
+  { what: 'a card\'s places: a place the page is handed no name for reads "another settlement" (the table\'s host hands none); the live card\'s own empty place, "the road", stays',
+    why: 'A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE (E-83 point 9 (c)), on every part of a card, ruled for the people\'s builder (N-16 point 4 (e)): a place\'s name is the one the page\'s maker hands with the record, on the owner\'s page alone',
+    waits: 'nothing: ruled by the chair; the live card is cured on a lane of its own (N-16 point 4 (d))',
+    apply: (root) => {
+      for (const card of root.querySelectorAll(CARD)) {
+        for (const s of card.querySelectorAll('div > span:first-child + span')) {
+          const m = /^(Held in |On the road home from |Away in |On the road to )(.+?)(\. The ransom is being raised\.|\.|, on .+\.)$/.exec(s.textContent);
+          if (m && m[2] !== 'the road') s.textContent = `${m[1]}another settlement${m[3]}`;
+        }
+      }
+    } },
   // LOOK PEOPLE 4: THE OWNER'S COLON takes the place of the line "labels with no colon" (E-70 point 7 (d)), which his word
   // reverses; applied last, after the order, which reads a tie's kind as its words.
   { what: 'the owner\'s colon: each label of a card that its value follows ends in one colon, where the live card sets "Wants", "Standing", "Disposition", "How they deal", a tie\'s kind, the allegiance\'s badge and the whereabouts\' badge bare; a trait\'s label, "Constraint:" and "Secret:" carry it on both sides',
@@ -801,5 +814,62 @@ describe('(i) THE LINK\'S FORM: every link the roll draws reads the look\'s link
   test('each link in the colour and weight of its words, with the hairline underline', () => {
     expect(now['look-city / the owner\'s page'].links, 'NON-VACUITY: the city\'s doors and ties draw links').toBeGreaterThan(100);
     expect(Object.entries(now).flatMap(([at, r]) => r.off.slice(0, 3).map((x) => `${at}: ${x} (${r.off.length} in all)`))).toEqual([]);
+  });
+});
+
+// ── (j) A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: A CARD'S PLACES ─────────────────────────────────
+/**
+ * (j) A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE (E-83 point 9 (c)), on a card's places, in every state of
+ * the table: the app's own store moves no word of the roll; a place's name is the one the page's maker hands the roll with
+ * the record, on the owner's page alone; a place no name is handed for reads "another settlement"; a place's id never
+ * prints. Its town: the thorp with two people away at one place.
+ */
+const PLACE_ID = 'look-people-place';
+const PLACE_UNNAMED = 'another settlement';
+const PLACE_IN_STORE = 'Elder Ford';
+const PLACE_HANDED = 'Wester Lea';
+const awayTown = () => {
+  const T = born('thorp', 'look-thorp');
+  T.npcs = [...T.npcs,
+    person(T, { id: 'npc_place_a', name: 'Bryn Holt', whereabouts: { state: 'hostage', placeId: PLACE_ID } }),
+    person(T, { id: 'npc_place_b', name: 'Cora Fenn', whereabouts: { state: 'traveling', placeId: PLACE_ID, purposeKind: 'trade' } })];
+  return T;
+};
+describe('(j) A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: a card\'s places, in every state of the table', () => {
+  const now = {};
+  beforeAll(async () => {
+    await ready();
+    const T = awayTown();
+    const inStore = [{ id: PLACE_ID, name: PLACE_IN_STORE, settlement: { name: PLACE_IN_STORE } }];
+    const read = async (p, saves, placeNames) => {
+      const view = await mount(page(PeopleRoll, p.record, p.props, { ...hostOf(p.props).host, ...(placeNames ? { placeNames } : {}) }),
+        p.record, p.props, p.voices, { town: p.players ? null : structuredClone(T), saves });
+      await openEverything(view.container);
+      const out = { all: chars(view.container, false), text: view.container.textContent };
+      unmount();
+      return out;
+    };
+    for (const p of await pagesOf(T, { vi })) {
+      const bare = await read(p, []);
+      const stored = await read(p, inStore);
+      const handed = await read(p, inStore, { [PLACE_ID]: PLACE_HANDED });
+      now[`${p.state} / ${p.face}`] = { players: p.players, bare, stored, handed };
+    }
+  }, 3600000);
+  test('the store moves no word; a place is named by the page\'s maker on the owner\'s page alone, else "another settlement"; no id prints', () => {
+    const faults = [];
+    for (const [at, r] of Object.entries(now)) {
+      for (const d of differ(r.bare.all, r.stored.all)) faults.push(`${at}: the app's store moves the roll: ${d}`);
+      for (const [k, side] of [['bare', r.bare], ['stored', r.stored], ['handed', r.handed]]) if (side.text.includes(PLACE_ID)) faults.push(`${at}: ${k}: a place's id prints`);
+      if (r.players) for (const d of differ(r.stored.all, r.handed.all)) faults.push(`${at}: a name handed reaches a reader's page: ${d}`);
+    }
+    expect(faults).toEqual([]);
+    // NON-VACUITY, and the control: the owner's page prints the plain word with no name handed and the maker's name when handed
+    const owner = now['the owner\'s page / the owner\'s own dossier'];
+    expect(owner.bare.text, 'NON-VACUITY: the owner\'s page prints a held person').toContain('Held in');
+    expect(owner.bare.text).toContain(`Held in ${PLACE_UNNAMED}.`);
+    expect(owner.handed.text, 'the control: the name the page\'s maker hands').toContain(`Held in ${PLACE_HANDED}.`);
+    expect(owner.handed.text).toContain(`On the road to ${PLACE_HANDED}, on trade business.`);
+    expect(Object.entries(now).filter(([, r]) => r.players && r.bare.text.includes('Held in')).length, 'NON-VACUITY: a reader\'s page prints a held person').toBeGreaterThan(0);
   });
 });
