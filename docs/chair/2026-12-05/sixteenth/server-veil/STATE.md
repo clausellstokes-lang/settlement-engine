@@ -3050,7 +3050,8 @@ THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`, the block 'H5b, the 
   power hidden after: the gallery read, the link, the map's member, the import and both pages; a hide at each card's true id;
   each card served once; the control (the power public). RED FIRST at 309c8eb95 (12 of 12 roads by case); green here.
 - 'H5b, the house and the power, the twin: ...': the chain against the client on four sets of hidden names, a pointer by the
-  whole id meeting its card, a string not the whole id standing. Its pointer leg red at 309c8eb95; green here.
+  whole id meeting its card, a string not the whole id standing. Not run at 309c8eb95: its red shown under the plants below
+  (SERVER and CLIENT, each side's rule taken out); green here.
 PLANTS, each run on the H5b arms by name, red, the file restored: H5b SERVER (the chain's helper finds nothing: 2 red); H5b
 GUARD (the chain's early return as before: 2 red); H5b CLIENT (the twin finds nothing: 1 red). Restored: 217 sha256
 e52473f0b33b5aa252498ca8b0bb71e8e23ba72f28e7dcc09bdf8b62cf0ab5c3, `unseenCaptureIds.js`
@@ -3067,7 +3068,7 @@ FOR THE OWNER'S TABLE (the proofs take it whole): `_gallery_unseen_capture_ids` 
 new.
 THE PROOFS (N-84 point 1 (b)): the hash run, the cost row beside its pin and the owner's table: the sections that follow.
 
-## H3: THE ARM WIDENED, BUILT (its own commit, an arm alone; N-78 point 2 (b), N-84 point 1 (c); written 2026-12-13 21:47 UTC; CONFIRMED)
+## H3: THE ARM WIDENED, BUILT (its own commit, an arm alone; N-78 point 2 (b), N-84 point 1 (c); written 2026-12-13 21:44 UTC; CONFIRMED)
 THE GUARANTEE (D5's, as ruled; G2's arm): the chain's key of a card is the page's. NO CHANGE OF THE PRODUCT in this commit: H5b's
 second cure moved the chain's file, so the arm is widened with it, as ruled.
 THE ROW: the seventh reader's H3: the G2 arm's values of its class did not hold the kinds the page reads as no text. NOTHING IS
@@ -3079,3 +3080,54 @@ PLANTS, each made again here from the reader's four, each alone, run on the four
 arm), G2's, F2's and D5's arms green under each, as the reader read them. Restored: 217 sha256
 e52473f0b33b5aa252498ca8b0bb71e8e23ba72f28e7dcc09bdf8b62cf0ab5c3, equal before and after each.
 TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its end). No existing case, title or assertion changed.
+
+## H8: TWO STALE HOLDERS, NAMED; FOR THE CHAIR'S SIGNING (written 2026-12-13 21:53 UTC; CONFIRMED)
+No guarantee's word (N-78 point 2 (c)). Each is red alike at the lane's base and at its tip; neither move is made in this lane
+(COMMON point 8: a pin is not re-pinned by a builder). Old beside new, for signing:
+| holder | the one thing | old | new | the cheapest honest move |
+| --- | --- | --- | --- | --- |
+| `tests/lint/ruinFilterRoster.walker.test.js`, 'the scan reads CODE' | the reader `src/domain/display/playersFeedAtRest.js` (came with 2a92d51ed, 2026-12-05), already in the file's EXEMPT list by the chair's ruling of 2026-12-05 (a withholding lookup sees every house, ruined or standing); it STANDS EXEMPT | 119 | 120 | the count moved with one comment line naming the reader; measured: the file 12 of 12 with it |
+| `tests/lint/writerReach.walker.test.js`, 'the surfaceReach grammar round-trips' | the frozen register (`scripts/.writer-reach-baseline.json`), taken at 32c9de348: the walker names its first stale row (`stressTypes on _config`, `json-export=N` now in its reach); re-taken by its own door, 8,580 of 12,771 reach rows gain a surface; the dark cohort unchanged | json-export closure 40, world-book 262; cohort 1,366 | json-export closure 287, world-book 353; cohort 1,366 | the register re-taken by its own door (`--write`), the join's act as at the fourth join (cba118795), not this lane's |
+
+## THE PROOFS: THE HASH RUN AND ITS COMPARE (written 2026-12-13 23:13 UTC; CONFIRMED)
+From 580e05f1c (this seat's seating tip) to 18d6d9076 (its tip; the last commit that changes a function of the migration is
+beec851fa): both chains, the lane's 240 and the reader's 570 records made fresh here by `measure/gen-records.mjs`; the trees as
+worktrees in this seat's scratch with node_modules linked; `S=<scratch> sh measure/jobs.sh base tip`, 21:54 to 23:11 UTC, 116 of
+116 jobs exit 0, no restart; then `S=<scratch> python3 measure/compare.py base tip`. Keys: lane 2,522, reader 5,878, on each
+chain, none missing (SERVER-VEIL 24's figures).
+THE COMPARE, each chain alike: 11 of 11 roads with no difference, on the lane's records and the reader's; NO RECORD DIFFERS: every
+served record the rule does not touch is byte-equal before and after (N-84 point 1 (b)). The records the rule touches are its
+arms' own (above), where each pointer by the whole id meets its card.
+
+## FOR THE OWNER'S SIGNING: THE TABLE, CHECKED WHOLE (written 2026-12-13 23:13 UTC; CONFIRMED)
+`node measure/catalog.mjs <out> hosted|nodefaults` in 580e05f1c and 18d6d9076; md5 of each body; 13 failures on each chain in each
+tree, as before. Every body is alike on both chains. Base to tip, on each chain, these and no other:
+  _gallery_unseen_capture_ids(jsonb,text[])           75a3d47d656aeb7784fcf80282a49227  ->  27ee36a57e1240cdd833f44101b89c1e  (H5b)
+  NEW _gallery_unseen_minted_id(text,text[])          c883c49b36cee63717c186aaa583fc25  (H5b: a house's or a power's minted id)
+The changed function: its body alone moves (grant, rights and search path equal). The new helper: executed by its owner alone (with
+the hosted defaults, service_role too, as every helper of the lane); invoker's rights; search path `public, pg_temp`.
+
+## THE PROOFS: THE COST ARM BESIDE ITS PIN (written 2026-12-13 23:13 UTC; CONFIRMED)
+`tests/security/servedReadCost.pglite.test.js` green at beec851fa among the lane's 35 gate files (the 174 files' run); its cases
+unedited, their pins unmoved. THE PIN IS NOT MOVED. FOR THE OWNER'S SIGNING from the cost: nothing.
+
+## SERVER-VEIL 27 CLOSES: BUILT (written 2026-12-13 23:13 UTC)
+| label | word |
+| --- | --- |
+| H5b, the first kind (a person's own id) | CURED AT THE MINT (309c8eb95); holds |
+| H5b, the house and the power | CURED ON THE SERVED SIDE BY ONE RULE, chain and twin alike (beec851fa); holds |
+| H3 | THE ARM WIDENED (18d6d9076); the reader's four plants red; no change of the product |
+| H8's two holders | NAMED, FOR THE CHAIR'S SIGNING (above); no move made |
+| THE PROOFS | THE HASH RUN WHOLE, NO RECORD DIFFERS; THE COST ARM GREEN, ITS PIN UNMOVED |
+| THE OWNER'S TABLE | UP TO DATE, CHECKED WHOLE (above) |
+| THE MADE RECORDS' CENSUS (SERVER-VEIL 25's RESUME PLAN item 3) | NOT TAKEN: beyond the bar (N-77) |
+| C17's default rows, part C; D6's open part | NOT THIS SEAT'S; named limits, NOT BUILT (the chair's word) |
+RESUME PLAN, for the reader (CURES CHECK 1, rows S5 and S6) and the lane's next builder, who have none of this seat's messages:
+1. Each cure is found by its label in its own section above, opening with THE GUARANTEE's sentence, then BUILT, THE ARMS (by case
+   title) and the PLANTS: H5b's first kind (309c8eb95); H5b, the house and the power (beec851fa); H3 (18d6d9076, an arm alone).
+   Read each cure within its own lines; a case its sentence needs and its arms lack is a finding.
+2. H8: the two moves wait on the chair's signing, as the table above words them; neither is this lane's to make unsigned.
+3. The gate files of the lane, by name: the 35 of SERVER-VEIL 24's RESUME PLAN item 2 (593 of 593 at 309c8eb95; the H5b and H3
+   blocks of the arm file since); the known reds as this seat's THE BASE names them.
+4. The migration stays off the owner's checklist until the reader has read this seat's cures; it is applied by the owner's hands
+   alone.
