@@ -1,3 +1,83 @@
+# STAPLE BUILD 2
+
+git rev-parse HEAD at seating: d59d468d6ae0761c6a54520bf3d5149797d933ed
+
+## SEATING
+
+- Seat: STAPLE BUILD 2, a builder seat of the eighteenth chair (session_01FE9mEvDwhxtZM1uJx4E9Mh), the successor of
+  STAPLE BUILD 1 on this lane, seated by the chair's message of 01:08 UTC on 2026-12-13.
+- Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-STAPLE-BUILD-2.txt` on the chair's record at `de2560305`;
+  it binds `prompts/START-STAPLE-BUILD-1.txt` whole, save its STEP 1 and its line.
+- The tip read by name at seating: `d59d468d6a`, equal letter for letter; the checkout deepened (it was shallow).
+- The engine tip to merge at step 3: `c96026e7cf8e8e2a3c8f7e365c932f699c60a1bc`, and no later commit.
+- "On a route", RULED (E-153 point 3 (a)): `tradeRouteSemantics.js :: hasTradeRouteConnection(config.tradeRouteAccess)`;
+  road, river, port, crossroads and mountain pass are routes, isolated and none are not. The food writer hands its own
+  `route` (`config.tradeRouteAccess || 'road'`), the read `foodLand.js :: stapleOfLand` has made since U2.
+
+## THE BASE (STEP 1, 01:45 UTC)
+
+- Push gates at `d59d468d6a`: type ratchet 167 (ceiling 167), strict domain 1113 (ceiling 1113), lint 0 errors (40
+  warnings); equal to STAPLE BUILD 1's close.
+- THE NAMED TESTS, 261 files: every test that names `foodLand`,
+  `foodGenerator`, `economy/foodBalance`, `economy/tradeGoods`, `localSupplyEvidence`, `assembleInstitutions`,
+  `stapleOf` or `foodRecord`; the catalogue's tests naming a mill or a required row; the goods' tables' tests
+  (`supplyGoods`, `goodBuckets`, `supplyRecipes`, dependencies); the two walkers; the tuning, writer-reach and
+  prose-composed walkers; the layer boundaries; the golden master; the fork census; the services rows. At the base:
+  240 of 261 files, 4447 of 4520 tests (33 skipped), 21 files red (40 tests).
+- The walkers: `tests/lint/presumedThings.walker.test.js` 44 of 44 and `tests/lint/presumptionClasses.walker.test.js`
+  green, as at STAPLE BUILD 1's close.
+- THE REDS AT THE BASE, by name:
+  - STAPLE BUILD 1's named reds, the same: `writerReach.walker` (9), `generatorGoldenMaster` (1), `proseComposed.walker`
+    (1, A0b), `displayEconStoresFacetTimber` (1), `faultsBirth` (1), `voices/voicePlan` (1), `bar4ScenePresumption` (1),
+    `tailDefeconCatalogueCommodities` (1); `tuningRegister.walker` (3); `generationForkCensus` (2, A1, A4);
+    `bar3ServicesRows` KEEP_FIELD (1, the holder step 1 moves).
+  - Red in the wider list and red at the staple reader's tip `22285397c2` too, the same tests by name (inherited, not
+    this lane's): `lint/proseNumerics` (3), `generators/pipelinePinnedMode` (3), `generators/pipelinePinnedChoosers`
+    (2), `copy/voiceMechanics` (2), `components/crisisStoppedRows` (2), `property/dmLayerGoldenIsolation` (1),
+    `lint/samenessCensus.walker` (1), `build/vendorPdfLazy` (1), `domain/worldFactRederive` (1 of its 2).
+  - TWO HOLDERS U1 TO U3 MOVED THAT STAPLE BUILD 1 DID NOT NAME, each green at `22285397c2` and red at the base:
+    - `tests/domain/worldFactRederive.test.js` A4 ("the culture reader set under src/generators is EXACT"): the list
+      lacks `src/generators/stapleOf.js` (U1's leaf reads the culture keys of `STAPLE_LEANINGS`). A register row, for
+      the owner's signing (below); not re-taken here.
+    - `tests/domain/r3c8ReaderLinesTrue.test.js` L05: `r2s-famine-thorp-1`, whose famine failed its herds, now lists a
+      livestock export ("Partial processing - worked only to semi-finished goods", meat, hides, dairy). It is one of
+      U3's freed thorps. Named to the chair; not cured in this seat without a ruling.
+  - The eight files of the tests that name `r2r-thorp-45`, run for step 1: 7 green; `tailTies2Batch1` red 2 (T6), red
+    at `22285397c2` too.
+
+## STEP 1, THE HOLDER U3 MOVED (E-153 point 3 (b))
+
+- `tests/components/bar3ServicesRows.test.jsx` KEEP_FIELD, one row: old `['r2r-thorp-45', 'access_to_external_mill',
+  SIEGE]`, new `['r2s-under_siege-thorp-1', 'access_to_external_mill', SIEGE]`. Nothing else changes.
+- The census's own order over the banked 720 (`censusPlan('r2')`: the 60 calm thorps, then each crisis's four): no calm
+  thorp that keeps the stand-in prints it under a siege; the first thorp that keeps the stand-in and prints "Stopped by
+  the siege." before it, on the PDF and on the Institutions tab, is `r2s-under_siege-thorp-1` (the second is
+  `r2s-under_siege-thorp-2`). Found by a scratch probe over the 120 thorps, the test's own birth and reads.
+- Red at the base: KEEP_FIELD 1 failed ("r2r-thorp-45: no access_to_external_mill on the roster"); with the move, the
+  file 8 of 8.
+
+## FOR THE OWNER'S SIGNING
+
+- STEP 1's pin, old beside new (above), held by `tests/components/bar3ServicesRows.test.jsx` KEEP_FIELD. The chair signs
+  it on its diff (E-153 point 3 (b)).
+- `tests/domain/worldFactRederive.test.js` A4's exact list of culture readers under `src/generators`: old without
+  `src/generators/stapleOf.js`, new with it (U1's leaf). Not re-taken.
+
+
+## RESUME PLAN (STAPLE BUILD 2)
+
+A successor starts here alone. Read COMMON, `prompts/START-STAPLE-BUILD-2.txt` at `de2560305`, this section, and STAPLE
+BUILD 1's RESUME PLAN below (its steps 2 to 6 carry the rulings for U4 to U6 whole).
+1. SET UP as STAPLE BUILD 1's step 1 says: `npm ci`; a base worktree outside the repository at this branch's tip with
+   `node_modules` linked; birth it once with `engine-step/tools/field-digest.mjs <tree> <base.jsonl>`; prove each unit
+   with `tools/field-proof-cached.mjs`. Push only from the repository's own checkout, by the explicit refspec.
+2. STEP 1 is pushed (the holder moved). Next: U4, the kinds term reading the route (STAPLE BUILD 1's step 2, and
+   `tools/u4-kinds-720.mjs` for its table: `dump <tree> <out.json>` at the base and at the unit, then `compare`).
+3. Then the engine merge at `c96026e7cf` only, U5, U6, in the start file's order.
+
+
+---
+
 git rev-parse HEAD at seating: 22285397c24276c93aea7a6df943d48b81dc6bb8
 
 # STAPLE BUILD 1: STATE
