@@ -74,7 +74,6 @@ const PENDING = Object.freeze([
   'src/pdf/sections/Services.jsx',
   'src/pdf/sections/SupplyChainFlow.jsx',
   'src/pdf/sections/ViabilityAssessment.jsx',
-  'src/pdf/sections/WhoRunsThisTown.jsx',
 ]);
 
 /** THE PENDING FIGURE, exact: lowered by each batch that moves a file. */
@@ -88,7 +87,7 @@ const PENDING_BEYOND = Object.freeze({
 });
 
 /** THE PENDING FIGURE, exact: both lists together; lowered by each batch that moves a file. */
-const PENDING_FIGURE = 33;
+const PENDING_FIGURE = 32;
 
 /** Does this file's text import the seam, or the seam through the door? @param {string} source @returns {boolean} */
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);
