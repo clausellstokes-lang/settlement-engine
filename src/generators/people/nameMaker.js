@@ -26,9 +26,16 @@ import {
  *   age?: string | null, takenNames?: ReadonlySet<string>, takenGivens?: ReadonlySet<string>, heldSeats?: ReadonlySet<string> }} NameInput
  */
 
-/** A keyed hash in [0, 1) of the second draw's value, the card's id and a label: the maker's only source of choice. */
+/**
+ * A keyed hash in [0, 1) of the second draw's value, the card's id and a label: the maker's only source of choice. Its high bits
+ * are mixed (NAME FORMS BUILD 3): FNV-1a alone moves only its low bits when two labels differ in their last letter, so a retry
+ * keyed `origin-a:0`, `origin-a:1`, and on, picked the same place each time (N-27 point 5 (b): the origin's skip fell back to
+ * today's name).
+ */
 function keyed(/** @type {number} */ value, /** @type {string} */ id, /** @type {string} */ label) {
-  return fnv1a32(`${value}|${id}|${label}`) / 4294967296;
+  let h = fnv1a32(`${value}|${id}|${label}`);
+  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
 }
 /** @template T @param {ReadonlyArray<T>} list @param {number} at @returns {T} */
 const pickAt = (list, at) => list[Math.floor(at * list.length) % list.length];
