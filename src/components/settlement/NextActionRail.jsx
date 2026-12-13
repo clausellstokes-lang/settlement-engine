@@ -143,7 +143,7 @@ function lockForLaunch(item) {
 }
 
 /** Pure derivation — testable without the store. */
-function computeItems({
+export function computeItems({
   phase, eventCount, narrated, simulated, settlement, save, handlers, canEdit = false, galleryPublished = false,
   purchasesAreOpen = true, exportIsPurchase = false,
 }) {

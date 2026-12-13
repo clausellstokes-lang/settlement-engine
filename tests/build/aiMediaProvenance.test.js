@@ -143,9 +143,11 @@ const COHORT_A_COUNT = 23;
  * 2026-08-24 + the 2 arrow-header cuts credited on 2026-09-16 + the 2 brand derivatives
  * cut from the same painting and credited on 2026-09-19 + the 12 compendium landing tiles
  * cropped from twelve credited stock paintings on 2026-11-10 (COMPENDIUM-HUB H13, the owner:
- * "imagery(chosen from our stock)"; sharp .keepMetadata(), each row names its source).
+ * "imagery(chosen from our stock)"; sharp .keepMetadata(), each row names its source) + the 2 layers
+ * of the shut rail's ribbon, the owner's picture, AI-made, credited by the committed injector on 2026-12-12 (LOOK FRAME 7,
+ * unit G).
  */
-const PRESENT_COUNT = 68;
+const PRESENT_COUNT = 70;
 
 /**
  * The six that never lost their marking. They are called out separately because
