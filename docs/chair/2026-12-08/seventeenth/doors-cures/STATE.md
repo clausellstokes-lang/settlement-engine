@@ -1247,3 +1247,16 @@ Standing reds at this tip, all the base's, none cured, none added: `proseNumeric
 
 DOORS 26 BUILT, its tip the commit that carries this section; closed by its context line at 16:31 UTC by `date -u`.
 No pull request.
+
+# DOORS 27
+
+STATE: base `git rev-parse HEAD` = 4eabc2e3d5120a965516383ee53f81df7b5c5488 at seating (the lane's tip read by name;
+the container's checkout stood there, no local change). Start file `START-DOORS-27.txt` on `lane/chair-2026-11-08`
+(its sha256 ddbf6934...4dce matched), with the nineteenth chair's seating message; COMMON-NINETEENTH binds. No pull
+request. Time labels `date -u`: began 16:50 UTC, 2026-12-13. Close whole by 17:45 UTC unless the record names this
+seat among the six (the seating message, point 10).
+
+## UNIT S1
+
+S1: CURED. The arm 634f7810d (red at the base), the cure the commit that carries this section. A finding was sent
+to the chair by message; its particulars are in no file.
