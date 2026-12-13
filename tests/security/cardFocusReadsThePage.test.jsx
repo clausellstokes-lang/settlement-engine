@@ -78,6 +78,7 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
   beforeAll(async () => {
     await loadGenerationLawPayloads();
     await preloadCampaignRuntimeForStore(useStore);
+    await import('../../src/domain/voices/voicePlan.js'); // the cards' lazy voices loaded, so none is in flight when a case ends
     const row = TOWNS.find((t) => t.plan === 'C' && t.seed === 'dp-town-36');
     town = { ...generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} }), id: SID };
     const index = buildDossierEntityIndex(atRestDossier({ id: SID, public_slug: 'p', name: town.name, tier: town.tier, data: town, gallery_share_dm: false }).settlement);

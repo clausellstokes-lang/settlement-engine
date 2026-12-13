@@ -146,6 +146,14 @@ reads as today (N-16 point 4 (a)).
   No line's words move.
 - On the maker's own page nothing moves (the control).
 
+## UNIT 11, V9: THE COMMENTS AND ONE SENTENCE (no product line and no assertion moved)
+- The comments in the signed test files that still worded the old print are re-worded to the print as it is, each line for one
+  line, no line moved, no assertion, title or case touched: `tests/components/dossierDepthTabs.test.jsx` 296 to 297, 381 (the note
+  on 380's unchanged assertion, which now holds with no sentence to withhold, rides in it) and 518;
+  `tests/ui/generalDeskTabFlow.test.js` 1087 to 1088. The two files, 71 of 71 at 21:11 UTC, as before.
+- THE SENTENCE (N-73 point 3; the start file's unit 11): IF THE SIGNED COMMIT `1ec1b76e0` WERE EVER TAKEN BACK, THE SECTION OF THE
+  ACCOUNT THAT IT CARRIES IS RESTORED BY HAND.
+
 ## FOR THE JOINER
 `src/components/new/npcComponents.jsx` (SOUTH ASIAN BUILD 2 also changes lines of this file). Seven lines, each changed in place:
 - 132: old `export function NPCRelCard2({rel, style={...}, settlement=null}) {`, new the same with `, reader=false` after
@@ -400,7 +408,7 @@ written here.
 - V11 FIND 1 (unit 8): CURED.
 - THE V7 FIND (unit 9): CURED.
 - V11 FIND 2 (unit 10): CURED.
-- V9, the comments (unit 11): OPEN.
+- V9, the comments (unit 11): BUILT. V9's find of form: NOTED, NOT CURED (N-73 point 3); the sentence below.
 
 ## STEP 1, THE BASE (19:54 to 20:00 UTC)
 - `npm ci` exit 0. The three push gates through gate-tail: type ratchet exit 0 (167, ceiling 167); domain strict exit 0 (1113,
@@ -442,11 +450,33 @@ written here.
   and a comment; 712: the Overview's `onOpenTableView` callback, old `() => useStore.getState().setUserPref?.('tableViewOpen', true)`,
   new `() => { setTableViewHeld(false); useStore.getState().setUserPref?.('tableViewOpen', true); }`. Line 828 is TABS BUILD 3's.
 
+## THE ARMS OF UNITS 1 TO 10, AT THE CLOSE
+One run through gate-tail, 21:12 to 21:14 UTC, exit 0, 63 of 63: `liveCardReadsItsPage` 19; `unaffiliatesOnAReadersPage` 7;
+`relationshipsPartnerReadsThePage` 3; `simulationRailReadsThePage` 2; `sessionNoticesReadThePage` 3; `campaignPartsReadThePage` 4;
+`openingTabReadsThePage` 7; `dailyLifeReadsThePage` 4; `cardFocusReadsThePage` 7; `openingPanelsReadThePage` 7.
+A first run at 21:11 UTC passed 63 of 63 but exited 1: unit 9's arm ended its cases while the cards' lazy voices still loaded (34
+teardown errors). The arm now loads that module in its `beforeAll`, one line, no case or assertion moved; under unit 9's first plant
+it is red 3 of 7 again (21:15 UTC), the planted file restored and its sha256 45ef4540ffd4 read equal.
+
+## FOR THE OWNER'S SIGNING (this seat)
+Nothing. No golden, snapshot, stored figure or census is re-recorded by units 8 to 11; no assertion moved; no stored setting or
+shape is new (unit 10 holds its view in the page's own state, the store's preference unchanged). The visible lines that move on a
+reader's page are listed under each unit, old beside new, the owner's to veto.
+
+## FOR THE READER OF UNITS 8 TO 11
+Unit 8 is read against N-16, unit 9 against N-17 point 4 with the widening of N-77 point 5, and unit 10 against N-75 point 1, each on
+its own arm: both faces of a shared page and the players' link, the maker's own page the control. Read each arm red at its cure's
+parent and green at the tip, and each plant red. Read that unit 8's one line and unit 10's two lines change in place and move no line
+a register keys; that unit 9's PowerTab lines 9 and 172 change in place, and its other three files are keyed by no register; that a
+reader's own click (unit 9) and press (unit 10) still open what they opened. Unit 11 moves comments alone: read the diff line by line
+for that. NOT READ by this seat, as TABS CHECK 3 left them: a phone's width; the gallery's page and the shared campaign world as mounts
+of their own; a shared chronicle with entries; states of the store beyond those the arms make. Named, not built (N-77 point 2 (a)):
+nothing.
+
 ## RESUME PLAN (TABS BUILD 4's; a successor, on any account, starts here with the guarantees alone)
-1. Fetch the record; read the chair's entries newer than N-80 that name this seat or this lane. A ruling there binds first.
+1. Fetch the record; read the chair's entries newer than N-87 that name this seat or this lane. A ruling there binds first.
 2. Check the branch's remote tip equals HEAD. Run the arms of units 1 to 10 by name, each through `sh scripts/gate-tail.sh npx vitest
    run`, with the figures above.
-3. Unit 11 as the start file and N-75 point 1 word it. With no message in
-   context, find each part from its guarantee's sentence by execution, send what you find to the chair by message only, and wait for
-   its ruling before you cure.
+3. THIS SEAT CLOSED after unit 11, with the remote equal to its head. Units 8 to 11 are pushed. THE LANE DOES NOT JOIN BEFORE ITS
+   CURES ARE READ AGAIN (N-75 point 1; CURES CHECK 1, N-83 and N-84 point 2). A unit 12 exists only if an entry of the chair's names it.
 4. A plant is restored from a byte copy taken before it, and the file's sha256 read equal.
