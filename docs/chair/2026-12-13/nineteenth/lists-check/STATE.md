@@ -53,7 +53,14 @@ it writes this folder alone.
   also begins with a vowel after first halves that end in one; the first halves were not sorted.
 - 12:55 UTC: the record read at `639cab049`: N-38 point 8 (f) and (k) keep the given names this seat's and make
   THE TOWN HALVES OF EVERY CULTURE a unit for the lists' next reader; nothing else there names this seat.
-- NEXT: the Greek-inspired men's list, then its women's. This seat's recall sort of both, unsearched and no finding,
+- 13:14 UTC: THE GREEK-INSPIRED MEN'S LIST CLOSED (`greek.maleNames`): 89 read, 17 STAND (12 on recall), 70 LEAVE,
+  2 NOT FOUND (39 Nikephoros, 87 Zournaras); 83 searches by five helpers. Two leavings are HELLENISTIC (62, 65), the
+  chair's to keep by a wider reading. Seven names that stand and seventeen swaps are one famous man's name alone
+  (POINT 4). The section and its query log are in `REPORT.md`; the 70 cells in `FOR-THE-BUILDER.md`.
+- 13:15 UTC: the record read at `e52401b7b`: N-39 point 5 puts the chair's message of 12:55 UTC on the record as this
+  STATE gives it; nothing newer names this seat.
+- NEXT: (1) the two place-word swaps owed (11 and 14, each beginning with a consonant), sent by message; (2) the
+  Greek-inspired women's list (`greek.femaleNames`, 82). This seat's recall sort of both, unsearched and no finding,
   was made in its scratch and is not on the branch: a successor sorts afresh.
 
 ## NOT DONE
