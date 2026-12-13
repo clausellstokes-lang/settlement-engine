@@ -2614,3 +2614,193 @@ They stand until an entry here rules otherwise.
     the clock.
   - 6. THE OWNER WAS SHOWN the Celtic-inspired sheet, the engine's signing with its sentence for him and its four
     lines, and the meat lines' place in the order, in the chat when this entry was pushed. Nothing was asked.
+
+- **N-25 THE ENGINE'S BUILDER FOLLOWED AND THE LENT CHAINS RULED; THE STAPLE'S U3 SIGNED UNDER THE RULE; THE
+  NORSE-INSPIRED NAME FORMS AMENDED; THE SLAVIC-INSPIRED HOUSE NAMES, THE HIPPODROME'S LINES AND THE PLAIN COLUMN
+  RULED; A SEARCHED CHECK OF THE HOUSES' NAMES BRIEFED (written 09:32 UTC on 2026-12-13).**
+  - 1. THE RECORD AND THE SEATS. Push 23 put N-24 and the cultures' builder's start file on the remote at 09:16 UTC
+    (`aaa9b66b777a`).
+    - (a) SOUTH ASIAN BUILD 4 SEATED at 09:18 UTC (`session_01FbPLbeT51514ofcfL6BhPy`), on
+      `lane/south-asian-build-2026-12-13` at `8661f5c6fcd4`, by pointer; its start file's sha256 on the record is
+      `9e5120e57a94097167f13dc0b4f74ab21bb6da4312fab2e78c348986a051de12`.
+    - (b) ONE LINE OF ITS FIRST UNIT, SET RIGHT BEFORE IT IS BUILT: THE EAST-ASIAN-INSPIRED MEAT LINE IS THE RULED ONE
+      (N-8 point 7 (b)), "Pork, fowl and fish. Dressed on premises or nearby." The draft file on that lane still holds
+      the older line for that one culture, and the first builder's RESUME PLAN words the older one; both are
+      superseded there, as START-SOUTH-ASIAN-BUILD-3 point 4 and the lane's later RESUME PLANs say. The other four
+      lines stand as drafted (N-12 point 5 (a)). Told to the seat by message between 09:18 and 09:23 UTC.
+    - (c) CLOSED SINCE N-24: ENGINE STEP 9 (point 2) and HOUSE NAMES MEASURE 5 (points 5 to 7). NAME FORMS CHECK 1 is
+      between turns by the harness's limit (point 9).
+    - (d) RUNNING when this is written, seven: the builders STAPLE BUILD 6, SERVER-VEIL 24, NAMES BUILD 2, NAME FORMS
+      BUILD 2, NAMES ROWS BUILD 1 and SOUTH ASIAN BUILD 4; the reader NAME FORMS CHECK 1. BRIEFED ON THIS ENTRY and
+      seated when it is on the remote: ENGINE STEP 10 (point 2) and HOUSE NAMES CHECK 1 (point 8). OF N-23 POINT 1'S
+      TEN, NINE ARE USED: the tenth seat waits for a reading of the meter that shows room. The veil's lane was read by
+      name at `6c74e807cc7e`; its builder's message is awaited and nothing of that push is ruled here.
+  - 2. THE ENGINE (ENGINE STEP 9 CLOSED `ENGINE STEP 9 BUILT f81b803443` at 09:14 UTC, at its line; nothing unpushed;
+    the lane is joinable).
+    - (a) THE PIN ACCEPTED, its diff read by the chair: one line enters the leaf's sorted imports in
+      `tests/domain/believedMarketsTr3.test.js`, with a dated note naming the signing; red 1 at `3ec4002d73`, green 17
+      of 17. The note gives the signing the hour the chair's message was headed with, which N-24 point 5 corrects by a
+      minute; the note stands as written.
+    - (b) ENGINE STEP 10 FOLLOWS, by pointer (`prompts/START-ENGINE-STEP-10.txt`). ITS ORDER: the base; THE REGISTER'S
+      UNIT (E-147 point 4 (a)), a table first of every row that would leave and every row that would enter, each by
+      its identity and its signing, and THE CHAIR READS THE DIFF BEFORE IT LANDS; the measure of (c) below; (a3) the
+      fingerprint, a measure first, for signing; then (a4), (a5), (b) and (c) of the earlier start files, each on the
+      chair's word. Named in its first unit and not built: what it would take to bank an identity keyed by a good's id
+      on a town's record as one kind.
+    - (c) THE CHAINS THE LOOSE MATCH LENT, RULED BY A RULE AND A MEASURE (the 57 rows of the lane's STATE; N-19 point
+      5 (e); N-24 point 2). What the table holds: producers whose export entry held a chain only because the loose
+      match read another house's good as theirs. A theatre's "Magical entertainment" was read as reagents, a charcoal
+      burner's "Coal" and "Peat fuel" as sacred wood, a mill's "Baked goods" as precious metals. Six goods are
+      touched: the arcane reagents (the entries "Ritual components" and "Alchemical reagents"), sacred wood, planar
+      access, rare texts, precious metals and raw gemstones. With the goods keyed, each such producer makes at the
+      floor rate, 3 where it made 6 to 30.
+      - (1) A LENT CHAIN IS NEVER GIVEN BACK AS LENT. No row of the 57 is restored by letting the lender's good stand
+        for the borrower's. WHY: each was a misreading, and a town is no richer in sacred wood for its charcoal
+        burner.
+      - (2) WHAT IS OWED IS DECIDED BY THE ENTRY'S OWN WRITER, A MEASURE FIRST, by ENGINE STEP 10: for each entry, the
+        rule that writes it and what it keys on (a house, a nearby resource, the land, a toggle), counted over the
+        720, and beside each good every house whose own row names it as made. Where a house writes the entry, that
+        house is the producer, and its chain is ruled pair by pair on that table as the catalogue's unit. Where the
+        land or a resource alone writes it, the floor rate stands as the truth and nothing is built.
+      - (3) REJECTED: a chain for every such good so that no rate falls, which would invent a house's work to win back
+        a figure; and ruling the pairs by eye, with the writers unread.
+  - 3. THE STAPLE'S U3 UNDER THE RULE IS SIGNED (STAPLE BUILD 6, `f355de2bf`, pushed 09:09 UTC; the four source files,
+    the new test and the proof file read whole by the chair; ruled by message at 09:23 UTC).
+    - (a) WHAT WAS BUILT, as the chair's ruling of 08:43 UTC ordered (N-21): a row the staple withholds is kept as the
+      draw gave it in a transient key of the pipeline, never stored, with no census row and no config key. The cascade
+      reads the roster with it, so no later draw moves; the food writer, the base prosperity and the standing read the
+      roster as drawn: A TOWN IS NOT POORER FOR A HOUSE ITS STAPLE DOES NOT NEED.
+    - (b) THE FIGURES SIGNED, old `d68da6bf4` beside new `f355de2bf`, over the 1,245 births, beside the tree that
+      withdraws nothing: a row withdrawn in 209; another row moved in 0; the food record moved in 0; the standing in
+      0; the printed label in 0. Against U3 as it stood: the stores return in 83 births; the standing returns in 63,
+      one step up each; the printed label in 55; four rosters that had moved by another row stand again;
+      `viabilityTruePage` reads green 6 of 6 where it stood red 6. Red first 4 of 4, green 4 of 4, four plants red,
+      each file restored with its sha256 equal.
+    - (c) THE HOLDER `fortuneLawFortune` (d), red 3 of 12 since this push, IS SIGNED TO BE AMENDED AT ITS RECOMPUTE
+      ALONE, by the seat, in a commit of its own with a dated note. WHY: its law is that the labels are what the
+      functions compute from each town's OWN RECORD, and the record does hold the withheld row: the stored town
+      carries its trace, where the row stands as withheld by the staple. So the recompute reads THE ROSTER AS DRAWN:
+      the stored roster with each row the town's own trace names as withheld, rebuilt from the catalogue's row. No
+      expected value is edited, no seed dropped, nothing skipped; green is 12 of 12. If a rebuilt row does not give
+      it, that is a STOP with the field named. The chair read the callers before ruling: at that tip nothing outside
+      the pipeline's own economy step calls the economy's writer, the food writer or the two prosperity functions on a
+      stored town.
+    - (d) THE SEAT'S ONE CHOICE IS STRUCK: it gave a withheld Bakers row no trace line, to add no visible words. A ROW
+      THE STAPLE WITHHOLDS LEAVES ITS TRACE LINE, EVERY ONE: the same sentence the mill's row takes, so that the
+      record says of every withheld row that it was withheld and why, and (c) finds it. VISIBLE, THE OWNER'S TO VETO:
+      the one sentence already printed for the mill, on one more house; the seat tables the count of births that gain
+      it.
+    - (e) ITS POINT 6: one cascade row in the 1,245 was boosted by a withdrawn row alone, a Sawmill in one
+      Latin-inspired village. It STANDS as the rule's own consequence; nothing is built for it.
+  - 4. THE NORSE-INSPIRED NAME FORMS AMENDED (NAME FORMS CHECK 1, `f7597ec78c50`: six of that culture's nine rows
+    read; its messages of 09:10 and 09:15 UTC; the section read whole by the chair). Two rows do not stand.
+    - (a) ONE NAME ALONE IS BORNE AT EVERY STANDING IN THIS CULTURE; N-18 point 3 (c) is amended for it alone. THE
+      READING: the royal stones name a king, his father and his mother by one name each; about a quarter of the
+      settlers of the land-taking book stand by the given name alone; rank showed in the title. RULED: the countryfolk
+      and the labourers as N-18 point 3 (c) words it by the town's size; EVERY OTHER STANDING, the noble among them,
+      ONE IN FIVE, the row's other weights scaled down beside it; the ruler keeps the ruler's form. The condition of
+      N-18 point 3 (c) stands (one name alone only where no card of the town drawn before it bears that given name).
+      The share is the chair's judgement: no reading gives one.
+    - (b) THE NOBLE'S BYNAME FALLS FROM ONE IN TWO TO ONE IN FOUR of those who bear a second part; the rest bear the
+      father's name. WHY: the check found no reading that keeps a byname for rank, and the sagas do remember leading
+      men by theirs, so a lean stays and the half goes.
+    - (c) THE MOTHER'S NAME FALLS TO ONE IN A HUNDRED in each row, the difference to the father's name: the check
+      found it rare (34 men of one land are known by it) and the tabled share probably high. Its reason is a mother of
+      the greater kin or a father dead or far away; "an unknown father" rests on one reading that could not be traced
+      and is no rule.
+    - (d) THE ENDING IS A RULE WITH A TABLE BESIDE IT. The rule as tabled prints later forms for three kinds of name.
+      AMENDED: a man's name in "-i" takes "-a" ("Snorrason", confirmed); "-ir" takes "-is"; THE NAMES THAT TAKE "-ar"
+      ARE DATA, NAME BY NAME (the check found Hakon and the names in "-mund" among men, "Hakonarson" and
+      "Ogmundardottir", and every woman's name of the strong kind as a mother, "Sigridarson", "Astridarson"); a
+      woman's name in "-a" takes "-u" ("Thoruson"); else "-s". The builder drafts the table of the product's own names
+      that take "-ar" and prints the whole list's endings in one table as its proof; NAME FORMS CHECK 1 reads that
+      table name by name in its pass over the culture's given names. The chair recalls more of the kind, unsearched
+      and for the check to confirm or strike: Sigurd, Thord, Bard, Gizur, Eyvind, Onund, Audun, Halfdan, and the names
+      in "-bjorn" as "-bjarnar".
+    - (e) THE TRADE AND THE ORIGIN: "of the Fjords" was not found and leaves the authored examples; an origin byname
+      is of a people or a land ("the Easterner"). A woman bears "the Poetess" where a man bears "the Skald", and
+      rarely.
+    - (f) THE NAMES BESIDE THE FORMS: "Idun" and "Sif" were not found as women's names of that age. They leave the
+      women's list as cells of the cultures' lane, with the others the check names once it has searched them (N-23
+      point 5: a cell leaves only on a sourced sort).
+    - (g) STANDING AS TABLED: the father's name with "-son" and "-dottir", kept in marriage; the byname in plain
+      English; the mother's name as a form. NOT YET READ: the ruler's form, the mark of a generation, the pairing.
+  - 5. THE SLAVIC-INSPIRED HOUSES RULED (HOUSE NAMES MEASURE 5 CLOSED `HOUSE NAMES MEASURE 5 READ 478af68f92d7`; its
+    lane at `59659c914610`; its sheet for the owner read whole).
+    - (a) ACCEPTED AS TABLED, each the owner's to strike, 13 names and five faces: "Sovereign's court" for the royal
+      seat (the ruler is a prince, a grand prince or a tsar by the town's size); "People's assembly"; "Palace";
+      "Waterworks"; "Merchants' court" (foreign merchants traded and lodged in a walled court of their own); "Relay
+      inn"; "Steam bathhouse"; "Retinue" and "Retinues" for the garrisons (the lord's armed retinue, as the culture's
+      own profile has it); "Mercenary hall"; "Hall of music"; "Brothels" and "Brothel quarter".
+    - (b) THREE EARLIER CELLS FOLLOW THE READER, as in the cultures beside it: the Bardic college prints "College of
+      music", the Workhouse "Labour house" and the Rookery "Message loft".
+    - (c) THE CHURCH'S OWN WORDS ("Church", "Churches", "Access to a church") ARE HELD FOR THE OWNER'S WORD with the
+      Germanic-inspired culture's (N-22 point 2 (b) and point 4) and print as today. The chair's recommendation: in,
+      for this culture too. "Great temple" stays for the cathedral.
+    - (d) WEIGHED AND LEFT by the reader, accepted: one people's word for a fortress, and four words a table would
+      need glossed (the assembly's, the retinue's, the bathhouse's and the governor's own names); "Prince's court",
+      wrong under a tsar.
+    - (e) NOT READ BY THAT READER, by its own word: CULTURES MEASURE 6's units for the Greek- and the Slavic-inspired;
+      the stored sentences line by line. It ran no web search: each of its three sheets is a reading for the owner to
+      strike, and point 8's check reaches them after the five.
+  - 6. THE HIPPODROME'S LINES RULED (the Greek-inspired; N-23 point 3 held the name for its lines). The reader's twins
+    are accepted with one change: THE GAME'S MONSTERS STAY, since "monster fights" is the game's own word and this
+    world has monsters. As the Greek-inspired print them: the description "Gladiatorial games or monster fights.
+    Massive scale." prints "Races, armed bouts or monster fights. Massive scale."; its two variants print "Armed
+    fighters, or beasts set to fight, on a massive scale." and "Games of the hippodrome, armed bouts or monster
+    fights, staged at great size."; the service "Gladiatorial combat" prints "Armed combat", and its line "Scheduled
+    armed bouts." WITH THESE THE ROW IS PRINTABLE: "Hippodrome" enters the Greek-inspired rows with its lines, as data
+    for the rows' builder with the six. A hippodrome's races are named in its description and are no service of the
+    row: named, not built. The owner's to strike.
+  - 7. THE PLAIN COLUMN RULED (N-20 point 11 (f); all eleven tables are in).
+    - (a) THE FOUR NAMES OF A LATER AGE, as a blended town and a record of no culture print them: "Red light district"
+      prints "Brothel quarter", and its house "Brothel (red light district)" prints "Brothels" (the six's ladder);
+      "International trade center" prints "Foreign merchants' exchange"; "Advanced water infrastructure" prints "Great
+      waterworks"; "Palace/government complex" prints "Palace".
+    - (b) THE TWO CELLS LEFT: the East-Asian-inspired water house prints "Great waterworks" and the
+      South-Asian-inspired palace prints "Palace". Their reader had called both plain before the later age of the two
+      phrases was seen.
+    - (c) WHY A RECORD OF NO CULTURE MOVES HERE AND NOWHERE ELSE: these phrases are of no medieval world at all. For
+      every other name N-11 point 5 (f) stands: a record of no culture prints the stored name. VISIBLE, THE OWNER'S TO
+      STRIKE: the largest towns of no culture print four houses' names anew.
+    - (d) EACH CELL PASSES THE DOOR'S PROPERTY BEFORE IT PRINTS (never another house's key, label or service row; no
+      two rows print one name in one culture). A cell that fails it is tabled by the rows' builder and never forced.
+    - (e) FOUR MORE NAMES OF THAT KIND, found by HOUSE NAMES MEASURE 5 at its line and named in its STATE: "Sewage
+      system", "Front businesses", "Contract killer", and one more row of the houses of crime. RULED OF THAT KIND.
+      "Sewage system" prints "Sewers" in the plain column and wherever a culture's table keeps the house. For the
+      three of the houses of crime the rows' builder tables a cell for each culture and the plain column in a message
+      (the chair's pointer for one of them: "Hired killer"); nothing of them prints until ruled.
+  - 8. A SEARCHED CHECK OF THE HOUSES' NAMES: HOUSE NAMES CHECK 1, a reader with the web's search, BRIEFED
+    (`prompts/START-HOUSE-NAMES-CHECK-1.txt`) and seated when this entry is on the remote.
+    - (a) WHY: the four readers of the houses' names ran few searches or none, by their own word, and the searched
+      check of the name forms has overturned rows ruled on that same footing: five of the Latin-inspired culture's
+      eleven, two of the Norse-inspired culture's first six. The owner asked for the research; a table ruled from
+      recall is a draft until it is checked.
+    - (b) WHAT IT READS: every cell that prints a new name, with its face's title, asked its counter-claim twice: the
+      age, the people, the thing, the words, the neighbours. The five first, in the rows' builder's order (the
+      South-Asian-, East-Asian-, Arabic-, Mesoamerican- and Steppe-inspired), then the six as its line reaches. A row
+      that does not stand comes to the chair at once.
+    - (c) THE ROWS' BUILDER BUILDS ON: its rows are data, and a cell amended later moves one cell.
+    - (d) A SECOND CHECK, for the six, is owed when a seat is free.
+  - 9. THE HARNESS'S LIMIT ON SEARCHES, learned by NAME FORMS CHECK 1 at 09:15 UTC and binding every seat that
+    searches, as if COMMON held it: every search after the 200th of ONE TURN is refused, a seat's helpers counted with
+    it, and the count begins again only when the turn ends. That seat's three cultures took 90, 68 and 42 searches. A
+    searching seat plans a culture or two a turn, pushes what is closed, and ends its turn with a message to itself
+    that begins the next. NAME FORMS CHECK 1 did so at 09:15 UTC; its next turn takes the rest of the Norse-inspired,
+    then the Celtic-, Slavic- and Greek-inspired.
+  - 10. NAME FORMS BUILD 2: ITS BASE HELD (its message queued 09:10 UTC; the reds at its base are its predecessor's,
+    eight files and 17 tests, by name), and ITS CUT OF UNIT 4 IS ACCEPTED: 4a the table and its maker, with no caller;
+    4b the draw's wiring, every birth byte for byte while no culture has rows; 4c the town's rule; 4d the
+    Germanic-inspired rows as data, the goldens that move named for signing. Its lane was read by name at
+    `cd84eed1a5f5`.
+  - 11. A TIME LABEL CORRECTED (rules 18 and 29): the chair's note to the owner in the chat, headed 09:25 UTC, was
+    written between 09:18 and 09:23 UTC by the clock. Said to him in the chat.
+  - 12. THE OWNER WAS SHOWN, in the chat, with nothing asked: at about 09:21 UTC a full note on N-22 to N-24 (the
+    sheets, the names' two builders, the Latin-inspired forms, the engine's signing with its four lines and its
+    sentence for him, the tabs' cure, the third cell, what is held for his word, the meter); and when this entry was
+    pushed, the Slavic-inspired sheet, the plain column's names old beside new, the Hippodrome's lines, the staple's
+    signing with its struck choice, and the Norse-inspired amendment.
+  - 13. OWED, NOT RULED HERE: a second check of the houses' names, for the six; a reader for the naming lists' sourced
+    sort (N-23 point 5); a second reader of the tabs' lane before its join; a fifth veil reader after the cures; the
+    readers' units as rows (M3-1 to M3-25, M4-1 to M4-21); the two gate tables read whole before the four cultures
+    leave the church's words (N-19 point 6); the order for the six's rows; the joining of the names' two lanes.
