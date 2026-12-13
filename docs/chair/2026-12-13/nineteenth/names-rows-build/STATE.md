@@ -358,8 +358,39 @@ town of the 120 holds a Democratic assembly, so the struck cell moves none here;
 FOR THE CULTURES' LANE (not written by me): the East-Asian-inspired honorific of "the exchange master", the reader's "Trade
 Commissioner", is now "Trade Superintendent" beside the title (N-28 point 5 (c)).
 
-## RESUME PLAN (NAMES ROWS BUILD 2, written 11:09 UTC)
+## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES ROWS BUILD 2)
 
-PUSHED: STEP 1, unit 2 (a) and (b). NEXT: unit 3 (a twin touches its own house's lines alone; its test drafted in the
-working tree, `tests/domain/display/houseNameTwinsOwnHouse.test.js`, not yet committed), then unit 4, unit 5 (the Arabic-,
-the Mesoamerican-, the Steppe-inspired), unit 6 (the twins proposal), each as the start file words it.
+The record at `73da481ba894` (11:14 UTC): N-30 and N-31. N-31 point 6 (a): this seat's reading of N-29 point 3 (c) is
+ACCEPTED (a service's name held in an index table is a line of every house that holds that service); the East-Asian reds
+and the two twins that read no line are unit 3's to cure in the data. N-31 point 6: THE MERGE IS ORDERED, the names' lane
+one way at `7610aae04625`. N-30 point 5 and N-31 point 5 rule Mesoamerican- and Steppe-inspired cells (read before unit 5).
+
+## UNIT 7 FIRST, BY THE CHAIR'S WORD: THE MERGE, THEN THE ROWS THAT WAITED ON A WALKER
+
+`a3ac25e3f`: `lane/names-build-2026-12-13` at `7610aae04625` merged one way by an ordinary merge (11 commits, 27 files, no
+file in common with this lane). On the joined tree the nine named files and the merged lane's five batch tests: 308 of 309;
+the one red, `whoRunsThisTownDm` "the view model carries `dm` only on the DM layer", is red at `7610aae04625` itself, the same
+assertion: the names' lane's (its DM source-shape pin, FOR THE OWNER'S SIGNING there), not this merge's.
+
+`ee1a47c9b`: FOUR ROWS PRINT. East-Asian-inspired "Inns and taverns (district)" to "Inns and wine houses (district)",
+"Brothel (red light district)" to "Brothel (pleasure quarter)"; South-Asian-inspired "Brothel (red light district)" to
+"Brothel (courtesans' quarter)", "Advanced water infrastructure" to "Stepwells and great tanks" with its three twins
+("Multiple aqueducts, cisterns, and distributed fountains" to "Stepwells, great tanks, and channels to every quarter";
+"Aqueducts, cisterns, and fountains throughout" to "Stepwells, tanks, and channels throughout"; "Several aqueducts feed
+cisterns and fountains" to "Several great tanks feed channels and stepwells"). STILL WAITING BY NAME: the East-Asian-inspired
+"Black market bazaar" ("Black market quarter"): `presumedThings.walker` ARM 1, after the amendment, refuses its twin "a
+permanent underground market" (the thing market). Red first 5 of 129; green, the nine files 244 of 244; plants (a water twin
+out 1 red of 103; the Inns cell out 2 red of 129; the bazaar's twin in, the walker's arm red), sha256 equal.
+
+THE FIELD, `f6ec495c5` against `ee1a47c9b` (the merge's callers and the four rows together): South-Asian-inspired 169 lines in
+31 towns; East-Asian-inspired 37 in 5; 0 elsewhere. LINES THAT STILL PRINT A BUILT ROW'S OLD LABEL in a town holding it, by
+my count (the label as a whole phrase, the line not carrying the new name): at `b0c6add53e44` 263 and 62 (the predecessor's
+own method read 265 and 72); at `ee1a47c9b` 214 South-Asian-inspired, 63 East-Asian-inspired: FOR THE JOIN.
+
+## RESUME PLAN (NAMES ROWS BUILD 2, written 11:29 UTC)
+
+PUSHED: STEP 1; unit 2 (a) and (b); unit 7 (the merge at `7610aae04625`, and the four rows that waited on a walker). NEXT:
+unit 3 (a twin touches its own house's lines alone; its test drafted in the working tree,
+`tests/domain/display/houseNameTwinsOwnHouse.test.js`, not yet committed: the East-Asian cure lengthens each lord house's
+phrase to its own fragment and strikes the two twins that read no line), then unit 4, unit 5 (the Arabic-, the Mesoamerican-,
+the Steppe-inspired), unit 6 (the twins proposal), each as the start file words it.
