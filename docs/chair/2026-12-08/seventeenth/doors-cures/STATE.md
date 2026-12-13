@@ -1260,6 +1260,7 @@ seat among the six (the seating message, point 10).
 
 S1: CURED. The arm 634f7810d (red at the base), the cure the commit that carries this section. A finding was sent
 to the chair by message; its particulars are in no file.
+S1's further measure ordered by N-56 point 2 (a): MEASURED, nothing built; sent by message.
 
 ## UNIT X (a), X3 AND X4: MEASURED; X4 BUILT; X3 BUILT
 
@@ -1343,3 +1344,6 @@ A SUCCESSOR STARTS HERE, alone, in this order:
 Standing reds at this tip, all the base's, none cured, none added: `proseNumerics`, `playerFilesAtRest` (f),
 `sourceCitationIntegrity.walker` ARM 2, `phoneChromeFloor.census`; `accountImportSlice` "non-premium skips campaigns
 with a notice"; and `safetyReaderBytes` "each town's every reader surface hashes as pinned".
+
+DOORS 27 BUILT, its tip the commit that carries this line; closed whole by the seating message's point 10 (N-56
+point 6 (b): not among the six). No pull request.
