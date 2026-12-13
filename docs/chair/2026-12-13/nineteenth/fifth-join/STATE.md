@@ -46,6 +46,23 @@ equal to its named sha. Sent to the chair at 18:50 UTC.
 | `tests/lint/mutationCoverageManifest.test.js` | the same 7 files | THE BASE'S, as at merge 3 |
 | `tests/lint/proseNumerics.test.js` | 3 | as at merge 3 |
 
+MERGE 4 PUSHED: `26014b0f46` at 19:32 UTC; the hook's gates 167 / 167, 1,113 / 1,113, lint 0 errors and 40 warnings.
+
+## THE STOPS (FIFTH JOIN 2)
+
+THE FRAME'S MERGE (N-60 point 5 (g)), `lane/dossier-look-frame-2026-12-11` at `49691ff02d05e5343d1f8b2db099e039b7793902`
+(read by name at 19:33 UTC: equal): A STOP FOR THAT LANE ALONE by the start file's (d). Made with `--no-commit` on
+`26014b0f46` at 19:33 UTC and aborted, the tree clean after. 44 files: 38 minted pages (N-56 point 3 (b), ruled), and:
+
+| file | hunks | what each side did | kind |
+|---|---|---|---|
+| `src/components/organic/Devices.jsx` | 2 | the frame's copy is BYTE-EQUAL to f2's own file at `eaf77050ee` (LOOK LEDGER 3, unit K2); the joined tree's is f2's later file (unit K6: a verb's hint placed inside the window, `placeHint`, and its two handlers). The frame made no change of its own | NONE RULED: N-56 point 3 (d), THE KIT'S TWO FILES, a STOP until the chair words their resolution |
+| `src/styles/organicDevices.css` | 1 | the frame's copy BYTE-EQUAL to f2's at `ad3a1d1c02` (unit K4); the joined tree's holds K6's two properties on the hint's rule | as above |
+| `src/components/organic/samples/look/registry.jsx`, `tests/design/organicSamples.test.js` | 1 each | the houses' and the people's blocks against the frame's rail and bar blocks (functions and imports closing the file on each side): each side only added | (c) |
+| `tests/ui/organicInfoPill.test.jsx`, `tests/ui/organicVerb.test.jsx` | 2 each | f2's anchored lines against the frame's bare lines, as merges 3 and 4 | (a) by N-60 point 1 (a)'s wording, as read for this lane |
+
+THE DOORS' MERGE (N-66 point 1 (c)) rests on no other: `git merge-tree` reads it CLEAN onto `26014b0f46`.
+
 ## N-60 POINT 5 (a): THE MEASURE, NO MERGE (on the joined tree `d088e61b96`, 19:20 UTC)
 
 Each lane read by name; `git cherry` against the joined tree (merge commits not counted: the headlines' lane holds 7). Every
@@ -76,10 +93,11 @@ The 21 without a twin:
 ## RESUME PLAN (FIFTH JOIN 2; a successor starts here alone)
 
 1. As FIFTH JOIN 1's plan, step 1. Then read this section.
-2. MADE: merges 3 (the houses') and 4 (the people's), their rows above; N-60 point 5 (a)'s measure, above.
-3. NEXT: the frame's merge at `49691ff02d05e5343d1f8b2db099e039b7793902` (N-60 point 5 (g)), its minted pages by N-56 point 3
-   (b); the doors' at `bda96c8b2d840c705cd473fd6713cfb075d04708`; the lane of the join's cures only at a sha a later entry
-   names; one set of runs.
+2. MADE AND PUSHED: merges 3 (the houses') and 4 (the people's), their rows above; N-60 point 5 (a)'s measure, above.
+3. STOPPED: the frame's merge, on the kit's two files (THE STOPS above), sent to the chair at the STOP; it waits for a
+   resolution worded by the chair (read the record's entries newer than 19:33 UTC that name the join).
+4. NEXT: the doors' at `bda96c8b2d840c705cd473fd6713cfb075d04708` (clean by `git merge-tree`); the frame's again on the
+   chair's word; the lane of the join's cures only at a sha a later entry names; one set of runs after the last merge.
 
 # FIFTH JOIN 1: STATE (kept current at every push)
 
