@@ -1,6 +1,6 @@
 5a64473b5e6fbe69c0a03ffd211becb57db754b1
 
-# HOUSE NAMES CHECK 2: STATE (written 12:39 UTC on 2026-12-13, at the Celtic-inspired push)
+# HOUSE NAMES CHECK 2: STATE (written 12:47 UTC on 2026-12-13, at the Germanic-inspired push)
 
 A reader seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the successor of HOUSE NAMES
 CHECK 1 by pointer. Branch `lane/house-names-check-2026-12-13`, read by name at seating at
@@ -41,7 +41,8 @@ changes no source and no test and rules no name: it finds, the chair rules, the 
 | latin | 52 | 20 | 30 | 0 | 2 | 54 (turn 1) | `32113fab2759` |
 | greek | 43 | 21 | 19 | 3 | 0 | 45 (turn 1) | `1ab9c3b724b8` |
 | norse | 61 | 21 | 33 | 3 | 4 | 51 (turn 1) | `99bba506a26d` |
-| celtic | 56 | 19 | 30 | 2 | 5 | 42 (turn 2) | with this STATE |
+| celtic | 56 | 19 | 30 | 2 | 5 | 42 (turn 2) | `03fc1d9bbde4` |
+| germanic | 33, and 18 held words read and not ruled | 17 | 13 | 3 | 0 | 31 (turn 2) | with this STATE |
 
 - THE BASE MESSAGE sent to the chair at 11:56 UTC (it asked nothing).
 - THE LATIN-INSPIRED: no row does not stand. Two NOT FOUND faces left as the five's plain words ("the keeper of the
@@ -67,19 +68,26 @@ changes no source and no test and rules no name: it finds, the chair rules, the 
   (not ruled): ONE NEW ROW DOES NOT STAND, SENT TO THE CHAIR at about 12:36 UTC: the face "the master of arms". Its
   "Workhouse" is the row sent at 12:27 UTC. NOT FOUND, left as plain names: "Council of the kindreds" and its face,
   "Assembly hall", "Brothels", "Brothel quarter".
-- THE SECOND TURN'S SEARCHES: 42 of 200 so far.
+- THE GERMANIC-INSPIRED, asked of the late-medieval German towns (about 1200 to 1500; not ruled): TWO NEW ROWS DO NOT
+  STAND, SENT TO THE CHAIR at about 12:44 UTC: "Merchants' exchange" (the exchange is Hamburg's of 1558; the reading
+  gives the merchants' hall) and the face "the first burgomaster" (a title of 1818 and after). Its "Workhouse" is
+  the row of 12:27 UTC (Bremen's of 1609). Named for the chair under N-18 point 4 (c), not a finding: the
+  master-singers' song school as the Bardic college's counterpart. The church's and the manor's held words read and
+  not ruled.
+- THE SECOND TURN'S SEARCHES: 73 of 200 so far (42 and 31).
 
 ## NOT DONE
 
-- THE TWO STILL TO READ, in the start file's order: germanic, then slavic.
-- FINDINGS AWAITING THE CHAIR'S RULING: the three Norse-inspired rows and the Celtic-inspired face.
+- THE LAST STILL TO READ: slavic.
+- FINDINGS AWAITING THE CHAIR'S RULING: the three Norse-inspired rows, the Celtic-inspired face and the two
+  Germanic-inspired rows.
 
 ## RESUME PLAN (a successor starts here alone)
 
 1. Read COMMON-NINETEENTH.md whole, `prompts/START-HOUSE-NAMES-CHECK-2.txt` and `-1.txt` on the record, and this
    STATE. Fetch the record (`git fetch --depth 1 origin lane/chair-2026-11-08`) and read the chair's entries after
    N-34 that name this seat or the houses' names; a ruling there comes first.
-2. THE ORDER: germanic, then slavic, less what DONE lists. THE AMENDMENTS: greek N-23 point 3,
+2. THE ORDER: slavic, less what DONE lists. THE AMENDMENTS: greek N-23 point 3,
    with "Hippodrome" for the Colosseum/arena by N-25 point 6 (its lines ruled); norse N-23 point 2 (two cells wait on
    their lines and print as today); celtic N-24 point 4 ("Wine merchant" waits on its lines); the six's one ladder of
    the brothels N-24 point 4 (c); germanic N-22 point 2 and N-24 point 4 (b), (c); slavic N-25 point 5; "Sewers" N-25
