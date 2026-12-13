@@ -293,7 +293,7 @@ describe('F3 — a declaration counts only on an object a door draws, and only w
 
   // N-41 point 4 (d), signed in advance within four bounds (2026-12-13; NAMES ROWS BUILD 4): `houseNameBinding.shared.mjs ::
   // thingsStandingWith`. A bound line is answered for the thing the facts' own home says stands where its house stands.
-  test('N-41 point 4 (d): a bound line is answered for what the facts\' home says stands with its house; another house\'s line, and a name\'s own cell, as today', () => {
+  test('N-41 point 4 (d): a bound line is answered for what the facts\' home says stands with its house; another house\'s line as today; a name\'s own cell by its own row\'s house alone (N-44 point 4 (b))', () => {
     const L = 'src/data/houseNameLinesByCulture.js';
     const twinUnder = (/** @type {string} */ house, /** @type {string} */ text) => `export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({\n  mesoamerican: Object.freeze([\n    // ${house}\n    twin(/\\bplanted phrase\\b/g, '${text}'),\n  ]),\n});\n`;
     const N = 'src/data/houseNamesByCulture.js';
@@ -302,7 +302,10 @@ describe('F3 — a declaration counts only on an object a door draws, and only w
     const line = 'The herb gardens behind the temple';
     expect(things(L, twinUnder('Monastery or friary', line))).toEqual([]); // the facts' home: a monastery is a house of worship
     expect(things(L, twinUnder('Opera house', line))).toEqual([`temple :: ${line}`]); // the same line under another house
-    expect(things(N, cell('Monastery or friary', 'Temple of the herb gardens'))).toEqual(['temple :: Temple of the herb gardens']); // a name never answers for itself
+    // N-44 point 4 (b), signed in advance within four bounds (2026-12-13; NAMES ROWS BUILD 5): a name's own cell is answered
+    // for the thing the facts' own home says stands where its row's stored house stands, and by nothing else
+    expect(things(N, cell('Monastery or friary', 'Temple of the herb gardens'))).toEqual([]); // its own row's stored house answers
+    expect(things(N, cell('Opera house', 'Temple of the herb gardens'))).toEqual(['temple :: Temple of the herb gardens']); // a name never answers for itself
   });
 
   test('planted: a door\'s pool followed through a local, a parameter, a function\'s return and an import', () => {

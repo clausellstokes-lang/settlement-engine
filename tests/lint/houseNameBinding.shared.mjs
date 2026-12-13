@@ -16,8 +16,12 @@
  * N-41 point 4 (d), SIGNED IN ADVANCE WITHIN FOUR BOUNDS by the chair on 2026-12-13 (NAMES ROWS BUILD 4 builds it): A LINE
  * BOUND TO A HOUSE IS ANSWERED FOR THE THING THE FACTS' OWN HOME SAYS STANDS WHERE THAT HOUSE STANDS (`thingsStandingWith`).
  * The binding asks the facts' home (`factsOf`, each registered thing's own reader of absence) whether a town holding that
- * house alone has the thing, where a town holding nothing has it not; it keeps no list of names of its own. A name's own
- * cell (the first file) is judged as today: a name never answers for itself.
+ * house alone has the thing, where a town holding nothing has it not; it keeps no list of names of its own.
+ *
+ * N-44 point 4 (b), SIGNED IN ADVANCE WITHIN FOUR BOUNDS by the chair on 2026-12-13 (NAMES ROWS BUILD 5 builds it): A NAME'S
+ * OWN CELL (the first file) IS ANSWERED FOR THE THING THE FACTS' OWN HOME SAYS STANDS WHERE ITS STORED HOUSE STANDS, AND BY
+ * NOTHING ELSE: the cell asks about its own row's stored house alone, as a bound line does, never by its own text. A name
+ * never answers for itself.
  *
  * Pure: reads only the source it is handed, the catalogue, and the facts' home over a town it makes.
  */
@@ -50,13 +54,13 @@ const standingIn = (names) => {
 };
 
 /**
- * N-41 point 4 (d): the things a line of the second or third file is answered for because the facts' own home says they
- * stand where its house stands: those a town holding that house alone has, and a town holding nothing has not. A name's own
- * cell (the first file) is judged as today, by the things its stored name names. [] for any other file.
+ * N-41 point 4 (d): the things a line of the names' three files is answered for because the facts' own home says they
+ * stand where its house stands: those a town holding that house alone has, and a town holding nothing has not. For a name's
+ * own cell (the first file) the house is its own row's stored house (N-44 point 4 (b)). [] for any other file.
  * @param {string} rel @param {string[]} houses the houses the line is bound to (`housesOfLiteral`) @returns {string[]}
  */
 export function thingsStandingWith(rel, houses) {
-  if (!isHouseNameFile(rel) || rel === HOUSE_NAME_FILES[0] || !houses.length) return [];
+  if (!isHouseNameFile(rel) || !houses.length) return [];
   const none = new Set(standingIn([]));
   return [...new Set(houses.flatMap((h) => standingIn([h]).filter((id) => !none.has(id))))];
 }
